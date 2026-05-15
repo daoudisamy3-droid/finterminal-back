@@ -93,7 +93,7 @@ async def try_sources(
         )
 
     saw_not_found = False
-    last_reason: str | None = None
+    errors: list[str] = []
 
     for source in plan:
         func = fetch_funcs.get(source)
@@ -111,22 +111,23 @@ async def try_sources(
         except TickerNotFoundError:
             logger.info("%s : ticker %s introuvable", source, symbol)
             saw_not_found = True
+            errors.append(f"{source}: ticker introuvable")
             continue
         except RateLimitError as e:
             logger.info("%s : rate limit (%s)", source, e)
-            last_reason = f"{source}: rate limit"
+            errors.append(f"{source}: rate limit")
             continue
         except SourceUnavailableError as e:
             logger.info("%s indisponible : %s", source, e.reason)
-            last_reason = f"{source}: {e.reason}"
+            errors.append(f"{source}: {e.reason}")
             continue
         except DataIncompleteError:
             logger.info("%s : données incomplètes pour %s", source, symbol)
-            last_reason = f"{source}: données incomplètes"
+            errors.append(f"{source}: données incomplètes")
             continue
 
     if saw_not_found:
         raise TickerNotFoundError()
     raise SourceUnavailableError(
-        "all", last_reason or "Toutes les sources ont échoué"
+        "all", " | ".join(errors) if errors else "Toutes les sources ont échoué"
     )

@@ -11,6 +11,7 @@ import logging
 from typing import Any, Callable
 
 import yfinance as yf
+from curl_cffi import requests as curl_requests
 
 from app.cache import Cache
 from app.config import CACHE_TTL
@@ -88,19 +89,33 @@ class YFinanceService:
 
     def __init__(self, cache: Cache) -> None:
         self.cache = cache
+        self.session = curl_requests.Session(impersonate="chrome124")
 
     async def close(self) -> None:
-        """No-op : yfinance ne tient pas de connexion persistante."""
-        return None
+        """Ferme la session curl_cffi."""
+        try:
+            self.session.close()
+        except Exception:
+            pass
 
     @staticmethod
     def _classify_error(e: Exception) -> Exception:
-        msg = str(e).lower()
-        if "429" in msg or "rate" in msg or "too many requests" in msg:
+        msg = str(e)
+        msg_lower = msg.lower()
+        if (
+            "expecting value" in msg_lower
+            or "429" in msg
+            or "rate limit" in msg_lower
+            or "too many requests" in msg_lower
+        ):
             return RateLimitError("yfinance")
-        if "delisted" in msg or "not found" in msg or "no data found" in msg:
+        if (
+            "delisted" in msg_lower
+            or "not found" in msg_lower
+            or "no data found" in msg_lower
+        ):
             return TickerNotFoundError()
-        return SourceUnavailableError("yfinance", str(e))
+        return SourceUnavailableError("yfinance", msg)
 
     async def _safe_call(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         try:
@@ -127,7 +142,7 @@ class YFinanceService:
 
     async def get_info(self, symbol: str) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
-            ticker = yf.Ticker(symbol)
+            ticker = yf.Ticker(symbol, session=self.session)
             info = ticker.info or {}
             if not info or not any(
                 info.get(k) for k in ("symbol", "shortName", "longName")
@@ -141,7 +156,7 @@ class YFinanceService:
         self, symbol: str, period: str = "max", interval: str = "1d"
     ) -> list[dict[str, Any]]:
         def _fetch() -> list[dict[str, Any]]:
-            ticker = yf.Ticker(symbol)
+            ticker = yf.Ticker(symbol, session=self.session)
             df = ticker.history(period=period, interval=interval)
             if df is None or df.empty:
                 raise TickerNotFoundError()
@@ -154,7 +169,7 @@ class YFinanceService:
         self, symbol: str, period: str = "annual"
     ) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
-            ticker = yf.Ticker(symbol)
+            ticker = yf.Ticker(symbol, session=self.session)
             df = (
                 ticker.financials if period == "annual" else ticker.quarterly_financials
             )
@@ -167,7 +182,7 @@ class YFinanceService:
         self, symbol: str, period: str = "annual"
     ) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
-            ticker = yf.Ticker(symbol)
+            ticker = yf.Ticker(symbol, session=self.session)
             df = (
                 ticker.balance_sheet
                 if period == "annual"
@@ -182,7 +197,7 @@ class YFinanceService:
         self, symbol: str, period: str = "annual"
     ) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
-            ticker = yf.Ticker(symbol)
+            ticker = yf.Ticker(symbol, session=self.session)
             df = ticker.cashflow if period == "annual" else ticker.quarterly_cashflow
             return _df_to_dict(df)
 
@@ -191,19 +206,19 @@ class YFinanceService:
 
     async def get_dividends(self, symbol: str) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
-            return _series_to_dict(yf.Ticker(symbol).dividends)
+            return _series_to_dict(yf.Ticker(symbol, session=self.session).dividends)
 
         return await self._get_or_fetch(symbol, "dividends", "fundamentals", _fetch)
 
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:
-            return _series_to_dict(yf.Ticker(symbol).splits)
+            return _series_to_dict(yf.Ticker(symbol, session=self.session).splits)
 
         return await self._get_or_fetch(symbol, "splits", "fundamentals", _fetch)
 
     async def get_major_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:
-            df = yf.Ticker(symbol).major_holders
+            df = yf.Ticker(symbol, session=self.session).major_holders
             if df is None:
                 return []
             try:
@@ -215,7 +230,7 @@ class YFinanceService:
 
     async def get_institutional_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:
-            df = yf.Ticker(symbol).institutional_holders
+            df = yf.Ticker(symbol, session=self.session).institutional_holders
             if df is None:
                 return []
             return _df_to_records(df)
@@ -226,7 +241,7 @@ class YFinanceService:
 
     async def get_mutualfund_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:
-            df = yf.Ticker(symbol).mutualfund_holders
+            df = yf.Ticker(symbol, session=self.session).mutualfund_holders
             if df is None:
                 return []
             return _df_to_records(df)
@@ -237,7 +252,7 @@ class YFinanceService:
 
     async def get_insider_transactions(self, symbol: str) -> Any:
         def _fetch() -> Any:
-            df = yf.Ticker(symbol).insider_transactions
+            df = yf.Ticker(symbol, session=self.session).insider_transactions
             if df is None:
                 return []
             return _df_to_records(df)
@@ -248,7 +263,7 @@ class YFinanceService:
 
     async def get_recommendations(self, symbol: str) -> Any:
         def _fetch() -> Any:
-            df = yf.Ticker(symbol).recommendations
+            df = yf.Ticker(symbol, session=self.session).recommendations
             if df is None:
                 return []
             return _df_to_records(df)
@@ -259,7 +274,7 @@ class YFinanceService:
 
     async def get_earnings_dates(self, symbol: str) -> Any:
         def _fetch() -> Any:
-            df = yf.Ticker(symbol).earnings_dates
+            df = yf.Ticker(symbol, session=self.session).earnings_dates
             if df is None:
                 return []
             return _df_to_records(df)
@@ -270,7 +285,7 @@ class YFinanceService:
 
     async def get_news(self, symbol: str) -> list[dict[str, Any]]:
         def _fetch() -> list[dict[str, Any]]:
-            news = yf.Ticker(symbol).news or []
+            news = yf.Ticker(symbol, session=self.session).news or []
             return list(news)
 
         return await self._get_or_fetch(symbol, "news", "news", _fetch)

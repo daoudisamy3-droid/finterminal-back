@@ -1,0 +1,471 @@
+"""Endpoints REST /api/v1/ticker/{symbol}/...
+
+Chaque endpoint passe par `try_sources` qui consomme le plan de routing
+défini dans `app.routing`. La source qui a effectivement répondu est
+remontée dans la réponse.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from typing import Any, Awaitable, Callable
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+
+from app.exceptions import (
+    DataIncompleteError,
+    RateLimitError,
+    SourceUnavailableError,
+    TickerNotFoundError,
+)
+from app.routing import is_us_ticker, try_sources
+from app.services.edgar import EDGARService
+from app.services.fmp import FMPService
+from app.services.yfinance_service import YFinanceService
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/api/v1/ticker", tags=["ticker"])
+
+
+def get_services(request: Request) -> tuple[FMPService, EDGARService, YFinanceService]:
+    """Récupère les services depuis app.state."""
+    return (
+        request.app.state.fmp,
+        request.app.state.edgar,
+        request.app.state.yfinance,
+    )
+
+
+async def _route(
+    symbol: str,
+    family: str,
+    fmp_func: Callable[[str], Awaitable[Any]] | None,
+    edgar_func: Callable[[str], Awaitable[Any]] | None,
+    yf_func: Callable[[str], Awaitable[Any]] | None,
+) -> dict[str, Any]:
+    """Coordonne l'appel multi-source et traduit en HTTPException."""
+    symbol = symbol.upper()
+    fetch_funcs = {
+        "fmp": fmp_func,
+        "edgar": edgar_func,
+        "yfinance": yf_func,
+    }
+    try:
+        return await try_sources(symbol, family, fetch_funcs)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol} introuvable")
+    except SourceUnavailableError as e:
+        raise HTTPException(503, f"Toutes les sources indisponibles : {e.reason}")
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.exception("Erreur inattendue sur %s/%s", symbol, family)
+        raise HTTPException(500, f"Erreur interne : {e}")
+
+
+@router.get("/{symbol}/profile")
+async def get_profile(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Fiche d'identité de l'entreprise."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "profile",
+        fmp_func=lambda s: fmp.get_profile(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_info(s),
+    )
+
+
+@router.get("/{symbol}/quote")
+async def get_quote(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Cotation temps réel (ou quasi temps réel)."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "quote",
+        fmp_func=lambda s: fmp.get_quote(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_info(s),
+    )
+
+
+@router.get("/{symbol}/ohlcv")
+async def get_ohlcv(
+    symbol: str,
+    period: str = Query("max"),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Historique de prix OHLCV (daily)."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "ohlcv",
+        fmp_func=lambda s: fmp.get_historical_prices(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_history(s, period=period),
+    )
+
+
+@router.get("/{symbol}/fundamentals")
+async def get_fundamentals(
+    symbol: str,
+    period: str = Query("annual"),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Composite {income, balance_sheet, cashflow} depuis une seule source."""
+    fmp, _, yfsvc = services
+
+    async def _fmp_composite(s: str) -> dict[str, Any]:
+        income, balance, cashflow = await asyncio.gather(
+            fmp.get_income_statement(s, period=period),
+            fmp.get_balance_sheet(s, period=period),
+            fmp.get_cash_flow(s, period=period),
+            return_exceptions=False,
+        )
+        return {"income": income, "balance_sheet": balance, "cashflow": cashflow}
+
+    async def _yf_composite(s: str) -> dict[str, Any]:
+        income, balance, cashflow = await asyncio.gather(
+            yfsvc.get_financials(s, period=period),
+            yfsvc.get_balance_sheet(s, period=period),
+            yfsvc.get_cashflow(s, period=period),
+            return_exceptions=False,
+        )
+        return {"income": income, "balance_sheet": balance, "cashflow": cashflow}
+
+    return await _route(
+        symbol,
+        "fundamentals",
+        fmp_func=_fmp_composite,
+        edgar_func=None,
+        yf_func=_yf_composite,
+    )
+
+
+@router.get("/{symbol}/fundamentals/long")
+async def get_fundamentals_long(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Historique long de fondamentaux (EDGAR prioritaire pour la profondeur)."""
+    fmp, edgar, _ = services
+    return await _route(
+        symbol,
+        "fundamentals_long",
+        fmp_func=lambda s: fmp.get_income_statement(s, limit=20),
+        edgar_func=lambda s: edgar.get_company_facts(s),
+        yf_func=None,
+    )
+
+
+@router.get("/{symbol}/ratios")
+async def get_ratios(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Ratios financiers."""
+    fmp, _, yfsvc = services
+
+    async def _yf_ratios(s: str) -> dict[str, Any]:
+        info = await yfsvc.get_info(s)
+        keys = [
+            "trailingPE",
+            "forwardPE",
+            "priceToBook",
+            "priceToSalesTrailing12Months",
+            "pegRatio",
+            "enterpriseToRevenue",
+            "enterpriseToEbitda",
+            "profitMargins",
+            "operatingMargins",
+            "grossMargins",
+            "returnOnAssets",
+            "returnOnEquity",
+            "debtToEquity",
+            "currentRatio",
+            "quickRatio",
+            "dividendYield",
+            "payoutRatio",
+            "beta",
+        ]
+        return {k: info.get(k) for k in keys if k in info}
+
+    return await _route(
+        symbol,
+        "ratios",
+        fmp_func=lambda s: fmp.get_ratios(s),
+        edgar_func=None,
+        yf_func=_yf_ratios,
+    )
+
+
+@router.get("/{symbol}/analyst-estimates")
+async def get_analyst_estimates(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Estimations d'analystes."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "analyst_estimates",
+        fmp_func=lambda s: fmp.get_analyst_estimates(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_recommendations(s),
+    )
+
+
+@router.get("/{symbol}/earnings-surprises")
+async def get_earnings_surprises(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Earnings surprises historiques."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "earnings_calendar",
+        fmp_func=lambda s: fmp.get_earnings_surprises(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_earnings_dates(s),
+    )
+
+
+@router.get("/{symbol}/insiders")
+async def get_insiders(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Transactions d'initiés."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "insiders",
+        fmp_func=lambda s: fmp.get_insider_trading(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_insider_transactions(s),
+    )
+
+
+@router.get("/{symbol}/holders")
+async def get_holders(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Composite {institutional, mutualfund, major} des détenteurs."""
+    fmp, _, yfsvc = services
+
+    async def _fmp_holders(s: str) -> dict[str, Any]:
+        inst = await fmp.get_institutional_holders(s)
+        return {"institutional": inst, "mutualfund": None, "major": None}
+
+    async def _yf_holders(s: str) -> dict[str, Any]:
+        results = await asyncio.gather(
+            yfsvc.get_institutional_holders(s),
+            yfsvc.get_mutualfund_holders(s),
+            yfsvc.get_major_holders(s),
+            return_exceptions=True,
+        )
+        inst, mut, maj = results
+
+        def _ok(x: Any) -> Any:
+            return None if isinstance(x, Exception) else x
+
+        return {
+            "institutional": _ok(inst),
+            "mutualfund": _ok(mut),
+            "major": _ok(maj),
+        }
+
+    return await _route(
+        symbol,
+        "holders",
+        fmp_func=_fmp_holders,
+        edgar_func=None,
+        yf_func=_yf_holders,
+    )
+
+
+@router.get("/{symbol}/dividends-splits")
+async def get_dividends_splits(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Composite {dividends, splits}."""
+    fmp, _, yfsvc = services
+
+    async def _fmp_ds(s: str) -> dict[str, Any]:
+        results = await asyncio.gather(
+            fmp.get_dividends_history(s),
+            fmp.get_splits_history(s),
+            return_exceptions=True,
+        )
+        div, splits = results
+
+        def _ok(x: Any) -> Any:
+            return None if isinstance(x, Exception) else x
+
+        return {"dividends": _ok(div), "splits": _ok(splits)}
+
+    async def _yf_ds(s: str) -> dict[str, Any]:
+        div, splits = await asyncio.gather(
+            yfsvc.get_dividends(s),
+            yfsvc.get_splits(s),
+            return_exceptions=False,
+        )
+        return {"dividends": div, "splits": splits}
+
+    return await _route(
+        symbol,
+        "dividends_splits",
+        fmp_func=_fmp_ds,
+        edgar_func=None,
+        yf_func=_yf_ds,
+    )
+
+
+@router.get("/{symbol}/earnings-calendar")
+async def get_earnings_calendar(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Calendrier des résultats."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "earnings_calendar",
+        fmp_func=lambda s: fmp.get_earnings_surprises(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_earnings_dates(s),
+    )
+
+
+@router.get("/{symbol}/news")
+async def get_news(
+    symbol: str,
+    limit: int = Query(20, ge=1, le=100),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """News financières liées au ticker."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "news",
+        fmp_func=lambda s: fmp.get_news(s, limit=limit),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_news(s),
+    )
+
+
+@router.get("/{symbol}/filings")
+async def get_filings(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Filings SEC (US uniquement)."""
+    if not is_us_ticker(symbol):
+        raise HTTPException(
+            400, "Filings disponibles uniquement pour les tickers US"
+        )
+    _, edgar, _ = services
+    return await _route(
+        symbol,
+        "filings",
+        fmp_func=None,
+        edgar_func=lambda s: edgar.get_submissions(s),
+        yf_func=None,
+    )
+
+
+@router.get("/{symbol}/filings/search")
+async def search_filings(
+    symbol: str,
+    q: str = Query(..., min_length=1),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Recherche textuelle dans les filings SEC."""
+    if not is_us_ticker(symbol):
+        raise HTTPException(
+            400, "Recherche de filings disponible uniquement pour les tickers US"
+        )
+    _, edgar, _ = services
+    return await _route(
+        symbol,
+        "filings",
+        fmp_func=None,
+        edgar_func=lambda s: edgar.search_filings(s, q),
+        yf_func=None,
+    )
+
+
+@router.get("/{symbol}/all")
+async def get_all(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Tout-en-un : profile + quote + ratios + news en parallèle.
+
+    Les erreurs partielles n'arrêtent pas la requête : elles sont signalées
+    dans la clé `errors`.
+    """
+    fmp, _, yfsvc = services
+    symbol = symbol.upper()
+
+    async def _safe(fetch: Callable[[], Awaitable[Any]], label: str) -> tuple[str, Any, str | None]:
+        try:
+            result = await fetch()
+            return label, result, None
+        except (TickerNotFoundError, RateLimitError, SourceUnavailableError, DataIncompleteError) as e:
+            return label, None, f"{type(e).__name__}: {e}"
+        except Exception as e:
+            return label, None, f"unexpected: {e}"
+
+    async def _profile() -> dict[str, Any]:
+        return await try_sources(
+            symbol,
+            "profile",
+            {"fmp": lambda s: fmp.get_profile(s), "edgar": None, "yfinance": lambda s: yfsvc.get_info(s)},
+        )
+
+    async def _quote() -> dict[str, Any]:
+        return await try_sources(
+            symbol,
+            "quote",
+            {"fmp": lambda s: fmp.get_quote(s), "edgar": None, "yfinance": lambda s: yfsvc.get_info(s)},
+        )
+
+    async def _ratios() -> dict[str, Any]:
+        return await try_sources(
+            symbol,
+            "ratios",
+            {"fmp": lambda s: fmp.get_ratios(s), "edgar": None, "yfinance": lambda s: yfsvc.get_info(s)},
+        )
+
+    async def _news() -> dict[str, Any]:
+        return await try_sources(
+            symbol,
+            "news",
+            {"fmp": lambda s: fmp.get_news(s), "edgar": None, "yfinance": lambda s: yfsvc.get_news(s)},
+        )
+
+    results = await asyncio.gather(
+        _safe(_profile, "profile"),
+        _safe(_quote, "quote"),
+        _safe(_ratios, "ratios"),
+        _safe(_news, "news"),
+    )
+
+    payload: dict[str, Any] = {"symbol": symbol, "errors": []}
+    for label, data, err in results:
+        payload[label] = data
+        if err:
+            payload["errors"].append({"family": label, "reason": err})
+    return payload

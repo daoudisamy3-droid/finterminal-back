@@ -10,6 +10,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import config
 from app.cache import Cache
+from app.routes.ticker import router as ticker_router
+from app.services.edgar import EDGARService
+from app.services.fmp import FMPService
+from app.services.yfinance_service import YFinanceService
 
 logging.basicConfig(
     level=logging.INFO,
@@ -20,22 +24,28 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialise les services au démarrage et les ferme à l'arrêt."""
+    """Initialise cache et services au démarrage, les ferme à l'arrêt."""
     cache = Cache()
     await cache.connect()
     app.state.cache = cache
 
-    app.state.fmp = None
-    app.state.edgar = None
-    app.state.yfinance = None
+    app.state.fmp = FMPService(api_key=config.FMP_API_KEY, cache=cache)
+    app.state.edgar = EDGARService(
+        user_agent=config.SEC_EDGAR_USER_AGENT, cache=cache
+    )
+    app.state.yfinance = YFinanceService(cache=cache)
 
-    logger.info("FinTerminal Backend démarré")
+    logger.info(
+        "FinTerminal Backend démarré (fmp=%s, edgar=%s, cache=%s)",
+        config.FMP_API_KEY is not None,
+        config.SEC_EDGAR_USER_AGENT is not None,
+        cache.enabled,
+    )
     yield
 
-    if app.state.fmp is not None:
-        await app.state.fmp.close()
-    if app.state.edgar is not None:
-        await app.state.edgar.close()
+    await app.state.fmp.close()
+    await app.state.edgar.close()
+    await app.state.yfinance.close()
     await app.state.cache.close()
 
 
@@ -53,6 +63,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(ticker_router)
 
 
 @app.get("/")

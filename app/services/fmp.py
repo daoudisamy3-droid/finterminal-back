@@ -2,6 +2,10 @@
 
 Toutes les méthodes publiques sont async, passent par _get qui gère :
 le cache, les erreurs HTTP, et la traduction en exceptions custom.
+
+Note : depuis le 31 août 2025, les endpoints /api/v3/ et /api/v4/ sont
+dépréciés pour tout compte récent. On attaque exclusivement /stable/.
+Le ticker passe en query string (`symbol=...`) et non plus dans l'URL.
 """
 
 from __future__ import annotations
@@ -24,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 class FMPService:
-    """Wrapper async pour l'API Financial Modeling Prep."""
+    """Wrapper async pour l'API Financial Modeling Prep (endpoints /stable/)."""
 
     def __init__(self, api_key: str | None, cache: Cache) -> None:
         self.api_key = api_key
@@ -73,7 +77,20 @@ class FMPService:
             raise SourceUnavailableError("fmp", "réponse non JSON")
 
         if isinstance(data, dict) and "Error Message" in data:
-            raise SourceUnavailableError("fmp", data["Error Message"])
+            error_message = data["Error Message"]
+            if "Legacy Endpoint" in error_message or "legacy" in error_message.lower():
+                logger.error(
+                    "FMP legacy endpoint detected, abandon source: %s (endpoint=%s)",
+                    error_message,
+                    endpoint,
+                )
+            else:
+                logger.warning(
+                    "FMP a retourné une erreur (endpoint=%s) : %s",
+                    endpoint,
+                    error_message,
+                )
+            raise SourceUnavailableError("fmp", error_message)
 
         if not data or (isinstance(data, list) and len(data) == 0):
             raise DataIncompleteError()
@@ -83,18 +100,26 @@ class FMPService:
 
     async def get_profile(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/profile/{symbol}", {}, "profile", "profile", symbol
+            "/stable/profile",
+            {"symbol": symbol},
+            "profile",
+            "profile",
+            symbol,
         )
 
     async def get_quote(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/quote/{symbol}", {}, "quote", "quote", symbol
+            "/stable/quote",
+            {"symbol": symbol},
+            "quote",
+            "quote",
+            symbol,
         )
 
     async def get_historical_prices(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/historical-price-full/{symbol}",
-            {},
+            "/stable/historical-price-eod/full",
+            {"symbol": symbol},
             "ohlcv",
             "ohlcv_daily",
             symbol,
@@ -104,8 +129,8 @@ class FMPService:
         self, symbol: str, period: str = "annual", limit: int = 10
     ) -> Any:
         return await self._get(
-            f"/api/v3/income-statement/{symbol}",
-            {"period": period, "limit": limit},
+            "/stable/income-statement",
+            {"symbol": symbol, "period": period, "limit": limit},
             f"income_{period}_{limit}",
             "fundamentals",
             symbol,
@@ -115,8 +140,8 @@ class FMPService:
         self, symbol: str, period: str = "annual", limit: int = 10
     ) -> Any:
         return await self._get(
-            f"/api/v3/balance-sheet-statement/{symbol}",
-            {"period": period, "limit": limit},
+            "/stable/balance-sheet-statement",
+            {"symbol": symbol, "period": period, "limit": limit},
             f"balance_{period}_{limit}",
             "fundamentals",
             symbol,
@@ -126,8 +151,8 @@ class FMPService:
         self, symbol: str, period: str = "annual", limit: int = 10
     ) -> Any:
         return await self._get(
-            f"/api/v3/cash-flow-statement/{symbol}",
-            {"period": period, "limit": limit},
+            "/stable/cash-flow-statement",
+            {"symbol": symbol, "period": period, "limit": limit},
             f"cashflow_{period}_{limit}",
             "fundamentals",
             symbol,
@@ -137,8 +162,8 @@ class FMPService:
         self, symbol: str, period: str = "annual", limit: int = 10
     ) -> Any:
         return await self._get(
-            f"/api/v3/ratios/{symbol}",
-            {"period": period, "limit": limit},
+            "/stable/ratios",
+            {"symbol": symbol, "period": period, "limit": limit},
             f"ratios_{period}_{limit}",
             "fundamentals",
             symbol,
@@ -148,17 +173,17 @@ class FMPService:
         self, symbol: str, period: str = "annual", limit: int = 10
     ) -> Any:
         return await self._get(
-            f"/api/v3/key-metrics/{symbol}",
-            {"period": period, "limit": limit},
-            f"keymetrics_{period}_{limit}",
+            "/stable/key-metrics",
+            {"symbol": symbol, "period": period, "limit": limit},
+            f"key_metrics_{period}_{limit}",
             "fundamentals",
             symbol,
         )
 
     async def get_analyst_estimates(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/analyst-estimates/{symbol}",
-            {},
+            "/stable/analyst-estimates",
+            {"symbol": symbol, "period": "annual", "page": 0, "limit": 10},
             "analyst_estimates",
             "fundamentals",
             symbol,
@@ -166,17 +191,17 @@ class FMPService:
 
     async def get_earnings_surprises(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/earnings-surprises/{symbol}",
-            {},
-            "earnings_surprises",
+            "/stable/earnings",
+            {"symbol": symbol},
+            "earnings",
             "fundamentals",
             symbol,
         )
 
     async def get_dividends_history(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/historical-price-full/stock_dividend/{symbol}",
-            {},
+            "/stable/dividends",
+            {"symbol": symbol},
             "dividends",
             "fundamentals",
             symbol,
@@ -184,8 +209,8 @@ class FMPService:
 
     async def get_splits_history(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/historical-price-full/stock_split/{symbol}",
-            {},
+            "/stable/splits",
+            {"symbol": symbol},
             "splits",
             "fundamentals",
             symbol,
@@ -193,8 +218,8 @@ class FMPService:
 
     async def get_insider_trading(self, symbol: str) -> Any:
         return await self._get(
-            "/api/v4/insider-trading",
-            {"symbol": symbol},
+            "/stable/insider-trading/search",
+            {"symbol": symbol, "page": 0, "limit": 100},
             "insider_trading",
             "fundamentals",
             symbol,
@@ -202,17 +227,17 @@ class FMPService:
 
     async def get_institutional_holders(self, symbol: str) -> Any:
         return await self._get(
-            f"/api/v3/institutional-holder/{symbol}",
-            {},
-            "institutional_holders",
+            "/stable/institutional-ownership/symbol-positions-summary",
+            {"symbol": symbol, "year": 2025, "quarter": 3},
+            "institutional",
             "fundamentals",
             symbol,
         )
 
     async def get_news(self, symbol: str, limit: int = 20) -> Any:
         return await self._get(
-            "/api/v3/stock_news",
-            {"tickers": symbol, "limit": limit},
+            "/stable/news/stock",
+            {"symbols": symbol, "limit": limit},
             f"news_{limit}",
             "news",
             symbol,

@@ -118,7 +118,9 @@ async def try_sources(
             errors.append(f"{source}: rate limit")
             continue
         except SourceUnavailableError as e:
-            logger.info("%s indisponible : %s", source, e.reason)
+            logger.warning(
+                "%s indisponible : %s", source, e.reason, exc_info=True
+            )
             errors.append(f"{source}: {e.reason}")
             continue
         except DataIncompleteError:

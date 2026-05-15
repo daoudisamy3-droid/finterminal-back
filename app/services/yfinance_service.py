@@ -123,6 +123,7 @@ class YFinanceService:
         except (TickerNotFoundError, RateLimitError, SourceUnavailableError):
             raise
         except Exception as e:
+            logger.exception("yfinance call failed (func=%s)", getattr(func, "__name__", "?"))
             raise self._classify_error(e)
 
     async def _get_or_fetch(

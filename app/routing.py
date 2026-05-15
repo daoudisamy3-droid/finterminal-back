@@ -1,0 +1,132 @@
+"""Logique de routing entre sources de données.
+
+Détermine si un ticker est US ou international, et fournit la liste
+ordonnée des sources à essayer pour chaque famille de données.
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+from typing import Any, Awaitable, Callable
+
+from app.exceptions import (
+    DataIncompleteError,
+    RateLimitError,
+    SourceUnavailableError,
+    TickerNotFoundError,
+)
+
+logger = logging.getLogger(__name__)
+
+_US_TICKER_RE = re.compile(r"^[A-Z]{1,5}$")
+
+_US_ROUTING: dict[str, list[str]] = {
+    "profile": ["fmp", "yfinance"],
+    "quote": ["fmp", "yfinance"],
+    "ohlcv": ["fmp", "yfinance"],
+    "fundamentals": ["fmp", "yfinance"],
+    "fundamentals_long": ["edgar", "fmp"],
+    "ratios": ["fmp", "yfinance"],
+    "analyst_estimates": ["fmp", "yfinance"],
+    "insiders": ["fmp", "edgar", "yfinance"],
+    "holders": ["fmp", "edgar", "yfinance"],
+    "dividends_splits": ["fmp", "yfinance"],
+    "earnings_calendar": ["fmp", "yfinance"],
+    "news": ["fmp", "yfinance"],
+    "filings": ["edgar"],
+}
+
+_INTL_ROUTING: dict[str, list[str]] = {
+    "profile": ["yfinance"],
+    "quote": ["yfinance"],
+    "ohlcv": ["yfinance"],
+    "fundamentals": ["yfinance"],
+    "fundamentals_long": [],
+    "ratios": ["yfinance"],
+    "analyst_estimates": ["yfinance"],
+    "insiders": ["yfinance"],
+    "holders": ["yfinance"],
+    "dividends_splits": ["yfinance"],
+    "earnings_calendar": ["yfinance"],
+    "news": ["yfinance"],
+    "filings": [],
+}
+
+
+def is_us_ticker(symbol: str) -> bool:
+    """True si le symbole est un ticker US classique (1 à 5 lettres majuscules).
+
+    Les tickers contenant un point (ex: AIXA.DE, BRK.B) sont considérés
+    non-US dans cette version du MVP.
+    """
+    if not symbol:
+        return False
+    return bool(_US_TICKER_RE.match(symbol.upper()))
+
+
+def get_data_sources(symbol: str) -> dict[str, list[str]]:
+    """Retourne le plan de routing par famille de données pour ce ticker."""
+    if is_us_ticker(symbol):
+        return {k: list(v) for k, v in _US_ROUTING.items()}
+    return {k: list(v) for k, v in _INTL_ROUTING.items()}
+
+
+FetchFunc = Callable[[str], Awaitable[Any]] | None
+
+
+async def try_sources(
+    symbol: str,
+    data_family: str,
+    fetch_funcs: dict[str, FetchFunc],
+) -> dict[str, Any]:
+    """Essaie les sources dans l'ordre du routing pour cette famille.
+
+    Retourne {"source", "data", "symbol", "family"} dès qu'une source répond.
+    Lève TickerNotFoundError si au moins une source l'a remonté et que
+    toutes ont échoué. Lève SourceUnavailableError sinon.
+    """
+    plan = get_data_sources(symbol).get(data_family, [])
+    if not plan:
+        raise SourceUnavailableError(
+            "none", f"Aucune source disponible pour {data_family} sur ce ticker"
+        )
+
+    saw_not_found = False
+    last_reason: str | None = None
+
+    for source in plan:
+        func = fetch_funcs.get(source)
+        if func is None:
+            logger.info("Source %s non câblée pour %s/%s", source, symbol, data_family)
+            continue
+        try:
+            result = await func(symbol)
+            return {
+                "source": source,
+                "data": result,
+                "symbol": symbol,
+                "family": data_family,
+            }
+        except TickerNotFoundError:
+            logger.info("%s : ticker %s introuvable", source, symbol)
+            saw_not_found = True
+            continue
+        except RateLimitError as e:
+            logger.info("%s : rate limit (%s)", source, e)
+            last_reason = f"{source}: rate limit"
+            continue
+        except SourceUnavailableError as e:
+            logger.info("%s indisponible : %s", source, e.reason)
+            last_reason = f"{source}: {e.reason}"
+            continue
+        except DataIncompleteError:
+            logger.info("%s : données incomplètes pour %s", source, symbol)
+            last_reason = f"{source}: données incomplètes"
+            continue
+
+    if saw_not_found:
+        raise TickerNotFoundError()
+    raise SourceUnavailableError(
+        "all", last_reason or "Toutes les sources ont échoué"
+    )

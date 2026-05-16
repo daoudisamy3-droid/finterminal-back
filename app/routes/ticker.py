@@ -332,6 +332,22 @@ async def get_dividends_splits(
     )
 
 
+@router.get("/{symbol}/price-target")
+async def get_price_target(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Consensus des price targets analystes."""
+    fmp, _, yfsvc = services
+    return await _route(
+        symbol,
+        "price_target",
+        fmp_func=lambda s: fmp.get_price_target(s),
+        edgar_func=None,
+        yf_func=lambda s: yfsvc.get_price_target(s),
+    )
+
+
 @router.get("/{symbol}/earnings-calendar")
 async def get_earnings_calendar(
     symbol: str,

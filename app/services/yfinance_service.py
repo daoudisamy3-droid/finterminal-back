@@ -290,3 +290,20 @@ class YFinanceService:
             return list(news)
 
         return await self._get_or_fetch(symbol, "news", "news", _fetch)
+
+    async def get_price_target(self, symbol: str) -> dict[str, Any]:
+        """Récupère les price targets analystes depuis yfinance .info."""
+
+        def _fetch() -> dict[str, Any]:
+            ticker = yf.Ticker(symbol, session=self.session)
+            info = ticker.info or {}
+            return {
+                "targetMeanPrice": info.get("targetMeanPrice"),
+                "targetHighPrice": info.get("targetHighPrice"),
+                "targetLowPrice": info.get("targetLowPrice"),
+                "numberOfAnalystOpinions": info.get("numberOfAnalystOpinions"),
+            }
+
+        return await self._get_or_fetch(
+            symbol, "price_target", "fundamentals", _fetch
+        )

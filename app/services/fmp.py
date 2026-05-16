@@ -242,3 +242,12 @@ class FMPService:
             "news",
             symbol,
         )
+
+    async def get_price_target(self, symbol: str) -> Any:
+        return await self._get(
+            "/stable/price-target-consensus",
+            {"symbol": symbol},
+            "price_target",
+            "fundamentals",
+            symbol,
+        )

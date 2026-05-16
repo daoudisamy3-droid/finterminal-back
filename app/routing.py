@@ -35,6 +35,7 @@ _US_ROUTING: dict[str, list[str]] = {
     "earnings_calendar": ["fmp", "yfinance"],
     "news": ["fmp", "yfinance"],
     "filings": ["edgar"],
+    "price_target": ["fmp", "yfinance"],
 }
 
 _INTL_ROUTING: dict[str, list[str]] = {
@@ -51,6 +52,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "earnings_calendar": ["yfinance"],
     "news": ["yfinance"],
     "filings": [],
+    "price_target": ["yfinance"],
 }
 
 

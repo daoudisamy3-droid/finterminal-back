@@ -332,6 +332,35 @@ async def get_dividends_splits(
     )
 
 
+@router.get("/{symbol}/analyst-grades")
+async def get_analyst_grades(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Breakdown des recommandations analystes (Strong Buy / Buy / Hold / Sell / Strong Sell).
+
+    Source : FMP /stable/grades-consensus. Pas de fallback yfinance.
+    Pour les tickers non couverts par FMP (typiquement les internationaux),
+    retourne `data: []` avec un statut 200 plutôt qu'une erreur.
+    """
+    symbol = symbol.upper()
+    fmp, _, _ = services
+    base_response = {
+        "source": "fmp",
+        "symbol": symbol,
+        "family": "analyst_grades",
+    }
+    try:
+        data = await fmp.get_grades_consensus(symbol)
+        return {**base_response, "data": data}
+    except (TickerNotFoundError, DataIncompleteError):
+        logger.warning("FMP grades-consensus : ticker %s non couvert", symbol)
+        return {**base_response, "data": []}
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning("FMP grades-consensus indisponible pour %s : %s", symbol, e)
+        return {**base_response, "data": []}
+
+
 @router.get("/{symbol}/price-target")
 async def get_price_target(
     symbol: str,

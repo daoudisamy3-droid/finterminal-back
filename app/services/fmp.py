@@ -251,3 +251,12 @@ class FMPService:
             "fundamentals",
             symbol,
         )
+
+    async def get_grades_consensus(self, symbol: str) -> Any:
+        return await self._get(
+            "/stable/grades-consensus",
+            {"symbol": symbol},
+            "grades_consensus",
+            "analyst_grades",
+            symbol,
+        )

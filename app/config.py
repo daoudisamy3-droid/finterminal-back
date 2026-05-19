@@ -37,6 +37,7 @@ CACHE_TTL: dict[str, int] = {
     "profile": 604800,
     "news": 3600,
     "cik_mapping": 86400,
+    "analyst_grades": 43200,
 }
 
 if FMP_API_KEY is None:

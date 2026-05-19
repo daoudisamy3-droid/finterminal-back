@@ -101,17 +101,55 @@ async def get_quote(
 async def get_ohlcv(
     symbol: str,
     period: str = Query("max"),
+    timeframe: str = Query("1day", description="Bougie : 1day, 1hour, 4hour"),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Historique de prix OHLCV (daily)."""
+    """Historique de prix OHLCV.
+
+    timeframe :
+    - `1day` (défaut) : bougies daily, FMP + fallback yfinance.
+    - `1hour` / `4hour` : bougies intraday, FMP `/stable/historical-chart/...` uniquement.
+      Pas de fallback yfinance ; renvoie `data: []` si FMP ne couvre pas le ticker.
+    """
+    if timeframe not in ("1day", "1hour", "4hour"):
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid timeframe: {timeframe}. Use 1day, 1hour, or 4hour.",
+        )
+
     fmp, _, yfsvc = services
-    return await _route(
-        symbol,
-        "ohlcv",
-        fmp_func=lambda s: fmp.get_historical_prices(s),
-        edgar_func=None,
-        yf_func=lambda s: yfsvc.get_history(s, period=period),
-    )
+    symbol_u = symbol.upper()
+
+    if timeframe == "1day":
+        return await _route(
+            symbol,
+            "ohlcv",
+            fmp_func=lambda s: fmp.get_historical_prices(s),
+            edgar_func=None,
+            yf_func=lambda s: yfsvc.get_history(s, period=period),
+        )
+
+    base_response = {
+        "source": "fmp",
+        "symbol": symbol_u,
+        "family": "ohlcv",
+    }
+    try:
+        data = await fmp.get_historical_chart(symbol_u, timeframe)
+        return {**base_response, "data": data}
+    except (TickerNotFoundError, DataIncompleteError):
+        logger.warning(
+            "FMP historical-chart %s : ticker %s non couvert", timeframe, symbol_u
+        )
+        return {**base_response, "data": []}
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning(
+            "FMP historical-chart %s indisponible pour %s : %s",
+            timeframe,
+            symbol_u,
+            e,
+        )
+        return {**base_response, "data": []}
 
 
 @router.get("/{symbol}/fundamentals")

@@ -32,6 +32,7 @@ SEC_RATE_LIMIT_PER_SEC: int = 8
 CACHE_TTL: dict[str, int] = {
     "quote": 60,
     "ohlcv_daily": 86400,
+    "ohlcv_intraday": 300,
     "fundamentals": 604800,
     "filings": 86400,
     "profile": 604800,

@@ -125,6 +125,18 @@ class FMPService:
             symbol,
         )
 
+    async def get_historical_chart(self, symbol: str, interval: str) -> Any:
+        """Bougies intraday FMP. interval supporté ici : 1hour, 4hour."""
+        if interval not in ("1hour", "4hour"):
+            raise ValueError(f"Unsupported interval: {interval}")
+        return await self._get(
+            f"/stable/historical-chart/{interval}/{symbol}",
+            {},
+            f"intraday_{interval}",
+            "ohlcv_intraday",
+            symbol,
+        )
+
     async def get_income_statement(
         self, symbol: str, period: str = "annual", limit: int = 10
     ) -> Any:

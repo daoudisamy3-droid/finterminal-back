@@ -1,0 +1,210 @@
+"""Endpoints REST du module Portfolio (préfixe /api/v1/portfolio).
+
+Module 100% séparé : ne touche pas au router ticker existant.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import date
+from typing import Any
+
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
+from pydantic import BaseModel
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.database import get_db
+from app.db.models import Transaction
+from app.services.fx import FXService
+from app.services.portfolio_import import import_from_excel
+from app.services.portfolio_service import PortfolioService
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/api/v1/portfolio", tags=["portfolio"])
+
+
+class TransactionIn(BaseModel):
+    """Création/édition manuelle d'une transaction."""
+
+    date: date
+    transaction_type: str  # BUY | SELL | DIVIDEND
+    ticker: str
+    company: str | None = None
+    isin: str | None = None
+    quantity: float | None = None
+    unit_price: float | None = None
+    currency: str = "EUR"
+    fees: float = 0.0
+    net_cash_flow: float | None = None
+    fx_rate_to_eur: float | None = None
+    dividend_amount: float | None = None
+    notes: str | None = None
+
+
+def get_fx(request: Request) -> FXService:
+    return request.app.state.fx
+
+
+def get_portfolio_service(request: Request) -> PortfolioService:
+    return request.app.state.portfolio
+
+
+async def _resolve_fx_rate(
+    payload: TransactionIn, fx: FXService
+) -> tuple[float | None, str]:
+    """Détermine fx_rate_to_eur + source pour une transaction manuelle."""
+    currency = payload.currency.upper()
+    if currency == "EUR":
+        return 1.0, "auto"
+    if payload.fx_rate_to_eur is not None:
+        return payload.fx_rate_to_eur, "manual"
+    eurusd = await fx.get_eurusd_rate_at_date(payload.date)
+    return FXService.usd_to_eur_rate(eurusd), "auto"
+
+
+@router.post("/transactions")
+async def create_transaction(
+    payload: TransactionIn,
+    db: AsyncSession = Depends(get_db),
+    fx: FXService = Depends(get_fx),
+) -> dict[str, Any]:
+    """Crée une transaction. Le taux EUR/USD est résolu auto si non fourni."""
+    ttype = payload.transaction_type.upper()
+    if ttype not in ("BUY", "SELL", "DIVIDEND"):
+        raise HTTPException(400, f"transaction_type invalide : {payload.transaction_type}")
+
+    fx_rate, fx_source = await _resolve_fx_rate(payload, fx)
+    dividend_amount = payload.dividend_amount
+    if ttype == "DIVIDEND" and dividend_amount is None:
+        dividend_amount = payload.net_cash_flow
+
+    tx = Transaction(
+        date=payload.date,
+        transaction_type=ttype,
+        ticker=payload.ticker.upper(),
+        company=payload.company,
+        isin=payload.isin,
+        quantity=payload.quantity,
+        unit_price=payload.unit_price,
+        currency=payload.currency.upper(),
+        fees=payload.fees,
+        net_cash_flow=payload.net_cash_flow,
+        fx_rate_to_eur=fx_rate,
+        fx_rate_source=fx_source,
+        dividend_amount=dividend_amount,
+        notes=payload.notes,
+    )
+    db.add(tx)
+    await db.commit()
+    await db.refresh(tx)
+    return tx.to_dict()
+
+
+@router.get("/transactions")
+async def list_transactions(
+    db: AsyncSession = Depends(get_db),
+) -> list[dict[str, Any]]:
+    """Liste toutes les transactions (ordre chronologique)."""
+    result = await db.execute(
+        select(Transaction).order_by(Transaction.date, Transaction.id)
+    )
+    return [tx.to_dict() for tx in result.scalars().all()]
+
+
+@router.get("/transactions/{tx_id}")
+async def get_transaction(
+    tx_id: int, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Récupère une transaction par id."""
+    tx = await db.get(Transaction, tx_id)
+    if tx is None:
+        raise HTTPException(404, f"Transaction {tx_id} introuvable")
+    return tx.to_dict()
+
+
+@router.put("/transactions/{tx_id}")
+async def update_transaction(
+    tx_id: int,
+    payload: TransactionIn,
+    db: AsyncSession = Depends(get_db),
+    fx: FXService = Depends(get_fx),
+) -> dict[str, Any]:
+    """Met à jour une transaction existante."""
+    tx = await db.get(Transaction, tx_id)
+    if tx is None:
+        raise HTTPException(404, f"Transaction {tx_id} introuvable")
+
+    ttype = payload.transaction_type.upper()
+    if ttype not in ("BUY", "SELL", "DIVIDEND"):
+        raise HTTPException(400, f"transaction_type invalide : {payload.transaction_type}")
+
+    fx_rate, fx_source = await _resolve_fx_rate(payload, fx)
+    dividend_amount = payload.dividend_amount
+    if ttype == "DIVIDEND" and dividend_amount is None:
+        dividend_amount = payload.net_cash_flow
+
+    tx.date = payload.date
+    tx.transaction_type = ttype
+    tx.ticker = payload.ticker.upper()
+    tx.company = payload.company
+    tx.isin = payload.isin
+    tx.quantity = payload.quantity
+    tx.unit_price = payload.unit_price
+    tx.currency = payload.currency.upper()
+    tx.fees = payload.fees
+    tx.net_cash_flow = payload.net_cash_flow
+    tx.fx_rate_to_eur = fx_rate
+    tx.fx_rate_source = fx_source
+    tx.dividend_amount = dividend_amount
+    tx.notes = payload.notes
+
+    await db.commit()
+    await db.refresh(tx)
+    return tx.to_dict()
+
+
+@router.delete("/transactions/{tx_id}")
+async def delete_transaction(
+    tx_id: int, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Supprime une transaction."""
+    tx = await db.get(Transaction, tx_id)
+    if tx is None:
+        raise HTTPException(404, f"Transaction {tx_id} introuvable")
+    await db.delete(tx)
+    await db.commit()
+    return {"deleted": tx_id}
+
+
+@router.get("/summary")
+async def get_summary(
+    db: AsyncSession = Depends(get_db),
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Positions ouvertes/clôturées valorisées + agrégats EUR."""
+    return await service.get_portfolio_summary(db)
+
+
+@router.post("/import")
+async def import_excel(
+    file: UploadFile = File(...),
+    replace: bool = Query(False),
+    db: AsyncSession = Depends(get_db),
+    fx: FXService = Depends(get_fx),
+) -> dict[str, Any]:
+    """Importe les transactions depuis un fichier Excel (feuille Transactions)."""
+    content = await file.read()
+    return await import_from_excel(content, db, fx, replace=replace)
+
+
+@router.get("/fx/eurusd")
+async def get_fx_eurusd(fx: FXService = Depends(get_fx)) -> dict[str, Any]:
+    """Taux EUR/USD courant (utile au front pour le formulaire de saisie)."""
+    eurusd = await fx.get_eurusd_rate_current()
+    return {
+        "pair": "EURUSD",
+        "rate": eurusd,
+        "usd_to_eur": FXService.usd_to_eur_rate(eurusd),
+    }

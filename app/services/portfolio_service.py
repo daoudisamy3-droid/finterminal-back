@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import Transaction
 from app.services.fx import FXService
 from app.services.portfolio_engine import compute_positions
+from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.yfinance_service import YFinanceService
 
 logger = logging.getLogger(__name__)
@@ -44,11 +45,16 @@ class PortfolioService:
         return [tx.to_dict() for tx in result.scalars().all()]
 
     async def _get_current_price(self, ticker: str) -> float | None:
-        """Prix live via yfinance (.info). None si indisponible (pas de crash)."""
+        """Prix live via yfinance (.info). None si indisponible (pas de crash).
+
+        Le ticker portfolio est résolu vers son symbole de cotation yfinance
+        (ex: AIXA -> AIXA.DE) uniquement pour cet appel de prix.
+        """
+        quote_ticker = resolve_quote_ticker(ticker)
         try:
-            info = await self.yfinance.get_info(ticker)
+            info = await self.yfinance.get_info(quote_ticker)
         except Exception as e:
-            logger.warning("Prix live indisponible pour %s : %s", ticker, e)
+            logger.warning("Prix live indisponible pour %s : %s", quote_ticker, e)
             return None
         for key in _PRICE_KEYS:
             value = info.get(key)

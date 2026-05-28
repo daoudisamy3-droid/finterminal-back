@@ -37,7 +37,7 @@ class Transaction(Base):
     fx_rate_source = Column(String, default="auto")  # auto | manual
     dividend_amount = Column(Float, nullable=True)  # montant du dividende (devise native)
     notes = Column(Text, nullable=True)
-    created_at = Column(DateTime, default=_utcnow)
+    created_at = Column(DateTime(timezone=True), default=_utcnow)
 
     def to_dict(self) -> dict:
         """Sérialise la transaction (dates en ISO) pour le moteur et l'API."""

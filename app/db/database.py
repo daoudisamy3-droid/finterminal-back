@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import AsyncGenerator
+from typing import Any, AsyncGenerator
 
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -64,13 +64,31 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def init_db() -> None:
-    """Crée les tables au démarrage (no-op si DB non configurée)."""
+    """Crée les tables au démarrage (no-op si DB non configurée).
+
+    Si la table `transactions` existe déjà mais est vide, elle est recréée
+    pour absorber les évolutions de schéma (ex: created_at timezone-aware).
+    Une table contenant des données n'est jamais supprimée.
+    """
     if engine is None:
         logger.warning("init_db ignoré : DATABASE_URL absente")
         return
     from app.db import models  # noqa: F401  (enregistre les tables sur Base.metadata)
 
+    def _migrate_empty(sync_conn: Any) -> None:
+        from sqlalchemy import inspect, text
+
+        inspector = inspect(sync_conn)
+        if inspector.has_table("transactions"):
+            count = sync_conn.execute(
+                text("SELECT COUNT(*) FROM transactions")
+            ).scalar()
+            if count == 0:
+                logger.info("Table transactions vide : recréation pour MAJ schéma")
+                models.Transaction.__table__.drop(sync_conn)
+
     async with engine.begin() as conn:
+        await conn.run_sync(_migrate_empty)
         await conn.run_sync(Base.metadata.create_all)
     logger.info("Base de données initialisée (tables créées)")
 

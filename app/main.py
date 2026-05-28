@@ -10,9 +10,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import config
 from app.cache import Cache
+from app.db.database import close_db, init_db
+from app.routes.portfolio import router as portfolio_router
 from app.routes.ticker import router as ticker_router
 from app.services.edgar import EDGARService
 from app.services.fmp import FMPService
+from app.services.fx import FXService
+from app.services.portfolio_service import PortfolioService
 from app.services.yfinance_service import YFinanceService
 
 logging.basicConfig(
@@ -35,6 +39,12 @@ async def lifespan(app: FastAPI):
     )
     app.state.yfinance = YFinanceService(cache=cache)
 
+    app.state.fx = FXService(cache=cache)
+    app.state.portfolio = PortfolioService(
+        cache=cache, fx=app.state.fx, yfinance=app.state.yfinance
+    )
+    await init_db()
+
     logger.info(
         "FinTerminal Backend démarré (fmp=%s, edgar=%s, cache=%s)",
         config.FMP_API_KEY is not None,
@@ -46,6 +56,8 @@ async def lifespan(app: FastAPI):
     await app.state.fmp.close()
     await app.state.edgar.close()
     await app.state.yfinance.close()
+    await app.state.fx.close()
+    await close_db()
     await app.state.cache.close()
 
 
@@ -65,6 +77,7 @@ app.add_middleware(
 )
 
 app.include_router(ticker_router)
+app.include_router(portfolio_router)
 
 
 @app.get("/")

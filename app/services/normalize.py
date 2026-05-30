@@ -102,6 +102,23 @@ def twelvedata_quote_to_fmp(quote: dict | None, symbol: str) -> list[dict]:
     ]
 
 
+def twelvedata_market_entry(quote: dict | None) -> dict | None:
+    """Normalise une quote TwelveData pour /markets/* (indices/forex/commodities).
+
+    Format de sortie : {symbol, name, price, change, percent_change, currency}.
+    """
+    if not quote:
+        return None
+    return {
+        "symbol": quote.get("symbol"),
+        "name": quote.get("name") or quote.get("symbol"),
+        "price": _to_float(quote.get("close")),
+        "change": _to_float(quote.get("change")),
+        "percent_change": _to_float(quote.get("percent_change")),
+        "currency": quote.get("currency"),
+    }
+
+
 def finnhub_earnings_to_fmp(payload: dict | None) -> list[dict]:
     """Mappe le calendrier earnings Finnhub vers le format FMP earnings-surprises."""
     if not payload:

@@ -87,6 +87,50 @@ def _series_to_dict(series: Any) -> dict[str, Any]:
 class YFinanceService:
     """Wrapper async pour yfinance."""
 
+    # Tickers Yahoo officiels pour les indices mondiaux.
+    YAHOO_INDICES: dict[str, str] = {
+        "SP500": "^GSPC",
+        "NASDAQ": "^IXIC",
+        "DOW": "^DJI",
+        "RUSSELL2000": "^RUT",
+        "VIX": "^VIX",
+        "CAC40": "^FCHI",
+        "DAX": "^GDAXI",
+        "FTSE100": "^FTSE",
+        "EURO_STOXX_50": "^STOXX50E",
+        "NIKKEI": "^N225",
+        "HANG_SENG": "^HSI",
+        "KOSPI": "^KS11",
+        "ASX200": "^AXJO",
+    }
+
+    # Forex via yfinance (format SYMBOL=X).
+    YAHOO_FOREX: dict[str, str] = {
+        "EUR/USD": "EURUSD=X",
+        "GBP/USD": "GBPUSD=X",
+        "USD/JPY": "USDJPY=X",
+        "USD/CHF": "USDCHF=X",
+        "USD/CAD": "USDCAD=X",
+        "AUD/USD": "AUDUSD=X",
+        "NZD/USD": "NZDUSD=X",
+        "EUR/GBP": "EURGBP=X",
+        "EUR/JPY": "EURJPY=X",
+        "EUR/CHF": "EURCHF=X",
+    }
+
+    # Commodities via yfinance futures (=F).
+    YAHOO_COMMODITIES: dict[str, str] = {
+        "GOLD": "GC=F",
+        "SILVER": "SI=F",
+        "WTI": "CL=F",
+        "BRENT": "BZ=F",
+        "NATGAS": "NG=F",
+        "COPPER": "HG=F",
+        "WHEAT": "ZW=F",
+        "CORN": "ZC=F",
+        "PLATINUM": "PL=F",
+    }
+
     def __init__(self, cache: Cache) -> None:
         self.cache = cache
         self.session = curl_requests.Session(impersonate="chrome124")
@@ -307,3 +351,78 @@ class YFinanceService:
         return await self._get_or_fetch(
             symbol, "price_target", "fundamentals", _fetch
         )
+
+    def _sync_fetch_market_quote(self, yahoo_ticker: str) -> dict[str, Any] | None:
+        """Fetch synchrone (history 5j + fast_info) pour indices/forex/commodities."""
+        ticker = yf.Ticker(yahoo_ticker, session=self.session)
+        df = ticker.history(period="5d")
+        if df is None or df.empty:
+            return None
+        closes = df["Close"].dropna()
+        if len(closes) == 0:
+            return None
+        last = float(closes.iloc[-1])
+        prev = float(closes.iloc[-2]) if len(closes) >= 2 else last
+        currency: str | None = None
+        try:
+            fi = ticker.fast_info
+            if hasattr(fi, "currency"):
+                currency = getattr(fi, "currency", None)
+            elif hasattr(fi, "get"):
+                currency = fi.get("currency")
+        except Exception:
+            currency = None
+        return {"price": last, "prev_close": prev, "currency": currency}
+
+    async def get_yahoo_quote(self, yahoo_ticker: str) -> dict[str, Any] | None:
+        """Quote normalisée pour un ticker Yahoo (indice/forex/commodity).
+
+        Format : {symbol, name, price, change, percent_change, currency}.
+        None si yfinance n'a pas de données.
+        """
+        try:
+            raw = await asyncio.to_thread(
+                self._sync_fetch_market_quote, yahoo_ticker
+            )
+        except Exception as e:  # noqa: BLE001
+            logger.warning("yfinance market %s failed: %s", yahoo_ticker, e)
+            return None
+        if raw is None:
+            return None
+        change = raw["price"] - raw["prev_close"]
+        pct = (
+            (change / raw["prev_close"] * 100.0) if raw["prev_close"] else None
+        )
+        return {
+            "symbol": yahoo_ticker,
+            "name": yahoo_ticker,
+            "price": raw["price"],
+            "change": change,
+            "percent_change": pct,
+            "currency": raw["currency"],
+        }
+
+    async def _market_snapshot(
+        self, mapping: dict[str, str]
+    ) -> dict[str, dict[str, Any] | None]:
+        labels = list(mapping.keys())
+        results = await asyncio.gather(
+            *(self.get_yahoo_quote(mapping[k]) for k in labels),
+            return_exceptions=True,
+        )
+        out: dict[str, dict[str, Any] | None] = {}
+        for label, res in zip(labels, results):
+            out[label] = None if isinstance(res, Exception) else res
+        return out
+
+    async def get_indices_snapshot(self) -> dict[str, Any]:
+        """Snapshot des indices mondiaux via yfinance (parallélisé)."""
+        return await self._market_snapshot(self.YAHOO_INDICES)
+
+    async def get_yfx_snapshot(self) -> dict[str, Any]:
+        """Snapshot forex via yfinance."""
+        return await self._market_snapshot(self.YAHOO_FOREX)
+
+    async def get_ycommodities_snapshot(self) -> dict[str, Any]:
+        """Snapshot commodities via yfinance."""
+        return await self._market_snapshot(self.YAHOO_COMMODITIES)

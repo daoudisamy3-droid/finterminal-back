@@ -64,6 +64,7 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             "configured": True,
             "key_present": config.TWELVEDATA_API_KEY is not None,
         },
+        "ecb": {"configured": True, "key_required": False},
     }
 
     payload: dict[str, Any] = {
@@ -96,6 +97,11 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
         if twelvedata is not None:
             checks["twelvedata"] = await _ping(
                 "twelvedata", lambda: twelvedata.get_quote("AAPL")
+            )
+        ecb = getattr(state, "ecb", None)
+        if ecb is not None:
+            checks["ecb"] = await _ping(
+                "ecb", lambda: ecb.get_series_latest("ECB_MAIN_RATE")
             )
         payload["deep_checks"] = checks
 

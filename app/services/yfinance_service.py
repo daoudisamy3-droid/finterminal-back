@@ -20,6 +20,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
+from app.services import markets_enrichment
 
 logger = logging.getLogger(__name__)
 
@@ -402,12 +403,73 @@ class YFinanceService:
             "currency": raw["currency"],
         }
 
+    def _sync_fetch_market_history(
+        self, yahoo_ticker: str
+    ) -> dict[str, Any] | None:
+        """Fetch history(1y) + currency pour l'enrichissement marchés."""
+        ticker = yf.Ticker(yahoo_ticker, session=self.session)
+        df = ticker.history(period="1y")
+        if df is None or df.empty:
+            return None
+        closes: list[tuple[str, float]] = []
+        for ts, close in zip(df.index, df["Close"]):
+            if close is None:
+                continue
+            try:
+                if isinstance(close, float) and close != close:  # NaN
+                    continue
+                value = float(close)
+            except (TypeError, ValueError):
+                continue
+            try:
+                iso = ts.isoformat() if hasattr(ts, "isoformat") else str(ts)
+            except Exception:
+                iso = str(ts)
+            closes.append((iso, value))
+        if not closes:
+            return None
+        currency: str | None = None
+        try:
+            fi = ticker.fast_info
+            if hasattr(fi, "currency"):
+                currency = getattr(fi, "currency", None)
+            if currency is None and hasattr(fi, "get"):
+                currency = fi.get("currency")
+        except Exception:
+            currency = None
+        return {"closes": closes, "currency": currency}
+
+    async def get_yahoo_quote_enriched(
+        self, yahoo_ticker: str
+    ) -> dict[str, Any] | None:
+        """Quote enrichie : snapshot + perfs 5d/1mo/YTD + 52w + sparkline 30j."""
+        try:
+            raw = await asyncio.to_thread(
+                self._sync_fetch_market_history, yahoo_ticker
+            )
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "yfinance enriched %s failed: %s", yahoo_ticker, e
+            )
+            return None
+        if raw is None:
+            return None
+        if len(raw["closes"]) < 30:
+            logger.warning(
+                "yfinance %s : moins de 30 closes (%d), sparkline tronquée",
+                yahoo_ticker,
+                len(raw["closes"]),
+            )
+        return markets_enrichment.build_enriched_quote(
+            yahoo_ticker, raw["closes"], raw["currency"]
+        )
+
     async def _market_snapshot(
         self, mapping: dict[str, str]
     ) -> dict[str, dict[str, Any] | None]:
         labels = list(mapping.keys())
         results = await asyncio.gather(
-            *(self.get_yahoo_quote(mapping[k]) for k in labels),
+            *(self.get_yahoo_quote_enriched(mapping[k]) for k in labels),
             return_exceptions=True,
         )
         out: dict[str, dict[str, Any] | None] = {}

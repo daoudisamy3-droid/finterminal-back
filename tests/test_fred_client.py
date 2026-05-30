@@ -3,6 +3,7 @@
 import asyncio
 
 import httpx
+import pytest
 
 from app.services.fred import FredClient
 from tests.conftest import FakeCache, attach_mock
@@ -57,19 +58,33 @@ def test_get_series_latest_all_missing_returns_none():
 
 
 def test_macro_dashboard_partial_failure():
-    # FEDFUNDS ok, autres '.', le dashboard reste robuste.
+    # FEDFUNDS retourne plusieurs obs valides, les autres séries n'ont que des '.'
+    fedfunds_payload = {
+        "observations": [
+            {"date": "2026-05-01", "value": "5.25"},
+            {"date": "2025-11-01", "value": "5.10"},
+            {"date": "2025-05-01", "value": "4.50"},
+        ]
+    }
+
     def handler(request: httpx.Request) -> httpx.Response:
         series = request.url.params.get("series_id")
         if series == "FEDFUNDS":
-            return httpx.Response(
-                200, json={"observations": [{"date": "2026-05-01", "value": "5.25"}]}
-            )
+            return httpx.Response(200, json=fedfunds_payload)
         return httpx.Response(200, json={"observations": [{"date": "x", "value": "."}]})
 
     c = _client(handler)
     dash = _run(c.get_macro_dashboard())
-    assert dash["fed_funds_rate"] == {"value": 5.25, "date": "2026-05-01"}
     assert dash["treasury_10y"] is None
+    enriched = dash["fed_funds_rate"]
+    assert enriched is not None
+    assert enriched["value"] == 5.25
+    assert enriched["date"] == "2026-05-01"
+    # FED_FUNDS_RATE est rate-like
+    assert enriched["change_1y_pct"] is None
+    # value_1y_ago doit retomber sur 4.50 (mai 2025)
+    assert enriched["value_1y_ago"] == 4.50
+    assert enriched["change_1y_abs"] == pytest.approx(0.75)
 
 
 def test_http_error_returns_none():

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import date
 from typing import Any
 
 import httpx
@@ -15,6 +16,7 @@ import httpx
 from app.cache import Cache
 from app.config import CACHE_TTL, FRED_BASE_URL
 from app.exceptions import RateLimitError, SourceUnavailableError
+from app.services.macro_enrichment import build_enriched_indicator, parse_iso_date
 
 logger = logging.getLogger(__name__)
 
@@ -147,14 +149,50 @@ class FredClient:
                 return {"value": value, "date": obs.get("date")}
         return None
 
+    # Séries dont la valeur est déjà un taux / spread / % : variation en pp uniquement.
+    _RATE_LIKE: set[str] = {
+        "FED_FUNDS_RATE",
+        "TREASURY_10Y",
+        "TREASURY_2Y",
+        "TREASURY_30Y",
+        "SPREAD_10Y_2Y",
+        "GDP",
+        "UNEMPLOYMENT",
+        "HIGH_YIELD_SPREAD",
+    }
+
+    async def get_series_history(
+        self, series_id: str, last_n: int = 400
+    ) -> list[tuple[date, float]] | None:
+        """Historique parsé (date, value) trié ASC. Skip les valeurs '.' (manquantes)."""
+        payload = await self.get_series_observations(series_id, limit=last_n)
+        if not payload:
+            return None
+        history: list[tuple[date, float]] = []
+        for obs in payload.get("observations", []):
+            value = self._parse_value(obs.get("value"))
+            if value is None:
+                continue
+            d = parse_iso_date(obs.get("date"))
+            if d is None:
+                continue
+            history.append((d, value))
+        history.sort(key=lambda x: x[0])
+        return history or None
+
     async def get_macro_dashboard(self) -> dict[str, Any]:
-        """Dernières valeurs des séries clés (appels parallélisés)."""
+        """Dashboard FRED enrichi : valeurs courantes + 3mo/6mo/1y + history 12 mois."""
         keys = list(self.SERIES.keys())
         results = await asyncio.gather(
-            *(self.get_series_latest(self.SERIES[k]) for k in keys),
+            *(self.get_series_history(self.SERIES[k]) for k in keys),
             return_exceptions=True,
         )
         dashboard: dict[str, Any] = {}
         for key, res in zip(keys, results):
-            dashboard[key.lower()] = None if isinstance(res, Exception) else res
+            if isinstance(res, Exception) or not res:
+                dashboard[key.lower()] = None
+                continue
+            dashboard[key.lower()] = build_enriched_indicator(
+                res, is_rate_like=(key in self._RATE_LIKE)
+            )
         return dashboard

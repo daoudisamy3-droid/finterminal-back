@@ -10,60 +10,84 @@ def _run(coro):
     return asyncio.run(coro)
 
 
-def _make_service(fake_fetch):
+def _synthetic_closes(n: int = 260, start: float = 100.0, step: float = 0.1):
+    """Retourne n closes croissants commençant en 2025-01-01 (jours ouvrés simulés)."""
+    from datetime import date, timedelta
+
+    out: list[tuple[str, float]] = []
+    d = date(2025, 1, 1)
+    for i in range(n):
+        out.append((d.isoformat(), start + i * step))
+        d += timedelta(days=1)
+    return out
+
+
+def _make_service(fake_history):
     svc = YFinanceService(cache=FakeCache())
-    svc._sync_fetch_market_quote = fake_fetch  # type: ignore[assignment]
+    svc._sync_fetch_market_history = fake_history  # type: ignore[assignment]
     return svc
 
 
-def test_indices_snapshot_returns_normalized_format():
-    def fake_fetch(yahoo_ticker):
-        return {"price": 100.0, "prev_close": 98.0, "currency": "USD"}
+def test_indices_snapshot_returns_enriched_format():
+    closes = _synthetic_closes(260)
 
-    svc = _make_service(fake_fetch)
+    def fake(yahoo_ticker):
+        return {"closes": closes, "currency": "USD"}
+
+    svc = _make_service(fake)
     snap = _run(svc.get_indices_snapshot())
     assert set(snap.keys()) == set(YFinanceService.YAHOO_INDICES.keys())
     entry = snap["SP500"]
-    for key in ("symbol", "name", "price", "change", "percent_change", "currency"):
-        assert key in entry
-    assert entry["price"] == 100.0
-    assert entry["change"] == 2.0
-    assert entry["percent_change"] == 2.0 / 98.0 * 100.0
+    expected_keys = {
+        "symbol", "name", "price", "change", "percent_change", "currency",
+        "perf_5d_pct", "perf_1mo_pct", "perf_ytd_pct",
+        "high_52w", "low_52w", "position_in_52w_pct",
+        "sparkline_30d", "previous_close",
+    }
+    assert expected_keys <= set(entry)
     assert entry["currency"] == "USD"
+    assert entry["high_52w"] >= entry["low_52w"]
+    assert len(entry["sparkline_30d"]) == 30
 
 
 def test_indices_partial_failure_returns_others():
-    def fake_fetch(yahoo_ticker):
+    closes = _synthetic_closes(260)
+
+    def fake(yahoo_ticker):
         if yahoo_ticker == "^IXIC":
             raise RuntimeError("simulated failure")
         if yahoo_ticker == "^DJI":
             return None
-        return {"price": 50.0, "prev_close": 50.0, "currency": "USD"}
+        return {"closes": closes, "currency": "USD"}
 
-    svc = _make_service(fake_fetch)
+    svc = _make_service(fake)
     snap = _run(svc.get_indices_snapshot())
-    assert snap["NASDAQ"] is None  # exception → None
-    assert snap["DOW"] is None  # fetch returned None
+    assert snap["NASDAQ"] is None
+    assert snap["DOW"] is None
     assert snap["SP500"] is not None
-    assert snap["SP500"]["price"] == 50.0
+    assert "sparkline_30d" in snap["SP500"]
 
 
 def test_forex_and_commodities_snapshots_use_same_format():
-    def fake_fetch(_):
-        return {"price": 1.08, "prev_close": 1.07, "currency": "USD"}
+    def fake(_):
+        return {"closes": _synthetic_closes(60), "currency": "USD"}
 
-    svc = _make_service(fake_fetch)
+    svc = _make_service(fake)
     fx = _run(svc.get_yfx_snapshot())
     cm = _run(svc.get_ycommodities_snapshot())
     assert "EUR/USD" in fx
     assert "GOLD" in cm
     for d in (fx["EUR/USD"], cm["GOLD"]):
-        assert {"symbol", "name", "price", "change", "percent_change", "currency"} <= set(d)
+        for key in (
+            "symbol", "name", "price", "change", "percent_change", "currency",
+            "perf_5d_pct", "high_52w", "low_52w", "sparkline_30d",
+        ):
+            assert key in d
 
 
-def test_get_yahoo_quote_returns_none_on_no_data():
-    def fake_fetch(_):
+def test_get_yahoo_quote_enriched_returns_none_on_no_data():
+    def fake(_):
         return None
 
-    svc = _make_service(fake_fetch)
-    assert _run(svc.get_yahoo_quote("^GSPC")) is None
+    svc = _make_service(fake)
+    assert _run(svc.get_yahoo_quote_enriched("^GSPC")) is None

@@ -1,7 +1,10 @@
 """Endpoints marchés globaux (préfixe /api/v1/markets).
 
-Indices/forex/commodities via TwelveData, IPO calendar via Finnhub.
-Graceful degradation : data vide + 200 si source indisponible, jamais 500.
+Indices/forex/commodities : **yfinance prioritaire** (gratuit, illimité,
+tickers Yahoo officiels — TwelveData free ne couvre pas les indices et
+retourne parfois des actions homonymes). TwelveData reste en backup.
+Format de réponse identique quelle que soit la source (normalisation).
+IPO calendar via Finnhub.
 """
 
 from __future__ import annotations
@@ -15,52 +18,100 @@ from fastapi import APIRouter, Request
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.config_routing import ROUTING_POLICY
+from app.routing import try_sources_chain
+from app.services import normalize
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/markets", tags=["markets"])
 
 
-async def _cached_snapshot(
-    request: Request, kind: str, fetch_name: str
-) -> dict[str, Any]:
-    """Helper commun pour indices/forex/commodities via TwelveData (caché 5min)."""
-    twelvedata = getattr(request.app.state, "twelvedata", None)
-    cache = request.app.state.cache
-    if twelvedata is None:
-        return {"source": "none", "data": {}}
+def _has_data(snapshot: dict | None) -> bool:
+    return bool(snapshot) and any(v is not None for v in snapshot.values())
 
-    cache_key = Cache.build_key("twelvedata", "snapshot", kind)
+
+async def _resolve_snapshot(
+    request: Request,
+    kind: str,
+    yf_method: str,
+    td_method: str,
+) -> dict[str, Any]:
+    """Routing yfinance -> twelvedata avec cache et normalisation."""
+    cache = request.app.state.cache
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    twelvedata = getattr(request.app.state, "twelvedata", None)
+
+    cache_key = Cache.build_key("markets", "snapshot", kind)
     cached = await cache.get(cache_key)
     if cached is not None:
-        return {"source": "twelvedata", "data": cached, "cached": True}
+        return {
+            "source": cached.get("source", "yfinance"),
+            "data": cached.get("data", {}),
+            "cached": True,
+        }
+
+    async def _yf() -> dict | None:
+        if yfsvc is None:
+            return None
+        snap = await getattr(yfsvc, yf_method)()
+        return snap if _has_data(snap) else None
+
+    async def _td() -> dict | None:
+        if twelvedata is None:
+            return None
+        raw = await getattr(twelvedata, td_method)()
+        if not raw:
+            return None
+        normalized = {k: normalize.twelvedata_market_entry(v) for k, v in raw.items()}
+        return normalized if _has_data(normalized) else None
+
+    builders = {"yfinance": _yf, "twelvedata": _td}
+    sources = [
+        (name, builders[name])
+        for name in ROUTING_POLICY["markets_global"]
+        if name in builders
+    ]
 
     started = time.monotonic()
-    data = await getattr(twelvedata, fetch_name)()
-    logger.info("markets/%s twelvedata en %.0fms", kind, (time.monotonic() - started) * 1000)
+    source, data = await try_sources_chain(sources, kind)
+    logger.info(
+        "markets/%s résolu par %s en %.0fms",
+        kind,
+        source,
+        (time.monotonic() - started) * 1000,
+    )
 
-    if isinstance(data, dict) and any(v is not None for v in data.values()):
-        await cache.set(cache_key, data, CACHE_TTL["markets"])
-        return {"source": "twelvedata", "data": data, "cached": False}
-    return {"source": "none", "data": data or {}}
+    if data is None:
+        return {"source": "none", "data": {}}
+
+    payload = {"source": source, "data": data}
+    await cache.set(cache_key, payload, CACHE_TTL["markets"])
+    return {**payload, "cached": False}
 
 
 @router.get("/indices")
 async def indices(request: Request) -> dict[str, Any]:
-    """Snapshot des principaux indices mondiaux."""
-    return await _cached_snapshot(request, "indices", "get_index_snapshot")
+    """Snapshot des principaux indices mondiaux (yfinance prioritaire)."""
+    return await _resolve_snapshot(
+        request, "indices", "get_indices_snapshot", "get_index_snapshot"
+    )
 
 
 @router.get("/forex")
 async def forex(request: Request) -> dict[str, Any]:
-    """Snapshot des principales paires forex."""
-    return await _cached_snapshot(request, "forex", "get_forex_snapshot")
+    """Snapshot des principales paires forex (yfinance prioritaire)."""
+    return await _resolve_snapshot(
+        request, "forex", "get_yfx_snapshot", "get_forex_snapshot"
+    )
 
 
 @router.get("/commodities")
 async def commodities(request: Request) -> dict[str, Any]:
-    """Snapshot des principales matières premières."""
-    return await _cached_snapshot(request, "commodities", "get_commodities_snapshot")
+    """Snapshot des principales matières premières (yfinance prioritaire)."""
+    return await _resolve_snapshot(
+        request, "commodities", "get_ycommodities_snapshot", "get_commodities_snapshot"
+    )
 
 
 @router.get("/ipo-calendar")

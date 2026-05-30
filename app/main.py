@@ -16,6 +16,7 @@ from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.ticker import router as ticker_router
+from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
 from app.services.fmp import FMPService
@@ -50,6 +51,7 @@ async def lifespan(app: FastAPI):
     app.state.twelvedata = TwelveDataClient(
         api_key=config.TWELVEDATA_API_KEY, cache=cache
     )
+    app.state.ecb = EcbClient(cache=cache)
 
     app.state.fx = FXService(cache=cache)
     app.state.portfolio = PortfolioService(
@@ -84,6 +86,7 @@ async def lifespan(app: FastAPI):
     await app.state.finnhub.close()
     await app.state.fred.close()
     await app.state.twelvedata.close()
+    await app.state.ecb.close()
     await app.state.fx.close()
     await close_db()
     await app.state.cache.close()

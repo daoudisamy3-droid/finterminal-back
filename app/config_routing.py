@@ -17,8 +17,9 @@ ROUTING_POLICY: dict[str, list[str]] = {
     "earnings_calendar": ["finnhub", "fmp"],
     # Macro US : FRED uniquement (illimité).
     "macro_us": ["fred"],
-    # Marchés globaux (indices, forex, commodities) : TwelveData.
-    "markets_global": ["twelvedata"],
+    # Marchés globaux (indices, forex, commodities) : yfinance prioritaire
+    # (TwelveData free ne couvre pas les indices), TwelveData en backup.
+    "markets_global": ["yfinance", "twelvedata"],
     # IPO calendar : Finnhub uniquement (gratuit).
     "ipo_calendar": ["finnhub"],
 }

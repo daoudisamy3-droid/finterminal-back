@@ -26,6 +26,7 @@ from app.services import normalize
 from app.services.edgar import EDGARService
 from app.services.fmp import FMPService
 from app.services.yfinance_service import YFinanceService
+from app.utils.ticker_classifier import is_us_ticker as is_us_listed
 
 logger = logging.getLogger(__name__)
 
@@ -487,10 +488,15 @@ async def get_earnings_calendar(
         return await fmp.get_earnings_surprises(symbol)
 
     builders = {"finnhub": _finnhub, "fmp": _fmp}
+    us_listed = is_us_listed(symbol)
+    if not us_listed:
+        logger.info(
+            "routing %s/earnings-calendar : finnhub skipped (non-US ticker)", symbol
+        )
     sources = [
         (name, builders[name])
         for name in ROUTING_POLICY["earnings_calendar"]
-        if name in builders
+        if name in builders and (name != "finnhub" or us_listed)
     ]
     return await _route_chain(symbol, "earnings_calendar", sources)
 
@@ -530,10 +536,13 @@ async def get_news(
         return await twelvedata.get_news(symbol)
 
     builders = {"finnhub": _finnhub, "fmp": _fmp, "twelvedata": _td}
+    us_listed = is_us_listed(symbol)
+    if not us_listed:
+        logger.info("routing %s : finnhub skipped (non-US ticker)", symbol)
     sources = [
         (name, builders[name])
         for name in ROUTING_POLICY["news"]
-        if name in builders
+        if name in builders and (name != "finnhub" or us_listed)
     ]
     return await _route_chain(symbol, "news", sources)
 

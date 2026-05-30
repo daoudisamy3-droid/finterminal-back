@@ -42,7 +42,11 @@ class FredClient:
     def __init__(self, api_key: str | None, cache: Cache) -> None:
         self.api_key = api_key
         self.cache = cache
-        self.client = httpx.AsyncClient(timeout=15.0)
+        # Timeout 30s (lecture) / 10s (connect) : FRED depuis Railway EU peut
+        # dépasser 15s sur la première requête.
+        self.client = httpx.AsyncClient(
+            timeout=httpx.Timeout(30.0, connect=10.0)
+        )
 
     async def close(self) -> None:
         await self.client.aclose()
@@ -67,8 +71,14 @@ class FredClient:
         url = f"{FRED_BASE_URL}{endpoint}"
         try:
             resp = await self.client.get(url, params=full_params)
+        except httpx.TimeoutException as e:
+            raise SourceUnavailableError(
+                "fred", f"timeout 30s ({type(e).__name__}: {e!r})"
+            )
         except httpx.RequestError as e:
-            raise SourceUnavailableError("fred", f"erreur réseau : {e}")
+            raise SourceUnavailableError(
+                "fred", f"erreur réseau {type(e).__name__}: {e!r}"
+            )
 
         if resp.status_code == 429:
             raise RateLimitError("fred")
@@ -97,10 +107,20 @@ class FredClient:
                 "macro",
             )
         except (SourceUnavailableError, RateLimitError) as e:
-            logger.warning("fred observations %s failed: %s", series_id, e)
+            logger.warning(
+                "fred observations %s failed: %s: %s",
+                series_id,
+                type(e).__name__,
+                e,
+            )
             return None
         except Exception as e:  # noqa: BLE001
-            logger.warning("fred observations %s unexpected: %s", series_id, e)
+            logger.warning(
+                "fred observations %s unexpected: %s: %s",
+                series_id,
+                type(e).__name__,
+                str(e) or repr(e),
+            )
             return None
 
     @staticmethod

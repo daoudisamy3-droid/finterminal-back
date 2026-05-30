@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from typing import Any, Awaitable, Callable
 
 from app.exceptions import (
@@ -135,3 +136,51 @@ async def try_sources(
     raise SourceUnavailableError(
         "all", " | ".join(errors) if errors else "Toutes les sources ont échoué"
     )
+
+
+ChainSource = tuple[str, Callable[[], Awaitable[Any]]]
+
+
+async def try_sources_chain(
+    sources: list[ChainSource], symbol: str | None = None
+) -> tuple[str, Any]:
+    """Essaie une liste ORDONNÉE de sources, retourne (nom, data) au 1er succès.
+
+    Chaque source est un tuple (nom, callable async sans argument). Un succès =
+    résultat non None. Si une source lève ou renvoie None, on passe à la suivante.
+    Si toutes échouent, retourne ("none", None) — jamais d'exception remontée.
+    Chaque tentative est loggée en INFO (source, timing ms, succès/échec).
+    """
+    for name, fetch in sources:
+        started = time.monotonic()
+        try:
+            result = await fetch()
+        except (TickerNotFoundError, RateLimitError, SourceUnavailableError, DataIncompleteError) as e:
+            elapsed = (time.monotonic() - started) * 1000
+            logger.info(
+                "routing %s/%s échec en %.0fms : %s", name, symbol, elapsed, e
+            )
+            continue
+        except Exception as e:  # noqa: BLE001
+            elapsed = (time.monotonic() - started) * 1000
+            logger.warning(
+                "routing %s/%s erreur inattendue en %.0fms : %s",
+                name,
+                symbol,
+                elapsed,
+                e,
+            )
+            continue
+
+        elapsed = (time.monotonic() - started) * 1000
+        if result is not None:
+            logger.info(
+                "routing %s/%s succès en %.0fms", name, symbol, elapsed
+            )
+            return name, result
+        logger.info(
+            "routing %s/%s vide en %.0fms, fallback", name, symbol, elapsed
+        )
+
+    logger.info("routing %s : toutes les sources ont échoué", symbol)
+    return "none", None

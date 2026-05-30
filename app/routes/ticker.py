@@ -9,17 +9,20 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import date, timedelta
 from typing import Any, Awaitable, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
+from app.config_routing import ROUTING_POLICY
 from app.exceptions import (
     DataIncompleteError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.routing import is_us_ticker, try_sources
+from app.routing import is_us_ticker, try_sources, try_sources_chain
+from app.services import normalize
 from app.services.edgar import EDGARService
 from app.services.fmp import FMPService
 from app.services.yfinance_service import YFinanceService
@@ -65,6 +68,27 @@ async def _route(
         raise HTTPException(500, f"Erreur interne : {e}")
 
 
+async def _route_chain(
+    symbol: str,
+    family: str,
+    sources: list[tuple[str, Callable[[], Awaitable[Any]]]],
+    empty: Any = None,
+) -> dict[str, Any]:
+    """Routeur multi-source à fallback. Ne lève jamais : data vide + 200 si KO.
+
+    Conserve le format de réponse {source, data, symbol, family}.
+    """
+    name, data = await try_sources_chain(sources, symbol)
+    if data is None:
+        return {
+            "source": "none",
+            "data": [] if empty is None else empty,
+            "symbol": symbol,
+            "family": family,
+        }
+    return {"source": name, "data": data, "symbol": symbol, "family": family}
+
+
 @router.get("/{symbol}/profile")
 async def get_profile(
     symbol: str,
@@ -84,17 +108,37 @@ async def get_profile(
 @router.get("/{symbol}/quote")
 async def get_quote(
     symbol: str,
+    request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Cotation temps réel (ou quasi temps réel)."""
+    """Cotation temps réel. FMP prioritaire, fallback yfinance puis TwelveData.
+
+    Format de réponse FMP préservé quelle que soit la source (normalisation).
+    """
+    symbol = symbol.upper()
     fmp, _, yfsvc = services
-    return await _route(
-        symbol,
-        "quote",
-        fmp_func=lambda s: fmp.get_quote(s),
-        edgar_func=None,
-        yf_func=lambda s: yfsvc.get_info(s),
-    )
+    twelvedata = getattr(request.app.state, "twelvedata", None)
+
+    async def _fmp() -> Any:
+        return await fmp.get_quote(symbol)
+
+    async def _yf() -> Any:
+        info = await yfsvc.get_info(symbol)
+        return normalize.yfinance_quote_to_fmp(info, symbol) or None
+
+    async def _td() -> Any:
+        if twelvedata is None:
+            return None
+        q = await twelvedata.get_quote(symbol)
+        return normalize.twelvedata_quote_to_fmp(q, symbol) or None
+
+    builders = {"fmp": _fmp, "yfinance": _yf, "twelvedata": _td}
+    sources = [
+        (name, builders[name])
+        for name in ROUTING_POLICY["quote"]
+        if name in builders
+    ]
+    return await _route_chain(symbol, "quote", sources)
 
 
 @router.get("/{symbol}/ohlcv")
@@ -418,34 +462,80 @@ async def get_price_target(
 @router.get("/{symbol}/earnings-calendar")
 async def get_earnings_calendar(
     symbol: str,
+    request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Calendrier des résultats."""
-    fmp, _, yfsvc = services
-    return await _route(
-        symbol,
-        "earnings_calendar",
-        fmp_func=lambda s: fmp.get_earnings_surprises(s),
-        edgar_func=None,
-        yf_func=lambda s: yfsvc.get_earnings_dates(s),
-    )
+    """Calendrier des résultats. Finnhub prioritaire (normalisé FMP), FMP en fallback."""
+    symbol = symbol.upper()
+    fmp, _, _ = services
+    finnhub = getattr(request.app.state, "finnhub", None)
+
+    to_date = date.today() + timedelta(days=180)
+    from_date = date.today() - timedelta(days=180)
+
+    async def _finnhub() -> Any:
+        if finnhub is None:
+            return None
+        payload = await finnhub.get_earnings_calendar(
+            from_date.isoformat(), to_date.isoformat(), symbol=symbol
+        )
+        if payload is None:
+            return None
+        return normalize.finnhub_earnings_to_fmp(payload) or None
+
+    async def _fmp() -> Any:
+        return await fmp.get_earnings_surprises(symbol)
+
+    builders = {"finnhub": _finnhub, "fmp": _fmp}
+    sources = [
+        (name, builders[name])
+        for name in ROUTING_POLICY["earnings_calendar"]
+        if name in builders
+    ]
+    return await _route_chain(symbol, "earnings_calendar", sources)
 
 
 @router.get("/{symbol}/news")
 async def get_news(
     symbol: str,
+    request: Request,
     limit: int = Query(20, ge=1, le=100),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """News financières liées au ticker."""
-    fmp, _, yfsvc = services
-    return await _route(
-        symbol,
-        "news",
-        fmp_func=lambda s: fmp.get_news(s, limit=limit),
-        edgar_func=None,
-        yf_func=lambda s: yfsvc.get_news(s),
-    )
+    """News financières. Finnhub prioritaire (normalisé FMP), FMP puis TwelveData."""
+    symbol = symbol.upper()
+    fmp, _, _ = services
+    finnhub = getattr(request.app.state, "finnhub", None)
+    twelvedata = getattr(request.app.state, "twelvedata", None)
+
+    to_date = date.today()
+    from_date = to_date - timedelta(days=30)
+
+    async def _finnhub() -> Any:
+        if finnhub is None:
+            return None
+        items = await finnhub.get_company_news(
+            symbol, from_date.isoformat(), to_date.isoformat()
+        )
+        if items is None:
+            return None
+        return normalize.finnhub_news_to_fmp(items, symbol)[:limit] or None
+
+    async def _fmp() -> Any:
+        return await fmp.get_news(symbol, limit=limit)
+
+    async def _td() -> Any:
+        if twelvedata is None:
+            return None
+        return await twelvedata.get_news(symbol)
+
+    builders = {"finnhub": _finnhub, "fmp": _fmp, "twelvedata": _td}
+    sources = [
+        (name, builders[name])
+        for name in ROUTING_POLICY["news"]
+        if name in builders
+    ]
+    return await _route_chain(symbol, "news", sources)
 
 
 @router.get("/{symbol}/filings")

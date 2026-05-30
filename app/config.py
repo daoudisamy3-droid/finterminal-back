@@ -26,6 +26,15 @@ SEC_TICKERS_URL: str = "https://www.sec.gov/files/company_tickers.json"
 
 REDIS_URL: str | None = os.getenv("REDIS_URL") or None
 
+FINNHUB_API_KEY: str | None = os.getenv("FINNHUB_API_KEY") or None
+FINNHUB_BASE_URL: str = "https://finnhub.io/api/v1"
+
+FRED_API_KEY: str | None = os.getenv("FRED_API_KEY") or None
+FRED_BASE_URL: str = "https://api.stlouisfed.org/fred"
+
+TWELVEDATA_API_KEY: str | None = os.getenv("TWELVEDATA_API_KEY") or None
+TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
+
 FMP_RATE_LIMIT_PER_SEC: int = 5
 SEC_RATE_LIMIT_PER_SEC: int = 8
 
@@ -39,6 +48,10 @@ CACHE_TTL: dict[str, int] = {
     "news": 3600,
     "cik_mapping": 86400,
     "analyst_grades": 43200,
+    "macro": 21600,
+    "markets": 300,
+    "ipo_calendar": 3600,
+    "earnings_calendar": 3600,
 }
 
 if FMP_API_KEY is None:
@@ -47,3 +60,9 @@ if SEC_EDGAR_USER_AGENT is None:
     logger.warning("SEC EDGAR désactivé : SEC_EDGAR_USER_AGENT absent")
 if REDIS_URL is None:
     logger.warning("Cache désactivé : REDIS_URL absente")
+if FINNHUB_API_KEY is None:
+    logger.warning("Finnhub désactivé : clé API absente")
+if FRED_API_KEY is None:
+    logger.warning("FRED désactivé : clé API absente")
+if TWELVEDATA_API_KEY is None:
+    logger.warning("TwelveData désactivé : clé API absente")

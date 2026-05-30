@@ -1,0 +1,24 @@
+"""Politiques de routing par famille de données. Ordre = priorité décroissante.
+
+Sert au routeur multi-source (`try_sources_chain`). Chaque famille liste les
+sources à essayer dans l'ordre ; on retourne dès qu'une source répond.
+"""
+
+from __future__ import annotations
+
+ROUTING_POLICY: dict[str, list[str]] = {
+    # News : Finnhub d'abord (qualité supérieure), FMP en backup, TwelveData en dernier.
+    "news": ["finnhub", "fmp", "twelvedata"],
+    # Quote : FMP prioritaire (format historique attendu par le front), backups en plus.
+    "quote": ["fmp", "yfinance", "twelvedata"],
+    # OHLCV daily : FMP prioritaire (déjà câblé), yfinance et TwelveData en backup.
+    "ohlcv_daily": ["fmp", "yfinance", "twelvedata"],
+    # Earnings calendar : Finnhub meilleur que FMP (couverture mondiale).
+    "earnings_calendar": ["finnhub", "fmp"],
+    # Macro US : FRED uniquement (illimité).
+    "macro_us": ["fred"],
+    # Marchés globaux (indices, forex, commodities) : TwelveData.
+    "markets_global": ["twelvedata"],
+    # IPO calendar : Finnhub uniquement (gratuit).
+    "ipo_calendar": ["finnhub"],
+}

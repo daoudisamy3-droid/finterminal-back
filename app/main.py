@@ -11,12 +11,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
+from app.routes.health import router as health_router
+from app.routes.macro import router as macro_router
+from app.routes.markets import router as markets_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.ticker import router as ticker_router
 from app.services.edgar import EDGARService
+from app.services.finnhub import FinnhubClient
 from app.services.fmp import FMPService
+from app.services.fred import FredClient
 from app.services.fx import FXService
 from app.services.portfolio_service import PortfolioService
+from app.services.twelvedata import TwelveDataClient
 from app.services.yfinance_service import YFinanceService
 
 logging.basicConfig(
@@ -39,23 +45,45 @@ async def lifespan(app: FastAPI):
     )
     app.state.yfinance = YFinanceService(cache=cache)
 
+    app.state.finnhub = FinnhubClient(api_key=config.FINNHUB_API_KEY, cache=cache)
+    app.state.fred = FredClient(api_key=config.FRED_API_KEY, cache=cache)
+    app.state.twelvedata = TwelveDataClient(
+        api_key=config.TWELVEDATA_API_KEY, cache=cache
+    )
+
     app.state.fx = FXService(cache=cache)
     app.state.portfolio = PortfolioService(
         cache=cache, fx=app.state.fx, yfinance=app.state.yfinance
     )
     await init_db()
 
+    for name, present in (
+        ("finnhub", config.FINNHUB_API_KEY is not None),
+        ("fred", config.FRED_API_KEY is not None),
+        ("twelvedata", config.TWELVEDATA_API_KEY is not None),
+    ):
+        if not present:
+            logger.warning("%s désactivé : clé API absente", name)
+
     logger.info(
-        "FinTerminal Backend démarré (fmp=%s, edgar=%s, cache=%s)",
+        "FinTerminal Backend démarré (fmp=%s, yfinance=%s, edgar=%s, cache=%s, "
+        "finnhub=%s, fred=%s, twelvedata=%s)",
         config.FMP_API_KEY is not None,
+        True,
         config.SEC_EDGAR_USER_AGENT is not None,
         cache.enabled,
+        config.FINNHUB_API_KEY is not None,
+        config.FRED_API_KEY is not None,
+        config.TWELVEDATA_API_KEY is not None,
     )
     yield
 
     await app.state.fmp.close()
     await app.state.edgar.close()
     await app.state.yfinance.close()
+    await app.state.finnhub.close()
+    await app.state.fred.close()
+    await app.state.twelvedata.close()
     await app.state.fx.close()
     await close_db()
     await app.state.cache.close()
@@ -78,6 +106,9 @@ app.add_middleware(
 
 app.include_router(ticker_router)
 app.include_router(portfolio_router)
+app.include_router(macro_router)
+app.include_router(markets_router)
+app.include_router(health_router)
 
 
 @app.get("/")

@@ -5,6 +5,7 @@ Module 100% séparé : ne touche pas au router ticker existant.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import date
 from typing import Any
@@ -14,9 +15,18 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.cache import Cache
+from app.config import CACHE_TTL
+from app.config_portfolio import (
+    commodity_display_name,
+    get_commodities_for_ticker,
+    get_index_for_ticker,
+    index_display_name,
+)
 from app.db.database import get_db
 from app.db.models import Transaction
 from app.services.fx import FXService
+from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService
 
@@ -208,3 +218,85 @@ async def get_fx_eurusd(fx: FXService = Depends(get_fx)) -> dict[str, Any]:
         "rate": eurusd,
         "usd_to_eur": FXService.usd_to_eur_rate(eurusd),
     }
+
+
+@router.get("/macro-context")
+async def macro_context(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Croise positions ouvertes × indices de référence × commodities corrélées.
+
+    Mapping configurable dans `app/config_portfolio.py`. Si une position n'a
+    pas de mapping, `index_ref` vaut null et `commodities` est vide (pas de crash).
+    Cache Redis 5 min.
+    """
+    cache = request.app.state.cache
+    yfinance = request.app.state.yfinance
+
+    cache_key = Cache.build_key("portfolio", "macro_context")
+    cached = await cache.get(cache_key)
+    if cached is not None:
+        return cached
+
+    result = await db.execute(select(Transaction).order_by(Transaction.date))
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    computed = compute_positions(transactions)
+
+    # Collecte des tickers à interroger pour parallélisation.
+    unique_tickers: set[str] = set()
+    mappings: list[tuple[dict, str | None, list[str]]] = []
+    for pos in computed["open_positions"]:
+        ticker = pos["ticker"]
+        idx = get_index_for_ticker(ticker)
+        coms = get_commodities_for_ticker(ticker)
+        if idx:
+            unique_tickers.add(idx)
+        unique_tickers.update(coms)
+        mappings.append((pos, idx, coms))
+
+    ordered = sorted(unique_tickers)
+    quotes = await asyncio.gather(
+        *(yfinance.get_yahoo_quote(t) for t in ordered),
+        return_exceptions=True,
+    )
+    quote_map: dict[str, dict | None] = {}
+    for ticker, q in zip(ordered, quotes):
+        quote_map[ticker] = None if isinstance(q, Exception) else q
+
+    def _summarize(symbol: str, name: str, quote: dict | None) -> dict | None:
+        if not quote:
+            return None
+        return {
+            "symbol": symbol,
+            "name": name,
+            "price": quote.get("price"),
+            "percent_change": quote.get("percent_change"),
+        }
+
+    positions_with_index: list[dict[str, Any]] = []
+    for pos, idx, coms in mappings:
+        index_ref = (
+            _summarize(idx, index_display_name(idx), quote_map.get(idx))
+            if idx
+            else None
+        )
+        commodities: list[dict] = []
+        for ct in coms:
+            summary = _summarize(
+                ct, commodity_display_name(ct), quote_map.get(ct)
+            )
+            if summary is not None:
+                commodities.append(summary)
+        positions_with_index.append(
+            {
+                "ticker": pos["ticker"],
+                "company": pos.get("company"),
+                "currency": pos.get("currency"),
+                "index_ref": index_ref,
+                "commodities": commodities,
+            }
+        )
+
+    payload = {"positions_with_index": positions_with_index}
+    await cache.set(cache_key, payload, CACHE_TTL["markets"])
+    return payload

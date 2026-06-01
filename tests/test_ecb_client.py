@@ -75,17 +75,32 @@ def test_http_error_returns_none():
 
 
 def test_dashboard_partial_failure():
-    main_rate_payload = _sdmx_response([("2026-04-15", 4.50)])
+    main_rate_payload = _sdmx_response(
+        [
+            ("2025-04-15", 3.50),
+            ("2025-10-15", 3.00),
+            ("2026-01-15", 2.50),
+            ("2026-04-15", 4.50),
+        ]
+    )
 
     def handler(request: httpx.Request) -> httpx.Response:
-        # MainRate (FM/D...) répond OK, les autres renvoient 500.
         if request.url.path.endswith("MRR_FR.LEV"):
             return httpx.Response(200, json=main_rate_payload)
         return httpx.Response(500, json={})
 
     c = _client(handler)
     dash = _run(c.get_macro_dashboard_eu())
-    assert dash["ecb_main_rate"] == {"value": 4.50, "date": "2026-04-15"}
     assert dash["hicp"] is None
     assert dash["gdp_eur"] is None
     assert set(dash.keys()) == {k.lower() for k in EcbClient.SERIES}
+    enriched = dash["ecb_main_rate"]
+    assert enriched is not None
+    assert enriched["value"] == 4.50
+    assert enriched["date"] == "2026-04-15"
+    # rate-like : change_*_pct doit être null
+    assert enriched["change_1y_pct"] is None
+    # value_1y_ago doit retrouver 3.50 (avril 2025)
+    assert enriched["value_1y_ago"] == 3.50
+    assert enriched["change_1y_abs"] == 1.0
+    assert "history_12mo" in enriched

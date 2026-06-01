@@ -9,16 +9,31 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import date
 from typing import Any
 
 import httpx
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.services.macro_enrichment import (
+    build_enriched_indicator,
+    parse_ecb_period,
+)
 
 logger = logging.getLogger(__name__)
 
 _ECB_BASE_URL = "https://data-api.ecb.europa.eu/service/data"
+
+# Séries dont la valeur est déjà un taux / % / spread : variation en points
+# uniquement (pas de change_*_pct). Seul HICP n'est pas rate-like.
+_RATE_LIKE_SERIES_ECB: set[str] = {
+    "ECB_MAIN_RATE",
+    "GDP_EUR",
+    "UNEMPLOYMENT_EUR",
+    "EURIBOR_3M",
+    "ESTR",
+}
 
 
 class EcbClient:
@@ -172,14 +187,82 @@ class EcbClient:
             await self.cache.set(cache_key, payload, CACHE_TTL["macro"])
         return payload
 
+    async def get_series_history(
+        self, series_key: str, last_n: int = 400
+    ) -> list[tuple[date, float]] | None:
+        """Historique parsé (date, value) trié ASC, filtré non-null. None si KO."""
+        full = self.SERIES.get(series_key.upper())
+        if full is None:
+            return None
+        cache_key = Cache.build_key("ecb", "history", f"{series_key}:{last_n}")
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            try:
+                return [(date.fromisoformat(d), float(v)) for d, v in cached]
+            except (ValueError, TypeError):
+                pass
+
+        payload = await self._fetch_raw(full, last_n=last_n)
+        if not payload:
+            return None
+        try:
+            dataset = payload["dataSets"][0]
+            series_map = dataset.get("series", {})
+            if not series_map:
+                return None
+            series = next(iter(series_map.values()))
+            observations = series.get("observations", {})
+            time_dim = (
+                payload.get("structure", {})
+                .get("dimensions", {})
+                .get("observation", [])
+            )
+            time_values = time_dim[0].get("values", []) if time_dim else []
+        except (KeyError, IndexError, StopIteration, TypeError):
+            return None
+
+        history: list[tuple[date, float]] = []
+        for k, entry in observations.items():
+            if not entry:
+                continue
+            v = entry[0]
+            if v is None:
+                continue
+            try:
+                idx = int(k)
+            except (ValueError, TypeError):
+                continue
+            if not (0 <= idx < len(time_values)):
+                continue
+            period = parse_ecb_period(time_values[idx].get("id"))
+            if period is None:
+                continue
+            try:
+                history.append((period, float(v)))
+            except (ValueError, TypeError):
+                continue
+        history.sort(key=lambda x: x[0])
+        if history:
+            await self.cache.set(
+                cache_key,
+                [[d.isoformat(), v] for d, v in history],
+                CACHE_TTL["macro"],
+            )
+        return history or None
+
     async def get_macro_dashboard_eu(self) -> dict[str, Any]:
-        """Dernières valeurs des séries clés zone euro (parallélisé)."""
+        """Dashboard zone euro enrichi : valeurs courantes + 3mo/6mo/1y + history 12 mois."""
         keys = list(self.SERIES.keys())
         results = await asyncio.gather(
-            *(self.get_series_latest(k) for k in keys),
+            *(self.get_series_history(k) for k in keys),
             return_exceptions=True,
         )
         out: dict[str, Any] = {}
         for k, r in zip(keys, results):
-            out[k.lower()] = None if isinstance(r, Exception) else r
+            if isinstance(r, Exception) or not r:
+                out[k.lower()] = None
+                continue
+            out[k.lower()] = build_enriched_indicator(
+                r, is_rate_like=(k in _RATE_LIKE_SERIES_ECB)
+            )
         return out

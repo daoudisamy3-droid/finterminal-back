@@ -8,8 +8,11 @@ Règles invariantes (consigne) :
 - Le signal n'agrège QUE les trades open-market (purchase/sale = codes P/S).
 - Grants, exercices d'options, gifts, retenues fiscales sont EXCLUS du signal.
 - Signal primaire sur les `shares` (toujours présentes), value en corroboration.
-- `price` manquant → `value` = None (zéro-défaut interdit).
-- ACCUMULATION si net_shares > 0 ; DISTRIBUTION si < 0 ; NEUTRE si == 0 ou pas de trade.
+- `price` manquant sur une transaction → `value` = None (zéro-défaut interdit).
+- Côté sans aucune transaction → `value` = 0 (vrai zéro, distinct du cas "prix inconnu").
+- Seuil de matérialité : verdict NEUTRE forcé si moins de MIN_DISTINCT_INSIDERS
+  insiders distincts ont tradé dans la fenêtre (anti-bruit "1 director").
+- ACCUMULATION si net_shares > 0 ; DISTRIBUTION si < 0 ; NEUTRE sinon.
 """
 
 from __future__ import annotations
@@ -21,6 +24,9 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 OPEN_MARKET_TYPES = {"purchase", "sale"}
+
+# Seuil de matérialité : moins de N insiders distincts → NEUTRE forcé.
+MIN_DISTINCT_INSIDERS = 2
 
 
 def _coerce_shares(raw: Any) -> int:
@@ -111,16 +117,36 @@ def extract_market_transactions(form4: Any, insider: str | None) -> list[dict]:
     return out
 
 
+def _aggregate_value(side_transactions: list[dict]) -> float | None:
+    """Somme des `value` d'un côté (purchases ou sales).
+
+    Sémantique :
+    - Liste vide (aucune transaction de ce côté) → 0.0 (vrai zéro, pas None).
+    - Au moins une transaction dont `value` est None (prix manquant) → None.
+    - Sinon → somme.
+    """
+    if not side_transactions:
+        return 0.0
+    values = [t.get("value") for t in side_transactions]
+    if any(v is None for v in values):
+        return None
+    return float(sum(values))
+
+
 def compute_smart_money_signal(
     transactions: list[dict],
     filings_count: int,
     filings_failed: int,
+    window_truncated: bool = False,
 ) -> dict:
-    """Agrège les transactions open-market en un signal {verdict, agrégats bruts}.
+    """Agrège les transactions open-market en signal {verdict, verdict_reason, agrégats}.
 
     `transactions` doit déjà être filtré open-market (type ∈ {purchase, sale}).
-    Tolère les champs `price`/`value` à None : ils ne sont pas comptés comme 0.
-    `value_*` reste None si AU MOINS UNE transaction du côté concerné a price manquant.
+    - `value_*` = 0 si aucune transaction de ce côté ; None si une transaction a
+      `value` manquant ; somme sinon.
+    - `net_value` calculable dès que les deux côtés sont non-None.
+    - Verdict NEUTRE forcé si `distinct_insiders < MIN_DISTINCT_INSIDERS`
+      (seuil de matérialité anti-"1 director").
     """
     open_market = [t for t in transactions if t.get("type") in OPEN_MARKET_TYPES]
 
@@ -130,21 +156,15 @@ def compute_smart_money_signal(
     shares_acquired = sum(int(t.get("shares") or 0) for t in purchases)
     shares_disposed = sum(int(t.get("shares") or 0) for t in sales)
 
-    vals_a = [t.get("value") for t in purchases]
-    vals_d = [t.get("value") for t in sales]
-    value_acquired = (
-        sum(v for v in vals_a)
-        if vals_a and all(v is not None for v in vals_a)
-        else None
-    )
-    value_disposed = (
-        sum(v for v in vals_d)
-        if vals_d and all(v is not None for v in vals_d)
-        else None
-    )
+    value_acquired = _aggregate_value(purchases)
+    value_disposed = _aggregate_value(sales)
 
     buyers = {t.get("insider") for t in purchases if t.get("insider")}
     sellers = {t.get("insider") for t in sales if t.get("insider")}
+    distinct_insiders_set = {
+        t.get("insider") for t in open_market if t.get("insider")
+    }
+    distinct_insiders = len(distinct_insiders_set)
 
     net_shares = shares_acquired - shares_disposed
     if value_acquired is not None and value_disposed is not None:
@@ -154,12 +174,19 @@ def compute_smart_money_signal(
 
     if not open_market:
         verdict = "NEUTRE"
+        verdict_reason = "no_market_trades"
+    elif distinct_insiders < MIN_DISTINCT_INSIDERS:
+        verdict = "NEUTRE"
+        verdict_reason = "insufficient_breadth"
     elif net_shares > 0:
         verdict = "ACCUMULATION"
+        verdict_reason = "net_buying"
     elif net_shares < 0:
         verdict = "DISTRIBUTION"
+        verdict_reason = "net_selling"
     else:
         verdict = "NEUTRE"
+        verdict_reason = "balanced"
 
     dates = [t.get("date") for t in open_market if t.get("date")]
     window_start = min(dates) if dates else None
@@ -167,6 +194,7 @@ def compute_smart_money_signal(
 
     return {
         "verdict": verdict,
+        "verdict_reason": verdict_reason,
         "net_shares": net_shares,
         "net_value": net_value,
         "shares_acquired": shares_acquired,
@@ -175,9 +203,11 @@ def compute_smart_money_signal(
         "value_disposed": value_disposed,
         "n_buyers": len(buyers),
         "n_sellers": len(sellers),
+        "distinct_insiders": distinct_insiders,
         "zero_sells_flag": shares_disposed == 0,
         "window_start": window_start,
         "window_end": window_end,
+        "window_truncated": window_truncated,
         "filings_count": filings_count,
         "filings_failed": filings_failed,
     }

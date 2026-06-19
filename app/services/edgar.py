@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+from datetime import date, timedelta
 from typing import Any
 
 import httpx
@@ -172,22 +173,31 @@ class EDGARService:
     # N'altère PAS le pipeline httpx ci-dessus.
     # ------------------------------------------------------------------
 
-    _SMART_MONEY_HARD_CAP = 100
+    # Garde-fou perf/rate-limit : nombre max de Form 4 effectivement .obj()-parsés
+    # (les plus récents d'abord). Cap appliqué APRÈS le filtre date.
+    _SMART_MONEY_MAX_FILINGS = 50
+
+    # Bornes du paramètre `window_days` (validé côté route, ici en défense en profondeur).
+    _WINDOW_DAYS_MIN = 1
+    _WINDOW_DAYS_MAX = 730
 
     async def get_smart_money(
-        self, symbol: str, max_filings: int = 40
+        self, symbol: str, window_days: int = 180
     ) -> dict[str, Any]:
-        """Agrège les N Form 4 les plus récents en signal Smart Money.
+        """Form 4 dans la fenêtre `window_days` (par défaut 180j) → signal Smart Money.
 
-        Cache 6h sur (symbol, N). edgartools est synchrone : exécuté dans un
-        thread via asyncio.to_thread (= run_in_executor).
+        Sélection métadonnées via `filing_date="YYYY-MM-DD:"` (cheap, aucun `.obj()`),
+        tri DESC, cap dur `_SMART_MONEY_MAX_FILINGS` sur les plus récents. Cache 6h
+        par (symbol, window_days). edgartools sync → asyncio.to_thread.
         """
         if not os.environ.get("EDGAR_IDENTITY"):
             raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
 
-        max_filings = max(1, min(int(max_filings), self._SMART_MONEY_HARD_CAP))
+        window_days = max(
+            self._WINDOW_DAYS_MIN, min(int(window_days), self._WINDOW_DAYS_MAX)
+        )
         cache_key = Cache.build_key(
-            "edgar", "smart_money", f"{symbol.upper()}:{max_filings}"
+            "edgar", "smart_money", f"{symbol.upper()}:w{window_days}"
         )
         cached = await self.cache.get(cache_key)
         if cached is not None:
@@ -195,7 +205,10 @@ class EDGARService:
 
         try:
             result = await asyncio.to_thread(
-                _fetch_smart_money_sync, symbol.upper(), max_filings
+                _fetch_smart_money_sync,
+                symbol.upper(),
+                window_days,
+                self._SMART_MONEY_MAX_FILINGS,
             )
         except TickerNotFoundError:
             raise
@@ -217,8 +230,10 @@ class EDGARService:
         return result
 
 
-def _fetch_smart_money_sync(symbol: str, max_filings: int) -> dict[str, Any]:
-    """Bloc synchrone exécuté en thread : fetch borné + extraction Form4."""
+def _fetch_smart_money_sync(
+    symbol: str, window_days: int, max_filings: int
+) -> dict[str, Any]:
+    """Bloc synchrone exécuté en thread : filtre date métadonnées + cap + extraction."""
     from edgar import Company  # import local : ne charge pas edgartools au boot.
 
     company = Company(symbol)
@@ -226,9 +241,26 @@ def _fetch_smart_money_sync(symbol: str, max_filings: int) -> dict[str, Any]:
     if not cik:
         raise TickerNotFoundError()
 
-    filings = company.get_filings(form="4")
+    cutoff = (date.today() - timedelta(days=window_days)).isoformat()
+    # Filtre date AU NIVEAU MÉTADONNÉES (pyarrow), pas de .obj() ici. Format
+    # documenté dans edgar/dates.py : "YYYY-MM-DD:" = range ouvert à droite.
+    filings = company.get_filings(form="4", filing_date=f"{cutoff}:")
     if filings is None:
         raise SourceUnavailableError("edgar", "get_filings returned None")
+
+    # Tri DESC explicite (format pyarrow utilisé par edgartools en interne).
+    try:
+        filings = filings.sort_by([("filing_date", "descending")])
+    except Exception as e:  # noqa: BLE001
+        # sort_by indisponible → on continue avec l'ordre natif (best-effort).
+        logger.debug("edgar sort_by descending échec : %s", e)
+
+    try:
+        total_in_window = len(filings)
+    except TypeError:
+        total_in_window = 0
+
+    window_truncated = total_in_window > max_filings
 
     if hasattr(filings, "head"):
         bounded = filings.head(max_filings)
@@ -237,7 +269,9 @@ def _fetch_smart_money_sync(symbol: str, max_filings: int) -> dict[str, Any]:
     filings_list = list(bounded)
 
     if not filings_list:
-        empty_signal = compute_smart_money_signal([], 0, 0)
+        empty_signal = compute_smart_money_signal(
+            [], filings_count=0, filings_failed=0, window_truncated=False
+        )
         return {"transactions": [], "signal": empty_signal}
 
     transactions: list[dict] = []
@@ -269,5 +303,6 @@ def _fetch_smart_money_sync(symbol: str, max_filings: int) -> dict[str, Any]:
         transactions,
         filings_count=len(filings_list),
         filings_failed=failed,
+        window_truncated=window_truncated,
     )
     return {"transactions": transactions, "signal": signal}

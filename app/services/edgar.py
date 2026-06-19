@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 from typing import Any
 
 import httpx
@@ -25,6 +26,10 @@ from app.exceptions import (
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
+)
+from app.services.edgar_smart_money import (
+    compute_smart_money_signal,
+    extract_market_transactions,
 )
 
 logger = logging.getLogger(__name__)
@@ -161,3 +166,108 @@ class EDGARService:
         return await self._get(
             url, "filings_search", f"{symbol}:{query}", "filings"
         )
+
+    # ------------------------------------------------------------------
+    # Smart Money (Form 4) — 1er usage edgartools en prod.
+    # N'altère PAS le pipeline httpx ci-dessus.
+    # ------------------------------------------------------------------
+
+    _SMART_MONEY_HARD_CAP = 100
+
+    async def get_smart_money(
+        self, symbol: str, max_filings: int = 40
+    ) -> dict[str, Any]:
+        """Agrège les N Form 4 les plus récents en signal Smart Money.
+
+        Cache 6h sur (symbol, N). edgartools est synchrone : exécuté dans un
+        thread via asyncio.to_thread (= run_in_executor).
+        """
+        if not os.environ.get("EDGAR_IDENTITY"):
+            raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
+
+        max_filings = max(1, min(int(max_filings), self._SMART_MONEY_HARD_CAP))
+        cache_key = Cache.build_key(
+            "edgar", "smart_money", f"{symbol.upper()}:{max_filings}"
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        try:
+            result = await asyncio.to_thread(
+                _fetch_smart_money_sync, symbol.upper(), max_filings
+            )
+        except TickerNotFoundError:
+            raise
+        except SourceUnavailableError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "edgar smart_money %s failed: %s: %s",
+                symbol,
+                type(e).__name__,
+                e,
+            )
+            raise SourceUnavailableError(
+                "edgar",
+                f"smart_money failed: {type(e).__name__}: {e}",
+            )
+
+        await self.cache.set(cache_key, result, CACHE_TTL["smart_money"])
+        return result
+
+
+def _fetch_smart_money_sync(symbol: str, max_filings: int) -> dict[str, Any]:
+    """Bloc synchrone exécuté en thread : fetch borné + extraction Form4."""
+    from edgar import Company  # import local : ne charge pas edgartools au boot.
+
+    company = Company(symbol)
+    cik = getattr(company, "cik", None)
+    if not cik:
+        raise TickerNotFoundError()
+
+    filings = company.get_filings(form="4")
+    if filings is None:
+        raise SourceUnavailableError("edgar", "get_filings returned None")
+
+    if hasattr(filings, "head"):
+        bounded = filings.head(max_filings)
+    else:
+        bounded = filings[:max_filings]
+    filings_list = list(bounded)
+
+    if not filings_list:
+        empty_signal = compute_smart_money_signal([], 0, 0)
+        return {"transactions": [], "signal": empty_signal}
+
+    transactions: list[dict] = []
+    failed = 0
+    for filing in filings_list:
+        try:
+            form4 = filing.obj()
+            if form4 is None:
+                failed += 1
+                continue
+            insider = getattr(form4, "insider_name", None) or None
+            transactions.extend(extract_market_transactions(form4, insider))
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            logger.warning(
+                "edgar form4.obj() failed for %s: %s: %s",
+                symbol,
+                type(e).__name__,
+                e,
+            )
+
+    if failed == len(filings_list):
+        raise SourceUnavailableError(
+            "edgar",
+            f"All {failed} Form 4 filings failed to parse for {symbol}",
+        )
+
+    signal = compute_smart_money_signal(
+        transactions,
+        filings_count=len(filings_list),
+        filings_failed=failed,
+    )
+    return {"transactions": transactions, "signal": signal}

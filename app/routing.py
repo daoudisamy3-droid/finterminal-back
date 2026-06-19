@@ -47,7 +47,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "fundamentals_long": [],
     "ratios": ["yfinance"],
     "analyst_estimates": ["yfinance"],
-    "insiders": ["yfinance"],
+    "insiders": [],
     "holders": ["yfinance"],
     "dividends_splits": ["yfinance"],
     "earnings_calendar": ["yfinance"],

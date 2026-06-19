@@ -325,18 +325,19 @@ async def get_earnings_surprises(
 @router.get("/{symbol}/insiders")
 async def get_insiders(
     symbol: str,
-    n: int = Query(40, ge=1, le=100),
+    window_days: int = Query(180, ge=1, le=730),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Transactions d'initiés. Edgar/Form 4 Smart Money est primaire (signal calculé
-    en interne) ; FMP/yfinance restent en fallback si edgar échoue (identité absente,
-    parsing total fail). Non-US → 503 (routing vide)."""
+    en interne sur la fenêtre `window_days`, défaut 180j). FMP/yfinance restent en
+    fallback si edgar échoue (identité absente, parsing total fail).
+    Non-US → 503 (routing vide)."""
     fmp, edgar, yfsvc = services
     return await _route(
         symbol,
         "insiders",
         fmp_func=lambda s: fmp.get_insider_trading(s),
-        edgar_func=lambda s: edgar.get_smart_money(s, max_filings=n),
+        edgar_func=lambda s: edgar.get_smart_money(s, window_days=window_days),
         yf_func=lambda s: yfsvc.get_insider_transactions(s),
     )
 

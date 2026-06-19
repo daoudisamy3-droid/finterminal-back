@@ -328,8 +328,9 @@ async def get_insiders(
     n: int = Query(40, ge=1, le=100),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Transactions d'initiés. Edgar/Form 4 Smart Money expose un signal calculé
-    en interne ; FMP/yfinance restent en fallback. Non-US → 503 (routing vide)."""
+    """Transactions d'initiés. Edgar/Form 4 Smart Money est primaire (signal calculé
+    en interne) ; FMP/yfinance restent en fallback si edgar échoue (identité absente,
+    parsing total fail). Non-US → 503 (routing vide)."""
     fmp, edgar, yfsvc = services
     return await _route(
         symbol,

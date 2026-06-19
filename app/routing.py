@@ -30,7 +30,7 @@ _US_ROUTING: dict[str, list[str]] = {
     "fundamentals_long": ["edgar", "fmp"],
     "ratios": ["fmp", "yfinance"],
     "analyst_estimates": ["fmp", "yfinance"],
-    "insiders": ["fmp", "edgar", "yfinance"],
+    "insiders": ["edgar", "fmp", "yfinance"],
     "holders": ["fmp", "edgar", "yfinance"],
     "dividends_splits": ["fmp", "yfinance"],
     "earnings_calendar": ["fmp", "yfinance"],

@@ -246,6 +246,18 @@ class FMPService:
             symbol,
         )
 
+    async def get_institutional_positions_summary(
+        self, symbol: str, year: int, quarter: int
+    ) -> Any:
+        """Agrégat 13F pour un trimestre donné. Lève DataIncomplete si liste vide."""
+        return await self._get(
+            "/stable/institutional-ownership/symbol-positions-summary",
+            {"symbol": symbol, "year": year, "quarter": quarter},
+            f"institutional_positions_summary_{year}_{quarter}",
+            "holders",
+            symbol,
+        )
+
     async def get_news(self, symbol: str, limit: int = 20) -> Any:
         return await self._get(
             "/stable/news/stock",

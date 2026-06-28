@@ -49,6 +49,7 @@ CACHE_TTL: dict[str, int] = {
     "cik_mapping": 86400,
     "analyst_grades": 43200,
     "smart_money": 21600,
+    "holders": 604800,
     "macro": 21600,
     "markets": 300,
     "ipo_calendar": 3600,

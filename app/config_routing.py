@@ -22,4 +22,8 @@ ROUTING_POLICY: dict[str, list[str]] = {
     "markets_global": ["yfinance", "twelvedata"],
     # IPO calendar : Finnhub uniquement (gratuit).
     "ipo_calendar": ["finnhub"],
+    # Holders 13F : FMP agrégat primaire (positions-summary), yfinance fallback
+    # pour l'agrégat ET source unique du top détenteurs. US-only (couverture SEC).
+    # Politique consommée directement par app.services.holders (pas via try_sources_chain).
+    "holders": ["fmp", "yfinance"],
 }

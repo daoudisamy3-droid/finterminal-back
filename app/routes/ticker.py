@@ -25,6 +25,7 @@ from app.routing import is_us_ticker, try_sources, try_sources_chain
 from app.services import normalize
 from app.services.edgar import EDGARService
 from app.services.fmp import FMPService
+from app.services.holders import get_holders as fetch_holders
 from app.services.yfinance_service import YFinanceService
 from app.utils.ticker_classifier import is_us_ticker as is_us_listed
 
@@ -345,40 +346,24 @@ async def get_insiders(
 @router.get("/{symbol}/holders")
 async def get_holders(
     symbol: str,
+    request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Composite {institutional, mutualfund, major} des détenteurs."""
-    fmp, _, yfsvc = services
-
-    async def _fmp_holders(s: str) -> dict[str, Any]:
-        inst = await fmp.get_institutional_holders(s)
-        return {"institutional": inst, "mutualfund": None, "major": None}
-
-    async def _yf_holders(s: str) -> dict[str, Any]:
-        results = await asyncio.gather(
-            yfsvc.get_institutional_holders(s),
-            yfsvc.get_mutualfund_holders(s),
-            yfsvc.get_major_holders(s),
-            return_exceptions=True,
+    """Holders v1 : agrégat institutionnel FMP (13F) + signal breadth QoQ
+    in-house + top détenteurs yfinance. Gate US-only (couverture SEC 13F).
+    Cache Redis 7j. Format ExpandableCalc-friendly (source par champ).
+    """
+    if not is_us_ticker(symbol):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Signal holders indisponible pour les tickers non-US "
+                "(couverture SEC 13F US uniquement)"
+            ),
         )
-        inst, mut, maj = results
-
-        def _ok(x: Any) -> Any:
-            return None if isinstance(x, Exception) else x
-
-        return {
-            "institutional": _ok(inst),
-            "mutualfund": _ok(mut),
-            "major": _ok(maj),
-        }
-
-    return await _route(
-        symbol,
-        "holders",
-        fmp_func=_fmp_holders,
-        edgar_func=None,
-        yf_func=_yf_holders,
-    )
+    fmp, _, yfsvc = services
+    cache = request.app.state.cache
+    return await fetch_holders(symbol, cache, fmp, yfsvc)
 
 
 @router.get("/{symbol}/dividends-splits")

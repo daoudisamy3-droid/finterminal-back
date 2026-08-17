@@ -6,6 +6,12 @@ from typing import Any, Callable
 
 import httpx
 
+# Charge .env avant tout import applicatif : `app.db.database` lit DATABASE_URL
+# au moment de l'import. Sans ça, l'ordre d'import des modules de test décide
+# si l'engine est configuré, et les tests passent ou échouent selon l'ordre des
+# arguments passés à pytest.
+from app import config  # noqa: E402,F401
+
 
 class FakeCache:
     """Cache no-op : get renvoie toujours None, set ignore."""

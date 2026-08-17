@@ -13,13 +13,28 @@ from datetime import date, timedelta
 from typing import Any, Awaitable, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy import case, func, literal, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config_routing import ROUTING_POLICY
+from app.db.database import get_db
+from app.db.models import Universe
 from app.exceptions import (
     DataIncompleteError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
+)
+from app.models.responses import ErrorResponse
+from app.models.universe import (
+    LIST_COLUMNS,
+    PEERS_MAX,
+    SYMBOL_ORDER,
+    UNIVERSE_SOURCE,
+    WHITELIST_MIC_US,
+    PeersResponse,
+    read_snapshot,
 )
 from app.routing import is_us_ticker, try_sources, try_sources_chain
 from app.services import normalize
@@ -640,3 +655,125 @@ async def get_all(
         if err:
             payload["errors"].append({"family": label, "reason": err})
     return payload
+
+
+@router.get(
+    "/{symbol}/peers",
+    response_model=PeersResponse,
+    responses={404: {"model": ErrorResponse}},
+)
+async def get_peers(
+    symbol: str,
+    session: AsyncSession = Depends(get_db),
+) -> Any:
+    """Pairs sectoriels d'un ticker, servis depuis l'univers FinanceDatabase.
+
+    Découverte uniquement : la classification GICS du dataset est approximée par
+    la communauté et n'alimente aucun signal. Zéro appel réseau externe.
+
+    Sélection : même industrie, même pays, non délisté, symbole cible exclu.
+    Deux durcissements imposés par les données réelles :
+
+    - **périmètre de cotation.** Le pool est restreint aux places US quand la
+      cible y cote, à la place de la cible sinon. Sans ça, `peers/EOG` remonte
+      dix lignes londoniennes et francfortoises.
+    - **déduplication par raison sociale.** 303 des 578 lignes du pool d'EOG
+      sont des multi-cotations des mêmes sociétés ; la cible elle-même y figure
+      sous d'autres symboles (`0IDR.L`, `EO5.F`…). Une seule ligne par société
+      est retenue, la première par ordre de symbole.
+
+    Les pairs de même catégorie de capitalisation passent devant, puis tri par
+    symbole croissant : l'ordre est totalement déterministe. Maximum 10.
+
+    Symbole absent de l'univers -> 404 + corps `ErrorResponse` (jamais une liste
+    vide silencieuse). Symbole présent mais industrie ou pays absent du dataset
+    -> liste vide accompagnée d'un `reason` explicite.
+    """
+    symbol_u = symbol.upper()
+    target = (
+        await session.execute(select(Universe).where(Universe.symbol == symbol_u))
+    ).scalar_one_or_none()
+
+    snapshot_date, snapshot_source = await read_snapshot(session)
+
+    if target is None:
+        return JSONResponse(
+            status_code=404,
+            content=ErrorResponse(
+                error="data_unavailable",
+                detail=(
+                    f"Symbole {symbol_u} absent de l'univers FinanceDatabase "
+                    "(source financedatabase)"
+                ),
+                symbol=symbol_u,
+            ).model_dump(),
+        )
+
+    if target.industry is None or target.country is None:
+        return PeersResponse(
+            symbol=symbol_u,
+            source=UNIVERSE_SOURCE,
+            data=[],
+            snapshot_date=snapshot_date,
+            snapshot_date_source=snapshot_source,
+            reason=(
+                "Industrie ou pays absent du dataset pour ce symbole : "
+                "aucun pair calculable"
+            ),
+        )
+
+    scope = (
+        sorted(WHITELIST_MIC_US)
+        if target.mic in WHITELIST_MIC_US
+        else [target.mic]
+    )
+    filters = [
+        Universe.delisted.is_(False),
+        Universe.symbol != target.symbol,
+        Universe.industry == target.industry,
+        Universe.country == target.country,
+        Universe.mic.in_(scope) if target.mic is not None else Universe.mic.is_(None),
+    ]
+    if target.name is not None:
+        filters.append(
+            (Universe.name.is_(None)) | (Universe.name != target.name)
+        )
+
+    # Une ligne par société : les sociétés multi-cotées apparaissent autant de
+    # fois qu'elles ont de places. Les raisons sociales nulles retombent sur le
+    # symbole pour ne pas être fusionnées entre elles.
+    rank_in_company = (
+        func.row_number()
+        .over(
+            partition_by=func.coalesce(Universe.name, Universe.symbol),
+            order_by=SYMBOL_ORDER,
+        )
+        .label("rn")
+    )
+    pool = select(*LIST_COLUMNS, rank_in_company).where(*filters).subquery()
+
+    same_cap = (
+        case((pool.c.market_cap == target.market_cap, 0), else_=1)
+        if target.market_cap is not None
+        else literal(0)
+    )
+    rows = (
+        (
+            await session.execute(
+                select(pool)
+                .where(pool.c.rn == 1)
+                .order_by(same_cap.asc(), pool.c.symbol.collate("C").asc())
+                .limit(PEERS_MAX)
+            )
+        )
+        .mappings()
+        .all()
+    )
+
+    return PeersResponse(
+        symbol=symbol_u,
+        source=UNIVERSE_SOURCE,
+        data=[{k: v for k, v in row.items() if k != "rn"} for row in rows],
+        snapshot_date=snapshot_date,
+        snapshot_date_source=snapshot_source,
+    )

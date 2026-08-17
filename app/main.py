@@ -15,6 +15,7 @@ from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
 from app.routes.portfolio import router as portfolio_router
+from app.routes.screener import router as screener_router
 from app.routes.ticker import router as ticker_router
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
@@ -111,6 +112,7 @@ app.include_router(ticker_router)
 app.include_router(portfolio_router)
 app.include_router(macro_router)
 app.include_router(markets_router)
+app.include_router(screener_router)
 app.include_router(health_router)
 
 

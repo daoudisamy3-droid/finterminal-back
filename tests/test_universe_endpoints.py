@@ -1,0 +1,351 @@
+"""Tests des endpoints screener et peers.
+
+Aucun mock : la fixture réelle est chargée dans un SCHÉMA POSTGRES DÉDIÉ
+(`universe_test`), créé puis détruit par le test. Les requêtes exercées sont
+donc le vrai SQL, avec le vrai moteur — la table `universe` de production n'est
+jamais lue ni écrite. Le schéma est traduit via `schema_translate_map`, et le
+moteur de test utilise NullPool car setup, requêtes et teardown tournent dans
+des boucles asyncio distinctes.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from datetime import date
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.pool import NullPool
+
+from app.db.database import Base, get_db
+from app.db.database import engine as app_engine
+from app.db.models import Universe
+from app.models.universe import SNAPSHOT_SOURCE_COMMIT
+from scripts.refresh_universe import build_rows, build_upsert, parse_csv
+
+FIXTURE = Path(__file__).parent / "fixtures" / "universe_sample.csv"
+SCHEMA = "universe_test"
+SNAPSHOT = date(2026, 8, 1)
+
+
+def run(coro):
+    """Pas de pytest-asyncio dans ce repo : on pilote la boucle à la main."""
+    return asyncio.run(coro)
+
+
+def fixture_rows() -> list[dict]:
+    frame = parse_csv(FIXTURE.read_text(encoding="utf-8"), "universe_sample.csv")
+    rows, rejets = build_rows(
+        [("universe_sample.csv", frame)], SNAPSHOT, SNAPSHOT_SOURCE_COMMIT
+    )
+    assert rejets == []
+    return rows
+
+
+def make_engine():
+    if app_engine is None:
+        raise RuntimeError(
+            "DATABASE_URL absente : les tests d'endpoints universe ont besoin "
+            "d'un Postgres (schéma de test isolé, la prod n'est pas touchée)"
+        )
+    return create_async_engine(app_engine.url, poolclass=NullPool).execution_options(
+        schema_translate_map={None: SCHEMA}
+    )
+
+
+@pytest.fixture(scope="module")
+def client():
+    import app.main as main_module
+
+    engine = make_engine()
+    session_factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    async def _setup() -> None:
+        async with engine.begin() as conn:
+            await conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{SCHEMA}"'))
+            await conn.run_sync(
+                Base.metadata.create_all, tables=[Universe.__table__]
+            )
+            await conn.execute(build_upsert(fixture_rows()))
+
+    async def _teardown() -> None:
+        async with engine.begin() as conn:
+            await conn.execute(text(f'DROP SCHEMA IF EXISTS "{SCHEMA}" CASCADE'))
+        await engine.dispose()
+
+    async def _override_get_db():
+        async with session_factory() as session:
+            yield session
+
+    run(_setup())
+    main_module.app.dependency_overrides[get_db] = _override_get_db
+    try:
+        with TestClient(main_module.app) as test_client:
+            yield test_client
+    finally:
+        main_module.app.dependency_overrides.pop(get_db, None)
+        run(_teardown())
+
+
+def symbols(payload: dict, key: str = "items") -> list[str]:
+    return [item["symbol"] for item in payload[key]]
+
+
+# ---------------------------------------------------------------------------
+# Screener : filtres et défauts
+# ---------------------------------------------------------------------------
+
+
+def test_defaut_us_places_us_actifs_uniquement(client):
+    payload = client.get("/api/v1/screener", params={"limit": 200}).json()
+    assert payload["total"] == len(payload["items"]) == 33
+    assert payload["source"] == "financedatabase"
+    assert payload["snapshot_date"] == SNAPSHOT.isoformat()
+    assert payload["snapshot_date_source"] == SNAPSHOT_SOURCE_COMMIT
+    for item in payload["items"]:
+        assert item["country"] == "United States"
+        assert item["mic"] in {"XNYS", "XNAS", "XASE", "ARCX", "BATS"}
+    # Places non-US, OTC et lignes délistées sont hors du défaut.
+    hors_defaut = {"0IDR.L", "EO5.F", "EO5.DE", "EOG.MX", "ADNY", "BCEI", "AIXA.DE"}
+    assert hors_defaut.isdisjoint(set(symbols(payload)))
+
+
+def test_tri_par_symbol_ascendant(client):
+    payload = client.get("/api/v1/screener", params={"limit": 200}).json()
+    assert symbols(payload) == sorted(symbols(payload))
+
+
+def test_filtre_secteur(client):
+    payload = client.get(
+        "/api/v1/screener", params={"sector": "Energy", "limit": 200}
+    ).json()
+    assert payload["total"] == 29
+    assert all(item["sector"] == "Energy" for item in payload["items"])
+    assert "EOG" in symbols(payload)
+
+
+def test_tri_independant_de_la_collation_du_serveur(client):
+    """Régression collation : `en_US.utf8` classe `NGL^B` AVANT `NGL-PB`.
+
+    Sans `COLLATE "C"`, l'ordre de l'API dépendrait de la locale du serveur
+    Postgres et changerait si la base était recréée ailleurs — ce n'est pas un
+    contrat d'API tenable, et la pagination reposerait sur une comparaison
+    capable de déclarer deux symboles distincts égaux.
+    """
+    payload = client.get(
+        "/api/v1/screener", params={"sector": "Energy", "limit": 200}
+    ).json()
+    bloc = [s for s in symbols(payload) if s.startswith("NGL")]
+    assert bloc == ["NGL", "NGL-PB", "NGL-PC", "NGL^B", "NGL^C"]
+
+
+def test_filtre_pays_explicite(client):
+    payload = client.get(
+        "/api/v1/screener", params={"country": "Germany", "mic": "all", "limit": 200}
+    ).json()
+    assert set(symbols(payload)) == {
+        "AIXA.DE",
+        "AIXN.DE",
+        "WAF.DE",
+        "ELG.DE",
+        "IFX.DE",
+        "SIS.DE",
+        "SMHN.DE",
+    }
+
+
+def test_otc_hors_defaut_mais_atteignable_explicitement(client):
+    payload = client.get("/api/v1/screener", params={"mic": "OTCM"}).json()
+    assert set(symbols(payload)) == {"ADNY", "AEDC", "AEGG"}
+
+
+def test_delistes_exclus_sauf_demande_explicite(client):
+    defaut = client.get("/api/v1/screener", params={"limit": 200}).json()
+    avec = client.get(
+        "/api/v1/screener", params={"include_delisted": "true", "limit": 200}
+    ).json()
+    assert "BCEI" not in symbols(defaut)
+    assert "BCEI" in symbols(avec)
+    assert avec["total"] > defaut["total"]
+
+
+def test_filtre_market_cap_est_une_categorie(client):
+    payload = client.get(
+        "/api/v1/screener", params={"market_cap": "Large Cap", "limit": 200}
+    ).json()
+    assert all(item["market_cap"] == "Large Cap" for item in payload["items"])
+    assert "EOG" in symbols(payload)
+
+
+def test_filtre_exchange(client):
+    payload = client.get(
+        "/api/v1/screener", params={"exchange": "NYQ", "limit": 200}
+    ).json()
+    assert all(item["exchange"] == "NYQ" for item in payload["items"])
+
+
+# ---------------------------------------------------------------------------
+# Screener : pagination déterministe
+# ---------------------------------------------------------------------------
+
+
+def test_pagination_sans_trou_ni_doublon(client):
+    complet = client.get("/api/v1/screener", params={"limit": 200}).json()
+    page1 = client.get("/api/v1/screener", params={"limit": 5, "offset": 0}).json()
+    page2 = client.get("/api/v1/screener", params={"limit": 5, "offset": 5}).json()
+
+    assert symbols(page1) + symbols(page2) == symbols(complet)[:10]
+    assert set(symbols(page1)).isdisjoint(set(symbols(page2)))
+    assert page1["total"] == page2["total"] == complet["total"]
+    assert page2["offset"] == 5
+
+
+def test_pagination_stable_entre_deux_appels(client):
+    params = {"limit": 7, "offset": 14}
+    assert symbols(client.get("/api/v1/screener", params=params).json()) == symbols(
+        client.get("/api/v1/screener", params=params).json()
+    )
+
+
+def test_limit_plafonnee_a_200(client):
+    assert client.get("/api/v1/screener", params={"limit": 201}).status_code == 422
+    assert client.get("/api/v1/screener", params={"limit": 0}).status_code == 422
+    assert client.get("/api/v1/screener", params={"offset": -1}).status_code == 422
+
+
+def test_limit_par_defaut_a_50(client):
+    assert client.get("/api/v1/screener").json()["limit"] == 50
+
+
+# ---------------------------------------------------------------------------
+# Screener : options
+# ---------------------------------------------------------------------------
+
+
+def test_options_alimente_les_dropdowns(client):
+    payload = client.get("/api/v1/screener/options").json()
+    assert "Energy" in payload["sector"]
+    assert "Oil, Gas & Consumable Fuels" in payload["industry"]
+    assert {"United States", "Germany", "Canada"} <= set(payload["country"])
+    assert "OTCM" in payload["mic"]
+    assert payload["sector"] == sorted(payload["sector"])
+    # Ordre métier, pas alphabétique.
+    assert payload["market_cap"].index("Large Cap") < payload["market_cap"].index(
+        "Micro Cap"
+    )
+    assert payload["snapshot_date"] == SNAPSHOT.isoformat()
+
+
+# ---------------------------------------------------------------------------
+# Peers
+# ---------------------------------------------------------------------------
+
+
+def test_peers_eog_pairs_energie_us(client):
+    payload = client.get("/api/v1/ticker/EOG/peers").json()
+    assert symbols(payload, "data") == [
+        "AM",
+        "APA",
+        "AR",
+        "COP",
+        "CQP",
+        "DVN",
+        "EPD",
+        "EQT",
+        "ET",
+        "EXE",
+    ]
+    assert payload["source"] == "financedatabase"
+    assert payload["snapshot_date"] == SNAPSHOT.isoformat()
+    assert payload["snapshot_date_source"] == SNAPSHOT_SOURCE_COMMIT
+    assert payload["family"] == "peers"
+    assert payload["reason"] is None
+    for item in payload["data"]:
+        assert item["industry"] == "Oil, Gas & Consumable Fuels"
+        assert item["country"] == "United States"
+        assert item["market_cap"] == "Large Cap"
+
+
+def test_peers_exclut_la_cible_et_ses_multi_cotations(client):
+    data = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
+    assert "EOG" not in data
+    # Mêmes sociétés cotées ailleurs : ne doivent jamais remonter comme pairs.
+    assert {"0IDR.L", "EO5.F", "EO5.DE", "EOG.MX"}.isdisjoint(set(data))
+
+
+def test_peers_max_10(client):
+    assert len(client.get("/api/v1/ticker/EOG/peers").json()["data"]) == 10
+
+
+def test_peers_deterministe(client):
+    a = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
+    b = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
+    assert a == b == sorted(a)
+
+
+def test_peers_priorise_la_meme_categorie_de_capitalisation(client):
+    """MCF est Small Cap : ses pairs Small Cap passent devant les Large Cap."""
+    data = client.get("/api/v1/ticker/MCF/peers").json()["data"]
+    caps = [item["market_cap"] for item in data]
+    assert caps[0] == "Small Cap"
+    assert caps.index("Small Cap") < caps.index("Large Cap")
+
+
+def test_peers_symbole_insensible_a_la_casse(client):
+    assert symbols(client.get("/api/v1/ticker/eog/peers").json(), "data") == symbols(
+        client.get("/api/v1/ticker/EOG/peers").json(), "data"
+    )
+
+
+def test_peers_hors_whitelist_reste_sur_sa_place(client):
+    """AIXA.DE cote sur XETR : ses pairs sont allemands, pas américains."""
+    payload = client.get("/api/v1/ticker/AIXA.DE/peers").json()
+    assert symbols(payload, "data") == [
+        "WAF.DE",
+        "ELG.DE",
+        "IFX.DE",
+        "SIS.DE",
+        "SMHN.DE",
+    ]
+    # AIXN.DE est la même société (AIXTRON SE) sous un autre symbole.
+    assert "AIXN.DE" not in symbols(payload, "data")
+    assert all(item["mic"] == "XETR" for item in payload["data"])
+
+
+def test_peers_otc_reste_sur_lotc(client):
+    payload = client.get("/api/v1/ticker/ADNY/peers").json()
+    assert set(symbols(payload, "data")) == {"AEDC", "AEGG"}
+
+
+def test_peers_ticker_absent_renvoie_404_data_unavailable(client):
+    response = client.get("/api/v1/ticker/FAKETICKER/peers")
+    assert response.status_code == 404
+    assert response.json() == {
+        "error": "data_unavailable",
+        "detail": (
+            "Symbole FAKETICKER absent de l'univers FinanceDatabase "
+            "(source financedatabase)"
+        ),
+        "symbol": "FAKETICKER",
+    }
+
+
+def test_peers_liste_vide_jamais_silencieuse(client):
+    """TAIT n'a ni secteur ni industrie : liste vide, mais raison explicite."""
+    payload = client.get("/api/v1/ticker/TAIT/peers").json()
+    assert payload["data"] == []
+    assert payload["reason"] is not None
+    assert "aucun pair calculable" in payload["reason"]
+
+
+def test_peers_exclut_les_delistes(client):
+    """BCEI et BPMP sont des sociétés délistées de la même industrie qu'EOG."""
+    payload = client.get(
+        "/api/v1/screener", params={"sector": "Energy", "limit": 200}
+    ).json()
+    assert {"BCEI", "BPMP"}.isdisjoint(set(symbols(payload)))
+    data = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
+    assert {"BCEI", "BPMP"}.isdisjoint(set(data))

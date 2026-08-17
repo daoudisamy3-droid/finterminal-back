@@ -1,14 +1,24 @@
-"""Modèle de données Portfolio.
+"""Modèles de données Postgres.
 
-Une seule table : `transactions`. C'est la source de vérité unique.
-Positions, PRU, P&L, clôturées sont TOUJOURS recalculés, jamais stockés.
+- `transactions` : source de vérité unique du module Portfolio. Positions, PRU,
+  P&L, clôturées sont TOUJOURS recalculés, jamais stockés.
+- `universe` : univers d'actions FinanceDatabase, couche de DÉCOUVERTE.
 """
 
 from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import Column, Date, DateTime, Float, Integer, String, Text
+from sqlalchemy import (
+    Boolean,
+    Column,
+    Date,
+    DateTime,
+    Float,
+    Integer,
+    String,
+    Text,
+)
 
 from app.db.database import Base
 
@@ -58,4 +68,49 @@ class Transaction(Base):
             "dividend_amount": self.dividend_amount,
             "notes": self.notes,
             "created_at": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class Universe(Base):
+    """Une ligne de l'univers d'actions FinanceDatabase.
+
+    Couche de DÉCOUVERTE : aucun champ ne doit alimenter un calcul financier ou
+    un signal. Le GICS de FinanceDatabase est approximé par la communauté, et
+    `market_cap` est une CATÉGORIE textuelle (« Large Cap »…), pas un montant.
+
+    Alimentée exclusivement par `scripts/refresh_universe.py`, en manuel.
+    """
+
+    __tablename__ = "universe"
+
+    symbol = Column(String, primary_key=True)
+    name = Column(String, nullable=True)
+    sector = Column(String, nullable=True, index=True)
+    industry = Column(String, nullable=True, index=True)
+    country = Column(String, nullable=True, index=True)
+    market_cap = Column(String, nullable=True, index=True)  # catégorie, pas un montant
+    exchange = Column(String, nullable=True, index=True)  # code place (NYQ, NMS…)
+    mic = Column(String, nullable=True, index=True)  # MIC ISO 10383 (XNYS, XNAS…)
+    summary = Column(Text, nullable=True)
+    delisted = Column(Boolean, nullable=False, default=False, index=True)
+    snapshot_date = Column(Date, nullable=False)
+    snapshot_date_source = Column(String, nullable=False)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO) pour l'API."""
+        return {
+            "symbol": self.symbol,
+            "name": self.name,
+            "sector": self.sector,
+            "industry": self.industry,
+            "country": self.country,
+            "market_cap": self.market_cap,
+            "exchange": self.exchange,
+            "mic": self.mic,
+            "summary": self.summary,
+            "delisted": self.delisted,
+            "snapshot_date": (
+                self.snapshot_date.isoformat() if self.snapshot_date else None
+            ),
+            "snapshot_date_source": self.snapshot_date_source,
         }

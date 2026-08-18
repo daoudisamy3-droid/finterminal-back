@@ -32,18 +32,30 @@ from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
 )
+from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
+
+# Budget SEC unique du process, partagé par le client httpx ci-dessous ET par
+# les appels edgartools exécutés en thread. Une seule instance : c'est ce qui
+# garantit que les deux chemins ne consomment pas deux budgets indépendants.
+SEC_LIMITER = RateLimiter(SEC_RATE_LIMIT_PER_SEC)
 
 
 class EDGARService:
     """Wrapper async pour les endpoints SEC EDGAR."""
 
-    def __init__(self, user_agent: str | None, cache: Cache) -> None:
+    def __init__(
+        self,
+        user_agent: str | None,
+        cache: Cache,
+        limiter: RateLimiter | None = None,
+    ) -> None:
         self.user_agent = user_agent
         self.cache = cache
         self.ticker_to_cik: dict[str, str] | None = None
-        self.semaphore = asyncio.Semaphore(SEC_RATE_LIMIT_PER_SEC)
+        # Injectable pour les tests ; en prod tout le monde partage SEC_LIMITER.
+        self.limiter = limiter or SEC_LIMITER
         if user_agent:
             self.client: httpx.AsyncClient | None = httpx.AsyncClient(
                 timeout=15.0,
@@ -74,8 +86,8 @@ class EDGARService:
         self._ensure_enabled()
         assert self.client is not None
         try:
-            async with self.semaphore:
-                resp = await self.client.get(SEC_TICKERS_URL)
+            await self.limiter.acquire()
+            resp = await self.client.get(SEC_TICKERS_URL)
         except httpx.RequestError as e:
             raise SourceUnavailableError("edgar", f"erreur réseau : {e}")
 
@@ -116,7 +128,14 @@ class EDGARService:
         cache_namespace: str,
         cache_id: str,
         ttl_key: str,
+        params: dict[str, Any] | None = None,
     ) -> Any:
+        """GET SEC avec cache, budget de débit et mapping d'erreurs.
+
+        `params` est passé à httpx qui se charge de l'encodage. Ne JAMAIS
+        interpoler une valeur contrôlée par l'utilisateur dans `url` : un `&`
+        dans une requête plein-texte y injecterait un paramètre arbitraire.
+        """
         self._ensure_enabled()
         assert self.client is not None
 
@@ -126,8 +145,8 @@ class EDGARService:
             return cached
 
         try:
-            async with self.semaphore:
-                resp = await self.client.get(url)
+            await self.limiter.acquire()
+            resp = await self.client.get(url, params=params)
         except httpx.RequestError as e:
             raise SourceUnavailableError("edgar", f"erreur réseau : {e}")
 
@@ -163,9 +182,12 @@ class EDGARService:
 
     async def search_filings(self, symbol: str, query: str) -> Any:
         cik = await self.get_cik(symbol)
-        url = f"{SEC_EDGAR_SEARCH_URL}?q={query}&ciks={cik}"
         return await self._get(
-            url, "filings_search", f"{symbol}:{query}", "filings"
+            SEC_EDGAR_SEARCH_URL,
+            "filings_search",
+            f"{symbol}:{query}",
+            "filings",
+            params={"q": query, "ciks": cik},
         )
 
     # ------------------------------------------------------------------
@@ -204,7 +226,7 @@ class EDGARService:
             return cached
 
         try:
-            result = await asyncio.to_thread(
+            result = await self._run_metered(
                 _fetch_smart_money_sync,
                 symbol.upper(),
                 window_days,
@@ -220,30 +242,82 @@ class EDGARService:
                 symbol,
                 type(e).__name__,
                 e,
+                exc_info=True,
             )
+            # `reason` reste descriptif : il alimente les logs serveur via
+            # `try_sources`. C'est la route qui garantit qu'il ne fuite pas au
+            # client (cf. app/routes/ticker.py::_route).
             raise SourceUnavailableError(
-                "edgar",
-                f"smart_money failed: {type(e).__name__}: {e}",
+                "edgar", f"smart_money failed: {type(e).__name__}"
             )
 
         await self.cache.set(cache_key, result, CACHE_TTL["smart_money"])
         return result
 
+    async def _run_metered(self, fn: Any, *args: Any) -> Any:
+        """Exécute un bloc edgartools en thread, sous le budget SEC partagé.
+
+        edgartools est synchrone et émet ses requêtes lui-même ; on ne peut pas
+        les intercepter sans monkey-patcher ses internes. `fn` reçoit donc le
+        limiteur en dernier argument et réclame une autorisation avant chaque
+        appel réseau qu'il déclenche — même budget que le client httpx.
+        """
+        return await asyncio.to_thread(fn, *args, self.limiter)
+
+
+def _is_company_not_found(exc: BaseException) -> bool:
+    """Vrai si l'exception edgartools signifie « ce ticker n'existe pas ».
+
+    Test par nom de classe sur la MRO plutôt que par import : le chemin
+    d'import de `CompanyNotFoundError` a bougé entre versions d'edgartools, et
+    `requirements.txt` n'épingle qu'un `~=5.36`.
+    """
+    return any(
+        klass.__name__ in ("CompanyNotFoundError", "NoCompanyFactsFound")
+        for klass in type(exc).__mro__
+    )
+
+
+def _filing_date(filing: Any) -> date | None:
+    """Date de dépôt d'un filing edgartools, None si illisible."""
+    raw = getattr(filing, "filing_date", None)
+    if raw is None:
+        return None
+    if isinstance(raw, date):
+        return raw
+    try:
+        return date.fromisoformat(str(raw)[:10])
+    except (ValueError, TypeError):
+        return None
+
 
 def _fetch_smart_money_sync(
-    symbol: str, window_days: int, max_filings: int
+    symbol: str, window_days: int, max_filings: int, limiter: RateLimiter
 ) -> dict[str, Any]:
-    """Bloc synchrone exécuté en thread : filtre date métadonnées + cap + extraction."""
+    """Bloc synchrone exécuté en thread : filtre date métadonnées + cap + extraction.
+
+    Chaque appel edgartools susceptible de taper le réseau est précédé d'un
+    `limiter.acquire_sync()` : c'est ce qui fait entrer ce chemin dans le même
+    budget que le client httpx.
+    """
     from edgar import Company  # import local : ne charge pas edgartools au boot.
 
-    company = Company(symbol)
-    cik = getattr(company, "cik", None)
-    if not cik:
-        raise TickerNotFoundError()
+    today = date.today()
 
-    cutoff = (date.today() - timedelta(days=window_days)).isoformat()
+    limiter.acquire_sync()
+    try:
+        company = Company(symbol)
+    except Exception as e:  # noqa: BLE001
+        if _is_company_not_found(e):
+            # Aligne le comportement sur le chemin httpx (mapping CIK) : ticker
+            # inconnu => 404, pas 503.
+            raise TickerNotFoundError()
+        raise
+
+    cutoff = (today - timedelta(days=window_days)).isoformat()
     # Filtre date AU NIVEAU MÉTADONNÉES (pyarrow), pas de .obj() ici. Format
     # documenté dans edgar/dates.py : "YYYY-MM-DD:" = range ouvert à droite.
+    limiter.acquire_sync()
     filings = company.get_filings(form="4", filing_date=f"{cutoff}:")
     if filings is None:
         raise SourceUnavailableError("edgar", "get_filings returned None")
@@ -270,14 +344,30 @@ def _fetch_smart_money_sync(
 
     if not filings_list:
         empty_signal = compute_smart_money_signal(
-            [], filings_count=0, filings_failed=0, window_truncated=False
+            [],
+            filings_count=0,
+            filings_failed=0,
+            window_truncated=False,
+            window_days_requested=window_days,
+            window_days_effective=window_days,
         )
         return {"transactions": [], "signal": empty_signal}
+
+    # Fenêtre RÉELLEMENT couverte : quand le cap tronque, on n'a regardé que les
+    # `max_filings` dépôts les plus récents, donc la fenêtre s'arrête au plus
+    # ancien d'entre eux — pas à `window_days`. Le payload doit dire cette
+    # fenêtre-là, sans quoi il laisse croire que la demande a été honorée.
+    filing_dates = [d for d in (_filing_date(f) for f in filings_list) if d]
+    if window_truncated and filing_dates:
+        window_days_effective = max(0, (today - min(filing_dates)).days)
+    else:
+        window_days_effective = window_days
 
     transactions: list[dict] = []
     failed = 0
     for filing in filings_list:
         try:
+            limiter.acquire_sync()
             form4 = filing.obj()
             if form4 is None:
                 failed += 1
@@ -294,9 +384,14 @@ def _fetch_smart_money_sync(
             )
 
     if failed == len(filings_list):
+        logger.warning(
+            "edgar smart_money %s : %d/%d Form 4 illisibles",
+            symbol,
+            failed,
+            len(filings_list),
+        )
         raise SourceUnavailableError(
-            "edgar",
-            f"All {failed} Form 4 filings failed to parse for {symbol}",
+            "edgar", f"All {failed} Form 4 filings failed to parse for {symbol}"
         )
 
     signal = compute_smart_money_signal(
@@ -304,5 +399,7 @@ def _fetch_smart_money_sync(
         filings_count=len(filings_list),
         filings_failed=failed,
         window_truncated=window_truncated,
+        window_days_requested=window_days,
+        window_days_effective=window_days_effective,
     )
     return {"transactions": transactions, "signal": signal}

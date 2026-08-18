@@ -5,12 +5,15 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
+from app.exceptions import OutOfCoverageError
+from app.models.responses import ErrorResponse
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
@@ -107,6 +110,20 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(OutOfCoverageError)
+async def out_of_coverage_handler(
+    request: Request, exc: OutOfCoverageError
+) -> JSONResponse:
+    """Rend un corps plat identique à celui de `/peers` : {error, detail, symbol}."""
+    return JSONResponse(
+        status_code=404,
+        content=ErrorResponse(
+            error="out_of_coverage", detail=exc.detail, symbol=exc.symbol
+        ).model_dump(),
+    )
+
 
 app.include_router(ticker_router)
 app.include_router(portfolio_router)

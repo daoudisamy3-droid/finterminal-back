@@ -138,6 +138,8 @@ def compute_smart_money_signal(
     filings_count: int,
     filings_failed: int,
     window_truncated: bool = False,
+    window_days_requested: int | None = None,
+    window_days_effective: int | None = None,
 ) -> dict:
     """Agrège les transactions open-market en signal {verdict, verdict_reason, agrégats}.
 
@@ -147,6 +149,12 @@ def compute_smart_money_signal(
     - `net_value` calculable dès que les deux côtés sont non-None.
     - Verdict NEUTRE forcé si `distinct_insiders < MIN_DISTINCT_INSIDERS`
       (seuil de matérialité anti-"1 director").
+
+    `window_days_requested` / `window_days_effective` : la fenêtre demandée par
+    l'appelant et celle réellement couverte. Elles divergent quand le cap de
+    filings tronque la sélection (`window_truncated`). Le consommateur doit
+    lire l'effective — l'annoncer, c'est ne pas faire croire que la fenêtre
+    demandée a été honorée.
     """
     open_market = [t for t in transactions if t.get("type") in OPEN_MARKET_TYPES]
 
@@ -208,6 +216,8 @@ def compute_smart_money_signal(
         "window_start": window_start,
         "window_end": window_end,
         "window_truncated": window_truncated,
+        "window_days_requested": window_days_requested,
+        "window_days_effective": window_days_effective,
         "filings_count": filings_count,
         "filings_failed": filings_failed,
     }

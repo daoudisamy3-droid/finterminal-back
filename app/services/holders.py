@@ -62,15 +62,22 @@ _CACHE_KEY_VERSION = "v1"
 def compute_holders_signal(
     investors_change: int | None,
     last_investors_holding: int | None,
+    source: str = "fmp",
 ) -> dict[str, Any]:
-    """Signal breadth QoQ. null si données absentes ; sinon ACCUMULATION/DISTRIBUTION/NEUTRE."""
+    """Signal breadth QoQ. null si données absentes ; sinon ACCUMULATION/DISTRIBUTION/NEUTRE.
+
+    `source` doit nommer la source qui a RÉELLEMENT fourni les entrées du
+    signal. En dégradation (FMP muet), c'est yfinance — et yfinance ne publie
+    pas de QoQ 13F, d'où un verdict null. Annoncer "fmp" dans ce cas ferait
+    passer une absence de données pour un calcul FMP.
+    """
     if investors_change is None or last_investors_holding in (None, 0):
         return {
             "verdict": None,
             "basis": _BASIS_NULL,
             "value": investors_change,
             "materiality_threshold": None,
-            "source": "fmp",
+            "source": source,
         }
     threshold = max(
         HOLDERS_MIN_ABS_CHANGE,
@@ -88,7 +95,7 @@ def compute_holders_signal(
         "basis": _BASIS_VALID,
         "value": investors_change,
         "materiality_threshold": threshold,
-        "source": "fmp",
+        "source": source,
     }
 
 
@@ -331,7 +338,9 @@ async def get_holders(
             "put_call_ratio": _to_float(fmp_entry.get("putCallRatio")),
             "source": "fmp",
         }
-        signal = compute_holders_signal(investors_change, last_holding)
+        signal = compute_holders_signal(
+            investors_change, last_holding, source="fmp"
+        )
     else:
         envelope_source = "yfinance"
         as_of_quarter = None
@@ -343,7 +352,7 @@ async def get_holders(
             "put_call_ratio": None,
             "source": "yfinance",
         }
-        signal = compute_holders_signal(None, None)
+        signal = compute_holders_signal(None, None, source="yfinance")
 
     payload = {
         "source": envelope_source,

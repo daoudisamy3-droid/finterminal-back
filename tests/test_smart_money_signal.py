@@ -225,3 +225,51 @@ def test_filings_failed_propagated_in_payload():
     assert s["filings_failed"] == 3
     assert s["verdict"] == "NEUTRE"
     assert s["verdict_reason"] == "no_market_trades"
+
+
+# ---------------------------------------------------------------------------
+# Fenêtre demandée vs fenêtre réellement couverte
+# ---------------------------------------------------------------------------
+
+
+def test_window_days_requested_and_effective_are_propagated():
+    s = compute_smart_money_signal(
+        [],
+        filings_count=0,
+        filings_failed=0,
+        window_days_requested=180,
+        window_days_effective=180,
+    )
+    assert s["window_days_requested"] == 180
+    assert s["window_days_effective"] == 180
+
+
+def test_window_days_effective_can_be_shorter_than_requested():
+    """Cas CRWD observé en prod : 180 j demandés, ~65 j réellement couverts.
+
+    Le cap de filings rebind la fenêtre. Le payload doit l'annoncer au lieu de
+    laisser croire que les 180 jours ont été honorés.
+    """
+    txs = [
+        _tx("sale", 100, 10.0, insider="Alice", date="2026-06-09"),
+        _tx("sale", 50, 10.0, insider="Bob", date="2026-08-13"),
+    ]
+    s = compute_smart_money_signal(
+        txs,
+        filings_count=50,
+        filings_failed=0,
+        window_truncated=True,
+        window_days_requested=180,
+        window_days_effective=65,
+    )
+    assert s["window_truncated"] is True
+    assert s["window_days_requested"] == 180
+    assert s["window_days_effective"] == 65
+    assert s["window_days_effective"] < s["window_days_requested"]
+
+
+def test_window_days_fields_default_to_none_when_unknown():
+    """Appel sans les fenêtres → None, jamais une valeur inventée."""
+    s = compute_smart_money_signal([], filings_count=0, filings_failed=0)
+    assert s["window_days_requested"] is None
+    assert s["window_days_effective"] is None

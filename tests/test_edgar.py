@@ -665,3 +665,103 @@ def test_holders_cache_key_carries_a_shape_version():
     assert _CACHE_KEY_VERSION.startswith("v")
     key = Cache.build_key("holders", "EOG", _CACHE_KEY_VERSION)
     assert key.endswith(_CACHE_KEY_VERSION.upper())
+
+
+# ---------------------------------------------------------------------------
+# Ordre des caches
+# ---------------------------------------------------------------------------
+
+
+def test_parsed_cache_hit_never_reads_the_raw_companyfacts():
+    """Un hit sur le parsé ne doit pas désérialiser les companyfacts.
+
+    L'ordre inverse obligeait à sortir jusqu'à 7,5 Mo de Redis à chaque appel
+    (JPM) pour un résultat parsé de 20 Ko déjà présent — mesuré en prod à
+    15,1 s sur un second appel censé être servi par le cache.
+    """
+    from app.services.edgar import EDGARService
+
+    parsed = {"entity_name": "Apple Inc.", "concepts": {}, "coverage": {}}
+    raw_reads = []
+
+    class _PrimedCache(FakeCache):
+        async def get(self, key):
+            return parsed if "FUNDAMENTALS_LONG" in key else None
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        raw_reads.append(str(request.url))
+        return httpx.Response(200, json=TICKERS_PAYLOAD)
+
+    service = EDGARService(
+        user_agent="FinTerminal test@example.com",
+        cache=_PrimedCache(),
+        limiter=RateLimiter(100_000),
+    )
+    attach_mock(service, handler)
+
+    assert _run(service.get_fundamentals_long("AAPL")) is parsed
+    assert raw_reads == [], "aucun appel réseau ni lecture du brut sur un hit"
+
+
+def test_parsed_cache_miss_fetches_and_stores():
+    from app.services.edgar import EDGARService
+
+    written = {}
+
+    class _RecordingCache(FakeCache):
+        async def set(self, key, value, ttl):
+            written[key] = value
+
+    facts = {
+        "entityName": "Apple Inc.",
+        "cik": 320193,
+        "facts": {"us-gaap": {"Assets": {"units": {"USD": [
+            {"val": 50, "end": "2024-09-28", "filed": "2024-11-01", "form": "10-K"}
+        ]}}}},
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "company_tickers" in str(request.url):
+            return httpx.Response(200, json=TICKERS_PAYLOAD)
+        return httpx.Response(200, json=facts)
+
+    service = EDGARService(
+        user_agent="FinTerminal test@example.com",
+        cache=_RecordingCache(),
+        limiter=RateLimiter(100_000),
+    )
+    attach_mock(service, handler)
+
+    out = _run(service.get_fundamentals_long("AAPL"))
+    assert out["concepts"]["assets"]["series"][0]["value"] == 50.0
+    assert any("FUNDAMENTALS_LONG" in k for k in written)
+
+
+def test_ifrs_only_issuer_raises_out_of_coverage():
+    """RIO passe la regex `^[A-Z]{1,5}$` : seule la détection post-fetch
+    l'attrape."""
+    from app.exceptions import OutOfCoverageError
+    from app.services.edgar import EDGARService
+
+    facts = {
+        "entityName": "RIO TINTO PLC",
+        "cik": 863064,
+        "facts": {"dei": {}, "ifrs-full": {"Revenue": {"units": {}}}},
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "company_tickers" in str(request.url):
+            return httpx.Response(200, json={"0": {"cik_str": 863064, "ticker": "RIO"}})
+        return httpx.Response(200, json=facts)
+
+    service = EDGARService(
+        user_agent="FinTerminal test@example.com",
+        cache=FakeCache(),
+        limiter=RateLimiter(100_000),
+    )
+    attach_mock(service, handler)
+
+    with pytest.raises(OutOfCoverageError) as exc:
+        _run(service.get_fundamentals_long("RIO"))
+    assert "ifrs-full" in exc.value.detail
+    assert exc.value.symbol == "RIO"

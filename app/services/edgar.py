@@ -25,6 +25,7 @@ from app.config import (
 )
 from app.exceptions import (
     DataIncompleteError,
+    OutOfCoverageError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
@@ -33,7 +34,7 @@ from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
 )
-from app.services import ownership
+from app.services import ownership, xbrl_facts
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -179,6 +180,49 @@ class EDGARService:
         cik = await self.get_cik(symbol)
         url = f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyfacts/CIK{cik}.json"
         return await self._get(url, "companyfacts", symbol, "fundamentals")
+
+    # Version de FORME du payload fundamentals_long. v1 = passage du XBRL brut
+    # (3,5 Mo servis tels quels) aux séries annuelles parsées.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v1"
+
+    async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
+        """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.
+
+        **Deux gates de couverture, deux critères, la même erreur.**
+
+        1. En amont, la regex `is_us_ticker` écarte les tickers non-US avant
+           tout appel réseau (`_require_us_coverage` côté route).
+        2. Ici, après le fetch : un émetteur peut passer la regex — `RIO` fait
+           cinq lettres — et ne déposer qu'en `ifrs-full`, sans aucun concept
+           us-gaap. Ces ADR représentent 3,8 % des émetteurs XBRL. Le fetch est
+           le seul moyen de le savoir ; il est caché 7 jours, donc le coût
+           n'est payé qu'une fois.
+
+        Le payload parsé est caché à part : ~30 Ko contre 3,5 Mo pour le brut.
+        """
+        facts = await self.get_company_facts(symbol)
+
+        taxonomy = xbrl_facts.detect_taxonomy(facts)
+        if not ((facts or {}).get("facts") or {}).get(xbrl_facts.USGAAP):
+            raise OutOfCoverageError(
+                symbol.upper(),
+                "Fondamentaux longs limités à la taxonomie us-gaap ; cet "
+                f"émetteur dépose en {taxonomy or 'une autre taxonomie'}.",
+            )
+
+        cache_key = Cache.build_key(
+            "edgar",
+            "fundamentals_long",
+            symbol.upper(),
+            self._FUNDAMENTALS_LONG_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        parsed = xbrl_facts.extract_fundamentals(facts)
+        await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])
+        return parsed
 
     async def get_submissions(self, symbol: str) -> Any:
         cik = await self.get_cik(symbol)

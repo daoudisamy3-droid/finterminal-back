@@ -152,6 +152,11 @@ async def _route(
             "Sources indisponibles sur %s/%s : %s", symbol, family, e.reason
         )
         raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+    except OutOfCoverageError:
+        # Gate de couverture levée par une source APRÈS le fetch (cf.
+        # `EDGARService.get_fundamentals_long`). Elle a son propre handler
+        # applicatif : la laisser passer, sinon elle finirait en 500.
+        raise
     except HTTPException:
         raise
     except Exception:
@@ -337,7 +342,7 @@ async def get_fundamentals_long(
         symbol,
         "fundamentals_long",
         fmp_func=lambda s: fmp.get_income_statement(s, limit=20),
-        edgar_func=lambda s: edgar.get_company_facts(s),
+        edgar_func=lambda s: edgar.get_fundamentals_long(s),
         yf_func=None,
     )
 

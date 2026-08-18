@@ -200,16 +200,14 @@ class EDGARService:
 
         Le payload parsé est caché à part : ~30 Ko contre 3,5 Mo pour le brut.
         """
-        facts = await self.get_company_facts(symbol)
-
-        taxonomy = xbrl_facts.detect_taxonomy(facts)
-        if not ((facts or {}).get("facts") or {}).get(xbrl_facts.USGAAP):
-            raise OutOfCoverageError(
-                symbol.upper(),
-                "Fondamentaux longs limités à la taxonomie us-gaap ; cet "
-                f"émetteur dépose en {taxonomy or 'une autre taxonomie'}.",
-            )
-
+        # Le cache parsé est consulté AVANT le brut. L'inverse obligeait à
+        # désérialiser les companyfacts complets — jusqu'à 7,5 Mo sur JPM —
+        # depuis Redis à chaque appel, même quand le résultat parsé de 20 Ko
+        # était déjà là. Un hit ne coûte plus que sa propre lecture.
+        #
+        # La détection IFRS ne perd rien à ce déplacement : une entrée en cache
+        # n'existe que pour un émetteur us-gaap, puisque c'est la seule branche
+        # qui écrit.
         cache_key = Cache.build_key(
             "edgar",
             "fundamentals_long",
@@ -219,6 +217,16 @@ class EDGARService:
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
+
+        facts = await self.get_company_facts(symbol)
+
+        taxonomy = xbrl_facts.detect_taxonomy(facts)
+        if not ((facts or {}).get("facts") or {}).get(xbrl_facts.USGAAP):
+            raise OutOfCoverageError(
+                symbol.upper(),
+                "Fondamentaux longs limités à la taxonomie us-gaap ; cet "
+                f"émetteur dépose en {taxonomy or 'une autre taxonomie'}.",
+            )
 
         parsed = xbrl_facts.extract_fundamentals(facts)
         await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])

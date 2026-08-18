@@ -1,0 +1,288 @@
+"""Tests des ratios financiers calculés depuis le bulk XBRL.
+
+Aucun réseau. Les fixtures reproduisent des formes réellement observées dans
+`companyfacts.zip` — en particulier les cas qui cassent : capitaux propres
+négatifs (12,8 % du panel mesuré) et passage du bénéfice à la perte.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+from app.services import financial_metrics, xbrl_facts
+
+
+def series(*points: tuple[int, float | None], end: str = "12-31") -> dict[str, Any]:
+    return {
+        "series": [
+            {
+                "year": year,
+                "value": value,
+                "end": f"{year}-{end}",
+                "filed": f"{year + 1}-03-01",
+                "form": "10-K",
+                "tag_used": "Tag",
+            }
+            for year, value in points
+        ]
+    }
+
+
+def fundamentals(taxonomy: str = "us-gaap", **concepts: Any) -> dict[str, Any]:
+    base = {name: {"series": []} for name in xbrl_facts.CONCEPTS}
+    base.update(concepts)
+    return {"taxonomy": taxonomy, "concepts": base}
+
+
+# ---------------------------------------------------------------------------
+# Garde 1 — capitaux propres <= 0
+# ---------------------------------------------------------------------------
+
+
+def test_negative_equity_suppresses_roe_and_leverage():
+    """Le piège central : 12,8 % du panel mesuré a des capitaux propres <= 0.
+
+    Une société qui PERD de l'argent avec des capitaux propres NÉGATIFS
+    afficherait un ROE positif — deux signes négatifs qui se compensent. Le
+    quotient est mathématiquement défini et économiquement faux.
+    """
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, -50_000_000.0)),
+            stockholders_equity=series((2025, -200_000_000.0)),
+            long_term_debt=series((2025, 900_000_000.0)),
+        )
+    )
+    assert row["roe"] is None
+    assert row["lt_debt_to_equity"] is None
+    # La ligne existe quand même, et les entrées brutes sont relayées.
+    assert row["net_income"] == -50_000_000.0
+    assert row["stockholders_equity"] == -200_000_000.0
+
+
+def test_zero_equity_is_suppressed_too():
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 10.0)),
+            stockholders_equity=series((2025, 0.0)),
+        )
+    )
+    assert row["roe"] is None
+
+
+def test_positive_equity_yields_roe():
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 25_000_000.0)),
+            stockholders_equity=series((2025, 100_000_000.0)),
+            long_term_debt=series((2025, 50_000_000.0)),
+        )
+    )
+    assert row["roe"] == 25.0
+    assert row["lt_debt_to_equity"] == 0.5
+
+
+def test_negative_net_income_over_positive_equity_stays_negative():
+    """Une perte réelle doit sortir NÉGATIVE, pas supprimée."""
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, -20_000_000.0)),
+            stockholders_equity=series((2025, 100_000_000.0)),
+        )
+    )
+    assert row["roe"] == -20.0
+
+
+# ---------------------------------------------------------------------------
+# Garde 2 — CAGR, les deux bornes strictement positives
+# ---------------------------------------------------------------------------
+
+
+def test_cagr_never_returns_a_complex_number():
+    """Régression : bénéfice -> perte donnait un COMPLEXE, pas une erreur.
+
+    `(-x) ** (1/3)` rend en Python un `complex`. Sans la garde sur la borne
+    d'arrivée, cette valeur aurait traversé le calcul, la sérialisation et
+    l'écriture en base sans lever quoi que ce soit.
+    """
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2022, 80_000_000.0), (2025, -40_000_000.0)),
+        )
+    )
+    value = row["net_income_cagr_3y"]
+    assert value is None
+    assert not isinstance(value, complex)
+
+
+def test_cagr_rejects_a_negative_start():
+    row = financial_metrics.compute_metrics(
+        fundamentals(net_income=series((2022, -10.0), (2025, 100.0)))
+    )
+    assert row["net_income_cagr_3y"] is None
+
+
+def test_cagr_direct_call_is_never_complex_on_any_sign_combination():
+    """Balayage des quatre combinaisons de signes."""
+    from decimal import Decimal as D
+
+    for start, end in ((10, 20), (-10, 20), (10, -20), (-10, -20)):
+        value = financial_metrics.cagr({2022: D(start), 2025: D(end)}, 3, 2025)
+        assert value is None or isinstance(value, float)
+        assert not isinstance(value, complex)
+
+
+def test_cagr_computes_a_known_rate():
+    """Doublement sur 3 ans = 25,99 % par an."""
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 1.0)),
+            revenues=series((2022, 100.0), (2025, 200.0)),
+        )
+    )
+    assert math.isclose(row["revenue_cagr_3y"], 25.992, rel_tol=1e-3)
+
+
+def test_cagr_needs_the_exact_span_year():
+    """Un trou à l'année de base rend null, jamais l'année voisine."""
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 1.0)),
+            revenues=series((2021, 100.0), (2025, 200.0)),
+        )
+    )
+    assert row["revenue_cagr_3y"] is None
+    assert row["revenue_cagr_5y"] is None
+
+
+# ---------------------------------------------------------------------------
+# Marges, liquidité, exercice de référence
+# ---------------------------------------------------------------------------
+
+
+def test_margins_and_current_ratio():
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 20.0)),
+            revenues=series((2025, 100.0)),
+            operating_income=series((2025, 35.0)),
+            assets=series((2025, 400.0)),
+            assets_current=series((2025, 300.0)),
+            liabilities_current=series((2025, 150.0)),
+        )
+    )
+    assert row["net_margin"] == 20.0
+    assert row["operating_margin"] == 35.0
+    assert row["roa"] == 5.0
+    assert row["current_ratio"] == 2.0
+
+
+def test_current_ratio_is_null_for_unclassified_balance_sheets():
+    """Banques et assureurs n'ont pas de notion « courant » — 39,5 % du panel.
+
+    L'absence est sémantique, pas accidentelle : il n'y a rien à reconstituer.
+    """
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 50.0)),
+            revenues=series((2025, 200.0)),
+            assets=series((2025, 5000.0)),
+        )
+    )
+    assert row["current_ratio"] is None
+    assert row["roa"] == 1.0  # le reste est calculé normalement
+
+
+def test_reference_year_is_anchored_on_net_income():
+    """Un bilan plus récent que le compte de résultat ne doit pas dater la ligne.
+
+    Sinon les ratios proviendraient d'un exercice différent de celui affiché.
+    """
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2024, 10.0)),
+            assets=series((2024, 100.0), (2025, 120.0)),
+        )
+    )
+    assert row["fiscal_year"] == 2024
+    assert row["roa"] == 10.0
+
+
+def test_fiscal_period_end_carries_the_real_closing_date():
+    """85,4 % clôturent en décembre ; les autres doivent rester datables."""
+    row = financial_metrics.compute_metrics(
+        fundamentals(net_income=series((2025, 10.0), end="06-30"))
+    )
+    assert row["fiscal_period_end"] == "2025-06-30"
+
+
+# ---------------------------------------------------------------------------
+# La ligne existe toujours
+# ---------------------------------------------------------------------------
+
+
+def test_non_usgaap_issuer_still_yields_a_row():
+    """8,5 % du périmètre dépose en ifrs-full / ffd / cef.
+
+    Taxonomie exposée, ratios nuls, émetteur compté — jamais exclu en silence.
+    """
+    row = financial_metrics.compute_metrics(fundamentals(taxonomy="ifrs-full"))
+    assert row["taxonomy"] == "ifrs-full"
+    assert row["fiscal_year"] is None
+    assert all(row[c] is None for c in financial_metrics.METRIC_COLUMNS)
+    assert financial_metrics.has_any_metric(row) is False
+
+
+def test_empty_input_does_not_raise():
+    row = financial_metrics.compute_metrics({})
+    assert row["fiscal_year"] is None
+    assert financial_metrics.has_any_metric(row) is False
+
+
+def test_has_any_metric_detects_a_single_ratio():
+    row = financial_metrics.compute_metrics(
+        fundamentals(
+            net_income=series((2025, 10.0)),
+            assets=series((2025, 100.0)),
+        )
+    )
+    assert financial_metrics.has_any_metric(row) is True
+
+
+def test_every_metric_column_is_present_in_the_row():
+    """Le schéma de la ligne ne dépend pas des données rencontrées."""
+    row = financial_metrics.compute_metrics({})
+    for column in financial_metrics.METRIC_COLUMNS:
+        assert column in row
+    for column in financial_metrics.RAW_INPUTS:
+        assert column in row
+
+
+# ---------------------------------------------------------------------------
+# Le module partagé — les deux nouveaux concepts
+# ---------------------------------------------------------------------------
+
+
+def test_shared_module_now_exposes_fourteen_concepts():
+    """`current_ratio` a demandé d'étendre CONCEPTS, qui sert aussi /fundamentals/long."""
+    assert "assets_current" in xbrl_facts.CONCEPTS
+    assert "liabilities_current" in xbrl_facts.CONCEPTS
+    assert len(xbrl_facts.CONCEPTS) == 14
+
+
+def test_fundamentals_long_cache_version_was_bumped():
+    """Changer CONCEPTS ou le contenu servi exige un bump : sinon 7 jours de stale.
+
+    v2 = les deux concepts « courant ». v3 = le filtre de forme annuelle.
+    """
+    from app.services.edgar import EDGARService
+
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v3"
+
+
+def test_current_assets_concepts_have_no_fallback_chain():
+    """Additionner des sous-postes reconstruirait un total non publié."""
+    for name in ("assets_current", "liabilities_current"):
+        _unit, _period, chain = xbrl_facts.CONCEPTS[name]
+        assert len(chain) == 1

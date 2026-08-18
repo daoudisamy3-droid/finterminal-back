@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import pytest
 
+from app.services import xbrl_facts
 from app.services.xbrl_facts import (
     CONCEPTS,
     DURATION,
@@ -355,3 +356,114 @@ def test_capex_chain_excludes_reit_tags():
     chain = CONCEPTS["capex"][2]
     assert "PaymentsForCapitalImprovements" not in chain
     assert "PaymentsToAcquireRealEstate" not in chain
+
+
+# ---------------------------------------------------------------------------
+# Seuls les rapports ANNUELS alimentent la série
+# ---------------------------------------------------------------------------
+
+
+def _usd_rows(rows):
+    return {"units": {"USD": rows}}
+
+
+def test_a_proxy_never_overrides_the_annual_report():
+    """Régression Black Diamond Therapeutics (CIK 1701541), exercice 2025.
+
+    Le 10-K déposé le 2026-03-16 déclare 22 367 000 ; le DEF 14A déposé le
+    2026-04-29 déclare 22 367 000 000 dans sa table pay-vs-performance — mille
+    fois plus. La dédup « `filed` le plus récent » faisait gagner le proxy, et
+    le ROE sortait à 19 933 % au lieu de 19,93 %.
+
+    Mesuré sur 400 émetteurs : 1,04 % des points venaient d'un DEF 14A, chez
+    100 émetteurs sur 400.
+    """
+    gaap = {
+        "NetIncomeLoss": _usd_rows(
+            [
+                {
+                    "start": "2025-01-01", "end": "2025-12-31",
+                    "val": 22_367_000, "filed": "2026-03-16", "form": "10-K",
+                },
+                {
+                    "start": "2025-01-01", "end": "2025-12-31",
+                    "val": 22_367_000_000, "filed": "2026-04-29", "form": "DEF 14A",
+                },
+            ]
+        )
+    }
+    series, _ = xbrl_facts.series_for_tag(
+        gaap, "NetIncomeLoss", xbrl_facts.DURATION, "USD"
+    )
+    assert series[2025]["value"] == 22_367_000.0
+    assert series[2025]["form"] == "10-K"
+
+
+def test_restatement_still_wins_between_two_annual_reports():
+    """Le filtre de forme ne doit PAS neutraliser la dédup par `filed`.
+
+    Entre deux 10-K, le plus récent gagne toujours — c'est le cas Apple FY2009
+    (5 704 M$ puis 8 235 M$, +44 %).
+    """
+    gaap = {
+        "NetIncomeLoss": _usd_rows(
+            [
+                {
+                    "start": "2008-09-28", "end": "2009-09-26",
+                    "val": 5_704_000_000, "filed": "2009-10-27", "form": "10-K",
+                },
+                {
+                    "start": "2008-09-28", "end": "2009-09-26",
+                    "val": 8_235_000_000, "filed": "2010-01-25", "form": "10-K",
+                },
+            ]
+        )
+    }
+    series, _ = xbrl_facts.series_for_tag(
+        gaap, "NetIncomeLoss", xbrl_facts.DURATION, "USD"
+    )
+    assert series[2009]["value"] == 8_235_000_000.0
+
+
+def test_non_annual_forms_are_all_rejected():
+    """8-K, S-1, 10-Q, DEFM14A : aucun n'est un rapport financier annuel."""
+    for form in ("8-K", "S-1", "10-Q", "DEFM14A", "DEF 14A", "425"):
+        gaap = {
+            "Assets": {
+                "units": {
+                    "USD": [
+                        {"end": "2025-12-31", "val": 100.0,
+                         "filed": "2026-03-01", "form": form}
+                    ]
+                }
+            }
+        }
+        series, _ = xbrl_facts.series_for_tag(
+            gaap, "Assets", xbrl_facts.INSTANT, "USD"
+        )
+        assert series == {}, f"{form} ne doit pas alimenter une série annuelle"
+
+
+def test_every_accepted_annual_form_is_kept():
+    for form in sorted(xbrl_facts.ANNUAL_REPORT_FORMS):
+        gaap = {
+            "Assets": {
+                "units": {
+                    "USD": [
+                        {"end": "2025-12-31", "val": 100.0,
+                         "filed": "2026-03-01", "form": form}
+                    ]
+                }
+            }
+        }
+        series, _ = xbrl_facts.series_for_tag(
+            gaap, "Assets", xbrl_facts.INSTANT, "USD"
+        )
+        assert series[2025]["value"] == 100.0, f"{form} doit être accepté"
+
+
+def test_foreign_annual_reports_are_accepted():
+    """20-F et 40-F sont les rapports annuels des émetteurs non domestiques."""
+    assert "20-F" in xbrl_facts.ANNUAL_REPORT_FORMS
+    assert "40-F" in xbrl_facts.ANNUAL_REPORT_FORMS
+    assert "DEF 14A" not in xbrl_facts.ANNUAL_REPORT_FORMS

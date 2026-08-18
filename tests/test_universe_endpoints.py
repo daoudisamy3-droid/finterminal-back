@@ -22,7 +22,7 @@ from sqlalchemy.pool import NullPool
 
 from app.db.database import Base, get_db
 from app.db.database import engine as app_engine
-from app.db.models import Universe
+from app.db.models import FinancialMetrics, Universe
 from app.models.universe import SNAPSHOT_SOURCE_COMMIT
 from scripts.refresh_universe import build_rows, build_upsert, parse_csv
 
@@ -43,6 +43,37 @@ def fixture_rows() -> list[dict]:
     )
     assert rejets == []
     return rows
+
+
+# Métriques de test, calquées sur des formes réelles du bulk. EOG porte des
+# ratios complets ; APA n'a que le ROA ; COP a des capitaux propres négatifs,
+# donc ni ROE ni levier ; AR ne porte AUCUNE métrique (ligne servie, ratios
+# nuls, comme un émetteur ifrs-full). Les autres symboles de la fixture n'ont
+# pas de ligne du tout — le LEFT JOIN doit quand même les rendre.
+METRIC_ROWS = [
+    dict(symbol="EOG", cik=821189, taxonomy="us-gaap", fiscal_year=2025,
+         fiscal_period_end=date(2025, 12, 31), roe=18.4, roa=11.2,
+         net_margin=22.5, operating_margin=28.1, lt_debt_to_equity=0.21,
+         current_ratio=1.8, revenue_cagr_3y=9.4, revenue_cagr_5y=12.1,
+         net_income_cagr_3y=7.7, revenues=2.4e10, net_income=5.4e9,
+         stockholders_equity=2.9e10, assets=4.8e10),
+    dict(symbol="APA", cik=1841666, taxonomy="us-gaap", fiscal_year=2025,
+         fiscal_period_end=date(2025, 12, 31), roa=4.1, revenues=8.0e9,
+         net_income=6.0e8, assets=1.5e10),
+    dict(symbol="COP", cik=1163165, taxonomy="us-gaap", fiscal_year=2025,
+         fiscal_period_end=date(2025, 6, 30), roa=-2.0, net_margin=-5.0,
+         revenues=1.0e10, net_income=-5.0e8, stockholders_equity=-1.0e9,
+         assets=2.5e10),
+    dict(symbol="AR", cik=1433270, taxonomy="ifrs-full"),
+]
+
+
+def metric_fixture_rows() -> list[dict]:
+    base = {c.name: None for c in FinancialMetrics.__table__.columns}
+    return [
+        {**base, **row, "source_snapshot": SNAPSHOT, "snapshot_date": SNAPSHOT}
+        for row in METRIC_ROWS
+    ]
 
 
 def make_engine():
@@ -67,9 +98,13 @@ def client():
         async with engine.begin() as conn:
             await conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{SCHEMA}"'))
             await conn.run_sync(
-                Base.metadata.create_all, tables=[Universe.__table__]
+                Base.metadata.create_all,
+                tables=[Universe.__table__, FinancialMetrics.__table__],
             )
             await conn.execute(build_upsert(fixture_rows()))
+            await conn.execute(
+                FinancialMetrics.__table__.insert(), metric_fixture_rows()
+            )
 
     async def _teardown() -> None:
         async with engine.begin() as conn:
@@ -349,3 +384,158 @@ def test_peers_exclut_les_delistes(client):
     assert {"BCEI", "BPMP"}.isdisjoint(set(symbols(payload)))
     data = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
     assert {"BCEI", "BPMP"}.isdisjoint(set(data))
+
+
+# ---------------------------------------------------------------------------
+# Screener : filtres financiers (s'AJOUTENT aux catégoriels)
+# ---------------------------------------------------------------------------
+
+
+def test_sans_filtre_financier_la_jointure_ne_retire_aucune_ligne(client):
+    """Non-régression du LEFT JOIN : le total doit être celui d'avant.
+
+    Seules 4 lignes de la fixture portent des métriques ; si la jointure était
+    un INNER, le total tomberait de 33 à 4.
+    """
+    payload = client.get("/api/v1/screener", params={"limit": 200}).json()
+    assert payload["total"] == 33
+
+
+def test_items_portent_les_metriques_quand_elles_existent(client):
+    payload = client.get("/api/v1/screener", params={"limit": 200}).json()
+    par_symbole = {item["symbol"]: item for item in payload["items"]}
+
+    eog = par_symbole["EOG"]
+    assert eog["roe"] == 18.4
+    assert eog["current_ratio"] == 1.8
+    assert eog["fiscal_year"] == 2025
+    assert eog["fiscal_period_end"] == "2025-12-31"
+
+    # Émetteur sans ligne de métriques : présent, tout à null — jamais 0.
+    assert par_symbole["DVN"]["roe"] is None
+    assert par_symbole["DVN"]["fiscal_period_end"] is None
+
+
+def test_filtre_financier_exclut_les_emetteurs_sans_la_metrique(client):
+    """`roe >= x` ne matche jamais NULL — comportement voulu, pas un effet de bord.
+
+    Un ROE inconnu n'est pas un ROE de zéro : il est hors de portée de la
+    question posée. C'est la doctrine `null ≠ 0` appliquée au filtrage.
+    """
+    payload = client.get(
+        "/api/v1/screener", params={"min_roe": 0, "limit": 200}
+    ).json()
+    assert symbols(payload) == ["EOG"]
+    assert payload["total"] == 1
+
+
+def test_filtre_financier_borne_haute(client):
+    payload = client.get(
+        "/api/v1/screener", params={"max_lt_debt_to_equity": 0.5, "limit": 200}
+    ).json()
+    assert symbols(payload) == ["EOG"]
+
+
+def test_capitaux_propres_negatifs_sortent_des_filtres_de_rentabilite(client):
+    """COP a des capitaux propres négatifs : ni ROE ni levier, donc jamais retenu."""
+    for param in ("min_roe", "max_roe"):
+        payload = client.get(
+            "/api/v1/screener", params={param: 1000 if param == "max_roe" else -1000,
+                                        "limit": 200}
+        ).json()
+        assert "COP" not in symbols(payload)
+    # Mais il reste atteignable sur une métrique qu'il porte réellement.
+    payload = client.get(
+        "/api/v1/screener", params={"min_roa": -10, "limit": 200}
+    ).json()
+    assert "COP" in symbols(payload)
+
+
+def test_filtres_financiers_se_combinent_avec_les_categoriels(client):
+    """Les financiers s'AJOUTENT : un secteur qui ne matche pas vide le résultat."""
+    retenu = client.get(
+        "/api/v1/screener",
+        params={"sector": "Energy", "min_roe": 10, "limit": 200},
+    ).json()
+    assert symbols(retenu) == ["EOG"]
+
+    ecarte = client.get(
+        "/api/v1/screener",
+        params={"sector": "Technology", "min_roe": 10, "limit": 200},
+    ).json()
+    assert ecarte["total"] == 0
+
+
+def test_filtre_combine_serre_ne_rend_rien_plutot_qu_une_approximation(client):
+    payload = client.get(
+        "/api/v1/screener",
+        params={"min_roe": 15, "min_net_margin": 20, "min_current_ratio": 5,
+                "limit": 200},
+    ).json()
+    assert payload["total"] == 0
+    assert payload["items"] == []
+
+
+def test_tri_par_metrique_place_les_null_en_dernier_dans_les_deux_sens(client):
+    """Une métrique absente n'est ni la plus petite ni la plus grande."""
+    for order in ("desc", "asc"):
+        payload = client.get(
+            "/api/v1/screener",
+            params={"sort": "roa", "order": order, "limit": 200},
+        ).json()
+        values = [item["roa"] for item in payload["items"]]
+        renseignes = [v for v in values if v is not None]
+        assert values[: len(renseignes)] == renseignes, "les null doivent finir la liste"
+        assert renseignes == sorted(renseignes, reverse=(order == "desc"))
+
+
+def test_tri_reste_deterministe_sur_les_ex_aequo(client):
+    """Tiebreak `symbol` ASC : sans lui la pagination trouerait."""
+    page1 = client.get(
+        "/api/v1/screener", params={"sort": "roe", "limit": 10, "offset": 0}
+    ).json()
+    page2 = client.get(
+        "/api/v1/screener", params={"sort": "roe", "limit": 10, "offset": 10}
+    ).json()
+    assert set(symbols(page1)) & set(symbols(page2)) == set()
+    # Les ex aequo (tous à null) sont ordonnés par symbole.
+    nulls = [i["symbol"] for i in page1["items"] + page2["items"] if i["roe"] is None]
+    assert nulls == sorted(nulls)
+
+
+def test_tri_inconnu_est_refuse_explicitement(client):
+    response = client.get("/api/v1/screener", params={"sort": "market_cap"})
+    assert response.status_code == 422
+    assert "tri inconnu" in response.json()["detail"]
+
+
+def test_reponse_porte_les_deux_snapshots_distincts(client):
+    """Univers et bulk se rafraîchissent indépendamment — deux dates."""
+    payload = client.get("/api/v1/screener", params={"limit": 1}).json()
+    assert payload["snapshot_date"] == "2026-08-01"
+    assert payload["metrics_snapshot_date"] == "2026-08-01"
+    assert payload["metrics_source_snapshot"] == "2026-08-01"
+
+
+def test_options_expose_les_bornes_observees_par_metrique(client):
+    payload = client.get("/api/v1/screener/options").json()
+    metrics = payload["metrics"]
+    assert set(metrics) == {
+        "roe", "roa", "net_margin", "operating_margin", "lt_debt_to_equity",
+        "current_ratio", "revenue_cagr_3y", "revenue_cagr_5y",
+        "net_income_cagr_3y",
+    }
+    # `roa` est porté par 3 émetteurs de la fixture, `roe` par un seul.
+    assert metrics["roa"]["count"] == 3
+    assert metrics["roa"]["min"] == -2.0
+    assert metrics["roa"]["max"] == 11.2
+    assert metrics["roe"]["count"] == 1
+    # Une métrique que personne ne porte s'annonce vide, pas à zéro.
+    assert metrics["net_income_cagr_3y"]["count"] == 1
+
+
+def test_options_ne_regresse_pas_sur_les_listes_categorielles(client):
+    payload = client.get("/api/v1/screener/options").json()
+    assert "Energy" in payload["sector"]
+    assert "United States" in payload["country"]
+    assert payload["source"] == "financedatabase"

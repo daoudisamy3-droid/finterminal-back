@@ -170,3 +170,93 @@ class ThirteenFBreadth(Base):
                 self.snapshot_date.isoformat() if self.snapshot_date else None
             ),
         }
+
+
+class FinancialMetrics(Base):
+    """Ratios financiers d'un émetteur, calculés depuis le bulk XBRL SEC.
+
+    Une ligne = un symbole. Alimentée exclusivement par
+    `scripts/refresh_bulk_facts.py`, en manuel, depuis `companyfacts.zip`.
+
+    **Ratios pré-calculés plutôt que séries stockées**, arbitrage mesuré en
+    Phase 0 : les séries auraient pesé 710 518 lignes et 133 Mo (+65 % de la
+    base) et auraient forcé le screener à calculer à la volée sur une
+    expression non indexable. Ici chaque ratio est une colonne indexée, donc
+    `WHERE roe > 15` est un parcours d'index. Le recalcul complet à chaque
+    refresh ne coûte rien : ~5 min pour 6 909 émetteurs, en manuel. Et stocker
+    les séries aurait dupliqué ce que `/fundamentals/long` calcule déjà à la
+    demande depuis le même module.
+
+    Les quatre entrées brutes du dernier exercice accompagnent les ratios : le
+    coût marginal sur la ligne est nul, et un ratio affiché devient justifiable
+    sans second appel.
+
+    **La ligne existe même quand tous les ratios sont nuls.** Un émetteur en
+    `ifrs-full`, `ffd` ou `cef` — 8,5 % du périmètre mesuré — n'a aucun concept
+    us-gaap : sa `taxonomy` est exposée, ses ratios sont nuls, et il est
+    compté. Jamais exclu en silence.
+    """
+
+    __tablename__ = "financial_metrics"
+
+    symbol = Column(String, primary_key=True)
+    cik = Column(Integer, nullable=False, index=True)
+    taxonomy = Column(String, nullable=True, index=True)
+
+    # `fiscal_period_end` n'est pas décoratif : 85,4 % des émetteurs clôturent
+    # en décembre, les autres s'étalent sur dix mois. Deux lignes du screener
+    # peuvent porter des périodes distantes de 11 mois, et l'année seule le
+    # masquerait.
+    fiscal_year = Column(Integer, nullable=True, index=True)
+    fiscal_period_end = Column(Date, nullable=True)
+
+    # Ratios. Indexés un à un : ce sont les colonnes de filtrage du screener.
+    roe = Column(Float, nullable=True, index=True)
+    roa = Column(Float, nullable=True, index=True)
+    net_margin = Column(Float, nullable=True, index=True)
+    operating_margin = Column(Float, nullable=True, index=True)
+    lt_debt_to_equity = Column(Float, nullable=True, index=True)
+    current_ratio = Column(Float, nullable=True, index=True)
+    revenue_cagr_3y = Column(Float, nullable=True, index=True)
+    revenue_cagr_5y = Column(Float, nullable=True, index=True)
+    net_income_cagr_3y = Column(Float, nullable=True, index=True)
+
+    # Entrées brutes du dernier exercice, pour justifier un ratio affiché.
+    revenues = Column(Float, nullable=True)
+    net_income = Column(Float, nullable=True)
+    stockholders_equity = Column(Float, nullable=True)
+    assets = Column(Float, nullable=True)
+
+    source_snapshot = Column(Date, nullable=True)  # Last-Modified du bulk SEC
+    snapshot_date = Column(Date, nullable=False)  # date d'ingestion
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO) pour l'API."""
+        return {
+            "symbol": self.symbol,
+            "cik": self.cik,
+            "taxonomy": self.taxonomy,
+            "fiscal_year": self.fiscal_year,
+            "fiscal_period_end": (
+                self.fiscal_period_end.isoformat() if self.fiscal_period_end else None
+            ),
+            "roe": self.roe,
+            "roa": self.roa,
+            "net_margin": self.net_margin,
+            "operating_margin": self.operating_margin,
+            "lt_debt_to_equity": self.lt_debt_to_equity,
+            "current_ratio": self.current_ratio,
+            "revenue_cagr_3y": self.revenue_cagr_3y,
+            "revenue_cagr_5y": self.revenue_cagr_5y,
+            "net_income_cagr_3y": self.net_income_cagr_3y,
+            "revenues": self.revenues,
+            "net_income": self.net_income,
+            "stockholders_equity": self.stockholders_equity,
+            "assets": self.assets,
+            "source_snapshot": (
+                self.source_snapshot.isoformat() if self.source_snapshot else None
+            ),
+            "snapshot_date": (
+                self.snapshot_date.isoformat() if self.snapshot_date else None
+            ),
+        }

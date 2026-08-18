@@ -471,6 +471,37 @@ async def get_holders(
     )
 
 
+@router.get("/{symbol}/ownership-filings")
+async def get_ownership_filings(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Dépôts de propriété SEC : blocs >5 % (13D/13G) et préavis de vente (144).
+
+    Donnée structurée et datée, telle que déposée — **aucun signal, aucun
+    verdict**. `intent` distingue le 13D (participation avec intention active,
+    activisme) du 13G (détention passive).
+
+    Les dépôts antérieurs à novembre 2024 portent l'ancien nom `SC 13D/G` et ne
+    sont pas structurés : leurs lignes sortent avec `era: "legacy"`,
+    `degraded: true` et des chiffres à `null` — jamais à 0.
+
+    `planned_sales` liste des **préavis** de vente (Form 144), pas des
+    transactions exécutées : ne pas confondre avec le signal insiders.
+
+    Non-US → 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Dépôts de propriété SEC (13D/13G, Form 144)")
+    _, edgar, _ = services
+    return await _route(
+        symbol,
+        "ownership_filings",
+        fmp_func=None,
+        edgar_func=lambda s: edgar.get_ownership_filings(s),
+        yf_func=None,
+    )
+
+
 @router.get("/{symbol}/dividends-splits")
 async def get_dividends_splits(
     symbol: str,

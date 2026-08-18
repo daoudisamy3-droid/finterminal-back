@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import time
 from datetime import date, timedelta
 from typing import Any
 
@@ -32,6 +33,7 @@ from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
 )
+from app.services import ownership
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -40,6 +42,9 @@ logger = logging.getLogger(__name__)
 # les appels edgartools exécutés en thread. Une seule instance : c'est ce qui
 # garantit que les deux chemins ne consomment pas deux budgets indépendants.
 SEC_LIMITER = RateLimiter(SEC_RATE_LIMIT_PER_SEC)
+
+# Plafond mural de l'endpoint ownership, sous les 20 s de timeout du front.
+OWNERSHIP_HARD_TIMEOUT_SECONDS = 18.0
 
 
 class EDGARService:
@@ -274,6 +279,78 @@ class EDGARService:
         await self.cache.set(cache_key, result, CACHE_TTL["smart_money"])
         return result
 
+    # Version de FORME du payload ownership caché.
+    _OWNERSHIP_CACHE_VERSION = "v1"
+
+    async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
+        """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.
+
+        La recherche inverse — quels dépôts VISENT cet émetteur — est gratuite :
+        `submissions/CIK….json`, que `/filings` télécharge déjà, indexe les
+        13D/13G déposés par des tiers sur le titre.
+
+        Cache 24 h : un 13D se dépose dans les 5 jours ouvrés suivant le
+        franchissement du seuil, et les 13G sont trimestriels. Un jour de
+        décalage est sans conséquence à l'horizon du produit, et borne la
+        charge SEC.
+        """
+        if not os.environ.get("EDGAR_IDENTITY"):
+            raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
+
+        cache_key = Cache.build_key(
+            "edgar",
+            "ownership",
+            symbol.upper(),
+            self._OWNERSHIP_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        try:
+            # Plafond mural DUR, en plus du budget de parse interne.
+            #
+            # Le budget de `_fetch_ownership_sync` borne le moment où l'on
+            # arrête de LANCER du travail, pas la fin d'un appel déjà parti.
+            # Or edgartools laisse filer jusqu'à 30 s sur une lecture bloquée
+            # puis retente cinq fois : mesuré sur KO, un seul ReadTimeout a
+            # porté la réponse à 34 s. Ni son `TIMEOUT` (défini mais jamais
+            # utilisé dans le chemin de requête) ni ses tentatives (figées
+            # dans des décorateurs à l'import) ne sont réglables de l'extérieur.
+            #
+            # 18 s garantit une réponse dans le budget de 20 s du front, quoi
+            # qu'il arrive. Le thread orphelin se termine seul ; on perd son
+            # travail plutôt que de faire attendre l'appelant sans borne.
+            result = await asyncio.wait_for(
+                self._run_metered(_fetch_ownership_sync, symbol.upper()),
+                timeout=OWNERSHIP_HARD_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            logger.warning(
+                "edgar ownership %s : plafond de %.0f s atteint",
+                symbol,
+                OWNERSHIP_HARD_TIMEOUT_SECONDS,
+            )
+            raise SourceUnavailableError("edgar", "ownership timeout")
+        except TickerNotFoundError:
+            raise
+        except SourceUnavailableError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "edgar ownership %s failed: %s: %s",
+                symbol,
+                type(e).__name__,
+                e,
+                exc_info=True,
+            )
+            raise SourceUnavailableError(
+                "edgar", f"ownership failed: {type(e).__name__}"
+            )
+
+        await self.cache.set(cache_key, result, CACHE_TTL["ownership"])
+        return result
+
     async def _run_metered(self, fn: Any, *args: Any) -> Any:
         """Exécute un bloc edgartools en thread, sous le budget SEC partagé.
 
@@ -429,3 +506,168 @@ def _fetch_smart_money_sync(
         market_cap=market_cap,
     )
     return {"transactions": transactions, "signal": signal}
+
+
+# ---------------------------------------------------------------------------
+# Dépôts de propriété (13D/13G + Form 144) — bloc synchrone edgartools
+# ---------------------------------------------------------------------------
+
+
+def _filing_url(filing: Any) -> str | None:
+    """Lien EDGAR d'un dépôt. Doit TOUJOURS aboutir : c'est le dernier recours
+    du lecteur quand tout le reste du parsing a échoué."""
+    for attr in ("url", "homepage_url", "filing_url"):
+        value = getattr(filing, attr, None)
+        if value:
+            return str(value)
+    return None
+
+
+def _accession(filing: Any) -> str | None:
+    value = getattr(filing, "accession_no", None) or getattr(
+        filing, "accession_number", None
+    )
+    return str(value) if value else None
+
+
+def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
+    """Bloc synchrone : liste puis parse les dépôts de propriété.
+
+    Stratégie à deux vitesses, dictée par les mesures (cf. `app/services/
+    ownership.py`) :
+
+    - dépôt **structuré** (`SCHEDULE 13*`) → `.obj()`, médiane 0,18 s, chiffres
+      complets ;
+    - dépôt **legacy** (`SC 13*`) → en-tête seul, 0,02 s. Jamais `.obj()` : il
+      coûte jusqu'à 13 s et ne rend aucun chiffre.
+
+    Un budget de temps mural plafonne la boucle. Passé ce budget, les dépôts
+    restants sortent en lignes dégradées : la réponse est bornée par
+    construction, ce qui est la seule garantie tenable sur des milliers
+    d'émetteurs qu'on ne peut pas tester un par un.
+    """
+    from edgar import Company  # import local : ne charge pas edgartools au boot.
+
+    limiter.acquire_sync()
+    try:
+        company = Company(symbol)
+    except Exception as e:  # noqa: BLE001
+        if _is_company_not_found(e):
+            raise TickerNotFoundError()
+        raise
+
+    issuer_cik = getattr(company, "cik", None)
+
+    def _list(forms: Any, limit: int) -> list[Any]:
+        limiter.acquire_sync()
+        try:
+            found = company.get_filings(form=forms)
+            return list(found.head(limit)) if found is not None else []
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "edgar ownership %s : listing %s échoué : %s: %s",
+                symbol, forms, type(e).__name__, e,
+            )
+            return []
+
+    block_filings = _list(list(ownership.BLOCK_FORMS), ownership.MAX_BLOCKS)
+    sale_filings = _list(ownership.FORM_144, ownership.MAX_PLANNED_SALES)
+
+    deadline = time.monotonic() + ownership.PARSE_BUDGET_SECONDS
+    parse_failed = 0
+    parse_skipped = 0
+
+    blocks: list[dict[str, Any]] = []
+    for filing in block_filings:
+        form = str(getattr(filing, "form", ""))
+        meta = ownership.classify_form(form)
+        common = {
+            "form": form,
+            "filed_date": getattr(filing, "filing_date", None),
+            "accession_number": _accession(filing),
+            "edgar_url": _filing_url(filing),
+        }
+        if time.monotonic() > deadline:
+            parse_skipped += 1
+            blocks.append(
+                ownership.build_block_row(**common, degraded_reason="parse_budget_exhausted")
+            )
+            continue
+        try:
+            if meta["era"] == ownership.ERA_STRUCTURED:
+                limiter.acquire_sync()
+                parsed = filing.obj()
+                persons = getattr(parsed, "reporting_persons", None) or []
+                if persons:
+                    blocks.append(ownership.build_block_row(**common, person=persons[0]))
+                    continue
+                # Structuré mais sans personne déclarante : on retombe sur
+                # l'en-tête plutôt que de perdre la ligne.
+                limiter.acquire_sync()
+                name, cik = ownership.pick_holder(
+                    getattr(filing.header, "filers", None), issuer_cik
+                )
+                blocks.append(
+                    ownership.build_block_row(**common, holder=name, holder_cik=cik)
+                )
+            else:
+                limiter.acquire_sync()
+                name, cik = ownership.pick_holder(
+                    getattr(filing.header, "filers", None), issuer_cik
+                )
+                blocks.append(
+                    ownership.build_block_row(**common, holder=name, holder_cik=cik)
+                )
+        except Exception as e:  # noqa: BLE001
+            parse_failed += 1
+            logger.warning(
+                "edgar ownership %s : dépôt %s illisible : %s: %s",
+                symbol, common["accession_number"], type(e).__name__, e,
+            )
+            blocks.append(
+                ownership.build_block_row(**common, degraded_reason="parse_failed")
+            )
+
+    planned_sales: list[dict[str, Any]] = []
+    for filing in sale_filings:
+        common = {
+            "notice_date": getattr(filing, "filing_date", None),
+            "accession_number": _accession(filing),
+            "edgar_url": _filing_url(filing),
+        }
+        if time.monotonic() > deadline:
+            parse_skipped += 1
+            planned_sales.append(
+                ownership.build_planned_sale_row(
+                    **common, degraded_reason="parse_budget_exhausted"
+                )
+            )
+            continue
+        try:
+            limiter.acquire_sync()
+            planned_sales.append(
+                ownership.build_planned_sale_row(**common, notice=filing.obj())
+            )
+        except Exception as e:  # noqa: BLE001
+            parse_failed += 1
+            logger.warning(
+                "edgar ownership %s : Form 144 %s illisible : %s: %s",
+                symbol, common["accession_number"], type(e).__name__, e,
+            )
+            planned_sales.append(
+                ownership.build_planned_sale_row(**common, degraded_reason="parse_failed")
+            )
+
+    counts = {
+        "blocks_returned": len(blocks),
+        "blocks_available": len(block_filings),
+        "planned_sales_returned": len(planned_sales),
+        "planned_sales_available": len(sale_filings),
+        "parse_failed": parse_failed,
+        "parse_skipped_budget": parse_skipped,
+    }
+    logger.info(
+        "edgar ownership %s : %d blocs, %d préavis, %d illisibles, %d hors budget",
+        symbol, len(blocks), len(planned_sales), parse_failed, parse_skipped,
+    )
+    return ownership.build_payload(blocks, planned_sales, counts)

@@ -64,6 +64,9 @@ CACHE_TTL: dict[str, int] = {
     "analyst_grades": 43200,
     "smart_money": 21600,
     "holders": 604800,
+    # 13D/13G et Form 144 : dépôts événementiels. 24 h aligne le TTL sur
+    # `filings`, qui sert le même `submissions`.
+    "ownership": 86400,
     "macro": 21600,
     "markets": 300,
     "ipo_calendar": 3600,

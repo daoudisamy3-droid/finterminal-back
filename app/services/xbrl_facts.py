@@ -127,6 +127,19 @@ CONCEPTS: dict[str, tuple[str, str, tuple[str, ...]]] = {
         "LongTermDebtAndCapitalLeaseObligations",
         "LongTermBorrowings",
     )),
+    # Actif et passif courants : ajoutés pour le `current_ratio` du screener
+    # bulk, et servis du même coup par `/fundamentals/long`.
+    #
+    # Couverture mesurée sur 200 émetteurs du bulk : **60,5 % chacun, et
+    # exactement le même ensemble d'émetteurs**. L'absence est SÉMANTIQUE, pas
+    # accidentelle : banques, assureurs et sociétés d'investissement publient
+    # un bilan NON CLASSÉ, où la distinction courant / non courant n'existe
+    # pas. Il n'y a donc rien à reconstituer — série vide, `missing_concepts`,
+    # et `current_ratio` à null chez eux. Ne pas chaîner de tags de repli ici :
+    # additionner des sous-postes donnerait un total qui n'est pas celui que
+    # l'émetteur a choisi de ne pas publier.
+    "assets_current": ("USD", INSTANT, ("AssetsCurrent",)),
+    "liabilities_current": ("USD", INSTANT, ("LiabilitiesCurrent",)),
 }
 
 
@@ -158,9 +171,17 @@ def _is_annual_duration(row: dict[str, Any]) -> bool:
 
 
 def _is_annual_instant(row: dict[str, Any]) -> bool:
-    # Un instantané n'a pas de `start`. On le prend au bilan annuel, sinon on
-    # ramasserait les quatre points trimestriels de la même année.
-    return not row.get("start") and str(row.get("form", "")).startswith("10-K")
+    # Un instantané n'a pas de `start` : c'est le seul critère qui reste ici.
+    #
+    # Cette fonction portait aussi un `form.startswith("10-K")`, destiné à
+    # écarter les quatre points trimestriels d'un 10-Q. `_is_annual_report`
+    # s'en charge désormais, en amont et pour TOUS les concepts — et il le fait
+    # mieux : le `startswith` excluait aussi les 20-F et 40-F, si bien que les
+    # émetteurs privés étrangers et canadiens n'avaient aucune donnée de bilan
+    # (actif, capitaux propres, dette, trésorerie) alors que leur compte de
+    # résultat passait. Le doublon n'était pas seulement redondant, il était
+    # plus restrictif que voulu.
+    return not row.get("start")
 
 
 def _year_of(row: dict[str, Any]) -> int | None:
@@ -169,6 +190,44 @@ def _year_of(row: dict[str, Any]) -> int | None:
         return int(str(end)[:4])
     except (TypeError, ValueError):
         return None
+
+
+# Formulaires dont un fait annuel est recevable : les RAPPORTS FINANCIERS
+# annuels, et eux seuls.
+#
+# Un fait XBRL peut venir de n'importe quel dépôt — proxy, 8-K, S-1, 10-Q — et
+# la déduplication par `filed` le plus récent faisait gagner le dernier déposé,
+# quelle qu'en soit la nature. C'est faux : un DEF 14A tague `NetIncomeLoss`
+# dans sa table pay-vs-performance, avec ses propres conventions d'échelle.
+#
+# Cas mesuré, Black Diamond Therapeutics (CIK 1701541), exercice 2025 :
+#
+#   10-K     déposé 2026-03-16 → NetIncomeLoss =     22 367 000
+#   DEF 14A  déposé 2026-04-29 → NetIncomeLoss = 22 367 000 000   (×1000)
+#
+# Le proxy, plus récent, l'emportait — et le ROE sortait à 19 933 % au lieu de
+# 19,9 %. Mesuré sur 400 émetteurs : **1,04 % des points de série venaient d'un
+# DEF 14A, touchant 100 émetteurs sur 400.**
+#
+# Le filtre coûte 0,15 % des couples année-concept (69 sur 46 561, 20 émetteurs
+# sur 400) — des années dont un 8-K ou un S-1 était l'unique source. Perdre
+# 0,15 % de données honnêtes pour supprimer des valeurs fausses chez un quart
+# des émetteurs est le bon échange.
+#
+# Ne PAS élargir cet ensemble sans mesurer : chaque forme ajoutée rouvre la
+# porte à une convention d'échelle différente.
+ANNUAL_REPORT_FORMS: frozenset[str] = frozenset(
+    {
+        "10-K", "10-K/A", "10-KT", "10-KT/A",  # émetteurs domestiques
+        "20-F", "20-F/A",                       # émetteurs privés étrangers
+        "40-F", "40-F/A",                       # régime canadien (MJDS)
+    }
+)
+
+
+def _is_annual_report(row: dict[str, Any]) -> bool:
+    """Vrai si le fait provient d'un rapport financier annuel."""
+    return str(row.get("form") or "").strip().upper() in ANNUAL_REPORT_FORMS
 
 
 # ---------------------------------------------------------------------------
@@ -180,6 +239,11 @@ def series_for_tag(
     gaap: dict[str, Any], tag: str, period_type: str, expected_unit: str
 ) -> tuple[dict[int, dict[str, Any]], int]:
     """Série annuelle d'UN tag, dédupliquée par `filed` le plus récent.
+
+    Deux filtres AVANT la déduplication, et l'ordre compte : on restreint
+    d'abord aux rapports financiers annuels (`ANNUAL_REPORT_FORMS`), puis on
+    garde le dépôt le plus récent PARMI EUX. Dédupliquer d'abord laisserait un
+    proxy plus récent écraser le 10-K qu'il commente.
 
     Retourne (série par année, nombre de points écartés par le garde-fou
     d'unités). Le garde-fou n'a jamais mordu sur le panel de mesure, mais un
@@ -197,6 +261,8 @@ def series_for_tag(
             mismatched += len(rows or ())
             continue
         for row in rows or ():
+            if not _is_annual_report(row):
+                continue
             keep = (
                 _is_annual_duration(row)
                 if period_type == DURATION

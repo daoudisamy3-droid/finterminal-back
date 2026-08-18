@@ -189,7 +189,19 @@ class EDGARService:
 
     # Version de FORME du payload fundamentals_long. v1 = passage du XBRL brut
     # (3,5 Mo servis tels quels) aux séries annuelles parsées.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v1"
+    #
+    # v2 : `assets_current` et `liabilities_current` entrent dans `CONCEPTS`
+    # pour le `current_ratio` du screener bulk. La forme change deux fois —
+    # deux blocs de plus dans `concepts`, et `coverage.concepts_requested`
+    # passe de 12 à 14. Sans bump, tout ticker déjà chaud servirait l'ancienne
+    # couverture pendant 7 jours.
+    #
+    # v3 : les faits ne sont plus retenus que s'ils viennent d'un RAPPORT
+    # ANNUEL (`xbrl_facts.ANNUAL_REPORT_FORMS`). Le contenu servi change sans
+    # que le schéma bouge — un DEF 14A pouvait écraser le 10-K et faire sortir
+    # un résultat net 1000× trop grand. Même leçon que PR #22-23 : le bump ne
+    # se limite pas aux changements de forme.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v3"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

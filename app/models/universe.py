@@ -107,7 +107,12 @@ async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
 
 
 class UniverseItem(BaseModel):
-    """Une ligne de l'univers en vue liste (le résumé long est exclu)."""
+    """Une ligne de l'univers en vue liste (le résumé long est exclu).
+
+    Les champs financiers viennent de `financial_metrics`, jointe en LEFT :
+    un émetteur sans métrique reste dans la liste avec des `null`, il n'est
+    jamais écarté par la simple présence de la jointure.
+    """
 
     symbol: str
     name: str | None = None
@@ -118,9 +123,27 @@ class UniverseItem(BaseModel):
     exchange: str | None = None
     mic: str | None = None
 
+    fiscal_year: int | None = None
+    fiscal_period_end: date | None = None
+    roe: float | None = None
+    roa: float | None = None
+    net_margin: float | None = None
+    operating_margin: float | None = None
+    lt_debt_to_equity: float | None = None
+    current_ratio: float | None = None
+    revenue_cagr_3y: float | None = None
+    revenue_cagr_5y: float | None = None
+    net_income_cagr_3y: float | None = None
+
 
 class ScreenerResponse(BaseModel):
-    """Réponse de /api/v1/screener."""
+    """Réponse de /api/v1/screener.
+
+    `metrics_snapshot_date` date l'ingestion du bulk XBRL, distincte du
+    `snapshot_date` de l'univers : les deux jeux se rafraîchissent
+    indépendamment, en manuel, et confondre leurs dates masquerait un bulk
+    périmé derrière un univers frais.
+    """
 
     items: list[UniverseItem]
     total: int
@@ -129,6 +152,21 @@ class ScreenerResponse(BaseModel):
     source: str = UNIVERSE_SOURCE
     snapshot_date: date | None = None
     snapshot_date_source: str | None = None
+    metrics_snapshot_date: date | None = None
+    metrics_source_snapshot: date | None = None
+
+
+class MetricBounds(BaseModel):
+    """Bornes observées d'une métrique, pour que le front calibre ses champs.
+
+    `count` est le nombre d'émetteurs qui portent la métrique — un curseur
+    calibré sur des bornes issues de 300 lignes ne se présente pas comme un
+    curseur calibré sur 5 000.
+    """
+
+    min: float | None = None
+    max: float | None = None
+    count: int = 0
 
 
 class ScreenerOptions(BaseModel):
@@ -140,9 +178,11 @@ class ScreenerOptions(BaseModel):
     market_cap: list[str]
     exchange: list[str]
     mic: list[str]
+    metrics: dict[str, MetricBounds] = {}
     source: str = UNIVERSE_SOURCE
     snapshot_date: date | None = None
     snapshot_date_source: str | None = None
+    metrics_snapshot_date: date | None = None
 
 
 class PeersResponse(BaseModel):

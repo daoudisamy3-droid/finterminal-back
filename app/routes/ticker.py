@@ -507,6 +507,42 @@ async def get_ownership_filings(
     )
 
 
+@router.get("/{symbol}/governance")
+async def get_governance(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
+
+    Extrait du dernier proxy annuel (DEF 14A) déposé à la SEC — donnée
+    publiée telle quelle, **aucun retraitement, aucun classement, aucun avis**.
+
+    Chaque bloc porte sa propre profondeur : `pay_vs_performance` couvre 2 à 5
+    exercices selon ce que le dépôt contient, `pay_ratio` un seul, et la
+    rémunération nominative n'existe pas chez tous les émetteurs. Un bloc
+    absent sort à `null`, jamais à 0.
+
+    Le pay ratio est **recoupé avant d'être servi** : `ceo_compensation` sort à
+    `null` avec sa raison quand il contredit `peo_total_comp`, et `consistent`
+    dit si le ratio publié recoupe ses propres composantes.
+
+    Un émetteur sans proxy — une holding fraîchement créée, une IPO récente —
+    répond **200** avec des blocs vides et `unavailable_reason`, pas une
+    erreur : ne pas avoir déposé est un fait, pas une panne.
+
+    Non-US → 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Gouvernance (proxy annuel DEF 14A)")
+    _, edgar, _ = services
+    return await _route(
+        symbol,
+        "governance",
+        fmp_func=None,
+        edgar_func=lambda s: edgar.get_governance(s),
+        yf_func=None,
+    )
+
+
 @router.get("/{symbol}/dividends-splits")
 async def get_dividends_splits(
     symbol: str,

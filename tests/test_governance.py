@@ -1,0 +1,950 @@
+"""Tests de la logique gouvernance (DEF 14A).
+
+Aucun réseau. Toutes les fixtures sont des valeurs RÉELLES capturées sur
+EDGAR le 2026-08-18 via edgartools 5.49.0 — y compris, et surtout, les
+valeurs cassées : ce sont elles que le module doit intercepter.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from types import SimpleNamespace
+from typing import Any
+
+import pytest
+
+from app.exceptions import SourceUnavailableError, TickerNotFoundError
+from app.services import governance
+from app.services.edgar import EDGARService, _fetch_governance_sync, _records
+from tests.conftest import FakeCache
+
+
+def run(coro: Any) -> Any:
+    return asyncio.run(coro)
+
+
+# ---------------------------------------------------------------------------
+# Fixtures réelles — valeurs capturées sur EDGAR, non retouchées.
+# ---------------------------------------------------------------------------
+
+# AAPL, DEF 14A du 2026-01-08 : le cas nominal. Ratio 533, et 74 294 811 /
+# 139 483 = 532,6 — le recoupement passe.
+AAPL_PAY_RATIO = {
+    "ratio": 533,
+    "ceo_compensation": 74294811,
+    "median_employee_compensation": 139483,
+    "peo_total_comp": 74294811.0,
+}
+
+# NVDA, DEF 14A du 2026-05-12 : `ceo_compensation` contient en réalité la
+# MÉDIANE des salariés (282 050), alors que le CEO a touché 36 343 830.
+NVDA_PAY_RATIO = {
+    "ratio": 129,
+    "ceo_compensation": 282050,
+    "median_employee_compensation": None,
+    "peo_total_comp": 36343830.0,
+}
+
+# CRWD, DEF 14A du 2026-05-05 : facteur 10 exact entre les deux lectures du
+# même chiffre. Impossible de savoir laquelle est la bonne.
+CRWD_PAY_RATIO = {
+    "ratio": 1391,
+    "ceo_compensation": 24757914,
+    "median_employee_compensation": None,
+    "peo_total_comp": 247579143.0,
+}
+
+# RDDT, DEF 14A du 2026-04-23 : les composantes concordent entre elles
+# (3 101 009 = peo_total_comp) mais pas avec le ratio publié — 3 contre 11,3.
+RDDT_PAY_RATIO = {
+    "ratio": 3,
+    "ceo_compensation": 3101009,
+    "median_employee_compensation": 274953,
+    "peo_total_comp": 3101009.0,
+}
+
+# JPM, DEF 14A du 2026-04-06 : écart de 0,03 % entre les deux lectures — un
+# arrondi de publication, pas une incohérence. Doit passer.
+JPM_PAY_RATIO = {
+    "ratio": 363,
+    "ceo_compensation": 40644723,
+    "median_employee_compensation": 111905,
+    "peo_total_comp": 40632724.0,
+}
+
+# Forme RÉELLE du tableau `pay_vs_performance` : 7 colonnes, et AUCUN total.
+# Les totaux vivent dans `executive_compensation`, ci-dessous.
+AAPL_PVP_ROWS = [
+    {
+        "fiscal_year_end": "2021-09-25",
+        "peo_actually_paid_comp": 311845801.0,
+        "neo_avg_actually_paid_comp": 75307922.0,
+        "total_shareholder_return": 131.69,
+        "peer_group_tsr": 136.94,
+        "net_income": 94680000000.0,
+        "company_selected_measure_value": 365817000000.0,
+    },
+    {
+        "fiscal_year_end": "2025-09-27",
+        "peo_actually_paid_comp": 108423733.0,
+        "neo_avg_actually_paid_comp": 34125743.0,
+        "total_shareholder_return": 233.88,
+        "peer_group_tsr": 279.51,
+        "net_income": 112010000000.0,
+        "company_selected_measure_value": 416161000000.0,
+    },
+]
+
+# Forme RÉELLE du tableau `executive_compensation` : 5 colonnes, indexées sur
+# le même `fiscal_year_end`.
+AAPL_EXEC_COMP_ROWS = [
+    {
+        "fiscal_year_end": "2021-09-25",
+        "peo_total_comp": 98734394.0,
+        "peo_actually_paid_comp": 311845801.0,
+        "neo_avg_total_comp": 26987631.0,
+        "neo_avg_actually_paid_comp": 75307922.0,
+    },
+    {
+        "fiscal_year_end": "2025-09-27",
+        "peo_total_comp": 74294811.0,
+        "peo_actually_paid_comp": 108423733.0,
+        "neo_avg_total_comp": 23812358.0,
+        "neo_avg_actually_paid_comp": 34125743.0,
+    },
+]
+
+AAPL_SCT_ROWS = [
+    {
+        "name": "Tim Cook",
+        "title": "CEO",
+        "year": 2025,
+        "salary": 3000000,
+        "bonus": None,
+        "stock_awards": 57535293,
+        "option_awards": None,
+        "non_equity_incentive": 12000000,
+        "pension_change": None,
+        "other_compensation": 1759518,
+        "total": 74294811,
+    },
+    # Apostrophe typographique réelle du document.
+    {
+        "name": "Deirdre O’Brien Senior Vice",
+        "title": "President, Retail + People",
+        "year": 2025,
+        "salary": 1000000,
+        "bonus": None,
+        "stock_awards": 22009766,
+        "option_awards": None,
+        "non_equity_incentive": 4000000,
+        "pension_change": None,
+        "other_compensation": 37867,
+        "total": 27047633,
+    },
+]
+
+# JPM : lignes nominatives dont toutes les colonnes monétaires sont vides.
+JPM_SCT_ROWS = [
+    {
+        "name": "James DimonChairman and CEO",
+        "title": "",
+        "year": 2025,
+        "salary": None,
+        "bonus": None,
+        "stock_awards": None,
+        "option_awards": None,
+        "non_equity_incentive": None,
+        "pension_change": None,
+        "other_compensation": None,
+        "total": None,
+    }
+]
+
+AAPL_DIRECTOR_ROWS = [
+    {
+        "name": "Wanda Austin",
+        "fees_earned": 100000,
+        "stock_awards": 310035,
+        "option_awards": None,
+        "non_equity_incentive": None,
+        "pension_change": None,
+        "other_compensation": 2815,
+        "total": 412850,
+    }
+]
+
+
+def proposal(number: Any, description: str, kind: str, reco: Any) -> SimpleNamespace:
+    return SimpleNamespace(
+        number=number,
+        description=description,
+        proposal_type=kind,
+        board_recommendation=reco,
+    )
+
+
+# AAPL : 5 résolutions, une seule porte la recommandation du board.
+AAPL_PROPOSALS = [
+    proposal(1, "Election of Directors", "director_election", None),
+    proposal(2, "Ratification of Appointment", "auditor_ratification", None),
+    proposal(3, "Advisory Vote to Approve Executive Compensation", "say_on_pay", None),
+    proposal(4, "Shareholder Proposal", "shareholder_proposal", "AGAINST"),
+    proposal(5, "Company Proposal", "company_proposal", None),
+]
+
+# JPM : recommandation présente sur toutes.
+JPM_PROPOSALS = [
+    proposal(1, "Election of directors", "director_election", "FOR"),
+    proposal(2, "Advisory resolution to approve", "company_proposal", "FOR"),
+]
+
+
+def submissions_with_proxy() -> dict[str, Any]:
+    """Index `submissions` d'AAPL, réduit aux champs utilisés."""
+    return {
+        "cik": 320193,
+        "name": "Apple Inc.",
+        "filings": {
+            "recent": {
+                "form": ["8-K", "DEF 14A", "10-Q", "DEF 14A"],
+                "filingDate": ["2026-02-01", "2026-01-08", "2025-11-01", "2025-01-10"],
+                "accessionNumber": [
+                    "0000320193-26-000010",
+                    "0001308179-26-000008",
+                    "0000320193-25-000101",
+                    "0001308179-25-000006",
+                ],
+            },
+            "files": [{"name": "CIK0000320193-submissions-001.json"}],
+        },
+    }
+
+
+def submissions_xom() -> dict[str, Any]:
+    """ExxonMobil Holdings Corp : holding neuve, aucun proxy, aucune page."""
+    return {
+        "cik": 2115436,
+        "name": "ExxonMobil Holdings Corp",
+        "filings": {
+            "recent": {
+                "form": ["8-K", "S-4"],
+                "filingDate": ["2026-08-03", "2026-07-01"],
+                "accessionNumber": [
+                    "0002115436-26-000005",
+                    "0002115436-26-000001",
+                ],
+            },
+            "files": [],
+        },
+    }
+
+
+def submissions_jpm_out_of_window() -> dict[str, Any]:
+    """Gros déposant dont le proxy est sorti de la fenêtre de 12 mois."""
+    return {
+        "cik": 19617,
+        "name": "JPMORGAN CHASE & CO",
+        "filings": {
+            "recent": {
+                "form": ["8-K", "DEFA14A"],
+                "filingDate": ["2026-08-18", "2026-04-07"],
+                "accessionNumber": [
+                    "0000019617-26-000200",
+                    "0000019617-26-000097",
+                ],
+            },
+            "files": [{"name": f"CIK0000019617-submissions-{i:03d}.json"} for i in range(69)],
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Normalisation des chaînes
+# ---------------------------------------------------------------------------
+
+
+def test_clean_text_removes_non_breaking_spaces():
+    """`The\\xa0Vanguard\\xa0Group` ne doit jamais atteindre le front."""
+    assert governance.clean_text("The\xa0Vanguard\xa0Group") == "The Vanguard Group"
+    assert governance.clean_text("Mr.\xa0Huffman") == "Mr. Huffman"
+
+
+def test_clean_text_normalises_typographic_punctuation():
+    assert governance.clean_text("Deirdre O’Brien") == "Deirdre O'Brien"
+    assert governance.clean_text("“Say on Pay”") == '"Say on Pay"'
+    assert governance.clean_text("2024–2025") == "2024-2025"
+
+
+def test_clean_text_collapses_whitespace_and_returns_none_when_empty():
+    assert governance.clean_text("  Election   of \n Directors ") == "Election of Directors"
+    assert governance.clean_text("") is None
+    assert governance.clean_text("   ") is None
+    assert governance.clean_text(None) is None
+
+
+def test_clean_text_handles_exotic_spaces_nfkc_leaves_behind():
+    # U+202F (espace fine insécable) survit à NFKC ; la regex l'attrape.
+    assert governance.clean_text("Jane Doe") == "Jane Doe"
+
+
+# ---------------------------------------------------------------------------
+# Montants : null ≠ 0, mais 0 ≠ null non plus
+# ---------------------------------------------------------------------------
+
+
+def test_coerce_money_keeps_zero():
+    """Un dirigeant à 0 $ de salaire est un fait, pas un trou.
+
+    C'est l'inverse de `ownership.coerce_disclosed`, où un 0 est toujours un
+    échec de lecture. Même principe, sens opposé selon le domaine.
+    """
+    assert governance.coerce_money(0) == 0.0
+    assert governance.coerce_money(0.0) == 0.0
+    assert governance.coerce_money(None) is None
+    assert governance.coerce_money("illisible") is None
+
+
+def test_coerce_money_goes_through_decimal_without_binary_dust():
+    """Les valeurs numpy d'edgartools ne doivent pas traîner de poussière."""
+    assert governance.coerce_money("112010000000") == 112010000000.0
+    assert governance.coerce_money(float("nan")) is None
+    assert governance.coerce_money(float("inf")) is None
+
+
+# ---------------------------------------------------------------------------
+# Pay ratio — les quatre cas réels
+# ---------------------------------------------------------------------------
+
+
+def test_pay_ratio_nominal_case_is_served_and_consistent():
+    """AAPL : 533, composantes concordantes."""
+    result = governance.build_pay_ratio(**AAPL_PAY_RATIO)
+    assert result["ratio"] == 533
+    assert result["ceo_compensation"] == 74294811.0
+    assert result["median_employee_compensation"] == 139483.0
+    assert result["consistent"] is True
+    assert result["degraded_reason"] is None
+
+
+def test_pay_ratio_rounding_gap_is_not_an_inconsistency():
+    """JPM : 0,03 % d'écart entre deux lectures, c'est un arrondi."""
+    result = governance.build_pay_ratio(**JPM_PAY_RATIO)
+    assert result["ratio"] == 363
+    assert result["ceo_compensation"] == 40644723.0
+    assert result["consistent"] is True
+    assert result["degraded_reason"] is None
+
+
+def test_pay_ratio_suppresses_ceo_comp_when_it_holds_the_median():
+    """NVDA : le champ CEO contient la médiane. On ne sert pas 282 050 $."""
+    result = governance.build_pay_ratio(**NVDA_PAY_RATIO)
+    assert result["ceo_compensation"] is None
+    assert result["degraded_reason"] == "ceo_comp_mismatch"
+    # Le ratio publié, lui, reste servi : rien ne le contredit.
+    assert result["ratio"] == 129
+    # Sans composante, pas de verdict de cohérence — surtout pas `False`.
+    assert result["consistent"] is None
+
+
+def test_pay_ratio_suppresses_ceo_comp_on_factor_ten_disagreement():
+    """CRWD : facteur 10 exact. On ne sait pas laquelle est bonne, on n'en sert aucune."""
+    result = governance.build_pay_ratio(**CRWD_PAY_RATIO)
+    assert result["ceo_compensation"] is None
+    assert result["degraded_reason"] == "ceo_comp_mismatch"
+
+
+def test_pay_ratio_flags_inconsistency_when_ratio_contradicts_components():
+    """RDDT : composantes concordantes entre elles, ratio publié incohérent."""
+    result = governance.build_pay_ratio(**RDDT_PAY_RATIO)
+    assert result["ratio"] == 3
+    # Les composantes concordent avec peo_total : elles restent servies.
+    assert result["ceo_compensation"] == 3101009.0
+    assert result["median_employee_compensation"] == 274953.0
+    assert result["degraded_reason"] is None
+    # 3 101 009 / 274 953 = 11,3, pas 3.
+    assert result["consistent"] is False
+
+
+def test_pay_ratio_without_cross_check_relays_as_filed():
+    """Sans `peo_total_comp`, aucun désaccord n'est vérifiable : on relaie.
+
+    On ne flagge que des contradictions internes, jamais une impression
+    d'invraisemblance — sinon on supprimerait de la vraie donnée sur des
+    émetteurs qu'on ne peut pas tester un par un.
+    """
+    result = governance.build_pay_ratio(
+        ratio=16, ceo_compensation=442, median_employee_compensation=None,
+        peo_total_comp=None,
+    )
+    assert result["ceo_compensation"] == 442.0
+    assert result["degraded_reason"] is None
+
+
+def test_coerce_ratio_keeps_integers_integral():
+    """Un ratio n'est pas un montant : 533, pas 533.0."""
+    assert governance.coerce_ratio(533) == 533
+    assert isinstance(governance.coerce_ratio(533), int)
+    assert governance.coerce_ratio("1739") == 1739
+    # On ne force pas l'entier sur un déposant qui arrondit au dixieme.
+    assert governance.coerce_ratio(12.5) == 12.5
+    assert governance.coerce_ratio(None) is None
+
+
+def test_pay_ratio_missing_everywhere_is_all_null_not_zero():
+    result = governance.build_pay_ratio(None, None, None, None)
+    assert result == {
+        "ratio": None,
+        "ceo_compensation": None,
+        "median_employee_compensation": None,
+        "consistent": None,
+        "degraded_reason": None,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Pay vs performance
+# ---------------------------------------------------------------------------
+
+
+def test_pvp_years_keep_their_own_depth_and_are_chronological():
+    years = governance.build_pvp_years(AAPL_PVP_ROWS, AAPL_EXEC_COMP_ROWS)
+    assert [y["fiscal_year_end"] for y in years] == ["2021-09-25", "2025-09-27"]
+    assert years[-1]["net_income"] == 112010000000.0
+    assert years[-1]["company_selected_measure_value"] == 416161000000.0
+
+
+def test_pvp_years_join_the_totals_from_the_other_table():
+    """`peo_total_comp` n'est PAS dans `pay_vs_performance` : il faut joindre.
+
+    Regression : sans la jointure, toute la serie de remuneration totale du
+    dirigeant sortait a `null` — or c'est elle qui remplace le pay ratio
+    pluriannuel, ecarte parce qu'il coute 18-22 s pour trois exercices.
+    """
+    years = governance.build_pvp_years(AAPL_PVP_ROWS, AAPL_EXEC_COMP_ROWS)
+    assert years[0]["peo_total_comp"] == 98734394.0
+    assert years[-1]["peo_total_comp"] == 74294811.0
+    assert years[-1]["neo_avg_total_comp"] == 23812358.0
+    # La trajectoire est bien la, sur toute la profondeur du depot.
+    assert all(y["peo_total_comp"] is not None for y in years)
+
+
+def test_pvp_years_without_the_totals_table_are_null_not_zero():
+    years = governance.build_pvp_years(AAPL_PVP_ROWS, None)
+    assert years[-1]["peo_total_comp"] is None
+    assert years[-1]["peo_actually_paid_comp"] == 108423733.0
+
+
+def test_pvp_years_join_ignores_a_year_absent_from_the_totals_table():
+    years = governance.build_pvp_years(AAPL_PVP_ROWS, [AAPL_EXEC_COMP_ROWS[1]])
+    assert years[0]["peo_total_comp"] is None
+    assert years[1]["peo_total_comp"] == 74294811.0
+
+
+def test_pvp_years_sorts_out_of_order_input():
+    years = governance.build_pvp_years(list(reversed(AAPL_PVP_ROWS)), AAPL_EXEC_COMP_ROWS)
+    assert [y["fiscal_year_end"] for y in years] == ["2021-09-25", "2025-09-27"]
+
+
+def test_pvp_missing_column_is_null_not_zero():
+    years = governance.build_pvp_years([{"fiscal_year_end": "2025-12-31"}])
+    assert years[0]["net_income"] is None
+    assert years[0]["peer_group_tsr"] is None
+
+
+def test_pvp_empty_input_yields_empty_list():
+    assert governance.build_pvp_years(None) == []
+    assert governance.build_pvp_years([]) == []
+
+
+# ---------------------------------------------------------------------------
+# Rémunérations nominatives
+# ---------------------------------------------------------------------------
+
+
+def test_compensation_rows_normalise_names_and_keep_zero_columns():
+    rows, empty = governance.build_compensation_rows(AAPL_SCT_ROWS)
+    assert rows[0]["name"] == "Tim Cook"
+    assert rows[0]["total"] == 74294811.0
+    assert rows[0]["bonus"] is None
+    assert rows[1]["name"] == "Deirdre O'Brien Senior Vice"
+    assert empty == 0
+
+
+def test_compensation_row_without_any_amount_is_kept_but_counted():
+    """JPM : le nom et la fonction sont eux-mêmes de l'information."""
+    rows, empty = governance.build_compensation_rows(JPM_SCT_ROWS)
+    assert len(rows) == 1
+    assert rows[0]["name"] == "James DimonChairman and CEO"
+    assert rows[0]["title"] is None
+    assert all(rows[0][c] is None for c in ("salary", "total", "bonus"))
+    assert empty == 1
+
+
+def test_compensation_row_without_name_is_dropped():
+    rows, _ = governance.build_compensation_rows([{"name": "  ", "total": 1}])
+    assert rows == []
+
+
+def test_compensation_rows_are_bounded():
+    many = [{"name": f"Person {i}", "total": i} for i in range(200)]
+    rows, _ = governance.build_compensation_rows(many)
+    assert len(rows) == governance.MAX_COMPENSATION_ROWS
+
+
+def test_director_rows_use_their_own_columns():
+    rows, empty = governance.build_director_rows(AAPL_DIRECTOR_ROWS)
+    assert rows[0]["name"] == "Wanda Austin"
+    assert rows[0]["fees_earned"] == 100000.0
+    assert rows[0]["total"] == 412850.0
+    # Un administrateur n'a ni titre ni exercice dans cette table.
+    assert "title" not in rows[0]
+    assert "salary" not in rows[0]
+    assert empty == 0
+
+
+# ---------------------------------------------------------------------------
+# Résolutions de vote
+# ---------------------------------------------------------------------------
+
+
+def test_proposals_count_recommendations_per_row_not_globally():
+    rows, with_reco = governance.build_proposals(AAPL_PROPOSALS)
+    assert len(rows) == 5
+    assert with_reco == 1
+    assert rows[0]["board_recommendation"] is None
+    assert rows[3]["board_recommendation"] == "AGAINST"
+
+
+def test_proposals_all_recommended():
+    rows, with_reco = governance.build_proposals(JPM_PROPOSALS)
+    assert with_reco == len(rows) == 2
+
+
+def test_proposal_number_is_always_a_string():
+    """Les proxies numérotent aussi en « 1A » : un type instable casse le tri."""
+    rows, _ = governance.build_proposals(
+        [proposal(1, "A", "director_election", "FOR"),
+         proposal("4b", "B", "company_proposal", None)]
+    )
+    assert rows[0]["number"] == "1"
+    assert rows[1]["number"] == "4b"
+
+
+def test_proposals_empty_is_empty_list():
+    assert governance.build_proposals(None) == ([], 0)
+
+
+# ---------------------------------------------------------------------------
+# Sélection du proxy dans `submissions`
+# ---------------------------------------------------------------------------
+
+
+def test_select_proxy_takes_the_most_recent_def14a():
+    selection = governance.select_proxy(submissions_with_proxy())
+    assert selection["accession_number"] == "0001308179-26-000008"
+    assert selection["filed_date"] == "2026-01-08"
+    assert selection["cik"] == 320193
+    assert selection["form"] == "DEF 14A"
+
+
+def test_select_proxy_ignores_defa14a_supplements():
+    """`DEFA14A` sont des compléments : les parser rendrait un objet vide."""
+    assert governance.select_proxy(submissions_jpm_out_of_window()) is None
+
+
+def test_select_proxy_returns_none_when_no_proxy_at_all():
+    assert governance.select_proxy(submissions_xom()) is None
+
+
+def test_select_proxy_survives_a_malformed_index():
+    assert governance.select_proxy(None) is None
+    assert governance.select_proxy({}) is None
+    assert governance.select_proxy({"filings": {"recent": {"form": ["DEF 14A"]}}}) is None
+
+
+def test_has_extra_pages_separates_the_two_causes_of_an_empty_selection():
+    """Sans ce discriminant, on paierait le repli coûteux pour rien sur XOM."""
+    assert governance.has_extra_pages(submissions_jpm_out_of_window()) is True
+    assert governance.has_extra_pages(submissions_xom()) is False
+
+
+def test_edgar_index_url_always_resolves():
+    url = governance.edgar_index_url(320193, "0001308179-26-000008")
+    assert url == (
+        "https://www.sec.gov/Archives/edgar/data/320193/"
+        "0001308179-26-000008-index.html"
+    )
+    assert governance.edgar_index_url(None, "x") is None
+    assert governance.edgar_index_url(1, "") is None
+
+
+# ---------------------------------------------------------------------------
+# Payload
+# ---------------------------------------------------------------------------
+
+
+def test_payload_blocks_carry_independent_depths():
+    payload = governance.build_payload(
+        "aapl",
+        proxy={"form": "DEF 14A", "filed_date": "2026-01-08",
+               "accession_number": "x", "entity_name": "Apple Inc.",
+               "edgar_url": "https://example.invalid"},
+        pay_ratio=governance.build_pay_ratio(**AAPL_PAY_RATIO),
+        pay_vs_performance={"peo_name": "Mr. Cook", "company_selected_measure": "Net Sales",
+                            "performance_measures": [],
+                            "years": governance.build_pvp_years(AAPL_PVP_ROWS, AAPL_EXEC_COMP_ROWS)},
+        compensation_rows=governance.build_compensation_rows(AAPL_SCT_ROWS)[0],
+        director_rows=governance.build_director_rows(AAPL_DIRECTOR_ROWS)[0],
+        proposals=governance.build_proposals(AAPL_PROPOSALS)[0],
+        proposals_with_recommendation=1,
+    )
+    assert payload["symbol"] == "AAPL"
+    assert payload["source"] == "sec_edgar_def14a"
+    coverage = payload["coverage"]
+    assert coverage["pay_ratio"] is True
+    assert coverage["pay_vs_performance_years"] == 2
+    assert coverage["executive_compensation_rows"] == 2
+    assert coverage["director_compensation_rows"] == 1
+    assert coverage["voting_proposals"] == 5
+    assert coverage["proposals_with_recommendation"] == 1
+    assert payload["executive_compensation"]["years"] == [2025]
+    assert payload["unavailable_reason"] is None
+    assert payload["disclaimer"]
+
+
+def test_payload_without_proxy_is_empty_but_honest():
+    """Une holding sans proxy est un fait, pas une erreur."""
+    payload = governance.build_payload(
+        "XOM", proxy=None, unavailable_reason="no_proxy_filed"
+    )
+    assert payload["proxy"] is None
+    assert payload["pay_ratio"] is None
+    assert payload["voting_proposals"] == []
+    assert payload["coverage"]["pay_vs_performance_years"] == 0
+    assert payload["coverage"]["pay_ratio"] is False
+    assert payload["unavailable_reason"] == "no_proxy_filed"
+
+
+def test_payload_never_exposes_the_three_excluded_fields():
+    """Garde-fou contre une réintroduction : mesures dans le docstring du module."""
+    payload = governance.build_payload("AAPL", proxy=None)
+    for banned in ("beneficial_ownership", "audit_fees", "named_executives"):
+        assert banned not in payload
+
+
+# ---------------------------------------------------------------------------
+# Robustesse du bloc synchrone : un champ illisible ne tue pas la réponse
+# ---------------------------------------------------------------------------
+
+
+class _Frame:
+    """Substitut minimal de DataFrame, pour `_records` sans pandas."""
+
+    def __init__(self, rows: list[dict[str, Any]]) -> None:
+        self._rows = rows
+        self.shape = (len(rows), 0)
+
+    def to_dict(self, orient: str) -> list[dict[str, Any]]:
+        assert orient == "records"
+        return list(self._rows)
+
+
+class _Statement:
+    """ProxyStatement factice. `exploding` liste les champs qui lèvent."""
+
+    def __init__(self, exploding: set[str] | None = None) -> None:
+        self._exploding = exploding or set()
+
+    def __getattr__(self, name: str) -> Any:
+        if name in self._exploding:
+            # C'est la forme réelle : une pièce XBRL en 503 remonte en
+            # HTTPStatusError nue depuis `.obj()`.
+            import httpx
+
+            raise httpx.HTTPStatusError(
+                "Server error '503 Service Unavailable'",
+                request=httpx.Request("GET", "https://www.sec.gov/x_def.xml"),
+                response=httpx.Response(503),
+            )
+        return {
+            "peo_total_comp": 74294811.0,
+            "ceo_pay_ratio": SimpleNamespace(
+                ratio=533, ceo_compensation=74294811,
+                median_employee_compensation=139483,
+            ),
+            "pay_vs_performance": _Frame(AAPL_PVP_ROWS),
+            "executive_compensation": _Frame(AAPL_EXEC_COMP_ROWS),
+            "peo_name": "Mr.\xa0Cook",
+            "company_selected_measure": "Net Sales",
+            "performance_measures": ["Net\xa0Sales", "Relative TSR"],
+            "summary_compensation_table": _Frame(AAPL_SCT_ROWS),
+            "director_compensation_table": _Frame(AAPL_DIRECTOR_ROWS),
+            "voting_proposals": AAPL_PROPOSALS,
+        }.get(name)
+
+
+class _Filing:
+    def __init__(self, statement: _Statement) -> None:
+        self._statement = statement
+
+    def obj(self) -> _Statement:
+        return self._statement
+
+
+class _Limiter:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def acquire_sync(self) -> None:
+        self.calls += 1
+
+    async def acquire(self) -> None:
+        self.calls += 1
+
+
+SELECTION = {
+    "form": "DEF 14A",
+    "filed_date": "2026-01-08",
+    "accession_number": "0001308179-26-000008",
+    "cik": 320193,
+    "entity_name": "Apple Inc.",
+}
+
+
+def _patch_edgar(monkeypatch: pytest.MonkeyPatch, statement: _Statement) -> None:
+    """Substitue le module `edgar` importé localement dans le bloc sync."""
+    import sys
+
+    module = SimpleNamespace(
+        Company=lambda symbol: (_ for _ in ()).throw(AssertionError("listing inattendu")),
+        Filing=lambda **kwargs: _Filing(statement),
+    )
+    monkeypatch.setitem(sys.modules, "edgar", module)
+
+
+def test_fetch_governance_sync_builds_a_full_payload(monkeypatch):
+    _patch_edgar(monkeypatch, _Statement())
+    limiter = _Limiter()
+    payload = _fetch_governance_sync("AAPL", dict(SELECTION), limiter)
+
+    assert payload["proxy"]["accession_number"] == "0001308179-26-000008"
+    assert payload["proxy"]["edgar_url"].endswith("-index.html")
+    assert payload["pay_ratio"]["ratio"] == 533
+    assert payload["pay_ratio"]["consistent"] is True
+    # Normalisation appliquée jusqu'au bout de la chaîne.
+    assert payload["pay_vs_performance"]["peo_name"] == "Mr. Cook"
+    assert payload["pay_vs_performance"]["performance_measures"][0] == "Net Sales"
+    assert payload["pay_vs_performance"]["years"][-1]["peo_total_comp"] == 74294811.0
+    assert payload["counters"]["parse_failed"] == 0
+    assert payload["counters"]["degraded_fields"] == []
+    # Le limiteur est sollicité : construction du Filing, puis .obj().
+    assert limiter.calls >= 2
+
+
+def test_fetch_governance_sync_survives_a_503_on_one_field(monkeypatch):
+    """Une pièce XBRL en 503 dégrade UN champ, jamais la réponse entière."""
+    _patch_edgar(monkeypatch, _Statement(exploding={"voting_proposals"}))
+    payload = _fetch_governance_sync("AAPL", dict(SELECTION), _Limiter())
+
+    assert payload["voting_proposals"] == []
+    assert payload["counters"]["parse_failed"] == 1
+    assert "voting_proposals" in payload["counters"]["degraded_fields"]
+    # Le reste est intact.
+    assert payload["pay_ratio"]["ratio"] == 533
+    assert payload["coverage"]["pay_vs_performance_years"] == 2
+
+
+def test_fetch_governance_sync_degraded_field_is_named_for_ceo_mismatch(monkeypatch):
+    statement = _Statement()
+    monkeypatch.setattr(
+        statement, "_exploding", set(), raising=False
+    )
+    import sys
+
+    module = SimpleNamespace(
+        Company=lambda symbol: None,
+        Filing=lambda **kwargs: _Filing(
+            SimpleNamespace(
+                peo_total_comp=36343830.0,
+                ceo_pay_ratio=SimpleNamespace(
+                    ratio=129, ceo_compensation=282050,
+                    median_employee_compensation=None,
+                ),
+                pay_vs_performance=None,
+                executive_compensation=None,
+                peo_name="Jen-Hsun Huang",
+                company_selected_measure="Non-GAAP Operating Income",
+                performance_measures=[],
+                summary_compensation_table=None,
+                director_compensation_table=None,
+                voting_proposals=[],
+            )
+        ),
+    )
+    monkeypatch.setitem(sys.modules, "edgar", module)
+
+    payload = _fetch_governance_sync("NVDA", dict(SELECTION), _Limiter())
+    assert payload["pay_ratio"]["ceo_compensation"] is None
+    assert payload["pay_ratio"]["degraded_reason"] == "ceo_comp_mismatch"
+    assert "ceo_compensation" in payload["counters"]["degraded_fields"]
+
+
+def test_records_returns_none_on_empty_or_broken_frames():
+    assert _records(None) is None
+    assert _records(_Frame([])) is None
+    assert _records(_Frame(AAPL_SCT_ROWS)) == AAPL_SCT_ROWS
+
+
+# ---------------------------------------------------------------------------
+# Service : cache versionné, court-circuit sans proxy, mapping d'erreurs
+# ---------------------------------------------------------------------------
+
+
+def _service(monkeypatch) -> EDGARService:
+    monkeypatch.setenv("EDGAR_IDENTITY", "test test@example.invalid")
+    service = EDGARService("test-agent", FakeCache(), limiter=_Limiter())
+    return service
+
+
+def test_governance_cache_key_carries_a_shape_version(monkeypatch):
+    """Même invariant que holders / smart_money / ownership."""
+    assert EDGARService._GOVERNANCE_CACHE_VERSION.startswith("v")
+
+    service = _service(monkeypatch)
+    seen: list[str] = []
+
+    async def fake_set(key: str, value: Any, ttl: int) -> None:
+        seen.append(key)
+
+    async def fake_get(key: str) -> Any:
+        return None
+
+    monkeypatch.setattr(service.cache, "get", fake_get)
+    monkeypatch.setattr(service.cache, "set", fake_set)
+    monkeypatch.setattr(
+        service, "get_submissions", lambda s: _async(submissions_xom())
+    )
+
+    run(service.get_governance("XOM"))
+    # `Cache.build_key` majuscule les parts string.
+    assert seen and seen[0].endswith(EDGARService._GOVERNANCE_CACHE_VERSION.upper())
+
+
+def _async(value: Any) -> Any:
+    async def _inner() -> Any:
+        return value
+
+    return _inner()
+
+
+def test_governance_without_proxy_short_circuits_before_any_parse(monkeypatch):
+    """XOM : 200 vide et honnête, sans jamais lancer de thread edgartools."""
+    service = _service(monkeypatch)
+    monkeypatch.setattr(
+        service, "get_submissions", lambda s: _async(submissions_xom())
+    )
+
+    def explode(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("aucun parse ne doit être lancé")
+
+    monkeypatch.setattr(service, "_run_metered", explode)
+
+    payload = run(service.get_governance("XOM"))
+    assert payload["proxy"] is None
+    assert payload["unavailable_reason"] == "no_proxy_filed"
+    assert payload["coverage"]["pay_ratio"] is False
+
+
+def test_governance_falls_back_to_listing_only_for_large_filers(monkeypatch):
+    """Le repli coûteux ne se déclenche que si `recent` a débordé."""
+    service = _service(monkeypatch)
+    monkeypatch.setattr(
+        service, "get_submissions", lambda s: _async(submissions_jpm_out_of_window())
+    )
+    captured: list[Any] = []
+
+    async def fake_metered(fn: Any, *args: Any) -> Any:
+        captured.append(args)
+        return governance.build_payload("JPM", proxy=None)
+
+    monkeypatch.setattr(service, "_run_metered", fake_metered)
+
+    run(service.get_governance("JPM"))
+    # `selection` à None = « débrouille-toi, liste-les ».
+    assert captured and captured[0][1] is None
+
+
+def test_governance_timeout_becomes_a_clean_503(monkeypatch):
+    """Le plafond mural rend un 503 propre, jamais un TimeoutError nu."""
+    service = _service(monkeypatch)
+    monkeypatch.setattr(
+        service, "get_submissions", lambda s: _async(submissions_with_proxy())
+    )
+
+    async def never(fn: Any, *args: Any) -> Any:
+        await asyncio.sleep(3600)
+
+    monkeypatch.setattr(service, "_run_metered", never)
+    monkeypatch.setattr("app.services.edgar.GOVERNANCE_HARD_TIMEOUT_SECONDS", 0.01)
+
+    with pytest.raises(SourceUnavailableError):
+        run(service.get_governance("AAPL"))
+
+
+def test_governance_maps_a_bare_http_error_to_source_unavailable(monkeypatch):
+    """Le 503 SEC ne doit jamais remonter en exception nue jusqu'à la route."""
+    import httpx
+
+    service = _service(monkeypatch)
+    monkeypatch.setattr(
+        service, "get_submissions", lambda s: _async(submissions_with_proxy())
+    )
+
+    async def boom(fn: Any, *args: Any) -> Any:
+        raise httpx.HTTPStatusError(
+            "Server error '503 Service Unavailable'",
+            request=httpx.Request("GET", "https://www.sec.gov/x_def.xml"),
+            response=httpx.Response(503),
+        )
+
+    monkeypatch.setattr(service, "_run_metered", boom)
+
+    with pytest.raises(SourceUnavailableError):
+        run(service.get_governance("AAPL"))
+
+
+def test_governance_propagates_ticker_not_found(monkeypatch):
+    service = _service(monkeypatch)
+    monkeypatch.setattr(
+        service, "get_submissions", lambda s: _async(submissions_with_proxy())
+    )
+
+    async def boom(fn: Any, *args: Any) -> Any:
+        raise TickerNotFoundError()
+
+    monkeypatch.setattr(service, "_run_metered", boom)
+
+    with pytest.raises(TickerNotFoundError):
+        run(service.get_governance("NOPE"))
+
+
+def test_governance_requires_edgar_identity(monkeypatch):
+    monkeypatch.delenv("EDGAR_IDENTITY", raising=False)
+    service = EDGARService("test-agent", FakeCache(), limiter=_Limiter())
+    with pytest.raises(SourceUnavailableError):
+        run(service.get_governance("AAPL"))
+
+
+def test_governance_ttl_is_seven_days_not_ninety():
+    """Le TTL se cale sur la fréquence de CHANGEMENT, pas de publication."""
+    from app.config import CACHE_TTL
+
+    assert CACHE_TTL["governance"] == 7 * 86400
+
+
+def test_governance_family_is_registered_in_both_routing_plans():
+    from app.routing import get_data_sources
+
+    assert get_data_sources("AAPL")["governance"] == ["edgar"]
+    assert get_data_sources("AIXA.DE")["governance"] == []

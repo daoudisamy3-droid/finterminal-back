@@ -34,7 +34,7 @@ from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
 )
-from app.services import ownership, xbrl_facts
+from app.services import governance, ownership, xbrl_facts
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -46,6 +46,12 @@ SEC_LIMITER = RateLimiter(SEC_RATE_LIMIT_PER_SEC)
 
 # Plafond mural de l'endpoint ownership, sous les 20 s de timeout du front.
 OWNERSHIP_HARD_TIMEOUT_SECONDS = 18.0
+
+# Même plafond pour la gouvernance, et pour la même raison : edgartools n'est
+# pas bornable de l'extérieur. Mesuré sur 20 émetteurs, le parse d'un proxy
+# tient en 0,9 à 12,6 s (médiane 4,7 s) — 18 s laisse la marge sans jamais
+# dépasser le budget de 20 s du front.
+GOVERNANCE_HARD_TIMEOUT_SECONDS = 18.0
 
 
 class EDGARService:
@@ -411,6 +417,92 @@ class EDGARService:
         await self.cache.set(cache_key, result, CACHE_TTL["ownership"])
         return result
 
+    # Version de FORME du payload gouvernance.
+    _GOVERNANCE_CACHE_VERSION = "v1"
+
+    async def get_governance(self, symbol: str) -> dict[str, Any]:
+        """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
+
+        Extrait du dernier proxy annuel (DEF 14A). Deux temps :
+
+        1. **Sélection de l'accession, async et déjà cachée.** On lit
+           `submissions` — que `/filings` télécharge de toute façon — et on y
+           choisit le dépôt nous-mêmes. `Company.get_filings(form="DEF 14A")`
+           coûterait 10,8 à 39,6 s sur JPM ; la sélection coûte 0,10 s.
+        2. **Parse du seul dépôt retenu**, en thread, sous le budget SEC
+           partagé et sous plafond mural.
+
+        Cache 7 jours, et non 90 comme le suggérerait un document annuel : le
+        TTL doit se caler sur la fréquence de CHANGEMENT, pas sur celle de
+        publication. Les proxies se déposent en saison, de janvier à mai. Un
+        JPM mis en cache le 1er mars pour 90 jours servirait son proxy 2025
+        jusqu'au 30 mai alors que le 2026 paraît le 6 avril — deux mois de
+        retard précisément dans la fenêtre où la donnée change. À 4,7 s de
+        parse médian, un rafraîchissement hebdomadaire par ticker consulté ne
+        coûte rien et ramène le retard maximal à une semaine.
+
+        Non-US → 404 `out_of_coverage` (gate côté route, avant tout réseau).
+        """
+        if not os.environ.get("EDGAR_IDENTITY"):
+            raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
+
+        cache_key = Cache.build_key(
+            "edgar",
+            "governance",
+            symbol.upper(),
+            self._GOVERNANCE_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        submissions = await self.get_submissions(symbol)
+        selection = governance.select_proxy(submissions)
+
+        if selection is None and not governance.has_extra_pages(submissions):
+            # Aucun proxy, et rien au-delà de `recent` : l'émetteur n'en a pas
+            # déposé. C'est un fait, pas une panne — 200 avec blocs vides.
+            result = governance.build_payload(
+                symbol, proxy=None, unavailable_reason="no_proxy_filed"
+            )
+            await self.cache.set(cache_key, result, CACHE_TTL["governance"])
+            return result
+
+        try:
+            # Plafond mural DUR : même raison que pour ownership. Ni le
+            # `TIMEOUT` d'edgartools (défini mais inutilisé dans le chemin de
+            # requête) ni ses tentatives (figées dans des décorateurs à
+            # l'import) ne sont réglables de l'extérieur.
+            result = await asyncio.wait_for(
+                self._run_metered(_fetch_governance_sync, symbol.upper(), selection),
+                timeout=GOVERNANCE_HARD_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            logger.warning(
+                "edgar governance %s : plafond de %.0f s atteint",
+                symbol,
+                GOVERNANCE_HARD_TIMEOUT_SECONDS,
+            )
+            raise SourceUnavailableError("edgar", "governance timeout")
+        except TickerNotFoundError:
+            raise
+        except SourceUnavailableError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "edgar governance %s failed: %s: %s",
+                symbol,
+                type(e).__name__,
+                e,
+                exc_info=True,
+            )
+            raise SourceUnavailableError(
+                "edgar", f"governance failed: {type(e).__name__}"
+            )
+
+        await self.cache.set(cache_key, result, CACHE_TTL["governance"])
+        return result
+
     async def _run_metered(self, fn: Any, *args: Any) -> Any:
         """Exécute un bloc edgartools en thread, sous le budget SEC partagé.
 
@@ -762,3 +854,177 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
         symbol, len(blocks), len(planned_sales), parse_failed, parse_skipped,
     )
     return ownership.build_payload(blocks, planned_sales, counts)
+
+
+def _records(frame: Any) -> list[dict[str, Any]] | None:
+    """DataFrame edgartools → liste de dicts, ou None.
+
+    `to_dict("records")` laisse passer des `numpy.int64` / `numpy.float64` :
+    la conversion monétaire de `governance.coerce_money` les absorbe, c'est
+    elle qui garantit la sérialisation JSON.
+    """
+    if frame is None:
+        return None
+    try:
+        if getattr(frame, "shape", (0,))[0] == 0:
+            return None
+        return list(frame.to_dict("records"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _fetch_governance_sync(
+    symbol: str, selection: dict[str, Any] | None, limiter: RateLimiter
+) -> dict[str, Any]:
+    """Bloc synchrone : parse le proxy retenu et met sa donnée en forme.
+
+    `selection` vient de `governance.select_proxy`, donc de `submissions` :
+    le dépôt est déjà identifié, on construit le `Filing` directement depuis
+    (cik, accession) sans repasser par `Company.get_filings`. Cela évite en
+    prime le détour par `efts.sec.gov`, un hôte distinct avec ses propres
+    quotas, que `find(accession)` emprunte.
+
+    `selection` à None signifie « proxy hors de la fenêtre de 12 mois de
+    `recent` alors que l'émetteur déborde sur des pages supplémentaires » :
+    seul cas où l'on paie le listing complet.
+
+    Robustesse : chaque champ est lu isolément. Un champ illisible sort à
+    `null`, est compté, et nommé dans `degraded_fields` — jamais une
+    exception, jamais un bloc entier perdu pour une colonne. Le lien EDGAR
+    survit à tout et reste le recours du lecteur.
+    """
+    from edgar import Company, Filing  # import local : pas d'edgartools au boot.
+
+    if selection is None:
+        limiter.acquire_sync()
+        try:
+            company = Company(symbol)
+        except Exception as e:  # noqa: BLE001
+            if _is_company_not_found(e):
+                raise TickerNotFoundError()
+            raise
+        limiter.acquire_sync()
+        found = company.get_filings(form=governance.PROXY_FORM)
+        filing = found.latest(1) if found is not None and len(found) else None
+        if filing is None:
+            return governance.build_payload(
+                symbol, proxy=None, unavailable_reason="no_proxy_filed"
+            )
+        selection = {
+            "form": governance.PROXY_FORM,
+            "filed_date": str(getattr(filing, "filing_date", "") or ""),
+            "accession_number": _accession(filing),
+            "cik": getattr(filing, "cik", None),
+            "entity_name": governance.clean_text(getattr(filing, "company", None)),
+        }
+    else:
+        limiter.acquire_sync()
+        filing = Filing(
+            cik=selection["cik"],
+            company=selection.get("entity_name") or symbol,
+            form=selection["form"],
+            filing_date=selection["filed_date"],
+            accession_no=selection["accession_number"],
+        )
+
+    proxy = {
+        "form": selection["form"],
+        "filed_date": selection["filed_date"] or None,
+        "accession_number": selection["accession_number"],
+        "entity_name": selection.get("entity_name"),
+        "edgar_url": governance.edgar_index_url(
+            selection["cik"], selection["accession_number"]
+        ),
+    }
+
+    limiter.acquire_sync()
+    statement = filing.obj()
+
+    parse_failed = 0
+    degraded: list[str] = []
+
+    def read(field: str, default: Any = None) -> Any:
+        """Lit un attribut du proxy sans jamais laisser filer d'exception.
+
+        Indispensable ici : ces accès déclenchent des téléchargements SEC
+        paresseux (le document, puis les pièces XBRL `xsd`/`lab`/`pre`/`def`).
+        Une pièce en 503 remonte en `httpx.HTTPStatusError` NUE depuis
+        `.obj()` — constaté en mesure. Un seul champ ne doit pas emporter la
+        réponse entière.
+        """
+        nonlocal parse_failed
+        try:
+            return getattr(statement, field)
+        except Exception as e:  # noqa: BLE001
+            parse_failed += 1
+            degraded.append(field)
+            logger.warning(
+                "edgar governance %s : champ %s illisible : %s: %s",
+                symbol, field, type(e).__name__, e,
+            )
+            return default
+
+    peo_total = read("peo_total_comp")
+    raw_ratio = read("ceo_pay_ratio")
+    pay_ratio = governance.build_pay_ratio(
+        ratio=getattr(raw_ratio, "ratio", None),
+        ceo_compensation=getattr(raw_ratio, "ceo_compensation", None),
+        median_employee_compensation=getattr(
+            raw_ratio, "median_employee_compensation", None
+        ),
+        peo_total_comp=peo_total,
+    )
+
+    # Les deux tableaux se complètent : `pay_vs_performance` porte les
+    # rémunérations versées et la performance, `executive_compensation` les
+    # totaux. Ils sont joints sur `fiscal_year_end`.
+    pvp_years = governance.build_pvp_years(
+        _records(read("pay_vs_performance")),
+        _records(read("executive_compensation")),
+    )
+    pay_vs_performance = {
+        "peo_name": governance.clean_text(read("peo_name")),
+        "company_selected_measure": governance.clean_text(
+            read("company_selected_measure")
+        ),
+        "performance_measures": [
+            m
+            for m in (
+                governance.clean_text(x) for x in (read("performance_measures") or [])
+            )
+            if m
+        ],
+        "years": pvp_years,
+    }
+
+    comp_rows, comp_empty = governance.build_compensation_rows(
+        _records(read("summary_compensation_table"))
+    )
+    dir_rows, dir_empty = governance.build_director_rows(
+        _records(read("director_compensation_table"))
+    )
+    proposals, with_reco = governance.build_proposals(read("voting_proposals"))
+
+    if pay_ratio.get("degraded_reason"):
+        degraded.append("ceo_compensation")
+
+    logger.info(
+        "edgar governance %s : proxy %s, %d exercices PvP, %d dirigeants, "
+        "%d administrateurs, %d résolutions, %d champs illisibles",
+        symbol, proxy["filed_date"], len(pvp_years), len(comp_rows),
+        len(dir_rows), len(proposals), parse_failed,
+    )
+    return governance.build_payload(
+        symbol,
+        proxy=proxy,
+        pay_ratio=pay_ratio,
+        pay_vs_performance=pay_vs_performance,
+        compensation_rows=comp_rows,
+        compensation_empty=comp_empty,
+        director_rows=dir_rows,
+        director_empty=dir_empty,
+        proposals=proposals,
+        proposals_with_recommendation=with_reco,
+        parse_failed=parse_failed,
+        degraded_fields=degraded,
+    )

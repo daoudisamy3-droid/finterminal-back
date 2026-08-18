@@ -26,3 +26,18 @@ class SourceUnavailableError(Exception):
 
 class DataIncompleteError(Exception):
     """Données partielles mais utilisables, ou réponse vide."""
+
+
+class OutOfCoverageError(Exception):
+    """Le ticker existe, mais la donnée demandée n'est pas couverte pour lui.
+
+    Cas type : filings SEC ou 13F pour un émetteur non-US. Ce n'est ni une
+    panne (la source va très bien) ni une requête malformée : la ressource
+    n'existe simplement pas pour ce symbole, et n'existera jamais. D'où un 404,
+    aligné sur la convention posée par `/peers` (404 + `ErrorResponse`).
+    """
+
+    def __init__(self, symbol: str, detail: str) -> None:
+        self.symbol = symbol
+        self.detail = detail
+        super().__init__(f"{symbol} hors couverture : {detail}")

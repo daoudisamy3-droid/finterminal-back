@@ -36,7 +36,21 @@ TWELVEDATA_API_KEY: str | None = os.getenv("TWELVEDATA_API_KEY") or None
 TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 
 FMP_RATE_LIMIT_PER_SEC: int = 5
-SEC_RATE_LIMIT_PER_SEC: int = 8
+
+# Budget de requêtes SEC, en req/s, PARTAGÉ entre le client httpx d'EDGARService
+# et les appels edgartools (cf. app/services/rate_limiter.py).
+#
+# Pourquoi 6 et pas 10 (le plafond annoncé par la SEC) :
+#
+# 1. Le budget ne couvre que les requêtes que NOUS émettons. edgartools ajoute
+#    par-dessus ses propres retries (jusqu'à 6 tentatives avec backoff sur
+#    erreur réseau) et ses redirections, que nous ne comptabilisons pas.
+# 2. Le limiteur est process-wide, pas cluster-wide. Passer à deux workers
+#    uvicorn doublerait le débit réel ; 6 laisse cette marge sans replonger
+#    au-dessus de 10.
+# 3. Le coût d'un dépassement est asymétrique : la SEC bannit par IP et le
+#    déblocage est manuel. 40 % de marge est bon marché face à ça.
+SEC_RATE_LIMIT_PER_SEC: int = 6
 
 CACHE_TTL: dict[str, int] = {
     "quote": 60,

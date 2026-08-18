@@ -213,13 +213,19 @@ def client_with_mocks(monkeypatch):
         yield client, fmp_mock, yf_mock
 
 
-def test_holders_non_us_returns_503(client_with_mocks):
+def test_holders_non_us_returns_404_out_of_coverage(client_with_mocks):
+    """Non-US → 404 `out_of_coverage` (était 503 avant l'unification des gates).
+
+    503 annonçait une panne passagère pour une ressource qui n'existera jamais,
+    et poussait le front à retenter trois fois.
+    """
     client, _, _ = client_with_mocks
     r = client.get("/api/v1/ticker/AIXA.DE/holders")
-    assert r.status_code == 503
-    detail = r.json()["detail"]
-    assert "non-US" in detail
-    assert "SEC 13F" in detail
+    assert r.status_code == 404
+    body = r.json()
+    assert body["error"] == "out_of_coverage"
+    assert body["symbol"] == "AIXA.DE"
+    assert "13F" in body["detail"]
 
 
 def test_holders_us_ticker_200_full_payload(client_with_mocks):
@@ -296,3 +302,37 @@ def test_fallback_yfinance_signal_is_null_not_zero(client_with_mocks):
     body = client.get("/api/v1/ticker/EOG/holders").json()
     assert body["data"]["signal"]["verdict"] is None
     assert body["data"]["signal"]["materiality_threshold"] is None
+
+
+def test_signal_source_is_yfinance_in_degradation(client_with_mocks):
+    """En dégradation, `signal.source` dit yfinance — plus jamais "fmp" en dur.
+
+    C'est le cas observé sur 100 % des tickers en prod : FMP ne répond pas sur
+    le 13F, et le payload affirmait quand même une source FMP.
+    """
+    client, fmp_mock, _ = client_with_mocks
+    fmp_mock._response = None
+    body = client.get("/api/v1/ticker/EOG/holders").json()
+
+    assert body["source"] == "yfinance"
+    assert body["data"]["signal"]["source"] == "yfinance"
+    assert body["data"]["aggregate"]["source"] == "yfinance"
+
+
+def test_signal_source_is_fmp_when_fmp_actually_answered(client_with_mocks):
+    client, _, _ = client_with_mocks
+    body = client.get("/api/v1/ticker/EOG/holders").json()
+
+    assert body["source"] == "fmp"
+    assert body["data"]["signal"]["source"] == "fmp"
+    assert body["data"]["signal"]["verdict"] == "ACCUMULATION"
+
+
+def test_compute_signal_source_defaults_and_overrides():
+    """La source est portée par le signal des deux côtés du if."""
+    assert compute_holders_signal(38, 2372)["source"] == "fmp"
+    assert compute_holders_signal(None, None, source="yfinance")["source"] == "yfinance"
+    # Verdict présent ou null : la source suit l'appelant dans les deux cas.
+    assert (
+        compute_holders_signal(38, 2372, source="yfinance")["source"] == "yfinance"
+    )

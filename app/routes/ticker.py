@@ -22,6 +22,7 @@ from app.db.database import get_db
 from app.db.models import Universe
 from app.exceptions import (
     DataIncompleteError,
+    OutOfCoverageError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
@@ -47,6 +48,40 @@ from app.utils.ticker_classifier import is_us_ticker as is_us_listed
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/ticker", tags=["ticker"])
+
+# Message unique renvoyé au client quand toutes les sources d'une famille ont
+# échoué. Volontairement sans détail : le diagnostic vit dans les logs.
+_SOURCES_UNAVAILABLE_DETAIL = (
+    "Données temporairement indisponibles pour ce ticker "
+    "(toutes les sources ont échoué)"
+)
+
+
+def _require_us_coverage(symbol: str, what: str) -> None:
+    """Gate « couverture US uniquement ». Lève `OutOfCoverageError` (→ 404).
+
+    Un seul code pour les cinq endpoints adossés à EDGAR/13F. Avant cette PR
+    la même cause métier renvoyait 400 (filings, filings/search) ou 503
+    (holders, insiders, fundamentals/long) selon l'endpoint.
+
+    404 plutôt que 503 : la SEC ne couvre pas les émetteurs étrangers, donc la
+    ressource n'existe pas et n'existera pas. Un 503 annonce une panne
+    passagère et invite au retry — React Query en fait trois côté front, pour
+    une réponse qui ne changera jamais.
+
+    404 plutôt que 400 : la requête est parfaitement formée. C'est la
+    ressource qui manque, pas la requête qui est fautive.
+
+    Le corps porte `error: "out_of_coverage"`, distinct du `data_unavailable`
+    de `/peers` et du 404 « ticker introuvable » : trois causes, trois
+    étiquettes machine.
+    """
+    if not is_us_ticker(symbol):
+        raise OutOfCoverageError(
+            symbol.upper(),
+            f"{what} — couverture SEC limitée aux émetteurs US. "
+            f"{symbol.upper()} n'est pas un ticker US.",
+        )
 
 
 def get_services(request: Request) -> tuple[FMPService, EDGARService, YFinanceService]:
@@ -77,12 +112,18 @@ async def _route(
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol} introuvable")
     except SourceUnavailableError as e:
-        raise HTTPException(503, f"Toutes les sources indisponibles : {e.reason}")
+        # `e.reason` agrège les messages bruts des sources : noms de classes
+        # d'exceptions, tips edgartools, fragments de traceback. Il part au log
+        # serveur et s'arrête là. Le client reçoit un message stable.
+        logger.warning(
+            "Sources indisponibles sur %s/%s : %s", symbol, family, e.reason
+        )
+        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
     except HTTPException:
         raise
-    except Exception as e:
+    except Exception:
         logger.exception("Erreur inattendue sur %s/%s", symbol, family)
-        raise HTTPException(500, f"Erreur interne : {e}")
+        raise HTTPException(500, "Erreur interne")
 
 
 async def _route_chain(
@@ -254,7 +295,10 @@ async def get_fundamentals_long(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Historique long de fondamentaux (EDGAR prioritaire pour la profondeur)."""
+    """Historique long de fondamentaux (EDGAR prioritaire pour la profondeur).
+
+    Non-US → 404 `out_of_coverage`."""
+    _require_us_coverage(symbol, "Historique long de fondamentaux")
     fmp, edgar, _ = services
     return await _route(
         symbol,
@@ -347,7 +391,11 @@ async def get_insiders(
     """Transactions d'initiés. Edgar/Form 4 Smart Money est primaire (signal calculé
     en interne sur la fenêtre `window_days`, défaut 180j). FMP/yfinance restent en
     fallback si edgar échoue (identité absente, parsing total fail).
-    Non-US → 503 (routing vide)."""
+
+    Le cap de filings peut réduire la fenêtre réellement couverte : lire
+    `signal.window_days_effective`, pas le `window_days` demandé.
+    Non-US → 404 `out_of_coverage`."""
+    _require_us_coverage(symbol, "Signal insiders (Form 4)")
     fmp, edgar, yfsvc = services
     return await _route(
         symbol,
@@ -367,15 +415,10 @@ async def get_holders(
     """Holders v1 : agrégat institutionnel FMP (13F) + signal breadth QoQ
     in-house + top détenteurs yfinance. Gate US-only (couverture SEC 13F).
     Cache Redis 7j. Format ExpandableCalc-friendly (source par champ).
+
+    Non-US → 404 `out_of_coverage`.
     """
-    if not is_us_ticker(symbol):
-        raise HTTPException(
-            status_code=503,
-            detail=(
-                "Signal holders indisponible pour les tickers non-US "
-                "(couverture SEC 13F US uniquement)"
-            ),
-        )
+    _require_us_coverage(symbol, "Signal holders (13F)")
     fmp, _, yfsvc = services
     cache = request.app.state.cache
     return await fetch_holders(symbol, cache, fmp, yfsvc)
@@ -556,11 +599,8 @@ async def get_filings(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Filings SEC (US uniquement)."""
-    if not is_us_ticker(symbol):
-        raise HTTPException(
-            400, "Filings disponibles uniquement pour les tickers US"
-        )
+    """Filings SEC (US uniquement). Non-US → 404 `out_of_coverage`."""
+    _require_us_coverage(symbol, "Filings SEC")
     _, edgar, _ = services
     return await _route(
         symbol,
@@ -577,11 +617,8 @@ async def search_filings(
     q: str = Query(..., min_length=1),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Recherche textuelle dans les filings SEC."""
-    if not is_us_ticker(symbol):
-        raise HTTPException(
-            400, "Recherche de filings disponible uniquement pour les tickers US"
-        )
+    """Recherche textuelle dans les filings SEC. Non-US → 404 `out_of_coverage`."""
+    _require_us_coverage(symbol, "Recherche plein-texte dans les filings SEC")
     _, edgar, _ = services
     return await _route(
         symbol,

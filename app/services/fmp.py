@@ -237,15 +237,6 @@ class FMPService:
             symbol,
         )
 
-    async def get_institutional_holders(self, symbol: str) -> Any:
-        return await self._get(
-            "/stable/institutional-ownership/symbol-positions-summary",
-            {"symbol": symbol, "year": 2025, "quarter": 3},
-            "institutional",
-            "fundamentals",
-            symbol,
-        )
-
     async def get_institutional_positions_summary(
         self, symbol: str, year: int, quarter: int
     ) -> Any:

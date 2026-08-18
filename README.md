@@ -30,7 +30,12 @@ app/
 |---|---|---|
 | `FMP_API_KEY` | Clé API Financial Modeling Prep | non (FMP désactivé si absent) |
 | `SEC_EDGAR_USER_AGENT` | User-Agent SEC (format `"Nom email@domain"`) | non (EDGAR désactivé si absent) |
+| `EDGAR_IDENTITY` | Identité edgartools, même format | non (Smart Money / Form 4 désactivé si absent) |
 | `REDIS_URL` | URL Redis pour le cache | non (cache désactivé si absent) |
+| `FINNHUB_API_KEY` | Clé Finnhub (news, earnings — US only) | non (source désactivée si absente) |
+| `FRED_API_KEY` | Clé FRED (macro US) | non (source désactivée si absente) |
+| `TWELVEDATA_API_KEY` | Clé TwelveData (quotes de repli) | non (source désactivée si absente) |
+| `DATABASE_URL` | Postgres, module portfolio + univers | non (seuls les endpoints portfolio tombent) |
 
 L'application démarre même si toutes les variables sont absentes.
 

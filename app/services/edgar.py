@@ -203,6 +203,10 @@ class EDGARService:
     _WINDOW_DAYS_MIN = 1
     _WINDOW_DAYS_MAX = 730
 
+    # Version de FORME du payload caché, à incrémenter à chaque changement de
+    # structure du signal. v2 = ajout de window_days_requested/effective.
+    _SMART_MONEY_CACHE_VERSION = "v2"
+
     async def get_smart_money(
         self, symbol: str, window_days: int = 180
     ) -> dict[str, Any]:
@@ -219,7 +223,10 @@ class EDGARService:
             self._WINDOW_DAYS_MIN, min(int(window_days), self._WINDOW_DAYS_MAX)
         )
         cache_key = Cache.build_key(
-            "edgar", "smart_money", f"{symbol.upper()}:w{window_days}"
+            "edgar",
+            "smart_money",
+            f"{symbol.upper()}:w{window_days}",
+            self._SMART_MONEY_CACHE_VERSION,
         )
         cached = await self.cache.get(cache_key)
         if cached is not None:

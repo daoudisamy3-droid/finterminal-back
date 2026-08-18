@@ -51,7 +51,11 @@ _BASIS_VALID = (
 )
 _BASIS_NULL = "données QoQ 13F indisponibles"
 
-_CACHE_KEY_VERSION = "v1"
+# Version de FORME du payload caché, à incrémenter à chaque changement de
+# structure. Le TTL holders est de 7 jours : sans bump, un correctif de payload
+# reste invisible une semaine sur tout ticker déjà en cache. C'est exactement ce
+# qui est arrivé au correctif `signal.source` — d'où cette note.
+_CACHE_KEY_VERSION = "v2"
 
 
 # ---------------------------------------------------------------------------

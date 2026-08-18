@@ -614,3 +614,54 @@ def test_empty_window_still_reports_the_requested_window(monkeypatch):
     assert out["signal"]["window_days_requested"] == 90
     assert out["signal"]["window_days_effective"] == 90
     assert out["signal"]["window_truncated"] is False
+
+
+# ---------------------------------------------------------------------------
+# Versionnage des clés de cache
+# ---------------------------------------------------------------------------
+
+
+def test_smart_money_cache_key_carries_a_shape_version():
+    """La clé porte une version de forme, distincte par (symbole, fenêtre).
+
+    Sans elle, un correctif de payload reste invisible jusqu'à expiration du
+    TTL sur tout ticker déjà en cache — 6 h ici, 7 jours côté holders. Observé
+    en prod juste après le déploiement de cette PR.
+    """
+    from app.services.edgar import EDGARService
+
+    version = EDGARService._SMART_MONEY_CACHE_VERSION
+    assert version.startswith("v")
+
+    keys: list[str] = []
+
+    class _RecordingCache(FakeCache):
+        async def get(self, key):
+            keys.append(key)
+            return {"transactions": [], "signal": {}}
+
+    svc = EDGARService(
+        user_agent="FinTerminal test@example.com",
+        cache=_RecordingCache(),
+        limiter=RateLimiter(100_000),
+    )
+    monkey = pytest.MonkeyPatch()
+    monkey.setenv("EDGAR_IDENTITY", "FinTerminal test@example.com")
+    try:
+        _run(svc.get_smart_money("EOG", window_days=180))
+        _run(svc.get_smart_money("EOG", window_days=365))
+    finally:
+        monkey.undo()
+
+    assert len(keys) == 2
+    assert all(version.upper() in k for k in keys), keys
+    assert keys[0] != keys[1], "la fenêtre doit rester dans la clé"
+
+
+def test_holders_cache_key_carries_a_shape_version():
+    from app.cache import Cache
+    from app.services.holders import _CACHE_KEY_VERSION
+
+    assert _CACHE_KEY_VERSION.startswith("v")
+    key = Cache.build_key("holders", "EOG", _CACHE_KEY_VERSION)
+    assert key.endswith(_CACHE_KEY_VERSION.upper())

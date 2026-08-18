@@ -10,9 +10,31 @@ Règles invariantes (consigne) :
 - Signal primaire sur les `shares` (toujours présentes), value en corroboration.
 - `price` manquant sur une transaction → `value` = None (zéro-défaut interdit).
 - Côté sans aucune transaction → `value` = 0 (vrai zéro, distinct du cas "prix inconnu").
-- Seuil de matérialité : verdict NEUTRE forcé si moins de MIN_DISTINCT_INSIDERS
-  insiders distincts ont tradé dans la fenêtre (anti-bruit "1 director").
-- ACCUMULATION si net_shares > 0 ; DISTRIBUTION si < 0 ; NEUTRE sinon.
+- Seuil de matérialité : MIN_DISTINCT_INSIDERS insiders distincts, appliqué
+  côté ACHATS (anti-bruit "1 director").
+
+Asymétrie achats / ventes
+-------------------------
+La littérature sur l'insider trading est constante : les ventes d'initiés sont
+majoritairement du bruit (rémunération en titres, diversification patrimoniale,
+fiscalité, plans 10b5-1 programmés), alors que les achats open-market coûtent
+de l'argent personnel et portent l'information.
+
+Les mesures live le confirment : sur 61 tickers US variés, seuls 14 comptent au
+moins un acheteur open-market et 6 en comptent deux ou plus. L'ancienne règle
+« ventes nettes → DISTRIBUTION » produisait donc DISTRIBUTION pour tout le
+monde — un verdict constant n'informe pas.
+
+D'où :
+- ACCUMULATION dès qu'il y a des achats open-market matériels ;
+- DISTRIBUTION réservé aux ventes ANORMALES (montant exceptionnel rapporté à la
+  capitalisation, ou grappe de vendeurs) ;
+- ventes nettes ordinaires → NEUTRE, `verdict_reason = "routine_selling"`.
+
+Le vocabulaire ACCUMULATION / DISTRIBUTION / NEUTRE est conservé : le front le
+mappe déjà. Le signal breadth 13F utilise un vocabulaire distinct
+(BREADTH_UP/DOWN/STABLE, cf. `app/services/thirteenf.py`) — les deux ne se
+croisent jamais.
 """
 
 from __future__ import annotations
@@ -25,8 +47,37 @@ logger = logging.getLogger(__name__)
 
 OPEN_MARKET_TYPES = {"purchase", "sale"}
 
-# Seuil de matérialité : moins de N insiders distincts → NEUTRE forcé.
+# Seuil de matérialité côté ACHATS : moins de N acheteurs distincts → pas
+# d'ACCUMULATION (anti-bruit « un seul director »).
 MIN_DISTINCT_INSIDERS = 2
+
+# --- Seuils de la vente ANORMALE -------------------------------------------
+# Calibrés sur 61 tickers US mesurés en live (cf. PR pour la table complète).
+#
+# Les montants bruts ne mesurent que la taille de l'émetteur : PLTR vend 595 M$
+# et MSFT 23 M$, mais rapporté à la capitalisation c'est 15,0 bps contre 0,06.
+# La normalisation par la capitalisation est le seul comparateur honnête.
+#
+# Distribution mesurée des ventes en bps de capitalisation (n=61) :
+#   p25=0,20  p50=0,72  p75=3,43  p90=11,59  max=136,22
+# et du nombre de vendeurs :
+#   p50=5  p75=7  p90=9  max=13
+#
+# Le couple 5 bps / 8 vendeurs, retenu à titre provisoire sur un échantillon de
+# 10, classait 26 % de l'univers en DISTRIBUTION — trop lâche pour un verdict
+# censé signaler l'anormal. 10 bps / 9 vendeurs donne 9 % ACCUMULATION,
+# 19 % DISTRIBUTION, 70 % NEUTRE, et isole bien le profil attendu : TWLO
+# (136 bps), DDOG (47), SNOW (44), ROKU (40), NET (29), PLTR (15).
+#
+# 18 des 61 tickers ont une fenêtre tronquée par le cap de filings : leurs deux
+# métriques sont des planchers. Le biais joue donc vers le sous-signalement,
+# jamais vers le faux positif.
+ABNORMAL_SELLING_BPS = 10.0
+
+# Grappe de vendeurs. Substitut TRANSVERSAL au « n_sellers élevé vs historique »
+# : construire une base historique par ticker demanderait un scan Form 4
+# pluriannuel par titre. TODO : v2 avec baseline historique par émetteur.
+ABNORMAL_SELLING_MIN_SELLERS = 9
 
 
 def _coerce_shares(raw: Any) -> int:
@@ -133,6 +184,19 @@ def _aggregate_value(side_transactions: list[dict]) -> float | None:
     return float(sum(values))
 
 
+def _selling_intensity_bps(
+    value_disposed: float | None, market_cap: float | None
+) -> float | None:
+    """Ventes rapportées à la capitalisation, en points de base.
+
+    None si l'un des deux manque — surtout pas 0, qui se lirait comme « aucune
+    vente » alors qu'on ne sait simplement pas normaliser.
+    """
+    if not value_disposed or not market_cap or market_cap <= 0:
+        return None
+    return value_disposed / market_cap * 10_000.0
+
+
 def compute_smart_money_signal(
     transactions: list[dict],
     filings_count: int,
@@ -140,6 +204,7 @@ def compute_smart_money_signal(
     window_truncated: bool = False,
     window_days_requested: int | None = None,
     window_days_effective: int | None = None,
+    market_cap: float | None = None,
 ) -> dict:
     """Agrège les transactions open-market en signal {verdict, verdict_reason, agrégats}.
 
@@ -147,8 +212,21 @@ def compute_smart_money_signal(
     - `value_*` = 0 si aucune transaction de ce côté ; None si une transaction a
       `value` manquant ; somme sinon.
     - `net_value` calculable dès que les deux côtés sont non-None.
-    - Verdict NEUTRE forcé si `distinct_insiders < MIN_DISTINCT_INSIDERS`
-      (seuil de matérialité anti-"1 director").
+
+    Arbitrage du verdict, dans cet ordre (cf. asymétrie en tête de module) :
+
+    1. aucun trade open-market → NEUTRE / `no_market_trades`
+    2. achats matériels (>= MIN_DISTINCT_INSIDERS acheteurs distincts)
+       → ACCUMULATION / `material_buying`. Testé AVANT les ventes : un achat
+       open-market reste informatif même accompagné d'une grosse vente.
+    3. ventes nettes anormales → DISTRIBUTION / `abnormal_selling`
+    4. ventes nettes ordinaires → NEUTRE / `routine_selling`
+    5. achats nets non matériels → NEUTRE / `insufficient_breadth`
+    6. net nul → NEUTRE / `balanced`
+
+    `market_cap` sert uniquement à normaliser les ventes. Absent, le critère de
+    montant est inopérant et seule la grappe de vendeurs peut déclencher
+    `abnormal_selling` — jamais un faux positif par défaut.
 
     `window_days_requested` / `window_days_effective` : la fenêtre demandée par
     l'appelant et celle réellement couverte. Elles divergent quand le cap de
@@ -180,18 +258,35 @@ def compute_smart_money_signal(
     else:
         net_value = None
 
+    intensity_bps = _selling_intensity_bps(value_disposed, market_cap)
+    abnormal_reasons: list[str] = []
+    if intensity_bps is not None and intensity_bps >= ABNORMAL_SELLING_BPS:
+        abnormal_reasons.append("value_vs_market_cap")
+    if len(sellers) >= ABNORMAL_SELLING_MIN_SELLERS:
+        abnormal_reasons.append("seller_cluster")
+
+    material_buying = shares_acquired > 0 and len(buyers) >= MIN_DISTINCT_INSIDERS
+
     if not open_market:
         verdict = "NEUTRE"
         verdict_reason = "no_market_trades"
-    elif distinct_insiders < MIN_DISTINCT_INSIDERS:
+    elif material_buying:
+        verdict = "ACCUMULATION"
+        verdict_reason = "material_buying"
+    elif net_shares < 0 and abnormal_reasons:
+        verdict = "DISTRIBUTION"
+        verdict_reason = "abnormal_selling"
+    elif net_shares < 0:
+        # Le cas de très loin le plus fréquent. Les ventes d'initiés ordinaires
+        # sont du bruit de rémunération : les afficher en DISTRIBUTION rendait
+        # le verdict constant sur tout l'univers.
+        verdict = "NEUTRE"
+        verdict_reason = "routine_selling"
+    elif net_shares > 0:
+        # Achats nets, mais portés par un seul initié : sous le seuil de
+        # matérialité, on ne conclut pas.
         verdict = "NEUTRE"
         verdict_reason = "insufficient_breadth"
-    elif net_shares > 0:
-        verdict = "ACCUMULATION"
-        verdict_reason = "net_buying"
-    elif net_shares < 0:
-        verdict = "DISTRIBUTION"
-        verdict_reason = "net_selling"
     else:
         verdict = "NEUTRE"
         verdict_reason = "balanced"
@@ -213,6 +308,16 @@ def compute_smart_money_signal(
         "n_sellers": len(sellers),
         "distinct_insiders": distinct_insiders,
         "zero_sells_flag": shares_disposed == 0,
+        # Champs additifs : rendent le seuil auditable côté front plutôt que
+        # magique. `selling_intensity_bps` est None si la capitalisation manque.
+        "selling_intensity_bps": intensity_bps,
+        "abnormal_selling_reasons": abnormal_reasons,
+        "market_cap_usd": market_cap,
+        "thresholds": {
+            "min_distinct_buyers": MIN_DISTINCT_INSIDERS,
+            "abnormal_selling_bps": ABNORMAL_SELLING_BPS,
+            "abnormal_selling_min_sellers": ABNORMAL_SELLING_MIN_SELLERS,
+        },
         "window_start": window_start,
         "window_end": window_end,
         "window_truncated": window_truncated,

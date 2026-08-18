@@ -204,17 +204,29 @@ class EDGARService:
     _WINDOW_DAYS_MAX = 730
 
     # Version de FORME du payload caché, à incrémenter à chaque changement de
-    # structure du signal. v2 = ajout de window_days_requested/effective.
-    _SMART_MONEY_CACHE_VERSION = "v2"
+    # structure du signal. v2 = window_days_requested/effective ; v3 = signal
+    # asymétrique (selling_intensity_bps, abnormal_selling_reasons, thresholds).
+    #
+    # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
+    # ferait exploser le cache pour une normalisation dont la sensibilité est
+    # très inférieure au TTL de 6 h.
+    _SMART_MONEY_CACHE_VERSION = "v3"
 
     async def get_smart_money(
-        self, symbol: str, window_days: int = 180
+        self,
+        symbol: str,
+        window_days: int = 180,
+        market_cap: float | None = None,
     ) -> dict[str, Any]:
         """Form 4 dans la fenêtre `window_days` (par défaut 180j) → signal Smart Money.
 
         Sélection métadonnées via `filing_date="YYYY-MM-DD:"` (cheap, aucun `.obj()`),
         tri DESC, cap dur `_SMART_MONEY_MAX_FILINGS` sur les plus récents. Cache 6h
         par (symbol, window_days). edgartools sync → asyncio.to_thread.
+
+        `market_cap` sert uniquement à normaliser les ventes du signal
+        asymétrique. Absent, le critère de montant est inopérant — jamais
+        faussé, cf. `edgar_smart_money.compute_smart_money_signal`.
         """
         if not os.environ.get("EDGAR_IDENTITY"):
             raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
@@ -238,6 +250,7 @@ class EDGARService:
                 symbol.upper(),
                 window_days,
                 self._SMART_MONEY_MAX_FILINGS,
+                market_cap,
             )
         except TickerNotFoundError:
             raise
@@ -299,7 +312,11 @@ def _filing_date(filing: Any) -> date | None:
 
 
 def _fetch_smart_money_sync(
-    symbol: str, window_days: int, max_filings: int, limiter: RateLimiter
+    symbol: str,
+    window_days: int,
+    max_filings: int,
+    market_cap: float | None,
+    limiter: RateLimiter,
 ) -> dict[str, Any]:
     """Bloc synchrone exécuté en thread : filtre date métadonnées + cap + extraction.
 
@@ -357,6 +374,7 @@ def _fetch_smart_money_sync(
             window_truncated=False,
             window_days_requested=window_days,
             window_days_effective=window_days,
+            market_cap=market_cap,
         )
         return {"transactions": [], "signal": empty_signal}
 
@@ -408,5 +426,6 @@ def _fetch_smart_money_sync(
         window_truncated=window_truncated,
         window_days_requested=window_days,
         window_days_effective=window_days_effective,
+        market_cap=market_cap,
     )
     return {"transactions": transactions, "signal": signal}

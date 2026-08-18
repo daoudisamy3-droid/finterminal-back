@@ -414,3 +414,51 @@ def test_hard_ceiling_returns_a_clean_error(monkeypatch):
         asyncio.run(service.get_ownership_filings("EOG"))
     assert "timeout" in exc.value.reason
     assert Cache  # le module reste importable, garde-fou de lisibilité
+
+
+def test_planned_sales_are_parsed_before_blocks(monkeypatch):
+    """Quand le budget mord, ce sont les blocs qui tombent, pas les préavis.
+
+    Un Form 144 est de la donnée fraîche et actionnable ; un bloc legacy est
+    ancien et déjà dégradé par construction. Mesuré avant inversion : MSFT
+    sacrifiait 13 lignes et EOG 9, toutes côté préavis.
+
+    Le budget est réglé pour ne couvrir qu'un seul parse : celui qui passe doit
+    être le préavis.
+    """
+    import app.services.ownership as ownership_module
+
+    monkeypatch.setattr(ownership_module, "PARSE_BUDGET_SECONDS", 0.15)
+    sale = _FakeFiling("144", date(2026, 5, 28), obj=_Form144(), delay=0.2)
+    blocks = [
+        _FakeFiling("SCHEDULE 13G", date(2026, 4, i + 1), obj=_Parsed([CAPITAL_WORLD]))
+        for i in range(3)
+    ]
+    _install_company(monkeypatch, blocks, [sale])
+
+    out = _fetch_ownership_sync("MSFT", _limiter())
+
+    assert sale.obj_calls == 1, "le préavis doit être parsé"
+    assert out["planned_sales"][0]["seller"] == "CHARLES CRISP"
+    assert out["planned_sales"][0]["degraded"] is False
+
+    assert all(f.obj_calls == 0 for f in blocks), "les blocs cèdent le budget"
+    assert out["counts"]["parse_skipped_budget"] == 3
+    assert all(
+        r["degraded_reason"] == "parse_budget_exhausted" for r in out["blocks"]
+    )
+    # Aucune ligne perdue malgré l'arbitrage.
+    assert len(out["blocks"]) == 3
+
+
+def test_ownership_cache_version_is_bumped():
+    """Le contenu servi change (arbitrage du budget) : la clé doit changer.
+
+    Même raisonnement qu'en PR #19 — sans bump, les tickers déjà chauds
+    serviraient l'ancien arbitrage pendant 24 h.
+    """
+    from app.services.edgar import EDGARService
+
+    version = EDGARService._OWNERSHIP_CACHE_VERSION
+    assert version.startswith("v")
+    assert version != "v1", "la v1 servait les blocs avant les préavis"

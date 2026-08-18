@@ -281,12 +281,14 @@ class EDGARService:
 
     # Version de FORME du payload ownership caché.
     #
-    # v2 : les préavis sont désormais parsés avant les blocs. La forme du
-    # payload ne change pas, mais le CONTENU servi si — sur un émetteur à
-    # gros historique legacy, les `planned_sales` passent de dégradés à
-    # complets. Un bump s'impose (même raisonnement qu'en PR #19), sinon les
-    # tickers déjà chauds serviraient l'ancien arbitrage pendant 24 h.
-    _OWNERSHIP_CACHE_VERSION = "v2"
+    # La forme du payload ne bouge pas, mais le CONTENU servi change à chaque
+    # révision de l'ordre de parsing — d'où un bump (même raisonnement qu'en
+    # PR #19), sinon les tickers déjà chauds serviraient l'ancien arbitrage
+    # pendant 24 h.
+    #
+    # v2 : préavis parsés avant les blocs.
+    # v3 : blocs structurés parsés avant les blocs legacy.
+    _OWNERSHIP_CACHE_VERSION = "v3"
 
     async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
         """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.
@@ -629,8 +631,21 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
                 ownership.build_planned_sale_row(**common, degraded_reason="parse_failed")
             )
 
-    blocks: list[dict[str, Any]] = []
-    for filing in block_filings:
+    # Les blocs sont traités en DEUX passes, structurés d'abord.
+    #
+    # Un SCHEDULE 13D/G coûte 0,18 s de médiane et porte les chiffres
+    # (pourcentage du capital, pouvoirs de vote). Un SC 13* legacy coûte
+    # jusqu'à 13 s et ne porte qu'un nom. Les traiter dans l'ordre de dépôt
+    # laissait le budget partir dans les legacy et sacrifier précisément la
+    # donnée la plus riche : mesuré à froid sur MSFT, aucun bloc sur 20 ne
+    # gardait son pourcentage alors que les 2 structurés coûtaient 0,36 s en
+    # tout.
+    #
+    # Les lignes sont réordonnées avant d'être servies : l'ordre de TRAITEMENT
+    # est une optimisation interne, il ne doit pas transparaître dans le
+    # payload, qui reste dans l'ordre de dépôt renvoyé par la SEC.
+    def _parse_block(filing: Any) -> dict[str, Any]:
+        nonlocal parse_failed, parse_skipped
         form = str(getattr(filing, "form", ""))
         meta = ownership.classify_form(form)
         common = {
@@ -641,44 +656,46 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
         }
         if time.monotonic() > deadline:
             parse_skipped += 1
-            blocks.append(
-                ownership.build_block_row(**common, degraded_reason="parse_budget_exhausted")
+            return ownership.build_block_row(
+                **common, degraded_reason="parse_budget_exhausted"
             )
-            continue
         try:
             if meta["era"] == ownership.ERA_STRUCTURED:
                 limiter.acquire_sync()
                 parsed = filing.obj()
                 persons = getattr(parsed, "reporting_persons", None) or []
                 if persons:
-                    blocks.append(ownership.build_block_row(**common, person=persons[0]))
-                    continue
+                    return ownership.build_block_row(**common, person=persons[0])
                 # Structuré mais sans personne déclarante : on retombe sur
                 # l'en-tête plutôt que de perdre la ligne.
-                limiter.acquire_sync()
-                name, cik = ownership.pick_holder(
-                    getattr(filing.header, "filers", None), issuer_cik
-                )
-                blocks.append(
-                    ownership.build_block_row(**common, holder=name, holder_cik=cik)
-                )
-            else:
-                limiter.acquire_sync()
-                name, cik = ownership.pick_holder(
-                    getattr(filing.header, "filers", None), issuer_cik
-                )
-                blocks.append(
-                    ownership.build_block_row(**common, holder=name, holder_cik=cik)
-                )
+            limiter.acquire_sync()
+            name, cik = ownership.pick_holder(
+                getattr(filing.header, "filers", None), issuer_cik
+            )
+            return ownership.build_block_row(**common, holder=name, holder_cik=cik)
         except Exception as e:  # noqa: BLE001
             parse_failed += 1
             logger.warning(
                 "edgar ownership %s : dépôt %s illisible : %s: %s",
-                symbol, common["accession_number"], type(e).__name__, e,
+                symbol,
+                common["accession_number"],
+                type(e).__name__,
+                e,
             )
-            blocks.append(
-                ownership.build_block_row(**common, degraded_reason="parse_failed")
-            )
+            return ownership.build_block_row(**common, degraded_reason="parse_failed")
+
+    def _is_structured(filing: Any) -> bool:
+        era = ownership.classify_form(str(getattr(filing, "form", "")))["era"]
+        return era == ownership.ERA_STRUCTURED
+
+    structured_first = sorted(
+        range(len(block_filings)),
+        key=lambda i: 0 if _is_structured(block_filings[i]) else 1,
+    )
+    by_index: dict[int, dict[str, Any]] = {
+        i: _parse_block(block_filings[i]) for i in structured_first
+    }
+    blocks: list[dict[str, Any]] = [by_index[i] for i in range(len(block_filings))]
 
     counts = {
         "blocks_returned": len(blocks),

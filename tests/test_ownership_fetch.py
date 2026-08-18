@@ -461,4 +461,80 @@ def test_ownership_cache_version_is_bumped():
 
     version = EDGARService._OWNERSHIP_CACHE_VERSION
     assert version.startswith("v")
-    assert version != "v1", "la v1 servait les blocs avant les préavis"
+    assert version not in ("v1", "v2"), "chaque révision d'ordre change le contenu servi"
+
+
+def test_three_tier_parse_order(monkeypatch):
+    """Préavis, puis blocs structurés, puis blocs legacy.
+
+    Budget artificiellement serré pour ne couvrir que les deux premiers
+    niveaux : le préavis et le bloc structuré doivent passer, seul le legacy
+    doit céder. C'est exactement le cas mesuré à froid sur MSFT, où l'ordre
+    précédent laissait le budget partir dans les legacy et sacrifiait les
+    2 blocs structurés — la donnée la plus riche pour la plus pauvre.
+    """
+    import app.services.ownership as ownership_module
+
+    monkeypatch.setattr(ownership_module, "PARSE_BUDGET_SECONDS", 0.30)
+
+    # Les délais portent sur .obj(), que le chemin legacy n'emprunte jamais :
+    # ce sont donc le préavis et le structuré qui consomment tout le budget,
+    # exactement comme en conditions réelles.
+    sale = _FakeFiling("144", date(2026, 8, 5), obj=_Form144(), delay=0.20)
+    # Ordre de DÉPÔT : legacy en tête, structuré au milieu — donc l'ordre de
+    # traitement doit différer de l'ordre de la liste.
+    legacy_old = _FakeFiling(
+        "SC 13G/A",
+        date(2024, 2, 13),
+        filers=[_Filer("VANGUARD GROUP INC", "0000102909")],
+    )
+    structured = _FakeFiling(
+        "SCHEDULE 13G", date(2026, 4, 29), obj=_Parsed([CAPITAL_WORLD]), delay=0.20
+    )
+    legacy_older = _FakeFiling(
+        "SC 13G/A",
+        date(2023, 2, 13),
+        filers=[_Filer("BlackRock Inc.", "0001364742")],
+    )
+    _install_company(monkeypatch, [legacy_old, structured, legacy_older], [sale])
+
+    out = _fetch_ownership_sync("MSFT", _limiter())
+
+    # Niveau 1 : le préavis passe.
+    assert out["planned_sales"][0]["seller"] == "CHARLES CRISP"
+    assert out["planned_sales"][0]["degraded"] is False
+
+    rows = out["blocks"]
+    assert len(rows) == 3, "aucune ligne perdue"
+
+    # Niveau 2 : le bloc structuré passe, avec ses chiffres.
+    served = {r["form"]: r for r in rows}
+    assert served["SCHEDULE 13G"]["percent_of_class"] == 9.7
+    assert served["SCHEDULE 13G"]["degraded"] is False
+
+    # Niveau 3 : les legacy cèdent le budget.
+    assert out["counts"]["parse_skipped_budget"] == 2
+    skipped = [r for r in rows if r["degraded_reason"] == "parse_budget_exhausted"]
+    assert len(skipped) == 2
+    assert all(r["era"] == ERA_LEGACY for r in skipped)
+    assert all(r["edgar_url"] for r in skipped)
+
+
+def test_payload_order_stays_chronological_not_processing_order(monkeypatch):
+    """L'ordre de traitement est interne : le payload garde l'ordre de dépôt.
+
+    Sans ça, prioriser les structurés remonterait les blocs récents en tête et
+    casserait la lecture chronologique côté consommateur.
+    """
+    legacy_first = _FakeFiling(
+        "SC 13G/A", date(2024, 2, 13), filers=[_Filer("VANGUARD GROUP INC", "0000102909")]
+    )
+    structured_second = _FakeFiling(
+        "SCHEDULE 13G", date(2026, 4, 29), obj=_Parsed([CAPITAL_WORLD])
+    )
+    _install_company(monkeypatch, [legacy_first, structured_second], [])
+
+    out = _fetch_ownership_sync("MSFT", _limiter())
+
+    assert [r["form"] for r in out["blocks"]] == ["SC 13G/A", "SCHEDULE 13G"]
+    assert [r["filed_date"] for r in out["blocks"]] == ["2024-02-13", "2026-04-29"]

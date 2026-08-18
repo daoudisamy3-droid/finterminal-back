@@ -3,6 +3,8 @@
 - `transactions` : source de vérité unique du module Portfolio. Positions, PRU,
   P&L, clôturées sont TOUJOURS recalculés, jamais stockés.
 - `universe` : univers d'actions FinanceDatabase, couche de DÉCOUVERTE.
+- `thirteenf_breadth` : breadth institutionnelle 13F pré-calculée depuis les
+  jeux de données structurés SEC.
 """
 
 from __future__ import annotations
@@ -113,4 +115,58 @@ class Universe(Base):
                 self.snapshot_date.isoformat() if self.snapshot_date else None
             ),
             "snapshot_date_source": self.snapshot_date_source,
+        }
+
+
+class ThirteenFBreadth(Base):
+    """Breadth institutionnelle d'un titre sur un trimestre 13F.
+
+    Une ligne = (symbole, trimestre). Alimentée exclusivement par
+    `scripts/refresh_13f.py`, en manuel, depuis les jeux de données structurés
+    13F de la SEC. Aucun calcul n'est fait à la lecture : le script écrit le
+    signal déjà arbitré (variation, médiane du trimestre, excès), pour que
+    l'endpoint tienne en une requête et que le seuil reste auditable.
+
+    `quarter_median_pct_change` est volontairement dupliqué sur chaque ligne du
+    trimestre : la ligne doit se suffire à elle-même pour l'affichage
+    ExpandableCalc, sans jointure ni second aller-retour.
+    """
+
+    __tablename__ = "thirteenf_breadth"
+
+    symbol = Column(String, primary_key=True)
+    period = Column(Date, primary_key=True)  # fin du trimestre de rapport
+
+    investors_holding = Column(Integer, nullable=False)
+    previous_period = Column(Date, nullable=True)
+    previous_investors_holding = Column(Integer, nullable=True)
+
+    # Variation brute, dérive transversale du trimestre, et l'écart entre les
+    # deux — c'est `excess_vs_median` qui porte le verdict, pas la variation.
+    pct_change = Column(Float, nullable=True)
+    quarter_median_pct_change = Column(Float, nullable=True)
+    excess_vs_median = Column(Float, nullable=True)
+
+    cusips = Column(String, nullable=True)  # CUSIP agrégés, séparés par virgule
+    source_dataset = Column(String, nullable=False)  # fenêtre de dépôt SEC
+    snapshot_date = Column(Date, nullable=False)  # date d'ingestion
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO) pour l'API."""
+        return {
+            "symbol": self.symbol,
+            "period": self.period.isoformat() if self.period else None,
+            "investors_holding": self.investors_holding,
+            "previous_period": (
+                self.previous_period.isoformat() if self.previous_period else None
+            ),
+            "previous_investors_holding": self.previous_investors_holding,
+            "pct_change": self.pct_change,
+            "quarter_median_pct_change": self.quarter_median_pct_change,
+            "excess_vs_median": self.excess_vs_median,
+            "cusips": self.cusips.split(",") if self.cusips else [],
+            "source_dataset": self.source_dataset,
+            "snapshot_date": (
+                self.snapshot_date.isoformat() if self.snapshot_date else None
+            ),
         }

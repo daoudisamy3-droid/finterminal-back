@@ -18,6 +18,7 @@ from sqlalchemy import case, func, literal, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config_routing import ROUTING_POLICY
+from app.db import database as db_module
 from app.db.database import get_db
 from app.db.models import Universe
 from app.exceptions import (
@@ -82,6 +83,38 @@ def _require_us_coverage(symbol: str, what: str) -> None:
             f"{what} — couverture SEC limitée aux émetteurs US. "
             f"{symbol.upper()} n'est pas un ticker US.",
         )
+
+
+async def _resolve_market_cap(
+    symbol: str, fmp: FMPService, yfsvc: YFinanceService
+) -> float | None:
+    """Capitalisation, pour normaliser les ventes d'initiés. None si introuvable.
+
+    Sert uniquement de dénominateur : sans elle le critère de montant du signal
+    insiders est simplement inopérant, jamais faussé. Ne lève donc jamais —
+    l'endpoint insiders ne doit pas tomber parce qu'un profil manque.
+
+    FMP d'abord : `/stable/profile` répond en prod et son cache est de 7 jours,
+    donc le surcoût est nul après le premier appel. yfinance en repli.
+    """
+    try:
+        profile = await fmp.get_profile(symbol)
+        entry = profile[0] if isinstance(profile, list) and profile else profile
+        if isinstance(entry, dict):
+            value = entry.get("marketCap") or entry.get("mktCap")
+            if value:
+                return float(value)
+    except Exception as e:  # noqa: BLE001
+        logger.info("market cap FMP %s indisponible : %s", symbol, e)
+
+    try:
+        info = await yfsvc.get_info(symbol)
+        value = (info or {}).get("marketCap")
+        if value:
+            return float(value)
+    except Exception as e:  # noqa: BLE001
+        logger.info("market cap yfinance %s indisponible : %s", symbol, e)
+    return None
 
 
 def get_services(request: Request) -> tuple[FMPService, EDGARService, YFinanceService]:
@@ -397,11 +430,14 @@ async def get_insiders(
     Non-US → 404 `out_of_coverage`."""
     _require_us_coverage(symbol, "Signal insiders (Form 4)")
     fmp, edgar, yfsvc = services
+    market_cap = await _resolve_market_cap(symbol.upper(), fmp, yfsvc)
     return await _route(
         symbol,
         "insiders",
         fmp_func=lambda s: fmp.get_insider_trading(s),
-        edgar_func=lambda s: edgar.get_smart_money(s, window_days=window_days),
+        edgar_func=lambda s: edgar.get_smart_money(
+            s, window_days=window_days, market_cap=market_cap
+        ),
         yf_func=lambda s: yfsvc.get_insider_transactions(s),
     )
 
@@ -412,16 +448,27 @@ async def get_holders(
     request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Holders v1 : agrégat institutionnel FMP (13F) + signal breadth QoQ
-    in-house + top détenteurs yfinance. Gate US-only (couverture SEC 13F).
-    Cache Redis 7j. Format ExpandableCalc-friendly (source par champ).
+    """Holders v2 : breadth institutionnelle 13F pré-calculée depuis les jeux
+    structurés SEC (`source: sec_bulk`) + top détenteurs et % institutionnel
+    yfinance. Gate US-only (couverture SEC 13F). Cache Redis 7j.
+    Format ExpandableCalc-friendly : source par champ dans `aggregate.sources`.
+
+    Aucun appel SEC à la requête — la breadth vient de la table
+    `thirteenf_breadth`, alimentée par `python -m scripts.refresh_13f`.
+    Base absente ou trimestre non ingéré → verdict null et source honnête,
+    jamais une erreur.
 
     Non-US → 404 `out_of_coverage`.
     """
     _require_us_coverage(symbol, "Signal holders (13F)")
-    fmp, _, yfsvc = services
+    _, _, yfsvc = services
     cache = request.app.state.cache
-    return await fetch_holders(symbol, cache, fmp, yfsvc)
+    # Lu sur le module à la requête, pas importé par valeur : `AsyncSessionLocal`
+    # est construit à l'import de `app.db.database`, donc figé à None si ce
+    # module est chargé avant que `.env` ne soit lu. `get_db` fait déjà pareil.
+    return await fetch_holders(
+        symbol, cache, yfsvc, session_factory=db_module.AsyncSessionLocal
+    )
 
 
 @router.get("/{symbol}/dividends-splits")

@@ -48,26 +48,33 @@ def test_min_distinct_insiders_constant_is_2():
     assert MIN_DISTINCT_INSIDERS == 2
 
 
-def test_single_insider_seller_forced_to_neutre():
-    """1 director qui vend → verdict NEUTRE + insufficient_breadth (pas DISTRIBUTION)."""
+def test_single_insider_seller_is_routine_selling():
+    """1 director qui vend → NEUTRE. Le motif est `routine_selling` depuis la
+    refonte asymétrique : une vente isolée et modeste est du bruit, pas un
+    manque de breadth."""
     txs = [_tx("sale", 5000, 100.0, insider="LoneDirector")]
     s = compute_smart_money_signal(txs, filings_count=1, filings_failed=0)
     assert s["verdict"] == "NEUTRE"
-    assert s["verdict_reason"] == "insufficient_breadth"
+    assert s["verdict_reason"] == "routine_selling"
     assert s["distinct_insiders"] == 1
     # Les agrégats restent EXPOSÉS (ExpandableCalc côté front)
     assert s["shares_disposed"] == 5000
     assert s["value_disposed"] == pytest.approx(500000.0)
 
 
-def test_two_distinct_sellers_distribution():
+def test_two_distinct_sellers_stay_neutral():
+    """Deux vendeurs ordinaires ne suffisent plus à déclencher DISTRIBUTION.
+
+    Avant la refonte, toute vente nette produisait DISTRIBUTION — donc
+    DISTRIBUTION pour 10 tickers sur 10 mesurés en prod.
+    """
     txs = [
         _tx("sale", 2000, 100.0, insider="Alice"),
         _tx("sale", 1000, 99.0, insider="Bob"),
     ]
     s = compute_smart_money_signal(txs, 2, 0)
-    assert s["verdict"] == "DISTRIBUTION"
-    assert s["verdict_reason"] == "net_selling"
+    assert s["verdict"] == "NEUTRE"
+    assert s["verdict_reason"] == "routine_selling"
     assert s["distinct_insiders"] == 2
     assert s["net_shares"] == -3000
 
@@ -79,7 +86,7 @@ def test_two_distinct_buyers_accumulation():
     ]
     s = compute_smart_money_signal(txs, 2, 0)
     assert s["verdict"] == "ACCUMULATION"
-    assert s["verdict_reason"] == "net_buying"
+    assert s["verdict_reason"] == "material_buying"
     assert s["distinct_insiders"] == 2
     assert s["net_shares"] == 1500
 
@@ -137,7 +144,7 @@ def test_missing_price_keeps_side_null():
     assert s["value_disposed"] == 0.0  # zéro côté ventes (aucune transaction)
     assert s["net_value"] is None  # un côté inconnu → net inconnu
     assert s["verdict"] == "ACCUMULATION"  # signal sur shares intact
-    assert s["verdict_reason"] == "net_buying"
+    assert s["verdict_reason"] == "material_buying"
 
 
 def test_zero_sales_value_disposed_is_zero():

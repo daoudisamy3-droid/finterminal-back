@@ -515,7 +515,7 @@ def test_smart_money_maps_company_not_found_to_ticker_not_found(monkeypatch):
     _install_fake_edgar(monkeypatch, _company)
 
     with pytest.raises(TickerNotFoundError):
-        _fetch_smart_money_sync("ZZZZ", 180, 50, RateLimiter(100_000))
+        _fetch_smart_money_sync("ZZZZ", 180, 50, None, RateLimiter(100_000))
 
 
 def test_smart_money_other_errors_are_not_swallowed_as_not_found(monkeypatch):
@@ -528,7 +528,7 @@ def test_smart_money_other_errors_are_not_swallowed_as_not_found(monkeypatch):
     _install_fake_edgar(monkeypatch, _company)
 
     with pytest.raises(ConnectionError):
-        _fetch_smart_money_sync("EOG", 180, 50, RateLimiter(100_000))
+        _fetch_smart_money_sync("EOG", 180, 50, None, RateLimiter(100_000))
 
 
 def _company_with_filings(filings):
@@ -551,7 +551,7 @@ def test_window_days_effective_equals_requested_when_not_truncated(monkeypatch):
     filings = [_FakeFiling(today - timedelta(days=d)) for d in (5, 20, 60)]
     _install_fake_edgar(monkeypatch, _company_with_filings(filings))
 
-    out = _fetch_smart_money_sync("EOG", 180, 50, RateLimiter(100_000))
+    out = _fetch_smart_money_sync("EOG", 180, 50, None, RateLimiter(100_000))
     sig = out["signal"]
     assert sig["window_truncated"] is False
     assert sig["window_days_requested"] == 180
@@ -569,7 +569,7 @@ def test_window_days_effective_shrinks_when_cap_truncates(monkeypatch):
     filings = [_FakeFiling(today - timedelta(days=5 * i)) for i in range(12)]
     _install_fake_edgar(monkeypatch, _company_with_filings(filings))
 
-    out = _fetch_smart_money_sync("EOG", 365, 4, RateLimiter(100_000))
+    out = _fetch_smart_money_sync("EOG", 365, 4, None, RateLimiter(100_000))
     sig = out["signal"]
 
     assert sig["window_truncated"] is True
@@ -599,7 +599,7 @@ def test_smart_money_meters_every_edgartools_call(monkeypatch):
     _install_fake_edgar(monkeypatch, _company_with_filings(filings))
 
     limiter = _CountingLimiter()
-    _fetch_smart_money_sync("EOG", 180, 50, limiter)
+    _fetch_smart_money_sync("EOG", 180, 50, None, limiter)
 
     assert limiter.acquired == 1 + 1 + 3
 
@@ -609,7 +609,7 @@ def test_empty_window_still_reports_the_requested_window(monkeypatch):
 
     _install_fake_edgar(monkeypatch, _company_with_filings([]))
 
-    out = _fetch_smart_money_sync("EOG", 90, 50, RateLimiter(100_000))
+    out = _fetch_smart_money_sync("EOG", 90, 50, None, RateLimiter(100_000))
     assert out["transactions"] == []
     assert out["signal"]["window_days_requested"] == 90
     assert out["signal"]["window_days_effective"] == 90

@@ -1,162 +1,60 @@
-"""Holders v1 — Smart Money brique 2.
+"""Holders v2 — Smart Money brique 2.
 
-Composite : agrégat institutionnel FMP (positions-summary 13F) + signal breadth
-QoQ calculé en interne (variation du nombre d'institutions détentrices) + top
-détenteurs via yfinance.
+Composite : breadth institutionnelle 13F pré-calculée depuis les jeux
+structurés SEC (table `thirteenf_breadth`, alimentée par
+`scripts/refresh_13f.py`) + top détenteurs et % institutionnel via yfinance.
 
-Discipline (miroir insiders PR#15) :
-- null ≠ 0 : 0 = variation nulle (NEUTRE) ; null = donnée manquante (verdict null).
-- Seuil de matérialité anti-bruit megacap : max(plancher absolu, % de last).
-- Signal v1 = BREADTH (nb d'institutions), PAS net flow en actions. Le `basis`
-  doit le dire littéralement.
-- Decimal pour tout monétaire, sérialisé en float en sortie.
+FMP est sorti du chemin 13F : son endpoint `institutional-ownership` est
+verrouillé sur le plan souscrit (« Restricted Endpoint »), et l'audit a montré
+qu'il n'a jamais répondu en production — 100 % des tickers dégradaient sur
+yfinance avec un verdict null.
+
+Discipline (invariants PR-A / PR #19) :
+- `null ≠ 0` : 0 = variation nulle mesurée (BREADTH_STABLE) ; null = donnée
+  manquante ou couverture insuffisante (verdict null).
+- La source annoncée est la source RÉELLE, champ par champ.
+- Signal = BREADTH (nombre d'institutions détentrices), PAS un net flow en
+  actions. Vocabulaire distinct du flux insiders, cf. `app/services/thirteenf.py`.
+- Tout changement de forme du payload ⇒ bump de `_CACHE_KEY_VERSION`.
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
+from sqlalchemy import select
+
 from app.cache import Cache
 from app.config import CACHE_TTL
-from app.exceptions import (
-    DataIncompleteError,
-    RateLimitError,
-    SourceUnavailableError,
-    TickerNotFoundError,
+from app.db.models import ThirteenFBreadth
+from app.services.thirteenf import (
+    SOURCE_SEC_BULK,
+    compute_breadth_signal,
+    period_to_label,
 )
-from app.services.fmp import FMPService
 from app.services.yfinance_service import YFinanceService
 
 logger = logging.getLogger(__name__)
 
-# Constantes tunables (signal v1)
-HOLDERS_MIN_ABS_CHANGE = 10        # plancher absolu de matérialité (nb d'institutions)
-HOLDERS_REL_CHANGE = 0.01          # 1% de lastInvestorsHolding
-
-# Garde-fous résolution trimestre 13F (45j de lag entre fin de Q et deadline filing)
-QUARTER_LAG_DAYS = 45
-MAX_QUARTER_ATTEMPTS = 3
+SOURCE_YFINANCE = "yfinance"
 
 # Limites top holders côté yfinance
 TOP_INSTITUTIONAL_LIMIT = 15
 TOP_MUTUALFUND_LIMIT = 10
 
-_BASIS_VALID = (
-    "variation QoQ du nombre d'institutions détentrices (13F), "
-    "breadth — pas un net flow en actions"
-)
-_BASIS_NULL = "données QoQ 13F indisponibles"
-
-# Version de FORME du payload caché, à incrémenter à chaque changement de
-# structure. Le TTL holders est de 7 jours : sans bump, un correctif de payload
-# reste invisible une semaine sur tout ticker déjà en cache. C'est exactement ce
-# qui est arrivé au correctif `signal.source` — d'où cette note.
-_CACHE_KEY_VERSION = "v2"
+# v3 : passage de l'agrégat FMP 13F à la breadth SEC pré-calculée. La forme du
+# payload change (nouveaux champs de signal, `sources` par champ), donc la clé
+# doit changer — sinon les tickers déjà chauds serviraient l'ancienne forme
+# pendant 7 jours (cf. PR #19).
+_CACHE_KEY_VERSION = "v3"
 
 
 # ---------------------------------------------------------------------------
-# Pure logic
-# ---------------------------------------------------------------------------
-
-
-def compute_holders_signal(
-    investors_change: int | None,
-    last_investors_holding: int | None,
-    source: str = "fmp",
-) -> dict[str, Any]:
-    """Signal breadth QoQ. null si données absentes ; sinon ACCUMULATION/DISTRIBUTION/NEUTRE.
-
-    `source` doit nommer la source qui a RÉELLEMENT fourni les entrées du
-    signal. En dégradation (FMP muet), c'est yfinance — et yfinance ne publie
-    pas de QoQ 13F, d'où un verdict null. Annoncer "fmp" dans ce cas ferait
-    passer une absence de données pour un calcul FMP.
-    """
-    if investors_change is None or last_investors_holding in (None, 0):
-        return {
-            "verdict": None,
-            "basis": _BASIS_NULL,
-            "value": investors_change,
-            "materiality_threshold": None,
-            "source": source,
-        }
-    threshold = max(
-        HOLDERS_MIN_ABS_CHANGE,
-        round(HOLDERS_REL_CHANGE * last_investors_holding),
-    )
-    if investors_change > threshold:
-        verdict = "ACCUMULATION"
-    elif investors_change < -threshold:
-        verdict = "DISTRIBUTION"
-    else:
-        # 0 inclus : variation présente mais sous le seuil → NEUTRE (PAS null).
-        verdict = "NEUTRE"
-    return {
-        "verdict": verdict,
-        "basis": _BASIS_VALID,
-        "value": investors_change,
-        "materiality_threshold": threshold,
-        "source": source,
-    }
-
-
-# ---------------------------------------------------------------------------
-# Helpers trimestre 13F
-# ---------------------------------------------------------------------------
-
-
-def _quarter_end_date(year: int, quarter: int) -> date:
-    if quarter == 1:
-        return date(year, 3, 31)
-    if quarter == 2:
-        return date(year, 6, 30)
-    if quarter == 3:
-        return date(year, 9, 30)
-    if quarter == 4:
-        return date(year, 12, 31)
-    raise ValueError(f"Quarter invalide : {quarter}")
-
-
-def _previous_quarter(year: int, quarter: int) -> tuple[int, int]:
-    if quarter == 1:
-        return year - 1, 4
-    return year, quarter - 1
-
-
-def _current_quarter_of(today: date) -> tuple[int, int]:
-    return today.year, (today.month - 1) // 3 + 1
-
-
-def _resolve_quarter_candidates(
-    today: date, max_attempts: int = MAX_QUARTER_ATTEMPTS
-) -> list[tuple[int, int]]:
-    """Liste ordonnée de (year, quarter) à tester, du plus récent FILED au plus ancien.
-
-    Skippe le trimestre courant et tout trimestre qui n'a pas dépassé le lag de 45j
-    depuis sa fin.
-    """
-    cy, cq = _current_quarter_of(today)
-    py, pq = _previous_quarter(cy, cq)
-    prev_end = _quarter_end_date(py, pq)
-    days_since = (today - prev_end).days
-    if days_since >= QUARTER_LAG_DAYS:
-        start_y, start_q = py, pq
-    else:
-        start_y, start_q = _previous_quarter(py, pq)
-
-    candidates: list[tuple[int, int]] = []
-    y, q = start_y, start_q
-    for _ in range(max_attempts):
-        candidates.append((y, q))
-        y, q = _previous_quarter(y, q)
-    return candidates
-
-
-# ---------------------------------------------------------------------------
-# Fetchers
+# Helpers de conversion
 # ---------------------------------------------------------------------------
 
 
@@ -188,39 +86,53 @@ def _money_to_float(value: Any) -> float | None:
         return None
 
 
-async def _fetch_fmp_aggregate(
-    symbol: str, fmp: FMPService, today: date
-) -> tuple[dict[str, Any] | None, str | None]:
-    """Tente jusqu'à MAX_QUARTER_ATTEMPTS trimestres. None,None si tout échoue."""
-    candidates = _resolve_quarter_candidates(today)
-    for year, quarter in candidates:
+def _stringify_date(value: Any) -> str | None:
+    if value is None:
+        return None
+    if hasattr(value, "isoformat"):
         try:
-            raw = await fmp.get_institutional_positions_summary(
-                symbol, year=year, quarter=quarter
-            )
-        except (DataIncompleteError, TickerNotFoundError):
-            continue
-        except (SourceUnavailableError, RateLimitError) as e:
-            logger.info(
-                "holders FMP %s Q%d-%d indispo : %s", symbol, quarter, year, e
-            )
-            return None, None
-        # FMP renvoie une liste d'1 dict (ou parfois plusieurs records).
-        if isinstance(raw, list) and raw:
-            entry = raw[0]
-        elif isinstance(raw, dict):
-            entry = raw
-        else:
-            continue
-        as_of = f"{year}-Q{quarter}"
-        return entry, as_of
-    return None, None
+            return value.isoformat()[:10]
+        except Exception:  # noqa: BLE001
+            return str(value)[:10]
+    return str(value)[:10] or None
+
+
+# ---------------------------------------------------------------------------
+# Fetchers
+# ---------------------------------------------------------------------------
+
+
+async def _fetch_breadth(symbol: str, session_factory: Any) -> dict[str, Any] | None:
+    """Dernière ligne `thirteenf_breadth` du symbole. None si indisponible.
+
+    Ne lève jamais : sans `DATABASE_URL`, sans table ou sans ligne, on renvoie
+    None et le signal sera null avec une source honnête. La règle de
+    dégradation gracieuse du projet interdit de faire tomber l'endpoint parce
+    que la base n'est pas câblée.
+    """
+    if session_factory is None:
+        logger.info("holders %s : pas de base configurée, breadth 13F absente", symbol)
+        return None
+    try:
+        async with session_factory() as session:
+            row = (
+                await session.execute(
+                    select(ThirteenFBreadth)
+                    .where(ThirteenFBreadth.symbol == symbol)
+                    .order_by(ThirteenFBreadth.period.desc())
+                    .limit(1)
+                )
+            ).scalar_one_or_none()
+    except Exception as e:  # noqa: BLE001
+        logger.warning("holders %s : lecture breadth 13F impossible : %s", symbol, e)
+        return None
+    return row.to_dict() if row is not None else None
 
 
 async def _fetch_yfinance_block(
     symbol: str, yfinance: YFinanceService
 ) -> dict[str, Any]:
-    """Récupère l'agrégat yfinance + top institutional + top mutualfund en parallèle.
+    """Agrégat yfinance + top institutional + top mutualfund en parallèle.
 
     Robuste aux exceptions : champ par champ, jamais d'exception remontée.
     """
@@ -260,9 +172,7 @@ async def _fetch_yfinance_block(
 
 def _normalize_yf_holders(rows: Any, limit: int) -> list[dict[str, Any]]:
     """yfinance retourne une liste de dicts (déjà aplatie par yfinance_service)."""
-    if not rows:
-        return []
-    if not isinstance(rows, list):
+    if not rows or not isinstance(rows, list):
         return []
     out: list[dict[str, Any]] = []
     for row in rows[:limit]:
@@ -277,21 +187,10 @@ def _normalize_yf_holders(rows: Any, limit: int) -> list[dict[str, Any]]:
                 "date_reported": _stringify_date(
                     row.get("Date Reported") or row.get("dateReported")
                 ),
-                "source": "yfinance",
+                "source": SOURCE_YFINANCE,
             }
         )
     return out
-
-
-def _stringify_date(value: Any) -> str | None:
-    if value is None:
-        return None
-    if hasattr(value, "isoformat"):
-        try:
-            return value.isoformat()[:10]
-        except Exception:  # noqa: BLE001
-            return str(value)[:10]
-    return str(value)[:10] or None
 
 
 # ---------------------------------------------------------------------------
@@ -299,72 +198,59 @@ def _stringify_date(value: Any) -> str | None:
 # ---------------------------------------------------------------------------
 
 
-async def get_holders(
-    symbol: str,
-    cache: Cache,
-    fmp: FMPService,
-    yfinance: YFinanceService,
-    today: date | None = None,
+def build_payload(
+    symbol: str, breadth: dict[str, Any] | None, yf_block: dict[str, Any]
 ) -> dict[str, Any]:
-    """Construit l'enveloppe holders complète {source, data, symbol, family, cached}.
-
-    Stratégie :
-    1. cache hit → renvoie avec `cached: True`
-    2. tente FMP agrégat (jusqu'à 3 trimestres) en parallèle avec yfinance
-    3. assemble payload, cache 7j, renvoie `cached: False`
-    """
-    symbol = symbol.upper()
-    today = today or date.today()
-
-    cache_key = Cache.build_key("holders", symbol, _CACHE_KEY_VERSION)
-    cached_payload = await cache.get(cache_key)
-    if cached_payload is not None:
-        # Flip cached flag à True (le payload stocké a cached:false).
-        return {**cached_payload, "cached": True}
-
-    # Fetch parallèles : FMP (avec backoff trimestre) + yfinance.
-    fmp_result, yf_block = await asyncio.gather(
-        _fetch_fmp_aggregate(symbol, fmp, today),
-        _fetch_yfinance_block(symbol, yfinance),
-        return_exceptions=False,
+    """Assemble l'enveloppe holders. Fonction pure, testable sans I/O."""
+    investors_holding = breadth.get("investors_holding") if breadth else None
+    previous_holding = breadth.get("previous_investors_holding") if breadth else None
+    change_qoq = (
+        investors_holding - previous_holding
+        if investors_holding is not None and previous_holding is not None
+        else None
     )
-    fmp_entry, as_of_quarter = fmp_result
 
-    if fmp_entry is not None:
-        envelope_source = "fmp"
-        investors_change = _to_int(fmp_entry.get("investorsHoldingChange"))
-        last_holding = _to_int(fmp_entry.get("lastInvestorsHolding"))
-        aggregate = {
-            "institutional_ownership_pct": _to_float(fmp_entry.get("ownershipPercent")),
-            "investors_holding": _to_int(fmp_entry.get("investorsHolding")),
-            "investors_holding_change_qoq": investors_change,
-            "total_invested_usd": _money_to_float(fmp_entry.get("totalInvested")),
-            "put_call_ratio": _to_float(fmp_entry.get("putCallRatio")),
-            "source": "fmp",
-        }
-        signal = compute_holders_signal(
-            investors_change, last_holding, source="fmp"
-        )
-    else:
-        envelope_source = "yfinance"
-        as_of_quarter = None
-        aggregate = {
-            "institutional_ownership_pct": yf_block["institutional_ownership_pct"],
-            "investors_holding": None,
-            "investors_holding_change_qoq": None,
-            "total_invested_usd": None,
-            "put_call_ratio": None,
-            "source": "yfinance",
-        }
-        signal = compute_holders_signal(None, None, source="yfinance")
+    signal = compute_breadth_signal(
+        investors_holding=investors_holding,
+        previous_investors_holding=previous_holding,
+        quarter_median=breadth.get("quarter_median_pct_change") if breadth else None,
+        excess=breadth.get("excess_vs_median") if breadth else None,
+        source=SOURCE_SEC_BULK if breadth else SOURCE_YFINANCE,
+    )
 
-    payload = {
-        "source": envelope_source,
+    pct = yf_block["institutional_ownership_pct"]
+    breadth_source = SOURCE_SEC_BULK if breadth else None
+    aggregate = {
+        "institutional_ownership_pct": pct,
+        "investors_holding": investors_holding,
+        "previous_investors_holding": previous_holding,
+        "investors_holding_change_qoq": change_qoq,
+        # Source par champ : l'agrégat mélange deux provenances, et un champ
+        # absent n'a pas de source. Ne jamais annoncer une source qui n'a rien
+        # fourni (invariant PR-A).
+        "sources": {
+            "institutional_ownership_pct": SOURCE_YFINANCE if pct is not None else None,
+            "investors_holding": breadth_source if investors_holding is not None else None,
+            "previous_investors_holding": breadth_source if previous_holding is not None else None,
+            "investors_holding_change_qoq": breadth_source if change_qoq is not None else None,
+        },
+    }
+
+    return {
+        # L'enveloppe nomme la source du SIGNAL, qui est la raison d'être de
+        # l'endpoint. Sans breadth, on ne sert que du yfinance : autant le dire.
+        "source": SOURCE_SEC_BULK if breadth else SOURCE_YFINANCE,
         "symbol": symbol,
         "family": "holders",
         "cached": False,
         "data": {
-            "as_of_quarter": as_of_quarter,
+            "as_of_quarter": (
+                period_to_label(date.fromisoformat(breadth["period"]))
+                if breadth and breadth.get("period")
+                else None
+            ),
+            "as_of_source_dataset": breadth.get("source_dataset") if breadth else None,
+            "snapshot_date": breadth.get("snapshot_date") if breadth else None,
             "aggregate": aggregate,
             "signal": signal,
             "top_holders": yf_block["top_institutional"],
@@ -372,12 +258,45 @@ async def get_holders(
         },
     }
 
+
+async def get_holders(
+    symbol: str,
+    cache: Cache,
+    yfinance: YFinanceService,
+    session_factory: Any = None,
+) -> dict[str, Any]:
+    """Construit l'enveloppe holders complète {source, data, symbol, family, cached}.
+
+    Stratégie :
+    1. cache hit → renvoie avec `cached: True`
+    2. lecture breadth 13F (Postgres) en parallèle du bloc yfinance
+    3. assemble, cache 7j, renvoie `cached: False`
+
+    Aucun appel SEC ici : la breadth est pré-calculée hors ligne, ce qui garde
+    l'endpoint très en dessous du timeout de 20 s du front.
+    """
+    symbol = symbol.upper()
+
+    cache_key = Cache.build_key("holders", symbol, _CACHE_KEY_VERSION)
+    cached_payload = await cache.get(cache_key)
+    if cached_payload is not None:
+        # Flip cached flag à True (le payload stocké a cached:false).
+        return {**cached_payload, "cached": True}
+
+    breadth, yf_block = await asyncio.gather(
+        _fetch_breadth(symbol, session_factory),
+        _fetch_yfinance_block(symbol, yfinance),
+    )
+
+    payload = build_payload(symbol, breadth, yf_block)
+
     await cache.set(cache_key, payload, CACHE_TTL["holders"])
     logger.info(
-        "holders %s résolu via %s (as_of=%s, top_inst=%d, top_mf=%d)",
+        "holders %s résolu via %s (as_of=%s, verdict=%s, top_inst=%d, top_mf=%d)",
         symbol,
-        envelope_source,
-        as_of_quarter,
+        payload["source"],
+        payload["data"]["as_of_quarter"],
+        payload["data"]["signal"]["verdict"],
         len(yf_block["top_institutional"]),
         len(yf_block["top_mutualfund"]),
     )

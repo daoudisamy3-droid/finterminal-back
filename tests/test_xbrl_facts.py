@@ -1,0 +1,357 @@
+"""Tests OFFLINE de l'extraction XBRL — aucun réseau.
+
+Les fixtures reproduisent les cas RÉELS relevés en étude de faisabilité sur un
+panel de 12 émetteurs. Chacune protège une décision précise de l'algorithme :
+
+- Apple FY2009 : retraitement 5 704 → 8 235 M$ (+44 %) → dédup par `filed`
+- Apple 2024 : `LongTermDebtNoncurrent` 85,75 Md$ vs `LongTermDebt` 96,66 Md$
+- Prologis 2012 : capex `CapitalImprovements` 80,6 M$ vs `RealEstate` 254,4 M$
+- JPMorgan 2008 : `Revenues` 67,3 Md$ vs `InterestAndDividendIncome` 73,0 Md$
+- Apple : chaîne revenus `SalesRevenueNet` → `Revenues` → `RevenueFromContract…`
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from app.services.xbrl_facts import (
+    CONCEPTS,
+    DURATION,
+    IFRS,
+    INSTANT,
+    USGAAP,
+    build_concept,
+    detect_taxonomy,
+    extract_fundamentals,
+    series_for_tag,
+)
+
+
+def _fact(val, end, filed, start=None, form="10-K"):
+    row = {"val": val, "end": end, "filed": filed, "form": form}
+    if start:
+        row["start"] = start
+    return row
+
+
+def _node(unit, rows):
+    return {"units": {unit: rows}}
+
+
+def _facts(gaap, entity="Test Corp.", cik=320193, extra_taxonomies=None):
+    payload = {"entityName": entity, "cik": cik, "facts": {"dei": {}}}
+    if gaap is not None:
+        payload["facts"][USGAAP] = gaap
+    payload["facts"].update(extra_taxonomies or {})
+    return payload
+
+
+# ---------------------------------------------------------------------------
+# Filtre de période
+# ---------------------------------------------------------------------------
+
+
+def test_quarterly_rows_inside_a_10k_are_rejected():
+    """Un 10-K contient aussi des faits trimestriels : 208 lignes chez Apple.
+
+    Filtrer sur form == "10-K" ne suffit donc pas — c'est la DURÉE qui tranche.
+    """
+    gaap = {"Revenues": _node("USD", [
+        _fact(100, "2024-09-28", "2024-11-01", start="2023-10-01"),   # ~364 j
+        _fact(25, "2024-09-28", "2024-11-01", start="2024-06-29"),    # ~91 j
+        _fact(50, "2024-09-28", "2024-11-01", start="2024-03-30"),    # ~182 j
+    ])}
+    series, _ = build_concept(gaap, ("USD", DURATION, ("Revenues",)))
+    assert [row["value"] for row in series] == [100.0]
+
+
+def test_fiscal_year_of_52_53_weeks_is_kept():
+    """Les exercices décalés (Apple) font 363-371 jours, pas 365."""
+    gaap = {"Revenues": _node("USD", [
+        _fact(1, "2023-09-30", "2023-11-01", start="2022-09-25"),  # 370 j
+    ])}
+    series, _ = build_concept(gaap, ("USD", DURATION, ("Revenues",)))
+    assert len(series) == 1
+
+
+def test_instant_uses_absence_of_start_not_form_alone():
+    gaap = {"Assets": _node("USD", [
+        _fact(500, "2024-09-28", "2024-11-01"),                      # instantané
+        _fact(400, "2024-06-29", "2024-08-01", form="10-Q"),         # trimestriel
+        _fact(300, "2024-09-28", "2024-11-01", start="2023-10-01"),  # flux parasite
+    ])}
+    series, _ = build_concept(gaap, ("USD", INSTANT, ("Assets",)))
+    assert [row["value"] for row in series] == [500.0]
+
+
+def test_fy_field_is_never_used_for_the_year():
+    """`fy` porte l'exercice du DÉPÔT : la première ligne d'Apple couvre
+    2006-2007 mais porte fy=2009, en comparatif du 10-K FY2009."""
+    gaap = {"Revenues": _node("USD", [
+        dict(_fact(3496, "2007-09-29", "2009-10-27", start="2006-10-01"), fy=2009, fp="FY"),
+    ])}
+    series, _ = build_concept(gaap, ("USD", DURATION, ("Revenues",)))
+    assert series[0]["year"] == 2007
+
+
+# ---------------------------------------------------------------------------
+# Dédup intra-tag — le retraitement Apple FY2009
+# ---------------------------------------------------------------------------
+
+
+def test_restatement_keeps_the_latest_filing():
+    """Apple FY2009 : 5 704 M$ au dépôt initial, 8 235 M$ après retraitement.
+
+    +44 % d'écart. Prendre la première valeur, ou un max, sert un chiffre faux.
+    """
+    gaap = {"NetIncomeLoss": _node("USD", [
+        _fact(5_704_000_000, "2009-09-26", "2009-10-27", start="2008-09-28"),
+        _fact(8_235_000_000, "2009-09-26", "2010-01-25", start="2008-09-28"),
+        _fact(8_235_000_000, "2009-09-26", "2010-10-27", start="2008-09-28"),
+    ])}
+    series, _ = build_concept(gaap, CONCEPTS["net_income"])
+    assert len(series) == 1
+    assert series[0]["value"] == 8_235_000_000.0
+    assert series[0]["filed"] == "2010-10-27"
+
+
+def test_dedup_is_not_a_max():
+    """Un retraitement peut aussi revoir un chiffre à la BAISSE."""
+    gaap = {"NetIncomeLoss": _node("USD", [
+        _fact(9_000, "2020-12-31", "2021-02-01", start="2020-01-01"),
+        _fact(7_000, "2020-12-31", "2022-02-01", start="2020-01-01"),
+    ])}
+    series, _ = build_concept(gaap, CONCEPTS["net_income"])
+    assert series[0]["value"] == 7_000.0
+
+
+# ---------------------------------------------------------------------------
+# Coalesce inter-tags — priorité sémantique, pas récence
+# ---------------------------------------------------------------------------
+
+
+def test_long_term_debt_prefers_noncurrent_over_total():
+    """Apple 2024 : 85,75 Md$ (hors part courante) vs 96,66 Md$ (total).
+
+    +12,7 %. Les deux sont dans le MÊME dépôt : trancher par `filed` ferait
+    dépendre le chiffre servi de l'ordre d'itération d'un dict.
+    """
+    gaap = {
+        "LongTermDebtNoncurrent": _node("USD", [
+            _fact(85_750_000_000, "2024-09-28", "2024-11-01")]),
+        "LongTermDebt": _node("USD", [
+            _fact(96_662_000_000, "2024-09-28", "2024-11-01")]),
+    }
+    series, _ = build_concept(gaap, CONCEPTS["long_term_debt"])
+    assert series[0]["value"] == 85_750_000_000.0
+    assert series[0]["tag_used"] == "LongTermDebtNoncurrent"
+
+
+def test_capex_prefers_ppe_over_other_tags():
+    """Prologis 2012 : 80,6 M$ d'améliorations vs 254,4 M$ d'acquisitions.
+
+    Facteur 3,2. Les tags REIT sont exclus de la chaîne, mais la priorité doit
+    tenir même si deux tags de la chaîne se recouvrent.
+    """
+    gaap = {
+        "PaymentsToAcquirePropertyPlantAndEquipment": _node("USD", [
+            _fact(80_612_000, "2012-12-31", "2013-02-28", start="2012-01-01")]),
+        "PaymentsToAcquireProductiveAssets": _node("USD", [
+            _fact(254_414_000, "2012-12-31", "2013-02-28", start="2012-01-01")]),
+    }
+    series, _ = build_concept(gaap, CONCEPTS["capex"])
+    assert series[0]["value"] == 80_612_000.0
+    assert series[0]["tag_used"] == "PaymentsToAcquirePropertyPlantAndEquipment"
+
+
+def test_bank_revenue_prefers_total_over_component():
+    """JPMorgan 2008 : `Revenues` 67,3 Md$ est le total,
+    `InterestAndDividendIncomeOperating` 73,0 Md$ une composante."""
+    gaap = {
+        "Revenues": _node("USD", [
+            _fact(67_252_000_000, "2008-12-31", "2010-02-24", start="2008-01-01")]),
+        "RevenuesNetOfInterestExpense": _node("USD", [
+            _fact(73_018_000_000, "2008-12-31", "2010-02-24", start="2008-01-01")]),
+    }
+    series, _ = build_concept(gaap, CONCEPTS["revenues"])
+    assert series[0]["value"] == 67_252_000_000.0
+    assert series[0]["tag_used"] == "Revenues"
+
+
+def test_priority_wins_even_against_a_more_recent_filing():
+    """Un tag moins prioritaire ne remplace JAMAIS un tag plus prioritaire,
+    même déposé plus tard. C'est ce qui rend la série déterministe."""
+    gaap = {
+        "StockholdersEquity": _node("USD", [
+            _fact(8_728_000_000, "2009-12-31", "2010-02-17")]),
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": _node("USD", [
+            _fact(8_757_000_000, "2009-12-31", "2024-02-17")]),  # bien plus récent
+    }
+    series, _ = build_concept(gaap, CONCEPTS["stockholders_equity"])
+    assert series[0]["value"] == 8_728_000_000.0
+    assert series[0]["tag_used"] == "StockholdersEquity"
+
+
+def test_tag_handover_across_years_is_continuous():
+    """Chaîne réelle d'Apple : SalesRevenueNet → Revenues → RevenueFromContract.
+
+    Les plages ne se chevauchent pas et la série n'a aucun trou.
+    """
+    gaap = {
+        "SalesRevenueNet": _node("USD", [
+            _fact(233_715_000_000, "2015-09-26", "2015-10-28", start="2014-09-28")]),
+        "Revenues": _node("USD", [
+            _fact(265_595_000_000, "2018-09-29", "2018-11-05", start="2017-10-01")]),
+        "RevenueFromContractWithCustomerExcludingAssessedTax": _node("USD", [
+            _fact(274_515_000_000, "2020-09-26", "2020-10-30", start="2019-09-29"),
+            _fact(391_035_000_000, "2024-09-28", "2024-11-01", start="2023-10-01")]),
+    }
+    series, _ = build_concept(gaap, CONCEPTS["revenues"])
+    assert [row["year"] for row in series] == [2024, 2020, 2018, 2015]
+    assert [row["tag_used"] for row in series] == [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "Revenues",
+        "SalesRevenueNet",
+    ]
+    assert series[0]["value"] == 391_035_000_000.0
+
+
+def test_series_is_newest_first():
+    gaap = {"Assets": _node("USD", [
+        _fact(1, "2020-12-31", "2021-02-01"),
+        _fact(3, "2022-12-31", "2023-02-01"),
+        _fact(2, "2021-12-31", "2022-02-01"),
+    ])}
+    series, _ = build_concept(gaap, CONCEPTS["assets"])
+    assert [row["year"] for row in series] == [2022, 2021, 2020]
+
+
+# ---------------------------------------------------------------------------
+# Garde-fou d'unités
+# ---------------------------------------------------------------------------
+
+
+def test_wrong_unit_is_dropped_and_counted():
+    """Un écart silencieux serait une omission silencieuse."""
+    node = {"units": {
+        "USD": [_fact(100, "2024-12-31", "2025-02-01", start="2024-01-01")],
+        "USD/shares": [_fact(2.5, "2024-12-31", "2025-02-01", start="2024-01-01")],
+    }}
+    series, mismatched = series_for_tag({"Revenues": node}, "Revenues", DURATION, "USD")
+    assert [row["value"] for row in series.values()] == [100.0]
+    assert mismatched == 1
+
+
+def test_shares_concept_only_accepts_shares_unit():
+    gaap = {"WeightedAverageNumberOfSharesOutstandingBasic": {"units": {
+        "shares": [_fact(15_000_000, "2024-12-31", "2025-02-01", start="2024-01-01")],
+        "USD": [_fact(999, "2024-12-31", "2025-02-01", start="2024-01-01")],
+    }}}
+    series, mismatched = build_concept(gaap, CONCEPTS["shares_outstanding_basic"])
+    assert series[0]["value"] == 15_000_000.0
+    assert mismatched == 1
+
+
+# ---------------------------------------------------------------------------
+# Payload complet
+# ---------------------------------------------------------------------------
+
+
+def test_missing_concept_is_empty_series_and_listed():
+    """EOG ne tague pas Liabilities : série vide ET dans missing_concepts.
+
+    Jamais un total reconstitué, jamais une omission.
+    """
+    gaap = {"Assets": _node("USD", [_fact(50, "2024-12-31", "2025-02-01")])}
+    data = extract_fundamentals(_facts(gaap))
+    assert data["concepts"]["liabilities"]["series"] == []
+    assert "liabilities" in data["coverage"]["missing_concepts"]
+    assert "assets" not in data["coverage"]["missing_concepts"]
+
+
+def test_coverage_counts_are_consistent():
+    gaap = {"Assets": _node("USD", [_fact(50, "2024-12-31", "2025-02-01")])}
+    coverage = extract_fundamentals(_facts(gaap))["coverage"]
+    assert coverage["concepts_requested"] == len(CONCEPTS)
+    assert coverage["concepts_with_data"] == 1
+    assert len(coverage["missing_concepts"]) == len(CONCEPTS) - 1
+    assert coverage["years_min"] == coverage["years_max"] == 2024
+    assert coverage["unit_mismatched"] == 0
+
+
+def test_every_concept_exposes_unit_and_period_type():
+    data = extract_fundamentals(_facts({}))
+    for name, block in data["concepts"].items():
+        assert block["unit"] in ("USD", "shares"), name
+        assert block["period_type"] in (DURATION, INSTANT), name
+        assert block["series"] == []
+
+
+def test_payload_does_not_rebuild_the_envelope():
+    data = extract_fundamentals(_facts({}))
+    for key in ("source", "data", "symbol", "family"):
+        assert key not in data
+
+
+def test_entity_metadata_is_carried():
+    data = extract_fundamentals(_facts({}, entity="Apple Inc.", cik=320193))
+    assert data["entity_name"] == "Apple Inc."
+    assert data["cik"] == "0000320193"
+    assert data["taxonomy"] == USGAAP
+
+
+# ---------------------------------------------------------------------------
+# Taxonomie
+# ---------------------------------------------------------------------------
+
+
+def test_detect_taxonomy_prefers_usgaap():
+    assert detect_taxonomy(_facts({"Assets": _node("USD", [])})) == USGAAP
+
+
+def test_detect_taxonomy_flags_ifrs_only_issuers():
+    """RIO ne dépose qu'en ifrs-full : aucun concept us-gaap."""
+    payload = {"entityName": "RIO TINTO PLC", "cik": 863064,
+               "facts": {"dei": {}, IFRS: {"Revenue": {"units": {}}}}}
+    assert detect_taxonomy(payload) == IFRS
+
+
+def test_ifrs_payload_yields_no_series():
+    payload = {"entityName": "RIO TINTO PLC", "cik": 863064,
+               "facts": {"dei": {}, IFRS: {"Revenue": {"units": {}}}}}
+    data = extract_fundamentals(payload)
+    assert data["taxonomy"] == IFRS
+    assert len(data["coverage"]["missing_concepts"]) == len(CONCEPTS)
+
+
+def test_empty_or_malformed_payload_never_raises():
+    for payload in (None, {}, {"facts": None}, {"facts": {}}):
+        data = extract_fundamentals(payload)
+        assert data["coverage"]["concepts_with_data"] == 0
+        assert data["coverage"]["years_min"] is None
+
+
+def test_malformed_rows_are_skipped_not_fatal():
+    gaap = {"Assets": _node("USD", [
+        {"val": None, "end": "2024-12-31", "filed": "2025-02-01"},
+        {"val": 10, "end": None, "filed": "2025-02-01"},
+        {"val": 20, "end": "2024-12-31"},
+        _fact(30, "2024-12-31", "2025-02-01"),
+    ])}
+    series, _ = build_concept(gaap, CONCEPTS["assets"])
+    assert [row["value"] for row in series] == [30.0]
+
+
+def test_operating_income_has_no_pretax_fallback():
+    """Le repli avant-impôt donnait 12/12 de couverture au prix d'un chiffre
+    faux (Apple 2012 : 55 241 M$ d'opérationnel vs 55 763 M$ d'avant-impôt)."""
+    chain = CONCEPTS["operating_income"][2]
+    assert chain == ("OperatingIncomeLoss",)
+
+
+def test_capex_chain_excludes_reit_tags():
+    """Entretien et acquisitions sont deux notions différentes."""
+    chain = CONCEPTS["capex"][2]
+    assert "PaymentsForCapitalImprovements" not in chain
+    assert "PaymentsToAcquireRealEstate" not in chain

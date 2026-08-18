@@ -280,7 +280,13 @@ class EDGARService:
         return result
 
     # Version de FORME du payload ownership caché.
-    _OWNERSHIP_CACHE_VERSION = "v1"
+    #
+    # v2 : les préavis sont désormais parsés avant les blocs. La forme du
+    # payload ne change pas, mais le CONTENU servi si — sur un émetteur à
+    # gros historique legacy, les `planned_sales` passent de dégradés à
+    # complets. Un bump s'impose (même raisonnement qu'en PR #19), sinon les
+    # tickers déjà chauds serviraient l'ancien arbitrage pendant 24 h.
+    _OWNERSHIP_CACHE_VERSION = "v2"
 
     async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
         """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.
@@ -545,6 +551,10 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
     restants sortent en lignes dégradées : la réponse est bornée par
     construction, ce qui est la seule garantie tenable sur des milliers
     d'émetteurs qu'on ne peut pas tester un par un.
+
+    Les préavis (Form 144) sont parsés AVANT les blocs : quand le budget mord,
+    c'est de la donnée ancienne et déjà dégradée qui doit céder, pas de la
+    donnée fraîche et actionnable. Voir le commentaire au point d'inversion.
     """
     from edgar import Company  # import local : ne charge pas edgartools au boot.
 
@@ -576,6 +586,48 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
     deadline = time.monotonic() + ownership.PARSE_BUDGET_SECONDS
     parse_failed = 0
     parse_skipped = 0
+
+    # Les préavis sont parsés EN PREMIER, volontairement.
+    #
+    # Quand le budget mord, il faut choisir ce qu'on sacrifie. Un Form 144
+    # est de la donnée fraîche et actionnable — une vente à venir. Un bloc
+    # legacy est ancien ET déjà dégradé par construction (nom seul, chiffres
+    # à null). Perdre les vieux blocs pour garantir les préavis complets est
+    # le bon arbitrage : mesuré, MSFT sacrifiait 13 lignes et EOG 9, toutes
+    # côté préavis, alors que ce sont elles qui portent l'information.
+    #
+    # Les SCHEDULE 13D/G récents (structurés, 0,18 s de médiane) passent de
+    # toute façon avant épuisement du budget.
+
+    planned_sales: list[dict[str, Any]] = []
+    for filing in sale_filings:
+        common = {
+            "notice_date": getattr(filing, "filing_date", None),
+            "accession_number": _accession(filing),
+            "edgar_url": _filing_url(filing),
+        }
+        if time.monotonic() > deadline:
+            parse_skipped += 1
+            planned_sales.append(
+                ownership.build_planned_sale_row(
+                    **common, degraded_reason="parse_budget_exhausted"
+                )
+            )
+            continue
+        try:
+            limiter.acquire_sync()
+            planned_sales.append(
+                ownership.build_planned_sale_row(**common, notice=filing.obj())
+            )
+        except Exception as e:  # noqa: BLE001
+            parse_failed += 1
+            logger.warning(
+                "edgar ownership %s : Form 144 %s illisible : %s: %s",
+                symbol, common["accession_number"], type(e).__name__, e,
+            )
+            planned_sales.append(
+                ownership.build_planned_sale_row(**common, degraded_reason="parse_failed")
+            )
 
     blocks: list[dict[str, Any]] = []
     for filing in block_filings:
@@ -626,36 +678,6 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
             )
             blocks.append(
                 ownership.build_block_row(**common, degraded_reason="parse_failed")
-            )
-
-    planned_sales: list[dict[str, Any]] = []
-    for filing in sale_filings:
-        common = {
-            "notice_date": getattr(filing, "filing_date", None),
-            "accession_number": _accession(filing),
-            "edgar_url": _filing_url(filing),
-        }
-        if time.monotonic() > deadline:
-            parse_skipped += 1
-            planned_sales.append(
-                ownership.build_planned_sale_row(
-                    **common, degraded_reason="parse_budget_exhausted"
-                )
-            )
-            continue
-        try:
-            limiter.acquire_sync()
-            planned_sales.append(
-                ownership.build_planned_sale_row(**common, notice=filing.obj())
-            )
-        except Exception as e:  # noqa: BLE001
-            parse_failed += 1
-            logger.warning(
-                "edgar ownership %s : Form 144 %s illisible : %s: %s",
-                symbol, common["accession_number"], type(e).__name__, e,
-            )
-            planned_sales.append(
-                ownership.build_planned_sale_row(**common, degraded_reason="parse_failed")
             )
 
     counts = {

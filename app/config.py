@@ -67,6 +67,12 @@ CACHE_TTL: dict[str, int] = {
     # 13D/13G et Form 144 : dépôts événementiels. 24 h aligne le TTL sur
     # `filings`, qui sert le même `submissions`.
     "ownership": 86400,
+    # Proxy annuel (DEF 14A). 7 jours, PAS 90 : le TTL se cale sur la
+    # fréquence de CHANGEMENT, pas sur celle de publication. Le document est
+    # annuel mais sa transition est saisonnière — les proxies paraissent de
+    # janvier à mai. 90 jours serviraient le proxy de l'an dernier pendant
+    # deux mois précisément dans la fenêtre où il est remplacé.
+    "governance": 604800,
     "macro": 21600,
     "markets": 300,
     "ipo_calendar": 3600,

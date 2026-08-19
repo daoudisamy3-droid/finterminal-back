@@ -28,6 +28,7 @@ from app.services.fmp import FMPService
 from app.services.fred import FredClient
 from app.services.fx import FXService
 from app.services.portfolio_service import PortfolioService
+from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
 from app.services.yfinance_service import YFinanceService
 
@@ -62,6 +63,11 @@ async def lifespan(app: FastAPI):
     app.state.fx = FXService(cache=cache)
     app.state.portfolio = PortfolioService(
         cache=cache, fx=app.state.fx, yfinance=app.state.yfinance
+    )
+    # RiskService ne possède aucun client réseau propre (il emprunte yfinance
+    # et ecb) : rien à fermer au shutdown.
+    app.state.risk = RiskService(
+        cache=cache, yfinance=app.state.yfinance, ecb=app.state.ecb
     )
     await init_db()
 

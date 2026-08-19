@@ -25,10 +25,12 @@ from app.config_portfolio import (
 )
 from app.db.database import get_db
 from app.db.models import Transaction
+from app.exceptions import SourceUnavailableError
 from app.services.fx import FXService
 from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService
+from app.services.risk import RiskService
 
 logger = logging.getLogger(__name__)
 
@@ -218,6 +220,35 @@ async def get_fx_eurusd(fx: FXService = Depends(get_fx)) -> dict[str, Any]:
         "rate": eurusd,
         "usd_to_eur": FXService.usd_to_eur_rate(eurusd),
     }
+
+
+@router.get("/risk")
+async def get_risk(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Mesure de risque du portefeuille : covariance empirique + GARCH(1,1).
+
+    Deux blocs, deux niveaux de confiance (`app/services/risk.py`). Positions
+    lues dynamiquement depuis les transactions, aucun ticker en dur. Mesure
+    seulement : aucune allocation n'est proposée.
+
+    404 `out_of_coverage` quand le portefeuille est vide — il n'y a alors pas
+    de ressource à servir, et il n'y en aura pas tant qu'aucune transaction
+    n'est saisie. 503 quand **aucune** ligne n'a d'historique de prix : c'est
+    une panne de source, pas un portefeuille sans risque. Une ligne isolée qui
+    tombe dégrade sa ligne, pas la réponse.
+    """
+    service: RiskService = request.app.state.risk
+
+    result = await db.execute(select(Transaction).order_by(Transaction.date))
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    positions = compute_positions(transactions)["open_positions"]
+
+    try:
+        return await service.compute(positions)
+    except SourceUnavailableError as e:
+        logger.warning("risk : sources indisponibles (%s)", e.reason)
+        raise HTTPException(503, "Sources de prix indisponibles")
 
 
 @router.get("/macro-context")

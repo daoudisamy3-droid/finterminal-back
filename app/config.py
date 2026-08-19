@@ -35,6 +35,30 @@ FRED_BASE_URL: str = "https://api.stlouisfed.org/fred"
 TWELVEDATA_API_KEY: str | None = os.getenv("TWELVEDATA_API_KEY") or None
 TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 
+# FINRA Query API — short interest bimensuel (Rule 4560).
+#
+# Les credentials sont OPTIONNELS et le resteront tant que l'accès anonyme
+# fonctionne : mesuré, le groupe `otcMarket` répond 200 sans aucun header
+# d'authentification. Mais `developer.finra.org` documente une clé comme
+# obligatoire — l'écart est un risque de rupture, pas un acquis. Les deux
+# variables sont donc câblées dès la v1 : le jour où l'accès anonyme ferme,
+# il suffit de les renseigner.
+#
+# Le credential « Public / Individual » est gratuit et auto-enregistrable via
+# FINRA Gateway → API Console. La clé n'ouvre AUCUN quota supplémentaire
+# (mêmes 5 000 lignes/requête, mêmes 1 200 req/min/IP) — uniquement des
+# datasets non publics.
+FINRA_CLIENT_ID: str | None = os.getenv("FINRA_CLIENT_ID") or None
+FINRA_CLIENT_SECRET: str | None = os.getenv("FINRA_CLIENT_SECRET") or None
+FINRA_API_BASE_URL: str = "https://api.finra.org"
+FINRA_TOKEN_URL: str = "https://ews.fip.finra.org/fip/rest/ews/oauth2/access_token"
+
+# FINRA plafonne à 1 200 req/min par IP, soit 20 req/s. On se cale à 5 :
+# avec un cache de 24 h sur une donnée qui change 24 fois par an, le débit
+# réel est d'une requête par ticker consulté et par jour. Aucune raison de
+# s'approcher du plafond d'un régulateur.
+FINRA_RATE_LIMIT_PER_SEC: int = 5
+
 FMP_RATE_LIMIT_PER_SEC: int = 5
 
 # Budget de requêtes SEC, en req/s, PARTAGÉ entre le client httpx d'EDGARService
@@ -77,6 +101,16 @@ CACHE_TTL: dict[str, int] = {
     "markets": 300,
     "ipo_calendar": 3600,
     "earnings_calendar": 3600,
+    # Short interest FINRA : 24 h, PAS « bimensuel ». Même raisonnement que
+    # `governance` — le TTL se cale sur la fréquence de CHANGEMENT, pas sur
+    # celle de publication. La donnée change 24 fois par an à dates connues
+    # d'avance ; un TTL de 14 jours servirait la position périmée pendant les
+    # 13 jours suivant une écriture faite la veille d'une publication, soit
+    # précisément la fenêtre où elle vient de changer.
+    #
+    # Coût du choix : une requête de 0,9 s par ticker consulté et par jour.
+    # Bénéfice : le retard maximal au-delà d'une publication est d'un jour.
+    "short_interest": 86400,
 }
 
 if FMP_API_KEY is None:

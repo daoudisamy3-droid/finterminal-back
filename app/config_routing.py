@@ -26,4 +26,8 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # pour l'agrégat ET source unique du top détenteurs. US-only (couverture SEC).
     # Politique consommée directement par app.services.holders (pas via try_sources_chain).
     "holders": ["fmp", "yfinance"],
+    # Short interest : FINRA est la source unique et le restera. Aucune autre
+    # source publique ne publie les positions courtes déclarées sous Rule 4560 ;
+    # les agrégateurs commerciaux ne font que republier ce même dépôt.
+    "short_interest": ["finra"],
 }

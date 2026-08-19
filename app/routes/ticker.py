@@ -39,8 +39,9 @@ from app.models.universe import (
     read_snapshot,
 )
 from app.routing import is_us_ticker, try_sources, try_sources_chain
-from app.services import normalize
+from app.services import normalize, short_interest
 from app.services.edgar import EDGARService
+from app.services.finra import FinraService
 from app.services.fmp import FMPService
 from app.services.holders import get_holders as fetch_holders
 from app.services.yfinance_service import YFinanceService
@@ -58,7 +59,7 @@ _SOURCES_UNAVAILABLE_DETAIL = (
 )
 
 
-def _require_us_coverage(symbol: str, what: str) -> None:
+def _require_us_coverage(symbol: str, what: str, reason: str | None = None) -> None:
     """Gate « couverture US uniquement ». Lève `OutOfCoverageError` (→ 404).
 
     Un seul code pour les cinq endpoints adossés à EDGAR/13F. Avant cette PR
@@ -76,13 +77,20 @@ def _require_us_coverage(symbol: str, what: str) -> None:
     Le corps porte `error: "out_of_coverage"`, distinct du `data_unavailable`
     de `/peers` et du 404 « ticker introuvable » : trois causes, trois
     étiquettes machine.
+
+    `reason` surcharge la justification servie au client. Le défaut invoque la
+    couverture SEC, ce qui est exact pour les sept endpoints EDGAR/13F. Ça ne
+    l'est PAS pour FINRA : `BRKB` est bel et bien couvert par le dépôt Rule
+    4560, et c'est notre propre gate — la regex `^[A-Z]{1,5}$` — qui l'écarte.
+    Invoquer la SEC dans ce cas ferait dire à l'API quelque chose de faux. Le
+    statut reste 404 (arbitrage assumé), seule la raison change.
     """
     if not is_us_ticker(symbol):
-        raise OutOfCoverageError(
-            symbol.upper(),
-            f"{what} — couverture SEC limitée aux émetteurs US. "
-            f"{symbol.upper()} n'est pas un ticker US.",
+        default = (
+            f"couverture SEC limitée aux émetteurs US. "
+            f"{symbol.upper()} n'est pas un ticker US."
         )
+        raise OutOfCoverageError(symbol.upper(), f"{what} — {reason or default}")
 
 
 async def _resolve_market_cap(
@@ -542,6 +550,79 @@ async def get_governance(
         yf_func=None,
     )
 
+
+
+@router.get("/{symbol}/short-interest")
+async def get_short_interest(
+    request: Request,
+    symbol: str,
+    years: int = Query(2, ge=1, le=10, description="Profondeur de la série, en années"),
+) -> dict[str, Any]:
+    """Short interest FINRA : qui parie contre ce titre, et depuis quand.
+
+    Positions courtes déclarées sous **FINRA Rule 4560**, publiées deux fois
+    par mois (settlement au 15 et au dernier jour ouvré du mois), diffusées au
+    7ᵉ jour ouvré suivant. **La donnée affichée a entre 11 et 25 jours** :
+    `settlement_date`, `published_date` et `data_age_days` sont dans le
+    payload pour que le front puisse le dire, jamais le masquer.
+
+    Trois retraitements, tous documentés dans `app/services/short_interest.py` :
+
+    - `days_to_cover` est **recalculé** `SI / ADV`. Celui de FINRA est un
+      `clamp(·, 1, 999.99)` qui écrase 40 % des lignes de marchés listés ;
+      `days_to_cover_finra` et `days_to_cover_is_clamped` gardent l'écart
+      auditable.
+    - `change_percent` sort à `null` avec sa raison quand il ne veut rien dire
+      — cycle précédent absent, split dans le cycle, rupture de série.
+    - `series_break` signale un changement d'émetteur ou une contradiction de
+      chaînage : un ticker peut être réattribué à une autre société.
+
+    Un ticker sans position déclarée répond **200** avec `latest: null` et
+    `series: []` — ne rien avoir à déclarer est un fait, pas une panne.
+
+    Le `% du flottant` n'est **pas** servi : FINRA ne le fournit pas, et la
+    seule source de substitution disponible rend 1 009 % sur BRK-B. Reporté.
+
+    Non-US → 404 `out_of_coverage`.
+    """
+    # FINRA couvre les classes d'actions (`BRK-B` y vit sous `BRKB`) : le 404
+    # vient de NOTRE gate, pas d'un trou de la source. On le dit tel quel.
+    _require_us_coverage(
+        symbol,
+        "Short interest FINRA",
+        reason=(
+            f"tickers US sans séparateur uniquement. {symbol.upper()} porte une "
+            "classe d'actions ou un suffixe de place, non résolu par cette version."
+        ),
+    )
+    finra: FinraService | None = getattr(request.app.state, "finra", None)
+
+    sources: list[tuple[str, Callable[[], Awaitable[Any]]]] = []
+    if finra is not None:
+        sources.append(
+            ("finra", lambda: finra.get_short_interest(symbol, years=years))
+        )
+
+    # `empty` porte la forme complète : un échec de source ne doit pas changer
+    # la FORME du payload, seulement son contenu. Le front lit toujours
+    # `data.latest` et `data.series`, jamais une liste nue.
+    return await _route_chain(
+        symbol,
+        "short_interest",
+        sources,
+        empty={
+            "latest": None,
+            "series": [],
+            "coverage": {
+                "points": 0,
+                "range": None,
+                "finra_symbol": short_interest.to_finra_symbol(symbol),
+                "expected_points": 0,
+                "gaps": [],
+                "series_breaks": [],
+            },
+        },
+    )
 
 @router.get("/{symbol}/dividends-splits")
 async def get_dividends_splits(

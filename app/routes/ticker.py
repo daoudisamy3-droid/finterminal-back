@@ -269,6 +269,13 @@ async def get_ohlcv(
     - `1day` (défaut) : bougies daily, FMP + fallback yfinance.
     - `1hour` / `4hour` : bougies intraday, FMP `/stable/historical-chart/...` uniquement.
       Pas de fallback yfinance ; renvoie `data: []` si FMP ne couvre pas le ticker.
+
+    Sur le chemin intraday, `source` vaut `"fmp"` **uniquement si FMP a rendu
+    de la donnée**, et `"none"` sinon. Il était posé avant le `try` et
+    survivait à tous les `except` : mesuré en prod le 20/08, les trois appels
+    `/ohlcv?timeframe=1hour` sur AAPL, EOG et un ticker inexistant rendaient
+    `{"source":"fmp","data":[]}` pendant que `/health?deep=true` rendait
+    `fmp {"ok": false}`.
     """
     if timeframe not in ("1day", "1hour", "4hour"):
         raise HTTPException(
@@ -288,19 +295,19 @@ async def get_ohlcv(
             yf_func=lambda s: yfsvc.get_history(s, period=period),
         )
 
+    # `base_response` ne porte PLUS `source` : le nom d'une source ne se pose
+    # qu'une fois son succès constaté (cf. `tests/test_source_never_lies.py`).
     base_response = {
-        "source": "fmp",
         "symbol": symbol_u,
         "family": "ohlcv",
     }
     try:
         data = await fmp.get_historical_chart(symbol_u, timeframe)
-        return {**base_response, "data": data}
     except (TickerNotFoundError, DataIncompleteError):
         logger.warning(
             "FMP historical-chart %s : ticker %s non couvert", timeframe, symbol_u
         )
-        return {**base_response, "data": []}
+        return {**base_response, "source": "none", "data": []}
     except (SourceUnavailableError, RateLimitError) as e:
         logger.warning(
             "FMP historical-chart %s indisponible pour %s : %s",
@@ -308,7 +315,8 @@ async def get_ohlcv(
             symbol_u,
             e,
         )
-        return {**base_response, "data": []}
+        return {**base_response, "source": "none", "data": []}
+    return {**base_response, "source": "fmp", "data": data}
 
 
 @router.get("/{symbol}/fundamentals")
@@ -800,19 +808,44 @@ async def get_dividends_splits(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Composite {dividends, splits}."""
+    """Composite {dividends, splits}.
+
+    **Deux échecs sur deux sont un échec de source, pas une réponse vide.**
+    Le `_ok()` qui précédait transformait chaque exception en `None` : la
+    coroutine ne levait jamais, donc `try_sources` couronnait `fmp` au
+    premier tour et le payload sortait en `{"source":"fmp","data":
+    {"dividends":null,"splits":null}}`. Mesuré en prod le 20/08 sur un
+    ticker inexistant, pendant que `/health?deep=true` rendait
+    `fmp {"ok": false}`. Ce `null` sous un nom de source se lit « FMP a
+    répondu que ce titre ne verse pas de dividende ».
+
+    Un échec PARTIEL, lui, reste un succès de la source : FMP a répondu pour
+    une des deux jambes, et renier ce succès jetterait de la vraie donnée.
+    Limite connue et non traitée ici : `FMPService._get` lève
+    `DataIncompleteError` sur une liste vide, donc « pas de split » et
+    « l'appel splits a échoué » arrivent sous la même forme. Les séparer
+    demande de changer `_get`, pas cette route.
+    """
     fmp, _, yfsvc = services
 
     async def _fmp_ds(s: str) -> dict[str, Any]:
-        results = await asyncio.gather(
+        div, splits = await asyncio.gather(
             fmp.get_dividends_history(s),
             fmp.get_splits_history(s),
             return_exceptions=True,
         )
-        div, splits = results
+        failures = [x for x in (div, splits) if isinstance(x, BaseException)]
+        if len(failures) == 2:
+            # On relève `TickerNotFoundError` en priorité : c'est la seule des
+            # quatre qui porte un 404, et `try_sources` ne le rend que s'il en
+            # a vu passer une.
+            raise next(
+                (e for e in failures if isinstance(e, TickerNotFoundError)),
+                failures[0],
+            )
 
         def _ok(x: Any) -> Any:
-            return None if isinstance(x, Exception) else x
+            return None if isinstance(x, BaseException) else x
 
         return {"dividends": _ok(div), "splits": _ok(splits)}
 
@@ -843,23 +876,29 @@ async def get_analyst_grades(
     Source : FMP /stable/grades-consensus. Pas de fallback yfinance.
     Pour les tickers non couverts par FMP (typiquement les internationaux),
     retourne `data: []` avec un statut 200 plutôt qu'une erreur.
+
+    Le 200 + `data: []` est conservé : c'est le contrat annoncé et le front
+    s'en sert. Ce qui change, c'est l'étiquette — `source` valait `"fmp"`
+    parce que `base_response` était construit AVANT le `try` et survivait à
+    tous les `except`. Une source qui a échoué ne peut pas être annoncée
+    comme ayant répondu : le vocabulaire d'échec est `"none"`, celui de
+    `_route_chain`, de `markets` et de `macro`.
     """
     symbol = symbol.upper()
     fmp, _, _ = services
     base_response = {
-        "source": "fmp",
         "symbol": symbol,
         "family": "analyst_grades",
     }
     try:
         data = await fmp.get_grades_consensus(symbol)
-        return {**base_response, "data": data}
     except (TickerNotFoundError, DataIncompleteError):
         logger.warning("FMP grades-consensus : ticker %s non couvert", symbol)
-        return {**base_response, "data": []}
+        return {**base_response, "source": "none", "data": []}
     except (SourceUnavailableError, RateLimitError) as e:
         logger.warning("FMP grades-consensus indisponible pour %s : %s", symbol, e)
-        return {**base_response, "data": []}
+        return {**base_response, "source": "none", "data": []}
+    return {**base_response, "source": "fmp", "data": data}
 
 
 @router.get("/{symbol}/price-target")

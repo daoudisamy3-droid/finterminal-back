@@ -29,7 +29,18 @@ _US_ROUTING: dict[str, list[str]] = {
     "fundamentals": ["fmp", "yfinance"],
     "fundamentals_long": ["edgar", "fmp"],
     "ratios": ["fmp", "yfinance"],
-    "analyst_estimates": ["fmp", "yfinance"],
+    # `analyst_estimates` : FMP SEUL, volontairement. Le fallback yfinance
+    # servait `.recommendations` — un COMPTAGE D'AVIS — sous une famille qui
+    # promet des PRÉVISIONS DE CHIFFRES (revenueAvg, epsAvg, ebitdaAvg). Deux
+    # données différentes sous un même nom : le front devait renifler la forme
+    # pour savoir ce qu'il tenait. Le comptage a désormais sa propre famille.
+    "analyst_estimates": ["fmp"],
+    # `recommendations` : yfinance PRIMAIRE, et l'ordre vient d'une mesure.
+    # yfinance couvre AAPL, EOG et RIO avec ses 4 périodes natives ; FMP
+    # `grades-consensus` ne couvre qu'AAPL (EOG et RIO rendent []) et n'a
+    # qu'une seule période. La source la plus riche et la mieux couverte passe
+    # devant — c'est l'inverse de l'ordre habituel, et c'est mesuré.
+    "recommendations": ["yfinance", "fmp"],
     "insiders": ["edgar", "fmp", "yfinance"],
     "holders": ["fmp", "yfinance"],
     "dividends_splits": ["fmp", "yfinance"],
@@ -48,7 +59,12 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "fundamentals": ["yfinance"],
     "fundamentals_long": [],
     "ratios": ["yfinance"],
-    "analyst_estimates": ["yfinance"],
+    # Vide, et non "yfinance" : hors US, FMP ne répond pas aux estimations, et
+    # yfinance n'en publie tout simplement pas — il publie un comptage d'avis,
+    # qui vit maintenant dans `recommendations`. Une famille sans source est
+    # plus honnête qu'une famille servie par la mauvaise donnée.
+    "analyst_estimates": [],
+    "recommendations": ["yfinance"],
     "insiders": [],
     "holders": [],
     "dividends_splits": ["yfinance"],

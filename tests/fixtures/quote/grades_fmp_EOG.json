@@ -1,0 +1,10 @@
+{
+ "_meta": {
+  "symbol": "EOG",
+  "captured_at": "2026-08-20T15:20:00+00:00",
+  "how": "GET /api/v1/ticker/EOG/analyst-grades en prod — la route sert le payload FMP brut",
+  "source": "FMP /stable/grades-consensus",
+  "note": "Une seule ligne, AUCUNE date ni periode. EOG rend [] : FMP ne le couvre pas."
+ },
+ "payload": []
+}

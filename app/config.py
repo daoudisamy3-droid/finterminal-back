@@ -77,11 +77,21 @@ FMP_RATE_LIMIT_PER_SEC: int = 5
 SEC_RATE_LIMIT_PER_SEC: int = 6
 
 CACHE_TTL: dict[str, int] = {
+    # Prix de marché. 60 s, et c'est le TTL que doit prendre TOUT prix servi,
+    # d'où qu'il vienne. `yfinance.get_quote_snapshot` s'y range : il relit le
+    # même `.info` que `get_info`, mais sous sa propre clé — le blob mêle un
+    # profil hebdomadaire et un instantané de marché, et un TTL partagé fige le
+    # second sur la cadence du premier.
     "quote": 60,
     "ohlcv_daily": 86400,
     "ohlcv_intraday": 300,
     "fundamentals": 604800,
     "filings": 86400,
+    # Profil : identité, devise, place, fuseau. Stable d'une semaine à l'autre,
+    # d'où 7 jours. Ce TTL ne couvre QUE ces champs-là : `/portfolio/summary` a
+    # lu son prix sous cette clé et servi les clôtures du 14/08 jusqu'au 20/08
+    # (AIXA 41,27 contre 37,30, +10,6 % sur la ligne ; les 4 lignes gelées le
+    # même jour). Un prix ne se cache pas sous `profile`.
     "profile": 604800,
     "news": 3600,
     "cik_mapping": 86400,

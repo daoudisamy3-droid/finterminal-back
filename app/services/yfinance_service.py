@@ -186,7 +186,7 @@ class YFinanceService:
         await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data
 
-    async def get_info(self, symbol: str) -> dict[str, Any]:
+    def _info_fetcher(self, symbol: str) -> Callable[[], dict[str, Any]]:
         def _fetch() -> dict[str, Any]:
             ticker = yf.Ticker(symbol, session=self.session)
             info = ticker.info or {}
@@ -196,7 +196,35 @@ class YFinanceService:
                 raise TickerNotFoundError()
             return _stringify_keys(info)
 
-        return await self._get_or_fetch(symbol, "info", "profile", _fetch)
+        return _fetch
+
+    async def get_info(self, symbol: str) -> dict[str, Any]:
+        """Profil : identité, devise, place, fuseau. Caché 7 jours (`profile`).
+
+        **Ne pas y lire un prix.** `.info` mêle deux natures de données sous
+        une seule clé : un profil qui ne bouge pas d'une semaine à l'autre, et
+        un instantané de marché (`regularMarketPrice`, `regularMarketTime`,
+        `marketState`) qui bouge à chaque tick. Un cache ne peut servir les
+        deux : le TTL du plus lent gagne, et le prix se fige avec le profil.
+
+        Le cas s'est produit. `/portfolio/summary` lisait son prix ici et a
+        servi les quatre lignes du portefeuille aux clôtures du 14/08 jusqu'au
+        20/08 — AIXA à 41,27 contre 37,30 en clôture, soit +10,6 %. Pour un
+        prix, utiliser `get_quote_snapshot`.
+        """
+        return await self._get_or_fetch(symbol, "info", "profile", self._info_fetcher(symbol))
+
+    async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
+        """Le même `.info`, sous sa propre clé et son propre TTL (`quote`, 60 s).
+
+        Même appel réseau, deux caches : la donnée est une, ses fréquences de
+        changement sont deux. Le namespace `quote` porte celle du marché, le
+        namespace `info` celle du profil — et aucun des deux ne périme l'autre.
+
+        Coût mesuré : 1,67 s pour les 4 lignes du portefeuille en série, soit
+        le plafond par minute écoulée. 8 % du timeout front de 20 s.
+        """
+        return await self._get_or_fetch(symbol, "quote", "quote", self._info_fetcher(symbol))
 
     async def get_history(
         self, symbol: str, period: str = "max", interval: str = "1d"

@@ -11,11 +11,13 @@ prix live, robuste au rate limit FMP). Ne modifie aucun endpoint ticker.
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timezone
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import CACHE_TTL
 from app.db.models import Transaction
 from app.services.fx import FXService
 from app.services.portfolio_engine import compute_positions
@@ -24,12 +26,62 @@ from app.services.yfinance_service import YFinanceService
 
 logger = logging.getLogger(__name__)
 
-_PRICE_KEYS = (
-    "currentPrice",
-    "regularMarketPrice",
-    "regularMarketPreviousClose",
-    "previousClose",
-)
+# Forme du payload `/summary`. Le payload n'est pas caché tel quel — seuls les
+# prix le sont, ligne par ligne — mais il porte sa version comme `/risk` porte
+# la sienne : deux endpoints qui valorisent le même portefeuille doivent se
+# lire côte à côte. « v2 » ouvre le compte ; la forme sans `pricing` ni
+# `price_priced_at` qui la précède est le v1 implicite.
+SUMMARY_SHAPE_VERSION = "v2"
+
+# Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
+# `regularMarketTime`. `currentPrice` (module financialData) porte la même
+# valeur sans horodatage propre — le préférer nous ferait servir un prix qu'on
+# ne saurait pas dater, et un prix non datable est exactement ce qui a produit
+# le bug de fraîcheur.
+_LIVE_PRICE_KEYS = ("regularMarketPrice", "currentPrice")
+
+# Repli : la clôture de la veille. Servie faute de mieux, jamais datée par
+# `regularMarketTime` — qui horodate la séance en cours, pas la précédente.
+# `price_source` la nomme dans le payload : mieux vaut un `priced_at: null`
+# explicite qu'un horodatage qui désigne le mauvais jour.
+_FALLBACK_PRICE_KEYS = ("regularMarketPreviousClose", "previousClose")
+
+_PRICE_KEYS = _LIVE_PRICE_KEYS + _FALLBACK_PRICE_KEYS
+
+
+# Ce que `/summary` valorise, écrit dans le payload plutôt que dans le dépôt.
+# `/portfolio/risk` porte le bloc symétrique (`params.weights_priced_at:
+# "as_of_close"`) : un lecteur qui voit deux prix pour une même ligne trouve
+# dans les deux payloads de quoi savoir lequel est lequel, sans ouvrir le code.
+_PRICING: dict[str, Any] = {
+    "mode": "live",
+    "source": "yfinance",
+    "cache_ttl_seconds": CACHE_TTL["quote"],
+    "priced_at_field": "price_priced_at",
+    "note": (
+        "Prix de marché à l'instant de l'appel (60 s de cache), horodaté ligne "
+        "par ligne par `price_priced_at`. /portfolio/risk valorise les mêmes "
+        "lignes à la clôture `as_of` : pendant une séance les deux endpoints "
+        "servent deux prix différents pour la même ligne, et c'est attendu — "
+        "l'un mesure maintenant, l'autre une séance close et reproductible."
+    ),
+}
+
+
+def _epoch_to_iso(value: Any) -> str | None:
+    """`regularMarketTime` (epoch UTC) -> ISO-8601 UTC. None si inexploitable.
+
+    Un horodatage absent ou illisible se dit `null` : servir un prix daté de
+    l'heure du serveur reviendrait à recréer, en plus discret, le défaut qu'on
+    corrige — un chiffre dont la date est inventée.
+    """
+    if value in (None, "", 0):
+        return None
+    try:
+        moment = datetime.fromtimestamp(float(value), tz=timezone.utc)
+    except (TypeError, ValueError, OSError, OverflowError):
+        return None
+    return moment.isoformat().replace("+00:00", "Z")
 
 
 class PortfolioService:
@@ -44,26 +96,54 @@ class PortfolioService:
         result = await db.execute(select(Transaction).order_by(Transaction.date))
         return [tx.to_dict() for tx in result.scalars().all()]
 
-    async def _get_current_price(self, ticker: str) -> float | None:
-        """Prix live via yfinance (.info). None si indisponible (pas de crash).
+    async def _get_quote(self, ticker: str) -> dict[str, Any]:
+        """Prix de marché via yfinance, avec de quoi le dater.
+
+        Lit `get_quote_snapshot` (TTL `quote`, 60 s) et **non** `get_info`
+        (TTL `profile`, 7 jours) : les deux servent le même `.info`, mais sous
+        cette seconde clé le prix se figeait une semaine. Mesuré le 20/08 :
+        les 4 lignes du portefeuille servaient les clôtures du 14/08, AIXA à
+        41,27 contre 37,30 en clôture (+10,6 %).
+
+        Ne lève jamais : une source muette rend une ligne non valorisée, pas
+        une erreur 500 sur tout le portefeuille.
 
         Le ticker portfolio est résolu vers son symbole de cotation yfinance
         (ex: AIXA -> AIXA.DE) uniquement pour cet appel de prix.
         """
         quote_ticker = resolve_quote_ticker(ticker)
+        empty: dict[str, Any] = {
+            "price": None,
+            "priced_at": None,
+            "price_source": None,
+            "market_state": None,
+        }
         try:
-            info = await self.yfinance.get_info(quote_ticker)
+            info = await self.yfinance.get_quote_snapshot(quote_ticker)
         except Exception as e:
-            logger.warning("Prix live indisponible pour %s : %s", quote_ticker, e)
-            return None
+            logger.warning("Prix indisponible pour %s : %s", quote_ticker, e)
+            return empty
+
+        market_state = info.get("marketState")
         for key in _PRICE_KEYS:
             value = info.get(key)
-            if value:
-                try:
-                    return float(value)
-                except (TypeError, ValueError):
-                    continue
-        return None
+            if not value:
+                continue
+            try:
+                price = float(value)
+            except (TypeError, ValueError):
+                continue
+            return {
+                "price": price,
+                "priced_at": (
+                    _epoch_to_iso(info.get("regularMarketTime"))
+                    if key in _LIVE_PRICE_KEYS
+                    else None
+                ),
+                "price_source": key,
+                "market_state": market_state,
+            }
+        return {**empty, "market_state": market_state}
 
     @staticmethod
     def _pct(numerator: float | None, denominator: float | None) -> float | None:
@@ -103,7 +183,8 @@ class PortfolioService:
             weighted_buy_fx = 1.0 if is_eur else pos["weighted_fx_rate"]
             rate_now = 1.0 if is_eur else usd_to_eur_now
 
-            price = await self._get_current_price(ticker)
+            quote = await self._get_quote(ticker)
+            price = quote["price"]
             if price is not None:
                 current_value_native: float | None = qty * price
                 capital_pnl_native: float | None = current_value_native - invested_native
@@ -150,6 +231,14 @@ class PortfolioService:
                     "quantity": qty,
                     "pru_native": pru,
                     "current_price_native": price,
+                    # Ce que vaut ce prix, dit par le payload : son horodatage,
+                    # le champ dont il sort, et l'état du marché à la lecture.
+                    # `/risk` valorise la même ligne à la clôture `as_of` et
+                    # porte son propre `priced_at` — les deux chiffres peuvent
+                    # différer, et chacun dit désormais lequel il est.
+                    "price_priced_at": quote["priced_at"],
+                    "price_source": quote["price_source"],
+                    "market_state": quote["market_state"],
                     "invested_native": invested_native,
                     "current_value_native": current_value_native,
                     "capital_pnl_native": capital_pnl_native,
@@ -212,7 +301,11 @@ class PortfolioService:
 
         return {
             "base_currency": "EUR",
+            "shape_version": SUMMARY_SHAPE_VERSION,
             "fx_rate_eurusd": eurusd,
+            # Copie : la constante est partagée par toutes les réponses, elle
+            # ne doit pas pouvoir être mutée par un consommateur en aval.
+            "pricing": dict(_PRICING),
             "open_positions": open_positions,
             "closed_positions": closed_positions,
             "totals": totals,

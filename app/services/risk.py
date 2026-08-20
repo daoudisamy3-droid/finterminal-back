@@ -57,7 +57,16 @@ logger = logging.getLogger(__name__)
 # Une version de forme PAR payload, jamais une pour deux. Deux payloads qui
 # partagent une constante s'invalident l'un l'autre sans raison, et surtout un
 # changement de forme sur l'un prétendrait que l'autre a changé aussi.
-PORTFOLIO_SHAPE_VERSION = "v1"
+# v2 : diagonale de corrélation posée à 1.0 exactement. La forme ne change pas
+# — c'est une valeur dans une matrice déjà servie — mais le bump est requis par
+# la raison même qui fonde la règle : sans lui, l'entrée `as_of=2026-08-19`
+# déjà écrite continuerait de servir 0,9999999999999999 jusqu'à la séance
+# suivante, et le correctif ne serait pas vérifiable au déploiement. La version
+# de clé invalide un payload périmé, que ce soit sa forme ou son contenu.
+PORTFOLIO_SHAPE_VERSION = "v2"
+# Inchangé : la volatilité par ticker ne porte pas de matrice de corrélation.
+# Bumper les deux prétendrait que ce payload-là a changé (cf. commentaire
+# ci-dessus : une version par payload, jamais une pour deux).
 TICKER_VOLATILITY_SHAPE_VERSION = "v1"
 
 LOOKBACK_PERIOD = "5y"
@@ -330,6 +339,18 @@ def covariance_block(
     with np.errstate(invalid="ignore", divide="ignore"):
         correlation = covariance / np.outer(stdev, stdev)
     correlation = np.where(np.isfinite(correlation), correlation, np.nan)
+    # ρ_ii vaut 1 par définition, mais σ_i² / (σ_i × σ_i) ressort de la division
+    # flottante à 0,9999999999999998 ou 1,0000000000000002 selon la série.
+    # Mesuré en prod sur les 4 lignes : trois sous 1, une au-dessus. Un ρ > 1
+    # n'est pas cosmétique — il fait sortir sqrt(1 − ρ²) en NaN chez le
+    # consommateur. On pose la valeur exacte plutôt que d'arrondir la matrice :
+    # les termes hors diagonale sont des mesures, ils restent tels quels.
+    #
+    # Garde : une ligne de variance nulle donne 0/0 = NaN sur toute sa rangée.
+    # Sa corrélation à elle-même n'est pas 1, elle est indéfinie — elle reste
+    # `null`. Écrire 1.0 lui inventerait une mesure qui n'existe pas.
+    measurable = np.isfinite(stdev) & (stdev > 0)
+    correlation[measurable, measurable] = 1.0
 
     daily = math.sqrt(variance)
     return {

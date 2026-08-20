@@ -26,6 +26,49 @@ SEC_TICKERS_URL: str = "https://www.sec.gov/files/company_tickers.json"
 
 REDIS_URL: str | None = os.getenv("REDIS_URL") or None
 
+# --- Clé partagée d'accès à l'API -------------------------------------------
+#
+# L'API n'avait AUCUNE authentification : mesuré le 20/08, un `curl` sans
+# aucun en-tête servait `/api/v1/portfolio/transactions`, c'est-à-dire le
+# portefeuille nominatif, depuis n'importe où.
+#
+# CE QUE CETTE CLÉ PROTÈGE, ET CE QU'ELLE NE PROTÈGE PAS. Le front est un SPA
+# statique : la clé part dans le bundle JavaScript servi au navigateur. La
+# barre passe donc de « connaître l'URL » à « ouvrir les devtools » — c'est
+# une gêne, pas un secret. Elle arrête le balayage opportuniste et
+# l'indexation ; elle n'arrête pas quelqu'un qui veut entrer. Fermer
+# réellement le portefeuille demande une authentification côté front, qui est
+# un autre chantier. Ne jamais présenter cette clé comme davantage.
+#
+# Le même en-tête sert au serveur MCP (`claude mcp add --header`), ce qui est
+# la seconde raison de le câbler ici plutôt que dans un proxy.
+#
+# Absente ⇒ contrôle désactivé, l'app démarre normalement : même règle de
+# dégradation gracieuse que toutes les autres clés du fichier.
+API_SHARED_KEY: str | None = os.getenv("FINTERMINAL_API_KEY") or None
+
+# Nom de l'en-tête porteur. `X-` plutôt qu'`Authorization` : ce n'est pas un
+# jeton d'identité, personne ne s'authentifie, et emprunter le vocabulaire
+# d'OAuth ferait croire à un mécanisme qui n'existe pas ici.
+API_KEY_HEADER: str = "X-FinTerminal-Key"
+
+# Origines autorisées par CORS. Les valeurs par défaut sont MESURÉES : le
+# front de prod répond 200 sur `finterminal-front-production.up.railway.app`,
+# et `vite.config.js` sert le dev sur le port 5173.
+#
+# Surchargeables par variable d'environnement (liste séparée par des virgules)
+# pour qu'un changement de domaine n'exige pas un déploiement de code.
+_DEFAULT_CORS_ORIGINS = [
+    "https://finterminal-front-production.up.railway.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+CORS_ALLOWED_ORIGINS: list[str] = [
+    origin.strip()
+    for origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+] or _DEFAULT_CORS_ORIGINS
+
 FINNHUB_API_KEY: str | None = os.getenv("FINNHUB_API_KEY") or None
 FINNHUB_BASE_URL: str = "https://finnhub.io/api/v1"
 
@@ -144,3 +187,9 @@ if FRED_API_KEY is None:
     logger.warning("FRED désactivé : clé API absente")
 if TWELVEDATA_API_KEY is None:
     logger.warning("TwelveData désactivé : clé API absente")
+if API_SHARED_KEY is None:
+    logger.warning(
+        "Contrôle d'accès désactivé : FINTERMINAL_API_KEY absente — "
+        "l'API répond à tout appelant"
+    )
+logger.info("CORS restreint à : %s", ", ".join(CORS_ALLOWED_ORIGINS))

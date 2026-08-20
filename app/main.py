@@ -13,6 +13,7 @@ from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
 from app.exceptions import OutOfCoverageError
+from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
@@ -116,12 +117,41 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# L'ORDRE DES DEUX APPELS COMPTE, et il est l'inverse de l'intuition :
+# Starlette empile les middlewares en sens inverse de leur déclaration, donc
+# le DERNIER ajouté est le plus EXTERNE. `CORSMiddleware` est donc ajouté en
+# second pour envelopper `SharedKeyMiddleware`.
+#
+# Pourquoi cet ordre : à l'étape 2 de ce chantier, le contrôle de clé rendra
+# un 401. S'il était le plus externe, ce 401 sortirait sans en-tête CORS et un
+# navigateur l'afficherait comme une erreur CORS — c'est-à-dire en masquant la
+# vraie cause derrière un message qui envoie chercher au mauvais endroit.
+app.add_middleware(
+    SharedKeyMiddleware,
+    expected_key=config.API_SHARED_KEY,
+    header_name=config.API_KEY_HEADER,
+)
+
+# CORS restreint aux origines connues.
+#
+# L'ancien couple `allow_origins=["*"]` + `allow_credentials=True` n'était PAS
+# « refusé par les navigateurs », contrairement à ce qu'on pourrait croire :
+# mesuré le 20/08, le préflight renvoyait `access-control-allow-origin:
+# https://evil.example.com` — Starlette renvoie l'origine DEMANDÉE dès lors
+# qu'elle les accepte toutes. N'importe quelle page web pouvait donc lire
+# l'API, portefeuille compris, depuis le navigateur de son visiteur.
+#
+# `allow_credentials=False` : le front n'envoie aucun cookie (aucun
+# `withCredentials` dans son `src/`, vérifié), donc l'autoriser n'apportait
+# rien et élargissait la surface. Méthodes et en-têtes sont énumérés pour la
+# même raison — et `X-FinTerminal-Key`, absent de la liste blanche CORS, doit
+# être annoncé explicitement sans quoi le préflight du front échouerait.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=config.CORS_ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", config.API_KEY_HEADER],
 )
 
 

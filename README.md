@@ -37,8 +37,28 @@ app/
 | `FRED_API_KEY` | Clé FRED (macro US) | non (source désactivée si absente) |
 | `TWELVEDATA_API_KEY` | Clé TwelveData (quotes de repli) | non (source désactivée si absente) |
 | `DATABASE_URL` | Postgres, module portfolio + univers | non (seuls les endpoints portfolio tombent) |
+| `FINTERMINAL_API_KEY` | Clé partagée d'accès, en-tête `X-FinTerminal-Key` | non (contrôle désactivé si absente) |
+| `CORS_ALLOWED_ORIGINS` | Origines autorisées, séparées par des virgules | non (défauts d'`app/config.py`) |
 
 L'application démarre même si toutes les variables sont absentes.
+
+### Ce que la clé partagée protège — et ce qu'elle ne protège pas
+
+`FINTERMINAL_API_KEY` est comparée à l'en-tête `X-FinTerminal-Key` de chaque
+requête, `/health` excepté (healthcheck Railway) et hors préflight `OPTIONS`.
+Le même en-tête sert au serveur MCP (`claude mcp add --header`).
+
+**Ce n'est pas un secret fort, et il ne faut pas la présenter comme tel.** Le
+front est un SPA statique : la clé part dans le bundle JavaScript servi au
+navigateur. La barre passe donc de « connaître l'URL » à « ouvrir les
+devtools ». Elle arrête le balayage opportuniste et l'indexation ; elle
+n'arrête pas quelqu'un qui veut entrer. Fermer réellement le portefeuille
+demande une authentification côté front, qui est un autre chantier.
+
+Le point de départ, mesuré le 2026-08-20 : `curl` sans aucun en-tête servait
+`/api/v1/portfolio/transactions`, c'est-à-dire le portefeuille nominatif, et
+le préflight CORS validait n'importe quelle origine
+(`access-control-allow-origin: https://evil.example.com`).
 
 ## Lancer en local
 

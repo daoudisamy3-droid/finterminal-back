@@ -45,8 +45,39 @@ L'application démarre même si toutes les variables sont absentes.
 ### Ce que la clé partagée protège — et ce qu'elle ne protège pas
 
 `FINTERMINAL_API_KEY` est comparée à l'en-tête `X-FinTerminal-Key` de chaque
-requête, `/health` excepté (healthcheck Railway) et hors préflight `OPTIONS`.
-Le même en-tête sert au serveur MCP (`claude mcp add --header`).
+requête. **Absente ou fausse → 401.** Le même en-tête sert au serveur MCP
+(`claude mcp add --header`).
+
+Trois exceptions, chacune porteuse :
+
+| Exception | Pourquoi |
+|---|---|
+| `/health` | Healthcheck Railway, qui ne peut pas joindre d'en-tête. Un healthcheck qui échoue redémarre le service en boucle |
+| `/api/v1/health` | Rend la fermeture **vérifiable de l'extérieur** (cf. ci-dessous). Sa sonde `?deep=true` exige en revanche une clé valide : l'état est public, la sonde ne l'est pas |
+| `OPTIONS` | Le préflight CORS vient du navigateur, sans en-tête applicatif. Le contrôler refuserait tout appel navigateur porteur d'un en-tête personnalisé |
+
+Clé non configurée ⇒ contrôle inerte, rien n'est rejeté. C'est la règle de
+dégradation gracieuse du dépôt, et c'est aussi ce qui empêche un oubli de
+variable de mettre l'API par terre — au prix d'une ambiguïté que le bloc
+suivant lève.
+
+### Vérifier de l'extérieur que la porte est bien fermée
+
+Sans clé configurée le contrôle ne fait rien, et de l'extérieur « clé posée,
+tout le monde l'envoie » et « clé jamais posée » servent tous deux 200.
+`GET /api/v1/health` tranche, avec deux booléens et **jamais la valeur** :
+
+```bash
+curl -s "$API/api/v1/health" | jq .access_control
+# {"configured": true, "request_authenticated": false}
+
+curl -s -H "X-FinTerminal-Key: $KEY" "$API/api/v1/health" | jq .access_control
+# {"configured": true, "request_authenticated": true}
+```
+
+`configured: false` signifie que la variable n'est pas posée et que l'API est
+ouverte. `request_authenticated` permet de valider une clé sans provoquer un
+401 sur un vrai endpoint.
 
 **Ce n'est pas un secret fort, et il ne faut pas la présenter comme tel.** Le
 front est un SPA statique : la clé part dans le bundle JavaScript servi au

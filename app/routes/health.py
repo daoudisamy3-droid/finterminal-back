@@ -13,7 +13,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import text
 
 from app import config
@@ -50,7 +50,40 @@ async def _ping(label: str, coro_factory) -> dict[str, Any]:
 
 @router.get("")
 async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
-    """Statut du service. Sans deep : pas de hit des API externes."""
+    """Statut du service. Sans deep : pas de hit des API externes.
+
+    **Cet endpoint est joignable sans clé, et c'est délibéré.** Il porte le
+    bloc `access_control`, qui rend la fermeture de l'API vérifiable de
+    l'extérieur :
+
+    - `configured` — une clé partagée est-elle posée sur ce service ? Sans
+      elle le middleware est inerte, et rien d'autre ne distingue de
+      l'extérieur « clé posée, tout le monde l'envoie » de « clé jamais posée,
+      contrôle éteint » : les deux servent 200.
+    - `request_authenticated` — la requête COURANTE portait-elle une clé
+      valide ? C'est le seul moyen de valider une clé avant de s'en servir
+      ailleurs, sans avoir à provoquer un 401 sur un vrai endpoint.
+
+    Deux booléens, jamais la valeur, jamais un fragment de la valeur.
+
+    `?deep=true` en revanche EXIGE une clé valide : il émet six appels
+    sortants vers nos fournisseurs, et une sonde anonyme laisse un inconnu
+    consommer nos quotas. L'état est public, la sonde ne l'est pas.
+    """
+    configured = bool(getattr(request.state, "api_key_configured", False))
+    authenticated = bool(getattr(request.state, "api_key_valid", False))
+
+    if deep and configured and not authenticated:
+        logger.warning("health deep refusé : clé partagée absente ou invalide")
+        raise HTTPException(
+            status_code=401,
+            detail=(
+                "La sonde ?deep=true exige une clé valide : elle émet des "
+                "appels vers les fournisseurs. L'état du service, lui, est "
+                "servi sans clé."
+            ),
+        )
+
     cache = getattr(request.app.state, "cache", None)
     cache_connected = bool(getattr(cache, "enabled", False))
     pg_connected = await _postgres_connected()
@@ -69,6 +102,12 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
 
     payload: dict[str, Any] = {
         "status": "ok",
+        # Deux booléens, jamais la valeur. C'est ce bloc qui rend la
+        # fermeture de l'API mesurable de l'extérieur.
+        "access_control": {
+            "configured": configured,
+            "request_authenticated": authenticated,
+        },
         "sources": sources,
         "cache": {"redis_connected": cache_connected},
         "db": {"postgres_connected": pg_connected},

@@ -14,3 +14,8 @@ venv/
 # racine et NON versionné. Ignoré explicitement pour qu'un `git add .` ne le
 # ramasse pas par accident. La doctrine mesurée, elle, vit dans docs/phase0/.
 CLAUDE.md
+
+# Outillage local de l'agent — même statut que CLAUDE.md : propre au poste,
+# jamais versionné (`.mcp.json` peut porter des chemins ou des jetons locaux).
+.claude/
+.mcp.json

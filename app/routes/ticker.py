@@ -757,14 +757,33 @@ async def get_price_target(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Consensus des price targets analystes."""
+    """Consensus des price targets analystes.
+
+    Format FMP quelle que soit la source. Le fallback yfinance rendait un
+    `dict` aux noms de champs yfinance là où FMP rend une `list` aux siens :
+    le front devait renifler la source pour savoir quoi lire.
+    """
     fmp, _, yfsvc = services
+
+    async def _yf(s: str) -> Any:
+        # `s` arrive déjà en majuscules : `_route` normalise le symbole avant
+        # de le passer aux fetchers.
+        # Normalisation APRÈS la lecture du cache, comme pour le quote FMP en
+        # #36 — et l'enjeu est ici bien plus grand : `get_price_target` est
+        # caché sous le TTL `fundamentals`, soit 7 JOURS. Normaliser en amont
+        # changerait la forme stockée et exigerait une version de clé ; sans
+        # elle, tout ticker déjà chaud servirait l'ancien dict pendant une
+        # semaine. En aval, la traduction est une fonction pure du cache et
+        # s'applique aux entrées existantes dès le déploiement.
+        info = await yfsvc.get_price_target(s)
+        return normalize.yfinance_price_target_to_fmp(info, s)
+
     return await _route(
         symbol,
         "price_target",
         fmp_func=lambda s: fmp.get_price_target(s),
         edgar_func=None,
-        yf_func=lambda s: yfsvc.get_price_target(s),
+        yf_func=_yf,
     )
 
 

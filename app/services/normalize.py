@@ -298,3 +298,73 @@ def finnhub_earnings_to_fmp(payload: dict | None) -> list[dict]:
             }
         )
     return out
+
+
+# Clé additive du price target normalisé, hors contrat FMP — même principe que
+# `_QUOTE_DATING_KEYS` : elle s'ajoute, elle ne remplace rien.
+_PRICE_TARGET_EXTRA_KEYS = ("numberOfAnalystOpinions",)
+
+
+def yfinance_price_target_to_fmp(info: dict | None, symbol: str) -> list[dict]:
+    """Mappe un price target yfinance vers le format FMP (liste à 1 objet).
+
+    Contrairement aux estimations d'analystes, le price target EST la même
+    donnée des deux côtés — un consensus de cibles de cours. Seule la forme
+    diffère, donc un normalizer est légitime ici : il traduit, il n'invente pas.
+
+    Mesuré en prod avant correctif, sur le MÊME endpoint :
+
+        /ticker/AAPL/price-target  source=fmp       type=list
+          [{"symbol": "AAPL", "targetHigh": 400, "targetLow": 245,
+            "targetConsensus": 340.72, "targetMedian": 360}]
+
+        /ticker/EOG/price-target   source=yfinance  type=dict
+          {"targetMeanPrice": 158.51852, "targetHighPrice": 193.0,
+           "targetLowPrice": 127.0, "numberOfAnalystOpinions": 27}
+
+    Type différent (liste contre dict) ET noms de champs différents : le front
+    devait renifler la source pour savoir quoi lire.
+
+    **`targetMedian` reste `null`.** yfinance ne publie pas de médiane. Y
+    recopier `targetMeanPrice` remplirait le champ avec une valeur juste sous
+    un nom faux — moyenne et médiane divergent d'autant plus que les cibles
+    sont dispersées, et c'est précisément quand elles divergent que la médiane
+    aurait de l'intérêt. Sur AAPL, FMP publie les deux : 340,72 contre 360,
+    soit 5,7 % d'écart. `null ≠ une valeur voisine`.
+
+    `numberOfAnalystOpinions` est conservé en clé **additive** : FMP ne le
+    fournit pas, mais le nombre d'analystes derrière un consensus est ce qui
+    dit s'il vaut quelque chose. Le perdre pour l'uniformité serait jeter de
+    la donnée au nom d'un contrat.
+
+    Aucune cible exploitable -> `[]`. Un objet dont les trois cibles sont
+    `null` n'est pas un consensus, c'est une réponse vide déguisée : mieux
+    vaut une liste vide, que le front sait lire, qu'une ligne de `null` qu'il
+    doit inspecter champ par champ.
+
+    À savoir : `try_sources` ne bascule sur la source suivante que sur
+    EXCEPTION, jamais sur un résultat vide (contrairement à
+    `try_sources_chain`, qui traite `None` comme un échec). Ce `[]` est donc
+    servi tel quel, avec `source: "yfinance"` et un 200 — et c'est le
+    comportement voulu : une absence de couverture analyste est un fait, pas
+    une panne. FMP, lui, lève `DataIncompleteError` sur liste vide, donc son
+    absence de couverture laisse bien la main à yfinance.
+    """
+    if not info:
+        return []
+    consensus = _to_float(info.get("targetMeanPrice"))
+    high = _to_float(info.get("targetHighPrice"))
+    low = _to_float(info.get("targetLowPrice"))
+    if consensus is None and high is None and low is None:
+        return []
+    return [
+        {
+            "symbol": symbol,
+            "targetHigh": high,
+            "targetLow": low,
+            "targetConsensus": consensus,
+            # yfinance ne fournit pas de médiane. Ne pas y mettre la moyenne.
+            "targetMedian": None,
+            "numberOfAnalystOpinions": info.get("numberOfAnalystOpinions"),
+        }
+    ]

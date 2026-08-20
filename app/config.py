@@ -111,6 +111,15 @@ CACHE_TTL: dict[str, int] = {
     # Coût du choix : une requête de 0,9 s par ticker consulté et par jour.
     # Bénéfice : le retard maximal au-delà d'une publication est d'un jour.
     "short_interest": 86400,
+    # Taux de référence ECB : une publication par jour ouvré TARGET, jamais
+    # révisée une fois publiée. 24 h.
+    "fx_reference": 86400,
+    # Risque portefeuille : le TTL n'est PAS le mécanisme d'invalidation. La
+    # clé porte `as_of` (dernière séance close) et le hash des positions —
+    # une nouvelle séance ou un mouvement de portefeuille produit une clé
+    # neuve. Le TTL ne fait que récupérer la mémoire des clés mortes, d'où
+    # 7 jours : long à dessein, aucune fenêtre de péremption silencieuse.
+    "risk": 604800,
 }
 
 if FMP_API_KEY is None:

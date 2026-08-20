@@ -55,6 +55,12 @@ class EcbClient:
         "ESTR": "EST.B.EU000A2X2A25.WT",
     }
 
+    # Taux de référence EUR/USD quotidien (USD pour 1 EUR). Délibérément HORS
+    # de SERIES : `get_macro_dashboard_eu` itère sur SERIES, et un taux de
+    # change n'est pas un indicateur du dashboard macro. L'y mettre changerait
+    # la forme d'un payload servi par un autre endpoint.
+    FX_EURUSD_SERIES: str = "EXR.D.USD.EUR.SP00.A"
+
     def __init__(self, cache: Cache) -> None:
         self.cache = cache
         self.client = httpx.AsyncClient(
@@ -70,13 +76,20 @@ class EcbClient:
         flow, _, key = full_key.partition(".")
         return flow, key
 
-    async def _fetch_raw(self, full_key: str, last_n: int) -> dict | None:
+    async def _fetch_raw(
+        self,
+        full_key: str,
+        last_n: int | None = None,
+        *,
+        params: dict[str, Any] | None = None,
+    ) -> dict | None:
         flow, key = self._split_series(full_key)
         url = f"{_ECB_BASE_URL}/{flow}/{key}"
+        query: dict[str, Any] = dict(params or {})
+        if last_n is not None:
+            query["lastNObservations"] = last_n
         try:
-            resp = await self.client.get(
-                url, params={"lastNObservations": last_n}
-            )
+            resp = await self.client.get(url, params=query)
         except httpx.TimeoutException as e:
             logger.warning(
                 "ecb %s timeout: %s: %s", full_key, type(e).__name__, e
@@ -187,31 +200,20 @@ class EcbClient:
             await self.cache.set(cache_key, payload, CACHE_TTL["macro"])
         return payload
 
-    async def get_series_history(
-        self, series_key: str, last_n: int = 400
-    ) -> list[tuple[date, float]] | None:
-        """Historique parsé (date, value) trié ASC, filtré non-null. None si KO."""
-        full = self.SERIES.get(series_key.upper())
-        if full is None:
-            return None
-        cache_key = Cache.build_key("ecb", "history", f"{series_key}:{last_n}")
-        cached = await self.cache.get(cache_key)
-        if cached is not None:
-            try:
-                return [(date.fromisoformat(d), float(v)) for d, v in cached]
-            except (ValueError, TypeError):
-                pass
+    @staticmethod
+    def _parse_history(payload: dict | None) -> list[tuple[date, float]] | None:
+        """Toutes les observations non-null d'une réponse SDMX-JSON, triées ASC.
 
-        payload = await self._fetch_raw(full, last_n=last_n)
+        `None` si la charge est inexploitable ; liste vide si elle est valide
+        mais ne porte aucune observation utilisable.
+        """
         if not payload:
             return None
         try:
-            dataset = payload["dataSets"][0]
-            series_map = dataset.get("series", {})
+            series_map = payload["dataSets"][0].get("series", {})
             if not series_map:
                 return None
-            series = next(iter(series_map.values()))
-            observations = series.get("observations", {})
+            observations = next(iter(series_map.values())).get("observations", {})
             time_dim = (
                 payload.get("structure", {})
                 .get("dimensions", {})
@@ -242,6 +244,62 @@ class EcbClient:
             except (ValueError, TypeError):
                 continue
         history.sort(key=lambda x: x[0])
+        return history
+
+    async def get_eurusd_reference_rates(
+        self, start: date, end: date
+    ) -> dict[str, float] | None:
+        """Taux de référence EUR/USD quotidiens (USD pour 1 EUR), bornés par dates.
+
+        Rendus en `{date ISO: taux}` — sérialisable tel quel, donc cachable.
+        `None` si la série est indisponible : l'appelant décide quoi en faire,
+        le client ECB ne lève jamais (cf. CLAUDE.md).
+
+        Le fixing est arrêté à la concertation de 14:15 CET et publié vers
+        16:00 CET. Il précède donc la clôture XETRA (17:30 CET) et surtout la
+        clôture US (22:00 CET). L'approximation est assumée et mesurée dans
+        `etape0_fx.md` : +0,64 point de volatilité annualisée sur la ligne EUR,
+        contre un spot aligné sur les US. Ce qu'elle achète : un taux **figé**,
+        là où la barre yfinance du jour bouge d'une requête à l'autre.
+        """
+        cache_key = Cache.build_key(
+            "ecb", "fx", "eurusd", start.isoformat(), end.isoformat()
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        payload = await self._fetch_raw(
+            self.FX_EURUSD_SERIES,
+            params={"startPeriod": start.isoformat(), "endPeriod": end.isoformat()},
+        )
+        history = self._parse_history(payload)
+        if not history:
+            return None
+
+        rates = {d.isoformat(): v for d, v in history}
+        await self.cache.set(cache_key, rates, CACHE_TTL["fx_reference"])
+        return rates
+
+    async def get_series_history(
+        self, series_key: str, last_n: int = 400
+    ) -> list[tuple[date, float]] | None:
+        """Historique parsé (date, value) trié ASC, filtré non-null. None si KO."""
+        full = self.SERIES.get(series_key.upper())
+        if full is None:
+            return None
+        cache_key = Cache.build_key("ecb", "history", f"{series_key}:{last_n}")
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            try:
+                return [(date.fromisoformat(d), float(v)) for d, v in cached]
+            except (ValueError, TypeError):
+                pass
+
+        payload = await self._fetch_raw(full, last_n=last_n)
+        history = self._parse_history(payload)
+        if history is None:
+            return None
         if history:
             await self.cache.set(
                 cache_key,

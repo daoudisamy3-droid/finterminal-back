@@ -1,0 +1,649 @@
+"""Module Risque v2 — mesure seulement (chantier 8).
+
+Deux blocs, deux niveaux de confiance, jamais mélangés :
+
+- `portfolio` : covariance empirique numpy sur les séances **intersectées**,
+  toutes converties en USD. Pas de modèle, pas d'hypothèse de loi — un
+  écart-type et une matrice de corrélation, calculés sur des rendements
+  observés.
+- `garch` : GARCH(1,1) univarié par ticker, via `arch`. Un modèle, donc des
+  gardes, donc un `null` franc dès qu'une garde tombe.
+
+Ce module ne propose **aucune allocation** : il mesure, il ne conseille pas.
+
+Trois règles héritées de la Phase 0 (`phase0_risque_v2.md`), toutes mesurées :
+
+1. **La barre du jour est exclue.** yfinance sert une bougie partielle qui
+   grossit à chaque requête ; deux appels à cinq minutes d'écart rendraient
+   des paramètres différents pour une raison qui n'a rien de statistique.
+   `as_of` est la dernière séance close, et il est dans le payload.
+2. **`convergence_flag == 0` ne prouve rien.** Mesuré : l'optimiseur annonce
+   le succès en rendant `α = 7,7e-10` et `β = 1,0`, soit une variance
+   inconditionnelle négative. Les gardes portent sur les paramètres.
+3. **`null` n'est jamais `0`.** Un fit sur série constante rend `var = 0.0` :
+   ce zéro est un échec de fit, pas une volatilité nulle.
+
+Et une règle propre à l'étape 0 (`etape0_fx.md`) : la conversion USD se fait
+sur les **prix**, avant le rendement, au taux de référence ECB du jour même.
+Jour sans taux → rendement `null` → séance exclue. Jamais d'interpolation.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import logging
+import math
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Mapping, Sequence
+from zoneinfo import ZoneInfo
+
+import numpy as np
+
+from app.cache import Cache
+from app.config import CACHE_TTL
+from app.exceptions import OutOfCoverageError, SourceUnavailableError
+from app.services.ticker_mapping import resolve_quote_ticker
+
+logger = logging.getLogger(__name__)
+
+# --- Constantes de forme et de modèle ----------------------------------------
+
+SHAPE_VERSION = "v1"
+LOOKBACK_PERIOD = "5y"
+ANNUALIZATION_FACTOR = 252
+ARCH_SCALE = 100  # convention de la lib : rendements en points de pourcentage
+
+# Mesuré §4.5 de la Phase 0 : à 500 observations, α+β vaut 0,744 contre 0,991
+# sur la série complète — la persistance n'est pas estimée, elle est bruitée.
+MIN_SESSIONS_GARCH = 1000
+
+# Mesuré §3 de l'étape 0 : l'intersection réelle vaut 1 234 séances, soit 4,9×
+# ce seuil. 250 séances ≈ un an : en dessous, une matrice de covariance ne
+# porte plus d'information de régime.
+MIN_SESSIONS_PORTFOLIO = 250
+
+# Garde de dégénérescence sur α : en dessous, « aucun effet ARCH » — le modèle
+# ne réagit plus aux chocs. Mesuré à 7,674e-10 sur un fit annoncé convergé.
+_ALPHA_FLOOR = 1e-6
+
+_NY = ZoneInfo("America/New_York")
+_US_CLOSE_HOUR_ET = 16
+
+
+# --- Horloge : quelle est la dernière séance close ? -------------------------
+
+
+def last_closed_session_date(now: datetime | None = None) -> date:
+    """Dernière date pouvant porter une séance close, horloge New York.
+
+    Une barre datée d'aujourd'hui n'est close qu'après 16:00 ET. L'horloge de
+    New York gouverne pour tout le payload, y compris les lignes XETRA : une
+    seule `as_of` pour toute la réponse vaut mieux qu'une par place, et la
+    clôture US est la plus tardive des deux. Le coût est une séance XETRA
+    servie avec un jour de retard entre 17:30 CET et 22:00 CET — un retard
+    visible dans `as_of`, jamais un chiffre qui bouge sans le dire.
+    """
+    now_et = (now or datetime.now(tz=_NY)).astimezone(_NY)
+    if now_et.hour >= _US_CLOSE_HOUR_ET:
+        return now_et.date()
+    return now_et.date() - timedelta(days=1)
+
+
+def positions_fingerprint(positions: Sequence[Mapping[str, Any]]) -> str:
+    """Empreinte stable de la composition du portefeuille (ticker/devise/qté).
+
+    Sert la clé de cache. Ne dépend PAS des prix : le payload est fonction de
+    (`as_of`, composition), et de rien d'autre.
+    """
+    material = sorted(
+        (
+            str(p.get("ticker", "")).upper(),
+            str(p.get("currency") or "").upper(),
+            round(float(p.get("quantity_held") or 0.0), 8),
+        )
+        for p in positions
+    )
+    raw = json.dumps(material, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def build_cache_key(positions: Sequence[Mapping[str, Any]], cutoff: date) -> str:
+    """Clé de cache : famille `risk`, version de forme, `as_of`, composition.
+
+    L'invalidation est portée par la CLÉ, pas par le TTL. Une nouvelle séance
+    close change `cutoff`, une transaction change l'empreinte : dans les deux
+    cas la clé est neuve et le payload est recalculé. La version de forme suit
+    la règle maison — changer la forme du payload sans la bumper servirait
+    l'ancienne forme à tout portefeuille déjà chaud.
+    """
+    return Cache.build_key(
+        "portfolio",
+        "risk",
+        SHAPE_VERSION,
+        cutoff.isoformat(),
+        positions_fingerprint(positions),
+    )
+
+
+# --- Séries : parsing, conversion, rendements --------------------------------
+
+
+def parse_closes(rows: Sequence[Mapping[str, Any]], until: date) -> dict[date, float]:
+    """Clôtures quotidiennes `{date: close}`, bornées à `until` inclus.
+
+    Une clôture absente, `NaN` ou négative est une séance **absente**, pas une
+    séance à zéro. Le cas est réel : mesuré sur AIXA.DE pendant l'étape 0, la
+    même séance était servie avec un close puis avec `NaN` à quelques minutes
+    d'écart.
+    """
+    out: dict[date, float] = {}
+    for row in rows:
+        raw_date = row.get("Date", row.get("date"))
+        raw_close = row.get("Close", row.get("close"))
+        if raw_date is None or raw_close is None:
+            continue
+        try:
+            day = datetime.fromisoformat(str(raw_date)[:19]).date()
+            close = float(raw_close)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(close) or close <= 0:
+            continue
+        if day <= until:
+            out[day] = close
+    return out
+
+
+def convert_to_usd(
+    closes: Mapping[date, float],
+    currency: str,
+    eurusd_rates: Mapping[str, float] | None,
+) -> tuple[dict[date, float], list[date]]:
+    """Convertit des clôtures en USD. Rend (séries USD, séances sans taux).
+
+    La conversion porte sur le **prix**, jamais sur un rendement déjà calculé.
+    Le taux ECB est en USD par EUR : `close_usd = close_eur × taux`.
+    """
+    if (currency or "USD").upper() == "USD":
+        return dict(closes), []
+    if not eurusd_rates:
+        return {}, sorted(closes)
+
+    converted: dict[date, float] = {}
+    missing: list[date] = []
+    for day, close in closes.items():
+        rate = eurusd_rates.get(day.isoformat())
+        if rate is None or not math.isfinite(rate) or rate <= 0:
+            missing.append(day)
+            continue
+        converted[day] = close * rate
+    return converted, sorted(missing)
+
+
+def simple_returns(closes: Mapping[date, float]) -> dict[date, float]:
+    """Rendements simples quotidiens sur séances consécutives de la série.
+
+    « Consécutives » au sens de la série servie : si une séance manque (trou de
+    cotation, ou taux de change absent), le rendement du lendemain enjambe le
+    trou. C'est le comportement voulu — un trou est une interruption, pas une
+    valeur à deviner, et l'alternative (interpoler) fabriquerait un rendement
+    qui n'a jamais existé.
+    """
+    days = sorted(closes)
+    out: dict[date, float] = {}
+    for previous, current in zip(days, days[1:]):
+        base = closes[previous]
+        if base > 0:
+            out[current] = closes[current] / base - 1.0
+    return out
+
+
+def intersect_sessions(
+    returns_by_ticker: Mapping[str, Mapping[date, float]],
+    tickers: Sequence[str],
+) -> list[date]:
+    """Séances communes à tous les tickers, triées."""
+    if not tickers:
+        return []
+    common: set[date] | None = None
+    for ticker in tickers:
+        days = set(returns_by_ticker.get(ticker, {}))
+        common = days if common is None else common & days
+    return sorted(common or [])
+
+
+def pairwise_session_counts(
+    returns_by_ticker: Mapping[str, Mapping[date, float]],
+    tickers: Sequence[str],
+) -> dict[str, int]:
+    """Nombre de séances intersectées **par paire**, exposé dans la réponse.
+
+    Une intersection globale de 1 234 séances peut cacher une paire à 300 : le
+    détail par paire est ce qui rend une corrélation lisible.
+    """
+    counts: dict[str, int] = {}
+    for i, left in enumerate(tickers):
+        for right in tickers[i + 1 :]:
+            shared = set(returns_by_ticker.get(left, {})) & set(
+                returns_by_ticker.get(right, {})
+            )
+            counts[f"{left}|{right}"] = len(shared)
+    return counts
+
+
+# --- Bloc 1 : covariance empirique -------------------------------------------
+
+
+def covariance_block(
+    returns_by_ticker: Mapping[str, Mapping[date, float]],
+    weights_by_ticker: Mapping[str, float],
+    tickers: Sequence[str],
+) -> dict[str, Any]:
+    """Volatilité de portefeuille et corrélations, sur séances intersectées.
+
+    `vol_annualisée = sqrt(252 × wᵀΣw)`, Σ = covariance empirique (ddof=1) des
+    rendements simples USD. Aucun modèle : ce bloc ne suppose ni loi, ni
+    stationnarité, ni persistance. C'est ce qui le sépare du bloc GARCH.
+    """
+    usable = [t for t in tickers if returns_by_ticker.get(t)]
+    pairwise = pairwise_session_counts(returns_by_ticker, usable)
+
+    if len(usable) < 2:
+        return _empty_portfolio_block("insufficient_positions", pairwise)
+
+    sessions = intersect_sessions(returns_by_ticker, usable)
+    if len(sessions) < MIN_SESSIONS_PORTFOLIO:
+        block = _empty_portfolio_block("insufficient_intersection", pairwise)
+        block["n_sessions"] = len(sessions)
+        return block
+
+    weights = np.array([weights_by_ticker.get(t, 0.0) for t in usable], dtype=float)
+    if not np.isfinite(weights).all() or weights.sum() <= 0:
+        return _empty_portfolio_block("no_market_value", pairwise)
+
+    matrix = np.array(
+        [[returns_by_ticker[t][d] for d in sessions] for t in usable], dtype=float
+    )
+    covariance = np.cov(matrix, ddof=1)
+    variance = float(weights @ covariance @ weights)
+    if not math.isfinite(variance) or variance <= 0:
+        return _empty_portfolio_block("degenerate_covariance", pairwise)
+
+    stdev = np.sqrt(np.diag(covariance))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        correlation = covariance / np.outer(stdev, stdev)
+    correlation = np.where(np.isfinite(correlation), correlation, np.nan)
+
+    daily = math.sqrt(variance)
+    return {
+        "volatility": {
+            "daily_pct": daily * 100,
+            "annualized_pct": daily * math.sqrt(ANNUALIZATION_FACTOR) * 100,
+        },
+        "n_sessions": len(sessions),
+        "first_session": sessions[0].isoformat(),
+        "last_session": sessions[-1].isoformat(),
+        "tickers": list(usable),
+        "weights": {t: float(w) for t, w in zip(usable, weights)},
+        # Σ est reconstructible à la main : Σ_ij = ρ_ij × σ_i × σ_j, avec les
+        # σ_i quotidiens ci-dessous. wᵀΣw se recalcule donc de bout en bout.
+        "volatility_daily_pct_by_ticker": {
+            t: float(s) * 100 for t, s in zip(usable, stdev)
+        },
+        "correlation": [
+            [None if math.isnan(v) else float(v) for v in row] for row in correlation
+        ],
+        "pairwise_sessions": pairwise,
+        "degraded_reason": None,
+    }
+
+
+def _empty_portfolio_block(reason: str, pairwise: dict[str, int]) -> dict[str, Any]:
+    """Bloc portefeuille entièrement `null`, cause nommée."""
+    return {
+        "volatility": {"daily_pct": None, "annualized_pct": None},
+        "n_sessions": None,
+        "first_session": None,
+        "last_session": None,
+        "tickers": None,
+        "weights": None,
+        "volatility_daily_pct_by_ticker": None,
+        "correlation": None,
+        "pairwise_sessions": pairwise,
+        "degraded_reason": reason,
+    }
+
+
+# --- Bloc 2 : GARCH(1,1) univarié --------------------------------------------
+
+
+def passes_parameter_guards(omega: float, alpha: float, beta: float) -> bool:
+    """Trois gardes sur les paramètres d'un GARCH(1,1) ajusté.
+
+    `ω > 0` : sans variance de long terme strictement positive, la récursion
+    n'a pas de point d'ancrage. `α > 0` : à zéro, le modèle ne réagit plus aux
+    chocs — c'est un GARCH sans effet ARCH, donc plus un GARCH. `α + β < 1`
+    **strict** : à 1 ou au-delà, la variance inconditionnelle `ω/(1-α-β)` est
+    infinie ou négative, et le processus est explosif.
+
+    Les trois sont vérifiées APRÈS le fit, sur les paramètres, jamais sur le
+    flag de convergence : mesuré, l'optimiseur rend `α = 7,674253987032144e-10`
+    et `β = 1.0` en annonçant `convergence_flag = 0`.
+    """
+    if not all(math.isfinite(v) for v in (omega, alpha, beta)):
+        return False
+    return omega > 0 and alpha > _ALPHA_FLOOR and (alpha + beta) < 1.0
+
+
+def fit_garch(returns: Sequence[float]) -> dict[str, Any]:
+    """GARCH(1,1) sur des rendements simples, mis à l'échelle ×100 pour `arch`.
+
+    Rend toujours un dict : soit les paramètres et la variance H+1, soit
+    `{"degraded_reason": ...}`. Ne lève pas — un ticker qui casse ne doit pas
+    emporter les autres.
+
+    L'import d'`arch` est **paresseux** et vit ici, jamais en tête de module :
+    mesuré, `from arch import arch_model` coûte 2 148 ms au premier appel,
+    contre 895 ms pour pandas. Un import au niveau module, c'est 1,25 s ajoutées
+    au démarrage de l'app pour un endpoint que la plupart des requêtes
+    n'appellent pas.
+    """
+    if len(returns) < MIN_SESSIONS_GARCH:
+        return {"degraded_reason": "insufficient_history"}
+
+    from arch import arch_model  # import paresseux : cf. docstring
+
+    scaled = np.asarray(returns, dtype=float) * ARCH_SCALE
+    if not np.isfinite(scaled).all():
+        return {"degraded_reason": "degenerate_fit"}
+
+    try:
+        model = arch_model(
+            scaled, mean="Constant", vol="GARCH", p=1, q=1, dist="normal"
+        )
+        result = model.fit(disp="off", show_warning=False)
+    except Exception as e:  # noqa: BLE001 — l'optimiseur peut casser de mille façons
+        logger.warning("GARCH : fit impossible (%s: %s)", type(e).__name__, e)
+        return {"degraded_reason": "fit_failed"}
+
+    try:
+        omega = float(result.params["omega"])
+        alpha = float(result.params["alpha[1]"])
+        beta = float(result.params["beta[1]"])
+        mu = float(result.params["mu"])
+        convergence = int(result.convergence_flag)
+        last_variance = float(result.conditional_volatility[-1]) ** 2
+        last_shock = float(result.resid[-1])
+        variance_h1 = float(
+            result.forecast(horizon=1, reindex=False).variance.iloc[-1, 0]
+        )
+    except (KeyError, IndexError, TypeError, ValueError) as e:
+        logger.warning("GARCH : sortie illisible (%s: %s)", type(e).__name__, e)
+        return {"degraded_reason": "fit_failed"}
+
+    # Le flag ne suffit pas à valider, mais il suffit à invalider : mesuré,
+    # `cvg = 4` accompagne un `var_h1 = 0.0` sur série constante.
+    if convergence != 0:
+        return {"degraded_reason": "fit_not_converged"}
+
+    # Gardes POST-fit sur les paramètres eux-mêmes. Une seule qui tombe et tout
+    # le bloc du ticker part en null : pas de fallback, pas d'écrêtage.
+    persistence = alpha + beta
+    if not passes_parameter_guards(omega, alpha, beta):
+        return {"degraded_reason": "degenerate_fit"}
+
+    if not math.isfinite(variance_h1) or variance_h1 <= 0:
+        return {"degraded_reason": "degenerate_fit"}
+
+    daily_pct = math.sqrt(variance_h1)  # déjà en % : les rendements sont ×100
+    unconditional = omega / (1.0 - persistence)
+
+    return {
+        "volatility": {
+            "daily_pct": daily_pct,
+            "annualized_pct": daily_pct * math.sqrt(ANNUALIZATION_FACTOR),
+        },
+        "omega": omega,
+        "alpha": alpha,
+        "beta": beta,
+        "persistence": persistence,
+        "mu": mu,
+        # De quoi refaire le calcul à la main, sans relancer l'optimiseur :
+        # var_h1 = ω + α·ε_T² + β·σ_T². Mesuré exact au bit près (Phase 0 §4.2).
+        "variance_h1": variance_h1,
+        "last_shock_squared": last_shock**2,
+        "last_variance": last_variance,
+        "unconditional_annualized_pct": math.sqrt(
+            unconditional * ANNUALIZATION_FACTOR
+        ),
+        "convergence_flag": convergence,
+        "degraded_reason": None,
+    }
+
+
+# --- Orchestration -----------------------------------------------------------
+
+
+class RiskService:
+    """Assemble le payload `/risk` : positions → séries USD → deux blocs."""
+
+    def __init__(self, cache: Cache, yfinance: Any, ecb: Any) -> None:
+        self.cache = cache
+        self.yfinance = yfinance
+        self.ecb = ecb
+
+    async def _load_closes(self, quote_ticker: str, until: date) -> dict[date, float] | None:
+        """Clôtures 5 ans d'un symbole. `None` si la source est en panne."""
+        try:
+            rows = await self.yfinance.get_history(
+                quote_ticker, period=LOOKBACK_PERIOD, interval="1d"
+            )
+        except Exception as e:  # noqa: BLE001 — le routing amont ne couvre pas /risk
+            logger.warning("risk : historique %s indisponible (%s)", quote_ticker, e)
+            return None
+        return parse_closes(rows, until)
+
+    async def compute(self, positions: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+        """Calcule le payload complet à partir des positions ouvertes."""
+        if not positions:
+            raise OutOfCoverageError(
+                "portfolio",
+                "aucune position ouverte : il n'y a rien à mesurer",
+            )
+
+        cutoff = last_closed_session_date()
+        cache_key = build_cache_key(positions, cutoff)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        window_start = cutoff - timedelta(days=int(365.25 * 5) + 1)
+        eurusd = None
+        if any((p.get("currency") or "").upper() != "USD" for p in positions):
+            eurusd = await self.ecb.get_eurusd_reference_rates(window_start, cutoff)
+            if eurusd is None:
+                logger.warning("risk : taux ECB indisponibles, lignes EUR dégradées")
+
+        quote_tickers = [resolve_quote_ticker(p["ticker"]) for p in positions]
+        histories = await asyncio.gather(
+            *(self._load_closes(q, cutoff) for q in quote_tickers)
+        )
+
+        # numpy + arch sont bloquants et purement CPU : même idiome que
+        # yfinance et edgartools ailleurs dans le back, la boucle reste libre.
+        payload = await asyncio.to_thread(
+            self._assemble, positions, quote_tickers, histories, eurusd, cutoff
+        )
+        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        return payload
+
+    def _assemble(
+        self,
+        positions: Sequence[Mapping[str, Any]],
+        quote_tickers: Sequence[str],
+        histories: Sequence[dict[date, float] | None],
+        eurusd: Mapping[str, float] | None,
+        cutoff: date,
+    ) -> dict[str, Any]:
+        usd_closes: dict[str, dict[date, float]] = {}
+        returns: dict[str, dict[date, float]] = {}
+        rows: list[dict[str, Any]] = []
+        market_values: dict[str, float] = {}
+        as_of: date | None = None
+        alive = 0
+
+        for position, quote, closes in zip(positions, quote_tickers, histories):
+            ticker = str(position["ticker"]).upper()
+            currency = (position.get("currency") or "USD").upper()
+            quantity = float(position.get("quantity_held") or 0.0)
+
+            if closes is None:
+                rows.append(
+                    _position_row(ticker, quote, currency, quantity, "source_unavailable")
+                )
+                continue
+            alive += 1
+
+            converted, missing = convert_to_usd(closes, currency, eurusd)
+            usd_closes[ticker] = converted
+            returns[ticker] = simple_returns(converted)
+
+            if not converted:
+                rows.append(
+                    _position_row(ticker, quote, currency, quantity, "fx_unavailable")
+                )
+                continue
+
+            last_session = max(converted)
+            as_of = last_session if as_of is None else max(as_of, last_session)
+            close_usd = converted[last_session]
+            value = quantity * close_usd
+            market_values[ticker] = value
+
+            rows.append(
+                {
+                    "ticker": ticker,
+                    "quote_ticker": quote,
+                    "currency": currency,
+                    "quantity": quantity,
+                    "close_native": closes[last_session],
+                    "close_usd": close_usd,
+                    "market_value_usd": value,
+                    "priced_at": last_session.isoformat(),
+                    "sessions": len(converted),
+                    "returns_used": len(returns[ticker]),
+                    "first_session": min(converted).isoformat(),
+                    "last_session": last_session.isoformat(),
+                    "fx_sessions_dropped": len(missing),
+                    "fx_dates_dropped": [d.isoformat() for d in missing],
+                    "degraded_reason": None,
+                }
+            )
+
+        if alive == 0:
+            raise SourceUnavailableError(
+                "yfinance", "aucun historique de prix disponible pour le portefeuille"
+            )
+
+        total = sum(market_values.values())
+        weights = (
+            {t: v / total for t, v in market_values.items()} if total > 0 else {}
+        )
+        for row in rows:
+            row["weight"] = weights.get(row["ticker"])
+
+        tickers = [row["ticker"] for row in rows]
+        portfolio = covariance_block(returns, weights, tickers)
+
+        garch: dict[str, Any] = {}
+        for row in rows:
+            ticker = row["ticker"]
+            if row["degraded_reason"] is not None:
+                garch[ticker] = _null_garch(row["degraded_reason"], 0)
+                continue
+            series = [returns[ticker][d] for d in sorted(returns[ticker])]
+            fitted = fit_garch(series)
+            fitted["sessions_used"] = len(series)
+            if fitted.get("degraded_reason") is not None:
+                garch[ticker] = _null_garch(fitted["degraded_reason"], len(series))
+            else:
+                garch[ticker] = fitted
+
+        return {
+            "as_of": (as_of or cutoff).isoformat(),
+            "computed_at": datetime.now(tz=timezone.utc)
+            .isoformat(timespec="seconds")
+            .replace("+00:00", "Z"),
+            "base_currency": "USD",
+            "shape_version": SHAPE_VERSION,
+            "params": {
+                "lookback_period": LOOKBACK_PERIOD,
+                "return_type": "simple",
+                "scale": ARCH_SCALE,
+                "annualization_factor": ANNUALIZATION_FACTOR,
+                "min_sessions_garch": MIN_SESSIONS_GARCH,
+                "min_sessions_portfolio": MIN_SESSIONS_PORTFOLIO,
+                "horizon": "H+1",
+                "weights_priced_at": "as_of_close",
+            },
+            "fx": {
+                "source": "ECB",
+                "series": "EXR.D.USD.EUR.SP00.A",
+                "pair": "EUR/USD",
+                "fixing": "concertation 14:15 CET, publication ~16:00 CET",
+                "approximation": (
+                    "le fixing précède la clôture XETRA (17:30 CET) et la "
+                    "clôture US (22:00 CET) : +0,64 point de volatilité "
+                    "annualisée sur la ligne EUR contre un spot aligné US "
+                    "(mesuré, etape0_fx.md)"
+                ),
+                "available": eurusd is not None,
+            },
+            "positions": rows,
+            "portfolio": portfolio,
+            "garch": garch,
+        }
+
+
+def _position_row(
+    ticker: str, quote: str, currency: str, quantity: float, reason: str
+) -> dict[str, Any]:
+    """Ligne de position entièrement `null`, cause nommée."""
+    return {
+        "ticker": ticker,
+        "quote_ticker": quote,
+        "currency": currency,
+        "quantity": quantity,
+        "close_native": None,
+        "close_usd": None,
+        "market_value_usd": None,
+        "priced_at": None,
+        "sessions": None,
+        "returns_used": None,
+        "first_session": None,
+        "last_session": None,
+        "fx_sessions_dropped": None,
+        "fx_dates_dropped": None,
+        "degraded_reason": reason,
+    }
+
+
+def _null_garch(reason: str, sessions_used: int) -> dict[str, Any]:
+    """Bloc GARCH entièrement `null` pour un ticker. Aucun champ partiel."""
+    return {
+        "volatility": {"daily_pct": None, "annualized_pct": None},
+        "omega": None,
+        "alpha": None,
+        "beta": None,
+        "persistence": None,
+        "mu": None,
+        "variance_h1": None,
+        "last_shock_squared": None,
+        "last_variance": None,
+        "unconditional_annualized_pct": None,
+        "convergence_flag": None,
+        "sessions_used": sessions_used,
+        "degraded_reason": reason,
+    }

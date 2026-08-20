@@ -19,7 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import CACHE_TTL
 from app.db.models import Transaction
-from app.services.fx import FXService
+from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.portfolio_engine import compute_positions
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.yfinance_service import YFinanceService
@@ -156,7 +156,13 @@ class PortfolioService:
         transactions = await self._load_transactions(db)
         computed = compute_positions(transactions)
 
-        eurusd = await self.fx.get_eurusd_rate_current()
+        # Snapshot plutôt que taux nu : même valeur, plus son horodatage.
+        # `/summary` valorise au marché du jour et doit pouvoir dire de quand
+        # date ce marché — comme il le fait déjà ligne par ligne pour les prix
+        # via `price_priced_at` depuis la PR #32.
+        fx_snapshot = await self.fx.get_eurusd_snapshot()
+        eurusd = fx_snapshot.get("rate")
+        fx_as_of = fx_snapshot.get("as_of")
         usd_to_eur_now = FXService.usd_to_eur_rate(eurusd)
 
         open_positions: list[dict[str, Any]] = []
@@ -303,6 +309,12 @@ class PortfolioService:
             "base_currency": "EUR",
             "shape_version": SUMMARY_SHAPE_VERSION,
             "fx_rate_eurusd": eurusd,
+            # Provenance du change, additive : `fx_rate_eurusd` ne bouge pas.
+            # `/portfolio/risk` expose les deux MÊMES champs pour sa source à
+            # lui (ECB). Les deux taux diffèrent, c'est voulu, et c'est
+            # désormais lisible dans les payloads plutôt que déductible.
+            "fx_source": FX_SOURCE_YFINANCE,
+            "fx_as_of": fx_as_of,
             # Copie : la constante est partagée par toutes les réponses, elle
             # ne doit pas pouvoir être mutée par un consommateur en aval.
             "pricing": dict(_PRICING),

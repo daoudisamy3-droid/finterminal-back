@@ -63,11 +63,25 @@ logger = logging.getLogger(__name__)
 # déjà écrite continuerait de servir 0,9999999999999999 jusqu'à la séance
 # suivante, et le correctif ne serait pas vérifiable au déploiement. La version
 # de clé invalide un payload périmé, que ce soit sa forme ou son contenu.
-PORTFOLIO_SHAPE_VERSION = "v2"
+# v3 : ajout de `fx_source` et `fx_as_of`. Le bump n'est PAS optionnel — cette
+# constante entre dans la clé de cache (`build_portfolio_risk_cache_key`) et le
+# payload est caché 7 jours. Sans lui, tout portefeuille déjà chaud servirait
+# l'ancienne forme, sans les deux champs, jusqu'à expiration : exactement le
+# défaut des PR #18/#19, documenté dans CLAUDE.md.
+#
+# `/portfolio/summary` reçoit les deux mêmes champs SANS bump, et ce n'est pas
+# une incohérence : son payload n'est pas caché (`SUMMARY_SHAPE_VERSION`
+# n'entre dans aucune clé), il est reconstruit à chaque appel.
+PORTFOLIO_SHAPE_VERSION = "v3"
 # Inchangé : la volatilité par ticker ne porte pas de matrice de corrélation.
 # Bumper les deux prétendrait que ce payload-là a changé (cf. commentaire
 # ci-dessus : une version par payload, jamais une pour deux).
 TICKER_VOLATILITY_SHAPE_VERSION = "v1"
+
+# Source de change de CE module. `/portfolio/summary` sert
+# `FX_SOURCE_YFINANCE` sous le même nom de champ — deux endpoints, deux
+# sources, un seul vocabulaire.
+FX_SOURCE_ECB = "ECB"
 
 LOOKBACK_PERIOD = "5y"
 ANNUALIZATION_FACTOR = 252
@@ -815,6 +829,24 @@ class RiskService:
                 ),
                 "available": eurusd is not None,
             },
+            # Provenance du change, mêmes noms et même format qu'en
+            # `/portfolio/summary`, pour que les deux payloads se comparent
+            # sans traduction. Le champ `fx.source` ci-dessus reste, il décrit
+            # le bloc ; `fx_source` est le champ partagé entre les deux
+            # endpoints.
+            #
+            # `fx_as_of` est la date du DERNIER FIXING RÉELLEMENT PRÉSENT dans
+            # la série, pas `as_of` ni la date du jour. L'ECB ne publie pas les
+            # week-ends ni les jours fériés TARGET : un `as_of` au samedi
+            # convertirait par le fixing du vendredi, et afficher la date du
+            # samedi laisserait croire à un fixing qui n'existe pas. Ce que
+            # dit ce champ est vérifiable dans la série ECB.
+            #
+            # `null` quand aucun taux n'a été chargé — ce qui est le cas
+            # normal d'un portefeuille 100 % USD, où aucune conversion n'a
+            # lieu. Jamais une date par défaut.
+            "fx_source": FX_SOURCE_ECB,
+            "fx_as_of": max(eurusd) if eurusd else None,
             "positions": rows,
             "portfolio": portfolio,
             "garch": garch,

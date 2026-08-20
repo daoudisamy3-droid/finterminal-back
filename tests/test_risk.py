@@ -482,3 +482,73 @@ def test_fingerprint_ignores_order_and_prices():
         {"ticker": "EOG", "currency": "USD", "quantity_held": 1.0, "pru": 1.0},
     ]
     assert positions_fingerprint(left) == positions_fingerprint(right)
+
+
+# --- Provenance du change : deux sources assumées, toutes deux nommées -------
+
+
+def test_risk_names_its_fx_source_and_dates_the_fixing_it_used():
+    """`/risk` convertit au fixing ECB, et dit lequel.
+
+    Décision actée : `/summary` (spot yfinance) et `/risk` (fixing ECB) gardent
+    chacun leur taux — deux questions différentes, pas un défaut. Les deux
+    payloads exposent désormais `fx_source` et `fx_as_of` sous les mêmes noms,
+    pour que l'écart se lise au lieu de se déduire.
+    """
+    payload = _assembled()
+    rates = _rates()
+
+    assert payload["fx_source"] == "ECB"
+    assert payload["fx_as_of"] == max(rates)
+    # Le bloc descriptif reste, il documente la source ; `fx_source` est le
+    # champ partagé avec `/summary`.
+    assert payload["fx"]["source"] == "ECB"
+
+
+def test_the_fixing_date_is_a_date_that_exists_in_the_series():
+    """Pas `as_of`, pas la date du jour : une date réellement publiée.
+
+    L'ECB ne publie ni le week-end ni les jours fériés TARGET. Un `as_of` au
+    samedi convertirait par le fixing du vendredi ; afficher le samedi
+    laisserait croire à un fixing qui n'existe pas. Ce champ est vérifiable
+    dans la série.
+    """
+    payload = _assembled()
+    rates = _rates()
+
+    assert payload["fx_as_of"] in rates
+    assert payload["fx_as_of"] <= payload["as_of"]
+
+
+def test_a_portfolio_without_any_fx_has_a_null_fixing_date():
+    """Aucun taux chargé -> `null`, jamais une date par défaut.
+
+    C'est le cas nominal d'un portefeuille 100 % USD : aucune conversion n'a
+    lieu, donc aucun fixing n'a été utilisé, donc il n'y a rien à dater.
+    """
+    service = RiskService(cache=FakeCache(), yfinance=None, ecb=None)
+    payload = service._assemble(
+        [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}],
+        ["EOG"],
+        [_closes("closes_EOG.json")],
+        None,
+        date(2026, 8, 19),
+    )
+
+    assert payload["fx_as_of"] is None
+    assert payload["fx_source"] == "ECB"
+    assert payload["fx"]["available"] is False
+
+
+def test_the_shape_bump_is_what_protects_the_seven_day_cache():
+    """`/risk` est caché 7 jours AVEC sa version de forme dans la clé.
+
+    Ajouter deux champs sans bumper aurait servi l'ancienne forme à tout
+    portefeuille déjà chaud jusqu'à expiration — le défaut des PR #18/#19.
+    `/summary`, lui, n'est pas caché et n'a pas eu à bumper : la règle est
+    « bumper quand la version protège un cache », pas « bumper à chaque
+    champ ».
+    """
+    assert PORTFOLIO_SHAPE_VERSION == "v3"
+    positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
+    assert "V3" in build_cache_key(positions, date(2026, 8, 19)).split(":")

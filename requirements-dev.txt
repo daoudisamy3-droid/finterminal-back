@@ -1,0 +1,8 @@
+# Dépendances de développement. L'image de production installe
+# `requirements.txt` seul : un outil de test n'a pas à être installable depuis
+# le conteneur qui sert les requêtes.
+#
+#   pip install -r requirements-dev.txt && pytest
+-r requirements.txt
+
+pytest>=8.0

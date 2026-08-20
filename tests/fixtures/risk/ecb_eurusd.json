@@ -2,7 +2,7 @@
  "series": "EXR.D.USD.EUR.SP00.A",
  "source": "ECB",
  "start": "2021-08-18",
- "cutoff": "2026-08-19",
+ "cutoff": "2026-08-20",
  "extracted_at": "2026-08-19T23:46:19+00:00",
  "rates": {
   "2021-08-18": 1.1723,
@@ -1286,6 +1286,8 @@
   "2026-08-14": 1.1567,
   "2026-08-17": 1.1593,
   "2026-08-18": 1.1576,
-  "2026-08-19": 1.1605
- }
+  "2026-08-19": 1.1605,
+  "2026-08-20": 1.1681
+ },
+ "note": "La serie va DELIBEREMENT au-dela de l as_of du payload assemble (2026-08-19). C est le regime reel de la prod : les taux ECB sont charges jusqu a , tandis que l as_of du payload est borne par l intersection des series de prix. Un fixture qui s arretait a l as_of rendait vrai par construction le test  — un faux vert, corrige au chantier 5b. Le taux du 2026-08-20 (1.1681) est le fixing ECB reel, releve sur data-api.ecb.europa.eu le 2026-08-20."
 }

@@ -1,4 +1,4 @@
-"""Clé partagée d'accès, étape 1 : on OBSERVE, on ne rejette pas.
+"""Clé partagée d'accès : le contrôle, ses exemptions, et son observabilité.
 
 Le fait qui a ouvert ce chantier, mesuré le 2026-08-20 contre la production :
 
@@ -10,10 +10,20 @@ Aucun en-tête envoyé, portefeuille nominatif servi. `grep` sur `app/` ne
 trouvait aucune dépendance d'authentification : l'API était ouverte, mutations
 comprises.
 
-Ce fichier verrouille l'étape d'OBSERVATION. Le middleware lit l'en-tête,
-journalise ce qu'il voit, et **laisse passer dans tous les cas**. Exiger
-l'en-tête avant que le front ne l'envoie mettrait l'application hors service
-entre deux déploiements ; le rejet en 401 arrive une fois le front à jour.
+Le chantier s'est déployé en trois temps, et l'ordre était une contrainte de
+sûreté : le back a d'abord ACCEPTÉ l'en-tête sans l'exiger, le front s'est mis
+à l'ENVOYER, puis le back l'a EXIGÉ. Inverser les deux derniers aurait mis
+l'application hors service entre deux déploiements.
+
+Ce fichier verrouille l'état final : **401 quand l'en-tête manque ou qu'il est
+faux**, et trois cas où rien n'est rejeté — clé non configurée, préflight
+`OPTIONS`, chemin exempté.
+
+Le troisième sujet du fichier est l'observabilité de la bascule. Sans clé
+configurée, le middleware est inerte ; or de l'extérieur, « clé posée, tout le
+monde l'envoie » et « clé jamais posée, contrôle éteint » servent tous deux
+200. `/api/v1/health` porte donc deux booléens qui tranchent — et jamais la
+valeur de la clé.
 
 Le second sujet du fichier est le CORS. L'ancienne configuration
 (`allow_origins=["*"]` + `allow_credentials=True`) passait pour inoffensive au
@@ -40,6 +50,26 @@ from starlette.testclient import TestClient
 
 from app.middleware import EXEMPT_PATHS, SharedKeyMiddleware
 
+@pytest.fixture(autouse=True)
+def _no_postgres(monkeypatch: pytest.MonkeyPatch):
+    """Neutralise le moteur Postgres pour toute la durée du fichier.
+
+    `/api/v1/health` sonde la base, et ces tests-là parlent de contrôle
+    d'accès, pas de Postgres. Sans ce garde-fou, le `TestClient` ouvre une
+    connexion asyncpg sur SA boucle d'événements puis la referme : la
+    connexion survit dans le pool du moteur GLOBAL, attachée à une boucle
+    morte, et fait tomber au SETUP les tests de `test_universe_endpoints`
+    exécutés plus tard dans le même processus. Mesuré : 38 erreurs, toutes
+    en `RuntimeError: Event loop is closed`, et aucune dans ce fichier-ci.
+
+    Un test qui casse un autre fichier est pire qu'un test manquant : le
+    diagnostic pointe l'innocent.
+    """
+    import app.routes.health as health_module
+
+    monkeypatch.setattr(health_module, "engine", None)
+
+
 KEY = "cle-de-test-suffisamment-longue-pour-etre-realiste"
 HEADER = "X-FinTerminal-Key"
 ORIGIN_ALLOWED = "https://finterminal-front-production.up.railway.app"
@@ -54,6 +84,13 @@ def _app(expected_key: str | None = KEY, cors_origins: list[str] | None = None):
     contenu de chaque middleware pris isolément.
     """
     app = FastAPI()
+
+    # Le VRAI routeur health : c'est son bloc `access_control` qu'on teste,
+    # pas une imitation. Il fonctionne isolé — `engine` vaut None hors prod et
+    # les services absents d'`app.state` sont lus par `getattr(..., None)`.
+    from app.routes.health import router as health_router
+
+    app.include_router(health_router)
 
     @app.get("/health")
     async def health() -> dict:
@@ -80,52 +117,82 @@ def _app(expected_key: str | None = KEY, cors_origins: list[str] | None = None):
     return TestClient(app)
 
 
-# --- Étape 1 : rien n'est rejeté ---------------------------------------------
+# --- La porte : ce qui passe et ce qui ne passe pas --------------------------
 
 
-def test_a_request_without_the_header_is_still_served():
-    """L'invariant de cette étape, et la raison d'être des trois PRs.
+def test_a_request_without_the_header_is_rejected():
+    """Le point d'arrivée du chantier.
 
-    Tant que le front n'envoie pas l'en-tête, rejeter reviendrait à couper
-    l'application. Le contrôle observe d'abord.
+    Le corps est plat et étiqueté comme les autres erreurs du dépôt
+    (`out_of_coverage`, `data_unavailable`) : une machine lit `error`, un
+    humain lit `detail`.
     """
     response = _app().get("/api/v1/portfolio/transactions")
+
+    assert response.status_code == 401
+    assert response.json()["error"] == "unauthorized"
+    assert HEADER in response.json()["detail"]
+
+
+def test_a_request_with_a_wrong_header_is_rejected():
+    response = _app().get(
+        "/api/v1/portfolio/transactions", headers={HEADER: "pas-la-bonne"}
+    )
+
+    assert response.status_code == 401
+
+
+def test_a_request_with_the_right_header_is_served():
+    response = _app().get("/api/v1/portfolio/transactions", headers={HEADER: KEY})
 
     assert response.status_code == 200
     assert response.json() == [{"id": 1, "ticker": "CRWD"}]
 
 
-def test_a_request_with_a_wrong_header_is_still_served():
-    response = _app().get(
-        "/api/v1/portfolio/transactions", headers={HEADER: "pas-la-bonne"}
-    )
+def test_a_mutation_without_the_header_is_rejected_too():
+    """Le point de départ du chantier : les mutations étaient ouvertes.
 
-    assert response.status_code == 200
-
-
-def test_a_request_with_the_right_header_is_served_too():
-    response = _app().get("/api/v1/portfolio/transactions", headers={HEADER: KEY})
-
-    assert response.status_code == 200
-
-
-def test_a_mutation_without_the_header_is_still_served_at_this_stage():
-    """Dit explicitement ce que l'étape 1 NE protège pas encore.
-
-    Les mutations restent ouvertes jusqu'à l'étape 3. Le noter ici évite de
-    lire la suite de tests verte comme une preuve que la porte est fermée.
+    `POST`, `PUT` et `DELETE` sur `/transactions` écrivent dans la seule table
+    non reconstructible du dépôt, et n'importe qui pouvait les appeler.
     """
-    assert _app().post("/api/v1/portfolio/transactions").status_code == 200
+    assert _app().post("/api/v1/portfolio/transactions").status_code == 401
+
+
+def test_the_rejection_never_repeats_the_key_it_received():
+    """Le corps de la réponse ne doit rien apprendre sur la clé attendue."""
+    presented = "une-cle-qui-ne-doit-pas-etre-renvoyee"
+    body = _app().get(
+        "/api/v1/portfolio/transactions", headers={HEADER: presented}
+    ).text
+
+    assert presented not in body
+    assert KEY not in body
+
+
+def test_the_body_does_not_say_which_of_the_two_failures_it_was():
+    """`detail` ne tranche pas entre absente et invalide — le JOURNAL, si.
+
+    Ce n'est pas de la prudence contre un attaquant, qui sait ce qu'il a
+    envoyé. C'est que la distinction sert à diagnostiquer un CLIENT, et qu'un
+    client se diagnostique depuis les logs du serveur.
+    """
+    missing = _app().get("/api/v1/portfolio/transactions").json()["detail"]
+    wrong = _app().get(
+        "/api/v1/portfolio/transactions", headers={HEADER: "faux"}
+    ).json()["detail"]
+
+    assert missing == wrong
 
 
 # --- Ce que le journal doit dire ---------------------------------------------
 
 
 def test_a_missing_header_is_logged_as_a_warning(caplog: pytest.LogCaptureFixture):
-    """WARNING et pas INFO : c'est la seule mesure de QUI appelle l'API.
+    """WARNING et pas INFO : un appel rejeté doit se voir sans effort.
 
-    Avant de fermer la porte, il faut voir passer les appelants. Cette ligne
-    doit être visible dans les logs Railway sans baisser le niveau global.
+    C'est la ligne qui dira si un client légitime a été coupé par erreur, et
+    elle doit être visible dans les logs Railway sans baisser le niveau
+    global de journalisation.
     """
     with caplog.at_level(logging.WARNING, logger="app.middleware"):
         _app().get("/api/v1/portfolio/transactions")
@@ -173,12 +240,12 @@ def test_a_valid_header_is_not_logged_at_all(caplog: pytest.LogCaptureFixture):
 # --- Les trois exemptions ----------------------------------------------------
 
 
-def test_health_is_never_controlled(caplog: pytest.LogCaptureFixture):
-    """Exemption structurelle : c'est le healthcheck de Railway.
+def test_the_railway_healthcheck_is_never_controlled(caplog: pytest.LogCaptureFixture):
+    """Exemption structurelle : Railway ne peut pas joindre d'en-tête.
 
-    Railway ne peut pas y joindre d'en-tête, et un healthcheck qui échoue
-    fait redémarrer le service en boucle. À l'étape 3, cette exemption est ce
-    qui empêche le déploiement de se saborder lui-même.
+    Un healthcheck qui échoue fait redémarrer le service en boucle. Sans
+    cette exemption, le déploiement qui ferme la porte se saborderait
+    lui-même.
     """
     with caplog.at_level(logging.WARNING, logger="app.middleware"):
         response = _app().get("/health")
@@ -186,6 +253,19 @@ def test_health_is_never_controlled(caplog: pytest.LogCaptureFixture):
     assert response.status_code == 200
     assert caplog.records == []
     assert "/health" in EXEMPT_PATHS
+
+
+def test_the_api_health_endpoint_is_reachable_without_a_key():
+    """L'exemption qui rend la bascule vérifiable au lieu d'être un pari.
+
+    Sans clé configurée le middleware est inerte : de l'extérieur, « clé
+    posée, tout le monde l'envoie » et « clé jamais posée, contrôle éteint »
+    servent tous deux 200. Il faut un endroit joignable sans clé qui tranche.
+    """
+    response = _app().get("/api/v1/health")
+
+    assert response.status_code == 200
+    assert "/api/v1/health" in EXEMPT_PATHS
 
 
 def test_a_preflight_is_never_controlled(caplog: pytest.LogCaptureFixture):
@@ -224,12 +304,75 @@ def test_no_key_configured_disables_the_control_entirely(
     assert caplog.records == []
 
 
+# --- Ce que /api/v1/health rend mesurable ------------------------------------
+
+
+def test_health_says_the_control_is_configured():
+    """Le booléen qui distingue « porte fermée » de « contrôle éteint ».
+
+    Sans lui, un déploiement où la variable d'environnement aurait été
+    oubliée servirait 200 partout et se lirait comme un succès.
+    """
+    body = _app().get("/api/v1/health").json()
+
+    assert body["access_control"]["configured"] is True
+    assert body["access_control"]["request_authenticated"] is False
+
+
+def test_health_says_when_the_presented_key_is_valid():
+    """Permet de valider une clé sans provoquer un 401 sur un vrai endpoint."""
+    body = _app().get("/api/v1/health", headers={HEADER: KEY}).json()
+
+    assert body["access_control"]["request_authenticated"] is True
+
+
+def test_health_says_when_no_key_is_configured_at_all():
+    body = _app(expected_key=None).get("/api/v1/health").json()
+
+    assert body["access_control"]["configured"] is False
+    assert body["access_control"]["request_authenticated"] is False
+
+
+def test_health_never_leaks_the_key_or_any_fragment_of_it():
+    """Deux booléens, jamais la valeur — y compris un préfixe ou une longueur.
+
+    C'est la contrepartie de l'exemption : cet endpoint est joignable sans
+    clé, donc tout ce qu'il dit est public.
+    """
+    body = _app().get("/api/v1/health", headers={HEADER: KEY}).text
+
+    assert KEY not in body
+    assert KEY[:8] not in body
+
+
+def test_the_deep_probe_requires_a_valid_key():
+    """L'état est public, la sonde ne l'est pas.
+
+    `?deep=true` émet six appels sortants vers nos fournisseurs. Anonyme,
+    elle laisserait un inconnu consommer nos quotas.
+    """
+    assert _app().get("/api/v1/health?deep=true").status_code == 401
+
+
+def test_the_deep_probe_runs_with_a_valid_key():
+    response = _app().get("/api/v1/health?deep=true", headers={HEADER: KEY})
+
+    assert response.status_code == 200
+    assert "deep_checks" in response.json()
+
+
+def test_the_deep_probe_stays_open_when_no_key_is_configured():
+    """Dégradation gracieuse jusqu'au bout : sans clé, rien ne se ferme."""
+    assert _app(expected_key=None).get("/api/v1/health?deep=true").status_code == 200
+
+
 # --- CORS --------------------------------------------------------------------
 
 
 def test_the_allowed_origin_gets_its_cors_header():
     response = _app().get(
-        "/api/v1/portfolio/transactions", headers={"Origin": ORIGIN_ALLOWED}
+        "/api/v1/portfolio/transactions",
+        headers={"Origin": ORIGIN_ALLOWED, HEADER: KEY},
     )
 
     assert response.status_code == 200
@@ -245,7 +388,8 @@ def test_an_unknown_origin_gets_no_cors_header():
     à côté.
     """
     response = _app().get(
-        "/api/v1/portfolio/transactions", headers={"Origin": ORIGIN_REJECTED}
+        "/api/v1/portfolio/transactions",
+        headers={"Origin": ORIGIN_REJECTED, HEADER: KEY},
     )
 
     assert "access-control-allow-origin" not in response.headers
@@ -285,13 +429,30 @@ def test_the_preflight_announces_the_custom_header():
     assert HEADER.lower() in allowed
 
 
+def test_the_401_still_carries_the_cors_header_for_the_front():
+    """La raison d'être de l'ordre des middlewares, vérifiée sur le 401.
+
+    `CORSMiddleware` enveloppe le contrôle de clé. À l'intérieur, ce 401
+    sortirait sans en-tête CORS et le navigateur l'afficherait comme une
+    erreur CORS — en envoyant chercher la panne au mauvais endroit, sur une
+    clé mal recopiée.
+    """
+    response = _app().get(
+        "/api/v1/portfolio/transactions", headers={"Origin": ORIGIN_ALLOWED}
+    )
+
+    assert response.status_code == 401
+    assert response.headers["access-control-allow-origin"] == ORIGIN_ALLOWED
+
+
 def test_credentials_are_no_longer_advertised():
     """Le front n'envoie aucun cookie — vérifié, aucun `withCredentials`.
 
     Les autoriser n'apportait rien et élargissait la surface.
     """
     response = _app().get(
-        "/api/v1/portfolio/transactions", headers={"Origin": ORIGIN_ALLOWED}
+        "/api/v1/portfolio/transactions",
+        headers={"Origin": ORIGIN_ALLOWED, HEADER: KEY},
     )
 
     assert "access-control-allow-credentials" not in response.headers

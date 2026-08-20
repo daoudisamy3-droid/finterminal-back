@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from typing import Any, Callable
 
 import yfinance as yf
@@ -23,6 +24,11 @@ from app.exceptions import (
 from app.services import markets_enrichment
 
 logger = logging.getLogger(__name__)
+
+# `Response.raise_for_status` de curl_cffi : `HTTP Error {code}: {raison}`.
+# Ancré sur trois chiffres pour ne pas capturer un nombre qui traînerait dans
+# un message — et confronté au type de l'exception, cf. `_http_status`.
+_HTTP_STATUS_RE = re.compile(r"HTTP Error (\d{3})")
 
 
 def _stringify_keys(obj: Any) -> Any:
@@ -144,7 +150,60 @@ class YFinanceService:
             pass
 
     @staticmethod
-    def _classify_error(e: Exception) -> Exception:
+    def _http_status(e: Exception) -> int | None:
+        """Remonte la chaîne d'exceptions et rend le code HTTP de curl_cffi.
+
+        Pourquoi il faut creuser au lieu de lire `str(e)` : sur un symbole
+        inconnu, yfinance **plante dans son propre gestionnaire d'erreur**.
+        `_fetch` rattrape l'HTTPError puis fait `e.response.text` alors que
+        `raise_for_status` n'attache jamais de `response` — d'où un
+        `AttributeError("'NoneType' object has no attribute 'text'")` qui
+        masque complètement la cause.
+
+        Ce message est le MÊME pour 404, 500, 502, 503, 429 et 401 (mesuré).
+        Le lire pour en déduire « ticker introuvable » transformerait chaque
+        panne Yahoo en faux 404 — pire que le 503 qu'on corrige. Le code de
+        statut, lui, ne survit que dans `__context__`, sous la forme
+        `HTTP Error {code}: {raison}` produite par `Response.raise_for_status`
+        de curl_cffi — une chaîne de la LIBRAIRIE, pas de Yahoo.
+
+        On exige donc le type `curl_cffi HTTPError` en plus du motif : un
+        message qui ressemblerait à un statut sans en être un ne passe pas.
+        Chaîne non reconnue -> `None` -> l'ancien comportement s'applique.
+        """
+        node: BaseException | None = e
+        seen: set[int] = set()
+        for _ in range(10):
+            if node is None or id(node) in seen:
+                break
+            seen.add(id(node))
+            if isinstance(node, curl_requests.exceptions.HTTPError):
+                found = _HTTP_STATUS_RE.search(str(node))
+                if found:
+                    return int(found.group(1))
+            node = node.__context__ or node.__cause__
+        return None
+
+    @classmethod
+    def _classify_error(cls, e: Exception) -> Exception:
+        # Le statut HTTP d'abord : c'est une mesure, pas une heuristique de
+        # sous-chaîne. Les tests de message ci-dessous restent en second.
+        status = cls._http_status(e)
+        if status == 404:
+            # Yahoo répond 404 sur `quoteSummary/{symbole}` pour un symbole
+            # qu'il ne connaît pas. Loggé en WARNING à dessein : si Yahoo
+            # déplaçait un jour la route, TOUS les tickers tomberaient ici et
+            # le flot de warnings le dirait — un 404 en masse est un symptôme,
+            # pas une routine.
+            logger.warning("yfinance : HTTP 404 -> ticker traité comme introuvable")
+            return TickerNotFoundError()
+        if status == 429:
+            return RateLimitError("yfinance")
+        if status is not None:
+            # 5xx, 401, 403… : la source est en panne ou nous refuse. Surtout
+            # PAS un 404 — le ticker n'est pas en cause.
+            return SourceUnavailableError("yfinance", f"HTTP {status} ({e})")
+
         msg = str(e)
         msg_lower = msg.lower()
         if (
@@ -160,6 +219,9 @@ class YFinanceService:
             or "no data found" in msg_lower
         ):
             return TickerNotFoundError()
+        # Panne réseau (DNSError, ConnectionError, Timeout de curl_cffi) : pas
+        # d'HTTPError dans la chaîne, donc pas de statut, donc 503. C'est la
+        # branche qui garantit qu'une coupure ne devient jamais un 404.
         return SourceUnavailableError("yfinance", msg)
 
     async def _safe_call(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:

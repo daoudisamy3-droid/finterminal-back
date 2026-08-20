@@ -1,0 +1,37 @@
+{
+ "_meta": {
+  "symbol": "EOG",
+  "captured_at": "2026-08-20T12:11:04.617072+00:00",
+  "how": "yfinance .info reel, restreint aux cles lues par yfinance_quote_to_fmp et _yf_ratios",
+  "source": "yfinance/Yahoo quoteSummary"
+ },
+ "info": {
+  "symbol": "EOG",
+  "shortName": "EOG Resources, Inc.",
+  "longName": "EOG Resources, Inc.",
+  "regularMarketPrice": 149.48,
+  "currentPrice": 149.48,
+  "regularMarketTime": 1787169603,
+  "marketState": "PRE",
+  "regularMarketChangePercent": 0.524545,
+  "regularMarketChange": 0.779999,
+  "dayLow": 148.75,
+  "dayHigh": 151.53,
+  "fiftyTwoWeekHigh": 151.87,
+  "fiftyTwoWeekLow": 101.59,
+  "marketCap": 79617310720,
+  "volume": 2515220,
+  "regularMarketVolume": 2515220,
+  "averageVolume": 3434109,
+  "open": 149.86,
+  "regularMarketOpen": 149.86,
+  "previousClose": 148.7,
+  "regularMarketPreviousClose": 148.7,
+  "currency": "USD",
+  "exchangeTimezoneName": "America/New_York",
+  "trailingPE": 11.569659,
+  "priceToBook": 2.5866961,
+  "dividendYield": 2.73,
+  "beta": 0.278
+ }
+}

@@ -227,7 +227,12 @@ async def get_quote(
         return await fmp.get_quote(symbol)
 
     async def _yf() -> Any:
-        info = await yfsvc.get_info(symbol)
+        # `get_quote_snapshot` (TTL `quote`, 60 s), PAS `get_info` (TTL
+        # `profile`, 7 jours). Les deux servent le même `.info` ; sous la
+        # seconde clé, ce fallback servait une cotation vieille d'une semaine.
+        # Mesuré en prod le 20/08 : EOG à 142,61, la clôture du 14/08, pendant
+        # qu'AAPL passait par FMP — le fallback n'est pas un cas théorique.
+        info = await yfsvc.get_quote_snapshot(symbol)
         return normalize.yfinance_quote_to_fmp(info, symbol) or None
 
     async def _td() -> Any:
@@ -364,7 +369,13 @@ async def get_ratios(
     fmp, _, yfsvc = services
 
     async def _yf_ratios(s: str) -> dict[str, Any]:
-        info = await yfsvc.get_info(s)
+        # Cotation et non profil : la moitié de ces ratios se calcule à partir
+        # du prix (`trailingPE`, `priceToBook`, `priceToSalesTrailing12Months`,
+        # `dividendYield`). Sous le TTL `profile` ils vieillissaient avec lui —
+        # un PER d'il y a une semaine sur un titre qui a bougé de 10 % est faux,
+        # pas approximatif. Les ratios purement comptables du même blob ne
+        # perdent rien à être relus plus souvent.
+        info = await yfsvc.get_quote_snapshot(s)
         keys = [
             "trailingPE",
             "forwardPE",
@@ -903,17 +914,29 @@ async def get_all(
         )
 
     async def _quote() -> dict[str, Any]:
+        # Même correction qu'en /quote : la cotation se lit sous la clé
+        # `quote`, jamais sous `profile`.
         return await try_sources(
             symbol,
             "quote",
-            {"fmp": lambda s: fmp.get_quote(s), "edgar": None, "yfinance": lambda s: yfsvc.get_info(s)},
+            {
+                "fmp": lambda s: fmp.get_quote(s),
+                "edgar": None,
+                "yfinance": lambda s: yfsvc.get_quote_snapshot(s),
+            },
         )
 
     async def _ratios() -> dict[str, Any]:
         return await try_sources(
             symbol,
             "ratios",
-            {"fmp": lambda s: fmp.get_ratios(s), "edgar": None, "yfinance": lambda s: yfsvc.get_info(s)},
+            # Même famille que `/ratios` ci-dessus, donc même clé : sinon les
+            # deux endpoints serviraient le même PER à deux fraîcheurs.
+            {
+                "fmp": lambda s: fmp.get_ratios(s),
+                "edgar": None,
+                "yfinance": lambda s: yfsvc.get_quote_snapshot(s),
+            },
         )
 
     async def _news() -> dict[str, Any]:

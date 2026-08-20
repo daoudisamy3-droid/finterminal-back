@@ -1,0 +1,37 @@
+{
+ "_meta": {
+  "symbol": "RIO",
+  "captured_at": "2026-08-20T12:11:04.973363+00:00",
+  "how": "yfinance .info reel, restreint aux cles lues par yfinance_quote_to_fmp et _yf_ratios",
+  "source": "yfinance/Yahoo quoteSummary"
+ },
+ "info": {
+  "symbol": "RIO",
+  "shortName": "Rio Tinto Plc",
+  "longName": "Rio Tinto Group",
+  "regularMarketPrice": 100.44,
+  "currentPrice": 100.44,
+  "regularMarketTime": 1787169602,
+  "marketState": "PRE",
+  "regularMarketChangePercent": 3.87837,
+  "regularMarketChange": 3.75,
+  "dayLow": 98.82,
+  "dayHigh": 100.98,
+  "fiftyTwoWeekHigh": 112.58,
+  "fiftyTwoWeekLow": 60.59,
+  "marketCap": 163406200832,
+  "volume": 2913965,
+  "regularMarketVolume": 2913965,
+  "averageVolume": 2696114,
+  "open": 99.63,
+  "regularMarketOpen": 99.63,
+  "previousClose": 96.69,
+  "regularMarketPreviousClose": 96.69,
+  "currency": "USD",
+  "exchangeTimezoneName": "America/New_York",
+  "trailingPE": 13.609756,
+  "priceToBook": 2.4945362,
+  "dividendYield": 4.63,
+  "beta": 0.658
+ }
+}

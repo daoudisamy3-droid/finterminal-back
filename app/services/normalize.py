@@ -3,6 +3,14 @@
 Objectif : les endpoints migrés (news, quote, earnings-calendar) renvoient
 EXACTEMENT la même structure JSON quelle que soit la source qui a répondu,
 pour que le front ne voie aucune différence.
+
+Une seule dérogation, additive et documentée : le quote yfinance porte trois
+clés de datation en plus du contrat FMP (`priced_at`, `market_state`,
+`price_source`, cf. `_YF_QUOTE_DATING_KEYS`). Elles n'enlèvent ni ne renomment
+rien — le front lit les mêmes champs qu'avant. La règle qu'elles servent prime
+ici sur l'uniformité : un prix servi par un fallback doit pouvoir être daté,
+sinon rien ne distingue une cotation de l'instant d'une clôture d'il y a une
+semaine. Aligner le chemin FMP sur la même datation reste à faire.
 """
 
 from __future__ import annotations
@@ -43,15 +51,43 @@ def finnhub_news_to_fmp(items: list[dict] | None, symbol: str) -> list[dict]:
     return out
 
 
+# Champs de datation ajoutés au quote yfinance, mêmes noms que dans
+# `/portfolio/summary`. Ils ne viennent PAS de FMP : ce sont trois clés en plus
+# du contrat FMP, additives, jamais en remplacement. Le front lit `price` comme
+# avant ; qui veut savoir de quand date ce prix a désormais de quoi répondre.
+#
+# Raison d'être : la chaîne quote tombe réellement sur yfinance en prod (mesuré
+# le 20/08 — EOG et RIO servis par le fallback pendant qu'AAPL passait par FMP)
+# et ce fallback servait un prix sans aucune indication d'âge. Un prix nu est
+# exactement ce qui a permis au bug de fraîcheur de la PR #32 de vivre une
+# semaine sans être vu.
+_YF_QUOTE_DATING_KEYS = ("priced_at", "market_state", "price_source")
+
+
 def yfinance_quote_to_fmp(info: dict | None, symbol: str) -> list[dict]:
-    """Mappe un .info yfinance vers le format FMP quote (liste à 1 objet)."""
+    """Mappe un .info yfinance vers le format FMP quote (liste à 1 objet).
+
+    Format FMP préservé à l'identique, plus les trois clés de datation
+    (`priced_at`, `market_state`, `price_source`) — cf. `_YF_QUOTE_DATING_KEYS`.
+    """
     if not info:
         return []
+    # `regularMarketPrice` d'abord : c'est lui que date `regularMarketTime`.
+    # Même arbitrage que `portfolio_service._get_quote` — servir un prix qu'on
+    # ne sait pas dater est précisément ce qu'on corrige.
+    price = info.get("regularMarketPrice")
+    price_source = "regularMarketPrice"
+    if not price:
+        price = info.get("currentPrice")
+        price_source = "currentPrice" if price else None
     return [
         {
             "symbol": symbol,
             "name": info.get("shortName") or info.get("longName"),
-            "price": info.get("currentPrice") or info.get("regularMarketPrice"),
+            "price": price,
+            "priced_at": _iso_from_unix(info.get("regularMarketTime")) if price else None,
+            "market_state": info.get("marketState"),
+            "price_source": price_source,
             "changePercentage": info.get("regularMarketChangePercent"),
             "change": info.get("regularMarketChange"),
             "dayLow": info.get("dayLow"),

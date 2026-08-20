@@ -1,0 +1,14 @@
+{
+ "_meta": {
+  "symbol": "RIO",
+  "captured_at": "2026-08-20T14:55:00+00:00",
+  "how": "idem EOG, second ticker international servi par le fallback",
+  "source": "yfinance .info"
+ },
+ "payload": {
+  "targetMeanPrice": 105.85375,
+  "targetHighPrice": 125.0,
+  "targetLowPrice": 88.0,
+  "numberOfAnalystOpinions": 8
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "_meta": {
+  "symbol": "AAPL",
+  "captured_at": "2026-08-20T14:55:00+00:00",
+  "how": "GET /api/v1/ticker/AAPL/price-target en prod (source=fmp) — la route sert le payload FMP brut, donc ceci EST la reponse de /stable/price-target-consensus",
+  "source": "FMP /stable/price-target-consensus"
+ },
+ "payload": [
+  {
+   "symbol": "AAPL",
+   "targetHigh": 400,
+   "targetLow": 245,
+   "targetConsensus": 340.72,
+   "targetMedian": 360
+  }
+ ]
+}

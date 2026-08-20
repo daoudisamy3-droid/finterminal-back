@@ -38,7 +38,7 @@ from app.models.universe import (
     PeersResponse,
     read_snapshot,
 )
-from app.routing import is_us_ticker, try_sources, try_sources_chain
+from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
 from app.services import normalize, short_interest
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
@@ -417,16 +417,126 @@ async def get_ratios(
 async def get_analyst_estimates(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> Any:
+    """Estimations d'analystes : PRÉVISIONS DE CHIFFRES, FMP seul.
+
+    `revenueLow/Avg/High`, `epsAvg`, `ebitdaAvg`, `netIncomeAvg`… par exercice.
+
+    **Le fallback yfinance a été retiré, et ce n'était pas un fallback.** Il
+    servait `.recommendations`, c'est-à-dire un COMPTAGE D'AVIS
+    (`{period, strongBuy, buy, hold, sell, strongSell}`), sous une famille qui
+    promet des prévisions. Mesuré en prod : `/ticker/AAPL/analyst-estimates`
+    rendait 10 lignes prévisionnelles et `/ticker/EOG/analyst-estimates` 4
+    lignes de sondage — deux données différentes sous un même nom de famille,
+    que le front devait distinguer en reniflant la forme
+    (`isYFRecommendations` dans `tickerData.js`).
+
+    Le comptage a désormais sa propre famille, `/recommendations`, où il est
+    servi pour ce qu'il est. Un normalizer était impossible ici : traduire un
+    comptage en prévisions reviendrait à fabriquer des chiffres d'affaires à
+    partir d'un vote.
+
+    FMP absent ou sans couverture -> **404 `data_unavailable`**, même étiquette
+    machine que `/peers` sur un symbole hors univers. Pas 503 : la source n'est
+    pas en panne, elle ne couvre pas ce titre — et le front retenterait trois
+    fois pour une réponse qui ne changera pas. Pas non plus un 200 avec `[]` :
+    l'appelant doit pouvoir distinguer « pas de couverture » de « couverture
+    vide », et `/recommendations` est l'alternative à lui indiquer.
+    """
+    symbol_u = symbol.upper()
+    fmp, _, _ = services
+
+    def _no_coverage() -> JSONResponse:
+        return JSONResponse(
+            status_code=404,
+            content=ErrorResponse(
+                error="data_unavailable",
+                detail=(
+                    f"Aucune estimation d'analystes pour {symbol_u} "
+                    "(source fmp). Les recommandations d'analystes, elles, "
+                    f"sont servies par /api/v1/ticker/{symbol_u}/recommendations."
+                ),
+                symbol=symbol_u,
+            ).model_dump(),
+        )
+
+    # Appel direct plutôt que `_route`, pour ne PAS confondre deux causes que
+    # `try_sources` agrège : « FMP ne couvre pas ce titre » (404) et « FMP est
+    # en panne » (503). Les traiter pareil ferait annoncer une absence
+    # définitive pendant une coupure passagère — exactement l'erreur que la
+    # gate `out_of_coverage` prend soin d'éviter dans l'autre sens.
+    if "fmp" not in get_data_sources(symbol_u).get("analyst_estimates", []):
+        # Ticker non-US : plan vide. FMP ne publie pas d'estimations hors US.
+        return _no_coverage()
+
+    try:
+        data = await fmp.get_analyst_estimates(symbol_u)
+    except (TickerNotFoundError, DataIncompleteError):
+        return _no_coverage()
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning("analyst-estimates %s : FMP indisponible (%s)", symbol_u, e)
+        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+
+    return {
+        "source": "fmp",
+        "data": data,
+        "symbol": symbol_u,
+        "family": "analyst_estimates",
+    }
+
+
+@router.get("/{symbol}/recommendations")
+async def get_recommendations(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Estimations d'analystes."""
+    """Comptage d'avis d'analystes par période.
+
+    Contrat : liste de `{period, strongBuy, buy, hold, sell, strongSell}`.
+
+    **Famille nouvelle, et elle existe parce qu'elle n'est PAS
+    `analyst_estimates`.** Ce comptage était jusqu'ici servi en fallback de
+    l'endpoint des estimations, qui promet des prévisions de chiffres. Deux
+    données différentes sous un même nom : le front devait renifler la forme
+    pour savoir laquelle il tenait. Un normalizer était hors de question —
+    traduire un vote en chiffre d'affaires prévisionnel reviendrait à
+    l'inventer. On sépare, donc.
+
+    **yfinance est primaire, contre l'ordre habituel du dépôt, et c'est
+    mesuré.** Il couvre AAPL, EOG et RIO avec ses 4 périodes natives
+    (`0m`, `-1m`, `-2m`, `-3m`) ; FMP `grades-consensus` ne couvre qu'AAPL —
+    EOG et RIO rendent `[]` — et n'a qu'une seule période, sans date. La
+    source la plus riche et la mieux couverte passe devant.
+
+    Conséquence à connaître : la PROFONDEUR dépend de la source. 4 périodes
+    par yfinance, 1 par FMP. Elle ne se fabrique pas — recopier `0m` sur
+    `-1m`/`-2m`/`-3m` inventerait une stabilité que FMP n'a jamais mesurée.
+    `source` dit lequel des deux régimes l'appelant tient.
+
+    Aucune source ne répond -> **200 avec `data: []`**, jamais 503 : une
+    absence de couverture analyste est un fait, pas une panne.
+    """
+    symbol_u = symbol.upper()
     fmp, _, yfsvc = services
-    return await _route(
-        symbol,
-        "analyst_estimates",
-        fmp_func=lambda s: fmp.get_analyst_estimates(s),
-        edgar_func=None,
-        yf_func=lambda s: yfsvc.get_recommendations(s),
-    )
+
+    async def _yf() -> Any:
+        # Normalisation APRÈS le cache, comme pour le quote FMP (#36) et le
+        # price target (#37) : `get_recommendations` est caché sous le TTL
+        # `fundamentals` (7 jours) et stocke les enregistrements bruts, `index`
+        # compris. Normaliser en amont changerait la forme stockée et exigerait
+        # une version de clé ; en aval, les entrées déjà chaudes sortent au
+        # contrat dès le déploiement.
+        records = await yfsvc.get_recommendations(symbol_u)
+        return normalize.yfinance_recommendations_to_contract(records) or None
+
+    async def _fmp() -> Any:
+        payload = await fmp.get_grades_consensus(symbol_u)
+        return normalize.fmp_grades_to_recommendations(payload) or None
+
+    builders = {"yfinance": _yf, "fmp": _fmp}
+    plan = get_data_sources(symbol_u).get("recommendations", [])
+    sources = [(name, builders[name]) for name in plan if name in builders]
+    return await _route_chain(symbol_u, "recommendations", sources)
 
 
 @router.get("/{symbol}/earnings-surprises")
@@ -914,7 +1024,7 @@ async def get_all(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Tout-en-un : profile + quote + ratios + news en parallèle.
+    """Tout-en-un : profile + quote + ratios + news + recommendations en parallèle.
 
     Les erreurs partielles n'arrêtent pas la requête : elles sont signalées
     dans la clé `errors`.
@@ -941,14 +1051,46 @@ async def get_all(
     async def _quote() -> dict[str, Any]:
         # Même correction qu'en /quote : la cotation se lit sous la clé
         # `quote`, jamais sous `profile`.
+        #
+        # `fmp_quote_enrich` sur la branche FMP : c'était le point signalé en
+        # #36 et laissé hors périmètre. Sans lui, `/all` servait un prix nu
+        # (17 clés, aucune datation) là où `/quote` le datait depuis le même
+        # `timestamp` FMP.
+        #
+        # ATTENTION, ce bloc est une COPIE de la logique de `/quote`, pas un
+        # appel à celle-ci — cf. la note de la PR. Il reste un écart non
+        # corrigé ici : la branche yfinance ci-dessous rend le `.info` BRUT,
+        # sans passer par `yfinance_quote_to_fmp`. `/all` sert donc une forme
+        # de quote différente de `/quote` quand yfinance répond. Corriger les
+        # deux branches ensemble est un chantier à part.
+        async def _fmp_quote(s: str) -> Any:
+            return normalize.fmp_quote_enrich(await fmp.get_quote(s))
+
         return await try_sources(
             symbol,
             "quote",
             {
-                "fmp": lambda s: fmp.get_quote(s),
+                "fmp": _fmp_quote,
                 "edgar": None,
                 "yfinance": lambda s: yfsvc.get_quote_snapshot(s),
             },
+        )
+
+    async def _recommendations() -> dict[str, Any]:
+        """Comptage d'avis, même contrat et même ordre de sources que /recommendations."""
+        async def _yf(s: str) -> Any:
+            records = await yfsvc.get_recommendations(s)
+            return normalize.yfinance_recommendations_to_contract(records)
+
+        async def _fmp_grades(s: str) -> Any:
+            return normalize.fmp_grades_to_recommendations(
+                await fmp.get_grades_consensus(s)
+            )
+
+        return await try_sources(
+            symbol,
+            "recommendations",
+            {"fmp": _fmp_grades, "edgar": None, "yfinance": _yf},
         )
 
     async def _ratios() -> dict[str, Any]:
@@ -976,6 +1118,7 @@ async def get_all(
         _safe(_quote, "quote"),
         _safe(_ratios, "ratios"),
         _safe(_news, "news"),
+        _safe(_recommendations, "recommendations"),
     )
 
     payload: dict[str, Any] = {"symbol": symbol, "errors": []}

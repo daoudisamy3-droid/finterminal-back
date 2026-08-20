@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "symbol": "RIO",
+  "captured_at": "2026-08-20T15:25:00+00:00",
+  "how": "YFinanceService.get_recommendations(sym) en direct — sortie EXACTE du service, `index` compris (artefact de _df_to_records sur le RangeIndex)",
+  "source": "yfinance .recommendations",
+  "note": "4 periodes natives 0m/-1m/-2m/-3m. La cle `index` duplique la position dans la liste et ne fait pas partie du contrat."
+ },
+ "payload": [
+  {
+   "index": 0,
+   "period": "0m",
+   "strongBuy": 1,
+   "buy": 4,
+   "hold": 3,
+   "sell": 0,
+   "strongSell": 1
+  },
+  {
+   "index": 1,
+   "period": "-1m",
+   "strongBuy": 1,
+   "buy": 4,
+   "hold": 4,
+   "sell": 0,
+   "strongSell": 0
+  },
+  {
+   "index": 2,
+   "period": "-2m",
+   "strongBuy": 1,
+   "buy": 3,
+   "hold": 5,
+   "sell": 0,
+   "strongSell": 0
+  },
+  {
+   "index": 3,
+   "period": "-3m",
+   "strongBuy": 1,
+   "buy": 3,
+   "hold": 3,
+   "sell": 0,
+   "strongSell": 1
+  }
+ ]
+}

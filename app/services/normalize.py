@@ -368,3 +368,102 @@ def yfinance_price_target_to_fmp(info: dict | None, symbol: str) -> list[dict]:
             "numberOfAnalystOpinions": info.get("numberOfAnalystOpinions"),
         }
     ]
+
+
+# Contrat de la famille `recommendations` : un comptage d'avis d'analystes par
+# période. Six champs, pas un de plus — `index` que `_df_to_records` ajoute côté
+# yfinance n'en fait PAS partie (il duplique la position dans la liste).
+_RECOMMENDATIONS_KEYS = ("period", "strongBuy", "buy", "hold", "sell", "strongSell")
+
+# Clé additive, servie par FMP seul : le libellé de consensus qu'il publie
+# ("Buy", "Hold"…). Relayé tel quel, jamais calculé par nous — même principe
+# que `board_recommendation` dans la gouvernance.
+_RECOMMENDATIONS_EXTRA_KEYS = ("consensus",)
+
+
+def _rec_int(value: Any) -> int | None:
+    """Un comptage est un entier. Absent ou illisible -> `null`, jamais 0.
+
+    `null ≠ 0` : zéro analyste à « vendre » est une mesure (EOG en a
+    exactement zéro sur les quatre périodes), une absence de donnée n'en est
+    pas une. Les confondre ferait passer un trou pour un consensus.
+    """
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return None
+
+
+def yfinance_recommendations_to_contract(records: Any) -> list[dict]:
+    """Ramène la sortie de `get_recommendations` au contrat de la famille.
+
+    Mesuré : `YFinanceService.get_recommendations` rend bien les six champs,
+    mais `_df_to_records` y ajoute une clé `index` (0, 1, 2, 3) issue du
+    RangeIndex du DataFrame. Elle ne porte aucune information — elle répète la
+    position dans la liste — et n'a rien à faire dans une réponse d'API.
+
+    Les quatre périodes natives (`0m`, `-1m`, `-2m`, `-3m`) sont conservées :
+    c'est de la donnée, pas du remplissage. Voir la révision d'un consensus sur
+    trois mois est précisément ce qui distingue cette famille d'un instantané.
+
+    Une ligne sans `period` est écartée : sans elle, un comptage ne se rattache
+    à rien.
+    """
+    if not records or not isinstance(records, list):
+        return []
+    out: list[dict] = []
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        period = row.get("period")
+        if not period:
+            continue
+        out.append(
+            {
+                "period": str(period),
+                "strongBuy": _rec_int(row.get("strongBuy")),
+                "buy": _rec_int(row.get("buy")),
+                "hold": _rec_int(row.get("hold")),
+                "sell": _rec_int(row.get("sell")),
+                "strongSell": _rec_int(row.get("strongSell")),
+            }
+        )
+    return out
+
+
+def fmp_grades_to_recommendations(payload: Any) -> list[dict]:
+    """Mappe FMP `/stable/grades-consensus` vers le contrat `recommendations`.
+
+    FMP rend une ligne unique, SANS aucune date ni période :
+
+        {"symbol": "AAPL", "strongBuy": 1, "buy": 69, "hold": 32,
+         "sell": 9, "strongSell": 0, "consensus": "Buy"}
+
+    Elle est étiquetée `period: "0m"` — c'est bien le consensus courant, la
+    seule chose que cet endpoint publie. **Mais la profondeur, elle, ne se
+    fabrique pas** : une réponse FMP compte 1 période contre 4 pour yfinance.
+    Un lecteur ne doit pas lire cette ligne unique comme « aucune révision en
+    trois mois » ; `source` dit laquelle des deux il tient, et c'est à ça qu'il
+    sert. Inventer `-1m`, `-2m` et `-3m` en recopiant `0m` serait fabriquer une
+    stabilité que FMP n'a jamais mesurée.
+
+    `consensus` est conservé en clé additive : c'est le libellé publié par FMP,
+    relayé et non calculé. yfinance ne le fournit pas.
+
+    Couverture mesurée : AAPL rend une ligne, EOG et RIO rendent `[]` — d'où
+    yfinance en source primaire de cette famille, seule à couvrir les trois.
+    """
+    if not payload:
+        return []
+    rows = payload if isinstance(payload, list) else [payload]
+    out: list[dict] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        counts = {key: _rec_int(row.get(key)) for key in _RECOMMENDATIONS_KEYS[1:]}
+        if all(value is None for value in counts.values()):
+            continue
+        out.append({"period": "0m", **counts, "consensus": row.get("consensus")})
+    return out

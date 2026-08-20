@@ -4,13 +4,22 @@ EUR/USD = combien de USD vaut 1 EUR (ex: 1.08).
 usd_to_eur_rate convertit ce taux en EUR par USD (ex: 0.926).
 
 Source yfinance volontairement (pas FMP) : robuste au rate limit FMP.
+
+**Ce service sert le SPOT du jour, et `/portfolio/risk` n'en veut pas.** Le
+module risque convertit ses prix par le taux de référence ECB
+(`app/services/ecb.py`), figé une fois publié. Ce n'est pas une redondance,
+c'est deux questions : « combien vaut mon portefeuille maintenant » contre
+« quelle volatilité sur une série de clôtures reproductible ». Les deux
+endpoints exposent `fx_source` et `fx_as_of` pour que l'écart soit lisible
+au lieu d'être deviné — mesuré le 20/08 : ECB 1,1576 (fixing du 18/08) contre
+spot 1,1693, soit 1,01 %.
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import yfinance as yf
@@ -23,6 +32,37 @@ logger = logging.getLogger(__name__)
 _PAIR = "EURUSD=X"
 _TTL_CURRENT = 3600  # 1h
 _TTL_HISTORICAL = 604800  # 7j (le passé ne change pas)
+
+# Le snapshot `{rate, as_of}` a sa PROPRE clé, versionnée : l'ancienne clé
+# `fx:EURUSD:CURRENT` stocke un float nu et reste servie à l'identique aux
+# autres appelants (`/portfolio/fx/eurusd`, l'import de transactions). Deux
+# formes, deux clés — jamais un float et un objet sous le même nom.
+_SNAPSHOT_CACHE_VERSION = "current_snapshot_v1"
+
+# Nom de la source servie dans les payloads. Constante plutôt que littéral :
+# `/portfolio/summary` et `/portfolio/risk` exposent le même champ, et deux
+# littéraux finiraient par diverger.
+FX_SOURCE_YFINANCE = "yfinance"
+
+
+def _iso_from_epoch(ts: Any) -> str | None:
+    """Epoch -> ISO 8601 UTC. `None` si absent, nul, négatif ou illisible.
+
+    Même contrat que `normalize._epoch_to_iso` : un `0` vaut 1970-01-01, donc
+    une date inventée dans un champ qui n'existe que pour être vrai.
+    """
+    if ts is None or isinstance(ts, bool):
+        return None
+    try:
+        seconds = int(ts)
+    except (ValueError, TypeError):
+        return None
+    if seconds <= 0:
+        return None
+    try:
+        return datetime.fromtimestamp(seconds, tz=timezone.utc).isoformat()
+    except (ValueError, OSError, OverflowError):
+        return None
 
 
 def usd_to_eur_rate(eurusd: float | None) -> float | None:
@@ -69,6 +109,63 @@ class FXService:
         if rate is not None:
             await self.cache.set(cache_key, rate, _TTL_CURRENT)
         return rate
+
+    async def get_eurusd_snapshot(self) -> dict[str, Any]:
+        """Taux EUR/USD courant AVEC son horodatage. `{rate, as_of}`.
+
+        Même taux que `get_eurusd_rate_current`, sous une clé de cache
+        distincte — mesuré le 20/08 : `history(period="5d")` rend un dernier
+        close de 1,168088 et `.info` un `regularMarketPrice` de 1,1680878. Le
+        chiffre est le même ; **seul `.info` sait dire QUAND**.
+
+        Pourquoi il fallait changer de chemin plutôt qu'ajouter un champ :
+        l'index du DataFrame de `history` est horodaté à **minuit Europe/London**
+        (`Timestamp('2026-08-20 00:00:00+0100')`). Ce n'est pas l'instant du
+        taux, c'est le début de la barre du jour. Le convertir en UTC donnerait
+        `2026-08-19T23:00:00Z`, soit un instant faux, la veille au soir. Servir
+        cela dans un champ dont tout le propos est de dater serait pire que ne
+        rien servir. `.info` porte `regularMarketTime`, un vrai epoch — mesuré
+        à 20:03:53 UTC pour un appel passé à 20:04.
+
+        `as_of` est `null` si l'horodatage manque. **Jamais `now()`** : l'heure
+        de notre serveur n'est pas l'heure de la cotation, et les confondre
+        ferait passer un taux figé pour un taux frais.
+
+        Dégradation : si `.info` échoue, on retombe sur l'ancien chemin, avec
+        `as_of: null`. `/summary` continue de servir un taux — c'est la
+        provenance qui manque, pas la valeur.
+        """
+        cache_key = Cache.build_key("fx", "eurusd", _SNAPSHOT_CACHE_VERSION)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        def _fetch() -> dict[str, Any] | None:
+            info = yf.Ticker(_PAIR, session=self.session).info or {}
+            rate = info.get("regularMarketPrice")
+            if not rate:
+                return None
+            return {
+                "rate": float(rate),
+                "as_of": _iso_from_epoch(info.get("regularMarketTime")),
+            }
+
+        snapshot: dict[str, Any] | None = None
+        try:
+            snapshot = await asyncio.to_thread(_fetch)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("EUR/USD snapshot indisponible : %s", e)
+
+        if snapshot is None:
+            rate = await self.get_eurusd_rate_current()
+            logger.info(
+                "EUR/USD : repli sur le close quotidien, sans horodatage "
+                "(taux=%s)", rate
+            )
+            return {"rate": rate, "as_of": None}
+
+        await self.cache.set(cache_key, snapshot, _TTL_CURRENT)
+        return snapshot
 
     async def get_eurusd_rate_at_date(self, at_date: date) -> float | None:
         """Taux EUR/USD à une date passée (jour ouvré <= date). None si KO."""

@@ -58,11 +58,25 @@ class _FakeYFinance:
 
 
 class _FakeFX:
-    def __init__(self, eurusd: float | None = 1.1698642969) -> None:
+    """`as_of` par défaut renseigné : c'est le régime nominal en prod.
+
+    `as_of=None` reste possible et sert le cas de repli — `.info` indisponible,
+    taux servi depuis le close quotidien, provenance sans horodatage.
+    """
+
+    def __init__(
+        self,
+        eurusd: float | None = 1.1698642969,
+        as_of: str | None = "2026-08-20T20:03:53+00:00",
+    ) -> None:
         self._eurusd = eurusd
+        self._as_of = as_of
 
     async def get_eurusd_rate_current(self) -> float | None:
         return self._eurusd
+
+    async def get_eurusd_snapshot(self) -> dict:
+        return {"rate": self._eurusd, "as_of": self._as_of}
 
     @staticmethod
     def usd_to_eur_rate(eurusd: float | None) -> float | None:
@@ -249,3 +263,63 @@ def test_epoch_to_iso_is_utc_and_refuses_to_invent_a_date():
     )
     for absent in (None, 0, "", "pas une date", float("nan")):
         assert _epoch_to_iso(absent) is None
+
+
+# --- Provenance du change : deux sources assumées, toutes deux nommées -------
+
+
+def test_summary_names_its_fx_source_and_dates_it():
+    """`/summary` valorise au marché du jour : sa source de change se dit.
+
+    Décision actée : deux taux coexistent, `/summary` en spot yfinance et
+    `/risk` au fixing ECB. Ce n'est pas un défaut à corriger, c'est deux
+    questions différentes — mais l'écart doit être lisible dans les payloads
+    plutôt que déductible. Mesuré le 20/08 : ECB 1,1576 (fixing du 18/08)
+    contre spot 1,1693, soit 1,01 %.
+    """
+    yfinance = _FakeYFinance(EOG=_quote(149.48))
+    db = _FakeDB([_buy("EOG", "USD", 1.0, 100.0, 0.9)])
+
+    payload = run(_service(yfinance).get_portfolio_summary(db))
+
+    assert payload["fx_source"] == "yfinance"
+    assert payload["fx_as_of"] == "2026-08-20T20:03:53+00:00"
+    # Additif : le champ historique ne bouge pas.
+    assert payload["fx_rate_eurusd"] == 1.1698642969
+
+
+def test_an_undated_fx_rate_is_served_as_null_never_as_now():
+    """Repli sans horodatage : `fx_as_of` est `null`, le taux reste servi.
+
+    Même contrat que `priced_at` ligne par ligne — on préfère une provenance
+    incomplète à une provenance inventée. `now()` ferait passer un taux tiré
+    d'un close quotidien pour une cotation de l'instant.
+    """
+    service = PortfolioService(
+        cache=None, fx=_FakeFX(as_of=None), yfinance=_FakeYFinance(EOG=_quote(149.48))
+    )
+    db = _FakeDB([_buy("EOG", "USD", 1.0, 100.0, 0.9)])
+
+    payload = run(service.get_portfolio_summary(db))
+
+    assert payload["fx_as_of"] is None
+    assert payload["fx_source"] == "yfinance"
+    assert payload["fx_rate_eurusd"] == 1.1698642969
+
+
+def test_the_fx_provenance_is_additive_and_costs_no_shape_bump():
+    """`/summary` n'est PAS caché : sa version de forme n'entre dans aucune clé.
+
+    C'est ce qui distingue son traitement de celui de `/risk`, dont le payload
+    est caché 7 jours avec `PORTFOLIO_SHAPE_VERSION` dans la clé et qui a donc
+    dû être bumpé. Deux endpoints, deux régimes, une seule règle : bumper
+    quand — et seulement quand — la version protège un cache.
+    """
+    import inspect
+
+    from app.services import portfolio_service as module
+
+    source = inspect.getsource(module)
+    assert "SUMMARY_SHAPE_VERSION" in source
+    assert "build_key" not in source
+    assert SUMMARY_SHAPE_VERSION == "v2"

@@ -892,6 +892,30 @@ séparément pour ne pas les enterrer :
 
 ---
 
+## Post-scriptum — arbitrages rendus le 2026-08-21
+
+Les mesures ci-dessus sont datées du 2026-08-20 et ne sont pas réécrites : une
+mesure se date. Ce qui suit ne les corrige pas, il enregistre ce qui a été
+décidé APRÈS, pour qu'un lecteur ne reparte pas d'une question déjà tranchée.
+
+| §12 | Arbitrage |
+|---|---|
+| 1. L'API publique | **Fait.** En-tête partagé `X-FinTerminal-Key` sur toute l'API, 401 en cas d'absence — PRs #43 et #44. `/health` et `/api/v1/health` exemptés, ce dernier portant deux booléens qui rendent la fermeture vérifiable de l'extérieur. **Le MCP n'en est PAS exempté** : même clé, même contrôle |
+| 2. Seuil du plafond | **200 Ko** |
+| 3. `/filings` sans borne | Pas de `form`/`limit` en v1 — `filings/search` suffit |
+| 4. `/all` | Exclusion **confirmée** |
+| 5. PRs X et Y | Dette assumée, après le MCP. La PR 6 doit **nommer** dans la doc les familles dont la forme dépend de la source : un agent doit le savoir |
+| 6. claude.ai ou CLI | **CLI seulement.** En-tête définitif, pas d'OAuth |
+
+Une mesure du §6 mérite d'être corrigée, parce qu'elle était trop indulgente :
+le rapport dit que `allow_origins=["*"]` + `allow_credentials=True` est « refusé
+par les navigateurs ». Vérifié depuis, c'est faux — le préflight de production
+renvoyait `access-control-allow-origin: https://evil.example.com`. Starlette
+renvoie l'origine **demandée** dès lors qu'il les accepte toutes. Le trou était
+donc plus large que décrit ; il est fermé depuis la PR #43.
+
+---
+
 ## Annexe — reproduire les mesures
 
 ```bash

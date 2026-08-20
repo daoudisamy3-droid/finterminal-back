@@ -224,7 +224,13 @@ async def get_quote(
     twelvedata = getattr(request.app.state, "twelvedata", None)
 
     async def _fmp() -> Any:
-        return await fmp.get_quote(symbol)
+        # L'enrichissement est ici, APRÈS le cache, et pas dans `FMPService` :
+        # `_get` met en cache le payload FMP BRUT sous `fmp:quote:{SYMBOL}`.
+        # Enrichir en amont changerait la forme de ce qui est stocké et
+        # exigerait une version de clé ; enrichir en aval est une fonction pure
+        # du payload caché, donc les entrées déjà chaudes sortent datées elles
+        # aussi, sans invalidation et sans fenêtre de forme mixte.
+        return normalize.fmp_quote_enrich(await fmp.get_quote(symbol))
 
     async def _yf() -> Any:
         # `get_quote_snapshot` (TTL `quote`, 60 s), PAS `get_info` (TTL

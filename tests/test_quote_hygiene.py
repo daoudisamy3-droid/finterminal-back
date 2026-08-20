@@ -1,6 +1,6 @@
-"""Hygiène du chemin quote yfinance : fraîcheur du fallback, et 404 vs 503.
+"""Hygiène de la famille quote : datation des trois sources, et 404 vs 503.
 
-Deux défauts de la même famille, tous deux mesurés avant correctif.
+Trois défauts de la même famille, tous mesurés avant correctif.
 
 1. La chaîne quote tombe RÉELLEMENT sur yfinance en prod — mesuré le 20/08 :
    `/ticker/EOG/quote` et `/ticker/RIO/quote` servis par le fallback (à 142,61
@@ -10,13 +10,21 @@ Deux défauts de la même famille, tous deux mesurés avant correctif.
 2. Un ticker inexistant rendait 503 au lieu de 404, parce que yfinance plante
    dans son propre gestionnaire d'erreur et noie le code HTTP.
 
-Les fixtures de `tests/fixtures/quote/` sont des `.info` yfinance réels
+3. FMP et TwelveData servaient un prix NU — ni `priced_at`, ni `market_state`,
+   ni `price_source` — alors que les deux portent l'information. Mesuré sur
+   `/ticker/AAPL/quote` (source `fmp`) : les trois clés absentes, pendant que
+   le même endpoint sur EOG (source `yfinance`) les servait toutes les trois.
+   Le piège mesuré côté TwelveData : `timestamp` date l'OUVERTURE de séance,
+   pas le prix — c'est `last_quote_at` qu'il faut lire.
+
+Toutes les fixtures de `tests/fixtures/quote/` sont des payloads RÉELS
 (cf. leur clé `_meta`), pas des dictionnaires inventés.
 """
 
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -182,7 +190,7 @@ def test_the_fmp_contract_is_preserved_alongside_the_dating_keys():
         "open", "previousClose",
     ):
         assert key in quote, key
-    for key in normalize._YF_QUOTE_DATING_KEYS:
+    for key in normalize._QUOTE_DATING_KEYS:
         assert key in quote, key
     assert quote["symbol"] == "RIO"
 
@@ -339,3 +347,252 @@ def test_a_yahoo_outage_still_answers_503_end_to_end():
     response = _make_client(fmp, yfsvc).get("/api/v1/ticker/EOG/ratios")
 
     assert response.status_code == 503
+
+
+# --- É5 : FMP et TwelveData datent leur prix, comme yfinance le fait déjà ----
+#
+# Fixtures RÉELLES (cf. leur `_meta`) : le payload FMP vient de
+# `/ticker/AAPL/quote` en prod, où la route servait FMP en passe-plat ; le
+# payload TwelveData d'un appel direct à `api.twelvedata.com/quote`.
+
+
+def _fixture(name: str) -> dict:
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))["payload"]
+
+
+def test_the_fmp_quote_is_dated_from_the_timestamp_it_already_carried():
+    """Payload FMP réel : `timestamp` 1787169601 -> la clôture US du 19/08."""
+    enriched = normalize.fmp_quote_enrich(_fixture("quote_fmp_AAPL"))
+    row = enriched[0]
+
+    assert row["price"] == 316.83
+    assert row["priced_at"] == "2026-08-19T20:00:01+00:00"
+    assert row["price_source"] == "fmp"
+
+
+def test_fmp_has_no_market_state_field_so_it_stays_null():
+    """FMP ne publie aucun état de marché : on ne le déduit pas de l'horloge.
+
+    Vérifié sur les 17 clés du payload réel — aucune ne porte cette
+    information. Un `REGULAR` déduit d'une heure serait une donnée inventée,
+    d'autant qu'on ignore ici la place de cotation du titre.
+    """
+    raw = _fixture("quote_fmp_AAPL")[0]
+    assert not any("market" in k.lower() and "cap" not in k.lower() for k in raw)
+
+    assert normalize.fmp_quote_enrich([raw])[0]["market_state"] is None
+
+
+def test_the_fmp_contract_survives_the_enrichment():
+    """Les trois clés s'ajoutent ; aucune clé FMP n'est perdue ni renommée."""
+    raw = _fixture("quote_fmp_AAPL")[0]
+    row = normalize.fmp_quote_enrich([raw])[0]
+
+    for key, value in raw.items():
+        assert row[key] == value, key
+    for key in normalize._QUOTE_DATING_KEYS:
+        assert key in row, key
+
+
+@pytest.mark.parametrize(
+    "timestamp",
+    [None, 0, -1, "", "hier", float("nan"), [], {}],
+    ids=["absent", "zero", "negatif", "vide", "texte", "nan", "liste", "dict"],
+)
+def test_an_unusable_fmp_timestamp_gives_null_never_an_invented_date(timestamp):
+    """`null ≠ 0` appliqué au temps. Le piège est `0` -> 1970-01-01.
+
+    `_iso_from_unix(0)` rend bien une date ; c'est pour ça que le chemin de
+    datation passe par `_epoch_to_iso`, qui traite `<= 0` comme une absence.
+    """
+    row = normalize.fmp_quote_enrich([{"symbol": "X", "price": 1.0, "timestamp": timestamp}])[0]
+
+    assert row["priced_at"] is None
+    assert row["price_source"] == "fmp"
+
+
+def test_an_fmp_quote_without_a_price_is_not_given_a_date():
+    """Pas de prix -> rien à dater, même si `timestamp` est bien là."""
+    row = normalize.fmp_quote_enrich([{"symbol": "X", "timestamp": 1787169601}])[0]
+
+    assert row["priced_at"] is None
+    assert row["price_source"] is None
+
+
+@pytest.mark.parametrize(
+    "payload", [None, [], {}, "", 0, [1, 2], [None]], ids=lambda p: repr(p)
+)
+def test_enrichment_never_invents_a_failure(payload):
+    """`try_sources_chain` lit `None` comme un échec de source.
+
+    Une réponse valide ne doit jamais devenir `None` en traversant
+    l'enrichissement : FMP serait déclarée en panne alors qu'elle a répondu.
+    Un `None` en entrée reste `None` — c'est déjà un échec en amont.
+    """
+    result = normalize.fmp_quote_enrich(payload)
+
+    if payload is None:
+        assert result is None
+    else:
+        assert result is not None
+
+
+@pytest.mark.parametrize(
+    "payload", ["", 0, "AAPL", 3.14], ids=lambda p: repr(p)
+)
+def test_a_shape_that_is_neither_list_nor_dict_passes_through_untouched(payload):
+    """On n'enrichit que ce qu'on reconnaît. Le reste ressort tel quel."""
+    assert normalize.fmp_quote_enrich(payload) == payload
+
+
+def test_a_non_dict_row_inside_the_list_is_left_alone():
+    """Une ligne inattendue ne fait pas tomber les lignes voisines."""
+    result = normalize.fmp_quote_enrich(
+        [{"symbol": "X", "price": 1.0, "timestamp": 1787169601}, None, "bruit"]
+    )
+
+    assert result[0]["priced_at"] == "2026-08-19T20:00:01+00:00"
+    assert result[1] is None
+    assert result[2] == "bruit"
+
+
+def test_the_two_dating_paths_agree_on_the_same_market_close():
+    """FMP et yfinance datent la clôture du 19/08 à 2 s l'un de l'autre.
+
+    Le couple est CROISÉ (AAPL/FMP contre EOG/yfinance) et pas sur un même
+    ticker, parce qu'un tel couple n'existe pas dans nos données : FMP échoue
+    sur EOG en étant saine — c'est la découverte de la PR #33, et la raison
+    d'être du fallback. Ce qui est vérifié est ce qui compte : les deux
+    chemins de datation tombent sur le même instant de clôture.
+    """
+    fmp_row = normalize.fmp_quote_enrich(_fixture("quote_fmp_AAPL"))[0]
+    yf_row = normalize.yfinance_quote_to_fmp(_info("EOG"), "EOG")[0]
+
+    fmp_at = datetime.fromisoformat(fmp_row["priced_at"])
+    yf_at = datetime.fromisoformat(yf_row["priced_at"])
+
+    assert abs((fmp_at - yf_at).total_seconds()) < 5
+    assert fmp_at.tzinfo is not None and yf_at.tzinfo is not None
+
+
+def test_the_twelvedata_quote_is_dated_from_last_quote_at_not_timestamp():
+    """Payload TwelveData réel : `timestamp` date l'OUVERTURE, pas le prix.
+
+    La preuve est interne au payload — `open` (317.455) et `close` (316.63)
+    sont deux prix différents, et `timestamp` est l'instant du premier.
+    Mapper `timestamp` figerait l'horodatage à 09:30 toute la séance.
+    """
+    raw = _fixture("quote_twelvedata_AAPL")
+    assert raw["timestamp"] == 1787232600           # 09:30:00 ET, ouverture
+    assert raw["last_quote_at"] == 1787235900       # 10:25:00 ET, le prix
+    assert float(raw["open"]) != float(raw["close"])
+
+    row = normalize.twelvedata_quote_to_fmp(raw, "AAPL")[0]
+
+    assert row["price"] == 316.63
+    assert row["priced_at"] == "2026-08-20T14:25:00+00:00"
+    assert row["priced_at"] != normalize._epoch_to_iso(raw["timestamp"])
+    assert row["price_source"] == "twelvedata"
+
+
+def test_twelvedata_market_open_maps_to_regular_and_closed_maps_to_null():
+    """Un booléen ne porte pas quatre états.
+
+    `true` -> `REGULAR`, sans perte. `false` recouvre PRE, POST et CLOSED :
+    en choisir un fabriquerait une distinction que la source ne fait pas.
+    """
+    raw = dict(_fixture("quote_twelvedata_AAPL"))
+
+    raw["is_market_open"] = True
+    assert normalize.twelvedata_quote_to_fmp(raw, "AAPL")[0]["market_state"] == "REGULAR"
+
+    raw["is_market_open"] = False
+    assert normalize.twelvedata_quote_to_fmp(raw, "AAPL")[0]["market_state"] is None
+
+    raw.pop("is_market_open")
+    assert normalize.twelvedata_quote_to_fmp(raw, "AAPL")[0]["market_state"] is None
+
+
+def test_the_twelvedata_fmp_contract_still_holds_alongside_the_dating_keys():
+    """Les clés du contrat FMP restent toutes présentes après enrichissement."""
+    row = normalize.twelvedata_quote_to_fmp(_fixture("quote_twelvedata_AAPL"), "AAPL")[0]
+
+    for key in (
+        "symbol", "name", "price", "changePercentage", "change", "dayLow",
+        "dayHigh", "yearHigh", "yearLow", "marketCap", "volume", "avgVolume",
+        "open", "previousClose",
+    ):
+        assert key in row, key
+    for key in normalize._QUOTE_DATING_KEYS:
+        assert key in row, key
+
+
+def test_the_three_quote_sources_expose_the_same_dating_keys():
+    """L'invariant d'enveloppe : trois sources, un seul contrat de datation."""
+    rows = [
+        normalize.fmp_quote_enrich(_fixture("quote_fmp_AAPL"))[0],
+        normalize.yfinance_quote_to_fmp(_info("EOG"), "EOG")[0],
+        normalize.twelvedata_quote_to_fmp(_fixture("quote_twelvedata_AAPL"), "AAPL")[0],
+    ]
+
+    for row in rows:
+        for key in normalize._QUOTE_DATING_KEYS:
+            assert key in row, key
+        assert row["priced_at"] is not None
+        assert row["price_source"] is not None
+
+
+class _LiveFMP:
+    """FMP saine : sert le payload RÉEL capturé en prod, sans le dater.
+
+    C'est l'état exact d'avant ce correctif — la route servait ce payload en
+    passe-plat, et c'est ce que `/ticker/AAPL/quote` rendait encore en prod au
+    moment d'ouvrir la PR.
+    """
+
+    def __init__(self, payload) -> None:
+        self.payload = payload
+        self.calls: list[str] = []
+
+    async def get_quote(self, symbol: str):
+        self.calls.append(symbol)
+        return self.payload
+
+
+def test_the_route_serves_a_dated_quote_when_fmp_answers():
+    """Bout en bout : FMP répond, la réponse HTTP porte les trois clés.
+
+    C'est le test du branchement (`app/routes/ticker.py`, branche `_fmp`).
+    Les tests de `fmp_quote_enrich` ci-dessus vérifient la fonction ; celui-ci
+    vérifie qu'elle est bien appelée sur le chemin réel.
+    """
+    fmp = _LiveFMP(_fixture("quote_fmp_AAPL"))
+    response = _make_client(fmp, _StubYF({}))
+    result = response.get("/api/v1/ticker/AAPL/quote")
+
+    assert result.status_code == 200
+    body = result.json()
+    assert body["source"] == "fmp"
+
+    row = body["data"][0]
+    assert row["price"] == 316.83
+    assert row["priced_at"] == "2026-08-19T20:00:01+00:00"
+    assert row["price_source"] == "fmp"
+    assert row["market_state"] is None
+    assert fmp.calls == ["AAPL"]
+
+
+def test_the_yfinance_branch_is_untouched_by_this_change():
+    """Non-régression : quand FMP tombe, le fallback date comme avant.
+
+    Les valeurs sont celles de la fixture EOG réelle, inchangées par la PR.
+    """
+    response = _make_client(_DownFMP(), _StubYF(_info("EOG")))
+    body = response.get("/api/v1/ticker/EOG/quote").json()
+
+    assert body["source"] == "yfinance"
+    row = body["data"][0]
+    assert row["price"] == 149.48
+    assert row["priced_at"].startswith("2026-08-19T20:00:03")
+    assert row["price_source"] == "regularMarketPrice"
+    assert row["market_state"] == "PRE"

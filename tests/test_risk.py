@@ -208,11 +208,57 @@ def test_correlation_matrix_is_symmetric_with_unit_diagonal():
     block = covariance_block(returns, {"EOG": 0.5, "AIXA": 0.5}, ["EOG", "AIXA"])
     matrix = block["correlation"]
 
-    assert matrix[0][0] == pytest.approx(1.0)
-    assert matrix[1][1] == pytest.approx(1.0)
+    # `== 1.0` strict, PAS `approx`. C'est l'assertion approximative qui a
+    # laissé la prod servir 0,9999999999999999 en diagonale : `approx` valide
+    # exactement le défaut qu'on corrige.
+    assert matrix[0][0] == 1.0
+    assert matrix[1][1] == 1.0
     assert matrix[0][1] == pytest.approx(matrix[1][0])
     # Mesuré : EOG et AIXA sont quasi décorrélés (Phase 0 §4.6 mesurait 0,003).
     assert abs(matrix[0][1]) < 0.05
+
+
+def test_correlation_diagonal_is_exactly_one_and_json_survives_it():
+    """La diagonale sort du back à 1.0 exact, y compris après sérialisation.
+
+    Relevé en prod avant correctif sur les 4 lignes : 0,9999999999999999 (RIO),
+    0,9999999999999998 (AIXA), 0,9999999999999999 (EOG) et 1,0000000000000002
+    (VOXR). Le dernier est au-dessus de 1 — sqrt(1 − ρ²) y sort en NaN chez le
+    consommateur, donc ce n'est pas qu'une question d'affichage.
+    """
+    returns = _usd_returns()
+    block = covariance_block(returns, {"EOG": 0.5, "AIXA": 0.5}, ["EOG", "AIXA"])
+
+    served = json.loads(json.dumps(block["correlation"]))
+    for i in range(len(served)):
+        assert served[i][i] == 1.0
+        assert not served[i][i] > 1.0
+
+    # Le reste de la matrice n'est pas touché : aucun arrondi générique.
+    assert served[0][1] == block["correlation"][0][1]
+    assert len(repr(served[0][1]).split(".")[-1]) > 6
+
+
+def test_correlation_diagonal_stays_null_on_a_flat_line():
+    """Variance nulle : la corrélation à soi-même est indéfinie, pas 1.
+
+    Poser 1.0 ici inventerait une mesure. La ligne reste `null` de bout en
+    bout, et c'est le même contrat que partout ailleurs dans le module.
+    """
+    returns = _usd_returns()
+    flat = {d: 0.0 for d in returns["EOG"]}
+    block = covariance_block(
+        {**returns, "FLAT": flat},
+        {"EOG": 0.4, "AIXA": 0.3, "FLAT": 0.3},
+        ["EOG", "AIXA", "FLAT"],
+    )
+
+    tickers = block["tickers"]
+    flat_i = tickers.index("FLAT")
+    assert block["correlation"][flat_i][flat_i] is None
+    for i in range(len(tickers)):
+        if i != flat_i:
+            assert block["correlation"][i][i] == 1.0
 
 
 def test_portfolio_block_is_entirely_null_below_the_session_floor():

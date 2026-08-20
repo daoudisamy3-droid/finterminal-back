@@ -23,6 +23,7 @@ from app.services.risk import (
     MIN_SESSIONS_PORTFOLIO,
     PORTFOLIO_SHAPE_VERSION,
     RiskService,
+    _last_fixing_on_or_before,
     build_cache_key,
     convert_to_usd,
     covariance_block,
@@ -499,7 +500,12 @@ def test_risk_names_its_fx_source_and_dates_the_fixing_it_used():
     rates = _rates()
 
     assert payload["fx_source"] == "ECB"
-    assert payload["fx_as_of"] == max(rates)
+    # Le dernier fixing <= `as_of`, PAS le dernier de la série chargée. Cette
+    # assertion portait `max(rates)` et encodait donc le défaut : la fixture
+    # s'arrêtait alors à `as_of`, ce qui rendait les deux expressions égales.
+    assert payload["fx_as_of"] == "2026-08-19"
+    assert payload["fx_as_of"] != max(rates)
+    assert max(rates) == "2026-08-20"
     # Le bloc descriptif reste, il documente la source ; `fx_source` est le
     # champ partagé avec `/summary`.
     assert payload["fx"]["source"] == "ECB"
@@ -549,6 +555,54 @@ def test_the_shape_bump_is_what_protects_the_seven_day_cache():
     « bumper quand la version protège un cache », pas « bumper à chaque
     champ ».
     """
-    assert PORTFOLIO_SHAPE_VERSION == "v3"
+    assert PORTFOLIO_SHAPE_VERSION == "v4"
     positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
-    assert "V3" in build_cache_key(positions, date(2026, 8, 19)).split(":")
+    assert "V4" in build_cache_key(positions, date(2026, 8, 19)).split(":")
+
+
+def test_a_fixing_later_than_the_reference_session_is_never_named():
+    """Le défaut du chantier 5, corrigé ici — et sa reproduction exacte.
+
+    La série ECB est chargée jusqu'à `cutoff` ; `as_of` est borné par
+    l'intersection des séries de PRIX. Les deux se séparent dès qu'une place
+    a pris du retard, et c'était le cas mesuré en prod le 20/08 : série au
+    20/08, `as_of` au 19/08, champ annonçant un fixing du 20/08.
+
+    Un payload ne peut pas dater sa conversion APRÈS sa propre séance de
+    référence.
+    """
+    payload = _assembled()
+
+    assert payload["fx_as_of"] <= payload["as_of"]
+    assert max(_rates()) > payload["as_of"], (
+        "la fixture doit dépasser `as_of`, sinon ce test est vrai par "
+        "construction — c'est précisément le faux vert corrigé ici"
+    )
+
+
+@pytest.mark.parametrize(
+    ("as_of", "expected"),
+    [
+        ("2026-08-20", "2026-08-20"),   # fixing du jour même
+        ("2026-08-19", "2026-08-19"),   # fixing du jour même
+        ("2026-08-16", "2026-08-14"),   # samedi -> vendredi précédent
+        ("2026-08-15", "2026-08-14"),   # ECB ne publie pas ce jour-là
+        ("2021-08-17", None),           # antérieur au premier fixing chargé
+    ],
+    ids=["jour-ouvre", "veille", "samedi", "ferie", "avant-la-serie"],
+)
+def test_the_fixing_lookup_walks_backwards_only(as_of: str, expected: str | None):
+    """Recule jusqu'au dernier fixing publié, n'avance jamais.
+
+    L'ECB ne publie ni les week-ends ni les jours fériés TARGET. Prendre le
+    fixing le PLUS PROCHE dans les deux sens nommerait un taux postérieur à
+    la séance, qui n'a pas pu servir à la convertir.
+    """
+    result = _last_fixing_on_or_before(_rates(), date.fromisoformat(as_of))
+    assert result == expected
+
+
+def test_no_rates_at_all_gives_null_not_a_crash():
+    """Portefeuille 100 % USD : aucun taux chargé, donc rien à dater."""
+    assert _last_fixing_on_or_before(None, date(2026, 8, 19)) is None
+    assert _last_fixing_on_or_before({}, date(2026, 8, 19)) is None

@@ -72,7 +72,19 @@ logger = logging.getLogger(__name__)
 # `/portfolio/summary` reçoit les deux mêmes champs SANS bump, et ce n'est pas
 # une incohérence : son payload n'est pas caché (`SUMMARY_SHAPE_VERSION`
 # n'entre dans aucune clé), il est reconstruit à chaque appel.
-PORTFOLIO_SHAPE_VERSION = "v3"
+#
+# v4 : `fx_as_of` change de VALEUR, pas de forme — et se bumpe quand même.
+# C'est la règle du dépôt (`CLAUDE.md`, section Cache) : les PR #22/#23 ont
+# bumpé `ownership` v1→v2→v3 pour des révisions de contenu à schéma constant,
+# parce que ce qui est SERVI changeait.
+#
+# Ici le bump a en plus une conséquence immédiate et vérifiable. La clé porte
+# `cutoff`, qui tourne à chaque séance : sans bump, l'entrée déjà chaude de la
+# séance en cours continuerait de servir l'ancien `fx_as_of` — celui qui
+# dépasse `as_of` — jusqu'à la rotation du lendemain. Le correctif serait
+# invisible le jour même de son déploiement, y compris à la vérification qui
+# le contrôle.
+PORTFOLIO_SHAPE_VERSION = "v4"
 # Inchangé : la volatilité par ticker ne porte pas de matrice de corrélation.
 # Bumper les deux prétendrait que ce payload-là a changé (cf. commentaire
 # ci-dessus : une version par payload, jamais une pour deux).
@@ -170,6 +182,24 @@ def positions_fingerprint(positions: Sequence[Mapping[str, Any]]) -> str:
     )
     raw = json.dumps(material, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _last_fixing_on_or_before(
+    rates: Mapping[str, float] | None, as_of: date
+) -> str | None:
+    """Dernier fixing ECB de date <= `as_of`. `None` s'il n'y en a aucun.
+
+    Les clés sont des dates ISO, donc l'ordre lexicographique est l'ordre
+    chronologique — la comparaison de chaînes est exacte ici, pas approchée.
+
+    Ne prend PAS le fixing le plus proche dans les deux sens : un fixing
+    postérieur à la séance de référence n'a pas pu servir à la convertir.
+    """
+    if not rates:
+        return None
+    limit = as_of.isoformat()
+    candidates = [day for day in rates if day <= limit]
+    return max(candidates) if candidates else None
 
 
 def build_cache_key(positions: Sequence[Mapping[str, Any]], cutoff: date) -> str:
@@ -835,18 +865,29 @@ class RiskService:
             # le bloc ; `fx_source` est le champ partagé entre les deux
             # endpoints.
             #
-            # `fx_as_of` est la date du DERNIER FIXING RÉELLEMENT PRÉSENT dans
-            # la série, pas `as_of` ni la date du jour. L'ECB ne publie pas les
-            # week-ends ni les jours fériés TARGET : un `as_of` au samedi
-            # convertirait par le fixing du vendredi, et afficher la date du
-            # samedi laisserait croire à un fixing qui n'existe pas. Ce que
-            # dit ce champ est vérifiable dans la série ECB.
+            # `fx_as_of` = le dernier fixing ECB **antérieur ou égal à
+            # `as_of`**, et non le dernier fixing de la série chargée.
             #
-            # `null` quand aucun taux n'a été chargé — ce qui est le cas
-            # normal d'un portefeuille 100 % USD, où aucune conversion n'a
-            # lieu. Jamais une date par défaut.
+            # La distinction n'est pas théorique, elle était fausse en prod.
+            # La série ECB est chargée jusqu'à `cutoff`
+            # (`last_closed_session_date()`), tandis que `as_of` est borné par
+            # l'intersection des séries de PRIX — les deux se séparent dès
+            # qu'une place a pris du retard. Mesuré le 20/08 : série jusqu'au
+            # 20/08, `as_of` au 19/08, et le champ annonçait un fixing du
+            # 20/08 pour un payload de séance 19/08. Pire, la ligne AIXA était
+            # convertie au fixing du **18/08** (1,1576), sa propre date de
+            # clôture : le champ nommait un taux qui n'avait servi à rien.
+            #
+            # Un payload ne peut pas dater sa conversion après sa propre
+            # séance de référence. Même famille de règle que `as_of` lui-même,
+            # qui refuse la bougie du jour tant qu'elle n'est pas close.
+            #
+            # Deux `null` distincts, tous deux légitimes : aucun taux chargé
+            # (portefeuille 100 % USD, aucune conversion) et aucun fixing
+            # antérieur à `as_of` (fenêtre trop courte). Jamais une date par
+            # défaut, jamais le fixing suivant.
             "fx_source": FX_SOURCE_ECB,
-            "fx_as_of": max(eurusd) if eurusd else None,
+            "fx_as_of": _last_fixing_on_or_before(eurusd, as_of or cutoff),
             "positions": rows,
             "portfolio": portfolio,
             "garch": garch,

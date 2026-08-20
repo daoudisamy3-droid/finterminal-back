@@ -119,3 +119,46 @@ def test_eur_line_is_converted_before_the_return_is_computed():
     )
     # Zéro séance perdue au change : mesuré sur 5 ans à l'étape 0.
     assert aixa["fx_sessions_dropped"] == 0
+
+
+def test_live_ticker_volatility_on_a_us_and_a_xetra_line():
+    """Les deux places, en direct : devise locale, calendrier local, bloc plein."""
+
+    async def _go():
+        yfinance = YFinanceService(cache=Cache())
+        try:
+            service = RiskService(cache=FakeCache(), yfinance=yfinance, ecb=None)
+            return {
+                symbol: await service.compute_ticker_volatility(symbol)
+                for symbol in ("EOG", "AIXA.DE")
+            }
+        finally:
+            await yfinance.close()
+
+    payloads = _run(_go())
+
+    assert payloads["EOG"]["currency"] == "USD"
+    assert payloads["EOG"]["exchange_timezone"] == "America/New_York"
+    assert payloads["AIXA.DE"]["currency"] == "EUR"
+    assert payloads["AIXA.DE"]["exchange_timezone"] == "Europe/Berlin"
+
+    for symbol, payload in payloads.items():
+        garch = payload["garch"]
+        assert payload["params"]["fx_converted"] is False, symbol
+        assert payload["shape_version"] == "v1", symbol
+        assert garch["degraded_reason"] is None, symbol
+        assert garch["sessions_used"] >= MIN_SESSIONS_GARCH, symbol
+        assert garch["omega"] > 0 and garch["alpha"] > 0, symbol
+        assert garch["persistence"] < 1.0, symbol
+
+        manual = (
+            garch["omega"]
+            + garch["alpha"] * garch["last_shock_squared"]
+            + garch["beta"] * garch["last_variance"]
+        )
+        assert manual == pytest.approx(garch["variance_h1"], rel=1e-12), symbol
+
+        # `as_of` ne peut pas dépasser la dernière séance close de SA place.
+        assert payload["as_of"] <= last_closed_session_date(
+            timezone_name=payload["exchange_timezone"]
+        ).isoformat(), symbol

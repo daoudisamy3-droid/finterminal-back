@@ -21,7 +21,7 @@ from app.services.risk import (
     ANNUALIZATION_FACTOR,
     MIN_SESSIONS_GARCH,
     MIN_SESSIONS_PORTFOLIO,
-    SHAPE_VERSION,
+    PORTFOLIO_SHAPE_VERSION,
     RiskService,
     build_cache_key,
     convert_to_usd,
@@ -411,7 +411,7 @@ def test_every_null_block_is_null_everywhere_never_partially_zero():
 def test_risk_cache_key_carries_a_shape_version():
     positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
     key = build_cache_key(positions, date(2026, 8, 19))
-    assert SHAPE_VERSION.upper() in key.split(":")
+    assert PORTFOLIO_SHAPE_VERSION.upper() in key.split(":")
     assert "2026-08-19" in key
 
 

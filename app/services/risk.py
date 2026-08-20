@@ -35,7 +35,7 @@ import hashlib
 import json
 import logging
 import math
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Mapping, Sequence
 from zoneinfo import ZoneInfo
 
@@ -43,14 +43,23 @@ import numpy as np
 
 from app.cache import Cache
 from app.config import CACHE_TTL
-from app.exceptions import OutOfCoverageError, SourceUnavailableError
+from app.exceptions import (
+    OutOfCoverageError,
+    SourceUnavailableError,
+    TickerNotFoundError,
+)
 from app.services.ticker_mapping import resolve_quote_ticker
 
 logger = logging.getLogger(__name__)
 
 # --- Constantes de forme et de modèle ----------------------------------------
 
-SHAPE_VERSION = "v1"
+# Une version de forme PAR payload, jamais une pour deux. Deux payloads qui
+# partagent une constante s'invalident l'un l'autre sans raison, et surtout un
+# changement de forme sur l'un prétendrait que l'autre a changé aussi.
+PORTFOLIO_SHAPE_VERSION = "v1"
+TICKER_VOLATILITY_SHAPE_VERSION = "v1"
+
 LOOKBACK_PERIOD = "5y"
 ANNUALIZATION_FACTOR = 252
 ARCH_SCALE = 100  # convention de la lib : rendements en points de pourcentage
@@ -68,27 +77,58 @@ MIN_SESSIONS_PORTFOLIO = 250
 # ne réagit plus aux chocs. Mesuré à 7,674e-10 sur un fit annoncé convergé.
 _ALPHA_FLOOR = 1e-6
 
-_NY = ZoneInfo("America/New_York")
-_US_CLOSE_HOUR_ET = 16
+_DEFAULT_TIMEZONE = "America/New_York"
+
+# Heure locale à partir de laquelle la séance du jour est considérée close, par
+# fuseau de place. Les deux entrées sont MESURÉES, pas supposées : le dernier
+# print régulier servi par yfinance vaut 16:00:03 sur EOG (NYSE) et 17:37:31
+# sur AIXA.DE (XETRA — clôture à 17:30 plus l'enchère de clôture). D'où 18:00
+# côté Berlin : une marge sur l'enchère, jamais une barre encore mouvante.
+#
+# Une place absente de cette table n'est PAS approximée par 16:00 local : à
+# 16:30 à Paris la séance tourne encore, et servir sa barre du jour ferait
+# entrer une bougie partielle. Elle attend donc que le jour de bourse ait
+# tourné — plus tard, jamais faux.
+_MARKET_CLOSE_LOCAL: dict[str, time] = {
+    "America/New_York": time(16, 0),
+    "Europe/Berlin": time(18, 0),
+}
 
 
 # --- Horloge : quelle est la dernière séance close ? -------------------------
 
 
-def last_closed_session_date(now: datetime | None = None) -> date:
-    """Dernière date pouvant porter une séance close, horloge New York.
+def last_closed_session_date(
+    now: datetime | None = None, timezone_name: str | None = None
+) -> date:
+    """Dernière date pouvant porter une séance close, horloge de la place.
 
-    Une barre datée d'aujourd'hui n'est close qu'après 16:00 ET. L'horloge de
-    New York gouverne pour tout le payload, y compris les lignes XETRA : une
-    seule `as_of` pour toute la réponse vaut mieux qu'une par place, et la
-    clôture US est la plus tardive des deux. Le coût est une séance XETRA
-    servie avec un jour de retard entre 17:30 CET et 22:00 CET — un retard
-    visible dans `as_of`, jamais un chiffre qui bouge sans le dire.
+    Sans `timezone_name`, l'horloge est celle de New York : c'est le cas du
+    payload portefeuille, qui porte une seule `as_of` pour des lignes de deux
+    places. Une seule date pour toute la réponse vaut mieux qu'une par ligne, et
+    la clôture US est la plus tardive des deux — le coût est une séance XETRA
+    servie avec un jour de retard entre 17:30 et 22:00 CET, retard lisible dans
+    `as_of`, jamais un chiffre qui bouge sans le dire.
+
+    Avec `timezone_name`, l'horloge est celle du marché du ticker : hors
+    contexte portefeuille, rien n'oblige une ligne allemande à attendre la
+    clôture de New York.
     """
-    now_et = (now or datetime.now(tz=_NY)).astimezone(_NY)
-    if now_et.hour >= _US_CLOSE_HOUR_ET:
-        return now_et.date()
-    return now_et.date() - timedelta(days=1)
+    name = timezone_name or _DEFAULT_TIMEZONE
+    try:
+        tz = ZoneInfo(name)
+    except (KeyError, ValueError):
+        logger.warning("risk : fuseau de place inconnu (%s), repli sur New York", name)
+        name, tz = _DEFAULT_TIMEZONE, ZoneInfo(_DEFAULT_TIMEZONE)
+
+    now_local = (now or datetime.now(tz=tz)).astimezone(tz)
+    close = _MARKET_CLOSE_LOCAL.get(name)
+    if close is None:
+        # Place non tabulée : on n'invente pas son heure de clôture.
+        return now_local.date() - timedelta(days=1)
+    if now_local.time() >= close:
+        return now_local.date()
+    return now_local.date() - timedelta(days=1)
 
 
 def positions_fingerprint(positions: Sequence[Mapping[str, Any]]) -> str:
@@ -121,9 +161,24 @@ def build_cache_key(positions: Sequence[Mapping[str, Any]], cutoff: date) -> str
     return Cache.build_key(
         "portfolio",
         "risk",
-        SHAPE_VERSION,
+        PORTFOLIO_SHAPE_VERSION,
         cutoff.isoformat(),
         positions_fingerprint(positions),
+    )
+
+
+def build_ticker_volatility_cache_key(symbol: str, cutoff: date) -> str:
+    """Clé de cache de la volatilité d'un ticker : famille `risk`, ticker, `as_of`.
+
+    Même famille de TTL que le payload portefeuille, version de forme distincte :
+    les deux payloads n'ont pas la même forme, donc pas la même version.
+    """
+    return Cache.build_key(
+        "ticker",
+        "volatility",
+        TICKER_VOLATILITY_SHAPE_VERSION,
+        symbol.upper(),
+        cutoff.isoformat(),
     )
 
 
@@ -423,6 +478,73 @@ def fit_garch(returns: Sequence[float]) -> dict[str, Any]:
     }
 
 
+def ticker_volatility_payload(
+    symbol: str,
+    closes: Mapping[date, float],
+    currency: str | None,
+    timezone_name: str | None,
+) -> dict[str, Any]:
+    """Payload de volatilité d'un ticker, à partir de clôtures déjà bornées.
+
+    Fonction pure : elle ne fait aucun appel réseau, ce qui la rend testable sur
+    les séries figées de `tests/fixtures/risk/`, sans mock.
+
+    Lève `OutOfCoverageError` si l'historique est trop court — voir la route
+    pour l'argument du 404.
+    """
+    returns_by_day = simple_returns(closes)
+    series = [returns_by_day[day] for day in sorted(returns_by_day)]
+
+    # Historique trop court : la ressource n'existe pas pour ce ticker, et elle
+    # n'existera pas avant des années de cotation. 404, pas un bloc null — sur
+    # un endpoint mono-ticker, un corps vide serait un 200 qui ne sert rien. Le
+    # bloc null reste la réponse du payload portefeuille, où les AUTRES lignes
+    # ont, elles, quelque chose à dire.
+    if len(series) < MIN_SESSIONS_GARCH:
+        raise OutOfCoverageError(
+            symbol.upper(),
+            f"{len(series)} séances exploitables, {MIN_SESSIONS_GARCH} requises "
+            "pour un GARCH(1,1) dont la persistance soit estimée et non bruitée",
+        )
+
+    fitted = fit_garch(series)
+    sessions_used = len(series)
+    if fitted.get("degraded_reason") is not None:
+        garch = _null_garch(fitted["degraded_reason"], sessions_used)
+    else:
+        garch = {**fitted, "sessions_used": sessions_used}
+
+    return {
+        "symbol": symbol.upper(),
+        "as_of": max(closes).isoformat(),
+        "computed_at": datetime.now(tz=timezone.utc)
+        .isoformat(timespec="seconds")
+        .replace("+00:00", "Z"),
+        "currency": currency,
+        "exchange_timezone": timezone_name,
+        "shape_version": TICKER_VOLATILITY_SHAPE_VERSION,
+        "params": {
+            "lookback_period": LOOKBACK_PERIOD,
+            "return_type": "simple",
+            "scale": ARCH_SCALE,
+            "annualization_factor": ANNUALIZATION_FACTOR,
+            "min_sessions": MIN_SESSIONS_GARCH,
+            "horizon": "H+1",
+            # Dit dans le payload, pas seulement dans la doc : le lecteur d'une
+            # réponse doit savoir que ce chiffre n'est pas comparable à celui
+            # de /portfolio/risk sur une ligne non-USD.
+            "fx_converted": False,
+        },
+        "coverage": {
+            "sessions": len(closes),
+            "returns_used": sessions_used,
+            "first_session": min(closes).isoformat(),
+            "last_session": max(closes).isoformat(),
+        },
+        "garch": garch,
+    }
+
+
 # --- Orchestration -----------------------------------------------------------
 
 
@@ -434,12 +556,26 @@ class RiskService:
         self.yfinance = yfinance
         self.ecb = ecb
 
-    async def _load_closes(self, quote_ticker: str, until: date) -> dict[date, float] | None:
-        """Clôtures 5 ans d'un symbole. `None` si la source est en panne."""
+    async def _load_closes(
+        self, quote_ticker: str, until: date, *, strict: bool = False
+    ) -> dict[date, float] | None:
+        """Clôtures 5 ans d'un symbole. `None` si la source est en panne.
+
+        `strict=True` laisse remonter `TickerNotFoundError` : sur un endpoint
+        mono-ticker, un symbole qui n'existe pas est un 404, pas un 503 — un
+        503 pousserait le front à retenter ce qui ne marchera jamais. Dans le
+        payload portefeuille au contraire, la ligne dégrade et les autres
+        vivent, d'où le défaut.
+        """
         try:
             rows = await self.yfinance.get_history(
                 quote_ticker, period=LOOKBACK_PERIOD, interval="1d"
             )
+        except TickerNotFoundError:
+            if strict:
+                raise
+            logger.warning("risk : %s introuvable chez la source", quote_ticker)
+            return None
         except Exception as e:  # noqa: BLE001 — le routing amont ne couvre pas /risk
             logger.warning("risk : historique %s indisponible (%s)", quote_ticker, e)
             return None
@@ -478,6 +614,63 @@ class RiskService:
         )
         await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
         return payload
+
+    async def compute_ticker_volatility(self, symbol: str) -> dict[str, Any]:
+        """Volatilité GARCH(1,1) d'un ticker isolé, dans SA devise de cotation.
+
+        Hors contexte portefeuille, **aucune conversion de change** : la mesure
+        juste est la volatilité intrinsèque du titre. Convertir en USD y
+        ajouterait la volatilité de l'EUR/USD, qui appartient au portefeuille
+        qui détient la ligne, pas au titre lui-même. C'est toute la différence
+        avec `/portfolio/risk`, où les lignes doivent être comparables entre
+        elles et donc converties.
+
+        Même service, mêmes gardes, même doctrine `null` : le fit passe par
+        `fit_garch`, les gardes par `passes_parameter_guards`. Rien n'est
+        dupliqué.
+        """
+        symbol = symbol.upper()
+        info = await self._load_quote_metadata(symbol)
+        currency = info.get("currency")
+        cutoff = last_closed_session_date(
+            timezone_name=info.get("exchangeTimezoneName")
+        )
+
+        cache_key = build_ticker_volatility_cache_key(symbol, cutoff)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        closes = await self._load_closes(symbol, cutoff, strict=True)
+        if closes is None:
+            raise SourceUnavailableError(
+                "yfinance", f"historique de prix indisponible pour {symbol}"
+            )
+
+        # Le fit est bloquant et purement CPU : même idiome que le portefeuille.
+        payload = await asyncio.to_thread(
+            ticker_volatility_payload,
+            symbol,
+            closes,
+            currency,
+            info.get("exchangeTimezoneName"),
+        )
+        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        return payload
+
+    async def _load_quote_metadata(self, symbol: str) -> dict[str, Any]:
+        """Devise et fuseau de la place. Jamais bloquant : `{}` si la source tombe.
+
+        Ce sont deux métadonnées **stables** — une action ne change ni de devise
+        ni de fuseau — d'où la lecture depuis `get_info`, caché 7 jours. Ce qui
+        doit être frais, c'est l'heure courante, pas la place.
+        """
+        try:
+            info = await self.yfinance.get_info(symbol)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("risk : métadonnées %s indisponibles (%s)", symbol, e)
+            return {}
+        return info if isinstance(info, dict) else {}
 
     def _assemble(
         self,
@@ -577,7 +770,7 @@ class RiskService:
             .isoformat(timespec="seconds")
             .replace("+00:00", "Z"),
             "base_currency": "USD",
-            "shape_version": SHAPE_VERSION,
+            "shape_version": PORTFOLIO_SHAPE_VERSION,
             "params": {
                 "lookback_period": LOOKBACK_PERIOD,
                 "return_type": "simple",

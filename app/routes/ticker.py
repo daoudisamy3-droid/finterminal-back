@@ -624,6 +624,50 @@ async def get_short_interest(
         },
     )
 
+@router.get("/{symbol}/volatility")
+async def get_volatility(request: Request, symbol: str) -> dict[str, Any]:
+    """Volatilité GARCH(1,1) du titre, horizon H+1, **dans sa devise de cotation**.
+
+    Même moteur que `/api/v1/portfolio/risk` (`app/services/risk.py`) : mêmes
+    gardes post-fit sur les paramètres, même refus de faire confiance au
+    `convergence_flag`, même doctrine `null`. Une seule chose change, et elle
+    change tout au niveau du sens :
+
+    **Aucune conversion de change ici.** `/portfolio/risk` convertit toutes les
+    lignes en USD parce qu'elles doivent être comparables entre elles et
+    combinables en une covariance ; la volatilité qu'il sert pour une ligne EUR
+    contient donc aussi celle de l'EUR/USD. Hors portefeuille, cette part est
+    du bruit importé : la mesure juste est la volatilité **intrinsèque** du
+    titre, dans la devise où il cote. Le champ `currency` dit laquelle, et les
+    deux endpoints peuvent légitimement servir deux chiffres différents pour le
+    même ticker — mesuré sur AIXA.DE, l'écart est réel et documenté dans
+    `etape0_fx.md`.
+
+    `as_of` est la dernière séance close **du marché du ticker** : une ligne
+    XETRA n'attend pas la clôture de New York.
+
+    Historique insuffisant → 404 `out_of_coverage` : moins de 1 000 séances, la
+    persistance du modèle n'est pas estimée mais bruitée (mesuré, Phase 0 §4.5),
+    et servir un chiffre quand même serait servir du bruit avec un intervalle de
+    confiance implicite. Une garde de paramètre qui tombe → 200, bloc `garch`
+    entièrement `null` avec `degraded_reason`.
+    """
+    service = request.app.state.risk
+    try:
+        data = await service.compute_ticker_volatility(symbol)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
+    except SourceUnavailableError as e:
+        logger.warning("volatility : source indisponible sur %s : %s", symbol, e.reason)
+        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+    return {
+        "source": "yfinance",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "volatility",
+    }
+
+
 @router.get("/{symbol}/dividends-splits")
 async def get_dividends_splits(
     symbol: str,

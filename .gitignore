@@ -6,3 +6,11 @@ venv/
 *.egg-info/
 .env
 .DS_Store
+
+# CodeGraph local index
+.codegraph/
+
+# Instructions locales de l'agent. Décision actée : CLAUDE.md reste à la
+# racine et NON versionné. Ignoré explicitement pour qu'un `git add .` ne le
+# ramasse pas par accident. La doctrine mesurée, elle, vit dans docs/phase0/.
+CLAUDE.md

@@ -6,15 +6,32 @@ redis==5.1.1
 python-dotenv==1.0.1
 pydantic==2.9.2
 curl_cffi==0.7.4
+# Aucun import direct : requis par edgartools ; pin >=5 pour éviter lxml 4.x.
 lxml>=5.0.0
 sqlalchemy>=2.0
-alembic>=1.13
 asyncpg>=0.29
 openpyxl>=3.1
-pandas>=2.0
 python-multipart>=0.0.9
-pytest>=8.0
-edgartools~=5.36
+
+# Pins de version — même raisonnement que le bloc arch/scipy ci-dessous et que
+# le pin de l'interpréteur (PR #29) : ce qui n'est pas épinglé bouge sans
+# commit, et les paquets à wheels compilés (cp313) suivent en silence.
+#
+# pandas : `>=2.0` résolvait en 3.0.5, une majeure cassante — et pandas 3.0
+# importe pyarrow (88 Mo) à chaque boot dès qu'il est présent. Version
+# réellement testée, ici épinglée.
+pandas==3.0.5
+# numpy : import DIRECT (`app/services/risk.py:42`, tout le calcul de
+# covariance) et pourtant jamais déclaré — il n'arrivait que comme transitif de
+# pandas, yfinance et arch. Une dépendance dont on dépend se déclare.
+numpy==2.5.2
+# edgartools : `~=5.36` autorisait tout <6.0 et résolvait en 5.49.0. On
+# s'appuie sur des détails d'implémentation non contractuels (`.obj()` qui
+# remonte un `httpx.HTTPStatusError` nu, zéros du legacy à la place de `None`,
+# nombre de tentatives figé dans des décorateurs) que seuls des tests
+# `network` verrouillent — donc déselectionnés du run par défaut : une
+# régression de mineure passerait inaperçue.
+edgartools==5.49.0
 
 # Module risque v2 (GET /api/v1/portfolio/risk) — GARCH(1,1) univarié.
 # arch tire scipy, statsmodels et patsy en install_requires : ce ne sont pas

@@ -23,6 +23,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.types import ASGIApp
 
+from app import config
 from app.mcp_server import (
     MCP_PATH,
     OAUTH_FLOW_PATHS,
@@ -127,6 +128,94 @@ def presented_key_state(presented: str | None, expected: str) -> str:
     return "invalide"
 
 
+# --- La seconde preuve : le jeton Bearer du connecteur web -------------------
+#
+# `/mcp` accepte DEUX mécanismes — l'en-tête partagé du CLI, ou un jeton OAuth.
+# La Phase 0 le dit sans détour : deux portes valent moins qu'une, celle qu'on
+# teste le moins est celle qui cède. D'où trois règles d'écriture ici :
+#
+# 1. **Les deux vérifications sont indépendantes et complètes.** Aucune ne
+#    « rattrape » l'autre : on vérifie la clé, puis on vérifie le jeton, et
+#    deux échecs restent deux échecs. Un `or` posé sur des valeurs plutôt que
+#    sur des vérifications ferait qu'une preuve présente mais fausse compte
+#    comme une preuve.
+# 2. **Le Bearer n'ouvre QUE `/mcp`.** `/api/v1/*` n'est pas une ressource MCP
+#    — c'est déjà la raison pour laquelle `WWW-Authenticate` n'y est pas émis.
+#    La réciproque doit tenir : un jeton négocié pour `/mcp` n'ouvre que `/mcp`.
+# 3. **L'audience et la portée sont vérifiées ICI.** Mesuré dans
+#    `mcp/server/auth/middleware/bearer_auth.py` : `BearerAuthBackend` contrôle
+#    l'existence et l'expiration du jeton, **et rien d'autre**. Un jeton émis
+#    pour une autre ressource y passerait. La PR du provider avait recopié
+#    l'audience jusque dans le jeton en laissant sa validation à ce niveau.
+
+_BEARER_PREFIX = "bearer "
+
+
+class _BearerVerdict:
+    """Résultat d'un contrôle de jeton : ouvert, refusé, ou portée insuffisante.
+
+    Trois états et non deux, parce que 401 et 403 ne disent pas la même chose
+    à un client conforme : il retente après un 401 — le jeton a pu expirer —
+    et abandonne sur un 403. Les confondre le ferait boucler sur un refus
+    définitif.
+    """
+
+    GRANTED = "granted"
+    DENIED = "denied"
+    INSUFFICIENT_SCOPE = "insufficient_scope"
+
+
+async def verify_bearer(request: Request) -> str:
+    """Contrôle le jeton d'accès présenté, s'il y en a un. Rend un `_BearerVerdict`.
+
+    Ne lève jamais : une base indisponible, un provider absent ou un en-tête
+    malformé rendent `DENIED`. Un refus est la bonne réponse à « je ne peux pas
+    vérifier » — c'est l'inverse qui serait une faille.
+    """
+    header = request.headers.get("Authorization", "")
+    if not header.lower().startswith(_BEARER_PREFIX):
+        return _BearerVerdict.DENIED
+
+    provider = getattr(request.app.state, "oauth_provider", None)
+    if provider is None or not provider.storage_available():
+        return _BearerVerdict.DENIED
+
+    from app.oauth_wiring import mcp_resource_url
+
+    expected_audience = mcp_resource_url()
+    if expected_audience is None:
+        # Pas d'issuer configuré : aucune audience à laquelle comparer, donc
+        # rien à accepter. Le flux n'est pas activé.
+        return _BearerVerdict.DENIED
+
+    raw = header[len(_BEARER_PREFIX) :].strip()
+    try:
+        token = await provider.load_access_token(raw)
+    except Exception:  # noqa: BLE001 — une panne de stockage refuse, jamais n'ouvre
+        logger.exception("Vérification du jeton OAuth impossible — accès refusé")
+        return _BearerVerdict.DENIED
+
+    if token is None:
+        return _BearerVerdict.DENIED
+
+    # RFC 8707. Un jeton sans audience n'est PAS un jeton « pour tout le
+    # monde » : sans elle, rien ne le rattache à cette ressource plutôt qu'à
+    # une autre, et c'est précisément ce que la spec interdit d'accepter.
+    if not token.resource or str(token.resource) != expected_audience:
+        logger.warning(
+            "Jeton OAuth refusé : audience %r, attendue %r",
+            token.resource,
+            expected_audience,
+        )
+        return _BearerVerdict.DENIED
+
+    required = set(config.OAUTH_SCOPES)
+    if not required.issubset(set(token.scopes or [])):
+        return _BearerVerdict.INSUFFICIENT_SCOPE
+
+    return _BearerVerdict.GRANTED
+
+
 class SharedKeyMiddleware(BaseHTTPMiddleware):
     """Exige l'en-tête partagé. Rejette en 401 quand il manque ou qu'il est faux.
 
@@ -167,11 +256,37 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
 
         request.state.api_key_configured = configured
         request.state.api_key_valid = state == "valide"
+        # Posé dans TOUS les cas, comme les deux au-dessus : une route qui le
+        # lit ne doit pas avoir à distinguer « faux » d'« attribut absent ».
+        request.state.oauth_authenticated = False
 
         if not configured or request.method == "OPTIONS":
             return await call_next(request)
         if request.url.path in EXEMPT_PATHS or _is_oauth_path(request.url.path):
             return await call_next(request)
+
+        # Seconde preuve, et seulement sur le chemin MCP. La vérification de
+        # la clé est ENTIÈREMENT faite au-dessus : on n'arrive ici que parce
+        # qu'elle a échoué, et le jeton est vérifié de son côté tout aussi
+        # complètement. Deux échecs restent deux échecs.
+        if state != "valide" and request.url.path == MCP_PATH:
+            verdict = await verify_bearer(request)
+            if verdict == _BearerVerdict.GRANTED:
+                request.state.oauth_authenticated = True
+                return await call_next(request)
+            if verdict == _BearerVerdict.INSUFFICIENT_SCOPE:
+                logger.warning("Jeton OAuth refusé : portée insuffisante")
+                return JSONResponse(
+                    status_code=403,
+                    content={
+                        "error": "insufficient_scope",
+                        "detail": (
+                            "Ce jeton n'a pas la portée requise : "
+                            f"{' '.join(config.OAUTH_SCOPES)}."
+                        ),
+                    },
+                    headers=_challenge_header(request),
+                )
 
         if state != "valide":
             logger.warning(

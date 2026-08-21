@@ -385,6 +385,57 @@ première idée qui vient. Le blocage n'est pas côté serveur.
 L'ordre suit la même règle qu'au chantier B : **ce qui ouvre une porte arrive
 en dernier**, et chaque étape est vérifiable seule.
 
+### Livré (2026-08-21) — les quatre PR, et ce que chacune a réellement coûté
+
+| PR | | Ce qu'elle a livré, et l'imprévu |
+|---|---|---|
+| 1 — porte de découverte | #52 | Conforme au plan. Un correctif immédiat (#54) : derrière le proxy Railway, le défi annonçait `http` — `--forwarded-allow-ips` dans le `Procfile` |
+| 2 — provider | #53 | Conforme. Postgres, accès 1 h, rafraîchissement 30 j rotatif |
+| 3 — consentement | #56 | **Deux défauts trouvés dans les PR précédentes**, cf. l'errata `state` ci-dessus et la note sur `create_all` ci-dessous |
+| 4 — câblage | #57 | Conforme. La validation d'audience, que le SDK ne fait pas, est ajoutée dans le middleware |
+
+#### `create_all` ne modifie jamais une table existante
+
+Piège certain pour une session future, découvert en ajoutant la colonne
+`state` à la PR 3. Les deux tables OAuth avaient été créées au déploiement de
+la PR 2 ; `create_all` crée les tables **manquantes** et ne touche pas à
+celles qui existent, donc la colonne n'aurait jamais atteint la production.
+Le défaut ne se serait vu qu'à la première écriture réelle, sous la forme
+d'une colonne inconnue — c'est-à-dire au premier consentement d'un
+utilisateur.
+
+`_RECREATED_WHEN_EMPTY` (`app/db/database.py`) recrée au boot les tables
+vides dont le schéma a bougé. Elle ne contient que `transactions` et les deux
+tables OAuth, et **le comptage reste la garde** : une table peuplée n'est
+jamais supprimée. `universe`, `thirteenf_breadth` et `financial_metrics` en
+sont exclues à dessein — une recréation au boot masquerait une ingestion
+oubliée derrière une table vide mais neuve.
+
+**La règle générale** : toute PR qui ajoute une colonne à une table déjà
+déployée doit se demander comment cette colonne atteint la production. Le
+dépôt n'a pas de migrations ; il n'a que ce mécanisme-là et la migration à la
+main.
+
+#### Ce que le SDK ne valide pas, et que nous validons
+
+Relu dans `mcp/server/auth/middleware/bearer_auth.py` : `BearerAuthBackend`
+vérifie que le jeton existe et qu'il n'a pas expiré, **et rien d'autre**. Ni
+l'audience (RFC 8707), ni la portée. Un jeton émis pour une autre ressource y
+passerait.
+
+Les deux contrôles sont donc dans `app/middleware.py`, avec `verify_bearer` :
+audience absente ou différente ⇒ 401 ; portée insuffisante ⇒ **403**, parce
+qu'un client conforme retente après un 401 (le jeton a pu expirer) et
+abandonne sur un 403. Les confondre le ferait boucler sur un refus définitif.
+
+#### Ce qui n'a toujours pas pu être mesuré
+
+Le `issuer` servi porte une **barre finale** (`https://…app/`) : `AnyHttpUrl`
+de pydantic la pose, et le SDK construit ses métadonnées à partir de ce type.
+Rien ne permet de savoir depuis ce dépôt si le client claude.ai compare
+l'issuer octet à octet. C'est le dernier point que seule une tentative de
+connexion réelle tranchera — au même titre que le §1.
+
 ### Ce qui revient à Daoudi
 
 1. **Comment un humain prouve son droit sur `/authorize`.** C'est LA décision.

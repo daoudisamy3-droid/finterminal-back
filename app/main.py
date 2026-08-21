@@ -14,6 +14,7 @@ from app.cache import Cache
 from app.db.database import close_db, init_db
 from app.exceptions import OutOfCoverageError
 from app.mcp_server import attach as attach_mcp
+from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
 from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
@@ -197,6 +198,17 @@ app.include_router(oauth_consent_router)
 # que le reste de l'API. Décision explicite — un chemin d'appel qui échappe au
 # contrôle est un chemin dont le contrat d'erreur n'est plus le même.
 attach_mcp(app)
+
+# Routes du serveur d'autorisation OAuth : métadonnées, `/authorize`, `/token`.
+# Montées seulement si les quatre variables sont là — sinon rien n'est monté et
+# l'API se comporte exactement comme avant. Le CLI, qui passe par l'en-tête
+# partagé, n'est concerné dans aucun des deux cas.
+#
+# L'ordre vis-à-vis des middlewares déclarés plus haut n'a aucune importance :
+# un middleware enveloppe l'application entière, pas une liste de routes figée
+# au moment de sa déclaration. Ce qui protège ces chemins-ci n'est pas leur
+# position dans ce fichier mais leur présence dans `OAUTH_FLOW_PATHS`.
+attach_oauth(app)
 
 
 @app.get("/")

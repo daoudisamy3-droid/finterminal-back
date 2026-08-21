@@ -405,11 +405,21 @@ def test_the_shared_key_is_never_echoed_in_the_challenge(guarded: TestClient):
     assert KEY not in str(dict(body_and_headers.headers))
 
 
-def test_the_config_module_is_unchanged_by_this_pr():
-    """Aucune variable d'environnement nouvelle à cette étape.
+def test_the_oauth_client_is_configured_but_not_wired_yet():
+    """Le compteur de la PR précédente a fait son travail, et il est déplacé.
 
-    Le `client_id` et le `client_secret` arriveront avec le câblage, pas avec
-    l'ouverture de la porte.
+    Il affirmait qu'aucune variable OAuth n'existait — vrai tant que seule la
+    porte était ouverte. La PR du provider les introduit, et ce test bascule
+    délibérément plutôt que d'être supprimé : ce qu'il garde, c'est qu'elles
+    ne SERVENT encore à rien, aucune route n'étant montée.
     """
-    assert not hasattr(config, "OAUTH_CLIENT_ID")
-    assert not hasattr(config, "OAUTH_CLIENT_SECRET")
+    from app.mcp_server import OAUTH_FLOW_PATHS
+
+    assert hasattr(config, "OAUTH_CLIENT_ID")
+    assert hasattr(config, "OAUTH_CLIENT_SECRET")
+    assert config.OAUTH_SCOPES == ["finterminal:read"]
+
+    from app.main import app
+
+    paths = {getattr(r, "path", None) for r in app.routes}
+    assert not (OAUTH_FLOW_PATHS & paths), "aucune route du flux n'est montée"

@@ -69,6 +69,38 @@ CORS_ALLOWED_ORIGINS: list[str] = [
     if origin.strip()
 ] or _DEFAULT_CORS_ORIGINS
 
+# --- OAuth du connecteur claude.ai ------------------------------------------
+#
+# Le formulaire « Ajouter un connecteur personnalisé » de claude.ai n'accepte
+# qu'un `client_id` et un `client_secret` OAuth : aucun champ d'en-tête, aucun
+# jeton statique. Ces deux variables sont donc l'unique moyen de brancher le
+# connecteur web — le CLI, lui, continue par `X-FinTerminal-Key`.
+#
+# Absentes ⇒ le flux OAuth ne s'active pas et l'API se comporte exactement
+# comme avant. Même règle de dégradation gracieuse que partout ailleurs.
+#
+# `client_id` N'EST PAS UN SECRET : il circule dans l'URL d'autorisation. Ce
+# qui protège, c'est l'écran de consentement, qui exige `FINTERMINAL_API_KEY`.
+# Un flux qui auto-approuverait ouvrirait l'API à quiconque connaît cet
+# identifiant public.
+OAUTH_CLIENT_ID: str | None = os.getenv("OAUTH_CLIENT_ID") or None
+OAUTH_CLIENT_SECRET: str | None = os.getenv("OAUTH_CLIENT_SECRET") or None
+
+# URIs de redirection autorisées, séparées par des virgules. Le SDK les compare
+# EXACTEMENT à celle demandée : une URI non listée fait échouer l'autorisation
+# avant tout écran. C'est la défense contre la redirection ouverte, et elle ne
+# tolère pas l'à-peu-près — pas de joker, pas de préfixe.
+OAUTH_REDIRECT_URIS: list[str] = [
+    uri.strip()
+    for uri in os.getenv("OAUTH_REDIRECT_URIS", "").split(",")
+    if uri.strip()
+]
+
+# Un seul scope, et il dit ce que le périmètre v1 est : la lecture. Les 39
+# outils sont identiques à ceux du CLI — deux surfaces aux périmètres
+# différents recréeraient la divergence qu'on a refusée sur `/all`.
+OAUTH_SCOPES: list[str] = ["finterminal:read"]
+
 FINNHUB_API_KEY: str | None = os.getenv("FINNHUB_API_KEY") or None
 FINNHUB_BASE_URL: str = "https://finnhub.io/api/v1"
 

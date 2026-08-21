@@ -5,6 +5,11 @@
 - `universe` : univers d'actions FinanceDatabase, couche de DÉCOUVERTE.
 - `thirteenf_breadth` : breadth institutionnelle 13F pré-calculée depuis les
   jeux de données structurés SEC.
+- `oauth_authorization_codes` / `oauth_tokens` : le flux OAuth du connecteur
+  claude.ai. Deux tables et non une : un code d'autorisation et un jeton n'ont
+  ni la même durée de vie, ni les mêmes colonnes, ni le même cycle — mélanger
+  les deux obligerait à des colonnes nulles la moitié du temps et à un
+  discriminant qu'on oublierait un jour de filtrer.
 """
 
 from __future__ import annotations
@@ -260,3 +265,75 @@ class FinancialMetrics(Base):
                 self.snapshot_date.isoformat() if self.snapshot_date else None
             ),
         }
+
+
+# --- OAuth (connecteur claude.ai) -------------------------------------------
+#
+# POSTGRES ET NON REDIS, et l'arbitrage tient au MODE DE DÉFAILLANCE, pas à la
+# durabilité. `load_access_token` est appelé à CHAQUE requête MCP. Avec
+# `REDIS_URL` absente — la dégradation gracieuse du dépôt l'autorise
+# explicitement — `Cache` devient un no-op SILENCIEUX : le flux émettrait un
+# jeton, le perdrait aussitôt, et l'utilisateur verrait une reconnexion en
+# boucle sans le moindre message. C'est le « faux vert » que le dépôt proscrit
+# partout ailleurs. Sans `DATABASE_URL`, l'engine est `None` et l'échec est net.
+#
+# L'objection « une table dans une base sans migration » est tombée à la
+# mesure : `init_db` appelle `Base.metadata.create_all`, donc une table NEUVE
+# est créée au démarrage. Ce que le dépôt ne sait pas faire, c'est ALTÉRER une
+# table peuplée — ces deux-là naissent vides.
+#
+# Étude complète : `docs/phase0/phase0_mcp_oauth.md`.
+
+
+class OAuthAuthorizationCode(Base):
+    """Code d'autorisation, à USAGE UNIQUE et à vie très courte.
+
+    Consommé — c'est-à-dire supprimé — dès l'échange contre un jeton. La
+    suppression est ce qui rend l'usage unique : un code rejoué ne se trouve
+    plus, donc l'échange échoue, sans qu'aucun compteur n'ait à être juste.
+
+    `code_challenge` est stocké parce que PKCE se vérifie à l'échange, pas à
+    l'émission : le SDK compare ici le `code_verifier` présenté au challenge
+    reçu à l'autorisation.
+
+    `resource` porte l'audience visée (RFC 8707). Elle est recopiée dans le
+    jeton émis, et c'est elle qui permettra de refuser un jeton demandé pour
+    une autre ressource.
+    """
+
+    __tablename__ = "oauth_authorization_codes"
+
+    code = Column(String, primary_key=True)
+    client_id = Column(String, nullable=False, index=True)
+    scopes = Column(Text, nullable=False, default="")
+    redirect_uri = Column(String, nullable=False)
+    redirect_uri_provided_explicitly = Column(Boolean, nullable=False, default=False)
+    code_challenge = Column(String, nullable=False)
+    resource = Column(String, nullable=True)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+
+
+class OAuthToken(Base):
+    """Jeton d'accès ou de rafraîchissement.
+
+    Une seule table pour les deux, contrairement au code : ils partagent
+    exactement les mêmes colonnes et le même cycle, seule la durée change.
+    `kind` les distingue, et il est indexé parce que la purge et la rotation
+    filtrent dessus.
+
+    Durées arrêtées : **accès 1 h, rafraîchissement 30 jours**, et le
+    rafraîchissement est ROTATIF — chaque usage révoque l'ancien et en émet un
+    neuf. La spec l'exige pour un client public, donc on est aligné plutôt
+    qu'au-delà.
+    """
+
+    __tablename__ = "oauth_tokens"
+
+    token = Column(String, primary_key=True)
+    kind = Column(String, nullable=False, index=True)  # access | refresh
+    client_id = Column(String, nullable=False, index=True)
+    scopes = Column(Text, nullable=False, default="")
+    resource = Column(String, nullable=True)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)

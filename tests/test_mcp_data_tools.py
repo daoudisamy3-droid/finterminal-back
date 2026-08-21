@@ -104,10 +104,30 @@ def test_the_declared_keys_match_the_backs_own_source_of_truth():
     assert set(EuSeriesKey.__args__) == set(EcbClient.SERIES)
 
 
-def test_the_macro_keys_are_upper_case_because_the_route_is_case_sensitive():
-    """Mesuré : `macro/us/series/cpi` rend 400, `CPI` rend 200."""
+def test_the_schema_is_stricter_than_the_route_and_says_so():
+    """La seule divergence d'ENTRÉE du MCP, et elle est nommée.
+
+    La route fait `series_key.upper()` : mesuré, `/macro/us/series/{CPI, cpi,
+    Cpi}` rendent tous 200. Le `Literal` refuse les minuscules avant l'appel.
+
+    C'est assumé — la divergence porte sur l'entrée, jamais sur la sortie, et
+    l'erreur de validation liste les mêmes clés que le 400, sans aller-retour.
+    Mais elle doit être ÉCRITE, sinon la prochaine session la lira comme un
+    bug.
+
+    (Le rapport de Phase 0 annonçait cette route « sensible à la casse » :
+    inférence fausse tirée de deux 400 qui avaient une autre cause — `CPI`
+    n'est pas une clé EU, `ZZZZ` n'est une clé nulle part.)
+    """
+    import inspect
+
+    import app.routes.macro as macro_module
+    import app.mcp_tools_data as module
+
+    assert "series_key.upper()" in inspect.getsource(macro_module)
     for key in (*UsSeriesKey.__args__, *EuSeriesKey.__args__):
         assert key == key.upper()
+    assert "plus STRICT que l'API" in inspect.getsource(module)
 
 
 # --- Le screener -------------------------------------------------------------

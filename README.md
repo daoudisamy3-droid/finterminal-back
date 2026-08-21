@@ -133,9 +133,59 @@ que les vingt réunies. Les descriptions sont écrites à la main — l'OpenAPI
 donne les entrées, pas les sorties (44 opérations sur 47 y déclarent
 `{"type": "object"}` nu) ni les contrats d'erreur.
 
-État actuel : **39 outils**, le périmètre v1 complet — `health`, les 23
-familles ticker, et 15 outils portefeuille / macro / marchés / screener.
-Restent la documentation (PR 6).
+### Les 39 outils
+
+| groupe | n | notes |
+|---|---:|---|
+| `health` | 1 | `deep=true` sonde réellement les six sources |
+| `ticker_*` | 23 | les 24 familles moins `/all` |
+| `portfolio_*` | 5 | transactions, summary, risk, fx, macro-context |
+| `macro_*` | 4 | les clés de séries sont dans le schéma, en `Literal` |
+| `markets_*` | 4 | indices, forex, commodities, ipo-calendar |
+| `screener*` | 2 | `screener` et ses 22 filtres, `screener_options` |
+
+Exclus du périmètre v1 : les **quatre routes mutantes** du portefeuille, `/`,
+`/health`, `/ticker/{symbol}/all` et `/portfolio/transactions/{tx_id}`. Un test
+balaie tous les noms d'outils pour `create` / `update` / `delete` / `import` :
+la lecture seule ne dépend pas de la vigilance.
+
+### Ce qu'un agent doit savoir avant d'utiliser ces outils
+
+**Quatre familles changent de forme selon la source qui répond.** L'invariant
+« format FMP quelle que soit la source » n'est pas tenu en production, et le
+champ `source` est la seule chose qui dise laquelle on tient :
+
+| famille | `source: "fmp"` | `source: "yfinance"` |
+|---|---|---|
+| `profile` | 36 champs FMP | les **170** clés brutes de `.info` |
+| `ohlcv` | `date`, `open`… 5 ans | `Date`, `Open`… **37 ans** |
+| `earnings-surprises` | `epsActual`, `epsEstimated` | `'Reported EPS'`, `'EPS Estimate'` — **aucune clé commune** |
+| `dividends-splits` | liste de dicts | dict horodaté `{date: montant}` |
+
+**Dix familles rendent 200 avec `data` vide sur un ticker inexistant.** C'est
+le contrat assumé du routeur à repli, correct pour un front, trompeur pour un
+agent : `{"source": "fmp", "data": {"dividends": null}}` se lit « FMP a répondu
+que ce titre ne verse pas de dividende ». Le MCP ne peut rien y faire sans
+inférer — « `data` vide ⇒ le ticker n'existe pas » serait faux pour un titre
+réel sans dividende. Les descriptions le disent ; `ticker_profile` et
+`ticker_peers` sont les seuls à rendre un 404 franc.
+
+**Les erreurs sont relayées brutes.** `http_status` et, quand le back en pose
+une, l'étiquette `error` (`out_of_coverage`, `data_unavailable`,
+`unauthorized`, `payload_too_large`). Un 404 `out_of_coverage` est PERMANENT —
+la SEC ne couvrira jamais un émetteur non-US — là où un 503 se retente.
+Traduire les deux en « pas de données » ferait retenter l'un et abandonner
+l'autre, exactement à l'envers.
+
+### Dette connue
+
+- **`/filings` n'a ni `form` ni `limit`** : chez un gros déposant, il dépasse
+  le plafond (JPM 4,5 Mo, BAC 1,8 Mo) et l'outil devient une impasse.
+  `ticker_filings_search` couvre le besoin, le paramètre manquera un jour.
+- **`period` est ignoré sur le chemin FMP de `/ohlcv`** — dormant tant que FMP
+  ne sert plus cette famille, latent ensuite.
+- **Le schéma des séries macro est plus strict que la route**, qui met les clés
+  en majuscules elle-même. Seule divergence d'entrée du MCP, assumée.
 
 Les trois familles lourdes entrent sous le plafond avec un conseil de
 réduction. Mesuré : `ohlcv` passe à `period=1y` (~48 Ko) et est refusé dès

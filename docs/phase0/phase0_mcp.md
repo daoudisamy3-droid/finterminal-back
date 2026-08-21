@@ -916,6 +916,66 @@ donc plus large que décrit ; il est fermé depuis la PR #43.
 
 ---
 
+## Post-scriptum 2 — ce que la construction a corrigé (2026-08-21)
+
+Le périmètre v1 est livré : 39 outils, six PRs. Trois **mesures du rapport se
+sont révélées fausses** pendant la construction. Elles sont corrigées ici, pas
+réécrites plus haut : une mesure se date, et se corriger là où on l'a écrite
+effacerait la trace de l'erreur.
+
+| §  | Ce que le rapport dit | Ce qui est vrai |
+|---|---|---|
+| 5.2, 12.2 | 200 Ko « bloque `ohlcv max`, `filings` et `filings/search` » | **Faux.** `filings/search` passe toujours (55-67 Ko) et `filings` passe sur la plupart des déposants. Le plafond borne une RÉPONSE, pas un endpoint : mesuré, `/filings` va de 6 049 octets (XOM) à **4 568 807** (JPM). Ce que 200 Ko arrête vraiment : `ohlcv` en `period=max` ou `5y`, et `/filings` chez les gros déposants |
+| 2.3 | `/macro/*/series/{key}` est « sensible à la casse » | **Faux.** La route fait `series_key.upper()` : `/macro/us/series/{CPI, cpi, Cpi}` rendent tous 200. Les deux 400 qui avaient fondé l'inférence avaient une autre cause — `CPI` n'est pas une clé EU, `ZZZZ` n'est une clé nulle part. Inférence tirée de deux points qui s'expliquaient autrement |
+| 2.3 | `/screener` a « 21 paramètres » | **22.** Comptés dans l'OpenAPI |
+
+Deux **faits de terrain** apparus après coup, qui ne contredisent pas le
+rapport mais le déplacent :
+
+- **FMP a continué de reculer.** Le 20/08, `ohlcv` sortait en `fmp` sur AAPL ;
+  le 21/08, en `yfinance` pour tout le monde. Conséquence : le piège du §5.3 —
+  `period` ignoré sur le chemin FMP, 206 099 octets pour `1y` comme pour
+  `max` — est **dormant, pas corrigé**. Il remordra le jour où FMP reviendra.
+- **`FastMCP` était inutilisable.** Sous les épingles du dépôt, tout
+  `fastmcp >= 2.3` exige `pydantic >= 2.11.7`, épinglé à 2.9.2 ; seul
+  `fastmcp==2.2.0` passait, pour 18 paquets. Le SDK officiel `mcp==1.12.4`
+  rend le même service — `mcp.server.fastmcp.FastMCP` EST FastMCP — pour 11
+  paquets et zéro épingle déplacée.
+
+### Dette nommée, à ne pas redécouvrir
+
+1. **`/filings` sans `form` ni `limit`** est une impasse chez les gros
+   déposants. `ticker_filings_search` couvre le besoin (55-65 Ko même sur JPM),
+   mais le paramètre manquera un jour.
+2. **`period` ignoré sur le chemin FMP** de `/ohlcv` — dormant, latent.
+3. **Quatre familles changent de forme selon la source** : `profile` (36 clés
+   FMP contre 170 clés yfinance brutes), `ohlcv` (`date` contre `Date`, 5 ans
+   contre 37), `earnings-surprises` (aucune clé commune entre les deux
+   vocabulaires), `dividends-splits` (liste de dicts contre dict horodaté).
+   Les descriptions d'outils le disent ; l'invariant du dépôt, lui, reste violé.
+4. **Le schéma des séries macro est plus strict que la route** — divergence
+   d'entrée assumée, la seule du MCP.
+
+### Un motif, pas deux anecdotes : le défaut qui fait tomber un AUTRE fichier
+
+Il s'est produit **deux fois** dans la même soirée, et les deux fois le
+diagnostic accusait l'innocent :
+
+| Chantier | Cause | Effet |
+|---|---|---|
+| B3, clé partagée | un `TestClient` ouvrait une connexion asyncpg sur SA boucle ; elle survivait dans le pool du moteur **global**, attachée à une boucle morte | **38 tests** de `test_universe_endpoints` tombaient au SETUP, `RuntimeError: Event loop is closed` |
+| MCP PR 1 | serveur MCP construit à l'import ; son gestionnaire de session refuse d'être relancé | **66 tests** d'autres fichiers tombaient au SETUP — l'application n'était démarrable qu'une fois par processus |
+
+Dans les deux cas : **zéro erreur dans le fichier fautif**, et une cause
+partagée par un état de processus. La leçon vaut au-delà du MCP —
+**quand des tests tombent en masse dans un fichier qu'on n'a pas touché,
+chercher l'état global que le fichier qu'on VIENT d'écrire a laissé derrière
+lui**, pas la régression dans celui qui échoue. Les deux corrections ont été
+les mêmes : neutraliser la ressource globale dans le fichier fautif, et faire
+porter l'état par le cycle de vie plutôt que par le module.
+
+---
+
 ## Annexe — reproduire les mesures
 
 ```bash

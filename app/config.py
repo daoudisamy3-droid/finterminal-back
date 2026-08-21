@@ -101,6 +101,24 @@ OAUTH_REDIRECT_URIS: list[str] = [
 # différents recréeraient la divergence qu'on a refusée sur `/all`.
 OAUTH_SCOPES: list[str] = ["finterminal:read"]
 
+# URL publique sous laquelle cette API est joignable, SANS chemin ni barre
+# finale. Elle devient l'`issuer` du serveur d'autorisation.
+#
+# Configurée et non déduite de la requête, contrairement au `WWW-Authenticate`
+# du 401. Les deux cas sont différents : ce défi-là désigne une URL de
+# métadonnées à lire tout de suite, sur la connexion en cours, alors que
+# l'`issuer` est GRAVÉ dans les métadonnées servies et dans l'audience des
+# jetons émis. Le déduire ferait dépendre l'identité du serveur
+# d'autorisation de l'en-tête `Host` de l'appelant — c'est-à-dire d'une valeur
+# que l'appelant choisit. RFC 8414 exige en outre HTTPS, ce que le SDK
+# vérifie (`validate_issuer_url`).
+#
+# Absente ⇒ aucune route OAuth n'est montée. Le flux ne s'active pas à moitié :
+# monter `/authorize` sans savoir sous quelle URL on est joignable servirait
+# des métadonnées fausses, donc un connecteur qui échoue au dernier moment
+# plutôt qu'un flux visiblement absent.
+OAUTH_ISSUER_URL: str | None = (os.getenv("OAUTH_ISSUER_URL") or "").rstrip("/") or None
+
 FINNHUB_API_KEY: str | None = os.getenv("FINNHUB_API_KEY") or None
 FINNHUB_BASE_URL: str = "https://finnhub.io/api/v1"
 

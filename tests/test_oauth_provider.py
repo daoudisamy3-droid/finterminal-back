@@ -411,24 +411,43 @@ def test_the_purge_never_touches_a_live_row(provider):
 # --- Ce que cette PR ne fait PAS ---------------------------------------------
 
 
-def test_the_sdk_routes_are_still_not_mounted():
-    """Le flux OAuth reste fermé : aucun code ne peut encore être DEMANDÉ.
+def test_the_flow_is_mounted_only_when_it_is_configured():
+    """Troisième et dernier basculement de ce garde-fou.
 
-    Ce test a basculé avec la PR de l'écran de consentement, comme celui de la
-    porte de découverte avait basculé avec celle du provider. Il ne perd pas
-    son objet, il le resserre : `CONSENT_PATH` est désormais monté — et n'a
-    rien à consentir, faute de producteur de demandes — tandis que `/authorize`
-    et `/token`, les deux routes du SDK qui ouvrent réellement le flux, ne le
-    sont toujours pas. Elles arrivent au câblage.
+    Il affirmait « rien n'est monté », puis « rien qui DÉLIVRE n'est monté ».
+    Le câblage rend cette formulation caduque : `/authorize` et `/token` sont
+    désormais montés — mais **seulement si la configuration est complète**.
+
+    Le test doit donc porter sur cette conditionnelle et non sur l'état de
+    l'environnement qui l'exécute. Écrire « `/authorize` n'est pas monté »
+    resterait vert sur une machine sans variables OAuth, et deviendrait faux
+    le jour où quelqu'un les pose dans son `.env` — un test qui passe pour une
+    raison qu'il n'énonce pas.
+
+    Ce qui reste vrai dans TOUS les cas, et qui est l'invariant réel : l'écran
+    de consentement est monté inconditionnellement, et le flux ne s'ouvre
+    jamais à moitié.
     """
     from app.main import app
+    from app.oauth_wiring import attach_oauth  # noqa: F401  (documente la source)
 
     paths = {getattr(r, "path", None) for r in app.routes}
 
-    assert "/authorize" not in paths
-    assert "/token" not in paths
-    # Monté, donc joignable : c'est la PR de l'écran qui l'a câblé.
     assert CONSENT_PATH in paths
+
+    configured = all(
+        (
+            config.OAUTH_ISSUER_URL,
+            config.OAUTH_CLIENT_ID,
+            config.OAUTH_CLIENT_SECRET,
+            config.OAUTH_REDIRECT_URIS,
+        )
+    )
+    issuing = {"/authorize", "/token"}
+    if configured:
+        assert issuing <= paths, "configuration complète : le flux doit être ouvert"
+    else:
+        assert not (issuing & paths), "configuration absente : rien ne doit s'ouvrir"
 
 
 def test_the_provider_reads_its_session_factory_at_call_time():

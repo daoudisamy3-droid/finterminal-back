@@ -414,20 +414,23 @@ def test_the_oauth_client_is_configured_but_not_wired_yet():
     ne SERVENT encore à rien.
 
     Second basculement, avec l'écran de consentement : « aucune route du flux »
-    devient « aucune route qui DÉLIVRE ». L'écran est monté et ne délivre rien —
-    seul `provider.authorize()` crée une demande, et c'est `/authorize`, encore
-    absent, qui l'appelle. Ce qui reste verrouillé est donc l'essentiel : les
-    deux routes du SDK par lesquelles un jeton peut sortir.
+    devient « aucune route qui DÉLIVRE ».
+
+    Troisième et dernier, avec le câblage : les routes existent maintenant, et
+    l'affirmation qui survit à toutes les configurations est l'**exemption** —
+    tout chemin du flux doit rester joignable sans en-tête partagé, monté ou
+    non. C'est elle que ce fichier a toujours eu pour objet, et elle ne dépend
+    d'aucune variable d'environnement.
+
+    Ce qui est monté ou pas selon la configuration est vérifié ailleurs, là où
+    la configuration peut être forcée : `test_oauth_wiring.py`.
     """
-    from app.mcp_server import OAUTH_FLOW_PATHS
-    from app.services.oauth_provider import CONSENT_PATH
+    from app.middleware import _is_oauth_path
 
     assert hasattr(config, "OAUTH_CLIENT_ID")
     assert hasattr(config, "OAUTH_CLIENT_SECRET")
+    assert hasattr(config, "OAUTH_ISSUER_URL")
     assert config.OAUTH_SCOPES == ["finterminal:read"]
 
-    from app.main import app
-
-    paths = {getattr(r, "path", None) for r in app.routes}
-    issuing = OAUTH_FLOW_PATHS - {CONSENT_PATH}
-    assert not (issuing & paths), "aucune route délivrant un jeton n'est montée"
+    for path in DISCOVERY_PATHS + ["/authorize/consent"]:
+        assert _is_oauth_path(path), f"{path} doit rester exempté"

@@ -126,8 +126,16 @@ Le plafond borne une **réponse**, pas un endpoint. Mesuré, `/filings` va de
 6 Ko (XOM) à 4,5 Mo (JPM) selon le déposant : AAPL et WFC passent, JPM et BAC
 sont refusés.
 
-État actuel : **socle + plafond + 1 outil** (`health`). Les 38 autres arrivent
-par PRs successives.
+**Un outil par route**, jamais un outil paramétré par famille : le dépôt sert
+six enveloppes différentes et trois familles changent de forme selon la source
+qui répond, donc une description commune serait soit fausse, soit plus longue
+que les vingt réunies. Les descriptions sont écrites à la main — l'OpenAPI
+donne les entrées, pas les sorties (44 opérations sur 47 y déclarent
+`{"type": "object"}` nu) ni les contrats d'erreur.
+
+État actuel : **socle + plafond + 21 outils** — `health` et les 20 familles
+ticker bornées. Restent `ohlcv`, `filings`, `filings/search` (PR 4) puis
+portfolio, macro, markets et screener (PR 5).
 
 ## Lancer en local
 

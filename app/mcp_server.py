@@ -288,6 +288,13 @@ def build_server() -> FastMCP:
         """
         return await relay_get("/api/v1/health", {"deep": "true" if deep else "false"})
 
+    # Import LOCAL, pas en tête de module : `mcp_tools_ticker` importe
+    # `relay_get` d'ici, et l'import croisé au niveau du module ferait une
+    # boucle. Le coût est nul, `build_server()` n'est appelé qu'au démarrage.
+    from app.mcp_tools_ticker import register as register_ticker_tools
+
+    register_ticker_tools(server)
+
     return server
 
 

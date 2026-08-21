@@ -125,7 +125,20 @@ PROTECTED_RESOURCE_METADATA_PATH = "/.well-known/oauth-protected-resource"
 # l'enregistrement dynamique désactivé, le SDK ne le monte pas, et c'est
 # l'endpoint le plus risqué du flux — un inconnu y enregistrerait son propre
 # client. Il disparaît par construction, pas par atténuation.
-OAUTH_FLOW_PATHS: frozenset[str] = frozenset({"/authorize", "/token"})
+# `/authorize/consent` est l'écran qui DEMANDE la clé partagée. Le soumettre à
+# `SharedKeyMiddleware` exigerait cette clé dans un en-tête pour atteindre la
+# page qui la demande dans un formulaire : la porte serait fermée par la
+# serrure qu'elle est censée ouvrir, et un navigateur ne joint de toute façon
+# aucun en-tête applicatif.
+#
+# Exempté du CONTRÔLE, pas de la PREUVE : la route vérifie la clé elle-même,
+# sur le corps du POST. Le littéral est écrit ici plutôt qu'importé de
+# `oauth_provider` — l'import tirerait SQLAlchemy dans un module de transport —
+# et un test verrouille son égalité avec `CONSENT_PATH`, pour que les deux ne
+# puissent pas diverger en silence.
+OAUTH_FLOW_PATHS: frozenset[str] = frozenset(
+    {"/authorize", "/authorize/consent", "/token"}
+)
 
 # Hôte fictif de l'appel de boucle : aucun DNS n'est résolu, aucun socket
 # ouvert — `ASGITransport` passe le scope directement à l'application. Le nom

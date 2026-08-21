@@ -188,13 +188,46 @@ Le reste de ce que le SDK apporte, vérifié dans son code :
 |---|---|---|
 | Vérification **PKCE** (`code_verifier`, `code_challenge`, SHA-256) | ✅ | `mcp/server/auth/handlers/token.py` |
 | `code_challenge` **exigé** à l'autorisation | ✅ | `handlers/authorize.py` |
-| Validation de `redirect_uri` et propagation de `state` | ✅ | `handlers/authorize.py` |
+| Validation de `redirect_uri` | ✅ | `handlers/authorize.py` |
+| Propagation de `state` sur le chemin d'**erreur** | ✅ | `handlers/authorize.py` |
+| Propagation de `state` sur le chemin de **succès** | ❌ | **à écrire** — cf. l'errata ci-dessous |
 | `WWW-Authenticate` avec `resource_metadata` sur le 401 | ✅ | `middleware/bearer_auth.py` |
 | Middleware qui exige le jeton sur `/mcp` (`RequireAuthMiddleware`) | ✅ | câblé par `FastMCP.streamable_http_app()` |
 | Métadonnées RFC 9728 générées depuis `AuthSettings` | ✅ | `handlers/metadata.py` |
 | Modèles `AccessToken`, `AuthorizationCode`, `resource` (RFC 8707) | ✅ | `server/auth/provider.py` |
 | **Stockage** des clients, codes et jetons | ❌ | à écrire |
 | **Consentement de l'utilisateur** | ❌ | à écrire |
+
+#### Errata (2026-08-21, PR 3) — le `state` du succès n'est pas propagé
+
+Ce tableau affirmait initialement, sur une seule ligne, que le SDK validait
+`redirect_uri` **et** propageait `state`. La première moitié est exacte, la
+seconde ne l'est qu'à moitié, et la nuance est structurante.
+
+Relu dans `mcp/server/auth/handlers/authorize.py` : `state` n'est réinjecté que
+par le helper `error_response()`. Sur le chemin de **succès**, le handler fait
+
+```python
+return RedirectResponse(
+    url=await self.provider.authorize(client, auth_params),
+    status_code=302,
+)
+```
+
+— il redirige vers l'URL que **notre** provider rend, sans rien y ajouter.
+Propager `state` est donc entièrement notre travail, et comme il doit survivre
+à un aller-retour par le navigateur (l'écran de consentement), il doit être
+**stocké** avec la demande, pas seulement transporté.
+
+Ce que l'erreur aurait coûté si elle n'avait pas été vue : rien de visible en
+test, et un connecteur qui ne se connecte pas. `state` est la protection du
+client contre le CSRF, et claude.ai rejette un rappel dont le `state` ne
+revient pas — l'oubli n'aurait pas dégradé le flux, il l'aurait cassé, à la
+toute dernière étape et sans message utile.
+
+**Ce qu'on en retient au-delà de ce champ** : « le SDK s'en charge » se vérifie
+sur le chemin qu'on va réellement emprunter. Ici la fonction faisait bien ce
+qu'on lui prêtait, mais dans la branche qu'on n'allait jamais prendre.
 
 ### Ce qu'il reste exactement à écrire
 

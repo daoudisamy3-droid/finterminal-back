@@ -63,12 +63,41 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         yield session
 
 
+# Tables recréées au boot quand elles sont VIDES, pour absorber une évolution
+# de schéma. Une table qui contient des données n'est jamais supprimée : elle
+# se migre à la main.
+#
+# Pourquoi c'est nécessaire : `create_all` crée les tables MANQUANTES et ne
+# touche jamais à celles qui existent. Ajouter une colonne à une table déjà
+# créée ne l'atteint donc pas, et le défaut ne se voit qu'à la première
+# écriture, en production, sous la forme d'une colonne inconnue. C'est le
+# risque exact que porte toute PR qui ajoute une colonne ici.
+#
+# Les trois tables listées ont en commun d'être **sans valeur à conserver**
+# quand elles sont vides, et ce sont les seules :
+#
+# - `transactions` — la seule table non reconstructible du dépôt, d'où la
+#   garde sur le comptage ; vide, il n'y a rien à perdre ;
+# - `oauth_authorization_codes` — des demandes qui expirent en 5 minutes ;
+# - `oauth_tokens` — au pire, une reconnexion depuis claude.ai.
+#
+# `universe`, `thirteenf_breadth` et `financial_metrics` en sont absentes à
+# dessein : leurs `refresh_*` les régénèrent, et une recréation au boot
+# masquerait une ingestion oubliée derrière une table vide mais neuve.
+_RECREATED_WHEN_EMPTY: tuple[str, ...] = (
+    "transactions",
+    "oauth_authorization_codes",
+    "oauth_tokens",
+)
+
+
 async def init_db() -> None:
     """Crée les tables au démarrage (no-op si DB non configurée).
 
-    Si la table `transactions` existe déjà mais est vide, elle est recréée
-    pour absorber les évolutions de schéma (ex: created_at timezone-aware).
-    Une table contenant des données n'est jamais supprimée.
+    Les tables de `_RECREATED_WHEN_EMPTY` qui existent mais sont vides sont
+    recréées pour absorber les évolutions de schéma (ex: created_at
+    timezone-aware, `state` sur les codes d'autorisation). Une table contenant
+    des données n'est jamais supprimée.
     """
     if engine is None:
         logger.warning("init_db ignoré : DATABASE_URL absente")
@@ -79,13 +108,13 @@ async def init_db() -> None:
         from sqlalchemy import inspect, text
 
         inspector = inspect(sync_conn)
-        if inspector.has_table("transactions"):
-            count = sync_conn.execute(
-                text("SELECT COUNT(*) FROM transactions")
-            ).scalar()
+        for name in _RECREATED_WHEN_EMPTY:
+            if not inspector.has_table(name):
+                continue
+            count = sync_conn.execute(text(f"SELECT COUNT(*) FROM {name}")).scalar()
             if count == 0:
-                logger.info("Table transactions vide : recréation pour MAJ schéma")
-                models.Transaction.__table__.drop(sync_conn)
+                logger.info("Table %s vide : recréation pour MAJ schéma", name)
+                Base.metadata.tables[name].drop(sync_conn)
 
     async with engine.begin() as conn:
         await conn.run_sync(_migrate_empty)

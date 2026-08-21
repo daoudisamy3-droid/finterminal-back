@@ -299,6 +299,13 @@ class OAuthAuthorizationCode(Base):
     `resource` porte l'audience visée (RFC 8707). Elle est recopiée dans le
     jeton émis, et c'est elle qui permettra de refuser un jeton demandé pour
     une autre ressource.
+
+    La table porte DEUX choses de nature différente, distinguées par rien
+    d'autre que leur cycle de vie : une **demande en attente**, rangée par
+    `authorize()` et connue du seul navigateur qu'on vient de rediriger, et un
+    **code émis**, frappé par l'écran de consentement et rendu au client. La
+    même ligne ne peut pas être les deux à la fois — la demande est supprimée
+    à l'instant où le code est frappé.
     """
 
     __tablename__ = "oauth_authorization_codes"
@@ -310,6 +317,17 @@ class OAuthAuthorizationCode(Base):
     redirect_uri_provided_explicitly = Column(Boolean, nullable=False, default=False)
     code_challenge = Column(String, nullable=False)
     resource = Column(String, nullable=True)
+    # `state` est l'opaque du client, à lui rendre tel quel au rappel — c'est
+    # sa protection contre le CSRF, et un client conforme rejette un rappel
+    # dont le `state` ne revient pas.
+    #
+    # Stocké, et pas seulement transporté : mesuré dans `mcp==1.12.4`, le SDK
+    # ne le propage QUE sur le chemin d'erreur. Sur le succès il redirige vers
+    # l'URL que `authorize()` rend, sans rien y ajouter — donc le `state` doit
+    # traverser l'écran de consentement, c'est-à-dire survivre à un aller-
+    # retour par le navigateur. Nullable : `state` est optionnel côté client,
+    # et on n'en invente pas un quand il est absent.
+    state = Column(String, nullable=True)
     expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
 

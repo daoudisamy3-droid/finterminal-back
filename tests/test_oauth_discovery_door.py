@@ -411,9 +411,16 @@ def test_the_oauth_client_is_configured_but_not_wired_yet():
     Il affirmait qu'aucune variable OAuth n'existait — vrai tant que seule la
     porte était ouverte. La PR du provider les introduit, et ce test bascule
     délibérément plutôt que d'être supprimé : ce qu'il garde, c'est qu'elles
-    ne SERVENT encore à rien, aucune route n'étant montée.
+    ne SERVENT encore à rien.
+
+    Second basculement, avec l'écran de consentement : « aucune route du flux »
+    devient « aucune route qui DÉLIVRE ». L'écran est monté et ne délivre rien —
+    seul `provider.authorize()` crée une demande, et c'est `/authorize`, encore
+    absent, qui l'appelle. Ce qui reste verrouillé est donc l'essentiel : les
+    deux routes du SDK par lesquelles un jeton peut sortir.
     """
     from app.mcp_server import OAUTH_FLOW_PATHS
+    from app.services.oauth_provider import CONSENT_PATH
 
     assert hasattr(config, "OAUTH_CLIENT_ID")
     assert hasattr(config, "OAUTH_CLIENT_SECRET")
@@ -422,4 +429,5 @@ def test_the_oauth_client_is_configured_but_not_wired_yet():
     from app.main import app
 
     paths = {getattr(r, "path", None) for r in app.routes}
-    assert not (OAUTH_FLOW_PATHS & paths), "aucune route du flux n'est montée"
+    issuing = OAUTH_FLOW_PATHS - {CONSENT_PATH}
+    assert not (issuing & paths), "aucune route délivrant un jeton n'est montée"

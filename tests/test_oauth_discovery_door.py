@@ -149,11 +149,142 @@ def test_the_challenge_points_at_an_absolute_url(guarded: TestClient):
     Elle est construite depuis la requête plutôt que codée en dur : le même
     code sert en local, en test et derrière le domaine de production.
     """
-    challenge = guarded.post(MCP_PATH, json={}).headers["WWW-Authenticate"]
-    url = challenge.split('resource_metadata="', 1)[1].rstrip('"')
+    url = _challenge_url(guarded.post(MCP_PATH, json={}))
 
-    assert url.startswith("http")
+    assert "://" in url
     assert url.endswith(PROTECTED_RESOURCE_METADATA_PATH)
+
+
+def _challenge_url(response) -> str:
+    return response.headers["WWW-Authenticate"].split(
+        'resource_metadata="', 1
+    )[1].rstrip('"')
+
+
+def _deployed_trusted_hosts() -> str:
+    """Lit `--forwarded-allow-ips` dans le Procfile RÉELLEMENT déployé.
+
+    Le test ne réinvente pas la configuration, il la lit — sinon il serait
+    vert quoi que contienne le Procfile, et ne prouverait rien de la
+    production. C'est aussi ce qui le rend rouge tant que le drapeau est
+    absent.
+    """
+    marker = "--forwarded-allow-ips="
+    command = _deployed_web_command()
+    if marker not in command:
+        return "127.0.0.1"  # le défaut d'uvicorn
+    return command.split(marker, 1)[1].split()[0].strip("'\"")
+
+
+def _deployed_web_command() -> str:
+    """La ligne `web:` du Procfile, et elle seule.
+
+    Lire le fichier entier ferait tomber le parseur sur la première mention du
+    drapeau — y compris dans un commentaire qui l'explique. Le test aurait
+    alors mesuré la documentation au lieu de la commande.
+    """
+    from pathlib import Path
+
+    procfile = (Path(__file__).resolve().parent.parent / "Procfile").read_text()
+    for line in procfile.splitlines():
+        if line.strip().startswith("web:"):
+            return line
+    return ""
+
+
+def _behind_railway_edge(app):
+    """Enveloppe l'app comme uvicorn le fera, avec la config du Procfile.
+
+    `ProxyHeadersMiddleware` est le composant exact qu'uvicorn monte : c'est
+    lui qui réécrit `scope["scheme"]` depuis `X-Forwarded-Proto`, et il ne le
+    fait que si le client est dans ses hôtes de confiance.
+    """
+    from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+
+    return ProxyHeadersMiddleware(app, trusted_hosts=_deployed_trusted_hosts())
+
+
+def test_the_challenge_is_https_behind_the_railway_edge():
+    """LE test que le premier jet n'a pas su faire.
+
+    Railway termine TLS à son bord et transmet en clair au process : sans
+    configuration, `request.url.scheme` vaut `http`, et le défi sortait en
+    production avec une URL `http://`. La spec MCP est explicite — « All
+    authorization server endpoints **MUST** be served over HTTPS » — donc un
+    client conforme aurait refusé cette URL.
+
+    L'assertion précédente vérifiait `url.startswith("http")`, **vrai pour
+    `http://` comme pour `https://`** : elle ne pouvait pas distinguer la
+    bonne réponse de la mauvaise. C'est la classe de défaut que ce test
+    corrige, autant que le schéma lui-même.
+
+    La configuration est LUE dans le Procfile, pas réécrite ici : sans le
+    drapeau, ce test est rouge.
+    """
+    from fastapi import FastAPI
+
+    app = FastAPI()
+
+    @app.post(MCP_PATH)
+    async def _mcp() -> dict:
+        return {"jsonrpc": "2.0"}
+
+    app.add_middleware(SharedKeyMiddleware, expected_key=KEY, header_name=HEADER)
+
+    with TestClient(_behind_railway_edge(app), base_url="http://testserver") as client:
+        response = client.post(
+            MCP_PATH, json={}, headers={"X-Forwarded-Proto": "https"}
+        )
+
+    assert response.status_code == 401
+    url = _challenge_url(response)
+    assert url.startswith("https://"), f"schéma non sécurisé : {url}"
+    assert not url.startswith("http://"), f"schéma non sécurisé : {url}"
+
+
+def test_the_procfile_trusts_the_platform_proxy():
+    """Le correctif vit dans un fichier de configuration, donc il se teste ici.
+
+    Sans ce test, le drapeau disparaîtrait à la première édition du Procfile
+    et le défi repasserait silencieusement en `http://` — invisible tant que
+    personne ne suit le lien, exactement comme la première fois.
+
+    Il lit la ligne `web:` et pas le fichier : le premier jet lisait tout, et
+    tombait sur la mention du drapeau dans le commentaire qui l'explique. Il
+    mesurait la documentation au lieu de la commande — un vert qui ne prouvait
+    rien.
+
+    `--forwarded-allow-ips` et non un correctif local dans `_challenge_header` :
+    le défaut n'est pas dans la construction de l'URL, c'est la vue que le
+    PROCESS a de son propre schéma. Le corriger à un endroit laisserait faux
+    tous les autres lecteurs de `request.url` — et `request.client.host`, que
+    le journal de ce middleware utilise, resterait l'IP du bord Railway au lieu
+    de celle de l'appelant.
+    """
+    assert "--forwarded-allow-ips" in _deployed_web_command()
+    assert _deployed_trusted_hosts() == "*"
+
+
+def test_the_scheme_is_never_hardcoded():
+    """En local, sans bord, le défi doit rester `http://`.
+
+    Forcer `https` en dur ferait mentir le défi en développement et masquerait
+    la prochaine régression de configuration.
+    """
+    from fastapi import FastAPI
+
+    app = FastAPI()
+
+    @app.post(MCP_PATH)
+    async def _mcp() -> dict:
+        return {"jsonrpc": "2.0"}
+
+    app.add_middleware(SharedKeyMiddleware, expected_key=KEY, header_name=HEADER)
+
+    with TestClient(app) as client:
+        url = _challenge_url(client.post(MCP_PATH, json={}))
+
+    assert url.startswith("http://")
 
 
 def test_the_challenge_points_where_the_route_will_actually_be(guarded: TestClient):

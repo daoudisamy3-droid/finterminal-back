@@ -3,6 +3,25 @@
 Lit UNIQUEMENT la feuille "Transactions" (positions/clôturées sont recalculées).
 Pour les transactions USD, le taux EUR/USD à la date est récupéré automatiquement.
 Idempotence via le paramètre `replace`.
+
+**`replace=true` est le seul chemin du dépôt qui peut détruire `transactions`
+en entier**, c'est-à-dire la seule table non reconstructible. Deux garde-fous,
+tous deux nécessaires, et aucun des deux n'exige de migration :
+
+1. **La purge n'est validée que si l'import a produit quelque chose.** Purge et
+   insertions partagent une seule session : tant que `commit` n'a pas eu lieu,
+   un `rollback` rend la table intacte. Mesuré dans
+   `docs/phase0/phase0_portefeuille.md` §11.1 — 15 lignes purgées, 15 lignes
+   retrouvées après rollback, contre 0 avec le `commit` inconditionnel d'avant.
+2. **Ce qui est écrasé est RENDU à l'appelant**, dans `replaced`, sous la forme
+   exacte que sert `GET /transactions`. Une destruction dont on ne récupère pas
+   la matière est irréversible ; celle-ci ne l'est plus.
+
+Le défaut corrigé n'était pas théorique : un classeur dont la feuille s'appelle
+bien `Transactions` mais dont les en-têtes ne correspondent pas à
+`_COLUMN_MAP` (accents perdus, export d'un autre courtier) faisait sauter
+chaque ligne **sans alimenter `errors`**, et le `commit` final rendait
+`200 {"imported": 0, "skipped": 0, "errors": []}` sur une table vidée.
 """
 
 from __future__ import annotations
@@ -17,11 +36,19 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import Transaction
+from app.exceptions import ImportAbortedError
 from app.services.fx import FXService
 
 logger = logging.getLogger(__name__)
 
 _SHEET = "Transactions"
+
+# Plafond de lignes d'erreur détaillées. Un classeur de 5 000 lignes aux
+# en-têtes cassés produirait 5 000 messages identiques : le rapport deviendrait
+# lui-même illisible, et c'est précisément le rapport qu'on lit pour comprendre
+# ce qui s'est passé. Au-delà, une ligne de synthèse porte le compte exact —
+# le nombre n'est jamais tronqué, seule la liste l'est, et elle le dit.
+_MAX_REPORTED_ERRORS = 20
 
 _SENS_MAP = {
     "achat": "BUY",
@@ -125,28 +152,58 @@ async def import_from_excel(
             ),
         }
 
+    # Sérialisé AVANT la purge : après, il n'y a plus rien à lire. C'est cette
+    # liste qui rend la destruction réversible, et elle porte la forme exacte
+    # que `GET /transactions` sert — donc celle qu'une restauration réavale.
+    replaced: list[dict[str, Any]] = []
     if replace and existing:
+        rows = await db.execute(
+            select(Transaction).order_by(Transaction.date, Transaction.id)
+        )
+        replaced = [tx.to_dict() for tx in rows.scalars().all()]
         await db.execute(delete(Transaction))
-        logger.info("Table transactions vidée avant import (replace=true)")
+        logger.info(
+            "Table transactions vidée avant import (replace=true) : "
+            "%d lignes retenues pour restitution",
+            len(replaced),
+        )
 
     imported = 0
+    unreadable_rows = 0
     errors: list[str] = []
     fx_cache: dict[date, float | None] = {}
+
+    def _report(message: str) -> None:
+        """Ajoute une erreur au rapport, sous le plafond."""
+        if len(errors) < _MAX_REPORTED_ERRORS:
+            errors.append(message)
 
     for idx, row in df.iterrows():
         try:
             sens_raw = _clean_str(row.get("sens"))
             ticker = _clean_str(row.get("ticker"))
             if sens_raw is None or ticker is None:
+                # Une ligne entièrement vide est une fin de feuille : Excel en
+                # produit sans qu'aucune saisie ne manque, et la compter en
+                # erreur ferait du bruit sur des fichiers parfaitement valides.
+                # Une ligne qui porte QUELQUE CHOSE mais pas ces deux
+                # colonnes-là est en revanche le symptôme exact d'en-têtes non
+                # reconnus — c'est le silence sur ce cas qui rendait la purge
+                # invisible.
+                if not row.isna().all():
+                    unreadable_rows += 1
+                    _report(f"Ligne {idx}: 'sens' ou 'ticker' illisible")
                 continue
             ttype = _SENS_MAP.get(sens_raw.lower())
             if ttype is None:
-                errors.append(f"Ligne {idx}: sens inconnu '{sens_raw}'")
+                unreadable_rows += 1
+                _report(f"Ligne {idx}: sens inconnu '{sens_raw}'")
                 continue
 
             tx_date = _to_date(row.get("date"))
             if tx_date is None:
-                errors.append(f"Ligne {idx}: date invalide")
+                unreadable_rows += 1
+                _report(f"Ligne {idx}: date invalide")
                 continue
 
             currency = (_clean_str(row.get("currency")) or "EUR").upper()
@@ -186,8 +243,51 @@ async def import_from_excel(
             )
             imported += 1
         except Exception as e:
-            errors.append(f"Ligne {idx}: {e}")
+            unreadable_rows += 1
+            _report(f"Ligne {idx}: {e}")
+
+    if unreadable_rows > len(errors):
+        errors.append(
+            f"… et {unreadable_rows - len(errors)} autres lignes illisibles "
+            f"({unreadable_rows} au total)."
+        )
+
+    # LE GARDE-FOU. `replace` a purgé, l'import n'a rien produit : la purge
+    # n'avait donc rien à remplacer, et rien ne justifie de la valider. Le
+    # `rollback` précède la levée — l'exception ne doit jamais sortir d'une
+    # session dont la purge est encore en vol.
+    #
+    # `existing` et non `replaced` dans la condition : ce sont les mêmes lignes,
+    # mais `existing` est le comptage fait AVANT toute écriture, donc celui qui
+    # ne dépend pas du succès de la sérialisation.
+    if replace and existing and imported == 0:
+        await db.rollback()
+        logger.error(
+            "Import annulé : %d transactions présentes, 0 importée, "
+            "%d lignes illisibles — purge annulée, table intacte",
+            existing,
+            unreadable_rows,
+        )
+        raise ImportAbortedError(
+            existing=int(existing), unreadable_rows=unreadable_rows, errors=errors
+        )
 
     await db.commit()
-    logger.info("Import terminé : %d transactions, %d erreurs", imported, len(errors))
-    return {"imported": imported, "skipped": 0, "errors": errors}
+    logger.info(
+        "Import terminé : %d transactions importées, %d lignes illisibles, "
+        "%d lignes écrasées et restituées",
+        imported,
+        unreadable_rows,
+        len(replaced),
+    )
+    return {
+        "imported": imported,
+        "skipped": 0,
+        "errors": errors,
+        "unreadable_rows": unreadable_rows,
+        # Rendu même vide, et c'est délibéré : un champ présent-et-vide dit
+        # « rien n'a été écrasé », un champ absent laisse deviner. Même
+        # doctrine que le reste du dépôt sur les blocs vides.
+        "replaced": replaced,
+        "replaced_count": len(replaced),
+    }

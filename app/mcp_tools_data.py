@@ -20,13 +20,26 @@ C'est la première des trois raisons de l'outil-par-route : une description
 unique devrait promettre les cinq à la fois, donc n'en promettre aucune.
 Chaque description dit ici ce que SON outil rend.
 
-## Deux énumérations gratuites
+## Deux énumérations gratuites, et une divergence assumée
 
-`macro_us_series` et `macro_eu_series` sont **sensibles à la casse** et
-rendent un **400** — pas un 404 — avec la liste des clés valides. Ces listes
-sont figées en `Literal` dans les signatures : l'agent voit les clés dans le
-schéma, sans avoir à provoquer une erreur pour les découvrir. C'est la seule
-chose que l'OpenAPI aurait pu donner et qu'elle ne donne pas.
+`macro_us_series` et `macro_eu_series` figent leurs clés en `Literal` : l'agent
+les voit dans le schéma, sans avoir à provoquer une erreur pour les découvrir.
+C'est la seule chose que l'OpenAPI aurait pu donner et qu'elle ne donne pas —
+elle ne déclare aucun code d'erreur sur ces routes.
+
+**Le schéma est plus STRICT que l'API, et c'est le seul endroit du MCP où le
+contrat d'entrée diverge de l'endpoint.** La route fait `series_key.upper()`
+(`app/routes/macro.py`), donc elle accepte `cpi` aussi bien que `CPI` —
+vérifié : `/macro/us/series/{CPI,cpi,Cpi}` rendent tous 200. Le `Literal`, lui,
+refuse les minuscules avant l'appel.
+
+Le choix est assumé : la divergence porte sur l'ENTRÉE, jamais sur la sortie,
+et l'erreur de validation liste les clés valides, donc l'agent apprend
+exactement ce qu'il apprendrait du 400. Il l'apprend même sans aller-retour.
+
+(Le rapport de Phase 0 annonçait cette route « sensible à la casse ». C'était
+une inférence fausse tirée de deux 400 qui avaient une autre cause : `CPI`
+n'est pas une clé EU, et `ZZZZ` n'est une clé nulle part.)
 
 ## Le screener porte 22 paramètres, et c'est voulu
 
@@ -158,10 +171,14 @@ def register(server: FastMCP) -> None:
     async def macro_us_series(series_key: UsSeriesKey) -> dict[str, Any]:
         """Historique d'une série macro US (FRED), 120 derniers points.
 
-        `series_key` est SENSIBLE À LA CASSE et doit être en majuscules. Une
-        clé inconnue rend **400** — pas 404 — avec la liste des clés valides
-        dans `detail`. Les clés sont dans le schéma de cet outil : inutile de
-        provoquer l'erreur pour les découvrir.
+        Les clés valides sont dans le schéma de cet outil : inutile de
+        provoquer une erreur pour les découvrir. Côté API, une clé inconnue
+        rend **400** — pas 404 — avec la liste dans `detail`.
+
+        Ce schéma est plus STRICT que l'API : la route accepte `cpi` comme
+        `CPI` (elle met en majuscules elle-même), le schéma non. Seule
+        divergence d'entrée du MCP, assumée — l'erreur de validation liste les
+        mêmes clés, sans aller-retour.
 
         Enveloppe `{source, series_id, series, data}`, propre à cette famille.
         """
@@ -179,8 +196,8 @@ def register(server: FastMCP) -> None:
     async def macro_eu_series(series_key: EuSeriesKey) -> dict[str, Any]:
         """Observations d'une série macro zone euro (BCE), 120 derniers points.
 
-        Même contrat que `macro_us_series` : casse stricte, 400 avec la liste
-        des clés valides, clés déjà dans le schéma.
+        Même contrat que `macro_us_series` : clés dans le schéma, 400 côté API
+        sur une clé inconnue, et un schéma plus strict que la route.
         """
         return await relay_get(f"/api/v1/macro/eu/series/{series_key}")
 

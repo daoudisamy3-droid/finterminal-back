@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator, model_validator
-from sqlalchemy import select
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.cache import Cache
@@ -242,6 +242,28 @@ async def _resolve_fx_rate(
     return rate, "auto"
 
 
+class TransactionRestoreIn(TransactionIn):
+    """Une ligne de sauvegarde, telle que `GET /transactions` la sert.
+
+    Étend `TransactionIn` des trois champs que la création ignore — et c'est
+    précisément l'écart mesuré (`docs/phase0/phase0_portefeuille.md` §2.7c) :
+    `id`, `created_at` et `fx_rate_source` étaient perdus à la restauration.
+    Le dernier était le plus vicieux : `fx_rate_to_eur` étant accepté en
+    entrée, `_resolve_fx_rate` classait la ligne restaurée en `"manual"`. Le
+    taux était préservé, **sa provenance était falsifiée** — et une provenance
+    fausse est pire qu'absente, puisqu'elle ne se remarque pas.
+
+    Les trois restent OPTIONNELS : une restauration à partir d'un fichier
+    écrit à la main reste possible, et retombe alors sur les mêmes défauts que
+    la création (id neuf, `created_at` au moment de l'écriture, provenance
+    déduite). Ce qui compte est que le dump du dépôt, lui, revienne intact.
+    """
+
+    id: int | None = Field(default=None, gt=0)
+    fx_rate_source: str | None = Field(default=None, max_length=20)
+    created_at: datetime | None = None
+
+
 async def _resolved_fields(
     payload: TransactionIn, fx: FXService
 ) -> dict[str, Any]:
@@ -303,6 +325,125 @@ async def create_transaction(
     await db.commit()
     await db.refresh(tx)
     return tx.to_dict()
+
+
+# Plafond de lignes par restauration. Un portefeuille personnel à 10 000
+# transactions représente une quarantaine d'années d'activité quotidienne : la
+# borne ne gêne aucun usage réel et empêche qu'un corps mal formé fasse
+# construire des dizaines de milliers d'objets ORM avant d'échouer.
+MAX_BULK_ROWS = 10_000
+
+
+@router.post("/transactions/bulk", response_model=None)
+async def restore_transactions(
+    payload: list[TransactionRestoreIn],
+    replace: bool = Query(False),
+    db: AsyncSession = Depends(get_db),
+    fx: FXService = Depends(get_fx),
+) -> dict[str, Any] | JSONResponse:
+    """Restaure en UN appel le tableau que `GET /transactions` sert.
+
+    C'est ce qui rend la sauvegarde hebdomadaire de `CLAUDE.md` réellement
+    utilisable. Avant, la promesse « la forme exacte que `POST /transactions`
+    réavale » était approximative sur trois points mesurés : le dump est un
+    **tableau** quand la création accepte un **objet** — restaurer 500 lignes
+    demandait 500 appels ; et `id`, `created_at` et `fx_rate_source` ne
+    survivaient pas.
+
+    **Tout ou rien.** Une seule ligne invalide fait échouer le corps entier en
+    422 avant que la base ne soit touchée, et les insertions partagent une
+    transaction unique. Une restauration à moitié faite serait pire que pas de
+    restauration : on ne saurait plus ce qui manque.
+
+    **L'ORDRE des étapes est la garantie**, pas les étapes elles-mêmes. Le
+    change de toutes les lignes est résolu AVANT la purge — sans quoi un 503
+    sur la douzième ligne laisserait une table vidée et rien pour la remplir.
+    C'est la leçon de `POST /import` (PR #58), appliquée avant d'en avoir eu
+    besoin plutôt qu'après.
+    """
+    if not payload:
+        raise HTTPException(422, "Corps vide : rien à restaurer.")
+    if len(payload) > MAX_BULK_ROWS:
+        raise HTTPException(
+            422, f"{len(payload)} lignes : plafond de {MAX_BULK_ROWS} par appel."
+        )
+
+    # 1. Résolution complète AVANT toute écriture. Peut lever un 503.
+    rows: list[dict[str, Any]] = []
+    for line in payload:
+        fields = await _resolved_fields(line, fx)
+        if line.fx_rate_source is not None:
+            # La provenance vient du dump, jamais d'une déduction : c'est
+            # exactement le champ que la restauration falsifiait.
+            fields["fx_rate_source"] = line.fx_rate_source
+        if line.id is not None:
+            fields["id"] = line.id
+        if line.created_at is not None:
+            fields["created_at"] = line.created_at
+        rows.append(fields)
+
+    # 2. État de la cible.
+    existing = await db.scalar(select(func.count()).select_from(Transaction))
+    if existing and not replace:
+        raise HTTPException(
+            409,
+            f"{existing} transactions déjà présentes. Relancer avec "
+            "replace=true pour les remplacer — les lignes écrasées sont "
+            "rendues dans la réponse.",
+        )
+
+    # 3. Purge, en gardant de quoi la défaire. Même contrat que `/import`.
+    replaced: list[dict[str, Any]] = []
+    if replace and existing:
+        current = await db.execute(
+            select(Transaction).order_by(Transaction.date, Transaction.id)
+        )
+        replaced = [tx.to_dict() for tx in current.scalars().all()]
+        await db.execute(delete(Transaction))
+
+    # 4. Insertion.
+    for fields in rows:
+        db.add(Transaction(**fields))
+
+    # 5. La séquence, et c'est le piège de la restauration fidèle. Insérer des
+    # `id` EXPLICITES ne fait pas avancer la séquence Postgres : la prochaine
+    # création automatique reprendrait à 1 et heurterait une clé primaire déjà
+    # prise. Le défaut ne se voit pas à la restauration — il se voit à la
+    # transaction SUIVANTE, c'est-à-dire loin de sa cause.
+    explicit_ids = [f["id"] for f in rows if "id" in f]
+    sequence_reset_to: int | None = None
+    if explicit_ids:
+        await db.flush()
+        sequence_reset_to = max(explicit_ids)
+        try:
+            await db.execute(
+                text(
+                    "SELECT setval(pg_get_serial_sequence('transactions', 'id'), "
+                    ":value)"
+                ),
+                {"value": sequence_reset_to},
+            )
+        except Exception as e:  # noqa: BLE001
+            # Le moteur ne connaît pas les séquences (SQLite en test) ou la
+            # colonne n'en a pas. La restauration reste bonne ; c'est la
+            # création suivante qui est exposée, et le champ le dit.
+            logger.warning("Séquence non recalée (%s)", e)
+            sequence_reset_to = None
+
+    await db.commit()
+    logger.info(
+        "Restauration : %d lignes, %d écrasées, séquence recalée à %s",
+        len(rows),
+        len(replaced),
+        sequence_reset_to,
+    )
+    return {
+        "restored": len(rows),
+        "ids": [f.get("id") for f in rows],
+        "replaced": replaced,
+        "replaced_count": len(replaced),
+        "sequence_reset_to": sequence_reset_to,
+    }
 
 
 @router.get("/transactions")

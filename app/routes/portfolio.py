@@ -30,7 +30,7 @@ from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services.fx import FXService
 from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
-from app.services.portfolio_service import PortfolioService
+from app.services.portfolio_service import PortfolioService, load_split_map
 from app.services.risk import RiskService
 
 logger = logging.getLogger(__name__)
@@ -288,7 +288,14 @@ async def get_risk(
 
     result = await db.execute(select(Transaction).order_by(Transaction.date))
     transactions = [tx.to_dict() for tx in result.scalars().all()]
-    positions = compute_positions(transactions)["open_positions"]
+    # Meme raison qu'au `/summary` : `close_native` vient d'un historique
+    # retro-ajuste, `quantity` de la base. Sans le plan de splits,
+    # `market_value_usd` et donc les POIDS de la covariance seraient faux sur
+    # une ligne splittee.
+    splits = await load_split_map(
+        request.app.state.yfinance, (tx["ticker"] for tx in transactions)
+    )
+    positions = compute_positions(transactions, splits=splits)["open_positions"]
 
     try:
         return await service.compute(positions)
@@ -317,6 +324,10 @@ async def macro_context(
 
     result = await db.execute(select(Transaction).order_by(Transaction.date))
     transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # Pas de plan de splits ici, et c'est delibere : `/macro-context` ne lit que
+    # `ticker`, `company` et `currency` — aucune quantite, aucun prix. Aller
+    # chercher les splits couterait un appel reseau par ligne pour un champ que
+    # cette route n'ouvre jamais.
     computed = compute_positions(transactions)
 
     # Collecte des tickers à interroger pour parallélisation.

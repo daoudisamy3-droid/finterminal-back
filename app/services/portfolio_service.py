@@ -10,7 +10,9 @@ prix live, robuste au rate limit FMP). Ne modifie aucun endpoint ticker.
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from collections.abc import Iterable
 from datetime import datetime, timezone
 from typing import Any
 
@@ -20,7 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import CACHE_TTL
 from app.db.models import Transaction
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
-from app.services.portfolio_engine import compute_positions
+from app.services.portfolio_engine import SplitMap, compute_positions, parse_splits
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.yfinance_service import YFinanceService
 
@@ -31,7 +33,20 @@ logger = logging.getLogger(__name__)
 # la sienne : deux endpoints qui valorisent le même portefeuille doivent se
 # lire côte à côte. « v2 » ouvre le compte ; la forme sans `pricing` ni
 # `price_priced_at` qui la précède est le v1 implicite.
-SUMMARY_SHAPE_VERSION = "v2"
+# v3 : `split_adjusted` par ligne (ouvertes et clôturées).
+#
+# Bump DOCUMENTAIRE, et il faut le dire pour que personne ne croie qu'il
+# protège quelque chose : cette version n'entre dans AUCUNE clé de cache et le
+# payload est reconstruit à chaque appel. Elle existe pour que deux payloads de
+# formes différentes ne portent pas le même numéro.
+#
+# `PORTFOLIO_SHAPE_VERSION` (`/risk`), lui, n'est PAS bumpé par ce chantier
+# alors que ses quantités changent — et ce n'est pas un oubli. Sa clé embarque
+# `positions_fingerprint`, qui hache `(ticker, devise, quantity_held)` : une
+# quantité remise dans la base post-split produit mécaniquement une clé neuve,
+# donc un recalcul, sur les seules lignes concernées. L'invalidation est portée
+# par la clé, pas par la version.
+SUMMARY_SHAPE_VERSION = "v3"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -66,6 +81,66 @@ _PRICING: dict[str, Any] = {
         "l'un mesure maintenant, l'autre une séance close et reproductible."
     ),
 }
+
+
+async def load_split_map(
+    yfinance: YFinanceService, tickers: Iterable[str]
+) -> SplitMap:
+    """Plan de splits par ticker PORTEFEUILLE, pour `compute_positions`.
+
+    Partagé par `/portfolio/summary` et par la route `/portfolio/risk` : les
+    deux multiplient des quantités saisies par un prix rétro-ajusté, donc les
+    deux ont besoin du même plan. Le dupliquer les ferait diverger le jour où
+    l'un des deux corrige un cas.
+
+    **Les splits sont lus sur le symbole de COTATION** (`AIXA` -> `AIXA.DE`) :
+    c'est la série de ce symbole qui est rétro-ajustée, donc c'est son
+    calendrier de splits qui fait foi. La clé rendue reste le ticker
+    portefeuille, celui que porte `transactions`.
+
+    Ne lève jamais. Une source muette rend une liste vide, donc un facteur de
+    1,0, donc le comportement d'avant la correction — jamais une valorisation
+    refusée. Un plan absent dégrade vers l'ancien défaut ; une exception
+    emporterait toute la page.
+    """
+    ordered = sorted(set(tickers))
+    if not ordered:
+        return {}
+
+    # `return_exceptions=True` ne couvre PAS tout : il attrape ce que lèvent les
+    # coroutines, pas ce que lève leur CONSTRUCTION. `get_splits` est résolu et
+    # appelé au dépliage du générateur, donc avant `gather` — un service qui
+    # n'expose pas la méthode remonte un `AttributeError` nu, hors de portée.
+    # Constaté en écrivant les tests, sur une doublure incomplète. En prod le
+    # service est toujours un `YFinanceService`, mais une promesse de « ne lève
+    # jamais » qui dépend du type de l'appelant n'est pas une promesse.
+    try:
+        raw = await asyncio.gather(
+            *(yfinance.get_splits(resolve_quote_ticker(t)) for t in ordered),
+            return_exceptions=True,
+        )
+    except Exception as e:  # noqa: BLE001
+        logger.warning(
+            "Plan de splits inaccessible (%s) — quantités laissées dans leur "
+            "base d'origine",
+            e,
+        )
+        return {}
+
+    plan: SplitMap = {}
+    for ticker, result in zip(ordered, raw):
+        if isinstance(result, BaseException):
+            logger.warning(
+                "Splits indisponibles pour %s : %s — quantités laissées dans "
+                "leur base d'origine",
+                ticker,
+                result,
+            )
+            continue
+        events = parse_splits(result)
+        if events:
+            plan[ticker] = events
+    return plan
 
 
 def _epoch_to_iso(value: Any) -> str | None:
@@ -154,7 +229,13 @@ class PortfolioService:
     async def get_portfolio_summary(self, db: AsyncSession) -> dict[str, Any]:
         """Construit le résumé complet du portefeuille en EUR."""
         transactions = await self._load_transactions(db)
-        computed = compute_positions(transactions)
+        # Les quantites saisies sont dans la base du jour de l'ordre ; les prix
+        # servis plus bas sont post-split. Sans ce plan, une ligne splittee
+        # sortirait divisee par son ratio (mesure : 12,28 $ au lieu de 49,11 $).
+        splits = await load_split_map(
+            self.yfinance, (tx["ticker"] for tx in transactions)
+        )
+        computed = compute_positions(transactions, splits=splits)
 
         # Snapshot plutôt que taux nu : même valeur, plus son horodatage.
         # `/summary` valorise au marché du jour et doit pouvoir dire de quand
@@ -259,6 +340,11 @@ class PortfolioService:
                     "fx_effect_eur": fx_effect_eur,
                     "dividends_eur": dividends_eur,
                     "weighted_buy_fx": weighted_buy_fx,
+                    # Dit si LES QUANTITES de cette ligne ont ete remises dans
+                    # la base du prix servi. Un lecteur qui compare `quantity`
+                    # a son releve de courtier doit savoir pourquoi les deux
+                    # different d'un facteur entier.
+                    "split_adjusted": pos["split_adjusted"],
                 }
             )
 
@@ -292,6 +378,7 @@ class PortfolioService:
                     "realized_pnl_native": realized_native,
                     "realized_pnl_eur": realized_eur,
                     "dividends_native": dividends_native,
+                    "split_adjusted": pos["split_adjusted"],
                     "status": "CLOSED",
                 }
             )

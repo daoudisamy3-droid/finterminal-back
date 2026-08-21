@@ -347,10 +347,20 @@ class YFinanceService:
         return await self._get_or_fetch(symbol, "dividends", "fundamentals", _fetch)
 
     async def get_splits(self, symbol: str) -> dict[str, Any]:
+        """Historique des splits, `{date stringifiée: ratio}`.
+
+        TTL `splits` (24 h) et non `fundamentals` (7 j) : `/portfolio/summary`
+        et `/portfolio/risk` s'en servent pour remettre les quantités saisies
+        dans la base du prix rétro-ajusté, et un plan périmé laisse la ligne
+        valorisée à `1/ratio`. La clé de cache ne change pas — les entrées déjà
+        écrites gardent leur TTL de 7 jours jusqu'à expiration, puis se rangent
+        sur 24 h.
+        """
+
         def _fetch() -> dict[str, Any]:
             return _series_to_dict(yf.Ticker(symbol, session=self.session).splits)
 
-        return await self._get_or_fetch(symbol, "splits", "fundamentals", _fetch)
+        return await self._get_or_fetch(symbol, "splits", "splits", _fetch)
 
     async def get_major_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:

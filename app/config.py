@@ -179,6 +179,14 @@ CACHE_TTL: dict[str, int] = {
     "ohlcv_daily": 86400,
     "ohlcv_intraday": 300,
     "fundamentals": 604800,
+    # Splits. 24 h, et PAS les 7 jours de `fundamentals` sous lesquels ils
+    # vivaient — même raisonnement que `governance` et `short_interest` : le TTL
+    # se cale sur la fréquence de CHANGEMENT, et le prix de l'écart se paie
+    # exactement au pire moment. Un split est un événement rare, mais le jour
+    # où il tombe, yfinance rétro-ajuste toute la série d'un coup : un plan de
+    # splits périmé laisse la position valorisée à `1/ratio` — ÷4 sur le cas
+    # mesuré — jusqu'à expiration. 7 jours, c'était une semaine de faux.
+    "splits": 86400,
     "filings": 86400,
     # Profil : identité, devise, place, fuseau. Stable d'une semaine à l'autre,
     # d'où 7 jours. Ce TTL ne couvre QUE ces champs-là : `/portfolio/summary` a

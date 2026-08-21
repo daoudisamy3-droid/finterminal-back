@@ -37,6 +37,27 @@ WHITELIST_MIC_US: frozenset[str] = frozenset(
     {"XNYS", "XNAS", "XASE", "ARCX", "BATS"}
 )
 
+# Places SECONDAIRES allemandes. Elles ne sont pas exclues — elles sont
+# DÉPRIORISÉES au classement de la recherche par symbole.
+#
+# Mesuré dans `docs/phase0/brief_shariah_musaffa.md` §1.3 : les suffixes `.F`,
+# `.SG`, `.BE`, `.MU`, `.DU` pèsent **35 466 lignes** de l'univers, soit près
+# d'un tiers des 112 611, et ce sont « les mêmes émetteurs, cotés ailleurs ».
+# AIXTRON à lui seul y occupe 9 lignes sur ses 17.
+#
+# Pourquoi déprioriser plutôt qu'exclure : un porteur d'une ligne de Francfort
+# doit pouvoir la trouver. L'exclure la rendrait introuvable sans recours autre
+# que de désactiver TOUT filtre de place. Le classement suffit à la faire
+# passer sous les lignes principales, et ne perd rien.
+SECONDARY_VENUE_MICS: frozenset[str] = frozenset(
+    {"XFRA", "XBER", "XSTU", "XMUN", "XDUS", "XHAM", "XHAN"}
+)
+
+# Longueur maximale d'un terme de recherche. Un symbole de l'univers fait au
+# plus 24 caractères ; au-delà, la requête ne peut rien matcher et n'a pas à
+# atteindre la base.
+SEARCH_MAX_LENGTH = 64
+
 # Catégories de capitalisation, de la plus grande à la plus petite.
 # Sert l'ordre d'affichage des options ; le dataset ne fournit aucun montant.
 MARKET_CAP_ORDER: tuple[str, ...] = (

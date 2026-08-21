@@ -46,7 +46,11 @@ logger = logging.getLogger(__name__)
 # quantité remise dans la base post-split produit mécaniquement une clé neuve,
 # donc un recalcul, sur les seules lignes concernées. L'invalidation est portée
 # par la clé, pas par la version.
-SUMMARY_SHAPE_VERSION = "v3"
+# v4 : `total_pnl_eur`, `total_pnl_pct_eur` et `weight` par ligne ouverte,
+# `totals.unpriced_lines`. Ce que le front recalculait avec des `?? 0`, plus le
+# poids qu'il aurait dû aller chercher dans `/risk` — c'est-à-dire dans une
+# autre valorisation.
+SUMMARY_SHAPE_VERSION = "v4"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -309,6 +313,27 @@ class PortfolioService:
                 else None
             )
 
+            # Le total EUR de la ligne : les TROIS termes, en euros.
+            #
+            # Il n'existait pas, et le front le recalculait avec des `?? 0`
+            # (`PortfolioPage.jsx:146-150`), ce qui traite un terme MANQUANT
+            # comme un terme NUL — la doctrine `null ≠ 0` prise à revers. Ici,
+            # un seul terme absent rend le total `null` : on ne sait pas
+            # combien vaut la ligne, et le dire est la seule réponse juste.
+            #
+            # À ne pas confondre avec `total_return_pct`, servi juste au-dessus
+            # et qui reste ce qu'il est : un rendement en devise NATIVE, hors
+            # effet de change. Mesuré sur le portefeuille réel, l'écart entre
+            # les deux atteint 0,59 point sur RIO et -0,57 sur EOG. AIXA, ligne
+            # en euros, est à 0,00 — c'est le contrôle qui prouve que l'écart
+            # est bien le change et rien d'autre.
+            total_pnl_eur = (
+                capital_pnl_eur + dividends_eur + fx_effect_eur
+                if None not in (capital_pnl_eur, dividends_eur, fx_effect_eur)
+                else None
+            )
+            total_pnl_pct_eur = self._pct(total_pnl_eur, invested_eur)
+
             open_positions.append(
                 {
                     "ticker": ticker,
@@ -340,6 +365,12 @@ class PortfolioService:
                     "fx_effect_eur": fx_effect_eur,
                     "dividends_eur": dividends_eur,
                     "weighted_buy_fx": weighted_buy_fx,
+                    "total_pnl_eur": total_pnl_eur,
+                    "total_pnl_pct_eur": total_pnl_pct_eur,
+                    # Rempli en seconde passe : le dénominateur est le total du
+                    # portefeuille, qu'on ne connaît qu'une fois toutes les
+                    # lignes valorisées.
+                    "weight": None,
                     # Dit si LES QUANTITES de cette ligne ont ete remises dans
                     # la base du prix servi. Un lecteur qui compare `quantity`
                     # a son releve de courtier doit savoir pourquoi les deux
@@ -391,6 +422,32 @@ class PortfolioService:
         )
         if not any_value:
             totals["current_value_eur"] = None
+
+        # Seconde passe : le poids d'une ligne demande le total, qui demande
+        # toutes les lignes. Le dénominateur est `totals.current_value_eur`,
+        # déjà servi — pas un total recalculé à part, sinon les deux
+        # divergeraient le jour où l'un change de règle.
+        #
+        # Les poids sont ceux des PRIX LIVE de `/summary`. `/portfolio/risk`
+        # sert les siens à la clôture `as_of` : mesuré le 2026-08-21 sur le même
+        # portefeuille, l'écart va jusqu'à 0,90 point sur AIXA. Ce ne sont pas
+        # deux versions d'un même chiffre, ce sont deux questions — et servir
+        # celui de `/risk` dans un tableau valorisé au marché mélangerait les
+        # deux valorisations que le dépôt sépare partout ailleurs.
+        base = totals["current_value_eur"]
+        unpriced = 0
+        for line in open_positions:
+            if line["current_value_eur"] is None:
+                unpriced += 1
+                continue
+            line["weight"] = self._pct(line["current_value_eur"], base)
+
+        # Le complément honnête du poids. Quand une ligne n'est pas valorisée,
+        # elle sort du dénominateur : les poids restants somment toujours à 1,
+        # mais sur un SOUS-ENSEMBLE, donc chacun est surévalué. Le compteur est
+        # ce qui permet de le savoir — sans lui, une somme à 100 % sur trois
+        # lignes de quatre se lit comme un portefeuille complet.
+        totals["unpriced_lines"] = unpriced
 
         return {
             "base_currency": "EUR",

@@ -17,6 +17,8 @@ import asyncio
 from datetime import datetime, timezone
 from typing import Any
 
+import pytest
+
 from app.config import CACHE_TTL
 from app.services.portfolio_service import (
     SUMMARY_SHAPE_VERSION,
@@ -431,3 +433,133 @@ def test_a_service_without_get_splits_at_all_does_not_take_the_page_down():
 
     assert payload["open_positions"][0]["quantity"] == 1.0
     assert payload["open_positions"][0]["split_adjusted"] is False
+
+
+# --- Totaux EUR et poids par ligne (items 1, 7, 8) ---------------------------
+
+
+def _summary_one_usd_line(price: float = 120.0, eurusd: float = 1.25):
+    """Une ligne USD achetée à un change différent de celui du jour.
+
+    C'est la seule configuration où l'effet de change n'est pas nul, donc la
+    seule où les deux pourcentages divergent.
+    """
+    yfinance = _FakeYFinance(EOG=_quote(price))
+    db = _FakeDB([_buy("EOG", "USD", 2.0, 100.0, 0.9)])
+    return run(_service(yfinance, eurusd).get_portfolio_summary(db))
+
+
+def test_a_line_now_carries_its_own_total_in_euros():
+    """Les trois termes, additionnés par le back et plus par l'écran."""
+    line = _summary_one_usd_line()["open_positions"][0]
+
+    assert line["total_pnl_eur"] == pytest.approx(
+        line["capital_pnl_eur"] + line["dividends_eur"] + line["fx_effect_eur"]
+    )
+
+
+def test_the_two_percentages_differ_by_EXACTLY_the_currency_effect():
+    """L'identité qui explique l'écart au lieu de l'épingler.
+
+        total_pnl_pct_eur = total_return_pct + fx_effect_eur / invested_eur
+
+    `total_return_pct` est un rendement en devise NATIVE, hors change ;
+    `total_pnl_pct_eur` porte les trois termes en euros. Vérifiée sur les
+    chiffres RIO réels du 2026-08-21, l'identité tient à 1,4e-17 et l'écart
+    vaut +0,59 point — ce qui se serait affiché dans deux cellules voisines de
+    la même ligne si l'item 1 avait été fait tel qu'écrit.
+    """
+    line = _summary_one_usd_line()["open_positions"][0]
+
+    assert line["total_pnl_pct_eur"] == pytest.approx(
+        line["total_return_pct"] + line["fx_effect_eur"] / line["invested_eur"]
+    )
+    assert line["total_pnl_pct_eur"] != pytest.approx(line["total_return_pct"])
+
+
+def test_on_a_EUR_line_the_two_percentages_coincide():
+    """Le contrôle qui prouve que l'écart est le change, et rien d'autre.
+
+    Effet de change nul par construction sur une ligne en euros : les deux
+    mesures doivent alors tomber exactement l'une sur l'autre. C'est ce que
+    fait AIXA sur le portefeuille réel, à 0,00 point.
+    """
+    yfinance = _FakeYFinance(AIXA_DE=_quote(45.0, currency="EUR"))
+    db = _FakeDB([_buy("AIXA", "EUR", 1.0, 40.0, 1.0)])
+
+    line = run(_service(yfinance).get_portfolio_summary(db))["open_positions"][0]
+
+    assert line["fx_effect_eur"] == 0
+    assert line["total_pnl_pct_eur"] == pytest.approx(line["total_return_pct"])
+
+
+def test_the_per_line_totals_add_up_to_the_portfolio_total():
+    """Deux chemins vers le même nombre : ils doivent tomber juste au centime.
+
+    Sans cette garde, la somme des lignes et le total du portefeuille peuvent
+    diverger sans que rien ne le signale — et c'est exactement le genre d'écart
+    qu'un lecteur attribue à un arrondi au lieu d'y voir un défaut.
+    """
+    yfinance = _FakeYFinance(EOG=_quote(120.0), AIXA_DE=_quote(45.0, currency="EUR"))
+    db = _FakeDB(
+        [_buy("EOG", "USD", 2.0, 100.0, 0.9), _buy("AIXA", "EUR", 1.0, 40.0, 1.0)]
+    )
+
+    payload = run(_service(yfinance, 1.25).get_portfolio_summary(db))
+
+    assert sum(p["total_pnl_eur"] for p in payload["open_positions"]) == pytest.approx(
+        payload["totals"]["total_pnl_eur"]
+    )
+
+
+# --- les poids ---------------------------------------------------------------
+
+
+def test_weights_are_computed_on_the_prices_summary_itself_serves():
+    """Et somment à 1 quand toutes les lignes sont valorisées.
+
+    `/portfolio/risk` sert ses poids à la clôture `as_of` ; mesuré le
+    2026-08-21 sur le même portefeuille, l'écart va jusqu'à 0,90 point sur
+    AIXA. Servir ceux de `/risk` dans un tableau valorisé au marché
+    mélangerait les deux valorisations que le dépôt sépare partout ailleurs.
+    """
+    yfinance = _FakeYFinance(EOG=_quote(120.0), AIXA_DE=_quote(45.0, currency="EUR"))
+    db = _FakeDB(
+        [_buy("EOG", "USD", 2.0, 100.0, 0.9), _buy("AIXA", "EUR", 1.0, 40.0, 1.0)]
+    )
+
+    payload = run(_service(yfinance, 1.25).get_portfolio_summary(db))
+    lines = payload["open_positions"]
+
+    assert sum(p["weight"] for p in lines) == pytest.approx(1.0)
+    for line in lines:
+        assert line["weight"] == pytest.approx(
+            line["current_value_eur"] / payload["totals"]["current_value_eur"]
+        )
+    assert payload["totals"]["unpriced_lines"] == 0
+
+
+def test_an_unpriced_line_gets_null_everywhere_it_should_and_is_counted():
+    """`null` et non `0`, et le compteur qui rend la somme des poids lisible.
+
+    Une ligne non valorisée sort du dénominateur : les poids restants somment
+    toujours à 1, mais sur un SOUS-ENSEMBLE, donc chacun est surévalué. Sans
+    `unpriced_lines`, une somme à 100 % sur une ligne de deux se lit comme un
+    portefeuille complet.
+    """
+    yfinance = _FakeYFinance(EOG=_quote(120.0))  # AIXA.DE absent -> non valorisée
+    db = _FakeDB(
+        [_buy("EOG", "USD", 2.0, 100.0, 0.9), _buy("AIXA", "EUR", 1.0, 40.0, 1.0)]
+    )
+
+    payload = run(_service(yfinance, 1.25).get_portfolio_summary(db))
+    par_ticker = {p["ticker"]: p for p in payload["open_positions"]}
+
+    muette = par_ticker["AIXA"]
+    assert muette["current_value_eur"] is None
+    assert muette["total_pnl_eur"] is None, "un terme manquant ne vaut pas zéro"
+    assert muette["total_pnl_pct_eur"] is None
+    assert muette["weight"] is None
+
+    assert par_ticker["EOG"]["weight"] == pytest.approx(1.0)
+    assert payload["totals"]["unpriced_lines"] == 1

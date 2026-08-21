@@ -116,8 +116,18 @@ Périmètre v1 : **lecture seule**. Les quatre routes mutantes du portefeuille
 sont hors périmètre — `transactions` est la seule table non reconstructible du
 dépôt, sans migration ni sauvegarde automatique.
 
-État actuel : **socle + 1 outil** (`health`). Les 38 autres arrivent par PRs
-successives.
+**Plafond de 200 Ko par réponse, qui REFUSE au lieu de tronquer.** Au-delà,
+l'outil rend `{"error": "payload_too_large", "bytes": …, "limit": 204800}` et
+**rien du corps** — un extrait ressemblerait trait pour trait à une réponse
+complète. `http_status` reste `200` : l'API a bien répondu, c'est le transport
+qui refuse.
+
+Le plafond borne une **réponse**, pas un endpoint. Mesuré, `/filings` va de
+6 Ko (XOM) à 4,5 Mo (JPM) selon le déposant : AAPL et WFC passent, JPM et BAC
+sont refusés.
+
+État actuel : **socle + plafond + 1 outil** (`health`). Les 38 autres arrivent
+par PRs successives.
 
 ## Lancer en local
 

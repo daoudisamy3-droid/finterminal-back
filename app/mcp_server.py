@@ -111,8 +111,78 @@ _INTERNAL_BASE_URL = "http://finterminal.internal"
 # son 503 propre plutôt que de couper au-dessus d'elle.
 _INTERNAL_TIMEOUT_SECONDS = 30.0
 
+# Plafond d'octets d'une réponse transportée. **200 Ko, arbitrage rendu.**
+#
+# Mesuré sur les 24 familles ticker (§5.2 du rapport) : 21 tiennent ensemble
+# sous 250 Ko, et trois concentrent 89 % des octets d'un balayage complet —
+# `ohlcv` (1 766 445 sur EOG), `filings` (164 361 sur AAPL) et
+# `filings/search` (67 437 sur RIO). 200 Ko laisse passer les 21 sans jamais
+# mordre et arrête les trois seules réponses qu'aucun contexte n'absorbe.
+#
+# L'ordre de grandeur, lui, ne dépend pas du ratio d'estimation retenu : même
+# au plus optimiste (5 caractères par token), `ohlcv` sur EOG pèse plus de
+# 350 000 tokens.
+PAYLOAD_LIMIT_BYTES = 200 * 1024
 
-async def relay_get(path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+
+def too_large(
+    path: str, size: int, narrow_with: str | None = None
+) -> dict[str, Any] | None:
+    """Refus de transport au-delà du plafond. `None` si la réponse passe.
+
+    **On REFUSE, on ne tronque pas.** `CLAUDE.md` : « ce qui tronque ne doit
+    jamais se trouver entre la mesure et sa lecture ». Une série OHLCV coupée
+    ressemble trait pour trait à une série complète — l'agent la lirait comme
+    telle, calculerait dessus, et rien dans le payload ne le détromperait.
+    C'est le faux vert que la doctrine du dépôt proscrit.
+
+    Ce n'est ni un calcul ni une interprétation : c'est un refus, au même titre
+    qu'un `413`. Le transport reste pur.
+
+    `http_status` reste celui que l'API a réellement rendu — **200**. Le
+    masquer laisserait croire à une panne : l'API va très bien, c'est NOUS qui
+    refusons de transporter. Dire les deux est la seule version honnête.
+
+    `narrow_with` nomme le paramètre qui réduit la réponse. Seul l'appelant le
+    connaît, et tous n'en ont pas : `/filings` sert l'index `submissions` brut
+    sans aucun paramètre de bornage (arbitrage v1 : pas de `form`/`limit`,
+    `filings/search` fait le travail). Dans ce cas le message le dit, plutôt
+    que de suggérer une manœuvre qui n'existe pas.
+    """
+    if size <= PAYLOAD_LIMIT_BYTES:
+        return None
+    hint = (
+        f"Réduire avec {narrow_with}."
+        if narrow_with
+        else "Cet endpoint n'a pas de paramètre de bornage ; passer par une "
+        "famille plus étroite."
+    )
+    logger.warning(
+        "MCP : réponse de %s octets refusée sur %s (plafond %s)",
+        size,
+        path,
+        PAYLOAD_LIMIT_BYTES,
+    )
+    return {
+        "http_status": 200,
+        "error": "payload_too_large",
+        "bytes": size,
+        "limit": PAYLOAD_LIMIT_BYTES,
+        "path": path,
+        "detail": (
+            f"L'API a répondu 200 avec {size} octets, au-dessus du plafond de "
+            f"{PAYLOAD_LIMIT_BYTES}. Réponse NON transportée et NON tronquée : "
+            f"un extrait ressemblerait à une réponse complète. {hint}"
+        ),
+    }
+
+
+async def relay_get(
+    path: str,
+    params: dict[str, Any] | None = None,
+    narrow_with: str | None = None,
+    app: Any = None,
+) -> dict[str, Any]:
     """Appelle l'API par son transport ASGI et relaie (statut, corps) BRUTS.
 
     Le contrat de sortie est celui du §7.2 du rapport de Phase 0 :
@@ -135,7 +205,15 @@ async def relay_get(path: str, params: dict[str, Any] | None = None) -> dict[str
     # Import paresseux : `app.main` importe ce module, l'inverse au niveau du
     # module ferait une boucle. Au moment où un outil s'exécute, l'application
     # est construite et son `lifespan` a peuplé `app.state`.
-    from app.main import app as fastapi_app
+    #
+    # `app` injectable UNIQUEMENT pour les tests, même précédent que le
+    # limiteur injectable d'`EDGARService` : sans lui, vérifier le plafond
+    # exigerait une réponse de 200 Ko servie par un vrai endpoint, donc un
+    # appel réseau dans une suite qui doit rester hors ligne.
+    if app is None:
+        from app.main import app as fastapi_app
+    else:
+        fastapi_app = app
 
     headers: dict[str, str] = {}
     if config.API_SHARED_KEY is not None:
@@ -148,6 +226,13 @@ async def relay_get(path: str, params: dict[str, Any] | None = None) -> dict[str
         timeout=_INTERNAL_TIMEOUT_SECONDS,
     ) as client:
         response = await client.get(path, params=params, headers=headers)
+
+    # Le plafond se mesure sur les OCTETS SERVIS, avant toute désérialisation.
+    # Compter après coup (nombre de lignes, longueur du JSON réencodé) mesurerait
+    # autre chose que ce qui traverse.
+    refusal = too_large(str(response.url.path), len(response.content), narrow_with)
+    if refusal is not None:
+        return refusal
 
     try:
         body = response.json()

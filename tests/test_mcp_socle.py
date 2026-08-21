@@ -1,0 +1,349 @@
+"""Socle du serveur MCP : la plomberie, avant les 38 outils.
+
+Cette PR ne livre qu'un outil, `health`. Ce que ces tests verrouillent, c'est
+le CHEMIN — montage, transport, contrôle d'accès, contrat d'erreur — parce
+que c'est lui qui portera les 38 suivants, et qu'une erreur de chemin se
+répercuterait sur tous.
+
+Quatre choses valent d'être fixées ici plutôt que découvertes plus tard :
+
+1. **`/mcp` n'est pas exempté du contrôle de clé.** Décision explicite : même
+   clé, même contrôle que le reste de l'API. Un chemin d'appel qui échappe au
+   contrôle est un chemin dont le contrat d'erreur n'est plus le même.
+2. **L'appel de boucle retraverse la pile complète**, middleware compris, via
+   `httpx.ASGITransport`. C'est ce qui garantit qu'un agent voit exactement ce
+   que le front voit. Appeler la fonction de route court-circuiterait les
+   handlers d'exception applicatifs — `OutOfCoverageError` est enregistrée sur
+   l'application, pas dans la route.
+3. **Le statut HTTP et l'étiquette `error` sont relayés bruts.** Un agent qui
+   reçoit « pas de données » ne doit jamais pouvoir confondre une absence de
+   couverture définitive avec une panne passagère.
+4. **Une route exacte, pas un montage.** Mesuré : `Mount("/mcp", …)` fait
+   répondre 307 à `POST /mcp`. Le client suit, tout marche, mais c'est un
+   aller-retour de plus à chaque appel JSON-RPC.
+"""
+
+import json
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import config
+from app.mcp_server import MCP_PATH, relay_get
+
+# En-têtes d'un client MCP : le transport Streamable HTTP annonce accepter les
+# deux formes de réponse, et le serveur choisit. Ici `json_response=True`, donc
+# il rend du JSON simple.
+MCP_HEADERS = {
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/event-stream",
+}
+
+
+@pytest.fixture(autouse=True)
+def _no_postgres(monkeypatch: pytest.MonkeyPatch):
+    """Neutralise Postgres : l'outil `health` le sonde, ces tests parlent MCP.
+
+    Même garde que `tests/test_shared_key.py`, pour la même raison mesurée —
+    une connexion asyncpg ouverte sur la boucle du `TestClient` survit dans le
+    pool du moteur global et fait tomber d'autres fichiers au SETUP.
+    """
+    import app.routes.health as health_module
+
+    monkeypatch.setattr(health_module, "engine", None)
+
+
+def _auth(headers: dict[str, str]) -> dict[str, str]:
+    """Ajoute la clé partagée si l'environnement en configure une."""
+    if config.API_SHARED_KEY is None:
+        return dict(headers)
+    return {**headers, config.API_KEY_HEADER: config.API_SHARED_KEY}
+
+
+def _rpc(client: TestClient, method: str, params: dict | None = None, rpc_id: int = 1):
+    return client.post(
+        MCP_PATH,
+        headers=_auth(MCP_HEADERS),
+        json={"jsonrpc": "2.0", "id": rpc_id, "method": method, "params": params or {}},
+    )
+
+
+@pytest.fixture(scope="module")
+def client():
+    """Un client pour tout le fichier : démarrer l'application coûte cher.
+
+    Il peut y en avoir plusieurs, et c'est une propriété qu'il a fallu aller
+    chercher. `StreamableHTTPSessionManager.run()` refuse d'être appelé deux
+    fois sur la même instance — « can only be called once per instance ». Un
+    serveur MCP construit à l'import aurait donc rendu l'application
+    démarrable UNE SEULE FOIS par processus : mesuré, **66 tests d'autres
+    fichiers tombaient au SETUP** dès que celui-ci avait tourné, et aucun dans
+    le fichier fautif.
+
+    D'où un serveur neuf par cycle de vie (`mcp_server.running()`). Le test
+    ci-dessous, `test_the_app_can_be_started_more_than_once`, verrouille la
+    propriété.
+    """
+    from app.main import app
+
+    with TestClient(app) as test_client:
+        _rpc(
+            test_client,
+            "initialize",
+            {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "tests", "version": "0"},
+            },
+        )
+        yield test_client
+
+
+def _relay(client: TestClient, path: str, params: dict | None = None) -> dict[str, Any]:
+    """Exécute `relay_get` SUR LA BOUCLE du client, jamais sur une autre.
+
+    `asyncio.run` en créerait une nouvelle. Or les clients httpx des services
+    ont été construits pendant le `lifespan`, sur celle du `TestClient` :
+    l'appel tomberait en `RuntimeError: Event loop is closed`, une erreur qui
+    ne dit rien de ce qu'on teste.
+    """
+    return client.portal.call(lambda: relay_get(path, params))
+
+
+def _tool_payload(response) -> Any:
+    """Extrait le dict rendu par l'outil du contenu texte JSON-RPC."""
+    result = response.json()["result"]
+    return json.loads(result["content"][0]["text"])
+
+
+# --- Le montage --------------------------------------------------------------
+
+
+def test_the_mcp_route_is_registered_exactly_once():
+    from app.main import app
+
+    paths = [getattr(r, "path", None) for r in app.routes]
+
+    assert paths.count(MCP_PATH) == 1
+
+
+def test_the_route_answers_without_a_redirect(client: TestClient):
+    """Un `Mount` aurait fait 307 sur `POST /mcp`, à chaque appel JSON-RPC."""
+    response = _rpc(client, "tools/list")
+
+    assert response.status_code == 200
+    assert response.history == []
+
+
+def test_the_server_is_rebuilt_at_each_lifespan(client: TestClient):
+    """Le montage MCP ne doit pas rendre l'application démarrable une seule fois.
+
+    C'est le piège que ce socle a réellement posé avant correction : un
+    serveur construit à l'import garde un gestionnaire de session qui refuse
+    d'être relancé — « can only be called once per instance ». Résultat
+    mesuré : **66 tests d'autres fichiers tombaient au SETUP**, pas un seul
+    dans le fichier fautif. En production uvicorn ne démarre l'application
+    qu'une fois, donc rien n'aurait échoué là où on regarde.
+
+    On vérifie la propriété là où elle est décidée — deux entrées successives
+    dans `running()` rendent deux instances distinctes, sans lever — plutôt
+    qu'en redémarrant l'application entière, ce qui buterait sur les clients
+    httpx et le moteur Postgres construits pour le client de ce fichier.
+    """
+    from app.mcp_server import running
+
+    async def _twice():
+        seen = []
+        for _ in range(2):
+            async with running() as server:
+                seen.append(id(server))
+        return seen
+
+    first, second = client.portal.call(_twice)
+
+    assert first != second
+
+
+# --- Le contrôle d'accès -----------------------------------------------------
+
+
+def test_the_mcp_path_is_not_exempt_from_the_shared_key():
+    """La décision qui compte le plus de ce fichier.
+
+    `/health` et `/api/v1/health` sont exemptés parce qu'ils DOIVENT l'être —
+    healthcheck Railway, et observabilité de la fermeture. `/mcp` n'a aucune
+    de ces raisons : il sert de la donnée, il se protège comme le reste.
+    """
+    from app.middleware import EXEMPT_PATHS
+
+    assert MCP_PATH not in EXEMPT_PATHS
+
+
+def test_a_call_without_the_key_is_rejected_before_reaching_the_protocol():
+    """401 du middleware, pas une erreur JSON-RPC : le contrôle est en amont.
+
+    Le corps est celui de l'API, pas celui du protocole — un client MCP mal
+    configuré doit lire la même chose qu'un `curl` mal configuré.
+
+    L'application réelle n'est pas touchée : on monte une application jetable
+    portant le même middleware. Reconfigurer le singleton global le laisserait
+    modifié pour les fichiers suivants, et le diagnostic accuserait l'innocent.
+    """
+    from fastapi import FastAPI
+
+    from app.middleware import SharedKeyMiddleware
+
+    throwaway = FastAPI()
+
+    @throwaway.post(MCP_PATH)
+    async def _fake_mcp() -> dict:
+        return {"jsonrpc": "2.0"}
+
+    throwaway.add_middleware(
+        SharedKeyMiddleware,
+        expected_key="cle-de-test-du-socle",
+        header_name=config.API_KEY_HEADER,
+    )
+
+    with TestClient(throwaway) as bare:
+        response = bare.post(MCP_PATH, headers=MCP_HEADERS, json={})
+
+    assert response.status_code == 401
+    assert response.json()["error"] == "unauthorized"
+
+
+# --- Le protocole ------------------------------------------------------------
+
+
+def test_initialize_answers_with_a_protocol_version(client: TestClient):
+    response = _rpc(
+        client,
+        "initialize",
+        {
+            "protocolVersion": "2025-06-18",
+            "capabilities": {},
+            "clientInfo": {"name": "tests", "version": "0"},
+        },
+    )
+
+    assert response.status_code == 200
+    assert "protocolVersion" in response.json()["result"]
+
+
+def test_tools_list_exposes_exactly_one_tool_in_this_pr(client: TestClient):
+    """Le socle prouve le chemin sur UN outil avant d'en ajouter 38.
+
+    Ce compte est volontairement rigide : il tombera à la première PR qui en
+    ajoute, ce qui force à le mettre à jour en connaissance de cause plutôt
+    qu'à laisser grossir la liste sans que personne ne la regarde.
+    """
+    tools = _rpc(client, "tools/list").json()["result"]["tools"]
+
+    assert [t["name"] for t in tools] == ["health"]
+    assert "deep" in tools[0]["inputSchema"]["properties"]
+    assert tools[0]["description"], "un outil sans description est inutilisable"
+
+
+# --- L'outil, et le contrat de relais ----------------------------------------
+
+
+def test_the_health_tool_returns_the_same_body_as_the_rest_endpoint(
+    client: TestClient,
+):
+    """La preuve que le transport ne transforme rien.
+
+    Les deux corps sont comparés champ à champ, `timestamp` excepté — il
+    change entre les deux appels, et c'est la seule différence tolérée.
+    """
+    through_mcp = _tool_payload(
+        _rpc(client, "tools/call", {"name": "health", "arguments": {}})
+    )
+    through_rest = client.get("/api/v1/health", headers=_auth({})).json()
+
+    assert through_mcp["http_status"] == 200
+    body = dict(through_mcp["body"])
+    body.pop("timestamp", None)
+    expected = dict(through_rest)
+    expected.pop("timestamp", None)
+    assert body == expected
+
+
+def test_the_relay_wraps_a_success_under_http_status_and_body(client: TestClient):
+    """Contrat de sortie du §7.2 du rapport : le corps servi, intact."""
+    payload = _relay(client, "/api/v1/health")
+
+    assert payload["http_status"] == 200
+    assert "sources" in payload["body"]
+    assert "access_control" in payload["body"]
+
+
+def test_the_relay_keeps_the_status_and_the_machine_label_of_an_error(
+    client: TestClient,
+):
+    """L'interdit central : ne jamais traduire un code en prose.
+
+    404 `out_of_coverage` est permanent — la SEC ne couvrira jamais un
+    émetteur non-US. Un 503 est passager. Les aplatir en « pas de données »
+    ferait retenter l'un et abandonner l'autre, exactement à l'envers.
+    """
+    payload = _relay(client, "/api/v1/ticker/AIXA.DE/filings")
+
+    assert payload["http_status"] == 404
+    assert payload["error"] == "out_of_coverage"
+    assert payload["symbol"] == "AIXA.DE"
+    assert payload["detail"]
+
+
+def test_the_relay_distinguishes_the_second_404_label(client: TestClient):
+    """Deux étiquettes de 404 coexistent, et le relais ne les confond pas.
+
+    `analyst-estimates` sur un non-US rend `data_unavailable` — FMP ne publie
+    pas d'estimations hors US — là où `filings` rend `out_of_coverage`. Même
+    code, deux causes, deux étiquettes : c'est exactement ce qu'un agent doit
+    pouvoir lire sans deviner.
+
+    Chemin choisi pour rester HORS RÉSEAU : la route tranche sur le plan de
+    routing, avant tout appel sortant.
+    """
+    payload = _relay(client, "/api/v1/ticker/AIXA.DE/analyst-estimates")
+
+    assert payload["http_status"] == 404
+    assert payload["error"] == "data_unavailable"
+    assert set(payload) == {"http_status", "error", "detail", "symbol"}
+
+
+def test_the_internal_call_presents_the_shared_key(client: TestClient):
+    """L'appel de boucle s'authentifie comme n'importe quel appelant.
+
+    Il retraverse `SharedKeyMiddleware` — c'est le prix, et l'intérêt, de
+    passer par la pile complète plutôt que par la fonction de route.
+
+    **Ce test lit la source, et il faut savoir pourquoi.** En local aucune clé
+    n'est configurée, donc le middleware est inerte : un appel qui réussit ne
+    prouverait rien. Configurer une clé sur l'application réelle la laisserait
+    modifiée pour les fichiers suivants. La preuve de bout en bout appartient
+    donc à la vérification prod, par `curl`, où une clé est bel et bien posée.
+    """
+    import inspect
+
+    import app.mcp_server as module
+
+    source = inspect.getsource(module.relay_get)
+    assert "config.API_KEY_HEADER" in source
+    assert "config.API_SHARED_KEY" in source
+
+
+def test_the_loop_reaches_the_route_and_not_the_middleware_wall(
+    client: TestClient,
+):
+    """Le corps rendu vient bien de la ROUTE, pas d'un rejet en amont.
+
+    Un 404 étiqueté ne peut sortir que du handler applicatif ; un 401 sortirait
+    du middleware. C'est ce qui distingue « la boucle traverse la pile » de
+    « la boucle se cogne à la porte ».
+    """
+    payload = _relay(client, "/api/v1/ticker/AIXA.DE/governance")
+
+    assert payload["http_status"] == 404
+    assert payload["error"] == "out_of_coverage"

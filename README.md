@@ -91,6 +91,34 @@ Le point de départ, mesuré le 2026-08-20 : `curl` sans aucun en-tête servait
 le préflight CORS validait n'importe quelle origine
 (`access-control-allow-origin: https://evil.example.com`).
 
+## Serveur MCP (`/mcp`)
+
+Permet à une session Claude d'interroger les endpoints en direct, au lieu
+qu'on lui copie-colle des chiffres. Transport Streamable HTTP, sans état.
+Étude de faisabilité et mesures : `docs/phase0/phase0_mcp.md`.
+
+```bash
+claude mcp add --transport http finterminal   https://finterminal-back-production.up.railway.app/mcp   --header "X-FinTerminal-Key: $FINTERMINAL_API_KEY"
+```
+
+**`/mcp` n'est pas exempté du contrôle d'accès** : même clé partagée que le
+reste de l'API, d'où l'en-tête. Sans lui, 401 avant même que le protocole ne
+soit lu.
+
+Le serveur est un **transport** : un outil construit une URL, appelle
+l'application par son propre transport ASGI, et rend le couple (statut HTTP,
+corps) tel quel. Il ne calcule rien, n'interprète rien, ne résume rien. Le
+statut et l'étiquette machine d'une erreur (`out_of_coverage`,
+`data_unavailable`) sont relayés bruts : un agent ne doit jamais pouvoir
+confondre une absence de couverture définitive avec une panne passagère.
+
+Périmètre v1 : **lecture seule**. Les quatre routes mutantes du portefeuille
+sont hors périmètre — `transactions` est la seule table non reconstructible du
+dépôt, sans migration ni sauvegarde automatique.
+
+État actuel : **socle + 1 outil** (`health`). Les 38 autres arrivent par PRs
+successives.
+
 ## Lancer en local
 
 ```bash

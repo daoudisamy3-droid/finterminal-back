@@ -42,3 +42,25 @@ arch==8.0.0
 scipy==1.18.0
 statsmodels==0.14.6
 patsy==1.0.2
+
+# Serveur MCP (GET/POST /mcp) — SDK officiel Model Context Protocol.
+#
+# `mcp.server.fastmcp.FastMCP` EST FastMCP : même API, dans le SDK officiel.
+# Le paquet `fastmcp` publié à part n'est pas retenu, et le choix est MESURÉ,
+# pas idéologique. Sous les épingles de ce fichier :
+#
+#   pip install --dry-run -c <épingles> "fastmcp>=2.3"  -> ResolutionImpossible
+#       « fastmcp 2.14.7 depends on pydantic>=2.11.7 »   (idem pour les
+#         60 versions de 2.3.0 à 3.2.4)
+#   pip install --dry-run -c <épingles> "mcp<2"          -> mcp-1.12.4
+#       + 10 paquets, AUCUNE épingle existante déplacée
+#
+# Tout `fastmcp >= 2.3` exige `pydantic >= 2.11.7`, épinglé ici à 2.9.2. Les
+# seules portes de sortie étaient `fastmcp==2.2.0` (18 paquets, version
+# d'avril 2025) ou remonter pydantic — un changement qui traverse 751 tests et
+# n'a rien à faire dans une PR de plomberie.
+#
+# Épinglé au patch, comme edgartools et pour la même raison : on s'appuie sur
+# des détails d'implémentation non contractuels (création paresseuse du
+# `session_manager`, signature ASGI de `handle_request`).
+mcp==1.12.4

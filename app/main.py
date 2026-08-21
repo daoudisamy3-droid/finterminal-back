@@ -13,6 +13,8 @@ from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
 from app.exceptions import OutOfCoverageError
+from app.mcp_server import attach as attach_mcp
+from app.mcp_server import running as mcp_running
 from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
 from app.routes.health import router as health_router
@@ -95,7 +97,12 @@ async def lifespan(app: FastAPI):
         # désactivée là où l'accès anonyme suffit.
         "authentifié" if app.state.finra.authenticated else "anonyme",
     )
-    yield
+
+    # Un serveur MCP NEUF par cycle de vie, jamais un singleton de module :
+    # son gestionnaire de session refuse d'être relancé deux fois sur la même
+    # instance. Cf. `app/mcp_server.py`.
+    async with mcp_running():
+        yield
 
     await app.state.fmp.close()
     await app.state.edgar.close()
@@ -174,6 +181,15 @@ app.include_router(macro_router)
 app.include_router(markets_router)
 app.include_router(screener_router)
 app.include_router(health_router)
+
+
+# Serveur MCP, branché sur une route exacte plutôt que monté : cf.
+# `app/mcp_server.py` pour le pourquoi de chaque choix.
+#
+# `/mcp` n'est PAS exempté de `SharedKeyMiddleware` : même clé, même contrôle
+# que le reste de l'API. Décision explicite — un chemin d'appel qui échappe au
+# contrôle est un chemin dont le contrat d'erreur n'est plus le même.
+attach_mcp(app)
 
 
 @app.get("/")

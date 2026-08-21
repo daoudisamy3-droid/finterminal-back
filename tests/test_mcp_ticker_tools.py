@@ -92,9 +92,13 @@ def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dic
     for name in HEAVY_TOOLS:
         assert name in tools
 
-    assert source.count("narrow_with=") == 2, "ohlcv et filings_search, pas filings"
+    assert source.count("narrow_with=") == 3, "les trois familles lourdes"
     assert "AUCUN PARAMÈTRE DE BORNAGE" in tools["ticker_filings"].description
+    # Le REFUS lui-même doit nommer l'alternative, pas seulement la
+    # description : mesuré en prod, un refus générique laissait l'agent avec
+    # « passer par une famille plus étroite » sans dire laquelle.
     assert "ticker_filings_search" in tools["ticker_filings"].description
+    assert "`ticker_filings_search`" in source
 
 
 def test_all_is_excluded_from_the_v1_scope(tools: dict):
@@ -112,7 +116,7 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 24
+    assert len(names) == 39
     assert "health" in names
     assert len([n for n in names if n.startswith("ticker_")]) == 23
 

@@ -1,0 +1,253 @@
+"""Les 15 outils hors ticker : portefeuille, macro, marchés, screener.
+
+Ils complètent le périmètre v1 à **39 outils**, chiffre arrêté au §10 du
+rapport de Phase 0 : 43 GET moins quatre exclusions parmi eux — `/`,
+`/health`, `/ticker/{symbol}/all` et `/portfolio/transactions/{tx_id}`.
+
+Le fil de ce fichier est le même que celui des outils ticker : **une
+description est une garantie**. Mais le piège change de nature. Côté ticker,
+c'était le 200 avec `data` vide. Ici, c'est que **ces endpoints n'ont pas
+l'enveloppe** `{source, data, symbol, family}` : le dépôt en sert cinq formes,
+et un agent qui cherche `data` sur `/portfolio/summary` ne trouvera rien.
+"""
+
+import asyncio
+
+import pytest
+from mcp.server.fastmcp import FastMCP
+
+from app.mcp_tools_data import EuSeriesKey, UsSeriesKey, register
+
+
+@pytest.fixture(scope="module")
+def tools() -> dict:
+    server = FastMCP("test")
+    register(server)
+    return {t.name: t for t in asyncio.run(server.list_tools())}
+
+
+# --- L'inventaire ------------------------------------------------------------
+
+
+def test_exactly_fifteen_tools_are_registered(tools: dict):
+    assert len(tools) == 15
+
+
+def test_the_v1_scope_is_complete_at_thirty_nine_tools():
+    """Le chiffre du §10 du rapport, atteint et verrouillé.
+
+    43 GET, moins `/`, `/health`, `/ticker/{symbol}/all` et
+    `/portfolio/transactions/{tx_id}`.
+    """
+    from app.mcp_server import build_server
+
+    names = [t.name for t in asyncio.run(build_server().list_tools())]
+
+    assert len(names) == 39
+    assert len(set(names)) == 39, "deux outils portent le même nom"
+
+
+def test_no_mutating_tool_exists_anywhere():
+    """Le périmètre v1 est en LECTURE SEULE, et ça se vérifie sur les noms.
+
+    `transactions` est la seule table non reconstructible du dépôt, sans
+    migration ni sauvegarde automatique. Un outil qui écrirait dedans n'aurait
+    aucun filet.
+    """
+    from app.mcp_server import build_server
+
+    names = [t.name for t in asyncio.run(build_server().list_tools())]
+    interdits = ("create", "update", "delete", "import", "post", "put", "remove")
+
+    for name in names:
+        assert not any(mot in name.lower() for mot in interdits), name
+
+
+def test_the_transaction_by_id_route_is_not_a_tool(tools: dict):
+    """Exclue parce que redondante : la liste sert tout en 5 211 octets.
+
+    Un outil de plus pour zéro information de plus.
+    """
+    assert "portfolio_transaction" not in tools
+    assert "portfolio_transactions" in tools
+
+
+# --- Les énumérations macro --------------------------------------------------
+
+
+def test_the_macro_keys_are_in_the_schema_not_only_in_the_error(tools: dict):
+    """L'agent voit les clés AVANT d'appeler, sans provoquer un 400.
+
+    C'est la seule chose que l'OpenAPI aurait pu donner et qu'elle ne donne
+    pas — elle ne déclare aucun code d'erreur sur ces routes.
+    """
+    us = tools["macro_us_series"].inputSchema["properties"]["series_key"]
+    eu = tools["macro_eu_series"].inputSchema["properties"]["series_key"]
+
+    assert us["enum"] == list(UsSeriesKey.__args__)
+    assert eu["enum"] == list(EuSeriesKey.__args__)
+    assert "CPI" in us["enum"] and "HICP" in eu["enum"]
+
+
+def test_the_declared_keys_match_the_backs_own_source_of_truth():
+    """Le test qui compte le plus de ce fichier.
+
+    Les clés sont recopiées dans un `Literal` pour être visibles dans le
+    schéma. Une clé ajoutée côté back sans l'être ici ferait MENTIR le
+    schéma : l'agent croirait la série inexistante et ne l'appellerait
+    jamais. La comparaison se fait donc avec la source de vérité.
+    """
+    from app.services.ecb import EcbClient
+    from app.services.fred import FredClient
+
+    assert set(UsSeriesKey.__args__) == set(FredClient.SERIES)
+    assert set(EuSeriesKey.__args__) == set(EcbClient.SERIES)
+
+
+def test_the_macro_keys_are_upper_case_because_the_route_is_case_sensitive():
+    """Mesuré : `macro/us/series/cpi` rend 400, `CPI` rend 200."""
+    for key in (*UsSeriesKey.__args__, *EuSeriesKey.__args__):
+        assert key == key.upper()
+
+
+# --- Le screener -------------------------------------------------------------
+
+
+def test_the_screener_exposes_every_parameter_of_the_route(tools: dict):
+    """22 paramètres, pas un objet libre.
+
+    Les aplatir ferait perdre à l'agent les valeurs par défaut et les types —
+    et c'est précisément ce que l'outil-par-route existe pour préserver.
+    """
+    props = tools["screener"].inputSchema["properties"]
+
+    assert len(props) == 22
+    for expected in ("sector", "min_roe", "max_roe", "sort", "order", "limit", "offset"):
+        assert expected in props
+
+
+def test_the_screener_keeps_the_api_defaults(tools: dict):
+    props = tools["screener"].inputSchema["properties"]
+
+    assert props["country"]["default"] == "United States"
+    assert props["order"]["default"] == "desc"
+    assert props["limit"]["default"] == 50
+    assert props["offset"]["default"] == 0
+    assert props["include_delisted"]["default"] is False
+
+
+def test_the_screener_never_forwards_a_none_as_a_query_string():
+    """`sector=None` deviendrait la chaîne « None » en query string.
+
+    Il filtrerait alors sur un secteur qui n'existe pas et rendrait zéro
+    ligne, sans que rien ne le signale. Les `None` sont retirés avant l'appel.
+    """
+    import inspect
+
+    import app.mcp_tools_data as module
+
+    assert "if v is not None" in inspect.getsource(module)
+
+
+def test_the_screener_says_that_an_active_filter_excludes_unknown_metrics(tools: dict):
+    """`NULL > 15` vaut `UNKNOWN`, pas `TRUE` — doctrine `null != 0`.
+
+    Sans l'avertissement, un total qui chute d'un coup se diagnostique comme
+    une panne alors que c'est le comportement voulu.
+    """
+    description = tools["screener"].description
+
+    assert "EXCLUT LES ÉMETTEURS SANS LA MÉTRIQUE" in description
+    assert "NULL" in description
+
+
+def test_the_screener_points_at_its_options_tool(tools: dict):
+    """Un libellé approché ne matche rien : les valeurs viennent de la base."""
+    assert "screener_options" in tools["screener"].description
+
+
+# --- Les enveloppes, qui ne sont PAS celle des tickers -----------------------
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "macro_us_dashboard",
+        "macro_eu_dashboard",
+        "markets_indices",
+        "markets_forex",
+        "markets_commodities",
+    ],
+)
+def test_the_cached_envelope_families_announce_their_shape(tools: dict, name: str):
+    """`{source, data, cached}`, pas `{source, data, symbol, family}`.
+
+    Cinq formes coexistent dans le dépôt. Un agent qui cherche `family` ici
+    ne trouvera rien, et c'est la description qui doit le lui éviter.
+    """
+    assert "{source, data, cached}" in tools[name].description
+
+
+def test_the_series_families_announce_their_own_shape(tools: dict):
+    assert "{source, series_id, series, data}" in tools["macro_us_series"].description
+
+
+@pytest.mark.parametrize(
+    "name", ["portfolio_summary", "portfolio_transactions", "screener"]
+)
+def test_the_bare_families_say_they_have_no_envelope(tools: dict, name: str):
+    description = tools[name].description
+
+    assert "sans enveloppe" in description or "NUE" in description
+
+
+# --- Les deux taux de change, qui ne doivent pas être réconciliés ------------
+
+
+def test_both_portfolio_tools_name_their_exchange_rate(tools: dict):
+    """Deux taux coexistent, et c'est voulu — 1,01 % d'écart mesuré.
+
+    `/summary` valorise au SPOT (« combien vaut mon portefeuille
+    maintenant »), `/risk` au FIXING ECB : il lui faut un taux figé, sans quoi
+    deux appels à cinq minutes d'écart rendraient des paramètres GARCH
+    différents. Unifier rendrait l'un faux ou l'autre non reproductible.
+    """
+    assert "SPOT" in tools["portfolio_summary"].description
+    assert "FIXING ECB" in tools["portfolio_risk"].description
+    assert "RÉCONCILIER" in tools["portfolio_summary"].description
+
+
+def test_the_risk_tool_warns_that_the_convergence_flag_proves_nothing(tools: dict):
+    """Mesuré : l'optimiseur annonce le succès sur une variance négative.
+
+    Le flag sert à invalider, jamais à valider. Un agent qui le lirait comme
+    un feu vert servirait du bruit.
+    """
+    description = tools["portfolio_risk"].description
+
+    assert "convergence_flag" in description
+    assert "NE PROUVE RIEN" in description
+
+
+def test_the_risk_tool_keeps_its_two_blocks_apart(tools: dict):
+    """Covariance empirique et GARCH ne se fusionnent pas.
+
+    L'un ne suppose rien, l'autre suppose un modèle. Les agréger donnerait un
+    chiffre dont personne ne pourrait dire ce qu'il suppose — et la somme
+    pondérée à rho=1 a été mesurée à +81,7 % d'erreur.
+    """
+    assert "jamais fusionnés" in tools["portfolio_risk"].description
+
+
+# --- Le piège du module ------------------------------------------------------
+
+
+def test_the_data_tools_module_has_no_future_annotations_import():
+    """Troisième module concerné, même piège, même verrou."""
+    import inspect
+
+    import app.mcp_tools_data as module
+
+    statements = [line.strip() for line in inspect.getsource(module).splitlines()]
+
+    assert "from __future__ import annotations" not in statements

@@ -474,7 +474,14 @@ def register(server: FastMCP) -> None:
 
         US uniquement -> 404 `out_of_coverage`.
         """
-        return await relay_get(f"/api/v1/ticker/{symbol}/filings")
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/filings",
+            # Le refus doit NOMMER l'alternative, pas seulement la description
+            # de l'outil : mesuré en prod, un refus générique laissait l'agent
+            # avec « passer par une famille plus étroite » sans dire laquelle.
+            narrow_with="`ticker_filings_search` — cet endpoint-ci n'a aucun "
+            "paramètre de bornage",
+        )
 
     @server.tool()
     async def ticker_filings_search(symbol: str, q: str) -> dict[str, Any]:

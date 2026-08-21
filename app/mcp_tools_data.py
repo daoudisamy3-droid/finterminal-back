@@ -1,0 +1,323 @@
+"""Outils MCP hors famille ticker : portefeuille, macro, marchés, screener.
+
+Quinze outils qui complètent le périmètre v1 à 39. **Lecture seule**, comme
+tout le reste : les quatre routes mutantes du portefeuille sont hors périmètre
+et le resteront tant que `transactions` sera la seule table non
+reconstructible du dépôt, sans migration ni sauvegarde automatique.
+
+---
+
+## Ces endpoints n'ont PAS l'enveloppe `{source, data, symbol, family}`
+
+Mesuré (§2.4 du rapport) : le dépôt sert **cinq formes différentes**, et
+l'enveloppe ticker n'en couvre qu'une. Ici :
+
+    macro/*/dashboard, markets/*     {source, data, cached}
+    macro/*/series/{key}             {source, series_id, series, data}
+    portfolio/*, screener            objet métier nu, aucune enveloppe
+
+C'est la première des trois raisons de l'outil-par-route : une description
+unique devrait promettre les cinq à la fois, donc n'en promettre aucune.
+Chaque description dit ici ce que SON outil rend.
+
+## Deux énumérations gratuites
+
+`macro_us_series` et `macro_eu_series` sont **sensibles à la casse** et
+rendent un **400** — pas un 404 — avec la liste des clés valides. Ces listes
+sont figées en `Literal` dans les signatures : l'agent voit les clés dans le
+schéma, sans avoir à provoquer une erreur pour les découvrir. C'est la seule
+chose que l'OpenAPI aurait pu donner et qu'elle ne donne pas.
+
+## Le screener porte 22 paramètres, et c'est voulu
+
+Les aplatir en un objet libre ferait perdre à l'agent les bornes, les valeurs
+par défaut et les types. Un filtre financier actif exclut par construction les
+émetteurs dont la métrique est inconnue — `NULL > 15` vaut `UNKNOWN`, pas
+`TRUE` — et c'est la doctrine `null ≠ 0` appliquée au filtrage, pas un effet
+de bord. La description le dit, parce qu'un total qui chute d'un coup se
+diagnostique mal.
+"""
+
+# PAS de `from __future__ import annotations`. Troisième module concerné, même
+# raison : `mcp` inspecte les signatures pour bâtir les schémas et
+# `issubclass(param.annotation, Context)` lève `TypeError` sur une chaîne, à
+# l'import — l'application ne démarre plus. Un test le verrouille.
+
+from typing import Any, Literal
+
+from mcp.server.fastmcp import FastMCP
+
+from app.mcp_server import relay_get
+
+# Clés servies par le back lui-même dans son 400, recopiées ici pour que
+# l'agent les voie AVANT d'appeler. Un test les compare à la source de vérité
+# (`FredClient.SERIES` et `EcbClient.SERIES`) : une clé ajoutée côté back sans
+# l'être ici ferait mentir le schéma.
+UsSeriesKey = Literal[
+    "CORE_CPI", "CPI", "DXY", "FED_FUNDS_RATE", "GDP", "HIGH_YIELD_SPREAD",
+    "M2", "PCE", "RETAIL_SALES", "SPREAD_10Y_2Y", "TREASURY_10Y",
+    "TREASURY_2Y", "TREASURY_30Y", "UNEMPLOYMENT",
+]
+EuSeriesKey = Literal[
+    "ECB_MAIN_RATE", "ESTR", "EURIBOR_3M", "GDP_EUR", "HICP", "UNEMPLOYMENT_EUR",
+]
+
+
+def register(server: FastMCP) -> None:
+    """Enregistre les 15 outils portefeuille, macro, marchés et screener."""
+
+    # --- Portefeuille -------------------------------------------------------
+
+    @server.tool()
+    async def portfolio_transactions() -> dict[str, Any]:
+        """Toutes les transactions du portefeuille, la source de vérité.
+
+        LISTE NUE, sans enveloppe. Positions, PRU, P&L et lignes clôturées ne
+        sont jamais stockés : ils sont recalculés depuis ces transactions, au
+        prix moyen pondéré, frais inclus dans le coût.
+
+        Lecture seule. Créer, modifier ou supprimer une transaction est hors
+        périmètre du MCP — c'est la seule table non reconstructible du dépôt,
+        sans migration ni sauvegarde automatique.
+        """
+        return await relay_get("/api/v1/portfolio/transactions")
+
+    @server.tool()
+    async def portfolio_summary() -> dict[str, Any]:
+        """Valorisation du portefeuille : positions ouvertes, clôturées, totaux.
+
+        Objet métier nu, sans enveloppe.
+
+        PRIX DE MARCHÉ, pas clôture : le bloc `pricing` et le `price_priced_at`
+        de chaque ligne disent à quel instant chaque prix a été relevé. À NE PAS
+        RÉCONCILIER avec `portfolio_risk`, qui valorise à la clôture de son
+        `as_of` — les deux affichent des prix différents pour la même ligne
+        pendant une séance, et chacun dit lequel il est.
+
+        Le change est le SPOT yfinance (`fx_source`, `fx_as_of`), là où
+        `portfolio_risk` prend le fixing ECB. Mesuré le même jour sur le même
+        portefeuille : 1,1693 contre 1,1576, soit 1,01 % d'écart. Ce n'est pas
+        une incohérence, ce sont deux questions différentes.
+        """
+        return await relay_get("/api/v1/portfolio/summary")
+
+    @server.tool()
+    async def portfolio_risk() -> dict[str, Any]:
+        """Mesure de risque : covariance empirique et GARCH(1,1) par ligne.
+
+        MESURE SEULEMENT — aucune allocation n'est proposée.
+
+        DEUX BLOCS, DEUX NIVEAUX DE CONFIANCE, jamais fusionnés. `portfolio`
+        est une covariance empirique sur séances intersectées : pas de modèle,
+        pas d'hypothèse de loi. `garch` est un modèle, donc il a des gardes —
+        `omega > 0`, `alpha > 0`, `alpha + beta < 1` strict — et une seule qui
+        tombe met TOUT le bloc du ticker à `null`. Les agréger donnerait un
+        chiffre dont personne ne pourrait dire ce qu'il suppose.
+
+        `convergence_flag == 0` NE PROUVE RIEN : mesuré, l'optimiseur annonce
+        le succès en rendant une variance inconditionnelle négative. Le flag
+        sert à invalider, jamais à valider.
+
+        `as_of` est la dernière séance close, horloge New York, y compris pour
+        les lignes XETRA. Les poids sont ceux de cette clôture
+        (`weights_priced_at: "as_of_close"`), pas d'un prix live : c'est ce qui
+        rend la réponse reproductible.
+
+        Change au FIXING ECB, pas au spot — cf. `portfolio_summary`.
+        """
+        return await relay_get("/api/v1/portfolio/risk")
+
+    @server.tool()
+    async def portfolio_fx_eurusd() -> dict[str, Any]:
+        """Taux EUR/USD courant utilisé pour la valorisation (spot yfinance)."""
+        return await relay_get("/api/v1/portfolio/fx/eurusd")
+
+    @server.tool()
+    async def portfolio_macro_context() -> dict[str, Any]:
+        """Pour chaque position, son indice de référence et ses matières premières.
+
+        Mappings manuels, définis dans `app/config_portfolio.py`. Une position
+        sans mapping sort avec des références `null` — jamais un rapprochement
+        deviné.
+        """
+        return await relay_get("/api/v1/portfolio/macro-context")
+
+    # --- Macro --------------------------------------------------------------
+
+    @server.tool()
+    async def macro_us_dashboard() -> dict[str, Any]:
+        """Tableau de bord macro US : dernières valeurs des séries FRED clés.
+
+        Enveloppe `{source, data, cached}` — PAS celle des endpoints ticker.
+        Aucune donnée disponible -> `source: "none"`, jamais une source nommée
+        sur un tableau vide.
+        """
+        return await relay_get("/api/v1/macro/us/dashboard")
+
+    @server.tool()
+    async def macro_us_series(series_key: UsSeriesKey) -> dict[str, Any]:
+        """Historique d'une série macro US (FRED), 120 derniers points.
+
+        `series_key` est SENSIBLE À LA CASSE et doit être en majuscules. Une
+        clé inconnue rend **400** — pas 404 — avec la liste des clés valides
+        dans `detail`. Les clés sont dans le schéma de cet outil : inutile de
+        provoquer l'erreur pour les découvrir.
+
+        Enveloppe `{source, series_id, series, data}`, propre à cette famille.
+        """
+        return await relay_get(f"/api/v1/macro/us/series/{series_key}")
+
+    @server.tool()
+    async def macro_eu_dashboard() -> dict[str, Any]:
+        """Tableau de bord macro zone euro : dernières valeurs des séries BCE.
+
+        Enveloppe `{source, data, cached}`.
+        """
+        return await relay_get("/api/v1/macro/eu/dashboard")
+
+    @server.tool()
+    async def macro_eu_series(series_key: EuSeriesKey) -> dict[str, Any]:
+        """Observations d'une série macro zone euro (BCE), 120 derniers points.
+
+        Même contrat que `macro_us_series` : casse stricte, 400 avec la liste
+        des clés valides, clés déjà dans le schéma.
+        """
+        return await relay_get(f"/api/v1/macro/eu/series/{series_key}")
+
+    # --- Marchés ------------------------------------------------------------
+
+    @server.tool()
+    async def markets_indices() -> dict[str, Any]:
+        """Instantané des principaux indices mondiaux.
+
+        Enveloppe `{source, data, cached}`. Aucune source ne répond ->
+        `source: "none"` et `data` vide.
+        """
+        return await relay_get("/api/v1/markets/indices")
+
+    @server.tool()
+    async def markets_forex() -> dict[str, Any]:
+        """Instantané des principales paires de change.
+
+        Enveloppe `{source, data, cached}`.
+        """
+        return await relay_get("/api/v1/markets/forex")
+
+    @server.tool()
+    async def markets_commodities() -> dict[str, Any]:
+        """Instantané des principales matières premières.
+
+        Enveloppe `{source, data, cached}`.
+        """
+        return await relay_get("/api/v1/markets/commodities")
+
+    @server.tool()
+    async def markets_ipo_calendar() -> dict[str, Any]:
+        """Introductions en bourse des 30 prochains jours (Finnhub)."""
+        return await relay_get("/api/v1/markets/ipo-calendar")
+
+    # --- Screener -----------------------------------------------------------
+
+    @server.tool()
+    async def screener_options() -> dict[str, Any]:
+        """Valeurs possibles des filtres du screener, et dates des snapshots.
+
+        À APPELER AVANT `screener` : secteurs, industries, pays, places et
+        catégories de capitalisation y sont énumérés tels que la base les
+        contient. Un libellé approché ne matchera rien.
+
+        DEUX DATES DISTINCTES, à ne pas confondre : `snapshot_date` date
+        l'univers, `metrics_snapshot_date` date les ratios financiers. Les
+        mélanger masquerait un bulk périmé derrière un univers frais.
+        """
+        return await relay_get("/api/v1/screener/options")
+
+    @server.tool()
+    async def screener(
+        sector: str | None = None,
+        industry: str | None = None,
+        country: str | None = "United States",
+        exchange: str | None = None,
+        mic: str | None = None,
+        market_cap: str | None = None,
+        include_delisted: bool = False,
+        min_roe: float | None = None,
+        max_roe: float | None = None,
+        min_roa: float | None = None,
+        min_net_margin: float | None = None,
+        min_operating_margin: float | None = None,
+        max_lt_debt_to_equity: float | None = None,
+        min_current_ratio: float | None = None,
+        max_current_ratio: float | None = None,
+        min_revenue_cagr_3y: float | None = None,
+        min_revenue_cagr_5y: float | None = None,
+        min_net_income_cagr_3y: float | None = None,
+        sort: str | None = None,
+        order: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """Filtre l'univers d'actions sur des critères sectoriels et financiers.
+
+        Ratios calculés en interne depuis les companyfacts XBRL de la SEC, pour
+        ~6 900 émetteurs US vivants. Appeler `screener_options` d'abord pour
+        connaître les valeurs acceptées des filtres catégoriels.
+
+        UN FILTRE FINANCIER ACTIF EXCLUT LES ÉMETTEURS SANS LA MÉTRIQUE, par
+        construction : en SQL, `roe > 15` ne matche jamais `NULL` — trois
+        valeurs logiques, et `NULL > 15` vaut `UNKNOWN`. C'est voulu : demander
+        « ROE supérieur à 15 % » ne peut pas légitimement rendre un émetteur
+        dont le ROE est inconnu. Conséquence à connaître avant de s'étonner
+        d'un total qui chute : la couverture plafonne à 5 445 émetteurs sur
+        `roa` et descend à 2 104 sur `net_income_cagr_3y`.
+
+        DEUX GARDES SUR LES SIGNES, qui expliquent des absences. Capitaux
+        propres négatifs ou nuls -> `roe` et `lt_debt_to_equity` à `null`
+        (760 émetteurs sur 6 909) : une société qui perd de l'argent avec des
+        fonds propres négatifs afficherait sinon un ROE positif. Et un CAGR
+        exige ses DEUX bornes strictement positives.
+
+        Aucun écrêtage : un ROE de 649 % (HALO) est réel — rachats massifs,
+        fonds propres réduits. `max_roe` est le levier offert à l'appelant, pas
+        une limite imposée.
+
+        `fiscal_period_end` date chaque ligne, et ce n'est pas décoratif :
+        85,4 % des émetteurs clôturent en décembre, les autres s'étalent sur
+        dix mois, et deux lignes peuvent porter des périodes distantes de
+        11 mois.
+
+        Objet métier nu, sans enveloppe. `limit` borne la réponse.
+        """
+        params: dict[str, Any] = {
+            "include_delisted": "true" if include_delisted else "false",
+            "order": order,
+            "limit": limit,
+            "offset": offset,
+        }
+        optional = {
+            "sector": sector,
+            "industry": industry,
+            "country": country,
+            "exchange": exchange,
+            "mic": mic,
+            "market_cap": market_cap,
+            "min_roe": min_roe,
+            "max_roe": max_roe,
+            "min_roa": min_roa,
+            "min_net_margin": min_net_margin,
+            "min_operating_margin": min_operating_margin,
+            "max_lt_debt_to_equity": max_lt_debt_to_equity,
+            "min_current_ratio": min_current_ratio,
+            "max_current_ratio": max_current_ratio,
+            "min_revenue_cagr_3y": min_revenue_cagr_3y,
+            "min_revenue_cagr_5y": min_revenue_cagr_5y,
+            "min_net_income_cagr_3y": min_net_income_cagr_3y,
+            "sort": sort,
+        }
+        # `None` retiré plutôt que transmis : un `sector=None` en query string
+        # deviendrait la chaîne « None » et filtrerait sur un secteur qui
+        # n'existe pas, en rendant zéro ligne sans rien signaler.
+        params.update({k: v for k, v in optional.items() if v is not None})
+        return await relay_get(
+            "/api/v1/screener", params, narrow_with="un `limit` plus petit"
+        )

@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — les 20 familles bornées.
+"""Outils MCP de la famille ticker — 23 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -6,7 +6,7 @@ trois raisons, dans l'ordre de force :
 1. **Un outil paramétré ne peut pas décrire honnêtement sa sortie.** Le
    dépôt sert six enveloppes différentes et trois familles changent de forme
    selon la source qui répond. Une `description` couvrant tout serait soit
-   fausse, soit plus longue que les 20 réunies.
+   fausse, soit plus longue que les 23 réunies.
 2. **Les paramètres ne sont pas partagés** — `period`, `window_days`,
    `years`, `limit` n'existent que sur une famille chacun. Un schéma-union
    les rendrait tous optionnels partout, et l'agent perdrait l'information
@@ -24,7 +24,7 @@ contrats d'erreur — et surtout pas les pièges ci-dessous.
 ## Ce que chaque description doit dire, et pourquoi
 
 **Les familles qui rendent 200 avec `data` vide sur un ticker inexistant.**
-Mesuré sur `ZZZZ` : 10 des 20 le font. C'est le contrat assumé de
+Mesuré sur `ZZZZ` : 10 des 23 le font. C'est le contrat assumé de
 `try_sources_chain` et il est correct pour un front, qui affiche un bloc vide.
 Il est dangereux pour un agent — `{"source": "fmp", "data": {"dividends":
 null}}` se lit « FMP a répondu que ce titre ne verse pas de dividende ». Le
@@ -38,8 +38,13 @@ FMP ou 170 clés yfinance brutes ; `earnings-surprises` sert `epsActual` ou
 `'Reported EPS'`, sans une clé commune. Le champ `source` de l'enveloppe est
 la seule chose qui dise laquelle on tient.
 
-**Les familles US-only**, qui rendent 404 `out_of_coverage` hors US — six ici.
-Permanent, pas passager : inutile de retenter.
+**Les familles US-only**, qui rendent 404 `out_of_coverage` hors US — huit
+ici. Permanent, pas passager : inutile de retenter.
+
+**Les trois familles lourdes** — `ohlcv`, `filings`, `filings/search` — sont
+les seules à passer un `narrow_with` au relais. Sans lui, un refus de plafond
+dirait à l'agent que c'est trop gros sans lui dire comment réduire, et il ne
+pourrait que renoncer.
 """
 
 # PAS de `from __future__ import annotations` ici non plus. Même raison qu'en
@@ -71,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 20 outils de la famille ticker."""
+    """Enregistre les 23 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -402,6 +407,93 @@ def register(server: FastMCP) -> None:
         `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/news", {"limit": limit})
+
+    # --- Les trois familles lourdes, sous plafond ---------------------------
+    #
+    # Elles concentrent 89 % des octets d'un balayage complet et n'entrent
+    # qu'avec `narrow_with` renseigné : le refus doit dire à l'agent COMMENT
+    # réduire, sinon il ne peut que renoncer.
+
+    @server.tool()
+    async def ticker_ohlcv(
+        symbol: str, period: str = "max", timeframe: str = "1day"
+    ) -> dict[str, Any]:
+        """Historique de prix OHLCV.
+
+        `period` : `1mo`, `6mo`, `1y`, `5y`, `max`… `timeframe` : `1day`
+        (défaut), `1hour`, `4hour`.
+
+        LE DÉFAUT `max` DÉPASSE LE PLAFOND SUR LA PLUPART DES TITRES, et c'est
+        assumé. Mesuré le 2026-08-21, en octets servis :
+
+            period=1mo   ~4 400        passe
+            period=1y   ~48 000        passe
+            period=5y  ~240 000        REFUSÉ (plafond 204 800)
+            period=max   1,7 à 2,2 M   REFUSÉ
+
+        Le défaut reste celui de l'API plutôt qu'un `1y` de confort : un défaut
+        différent ferait rendre à cet outil autre chose que l'endpoint REST
+        pour les mêmes arguments, et restreindre la fenêtre par défaut serait
+        une troncature déguisée en réglage. Le refus, lui, dit quoi faire.
+
+        `1hour` et `4hour` sont FMP-seul, sans repli : ils rendent
+        `source: "none"` et `data: []` quand FMP ne couvre pas le titre.
+
+        PIÈGE CONNU, aujourd'hui dormant : sur le chemin FMP, `period` est
+        IGNORÉ — mesuré le 2026-08-20, AAPL rendait 206 099 octets pour `1y`
+        comme pour `max`. FMP ne sert plus cette famille depuis, donc le
+        paramètre est honoré partout ; il cessera de l'être le jour où FMP
+        reviendra.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/ohlcv",
+            {"period": period, "timeframe": timeframe},
+            narrow_with="period=1y (~48 Ko) ; period=5y (~240 Ko) dépasse déjà",
+        )
+
+    @server.tool()
+    async def ticker_filings(symbol: str) -> dict[str, Any]:
+        """Index des dépôts SEC : l'objet `submissions` brut de l'émetteur.
+
+        1 000 dépôts en colonnes parallèles (`accessionNumber`, `filingDate`,
+        `form`, `primaryDocument`…), plus 24 champs d'entité.
+
+        AUCUN PARAMÈTRE DE BORNAGE, et la taille varie de trois ordres de
+        grandeur selon le déposant. Mesuré le 2026-08-21 :
+
+            XOM      6 049 octets   (holding neuve, 28 dépôts)
+            AAPL   164 361          passe
+            WFC    187 471          passe
+            BAC  1 780 938          REFUSÉ
+            JPM  4 568 807          REFUSÉ — pire cas du dépôt
+
+        Sur un gros déposant, cet outil est donc une impasse : passer par
+        `ticker_filings_search`, qui interroge le plein texte et rend 55 à
+        65 Ko. Ajouter `form` et `limit` côté API est une dette assumée de la
+        v1, pas un oubli.
+
+        US uniquement -> 404 `out_of_coverage`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/filings")
+
+    @server.tool()
+    async def ticker_filings_search(symbol: str, q: str) -> dict[str, Any]:
+        """Recherche plein texte dans les dépôts SEC de l'émetteur.
+
+        `q` est OBLIGATOIRE — c'est le seul des paramètres de la famille
+        ticker à l'être, et c'est aussi ce qui borne la réponse.
+
+        Mesuré sur `q=risk` : 55 934 octets sur AAPL, 64 343 sur JPM, 67 437
+        sur RIO. Confortablement sous le plafond, y compris chez les déposants
+        où `ticker_filings` est refusé.
+
+        US uniquement -> 404 `out_of_coverage`.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/filings/search",
+            {"q": q},
+            narrow_with="une requête `q` plus étroite",
+        )
 
     @server.tool()
     async def ticker_peers(symbol: str) -> dict[str, Any]:

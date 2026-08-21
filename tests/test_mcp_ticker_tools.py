@@ -1,8 +1,8 @@
-"""Les 20 outils ticker bornés : schémas, descriptions, et ce qu'elles doivent dire.
+"""Les 23 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
 
-Trois familles restent dehors et arriveront en PR 4, avec le plafond de la
-PR 2 déjà en place : `ohlcv`, `filings`, `filings/search`. `/all` est exclu du
-périmètre v1 — mesuré, son bloc `quote` sert le `.info` yfinance brut (170
+Les trois familles lourdes — `ohlcv`, `filings`, `filings/search` — sont
+entrées sous le plafond de la PR 2, avec un `narrow_with` chacune. `/all`
+reste exclu du périmètre v1 — mesuré, son bloc `quote` sert le `.info` yfinance brut (170
 clés, 9 155 octets) là où `ticker_quote` sert 433 octets normalisés, et son
 `news` vient d'une autre source. Deux outils qui prétendent la même chose et
 rendent autre chose est le pire cas pour un agent.
@@ -46,7 +46,14 @@ US_ONLY_TOOLS = {
     "ticker_ownership_filings",
     "ticker_governance",
     "ticker_short_interest",
+    "ticker_filings",
+    "ticker_filings_search",
 }
+
+# Les seules à passer un `narrow_with` : elles concentrent 89 % des octets
+# d'un balayage complet, et un refus muet sur le « comment réduire » ne
+# laisserait à l'agent que le renoncement.
+HEAVY_TOOLS = {"ticker_ohlcv", "ticker_filings", "ticker_filings_search"}
 
 # Mesuré : ces trois-là ne servent pas la même FORME selon la source.
 SHAPE_DEPENDS_ON_SOURCE = {
@@ -66,18 +73,28 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_twenty_ticker_tools_are_registered(tools: dict):
-    assert len(tools) == 20
+def test_exactly_twenty_three_ticker_tools_are_registered(tools: dict):
+    assert len(tools) == 23
 
 
-def test_the_three_heavy_families_are_not_here_yet(tools: dict):
-    """`ohlcv`, `filings` et `filings/search` attendent la PR 4.
+def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dict):
+    """Elles n'entrent qu'avec le « comment réduire ».
 
-    Elles concentrent 89 % des octets d'un balayage complet et n'entrent
-    qu'avec le plafond effectivement branché sur elles.
+    Un refus de plafond qui ne dirait que « trop gros » laisserait l'agent
+    sans recours. Le conseil vient de l'appelant parce que lui seul le
+    connaît — et `ticker_filings` n'en a pas, ce que sa description dit.
     """
-    for absent in ("ticker_ohlcv", "ticker_filings", "ticker_filings_search"):
-        assert absent not in tools
+    import inspect
+
+    import app.mcp_tools_ticker as module
+
+    source = inspect.getsource(module)
+    for name in HEAVY_TOOLS:
+        assert name in tools
+
+    assert source.count("narrow_with=") == 2, "ohlcv et filings_search, pas filings"
+    assert "AUCUN PARAMÈTRE DE BORNAGE" in tools["ticker_filings"].description
+    assert "ticker_filings_search" in tools["ticker_filings"].description
 
 
 def test_all_is_excluded_from_the_v1_scope(tools: dict):
@@ -90,14 +107,14 @@ def test_all_is_excluded_from_the_v1_scope(tools: dict):
     assert "ticker_all" not in tools
 
 
-def test_the_full_server_exposes_health_plus_the_twenty():
+def test_the_full_server_exposes_health_plus_the_ticker_family():
     from app.mcp_server import build_server
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 21
+    assert len(names) == 24
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 20
+    assert len([n for n in names if n.startswith("ticker_")]) == 23
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -107,12 +124,27 @@ def test_every_tool_requires_a_symbol(tools: dict):
     for name, tool in tools.items():
         schema = tool.inputSchema
         assert "symbol" in schema["properties"], name
-        assert schema.get("required") == ["symbol"], name
+        assert "symbol" in schema.get("required", []), name
+
+
+def test_only_the_full_text_search_takes_a_second_required_argument(tools: dict):
+    """`q` est le seul paramètre obligatoire hors `symbol` de toute la famille.
+
+    C'est aussi ce qui borne sa réponse : mesuré sur `q=risk`, 55 934 octets
+    sur AAPL et 64 343 sur JPM — confortablement sous le plafond, y compris
+    chez les déposants où `ticker_filings` est refusé.
+    """
+    multi = {n: t.inputSchema["required"] for n, t in tools.items()
+             if len(t.inputSchema.get("required", [])) > 1}
+
+    assert multi == {"ticker_filings_search": ["symbol", "q"]}
 
 
 @pytest.mark.parametrize(
     "name,param,default",
     [
+        ("ticker_ohlcv", "period", "max"),
+        ("ticker_ohlcv", "timeframe", "1day"),
         ("ticker_fundamentals", "period", "annual"),
         ("ticker_insiders", "window_days", 180),
         ("ticker_short_interest", "years", 2),
@@ -135,7 +167,6 @@ def test_the_optional_parameters_keep_the_api_defaults(
 
 def test_no_tool_carries_a_parameter_that_belongs_to_another(tools: dict):
     owners = {
-        "period": "ticker_fundamentals",
         "window_days": "ticker_insiders",
         "years": "ticker_short_interest",
         "limit": "ticker_news",
@@ -193,6 +224,36 @@ def test_the_us_only_families_announce_their_404(tools: dict):
     for name in US_ONLY_TOOLS:
         assert "404" in tools[name].description, name
         assert "US" in tools[name].description, name
+
+
+def test_the_ohlcv_default_stays_the_one_the_api_uses(tools: dict):
+    """`max` et non un `1y` de confort, et sa description l'assume.
+
+    Un défaut différent ferait rendre à l'outil autre chose que l'endpoint
+    REST pour les mêmes arguments ; et restreindre la fenêtre par défaut
+    serait une troncature déguisée en réglage — exactement ce que le plafond
+    de la PR 2 refuse de faire. Le refus, lui, dit quoi faire.
+    """
+    schema = tools["ticker_ohlcv"].inputSchema["properties"]
+    description = tools["ticker_ohlcv"].description
+
+    assert schema["period"]["default"] == "max"
+    assert "DÉPASSE LE PLAFOND" in description
+    assert "period=1y" in description
+
+
+def test_the_dormant_fmp_bug_is_named_where_it_would_bite(tools: dict):
+    """`period` ignoré sur le chemin FMP : dormant, pas corrigé.
+
+    Mesuré le 2026-08-20, AAPL rendait 206 099 octets pour `1y` comme pour
+    `max`. Le 2026-08-21, FMP ne sert plus du tout cette famille, donc le
+    paramètre est honoré partout — il cessera de l'être le jour où FMP
+    reviendra. Une dette qu'on ne nomme pas est une dette qu'on redécouvre.
+    """
+    description = tools["ticker_ohlcv"].description
+
+    assert "IGNORÉ" in description
+    assert "206 099" in description
 
 
 def test_the_slow_families_warn_about_their_latency(tools: dict):

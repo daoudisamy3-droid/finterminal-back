@@ -172,7 +172,13 @@ def test_the_quote_fallback_dates_the_price_it_serves():
     assert quote["price"] == 149.48
     assert quote["price_source"] == "regularMarketPrice"
     # 1787169603 -> 2026-08-19T20:00:03+00:00, la clôture NYSE du 19/08.
-    assert quote["priced_at"].startswith("2026-08-19T20:00:03")
+    #
+    # Égalité et non `startswith` : le préfixe coupait EXACTEMENT au décalage
+    # horaire, donc un `2026-08-19T20:00:03` naïf serait passé — dans un test
+    # dont tout le sujet est qu'un prix porte sa date. Un horodatage sans
+    # fuseau n'est pas comparable à un autre, ce qui est précisément le défaut
+    # que ce fichier verrouille.
+    assert quote["priced_at"] == "2026-08-19T20:00:03+00:00"
     assert quote["market_state"] == "PRE"
 
 
@@ -319,7 +325,7 @@ def test_when_fmp_is_down_the_quote_is_served_by_yfinance_and_is_dated():
     assert yfsvc.quote_calls == ["EOG"] and yfsvc.info_calls == []
     # Le prix servi par le fallback est daté : c'est tout l'objet du correctif.
     assert quote["price"] == 149.48
-    assert quote["priced_at"].startswith("2026-08-19T20:00:03")
+    assert quote["priced_at"] == "2026-08-19T20:00:03+00:00"
     assert quote["market_state"] == "PRE"
 
 
@@ -593,6 +599,6 @@ def test_the_yfinance_branch_is_untouched_by_this_change():
     assert body["source"] == "yfinance"
     row = body["data"][0]
     assert row["price"] == 149.48
-    assert row["priced_at"].startswith("2026-08-19T20:00:03")
+    assert row["priced_at"] == "2026-08-19T20:00:03+00:00"
     assert row["price_source"] == "regularMarketPrice"
     assert row["market_state"] == "PRE"

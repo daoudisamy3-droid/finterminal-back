@@ -10,6 +10,42 @@ Méthode : PMP (Prix Moyen Pondéré), frais inclus dans le coût.
 - DIVIDENDE : accumulé séparément, n'affecte ni qty ni PRU.
 
 Les transactions sont la seule source de vérité : rien n'est stocké en dur.
+
+## Splits — deux bases de nombre d'actions qui ne doivent pas se rencontrer
+
+`transactions.quantity` est la quantité du JOUR DE L'ORDRE. Les séries de prix
+de yfinance sont **rétro-ajustées sur la base d'aujourd'hui, sur TOUTE leur
+longueur**. Multiplier l'une par l'autre donne une valorisation divisée par le
+ratio du split dès qu'un split est intervenu entre les deux dates.
+
+Mesuré (`docs/phase0/phase0_portefeuille.md` §3.2) — CRWD, split 4:1 le
+2026-07-02 :
+
+| | |
+|---|---|
+| prix de transaction saisi le 2026-03-03 | 386,61 |
+| clôture servie **aujourd'hui** pour ce même 2026-03-03 | 97,8550 |
+| rapport | 3,951 — le ratio du split |
+
+Sur la ligne réelle : **12,28 $ servis au lieu de 49,11 $.** Aucune position
+ouverte n'a subi de split depuis son achat, donc le défaut ne mordait pas — il
+attendait. La courbe d'historique, elle, était déjà **29,5 % trop basse** sur
+ses deux premiers points.
+
+**La règle de correction n'est pas celle qu'on écrit d'instinct.** On multiplie
+la quantité par le produit de **TOUS** les splits postérieurs à la date de la
+transaction, **quelle que soit la date évaluée** — la série étant rétro-ajustée
+sur toute sa longueur, le facteur ne dépend pas du point où on la lit. La
+version naïve `if date_tx < date_split <= date_évaluée` corrige **0 point** sur
+un portefeuille où 2 le sont réellement ; elle a été écrite, mesurée fausse, et
+c'est pour ça qu'elle est nommée ici.
+
+**Le coût, lui, ne s'ajuste PAS.** Ce qui a été payé est un fait : `q_brute ×
+prix_brut + frais`, dans la base d'origine. Seul le nombre d'actions détenues
+change de base. Le PRU se divise donc mécaniquement par le facteur — ce qui est
+exactement ce qu'un split fait au prix de revient unitaire — et le P&L réalisé
+est **inchangé**, ce qu'un test verrouille : un split ne crée ni ne détruit de
+richesse.
 """
 
 from __future__ import annotations
@@ -22,6 +58,50 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 _EPS = 1e-9
+
+# Type du plan de splits : ticker -> [(date d'effet, ratio), ...].
+SplitMap = dict[str, list[tuple[date, float]]]
+
+
+def parse_splits(raw: dict[str, Any] | None) -> list[tuple[date, float]]:
+    """`{"2026-07-02 00:00:00-04:00": 4.0}` -> `[(date(2026,7,2), 4.0)]`.
+
+    Forme rendue par `YFinanceService.get_splits`, qui stringifie l'index d'une
+    Series pandas — donc horodaté dans le fuseau de la place. Seul le JOUR
+    compte : un split prend effet à l'ouverture, et comparer un instant à une
+    date de transaction ferait dépendre le résultat du fuseau de cotation.
+
+    Ratios ininterprétables ou ≤ 0 écartés en silence plutôt que remontés en
+    erreur : un plan de splits partiel vaut mieux qu'une valorisation refusée,
+    et le seul effet d'une entrée écartée est de ne pas corriger — soit le
+    comportement d'avant ce module.
+    """
+    if not raw:
+        return []
+    out: list[tuple[date, float]] = []
+    for key, value in raw.items():
+        try:
+            ratio = float(value)
+            if ratio <= 0:
+                continue
+            out.append((datetime.fromisoformat(str(key)).date(), ratio))
+        except (TypeError, ValueError):
+            logger.debug("Split ininterprétable, ignoré : %r -> %r", key, value)
+    return sorted(out)
+
+
+def split_factor(splits: list[tuple[date, float]] | None, since: date) -> float:
+    """Produit des ratios de split postérieurs à `since`. `1.0` si aucun.
+
+    STRICTEMENT postérieurs : un ordre passé le jour même de l'effet du split
+    l'est déjà dans la base neuve — c'est le prix de ce jour, déjà divisé, qui
+    a servi à le remplir.
+    """
+    factor = 1.0
+    for effective, ratio in splits or []:
+        if effective > since:
+            factor *= ratio
+    return factor
 
 
 def _as_date(value: Any) -> date:
@@ -61,13 +141,25 @@ def _num(value: Any, default: float = 0.0) -> float:
     return float(value)
 
 
-def compute_positions(transactions: list[dict[str, Any]]) -> dict[str, Any]:
+def compute_positions(
+    transactions: list[dict[str, Any]], splits: SplitMap | None = None
+) -> dict[str, Any]:
     """Calcule les positions ouvertes/clôturées à partir des transactions.
 
     Retourne {"open_positions": [...], "closed_positions": [...]}.
     Chaque position contient quantity_held, pru, total_invested_native,
     realized_pnl_native, dividends_received_native, currency, weighted_fx_rate,
-    status, et les métadonnées (company, isin).
+    split_adjusted, status, et les métadonnées (company, isin).
+
+    `splits` est OPTIONNEL et vaut `None` par défaut — le module reste stdlib
+    pur et ne va rien chercher lui-même. Sans plan de splits, le calcul est
+    exactement celui d'avant : les quantités restent dans leur base d'origine.
+    C'est à l'appelant qui multiplie ces quantités par un prix rétro-ajusté de
+    fournir le plan, et `split_adjusted` dit par ligne s'il l'a fait.
+
+    La clé de `splits` est le ticker PORTEFEUILLE (`AIXA`), pas le symbole de
+    cotation (`AIXA.DE`) : c'est l'appelant qui résout, comme il le fait déjà
+    pour les prix.
     """
     by_ticker: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for tx in transactions:
@@ -78,6 +170,8 @@ def compute_positions(transactions: list[dict[str, Any]]) -> dict[str, Any]:
 
     for ticker, txs in by_ticker.items():
         txs_sorted = sorted(txs, key=lambda x: _as_date(x["date"]))
+        ticker_splits = (splits or {}).get(ticker) or []
+        split_adjusted = False
 
         qty = 0.0
         cost_basis = 0.0  # coût total net des actions détenues (devise native, frais inclus)
@@ -96,10 +190,20 @@ def compute_positions(transactions: list[dict[str, Any]]) -> dict[str, Any]:
             isin = tx.get("isin") or isin
             fee = _num(tx.get("fees"))
 
+            # Facteur de split de CETTE transaction : deux lots du même titre
+            # de part et d'autre d'un split n'ont pas le même. Le calculer par
+            # position au lieu de par transaction serait faux dès le second lot.
+            factor = split_factor(ticker_splits, _as_date(tx["date"]))
+            if factor != 1.0:
+                split_adjusted = True
+
             if ttype == "BUY":
-                q = _num(tx.get("quantity"))
+                q_paid = _num(tx.get("quantity"))
                 price = _num(tx.get("unit_price"))
-                buy_cost = q * price + fee
+                # Le coût est un FAIT, dans la base d'origine : quantité brute
+                # × prix brut. Seul le nombre d'actions détenues change de base.
+                buy_cost = q_paid * price + fee
+                q = q_paid * factor
                 qty += q
                 cost_basis += buy_cost
                 fx = _fx_for(tx)
@@ -109,10 +213,15 @@ def compute_positions(transactions: list[dict[str, Any]]) -> dict[str, Any]:
                     fx_cost += buy_cost * fx
 
             elif ttype == "SELL":
-                q = _num(tx.get("quantity"))
+                q_paid = _num(tx.get("quantity"))
                 price = _num(tx.get("unit_price"))
+                q = q_paid * factor
                 pru = cost_basis / qty if qty > _EPS else 0.0
-                proceeds = q * price - fee
+                # Idem à la vente : l'encaissement est brut, les actions
+                # retirées sont ajustées. Les deux facteurs se compensent quand
+                # achat et vente encadrent le même split, d'où un P&L réalisé
+                # rigoureusement inchangé — verrouillé par un test.
+                proceeds = q_paid * price - fee
                 cost_of_sold = pru * q
                 realized += proceeds - cost_of_sold
                 if qty > _EPS:
@@ -157,6 +266,12 @@ def compute_positions(transactions: list[dict[str, Any]]) -> dict[str, Any]:
             "realized_pnl_native": realized,
             "dividends_received_native": dividends,
             "weighted_fx_rate": weighted_fx,
+            # `False` dit « aucun split à appliquer », pas « on n'a pas
+            # regardé » — l'appelant sait s'il a fourni un plan, et un tri-état
+            # ici ferait porter au payload une information qui appartient à
+            # l'appel. Ce que la ligne doit dire, c'est si SES quantités ont
+            # changé de base.
+            "split_adjusted": split_adjusted,
             "status": "OPEN" if qty > _EPS else "CLOSED",
         }
 

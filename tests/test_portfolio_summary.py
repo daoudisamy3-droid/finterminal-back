@@ -39,15 +39,33 @@ _MARKET_TIME_ISO = "2026-08-19T20:00:03Z"
 class _FakeYFinance:
     """Compte les appels par méthode : c'est la clé lue qui est testée ici."""
 
-    def __init__(self, info: dict[str, Any] | None = None, **quotes: dict[str, Any]):
+    def __init__(
+        self,
+        info: dict[str, Any] | None = None,
+        splits: dict[str, dict[str, Any]] | None = None,
+        **quotes: dict[str, Any],
+    ):
         self._quotes = quotes
         self._info = info or {}
+        self._splits = splits or {}
         self.info_calls: list[str] = []
         self.quote_calls: list[str] = []
+        self.splits_calls: list[str] = []
 
     async def get_info(self, symbol: str) -> dict[str, Any]:
         self.info_calls.append(symbol)
         return dict(self._info)
+
+    async def get_splits(self, symbol: str) -> dict[str, Any]:
+        """`/summary` remet les quantités dans la base du prix qu'il sert.
+
+        La doublure implémente donc ce contrat-là aussi : un fake qui n'a pas
+        les méthodes du service qu'il remplace fait passer les tests pour une
+        raison qui n'a rien à voir avec ce qu'ils vérifient. Par défaut, aucun
+        split — le cas des quatre lignes réelles.
+        """
+        self.splits_calls.append(symbol)
+        return dict(self._splits.get(symbol, {}))
 
     async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
         self.quote_calls.append(symbol)
@@ -316,10 +334,100 @@ def test_the_fx_provenance_is_additive_and_costs_no_shape_bump():
     quand — et seulement quand — la version protège un cache.
     """
     import inspect
+    import re
 
     from app.services import portfolio_service as module
 
     source = inspect.getsource(module)
     assert "SUMMARY_SHAPE_VERSION" in source
     assert "build_key" not in source
-    assert SUMMARY_SHAPE_VERSION == "v2"
+    # La valeur exacte n'est PLUS épinglée, et c'est le sujet du test qui le
+    # commande. Elle l'était à « v2 » ; le chantier splits l'a portée à « v3 »
+    # en ajoutant `split_adjusted`, un bump parfaitement légitime que l'épingle
+    # faisait échouer. Un test qui casse à chaque changement de forme correct ne
+    # verrouille pas la règle : il taxe ceux qui la respectent, et finit par
+    # être mis à jour sans qu'on relise ce qu'il affirmait. Ce qui compte ici,
+    # c'est que la version EXISTE et qu'elle n'entre dans aucune clé de cache.
+    assert re.fullmatch(r"v\d+", SUMMARY_SHAPE_VERSION)
+
+
+# --- Splits : le prix servi et la quantité doivent être dans la même base ----
+
+
+def test_summary_reads_the_splits_on_the_QUOTE_symbol_not_the_portfolio_one():
+    """`AIXA` en base, `AIXA.DE` en cotation — c'est la seconde qui est ajustée.
+
+    La série rétro-ajustée est celle du symbole de cotation, donc c'est SON
+    calendrier de splits qui fait foi. Interroger `AIXA` rendrait un plan vide
+    et laisserait la ligne divisée par son ratio, sans que rien ne le signale.
+    """
+    yfinance = _FakeYFinance(
+        splits={"AIXA.DE": {"2026-07-02 00:00:00+02:00": 2.0}},
+        AIXA_DE=_quote(20.0, currency="EUR"),
+    )
+    db = _FakeDB([_buy("AIXA", "EUR", 3.0, 30.0, 1.0)])
+
+    payload = run(_service(yfinance).get_portfolio_summary(db))
+    line = payload["open_positions"][0]
+
+    assert yfinance.splits_calls == ["AIXA.DE"]
+    assert line["quantity"] == 6.0
+    assert line["pru_native"] == 15.0
+    assert line["invested_native"] == 90.0
+    assert line["current_value_native"] == 120.0
+    assert line["split_adjusted"] is True
+
+
+def test_a_line_without_split_says_so_and_keeps_its_numbers():
+    yfinance = _FakeYFinance(EOG=_quote(149.48))
+    db = _FakeDB([_buy("EOG", "USD", 1.0, 100.0, 0.9)])
+
+    payload = run(_service(yfinance).get_portfolio_summary(db))
+    line = payload["open_positions"][0]
+
+    assert yfinance.splits_calls == ["EOG"]
+    assert line["quantity"] == 1.0
+    assert line["split_adjusted"] is False
+
+
+def test_a_mute_splits_source_degrades_to_the_old_behaviour_never_to_an_error():
+    """Une source muette laisse les quantités dans leur base d'origine.
+
+    C'est l'ancien défaut, donc une dégradation — mais bornée et silencieuse
+    seulement dans les logs. Une exception, elle, emporterait tout le
+    portefeuille pour une ligne dont le plan de splits manque.
+    """
+
+    class _Muet(_FakeYFinance):
+        async def get_splits(self, symbol: str) -> dict[str, Any]:
+            raise RuntimeError("yfinance indisponible")
+
+    yfinance = _Muet(EOG=_quote(149.48))
+    db = _FakeDB([_buy("EOG", "USD", 1.0, 100.0, 0.9)])
+
+    payload = run(_service(yfinance).get_portfolio_summary(db))
+
+    assert payload["open_positions"][0]["quantity"] == 1.0
+    assert payload["open_positions"][0]["split_adjusted"] is False
+
+
+def test_a_service_without_get_splits_at_all_does_not_take_the_page_down():
+    """`return_exceptions=True` n'attrape pas ce que lève la CONSTRUCTION.
+
+    `get_splits` est résolu au dépliage du générateur, donc avant `gather` : un
+    service qui n'expose pas la méthode remontait un `AttributeError` nu.
+    Constaté sur une doublure incomplète en écrivant ces tests. En prod le
+    service est toujours un `YFinanceService` — mais une promesse de « ne lève
+    jamais » qui dépend du type de l'appelant n'est pas une promesse.
+    """
+
+    class _Amputé:
+        async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
+            return _quote(149.48)
+
+    db = _FakeDB([_buy("EOG", "USD", 1.0, 100.0, 0.9)])
+
+    payload = run(_service(_Amputé()).get_portfolio_summary(db))
+
+    assert payload["open_positions"][0]["quantity"] == 1.0
+    assert payload["open_positions"][0]["split_adjusted"] is False

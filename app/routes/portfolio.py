@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -32,28 +32,172 @@ from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
 from app.services.risk import RiskService
+from app.utils.isin import is_valid_isin
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/portfolio", tags=["portfolio"])
 
 
+TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND")
+
+# EUR et USD, et rien d'autre — pas par frilosité, par honnêteté du change.
+# `_resolve_fx_rate` ne connaît que deux chemins : EUR vaut 1,0, et TOUT LE
+# RESTE prend le taux EUR/USD. Une devise de plus acceptée ici, c'est le taux
+# du dollar appliqué en silence à une monnaie qui n'est pas le dollar, et une
+# ligne qui entre dans les totaux EUR avec un change faux que rien ne signale.
+# Élargir cet ensemble = câbler le taux correspondant d'abord.
+CURRENCIES = ("EUR", "USD")
+
+# Une transaction antérieure à la cotation électronique est une faute de
+# frappe, pas une archive. Borne haute : demain, et pas aujourd'hui — un
+# appelant à Auckland peut légitimement dater une transaction de SON jour,
+# lequel est déjà demain en UTC. Un jour de marge absorbe l'écart de fuseau
+# sans laisser passer les « 2999 » mesurés avant ce chantier.
+_MIN_TRANSACTION_DATE = date(1970, 1, 1)
+_FUTURE_TOLERANCE = timedelta(days=1)
+
+# Tickers réels de l'univers : `AIXA`, `BRK-B`, `AIXA.DE`, `0NP9.IL`,
+# `5538.TW`, `0P0001BJ4X.F`. Lettres, chiffres, point, tiret — plus `^` et `_`
+# que certains flux emploient pour les préférentielles. Ce qui est exclu est
+# l'espace et le caractère de contrôle, c'est-à-dire la saisie accidentelle.
+_TICKER_PATTERN = r"^[A-Za-z0-9.\-^_]{1,24}$"
+
+
 class TransactionIn(BaseModel):
-    """Création/édition manuelle d'une transaction."""
+    """Création/édition manuelle d'une transaction.
+
+    **Toute la validation vit ici, et elle rend donc 422 — y compris pour
+    `transaction_type`, qui rendait 400.** C'est un changement de contrat
+    assumé : avant ce chantier, `{"transaction_type": "DEPOT"}` sortait en 400
+    par un `raise` dupliqué dans deux handlers, tandis que
+    `{"date": "pas-une-date"}` sortait en 422 par pydantic. Même classe
+    d'erreur — un corps bien formé dont un champ est invalide — et deux codes,
+    selon le champ. Un seul contrat vaut mieux qu'une exception mémorisée.
+
+    Ce que ces gardes attrapent, mesuré avant leur écriture
+    (`docs/phase0/phase0_portefeuille.md` §2.2) : **onze saisies absurdes
+    étaient acceptées** — quantité, prix et frais négatifs, devise inventée,
+    ticker vide ou de 200 caractères, ISIN bidon, taux de change nul ou
+    négatif, dates en 1900 et en 2999.
+    """
 
     date: date
-    transaction_type: str  # BUY | SELL | DIVIDEND
-    ticker: str
-    company: str | None = None
+    transaction_type: str
+    ticker: str = Field(min_length=1, max_length=24, pattern=_TICKER_PATTERN)
+    company: str | None = Field(default=None, max_length=200)
     isin: str | None = None
-    quantity: float | None = None
-    unit_price: float | None = None
+    # `gt=0` et non `ge=0` : une quantité nulle ne crée pas de position, elle
+    # crée une ligne qui n'a aucun effet et qu'on ira chercher longtemps.
+    quantity: float | None = Field(default=None, gt=0)
+    # `ge=0` en revanche : un prix de zéro existe (attribution gratuite,
+    # scission). C'est le NÉGATIF qui n'a pas de sens.
+    unit_price: float | None = Field(default=None, ge=0)
     currency: str = "EUR"
-    fees: float = 0.0
+    # Une ristourne de courtage se saisirait en frais négatifs et viendrait
+    # RÉDUIRE le coût de revient — ce qui est peut-être juste, mais qu'aucune
+    # mesure n'a établi ici. Interdit tant que le cas ne s'est pas présenté :
+    # une faute de signe passerait autrement pour une remise.
+    fees: float = Field(default=0.0, ge=0)
+    # Seul champ dont le signe est libre : négatif à l'achat, positif à la
+    # vente et au dividende. Le contraindre reviendrait à dupliquer le sens.
     net_cash_flow: float | None = None
-    fx_rate_to_eur: float | None = None
-    dividend_amount: float | None = None
-    notes: str | None = None
+    fx_rate_to_eur: float | None = Field(default=None, gt=0)
+    dividend_amount: float | None = Field(default=None, ge=0)
+    notes: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("transaction_type", "currency", mode="before")
+    @classmethod
+    def _upper(cls, value: Any) -> Any:
+        """Casse normalisée AVANT le contrôle d'appartenance.
+
+        `"achat"`/`"buy"` restent acceptés comme avant : c'est la casse qui est
+        indifférente, pas le vocabulaire.
+        """
+        return value.strip().upper() if isinstance(value, str) else value
+
+    @field_validator("transaction_type")
+    @classmethod
+    def _known_type(cls, value: str) -> str:
+        if value not in TRANSACTION_TYPES:
+            raise ValueError(
+                f"type inconnu : {value!r}. Attendu : {', '.join(TRANSACTION_TYPES)}"
+            )
+        return value
+
+    @field_validator("currency")
+    @classmethod
+    def _known_currency(cls, value: str) -> str:
+        if value not in CURRENCIES:
+            raise ValueError(
+                f"devise non gérée : {value!r}. Attendu : {', '.join(CURRENCIES)}. "
+                "Une devise supplémentaire exige d'abord un taux de change câblé."
+            )
+        return value
+
+    @field_validator("ticker")
+    @classmethod
+    def _upper_ticker(cls, value: str) -> str:
+        return value.strip().upper()
+
+    @field_validator("isin")
+    @classmethod
+    def _checked_isin(cls, value: str | None) -> str | None:
+        """ISIN vérifié par sa CLÉ, pas seulement par sa forme.
+
+        Optionnel : tous les titres n'en ont pas, et `null` reste la bonne
+        réponse. Mais un ISIN *fourni* et faux est une faute de frappe qu'on
+        peut attraper sans référentiel — deux chiffres intervertis passent
+        toutes les gardes de forme et n'échouent que sur la clé.
+        """
+        if value is None:
+            return None
+        code = value.strip().upper()
+        if not code:
+            return None
+        if not is_valid_isin(code):
+            raise ValueError(f"ISIN invalide (clé de contrôle) : {value!r}")
+        return code
+
+    @field_validator("date")
+    @classmethod
+    def _plausible_date(cls, value: date) -> date:
+        latest = date.today() + _FUTURE_TOLERANCE
+        if not (_MIN_TRANSACTION_DATE <= value <= latest):
+            raise ValueError(
+                f"date hors bornes : {value.isoformat()} "
+                f"(attendu entre {_MIN_TRANSACTION_DATE.isoformat()} et "
+                f"{latest.isoformat()})"
+            )
+        return value
+
+    @model_validator(mode="after")
+    def _coherent_with_its_type(self) -> "TransactionIn":
+        """Un achat sans quantité ni prix produisait une ligne sans effet.
+
+        Le moteur l'aurait avalée : `_num(None)` rend `0.0`, donc une position
+        de zéro action pour un coût de zéro — invisible dans les totaux, et
+        impossible à distinguer d'une ligne jamais saisie. C'est la garde qui
+        manque le plus à un formulaire de saisie.
+        """
+        if self.transaction_type in ("BUY", "SELL"):
+            missing = [
+                name
+                for name, value in (
+                    ("quantity", self.quantity),
+                    ("unit_price", self.unit_price),
+                )
+                if value is None
+            ]
+            if missing:
+                raise ValueError(
+                    f"{self.transaction_type} exige {' et '.join(missing)}"
+                )
+        elif self.dividend_amount is None and self.net_cash_flow is None:
+            raise ValueError(
+                "DIVIDEND exige dividend_amount ou net_cash_flow"
+            )
+        return self
 
 
 def get_fx(request: Request) -> FXService:
@@ -66,15 +210,80 @@ def get_portfolio_service(request: Request) -> PortfolioService:
 
 async def _resolve_fx_rate(
     payload: TransactionIn, fx: FXService
-) -> tuple[float | None, str]:
-    """Détermine fx_rate_to_eur + source pour une transaction manuelle."""
-    currency = payload.currency.upper()
-    if currency == "EUR":
+) -> tuple[float, str]:
+    """Détermine fx_rate_to_eur + source pour une transaction manuelle.
+
+    **Lève plutôt que d'enregistrer un `null`, et c'est le correctif.** Quand
+    yfinance ne répondait pas, `usd_to_eur_rate(None)` rendait `None` et la
+    transaction partait en base avec `fx_rate_to_eur: null` et
+    `fx_rate_source: "auto"` — sans erreur, sans avertissement. Conséquence
+    mesurée en aval : `weighted_fx_rate` tombe à `None`, donc `invested_eur` et
+    `dividends_eur` aussi, donc la ligne **sort silencieusement des totaux
+    EUR** (`portfolio_service` garde ses compteurs derrière `is not None`). Une
+    transaction saisie un jour où la source est muette devenait invisible dans
+    le total du portefeuille, et rien ne la distinguait d'une ligne jamais
+    saisie.
+
+    503 et non 400 : la requête est bonne, c'est la source qui manque, et ça se
+    retente. Le message nomme l'échappatoire — `fx_rate_to_eur` est accepté en
+    entrée, précisément pour que l'appelant puisse passer outre une panne.
+    """
+    if payload.currency == "EUR":
         return 1.0, "auto"
     if payload.fx_rate_to_eur is not None:
         return payload.fx_rate_to_eur, "manual"
     eurusd = await fx.get_eurusd_rate_at_date(payload.date)
-    return FXService.usd_to_eur_rate(eurusd), "auto"
+    rate = FXService.usd_to_eur_rate(eurusd)
+    if rate is None:
+        raise SourceUnavailableError(
+            "yfinance",
+            f"taux EUR/USD indisponible au {payload.date.isoformat()}",
+        )
+    return rate, "auto"
+
+
+async def _resolved_fields(
+    payload: TransactionIn, fx: FXService
+) -> dict[str, Any]:
+    """Champs prêts à écrire, partagés par POST et PUT.
+
+    Les deux handlers portaient la MÊME séquence recopiée — contrôle du type,
+    résolution du change, repli de `dividend_amount` sur `net_cash_flow`. Trois
+    règles en double, donc trois occasions de n'en corriger qu'une. Le contrôle
+    du type est parti dans le modèle ; le reste vit ici, une seule fois.
+
+    C'est aussi ici que `SourceUnavailableError` devient un 503 : ce helper est
+    du code de ROUTE, donc l'endroit où la traduction HTTP est permise. La
+    faire dans les deux handlers dupliquerait ce qu'on vient de fusionner.
+    """
+    try:
+        fx_rate, fx_source = await _resolve_fx_rate(payload, fx)
+    except SourceUnavailableError as e:
+        logger.warning("Transaction refusée : %s", e)
+        raise HTTPException(
+            503,
+            f"{e.reason}. Réessayer, ou fournir `fx_rate_to_eur` pour "
+            "enregistrer la transaction sans attendre la source.",
+        ) from e
+    dividend_amount = payload.dividend_amount
+    if payload.transaction_type == "DIVIDEND" and dividend_amount is None:
+        dividend_amount = payload.net_cash_flow
+    return {
+        "date": payload.date,
+        "transaction_type": payload.transaction_type,
+        "ticker": payload.ticker,
+        "company": payload.company,
+        "isin": payload.isin,
+        "quantity": payload.quantity,
+        "unit_price": payload.unit_price,
+        "currency": payload.currency,
+        "fees": payload.fees,
+        "net_cash_flow": payload.net_cash_flow,
+        "fx_rate_to_eur": fx_rate,
+        "fx_rate_source": fx_source,
+        "dividend_amount": dividend_amount,
+        "notes": payload.notes,
+    }
 
 
 @router.post("/transactions")
@@ -83,32 +292,13 @@ async def create_transaction(
     db: AsyncSession = Depends(get_db),
     fx: FXService = Depends(get_fx),
 ) -> dict[str, Any]:
-    """Crée une transaction. Le taux EUR/USD est résolu auto si non fourni."""
-    ttype = payload.transaction_type.upper()
-    if ttype not in ("BUY", "SELL", "DIVIDEND"):
-        raise HTTPException(400, f"transaction_type invalide : {payload.transaction_type}")
+    """Crée une transaction. Le taux EUR/USD est résolu auto si non fourni.
 
-    fx_rate, fx_source = await _resolve_fx_rate(payload, fx)
-    dividend_amount = payload.dividend_amount
-    if ttype == "DIVIDEND" and dividend_amount is None:
-        dividend_amount = payload.net_cash_flow
-
-    tx = Transaction(
-        date=payload.date,
-        transaction_type=ttype,
-        ticker=payload.ticker.upper(),
-        company=payload.company,
-        isin=payload.isin,
-        quantity=payload.quantity,
-        unit_price=payload.unit_price,
-        currency=payload.currency.upper(),
-        fees=payload.fees,
-        net_cash_flow=payload.net_cash_flow,
-        fx_rate_to_eur=fx_rate,
-        fx_rate_source=fx_source,
-        dividend_amount=dividend_amount,
-        notes=payload.notes,
-    )
+    **422** sur un corps invalide — type inconnu, devise non gérée, quantité
+    négative, ISIN de clé fausse, date hors bornes. **503** quand le change ne
+    se résout pas : fournir `fx_rate_to_eur` permet alors de passer outre.
+    """
+    tx = Transaction(**await _resolved_fields(payload, fx))
     db.add(tx)
     await db.commit()
     await db.refresh(tx)
@@ -144,34 +334,15 @@ async def update_transaction(
     db: AsyncSession = Depends(get_db),
     fx: FXService = Depends(get_fx),
 ) -> dict[str, Any]:
-    """Met à jour une transaction existante."""
+    """Met à jour une transaction existante. Mêmes gardes que la création."""
     tx = await db.get(Transaction, tx_id)
     if tx is None:
         raise HTTPException(404, f"Transaction {tx_id} introuvable")
 
-    ttype = payload.transaction_type.upper()
-    if ttype not in ("BUY", "SELL", "DIVIDEND"):
-        raise HTTPException(400, f"transaction_type invalide : {payload.transaction_type}")
-
-    fx_rate, fx_source = await _resolve_fx_rate(payload, fx)
-    dividend_amount = payload.dividend_amount
-    if ttype == "DIVIDEND" and dividend_amount is None:
-        dividend_amount = payload.net_cash_flow
-
-    tx.date = payload.date
-    tx.transaction_type = ttype
-    tx.ticker = payload.ticker.upper()
-    tx.company = payload.company
-    tx.isin = payload.isin
-    tx.quantity = payload.quantity
-    tx.unit_price = payload.unit_price
-    tx.currency = payload.currency.upper()
-    tx.fees = payload.fees
-    tx.net_cash_flow = payload.net_cash_flow
-    tx.fx_rate_to_eur = fx_rate
-    tx.fx_rate_source = fx_source
-    tx.dividend_amount = dividend_amount
-    tx.notes = payload.notes
+    # Le change est résolu AVANT la première écriture sur l'objet : un 503 en
+    # cours de mise à jour laisserait sinon la ligne à moitié modifiée.
+    for field, value in (await _resolved_fields(payload, fx)).items():
+        setattr(tx, field, value)
 
     await db.commit()
     await db.refresh(tx)

@@ -411,12 +411,15 @@ def test_the_purge_never_touches_a_live_row(provider):
 # --- Ce que cette PR ne fait PAS ---------------------------------------------
 
 
-def test_no_route_is_mounted_by_this_pr():
-    """Rien de ce fichier n'est joignable de l'extérieur.
+def test_the_sdk_routes_are_still_not_mounted():
+    """Le flux OAuth reste fermé : aucun code ne peut encore être DEMANDÉ.
 
-    `/authorize` et `/token` sont exemptés du contrôle de clé depuis la PR
-    précédente, mais aucune route ne les sert : ils rendent 404. C'est ce qui
-    permet d'écrire et d'éprouver le provider avant d'ouvrir quoi que ce soit.
+    Ce test a basculé avec la PR de l'écran de consentement, comme celui de la
+    porte de découverte avait basculé avec celle du provider. Il ne perd pas
+    son objet, il le resserre : `CONSENT_PATH` est désormais monté — et n'a
+    rien à consentir, faute de producteur de demandes — tandis que `/authorize`
+    et `/token`, les deux routes du SDK qui ouvrent réellement le flux, ne le
+    sont toujours pas. Elles arrivent au câblage.
     """
     from app.main import app
 
@@ -424,7 +427,8 @@ def test_no_route_is_mounted_by_this_pr():
 
     assert "/authorize" not in paths
     assert "/token" not in paths
-    assert CONSENT_PATH not in paths
+    # Monté, donc joignable : c'est la PR de l'écran qui l'a câblé.
+    assert CONSENT_PATH in paths
 
 
 def test_the_provider_reads_its_session_factory_at_call_time():

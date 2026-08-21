@@ -13,7 +13,16 @@ fait.
 
 Mesuré : sous nos épingles, `mcp==1.12.4` génère **4 des 5 routes** —
 métadonnées de ressource, métadonnées de serveur d'autorisation, `/authorize`,
-`/token` — vérifie **PKCE** lui-même, valide `redirect_uri` et propage `state`.
+`/token` — vérifie **PKCE** lui-même et valide `redirect_uri`.
+
+Une correction à ce qu'affirmait la PR précédente : le SDK **ne propage PAS**
+`state` sur le chemin de succès. Mesuré dans `mcp/server/auth/handlers/
+authorize.py`, il ne le rend que dans ses réponses d'ERREUR ; en cas de succès
+il redirige vers l'URL que `authorize()` rend, sans rien y ajouter. Le `state`
+doit donc être stocké, traverser l'écran de consentement et être réinjecté par
+nous — cf. `grant_consent`. Un client conforme rejette un rappel dont le
+`state` ne revient pas, si bien que l'oubli n'aurait pas dégradé le flux : il
+l'aurait cassé.
 
 Ce qu'il ne fournit pas, et qu'il n'a aucun moyen de fournir : **où l'on range
 les codes et les jetons**, et **comment un humain prouve qu'il a le droit**.
@@ -115,6 +124,16 @@ class FinTerminalOAuthProvider(
         # chargé avant que `.env` ne soit lu. `get_db` fait déjà pareil.
         return self._session_factory or db_module.AsyncSessionLocal
 
+    def storage_available(self) -> bool:
+        """Y a-t-il une base derrière ce provider ?
+
+        `DATABASE_URL` absente ⇒ la fabrique vaut `None`, et l'appeler lèverait
+        un `TypeError` — donc un 500, qui annoncerait un bug là où il n'y a
+        qu'une configuration absente. L'appelant demande d'abord, et refuse
+        proprement.
+        """
+        return self._sessions() is not None
+
     # --- Le client, unique et configuré ------------------------------------
 
     async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:
@@ -190,6 +209,7 @@ class FinTerminalOAuthProvider(
                     redirect_uri_provided_explicitly=params.redirect_uri_provided_explicitly,
                     code_challenge=params.code_challenge,
                     resource=str(params.resource) if params.resource else None,
+                    state=params.state,
                     expires_at=_now() + AUTHORIZATION_CODE_TTL,
                 )
             )
@@ -418,6 +438,54 @@ class FinTerminalOAuthProvider(
             redirect_uri_provided_explicitly=row.redirect_uri_provided_explicitly,
             resource=row.resource,
         )
+
+    async def grant_consent(self, pending: str) -> str | None:
+        """Consomme une demande approuvée et rend l'URL de rappel du client.
+
+        **Appelée UNIQUEMENT après qu'un humain a prouvé son droit.** La preuve
+        est vérifiée par la route, pas ici : ce qui arrive jusqu'à cette méthode
+        est déjà approuvé. Rend `None` si la demande est inconnue, expirée ou
+        déjà consommée — trois cas indiscernables de l'extérieur, à dessein.
+
+        **Le code émis est un secret NEUF, jamais la référence de demande.**
+        Les deux sont opaques mais pas de même nature : la référence a circulé
+        dans l'URL de l'écran, donc dans l'historique du navigateur et
+        potentiellement dans un `Referer`. Le code, lui, s'échange contre des
+        jetons. Promouvoir la référence en code laisserait quiconque a vu
+        l'URL de l'écran courir après l'utilisateur pour dépenser son code.
+
+        Le `state` est réinjecté ici, et c'est le seul endroit du dépôt où il
+        ressort : mesuré, le SDK ne le propage que sur le chemin d'erreur.
+        Qu'il ne quitte jamais le provider est voulu — la route n'a pas à le
+        manipuler, donc pas d'occasion de le perdre en chemin.
+        """
+        code = secrets.token_urlsafe(_TOKEN_BYTES)
+        async with self._sessions()() as session:
+            row = await session.get(OAuthAuthorizationCode, pending)
+            if row is None or _expired(row.expires_at):
+                return None
+            # La demande devient un code : on ne garde pas les deux lignes. Le
+            # `delete` et l'`add` sont dans la MÊME transaction — sinon une
+            # coupure entre les deux laisserait une demande consommée sans
+            # code émis, et l'utilisateur face à un rappel muet.
+            redirect_uri, state = row.redirect_uri, row.state
+            session.add(
+                OAuthAuthorizationCode(
+                    code=code,
+                    client_id=row.client_id,
+                    scopes=row.scopes,
+                    redirect_uri=row.redirect_uri,
+                    redirect_uri_provided_explicitly=row.redirect_uri_provided_explicitly,
+                    code_challenge=row.code_challenge,
+                    resource=row.resource,
+                    state=row.state,
+                    expires_at=_now() + AUTHORIZATION_CODE_TTL,
+                )
+            )
+            await session.delete(row)
+            await session.commit()
+
+        return construct_redirect_uri(redirect_uri, code=code, state=state)
 
     async def count_rows(self) -> tuple[int, int]:
         """(codes, jetons) — sert aux tests et au diagnostic, jamais au flux."""

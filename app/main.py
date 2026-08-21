@@ -20,6 +20,7 @@ from app.models.responses import ErrorResponse
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
+from app.routes.oauth_consent import router as oauth_consent_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.screener import router as screener_router
 from app.routes.ticker import router as ticker_router
@@ -181,6 +182,12 @@ app.include_router(macro_router)
 app.include_router(markets_router)
 app.include_router(screener_router)
 app.include_router(health_router)
+
+# Écran de consentement OAuth. Il est monté SEUL : `/authorize`, `/token` et
+# les métadonnées sont des routes du SDK, câblées à la PR suivante. Rien ne
+# peut donc encore créer de demande en attente — l'écran est joignable et n'a
+# rien à consentir, ce qui est exactement l'état vérifiable qu'on veut livrer.
+app.include_router(oauth_consent_router)
 
 
 # Serveur MCP, branché sur une route exacte plutôt que monté : cf.

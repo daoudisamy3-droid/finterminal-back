@@ -102,8 +102,14 @@ def _challenge_header(request: Request) -> dict[str, str]:
     return {"WWW-Authenticate": f'Bearer resource_metadata="{metadata_url}"'}
 
 
-def _presented_key_state(presented: str | None, expected: str) -> str:
+def presented_key_state(presented: str | None, expected: str) -> str:
     """« absente » / « invalide » / « valide » — jamais la valeur elle-même.
+
+    Public, et partagé avec l'écran de consentement : c'est la MÊME clé qui y
+    est comparée, et deux comparaisons écrites deux fois finiraient par
+    diverger — l'une gardant `compare_digest`, l'autre revenant au `==` qui
+    semble équivalent. Une seule comparaison dans le dépôt, un seul endroit
+    où vérifier qu'elle ne journalise rien.
 
     Journaliser la clé reçue la recopierait dans les logs Railway, qui sont
     consultables plus largement que la variable d'environnement. Distinguer
@@ -152,7 +158,7 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
         configured = self.expected_key is not None
         state = (
-            _presented_key_state(
+            presented_key_state(
                 request.headers.get(self.header_name), self.expected_key or ""
             )
             if configured

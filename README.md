@@ -133,8 +133,9 @@ que les vingt réunies. Les descriptions sont écrites à la main — l'OpenAPI
 donne les entrées, pas les sorties (44 opérations sur 47 y déclarent
 `{"type": "object"}` nu) ni les contrats d'erreur.
 
-État actuel : **socle + plafond + 24 outils** — `health` et les 23 familles
-ticker. Restent portfolio, macro, markets et screener (PR 5).
+État actuel : **39 outils**, le périmètre v1 complet — `health`, les 23
+familles ticker, et 15 outils portefeuille / macro / marchés / screener.
+Restent la documentation (PR 6).
 
 Les trois familles lourdes entrent sous le plafond avec un conseil de
 réduction. Mesuré : `ohlcv` passe à `period=1y` (~48 Ko) et est refusé dès

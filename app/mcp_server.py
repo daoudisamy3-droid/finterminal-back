@@ -291,9 +291,11 @@ def build_server() -> FastMCP:
     # Import LOCAL, pas en tête de module : `mcp_tools_ticker` importe
     # `relay_get` d'ici, et l'import croisé au niveau du module ferait une
     # boucle. Le coût est nul, `build_server()` n'est appelé qu'au démarrage.
+    from app.mcp_tools_data import register as register_data_tools
     from app.mcp_tools_ticker import register as register_ticker_tools
 
     register_ticker_tools(server)
+    register_data_tools(server)
 
     return server
 

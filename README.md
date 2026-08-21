@@ -103,7 +103,14 @@ claude mcp add --transport http finterminal   https://finterminal-back-productio
 
 **`/mcp` n'est pas exempté du contrôle d'accès** : même clé partagée que le
 reste de l'API, d'où l'en-tête. Sans lui, 401 avant même que le protocole ne
-soit lu.
+soit lu — et ce 401 porte désormais un `WWW-Authenticate` pointant vers les
+métadonnées de ressource, comme la spec MCP l'exige.
+
+Les chemins du flux OAuth (`/.well-known/*`, `/authorize`, `/token`) sont
+**exemptés** du contrôle : aucun client ne peut les atteindre autrement. Ils ne
+servent encore rien — le connecteur web de claude.ai arrive par étapes, étude
+dans `docs/phase0/phase0_mcp_oauth.md`. `/register` reste sous contrôle et
+n'existera pas : l'enregistrement dynamique est désactivé.
 
 Le serveur est un **transport** : un outil construit une URL, appelle
 l'application par son propre transport ASGI, et rend le couple (statut HTTP,

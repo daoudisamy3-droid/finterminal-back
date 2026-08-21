@@ -100,6 +100,33 @@ logger = logging.getLogger(__name__)
 # Chemin exposé. `claude mcp add --transport http finterminal <base>/mcp`.
 MCP_PATH = "/mcp"
 
+# --- Chemins du flux OAuth (connecteur claude.ai) ---------------------------
+#
+# Le connecteur web n'offre AUCUN mode par jeton statique : son formulaire
+# n'accepte qu'un `client_id` et un `client_secret` OAuth. Il faut donc un vrai
+# flux, dont ces chemins sont l'entrée. Étude : `docs/phase0/phase0_mcp_oauth.md`.
+#
+# Ils sont déclarés ICI, et pas dans `app/middleware.py`, parce que c'est ce
+# module qui les montera. Une seule source de vérité évite que l'exemption du
+# middleware et la route réellement servie divergent — un `WWW-Authenticate`
+# qui pointerait à côté enverrait le client chercher au mauvais endroit, et
+# l'erreur serait invisible tant que personne ne suit le lien.
+
+# Préfixe de découverte. PRÉFIXE et non chemin exact : RFC 9728 autorise une
+# URL de métadonnées par ressource — `/.well-known/oauth-protected-resource/mcp`
+# aussi bien que la racine — et le client sonde les deux.
+WELL_KNOWN_PREFIX = "/.well-known/"
+
+# Métadonnées de la ressource protégée (RFC 9728), vers lesquelles pointe le
+# `WWW-Authenticate` du 401.
+PROTECTED_RESOURCE_METADATA_PATH = "/.well-known/oauth-protected-resource"
+
+# Endpoints du serveur d'autorisation. `/register` n'y figure PAS : avec
+# l'enregistrement dynamique désactivé, le SDK ne le monte pas, et c'est
+# l'endpoint le plus risqué du flux — un inconnu y enregistrerait son propre
+# client. Il disparaît par construction, pas par atténuation.
+OAUTH_FLOW_PATHS: frozenset[str] = frozenset({"/authorize", "/token"})
+
 # Hôte fictif de l'appel de boucle : aucun DNS n'est résolu, aucun socket
 # ouvert — `ASGITransport` passe le scope directement à l'application. Le nom
 # ne sert qu'à construire une URL absolue valide.

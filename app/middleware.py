@@ -23,6 +23,13 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 from starlette.types import ASGIApp
 
+from app.mcp_server import (
+    MCP_PATH,
+    OAUTH_FLOW_PATHS,
+    PROTECTED_RESOURCE_METADATA_PATH,
+    WELL_KNOWN_PREFIX,
+)
+
 logger = logging.getLogger(__name__)
 
 # Chemins jamais rejetés. Les deux exemptions sont porteuses, et les retirer
@@ -44,6 +51,55 @@ logger = logging.getLogger(__name__)
 # sortants vers nos fournisseurs — celle-là exige une clé valide, contrôlée
 # dans la route. L'ÉTAT est public, la SONDE ne l'est pas.
 EXEMPT_PATHS: frozenset[str] = frozenset({"/health", "/api/v1/health"})
+
+# --- Le flux OAuth du connecteur claude.ai ----------------------------------
+#
+# Ces chemins sont exemptés parce qu'AUCUN client ne peut les atteindre
+# autrement. Mesuré avant ce correctif : les sept chemins que sonde le client
+# claude.ai rendaient tous 401, y compris `/.well-known/*` — notre propre garde
+# fermait la porte d'entrée du protocole, avant même qu'il ne commence. Un
+# serveur OAuth complet derrière ce middleware aurait échoué exactement pareil.
+#
+# Ce qu'ils exposeront : des métadonnées publiques par nature (l'adresse de
+# notre serveur d'autorisation, les scopes), puis un écran de consentement qui
+# exige la clé partagée. Rien qui soit un secret. `/register` n'est PAS de la
+# partie : l'enregistrement dynamique reste désactivé, et l'endpoint qui
+# laisserait un inconnu enregistrer son client n'existe pas.
+#
+# Le préfixe `.well-known` est le seul motif non exact du fichier. Il est
+# volontairement étroit : RFC 9728 autorise une URL de métadonnées PAR
+# ressource — `/.well-known/oauth-protected-resource/mcp` autant que la racine —
+# et le client sonde les deux. Un chemin exact en raterait la moitié.
+_OAUTH_EXEMPT_PATHS: frozenset[str] = OAUTH_FLOW_PATHS
+
+
+def _is_oauth_path(path: str) -> bool:
+    """Vrai pour les chemins du flux OAuth, qui doivent rester joignables."""
+    return path in _OAUTH_EXEMPT_PATHS or path.startswith(WELL_KNOWN_PREFIX)
+
+
+def _challenge_header(request: Request) -> dict[str, str]:
+    """`WWW-Authenticate` du 401, exigé par la spec MCP sur le serveur MCP.
+
+    RFC 9728 §5.1 : le 401 doit indiquer OÙ trouver les métadonnées de la
+    ressource. Sans lui, un client conforme ne sait pas quel serveur
+    d'autorisation interroger — et c'est exactement ce qui manquait, mesuré :
+    notre 401 ne portait aucun en-tête.
+
+    **Émis sur le seul chemin MCP, pas sur toute l'API.** Le poser sur
+    `/api/v1/...` annoncerait un flux OAuth pour des endpoints REST qui ne sont
+    pas des ressources MCP — un client conforme partirait négocier un jeton
+    pour une ressource qui n'en attend aucun.
+
+    L'URL est construite depuis la requête plutôt que codée en dur : le même
+    code sert en local, en test et derrière le domaine de production.
+    """
+    if request.url.path != MCP_PATH:
+        return {}
+    metadata_url = str(
+        request.url.replace(path=PROTECTED_RESOURCE_METADATA_PATH, query="")
+    )
+    return {"WWW-Authenticate": f'Bearer resource_metadata="{metadata_url}"'}
 
 
 def _presented_key_state(presented: str | None, expected: str) -> str:
@@ -108,7 +164,7 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
 
         if not configured or request.method == "OPTIONS":
             return await call_next(request)
-        if request.url.path in EXEMPT_PATHS:
+        if request.url.path in EXEMPT_PATHS or _is_oauth_path(request.url.path):
             return await call_next(request)
 
         if state != "valide":
@@ -137,6 +193,7 @@ class SharedKeyMiddleware(BaseHTTPMiddleware):
                         "Cette API n'est pas publique."
                     ),
                 },
+                headers=_challenge_header(request),
             )
 
         return await call_next(request)

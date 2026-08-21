@@ -133,9 +133,13 @@ que les vingt réunies. Les descriptions sont écrites à la main — l'OpenAPI
 donne les entrées, pas les sorties (44 opérations sur 47 y déclarent
 `{"type": "object"}` nu) ni les contrats d'erreur.
 
-État actuel : **socle + plafond + 21 outils** — `health` et les 20 familles
-ticker bornées. Restent `ohlcv`, `filings`, `filings/search` (PR 4) puis
-portfolio, macro, markets et screener (PR 5).
+État actuel : **socle + plafond + 24 outils** — `health` et les 23 familles
+ticker. Restent portfolio, macro, markets et screener (PR 5).
+
+Les trois familles lourdes entrent sous le plafond avec un conseil de
+réduction. Mesuré : `ohlcv` passe à `period=1y` (~48 Ko) et est refusé dès
+`5y` (~240 Ko) ; `filings` passe sur AAPL (164 Ko) et est refusé sur JPM
+(4,5 Mo), où `filings/search` prend le relais (55-65 Ko).
 
 ## Lancer en local
 

@@ -11,6 +11,7 @@ from datetime import date
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -25,7 +26,7 @@ from app.config_portfolio import (
 )
 from app.db.database import get_db
 from app.db.models import Transaction
-from app.exceptions import SourceUnavailableError
+from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services.fx import FXService
 from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
@@ -199,16 +200,61 @@ async def get_summary(
     return await service.get_portfolio_summary(db)
 
 
-@router.post("/import")
+# `response_model=None` est OBLIGATOIRE ici, et l'oubli ne se voit pas en
+# relecture : FastAPI construit le modèle de réponse depuis l'annotation de
+# retour AU MOMENT D'ENREGISTRER LA ROUTE, donc à l'import du module. Un
+# `dict[str, Any] | JSONResponse` n'est pas un type Pydantic valide, et la
+# tentative lève `FastAPIError` — l'application ne démarre plus du tout. Même
+# famille de piège que le `from __future__ import annotations` interdit dans les
+# modules MCP : une annotation qui casse le boot, pas la requête.
+@router.post("/import", response_model=None)
 async def import_excel(
     file: UploadFile = File(...),
     replace: bool = Query(False),
     db: AsyncSession = Depends(get_db),
     fx: FXService = Depends(get_fx),
-) -> dict[str, Any]:
-    """Importe les transactions depuis un fichier Excel (feuille Transactions)."""
+) -> dict[str, Any] | JSONResponse:
+    """Importe les transactions depuis un fichier Excel (feuille Transactions).
+
+    `replace=true` purge `transactions` avant d'importer — le seul chemin du
+    dépôt qui puisse détruire la seule table non reconstructible. Deux
+    garde-fous, décrits dans `portfolio_import.py` :
+
+    - **400 `import_aborted`** quand la purge n'a rien remplacé. La purge est
+      annulée par `rollback` et la table est intacte. Le corps porte le nombre
+      de lignes présentes et le détail des lignes illisibles — c'est ce que
+      l'ancien `200 {"imported": 0, "errors": []}` taisait.
+    - **`replaced`** dans la réponse de succès : les lignes écrasées, sous la
+      forme exacte que sert `GET /transactions`.
+
+    400 et non 422 : le multipart est bien formé, c'est son contenu qui est
+    inexploitable. 400 et non 500 : rien n'a échoué, on a refusé.
+    """
     content = await file.read()
-    return await import_from_excel(content, db, fx, replace=replace)
+    try:
+        return await import_from_excel(content, db, fx, replace=replace)
+    except ImportAbortedError as e:
+        # `JSONResponse` et non `HTTPException` : FastAPI imbriquerait le corps
+        # sous `detail`, alors que le dépôt sert des corps PLATS sur ses
+        # erreurs étiquetées (`out_of_coverage`, `data_unavailable`). Un
+        # troisième format d'erreur obligerait le front à savoir lequel il tient
+        # avant de savoir ce qu'il lit.
+        #
+        # `ErrorResponse` n'est pas réutilisé ici : son troisième champ est
+        # `symbol`, qui n'a aucun sens pour un import, et le remplir de `null`
+        # pour respecter une forme serait plus trompeur que de ne pas la
+        # respecter.
+        logger.error("Import refusé : %s", e)
+        return JSONResponse(
+            status_code=400,
+            content={
+                "error": "import_aborted",
+                "detail": str(e),
+                "existing": e.existing,
+                "unreadable_rows": e.unreadable_rows,
+                "errors": e.errors,
+            },
+        )
 
 
 @router.get("/fx/eurusd")

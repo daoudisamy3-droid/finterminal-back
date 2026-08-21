@@ -1,0 +1,414 @@
+"""Outils MCP de la famille ticker — les 20 familles bornées.
+
+Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
+trois raisons, dans l'ordre de force :
+
+1. **Un outil paramétré ne peut pas décrire honnêtement sa sortie.** Le
+   dépôt sert six enveloppes différentes et trois familles changent de forme
+   selon la source qui répond. Une `description` couvrant tout serait soit
+   fausse, soit plus longue que les 20 réunies.
+2. **Les paramètres ne sont pas partagés** — `period`, `window_days`,
+   `years`, `limit` n'existent que sur une famille chacun. Un schéma-union
+   les rendrait tous optionnels partout, et l'agent perdrait l'information
+   « celui-ci est obligatoire ici ».
+3. **L'économie visée est de 1 % du coût réel** : 43 définitions d'outils
+   pèsent 17 566 octets contre 1 766 445 pour un seul appel `ohlcv` non borné.
+
+Les DESCRIPTIONS sont écrites à la main, jamais dérivées de l'OpenAPI. Mesuré
+(§3) : 44 opérations sur 47 y déclarent `{"type": "object"}` nu et une seule
+déclare un code d'erreur. L'OpenAPI donne les entrées, pas les sorties ni les
+contrats d'erreur — et surtout pas les pièges ci-dessous.
+
+---
+
+## Ce que chaque description doit dire, et pourquoi
+
+**Les familles qui rendent 200 avec `data` vide sur un ticker inexistant.**
+Mesuré sur `ZZZZ` : 10 des 20 le font. C'est le contrat assumé de
+`try_sources_chain` et il est correct pour un front, qui affiche un bloc vide.
+Il est dangereux pour un agent — `{"source": "fmp", "data": {"dividends":
+null}}` se lit « FMP a répondu que ce titre ne verse pas de dividende ». Le
+MCP ne peut RIEN y faire sans inférer : « `data` vide ⇒ le ticker n'existe
+pas » serait faux pour un titre réel sans dividende. Le seul levier honnête
+est la description, qui nomme le comportement et indique où vérifier
+l'existence d'un symbole.
+
+**Les familles dont la forme dépend de la source.** `profile` sert 36 clés
+FMP ou 170 clés yfinance brutes ; `earnings-surprises` sert `epsActual` ou
+`'Reported EPS'`, sans une clé commune. Le champ `source` de l'enveloppe est
+la seule chose qui dise laquelle on tient.
+
+**Les familles US-only**, qui rendent 404 `out_of_coverage` hors US — six ici.
+Permanent, pas passager : inutile de retenter.
+"""
+
+# PAS de `from __future__ import annotations` ici non plus. Même raison qu'en
+# tête d'`app/mcp_server.py`, et elle mord exactement pareil : `mcp` inspecte
+# la signature de chaque fonction ci-dessous pour bâtir le schéma de l'outil,
+# et fait `issubclass(param.annotation, Context)`. Sur une chaîne, `TypeError`
+# à l'import — l'application ne démarre plus. Un test verrouille l'absence.
+
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP
+
+from app.mcp_server import relay_get
+
+# Phrase canonique du comportement « 200 avec `data` vide ». Elle est RECOPIÉE
+# dans les dix descriptions concernées, pas interpolée : une docstring ne
+# s'interpole pas, et bricoler l'attribut privé du gestionnaire d'outils du SDK
+# pour y arriver ferait dépendre le dépôt d'un détail interne.
+#
+# Le risque de la recopie est la divergence silencieuse — deux formulations
+# proches qu'un agent lirait comme une nuance. C'est un test qui l'écarte
+# (`test_the_shared_warning_is_copied_verbatim_everywhere`), pas de la
+# discipline.
+_EMPTY_ON_UNKNOWN = (
+    "Rend 200 avec `data` vide quand aucune source ne répond, y compris sur "
+    "un symbole inexistant : vérifier l'existence d'un ticker par "
+    "`ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc."
+)
+
+
+def register(server: FastMCP) -> None:
+    """Enregistre les 20 outils de la famille ticker."""
+
+    # --- Identité et prix ---------------------------------------------------
+
+    @server.tool()
+    async def ticker_profile(symbol: str) -> dict[str, Any]:
+        """Fiche d'identité : nom, secteur, place, devise, capitalisation, CEO.
+
+        ATTENTION, LA FORME DÉPEND DE LA SOURCE. `source: "fmp"` rend 36
+        champs FMP (`companyName`, `industry`, `mktCap`…) ; `source:
+        "yfinance"` rend les 170 clés brutes de `.info` (`longName`,
+        `sector`, `marketCap`…). Aucun normalizer sur ce chemin : lire
+        `source` avant de lire `data`.
+
+        Rend un 404 franc sur un symbole inexistant — c'est, avec
+        `ticker_peers`, le moyen de vérifier qu'un ticker existe.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/profile")
+
+    @server.tool()
+    async def ticker_quote(symbol: str) -> dict[str, Any]:
+        """Cotation : prix, variation, volume, capitalisation, plus haut/bas 52s.
+
+        Forme FMP quelle que soit la source. `priced_at` date le prix et
+        `market_state` dit si la place est ouverte — un prix sans son heure
+        n'est pas comparable à un autre.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/quote")
+
+    @server.tool()
+    async def ticker_ratios(symbol: str) -> dict[str, Any]:
+        """Ratios de valorisation et de rentabilité (PER, P/B, ROE, marges).
+
+        Instantané, pas de série. Pour l'historique, `ticker_fundamentals_long`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/ratios")
+
+    @server.tool()
+    async def ticker_volatility(symbol: str) -> dict[str, Any]:
+        """Volatilité GARCH(1,1) du titre, horizon H+1, DANS SA DEVISE DE COTATION.
+
+        Aucune conversion de change, contrairement au bloc `garch` de
+        `/portfolio/risk` qui convertit tout en USD : la volatilité qu'il sert
+        pour une ligne EUR contient aussi celle de l'EUR/USD. Mesuré sur
+        AIXA.DE, 67,36 % ici contre 67,73 % là-bas — deux chiffres justes,
+        deux questions différentes. Ne pas les réconcilier.
+
+        Moins de 1 000 séances d'historique -> 404 `out_of_coverage` : en
+        dessous, la persistance du modèle n'est pas estimée mais bruitée.
+        Une garde de paramètre qui tombe -> 200 avec le bloc `garch`
+        entièrement `null` et un `degraded_reason`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/volatility")
+
+    # --- Comptes et fondamentaux --------------------------------------------
+
+    @server.tool()
+    async def ticker_fundamentals(symbol: str, period: str = "annual") -> dict[str, Any]:
+        """Composite {income, balance_sheet, cashflow} depuis une seule source.
+
+        `period` : `annual` (défaut) ou `quarter`.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/fundamentals", {"period": period}
+        )
+
+    @server.tool()
+    async def ticker_fundamentals_long(symbol: str) -> dict[str, Any]:
+        """Séries annuelles sur ~20 ans, extraites des companyfacts XBRL SEC.
+
+        PROFONDEUR RÉELLE 2006-2025, jamais 30 ans : XBRL n'est obligatoire
+        que depuis 2009, les années antérieures ne sont que des comparatifs.
+
+        Chaque point porte `tag_used`, le tag XBRL dont il vient : le
+        chaînage reste auditable, on voit à quelle année la SEC a changé de
+        tag. Un concept absent sort en `series: []` ET dans
+        `coverage.missing_concepts` — jamais un chiffre voisin à la place.
+
+        US uniquement -> 404 `out_of_coverage`. Deuxième gate APRÈS le fetch :
+        un émetteur qui ne dépose qu'en `ifrs-full` (RIO, 3,8 % des émetteurs
+        XBRL) est rejeté avec sa propre raison.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
+
+    @server.tool()
+    async def ticker_dividends_splits(symbol: str) -> dict[str, Any]:
+        """Historique des dividendes et des splits.
+
+        ATTENTION, LA FORME DÉPEND DE LA SOURCE. `source: "fmp"` rend une
+        liste de dicts (`{"date": …, "adjDividend": …}`) ; `source:
+        "yfinance"` rend un dict horodaté (`{"2026-07-17 00:00:00-04:00":
+        1.02}`). Lire `source` avant `data`.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/dividends-splits")
+
+    # --- Analystes ----------------------------------------------------------
+
+    @server.tool()
+    async def ticker_analyst_estimates(symbol: str) -> dict[str, Any]:
+        """PRÉVISIONS DE CHIFFRES par exercice : revenueAvg, epsAvg, ebitdaAvg.
+
+        FMP seul. À NE PAS CONFONDRE avec `ticker_recommendations`, qui compte
+        des avis. Les deux familles ont été séparées précisément parce qu'un
+        comptage servi sous ce nom obligeait à renifler la forme.
+
+        Pas de couverture -> 404 `data_unavailable`, avec le renvoi vers
+        `/recommendations` dans le `detail`. FMP en panne -> 503. Les deux
+        codes sont distincts à dessein : l'un est définitif, l'autre se
+        retente.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/analyst-estimates")
+
+    @server.tool()
+    async def ticker_recommendations(symbol: str) -> dict[str, Any]:
+        """COMPTAGE D'AVIS par période : strongBuy, buy, hold, sell, strongSell.
+
+        yfinance en primaire, et l'ordre vient d'une mesure : il couvre AAPL,
+        EOG et RIO avec ses quatre périodes natives (`0m`, `-1m`, `-2m`,
+        `-3m`) là où FMP n'a qu'une période et ne couvre qu'AAPL. Voir la
+        révision d'un consensus EST l'information.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/recommendations")
+
+    @server.tool()
+    async def ticker_analyst_grades(symbol: str) -> dict[str, Any]:
+        """Consensus des notations analystes (FMP `grades-consensus`).
+
+        Pas de fallback. Une source qui échoue rend `source: "none"` et
+        `data: []` — jamais `source: "fmp"` sur un échec.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/analyst-grades")
+
+    @server.tool()
+    async def ticker_price_target(symbol: str) -> dict[str, Any]:
+        """Consensus des objectifs de cours : haut, bas, médiane, moyenne.
+
+        Forme FMP quelle que soit la source ; le chemin yfinance ajoute
+        `numberOfAnalystOpinions`, un sur-ensemble et non une divergence.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/price-target")
+
+    @server.tool()
+    async def ticker_earnings_surprises(symbol: str) -> dict[str, Any]:
+        """Historique des surprises de résultats : attendu contre publié.
+
+        ATTENTION, LA FORME DÉPEND DE LA SOURCE, et les deux vocabulaires
+        n'ont AUCUNE clé commune. `source: "fmp"` rend `{date, epsActual,
+        epsEstimated, revenueActual…}` ; `source: "yfinance"` rend
+        `{'Earnings Date', 'Reported EPS', 'EPS Estimate', 'Surprise(%)'}`.
+        Un agent qui cherche `epsActual` ne trouvera rien sur le second.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/earnings-surprises")
+
+    @server.tool()
+    async def ticker_earnings_calendar(symbol: str) -> dict[str, Any]:
+        """Prochaines dates de publication de résultats.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/earnings-calendar")
+
+    # --- Smart money : trois vocabulaires, jamais croisés --------------------
+
+    @server.tool()
+    async def ticker_insiders(symbol: str, window_days: int = 180) -> dict[str, Any]:
+        """Flux d'initiés (Form 4) et signal ACCUMULATION / DISTRIBUTION / NEUTRE.
+
+        LE SIGNAL EST ASYMÉTRIQUE, et c'est une décision, pas un biais. Les
+        ventes d'initiés sont majoritairement du bruit — rémunération,
+        diversification, fiscalité, plans 10b5-1 — tandis que les achats
+        open-market portent l'information. Mesuré : sur 61 tickers US, 14
+        seulement comptent un acheteur. `DISTRIBUTION` est donc réservé aux
+        ventes anormales, et des ventes ordinaires sortent en `NEUTRE` avec
+        `routine_selling`.
+
+        Seuls les trades open-market (codes P/S) entrent dans le signal :
+        grants, exercices d'options, donations et retenues fiscales sont
+        exclus. `null` n'est pas `0` — `0` est une variation réelle nulle,
+        `null` une donnée manquante.
+
+        `window_days` : fenêtre d'observation, 180 par défaut.
+
+        US uniquement -> 404 `out_of_coverage`. Endpoint LENT : mesuré
+        jusqu'à 10,6 s à froid.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/insiders", {"window_days": window_days}
+        )
+
+    @server.tool()
+    async def ticker_holders(symbol: str) -> dict[str, Any]:
+        """Breadth institutionnelle 13F et top détenteurs.
+
+        VERDICTS PROPRES À CETTE FAMILLE : `BREADTH_UP` / `BREADTH_DOWN` /
+        `BREADTH_STABLE`. Ils comptent des DÉTENTEURS, là où le signal
+        insiders compte des ACTIONS ÉCHANGÉES. Les deux vocabulaires ne se
+        croisent jamais.
+
+        Le verdict porte sur l'EXCÈS par rapport à la médiane du trimestre,
+        pas sur la variation brute : celle-ci a une dérive structurelle
+        positive (+3,37 % mesuré), et un seuil centré sur zéro classerait
+        61 % de l'univers en hausse. `excess_vs_median` et la médiane sont
+        dans le payload — le seuil doit rester auditable.
+
+        Breadth pré-calculée hors ligne : aucun appel SEC à la requête. Un
+        trimestre non ingéré rend un verdict `null` et une source honnête.
+
+        US uniquement -> 404 `out_of_coverage`. Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/holders")
+
+    @server.tool()
+    async def ticker_ownership_filings(symbol: str) -> dict[str, Any]:
+        """Dépôts 13D/13G (>5 %) et Form 144 (préavis de vente). AUCUN signal.
+
+        Deux blocs de dépôts datés, servis tels quels : `blocks` et
+        `planned_sales`. Aucun verdict, aucun classement.
+
+        `percent_of_class` est absent sur les dépôts d'avant fin 2024 (ère
+        `SC 13*`, HTML) : mesuré, 0 % de remplissage contre 88 % sur l'ère
+        `SCHEDULE 13*` (XML). Ces trous sortent en `null`, jamais en `0` —
+        Berkshire ne détient pas 0 % d'Apple.
+
+        `degraded_reason` distingue un `null` par non-déclaration
+        (`partial_disclosure`) d'un `null` par arbitrage de budget de temps
+        (`parse_budget_exhausted`).
+
+        US uniquement -> 404. Endpoint LENT : jusqu'à 5,9 s mesuré, plafond
+        dur à 18 s au-delà duquel il rend 503.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/ownership-filings")
+
+    @server.tool()
+    async def ticker_governance(symbol: str) -> dict[str, Any]:
+        """Dernier proxy annuel (DEF 14A) : pay ratio, pay-vs-performance, votes.
+
+        Donnée publiée telle quelle, aucun retraitement. Mais DEUX
+        RECOUPEMENTS avant de servir : `ceo_compensation` contre
+        `peo_total_comp` (tolérance 1 %) et le ratio publié contre
+        `ceo / median` (5 %). Mesuré, 4 émetteurs sur 20 rendent un couple
+        incohérent — relayer brut afficherait « rémunération du CEO de
+        NVIDIA : 282 050 $ ». Un champ contredit sort en `null` avec son
+        `degraded_reason`, jamais flanqué d'un avertissement : le lecteur
+        retient le chiffre, pas l'astérisque.
+
+        La limite est aussi une règle : on ne flagge que des CONTRADICTIONS
+        ENTRE CHAMPS, jamais une impression d'invraisemblance.
+
+        Chaque bloc porte SA profondeur — `pay_vs_performance` couvre 2 à 5
+        exercices, `pay_ratio` un seul. Pas de proxy déposé -> 200 avec des
+        blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
+        déposé est un fait, pas une panne.
+
+        US uniquement -> 404.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/governance")
+
+    @server.tool()
+    async def ticker_short_interest(symbol: str, years: int = 2) -> dict[str, Any]:
+        """Positions courtes déclarées sous FINRA Rule 4560, bimensuelles.
+
+        TROISIÈME VOCABULAIRE, distinct des deux signaux smart money : ni des
+        actions échangées, ni des détenteurs comptés, mais une position
+        ouverte à une date. Aucun verdict n'est rendu.
+
+        `days_to_cover` est RECALCULÉ (SI / ADV). Celui de FINRA est un
+        `clamp(·, 1, 999.99)` qui écrase 40,1 % des lignes au plancher de 1
+        alors que leur vrai ratio médian vaut 0,33 ; `days_to_cover_finra` et
+        `days_to_cover_is_clamped` gardent l'écart auditable.
+
+        `change_percent` sort à `null` AVEC SA RAISON dans trois cas où le
+        chiffre FINRA ne veut rien dire : pas de cycle précédent (FINRA
+        affiche 100 par convention), split dans le cycle, rupture de série.
+        Un ticker peut changer d'émetteur — `series_break_reasons` le signale.
+
+        LA DONNÉE A ENTRE 11 ET 25 JOURS : `settlement_date`,
+        `published_date` et `data_age_days` sont dans le payload. Les trous
+        sortent dans `coverage.gaps` pour que la courbe soit interrompue,
+        jamais interpolée.
+
+        `years` : profondeur de l'historique, 2 par défaut.
+
+        US sans séparateur uniquement -> 404 `out_of_coverage`. La raison
+        servie invoque NOTRE gate et non la SEC : FINRA couvre bel et bien
+        `BRK-B`, sous le symbole `BRKB`. Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/short-interest", {"years": years}
+        )
+
+    # --- Contexte -----------------------------------------------------------
+
+    @server.tool()
+    async def ticker_news(symbol: str, limit: int = 20) -> dict[str, Any]:
+        """Actualités du titre. `limit` : nombre d'articles, 20 par défaut.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/news", {"limit": limit})
+
+    @server.tool()
+    async def ticker_peers(symbol: str) -> dict[str, Any]:
+        """Comparables sectoriels, depuis l'univers FinanceDatabase.
+
+        Symbole absent de l'univers -> 404 `data_unavailable`. C'est, avec
+        `ticker_profile`, le moyen de vérifier qu'un ticker existe.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/peers")
+

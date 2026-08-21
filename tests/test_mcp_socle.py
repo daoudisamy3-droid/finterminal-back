@@ -231,18 +231,21 @@ def test_initialize_answers_with_a_protocol_version(client: TestClient):
     assert "protocolVersion" in response.json()["result"]
 
 
-def test_tools_list_exposes_exactly_one_tool_in_this_pr(client: TestClient):
-    """Le socle prouve le chemin sur UN outil avant d'en ajouter 38.
+def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
+    """Le compte est rigide à dessein, et il vient d'être mis à jour.
 
-    Ce compte est volontairement rigide : il tombera à la première PR qui en
-    ajoute, ce qui force à le mettre à jour en connaissance de cause plutôt
-    qu'à laisser grossir la liste sans que personne ne la regarde.
+    Le socle l'avait fixé à un seul outil ; la PR des 20 familles ticker l'a
+    fait tomber, ce qui est exactement le but — la liste ne grossit pas sans
+    que quelqu'un la regarde. Elle passe donc de 1 à 21 en connaissance de
+    cause.
     """
     tools = _rpc(client, "tools/list").json()["result"]["tools"]
+    names = [t["name"] for t in tools]
 
-    assert [t["name"] for t in tools] == ["health"]
-    assert "deep" in tools[0]["inputSchema"]["properties"]
-    assert tools[0]["description"], "un outil sans description est inutilisable"
+    assert len(names) == 21
+    assert "health" in names
+    assert len([n for n in names if n.startswith("ticker_")]) == 20
+    assert all(t["description"] for t in tools), "un outil sans description est inutilisable"
 
 
 # --- L'outil, et le contrat de relais ----------------------------------------

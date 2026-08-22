@@ -25,6 +25,7 @@ from typing import Any
 
 from app.services.portfolio_engine import parse_splits
 from app.services.portfolio_history import (
+    FX_RULE,
     MAX_CARRY_FORWARD_DAYS,
     build_history,
     parse_closes,
@@ -156,6 +157,135 @@ def test_a_gap_longer_than_the_ceiling_is_not_carried():
     assert curve["sessions"] == 1
     assert curve["points"][0]["value_eur"] is not None
     assert MAX_CARRY_FORWARD_DAYS == 10
+
+
+# --- Le change : règle nommée, ancienneté mesurée ---------------------------
+
+
+def test_the_fx_rule_and_its_measured_staleness_are_at_the_root():
+    """« Data age always visible » : la courbe a un taux PAR POINT.
+
+    Il n'y a donc pas un instant unique à nommer comme le `fx_as_of` de
+    `/summary`. Ce qui en tient lieu est le **pire écart** entre la date d'un
+    point et celle du taux qui l'a converti.
+
+    Mesuré sur le portefeuille réel : **0**. La série `EURUSD=X` couvre chacune
+    des 123 séances de la fenêtre, jours fériés d'une place inclus quand
+    l'autre cote encore.
+    """
+    service, _ = _service()
+    payload = run(service.get_portfolio_history(_FakeDB(TRANSACTIONS), until=UNTIL))
+
+    assert payload["fx_source"] == "yfinance"
+    assert payload["fx_rule"] == "backward_lookup"
+    assert payload["fx_rule"] == FX_RULE
+    assert payload["fx_max_staleness_days"] == 0
+    assert payload["sessions"] == 123
+
+
+def test_a_three_day_hole_in_the_fx_series_is_measured_as_three():
+    """Le contrôle qui prouve que le chiffre MESURE au lieu de décorer.
+
+    Trois jours calendaires retirés de la série de change autour d'un point
+    valorisé : l'écart servi passe de 0 à 3. Sans ce test, `0` serait
+    indiscernable d'une constante.
+    """
+    fx = _fx()
+    # 2026-06-19 est une séance du calendrier (jour férié NYSE, XETRA cote).
+    # On retire ce jour et les deux précédents : le point du 19 retombe donc
+    # sur le taux du 16, soit trois jours calendaires plus tôt.
+    hole = {
+        day: rate
+        for day, rate in fx.items()
+        if day not in (date(2026, 6, 17), date(2026, 6, 18), date(2026, 6, 19))
+    }
+    assert date(2026, 6, 16) in hole
+
+    curve = build_history(
+        TRANSACTIONS,
+        _closes(),
+        hole,
+        splits=SPLITS,
+        currencies=CURRENCIES,
+        until=UNTIL,
+    )
+    assert curve["fx_max_staleness_days"] == 3
+    # La courbe garde tous ses points : un taux reporté n'en supprime aucun.
+    assert curve["sessions"] == 123
+    point = next(p for p in curve["points"] if p["date"] == "2026-06-19")
+    assert point["value_eur"] is not None
+
+
+def test_the_lookup_never_takes_a_rate_from_the_future():
+    """Recherche vers l'ARRIÈRE uniquement — l'invariant de la PR #40.
+
+    Un taux postérieur au point n'a pas pu servir à le convertir. « Le plus
+    proche dans les deux sens » ne serait pas imprécis, il serait faux.
+
+    Le montage : un seul taux, POSTÉRIEUR au flux. Une recherche
+    bidirectionnelle l'attraperait et vaudrait la ligne ; la recherche arrière
+    ne trouve rien, et la ligne USD sort non valorisée.
+    """
+    txs = [
+        {
+            "id": 1, "date": "2026-01-05", "transaction_type": "BUY",
+            "ticker": "EOG", "quantity": 1.0, "unit_price": 100.0,
+            "currency": "USD", "fees": 0.0, "fx_rate_to_eur": 0.9,
+        }
+    ]
+    closes = {"EOG": {date(2026, 1, 5): 100.0, date(2026, 1, 6): 101.0}}
+    future_only = {date(2026, 1, 7): 1.10}
+
+    curve = build_history(
+        txs, closes, future_only, currencies={"EOG": "USD"}, until=date(2026, 1, 6)
+    )
+    assert curve["unavailable_reason"] is None
+    for point in curve["points"]:
+        assert point["unpriced_lines"] == ["EOG"]
+        assert point["value_eur"] is None
+        assert point["complete"] is False
+    # Aucun taux n'a servi : `null`, et surtout pas `0`.
+    assert curve["fx_max_staleness_days"] is None
+
+
+def test_an_all_euro_portfolio_has_no_staleness_rather_than_zero():
+    """`null` et non `0` : aucun taux n'a servi.
+
+    `0` dirait « un taux a servi, et il était du jour même ». Sur un
+    portefeuille en euros c'est une affirmation sur un change qui n'a jamais eu
+    lieu — la doctrine `null ≠ 0`, appliquée à un champ de fraîcheur.
+    """
+    txs = [t for t in TRANSACTIONS if t["ticker"] == "AIXA"]
+    assert txs and all(t["currency"] == "EUR" for t in txs)
+
+    curve = build_history(
+        txs,
+        {"AIXA": _closes()["AIXA"]},
+        _fx(),
+        splits=SPLITS,
+        currencies={"AIXA": "EUR"},
+        until=UNTIL,
+    )
+    assert curve["sessions"] > 100
+    assert curve["points"][-1]["value_eur"] is not None
+    assert curve["fx_max_staleness_days"] is None
+
+
+def test_the_fx_fields_survive_an_empty_curve():
+    """Un champ qui apparaît et disparaît force à tester sa présence.
+
+    C'est là que naissent les `?? 0` que ce chantier passe son temps à
+    retirer. Les trois champs sont donc à la racine du payload dans TOUS les
+    cas, y compris quand il n'y a rien à tracer.
+    """
+    service, _ = _service()
+    payload = run(service.get_portfolio_history(_FakeDB([]), until=UNTIL))
+
+    assert payload["points"] == []
+    assert payload["unavailable_reason"] == "no_transaction"
+    assert payload["fx_source"] == "yfinance"
+    assert payload["fx_rule"] == FX_RULE
+    assert payload["fx_max_staleness_days"] is None
 
 
 # --- Piège n°1 : les splits -------------------------------------------------

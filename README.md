@@ -39,6 +39,7 @@ app/
 | `DATABASE_URL` | Postgres, module portfolio + univers | non (seuls les endpoints portfolio tombent) |
 | `FINTERMINAL_API_KEY` | Clé partagée d'accès, en-tête `X-FinTerminal-Key` | non (contrôle désactivé si absente) |
 | `CORS_ALLOWED_ORIGINS` | Origines autorisées, séparées par des virgules | non (défauts d'`app/config.py`) |
+| `TEST_DATABASE_URL` | Postgres **jetable** pour les tests qui écrivent | non (les tests concernés se skippent) |
 
 L'application démarre même si toutes les variables sont absentes.
 
@@ -207,6 +208,37 @@ cp .env.example .env
 # remplir .env
 uvicorn app.main:app --reload
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -m "not network"
+```
+
+### `TEST_DATABASE_URL` — obligatoire pour les tests qui ÉCRIVENT
+
+`tests/test_universe_endpoints.py` charge une fixture réelle dans un schéma
+Postgres dédié : il exécute `CREATE SCHEMA` puis `DROP SCHEMA ... CASCADE`. Le
+schéma isole le contenu — **il n'isole pas le serveur**. Sans variable dédiée,
+ce DDL partait sur la base que `DATABASE_URL` désigne, c'est-à-dire la
+production, celle qui porte `transactions`, la seule table non reconstructible
+du dépôt.
+
+Le module n'accepte donc que `TEST_DATABASE_URL`, ou un `DATABASE_URL` dont
+l'hôte est **local**. Sur tout autre hôte il se **skippe** avec sa raison
+plutôt que d'écrire.
+
+```bash
+docker run --rm -d -p 5433:5432 -e POSTGRES_PASSWORD=test \
+    --name ft-test postgres:16
+export TEST_DATABASE_URL="postgresql://postgres:test@localhost:5433/postgres"
+python -m pytest tests/test_universe_endpoints.py
+```
+
+Poser `TEST_DATABASE_URL` sur un hôte Railway **lève** au lieu de skipper : une
+variable remplie à la main est une intention, et l'intention la plus fréquente
+y serait un copier-coller de l'URL de production.
 
 ## Déploiement
 

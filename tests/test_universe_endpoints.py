@@ -6,13 +6,45 @@ donc le vrai SQL, avec le vrai moteur — la table `universe` de production n'es
 jamais lue ni écrite. Le schéma est traduit via `schema_translate_map`, et le
 moteur de test utilise NullPool car setup, requêtes et teardown tournent dans
 des boucles asyncio distinctes.
+
+## Ce module ÉCRIT et SUPPRIME. Il lui faut sa propre base.
+
+« La table `universe` de production n'est jamais lue ni écrite » est vrai, et
+c'était insuffisant : le module exécute `CREATE SCHEMA` puis
+`DROP SCHEMA ... CASCADE` **sur la base que `DATABASE_URL` désigne**. Tant que
+cette variable pointe la production — et sur ce poste elle pointait
+`switchyard.proxy.rlwy.net`, base `railway` — la suite de tests par défaut
+émettait un DDL destructeur sur la base qui porte `transactions`, la **seule
+table non reconstructible du dépôt**.
+
+Le schéma isole le CONTENU. Il n'isole ni la connexion, ni le serveur, ni la
+personne qui se trompera un jour de nom de schéma. Un `DROP SCHEMA` mal ciblé
+n'a pas de `rollback`.
+
+**Variable attendue : `TEST_DATABASE_URL`.** Elle désigne un Postgres jetable :
+
+    docker run --rm -d -p 5433:5432 -e POSTGRES_PASSWORD=test \
+        --name ft-test postgres:16
+    export TEST_DATABASE_URL="postgresql://postgres:test@localhost:5433/postgres"
+    python -m pytest tests/test_universe_endpoints.py
+
+Sans elle, le module retombe sur `DATABASE_URL` **et n'accepte que les hôtes
+locaux** ; sur tout autre hôte il se SKIPPE avec sa raison. Le skip est
+délibéré : un `fail` annoncerait une régression là où il n'y en a pas, et un
+run silencieux annoncerait un vert qui n'a rien exercé. Un skip se voit dans le
+récapitulatif et ne prétend rien.
+
+Poser `TEST_DATABASE_URL` sur un hôte de production ne skippe pas : ça **lève**.
+Une variable remplie à la main est une intention, pas un défaut.
 """
 
 from __future__ import annotations
 
 import asyncio
+import os
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 from fastapi.testclient import TestClient
@@ -76,14 +108,158 @@ def metric_fixture_rows() -> list[dict]:
     ]
 
 
-def make_engine():
-    if app_engine is None:
+# La variable à poser pour faire tourner ce module. Documentée dans le
+# docstring, nommée dans chaque message de refus — un garde-fou qui ne dit pas
+# comment le satisfaire finit contourné en le supprimant.
+TEST_DB_ENV = "TEST_DATABASE_URL"
+
+# Hôtes acceptés en repli sur `DATABASE_URL`. **Liste blanche, pas liste
+# noire** : énumérer les suffixes des hébergeurs connus (`rlwy.net`,
+# `railway.app`, `neon.tech`, `supabase.co`...) laisserait passer le prochain.
+# Ce qui est sûr, c'est une base qui tourne sur la machine du test.
+_LOCAL_HOSTS = frozenset(
+    {"localhost", "127.0.0.1", "::1", "0.0.0.0", "host.docker.internal"}
+)
+
+# Hôtes explicitement nommés production. Redondant avec la liste blanche dans
+# le cas du repli ; il sert quand quelqu'un pose `TEST_DATABASE_URL` lui-même,
+# où seule une interdiction nommée peut arrêter un copier-coller de l'URL
+# Railway.
+_PRODUCTION_HOST_MARKERS = ("rlwy.net", "railway.app", "railway.internal")
+
+
+def _host_of(url: object) -> str:
+    """Hôte d'une URL de base, en minuscules. Jamais l'URL elle-même.
+
+    Les messages de refus ne portent QUE l'hôte : une URL Postgres complète
+    contient le mot de passe, et un garde-fou qui fait fuiter un secret dans
+    une sortie de test est un défaut de plus, pas de moins.
+    """
+    return (urlsplit(str(url)).hostname or "").lower()
+
+
+def refuse_if_production(url: object, *, source: str) -> None:
+    """Lève si `url` désigne un hôte de production. Ne rend rien.
+
+    Appelée AVANT toute connexion : le module exécute `CREATE SCHEMA` puis
+    `DROP SCHEMA ... CASCADE`, et un DDL destructeur ne se vérifie pas après
+    coup.
+    """
+    host = _host_of(url)
+    if any(marker in host for marker in _PRODUCTION_HOST_MARKERS):
         raise RuntimeError(
-            "DATABASE_URL absente : les tests d'endpoints universe ont besoin "
-            "d'un Postgres (schéma de test isolé, la prod n'est pas touchée)"
+            f"{source} désigne un hôte de PRODUCTION ({host}). Ce module "
+            f"exécute CREATE SCHEMA puis DROP SCHEMA {SCHEMA} CASCADE : il lui "
+            f"faut une base jetable. Poser {TEST_DB_ENV} sur un Postgres local."
         )
+
+
+def make_engine():
+    """Moteur de test, sur une base qui n'est PAS la production.
+
+    Ordre de résolution, délibéré :
+
+    1. `TEST_DATABASE_URL` si elle est posée — une variable remplie à la main
+       est une intention. Elle est quand même refusée sur un hôte Railway :
+       l'intention la plus fréquente y est un copier-coller.
+    2. `DATABASE_URL` **uniquement si son hôte est local**. Tout autre hôte
+       skippe le module ; c'est le cas nominal sur un poste branché sur la
+       prod, et le run par défaut cesse d'y écrire.
+    """
+    configured = os.getenv(TEST_DB_ENV, "").strip()
+    if configured:
+        refuse_if_production(configured, source=TEST_DB_ENV)
+        return create_async_engine(
+            configured.replace("postgresql://", "postgresql+asyncpg://", 1),
+            poolclass=NullPool,
+        ).execution_options(schema_translate_map={None: SCHEMA})
+
+    if app_engine is None:
+        pytest.skip(
+            f"Aucune base de test : poser {TEST_DB_ENV} (Postgres jetable) ou "
+            "DATABASE_URL sur un Postgres local.",
+            allow_module_level=True,
+        )
+
+    host = _host_of(app_engine.url)
+    if host not in _LOCAL_HOSTS:
+        # SKIP et non FAIL : rien n'est cassé, c'est la base sûre qui manque.
+        # Un `fail` annoncerait une régression inexistante ; un run silencieux
+        # annoncerait un vert qui n'a rien exercé.
+        pytest.skip(
+            f"DATABASE_URL pointe {host or 'un hôte inconnu'}, hors machine "
+            f"locale. Ce module exécute CREATE SCHEMA puis DROP SCHEMA "
+            f"{SCHEMA} CASCADE et refuse de le faire ailleurs que sur une base "
+            f"jetable — poser {TEST_DB_ENV}.",
+            allow_module_level=True,
+        )
+
+    refuse_if_production(app_engine.url, source="DATABASE_URL")
     return create_async_engine(app_engine.url, poolclass=NullPool).execution_options(
         schema_translate_map={None: SCHEMA}
+    )
+
+
+# --- Le garde-fou lui-même -------------------------------------------------
+#
+# Ces trois tests n'appellent PAS `make_engine` et ne touchent donc aucune
+# base : ils tournent même quand le reste du module se skippe. C'est le point —
+# un garde-fou dont la vérification serait skippée avec ce qu'il protège ne
+# vérifierait rien.
+
+
+def test_a_railway_host_is_refused_before_any_connection():
+    """L'URL réellement configurée sur ce poste, refusée.
+
+    `switchyard.proxy.rlwy.net` est la base `railway` de production : celle qui
+    porte `transactions`. Le module y émettait `CREATE SCHEMA` puis
+    `DROP SCHEMA ... CASCADE` à chaque `pytest` sans argument.
+    """
+    with pytest.raises(RuntimeError) as excinfo:
+        refuse_if_production(
+            "postgresql://user:s3cr3t@switchyard.proxy.rlwy.net:28575/railway",
+            source="DATABASE_URL",
+        )
+    assert "PRODUCTION" in str(excinfo.value)
+
+
+def test_the_refusal_names_the_variable_and_never_leaks_the_password():
+    """Deux exigences opposées dans un même message.
+
+    Il doit dire comment le satisfaire — sans quoi il finit supprimé plutôt que
+    respecté — et ne rien laisser fuiter. Une URL Postgres complète porte le
+    mot de passe, et un garde-fou qui l'écrit dans une sortie de test est un
+    défaut de plus, pas de moins.
+    """
+    with pytest.raises(RuntimeError) as excinfo:
+        refuse_if_production(
+            "postgresql://user:s3cr3t@containers.railway.app:5432/railway",
+            source=TEST_DB_ENV,
+        )
+    message = str(excinfo.value)
+    assert TEST_DB_ENV in message
+    assert "s3cr3t" not in message
+    assert "user" not in message
+    # L'hôte, lui, est nommé : sans lui le message ne dit pas ce qu'il a refusé.
+    assert "containers.railway.app" in message
+
+
+def test_a_local_host_passes_and_the_guard_is_a_whitelist():
+    """Contrôle positif, et la raison du choix liste blanche.
+
+    Une base locale passe. Un hébergeur qui n'est dans aucune liste — ici un
+    Neon fictif — ne passe PAS le repli sur `DATABASE_URL`, alors qu'aucun
+    marqueur ne le nomme : c'est `_LOCAL_HOSTS` qui l'arrête, pas
+    `_PRODUCTION_HOST_MARKERS`. Énumérer les hébergeurs laisserait passer le
+    prochain.
+    """
+    refuse_if_production("postgresql://postgres:test@localhost:5433/postgres",
+                         source=TEST_DB_ENV)
+    assert "localhost" in _LOCAL_HOSTS
+    assert "ep-cool-name.eu-central-1.aws.neon.tech" not in _LOCAL_HOSTS
+    assert not any(
+        m in "ep-cool-name.eu-central-1.aws.neon.tech"
+        for m in _PRODUCTION_HOST_MARKERS
     )
 
 

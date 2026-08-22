@@ -574,6 +574,37 @@ plus de cette réponse ; la cohérence de la table, si.
 Journal des vérifications de production, un bloc par merge. Chaque bloc porte
 les **valeurs réellement lues**, jamais « conforme ».
 
+### 7.0 Procédure — à lire AVANT de merger quoi que ce soit
+
+**Le merge est lancé par Daoudi, jamais par l'agent.** Et sur une chaîne de PR,
+la commande n'est pas indifférente :
+
+```bash
+gh pr merge <n> --squash          # SANS --delete-branch
+```
+
+**`--delete-branch` ferme automatiquement la PR suivante de la chaîne.**
+Supprimer la branche qui sert de base à la PR N+1 la clôt côté GitHub, en
+silence : rien dans la sortie de `gh pr merge` ne l'annonce, et la PR fermée
+garde ses commits — l'erreur ne se voit qu'en listant les PR ouvertes. C'est
+exactement ce qui est arrivé à la **PR #35 le 20/08/2026**.
+
+Les branches `feat/portfolio-fees-currency-concentration` →
+`feat/portfolio-benchmark` (#66 à #70) et
+`fix/universe-tests-refuse-prod-database` sont donc **conservées jusqu'au merge
+vérifié de #71**.
+
+**Contrôle après CHAQUE merge de la chaîne**, pas seulement après le premier :
+
+```bash
+gh pr list --state open --json number,headRefName,baseRefName
+```
+
+La PR suivante doit être **ouverte** et **reciblée sur `main`**. Fermée, ou
+sans base : **STOP, rapport, ne rien rouvrir** — rouvrir masquerait la cause.
+
+Ordre de merge : **#72**, puis 66 → 67 → 68 → 69 → 70 → 71.
+
 ### 7.1 #72 — ARRÊT : la PR n'est pas mergée
 
 La vérification a été demandée « après merge de #72 ». **#72 est toujours
@@ -689,7 +720,70 @@ Ce qu'il faudrait pour la produire : un Postgres jetable, par exemple
 `docker run --rm -d -p 5433:5432 -e POSTGRES_PASSWORD=test postgres:16`, puis
 la commande du README. À faire sur un poste qui a Docker, ou en CI.
 
+#### Second constat, 21:57 UTC — toujours pas mergée
+
+La reprise d'étape 1 a été demandée une seconde fois, « #72 est mergée par
+Daoudi ». Les quatre mêmes contrôles rendent les mêmes réponses :
+
+```
+gh pr view 72        -> state=OPEN  mergedAt=null  commit=none
+gh api branches/main -> 6d3daad1  ... (#65)
+git show origin/main:tests/test_universe_endpoints.py | grep -c TEST_DATABASE_URL
+                     -> 0
+git ls-tree -r origin/main | grep -c bloc_c_corrections
+                     -> 0
+```
+
+`git fetch --all --prune` passé avant, donc ce n'est pas une vue locale
+périmée ; et `gh api` interroge l'API en direct.
+
+**Rien ne bloque le merge — il n'a simplement pas été lancé.** Le diagnostic
+complet de la PR l'établit :
+
+```
+state=OPEN   isDraft=false   reviewDecision=""
+mergeable=MERGEABLE          mergeStateStatus=CLEAN
+base=main    head=fix/universe-tests-refuse-prod-database
+updatedAt=2026-08-22T21:39:53Z
+```
+
+`CLEAN` signifie qu'aucun conflit, aucune vérification requise, aucune revue en
+attente ne s'y oppose : `gh pr merge 72 --squash` aboutirait immédiatement.
+Et `updatedAt` correspond au **dernier commit poussé par l'agent** (`6c03a68`,
+l'ouverture de ce journal), pas à une opération de merge.
+
+Les sept PR sont toujours ouvertes et la chaîne est intacte :
+
+```
+#66  feat/portfolio-fees-currency-concentration -> main   MERGEABLE
+#67  feat/portfolio-xirr                        -> #66
+#68  feat/portfolio-dividends                   -> #67
+#69  feat/portfolio-history                     -> #68
+#70  feat/portfolio-benchmark                   -> #69
+#71  feat/portfolio-cash                        -> #70
+#72  fix/universe-tests-refuse-prod-database     -> main   MERGEABLE
+```
+
+*(Les `mergeable=UNKNOWN` sur #67 à #71 sont normaux : GitHub ne calcule l'état
+d'une PR que lorsque sa base est stable — il se résoudra à chaque reciblage.)*
+
+**Production, relevé à 21:56:58 UTC** — liveness seule, encore une fois :
+
+```
+GET /health        HTTP 200  0,078 s   {"status":"healthy"}
+GET /api/v1/health HTTP 200            db.postgres_connected=true
+                                       cache.redis_connected=true
+                                       timestamp 2026-08-22T21:56:58.127729+00:00
+```
+
+**L'étape 1 (b) n'est pas rejouée, et c'est délibéré.** Elle a été vérifiée
+conforme à 21:36 UTC dans cette même session — 26 lignes, ids 1..16 et 18..27,
+`#27` du 2026-08-05, quatre quantités exactes. Depuis, aucun déploiement n'a eu
+lieu et aucune écriture n'a été faite. La rejouer produirait le même relevé
+sans rien valider de plus ; elle sera rejouée **comme porte d'entrée** de
+l'étape 2, une fois un merge réellement constaté.
+
 #### Suite
 
 À reprendre à l'étape 1 dès que `origin/main` porte #72. Rien à corriger d'ici
-là : les sept branches sont poussées et à jour.
+là : les sept branches sont poussées et à jour, et #72 est `MERGEABLE / CLEAN`.

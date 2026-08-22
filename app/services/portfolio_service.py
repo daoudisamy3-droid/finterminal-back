@@ -23,6 +23,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import CACHE_TTL
 from app.db.models import Transaction
 from app.services.dividend_reconciliation import (
+    DETACHMENT_STATUS_VALUES,
+    DIVIDENDS_STATUS_VALUES,
     PAYMENT_WINDOW_DAYS,
     STATUS_NONE_DETACHED,
     STATUS_UNKNOWN,
@@ -919,7 +921,10 @@ class PortfolioService:
         # totaux servent juste au-dessus, jamais un total recalculé à part.
         # Sans valorisation (aucune ligne priceable), il n'y a pas de flux
         # terminal, donc pas de racine : `null` avec sa raison.
-        flows, flow_reason = portfolio_cash_flows(transactions)
+        flows, flow_reason, without_ncf = portfolio_cash_flows(transactions)
+        # Compté AVANT l'ajout de la valeur terminale : celle-ci n'est pas un
+        # montant reconstruit depuis une transaction, c'est la valorisation.
+        reconstructed = len(flows)
         if flow_reason is not None:
             xirr_block = {
                 "xirr": None,
@@ -956,7 +961,15 @@ class PortfolioService:
                 terminal = 0.0
             if flows:
                 flows = flows + [(as_of_day, terminal)]
-            xirr_block = build_xirr_payload(flows, valuation_date=as_of_day)
+            xirr_block = build_xirr_payload(
+                flows,
+                valuation_date=as_of_day,
+                # TOUS les montants sont reconstruits, par politique : le
+                # champ dit que la politique est appliquée, l'autre qu'elle est
+                # nécessaire.
+                amounts_reconstructed=reconstructed,
+                amounts_without_net_cash_flow=without_ncf,
+            )
             if not flows:
                 xirr_block["xirr_unavailable_reason"] = REASON_NO_CASH_FLOW
         totals.update(xirr_block)
@@ -967,8 +980,8 @@ class PortfolioService:
         # mois. Le détail par devise est la seule forme honnête d'un total qui
         # mélange USD et EUR.
         missing_by_currency: dict[str, float] = defaultdict(float)
-        not_due_by_currency: dict[str, float] = defaultdict(float)
-        detachments = matched = missing = not_due = 0
+        pending_by_currency: dict[str, float] = defaultdict(float)
+        detachments = matched = missing = pending = 0
         lines_missing: list[str] = []
         lines_unknown: list[str] = []
         currency_of = {
@@ -983,30 +996,36 @@ class PortfolioService:
             detachments += rec["detachments_count"]
             matched += rec["matched_count"]
             missing += rec["missing_count"]
-            not_due += rec["not_due_count"]
+            pending += rec["pending_count"]
             if rec["missing_count"]:
                 lines_missing.append(ticker)
             for row in rec["detachments"]:
                 if row["status"] == "missing":
                     missing_by_currency[currency] += row["gross_due_native"]
-                elif row["status"] == "not_due":
-                    not_due_by_currency[currency] += row["gross_due_native"]
+                elif row["status"] == "pending":
+                    pending_by_currency[currency] += row["gross_due_native"]
 
         totals["dividends_reconciliation"] = {
             "detachments": detachments,
             "matched": matched,
             "missing": missing,
-            "not_due": not_due,
+            "pending": pending,
             "lines_with_missing": lines_missing,
             "lines_unresolved": lines_unknown,
             "missing_gross_by_currency": dict(missing_by_currency),
-            "not_due_gross_by_currency": dict(not_due_by_currency),
+            "pending_gross_by_currency": dict(pending_by_currency),
             # Le prix de l'honnêteté, écrit dans le payload : un détachement de
             # moins de 60 jours sans saisie est « non échu », pas « manquant ».
             # Un oubli réel reste donc invisible deux mois — l'alternative,
             # crier au bout d'une semaine, produirait une alerte fausse sur
             # chaque dividende en cours de règlement.
             "payment_window_days": PAYMENT_WINDOW_DAYS,
+            # Les états ÉNUMÉRÉS, servis avec le payload. Un consommateur qui
+            # devrait inférer l'état depuis la valeur (`null` ? `0.0` ?)
+            # referait le raisonnement que ce chantier supprime — et le ferait
+            # faux, puisque `null` couvre DEUX cas très différents.
+            "dividends_status_values": dict(DIVIDENDS_STATUS_VALUES),
+            "detachment_status_values": dict(DETACHMENT_STATUS_VALUES),
             "note": (
                 "Les montants saisis sont NETS de retenue à la source ; le "
                 "rapprochement sert le brut dû et le net saisi côte à côte et "

@@ -442,6 +442,60 @@ def test_the_service_asks_for_the_unadjusted_series():
     assert payload["price_series"] == "close_split_adjusted_only"
 
 
+def test_RIO_on_2026_03_05_is_93_37_and_never_88_88():
+    """Le contrôle nominal du choix de série, sur la clôture que le SERVICE
+    consomme réellement.
+
+    Ce n'est pas une assertion sur la fixture : le test rejoue l'appel du
+    service, récupère la série qu'il a effectivement demandée, et lit la
+    clôture RIO du 2026-03-05 dans CE flux-là.
+
+    | | |
+    |---|---|
+    | clôture réellement cotée | **93,37** |
+    | clôture rétro-ajustée des dividendes | 88,88 |
+    | prix de transaction saisi ce jour-là | 93,44 |
+
+    Le second passe **sous ce qui a été payé**. Et il ne déforme pas le dernier
+    point de la courbe : une vérification qui compare la fin à `/summary` le
+    laisserait passer intégralement. C'est pour ça que celui-ci regarde un
+    point du MILIEU, sur la ligne qui distribue le plus.
+    """
+    service, yfinance = _service()
+    run(service.get_portfolio_history(_FakeDB(TRANSACTIONS), until=UNTIL))
+
+    asked = [call for call in yfinance.history_calls if call[0] == "RIO"]
+    assert asked, "le service n'a pas demandé la série RIO"
+    symbol, period, auto_adjust = asked[0]
+    assert auto_adjust is False
+
+    served = run(
+        yfinance.get_history(symbol, period=period, interval="1d", auto_adjust=False)
+    )
+    closes = parse_closes(served)
+    close = closes[date(2026, 3, 5)]
+    assert round(close, 2) == 93.37
+    assert round(close, 2) != 88.88
+
+    # La variante fautive existe bien dans la fixture : sans ça, le test
+    # passerait aussi sur une fixture qui n'aurait jamais porté que la bonne
+    # série, et ne vérifierait donc rien.
+    adjusted = parse_closes(
+        run(yfinance.get_history(symbol, period=period, interval="1d"))
+    )[date(2026, 3, 5)]
+    assert round(adjusted, 2) == 88.88
+    assert close - adjusted > 4.0
+
+    # Et la clôture retenue encadre le prix réellement payé, à 7 centimes.
+    paid = next(
+        t["unit_price"]
+        for t in TRANSACTIONS
+        if t["ticker"] == "RIO" and t["date"] == "2026-03-05"
+    )
+    assert paid == 93.44
+    assert abs(close - paid) < 0.10
+
+
 def test_the_payload_names_its_calendar_rule_instead_of_leaving_it_deduced():
     """Trois choix écrits dans la réponse, comme `fx_source` et
     `weights_priced_at` le sont déjà ailleurs."""

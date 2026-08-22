@@ -362,9 +362,13 @@ merge, pour que chaque branche reste verte seule.
 | #66 | `feat/portfolio-fees-currency-concentration` | `main` | 998 passed |
 | #67 | `feat/portfolio-xirr` | #66 | **1 025 passed** |
 | #68 | `feat/portfolio-dividends` | #67 | **1 046 passed** |
-| #69 | `feat/portfolio-history` | #68 | **1 065 passed** |
-| #70 | `feat/portfolio-benchmark` | #69 | **1 087 passed** |
-| #71 | `feat/portfolio-cash` | #70 | **1 101 passed** |
+| #69 | `feat/portfolio-history` | #68 | **1 070 passed** |
+| #70 | `feat/portfolio-benchmark` | #69 | **1 092 passed**, + 3 `network` |
+| #71 | `feat/portfolio-cash` | #70 | **1 106 passed**, + 3 `network` |
+
+Comptes de la **seconde passe**, après propagation. Les trois tests `network`
+de #70 sont déselectionnés par `-m "not network"` et ont été exécutés à part,
+contre la source réelle : **3 passed**.
 
 **Ordre de merge recommandé : #72 d'abord**, puis 66 → 67 → 68 → 69 → 70 → 71.
 GitHub recible automatiquement la PR suivante à chaque merge.
@@ -411,3 +415,154 @@ ce fichier. Ils sont donc écrits ici après coup, dans un commit de
 documentation distinct sur la branche de #72. C'est un commit de plus que les
 trois annoncés, et il est assumé : l'alternative aurait été d'écrire le rapport
 avant de faire le travail.
+
+### 5.2 Branche de #70 — la ligne de cotation du benchmark, contre la source
+
+`app/config_portfolio.py` déclare `{"symbol": "ISDW.L", "currency": "USD"}`.
+**Cette devise n'est pas une préférence : c'est le diviseur de chaque flux
+rejoué.** Si iShares recotait la ligne, ou si yfinance rattachait le symbole à
+une autre ligne du même fonds, la simulation **continuerait de tourner** et
+rendrait un benchmark faux d'un facteur ~100 sans rien signaler — le taux servi
+resterait un pourcentage d'allure normale.
+
+Ce n'est pas une inquiétude théorique. Mesuré le 2026-08-22 contre la source
+réelle :
+
+```
+ISDW.L   currency: USD   exchange: LSE   quoteType: ETF
+         shortName: ISHARES II PLC ISHRS MSCI WRLD ...
+ISWD.L   currency: GBp   exchange: LSE   quoteType: ETF
+         shortName: ISHARES II PLC ISHRS MSCI WRLD ...
+SPUS     currency: USD   exchange: PCX   quoteType: ETF
+```
+
+**Même fonds, même nom, même place, deux devises** — et les deux symboles
+diffèrent d'une transposition de lettres. C'est exactement le piège du §3.4, et
+c'est aussi ce qui rendait l'amendement de D6 nécessaire.
+
+**Ce que le test compare, et ce qu'il refuse de comparer.** Il lit
+`info["currency"]` chez la source et le confronte à
+`PORTFOLIO_BENCHMARK["currency"]` — **jamais à une constante `"USD"` écrite
+dans le test**. Un test qui réaffirmerait `"USD"` des deux côtés ne détecterait
+rien : c'est le rapprochement source ↔ configuration qui porte l'information.
+
+Trois tests, `tests/test_portfolio_benchmark_network.py`, module `network`
+selon la convention du dépôt (fichier `*_network.py`, `pytestmark` au niveau
+module, déselectionné par `-m "not network"`). Aucun mock : ces tests ne
+vérifient pas un calcul, ils vérifient une **hypothèse sur le monde
+extérieur**.
+
+1. La devise servie par la source **égale celle déclarée**, et la déclarée est
+   dans `BENCHMARK_SUPPORTED_CURRENCIES` — une config cohérente avec la source
+   mais inconvertible serait un second défaut.
+2. La ligne en pence **diffère toujours** de la ligne retenue. Le test assert
+   la DIFFÉRENCE, pas `"GBp"` : le jour où iShares les alignerait, le piège
+   disparaîtrait et ce test tomberait — ce qui est l'information utile, pas une
+   régression.
+3. Le simulateur **refuse** la devise que la source annonce pour la ligne en
+   pence. Sans ce chaînon on aurait d'un côté une mesure, de l'autre une garde,
+   et aucune preuve qu'elles parlent de la même chose.
+
+`tests/test_portfolio_benchmark_network.py` : **3 passed** contre la source
+réelle. Suite hors réseau sur la branche : **1 092 passed**.
+
+### 5.3 Branche de #69 — la règle de change et son ancienneté, servies
+
+« Data age always visible » est une règle du projet, et
+`/portfolio/history` était le seul payload à ne pas l'honorer. `/summary` porte
+`fx_as_of` ; `/risk` porte un `fx_as_of` borné par sa séance de référence
+(PR #40). **La courbe, elle, a un taux PAR POINT** : il n'y a pas un instant
+unique à nommer. Ce qui en tient lieu est le **pire écart**.
+
+Trois champs à la RACINE du payload, présents dans **tous** les cas, y compris
+sur une courbe vide :
+
+```
+fx_source              "yfinance"
+fx_rule                "backward_lookup"
+fx_max_staleness_days  0
+```
+
+Un champ qui apparaît et disparaît force le consommateur à tester sa présence
+avant sa valeur, et c'est précisément là que naissent les `?? 0` que ce
+chantier passe son temps à retirer.
+
+**La règle était déjà appliquée ; ce qui manquait était de pouvoir la
+vérifier.** `_carry` ne regarde que le passé — c'est l'invariant de la PR #40,
+« un payload ne peut pas dater sa conversion après sa propre séance de
+référence », et la recherche est unidirectionnelle parce qu'un taux postérieur
+au point **n'a pas pu** le convertir : « le plus proche dans les deux sens » ne
+serait pas imprécis, il serait faux.
+
+**La mesure : 0.** La série `EURUSD=X` couvre chacune des 123 séances de la
+fenêtre, jours fériés d'une place inclus quand l'autre cote encore. Aucun point
+n'est donc converti par un taux plus vieux que lui.
+
+**`0` n'est pas `null`, et la distinction porte quelque chose :** `0` dit
+« un taux a servi, et il était du jour même » ; `null` dit « aucun taux n'a
+servi ». Un portefeuille intégralement en euros rend `null` — `0` y affirmerait
+la fraîcheur d'un change qui n'a jamais eu lieu.
+
+Cinq tests, aucun mock. Les deux qui portent :
+
+- **Trou de trois jours calendaires** dans la série de change autour d'une
+  séance valorisée (17, 18 et 19 juin retirés ; le point du 19 retombe sur le
+  taux du 16) : le champ passe de **0 à 3**, et la courbe garde ses 123 points.
+  Sans ce test, `0` serait indiscernable d'une constante.
+- **Un taux qui n'existe qu'APRÈS le flux.** Une recherche bidirectionnelle
+  l'attraperait et valoriserait la ligne ; la recherche arrière ne trouve rien,
+  la ligne USD sort dans `unpriced_lines`, et l'ancienneté reste `null`. C'est
+  la démonstration directe de l'invariant #40.
+
+La description de l'outil MCP porte la même garantie, **y compris que `0` et
+`null` ne disent pas la même chose** — les descriptions d'outils sont des
+garanties dans ce dépôt, pas de la documentation.
+
+`tests/test_portfolio_history.py` : **24 passed**. Suite hors réseau sur la
+branche : **1 070 passed**.
+
+---
+
+## 6. CONSTAT — `net_cash_flow` n'est ni obligatoire ni calculé
+
+**Rien n'a été modifié.** Ce constat répond à la question posée et s'arrête là.
+
+`app/routes/portfolio.py:116` :
+
+```python
+# Seul champ dont le signe est libre : négatif à l'achat, positif à la
+# vente et au dividende. Le contraindre reviendrait à dupliquer le sens.
+net_cash_flow: float | None = None
+```
+
+**Optionnel, et jamais calculé.** Le validateur de modèle ne l'exige que dans
+deux cas, tous deux hors `BUY`/`SELL` :
+
+- `DEPOSIT` — lignes **204-213** : exigé, et strictement positif (« un retrait
+  n'est pas un versement négatif »).
+- `DIVIDEND` — ligne **235** : exigé, ou bien `dividend_amount`.
+
+Pour `BUY` et `SELL`, le validateur n'exige que `quantity` et `unit_price`
+(lignes 227-234). `_resolved_fields` écrit ensuite la colonne **telle quelle**
+(ligne 342) : aucune reconstruction à l'écriture.
+
+**Ce que ça explique.** Les quatre transactions à `net_cash_flow: null` — #16
+(TMDX), #18 (VOXR), #21 et #22 (les deux ventes VOXR) — ont toutes été
+**créées le 2026-08-22**, par l'écran de saisie. Les quinze lignes issues de
+l'import Excel (créées le 2026-05-28) portent toutes la colonne. Ce n'est donc
+pas un défaut de saisie ponctuel : c'est un chemin d'écriture qui ne remplit
+pas un champ que l'autre remplissait.
+
+**Conséquence, déjà couverte.** C'est pour cette raison que le XIRR
+reconstruit chaque montant depuis `quantity × unit_price ± frais` au lieu de
+lire la colonne, et que `xirr_amounts_without_net_cash_flow` sert le compte —
+**4**. Lire la colonne ferait disparaître quatre flux du calcul, dont l'achat
+de la plus grosse ligne du portefeuille, et le taux resterait un nombre
+d'apparence normale.
+
+**Ce qui reste ouvert, et que je ne tranche pas :** faut-il que
+`_resolved_fields` calcule `net_cash_flow` pour `BUY`/`SELL` quand il est
+absent ? Deux lectures s'opposent — une colonne dérivable ne devrait pas être
+stockée (elle peut diverger de ses composantes), ou une colonne présente sur
+15 lignes sur 26 est pire qu'une colonne absente partout. Le calcul ne dépend
+plus de cette réponse ; la cohérence de la table, si.

@@ -20,7 +20,7 @@ import logging
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -33,6 +33,8 @@ from app.models.universe import (
     MARKET_CAP_ORDER,
     SCREENER_DEFAULT_LIMIT,
     SCREENER_MAX_LIMIT,
+    SEARCH_MAX_LENGTH,
+    SECONDARY_VENUE_MICS,
     SYMBOL_ORDER,
     UNIVERSE_SOURCE,
     WHITELIST_MIC_US,
@@ -169,6 +171,73 @@ _METRIC_BOUNDS: dict[str, tuple[Any, str]] = {
 }
 
 
+def _escape_like(term: str) -> str:
+    """Neutralise `%`, `_` et `\\` — sinon l'utilisateur pilote le motif SQL.
+
+    Un `%` saisi dans la barre de recherche ne doit pas devenir un joker : il
+    ferait rendre l'univers entier pour un caractère. Ce n'est pas une faille
+    d'injection (SQLAlchemy paramètre la valeur), c'est un joker involontaire.
+    """
+    return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def build_search_filter(q: str | None) -> list[ColumnElement[bool]]:
+    """Le symbole OU le nom contient le terme. Casse indifférente.
+
+    `ILIKE '%terme%'` et non `= terme` : on cherche « aixtron » autant que
+    « AIXA », et un porteur qui tape le début d'un nom doit trouver. C'est un
+    parcours séquentiel sur `name`, qui n'est pas indexé — assumé et mesuré,
+    cf. la note de latence dans la PR.
+    """
+    term = (q or "").strip()
+    if not term:
+        return []
+    pattern = f"%{_escape_like(term)}%"
+    return [
+        or_(
+            Universe.symbol.ilike(pattern, escape="\\"),
+            Universe.name.ilike(pattern, escape="\\"),
+        )
+    ]
+
+
+def build_relevance_order(q: str) -> list[Any]:
+    """Classement par pertinence — c'est LUI qui rend la recherche utilisable.
+
+    Le problème n'est pas de trouver, c'est de trouver EN PREMIER. Mesuré :
+    « AIXTRON SE » occupe **17 lignes** de l'univers et Vox Royalty 3, dont
+    aucune sous le symbole `VOXR` que le portefeuille détient. Sans
+    classement, une société rend dix-sept réponses équivalentes.
+
+    Quatre rangs, du plus au moins probable :
+
+    0. le symbole EST le terme — `AIXA` tapé, `AIXA` rendu ;
+    1. le symbole COMMENCE par le terme — `AIXA` attrape `AIXA.DE` ;
+    2. le nom commence par le terme — « aixtron » attrape « AIXTRON SE » ;
+    3. le reste, où le terme n'est qu'au milieu.
+
+    Puis trois départages : les places secondaires allemandes passent après
+    (35 466 lignes de doublons d'émetteurs, cf. `SECONDARY_VENUE_MICS`), le
+    symbole le plus COURT d'abord — `AIXA.DE` avant `AIXAD.XC`, la cotation
+    principale portant presque toujours le code le plus simple — et enfin
+    `SYMBOL_ORDER`, sans quoi la pagination rendrait des doublons ou des trous.
+    """
+    term = q.strip()
+    escaped = _escape_like(term)
+
+    rank = case(
+        (func.upper(Universe.symbol) == term.upper(), 0),
+        (Universe.symbol.ilike(f"{escaped}%", escape="\\"), 1),
+        (Universe.name.ilike(f"{escaped}%", escape="\\"), 2),
+        else_=3,
+    )
+    secondary = case(
+        (Universe.mic.in_(sorted(SECONDARY_VENUE_MICS)), 1),
+        else_=0,
+    )
+    return [rank.asc(), secondary.asc(), func.length(Universe.symbol).asc(), SYMBOL_ORDER]
+
+
 def build_order(sort: str | None, order: str) -> list[Any]:
     """Ordre de tri, toujours terminé par `symbol` — le déterminisme est le contrat.
 
@@ -186,10 +255,24 @@ def build_order(sort: str | None, order: str) -> list[Any]:
 
 @router.get("", response_model=ScreenerResponse)
 async def screen(
+    q: str | None = Query(
+        None,
+        max_length=SEARCH_MAX_LENGTH,
+        description=(
+            "Recherche libre sur le symbole ou le nom, casse indifférente. "
+            "Neutralise les deux défauts implicites : sans `q`, le screener "
+            "borne à `country=United States` et aux places US ; avec `q`, il "
+            "cherche dans tout l'univers, sans quoi `AIXA` ne rendrait rien."
+        ),
+    ),
     sector: str | None = Query(None, description="Secteur GICS approximé"),
     industry: str | None = Query(None, description="Industrie GICS approximée"),
     country: str | None = Query(
-        DEFAULT_COUNTRY, description=f"Pays du siège ; `{ALL_SENTINEL}` pour tous"
+        None,
+        description=(
+            f"Pays du siège ; `{ALL_SENTINEL}` pour tous. Défaut sans `q` : "
+            f"`{DEFAULT_COUNTRY}`. Avec `q`, le défaut tombe."
+        ),
     ),
     exchange: str | None = Query(None, description="Code place (NYQ, NMS, FRA…)"),
     mic: str | None = Query(
@@ -250,7 +333,25 @@ async def screen(
             ),
         )
 
-    filters = build_filters(
+    # LES DEUX DÉFAUTS IMPLICITES TOMBENT DÈS QU'IL Y A UNE RECHERCHE, et
+    # c'est la ligne sans laquelle la fonctionnalité paraîtrait cassée.
+    #
+    # Sans `q`, le screener borne à `country=United States` et aux places US :
+    # deux défauts justes pour de la découverte sectorielle. Appliqués à une
+    # recherche, ils rendent `q=AIXA` VIDE — AIXTRON est allemande et cote sur
+    # XETR. Le premier réflexe serait de conclure que le symbole n'existe pas.
+    #
+    # Un `country` ou un `mic` explicitement fourni continue de s'appliquer :
+    # c'est le DÉFAUT qui tombe, pas la possibilité de filtrer.
+    searching = bool((q or "").strip())
+    if searching:
+        country = country if country is not None else ALL_SENTINEL
+        mic = mic if mic is not None else ALL_SENTINEL
+    elif country is None:
+        country = DEFAULT_COUNTRY
+
+    filters = build_search_filter(q)
+    filters += build_filters(
         sector=sector,
         industry=industry,
         country=country,
@@ -300,7 +401,17 @@ async def screen(
                 .select_from(Universe)
                 .outerjoin(FinancialMetrics, join_clause)
                 .where(*filters)
-                .order_by(*build_order(sort, order))
+                # Pertinence quand on cherche ET qu'aucun tri n'est demandé.
+                # Un `sort=roe` explicite l'emporte : l'appelant a dit ce qu'il
+                # voulait, et le lui reprendre au motif qu'il a aussi tapé un
+                # terme serait décider à sa place.
+                .order_by(
+                    *(
+                        build_relevance_order(q)
+                        if searching and sort is None
+                        else build_order(sort, order)
+                    )
+                )
                 .limit(limit)
                 .offset(offset)
             )

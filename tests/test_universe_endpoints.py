@@ -539,3 +539,169 @@ def test_options_ne_regresse_pas_sur_les_listes_categorielles(client):
     assert "Energy" in payload["sector"]
     assert "United States" in payload["country"]
     assert payload["source"] == "financedatabase"
+
+
+# ---------------------------------------------------------------------------
+# Screener : recherche de symbole (`q`)
+# ---------------------------------------------------------------------------
+#
+# La fixture porte le cas multi-place en miniature : EOG Resources y occupe
+# CINQ lignes — `EOG` (XNYS), `0IDR.L` (XLON), `EO5.F` (XFRA, place secondaire
+# allemande), `EO5.DE` (XETR) et `EOG.MX` (XMEX). C'est exactement la forme qui
+# rend `AIXTRON SE` sur dix-sept lignes dans l'univers réel.
+
+
+def test_recherche_le_symbole_exact_arrive_en_premier(client):
+    """Le problème n'est pas de trouver, c'est de trouver EN PREMIER."""
+    payload = client.get("/api/v1/screener", params={"q": "EOG", "limit": 50}).json()
+    assert symbols(payload)[0] == "EOG"
+
+
+def test_recherche_les_deux_defauts_implicites_tombent(client):
+    """Sans cette bascule, `q=EOG` ne rendrait que la ligne de New York.
+
+    Les défauts `country=United States` et « places US » sont justes pour de la
+    découverte sectorielle et faux pour une recherche : ils masqueraient les
+    cotations étrangères du même émetteur, et le premier réflexe serait de
+    conclure que le symbole n'existe pas.
+    """
+    trouves = set(symbols(client.get(
+        "/api/v1/screener", params={"q": "EOG", "limit": 50}
+    ).json()))
+    assert {"EOG", "0IDR.L", "EO5.F", "EO5.DE", "EOG.MX"} <= trouves
+
+
+def test_recherche_les_places_secondaires_allemandes_passent_apres(client):
+    """`EO5.F` (Francfort) après `EO5.DE` (XETRA), à rang de pertinence égal.
+
+    Déprioriser et non exclure : un porteur d'une ligne de Francfort doit
+    pouvoir la trouver. Mesuré dans le brief Shariah, ces places pèsent 35 466
+    lignes de l'univers — des doublons d'émetteurs, pas des titres nouveaux.
+    """
+    ordre = symbols(client.get(
+        "/api/v1/screener", params={"q": "EO5", "limit": 50}
+    ).json())
+    assert ordre.index("EO5.DE") < ordre.index("EO5.F")
+
+
+def test_recherche_le_symbole_le_plus_court_dabord(client):
+    """La cotation principale porte presque toujours le code le plus simple."""
+    ordre = symbols(client.get(
+        "/api/v1/screener", params={"q": "NGL", "limit": 50}
+    ).json())
+    assert ordre[0] == "NGL"
+    assert ordre.index("NGL") < ordre.index("NGL-PB")
+
+
+def test_recherche_par_nom_et_casse_indifferente(client):
+    """« aixtron » autant que « AIXA » : on cherche ce dont on se souvient."""
+    minuscules = symbols(client.get(
+        "/api/v1/screener", params={"q": "eog resources", "limit": 50}
+    ).json())
+    majuscules = symbols(client.get(
+        "/api/v1/screener", params={"q": "EOG RESOURCES", "limit": 50}
+    ).json())
+    assert minuscules == majuscules
+    assert "EOG" in minuscules
+
+
+def test_recherche_un_nom_partiel_ramene_plusieurs_emetteurs(client):
+    """Le terme peut être au milieu du nom : « Resources » n'est pas un préfixe."""
+    trouves = set(symbols(client.get(
+        "/api/v1/screener", params={"q": "Resources", "limit": 200}
+    ).json()))
+    assert {"EOG", "AR"} <= trouves
+
+
+def test_recherche_un_prefixe_de_nom_passe_avant_un_nom_au_milieu(client):
+    """« Antero » : les deux Antero avant tout titre qui ne fait que contenir
+    le mot ailleurs."""
+    items = client.get(
+        "/api/v1/screener", params={"q": "Antero", "limit": 50}
+    ).json()["items"]
+    assert items, "la fixture porte deux émetteurs Antero"
+    for item in items[:2]:
+        assert item["name"].startswith("Antero")
+
+
+def test_un_pourcent_saisi_est_cherche_LITTERALEMENT(client):
+    """Un `%` tapé dans la barre ne doit pas devenir un joker.
+
+    Ce n'est pas une injection — SQLAlchemy paramètre la valeur — c'est un
+    joker involontaire, et il transformerait une recherche en dump : 54 lignes
+    au lieu de 2 sur cette fixture.
+
+    L'attendu n'est PAS « zéro résultat », et c'est ce test qui me l'a appris.
+    La fixture porte deux préférentielles NGL dont le nom contient un vrai
+    signe pourcent (« 9.00% Class B », « 9.625% Class C »). Un échappement qui
+    marche les trouve — les rendre introuvables serait l'autre moitié du même
+    défaut.
+    """
+    payload = client.get("/api/v1/screener", params={"q": "%", "limit": 200}).json()
+    assert set(symbols(payload)) == {"NGL^B", "NGL^C"}
+
+    # `_` est le joker « un caractère » de SQL : sans échappement, `_OG`
+    # attraperait `EOG`. Aucun nom de la fixture ne porte de souligné.
+    souligne = client.get("/api/v1/screener", params={"q": "_OG", "limit": 200}).json()
+    assert souligne["total"] == 0
+
+
+def test_un_terme_vide_rend_le_screener_a_ses_defauts(client):
+    """Espaces seuls = pas de recherche : les défauts implicites reviennent."""
+    sans = client.get("/api/v1/screener", params={"limit": 200}).json()
+    vide = client.get("/api/v1/screener", params={"q": "   ", "limit": 200}).json()
+    assert vide["total"] == sans["total"] == 33
+    assert symbols(vide) == symbols(sans)
+
+
+def test_un_filtre_explicite_sapplique_toujours_avec_q(client):
+    """C'est le DÉFAUT qui tombe, pas la possibilité de filtrer."""
+    xnys = client.get(
+        "/api/v1/screener", params={"q": "EOG", "mic": "XNYS", "limit": 50}
+    ).json()
+    assert symbols(xnys) == ["EOG"]
+
+    allemagne = client.get(
+        "/api/v1/screener", params={"q": "EOG", "country": "Germany", "limit": 50}
+    ).json()
+    assert allemagne["total"] == 0
+
+
+def test_un_tri_explicite_lemporte_sur_la_pertinence(client):
+    """L'appelant a dit ce qu'il voulait ; le lui reprendre serait décider
+    à sa place."""
+    trie = client.get(
+        "/api/v1/screener",
+        params={"q": "EOG", "sort": "roe", "order": "desc", "limit": 50},
+    ).json()
+    assert symbols(trie)[0] == "EOG"  # seule ligne EOG porteuse d'un ROE
+    roes = [i["roe"] for i in trie["items"] if i["roe"] is not None]
+    assert roes == sorted(roes, reverse=True)
+
+
+def test_la_pagination_reste_deterministe_sous_recherche(client):
+    """Sans départage stable, deux pages se recouvriraient ou trouerait la liste."""
+    page1 = symbols(client.get(
+        "/api/v1/screener", params={"q": "e", "limit": 10, "offset": 0}
+    ).json())
+    page2 = symbols(client.get(
+        "/api/v1/screener", params={"q": "e", "limit": 10, "offset": 10}
+    ).json())
+    complet = symbols(client.get(
+        "/api/v1/screener", params={"q": "e", "limit": 20, "offset": 0}
+    ).json())
+    assert page1 + page2 == complet
+    assert len(set(complet)) == len(complet)
+
+
+def test_une_ligne_sans_nom_ne_fait_pas_tomber_la_recherche(client):
+    """`KSMTU` porte un nom vide dans la fixture : le ILIKE sur `name` doit
+    l'ignorer sans lever."""
+    payload = client.get("/api/v1/screener", params={"q": "KSMTU", "limit": 50}).json()
+    assert symbols(payload) == ["KSMTU"]
+
+
+def test_un_terme_trop_long_est_refuse_avant_la_base(client):
+    """Un symbole fait au plus 24 caractères : au-delà, rien à matcher."""
+    reponse = client.get("/api/v1/screener", params={"q": "A" * 200, "limit": 50})
+    assert reponse.status_code == 422

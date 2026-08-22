@@ -605,6 +605,50 @@ sans base : **STOP, rapport, ne rien rouvrir** — rouvrir masquerait la cause.
 
 Ordre de merge : **#72**, puis 66 → 67 → 68 → 69 → 70 → 71.
 
+#### Le reciblage n'est PAS automatique, et le squash crée un conflit
+
+Deux conséquences apprises au merge de #66, toutes deux structurelles.
+
+**1. GitHub ne recible une PR que si sa base est SUPPRIMÉE.** Comme on ne
+supprime pas, `#67` est restée basée sur `feat/portfolio-fees-currency-concentration`
+après le merge de #66 — ouverte, `MERGEABLE`, `CLEAN`, **et pointée vers la
+mauvaise cible**. La merger en l'état l'aurait squashée dans la branche de #66,
+qui existe toujours à `fbb1690` : `main` n'aurait rien gagné et la PR se serait
+fermée. C'est le miroir exact du piège #35 — une corne ferme la PR suivante,
+l'autre la merge dans un cul-de-sac.
+
+**2. Le squash rend la PR suivante `CONFLICTING`.** Le squash de #66 crée sur
+`main` un commit **neuf** ; la base de fusion entre `main` et la branche
+suivante remonte donc à avant les deux. Git voit le même contenu ajouté **des
+deux côtés** sans pouvoir savoir que c'est le même. Mesuré sur #67 : **6 blocs
+de conflit sur 4 fichiers**, alors que `main` et la branche de #66 sont
+**identiques octet pour octet** sur ces quatre fichiers.
+
+#### Protocole, après CHAQUE merge de la chaîne
+
+```bash
+N=<PR suivante>;  B=<sa branche>
+# 1. recibler  (sinon la PR merge dans un cul-de-sac)
+gh -R daoudisamy3-droid/finterminal-back pr edit $N --base main
+# 2. rapatrier main dans la branche  (jamais de rebase, jamais de force-push)
+git checkout $B && git merge origin/main --no-commit --no-ff
+# 3. résoudre CÔTÉ BRANCHE : elle contient déjà le contenu de la PR mergée,
+#    plus le sien. Vérifier d'abord que main n'apporte rien de plus sur ces
+#    fichiers — `git diff origin/main:<f> <branche-precedente>:<f>` doit être VIDE.
+git checkout --ours -- <fichiers en conflit> && git add <fichiers>
+# 4. prouver qu'on n'a rien perdu : suite complète, compte attendu = compte
+#    d'avant + les tests apportés par la PR mergée
+python -m pytest -m "not network" -q
+# 5. pousser, puis exiger main / MERGEABLE / CLEAN avant de merger
+git commit && git push origin $B
+gh -R daoudisamy3-droid/finterminal-back pr view $N --json baseRefName,mergeable,mergeStateStatus
+```
+
+**L'étape 3 n'est sûre que parce que l'étape « vérifier » la précède.**
+« Prendre le côté branche » est juste **tant que `main` n'apporte rien de plus
+que ce que la branche a déjà** sur les fichiers en conflit — ce qu'un squash
+garantit, et qu'un merge classique ne garantirait pas.
+
 ### 7.1 #72 — ARRÊT : la PR n'est pas mergée
 
 La vérification a été demandée « après merge de #72 ». **#72 est toujours
@@ -783,7 +827,163 @@ lieu et aucune écriture n'a été faite. La rejouer produirait le même relevé
 sans rien valider de plus ; elle sera rejouée **comme porte d'entrée** de
 l'étape 2, une fois un merge réellement constaté.
 
+### 7.2 #72 — mergée et vérifiée
+
+```
+#72  state=MERGED   mergedAt=2026-08-22T22:35:45Z   mergeCommit=322cad9d
+main 6d3daad1 -> 322cad9d  "fix(tests): refuser de tourner contre la base de production (#72)"
+contenu de main : TEST_DATABASE_URL x6, docs/phase0/bloc_c_corrections.md présent
+branche fix/universe-tests-refuse-prod-database : CONSERVÉE
+```
+
+**Prod, liveness.** `/health` **200** en 0,087 / 0,063 / 0,187 s,
+`{"status":"healthy"}` ; `/api/v1/health` **200**, `postgres_connected=true`,
+`redis_connected=true`, ts `2026-08-22T22:36:47Z`.
+
+**Railway : indéterminable de l'extérieur pour cette PR, et ce n'est pas une
+approximation.** L'API n'expose aucun champ de version — les clés de
+`/api/v1/health` sont `access_control, cache, db, sources, status, timestamp`.
+Le push sur `main` date de `22:35:44Z`, les appels de `22:36:47Z` : un 200 ne
+distingue pas l'ancien conteneur du nouveau. Le SHA déployé se lit dans le
+dashboard Railway. **Et #72 ne change aucun octet de l'image** — son diff est
+`tests/` + `README.md` : elle est **invérifiable en production par
+construction**, sa vérification est locale.
+
+**Intégrité (b), conforme.** 26 lignes, ids **1..16 et 18..27** (17 absent),
+dernière **#27 du 2026-08-05** (DEPOSIT 40,00 USD). RIO `0.54168507` · AIXA
+`1.00136051` · EOG `0.37901706` · TMDX `0.9975679`.
+
+**Le garde-fou (c), sur `main` mergée.** Suite complète, **plus rien d'exclu** :
+**984 passed, 53 skipped, 0 erreur** — contre 981 passed + 52 erreurs contre la
+production avant #72. Ligne de refus exacte :
+
+```
+SKIPPED [1] tests\test_universe_endpoints.py:313: DATABASE_URL pointe
+switchyard.proxy.rlwy.net, hors machine locale. Ce module exécute CREATE SCHEMA
+puis DROP SCHEMA universe_test CASCADE et refuse de le faire ailleurs que sur
+une base jetable — poser TEST_DATABASE_URL.
+```
+
+**La moitié « suite verte avec `TEST_DATABASE_URL` » reste NON EXÉCUTÉE**, et
+elle n'est pas inventée. Ce poste n'a aucun Postgres mobilisable, vérifié :
+`pip install pgserver` → *No matching distribution* (pas de roue Windows) ; WSL
+non installé ; ni Docker, ni Podman, ni `postgres.exe`, ni `psql.exe`. La seule
+route restante est `winget install PostgreSQL.PostgreSQL.16`, une installation
+système que l'agent ne lance pas de lui-même. À produire sur un poste qui a
+Docker, ou en CI.
+
+### 7.3 #66 — mergée, déployée et vérifiée
+
+```
+#66  state=MERGED   mergedAt=2026-08-22T22:53:57Z   mergeCommit=3ded4764
+main 322cad9d -> 3ded4764  "feat(portfolio): fees, currency exposure and concentration (#66)"
+7 branches conservées, chaîne intacte
+```
+
+**Railway a déployé, et cette fois ça se PROUVE** : `shape_version` passe de
+`v4` à **`v5`**. C'est le seul détecteur de déploiement dont on dispose de
+l'extérieur, et il ne vaut que pour les PR qui changent la forme d'un payload.
+
+Valeurs réellement servies par `portfolio_summary` :
+
+```
+shape_version                      "v5"
+totals.fees_eur                    11.989266922825076      -> 11,99
+totals.fees_by_currency            {"USD": 10.430000000000001, "EUR": 3}
+totals.gross_invested_eur          327.93805243152605
+totals.fees_pct_of_gross_invested  0.036559547859510606    -> 3,656 %
+totals.fees_pct_of_total_pnl       0.3720818727885083      -> 37,2 %
+totals.orders / orders_with_fees   17 / 12
+totals.fees_worst_order            transaction_id=22, VOXR, 2026-08-06, SELL,
+                                   gross_native=0.03003, fees_native=1.15,
+                                   ratio=38.29503829503829 -> 3 829,50 %
+currency_exposure.EUR.pct          0.17375393728090008     -> 17,375 %
+currency_exposure.USD.pct          0.8262460627191         -> 82,625 %
+currency_exposure.unpriced_lines   0
+concentration.lines                4
+concentration.hhi                  0.2719545237794008
+concentration.equal_weight_hhi     0.25
+concentration.effective_lines      3.6770853674460735      -> 3,68
+concentration.max_weight           0.3726982503122689      -> 37,3 % (TMDX)
+```
+
+**L'invariant qui ne dépend d'aucune valeur attendue**, recalculé sur les poids
+servis en production :
+
+```
+Σ weight    = 1.0                    (exactement)
+Σ weight²   = 0.2719545237794008
+hhi servi   = 0.2719545237794008     écart 0.0
+1/hhi       = 3.6770853674460735  ==  effective_lines, au dernier chiffre
+```
+
+Poids par ligne et concentration lisent donc bien le **même dénominateur**.
+C'était le contrôle annoncé dans la PR : un HHI est un carré, il masquerait un
+écart de dénominateur au lieu de l'amplifier.
+
+**Par ligne**, la friction que le bloc rend visible :
+
+```
+AIXA  fees_native 3.00 EUR  gross 31.4899992213  fees_pct_of_gross 0.09526834151112917
+TMDX  fees_native 1.15 USD  gross 73.830000279   fees_pct_of_gross 0.015576323928676762
+```
+
+**9,53 % contre 1,56 %** — six fois plus de friction sur la ligne achetée en
+petits montants, servi en production.
+
+**Lignes clôturées** : elles portent bien leurs frais — CRWD 1,17 $, NVO 3,48 $,
+VOXR 2,30 $, soit `fees_eur` 1,0055 + 3,0030 + 1,9901 = **6,00 €** sur 11,99 €.
+La moitié du coût de friction vient de positions fermées.
+
+**Intégrité (f), conforme** : 26 lignes, ids et quantités inchangés.
+
+### 7.4 #67 — reciblée et remise à niveau, PAS mergée
+
+`gh pr edit 67 --base main` a bien reciblé, et a révélé le conflit décrit au
+§7.0. Résolution appliquée sur la branche, **sans rebase et sans force-push** :
+
+```
+git merge origin/main --no-commit --no-ff
+  -> 6 blocs, 4 fichiers en conflit
+git checkout --ours -- (les 4)          # la branche = contenu #66 + XIRR
+conflits restants : 0     marqueurs résiduels dans l'arbre : 0
+```
+
+**Preuve qu'aucun contenu de #66 n'a été perdu**, `git diff origin/main` sur les
+quatre fichiers :
+
+```
+ app/services/portfolio_engine.py   | 69 ++++++++++++++++++++++++++++++
+ app/services/portfolio_service.py  | 88 ++++++++++++++++++++++++++++++++++++--
+ docs/phase0/phase0_portefeuille.md | 66 ++++++++++++++++++++++++++++
+ tests/test_portfolio_fees.py       |  5 ++-
+ 4 files changed, 223 insertions(+), 5 deletions(-)
+```
+
+**Les 5 lignes retirées ne sont pas des pertes, ce sont 5 MODIFICATIONS**, et
+chacune est appariée à son remplacement dans la même section de diff :
+
+| retiré | remplacé par |
+|---|---|
+| `from datetime import datetime, timezone` | `from datetime import date, datetime, timezone` |
+| `SUMMARY_SHAPE_VERSION = "v5"` | commentaire v6 + `"v6"` |
+| `async def get_portfolio_summary(self, db)` | signature avec `valuation_date` |
+| `"""Construit le résumé complet…"""` | docstring étendu |
+| `assert …["shape_version"] == "v5"` | commentaire + `== "v6"` |
+
+Aucune ligne de #66 ne disparaît : un bump de constante s'écrit forcément
+`-`/`+` dans un diff, et c'est précisément l'objet de la PR.
+
+**Suite complète locale : 1 028 passed, 53 skipped, 0 erreur.** Le compte
+attendu était **1 025 + 3** — 1 025 étant le compte de la branche avant merge
+(mesuré en excluant `test_universe_endpoints.py`, qui n'avait pas encore la
+garde), et 3 les tests de garde apportés par #72. **Aucun test perdu.**
+
+Le compte d'avant merge n'a **pas** été rejoué, et c'est délibéré : sans la
+garde de #72, la branche exécutait `CREATE SCHEMA` puis `DROP SCHEMA … CASCADE`
+sur la base de production. Rejouer un référentiel ne vaut pas de le payer.
+
 #### Suite
 
-À reprendre à l'étape 1 dès que `origin/main` porte #72. Rien à corriger d'ici
-là : les sept branches sont poussées et à jour, et #72 est `MERGEABLE / CLEAN`.
+`#67` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#68`,
+et ainsi de suite jusqu'à `#71`.

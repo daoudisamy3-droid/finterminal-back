@@ -454,3 +454,72 @@ def compute_fee_summary(transactions: list[dict[str, Any]]) -> dict[str, Any]:
         "orders_with_fees": orders_with_fees,
         "worst_order": worst,
     }
+
+
+def portfolio_cash_flows(
+    transactions: list[dict[str, Any]],
+) -> tuple[list[tuple[date, float]], str | None, int]:
+    """Flux EUR du portefeuille, du point de vue de l'investisseur.
+
+    Rend `(flux, None, n)` ou `([], raison, 0)`, où `n` compte les ordres dont
+    `net_cash_flow` est absent — ceux qu'aucune lecture de colonne n'aurait pu
+    servir. **Négatif = sortie de poche**
+    (achat), **positif = entrée** (vente, dividende). Fonction pure : aucun
+    plan de splits, aucune valorisation.
+
+    ## Les versements sont EXCLUS, et c'est le point de conception
+
+    Un `DEPOSIT` alimente le compte ; il n'achète rien. Le compter comme flux
+    sortant ferait porter au rendement des placements l'argent qui **n'a pas
+    encore été placé** : un versement de 60 € resté en liquidités le 3 août
+    ferait chuter le XIRR sans qu'aucune décision d'investissement ne soit en
+    cause. Le rendement mesuré ici est celui des TITRES, pas celui du compte.
+
+    Mesuré sur les 26 transactions réelles : 21 flux retenus, **5 versements
+    écartés** pour 180,71 €. Le jour où le solde de liquidités existera, un
+    second XIRR « compte complet » pourra vivre à côté — pas à la place.
+
+    ## Le montant n'est pas `net_cash_flow`
+
+    Quatre transactions réelles portent `net_cash_flow: null` (#16, #18, #21,
+    #22) : la colonne est facultative et l'écran de saisie ne la remplit pas
+    toujours. `quantity × unit_price ± fees` est reconstruit à chaque fois,
+    depuis des colonnes qui, elles, sont obligatoires pour un ordre. Lire
+    `net_cash_flow` ferait disparaître ces quatre flux du calcul, dont l'achat
+    de TMDX — c'est-à-dire la plus grosse ligne du portefeuille.
+
+    Les frais sont **inclus** : ils ont quitté la poche. Un XIRR hors frais
+    mesurerait le rendement d'un placement que personne n'a fait.
+    """
+    flows: list[tuple[date, float]] = []
+    # Combien de montants n'auraient PAS pu être lus dans `net_cash_flow`.
+    # C'est le chiffre qui prouve que la reconstruction est nécessaire, et pas
+    # seulement préférable : quatre lignes réelles portent la colonne à `null`,
+    # dont l'achat de la plus grosse position du portefeuille.
+    without_net_cash_flow = 0
+    for tx in transactions:
+        ttype = str(tx.get("transaction_type", "")).upper()
+        if ttype == "DEPOSIT":
+            continue
+        if ttype in ("BUY", "SELL") and tx.get("net_cash_flow") is None:
+            without_net_cash_flow += 1
+        fx = _fx_for(tx)
+        if ttype in ("BUY", "SELL", "DIVIDEND") and fx is None:
+            # Un flux non convertible ne s'omet PAS : l'omettre rendrait un
+            # XIRR calculé sur un portefeuille amputé, plus haut ou plus bas
+            # que le vrai selon le signe du flux manquant, et rien ne le
+            # dirait. Tout le bloc devient `null`, avec sa raison.
+            return [], "fx_unknown", 0
+        when = _as_date(tx["date"])
+        if ttype == "BUY":
+            gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
+            flows.append((when, -(gross + _num(tx.get("fees"))) * fx))
+        elif ttype == "SELL":
+            gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
+            flows.append((when, (gross - _num(tx.get("fees"))) * fx))
+        elif ttype == "DIVIDEND":
+            amount = tx.get("dividend_amount")
+            if amount is None:
+                amount = tx.get("net_cash_flow")
+            flows.append((when, _num(amount) * fx))
+    return flows, None, without_net_cash_flow

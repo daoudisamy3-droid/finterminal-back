@@ -2182,3 +2182,69 @@ l'exact contraire de ce qu'un portefeuille vide signifie. Un ordre de brut nul
 rend `ratio: null` et **jamais `inf`** : `inf` n'est même pas sérialisable en
 JSON, et `0` affirmerait l'absence de frais.
 
+
+### 21.2 XIRR — item 20 remesuré
+
+**47,70 % et non 30,83 %.** Même méthode, même fenêtre de 171 jours, onze
+transactions de plus.
+
+```
+== XIRR ==  (2026-03-03 -> 2026-08-21, 171 jours)
+  flux retenus              21   (+ la valorisation finale = 22)
+  versements écartés         5   (180,71 EUR)
+  flux sortants EUR     336,89
+  flux entrants EUR     147,00
+  valeur finale EUR     217,21
+  XIRR annualisé         47,70 %      (30,83 % sur 15 transactions)
+  NPV au taux trouvé   1,590e-14
+  total_pnl_pct servi    17,33 %      (10,88 % avant)
+  facteur                 x2,75       (x2,8 avant)
+```
+
+Le **facteur reste 2,75** entre les deux mesures : ce n'est pas la méthode qui
+a bougé, c'est le portefeuille. TMDX, acheté le 05/08 à 74,01 $ et valorisé
+94,77 $ le 21/08, porte **+26,1 % en seize jours** sur 37 % du portefeuille —
+et XIRR annualise cette exposition courte, par construction.
+
+**Trois décisions de périmètre, chacune mesurée plutôt qu'affirmée.**
+
+1. **Les `DEPOSIT` sont exclus.** Un versement alimente le compte, il n'achète
+   rien. Les compter comme flux sortants ferait porter au rendement des TITRES
+   l'argent qui n'a pas encore été placé : les 59,51 € du 03/08 restés en
+   liquidités feraient chuter le taux sans qu'aucune décision d'investissement
+   ne soit en cause. Un test calcule la variante fautive pour la comparer.
+2. **Le montant est reconstruit, jamais lu dans `net_cash_flow`.** Quatre
+   transactions réelles portent la colonne à `null` — **#16 (TMDX), #18, #21 et
+   #22**. La lire ferait disparaître quatre flux du calcul, dont l'achat de la
+   plus grosse ligne, et le XIRR resterait un nombre d'apparence normale.
+3. **Les frais sont dedans.** Ils ont quitté la poche ; un XIRR hors frais
+   mesure un placement que personne n'a fait. Contrôle : l'achat AIXA du
+   2026-03-10 entre à **−17,00 €** et pas −16,00 €.
+
+**Quatre refus, quatre raisons machine.** `xirr: null` porte toujours son
+`xirr_unavailable_reason` — `no_cash_flow`, `no_sign_change` (acheter sans
+jamais rien récupérer : il n'existe pas de racine), `single_date` (durée
+d'exposition nulle : indéfini, pas 0 %), `fx_unknown` (un flux non convertible
+n'est pas omis, il annule le bloc), `no_valuation` (des lignes ouvertes mais
+aucune valorisée). Ce dernier est le plus important : calculer sans le flux
+terminal rendrait le XIRR des seuls ordres bouclés, c'est-à-dire un chiffre
+plausible qui traite les positions détenues comme si elles ne valaient rien.
+
+Contrôle positif du même mécanisme : un portefeuille **intégralement soldé**
+rend `current_value_eur: null` lui aussi, et garde pourtant son XIRR. Ce qui
+distingue les deux cas est la présence de positions ouvertes, pas le total.
+
+**La dépendance `pyxirr` n'est PAS prise, et la décision D5 reste ouverte.** La
+Phase 0 §3.3 avait mesuré que la bissection stdlib donne le même chiffre à
+2e-14. Elle est ici en 20 lignes : zéro épingle déplacée, zéro binaire Rust
+ajouté à l'image, et la question « Unlicense satisfait-il MIT/Apache/BSD » n'a
+pas à être tranchée par une PR dont le chantier n'en dépend pas. Si `pyxirr`
+entre un jour, `xirr()` devient un appel et les 20 tests de ce module valent
+cahier de recette.
+
+**Newton-Raphson est écarté délibérément.** Il converge plus vite et **diverge**
+sur des flux serrés dans le temps — le cas exact d'un DCA de six mois, où la
+dérivée est petite. La bissection ne converge pas vite ; elle converge
+toujours, ce qui est la propriété qu'on veut sur un chiffre affiché en tête de
+page.
+

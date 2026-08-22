@@ -22,6 +22,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import CACHE_TTL
 from app.db.models import Transaction
+from app.services.dividend_reconciliation import (
+    PAYMENT_WINDOW_DAYS,
+    STATUS_NONE_DETACHED,
+    STATUS_UNKNOWN,
+    parse_dividends,
+    reconcile_ticker,
+)
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.portfolio_engine import (
     SplitMap,
@@ -67,7 +74,11 @@ logger = logging.getLogger(__name__)
 # v6 : bloc `xirr` dans `totals`. Rendement pondéré par la durée d'exposition,
 # à côté de `total_pnl_pct` qui ne l'est pas — les deux restent, et chacun dit
 # ce qu'il mesure.
-SUMMARY_SHAPE_VERSION = "v6"
+# v7 : `dividends_native` peut valoir `null`, accompagné de `dividends_status`
+# et de `dividends_reconciliation`. C'est un changement de CONTRAT sur un champ
+# existant, pas seulement un ajout : un consommateur qui faisait
+# `dividends_native > 0` doit désormais tester la présence.
+SUMMARY_SHAPE_VERSION = "v7"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -161,6 +172,57 @@ async def load_split_map(
         events = parse_splits(result)
         if events:
             plan[ticker] = events
+    return plan
+
+
+async def load_dividend_map(
+    yfinance: YFinanceService, tickers: Iterable[str]
+) -> dict[str, list[tuple[Any, float]] | None]:
+    """Calendrier des détachements par ticker PORTEFEUILLE.
+
+    **La valeur `None` et la liste vide ne veulent PAS dire la même chose**, et
+    c'est toute la différence avec `load_split_map`, qui peut se permettre de
+    les confondre : un plan de splits absent dégrade vers « pas de correction »,
+    ce qui est inoffensif. Ici, `[]` affirme « cet émetteur n'a rien détaché »
+    et autorise à servir `dividends_native: 0.0` comme un fait mesuré. Servir
+    `[]` pour une source muette ferait dire à l'API une chose qu'elle ne sait
+    pas.
+
+    D'où le contrat : chaque ticker demandé a une clé, `None` si sa source n'a
+    pas répondu, une liste (éventuellement vide) sinon.
+
+    Ne lève jamais, même raison et même piège que `load_split_map` : le
+    `return_exceptions=True` de `gather` n'attrape pas ce que lève la
+    CONSTRUCTION des coroutines.
+    """
+    ordered = sorted(set(tickers))
+    if not ordered:
+        return {}
+
+    try:
+        raw = await asyncio.gather(
+            *(yfinance.get_dividends(resolve_quote_ticker(t)) for t in ordered),
+            return_exceptions=True,
+        )
+    except Exception as e:  # noqa: BLE001
+        logger.warning(
+            "Calendrier de dividendes inaccessible (%s) — rapprochement "
+            "impossible, statut `unknown`",
+            e,
+        )
+        return {ticker: None for ticker in ordered}
+
+    plan: dict[str, list[tuple[Any, float]] | None] = {}
+    for ticker, result in zip(ordered, raw):
+        if isinstance(result, BaseException):
+            logger.warning(
+                "Dividendes indisponibles pour %s : %s — statut `unknown`",
+                ticker,
+                result,
+            )
+            plan[ticker] = None
+            continue
+        plan[ticker] = parse_dividends(result)
     return plan
 
 
@@ -344,10 +406,45 @@ class PortfolioService:
         # Les quantites saisies sont dans la base du jour de l'ordre ; les prix
         # servis plus bas sont post-split. Sans ce plan, une ligne splittee
         # sortirait divisee par son ratio (mesure : 12,28 $ au lieu de 49,11 $).
-        splits = await load_split_map(
-            self.yfinance, (tx["ticker"] for tx in transactions)
+        # Les versements sont écartés de la COLLECTE, pas seulement du calcul.
+        # `CASH` est un ticker conventionnel qui ne cote nulle part : demander
+        # ses splits — ce que faisait la version précédente — et maintenant son
+        # calendrier de dividendes, c'est un aller-retour réseau garanti sans
+        # réponse, sur chaque appel de la page.
+        tickers = [
+            tx["ticker"]
+            for tx in transactions
+            if str(tx.get("transaction_type", "")).upper() != "DEPOSIT"
+        ]
+        # Les deux calendriers en PARALLÈLE : ils tirent le même `.history`
+        # côté yfinance, sous deux clés de cache distinctes, et les enchaîner
+        # doublerait la latence à froid pour rien.
+        splits, dividend_plan = await asyncio.gather(
+            load_split_map(self.yfinance, tickers),
+            load_dividend_map(self.yfinance, tickers),
         )
         computed = compute_positions(transactions, splits=splits)
+
+        # Rapprochement par ticker, sur les transactions de CE ticker. Il
+        # décide de `dividends_native` : `0.0` quand le calendrier prouve qu'il
+        # n'y avait rien à toucher, `null` quand un détachement est tombé sur
+        # une position détenue sans qu'aucune saisie ne lui réponde, et `null`
+        # encore quand la source n'a pas répondu. Trois situations, trois
+        # réponses — un `0` unique les confondait toutes.
+        by_ticker: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for tx in transactions:
+            if str(tx.get("transaction_type", "")).upper() == "DEPOSIT":
+                continue
+            by_ticker[tx["ticker"]].append(tx)
+        reconciliations = {
+            ticker: reconcile_ticker(
+                rows,
+                dividend_plan.get(ticker),
+                as_of=as_of_day,
+                splits=splits.get(ticker),
+            )
+            for ticker, rows in by_ticker.items()
+        }
 
         # Snapshot plutôt que taux nu : même valeur, plus son horodatage.
         # `/summary` valorise au marché du jour et doit pouvoir dire de quand
@@ -376,7 +473,17 @@ class PortfolioService:
             qty = pos["quantity_held"]
             pru = pos["pru"]
             invested_native = pos["total_invested_native"]
-            dividends_native = pos["dividends_received_native"]
+            reconciliation = reconciliations.get(ticker, {})
+            # LE MOTEUR NE DÉCIDE PLUS DU CHIFFRE SERVI. Il continue de
+            # totaliser les transactions `DIVIDEND` (`dividends_received_native`)
+            # — c'est un fait de la base, et `/risk` comme les tests s'en
+            # servent — mais ce que `/summary` publie est le verdict du
+            # rapprochement, seul à pouvoir distinguer un zéro mesuré d'une
+            # ignorance.
+            dividends_native = reconciliation.get(
+                "dividends_native", pos["dividends_received_native"]
+            )
+            dividends_status = reconciliation.get("status", STATUS_UNKNOWN)
 
             is_eur = currency == "EUR"
             weighted_buy_fx = 1.0 if is_eur else pos["weighted_fx_rate"]
@@ -393,9 +500,14 @@ class PortfolioService:
 
             capital_pnl_pct = self._pct(capital_pnl_native, invested_native)
             dividend_yield_on_cost = self._pct(dividends_native, invested_native)
+            # Deux termes, deux façons d'être inconnu. Un dividende `null`
+            # rend le rendement total `null` lui aussi : ce n'est pas
+            # « rendement sans les dividendes », c'est un rendement dont un
+            # terme manque. Le front le recalculait avec des `?? 0`, et c'est
+            # exactement ce que la doctrine `null ≠ 0` proscrit.
             total_return_native = (
                 capital_pnl_native + dividends_native
-                if capital_pnl_native is not None
+                if capital_pnl_native is not None and dividends_native is not None
                 else None
             )
             total_return_pct = self._pct(total_return_native, invested_native)
@@ -417,7 +529,7 @@ class PortfolioService:
 
             dividends_eur = (
                 dividends_native * weighted_buy_fx
-                if weighted_buy_fx is not None
+                if weighted_buy_fx is not None and dividends_native is not None
                 else None
             )
 
@@ -464,6 +576,12 @@ class PortfolioService:
                     "capital_pnl_native": capital_pnl_native,
                     "capital_pnl_pct": capital_pnl_pct,
                     "dividends_native": dividends_native,
+                    # `null` seul est muet : le lecteur ne sait pas s'il doit
+                    # saisir un dividende oublié, ou si l'émetteur n'en verse
+                    # simplement pas. Le statut nomme lequel des quatre cas
+                    # c'est, et le bloc de rapprochement le documente.
+                    "dividends_status": dividends_status,
+                    "dividends_reconciliation": reconciliation or None,
                     "dividend_yield_on_cost_pct": dividend_yield_on_cost,
                     "total_return_native": total_return_native,
                     "total_return_pct": total_return_pct,
@@ -515,7 +633,15 @@ class PortfolioService:
         for pos in computed["closed_positions"]:
             currency = (pos["currency"] or "EUR").upper()
             realized_native = pos["realized_pnl_native"]
-            dividends_native = pos["dividends_received_native"]
+            # Une ligne fermée a touché des dividendes tant qu'elle était
+            # ouverte : VOXR en porte 0,10 $. Le rapprochement s'y applique
+            # donc à l'identique, et sa fenêtre de détention borne d'elle-même
+            # les détachements à réclamer.
+            reconciliation = reconciliations.get(pos["ticker"], {})
+            dividends_native = reconciliation.get(
+                "dividends_native", pos["dividends_received_native"]
+            )
+            dividends_status = reconciliation.get("status", STATUS_UNKNOWN)
             conv = 1.0 if currency == "EUR" else usd_to_eur_now
             realized_eur = realized_native * conv if conv is not None else None
             if realized_eur is not None:
@@ -529,6 +655,8 @@ class PortfolioService:
                     "realized_pnl_native": realized_native,
                     "realized_pnl_eur": realized_eur,
                     "dividends_native": dividends_native,
+                    "dividends_status": dividends_status,
+                    "dividends_reconciliation": reconciliation or None,
                     # Une ligne clôturée a payé des frais elle aussi — deux
                     # fois, à l'achat et à la vente. Les omettre ici ferait
                     # d'un total de frais un total des seules lignes encore
@@ -654,6 +782,65 @@ class PortfolioService:
             if not flows:
                 xirr_block["xirr_unavailable_reason"] = REASON_NO_CASH_FLOW
         totals.update(xirr_block)
+
+        # Vue portefeuille du rapprochement. Les montants ne sont PAS
+        # convertis : un dividende dû est dû dans sa devise, et le convertir au
+        # spot du jour daterait de maintenant un montant détaché il y a deux
+        # mois. Le détail par devise est la seule forme honnête d'un total qui
+        # mélange USD et EUR.
+        missing_by_currency: dict[str, float] = defaultdict(float)
+        not_due_by_currency: dict[str, float] = defaultdict(float)
+        detachments = matched = missing = not_due = 0
+        lines_missing: list[str] = []
+        lines_unknown: list[str] = []
+        currency_of = {
+            pos["ticker"]: (pos["currency"] or "EUR").upper()
+            for pos in computed["open_positions"] + computed["closed_positions"]
+        }
+        for ticker, rec in sorted(reconciliations.items()):
+            if rec["status"] == STATUS_UNKNOWN or rec["detachments"] is None:
+                lines_unknown.append(ticker)
+                continue
+            currency = currency_of.get(ticker, "EUR")
+            detachments += rec["detachments_count"]
+            matched += rec["matched_count"]
+            missing += rec["missing_count"]
+            not_due += rec["not_due_count"]
+            if rec["missing_count"]:
+                lines_missing.append(ticker)
+            for row in rec["detachments"]:
+                if row["status"] == "missing":
+                    missing_by_currency[currency] += row["gross_due_native"]
+                elif row["status"] == "not_due":
+                    not_due_by_currency[currency] += row["gross_due_native"]
+
+        totals["dividends_reconciliation"] = {
+            "detachments": detachments,
+            "matched": matched,
+            "missing": missing,
+            "not_due": not_due,
+            "lines_with_missing": lines_missing,
+            "lines_unresolved": lines_unknown,
+            "missing_gross_by_currency": dict(missing_by_currency),
+            "not_due_gross_by_currency": dict(not_due_by_currency),
+            # Le prix de l'honnêteté, écrit dans le payload : un détachement de
+            # moins de 60 jours sans saisie est « non échu », pas « manquant ».
+            # Un oubli réel reste donc invisible deux mois — l'alternative,
+            # crier au bout d'une semaine, produirait une alerte fausse sur
+            # chaque dividende en cours de règlement.
+            "payment_window_days": PAYMENT_WINDOW_DAYS,
+            "note": (
+                "Les montants saisis sont NETS de retenue à la source ; le "
+                "rapprochement sert le brut dû et le net saisi côte à côte et "
+                "ne conclut jamais qu'un écart est une erreur. Mesuré : AIXA à "
+                "73,2 % du brut, soit exactement 1 - 26,375 % (impôt allemand "
+                "+ Soli)."
+            ),
+        }
+        # `none_detached` n'est pas listé : c'est le cas nominal d'un émetteur
+        # qui ne distribue pas, et une liste de tout ce qui va bien n'apprend
+        # rien. Il reste lisible ligne par ligne dans `dividends_status`.
+        _ = STATUS_NONE_DETACHED
 
         totals["currency_exposure"] = compute_currency_exposure(open_positions)
         totals["concentration"] = compute_concentration(open_positions)

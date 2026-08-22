@@ -2248,3 +2248,83 @@ dérivée est petite. La bissection ne converge pas vite ; elle converge
 toujours, ce qui est la propriété qu'on veut sur un chiffre affiché en tête de
 page.
 
+
+### 21.3 Dividendes — items N3 et 2 remesurés, et le §6.2 est CADUC
+
+**Les deux dividendes « MANQUANT » du §6.2 ont été saisis.** EOG 0,3866 $ et
+VOXR 0,0791 $ étaient les deux trous mesurés le 2026-08-21 ; les transactions
+**#20** (EOG, 0,32 $ le 16/08) et **#19** (VOXR, 0,10 $ le 15/07) les comblent.
+Le rapprochement remesuré :
+
+```
+ligne date ex      /action   qté la veille   brut dû | saisi le    saisi  % brut | statut
+AIXA  2026-05-14    0,1500      1,00136051    0,1502 | 2026-05-19   0,11   73,2 % | RAPPROCHÉ (+5 j)
+EOG   2026-07-17    1,0200      0,37901706    0,3866 | 2026-08-16   0,32   82,8 % | RAPPROCHÉ (+30 j)
+RIO   2026-03-06    2,5400      0,26562500    0,6747 | 2026-04-16   0,66   97,8 % | RAPPROCHÉ (+41 j)
+RIO   2026-08-14    2,1100      0,54168507    1,1430 | -               -       -  | NON ÉCHU (7 j)
+VOXR  2026-06-30    0,0150      9,20941560    0,1381 | 2026-07-15   0,10   72,4 % | RAPPROCHÉ (+15 j)
+
+  détachements sur position détenue : 5
+  rapprochés : 4    manquants : 0    non échus : 1
+  montant manquant : 0,0000
+```
+
+Noter la ligne VOXR : la quantité de la veille est **9,209**, pas 5,272 — le
+renfort du 08/06 (#18) a doublé la position avant le détachement du 30/06. Le
+brut dû passe de 0,0791 $ (§6.2) à **0,1381 $**.
+
+**Deux corrections à ce que la Phase 0 affirmait.**
+
+1. **« ±10 jours » était encore plus faux que mesuré.** Le §6.2 mesurait un
+   seul décalage long (RIO, 41 j) sur deux rapprochements. Sur **quatre**,
+   c'est le cas général : AIXA +5 j, VOXR +15 j, EOG +30 j, RIO +41 j —
+   **trois sur quatre** dépassent dix jours. La fenêtre retenue est de
+   **60 jours en avant**, ce qui couvre le pire décalage réel avec de la marge
+   et reste sous la cadence trimestrielle (~92 j), au-delà de laquelle un
+   paiement pourrait se rapprocher du détachement SUIVANT.
+2. **« MANQUANT (35 j) » sur EOG était un faux positif en puissance.** Le §6.2
+   déclarait EOG manquant à 35 jours d'ancienneté. Or RIO a réellement mis
+   **41 jours** à payer : à 35 jours, on ne peut pas encore distinguer « pas
+   saisi » de « pas encore versé ». D'où le statut **`not_due`** en dessous de
+   60 jours. Le prix est écrit dans le payload : un oubli réel reste invisible
+   deux mois. L'alternative — crier au bout d'une semaine — produirait une
+   alerte fausse sur chaque dividende en cours de règlement, et une alerte qui
+   crie faux n'est plus lue.
+3. **« exactement 1 − 26,375 % » sur AIXA est une sur-affirmation.** Le brut
+   dû vaut 0,15 × 1,00136051 = **0,150204 €** ; 73,625 % en font **0,1106 €**,
+   et **0,11 €** ont été saisis. La retenue allemande est donc retrouvée **au
+   centime**, pas à la décimale : les 0,4 point d'écart entre 73,2 % et
+   73,625 % sont l'arrondi de la saisie, pas la fiscalité.
+
+**Le `null` a QUATRE états, pas deux.** Corriger `dividends_native: 0.0` en
+`null` partout aurait été la même faute dans l'autre sens : TMDX ne verse aucun
+dividende, et `0` y est un **fait mesuré** contre le calendrier de l'émetteur.
+
+| `dividends_status` | `dividends_native` | occurrence réelle au 2026-08-22 |
+|---|---|---|
+| `recorded` | le montant saisi | RIO, AIXA, EOG, VOXR |
+| `none_detached` | `0.0` | TMDX, CRWD, NVO |
+| `unrecorded_detachment` | `null` | **aucune** |
+| `unknown` | `null` | aucune (source disponible) |
+
+Aucune ligne ne sort `null` aujourd'hui, et c'est le résultat d'une saisie
+complète — pas d'un `0` par défaut. Le cas `unrecorded_detachment` est donc
+testé sur une base **amputée à dessein** de la transaction #20 : un mécanisme
+exercé par le seul hasard des données n'est pas testé.
+
+**Deux filtres qui écartent des réclamations fausses**, tous deux mesurés :
+
+```
+EOG   ex 2026-04-16, position ouverte le 2026-04-20  -> rien n'était dû
+NVO   ex 2026-03-30, position soldée  le 2026-03-16  -> rien n'était dû
+```
+
+Un rapprochement par ticker sans la quantité de la veille réclamerait 0,39 $ et
+1,27 $ jamais dus, et une ligne clôturée réclamerait des dividendes à
+perpétuité.
+
+**Effet de bord mesuré, sans rapport avec les dividendes :** `/summary`
+demandait jusqu'ici les splits du ticker conventionnel `CASH`. Un aller-retour
+réseau garanti sans réponse, à chaque appel. Les versements sont désormais
+écartés de la COLLECTE, pas seulement du calcul.
+

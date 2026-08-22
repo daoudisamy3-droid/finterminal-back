@@ -288,6 +288,13 @@ class _FakeYFinance:
             return {"2026-07-02 00:00:00-04:00": 4.0}
         return {}
 
+    async def get_dividends(self, symbol: str) -> dict[str, Any]:
+        """Détachements RÉELS servis par yfinance sur la fenêtre du
+        portefeuille. Un double sans cette méthode ferait servir
+        `dividends_native: null` partout, et les totaux EUR tomberaient pour
+        une raison sans rapport avec ce que ces tests vérifient."""
+        return dict(_REAL_DIVIDENDS.get(symbol, {}))
+
     async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
         if symbol not in self._prices:
             raise RuntimeError(f"pas de cotation pour {symbol}")
@@ -296,6 +303,27 @@ class _FakeYFinance:
             "regularMarketTime": 1787515202,
             "marketState": "CLOSED",
         }
+
+
+# Calendrier de détachements réellement servi par yfinance pour ces symboles.
+# Seules les dates postérieures au 2026-01-01 sont conservées : les tests ne
+# regardent que la fenêtre du portefeuille, et un historique complet (154
+# lignes sur EOG) noierait la fixture.
+_REAL_DIVIDENDS: dict[str, dict[str, float]] = {
+    "RIO": {"2026-03-06 00:00:00-05:00": 2.54, "2026-08-14 00:00:00-04:00": 2.11},
+    "EOG": {
+        "2026-01-16 00:00:00-05:00": 1.02,
+        "2026-04-16 00:00:00-04:00": 1.02,
+        "2026-07-17 00:00:00-04:00": 1.02,
+    },
+    "AIXA.DE": {"2026-05-14 00:00:00+02:00": 0.15},
+    "VOXR": {"2026-03-31 00:00:00-04:00": 0.015, "2026-06-30 00:00:00-04:00": 0.015},
+    "NVO": {"2026-03-30 00:00:00-04:00": 1.275, "2026-08-17 00:00:00-04:00": 0.579},
+    # CRWD et TMDX n'ont JAMAIS versé de dividende : le dict vide est une
+    # information, pas une lacune de la fixture.
+    "CRWD": {},
+    "TMDX": {},
+}
 
 
 class _FakeFX:
@@ -435,5 +463,5 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
     assert totals["xirr"] > 0.4
 
 
-def test_the_shape_version_moved_to_v6():
-    assert _summary()["shape_version"] == "v6"
+def test_the_shape_version_keeps_moving_with_the_shape():
+    assert _summary()["shape_version"] == "v7"

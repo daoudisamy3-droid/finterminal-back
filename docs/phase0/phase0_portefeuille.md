@@ -835,7 +835,7 @@ rien qu'ISDW.L n'ait déjà.
 
 ---
 
-## 4. VAGUE 3 — D'OÙ VIENNENT SECTEUR ET PAYS ?
+## 4. VAGUE 3 — D'OÙ VIENNENT SECTEUR ET PAYS ?  *(CORRIGÉ au §19 : VOXR est dans l'univers, 3 lignes sur 4 résolvent)*
 
 Mesuré sur les quatre lignes ouvertes, AIXA comprise, comme demandé.
 
@@ -1608,7 +1608,7 @@ Deux réserves à porter dans le payload : 171 jours annualisés amplifient
 **Item 22 à spécifier « flux pour flux », pas « indice base 100 ».** Même
 coût, réponse différente.
 
-### 13.9 Item 23 se scinde : la moitié est livrable aujourd'hui, l'autre est bloquée
+### 13.9 Item 23 se scinde : la moitié est livrable aujourd'hui, l'autre est bloquée  *(chiffre corrigé au §19 : 23,3 % et non 39,7 %)*
 
 **23a — devise et concentration : aucune dépendance, mesuré à l'instant.**
 
@@ -1647,7 +1647,7 @@ revue, jamais perdue. Coût : **~40 lignes, zéro table, zéro migration.**
 Le jour où la cible doit se modifier depuis l'écran, la question se rouvre —
 mais elle se rouvrira sur une fonctionnalité demandée, pas par précaution.
 
-### 13.11 Item 26 a déjà sa Phase 0, et il est bloqué juridiquement, pas techniquement
+### 13.11 Item 26 a déjà sa Phase 0, et il est bloqué juridiquement, pas techniquement  *(l'exclusion de VOXR affirmée ici est FAUSSE, cf. §19)*
 
 `docs/phase0/brief_shariah_musaffa.md` (20/08/2026) le scope entièrement :
 table dédiée `shariah_status`, ingestion manuelle trimestrielle façon
@@ -1940,3 +1940,105 @@ qu'il est censé rendre inutile.
 - **Aucune PR ne touche la table `transactions` en schéma.** Le plan entier
   tient sans migration — le type `DEPOSIT` (PR 10) est une valeur, pas une
   colonne. C'est ce qui rend les 24 PR réversibles par simple revert.
+
+---
+
+## 19. CORRECTION — VOXR **est** dans l'univers, et mon §4 était faux
+
+Découvert en vérifiant la PR 9 en production. `GET /screener?q=VOXR` rend :
+
+```
+symbol       VOXR
+name         Vox Royalty Corp. Common Stock
+sector       Materials
+industry     Metals & Mining
+country      Canada
+market_cap   Small Cap
+exchange     NMS
+mic          XNAS
+```
+
+Le §4 affirmait : « **`VOXR` est absent de l'univers entièrement** ». C'est **faux**, et la faute est dans ma méthode de mesure, pas dans la donnée.
+
+### Ce qui l'avait masqué
+
+Faute de filtre par symbole — l'absence même que la PR 9 corrige — j'avais cherché VOXR par filtres catégoriels, en devinant ses attributs. J'avais deviné « Micro Cap ». Sa ligne porte **`Small Cap`**. Les trois requêtes rejouées :
+
+```
+country=all&industry=Metals & Mining&mic=XNAS&market_cap=Micro Cap   total=11   VOXR : NON
+country=all&industry=Metals & Mining&mic=XNAS                        total=61   VOXR : OUI
+country=Canada&mic=XNAS&market_cap=Micro Cap                         total=36   VOXR : NON
+```
+
+Un seul filtre deviné de travers, et la ligne disparaît d'une liste qui a l'air complète. **Un filtre catégoriel qui ne matche pas ne rend pas « introuvable » : il rend « absent », et rien ne distingue les deux.** C'est exactement le mode de défaillance que le dépôt proscrit ailleurs sous le nom de faux vert — et je l'ai commis en cherchant à établir une absence.
+
+La leçon vaut au-delà de ce cas : **on ne prouve pas une absence avec un outil qui filtre**. Il fallait un outil qui cherche, et il n'existait pas — la Phase 0 l'a d'ailleurs identifié comme le manque (§2.4). J'ai conclu à une absence en m'appuyant sur l'outil dont je venais d'établir qu'il ne savait pas répondre à cette question.
+
+### Ce que ça change, mesuré
+
+**Trois lignes sur quatre résolvent par symbole exact**, pas deux :
+
+```
+RIO   TROUVÉ  Materials   Metals & Mining              United Kingdom
+AIXA  ÉCHOUE  (1er résultat : AIXA.DE)
+EOG   TROUVÉ  Energy      Oil, Gas & Consumable Fuels  United States
+VOXR  TROUVÉ  Materials   Metals & Mining              Canada
+```
+
+Corrections à porter :
+
+| § | affirmation | correction |
+|---|---|---|
+| §4 | « 2 lignes sur 4 résolvent par symbole exact » | **3 sur 4**. Seule AIXA échoue. |
+| §4, §13.9 | « **39,7 %** du portefeuille hors du camembert sectoriel » | **23,3 %** — le seul poids d'AIXA. |
+| §13.11 | « `VOXR` est **structurellement exclu** de l'intersection `universe ∩ Musaffa` » | **Faux.** VOXR est dans `universe`, donc éligible à l'intersection. Sa couverture dépend de Musaffa seul. |
+| §14, N4 | « prérequis dur de 23b et de l'item 26 » | Reste vrai, mais **pour AIXA seule**. Le chantier rétrécit d'une table de résolution générale à un cas particulier. |
+
+Ce qui ne change pas : **AIXA ne résout toujours pas** — le portefeuille stocke `AIXA`, l'univers porte `AIXA.DE` parmi 17 lignes AIXTRON. La résolution reste nécessaire, elle est simplement moins étendue que je ne l'avais écrit.
+
+---
+
+## 20. MESURE — latence de la recherche, et une faiblesse de classement
+
+### Latence, cinq passages par requête
+
+```
+requête                 1er   médian      min      max
+temoin (sans q)      0.483 s  0.347 s  0.293 s  0.483 s
+q=AIXA               0.538 s  0.566 s  0.526 s  0.593 s
+q=AIXTRON            0.547 s  0.567 s  0.547 s  0.857 s
+q=EOG                0.766 s  0.606 s  0.529 s  0.766 s
+q=VOXR               0.516 s  0.589 s  0.516 s  0.693 s
+q=Vox Royalty        0.682 s  0.558 s  0.502 s  0.568 s
+```
+
+**Surcoût du `ILIKE` : +0,221 s, soit +64 %** sur la médiane du témoin. Cinq passages par requête pour que le démarrage à froid ne soit pas pris pour le régime établi ; le témoin sans `q` isole ce que coûte le parcours séquentiel du reste.
+
+Les 0,12-0,15 s mesurés en Phase 0 sur le screener filtré étaient une mesure **serveur**, sans aller-retour réseau — d'où le témoin à 0,35 s ici. Les deux ne se comparent pas directement ; c'est l'**écart** entre témoin et recherche qui mesure le `ILIKE`.
+
+**Verdict : utilisable, mais pas gratuit.** Pour un autocomplete qui déclenche à la frappe, 0,57 s exige un anti-rebond côté écran — sans quoi cinq lettres tapées lancent cinq parcours de 112 611 lignes. Le levier, si ça gêne : un index trigram (`pg_trgm`) sur `name` et `symbol`, créé **à la main**, `create_all` n'ajoutant pas d'index à une table existante.
+
+### Une faiblesse de classement, mesurée
+
+Le classement fait ce qu'il doit sur une recherche par **symbole** :
+
+```
+q=AIXA  ->  AIXA.DE (XETR) · AIXA.TI · AIXAD.XC · AIXA.F (XFRA) · AIXA.BE · AIXA.DU …
+```
+
+`AIXA.DE`, la cotation principale, arrive première ; les places secondaires allemandes suivent. **Mais sur une recherche par NOM, il se trompe :**
+
+```
+q=AIXTRON  ->  AIIXY (OTCM) · AIXXF (OTCM) · 0NP9.IL (XLON) · AIXA.DE (XETR) …
+```
+
+Les deux lignes **OTC** passent devant la cotation principale, parce qu'à rang de pertinence égal le départage est la **longueur du symbole** — et `AIIXY` fait 5 caractères contre 7 pour `AIXA.DE`. La longueur est un bon indice pour un symbole tapé, un mauvais pour un nom.
+
+Deux corrections possibles, aucune faite ici :
+
+1. **Déprioriser `OTCM`** comme les places secondaires allemandes. `WHITELIST_MIC_US` l'exclut déjà du défaut du screener, au motif qu'il est « trop bruité pour de la découverte long terme » — la même raison vaut au classement.
+2. **Ne départager par longueur que sur les rangs de symbole** (0 et 1), et par autre chose sur les rangs de nom.
+
+Deuxième détail : `AIXA.TI` et `AIXAD.XC` portent `mic: null` et échappent donc à la pénalité de place secondaire, ce qui les fait remonter au-dessus des lignes de Francfort. Sans conséquence sur la tête de liste, mais c'est un trou de la règle.
+
+**Aucune de ces trois n'est corrigée dans la PR 9** : elles se mesurent en production et se traitent ensemble, avec l'index trigram si la latence le justifie.

@@ -14,7 +14,7 @@ import asyncio
 import logging
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 from sqlalchemy import select
@@ -28,6 +28,12 @@ from app.services.portfolio_engine import (
     compute_fee_summary,
     compute_positions,
     parse_splits,
+    portfolio_cash_flows,
+)
+from app.services.xirr import (
+    REASON_NO_CASH_FLOW,
+    REASON_NO_VALUATION,
+    build_payload as build_xirr_payload,
 )
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.yfinance_service import YFinanceService
@@ -58,7 +64,10 @@ logger = logging.getLogger(__name__)
 # autre valorisation.
 # v5 : frais par ligne et en total, exposition par devise, concentration. Trois
 # agrégats additifs sur des colonnes déjà stockées — aucun appel réseau de plus.
-SUMMARY_SHAPE_VERSION = "v5"
+# v6 : bloc `xirr` dans `totals`. Rendement pondéré par la durée d'exposition,
+# à côté de `total_pnl_pct` qui ne l'est pas — les deux restent, et chacun dit
+# ce qu'il mesure.
+SUMMARY_SHAPE_VERSION = "v6"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -320,8 +329,17 @@ class PortfolioService:
             return None
         return numerator / denominator
 
-    async def get_portfolio_summary(self, db: AsyncSession) -> dict[str, Any]:
-        """Construit le résumé complet du portefeuille en EUR."""
+    async def get_portfolio_summary(
+        self, db: AsyncSession, *, valuation_date: date | None = None
+    ) -> dict[str, Any]:
+        """Construit le résumé complet du portefeuille en EUR.
+
+        `valuation_date` n'existe que pour **figer le jour dans un test** : le
+        XIRR est un taux annualisé dont la fenêtre s'allonge à chaque appel, et
+        une assertion sur 171 jours ne tiendrait pas demain. La production ne le
+        passe jamais et prend la date UTC du jour.
+        """
+        as_of_day = valuation_date or datetime.now(timezone.utc).date()
         transactions = await self._load_transactions(db)
         # Les quantites saisies sont dans la base du jour de l'ordre ; les prix
         # servis plus bas sont post-split. Sans ce plan, une ligne splittee
@@ -585,6 +603,57 @@ class PortfolioService:
             if fees["fees_eur"] is not None and totals["total_pnl_eur"] > 0
             else None
         )
+
+        # XIRR : le rendement pondéré par la DURÉE d'exposition, à côté de
+        # `total_pnl_pct` qui traite un euro de mars comme un euro d'août.
+        # Mesuré sur le portefeuille réel : 47,70 % contre 17,33 %, un facteur
+        # 2,75. Les deux sont justes, ils ne répondent pas à la même question.
+        #
+        # La valeur finale est `current_value_eur` — le même chiffre que les
+        # totaux servent juste au-dessus, jamais un total recalculé à part.
+        # Sans valorisation (aucune ligne priceable), il n'y a pas de flux
+        # terminal, donc pas de racine : `null` avec sa raison.
+        flows, flow_reason = portfolio_cash_flows(transactions)
+        if flow_reason is not None:
+            xirr_block = {
+                "xirr": None,
+                "xirr_unavailable_reason": flow_reason,
+                "xirr_window_days": None,
+                "xirr_first_cash_flow": None,
+                "xirr_cash_flows": 0,
+                "xirr_valuation_date": as_of_day.isoformat(),
+                "xirr_day_count": None,
+                "xirr_annualisation_caveat": None,
+            }
+        elif open_positions and totals["current_value_eur"] is None:
+            # Des lignes ouvertes, mais AUCUNE valorisée : le flux terminal est
+            # inconnu. Calculer sans lui rendrait le XIRR des seuls ordres
+            # bouclés — un chiffre plausible et faux, puisqu'il traite les
+            # positions encore détenues comme si elles ne valaient rien.
+            xirr_block = {
+                "xirr": None,
+                "xirr_unavailable_reason": REASON_NO_VALUATION,
+                "xirr_window_days": None,
+                "xirr_first_cash_flow": None,
+                "xirr_cash_flows": len(flows),
+                "xirr_valuation_date": as_of_day.isoformat(),
+                "xirr_day_count": None,
+                "xirr_annualisation_caveat": None,
+            }
+        else:
+            # `current_value_eur` vaut `None` aussi quand il n'y a PLUS aucune
+            # ligne ouverte : là, la valeur terminale est bien 0,00 € et le
+            # XIRR reste calculable. Les deux cas se distinguent par la
+            # présence de positions ouvertes, pas par le total.
+            terminal = totals["current_value_eur"]
+            if terminal is None:
+                terminal = 0.0
+            if flows:
+                flows = flows + [(as_of_day, terminal)]
+            xirr_block = build_xirr_payload(flows, valuation_date=as_of_day)
+            if not flows:
+                xirr_block["xirr_unavailable_reason"] = REASON_NO_CASH_FLOW
+        totals.update(xirr_block)
 
         totals["currency_exposure"] = compute_currency_exposure(open_positions)
         totals["concentration"] = compute_concentration(open_positions)

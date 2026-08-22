@@ -77,7 +77,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 15 outils portefeuille, macro, marchés et screener."""
+    """Enregistre les 16 outils portefeuille, macro, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -113,6 +113,32 @@ def register(server: FastMCP) -> None:
         une incohérence, ce sont deux questions différentes.
         """
         return await relay_get("/api/v1/portfolio/summary")
+
+    @server.tool()
+    async def portfolio_history() -> dict[str, Any]:
+        """Courbe de VALEUR du portefeuille en EUR, une valeur par séance.
+
+        Objet métier nu, sans enveloppe. Reconstruite depuis les transactions
+        à chaque appel, jamais stockée.
+
+        CE N'EST PAS UNE PERFORMANCE : la courbe monte quand on verse et
+        descend quand on retire. Le rendement se lit dans `totals.xirr` de
+        `portfolio_summary`.
+
+        À NE PAS RÉCONCILIER avec `portfolio_risk` : la courbe suit un
+        calendrier UNION avec report de la dernière clôture connue, là où le
+        risque INTERSECTE — un rendement n'existe pas sans ses deux bornes,
+        une valeur de portefeuille si. Les points reportés sont nommés ligne
+        par ligne dans `stale_lines`.
+
+        Les clôtures sont ajustées des SPLITS et PAS des dividendes, contrairement
+        au défaut de la source : la série ajustée des dividendes passe sous les
+        prix réellement payés (mesuré : RIO à 88,88 contre 93,37 le 2026-03-05).
+
+        200 avec `points: []` et `unavailable_reason` quand il n'y a rien à
+        tracer — jamais 404, jamais 503.
+        """
+        return await relay_get("/api/v1/portfolio/history")
 
     @server.tool()
     async def portfolio_risk() -> dict[str, Any]:

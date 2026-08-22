@@ -167,6 +167,58 @@ class FXService:
         await self.cache.set(cache_key, snapshot, _TTL_CURRENT)
         return snapshot
 
+    async def get_eurusd_daily_series(self, period: str) -> dict[str, float]:
+        """Série quotidienne EUR/USD `{"AAAA-MM-JJ": taux}` sur `period`.
+
+        Un appel unique pour toute la fenêtre, là où `get_eurusd_rate_at_date`
+        en coûte un PAR JOUR : sur 123 séances, la différence est de 123
+        allers-retours contre 1. Chaque date garde sa propre clé de cache
+        historique, mais rien n'oblige à les remplir une par une.
+
+        **Aucune interpolation, aucun report** ici : la série est rendue telle
+        que la source la donne, avec ses trous. C'est l'appelant qui décide
+        quoi en faire — `/portfolio/history` reporte la dernière clôture
+        connue et le DIT dans son payload, `/portfolio/risk` exclut la séance.
+        Deux règles justes, chacune pour sa question ; les mélanger ici les
+        rendrait indiscernables.
+
+        Rend `{}` si la source est muette, jamais une exception : une courbe
+        sans change se refuse en aval avec sa raison, elle ne fait pas tomber
+        la page.
+        """
+        cache_key = Cache.build_key("fx", "eurusd", "series", period)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        def _fetch() -> dict[str, float]:
+            ticker = yf.Ticker(_PAIR, session=self.session)
+            df = ticker.history(period=period, interval="1d", auto_adjust=False)
+            if df is None or df.empty:
+                return {}
+            out: dict[str, float] = {}
+            for index, row in df.iterrows():
+                value = row.get("Close")
+                # `value != value` teste le NaN sans importer numpy. yfinance
+                # en rend un sur la séance du jour des places européennes —
+                # mesuré le 2026-08-21 sur AIXA.DE et ISDW.L. Un NaN n'est pas
+                # une clôture, et le laisser passer contaminerait toute somme
+                # qui le touche.
+                if value is None or value != value:
+                    continue
+                out[str(index.date())] = float(value)
+            return out
+
+        try:
+            series = await asyncio.to_thread(_fetch)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Série EUR/USD %s indisponible : %s", period, e)
+            return {}
+
+        if series:
+            await self.cache.set(cache_key, series, _TTL_CURRENT)
+        return series
+
     async def get_eurusd_rate_at_date(self, at_date: date) -> float | None:
         """Taux EUR/USD à une date passée (jour ouvré <= date). None si KO."""
         cache_key = Cache.build_key("fx", "eurusd", at_date.isoformat())

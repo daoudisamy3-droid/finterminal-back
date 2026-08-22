@@ -2328,3 +2328,89 @@ demandait jusqu'ici les splits du ticker conventionnel `CASH`. Un aller-retour
 réseau garanti sans réponse, à chaque appel. Les versements sont désormais
 écartés de la COLLECTE, pas seulement du calcul.
 
+
+### 21.4 Historique de valeur — item 21, et un TROISIÈME piège que le §3.2 avait manqué
+
+La reconstruction du §3.1 tient : **123 séances**, calendrier UNION, aucune
+ligne sans données. Les valeurs, elles, ont changé avec le portefeuille.
+
+```
+== COURBE ==  (2026-03-03 -> 2026-08-21)
+  tickers à interroger    : AIXA, CRWD, EOG, NVO, RIO, TMDX, VOXR  (7)
+  calendrier UNION        : 123 séances
+  calendrier INTERSECTION : 117 séances (perte : 6, soit 4,9 %)
+  premier point           :  71,29 EUR
+  dernier point           : 216,83 EUR
+  /summary current_value_eur : 217,21 EUR      écart -0,38 EUR
+```
+
+**L'écart de 0,38 € au dernier point est expliqué, pas toléré.** yfinance rend
+`NaN` sur la séance du jour pour les places européennes — mesuré le 2026-08-21
+sur **AIXA.DE et ISDW.L**. La courbe reporte donc la clôture AIXA du 20/08
+(37,31) là où `/summary` lit le prix vivant (37,69). Le point porte
+`stale_lines: ["AIXA"]` : le report est dit, pas subi.
+
+C'est aussi ce qui fait passer la perte de l'intersection de 4,1 % (§3.1) à
+**4,9 %** : la séance du jour s'ajoute aux cinq jours fériés non alignés
+(06/04, 01/05, 25/05, 19/06, 03/07).
+
+#### Le piège que le §3.2 n'avait pas vu : le rétro-ajustement des DIVIDENDES
+
+Le §3.2 a mesuré les splits. Il en manquait un, du même genre et plus étendu :
+`Ticker.history()` rend par défaut `Close = Adj Close`, une série rebasée pour
+qu'un réinvestissement des coupons donne une performance continue.
+
+```
+== EFFET DE L'AJUSTEMENT DIVIDENDES SUR LA COURBE ==
+  points déplacés : 117 / 123
+  écart maximal   : 2026-03-05   brut 108,87 EUR -> ajusté 103,68 EUR  (-4,77 %)
+  dernier point   : identique (le facteur d'ajustement vaut 1 à la fin)
+```
+
+**Le contrôle qui tranche** : RIO cotait **93,37** le 2026-03-05, la série
+ajustée dit **88,88**, et le prix de transaction réellement saisi ce jour-là
+vaut **93,44**. Une courbe bâtie sur la série ajustée passe donc SOUS ce qui a
+été payé.
+
+Ce défaut est plus vicieux que celui des splits : il ne déforme **pas la fin**
+de la courbe, seulement tout ce qui précède. Une vérification qui ne regarde
+que le dernier point — le réflexe, puisque c'est lui qu'on peut comparer à
+`/summary` — le laisse passer intégralement. D'où `auto_adjust=False`, et un
+test qui regarde **le paramètre passé à l'appel** plutôt que les chiffres
+rendus.
+
+Les deux pièges vont d'ailleurs en sens **opposés** :
+
+| | effet sur la courbe | portée |
+|---|---|---|
+| splits ignorés | **−29,5 %** | 2 points sur 123 |
+| dividendes rétro-ajustés | **jusqu'à −4,77 %** | 117 points sur 123 |
+
+#### Décision D4 tranchée : UNION, et la règle est dans le payload
+
+`calendar_rule: "union"`, `stale_price_policy: "carry_forward"`,
+`price_series: "close_split_adjusted_only"` — trois choix **écrits dans la
+réponse** plutôt que déduits, comme `fx_source` et `weights_priced_at` le sont
+déjà ailleurs.
+
+Le report est **borné à 10 jours calendaires** : de quoi couvrir la plus longue
+fermeture réelle d'une place occidentale (Noël–Nouvel An) sans jamais lisser
+une suspension de cotation, qui dure des semaines et ne doit PAS produire une
+valeur. Au-delà, la ligne n'est pas valorisée et le point est marqué
+`complete: false`.
+
+#### Un défaut attrapé en écrivant les tests
+
+La première version bouclait sur les **séries disponibles** au lieu des lignes
+**détenues**. Une ligne dont la source est muette n'était alors ni valorisée,
+ni comptée comme non valorisée : `complete` restait `true` sur un point amputé.
+Le faux vert exact que le dépôt proscrit, et il n'a été vu que parce qu'un test
+coupait délibérément la série de TMDX.
+
+#### Coût
+
+Sept appels `get_history` + un appel de série de change, tous **en une salve**
+`asyncio.gather`. La période demandée est bornée par la **première
+transaction** (`6mo` ici), jamais `max` : NVO cote depuis 1981 et sa série
+complète pèse 373 Ko — à elle seule au-dessus du plafond MCP de 200 Ko.
+

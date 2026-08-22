@@ -741,7 +741,10 @@ class PortfolioService:
         # totaux servent juste au-dessus, jamais un total recalculé à part.
         # Sans valorisation (aucune ligne priceable), il n'y a pas de flux
         # terminal, donc pas de racine : `null` avec sa raison.
-        flows, flow_reason = portfolio_cash_flows(transactions)
+        flows, flow_reason, without_ncf = portfolio_cash_flows(transactions)
+        # Compté AVANT l'ajout de la valeur terminale : celle-ci n'est pas un
+        # montant reconstruit depuis une transaction, c'est la valorisation.
+        reconstructed = len(flows)
         if flow_reason is not None:
             xirr_block = {
                 "xirr": None,
@@ -778,7 +781,15 @@ class PortfolioService:
                 terminal = 0.0
             if flows:
                 flows = flows + [(as_of_day, terminal)]
-            xirr_block = build_xirr_payload(flows, valuation_date=as_of_day)
+            xirr_block = build_xirr_payload(
+                flows,
+                valuation_date=as_of_day,
+                # TOUS les montants sont reconstruits, par politique : le
+                # champ dit que la politique est appliquée, l'autre qu'elle est
+                # nécessaire.
+                amounts_reconstructed=reconstructed,
+                amounts_without_net_cash_flow=without_ncf,
+            )
             if not flows:
                 xirr_block["xirr_unavailable_reason"] = REASON_NO_CASH_FLOW
         totals.update(xirr_block)

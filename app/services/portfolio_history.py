@@ -36,6 +36,24 @@ Une courbe bâtie sur la série ajustée passe donc SOUS ce qui a été payé.
 D'où `auto_adjust=False` : `Close` reste ajusté des splits — ce qu'on veut,
 puisque les quantités le sont aussi — et cesse de l'être des dividendes.
 
+**Commentaire croisé — lire avec le bloc jumeau de `portfolio_benchmark.py`.**
+Ce module et le benchmark demandent des séries OPPOSÉES au même fournisseur, et
+ce n'est pas une incohérence à « harmoniser » :
+
+| module | `auto_adjust` | série | question |
+|---|---|---|---|
+| `portfolio_history` (ici) | **`False`** | `close_split_adjusted_only` | ce que la ligne **VALAIT** ce jour-là |
+| `portfolio_benchmark` | `True` (défaut) | `close_total_return` | ce que l'argent a **RAPPORTÉ** |
+
+Ici, la série brute est imposée par le FAIT : une valeur de portefeuille est ce
+qu'on aurait encaissé en vendant ce jour-là, et la série ajustée passe sous les
+prix réellement payés. Là-bas, le rendement total est imposé par la SYMÉTRIE :
+le XIRR du portefeuille compte déjà ses dividendes comme des entrées, et
+ignorer ceux du benchmark le pénaliserait de 1,50 point, mesuré.
+
+Un test verrouille que les deux constantes `PRICE_SERIES` diffèrent — les
+égaliser « pour la cohérence » casserait l'un des deux.
+
 **3. Le calendrier — UNION ou INTERSECTION (décision D4).** Retenu : **UNION**,
 avec report de la dernière clôture connue. Mesuré : 123 séances contre 117,
 soit **4,9 % de points perdus** par l'intersection, sur des jours fériés XETRA

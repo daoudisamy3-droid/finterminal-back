@@ -21,20 +21,35 @@ support.
 
 ## Le cours utilisé est le RENDEMENT TOTAL, et c'est une décision
 
-Le XIRR du portefeuille compte ses dividendes comme des entrées de flux : c'est
-déjà un rendement total. Comparer à un benchmark dont on ignorerait les
-distributions le désavantagerait mécaniquement. Mesuré sur ISDW.L, qui a
-distribué une fois sur la fenêtre :
+**Commentaire croisé — lire avec le bloc jumeau de `portfolio_history.py`.**
+Les deux modules demandent des séries de prix OPPOSÉES au même fournisseur, et
+ce n'est pas une incohérence à « harmoniser » : c'est deux questions.
+
+| module | `auto_adjust` | série | question |
+|---|---|---|---|
+| `portfolio_history` | **`False`** | `close_split_adjusted_only` | ce que la ligne **VALAIT** ce jour-là |
+| `portfolio_benchmark` (ici) | `True` (défaut) | `close_total_return` | ce que l'argent a **RAPPORTÉ** |
+
+Ici, le rendement total est imposé par la SYMÉTRIE : le XIRR du portefeuille
+compte ses dividendes comme des entrées de flux, donc c'est déjà un rendement
+total. Comparer à un benchmark dont on ignorerait les distributions le
+désavantagerait mécaniquement. Mesuré sur ISDW.L, qui a distribué une fois sur
+la fenêtre :
 
 ```
 série brute (distributions ignorées)      XIRR 34,90 %
 série rendement total (réinvesties)       XIRR 36,40 %
 ```
 
-**1,50 point** d'écart, entièrement au détriment du benchmark. D'où la série
-rétro-ajustée des dividendes — l'exact opposé du choix fait pour la courbe de
-valeur (`portfolio_history`), et pour la raison symétrique : là-bas on veut ce
-que la ligne VALAIT, ici ce qu'elle a RAPPORTÉ.
+**1,50 point** d'écart, entièrement artificiel.
+
+Là-bas, la série brute est imposée par le FAIT : une courbe de valeur bâtie sur
+la série ajustée passe sous les prix réellement payés — RIO cotait 93,37 le
+2026-03-05, la série ajustée dit 88,88, et le prix saisi ce jour-là vaut 93,44.
+
+Un test verrouille que les deux constantes `PRICE_SERIES` diffèrent : les
+égaliser « pour la cohérence » casserait l'un des deux, et le payload cesserait
+de dire lequel il sert.
 
 ## Trois asymétries, toutes en faveur du benchmark, toutes dites
 
@@ -68,12 +83,19 @@ import logging
 from datetime import date
 from typing import Any, Mapping, Sequence
 
+from app.services.xirr import HORIZON_WARNING_BELOW_DAYS as XIRR_HORIZON_WARNING_BELOW_DAYS
 from app.services.xirr import build_payload as build_xirr_payload
 
 logger = logging.getLogger(__name__)
 
 BENCHMARK_SHAPE_VERSION = "v1"
 PRICE_SERIES = "close_total_return"
+
+# Même seuil que `xirr.HORIZON_WARNING_BELOW_DAYS`, IMPORTÉ et non recopié : un
+# avertissement d'horizon qui se déclencherait à 365 jours d'un côté et à 180
+# de l'autre ferait dire à deux payloads du même chantier deux choses
+# différentes du même portefeuille.
+HORIZON_WARNING_BELOW_DAYS = XIRR_HORIZON_WARNING_BELOW_DAYS
 
 REASON_NO_CASH_FLOW = "no_cash_flow"
 REASON_NO_PRICE_SERIES = "no_price_series"
@@ -193,6 +215,8 @@ def compare(
     currency: str,
     name: str,
     valuation_date: date,
+    amounts_reconstructed: int | None = None,
+    amounts_without_net_cash_flow: int | None = None,
 ) -> dict[str, Any]:
     """Payload complet : portefeuille, benchmark, et l'écart entre les deux.
 
@@ -208,13 +232,16 @@ def compare(
         valuation_date=valuation_date,
     )
 
-    portfolio_block = (
-        build_xirr_payload(
-            list(flows) + [(valuation_date, portfolio_value_eur)],
-            valuation_date=valuation_date,
-        )
+    terminal = (
+        [(valuation_date, portfolio_value_eur)]
         if flows and portfolio_value_eur is not None
-        else build_xirr_payload(list(flows), valuation_date=valuation_date)
+        else []
+    )
+    portfolio_block = build_xirr_payload(
+        list(flows) + terminal,
+        valuation_date=valuation_date,
+        amounts_reconstructed=amounts_reconstructed,
+        amounts_without_net_cash_flow=amounts_without_net_cash_flow,
     )
 
     benchmark_block: dict[str, Any]
@@ -244,6 +271,17 @@ def compare(
         "benchmark_name": name,
         "valuation_date": valuation_date.isoformat(),
         "cash_flows": len(flows),
+        # Les DEUX taux sont annualisés, donc l'avertissement porte sur
+        # l'ÉCART autant que sur chacun : sur une fenêtre courte,
+        # l'annualisation amplifie des deux côtés, et un delta de +11,31 pt
+        # peut valoir quelques points de moins une fois l'exercice complet.
+        # Même seuil et même sémantique que `/summary`, par import.
+        "annualized": True,
+        "window_days": portfolio_block.get("xirr_window_days"),
+        "horizon_warning": bool(portfolio_block.get("xirr_horizon_warning")),
+        "horizon_warning_below_days": HORIZON_WARNING_BELOW_DAYS,
+        "amounts_reconstructed": amounts_reconstructed,
+        "amounts_without_net_cash_flow": amounts_without_net_cash_flow,
         "portfolio": {
             "xirr": portfolio_rate,
             "xirr_unavailable_reason": portfolio_block.get("xirr_unavailable_reason"),

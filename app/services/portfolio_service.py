@@ -526,7 +526,7 @@ class PortfolioService:
         as_of = valuation_date or datetime.now(timezone.utc).date()
         summary = await self.get_portfolio_summary(db, valuation_date=as_of)
         transactions = await self._load_transactions(db)
-        flows, flow_reason = portfolio_cash_flows(transactions)
+        flows, flow_reason, without_ncf = portfolio_cash_flows(transactions)
 
         symbol = PORTFOLIO_BENCHMARK["symbol"]
         currency = PORTFOLIO_BENCHMARK["currency"]
@@ -557,6 +557,8 @@ class PortfolioService:
             parse_closes(rows),
             {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
             portfolio_value_eur=summary["totals"]["current_value_eur"],
+            amounts_reconstructed=len(flows),
+            amounts_without_net_cash_flow=without_ncf,
             symbol=symbol,
             currency=currency,
             name=PORTFOLIO_BENCHMARK["name"],

@@ -61,7 +61,7 @@ def _fx() -> dict[date, float]:
 
 
 def _flows() -> list[tuple[date, float]]:
-    flows, reason = portfolio_cash_flows(TRANSACTIONS)
+    flows, reason, _ = portfolio_cash_flows(TRANSACTIONS)
     assert reason is None
     return flows
 
@@ -174,6 +174,10 @@ def test_the_choice_is_the_opposite_of_the_value_curve_and_that_is_deliberate():
     Ce ne sont pas deux conventions incohérentes, ce sont deux questions : la
     courbe dit ce que la ligne VALAIT, le benchmark ce qu'elle a RAPPORTÉ. Le
     payload nomme laquelle il sert.
+
+    Le test verrouille la DIFFÉRENCE, pas les valeurs : les égaliser « pour la
+    cohérence » est le geste que ce chantier redoute, et il casserait l'un des
+    deux modules sans qu'aucun chiffre ne devienne visiblement absurde.
     """
     from app.services.portfolio_history import PRICE_SERIES as HISTORY_SERIES
     from app.services.portfolio_benchmark import PRICE_SERIES as BENCHMARK_SERIES
@@ -181,6 +185,117 @@ def test_the_choice_is_the_opposite_of_the_value_curve_and_that_is_deliberate():
     assert HISTORY_SERIES == "close_split_adjusted_only"
     assert BENCHMARK_SERIES == "close_total_return"
     assert HISTORY_SERIES != BENCHMARK_SERIES
+
+
+def test_both_modules_carry_the_cross_reference_that_explains_the_opposition():
+    """Le commentaire croisé, demandé en revue et verrouillé.
+
+    Un lecteur qui tombe sur `auto_adjust=False` dans un module et sur le
+    défaut dans l'autre doit trouver l'explication SUR PLACE, pas dans une PR
+    fermée. Chaque module nomme donc l'autre et porte le tableau des deux
+    questions.
+    """
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent / "app" / "services"
+    history = (root / "portfolio_history.py").read_text(encoding="utf-8")
+    benchmark = (root / "portfolio_benchmark.py").read_text(encoding="utf-8")
+
+    assert "portfolio_benchmark.py" in history
+    assert "portfolio_history.py" in benchmark
+    for text in (history, benchmark):
+        assert "Commentaire croisé" in text
+        # Les deux mots qui portent l'opposition, dans les deux fichiers.
+        assert "VALAIT" in text
+        assert "RAPPORTÉ" in text
+
+
+def test_the_horizon_warning_matches_the_summary_and_is_not_recopied():
+    """Même seuil des deux côtés, par IMPORT et non par copie.
+
+    Un avertissement qui se déclencherait à 365 jours dans `/summary` et à 180
+    dans `/benchmark` ferait dire à deux payloads du même chantier deux choses
+    différentes du même portefeuille.
+    """
+    from app.services.xirr import HORIZON_WARNING_BELOW_DAYS as XIRR_THRESHOLD
+    from app.services.portfolio_benchmark import HORIZON_WARNING_BELOW_DAYS
+
+    assert HORIZON_WARNING_BELOW_DAYS is XIRR_THRESHOLD
+
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    assert payload["annualized"] is True
+    assert payload["window_days"] == 171
+    assert payload["horizon_warning"] is True
+    assert payload["horizon_warning_below_days"] == 365
+
+
+def test_the_horizon_warning_applies_to_the_DELTA_and_not_only_to_each_rate():
+    """Ce que l'avertissement protège vraiment : l'écart.
+
+    Les deux taux sont annualisés sur la même fenêtre courte, donc l'écart
+    l'est aussi. +11,31 pt sur 171 jours n'est pas +11,31 pt sur un exercice —
+    et c'est ce delta que le hero du front doit afficher en tête.
+    """
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    assert round(payload["delta_annualized_pt"], 2) == 11.31
+    assert payload["horizon_warning"] is True
+    assert payload["window_days"] < payload["horizon_warning_below_days"]
+    # Le caveat correspondant est servi, et il nomme les deux côtés.
+    caveats = " ".join(payload["caveats"])
+    assert "ANNUALISÉ" in caveats
+    assert "des deux côtés" in caveats
+
+
+def test_the_horizon_warning_falls_on_a_long_enough_window():
+    """Contrôle positif : sans lui, `true` serait indiscernable d'une constante."""
+    flows = [(date(2024, 1, 2), -1000.0), (date(2024, 6, 3), -500.0)]
+    series = {date(2024, 1, 2): 50.0, date(2024, 6, 3): 55.0, date(2026, 1, 2): 70.0}
+    fx = {date(2024, 1, 2): 1.1, date(2024, 6, 3): 1.1, date(2026, 1, 2): 1.1}
+    payload = compare(
+        flows,
+        series,
+        fx,
+        portfolio_value_eur=2000.0,
+        symbol="X",
+        currency="USD",
+        name="x",
+        valuation_date=date(2026, 1, 2),
+    )
+    assert payload["window_days"] == 731
+    assert payload["horizon_warning"] is False
+    assert payload["annualized"] is True
+
+
+def test_the_benchmark_payload_counts_the_amounts_it_replayed():
+    """Les mêmes compteurs qu'au `/summary`, et pour la même raison.
+
+    Le benchmark rejoue des flux dont TOUS les montants ont été reconstruits ;
+    quatre n'auraient pas pu être lus. Sans ces compteurs, un lecteur du
+    benchmark ne saurait pas que la comparaison repose sur des montants
+    rebâtis.
+    """
+    payload, _ = _run_service()
+    assert payload["amounts_reconstructed"] == 21
+    assert payload["amounts_without_net_cash_flow"] == 4
+    assert payload["cash_flows"] == 21
 
 
 # --- La méthode : flux pour flux, pas base 100 ------------------------------

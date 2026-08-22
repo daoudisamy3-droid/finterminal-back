@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import Any
 
 from app.services.dividend_reconciliation import (
+    DETACHMENT_STATUS_VALUES,
+    DIVIDENDS_STATUS_VALUES,
     PAYMENT_WINDOW_DAYS,
     STATUS_NONE_DETACHED,
     STATUS_RECORDED,
@@ -263,8 +265,8 @@ def test_a_silent_source_does_not_erase_what_was_actually_recorded():
     assert rec["detachments"] is None
 
 
-def test_a_recent_detachment_is_not_due_rather_than_missing():
-    """RIO, ex-2026-08-14, 7 jours : `not_due`, pas `missing`.
+def test_a_recent_detachment_is_pending_rather_than_missing():
+    """RIO, ex-2026-08-14, 7 jours : `pending`, pas `missing`, 1,1430 $ dus.
 
     Le prix de cette prudence est écrit : un oubli réel reste invisible
     60 jours. L'alternative — crier au bout d'une semaine — produirait une
@@ -274,11 +276,11 @@ def test_a_recent_detachment_is_not_due_rather_than_missing():
     rec = reconcile_ticker(rows_for("RIO"), calendar_for("RIO"), as_of=AS_OF)
     assert rec["detachments_count"] == 2
     recent = [r for r in rec["detachments"] if r["ex_date"] == "2026-08-14"][0]
-    assert recent["status"] == "not_due"
+    assert recent["status"] == "pending"
     assert recent["age_days"] == 7
     assert round(recent["gross_due_native"], 4) == 1.1430
     assert rec["missing_count"] == 0
-    assert rec["not_due_count"] == 1
+    assert rec["pending_count"] == 1
     # Le même détachement, vu 61 jours plus tard, devient MANQUANT.
     later = reconcile_ticker(
         rows_for("RIO"), calendar_for("RIO"), as_of=date(2026, 10, 15)
@@ -439,10 +441,10 @@ def test_the_real_book_reconciles_four_out_of_five_detachments():
     assert rec["detachments"] == 5
     assert rec["matched"] == 4
     assert rec["missing"] == 0
-    assert rec["not_due"] == 1
+    assert rec["pending"] == 1
     assert rec["lines_with_missing"] == []
     assert rec["lines_unresolved"] == []
-    assert round(rec["not_due_gross_by_currency"]["USD"], 4) == 1.1430
+    assert round(rec["pending_gross_by_currency"]["USD"], 4) == 1.1430
     assert rec["payment_window_days"] == PAYMENT_WINDOW_DAYS
 
 
@@ -466,6 +468,89 @@ def test_every_real_line_serves_a_number_and_none_serves_null_today():
         "VOXR": "recorded",
     }
     assert all(line["dividends_native"] is not None for line in lines)
+
+
+def test_the_four_states_are_enumerated_in_the_payload_not_inferred():
+    """Les états sont SERVIS, pas déduits de `null` / `0.0`.
+
+    Un consommateur qui inférerait l'état depuis la valeur referait le
+    raisonnement que ce chantier supprime — et le referait faux : `null`
+    couvre DEUX cas très différents, un dividende détaché jamais saisi et une
+    source qui n'a pas répondu. Le premier appelle une saisie, le second une
+    nouvelle tentative.
+    """
+    payload = _summary()
+    enumeration = payload["totals"]["dividends_reconciliation"][
+        "dividends_status_values"
+    ]
+    assert set(enumeration) == {
+        "recorded",
+        "none_detached",
+        "unrecorded_detachment",
+        "unknown",
+    }
+    assert set(enumeration) == set(DIVIDENDS_STATUS_VALUES)
+    # Chaque état porte sa définition, et elle dit ce que vaut le champ.
+    assert "0.0" in enumeration["none_detached"]
+    assert "null" in enumeration["unrecorded_detachment"]
+    assert "null" in enumeration["unknown"]
+
+    # Toute ligne servie porte un état de cette énumération : rien à inférer.
+    lines = payload["open_positions"] + payload["closed_positions"]
+    assert lines
+    for line in lines:
+        assert line["dividends_status"] in enumeration
+
+
+def test_the_three_detachment_states_are_enumerated_too():
+    """Même règle un cran plus bas : `matched` / `pending` / `missing`.
+
+    `pending` et `missing` se ressemblent — les deux disent « rien n'est saisi »
+    — et n'appellent pas la même action. L'énumération porte la différence.
+    """
+    reconciliation = _summary()["totals"]["dividends_reconciliation"]
+    enumeration = reconciliation["detachment_status_values"]
+    assert set(enumeration) == {"matched", "pending", "missing"}
+    assert set(enumeration) == set(DETACHMENT_STATUS_VALUES)
+    assert "PAS un manque" in enumeration["pending"]
+
+    served = {
+        row["status"]
+        for line in _summary()["open_positions"]
+        if line["dividends_reconciliation"]
+        for row in (line["dividends_reconciliation"]["detachments"] or [])
+    }
+    assert served <= set(enumeration)
+
+
+def test_RIO_ex_2026_08_14_is_pending_with_1_1430_dollars_due():
+    """Le cas nommé en revue, de bout en bout dans le payload.
+
+    Sept jours d'ancienneté : `pending`, pas `missing` — le pire décalage réel
+    mesuré est de 41 jours (RIO lui-même, en mars). Et le montant attendu est
+    servi, sans quoi « en attente » ne serait pas actionnable.
+    """
+    payload = _summary()
+    rio = next(p for p in payload["open_positions"] if p["ticker"] == "RIO")
+    rows = rio["dividends_reconciliation"]["detachments"]
+    recent = next(r for r in rows if r["ex_date"] == "2026-08-14")
+
+    assert recent["status"] == "pending"
+    assert round(recent["gross_due_native"], 4) == 1.1430
+    assert rio["currency"] == "USD"
+    assert recent["age_days"] == 7
+    assert recent["recorded_native"] is None
+    assert recent["matched_transaction_id"] is None
+
+    # La ligne, elle, reste `recorded` : le détachement de mars a bien été
+    # touché. Un détachement en attente ne fait pas basculer la ligne entière.
+    assert rio["dividends_status"] == "recorded"
+    assert rio["dividends_native"] == 0.66
+
+    totals = payload["totals"]["dividends_reconciliation"]
+    assert totals["pending"] == 1
+    assert totals["missing"] == 0
+    assert round(totals["pending_gross_by_currency"]["USD"], 4) == 1.1430
 
 
 def test_a_missing_dividend_makes_the_line_total_null_and_not_smaller():

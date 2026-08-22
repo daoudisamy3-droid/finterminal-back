@@ -33,6 +33,7 @@ from app.routes.portfolio import (
     TransactionIn,
     _resolved_fields,
 )
+from app.services.portfolio_engine import compute_positions
 
 
 def run(coro: Any) -> Any:
@@ -181,10 +182,51 @@ def test_lowercase_is_still_accepted_on_type_and_currency() -> None:
     assert (tx.transaction_type, tx.currency, tx.ticker) == ("BUY", "USD", "RIO")
 
 
-def test_the_declared_vocabularies_are_the_ones_the_engine_knows() -> None:
-    """Garde-fou de cohérence : `portfolio_engine` ignore un type inconnu en
-    fabriquant une position fantôme. Les deux listes doivent rester alignées."""
-    assert TRANSACTION_TYPES == ("BUY", "SELL", "DIVIDEND")
+def test_every_declared_type_is_actually_handled_by_the_engine() -> None:
+    """Garde-fou de cohérence, et il ne pin PLUS le vocabulaire.
+
+    Il l'épinglait — `== ("BUY", "SELL", "DIVIDEND")` — et il a fait son
+    travail : l'ajout de `DEPOSIT` l'a fait tomber, ce qui est exactement le
+    signal voulu. Mais une épingle littérale ne vérifie que la liste, pas ce
+    qui compte : que le MOTEUR sache traiter chaque type déclaré.
+
+    `portfolio_engine` journalise « type inconnu » et l'ignore — sauf que
+    `by_ticker` a déjà créé la clé, donc une position fantôme sort quand même.
+    C'est CE défaut que le test doit attraper, pas un désaccord de tuple.
+    """
+    import logging
+
+    for ttype in TRANSACTION_TYPES:
+        ligne = {
+            "date": "2026-03-05",
+            "transaction_type": ttype,
+            "ticker": "TEST",
+            "currency": "EUR",
+            "fees": 0.0,
+            "quantity": 1.0 if ttype in ("BUY", "SELL") else None,
+            "unit_price": 100.0 if ttype in ("BUY", "SELL") else None,
+            "net_cash_flow": 100.0,
+            "fx_rate_to_eur": 1.0,
+            "dividend_amount": 100.0 if ttype == "DIVIDEND" else None,
+        }
+        logger = logging.getLogger("app.services.portfolio_engine")
+        records: list[logging.LogRecord] = []
+        handler = logging.Handler()
+        handler.emit = records.append  # type: ignore[method-assign]
+        logger.addHandler(handler)
+        try:
+            compute_positions([ligne])
+        finally:
+            logger.removeHandler(handler)
+
+        inconnus = [r for r in records if "inconnu" in r.getMessage()]
+        assert not inconnus, f"{ttype} est déclaré mais le moteur ne le connaît pas"
+
+
+def test_the_declared_currencies_are_the_ones_the_fx_path_knows() -> None:
+    """`_resolve_fx_rate` n'a que deux chemins : EUR vaut 1,0, tout le reste
+    prend le taux EUR/USD. Une devise de plus déclarée ici sans taux câblé
+    ferait appliquer le dollar à autre chose que le dollar."""
     assert CURRENCIES == ("EUR", "USD")
 
 

@@ -566,3 +566,130 @@ absent ? Deux lectures s'opposent — une colonne dérivable ne devrait pas êtr
 stockée (elle peut diverger de ses composantes), ou une colonne présente sur
 15 lignes sur 26 est pire qu'une colonne absente partout. Le calcul ne dépend
 plus de cette réponse ; la cohérence de la table, si.
+
+---
+
+## 7. MERGES
+
+Journal des vérifications de production, un bloc par merge. Chaque bloc porte
+les **valeurs réellement lues**, jamais « conforme ».
+
+### 7.1 #72 — ARRÊT : la PR n'est pas mergée
+
+La vérification a été demandée « après merge de #72 ». **#72 est toujours
+ouverte.** Trois sources indépendantes, le 2026-08-22 à 21:36 UTC :
+
+```
+gh pr view 72 --json state,mergedAt,mergeCommit
+  -> state=OPEN  mergedAt=null  commit=none
+
+gh api repos/daoudisamy3-droid/finterminal-back/branches/main
+  -> 6d3daad1  feat(portfolio): a cash deposit is representable, ... (#65)
+
+git show origin/main:tests/test_universe_endpoints.py | grep -c TEST_DATABASE_URL
+  -> 0
+git ls-tree -r origin/main --name-only | grep -c bloc_c_corrections
+  -> 0
+```
+
+`origin/main` est au même commit qu'avant l'ouverture des sept PR. Ni le
+garde-fou, ni ce rapport n'y sont.
+
+**L'étape 2 n'est donc pas engagée, et rien n'a été dit à Daoudi sur #66.**
+Enchaîner aurait produit un vert qui ne prouve rien : une prod qui répond 200
+répond 200 avec ou sans #72.
+
+#### Ce qui a quand même été vérifié, et qui ne dépend pas du merge
+
+**(a) La production est vivante.** Ce constat vaut liveness, **pas** validation
+de #72.
+
+```
+GET /health           HTTP 200  0,098 s   {"status":"healthy"}
+GET /api/v1/health    HTTP 200  0,227 s
+  access_control : configured=true, request_authenticated=false
+  sources        : fmp, yfinance, finnhub, fred, twelvedata, ecb — toutes configurées
+  cache          : redis_connected=true
+  db             : postgres_connected=true
+  timestamp      : 2026-08-22T21:36:20.798476+00:00
+```
+
+**#72 est de toute façon INVÉRIFIABLE en production, par construction.** Elle
+ne touche que `tests/` et `README.md` : aucun octet de son diff n'atteint
+l'image servie. Chercher une trace de #72 dans un payload serait chercher ce
+qui ne peut pas s'y trouver. Sa vérification est locale, et c'est le (c).
+
+**Empreinte du build servi**, faute de champ de version applicatif :
+`portfolio_summary.shape_version` vaut **`v4`** — donc la prod est également
+antérieure à #66, qui la porterait à `v5`. Cohérent avec un `main` intact.
+
+**(b) Intégrité des transactions — CONFORME, 26/26.**
+
+```
+lignes          : 26
+ids présents    : 1..16, 18..27      (17 absent)
+dernière ligne  : #27, 2026-08-05, DEPOSIT 40,00 USD
+
+RIO    0,265625   + 0,27606007                = 0,54168507   attendu 0,54168507
+AIXA   0,52875082 + 0,33516315 + 0,13744654   = 1,00136051   attendu 1,00136051
+EOG    0,19409938 + 0,18491768                = 0,37901706   attendu 0,37901706
+TMDX   0,9975679                              = 0,9975679    attendu 0,9975679
+```
+
+Recoupé sur `portfolio_summary.open_positions[].quantity` : les quatre valeurs
+sont identiques au chiffre près. Aucune divergence.
+
+**(c) Le garde-fou, localement, sur la branche de #72.** Trois chemins exercés.
+
+**Sans `TEST_DATABASE_URL`** — ligne de refus exacte, telle que `pytest -rs`
+la rend :
+
+```
+SKIPPED [1] tests\test_universe_endpoints.py:313: DATABASE_URL pointe
+switchyard.proxy.rlwy.net, hors machine locale. Ce module exécute CREATE SCHEMA
+puis DROP SCHEMA universe_test CASCADE et refuse de le faire ailleurs que sur
+une base jetable — poser TEST_DATABASE_URL.
+```
+
+52 tests skippés, 3 tests de garde exécutés. Le message nomme l'hôte refusé,
+le DDL en cause et la variable à poser — et **pas l'URL**, qui porte le mot de
+passe.
+
+**Avec `TEST_DATABASE_URL` pointant la production** — la garde ne skippe pas,
+elle lève :
+
+```
+E  RuntimeError: TEST_DATABASE_URL désigne un hôte de PRODUCTION
+   (switchyard.proxy.rlwy.net). Ce module exécute CREATE SCHEMA puis
+   DROP SCHEMA universe_test CASCADE : il lui faut une base jetable.
+   Poser TEST_DATABASE_URL sur un Postgres local.
+```
+
+C'est le comportement voulu : une variable remplie à la main est une intention,
+et l'intention la plus fréquente y est un copier-coller.
+
+**Avec `TEST_DATABASE_URL` pointant `localhost:5433`** — la porte s'ouvre :
+plus aucun skip, les 52 tests s'exécutent et échouent sur la connexion.
+
+```
+E  ConnectionRefusedError: [WinError 1225] Le système distant a refusé la
+   connexion réseau
+3 passed, 52 errors
+```
+
+**Ce que ça prouve, et ce que ça ne prouve pas.** Ça prouve que la liste
+blanche accepte `localhost` et que la garde est bien la variable, pas un skip
+écrit en dur. **Ça ne prouve PAS que la suite est verte avec une base de
+test** : ce poste n'a **ni Docker, ni Podman, ni Postgres, ni `psql`**
+(`where.exe docker.exe / podman.exe / postgres.exe / psql.exe` → introuvables ;
+aucun service `*postgres*`). La moitié « suite verte, compte des tests » du (c)
+est donc **non exécutée**, et je ne l'invente pas.
+
+Ce qu'il faudrait pour la produire : un Postgres jetable, par exemple
+`docker run --rm -d -p 5433:5432 -e POSTGRES_PASSWORD=test postgres:16`, puis
+la commande du README. À faire sur un poste qui a Docker, ou en CI.
+
+#### Suite
+
+À reprendre à l'étape 1 dès que `origin/main` porte #72. Rien à corriger d'ici
+là : les sept branches sont poussées et à jour.

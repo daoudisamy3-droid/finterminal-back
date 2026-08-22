@@ -57,6 +57,13 @@ _SENS_MAP = {
     "sell": "SELL",
     "dividende": "DIVIDEND",
     "dividend": "DIVIDEND",
+    # Versement d'espèces. Quatre libellés parce qu'un export de courtier ne
+    # choisit pas son vocabulaire pour nous, et qu'un sens non reconnu est
+    # désormais compté en ligne illisible — donc bruyant.
+    "depot": "DEPOSIT",
+    "dépôt": "DEPOSIT",
+    "versement": "DEPOSIT",
+    "deposit": "DEPOSIT",
 }
 
 # En-têtes français -> clé interne. Normalisés (lower, strip).

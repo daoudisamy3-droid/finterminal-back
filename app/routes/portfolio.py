@@ -39,7 +39,14 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/portfolio", tags=["portfolio"])
 
 
-TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND")
+TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND", "DEPOSIT")
+
+# Ticker conventionnel d'un versement. Un dépôt n'est attaché à AUCUN titre,
+# mais `transactions.ticker` est NOT NULL — et altérer une table peuplée est
+# précisément ce que le dépôt ne sait pas faire sans Alembic. La convention
+# coûte zéro migration ; ce qui compte est que `compute_positions` écarte ces
+# lignes AVANT de grouper, sinon la convention fabrique une position fantôme.
+CASH_TICKER = "CASH"
 
 # EUR et USD, et rien d'autre — pas par frilosité, par honnêteté du change.
 # `_resolve_fx_rate` ne connaît que deux chemins : EUR vaut 1,0, et TOUT LE
@@ -84,7 +91,12 @@ class TransactionIn(BaseModel):
 
     date: date
     transaction_type: str
-    ticker: str = Field(min_length=1, max_length=24, pattern=_TICKER_PATTERN)
+    # Optionnel POUR LES SEULS versements, complété par `CASH_TICKER` dans le
+    # validateur de modèle. Le rendre optionnel tout court laisserait passer un
+    # achat sans titre.
+    ticker: str | None = Field(
+        default=None, min_length=1, max_length=24, pattern=_TICKER_PATTERN
+    )
     company: str | None = Field(default=None, max_length=200)
     isin: str | None = None
     # `gt=0` et non `ge=0` : une quantité nulle ne crée pas de position, elle
@@ -137,8 +149,8 @@ class TransactionIn(BaseModel):
 
     @field_validator("ticker")
     @classmethod
-    def _upper_ticker(cls, value: str) -> str:
-        return value.strip().upper()
+    def _upper_ticker(cls, value: str | None) -> str | None:
+        return value.strip().upper() if value else None
 
     @field_validator("isin")
     @classmethod
@@ -180,6 +192,33 @@ class TransactionIn(BaseModel):
         impossible à distinguer d'une ligne jamais saisie. C'est la garde qui
         manque le plus à un formulaire de saisie.
         """
+        if self.transaction_type == "DEPOSIT":
+            # Un versement n'a ni titre, ni quantité, ni prix. Les accepter
+            # ferait entrer une ligne à mi-chemin entre un dépôt et un achat,
+            # que rien en aval ne saurait interpréter.
+            if self.quantity is not None or self.unit_price is not None:
+                raise ValueError(
+                    "DEPOSIT n'a ni quantity ni unit_price : un versement "
+                    "n'achète rien"
+                )
+            if self.net_cash_flow is None:
+                raise ValueError("DEPOSIT exige net_cash_flow, le montant versé")
+            if self.net_cash_flow <= 0:
+                # Un retrait est un mouvement distinct, pas un dépôt négatif.
+                # Le représenter ainsi ferait dire « versé » à un décaissement,
+                # et la cadence DCA (PR 22) compterait un retrait comme un
+                # apport.
+                raise ValueError(
+                    "DEPOSIT exige un net_cash_flow strictement positif ; "
+                    "un retrait n'est pas un versement négatif"
+                )
+            if self.ticker is None:
+                object.__setattr__(self, "ticker", CASH_TICKER)
+            return self
+
+        if self.ticker is None:
+            raise ValueError(f"{self.transaction_type} exige un ticker")
+
         if self.transaction_type in ("BUY", "SELL"):
             missing = [
                 name

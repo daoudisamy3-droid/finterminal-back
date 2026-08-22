@@ -161,8 +161,23 @@ def compute_positions(
     cotation (`AIXA.DE`) : c'est l'appelant qui résout, comme il le fait déjà
     pour les prix.
     """
+    # LES VERSEMENTS SONT ÉCARTÉS AVANT LE GROUPEMENT, et c'est l'ordre qui
+    # compte, pas le filtre.
+    #
+    # Un dépôt n'achète aucun titre, mais `transactions.ticker` est NOT NULL —
+    # il en porte donc un conventionnel (`CASH`). Le laisser entrer dans
+    # `by_ticker` créerait une clé, donc une position, et la boucle en sortirait
+    # une ligne à zéro action, zéro coût, statut CLOSED. Mesuré avant ce
+    # correctif sur un type inconnu : « CASH / Versement / +0,00 € » s'affichait
+    # dans le bloc des positions clôturées de la page.
+    #
+    # Filtrer APRÈS coup ne suffirait pas : la position existerait déjà, et il
+    # faudrait la reconnaître pour la retirer — c'est-à-dire refaire à
+    # l'envers ce que ce `continue` évite.
     by_ticker: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for tx in transactions:
+        if str(tx.get("transaction_type", "")).upper() == "DEPOSIT":
+            continue
         by_ticker[tx["ticker"]].append(tx)
 
     open_positions: list[dict[str, Any]] = []

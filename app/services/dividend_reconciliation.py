@@ -74,7 +74,7 @@ post-split × 1 $/action, et le montant dû est le même.
 ## Le prix de l'honnêteté : « non échu » dure 60 jours
 
 Un détachement de moins de 60 jours sans transaction correspondante est
-`not_due`, pas `missing`. C'est délibéré et ça coûte : un dividende réellement
+`pending`, pas `missing`. C'est délibéré et ça coûte : un dividende réellement
 oublié reste invisible pendant deux mois. L'alternative — crier « manquant »
 au bout d'une semaine — produirait une alerte fausse sur chaque dividende en
 cours de règlement, et une alerte qui crie faux n'est plus lue.
@@ -109,7 +109,57 @@ STATUS_UNKNOWN = "unknown"
 
 DETACHMENT_MATCHED = "matched"
 DETACHMENT_MISSING = "missing"
-DETACHMENT_NOT_DUE = "not_due"
+# `pending` et non `not_due` : « pas encore dû » décrivait le point de vue de
+# l'émetteur, alors que le champ répond à la question du lecteur — « dois-je
+# saisir quelque chose ? ». La réponse est « en attente », et le montant dû est
+# servi à côté pour qu'elle soit actionnable.
+DETACHMENT_PENDING = "pending"
+
+# Les quatre états de `dividends_native`, ÉNUMÉRÉS et non déduits. Servis dans
+# le payload : un consommateur qui devrait inférer l'état depuis la valeur
+# (`null` ? `0.0` ?) referait exactement le raisonnement que ce chantier
+# supprime — et le referait faux, puisque `null` couvre DEUX cas très
+# différents (un dividende non saisi, et une source qui n'a pas répondu).
+DIVIDENDS_STATUS_VALUES: dict[str, str] = {
+    STATUS_RECORDED: (
+        "Au moins une transaction DIVIDEND existe sur la ligne. "
+        "`dividends_native` porte la somme des montants saisis, NETS de "
+        "retenue à la source."
+    ),
+    STATUS_NONE_DETACHED: (
+        "Aucune transaction DIVIDEND, et le calendrier de l'émetteur ne porte "
+        "aucun détachement sur la période de détention. `dividends_native` "
+        "vaut 0.0 : c'est un FAIT mesuré, pas une absence de mesure."
+    ),
+    STATUS_UNRECORDED: (
+        "Un dividende a été détaché sur une position détenue et aucune "
+        "transaction ne lui répond, au-delà de la fenêtre de règlement. "
+        "`dividends_native` vaut null : le montant touché est inconnu, il "
+        "n'est pas nul."
+    ),
+    STATUS_UNKNOWN: (
+        "Le calendrier de détachements n'a pas répondu. `dividends_native` "
+        "vaut null : ni fait, ni absence de fait. À ne pas confondre avec "
+        "`none_detached`, qui affirme quelque chose sur l'émetteur."
+    ),
+}
+
+# Les trois états d'un détachement, mêmes raisons.
+DETACHMENT_STATUS_VALUES: dict[str, str] = {
+    DETACHMENT_MATCHED: (
+        "Une transaction DIVIDEND a été rapprochée de ce détachement, dans la "
+        "fenêtre de règlement. `recorded_pct_of_gross` donne le rapport net/brut."
+    ),
+    DETACHMENT_PENDING: (
+        "Détaché il y a moins de `payment_window_days` et pas encore rapproché. "
+        "Ce n'est PAS un manque : le pire décalage réel mesuré est de 41 jours. "
+        "`gross_due_native` dit combien est attendu."
+    ),
+    DETACHMENT_MISSING: (
+        "Détaché au-delà de la fenêtre de règlement, sur une position détenue, "
+        "et toujours aucune saisie. `gross_due_native` dit combien manque."
+    ),
+}
 
 
 def parse_dividends(raw: dict[str, Any] | None) -> list[tuple[date, float]]:
@@ -205,7 +255,7 @@ def reconcile_ticker(
             "detachments_count": None,
             "matched_count": None,
             "missing_count": None,
-            "not_due_count": None,
+            "pending_count": None,
             "gross_due_native": None,
             "recorded_native": recorded_total if recorded else None,
             "missing_gross_native": None,
@@ -236,7 +286,7 @@ def reconcile_ticker(
         if match is not None:
             status = DETACHMENT_MATCHED
         elif (as_of - ex_date).days <= PAYMENT_WINDOW_DAYS:
-            status = DETACHMENT_NOT_DUE
+            status = DETACHMENT_PENDING
         else:
             status = DETACHMENT_MISSING
             missing_gross += due
@@ -284,7 +334,7 @@ def reconcile_ticker(
         "detachments_count": len(rows),
         "matched_count": sum(1 for r in rows if r["status"] == DETACHMENT_MATCHED),
         "missing_count": sum(1 for r in rows if r["status"] == DETACHMENT_MISSING),
-        "not_due_count": sum(1 for r in rows if r["status"] == DETACHMENT_NOT_DUE),
+        "pending_count": sum(1 for r in rows if r["status"] == DETACHMENT_PENDING),
         "gross_due_native": gross_due,
         "recorded_native": recorded_total,
         "missing_gross_native": missing_gross,

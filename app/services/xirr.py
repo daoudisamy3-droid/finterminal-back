@@ -154,16 +154,40 @@ def xirr(flows: list[tuple[date, float]]) -> tuple[float | None, str | None]:
     return rate, None
 
 
+# Sous cette fenêtre, l'annualisation extrapole plus qu'elle ne mesure : le
+# payload lève `xirr_horizon_warning`. Un an, parce que c'est exactement la
+# durée que l'annualisation prétend couvrir — en dessous, le taux servi n'a
+# jamais été observé, il a été déduit.
+HORIZON_WARNING_BELOW_DAYS = 365
+
+
 def build_payload(
-    flows: list[tuple[date, float]], *, valuation_date: date
+    flows: list[tuple[date, float]],
+    *,
+    valuation_date: date,
+    amounts_reconstructed: int | None = None,
+    amounts_without_net_cash_flow: int | None = None,
 ) -> dict[str, Any]:
     """Bloc `xirr` complet, prêt à poser dans `/summary`.
 
     **La fenêtre est servie avec le taux, et ce n'est pas décoratif.** Sur
     **171 jours**, l'annualisation extrapole moins d'un demi-exercice sur douze
     mois : elle amplifie mécaniquement. Un `xirr` de 47,70 % servi seul serait
-    un chiffre spectaculaire et fragile ; servi avec `window_days: 171` et
-    `annualisation_caveat`, il reste juste et se lit pour ce qu'il est.
+    un chiffre spectaculaire et fragile ; servi avec `window_days: 171`,
+    `xirr_annualized`, `xirr_horizon_warning` et son caveat, il reste juste et
+    se lit pour ce qu'il est.
+
+    **`xirr_window_days` EST le nombre de jours** — il n'y a pas de second
+    champ `days`. Deux noms pour un même nombre finissent par diverger le jour
+    où l'un des deux change de règle, et un XIRR n'expose que son taux : rien
+    ne signalerait l'écart.
+
+    `amounts_reconstructed` et `amounts_without_net_cash_flow` sont fournis par
+    l'appelant, seul à savoir d'où viennent ses flux. Ils rendent VISIBLE la
+    décision de reconstruire chaque montant depuis `quantity × unit_price ±
+    frais` : le premier dit combien de montants ont été rebâtis (tous, par
+    politique), le second combien n'auraient de toute façon PAS pu être lus —
+    c'est celui-là qui prouve que la politique est nécessaire.
     """
     rate, reason = xirr(flows)
     ordered = sorted(flows, key=lambda item: item[0]) if flows else []
@@ -177,6 +201,16 @@ def build_payload(
         "xirr_cash_flows": len(ordered),
         "xirr_valuation_date": valuation_date.isoformat(),
         "xirr_day_count": DAY_COUNT_CONVENTION,
+        # Constante `True`, et elle n'est pas décorative : elle dit qu'un
+        # `xirr` de 0,477 se lit « 47,7 % PAR AN » et non « 47,7 % sur la
+        # période ». Sur 171 jours, la seconde lecture serait fausse de 2,8x.
+        "xirr_annualized": True,
+        "xirr_horizon_warning": (
+            window is not None and window < HORIZON_WARNING_BELOW_DAYS
+        ),
+        "xirr_horizon_warning_below_days": HORIZON_WARNING_BELOW_DAYS,
+        "xirr_amounts_reconstructed": amounts_reconstructed,
+        "xirr_amounts_without_net_cash_flow": amounts_without_net_cash_flow,
         "xirr_annualisation_caveat": (
             "Taux ANNUALISÉ à partir d'une fenêtre de "
             f"{window if window is not None else '?'} jours : l'annualisation "

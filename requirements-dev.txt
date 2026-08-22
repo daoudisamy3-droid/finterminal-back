@@ -6,3 +6,19 @@
 -r requirements.txt
 
 pytest>=8.0
+
+# pyxirr — ORACLE de test du solveur XIRR, jamais un chemin de production.
+#
+# `app/services/xirr.py` est une bissection stdlib de vingt lignes : décision
+# D5, mesurée identique à 2e-14 en Phase 0 §3.3, et retenue pour ne pas ajouter
+# une extension Rust à l'image de prod pour un calcul sur 22 flux.
+#
+# Une implémentation maison a besoin d'un juge externe. pyxirr est celui du
+# marché (même convention ACT/365F qu'Excel) : `tests/test_portfolio_xirr.py`
+# confronte les deux sur les 26 transactions réelles à `rel=1e-6`.
+#
+# **Il vit ici et NULLE PART ailleurs.** `requirements.txt` ne le porte pas, et
+# un test verrouille cette séparation : le jour où quelqu'un l'importe dans
+# `app/`, l'image de prod se met à exiger un binaire compilé pour un chemin de
+# code qui n'existe pas.
+pyxirr==0.10.8

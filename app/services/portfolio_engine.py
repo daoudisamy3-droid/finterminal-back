@@ -458,10 +458,12 @@ def compute_fee_summary(transactions: list[dict[str, Any]]) -> dict[str, Any]:
 
 def portfolio_cash_flows(
     transactions: list[dict[str, Any]],
-) -> tuple[list[tuple[date, float]], str | None]:
+) -> tuple[list[tuple[date, float]], str | None, int]:
     """Flux EUR du portefeuille, du point de vue de l'investisseur.
 
-    Rend `(flux, None)` ou `([], raison)`. **Négatif = sortie de poche**
+    Rend `(flux, None, n)` ou `([], raison, 0)`, où `n` compte les ordres dont
+    `net_cash_flow` est absent — ceux qu'aucune lecture de colonne n'aurait pu
+    servir. **Négatif = sortie de poche**
     (achat), **positif = entrée** (vente, dividende). Fonction pure : aucun
     plan de splits, aucune valorisation.
 
@@ -490,17 +492,24 @@ def portfolio_cash_flows(
     mesurerait le rendement d'un placement que personne n'a fait.
     """
     flows: list[tuple[date, float]] = []
+    # Combien de montants n'auraient PAS pu être lus dans `net_cash_flow`.
+    # C'est le chiffre qui prouve que la reconstruction est nécessaire, et pas
+    # seulement préférable : quatre lignes réelles portent la colonne à `null`,
+    # dont l'achat de la plus grosse position du portefeuille.
+    without_net_cash_flow = 0
     for tx in transactions:
         ttype = str(tx.get("transaction_type", "")).upper()
         if ttype == "DEPOSIT":
             continue
+        if ttype in ("BUY", "SELL") and tx.get("net_cash_flow") is None:
+            without_net_cash_flow += 1
         fx = _fx_for(tx)
         if ttype in ("BUY", "SELL", "DIVIDEND") and fx is None:
             # Un flux non convertible ne s'omet PAS : l'omettre rendrait un
             # XIRR calculé sur un portefeuille amputé, plus haut ou plus bas
             # que le vrai selon le signe du flux manquant, et rien ne le
             # dirait. Tout le bloc devient `null`, avec sa raison.
-            return [], "fx_unknown"
+            return [], "fx_unknown", 0
         when = _as_date(tx["date"])
         if ttype == "BUY":
             gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
@@ -513,4 +522,4 @@ def portfolio_cash_flows(
             if amount is None:
                 amount = tx.get("net_cash_flow")
             flows.append((when, _num(amount) * fx))
-    return flows, None
+    return flows, None, without_net_cash_flow

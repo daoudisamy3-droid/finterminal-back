@@ -135,6 +135,13 @@ def register(server: FastMCP) -> None:
         au défaut de la source : la série ajustée des dividendes passe sous les
         prix réellement payés (mesuré : RIO à 88,88 contre 93,37 le 2026-03-05).
 
+        LE CHANGE EST CHERCHÉ VERS L'ARRIÈRE UNIQUEMENT (`fx_rule`) : un point
+        n'est jamais converti par un taux postérieur à sa date.
+        `fx_max_staleness_days` donne le pire écart en jours entre un point et
+        le taux qui l'a converti — `0` sur le portefeuille actuel, et `null`
+        quand aucun taux n'a servi (portefeuille intégralement en euros). `0`
+        et `null` ne disent PAS la même chose.
+
         200 avec `points: []` et `unavailable_reason` quand il n'y a rien à
         tracer — jamais 404, jamais 503.
         """

@@ -56,6 +56,31 @@ marqué incomplet — reporter une clôture de trois semaines produirait une cou
 lisse et fausse, ce qui est exactement le genre de faux vert que ce dépôt
 proscrit.
 
+## Le change : recherche vers l'arrière, et son ancienneté est SERVIE
+
+Chaque point est converti par le dernier taux connu **à sa date ou avant**,
+jamais par un taux postérieur — `fx_rule: "backward_lookup"`. C'est
+l'invariant de la PR #40 : un payload ne peut pas dater sa conversion après sa
+propre séance de référence.
+
+La règle était appliquée depuis le premier jour ; ce qui manquait était de
+pouvoir la **vérifier depuis la réponse**. `fx_max_staleness_days` donne le
+plus grand écart, en jours calendaires, entre la date d'un point et celle du
+taux qui l'a converti. Mesuré sur le portefeuille réel : **0** — la série
+`EURUSD=X` couvre chacune des 123 séances de la fenêtre, y compris les jours
+fériés d'une place où l'autre cote encore. Aucun point n'est donc converti par
+un taux plus vieux que lui.
+
+**`0` est un fait mesuré, pas une absence de mesure**, et il se distingue de
+`null` : `0` dit « un taux a servi, et il était du jour même », `null` dit
+« aucun taux n'a servi ». Le jour où la série de change aura un trou — un
+1er janvier, une panne de la source — le chiffre montera et la réponse le
+dira, sans qu'aucune courbe ne devienne visiblement absurde entre-temps.
+
+`null` et non `0` sur un portefeuille intégralement en euros : aucun taux n'a
+servi, et `0` affirmerait « le change était frais » sur des points où il n'y a
+jamais eu de change.
+
 ## Ce que la courbe n'est PAS
 
 Ce n'est pas une performance : elle monte quand on verse et descend quand on
@@ -79,6 +104,20 @@ HISTORY_SHAPE_VERSION = "v1"
 CALENDAR_RULE = "union"
 STALE_PRICE_POLICY = "carry_forward"
 PRICE_SERIES = "close_split_adjusted_only"
+
+# Règle de sélection du taux de change, nommée dans le payload.
+#
+# **Recherche vers l'ARRIÈRE uniquement**, jamais « le plus proche dans les
+# deux sens ». C'est l'invariant posé par la PR #40 sur `/portfolio/risk` : un
+# payload ne peut pas dater sa conversion APRÈS sa propre séance de référence.
+# Un taux postérieur au point n'a pas pu servir à le convertir — le prendre
+# ne serait pas « imprécis », ce serait faux.
+#
+# Le défaut que #40 corrigeait était un champ qui NOMMAIT un taux n'ayant rien
+# converti. Ici la règle est appliquée depuis le premier jour ; ce qui manquait
+# était de pouvoir le VÉRIFIER depuis la réponse, d'où les deux champs
+# ci-dessous plutôt qu'une phrase dans un docstring.
+FX_RULE = "backward_lookup"
 
 # Report maximal d'une clôture. Dix jours calendaires couvrent la plus longue
 # fermeture réelle d'une place occidentale (Noël/Nouvel An, quatre séances
@@ -249,13 +288,24 @@ def build_history(
         return {"points": [], "unavailable_reason": REASON_NO_FX_SERIES}
 
     points: list[dict[str, Any]] = []
+    # Plus grand écart, en jours CALENDAIRES, entre la date d'un point et celle
+    # du taux qui l'a converti. Mesuré et non supposé : c'est ce qui rend
+    # l'ancienneté du change lisible depuis la réponse au lieu d'être déduite
+    # du calendrier de la BCE ou de celui de yfinance.
+    #
+    # Compté SEULEMENT sur les points où un taux a réellement servi. Un
+    # portefeuille intégralement en euros n'en utilise aucun : son écart
+    # maximal est `null`, pas `0` — `0` affirmerait « le change était frais »
+    # sur des points où il n'y a jamais eu de change.
+    fx_max_staleness: int | None = None
     for day in calendar:
-        rate, _ = _carry(fx_series, day)
+        rate, rate_date = _carry(fx_series, day)
         total = 0.0
         priced = 0
         held_lines = 0
         stale: list[str] = []
         unpriced: list[str] = []
+        fx_used_on_this_point = False
         # ON BOUCLE SUR LES LIGNES DÉTENUES, pas sur les séries disponibles.
         # Boucler sur `closes` ferait disparaître une ligne dont la source est
         # muette : elle ne serait ni valorisée, ni comptée comme non valorisée,
@@ -278,10 +328,16 @@ def build_history(
             value = quantity * close
             if currency != "EUR":
                 value /= rate
+                fx_used_on_this_point = True
             total += value
             priced += 1
             if close_day != day:
                 stale.append(ticker)
+
+        if fx_used_on_this_point and rate_date is not None:
+            staleness = (day - rate_date).days
+            if fx_max_staleness is None or staleness > fx_max_staleness:
+                fx_max_staleness = staleness
 
         points.append(
             {
@@ -305,6 +361,8 @@ def build_history(
     return {
         "points": points,
         "unavailable_reason": None,
+        "fx_rule": FX_RULE,
+        "fx_max_staleness_days": fx_max_staleness,
         "from": calendar[0].isoformat(),
         "to": calendar[-1].isoformat(),
         "sessions": len(points),

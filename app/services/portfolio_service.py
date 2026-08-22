@@ -34,6 +34,7 @@ from app.services.dividend_reconciliation import (
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.services.portfolio_history import (
     CALENDAR_RULE,
+    FX_RULE,
     HISTORY_SHAPE_VERSION,
     MAX_CARRY_FORWARD_DAYS,
     PRICE_SERIES,
@@ -445,6 +446,18 @@ class PortfolioService:
             "max_carry_forward_days": MAX_CARRY_FORWARD_DAYS,
             "price_series": PRICE_SERIES,
             "fx_source": FX_SOURCE_YFINANCE,
+            # La règle de change et son ancienneté mesurée, à la RACINE et
+            # toujours présentes — y compris quand la courbe est vide. Un champ
+            # qui apparaît et disparaît selon le cas force le consommateur à
+            # tester sa présence avant de tester sa valeur, et c'est là que
+            # naissent les `?? 0`.
+            #
+            # « data age always visible » : `/summary` porte `fx_as_of`,
+            # `/risk` porte `fx_as_of` borné par sa séance de référence. Ici la
+            # courbe a un taux PAR POINT, donc pas un instant unique à nommer —
+            # le pire écart est ce qui en tient lieu.
+            "fx_rule": FX_RULE,
+            "fx_max_staleness_days": None,
             "note": (
                 "Courbe de VALEUR, pas de performance : elle monte quand on "
                 "verse et descend quand on retire. Le rendement se lit dans "

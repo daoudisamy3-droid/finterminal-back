@@ -1,0 +1,413 @@
+# Bloc C — réponses d'arbitrage et correctifs
+
+Session du 2026-08-22. Sept PR ouvertes, **aucune mergée**. Les citations de
+lignes renvoient à la branche `feat/portfolio-benchmark` après correctifs.
+
+---
+
+## 1. RÉPONSES
+
+### 1.1 PR #69 — série de prix et change jour par jour
+
+**Série : OUI, `auto_adjust=False`, avec ajustement des splits en interne
+depuis `SplitMap`.** Les deux moitiés sont bien celles décrites.
+
+Le prix : `app/services/portfolio_service.py:419`
+
+```python
+rows = await self.yfinance.get_history(
+    symbol, period=period, interval="1d", auto_adjust=False
+)
+```
+
+`auto_adjust=False` laisse `Close` **ajusté des splits** (yfinance ne rend pas
+de série non ajustée des splits) et **cesse de l'ajuster des dividendes**. Le
+paramètre entre dans le namespace de cache (`..._raw`), sans quoi deux séries
+de contenus différents se serviraient l'une pour l'autre.
+
+Les quantités : `build_history(..., splits=splits)` où `splits` vient de
+`load_split_map`, le **même** collecteur que `/summary` et `/risk`. Le facteur
+est appliqué **par transaction** dans `quantities_by_day`, jamais par position —
+deux lots de part et d'autre d'un split n'ont pas le même, et c'est le cas
+normal d'un DCA. Un test le verrouille sur un lot pré- et un lot post-split
+(4 + 2 = 6 actions, et non 12 ni 3).
+
+Les deux bases se rencontrent donc dans le même référentiel : quantités
+ramenées à la base d'aujourd'hui × clôtures ajustées des splits sur toute leur
+longueur.
+
+**Le correctif 5 ajoute le contrôle nominal demandé** — voir §2.2.
+
+---
+
+**Change : `FXService.get_eurusd_daily_series`** (`app/services/fx.py:170`),
+appelée depuis `portfolio_service.py:481`. C'est **yfinance `EURUSD=X`**,
+`history(period, interval="1d", auto_adjust=False)`, un seul appel pour toute
+la fenêtre — là où `get_eurusd_rate_at_date` en coûterait 123. Les `NaN` sont
+écartés au parsing.
+
+Ce n'est **pas** le fixing ECB de `/portfolio/risk`, et c'est cohérent avec
+`/summary`, qui valorise au spot yfinance. La courbe et le total du jour
+partagent donc la même famille de change.
+
+**`fx_as_of` borné par la date de chaque point : la règle est RESPECTÉE dans le
+calcul, mais le CHAMP n'existe pas.**
+
+Le lookup est `_carry(fx_series, day)` (`portfolio_history.py:214`, appelé
+ligne 271), et il ne regarde **que le passé** :
+
+```python
+for day in series:
+    if day < when and (best is None or day > best):
+        best = day
+```
+
+Aucun point ne peut donc être converti par un taux postérieur à sa propre date —
+c'est exactement l'invariant de la PR #40, « un payload ne peut pas dater sa
+conversion après sa propre séance de référence », et la recherche est
+unidirectionnelle pour la même raison : un fixing postérieur n'a pas pu servir,
+donc « le plus proche dans les deux sens » serait faux, pas seulement imprécis.
+
+**En revanche `/portfolio/history` n'expose aucun `fx_as_of`.** Le payload
+porte `fx_source: "yfinance"` et rien d'autre sur le change. Il n'y a donc
+aucune affirmation fausse — le défaut que #40 corrigeait était un champ qui
+**nommait un taux n'ayant rien converti**, et ce champ n'existe pas ici. Mais
+la garantie n'est pas lisible depuis la réponse.
+
+**Ce que je propose, et que je n'ai PAS fait** (hors périmètre des correctifs
+demandés) : ajouter `fx_as_of` par point, égal à la date du taux réellement
+utilisé, à côté du `stale_lines` qui nomme déjà les clôtures reportées. Trois
+lignes, `_carry` rend déjà cette date et elle est jetée. Dis-moi si tu la veux
+avant merge.
+
+### 1.2 PR #70 — ticker benchmark et asymétries
+
+**Le code porte `ISDW.L`**, `app/config_portfolio.py:120` :
+
+```python
+PORTFOLIO_BENCHMARK: dict[str, str] = {
+    "symbol": "ISDW.L",
+    "currency": "USD",
+    "name": "iShares MSCI World Islamic UCITS ETF USD",
+```
+
+**Ta décision D6 dit « ISWD.L principal », et c'est le piège mesuré en Phase 0
+§3.4.** Les deux tickers désignent le **même fonds** ; ce qui change est la
+ligne de cotation :
+
+| ticker | devise | séances | note |
+|---|---|---|---|
+| `ISDW.L` | **USD** | 4 708 depuis 2008-01-02 | la ligne retenue |
+| `ISWD.L` | **GBp** (pence) | 4 453 depuis 2009-01-02 | même fonds, **cotée en pence** |
+
+Basculer sur `ISWD.L` introduirait **un facteur ~100 et un change GBP** que le
+dépôt ne câble nulle part — `_resolve_fx_rate` ne connaît que EUR/USD. Le
+module le refuse d'ailleurs explicitement : `simulate()` rend
+`unsupported_currency` sur toute devise hors EUR/USD, et un test rejoue le cas
+`GBp`. C'est la même garde que `CURRENCIES` à la saisie.
+
+**Je n'ai donc pas appliqué D6 telle qu'écrite, et je m'arrête là-dessus.**
+Trois lectures possibles, à toi de trancher :
+
+1. **Transposition de lettres** — tu voulais `ISDW.L`, qui est déjà en place.
+   Rien à faire.
+2. **Tu veux vraiment la ligne en pence** — il faut alors câbler EUR/GBP :
+   nouvelle série de change, `BENCHMARK_SUPPORTED_CURRENCIES` élargie,
+   conversion pence → livres. Environ 40 lignes plus des tests. À chiffrer
+   séparément, et ça n'apporte rien : même fonds, série **plus courte** de 255
+   séances.
+3. **Tu veux SPUS en principal** — un mot et c'est fait, `PORTFOLIO_BENCHMARK`
+   est une constante ; SPUS mesuré à 33,30 % (delta +14,40 pt).
+
+**Les trois asymétries, telles qu'écrites dans le payload** (`caveats`,
+`app/services/portfolio_benchmark.py`, constante `CAVEATS`) :
+
+1. « Le benchmark ne paie AUCUN frais de courtage ; le portefeuille en a payé
+   11,99 € sur 327,94 € achetés bruts (3,66 %). Un DCA réel sur ETF paierait
+   les siens. »
+2. « Les distributions du benchmark sont réinvesties BRUTES ; celles du
+   portefeuille sont encaissées NETTES de retenue à la source. »
+3. « La simulation suppose que les mêmes montants auraient été versés aux mêmes
+   dates sur un autre support. C'est une hypothèse, pas une mesure. »
+
+Plus une quatrième entrée, qui n'est pas une asymétrie mais un caveat de
+lecture : « Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation
+amplifie des deux côtés. À lire avec `xirr_window_days`. »
+
+**Les trois vont dans le même sens.** Le portefeuille bat ce benchmark de
+11,31 points **malgré** elles.
+
+### 1.3 PR #67 — `net_cash_flow: null` et bracket sans changement de signe
+
+**Les quatre transactions :**
+
+| id | ticker | date | type | montant reconstruit |
+|---|---|---|---|---|
+| **16** | TMDX | 2026-08-05 | BUY | 0,9975679 × 74,01 + 1,15 = **74,98 $** |
+| **18** | VOXR | 2026-06-08 | BUY | 3,93700787 × 5,08 + 0,00 = **20,00 $** |
+| **21** | VOXR | 2026-08-06 | SELL | 9,2024156 × 4,88 − 1,15 = **43,76 $** |
+| **22** | VOXR | 2026-08-06 | SELL | 0,007 × 4,29 − 1,15 = **−1,12 $** |
+
+Les trois lignes VOXR sont le renfort puis la clôture complète de la position ;
+#16 est l'achat de **la plus grosse ligne du portefeuille**. Lire
+`net_cash_flow` au lieu de reconstruire ferait donc disparaître quatre flux du
+XIRR, dont celui-là — et le taux resterait un nombre d'apparence normale.
+
+Noter #22 : un flux de vente **négatif**, la commission dépassant le produit.
+Il est correctement signé et entre bien dans le calcul.
+
+**Le solveur sans changement de signe rend `(None, "no_sign_change")`** —
+`app/services/xirr.py:134`, constante ligne 81 :
+
+```python
+low, high = _RATE_LOW, _RATE_HIGH          # -0.9999 ; 100.0
+f_low, f_high = npv(low, ordered), npv(high, ordered)
+if f_low * f_high > 0:
+    return None, REASON_NO_SIGN_CHANGE
+```
+
+**Jamais un chiffre, jamais une exception.** Sans ce test, la bissection
+convergerait vers une borne et la servirait comme une solution — un −99,99 %
+d'apparence sérieuse. Le cas réel : un portefeuille qui n'a fait qu'acheter et
+dont la valeur finale est nulle ou absente.
+
+Le contrôle positif existe à côté : une **perte quasi totale se calcule**
+(100 € placés, 1 € récupéré un an après → −99 %). Le module ne refuse pas les
+mauvaises nouvelles, il refuse les questions sans réponse.
+
+Les autres refus : `no_cash_flow`, `single_date` (durée nulle : indéfini, pas
+0 %), `fx_unknown`, `no_valuation`, `did_not_converge` (filet jamais déclenché).
+
+---
+
+## 2. CORRECTIFS
+
+Tous poussés. **Tests verts par branche**, `-m "not network"`.
+
+### 2.1 URGENT — PR #72, `fix/universe-tests-refuse-prod-database` → `main`
+
+`tests/test_universe_endpoints.py` exécutait `CREATE SCHEMA` puis
+`DROP SCHEMA "universe_test" CASCADE` sur la base désignée par `DATABASE_URL` —
+sur ce poste **`switchyard.proxy.rlwy.net`, base `railway`**, celle qui porte
+`transactions`. Le schéma isole le contenu, pas le serveur.
+
+Résolution du moteur, dans l'ordre :
+
+1. `TEST_DATABASE_URL` si posée — **refusée quand même sur un hôte Railway**,
+   où l'intention la plus fréquente est un copier-coller.
+2. `DATABASE_URL` **uniquement si son hôte est local**. Tout autre hôte
+   **skippe** le module avec sa raison.
+
+Le contrôle est une **liste blanche** : énumérer `rlwy.net`, `railway.app`,
+`neon.tech` laisserait passer le prochain hébergeur. Les messages de refus
+nomment la variable et ne portent **que l'hôte**, jamais l'URL — un garde-fou
+qui fait fuiter un mot de passe est un défaut de plus.
+
+Skip et non fail : un `fail` annoncerait une régression inexistante, un run
+silencieux un vert qui n'a rien exercé. Trois tests couvrent le garde-fou et
+n'ouvrent aucune connexion, donc ils tournent même quand le module skippe.
+
+`universe_test` est **laissé tel quel** sur la prod, comme demandé. Variable
+documentée dans le README (tableau des variables + section « Tests ») et dans
+le docstring du module.
+
+```
+avant : 52 erreurs de setup contre la production
+après : 3 passed, 52 skipped
+suite complète sur main : 984 passed, 53 skipped, 0 erreur
+```
+
+### 2.2 PR #69 — le contrôle RIO
+
+`test_RIO_on_2026_03_05_is_93_37_and_never_88_88`. Ce n'est **pas** une
+assertion sur la fixture : le test rejoue l'appel du service, récupère la série
+qu'il a effectivement demandée, et lit la clôture dans **ce flux-là**.
+
+```
+clôture réellement cotée               93,37
+clôture rétro-ajustée des dividendes   88,88
+prix de transaction saisi ce jour-là   93,44
+```
+
+Le test assert aussi que la variante fautive **existe bien dans la fixture** :
+sans ça il passerait sur une fixture n'ayant jamais porté que la bonne série,
+et ne vérifierait rien. Et il regarde un point **du milieu** — l'ajustement
+dividendes ne déforme pas le dernier point, donc une vérification qui compare
+la fin à `/summary` le laisserait passer intégralement.
+
+`tests/test_portfolio_history.py` : **19 passed**.
+
+### 2.3 PR #67 — champs de payload et oracle pyxirr
+
+**Champs ajoutés** (dans `totals`, préfixe `xirr_` comme les autres) :
+
+| champ | valeur mesurée |
+|---|---|
+| `xirr_annualized` | `true` |
+| `xirr_horizon_warning` | `true` |
+| `xirr_horizon_warning_below_days` | `365` |
+| `xirr_amounts_reconstructed` | `21` |
+| `xirr_amounts_without_net_cash_flow` | `4` |
+
+**Deux compteurs et pas un** : le premier dit que la politique est appliquée
+(tous les montants sont rebâtis), le second qu'elle est **nécessaire**. Servir
+seulement le premier laisserait croire à une précaution gratuite.
+
+**⚠️ Il n'y a PAS de champ `days`.** `xirr_window_days` **est** le nombre de
+jours, et il existait déjà : il vaut **171**. Deux noms pour un même nombre
+divergent le jour où l'un change de règle, et un XIRR n'expose que son taux —
+rien ne signalerait l'écart. Un test assert qu'il existe exactement un champ de
+jours. **Si tu veux quand même l'alias `days`, dis-le, c'est une ligne** — mais
+je le déconseille.
+
+**Oracle pyxirr**, `pyxirr==0.10.8` dans `requirements-dev.txt` uniquement :
+
+```
+26 flux réels   : écart absolu 2,6e-11 sur un taux de 0,477
+                  soit 5,5e-11 en relatif — 4 ordres de grandeur sous rel=1e-6
+```
+
+Plancher posé à `1e-9` et pas plus bas : pyxirr s'arrête sur sa propre
+tolérance de Newton, et exiger l'égalité au bit ferait échouer le test sur un
+changement de version de l'oracle plutôt que sur une régression du solveur.
+
+Trois cas limites en plus, que le portefeuille réel ne porte pas : perte quasi
+totale, fenêtre courte violemment annualisée, DCA mensuel de trois ans.
+
+Un test **qui ne skippe jamais** verrouille la séparation prod/test : il lit
+les fichiers d'épingles et cherche un vrai `import pyxirr` dans `app/` — pas la
+chaîne, puisque `xirr.py` nomme pyxirr dans son docstring pour expliquer
+pourquoi il ne l'utilise pas. Il assert aussi que cette mention existe, donc la
+regex est prouvée capable de distinguer parler d'importer.
+
+`tests/test_portfolio_xirr.py` : **27 passed**. Suite complète : **1 025
+passed**.
+
+### 2.4 PR #70 — horizon et commentaire croisé
+
+`horizon_warning`, `annualized`, `window_days`, `horizon_warning_below_days` au
+niveau racine du payload benchmark, **par import** de
+`xirr.HORIZON_WARNING_BELOW_DAYS` — un test assert que les deux constantes sont
+le même objet. Un seuil recopié qui divergerait ferait dire à deux payloads du
+même chantier deux choses du même portefeuille.
+
+**L'avertissement porte sur le DELTA autant que sur chaque taux** : les deux
+sont annualisés sur la même fenêtre courte, donc `+11,31 pt` sur 171 jours
+n'est pas `+11,31 pt` sur un exercice. C'est ce delta que le hero du front doit
+afficher — un test le nomme.
+
+**Commentaire croisé** posé dans les deux fichiers, avec le même tableau :
+
+| module | `auto_adjust` | série | question |
+|---|---|---|---|
+| `portfolio_history` | `False` | `close_split_adjusted_only` | ce que la ligne **VALAIT** |
+| `portfolio_benchmark` | `True` | `close_total_return` | ce que l'argent a **RAPPORTÉ** |
+
+Ici la série brute est imposée par le **fait** (la série ajustée passe sous les
+prix payés) ; là le rendement total est imposé par la **symétrie** (le XIRR du
+portefeuille compte déjà ses dividendes ; les ignorer côté benchmark le
+pénaliserait de 1,50 point).
+
+Deux tests : les constantes `PRICE_SERIES` **diffèrent**, et chaque fichier
+**nomme l'autre**. Les égaliser « pour la cohérence » casserait l'un des deux
+sans qu'aucun chiffre ne devienne visiblement absurde.
+
+`tests/test_portfolio_benchmark.py` : **22 passed**. Suite complète : **1 087
+passed**.
+
+### 2.5 PR #68 — états nommés et `pending`
+
+**Les quatre états sont SERVIS**, dans
+`totals.dividends_reconciliation.dividends_status_values` — chaque état avec ce
+que vaut le champ sous lui. Plus `detachment_status_values` pour les trois
+états d'un détachement.
+
+Raison : un consommateur qui inférerait l'état depuis la valeur le ferait
+**faux**, puisque `null` couvre deux cas opposés — un dividende détaché jamais
+saisi (il faut saisir) et une source muette (il faut réessayer).
+
+**`not_due` devient `pending`**, ainsi que le compteur (`pending`) et le total
+(`pending_gross_by_currency`). « Pas encore dû » décrivait le point de vue de
+l'émetteur ; le champ répond à la question du lecteur — « dois-je saisir
+quelque chose ? ».
+
+**RIO ex-2026-08-14, vérifié de bout en bout** :
+
+```
+status                 "pending"
+gross_due_native       1,1430   (USD)
+age_days               7
+recorded_native        null
+matched_transaction_id null
+totals.pending         1        missing 0
+totals.pending_gross_by_currency  {"USD": 1,1430}
+```
+
+La **ligne** RIO reste `recorded` : le détachement de mars a bien été touché,
+et un détachement en attente ne fait pas basculer la ligne entière.
+
+`tests/test_portfolio_dividends.py` : **21 passed**. Suite complète : **1 046
+passed**.
+
+---
+
+## 3. ÉTAT DES BRANCHES
+
+Chaînées. Les correctifs de chaque PR ont été **propagés vers l'aval** par
+merge, pour que chaque branche reste verte seule.
+
+| PR | branche | base | tests (hors `test_universe_endpoints.py`) |
+|---|---|---|---|
+| **#72** | `fix/universe-tests-refuse-prod-database` | `main` | **984 passed, 53 skipped** (suite entière, rien d'exclu) |
+| #66 | `feat/portfolio-fees-currency-concentration` | `main` | 998 passed |
+| #67 | `feat/portfolio-xirr` | #66 | **1 025 passed** |
+| #68 | `feat/portfolio-dividends` | #67 | **1 046 passed** |
+| #69 | `feat/portfolio-history` | #68 | **1 065 passed** |
+| #70 | `feat/portfolio-benchmark` | #69 | **1 087 passed** |
+| #71 | `feat/portfolio-cash` | #70 | **1 101 passed** |
+
+**Ordre de merge recommandé : #72 d'abord**, puis 66 → 67 → 68 → 69 → 70 → 71.
+GitHub recible automatiquement la PR suivante à chaque merge.
+
+`test_universe_endpoints.py` est exclu des comptes du Bloc C parce que le
+garde-fou vit sur #72, branchée sur `main` : tant que #72 n'est pas mergée, les
+branches du Bloc C portent encore les 52 erreurs contre la prod. Une fois #72
+mergée dans `main` puis #66 mergée, elles disparaissent partout.
+
+**#71 est inchangée**, comme décidé : `cash_eur` reste `null`, aucun type
+`WITHDRAWAL` ni `CURRENCY_CONVERSION` créé. Elle a seulement reçu la
+propagation des correctifs amont.
+
+---
+
+## 4. CE QUI RESTE À TRANCHER
+
+1. **D6 / `ISWD.L`** — §1.2. Je n'ai rien changé. Trois options chiffrées.
+2. **`fx_as_of` par point sur `/portfolio/history`** — §1.1. Trois lignes,
+   la donnée est déjà calculée puis jetée. Pas fait, hors périmètre.
+3. **Alias `days`** — §2.3. Déconseillé, mais c'est une ligne.
+
+---
+
+## 5. SECONDE PASSE DE CORRECTIFS
+
+### 5.1 Ce rapport est commité — branche de #72
+
+Il vivait à la racine, non suivi. **Un rapport non commité n'existe pas** : il
+disparaît au prochain `git clean`, ne suit aucune revue, et n'est pas là quand
+quelqu'un rouvre la question dans six mois. Il rejoint `docs/phase0/`, où le
+`README.md` du dossier pose la règle : « toute Phase 0 future vit ici, jamais à
+la racine ».
+
+Il est posé sur la branche de **#72** et non sur une branche du Bloc C, pour
+deux raisons : #72 est basée sur `main` et se merge en premier, donc le rapport
+arrive avant les chantiers qu'il arbitre ; et les six PR chaînées portent déjà
+leurs mesures dans `phase0_portefeuille.md` §21, qui est leur place naturelle —
+un rapport d'arbitrage n'est pas une mesure.
+
+**Conséquence de ce choix, à savoir :** les §5.2 et §5.3 ci-dessous décrivent
+des commits poussés sur les branches de **#70** et **#69**, qui ne portent pas
+ce fichier. Ils sont donc écrits ici après coup, dans un commit de
+documentation distinct sur la branche de #72. C'est un commit de plus que les
+trois annoncés, et il est assumé : l'alternative aurait été d'écrire le rapport
+avant de faire le travail.

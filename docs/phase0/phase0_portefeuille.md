@@ -2502,3 +2502,92 @@ du US et du CA. Le benchmark vit dans `app/config_portfolio.py`, édité par PR 
 même réponse qu'à la cible d'allocation (item 24), et pour la même raison —
 `transactions` est la seule table non reconstructible du dépôt.
 
+
+### 21.6 Cash calculé — item 19, et le §13.7 avait raison pour la MAUVAISE raison
+
+Le §13.7 mesurait **−144,77 €** faute de tout versement saisi, et concluait :
+servir `null` avec sa raison, jamais un négatif, « à livrer après une saisie
+rétroactive des versements ». Les versements ont été saisis. **Le solde reste
+faux, et plus mal qu'avant.**
+
+```
+== CASH CALCULÉ ==  (26 transactions)
+  dépôts saisis      :   180,71 EUR   (5 lignes)
+  - achats           :   335,92 EUR
+  + ventes           :   144,99 EUR
+  + dividendes       :     1,03 EUR
+  = cash calculé     :    -9,18 EUR      (-144,77 EUR au §13.7)
+
+  solde Revolut réel :   115,91 USD = 99,25 EUR (spot 1,167815)
+  ÉCART              : -108,43 EUR
+```
+
+**Cent huit euros d'écart sur un portefeuille de 217 € : l'erreur vaut la
+moitié de l'encours**, et elle dépasse en valeur absolue le solde réel lui-même.
+La saisie des cinq versements n'a pas réglé le problème, elle a changé sa
+nature — il ne vient plus d'une omission ponctuelle mais d'une **incapacité
+structurelle du modèle**.
+
+#### Réponse chiffrée à la question posée : un type `WITHDRAWAL` devient-il nécessaire ?
+
+**Oui, il est nécessaire. Non, il ne suffirait pas — et il éloignerait d'abord
+le calcul de la réalité.**
+
+Deux retraits réels existent, le 2026-07-16 : **−18,83 €** et **−38,65 $**
+(−33,70 € au change du jour), soit **−52,53 €**. Les représenter donnerait :
+
+```
+  cash calculé aujourd'hui              :  -9,18 EUR   écart -108,43 EUR
+  cash calculé AVEC les retraits        : -61,71 EUR   écart -160,96 EUR
+```
+
+Les retraits sont des **sorties** : les compter creuse l'écart de 52,53 € au
+lieu de le refermer. Un type `WITHDRAWAL` fait cesser un mensonge par omission
+— la cadence DCA, elle, en a besoin — mais il ne referme rien du solde.
+
+#### Le terme dominant est ailleurs : les conversions de devise
+
+Par poche, sans jamais convertir — la forme honnête d'un total qui mélange USD
+et EUR :
+
+```
+  poche EUR :   +43,85 EUR
+  poche USD :   -64,62 USD    contre 115,91 USD réels -> écart -180,53 USD
+```
+
+En ajoutant le retrait USD de 38,65 $, il manque environ **219 $ d'entrées non
+enregistrées** sur la seule poche dollar — **davantage que la totalité des
+versements USD saisis (118,50 $)**.
+
+L'explication tient en une phrase : **Revolut convertit des euros en dollars
+pour acheter un titre américain, et ce mouvement déplace de l'argent d'une
+poche à l'autre sans qu'aucune transaction ne l'enregistre.** Les dollars sont
+arrivés ; la base ne sait pas d'où.
+
+**Deux types manquants, donc, et pas un** — `WITHDRAWAL` et
+`CURRENCY_CONVERSION`. Ni l'un ni l'autre n'est créé ici : la commande était de
+chiffrer, pas de créer.
+
+#### Ce qui est livré, et pourquoi c'est utile malgré le `null`
+
+`cash_eur` reste **`null`** avec `cash_unavailable_reason:
+"unrepresentable_movements"`, et `cash_diagnostics` porte le chiffre, ses
+quatre composantes, les poches par devise et la liste des mouvements
+manquants. Le calcul n'est pas là pour être affiché : **il est là pour que
+l'écart soit comparable à un relevé de courtier, ligne à ligne.**
+
+La garde est **la constante, pas un `None` écrit en dur** :
+`UNREPRESENTABLE_MOVEMENTS` vide suffit à ouvrir la porte, et un test verrouille
+ce lien — pour que la garde ne reste pas fermée par oubli le jour où les deux
+types existeront, ni ne se rouvre par mégarde avant.
+
+**Deux filets, indépendants.** Vider la constante aujourd'hui ne servirait
+toujours pas de chiffre : le solde est négatif, et un solde négatif **prouve**
+que des mouvements manquent. Il ne prouve jamais l'inverse — c'est pourquoi un
+solde positif ne suffirait pas à ouvrir la porte. Un solde plausible est
+indiscernable d'un solde juste, et c'est bien pire qu'un `null`.
+
+**Le cash n'entre dans AUCUN total du portefeuille.** `current_value_eur` reste
+à 217,21 € ; l'additionner ferait entrer un chiffre faux dans le seul montant
+que la page affiche en gros.
+

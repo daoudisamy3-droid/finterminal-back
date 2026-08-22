@@ -464,4 +464,4 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 
 
 def test_the_shape_version_keeps_moving_with_the_shape():
-    assert _summary()["shape_version"] == "v7"
+    assert _summary()["shape_version"] == "v8"

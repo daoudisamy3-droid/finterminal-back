@@ -2042,3 +2042,143 @@ Deux corrections possibles, aucune faite ici :
 Deuxième détail : `AIXA.TI` et `AIXAD.XC` portent `mic: null` et échappent donc à la pénalité de place secondaire, ce qui les fait remonter au-dessus des lignes de Francfort. Sans conséquence sur la tête de liste, mais c'est un trou de la règle.
 
 **Aucune de ces trois n'est corrigée dans la PR 9** : elles se mesurent en production et se traitent ensemble, avec l'index trigram si la latence le justifie.
+
+---
+
+## 21. BLOC C — REMESURE SUR 26 TRANSACTIONS
+
+**Tous les chiffres du bloc C publiés aux §3, §6 et §13 sont PÉRIMÉS.** Ils
+ont été mesurés le 2026-08-21 sur **15** transactions ; la base en porte **26**
+au 2026-08-22. Cette section les remesure, et chaque PR du bloc C ajoute la
+sienne. Les chiffres périmés restent en place, datés — les effacer ferait
+disparaître ce qui a changé.
+
+### 21.0 Ce qui a bougé dans la base, et ce que ça déplace
+
+Onze lignes de plus. Ce ne sont pas onze lignes de même nature :
+
+| # | date | mouvement | effet |
+|---|---|---|---|
+| 16 | 2026-08-05 | BUY TMDX 0,9975679 @ 74,01 $ | **cinquième ligne ouverte**, aussitôt la plus grosse |
+| 18 | 2026-06-08 | BUY VOXR 3,93700787 @ 5,08 $ | renforce une ligne déjà tenue |
+| 19 | 2026-07-15 | DIVIDEND VOXR 0,10 $ | comble un des deux « MANQUANT » du §6.2 |
+| 20 | 2026-08-16 | DIVIDEND EOG 0,32 $ | comble l'autre |
+| 21, 22 | 2026-08-06 | SELL VOXR 9,2024156 puis 0,007 | **VOXR est CLÔTURÉE** |
+| 23…27 | 06/06 → 05/08 | 5 DEPOSIT | 180,71 € de versements enfin saisis |
+
+Trois conséquences qui traversent tout le bloc :
+
+1. **Le portefeuille a changé de forme.** Quatre lignes ouvertes toujours, mais
+   plus les mêmes : VOXR sort, TMDX entre à **37,3 %** du portefeuille. Toute
+   mesure de concentration, de devise ou de poids d'avant est caduque.
+2. **TMDX porte +26,1 % en seize jours.** C'est ce qui retourne le benchmark
+   (§21.5) et gonfle le XIRR (§21.2). Un chiffre de performance mesuré sur ce
+   portefeuille mesure aujourd'hui, pour l'essentiel, TMDX.
+3. **La transaction #22 est un cas limite RÉEL**, pas un jeu de test : vente
+   d'un résidu de **0,007 action** pour **0,03 $** de produit contre **1,15 $**
+   de commission, soit **3 829,50 %** de frais. Elle est traitée au §21.1.
+
+Base de référence de cette remesure, à citer avec les chiffres :
+
+```
+transactions          : 26   (15 au §0.4)
+lignes ouvertes       : RIO, AIXA, EOG, TMDX
+lignes clôturées      : CRWD, NVO, VOXR
+valorisation          : 2026-08-21, /portfolio/summary de production
+totals.current_value_eur  : 217,21 €      (161,80 € au §3.1)
+totals.invested_eur       : 185,94 €
+totals.total_pnl_eur      :  32,22 €      soit 17,33 % (10,88 % au §3.3)
+fx spot yfinance          : 1,167815      as_of 2026-08-21T21:29:29Z
+```
+
+### 21.1 Frais, devise, concentration — items N2 et 23a remesurés
+
+**Frais : 11,99 € et non 9,00 €.**
+
+```
+== FRAIS ==  (26 transactions, 17 ordres)
+  brut acheté                327,94 EUR
+  frais totaux                11,99 EUR   dont 10,43 USD + 3,00 EUR
+  frais / brut acheté          3,66 %     (3,65 % sur 15 transactions)
+  ordres portant des frais     12 / 17
+  frais / P&L total           37,2 %      (56 % sur 15 transactions)
+```
+
+Le ratio de friction est **stable** (3,65 → 3,66 %) alors que le montant a
+crû d'un tiers : c'est la signature d'un courtier à commission fixe sur un
+volume qui augmente. La part du P&L tombe de 56 % à 37,2 % — non parce que la
+friction baisse, mais parce que TMDX a fait monter le P&L.
+
+**L'ordre absurde, et pourquoi l'agrégat ne bouge pas.**
+
+```
+  #22  2026-08-06  SELL VOXR   brut 0,03003 USD   frais 1,15 USD  -> 3 829,50 %
+  #9   2026-03-12  BUY  AIXA   brut 4,5000  EUR   frais 1,00 EUR  ->    22,22 %
+  #8   2026-03-12  BUY  AIXA   brut 10,9900 EUR   frais 1,00 EUR  ->     9,10 %
+```
+
+Deux façons d'agréger, mesurées côte à côte sur les 17 ordres :
+
+| agrégat | valeur | ce qu'il mesure |
+|---|---|---|
+| `Σ frais / Σ brut` | **3,66 %** | ce que la friction coûte au portefeuille |
+| moyenne des ratios par ordre | **228,9 %** | ce que #22 fait à une moyenne |
+
+Le second n'est pas « moins précis », il est **faux** : un ordre de 0,03 $ y
+pèse autant qu'un ordre de 74 $. C'est le seul point de conception du bloc, et
+il est verrouillé par un test qui calcule les deux.
+
+**Contrôle que l'extrême ne déforme rien** : retirer #22 du jeu fait passer le
+ratio de **3,66 %** à **3,35 %** — les 1,15 $ de frais sortent, le brut ne
+bouge pas (c'était une vente). Trente-et-un centièmes de point, pas 225.
+L'ordre reste NOMMÉ dans `totals.fees_worst_order` : 1,15 $ de commission sur
+0,03 $ de produit est exactement ce qu'un DCA doit voir, et le taire serait
+l'autre erreur.
+
+**Par ligne, la friction ne se répartit pas comme l'investissement.**
+
+```
+  AIXA   frais 3,00 EUR / brut 31,49 EUR  ->  9,53 %   <- trois ordres de 16, 11 et 4,50 €
+  RIO    frais 1,00 EUR / brut 49,82 USD  ->  2,33 %
+  EOG    frais 1,00 EUR / brut 48,81 USD  ->  2,40 %
+  TMDX   frais 1,00 EUR / brut 73,83 USD  ->  1,56 %
+```
+
+**9,53 % contre 1,56 %** : le même courtier, la même période, six fois plus de
+friction sur la ligne achetée en petits montants. C'est l'argument chiffré
+contre le fractionnement d'un DCA, et il n'était visible nulle part.
+
+**La moitié des frais vient de lignes FERMÉES** — 6,00 € sur 11,99 €. Ne les
+compter que sur les positions ouvertes ferait d'un « coût de friction du
+portefeuille » le coût des seules lignes encore détenues, c'est-à-dire
+l'inverse de ce qu'il mesure : un aller-retour rapide est précisément le cas
+où la friction domine.
+
+**Devise : EUR 17,4 % / USD 82,6 %** — et non 23,3 / 76,7.
+
+```
+  EUR    37,74 EUR   17,4 %      (AIXA)
+  USD   179,47 EUR   82,6 %      (RIO, EOG, TMDX)
+```
+
+L'entrée de TMDX a déplacé l'exposition de six points vers le dollar, sur une
+page entièrement libellée en euros.
+
+**Concentration : HHI 0,2720, 3,68 lignes effectives.**
+
+```
+  HHI                     0,2720     (0,2641 sur 15 transactions)
+  équipondération 4 lignes 0,2500
+  poids max               37,3 %     TMDX  (30,6 % / VOXR avant)
+  nombre effectif         3,68       (3,79 avant)
+```
+
+Le HHI seul ne se lit pas : c'est l'écart entre **4 lignes** et **3,68 lignes
+effectives** qui est la concentration, et il s'est creusé.
+
+**Deux gardes de doctrine, chacune testée.** Un HHI sur zéro ligne valorisée
+rend `null` et **jamais `0`** — `0` se lit « parfaitement diversifié », soit
+l'exact contraire de ce qu'un portefeuille vide signifie. Un ordre de brut nul
+rend `ratio: null` et **jamais `inf`** : `inf` n'est même pas sérialisable en
+JSON, et `0` affirmerait l'absence de frais.
+

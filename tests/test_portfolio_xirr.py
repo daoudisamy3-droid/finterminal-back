@@ -20,9 +20,12 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from app.services.portfolio_engine import portfolio_cash_flows
 from app.services.portfolio_service import PortfolioService
@@ -52,6 +55,13 @@ def run(coro: Any) -> Any:
 
 def transactions() -> list[dict[str, Any]]:
     return json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+
+def _flows_with_terminal() -> list[tuple[date, float]]:
+    """Les 21 flux réels, plus la valorisation du 2026-08-21."""
+    flows, reason, _ = portfolio_cash_flows(transactions())
+    assert reason is None
+    return flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)]
 
 
 # --- Le solveur, sur des cas calculables à la main ---------------------------
@@ -86,7 +96,7 @@ def test_the_npv_at_the_solved_rate_is_zero():
     au taux trouvé n'est pas nulle, le taux n'est pas une racine, quel que soit
     le nombre affiché.
     """
-    flows, reason = portfolio_cash_flows(transactions())
+    flows, reason, _ = portfolio_cash_flows(transactions())
     assert reason is None
     flows = flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)]
     rate, reason = xirr(flows)
@@ -101,7 +111,7 @@ def test_the_real_book_yields_forty_seven_point_seven_percent():
     L'écart n'est pas une correction de méthode : ce sont onze transactions de
     plus, dont l'achat de TMDX à +26,1 % en seize jours.
     """
-    flows, _ = portfolio_cash_flows(transactions())
+    flows, _, _ = portfolio_cash_flows(transactions())
     payload = build_payload(
         flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)],
         valuation_date=VALUATION_DATE,
@@ -122,7 +132,7 @@ def test_xirr_and_total_pnl_pct_are_not_the_same_question():
     serait le vrai défaut ; le test verrouille qu'ils diffèrent, pas qu'ils se
     rejoignent.
     """
-    flows, _ = portfolio_cash_flows(transactions())
+    flows, _, _ = portfolio_cash_flows(transactions())
     rate, _ = xirr(flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)])
     total_pnl_pct = 32.22212045153779 / 185.93937180426474
     assert round(total_pnl_pct * 100, 2) == 17.33
@@ -142,7 +152,7 @@ def test_deposits_are_excluded_and_it_changes_the_answer():
     pour une raison qui n'est pas une décision d'investissement.
     """
     txs = transactions()
-    flows, _ = portfolio_cash_flows(txs)
+    flows, _, _ = portfolio_cash_flows(txs)
     assert len(flows) == 21
     assert len([t for t in txs if t["transaction_type"] == "DEPOSIT"]) == 5
 
@@ -174,7 +184,10 @@ def test_the_amount_is_rebuilt_and_never_read_from_net_cash_flow():
     nulls = [t["id"] for t in txs if t.get("net_cash_flow") is None]
     assert sorted(nulls) == [16, 18, 21, 22]
 
-    flows, _ = portfolio_cash_flows(txs)
+    flows, _, without_ncf = portfolio_cash_flows(txs)
+    # Le compteur servi dans le payload : c'est lui qui rend la décision
+    # visible depuis l'extérieur, sans lire le code.
+    assert without_ncf == 4
     by_date = {}
     for when, amount in flows:
         by_date.setdefault(when, []).append(amount)
@@ -191,7 +204,7 @@ def test_fees_are_inside_the_flows():
     Contrôle direct sur l'achat AIXA du 2026-03-10 : 16,00 € de brut, 1,00 € de
     frais, donc un flux de -17,00 € et pas de -16,00 €.
     """
-    flows, _ = portfolio_cash_flows(transactions())
+    flows, _, _ = portfolio_cash_flows(transactions())
     aixa = [a for when, a in flows if when == date(2026, 3, 10)]
     assert len(aixa) == 1
     assert round(aixa[0], 2) == -17.00
@@ -208,7 +221,7 @@ def test_an_unknown_fx_rate_kills_the_block_instead_of_dropping_a_flow():
     for t in broken:
         if t["id"] == 16:
             t["fx_rate_to_eur"] = None
-    flows, reason = portfolio_cash_flows(broken)
+    flows, reason, _ = portfolio_cash_flows(broken)
     assert flows == []
     assert reason == "fx_unknown"
 
@@ -224,7 +237,7 @@ def test_a_deposit_without_fx_does_not_kill_the_block():
     for t in broken:
         if t["transaction_type"] == "DEPOSIT":
             t["fx_rate_to_eur"] = None
-    flows, reason = portfolio_cash_flows(broken)
+    flows, reason, _ = portfolio_cash_flows(broken)
     assert reason is None
     assert len(flows) == 21
 
@@ -274,6 +287,172 @@ def test_a_total_loss_is_a_negative_rate_and_not_a_refusal():
     rate, reason = xirr([(date(2025, 1, 1), -100.0), (date(2026, 1, 1), 1.0)])
     assert reason is None
     assert round(rate, 4) == -0.99
+
+
+# --- L'oracle externe : pyxirr contre la bissection maison -------------------
+
+
+def test_the_bisection_matches_pyxirr_on_the_26_real_flows():
+    """Le juge externe, sur les flux réels. `rel=1e-6`, obtenu à ~1e-16.
+
+    Une implémentation maison a besoin d'un juge qui ne partage pas ses bugs.
+    pyxirr est celui du marché — même convention `ACT/365F` qu'Excel — et
+    **c'est une dépendance de TEST**, déclarée dans `requirements-dev.txt` et
+    absente de `requirements.txt`. C'est tout l'objet de la décision D5 :
+    l'image de production ne porte pas d'extension Rust pour vingt lignes de
+    bissection.
+
+    `importorskip` plutôt qu'un import nu : sur un venv qui n'a pas rejoué
+    `requirements-dev.txt`, un skip se voit dans le récapitulatif alors qu'une
+    erreur d'import ferait tomber tout le fichier — y compris les tests qui
+    n'ont rien à voir avec l'oracle. La DÉCLARATION, elle, est verrouillée par
+    le test suivant, qui ne skippe jamais.
+    """
+    pyxirr = pytest.importorskip(
+        "pyxirr",
+        reason="oracle de test — `pip install -r requirements-dev.txt`",
+    )
+    flows = _flows_with_terminal()
+    ours, reason = xirr(flows)
+    assert reason is None
+
+    theirs = pyxirr.xirr([when for when, _ in flows], [amount for _, amount in flows])
+    assert theirs == pytest.approx(ours, rel=1e-6)
+    # Mesuré : 2,6e-11 d'écart absolu sur un taux de 0,477, soit 5,5e-11 en
+    # relatif — quatre ordres de grandeur sous la tolérance demandée. Le
+    # plancher est posé à 1e-9 et pas plus bas : pyxirr s'arrête sur sa propre
+    # tolérance de Newton, et exiger l'égalité au bit ferait échouer ce test
+    # sur un changement de version de l'oracle, pas sur une régression de notre
+    # solveur.
+    assert abs(theirs - ours) < 1e-9
+
+
+def test_the_bisection_matches_pyxirr_on_the_edge_cases_too():
+    """Un oracle qui ne juge qu'un cas ne juge rien.
+
+    Trois formes que le portefeuille réel ne porte pas : une perte quasi
+    totale (le solveur s'approche de sa borne basse), un rendement à trois
+    chiffres (fenêtre courte, annualisation violente), et une série longue de
+    flux mensuels — le cas d'un DCA de plusieurs années, que le portefeuille
+    n'a pas encore.
+    """
+    pyxirr = pytest.importorskip(
+        "pyxirr",
+        reason="oracle de test — `pip install -r requirements-dev.txt`",
+    )
+    cases = {
+        "perte quasi totale": [
+            (date(2025, 1, 1), -1000.0),
+            (date(2026, 1, 1), 3.0),
+        ],
+        "fenetre courte": [
+            (date(2026, 6, 1), -100.0),
+            (date(2026, 7, 15), 130.0),
+        ],
+        "DCA de trois ans": [
+            (date(2023, 1, 5 + (i % 20)), -150.0) for i in range(36)
+        ]
+        + [(date(2026, 1, 5), 7000.0)],
+    }
+    for label, flows in cases.items():
+        ours, reason = xirr(flows)
+        assert reason is None, label
+        theirs = pyxirr.xirr(
+            [when for when, _ in flows], [amount for _, amount in flows]
+        )
+        assert theirs == pytest.approx(ours, rel=1e-6), label
+
+
+def test_pyxirr_is_declared_for_tests_only_and_never_for_production():
+    """La séparation qui donne son sens à D5, verrouillée.
+
+    Ce test ne skippe jamais : il lit les fichiers d'épingles, pas le paquet.
+    Le jour où `pyxirr` entre dans `requirements.txt` ou dans un module
+    `app/`, l'image de production se met à exiger un binaire compilé pour un
+    chemin de code qui n'existe pas.
+    """
+    root = Path(__file__).resolve().parent.parent
+    prod = (root / "requirements.txt").read_text(encoding="utf-8")
+    dev = (root / "requirements-dev.txt").read_text(encoding="utf-8")
+
+    assert "pyxirr" in dev
+    assert "pyxirr" not in prod
+
+    # On cherche un IMPORT, pas la chaîne : `app/services/xirr.py` nomme pyxirr
+    # dans son docstring pour expliquer pourquoi il ne l'utilise pas, et un
+    # test qui interdirait d'en parler interdirait d'en documenter le refus.
+    offenders = [
+        str(path.relative_to(root)).replace("\\", "/")
+        for path in (root / "app").rglob("*.py")
+        if re.search(r"^\s*(import\s+pyxirr|from\s+pyxirr\b)", path.read_text(encoding="utf-8"), re.M)
+    ]
+    assert offenders == [], f"pyxirr importé côté production : {offenders}"
+
+    # Contrôle du contrôle : la mention en docstring existe bel et bien, donc
+    # la regex ci-dessus fait la différence entre parler et importer.
+    assert "pyxirr" in (root / "app" / "services" / "xirr.py").read_text(
+        encoding="utf-8"
+    )
+
+
+# --- Les champs demandés en revue -------------------------------------------
+
+
+def test_the_payload_says_the_rate_is_annualized_and_warns_under_a_year():
+    """`xirr: 0.477` se lit « 47,7 % PAR AN », pas « 47,7 % sur la période ».
+
+    Sur 171 jours, la seconde lecture serait fausse d'un facteur 2,8. Le
+    payload le dit au lieu de compter sur le nom du champ.
+    """
+    totals = _summary()["totals"]
+    assert totals["xirr_annualized"] is True
+    assert totals["xirr_horizon_warning"] is True
+    assert totals["xirr_horizon_warning_below_days"] == 365
+    assert totals["xirr_window_days"] == 171
+
+
+def test_the_horizon_warning_falls_once_the_window_covers_a_year():
+    """Contrôle positif : au-delà d'un an, l'annualisation cesse d'extrapoler.
+
+    Sans ce test, `horizon_warning: true` serait indiscernable d'une constante.
+    """
+    payload = build_payload(
+        [(date(2024, 1, 1), -100.0), (date(2026, 1, 1), 150.0)],
+        valuation_date=date(2026, 1, 1),
+    )
+    assert payload["xirr_window_days"] == 731
+    assert payload["xirr_horizon_warning"] is False
+    assert payload["xirr_annualized"] is True
+
+
+def test_the_payload_counts_the_amounts_it_had_to_rebuild():
+    """21 montants reconstruits, dont 4 qu'aucune colonne n'aurait servis.
+
+    Le premier chiffre dit que la politique est appliquée, le second qu'elle
+    est nécessaire. Servir seulement le premier laisserait croire à une
+    précaution gratuite.
+    """
+    totals = _summary()["totals"]
+    assert totals["xirr_amounts_reconstructed"] == 21
+    assert totals["xirr_amounts_without_net_cash_flow"] == 4
+    assert totals["xirr_cash_flows"] == 22  # + la valorisation finale
+
+
+def test_there_is_exactly_one_field_for_the_number_of_days():
+    """Pas de `days` à côté de `xirr_window_days`.
+
+    Deux noms pour un même nombre divergent le jour où l'un des deux change de
+    règle — et un XIRR n'expose que son taux, donc rien ne signalerait l'écart.
+    La revue demandait `days` ; le champ existait déjà sous son nom complet.
+    """
+    totals = _summary()["totals"]
+    day_fields = [
+        key
+        for key in totals
+        if key.endswith("_days") and "horizon" not in key and key.startswith("xirr")
+    ]
+    assert day_fields == ["xirr_window_days"]
+    assert "days" not in totals
 
 
 # --- Le payload de `/summary`, bout en bout ---------------------------------
@@ -399,7 +578,7 @@ def test_the_terminal_flow_is_the_total_the_payload_already_serves():
     son taux.
     """
     payload = _summary()
-    flows, _ = portfolio_cash_flows(transactions())
+    flows, _, _ = portfolio_cash_flows(transactions())
     rate, _ = xirr(flows + [(VALUATION_DATE, payload["totals"]["current_value_eur"])])
     assert abs(rate - payload["totals"]["xirr"]) < 1e-12
 

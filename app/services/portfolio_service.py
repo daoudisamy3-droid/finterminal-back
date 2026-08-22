@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections import defaultdict
 from collections.abc import Iterable
 from datetime import datetime, timezone
 from typing import Any
@@ -22,7 +23,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import CACHE_TTL
 from app.db.models import Transaction
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
-from app.services.portfolio_engine import SplitMap, compute_positions, parse_splits
+from app.services.portfolio_engine import (
+    SplitMap,
+    compute_fee_summary,
+    compute_positions,
+    parse_splits,
+)
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.yfinance_service import YFinanceService
 
@@ -50,7 +56,9 @@ logger = logging.getLogger(__name__)
 # `totals.unpriced_lines`. Ce que le front recalculait avec des `?? 0`, plus le
 # poids qu'il aurait dû aller chercher dans `/risk` — c'est-à-dire dans une
 # autre valorisation.
-SUMMARY_SHAPE_VERSION = "v4"
+# v5 : frais par ligne et en total, exposition par devise, concentration. Trois
+# agrégats additifs sur des colonnes déjà stockées — aucun appel réseau de plus.
+SUMMARY_SHAPE_VERSION = "v5"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -161,6 +169,88 @@ def _epoch_to_iso(value: Any) -> str | None:
     except (TypeError, ValueError, OSError, OverflowError):
         return None
     return moment.isoformat().replace("+00:00", "Z")
+
+
+def compute_currency_exposure(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    """Répartition de la valeur de marché EUR par devise de COTATION.
+
+    « Devise » désigne ici celle dans laquelle la ligne cote, pas celle du
+    compte : tout est en euros dans le payload, et c'est précisément ce qui
+    rend l'exposition invisible sans ce bloc. Mesuré sur le portefeuille réel
+    du 2026-08-21 — EUR **17,4 %**, USD **82,6 %** — alors que la page entière
+    est libellée en euros.
+
+    Une ligne NON VALORISÉE est exclue, comme elle l'est déjà du poids : sa
+    valeur est inconnue, pas nulle. `unpriced_lines` porte le compte, et
+    `basis` nomme le dénominateur — les pourcentages somment à 100 % **sur les
+    lignes valorisées**, jamais sur le portefeuille supposé complet.
+    """
+    by_currency: dict[str, float] = defaultdict(float)
+    unpriced = 0
+    for line in lines:
+        value = line.get("current_value_eur")
+        if value is None:
+            unpriced += 1
+            continue
+        by_currency[(line.get("currency") or "EUR").upper()] += value
+
+    total = sum(by_currency.values())
+    return {
+        "basis": "current_value_eur",
+        "total_eur": total if by_currency else None,
+        "unpriced_lines": unpriced,
+        "by_currency": {
+            currency: {
+                "value_eur": value,
+                "pct": (value / total) if total > 0 else None,
+            }
+            for currency, value in sorted(by_currency.items())
+        },
+    }
+
+
+def compute_concentration(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    """Herfindahl-Hirschman sur les poids de marché, et sa lecture.
+
+    `hhi` seul ne dit rien à qui ne le pratique pas : 0,2720 est un nombre sans
+    échelle. Deux repères l'accompagnent, calculés et non commentés —
+    `equal_weight_hhi` (ce que vaudrait un portefeuille équipondéré du même
+    nombre de lignes, ici 0,2500) et `effective_lines` = 1/HHI (**3,68** pour
+    4 lignes réelles). L'écart entre 4 et 3,68 EST la concentration.
+
+    Les poids viennent de la valeur de marché, donc du même dénominateur que
+    `weight` par ligne — pas d'un second total calculé à côté, qui divergerait
+    le jour où l'un des deux change de règle.
+
+    `None` partout quand rien n'est valorisé : un HHI sur zéro ligne vaudrait
+    `0`, c'est-à-dire « parfaitement diversifié », soit exactement l'inverse de
+    ce qu'un portefeuille vide signifie.
+    """
+    values = [
+        line["current_value_eur"]
+        for line in lines
+        if line.get("current_value_eur") is not None
+    ]
+    total = sum(values)
+    if not values or total <= 0:
+        return {
+            "basis": "current_value_eur",
+            "lines": 0,
+            "hhi": None,
+            "equal_weight_hhi": None,
+            "effective_lines": None,
+            "max_weight": None,
+        }
+    weights = [v / total for v in values]
+    hhi = sum(w * w for w in weights)
+    return {
+        "basis": "current_value_eur",
+        "lines": len(values),
+        "hhi": hhi,
+        "equal_weight_hhi": 1.0 / len(values),
+        "effective_lines": (1.0 / hhi) if hhi > 0 else None,
+        "max_weight": max(weights),
+    }
 
 
 class PortfolioService:
@@ -364,6 +454,18 @@ class PortfolioService:
                     "capital_pnl_eur": capital_pnl_eur,
                     "fx_effect_eur": fx_effect_eur,
                     "dividends_eur": dividends_eur,
+                    # Les frais de la ligne, sortis de `cost_basis` où ils
+                    # étaient additionnés au prix payé depuis le premier jour.
+                    # `fees_pct_of_gross` est un quotient de SOMMES sur la
+                    # ligne — jamais une moyenne de ratios d'ordres, cf.
+                    # `compute_fee_summary`.
+                    "fees_native": pos["fees_native"],
+                    "fees_eur": pos["fees_eur"],
+                    "gross_invested_native": pos["gross_invested_native"],
+                    "gross_invested_eur": pos["gross_invested_eur"],
+                    "fees_pct_of_gross": self._pct(
+                        pos["fees_eur"], pos["gross_invested_eur"]
+                    ),
                     "weighted_buy_fx": weighted_buy_fx,
                     "total_pnl_eur": total_pnl_eur,
                     "total_pnl_pct_eur": total_pnl_pct_eur,
@@ -409,6 +511,15 @@ class PortfolioService:
                     "realized_pnl_native": realized_native,
                     "realized_pnl_eur": realized_eur,
                     "dividends_native": dividends_native,
+                    # Une ligne clôturée a payé des frais elle aussi — deux
+                    # fois, à l'achat et à la vente. Les omettre ici ferait
+                    # d'un total de frais un total des seules lignes encore
+                    # ouvertes, c'est-à-dire l'inverse de ce qu'il mesure :
+                    # 6,00 € sur les 11,99 € réels viennent de lignes fermées.
+                    "fees_native": pos["fees_native"],
+                    "fees_eur": pos["fees_eur"],
+                    "gross_invested_native": pos["gross_invested_native"],
+                    "gross_invested_eur": pos["gross_invested_eur"],
                     "split_adjusted": pos["split_adjusted"],
                     "status": "CLOSED",
                 }
@@ -448,6 +559,35 @@ class PortfolioService:
         # ce qui permet de le savoir — sans lui, une somme à 100 % sur trois
         # lignes de quatre se lit comme un portefeuille complet.
         totals["unpriced_lines"] = unpriced
+
+        # Frais : l'agrégat se calcule sur les TRANSACTIONS, pas en sommant les
+        # lignes. Les deux donnent le même total aujourd'hui, mais une ligne
+        # dont le change est inconnu rendrait `fees_eur: None` et disparaîtrait
+        # d'une somme de lignes ; sur les transactions, l'inconnu contamine
+        # explicitement le total, qui devient `None` au lieu d'être trop petit.
+        fees = compute_fee_summary(transactions)
+        totals["fees_eur"] = fees["fees_eur"]
+        totals["fees_by_currency"] = fees["fees_by_currency"]
+        totals["gross_invested_eur"] = fees["gross_invested_eur"]
+        totals["fees_pct_of_gross_invested"] = fees["fees_pct_of_gross_invested"]
+        totals["orders"] = fees["orders"]
+        totals["orders_with_fees"] = fees["orders_with_fees"]
+        # L'ordre le plus cher en proportion, NOMMÉ à côté de l'agrégat qu'il ne
+        # déforme pas. Le portefeuille réel en porte un à 3 829,50 % — vente
+        # d'un résidu de 0,007 action pour 1,15 $ de commission. Réel, pas une
+        # faute de saisie, et exactement le genre d'ordre qu'un DCA doit voir.
+        totals["fees_worst_order"] = fees["worst_order"]
+        # Ce que la friction a mangé du résultat. `None` si le P&L est nul ou
+        # négatif : « les frais valent -240 % du P&L » ne se lit pas, et un P&L
+        # négatif se compare à son montant, pas à un ratio de signe indécis.
+        totals["fees_pct_of_total_pnl"] = (
+            fees["fees_eur"] / totals["total_pnl_eur"]
+            if fees["fees_eur"] is not None and totals["total_pnl_eur"] > 0
+            else None
+        )
+
+        totals["currency_exposure"] = compute_currency_exposure(open_positions)
+        totals["concentration"] = compute_concentration(open_positions)
 
         return {
             "base_currency": "EUR",

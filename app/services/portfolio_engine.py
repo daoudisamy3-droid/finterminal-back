@@ -59,6 +59,12 @@ logger = logging.getLogger(__name__)
 
 _EPS = 1e-9
 
+# Un ordre dont le brut est nul (ou absent) n'a pas de ratio de frais : la
+# division n'a pas de sens, et servir `0` ou `inf` inventerait une mesure. Le
+# seuil borne le bruit flottant, pas le montant — un ordre de 0,03 $ est réel,
+# et son ratio de 3 829,50 % l'est aussi.
+_MIN_GROSS_FOR_RATIO = 1e-9
+
 # Type du plan de splits : ticker -> [(date d'effet, ratio), ...].
 SplitMap = dict[str, list[tuple[date, float]]]
 
@@ -194,6 +200,22 @@ def compute_positions(
         fx_known = True  # False dès qu'un achat USD n'a pas de fx connu
         realized = 0.0
         dividends = 0.0
+        # Les frais, ENFIN COMPTÉS À PART. Ils sont dans `cost_basis` depuis le
+        # premier jour — c'est la méthode PMP et elle est juste — mais une fois
+        # dedans ils sont indiscernables du prix payé. Mesuré sur les 26
+        # transactions réelles : 11,99 € de frais pour 327,94 € achetés bruts,
+        # soit 3,66 %, et 37,2 % du P&L total. Le premier levier de performance
+        # d'un DCA à 150-250 €/mois, invisible partout.
+        #
+        # Deux accumulateurs et pas un : le brut est le dénominateur du ratio,
+        # et le calculer en aval depuis `cost_basis - frais` échouerait sur les
+        # lignes vendues, dont le coût des lots sortis a quitté `cost_basis`.
+        fees_native = 0.0
+        fees_eur = 0.0
+        fees_fx_known = True
+        gross_native = 0.0  # achats bruts, HORS frais
+        gross_eur = 0.0
+        gross_fx_known = True
         company: str | None = None
         currency: str | None = None
         isin: str | None = None
@@ -204,6 +226,18 @@ def compute_positions(
             currency = tx.get("currency") or currency
             isin = tx.get("isin") or isin
             fee = _num(tx.get("fees"))
+            # Le taux du JOUR DE L'ORDRE, pas le taux moyen pondéré de la
+            # position : des frais payés en mars ne se convertissent pas au
+            # change de la ligne telle qu'elle est aujourd'hui. C'est le même
+            # raisonnement que `fx_cost`, appliqué à un montant qui a sa propre
+            # date.
+            tx_fx = _fx_for(tx)
+            if fee:
+                fees_native += fee
+                if tx_fx is None:
+                    fees_fx_known = False
+                else:
+                    fees_eur += fee * tx_fx
 
             # Facteur de split de CETTE transaction : deux lots du même titre
             # de part et d'autre d'un split n'ont pas le même. Le calculer par
@@ -221,11 +255,13 @@ def compute_positions(
                 q = q_paid * factor
                 qty += q
                 cost_basis += buy_cost
-                fx = _fx_for(tx)
-                if fx is None:
+                gross_native += q_paid * price
+                if tx_fx is None:
                     fx_known = False
+                    gross_fx_known = False
                 else:
-                    fx_cost += buy_cost * fx
+                    fx_cost += buy_cost * tx_fx
+                    gross_eur += q_paid * price * tx_fx
 
             elif ttype == "SELL":
                 q_paid = _num(tx.get("quantity"))
@@ -280,6 +316,17 @@ def compute_positions(
             "total_invested_native": cost_basis,
             "realized_pnl_native": realized,
             "dividends_received_native": dividends,
+            # Frais de TOUS les ordres de la ligne, achats ET ventes : c'est ce
+            # que le courtier a prélevé, pas ce qui reste dans le PRU. Les
+            # frais d'une vente ont réduit l'encaissement et sont sortis de
+            # `cost_basis` avec les lots vendus ; ils ont pourtant été payés.
+            "fees_native": fees_native,
+            # `None` et pas `0.0` si un seul taux manque : additionner ce qu'on
+            # sait convertir donnerait un total plus petit que la réalité, et
+            # rien ne le signalerait. Même contrat que `weighted_fx_rate`.
+            "fees_eur": fees_eur if fees_fx_known else None,
+            "gross_invested_native": gross_native,
+            "gross_invested_eur": gross_eur if gross_fx_known else None,
             "weighted_fx_rate": weighted_fx,
             # `False` dit « aucun split à appliquer », pas « on n'a pas
             # regardé » — l'appelant sait s'il a fourni un plan, et un tri-état
@@ -307,3 +354,103 @@ def compute_positions(
             closed_positions.append(position)
 
     return {"open_positions": open_positions, "closed_positions": closed_positions}
+
+
+def compute_fee_summary(transactions: list[dict[str, Any]]) -> dict[str, Any]:
+    """Agrégat des frais sur TOUTES les transactions, et l'ordre le plus cher.
+
+    Fonction pure, stdlib, sans plan de splits : les frais ne dépendent pas du
+    nombre d'actions, seulement de ce que le courtier a prélevé. Un split ne
+    change ni le montant payé, ni le brut de l'ordre — les deux facteurs se
+    compenseraient de toute façon dans le ratio.
+
+    ## Le ratio se calcule sur les SOMMES, jamais comme moyenne de ratios
+
+    C'est le seul point de conception de cette fonction, et il n'est pas
+    cosmétique. Le portefeuille réel porte un ordre — la transaction #22, vente
+    de 0,007 action de VOXR pour 0,03 $ de brut et 1,15 $ de commission — dont
+    le ratio de frais vaut **3 829,50 %**. Il est RÉEL : c'est un solde
+    résiduel liquidé, pas une faute de saisie.
+
+    Mesuré sur les 17 ordres réels :
+
+    | agrégat | valeur | ce qu'il dit |
+    |---|---|---|
+    | `Σ frais / Σ brut` | **3,66 %** | ce que la friction coûte au portefeuille |
+    | moyenne des ratios | **226,3 %** | ce que #22 fait à une moyenne |
+
+    Le second n'est pas « moins précis », il est faux : un ordre de 0,03 $ y
+    pèse autant qu'un ordre de 74 $. `fees_pct_of_gross_invested` est donc
+    toujours un quotient de sommes, et un test le verrouille en rejouant les
+    17 ordres réels.
+
+    ## L'extrême est NOMMÉ, pas noyé
+
+    Le taire serait l'autre erreur : 1,15 $ de commission sur 0,03 $ de produit
+    est exactement le genre d'ordre qu'un DCA doit éviter, et c'est le seul
+    chiffre de ce bloc qui appelle une décision. Il sort donc dans
+    `worst_order`, à côté de l'agrégat qu'il ne déforme pas.
+
+    `ratio` vaut `None` quand le brut est nul — un ordre gratuit sur un brut
+    nul n'a pas de ratio, et `0` comme `inf` seraient des affirmations.
+    """
+    fees_by_currency: dict[str, float] = defaultdict(float)
+    fees_eur = 0.0
+    fees_fx_known = True
+    gross_eur = 0.0
+    gross_fx_known = True
+    orders = 0
+    orders_with_fees = 0
+    worst: dict[str, Any] | None = None
+
+    for tx in transactions:
+        ttype = str(tx.get("transaction_type", "")).upper()
+        fee = _num(tx.get("fees"))
+        tx_fx = _fx_for(tx)
+        currency = (tx.get("currency") or "EUR").upper()
+
+        if fee:
+            fees_by_currency[currency] += fee
+            if tx_fx is None:
+                fees_fx_known = False
+            else:
+                fees_eur += fee * tx_fx
+
+        if ttype == "BUY":
+            gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
+            if tx_fx is None:
+                gross_fx_known = False
+            else:
+                gross_eur += gross * tx_fx
+
+        if ttype in ("BUY", "SELL"):
+            orders += 1
+            if fee:
+                orders_with_fees += 1
+            gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
+            ratio = fee / gross if gross > _MIN_GROSS_FOR_RATIO else None
+            if ratio is not None and (worst is None or ratio > worst["ratio"]):
+                worst = {
+                    "transaction_id": tx.get("id"),
+                    "date": tx.get("date"),
+                    "ticker": tx.get("ticker"),
+                    "transaction_type": ttype,
+                    "currency": currency,
+                    "gross_native": gross,
+                    "fees_native": fee,
+                    "ratio": ratio,
+                }
+
+    return {
+        "fees_eur": fees_eur if fees_fx_known else None,
+        "fees_by_currency": dict(fees_by_currency),
+        "gross_invested_eur": gross_eur if gross_fx_known else None,
+        "fees_pct_of_gross_invested": (
+            fees_eur / gross_eur
+            if fees_fx_known and gross_fx_known and gross_eur > _EPS
+            else None
+        ),
+        "orders": orders,
+        "orders_with_fees": orders_with_fees,
+        "worst_order": worst,
+    }

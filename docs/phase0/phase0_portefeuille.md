@@ -2414,3 +2414,91 @@ Sept appels `get_history` + un appel de série de change, tous **en une salve**
 transaction** (`6mo` ici), jamais `max` : NVO cote depuis 1981 et sa série
 complète pèse 373 Ko — à elle seule au-dessus du plafond MCP de 200 Ko.
 
+
+### 21.5 Benchmark DCA — item 22, et le §13.8 se retourne de 19 POINTS
+
+Le §13.8 concluait : « **le portefeuille sous-performe l'indice monde halal de
+7,8 points annualisés**. C'est le chiffre le plus décisionnel de tout ce
+rapport. » Il l'est toujours. Il a changé de signe.
+
+```
+== BENCHMARK, FLUX POUR FLUX, ISDW.L ==   (mêmes 21 flux, mêmes dates)
+                              portefeuille    ISDW.L
+  XIRR annualisé                  47,70 %     36,40 %
+  valeur finale EUR               217,21      211,27
+  parts ISDW.L accumulées                     3,578844
+  cours ISDW.L                                59,31 -> 68,94 USD
+  DELTA ANNUALISÉ                            +11,31 pt   (−7,8 pt au §13.8)
+  écart de valeur                             +5,94 EUR
+```
+
+**Dix-neuf points de renversement, sans changement de méthode.** La cause est
+identifiable et unique : TMDX, acheté le 05/08 et valorisé +26,1 % seize jours
+plus tard sur 37 % du portefeuille. Un chiffre « le plus décisionnel du
+rapport » qui bascule de 19 points en un mois sur une seule ligne dit surtout
+que **171 jours ne suffisent pas à trancher une sélection de titres**.
+
+#### Une décision que le §13.8 n'avait pas prise : quelle série de cours
+
+Le XIRR du portefeuille compte ses dividendes comme des entrées de flux — c'est
+déjà un rendement total. Comparer à un benchmark dont on ignorerait les
+distributions le désavantagerait mécaniquement. Mesuré :
+
+```
+ISDW.L  série brute (distributions ignorées)     XIRR 34,90 %   delta +12,80 pt
+ISDW.L  série rendement total (réinvesties)      XIRR 36,40 %   delta +11,31 pt
+SPUS    série brute                              XIRR 32,64 %   delta +15,06 pt
+SPUS    série rendement total                    XIRR 33,30 %   delta +14,40 pt
+```
+
+**1,50 point** sur ISDW.L, entièrement artificiel. La série retenue est donc le
+**rendement total** — exactement l'inverse du choix fait pour la courbe de
+valeur (§21.4), et pour la raison symétrique : là-bas on veut ce que la ligne
+VALAIT, ici ce qu'elle a RAPPORTÉ. Les deux payloads nomment leur série.
+
+#### Trois asymétries, toutes en faveur du benchmark, toutes dites
+
+1. **Le benchmark ne paie aucun frais de courtage.** Le portefeuille en a payé
+   **11,99 €** sur 327,94 € achetés bruts, soit 3,66 % (§21.1).
+2. **Ses distributions sont réinvesties BRUTES**, quand celles du portefeuille
+   sont encaissées **nettes** de retenue à la source (AIXA à 73,2 %, §21.3).
+3. **La simulation suppose des flux identiques.** Personne ne sait si les mêmes
+   montants auraient été versés aux mêmes dates sur un autre support.
+
+Les trois vont dans le même sens : **le portefeuille bat ce benchmark malgré
+elles.** Le payload porte les trois phrases — un lecteur de l'API n'a pas à
+ouvrir le dépôt pour l'apprendre.
+
+#### Pourquoi « flux pour flux » n'est pas un détail de spécification
+
+Sur la même fenêtre, ISDW.L progresse de **+17,0 % en EUR**. C'est ce qu'un
+« benchmark base 100 » servirait. Le DCA flux pour flux rend **36,40 %
+annualisés**. Les deux nombres sont justes, aucune règle de trois ne les relie,
+et un seul répond à la question posée — parce que l'essentiel du résultat d'un
+DCA vient de QUAND l'argent est entré.
+
+#### Deux refus, mesurés plutôt que supposés
+
+- **Un benchmark en pence est refusé, jamais converti.** `ISWD.L` est le MÊME
+  FONDS qu'`ISDW.L`, coté en `GBp` : le confondre introduirait un facteur ~100
+  et un change GBP que le dépôt ne câble pas. Même règle que `CURRENCIES` à la
+  saisie — accepter une devise de plus, c'est appliquer le taux du dollar à une
+  monnaie qui n'est pas le dollar.
+- **Un flux sans cours refuse la simulation ENTIÈRE.** Sauter un achat ferait
+  accumuler moins de parts, donc sous-estimer le benchmark, donc **surestimer
+  l'avance du portefeuille** — et rien ne le signalerait dans un résultat par
+  ailleurs normal.
+
+Nuance qui distingue les deux : un flux tombant un jour où la place du
+benchmark est fermée prend la **dernière clôture connue**, ce qu'un ordre réel
+aurait fait. On refuse quand il n'y a **rien avant**, pas quand la place est
+simplement fermée ce jour-là.
+
+#### D6 tranchée : ISDW.L, et SPUS mesuré à côté
+
+`SPUS` rendrait **33,30 %** (delta +14,40 pt) — un portefeuille encore plus
+flatté, sur un périmètre S&P 500 alors que le portefeuille tient du UK, du DE,
+du US et du CA. Le benchmark vit dans `app/config_portfolio.py`, édité par PR :
+même réponse qu'à la cible d'allocation (item 24), et pour la même raison —
+`transactions` est la seule table non reconstructible du dépôt.
+

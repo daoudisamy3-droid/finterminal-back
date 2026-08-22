@@ -359,7 +359,7 @@ def test_no_key_configured_still_disables_everything():
 
 
 def test_the_real_app_serves_the_mcp_tools_behind_the_key():
-    """Bout en bout sur l'application RÉELLE : les 40 outils répondent encore.
+    """Bout en bout sur l'application RÉELLE : les 41 outils répondent encore.
 
     Les tests ci-dessus tournent sur une application jetable pour ne pas
     laisser d'état derrière eux. Celui-ci vérifie que le vrai montage n'a pas

@@ -5,15 +5,21 @@ Trois familles de tests, et la deuxième est la plus importante :
 1. **Le solveur** (`app/services/xirr.py`) sur des cas dont la réponse se
    calcule à la main — un an, un doublement, une VAN nulle.
 2. **Le CHOIX des flux** (`portfolio_cash_flows`). C'est là que le chiffre se
-   gagne ou se perd : exclure les versements, reconstruire le montant depuis
-   `quantity × unit_price` plutôt que depuis `net_cash_flow`, inclure les
-   frais. Une erreur de solveur se voit ; une erreur de périmètre donne un
-   nombre plausible et faux.
+   gagne ou se perd : exclure les versements, LIRE `net_cash_flow` — ce que le
+   courtier a réellement débité — et ne reconstruire depuis
+   `quantity × unit_price ± frais` qu'à défaut de colonne, inclure les frais.
+   Une erreur de solveur se voit ; une erreur de périmètre donne un nombre
+   plausible et faux.
 3. **Les refus.** Un XIRR indéterminé se dit `null` avec sa raison. Le zéro
    serait une affirmation.
 
-Les chiffres de référence viennent des 26 transactions réelles du 2026-08-22,
-valorisées au 2026-08-21 par la production.
+Les chiffres de référence viennent des 26 transactions réelles, valorisées au
+2026-08-21 par la production. **Deux fixtures datées, et les deux servent** :
+celle du 2026-08-22 porte les quatre `net_cash_flow: null` d'avant la
+correction et reste le seul jeu qui exerce le REPLI ; celle du 2026-08-23 porte
+les quatre montants du relevé et est l'état réel de la table. Elles ne
+diffèrent que par ces quatre valeurs, et ces quatre valeurs déplacent le taux
+de **47,7033 % à 47,6827 %**, soit −0,0206 point.
 """
 
 from __future__ import annotations
@@ -40,9 +46,14 @@ from app.services.xirr import (
     xirr,
 )
 
-FIXTURE = (
-    Path(__file__).parent / "fixtures" / "portfolio" / "transactions_2026_08_22.json"
-)
+_FIXTURES = Path(__file__).parent / "fixtures" / "portfolio"
+# L'ÉTAT RÉEL DE LA TABLE : les quatre montants du relevé sont posés.
+FIXTURE = _FIXTURES / "transactions_2026_08_23.json"
+# L'ÉTAT D'AVANT LA CORRECTION, gardé exprès : c'est le seul jeu où quatre
+# ordres n'ont pas de `net_cash_flow`, donc le seul qui puisse prouver que le
+# repli fonctionne encore. Le supprimer laisserait un chemin de code non
+# couvert le jour où une donnée ancienne réapparaîtrait.
+FIXTURE_BEFORE = _FIXTURES / "transactions_2026_08_22.json"
 
 # Valorisation de production du 2026-08-21 : `totals.current_value_eur`.
 VALUATION_DATE = date(2026, 8, 21)
@@ -55,6 +66,10 @@ def run(coro: Any) -> Any:
 
 def transactions() -> list[dict[str, Any]]:
     return json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+
+def transactions_before_correction() -> list[dict[str, Any]]:
+    return json.loads(FIXTURE_BEFORE.read_text(encoding="utf-8"))
 
 
 def _flows_with_terminal() -> list[tuple[date, float]]:
@@ -105,18 +120,20 @@ def test_the_npv_at_the_solved_rate_is_zero():
     assert abs(residual) < 1e-9
 
 
-def test_the_real_book_yields_forty_seven_point_seven_percent():
-    """47,70 % sur 171 jours — et non les 30,83 % de la Phase 0.
+def test_the_real_book_yields_forty_seven_point_six_eight_percent():
+    """47,68 % sur 171 jours — et non les 30,83 % de la Phase 0.
 
-    L'écart n'est pas une correction de méthode : ce sont onze transactions de
-    plus, dont l'achat de TMDX à +26,1 % en seize jours.
+    L'écart avec la Phase 0 n'est pas une correction de méthode : ce sont onze
+    transactions de plus, dont l'achat de TMDX à +26,1 % en seize jours. Le
+    47,70 % qu'affichait ce test jusqu'ici était le taux des montants
+    RECONSTRUITS ; celui-ci est le taux des montants du RELEVÉ.
     """
     flows, _, _ = portfolio_cash_flows(transactions())
     payload = build_payload(
         flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)],
         valuation_date=VALUATION_DATE,
     )
-    assert round(payload["xirr"] * 100, 2) == 47.70
+    assert round(payload["xirr"] * 100, 2) == 47.68
     assert payload["xirr_window_days"] == 171
     assert payload["xirr_first_cash_flow"] == "2026-03-03"
     assert payload["xirr_cash_flows"] == 22
@@ -125,7 +142,7 @@ def test_the_real_book_yields_forty_seven_point_seven_percent():
 
 
 def test_xirr_and_total_pnl_pct_are_not_the_same_question():
-    """47,70 % contre 17,33 % : un facteur 2,75, et les deux sont justes.
+    """47,68 % contre 17,33 % : un facteur 2,75, et les deux sont justes.
 
     `total_pnl_pct` traite un euro de mars comme un euro d'août. C'est
     exactement ce que XIRR refuse de faire. Servir l'un À LA PLACE de l'autre
@@ -148,7 +165,7 @@ def test_deposits_are_excluded_and_it_changes_the_answer():
     Un versement alimente le compte ; il n'achète rien. Le compter comme flux
     sortant ferait porter au rendement des TITRES l'argent qui n'a pas encore
     été placé. Le test mesure l'écart plutôt que d'affirmer la règle : compter
-    les versements ferait tomber le taux de 47,70 % à un chiffre bien plus bas,
+    les versements ferait tomber le taux de 47,68 % à un chiffre bien plus bas,
     pour une raison qui n'est pas une décision d'investissement.
     """
     txs = transactions()
@@ -168,33 +185,107 @@ def test_deposits_are_excluded_and_it_changes_the_answer():
             )
     good, _ = xirr(flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)])
     bad, _ = xirr(with_deposits + [(VALUATION_DATE, CURRENT_VALUE_EUR)])
-    assert round(good * 100, 2) == 47.70
+    assert round(good * 100, 2) == 47.68
     # Nettement plus bas, sans qu'aucune décision de placement n'ait changé.
     assert bad < good - 0.20
 
 
-def test_the_amount_is_rebuilt_and_never_read_from_net_cash_flow():
-    """Quatre transactions réelles portent `net_cash_flow: null`.
+def test_the_amount_is_read_from_net_cash_flow_and_not_rebuilt():
+    """Le montant servi est celui du RELEVÉ, pas celui de la formule.
 
-    #16 (TMDX), #18 (VOXR), #21 et #22 (les deux ventes VOXR). Lire la colonne
-    ferait disparaître quatre flux du calcul, dont l'achat de la plus grosse
-    ligne du portefeuille — et le XIRR resterait un nombre d'apparence normale.
+    Le contrôle porte sur la #21, l'ordre où les deux diffèrent le plus :
+    9,2024156 x 4,88 - 1,15 = **43,757788 USD** calculés, contre **43,75**
+    débités. Un test qui ne regarderait qu'un ordre où les deux coïncident ne
+    prouverait rien — il passerait dans les deux régimes.
     """
     txs = transactions()
-    nulls = [t["id"] for t in txs if t.get("net_cash_flow") is None]
-    assert sorted(nulls) == [16, 18, 21, 22]
+    assert [t["id"] for t in txs if t.get("net_cash_flow") is None] == []
+
+    flows, _, without_ncf = portfolio_cash_flows(txs)
+    assert without_ncf == 0
+
+    fx = 0.8652499723827028
+    ventes = sorted(a for when, a in flows if when == date(2026, 8, 6))
+    # Deux ventes VOXR le même jour : la #22 à net négatif, la #21 positive.
+    assert len(ventes) == 2
+    assert ventes[1] / fx == pytest.approx(43.75, abs=1e-12)
+    # Ce que la reconstruction aurait donné, calculé ici pour être comparé et
+    # jamais servi : l'écart est réel, il n'est pas de l'arrondi flottant.
+    assert 9.2024156 * 4.88 - 1.15 == pytest.approx(43.757788, abs=1e-6)
+    # La #22 aussi : -1,12 débité contre -1,119970 calculé.
+    assert ventes[0] / fx == pytest.approx(-1.12, abs=1e-12)
+
+
+def test_reading_the_column_moves_the_rate_by_two_hundredths_of_a_point():
+    """47,7033 % -> 47,6827 %, et QUATRE ordres expliquent tout l'écart.
+
+    Mesuré : #21 (-0,0078 USD), #10 (-0,0035), #22 (-0,0000300) et #3
+    (-0,0001). Les douze autres ordres tombent au bruit flottant. Le test
+    reconstruit la variante à la main plutôt que d'affirmer la règle : c'est
+    l'écart qui est la mesure, pas le taux servi tout seul.
+    """
+    txs = transactions()
+    terminal = [(VALUATION_DATE, CURRENT_VALUE_EUR)]
+
+    lu, _, _ = portfolio_cash_flows(txs)
+    apres, _ = xirr(lu + terminal)
+    assert apres == pytest.approx(0.4768267696002889, abs=1e-12)
+
+    # La variante RECONSTRUITE, montée ici pour être comparée et jamais servie.
+    rebati = [dict(t) for t in txs]
+    for t in rebati:
+        if t["transaction_type"] in ("BUY", "SELL"):
+            t["net_cash_flow"] = None
+    flux_rebati, _, sans = portfolio_cash_flows(rebati)
+    assert sans == 17  # tous les ordres, donc le repli couvre bien BUY et SELL
+    avant, _ = xirr(flux_rebati + terminal)
+    assert avant == pytest.approx(0.4770327117617491, abs=1e-12)
+
+    assert round((apres - avant) * 100, 4) == -0.0206
+
+    # Les quatre contributeurs, remis un par un : ils expliquent l'écart à
+    # 99,998 %. Le reste est le dernier bit des douze autres ordres.
+    partiel = [dict(t) for t in txs]
+    for t in partiel:
+        if t["transaction_type"] in ("BUY", "SELL") and t["id"] not in (21, 10, 22, 3):
+            t["net_cash_flow"] = None
+    flux_partiel, _, _ = portfolio_cash_flows(partiel)
+    quatre, _ = xirr(flux_partiel + terminal)
+    assert (quatre - avant) / (apres - avant) > 0.9999
+
+
+def test_a_row_without_the_column_still_falls_back_and_is_counted():
+    """La fixture d'AVANT la correction : quatre ordres sans `net_cash_flow`.
+
+    #16 (TMDX), #18 (VOXR), #21 et #22. Le repli les reconstruit — les perdre
+    retirerait du calcul l'achat de la plus grosse ligne du portefeuille, et le
+    XIRR resterait un nombre d'apparence normale. Le compteur les nomme.
+    """
+    txs = transactions_before_correction()
+    assert sorted(t["id"] for t in txs if t.get("net_cash_flow") is None) == [
+        16,
+        18,
+        21,
+        22,
+    ]
 
     flows, _, without_ncf = portfolio_cash_flows(txs)
     # Le compteur servi dans le payload : c'est lui qui rend la décision
     # visible depuis l'extérieur, sans lire le code.
     assert without_ncf == 4
-    by_date = {}
+    assert len(flows) == 21
+    by_date: dict[date, list[float]] = {}
     for when, amount in flows:
         by_date.setdefault(when, []).append(amount)
     # L'achat TMDX du 2026-08-05 : 0,9975679 x 74,01 + 1,15 = 74,98 USD.
     tmdx = [a for a in by_date[date(2026, 8, 5)] if a < 0]
     assert len(tmdx) == 1
     assert round(-tmdx[0] / 0.8671200696457407, 2) == 74.98
+
+    # Et le taux du jeu MIXTE — 13 ordres lus, 4 reconstruits — n'est ni l'un
+    # ni l'autre des deux taux purs. C'est ce qui rend le compteur utile.
+    mixte, _ = xirr(flows + [(VALUATION_DATE, CURRENT_VALUE_EUR)])
+    assert mixte == pytest.approx(0.476960657812333, abs=1e-12)
 
 
 def test_fees_are_inside_the_flows():
@@ -425,20 +516,27 @@ def test_the_horizon_warning_falls_once_the_window_covers_a_year():
     assert payload["xirr_annualized"] is True
 
 
-def test_the_payload_counts_only_what_could_NOT_have_been_read():
-    """Un seul compteur : celui qui prouve que la reconstruction est nécessaire.
+def test_the_payload_counts_the_amounts_it_had_to_rebuild():
+    """Un seul compteur, et il dit maintenant l'inverse de ce qu'il disait.
 
-    `xirr_amounts_reconstructed` a été RETIRÉ (§8). Il valait toujours le
-    nombre d'ordres — la reconstruction depuis `quantity × unit_price ± frais`
-    étant systématique par politique — donc il ne pouvait prendre qu'une
-    valeur, et un champ qui ne peut prendre qu'une valeur n'informe de rien.
-    `xirr_amounts_without_net_cash_flow`, lui, aurait pu valoir 0 : c'est parce
-    qu'il vaut 4 que la politique est nécessaire et pas seulement préférable.
+    `xirr_amounts_reconstructed` a été RETIRÉ (§8) : il valait toujours le
+    nombre d'ordres, la reconstruction étant systématique par politique, donc
+    il ne pouvait prendre qu'une valeur. Celui qui reste porte exactement ce
+    sens depuis §10.13 — **combien de montants ont dû être reconstruits faute
+    de colonne** — et il peut, lui, prendre toutes ses valeurs.
+
+    Il vaut `0` : les 21 flux viennent du relevé. Le tenir à `0` est ce qui
+    donne son sens au taux servi, et c'est la garde de `#75` qui l'y tient.
     """
     totals = _summary()["totals"]
     assert "xirr_amounts_reconstructed" not in totals
-    assert totals["xirr_amounts_without_net_cash_flow"] == 4
+    assert totals["xirr_amounts_without_net_cash_flow"] == 0
     assert totals["xirr_cash_flows"] == 22  # + la valorisation finale
+
+    # Le même payload sur le jeu d'AVANT la correction : le compteur remonte
+    # à 4. Un compteur qui ne peut plus bouger ne prouverait rien.
+    avant = _summary(txs=transactions_before_correction())["totals"]
+    assert avant["xirr_amounts_without_net_cash_flow"] == 4
 
 
 def test_there_is_exactly_one_field_for_the_number_of_days():
@@ -571,10 +669,10 @@ def test_the_summary_serves_the_xirr_with_its_window():
     """Le taux ne part jamais seul : la fenêtre voyage avec lui.
 
     Sur 171 jours, l'annualisation extrapole un demi-exercice sur douze mois.
-    Un 47,70 % servi sans `xirr_window_days` serait spectaculaire et fragile.
+    Un 47,68 % servi sans `xirr_window_days` serait spectaculaire et fragile.
     """
     totals = _summary()["totals"]
-    assert round(totals["xirr"] * 100, 2) == 47.70
+    assert round(totals["xirr"] * 100, 2) == 47.68
     assert totals["xirr_window_days"] == 171
     assert totals["xirr_valuation_date"] == "2026-08-21"
     assert totals["xirr_cash_flows"] == 22
@@ -673,7 +771,7 @@ def test_the_valuation_date_is_the_price_date_and_not_the_calendar_day():
     totals = _summary(valuation_date=date(2026, 8, 23))["totals"]
     assert totals["xirr_valuation_date"] == "2026-08-21"
     assert totals["xirr_window_days"] == 171
-    assert round(totals["xirr"] * 100, 2) == 47.70
+    assert round(totals["xirr"] * 100, 2) == 47.68
 
 
 def test_the_rate_does_not_move_when_only_the_calendar_moves():

@@ -615,6 +615,10 @@ class PortfolioService:
                 "benchmark_currency": currency,
                 "unavailable_reason": flow_reason or "no_cash_flow",
                 "cash_flows": 0,
+                # Présents même ici : un consommateur qui lit `points` ne doit
+                # pas avoir à tester la présence du champ avant sa longueur.
+                "points": [],
+                "sessions": 0,
             }
 
         # LA DATE DU BENCHMARK EST CELLE DU `/summary`, LUE DANS SON PAYLOAD.
@@ -639,6 +643,25 @@ class PortfolioService:
             rows = []
         fx_raw = await self.fx.get_eurusd_daily_series(period)
 
+        # LE CALENDRIER VIENT DE `/portfolio/history`, IL N'EST PAS REFAIT ICI.
+        #
+        # Les deux courbes sont destinées à se superposer sur un même axe. Deux
+        # constructions de la « même » règle UNION divergeraient dès que l'une
+        # traiterait un cas que l'autre ignore — une source muette, une séance
+        # rendue à `NaN` — et le lecteur comparerait alors deux abscisses
+        # différentes sans rien voir. En LISANT le calendrier de l'autre
+        # endpoint, « mêmes dates » devient une identité et non une
+        # coïncidence à re-vérifier à chaque évolution.
+        #
+        # C'est le même raisonnement que `_priced_day_from_summary` juste en
+        # dessous : un seul endroit décide, les autres lisent.
+        history = await self.get_portfolio_history(db, until=as_of)
+        calendar = [
+            date.fromisoformat(point["date"])
+            for point in (history.get("points") or [])
+            if point.get("date")
+        ]
+
         payload = compare_to_benchmark(
             flows,
             parse_closes(rows),
@@ -649,7 +672,12 @@ class PortfolioService:
             currency=currency,
             name=PORTFOLIO_BENCHMARK["name"],
             valuation_date=priced_day,
+            calendar=calendar,
         )
+        # Même nom de champ que `/summary`, `/risk` et `/history` : la source
+        # du change se nomme partout pareil, sinon la comparer d'un endpoint à
+        # l'autre demande de savoir laquelle porte quel nom.
+        payload["fx_source"] = FX_SOURCE_YFINANCE
         payload["benchmark_rationale"] = PORTFOLIO_BENCHMARK["rationale"]
         return payload
 

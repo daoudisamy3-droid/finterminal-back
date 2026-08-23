@@ -31,6 +31,7 @@ from app.services.portfolio_benchmark import (
     REASON_MISSING_QUOTE,
     REASON_NO_CASH_FLOW,
     REASON_UNSUPPORTED_CURRENCY,
+    build_series,
     compare,
     simulate,
 )
@@ -632,3 +633,217 @@ def test_both_payloads_name_the_window_the_same_way():
     # défaut : un renvoi vers un champ absent envoie chercher au mauvais
     # endroit, et rien ne le signale.
     assert cited.strip("`") in payload
+
+
+# --- §9 : la SÉRIE, et pas seulement ses bornes -----------------------------
+#
+# La Phase 0 de la PR 19 front a constaté que v2 ne servait que des scalaires
+# terminaux : superposer la courbe du benchmark à celle de `/portfolio/history`
+# obligeait le front à rejouer les 21 flux lui-même. Ces tests verrouillent que
+# la série est servie, qu'elle tombe sur le MÊME axe que l'autre courbe, et
+# qu'elle finit exactement sur le chiffre déjà servi à côté d'elle.
+
+
+def _run_history(txs=None) -> dict[str, Any]:
+    service = PortfolioService(cache=None, fx=_FakeFX(), yfinance=_FakeYFinance())
+    return run(
+        service.get_portfolio_history(
+            _FakeDB(TRANSACTIONS if txs is None else txs), until=UNTIL
+        )
+    )
+
+
+def test_the_curve_ends_on_the_value_the_payload_already_served():
+    """Dernier point == `final_value_eur`, à 1e-9 près.
+
+    C'est l'invariant qui rend la courbe utilisable : sans lui, la tête de page
+    afficherait un écart calculé sur un chiffre et une courbe qui finit sur un
+    autre, sans que rien ne dise lequel est le bon. Il tient **par
+    construction** — `build_series` et `simulate` partagent `_close_at` — et non
+    par recollement, ce qui est pourquoi l'écart mesuré est nul et pas
+    seulement petit.
+    """
+    payload, _ = _run_service()
+    final = payload["benchmark"]["final_value_eur"]
+    last = payload["points"][-1]
+    assert last["date"] == payload["valuation_date"]
+    assert abs(last["value_eur"] - final) / abs(final) < 1e-9
+    # Mesuré : l'écart est nul au bit près, pas seulement sous le seuil.
+    assert last["value_eur"] == final
+    assert last["units"] == payload["benchmark"]["units"]
+
+
+def test_the_curve_rides_the_history_calendar_date_for_date():
+    """Le MÊME axe que `/portfolio/history`, pas un axe équivalent.
+
+    Deux courbes destinées à se superposer ne peuvent pas dériver chacune son
+    calendrier : une date de plus d'un côté et le lecteur compare deux
+    abscisses sans le voir. Le service LIT donc le calendrier de l'autre
+    endpoint au lieu de le reconstruire — « mêmes dates » devient une identité.
+    """
+    payload, _ = _run_service()
+    history = _run_history()
+    assert [p["date"] for p in payload["points"]] == [
+        p["date"] for p in history["points"]
+    ]
+    assert payload["sessions"] == history["sessions"] == 123
+    assert payload["calendar_rule"] == history["calendar_rule"] == "union"
+
+
+def test_a_closed_london_session_is_marked_carried_forward_not_smoothed():
+    """Les jours fériés du LSE portent un cours reporté, et le DISENT.
+
+    Le calendrier est celui du portefeuille : XETRA et le NYSE cotent des jours
+    où Londres est fermé. Sans le drapeau, une clôture reportée est
+    indiscernable d'une clôture du jour, et la courbe paraît cotée là où elle
+    est tirée.
+
+    Les deux courbes reportent des jours DIFFÉRENTS, et c'est le contrôle qui
+    montre que les drapeaux ne sont pas recopiés d'un endpoint à l'autre : le
+    01/05 est férié pour une place du portefeuille et pas pour Londres ; le
+    04/05 est le Early May Bank Holiday britannique, où le portefeuille cote
+    encore.
+    """
+    payload, _ = _run_service()
+    carried = [p["date"] for p in payload["points"] if p["carried_forward"]]
+    assert payload["carried_forward_points"] == len(carried)
+    assert "2026-04-06" in carried  # lundi de Pâques, LSE fermé
+    assert "2026-05-04" in carried  # Early May Bank Holiday, LSE fermé
+    assert "2026-05-25" in carried  # Spring Bank Holiday, LSE fermé
+
+    history_carried = {p["date"] for p in _run_history()["points"] if p["stale_lines"]}
+    assert "2026-05-04" not in history_carried
+    assert "2026-05-01" in history_carried and "2026-05-01" not in carried
+
+    # Un point reporté garde une VALEUR : le report est signalé, pas supprimé.
+    reported = next(p for p in payload["points"] if p["date"] == "2026-05-04")
+    assert reported["value_eur"] is not None
+
+
+def test_the_units_step_says_a_jump_is_a_contribution_and_not_the_market():
+    """`units` par point, parce qu'une courbe de VALEUR saute quand on verse.
+
+    Le 05/08 le portefeuille achète TMDX ; le benchmark simulé achète la même
+    somme de parts le même jour, et sa courbe bondit de 182,91 € à 247,77 €.
+    Sans le compte de parts, ce bond de 65 € se lirait comme un mouvement de
+    marché de +35 % en une séance. Le 06/08 deux ventes le ramènent à 210,53 €,
+    et c'est la même mécanique en sens inverse.
+    """
+    payload, _ = _run_service()
+    by_date = {p["date"]: p for p in payload["points"]}
+    before, buy, sell = (by_date[d] for d in ("2026-08-04", "2026-08-05", "2026-08-06"))
+    assert buy["units"] > before["units"]  # un flux négatif ACHÈTE des parts
+    assert sell["units"] < buy["units"]  # un flux positif en VEND
+    assert round(before["value_eur"], 2) == 182.91
+    assert round(buy["value_eur"], 2) == 247.77
+    assert round(sell["value_eur"], 2) == 210.53
+    # Entre le 04 et le 05, le cours ne fait pas +35 % : c'est le versement.
+    assert buy["value_eur"] / before["value_eur"] > 1.3
+
+
+def test_the_dating_fields_are_always_there_even_when_there_is_no_curve():
+    """Les champs de datation TOUJOURS présents, courbe vide comprise.
+
+    Un champ qui apparaît et disparaît selon le cas force le consommateur à
+    tester sa présence avant de tester sa valeur, et c'est exactement là que
+    naissent les `?? 0`. Même règle que `/portfolio/history`, qui porte
+    `fx_rule` et `fx_max_staleness_days` à la racine y compris quand il n'a
+    rien à tracer.
+    """
+    payload, _ = _run_service()
+    for field in (
+        "calendar_rule",
+        "fx_rule",
+        "fx_source",
+        "fx_max_staleness_days",
+        "carried_forward_points",
+        "sessions",
+        "points",
+    ):
+        assert field in payload, field
+    assert payload["fx_rule"] == "backward_lookup"
+    assert payload["fx_source"] == "yfinance"
+    # `0` est un FAIT mesuré : un taux a servi, et il était du jour même.
+    assert payload["fx_max_staleness_days"] == 0
+
+    silent, _ = _run_service(benchmark_fails=True)
+    assert silent["points"] == []
+    assert silent["carried_forward_points"] == 0
+    assert silent["fx_max_staleness_days"] is None
+    assert silent["fx_rule"] == "backward_lookup"
+
+    deposits = [t for t in TRANSACTIONS if t["transaction_type"] == "DEPOSIT"]
+    empty, _ = _run_service(txs=deposits)
+    assert empty["points"] == [] and empty["sessions"] == 0
+
+
+def test_a_euro_benchmark_reports_a_null_staleness_and_never_zero():
+    """`null` et `0` ne disent PAS la même chose, ici comme dans `/history`.
+
+    `0` affirme « un taux a servi, et il était du jour même ». `null` dit
+    « aucun taux n'a servi ». Sur un benchmark libellé en euros, aucun point
+    n'est converti : servir `0` affirmerait la fraîcheur d'un change qui n'a
+    jamais eu lieu.
+    """
+    closes = _series("benchmark_total_return")
+    axis = sorted(closes)[-20:]
+    flows = [(axis[0], -100.0)]
+    in_euros = build_series(flows, closes, {}, axis, currency="EUR")
+    assert in_euros["fx_max_staleness_days"] is None
+    assert in_euros["points"][-1]["value_eur"] is not None
+
+    in_dollars = build_series(flows, closes, _fx(), axis, currency="USD")
+    assert in_dollars["fx_max_staleness_days"] == 0
+
+
+def test_the_curve_is_not_capped_the_way_the_value_curve_is():
+    """Le report n'est pas borné ici, et c'est une décision, pas un oubli.
+
+    `/portfolio/history` borne à `MAX_CARRY_FORWARD_DAYS` parce qu'une LIGNE
+    peut être suspendue des semaines pendant que le reste du portefeuille cote :
+    sa dernière clôture reportée produirait une courbe lisse et fausse sur une
+    composante, invisible dans la somme. Ici il n'y a qu'une ligne, et c'est le
+    même `_close_at` qui décide déjà de `last_price_native` et de
+    `final_value_eur`. Borner la courbe en laissant sa valeur terminale non
+    bornée ferait diverger le dernier point du chiffre servi juste à côté —
+    c'est-à-dire casser l'invariant que ce bloc existe pour tenir.
+
+    Le report reste SIGNALÉ. Mesuré sur la fenêtre réelle : au plus 4 jours,
+    donc les deux règles coïncident sur les données du jour ; ce test décrit ce
+    qu'elles font quand elles cessent de coïncider.
+    """
+    quiet = date(2026, 3, 2)
+    closes = {quiet: 50.0}
+    axis = [quiet, date(2026, 4, 30)]  # 59 jours plus tard, largement au-delà de 10
+    out = build_series([(quiet, -100.0)], closes, {}, axis, currency="EUR")
+    late = out["points"][-1]
+    assert late["value_eur"] == 100.0  # valorisé, pas annulé
+    assert late["carried_forward"] is True  # et le report est dit
+    assert out["carried_forward_points"] == 1
+
+
+def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
+    """Contrôle négatif : v2 -> v3 est un AJOUT PUR.
+
+    Sept champs entrent, aucun ne sort, et `shape_version` est le seul dont la
+    valeur change. Les chiffres relevés ici sont ceux du §8.7 — le contrôle
+    négatif de la PR précédente — repris tels quels : si l'un d'eux bougeait,
+    la courbe aurait changé ce qu'elle est censée seulement décrire.
+    """
+    payload, _ = _run_service()
+    assert payload["shape_version"] == "v3"
+    assert payload["xirr_window_days"] == payload["portfolio"]["xirr_window_days"] == 171
+    assert payload["valuation_date"] == "2026-08-21"
+    assert payload["cash_flows"] == 21
+    assert payload["amounts_without_net_cash_flow"] == 4
+    assert payload["portfolio"]["xirr"] == 0.4770327117617491
+    assert payload["portfolio"]["final_value_eur"] == 217.21106417798978
+    assert payload["benchmark"]["xirr"] == 0.3639719798507969
+    assert payload["benchmark"]["units"] == 3.5788440337401437
+    assert payload["benchmark"]["first_price_native"] == 59.021053
+    assert payload["benchmark"]["last_price_native"] == 68.940002
+    assert payload["benchmark"]["final_value_eur"] == 211.27106163539054
+    assert payload["delta_annualized_pt"] == 11.306073191095223
+    assert payload["delta_value_eur"] == 5.940002542599245
+    assert len(payload["caveats"]) == 4
+    assert payload["price_series"] == "close_total_return"

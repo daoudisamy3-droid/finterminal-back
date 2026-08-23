@@ -2567,3 +2567,305 @@ et aucune n'est encore observée : une date qui n'avancerait plus du tout
 (fenêtre gelée, taux qui ne bouge plus jamais), ou une date qui avancerait
 pendant la séance sur des prix partiels. Le premier appel de lundi tranche les
 deux.
+
+---
+
+## 9. PR HORS CHAÎNE — le benchmark sert sa COURBE, pas seulement ses bornes
+
+Demandée par la Phase 0 de la **PR 19 front**, qui en dépend et ne peut pas
+démarrer sans elle.
+
+### 9.1 Le constat, et pourquoi il bloque
+
+`/portfolio/benchmark` en `v2` ne servait que des scalaires **terminaux** :
+
+```
+benchmark.units                3.5788450095724316     <- compte FINAL
+benchmark.first_price_native   59.021053314208984     <- une borne
+benchmark.last_price_native    69.31999969482422      <- l'autre borne
+benchmark.final_value_eur      212.43565234301056     <- un point
+```
+
+Aucun `points[]`. Superposer la courbe du benchmark à celle de
+`/portfolio/history` — l'item 1 de la PR 19 — demandait donc au front de
+**rejouer les 21 flux lui-même** : racheter des parts à chaque date de flux,
+convertir USD→EUR jour par jour, accumuler. `units` étant le compte *final*,
+rien ne s'en déduit ; les deux `*_price_native` sont deux bornes, pas une série.
+
+Deux raisons de refuser, et la seconde est la vraie :
+
+1. Le front n'a pas le droit de faire un calcul financier — tout chiffre affiché
+   doit venir d'un champ servi.
+2. Surtout, ce serait une **seconde implémentation de la même règle**. Le jour
+   où l'une des deux traiterait un cas que l'autre ignore — une séance rendue à
+   `NaN`, un jour férié d'une place et pas de l'autre — les deux courbes
+   divergeraient et **rien dans aucun des deux payloads ne le signalerait**.
+   C'est exactement le défaut que `_priced_day_from_summary` avait fermé au §8
+   sur la date de valorisation.
+
+La série est donc servie par le module qui décide déjà des unités.
+
+### 9.2 Phase 0 — la série mesurée HORS CODE, avant d'en écrire une ligne
+
+Reconstruction indépendante : `yfinance` en direct, les 21 flux réécrits à la
+main depuis `/portfolio/transactions`, aucun module du dépôt importé. Le but est
+d'avoir un oracle qui ne partage aucun bug avec le code à écrire.
+
+```
+flux reconstruits          21           (26 transactions - 5 DEPOSIT)
+ISDW.L                    126 clôtures  2026-02-23 -> 2026-08-21
+EURUSD=X                  130 taux      2026-02-23 -> 2026-08-21
+calendrier /history       123 séances   2026-03-03 -> 2026-08-21
+
+points construits         123
+points reportés (ISDW.L)    3
+fx_max_staleness_days       0
+unités finales            3.5788450095724316
+```
+
+**L'invariant terminal, vérifié avant d'écrire le code :**
+
+```
+dernier point calculé      212.43565234301056
+final_value_eur servi      212.43565234301056
+écart relatif              0.000e+00        (cible < 1e-9)
+```
+
+Et les trois autres scalaires se reproduisent au bit près : `units`
+`3.5788450095724316`, `first_price_native` `59.021053314208984`,
+`last_price_native` `69.31999969482422`. Un calcul qui ne partage rien avec le
+module retrouve exactement ce que le module sert — la simulation est donc bien
+déterministe et reproductible depuis ses seules entrées.
+
+**Les trois dates sondées :**
+
+| date | `units` | cours ISDW.L | daté du | change | `value_eur` |
+|---|---|---|---|---|---|
+| 2026-03-16 | 1,542476 | 58,483681 | 16/03 | 1,143511 | **78,888347** |
+| 2026-05-25 | 2,807773 | 65,919998 | **22/05** | 1,164226 | **158,979832** |
+| 2026-08-21 | 3,578845 | 69,320000 | 21/08 | 1,167815 | **212,435652** |
+
+Le point du 25/05 est celui qui vaut d'être sondé : Londres est fermée
+(Spring Bank Holiday), le portefeuille cote, et la courbe porte donc un cours du
+**vendredi 22**. Sans drapeau, ce point serait indiscernable d'un point coté.
+
+**Les trois séances reportées, et leur ampleur :**
+
+```
+2026-04-06  <- 2026-04-02   4 jours   (lundi de Pâques, LSE fermé)
+2026-05-04  <- 2026-05-01   3 jours   (Early May Bank Holiday)
+2026-05-25  <- 2026-05-22   3 jours   (Spring Bank Holiday)
+```
+
+**Bornes de la série** : min 71,7432 € (premier point), max 247,7741 €, dernier
+212,4357 €. Le maximum n'est **pas** la fin : il tombe le 05/08, jour de l'achat
+TMDX — un versement, pas un sommet de marché. `/portfolio/history` fait le même
+saut le même jour (235,62 €). C'est ce fait qui a décidé de servir `units` par
+point (§9.4).
+
+### 9.3 Le calendrier est LU, pas reconstruit
+
+`get_portfolio_benchmark` appelle `get_portfolio_history` et prend ses dates :
+
+```python
+history = await self.get_portfolio_history(db, until=as_of)
+calendar = [date.fromisoformat(p["date"]) for p in history["points"]]
+```
+
+Trois options ont été pesées :
+
+| option | conséquence |
+|---|---|
+| calendrier propre au benchmark, bâti sur ISDW.L | 126 dates LSE contre 123 dates portefeuille : **deux abscisses différentes**, superposition fausse |
+| règle UNION ré-implémentée ici | même règle, deux codes — le cas de divergence du §9.1 |
+| **calendrier de `/history` lu tel quel** | « mêmes dates » devient une **identité**, pas une coïncidence à re-vérifier |
+
+La troisième est retenue. Le coût est réel et assumé : `/benchmark` déclenche
+désormais la collecte de `/history` (7 séries de clôtures + le plan de splits),
+en plus de celle de `/summary`. Les deux passent par le cache du client
+yfinance, et l'axe partagé ne peut pas dériver.
+
+L'axe est ensuite **borné à la date de valorisation** et se termine dessus :
+les deux taux ne sont comparables que datés du même jour (§8), et le dernier
+point doit être `final_value_eur`, pas la valeur d'une séance postérieure.
+
+### 9.4 Ce que porte chaque point, et pourquoi trois champs et pas un
+
+```json
+{"date": "2026-08-05", "value_eur": 247.774, "units": 4.211402, "carried_forward": false}
+```
+
+- **`value_eur`** — `null` et jamais `0` quand aucun cours n'est exploitable.
+  Un jour sans cours ne vaut pas zéro : on ignore ce qu'il vaut, et un `0`
+  ferait plonger la courbe.
+- **`units`** — le compte de parts, parce qu'une courbe de **valeur** saute
+  quand on verse. Mesuré : `182,91 € -> 247,77 €` du 04 au 05/08, soit **+35 %
+  en une séance**. Sans le compte de parts, ce bond se lit comme un mouvement
+  de marché ; avec lui, on voit que ce sont les parts qui ont augmenté, pas le
+  cours. Le 06/08 deux ventes ramènent la courbe à 210,53 €, même mécanique en
+  sens inverse. C'est l'équivalent de `lines_held` dans `/portfolio/history`.
+- **`carried_forward`** — un **booléen**, là où `/history` sert `stale_lines`,
+  une liste. La différence de forme dit la différence de fond : `/history` suit
+  sept lignes et doit nommer lesquelles sont reportées, le benchmark n'en a
+  qu'une.
+
+Les drapeaux ne se recopient pas d'un endpoint à l'autre, et c'est vérifiable :
+les deux courbes reportent des **jours différents**. Le 01/05, le 19/06 et le
+03/07 sont fériés pour une place du portefeuille et pas pour Londres ; le 04/05
+est le Early May Bank Holiday britannique, où le portefeuille cote encore.
+
+### 9.5 Le report n'est PAS borné ici — décision, pas oubli
+
+`/portfolio/history` borne à `MAX_CARRY_FORWARD_DAYS = 10`. La courbe du
+benchmark ne borne pas, et utilise le `_close_at` que ce module applique déjà à
+chaque date de flux et à la date de valorisation.
+
+La raison est que le cap de `/history` répond à un problème que le benchmark
+n'a pas. Là-bas, **une ligne** peut être suspendue des semaines pendant que le
+reste du portefeuille cote : reporter sa dernière clôture produirait une courbe
+lisse et fausse sur une composante, **invisible dans la somme**. Ici il n'y a
+qu'une ligne, et c'est le même `_close_at` qui décide déjà de
+`last_price_native` et de `final_value_eur`. Borner la courbe en laissant sa
+valeur terminale non bornée créerait deux règles dans un module qui n'en a
+qu'une, et ferait diverger le dernier point du chiffre servi juste à côté —
+c'est-à-dire **casser l'invariant que ce bloc existe pour tenir**.
+
+Le report reste **signalé** point par point. Et sur les données réelles les deux
+règles **coïncident** : le pire report mesuré est de **4 jours**, très en deçà
+de 10. La décision ne change donc rien aujourd'hui ; elle décrit ce qui se passe
+le jour où elles cesseraient de coïncider, et un test l'épingle.
+
+### 9.6 L'invariant terminal tient PAR CONSTRUCTION
+
+`build_series` et `simulate` partagent `_close_at` et la même arithmétique, et
+l'axe se termine sur la date de valorisation. Le dernier point n'est donc pas
+*recollé* sur `final_value_eur` : il **est** le même calcul.
+
+Mesuré sur la fixture (`closes_2026_08_21.json`) :
+
+```
+final_value_eur (simulate)   211.27106163539054
+dernier point   (série)      211.27106163539054
+écart relatif                0.000e+00
+units dernier point          3.5788440337401437  == benchmark.units
+```
+
+Nul au bit près, pas seulement sous le seuil de 1e-9. Le test assère les deux :
+le seuil demandé, et l'égalité stricte réellement obtenue.
+
+> La fixture sert 211,27 € là où la production sert 212,44 €, et c'est attendu :
+> sa dernière clôture ISDW.L est celle du **20/08 (68,94)**, la production a
+> celle du **21/08 (69,32)** — le même écart que le §8.11 avait relevé.
+> Effet secondaire utile : sur la fixture, le point terminal est lui-même
+> **reporté**, ce qui exerce le chemin `carried_forward` jusque sur le dernier
+> point.
+
+### 9.7 Contrôle négatif — v2 → v3 est un AJOUT PUR
+
+Les deux payloads régénérés avec les **mêmes** doubles, les mêmes 26
+transactions et les mêmes prix, une fois sur `main` et une fois sur la branche,
+puis comparés champ à champ.
+
+```
+AJOUTÉS  : calendar_rule, carried_forward_points, fx_max_staleness_days,
+           fx_rule, fx_source, points, sessions        (7)
+RETIRÉS  : (aucun)
+MODIFIÉS : shape_version                               (1, "v2" -> "v3")
+```
+
+Les **20 champs de v2, valeur par valeur** :
+
+| champ | valeur | écart |
+|---|---|---|
+| `portfolio.xirr` | `0.4770327117617491` | **0** |
+| `portfolio.final_value_eur` | `217.21106417798978` | **0** |
+| `portfolio.xirr_window_days` / `first_cash_flow` | `171` / `2026-03-03` | **0** |
+| `benchmark.xirr` | `0.3639719798507969` | **0** |
+| `benchmark.units` | `3.5788440337401437` | **0** |
+| `benchmark.first_price_native` | `59.021053` | **0** |
+| `benchmark.last_price_native` | `68.940002` | **0** |
+| `benchmark.final_value_eur` | `211.27106163539054` | **0** |
+| `delta_annualized_pt` | `11.306073191095223` | **0** |
+| `delta_value_eur` | `5.940002542599245` | **0** |
+| `valuation_date` / `xirr_window_days` | `2026-08-21` / `171` | **0** |
+| `cash_flows` / `amounts_without_net_cash_flow` | `21` / `4` | **0** |
+| `horizon_warning` / `horizon_warning_below_days` | `true` / `365` | **0** |
+| `method` / `price_series` | `same_cash_flows_same_dates` / `close_total_return` | **0** |
+| `base_currency` / `benchmark_symbol` / `_currency` / `_name` | EUR / ISDW.L / USD / … | **0** |
+| `caveats` (4) / `benchmark_rationale` / `annualized` | inchangés | **0** |
+
+`delta_annualized_pt` vaut `11.306073191095223` — **exactement** le chiffre du
+contrôle négatif du §8.7, repris tel quel. Si la courbe avait déplacé quoi que
+ce soit de ce qu'elle est censée seulement décrire, ce nombre aurait bougé.
+
+**Taille du payload** : 15 555 octets, dont 13 672 pour les 123 points. Le
+plafond MCP est de 200 Ko ; `/benchmark` en occupe **7,8 %**.
+
+### 9.8 Suite complète
+
+Même invocation qu'au §8.8 :
+
+```
+1122 passed, 53 skipped, 10 deselected, 6 warnings in 227.10s (0:03:47)
+```
+
+Attendu **1 114 + 8** :
+
+- **1 114** est le compte du §8.8, après `#73` ;
+- **8** sont les tests ajoutés, tous dans `tests/test_portfolio_benchmark.py` :
+  l'invariant terminal ; l'axe identique à celui de `/history` date pour date ;
+  le report signalé et non lissé, avec le contrôle que les deux courbes
+  reportent des jours différents ; `units` qui distingue un versement d'un
+  mouvement de marché ; les champs de datation toujours présents, y compris sur
+  une courbe vide ; `null` contre `0` sur un benchmark en euros ; le report non
+  borné et sa raison ; le contrôle négatif de forme.
+
+**Aucun test perdu, aucun test modifié, aucun test réseau ajouté**, `skipped` et
+`deselected` identiques au relevé du §8.8.
+
+Suite **réseau comprise** : `1 129 passed, 1 failed, 55 skipped`. L'unique échec
+est `test_risk_network.py::test_live_risk_payload_serves_both_blocks`, qui
+assère `shape_version == "v1"` sur `/portfolio/risk` quand la production sert
+`"v4"`. **Il échoue à l'identique sur `main`** (vérifié dans un worktree), il
+porte sur un endpoint que cette PR ne touche pas, et il est donc **antérieur et
+étranger** à ce travail. À traiter séparément.
+
+### 9.9 Diffstat et version de forme
+
+```
+ app/mcp_tools_data.py               |   8 ++
+ app/services/portfolio_benchmark.py | 223 ++++++++++++++++++++++++++++++++++--
+ app/services/portfolio_service.py   |  28 +++++
+ tests/test_portfolio_benchmark.py   | 215 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 466 insertions(+), 8 deletions(-)
+```
+
+`BENCHMARK_SHAPE_VERSION` **v2 → v3**. Bump **documentaire** — la constante
+n'entre dans aucune clé de cache, le payload étant reconstruit à chaque appel —
+mais c'est un changement de contrat, même s'il n'est qu'additif : sept champs
+apparaissent, et un consommateur qui itérait sur les clés de la racine en verra
+sept de plus.
+
+Le compteur d'outils MCP ne bouge pas : **41**. La description de
+`portfolio_benchmark` gagne le paragraphe qui annonce `points`, son calendrier
+partagé et les trois champs de chaque point.
+
+`CALENDAR_RULE` et `FX_RULE` sont **importés** de `portfolio_history`, jamais
+recopiés — même discipline que `HORIZON_WARNING_BELOW_DAYS`, importé de
+`xirr.py`. Deux endpoints qui nomment « union » deux calendriers construits
+séparément finiraient par mentir tous les deux.
+
+### 9.10 Ce que cette PR ne fait PAS
+
+- **Elle ne touche à aucun chiffre de v2.** Le §9.7 le vérifie champ à champ :
+  ni les deux XIRR, ni le delta, ni les unités, ni les bornes de cours.
+- **Elle ne touche pas `/portfolio/history`.** Le module est lu — ses deux
+  constantes de règle sont importées — et son payload est inchangé.
+- **Elle ne sert pas la courbe du benchmark en devise native.** Les points sont
+  en EUR, comme `/portfolio/history`, parce que la superposition n'a de sens
+  que sur une échelle commune. Une série en USD serait une autre question.
+- **Elle ne borne pas la fenêtre.** `period_requested` reste ce que
+  `period_covering` décide ; aucun paramètre `?period=` n'est ajouté, ni ici ni
+  sur `/history`.
+- **Elle ne débloque pas à elle seule la PR 19 front.** Elle ferme l'item 1 ;
+  les items 2 à 5 étaient déjà servis par `v2` et par `/summary`.

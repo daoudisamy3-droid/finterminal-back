@@ -170,6 +170,14 @@ def register(server: FastMCP) -> None:
         Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation amplifie
         des deux côtés. À lire avec `portfolio.xirr_window_days`.
 
+        LA COURBE DU BENCHMARK EST SERVIE (`points`), sur le MÊME calendrier que
+        `portfolio_history` — mêmes dates, `calendar_rule: union` — pour que les
+        deux se superposent sans qu'aucun consommateur ait à rejouer les flux.
+        Chaque point porte `value_eur`, `units` (le compte de parts, qui dit
+        qu'un bond est un VERSEMENT et pas le marché) et `carried_forward`
+        (cours de Londres reporté un jour où le portefeuille cote encore).
+        Le dernier point vaut exactement `benchmark.final_value_eur`.
+
         200 avec `unavailable_reason` quand il n'y a rien à comparer ou que le
         symbole de référence est muet — jamais 404, jamais 503.
         """

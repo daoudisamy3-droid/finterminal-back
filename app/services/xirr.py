@@ -165,7 +165,6 @@ def build_payload(
     flows: list[tuple[date, float]],
     *,
     valuation_date: date,
-    amounts_reconstructed: int | None = None,
     amounts_without_net_cash_flow: int | None = None,
 ) -> dict[str, Any]:
     """Bloc `xirr` complet, prêt à poser dans `/summary`.
@@ -182,12 +181,24 @@ def build_payload(
     où l'un des deux change de règle, et un XIRR n'expose que son taux : rien
     ne signalerait l'écart.
 
-    `amounts_reconstructed` et `amounts_without_net_cash_flow` sont fournis par
-    l'appelant, seul à savoir d'où viennent ses flux. Ils rendent VISIBLE la
-    décision de reconstruire chaque montant depuis `quantity × unit_price ±
-    frais` : le premier dit combien de montants ont été rebâtis (tous, par
-    politique), le second combien n'auraient de toute façon PAS pu être lus —
-    c'est celui-là qui prouve que la politique est nécessaire.
+    **`valuation_date` est la date des PRIX, jamais celle du calendrier.**
+    C'est l'appelant qui la fournit, et c'est le seul point du calcul où une
+    erreur ne se voit pas : les flux sont datés par la base, la valeur
+    terminale par le marché, mais rien dans `flows` ne dit de QUAND vient le
+    dernier montant. Passer `date.today()` allonge la fenêtre à chaque minuit
+    sans qu'aucun prix bouge, donc **fait baisser le taux annualisé d'un
+    portefeuille immobile** — mesuré −0,89 point sur un week-end, −2,97 sur une
+    semaine fermée (§8). Le taux doit être fonction des prix servis et d'eux
+    seuls, sans quoi deux lectures d'un même écran donnent deux chiffres.
+
+    `amounts_without_net_cash_flow` est fourni par l'appelant, seul à savoir
+    d'où viennent ses flux : il compte les ordres dont `net_cash_flow` est
+    absent, c'est-à-dire ceux qu'aucune lecture de colonne n'aurait pu servir.
+    C'est lui qui PROUVE que la reconstruction depuis `quantity × unit_price ±
+    frais` est nécessaire et pas seulement préférable. Le compteur jumeau
+    « combien ont été reconstruits » a été retiré au §8 : il valait toujours le
+    nombre d'ordres, la reconstruction étant systématique par politique — un
+    champ qui ne peut prendre qu'une valeur n'informe de rien.
     """
     rate, reason = xirr(flows)
     ordered = sorted(flows, key=lambda item: item[0]) if flows else []
@@ -209,7 +220,6 @@ def build_payload(
             window is not None and window < HORIZON_WARNING_BELOW_DAYS
         ),
         "xirr_horizon_warning_below_days": HORIZON_WARNING_BELOW_DAYS,
-        "xirr_amounts_reconstructed": amounts_reconstructed,
         "xirr_amounts_without_net_cash_flow": amounts_without_net_cash_flow,
         "xirr_annualisation_caveat": (
             "Taux ANNUALISÉ à partir d'une fenêtre de "

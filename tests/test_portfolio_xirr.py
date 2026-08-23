@@ -28,7 +28,7 @@ from typing import Any
 import pytest
 
 from app.services.portfolio_engine import portfolio_cash_flows
-from app.services.portfolio_service import PortfolioService
+from app.services.portfolio_service import PortfolioService, priced_valuation_date
 from app.services.xirr import (
     DAY_COUNT_CONVENTION,
     REASON_NO_CASH_FLOW,
@@ -425,15 +425,18 @@ def test_the_horizon_warning_falls_once_the_window_covers_a_year():
     assert payload["xirr_annualized"] is True
 
 
-def test_the_payload_counts_the_amounts_it_had_to_rebuild():
-    """21 montants reconstruits, dont 4 qu'aucune colonne n'aurait servis.
+def test_the_payload_counts_only_what_could_NOT_have_been_read():
+    """Un seul compteur : celui qui prouve que la reconstruction est nécessaire.
 
-    Le premier chiffre dit que la politique est appliquée, le second qu'elle
-    est nécessaire. Servir seulement le premier laisserait croire à une
-    précaution gratuite.
+    `xirr_amounts_reconstructed` a été RETIRÉ (§8). Il valait toujours le
+    nombre d'ordres — la reconstruction depuis `quantity × unit_price ± frais`
+    étant systématique par politique — donc il ne pouvait prendre qu'une
+    valeur, et un champ qui ne peut prendre qu'une valeur n'informe de rien.
+    `xirr_amounts_without_net_cash_flow`, lui, aurait pu valoir 0 : c'est parce
+    qu'il vaut 4 que la politique est nécessaire et pas seulement préférable.
     """
     totals = _summary()["totals"]
-    assert totals["xirr_amounts_reconstructed"] == 21
+    assert "xirr_amounts_reconstructed" not in totals
     assert totals["xirr_amounts_without_net_cash_flow"] == 4
     assert totals["xirr_cash_flows"] == 22  # + la valorisation finale
 
@@ -479,7 +482,13 @@ class _FakeYFinance:
             raise RuntimeError(f"pas de cotation pour {symbol}")
         return {
             "regularMarketPrice": self._prices[symbol],
-            "regularMarketTime": 1787515202,
+            # 2026-08-21T20:00:02Z — le `regularMarketTime` RÉELLEMENT servi par la
+            # production pour la clôture qui porte ces prix. La valeur
+            # précédente (1787515202) datait du 2026-08-23, soit deux jours
+            # APRÈS la valorisation que ces fixtures annoncent : invisible
+            # tant que le XIRR se datait du calendrier, contradictoire dès
+            # qu'il se date des prix (§8).
+            "regularMarketTime": 1787342402,
             "marketState": "CLOSED",
         }
 
@@ -539,7 +548,12 @@ class _Row:
 _PROD_PRICES = {"RIO": 105.30, "AIXA.DE": 37.69, "EOG": 153.05, "TMDX": 94.77}
 
 
-def _summary(txs: list[dict[str, Any]] | None = None, prices=None) -> dict[str, Any]:
+def _summary(
+    txs: list[dict[str, Any]] | None = None,
+    prices=None,
+    *,
+    valuation_date: date | None = None,
+) -> dict[str, Any]:
     service = PortfolioService(
         cache=None,
         fx=_FakeFX(),
@@ -548,7 +562,7 @@ def _summary(txs: list[dict[str, Any]] | None = None, prices=None) -> dict[str, 
     return run(
         service.get_portfolio_summary(
             _FakeDB(transactions() if txs is None else txs),
-            valuation_date=VALUATION_DATE,
+            valuation_date=valuation_date or VALUATION_DATE,
         )
     )
 
@@ -643,4 +657,67 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 
 
 def test_the_shape_version_keeps_moving_with_the_shape():
-    assert _summary()["shape_version"] == "v8"
+    assert _summary()["shape_version"] == "v9"
+
+
+# --- §8 : le XIRR se date des PRIX, jamais du calendrier ---------------------
+
+
+def test_the_valuation_date_is_the_price_date_and_not_the_calendar_day():
+    """Appelé un dimanche, le payload se date du vendredi qui porte ses prix.
+
+    C'est le défaut corrigé au §8 : `xirr_valuation_date` valait la date UTC du
+    jour, alors que la valeur terminale — `current_value_eur` — vient de la
+    dernière séance close. Le numérateur était figé, le dénominateur avançait.
+    """
+    totals = _summary(valuation_date=date(2026, 8, 23))["totals"]
+    assert totals["xirr_valuation_date"] == "2026-08-21"
+    assert totals["xirr_window_days"] == 171
+    assert round(totals["xirr"] * 100, 2) == 47.70
+
+
+def test_the_rate_does_not_move_when_only_the_calendar_moves():
+    """Le test que la revue demandait : mêmes prix, trois jours calendaires.
+
+    Avant correctif, ces trois appels rendaient 47,70 %, 46,82 % et 44,73 % —
+    un portefeuille strictement immobile perdait **2,97 points** en une semaine
+    de marché fermé. Le taux doit être fonction des prix servis et d'eux seuls,
+    sans quoi deux lectures d'un même écran donnent deux chiffres.
+    """
+    seen = [
+        _summary(valuation_date=day)["totals"]
+        for day in (date(2026, 8, 21), date(2026, 8, 23), date(2026, 8, 28))
+    ]
+    assert {t["xirr"] for t in seen} == {seen[0]["xirr"]}
+    assert {t["xirr_window_days"] for t in seen} == {171}
+    assert {t["xirr_valuation_date"] for t in seen} == {"2026-08-21"}
+    # Le caveat porte le même nombre : il est construit depuis la fenêtre, pas
+    # recopié — un texte qui divergerait du champ serait le pire des deux.
+    assert all("171 jours" in t["xirr_annualisation_caveat"] for t in seen)
+
+
+def test_the_priced_date_is_the_LATEST_stamp_and_falls_back_when_there_is_none():
+    """`max`, pas `min` — et un repli explicite plutôt qu'une date inventée.
+
+    `min` serait tiré en arrière par la ligne la plus en retard, donc
+    raccourcirait la fenêtre, donc **gonflerait** le taux annualisé. Entre deux
+    approximations on prend celle qui ne flatte pas.
+    """
+    fallback = date(2026, 8, 23)
+    lines = [
+        {"price_priced_at": "2026-08-19T20:00:02Z"},
+        {"price_priced_at": "2026-08-21T15:35:43Z"},
+        {"price_priced_at": None},
+    ]
+    assert priced_valuation_date(lines, fallback=fallback) == date(2026, 8, 21)
+    # Aucune ligne datée : le repli, jamais un `min` sur un ensemble vide.
+    assert priced_valuation_date([{"price_priced_at": None}], fallback=fallback) == fallback
+    assert priced_valuation_date([], fallback=fallback) == fallback
+    # Un horodatage illisible n'entre pas dans le maximum et ne lève pas.
+    assert (
+        priced_valuation_date(
+            [{"price_priced_at": "pas une date"}, {"price_priced_at": "2026-08-20T20:00:00Z"}],
+            fallback=fallback,
+        )
+        == date(2026, 8, 20)
+    )

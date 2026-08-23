@@ -233,7 +233,7 @@ def test_the_horizon_warning_matches_the_summary_and_is_not_recopied():
         valuation_date=UNTIL,
     )
     assert payload["annualized"] is True
-    assert payload["window_days"] == 171
+    assert payload["xirr_window_days"] == 171
     assert payload["horizon_warning"] is True
     assert payload["horizon_warning_below_days"] == 365
 
@@ -257,7 +257,7 @@ def test_the_horizon_warning_applies_to_the_DELTA_and_not_only_to_each_rate():
     )
     assert round(payload["delta_annualized_pt"], 2) == 11.31
     assert payload["horizon_warning"] is True
-    assert payload["window_days"] < payload["horizon_warning_below_days"]
+    assert payload["xirr_window_days"] < payload["horizon_warning_below_days"]
     # Le caveat correspondant est servi, et il nomme les deux côtés.
     caveats = " ".join(payload["caveats"])
     assert "ANNUALISÉ" in caveats
@@ -279,21 +279,21 @@ def test_the_horizon_warning_falls_on_a_long_enough_window():
         name="x",
         valuation_date=date(2026, 1, 2),
     )
-    assert payload["window_days"] == 731
+    assert payload["xirr_window_days"] == 731
     assert payload["horizon_warning"] is False
     assert payload["annualized"] is True
 
 
 def test_the_benchmark_payload_counts_the_amounts_it_replayed():
-    """Les mêmes compteurs qu'au `/summary`, et pour la même raison.
+    """Le même compteur qu'au `/summary`, et retiré des deux côtés en même temps.
 
-    Le benchmark rejoue des flux dont TOUS les montants ont été reconstruits ;
-    quatre n'auraient pas pu être lus. Sans ces compteurs, un lecteur du
-    benchmark ne saurait pas que la comparaison repose sur des montants
-    rebâtis.
+    `amounts_reconstructed` a disparu ici comme `xirr_amounts_reconstructed`
+    a disparu là-bas (§8) : c'était deux fois le même nombre d'ordres. Le
+    garder d'un seul côté aurait recréé, sur le compteur, l'asymétrie de
+    nommage que la même PR corrige sur la fenêtre.
     """
     payload, _ = _run_service()
-    assert payload["amounts_reconstructed"] == 21
+    assert "amounts_reconstructed" not in payload
     assert payload["amounts_without_net_cash_flow"] == 4
     assert payload["cash_flows"] == 21
 
@@ -465,7 +465,13 @@ class _FakeYFinance:
             raise RuntimeError(f"pas de cotation pour {symbol}")
         return {
             "regularMarketPrice": prices[symbol],
-            "regularMarketTime": 1787515202,
+            # 2026-08-21T20:00:02Z — le `regularMarketTime` RÉELLEMENT servi par la
+            # production pour la clôture qui porte ces prix. La valeur
+            # précédente (1787515202) datait du 2026-08-23, soit deux jours
+            # APRÈS la valorisation que ces fixtures annoncent : invisible
+            # tant que le XIRR se datait du calendrier, contradictoire dès
+            # qu'il se date des prix (§8).
+            "regularMarketTime": 1787342402,
             "marketState": "CLOSED",
         }
 
@@ -519,12 +525,15 @@ class _Row:
         return dict(self._payload)
 
 
-def _run_service(txs=None, **kwargs: Any) -> tuple[dict[str, Any], _FakeYFinance]:
+def _run_service(
+    txs=None, *, valuation_date: date | None = None, **kwargs: Any
+) -> tuple[dict[str, Any], _FakeYFinance]:
     yfinance = _FakeYFinance(**kwargs)
     service = PortfolioService(cache=None, fx=_FakeFX(), yfinance=yfinance)
     payload = run(
         service.get_portfolio_benchmark(
-            _FakeDB(TRANSACTIONS if txs is None else txs), valuation_date=UNTIL
+            _FakeDB(TRANSACTIONS if txs is None else txs),
+            valuation_date=valuation_date or UNTIL,
         )
     )
     return payload, yfinance
@@ -573,3 +582,53 @@ def test_a_book_with_no_order_has_nothing_to_compare():
     payload, _ = _run_service(txs=deposits)
     assert payload["unavailable_reason"] == "no_cash_flow"
     assert payload["cash_flows"] == 0
+
+
+# --- §8 : le delta se fige avec les prix, et un seul nom pour la fenêtre -----
+
+
+def test_the_delta_does_not_move_when_only_the_calendar_moves():
+    """Mêmes prix, trois jours calendaires : mêmes taux, même écart.
+
+    Le benchmark est le pire cas du défaut corrigé au §8, parce que les DEUX
+    taux glissent et que l'écart glisse avec eux — mesuré +9,1310 pt au 21/08,
+    +8,9430 au 23/08, +8,5038 au 28/08, sans qu'aucun cours ne bouge. Un chiffre
+    de tête de page qui change parce qu'on l'a regardé plus tard n'est pas une
+    mesure.
+    """
+    seen = [
+        _run_service(valuation_date=day)[0]
+        for day in (date(2026, 8, 21), date(2026, 8, 23), date(2026, 8, 28))
+    ]
+    assert {p["valuation_date"] for p in seen} == {"2026-08-21"}
+    assert {p["xirr_window_days"] for p in seen} == {171}
+    assert {p["portfolio"]["xirr"] for p in seen} == {seen[0]["portfolio"]["xirr"]}
+    assert {p["benchmark"]["xirr"] for p in seen} == {seen[0]["benchmark"]["xirr"]}
+    assert {p["delta_annualized_pt"] for p in seen} == {seen[0]["delta_annualized_pt"]}
+    # Le dernier cours du benchmark ne bouge pas non plus : `_close_at` sert la
+    # dernière clôture connue, et la date de valorisation ne la dépasse plus.
+    assert {p["benchmark"]["last_price_native"] for p in seen} == {
+        seen[0]["benchmark"]["last_price_native"]
+    }
+
+
+def test_both_payloads_name_the_window_the_same_way():
+    """Un seul nom, `xirr_window_days`, dans les deux payloads.
+
+    Le préfixe ne pouvait PAS tomber côté `/summary` : le champ y vit dans un
+    `totals` plat, aux côtés de `fees_eur`, `dividends_eur` et
+    `payment_window_days`. Harmoniser signifiait donc l'adopter côté
+    `/benchmark`, pas l'inverse. Le 4e caveat cite ce nom : il était faux dans
+    ce payload — le champ s'y appelait `window_days` — il est vrai depuis le §8.
+    """
+    payload, _ = _run_service()
+    assert "window_days" not in payload
+    assert "window_days" not in payload["portfolio"]
+    assert payload["xirr_window_days"] == payload["portfolio"]["xirr_window_days"] == 171
+
+    cited = "`xirr_window_days`"
+    assert any(cited in c for c in payload["caveats"])
+    # Le nom cité doit EXISTER dans le payload qui le cite. C'est tout le
+    # défaut : un renvoi vers un champ absent envoie chercher au mauvais
+    # endroit, et rien ne le signale.
+    assert cited.strip("`") in payload

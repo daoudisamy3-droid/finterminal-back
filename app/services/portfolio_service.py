@@ -102,7 +102,12 @@ logger = logging.getLogger(__name__)
 # v8 : `cash_eur` (toujours `null` à ce stade), `cash_unavailable_reason` et
 # `cash_diagnostics`. Le champ existe pour que le front cesse de croire qu'il
 # n'y a rien à dire, et le diagnostic pour que l'écart soit chiffré.
-SUMMARY_SHAPE_VERSION = "v8"
+# v9 : `xirr_amounts_reconstructed` RETIRÉ — il valait toujours le nombre
+# d'ordres, la reconstruction étant systématique par politique. Et
+# `xirr_valuation_date` change de RÈGLE sans changer de type : c'est désormais
+# la date des prix servis, plus celle du calendrier. Changement de contrat, pas
+# simple ajout — d'où le bump. Voir §8 de `bloc_c_corrections.md`.
+SUMMARY_SHAPE_VERSION = "v9"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -264,6 +269,62 @@ def _epoch_to_iso(value: Any) -> str | None:
     except (TypeError, ValueError, OSError, OverflowError):
         return None
     return moment.isoformat().replace("+00:00", "Z")
+
+
+def priced_valuation_date(
+    lines: list[dict[str, Any]], *, fallback: date
+) -> date:
+    """Date des PRIX réellement servis, pour dater le XIRR. Jamais le calendrier.
+
+    Fonction pure : elle ne lit que les `price_priced_at` déjà posés dans les
+    lignes ouvertes, et rend `fallback` quand aucune n'est datée.
+
+    ## Pourquoi ce n'est pas `date.today()`
+
+    Le XIRR annualise sur `valuation_date − premier flux`. Daté du calendrier,
+    le dénominateur grandit à chaque minuit alors que le numérateur — la valeur
+    terminale — reste figé sur la dernière séance close. **Le taux d'un
+    portefeuille strictement immobile baisse donc tout seul**, et d'autant plus
+    vite que le marché reste fermé. Mesuré sur le portefeuille réel, prix
+    inchangés (§8) :
+
+    ```
+    fenêtre 171 j (prix du 21/08)   xirr 47,7033 %   delta vs benchmark +9,1310 pt
+    fenêtre 173 j (calendrier 23/08) xirr 46,8155 %                     +8,9430 pt
+    fenêtre 178 j (une semaine)      xirr 44,7315 %                     +8,5038 pt
+    ```
+
+    −0,89 point sur un week-end, −2,97 sur une semaine fermée, sans qu'aucun
+    prix ne bouge. Servi ainsi, le chiffre de tête de page n'est pas une
+    fonction du portefeuille mais de l'heure à laquelle on regarde.
+
+    ## `max` et non `min`
+
+    On prend l'horodatage le PLUS RÉCENT. Deux raisons :
+
+    1. La valeur terminale est une somme de lignes valorisées chacune à son
+       instant ; la date qui la décrit est celle de l'information la plus
+       fraîche qui y est entrée.
+    2. `min` serait tiré en arrière par la ligne la plus en retard, donc
+       raccourcirait la fenêtre, donc **gonflerait** le taux annualisé. Entre
+       deux approximations, on prend celle qui ne flatte pas.
+
+    L'horodatage est un epoch UTC (`regularMarketTime`). Une clôture US tombe à
+    20:00 ou 21:00 UTC selon la saison, XETRA vers 15:30 : aucune ne traverse
+    minuit UTC, donc la date UTC est bien celle de la séance.
+    """
+    stamps: list[date] = []
+    for line in lines:
+        raw = line.get("price_priced_at")
+        if not raw:
+            continue
+        try:
+            stamps.append(datetime.fromisoformat(str(raw).replace("Z", "+00:00")).date())
+        except (TypeError, ValueError):
+            # Un horodatage illisible ne fabrique pas une date : la ligne
+            # n'entre simplement pas dans le maximum.
+            continue
+    return max(stamps) if stamps else fallback
 
 
 def compute_currency_exposure(lines: list[dict[str, Any]]) -> dict[str, Any]:
@@ -556,7 +617,16 @@ class PortfolioService:
                 "cash_flows": 0,
             }
 
+        # LA DATE DU BENCHMARK EST CELLE DU `/summary`, LUE DANS SON PAYLOAD.
+        # Pas recalculée : les deux taux ne sont comparables que datés du même
+        # jour, et deux calculs de la même règle finissent par diverger. C'est
+        # la date des PRIX (cf. `priced_valuation_date`), donc le delta se fige
+        # avec eux au lieu de glisser à chaque minuit (§8).
+        priced_day = self._priced_day_from_summary(summary, fallback=as_of)
+
         first = min(when for when, _ in flows)
+        # La FENÊTRE DE FETCH reste calée sur le calendrier : elle doit couvrir
+        # au moins jusqu'à la date de valorisation, et `as_of >= priced_day`.
         period = period_covering((as_of - first).days)
         # Le symbole du benchmark peut ne pas exister chez la source, et le
         # défaut amont yfinance rend alors un `AttributeError` et non un 404
@@ -574,15 +644,32 @@ class PortfolioService:
             parse_closes(rows),
             {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
             portfolio_value_eur=summary["totals"]["current_value_eur"],
-            amounts_reconstructed=len(flows),
             amounts_without_net_cash_flow=without_ncf,
             symbol=symbol,
             currency=currency,
             name=PORTFOLIO_BENCHMARK["name"],
-            valuation_date=as_of,
+            valuation_date=priced_day,
         )
         payload["benchmark_rationale"] = PORTFOLIO_BENCHMARK["rationale"]
         return payload
+
+    @staticmethod
+    def _priced_day_from_summary(summary: dict[str, Any], *, fallback: date) -> date:
+        """Relit `xirr_valuation_date` du `/summary` déjà calculé.
+
+        Un seul endroit décide de la date des prix — `priced_valuation_date`,
+        appelée par `/summary` — et le benchmark la LIT plutôt que de la
+        refaire. Deux implémentations de la même règle divergeraient le jour où
+        l'une des deux traite un cas de plus, et rien dans les deux payloads ne
+        le signalerait : le delta serait simplement faux.
+        """
+        raw = (summary.get("totals") or {}).get("xirr_valuation_date")
+        if not raw:
+            return fallback
+        try:
+            return date.fromisoformat(str(raw))
+        except (TypeError, ValueError):
+            return fallback
 
     @staticmethod
     def _pct(numerator: float | None, denominator: float | None) -> float | None:
@@ -941,9 +1028,12 @@ class PortfolioService:
         # Sans valorisation (aucune ligne priceable), il n'y a pas de flux
         # terminal, donc pas de racine : `null` avec sa raison.
         flows, flow_reason, without_ncf = portfolio_cash_flows(transactions)
-        # Compté AVANT l'ajout de la valeur terminale : celle-ci n'est pas un
-        # montant reconstruit depuis une transaction, c'est la valorisation.
-        reconstructed = len(flows)
+        # LA DATE DU XIRR EST CELLE DES PRIX, PAS CELLE DU CALENDRIER. Le
+        # numérateur — la valeur terminale — est figé sur la dernière séance
+        # close ; dater le dénominateur d'aujourd'hui ferait baisser le taux
+        # d'un portefeuille immobile à chaque minuit (§8, -0,89 pt sur un
+        # week-end). `priced_valuation_date` porte la règle et sa mesure.
+        priced_day = priced_valuation_date(open_positions, fallback=as_of_day)
         if flow_reason is not None:
             xirr_block = {
                 "xirr": None,
@@ -951,7 +1041,7 @@ class PortfolioService:
                 "xirr_window_days": None,
                 "xirr_first_cash_flow": None,
                 "xirr_cash_flows": 0,
-                "xirr_valuation_date": as_of_day.isoformat(),
+                "xirr_valuation_date": priced_day.isoformat(),
                 "xirr_day_count": None,
                 "xirr_annualisation_caveat": None,
             }
@@ -966,7 +1056,7 @@ class PortfolioService:
                 "xirr_window_days": None,
                 "xirr_first_cash_flow": None,
                 "xirr_cash_flows": len(flows),
-                "xirr_valuation_date": as_of_day.isoformat(),
+                "xirr_valuation_date": priced_day.isoformat(),
                 "xirr_day_count": None,
                 "xirr_annualisation_caveat": None,
             }
@@ -979,14 +1069,13 @@ class PortfolioService:
             if terminal is None:
                 terminal = 0.0
             if flows:
-                flows = flows + [(as_of_day, terminal)]
+                flows = flows + [(priced_day, terminal)]
             xirr_block = build_xirr_payload(
                 flows,
-                valuation_date=as_of_day,
-                # TOUS les montants sont reconstruits, par politique : le
-                # champ dit que la politique est appliquée, l'autre qu'elle est
-                # nécessaire.
-                amounts_reconstructed=reconstructed,
+                valuation_date=priced_day,
+                # Un seul compteur, celui qui PROUVE que la reconstruction est
+                # nécessaire. Son jumeau « combien reconstruits » valait
+                # toujours le nombre d'ordres et a été retiré au §8.
                 amounts_without_net_cash_flow=without_ncf,
             )
             if not flows:

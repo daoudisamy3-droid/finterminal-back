@@ -285,7 +285,13 @@ class _FakeYFinance:
             raise RuntimeError(f"pas de cotation pour {symbol}")
         return {
             "regularMarketPrice": prices[symbol],
-            "regularMarketTime": 1787515202,
+            # 2026-08-21T20:00:02Z — le `regularMarketTime` RÉELLEMENT servi par la
+            # production pour la clôture qui porte ces prix. La valeur
+            # précédente (1787515202) datait du 2026-08-23, soit deux jours
+            # APRÈS la valorisation que ces fixtures annoncent : invisible
+            # tant que le XIRR se datait du calendrier, contradictoire dès
+            # qu'il se date des prix (§8).
+            "regularMarketTime": 1787342402,
             "marketState": "CLOSED",
         }
 
@@ -352,5 +358,7 @@ def test_the_cash_never_enters_the_portfolio_totals():
     assert round(totals["total_pnl_eur"], 2) == 32.22
 
 
-def test_the_shape_version_moved_to_v8():
-    assert _summary()["shape_version"] == "v8"
+def test_the_shape_version_moves_with_the_shape():
+    # Le numéro sort du NOM du test : il a déjà bougé une fois depuis (v9,
+    # §8), et un nom qui porte une version oblige à renommer à chaque bump.
+    assert _summary()["shape_version"] == "v9"

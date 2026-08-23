@@ -1271,3 +1271,295 @@ par #72. **Aucun test perdu.**
 `#69` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#70`
 et `#71`. Les deux dettes du §7.5 attendent une PR **hors chaîne** après `#71`,
 la seconde étant **priorité 1 et bloquante pour la PR 19 front**.
+
+### 7.9 #69 — vérifiée en production
+
+**Déploiement prouvé par le compteur d'outils** : le serveur MCP rechargé
+expose **40 outils** — le `39 -> 40` épinglé à la main dans les trois fichiers
+de test de la PR. `portfolio_history` répond **200** avec
+`shape_version: "v1"`. C'est la preuve de build : `/health` à 200 n'aurait rien
+dit du code servi.
+
+**Le contrat de la courbe, tel que servi :**
+
+```
+calendar_rule          "union"
+stale_price_policy     "carry_forward"      max_carry_forward_days  10
+price_series           "close_split_adjusted_only"
+fx_source              "yfinance"
+fx_rule                "backward_lookup"
+fx_max_staleness_days  0
+period_requested       "6mo"                unavailable_reason      null
+from 2026-03-03   to 2026-08-21
+sessions 123 · complete_points 123 · carried_forward_points 5 · silent_sources []
+tickers = tickers_priced = [AIXA, CRWD, EOG, NVO, RIO, TMDX, VOXR]
+```
+
+`fx_max_staleness_days` vaut **`0`**, pas `null` : des taux ont bien servi — le
+portefeuille est à 82,6 % en USD — et **aucun point** n'a été converti par un
+taux d'une autre date. La distinction que la docstring impose entre `0` et
+`null` est vérifiée dans le bon sens.
+
+**Premier et dernier point :**
+
+| | date | `value_eur` | `lines_held` | `stale_lines` |
+|---|---|---|---|---|
+| premier | `2026-03-03` | `71.28829754200584` | 2 | `[]` |
+| dernier | `2026-08-21` | `217.21106694914369` | 4 | `[]` |
+
+Le premier point tombe à **71,29 €**, la valeur attendue. Les deux points sont
+`complete: true`, `lines_priced == lines_held`, `unpriced_lines` vide.
+
+#### Le point 2026-08-20 vs le calcul hors code
+
+```
+production   211.81623011346113
+hors code    211.81623011346113
+écart absolu 0.0        écart relatif 0.0        tolérance 1e-6
+```
+
+**Identité bit à bit**, pas une égalité à la tolérance près. Rien à expliquer.
+
+#### L'écart avec `portfolio_summary`, chiffré
+
+```
+history  points[-1].value_eur        217.21106694914369   (2026-08-21)
+summary  totals.current_value_eur    217.21106417798978
+écart                               +2.7711539019037446e-06 EUR
+relatif                              1.2758e-08
+```
+
+**Deux dix-millionièmes de centime.** L'écart est intégralement imputable au
+**change**, et il se démontre :
+
+```
+ligne EUR (AIXA)      37.7412776219        identique des deux côtés
+total USD natif       209.587508787        (RIO 57,0394 + EOG 58,0086 + TMDX 94,5395)
+taux implicite summary  209.587508787 / 179.4697865560898 = 1.167815
+taux implicite history  209.587508787 / 179.4697893272437 = 1.167814981968023
+écart de taux                                                1.8e-08
+```
+
+Les **prix coïncident** : les quatre lignes portent `market_state: "CLOSED"`,
+donc le `regularMarketPrice` que `portfolio_summary` sert en mode `live` **est**
+la clôture du 21/08 que la courbe utilise. Il ne reste que le taux : le spot
+horodaté `fx_as_of 2026-08-21T21:29:29Z` de `portfolio_summary`, arrondi à
+`1.167815`, contre la clôture EUR/USD du 21/08 remontée par le
+`backward_lookup` de la courbe. **1,8e-08 sur le taux, 1,28e-08 sur le total.**
+
+Ce n'est donc **pas** l'écart structurel que les docstrings annoncent — celui-là
+(1,01 % mesuré, spot yfinance contre fixing ECB) sépare `portfolio_summary` de
+`portfolio_risk`, pas de `portfolio_history`, qui prend le même `fx_source`
+yfinance. Ici les deux endpoints répondent à la même question un jour de marché
+clos, et ils tombent sur la même réponse à la précision flottante près.
+
+#### Le calendrier UNION, prouvé par ses 5 reports
+
+`carried_forward_points: 5`, et les cinq sont nommés ligne par ligne :
+
+| date | `stale_lines` | séance fermée |
+|---|---|---|
+| `2026-04-06` | `["AIXA"]` | lundi de Pâques — Francfort |
+| `2026-05-01` | `["AIXA"]` | 1er mai — Francfort |
+| `2026-05-25` | `["EOG","RIO","VOXR"]` | Memorial Day — NYSE |
+| `2026-06-19` | `["EOG","RIO","VOXR"]` | Juneteenth — NYSE |
+| `2026-07-03` | `["EOG","RIO","VOXR"]` | 4 juillet observé — NYSE |
+
+Les cinq points restent `complete: true` avec `lines_priced == lines_held` : le
+report n'est pas un trou, c'est la dernière clôture connue, et la ligne
+reportée est **nommée**. C'est exactement ce que `union` promet là où
+`portfolio_risk` intersecte.
+
+**#69 vérifiée en production.** Aucun écart à porter en dette.
+
+### 7.10 #70 — remise à niveau selon le protocole §7.0, PAS mergée
+
+**Étape 1, le reciblage.** `#70` visait `#69`, qui n'existe plus comme branche
+de destination une fois `#69` mergée — le cul-de-sac décrit au §7.0.
+
+```
+gh -R daoudisamy3-droid/finterminal-back pr edit 70 --base main
+```
+
+**Précondition, établie AVANT toute résolution :** `tree(origin/main)` et
+`tree(feat/portfolio-history)` sont **le même objet**, **0 fichier différent**.
+La branche `#70` peut donc être résolue côté branche sans rien perdre de `#69`.
+
+```
+tree(origin/main)             aa9953463ef33d2b3a5fa0619ed2fcc8e286d200   fd22db2
+tree(feat/portfolio-history)  aa9953463ef33d2b3a5fa0619ed2fcc8e286d200   c381951
+git diff --name-only origin/main origin/feat/portfolio-history  ->  0 fichier
+```
+
+`main` porte bien les cinq merges de la chaîne :
+`322cad9 #72` -> `3ded476 #66` -> `3836255 #67` -> `c231d65 #68` -> `fd22db2 #69`.
+
+#### Le merge, et ses 10 conflits
+
+Base de divergence : `6d3daad`, le merge de `#65`. Des deux côtés, quatre PR de
+la chaîne ont été appliquées — `main` par merge, la branche par propagation.
+
+```
+git merge origin/main --no-commit --no-ff
+  -> 10 fichiers en conflit
+     app/mcp_tools_data.py                            UU
+     app/routes/portfolio.py                          UU
+     app/services/portfolio_history.py                AA
+     app/services/portfolio_service.py                UU
+     docs/phase0/phase0_portefeuille.md               UU
+     tests/fixtures/portfolio/closes_2026_08_21.json  AA
+     tests/test_mcp_data_tools.py                     UU
+     tests/test_mcp_socle.py                          UU
+     tests/test_mcp_ticker_tools.py                   UU
+     tests/test_oauth_discovery_door.py               UU
+```
+
+**Trois fichiers ont fusionné tout seuls, et ils viennent de `main`** — la
+branche ne les avait pas :
+
+```
+README.md                          +32   (#66)
+tests/test_universe_endpoints.py  +182   (#72, le garde-fou base de prod)
+docs/phase0/bloc_c_corrections.md  1273  (ajouté — ce document)
+```
+
+C'est le sens du merge : ce que la branche n'a pas, elle le prend.
+
+#### La résolution, et sa justification fichier par fichier
+
+Avant de choisir `--ours`, chaque fichier en conflit a été comparé aux deux
+côtés. **Aucun n'a `main` en avance** : dans les dix cas la branche vaut
+`main` **plus** ses propres lignes.
+
+| fichier | branche vs `main` |
+|---|---|
+| `app/mcp_tools_data.py` | +29 −1 |
+| `app/routes/portfolio.py` | +27 |
+| `app/services/portfolio_history.py` | +18 |
+| `app/services/portfolio_service.py` | +64 |
+| `docs/phase0/phase0_portefeuille.md` | +88 |
+| `tests/fixtures/portfolio/closes_2026_08_21.json` | +1 −1 |
+| `tests/test_mcp_data_tools.py` | +10 −9 |
+| `tests/test_mcp_socle.py` | +3 −3 |
+| `tests/test_mcp_ticker_tools.py` | +1 −1 |
+| `tests/test_oauth_discovery_door.py` | +1 −1 |
+
+```
+git checkout --ours -- (les 10)
+conflits restants : 0     marqueurs résiduels : 0
+```
+
+#### Diffstat vs `origin/main` après résolution
+
+```
+ app/config_portfolio.py                         |  56 +++
+ app/mcp_tools_data.py                           |  30 +-
+ app/routes/portfolio.py                         |  27 ++
+ app/services/portfolio_benchmark.py             | 309 ++++++++++++
+ app/services/portfolio_history.py               |  18 +
+ app/services/portfolio_service.py               |  64 +++
+ docs/phase0/phase0_portefeuille.md              |  88 ++++
+ tests/fixtures/portfolio/closes_2026_08_21.json |   2 +-
+ tests/test_mcp_data_tools.py                    |  19 +-
+ tests/test_mcp_socle.py                         |   6 +-
+ tests/test_mcp_ticker_tools.py                  |   2 +-
+ tests/test_oauth_discovery_door.py              |   2 +-
+ tests/test_portfolio_benchmark.py               | 575 ++++++++++++++++++
+ tests/test_portfolio_benchmark_network.py       | 139 +++++
+ 14 files changed, 1321 insertions(+), 16 deletions(-)
+```
+
+Ce diffstat est celui de l'arbre **résolu**, avant l'ajout des §7.9 et §7.10
+à ce document. La PR complète pèse donc **15 fichiers, 1 609 insertions,
+16 suppressions** — les 288 lignes d'écart sont ce log, et rien d'autre.
+
+#### Les 16 retraits, tous expliqués
+
+Contrairement à `#69` qui n'en portait aucun, `#70` en porte **16**. Ils se
+répartissent en trois causes, et **aucune n'est une perte** :
+
+**1. Le compteur d'outils MCP, 40 -> 41** — 13 retraits, tous appariés à un
+ajout sur la même ligne :
+
+| fichier | lignes retirées | remplacées par |
+|---|---|---|
+| `tests/test_mcp_socle.py` | `assert len(names) == 40` + 2 lignes de docstring | `== 41`, « elle a bougé **cinq** fois : 1, 21, 24, 39, 40 avec `/portfolio/history` et 41 avec `/portfolio/benchmark` » |
+| `tests/test_mcp_ticker_tools.py` | `assert len(names) == 40` | `== 41` |
+| `tests/test_oauth_discovery_door.py` | docstring « les **40** outils répondent encore » | « les **41** » |
+| `tests/test_mcp_data_tools.py` | 9 lignes : `assert len(tools) == 16`, `assert len(names) == 40`, `assert len(set(names)) == 40`, les 2 noms de test (`..._sixteen_...`, `..._forty_tools`) et 4 lignes de docstring | `17`, `41`, `41`, `..._seventeen_...`, `..._forty_one_tools`, docstrings à jour |
+
+C'est la règle du dépôt appliquée telle quelle : **le compteur est épinglé à la
+main dans trois fichiers de test**, jamais généré depuis l'OpenAPI. Il a bougé
+1 -> 21 -> 24 -> 39 -> 40 -> **41**, chaque fois délibérément.
+
+**2. La docstring d'enregistrement** — 1 retrait dans `app/mcp_tools_data.py` :
+
+```
+-    """Enregistre les 16 outils portefeuille, macro, marchés et screener."""
++    """Enregistre les 17 outils portefeuille, macro, marchés et screener."""
+```
+
+**3. La fixture de clôtures** — 1 retrait, et c'est un **artefact de forme** :
+le fichier tient sur **une seule ligne** de JSON, donc toute addition compte
+pour un retrait plus un ajout. Comparée clé à clé, la version de la branche est
+un **surensemble strict** :
+
+```
+octets                       main 40 806   ->   branche 51 688
+clés                         main 3        ->   branche 5
+clés retirées                []
+clés communes modifiées      []
+clés ajoutées                ["benchmark_raw", "benchmark_total_return"]
+```
+
+**Aucune clôture existante n'a bougé.** Les deux séries ajoutées portent
+`ISDW.L`, la ligne de cotation du benchmark, brute et en rendement total.
+
+**16 = 13 + 1 + 2.** Aucun retrait n'est un contenu perdu.
+
+#### Suite complète : aucun test perdu
+
+```
+1095 passed, 53 skipped, 10 deselected, 6 warnings in 245.02s (0:04:05)
+```
+
+Attendu **1 073 + 22** :
+
+- **1 073** est le compte de la branche `#69` avant merge (§7.8) ;
+- **22** est exactement le nombre de tests que `tests/test_portfolio_benchmark.py`
+  ajoute — `pytest --collect-only` le confirme : `22 tests collected`.
+
+**1 073 + 22 = 1 095.** Compte exact, aucun test perdu. Les 53 skips sont
+inchangés. Les 10 `deselected` de `-m "not network"` sont les 7 tests network
+préexistants **plus les 3 de `#70`**.
+
+#### Les 3 tests network de `#70`, exécutés à la main
+
+Ils ne tournent pas dans la suite (`-m "not network"` les exclut) et ils sont
+pourtant le cœur de la PR : sans mock, contre la source réelle, ils vérifient
+que la **ligne de cotation** du benchmark n'a pas changé de devise — un
+`ISDW.L` servi en pence rendrait la simulation fausse d'un facteur ~100 sans
+rien signaler.
+
+```
+$ python -m pytest tests/test_portfolio_benchmark_network.py -v
+
+platform win32 -- Python 3.13.14, pytest-9.1.1, pluggy-1.6.0
+rootdir: C:\Users\daoud\dev\finterminal-back
+plugins: anyio-4.14.2
+collecting ... collected 3 items
+
+tests/test_portfolio_benchmark_network.py::test_the_benchmark_line_still_quotes_in_the_declared_currency PASSED [ 33%]
+tests/test_portfolio_benchmark_network.py::test_the_pence_twin_is_still_a_different_line_and_still_a_trap PASSED [ 66%]
+tests/test_portfolio_benchmark_network.py::test_the_module_would_refuse_the_pence_twin_as_the_source_describes_it PASSED [100%]
+
+============================== 3 passed in 3.15s ==============================
+```
+
+**3 passed contre la source réelle.** La condition de merge est remplie.
+
+#### Suite
+
+`#70` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#71`.
+Les deux dettes du §7.5 attendent une PR **hors chaîne** après `#71`, la
+seconde étant **priorité 1 et bloquante pour la PR 19 front**.

@@ -77,7 +77,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 16 outils portefeuille, macro, marchés et screener."""
+    """Enregistre les 17 outils portefeuille, macro, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -146,6 +146,34 @@ def register(server: FastMCP) -> None:
         tracer — jamais 404, jamais 503.
         """
         return await relay_get("/api/v1/portfolio/history")
+
+    @server.tool()
+    async def portfolio_benchmark() -> dict[str, Any]:
+        """Le portefeuille contre un ETF halal, FLUX POUR FLUX.
+
+        Objet métier nu, sans enveloppe. Les mêmes montants, aux mêmes dates,
+        placés dans `ISDW.L` (MSCI World Islamic, USD) : c'est la seule lecture
+        qui réponde à la question d'un DCA, où l'essentiel du résultat vient de
+        QUAND l'argent est entré. Une courbe d'indice base 100 mesurerait
+        l'indice, pas la stratégie.
+
+        L'écart est en POINTS ANNUALISÉS (`delta_annualized_pt`), positif quand
+        le portefeuille est devant.
+
+        TROIS ASYMÉTRIES, TOUTES EN FAVEUR DU BENCHMARK, listées dans
+        `caveats` : il ne paie aucun frais de courtage, ses distributions sont
+        réinvesties BRUTES quand celles du portefeuille sont encaissées nettes
+        de retenue à la source, et la simulation SUPPOSE que les mêmes montants
+        auraient été versés aux mêmes dates. Un portefeuille qui bat ce
+        benchmark le bat donc malgré elles.
+
+        Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation amplifie
+        des deux côtés. À lire avec `portfolio.window_days`.
+
+        200 avec `unavailable_reason` quand il n'y a rien à comparer ou que le
+        symbole de référence est muet — jamais 404, jamais 503.
+        """
+        return await relay_get("/api/v1/portfolio/benchmark")
 
     @server.tool()
     async def portfolio_risk() -> dict[str, Any]:

@@ -76,3 +76,59 @@ def index_display_name(symbol: str) -> str:
 
 def commodity_display_name(symbol: str) -> str:
     return COMMODITY_DISPLAY_NAMES.get(symbol, symbol)
+
+
+# --- Benchmark du portefeuille ------------------------------------------------
+#
+# Le comparateur du DCA (`/api/v1/portfolio/benchmark`). Il vit ICI, dans un
+# fichier édité par PR, versionné et revu — pas dans une table. C'est la même
+# réponse qu'à l'item 24 sur la cible d'allocation, et pour la même raison :
+# `transactions` est la SEULE table non reconstructible du dépôt, sans
+# migration ni sauvegarde automatique, et en ajouter une seconde doublerait ce
+# risque pour trois constantes.
+#
+# ## Pourquoi ISDW.L, mesuré (Phase 0 §3.4)
+#
+#     symbole   1re séance   séances   dev.   libellé
+#     ISDW.L    2008-01-02      4708   USD    iShares MSCI World Islamic UCITS
+#     SPUS      2019-12-18      1677   USD    SP Funds S&P 500 Sharia
+#
+# **18,6 ans contre 6,7.** ISDW.L traverse 2008, 2020 et 2022 — les trois
+# seuls régimes qui rendent une comparaison de risque instructive. Et son
+# PÉRIMÈTRE colle : le portefeuille tient du UK, du DE, du US et du CA, donc il
+# est mondial ; le comparer au S&P 500 Sharia mesurerait surtout un écart
+# géographique. Sur la fenêtre exploitée (5 ans), ISDW.L affiche **0,4 % de
+# clôtures plates** contre 1,5 % pour SPUS.
+#
+# ## Deux pièges, tous deux mesurés — ne pas « corriger » par intuition
+#
+# 1. **`ISWD.L` est le MÊME FONDS coté en PENCE (`GBp`).** Le confondre avec
+#    `ISDW.L` introduit un facteur ~100 ET un change GBP que ce dépôt ne câble
+#    pas. C'est pourquoi `currency` est déclarée ici et contrôlée au calcul :
+#    une devise hors EUR/USD est REFUSÉE avec sa raison, jamais convertie au
+#    taux du dollar.
+# 2. **Aucune ligne EUR n'existe.** Testées et absentes : `ISDW.AS`, `ISDW.MI`,
+#    `ISDW.SW`, `ISDW.PA`, `IGDA.MI/DE/AS`, `ISDU.MI/AS`, `ISDE.MI`, `WSRI.DE`,
+#    `IISW.DE`, `ISLM.MI/L`. Le seul `.DE` qui répond, `IUSL.DE`, est du
+#    *Sustainability screened* — de l'ESG, pas du Sharia. **La conversion est
+#    donc obligatoire quel que soit le choix.**
+#
+# `ISDW.AS` et `ISDW.MI` lèvent d'ailleurs `AttributeError` et non un 404 : le
+# défaut amont yfinance documenté dans `CLAUDE.md`. Toute sonde de symbole
+# benchmark attrape `Exception`, jamais un statut.
+PORTFOLIO_BENCHMARK: dict[str, str] = {
+    "symbol": "ISDW.L",
+    "currency": "USD",
+    "name": "iShares MSCI World Islamic UCITS ETF USD",
+    "rationale": (
+        "MSCI World Islamic, USD, 4 708 séances depuis 2008 : périmètre mondial "
+        "comme le portefeuille, et trois régimes de marché traversés. SPUS "
+        "(S&P 500 Sharia, 2019) est plus court et plus étroit."
+    ),
+}
+
+# Devises que le comparateur sait convertir. Même contrainte, et même raison,
+# que `CURRENCIES` dans `app/routes/portfolio.py` : le seul taux câblé est
+# EUR/USD, et accepter une devise de plus reviendrait à lui appliquer le taux
+# du dollar en silence.
+BENCHMARK_SUPPORTED_CURRENCIES: tuple[str, ...] = ("EUR", "USD")

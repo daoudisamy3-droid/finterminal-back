@@ -1,0 +1,575 @@
+"""Benchmark DCA flux pour flux — et le renversement que la remesure produit.
+
+**La Phase 0 §13.8 concluait que le portefeuille sous-performe l'indice monde
+halal de 7,8 points annualisés.** Sur les 26 transactions, il le SURPERFORME de
+11,31 points. Un renversement de dix-neuf points, dû pour l'essentiel à TMDX
+(+26,1 % en seize jours sur 37 % du portefeuille) — et pas à un changement de
+méthode.
+
+Ce fichier verrouille trois choses :
+
+1. **La méthode** — « flux pour flux », jamais « indice base 100 ». Une courbe
+   d'indice ramenée à 100 mesure l'indice ; elle ne dit rien d'un DCA, où
+   l'essentiel du résultat vient de QUAND l'argent est entré.
+2. **La série de cours** — rendement total, à l'inverse de la courbe de valeur.
+   Le XIRR du portefeuille compte déjà ses dividendes ; ignorer ceux du
+   benchmark le désavantagerait de 1,50 point, mesuré ici.
+3. **Les refus** — un benchmark en pence, un flux sans cours, un portefeuille
+   sans flux. Chacun rend une raison, jamais un chiffre plausible.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from app.config_portfolio import BENCHMARK_SUPPORTED_CURRENCIES, PORTFOLIO_BENCHMARK
+from app.services.portfolio_benchmark import (
+    REASON_MISSING_QUOTE,
+    REASON_NO_CASH_FLOW,
+    REASON_UNSUPPORTED_CURRENCY,
+    compare,
+    simulate,
+)
+from app.services.portfolio_engine import portfolio_cash_flows
+from app.services.portfolio_service import PortfolioService
+from app.services.xirr import xirr
+
+FIXTURES = Path(__file__).parent / "fixtures" / "portfolio"
+TRANSACTIONS = json.loads(
+    (FIXTURES / "transactions_2026_08_22.json").read_text(encoding="utf-8")
+)
+SERIES = json.loads((FIXTURES / "closes_2026_08_21.json").read_text(encoding="utf-8"))
+
+UNTIL = date(2026, 8, 21)
+CURRENT_VALUE_EUR = 217.21106417798978
+
+
+def run(coro: Any) -> Any:
+    return asyncio.run(coro)
+
+
+def _series(bucket: str, symbol: str = "ISDW.L") -> dict[date, float]:
+    return {date.fromisoformat(d): v for d, v in SERIES[bucket][symbol].items()}
+
+
+def _fx() -> dict[date, float]:
+    return {date.fromisoformat(d): v for d, v in SERIES["fx"].items()}
+
+
+def _flows() -> list[tuple[date, float]]:
+    flows, reason, _ = portfolio_cash_flows(TRANSACTIONS)
+    assert reason is None
+    return flows
+
+
+# --- Le chiffre, et son renversement ----------------------------------------
+
+
+def test_the_portfolio_now_beats_the_benchmark_by_eleven_points():
+    """+11,31 pt, là où la Phase 0 mesurait −7,8 pt.
+
+    Dix-neuf points de renversement, sur les mêmes 171 jours et la même
+    méthode. Ce n'est pas la mesure qui a changé, c'est le portefeuille.
+    """
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="iShares MSCI World Islamic UCITS ETF USD",
+        valuation_date=UNTIL,
+    )
+    assert round(payload["portfolio"]["xirr"] * 100, 2) == 47.70
+    assert round(payload["benchmark"]["xirr"] * 100, 2) == 36.40
+    assert round(payload["delta_annualized_pt"], 2) == 11.31
+    assert round(payload["benchmark"]["final_value_eur"], 2) == 211.27
+    assert round(payload["benchmark"]["units"], 5) == 3.57884
+    assert round(payload["delta_value_eur"], 2) == 5.94
+
+
+def test_the_delta_is_in_points_and_not_a_percentage_of_a_percentage():
+    """« 31 % de mieux » sur 36,40 % et 47,70 % serait lisible de trois façons.
+
+    Le point est la seule unité qui n'ait qu'une lecture, et c'est celle que le
+    payload sert.
+    """
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    delta = payload["portfolio"]["xirr"] - payload["benchmark"]["xirr"]
+    assert abs(payload["delta_annualized_pt"] - delta * 100) < 1e-9
+
+
+def test_both_rates_are_computed_on_the_SAME_flows():
+    """Ce qui rend les deux taux comparables, vérifié plutôt qu'affirmé.
+
+    Ils ne diffèrent que par la valeur terminale — 217,21 € contre 211,27 €.
+    Si l'un des deux tournait sur un jeu de flux différent, l'écart mesurerait
+    aussi la différence de flux, et personne ne pourrait la démêler.
+    """
+    flows = _flows()
+    payload = compare(
+        flows,
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    rebuilt_portfolio, _ = xirr(flows + [(UNTIL, CURRENT_VALUE_EUR)])
+    rebuilt_benchmark, _ = xirr(
+        flows + [(UNTIL, payload["benchmark"]["final_value_eur"])]
+    )
+    assert abs(rebuilt_portfolio - payload["portfolio"]["xirr"]) < 1e-12
+    assert abs(rebuilt_benchmark - payload["benchmark"]["xirr"]) < 1e-12
+    assert payload["cash_flows"] == len(flows) == 21
+
+
+# --- La série de cours : rendement total, et pourquoi -----------------------
+
+
+def test_ignoring_the_benchmark_distributions_costs_it_one_and_a_half_points():
+    """Le XIRR du portefeuille compte ses dividendes. Celui du benchmark doit.
+
+    Comparer un rendement total à un rendement hors distributions
+    désavantagerait le benchmark de 1,50 point — un écart entièrement
+    artificiel, du même ordre que la moitié de ce qui les sépare.
+    """
+    flows = _flows()
+    total_return = simulate(
+        flows,
+        _series("benchmark_total_return"),
+        _fx(),
+        currency="USD",
+        valuation_date=UNTIL,
+    )
+    raw = simulate(
+        flows, _series("benchmark_raw"), _fx(), currency="USD", valuation_date=UNTIL
+    )
+    tr_rate, _ = xirr(flows + [(UNTIL, total_return["final_value_eur"])])
+    raw_rate, _ = xirr(flows + [(UNTIL, raw["final_value_eur"])])
+    assert round(tr_rate * 100, 2) == 36.40
+    assert round(raw_rate * 100, 2) == 34.90
+    assert round((tr_rate - raw_rate) * 100, 2) == 1.50
+
+
+def test_the_choice_is_the_opposite_of_the_value_curve_and_that_is_deliberate():
+    """`portfolio_history` prend la série BRUTE, le benchmark la série TOTALE.
+
+    Ce ne sont pas deux conventions incohérentes, ce sont deux questions : la
+    courbe dit ce que la ligne VALAIT, le benchmark ce qu'elle a RAPPORTÉ. Le
+    payload nomme laquelle il sert.
+
+    Le test verrouille la DIFFÉRENCE, pas les valeurs : les égaliser « pour la
+    cohérence » est le geste que ce chantier redoute, et il casserait l'un des
+    deux modules sans qu'aucun chiffre ne devienne visiblement absurde.
+    """
+    from app.services.portfolio_history import PRICE_SERIES as HISTORY_SERIES
+    from app.services.portfolio_benchmark import PRICE_SERIES as BENCHMARK_SERIES
+
+    assert HISTORY_SERIES == "close_split_adjusted_only"
+    assert BENCHMARK_SERIES == "close_total_return"
+    assert HISTORY_SERIES != BENCHMARK_SERIES
+
+
+def test_both_modules_carry_the_cross_reference_that_explains_the_opposition():
+    """Le commentaire croisé, demandé en revue et verrouillé.
+
+    Un lecteur qui tombe sur `auto_adjust=False` dans un module et sur le
+    défaut dans l'autre doit trouver l'explication SUR PLACE, pas dans une PR
+    fermée. Chaque module nomme donc l'autre et porte le tableau des deux
+    questions.
+    """
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent / "app" / "services"
+    history = (root / "portfolio_history.py").read_text(encoding="utf-8")
+    benchmark = (root / "portfolio_benchmark.py").read_text(encoding="utf-8")
+
+    assert "portfolio_benchmark.py" in history
+    assert "portfolio_history.py" in benchmark
+    for text in (history, benchmark):
+        assert "Commentaire croisé" in text
+        # Les deux mots qui portent l'opposition, dans les deux fichiers.
+        assert "VALAIT" in text
+        assert "RAPPORTÉ" in text
+
+
+def test_the_horizon_warning_matches_the_summary_and_is_not_recopied():
+    """Même seuil des deux côtés, par IMPORT et non par copie.
+
+    Un avertissement qui se déclencherait à 365 jours dans `/summary` et à 180
+    dans `/benchmark` ferait dire à deux payloads du même chantier deux choses
+    différentes du même portefeuille.
+    """
+    from app.services.xirr import HORIZON_WARNING_BELOW_DAYS as XIRR_THRESHOLD
+    from app.services.portfolio_benchmark import HORIZON_WARNING_BELOW_DAYS
+
+    assert HORIZON_WARNING_BELOW_DAYS is XIRR_THRESHOLD
+
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    assert payload["annualized"] is True
+    assert payload["window_days"] == 171
+    assert payload["horizon_warning"] is True
+    assert payload["horizon_warning_below_days"] == 365
+
+
+def test_the_horizon_warning_applies_to_the_DELTA_and_not_only_to_each_rate():
+    """Ce que l'avertissement protège vraiment : l'écart.
+
+    Les deux taux sont annualisés sur la même fenêtre courte, donc l'écart
+    l'est aussi. +11,31 pt sur 171 jours n'est pas +11,31 pt sur un exercice —
+    et c'est ce delta que le hero du front doit afficher en tête.
+    """
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    assert round(payload["delta_annualized_pt"], 2) == 11.31
+    assert payload["horizon_warning"] is True
+    assert payload["window_days"] < payload["horizon_warning_below_days"]
+    # Le caveat correspondant est servi, et il nomme les deux côtés.
+    caveats = " ".join(payload["caveats"])
+    assert "ANNUALISÉ" in caveats
+    assert "des deux côtés" in caveats
+
+
+def test_the_horizon_warning_falls_on_a_long_enough_window():
+    """Contrôle positif : sans lui, `true` serait indiscernable d'une constante."""
+    flows = [(date(2024, 1, 2), -1000.0), (date(2024, 6, 3), -500.0)]
+    series = {date(2024, 1, 2): 50.0, date(2024, 6, 3): 55.0, date(2026, 1, 2): 70.0}
+    fx = {date(2024, 1, 2): 1.1, date(2024, 6, 3): 1.1, date(2026, 1, 2): 1.1}
+    payload = compare(
+        flows,
+        series,
+        fx,
+        portfolio_value_eur=2000.0,
+        symbol="X",
+        currency="USD",
+        name="x",
+        valuation_date=date(2026, 1, 2),
+    )
+    assert payload["window_days"] == 731
+    assert payload["horizon_warning"] is False
+    assert payload["annualized"] is True
+
+
+def test_the_benchmark_payload_counts_the_amounts_it_replayed():
+    """Les mêmes compteurs qu'au `/summary`, et pour la même raison.
+
+    Le benchmark rejoue des flux dont TOUS les montants ont été reconstruits ;
+    quatre n'auraient pas pu être lus. Sans ces compteurs, un lecteur du
+    benchmark ne saurait pas que la comparaison repose sur des montants
+    rebâtis.
+    """
+    payload, _ = _run_service()
+    assert payload["amounts_reconstructed"] == 21
+    assert payload["amounts_without_net_cash_flow"] == 4
+    assert payload["cash_flows"] == 21
+
+
+# --- La méthode : flux pour flux, pas base 100 ------------------------------
+
+
+def test_an_index_rebased_to_one_hundred_answers_a_different_question():
+    """Le contrôle qui montre pourquoi la spécification comptait.
+
+    Sur la fenêtre, ISDW.L progresse de +17,0 % en EUR. Un « benchmark base
+    100 » servirait ce chiffre. Le DCA flux pour flux rend 36,40 % annualisés,
+    parce que l'argent n'est pas entré au premier jour. Les deux nombres sont
+    justes ; un seul répond à la question posée.
+    """
+    series = _series("benchmark_total_return")
+    fx = _fx()
+    flows = _flows()
+    start = min(when for when, _ in flows)
+    first_day = min(d for d in series if d >= start)
+    base = series[first_day] / fx[max(d for d in fx if d <= first_day)]
+    last = series[max(series)] / fx[max(d for d in fx if d <= UNTIL)]
+    index_return = last / base - 1.0
+    assert round(index_return * 100, 1) == 17.0
+
+    simulated = simulate(flows, series, fx, currency="USD", valuation_date=UNTIL)
+    rate, _ = xirr(flows + [(UNTIL, simulated["final_value_eur"])])
+    assert round(rate * 100, 2) == 36.40
+    # Deux chiffres qu'aucune règle de trois ne relie.
+    assert abs(rate - index_return) > 0.15
+
+
+def test_a_positive_flow_sells_benchmark_units():
+    """Un dividende encaissé correspond à une VENTE de parts du benchmark.
+
+    C'est la simulation symétrique : le portefeuille a sorti cet argent de son
+    exposition, le benchmark doit le sortir aussi. Traiter tout flux comme un
+    achat gonflerait les parts accumulées.
+    """
+    flows = [
+        (date(2026, 3, 3), -100.0),
+        (date(2026, 6, 1), +20.0),
+    ]
+    series = {date(2026, 3, 3): 50.0, date(2026, 6, 1): 50.0, UNTIL: 50.0}
+    fx = {date(2026, 3, 3): 1.0, date(2026, 6, 1): 1.0, UNTIL: 1.0}
+    out = simulate(flows, series, fx, currency="USD", valuation_date=UNTIL)
+    # 100/50 = 2 parts achetées, 20/50 = 0,4 part vendue.
+    assert round(out["units"], 6) == 1.6
+    assert round(out["final_value_eur"], 2) == 80.00
+
+
+# --- Les refus ---------------------------------------------------------------
+
+
+def test_a_benchmark_quoted_in_pence_is_refused_and_never_converted():
+    """`ISWD.L` est le MÊME FONDS qu'`ISDW.L`, coté en pence.
+
+    Le confondre introduirait un facteur ~100 ET un change GBP que le dépôt ne
+    câble pas. Le refus est explicite : le seul taux connu est EUR/USD, et
+    appliquer celui du dollar à une monnaie qui n'est pas le dollar est
+    exactement ce que `CURRENCIES` interdit à la saisie.
+    """
+    out = simulate(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        currency="GBp",
+        valuation_date=UNTIL,
+    )
+    assert out["unavailable_reason"] == REASON_UNSUPPORTED_CURRENCY
+    assert out["units"] is None
+    assert out["final_value_eur"] is None
+    assert BENCHMARK_SUPPORTED_CURRENCIES == ("EUR", "USD")
+
+
+def test_a_flow_without_a_quote_refuses_the_whole_simulation():
+    """Sauter un flux d'achat ferait accumuler MOINS de parts.
+
+    Donc sous-estimer le benchmark, donc surestimer l'avance du portefeuille —
+    et rien ne le signalerait dans un résultat par ailleurs normal. Le refus
+    est entier.
+    """
+    series = {date(2026, 8, 1): 60.0}
+    out = simulate(
+        _flows(), series, _fx(), currency="USD", valuation_date=UNTIL
+    )
+    assert out["unavailable_reason"] == REASON_MISSING_QUOTE
+    assert out["units"] is None
+
+
+def test_a_closed_venue_on_a_flow_date_carries_the_previous_close():
+    """Un ordre passé un jour férié londonien ne perd pas son flux.
+
+    Prendre la dernière clôture connue est ce qu'un ordre réel aurait fait ;
+    refuser le flux perdrait un versement. C'est le complément du test
+    précédent : on refuse quand il n'y a RIEN avant, pas quand la place est
+    simplement fermée ce jour-là.
+    """
+    flows = [(date(2026, 5, 4), -100.0)]
+    series = {date(2026, 5, 1): 50.0, UNTIL: 60.0}
+    fx = {date(2026, 5, 1): 1.0, UNTIL: 1.0}
+    out = simulate(flows, series, fx, currency="USD", valuation_date=UNTIL)
+    assert out["unavailable_reason"] is None
+    assert round(out["units"], 6) == 2.0
+    assert round(out["final_value_eur"], 2) == 120.00
+
+
+def test_an_empty_book_has_nothing_to_compare():
+    out = simulate([], _series("benchmark_total_return"), _fx(), currency="USD", valuation_date=UNTIL)
+    assert out["unavailable_reason"] == REASON_NO_CASH_FLOW
+
+
+# --- Les trois asymétries, portées par le payload ---------------------------
+
+
+def test_the_payload_names_the_three_asymmetries_that_favour_the_benchmark():
+    """Elles vont TOUTES dans le même sens, et ça change la lecture.
+
+    Le benchmark ne paie aucun frais (le portefeuille en a payé 11,99 €), ses
+    distributions sont réinvesties brutes quand celles du portefeuille sont
+    encaissées nettes, et la simulation suppose des flux identiques. Un
+    portefeuille qui bat ce benchmark le bat donc MALGRÉ elles.
+    """
+    payload = compare(
+        _flows(),
+        _series("benchmark_total_return"),
+        _fx(),
+        portfolio_value_eur=CURRENT_VALUE_EUR,
+        symbol="ISDW.L",
+        currency="USD",
+        name="x",
+        valuation_date=UNTIL,
+    )
+    caveats = " ".join(payload["caveats"])
+    assert "AUCUN frais" in caveats
+    assert "BRUTES" in caveats
+    assert "hypothèse" in caveats
+    assert "ANNUALISÉ" in caveats
+    assert payload["method"] == "same_cash_flows_same_dates"
+
+
+def test_the_benchmark_lives_in_config_and_not_in_a_table():
+    """Une seconde table non reconstructible pour trois constantes : non.
+
+    Même réponse qu'à la cible d'allocation (item 24), et pour la même raison.
+    """
+    assert PORTFOLIO_BENCHMARK["symbol"] == "ISDW.L"
+    assert PORTFOLIO_BENCHMARK["currency"] == "USD"
+    assert "MSCI World Islamic" in PORTFOLIO_BENCHMARK["name"]
+
+
+# --- Le service, bout en bout ------------------------------------------------
+
+
+class _FakeYFinance:
+    def __init__(self, *, benchmark_fails: bool = False) -> None:
+        self.history_calls: list[tuple[str, str, bool]] = []
+        self._fails = benchmark_fails
+
+    async def get_splits(self, symbol: str) -> dict[str, Any]:
+        return {"2026-07-02 00:00:00-04:00": 4.0} if symbol == "CRWD" else {}
+
+    async def get_dividends(self, symbol: str) -> dict[str, Any]:
+        return {}
+
+    async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
+        prices = {"RIO": 105.30, "AIXA.DE": 37.69, "EOG": 153.05, "TMDX": 94.77}
+        if symbol not in prices:
+            raise RuntimeError(f"pas de cotation pour {symbol}")
+        return {
+            "regularMarketPrice": prices[symbol],
+            "regularMarketTime": 1787515202,
+            "marketState": "CLOSED",
+        }
+
+    async def get_history(
+        self, symbol: str, period: str = "max", interval: str = "1d", *, auto_adjust: bool = True
+    ) -> list[dict[str, Any]]:
+        self.history_calls.append((symbol, period, auto_adjust))
+        if symbol == "ISDW.L":
+            if self._fails:
+                # Le défaut amont yfinance : `AttributeError`, pas un 404.
+                raise AttributeError("'NoneType' object has no attribute 'get'")
+            return [
+                {"Date": d, "Close": v}
+                for d, v in SERIES["benchmark_total_return"]["ISDW.L"].items()
+            ]
+        key = "AIXA" if symbol == "AIXA.DE" else symbol
+        return [{"Date": d, "Close": v} for d, v in SERIES["raw"][key].items()]
+
+
+class _FakeFX:
+    async def get_eurusd_daily_series(self, period: str) -> dict[str, float]:
+        return dict(SERIES["fx"])
+
+    async def get_eurusd_snapshot(self) -> dict[str, Any]:
+        return {"rate": 1.167815, "as_of": "2026-08-21T21:29:29+00:00"}
+
+    @staticmethod
+    def usd_to_eur_rate(eurusd: float | None) -> float | None:
+        return 1.0 / eurusd if eurusd else None
+
+
+class _FakeDB:
+    def __init__(self, txs: list[dict[str, Any]]) -> None:
+        self._txs = txs
+
+    async def execute(self, _stmt: Any) -> "_FakeDB":
+        return self
+
+    def scalars(self) -> "_FakeDB":
+        return self
+
+    def all(self) -> list[Any]:
+        return [_Row(tx) for tx in self._txs]
+
+
+class _Row:
+    def __init__(self, payload: dict[str, Any]) -> None:
+        self._payload = payload
+
+    def to_dict(self) -> dict[str, Any]:
+        return dict(self._payload)
+
+
+def _run_service(txs=None, **kwargs: Any) -> tuple[dict[str, Any], _FakeYFinance]:
+    yfinance = _FakeYFinance(**kwargs)
+    service = PortfolioService(cache=None, fx=_FakeFX(), yfinance=yfinance)
+    payload = run(
+        service.get_portfolio_benchmark(
+            _FakeDB(TRANSACTIONS if txs is None else txs), valuation_date=UNTIL
+        )
+    )
+    return payload, yfinance
+
+
+def test_the_service_takes_the_terminal_value_from_the_summary():
+    """La valeur du portefeuille est celle que `/summary` sert, pas une copie.
+
+    Deux valorisations calculées séparément divergeraient le jour où l'une
+    change de règle, et le benchmark le masquerait : il n'expose qu'un écart.
+    """
+    payload, _ = _run_service()
+    assert round(payload["portfolio"]["final_value_eur"], 2) == 217.21
+    assert round(payload["delta_annualized_pt"], 2) == 11.31
+    assert payload["benchmark_symbol"] == "ISDW.L"
+    assert payload["benchmark_currency"] == "USD"
+
+
+def test_the_service_asks_the_benchmark_in_total_return():
+    """`auto_adjust` laissé au défaut sur le benchmark, forcé à `False` sur les
+    lignes du portefeuille. Les deux dans le même appel, deux valeurs
+    différentes — le test regarde la porte, pas les chiffres."""
+    _, yfinance = _run_service()
+    calls = {symbol: auto for symbol, _, auto in yfinance.history_calls}
+    assert calls["ISDW.L"] is True
+    assert calls.get("EOG") in (None, False)
+
+
+def test_a_silent_benchmark_symbol_degrades_instead_of_raising():
+    """`ISDW.AS` lève `AttributeError` et non un 404 — défaut amont yfinance.
+
+    La sonde attrape `Exception`, jamais un statut, et le payload sert une
+    raison plutôt qu'un 503.
+    """
+    payload, _ = _run_service(benchmark_fails=True)
+    assert payload["benchmark"]["xirr"] is None
+    assert payload["benchmark"]["xirr_unavailable_reason"] == "no_price_series"
+    assert payload["delta_annualized_pt"] is None
+    # Le portefeuille, lui, garde son taux : une source muette côté benchmark
+    # ne doit pas emporter la moitié qui fonctionne.
+    assert round(payload["portfolio"]["xirr"] * 100, 2) == 47.70
+
+
+def test_a_book_with_no_order_has_nothing_to_compare():
+    deposits = [t for t in TRANSACTIONS if t["transaction_type"] == "DEPOSIT"]
+    payload, _ = _run_service(txs=deposits)
+    assert payload["unavailable_reason"] == "no_cash_flow"
+    assert payload["cash_flows"] == 0

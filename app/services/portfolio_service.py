@@ -32,6 +32,11 @@ from app.services.dividend_reconciliation import (
     reconcile_ticker,
 )
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
+from app.config_portfolio import PORTFOLIO_BENCHMARK
+from app.services.portfolio_benchmark import (
+    BENCHMARK_SHAPE_VERSION,
+    compare as compare_to_benchmark,
+)
 from app.services.portfolio_history import (
     CALENDAR_RULE,
     FX_RULE,
@@ -515,6 +520,65 @@ class PortfolioService:
         if result.get("unavailable_reason") == REASON_NO_PRICE_SERIES:
             logger.warning("Courbe refusée : aucune série de prix (%s)", tickers)
         return {**base, **result, "silent_sources": silent, "period_requested": period}
+
+    async def get_portfolio_benchmark(
+        self, db: AsyncSession, *, valuation_date: date | None = None
+    ) -> dict[str, Any]:
+        """Les mêmes flux, aux mêmes dates, placés dans l'ETF de référence.
+
+        La valeur terminale du portefeuille est celle que `/summary` sert —
+        même chemin, même prix, même change. La recalculer ici ferait diverger
+        deux réponses qui doivent porter le même chiffre.
+
+        **Le cours du benchmark est pris en RENDEMENT TOTAL** (`auto_adjust`
+        laissé à son défaut), à l'inverse de `/portfolio/history`. Le XIRR du
+        portefeuille compte déjà ses dividendes comme des entrées : comparer à
+        un benchmark dont on ignorerait les distributions le désavantagerait
+        de 1,50 point, mesuré.
+        """
+        as_of = valuation_date or datetime.now(timezone.utc).date()
+        summary = await self.get_portfolio_summary(db, valuation_date=as_of)
+        transactions = await self._load_transactions(db)
+        flows, flow_reason, without_ncf = portfolio_cash_flows(transactions)
+
+        symbol = PORTFOLIO_BENCHMARK["symbol"]
+        currency = PORTFOLIO_BENCHMARK["currency"]
+        if flow_reason is not None or not flows:
+            return {
+                "shape_version": BENCHMARK_SHAPE_VERSION,
+                "benchmark_symbol": symbol,
+                "benchmark_currency": currency,
+                "unavailable_reason": flow_reason or "no_cash_flow",
+                "cash_flows": 0,
+            }
+
+        first = min(when for when, _ in flows)
+        period = period_covering((as_of - first).days)
+        # Le symbole du benchmark peut ne pas exister chez la source, et le
+        # défaut amont yfinance rend alors un `AttributeError` et non un 404
+        # (mesuré sur `ISDW.AS` et `ISDW.MI`). On attrape donc `Exception`,
+        # jamais un statut.
+        try:
+            rows = await self.yfinance.get_history(symbol, period=period, interval="1d")
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Benchmark %s indisponible : %s", symbol, e)
+            rows = []
+        fx_raw = await self.fx.get_eurusd_daily_series(period)
+
+        payload = compare_to_benchmark(
+            flows,
+            parse_closes(rows),
+            {date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
+            portfolio_value_eur=summary["totals"]["current_value_eur"],
+            amounts_reconstructed=len(flows),
+            amounts_without_net_cash_flow=without_ncf,
+            symbol=symbol,
+            currency=currency,
+            name=PORTFOLIO_BENCHMARK["name"],
+            valuation_date=as_of,
+        )
+        payload["benchmark_rationale"] = PORTFOLIO_BENCHMARK["rationale"]
+        return payload
 
     @staticmethod
     def _pct(numerator: float | None, denominator: float | None) -> float | None:

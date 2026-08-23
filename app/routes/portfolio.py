@@ -576,6 +576,33 @@ async def get_history(
     return await service.get_portfolio_history(db)
 
 
+@router.get("/benchmark")
+async def get_benchmark(
+    db: AsyncSession = Depends(get_db),
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Les MÊMES flux, aux MÊMES dates, placés dans l'ETF de référence.
+
+    « Flux pour flux », pas « indice base 100 » : seule la première lecture
+    répond à la question d'un DCA, où l'essentiel du résultat vient de QUAND
+    l'argent est entré. L'écart est servi en **points annualisés** —
+    « 30 % de mieux » sur deux taux serait lisible de trois façons.
+
+    Le benchmark vit dans `app/config_portfolio.py`, édité par PR : c'est la
+    même réponse qu'à la cible d'allocation, et pour la même raison —
+    `transactions` est la seule table non reconstructible du dépôt, et en
+    ajouter une seconde doublerait ce risque pour trois constantes.
+
+    **200 avec `unavailable_reason`**, jamais 404 ni 503 : un portefeuille sans
+    flux n'a rien à comparer, et un symbole de benchmark muet est un défaut de
+    source, pas une ressource absente.
+
+    `caveats` porte les trois asymétries, toutes en faveur du benchmark — pas
+    de frais, distributions réinvesties brutes, flux supposés identiques.
+    """
+    return await service.get_portfolio_benchmark(db)
+
+
 # `response_model=None` est OBLIGATOIRE ici, et l'oubli ne se voit pas en
 # relecture : FastAPI construit le modèle de réponse depuis l'annotation de
 # retour AU MOMENT D'ENREGISTRER LA ROUTE, donc à l'import du module. Un

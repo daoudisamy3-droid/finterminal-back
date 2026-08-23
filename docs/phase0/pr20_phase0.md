@@ -492,3 +492,144 @@ qu'ici il n'y a rien à durcir ensuite, l'ancienne vue restant servie.
 - **Pas de vue USD par ligne.** §7.1.
 - **Aucune vérification en production** : la PR est ouverte, pas mergée.
 
+
+### 7.9 #77 vérifiée en production — les huit chiffres au bit
+
+*(Numérotée 7.9 et non 7.8 : ce dernier rang était déjà pris par « Ce que cette
+PR ne fait PAS », écrit dans le même commit que le code.)*
+
+`#77` mergée en squash (`e121f9e`, 2026-08-23T22:42:36Z), Railway a redéployé.
+
+#### Le détecteur, et le faux vert qu'il rendait impossible
+
+`shape_version` **v4 → v5**. Basculé à la **deuxième** interrogation, ~50 s
+après le merge ; la première servait encore v4.
+
+Ce détecteur-ci était immunisé contre le faux vert, et pas par chance :
+`PORTFOLIO_SHAPE_VERSION` **entre dans `build_cache_key`**. Une entrée cachée ne
+pouvait donc pas expliquer un `v4` — un process v5 cherche une clé `…:V5:…`,
+fait un miss et recalcule. Servir `v4` prouvait que le code déployé était v4.
+C'est ce qui a permis d'affirmer, avant le merge, que rien n'était déployé
+plutôt que de soupçonner le cache.
+
+**Deux tentatives de merge avaient été émises sans effet**, et c'est le même
+contrôle qui l'a montré : `gh pr view 77` rendait `state: OPEN`, `main` distant
+restait à `3703871`, et la prod servait v4. Trois preuves indépendantes qui
+concordaient. La leçon vaut au-delà : **une commande muette n'est pas une
+commande réussie**, et l'état se lit, il ne se déduit pas de l'absence
+d'erreur.
+
+#### La fenêtre n'a PAS bougé — les attendus tiennent au bit
+
+`as_of` reste **2026-08-21**, identique à la Phase 0 : le merge est tombé un
+dimanche soir à New York, aucune séance ne s'était close entre la mesure et la
+vérification. **Aucun recalcul n'était donc nécessaire**, et les huit chiffres
+du §2 se comparent tels quels.
+
+```
+ligne      native   attendu        eur   attendu   nat/eur seances  perdues
+RIO       29.1582   29.1582    28.5893   28.5893     1254/1242           12
+AIXA      52.0101   52.0101    52.0101   52.0101     1274/1274            0
+EOG       32.7174   32.7174    33.4700   33.4700     1254/1242           12
+TMDX      71.8220   71.8220    72.9982   72.9982     1254/1242           12
+
+les huit chiffres au bit : True
+AIXA native == eur       : True   ecart 0.0
+```
+
+Le contrôle AIXA sort à **`0.0` exact**, comme en Phase 0 et comme dans les
+tests. Les 12 séances perdues par ligne USD sont là, la ligne XETRA n'en perd
+aucune : le coût a bien changé de côté.
+
+`account_currency: "EUR"` et `garch_measured_in: "USD"` sont servis, la dette
+est donc lisible dans le payload et pas seulement dans ce document.
+
+#### Le bloc euro, sur les 4 lignes réelles
+
+```
+USD : 33.0582 %   1237 seances   2021-08-24 -> 2026-08-21
+EUR : 33.2776 %   1237 seances   2021-08-24 -> 2026-08-21
+ecart : +0.2195 point   (attendu +0,2195)
+```
+
+Écarts-types quotidiens par ligne, servis dans les **deux** blocs — c'est ce
+qui rend chaque chiffre de tête recalculable à la main sans la vue par ligne
+écartée au §7.1 :
+
+| ligne | USD | EUR |
+|---|---|---|
+| RIO | 1,847350 | 1,804329 |
+| AIXA | 3,386070 | 3,302071 |
+| EOG | 2,071705 | 2,111614 |
+| TMDX | 4,492232 | 4,604419 |
+
+Poids **identiques** dans les deux bases — les quatre lignes partagent leur
+dernière séance, donc un fixing unique (cf. §7.4 pour le cas qui le rompt).
+
+#### La corrélation change de SIGNE, et c'est la preuve du bloc
+
+| paire | USD | EUR | écart |
+|---|---|---|---|
+| RIO/AIXA | +0,222029 | +0,170536 | −0,051493 |
+| RIO/EOG | +0,319208 | +0,324415 | +0,005208 |
+| RIO/TMDX | +0,096384 | +0,093263 | −0,003121 |
+| **AIXA/EOG** | **+0,003938** | **−0,024247** | **−0,028185** |
+| AIXA/TMDX | +0,131270 | +0,111894 | −0,019377 |
+| EOG/TMDX | +0,102218 | +0,108816 | +0,006598 |
+
+**AIXA/EOG s'inverse en production**, comme sur les fixtures (+0,0038 →
+−0,0248, à quatre décimales près les mêmes valeurs). Aucun facteur d'échelle ne
+change un signe : c'est ce qui justifie un second bloc de covariance plutôt
+qu'un coefficient appliqué au premier.
+
+#### Contrôle négatif — 175 champs, UN diffère
+
+Payload d'avant capturé en production **avant le merge** (`v4`,
+`computed_at 2026-08-23T21:02:47Z`), payload d'après capturé après (`v5`,
+`22:43:34Z`), **même `as_of`** — donc comparables.
+
+```
+champs feuilles avant : 176   apres : 278
+champs communs compares (hors computed_at) : 175
+champs communs qui DIFFERENT : 1
+  shape_version   'v4' -> 'v5'
+champs DISPARUS : aucun
+champs AJOUTES : 102
+
+  dont bloc garch      : 56 champs, 0 different
+  dont bloc portfolio  : 40 champs, 0 different
+```
+
+**Zéro** sur les 56 champs du GARCH, **zéro** sur les 40 du bloc dollar. Les
+valeurs servies sont celles de la Phase 0 : RIO α+β = 0,95506 pour une
+volatilité H+1 de 32,0085 %, AIXA 0,98962 / 63,8754 %, EOG 0,99075 / 34,8546 %,
+TMDX 0,63429 / 71,4461 %.
+
+#### `portfolio_transactions` — 26 lignes, et deux changements hors périmètre
+
+26 lignes servies, quatre positions ouvertes aux **quantités exactes** de la
+Phase 0 (RIO 0,54168507 · AIXA 1,00136051 · EOG 0,37901706 · TMDX 0,9975679),
+aucune ligne dégradée. C'est ce qui autorise la comparaison au bit : le
+`positions_fingerprint` ne dépend que de (ticker, devise, quantité).
+
+Deux modifications faites entre-temps par Daoudi, sans effet sur cette
+vérification et notées pour la traçabilité :
+
+- **#19 et #20 portent désormais leur `isin`** (`CA92919F1036`,
+  `US26875P1012`) et leur `notes` est revenu à `null` — la dette ouverte au
+  chantier précédent est refermée, la case ISIN du formulaire `DIVIDEND`
+  (front #45) a servi.
+- **#23 a changé de date**, du 2026-06-07 au 2026-05-07, avec son taux de
+  change re-résolu en conséquence.
+
+Ni l'un ni l'autre ne touche une quantité ni une devise de position : le
+fingerprint est inchangé, donc les mesures aussi. Un versement n'entre de toute
+façon pas dans `/risk`.
+
+#### Ce que cette vérification NE prouve pas
+
+Que le front affiche la bonne volatilité. Il consomme toujours le bloc dollar :
+l'écran montre encore AIXA à **53,34 %** au lieu de 52,01 %. La dette du §7.7
+reste entière, et c'est le seul point ouvert que laisse cette PR.
+
+**#77 est vérifiée. PR 20 close.**

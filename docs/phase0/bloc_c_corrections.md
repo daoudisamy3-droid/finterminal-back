@@ -3626,3 +3626,114 @@ Diffstat : 6 fichiers, +245/−99, plus la fixture ajoutée.
   ne dit pas combien d'actions il a apportées.** Faire dériver une quantité
   d'un montant serait l'erreur symétrique de celle qu'on vient de corriger.
 - Elle ne rétro-vérifie rien en production : la PR est ouverte, pas mergée.
+
+---
+
+### 10.14 #76 vérifiée en production — les six chiffres prédits, tous au bit
+
+`#76` mergée en squash (`6f6c106`), Railway a redéployé. Vérification faite
+contre les attendus **calculés hors code avant d'écrire une ligne** (§10.13) :
+la question n'était pas « quel taux la prod sert-elle », mais « sert-elle celui
+qu'on avait annoncé ».
+
+#### Le détecteur, et pourquoi ce n'est pas `shape_version`
+
+Aucune version de forme n'a bougé — `/summary` reste **v9**, `/benchmark`
+reste **v3**, décision raisonnée au §10.13. Le témoin habituel de bascule est
+donc muet, et c'est **la valeur du taux elle-même** qui sert de détecteur :
+`0.4770327117617491` avant, `0.4768267696002889` après. Le déploiement était
+déjà passé à la première lecture ; aucun polling n'a été nécessaire, et il
+n'est pas honnête de faire croire le contraire.
+
+**À retenir pour une prochaine fois :** quand une PR change une valeur sans
+changer une forme, il faut désigner d'avance ce qu'on va regarder pour savoir
+qu'elle est en ligne. Ici c'était possible parce que le nouveau taux était
+connu au chiffre près ; il ne l'est pas toujours.
+
+#### Les attendus, un par un
+
+```
+totals.xirr                          0.4768267696002889   attendu au bit  OK
+totals.xirr_amounts_without_net_cash_flow            0                   OK
+totals.xirr_window_days                            171                   OK
+totals.xirr_cash_flows                              22                   OK
+totals.xirr_valuation_date                  2026-08-21                   OK
+shape_version                                       v9   (pas de bump)   OK
+```
+
+Côté benchmark, **les cinq chiffres prédits sont servis à l'identique** :
+
+| champ | avant | après | écart | prédit §10.13 |
+|---|---|---|---|---|
+| `benchmark.xirr` | 0,3857222681969922 | 0,3857223891378264 | +0,0000001209 | **identique** |
+| `benchmark.units` | 3,5788450095724316 | 3,5790212295882107 | +0,0001762200 | **identique** |
+| `benchmark.final_value_eur` | 212,43565234301056 | 212,44611253726535 | +0,0104601943 | **identique** |
+| `delta_annualized_pt` | 9,131044356475693 | 9,11043804624625 | **−0,0206063102** | **identique** |
+| `delta_value_eur` | 4,775411834979224 | 4,7649516407244334 | −0,0104601943 | **identique** |
+
+`amounts_without_net_cash_flow` vaut **0** des deux côtés du payload, et
+`cash_flows` reste à 21. Le taux du benchmark bouge de **+0,000012 point** :
+exactement l'invariance structurelle annoncée — ses flux et sa valeur terminale
+dérivent des mêmes montants.
+
+#### La courbe : le déplacement s'ACCUMULE, et il change de signe
+
+Le §10.13 annonçait « +0,0105 € sur le dernier point ». C'est vrai, mais ce
+n'est pas un décalage uniforme, et le vérifier point par point le montre :
+
+```
+2026-03-03    71.74320867 ->    71.74320854   -0.00000013 EUR
+2026-03-16    78.88834716 ->    78.89147164   +0.00312448 EUR
+2026-08-05   247.77411433 ->   247.77770781   +0.00359348 EUR
+2026-08-21   212.43565234 ->   212.44611254   +0.01046019 EUR
+```
+
+**Le premier point descend**, de 1,3e-7 €. Les deux achats du 3 mars valent
+−25,00 et −58,92 au relevé comme au calcul « à l'affichage » — mais
+`0,06466465 × 386,61` ne fait pas exactement 25 en binaire, et l'écart de
+dernier bit suffit à déplacer le compte de parts de 2,6e-9. Puis chaque vente
+corrigée ajoute sa contribution, et **une part achetée de travers se promène
+jusqu'au bout** : le décalage grandit avec le temps au lieu de rester local.
+
+Corollaire de vérification : contrôler la courbe sur les seules dates des
+ordres corrigés — ce qui semble le geste naturel — passerait à côté de
+l'essentiel, qui est que **les 123 points bougent**.
+
+#### Contrôle négatif — 379 champs de `/summary`, UN diffère
+
+Les deux payloads ont été figés dans des fichiers puis comparés feuille à
+feuille, jamais lus à l'œil :
+
+```
+champs feuilles compares : 379
+champs qui different     : 1
+  totals.xirr   0.4770327117617491 -> 0.4768267696002889
+```
+
+Inchangés au bit près : les quatre lignes ouvertes et les trois clôturées dans
+leur intégralité (quantités, PRU, prix, poids, P&L, effet de change),
+`fees_eur` **11,989266922825076**, `fees_by_currency`, `fees_worst_order` (#22,
+ratio 38,29503829503829), `concentration` (HHI **0,2719545237794008**, 3,677
+lignes effectives), `currency_exposure` (EUR 17,375 % / USD 82,6246 %),
+`dividends_reconciliation` (5 détachements, 4 rapprochés, 1 en attente), et
+`cash_eur` toujours `null` avec `computed_eur` à −9,176959512544224.
+
+Les 379 sont à comparer aux 390 du contrôle hors ligne : les blocs de prose
+(`note`, `dividends_status_values`, `detachment_status_values`) ont été écartés
+des deux relevés, n'étant pas des mesures.
+
+#### `portfolio_transactions` — 26 lignes, aucune colonne vide
+
+26 lignes servies, ids 1-16 et 18-27 (#17 supprimée de longue date), et
+**aucun `net_cash_flow: null`** sur les 17 ordres. Le repli de `#76` existe
+donc, en production, sans rien à replier — ce qui est exactement l'état visé :
+le chemin de secours est couvert par un test et par aucune donnée.
+
+#### Ce que cette vérification NE prouve pas
+
+Que le repli fonctionne en production. Il n'y a plus une seule ligne pour
+l'exercer, et c'est heureux ; sa seule preuve reste
+`test_a_row_without_the_column_still_falls_back_and_is_counted`, sur la fixture
+du 2026-08-22. C'est précisément pour cela qu'elle n'a pas été supprimée.
+
+**#76 est vérifiée.** Le XIRR servi vient du relevé Revolut, ligne à ligne.

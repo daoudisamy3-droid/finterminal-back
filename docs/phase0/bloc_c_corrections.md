@@ -1964,3 +1964,175 @@ Daoudi. Après lui, la chaîne du bloc C est close, et les deux dettes du §7.5 
 plus la scorie `xirr_window_days` du §7.11 — passent dans une PR **hors
 chaîne**, la seconde dette étant **priorité 1 et bloquante pour la PR 19
 front**.
+
+---
+
+### 7.13 #71 — vérifiée en production, et le bloc C est CLOS
+
+```
+#71  state=MERGED   mergedAt=2026-08-23T13:09:38Z   mergeCommit=c1b80bf3
+main 7414659 -> c1b80bf  "feat(portfolio): cash calculé, gardé null (#71)"
+PR ouvertes restantes : 0
+```
+
+**Déploiement prouvé au premier appel** : `shape_version` **v7 → `"v8"`**. Le
+polling du §7.0 était armé pour 10 minutes ; il n'a pas servi. Rien à en
+conclure sur Railway — `#68` avait mis plus d'un relevé, `#71` moins d'un ; le
+polling reste la seule façon de le savoir sans deviner.
+
+#### Le bloc cash, tel qu'il est servi
+
+```
+totals.cash_eur                   null
+totals.cash_unavailable_reason    "unrepresentable_movements"
+totals.cash_diagnostics
+  computed_eur                    -9.176959512544252
+  deposits_eur                    180.71205917380962      (deposits_count 5)
+  purchases_eur                   335.91729125562154
+  sales_eur                       144.99444653731416
+  dividends_eur                   1.0338260319535013
+  pockets_native                  {"EUR": 43.8500007787, "USD": -64.6186097597}
+  unrepresentable_movements       ["WITHDRAWAL", "CURRENCY_CONVERSION"]
+  note                            "Solde CALCULÉ depuis les transactions, servi
+                                   `null` tant que des mouvements réels ne sont
+                                   pas représentables […] Mesuré au 2026-08-22 :
+                                   calculé -9,18 EUR contre 115,91 USD
+                                   (99,25 EUR) réellement en compte, soit
+                                   108,43 EUR d'écart. Un type WITHDRAWAL seul
+                                   ÉLOIGNERAIT le calcul de la réalité : les
+                                   deux retraits réels du 16/07 valent
+                                   -52,53 EUR."
+```
+
+**`cash_eur` est `null`**, et la raison est **nommée** plutôt que sous-entendue.
+Mieux : `unrepresentable_movements` expose **la constante qui tient la porte**,
+pas seulement son effet. Un lecteur de l'API sait donc quels deux mouvements
+manquent, sans lire le dépôt — et le jour où le tuple se videra, le payload le
+dira de lui-même.
+
+**Ce qui est affirmatif dans ce bloc, et ce qui ne l'est pas.** Aucun champ ne
+prétend être le solde : le seul qui le serait, `cash_eur`, vaut `null`. Les
+chiffres de `cash_diagnostics` sont des **sommes de ce que la base contient**
+— versements, achats, ventes, dividendes, poches — et `computed_eur` porte son
+statut dans son nom et dans la `note`. Le garde-fou est structurel plutôt que
+typographique : le solde calculé est **négatif**, et un négatif ne se confond
+pas avec un solde de compte. C'est ce que le module dit de lui-même — « le
+négatif, lui, se voit ».
+
+#### Les six chiffres, recalculés HORS CODE
+
+Aucune fonction du dépôt appelée ; les 26 transactions relues depuis
+`portfolio_transactions` et les sommes refaites à la main.
+
+```
+                       recalculé                servi
+depots_eur        180.7120591738         180.71205917380962      identique
+achats_eur        335.9172912556         335.91729125562154      identique
+ventes_eur        144.9944465373         144.99444653731416      identique
+dividendes_eur      1.0338260320           1.0338260319535013    identique
+computed_eur       -9.176959512544        -9.176959512544252     identique
+deposits_count      5                      5
+poches natives    {'EUR': 43.8500007787, 'USD': -64.6186097597}  identiques
+```
+
+**Les frais sont dans les achats et déduits des ventes**, et ce n'est pas une
+supposition : refait sans eux, `achats_eur` vaut **327.9380524315**, soit
+exactement le `totals.gross_invested_eur` servi par ailleurs
+(`327.93805243152605`). Les deux blocs partagent donc la même définition du
+brut, et le solde compte bien la friction qui a réellement quitté la poche.
+
+**Un piège à ne pas « corriger » : les poches ne se rapprochent pas de
+`computed_eur` au spot.**
+
+```
+43,8500 EUR + (-64,6186 USD / 1,167815) = -11,482916 EUR
+computed_eur                             =  -9,176960 EUR
+                                            ----------
+                                            2,305956 EUR
+```
+
+Ces 2,31 € ne sont pas une incohérence : `computed_eur` convertit **chaque
+ligne à SON taux historique**, `pockets_native` **ne convertit rien**. Deux
+questions différentes, comme le fixing ECB de `/risk` et le spot de `/summary`.
+Vouloir les faire coïncider reviendrait à revaloriser des mouvements passés au
+change d'aujourd'hui — et à détruire précisément la vue qui rend visible que
+c'est la **poche USD** qui est trouée.
+
+#### Contrôle négatif : rien d'autre n'a bougé entre v7 et v8
+
+Le contrôle est **valide sans réserve**, et pour une raison datable : le
+2026-08-23 est un **dimanche**. Les quatre lignes sont horodatées à la clôture
+du vendredi 21/08 (`price_priced_at` identiques à la seconde près), le change
+est gelé sur le même instantané (`1.167815`, `fx_as_of
+2026-08-21T21:29:29+00:00`). **Zéro dérive attendue** : tout écart aurait été
+imputable à `#71` et à rien d'autre.
+
+| champ | §7.3 / §7.7 | servi en v8 | écart |
+|---|---|---|---|
+| `fees_eur` | `11.989266922825076` | `11.989266922825076` | **0** |
+| `fees_by_currency` | `{"USD": 10.43…, "EUR": 3}` | idem | **0** |
+| `gross_invested_eur` | `327.93805243152605` | idem | **0** |
+| `fees_pct_of_gross_invested` | `0.036559547859510606` | idem | **0** |
+| `fees_pct_of_total_pnl` | `0.3720818727885083` | idem | **0** |
+| `orders` / `orders_with_fees` | 17 / 12 | 17 / 12 | **0** |
+| `fees_worst_order.ratio` | `38.29503829503829` | idem | **0** |
+| `currency_exposure` EUR / USD | `0.17375393728090008` / `0.8262460627191` | idem | **0** |
+| `concentration.hhi` | `0.2719545237794008` | idem | **0** |
+| `concentration.effective_lines` | `3.6770853674460735` | idem | **0** |
+| `concentration.max_weight` | `0.3726982503122689` | idem | **0** |
+| `dividends_reconciliation` | 5 / 4 / 0 / 1 | 5 / 4 / 0 / 1 | **0** |
+| `pending_gross_by_currency` | `{"USD": 1.1429554976999998}` | idem | **0** |
+| RIO / EOG / AIXA / VOXR `recorded_pct_of_gross` | `0.9782…` `0.8277…` `0.7323…` `0.7238…` | idem | **0** |
+| `xirr` | `0.4681546284117072` (§7.11) | idem | **0** |
+
+**Aucun écart, sur aucun champ.** Le relevé v7 du §7.11 — pris le même jour,
+quelques heures plus tôt — est byte pour byte celui de v8, aux **trois clés
+ajoutées** près : `cash_eur`, `cash_unavailable_reason`, `cash_diagnostics`.
+`#71` n'a rien déplacé de ce que le bloc C avait déjà posé.
+
+Un mot sur `age_days` du `pending` RIO : **9** au §7.7 comme ici. Le
+détachement du 2026-08-14 a bien 9 jours au 23/08 — le compteur suit le
+calendrier, il ne s'est pas figé avec le prix.
+
+#### `portfolio_transactions` — 26 lignes, quatre quantités
+
+```
+26 transactions servies, ids inchangés
+RIO    0.54168507
+AIXA   1.00136051
+EOG    0.37901706
+TMDX   0.9975679
+unpriced_lines  0
+```
+
+#### Le bloc C est clos
+
+Sept PR, dans l'ordre, toutes mergées et toutes vérifiées en production :
+
+| PR | objet | forme | vérifiée |
+|---|---|---|---|
+| `#72` | garde-fou base de prod dans les tests | — | §7.2 |
+| `#66` | frais, exposition devise, concentration | v4 → v5 | §7.3 |
+| `#67` | XIRR | v5 → v6 | §7.5 |
+| `#68` | dividendes, rapprochement et `null` honnête | v6 → v7 | §7.7 |
+| `#69` | historique de valeur | — | §7.9 |
+| `#70` | benchmark DCA flux pour flux | — | §7.11 |
+| `#71` | cash calculé, gardé `null` | v7 → **v8** | **§7.13** |
+
+Le compteur d'outils MCP a bougé **39 → 40 → 41** et s'arrête là : `#71`
+n'ajoute aucun outil, elle enrichit `portfolio_summary`.
+
+**Ce qui reste, hors chaîne**, dans une PR séparée :
+
+1. Les **deux dettes du §7.5**, la seconde étant **priorité 1 et bloquante pour
+   la PR 19 front**.
+2. La **scorie `xirr_window_days`** du §7.11 : le 4ᵉ `caveat` de
+   `/portfolio/benchmark` renvoie à un nom de champ qui n'existe que dans
+   `/portfolio/summary`.
+
+Et le chantier que `#71` a chiffré sans le traiter : **les 108,43 € d'écart de
+trésorerie**, dont le terme dominant n'est pas le retrait mais la **conversion
+de devise interne au courtier** — environ 219 $ d'entrées non enregistrées sur
+la seule poche USD. Ajouter un type `WITHDRAWAL` seul éloignerait le calcul de
+la réalité au lieu de l'en rapprocher ; c'est mesuré, et c'est la raison pour
+laquelle `cash_eur` reste `null`.

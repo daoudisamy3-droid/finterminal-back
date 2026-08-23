@@ -461,4 +461,4 @@ def test_the_shape_version_moved_because_the_shape_did():
     # v5 quand ce fichier est né ; le bloc C la fait avancer PR par PR, et
     # c'est le propos du bump : deux formes différentes ne portent pas le même
     # numéro. Le test suit, il ne fige pas.
-    assert _summary()["shape_version"] == "v7"
+    assert _summary()["shape_version"] == "v8"

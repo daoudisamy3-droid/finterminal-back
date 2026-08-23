@@ -33,6 +33,7 @@ from app.services.dividend_reconciliation import (
 )
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.config_portfolio import PORTFOLIO_BENCHMARK
+from app.services.portfolio_cash import compute_cash
 from app.services.portfolio_benchmark import (
     BENCHMARK_SHAPE_VERSION,
     compare as compare_to_benchmark,
@@ -98,7 +99,10 @@ logger = logging.getLogger(__name__)
 # et de `dividends_reconciliation`. C'est un changement de CONTRAT sur un champ
 # existant, pas seulement un ajout : un consommateur qui faisait
 # `dividends_native > 0` doit désormais tester la présence.
-SUMMARY_SHAPE_VERSION = "v7"
+# v8 : `cash_eur` (toujours `null` à ce stade), `cash_unavailable_reason` et
+# `cash_diagnostics`. Le champ existe pour que le front cesse de croire qu'il
+# n'y a rien à dire, et le diagnostic pour que l'écart soit chiffré.
+SUMMARY_SHAPE_VERSION = "v8"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -1053,6 +1057,12 @@ class PortfolioService:
         # qui ne distribue pas, et une liste de tout ce qui va bien n'apprend
         # rien. Il reste lisible ligne par ligne dans `dividends_status`.
         _ = STATUS_NONE_DETACHED
+
+        # Liquidités : CALCULÉES, chiffrées, et servies `null`. Le calcul n'est
+        # pas là pour être affiché — il est là pour que l'écart avec le relevé
+        # réel soit mesurable au lieu d'être soupçonné. Mesuré au 2026-08-22 :
+        # -9,18 € calculés contre 99,25 € réellement en compte.
+        totals.update(compute_cash(transactions))
 
         totals["currency_exposure"] = compute_currency_exposure(open_positions)
         totals["concentration"] = compute_concentration(open_positions)

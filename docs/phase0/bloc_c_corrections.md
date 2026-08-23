@@ -1563,3 +1563,404 @@ tests/test_portfolio_benchmark_network.py::test_the_module_would_refuse_the_penc
 `#70` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#71`.
 Les deux dettes du §7.5 attendent une PR **hors chaîne** après `#71`, la
 seconde étant **priorité 1 et bloquante pour la PR 19 front**.
+
+---
+
+### 7.11 #70 — vérifiée en production
+
+Appelée le **2026-08-23** via l'outil MCP `portfolio_benchmark`, sur la
+production. `main` porte les six merges de la chaîne (`#72`, `#66`, `#67`,
+`#68`, `#69`, `#70`) ; le compteur d'outils MCP est bien à **41**.
+
+#### Le payload servi, valeurs réelles
+
+```
+shape_version            v1
+base_currency            EUR
+method                   same_cash_flows_same_dates
+price_series             close_total_return
+benchmark_symbol         ISDW.L
+benchmark_currency       USD
+benchmark_name           iShares MSCI World Islamic UCITS ETF USD
+valuation_date           2026-08-23
+window_days              173
+annualized               true
+horizon_warning          true      (horizon_warning_below_days 365)
+cash_flows               21
+amounts_reconstructed    21
+amounts_without_net_cash_flow  4
+
+portfolio.xirr           0.4681546284117072      soit  46,8155 %
+portfolio.final_value_eur          217.21106417798978
+portfolio.first_cash_flow          2026-03-03
+portfolio.window_days              173
+
+benchmark.xirr           0.37872443365471364     soit  37,8724 %
+benchmark.final_value_eur          212.43565234301056
+benchmark.units                    3.5788450095724316
+benchmark.first_price_native       59.021053314208984
+benchmark.last_price_native        69.31999969482422
+
+delta_annualized_pt      8.943019475699355
+delta_value_eur          4.775411834979224
+```
+
+**Le champ s'appelle `benchmark_symbol`, pas `benchmark_ticker`.** Sa valeur est
+bien `ISDW.L`, la ligne LSE en USD — le piège du jumeau en pence reste écarté,
+et les 3 tests `network` du §7.10 le verrouillent contre la source.
+
+#### `close_total_return` : le rétro-ajustement est VISIBLE dans le payload
+
+Le §21.5 de `phase0_portefeuille.md` mesurait le premier cours à **59,31 USD** ;
+le payload sert **59,0210533**. Ce n'est pas une divergence, c'est la signature
+de la série choisie :
+
+```
+59.021053 / 59.31 = 0.995128
+dividende ISDW.L ex-2026-05-21 = 0.3174 USD   (dernier detachement de la fenetre)
+cours implicite avant detachement = 0.3174 / (1 - 0.995128) = 65.15 USD
+```
+
+Un cours d'ISDW.L à ~65 USD à la mi-mai est exactement ce que sert la série
+(clôture du 2026-07-21 : 65,59). **La barre du 03/03 est donc la barre brute
+rétro-ajustée du détachement du 21/05** — la seule distribution tombée dans la
+fenêtre. `price_series: "close_total_return"` n'est pas une étiquette, il se
+vérifie sur le premier point.
+
+#### L'écart avec les +11,31 pt de la PR : −2,37 pt, ENTIÈREMENT daté
+
+Recalculé hors code sur les 21 flux, en ne changeant qu'une variable à la fois :
+
+```
+A  21/08, 171 j, valeurs du §21.5   ptf 47,7033 %   bmk 36,3952 %   +11,3080 pt
+B  21/08, 171 j, bmk d'aujourd'hui  ptf 47,7033 %   bmk 38,5722 %    +9,1310 pt
+C  23/08, 173 j, SERVI              ptf 46,8155 %   bmk 37,8724 %    +8,9430 pt
+
+A -> B   une seance ISDW.L de plus        -2,1770 pt
+B -> C   fenetre 171 -> 173 jours         -0,1880 pt
+                                          --------
+                                          -2,3650 pt
+```
+
+**A reproduit le §21.5 au centième** (47,70 / 36,40 / +11,31). Les deux causes
+sont nommées et vérifiables :
+
+1. **Une séance de benchmark en plus.** Le §21.5 a été mesuré le 21/08 alors que
+   la dernière clôture ISDW.L disponible était encore celle du **20/08** — le
+   même retard d'un jour que le §21.4 signalait déjà sur AIXA.DE et ISDW.L.
+   `ticker_ohlcv` le confirme à la décimale :
+
+   ```
+   2026-08-20   Close 68.94000244140625     <- les 68,94 du §21.5
+   2026-08-21   Close 69.31999969482422     <- le last_price_native servi
+   ```
+
+   Soit **+0,551 %** sur le seul benchmark, qui vaut **−2,18 pt** de delta.
+
+2. **La fenêtre s'allonge de 2 jours calendaires alors que rien ne cote.** Le
+   2026-08-23 est un **dimanche** : la dernière clôture reste celle du vendredi
+   21/08 des deux côtés, mais `valuation_date` avance. Les deux taux sont
+   réannualisés sur 173 jours au lieu de 171 ; le portefeuille perd 0,89 pt, le
+   benchmark 0,70 pt, le delta **−0,19 pt**.
+
+C'est la démonstration en acte du `horizon_warning` : **deux jours de calendrier
+et une séance d'ETF déplacent le chiffre le plus décisionnel du rapport de
+2,4 points.** À 173 jours, l'annualisation amplifie des deux côtés.
+
+Le rang, lui, ne bouge pas : le portefeuille reste **devant**, et devant malgré
+les trois asymétries.
+
+#### Les trois asymétries, telles que le payload les nomme
+
+`caveats` en porte quatre : les trois asymétries, puis l'avertissement
+d'annualisation.
+
+1. « Le benchmark ne paie **AUCUN frais de courtage** ; le portefeuille en a payé
+   **11,99 € sur 327,94 € achetés bruts (3,66 %)**. Un DCA réel sur ETF paierait
+   les siens. » — recoupé sur `portfolio_summary` du même appel :
+   `fees_eur: 11.989266922825076`, `gross_invested_eur: 327.93805243152605`,
+   `fees_pct_of_gross_invested: 0.036559547859510606`. Les trois chiffres du
+   texte sont ceux de la mesure, pas des constantes recopiées.
+2. « Les distributions du benchmark sont réinvesties **BRUTES** ; celles du
+   portefeuille sont encaissées **NETTES** de retenue à la source. » — recoupé
+   sur `dividends_reconciliation` : AIXA `recorded_pct_of_gross: 0.7323`, soit
+   les 1 − 26,375 % allemands ; EOG 0,8277 ; VOXR 0,7239.
+3. « La simulation **suppose** que les mêmes montants auraient été versés aux
+   mêmes dates sur un autre support. C'est une hypothèse, pas une mesure. »
+
+Et le quatrième : « Le taux est **ANNUALISÉ** : sur une fenêtre courte,
+l'annualisation amplifie des deux côtés. À lire avec `xirr_window_days`. »
+
+**Une scorie de nommage, non bloquante :** ce dernier renvoie à
+`xirr_window_days`, qui est le nom du champ dans `/portfolio/summary`. Dans CE
+payload le champ s'appelle `window_days` (et `portfolio.window_days`). La
+description de l'outil MCP, elle, dit correctement « À lire avec
+`portfolio.window_days` ». Un lecteur qui cherche `xirr_window_days` dans la
+réponse du benchmark ne le trouvera pas. À corriger avec les deux dettes du
+§7.5, dans la PR hors chaîne.
+
+#### L'invariant : les flux du benchmark SONT les flux du XIRR portefeuille
+
+Vérifié **hors code** — aucune fonction du dépôt appelée, les 26 transactions
+relues depuis `portfolio_transactions` et les flux reconstruits à la main.
+
+```
+transactions servies        26
+versements (DEPOSIT) ecartes 5     somme 180,71 EUR
+flux retenus                21     <- cash_flows: 21, amounts_reconstructed: 21
+sans net_cash_flow           4     <- amounts_without_net_cash_flow: 4
+premier flux        2026-03-03     <- first_cash_flow
+dernier flux        2026-08-16
+
+somme des flux            -189,889019 EUR
+  dont sorties (achats)   -336,886345 EUR   (327,938 bruts + 8,948 de frais d'achat)
+  dont entrees            +146,997327 EUR
+```
+
+Le compte et la somme concordent, mais **ils ne suffisent pas** : deux listes de
+21 flux de même somme peuvent porter des dates différentes. Le contrôle qui
+tranche est le NPV — on injecte MA liste de flux, aux dates que J'AI lues, et on
+l'évalue au taux que le payload sert. Si le taux servi annule ma liste, c'est
+qu'il a été calculé sur elle :
+
+```
+NPV(mes 21 flux + 217,21106417798978 au 23/08) au taux portefeuille servi
+    = +1,80e-16      (0 attendu)
+NPV(mes 21 flux + 212,43565234301056 au 23/08) au taux benchmark   servi
+    = -2,41e-14      (0 attendu)
+```
+
+Et en re-résolvant les deux taux nous-mêmes, par bissection sur la même liste :
+
+```
+XIRR portefeuille recalcule   0,4681546284   servi 0,4681546284
+XIRR benchmark    recalcule   0,3787244337   servi 0,3787244337
+delta             recalcule   8,943019 pt    servi 8,943019 pt
+delta valeur      recalcule   4,775412 EUR   servi 4,775412 EUR
+```
+
+**Mêmes dates, mêmes montants EUR, un seul terme qui change : la valeur
+terminale.** C'est exactement ce que la PR promet — `portfolio_cash_flows` est
+appelée une fois et sert les deux côtés. Le contrôle le prouve depuis
+l'extérieur, sans jamais l'importer.
+
+Recoupement croisé sur les deux payloads servis dans le même appel :
+
+```
+                              /summary                    /benchmark
+xirr                          0.4681546284117072          0.4681546284117072
+window_days                   173                         173
+first_cash_flow               2026-03-03                  2026-03-03
+amounts_reconstructed         21                          21
+amounts_without_net_cash_flow 4                           4
+valeur terminale EUR          217.21106417798978          217.21106417798978
+```
+
+`/summary` annonce `xirr_cash_flows: 22` et `/benchmark` `cash_flows: 21` : le
+premier compte la valeur terminale dans les flux, le second non. **Ce n'est pas
+une divergence de liste** — les 21 flux d'ordres sont identiques des deux côtés,
+comme le NPV vient de l'établir ; seule la convention de comptage diffère.
+
+#### `portfolio_transactions` — 26 lignes, quantités conformes
+
+```
+26 transactions servies
+RIO    0.54168507
+AIXA   1.00136051
+EOG    0.37901706
+TMDX   0.9975679
+unpriced_lines  0
+```
+
+Les quatre quantités attendues sont servies au chiffre près. `split_adjusted`
+est `false` sur les quatre lignes ouvertes et `true` sur CRWD (clôturée) — le
+plan de splits s'applique là où il doit, et nulle part ailleurs.
+
+#### Suite
+
+`#70` est **vérifiée en production**. `#71` est ouverte sur
+`feat/portfolio-benchmark` et attend son reciblage sur `main` par Daoudi, puis
+le protocole du §7.0. Les deux dettes du §7.5 — plus la scorie
+`xirr_window_days` relevée ci-dessus — attendent une PR **hors chaîne** après
+`#71`.
+
+---
+
+### 7.12 #71 — remise à niveau selon le protocole §7.0, PAS mergée
+
+**Étape 1, le reciblage** — fait par Daoudi avant cette passe :
+
+```
+gh -R daoudisamy3-droid/finterminal-back pr edit 71 --base main
+-> https://github.com/daoudisamy3-droid/finterminal-back/pull/71
+```
+
+**Précondition, établie AVANT toute résolution :** `tree(origin/main)` et
+`tree(feat/portfolio-benchmark)` sont **le même objet**, **0 fichier
+différent** — la même précondition qu'au §7.10, revérifiée après le merge de
+`#70`.
+
+```
+tree(origin/main)                 48141724e0a48dc88e004365f3e3856aee98100e   7414659
+tree(feat/portfolio-benchmark)    48141724e0a48dc88e004365f3e3856aee98100e   d3d3de5
+git diff --stat origin/main origin/feat/portfolio-benchmark  ->  0 ligne
+```
+
+`main` porte les six merges de la chaîne :
+`322cad9 #72` -> `3ded476 #66` -> `3836255 #67` -> `c231d65 #68` ->
+`fd22db2 #69` -> `7414659 #70`.
+
+#### Le merge, et ses 4 conflits
+
+Base de divergence : `6d3daad`, le merge de `#65` — la même qu'au §7.10.
+
+```
+git merge origin/main --no-commit --no-ff
+  -> 4 fichiers en conflit
+     app/services/portfolio_service.py     UU
+     docs/phase0/phase0_portefeuille.md    UU
+     tests/test_portfolio_fees.py          AA
+     tests/test_portfolio_xirr.py          AA
+```
+
+Quatre et non dix : `#71` ne touche ni `app/mcp_tools_data.py`, ni les trois
+fichiers de test qui portent le compteur d'outils MCP. **`#71` n'ajoute aucun
+outil** — le compteur reste à **41**, et c'est la raison pour laquelle six
+fichiers de moins se heurtent.
+
+**Trois fichiers ont fusionné tout seuls, et ils viennent de `main`** :
+
+```
+README.md                          +32     (#66)
+tests/test_universe_endpoints.py  +179 -3  (#72, le garde-fou base de prod)
+docs/phase0/bloc_c_corrections.md +1565    (ajoute -- ce document)
+```
+
+**Aucun des trois n'a été touché par la branche depuis la base**, ce qui est le
+contrôle qui autorise à les prendre tels quels :
+
+```
+git diff --numstat 6d3daad 311ef05 -- README.md                          -> 0 ligne
+git diff --numstat 6d3daad 311ef05 -- tests/test_universe_endpoints.py   -> 0 ligne
+git diff --numstat 6d3daad 311ef05 -- docs/phase0/bloc_c_corrections.md  -> 0 ligne
+```
+
+Les 3 retraits sur `test_universe_endpoints.py` sont donc **ceux de `#72`**,
+déjà mergés et déjà journalisés au §7.2 ; ce merge-ci n'en retire aucun.
+
+**Le cas de `bloc_c_corrections.md` mérite d'être nommé** : ce fichier
+**n'existe pas** sur la branche `#71`, qui a divergé avant sa création. Il
+arrive donc en **ajout franc**, sans conflit — et la question « `--ours`
+va-t-il perdre les §7.9 et §7.10 ? » ne se pose jamais. Sur `#70` elle se
+posait, et c'est le contrôle `git diff origin/main:<f> <branche-precedente>:<f>`
+qui y répondait.
+
+#### La résolution, et sa justification fichier par fichier
+
+Avant de choisir `--ours`, chaque fichier en conflit a été comparé aux deux
+côtés. **Aucun n'a `main` en avance** : dans les quatre cas la branche vaut
+`main` **plus** ses propres lignes.
+
+| fichier | branche vs `main` |
+|---|---|
+| `app/services/portfolio_service.py` | +11 −1 |
+| `docs/phase0/phase0_portefeuille.md` | +89 |
+| `tests/test_portfolio_fees.py` | +1 −1 |
+| `tests/test_portfolio_xirr.py` | +1 −1 |
+
+```
+git checkout --ours -- (les 4)
+conflits restants : 0     marqueurs residuels : 0
+```
+
+#### Diffstat vs `origin/main` après résolution
+
+```
+ app/services/portfolio_cash.py     | 207 +++++++++++++++++++++
+ app/services/portfolio_service.py  |  12 +-
+ docs/phase0/phase0_portefeuille.md |  89 ++++++++++
+ tests/test_portfolio_cash.py       | 356 +++++++++++++++++++++++++++++++++++++
+ tests/test_portfolio_fees.py       |   2 +-
+ tests/test_portfolio_xirr.py       |   2 +-
+ 6 files changed, 665 insertions(+), 3 deletions(-)
+```
+
+Ce diffstat est celui de l'arbre **résolu**, avant l'ajout des §7.11 et §7.12 à
+ce document.
+
+#### Les 3 retraits, tous expliqués
+
+Contrairement aux 16 de `#70`, `#71` n'en porte que **3**, et ils sont **le même
+retrait, écrit trois fois** : la version de forme de `/summary`, appariée ligne
+pour ligne à son remplacement.
+
+```
+app/services/portfolio_service.py
+-SUMMARY_SHAPE_VERSION = "v7"
++# v8 : `cash_eur` (toujours `null` a ce stade), `cash_unavailable_reason` et
++# `cash_diagnostics`. Le champ existe pour que le front cesse de croire qu'il
++# n'y a rien a dire, et le diagnostic pour que l'ecart soit chiffre.
++SUMMARY_SHAPE_VERSION = "v8"
+
+tests/test_portfolio_fees.py
+-    assert _summary()["shape_version"] == "v7"
++    assert _summary()["shape_version"] == "v8"
+
+tests/test_portfolio_xirr.py
+-    assert _summary()["shape_version"] == "v7"
++    assert _summary()["shape_version"] == "v8"
+```
+
+Les 11 autres lignes de `portfolio_service.py` sont **des ajouts purs** :
+l'import de `compute_cash`, le commentaire qui dit pourquoi le calcul existe
+alors que le champ sort à `null`, et l'appel `totals.update(compute_cash(...))`.
+`phase0_portefeuille.md`, `portfolio_cash.py` et `test_portfolio_cash.py` sont
+en ajout intégral, **0 retrait**.
+
+**3 = 1 + 1 + 1.** Aucun retrait n'est un contenu perdu.
+
+#### Suite complète : aucun test perdu
+
+```
+1109 passed, 53 skipped, 10 deselected, 6 warnings in 226.33s (0:03:46)
+```
+
+Attendu **1 095 + 14** :
+
+- **1 095** est le compte de la branche `#70` après merge (§7.10), et celui de
+  `main` aujourd'hui ;
+- **14** est exactement le nombre de tests que `tests/test_portfolio_cash.py`
+  ajoute — `pytest --collect-only` le confirme : `14 tests collected`.
+
+**1 095 + 14 = 1 109.** Compte exact, aucun test perdu. Les 53 skips sont
+inchangés. Les 10 `deselected` de `-m "not network"` le sont aussi : `#71`
+n'ajoute **aucun** test réseau, contrairement à `#70` qui en apportait 3.
+
+Les 52 erreurs de setup de `test_universe_endpoints.py` décrites dans
+`CLAUDE.md` **n'apparaissent plus** : c'est le garde-fou de `#72`, arrivé sur
+cette branche par ce merge, qui les a remplacées par des skips.
+
+**Note d'environnement, pour la session suivante :** `pytest` n'est pas installé
+dans le Python global de ce poste ; la suite tourne depuis `.venv`
+(`.venv/Scripts/python.exe -m pytest`, Python 3.13.14, pytest 9.1.1) — le même
+interpréteur que celui du §7.10. Lancer `python -m pytest` à la racine rend
+`No module named pytest`, ce qui n'est pas un échec de la suite.
+
+#### Ce que `#71` livre, et ce qu'elle ne livre pas
+
+`cash_eur` est **toujours `null`**, et la garde est la constante
+`UNREPRESENTABLE_MOVEMENTS`, jamais un `None` écrit en dur. Le calcul existe
+pourtant : il tourne, il est chiffré, et il sert son diagnostic. Mesuré au
+2026-08-22 et repris dans le commentaire du code : **−9,18 € calculés contre
+99,25 € réellement en compte**. C'est tout le propos — le calcul n'est pas là
+pour être affiché, il est là pour que l'écart soit **mesurable** au lieu d'être
+soupçonné. Le jour où les mouvements manquants seront saisissables, c'est cet
+écart-là qui devra tomber à zéro avant que le champ ne s'ouvre.
+
+#### Suite
+
+`#71` est **remise à niveau, poussée, et PAS mergée**. Elle attend le merge de
+Daoudi. Après lui, la chaîne du bloc C est close, et les deux dettes du §7.5 —
+plus la scorie `xirr_window_days` du §7.11 — passent dans une PR **hors
+chaîne**, la seconde dette étant **priorité 1 et bloquante pour la PR 19
+front**.

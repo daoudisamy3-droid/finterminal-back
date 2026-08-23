@@ -2869,3 +2869,185 @@ séparément finiraient par mentir tous les deux.
   sur `/history`.
 - **Elle ne débloque pas à elle seule la PR 19 front.** Elle ferme l'item 1 ;
   les items 2 à 5 étaient déjà servis par `v2` et par `/summary`.
+
+---
+
+### 9.11 #74 — vérifiée en production, et la PR 19 front est débloquée
+
+```
+#74  state=MERGED   mergedAt=2026-08-23T15:19:29Z   mergeCommit=5f8de983
+main b0d14ce -> 5f8de98  "feat(portfolio): the benchmark serves its curve, not only its bounds (#74)"
+PR ouvertes restantes : 0
+```
+
+**Déploiement prouvé par le détecteur de forme** : `portfolio_benchmark` passe
+**v2 → `"v3"`**. Un premier appel juste après le merge servait encore `"v2"` sans
+`points` — le décalage est celui du déploiement Railway, pas un doute sur la
+livraison.
+
+#### La courbe, et ses bornes
+
+```
+shape_version              "v3"
+sessions                   123
+calendar_rule              "union"
+fx_source                  "yfinance"
+fx_rule                    "backward_lookup"
+fx_max_staleness_days      0
+carried_forward_points     3
+points sans valeur         0
+```
+
+Les cinq champs de datation demandés sont **tous présents**, et
+`fx_max_staleness_days` vaut `0` — un fait mesuré (« un taux a servi, et il
+était du jour même »), à ne pas confondre avec le `null` d'un portefeuille
+intégralement en euros.
+
+**Le premier point**, collé tel quel :
+
+```json
+{"date": "2026-03-03", "value_eur": 71.74320867311131,
+ "units": 1.4218655113682415, "carried_forward": false}
+```
+
+**Le dernier point contre le chiffre déjà servi à côté de lui :**
+
+```
+dernier point .value_eur     212.43565234301056
+benchmark.final_value_eur    212.43565234301056
+égalité stricte              True         <- au bit, pas seulement sous 1e-9
+dernier point .units         3.5788450095724316
+benchmark.units              3.5788450095724316   <- identiques
+```
+
+L'invariant tient donc en production comme il tient dans la suite : par
+construction, parce que `build_series` et `simulate` partagent `_close_at`.
+
+#### Les trois points reportés, et l'écart avec la fixture
+
+```
+2026-04-06   lundi de Pâques            LSE fermé, XETRA et NYSE ouverts
+2026-05-04   Early May Bank Holiday     LSE fermé, XETRA et NYSE ouverts
+2026-05-25   Spring Bank Holiday        LSE fermé, XETRA et NYSE ouverts
+```
+
+Exactement les trois séances que la Phase 0 §9.2 avait mesurées à la main, avant
+tout code.
+
+**La suite compte 4 et la production 3, et l'écart s'explique par une date.** La
+fixture `closes_2026_08_21.json` s'arrête à la clôture ISDW.L du **20/08
+(68,94)** ; son point terminal du 21/08 est donc lui-même reporté, et entre dans
+le compte. La production dispose de la clôture du **21/08 (69,32)** — celle que
+`last_price_native` sert — donc son point terminal est coté et n'est pas
+compté. `3 + 1 = 4` : les deux comptes disent la même chose sur deux jeux de
+données qui ne s'arrêtent pas au même jour. C'est le même décalage que le §8.11
+avait déjà relevé entre les deux deltas, et le §9.6 l'annonçait.
+
+#### Sondage — un point recalculé HORS CODE
+
+`2026-06-15`, recalculé depuis `yfinance` et les 21 flux réécrits à la main,
+sans importer un seul module du dépôt :
+
+```
+cours ISDW.L 2026-06-15   68.05000305175781   (daté du 15/06, non reporté)
+change EUR/USD            1.1603081226348877  (daté du 15/06)
+
+unités recalculées        3.1078482286409432
+unités servies            3.1078482286409432
+valeur recalculée         182.26975862511068
+valeur servie             182.26975862511068
+
+écart relatif             0.000e+00           (cible < 1e-9)
+```
+
+**Nul au bit.** Neuf autres points échantillonnés — le premier, le dernier, les
+trois reportés, le 16/03, et le triplet 04–05–06/08 qui encadre le pic — sont
+comparés à la série mesurée en Phase 0 : **pire écart relatif `0.000e+00`** sur
+les dix.
+
+Le triplet mérite d'être écrit, parce que c'est lui qui justifie de servir
+`units` par point :
+
+| date | `value_eur` | `units` |
+|---|---|---|
+| 2026-08-04 | 182,912836 | 3,106319 |
+| 2026-08-05 | **247,774114** | **4,211403** |
+| 2026-08-06 | 210,529582 | 3,583453 |
+
+`+35 %` puis `−15 %` en deux séances, sans qu'aucun cours ne fasse cela : le
+05/08 le portefeuille achète TMDX et le benchmark simulé achète la même somme de
+parts ; le 06/08 deux ventes VOXR les revendent. Sans le compte de parts, ces
+deux marches se liraient comme du marché.
+
+#### Contrôle négatif — les champs de v2, contre le relevé §8.11
+
+**26 valeurs comparées, 0 écart.** Elles couvrent les 20 clés racine de v2, les
+deux blocs `portfolio` et `benchmark` étant dépliés :
+
+| champ | valeur | contre §8.11 |
+|---|---|---|
+| `portfolio.xirr` | `0.4770327117617491` | **0** |
+| `portfolio.final_value_eur` | `217.21106417798978` | **0** |
+| `portfolio.xirr_window_days` / `first_cash_flow` | `171` / `2026-03-03` | **0** |
+| `benchmark.xirr` | `0.3857222681969922` | **0** |
+| `benchmark.final_value_eur` | `212.43565234301056` | **0** |
+| `benchmark.units` | `3.5788450095724316` | **0** |
+| `benchmark.first_price_native` | `59.021053314208984` | **0** |
+| `benchmark.last_price_native` | `69.31999969482422` | **0** |
+| `delta_annualized_pt` | `9.131044356475693` | **0** |
+| `delta_value_eur` | `4.775411834979224` | **0** |
+| `valuation_date` / `xirr_window_days` | `2026-08-21` / `171` | **0** |
+| `cash_flows` / `amounts_without_net_cash_flow` | `21` / `4` | **0** |
+| `horizon_warning` / `horizon_warning_below_days` | `true` / `365` | **0** |
+| `annualized` / `base_currency` | `true` / `EUR` | **0** |
+| `method` / `price_series` | `same_cash_flows_same_dates` / `close_total_return` | **0** |
+| `benchmark_symbol` / `_currency` / `_name` | `ISDW.L` / `USD` / iShares… | **0** |
+| `caveats` | 4 entrées | **0** |
+| les deux `xirr_unavailable_reason` | `null` | **0** |
+
+`delta_annualized_pt` vaut toujours **9,1310 pt** et `delta_value_eur` toujours
+**4,78 €**. La courbe n'a rien déplacé de ce qu'elle est censée seulement
+décrire — c'est la définition d'un ajout pur, et c'est le contrôle qui la
+prouve sur les données réelles et plus seulement sur les doubles.
+
+#### `portfolio_transactions` — la source de vérité n'a pas bougé
+
+**26 lignes**, dont 5 `DEPOSIT` écartés des flux : 21 flux, ce que
+`cash_flows` annonce.
+
+**Les quatre quantités** que le XIRR et la simulation reconstruisent, parce que
+`net_cash_flow` y vaut `null` — les quatre que `amounts_without_net_cash_flow`
+compte :
+
+```
+#16  2026-08-05  BUY   TMDX  quantity 0.9975679    x 74.01  - 1.15 de frais
+#18  2026-06-08  BUY   VOXR  quantity 3.93700787   x  5.08
+#21  2026-08-06  SELL  VOXR  quantity 9.2024156    x  4.88  - 1.15
+#22  2026-08-06  SELL  VOXR  quantity 0.007        x  4.29  - 1.15
+```
+
+L'achat TMDX est la plus grosse ligne du portefeuille : lire `net_cash_flow` au
+lieu de reconstruire l'aurait fait disparaître des flux, et avec lui le saut du
+05/08 dans la courbe qu'on vient de vérifier.
+
+#### Ce que cela débloque
+
+L'item 1 de la **PR 19 front** — la courbe benchmark superposée à celle de
+`/portfolio/history`, même échelle EUR — est servi. Les deux séries portent
+**les mêmes 123 dates**, par identité et non par coïncidence : `/benchmark` lit
+le calendrier de `/history` au lieu de le reconstruire.
+
+Le front n'a plus aucun calcul à faire : chaque point porte sa valeur, son
+compte de parts et son drapeau de report.
+
+**La PR 19 front est débloquée.**
+
+#### Ce qu'il reste, et qui n'est pas de cette PR
+
+- **Un échec de test réseau, antérieur et étranger.**
+  `test_risk_network.py::test_live_risk_payload_serves_both_blocks` assère
+  `shape_version == "v1"` sur `/portfolio/risk` quand la production sert
+  `"v4"`. Vérifié en worktree : **il échoue à l'identique sur `main` avant
+  cette PR**. À traiter séparément.
+- **La première dette du §7.5** reste ouverte, ainsi que les **108,43 €**
+  d'écart de trésorerie chiffrés par `#71`.

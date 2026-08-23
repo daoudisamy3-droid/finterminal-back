@@ -18,13 +18,16 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from app.services.risk import (
+    ACCOUNT_CURRENCY,
     ANNUALIZATION_FACTOR,
     MIN_SESSIONS_GARCH,
     MIN_SESSIONS_PORTFOLIO,
     PORTFOLIO_SHAPE_VERSION,
     RiskService,
     _last_fixing_on_or_before,
+    annualized_volatility_pct,
     build_cache_key,
+    convert_to_eur,
     convert_to_usd,
     covariance_block,
     fit_garch,
@@ -555,9 +558,9 @@ def test_the_shape_bump_is_what_protects_the_seven_day_cache():
     « bumper quand la version protège un cache », pas « bumper à chaque
     champ ».
     """
-    assert PORTFOLIO_SHAPE_VERSION == "v4"
+    assert PORTFOLIO_SHAPE_VERSION == "v5"
     positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
-    assert "V4" in build_cache_key(positions, date(2026, 8, 19)).split(":")
+    assert "V5" in build_cache_key(positions, date(2026, 8, 19)).split(":")
 
 
 def test_a_fixing_later_than_the_reference_session_is_never_named():
@@ -606,3 +609,308 @@ def test_no_rates_at_all_gives_null_not_a_crash():
     """Portefeuille 100 % USD : aucun taux chargé, donc rien à dater."""
     assert _last_fixing_on_or_before(None, date(2026, 8, 19)) is None
     assert _last_fixing_on_or_before({}, date(2026, 8, 19)) is None
+
+
+# --- La devise de COMPTE : ce qu'un porteur en euros a réellement vécu -------
+
+
+def test_the_account_conversion_divides_where_the_usd_one_multiplies():
+    """Miroir exact : `close_eur = close_usd / taux`, sur le PRIX.
+
+    Le taux ECB est en USD par EUR. Le contrôle porte sur une séance précise
+    plutôt que sur une volatilité : une erreur de SENS (multiplier au lieu de
+    diviser) ne se verrait pas sur un écart-type, qui resterait du même ordre
+    de grandeur.
+    """
+    closes = _closes("closes_EOG.json")
+    rates = _rates()
+    converted, _ = convert_to_eur(closes, "USD", rates)
+
+    day = min(converted)
+    assert converted[day] == pytest.approx(closes[day] / rates[day.isoformat()])
+    # Et le sens inverse redonne le prix de départ.
+    back, _ = convert_to_usd(
+        {day: converted[day]}, "EUR", {day.isoformat(): rates[day.isoformat()]}
+    )
+    assert back[day] == pytest.approx(closes[day])
+
+
+def test_a_euro_line_is_left_literally_untouched_by_the_account_conversion():
+    """Pas « à 1e-12 près » : les mêmes valeurs, sans aucune arithmétique.
+
+    C'est ce qui rend le contrôle AIXA plus bas EXACT. Une conversion qui
+    multiplierait par 1,0 rendrait des valeurs égales à l'affichage et
+    différentes au dernier bit sur certaines séances.
+    """
+    closes = _closes("closes_AIXA_DE.json")
+
+    assert convert_to_eur(closes, "EUR", _rates()) == (closes, [])
+    # Et sans aucun taux non plus : une ligne en euros n'a pas besoin de l'ECB.
+    assert convert_to_eur(closes, "EUR", None) == (closes, [])
+
+
+def test_the_sessions_lost_to_the_account_conversion_change_side():
+    """12 séances sur la ligne USD, 0 sur la ligne XETRA.
+
+    Mesuré en Phase 0 sur les 4 lignes réelles : ce sont exactement les jours
+    ouvrés du NYSE où TARGET est fermé — lundi de Pâques, 1er mai,
+    26 décembre. Jusqu'ici c'était la ligne XETRA qui payait la conversion
+    dollar et les lignes USD qui ne payaient rien ; en euros c'est l'inverse.
+    Le coût change de CÔTÉ, pas de nature.
+    """
+    converted, missing_usd = convert_to_eur(_closes("closes_EOG.json"), "USD", _rates())
+    _, missing_eur = convert_to_eur(_closes("closes_AIXA_DE.json"), "EUR", _rates())
+
+    assert len(missing_usd) == 12
+    assert missing_eur == []
+    # Aucun week-end : ce sont bien des séances ouvrées sans fixing.
+    assert all(d.weekday() < 5 for d in missing_usd)
+    # Et elles sont ABSENTES de la série, ni interpolées ni reportées.
+    assert not (set(missing_usd) & set(converted))
+
+
+def test_a_session_without_a_fixing_is_never_carried_forward_in_a_dispersion():
+    """`backward_lookup` est la règle de `/portfolio/history`, PAS celle-ci.
+
+    Reporter le taux de la veille fabriquerait un rendement de change
+    exactement nul une séance où le marché a bougé, puis un rendement double
+    le lendemain. Le test monte cette variante fautive pour la comparer : elle
+    porte 12 observations de PLUS, et ce sont celles qui n'ont pas eu lieu.
+    """
+    closes = _closes("closes_EOG.json")
+    rates = _rates()
+    served, missing = convert_to_eur(closes, "USD", rates)
+
+    carried, last = {}, None
+    for day in sorted(closes):
+        last = rates.get(day.isoformat(), last)
+        if last:
+            carried[day] = closes[day] / last
+
+    assert len(carried) - len(served) == len(missing) == 12
+    assert missing[0] in carried and missing[0] not in served
+
+
+def test_each_line_serves_two_views_and_never_the_dollar_one():
+    """`native` et `eur`, pas de troisième — et aucun `fx_contribution`.
+
+    Arbitrage de `pr20_phase0.md` §7 : la vue dollar par ligne est égale à
+    `native` sur toute ligne déjà en dollars — trois sur quatre du
+    portefeuille réel — et sur la quatrième elle ne répond à la question de
+    personne. Quant à la contribution du change, elle n'est pas additive : la
+    quadrature se trompe de +1,55 point sur RIO, davantage que l'effet qu'elle
+    prétend décomposer.
+    """
+    payload = _assembled()
+    for row in payload["positions"]:
+        assert set(row["volatility_annualized_pct"]) == {"native", "eur"}
+        assert set(row["volatility_sessions"]) == {"native", "eur"}
+    assert "fx_contribution" not in json.dumps(payload)
+
+
+def test_the_measured_volatilities_of_both_views():
+    """Les deux vues sur les fixtures figées. Chiffres MESURÉS, pas choisis.
+
+    Mêmes quantités que les huit chiffres de `pr20_phase0.md` §2, calculées
+    ici sur la fenêtre des fixtures — qui s'arrête au 2026-08-19 — et non sur
+    la fenêtre glissante de la mesure en ligne. Les nombres diffèrent donc de
+    celle-ci, et c'est voulu : un test hors ligne ne peut pas épingler une
+    fenêtre qui bouge à chaque séance.
+    """
+    rows = {row["ticker"]: row for row in _assembled()["positions"]}
+
+    eog = rows["EOG"]["volatility_annualized_pct"]
+    assert eog["native"] == pytest.approx(32.791957051526396, abs=1e-9)
+    assert eog["eur"] == pytest.approx(33.538284378161215, abs=1e-9)
+    assert rows["EOG"]["volatility_sessions"] == {"native": 1253, "eur": 1241}
+    assert rows["EOG"]["fx_sessions_dropped_eur"] == 12
+    # La ligne USD monte en euros ICI — mais le signe n'est pas une règle :
+    # mesuré en Phase 0, RIO BAISSE de 0,57 point sur la même conversion.
+    assert eog["eur"] > eog["native"]
+
+    aixa = rows["AIXA"]["volatility_annualized_pct"]
+    assert aixa["native"] == pytest.approx(52.13934500141014, abs=1e-9)
+    assert rows["AIXA"]["volatility_sessions"] == {"native": 1272, "eur": 1272}
+    assert rows["AIXA"]["fx_sessions_dropped_eur"] == 0
+
+
+def test_the_euro_line_is_IDENTICAL_in_both_views_and_that_is_the_control():
+    """AIXA : `eur == native` au bit, pas à la tolérance près.
+
+    C'est LE contrôle de la méthode. La ligne cote en euros et le porteur
+    compte en euros : si les deux vues différaient d'un chiffre, la conversion
+    ferait quelque chose là où elle ne doit rien faire.
+
+    Le contrôle SYMÉTRIQUE montre le défaut que la PR referme : la même ligne
+    est mesurée en dollars par `portfolio`, donc avec l'EUR/USD dedans.
+    Mesuré en Phase 0 sur la fenêtre en ligne, 53,3386 % servi contre
+    52,0101 % vécu — 1,33 point d'EUR/USD affiché sur une ligne en euros à un
+    porteur en euros.
+    """
+    payload = _assembled()
+    views = next(
+        r for r in payload["positions"] if r["ticker"] == "AIXA"
+    )["volatility_annualized_pct"]
+
+    assert views["eur"] == views["native"]
+    assert views["eur"] - views["native"] == 0.0
+
+    usd_annualized = payload["portfolio"]["volatility_daily_pct_by_ticker"][
+        "AIXA"
+    ] * math.sqrt(ANNUALIZATION_FACTOR)
+    assert usd_annualized > views["native"]
+    assert usd_annualized != pytest.approx(views["native"], abs=1e-6)
+
+
+def test_the_volatility_helper_matches_the_covariance_blocks_own_convention():
+    """`ddof=1` et `√252`, sinon les deux chiffres ne se liraient pas ensemble.
+
+    Le test compare le helper au BLOC plutôt qu'à une constante : un
+    changement de convention dans l'un casse alors la comparaison, au lieu de
+    laisser deux nombres diverger en silence.
+    """
+    returns = _usd_returns()
+    block = covariance_block(returns, {"EOG": 0.5, "AIXA": 0.5}, ["EOG", "AIXA"])
+    sessions = intersect_sessions(returns, ["EOG", "AIXA"])
+    restricted = {d: returns["EOG"][d] for d in sessions}
+
+    from_block = block["volatility_daily_pct_by_ticker"]["EOG"] * math.sqrt(
+        ANNUALIZATION_FACTOR
+    )
+    assert annualized_volatility_pct(restricted) == pytest.approx(from_block, abs=1e-9)
+
+
+def test_the_volatility_helper_refuses_to_measure_below_two_observations():
+    """Une observation n'a pas de dispersion. `None`, jamais `0.0`."""
+    assert annualized_volatility_pct({}) is None
+    assert annualized_volatility_pct({date(2026, 8, 19): 0.01}) is None
+
+
+# --- Le second bloc de covariance, en devise de compte ----------------------
+
+
+def test_the_euro_portfolio_block_is_not_a_rescaling_of_the_dollar_one():
+    """Même fonction, autre série — et la MATRICE bouge, pas que l'échelle.
+
+    C'est ce qui justifie un second bloc plutôt qu'un facteur appliqué au
+    premier : sur les fixtures, la corrélation EOG/AIXA passe de +0,0038 à
+    −0,0248, donc change de SIGNE. Sur les 4 lignes réelles (Phase 0 §6.3),
+    RIO/AIXA passe de +0,2220 à +0,1705.
+    """
+    payload = _assembled()
+    usd, eur = payload["portfolio"], payload["portfolio_eur"]
+
+    assert usd["volatility"]["annualized_pct"] == pytest.approx(
+        30.132310614709645, abs=1e-9
+    )
+    assert eur["volatility"]["annualized_pct"] == pytest.approx(
+        29.476403585608423, abs=1e-9
+    )
+    assert usd["correlation"][0][1] == pytest.approx(0.003829050220421826, abs=1e-12)
+    assert eur["correlation"][0][1] == pytest.approx(-0.02481661973532173, abs=1e-12)
+    # Le signe change : aucun facteur d'échelle ne fait ça.
+    assert usd["correlation"][0][1] > 0 > eur["correlation"][0][1]
+
+
+def test_both_covariance_blocks_carry_the_same_shape():
+    """Qui sait lire `portfolio` sait lire `portfolio_eur`, sans rien apprendre."""
+    payload = _assembled()
+    assert set(payload["portfolio"]) == set(payload["portfolio_eur"])
+    assert payload["portfolio"]["tickers"] == payload["portfolio_eur"]["tickers"]
+    assert payload["portfolio_eur"]["degraded_reason"] is None
+
+
+def test_the_weights_move_only_when_the_two_lines_close_on_different_days():
+    """`weight_eur` est servi à part parce qu'il n'est PAS toujours `weight`.
+
+    Sur les 4 lignes réelles (Phase 0 §6.3), les deux jeux de poids sont
+    identiques aux six décimales — un fixing unique divise numérateur et
+    dénominateur, l'invariance est exacte. Il aurait été tentant d'en conclure
+    qu'un seul champ suffisait.
+
+    **Les fixtures le réfutent, et c'est le cas qu'il fallait tester.** EOG
+    clôture au 2026-08-19, AIXA au 2026-08-18 : deux fixings, donc deux jeux
+    de poids. Un jour férié d'un seul côté suffit à produire l'écart, et il
+    vaut ici 0,06 point.
+
+    Ce que le test vérifie n'est donc pas une égalité mais l'ARITHMÉTIQUE qui
+    la rompt : le rapport des deux rapports de poids vaut exactement le
+    rapport des deux fixings.
+    """
+    payload = _assembled()
+    rows = {row["ticker"]: row for row in payload["positions"]}
+    rates = _rates()
+
+    assert rows["EOG"]["last_session"] != rows["AIXA"]["last_session"]
+    assert sum(r["weight_eur"] for r in payload["positions"]) == pytest.approx(1.0)
+    assert sum(r["weight"] for r in payload["positions"]) == pytest.approx(1.0)
+
+    ratio_eur = rows["EOG"]["weight_eur"] / rows["AIXA"]["weight_eur"]
+    ratio_usd = rows["EOG"]["weight"] / rows["AIXA"]["weight"]
+    expected = (
+        rates[rows["AIXA"]["last_session"]] / rates[rows["EOG"]["last_session"]]
+    )
+    assert ratio_eur / ratio_usd == pytest.approx(expected, rel=1e-12)
+
+    # L'écart est réel et lisible, pas un dernier bit.
+    assert abs(rows["EOG"]["weight_eur"] - rows["EOG"]["weight"]) > 1e-4
+
+
+def test_the_payload_names_which_currency_measures_what():
+    """`base_currency` MESURE, `account_currency` est celle du PORTEUR.
+
+    Servir la première sans nommer la seconde est ce qui a fait afficher
+    53,34 % sur une ligne en euros à un porteur en euros. `garch_measured_in`
+    dit la dette dans le payload, pas seulement en commentaire.
+    """
+    payload = _assembled()
+    assert payload["base_currency"] == "USD"
+    assert payload["account_currency"] == ACCOUNT_CURRENCY == "EUR"
+    assert payload["garch_measured_in"] == "USD"
+
+
+def test_a_degraded_line_carries_the_new_fields_as_null_never_absent():
+    """Aucun champ partiel, aucun `0` de complaisance."""
+    service = RiskService(cache=FakeCache(), yfinance=None, ecb=None)
+    payload = service._assemble(
+        [
+            {"ticker": "EOG", "currency": "USD", "quantity_held": 0.379},
+            {"ticker": "AIXA", "currency": "EUR", "quantity_held": 1.0},
+        ],
+        ["EOG", "AIXA.DE"],
+        [_closes("closes_EOG.json"), None],
+        _rates(),
+        date(2026, 8, 19),
+    )
+    dead = next(r for r in payload["positions"] if r["ticker"] == "AIXA")
+    assert dead["degraded_reason"] == "source_unavailable"
+    assert dead["volatility_annualized_pct"] == {"native": None, "eur": None}
+    assert dead["volatility_sessions"] == {"native": None, "eur": None}
+    assert dead["fx_sessions_dropped_eur"] is None
+    assert dead["weight_eur"] is None
+
+
+def test_a_line_dropped_from_one_block_is_dropped_from_the_other():
+    """L'ORDRE de la garde, verrouillé : une ligne EUR sans fixing sort des DEUX.
+
+    `convert_to_eur` rend une ligne en euros telle quelle, même sans aucun
+    taux : elle serait donc parfaitement mesurable côté euro alors qu'elle est
+    `fx_unavailable` côté dollar. La laisser entrer dans le seul bloc euro lui
+    donnerait un poids de 0 — elle n'a pas de valeur de marché — et surtout
+    RÉTRÉCIRAIT l'intersection des séances pour toutes les autres lignes.
+    """
+    service = RiskService(cache=FakeCache(), yfinance=None, ecb=None)
+    payload = service._assemble(
+        [
+            {"ticker": "EOG", "currency": "USD", "quantity_held": 0.379},
+            {"ticker": "AIXA", "currency": "EUR", "quantity_held": 1.0},
+        ],
+        ["EOG", "AIXA.DE"],
+        [_closes("closes_EOG.json"), _closes("closes_AIXA_DE.json")],
+        None,  # aucun taux : la ligne EUR n'est pas convertible en dollars
+        date(2026, 8, 19),
+    )
+    aixa = next(r for r in payload["positions"] if r["ticker"] == "AIXA")
+    assert aixa["degraded_reason"] == "fx_unavailable"
+    assert payload["portfolio_eur"]["tickers"] in (None, ["EOG"])
+    assert payload["portfolio"]["tickers"] in (None, ["EOG"])

@@ -1,6 +1,6 @@
 """Les 15 outils hors ticker : portefeuille, macro, marchés, screener.
 
-Ils complètent le périmètre v1 à **39 outils**, chiffre arrêté au §10 du
+Ils complètent le périmètre v1 à **40 outils**, chiffre arrêté au §10 du
 rapport de Phase 0 : 43 GET moins quatre exclusions parmi eux — `/`,
 `/health`, `/ticker/{symbol}/all` et `/portfolio/transactions/{tx_id}`.
 
@@ -29,22 +29,29 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_fifteen_tools_are_registered(tools: dict):
-    assert len(tools) == 15
+def test_exactly_sixteen_tools_are_registered(tools: dict):
+    """15 à l'origine, 16 depuis `portfolio_history`.
+
+    Le compteur est épinglé à la main, et c'est voulu : générer les outils
+    depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
+    personne l'ait décidé.
+    """
+    assert len(tools) == 16
 
 
-def test_the_v1_scope_is_complete_at_thirty_nine_tools():
-    """Le chiffre du §10 du rapport, atteint et verrouillé.
+def test_the_v1_scope_is_complete_at_forty_tools():
+    """Le chiffre du §10 du rapport, atteint, puis avancé d'un cran.
 
     43 GET, moins `/`, `/health`, `/ticker/{symbol}/all` et
-    `/portfolio/transactions/{tx_id}`.
+    `/portfolio/transactions/{tx_id}` -> 39. Plus `/portfolio/history`, qui
+    n'existait pas quand le périmètre a été arrêté : **40**.
     """
     from app.mcp_server import build_server
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 39
-    assert len(set(names)) == 39, "deux outils portent le même nom"
+    assert len(names) == 40
+    assert len(set(names)) == 40, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

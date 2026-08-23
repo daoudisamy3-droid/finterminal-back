@@ -551,6 +551,31 @@ async def get_summary(
     return await service.get_portfolio_summary(db)
 
 
+@router.get("/history")
+async def get_history(
+    db: AsyncSession = Depends(get_db),
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Courbe de valeur du portefeuille en EUR, une valeur par séance.
+
+    Reconstruite depuis `transactions` à chaque appel : quantité détenue ce
+    jour-là × clôture du jour ÷ change du jour. Rien n'est stocké.
+
+    **200 avec `points: []` et une raison**, jamais 404 ni 503 : un portefeuille
+    sans transaction n'a pas de courbe, et ce n'est ni une ressource absente ni
+    une panne. Une ligne dont la source est muette sort dans `silent_sources`
+    et dans les `unpriced_lines` des points concernés — la courbe vit, amputée
+    et le disant.
+
+    Trois choix nommés dans le payload plutôt que déduits :
+    `calendar_rule: "union"` (contre l'intersection de `/portfolio/risk`),
+    `stale_price_policy: "carry_forward"` avec son plafond, et
+    `price_series: "close_split_adjusted_only"` — les clôtures sont ajustées
+    des splits et PAS des dividendes.
+    """
+    return await service.get_portfolio_history(db)
+
+
 # `response_model=None` est OBLIGATOIRE ici, et l'oubli ne se voit pas en
 # relecture : FastAPI construit le modèle de réponse depuis l'annotation de
 # retour AU MOMENT D'ENREGISTRER LA ROUTE, donc à l'import du module. Un

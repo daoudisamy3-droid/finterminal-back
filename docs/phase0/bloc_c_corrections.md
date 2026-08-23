@@ -1060,7 +1060,8 @@ qu'il a fallu rebâtir faute de colonne », ce qui est l'autre champ. Garder
 **`xirr_amounts_without_net_cash_flow`** (= **4**), seul à dire quelque chose :
 que la politique est NÉCESSAIRE.
 
-**Dette 2 — `xirr_valuation_date` doit être la date des PRIX SERVIS.** Elle vaut
+**Dette 2 — PRIORITÉ 1, à corriger AVANT la PR 19 front.**
+`xirr_valuation_date` doit être la date des PRIX SERVIS. Elle vaut
 `"2026-08-22"`, la date calendaire de l'appel, alors que la valeur terminale
 qu'elle date est faite de clôtures du **2026-08-21** (`price_priced_at`
 `2026-08-21T20:00:02Z` sur RIO, EOG, TMDX ; `15:35:43Z` sur AIXA). Le payload
@@ -1076,6 +1077,26 @@ Correctif attendu : `valuation_date` prise sur la dernière séance close plutô
 que sur `datetime.now(timezone.utc).date()`, ou à défaut sur le plus récent
 `price_priced_at` des lignes valorisées. Conséquence à assumer : le XIRR cesse
 de bouger entre deux appels d'une même journée — ce qui est le but.
+
+**Ce qui l'a promue en priorité 1 : le taux dérive de lui-même, et ça se
+mesure.** Trois relevés de la même production, sur des prix qui n'ont PAS bougé
+d'un centime — `price_priced_at` reste `2026-08-21T20:00:02Z` sur les trois :
+
+```
+2026-08-22 23:23 UTC   xirr 0.47255282885086747   window 172   valuation_date 2026-08-22
+2026-08-23 00:06 UTC   xirr 0.4681546284117072    window 173   valuation_date 2026-08-23
+2026-08-23 00:12 UTC   xirr 0.4681546284117072    window 173   valuation_date 2026-08-23
+```
+
+**−0,88 point en deux passages de minuit**, sans qu'aucun marché n'ouvre et
+sans qu'aucune transaction ne soit saisie. Le taux perd ~0,44 pt par nuit tant
+que la place est fermée : c'est un chiffre qui bouge pour une raison qui n'est
+pas financière.
+
+**D'où l'urgence : la PR 19 front veut faire du delta annualisé le KPI du
+hero.** Un KPI qui glisse chaque nuit sur une donnée figée est pire qu'absent —
+il apprend au lecteur à ne pas le croire. **Cette dette se corrige avant la
+PR 19**, pas après.
 
 ### 7.6 #68 — remise à niveau selon le protocole §7.0, PAS mergée
 
@@ -1127,8 +1148,126 @@ tester. C'est le changement de contrat que la PR annonce.
 1 046 étant le compte de la branche avant merge, 3 les tests de garde apportés
 par #72. **Aucun test perdu.**
 
+### 7.7 #68 — mergée, déployée, vérifiée
+
+```
+#68  state=MERGED   mergedAt=2026-08-23T00:05:45Z   mergeCommit=c231d650
+main 38362550 -> c231d650  "feat(portfolio): dividendes — rapprochement et null honnête (#68)"
+app/services/dividend_reconciliation.py présent dans main ; 7 branches conservées
+```
+
+**Déploiement prouvé** : `shape_version` **v6 → `"v7"`**. Il a pris un peu plus
+longtemps que les précédents — encore `v6` à 58 s après le merge, `v7` au relevé
+suivant. Le polling du §7.0 sert exactement à ça : un `/health` à 200 ne dit
+rien du build servi.
+
+**Vue portefeuille du rapprochement, telle que servie :**
+
+```
+totals.dividends_reconciliation
+  detachments 5 · matched 4 · missing 0 · pending 1
+  lines_with_missing        []
+  lines_unresolved          []
+  missing_gross_by_currency {}
+  pending_gross_by_currency {"USD": 1.1429554976999998}
+  payment_window_days       60
+  dividends_status_values   4 clés     detachment_status_values  3 clés
+```
+
+**Les quatre taux de retenue, servis en production**, tous conformes à la
+mesure de la PR :
+
+| ligne | `recorded_pct_of_gross` | | `payment_lag_days` |
+|---|---|---|---|
+| RIO | `0.9782306623436777` | 97,8 % | 41 |
+| EOG | `0.8277344829704457` | 82,8 % | 30 |
+| AIXA | `0.7323369815465693` | 73,2 % | 5 |
+| VOXR | `0.7238968199748382` | 72,4 % | 15 |
+
+Les décalages de paiement confirment en production ce que la PR mesurait : une
+fenêtre de ±10 jours aurait déclaré **trois lignes sur quatre** manquantes.
+
+**Le `pending` de RIO, le cas nommé en revue :**
+
+```
+ex_date 2026-08-14 · status "pending" · gross_due_native 1.1429554976999998
+age_days 9 · recorded_native null · matched_transaction_id null
+```
+
+`age_days` vaut 9 et non les 7 des tests : le détachement a vieilli de deux
+jours, il reste sous les 60. **La ligne RIO reste `recorded`** — un détachement
+en attente ne fait pas basculer la ligne entière, et c'est ce que le test
+verrouillait.
+
+**Le `null` à quatre états, en conditions réelles.** TMDX, CRWD et NVO sortent
+`none_detached` avec `dividends_native: 0` — un **fait mesuré** contre le
+calendrier de l'émetteur, pas un défaut. **Aucune ligne** en
+`unrecorded_detachment` ni en `unknown` : la saisie est complète et la source a
+répondu.
+
+**VOXR clôturée porte `quantity_held: 9.2094156`** au détachement du 30/06,
+donc le renfort du 08/06 est bien compté : `gross_due_native` **0,138141234** et
+non les 0,0791 du §6.2. La correction annoncée dans la PR tient en production.
+
+### 7.8 #69 — remise à niveau selon le protocole §7.0, PAS mergée
+
+**Précondition, établie avant toute résolution :** `tree(origin/main)` et
+`tree(feat/portfolio-dividends)` sont **le même objet** — `622c25b2…`,
+**0 fichier différent**.
+
+```
+git merge origin/main --no-commit --no-ff
+  -> 2 fichiers en conflit
+     app/services/portfolio_service.py    main == branche #68 : IDENTIQUE
+     docs/phase0/phase0_portefeuille.md   main == branche #68 : IDENTIQUE
+git checkout --ours -- (les 2)
+conflits restants : 0     marqueurs résiduels : 0
+```
+
+**Diffstat vs `origin/main` après résolution — ZÉRO retrait cette fois :**
+
+```
+ app/services/portfolio_service.py  | 129 +++++++++++++++++++++++++++++++++++++
+ docs/phase0/phase0_portefeuille.md |  86 +++++++++++++++++++++++++
+ 2 files changed, 215 insertions(+)
+```
+
+```
+129   0   app/services/portfolio_service.py
+ 86   0   docs/phase0/phase0_portefeuille.md
+```
+
+**Aucun retrait à expliquer** : #69 n'écrase aucune ligne de #68. C'est
+cohérent avec sa nature — la courbe de valeur **ajoute** une méthode et un
+endpoint sans toucher au calcul du résumé, là où #67 (bump de version) et #68
+(contrat `null` sur `dividends_native`) modifiaient des lignes existantes.
+
+**Ce que #69 apporte au total, vu de `main` :**
+
+```
+ app/services/portfolio_history.py               | 375 ++++  (nouveau)
+ app/services/portfolio_service.py               | 129 ++
+ app/services/fx.py                              |  52 ++    (série de change quotidienne)
+ app/services/yfinance_service.py                |  35 +-    (auto_adjust)
+ app/routes/portfolio.py                         |  25 +     (GET /portfolio/history)
+ app/mcp_tools_data.py                           |  35 +-    (outil portfolio_history)
+ tests/test_portfolio_history.py                 | 656 ++++
+ tests/fixtures/portfolio/closes_2026_08_21.json |   1 +
+ tests/test_mcp_*.py, test_oauth_discovery_door  |  32 +-    (compteur 39 -> 40)
+ docs/phase0/phase0_portefeuille.md              |  86 ++
+ 13 fichiers, 1 411 insertions, 15 suppressions
+```
+
+Le compteur d'outils MCP est bien à **40** (`assert len(names) == 40`), épinglé
+à la main dans les trois fichiers de test — la règle du dépôt, qui interdit de
+générer les outils depuis l'OpenAPI.
+
+**Suite complète : 1 073 passed, 53 skipped, 0 erreur.** Attendu **1 070 + 3** —
+1 070 étant le compte de la branche avant merge, 3 les tests de garde apportés
+par #72. **Aucun test perdu.**
+
 #### Suite
 
-`#68` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#69`,
-`#70` et `#71`. Les deux dettes du §7.5 attendent une PR **hors chaîne**, après
-`#71`.
+`#69` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#70`
+et `#71`. Les deux dettes du §7.5 attendent une PR **hors chaîne** après `#71`,
+la seconde étant **priorité 1 et bloquante pour la PR 19 front**.

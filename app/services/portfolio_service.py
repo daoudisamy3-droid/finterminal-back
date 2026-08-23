@@ -32,8 +32,21 @@ from app.services.dividend_reconciliation import (
     reconcile_ticker,
 )
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
+from app.services.portfolio_history import (
+    CALENDAR_RULE,
+    FX_RULE,
+    HISTORY_SHAPE_VERSION,
+    MAX_CARRY_FORWARD_DAYS,
+    PRICE_SERIES,
+    REASON_NO_PRICE_SERIES,
+    STALE_PRICE_POLICY,
+    build_history,
+    parse_closes,
+    period_covering,
+)
 from app.services.portfolio_engine import (
     SplitMap,
+    _as_date,
     compute_fee_summary,
     compute_positions,
     parse_splits,
@@ -386,6 +399,122 @@ class PortfolioService:
                 "market_state": market_state,
             }
         return {**empty, "market_state": market_state}
+
+    async def _load_close_series(
+        self, ticker: str, period: str
+    ) -> dict[Any, float] | None:
+        """Clôtures d'une ligne, NON ajustées des dividendes. `None` si muette.
+
+        Ne lève jamais : une ligne sans série sort non valorisée sur les points
+        où elle est détenue, et le payload le dit (`unpriced_lines`). Une
+        exception ferait tomber la courbe entière pour une ligne.
+        """
+        symbol = resolve_quote_ticker(ticker)
+        try:
+            rows = await self.yfinance.get_history(
+                symbol, period=period, interval="1d", auto_adjust=False
+            )
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Historique %s indisponible : %s", symbol, e)
+            return None
+        return parse_closes(rows)
+
+    async def get_portfolio_history(
+        self, db: AsyncSession, *, until: date | None = None
+    ) -> dict[str, Any]:
+        """Courbe de valeur en EUR, une valeur par séance depuis le 1er ordre.
+
+        Le coût est borné par la PREMIÈRE TRANSACTION, pas par la profondeur
+        des séries : une ligne cotée depuis 1981 (NVO, 11 420 séances) est
+        demandée sur la période qui couvre la fenêtre du portefeuille, jamais
+        sur `max`. Mesuré en Phase 0 : 7 appels, 1,10 s à froid.
+
+        `until` n'existe que pour figer le dernier jour dans un test.
+        """
+        as_of = until or datetime.now(timezone.utc).date()
+        transactions = await self._load_transactions(db)
+        orders = [
+            tx
+            for tx in transactions
+            if str(tx.get("transaction_type", "")).upper() in ("BUY", "SELL")
+        ]
+        base: dict[str, Any] = {
+            "base_currency": "EUR",
+            "shape_version": HISTORY_SHAPE_VERSION,
+            "calendar_rule": CALENDAR_RULE,
+            "stale_price_policy": STALE_PRICE_POLICY,
+            "max_carry_forward_days": MAX_CARRY_FORWARD_DAYS,
+            "price_series": PRICE_SERIES,
+            "fx_source": FX_SOURCE_YFINANCE,
+            # La règle de change et son ancienneté mesurée, à la RACINE et
+            # toujours présentes — y compris quand la courbe est vide. Un champ
+            # qui apparaît et disparaît selon le cas force le consommateur à
+            # tester sa présence avant de tester sa valeur, et c'est là que
+            # naissent les `?? 0`.
+            #
+            # « data age always visible » : `/summary` porte `fx_as_of`,
+            # `/risk` porte `fx_as_of` borné par sa séance de référence. Ici la
+            # courbe a un taux PAR POINT, donc pas un instant unique à nommer —
+            # le pire écart est ce qui en tient lieu.
+            "fx_rule": FX_RULE,
+            "fx_max_staleness_days": None,
+            "note": (
+                "Courbe de VALEUR, pas de performance : elle monte quand on "
+                "verse et descend quand on retire. Le rendement se lit dans "
+                "`totals.xirr` de /portfolio/summary. Les clôtures sont "
+                "ajustées des SPLITS et pas des DIVIDENDES — la série ajustée "
+                "des dividendes passe sous les prix réellement payés (mesuré : "
+                "RIO à 88,88 contre 93,37 le 2026-03-05). Calendrier UNION "
+                "avec report de la dernière clôture connue : /portfolio/risk "
+                "intersecte au contraire, parce qu'un rendement n'existe pas "
+                "sans ses deux bornes."
+            ),
+        }
+        if not orders:
+            return {
+                **base,
+                "points": [],
+                "unavailable_reason": "no_transaction",
+                "sessions": 0,
+            }
+
+        first = min(_as_date(tx["date"]) for tx in orders)
+        period = period_covering((as_of - first).days)
+        tickers = sorted({tx["ticker"] for tx in orders})
+
+        # Splits, séries de prix et série de change en UNE salve. En série, la
+        # collecte coûterait la somme des latences ; ici, la plus longue.
+        splits, fx_series, *series = await asyncio.gather(
+            load_split_map(self.yfinance, tickers),
+            self.fx.get_eurusd_daily_series(period),
+            *(self._load_close_series(ticker, period) for ticker in tickers),
+        )
+
+        closes: dict[str, dict[Any, float]] = {}
+        silent: list[str] = []
+        for ticker, rows in zip(tickers, series):
+            if not rows:
+                silent.append(ticker)
+                continue
+            closes[ticker] = rows
+
+        currencies = {
+            tx["ticker"]: (tx.get("currency") or "EUR").upper() for tx in orders
+        }
+        fx_by_date = {
+            date.fromisoformat(day): rate for day, rate in (fx_series or {}).items()
+        }
+        result = build_history(
+            orders,
+            closes,
+            fx_by_date,
+            splits=splits,
+            currencies=currencies,
+            until=as_of,
+        )
+        if result.get("unavailable_reason") == REASON_NO_PRICE_SERIES:
+            logger.warning("Courbe refusée : aucune série de prix (%s)", tickers)
+        return {**base, **result, "silent_sources": silent, "period_requested": period}
 
     @staticmethod
     def _pct(numerator: float | None, denominator: float | None) -> float | None:

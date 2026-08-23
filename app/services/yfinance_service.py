@@ -289,16 +289,47 @@ class YFinanceService:
         return await self._get_or_fetch(symbol, "quote", "quote", self._info_fetcher(symbol))
 
     async def get_history(
-        self, symbol: str, period: str = "max", interval: str = "1d"
+        self,
+        symbol: str,
+        period: str = "max",
+        interval: str = "1d",
+        *,
+        auto_adjust: bool = True,
     ) -> list[dict[str, Any]]:
+        """Séries OHLCV. `auto_adjust=False` rend le prix RÉELLEMENT COTÉ.
+
+        **Le défaut de yfinance rétro-ajuste les DIVIDENDES**, pas seulement
+        les splits : `Close` y vaut `Adj Close`, c'est-à-dire une série
+        rebasée pour qu'un réinvestissement des coupons donne une performance
+        continue. C'est ce qu'il faut pour un rendement — d'où le défaut
+        inchangé, que `/ticker/{symbol}/ohlcv` et `/portfolio/risk` gardent.
+
+        Ce n'est PAS ce qu'il faut pour une valeur de portefeuille. Mesuré sur
+        RIO au 2026-03-05 : clôture réelle **93,37**, clôture ajustée
+        **88,88**, et le prix de transaction saisi ce jour-là vaut 93,44.
+        Une courbe bâtie sur la série ajustée descend donc sous ce qui a
+        réellement été payé. Effet mesuré sur le portefeuille : **117 points
+        sur 123 déplacés, jusqu'à −4,77 %.**
+
+        Le paramètre entre dans le NAMESPACE DE CACHE, pas seulement dans
+        l'appel : deux séries de contenus différents sous une même clé
+        serviraient l'une pour l'autre selon qui a chauffé le cache en
+        premier. Le namespace historique reste inchangé pour `auto_adjust=True`
+        — les entrées déjà écrites gardent leur sens.
+        """
+
         def _fetch() -> list[dict[str, Any]]:
             ticker = yf.Ticker(symbol, session=self.session)
-            df = ticker.history(period=period, interval=interval)
+            df = ticker.history(
+                period=period, interval=interval, auto_adjust=auto_adjust
+            )
             if df is None or df.empty:
                 raise TickerNotFoundError()
             return _df_to_records(df)
 
         namespace = f"history_{period}_{interval}"
+        if not auto_adjust:
+            namespace += "_raw"
         return await self._get_or_fetch(symbol, namespace, "ohlcv_daily", _fetch)
 
     async def get_financials(

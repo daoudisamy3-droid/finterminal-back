@@ -3231,3 +3231,116 @@ mergée telle quelle, cette PR rend la saisie manuelle inutilisable (422 sur
 chaque ordre). L'ordre est donc celui de la clé partagée, à l'envers de
 l'intuition : **le front envoie le champ d'abord, le back l'exige ensuite.**
 D'où une PR ouverte et non mergée.
+
+### 10.11 #75 — la garde vérifiée EN PRODUCTION, sans écrire une seule ligne
+
+*(Le numéro reprend le créneau de la §9.11, celui du relevé de production ; il
+ne suit pas la §10.8 par accident.)*
+
+```
+#75  state=MERGED   mergedAt=2026-08-23T18:56:32Z   mergeCommit=64a3bc2f
+#44  state=MERGED   mergedAt=2026-08-23T18:04:25Z   (front, 52 minutes plus tôt)
+```
+
+**L'ordre a tenu.** Le front est parti d'abord et a été vérifié sur le bundle
+réellement servi (`assets/index-CLjHOJJ3.js` : la formule de préremplissage, le
+`net_cash_flow:y(n.net_cash_flow)` du payload, et la table de rattachement des
+erreurs par nom de champ). Pendant les 52 minutes qui séparent les deux merges,
+le champ partait déjà et le back ne l'exigeait pas encore : c'est exactement
+l'état intermédiaire que l'inversion aurait rendu impossible.
+
+#### Savoir que le déploiement a basculé — sans rien écrire pour le tester
+
+Le piège de cette vérification-là est circulaire : la sonde qui prouve la garde
+est un `POST`, et **tant que la garde n'est pas en ligne, ce même `POST` écrit
+une transaction** dans la seule table non reconstructible. Il fallait donc un
+signal **en lecture seule**.
+
+C'est `/openapi.json` qui l'a donné : FastAPI y publie le docstring de la
+route, et celui de `create_transaction` a changé avec la PR. Le marqueur
+« `net_cash_flow` absent ou incohérent sur un ordre » est apparu à **19:11**,
+soit ~15 minutes après le merge — deux sondages antérieurs le donnaient encore
+absent, ce qui date la bascule au lieu de la supposer.
+
+**Et le premier contrôle a menti**, dans le sens le plus dangereux — il
+annonçait `False` sur une prod déjà basculée. La cause n'est pas la prod : le
+marqueur accentué passait par un shell en `cp1252`, où le `é` ne survit pas.
+Deux marqueurs **sans accent** (`sur un ordre`, `` net_cash_flow` absent ``) ont
+tranché. Cousin direct de la règle « une vérification ne doit jamais tronquer sa
+propre entrée » de `CLAUDE.md` : ici rien n'était tronqué, c'est
+**l'encodage** du contrôle qui altérait ce qu'il comparait. Un faux négatif
+aurait fait attendre pour rien ; le faux **positif** symétrique aurait envoyé la
+sonde d'écriture sur l'ancien code.
+
+#### Les deux refus, corps complets
+
+Ligne RIO réelle du 2026-03-05 rejouée comme saisie neuve — `0,265625 × 93,44`
+plus `1,16` de frais, donc **−25,98 USD** attendus.
+
+**Sonde 1 — `net_cash_flow` absent.** C'est le corps exact que l'écran de saisie
+envoyait avant #44.
+
+```
+HTTP 422    loc=["body"]    type=value_error
+BUY exige net_cash_flow, le montant réellement débité ou crédité :
+attendu ≈ -25.98 USD (0.265625 × 93.44 + 1.16 de frais)
+```
+
+**Sonde 2 — signe inversé, `+25` sur un achat.**
+
+```
+HTTP 422    loc=["body"]    type=value_error
+BUY exige un net_cash_flow négatif ou nul : un achat décaisse.
+Reçu +25.00 USD, attendu ≈ -25.98 USD (0.265625 × 93.44 + 1.16 de frais)
+```
+
+Le montant attendu est nommé dans les deux, avec son calcul. `loc: ["body"]` est
+confirmé en production — c'est bien la forme que le front de #44 sait
+rattacher à la case, et celle qu'il ne savait pas afficher avant.
+
+#### Rien n'a été créé
+
+```
+transactions          26          (inchangé)
+ids                   1..16, 18..27   (inchangé, pas de 17)
+net_cash_flow nuls    16, 18, 21, 22  (les quatre, inchangés)
+dernier created_at    2026-08-22T12:17:54Z   (la veille : aucune écriture ce jour)
+```
+
+Deux `POST` émis, **zéro ligne créée** : la validation pydantic refuse avant que
+la session ne soit ouverte. Ce sont les deux seules écritures tentées contre la
+production sur tout ce chantier, et les deux ont été refusées.
+
+#### Contrôle négatif — `/summary` ne bouge pas d'un chiffre
+
+```
+shape_version                        v9
+xirr                                 0.4770327117617491      (47,7033 %)
+xirr_amounts_without_net_cash_flow   4
+current_value_eur                    217,21106417798978
+invested_eur                         185,93937180426474
+total_pnl_eur                        32,22212045153779
+```
+
+**Les quatre reconstructions sont toujours servies, et c'est voulu.** La garde
+vaut pour les écritures futures ; elle n'a pas touché l'existant, et
+`xirr_amounts_without_net_cash_flow` continue d'annoncer **4** — le compteur
+reste le seul endroit qui dise que quatre montants du XIRR ne viennent pas de
+la colonne. Il tombera à 0 quand les quatre lignes seront corrigées, pas avant.
+
+#### Ce qui vient ensuite
+
+Les quatre lignes se corrigent une par une, **par le `PUT`**, avec le montant
+que le message d'erreur nomme et que l'écran de saisie préremplit :
+
+```
+#16  BUY  TMDX  -74.98 USD
+#18  BUY  VOXR  -20.00 USD
+#21  SELL VOXR  +43.76 USD
+#22  SELL VOXR   -1.12 USD     <- vente à net NÉGATIF, et la garde la laisse passer
+```
+
+À l'ouverture du formulaire sur une de ces lignes, le drapeau
+`netEdited` part à `false` puisque la ligne porte `null` : la suggestion
+s'affiche, il reste à la confronter au relevé Revolut avant d'enregistrer. La
+#22 est celle à ne pas « corriger » vers un positif.

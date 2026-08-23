@@ -88,7 +88,12 @@ from app.services.xirr import build_payload as build_xirr_payload
 
 logger = logging.getLogger(__name__)
 
-BENCHMARK_SHAPE_VERSION = "v1"
+# v2 : `window_days` renommé `xirr_window_days` (aux deux niveaux) et
+# `amounts_reconstructed` retiré — cf. §8 de `bloc_c_corrections.md`. Bump
+# DOCUMENTAIRE : cette version n'entre dans aucune clé de cache, le payload
+# étant reconstruit à chaque appel. Elle existe pour que deux formes
+# différentes ne portent pas le même numéro.
+BENCHMARK_SHAPE_VERSION = "v2"
 PRICE_SERIES = "close_total_return"
 
 # Même seuil que `xirr.HORIZON_WARNING_BELOW_DAYS`, IMPORTÉ et non recopié : un
@@ -215,7 +220,6 @@ def compare(
     currency: str,
     name: str,
     valuation_date: date,
-    amounts_reconstructed: int | None = None,
     amounts_without_net_cash_flow: int | None = None,
 ) -> dict[str, Any]:
     """Payload complet : portefeuille, benchmark, et l'écart entre les deux.
@@ -240,7 +244,6 @@ def compare(
     portfolio_block = build_xirr_payload(
         list(flows) + terminal,
         valuation_date=valuation_date,
-        amounts_reconstructed=amounts_reconstructed,
         amounts_without_net_cash_flow=amounts_without_net_cash_flow,
     )
 
@@ -277,16 +280,21 @@ def compare(
         # peut valoir quelques points de moins une fois l'exercice complet.
         # Même seuil et même sémantique que `/summary`, par import.
         "annualized": True,
-        "window_days": portfolio_block.get("xirr_window_days"),
+        # `xirr_window_days` et PAS `window_days` : c'est le nom que porte le
+        # champ dans `/summary`, où le préfixe distingue le bloc XIRR du reste
+        # d'un `totals` plat (`fees_eur`, `dividends_eur`, `payment_window_days`
+        # y cohabitent). Le préfixe y est donc porteur et ne peut pas tomber ;
+        # harmoniser signifie l'adopter ICI, pas l'inverse. Le 4e caveat le
+        # cite — il était faux dans ce payload, il est vrai depuis le §8.
+        "xirr_window_days": portfolio_block.get("xirr_window_days"),
         "horizon_warning": bool(portfolio_block.get("xirr_horizon_warning")),
         "horizon_warning_below_days": HORIZON_WARNING_BELOW_DAYS,
-        "amounts_reconstructed": amounts_reconstructed,
         "amounts_without_net_cash_flow": amounts_without_net_cash_flow,
         "portfolio": {
             "xirr": portfolio_rate,
             "xirr_unavailable_reason": portfolio_block.get("xirr_unavailable_reason"),
             "final_value_eur": portfolio_value_eur,
-            "window_days": portfolio_block.get("xirr_window_days"),
+            "xirr_window_days": portfolio_block.get("xirr_window_days"),
             "first_cash_flow": portfolio_block.get("xirr_first_cash_flow"),
         },
         "benchmark": {

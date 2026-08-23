@@ -379,7 +379,13 @@ class _FakeYFinance:
             raise RuntimeError(f"pas de cotation pour {symbol}")
         return {
             "regularMarketPrice": self._prices[symbol],
-            "regularMarketTime": 1787515202,
+            # 2026-08-21T20:00:02Z — le `regularMarketTime` RÉELLEMENT servi par la
+            # production pour la clôture qui porte ces prix. La valeur
+            # précédente (1787515202) datait du 2026-08-23, soit deux jours
+            # APRÈS la valorisation que ces fixtures annoncent : invisible
+            # tant que le XIRR se datait du calendrier, contradictoire dès
+            # qu'il se date des prix (§8).
+            "regularMarketTime": 1787342402,
             "marketState": "CLOSED",
         }
 

@@ -2136,3 +2136,268 @@ de devise interne au courtier** — environ 219 $ d'entrées non enregistrées s
 la seule poche USD. Ajouter un type `WITHDRAWAL` seul éloignerait le calcul de
 la réalité au lieu de l'en rapprocher ; c'est mesuré, et c'est la raison pour
 laquelle `cash_eur` reste `null`.
+
+---
+
+## 8. PR HORS CHAÎNE — le XIRR se date des PRIX, pas du calendrier
+
+Première PR après la clôture du bloc C, ouverte depuis `main` sur une branche
+neuve (`fix/xirr-priced-valuation-date`). **Trois corrections, rien d'autre.**
+La plus importante était portée par la dette n° 2 du §7.5 ; les deux autres
+sont la scorie de nommage relevée au §7.11 et un compteur sans information.
+
+### 8.1 Phase 0 — ce que le code faisait vraiment
+
+Lecture avant mesure, mesure avant correctif. Trois constats, tous vérifiés
+dans le code servi en production (`main` = `3f3e308`).
+
+**1. `xirr_valuation_date` était `datetime.now(timezone.utc).date()`.**
+`portfolio_service.get_portfolio_summary` posait `as_of_day` — la date UTC du
+jour — et le passait à `build_xirr_payload` comme date de valorisation ET comme
+date du flux terminal. Or ce flux terminal vaut `totals.current_value_eur`,
+c'est-à-dire une somme de prix figés sur la **dernière séance close**.
+
+Le numérateur était donc daté du marché et le dénominateur du calendrier.
+
+**2. Le benchmark reproduisait le défaut, et le doublait.** `get_portfolio_-
+benchmark` passait le même `as_of` à `compare()`, qui l'utilise pour les **deux**
+XIRR. L'écart annualisé — le chiffre que le front affiche en tête — glissait
+donc lui aussi.
+
+**3. Le compteur `xirr_amounts_reconstructed` ne pouvait prendre qu'une
+valeur.** `portfolio_service` le remplit avec `len(flows)` et la reconstruction
+depuis `quantity × unit_price ± frais` est **systématique par politique** : le
+champ vaut donc toujours le nombre d'ordres, quoi qu'il arrive. Son jumeau
+`xirr_amounts_without_net_cash_flow` aurait pu valoir 0 — c'est lui, et lui
+seul, qui prouve que la politique est nécessaire.
+
+### 8.2 La mesure — combien le taux glisse quand SEUL le calendrier avance
+
+Rejoué avec le code réel du dépôt (`app.services.xirr.build_payload`), sur les
+21 flux réels, avec les valeurs terminales servies en production. **Aucun prix
+ne change d'une ligne à l'autre : seule `valuation_date` bouge.**
+
+```
+date calend.  fenetre  xirr ptf      xirr bmk      delta pt
+2026-08-21    171      47.703271     38.572227     9.131044     <- date des PRIX
+2026-08-22    172      47.255283     38.219184     9.036098
+2026-08-23    173      46.815463     37.872443     8.943019     <- ce qui a ete SERVI
+2026-08-24    174      46.383593     37.531839     8.851755
+2026-08-25    175      45.959464     37.197212     8.762253
+2026-08-26    176      45.542873     36.868408     8.674466
+2026-08-27    177      45.133624     36.545278     8.588346
+2026-08-28    178      44.731527     36.227680     8.503847
+```
+
+| ce qui s'écoule | taux du portefeuille | delta vs benchmark |
+|---|---|---|
+| un week-end (J → J+2) | **−0,8878 pt** | −0,1880 pt |
+| une semaine fermée (J → J+7) | **−2,9717 pt** | −0,6272 pt |
+
+**Un portefeuille strictement immobile perdait presque trois points de
+rendement annualisé en une semaine de marché fermé.** Et le glissement est
+monotone : il ne se corrige jamais de lui-même, il se corrige seulement le jour
+où un prix bouge assez pour le masquer.
+
+C'est ce défaut qui explique, à lui seul, l'écart de −0,4480 pt relevé au §7.5
+et la moitié de celui du §7.11. **Après correctif, la fenêtre reste 171 jours
+et le taux 47,7033 % pour les huit dates ci-dessus.**
+
+### 8.3 Correction 1 — `priced_valuation_date`, et le choix de `max`
+
+Une fonction pure dans `portfolio_service.py`, qui ne lit que les
+`price_priced_at` déjà posés dans les lignes ouvertes :
+
+```python
+priced_day = priced_valuation_date(open_positions, fallback=as_of_day)
+```
+
+Elle sert `valuation_date` **et** la date du flux terminal, et les deux blocs
+dégradés (`fx_unknown`, `no_valuation`) datent leur `xirr_valuation_date` de la
+même façon.
+
+**`max` et non `min`, et ce n'est pas indifférent.** La valeur terminale est
+une somme de lignes valorisées chacune à son instant. `min` serait tiré en
+arrière par la ligne la plus en retard, donc **raccourcirait** la fenêtre, donc
+**gonflerait** le taux annualisé. Entre deux approximations, on prend celle qui
+ne flatte pas.
+
+**Repli explicite, jamais de date inventée.** Sans aucun `price_priced_at`
+exploitable — portefeuille entièrement clôturé, ou prix servis par le repli
+`previousClose` qui n'est délibérément pas horodaté — la fonction rend la date
+calendaire. C'est le comportement d'avant, et il reste le seul disponible ; il
+est désormais **cantonné au cas où il n'y a rien d'autre**.
+
+**Côté benchmark, la date n'est pas recalculée : elle est LUE.**
+`_priced_day_from_summary` relit `xirr_valuation_date` dans le `/summary` que
+la route vient déjà de construire. Deux implémentations de la même règle
+divergeraient le jour où l'une traite un cas de plus, et **rien dans les deux
+payloads ne le signalerait** — le delta serait simplement faux. La fenêtre de
+*fetch* (`period_covering`) reste calée sur le calendrier : elle doit couvrir au
+moins jusqu'à la valorisation, et `as_of >= priced_day` toujours.
+
+### 8.4 Correction 2 — un compteur retiré, l'autre gardé
+
+`xirr_amounts_reconstructed` disparaît de `/summary`, et son jumeau
+`amounts_reconstructed` de `/benchmark`. **Les deux, et pas un seul** : c'était
+deux fois le même nombre d'ordres, et n'en retirer qu'un aurait recréé sur le
+compteur exactement l'asymétrie de nommage que la correction 3 supprime sur la
+fenêtre.
+
+`xirr_amounts_without_net_cash_flow` **reste**, et porte toujours son 4. C'est
+la seule moitié du couple qui informe : elle aurait pu valoir 0.
+
+### 8.5 Correction 3 — un seul nom, `xirr_window_days`, et pourquoi celui-là
+
+Le 4ᵉ caveat de `/portfolio/benchmark` renvoyait à `xirr_window_days` alors que
+le champ de ce payload s'appelait `window_days` (§7.11). Deux noms possibles,
+un seul retenu.
+
+**`xirr_window_days` partout.** Le préfixe ne peut PAS tomber côté `/summary` :
+le champ y vit dans un `totals` **plat**, aux côtés de `fees_eur`,
+`dividends_eur`, `gross_invested_eur` — et de `payment_window_days`, qui est la
+fenêtre de règlement des dividendes. Un `totals.window_days` nu n'y dirait plus
+de quelle fenêtre il parle, et il y en a déjà deux. Harmoniser signifiait donc
+**adopter le nom de `/summary` dans `/benchmark`**, pas l'inverse.
+
+Appliqué aux **deux** niveaux du payload benchmark — racine et bloc
+`portfolio` — parce qu'un `portfolio.window_days` conservé « puisque le
+contexte suffit » aurait laissé le lecteur devant deux noms pour un même nombre
+dans un même document.
+
+Le caveat n'a pas changé d'un caractère : **il était faux, il est vrai.** Et un
+test vérifie désormais que le nom cité par un caveat **existe** dans le payload
+qui le cite — un renvoi vers un champ absent envoie chercher au mauvais
+endroit, et rien ne le signale.
+
+### 8.6 Ce que le correctif a fait remonter : une fixture qui se contredisait
+
+Cinq fichiers de test stampaient `"regularMarketTime": 1787515202` dans leur
+double de cotation, en annonçant en en-tête « valorisées au 2026-08-21 par la
+production ». Or :
+
+```
+1787515202  ->  2026-08-23T20:00:02Z
+1787342402  ->  2026-08-21T20:00:02Z   <- ce que la production a REELLEMENT servi
+ecart : 172 800 s, soit exactement 2 jours
+```
+
+**Le double datait ses prix deux jours après la valorisation qu'il prétendait
+reproduire.** Invisible tant que le XIRR se datait du calendrier — le champ
+n'était lu par personne — contradictoire dès qu'il se date des prix. Les cinq
+doubles portent désormais l'horodatage réel.
+
+C'est la remarque générale à retenir : **un champ que rien ne lit n'est pas
+vérifié, même quand il est servi.** `price_priced_at` était dans le payload
+depuis la PR #32 et personne, ni test ni calcul, ne dépendait de sa valeur.
+
+### 8.7 Contrôle négatif — le diff complet des deux payloads
+
+Les deux payloads ont été régénérés avec les **mêmes** doubles, les mêmes 26
+transactions et les mêmes prix, une fois sur `main` et une fois sur la branche,
+puis comparés champ à champ. La date calendaire passée aux deux appels est
+volontairement un **dimanche** (2026-08-23) pour que l'écart avec la date des
+prix (vendredi 2026-08-21) soit maximal.
+
+**`/summary` — 6 lignes changées, toutes voulues :**
+
+```
+- "shape_version": "v8"                    + "v9"
+- "xirr": 0.4681546284117072               + 0.4770327117617491
+- "xirr_amounts_reconstructed": 21           (retire)
+- "xirr_valuation_date": "2026-08-23"      + "2026-08-21"
+- "xirr_window_days": 173                  + 171
+- caveat "... fenetre de 173 jours ..."    + "... 171 jours ..."
+```
+
+**Rien d'autre.** `fees_eur`, `fees_by_currency`, `gross_invested_eur`,
+`concentration` (hhi, `effective_lines`, `max_weight`), `currency_exposure`,
+`dividends_reconciliation`, `cash_eur` et son `cash_diagnostics`,
+`invested_eur`, `current_value_eur`, `total_pnl_*` — **identiques au dernier
+chiffre**, et les ~400 lignes de positions ouvertes et clôturées ne bougent pas
+d'un octet. Le relevé du §7.13 tient donc tel quel.
+
+**`/benchmark` — 8 lignes :**
+
+```
+- "amounts_reconstructed": 21                (retire)
+- "shape_version": "v1"                    + "v2"
+- "valuation_date": "2026-08-23"           + "2026-08-21"
+- "window_days": 173                       + "xirr_window_days": 171
+- portfolio."window_days": 173             + portfolio."xirr_window_days": 171
+- portfolio."xirr": 0.4681546284117072     + 0.4770327117617491
+- benchmark."xirr": 0.3574106740005131     + 0.3639719798507969
+- "delta_annualized_pt": 11.07439544111941 + 11.306073191095223
+```
+
+**Le contrôle qui prouve qu'aucun PRIX n'a bougé** : `benchmark.units`,
+`benchmark.first_price_native`, `benchmark.last_price_native` et
+`delta_value_eur` sont **inchangés**. Seule la datation change, et avec elle
+l'annualisation.
+
+Et le delta revient à **+11,306 pt**, c'est-à-dire aux **+11,31 pt** que le
+§21.5 de `phase0_portefeuille.md` avait mesurés. Ce n'est pas une coïncidence :
+cette mesure-là avait été faite à la date des prix. **Le correctif fait
+retrouver au code le chiffre que la Phase 0 avait établi à la main.**
+
+### 8.8 Suite complète
+
+```
+1114 passed, 53 skipped, 10 deselected, 6 warnings in 228.04s (0:03:48)
+```
+
+Attendu **1 109 + 5** :
+
+- **1 109** est le compte de `main` après `#71` (§7.12) ;
+- **5** sont les tests ajoutés : 3 dans `tests/test_portfolio_xirr.py`
+  (la date de prix contre la date calendaire ; le taux invariant sur trois
+  jours calendaires ; `priced_valuation_date` — `max`, repli, horodatage
+  illisible) et 2 dans `tests/test_portfolio_benchmark.py` (le delta invariant
+  sur trois jours calendaires ; le nom unique de la fenêtre dans les deux
+  payloads, plus l'existence du champ cité par le caveat).
+
+Aucun test perdu, aucun test réseau ajouté, skips et `deselected` inchangés.
+Trois tests existants ont changé d'assertion (les deux compteurs, le nom de la
+fenêtre) et un a été renommé — `test_the_shape_version_moved_to_v8` devient
+`test_the_shape_version_moves_with_the_shape` : un nom qui porte un numéro de
+version oblige à renommer à chaque bump.
+
+### 8.9 Diffstat et versions de forme
+
+```
+ app/mcp_tools_data.py               |   2 +-
+ app/services/portfolio_benchmark.py |  20 ++++--
+ app/services/portfolio_service.py   | 117 +++++++++++++++++++++++++++++-----
+ app/services/xirr.py                |  26 +++++---
+ tests/test_portfolio_benchmark.py   |  83 ++++++++++++++++++++----
+ tests/test_portfolio_cash.py        |  14 ++++-
+ tests/test_portfolio_dividends.py   |   8 ++-
+ tests/test_portfolio_fees.py        |  10 ++-
+ tests/test_portfolio_xirr.py        |  99 ++++++++++++++++++++++++----
+ 9 files changed, 321 insertions(+), 58 deletions(-)
+```
+
+`SUMMARY_SHAPE_VERSION` **v8 → v9** et `BENCHMARK_SHAPE_VERSION` **v1 → v2**.
+Les deux sont des bumps **documentaires** — aucune de ces constantes n'entre
+dans une clé de cache, les deux payloads étant reconstruits à chaque appel —
+mais les deux sont des changements de **contrat** : un champ retiré, deux
+renommés, et surtout `xirr_valuation_date` qui **change de règle sans changer
+de type**. C'est le cas le plus traître de la liste : un consommateur qui
+comparait ce champ à `new Date()` doit savoir qu'il ne le peut plus.
+
+Le compteur d'outils MCP ne bouge pas : **41**. La description de
+`portfolio_benchmark` est corrigée d'un mot (`portfolio.window_days` ->
+`portfolio.xirr_window_days`), la garantie qu'elle porte étant maintenant
+vérifiable dans le payload.
+
+### 8.10 Ce que cette PR ne fait PAS
+
+- **La première dette du §7.5 reste ouverte.** Cette PR ne traite que la
+  seconde, celle qui bloquait la PR 19 front.
+- **Rien n'est touché hors de ces trois points.** En particulier
+  `/portfolio/history` et `/portfolio/risk` gardent leurs propres règles de
+  datation (`as_of` à la clôture), qui ne souffraient pas du défaut : elles se
+  datent déjà d'une séance, pas d'un calendrier.
+- **Le glissement n'est pas supprimé, il est déplacé au bon endroit.** Le taux
+  bougera toujours d'un jour à l'autre — mais seulement quand un prix aura
+  bougé, ce qui est exactement ce qu'un rendement doit faire.

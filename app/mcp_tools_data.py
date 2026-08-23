@@ -168,7 +168,7 @@ def register(server: FastMCP) -> None:
         benchmark le bat donc malgré elles.
 
         Le taux est ANNUALISÉ : sur une fenêtre courte, l'annualisation amplifie
-        des deux côtés. À lire avec `portfolio.window_days`.
+        des deux côtés. À lire avec `portfolio.xirr_window_days`.
 
         200 avec `unavailable_reason` quand il n'y a rien à comparer ou que le
         symbole de référence est muet — jamais 404, jamais 503.

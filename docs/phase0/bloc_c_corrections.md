@@ -3444,3 +3444,185 @@ Inchangés au bit près : `fees_by_currency` et `fees_worst_order`,
 
 **La 12e garde est close.** Elle empêche désormais le trou de se recréer, et le
 trou existant est comblé.
+
+---
+
+### 10.13 Le XIRR lit la colonne — décision, et les 0,0206 point qu'elle coûte
+
+**Décision de Daoudi, suite du §10.12 :** `portfolio_cash_flows` lit
+`net_cash_flow` pour les ordres `BUY`/`SELL`. La colonne est garantie présente
+et validée depuis `#75`, et elle porte le montant **réellement débité ou
+crédité**, arrondis de courtier compris. La reconstruction depuis
+`quantité × prix ± frais` devient le **repli**, réservé à d'éventuelles données
+antérieures à cette garde, et `xirr_amounts_without_net_cash_flow` la compte.
+
+Le §10.12 avait mesuré l'écart et conclu que le passage à la colonne était
+« une décision à prendre pour elle-même, pas un effet de bord ». Elle est
+prise. Ce qui suit la chiffre exactement.
+
+#### Phase 0 — l'attendu, calculé HORS CODE avant d'écrire une ligne
+
+Rejeu des 26 transactions réelles, mêmes flux, même valeur terminale
+(217,21106417798978 €), même date de valorisation (2026-08-21, fenêtre 171 j) :
+
+```
+AVANT (reconstruit)  0.4770327117617491
+APRES (colonne)      0.4768267696002889
+ecart               -0.0002059422   soit -0,0206 point
+```
+
+**L'avant reproduit au bit près le taux servi en production**, ce qui est le
+contrôle qui autorise à croire l'après : un harnais qui ne retrouve pas le
+chiffre connu ne prouve rien du chiffre inconnu.
+
+**QUATRE ordres, et non trois.** Le §10.12 en nommait trois ; la #22 manquait
+à l'appel, son écart de **−0,000030 USD** tombant sous la précision d'affichage
+de la mesure d'alors. Le compte exact, en devise native :
+
+```
+#21  SELL VOXR   43.757788 calcule  ->  43.75 releve   ecart -0.007788
+#10  SELL NVO    98.083473           ->  98.08                -0.003473
+#3   SELL CRWD   25.980100           ->  25.98                -0.000100
+#22  SELL VOXR   -1.119970           ->  -1.12                -0.000030
+```
+
+Les douze autres ordres tombent au bruit flottant (1e-15). Vérifié en les
+remettant un par un : les trois du §10.12 expliquent **99,75 %** de l'écart,
+les quatre en expliquent **99,998 %**. Un test le verrouille.
+
+**Les quatre sont des VENTES, et ce n'est pas un hasard.** Un achat Revolut est
+saisi pour un montant rond — 25,00 $, 20,00 $, 74,98 $ — et la quantité en est
+déduite, donc le produit retombe exactement dessus. Une vente part d'une
+quantité déjà détenue : c'est le montant qui est l'arrondi, et l'écart y est
+structurel. La conséquence dépasse ce portefeuille : **un livre qui ne vend
+jamais ne verrait aucune différence entre les deux régimes**, et le constater
+sur des achats seuls conclurait à tort que la lecture ne change rien.
+
+#### L'invariant, recalculé hors code sur les flux LUS EN COLONNE
+
+```
+npv(0.4768267696002889, flux_colonne) = 2.842170943040401e-14
+residu relatif                        = 4.054e-17   (seuil du module : 1e-6)
+```
+
+Le solveur ne s'est pas contenté de rendre un nombre plausible sur des flux
+qu'il n'avait pas vus : la VAN est nulle **sur les flux effectivement servis**,
+pas sur ceux d'avant.
+
+#### Le benchmark reçoit les mêmes flux, et il bouge en entier
+
+`/portfolio/benchmark` rejoue ces montants dans `ISDW.L`. Mesuré sur la série
+de production :
+
+| | avant | après | écart |
+|---|---|---|---|
+| `portfolio.xirr` | 0,4770327118 | **0,4768267696** | **−0,0206 pt** |
+| `benchmark.xirr` | 0,3857222682 | 0,3857223891 | +0,000012 pt |
+| `benchmark.units` | 3,5788450096 | 3,5790212296 | +0,000176 part |
+| `benchmark.final_value_eur` | 212,43565234 | 212,44611254 | **+0,0105 €** |
+| `delta_annualized_pt` | 9,1310443565 | 9,1104380462 | **−0,0206 pt** |
+| `delta_value_eur` | 4,7754118350 | 4,7649516407 | −0,0105 € |
+
+**Le taux du benchmark ne bouge presque pas, et c'est structurel** : ses flux
+ET sa valeur terminale sont dérivés des mêmes montants, donc le rapport entre
+les deux est quasi invariant. Ce qui bouge chez lui, c'est le **niveau** — un
+centime de plus placé achète une part de plus, qui se promène jusqu'au dernier
+point. Tout l'écart de `delta_annualized_pt` vient donc du côté portefeuille.
+
+**Les 123 points de la courbe se déplacent, pas seulement ceux des quatre
+dates concernées.** Écart maximal mesuré sur `value_eur` : **0,0106 €**. Une
+vérification qui ne regarderait que les dates des ordres corrigés conclurait à
+tort que la courbe est intacte.
+
+#### Contrôle négatif — 390 champs de `/summary`, DEUX diffèrent
+
+La variante reconstruite est obtenue en retirant `net_cash_flow` des ordres :
+le repli reproduit alors exactement l'ancien comportement, sans seconde copie
+du code.
+
+```
+champs feuilles compares : 390
+champs qui different     : 2
+  totals.xirr                                0.4770327117617491 -> 0.4768267696002889
+  totals.xirr_amounts_without_net_cash_flow  (artefact du harnais)
+```
+
+`fees_by_currency`, `fees_worst_order`, `concentration`, `currency_exposure`,
+`dividends_reconciliation`, `cash_diagnostics`, `cash_eur`, les positions
+ouvertes et clôturées : **inchangés au bit près**. Le seul chiffre servi qui
+bouge en production est `totals.xirr` — et le bloc benchmark.
+
+**Le compteur, lui, ne bouge PAS en production : il valait déjà `0` depuis le
+§10.12, et il vaut `0` après.** C'est son SENS qui change, pas sa valeur — de
+« combien d'ordres n'auraient pas pu être lus » à « combien de montants ont dû
+être reconstruits ». Le champ reste littéralement le même compte (`BUY`/`SELL`
+sans colonne) ; seule change la conséquence qu'il a sur le calcul. C'est
+pourquoi il survit au défaut qu'il mesurait : la question « ce taux vient-il du
+relevé ou d'une formule ? » ne se ferme jamais, alors que « la colonne
+manque-t-elle ? » vient d'être fermée par `#75`.
+
+#### Aucune version de forme n'est bumpée, et c'est raisonné
+
+`SUMMARY_SHAPE_VERSION` reste **v9**, `BENCHMARK_SHAPE_VERSION` reste **v3**.
+Aucun champ n'entre, ne sort ni ne change de type ; le compte que porte
+`xirr_amounts_without_net_cash_flow` est le même compte. Ni l'une ni l'autre
+n'entre dans une clé de cache — la règle du dépôt est de bumper quand la
+version **protège un cache**, et `#68` avait bumpé pour un changement de
+CONTRAT. Ici c'est une **valeur** qui change, pas une forme ni un contrat.
+
+#### Tests — deux fixtures datées, et les deux servent
+
+`transactions_2026_08_23.json` entre : l'état réel de la table, les quatre
+montants du relevé posés. Vérifié champ à champ contre la table de production,
+**aucun écart**. `transactions_2026_08_22.json` **reste**, et ce n'est pas de
+la nostalgie : c'est désormais le seul jeu où quatre ordres n'ont pas de
+`net_cash_flow`, donc le seul qui puisse prouver que le **repli** fonctionne
+encore. Le supprimer laisserait un chemin de code sans couverture le jour où
+une donnée ancienne réapparaîtrait.
+
+Le jeu de 08-22 sert aussi un troisième taux, qui n'est ni l'avant ni l'après :
+**0,476960657812333**, treize ordres lus et quatre reconstruits. C'est ce que
+la production aurait servi si la correction du §10.12 n'avait pas eu lieu — et
+c'est ce qui rend le compteur utile plutôt que décoratif.
+
+Quatre tests ajoutés ou retournés :
+
+- `test_the_amount_is_read_from_net_cash_flow_and_not_rebuilt` — remplace son
+  contraire, et porte sur la **#21**, l'ordre où les deux montants diffèrent le
+  plus. Un test posé sur un ordre où ils coïncident passerait dans les deux
+  régimes et ne prouverait rien.
+- `test_reading_the_column_moves_the_rate_by_two_hundredths_of_a_point` —
+  monte les deux variantes et mesure l'écart, plutôt que d'affirmer la règle.
+- `test_a_row_without_the_column_still_falls_back_and_is_counted` — le repli,
+  sur le jeu d'avant.
+- `test_the_payload_counts_the_amounts_it_had_to_rebuild` — `0` sur la table
+  d'aujourd'hui, **4** sur celle d'avant : un compteur qui ne peut plus bouger
+  ne prouverait rien.
+
+#### Suite complète
+
+```
+1 155 passed, 55 skipped, 1 failed en 292,73 s
+```
+
+L'unique échec est
+**`tests/test_risk_network.py::test_live_risk_payload_serves_both_blocks`**, et
+il **préexiste sur `main`** — vérifié en rejouant le test après `git stash` :
+il attend `shape_version == "v1"` là où `/portfolio/risk` sert `v4`. Une
+assertion de test restée en arrière de son payload, sans rapport avec ce
+chantier ; non corrigée ici pour ne pas mélanger deux sujets dans une PR.
+
+Diffstat : 6 fichiers, +245/−99, plus la fixture ajoutée.
+
+#### Ce que cette PR ne fait PAS
+
+- Elle ne calcule pas `net_cash_flow` à l'écriture quand il manque. La question
+  ouverte du §6 — « une colonne dérivable doit-elle être stockée ? » — reste
+  ouverte ; `#75` l'a rendue sans objet pour les saisies neuves, et ce chantier
+  n'en dépend pas.
+- Elle ne touche ni `compute_positions`, ni `compute_cash`, ni
+  `/portfolio/history` : le PRU, le P&L et la courbe de valeur continuent de se
+  calculer sur `quantité × prix ± frais`. **Un ordre dit ce qu'il a coûté ; il
+  ne dit pas combien d'actions il a apportées.** Faire dériver une quantité
+  d'un montant serait l'erreur symétrique de celle qu'on vient de corriger.
+- Elle ne rétro-vérifie rien en production : la PR est ouverte, pas mergée.

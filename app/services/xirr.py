@@ -193,12 +193,19 @@ def build_payload(
 
     `amounts_without_net_cash_flow` est fourni par l'appelant, seul à savoir
     d'où viennent ses flux : il compte les ordres dont `net_cash_flow` est
-    absent, c'est-à-dire ceux qu'aucune lecture de colonne n'aurait pu servir.
-    C'est lui qui PROUVE que la reconstruction depuis `quantity × unit_price ±
-    frais` est nécessaire et pas seulement préférable. Le compteur jumeau
-    « combien ont été reconstruits » a été retiré au §8 : il valait toujours le
-    nombre d'ordres, la reconstruction étant systématique par politique — un
-    champ qui ne peut prendre qu'une valeur n'informe de rien.
+    absent, donc **combien de montants ont été reconstruits** depuis
+    `quantity × unit_price ± frais` faute de relevé. Il vaut `0` depuis que la
+    garde de `#75` exige la colonne à la saisie, et c'est ce `0` qui dit que le
+    taux servi est adossé aux montants réellement débités. Il a d'abord mesuré
+    le défaut inverse — la colonne manquait sur quatre ordres et le calcul ne
+    pouvait que reconstruire ; le compteur est resté quand le défaut a été
+    comblé, parce que la question qu'il tranche, elle, ne se ferme jamais.
+
+    Le compteur jumeau « combien ont été reconstruits » a été retiré au §8 : à
+    l'époque il valait toujours le nombre d'ordres, la reconstruction étant
+    systématique par politique — un champ qui ne peut prendre qu'une valeur
+    n'informe de rien. Celui qui reste porte désormais exactement ce sens, et
+    peut prendre toutes ses valeurs.
     """
     rate, reason = xirr(flows)
     ordered = sorted(flows, key=lambda item: item[0]) if flows else []

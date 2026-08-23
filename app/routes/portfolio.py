@@ -239,12 +239,16 @@ class TransactionIn(BaseModel):
         Le constat (`docs/phase0/bloc_c_corrections.md` §10) : `net_cash_flow`
         était optionnel sur `BUY`/`SELL` et n'était jamais calculé. L'import
         Excel le remplissait, l'écran de saisie du Bloc B ne l'envoyait pas —
-        **quatre transactions réelles** (#16, #18, #21, #22) sont donc en base
-        à `null`, et le XIRR reconstruit leurs montants depuis
-        `quantité × prix ± frais` pour ne pas les perdre. La reconstruction est
-        juste, mais elle est un rattrapage : elle ignore ce que le courtier a
-        réellement débité, et `xirr_amounts_without_net_cash_flow` la compte
-        précisément parce qu'elle ne devrait pas être nécessaire.
+        **quatre transactions réelles** (#16, #18, #21, #22) étaient donc en
+        base à `null`, et le XIRR reconstruisait leurs montants depuis
+        `quantité × prix ± frais` pour ne pas les perdre.
+
+        Cette garde a fermé le trou à la saisie, Daoudi a comblé les quatre
+        lignes depuis son relevé (§10.12), et le XIRR **lit désormais la
+        colonne** (§10.13) : la reconstruction est passée du régime normal au
+        repli, et `xirr_amounts_without_net_cash_flow` compte ce qu'il en reste
+        — `0`. C'est cette garde qui rend ce `0` durable ; sans elle, une
+        saisie de plus le remettrait à 1.
 
         Trois contrôles, du plus grossier au plus fin :
 

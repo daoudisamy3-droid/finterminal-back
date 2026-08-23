@@ -40,8 +40,12 @@ from app.services.portfolio_service import PortfolioService
 from app.services.xirr import xirr
 
 FIXTURES = Path(__file__).parent / "fixtures" / "portfolio"
+# L'ÉTAT RÉEL DE LA TABLE depuis le 2026-08-23 : les quatre `net_cash_flow`
+# manquants ont été comblés depuis le relevé, et `portfolio_cash_flows` LIT
+# désormais la colonne (§10.13). Le jeu du 08-22, qui porte les quatre trous,
+# reste sur le disque et sert le test de repli de `test_portfolio_xirr.py`.
 TRANSACTIONS = json.loads(
-    (FIXTURES / "transactions_2026_08_22.json").read_text(encoding="utf-8")
+    (FIXTURES / "transactions_2026_08_23.json").read_text(encoding="utf-8")
 )
 SERIES = json.loads((FIXTURES / "closes_2026_08_21.json").read_text(encoding="utf-8"))
 
@@ -71,7 +75,7 @@ def _flows() -> list[tuple[date, float]]:
 
 
 def test_the_portfolio_now_beats_the_benchmark_by_eleven_points():
-    """+11,31 pt, là où la Phase 0 mesurait −7,8 pt.
+    """+11,29 pt, là où la Phase 0 mesurait −7,8 pt.
 
     Dix-neuf points de renversement, sur les mêmes 171 jours et la même
     méthode. Ce n'est pas la mesure qui a changé, c'est le portefeuille.
@@ -86,16 +90,16 @@ def test_the_portfolio_now_beats_the_benchmark_by_eleven_points():
         name="iShares MSCI World Islamic UCITS ETF USD",
         valuation_date=UNTIL,
     )
-    assert round(payload["portfolio"]["xirr"] * 100, 2) == 47.70
+    assert round(payload["portfolio"]["xirr"] * 100, 2) == 47.68
     assert round(payload["benchmark"]["xirr"] * 100, 2) == 36.40
-    assert round(payload["delta_annualized_pt"], 2) == 11.31
-    assert round(payload["benchmark"]["final_value_eur"], 2) == 211.27
-    assert round(payload["benchmark"]["units"], 5) == 3.57884
-    assert round(payload["delta_value_eur"], 2) == 5.94
+    assert round(payload["delta_annualized_pt"], 2) == 11.29
+    assert round(payload["benchmark"]["final_value_eur"], 2) == 211.28
+    assert round(payload["benchmark"]["units"], 5) == 3.57902
+    assert round(payload["delta_value_eur"], 2) == 5.93
 
 
 def test_the_delta_is_in_points_and_not_a_percentage_of_a_percentage():
-    """« 31 % de mieux » sur 36,40 % et 47,70 % serait lisible de trois façons.
+    """« 31 % de mieux » sur 36,40 % et 47,68 % serait lisible de trois façons.
 
     Le point est la seule unité qui n'ait qu'une lecture, et c'est celle que le
     payload sert.
@@ -256,7 +260,7 @@ def test_the_horizon_warning_applies_to_the_DELTA_and_not_only_to_each_rate():
         name="x",
         valuation_date=UNTIL,
     )
-    assert round(payload["delta_annualized_pt"], 2) == 11.31
+    assert round(payload["delta_annualized_pt"], 2) == 11.29
     assert payload["horizon_warning"] is True
     assert payload["xirr_window_days"] < payload["horizon_warning_below_days"]
     # Le caveat correspondant est servi, et il nomme les deux côtés.
@@ -295,7 +299,9 @@ def test_the_benchmark_payload_counts_the_amounts_it_replayed():
     """
     payload, _ = _run_service()
     assert "amounts_reconstructed" not in payload
-    assert payload["amounts_without_net_cash_flow"] == 4
+    # `0` depuis que les quatre trous sont comblés ET que la colonne est lue :
+    # aucun des 21 flux ne vient d'une formule.
+    assert payload["amounts_without_net_cash_flow"] == 0
     assert payload["cash_flows"] == 21
 
 
@@ -548,7 +554,7 @@ def test_the_service_takes_the_terminal_value_from_the_summary():
     """
     payload, _ = _run_service()
     assert round(payload["portfolio"]["final_value_eur"], 2) == 217.21
-    assert round(payload["delta_annualized_pt"], 2) == 11.31
+    assert round(payload["delta_annualized_pt"], 2) == 11.29
     assert payload["benchmark_symbol"] == "ISDW.L"
     assert payload["benchmark_currency"] == "USD"
 
@@ -575,7 +581,7 @@ def test_a_silent_benchmark_symbol_degrades_instead_of_raising():
     assert payload["delta_annualized_pt"] is None
     # Le portefeuille, lui, garde son taux : une source muette côté benchmark
     # ne doit pas emporter la moitié qui fonctionne.
-    assert round(payload["portfolio"]["xirr"] * 100, 2) == 47.70
+    assert round(payload["portfolio"]["xirr"] * 100, 2) == 47.68
 
 
 def test_a_book_with_no_order_has_nothing_to_compare():
@@ -724,19 +730,25 @@ def test_the_units_step_says_a_jump_is_a_contribution_and_not_the_market():
     """`units` par point, parce qu'une courbe de VALEUR saute quand on verse.
 
     Le 05/08 le portefeuille achète TMDX ; le benchmark simulé achète la même
-    somme de parts le même jour, et sa courbe bondit de 182,91 € à 247,77 €.
+    somme de parts le même jour, et sa courbe bondit de 182,92 € à 247,78 €.
     Sans le compte de parts, ce bond de 65 € se lirait comme un mouvement de
-    marché de +35 % en une séance. Le 06/08 deux ventes le ramènent à 210,53 €,
+    marché de +35 % en une séance. Le 06/08 deux ventes le ramènent à 210,54 €,
     et c'est la même mécanique en sens inverse.
+
+    **Le centime de plus sur les trois points vient de §10.13** : lire
+    `net_cash_flow` change les montants rejoués, donc les parts achetées, donc
+    toute la courbe — de +0,0105 € sur le dernier point en production. La
+    courbe se déplace en entier, pas seulement sur les dates des quatre ordres
+    concernés : une part achetée un centime de trop se promène jusqu'au bout.
     """
     payload, _ = _run_service()
     by_date = {p["date"]: p for p in payload["points"]}
     before, buy, sell = (by_date[d] for d in ("2026-08-04", "2026-08-05", "2026-08-06"))
     assert buy["units"] > before["units"]  # un flux négatif ACHÈTE des parts
     assert sell["units"] < buy["units"]  # un flux positif en VEND
-    assert round(before["value_eur"], 2) == 182.91
-    assert round(buy["value_eur"], 2) == 247.77
-    assert round(sell["value_eur"], 2) == 210.53
+    assert round(before["value_eur"], 2) == 182.92
+    assert round(buy["value_eur"], 2) == 247.78
+    assert round(sell["value_eur"], 2) == 210.54
     # Entre le 04 et le 05, le cours ne fait pas +35 % : c'est le versement.
     assert buy["value_eur"] / before["value_eur"] > 1.3
 
@@ -835,15 +847,15 @@ def test_adding_the_curve_moved_no_figure_of_the_previous_shape():
     assert payload["xirr_window_days"] == payload["portfolio"]["xirr_window_days"] == 171
     assert payload["valuation_date"] == "2026-08-21"
     assert payload["cash_flows"] == 21
-    assert payload["amounts_without_net_cash_flow"] == 4
-    assert payload["portfolio"]["xirr"] == 0.4770327117617491
+    assert payload["amounts_without_net_cash_flow"] == 0
+    assert payload["portfolio"]["xirr"] == 0.4768267696002889
     assert payload["portfolio"]["final_value_eur"] == 217.21106417798978
-    assert payload["benchmark"]["xirr"] == 0.3639719798507969
-    assert payload["benchmark"]["units"] == 3.5788440337401437
+    assert payload["benchmark"]["xirr"] == 0.36397157395056123
+    assert payload["benchmark"]["units"] == 3.579020253739708
     assert payload["benchmark"]["first_price_native"] == 59.021053
     assert payload["benchmark"]["last_price_native"] == 68.940002
-    assert payload["benchmark"]["final_value_eur"] == 211.27106163539054
-    assert payload["delta_annualized_pt"] == 11.306073191095223
-    assert payload["delta_value_eur"] == 5.940002542599245
+    assert payload["benchmark"]["final_value_eur"] == 211.28146448783068
+    assert payload["delta_annualized_pt"] == 11.285519564972768
+    assert payload["delta_value_eur"] == 5.929599690159108
     assert len(payload["caveats"]) == 4
     assert payload["price_series"] == "close_total_return"

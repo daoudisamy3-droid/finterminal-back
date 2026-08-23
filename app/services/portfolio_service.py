@@ -1101,9 +1101,11 @@ class PortfolioService:
             xirr_block = build_xirr_payload(
                 flows,
                 valuation_date=priced_day,
-                # Un seul compteur, celui qui PROUVE que la reconstruction est
-                # nécessaire. Son jumeau « combien reconstruits » valait
-                # toujours le nombre d'ordres et a été retiré au §8.
+                # Un seul compteur : combien de montants ont dû être
+                # reconstruits faute de colonne. `0` depuis `#75`, et c'est ce
+                # `0` qui dit que le taux vient du relevé. Son jumeau
+                # « combien reconstruits » a été retiré au §8, quand il ne
+                # pouvait prendre qu'une valeur ; celui-ci porte ce sens-là.
                 amounts_without_net_cash_flow=without_ncf,
             )
             if not flows:

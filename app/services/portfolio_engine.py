@@ -462,8 +462,8 @@ def portfolio_cash_flows(
     """Flux EUR du portefeuille, du point de vue de l'investisseur.
 
     Rend `(flux, None, n)` ou `([], raison, 0)`, où `n` compte les ordres dont
-    `net_cash_flow` est absent — ceux qu'aucune lecture de colonne n'aurait pu
-    servir. **Négatif = sortie de poche**
+    `net_cash_flow` est absent — ceux qu'il a fallu reconstruire faute de
+    colonne. **Négatif = sortie de poche**
     (achat), **positif = entrée** (vente, dividende). Fonction pure : aucun
     plan de splits, aucune valorisation.
 
@@ -479,23 +479,37 @@ def portfolio_cash_flows(
     écartés** pour 180,71 €. Le jour où le solde de liquidités existera, un
     second XIRR « compte complet » pourra vivre à côté — pas à la place.
 
-    ## Le montant n'est pas `net_cash_flow`
+    ## Le montant EST `net_cash_flow`, et la reconstruction est le repli
 
-    Quatre transactions réelles portent `net_cash_flow: null` (#16, #18, #21,
-    #22) : la colonne est facultative et l'écran de saisie ne la remplit pas
-    toujours. `quantity × unit_price ± fees` est reconstruit à chaque fois,
-    depuis des colonnes qui, elles, sont obligatoires pour un ordre. Lire
-    `net_cash_flow` ferait disparaître ces quatre flux du calcul, dont l'achat
-    de TMDX — c'est-à-dire la plus grosse ligne du portefeuille.
+    La colonne porte ce que le courtier a réellement débité ou crédité, arrondi
+    de règlement compris ; `quantity × unit_price ± fees` porte ce que l'ordre
+    aurait dû coûter. Les deux ne coïncident pas toujours : mesuré sur les 26
+    transactions réelles, **quatre ordres** écartent le calculé du relevé —
+    #21 pour −0,0078 USD, #10 pour −0,0035, #22 pour −0,0000300, #3 pour
+    −0,0001. C'est peu, et c'est quand même le relevé qui a raison.
 
-    Les frais sont **inclus** : ils ont quitté la poche. Un XIRR hors frais
-    mesurerait le rendement d'un placement que personne n'a fait.
+    Ce n'était pas lisible avant `#75` : la colonne était facultative sur
+    `BUY`/`SELL`, quatre lignes la portaient à `null`, et lire une colonne
+    absente aurait fait **disparaître** quatre flux du calcul — dont l'achat de
+    TMDX, la plus grosse ligne du portefeuille. La garde de `#75` l'exige
+    désormais à la saisie ; les seules lignes qui pourraient encore en manquer
+    sont antérieures à elle.
+
+    D'où l'ordre : **lire la colonne, reconstruire seulement à défaut**, et
+    COMPTER les replis dans `n`. Le compteur ne disparaît pas avec le défaut
+    qu'il mesurait — c'est lui qui dit si le chiffre servi vient du relevé ou
+    d'une formule, et il vaut `0` sur les données d'aujourd'hui.
+
+    Les frais sont **inclus** des deux côtés : ils ont quitté la poche. Un XIRR
+    hors frais mesurerait le rendement d'un placement que personne n'a fait.
     """
     flows: list[tuple[date, float]] = []
-    # Combien de montants n'auraient PAS pu être lus dans `net_cash_flow`.
-    # C'est le chiffre qui prouve que la reconstruction est nécessaire, et pas
-    # seulement préférable : quatre lignes réelles portent la colonne à `null`,
-    # dont l'achat de la plus grosse position du portefeuille.
+    # Combien de montants n'ont PAS pu être lus dans `net_cash_flow`, donc
+    # combien ont été reconstruits. Sur les données d'aujourd'hui il vaut `0`
+    # et doit le rester : la garde de `#75` exige la colonne à la saisie. Un
+    # compteur non nul dit qu'un ordre antérieur à cette garde alimente encore
+    # le calcul par une formule, et donc que le taux servi n'est pas
+    # entièrement adossé au relevé.
     without_net_cash_flow = 0
     for tx in transactions:
         ttype = str(tx.get("transaction_type", "")).upper()
@@ -511,12 +525,21 @@ def portfolio_cash_flows(
             # dirait. Tout le bloc devient `null`, avec sa raison.
             return [], "fx_unknown", 0
         when = _as_date(tx["date"])
-        if ttype == "BUY":
-            gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
-            flows.append((when, -(gross + _num(tx.get("fees"))) * fx))
-        elif ttype == "SELL":
-            gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
-            flows.append((when, (gross - _num(tx.get("fees"))) * fx))
+        if ttype in ("BUY", "SELL"):
+            declared = tx.get("net_cash_flow")
+            if declared is not None:
+                # Le montant du relevé, signé par le courtier : négatif à
+                # l'achat, positif à la vente — sauf la #22, une vente de
+                # solde dont les frais dépassent le brut. Le signe n'est PAS
+                # réimposé ici : le contrôle de `#75` l'a déjà validé contre le
+                # montant attendu, et le forcer transformerait une saisie
+                # aberrante en flux plausible.
+                amount = _num(declared)
+            else:
+                gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
+                fees = _num(tx.get("fees"))
+                amount = -(gross + fees) if ttype == "BUY" else gross - fees
+            flows.append((when, amount * fx))
         elif ttype == "DIVIDEND":
             amount = tx.get("dividend_amount")
             if amount is None:

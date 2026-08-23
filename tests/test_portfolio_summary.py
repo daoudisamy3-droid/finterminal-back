@@ -45,14 +45,17 @@ class _FakeYFinance:
         self,
         info: dict[str, Any] | None = None,
         splits: dict[str, dict[str, Any]] | None = None,
+        dividends: dict[str, dict[str, Any]] | None = None,
         **quotes: dict[str, Any],
     ):
         self._quotes = quotes
         self._info = info or {}
         self._splits = splits or {}
+        self._dividends = dividends or {}
         self.info_calls: list[str] = []
         self.quote_calls: list[str] = []
         self.splits_calls: list[str] = []
+        self.dividend_calls: list[str] = []
 
     async def get_info(self, symbol: str) -> dict[str, Any]:
         self.info_calls.append(symbol)
@@ -68,6 +71,19 @@ class _FakeYFinance:
         """
         self.splits_calls.append(symbol)
         return dict(self._splits.get(symbol, {}))
+
+    async def get_dividends(self, symbol: str) -> dict[str, Any]:
+        """`/summary` rapproche désormais les dividendes détachés.
+
+        Le double implémente ce contrat-là aussi, et le défaut — aucun
+        détachement — n'est pas neutre : il autorise `dividends_native: 0.0`
+        comme un FAIT mesuré. Un double sans cette méthode ferait servir `null`
+        partout et les tests de total EUR tomberaient pour une raison qui n'a
+        rien à voir avec ce qu'ils vérifient. C'est la leçon déjà écrite dans
+        `load_split_map`, sur la méthode suivante.
+        """
+        self.dividend_calls.append(symbol)
+        return dict(self._dividends.get(symbol, {}))
 
     async def get_quote_snapshot(self, symbol: str) -> dict[str, Any]:
         self.quote_calls.append(symbol)

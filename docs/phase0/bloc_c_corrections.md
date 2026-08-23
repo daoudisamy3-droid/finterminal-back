@@ -983,7 +983,152 @@ Le compte d'avant merge n'a **pas** été rejoué, et c'est délibéré : sans l
 garde de #72, la branche exécutait `CREATE SCHEMA` puis `DROP SCHEMA … CASCADE`
 sur la base de production. Rejouer un référentiel ne vaut pas de le payer.
 
+### 7.5 #67 — mergée, déployée, vérifiée, et deux dettes ouvertes
+
+```
+#67  state=MERGED   mergedAt=2026-08-22T23:21:16Z   mergeCommit=38362550
+main 3ded4764 -> 38362550  "feat(portfolio): XIRR (#67)"
+app/services/xirr.py présent dans main ; 7 branches conservées
+```
+
+**Déploiement prouvé** : `shape_version` passe **v5 → `"v6"`**. C'est le seul
+détecteur dont on dispose de l'extérieur, et il ne vaut que pour les PR qui
+changent la forme d'un payload.
+
+Valeurs réellement servies par `portfolio_summary` :
+
+```
+xirr                                0.47255282885086747   -> 47,2553 %
+xirr_window_days                    172
+xirr_first_cash_flow                "2026-03-03"
+xirr_cash_flows                     22
+xirr_valuation_date                 "2026-08-22"
+xirr_day_count                      "ACT/365F"
+xirr_annualized                     true
+xirr_horizon_warning                true
+xirr_horizon_warning_below_days     365
+xirr_amounts_reconstructed          21
+xirr_amounts_without_net_cash_flow  4
+xirr_unavailable_reason             null
+```
+
+#### L'écart avec les 47,70 % de la PR : −0,4480 pt, et il est ENTIÈREMENT daté
+
+```
+mêmes flux, mêmes prix, valorisation au 2026-08-21 : 47,7033 %
+servi en production,     valorisation au 2026-08-22 : 47,2553 %
+écart                                               : -0,4480 pt
+valeur terminale, des deux côtés    : 217.21106417798978   (identique)
+fenêtre                             : 171 -> 172 jours
+```
+
+Un jour de fenêtre en plus, **valeur terminale inchangée** — le marché était
+fermé et les prix servis restent les clôtures du 21/08. L'annualisation étale
+le même gain sur un jour de plus. Rien d'autre n'a bougé, et c'était le seul
+écart attendu.
+
+#### Invariant, recalculé HORS CODE
+
+Flux retapés depuis la sortie brute de `portfolio_transactions`, formule
+réécrite, **aucun import de `app/`** :
+
+```
+VAN au taux servi   : 1.920686e-14 EUR
+échelle des flux    : 701,09 EUR
+VAN / échelle       : 2.740e-17        (seuil demandé : 1e-6)   -> OK
+taux rebissecté ici : 0.4725528288508679
+écart avec le servi : 4.441e-16
+flux retenus        : 21 (+ valorisation = 22), 5 DEPOSIT exclus
+montants sans net_cash_flow : 4
+```
+
+Quantités ouvertes recalculées depuis les mêmes transactions : RIO
+`0.54168507` · AIXA `1.00136051` · EOG `0.37901706` · TMDX `0.99756790`.
+
+#### DEUX DETTES — à traiter dans une PR HORS CHAÎNE, après #71
+
+**Ne pas les corriger dans la chaîne.** Elles touchent `/summary`, donc les
+porter dans #68..#71 rouvrirait la question du bump de forme à chaque maillon
+et mélangerait un correctif avec des chantiers déjà arbitrés.
+
+**Dette 1 — supprimer `xirr_amounts_reconstructed`.** Il vaut **21**, c'est-à-dire
+le nombre d'ordres et de dividendes du portefeuille : le même nombre que
+`xirr_cash_flows - 1`. **Il ne porte aucune information** — la politique
+« reconstruire tous les montants » est absolue, donc le compteur qui la mesure
+est constant par construction. Pire, son nom se lit spontanément comme « ceux
+qu'il a fallu rebâtir faute de colonne », ce qui est l'autre champ. Garder
+**`xirr_amounts_without_net_cash_flow`** (= **4**), seul à dire quelque chose :
+que la politique est NÉCESSAIRE.
+
+**Dette 2 — `xirr_valuation_date` doit être la date des PRIX SERVIS.** Elle vaut
+`"2026-08-22"`, la date calendaire de l'appel, alors que la valeur terminale
+qu'elle date est faite de clôtures du **2026-08-21** (`price_priced_at`
+`2026-08-21T20:00:02Z` sur RIO, EOG, TMDX ; `15:35:43Z` sur AIXA). Le payload
+affirme donc avoir observé au 22 une valeur observée au 21.
+
+**Ce n'est pas cosmétique : c'est exactement les −0,4480 pt ci-dessus.** Le taux
+est calculé sur 172 jours alors que la donnée en couvre 171. C'est la doctrine
+`as_of` déjà appliquée par `/portfolio/risk` (dernière séance close, horloge New
+York) et par le `fx_as_of` borné de la PR #40 — **un payload ne peut pas dater
+sa mesure après la séance qui l'a produite**.
+
+Correctif attendu : `valuation_date` prise sur la dernière séance close plutôt
+que sur `datetime.now(timezone.utc).date()`, ou à défaut sur le plus récent
+`price_priced_at` des lignes valorisées. Conséquence à assumer : le XIRR cesse
+de bouger entre deux appels d'une même journée — ce qui est le but.
+
+### 7.6 #68 — remise à niveau selon le protocole §7.0, PAS mergée
+
+**Preuve préalable, exigée avant toute résolution :** `tree(origin/main)` et
+`tree(feat/portfolio-xirr)` sont **le même objet** — `8b9f6636…`, **0 fichier
+différent**. `main` n'apporte donc rien que la branche de #67 n'ait déjà, et
+« prendre le côté branche » est démontrablement sûr avant même de savoir quels
+fichiers entrent en conflit.
+
+```
+git merge origin/main --no-commit --no-ff
+  -> 4 fichiers en conflit
+     app/services/portfolio_service.py    main == branche #67 : IDENTIQUE
+     docs/phase0/phase0_portefeuille.md   main == branche #67 : IDENTIQUE
+     tests/test_portfolio_fees.py         main == branche #67 : IDENTIQUE
+     tests/test_portfolio_xirr.py         main == branche #67 : IDENTIQUE
+git checkout --ours -- (les 4)
+conflits restants : 0     marqueurs résiduels : 0
+```
+
+**Diffstat vs `origin/main` après résolution :**
+
+```
+ app/services/portfolio_service.py  | 209 +++++++++++++++++++++++++++++++++++--
+ docs/phase0/phase0_portefeuille.md |  80 ++++++++++++++
+ tests/test_portfolio_fees.py       |  30 +++++-
+ tests/test_portfolio_xirr.py       |  32 +++++-
+ 4 files changed, 341 insertions(+), 10 deletions(-)
+```
+
+**Les 10 retraits sont 10 remplacements appariés**, aucun contenu de #67 perdu :
+
+| fichier | retiré | remplacé par |
+|---|---|---|
+| `portfolio_service.py` | `SUMMARY_SHAPE_VERSION = "v6"` | bloc de commentaire v7 + `"v7"` |
+| `portfolio_service.py` | l'appel `load_split_map` seul (2 l.) | `asyncio.gather` splits + dividendes, versements écartés de la collecte |
+| `portfolio_service.py` | `dividends_native = pos[...]` (ligne ouverte) | verdict du rapprochement + `dividends_status` |
+| `portfolio_service.py` | `if capital_pnl_native is not None` | `... and dividends_native is not None` |
+| `portfolio_service.py` | `if weighted_buy_fx is not None` | `... and dividends_native is not None` |
+| `portfolio_service.py` | `dividends_native = pos[...]` (ligne fermée) | idem, côté clôturé |
+| `test_portfolio_fees.py` | `assert ...["shape_version"] == "v6"` | commentaire + `== "v7"` |
+| `test_portfolio_xirr.py` | `def test_the_shape_version_moved_to_v6()` (2 l.) | test renommé, `== "v7"` |
+
+Les quatre derniers sont la conséquence directe du `null` sur
+`dividends_native` : un terme qui peut manquer force ses consommateurs à le
+tester. C'est le changement de contrat que la PR annonce.
+
+**Suite complète : 1 049 passed, 53 skipped, 0 erreur.** Attendu **1 046 + 3** —
+1 046 étant le compte de la branche avant merge, 3 les tests de garde apportés
+par #72. **Aucun test perdu.**
+
 #### Suite
 
-`#67` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#68`,
-et ainsi de suite jusqu'à `#71`.
+`#68` attend le merge de Daoudi. Puis le protocole du §7.0 s'applique à `#69`,
+`#70` et `#71`. Les deux dettes du §7.5 attendent une PR **hors chaîne**, après
+`#71`.

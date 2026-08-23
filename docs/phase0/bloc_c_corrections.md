@@ -3344,3 +3344,103 @@ que le message d'erreur nomme et que l'écran de saisie préremplit :
 `netEdited` part à `false` puisque la ligne porte `null` : la suggestion
 s'affiche, il reste à la confronter au relevé Revolut avant d'enregistrer. La
 #22 est celle à ne pas « corriger » vers un positif.
+
+### 10.12 Les quatre lignes corrigées — et l'effet attendu qui n'a pas lieu
+
+**Les quatre montants viennent du RELEVÉ REVOLUT, saisis à la main par
+Daoudi**, par le `PUT` de l'écran de saisie. Ce ne sont pas des valeurs
+calculées : la suggestion du formulaire les proposait, le relevé les a
+confirmées ou corrigées.
+
+```
+#16  BUY  TMDX   -74,98 USD
+#18  BUY  VOXR   -20,00 USD
+#21  SELL VOXR   +43,75 USD     <- le relevé dit 43,75, la formule disait 43,7578
+#22  SELL VOXR    -1,12 USD     <- la vente à net négatif, saisie telle quelle
+```
+
+`xirr_amounts_without_net_cash_flow` passe de **4 à 0**. Plus aucune ligne de
+la table ne porte `net_cash_flow: null`.
+
+#### Ce que la correction a touché : quatre champs sur 26 lignes
+
+Diff champ à champ des 26 transactions, avant contre après :
+
+```
+#16 net_cash_flow: None -> -74.98
+#18 net_cash_flow: None -> -20.0
+#21 net_cash_flow: None -> 43.75
+#22 net_cash_flow: None -> -1.12
+champs modifiés au total : 4
+```
+
+`fx_rate_to_eur`, `fx_rate_source`, `created_at`, quantités, prix et frais sont
+**intacts** — ce qui n'allait pas de soi : le `PUT` réécrit toutes les colonnes
+par `_resolved_fields`, et un `fx_rate_to_eur` non fourni aurait été re-résolu
+auprès de yfinance, donc potentiellement à un autre taux.
+
+#### L'écart de XIRR est EXACTEMENT nul, et ce n'est pas de la chance
+
+```
+xirr avant   0.4770327117617491      (47,7033 %)
+xirr après   0.4770327117617491      (47,7033 %)
+écart        0.0
+```
+
+Zéro, pas « quasi nul ». La raison n'est pas que le centime de la #21 soit
+négligeable : **le moteur ne lit jamais `net_cash_flow` pour un ordre.**
+`portfolio_cash_flows` reconstruit le montant de chaque `BUY`/`SELL` depuis
+`quantité × prix ± frais`, et c'était le choix de conception du `#67` — il
+existait précisément pour que les quatre trous ne fassent pas disparaître
+quatre flux. Vérifié en rejouant la fonction sur les deux jeux :
+
+```
+flux identiques avant/après : True   (21 flux)
+compteur without_ncf        : 4 -> 0
+```
+
+Le compteur ne dit donc pas « le XIRR utilise enfin la colonne » : il dit
+**« plus aucun ordre n'empêcherait de la lire »**. La nuance vaut d'être notée
+avant qu'une session future ne lise un `0` comme une promesse.
+
+Ce que la lecture de la colonne changerait, mesuré hors ligne sur les 26 lignes
+réelles avec le `xirr` du dépôt :
+
+```
+reconstruit (ce qui est servi)   0.4681546284
+lecture de la colonne            0.4679528036
+écart                            -0,0202 point
+```
+
+Trois ordres portent un écart réel entre le net déclaré et le net calculé — la
+#21 pour **−0,0078 USD**, la vente NVO `#10` pour **−0,0035**, la vente CRWD
+`#3` pour **−0,0001** ; tous les autres tombent au bruit flottant. Le passage à
+la colonne est donc une décision à prendre pour elle-même, pas un effet de
+bord de cette correction : `-0,02 point` sur 47 %, à mettre en regard du fait
+que la colonne dit ce que le courtier a réellement débité.
+
+#### Contrôle négatif — 390 champs comparés, 6 diffèrent
+
+```
+totals.xirr_amounts_without_net_cash_flow   4 -> 0                    <- le seul vrai
+closed_positions[2].realized_pnl_eur        -6.304236403283055  -> -6.30423640328306
+closed_positions[2].realized_pnl_native     -7.362181835300001  -> -7.362181835300007
+totals.realized_pnl_eur                     -7.071846928409007  -> -7.071846928409012
+totals.cash_diagnostics.computed_eur        -9.176959512544252  -> -9.176959512544224
+totals.cash_diagnostics.sales_eur           144.99444653731416  -> 144.9944465373142
+```
+
+Les cinq derniers sont du **bruit flottant** : écarts de 5e-15 à 3e-14, soit le
+dernier bit d'un `double`, produits par un ordre de sommation qui change quand
+les lignes reviennent de la base après un `UPDATE`. Aucun n'est visible à
+l'affichage, aucun ne dépend de la valeur saisie.
+
+Inchangés au bit près : `fees_by_currency` et `fees_worst_order`,
+`concentration` (HHI 0,2719545237794008, 3,68 lignes effectives),
+`currency_exposure` (EUR 17,375 %, USD 82,625 %),
+`dividends_reconciliation`, et `cash_eur` — toujours `null`, la garde
+`UNREPRESENTABLE_MOVEMENTS` du `#71` n'ayant rien à voir avec cette colonne.
+`shape_version` reste **v9** : rien n'a changé de forme.
+
+**La 12e garde est close.** Elle empêche désormais le trou de se recréer, et le
+trou existant est comblé.

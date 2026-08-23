@@ -8,7 +8,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import date, datetime, timedelta
-from typing import Any
+from typing import Any, ClassVar
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse
@@ -70,6 +70,42 @@ _FUTURE_TOLERANCE = timedelta(days=1)
 # l'espace et le caractère de contrôle, c'est-à-dire la saisie accidentelle.
 _TICKER_PATTERN = r"^[A-Za-z0-9.\-^_]{1,24}$"
 
+# Tolérance de la 12e garde — celle qui exige `net_cash_flow` sur un ordre.
+# VOLONTAIREMENT large, et c'est tout son sens : le net attendu se calcule
+# (`quantité × prix ± frais`), le net RÉEL vient du relevé du courtier — spread
+# de conversion, arrondi de place, frais de règlement s'y ajoutent sans qu'on
+# les connaisse. Mesuré sur les 13 ordres réels dont `net_cash_flow` est
+# rempli : écart relatif maximal **0,0035 %** (la vente NVO #10, 98,08 déclaré
+# contre 98,0835 calculé). La garde vise donc l'inversion de signe et l'erreur
+# d'ordre de grandeur, jamais l'arrondi.
+#
+# Le plus PERMISSIF des deux s'applique. Le pourcentage seul écraserait les
+# petites lignes : la vente VOXR #22 porte 0,03 $ de brut pour 1,15 $ de frais,
+# et 5 % de 1,12 $ vaut 6 centimes — une tolérance qui n'en est pas une pour
+# une ligne dont le net est presque entièrement composé de frais.
+_NET_CASH_FLOW_TOLERANCE_PCT = 0.05
+_NET_CASH_FLOW_TOLERANCE_ABS = 2.0
+
+
+def expected_net_cash_flow(
+    transaction_type: str, quantity: float, unit_price: float, fees: float
+) -> float:
+    """Flux net ATTENDU d'un ordre, signé : négatif à l'achat, positif à la
+    vente — sauf quand les frais dépassent le brut, et c'est un cas réel.
+
+    La vente VOXR #22 du 2026-08-06 porte 0,007 action à 4,29 $, soit 3
+    centimes de brut pour 1,15 $ de frais : elle rend **−1,12 $**. Une vente à
+    net négatif n'est pas une faute de saisie, c'est une ligne de solde de
+    position, et la garde doit la laisser passer.
+
+    C'est aussi la formule que `portfolio_engine._xirr_flows` emploie pour
+    reconstruire les montants des ordres dont `net_cash_flow` est absent : le
+    message d'erreur nomme donc exactement la valeur que le XIRR utiliserait
+    à défaut.
+    """
+    gross = quantity * unit_price
+    return -(gross + fees) if transaction_type == "BUY" else gross - fees
+
 
 class TransactionIn(BaseModel):
     """Création/édition manuelle d'une transaction.
@@ -87,7 +123,21 @@ class TransactionIn(BaseModel):
     étaient acceptées** — quantité, prix et frais négatifs, devise inventée,
     ticker vide ou de 200 caractères, ISIN bidon, taux de change nul ou
     négatif, dates en 1900 et en 2999.
+
+    La **douzième** est venue après, d'un défaut d'omission et non
+    d'absurdité : `net_cash_flow` était optionnel sur `BUY`/`SELL` et jamais
+    calculé, si bien que l'écran de saisie écrivait `null` là où l'import Excel
+    portait une valeur. Cf. `_check_net_cash_flow`.
     """
+
+    # La 12e garde ne vaut que pour les écritures NEUVES. Une restauration
+    # rejoue une histoire déjà écrite : la refuser au motif qu'elle porte un
+    # trou reviendrait à rendre la seule table non reconstructible du dépôt
+    # non restaurable — la garde aurait détruit de la donnée au lieu d'en
+    # protéger. `TransactionRestoreIn` retourne ce drapeau ; c'est la doctrine
+    # « le lecteur devient tolérant, l'écrivain devient strict » de CLAUDE.md,
+    # appliquée entre deux routes plutôt qu'entre deux services.
+    _REPLAYS_HISTORY: ClassVar[bool] = False
 
     date: date
     transaction_type: str
@@ -183,6 +233,75 @@ class TransactionIn(BaseModel):
             )
         return value
 
+    def _check_net_cash_flow(self) -> None:
+        """12e garde — un ordre DIT ce qu'il a coûté ou rapporté.
+
+        Le constat (`docs/phase0/bloc_c_corrections.md` §10) : `net_cash_flow`
+        était optionnel sur `BUY`/`SELL` et n'était jamais calculé. L'import
+        Excel le remplissait, l'écran de saisie du Bloc B ne l'envoyait pas —
+        **quatre transactions réelles** (#16, #18, #21, #22) sont donc en base
+        à `null`, et le XIRR reconstruit leurs montants depuis
+        `quantité × prix ± frais` pour ne pas les perdre. La reconstruction est
+        juste, mais elle est un rattrapage : elle ignore ce que le courtier a
+        réellement débité, et `xirr_amounts_without_net_cash_flow` la compte
+        précisément parce qu'elle ne devrait pas être nécessaire.
+
+        Trois contrôles, du plus grossier au plus fin :
+
+        1. **Présence.** Comme `DEPOSIT` l'exige déjà.
+        2. **Signe à l'achat.** Un achat décaisse : `net_cash_flow` y est
+           négatif ou nul (nul étant le cas réel de l'attribution gratuite, où
+           `unit_price` vaut 0). À la vente le signe reste LIBRE — cf.
+           `expected_net_cash_flow`.
+        3. **Ordre de grandeur.** Tolérance large et volontairement grossière,
+           cf. `_NET_CASH_FLOW_TOLERANCE_*`.
+
+        Le message nomme la valeur attendue : une saisie se corrige en la
+        lisant, sans calculette et sans rouvrir le relevé.
+        """
+        if self._REPLAYS_HISTORY:
+            return
+
+        expected = expected_net_cash_flow(
+            self.transaction_type,
+            self.quantity,  # type: ignore[arg-type]
+            self.unit_price,  # type: ignore[arg-type]
+            self.fees,
+        )
+        detail = (
+            f"attendu ≈ {expected:+.2f} {self.currency} "
+            f"({self.quantity:.10g} × {self.unit_price:.10g} "
+            f"{'+' if self.transaction_type == 'BUY' else '-'} "
+            f"{self.fees:.10g} de frais)"
+        )
+
+        if self.net_cash_flow is None:
+            raise ValueError(
+                f"{self.transaction_type} exige net_cash_flow, le montant "
+                f"réellement débité ou crédité : {detail}"
+            )
+
+        if self.transaction_type == "BUY" and self.net_cash_flow > 0:
+            raise ValueError(
+                "BUY exige un net_cash_flow négatif ou nul : un achat "
+                f"décaisse. Reçu {self.net_cash_flow:+.2f} "
+                f"{self.currency}, {detail}"
+            )
+
+        tolerance = max(
+            abs(expected) * _NET_CASH_FLOW_TOLERANCE_PCT,
+            _NET_CASH_FLOW_TOLERANCE_ABS,
+        )
+        if abs(self.net_cash_flow - expected) > tolerance:
+            raise ValueError(
+                f"{self.transaction_type} : net_cash_flow incohérent. "
+                f"Reçu {self.net_cash_flow:+.2f} {self.currency}, "
+                f"{detail}. Tolérance : ±"
+                f"{_NET_CASH_FLOW_TOLERANCE_PCT * 100:g} % ou ±"
+                f"{_NET_CASH_FLOW_TOLERANCE_ABS:g} {self.currency}, le plus "
+                "permissif des deux."
+            )
+
     @model_validator(mode="after")
     def _coherent_with_its_type(self) -> "TransactionIn":
         """Un achat sans quantité ni prix produisait une ligne sans effet.
@@ -232,6 +351,7 @@ class TransactionIn(BaseModel):
                 raise ValueError(
                     f"{self.transaction_type} exige {' et '.join(missing)}"
                 )
+            self._check_net_cash_flow()
         elif self.dividend_amount is None and self.net_cash_flow is None:
             raise ValueError(
                 "DIVIDEND exige dividend_amount ou net_cash_flow"
@@ -298,6 +418,14 @@ class TransactionRestoreIn(TransactionIn):
     déduite). Ce qui compte est que le dump du dépôt, lui, revienne intact.
     """
 
+    # Une restauration REJOUE l'existant : les quatre lignes réelles à
+    # `net_cash_flow: null` (#16, #18, #21, #22) doivent y revenir telles
+    # quelles. Exiger le champ ici rendrait la sauvegarde antérieure à la
+    # 12e garde irrécupérable — et la règle du tout ou rien ferait échouer
+    # les 26 lignes pour 4 trous. La garde vaut pour les écritures futures ;
+    # elle n'a pas à juger le passé qu'on lui redonne.
+    _REPLAYS_HISTORY: ClassVar[bool] = True
+
     id: int | None = Field(default=None, gt=0)
     fx_rate_source: str | None = Field(default=None, max_length=20)
     created_at: datetime | None = None
@@ -356,8 +484,9 @@ async def create_transaction(
     """Crée une transaction. Le taux EUR/USD est résolu auto si non fourni.
 
     **422** sur un corps invalide — type inconnu, devise non gérée, quantité
-    négative, ISIN de clé fausse, date hors bornes. **503** quand le change ne
-    se résout pas : fournir `fx_rate_to_eur` permet alors de passer outre.
+    négative, ISIN de clé fausse, date hors bornes, `net_cash_flow` absent ou
+    incohérent sur un ordre. **503** quand le change ne se résout pas :
+    fournir `fx_rate_to_eur` permet alors de passer outre.
     """
     tx = Transaction(**await _resolved_fields(payload, fx))
     db.add(tx)
@@ -393,6 +522,13 @@ async def restore_transactions(
     422 avant que la base ne soit touchée, et les insertions partagent une
     transaction unique. Une restauration à moitié faite serait pire que pas de
     restauration : on ne saurait plus ce qui manque.
+
+    **La 12e garde ne s'applique PAS ici**, et c'est délibéré : une
+    restauration rejoue une histoire déjà écrite. Les quatre lignes réelles
+    dont `net_cash_flow` est absent (#16, #18, #21, #22) sont antérieures à la
+    garde ; l'appliquer ferait échouer les 26 lignes du dump pour 4 trous, sur
+    la seule table que le dépôt ne sait pas reconstruire. Le lecteur reste
+    tolérant, l'écrivain devient strict.
 
     **L'ORDRE des étapes est la garantie**, pas les étapes elles-mêmes. Le
     change de toutes les lignes est résolu AVANT la purge — sans quoi un 503

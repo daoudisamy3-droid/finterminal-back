@@ -3051,3 +3051,183 @@ compte de parts et son drapeau de report.
   cette PR**. À traiter séparément.
 - **La première dette du §7.5** reste ouverte, ainsi que les **108,43 €**
   d'écart de trésorerie chiffrés par `#71`.
+
+---
+
+## 10. PR HORS CHAÎNE — un ordre DIT ce qu'il a coûté ou rapporté
+
+Douzième garde de validation, dans la lignée des onze de `#60`. Aucune
+migration, aucune écriture, aucun script sur les données existantes.
+
+### 10.1 Le constat (§ Q3)
+
+`app/routes/portfolio.py` : `net_cash_flow` était **optionnel sur `BUY`/`SELL`
+et n'était jamais calculé**. L'import Excel le remplissait — c'est une colonne
+du classeur — mais l'écran de saisie du Bloc B ne l'envoyait pas. Résultat, sur
+les 26 lignes réellement en base :
+
+```
+#16  2026-08-05  BUY   TMDX  0.9975679   x 74.01  - 1.15 de frais   net_cash_flow = null
+#18  2026-06-08  BUY   VOXR  3.93700787  x  5.08                    net_cash_flow = null
+#21  2026-08-06  SELL  VOXR  9.2024156   x  4.88  - 1.15            net_cash_flow = null
+#22  2026-08-06  SELL  VOXR  0.007       x  4.29  - 1.15            net_cash_flow = null
+```
+
+Quatre trous, dont **l'achat de la plus grosse position du portefeuille**. Le
+XIRR ne les perd pas : `portfolio_cash_flows` reconstruit le montant depuis
+`quantité × prix ± frais` et compte ce rattrapage dans
+`xirr_amounts_without_net_cash_flow` (§8.11). La reconstruction est juste, mais
+c'est un pansement : elle ignore ce que le courtier a **réellement** débité, et
+le compteur existe précisément pour dire qu'elle n'aurait pas dû être
+nécessaire. Un défaut d'omission, pas d'absurdité — d'où sa place après les
+onze.
+
+### 10.2 Phase 0 — l'écart entre la formule et le relevé, mesuré avant d'écrire
+
+La question qui décide de la garde n'est pas « faut-il exiger le champ » mais
+**à quelle tolérance**. Le net calculé n'est pas le net réel : spread de
+conversion, arrondi de place, frais de règlement s'y ajoutent sans qu'on les
+connaisse. Mesuré sur les **13 ordres réels** dont `net_cash_flow` est rempli,
+écart relatif au montant calculé :
+
+```
+#10  SELL NVO   declare=   98.08   calcule=   98.0835   ecart = 0.0035 %
+#3   SELL CRWD  declare=   25.98   calcule=   25.9801   ecart = 0.0004 %
+#9   BUY  AIXA  declare=   -5.50   calcule=   -5.5000   ecart = 0.0000 %
+#8   BUY  AIXA  declare=  -11.99   calcule=  -11.9900   ecart = 0.0000 %
+                                              (les 9 autres a 0.0000 %)
+```
+
+**Maximum 0,0035 %.** Une tolérance serrée sur l'arrondi serait donc tenable
+sur ce portefeuille-ci — et c'est précisément pourquoi elle ne l'est pas comme
+règle : treize ordres chez un seul courtier ne disent rien d'un relevé qui
+porterait une commission de change ligne à ligne. La garde vise l'**inversion
+de signe** et l'**ordre de grandeur**, jamais l'arrondi. Tolérance retenue :
+
+```
+tolerance = max( 5 % du montant attendu , 2 unites de devise )
+```
+
+**Le plus permissif des deux, et les deux sont nécessaires.** Le pourcentage
+seul écraserait les petites lignes : 5 % du net de la #22 vaut **6 centimes**,
+sur une ligne dont le net est presque entièrement composé de frais. Les 2
+unités seules seraient une tolérance dérisoire sur un ordre de 10 000 €.
+
+### 10.3 Trois contrôles, et pourquoi le troisième ne contraint pas le signe des ventes
+
+1. **Présence.** `BUY` et `SELL` exigent `net_cash_flow`, comme `DEPOSIT`
+   l'exige déjà depuis `#71`.
+2. **Signe à l'achat.** Un achat décaisse : négatif **ou nul**. Le nul est un
+   cas réel — attribution gratuite, scission, où `unit_price` vaut 0 et où la
+   11ᵉ garde autorise déjà ce prix.
+3. **Ordre de grandeur**, contre le montant attendu **signé**.
+
+**Aucune contrainte de signe sur `SELL`, et c'est la #22 qui l'interdit** :
+0,007 action à 4,29 $ = 3 centimes de brut contre 1,15 $ de frais, soit un net
+de **−1,12 $**. Une vente à net négatif n'est pas une faute de saisie, c'est
+une ligne de solde de position — la même #22 qui, au `#66`, faisait passer une
+moyenne de ratios de frais à 3 829,50 %.
+
+L'inversion de signe sur une vente n'est pas perdue pour autant : c'est le
+contrôle 3, **signé**, qui l'attrape. Sur la #21, +43,76 attendu contre −43,76
+reçu fait un écart de 87,52, très au-delà des deux tolérances.
+
+### 10.4 Le message nomme la valeur attendue
+
+Une saisie doit se corriger en **lisant** le refus, sans calculette et sans
+rouvrir le relevé :
+
+```
+BUY exige net_cash_flow, le montant réellement débité ou crédité :
+attendu ≈ -74.98 USD (0.9975679 × 74.01 + 1.15 de frais)
+
+SELL : net_cash_flow incohérent. Reçu -43.76 USD, attendu ≈ +43.76 USD
+(9.2024156 × 4.88 - 1.15 de frais). Tolérance : ±5 % ou ±2 USD, le plus
+permissif des deux.
+```
+
+Le calcul est rendu en plus du résultat : c'est lui qui montre laquelle des
+trois entrées est fausse quand c'est la quantité ou le prix qui a été mal tapé,
+et non le net.
+
+`expected_net_cash_flow` est la fonction que le message emploie **et** la
+formule exacte de `portfolio_cash_flows`. Un test compare les deux : si elles
+divergeaient, le message nommerait une valeur que le XIRR n'emploie pas.
+
+### 10.5 La restauration rejoue l'histoire, elle ne la juge pas
+
+Point le plus important de la PR, et il n'était pas dans le périmètre initial.
+
+`TransactionRestoreIn` **hérite** de `TransactionIn`. Sans précaution, la 12ᵉ
+garde s'appliquait donc à `POST /transactions/bulk` — et comme cette route est
+en **tout ou rien**, les **26 lignes** du dump auraient été refusées en 422
+**pour 4 trous**. La sauvegarde que Daoudi a exportée avant ce chantier est
+antérieure à la garde : celle-ci aurait rendu irrécupérable la seule table que
+le dépôt ne sait pas reconstruire. Une garde qui détruit de la donnée au lieu
+d'en protéger.
+
+`_REPLAYS_HISTORY` est donc un `ClassVar` explicite, `False` sur la création,
+`True` sur la restauration — une décision lisible, pas un effet de bord de
+l'héritage. C'est la doctrine « le lecteur devient tolérant avant que
+l'écrivain ne devienne strict » de `CLAUDE.md`, appliquée entre deux routes
+plutôt qu'entre deux services.
+
+Contrôle de non-régression : les **26 lignes réelles** rejouées une par une
+dans `TransactionRestoreIn`, `net_cash_flow` conservé à l'identique, `null`
+compris.
+
+### 10.6 Ce que la garde a cassé dans la suite existante — un test, et il avait raison
+
+`test_a_zero_unit_price_is_ACCEPTED` (`#60`) passait `unit_price=0.0` sur la
+ligne RIO de référence **en lui laissant son `net_cash_flow` de −25,98 $**. La
+12ᵉ garde le refuse, et c'est le bon comportement : à prix nul, une ligne qui
+décaisse encore 25,98 $ n'est pas une attribution gratuite. Le test garde son
+intention — un prix nul reste accepté — et son payload devient cohérent
+(−1,16 $, soit les seuls frais). Les trois champs sont désormais liés, c'est
+tout le point de la garde.
+
+Aucun autre test n'a bougé. Les **15 lignes réelles** du test paramétré de
+`#60` portent toutes un `net_cash_flow`, et les 13 ordres passent la tolérance.
+
+### 10.7 Suite complète
+
+```
+1 failed, 1153 passed, 55 skipped, 18 warnings in 309.20s
+```
+
+L'unique échec est **antérieur et étranger** : `test_risk_network.py::test_live_risk_payload_serves_both_blocks`
+assère `shape_version == "v1"` quand la production sert `"v4"`. Déjà relevé au
+§9.11 comme échouant à l'identique sur `main` avant la PR précédente ; il ne
+touche ni à la saisie ni au portefeuille transactionnel.
+
+```
+ app/routes/portfolio.py                 | 142 ++++++++++++++-
+ tests/test_transaction_net_cash_flow.py | 307 ++++++++++++++++++++++++++++++++
+ tests/test_transaction_validation.py    |   9 +-
+ 3 files changed, 453 insertions(+), 5 deletions(-)
+```
+
+24 tests neufs : les 4 lignes réelles rejouées comme payloads de saisie avec
+leur montant reconstruit, la #22 avec son net négatif, les refus (absence,
+signe inversé à l'achat comme à la vente, ordre de grandeur dans les deux
+sens), les deux tolérances prises chacune dans le sens où elle domine, les 26
+lignes du dump restaurées, et l'identité de formule avec le XIRR.
+
+### 10.8 Ce que cette PR ne fait PAS
+
+- **Elle ne touche aucune donnée existante.** Les quatre lignes restent à
+  `null` en base ; `xirr_amounts_without_net_cash_flow` continue de servir
+  **4** jusqu'à ce que Daoudi les corrige à la main. Le `PUT` les acceptera
+  avec le montant que le message d'erreur nomme.
+- **Elle ne recalcule ni ne déduit `net_cash_flow`.** Le remplir d'office
+  depuis la formule serait exactement le faux vert que le dépôt proscrit : la
+  colonne dirait « relevé du courtier » en portant un calcul.
+- **Elle ne touche pas `POST /import`.** L'import Excel construit ses objets
+  ORM sans passer par `TransactionIn` et remplit déjà la colonne.
+
+**Ordre de déploiement — la seule chose à ne pas rater.** Le back devient
+STRICT sur un champ que l'écran de saisie du Bloc B **n'envoie pas encore** :
+mergée telle quelle, cette PR rend la saisie manuelle inutilisable (422 sur
+chaque ordre). L'ordre est donc celui de la clé partagée, à l'envers de
+l'intuition : **le front envoie le champ d'abord, le back l'exige ensuite.**
+D'où une PR ouverte et non mergée.

@@ -85,8 +85,13 @@ def test_negative_unit_price_is_refused() -> None:
 
 def test_a_zero_unit_price_is_ACCEPTED() -> None:
     """Attribution gratuite, scission : un prix nul existe. Seul le négatif
-    n'a pas de sens — la garde ne doit pas déborder sur le cas réel."""
-    assert TransactionIn(**_base(unit_price=0.0)).unit_price == 0.0
+    n'a pas de sens — la garde ne doit pas déborder sur le cas réel.
+
+    Le `net_cash_flow` suit le prix depuis la 12e garde : à prix nul, une ligne
+    qui décaisserait encore 25,98 $ ne serait plus une attribution gratuite.
+    Les trois champs sont désormais liés, et c'est le point de cette garde.
+    """
+    assert TransactionIn(**_base(unit_price=0.0, net_cash_flow=-1.16)).unit_price == 0.0
 
 
 def test_negative_fees_are_refused() -> None:

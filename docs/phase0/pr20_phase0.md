@@ -327,4 +327,168 @@ Et à la racine, à côté de `base_currency: "USD"` :
    documentation corrigée — mais les huit fits passent les gardes, donc c'est
    un choix, pas une contrainte.
 
-**Aucune ligne de code ne sera écrite avant l'arbitrage.**
+**Aucune ligne de code ne a été écrite avant l'arbitrage.**
+
+---
+
+## 7 bis. L'arbitrage rendu, et ce qui a été codé
+
+Daoudi a tranché le 2026-08-24. Les quatre points, avec ce qui en découle :
+
+| point | proposition | **arbitrage** |
+|---|---|---|
+| 1. colonne `usd` par ligne | servie | **ÉCARTÉE** — `native` + `eur` seulement |
+| 2. `fx_contribution` | abandonné | **abandonné**, mesure du §3 à l'appui |
+| 3. bloc portefeuille EUR | second chantier | **INCLUS dans cette PR** |
+| 4. `garch` en USD | oui, doc corrigée | **oui**, documenté comme dette |
+
+Conventions validées telles que mesurées : rendements **simples**, prix
+converti **puis** rendement, fixing ECB, séance sans fixing **écartée** (pas de
+`backward_lookup`), `PORTFOLIO_SHAPE_VERSION` **v4 → v5**.
+
+### 7.1 Pourquoi l'abandon de la vue USD par ligne est le bon appel
+
+Ma proposition la défendait par « sans elle le chiffre de tête n'est plus
+explicable ». L'argument tombe avec le point 3 : le bloc `portfolio_eur` étant
+inclus, chaque chiffre de tête a désormais son propre jeu d'écarts-types par
+ligne dans `volatility_daily_pct_by_ticker` — celui du bloc USD pour le bloc
+USD, celui du bloc EUR pour le bloc EUR. La vue par ligne n'avait donc plus à
+porter cette charge.
+
+Ce qui reste vrai et qui justifie l'abandon : **sur trois lignes du
+portefeuille réel sur quatre, `usd` est rigoureusement égale à `native`** — ce
+sont des lignes déjà en dollars. Et sur la quatrième, AIXA, elle vaut 53,3386 %
+là où la cotation dit 52,0101 % et le compte 52,0101 % : un chiffre qui ne
+répond à la question de personne, ni celle du titre, ni celle du porteur.
+
+### 7.2 Ce qui a été codé
+
+- `convert_to_eur` — miroir de `convert_to_usd`, division au lieu de
+  multiplication, sur le **prix**. Séance sans fixing **écartée**, comptée dans
+  `fx_sessions_dropped_eur` et nommée dans `fx_dates_dropped_eur`.
+- `annualized_volatility_pct` — écart-type `ddof=1`, `√252`, la convention
+  exacte de `covariance_block` pour que les deux chiffres se lisent ensemble.
+- Par ligne : `volatility_annualized_pct: {native, eur}` et
+  `volatility_sessions: {native, eur}`.
+- `portfolio_eur` — **la même fonction `covariance_block`**, sur les
+  rendements EUR et les poids EUR. Aucune logique dupliquée.
+- Racine : `account_currency: "EUR"` à côté de `base_currency: "USD"`, et
+  `garch_measured_in: "USD"` qui **dit la dette dans le payload** au lieu de la
+  laisser en commentaire.
+- `weight_eur` par ligne — cf. §7.4, il n'est pas toujours égal à `weight`.
+
+**Le change est désormais chargé sans condition.** Avant, l'appel ECB n'avait
+lieu que si une ligne n'était pas en dollars. La vue en devise de compte
+renverse la charge : ce sont les lignes **USD** qui ont besoin d'un taux, et un
+portefeuille 100 % américain est justement celui qui en a besoin sur chaque
+ligne. Garder la condition aurait fait sortir `eur` à `null` précisément là où
+elle est la plus utile.
+
+### 7.3 Une garde d'ORDRE, trouvée en codant
+
+`convert_to_eur` rend une ligne en euros **telle quelle, même sans aucun
+taux**. Une ligne EUR dont le fixing manque est donc `fx_unavailable` côté
+dollar mais parfaitement mesurable côté euro. Alimenter `eur_returns` avant la
+garde l'aurait fait entrer dans le seul bloc euro avec un poids de 0 — ce qui
+ne fausse pas la variance, mais **rétrécit l'intersection des séances pour
+toutes les autres lignes**. Les deux vues sont donc calculées **après** la
+garde : une ligne écartée d'un bloc l'est des deux.
+`test_a_line_dropped_from_one_block_is_dropped_from_the_other` le verrouille.
+
+### 7.4 Ce que les tests ont réfuté : les poids ne sont PAS toujours égaux
+
+Le §6.3 mesurait les poids identiques aux six décimales dans les deux bases, et
+en donnait la raison : un fixing unique divise numérateur et dénominateur. Le
+premier test écrit affirmait donc l'égalité — **et les fixtures l'ont refusé.**
+
+EOG clôture au 2026-08-19, AIXA au 2026-08-18 : deux fixings, donc deux jeux de
+poids, avec **0,06 point** d'écart. L'invariance du §6.3 tenait parce que les
+quatre lignes réelles partageaient la même dernière séance, pas parce qu'elle
+est générale. Un jour férié d'un seul côté suffit à la rompre.
+
+C'est le code qui avait raison et le test qui affirmait trop. Il vérifie
+désormais l'**arithmétique** plutôt que l'égalité : le rapport des deux
+rapports de poids vaut exactement le rapport des deux fixings. Et `weight_eur`
+est servi séparément — un champ absent aurait obligé le consommateur à deviner
+lequel s'applique.
+
+### 7.5 Contrôle négatif — 94 champs communs, UN diffère
+
+Le payload d'avant est produit par le module tiré de `main` (`git show
+main:app/services/risk.py`), pas réécrit de mémoire, et comparé feuille à
+feuille sur les mêmes fixtures :
+
+```
+champs feuilles AVANT : 95
+champs feuilles APRES : 138
+champs communs compares (hors computed_at) : 94
+champs communs qui DIFFERENT : 1
+  shape_version   'v4' -> 'v5'
+champs DISPARUS : aucun
+champs AJOUTES : 43
+```
+
+`portfolio`, `garch` et tous les champs dollar de `positions` sont **inchangés
+au bit**. Le seul écart est le bump mandaté. `computed_at` est exclu : c'est un
+horodatage, pas une mesure.
+
+### 7.6 Tests et suite
+
+Les huit chiffres du §2 sont des mesures sur la **fenêtre glissante** au
+2026-08-23 ; les fixtures du dépôt s'arrêtent au 2026-08-19 et ne portent que
+deux tickers. Les tests hors ligne épinglent donc **les mêmes quantités
+calculées sur la fenêtre des fixtures** — un test hors ligne ne peut pas
+épingler une fenêtre qui bouge à chaque séance. Valeurs mesurées :
+
+```
+EOG   native 32.791957051526396   eur 33.538284378161215   1253/1241 seances, 12 perdues
+AIXA  native 52.13934500141014    eur 52.13934500141014    1272/1272 seances,  0 perdue
+portfolio USD 30.132310614709645  |  portfolio EUR 29.476403585608423   (1234 seances)
+correlation EOG/AIXA  USD +0.003829050220421826  ->  EUR -0.02481661973532173
+```
+
+Les huit chiffres du §2 ont été vérifiés séparément **en rejouant le service
+complet sur les séries en ligne** : les huit sont retrouvés, et
+`AIXA native == eur` sort à `0.000e+00`. Le contrôle de la corrélation qui
+**change de signe** sur les fixtures (+0,0038 → −0,0248) est le plus parlant :
+aucun facteur d'échelle ne fait ça, ce qui justifie un second bloc plutôt qu'un
+coefficient appliqué au premier.
+
+```
+1 171 passed, 55 skipped, 0 failed
+```
+
+**L'échec préexistant est corrigé au passage, et il le fallait.**
+`test_live_risk_payload_serves_both_blocks` épinglait `shape_version == "v1"`
+alors que la prod servait `v4` : trois bumps l'avaient laissé en arrière, et il
+échouait sur sa **première** assertion sans jamais atteindre ce qu'il existe
+pour vérifier. Le laisser aurait été laisser un test affirmer une version que
+cette PR vient de changer. Il est désormais épinglé sur la **constante** —
+`payload["shape_version"] == PORTFOLIO_SHAPE_VERSION` — de sorte que la panne
+ne puisse pas se reproduire au prochain bump.
+
+### 7.7 Dette FRONT, hors périmètre de cette PR
+
+L'onglet volatilités (**PR #40 front**) consomme aujourd'hui les chiffres du
+bloc dollar. Il devra consommer `volatility_annualized_pct.eur` par ligne, et
+`portfolio_eur` pour le chiffre de tête. Tant que ce n'est pas fait, l'écran
+continue d'afficher à un porteur en euros la volatilité d'AIXA **avec l'EUR/USD
+dedans** — 53,34 % au lieu de 52,01 %.
+
+Le back ne retire rien : les deux blocs coexistent, et la bascule côté front
+peut se faire quand elle veut. C'est la doctrine du dépôt appliquée entre deux
+services — **le lecteur devient tolérant avant que l'écrivain ne change**, sauf
+qu'ici il n'y a rien à durcir ensuite, l'ancienne vue restant servie.
+
+### 7.8 Ce que cette PR ne fait PAS
+
+- **Pas de GARCH en euros.** Les huit fits mesurés au §5 convergent tous et
+  passent les gardes : c'est un choix, pas une contrainte. L'argument qui l'a
+  emporté est que RIO passe de α+β = **0,955** en dollars à **0,979** en euros
+  — ce n'est plus le même régime de persistance estimé, donc pas deux lectures
+  d'un même modèle qu'on pourrait servir côte à côte sans induire en erreur.
+  `garch_measured_in: "USD"` porte la dette dans le payload.
+- **Pas de `fx_contribution`**, sous aucun nom. §3.
+- **Pas de vue USD par ligne.** §7.1.
+- **Aucune vérification en production** : la PR est ouverte, pas mergée.
+

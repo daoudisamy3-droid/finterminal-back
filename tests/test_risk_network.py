@@ -16,6 +16,7 @@ from app.cache import Cache
 from app.services.ecb import EcbClient
 from app.services.risk import (
     MIN_SESSIONS_GARCH,
+    PORTFOLIO_SHAPE_VERSION,
     RiskService,
     last_closed_session_date,
 )
@@ -70,7 +71,12 @@ def test_live_risk_payload_serves_both_blocks():
     payload = _run(_go())
 
     assert payload["base_currency"] == "USD"
-    assert payload["shape_version"] == "v1"
+    # Épinglée sur la CONSTANTE, pas sur un littéral. Le littéral disait
+    # encore `v1` alors que la prod servait `v4` : trois bumps l'avaient
+    # laissée en arrière, et le test échouait sur sa première assertion sans
+    # jamais atteindre ce qu'il existe pour vérifier. Ce que le payload doit
+    # prouver ici, c'est qu'il PORTE la version du module, pas laquelle.
+    assert payload["shape_version"] == PORTFOLIO_SHAPE_VERSION
     assert payload["fx"]["available"] is True
 
     # `as_of` est une séance close : jamais postérieure à la dernière possible.

@@ -84,7 +84,10 @@ logger = logging.getLogger(__name__)
 # dépasse `as_of` — jusqu'à la rotation du lendemain. Le correctif serait
 # invisible le jour même de son déploiement, y compris à la vérification qui
 # le contrôle.
-PORTFOLIO_SHAPE_VERSION = "v4"
+# **v5** : deux vues de volatilité par ligne (`native` / `eur`) et un second
+# bloc de covariance en euros. Le bump est OBLIGATOIRE et pas documentaire —
+# cette constante entre dans `build_cache_key` et le payload est caché 7 jours.
+PORTFOLIO_SHAPE_VERSION = "v5"
 # Inchangé : la volatilité par ticker ne porte pas de matrice de corrélation.
 # Bumper les deux prétendrait que ce payload-là a changé (cf. commentaire
 # ci-dessus : une version par payload, jamais une pour deux).
@@ -94,6 +97,13 @@ TICKER_VOLATILITY_SHAPE_VERSION = "v1"
 # `FX_SOURCE_YFINANCE` sous le même nom de champ — deux endpoints, deux
 # sources, un seul vocabulaire.
 FX_SOURCE_ECB = "ECB"
+
+# Devise de COMPTE — celle dans laquelle Daoudi vit son portefeuille, et donc
+# celle dans laquelle une volatilité lui est réellement « vécue ». À ne pas
+# confondre avec `base_currency` (USD), qui est la devise de MESURE du bloc
+# historique : les lignes y sont converties pour être combinables en une
+# covariance, pas parce que le dollar signifie quelque chose pour le porteur.
+ACCOUNT_CURRENCY = "EUR"
 
 LOOKBACK_PERIOD = "5y"
 ANNUALIZATION_FACTOR = 252
@@ -288,6 +298,71 @@ def convert_to_usd(
             continue
         converted[day] = close * rate
     return converted, sorted(missing)
+
+
+def convert_to_eur(
+    closes: Mapping[date, float],
+    currency: str,
+    eurusd_rates: Mapping[str, float] | None,
+) -> tuple[dict[date, float], list[date]]:
+    """Convertit des clôtures en EUR. Rend (séries EUR, séances sans taux).
+
+    Miroir exact de `convert_to_usd`, division au lieu de multiplication : le
+    taux ECB est en USD par EUR, donc `close_eur = close_usd / taux`. Comme
+    elle, la conversion porte sur le **prix** et jamais sur un rendement déjà
+    calculé — c'est la règle qui rend les deux vues comparables.
+
+    ## Une séance sans fixing est ÉCARTÉE, jamais reportée
+
+    `/portfolio/history` reporte le dernier taux connu (`fx_rule:
+    backward_lookup`) parce qu'il trace une courbe de VALEUR : un porteur réel
+    détient sa ligne un jour férié TARGET, et elle vaut quelque chose. Ici on
+    mesure une **dispersion**. Reporter le taux de la veille y fabriquerait un
+    rendement de change **exactement nul** une séance où le marché a bougé,
+    puis un rendement double le lendemain — ce n'est pas combler un trou, c'est
+    inventer une observation, et une observation inventée tire un écart-type
+    vers le bas.
+
+    Ce que ça coûte, mesuré sur les 4 lignes réelles (`pr20_phase0.md` §4.2) :
+    **12 séances par ligne USD sur 1 254, soit 0,96 %**, et ce sont exactement
+    les jours ouvrés du NYSE où TARGET est fermé — lundi de Pâques, 1er mai,
+    26 décembre. Le coût existait déjà en sens inverse : c'était la ligne XETRA
+    qui le payait à zéro et les lignes USD à rien. **Il change de côté, pas de
+    nature.**
+    """
+    if (currency or "USD").upper() == "EUR":
+        return dict(closes), []
+    if not eurusd_rates:
+        return {}, sorted(closes)
+
+    converted: dict[date, float] = {}
+    missing: list[date] = []
+    for day, close in closes.items():
+        rate = eurusd_rates.get(day.isoformat())
+        if rate is None or not math.isfinite(rate) or rate <= 0:
+            missing.append(day)
+            continue
+        converted[day] = close / rate
+    return converted, sorted(missing)
+
+
+def annualized_volatility_pct(returns: Mapping[date, float]) -> float | None:
+    """Écart-type empirique annualisé, en %. `None` sous deux observations.
+
+    Même convention que `covariance_block` — `ddof=1`, `√252` — parce que les
+    deux chiffres doivent pouvoir se lire côte à côte. Un écart-type de
+    population (`ddof=0`) donnerait une valeur voisine et systématiquement plus
+    basse, donc indiscernable d'un effet de change.
+    """
+    values = [returns[d] for d in sorted(returns)]
+    n = len(values)
+    if n < 2:
+        return None
+    mean = sum(values) / n
+    variance = sum((v - mean) ** 2 for v in values) / (n - 1)
+    if not math.isfinite(variance) or variance < 0:
+        return None
+    return math.sqrt(variance) * math.sqrt(ANNUALIZATION_FACTOR) * 100
 
 
 def simple_returns(closes: Mapping[date, float]) -> dict[date, float]:
@@ -661,11 +736,19 @@ class RiskService:
             return cached
 
         window_start = cutoff - timedelta(days=int(365.25 * 5) + 1)
-        eurusd = None
-        if any((p.get("currency") or "").upper() != "USD" for p in positions):
-            eurusd = await self.ecb.get_eurusd_reference_rates(window_start, cutoff)
-            if eurusd is None:
-                logger.warning("risk : taux ECB indisponibles, lignes EUR dégradées")
+        # LE CHANGE EST CHARGÉ SANS CONDITION, et ce n'est plus l'optimisation
+        # d'avant. Tant que seule la vue USD existait, un portefeuille 100 % US
+        # n'avait rien à convertir et l'appel ECB était pur gaspillage. La vue
+        # en devise de compte renverse la charge : ce sont désormais les lignes
+        # USD qui ont besoin d'un taux, et un portefeuille 100 % US est
+        # justement celui qui en a besoin sur CHAQUE ligne. Garder la condition
+        # ferait sortir `volatility_annualized_pct.eur` à `null` précisément
+        # là où elle est la plus utile.
+        eurusd = await self.ecb.get_eurusd_reference_rates(window_start, cutoff)
+        if eurusd is None:
+            logger.warning(
+                "risk : taux ECB indisponibles, vues EUR et lignes non-USD dégradées"
+            )
 
         quote_tickers = [resolve_quote_ticker(p["ticker"]) for p in positions]
         histories = await asyncio.gather(
@@ -747,8 +830,13 @@ class RiskService:
     ) -> dict[str, Any]:
         usd_closes: dict[str, dict[date, float]] = {}
         returns: dict[str, dict[date, float]] = {}
+        # Seconde série, en devise de COMPTE. Elle vit à côté de la première et
+        # ne la remplace pas : `portfolio` et `garch` continuent de lire
+        # `returns`, au bit près.
+        eur_returns: dict[str, dict[date, float]] = {}
         rows: list[dict[str, Any]] = []
         market_values: dict[str, float] = {}
+        eur_market_values: dict[str, float] = {}
         as_of: date | None = None
         alive = 0
 
@@ -774,11 +862,29 @@ class RiskService:
                 )
                 continue
 
+            # Deux vues de plus, sur le même prix : celle de la COTATION, qui
+            # n'était mesurée nulle part, et celle du COMPTE.
+            #
+            # L'ORDRE COMPTE : calculées APRÈS la garde, jamais avant. Une
+            # ligne en euros dont le fixing manque sort en `fx_unavailable`
+            # côté dollar mais reste parfaitement convertible côté euro —
+            # `convert_to_eur` la rend telle quelle. Alimenter `eur_returns`
+            # avant la garde la ferait entrer dans le bloc euro avec un poids
+            # de 0 (elle n'a pas de valeur de marché), ce qui ne fausserait
+            # pas la variance mais RÉTRÉCIRAIT l'intersection des séances
+            # pour toutes les autres lignes. Une ligne écartée d'un bloc doit
+            # l'être des deux.
+            native_returns = simple_returns(closes)
+            in_eur, missing_eur = convert_to_eur(closes, currency, eurusd)
+            eur_returns[ticker] = simple_returns(in_eur)
+
             last_session = max(converted)
             as_of = last_session if as_of is None else max(as_of, last_session)
             close_usd = converted[last_session]
             value = quantity * close_usd
             market_values[ticker] = value
+            if in_eur:
+                eur_market_values[ticker] = quantity * in_eur[max(in_eur)]
 
             rows.append(
                 {
@@ -796,6 +902,34 @@ class RiskService:
                     "last_session": last_session.isoformat(),
                     "fx_sessions_dropped": len(missing),
                     "fx_dates_dropped": [d.isoformat() for d in missing],
+                    # DEUX VUES, ET PAS TROIS. La vue USD par ligne a été
+                    # écartée à l'arbitrage (`pr20_phase0.md` §7) : elle est
+                    # égale à `native` sur toute ligne déjà en dollars — donc
+                    # trois lignes sur quatre du portefeuille réel — et sur la
+                    # quatrième elle ne répond à la question de personne.
+                    #
+                    # Ce que la paire rend lisible, mesuré : AIXA était servie
+                    # à 53,3386 % alors que la ligne cote en euros et que le
+                    # porteur compte en euros. Sa vraie volatilité vécue est
+                    # 52,0101 % — les 1,33 point d'écart étaient de l'EUR/USD.
+                    #
+                    # Pas de champ `fx_contribution` : l'effet du change n'est
+                    # PAS additif. Mesuré, la corrélation titre/change est
+                    # négative sur les quatre lignes, RIO BAISSE de 0,57 point
+                    # en euros, et la quadrature `√(σ² + σ_fx²)` se trompe de
+                    # +1,55 point sur cette ligne — davantage que l'effet
+                    # qu'elle prétend décomposer. L'écart se lit `eur - native`
+                    # et c'est une différence, pas une décomposition.
+                    "volatility_annualized_pct": {
+                        "native": annualized_volatility_pct(native_returns),
+                        "eur": annualized_volatility_pct(eur_returns[ticker]),
+                    },
+                    "volatility_sessions": {
+                        "native": len(native_returns),
+                        "eur": len(eur_returns[ticker]),
+                    },
+                    "fx_sessions_dropped_eur": len(missing_eur),
+                    "fx_dates_dropped_eur": [d.isoformat() for d in missing_eur],
                     "degraded_reason": None,
                 }
             )
@@ -812,8 +946,31 @@ class RiskService:
         for row in rows:
             row["weight"] = weights.get(row["ticker"])
 
+        eur_total = sum(eur_market_values.values())
+        eur_weights = (
+            {t: v / eur_total for t, v in eur_market_values.items()}
+            if eur_total > 0
+            else {}
+        )
+        for row in rows:
+            row["weight_eur"] = eur_weights.get(row["ticker"])
+
         tickers = [row["ticker"] for row in rows]
         portfolio = covariance_block(returns, weights, tickers)
+        # MÊME FONCTION, AUTRE SÉRIE. Le bloc euro n'est pas un changement
+        # d'échelle du bloc dollar, et c'est la matrice qui le prouve : mesuré
+        # sur les 4 lignes réelles, la corrélation RIO/AIXA passe de +0,2220 à
+        # +0,1705 (−0,0515) et AIXA/EOG change de signe, de +0,0039 à −0,0242.
+        # La volatilité de tête passe de 33,0582 % à 33,2776 %, soit
+        # +0,2195 point.
+        #
+        # Les POIDS, eux, ne bougent pas — RIO 0,224794, AIXA 0,174010, EOG
+        # 0,228613, TMDX 0,372583 dans les deux bases, aux six décimales. Ce
+        # n'est pas une coïncidence : un fixing unique divise le numérateur et
+        # le dénominateur. Ils sont quand même servis séparément, parce que
+        # l'égalité cesse dès que deux lignes ont des dates de clôture
+        # différentes — un jour férié d'un seul côté suffit.
+        portfolio_eur = covariance_block(eur_returns, eur_weights, tickers)
 
         garch: dict[str, Any] = {}
         for row in rows:
@@ -834,7 +991,15 @@ class RiskService:
             "computed_at": datetime.now(tz=timezone.utc)
             .isoformat(timespec="seconds")
             .replace("+00:00", "Z"),
+            # DEUX DEVISES, DEUX RÔLES, et le payload doit dire lequel est
+            # lequel. `base_currency` est la devise de MESURE du bloc
+            # historique : les lignes y sont converties pour être combinables
+            # en une covariance. `account_currency` est celle du PORTEUR, la
+            # seule dans laquelle une volatilité lui est réellement vécue.
+            # Servir la première sans nommer la seconde, c'est ce qui a fait
+            # afficher 53,34 % sur une ligne en euros à un porteur en euros.
             "base_currency": "USD",
+            "account_currency": ACCOUNT_CURRENCY,
             "shape_version": PORTFOLIO_SHAPE_VERSION,
             "params": {
                 "lookback_period": LOOKBACK_PERIOD,
@@ -890,7 +1055,20 @@ class RiskService:
             "fx_as_of": _last_fixing_on_or_before(eurusd, as_of or cutoff),
             "positions": rows,
             "portfolio": portfolio,
+            "portfolio_eur": portfolio_eur,
+            # LE GARCH RESTE EN USD, et c'est une DETTE assumée, pas un oubli.
+            #
+            # Il n'est pas « en devise de cotation » comme on pourrait le
+            # croire : il lit `returns`, donc la série convertie en dollars.
+            # Aucune garde technique ne s'y oppose — les huit fits mesurés en
+            # Phase 0 (4 lignes × 2 bases) convergent et passent
+            # `passes_parameter_guards`. Ce qui l'a écarté de cette PR, c'est
+            # que le modèle CHANGE : RIO passe de α+β = 0,955 en dollars à
+            # 0,979 en euros. Ce n'est plus le même régime de persistance
+            # estimé, donc pas deux lectures d'un même modèle qu'on pourrait
+            # servir côte à côte sans induire en erreur.
             "garch": garch,
+            "garch_measured_in": "USD",
         }
 
 
@@ -913,6 +1091,14 @@ def _position_row(
         "last_session": None,
         "fx_sessions_dropped": None,
         "fx_dates_dropped": None,
+        # Présents et `null`, jamais absents : un champ qui apparaît et
+        # disparaît selon le cas force le consommateur à tester sa présence
+        # avant sa valeur, et c'est là que naissent les `?? 0`.
+        "volatility_annualized_pct": {"native": None, "eur": None},
+        "volatility_sessions": {"native": None, "eur": None},
+        "fx_sessions_dropped_eur": None,
+        "fx_dates_dropped_eur": None,
+        "weight_eur": None,
         "degraded_reason": reason,
     }
 

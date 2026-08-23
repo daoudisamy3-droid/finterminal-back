@@ -2401,3 +2401,169 @@ vérifiable dans le payload.
 - **Le glissement n'est pas supprimé, il est déplacé au bon endroit.** Le taux
   bougera toujours d'un jour à l'autre — mais seulement quand un prix aura
   bougé, ce qui est exactement ce qu'un rendement doit faire.
+
+---
+
+### 8.11 #73 — vérifiée en production, et les deux dettes sont closes
+
+```
+#73  state=MERGED   mergedAt=2026-08-23T14:24:02Z   mergeCommit=d174d8dd
+main 3f3e308 -> d174d8d  "fix(portfolio): date the XIRR by its prices, not by the calendar (#73)"
+PR ouvertes restantes : 0
+```
+
+**Déploiement prouvé au premier appel, des deux côtés** : `portfolio_summary`
+passe **v8 → `"v9"`** et `portfolio_benchmark` **v1 → `"v2"`**. Deux versions de
+forme dans la même PR, donc deux détecteurs indépendants — les deux ont basculé
+ensemble.
+
+#### `/summary` — les six champs qui devaient changer, et rien d'autre
+
+```
+shape_version                      "v9"
+totals.xirr                        0.4770327117617491     -> 47,7033 %
+totals.xirr_window_days            171
+totals.xirr_valuation_date         "2026-08-21"
+totals.xirr_amounts_reconstructed  ABSENT
+totals.xirr_amounts_without_net_cash_flow  4
+totals.xirr_annualisation_caveat   "... à partir d'une fenêtre de 171 jours ..."
+```
+
+**`xirr_valuation_date` vaut le vendredi 21/08 alors que l'appel est fait le
+dimanche 23/08.** C'est exactement le correctif : la date suit les
+`price_priced_at` des lignes — `2026-08-21T20:00:02Z` (RIO),
+`15:35:43Z` (AIXA), `20:00:03Z` (EOG), `20:00:00Z` (TMDX) — dont le maximum
+tombe le 21/08. Avant, le payload servait `2026-08-23` et 173 jours.
+
+Le taux remonte de **46,8155 % à 47,7033 %**, soit les **+0,8878 point** que le
+§8.2 avait mesurés hors production. Il ne s'agit pas d'un gain : c'est le
+glissement de deux nuits de calendrier qui est retiré.
+
+#### `/benchmark` — et une prévision à corriger
+
+```
+shape_version              "v2"
+valuation_date             "2026-08-21"
+xirr_window_days           171          (racine)
+portfolio.xirr_window_days 171          (bloc portfolio)
+window_days                ABSENT aux deux niveaux
+amounts_reconstructed      ABSENT
+amounts_without_net_cash_flow  4
+portfolio.xirr             0.4770327117617491    -> 47,7033 %
+benchmark.xirr             0.3857222681969922    -> 38,5722 %
+delta_annualized_pt        9.131044356475693
+```
+
+**Le delta servi est +9,1310 pt, et non les « environ +11,3 pt » annoncés avant
+le déploiement.** L'annonce était fausse et la cause est identifiable : les
++11,306 pt du §8.7 viennent de la **fixture** `closes_2026_08_21.json`, dont la
+dernière clôture ISDW.L est celle du **20/08 (68,94)**. La production dispose de
+celle du **21/08 (69,32)**, donc un benchmark plus haut et un écart plus étroit.
+
+Et le chiffre servi n'est pas seulement plausible, il était **prédit** : la
+ligne B de la décomposition du §7.11 — calculée à la main, hors code, deux
+jours plus tôt — donnait `ptf 47,7033 % · bmk 38,5722 % · delta +9,1310 pt`.
+La production sert `47,70327 % · 38,57223 % · 9,131044`. **Identique à la
+sixième décimale.** Un calcul fait à la main sur la date des prix prédit
+exactement ce que le code corrigé rend ; c'est la meilleure confirmation
+disponible que le correctif fait ce qu'il annonce et rien de plus.
+
+**Le contrôle qui prouve qu'aucun PRIX n'a bougé**, en comparant au relevé
+§7.11 du même dimanche :
+
+| champ | §7.11 (v1) | maintenant (v2) |
+|---|---|---|
+| `benchmark.units` | `3.5788450095724316` | **identique** |
+| `benchmark.first_price_native` | `59.021053314208984` | **identique** |
+| `benchmark.last_price_native` | `69.31999969482422` | **identique** |
+| `benchmark.final_value_eur` | `212.43565234301056` | **identique** |
+| `portfolio.final_value_eur` | `217.21106417798978` | **identique** |
+| `delta_value_eur` | `4.775411834979224` | **identique** |
+| `valuation_date` | `2026-08-23` | `2026-08-21` |
+| fenêtre | `173` | `171` |
+| `delta_annualized_pt` | `8.943019475699355` | `9.131044356475693` |
+
+**Six chiffres de marché inchangés, trois chiffres de datation qui changent.**
+L'écart en euros — 4,78 € — ne bouge pas d'un centime ; seule son annualisation
+bouge. C'est la définition même de ce que la PR corrigeait.
+
+#### Le contrôle de stabilité : deux appels, six minutes d'écart
+
+Un dimanche, aucun prix ne peut bouger : c'est la seule fenêtre où « le taux
+n'a pas changé » est une affirmation **vérifiable** plutôt qu'une chance.
+
+```
+appel 1   2026-08-23T14:34:10Z
+appel 2   2026-08-23T14:39:52Z        ecart ~5 min 40 s
+```
+
+L'écart dépasse largement le **TTL de 60 s** du cache prix (`pricing.cache_-
+ttl_seconds`), donc le second appel a bel et bien redemandé ses cotations à
+yfinance — ce n'est pas un cache rejoué.
+
+```
+                          appel 1                 appel 2
+xirr                      0.4770327117617491      0.4770327117617491
+xirr_valuation_date       "2026-08-21"            "2026-08-21"
+xirr_window_days          171                     171
+```
+
+**Identiques bit à bit.** Avant correctif, ces deux appels auraient déjà rendu
+le même chiffre — la bascule se faisait à minuit UTC, pas à la minute — mais
+c'est précisément ce qui rendait le défaut difficile à voir : il ne se
+manifestait qu'entre deux journées, jamais dans une session de travail. Ce
+contrôle vaut donc surtout comme **base de référence** : il pourra être rejoué
+lundi, quand la date calendaire aura changé et pas la dernière clôture, et
+c'est là qu'il mordra.
+
+#### Contrôle négatif complet contre le §7.13
+
+| champ | §7.13 (v8) | v9 | écart |
+|---|---|---|---|
+| `fees_eur` | `11.989266922825076` | idem | **0** |
+| `fees_by_currency` | `{"USD": 10.43…, "EUR": 3}` | idem | **0** |
+| `gross_invested_eur` | `327.93805243152605` | idem | **0** |
+| `fees_pct_of_gross_invested` | `0.036559547859510606` | idem | **0** |
+| `fees_worst_order.ratio` | `38.29503829503829` | idem | **0** |
+| `concentration.hhi` | `0.2719545237794008` | idem | **0** |
+| `concentration.effective_lines` | `3.6770853674460735` | idem | **0** |
+| `concentration.max_weight` | `0.3726982503122689` | idem | **0** |
+| `currency_exposure` EUR / USD | `0.17375393728090008` / `0.8262460627191` | idem | **0** |
+| `dividends_reconciliation` | 5 / 4 / 0 / 1 | 5 / 4 / 0 / 1 | **0** |
+| `pending_gross_by_currency` | `{"USD": 1.1429554976999998}` | idem | **0** |
+| `cash_eur` / `cash_unavailable_reason` | `null` / `unrepresentable_movements` | idem | **0** |
+| `cash_diagnostics.computed_eur` | `-9.176959512544252` | idem | **0** |
+| `cash_diagnostics.pockets_native` | `{"EUR": 43.85…, "USD": -64.61…}` | idem | **0** |
+| `invested_eur` / `current_value_eur` | `185.93937180426474` / `217.21106417798978` | idem | **0** |
+| `total_pnl_eur` / `total_pnl_pct` | `32.22212045153779` / `0.17329369320155322` | idem | **0** |
+| `xirr_cash_flows` / `xirr_first_cash_flow` | 22 / `2026-03-03` | idem | **0** |
+
+Et par ligne : les quatre `current_price_native` (105,30 · 37,69 · 153,05 ·
+94,77), les quatre `price_priced_at`, les quatre `weight`, les quatre
+`recorded_pct_of_gross` — **tous inchangés**. `age_days` du `pending` RIO reste
+à **9** : le compteur suit toujours le calendrier, comme il le doit, et c'est le
+contrôle qui montre que le correctif n'a pas figé ce qui devait continuer de
+bouger.
+
+**Le correctif n'a touché que ce qu'il annonçait.**
+
+#### Les deux dettes du §7.5 sont closes
+
+1. La dette **priorité 1**, bloquante pour la PR 19 front — le XIRR daté du
+   calendrier — est corrigée et vérifiée en production.
+2. La scorie `xirr_window_days` du §7.11 est corrigée : le nom cité par le 4ᵉ
+   caveat existe désormais dans le payload qui le cite, aux deux niveaux.
+
+Reste la **première** dette du §7.5, hors périmètre de cette PR, et le chantier
+chiffré par `#71` : les **108,43 €** d'écart de trésorerie, dont le terme
+dominant est la conversion de devise interne au courtier.
+
+#### Ce qu'il faudra regarder lundi
+
+Le contrôle qui mordra vraiment est celui du **lendemain d'une séance** :
+`xirr_valuation_date` doit alors valoir le **lundi 24/08** dès que les prix de
+la séance sont servis, et pas avant. Deux erreurs symétriques restent possibles
+et aucune n'est encore observée : une date qui n'avancerait plus du tout
+(fenêtre gelée, taux qui ne bouge plus jamais), ou une date qui avancerait
+pendant la séance sur des prix partiels. Le premier appel de lundi tranche les
+deux.

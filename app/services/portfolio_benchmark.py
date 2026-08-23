@@ -83,17 +83,25 @@ import logging
 from datetime import date
 from typing import Any, Mapping, Sequence
 
+from app.services.portfolio_history import CALENDAR_RULE as HISTORY_CALENDAR_RULE
+from app.services.portfolio_history import FX_RULE as HISTORY_FX_RULE
 from app.services.xirr import HORIZON_WARNING_BELOW_DAYS as XIRR_HORIZON_WARNING_BELOW_DAYS
 from app.services.xirr import build_payload as build_xirr_payload
 
 logger = logging.getLogger(__name__)
 
+# v3 : `points[]`, la SÉRIE et non plus ses seules bornes, plus la datation
+# qui va avec (`fx_source`, `fx_rule`, `fx_max_staleness_days`,
+# `carried_forward_points`, `calendar_rule`) — cf. §9 de
+# `bloc_c_corrections.md`. Ajout PUR : aucun champ de v2 ne change de nom, de
+# type ni de valeur, et le contrôle négatif du §9 le vérifie champ à champ.
+#
 # v2 : `window_days` renommé `xirr_window_days` (aux deux niveaux) et
 # `amounts_reconstructed` retiré — cf. §8 de `bloc_c_corrections.md`. Bump
 # DOCUMENTAIRE : cette version n'entre dans aucune clé de cache, le payload
 # étant reconstruit à chaque appel. Elle existe pour que deux formes
 # différentes ne portent pas le même numéro.
-BENCHMARK_SHAPE_VERSION = "v2"
+BENCHMARK_SHAPE_VERSION = "v3"
 PRICE_SERIES = "close_total_return"
 
 # Même seuil que `xirr.HORIZON_WARNING_BELOW_DAYS`, IMPORTÉ et non recopié : un
@@ -101,6 +109,14 @@ PRICE_SERIES = "close_total_return"
 # de l'autre ferait dire à deux payloads du même chantier deux choses
 # différentes du même portefeuille.
 HORIZON_WARNING_BELOW_DAYS = XIRR_HORIZON_WARNING_BELOW_DAYS
+
+# IMPORTÉES de `portfolio_history`, jamais recopiées — même discipline que le
+# seuil d'horizon juste au-dessus. Les deux courbes doivent se superposer : si
+# l'une nommait « union » un calendrier que l'autre construit autrement, le
+# payload cesserait de dire ce qu'il sert. Ici la règle n'est pas seulement la
+# même, c'est le MÊME calendrier — l'appelant passe celui de `/history`.
+CALENDAR_RULE = HISTORY_CALENDAR_RULE
+FX_RULE = HISTORY_FX_RULE
 
 REASON_NO_CASH_FLOW = "no_cash_flow"
 REASON_NO_PRICE_SERIES = "no_price_series"
@@ -121,21 +137,34 @@ CAVEATS: tuple[str, ...] = (
 )
 
 
-def _close_at(series: Mapping[date, float], when: date) -> float | None:
+def _close_at(
+    series: Mapping[date, float], when: date, *, with_date: bool = False
+) -> Any:
     """Clôture du jour, ou la dernière connue avant lui.
 
     Un flux peut tomber un jour où la place du benchmark est fermée — un ordre
     passé le 1er mai sur une ligne londonienne, par exemple. Prendre la dernière
     clôture connue est ce qu'un ordre réel aurait fait ; refuser le flux
     perdrait un versement.
+
+    **Recherche vers l'ARRIÈRE uniquement**, jamais « le plus proche dans les
+    deux sens » : c'est l'invariant de la PR #40, un point ne peut pas être
+    converti ni valorisé par une donnée postérieure à lui.
+
+    `with_date` rend `(valeur, date de la valeur)` au lieu de la valeur seule.
+    C'est ce qui permet à `build_series` de DIRE qu'un point est reporté au lieu
+    de le laisser deviner : sans la date retenue, une clôture reportée est
+    indiscernable d'une clôture du jour.
     """
+    found: date | None = None
     if when in series:
-        return series[when]
-    best: date | None = None
-    for day in series:
-        if day < when and (best is None or day > best):
-            best = day
-    return series[best] if best is not None else None
+        found = when
+    else:
+        for day in series:
+            if day < when and (found is None or day > found):
+                found = day
+    value = series[found] if found is not None else None
+    return (value, found) if with_date else value
 
 
 def simulate(
@@ -221,6 +250,7 @@ def compare(
     name: str,
     valuation_date: date,
     amounts_without_net_cash_flow: int | None = None,
+    calendar: Sequence[date] | None = None,
 ) -> dict[str, Any]:
     """Payload complet : portefeuille, benchmark, et l'écart entre les deux.
 
@@ -234,6 +264,19 @@ def compare(
         fx_series,
         currency=currency,
         valuation_date=valuation_date,
+    )
+
+    # LA COURBE, sur le calendrier de `/portfolio/history` passé par l'appelant.
+    # Il est BORNÉ à la date de valorisation et se termine dessus : les deux
+    # taux ne sont comparables que datés du même jour (§8), et le dernier point
+    # doit être `final_value_eur`, pas la valeur d'une séance postérieure.
+    axis = [day for day in (calendar or []) if day <= valuation_date]
+    if not axis or axis[-1] != valuation_date:
+        axis.append(valuation_date)
+    series = (
+        build_series(flows, closes, fx_series, axis, currency=currency)
+        if simulated["unavailable_reason"] is None
+        else {"points": [], "carried_forward_points": 0, "fx_max_staleness_days": None}
     )
 
     terminal = (
@@ -305,6 +348,16 @@ def compare(
             "first_price_native": simulated["first_price_native"],
             "last_price_native": simulated["last_price_native"],
         },
+        # LA SÉRIE, et la datation qui la rend lisible. Les quatre champs de
+        # datation sont TOUJOURS présents, y compris quand la courbe est vide —
+        # un champ qui apparaît et disparaît force le consommateur à tester sa
+        # présence avant sa valeur, et c'est là que naissent les `?? 0`.
+        "calendar_rule": CALENDAR_RULE,
+        "fx_rule": FX_RULE,
+        "fx_max_staleness_days": series["fx_max_staleness_days"],
+        "carried_forward_points": series["carried_forward_points"],
+        "sessions": len(series["points"]),
+        "points": series["points"],
         # En POINTS annualisés. Positif = le portefeuille devant.
         "delta_annualized_pt": delta * 100 if delta is not None else None,
         "delta_value_eur": (
@@ -314,4 +367,158 @@ def compare(
             else None
         ),
         "caveats": list(CAVEATS),
+    }
+
+
+# --- v3 : la SÉRIE, et pas seulement ses bornes ------------------------------
+#
+# Jusqu'à v2 ce module ne servait que des scalaires terminaux — `units`,
+# `final_value_eur`, `first_price_native`, `last_price_native`. La Phase 0 de la
+# PR 19 front l'a constaté : superposer la courbe du benchmark à celle de
+# `/portfolio/history` demandait alors de REJOUER les 21 flux côté écran, de
+# racheter des parts à chaque date et de convertir jour par jour. C'est un
+# calcul financier dans un front qui n'a pas le droit d'en faire un, et surtout
+# c'est une deuxième implémentation de la même règle : le jour où l'une des
+# deux traiterait un cas de plus, les deux courbes divergeraient sans que rien
+# ne le signale.
+#
+# La série est donc servie ici, par le module qui décide déjà des unités.
+
+
+def units_timeline(
+    flows: Sequence[tuple[date, float]],
+    closes: Mapping[date, float],
+    fx_series: Mapping[date, float],
+    *,
+    currency: str,
+) -> list[tuple[date, float]] | None:
+    """Paliers `[(date de flux, unités cumulées après ce flux), ...]`.
+
+    Même arithmétique que `simulate`, et c'est voulu : un flux négatif achète
+    des parts au cours de sa date, un flux positif en vend. La fonction rend
+    `None` dès qu'un flux n'est pas jouable, exactement là où `simulate` rend
+    une raison — les deux refusent ensemble ou acceptent ensemble.
+    """
+    units = 0.0
+    steps: list[tuple[date, float]] = []
+    for when, amount in sorted(flows, key=lambda item: item[0]):
+        price = _close_at(closes, when)
+        if price is None or price <= 0:
+            return None
+        rate = 1.0
+        if currency != "EUR":
+            found = _close_at(fx_series, when)
+            if not found:
+                return None
+            rate = found
+        units += (-amount) / (price / rate)
+        if steps and steps[-1][0] == when:
+            steps[-1] = (when, units)
+        else:
+            steps.append((when, units))
+    return steps
+
+
+def _units_on(steps: Sequence[tuple[date, float]], when: date) -> float:
+    """Unités détenues à la clôture de `when`, flux du jour INCLUS.
+
+    Un flux passé le jour J achète ses parts à la clôture de J : à cette
+    clôture, elles sont détenues. C'est ce qui fait sauter la courbe le jour
+    d'un versement — le même saut que porte `/portfolio/history`, pour la même
+    raison, et c'est pourquoi `units` est servi par point : sans lui, un bond
+    de 36 € le 2026-08-05 se lirait comme un mouvement de marché.
+    """
+    held = 0.0
+    for effective, units in steps:
+        if effective > when:
+            break
+        held = units
+    return held
+
+
+def build_series(
+    flows: Sequence[tuple[date, float]],
+    closes: Mapping[date, float],
+    fx_series: Mapping[date, float],
+    calendar: Sequence[date],
+    *,
+    currency: str,
+) -> dict[str, Any]:
+    """Valeur du portefeuille benchmark, un point par séance de `calendar`.
+
+    `calendar` est celui de `/portfolio/history`, passé par l'appelant et non
+    reconstruit : deux courbes qui doivent se superposer ne peuvent pas dériver
+    chacune son axe. Une date de plus d'un côté, et le lecteur compare deux
+    abscisses différentes sans le voir.
+
+    ## Le report N'EST PAS borné ici, à l'inverse de `/portfolio/history`
+
+    Là-bas, `MAX_CARRY_FORWARD_DAYS` existe parce qu'une LIGNE peut être
+    suspendue des semaines pendant que le reste du portefeuille cote : reporter
+    sa dernière clôture produirait une courbe lisse et fausse sur une
+    composante, invisible dans la somme. Ici il n'y a qu'une ligne, et c'est le
+    même `_close_at` qui décide déjà de `last_price_native` et de
+    `final_value_eur`. Borner la courbe en laissant sa valeur terminale non
+    bornée créerait deux règles dans un module qui n'en a qu'une, et ferait
+    diverger le dernier point du chiffre servi juste à côté.
+
+    L'invariant tient donc **par construction** : le point daté de la date de
+    valorisation vaut `final_value_eur`, sans recollement ni cas particulier.
+
+    Le report reste SIGNALÉ point par point (`carried_forward`) et son ampleur
+    est lisible — mesuré sur la fenêtre réelle : 3 séances sur 123, au plus 4
+    jours de report, tous des jours fériés du LSE où XETRA ou le NYSE cotaient
+    encore (2026-04-06, 2026-05-04, 2026-05-25).
+    """
+    currency = (currency or "EUR").upper()
+    empty: dict[str, Any] = {
+        "points": [],
+        "carried_forward_points": 0,
+        "fx_max_staleness_days": None,
+    }
+    steps = units_timeline(flows, closes, fx_series, currency=currency)
+    if steps is None or not closes or not calendar:
+        return empty
+
+    points: list[dict[str, Any]] = []
+    carried = 0
+    # Même définition qu'au §5.3 de `bloc_c_corrections.md` : le plus grand
+    # écart, en jours CALENDAIRES, entre un point et le taux qui l'a converti.
+    # Compté SEULEMENT là où un taux a servi — `null` sur un benchmark libellé
+    # en euros, jamais `0`, qui affirmerait « le change était frais » sur des
+    # points où il n'y a jamais eu de change.
+    fx_max_staleness: int | None = None
+    for day in calendar:
+        price, price_day = _close_at(closes, day, with_date=True)
+        rate, rate_day = (1.0, None)
+        if currency != "EUR":
+            rate, rate_day = _close_at(fx_series, day, with_date=True)
+        if price is None or price <= 0 or not rate:
+            # `null` et non `0` : un jour sans cours exploitable ne vaut pas
+            # zéro, on ignore ce qu'il vaut. Un `0` ferait plonger la courbe.
+            points.append({"date": day.isoformat(), "value_eur": None})
+            continue
+        units = _units_on(steps, day)
+        stale = price_day != day
+        if stale:
+            carried += 1
+        if rate_day is not None:
+            staleness = (day - rate_day).days
+            if fx_max_staleness is None or staleness > fx_max_staleness:
+                fx_max_staleness = staleness
+        points.append(
+            {
+                "date": day.isoformat(),
+                "value_eur": units * price / rate,
+                "units": units,
+                # Une seule ligne, donc un BOOLÉEN — là où `/portfolio/history`
+                # sert `stale_lines`, une liste, parce qu'il en suit sept.
+                "carried_forward": stale,
+            }
+        )
+
+    return {
+        "points": points,
+        "carried_forward_points": carried,
+        "fx_max_staleness_days": fx_max_staleness,
     }

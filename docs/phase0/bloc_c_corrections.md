@@ -2570,6 +2570,173 @@ deux.
 
 ---
 
+### 8.12 Le contrôle du lendemain, rejoué neuf jours plus tard
+
+Le §8.11 se terminait sur ce qu'il fallait regarder lundi 24/08. Il a été fait
+le **mercredi 02/09 à 17:45-17:48 UTC**, soit neuf jours calendaires plus tard.
+Le retard **renforce** le contrôle au lieu de l'affaiblir : la question posée
+était « la date avance-t-elle avec les séances », et on l'interroge sur **huit
+séances** au lieu d'une, sans qu'aucune intervention n'ait eu lieu entre les
+deux relevés — dernier commit du dépôt `1aba004`, dernière écriture en base
+`2026-08-22T12:17:54Z`.
+
+#### La date a suivi les séances
+
+| champ | 23/08 (§8.11) | 02/09 | écart |
+|---|---|---|---|
+| `xirr_valuation_date` | `2026-08-21` | `2026-09-02` | **+8 séances** |
+| `xirr_window_days` | 171 | **183** | +12 jours calendaires |
+| `xirr_first_cash_flow` | `2026-03-03` | idem | 0 |
+| `shape_version` | `v9` | idem | 0 |
+
+Les huit séances sont celles que `/portfolio/history` énumère après le 21/08 —
+24, 25, 26, 27, 28, 31/08 puis 01 et 02/09 — et 2026-03-03 + 183 jours tombe
+bien le 02/09. **La première erreur symétrique redoutée au §8.11, la fenêtre
+gelée, est écartée sans ambiguïté** : la date n'est pas restée sur le 21/08.
+
+#### Elle ne vaut PAS la dernière séance close, et c'est exactement la règle
+
+L'attendu posé avant la mesure était `2026-09-01`, la dernière séance US close.
+Ce n'est pas ce qui est servi, et le payload dit pourquoi tout seul :
+
+```
+pricing.mode          "live"
+RIO   price_priced_at 2026-09-02T17:45:34Z   market_state REGULAR
+EOG   price_priced_at 2026-09-02T17:45:36Z   market_state REGULAR
+TMDX  price_priced_at 2026-09-02T17:45:06Z   market_state REGULAR
+AIXA  price_priced_at 2026-09-02T15:37:48Z   market_state POST
+                                             -> XETRA clot a 15:30 UTC
+max des quatre dates -> 2026-09-02
+```
+
+Le relevé est pris **séance US ouverte**. `priced_valuation_date` prend le
+maximum des horodatages réellement servis : il tombe le 02/09. La ligne XETRA
+est cohérente de son côté — 15:37:48Z est bien postérieur à la clôture de
+Francfort, donc c'est la clôture du jour et non une bougie partielle.
+
+Le contrôle croisé qui nomme la différence sans l'inventer : `/portfolio/risk`,
+appelé dans la même minute, sert `as_of: "2026-09-01"` et
+`weights_priced_at: "as_of_close"`. **Deux endpoints, deux dates, chacun disant
+laquelle il est** — c'est la séparation posée par le `CLAUDE.md`, et elle tient.
+`2026-09-01` était donc la bonne réponse à une autre question que celle que
+`/summary` pose.
+
+#### La deuxième erreur symétrique n'en est pas une
+
+Le §8.11 redoutait « une date qui avancerait pendant la séance sur des prix
+partiels ». C'est littéralement ce qu'on observe, et ce n'est pas un défaut :
+la valeur terminale servie **est elle-même** la valorisation live de 17:45 —
+`current_value_eur` est la somme des quatre `current_price_native` portant ces
+mêmes horodatages. Numérateur et dénominateur reposent sur le même instant.
+
+La formulation du §8.11 supposait implicitement une lecture **hors séance**, la
+seule où `current_value_eur` est une somme de clôtures. En séance, dater la
+fenêtre du 01/09 en servant une valeur du 02/09 raccourcirait la fenêtre d'un
+jour sous une valeur plus fraîche — donc **gonflerait** le taux annualisé.
+C'est exactement l'approximation que le choix de `max` au §8.3 refuse. Le
+comportement servi est celui qui ne flatte pas.
+
+#### Ce que ce relevé ne tranche PAS, et qui l'a déjà été
+
+Le 02/09, la date des prix et la date calendaire **coïncident**. Ce relevé seul
+ne distingue donc pas « la date suit les prix » de « la date suit le
+calendrier » : les deux rendraient `2026-09-02`. C'est le relevé du dimanche
+23/08 qui a tranché ce point-là, en servant `2026-08-21` contre un calendrier
+au `2026-08-23`.
+
+**Les deux moitiés sont complémentaires, et il fallait les deux** : le 23/08 a
+prouvé la règle, le 02/09 prouve qu'elle n'a pas figé la fenêtre. Aucune ne se
+suffit — une règle juste appliquée une fois puis gelée rendrait le même chiffre
+pour toujours, et une date qui avance sans suivre les prix est le défaut
+d'origine.
+
+#### Les deux horloges, dans le même payload
+
+Le contrôle le plus net tient en une ligne, et il était déjà armé au §8.11 : le
+dividende RIO détaché le 2026-08-14 y portait `age_days: 9`. Il porte
+aujourd'hui **19**, soit exactement les 10 jours calendaires écoulés depuis, et
+son statut reste `pending` (fenêtre de règlement 60 jours).
+
+```
+compteur calendaire   age_days             9 -> 19   (+10 jours calendaires)
+compteur de marche    xirr_window_days   171 -> 183  (+8 seances, 12 jours)
+```
+
+**Deux compteurs, deux horloges, dans le même objet JSON, et chacun a suivi la
+sienne.** Le correctif n'a pas figé ce qui devait continuer de bouger, et n'a
+pas mis au calendrier ce qui devait suivre le marché.
+
+#### Le taux servi et la valeur terminale
+
+```
+totals.xirr                 0.21004403793025206   -> 21,0044 %
+totals.current_value_eur    203.9829125700308     -> 203,98 EUR
+fx_rate_eurusd              1.1592858   (spot yfinance, 2026-09-02T17:45:53Z)
+```
+
+Contre le 23/08 : **47,7033 %** et **217,21 €**. **Aucune décomposition de
+l'écart n'est tentée, et c'est délibéré** : neuf jours de marché séparent les
+deux relevés — huit séances de prix, un change passé de 1,1693 à 1,1593, une
+fenêtre allongée de 12 jours, et l'annualisation qui amplifie sur 183 jours.
+Ces termes ne se séparent pas à partir de deux relevés ; les isoler demanderait
+de rejouer chaque séance, ce qu'aucune lecture ponctuelle ne permet. La
+décomposition du §8.2 était lisible parce qu'**un seul terme y bougeait** ; ici
+ils bougent tous. Le chiffre est servi, pas expliqué.
+
+#### `/benchmark` — la même date, et deux centimes qui s'expliquent
+
+```
+valuation_date              "2026-09-02"        identique a /summary
+xirr_window_days            183                 racine ET bloc portfolio
+portfolio.xirr              0.21016522154064543 -> 21,0165 %
+portfolio.final_value_eur   203.99062302081006
+benchmark.xirr              0.3264633904142792  -> 32,6463 %
+delta_annualized_pt         -11.629816887363376
+```
+
+La **date** est identique à celle de `/summary` : c'est la garantie du §8.3,
+`_priced_day_from_summary` la lit au lieu de la recalculer. La **valeur**
+diffère de 0,0077 € parce que les deux payloads ont été demandés à ~90 s
+d'écart, au-delà du TTL de 60 s du cache prix : chacun a redemandé ses
+cotations en séance ouverte. Ce n'est pas une divergence de calcul, ce sont deux
+instants — et la date, elle, ne peut pas diverger par construction.
+
+Le portefeuille est désormais **derrière** son benchmark de 11,63 points
+annualisés, contre +9,13 le 23/08. Même remarque que ci-dessus : deux relevés
+ne décomposent pas ce renversement.
+
+#### Contrôle d'intégrité après l'absence
+
+```
+portfolio_transactions   26 lignes   derniere ecriture 2026-08-22T12:17:54Z
+RIO   0.54168507      AIXA  1.00136051
+EOG   0.37901706      TMDX  0.9975679
+
+shape_version   summary v9   risk v5   benchmark v3   history v1
+```
+
+Les quatre quantités sont celles de la Phase 0 au chiffre près, donc l'empreinte
+de position n'a pas bougé et la comparaison au §8.11 est légitime. Les quatre
+versions de forme sont celles attendues : **aucun déploiement n'a eu lieu
+pendant l'absence**, et les quatre payloads servis sont bien ceux dont ce
+document décrit la forme.
+
+Inchangé aussi, et c'est voulu : `cash_eur` reste `null` avec
+`cash_unavailable_reason: "unrepresentable_movements"`. La dette de trésorerie
+du §7.5 n'a pas été touchée et ne le sera pas par ce contrôle.
+
+#### Ce que ce contrôle ne prouve pas
+
+Qu'il n'existe pas un troisième défaut de datation en dehors des deux erreurs
+symétriques nommées. Il prouve que la date avance avec les séances et qu'elle se
+cale sur les prix servis ; il ne dit rien de ce que le front affiche, ni des
+108,43 € d'écart de trésorerie.
+
+**Le contrôle post-#73 est clos.** Les deux moitiés sont acquises : la règle
+(23/08) et sa permanence (02/09).
+
+---
+
 ## 9. PR HORS CHAÎNE — le benchmark sert sa COURBE, pas seulement ses bornes
 
 Demandée par la Phase 0 de la **PR 19 front**, qui en dépend et ne peut pas

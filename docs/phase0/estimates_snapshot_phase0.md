@@ -1571,4 +1571,242 @@ marquée serait une source résolvant un symbole autrement que nous — le cas
 
 ---
 
-**#78 est en production et vérifiée (§10). Reste le câblage cron, à exécuter par Daoudi avec la recette du §10.3, et le premier run avec la clé FMP (§10.6).**
+---
+
+## 11. PREMIER RUN CRON RÉEL — et le 402 qui n'est PAS arrivé dans la table
+
+Déclenché par le schedule le **2026-09-06 à 22:02 UTC**, comme prévu au §10.4.
+Le fetch FMP avec la clé est prouvé : c'est la vérification que ni les tests ni
+le run local ne pouvaient rendre (§9.8).
+
+### 11.1 Ce qui est en base
+
+```
+analyst_estimates_snapshot          134 lignes
+  fmp        120 lignes   12 symboles   (10 exercices chacun)
+  yfinance    14 lignes    7 symboles   (2 exercices chacun)
+
+analyst_estimates_capture            69 lignes
+  fmp        ok        12
+  fmp        refused   50
+  yfinance   ok         7
+```
+
+Conforme au compte rendu du job, ligne pour ligne. `symbol_matches = false` :
+**0 ligne** — aucune source n'a résolu un symbole autrement que nous.
+
+**yfinance — 3 lignes :**
+
+```
+AIXA  0y   2026-12-31  eps=0.73555  rev=576034280      nEPS=15 nREV=14 nOPI=15  returned='AIXA.DE' match=true
+AIXA  +1y  2027-12-31  eps=1.35620  rev=802465090      nEPS=15 nREV=14 nOPI=15  returned='AIXA.DE' match=true
+CRWD  0y   2027-01-31  eps=1.25634  rev=6006238900     nEPS=49 nREV=47 nOPI=50  returned='CRWD'    match=true
+```
+
+**fmp — 3 lignes :**
+
+```
+AAPL  2021-09-25  eps=5.60786  rev=366419852406  ebitda=112207740754  nEPS=19  nOPI=null  label=null
+AAPL  2022-09-24  eps=6.09835  rev=392776831583  ebitda=128537958615  nEPS=12  nOPI=null  label=null
+AAPL  2023-09-30  eps=6.05760  rev=383094279806  ebitda=136090710429  nEPS=24  nOPI=null  label=null
+```
+
+**Les 12 servis par FMP sont exactement les 12 amorces du §8.1** — `AAPL BAC
+GOOGL INTC JPM KO MSFT NVDA PFE TSLA WFC XOM`, 10 exercices chacun. La frontière
+mesurée en Phase 0 se rejoue à l'identique un mois plus tard, cette fois par le
+job et non à la main.
+
+### 11.2 Le 402 est dans les LOGS, pas dans la table — et la table dit faux
+
+C'est le résultat le plus important de ce run, et il contredit le compte rendu
+attendu.
+
+```
+attendu (logs)   402 Payment Required
+en base          http_status = 503   sur les 50, sans exception
+                 error_message = "SourceUnavailableError: Source fmp indisponible : réponse non JSON"
+```
+
+**Zéro ligne à 402.** Deux défauts se composent :
+
+1. **`FMPService._get` ne connaît pas le 402.** Il traite 429, 401/403, 404 et
+   ≥500 ; le 402 tombe dans le cas général, `resp.json()` échoue sur un corps
+   non-JSON, et l'erreur devient **« réponse non JSON »**. Or ce n'est pas une
+   réponse malformée : c'est un refus **parfaitement formé** que personne n'a lu.
+2. **`http_status` de la table ne porte PAS le statut de la source.** Il porte le
+   `503` que le job écrit en dur dans son `except SourceUnavailableError`,
+   c'est-à-dire le code que **notre API** aurait servi. La colonne promet le
+   statut de la source et livre notre traduction.
+
+**Pourquoi ça compte, et pas seulement pour l'élégance :** dans six mois,
+quelqu'un qui lit cette table conclura que FMP renvoie des réponses malformées
+sur les lignes européennes. C'est faux, et c'est indiscernable de la vérité
+depuis la table seule. Le rapport a passé des pages à distinguer `refused` de
+`empty` pour ne pas re-sonder un symbole hors plan — et la première mesure
+réelle enregistre le bon **statut métier** (`refused`) avec le **mauvais motif**.
+
+Le `refused` reste juste, la logique de re-sondage mensuel n'est pas atteinte, et
+les 50 lignes ne sont pas à jeter. Mais le motif est à corriger, et les lignes
+déjà écrites porteront le mauvais message jusqu'à ce qu'un re-sondage les
+réécrive.
+
+**Correctif proposé (PR n° 1 de la file) :** ajouter `402` à la table de
+traduction de `_get` — `SourceUnavailableError("fmp", "plan insuffisant (402)")`
+— et faire remonter le statut réel jusqu'à la capture plutôt que de l'inventer.
+La forme la plus simple est de porter le code HTTP sur l'exception ; le job le
+lit s'il existe, et retombe sur `503` seulement s'il n'y en a pas.
+
+**Troisième forme du refus FMP, consignée** : le §2.3 en connaissait deux — un
+corps `Error Message` (503 chez nous) et une liste vide (404). En voici une
+troisième, **402 avec un corps non-JSON**, que le code ne savait pas lire.
+
+### 11.3 yfinance : 7 symboles et non 4 — écart, pas conformité
+
+Les sept : `AIXA CRWD EOG NVO RIO TMDX VOXR`. Quatre positions ouvertes, et
+**trois positions CLÔTURÉES** — `CRWD`, `NVO`, `VOXR`.
+
+Ce ne sont pas des candidats sondés : le sondage n'existe que côté FMP.
+`portfolio_symbols()` fait un `SELECT DISTINCT ticker FROM transactions` hors
+`CASH`, ce qui rend **tout titre jamais négocié**, pas les positions ouvertes.
+
+**C'est un écart, et il est écrit noir sur blanc dans le code** : le docstring de
+la fonction dit « Tickers **ouverts** du portefeuille », ce que la requête ne
+fait pas. Un docstring qui décrit une intention que le code ne tient pas est
+exactement ce que le dépôt proscrit — et il a fallu la production pour le voir,
+parce que la base de test locale n'avait aucune transaction.
+
+**Coût réel : nul.** Trois appels yfinance de plus par jour, sans quota et sans
+euro. La question n'est donc pas le coût mais l'intention : capturer les
+révisions d'un titre revendu est défendable — on peut y revenir — mais ce doit
+être une décision, pas un effet de bord d'une requête qui ne filtre pas.
+
+**Et l'écart a livré ce qui manquait au §9.8.** `CRWD` clôture au **31 janvier** :
+
+```
+CRWD  0y   period_end = 2027-01-31   fiscal_year = 2027
+CRWD  +1y  period_end = 2028-01-31   fiscal_year = 2028
+```
+
+**Le premier émetteur à exercice décalé jamais passé par la règle d'ancrage**,
+et elle le date correctement, en production, sans code particulier. Le §9.8
+disait « la règle est testée, aucun émetteur réel à exercice non calendaire ne
+l'est ». Il l'est maintenant. Les six autres restent au 31 décembre.
+
+**Décision demandée à Daoudi**, et je ne la prends pas : restreindre aux
+positions ouvertes (et corriger le docstring), ou assumer les titres clôturés
+(et corriger le docstring dans l'autre sens). Le second garde `CRWD`, donc garde
+la preuve d'ancrage décalé.
+
+### 11.4 Le sondage a brûlé 50 appels sur des lignes non-US
+
+Les 50 candidats sondés, par suffixe de place :
+
+```
+.L (Londres)   42     .F (Francfort)  3     .IL  2
+.SZ (Shenzhen)  1     .MU (Munich)    1     .SG  1
+
+au format US ^[A-Z]{1,5}$ : 0 sur 50
+```
+
+Échantillon : `002795.SZ`, `07G.F`, `096.F`, `096.MU`, `096.SG`, `0A3N.L`,
+`0A40.L`, `0A46.L`… **Aucun n'est un symbole US.**
+
+**Deux causes, et la première est la vraie.**
+
+1. **Le job n'applique pas la gate `is_us_ticker` que la ROUTE applique.**
+   `/ticker/{symbol}/analyst-estimates` refuse un symbole hors `^[A-Z]{1,5}$`
+   **avant tout appel réseau** ; le job appelle `FMPService` directement et
+   court-circuite cette porte. Les 50 appels étaient donc perdus d'avance, et
+   une seule ligne de filtre les aurait tous économisés.
+2. **`Universe.country == 'United States'` est le pays de la SOCIÉTÉ, pas de la
+   place de cotation.** L'univers porte 35 466 lignes de places secondaires
+   allemandes (mesuré, `brief_shariah_musaffa.md` §1.3) : filtrer sur le pays
+   ramène les lignes londoniennes et francfortoises d'émetteurs américains.
+
+S'y ajoute un facteur aggravant : `next_probe_batch` prend les candidats **dans
+l'ordre alphabétique**, et `0A…`, `002795` trient avant les lettres. Le sondage a
+donc commencé par le pire segment possible de l'univers.
+
+**Correctif proposé (PR n° 2) :** filtrer les candidats par `is_us_ticker` —
+c'est la même fonction que la route, importée telle quelle, pas une regex
+recopiée. Puis, en second, ordonner autrement que par ordre alphabétique : la
+colonne `market_cap` de `universe` est une **catégorie textuelle**, donc
+inutilisable pour trier, mais `financial_metrics.revenues` donne un proxy
+numérique déjà en base. Sans ce tri, on sonde 6 900 symboles US dans l'ordre de
+l'alphabet — correct, mais on découvre `ZTS` après `AAPL` dans 138 jours.
+
+**Effet chiffré du correctif n° 1** : à 50 candidats/jour, les 50 appels du
+premier run auraient tous porté sur des symboles éligibles. Sur les ~7 266 lignes
+US de l'univers, la part au format US est ce qui borne le sondage utile ; le
+mesurer est le premier travail de cette PR.
+
+### 11.5 La clé FMP apparaît en clair dans les logs
+
+`httpx` journalise l'URL complète à chaque requête, et FMP prend sa clé **en
+query string** — c'est le protocole, pas notre choix (`FMPService._get` :
+`{**params, "apikey": self.api_key}`). Chaque ligne de log du job porte donc la
+clé.
+
+Les logs Railway sont privés, donc ce n'est pas une fuite publique. Mais c'est
+contraire à l'hygiène du dépôt, qui refuse jusqu'à exposer un *fragment* de la
+clé partagée dans `/api/v1/health` — et une clé en clair traverse ensuite tout
+ce qui agrège des logs.
+
+**Correctif proposé (PR n° 3) : un filtre de journalisation qui expurge, pas une
+coupure du logger.** Mettre `httpx` en `WARNING` supprimerait aussi les URL, qui
+sont utiles au diagnostic. Un `logging.Filter` posé sur `httpx` **et**
+`httpcore` remplaçant `apikey=<valeur>` par `apikey=***` garde la ligne et retire
+le secret. À installer aux deux endroits — `app/main.py` et le script — sans quoi
+le chemin cron resterait découvert.
+
+**Ce que je ne propose PAS : passer la clé en en-tête.** La documentation FMP
+`/stable/` ne décrit que le paramètre `apikey`, et rien dans nos mesures ne
+prouve qu'un en-tête soit accepté. Le tester est une mesure à faire avant, pas
+une hypothèse à câbler — c'est exactement l'écart doc/réalité qui a fait câbler
+un porteur OAuth optionnel côté FINRA.
+
+### 11.6 `Pandas4Warning` — dette de dépendance, rien à faire
+
+`yfinance 0.2.66` appelle `pd.Timestamp.utcnow()`, déprécié par pandas 4. Le
+warning sort à chaque appel, dans le job comme dans la suite de tests (18
+occurrences).
+
+**Bruit connu, aucune action.** Le code fautif est dans `yfinance`, pas chez
+nous ; le corriger demanderait de patcher une dépendance. À consigner comme
+dette : le jour où pandas retirera la méthode, `yfinance` cassera, et le job
+avec — donc le point de vigilance est la **montée de version de pandas**, pas le
+warning.
+
+### 11.7 Le service a tourné UNE fois — confirmé par l'heure des écritures
+
+```
+premiere ecriture  2026-09-06 22:02:22.434702+00:00
+derniere ecriture  2026-09-06 22:02:36.996093+00:00
+etendue            14,6 s     69 captures     1 minute distincte     1 snapshot_date
+```
+
+**Un seul agrégat de 14,6 secondes**, dans une seule minute, sur une seule date
+logique. Une boucle de redémarrage aurait produit des grappes espacées de
+quelques secondes tout au long de la nuit — c'est précisément ce que le §10.3
+annonçait comme le piège, et `Restart Policy: NEVER` l'a évité.
+
+Le job idempotent rend ce contrôle possible : une seconde exécution n'aurait pas
+créé de doublon, seulement décalé `fetched_at`. C'est donc bien
+`max(fetched_at) − min(fetched_at)` qui tranche, pas le nombre de lignes.
+
+### 11.8 La file, dans l'ordre
+
+| # | quoi | pourquoi maintenant |
+|---|---|---|
+| **1** | **402 lisible dans `_get`, statut réel jusqu'à la capture** | la table dit un motif faux sur 50 lignes, et c'est la mesure de référence du périmètre FMP |
+| **2** | **gate `is_us_ticker` sur les candidats du sondage** | 50 appels perdus par run, soit toute la découverte de périmètre |
+| **3** | **filtre de log expurgeant `apikey=`** | hygiène, et le correctif est petit et sans risque |
+| **4** | *décision* : positions ouvertes ou tous titres négociés | écart docstring/code à refermer d'un côté ou de l'autre |
+| — | `Pandas4Warning` | rien à faire, à surveiller lors d'une montée pandas |
+
+Les trois premières sont de petites PR indépendantes. Aucune n'est bloquante :
+le job tourne, écrit juste, et sa donnée est exploitable dès maintenant.
+
+---
+
+**Le cron tourne et écrit juste (§11). Trois petites PR en file : le 402 lisible, la gate US sur le sondage, l'expurgation de la clé dans les logs — et une décision sur le périmètre yfinance.**

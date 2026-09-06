@@ -648,6 +648,21 @@ Corps identique sur les **8** refus d'estimations :
 {"error":"You don't have access to this resource."}
 ```
 
+**Contrôle négatif, obtenu par accident et gardé pour ce qu'il vaut.** Les mêmes
+12 appels relancés **sans jeton** rendent un message *différent* :
+
+```
+sans jeton   {"error":"Please use an API key."}          les 12
+avec jeton   {"error":"You don't have access to this resource."}   les 8 estimations
+             HTTP 200 + charge utile                              les 3 recommandations US
+```
+
+Deux messages, deux causes. Sans ce contrôle, on pouvait lire les 403 comme un
+défaut d'authentification ; ils disent bien **« authentifié, mais pas
+autorisé »**. C'est ce qui autorise à parler de mur de plan plutôt que de clé
+invalide — et c'est le genre de distinction qu'on ne fait qu'en ayant vu les
+deux sorties.
+
 **`/stock/eps-estimate` et `/stock/revenue-estimate` ne sont pas dans le tier
 gratuit.** Ce n'est pas une question de couverture de titre — le refus est le
 même sur les quatre, y compris sur EOG et TMDX que Finnhub connaît par ailleurs

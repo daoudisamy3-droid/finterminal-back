@@ -473,6 +473,14 @@ légère.
 
 ## 5. Ce que ce rapport ne tranche pas — les 4 arbitrages
 
+> **État au 2026-09-06 : les quatre sont clos, sauf un point du n° 4.** Le n° 1
+> a été tranché par `curl` (restriction de symboles du plan) ; le n° 2 par le §8.3
+> après la mesure de frontière du §8.1 ; le n° 3 par le §8.4. Reste, du n° 4, la
+> seule inconnue factuelle du rapport : **les cron jobs Railway sont-ils
+> disponibles sur le plan du projet ?** Cette section est conservée telle qu'elle
+> a été écrite — elle date d'avant les mesures des §7 et §8, et l'écraser
+> effacerait ce qu'on ignorait à ce moment-là.
+
 1. **La cause du refus FMP (A ou B, §2.3).** Un `curl` avec la clé. Tant qu'il
    n'est pas fait, tout périmètre est spéculatif.
 2. **Le périmètre**, une fois (1) connu : portefeuille (aujourd'hui vide),
@@ -806,6 +814,380 @@ lourde de conséquence de tout ce rapport.
 3. **Remplacer FMP à terme** : la mesure dit que FMP Basic ne sert aucun titre du
    portefeuille et que yfinance les sert tous les quatre. Elle ne dit pas ce que
    vaudrait un FMP payant, qu'aucun appel n'a testé ici.
+
+---
+
+---
+
+## 8. PROPOSITION FINALE — après arbitrage des trois points du §7
+
+**Arbitrage rendu par Daoudi**, et qui commande cette section :
+
+1. **yfinance source primaire** du snapshot, en connaissance de cause — c'est
+   déjà la source primaire de fait du terminal. **FMP snapshoté EN PARALLÈLE**
+   sur son univers couvert : deux séries, jamais mélangées.
+2. **Horizon 2 exercices accepté** pour le portefeuille. L'horizon long FMP vit
+   sur sa propre série, là où elle existe.
+3. **FMP ni remplacé ni upgradé** : rétrogradé en source de spécialité. Aucun
+   plan payant.
+4. Finnhub : hors du chantier, mesuré vide. Clé révoquée.
+
+Toujours **aucune ligne de code**. Ce qui suit est à valider avant d'en écrire.
+
+### 8.1 La frontière FMP, mesurée sur 30 symboles — et ce n'est pas une règle
+
+30 symboles distincts appelés, échantillon volontairement biaisé vers le haut de
+la capitalisation pour trouver le bord.
+
+**Servis (12) :**
+
+```
+AAPL   MSFT   GOOGL   NVDA   TSLA   INTC
+JPM    BAC    WFC     XOM    KO     PFE
+```
+
+**Refusés (18) :**
+
+```
+RIO   AIXA   EOG    TMDX   HALO   ANET   FSLR   DECK   TTD
+SMCI  ENPH   DKS    ZS     TXRH   CROX   OLED   GILD   USB
+```
+
+**Trois hypothèses de règle, toutes les trois falsifiées par la mesure :**
+
+| règle supposée | ce qui la casse |
+|---|---|
+| « les mega caps » | **GILD** (~140 Md$) refusé, **PFE** (~150 Md$) servi — voisins immédiats |
+| « le S&P 100 » | **GILD** et **USB** en sont membres et sont refusés |
+| « le DJIA » | **TSLA**, **XOM**, **BAC**, **WFC**, **PFE**, **GOOGL** n'en sont pas et sont servis |
+
+Le secteur ne tranche pas non plus : deux banques d'un côté (`JPM`, `BAC`, `WFC`
+servies) et une de l'autre (`USB` refusée) ; deux pharmas séparées (`PFE` servie,
+`GILD` refusée).
+
+> **Conclusion, et c'est la plus lourde de conséquence de tout le rapport :
+> l'ensemble servi par FMP Basic est une LISTE, pas un critère.** On ne peut pas
+> prédire si un symbole passera. On ne peut que le demander, et retenir la
+> réponse.
+
+C'est exactement ce que la table des refus du §4.1 rend possible, et ça la fait
+passer de garde-fou à **mécanisme de découverte**. Le périmètre FMP n'est pas une
+donnée d'entrée du chantier : c'est un **résultat** qu'il produit.
+
+**Ce que cette mesure ne dit pas** : la taille de la liste. 12 sur un échantillon
+choisi parmi les plus grosses capitalisations ne s'extrapole pas aux 7 266
+symboles de l'univers — le taux réel y est nécessairement plus bas, et le
+connaître exactement coûterait **7 266 appels, soit 29 jours** à 250/jour. On ne
+le fera pas (§8.3).
+
+### 8.2 Schéma définitif
+
+#### Table 1 — `analyst_estimates_snapshot`
+
+```
+-- CLE PRIMAIRE (5 colonnes)
+source          str    PK    "yfinance" | "fmp"
+symbol          str    PK    NOTRE symbole, celui du portefeuille / de l'univers
+period_type     str    PK    "annual" | "quarter"
+period_end      date   PK    fin d'exercice ABSOLUE, resolue (cf. 8.2.a)
+snapshot_date   date   PK    jour logique de capture, UTC
+
+-- TRACABILITE DE LA SOURCE
+symbol_returned str          le symbole rendu PAR la source
+symbol_matches  bool         symbol_returned == symbol, calcule a l'ecriture
+period_label    str          l'etiquette brute ("0y", "+1q") ; null si la source date
+fiscal_year     int  index   derive de period_end, pour regrouper les revisions
+fetched_at      timestamptz  instant REEL de la capture
+
+-- VALEURS (toutes nullable, sans exception)
+eps_low / eps_avg / eps_high                    float
+revenue_low / revenue_avg / revenue_high        float
+ebitda_low / ebitda_avg / ebitda_high           float    -- fmp seul
+ebit_low / ebit_avg / ebit_high                 float    -- fmp seul
+net_income_low / net_income_avg / net_income_high  float -- fmp seul
+sga_low / sga_avg / sga_high                    float    -- fmp seul
+
+-- LES TROIS COMPTES, SEPARES
+num_analysts_eps         int
+num_analysts_revenue     int
+num_analysts_opinions    int    -- yfinance info.numberOfAnalystOpinions ; null chez fmp
+
+-- CONTEXTE yfinance, gratuit a l'ecriture
+year_ago_eps / year_ago_revenue      float
+eps_current / eps_7d / eps_30d / eps_60d / eps_90d   float   -- eps_trend
+eps_up_7d / eps_up_30d / eps_down_7d / eps_down_30d  int     -- eps_revisions
+```
+
+#### Table 2 — `analyst_estimates_capture` (la table des refus, conservée)
+
+```
+source          str    PK
+symbol          str    PK
+snapshot_date   date   PK
+
+status          str    "ok" | "refused" | "empty" | "anchor_unresolved" | "error"
+rows_written    int
+http_status     int    nullable
+error_message   str    nullable
+symbol_returned str    nullable
+fetched_at      timestamptz
+```
+
+**Elle porte trois choses qu'aucune autre ne porte** : « on a regardé et la
+source a refusé » (18 lignes sur 30 dès le premier jour), la **découverte du
+périmètre FMP** (§8.1), et la preuve qu'une journée n'a pas été sautée.
+
+#### a) `period_end` — règle d'ancrage, écrite y compris pour le non testé
+
+FMP **date** ses périodes (`2026-09-27`) : `period_end` = la valeur brute, rien à
+résoudre.
+
+yfinance **étiquette** (`0y`, `+1y`). Règle :
+
+```
+period_end('0y')  = info["nextFiscalYearEnd"]          -- fin de l'exercice EN COURS
+period_end('+1y') = nextFiscalYearEnd + 1 an, meme mois et meme jour
+```
+
+**Vérifié sur les 4 titres** : `2026-12-31` partout, recoupé par `yearAgoEps`
+(RIO `0y` porte `6,6920`, le réalisé FY2025).
+
+**Limite assumée : les 4 clôturent au 31 décembre.** La règle n'est donc pas
+testée sur un exercice décalé. Trois protections, dont deux existent précisément
+pour ce cas :
+
+1. **La règle ne suppose jamais décembre.** Elle lit `nextFiscalYearEnd` chez
+   l'émetteur. Un AAPL de septembre serait ancré au 27/09 sans code particulier.
+2. **`period_label` conserve l'étiquette brute.** Si l'ancrage se révélait faux,
+   la donnée reste **recalable après coup** au lieu d'être perdue. C'est la seule
+   raison d'être de cette colonne, et elle vaut son octet.
+3. **Garde-fou explicite, pas de devinette.** Si `nextFiscalYearEnd` est absent,
+   ou à plus de **400 jours** de `snapshot_date`, la ligne n'est **pas écrite** :
+   la table 2 reçoit `status: "anchor_unresolved"`. Une période mal datée est
+   pire qu'une période absente — elle se mélangerait silencieusement à une autre.
+
+**Le trimestriel yfinance n'est PAS ingéré au jour 1.** `mostRecentQuarter` est
+servi (2026-06-30 sur les 4), mais rien dans la mesure ne prouve que `0q` soit
+« le trimestre suivant ». Ancrer sur une supposition contredirait tout le reste
+de ce rapport. `period_type: "quarter"` existe dans la clé — elle est là pour le
+jour où la règle sera mesurée, ce qui est précisément l'argument du §4.1 sur
+l'absence de migrations.
+
+#### b) `0` trimestriel de RIO — règle de conversion, écrite
+
+Mesuré (§7.3.b) : yfinance rend les trimestres non couverts de RIO en **zéros**
+dans `revenue_estimate` et en `NaN` dans `earnings_estimate`. Deux
+représentations du même vide, dans le même payload.
+
+```
+REGLE : une valeur est ingeree comme NULL si le compte d'analystes
+        de SA metrique vaut 0 ou est absent.
+
+        Le test porte sur numberOfAnalysts, JAMAIS sur la valeur.
+```
+
+**Le test ne porte pas sur la valeur, et c'est le point.** Filtrer « si `avg == 0`
+alors `null` » détruirait un vrai zéro — un EPS prévisionnel nul existe, une
+société à l'équilibre en publie. Le compte d'analystes, lui, dit combien de gens
+ont formulé la prévision : **zéro analyste, donc pas de prévision, donc `null`**.
+C'est la doctrine `null ≠ 0` du dépôt appliquée à l'endroit où elle est
+vérifiable.
+
+Conséquence sur RIO au jour 1 : les 2 lignes trimestrielles ne seraient pas
+écrites (trimestriel hors périmètre), et les 2 annuelles le seraient
+intégralement.
+
+#### c) `symbol_returned` — stocké ET comparé
+
+Mesuré (§7.6) : Finnhub rend `RIO.L` quand on demande `RIO`. Finnhub est hors
+chantier, mais **la classe de défaut ne l'est pas** — c'est la même que la
+réattribution `GORO` et la collision `BCPC`/`BC-PC`.
+
+```
+symbol_returned = ce que la source a mis dans SON champ symbole
+symbol_matches  = (symbol_returned == symbol), calcule a l'ecriture
+```
+
+La ligne est **écrite quand même** avec `symbol_matches: false` — on ne jette pas
+une mesure, on la marque. Un `false` est une anomalie à lire, pas une erreur à
+taire. Sur les 12 symboles FMP servis, `data[].symbol` est égal au symbole
+demandé dans les 12 cas ; la colonne coûte donc zéro aujourd'hui et attrape le
+jour où ça change.
+
+#### d) Les trois comptes, séparés — rappel du chiffre qui l'impose
+
+```
+ticker    info.numberOfAnalystOpinions   earnings_estimate 0y   revenue_estimate 0y
+RIO                                  9                      6                    19
+AIXA.DE                             15                     15                    14
+EOG                                 27                     27                     9
+TMDX                                10                      9                    13
+```
+
+Aucun des quatre n'a les trois égaux. Trois panels distincts, trois colonnes.
+`num_analysts_opinions` est `null` côté FMP, qui ne sert pas cette notion — un
+`null` par **absence de concept**, pas par absence de donnée, et la colonne
+`source` suffit à le lire.
+
+### 8.3 Périmètre jour 1, et le coût en appels
+
+| série | source | symboles | appels/jour | lignes/jour |
+|---|---|---|---|---|
+| **portefeuille** | yfinance | **4** (RIO, AIXA.DE, EOG, TMDX) | **4** | 8 (2 périodes annuelles × 4) |
+| **univers couvert** | FMP | **12** (les servis du §8.1) | **12** | 120 (10 périodes × 12) |
+| | | **16** | **16** | **128** |
+
+**Coût FMP : 12 appels sur les 250 quotidiens, soit 4,8 % du budget** — et le
+budget reste **partagé avec l'API vivante** (§1.3). C'est confortable, et ça le
+reste même si la liste double.
+
+**Coût yfinance : 4 appels, aucun quota, aucun euro.** C'est la différence
+structurelle entre les deux séries.
+
+**La découverte du périmètre FMP est un job, pas un préalable.** Sonder les
+7 266 symboles de l'univers coûterait 29 jours de budget entier ; on ne le fait
+pas. À la place, le job quotidien **sonde N candidats non encore testés** en plus
+de son périmètre connu, et écrit le résultat dans la table 2 :
+
+```
+budget quotidien FMP    250
+  API vivante (marge)  -150
+  perimetre connu       -12
+  sondage               = 88 candidats/jour maximum
+```
+
+À 50 candidats/jour — marge volontairement large — les 200 plus grosses
+capitalisations de l'univers sont couvertes en **4 jours**, et la liste servie
+cesse d'être une devinette. **La table des refus se remplit d'elle-même, et le
+périmètre s'étend sans intervention.** Un candidat refusé est re-sondé rarement
+(mensuellement, pas quotidiennement) : un refus de plan ne change pas d'un jour à
+l'autre, et un refus recoûte un appel à chaque fois puisqu'il n'est jamais mis en
+cache (§1.3).
+
+### 8.4 Journal contre plein — chiffré, et je change d'avis
+
+Le §4.2 recommandait « plein si ≤ 20 symboles, journal au-delà ». Le périmètre
+mesuré tombe à 16, donc pile sur le seuil. Le calcul refait sur les **vraies**
+lignes le tranche autrement, et plus largement.
+
+```
+                        lignes/jour   lignes/an    taille/an   ans jusqu'a 133 Mo
+plein, perimetre jour 1        128      46 720       ~9,3 Mo               ~14
+plein, si la liste FMP
+  atteignait 60 symboles       608     221 920      ~44,4 Mo                ~3
+journal (estime, cf. infra)    ~15       5 500       ~1,1 Mo              >100
+```
+
+**Recommandation : PLEIN.** Trois raisons, dans cet ordre :
+
+1. **Le volume ne justifie pas la complexité.** 9,3 Mo/an, contre les 6,2 Mo de
+   `financial_metrics` et les 133 Mo refusés au chantier bulk. Le seuil de refus
+   est à **14 ans**. Optimiser maintenant, c'est payer une complexité certaine
+   contre un gain hypothétique.
+2. **Le journal déplace le coût vers la LECTURE.** Lire « la série du consensus
+   EPS 2026 de RIO » sur une table pleine est un `WHERE` ; sur un journal, il
+   faut reconstruire par report de la dernière valeur connue — c'est-à-dire
+   réintroduire exactement le mécanisme de `carried_forward` que
+   `/portfolio/history` a dû expliciter, mais dans l'ingestion.
+3. **Le taux de changement n'est pas mesuré, il est estimé.** `eps_trend` donne
+   un indice — sur `0y`, RIO et AIXA ont bougé en 7 jours, TMDX non
+   (`1.55900` = `1.55900`) — mais trois points ne font pas un taux. **Choisir le
+   journal reviendrait à dimensionner sur une estimation ; choisir le plein ne
+   suppose rien.**
+
+**Le déclencheur de bascule est écrit d'avance, pour ne pas dépendre d'une
+vigilance** : si la table dépasse **500 000 lignes** (≈ 100 Mo, ≈ le seuil déjà
+refusé une fois), le passage au journal se pose. La table 2 donne le compteur.
+
+### 8.5 Scheduler — trois options, une recommandation, une vérification à faire
+
+**Rappel de l'état mesuré (§3.1) : il n'existe rien.** Pas de dépendance, pas de
+tâche dans `lifespan`, pas de `railway.json`, pas de `.github/workflows`, un seul
+process `web` au `Procfile`.
+
+| option | ce que ça demande | ce que ça coûte |
+|---|---|---|
+| **A — Railway Cron** | un service supplémentaire dans le projet, `startCommand` = `python -m scripts.snapshot_estimates`, `cronSchedule` renseigné | **à vérifier dans le dashboard** : je n'ai aucun moyen de lire le plan Railway depuis le dépôt. C'est la seule inconnue de cette section |
+| **B — worker permanent** | un second process au `Procfile` avec sa propre boucle | un conteneur qui tourne 24 h pour 30 s de travail ; et deux instances écriraient deux fois |
+| **C — endpoint + cron externe** | une route protégée + un appel planifié depuis l'extérieur | ouvre une route qui écrit en base ; le déclencheur sort du projet |
+| **D — tâche dans `lifespan`** | `asyncio.create_task` | **écartée** : un redémarrage Railway rate la fenêtre en silence, et rien ne le signale |
+
+**Recommandation : A, avec repli sur C.**
+
+A est le seul qui garde la forme des trois `refresh_*` existants : **un module
+`scripts/` lançable à la main, à l'identique**. C'est ce qui rend une journée
+manquée rattrapable — `python -m scripts.snapshot_estimates --date 2026-09-07` —
+et c'est la propriété que B et D détruisent tous les deux.
+
+Si les cron jobs ne sont pas disponibles sur le plan, **C plutôt que B** : une
+route `POST /internal/snapshot` protégée par `SharedKeyMiddleware` (déjà en
+place, §CLAUDE.md) et déclenchée par un cron externe. Le déclencheur est dehors,
+mais le code reste dedans et reste rejouable.
+
+**Vérification à faire par Daoudi avant le code** : le projet Railway expose-t-il
+des cron jobs ? C'est la dernière inconnue qui change une décision.
+
+### 8.6 Le contournement du cache Redis, sans casser les autres consommateurs
+
+Le problème (§0) : `CACHE_TTL["fundamentals"]` vaut **7 jours**, donc un job
+quotidien qui passe par `FMPService.get_analyst_estimates` relirait Redis six
+jours sur sept et écrirait six copies identiques sous six `snapshot_date`
+différentes. **Un faux vert parfait** : la table se remplit, chaque ligne est
+horodatée, et rien n'est frais.
+
+**Trois options, et deux sont mauvaises :**
+
+| option | pourquoi non |
+|---|---|
+| baisser le TTL `fundamentals` à 24 h | touche **20 endpoints** qui n'ont rien demandé, et multiplie par 7 leur consommation du budget partagé de 250/jour |
+| appeler FMP hors de `FMPService` | duplique la gestion d'erreur, le mapping `Legacy Endpoint`, la traduction en exceptions — et les deux chemins divergeront |
+| **un drapeau sur `_get`** | ci-dessous |
+
+**Retenu : `bypass_cache: bool = False` sur `FMPService._get`, qui saute la
+LECTURE et conserve l'ÉCRITURE.**
+
+```
+cache.get   saute si bypass_cache
+cache.set   TOUJOURS execute
+```
+
+L'asymétrie est le cœur de la proposition, et elle a trois effets :
+
+1. **Le job voit toujours la donnée fraîche** — c'est ce qu'on cherchait.
+2. **Les autres consommateurs ne changent pas de comportement** : le défaut
+   `False` laisse les 20 endpoints strictement identiques. Un test le verrouille.
+3. **Le job RÉCHAUFFE le cache pour tout le monde.** L'API servira au pire une
+   donnée de 24 h au lieu de 7 jours, gratuitement, parce que le job est passé.
+   Un contournement qui améliore les autres appelants plutôt que de les ignorer.
+
+Côté yfinance, **rien à contourner** : les sept accesseurs d'estimations ne sont
+pas encore appelés par le dépôt, donc n'ont ni clé de cache ni TTL. Le job les
+lit directement. Si une famille `estimates` était cachée un jour, elle devrait
+naître avec sa propre clé de TTL — jamais sous `fundamentals`, dont ce chantier
+montre exactement pourquoi il est trop long pour ce genre de donnée.
+
+### 8.7 Ce qui reste à valider avant le code
+
+1. **Le schéma du §8.2** — et il est à valider **pour de bon** : sans migrations,
+   une table de snapshot se remplit dès le premier jour et ne se modifie plus
+   sans intervention manuelle sur une donnée non reconstructible.
+2. **Les cron jobs Railway** (§8.5) — la seule inconnue factuelle qui reste.
+3. **La liste FMP du jour 1** : partir des 12 mesurés, ou attendre les 4 jours de
+   sondage du §8.3 pour démarrer sur une liste stabilisée.
+
+### 8.8 Ce que cette proposition ne prétend pas
+
+Que la liste FMP des 12 soit complète — elle est le résultat d'un échantillon de
+30, biaisé vers le haut de la capitalisation, et le §8.1 dit pourquoi aucune
+règle ne permet de la deviner.
+
+Que l'ancrage `nextFiscalYearEnd` tienne sur un exercice décalé — il n'est
+vérifié que sur quatre émetteurs qui clôturent tous au 31 décembre, et le
+garde-fou des 400 jours existe pour que l'échec soit visible plutôt que silencieux.
+
+Et que le taux de changement du consensus justifie ou non le journal — il est
+estimé sur trois points, pas mesuré. C'est la raison pour laquelle la
+recommandation est celle qui ne suppose rien.
 
 ---
 

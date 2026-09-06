@@ -26,6 +26,15 @@ from app.exceptions import (
 
 logger = logging.getLogger(__name__)
 
+# Motifs lisibles pour les statuts d'erreur qu'une simple valeur numérique
+# rendrait opaques dans une table de refus lue des mois plus tard.
+_ERROR_REASONS: dict[int, str] = {
+    400: "requête refusée (HTTP 400)",
+    402: "plan insuffisant (HTTP 402 Payment Required)",
+    405: "méthode refusée (HTTP 405)",
+    410: "endpoint retiré (HTTP 410)",
+}
+
 
 class FMPService:
     """Wrapper async pour l'API Financial Modeling Prep (endpoints /stable/)."""
@@ -81,19 +90,32 @@ class FMPService:
         except httpx.RequestError as e:
             raise SourceUnavailableError("fmp", f"erreur réseau : {e}")
 
-        if resp.status_code == 429:
-            raise RateLimitError("fmp")
-        if resp.status_code in (401, 403):
-            raise SourceUnavailableError("fmp", "clé invalide")
-        if resp.status_code == 404:
-            raise TickerNotFoundError()
-        if resp.status_code >= 500:
-            raise SourceUnavailableError("fmp", f"HTTP {resp.status_code}")
+        status = resp.status_code
+        if status == 429:
+            raise RateLimitError("fmp", http_status=status)
+        if status in (401, 403):
+            raise SourceUnavailableError("fmp", "clé invalide", http_status=status)
+        if status == 404:
+            raise TickerNotFoundError(http_status=status)
+        # TOUT autre statut d'erreur, et pas seulement les 5xx.
+        #
+        # Le 402 tombait ici avant : non traité, il continuait jusqu'à
+        # `resp.json()`, échouait sur un corps non-JSON, et un refus
+        # PARFAITEMENT FORMÉ ressortait en « réponse non JSON ». Mesuré au
+        # premier run du snapshot d'estimations : 50 refus de plan enregistrés
+        # comme des réponses malformées (§11.2). Un statut d'erreur se lit
+        # avant de tenter de désérialiser un corps qui n'a aucune raison d'être
+        # du JSON.
+        if status >= 400:
+            reason = _ERROR_REASONS.get(status, f"HTTP {status}")
+            raise SourceUnavailableError("fmp", reason, http_status=status)
 
         try:
             data = resp.json()
         except Exception:
-            raise SourceUnavailableError("fmp", "réponse non JSON")
+            raise SourceUnavailableError(
+                "fmp", "réponse non JSON", http_status=status
+            )
 
         if isinstance(data, dict) and "Error Message" in data:
             error_message = data["Error Message"]
@@ -112,7 +134,10 @@ class FMPService:
             raise SourceUnavailableError("fmp", error_message)
 
         if not data or (isinstance(data, list) and len(data) == 0):
-            raise DataIncompleteError()
+            # Réponse RÉUSSIE sans donnée : le statut est celui du succès, pas
+            # un code de refus inventé. C'est ce qui sépare `empty` de
+            # `refused` dans la table des captures.
+            raise DataIncompleteError(http_status=status)
 
         await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data

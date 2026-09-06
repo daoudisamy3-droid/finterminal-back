@@ -35,12 +35,16 @@ from app.services.fx import FXService
 from app.services.portfolio_service import PortfolioService
 from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
+from app.log_redaction import install_secret_redaction
 from app.services.yfinance_service import YFinanceService
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
+# Juste après `basicConfig`, et avant tout appel sortant : `httpx` journalise
+# l'URL complète, et FMP prend sa clé en query string. Cf. `app/log_redaction`.
+install_secret_redaction()
 logger = logging.getLogger(__name__)
 
 

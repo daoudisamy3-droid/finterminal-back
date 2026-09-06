@@ -3,29 +3,60 @@
 from __future__ import annotations
 
 
+# `http_status` : le statut rendu par LA SOURCE, quand il y en a un.
+#
+# Il est optionnel et vaut `None` par défaut — une panne réseau ou une clé
+# absente n'ont pas de statut HTTP, et en inventer un serait le défaut qu'on
+# corrige ici. Ajouté parce que le premier run du snapshot d'estimations a
+# enregistré `503` sur 50 refus FMP réellement servis en **402** : le job
+# écrivait en dur le code que NOTRE API aurait rendu, et la table promettait le
+# statut de la source. Mesure et analyse : `estimates_snapshot_phase0.md` §11.2.
+#
+# À lire avec `getattr(exc, "http_status", None)` : les exceptions levées hors
+# d'un appel HTTP n'en portent pas.
+
+
 class TickerNotFoundError(Exception):
     """Aucune source n'a trouvé le ticker."""
+
+    def __init__(self, http_status: int | None = None) -> None:
+        self.http_status = http_status
+        super().__init__("Ticker introuvable")
 
 
 class RateLimitError(Exception):
     """Rate limit atteint sur une source de données."""
 
-    def __init__(self, source: str) -> None:
+    def __init__(self, source: str, http_status: int | None = None) -> None:
         self.source = source
+        self.http_status = http_status
         super().__init__(f"Rate limit atteint sur {source}")
 
 
 class SourceUnavailableError(Exception):
     """Source de données indisponible (clé manquante, réseau, HTTP 5xx, etc.)."""
 
-    def __init__(self, source: str, reason: str) -> None:
+    def __init__(
+        self, source: str, reason: str, http_status: int | None = None
+    ) -> None:
         self.source = source
         self.reason = reason
+        self.http_status = http_status
         super().__init__(f"Source {source} indisponible : {reason}")
 
 
 class DataIncompleteError(Exception):
-    """Données partielles mais utilisables, ou réponse vide."""
+    """Données partielles mais utilisables, ou réponse vide.
+
+    Porte `http_status` comme les autres, et il vaut typiquement **200** : une
+    liste vide est une réponse RÉUSSIE sans donnée. C'est ce qui la distingue
+    d'un refus, et confondre les deux ferait re-sonder tous les jours un
+    symbole que la source ne couvrira jamais.
+    """
+
+    def __init__(self, http_status: int | None = None) -> None:
+        self.http_status = http_status
+        super().__init__("Données incomplètes")
 
 
 class ImportAbortedError(Exception):

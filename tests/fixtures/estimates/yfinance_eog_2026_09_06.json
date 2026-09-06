@@ -1,0 +1,131 @@
+{
+  "earnings_estimate": {
+    "+1q": {
+      "avg": 3.92382,
+      "growth": 0.7286,
+      "high": 4.85,
+      "low": 2.70518,
+      "numberOfAnalysts": 24,
+      "yearAgoEps": 2.27
+    },
+    "+1y": {
+      "avg": 14.35556,
+      "growth": -0.1336,
+      "high": 19.26,
+      "low": 7.47369,
+      "numberOfAnalysts": 28,
+      "yearAgoEps": 16.57013
+    },
+    "0q": {
+      "avg": 3.98082,
+      "growth": 0.4689,
+      "high": 5.28,
+      "low": 3.0256,
+      "numberOfAnalysts": 25,
+      "yearAgoEps": 2.71
+    },
+    "0y": {
+      "avg": 16.57013,
+      "growth": 0.6309,
+      "high": 20.13,
+      "low": 14.21378,
+      "numberOfAnalysts": 27,
+      "yearAgoEps": 10.16
+    }
+  },
+  "eps_revisions": {
+    "+1q": {
+      "downLast30days": 10,
+      "downLast7Days": 2,
+      "upLast30days": 7,
+      "upLast7days": 2
+    },
+    "+1y": {
+      "downLast30days": 10,
+      "downLast7Days": 2,
+      "upLast30days": 13,
+      "upLast7days": 3
+    },
+    "0q": {
+      "downLast30days": 11,
+      "downLast7Days": 1,
+      "upLast30days": 6,
+      "upLast7days": 0
+    },
+    "0y": {
+      "downLast30days": 10,
+      "downLast7Days": 2,
+      "upLast30days": 12,
+      "upLast7days": 0
+    }
+  },
+  "eps_trend": {
+    "+1q": {
+      "30daysAgo": 3.93417,
+      "60daysAgo": 4.06017,
+      "7daysAgo": 3.90857,
+      "90daysAgo": 4.24852,
+      "current": 3.92382
+    },
+    "+1y": {
+      "30daysAgo": 14.69851,
+      "60daysAgo": 14.87426,
+      "7daysAgo": 14.40887,
+      "90daysAgo": 14.81674,
+      "current": 14.35556
+    },
+    "0q": {
+      "30daysAgo": 4.04774,
+      "60daysAgo": 4.32263,
+      "7daysAgo": 3.99117,
+      "90daysAgo": 4.59248,
+      "current": 3.98082
+    },
+    "0y": {
+      "30daysAgo": 16.60738,
+      "60daysAgo": 16.95725,
+      "7daysAgo": 16.57025,
+      "90daysAgo": 17.24233,
+      "current": 16.57013
+    }
+  },
+  "info": {
+    "nextFiscalYearEnd": 1798675200,
+    "numberOfAnalystOpinions": 27,
+    "symbol": "EOG"
+  },
+  "revenue_estimate": {
+    "+1q": {
+      "avg": 7126289290,
+      "growth": 0.264,
+      "high": 8079000000,
+      "low": 5882878630,
+      "numberOfAnalysts": 9,
+      "yearAgoRevenue": 5638000000
+    },
+    "+1y": {
+      "avg": 27243496320,
+      "growth": -0.087,
+      "high": 33132000000,
+      "low": 22248320260,
+      "numberOfAnalysts": 9,
+      "yearAgoRevenue": 29839714780
+    },
+    "0q": {
+      "avg": 7236040680,
+      "growth": 0.2376,
+      "high": 8441000000,
+      "low": 5761872120,
+      "numberOfAnalysts": 9,
+      "yearAgoRevenue": 5847000000
+    },
+    "0y": {
+      "avg": 29839714780,
+      "growth": 0.3185,
+      "high": 32060000000,
+      "low": 27185750750,
+      "numberOfAnalysts": 9,
+      "yearAgoRevenue": 22632000000
+    }
+  }
+}

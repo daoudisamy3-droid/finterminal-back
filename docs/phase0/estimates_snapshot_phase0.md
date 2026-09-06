@@ -1191,4 +1191,215 @@ recommandation est celle qui ne suppose rien.
 
 ---
 
-**STOP. Aucun code écrit, aucun schéma créé, aucune table touchée.**
+---
+
+## 9. IMPLÉMENTATION — ce qui a été écrit, et les deux défauts que l'écriture a révélés
+
+Schéma du §8.2 validé tel quel, périmètre du §8.3, plein du §8.4, Railway Cron
+du §8.5 confirmé disponible. Ce qui suit est le code, et ce que son exécution a
+appris.
+
+### 9.1 Les fichiers
+
+| fichier | rôle | lignes |
+|---|---|---|
+| `app/services/estimates_snapshot.py` | logique **pure** — stdlib, ni réseau, ni base, ni pandas | ~430 |
+| `app/db/models.py` | `AnalystEstimatesSnapshot` + `AnalystEstimatesCapture` | +170 |
+| `scripts/snapshot_estimates.py` | le job : fetch, périmètre, écriture, CLI | ~430 |
+| `app/services/fmp.py` | `bypass_cache` sur `_get` et `get_analyst_estimates` | +25 |
+| `tests/test_estimates_snapshot.py` | 44 cas | ~520 |
+| `tests/fixtures/estimates/*.json` | jeu réel du 2026-09-06 | 5 fichiers |
+
+La séparation logique pure / job est celle de `thirteenf.py` et
+`short_interest.py` : les 44 tests tournent **hors ligne**, sans mock de base ni
+de réseau.
+
+### 9.2 DDL rejouable, et aucune écriture sur l'existant
+
+Les deux tables naissent **vides**, donc `Base.metadata.create_all` les crée
+sans toucher aux six autres. `init_db` est rejouable : `create_all` ne recrée
+pas ce qui existe.
+
+Elles ne sont **volontairement pas** dans `_RECREATED_WHEN_EMPTY`. Dès le
+lendemain du premier run elles portent une donnée non reconstructible — un
+consensus du 6 septembre ne se rattrape pas — exactement comme `transactions`.
+Les y mettre ferait qu'une table momentanément vide serait détruite au boot.
+
+L'écriture est un `INSERT ... ON CONFLICT DO UPDATE` sur la clé naturelle, donc
+**idempotente** : vérifié en rejouant le même jour deux fois, 8 lignes puis
+8 lignes, sans doublon. Le dialecte est détecté à l'exécution — Postgres en
+production, SQLite pour un run local sur base jetable.
+
+Les deux tables sont écrites dans **une seule transaction** : une capture qui
+survivrait à des lignes perdues affirmerait « voici ce qu'on a écrit » sur une
+table qui ne les porte pas.
+
+### 9.3 Le job, rejouable à la main
+
+```bash
+python -m scripts.snapshot_estimates                     # aujourd'hui
+python -m scripts.snapshot_estimates --date 2026-09-07   # RATTRAPAGE
+python -m scripts.snapshot_estimates --dry-run           # sans écrire
+python -m scripts.snapshot_estimates --skip-fmp          # portefeuille seul
+python -m scripts.snapshot_estimates --probe-limit 0     # sans sondage
+```
+
+**`--date` est la commande de rattrapage d'une fenêtre manquée**, et c'est la
+propriété qui a fait préférer un module `scripts/` à une tâche de fond : un
+redémarrage rate la fenêtre en silence, un module se rejoue. Le cron Railway
+appellera exactement la même commande que Daoudi.
+
+### 9.4 Deux défauts trouvés en EXÉCUTANT, pas en relisant
+
+**a) Les scalaires numpy ne franchissent pas la frontière.** `frame.loc[...]`
+rend des `numpy.int64` / `numpy.float64`. `json.dump` les refuse — c'est ainsi
+qu'ils sont apparus, en figeant les fixtures — et **`asyncpg` les aurait
+refusés à l'écriture en production**, sur un chemin que SQLite tolère. Le
+défaut serait donc apparu au premier run Railway, pas en local. `_native()`
+convertit à la frontière, et un test le verrouille.
+
+C'est l'argument pour une fixture produite **par le chemin réel** plutôt
+qu'écrite à la main : une fixture écrite à la main aurait porté des `int`
+Python et n'aurait rien révélé.
+
+**b) `symbol_matches` criait sur un cas normal.** Au premier run réel, `AIXA`
+sortait avec `symbol_matches = False` sur toutes ses lignes : yfinance rend
+`AIXA.DE` parce que c'est ce qu'on lui a demandé — **notre propre mapping de
+cotation**, pas une divergence de source.
+
+La comparaison portait sur le ticker de portefeuille ; elle porte désormais sur
+le symbole **demandé**. Le détecteur reste armé — un test vérifie qu'une
+réponse sur une troisième place (`AIXA.SG`) est toujours marquée — mais il ne
+se déclenche plus sur le cas normal. **Un détecteur qui crie tous les jours
+cesse d'être lu, et c'est exactement ce qui aurait masqué un vrai `RIO.L`.**
+
+Aucun des deux ne serait apparu sans l'exigence 4. Ils sont la raison d'être du
+run réel.
+
+### 9.5 Le run réel — base jetable SQLite, 2026-09-06
+
+`load_dotenv()` n'écrase pas l'environnement : `DATABASE_URL` posée dans le
+shell l'emporte, la base de production n'est jamais ouverte.
+
+```
+COMPTE PAR SOURCE  (analyst_estimates_snapshot)
+  fmp          4 lignes   1 symbole(s)
+  yfinance     8 lignes   4 symbole(s)
+  TOTAL       12 lignes
+
+TABLE DES CAPTURES  (analyst_estimates_capture)
+  fmp        ok         1
+  fmp        refused    3
+  yfinance   ok         4
+```
+
+**yfinance — 3 lignes servies :**
+
+```
+AIXA  0y   2026-12-31  eps=0.73555   rev=576034280.0     nEPS=15 nREV=14 nOPI=15  returned='AIXA.DE' match=1
+AIXA  +1y  2027-12-31  eps=1.3562    rev=802465090.0     nEPS=15 nREV=14 nOPI=15  returned='AIXA.DE' match=1
+EOG   0y   2026-12-31  eps=16.57013  rev=29839714780.0   nEPS=27 nREV=9  nOPI=27  returned='EOG'     match=1
+```
+
+Les trois comptes d'analystes d'EOG sont bien **27 / 27 / 9** en base, séparés.
+
+**fmp — 3 lignes servies :**
+
+```
+BAC  2024-12-31  eps=3.20061  rev=102053663167.0  ebitda=28930144432.0  ni=24080120240.0  nEPS=13 nOPI=None label=None
+BAC  2025-12-31  eps=3.81486  rev=110576445949.0  ebitda=34243709059.0  ni=28752368295.5  nEPS=15 nOPI=None label=None
+BAC  2026-12-31  eps=4.64277  rev=124029785624.0  ebitda=41717859541.0  ni=35899509003.5  nEPS=15 nOPI=None label=None
+```
+
+`nOPI=None` et `label=None` : `null` par absence de **concept**, pas de donnée.
+FMP ne sert pas de compte d'opinions et date ses périodes, donc il n'y a rien à
+ancrer. `source` suffit à lire la différence.
+
+**Les refus, avec message et date :**
+
+```
+fmp AAPL 2026-09-06 refused http=503 msg='SourceUnavailableError: Source fmp indisponible : clé absente'
+fmp EOG  2026-09-06 refused http=503 msg=...
+fmp MSFT 2026-09-06 refused http=503 msg=...
+```
+
+**Précision qui compte : ces trois refus viennent de l'absence de clé FMP en
+local, pas de la restriction de plan.** Le mécanisme est identique — une
+`SourceUnavailableError` devient une ligne `refused` datée et motivée — mais ce
+run ne rejoue pas la frontière du §8.1. Les 12 symboles servis y ont été
+mesurés en production ; les lignes FMP ci-dessus viennent de la fixture réelle
+de BAC, écrite par le vrai chemin d'écriture. **Le premier run Railway avec la
+clé sera la première vérification de bout en bout du fetch FMP.**
+
+**Le piège RIO, en base :**
+
+```
+labels RIO : ['0y', '+1y']          <- le trimestre n'est PAS ecrit
+eps_avg 0y : (8.6537, 62687503370.0)
+```
+
+Le trimestre à zéro analyste ne produit aucune ligne, et les deux exercices
+annuels portent leurs vraies valeurs.
+
+### 9.6 Les tests
+
+**44 cas**, tous hors ligne. Les quatre pièges de la commande sont chacun un
+cas, et plusieurs sont doublés d'un garde-fou sur la fixture elle-même :
+
+- **0 trimestriel de RIO → `null`** — plus `test_a_genuine_zero_survives...`,
+  qui est le vrai point : le test porte sur le compte, pas sur la valeur, sinon
+  un EPS prévisionnel légitimement nul serait détruit. Et
+  `test_rio_quarterly_revenue_is_a_zero_in_the_raw_fixture` tombera le jour où
+  yfinance changera de forme, au lieu de laisser la règle protéger un cas
+  disparu.
+- **`symbol_returned` divergent → ligne écrite, `symbol_matches` false** — plus
+  le cas du mapping (`AIXA.DE` n'est pas une divergence) et celui d'un symbole
+  absent (`None`, jamais `False` : on ne compare pas ce qui n'existe pas).
+- **Ancre irrésoluble → `anchor_unresolved`**, aucune ligne écrite, motif
+  conservé. Plus le cas de l'exercice décalé, qui vérifie la **règle** que le
+  rapport engage sans pouvoir la mesurer.
+- **Refus → capture avec message et date**, et `refused ≠ empty`.
+- **`bypass_cache`** : trois cas séparés — la lecture est sautée, l'écriture est
+  **conservée**, et le défaut reste inchangé pour les 20 autres endpoints.
+
+```
+tests/test_estimates_snapshot.py    44 passed
+suite complète                    1215 passed, 55 skipped, 0 échec, 231 s
+```
+
+### 9.7 Le câblage cron Railway — après merge, et ce qu'il faudra écrire
+
+Non fait ici, délibérément : la PR n'ajoute aucun fichier de configuration
+Railway. Au câblage, à documenter dans ce même rapport :
+
+1. le mécanisme retenu — **Cron Schedule sur un service dédié** ou template —
+   et pourquoi ;
+2. la `startCommand` exacte, qui doit être `python -m scripts.snapshot_estimates`
+   sans argument : le jour logique par défaut est la date UTC du run ;
+3. **la commande de rattrapage**, à garder sous la main :
+
+   ```bash
+   python -m scripts.snapshot_estimates --date AAAA-MM-JJ
+   ```
+
+4. l'heure choisie et son fuseau — un cron UTC qui tombe pendant la séance US
+   capturerait un consensus en cours de révision plutôt qu'un consensus de
+   clôture.
+
+### 9.8 Ce que cette implémentation ne prouve pas
+
+Que le fetch FMP fonctionne bout en bout : il n'a pas de clé en local, et les
+lignes FMP du run viennent de la fixture réelle passée par le vrai chemin
+d'écriture. Le premier run avec la clé le tranchera.
+
+Que l'ancrage tienne sur un exercice décalé : la règle est testée, aucun
+émetteur réel à exercice non calendaire ne l'est. Le garde-fou des 400 jours
+existe pour que l'échec soit visible plutôt que silencieux, et `period_label`
+pour qu'il soit réparable.
+
+Et que le trimestriel soit ingérable : il reste hors périmètre tant que
+personne n'aura mesuré à quoi `0q` correspond.
+
+---
+
+**Phase 0 close. Le code du §9 est écrit, testé et exécuté ; le câblage cron Railway se fera après merge.**

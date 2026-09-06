@@ -488,4 +488,310 @@ d'écart sur `RIO` ne font pas une semaine. Et il ne dit rien du plafond de
 250/jour, qui reste **non mesuré** — la seule affirmation quantitative de la
 commande que je n'ai pas pu confirmer, et je préfère l'écrire que la reconduire.
 
+---
+
+## 7. Les autres sources déjà dans l'infra — mesure sur les 4 titres du portefeuille
+
+**Question préalable posée par Daoudi**, après confirmation par `curl` que le
+refus du §2 est bien une **restriction de symboles du plan FMP Basic** (hypothèse
+A du §2.3, tranchée) : avant de fixer un périmètre, d'autres sources déjà
+câblées servent-elles des estimations sur **ces** titres ?
+
+**Mesures du 2026-09-06, 16:55 → 16:57 UTC**, yfinance 0.2.66 en local, appels
+réels, sortie complète écrite dans un fichier avant d'être lue.
+
+### 7.1 yfinance — les 4 titres sont servis, tous les quatre
+
+Aucun des sept accesseurs n'est vide sur aucun des quatre titres :
+
+```
+ticker    earnings_  revenue_   eps_    eps_       growth_    analyst_price_  recommen-
+          estimate   estimate   trend   revisions  estimates  targets         dations
+RIO       4x6        4x6        4x5     4x4        5x2        5 cles          3x6
+AIXA.DE   4x6        4x6        4x5     4x4        5x2        5 cles          3x6
+EOG       4x6        4x6        4x5     4x4        5x2        5 cles          4x6
+TMDX      4x6        4x6        4x5     4x4        5x2        5 cles          4x6
+```
+
+**`AIXA.DE` est servi comme les autres** — c'est le point le plus inattendu. FMP
+n'a rien hors US et notre `_INTL_ROUTING` pose `analyst_estimates: []` en
+conséquence ; yfinance, lui, sert l'allemande avec **15 analystes sur l'EPS** et
+un jeu complet, trimestres compris.
+
+### 7.2 Les valeurs, collées
+
+Exercice en cours (`0y`) et suivant (`+1y`), les deux lignes qui portent la
+prévision :
+
+```
+ticker    periode   eps_avg    eps_low   eps_high   nA(eps)   revenue_avg      nA(rev)
+RIO       0y         8.65370    8.39       9.10000     6        62 687 503 370   19
+RIO       +1y        8.65013    7.45      10.44089     7        64 273 982 350   20
+AIXA.DE   0y         0.73555    0.64169    0.81933    15           576 034 280   14
+AIXA.DE   +1y        1.35620    0.98192    1.63000    15           802 465 090   14
+EOG       0y        16.57013   14.21378   20.13000    27        29 839 714 780    9
+EOG       +1y       14.35556    7.47369   19.26000    28        27 243 496 320    9
+TMDX      0y         1.55900    1.16761    1.72000     9           741 714 940   13
+TMDX      +1y        2.30550    1.74000    3.04000     9           874 737 980   12
+```
+
+`analyst_price_targets`, dict de 5 clés, rempli sur les 4 :
+
+```
+ticker    current    low      mean       median   high
+RIO       103.27      88.0    104.09222  102.0    125.0
+AIXA.DE    36.15      40.0     48.94000   44.0     74.0
+EOG       145.19     134.0    159.88889  157.0    193.0
+TMDX       89.98      65.0     97.30000   97.5    125.0
+```
+
+**Un détail à ne pas relayer sans le voir : AIXA.DE a `low` (40,0) au-dessus de
+`current` (36,15).** Ce n'est pas une incohérence de la source — l'objectif le
+plus bas peut être au-dessus du cours — mais c'est le genre de couple qu'un front
+afficherait en « fourchette » autour du cours, et la fourchette ne le contient
+pas. À signaler au consommateur, pas à corriger.
+
+`eps_trend` donne en prime **une révision à 7 / 30 / 60 / 90 jours**, déjà
+servie par la source. Sur TMDX, elle est parlante :
+
+```
+TMDX eps_trend    current   7j      30j       60j       90j
+0y                1.55900   1.55900  1.81432   1.97398   2.16598
++1y               2.30550   2.30550  2.86753   3.19979   3.55306
+```
+
+**Ce que ça change pour le chantier** : yfinance porte déjà 90 jours d'historique
+de révision sur l'EPS. Le snapshot ne crée donc pas cette information à partir de
+rien — il l'**étend au-delà de 90 jours**, et il l'étend **au chiffre d'affaires**,
+que `eps_trend` ne couvre pas. L'argument « chaque jour sans capture est perdu
+définitivement » reste vrai, mais il est plus faible qu'annoncé sur l'EPS à court
+terme : 90 jours de retard sont rattrapables, pas davantage.
+
+### 7.3 Trois pièges mesurés, chacun structurant pour le schéma
+
+**a) Les périodes sont RELATIVES, pas datées.** L'index est `0q`, `+1q`, `0y`,
+`+1y` — pas une fin d'exercice. C'est l'opposé de FMP, qui date (`2026-09-27`).
+Empiler des `0y` jour après jour empilerait des exercices différents sous une même
+étiquette dès le passage d'exercice, **sans que rien ne le signale**.
+
+L'ancre existe et a été mesurée : `info.nextFiscalYearEnd` désigne la fin de
+l'exercice **en cours**, donc `0y`. Vérifié sur les 4 : `2026-12-31` partout, et
+recoupé par `yearAgoEps` (RIO `0y` porte `yearAgoEps 6.6920`, soit le réalisé
+FY2025). **Limite de cette vérification : les quatre titres clôturent tous au
+31 décembre.** La règle n'est donc pas testée sur un exercice décalé — un AAPL
+(septembre) reste à vérifier avant de s'en servir.
+
+**b) `0` au lieu de `null`, dans la donnée brute.** Les trimestres de RIO :
+
+```
+RIO revenue_estimate    avg   low   high   numberOfAnalysts   yearAgoRevenue
+0q                        0     0      0                  0              NaN
++1q                       0     0      0                  0              NaN
+```
+
+RIO ne guide pas au trimestre (émetteur étranger), et yfinance rend ce vide en
+**zéros**, pas en `NaN` — contrairement à `earnings_estimate`, qui rend `NaN` sur
+les mêmes lignes. Un chiffre d'affaires trimestriel prévisionnel de **0 $ pour Rio
+Tinto** serait servi tel quel par une ingestion naïve. C'est exactement la
+doctrine `null ≠ 0` du dépôt, prise à revers par la source elle-même : la
+conversion `0 → null` sur les lignes sans analyste est **obligatoire**, et elle
+doit s'appuyer sur `numberOfAnalysts == 0`, pas sur la valeur.
+
+**c) Trois comptes d'analystes différents pour un même titre.** Mesuré :
+
+```
+ticker    info.numberOfAnalystOpinions   earnings_estimate 0y   revenue_estimate 0y
+RIO                                  9                      6                    19
+AIXA.DE                             15                     15                    14
+EOG                                 27                     27                     9
+TMDX                                10                      9                    13
+```
+
+**Aucun des quatre titres n'a les trois chiffres égaux.** EOG va de 9 à 27. Ce ne
+sont pas des versions d'un même nombre : ce sont trois panels — ceux qui notent
+le titre, ceux qui prévoient l'EPS, ceux qui prévoient le chiffre d'affaires.
+Servir « nombre d'analystes : 27 » à côté d'un chiffre d'affaires prévu par 9
+d'entre eux serait faux. Le schéma porte **un compte par métrique**, comme FMP le
+fait déjà (`numAnalystsRevenue` / `numAnalystsEps`).
+
+### 7.4 Ce que yfinance ne donne pas, et que FMP donnait
+
+| | FMP `/stable/analyst-estimates` | yfinance |
+|---|---|---|
+| profondeur | **10 exercices**, jusqu'à 2030-2031 | **2 exercices** (`0y`, `+1y`) |
+| périodes | datées (`2026-09-27`) | relatives (`0y`), à ancrer |
+| EBITDA / EBIT / résultat net / SG&A prévisionnels | **oui** | **non** |
+| trimestriel | non (le service fige `annual`) | **oui** (`0q`, `+1q`) |
+| révision intégrée | non | **oui**, 7/30/60/90 j sur l'EPS |
+| couverture des 4 titres du portefeuille | **0 / 4** | **4 / 4** |
+
+Les deux sources ne sont pas substituables : yfinance est **plus large en
+couverture et plus court en horizon**, FMP l'inverse. Un schéma commun doit donc
+accepter des colonnes nulles selon la source — ce qui est la raison de fond pour
+laquelle `source` doit être **dans la clé**, et pas une simple étiquette.
+
+### 7.5 Finnhub tier gratuit — les estimations sont fermées, les 4 titres compris
+
+12 appels réels le 2026-09-06 (4 titres × 3 endpoints), latence 0,15 à 0,26 s.
+
+```
+symbole    eps-estimate   revenue-estimate   recommendation
+RIO        403            403                200
+EOG        403            403                200
+TMDX       403            403                200
+AIXA.DE    403            403                403
+```
+
+Corps identique sur les **8** refus d'estimations :
+
+```json
+{"error":"You don't have access to this resource."}
+```
+
+**`/stock/eps-estimate` et `/stock/revenue-estimate` ne sont pas dans le tier
+gratuit.** Ce n'est pas une question de couverture de titre — le refus est le
+même sur les quatre, y compris sur EOG et TMDX que Finnhub connaît par ailleurs
+puisqu'il en sert les recommandations. C'est un mur de plan, comme FMP Basic,
+mais posé un cran plus haut : FMP ouvre l'endpoint et restreint les symboles,
+Finnhub ferme l'endpoint.
+
+`AIXA.DE` est refusée jusque sur `recommendation` : **hors US, le tier gratuit ne
+sert rien du tout.**
+
+### 7.6 Le piège Finnhub : il répond sur un AUTRE titre, sans le dire
+
+Le seul endpoint ouvert, `recommendation`, rend ceci pour `RIO` :
+
+```json
+[{"symbol":"RIO.L","period":"2026-09-01","strongBuy":5,"buy":15,"hold":12,"sell":3,"strongSell":0},
+ {"symbol":"RIO.L","period":"2026-08-01","strongBuy":5,"buy":15,"hold":12,"sell":3,"strongSell":0},
+ {"symbol":"RIO.L","period":"2026-07-01","strongBuy":5,"buy":12,"hold":14,"sell":2,"strongSell":0},
+ {"symbol":"RIO.L","period":"2026-06-01","strongBuy":4,"buy":13,"hold":15,"sell":1,"strongSell":0}]
+```
+
+**On a demandé `RIO`, Finnhub a répondu `RIO.L`** — la ligne de Londres, pas l'ADR
+de New York que le portefeuille détient. Le champ `symbol` du corps le dit ; rien
+dans le statut HTTP ne le signale.
+
+L'écart n'est pas cosmétique. Sur la période courante :
+
+```
+                        strongBuy  buy  hold  sell  strongSell   total
+Finnhub  RIO.L                  5   15    12     3           0      35
+yfinance RIO (ADR NYSE)         1    4     3     1           1      10
+```
+
+**35 analystes contre 10, et une distribution qui n'a rien à voir.** Ce sont deux
+panels sur deux lignes de cotation du même groupe. Relayer le premier sur la
+fiche `RIO` du portefeuille afficherait un consensus qui ne porte pas sur le
+titre détenu.
+
+C'est la même famille de défaut que le `GORO` du short interest FINRA
+(§`rapport_finra_short.md`) et que la collision `BCPC`/`BC-PC` : **une source qui
+résout un symbole autrement que nous, en silence.** La règle qui en découle vaut
+au-delà de Finnhub : *toute ligne ingérée doit porter le symbole rendu par la
+source, et il doit être comparé au symbole demandé* — pas supposé égal.
+
+EOG et TMDX, eux, rendent bien `"symbol":"EOG"` et `"symbol":"TMDX"`.
+
+### 7.7 Verdict par titre et par source
+
+« Exploitable » = **EPS et chiffre d'affaires prévisionnels, avec un compte
+d'analystes**. C'est la définition posée par la commande, appliquée telle quelle.
+
+| titre | FMP Basic | yfinance | Finnhub gratuit |
+|---|---|---|---|
+| **RIO** | **vide** (503, plan) | **exploitable** | **vide** (403 ; et `RIO.L` sur le seul endpoint ouvert) |
+| **AIXA.DE** | **vide** (503, plan ; et hors périmètre `_INTL_ROUTING`) | **exploitable** | **vide** (403 partout) |
+| **EOG** | **vide** (503, plan) | **exploitable** | **partiel** — recommandations seules, aucune prévision |
+| **TMDX** | **vide** (503, plan) | **exploitable** | **partiel** — recommandations seules, aucune prévision |
+
+**Une seule source est exploitable sur les 4 titres du portefeuille : yfinance.**
+
+Finnhub ne franchit jamais la barre : un comptage d'avis n'est ni un EPS ni un
+chiffre d'affaires prévisionnel. C'est précisément la distinction que le dépôt a
+déjà tranchée en séparant `/analyst-estimates` de `/recommendations` — la
+mesure la reconduit, sur une autre source.
+
+### 7.8 Proposition révisée — snapshot MULTI-SOURCES, `source` DANS la clé
+
+La condition du point 4 est remplie : une source couvre les 4. Le schéma du §4.1
+évolue sur un point, et un seul.
+
+**`source` entre dans la clé primaire.** Pas une colonne d'étiquette : une
+composante de la clé.
+
+```
+symbol          str    PK
+source          str    PK      "fmp" | "yfinance"
+period_type     str    PK      "annual" | "quarter"
+period_end      date   PK      absolu ; ancre yfinance = nextFiscalYearEnd
+snapshot_date   date   PK
+```
+
+**Trois raisons, toutes mesurées, et la troisième est la vraie :**
+
+1. Les deux sources **se recouvrent** sur l'univers US (AAPL est servi par les
+   deux) et se **complètent** sur le portefeuille (yfinance seul). Sans `source`
+   dans la clé, une ligne écraserait l'autre selon l'ordre du job.
+2. Elles ne portent **pas les mêmes colonnes** (§7.4) : l'EBITDA prévisionnel
+   n'existe que chez FMP, le trimestriel et la révision à 90 j que chez yfinance.
+   Des `null` par source, jamais par absence de donnée — et `source` est ce qui
+   permet de lire la différence.
+3. **Elles ne donnent pas les mêmes chiffres.** Deux lignes `AAPL / 2026 / eps`
+   à deux sources différentes n'ont aucune raison de coïncider, et **c'est
+   l'écart lui-même qui est l'information**. Une clé sans `source` forcerait à
+   choisir un gagnant — donc à jeter la moitié de la mesure, en silence.
+
+**Corollaire non négociable : jamais de mélange entre sources pour un même
+titre.** Aucun repli automatique, aucun « yfinance si FMP est vide » qui
+produirait une série dont la source change en cours de route sans que la courbe
+le montre. Une série se lit **à source constante** ; croiser deux sources est une
+opération de lecture, faite explicitement, jamais un effet de bord d'ingestion.
+
+**Deux colonnes s'ajoutent, imposées par les §7.3 et 7.6 :**
+
+```
+symbol_returned   str    le symbole rendu PAR la source (RIO -> "RIO.L" chez Finnhub)
+period_label      str    l'etiquette brute ("0y", "+1q") quand la source est relative
+```
+
+`symbol_returned` rend le défaut du §7.6 **détectable en base** au lieu d'être
+découvert à l'affichage. `period_label` garde la trace de ce que la source a dit,
+à côté du `period_end` que **nous** avons résolu : si l'ancre
+`nextFiscalYearEnd` se révélait fausse sur un exercice décalé, la donnée brute
+permettrait de recaler après coup au lieu d'être perdue.
+
+### 7.9 Ce que cette mesure change au périmètre — et ce qu'elle ne tranche pas
+
+Le §4.3 concluait qu'aucune option de périmètre n'était exécutable. Ce n'est plus
+vrai :
+
+| option | source | appels/jour | ce que ça rend |
+|---|---|---|---|
+| **portefeuille (4 titres)** | **yfinance** | 4 | **4 titres servis**, EPS + CA, 2 exercices |
+| univers US large | FMP Basic | limité par la restriction de symboles | à cadrer (§4.3) |
+| les deux | yfinance + FMP | 4 + N | recouvrement mesurable sur l'univers US |
+
+**yfinance n'a pas de quota de clé** — c'est une lecture d'API publique, pas un
+plan. Le coût d'un snapshot du portefeuille est donc de **4 appels par jour et
+zéro euro**, contre les 250/jour partagés de FMP. C'est la différence la plus
+lourde de conséquence de tout ce rapport.
+
+**Ce que la mesure ne tranche pas, et qui reste à Daoudi :**
+
+1. **La fragilité de yfinance est d'une autre nature que celle d'un plan.**
+   FMP refuse proprement, avec un code. yfinance scrape : il peut changer de
+   forme sans préavis, et il n'y a aucun contrat. Le dépôt le sait déjà — c'est
+   sa source de repli partout. L'accepter comme source **primaire** d'un
+   historique non reconstructible est une décision, pas une conséquence.
+2. **Deux exercices d'horizon contre dix.** Un snapshot yfinance ne capturera
+   jamais 2030. Si l'objet est la *révision* — comment le consensus 2026 bouge —
+   deux exercices suffisent. Si l'objet est la *trajectoire longue*, non.
+3. **Remplacer FMP à terme** : la mesure dit que FMP Basic ne sert aucun titre du
+   portefeuille et que yfinance les sert tous les quatre. Elle ne dit pas ce que
+   vaudrait un FMP payant, qu'aucun appel n'a testé ici.
+
+---
+
 **STOP. Aucun code écrit, aucun schéma créé, aucune table touchée.**

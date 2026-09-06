@@ -355,3 +355,167 @@ class OAuthToken(Base):
     resource = Column(String, nullable=True)
     expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+
+
+# --- Snapshot des estimations d'analystes -----------------------------------
+#
+# Deux tables, et la seconde n'est pas un raffinement : mesuré en Phase 0,
+# 18 symboles sur 30 sont REFUSÉS par FMP. Sans la table des captures, « on a
+# regardé et la source a refusé » serait indiscernable de « on n'a pas
+# regardé », et l'ensemble servi par FMP — qui est une LISTE et non un critère
+# dérivable — ne pourrait jamais être découvert.
+#
+# Ces deux tables naissent VIDES, donc `create_all` les crée sans toucher aux
+# tables existantes. Elles ne sont volontairement PAS dans
+# `_RECREATED_WHEN_EMPTY` : dès le lendemain du premier run elles portent une
+# donnée non reconstructible — un consensus d'analystes du 6 septembre ne se
+# rattrape pas — exactement comme `transactions`.
+#
+# Étude complète : `docs/phase0/estimates_snapshot_phase0.md`.
+
+
+class AnalystEstimatesSnapshot(Base):
+    """Une prévision d'analystes, telle qu'une source la servait un jour donné.
+
+    Clé naturelle à CINQ colonnes, `source` comprise. Ce n'est pas une
+    étiquette : les deux sources se recouvrent sur l'univers US, ne portent pas
+    les mêmes colonnes, et n'ont aucune raison de donner le même chiffre.
+    **L'écart entre elles est l'information** ; une clé sans `source` forcerait
+    à élire un gagnant, donc à jeter la moitié de la mesure en silence.
+
+    Toutes les valeurs sont nullables, sans exception. Un `null` peut être une
+    absence de donnée ou une absence de CONCEPT — l'EBITDA prévisionnel
+    n'existe que chez FMP, `num_analysts_opinions` que chez yfinance — et
+    `source` est ce qui permet de lire la différence.
+    """
+
+    __tablename__ = "analyst_estimates_snapshot"
+
+    source = Column(String, primary_key=True)  # "yfinance" | "fmp"
+    symbol = Column(String, primary_key=True)  # NOTRE symbole
+    period_type = Column(String, primary_key=True)  # "annual" | "quarter"
+    period_end = Column(Date, primary_key=True)  # fin d'exercice ABSOLUE
+    snapshot_date = Column(Date, primary_key=True)  # jour logique de capture
+
+    # Traçabilité de la source. `symbol_returned` existe parce qu'une source
+    # peut résoudre un symbole autrement que nous : mesuré, Finnhub rend
+    # `RIO.L` quand on demande `RIO` — la ligne de Londres et non l'ADR détenu,
+    # 35 analystes contre 10. Même classe que la réattribution GORO et la
+    # collision BCPC/BC-PC. La ligne est écrite MALGRÉ la divergence : une
+    # anomalie se marque, elle ne se jette pas.
+    symbol_returned = Column(String, nullable=True)
+    symbol_matches = Column(Boolean, nullable=True, index=True)
+
+    # L'étiquette brute de la source quand elle est RELATIVE ("0y", "+1y").
+    # yfinance n'indexe pas par date : sans ancrage, empiler des `0y` jour
+    # après jour empilerait deux exercices sous une même étiquette au
+    # changement d'exercice. On garde le brut pour que la donnée reste
+    # RECALABLE si l'ancrage se révélait faux — la règle n'est mesurée que sur
+    # quatre émetteurs, qui clôturent tous au 31 décembre.
+    period_label = Column(String, nullable=True)
+    fiscal_year = Column(Integer, nullable=True, index=True)
+    fetched_at = Column(DateTime(timezone=True), nullable=False)
+
+    eps_low = Column(Float, nullable=True)
+    eps_avg = Column(Float, nullable=True)
+    eps_high = Column(Float, nullable=True)
+    revenue_low = Column(Float, nullable=True)
+    revenue_avg = Column(Float, nullable=True)
+    revenue_high = Column(Float, nullable=True)
+
+    # FMP seul : yfinance ne sert aucune de ces six familles.
+    ebitda_low = Column(Float, nullable=True)
+    ebitda_avg = Column(Float, nullable=True)
+    ebitda_high = Column(Float, nullable=True)
+    ebit_low = Column(Float, nullable=True)
+    ebit_avg = Column(Float, nullable=True)
+    ebit_high = Column(Float, nullable=True)
+    net_income_low = Column(Float, nullable=True)
+    net_income_avg = Column(Float, nullable=True)
+    net_income_high = Column(Float, nullable=True)
+    sga_low = Column(Float, nullable=True)
+    sga_avg = Column(Float, nullable=True)
+    sga_high = Column(Float, nullable=True)
+
+    # TROIS comptes, jamais fondus en un. Mesuré : aucun des quatre titres du
+    # portefeuille n'a les trois égaux, et EOG va de 9 à 27. Ce sont trois
+    # panels — ceux qui notent le titre, ceux qui prévoient l'EPS, ceux qui
+    # prévoient le chiffre d'affaires.
+    num_analysts_eps = Column(Integer, nullable=True)
+    num_analysts_revenue = Column(Integer, nullable=True)
+    num_analysts_opinions = Column(Integer, nullable=True)
+
+    year_ago_eps = Column(Float, nullable=True)
+    year_ago_revenue = Column(Float, nullable=True)
+
+    # Contexte yfinance, gratuit à l'écriture : la source porte déjà 90 jours
+    # de révision sur l'EPS. Le snapshot ÉTEND cet historique, il ne le crée
+    # pas — et ces cinq colonnes le rendent lisible sans second appel.
+    eps_current = Column(Float, nullable=True)
+    eps_7d = Column(Float, nullable=True)
+    eps_30d = Column(Float, nullable=True)
+    eps_60d = Column(Float, nullable=True)
+    eps_90d = Column(Float, nullable=True)
+    eps_up_7d = Column(Integer, nullable=True)
+    eps_up_30d = Column(Integer, nullable=True)
+    eps_down_7d = Column(Integer, nullable=True)
+    eps_down_30d = Column(Integer, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        payload = {
+            column.name: getattr(self, column.name) for column in self.__table__.columns
+        }
+        for key in ("period_end", "snapshot_date"):
+            value = payload.get(key)
+            payload[key] = value.isoformat() if value else None
+        fetched = payload.get("fetched_at")
+        payload["fetched_at"] = fetched.isoformat() if fetched else None
+        return payload
+
+
+class AnalystEstimatesCapture(Base):
+    """Une TENTATIVE de capture, qu'elle ait produit des lignes ou non.
+
+    Écrite à chaque appel, succès compris. Elle porte trois choses qu'aucune
+    autre table ne porte :
+
+    1. « on a regardé et la source a refusé » — 18 lignes sur 30 dès le premier
+       jour, et un trou sans elle serait ambigu ;
+    2. la DÉCOUVERTE du périmètre FMP : l'ensemble servi est une liste qu'on ne
+       peut que demander et retenir, donc c'est cette table qui la mémorise ;
+    3. la preuve qu'une journée n'a pas été sautée.
+
+    `status` distingue `refused` (la source oppose un message) de `empty` (elle
+    répond, sans donnée). Les confondre ferait re-sonder tous les jours un
+    symbole définitivement hors plan.
+    """
+
+    __tablename__ = "analyst_estimates_capture"
+
+    source = Column(String, primary_key=True)
+    symbol = Column(String, primary_key=True)
+    snapshot_date = Column(Date, primary_key=True)
+
+    status = Column(String, nullable=False, index=True)
+    rows_written = Column(Integer, nullable=False, default=0)
+    http_status = Column(Integer, nullable=True)
+    error_message = Column(Text, nullable=True)
+    symbol_returned = Column(String, nullable=True)
+    fetched_at = Column(DateTime(timezone=True), nullable=False)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "source": self.source,
+            "symbol": self.symbol,
+            "snapshot_date": (
+                self.snapshot_date.isoformat() if self.snapshot_date else None
+            ),
+            "status": self.status,
+            "rows_written": self.rows_written,
+            "http_status": self.http_status,
+            "error_message": self.error_message,
+            "symbol_returned": self.symbol_returned,
+            "fetched_at": self.fetched_at.isoformat() if self.fetched_at else None,
+        }

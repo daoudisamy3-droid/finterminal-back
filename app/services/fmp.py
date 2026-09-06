@@ -46,14 +46,33 @@ class FMPService:
         cache_namespace: str,
         ttl_key: str,
         symbol: str | None = None,
+        bypass_cache: bool = False,
     ) -> Any:
+        """Appel FMP avec cache, traduction d'erreurs et abandon sur legacy.
+
+        `bypass_cache` saute la LECTURE et conserve l'ÉCRITURE. L'asymétrie est
+        délibérée, et c'est tout l'intérêt du drapeau :
+
+        - le job de snapshot voit toujours la donnée fraîche, là où le TTL
+          `fundamentals` de 7 jours lui ferait relire Redis six jours sur sept
+          et écrire six copies identiques sous six dates différentes — un faux
+          vert parfait, la table se remplissant sans que rien ne soit frais ;
+        - les 20 autres endpoints ne changent pas de comportement, le défaut
+          restant `False` ;
+        - le job RÉCHAUFFE le cache pour tout le monde : l'API sert au pire une
+          donnée de 24 h au lieu de 7 jours, gratuitement.
+
+        Baisser le TTL aurait touché 20 endpoints qui n'ont rien demandé et
+        multiplié par 7 leur consommation du budget partagé de 250 appels/jour.
+        """
         if self.api_key is None:
             raise SourceUnavailableError("fmp", "clé absente")
 
         cache_key = Cache.build_key("fmp", cache_namespace, symbol or endpoint)
-        cached = await self.cache.get(cache_key)
-        if cached is not None:
-            return cached
+        if not bypass_cache:
+            cached = await self.cache.get(cache_key)
+            if cached is not None:
+                return cached
 
         full_params = {**params, "apikey": self.api_key}
         url = FMP_BASE_URL + endpoint
@@ -192,13 +211,16 @@ class FMPService:
             symbol,
         )
 
-    async def get_analyst_estimates(self, symbol: str) -> Any:
+    async def get_analyst_estimates(
+        self, symbol: str, *, bypass_cache: bool = False
+    ) -> Any:
         return await self._get(
             "/stable/analyst-estimates",
             {"symbol": symbol, "period": "annual", "page": 0, "limit": 10},
             "analyst_estimates",
             "fundamentals",
             symbol,
+            bypass_cache=bypass_cache,
         )
 
     async def get_earnings_surprises(self, symbol: str) -> Any:

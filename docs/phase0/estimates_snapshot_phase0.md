@@ -1402,4 +1402,173 @@ personne n'aura mesuré à quoi `0q` correspond.
 
 ---
 
-**Phase 0 close. Le code du §9 est écrit, testé et exécuté ; le câblage cron Railway se fera après merge.**
+---
+
+## 10. #78 EN PRODUCTION — et le câblage cron, prêt à exécuter
+
+`#78` mergée en squash (`15277e3`, 2026-09-06T17:59:42Z). `state=MERGED`, `main`
+distant à `15277e3`, 0 PR ouverte : trois preuves concordantes, pas une commande
+muette prise pour un succès.
+
+### 10.1 Le détecteur, cette fois, ce sont les tables elles-mêmes
+
+Les chantiers précédents basculaient un `shape_version`. Celui-ci n'en a aucun —
+aucune route n'expose les deux tables neuves, et rien ne distingue de l'extérieur
+« déployé » de « pas encore déployé ».
+
+**Sauf que `create_all` ne tourne qu'au démarrage.** Leur existence en base
+prouve donc que le nouveau code a booté :
+
+```
+TABLES EN PROD (switchyard.proxy.rlwy.net)
+  analyst_estimates_capture                0 lignes  <-- NEUVE
+  analyst_estimates_snapshot               0 lignes  <-- NEUVE
+  financial_metrics                     6909 lignes
+  oauth_authorization_codes                0 lignes
+  oauth_tokens                             3 lignes
+  thirteenf_breadth                    14812 lignes
+  transactions                            26 lignes
+  universe                            112611 lignes
+```
+
+**Les deux tables existent et sont vides**, ce qui est l'état attendu : aucun run
+du job n'a encore eu lieu. Les six autres tables portent exactement les comptes
+connus — `transactions` à 26, `universe` à 112 611, `financial_metrics` à 6 909,
+`thirteenf_breadth` à 14 812. **Aucune table existante n'a été touchée.**
+
+Structure servie, conforme au §8.2 :
+
+```
+analyst_estimates_snapshot : 42 colonnes
+  cle primaire : ['source', 'symbol', 'period_type', 'period_end', 'snapshot_date']
+analyst_estimates_capture  :  9 colonnes
+  cle primaire : ['source', 'symbol', 'snapshot_date']
+```
+
+`source` est bien la **première colonne de la clé primaire**, et pas une
+étiquette.
+
+### 10.2 Contrôles négatifs
+
+**`/portfolio/summary` inchangé** : `shape_version` **`v9`**, 26 transactions,
+les quatre quantités intactes, `cash_eur` toujours `null` sur
+`unrepresentable_movements`. Le chantier n'a touché ni le module portefeuille ni
+sa forme.
+
+**Le chemin FMP répond normalement** : `/ticker/KO/analyst-estimates` rend
+**200**, `source: "fmp"`, 10 exercices. C'est le contrôle qui compte pour
+`bypass_cache` — son défaut est `False`, et la route ne le passe pas, donc les
+20 endpoints qui traversent `_get` lisent le cache exactement comme avant. Une
+régression ici aurait été un `503` ou un contournement du cache généralisé.
+
+**Un bonus non demandé, et qui tombe bien** : `xirr_valuation_date` vaut
+**`2026-09-04`** pour un appel du dimanche 06/09, avec `xirr_window_days: 185` et
+les quatre `price_priced_at` au vendredi. Le correctif #73 tient toujours — la
+date suit les prix, pas le calendrier — quinze jours après le contrôle du §8.12.
+
+### 10.3 Le câblage cron Railway — mécanisme proposé
+
+**Recommandation : un SERVICE DÉDIÉ avec Cron Schedule, dans le projet
+existant.** Pas un template.
+
+Trois raisons :
+
+1. **Le service partage les variables du projet** — `DATABASE_URL`, `FMP_API_KEY`,
+   `REDIS_URL`. Un template en créerait un jeu séparé, et deux jeux de secrets
+   divergent le jour où l'un est tourné et pas l'autre.
+2. **Il déploie le MÊME dépôt**, donc le même commit que l'API. Un job qui
+   tournerait sur une version différente du code écrirait dans un schéma qu'il
+   n'a pas créé.
+3. **Le `Procfile` reste intact.** Sa ligne `web:` est la seule ; la commande du
+   cron se pose dans les réglages du service, pas dans le dépôt.
+
+**Réglages, précisément :**
+
+```
+Source            le meme depot GitHub, branche main
+Start Command     python -m scripts.snapshot_estimates
+Cron Schedule     0 22 * * *
+Restart Policy    NEVER
+```
+
+**`Restart Policy: NEVER` n'est pas un détail — c'est le piège.** Un service
+Railway redémarre par défaut un process qui se termine. Or ce job **se termine
+volontairement** (`sys.exit(main())`, code 0 en succès). Avec la politique par
+défaut, une exécution réussie serait relue comme un crash et relancée
+immédiatement : le cron deviendrait une boucle, et les 12 appels FMP quotidiens
+se transformeraient en un épuisement du budget de 250 en une vingtaine de
+minutes. Le job est idempotent, donc la base ne serait pas corrompue — **c'est le
+quota qui paierait**, et silencieusement.
+
+À vérifier au câblage, parce que je ne peux pas le lire d'ici : que Railway ne
+lance pas une occurrence si la précédente tourne encore. Le job dure quelques
+dizaines de secondes contre 24 h d'intervalle, donc le cas est théorique, mais
+il vaut d'être connu avant de raccourcir un jour la cadence.
+
+### 10.4 L'heure : 22:00 UTC, et pourquoi celle-là
+
+Quatre contraintes, et une seule heure les satisfait toutes.
+
+| contrainte | ce qu'elle exclut |
+|---|---|
+| **après la clôture US** — un consensus capturé en séance est en cours de révision | tout ce qui est avant 20:00 UTC (21:00 l'hiver) |
+| **après la clôture XETRA** — `AIXA.DE` est dans le périmètre | avant 15:30 UTC (16:30 l'hiver) |
+| **loin de minuit UTC** — le jour logique par défaut est la date UTC du run | 23:00 et au-delà |
+| **stable toute l'année** — un cron UTC ne suit pas l'heure d'été américaine | une heure calée au plus juste sur la clôture |
+
+**22:00 UTC** laisse **2 h** après la clôture US en été (20:00 UTC) et **1 h** en
+hiver (21:00 UTC) — après la clôture dans les deux régimes, sans avoir à changer
+le cron deux fois par an. Et il reste **2 h de marge avant minuit UTC** : un run
+qui déborderait ne basculerait pas son `snapshot_date` au lendemain.
+
+C'est ce dernier point qui écarte 23:00 UTC, qui donnerait pourtant une marge
+plus confortable l'hiver : à 23:00, un job lent de plus d'une heure écrirait des
+lignes datées du lendemain **sans que rien ne le signale** — la capture porte le
+jour logique calculé au démarrage, pas à l'écriture.
+
+**Tous les jours, week-ends compris.** C'est la conséquence directe du mode
+*plein* arbitré au §8.4 : la série porte un point par jour, et un trou y signifie
+« on n'a pas regardé », jamais « rien n'a changé ». Restreindre aux jours
+ouvrés fabriquerait des trous attendus qu'il faudrait ensuite apprendre à
+distinguer des vrais. Coût : 12 appels FMP par jour sur 250, week-end compris.
+
+### 10.5 Rattrapage d'une fenêtre manquée
+
+```bash
+railway run --service <service-cron> python -m scripts.snapshot_estimates --date 2026-09-07
+```
+
+Ou en local, avec `DATABASE_URL` pointant sur la production. C'est exactement la
+commande du cron, plus `--date` — et c'est la propriété qui a fait préférer un
+module `scripts/` à une tâche de fond.
+
+**Ce que le rattrapage NE rend pas** : les estimations *de ce jour-là*. Les
+sources ne servent que le consensus courant ; `--date 2026-09-07` lancé le 10
+écrirait la valeur du 10 sous la date du 7. **Un jour manqué est perdu**, et le
+rattrapage ne vaut que pour un run échoué le jour même. Le champ `fetched_at`
+est ce qui rend le mensonge détectable : il porte l'instant réel de la capture,
+et un écart avec `snapshot_date` se lit en une requête.
+
+### 10.6 Le premier run avec la clé — ce qu'il faudra regarder
+
+C'est la seule chose que ni les tests ni le run local n'ont pu trancher (§9.8) :
+mes trois refus venaient de l'absence de clé FMP, pas de la restriction de plan.
+
+```sql
+SELECT source, status, COUNT(*) FROM analyst_estimates_capture
+ WHERE snapshot_date = '<le jour>' GROUP BY source, status;
+```
+
+Attendu : `yfinance ok 4`, et côté FMP un mélange de `ok` et de `refused` dont
+la répartition **est** la frontière du §8.1 — 12 servis attendus sur les 12
+amorces, plus le résultat du sondage des 50 candidats. Si les 12 amorces
+rendaient `refused`, ce ne serait pas la frontière mais la clé, et le message
+conservé dans `error_message` le dirait.
+
+À surveiller aussi : `symbol_matches = false`, qui doit être **vide**. Une ligne
+marquée serait une source résolvant un symbole autrement que nous — le cas
+`RIO.L`, celui pour lequel la colonne existe.
+
+---
+
+**#78 est en production et vérifiée (§10). Reste le câblage cron, à exécuter par Daoudi avec la recette du §10.3, et le premier run avec la clé FMP (§10.6).**

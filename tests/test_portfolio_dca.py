@@ -516,10 +516,17 @@ def test_the_two_routes_are_mounted_and_the_put_is_not_a_get():
 
 
 def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
-    """42 outils, et le PUT n'en fait pas partie.
+    """43 outils, et le PUT n'en fait pas partie.
 
     Le périmètre MCP est en lecture seule : un agent ne fixe pas l'objectif
     d'épargne de l'utilisateur.
+
+    Le compteur est passé à 43 avec `ticker_halal_status`. Ce fichier est le
+    QUATRIÈME à l'épingler, alors que le `CLAUDE.md` en annonçait trois — la
+    liste s'est allongée sans que la doctrine suive. Les quatre :
+    `test_mcp_socle.py`, `test_mcp_ticker_tools.py`, `test_mcp_data_tools.py`
+    et celui-ci. Les retrouver se fait par `grep -rn "== 4[0-9]" tests/`,
+    jamais de mémoire.
     """
     import asyncio
 
@@ -528,7 +535,7 @@ def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
     assert "portfolio_dca" in names
-    assert len(names) == 42
+    assert len(names) == 43
     # Nommer l'outil absent, et pas chercher « target » dans les noms :
     # `ticker_price_target` existe et n'a rien à voir avec l'écriture.
     assert "portfolio_dca_target" not in names

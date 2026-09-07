@@ -18,6 +18,7 @@ from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
 from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
+from app.routes.halal import router as halal_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
@@ -182,6 +183,10 @@ async def out_of_coverage_handler(
 
 
 app.include_router(ticker_router)
+# Monté APRÈS `ticker_router` et avec le même préfixe : les chemins sont
+# distincts (`/{symbol}/halal` n'existe pas ailleurs), donc l'ordre ne
+# décide de rien — il garde seulement les deux familles lisibles séparément.
+app.include_router(halal_router)
 app.include_router(portfolio_router)
 app.include_router(macro_router)
 app.include_router(markets_router)

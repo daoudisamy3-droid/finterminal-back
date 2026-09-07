@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — 23 outils.
+"""Outils MCP de la famille ticker — 24 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -76,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 23 outils de la famille ticker."""
+    """Enregistre les 24 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -511,3 +511,50 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/peers")
 
+    @server.tool()
+    async def ticker_halal_status(symbol: str) -> dict[str, Any]:
+        """Statut de conformité halal — SAISIE MANUELLE, PAS une source de marché.
+
+        CET OUTIL NE SAIT QUE LIRE, et il n'existe aucun outil d'écriture
+        pour cette donnée, ni ici ni ailleurs dans ce serveur MCP. Le verdict
+        est posé par le product owner lui-même, à la main, par un script
+        local. Un agent ne pose pas un verdict de conformité religieuse à la
+        place de l'utilisateur : c'est l'absence d'outil d'écriture qui le
+        garantit, pas un contrôle d'accès.
+
+        LA DONNÉE N'EST NI CALCULÉE NI RELEVÉE. Ce n'est ni FMP, ni yfinance,
+        ni un certificateur interrogé en direct : c'est ce qu'un humain a lu
+        chez son certificateur et recopié, avec la date à laquelle il l'a
+        fait. `source` vaut `manual_entry` et le dit. Ne jamais présenter ce
+        champ comme une mesure, et ne jamais en dériver un verdict maison —
+        ni les ratios AAOIFI ni la méthodologie du certificateur ne sont en
+        notre possession.
+
+        TROIS ÉTATS, portés par `data.state`, à ne jamais fusionner :
+
+        - `never_verified` — aucune ligne : ce titre n'a jamais été vérifié.
+          `verdict` vaut `null`, et c'est le SEUL état où il le vaut. Ce n'est
+          PAS « non conforme » : confondre une ignorance et une accusation est
+          exactement la faute que cette famille existe pour empêcher.
+        - `verified` — vérifié, péremption non atteinte.
+        - `expired` — vérifié puis périmé. LE VERDICT EST CONSERVÉ, jamais
+          effacé : il reste le meilleur fait disponible, et `age_days` +
+          `expired_since_days` disent de combien il est vieux. Un verdict
+          périmé se relit, il ne se jette pas.
+
+        Trois valeurs de verdict, aucune inventée : `COMPLIANT`,
+        `NON_COMPLIANT`, `QUESTIONABLE`. `QUESTIONABLE` est un verdict à part
+        entière — le certificateur a regardé et n'a pas tranché.
+
+        Péremption : 90 jours par défaut, SURCHARGEABLE par ligne, et
+        `valid_for_days` dit toujours laquelle a été appliquée. La durée est
+        courte parce que le dénominateur du ratio de dette AAOIFI est la
+        capitalisation : le ratio bouge avec le prix, à bilan inchangé.
+
+        200 DANS LES TROIS CAS, jamais 404 — ne pas avoir vérifié un titre est
+        un fait sur notre propre travail, pas une ressource absente. Aucune
+        gate US non plus. Base injoignable -> `state: null` et
+        `unavailable_reason: "store_unreachable"` : « je n'ai pas pu regarder »
+        n'est pas « j'ai regardé et il n'y a rien ».
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/halal")

@@ -519,3 +519,55 @@ class AnalystEstimatesCapture(Base):
             "symbol_returned": self.symbol_returned,
             "fetched_at": self.fetched_at.isoformat() if self.fetched_at else None,
         }
+
+
+class PortfolioSettings(Base):
+    """Réglages du portefeuille saisis par l'utilisateur. UNE seule ligne.
+
+    Table NEUVE, et c'est ce qui rend le chantier bon marché : `init_db` fait
+    `create_all`, dont le `checkfirst` par défaut ne crée que ce qui manque.
+    Loger la cible dans `transactions` aurait au contraire demandé d'altérer
+    une table peuplée — précisément ce que le dépôt ne sait pas faire sans
+    Alembic, retiré par décision.
+
+    Pourquoi une table et pas `config_portfolio.py` : la cible est une donnée
+    SAISIE, pas une constante de code. En dur, la changer demanderait un
+    déploiement pour un chiffre personnel.
+
+    Ligne unique d'identifiant `SETTINGS_ROW_ID`. Un portefeuille, un jeu de
+    réglages : il n'y a pas d'authentification et donc pas de second porteur à
+    distinguer. Le jour où il y en aurait un, c'est une colonne de plus, pas
+    une refonte.
+    """
+
+    __tablename__ = "portfolio_settings"
+
+    id = Column(Integer, primary_key=True, autoincrement=False)
+
+    # Fourchette de versement mensuel visée. `max` est NULLABLE à dessein :
+    # « 150 €/mois » est une cible à une seule borne, et inventer un plafond
+    # ferait apparaître un `above_target` que personne n'a déclaré.
+    dca_target_min_eur = Column(Float, nullable=True)
+    dca_target_max_eur = Column(Float, nullable=True)
+    # Quand la cible a été saisie. Sert à dater la déclaration, pas à la borner :
+    # une cible posée en septembre s'applique aussi aux mois antérieurs, faute
+    # d'historique de cible — et le payload ne prétend pas le contraire.
+    dca_target_set_at = Column(DateTime(timezone=True), nullable=True)
+
+    def dca_target(self) -> dict | None:
+        """La cible sous la forme servie, ou `None` si elle n'a jamais été posée.
+
+        `None` et « 0 » ne disent pas la même chose : une cible absente n'est
+        pas une cible nulle, et c'est ce qui décide si les écarts sont
+        calculables.
+        """
+        if self.dca_target_min_eur is None:
+            return None
+        return {
+            "min_eur": self.dca_target_min_eur,
+            "max_eur": self.dca_target_max_eur,
+            "currency": "EUR",
+            "set_at": (
+                self.dca_target_set_at.isoformat() if self.dca_target_set_at else None
+            ),
+        }

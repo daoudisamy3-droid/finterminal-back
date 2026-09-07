@@ -1500,6 +1500,36 @@ se transformeraient en un épuisement du budget de 250 en une vingtaine de
 minutes. Le job est idempotent, donc la base ne serait pas corrompue — **c'est le
 quota qui paierait**, et silencieusement.
 
+> **CORRECTION DU 07/09/2026 — le réglage `Restart Policy` est INOPÉRANT sur un
+> service cron.** Le texte ci-dessus reste tel qu'il a été écrit ; c'est son
+> mécanisme qui est faux, pas sa conclusion.
+>
+> Relevé à l'écran par le product owner sur le service `soothing-beauty`,
+> l'interface Railway porte sous le champ la mention littérale :
+>
+> *« Services with a cron schedule do not have a restart policy. »*
+>
+> Pour un service à horaire cron, Railway n'applique donc **aucune** politique
+> de redémarrage — ni `NEVER`, ni `ON_FAILURE`, ni `ALWAYS`. La boucle
+> redoutée ici n'était pas évitable par un réglage : **elle n'était pas
+> possible.** Poser `Never` ne fait aucun mal, mais ne protège de rien.
+>
+> Ce qui protège réellement le quota FMP, et qu'il faut retenir à la place :
+> la plateforme n'applique aucune politique à un cron, l'horaire `0 22 * * *`
+> borne la cadence à une exécution par nuit, et le job est idempotent.
+>
+> Attention au piège de vérification : l'API GraphQL de Railway **sert quand
+> même** `restartPolicyType` pour un service cron (mesuré le 07/09/2026 :
+> `ON_FAILURE`, `restartPolicyMaxRetries: 10`). C'est un résidu stocké, pas un
+> état effectif, et rien dans la réponse ne le signale. **L'écran fait foi, pas
+> l'API** — cette lecture a été faite de travers une fois, le 07/09/2026, et la
+> démonstration complète est dans `docs/prod/verif_82_halal_status.md` §7
+> et §7bis.
+>
+> Reste ouvert, et c'est le vrai point de vigilance de ce § : le paragraphe
+> suivant, qui demande si Railway lance une occurrence quand la précédente
+> tourne encore.
+
 À vérifier au câblage, parce que je ne peux pas le lire d'ici : que Railway ne
 lance pas une occurrence si la précédente tourne encore. Le job dure quelques
 dizaines de secondes contre 24 h d'intervalle, donc le cas est théorique, mais
@@ -1789,6 +1819,15 @@ etendue            14,6 s     69 captures     1 minute distincte     1 snapshot_
 logique. Une boucle de redémarrage aurait produit des grappes espacées de
 quelques secondes tout au long de la nuit — c'est précisément ce que le §10.3
 annonçait comme le piège, et `Restart Policy: NEVER` l'a évité.
+
+> **CORRECTION DU 07/09/2026 — la mesure tient, l'attribution du mérite est
+> fausse.** L'agrégat de 14,6 s est exact et ce contrôle reste le bon : il
+> établit qu'il n'y a pas eu de boucle cette nuit-là. Mais ce n'est pas
+> `Restart Policy: NEVER` qui l'a évité — **un service à horaire cron n'a
+> aucune politique de redémarrage sur Railway** (cf. la correction du §10.3).
+> Aucune valeur du champ n'aurait produit une boucle, donc cette mesure ne
+> pouvait pas distinguer `NEVER` d'autre chose : elle prouve l'absence de
+> boucle, pas l'efficacité d'un réglage.
 
 Le job idempotent rend ce contrôle possible : une seconde exécution n'aurait pas
 créé de doublon, seulement décalé `fetched_at`. C'est donc bien

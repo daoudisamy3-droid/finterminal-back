@@ -29,7 +29,9 @@ Railway, la table neuve en base, et le compteur d'outils MCP.
 | 4 | État négatif | ❌ **DÉFAUT** — un symbole inexistant rend une réponse **strictement identique** à un symbole connu jamais vérifié |
 | 5 | MCP | ✅ **43** outils, `ticker_halal_status`, description servie identique au dépôt octet pour octet |
 | 6 | Écriture | ✅ `allow: GET` seul sur le chemin halal. Aucune opération d'écriture halal dans l'OpenAPI servi |
-| 7 | Cron | ❌ **DÉFAUT** — `restartPolicyType` vaut **`ON_FAILURE`**, pas `NEVER` comme la doctrine l'exige |
+| 7 | Cron | ✅ **défaut LEVÉ le 07/09/2026** — un service à horaire cron n'a **aucune** politique de redémarrage sur Railway. L'`ON_FAILURE` servi par l'API est résiduel et inopérant ; l'écran fait foi (§7bis) |
+
+**Un seul défaut applicatif subsiste après correction** : celui du §4. Le point 7 a été levé — la mesure API était juste, sa lecture était fausse.
 
 **Défaut supplémentaire trouvé en chemin** (§4bis) : la Phase 0 et le
 `CLAUDE.md` affirment qu'`AIXA` occupe une des 17 lignes AIXTRON de l'univers.
@@ -481,11 +483,17 @@ la bonne sonde est `allow`, pas `access-control-allow-methods`.
 
 ---
 
-## 7. CRON `soothing-beauty` — **la Restart Policy n'est PAS `NEVER`**
+## 7. CRON `soothing-beauty` — **défaut LEVÉ le 07/09/2026**
 
-Le réglage **est** lisible par l'API publique Railway (`railway api`, requête
-GraphQL en lecture). Je n'ai donc pas eu à m'en remettre à une vérification
-d'écran, et voici la valeur réelle :
+> **Correction du 07/09/2026.** Ce point a d'abord été rapporté comme un défaut :
+> « `restartPolicyType` vaut `ON_FAILURE`, pas `NEVER` ». **La mesure était
+> juste, sa lecture était fausse.** Le paragraphe qui suit garde la valeur
+> réellement lue et explique pourquoi elle ne veut pas dire ce que j'en avais
+> conclu. Rien n'est à corriger sur le service.
+
+### 7.1 Ce que l'API a réellement rendu — mesure conservée
+
+`railway api`, requête GraphQL en lecture, 2026-09-07 :
 
 ```
 query { serviceInstance(serviceId: "f4c98616-...", environmentId: "6228e00f-...") {
@@ -507,51 +515,141 @@ query { serviceInstance(serviceId: "f4c98616-...", environmentId: "6228e00f-..."
 }
 ```
 
-**`restartPolicyType` vaut `ON_FAILURE`, avec 10 tentatives.** La doctrine
-écrite exige `NEVER` : `docs/phase0/estimates_snapshot_phase0.md:1491` liste les
-réglages attendus, dont `Restart Policy    NEVER`, et sa ligne 1494 dit
-« **`Restart Policy: NEVER` n'est pas un détail — c'est le piège.** »
+Cette sortie est exacte et n'est pas rétractée. `cronSchedule`, `startCommand`
+et `nextCronRunAt` sont conformes à la doctrine, et le sont restés.
 
-Le cron schedule (`0 22 * * *`), la commande et la prochaine exécution
-(2026-09-07T22:00:00Z) sont, eux, conformes.
+### 7.2 Ce que l'écran dit, et qui tranche
 
-### Ce que ça change réellement — ni plus, ni moins
+Relevé à l'écran par le product owner le 07/09/2026, sur les réglages du
+service `soothing-beauty` : **« Never » est bien sélectionné**, et l'interface
+porte sous le réglage cette mention littérale :
 
-Le piège décrit au §10.3 de la Phase 0 était : *un job qui se termine en code 0
-relu comme un crash et relancé en boucle*. Ce piège-là est celui de la politique
-`ALWAYS`. **`ON_FAILURE` ne relance pas sur une sortie 0**, donc une exécution
-réussie ne boucle pas.
+> *« Services with a cron schedule do not have a restart policy. »*
 
-Le risque qui reste est réel et différent : **une exécution en ÉCHEC est
-retentée jusqu'à 10 fois.** `scripts/snapshot_estimates` sort en code non nul
-sur échec, et son budget FMP est de 250 appels par mois pour 12 par nuit. Dix
-relances d'une nuit qui échoue tard dans son parcours consomment jusqu'à dix
-fois les appels de cette nuit-là. Le job est idempotent, donc **la base ne serait
-pas corrompue** — c'est le budget, pas les données, qui est exposé.
+**Pour un service à horaire cron, Railway n'applique donc AUCUNE politique de
+redémarrage.** Le champ est inopérant. La valeur `ON_FAILURE` lue par l'API est
+résiduelle — elle est stockée et servie, elle n'est pas appliquée.
 
-### Deux choses que je ne peux PAS établir, et que je ne suppose pas
+### 7.3 L'erreur était de lecture, pas de mesure
 
-1. **Si ce redéploiement a changé le réglage.** L'API Railway sert l'état
-   *courant*, pas l'historique des réglages. Je ne peux donc pas dire si
-   `ON_FAILURE` date de 15:10 ou d'avant.
-2. **Si `NEVER` a jamais été posé dans cet environnement.** La preuve invoquée
-   au §12 de la Phase 0 — « un seul agrégat de 14,6 s, dans une seule minute »
-   — établit qu'**il n'y a pas eu de boucle cette nuit-là**, ce qui est
-   compatible avec `NEVER` **comme avec `ON_FAILURE` sur un run réussi**. Elle
-   ne distingue donc pas les deux. Le §12 concluait « `Restart Policy: NEVER`
-   l'a évité » ; la mesure ne portait pas cette conclusion.
+Je n'ai pas mal interrogé l'API : j'ai traité une valeur servie comme une valeur
+appliquée. C'est la faute d'inférence exacte que le reste de ce rapport
+s'applique à éviter ailleurs — un champ présent n'est pas un champ actif, et un
+`ON_FAILURE` servi par l'API ne dit rien de ce que la plateforme exécute pour ce
+type de service.
 
-Indice de contexte, sans valeur de preuve : `finterminal-back`, le service web,
-est lui aussi à `ON_FAILURE` / 10 tentatives — ce qui y est le réglage juste et
-vraisemblablement le défaut de la plateforme. Un cron ramené au défaut
-ressemblerait à ça.
+Le §7 précédent avait tiré trois conséquences de cette lecture. Les trois
+tombent :
 
-### Ce qu'il reste à faire, et par qui
+| conclusion précédente | statut |
+|---|---|
+| « une nuit en échec serait retentée jusqu'à 10 fois, contre un budget FMP de 250 appels par mois » | **fausse** — aucune relance n'a lieu, aucune politique ne s'applique |
+| « action d'écran pour le product owner : remettre `Never` avant 22:00 UTC » | **sans objet** — `Never` est déjà sélectionné, et de toute façon inopérant |
+| « `finterminal-back` est aussi à `ON_FAILURE`, un cron ramené au défaut ressemblerait à ça » | **inférence à écarter** — elle comparait un service web, où le réglage s'applique, à un service cron, où il ne s'applique pas |
 
-**C'est une action d'écran pour le product owner**, hors de mon périmètre
-(modifier ce réglage serait une écriture) : service `soothing-beauty` →
-Settings → Deploy → Restart Policy → `Never`. La prochaine exécution est prévue
-ce soir à 22:00 UTC ; le réglage vaut d'être corrigé avant.
+Une chose du §7 précédent tient, et se trouve même renforcée : j'y écrivais que
+la preuve invoquée au §12 du rapport d'estimations — « un seul agrégat de
+14,6 s » — était compatible avec `NEVER` **comme avec** `ON_FAILURE`, et ne
+distinguait donc pas les deux. C'était juste, et la raison est maintenant
+claire : **aucune des deux ne s'applique**, donc aucune mesure de sortie ne
+pouvait les départager.
+
+### 7.4 D'où vient réellement la protection du quota
+
+La doctrine voulait éviter qu'un job qui se termine volontairement
+(`sys.exit(main())`, code 0 en succès) soit relu comme un crash et relancé en
+boucle, épuisant le budget FMP de 250 appels par mois. **L'intention reste
+entièrement bonne ; c'est l'attribution du mérite qui était fausse.** La
+protection ne vient pas du réglage `Never` — elle vient de trois propriétés,
+toutes vérifiables :
+
+1. **Railway n'applique aucune politique de redémarrage à un service cron.** Le
+   process se termine, le service attend la prochaine occurrence de l'horaire.
+   C'est la plateforme, pas un réglage, qui l'empêche de boucler.
+2. **L'horaire lui-même borne la cadence** : `0 22 * * *`, une exécution par
+   nuit. Un échec n'avance pas l'exécution suivante.
+3. **Le job est idempotent** — une seconde exécution ne crée pas de doublon,
+   elle décale `fetched_at`. C'est ce qui rend le contrôle du §11.7 lisible.
+
+Le point à surveiller n'est donc pas la Restart Policy, c'est le §10.3 du
+rapport d'estimations qui reste ouvert et qui, lui, est réel : **savoir si
+Railway lance une occurrence quand la précédente tourne encore**. Le job dure
+quelques dizaines de secondes contre 24 h d'intervalle, donc le cas est
+théorique — mais c'est celui-là qui mériterait une vérification le jour où la
+cadence se resserre.
+
+---
+
+## 7bis. NOTE DURABLE — Railway, Restart Policy et service cron : l'écran fait foi, pas l'API
+
+*Mots-clés pour la retrouver : Railway, cron, Restart Policy, restartPolicyType,
+ON_FAILURE, NEVER, `soothing-beauty`, réglage inopérant, vérification d'écran.*
+
+**Sur Railway, pour un service qui porte un horaire cron, la Restart Policy lue
+par l'API publique n'est pas celle qui s'applique — parce qu'aucune ne
+s'applique.** L'interface le dit noir sur blanc sous le champ :
+
+> *« Services with a cron schedule do not have a restart policy. »*
+
+Conséquences pratiques, à connaître avant de rouvrir ce sujet :
+
+- `serviceInstance.restartPolicyType` et `restartPolicyMaxRetries` **restent
+  servis** par l'API GraphQL pour un service cron, avec des valeurs plausibles
+  (`ON_FAILURE`, `10`). Ce sont des **résidus stockés**, pas un état effectif.
+  L'API ne porte aucun champ qui dise « ce réglage est inopérant ici » : c'est
+  précisément ce qui rend le piège silencieux.
+- **Une divergence entre l'écran et l'API sur ce champ n'est donc pas un
+  incident** : c'est le comportement normal, et l'écran est l'autorité.
+- **Toute vérification future de ce réglage est une vérification d'écran, pas
+  d'API.** Un agent ne peut pas la faire ; il peut lire la valeur, il ne peut
+  pas savoir qu'elle est appliquée. Le bon geste est de demander la capture du
+  réglage au product owner, ou de s'appuyer sur une **mesure de comportement**
+  (les horodatages d'écriture du job) plutôt que sur le réglage déclaré.
+- **Le corollaire général**, qui vaut au-delà de Railway et de ce champ : un
+  réglage servi par une API n'est pas un réglage appliqué. Quand la plateforme
+  documente une exception par type de service, la lecture programmatique la
+  manque par construction. C'est la même famille d'erreur que « `data` vide ⇒
+  le ticker n'existe pas », déjà nommée dans les descriptions MCP du dépôt.
+
+Le rapport d'estimations, `docs/phase0/estimates_snapshot_phase0.md`, porte deux
+corrections datées renvoyant ici : §10.3 (le réglage annoncé comme « le piège »)
+et §11.7 (l'attribution du mérite au réglage).
+
+### Balayage du dépôt — où l'affirmation vivait, et où elle ne vit pas
+
+`git ls-files | xargs grep -i -E "restart|redémarr|boucle"`, sur l'intégralité
+des fichiers versionnés, le 07/09/2026. L'affirmation « `Restart Policy: Never`
+protège d'une boucle qui épuiserait le quota » n'apparaissait qu'à **trois
+endroits, tous corrigés** :
+
+| fichier:ligne | ce qu'il affirmait | traitement |
+|---|---|---|
+| `docs/phase0/estimates_snapshot_phase0.md:1491` | `Restart Policy    NEVER` dans le bloc des réglages attendus | bloc conservé, **correction datée ajoutée** en dessous (§10.3) |
+| `docs/phase0/estimates_snapshot_phase0.md:1494` | « `Restart Policy: NEVER` n'est pas un détail — c'est le piège » | idem, même bloc de correction |
+| `docs/phase0/estimates_snapshot_phase0.md:1791` | « …et `Restart Policy: NEVER` l'a évité » | **correction datée ajoutée** (§11.7) : la mesure tient, l'attribution du mérite est fausse |
+
+Les corrections sont **ajoutées, pas substituées** : `docs/phase0/README.md`
+pose la règle « ne pas les réécrire après coup : une mesure se date ». Le texte
+d'origine reste lisible, avec ce qui l'invalide juste en dessous.
+
+**Aucune autre occurrence dans le dépôt.** Les sept autres résultats du
+balayage parlent d'autre chose et ont été laissés intacts à dessein :
+
+- `README.md:56`, `app/middleware.py:40`, `tests/test_shared_key.py:246` — le
+  redémarrage en boucle d'un **healthcheck** qui échoue. C'est le service web
+  `finterminal-back`, qui n'a **pas** d'horaire cron : la politique de
+  redémarrage s'y applique bel et bien, et ces trois passages restent vrais.
+  L'exception documentée ici ne les concerne pas.
+- `docs/phase0/phase0_mcp_oauth.md:274,297` — le redémarrage d'un service au
+  regard de la survie des jetons OAuth. Sans rapport.
+- `scripts/snapshot_estimates.py:22` — « un redémarrage rate la fenêtre en
+  silence, un module se rejoue ». C'est l'argument du rattrapage par `--date`,
+  pas une affirmation sur la Restart Policy. Reste vrai.
+- `tests/test_mcp_socle.py:151` — le redémarrage de l'application dans un test.
+  Sans rapport.
+
+`CLAUDE.md` ne portait aucune affirmation sur ce réglage (vérifié ; il n'est de
+toute façon pas versionné).
 
 ---
 
@@ -566,6 +664,8 @@ ce soir à 22:00 UTC ; le réglage vaut d'être corrigé avant.
 | `HEAD`, `OPTIONS` sur le chemin halal | HTTP | non |
 | `POST /mcp` `tools/list` | JSON-RPC, lecture | non |
 | `SELECT` sur `information_schema`, `pg_catalog`, et `COUNT(*)` par table | SQL lecture | non |
+
+La seule constatation de ce rapport qui ne vient PAS d'une sonde est le réglage de Restart Policy du §7 : il a été relevé à l'écran par le product owner, et c'est la seule autorité sur ce champ pour un service cron (§7bis).
 
 Aucun `INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER` ni `DROP` n'a été émis.
 Aucun `POST` ni `PUT` applicatif. `halal_status` est restée à 0 ligne pendant

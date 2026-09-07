@@ -19,3 +19,9 @@ CLAUDE.md
 # jamais versionné (`.mcp.json` peut porter des chemins ou des jetons locaux).
 .claude/
 .mcp.json
+
+# Archive bulk XBRL téléchargée par `scripts/refresh_bulk_facts.py` à la racine
+# du dépôt. Elle est supprimée en fin de run (sauf `--keep-zip`), mais elle pèse
+# 1,41 Go pendant les ~5 minutes que dure l'ingestion : un `git add .` lancé
+# dans cette fenêtre la ramasserait.
+companyfacts.zip

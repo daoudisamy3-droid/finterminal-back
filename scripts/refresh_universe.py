@@ -14,6 +14,11 @@ EXÉCUTION MANUELLE UNIQUEMENT :
 
 Jamais au démarrage de l'app, jamais en cron à ce stade.
 
+Coût mesuré (run du 2026-09-07, 85 fichiers, 112 671 lignes) : **1 min 47 s**
+au total, dont 59 s de téléchargement et de parse des 85 CSV et 43 s d'écriture.
+Les deux phases sont séquentielles par construction — rien n'est écrit avant que
+le dernier fichier ne soit validé — donc la durée est la somme, pas le maximum.
+
 Garanties :
 - le schéma est validé AVANT toute insertion ; une colonne attendue manquante
   fait échouer le run sans écrire une seule ligne ;

@@ -237,13 +237,15 @@ def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
     Le socle l'avait fixé à un seul outil ; la PR des 20 familles ticker l'a
     fait tomber, ce qui est exactement le but — la liste ne grossit pas sans
     que quelqu'un la regarde. Elle passe donc de 1 à 21 en connaissance de
-    cause. Elle a bougé cinq fois : 1, puis 21, 24, 39 au périmètre complet,
-    40 avec `/portfolio/history` et 41 avec `/portfolio/benchmark`.
+    cause. Elle a bougé six fois : 1, puis 21, 24, 39 au périmètre complet,
+    40 avec `/portfolio/history`, 41 avec `/portfolio/benchmark` et 42 avec
+    `/portfolio/dca`. Le PUT qui pose la cible n'y est PAS : le périmètre reste
+    en lecture seule, et c'est le test suivant qui le vérifie sur les noms.
     """
     tools = _rpc(client, "tools/list").json()["result"]["tools"]
     names = [t["name"] for t in tools]
 
-    assert len(names) == 41
+    assert len(names) == 42
     assert "health" in names
     assert len([n for n in names if n.startswith("ticker_")]) == 23
     assert all(t["description"] for t in tools), "un outil sans description est inutilisable"

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, ClassVar
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
@@ -25,9 +25,10 @@ from app.config_portfolio import (
     index_display_name,
 )
 from app.db.database import get_db
-from app.db.models import Transaction
+from app.db.models import PortfolioSettings, Transaction
 from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services.fx import FXService
+from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
@@ -47,6 +48,11 @@ TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND", "DEPOSIT")
 # coûte zéro migration ; ce qui compte est que `compute_positions` écarte ces
 # lignes AVANT de grouper, sinon la convention fabrique une position fantôme.
 CASH_TICKER = "CASH"
+
+# `portfolio_settings` ne porte qu'une ligne : un portefeuille, un jeu de
+# réglages. L'identifiant est FIXE et non auto-incrémenté — sans ça, deux PUT
+# créeraient deux lignes et la lecture prendrait la première venue.
+SETTINGS_ROW_ID = 1
 
 # EUR et USD, et rien d'autre — pas par frilosité, par honnêteté du change.
 # `_resolve_fx_rate` ne connaît que deux chemins : EUR vaut 1,0, et TOUT LE
@@ -105,6 +111,48 @@ def expected_net_cash_flow(
     """
     gross = quantity * unit_price
     return -(gross + fees) if transaction_type == "BUY" else gross - fees
+
+
+class DcaTargetIn(BaseModel):
+    """Cible de versement mensuel, SAISIE par l'utilisateur.
+
+    Toute la validation vit ici et rend donc **422**, comme `TransactionIn` — un
+    seul contrat d'erreur pour tout le module. Les messages sont en français,
+    comme le reste des messages destinés à l'utilisateur du dépôt.
+
+    **`max_eur` est facultatif, et ce n'est pas une commodité.** « 150 €/mois »
+    est une cible à une seule borne. Exiger un plafond obligerait à en inventer
+    un, et un plafond inventé rendrait atteignable un statut `above_target` que
+    personne n'a déclaré vouloir.
+    """
+
+    min_eur: float
+    max_eur: float | None = None
+
+    @field_validator("min_eur")
+    @classmethod
+    def _min_strictement_positif(cls, v: float) -> float:
+        # `> 0` et pas `>= 0` : une cible de 0 € est une absence de cible, et
+        # elle rendrait TOUS les mois `within_target`, y compris ceux sans le
+        # moindre versement. Un objectif que rien ne peut manquer n'en est pas un.
+        if v <= 0:
+            raise ValueError("min_eur doit être strictement positif")
+        return v
+
+    @field_validator("max_eur")
+    @classmethod
+    def _max_strictement_positif(cls, v: float | None) -> float | None:
+        if v is not None and v <= 0:
+            raise ValueError("max_eur doit être strictement positif, ou absent")
+        return v
+
+    @model_validator(mode="after")
+    def _bornes_ordonnees(self) -> "DcaTargetIn":
+        if self.max_eur is not None and self.max_eur < self.min_eur:
+            raise ValueError(
+                "max_eur doit être supérieur ou égal à min_eur, ou absent"
+            )
+        return self
 
 
 class TransactionIn(BaseModel):
@@ -689,6 +737,59 @@ async def get_summary(
 ) -> dict[str, Any]:
     """Positions ouvertes/clôturées valorisées + agrégats EUR."""
     return await service.get_portfolio_summary(db)
+
+
+@router.get("/dca")
+async def get_dca(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
+    """Cible déclarée, versé réel par mois, écart. CONSTAT, jamais conseil.
+
+    Endpoint DÉDIÉ et non une extension de `/summary`, pour trois raisons :
+    il y a une écriture (la cible se saisit) et un `PUT` greffé sur une lecture
+    agrégée mélangerait deux natures ; la série grandit d'un mois par mois, quand
+    `/summary` est reconstruit à chaque appel sans cache ; et `SUMMARY_SHAPE_VERSION`
+    ne bouge pas, donc aucun consommateur existant ne change de contrat.
+
+    200 avec `unavailable_reason` quand la cible n'est pas encore saisie ou
+    qu'aucun versement n'est enregistré — jamais 404 : ne pas avoir posé de
+    cible est un état, pas une ressource absente.
+    """
+    result = await db.execute(
+        select(Transaction).order_by(Transaction.date, Transaction.id)
+    )
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    settings = await db.get(PortfolioSettings, SETTINGS_ROW_ID)
+    target = settings.dca_target() if settings else None
+    # `today` est passé et jamais lu dans le module : le mois courant décide d'un
+    # statut, donc il doit être fixable par un test. Horloge UTC, comme le reste
+    # des horodatages du dépôt.
+    return compute_dca(transactions, target, datetime.now(timezone.utc).date())
+
+
+@router.put("/dca/target")
+async def put_dca_target(
+    payload: DcaTargetIn, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Enregistre la cible de versement mensuel. Hors MCP, à dessein.
+
+    Les outils MCP sont en lecture seule par construction : un agent ne fixe pas
+    l'objectif d'épargne de l'utilisateur. La lecture, elle, est exposée.
+
+    La ligne est créée au premier appel et mise à jour ensuite — pas d'historique
+    de cible, et le payload ne prétend pas en avoir : `set_at` date la DERNIÈRE
+    saisie, il ne borne pas la période d'application.
+    """
+    settings = await db.get(PortfolioSettings, SETTINGS_ROW_ID)
+    if settings is None:
+        settings = PortfolioSettings(id=SETTINGS_ROW_ID)
+        db.add(settings)
+
+    settings.dca_target_min_eur = payload.min_eur
+    settings.dca_target_max_eur = payload.max_eur
+    settings.dca_target_set_at = datetime.now(timezone.utc)
+
+    await db.commit()
+    await db.refresh(settings)
+    return settings.dca_target()
 
 
 @router.get("/history")

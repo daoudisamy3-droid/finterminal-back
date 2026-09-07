@@ -1,6 +1,6 @@
 """Les 15 outils hors ticker : portefeuille, macro, marchés, screener.
 
-Ils complètent le périmètre v1 à **41 outils**, chiffre arrêté au §10 du
+Ils complètent le périmètre v1 à **42 outils**, chiffre arrêté au §10 du
 rapport de Phase 0 : 43 GET moins quatre exclusions parmi eux — `/`,
 `/health`, `/ticker/{symbol}/all` et `/portfolio/transactions/{tx_id}`.
 
@@ -29,30 +29,37 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_seventeen_tools_are_registered(tools: dict):
-    """15 à l'origine, 17 depuis `portfolio_history` et `portfolio_benchmark`.
+def test_exactly_eighteen_tools_are_registered(tools: dict):
+    """15 à l'origine, 17 avec `portfolio_history` et `portfolio_benchmark`,
+    18 avec `portfolio_dca`.
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
-    personne l'ait décidé.
+    personne l'ait décidé. C'est aussi ce compteur-ci qui a attrapé l'oubli :
+    les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
+    pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 17
+    assert len(tools) == 18
 
 
-def test_the_v1_scope_is_complete_at_forty_one_tools():
-    """Le chiffre du §10 du rapport, atteint, puis avancé d'un cran.
+def test_the_v1_scope_is_complete_at_forty_two_tools():
+    """Le chiffre du §10 du rapport, atteint, puis avancé de trois crans.
 
     43 GET, moins `/`, `/health`, `/ticker/{symbol}/all` et
-    `/portfolio/transactions/{tx_id}` -> 39. Plus `/portfolio/history` et
-    `/portfolio/benchmark`, qui n'existaient pas quand le périmètre a été
-    arrêté : **41**.
+    `/portfolio/transactions/{tx_id}` -> 39. Plus `/portfolio/history`,
+    `/portfolio/benchmark` et `/portfolio/dca`, qui n'existaient pas quand le
+    périmètre a été arrêté : **42**.
+
+    `/portfolio/dca/target` est un PUT et n'entre donc pas : le périmètre MCP
+    est en lecture seule, et un agent ne fixe pas l'objectif d'épargne de
+    l'utilisateur.
     """
     from app.mcp_server import build_server
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 41
-    assert len(set(names)) == 41, "deux outils portent le même nom"
+    assert len(names) == 42
+    assert len(set(names)) == 42, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

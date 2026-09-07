@@ -210,6 +210,49 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/risk")
 
     @server.tool()
+    async def portfolio_dca() -> dict[str, Any]:
+        """Discipline DCA : cible déclarée, versé réel par mois, écart.
+
+        CONSTAT FACTUEL — aucune projection, aucun conseil, aucun jugement. Les
+        statuts sont descriptifs : `below_target` dit où se situe un mois, pas ce
+        qu'il aurait fallu faire.
+
+        SEULS LES VERSEMENTS (`DEPOSIT`) entrent. Un achat mesure ce qu'on
+        investit, un versement ce qu'on apporte : ne pas confondre cette série
+        avec les flux d'achat de `portfolio_transactions`.
+
+        LA SÉRIE COMMENCE AU PREMIER DÉPÔT, jamais avant, et `coverage` dit
+        pourquoi AVEC sa preuve chiffrée : `purchases_before_first_deposit`
+        compte les achats antérieurs au premier versement enregistré. Quand ce
+        compte n'est pas nul, le registre des versements est incomplet à son
+        début — un « 0 € versé » sur les mois d'avant serait faux, et ces mois ne
+        sont donc pas servis.
+
+        CINQ STATUTS. `month_in_progress` couvre le mois COURANT : son `gap_eur`
+        est servi parce qu'il est mesurable, mais un mois inachevé ne se lit pas
+        comme un manquement. `no_deposit` (rien versé, mois révolu) est distinct
+        de `below_target` (versé, mais sous la borne).
+
+        L'ÉCART EST UNE DISTANCE SIGNÉE À L'INTERVALLE : négatif sous la borne
+        basse, positif au-dessus de la haute, exactement 0 à l'intérieur. Quand
+        `target.max_eur` est `null`, la cible n'a qu'une borne basse et
+        `above_target` est inatteignable par construction.
+
+        CHANGE : chaque versement est converti au taux de SON jour
+        (`fx_rate_to_eur`), jamais au spot d'aujourd'hui. Le détail par versement
+        est servi dans `deposits` pour que le total du mois soit vérifiable — un
+        mois peut agréger plusieurs taux.
+
+        200 avec `unavailable_reason` quand la cible n'a pas encore été saisie
+        (`no_target_set`) ou qu'aucun versement n'est enregistré
+        (`no_deposit_recorded`) : les montants restent servis, seuls les écarts
+        et les statuts sortent à `null`. La cible se pose par un PUT, qui n'est
+        délibérément PAS exposé en MCP — un agent ne fixe pas l'objectif
+        d'épargne de l'utilisateur.
+        """
+        return await relay_get("/api/v1/portfolio/dca")
+
+    @server.tool()
     async def portfolio_fx_eurusd() -> dict[str, Any]:
         """Taux EUR/USD courant utilisé pour la valorisation (spot yfinance)."""
         return await relay_get("/api/v1/portfolio/fx/eurusd")

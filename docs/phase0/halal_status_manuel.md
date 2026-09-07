@@ -292,6 +292,36 @@ découvrir :
    « jamais vérifié ». Ce n'est pas un bug : c'est l'honnêteté du modèle. Un
    statut propagé par heuristique de ticker serait exactement l'impression que
    la doctrine interdit.
+
+> **CORRECTION DU 07/09/2026 — `AIXA` n'est AUCUNE de ces lignes.** Le point 2
+> ci-dessus est faux, et l'erreur est celle de ce document.
+>
+> Mesuré : `SELECT COUNT(*) FROM universe WHERE symbol = 'AIXA'` rend **0**.
+> `AIXA` est **préfixe** de 10 symboles de l'univers (`AIXA.DE`, `AIXA.F`,
+> `AIXA.BE`…) et n'en est aucun. AIXTRON en occupe **19** aujourd'hui, pas 17 —
+> ce second écart-là n'est pas une erreur mais une mesure qui a vieilli,
+> `universe` étant régénérée par `refresh_universe`.
+>
+> Ce n'est donc pas « 16 des 17 lignes restent non vérifiées », c'est : **la
+> forme `AIXA` n'existe dans aucun référentiel de titres du système.** Elle
+> n'existe que dans `transactions`, où le product owner l'a saisie, et c'est le
+> seul des 8 tickers de cette table à ne pas joindre `universe`.
+>
+> D'où venait l'erreur : d'une lecture d'`app/routes/portfolio.py:73`, dont la
+> liste « Tickers réels de l'univers : `AIXA`, `BRK-B`… » énumère des **formes
+> possibles** pour justifier une regex, et non des lignes de la table.
+> L'Annexe B de ce document avait porté l'affirmation au passif en écrivant
+> « à vérifier au moment de la PR » — la vérification est arrivée une PR trop
+> tard. Une Phase 0 antérieure, elle, avait mesuré juste :
+> `docs/phase0/phase0_portefeuille.md:848-852`.
+>
+> **Ce que la correction ne change pas** : la décision de clé. Elle est même
+> renforcée — `AIXA` ne pouvant être clefé sur `universe`, la forme
+> portefeuille reste la seule qui couvre les quatre positions. Ce qui change
+> est la justification : ce n'est plus « une ligne parmi dix-sept », c'est
+> « une forme que rien ne définit ».
+>
+> Mesures complètes : `docs/phase0/identite_symbole.md`.
 3. La propagation d'un statut d'une cotation primaire vers ses secondaires
    **exigerait l'ISIN côté `universe`**, qui n'y est pas. Le brief Musaffa a
    déjà tranché : « **Ne pas écrire ce rapprochement maintenant** » (§3.1).
@@ -980,6 +1010,14 @@ profil yfinance d'`AIXA.DE` ne porte aucune clé `isin`. L'ISIN reste une
 colonne d'audit, validée par `is_valid_isin`. Le coût — 16 des 17 lignes
 AIXTRON de l'univers restent en « jamais vérifié » — est assumé et écrit au
 §3.4 ; propager par heuristique de ticker reste interdit.
+
+> **CORRECTION DU 07/09/2026.** La phrase « 16 des 17 lignes AIXTRON restent en
+> jamais vérifié » suppose que `AIXA` soit l'une d'elles. Elle ne l'est pas :
+> mesuré, `universe` ne porte aucune ligne de symbole `AIXA`. Le coût réel de
+> la décision n'est pas 16 lignes non vérifiées sur 17, c'est que **la clé
+> retenue n'est adossée à aucun référentiel de titres** — elle ne vit que dans
+> `transactions`. La décision tient, sa justification change. Voir
+> `docs/phase0/identite_symbole.md` §4, et la correction du §3.4 ci-dessus.
 
 ### 10.2 Péremption : 90 jours par défaut, SURCHARGEABLE PAR LIGNE
 

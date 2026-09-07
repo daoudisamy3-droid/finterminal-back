@@ -1809,4 +1809,188 @@ le job tourne, écrit juste, et sa donnée est exploitable dès maintenant.
 
 ---
 
-**Le cron tourne et écrit juste (§11). Trois petites PR en file : le 402 lisible, la gate US sur le sondage, l'expurgation de la clé dans les logs — et une décision sur le périmètre yfinance.**
+---
+
+## 12. CORRECTIFS POST-PREMIER-RUN — les quatre points du §11.8
+
+Une PR, quatre correctifs, rien d'autre. Branche `fix/estimates-post-first-run`
+depuis `main`.
+
+### 12.1 Le refus porte le statut de la SOURCE
+
+**Le défaut** (§11.2) : `_get` traitait 429, 401/403, 404 et ≥500. Le **402
+tombait dans le cas général**, `resp.json()` échouait sur un corps non-JSON, et
+un refus parfaitement formé ressortait en « réponse non JSON ». Le job écrivait
+par-dessus un `503` en dur — le code que *notre* API aurait servi.
+
+**Trois changements, dans cet ordre logique :**
+
+1. **`_get` lit tout statut d'erreur avant de désérialiser.** `status >= 400`
+   lève désormais, avec un motif lisible pour les codes qu'un nombre nu rendrait
+   opaques — `402` devient « plan insuffisant (HTTP 402 Payment Required) ».
+   Un statut d'erreur se lit **avant** de tenter de parser un corps qui n'a
+   aucune raison d'être du JSON.
+2. **Les quatre exceptions portent `http_status`**, optionnel et à `None` par
+   défaut. Une panne réseau et une clé absente n'ont pas de statut HTTP : en
+   inventer un serait le défaut qu'on corrige. Deux tests verrouillent le `None`.
+3. **La capture lit le statut de l'exception**, jamais une constante.
+
+**Et une correction qui n'était pas demandée mais que le §2.3 imposait :**
+`DataIncompleteError` était traitée comme un refus, avec un `404` inventé. Or
+une liste vide est une réponse **réussie sans donnée** — statut **200**. Elle
+sort maintenant en `empty`, pas en `refused`. Les confondre faisait re-sonder
+mensuellement un symbole hors plan exactement comme un symbole non couvert,
+alors que le §8.3 sépare les deux régimes.
+
+Le compte rendu du job gagne un compteur : `… fmp N lignes (x ok, y refusés,
+z vides, w sondés)`.
+
+### 12.2 Les 50 lignes du 6 septembre restent telles quelles — et pourquoi
+
+**Elles ne sont pas corrigées.** Trois raisons, dans l'ordre où elles pèsent :
+
+1. **Je ne peux pas vérifier ligne à ligne qu'elles étaient toutes en 402.**
+   L'information vient d'une lecture agrégée des logs Railway, pas d'une mesure
+   par symbole. Écrire `402` sur les 50 sur cette base, ce serait **inventer une
+   donnée pour corriger une donnée inventée** — le défaut exact du §11.2, au
+   second degré.
+2. **Ces 50 symboles sortent définitivement du périmètre** avec le correctif
+   §12.3 : ce sont des lignes `.L`, `.F`, `.SZ`… que la gate US écarte. Elles ne
+   seront jamais re-sondées, donc aucune écriture ultérieure ne viendrait
+   confirmer ou infirmer une correction manuelle.
+3. **Elles ne sont pas nuisibles.** Le statut métier `refused` est **juste** ;
+   seul le motif est faux. La logique de re-sondage n'en dépend pas.
+
+**Artefact du jour 1, donc, et il se reconnaît sans ambiguïté :**
+
+```sql
+SELECT * FROM analyst_estimates_capture
+ WHERE snapshot_date = '2026-09-06' AND http_status = 503
+   AND error_message LIKE '%réponse non JSON%';
+```
+
+50 lignes, toutes du premier run, toutes sur des symboles non-US. Après ce
+correctif, aucune ligne neuve ne peut porter cette combinaison : un vrai 503 est
+un 5xx de la source et porterait `HTTP 503` comme motif, pas « réponse non
+JSON ». **La signature est donc discriminante**, ce qui rend la correction
+inutile plutôt que reportée.
+
+### 12.3 Le sondage : gate US, puis tri par taille — mesuré
+
+**La gate d'abord.** `is_us_ticker` est **importée depuis `app.routing`**, pas
+recopiée : deux regex divergeraient le jour où l'une évolue. Elle s'applique
+avant tout appel, comme la route le fait déjà.
+
+Effet mesuré sur l'univers réel, en lecture seule :
+
+```
+candidats avant gate : 3 741
+candidats apres gate :   733   (19,6 %)
+```
+
+**80,4 % des lignes « Large Cap / United States » ne sont pas des symboles US.**
+C'est la conséquence directe de `Universe.country` = pays de la SOCIÉTÉ et non
+de la place de cotation ; l'univers porte les lignes londoniennes et
+francfortoises des mêmes émetteurs.
+
+**L'ordre ensuite**, et le contraste est net :
+
+```
+AVANT (alphabetique, sans gate)        APRES (gate + taille decroissante)
+  002795.SZ                              MCK   403 430 000 000
+  07G.F                                  CVS   402 067 000 000
+  096.F / 096.MU / 096.SG                CI    274 900 000 000
+  0A3N.L 0A40.L 0A46.L 0A4A.L …          CAH   254 248 000 000
+                                         ELV   199 125 000 000
+                                         F · GM · KR · MPC · PSX · HUM
+```
+
+**La capitalisation n'existe nulle part en base**, et c'est une correction à
+l'énoncé plutôt qu'un raccourci : `universe.market_cap` est une **catégorie
+textuelle** (« Large Cap »), et `financial_metrics` n'a aucune colonne de
+capitalisation. Le proxy retenu est `financial_metrics.revenues`, seul montant
+de taille numérique déjà stocké, en `LEFT JOIN` avec `NULLS LAST` — un émetteur
+sans chiffre d'affaires connu ne passe pas devant un émetteur mesuré. `symbol`
+départage, sans quoi deux runs pourraient sonder deux lots différents.
+
+**Portée : 733 candidats à 50/jour, soit ~15 jours** pour épuiser le segment
+Large Cap US, contre un sondage qui n'aurait jamais convergé en tirant d'abord
+6 900 lignes européennes.
+
+### 12.4 Le périmètre yfinance : positions ouvertes
+
+`portfolio_symbols()` passe par **`compute_positions`**, comme tout le reste du
+dépôt — les positions ne sont jamais stockées, elles sont recalculées. La règle
+est extraite en fonction **pure**, `open_symbols`, pour se tester hors base :
+c'est ce que le premier run a montré comme nécessaire, la base de test locale
+n'ayant aucune transaction.
+
+`CRWD`, `NVO` et `VOXR` sortent du périmètre. Trois tests encodent le cas — une
+ligne clôturée sort, une ligne **partiellement vendue reste**, et `CASH` n'est
+jamais une position.
+
+**Le plan de splits n'est pas fourni**, délibérément : on ne lit ici que
+l'appartenance au périmètre, et un split multiplie les deux côtés sans jamais
+changer le signe de la quantité résiduelle. Le fournir coûterait un appel réseau
+par ligne pour une réponse identique.
+
+**Ce que ça coûte, et qui est une perte réelle :** `CRWD` était le seul émetteur
+à exercice décalé jamais passé par la règle d'ancrage (clôture au 31 janvier,
+§11.3). Il sortira du périmètre au prochain run. Les lignes déjà écrites restent
+— elles sont la preuve, et elles ne bougeront plus. Le jour où le portefeuille
+détiendra un émetteur non calendaire, la règle sera re-vérifiée en continu ; en
+attendant, la preuve est **historique et figée**, ce qui est moins bien qu'une
+preuve renouvelée mais mieux que rien.
+
+### 12.5 La clé expurgée des journaux
+
+`app/log_redaction.py`, un `logging.Filter` et rien d'autre — **pas de
+changement de transport**.
+
+**Il traite `record.args` autant que `record.msg`, et c'est LE piège** :
+`httpx` ne formate pas son message, il journalise
+`'HTTP Request: %s %s "%s"'` avec l'URL dans les arguments. Un filtre qui ne
+regarde que `record.msg` laisse la clé intacte **tout en ayant l'air de
+fonctionner** — un test le verrouille en construisant un `LogRecord` de la
+forme exacte de httpx.
+
+Posé sur `httpx`, `httpcore` et `httpcore.http11` : n'en filtrer qu'un
+laisserait la clé sortir par l'autre. Installé aux **deux** points d'entrée,
+`app/main.py` et le script — sans quoi le chemin cron, celui qui émet le plus
+d'appels FMP, resterait le seul découvert. L'installation est idempotente.
+
+**Ce qui n'est PAS fait : passer la clé en en-tête.** La documentation FMP
+`/stable/` ne décrit que le paramètre `apikey`, et aucune mesure ne prouve
+qu'un en-tête soit accepté. Le supposer serait l'écart doc/réalité qui a fait
+câbler un porteur OAuth optionnel côté FINRA — à mesurer avant, pas à câbler
+sur une hypothèse.
+
+### 12.6 Fixtures et suite
+
+**Les fixtures du 2026-09-06 restent valides et ne sont pas refaites.** Le
+chemin d'extraction — `fetch_yfinance_payload`, `_rows_of`, `_native` — n'est
+touché par aucun des quatre correctifs. Les refaire aurait remplacé un jeu réel
+par un autre jeu réel, en perdant la comparabilité avec les §9 et §11 pour zéro
+gain.
+
+```
+tests/test_estimates_snapshot.py    76 passed   (44 -> 76, +32)
+suite complète                    1247 passed, 55 skipped, 0 échec, 215 s
+```
+
+Référence avant cette PR : 1 215 passed, 55 skipped.
+
+### 12.7 Ce que cette PR ne fait pas
+
+Elle ne re-sonde pas les 50 symboles du jour 1 (§12.2), ne mesure pas si FMP
+accepte une clé en en-tête (§12.5), et ne touche pas au `Pandas4Warning`, dette
+de dépendance dont le point de vigilance est une montée de pandas, pas le
+warning lui-même.
+
+Et elle ne vérifie rien en production : le prochain run du cron, à 22:00 UTC,
+sera la première mesure des quatre correctifs — en particulier le premier lot de
+sondage qui devrait porter `MCK`, `CVS`, `CI`… au lieu de `0A3N.L`.
+
+---
+
+**Les quatre correctifs du §11.8 sont écrits et testés (§12), dans une PR ouverte et non mergée. Le prochain run du cron en sera la première mesure en production.**

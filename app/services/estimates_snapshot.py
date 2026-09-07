@@ -517,6 +517,26 @@ def refusal(
     )
 
 
+def open_symbols(computed: dict[str, Any], *, cash_ticker: str = "CASH") -> list[str]:
+    """Tickers des positions OUVERTES, depuis la sortie de `compute_positions`.
+
+    Fonction pure, pour que la règle « ouvertes seulement » se teste hors base.
+    Elle existe parce qu'un `SELECT DISTINCT ticker` a rendu **7 titres au lieu
+    de 4** au premier run : `CRWD`, `NVO` et `VOXR` sont clôturés mais restent
+    dans l'historique des transactions (§11.3).
+
+    Le ticker conventionnel des versements est écarté ici aussi, en ceinture et
+    bretelles : `compute_positions` l'exclut déjà en amont, mais cette fonction
+    doit pouvoir être lue seule sans qu'on ait à vérifier l'autre.
+    """
+    out = {
+        str(position["ticker"]).upper()
+        for position in (computed.get("open_positions") or [])
+        if position.get("ticker")
+    }
+    return sorted(s for s in out if s != cash_ticker.upper())
+
+
 def next_probe_batch(
     candidates: list[str],
     already_seen: set[str],

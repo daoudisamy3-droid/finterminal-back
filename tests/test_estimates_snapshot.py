@@ -13,12 +13,14 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 import httpx
 import pytest
 
+from app.exceptions import DataIncompleteError, SourceUnavailableError
 from app.services.estimates_snapshot import (
     ANCHOR_MAX_DAYS,
     SOURCE_FMP,
@@ -30,6 +32,7 @@ from app.services.estimates_snapshot import (
     coerce_count,
     coerce_estimate,
     next_probe_batch,
+    open_symbols,
     period_end_for_label,
     refusal,
     resolve_anchor,
@@ -525,6 +528,16 @@ def _fmp_with(cache, payload):
     return service
 
 
+def _fmp_with_status(cache, status, body: bytes):
+    """Un FMP qui rend un statut d'erreur avec un corps NON-JSON — la forme
+    exacte du 402 mesuré au premier run."""
+    from app.services.fmp import FMPService
+
+    service = FMPService("clé-de-test", cache)
+    attach_mock(service, lambda request: httpx.Response(status, content=body))
+    return service
+
+
 def test_bypass_cache_skips_the_read():
     """Sans ça, le TTL de 7 jours ferait écrire six copies identiques sous six
     dates différentes — la table se remplit, rien n'est frais."""
@@ -594,3 +607,247 @@ def test_the_fixtures_hold_only_json_native_types():
             for record in payload[block].values():
                 for value in record.values():
                     assert value is None or isinstance(value, (int, float)), name
+
+
+# ---------------------------------------------------------------------------
+# Correctifs post-premier-run (§12) — le statut RÉEL de la source
+# ---------------------------------------------------------------------------
+
+
+def test_a_402_is_a_readable_refusal_not_a_malformed_response():
+    """Le défaut du premier run : 50 refus servis en 402 enregistrés comme
+    « réponse non JSON », parce que `_get` ne traitait que 429/401/403/404/5xx
+    et laissait le 402 filer jusqu'à `resp.json()`."""
+    cache = RecordingCache(stored=None)
+    service = _fmp_with_status(cache, 402, b"Payment Required")
+    with pytest.raises(SourceUnavailableError) as excinfo:
+        run(service.get_analyst_estimates("0A3N.L"))
+    run(service.close())
+    assert excinfo.value.http_status == 402
+    assert "402" in str(excinfo.value)
+    assert "non JSON" not in str(excinfo.value)
+
+
+@pytest.mark.parametrize("status", [400, 402, 405, 410, 418, 451])
+def test_every_error_status_is_carried_not_invented(status):
+    cache = RecordingCache(stored=None)
+    service = _fmp_with_status(cache, status, b"<html>nope</html>")
+    with pytest.raises(SourceUnavailableError) as excinfo:
+        run(service.get_analyst_estimates("X"))
+    run(service.close())
+    assert excinfo.value.http_status == status
+
+
+def test_an_empty_list_is_a_SUCCESS_without_data():
+    """200 + `[]` : la source répond et ne couvre pas le titre. Le statut porté
+    est celui du succès, pas un code de refus — c'est ce qui sépare `empty` de
+    `refused` et évite de re-sonder un symbole hors plan comme un non couvert.
+    """
+    cache = RecordingCache(stored=None)
+    service = _fmp_with(cache, [])
+    with pytest.raises(DataIncompleteError) as excinfo:
+        run(service.get_analyst_estimates("ZZZZ"))
+    run(service.close())
+    assert excinfo.value.http_status == 200
+
+
+def test_a_network_failure_carries_no_status_rather_than_a_fake_one():
+    """`None` honnête plutôt qu'un code inventé : une panne réseau n'a pas de
+    statut HTTP, et c'est exactement le `503` en dur qu'on retire."""
+    from app.services.fmp import FMPService
+
+    cache = RecordingCache(stored=None)
+    service = FMPService("clé-de-test", cache)
+
+    def boom(request):
+        raise httpx.ConnectError("pas de réseau")
+
+    attach_mock(service, boom)
+    with pytest.raises(SourceUnavailableError) as excinfo:
+        run(service.get_analyst_estimates("AAPL"))
+    run(service.close())
+    assert excinfo.value.http_status is None
+
+
+def test_a_missing_key_carries_no_status_either():
+    from app.services.fmp import FMPService
+
+    service = FMPService(None, RecordingCache(stored=None))
+    with pytest.raises(SourceUnavailableError) as excinfo:
+        run(service.get_analyst_estimates("AAPL"))
+    run(service.close())
+    assert excinfo.value.http_status is None
+
+
+# ---------------------------------------------------------------------------
+# Périmètre yfinance : positions OUVERTES seulement
+# ---------------------------------------------------------------------------
+
+
+def _tx(ticker, kind, qty=None, price=None, day="2026-03-03", currency="USD"):
+    return {
+        "id": abs(hash((ticker, kind, day, qty))) % 100000,
+        "date": day,
+        "transaction_type": kind,
+        "ticker": ticker,
+        "company": ticker,
+        "isin": None,
+        "quantity": qty,
+        "unit_price": price,
+        "currency": currency,
+        "fees": 0,
+        "net_cash_flow": None,
+        "fx_rate_to_eur": 1.0,
+        "fx_rate_source": "auto",
+        "dividend_amount": None,
+        "notes": None,
+        "created_at": None,
+    }
+
+
+def test_closed_positions_leave_the_scope():
+    """Le cas mesuré au premier run : 7 titres servis au lieu de 4, parce que
+    `SELECT DISTINCT ticker` rend tout titre JAMAIS négocié. `CRWD`, `NVO` et
+    `VOXR` sont clôturés depuis des mois."""
+    from app.services.portfolio_engine import compute_positions
+
+    transactions = [
+        _tx("EOG", "BUY", 1.0, 100.0, "2026-04-20"),
+        _tx("TMDX", "BUY", 2.0, 70.0, "2026-08-05"),
+        _tx("CRWD", "BUY", 1.0, 386.0, "2026-03-03"),
+        _tx("CRWD", "SELL", 1.0, 419.0, "2026-03-05"),
+        _tx("NVO", "BUY", 3.0, 36.0, "2026-03-03"),
+        _tx("NVO", "SELL", 3.0, 38.0, "2026-03-16"),
+        _tx("CASH", "DEPOSIT", None, None, "2026-05-07"),
+    ]
+    assert open_symbols(compute_positions(transactions)) == ["EOG", "TMDX"]
+
+
+def test_a_partially_sold_position_stays_in_scope():
+    """Vendre une partie ne clôture pas : la ligne reste détenue, donc suivie."""
+    from app.services.portfolio_engine import compute_positions
+
+    transactions = [
+        _tx("RIO", "BUY", 2.0, 90.0, "2026-03-05"),
+        _tx("RIO", "SELL", 1.0, 100.0, "2026-06-05"),
+    ]
+    assert open_symbols(compute_positions(transactions)) == ["RIO"]
+
+
+def test_the_cash_ticker_is_never_a_position():
+    assert open_symbols({"open_positions": [{"ticker": "CASH"}]}) == []
+    assert open_symbols({}) == []
+
+
+# ---------------------------------------------------------------------------
+# Sondage : la gate US, et l'ordre
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "symbol",
+    ["0A3N.L", "0A40.L", "0A5V.IL", "096.F", "096.MU", "096.SG", "07G.F", "002795.SZ"],
+)
+def test_the_us_gate_rejects_every_symbol_the_first_probe_wasted_a_call_on(symbol):
+    """Les 50 candidats du premier run, échantillonnés : 0 sur 50 au format US.
+
+    La gate existe et la ROUTE l'applique avant tout réseau ; le job ne le
+    faisait pas. Ce test encode les formes réellement observées, pas une
+    intuition sur ce qu'un symbole non-US pourrait être.
+    """
+    from app.routing import is_us_ticker
+
+    assert is_us_ticker(symbol) is False
+
+
+@pytest.mark.parametrize("symbol", ["AAPL", "KO", "TMDX", "F", "GOOGL"])
+def test_the_us_gate_keeps_real_us_symbols(symbol):
+    from app.routing import is_us_ticker
+
+    assert is_us_ticker(symbol) is True
+
+
+# ---------------------------------------------------------------------------
+# Le filtre de journalisation
+# ---------------------------------------------------------------------------
+
+
+def test_a_logged_url_comes_out_masked():
+    """Le cas réel : `httpx` journalise l'URL complète, clé comprise."""
+    from app.log_redaction import redact
+
+    line = (
+        'HTTP Request: GET https://financialmodelingprep.com/stable/'
+        "analyst-estimates?symbol=KO&period=annual&apikey=d805SECRET805 "
+        '"HTTP/1.1 200 OK"'
+    )
+    masked = redact(line)
+    assert "d805SECRET805" not in masked
+    assert "apikey=***" in masked
+    # Le reste de la ligne survit : c'est tout l'intérêt d'un filtre plutôt que
+    # d'une coupure du logger.
+    assert "symbol=KO" in masked
+    assert "HTTP/1.1 200 OK" in masked
+
+
+def test_the_filter_masks_the_ARGS_not_only_the_message():
+    """LE piège : `httpx` ne formate pas son message, il passe l'URL dans
+    `record.args`. Un filtre qui ne traite que `record.msg` laisse la clé
+    intacte tout en ayant l'air de fonctionner."""
+    from app.log_redaction import SecretRedactingFilter
+
+    record = logging.LogRecord(
+        name="httpx",
+        level=logging.INFO,
+        pathname=__file__,
+        lineno=1,
+        msg='HTTP Request: %s "%s"',
+        args=("https://x.test/v1?apikey=TOPSECRET", "HTTP/1.1 402 Payment Required"),
+        exc_info=None,
+    )
+    assert SecretRedactingFilter().filter(record) is True
+    rendered = record.getMessage()
+    assert "TOPSECRET" not in rendered
+    assert "apikey=***" in rendered
+    assert "402 Payment Required" in rendered
+
+
+def test_the_filter_leaves_ordinary_lines_alone():
+    from app.log_redaction import SecretRedactingFilter
+
+    record = logging.LogRecord(
+        name="httpx", level=logging.INFO, pathname=__file__, lineno=1,
+        msg="snapshot 2026-09-07 : yfinance 8 lignes", args=None, exc_info=None,
+    )
+    assert SecretRedactingFilter().filter(record) is True
+    assert record.getMessage() == "snapshot 2026-09-07 : yfinance 8 lignes"
+
+
+def test_other_secret_parameter_names_are_masked_too():
+    from app.log_redaction import redact
+
+    assert "SECRET" not in redact("https://x.test/?token=SECRET&b=1")
+    assert "SECRET" not in redact("https://x.test/?api_key=SECRET")
+    assert redact("https://x.test/?token=SECRET&b=1").endswith("&b=1")
+
+
+def test_installing_the_filter_covers_httpcore_as_well_as_httpx():
+    """N'en filtrer qu'un laisserait la clé sortir par l'autre."""
+    from app.log_redaction import DEFAULT_LOGGERS, install_secret_redaction
+
+    installed = install_secret_redaction()
+    assert "httpx" in installed
+    assert "httpcore" in installed
+    assert set(installed) == set(DEFAULT_LOGGERS)
+
+
+def test_installing_twice_does_not_stack_filters():
+    from app.log_redaction import SecretRedactingFilter, install_secret_redaction
+
+    install_secret_redaction()
+    install_secret_redaction()
+    count = sum(
+        isinstance(f, SecretRedactingFilter)
+        for f in logging.getLogger("httpx").filters
+    )
+    assert count == 1

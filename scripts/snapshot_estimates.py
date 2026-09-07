@@ -44,6 +44,7 @@ from typing import Any, Iterable
 from app import config  # noqa: F401
 from app.cache import Cache
 from app.db.database import engine
+from app.log_redaction import install_secret_redaction
 from app.db.models import AnalystEstimatesCapture, AnalystEstimatesSnapshot
 from app.exceptions import (
     DataIncompleteError,
@@ -54,9 +55,12 @@ from app.exceptions import (
 from app.services.estimates_snapshot import (
     SOURCE_FMP,
     SOURCE_YFINANCE,
+    STATUS_EMPTY,
     STATUS_ERROR,
     STATUS_OK,
+    capture_row,
     next_probe_batch,
+    open_symbols,
     refusal,
     rows_from_fmp,
     rows_from_yfinance,
@@ -168,18 +172,37 @@ def fetch_yfinance_payload(quote_symbol: str) -> dict[str, Any]:
 
 
 async def portfolio_symbols() -> list[str]:
-    """Tickers ouverts du portefeuille, hors versements."""
+    """Tickers des positions OUVERTES du portefeuille, hors versements.
+
+    Passe par `compute_positions`, comme tout le reste du dépôt : les positions
+    ne sont jamais stockées, elles sont recalculées depuis les transactions.
+
+    **Un `SELECT DISTINCT ticker` ne convient pas**, et c'est mesuré : au
+    premier run, il a rendu **7 titres au lieu de 4** — `CRWD`, `NVO` et `VOXR`
+    sont clôturés depuis des mois mais restent dans l'historique. Le docstring
+    disait déjà « ouvertes » ; la requête ne le faisait pas, et seule la
+    production l'a montré, la base de test locale n'ayant aucune transaction
+    (§11.3).
+
+    Le plan de splits n'est PAS fourni : on ne lit ici que l'appartenance au
+    périmètre, et un split multiplie les deux côtés sans jamais changer le
+    signe de la quantité résiduelle. Aller chercher les splits coûterait un
+    appel réseau par ligne pour une information qui ne changerait aucune
+    réponse.
+    """
     from sqlalchemy import select
 
     from app.db.database import AsyncSessionLocal
     from app.db.models import Transaction
+    from app.services.portfolio_engine import compute_positions
 
     if AsyncSessionLocal is None:
         return []
     async with AsyncSessionLocal() as session:
-        result = await session.execute(select(Transaction.ticker).distinct())
-        symbols = {row[0] for row in result.all() if row[0]}
-    return sorted(s for s in symbols if s.upper() != CASH_TICKER)
+        result = await session.execute(select(Transaction).order_by(Transaction.date))
+        transactions = [tx.to_dict() for tx in result.scalars().all()]
+
+    return open_symbols(compute_positions(transactions), cash_ticker=CASH_TICKER)
 
 
 async def fmp_known_and_seen(
@@ -220,25 +243,55 @@ async def fmp_known_and_seen(
 
 
 async def probe_candidates(limit: int, already_seen: set[str]) -> list[str]:
-    """Symboles US de l'univers jamais sondés, pour étendre le périmètre FMP."""
+    """Symboles US de l'univers jamais sondés, du plus gros au plus petit.
+
+    **Deux corrections mesurées au premier run**, qui ont brûlé 50 appels pour
+    zéro découverte (§11.4).
+
+    1. **La gate `is_us_ticker`, la MÊME que la route.** `Universe.country` est
+       le pays de la SOCIÉTÉ, pas celui de la place : filtrer dessus ramène les
+       lignes londoniennes et francfortoises d'émetteurs américains. Les 50
+       premiers candidats sondés étaient `0A3N.L`, `096.F`, `002795.SZ`… — zéro
+       sur 50 au format `^[A-Z]{1,5}$`, donc zéro que `/ticker/{symbol}/
+       analyst-estimates` aurait seulement accepté de transmettre. La fonction
+       est importée, pas recopiée : deux regexes divergeraient.
+    2. **L'ordre.** `ORDER BY symbol` faisait commencer par `0A…` et `002795`,
+       soit le pire segment de l'univers. On trie désormais par TAILLE
+       décroissante, pour que chaque journée de sondage découvre les émetteurs
+       les plus susceptibles d'être servis.
+
+    **La capitalisation n'existe nulle part en base** : `universe.market_cap`
+    est une catégorie textuelle (« Large Cap »), et `financial_metrics` n'a pas
+    de colonne de capitalisation. Le proxy retenu est donc
+    `financial_metrics.revenues`, seul montant numérique de taille déjà stocké.
+    C'est une approximation, elle est écrite ici plutôt que supposée ailleurs.
+    """
     from sqlalchemy import select
 
     from app.db.database import AsyncSessionLocal
-    from app.db.models import Universe
+    from app.db.models import FinancialMetrics, Universe
+    from app.routing import is_us_ticker
 
     if AsyncSessionLocal is None or limit <= 0:
         return []
     async with AsyncSessionLocal() as session:
         result = await session.execute(
             select(Universe.symbol)
+            .select_from(Universe)
+            .outerjoin(FinancialMetrics, FinancialMetrics.symbol == Universe.symbol)
             .where(
                 Universe.country == "United States",
                 Universe.delisted.is_(False),
                 Universe.market_cap == "Large Cap",
             )
-            .order_by(Universe.symbol)
+            # `NULLS LAST` explicite : un émetteur sans chiffre d'affaires connu
+            # ne doit pas passer devant un émetteur mesuré. `symbol` départage,
+            # sans quoi deux runs pourraient sonder deux lots différents.
+            .order_by(FinancialMetrics.revenues.desc().nullslast(), Universe.symbol)
         )
-        candidates = [row[0] for row in result.all() if row[0]]
+        candidates = [
+            row[0] for row in result.all() if row[0] and is_us_ticker(row[0])
+        ]
     return next_probe_batch(candidates, already_seen, limit)
 
 
@@ -325,7 +378,7 @@ async def snapshot(
     report: dict[str, Any] = {
         "snapshot_date": snapshot_day.isoformat(),
         "yfinance": {"symbols": 0, "rows": 0, "ok": 0, "failed": 0},
-        "fmp": {"symbols": 0, "rows": 0, "ok": 0, "refused": 0, "probed": 0},
+        "fmp": {"symbols": 0, "rows": 0, "ok": 0, "refused": 0, "empty": 0, "probed": 0},
     }
 
     # --- série portefeuille, yfinance -------------------------------------
@@ -403,27 +456,40 @@ async def snapshot(
                     data = await service.get_analyst_estimates(
                         symbol, bypass_cache=True
                     )
-                except (TickerNotFoundError, DataIncompleteError) as exc:
+                except DataIncompleteError as exc:
+                    # Réponse RÉUSSIE et vide : la source ne couvre pas ce
+                    # titre. Ce n'est PAS un refus, et les confondre ferait
+                    # re-sonder mensuellement un symbole hors plan comme un
+                    # symbole non couvert.
                     captures.append(
-                        refusal(
+                        capture_row(
                             source=SOURCE_FMP,
                             symbol=symbol,
                             snapshot_date=snapshot_day,
                             fetched_at=fetched_at,
-                            http_status=404,
+                            status=STATUS_EMPTY,
+                            http_status=getattr(exc, "http_status", None),
                             error_message=f"{type(exc).__name__}: {exc}"[:500],
                         )
                     )
-                    report["fmp"]["refused"] += 1
+                    report["fmp"]["empty"] += 1
                     continue
-                except (SourceUnavailableError, RateLimitError) as exc:
+                except (
+                    TickerNotFoundError,
+                    SourceUnavailableError,
+                    RateLimitError,
+                ) as exc:
+                    # `http_status` vient de LA SOURCE. `None` quand il n'y en
+                    # a pas — panne réseau, clé absente — et un `None` honnête
+                    # vaut mieux qu'un code inventé : c'est le défaut mesuré au
+                    # §11.2, où 50 refus servis en 402 ont été enregistrés 503.
                     captures.append(
                         refusal(
                             source=SOURCE_FMP,
                             symbol=symbol,
                             snapshot_date=snapshot_day,
                             fetched_at=fetched_at,
-                            http_status=503,
+                            http_status=getattr(exc, "http_status", None),
                             error_message=f"{type(exc).__name__}: {exc}"[:500],
                         )
                     )
@@ -474,6 +540,10 @@ def main(argv: Iterable[str] | None = None) -> int:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
+    # Le job n'importe pas `app.main` : sans cet appel, le chemin cron
+    # resterait le seul à journaliser la clé FMP en clair — et c'est justement
+    # celui qui émet le plus d'appels FMP.
+    install_secret_redaction()
 
     def _split(value: str | None) -> list[str] | None:
         if value is None:
@@ -500,7 +570,7 @@ def main(argv: Iterable[str] | None = None) -> int:
 
     logger.info(
         "snapshot %s : yfinance %d lignes (%d ok, %d en échec) | "
-        "fmp %d lignes (%d ok, %d refusés, %d sondés) | écrit=%s",
+        "fmp %d lignes (%d ok, %d refusés, %d vides, %d sondés) | écrit=%s",
         report["snapshot_date"],
         report["yfinance"]["rows"],
         report["yfinance"]["ok"],
@@ -508,6 +578,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         report["fmp"]["rows"],
         report["fmp"]["ok"],
         report["fmp"]["refused"],
+        report["fmp"]["empty"],
         report["fmp"]["probed"],
         report["written"],
     )

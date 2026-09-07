@@ -10,6 +10,9 @@
   ni la même durée de vie, ni les mêmes colonnes, ni le même cycle — mélanger
   les deux obligerait à des colonnes nulles la moitié du temps et à un
   discriminant qu'on oublierait un jour de filtrer.
+- `halal_status` : statut de conformité SAISI À LA MAIN par le product owner.
+  Aucune source externe, aucun calcul. Écrite par `scripts/set_halal_status.py`
+  uniquement, jamais par un endpoint ni par un outil MCP.
 """
 
 from __future__ import annotations
@@ -28,6 +31,12 @@ from sqlalchemy import (
 )
 
 from app.db.database import Base
+
+# Import à SENS UNIQUE : `app.services.halal_status` est de la logique pure
+# stdlib et n'importe rien de `app.db`, donc pas de cycle. Le défaut de
+# péremption vit là-bas parce que c'est là que sa justification mesurée est
+# écrite, et le dupliquer ici en ferait deux vérités.
+from app.services.halal_status import DEFAULT_VALID_FOR_DAYS
 
 
 def _utcnow() -> datetime:
@@ -570,4 +579,121 @@ class PortfolioSettings(Base):
             "set_at": (
                 self.dca_target_set_at.isoformat() if self.dca_target_set_at else None
             ),
+        }
+
+
+class HalalStatus(Base):
+    """Statut de conformité halal d'un titre, SAISI À LA MAIN par le product owner.
+
+    Une ligne = un symbole vérifié. Aucune source externe n'alimente cette
+    table : le verdict est lu par un humain chez son certificateur, puis
+    recopié. Aucun calcul, aucun verdict maison, aucun LLM — nous ne disposons
+    ni des ratios AAOIFI ni de la méthodologie complète, et un chiffre calculé
+    ressemblerait à un chiffre mesuré.
+
+    Écriture par `python -m scripts.set_halal_status`, en manuel, jamais au
+    boot, jamais en cron. Il n'existe **aucun endpoint d'écriture et aucun
+    outil MCP d'écriture** : c'est l'absence d'outil MCP, et non la clé
+    partagée, qui garantit qu'un agent ne pose pas un verdict religieux à la
+    place de l'utilisateur — la clé part en clair dans le bundle du front
+    (cf. `app/middleware.py`), elle n'est pas une authentification.
+
+    ATTENTION — LE SCHÉMA DOIT ÊTRE COMPLET DU PREMIER COUP.
+    `init_db` fait `create_all`, dont le `checkfirst` par défaut ne crée que
+    les tables MANQUANTES : **une colonne ajoutée après coup sur une table
+    déjà créée n'est jamais émise**, et le défaut ne se voit qu'à la première
+    écriture, en production, sous la forme d'une colonne inconnue. Une fois
+    cette table peuplée des quelques lignes saisies à la main, l'ajout d'une
+    colonne demandera un `ALTER TABLE` manuel — le dépôt n'a pas d'Alembic,
+    retiré par décision. C'est la raison d'être de `notes` : du texte libre
+    absorbe ce qui n'a pas été prévu sans rouvrir le schéma.
+
+    Corollaire : ne PAS ajouter cette table à `_RECREATED_WHEN_EMPTY`
+    (`app/db/database.py`). Une table absente de ce tuple n'est jamais
+    inspectée ni supprimée au boot, ce qui est exactement le comportement
+    voulu — et l'y mettre ferait perdre les saisies le jour où elle serait
+    momentanément vide.
+
+    Clé = le symbole sous sa FORME PORTEFEUILLE, celle que porte
+    `transactions.ticker` : `AIXA`, jamais `AIXA.DE`. Mesuré en Phase 0 §3 :
+    `ticker_profile("AIXA")` rend 404 et le profil yfinance d'`AIXA.DE` ne
+    porte aucune clé `isin`, là où RIO, EOG et TMDX en portent une via FMP.
+    L'ISIN ne peut donc pas être la clé — il n'est disponible pour les quatre
+    positions que parce qu'il a lui-même été saisi à la main dans
+    `transactions`, et `universe` n'a pas de colonne ISIN à joindre.
+
+    Le coût de ce choix est nommé plutôt que masqué : AIXTRON occupe 17 lignes
+    de l'univers, et une saisie sur `AIXA` en laisse 16 en « jamais vérifié ».
+    Propager par heuristique de ticker serait exactement l'impression que la
+    doctrine interdit.
+    """
+
+    __tablename__ = "halal_status"
+
+    # Le symbole tel que le portefeuille le porte. Jamais celui rendu par une
+    # source tierce : c'est la clé de jointure avec `transactions.ticker`.
+    symbol = Column(String, primary_key=True)
+
+    # NOT NULL, et c'est la contrainte qui rend les trois états impossibles à
+    # confondre. Une ligne existe PARCE QU'une vérification a eu lieu ; une
+    # ligne à verdict nul serait une quatrième chose, indiscernable d'une
+    # absence de ligne. Si la vérification n'a pas abouti, on n'écrit rien.
+    verdict = Column(String, nullable=False, index=True)  # cf. services.halal_status.VERDICTS
+
+    # Texte libre, NOT NULL : « aucune source ne ment sur son nom » impose de
+    # dire d'où vient le verdict. Une énumération de sources figerait
+    # aujourd'hui un choix de certificateur que le product owner doit pouvoir
+    # changer sans déploiement.
+    verified_source = Column(Text, nullable=False)
+
+    # Le jour de la vérification MANUELLE. C'est la seule donnée que ce
+    # chantier produit et qu'aucune source externe ne peut produire : un
+    # certificateur affiche un statut, il n'affiche pas « tu as vérifié ça il
+    # y a huit mois ».
+    verified_at = Column(Date, nullable=False)
+
+    # Péremption SURCHARGEABLE PAR LIGNE, défaut 90 jours. Justification
+    # mesurée en Phase 0 §5.2 : le dénominateur du ratio de dette AAOIFI est
+    # la capitalisation, donc le ratio bouge avec le prix à bilan inchangé —
+    # mesuré, TMDX est à 7,7 % de baisse de cours du seuil de 30 %, quand RIO
+    # et EOG en sont à 141 % et 177 %. Une durée unique servirait mal les deux
+    # extrêmes ; une constante de code demanderait un déploiement pour un
+    # arbitrage personnel.
+    valid_for_days = Column(
+        Integer, nullable=False, default=DEFAULT_VALID_FOR_DAYS
+    )
+
+    # Audit, pas clé. Validé par `is_valid_isin` à la saisie.
+    isin = Column(String, nullable=True)
+    # Audit : la raison sociale AU MOMENT de la saisie. Un émetteur renommé ou
+    # un symbole réattribué se repère en comparant ce champ au profil servi.
+    company = Column(String, nullable=True)
+    # Réserves du vérificateur, rendues verbatim. Vide le plus souvent, et
+    # présent dès la v1 pour la raison de schéma expliquée plus haut.
+    notes = Column(Text, nullable=True)
+
+    created_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    updated_at = Column(
+        DateTime(timezone=True), nullable=False, default=_utcnow, onupdate=_utcnow
+    )
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. `verified_at` reste un `date`, pas une chaîne.
+
+        Volontaire : `app/services/halal_status.py` fait de l'arithmétique de
+        dates dessus, et lui passer une chaîne l'obligerait à reparser — un
+        aller-retour où se perd un fuseau. La conversion ISO a lieu une seule
+        fois, dans `build_payload`, au moment de servir.
+        """
+        return {
+            "symbol": self.symbol,
+            "verdict": self.verdict,
+            "verified_source": self.verified_source,
+            "verified_at": self.verified_at,
+            "valid_for_days": self.valid_for_days,
+            "isin": self.isin,
+            "company": self.company,
+            "notes": self.notes,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }

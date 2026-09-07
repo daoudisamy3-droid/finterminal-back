@@ -1,6 +1,6 @@
 """Les 15 outils hors ticker : portefeuille, macro, marchés, screener.
 
-Ils complètent le périmètre v1 à **42 outils**, chiffre arrêté au §10 du
+Ils complètent le périmètre v1 à **43 outils**, chiffre arrêté au §10 du
 rapport de Phase 0 : 43 GET moins quatre exclusions parmi eux — `/`,
 `/health`, `/ticker/{symbol}/all` et `/portfolio/transactions/{tx_id}`.
 
@@ -42,24 +42,26 @@ def test_exactly_eighteen_tools_are_registered(tools: dict):
     assert len(tools) == 18
 
 
-def test_the_v1_scope_is_complete_at_forty_two_tools():
-    """Le chiffre du §10 du rapport, atteint, puis avancé de trois crans.
+def test_the_v1_scope_is_complete_at_forty_three_tools():
+    """Le chiffre du §10 du rapport, atteint, puis avancé de quatre crans.
 
     43 GET, moins `/`, `/health`, `/ticker/{symbol}/all` et
     `/portfolio/transactions/{tx_id}` -> 39. Plus `/portfolio/history`,
     `/portfolio/benchmark` et `/portfolio/dca`, qui n'existaient pas quand le
-    périmètre a été arrêté : **42**.
+    périmètre a été arrêté : 42. Plus `/ticker/{symbol}/halal` : **43**.
 
     `/portfolio/dca/target` est un PUT et n'entre donc pas : le périmètre MCP
     est en lecture seule, et un agent ne fixe pas l'objectif d'épargne de
-    l'utilisateur.
+    l'utilisateur. Le statut halal, lui, n'a AUCUN PUT à exclure — sa saisie
+    est `python -m scripts.set_halal_status`, un script local. Un agent ne
+    pose pas un verdict de conformité religieuse à la place de l'utilisateur.
     """
     from app.mcp_server import build_server
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 42
-    assert len(set(names)) == 42, "deux outils portent le même nom"
+    assert len(names) == 43
+    assert len(set(names)) == 43, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

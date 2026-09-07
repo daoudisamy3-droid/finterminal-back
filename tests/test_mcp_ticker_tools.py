@@ -1,4 +1,4 @@
-"""Les 23 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
+"""Les 24 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
 
 Les trois familles lourdes — `ohlcv`, `filings`, `filings/search` — sont
 entrées sous le plafond de la PR 2, avec un `narrow_with` chacune. `/all`
@@ -73,8 +73,14 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_twenty_three_ticker_tools_are_registered(tools: dict):
-    assert len(tools) == 23
+def test_exactly_twenty_four_ticker_tools_are_registered(tools: dict):
+    """23 -> 24 avec `ticker_halal_status`, en connaissance de cause.
+
+    Le seul de la famille qui ne relaie AUCUNE source externe : il sert une
+    saisie manuelle du product owner. Il entre quand même ici, et pas dans la
+    famille `data`, parce qu'il est adressé par symbole comme les 23 autres.
+    """
+    assert len(tools) == 24
 
 
 def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dict):
@@ -116,9 +122,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 42
+    assert len(names) == 43
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 23
+    assert len([n for n in names if n.startswith("ticker_")]) == 24
 
 
 # --- Les schémas d'entrée ----------------------------------------------------

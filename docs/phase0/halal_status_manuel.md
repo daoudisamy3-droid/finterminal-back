@@ -960,6 +960,73 @@ lui revient — pas à un agent.
 
 ---
 
+---
+
+## 10. DÉCISIONS CLOSES — arrêtées après cette Phase 0, implémentées dans `feat/halal-status`
+
+Ce qui précède est une **étude**, avec ses recommandations et ses options. Ce
+qui suit est **tranché**, et ne se rediscute pas sans une nouvelle mesure.
+
+Cette section vit ici parce que `.gitignore` le dit : « Décision actée :
+`CLAUDE.md` reste à la racine et NON versionné. **La doctrine mesurée, elle,
+vit dans `docs/phase0/`.** » Le `CLAUDE.md` local porte la même chose, mais il
+ne part pas dans une PR — donc c'est ce fichier qui fait foi pour un relecteur.
+
+### 10.1 La clé canonique est le symbole sous sa FORME PORTEFEUILLE
+
+`AIXA`, jamais `AIXA.DE`. Celle que porte `transactions.ticker`. **Jamais
+l'ISIN comme clé** — mesuré au §3.2 : `ticker_profile("AIXA")` rend 404 et le
+profil yfinance d'`AIXA.DE` ne porte aucune clé `isin`. L'ISIN reste une
+colonne d'audit, validée par `is_valid_isin`. Le coût — 16 des 17 lignes
+AIXTRON de l'univers restent en « jamais vérifié » — est assumé et écrit au
+§3.4 ; propager par heuristique de ticker reste interdit.
+
+### 10.2 Péremption : 90 jours par défaut, SURCHARGEABLE PAR LIGNE
+
+`valid_for_days` est une colonne, pas une constante. Justification mesurée au
+§5.2 : le dénominateur du ratio de dette AAOIFI est la capitalisation, donc le
+ratio bouge avec le prix à bilan inchangé — TMDX est à 7,7 % de baisse de cours
+du seuil de 30 %, RIO et EOG à 141 % et 177 %. La durée réellement appliquée
+est toujours servie dans le payload.
+
+### 10.3 Écriture par SCRIPT LOCAL uniquement
+
+`python -m scripts.set_halal_status`, à la main, par le product owner.
+**Aucun endpoint d'écriture, aucun outil MCP d'écriture.** L'option (a) du §7.3
+(un PUT hors MCP) a été écartée au profit de l'option (c) : la clé partagée
+n'est pas un secret (`app/middleware.py`), et l'enjeu d'un verdict de
+conformité religieuse ne se compare pas à celui d'une cible d'épargne. La
+garantie « aucun agent » vient de l'absence d'outil MCP, pas d'un contrôle
+d'accès.
+
+### 10.4 Trois états, et le verdict est CONSERVÉ en péremption
+
+Absence de ligne (`never_verified`) ≠ verdict frais (`verified`) ≠ verdict
+périmé (`expired`). **Le verdict n'est jamais effacé ni remplacé par `null`
+quand il périme** : `verdict is None` est équivalent à
+`state == "never_verified"`, et un test verrouille cette équivalence. L'état
+est dérivé à la lecture, jamais stocké.
+
+### 10.5 Ce que la PR a ajouté au modèle du §4
+
+- **`state: null` + `unavailable_reason: "store_unreachable"`** quand la base
+  est injoignable. Ce n'est pas un quatrième état : les trois disent ce qu'on
+  **sait**, celui-là dit qu'on n'a pas pu **regarder**. Le §4.3 ne le prévoyait
+  pas, et sans lui une base tombée aurait servi « jamais vérifié » sur des
+  titres dont la ligne existe.
+- **La borne de fraîcheur est INCLUSE** : vérifié le 2026-09-07 avec 90 jours,
+  le 2026-12-05 est encore frais, le 2026-12-06 ne l'est plus. Le §4.3 laissait
+  le décalage d'un jour indéterminé.
+- **`company`** est saisi en même temps que le verdict : la raison sociale au
+  moment de la vérification est ce qui permet de repérer un symbole réattribué
+  — le piège `GORO` déjà documenté côté FINRA.
+
+### 10.6 Compteur MCP
+
+42 → **43**. Un seul outil ajouté, `ticker_halal_status`, en **lecture**.
+Compteur épinglé mis à jour dans les trois fichiers de test, et le compte
+`ticker_` passe de 23 à 24.
+
 ## Annexe A — reproduire les mesures du §5.2
 
 ```python

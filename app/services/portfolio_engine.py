@@ -65,6 +65,20 @@ _EPS = 1e-9
 # et son ratio de 3 829,50 % l'est aussi.
 _MIN_GROSS_FOR_RATIO = 1e-9
 
+# Les types qui portent un TITRE, et eux seuls. Tout le reste — `DEPOSIT`,
+# `WITHDRAWAL`, et la `CURRENCY_CONVERSION` qui viendra — est un mouvement de
+# trésorerie : il n'a pas de ticker qui cote, pas de position, pas de split et
+# pas de calendrier de dividendes.
+#
+# **C'est une liste BLANCHE, et c'est tout son sens.** Trois filtres du dépôt
+# s'écrivaient `!= "DEPOSIT"` (`compute_positions` et deux dans
+# `portfolio_service`). C'était juste tant qu'il n'existait qu'un seul type
+# non-titre, et faux à la minute où un cinquième type est apparu : un retrait
+# fabriquait une position fantôme et partait demander ses splits à yfinance
+# sous le ticker `CASH`. Une liste noire est un filtre qui devient faux tout
+# seul ; une liste blanche exige qu'on vienne l'ouvrir.
+SECURITY_TYPES: frozenset[str] = frozenset({"BUY", "SELL", "DIVIDEND"})
+
 # Type du plan de splits : ticker -> [(date d'effet, ratio), ...].
 SplitMap = dict[str, list[tuple[date, float]]]
 
@@ -180,9 +194,16 @@ def compute_positions(
     # Filtrer APRÈS coup ne suffirait pas : la position existerait déjà, et il
     # faudrait la reconnaître pour la retirer — c'est-à-dire refaire à
     # l'envers ce que ce `continue` évite.
+    #
+    # Et le filtre est une liste BLANCHE, pas `!= "DEPOSIT"`. Il l'a été, et
+    # c'était juste tant qu'il n'existait qu'un seul type non-titre : l'ajout
+    # de `WITHDRAWAL` l'a rendu faux d'un coup — mesuré, un retrait sortait
+    # « CASH / +0,00 € » dans les positions clôturées de la page, le défaut
+    # exact que ce bloc décrit pour les versements. `and != "WITHDRAWAL"`
+    # aurait refermé ce cas-là en reproduisant le défaut au type suivant.
     by_ticker: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for tx in transactions:
-        if str(tx.get("transaction_type", "")).upper() == "DEPOSIT":
+        if str(tx.get("transaction_type", "")).upper() not in SECURITY_TYPES:
             continue
         by_ticker[tx["ticker"]].append(tx)
 

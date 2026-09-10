@@ -51,6 +51,7 @@ from app.services.portfolio_history import (
     period_covering,
 )
 from app.services.portfolio_engine import (
+    SECURITY_TYPES,
     SplitMap,
     _as_date,
     compute_fee_summary,
@@ -720,15 +721,20 @@ class PortfolioService:
         # Les quantites saisies sont dans la base du jour de l'ordre ; les prix
         # servis plus bas sont post-split. Sans ce plan, une ligne splittee
         # sortirait divisee par son ratio (mesure : 12,28 $ au lieu de 49,11 $).
-        # Les versements sont écartés de la COLLECTE, pas seulement du calcul.
-        # `CASH` est un ticker conventionnel qui ne cote nulle part : demander
-        # ses splits — ce que faisait la version précédente — et maintenant son
-        # calendrier de dividendes, c'est un aller-retour réseau garanti sans
-        # réponse, sur chaque appel de la page.
+        # Les mouvements de TRÉSORERIE sont écartés de la COLLECTE, pas
+        # seulement du calcul. `CASH` est un ticker conventionnel qui ne cote
+        # nulle part : demander ses splits — ce que faisait la version
+        # précédente — et maintenant son calendrier de dividendes, c'est un
+        # aller-retour réseau garanti sans réponse, sur chaque appel de la
+        # page.
+        #
+        # Liste BLANCHE (`SECURITY_TYPES`) et non `!= "DEPOSIT"` : avec la
+        # liste noire, un `WITHDRAWAL` envoyait `CASH` chercher ses splits ET
+        # son calendrier de dividendes, soit deux appels par page.
         tickers = [
             tx["ticker"]
             for tx in transactions
-            if str(tx.get("transaction_type", "")).upper() != "DEPOSIT"
+            if str(tx.get("transaction_type", "")).upper() in SECURITY_TYPES
         ]
         # Les deux calendriers en PARALLÈLE : ils tirent le même `.history`
         # côté yfinance, sous deux clés de cache distinctes, et les enchaîner
@@ -747,7 +753,7 @@ class PortfolioService:
         # réponses — un `0` unique les confondait toutes.
         by_ticker: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for tx in transactions:
-            if str(tx.get("transaction_type", "")).upper() == "DEPOSIT":
+            if str(tx.get("transaction_type", "")).upper() not in SECURITY_TYPES:
                 continue
             by_ticker[tx["ticker"]].append(tx)
         reconciliations = {

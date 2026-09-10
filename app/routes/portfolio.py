@@ -40,13 +40,44 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/portfolio", tags=["portfolio"])
 
 
-TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND", "DEPOSIT")
+TRANSACTION_TYPES = ("BUY", "SELL", "DIVIDEND", "DEPOSIT", "WITHDRAWAL")
 
-# Ticker conventionnel d'un versement. Un dépôt n'est attaché à AUCUN titre,
-# mais `transactions.ticker` est NOT NULL — et altérer une table peuplée est
-# précisément ce que le dépôt ne sait pas faire sans Alembic. La convention
-# coûte zéro migration ; ce qui compte est que `compute_positions` écarte ces
-# lignes AVANT de grouper, sinon la convention fabrique une position fantôme.
+# Les deux mouvements de TRÉSORERIE, et la seule chose qui les distingue est le
+# SENS — que porte le mot, jamais le signe du montant.
+#
+# `net_cash_flow` y est **strictement positif dans les deux cas** : 18,83 € de
+# retrait s'écrit `+18.83`, et c'est `WITHDRAWAL` qui dit qu'ils sortent. La
+# convention inverse — un retrait en négatif, comme un achat — ferait dépendre
+# le sens d'un caractère : la même somme s'écrirait `+18.83` ou `-18.83` selon
+# l'appelant, et aucune addition en aval ne saurait laquelle elle lit. Le
+# corollaire est la garde de `_coherent_with_its_type` : un `WITHDRAWAL` à
+# montant négatif ou nul est refusé, exactement comme un `DEPOSIT`.
+#
+# Chaque valeur porte le verbe que le mouvement NE FAIT PAS et la confusion
+# qu'un signe négatif produirait, pour que le message d'erreur nomme la faute
+# de l'appelant plutôt que la règle. C'est la doctrine du module : une saisie
+# se corrige en LISANT le message, sans calculette et sans rouvrir le relevé.
+CASH_MOVEMENTS: dict[str, tuple[str, str, str, str]] = {
+    "DEPOSIT": (
+        "un versement",
+        "n'achète rien",
+        "le montant versé",
+        "un retrait n'est pas un versement négatif",
+    ),
+    "WITHDRAWAL": (
+        "un retrait",
+        "ne vend rien",
+        "le montant retiré, celui qui SORT",
+        "un versement n'est pas un retrait négatif",
+    ),
+}
+
+# Ticker conventionnel d'un mouvement de trésorerie. Ni un versement ni un
+# retrait n'est attaché à AUCUN titre, mais `transactions.ticker` est NOT NULL
+# — et altérer une table peuplée est précisément ce que le dépôt ne sait pas
+# faire sans Alembic. La convention coûte zéro migration ; ce qui compte est
+# que `compute_positions` écarte ces lignes AVANT de grouper, sinon la
+# convention fabrique une position fantôme.
 CASH_TICKER = "CASH"
 
 # `portfolio_settings` ne porte qu'une ligne : un portefeuille, un jeu de
@@ -363,25 +394,35 @@ class TransactionIn(BaseModel):
         impossible à distinguer d'une ligne jamais saisie. C'est la garde qui
         manque le plus à un formulaire de saisie.
         """
-        if self.transaction_type == "DEPOSIT":
-            # Un versement n'a ni titre, ni quantité, ni prix. Les accepter
-            # ferait entrer une ligne à mi-chemin entre un dépôt et un achat,
-            # que rien en aval ne saurait interpréter.
+        if self.transaction_type in CASH_MOVEMENTS:
+            nom, ne_fait_pas, montant, confusion = CASH_MOVEMENTS[
+                self.transaction_type
+            ]
+            # Un mouvement de trésorerie n'a ni titre, ni quantité, ni prix.
+            # Les accepter ferait entrer une ligne à mi-chemin entre un
+            # mouvement de cash et un ordre, que rien en aval ne saurait
+            # interpréter.
             if self.quantity is not None or self.unit_price is not None:
                 raise ValueError(
-                    "DEPOSIT n'a ni quantity ni unit_price : un versement "
-                    "n'achète rien"
+                    f"{self.transaction_type} n'a ni quantity ni unit_price : "
+                    f"{nom} {ne_fait_pas}"
                 )
             if self.net_cash_flow is None:
-                raise ValueError("DEPOSIT exige net_cash_flow, le montant versé")
-            if self.net_cash_flow <= 0:
-                # Un retrait est un mouvement distinct, pas un dépôt négatif.
-                # Le représenter ainsi ferait dire « versé » à un décaissement,
-                # et la cadence DCA (PR 22) compterait un retrait comme un
-                # apport.
                 raise ValueError(
-                    "DEPOSIT exige un net_cash_flow strictement positif ; "
-                    "un retrait n'est pas un versement négatif"
+                    f"{self.transaction_type} exige net_cash_flow, {montant}"
+                )
+            if self.net_cash_flow <= 0:
+                # LES DEUX SENS SONT DES MONTANTS POSITIFS, et le type porte
+                # le sens. Un retrait n'est pas un dépôt négatif — le
+                # représenter ainsi ferait dire « versé » à un décaissement, et
+                # la cadence DCA (PR 22) compterait un retrait comme un apport.
+                # La réciproque tient depuis que `WITHDRAWAL` existe : un dépôt
+                # n'est pas un retrait négatif non plus, et un `-18.83` sur un
+                # `WITHDRAWAL` serait un retrait qui rapporte.
+                raise ValueError(
+                    f"{self.transaction_type} exige un net_cash_flow "
+                    f"strictement positif ; {confusion}, et le sens est porté "
+                    f"par le TYPE"
                 )
             if self.ticker is None:
                 object.__setattr__(self, "ticker", CASH_TICKER)

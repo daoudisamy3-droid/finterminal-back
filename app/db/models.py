@@ -50,7 +50,12 @@ class Transaction(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     date = Column(Date, nullable=False)
-    transaction_type = Column(String, nullable=False)  # BUY | SELL | DIVIDEND
+    # BUY | SELL | DIVIDEND | DEPOSIT | WITHDRAWAL. `String` nu et non `Enum` :
+    # l'énumération vit dans `app.routes.portfolio.TRANSACTION_TYPES`, seul
+    # endroit qui la fait respecter. Ajouter un type ne coûte donc AUCUNE
+    # migration — ce qui est la seule raison pour laquelle `WITHDRAWAL` a pu
+    # arriver sans toucher une table peuplée et non reconstructible.
+    transaction_type = Column(String, nullable=False)
     ticker = Column(String, nullable=False, index=True)
     company = Column(String, nullable=True)
     isin = Column(String, nullable=True)
@@ -58,7 +63,10 @@ class Transaction(Base):
     unit_price = Column(Float, nullable=True)  # prix par action (devise native), null pour DIVIDEND
     currency = Column(String, nullable=False)  # USD | EUR
     fees = Column(Float, nullable=False, default=0.0)  # frais (devise native)
-    net_cash_flow = Column(Float, nullable=True)  # flux net (négatif achat, positif vente/div)
+    # Flux net : négatif à l'achat, positif à la vente et au dividende.
+    # POSITIF aussi sur DEPOSIT **et sur WITHDRAWAL** — sur les mouvements de
+    # trésorerie, c'est le type qui porte le sens, pas le signe.
+    net_cash_flow = Column(Float, nullable=True)
     fx_rate_to_eur = Column(Float, nullable=True)  # 1 unité native -> EUR (EUR=1.0)
     fx_rate_source = Column(String, default="auto")  # auto | manual
     dividend_amount = Column(Float, nullable=True)  # montant du dividende (devise native)

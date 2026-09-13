@@ -51,6 +51,9 @@ from app.services.watchlist import (
     build_row,
     load_series,
 )
+from app.services.watchlist_metrics import build_payload as build_metrics_payload
+from app.services.watchlist_metrics import empty_metrics as empty_metrics_row
+from app.services.watchlist_metrics import load_metrics
 
 logger = logging.getLogger(__name__)
 
@@ -192,6 +195,59 @@ async def list_watchlist(
         for item in kept
     ]
     return build_payload(rows, total=len(items))
+
+
+@router.get("/metrics")
+async def watchlist_metrics(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Les trois colonnes PAYANTES — PER, rendement, volatilité GARCH.
+
+    **Un endpoint séparé, et c'est la décision de cette PR.** Les six colonnes
+    gratuites de `GET /watchlist` coûtent 0,60 s à froid pour 25 titres ;
+    celles-ci en coûtent **4,51 s**, soit 7,5 fois plus. Les servir sur le même
+    appel ferait attendre le tableau entier pour trois colonnes.
+
+    Le paramètre `?include=paid` sur l'endpoint existant aurait coûté la même
+    chose et fait varier la FORME du payload selon l'URL. Ici, « la réponse
+    gratuite n'est jamais ralentie » n'est pas une règle à respecter : c'est un
+    fait, puisque pas une ligne de son code ne s'exécute. Le raisonnement
+    complet est dans `app/services/watchlist_metrics.py`.
+
+    **200 avec `items: []` quand la watchlist est vide**, jamais 404 — même
+    règle que l'endpoint voisin.
+
+    Une colonne absente porte SA RAISON : `not_published` quand la source a
+    répondu sans le champ (résultat négatif, pas de dividende versé),
+    `insufficient_history` quand le GARCH n'a pas ses 1 000 séances (mesuré sur
+    `TTAN` : 436), `source_unavailable` quand la source est muette. Les trois
+    appellent des réactions différentes, et `null` seul ne les distinguerait
+    pas.
+
+    Coût mesuré le 2026-09-13, les deux paniers en parallèle :
+    **2,86 s à froid pour 10 titres, 4,51 s pour 25, ~0 s à chaud.**
+    """
+    items = await _read_items(db)
+    if not items:
+        return build_metrics_payload([], total=0)
+
+    kept = items[:WATCHLIST_MAX_SYMBOLS]
+    symbols = [item["symbol"] for item in kept]
+
+    metrics = await load_metrics(
+        getattr(request.app.state, "yfinance", None),
+        getattr(request.app.state, "risk", None),
+        symbols,
+    )
+
+    # `load_metrics` garantit une entrée par symbole demandé ; le repli est
+    # défensif et sert la forme complète plutôt qu'une ligne amputée — une
+    # clé absente et une valeur absente ne disent pas la même chose.
+    rows = [
+        metrics.get(symbol, {"symbol": symbol, **empty_metrics_row()})
+        for symbol in symbols
+    ]
+    return build_metrics_payload(rows, total=len(items))
 
 
 @router.post("", status_code=201)

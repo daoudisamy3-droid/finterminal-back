@@ -48,6 +48,17 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # avec `unavailable_reason` et toutes ses colonnes à `null`. Elle ne
     # DISPARAÎT pas, et aucune autre source ne vient la sauver.
     "watchlist_series": ["yfinance"],
+    # Colonnes PAYANTES de la watchlist (PER, rendement, volatilité). **yfinance
+    # seul**, pour les trois mêmes raisons que `watchlist_series` — budget FMP
+    # de 250 appels/jour, fenêtre inadaptée, chiffrage de Phase 0 fait sur
+    # yfinance — plus une quatrième qui n'appartient qu'à cette famille :
+    #
+    # 4. **le PER et le rendement sortent du MÊME blob `.info` que la devise.**
+    #    Router le PER vers FMP paierait un second appel pour une donnée que le
+    #    premier a déjà rendue, et les deux pourraient diverger d'une seconde à
+    #    l'autre — deux nombres, un seul titre, aucune façon de dire lequel est
+    #    le bon.
+    "watchlist_metrics": ["yfinance"],
     # Short interest : FINRA est la source unique et le restera. Aucune autre
     # source publique ne publie les positions courtes déclarées sous Rule 4560 ;
     # les agrégateurs commerciaux ne font que republier ce même dépôt.

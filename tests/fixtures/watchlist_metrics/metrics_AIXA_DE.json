@@ -1,0 +1,58 @@
+{
+ "symbol": "AIXA.DE",
+ "source": "yfinance",
+ "extracted_at": "2026-09-13T16:31:39+00:00",
+ "info_fields": [
+  "trailingPE",
+  "dividendYield",
+  "currency"
+ ],
+ "quote": {
+  "trailingPE": 72.192314,
+  "dividendYield": 0.4,
+  "currency": "EUR"
+ },
+ "quote_error": null,
+ "volatility": {
+  "symbol": "AIXA.DE",
+  "as_of": "2026-09-11",
+  "computed_at": "2026-09-13T16:31:42Z",
+  "currency": "EUR",
+  "exchange_timezone": "Europe/Berlin",
+  "shape_version": "v1",
+  "params": {
+   "lookback_period": "5y",
+   "return_type": "simple",
+   "scale": 100,
+   "annualization_factor": 252,
+   "min_sessions": 1000,
+   "horizon": "H+1",
+   "fx_converted": false
+  },
+  "coverage": {
+   "sessions": 1274,
+   "returns_used": 1273,
+   "first_session": "2021-09-13",
+   "last_session": "2026-09-11"
+  },
+  "garch": {
+   "volatility": {
+    "daily_pct": 3.521792686478093,
+    "annualized_pct": 55.90672570528261
+   },
+   "omega": 0.1743055994703634,
+   "alpha": 0.0160281291179686,
+   "beta": 0.968003055259211,
+   "persistence": 0.9840311843771796,
+   "mu": 0.051224950407844944,
+   "variance_h1": 12.403023726530582,
+   "last_shock_squared": 3.3169065948528518,
+   "last_variance": 12.578012283882014,
+   "unconditional_annualized_pct": 52.4468714105333,
+   "convergence_flag": 0,
+   "degraded_reason": null,
+   "sessions_used": 1273
+  }
+ },
+ "volatility_error": null
+}

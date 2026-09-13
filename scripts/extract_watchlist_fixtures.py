@@ -45,12 +45,19 @@ from app.services.yfinance_service import YFinanceService
 
 FIXTURES_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "watchlist"
 
-SYMBOLS: tuple[str, ...] = ("EOG", "AIXA.DE", "TTAN", "BHAV", "FTRK", "BCTXL")
+# `^GSPC` s'ajoute aux six titres pour la PR du graphe comparatif : c'est la
+# série de RÉFÉRENCE, et elle doit être figée sous le MÊME réglage
+# (`auto_adjust=False`, même période) que les titres qu'elle sert à comparer.
+# Mesuré : sur un indice, `auto_adjust` ne change rien — il ne verse pas de
+# dividende — donc le réglage commun est sûr des deux côtés.
+SYMBOLS: tuple[str, ...] = (
+    "EOG", "AIXA.DE", "TTAN", "BHAV", "FTRK", "BCTXL", "^GSPC",
+)
 
 
 def fixture_name(symbol: str) -> str:
     """`AIXA.DE` -> `closes_AIXA_DE.json`. Même convention que les fixtures risque."""
-    return f"closes_{symbol.replace('.', '_').replace('-', '_')}.json"
+    return f"closes_{symbol.replace('.', '_').replace('-', '_').replace('^', '')}.json"
 
 
 async def extract() -> None:

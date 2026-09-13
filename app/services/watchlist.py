@@ -67,14 +67,30 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import date, datetime, timedelta
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterable, Mapping, Sequence
 
 from app.config_routing import ROUTING_POLICY
+from app.models.universe import SECTOR_TAXONOMY as UNIVERSE_SECTOR_TAXONOMY
+from app.models.universe import clean_sector
 from app.routing import try_sources_chain
 
 logger = logging.getLogger(__name__)
 
-WATCHLIST_SHAPE_VERSION = "v1"
+# v2 : `sector` par ligne, et le bloc `sector_classification` qui le date.
+#
+# Bump DOCUMENTAIRE, comme celui de `SUMMARY_SHAPE_VERSION`, et il faut le dire
+# pour que personne ne croie qu'il protège quelque chose : ce numéro n'entre
+# dans AUCUNE clé de cache — le cache de la watchlist porte sur les SÉRIES
+# (`ohlcv_daily`, 24 h, par symbole), jamais sur le payload, qui est reconstruit
+# à chaque appel. La version existe pour que deux payloads de formes
+# différentes ne portent pas le même numéro.
+WATCHLIST_SHAPE_VERSION = "v2"
+
+# Taxonomie et normalisation du secteur : définies UNE fois, dans la couche
+# universe à qui la colonne appartient, et partagées avec `/portfolio/summary`.
+# Deux copies divergeraient le jour où l'une des deux traiterait la chaîne vide
+# autrement que l'autre.
+SECTOR_TAXONOMY = UNIVERSE_SECTOR_TAXONOMY
 
 # Fenêtre demandée à la source. C'est celle que la Phase 0 a chiffrée
 # (0,44 s pour 25 titres) et celle dont dépendent les quatre colonnes de
@@ -357,6 +373,31 @@ def build_metrics(closes: Sequence[tuple[date, float]]) -> dict[str, Any]:
     return metrics
 
 
+def sector_snapshot_date(
+    universe_rows: Iterable[Mapping[str, Any]],
+) -> str | None:
+    """La date d'instantané des lignes d'univers SERVIES, en ISO.
+
+    Prise dans la donnée et non dans une constante du dépôt : l'univers est un
+    instantané rafraîchi À LA MAIN, et une date écrite ailleurs que dans la
+    ligne mentirait dès le rafraîchissement suivant.
+
+    La plus RÉCENTE quand plusieurs coexistent — un chargement partiel laisse
+    des lignes d'un instantané précédent, et annoncer la plus ancienne ferait
+    passer pour vieux un secteur qui ne l'est pas. `None` quand aucune ligne
+    n'est servie : pas de ligne, pas de date, et surtout pas celle du jour.
+    """
+    dates = [
+        row["snapshot_date"]
+        for row in universe_rows
+        if row.get("snapshot_date") is not None
+    ]
+    if not dates:
+        return None
+    newest = max(dates)
+    return newest.isoformat() if hasattr(newest, "isoformat") else str(newest)
+
+
 def build_row(
     item: Mapping[str, Any],
     universe_row: Mapping[str, Any] | None,
@@ -385,6 +426,13 @@ def build_row(
         "mic": (universe_row or {}).get("mic"),
         "exchange": (universe_row or {}).get("exchange"),
         "in_universe": universe_row is not None,
+        # Un CHAMP, tiré de la ligne d'univers DÉJÀ chargée — aucune requête,
+        # aucun appel réseau de plus. Et trois états distincts qu'il ne faut
+        # pas confondre : hors univers (`in_universe: false`), dans l'univers
+        # sans secteur (`6525.T`, coté à Tokyo), dans l'univers avec secteur.
+        # Les deux premiers rendent `null`, mais pour des raisons différentes,
+        # et `in_universe` les sépare.
+        "sector": clean_sector((universe_row or {}).get("sector")),
         "source": source if has_series else "none",
         "unavailable_reason": None if has_series else REASON_NO_PRICE_SERIES,
         "coverage": build_coverage(closes),
@@ -445,7 +493,10 @@ async def load_series(yfinance: Any, symbols: Sequence[str]) -> dict[str, tuple[
 
 
 def build_payload(
-    rows: Sequence[Mapping[str, Any]], *, total: int | None = None
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    total: int | None = None,
+    sector_snapshot_date: str | None = None,
 ) -> dict[str, Any]:
     """L'enveloppe servie par `GET /watchlist`.
 
@@ -474,6 +525,24 @@ def build_payload(
         "max_symbols": WATCHLIST_MAX_SYMBOLS,
         "count": len(rows),
         "total": len(rows) if total is None else total,
+        # Le secteur est SERVI PAR LIGNE et n'est JAMAIS agrégé ici. Ce bloc
+        # ne porte donc aucun compte : il nomme la taxonomie et l'âge de
+        # l'instantané, les deux choses qu'une ligne ne peut pas dire
+        # toute seule. Une liste de veille n'a pas d'EXPOSITION — elle n'a pas
+        # d'argent derrière — et le mot est réservé à `/portfolio/summary`.
+        "sector_classification": {
+            "taxonomy": SECTOR_TAXONOMY,
+            "source": "universe",
+            "snapshot_date": sector_snapshot_date,
+            "note": (
+                "Classification approximée par la COMMUNAUTÉ (FinanceDatabase), "
+                "servie telle quelle et datée par `snapshot_date`. Elle "
+                "n'alimente aucun signal, aucun calcul de risque et aucun "
+                "verdict. `sector: null` sur une ligne `in_universe: true` est "
+                "un titre NON CLASSÉ, pas un titre inconnu : il se compte dans "
+                "une part « inconnu » et ne se répartit jamais sur les autres."
+            ),
+        },
         "items": list(rows),
         "note": (
             "Clôtures ajustées des SPLITS et pas des dividendes : les variations "

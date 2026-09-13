@@ -299,8 +299,32 @@ class _FakeDB:
     def scalars(self) -> "_FakeDB":
         return self
 
+    def mappings(self) -> "_NoUniverseRows":
+        """`/summary` lit aussi `universe.sector`, en UNE requête de plus.
+
+        Le double implémente donc les deux chemins de résultat : `.scalars()`
+        pour les transactions, `.mappings()` pour les secteurs. Un double qui
+        n'a pas les méthodes de ce qu'il remplace ferait passer les tests pour
+        une raison sans rapport avec ce qu'ils vérifient — la leçon déjà écrite
+        ici même sur `get_dividends`.
+        """
+        return _NoUniverseRows()
+
     def all(self) -> list[Any]:
         return [_Row(tx) for tx in self._txs]
+
+
+class _NoUniverseRows:
+    """Aucune ligne d'univers servie : le résumé sort 100 % « inconnu ».
+
+    C'est un état RÉEL et servi, pas une panne du double : un portefeuille dont
+    aucune ligne n'est classée obtient `by_sector: {}` et `unknown.pct: 1.0`.
+    Le bloc sectoriel lui-même est exercé sur des secteurs réels dans
+    `tests/test_sector_exposure.py` ; ici, il doit seulement ne rien casser.
+    """
+
+    def all(self) -> list[dict[str, Any]]:
+        return []
 
 
 class _Row:
@@ -349,7 +373,8 @@ def test_the_cash_never_enters_the_portfolio_totals():
 
 
 def test_the_shape_version_moves_with_the_shape():
-    # Le numéro sort du NOM du test : il a bougé deux fois depuis (v9 au §8,
-    # puis v10 quand `cash_eur` est passé de toujours-`null` à servi), et un
-    # nom qui porte une version oblige à renommer à chaque bump.
-    assert _summary()["shape_version"] == "v10"
+    # Le numéro sort du NOM du test : il a bougé trois fois depuis (v9 au §8,
+    # v10 quand `cash_eur` est passé de toujours-`null` à servi, v11 quand
+    # `totals` a gagné `sector_exposure`), et un nom qui porte une version
+    # oblige à renommer à chaque bump.
+    assert _summary()["shape_version"] == "v11"

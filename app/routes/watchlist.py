@@ -50,6 +50,7 @@ from app.services.watchlist import (
     build_payload,
     build_row,
     load_series,
+    sector_snapshot_date,
 )
 from app.services.watchlist_metrics import build_payload as build_metrics_payload
 from app.services.watchlist_metrics import empty_metrics as empty_metrics_row
@@ -145,8 +146,20 @@ async def _read_universe(db: AsyncSession, symbols: list[str]) -> dict[str, dict
     rows = (
         (
             await db.execute(
-                select(Universe.symbol, Universe.name, Universe.mic, Universe.exchange)
-                .where(Universe.symbol.in_(symbols))
+                select(
+                    Universe.symbol,
+                    Universe.name,
+                    Universe.mic,
+                    Universe.exchange,
+                    # `sector` et `snapshot_date` voyagent dans CETTE requête,
+                    # à côté des trois champs d'identité déjà lus. Deux
+                    # colonnes de plus sur six symboles : le secteur ne coûte
+                    # ni un aller-retour, ni un appel réseau. C'est ce que
+                    # `test_the_sector_costs_zero_extra_query_and_zero_extra_network_call`
+                    # vérifie en comptant, plutôt qu'en le supposant.
+                    Universe.sector,
+                    Universe.snapshot_date,
+                ).where(Universe.symbol.in_(symbols))
             )
         )
         .mappings()
@@ -195,7 +208,11 @@ async def list_watchlist(
         )
         for item in kept
     ]
-    return build_payload(rows, total=len(items))
+    return build_payload(
+        rows,
+        total=len(items),
+        sector_snapshot_date=sector_snapshot_date(universe.values()),
+    )
 
 
 @router.get("/metrics")

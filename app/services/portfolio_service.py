@@ -15,13 +15,14 @@ import logging
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import date, datetime, timezone
-from typing import Any
+from typing import Any, Mapping
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import CACHE_TTL
-from app.db.models import Transaction
+from app.db.models import Transaction, Universe
+from app.models.universe import SECTOR_TAXONOMY, clean_sector
 from app.services.dividend_reconciliation import (
     DETACHMENT_STATUS_VALUES,
     DIVIDENDS_STATUS_VALUES,
@@ -119,7 +120,12 @@ logger = logging.getLogger(__name__)
 # reconstruit à chaque appel, le bump est DOCUMENTAIRE. Ce qui protège le front
 # ici n'est pas un numéro, c'est que le champ `cash_unavailable_reason` ait
 # toujours existé à côté du solde.
-SUMMARY_SHAPE_VERSION = "v10"
+# v11 : bloc `sector_exposure` dans `totals`, à côté de `currency_exposure` et
+# de `concentration`. Ajout PUR — aucun champ existant ne change de type ni de
+# règle — mais la forme du payload change, et deux formes différentes ne
+# portent pas le même numéro. Bump documentaire, comme les précédents : ce
+# numéro n'entre dans aucune clé de cache.
+SUMMARY_SHAPE_VERSION = "v11"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -418,6 +424,136 @@ def compute_concentration(lines: list[dict[str, Any]]) -> dict[str, Any]:
         "equal_weight_hhi": 1.0 / len(values),
         "effective_lines": (1.0 / hhi) if hhi > 0 else None,
         "max_weight": max(weights),
+    }
+
+
+async def load_sector_map(
+    db: AsyncSession, tickers: Iterable[str]
+) -> dict[str, str | None]:
+    """`{ticker PORTEFEUILLE: secteur}`. UNE requête, aucun appel réseau.
+
+    **Le secteur se lit sur le symbole de COTATION**, comme les splits et les
+    prix : `AIXA` n'existe pas dans `universe`, `AIXA.DE` oui, et c'est
+    `resolve_quote_ticker` qui fait le pont — le même mapping que `/summary`
+    emprunte déjà partout ailleurs. La clé rendue reste le ticker que porte
+    `transactions`, sans quoi l'appelant devrait refaire le mapping, et le
+    referait un jour autrement.
+
+    Un émetteur occupe plusieurs lignes d'univers et l'objection « le secteur
+    dépend de la place » a été mesurée morte : les **19** lignes d'AIXTRON
+    portent toutes `Information Technology`, les 3 de Vox Royalty toutes
+    `Materials` (`docs/sector-exposure.md` §2).
+
+    `IN (...)` sur une colonne indexée, jamais une requête par ligne. Une clé
+    ABSENTE de `universe` vaut `None` et non rien du tout : « cherché, pas
+    trouvé » n'est pas « pas cherché », et c'est ce qui permet à l'appelant de
+    compter sa part inconnue.
+    """
+    wanted = list(dict.fromkeys(tickers))
+    if not wanted:
+        return {}
+    quote_of = {ticker: resolve_quote_ticker(ticker) for ticker in wanted}
+    rows = (
+        (
+            await db.execute(
+                select(Universe.symbol, Universe.sector).where(
+                    Universe.symbol.in_(sorted(set(quote_of.values())))
+                )
+            )
+        )
+        .mappings()
+        .all()
+    )
+    by_symbol = {row["symbol"]: clean_sector(row["sector"]) for row in rows}
+    return {ticker: by_symbol.get(quote) for ticker, quote in quote_of.items()}
+
+
+def compute_sector_exposure(
+    lines: list[dict[str, Any]], sectors: Mapping[str, str | None]
+) -> dict[str, Any]:
+    """Répartition de la valeur de marché EUR par SECTEUR, part inconnue comprise.
+
+    Même modèle que `compute_currency_exposure` — même `basis`, même traitement
+    d'une ligne non valorisée, mêmes parts qui somment à 1 — avec **une
+    différence de fond à ne pas manquer** :
+
+    - une ligne NON VALORISÉE sort du dénominateur, parce que sa valeur est
+      inconnue. `unpriced_lines` porte le compte ;
+    - une ligne valorisée **SANS SECTEUR** a une valeur parfaitement connue.
+      Elle RESTE dans le dénominateur et forme sa propre part, `unknown`.
+
+    Les deux fautes symétriques, toutes deux interdites : répartir l'inconnu au
+    prorata inventerait une exposition que personne n'a mesurée ; le retirer du
+    total gonflerait toutes les autres parts et un camembert à 100 % masquerait
+    qu'un titre n'est pas classé. Mesuré le 2026-09-14 : **0 €** d'inconnu
+    côté portefeuille (6/6 classées), **12,5 %** côté watchlist. La part vide là
+    où on la regarde en premier est pleine là où on l'oublierait.
+
+    `lines` porte le compte par secteur en plus de la valeur — ce que
+    `by_currency` n'a pas. C'est ce compte qui explique l'écart avec
+    `concentration` : trois lignes sur six dans un seul secteur.
+
+    **Aucun HHI sectoriel n'est servi**, et c'est une décision écrite, pas un
+    oubli : il ne pourrait pas être comparable au HHI de lignes. Voir
+    `docs/sector-exposure.md` §5.
+
+    Le secteur ne produit AUCUN verdict. Il pondère un camembert ; il n'entre
+    ni dans le risque, ni dans un signal, ni dans le screener financier — la
+    ligne que le docstring de `Universe` trace déjà.
+    """
+    by_sector_value: dict[str, float] = defaultdict(float)
+    by_sector_lines: dict[str, int] = defaultdict(int)
+    unknown_value = 0.0
+    unknown_tickers: list[str] = []
+    unpriced = 0
+    total = 0.0
+
+    for line in lines:
+        value = line.get("current_value_eur")
+        if value is None:
+            unpriced += 1
+            continue
+        total += value
+        sector = clean_sector(sectors.get(line.get("ticker")))
+        if sector is None:
+            unknown_value += value
+            unknown_tickers.append(line.get("ticker"))
+            continue
+        by_sector_value[sector] += value
+        by_sector_lines[sector] += 1
+
+    priced = len(lines) - unpriced
+    return {
+        "basis": "current_value_eur",
+        "taxonomy": SECTOR_TAXONOMY,
+        "total_eur": total if priced else None,
+        "unpriced_lines": unpriced,
+        "by_sector": {
+            sector: {
+                "value_eur": value,
+                "pct": (value / total) if total > 0 else None,
+                "lines": by_sector_lines[sector],
+            }
+            for sector, value in sorted(by_sector_value.items())
+        },
+        # NOMMÉE À PART, jamais un secteur de plus dans `by_sector` : « inconnu »
+        # n'est pas une douzième valeur de la taxonomie, et un front qui
+        # l'afficherait comme un secteur ferait croire à une exposition
+        # sectorielle qu'on n'a pas mesurée.
+        "unknown": {
+            "value_eur": unknown_value,
+            "pct": (unknown_value / total) if total > 0 else None,
+            "lines": len(unknown_tickers),
+            "tickers": sorted(unknown_tickers),
+        },
+        "note": (
+            "EXPOSITION pondérée par la VALEUR — à ne pas confondre avec la "
+            "COMPOSITION de `/watchlist`, qui compte des titres et ne porte "
+            "aucun argent. La part `unknown` reste dans le dénominateur et "
+            "n'est JAMAIS répartie sur les autres secteurs. Classification "
+            "communautaire, servie telle quelle : elle n'alimente aucun "
+            "signal, aucun verdict, aucun calcul de risque."
+        ),
     }
 
 
@@ -1211,6 +1347,27 @@ class PortfolioService:
 
         totals["currency_exposure"] = compute_currency_exposure(open_positions)
         totals["concentration"] = compute_concentration(open_positions)
+
+        # Le troisième axe de lecture des mêmes lignes, et le seul qui coûte
+        # une requête — UNE, sur une colonne indexée, sans le moindre appel
+        # réseau. Les deux autres blocs se calculent sur ce que le payload a
+        # déjà en main ; le secteur vit dans `universe`, que `/summary` ne
+        # touchait pas jusqu'ici.
+        #
+        # LES TROIS NE S'ADDITIONNENT PAS ET NE SE RECOUPENT PAS. Une même
+        # ligne pèse dans sa devise, dans son poids et dans son secteur : ce
+        # sont trois découpages du même euro, pas trois morceaux du
+        # portefeuille. Mesuré le 2026-09-14, l'écart qui justifie le
+        # troisième : `concentration` annonce 5,70 lignes effectives sur 6 —
+        # « pratiquement équipondéré » — quand le sectoriel montre 43,90 % dans
+        # un seul secteur contre 23,96 % pour la plus grosse ligne. Le HHI de
+        # lignes ne peut pas le dire : il ignore que trois de ses six lignes
+        # partagent un secteur, et il compte `AIXA` et `AIXA.DE` — le même
+        # ÉMETTEUR — comme deux positions.
+        totals["sector_exposure"] = compute_sector_exposure(
+            open_positions,
+            await load_sector_map(db, [line["ticker"] for line in open_positions]),
+        )
 
         return {
             "base_currency": "EUR",

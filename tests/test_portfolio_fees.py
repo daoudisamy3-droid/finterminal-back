@@ -359,9 +359,24 @@ class _FakeFX:
         return 1.0 / eurusd if eurusd else None
 
 
+# Secteurs RÉELS des quatre symboles de COTATION du livre, relevés dans
+# `universe` le 2026-09-14. `AIXA` n'y est pas : c'est `AIXA.DE` qui porte la
+# ligne, et `resolve_quote_ticker` fait le pont — exactement comme pour les
+# splits et les prix.
+_PROD_SECTORS = [
+    {"symbol": "RIO", "sector": "Materials"},
+    {"symbol": "AIXA.DE", "sector": "Information Technology"},
+    {"symbol": "EOG", "sector": "Energy"},
+    {"symbol": "TMDX", "sector": "Health Care"},
+]
+
+
 class _FakeDB:
-    def __init__(self, txs: list[dict[str, Any]]) -> None:
+    def __init__(
+        self, txs: list[dict[str, Any]], universe: list[dict[str, Any]] | None = None
+    ) -> None:
         self._txs = txs
+        self._universe = universe or []
 
     async def execute(self, _stmt: Any) -> "_FakeDB":
         return self
@@ -369,8 +384,24 @@ class _FakeDB:
     def scalars(self) -> "_FakeDB":
         return self
 
+    def mappings(self) -> "_UniverseRows":
+        """`/summary` lit aussi `universe.sector`, en UNE requête de plus.
+
+        Le double implémente donc les deux chemins de résultat : `.scalars()`
+        pour les transactions, `.mappings()` pour les secteurs.
+        """
+        return _UniverseRows(self._universe)
+
     def all(self) -> list[Any]:
         return [_Row(tx) for tx in self._txs]
+
+
+class _UniverseRows:
+    def __init__(self, rows: list[dict[str, Any]]) -> None:
+        self._rows = rows
+
+    def all(self) -> list[dict[str, Any]]:
+        return list(self._rows)
 
 
 class _Row:
@@ -389,7 +420,9 @@ def _summary() -> dict[str, Any]:
     service = PortfolioService(
         cache=None, fx=_FakeFX(), yfinance=_FakeYFinance(_PROD_PRICES)
     )
-    return run(service.get_portfolio_summary(_FakeDB(transactions())))
+    return run(
+        service.get_portfolio_summary(_FakeDB(transactions(), _PROD_SECTORS))
+    )
 
 
 def test_the_summary_serves_the_three_aggregates_on_the_real_book():
@@ -466,6 +499,70 @@ def test_the_shape_version_moved_because_the_shape_did():
     """
     # v5 quand ce fichier est né ; le bloc C la fait avancer PR par PR, et
     # c'est le propos du bump : deux formes différentes ne portent pas le même
-    # numéro. Le test suit, il ne fige pas — v10 depuis que `cash_eur` est
-    # passé de toujours-`null` à servi.
-    assert _summary()["shape_version"] == "v10"
+    # numéro. Le test suit, il ne fige pas — v11 depuis que `totals` porte
+    # `sector_exposure` à côté de `currency_exposure` et de `concentration`.
+    assert _summary()["shape_version"] == "v11"
+
+
+def test_the_sector_exposure_rides_the_same_payload_as_the_two_others():
+    """Le QUATRIÈME agrégat, bout en bout, sur les prix réels du 2026-08-21.
+
+    Les trois autres se calculent sur ce que le payload a déjà en main ; celui-ci
+    a coûté une requête sur `universe`, et ce test est ce qui prouve qu'elle est
+    branchée — pas seulement que la fonction calcule juste.
+
+    **Le point qui ne se voit qu'ici** : la ligne `AIXA` obtient son secteur
+    alors qu'`AIXA` n'existe pas dans `universe`. C'est `resolve_quote_ticker`
+    qui l'y mène, dans le service, et non l'appelant. Une part `unknown` à
+    zéro sur quatre lignes est donc un résultat, pas une coïncidence.
+    """
+    exposure = _summary()["totals"]["sector_exposure"]
+
+    assert exposure["basis"] == "current_value_eur"
+    assert exposure["taxonomy"] == "gics_sector_level_1"
+    assert round(exposure["total_eur"], 2) == 217.21
+    assert exposure["unpriced_lines"] == 0
+
+    by_sector = exposure["by_sector"]
+    assert set(by_sector) == {
+        "Energy",
+        "Health Care",
+        "Information Technology",
+        "Materials",
+    }
+    assert all(part["lines"] == 1 for part in by_sector.values())
+    assert round(by_sector["Health Care"]["pct"] * 100, 2) == 37.27
+    assert round(by_sector["Energy"]["pct"] * 100, 2) == 22.87
+    assert round(by_sector["Materials"]["pct"] * 100, 2) == 22.49
+    assert round(by_sector["Information Technology"]["pct"] * 100, 2) == 17.38
+
+    # `AIXA` -> `AIXA.DE` : rien d'inconnu, et la somme fait 1.
+    assert exposure["unknown"]["pct"] == 0.0
+    assert exposure["unknown"]["tickers"] == []
+    total = sum(p["pct"] for p in by_sector.values()) + exposure["unknown"]["pct"]
+    assert abs(total - 1.0) < 1e-12
+
+
+def test_the_three_axes_share_a_denominator_and_never_add_up():
+    """Devise, ligne, secteur : trois découpages du MÊME euro.
+
+    Les additionner n'aurait aucun sens, et le seul invariant qui les relie est
+    leur base — `current_value_eur`. S'ils divergeaient, deux camemberts de la
+    même page seraient construits sur deux portefeuilles différents.
+    """
+    totals = _summary()["totals"]
+    bases = {
+        totals["currency_exposure"]["basis"],
+        totals["concentration"]["basis"],
+        totals["sector_exposure"]["basis"],
+    }
+    assert bases == {"current_value_eur"}
+    assert (
+        round(totals["currency_exposure"]["total_eur"], 6)
+        == round(totals["sector_exposure"]["total_eur"], 6)
+    )
+    assert (
+        totals["concentration"]["lines"]
+        == sum(p["lines"] for p in totals["sector_exposure"]["by_sector"].values())
+        + totals["sector_exposure"]["unknown"]["lines"]
+    )

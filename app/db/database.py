@@ -73,20 +73,68 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 # écriture, en production, sous la forme d'une colonne inconnue. C'est le
 # risque exact que porte toute PR qui ajoute une colonne ici.
 #
-# Les trois tables listées ont en commun d'être **sans valeur à conserver**
-# quand elles sont vides, et ce sont les seules :
+# --- LES DEUX CONDITIONS, ET LA SECONDE EST CELLE QU'ON OUBLIE --------------
 #
-# - `transactions` — la seule table non reconstructible du dépôt, d'où la
-#   garde sur le comptage ; vide, il n'y a rien à perdre ;
-# - `oauth_authorization_codes` — des demandes qui expirent en 5 minutes ;
-# - `oauth_tokens` — au pire, une reconnexion depuis claude.ai.
+# Une table mérite d'être ici si, et seulement si :
+#
+# 1. **elle n'a rien à perdre quand elle est vide** — c'est la condition
+#    évidente, et elle a toujours été écrite ;
+# 2. **être vide n'est PAS son état de régime.** C'est celle qui manquait, et
+#    son oubli coûte un `DROP TABLE` suivi d'un `CREATE TABLE` à CHAQUE
+#    démarrage, pour rien.
+#
+# La seconde découle du rôle de ce mécanisme : il absorbe une évolution de
+# schéma, donc il doit se déclencher **exceptionnellement**. Une table dont
+# l'état normal est « vide » le déclenche à tous les coups, et transforme un
+# rattrapage ponctuel en DDL permanent.
+#
+# --- POURQUOI `oauth_authorization_codes` N'Y EST PLUS ----------------------
+#
+# Elle satisfaisait la condition 1 — des demandes qui expirent en 5 minutes,
+# rien à conserver — et violait la condition 2 de la façon la plus complète
+# possible : **son état de régime EST le vide**. Un code vit cinq minutes, et
+# `_purge_expired` (`app/services/oauth_provider.py:396`) efface les périmés à
+# chaque émission. La table est donc vide en permanence, sauf pendant les
+# quelques secondes d'un flux de connexion.
+#
+# Conséquence mesurée le 2026-09-13 (`docs/phase0/lifespan-ddl-guard.md` §2.4) :
+# elle était vide en production, donc CHAQUE démarrage émettait
+#
+#     DROP TABLE oauth_authorization_codes
+#     CREATE TABLE oauth_authorization_codes (…)
+#     CREATE INDEX ix_oauth_authorization_codes_client_id …
+#     CREATE INDEX ix_oauth_authorization_codes_expires_at …
+#
+# C'était le SEUL DDL de régime nominal du dépôt — celui qui interdisait, à lui
+# seul, de faire tourner l'application sous un rôle Postgres sans droit DDL.
+#
+# **Ne pas l'y remettre par réflexe.** « Elle est vide, donc on ne perd rien »
+# est vrai et ne suffit pas : c'est précisément parce qu'elle est TOUJOURS vide
+# qu'elle n'a rien à faire ici. Le jour où son schéma change, la migration est
+# un `DROP TABLE` manuel — une ligne, sur une table sans contenu.
+# `tests/test_no_nominal_ddl.py` échoue si elle revient.
+#
+# --- LES DEUX QUI RESTENT ---------------------------------------------------
+#
+# - `transactions` — la seule table non reconstructible du dépôt, d'où la garde
+#   sur le comptage. Son état de régime est PEUPLÉ (46 lignes mesurées le
+#   2026-09-13) ; elle n'est vide que sur une base neuve, et il n'y a alors rien
+#   à perdre ;
+# - `oauth_tokens` — au pire, une reconnexion depuis claude.ai. Peuplée tant
+#   qu'un client est connecté (4 lignes mesurées le 2026-09-13). Elle satisfait
+#   donc la condition 2 *aujourd'hui*, et la violerait pendant toute période
+#   sans client connecté : cas frontière, laissé tel quel à dessein et signalé
+#   dans `docs/no-nominal-ddl.md` plutôt que tranché au passage.
 #
 # `universe`, `thirteenf_breadth` et `financial_metrics` en sont absentes à
 # dessein : leurs `refresh_*` les régénèrent, et une recréation au boot
 # masquerait une ingestion oubliée derrière une table vide mais neuve.
+#
+# `watchlist` et `halal_status` en sont absentes par la condition 2 : une
+# watchlist vide est l'état du premier jour, et `halal_status` attend une saisie
+# manuelle qui n'a pas encore eu lieu.
 _RECREATED_WHEN_EMPTY: tuple[str, ...] = (
     "transactions",
-    "oauth_authorization_codes",
     "oauth_tokens",
 )
 
@@ -95,9 +143,17 @@ async def init_db() -> None:
     """Crée les tables au démarrage (no-op si DB non configurée).
 
     Les tables de `_RECREATED_WHEN_EMPTY` qui existent mais sont vides sont
-    recréées pour absorber les évolutions de schéma (ex: created_at
-    timezone-aware, `state` sur les codes d'autorisation). Une table contenant
-    des données n'est jamais supprimée.
+    recréées pour absorber les évolutions de schéma (ex: `created_at`
+    timezone-aware). Une table contenant des données n'est jamais supprimée.
+
+    **Sur un schéma déjà conforme, cette fonction n'émet AUCUN DDL** — ni
+    destructeur, ni même un `CREATE`. C'est la propriété que verrouille
+    `tests/test_no_nominal_ddl.py`, et elle n'était pas vraie avant le retrait
+    d'`oauth_authorization_codes` de la liste.
+
+    L'exemple `state` sur les codes d'autorisation a quitté cette docstring avec
+    la table qu'il citait : il désignait un membre de la liste qui n'en fait
+    plus partie.
     """
     if engine is None:
         logger.warning("init_db ignoré : DATABASE_URL absente")

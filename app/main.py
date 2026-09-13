@@ -26,6 +26,7 @@ from app.routes.oauth_consent import router as oauth_consent_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.screener import router as screener_router
 from app.routes.ticker import router as ticker_router
+from app.routes.watchlist import router as watchlist_router
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
@@ -187,6 +188,13 @@ app.include_router(ticker_router)
 # distincts (`/{symbol}/halal` n'existe pas ailleurs), donc l'ordre ne
 # décide de rien — il garde seulement les deux familles lisibles séparément.
 app.include_router(halal_router)
+# Monté AVANT `portfolio_router`, dont il partage le préfixe. Aucune route
+# portefeuille ne capte aujourd'hui `/watchlist` — elles sont toutes
+# littérales — mais l'ordre rend l'invariant vrai par construction plutôt
+# que par inventaire : le jour où quelqu'un ajoutera un
+# `/api/v1/portfolio/{something}`, il ne mangera pas la watchlist en
+# silence. Starlette résout dans l'ordre d'enregistrement.
+app.include_router(watchlist_router)
 app.include_router(portfolio_router)
 app.include_router(macro_router)
 app.include_router(markets_router)

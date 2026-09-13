@@ -26,6 +26,28 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # pour l'agrégat ET source unique du top détenteurs. US-only (couverture SEC).
     # Politique consommée directement par app.services.holders (pas via try_sources_chain).
     "holders": ["fmp", "yfinance"],
+    # Séries 1 an de la watchlist : **yfinance SEUL**, et l'exclusion de FMP est
+    # une décision mesurée, pas un oubli.
+    #
+    # Trois raisons, toutes vérifiables :
+    #
+    # 1. **Le budget.** `FMPService._get` documente un budget partagé de
+    #    250 appels/jour. Une watchlist de 25 titres consommerait 10 % de ce
+    #    budget à CHAQUE chargement de page, au détriment des 20 endpoints qui
+    #    le partagent déjà.
+    # 2. **La fenêtre.** `get_historical_prices` appelle
+    #    `/stable/historical-price-eod/full`, qui rend l'historique ENTIER. On
+    #    paierait une série de plusieurs décennies pour en exploiter un an —
+    #    `portfolio_history` évite déjà exactement ça en choisissant la plus
+    #    courte période yfinance qui couvre sa fenêtre.
+    # 3. **La mesure.** Le chiffrage de Phase 0 (0,44 s pour 25 titres) a été
+    #    fait sur `yfinance.history(period="1y")`. Router ailleurs rendrait le
+    #    coût annoncé faux.
+    #
+    # Conséquence assumée : si yfinance est muet sur un symbole, la ligne sort
+    # avec `unavailable_reason` et toutes ses colonnes à `null`. Elle ne
+    # DISPARAÎT pas, et aucune autre source ne vient la sauver.
+    "watchlist_series": ["yfinance"],
     # Short interest : FINRA est la source unique et le restera. Aucune autre
     # source publique ne publie les positions courtes déclarées sous Rule 4560 ;
     # les agrégateurs commerciaux ne font que republier ce même dépôt.

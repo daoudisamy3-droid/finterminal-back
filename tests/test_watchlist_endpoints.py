@@ -501,13 +501,45 @@ def test_the_watchlist_never_touches_transactions():
     espaces de tickers ne se rencontrent pas, et un lien entre les deux serait
     faux sur une des neuf lignes du portefeuille, en silence.
     """
+    import ast
+
     import app.routes.watchlist as route_module
 
     for module in (route_module, W):
         source = Path(module.__file__).read_text(encoding="utf-8")
-        # Le mot apparaît dans les commentaires qui EXPLIQUENT l'absence de
-        # lien ; ce qui est interdit, c'est le symbole importé.
+        tree = ast.parse(source)
+
+        # 1. Aucun nom importé ne vient du modèle `Transaction`.
+        imported = {
+            alias.asname or alias.name
+            for node in ast.walk(tree)
+            if isinstance(node, (ast.Import, ast.ImportFrom))
+            for alias in node.names
+        }
+        assert "Transaction" not in imported
         assert "Transaction" not in dir(module)
-        assert "from app.db.models import" not in source or (
-            "Transaction," not in source and "import Transaction" not in source
-        )
+
+        # 2. Le mot `transactions` n'apparaît que dans des commentaires et des
+        #    docstrings — ceux qui EXPLIQUENT pourquoi le lien n'existe pas.
+        #    Aucune chaîne littérale de code, donc aucun SQL, ne le porte.
+        #    Les docstrings sont repérées par IDENTITÉ de nœud — première
+        #    instruction d'un corps — et non en comparant leur texte :
+        #    `ast.get_docstring` rend la version nettoyée, qui n'est plus égale
+        #    au littéral brut, et la comparaison de texte laisserait tout passer.
+        docstring_nodes = {
+            id(node.body[0].value)
+            for node in ast.walk(tree)
+            if isinstance(
+                node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
+            )
+            and node.body
+            and isinstance(node.body[0], ast.Expr)
+            and isinstance(node.body[0].value, ast.Constant)
+            and isinstance(node.body[0].value.value, str)
+        }
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                continue
+            if id(node) in docstring_nodes:
+                continue
+            assert "transaction" not in node.value.lower(), node.value

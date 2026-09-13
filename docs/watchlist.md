@@ -385,7 +385,11 @@ Quatre choses déjà tranchées par la Phase 0 :
   donc pas ici ; elle redeviendra nécessaire le jour où une conversion sera
   voulue.
 
-### PR 4 — le calendrier des publications, ou son abandon
+### PR 4 — le calendrier des publications — **ABANDONNÉE le 2026-09-14**
+
+La décision, son motif et **ses conditions de réouverture** :
+`docs/watchlist-bilan.md`. Ce qui suit est ce que la PR 1 en disait, conservé
+parce que c'est le raisonnement qui a mené à l'abandon.
 
 **3,75 s pour 25 titres, pour une seule colonne** — 8,5× le panier des six
 colonnes de la PR 1. En production le chemin n'est pas celui mesuré : Finnhub

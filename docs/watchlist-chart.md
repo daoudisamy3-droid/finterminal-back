@@ -239,5 +239,5 @@ premier jour.
 - **Aucune écriture en production.** La fixture `^GSPC` a été prise **à la
   source** par `scripts/extract_watchlist_fixtures`, qui ne touche ni Postgres
   ni un endpoint.
-- **Aucun calendrier des publications** — c'est la PR 4, et son abandon reste
-  une issue valide.
+- **Aucun calendrier des publications** — c'était la PR 4. Elle est désormais
+  **abandonnée**, avec ses conditions de réouverture : `docs/watchlist-bilan.md`.

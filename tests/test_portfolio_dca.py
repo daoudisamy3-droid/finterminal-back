@@ -484,14 +484,27 @@ def test_a_zero_target_is_refused_because_nothing_could_miss_it():
 # --- 9. Contrôle négatif : rien d'existant n'a bougé -------------------------
 
 
-def test_summary_shape_version_is_untouched():
-    """La PR n'entre pas dans `/summary` : son contrat ne change pas.
+def test_the_dca_version_is_INDEPENDENT_of_the_summary_one():
+    """La PR DCA n'entre pas dans `/summary` : deux versions, jamais liées.
 
-    Endpoint dédié précisément pour ça — aucun consommateur existant à relire.
+    Ce test épinglait `SUMMARY_SHAPE_VERSION == "v9"`, et l'épingle a fait
+    exactement ce qu'une épingle littérale finit toujours par faire : elle est
+    tombée sur un bump de `/summary` qui n'avait rien à voir avec le DCA
+    (`cash_eur` servi, v10). Elle mesurait le NUMÉRO au lieu de l'intention.
+
+    L'intention est que les deux payloads portent des constantes distinctes :
+    `/dca` peut bouger sans relire `/summary`, et l'inverse. C'est ça qui est
+    vérifié ici, et c'est vrai à tous les numéros.
     """
+    from app.services.portfolio_dca import SHAPE_VERSION
     from app.services.portfolio_service import SUMMARY_SHAPE_VERSION
 
-    assert SUMMARY_SHAPE_VERSION == "v9"
+    assert SHAPE_VERSION is not SUMMARY_SHAPE_VERSION
+    assert compute_dca(DEPOSITS, TARGET, TODAY)["shape_version"] == SHAPE_VERSION
+    # Et le payload DCA ne sert PAS la version de l'autre endpoint.
+    assert compute_dca(DEPOSITS, TARGET, TODAY)["shape_version"] != (
+        SUMMARY_SHAPE_VERSION
+    )
 
 
 def test_the_dca_payload_carries_its_own_shape_version():

@@ -1,16 +1,27 @@
-"""Solde de liquidités : calculé, chiffré, servi `null` — et le chiffrage de
-la question que Daoudi doit trancher.
+"""Solde de liquidités — L'ÉTAT DE 2026-08-22, gardé comme mesure d'archive.
+
+**Ce fichier ne décrit plus le comportement courant.** Il mesure une fixture
+DATÉE — les 26 transactions du 2026-08-22 — à une époque où les retraits
+n'avaient aucun type et où `cash_eur` était servi `null` par construction.
+
+Il est conservé, et pas par nostalgie : ces chiffres sont ceux que citent
+`docs/phase0/retrait-multidevise.md` et les commentaires du module. Les
+supprimer rendrait ces renvois invérifiables. Le comportement SERVI, lui, est
+vérifié par `tests/test_portfolio_cash_served.py` sur les 46 transactions
+rapprochées avec le relevé.
+
+Ce qui a changé depuis, et que ce fichier ne teste donc plus : la garde
+`UNREPRESENTABLE_MOVEMENTS` a été SUPPRIMÉE (pas vidée), les retraits sont
+soustraits des poches, et `cash_eur` est servi. Cf. `docs/cash-served.md`.
+
+Le test qui compte ici reste
+`test_a_withdrawal_type_would_move_the_number_the_WRONG_WAY` : il chiffre
+pourquoi la PR #84 a livré un retrait INERTE, et donc pourquoi cette PR-ci
+n'était pas faisable avant le rapprochement du relevé.
 
 Le §13.7 mesurait **−144,77 €** faute de tout versement saisi, et concluait :
 servir `null` avec sa raison, jamais un négatif. Cinq versements ont été saisis
-depuis. Le solde reste faux, **et plus mal qu'avant** — c'est ce que ce fichier
-mesure.
-
-Le test qui compte n'est pas celui qui vérifie `cash_eur is None`. C'est
-`test_a_withdrawal_type_would_move_the_number_the_WRONG_WAY` : la question posée
-était « un type `WITHDRAWAL` devient-il nécessaire ? », et la réponse mesurée
-est **oui, mais il n'y suffirait pas et éloignerait d'abord le calcul de la
-réalité**.
+depuis, et à cette date le solde restait faux — **plus mal qu'avant**.
 """
 
 from __future__ import annotations
@@ -23,8 +34,7 @@ from typing import Any
 
 from app.services.portfolio_cash import (
     REASON_FX_UNKNOWN,
-    REASON_UNREPRESENTABLE,
-    UNREPRESENTABLE_MOVEMENTS,
+    REASON_NEGATIVE,
     compute_cash,
 )
 from app.services.portfolio_service import PortfolioService
@@ -145,38 +155,30 @@ def test_the_pockets_are_never_converted():
     assert abs(naive - computed) > 2.0
 
 
-# --- La porte : `null` par construction, et ce qui la lèvera ----------------
+# --- Ce livre DATÉ retombe sur la garde du négatif -------------------------
 
 
-def test_the_balance_stays_null_while_movements_are_unrepresentable():
-    out = compute_cash(transactions())
-    assert out["cash_eur"] is None
-    assert out["cash_unavailable_reason"] == REASON_UNREPRESENTABLE
-    assert out["cash_diagnostics"]["unrepresentable_movements"] == [
-        "WITHDRAWAL",
-        "CURRENCY_CONVERSION",
-    ]
+def test_this_dated_book_is_refused_by_the_NEGATIVE_guard():
+    """La garde qui a remplacé l'autre, et qui attrape le même livre.
 
+    `UNREPRESENTABLE_MOVEMENTS` fermait la porte par DÉCLARATION : un tuple
+    non vide disait « des mouvements manquent ». Elle a été supprimée quand les
+    mouvements ont cessé de manquer.
 
-def test_the_gate_is_the_constant_and_not_a_hardcoded_none():
-    """Vider `UNREPRESENTABLE_MOVEMENTS` DOIT suffire à ouvrir la porte.
+    Ce livre-ci, lui, manque toujours des mouvements — c'est un extrait au
+    2026-08-22, sans aucun retrait ni aucune des entrées USD saisies depuis. Il
+    est donc refusé quand même, et par la garde qui MESURE au lieu de
+    déclarer : la poche USD est profondément négative, donc le solde l'est, et
+    on ne dépense pas des dollars qu'on n'a pas.
 
-    C'est ce qui empêche la garde de rester fermée par oubli le jour où les
-    deux types existeront — et de se rouvrir par mégarde avant.
+    C'est le meilleur argument pour la suppression du tuple : le filet qui
+    reste est celui qui prouve quelque chose.
     """
-    import app.services.portfolio_cash as module
-
-    assert UNREPRESENTABLE_MOVEMENTS  # fermée aujourd'hui
-    original = module.UNREPRESENTABLE_MOVEMENTS
-    try:
-        module.UNREPRESENTABLE_MOVEMENTS = ()
-        out = module.compute_cash(transactions())
-        # Le solde devient servi... et il est NÉGATIF, donc il retombe sur la
-        # seconde garde. Deux filets indépendants, pas un seul.
-        assert out["cash_eur"] is None
-        assert out["cash_unavailable_reason"] == "negative_computed_balance"
-    finally:
-        module.UNREPRESENTABLE_MOVEMENTS = original
+    out = compute_cash(transactions(), usd_to_eur=1.0 / SPOT_EURUSD)
+    assert out["cash_eur"] is None
+    assert out["cash_unavailable_reason"] == REASON_NEGATIVE
+    # Et il n'y a plus de tuple à consulter.
+    assert "unrepresentable_movements" not in out["cash_diagnostics"]
 
 
 def test_a_positive_balance_is_served_only_when_the_gate_is_open():
@@ -199,14 +201,9 @@ def test_a_positive_balance_is_served_only_when_the_gate_is_open():
             "currency": "EUR", "fees": 1.0, "fx_rate_to_eur": 1.0,
         },
     ]
-    original = module.UNREPRESENTABLE_MOVEMENTS
-    try:
-        module.UNREPRESENTABLE_MOVEMENTS = ()
-        out = module.compute_cash(txs)
-        assert out["cash_unavailable_reason"] is None
-        assert round(out["cash_eur"], 2) == 399.00
-    finally:
-        module.UNREPRESENTABLE_MOVEMENTS = original
+    out = module.compute_cash(txs, usd_to_eur=1.0 / SPOT_EURUSD)
+    assert out["cash_unavailable_reason"] is None
+    assert round(out["cash_eur"], 2) == 399.00
 
 
 def test_no_deposit_at_all_is_its_own_reason():
@@ -215,17 +212,12 @@ def test_no_deposit_at_all_is_its_own_reason():
     import app.services.portfolio_cash as module
 
     txs = [t for t in transactions() if t["transaction_type"] != "DEPOSIT"]
-    original = module.UNREPRESENTABLE_MOVEMENTS
-    try:
-        module.UNREPRESENTABLE_MOVEMENTS = ()
-        out = module.compute_cash(txs)
-        assert out["cash_eur"] is None
-        assert out["cash_unavailable_reason"] == "no_deposit_recorded"
-        # Et le chiffre qu'on ne sert pas est bien celui du §13.7, recalculé
-        # sur 21 transactions au lieu de 15.
-        assert out["cash_diagnostics"]["computed_eur"] < -180.0
-    finally:
-        module.UNREPRESENTABLE_MOVEMENTS = original
+    out = module.compute_cash(txs, usd_to_eur=1.0 / SPOT_EURUSD)
+    assert out["cash_eur"] is None
+    assert out["cash_unavailable_reason"] == "no_deposit_recorded"
+    # Et le chiffre qu'on ne sert pas est bien celui du §13.7, recalculé
+    # sur 21 transactions au lieu de 15.
+    assert out["cash_diagnostics"]["computed_eur"] < -180.0
 
 
 def test_an_unknown_fx_rate_nulls_the_diagnostics_too():
@@ -241,32 +233,24 @@ def test_an_unknown_fx_rate_nulls_the_diagnostics_too():
     for t in broken:
         if t["id"] == 16:
             t["fx_rate_to_eur"] = None
-    original = module.UNREPRESENTABLE_MOVEMENTS
-    try:
-        module.UNREPRESENTABLE_MOVEMENTS = ()
-        out = module.compute_cash(broken)
-        assert out["cash_unavailable_reason"] == REASON_FX_UNKNOWN
-        assert out["cash_diagnostics"]["computed_eur"] is None
-        assert out["cash_diagnostics"]["purchases_eur"] is None
-        # Les poches survivent : aucune conversion, donc aucun taux nécessaire.
-        assert round(out["cash_diagnostics"]["pockets_native"]["USD"], 2) == -64.62
-    finally:
-        module.UNREPRESENTABLE_MOVEMENTS = original
+    # Le SPOT est retiré, et c'est lui qui gouverne désormais `fx_unknown` :
+    # la raison porte sur la conversion du SOLDE, pas sur celle d'une ligne.
+    out = module.compute_cash(broken, usd_to_eur=None)
+    assert out["cash_unavailable_reason"] == REASON_FX_UNKNOWN
+    assert out["cash_diagnostics"]["computed_eur"] is None
+    assert out["cash_diagnostics"]["purchases_eur"] is None
+    # Les poches survivent : aucune conversion, donc aucun taux nécessaire.
+    assert round(out["cash_diagnostics"]["pockets_native"]["USD"], 2) == -64.62
 
 
 def test_an_empty_book_has_no_balance_and_no_crash():
     import app.services.portfolio_cash as module
 
-    original = module.UNREPRESENTABLE_MOVEMENTS
-    try:
-        module.UNREPRESENTABLE_MOVEMENTS = ()
-        out = module.compute_cash([])
-        assert out["cash_eur"] is None
-        assert out["cash_unavailable_reason"] == "no_deposit_recorded"
-        assert out["cash_diagnostics"]["computed_eur"] == 0.0
-        assert out["cash_diagnostics"]["pockets_native"] == {}
-    finally:
-        module.UNREPRESENTABLE_MOVEMENTS = original
+    out = module.compute_cash([], usd_to_eur=1.0 / SPOT_EURUSD)
+    assert out["cash_eur"] is None
+    assert out["cash_unavailable_reason"] == "no_deposit_recorded"
+    assert out["cash_diagnostics"]["computed_eur"] == 0.0
+    assert out["cash_diagnostics"]["pockets_native"] == {}
 
 
 # --- Le payload de `/summary` -----------------------------------------------
@@ -337,12 +321,18 @@ def _summary(txs=None) -> dict[str, Any]:
 
 
 def test_the_summary_serves_null_with_its_reason_and_the_number_beside_it():
+    """Sur ce livre daté, `null` reste la bonne réponse — pour une autre raison.
+
+    Le champ ne ment donc pas davantage qu'avant : ce qui a changé est la
+    nature de la garde, pas le contrat. `cash_unavailable_reason` a toujours
+    existé à côté du solde, et c'est lui que le front doit lire.
+    """
     totals = _summary()["totals"]
     assert totals["cash_eur"] is None
-    assert totals["cash_unavailable_reason"] == REASON_UNREPRESENTABLE
+    assert totals["cash_unavailable_reason"] == REASON_NEGATIVE
     assert round(totals["cash_diagnostics"]["computed_eur"], 2) == -9.18
     assert totals["cash_diagnostics"]["deposits_count"] == 5
-    assert "108,43" in totals["cash_diagnostics"]["note"]
+    assert totals["cash_diagnostics"]["withdrawals_count"] == 0
 
 
 def test_the_cash_never_enters_the_portfolio_totals():
@@ -359,6 +349,7 @@ def test_the_cash_never_enters_the_portfolio_totals():
 
 
 def test_the_shape_version_moves_with_the_shape():
-    # Le numéro sort du NOM du test : il a déjà bougé une fois depuis (v9,
-    # §8), et un nom qui porte une version oblige à renommer à chaque bump.
-    assert _summary()["shape_version"] == "v9"
+    # Le numéro sort du NOM du test : il a bougé deux fois depuis (v9 au §8,
+    # puis v10 quand `cash_eur` est passé de toujours-`null` à servi), et un
+    # nom qui porte une version oblige à renommer à chaque bump.
+    assert _summary()["shape_version"] == "v10"

@@ -20,23 +20,33 @@ et une faute de signe deviendrait indiscernable d'un versement.
 | 1 | `compute_positions` | **aucune position**, écarté AVANT le groupement | `test_a_withdrawal_creates_NO_position_at_all` |
 | 2 | `portfolio_cash_flows` / XIRR | **exclu**, comme `DEPOSIT` | `test_the_xirr_is_byte_identical_with_and_without_the_withdrawals` + `test_counting_the_withdrawal_in_the_xirr_would_move_the_rate` |
 | 3 | `compute_fee_summary` | **aucun ordre, aucun brut** | `test_a_withdrawal_is_not_an_order_and_carries_no_gross` |
-| 4 | `compute_cash` | **non soustrait**, et `cash_eur` reste `null` | `test_the_cash_components_are_untouched_by_a_withdrawal` + `test_subtracting_the_withdrawals_would_move_the_balance_AWAY_from_reality` |
+| 4 | `compute_cash` | **SOUSTRAIT de la poche**, symétrique du versement | `test_a_withdrawal_is_subtracted_from_its_own_pocket` + `test_the_pocket_is_the_only_place_a_withdrawal_lands` |
 | 5 | `compute_dca` | **inchangé** : un retrait n'est pas un versement | `test_the_dca_cadence_is_unchanged_by_a_withdrawal` |
 | 6 | `build_history` | **aucun effet** sur la courbe | `test_a_withdrawal_adds_no_line_to_the_value_curve` |
 | 7 | splits / dividendes | **jamais envoyé à yfinance** | `test_the_withdrawal_ticker_never_reaches_a_market_data_source` |
 
-Les deux qui ignorent « en silence » sont le **2** et le **4**. Pour eux, un
-test qui constate qu'ils n'explosent pas ne prouverait rien : chacun porte donc
-**deux** tests — l'un montrant que le chiffre servi est inchangé, l'autre
-chiffrant ce que compter le retrait ferait, pour que l'exclusion soit un choix
-mesuré et non un accident de formulation.
+Le **2** ignore « en silence », et pour lui un test qui constate qu'il
+n'explose pas ne prouverait rien : il porte donc **deux** tests — l'un montrant
+que le taux servi est inchangé, l'autre chiffrant ce que compter le retrait
+ferait, pour que l'exclusion soit un choix mesuré et non un accident de
+formulation.
 
-## Ce qui n'est PAS ici
+## CE QUI A CHANGÉ DEPUIS — le consommateur 4 n'ignore plus
 
-La **conversion de devise** (EUR↔USD interne au courtier) reste hors périmètre
-— c'est le terme DOMINANT de l'écart de cash (~219 $ contre 52,53 € pour les
-retraits), et un chantier à lui seul. `CURRENCY_CONVERSION` reste donc dans
-`UNREPRESENTABLE_MOVEMENTS`, et `cash_eur` reste `null`.
+Cette PR-là livrait un retrait **enregistré et INERTE** : `compute_cash` ne le
+soustrayait pas des poches. C'était délibéré et chiffré — le soustraire seul
+faisait passer le solde de −9,18 € à −61,71 € contre +99,25 € réels, donc
+l'ÉLOIGNAIT de la réalité, parce qu'il manquait encore des entrées en dollars.
+
+Le relevé du courtier a levé cette condition : toutes les conversions se font
+sur le compte PERSONNEL, hors courtage, donc une conversion se lit comme une
+paire retrait/versement de types existants. Les 46 transactions sont
+rapprochées, **les retraits sont soustraits des poches**, et `cash_eur` est
+servi. Il n'y aura pas de type `CURRENCY_CONVERSION` — cf. `docs/cash-served.md`
+et `tests/test_portfolio_cash_served.py`.
+
+Ce fichier garde donc ce qui n'a pas bougé : la validation du type, la règle de
+signe, et la neutralité des six autres consommateurs.
 """
 
 from __future__ import annotations
@@ -56,11 +66,7 @@ from app.routes.portfolio import (
     TransactionIn,
     TransactionRestoreIn,
 )
-from app.services.portfolio_cash import (
-    REASON_UNREPRESENTABLE,
-    UNREPRESENTABLE_MOVEMENTS,
-    compute_cash,
-)
+from app.services.portfolio_cash import compute_cash
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import (
     compute_fee_summary,
@@ -459,78 +465,76 @@ def test_a_withdrawal_is_not_an_order_and_carries_no_gross() -> None:
 
 
 # =============================================================================
-# 6. CONSOMMATEUR 4 — cash : non soustrait EN SILENCE, et c'est CORRECT
+# 6. CONSOMMATEUR 4 — cash : SOUSTRAIT de sa poche, symétrique du versement
+#    (il ne l'était pas dans cette PR-là ; cf. le docstring du fichier)
 # =============================================================================
 
 
-def test_the_cash_components_are_untouched_by_a_withdrawal() -> None:
-    """Aucune composante ne bouge, aucune poche ne bouge.
+def test_a_withdrawal_is_subtracted_from_its_own_pocket() -> None:
+    """Symétrique du versement, et c'est la poche NATIVE qui le reçoit.
 
-    C'est la garantie qui compte : un retrait saisi ne peut pas modifier en
-    catimini un chiffre servi. Il est ENREGISTRÉ comme un fait ; il n'est pas
-    encore consommé par le solde.
+    Un retrait en dollars sort de la poche dollar, pas d'un total converti :
+    convertir avant de soustraire ferait dépendre le solde d'un taux là où le
+    courtier a bougé un montant natif.
     """
-    base = compute_cash(transactions())
-    with_w = compute_cash(book_with_withdrawals())
-    assert with_w == base
-    # Et les composantes restent celles mesurées en Phase 0.
-    diag = with_w["cash_diagnostics"]
-    assert diag["deposits_count"] == 5
-    assert round(diag["computed_eur"], 2) == -9.18
-
-
-def test_the_balance_is_still_null_because_the_CONVERSION_is_still_missing() -> None:
-    """Le retrait existe maintenant ; la conversion de devise, non.
-
-    `UNREPRESENTABLE_MOVEMENTS` **est la porte**. Ajouter le type retrait ne
-    l'ouvre pas : `CURRENCY_CONVERSION` y reste, et c'est le terme DOMINANT.
-    Ce test verrouille l'entrelacement pour que la porte ne s'ouvre pas par
-    mégarde le jour où quelqu'un retirera `WITHDRAWAL` de ce tuple sans avoir
-    câblé la soustraction dans `compute_cash`.
-    """
-    out = compute_cash(book_with_withdrawals())
-    assert out["cash_eur"] is None
-    assert out["cash_unavailable_reason"] == REASON_UNREPRESENTABLE
-    assert "CURRENCY_CONVERSION" in UNREPRESENTABLE_MOVEMENTS
-    assert out["cash_diagnostics"]["unrepresentable_movements"] == list(
-        UNREPRESENTABLE_MOVEMENTS
-    )
-
-
-def test_subtracting_the_withdrawals_would_move_the_balance_AWAY_from_reality() -> None:
-    """Pourquoi ne pas soustraire est CORRECT aujourd'hui, et chiffré.
-
-    C'est la contre-intuition mesurée en Phase 0 : les retraits sont des
-    sorties, donc les compter fait passer le solde calculé de −9,18 € à
-    −61,71 €, et l'écart avec le relevé réel (+99,25 €) de −108,43 € à
-    −160,96 €. Le solde s'ÉLOIGNE.
-
-    La raison est que le terme dominant manque encore : ~219 $ d'entrées non
-    enregistrées sur la seule poche USD, contre 52,53 € de retraits. Soustraire
-    la petite moitié d'un écart en laissant la grande produirait un chiffre
-    PLUS faux dans un champ qui s'appelle « solde ».
-    """
-    computed = compute_cash(book_with_withdrawals())["cash_diagnostics"][
-        "computed_eur"
+    base = compute_cash(transactions())["cash_diagnostics"]["pockets_native"]
+    avec = compute_cash(book_with_withdrawals())["cash_diagnostics"][
+        "pockets_native"
     ]
+    assert round(base["EUR"] - avec["EUR"], 2) == WITHDRAWAL_EUR_AMOUNT
+    assert round(base["USD"] - avec["USD"], 2) == WITHDRAWAL_USD_AMOUNT
+
+
+def test_the_pocket_is_the_only_place_a_withdrawal_lands() -> None:
+    """Il entre dans les poches et dans SA composante — nulle part ailleurs.
+
+    `deposits_count` en particulier ne doit pas bouger : un retrait n'est pas
+    un versement, et c'est ce compteur que la cadence DCA regarde.
+    """
+    base = compute_cash(transactions())["cash_diagnostics"]
+    avec = compute_cash(book_with_withdrawals())["cash_diagnostics"]
+
+    assert avec["deposits_count"] == base["deposits_count"] == 5
+    assert avec["withdrawals_count"] == 2
+    assert base["withdrawals_count"] == 0
+    # Les trois autres composantes sont intactes : un retrait n'achète, ne
+    # vend et ne détache rien.
+    for terme in ("purchases_eur", "sales_eur", "dividends_eur", "deposits_eur"):
+        assert avec[terme] == base[terme], terme
+    # Et il pèse son propre montant, converti au taux de SA ligne.
+    attendu = WITHDRAWAL_EUR_AMOUNT + WITHDRAWAL_USD_AMOUNT * WITHDRAWAL_USD_FX
+    assert abs(avec["withdrawals_eur"] - attendu) < 1e-9
+
+
+def test_counting_a_withdrawal_was_the_RIGHT_move_only_once_the_book_was_whole() -> None:
+    """La contre-intuition de la PR #84, et pourquoi elle a cessé de valoir.
+
+    Mesuré alors, sur ce livre de 26 lignes : soustraire les deux retraits du
+    16/07 faisait passer le calculé de −9,18 € à −61,71 €, et l'écart au relevé
+    réel (+99,25 €) de −108,43 € à −160,97 €. Le solde s'ÉLOIGNAIT — non parce
+    que la soustraction était fausse, mais parce que **des entrées manquaient
+    encore**, et qu'en soustraire la moitié aggravait le total.
+
+    Ce test garde la mesure, parce qu'elle explique une décision qu'on pourrait
+    sinon prendre pour une hésitation. Le livre complet, lui, tombe sur
+    130,00 € de poche EUR et un zéro mesuré en dollars : c'est
+    `tests/test_portfolio_cash_served.py` qui le vérifie.
+    """
+    diag = compute_cash(transactions())["cash_diagnostics"]
+    computed = diag["computed_eur"]
     real_eur = 115.91 / 1.167815  # relevé Revolut du 2026-08-22, spot du jour
 
     withdrawn_eur = sum(
         w["net_cash_flow"] * w["fx_rate_to_eur"] for w in REAL_WITHDRAWALS
     )
-    assert round(withdrawn_eur, 2) == 52.54  # 18,83 + 33,71
+    assert round(withdrawn_eur, 2) == 52.54
 
     if_subtracted = computed - withdrawn_eur
-    # Les chiffres de la Phase 0, retrouvés. L'écart part de −108,43 € et
-    # s'aggrave à −160,97 €.
-    #
-    # Le rapport écrit −160,96 : il sommait les deux équivalents euro DÉJÀ
-    # arrondis (−18,83 et −33,70), là où ce test convertit le montant natif
-    # par son taux (38,65 × 1/1,14666 = 33,7066). Un centime, et il est du bon
-    # côté — c'est le calcul de la ligne, pas celui du tableau.
+    assert round(computed, 2) == -9.18
     assert round(if_subtracted, 2) == -61.71
     assert round(computed - real_eur, 2) == -108.43
     assert round(if_subtracted - real_eur, 2) == -160.97
+    # Le solde s'éloignait — sur ce livre-là, et seulement sur lui.
     assert abs(if_subtracted - real_eur) > abs(computed - real_eur)
 
 

@@ -755,7 +755,9 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 
 
 def test_the_shape_version_keeps_moving_with_the_shape():
-    assert _summary()["shape_version"] == "v9"
+    # Le nom dit le contrat : ce test SUIT le numéro. v10 depuis que
+    # `cash_eur` est servi au lieu d'être toujours `null`.
+    assert _summary()["shape_version"] == "v10"
 
 
 # --- §8 : le XIRR se date des PRIX, jamais du calendrier ---------------------

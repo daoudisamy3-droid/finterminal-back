@@ -108,7 +108,18 @@ logger = logging.getLogger(__name__)
 # `xirr_valuation_date` change de RÈGLE sans changer de type : c'est désormais
 # la date des prix servis, plus celle du calendrier. Changement de contrat, pas
 # simple ajout — d'où le bump. Voir §8 de `bloc_c_corrections.md`.
-SUMMARY_SHAPE_VERSION = "v9"
+# v10 : `cash_eur` passe de TOUJOURS `null` à une valeur servie, et c'est le
+# changement de contrat le plus net depuis le v7 — symétrique de lui, même :
+# un consommateur qui testait `cash_eur === null` pour afficher « non
+# représentable » doit désormais tester `cash_unavailable_reason`. Disparaissent
+# avec lui `cash_diagnostics.unrepresentable_movements` et la raison
+# `unrepresentable_movements` ; apparaissent `withdrawals_eur`,
+# `withdrawals_count` et `spot_usd_to_eur`. Et rappel, puisque le bump invite à
+# le croire : cette version n'entre dans AUCUNE clé de cache, le payload est
+# reconstruit à chaque appel, le bump est DOCUMENTAIRE. Ce qui protège le front
+# ici n'est pas un numéro, c'est que le champ `cash_unavailable_reason` ait
+# toujours existé à côté du solde.
+SUMMARY_SHAPE_VERSION = "v10"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -1183,11 +1194,20 @@ class PortfolioService:
         # rien. Il reste lisible ligne par ligne dans `dividends_status`.
         _ = STATUS_NONE_DETACHED
 
-        # Liquidités : CALCULÉES, chiffrées, et servies `null`. Le calcul n'est
-        # pas là pour être affiché — il est là pour que l'écart avec le relevé
-        # réel soit mesurable au lieu d'être soupçonné. Mesuré au 2026-08-22 :
-        # -9,18 € calculés contre 99,25 € réellement en compte.
-        totals.update(compute_cash(transactions))
+        # Liquidités : calculées par poche de devise, et désormais SERVIES.
+        #
+        # Le solde était `null` par construction tant que des mouvements réels
+        # n'avaient aucun type pour les porter. Les 46 transactions sont
+        # maintenant rapprochées ligne à ligne avec le relevé du courtier, et
+        # la garde n'a plus d'objet — cf. le docstring de `portfolio_cash` et
+        # `docs/cash-served.md`. Mesuré au 2026-09-13 : poche EUR 130,00,
+        # poche USD +0,0114 (un zéro mesuré), `cash_eur` 130,01 €.
+        #
+        # Le spot est INJECTÉ, et c'est `usd_to_eur_now` — exactement celui que
+        # ce payload sert en `fx_rate_eurusd`, daté par `fx_as_of`. Un second
+        # appel de change ici servirait deux taux différents dans le même
+        # payload, à quelques secondes d'écart et sans que rien ne le dise.
+        totals.update(compute_cash(transactions, usd_to_eur=usd_to_eur_now))
 
         totals["currency_exposure"] = compute_currency_exposure(open_positions)
         totals["concentration"] = compute_concentration(open_positions)

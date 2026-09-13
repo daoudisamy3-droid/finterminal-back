@@ -114,17 +114,31 @@ Avant le déploiement : **404**, la route n'existe pas. Après : **200**, avec
 `items: []` et `total: 0`.
 
 **Ce que ça dit du dépôt, au-delà de cette PR.** Sur un poste dont
-`DATABASE_URL` désigne la production, `pytest` émet du DDL sur la production —
-`create_all` toujours, et `_migrate_empty` supprimerait `transactions` si elle
-était vide. Le garde-fou de `tests/db_guard.py` protège le schéma de test ; il
-ne protège pas le lifespan, que six modules démarrent. C'est un défaut réel,
-antérieur à ce chantier, et il n'est pas corrigé ici : il déborde le périmètre
-fermé de cette PR. En attendant, la suite complète se lance en pointant
-`DATABASE_URL` sur une base jetable :
+`DATABASE_URL` désigne la production, `pytest` émettait du DDL sur la
+production — `create_all` toujours, et `_migrate_empty` supprimerait
+`transactions` si elle était vide. Le garde-fou de `tests/db_guard.py` protège
+le schéma de test ; il ne protégeait pas le lifespan, que **cinq modules
+démarrent, en six points d'appel** (recomptage de la Phase 0 :
+`docs/phase0/lifespan-ddl-guard.md` §1.1 — ce document écrivait « six modules »,
+qui comptait les points d'appel).
+
+**Ce défaut est corrigé depuis la PR #91**, hors du périmètre fermé de
+celle-ci : `tests/conftest.py` réécrit désormais `DATABASE_URL` avant tout
+import applicatif, et `init_db` est neutralisé pour toute la session. Vérifié
+de bout en bout — la suite tourne sur un poste branché sur la production sans
+que celle-ci reçoive le moindre ordre, instantané avant/après identique.
+Décision et limites : **`docs/test-db-guard.md`**.
+
+Lancer la suite ne demande donc plus aucune précaution particulière :
 
 ```bash
-export DATABASE_URL="postgresql://postgres:test@127.0.0.1:5433/postgres"
-export TEST_DATABASE_URL="$DATABASE_URL"
+python -m pytest                      # la production est injoignable
+```
+
+Et pour la couverture complète, avec un Postgres jetable :
+
+```bash
+export TEST_DATABASE_URL="postgresql://postgres:test@localhost:5433/postgres"
 python -m pytest
 ```
 

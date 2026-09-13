@@ -111,6 +111,21 @@ def register(server: FastMCP) -> None:
         `portfolio_risk` prend le fixing ECB. Mesuré le même jour sur le même
         portefeuille : 1,1693 contre 1,1576, soit 1,01 % d'écart. Ce n'est pas
         une incohérence, ce sont deux questions différentes.
+
+        `totals.sector_exposure` est une EXPOSITION pondérée par la VALEUR, sur
+        la même base que `weight` et `concentration` — à ne pas confondre avec
+        la composition de `watchlist`, qui compte des titres. Les trois axes
+        (devise, ligne, secteur) découpent le MÊME euro et ne s'additionnent
+        pas. La part `unknown` reste dans le dénominateur et n'est JAMAIS
+        répartie sur les autres secteurs : `unknown.pct: 0.0` est une mesure,
+        pas une absence, et `unknown.tickers` nomme les lignes concernées.
+
+        AUCUN VERDICT SECTORIEL. La classification vient de FinanceDatabase,
+        approximée par la communauté et datée : elle n'entre dans aucun signal,
+        aucun calcul de risque, aucune décision. Un secteur à 43,90 % est un
+        constat, jamais un « portefeuille trop exposé ». Et aucun HHI sectoriel
+        n'est servi — le seul HHI du payload est celui des LIGNES, qui compte
+        deux cotations du même émetteur comme deux positions.
         """
         return await relay_get("/api/v1/portfolio/summary")
 
@@ -328,6 +343,17 @@ def register(server: FastMCP) -> None:
 
         `count` et `total` diffèrent quand le plafond `max_symbols` a tronqué,
         et c'est la SEULE façon de voir la troncature.
+
+        `sector` est servi PAR LIGNE et n'est jamais agrégé ici : une liste de
+        veille est une COMPOSITION — elle compte des titres — et n'a aucune
+        EXPOSITION, faute d'argent derrière. L'exposition sectorielle pondérée
+        par la valeur se lit dans `portfolio_summary`, et les deux ne se
+        comparent pas. `sector: null` sur une ligne `in_universe: true` est un
+        titre NON CLASSÉ, pas un titre inconnu : il se compte dans une part
+        « inconnu » et ne se répartit jamais sur les autres. Mesuré, cette part
+        vaut 1 titre sur 8. La classification est communautaire et datée par
+        `sector_classification.snapshot_date` ; elle n'alimente aucun signal et
+        ne produit aucun verdict.
 
         200 avec `items: []` et `total: 0` quand la watchlist est vide — jamais
         404 : c'est l'état du premier jour, pas une ressource absente.

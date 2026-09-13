@@ -20,6 +20,31 @@ from app.db.models import Universe
 # Nom de source remonté dans toutes les réponses de la couche universe.
 UNIVERSE_SOURCE = "financedatabase"
 
+# Taxonomie de `universe.sector`, NOMMÉE dans les payloads plutôt que devinée.
+# GICS niveau 1, onze valeurs, toutes présentes dans l'univers — mesuré sur
+# 112 671 lignes, 91,8 % couvertes (`docs/sector-exposure.md` §1). Un lecteur
+# qui l'ignore croirait lire un GICS sous licence ; c'est une classification
+# approximée par la communauté, datée par `snapshot_date`, et qui n'entre dans
+# AUCUN calcul financier ni dans aucun signal — la ligne que le docstring de
+# `Universe` trace déjà.
+SECTOR_TAXONOMY = "gics_sector_level_1"
+
+
+def clean_sector(raw: Any) -> str | None:
+    """Le secteur d'une ligne d'univers, ou `None` — jamais une chaîne vide.
+
+    `null` ≠ `""` dans les deux sens. L'univers du 2026-09-06 n'en porte AUCUNE
+    (vérifié : `sector IS NOT NULL AND btrim(sector) = ''` rend 0), et c'est
+    justement pourquoi la règle s'écrit maintenant : le jour où un
+    rafraîchissement en produirait une, elle tomberait dans « inconnu » au lieu
+    de fonder un douzième secteur sans nom, qui ne se filtre pas, ne se traduit
+    pas, et ne se corrige pas.
+    """
+    if not isinstance(raw, str):
+        return None
+    return raw.strip() or None
+
+
 # Origines possibles de snapshot_date, remontées telles quelles dans les réponses.
 SNAPSHOT_SOURCE_COMMIT = "github_commit"
 SNAPSHOT_SOURCE_RUN = "ingestion_run"

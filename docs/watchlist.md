@@ -347,6 +347,15 @@ une clôture et non un prix — cf. §3.1.
 
 ## 5. Ce qui est renvoyé aux PR suivantes
 
+### Livré depuis — le secteur
+
+`sector` est servi **par ligne** depuis `feat/sector-exposure`, tiré de la
+ligne d'univers déjà chargée, pour **zéro requête et zéro appel de plus**.
+La watchlist n'en sert AUCUN agrégat : elle porte une **composition** — des
+comptes de titres — quand `/portfolio/summary` porte une **exposition**
+pondérée par la valeur. Les décisions, la part « inconnu » et ce que le front
+doit implémenter sont dans `docs/sector-exposure.md`.
+
 ### PR 2 — les colonnes payantes
 
 | colonne | coût mesuré à 25 titres | TTL |
@@ -419,6 +428,7 @@ si l'usage réel de la watchlist le réclame.
 |---|---|---|
 | `tests/test_watchlist.py` | les six colonnes, les deux règles de couverture, `null` ≠ 0 dans les deux sens, le contrat de chargement, TTL et clé de cache | aucune |
 | `tests/test_watchlist_endpoints.py` | ajout, doublon refusé, retrait, retrait d'un absent, liste vide, les six colonnes servies par la route, la ligne muette | **`TEST_DATABASE_URL`** (Postgres jetable) |
+| `tests/test_sector_exposure.py` | le champ `sector`, la composition à 12,5 % d'inconnu, et la preuve par comptage que le champ ne coûte ni requête ni appel | aucune |
 
 Les fixtures sont **réelles** et extraites par
 `python -m scripts.extract_watchlist_fixtures`. Aucune série n'a été tronquée à

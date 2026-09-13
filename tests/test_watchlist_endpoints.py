@@ -72,15 +72,20 @@ def rows_of(symbol: str) -> list[dict[str, Any]]:
 # Trois lignes d'univers réelles, recopiées de `universe` en production le
 # 2026-09-13. `AIXA.DE` porte la forme que l'univers connaît ; `AIXA`, la forme
 # portefeuille, n'y est PAS — et c'est le fait que le dernier test vérifie.
+#
+# `sector` porte la taxonomie RÉELLE de l'univers, GICS niveau 1 : « Information
+# Technology », pas « Technology ». Les deux lignes concernées portaient la
+# forme courte, invisible tant que le champ n'était pas servi, et un piège dès
+# qu'un test viendrait s'appuyer dessus.
 UNIVERSE_ROWS = [
     dict(symbol="EOG", name="EOG Resources, Inc.", sector="Energy",
          industry="Oil & Gas E&P", country="United States", market_cap="Large Cap",
          exchange="NYQ", mic="XNYS", summary=None, delisted=False),
     dict(symbol="TTAN", name="ServiceTitan Inc. Class A Common Stock",
-         sector="Technology", industry="Software—Application",
+         sector="Information Technology", industry="Software—Application",
          country="United States", market_cap="Mid Cap", exchange="NMS",
          mic="XNAS", summary=None, delisted=False),
-    dict(symbol="AIXA.DE", name="AIXTRON SE", sector="Technology",
+    dict(symbol="AIXA.DE", name="AIXTRON SE", sector="Information Technology",
          industry="Semiconductor Equipment & Materials", country="Germany",
          market_cap="Small Cap", exchange="GER", mic="XETR", summary=None,
          delisted=False),

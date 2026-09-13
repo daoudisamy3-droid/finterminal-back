@@ -631,8 +631,32 @@ class _FakeDB:
     def scalars(self) -> "_FakeDB":
         return self
 
+    def mappings(self) -> "_NoUniverseRows":
+        """`/summary` lit aussi `universe.sector`, en UNE requête de plus.
+
+        Le double implémente donc les deux chemins de résultat : `.scalars()`
+        pour les transactions, `.mappings()` pour les secteurs. Un double qui
+        n'a pas les méthodes de ce qu'il remplace ferait passer les tests pour
+        une raison sans rapport avec ce qu'ils vérifient — la leçon déjà écrite
+        ici même sur `get_dividends`.
+        """
+        return _NoUniverseRows()
+
     def all(self) -> list[Any]:
         return [_Row(tx) for tx in self._txs]
+
+
+class _NoUniverseRows:
+    """Aucune ligne d'univers servie : le résumé sort 100 % « inconnu ».
+
+    C'est un état RÉEL et servi, pas une panne du double : un portefeuille dont
+    aucune ligne n'est classée obtient `by_sector: {}` et `unknown.pct: 1.0`.
+    Le bloc sectoriel lui-même est exercé sur des secteurs réels dans
+    `tests/test_sector_exposure.py` ; ici, il doit seulement ne rien casser.
+    """
+
+    def all(self) -> list[dict[str, Any]]:
+        return []
 
 
 class _Row:
@@ -755,9 +779,9 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 
 
 def test_the_shape_version_keeps_moving_with_the_shape():
-    # Le nom dit le contrat : ce test SUIT le numéro. v10 depuis que
-    # `cash_eur` est servi au lieu d'être toujours `null`.
-    assert _summary()["shape_version"] == "v10"
+    # Le nom dit le contrat : ce test SUIT le numéro. v11 depuis que `totals`
+    # porte `sector_exposure` à côté de `currency_exposure`.
+    assert _summary()["shape_version"] == "v11"
 
 
 # --- §8 : le XIRR se date des PRIX, jamais du calendrier ---------------------

@@ -42,16 +42,15 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-from sqlalchemy.pool import NullPool
+from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app import config
 from app.db.database import Base
-from app.db.database import engine as app_engine
 from app.db.models import OAuthAuthorizationCode, OAuthToken
 from app.mcp_server import MCP_PATH
 from app.middleware import SharedKeyMiddleware
 from app.services.oauth_provider import FinTerminalOAuthProvider
+from tests.db_guard import make_engine
 
 SCHEMA = "oauth_wiring_test"
 CLIENT_ID = "finterminal-connector-de-test"
@@ -68,14 +67,19 @@ def run(coro):
 
 
 def _engine():
-    if app_engine is None:
-        raise RuntimeError(
-            "DATABASE_URL absente : ces tests ont besoin d'un Postgres "
-            "(schéma isolé, la prod n'est pas touchée)"
-        )
-    return create_async_engine(app_engine.url, poolclass=NullPool).execution_options(
-        schema_translate_map={None: SCHEMA}
-    )
+    """Moteur de test, via le garde-fou PARTAGÉ de `tests/db_guard.py`.
+
+    Ce module faisait auparavant `create_async_engine(app_engine.url)` avec pour
+    seule garde `if app_engine is None: raise`. Autrement dit : il refusait
+    l'ABSENCE de base et acceptait la PRODUCTION sans broncher, alors qu'il y
+    exécute `CREATE SCHEMA` puis `DROP SCHEMA … CASCADE`. Mesuré en Phase 0 —
+    trois modules dans ce cas, deux seulement passaient par le garde-fou.
+
+    `make_engine` refuse un hôte de production, et SKIPPE proprement quand
+    aucune base jetable n'est disponible. Le skip est le comportement voulu : un
+    `raise` annoncerait une régression là où il manque seulement un Postgres.
+    """
+    return make_engine(SCHEMA)
 
 
 @pytest.fixture

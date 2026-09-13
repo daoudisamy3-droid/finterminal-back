@@ -307,6 +307,30 @@ Le cache ne collisionne pas : `auto_adjust=False` place la série sous
 
 ---
 
+## 4.5 Ce que l'endpoint coûte réellement — mesuré, pas estimé
+
+Mesuré le 2026-09-13 sur la vraie route, un Postgres jetable, le vrai
+`YFinanceService`, lignes `universe` réelles, et les 25 titres du chiffrage de
+Phase 0 :
+
+| titres | cache | temps | poids du payload |
+|---:|---|---:|---:|
+| 10 | **froid** (aucun) | **0,59 s** | 8,2 Ko |
+| 10 | chaud | **0,04 s** | 8,2 Ko |
+| 25 | **froid** (aucun) | **0,60 s** | 19,8 Ko |
+| 25 | chaud | **0,05 s** | 19,8 Ko |
+
+Les 25 lignes sont toutes cotées et toutes couvrent l'année — aucune n'est
+dégradée dans cette mesure. Le temps ne monte pas entre 10 et 25 parce que la
+fan-out est bornée à 8 en vol : la seconde vague recouvre la première.
+
+**À chaud, c'est 12 fois plus rapide.** En production Redis tient ce rôle avec
+le TTL `ohlcv_daily`, donc 24 h : un rechargement de page dans la journée ne
+paie aucun appel réseau. C'est aussi la raison pour laquelle `last_close` est
+une clôture et non un prix — cf. §3.1.
+
+---
+
 ## 5. Ce qui est renvoyé aux PR suivantes
 
 ### PR 2 — les colonnes payantes

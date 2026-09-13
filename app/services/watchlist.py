@@ -133,9 +133,21 @@ MONTH_LOOKBACK_DAYS = 30
 # très au-dessus des 291 jours de la plus longue fenêtre incomplète mesurée.
 MIN_SPAN_DAYS_FOR_ONE_YEAR = 350
 
-# Plafond de titres servis en une réponse. La Phase 0 a mesuré 0,44 s à 25
-# titres et l'a nommé « le plafond honnête d'une page ». Au-delà, ce n'est pas
-# le réseau qui cède, c'est la lecture.
+# Plafond DUR de titres servis en une réponse, et il ne faut pas le confondre
+# avec le plafond de lisibilité.
+#
+# La Phase 0 a nommé **25** « le plafond honnête d'une page » : c'est une
+# recommandation d'affichage, mesurée sur ce qu'un tableau reste capable de
+# montrer. Elle n'a pas sa place ici — tronquer à 25 déciderait à la place de
+# l'utilisateur de ce qu'il a le droit de suivre.
+#
+# 100 est autre chose : la borne au-delà de laquelle un seul appel déclencherait
+# une fan-out qu'on n'a pas mesurée. À 8 en vol et ~0,15 s par vague, 100 titres
+# tiennent en ~2 s ; sans borne, une watchlist de mille lignes ferait mille
+# appels sortants sur un seul `GET`.
+#
+# La troncature n'est jamais muette : `total` et `count` diffèrent, et le
+# payload porte `max_symbols`.
 WATCHLIST_MAX_SYMBOLS = 100
 
 # Bornage de la fan-out. **C'est une borne de CONCURRENCE, pas un limiteur de

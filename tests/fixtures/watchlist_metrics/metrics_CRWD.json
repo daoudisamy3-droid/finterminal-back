@@ -1,0 +1,58 @@
+{
+ "symbol": "CRWD",
+ "source": "yfinance",
+ "extracted_at": "2026-09-13T16:31:39+00:00",
+ "info_fields": [
+  "trailingPE",
+  "dividendYield",
+  "currency"
+ ],
+ "quote": {
+  "trailingPE": 5168.5005,
+  "dividendYield": null,
+  "currency": "USD"
+ },
+ "quote_error": null,
+ "volatility": {
+  "symbol": "CRWD",
+  "as_of": "2026-09-11",
+  "computed_at": "2026-09-13T16:31:43Z",
+  "currency": "USD",
+  "exchange_timezone": "America/New_York",
+  "shape_version": "v1",
+  "params": {
+   "lookback_period": "5y",
+   "return_type": "simple",
+   "scale": 100,
+   "annualization_factor": 252,
+   "min_sessions": 1000,
+   "horizon": "H+1",
+   "fx_converted": false
+  },
+  "coverage": {
+   "sessions": 1255,
+   "returns_used": 1254,
+   "first_session": "2021-09-13",
+   "last_session": "2026-09-11"
+  },
+  "garch": {
+   "volatility": {
+    "daily_pct": 3.9888274697948196,
+    "annualized_pct": 63.32067304692059
+   },
+   "omega": 0.9371746374715039,
+   "alpha": 0.06808863950798245,
+   "beta": 0.8460075192486418,
+   "persistence": 0.9140961587566243,
+   "mu": 0.2204832722423858,
+   "variance_h1": 15.910744583789743,
+   "last_shock_squared": 1.5264971311313502,
+   "last_variance": 17.5762419306305,
+   "unconditional_annualized_pct": 52.4329438430643,
+   "convergence_flag": 0,
+   "degraded_reason": null,
+   "sessions_used": 1254
+  }
+ },
+ "volatility_error": null
+}

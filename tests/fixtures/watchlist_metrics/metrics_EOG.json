@@ -1,0 +1,58 @@
+{
+ "symbol": "EOG",
+ "source": "yfinance",
+ "extracted_at": "2026-09-13T16:31:39+00:00",
+ "info_fields": [
+  "trailingPE",
+  "dividendYield",
+  "currency"
+ ],
+ "quote": {
+  "trailingPE": 11.467704,
+  "dividendYield": 2.77,
+  "currency": "USD"
+ },
+ "quote_error": null,
+ "volatility": {
+  "symbol": "EOG",
+  "as_of": "2026-09-11",
+  "computed_at": "2026-09-13T16:31:41Z",
+  "currency": "USD",
+  "exchange_timezone": "America/New_York",
+  "shape_version": "v1",
+  "params": {
+   "lookback_period": "5y",
+   "return_type": "simple",
+   "scale": 100,
+   "annualization_factor": 252,
+   "min_sessions": 1000,
+   "horizon": "H+1",
+   "fx_converted": false
+  },
+  "coverage": {
+   "sessions": 1255,
+   "returns_used": 1254,
+   "first_session": "2021-09-13",
+   "last_session": "2026-09-11"
+  },
+  "garch": {
+   "volatility": {
+    "daily_pct": 1.7848705297112037,
+    "annualized_pct": 28.333941264383807
+   },
+   "omega": 0.049212728232962806,
+   "alpha": 0.045891728689084095,
+   "beta": 0.9414249682496938,
+   "persistence": 0.9873166969387779,
+   "mu": 0.0697015390862324,
+   "variance_h1": 3.185762807831553,
+   "last_shock_squared": 0.018911936265815884,
+   "last_variance": 3.3307828917905,
+   "unconditional_annualized_pct": 31.269634606875314,
+   "convergence_flag": 0,
+   "degraded_reason": null,
+   "sessions_used": 1254
+  }
+ },
+ "volatility_error": null
+}

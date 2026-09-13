@@ -54,6 +54,7 @@ from app.services.watchlist import (
 from app.services.watchlist_metrics import build_payload as build_metrics_payload
 from app.services.watchlist_metrics import empty_metrics as empty_metrics_row
 from app.services.watchlist_metrics import load_metrics
+from app.services.watchlist_chart import BENCHMARK_KEY, MAX_SERIES, build_chart
 
 logger = logging.getLogger(__name__)
 
@@ -248,6 +249,68 @@ async def watchlist_metrics(
         for symbol in symbols
     ]
     return build_metrics_payload(rows, total=len(items))
+
+
+@router.get("/chart")
+async def watchlist_chart(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Les titres suivis et le S&P 500, en BASE 100 sur un an.
+
+    Forme DENSE : les dates une fois, puis un tableau aligné par série —
+    52,1 Ko contre 144,2 Ko pour la forme naïve à 25 séries, mesuré en Phase 0.
+
+    **La courbe du PORTEFEUILLE n'y est pas**, et c'est une décision mesurée :
+    rebasée base 100, elle afficherait +314 % venus des VERSEMENTS, une courbe
+    de valeur montant quand on verse. `/portfolio/benchmark` compare le
+    portefeuille correctement, flux pour flux.
+
+    **Aucune conversion de change** (`fx_converted: false`) : le rebasage est
+    en devise locale, donc deux courbes de devises différentes comparent deux
+    rendements locaux. Les convertir ajouterait la performance du change à
+    celle du titre.
+
+    Calendrier UNION avec report borné — mesuré, l'intersection perdrait 4,7 %
+    des séances sur des jours fériés non alignés. Les reports sont nommés série
+    par série (`carried_forward_dates`).
+
+    Une série qui ne couvre pas la fenêtre est servie AVEC CE QU'ELLE A, marquée
+    `partial`, et garde sa propre `base_date`. Elle ne disparaît pas et ne fait
+    pas échouer le graphe.
+
+    Plafond de 10 séries, indice non compris : au-delà ce n'est pas le
+    réseau qui cède, c'est la lecture. `total` et `count` diffèrent quand la
+    troncature a joué, et c'est la seule façon de la voir.
+
+    Coût : les séries des titres sont **exactement celles des six colonnes
+    gratuites**, même clé de cache — mesuré, 10 hits et 0 miss sur 10 titres.
+    Seul l'indice est un appel propre à ce graphe, 0,55 s à froid.
+
+    **200 avec `series: []` quand la watchlist est vide**, jamais 404.
+    """
+    items = await _read_items(db)
+    symbols = [item["symbol"] for item in items]
+    yfinance = getattr(request.app.state, "yfinance", None)
+
+    return await build_chart(
+        yfinance,
+        symbols,
+        load_series,
+        total=len(items),
+        benchmark_symbol=_benchmark_symbol(request),
+    )
+
+
+def _benchmark_symbol(request: Request) -> str:
+    """Le ticker Yahoo du S&P 500, LU dans le service plutôt que recopié.
+
+    `YFinanceService.YAHOO_INDICES` le déclare déjà. Écrire `"^GSPC"` ici en
+    ferait une seconde vérité, et le jour où la table changerait le graphe
+    tracerait un autre indice sous le même libellé.
+    """
+    from app.services.yfinance_service import YFinanceService
+
+    return YFinanceService.YAHOO_INDICES[BENCHMARK_KEY]
 
 
 @router.post("", status_code=201)

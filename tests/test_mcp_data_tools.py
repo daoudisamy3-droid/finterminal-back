@@ -39,16 +39,22 @@ def test_exactly_eighteen_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 18
+    assert len(tools) == 20
 
 
-def test_the_v1_scope_is_complete_at_forty_three_tools():
+def test_the_v1_scope_is_complete_at_forty_five_tools():
     """Le chiffre du §10 du rapport, atteint, puis avancé de quatre crans.
 
     43 GET, moins `/`, `/health`, `/ticker/{symbol}/all` et
     `/portfolio/transactions/{tx_id}` -> 39. Plus `/portfolio/history`,
     `/portfolio/benchmark` et `/portfolio/dca`, qui n'existaient pas quand le
-    périmètre a été arrêté : 42. Plus `/ticker/{symbol}/halal` : **43**.
+    périmètre a été arrêté : 42. Plus `/ticker/{symbol}/halal` : 43. Plus
+    `/portfolio/watchlist` et `/portfolio/watchlist/metrics` : **45**.
+
+    Les deux routes d'ÉCRITURE de la watchlist — `POST` et `DELETE` — n'y
+    entrent pas, et pour la même raison que `PUT /portfolio/dca/target` :
+    ajouter ou retirer un favori est un geste de l'utilisateur, pas d'un
+    agent.
 
     `/portfolio/dca/target` est un PUT et n'entre donc pas : le périmètre MCP
     est en lecture seule, et un agent ne fixe pas l'objectif d'épargne de
@@ -60,8 +66,8 @@ def test_the_v1_scope_is_complete_at_forty_three_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 43
-    assert len(set(names)) == 43, "deux outils portent le même nom"
+    assert len(names) == 45
+    assert len(set(names)) == 45, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

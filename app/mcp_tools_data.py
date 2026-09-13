@@ -77,7 +77,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 17 outils portefeuille, macro, marchés et screener."""
+    """Enregistre les 20 outils portefeuille, watchlist, macro, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -266,6 +266,120 @@ def register(server: FastMCP) -> None:
         deviné.
         """
         return await relay_get("/api/v1/portfolio/macro-context")
+
+    # --- Watchlist ----------------------------------------------------------
+    #
+    # DEUX outils, miroirs des deux endpoints, et jamais un seul qui les
+    # fusionnerait. Le motif complet est dans `docs/mcp-watchlist.md` ; en une
+    # phrase : **les deux endpoints ne portent pas la même garantie**, et une
+    # description d'outil est une garantie.
+    #
+    # `watchlist` promet six colonnes TOUJOURS servies, pour 0,56 s à froid sur
+    # 10 titres. `watchlist_metrics` promet trois colonnes dont chacune peut
+    # manquer pour trois raisons distinctes, et coûte 4,11 s à froid sur 25.
+    # Les fondre obligerait à écrire une description qui promet neuf colonnes
+    # dont trois « parfois, et parfois pas » — un agent lisant `null` ne
+    # saurait plus s'il lit un fait sur le titre ou un échec de l'outil.
+    #
+    # Et la fusion ferait payer 4,11 s à qui ne veut que la liste des titres
+    # suivis.
+
+    @server.tool()
+    async def watchlist() -> dict[str, Any]:
+        """Les titres SUIVIS et leurs six colonnes, toutes tirées d'un seul relevé.
+
+        Objet métier nu, sans enveloppe. La watchlist est une liste de veille
+        INDÉPENDANTE du portefeuille : suivre un titre ne le détient pas, et
+        détenir un titre ne l'ajoute pas ici. Les positions se lisent dans
+        `portfolio_summary`, et les deux listes ne se recoupent pas
+        nécessairement — `AIXA` est détenue sous cette forme et suivie sous la
+        forme `AIXA.DE`, que l'univers porte.
+
+        LECTURE SEULE. Il n'existe aucun outil MCP pour ajouter ou retirer un
+        favori : l'ajout et le retrait sont des gestes de l'utilisateur, faits
+        depuis son écran.
+
+        CE N'EST PAS UN PRIX : `last_close` est une CLÔTURE, servie avec sa
+        date dans `last_close_date`. Elle sort d'une série cachée 24 h, donc
+        elle ne bouge pas en séance. Un prix de marché se lit dans
+        `portfolio_summary` ou `ticker_quote`.
+
+        AUCUNE DEVISE N'EST SERVIE ICI. `last_close` est un nombre nu, à lire
+        avec `mic` et `exchange` — 37,54 sur XETR et 206,74 sur XNAS ne sont
+        pas comparables. La devise de cotation est servie par
+        `watchlist_metrics`, qui la lit dans un autre relevé.
+
+        Les clôtures sont ajustées des SPLITS et PAS des dividendes
+        (`price_series`), donc les variations servies sont des rendements de
+        PRIX et non des rendements totaux — les appeler « performance » les
+        sous-estimerait d'autant.
+
+        UNE COLONNE À `null` N'EST JAMAIS UN ZÉRO, et le bloc `coverage` de
+        chaque ligne dit quelle fenêtre manquait : `span_days` contre
+        `min_span_days_for_one_year`. Une fenêtre trop courte annule
+        `change_1y_pct`, `high_52w`, `low_52w` et `position_in_52w_pct`, et
+        laisse les autres servies. À l'inverse, `position_in_52w_pct: 0.0` est
+        une MESURE — le titre clôture sur son plus bas de 52 semaines.
+
+        Une ligne dont la source est muette sort quand même, avec ses six
+        colonnes à `null` et `unavailable_reason: "no_price_series"`. Elle ne
+        disparaît pas : un favori qu'on ne voit plus est indiscernable d'un
+        favori perdu.
+
+        `count` et `total` diffèrent quand le plafond `max_symbols` a tronqué,
+        et c'est la SEULE façon de voir la troncature.
+
+        200 avec `items: []` et `total: 0` quand la watchlist est vide — jamais
+        404 : c'est l'état du premier jour, pas une ressource absente.
+        """
+        return await relay_get("/api/v1/portfolio/watchlist")
+
+    @server.tool()
+    async def watchlist_metrics() -> dict[str, Any]:
+        """PER, rendement du dividende et volatilité des titres suivis.
+
+        Objet métier nu, sans enveloppe. Servi SÉPARÉMENT de `watchlist`, et
+        pas par commodité : ces trois colonnes coûtent 4,11 s à froid sur
+        25 titres contre 0,85 s pour les six autres, et chacune peut manquer
+        là où les six autres sont toujours servies. Appeler `watchlist` seul
+        suffit pour savoir ce qui est suivi.
+
+        LECTURE SEULE, comme son voisin.
+
+        LES TROIS RAISONS DE `null` NE DISENT PAS LA MÊME CHOSE, et chaque
+        colonne porte la sienne dans son propre champ
+        (`pe_ratio_unavailable_reason`, `dividend_yield_unavailable_reason`,
+        `volatility_unavailable_reason`) :
+
+        - `not_published` — la source a RÉPONDU, sans ce champ. Un résultat
+          négatif n'a pas de PER ; un émetteur qui ne distribue rien n'a pas
+          de rendement. Rappeler l'outil ne changera rien.
+        - `insufficient_history` — l'historique est trop court pour estimer un
+          GARCH(1,1) : moins de 1 000 séances. Mesuré sur `TTAN`, 436. Rien ne
+          changera avant des années de cotation.
+        - `source_unavailable` — la source est muette. Celle-ci, et elle
+          seule, peut valoir une nouvelle tentative plus tard.
+
+        AUCUNE DE CES ABSENCES N'EST UN ZÉRO. Un rendement `null` veut dire
+        « cet émetteur ne distribue rien », pas « son rendement vaut zéro pour
+        cent ». Un `0.0` servi serait une mesure.
+
+        `dividend_yield_pct` EST DÉJÀ EN POURCENTAGE : la source rend 2,77 pour
+        EOG, pas 0,0277. Le multiplier par 100 afficherait 277 %.
+
+        `volatility_annualized_pct` est un GARCH(1,1) annualisé à horizon H+1,
+        calculé DANS LA DEVISE DE COTATION du titre et sans aucune conversion
+        de change. Il n'est donc PAS comparable au chiffre de `portfolio_risk`,
+        qui convertit tout en dollars pour rendre ses lignes combinables — les
+        deux peuvent légitimement différer sur le même ticker.
+
+        `currency` est la devise de cotation, servie ici et pas par
+        `watchlist` : c'est elle qui rend les clôtures de l'autre outil
+        lisibles.
+
+        200 avec `items: []` quand la watchlist est vide — jamais 404.
+        """
+        return await relay_get("/api/v1/portfolio/watchlist/metrics")
 
     # --- Macro --------------------------------------------------------------
 

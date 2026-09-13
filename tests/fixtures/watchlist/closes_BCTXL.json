@@ -1,0 +1,21 @@
+{
+ "symbol": "BCTXL",
+ "source": "yfinance",
+ "period": "1y",
+ "interval": "1d",
+ "auto_adjust": false,
+ "extracted_at": "2026-09-13T13:26:55+00:00",
+ "rows": [
+  {
+   "Date": "2026-09-11T00:00:00-04:00",
+   "Open": 1.0800000429153442,
+   "High": 0.9900000095367432,
+   "Low": 0.8299999833106995,
+   "Close": 0.8799999952316284,
+   "Adj Close": 0.8799999952316284,
+   "Volume": 35245,
+   "Dividends": 0.0,
+   "Stock Splits": 0.0
+  }
+ ]
+}

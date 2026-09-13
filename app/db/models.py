@@ -705,3 +705,86 @@ class HalalStatus(Base):
             "created_at": self.created_at.isoformat() if self.created_at else None,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
+
+
+class WatchlistItem(Base):
+    """Un titre SUIVI. Une ligne = un symbole mis en favori par l'utilisateur.
+
+    Table NEUVE : `init_db` fait `create_all`, dont le `checkfirst` par défaut
+    ne crée que ce qui manque, et elle naît donc au démarrage. C'est le
+    troisième passage par ce chemin après `portfolio_settings` et
+    `halal_status`, tous deux présents en production — le mécanisme est
+    vérifié, pas supposé.
+
+    **NE PAS l'ajouter à `_RECREATED_WHEN_EMPTY`** (`app/db/database.py`). Une
+    watchlist vide est un état NORMAL — celui du premier jour — et non une
+    table à recréer. L'y mettre ferait perdre les favoris au premier boot qui
+    suivrait un retrait du dernier titre.
+
+    ATTENTION — LE SCHÉMA DOIT ÊTRE COMPLET DU PREMIER COUP, pour la raison
+    déjà écrite sur `HalalStatus` : `create_all` ne touche jamais une table qui
+    existe, donc **une colonne ajoutée après coup n'est jamais émise** et le
+    défaut ne se voit qu'à la première écriture, en production, sous la forme
+    d'une colonne inconnue. C'est la raison d'être de `notes` — du texte libre
+    absorbe ce qui n'a pas été prévu sans rouvrir le schéma — et celle de
+    `halal_symbol`, posé maintenant alors qu'il ne sert encore à rien.
+
+    **Aucune clé étrangère, aucune jointure vers `transactions`.** Mesuré en
+    Phase 0 (`docs/phase0/watchlist.md` §2.4) : `AIXA` — une position réellement
+    détenue — n'existe PAS dans `universe`, qui porte `AIXA.DE` et 18 autres
+    lignes AIXTRON. Les deux tables ne parlent pas la même langue de symboles,
+    et une contrainte les liant figerait une équivalence qui n'existe pas.
+    """
+
+    __tablename__ = "watchlist"
+
+    # Le symbole tel que `universe` le porte — c'est de là qu'il vient, la
+    # recherche étant servie par `/api/v1/screener`. JAMAIS la forme
+    # portefeuille : `AIXA` n'est pas une ligne de l'univers, `AIXA.DE` en est
+    # une.
+    #
+    # `primary_key` EST la contrainte d'unicité demandée : un symbole ne peut
+    # être suivi qu'une fois, et l'ajout d'un doublon se refuse sur cette
+    # contrainte plutôt que sur un contrôle applicatif qu'une seconde route
+    # oublierait un jour. Un portefeuille, un porteur — il n'y a pas
+    # d'authentification, donc pas de second utilisateur à distinguer, et c'est
+    # le même raisonnement que `PortfolioSettings`. Le jour où il y en aurait
+    # un, c'est une colonne de plus dans une clé composite, pas une refonte.
+    symbol = Column(String, primary_key=True)
+
+    # Quand le titre a été mis en favori. Sert l'ordre d'affichage par défaut,
+    # et rien d'autre : ce n'est pas une date d'entrée en position.
+    added_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+
+    # Texte libre. La soupape imposée par l'absence d'Alembic, cf. plus haut.
+    notes = Column(Text, nullable=True)
+
+    # LE PONT VERS `halal_status`, POSÉ MAINTENANT ET NON SERVI.
+    #
+    # `halal_status` est clé par la forme PORTEFEUILLE du symbole (`AIXA`),
+    # que `universe` ne porte pas — donc aucune jointure directe n'est possible
+    # depuis `symbol`. Ce champ est la seule chose qui pourrait la rendre
+    # possible : la forme sous laquelle le verdict a été, ou sera, saisi.
+    #
+    # Il n'est **ni servi ni affiché en PR 1**, et c'est une décision, pas un
+    # oubli. Mesuré le 2026-09-13 : `halal_status` contient **0 ligne** en
+    # production. Une colonne qui dirait « jamais vérifié » sur 100 % des
+    # lignes serait du bruit, et le bruit finit par être lu comme un verdict.
+    # Le champ attend d'être remplissable ; la colonne attend qu'il le soit.
+    #
+    # `null` ici ne veut PAS dire « non halal » ni « inconnu » : il veut dire
+    # qu'aucune correspondance n'a été posée. Il n'y a pas de troisième état.
+    halal_symbol = Column(String, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. `halal_symbol` n'en sort PAS.
+
+        Ce n'est pas une omission : le champ existe pour que le schéma soit
+        complet du premier coup, et le servir maintenant l'exposerait à un
+        front qui n'a rien à en faire avant la PR où le halal est rendu.
+        """
+        return {
+            "symbol": self.symbol,
+            "added_at": self.added_at.isoformat() if self.added_at else None,
+            "notes": self.notes,
+        }

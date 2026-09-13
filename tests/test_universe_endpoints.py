@@ -41,19 +41,15 @@ Une variable remplie à la main est une intention, pas un défaut.
 from __future__ import annotations
 
 import asyncio
-import os
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-from sqlalchemy.pool import NullPool
+from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.db.database import Base, get_db
-from app.db.database import engine as app_engine
 from app.db.models import FinancialMetrics, Universe
 from app.models.universe import SNAPSHOT_SOURCE_COMMIT
 from scripts.refresh_universe import build_rows, build_upsert, parse_csv
@@ -108,96 +104,29 @@ def metric_fixture_rows() -> list[dict]:
     ]
 
 
-# La variable à poser pour faire tourner ce module. Documentée dans le
-# docstring, nommée dans chaque message de refus — un garde-fou qui ne dit pas
-# comment le satisfaire finit contourné en le supprimant.
-TEST_DB_ENV = "TEST_DATABASE_URL"
-
-# Hôtes acceptés en repli sur `DATABASE_URL`. **Liste blanche, pas liste
-# noire** : énumérer les suffixes des hébergeurs connus (`rlwy.net`,
-# `railway.app`, `neon.tech`, `supabase.co`...) laisserait passer le prochain.
-# Ce qui est sûr, c'est une base qui tourne sur la machine du test.
-_LOCAL_HOSTS = frozenset(
-    {"localhost", "127.0.0.1", "::1", "0.0.0.0", "host.docker.internal"}
+# Le garde-fou vit dans `tests/db_guard.py` depuis qu'un SECOND module
+# (`test_watchlist_endpoints.py`) en a eu besoin. Il n'en existe qu'une copie,
+# à dessein : deux gardes identiques dérivent, et le jour où l'un est durci
+# l'autre laisse passer.
+#
+# Les noms sont réimportés ici plutôt qu'appelés par leur module, pour que les
+# trois tests ci-dessous continuent d'exercer le vrai garde-fou et non une
+# doublure locale. `make_engine` prend désormais le nom de schéma en argument :
+# c'est la seule chose qui change d'un module appelant à l'autre, et la
+# partager ferait que deux modules lancés ensemble se détruiraient
+# mutuellement leurs tables.
+from tests.db_guard import (  # noqa: E402
+    TEST_DB_ENV,
+    _LOCAL_HOSTS,
+    _PRODUCTION_HOST_MARKERS,
+    refuse_if_production,
 )
-
-# Hôtes explicitement nommés production. Redondant avec la liste blanche dans
-# le cas du repli ; il sert quand quelqu'un pose `TEST_DATABASE_URL` lui-même,
-# où seule une interdiction nommée peut arrêter un copier-coller de l'URL
-# Railway.
-_PRODUCTION_HOST_MARKERS = ("rlwy.net", "railway.app", "railway.internal")
-
-
-def _host_of(url: object) -> str:
-    """Hôte d'une URL de base, en minuscules. Jamais l'URL elle-même.
-
-    Les messages de refus ne portent QUE l'hôte : une URL Postgres complète
-    contient le mot de passe, et un garde-fou qui fait fuiter un secret dans
-    une sortie de test est un défaut de plus, pas de moins.
-    """
-    return (urlsplit(str(url)).hostname or "").lower()
-
-
-def refuse_if_production(url: object, *, source: str) -> None:
-    """Lève si `url` désigne un hôte de production. Ne rend rien.
-
-    Appelée AVANT toute connexion : le module exécute `CREATE SCHEMA` puis
-    `DROP SCHEMA ... CASCADE`, et un DDL destructeur ne se vérifie pas après
-    coup.
-    """
-    host = _host_of(url)
-    if any(marker in host for marker in _PRODUCTION_HOST_MARKERS):
-        raise RuntimeError(
-            f"{source} désigne un hôte de PRODUCTION ({host}). Ce module "
-            f"exécute CREATE SCHEMA puis DROP SCHEMA {SCHEMA} CASCADE : il lui "
-            f"faut une base jetable. Poser {TEST_DB_ENV} sur un Postgres local."
-        )
+from tests.db_guard import make_engine as _make_engine  # noqa: E402
 
 
 def make_engine():
-    """Moteur de test, sur une base qui n'est PAS la production.
-
-    Ordre de résolution, délibéré :
-
-    1. `TEST_DATABASE_URL` si elle est posée — une variable remplie à la main
-       est une intention. Elle est quand même refusée sur un hôte Railway :
-       l'intention la plus fréquente y est un copier-coller.
-    2. `DATABASE_URL` **uniquement si son hôte est local**. Tout autre hôte
-       skippe le module ; c'est le cas nominal sur un poste branché sur la
-       prod, et le run par défaut cesse d'y écrire.
-    """
-    configured = os.getenv(TEST_DB_ENV, "").strip()
-    if configured:
-        refuse_if_production(configured, source=TEST_DB_ENV)
-        return create_async_engine(
-            configured.replace("postgresql://", "postgresql+asyncpg://", 1),
-            poolclass=NullPool,
-        ).execution_options(schema_translate_map={None: SCHEMA})
-
-    if app_engine is None:
-        pytest.skip(
-            f"Aucune base de test : poser {TEST_DB_ENV} (Postgres jetable) ou "
-            "DATABASE_URL sur un Postgres local.",
-            allow_module_level=True,
-        )
-
-    host = _host_of(app_engine.url)
-    if host not in _LOCAL_HOSTS:
-        # SKIP et non FAIL : rien n'est cassé, c'est la base sûre qui manque.
-        # Un `fail` annoncerait une régression inexistante ; un run silencieux
-        # annoncerait un vert qui n'a rien exercé.
-        pytest.skip(
-            f"DATABASE_URL pointe {host or 'un hôte inconnu'}, hors machine "
-            f"locale. Ce module exécute CREATE SCHEMA puis DROP SCHEMA "
-            f"{SCHEMA} CASCADE et refuse de le faire ailleurs que sur une base "
-            f"jetable — poser {TEST_DB_ENV}.",
-            allow_module_level=True,
-        )
-
-    refuse_if_production(app_engine.url, source="DATABASE_URL")
-    return create_async_engine(app_engine.url, poolclass=NullPool).execution_options(
-        schema_translate_map={None: SCHEMA}
-    )
+    """Moteur de test sur le schéma de CE module."""
+    return _make_engine(SCHEMA)
 
 
 # --- Le garde-fou lui-même -------------------------------------------------

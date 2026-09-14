@@ -212,6 +212,22 @@ CACHE_TTL: dict[str, int] = {
     "markets": 300,
     "ipo_calendar": 3600,
     "earnings_calendar": 3600,
+    # Dates de publication de `/earnings-surprises` (FMP `/stable/earnings`,
+    # yfinance `earnings_dates`). 24 h, PAS les 7 jours de `fundamentals` sous
+    # lesquels elles vivaient — même raisonnement que `governance` et
+    # `short_interest` : le TTL se cale sur la fréquence de CHANGEMENT.
+    #
+    # Une date de publication change rarement, mais elle se CONFIRME : un
+    # émetteur l'annonce 14 à 30 jours avant (mesuré sur ARDX, KEX, MPWR, TMDX,
+    # `docs/phase0/watchlist-calendrier-arbitrage-sources.md` §1). Le panneau
+    # calendrier de la watchlist lit ce passage dans l'ACCORD de cette route
+    # avec `/earnings-calendar`, cachée 1 h. Sous 7 jours, une annonce restait
+    # invisible jusqu'à la moitié de son propre préavis.
+    #
+    # Coût : un appel par titre consulté et par jour. Aux États-Unis FMP est
+    # essayé d'abord, sur un budget partagé de 250 appels/jour — 8 titres
+    # suivis en consomment 8.
+    "earnings_dates": 86400,
     # Short interest FINRA : 24 h, PAS « bimensuel ». Même raisonnement que
     # `governance` — le TTL se cale sur la fréquence de CHANGEMENT, pas sur
     # celle de publication. La donnée change 24 fois par an à dates connues

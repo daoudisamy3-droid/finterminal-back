@@ -35,6 +35,7 @@ pour la même raison — un agent ne décide pas de ce que l'utilisateur suit.
 from __future__ import annotations
 
 import logging
+from datetime import date
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -55,6 +56,9 @@ from app.services.watchlist import (
 from app.services.watchlist_metrics import build_payload as build_metrics_payload
 from app.services.watchlist_metrics import empty_metrics as empty_metrics_row
 from app.services.watchlist_metrics import load_metrics
+from app.services.watchlist_calendar import build_payload as build_calendar_payload
+from app.services.watchlist_calendar import empty_item as empty_calendar_item
+from app.services.watchlist_calendar import load_calendar
 from app.services.watchlist_chart import BENCHMARK_KEY, MAX_SERIES, build_chart
 
 logger = logging.getLogger(__name__)
@@ -316,6 +320,50 @@ async def watchlist_chart(
         total=len(items),
         benchmark_symbol=_benchmark_symbol(request),
     )
+
+
+@router.get("/calendar")
+async def watchlist_calendar(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Prochaine publication des titres suivis, RECOUPÉE entre deux routes.
+
+    **Un PANNEAU à la demande, jamais une colonne de `GET /watchlist`.** C'est
+    la troisième condition de réouverture de `docs/watchlist-bilan.md` §3, et
+    ce qui a disqualifié la PR 4 d'origine : pas une ligne de ce code ne
+    s'exécute quand le tableau ou ses colonnes payantes se chargent.
+
+    Chaque titre passe par `/earnings-calendar` ET `/earnings-surprises`. Le
+    désaccord des deux routes EST le drapeau confirmé/estimé : même date par
+    deux sources distinctes → `confirmed` ; dates différentes → `estimated`,
+    et **les deux dates sont servies** ; une seule route datée →
+    `single_source`, avec sa cause. Aucune date n'est jamais choisie en
+    silence, et aucune route n'est présentée comme plus fiable.
+
+    **200 avec `items: []` quand la watchlist est vide**, jamais 404.
+
+    Coût mesuré le 2026-09-14 en composant les deux routes de production,
+    8 requêtes en vol : **1,57 à 1,90 s à froid** pour 3 ou 8 titres, **0,16
+    à 0,46 s à chaud**. Le froid suit l'appel le plus lent, pas le nombre de
+    titres. Détail : `docs/watchlist-calendar.md` §4.
+    """
+    items = await _read_items(db)
+    today = date.today()
+    if not items:
+        return build_calendar_payload([], as_of=today, total=0)
+
+    kept = items[:WATCHLIST_MAX_SYMBOLS]
+    symbols = [item["symbol"] for item in kept]
+
+    calendar = await load_calendar(
+        getattr(request.app.state, "finnhub", None),
+        getattr(request.app.state, "fmp", None),
+        getattr(request.app.state, "yfinance", None),
+        symbols,
+        today,
+    )
+    rows = [calendar.get(symbol) or empty_calendar_item(symbol, today) for symbol in symbols]
+    return build_calendar_payload(rows, as_of=today, total=len(items))
 
 
 def _benchmark_symbol(request: Request) -> str:

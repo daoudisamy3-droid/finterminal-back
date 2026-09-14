@@ -186,6 +186,20 @@ rapide. Une quatrième route chargée à la demande est la seule forme recevable
 
 ---
 
+### Post-scriptum du 2026-09-14 — la décision est rouverte
+
+Rouverte le jour même, sur mesure : `docs/phase0/watchlist-secteurs-calendrier.md`
+partie B et son annexe `docs/phase0/watchlist-calendrier-arbitrage-sources.md`.
+La condition 1 n'est littéralement pas remplie (un appel par route et par
+titre) mais ce qu'elle protégeait l'est ; la condition 2 est remplie (8/8 en
+union de deux routes) ; la condition 3 l'est par construction. Le motif réel de
+l'abandon s'est révélé être la **contradiction** entre les deux routes, et la
+règle retenue la sert au lieu de la masquer. Décisions :
+`docs/watchlist-calendar.md`. Ce qui précède reste en place : c'est la trace du
+raisonnement qui a mené à la réouverture.
+
+---
+
 ## 4. Un effet déjà visible dans le code livré
 
 La Phase 0 écrivait : « le plafond honnête d'une page est de **25 titres**, et il

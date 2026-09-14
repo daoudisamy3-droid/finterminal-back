@@ -77,7 +77,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 20 outils portefeuille, watchlist, macro, marchés et screener."""
+    """Enregistre les 21 outils portefeuille, watchlist, macro, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -298,6 +298,16 @@ def register(server: FastMCP) -> None:
     #
     # Et la fusion ferait payer 4,11 s à qui ne veut que la liste des titres
     # suivis.
+    #
+    # Un TROISIÈME outil, `watchlist_calendar`, pour la même raison et une de
+    # plus. La même : sa garantie est encore une autre — un statut de
+    # recoupement entre deux routes, ni une colonne toujours servie ni une
+    # colonne parfois absente. La raison de plus : c'est la seule donnée de la
+    # watchlist qu'un agent ne sait PAS reconstruire seul. Avec
+    # `ticker_earnings_calendar` et `ticker_earnings_surprises`, il lui faudrait
+    # 2 × N appels, deux vocabulaires de clé de date, et la règle d'accord
+    # mesurée sur 63 paires. Le payload est court — une ou deux dates par
+    # titre — là où celui du graphe (2 838 nombres) avait justifié un refus.
 
     @server.tool()
     async def watchlist() -> dict[str, Any]:
@@ -406,6 +416,53 @@ def register(server: FastMCP) -> None:
         200 avec `items: []` quand la watchlist est vide — jamais 404.
         """
         return await relay_get("/api/v1/portfolio/watchlist/metrics")
+
+    @server.tool()
+    async def watchlist_calendar() -> dict[str, Any]:
+        """Prochaine publication de résultats des titres suivis, RECOUPÉE entre deux routes.
+
+        Objet métier nu, sans enveloppe. LECTURE SEULE, comme ses deux voisins.
+
+        Chaque titre est interrogé par DEUX routes, les mêmes que
+        `ticker_earnings_calendar` et `ticker_earnings_surprises`, et `status`
+        dit ce que leur confrontation établit :
+
+        - `confirmed` — les deux routes rendent la MÊME date, par deux sources
+          distinctes. C'est une CONCORDANCE, PAS une confirmation de
+          l'émetteur : aucune des deux sources ne publie de drapeau de
+          confirmation.
+        - `estimated` — les deux routes rendent des dates DIFFÉRENTES, et les
+          DEUX sont servies dans `dates`, chacune avec sa route, `spread_days`
+          donnant l'écart. AUCUNE N'EST LA BONNE : ne pas en retenir une, les
+          deux se présentent ensemble. Mesuré sur 63 paires, 34 désaccords ; à
+          31-60 jours de la date, l'accord tombe à 8,3 %. À cet horizon, une
+          date non encore annoncée est l'état normal, pas une panne.
+        - `single_source` — une seule route a une date : rien n'est recoupé,
+          donc aucune confirmation n'est possible. `single_source_cause` dit
+          si ça peut changer : `other_route_does_not_cover_listing` (titre
+          hors États-Unis, structurel — rappeler ne changera rien),
+          `other_route_not_published`, `other_route_unavailable` (la seule qui
+          vaille une nouvelle tentative), `same_underlying_source` (les deux
+          routes ont lu le même fournisseur).
+
+        `dates` est trié par ordre CHRONOLOGIQUE et les routes d'une même date
+        par ordre alphabétique : AUCUN ORDRE N'EST UNE PRÉFÉRENCE, et aucune
+        route n'est présentée comme plus fiable que l'autre. `routes` donne
+        pour chacune la source effective et la valeur brute (`source_value`).
+
+        UNE DATE ABSENTE N'EST PAS UNE DATE. Sans date, `status` est `null` et
+        `unavailable_reason` le dit — deux valeurs, qui décrivent une ABSENCE
+        et ne se mélangent jamais au statut : `not_published` (les routes ont
+        répondu, aucune publication à venir annoncée) ou `source_unavailable`
+        (au moins une route muette, rappeler plus tard peut servir).
+
+        Coût mesuré en production : 1,57 à 1,90 s à froid pour 3 ou 8 titres,
+        0,16 à 0,46 s à chaud. Appeler `watchlist` seul suffit pour savoir ce
+        qui est suivi.
+
+        200 avec `items: []` quand la watchlist est vide — jamais 404.
+        """
+        return await relay_get("/api/v1/portfolio/watchlist/calendar")
 
     # --- Macro --------------------------------------------------------------
 

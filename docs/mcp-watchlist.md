@@ -166,3 +166,12 @@ curl -s -X POST "$API/mcp" \
   réutilisés viennent de `extract_watchlist_fixtures` et
   `extract_watchlist_metrics_fixtures`, qui lisent la source et ne touchent ni
   Postgres ni un endpoint.
+
+## Post-scriptum — un troisième outil, `watchlist_calendar` (45 → 46)
+
+La règle du §1 a resservi dans l'autre sens : le panneau calendrier porte une
+**troisième garantie** — un statut de recoupement entre deux routes — et elle
+ne se fond dans aucune des deux premières. `test_they_are_two_and_not_one`
+devient `test_they_are_three_and_never_fused`. Le motif complet, et pourquoi la
+Phase 0 qui avait dit « non » est retournée par la règle d'accord :
+`docs/watchlist-calendar.md` §5.

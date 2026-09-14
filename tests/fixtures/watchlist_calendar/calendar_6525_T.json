@@ -1,0 +1,97 @@
+{
+ "symbol": "6525.T",
+ "extracted_at": "2026-09-14T09:13:13+00:00",
+ "as_of": "2026-09-14",
+ "method": "GET, route servie",
+ "routes": {
+  "earnings_calendar": {
+   "http_status": 200,
+   "source": "none",
+   "data": []
+  },
+  "earnings_surprises": {
+   "http_status": 200,
+   "source": "yfinance",
+   "data": [
+    {
+     "Earnings Date": "2026-11-09T01:00:00-05:00",
+     "EPS Estimate": 63.16,
+     "Reported EPS": null,
+     "Surprise(%)": null
+    },
+    {
+     "Earnings Date": "2026-08-05T20:00:00-04:00",
+     "EPS Estimate": 46.41,
+     "Reported EPS": 49.47,
+     "Surprise(%)": 6.59
+    },
+    {
+     "Earnings Date": "2026-05-13T01:00:00-04:00",
+     "EPS Estimate": 28.78,
+     "Reported EPS": 31.16,
+     "Surprise(%)": 8.26
+    },
+    {
+     "Earnings Date": "2026-02-11T19:00:00-05:00",
+     "EPS Estimate": 26.59,
+     "Reported EPS": 31.12,
+     "Surprise(%)": 17.04
+    },
+    {
+     "Earnings Date": "2025-11-11T00:00:00-05:00",
+     "EPS Estimate": 28.88,
+     "Reported EPS": 37.64,
+     "Surprise(%)": 30.33
+    },
+    {
+     "Earnings Date": "2025-08-06T20:00:00-04:00",
+     "EPS Estimate": 33.48,
+     "Reported EPS": 29.08,
+     "Surprise(%)": -13.15
+    },
+    {
+     "Earnings Date": "2025-05-13T01:00:00-04:00",
+     "EPS Estimate": 38.87,
+     "Reported EPS": 42.89,
+     "Surprise(%)": 10.36
+    },
+    {
+     "Earnings Date": "2025-02-07T01:00:00-05:00",
+     "EPS Estimate": 35.95,
+     "Reported EPS": 34.65,
+     "Surprise(%)": -3.62
+    },
+    {
+     "Earnings Date": "2024-11-11T01:00:00-05:00",
+     "EPS Estimate": 27.44,
+     "Reported EPS": 20.3,
+     "Surprise(%)": -26.01
+    },
+    {
+     "Earnings Date": "2024-08-07T20:00:00-04:00",
+     "EPS Estimate": 29.15,
+     "Reported EPS": 56.76,
+     "Surprise(%)": 94.74
+    },
+    {
+     "Earnings Date": "2024-05-10T03:00:00-04:00",
+     "EPS Estimate": 25.58,
+     "Reported EPS": 24.28,
+     "Surprise(%)": -5.08
+    },
+    {
+     "Earnings Date": "2024-02-08T19:00:00-05:00",
+     "EPS Estimate": 30.73,
+     "Reported EPS": 34.29,
+     "Surprise(%)": 11.58
+    },
+    {
+     "Earnings Date": "2023-11-09T01:00:00-05:00",
+     "EPS Estimate": 15.6,
+     "Reported EPS": 26.73,
+     "Surprise(%)": 71.35
+    }
+   ]
+  }
+ }
+}

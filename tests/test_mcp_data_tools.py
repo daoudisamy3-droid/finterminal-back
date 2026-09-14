@@ -31,7 +31,8 @@ def tools() -> dict:
 
 def test_exactly_eighteen_tools_are_registered(tools: dict):
     """15 à l'origine, 17 avec `portfolio_history` et `portfolio_benchmark`,
-    18 avec `portfolio_dca`.
+    18 avec `portfolio_dca`, 20 avec `watchlist` et `watchlist_metrics`, 21 avec
+    `watchlist_calendar`.
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
@@ -39,17 +40,18 @@ def test_exactly_eighteen_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 20
+    assert len(tools) == 21
 
 
-def test_the_v1_scope_is_complete_at_forty_five_tools():
-    """Le chiffre du §10 du rapport, atteint, puis avancé de quatre crans.
+def test_the_v1_scope_is_complete_at_forty_six_tools():
+    """Le chiffre du §10 du rapport, atteint, puis avancé de cinq crans.
 
     43 GET, moins `/`, `/health`, `/ticker/{symbol}/all` et
     `/portfolio/transactions/{tx_id}` -> 39. Plus `/portfolio/history`,
     `/portfolio/benchmark` et `/portfolio/dca`, qui n'existaient pas quand le
     périmètre a été arrêté : 42. Plus `/ticker/{symbol}/halal` : 43. Plus
-    `/portfolio/watchlist` et `/portfolio/watchlist/metrics` : **45**.
+    `/portfolio/watchlist` et `/portfolio/watchlist/metrics` : 45. Plus
+    `/portfolio/watchlist/calendar` : **46**.
 
     Les deux routes d'ÉCRITURE de la watchlist — `POST` et `DELETE` — n'y
     entrent pas, et pour la même raison que `PUT /portfolio/dca/target` :
@@ -66,8 +68,8 @@ def test_the_v1_scope_is_complete_at_forty_five_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 45
-    assert len(set(names)) == 45, "deux outils portent le même nom"
+    assert len(names) == 46
+    assert len(set(names)) == 46, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

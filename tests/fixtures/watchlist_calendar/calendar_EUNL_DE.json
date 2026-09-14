@@ -1,0 +1,18 @@
+{
+ "symbol": "EUNL.DE",
+ "extracted_at": "2026-09-14T09:13:13+00:00",
+ "as_of": "2026-09-14",
+ "method": "GET, route servie",
+ "routes": {
+  "earnings_calendar": {
+   "http_status": 200,
+   "source": "none",
+   "data": []
+  },
+  "earnings_surprises": {
+   "http_status": 200,
+   "source": "yfinance",
+   "data": []
+  }
+ }
+}

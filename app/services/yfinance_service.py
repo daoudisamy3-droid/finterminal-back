@@ -450,6 +450,13 @@ class YFinanceService:
         )
 
     async def get_earnings_dates(self, symbol: str) -> Any:
+        """Dates de publication. TTL `earnings_dates` (24 h), namespace `_v2`.
+
+        Même raison que `FMPService.get_earnings_surprises` : le TTL suit la
+        fréquence à laquelle une date se CONFIRME, et la clé change avec lui
+        pour que les entrées de 7 jours déjà écrites ne survivent pas au
+        déploiement.
+        """
         def _fetch() -> Any:
             df = yf.Ticker(symbol, session=self.session).earnings_dates
             if df is None:
@@ -457,7 +464,7 @@ class YFinanceService:
             return _df_to_records(df)
 
         return await self._get_or_fetch(
-            symbol, "earnings_dates", "fundamentals", _fetch
+            symbol, "earnings_dates_v2", "earnings_dates", _fetch
         )
 
     async def get_news(self, symbol: str) -> list[dict[str, Any]]:

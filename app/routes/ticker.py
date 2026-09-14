@@ -40,6 +40,7 @@ from app.models.universe import (
 )
 from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
 from app.services import normalize, short_interest
+from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
 from app.services.fmp import FMPService
@@ -552,14 +553,20 @@ async def get_earnings_surprises(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Earnings surprises historiques."""
+    """Earnings surprises historiques.
+
+    Les fournisseurs viennent de `app.services.earnings_routes`, partagés avec
+    le panneau calendrier de la watchlist : il confronte cette route à
+    `/earnings-calendar` et doit voir exactement ce qu'elle sert.
+    """
     fmp, _, yfsvc = services
+    fetchers = surprises_route_fetchers(fmp, yfsvc)
     return await _route(
         symbol,
         "earnings_calendar",
-        fmp_func=lambda s: fmp.get_earnings_surprises(s),
+        fmp_func=fetchers["fmp"],
         edgar_func=None,
-        yf_func=lambda s: yfsvc.get_earnings_dates(s),
+        yf_func=fetchers["yfinance"],
     )
 
 
@@ -942,38 +949,15 @@ async def get_earnings_calendar(
     request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Calendrier des résultats. Finnhub prioritaire (normalisé FMP), FMP en fallback."""
+    """Calendrier des résultats. Finnhub prioritaire (normalisé FMP), FMP en fallback.
+
+    La chaîne vient de `app.services.earnings_routes`, partagée avec le panneau
+    calendrier de la watchlist, qui la confronte à `/earnings-surprises`.
+    """
     symbol = symbol.upper()
     fmp, _, _ = services
     finnhub = getattr(request.app.state, "finnhub", None)
-
-    to_date = date.today() + timedelta(days=180)
-    from_date = date.today() - timedelta(days=180)
-
-    async def _finnhub() -> Any:
-        if finnhub is None:
-            return None
-        payload = await finnhub.get_earnings_calendar(
-            from_date.isoformat(), to_date.isoformat(), symbol=symbol
-        )
-        if payload is None:
-            return None
-        return normalize.finnhub_earnings_to_fmp(payload) or None
-
-    async def _fmp() -> Any:
-        return await fmp.get_earnings_surprises(symbol)
-
-    builders = {"finnhub": _finnhub, "fmp": _fmp}
-    us_listed = is_us_listed(symbol)
-    if not us_listed:
-        logger.info(
-            "routing %s/earnings-calendar : finnhub skipped (non-US ticker)", symbol
-        )
-    sources = [
-        (name, builders[name])
-        for name in ROUTING_POLICY["earnings_calendar"]
-        if name in builders and (name != "finnhub" or us_listed)
-    ]
+    sources, _skipped = calendar_route_sources(symbol, finnhub, fmp, date.today())
     return await _route_chain(symbol, "earnings_calendar", sources)
 
 

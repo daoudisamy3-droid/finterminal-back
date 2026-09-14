@@ -1,0 +1,169 @@
+{
+ "symbol": "AIXA.DE",
+ "extracted_at": "2026-09-14T09:13:13+00:00",
+ "as_of": "2026-09-14",
+ "method": "GET, route servie",
+ "routes": {
+  "earnings_calendar": {
+   "http_status": 200,
+   "source": "none",
+   "data": []
+  },
+  "earnings_surprises": {
+   "http_status": 200,
+   "source": "yfinance",
+   "data": [
+    {
+     "Earnings Date": "2026-10-29T11:00:00-04:00",
+     "EPS Estimate": 0.31,
+     "Reported EPS": null,
+     "Surprise(%)": null
+    },
+    {
+     "Earnings Date": "2026-07-29T20:00:00-04:00",
+     "EPS Estimate": 0.13,
+     "Reported EPS": 0.17,
+     "Surprise(%)": 35.85
+    },
+    {
+     "Earnings Date": "2026-04-30T11:00:00-04:00",
+     "EPS Estimate": -0.07,
+     "Reported EPS": -0.19,
+     "Surprise(%)": -161.35
+    },
+    {
+     "Earnings Date": "2026-02-26T18:00:00-05:00",
+     "EPS Estimate": 0.32,
+     "Reported EPS": 0.43,
+     "Surprise(%)": 35.84
+    },
+    {
+     "Earnings Date": "2025-10-30T11:00:00-04:00",
+     "EPS Estimate": 0.19,
+     "Reported EPS": 0.11,
+     "Surprise(%)": -40.9
+    },
+    {
+     "Earnings Date": "2025-07-31T15:00:00-04:00",
+     "EPS Estimate": 0.15,
+     "Reported EPS": 0.18,
+     "Surprise(%)": 18.56
+    },
+    {
+     "Earnings Date": "2025-04-30T12:00:00-04:00",
+     "EPS Estimate": 0.04,
+     "Reported EPS": 0.04,
+     "Surprise(%)": -2.1
+    },
+    {
+     "Earnings Date": "2025-02-27T10:00:00-05:00",
+     "EPS Estimate": 0.55,
+     "Reported EPS": 0.47,
+     "Surprise(%)": -15.08
+    },
+    {
+     "Earnings Date": "2024-10-31T09:00:00-04:00",
+     "EPS Estimate": 0.3,
+     "Reported EPS": 0.27,
+     "Surprise(%)": -10.1
+    },
+    {
+     "Earnings Date": "2024-07-25T08:00:00-04:00",
+     "EPS Estimate": 0.12,
+     "Reported EPS": 0.1,
+     "Surprise(%)": -18.09
+    },
+    {
+     "Earnings Date": "2024-04-25T11:00:00-04:00",
+     "EPS Estimate": 0.13,
+     "Reported EPS": 0.1,
+     "Surprise(%)": -20.47
+    },
+    {
+     "Earnings Date": "2024-02-29T06:00:00-05:00",
+     "EPS Estimate": 0.54,
+     "Reported EPS": 0.55,
+     "Surprise(%)": 0.94
+    },
+    {
+     "Earnings Date": "2023-10-26T03:00:00-04:00",
+     "EPS Estimate": 0.4,
+     "Reported EPS": 0.35,
+     "Surprise(%)": -13.24
+    },
+    {
+     "Earnings Date": "2023-07-27T03:00:00-04:00",
+     "EPS Estimate": 0.24,
+     "Reported EPS": 0.36,
+     "Surprise(%)": 52.13
+    },
+    {
+     "Earnings Date": "2023-04-27T03:00:00-04:00",
+     "EPS Estimate": 0.12,
+     "Reported EPS": 0.03,
+     "Surprise(%)": -75.68
+    },
+    {
+     "Earnings Date": "2023-02-28T10:00:00-05:00",
+     "EPS Estimate": 0.47,
+     "Reported EPS": 0.44,
+     "Surprise(%)": -6.34
+    },
+    {
+     "Earnings Date": "2022-10-27T03:00:00-04:00",
+     "EPS Estimate": 0.23,
+     "Reported EPS": 0.17,
+     "Surprise(%)": -26.09
+    },
+    {
+     "Earnings Date": "2022-07-28T03:00:00-04:00",
+     "EPS Estimate": 0.14,
+     "Reported EPS": 0.16,
+     "Surprise(%)": 14.29
+    },
+    {
+     "Earnings Date": "2022-05-05T03:00:00-04:00",
+     "EPS Estimate": 0.12,
+     "Reported EPS": 0.12,
+     "Surprise(%)": null
+    },
+    {
+     "Earnings Date": "2022-02-24T09:00:00-05:00",
+     "EPS Estimate": 0.38,
+     "Reported EPS": 0.46,
+     "Surprise(%)": 21.05
+    },
+    {
+     "Earnings Date": "2021-11-04T03:00:00-04:00",
+     "EPS Estimate": 0.22,
+     "Reported EPS": 0.28,
+     "Surprise(%)": 29.23
+    },
+    {
+     "Earnings Date": "2021-07-29T03:00:00-04:00",
+     "EPS Estimate": 0.05,
+     "Reported EPS": 0.07,
+     "Surprise(%)": 55.56
+    },
+    {
+     "Earnings Date": "2021-04-29T03:00:00-04:00",
+     "EPS Estimate": 0.01,
+     "Reported EPS": 0.04,
+     "Surprise(%)": 300.0
+    },
+    {
+     "Earnings Date": "2021-02-25T02:00:00-05:00",
+     "EPS Estimate": 0.15,
+     "Reported EPS": 0.22,
+     "Surprise(%)": 46.67
+    },
+    {
+     "Earnings Date": "2020-10-29T03:00:00-04:00",
+     "EPS Estimate": 0.05,
+     "Reported EPS": 0.07,
+     "Surprise(%)": 40.0
+    }
+   ]
+  }
+ }
+}

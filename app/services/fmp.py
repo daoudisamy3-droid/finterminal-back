@@ -249,11 +249,18 @@ class FMPService:
         )
 
     async def get_earnings_surprises(self, symbol: str) -> Any:
+        """Publications passées ET à venir. TTL `earnings_dates`, pas `fundamentals`.
+
+        Le namespace passe de `earnings` à `earnings_v2` avec le TTL : sans ce
+        changement de clé, les entrées déjà écrites garderaient leurs 7 jours
+        et le passage « estimée → confirmée » du panneau calendrier resterait
+        invisible jusqu'à une semaine après le déploiement.
+        """
         return await self._get(
             "/stable/earnings",
             {"symbol": symbol},
-            "earnings",
-            "fundamentals",
+            "earnings_v2",
+            "earnings_dates",
             symbol,
         )
 

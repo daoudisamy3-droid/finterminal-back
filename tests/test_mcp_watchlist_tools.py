@@ -55,7 +55,7 @@ def descriptions() -> dict[str, str]:
 
     source = Path(module.__file__).read_text(encoding="utf-8")
     out = {}
-    for name in ("watchlist", "watchlist_metrics"):
+    for name in ("watchlist", "watchlist_metrics", "watchlist_calendar"):
         marker = f"async def {name}() -> dict[str, Any]:"
         start = source.index(marker)
         body = source[start:]
@@ -95,16 +95,25 @@ def test_both_tools_are_registered(tools):
     assert "watchlist_metrics" in tools
 
 
-def test_they_are_two_and_not_one(tools):
-    """La décision de design, verrouillée.
+def test_they_are_three_and_never_fused(tools):
+    """La décision de design, verrouillée — et rouverte une fois, sciemment.
 
     Un outil fusionné aurait promis neuf colonnes dont trois « parfois, et
     parfois pas ». Le motif est dans `docs/mcp-watchlist.md` ; ce test empêche
     qu'on les fonde plus tard sans rouvrir l'arbitrage.
+
+    Il s'appelait « deux et pas un ». `watchlist_calendar` l'a fait passer à
+    trois, par la même règle : une troisième garantie — un statut de
+    recoupement — ne se fond dans aucune des deux autres
+    (`docs/watchlist-calendar.md` §5).
     """
     watchlist_tools = [n for n in tools if n.startswith("watchlist")]
 
-    assert sorted(watchlist_tools) == ["watchlist", "watchlist_metrics"]
+    assert sorted(watchlist_tools) == [
+        "watchlist",
+        "watchlist_calendar",
+        "watchlist_metrics",
+    ]
 
 
 def test_no_watchlist_write_tool_exists(tools):
@@ -128,6 +137,7 @@ def test_the_two_tools_hit_the_two_endpoints():
 
     assert 'relay_get("/api/v1/portfolio/watchlist")' in source
     assert 'relay_get("/api/v1/portfolio/watchlist/metrics")' in source
+    assert 'relay_get("/api/v1/portfolio/watchlist/calendar")' in source
 
 
 # ---------------------------------------------------------------------------
@@ -434,3 +444,124 @@ def test_neither_tool_takes_an_argument(tools):
     source = Path(module.__file__).read_text(encoding="utf-8")
     assert "async def watchlist() -> dict[str, Any]:" in source
     assert "async def watchlist_metrics() -> dict[str, Any]:" in source
+    assert "async def watchlist_calendar() -> dict[str, Any]:" in source
+
+
+# ---------------------------------------------------------------------------
+# `watchlist_calendar` — une affirmation, un test
+# ---------------------------------------------------------------------------
+
+
+def _calendar_item(symbol: str) -> dict[str, Any]:
+    """Une ligne servie par `/watchlist/calendar`, depuis la fixture réelle."""
+    from datetime import date
+
+    from app.services import earnings_routes as E
+    from app.services import watchlist_calendar as C
+
+    name = f"calendar_{symbol.replace('.', '_')}.json"
+    data = json.loads(
+        (Path(__file__).resolve().parent / "fixtures" / "watchlist_calendar" / name).read_text(
+            encoding="utf-8"
+        )
+    )
+    today = date.fromisoformat(data["as_of"])
+    _, skipped = E.calendar_route_sources(symbol, None, None, today)
+
+    def outcome(route: str, skip: dict[str, str]) -> dict[str, Any]:
+        r = data["routes"][route]
+        return C.route_outcome(r["source"], r["data"] if r["source"] != "none" else None, today, skip)
+
+    return C.build_item(symbol, outcome("earnings_calendar", skipped), outcome("earnings_surprises", {}))
+
+
+def test_claim_confirmed_is_a_concordance_not_the_issuer(descriptions):
+    """« C'est une CONCORDANCE, PAS une confirmation de l'émetteur »."""
+    text = descriptions["watchlist_calendar"]
+    assert "CONCORDANCE, PAS une confirmation de l'émetteur" in text
+
+    row = _calendar_item("RS")
+    assert row["status"] == "confirmed"
+    assert len({route["source"] for route in row["routes"].values()}) == 2
+
+
+def test_claim_estimated_serves_both_dates(descriptions):
+    """« les DEUX sont servies dans `dates`, chacune avec sa route »."""
+    assert "les DEUX sont servies dans `dates`" in descriptions["watchlist_calendar"]
+
+    row = _calendar_item("KEX")
+    assert row["status"] == "estimated"
+    assert [entry["routes"] for entry in row["dates"]] == [
+        ["earnings_calendar"],
+        ["earnings_surprises"],
+    ]
+
+
+def test_claim_no_order_is_a_preference(descriptions):
+    """« AUCUN ORDRE N'EST UNE PRÉFÉRENCE » — chronologique, puis alphabétique."""
+    text = descriptions["watchlist_calendar"]
+    assert "AUCUN ORDRE N'EST UNE PRÉFÉRENCE" in text
+    assert "aucune route n'est présentée comme plus fiable" in text
+
+    dates = [entry["date"] for entry in _calendar_item("NKE")["dates"]]
+    assert dates == sorted(dates)
+
+
+def test_claim_the_measured_figures_are_the_annex_ones(descriptions):
+    """« Mesuré sur 63 paires, 34 désaccords ; […] l'accord tombe à 8,3 % »."""
+    text = descriptions["watchlist_calendar"]
+    assert "63 paires, 34 désaccords" in text and "8,3 %" in text
+
+    # Espaces normalisés, comme pour les descriptions : une affirmation est une
+    # phrase, et l'annexe coupe « 63 paires comparables » en fin de ligne.
+    raw = Path("docs/phase0/watchlist-calendrier-arbitrage-sources.md").read_text(encoding="utf-8")
+    annex = " ".join(raw.split())
+    assert "**63 paires comparables**" in annex
+    assert "| désaccord | **34** (54,0 %) |" in annex
+    assert "| **31-60 j** | **24** | **2** | **8,3 %** |" in annex
+
+
+def test_claim_the_four_causes_are_named(descriptions):
+    from app.services.watchlist_calendar import SINGLE_SOURCE_CAUSES
+
+    text = descriptions["watchlist_calendar"]
+    for cause in SINGLE_SOURCE_CAUSES:
+        assert f"`{cause}`" in text, cause
+
+
+def test_claim_a_non_us_listing_is_structural(descriptions):
+    """« titre hors États-Unis, structurel — rappeler ne changera rien »."""
+    assert "structurel — rappeler ne changera rien" in descriptions["watchlist_calendar"]
+
+    row = _calendar_item("AIXA.DE")
+    assert row["single_source_cause"] == "other_route_does_not_cover_listing"
+    assert row["unavailable_reason"] is None
+
+
+def test_claim_the_two_absence_reasons_never_mix_with_the_status(descriptions):
+    """« deux valeurs, qui décrivent une ABSENCE et ne se mélangent jamais au statut »."""
+    text = descriptions["watchlist_calendar"]
+    assert "ne se mélangent jamais au statut" in text
+    assert "`not_published`" in text and "`source_unavailable`" in text
+
+    assert _calendar_item("EUNL.DE")["unavailable_reason"] == "not_published"
+    assert _calendar_item("SBBP")["unavailable_reason"] == "source_unavailable"
+    assert _calendar_item("SBBP")["status"] is None
+
+
+def test_claim_the_calendar_cost_figures_are_the_measured_ones(descriptions):
+    """« 1,57 à 1,90 s à froid pour 3 ou 8 titres, 0,16 à 0,46 s à chaud »."""
+    text = descriptions["watchlist_calendar"]
+    assert "1,57 à 1,90 s à froid" in text and "0,16 à 0,46 s à chaud" in text
+
+    doc = Path("docs/watchlist-calendar.md").read_text(encoding="utf-8")
+    for figure in ("**1,90 s**", "**1,57 s**", "**1,74 s**", "**1,81 s**", "0,16 s", "0,46 s"):
+        assert figure in doc, figure
+
+
+def test_claim_the_calendar_is_read_only(descriptions):
+    assert "LECTURE SEULE" in descriptions["watchlist_calendar"]
+
+
+def test_the_calendar_description_reaches_the_mcp_listing(tools):
+    assert "single_source" in tools["watchlist_calendar"].description

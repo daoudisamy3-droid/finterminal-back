@@ -535,7 +535,8 @@ def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
     d'épargne de l'utilisateur.
 
     Le compteur est passé à 43 avec `ticker_halal_status`, puis à **45** avec
-    `watchlist` et `watchlist_metrics`, puis à **46** avec `watchlist_calendar`.
+    `watchlist` et `watchlist_metrics`, puis à **46** avec `watchlist_calendar`, puis à **49** avec les trois
+    outils analystes.
     Les deux routes d'ÉCRITURE de la
     watchlist — `POST` et `DELETE` — n'y entrent pas, exactement comme le PUT
     que ce test surveille.
@@ -555,7 +556,7 @@ def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
     assert "portfolio_dca" in names
-    assert len(names) == 46
+    assert len(names) == 49
     # Nommer l'outil absent, et pas chercher « target » dans les noms :
     # `ticker_price_target` existe et n'a rien à voir avec l'écriture.
     assert "portfolio_dca_target" not in names

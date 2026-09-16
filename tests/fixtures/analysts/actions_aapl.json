@@ -1,0 +1,3041 @@
+{
+ "_meta": {
+  "symbol": "AAPL",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_upgrades_downgrades('AAPL'), cache no-op",
+  "extract": "300 premières lignes + 3 dernières, sur 969 servies",
+  "rows_total": 969
+ },
+ "payload": [
+  {
+   "GradeDate": "2026-09-10T13:14:37+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 400.0,
+   "priorPriceTarget": 400.0
+  },
+  {
+   "GradeDate": "2026-09-10T11:52:11+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 303.0,
+   "priorPriceTarget": 303.0
+  },
+  {
+   "GradeDate": "2026-09-10T11:32:27+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 370.0,
+   "priorPriceTarget": 380.0
+  },
+  {
+   "GradeDate": "2026-09-08T15:47:34+00:00",
+   "Firm": "HSBC",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 366.0,
+   "priorPriceTarget": 366.0
+  },
+  {
+   "GradeDate": "2026-09-08T11:12:31+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-09-02T17:34:35+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 360.0,
+   "priorPriceTarget": 360.0
+  },
+  {
+   "GradeDate": "2026-09-02T16:01:42+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2026-09-01T12:17:07+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 303.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2026-08-17T20:20:47+00:00",
+   "Firm": "Rothschild & Co",
+   "ToGrade": "Buy",
+   "FromGrade": "Neutral",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 400.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2026-08-10T12:38:05+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Underperform",
+   "FromGrade": "Hold",
+   "Action": "down",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 263.66,
+   "priorPriceTarget": 285.56
+  },
+  {
+   "GradeDate": "2026-08-04T12:28:39+00:00",
+   "Firm": "China Renaissance",
+   "ToGrade": "Hold",
+   "FromGrade": "Buy",
+   "Action": "down",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 280.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-07-31T18:07:40+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 340.0,
+   "priorPriceTarget": 345.0
+  },
+  {
+   "GradeDate": "2026-07-31T16:03:50+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 400.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-07-31T15:05:06+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2026-07-31T15:01:47+00:00",
+   "Firm": "Wells Fargo",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 310.0
+  },
+  {
+   "GradeDate": "2026-07-31T12:24:16+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-07-31T11:34:35+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 276.0
+  },
+  {
+   "GradeDate": "2026-07-31T10:57:36+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 245.0,
+   "priorPriceTarget": 253.0
+  },
+  {
+   "GradeDate": "2026-07-31T10:45:51+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 360.0,
+   "priorPriceTarget": 370.0
+  },
+  {
+   "GradeDate": "2026-07-31T10:29:52+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 360.0,
+   "priorPriceTarget": 364.0
+  },
+  {
+   "GradeDate": "2026-07-30T19:15:47+00:00",
+   "Firm": "Baird",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 330.0,
+   "priorPriceTarget": 330.0
+  },
+  {
+   "GradeDate": "2026-07-30T19:07:07+00:00",
+   "Firm": "Argus Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 375.0,
+   "priorPriceTarget": 375.0
+  },
+  {
+   "GradeDate": "2026-07-23T17:45:07+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 364.0,
+   "priorPriceTarget": 360.0
+  },
+  {
+   "GradeDate": "2026-07-17T17:00:52+00:00",
+   "Firm": "HSBC",
+   "ToGrade": "Buy",
+   "FromGrade": "Hold",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 366.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2026-07-15T18:57:25+00:00",
+   "Firm": "Bernstein",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-07-14T11:03:11+00:00",
+   "Firm": "Keybanc",
+   "ToGrade": "Underweight",
+   "FromGrade": "Sector Weight",
+   "Action": "down",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-07-13T18:01:47+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 365.0,
+   "priorPriceTarget": 315.0
+  },
+  {
+   "GradeDate": "2026-06-25T20:31:17+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 400.0,
+   "priorPriceTarget": 400.0
+  },
+  {
+   "GradeDate": "2026-06-25T17:20:41+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 365.0,
+   "priorPriceTarget": 365.0
+  },
+  {
+   "GradeDate": "2026-06-22T14:34:35+00:00",
+   "Firm": "KGI Securities",
+   "ToGrade": "Hold",
+   "FromGrade": "Outperform",
+   "Action": "down",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-06-18T17:18:54+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 380.0,
+   "priorPriceTarget": 380.0
+  },
+  {
+   "GradeDate": "2026-06-09T14:13:05+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 335.0
+  },
+  {
+   "GradeDate": "2026-06-09T14:05:35+00:00",
+   "Firm": "Maxim Group",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 310.0
+  },
+  {
+   "GradeDate": "2026-06-09T12:48:42+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 276.0,
+   "priorPriceTarget": 276.0
+  },
+  {
+   "GradeDate": "2026-06-09T10:58:06+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 360.0,
+   "priorPriceTarget": 330.0
+  },
+  {
+   "GradeDate": "2026-06-09T10:34:35+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-06-05T13:15:19+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 400.0,
+   "priorPriceTarget": 400.0
+  },
+  {
+   "GradeDate": "2026-05-26T17:30:18+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 380.0,
+   "priorPriceTarget": 330.0
+  },
+  {
+   "GradeDate": "2026-05-14T21:39:01+00:00",
+   "Firm": "Tigress Financial",
+   "ToGrade": "Strong Buy",
+   "FromGrade": "Strong Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 375.0,
+   "priorPriceTarget": 305.0
+  },
+  {
+   "GradeDate": "2026-05-14T11:06:37+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 365.0,
+   "priorPriceTarget": 330.0
+  },
+  {
+   "GradeDate": "2026-05-08T14:02:49+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 400.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-05-01T21:12:37+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 296.0,
+   "priorPriceTarget": 287.0
+  },
+  {
+   "GradeDate": "2026-05-01T19:16:50+00:00",
+   "Firm": "Maxim Group",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 310.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2026-05-01T18:31:38+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 335.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2026-05-01T15:57:09+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-05-01T15:00:25+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 253.0,
+   "priorPriceTarget": 248.0
+  },
+  {
+   "GradeDate": "2026-05-01T14:48:55+00:00",
+   "Firm": "Wells Fargo",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 310.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2026-05-01T13:14:40+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2026-05-01T12:05:46+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 276.0,
+   "priorPriceTarget": 268.0
+  },
+  {
+   "GradeDate": "2026-05-01T11:04:18+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 330.0,
+   "priorPriceTarget": 315.0
+  },
+  {
+   "GradeDate": "2026-05-01T11:00:53+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-04-28T13:06:58+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 287.0,
+   "priorPriceTarget": 280.0
+  },
+  {
+   "GradeDate": "2026-04-21T13:31:01+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-04-21T12:14:24+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 268.0,
+   "priorPriceTarget": 268.0
+  },
+  {
+   "GradeDate": "2026-04-17T13:49:05+00:00",
+   "Firm": "BNP Paribas",
+   "ToGrade": "Outperform",
+   "FromGrade": "Neutral",
+   "Action": "up",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-04-14T10:32:04+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 320.0
+  },
+  {
+   "GradeDate": "2026-03-31T14:42:50+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-03-27T12:32:56+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-03-23T17:54:21+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 315.0
+  },
+  {
+   "GradeDate": "2026-03-23T14:02:48+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 320.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2026-03-05T13:56:15+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-03-05T13:45:09+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 268.0,
+   "priorPriceTarget": 267.0
+  },
+  {
+   "GradeDate": "2026-03-03T15:20:44+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 248.0,
+   "priorPriceTarget": 239.0
+  },
+  {
+   "GradeDate": "2026-02-17T15:00:44+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-01-30T20:50:24+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 286.54,
+   "priorPriceTarget": 276.47
+  },
+  {
+   "GradeDate": "2026-01-30T20:47:29+00:00",
+   "Firm": "Maxim Group",
+   "ToGrade": "Buy",
+   "FromGrade": "Hold",
+   "Action": "up",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-01-30T20:44:54+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 315.0
+  },
+  {
+   "GradeDate": "2026-01-30T17:45:26+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2026-01-30T15:49:07+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 239.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2026-01-30T14:56:34+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2026-01-30T14:41:01+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-01-30T13:51:44+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2026-01-30T12:58:32+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 267.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2026-01-26T15:05:59+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 305.0
+  },
+  {
+   "GradeDate": "2026-01-26T15:00:02+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 276.47,
+   "priorPriceTarget": 283.36
+  },
+  {
+   "GradeDate": "2026-01-20T17:58:17+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 330.0
+  },
+  {
+   "GradeDate": "2026-01-20T12:22:33+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 330.0,
+   "priorPriceTarget": 330.0
+  },
+  {
+   "GradeDate": "2026-01-13T13:54:14+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-01-12T13:59:33+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 350.0
+  },
+  {
+   "GradeDate": "2026-01-09T16:37:16+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 330.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2025-12-17T12:06:28+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 305.0
+  },
+  {
+   "GradeDate": "2025-12-09T19:46:05+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 330.0,
+   "priorPriceTarget": 315.0
+  },
+  {
+   "GradeDate": "2025-12-08T14:24:59+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2025-12-08T14:14:28+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 350.0,
+   "priorPriceTarget": 320.0
+  },
+  {
+   "GradeDate": "2025-12-05T13:35:45+00:00",
+   "Firm": "CLSA",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 330.0,
+   "priorPriceTarget": 265.0
+  },
+  {
+   "GradeDate": "2025-12-02T14:47:28+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 315.0
+  },
+  {
+   "GradeDate": "2025-11-04T13:18:21+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-10-31T21:07:13+00:00",
+   "Firm": "Wells Fargo",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 290.0
+  },
+  {
+   "GradeDate": "2025-10-31T20:39:47+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 180.0
+  },
+  {
+   "GradeDate": "2025-10-31T19:38:32+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 245.0
+  },
+  {
+   "GradeDate": "2025-10-31T18:18:23+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 305.0,
+   "priorPriceTarget": 290.0
+  },
+  {
+   "GradeDate": "2025-10-31T17:29:44+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 320.0,
+   "priorPriceTarget": 279.0
+  },
+  {
+   "GradeDate": "2025-10-31T16:53:18+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Underperform",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 246.99,
+   "priorPriceTarget": 203.07
+  },
+  {
+   "GradeDate": "2025-10-31T16:10:20+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 275.0
+  },
+  {
+   "GradeDate": "2025-10-31T15:43:44+00:00",
+   "Firm": "Argus Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 280.0
+  },
+  {
+   "GradeDate": "2025-10-31T15:32:23+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 280.0,
+   "priorPriceTarget": 220.0
+  },
+  {
+   "GradeDate": "2025-10-31T13:28:05+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-10-31T12:36:55+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 290.0
+  },
+  {
+   "GradeDate": "2025-10-31T12:08:30+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 241.0
+  },
+  {
+   "GradeDate": "2025-10-31T11:04:07+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 305.0,
+   "priorPriceTarget": 298.0
+  },
+  {
+   "GradeDate": "2025-10-31T10:59:34+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 320.0
+  },
+  {
+   "GradeDate": "2025-10-29T11:35:21+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 320.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-10-28T12:26:00+00:00",
+   "Firm": "Baird",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 280.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2025-10-27T13:30:20+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 280.0
+  },
+  {
+   "GradeDate": "2025-10-21T19:18:17+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 279.0,
+   "priorPriceTarget": 266.0
+  },
+  {
+   "GradeDate": "2025-10-21T13:26:34+00:00",
+   "Firm": "Wells Fargo",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 245.0
+  },
+  {
+   "GradeDate": "2025-10-20T13:11:59+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Buy",
+   "FromGrade": "Hold",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 315.0,
+   "priorPriceTarget": 226.0
+  },
+  {
+   "GradeDate": "2025-10-03T12:50:53+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Underperform",
+   "FromGrade": "Hold",
+   "Action": "down",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 205.16,
+   "priorPriceTarget": 205.82
+  },
+  {
+   "GradeDate": "2025-10-02T12:45:02+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 298.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-10-01T12:20:24+00:00",
+   "Firm": "Seaport Global",
+   "ToGrade": "Buy",
+   "FromGrade": "",
+   "Action": "init",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 310.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-09-26T15:57:54+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-09-22T09:23:09+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 310.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-09-17T12:22:55+00:00",
+   "Firm": "Tigress Financial",
+   "ToGrade": "Strong Buy",
+   "FromGrade": "Strong Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 305.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2025-09-16T13:36:24+00:00",
+   "Firm": "Bernstein",
+   "ToGrade": "Outperform",
+   "FromGrade": "",
+   "Action": "init",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-09-11T13:32:30+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Buy",
+   "Action": "down",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-09-11T11:17:31+00:00",
+   "Firm": "Phillip Securities",
+   "ToGrade": "Reduce",
+   "FromGrade": "Neutral",
+   "Action": "down",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 200.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-09-10T17:51:03+00:00",
+   "Firm": "Melius Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-09-10T14:07:00+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-09-10T11:13:20+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 241.0,
+   "priorPriceTarget": 223.0
+  },
+  {
+   "GradeDate": "2025-09-10T10:47:00+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-09-09T12:29:18+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-09-08T10:10:47+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 205.82,
+   "priorPriceTarget": 190.67
+  },
+  {
+   "GradeDate": "2025-09-04T17:56:12+00:00",
+   "Firm": "MoffettNathanson",
+   "ToGrade": "Neutral",
+   "FromGrade": "Sell",
+   "Action": "up",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 225.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-09-03T15:41:12+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-09-03T14:25:00+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-08-27T17:59:13+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 266.0,
+   "priorPriceTarget": 266.0
+  },
+  {
+   "GradeDate": "2025-08-25T17:03:25+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-08-21T12:40:16+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 226.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2025-08-14T20:33:45+00:00",
+   "Firm": "Melius Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-08-13T09:42:48+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-08-08T20:33:45+00:00",
+   "Firm": "Melius Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-08-08T20:28:24+00:00",
+   "Firm": "Melius Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 246.0
+  },
+  {
+   "GradeDate": "2025-08-07T13:02:36+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-08-07T10:50:27+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-08-07T09:52:25+00:00",
+   "Firm": "Wells Fargo",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 245.0,
+   "priorPriceTarget": 245.0
+  },
+  {
+   "GradeDate": "2025-08-01T21:39:28+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-08-01T20:04:51+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 245.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-08-01T16:02:55+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 255.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-08-01T15:32:53+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 220.0,
+   "priorPriceTarget": 210.0
+  },
+  {
+   "GradeDate": "2025-08-01T13:47:43+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-08-01T13:20:37+00:00",
+   "Firm": "Raymond James",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2025-08-01T12:52:06+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 180.0,
+   "priorPriceTarget": 173.0
+  },
+  {
+   "GradeDate": "2025-08-01T11:45:29+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 223.0,
+   "priorPriceTarget": 217.0
+  },
+  {
+   "GradeDate": "2025-08-01T10:55:21+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 235.0
+  },
+  {
+   "GradeDate": "2025-08-01T10:45:10+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 235.0
+  },
+  {
+   "GradeDate": "2025-07-30T12:45:35+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-07-29T12:44:14+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 217.0,
+   "priorPriceTarget": 217.0
+  },
+  {
+   "GradeDate": "2025-07-25T10:02:52+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-07-17T19:07:12+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2025-07-09T12:19:30+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-07-01T20:09:45+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Underperform",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 188.32,
+   "priorPriceTarget": 170.62
+  },
+  {
+   "GradeDate": "2025-06-26T12:38:11+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-06-10T13:52:03+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 235.0,
+   "priorPriceTarget": 235.0
+  },
+  {
+   "GradeDate": "2025-06-10T13:43:30+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-06-10T13:10:25+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 235.0,
+   "priorPriceTarget": 235.0
+  },
+  {
+   "GradeDate": "2025-06-10T10:23:40+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-06-05T17:37:27+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 235.0,
+   "priorPriceTarget": 235.0
+  },
+  {
+   "GradeDate": "2025-06-04T10:38:49+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Hold",
+   "FromGrade": "Buy",
+   "Action": "down",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 225.0,
+   "priorPriceTarget": 225.0
+  },
+  {
+   "GradeDate": "2025-05-16T14:29:37+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-05-03T20:21:20+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 245.0
+  },
+  {
+   "GradeDate": "2025-05-02T19:37:30+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 235.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-05-02T17:56:57+00:00",
+   "Firm": "Baird",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-05-02T15:43:36+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-05-02T11:54:27+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Neutral",
+   "FromGrade": "Buy",
+   "Action": "down",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 217.0,
+   "priorPriceTarget": 263.0
+  },
+  {
+   "GradeDate": "2025-05-02T11:38:58+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Underperform",
+   "FromGrade": "Hold",
+   "Action": "down",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 170.62,
+   "priorPriceTarget": 167.88
+  },
+  {
+   "GradeDate": "2025-05-02T11:31:26+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2025-05-02T11:14:25+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 225.0,
+   "priorPriceTarget": 225.0
+  },
+  {
+   "GradeDate": "2025-05-01T12:33:07+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-05-01T11:36:38+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 263.0,
+   "priorPriceTarget": 263.0
+  },
+  {
+   "GradeDate": "2025-04-30T17:57:52+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 215.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2025-04-30T14:56:32+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 173.0,
+   "priorPriceTarget": 197.0
+  },
+  {
+   "GradeDate": "2025-04-30T12:59:58+00:00",
+   "Firm": "Raymond James",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-04-29T12:43:37+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 235.0,
+   "priorPriceTarget": 220.0
+  },
+  {
+   "GradeDate": "2025-04-24T12:33:07+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-04-23T16:14:28+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 259.0
+  },
+  {
+   "GradeDate": "2025-04-23T13:54:55+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 210.0,
+   "priorPriceTarget": 236.0
+  },
+  {
+   "GradeDate": "2025-04-14T20:04:14+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 259.0,
+   "priorPriceTarget": 242.0
+  },
+  {
+   "GradeDate": "2025-04-14T19:58:56+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 245.0,
+   "priorPriceTarget": 275.0
+  },
+  {
+   "GradeDate": "2025-04-14T17:48:12+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 290.0
+  },
+  {
+   "GradeDate": "2025-04-14T17:44:49+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 245.0,
+   "priorPriceTarget": 270.0
+  },
+  {
+   "GradeDate": "2025-04-14T12:50:02+00:00",
+   "Firm": "Keybanc",
+   "ToGrade": "Sector Weight",
+   "FromGrade": "Underweight",
+   "Action": "up",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-04-14T11:01:13+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 225.0,
+   "priorPriceTarget": 225.0
+  },
+  {
+   "GradeDate": "2025-04-09T11:53:24+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Underperform",
+   "Action": "up",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 167.88,
+   "priorPriceTarget": 202.33
+  },
+  {
+   "GradeDate": "2025-04-08T21:57:01+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 220.0,
+   "priorPriceTarget": 252.0
+  },
+  {
+   "GradeDate": "2025-04-08T20:06:32+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 242.0,
+   "priorPriceTarget": 294.0
+  },
+  {
+   "GradeDate": "2025-04-08T14:55:30+00:00",
+   "Firm": "Keybanc",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 170.0,
+   "priorPriceTarget": 200.0
+  },
+  {
+   "GradeDate": "2025-04-07T14:43:19+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2025-04-04T10:24:43+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-04-03T12:33:16+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 265.0
+  },
+  {
+   "GradeDate": "2025-04-03T11:17:14+00:00",
+   "Firm": "Tigress Financial",
+   "ToGrade": "Strong Buy",
+   "FromGrade": "Strong Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 295.0
+  },
+  {
+   "GradeDate": "2025-04-03T11:12:23+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 263.0,
+   "priorPriceTarget": 263.0
+  },
+  {
+   "GradeDate": "2025-04-03T10:20:14+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 202.33,
+   "priorPriceTarget": 202.33
+  },
+  {
+   "GradeDate": "2025-03-31T10:22:18+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 294.0,
+   "priorPriceTarget": 294.0
+  },
+  {
+   "GradeDate": "2025-03-18T11:12:50+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-03-14T13:51:36+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2025-03-12T12:12:22+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 252.0,
+   "priorPriceTarget": 275.0
+  },
+  {
+   "GradeDate": "2025-03-03T13:56:49+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2025-02-19T11:25:26+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 294.0,
+   "priorPriceTarget": 294.0
+  },
+  {
+   "GradeDate": "2025-01-31T19:45:59+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 255.0
+  },
+  {
+   "GradeDate": "2025-01-31T12:31:06+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-01-31T12:09:41+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 273.0
+  },
+  {
+   "GradeDate": "2025-01-31T12:06:20+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-01-31T12:04:11+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 265.0,
+   "priorPriceTarget": 253.0
+  },
+  {
+   "GradeDate": "2025-01-31T11:27:47+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 197.0,
+   "priorPriceTarget": 183.0
+  },
+  {
+   "GradeDate": "2025-01-31T11:24:37+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 270.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-01-31T11:18:38+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Underperform",
+   "FromGrade": "Underperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 202.33,
+   "priorPriceTarget": 200.75
+  },
+  {
+   "GradeDate": "2025-01-31T11:04:50+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 294.0,
+   "priorPriceTarget": 280.0
+  },
+  {
+   "GradeDate": "2025-01-31T08:10:29+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-01-30T11:18:56+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 290.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-01-29T12:25:37+00:00",
+   "Firm": "Oppenheimer",
+   "ToGrade": "Perform",
+   "FromGrade": "Outperform",
+   "Action": "down",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-01-29T11:23:29+00:00",
+   "Firm": "Piper Sandler",
+   "ToGrade": "Perform",
+   "FromGrade": "Outperform",
+   "Action": "down",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2025-01-28T08:13:10+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2025-01-27T12:00:04+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 262.0,
+   "priorPriceTarget": 262.0
+  },
+  {
+   "GradeDate": "2025-01-24T11:49:46+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 253.0,
+   "priorPriceTarget": 256.0
+  },
+  {
+   "GradeDate": "2025-01-23T16:21:27+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 325.0
+  },
+  {
+   "GradeDate": "2025-01-23T11:11:15+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 280.0,
+   "priorPriceTarget": 286.0
+  },
+  {
+   "GradeDate": "2025-01-22T12:16:48+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 183.0,
+   "priorPriceTarget": 184.0
+  },
+  {
+   "GradeDate": "2025-01-21T14:39:51+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Hold",
+   "FromGrade": "Buy",
+   "Action": "down",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 275.0
+  },
+  {
+   "GradeDate": "2025-01-21T13:22:46+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 265.0
+  },
+  {
+   "GradeDate": "2025-01-21T11:58:59+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2025-01-21T11:37:01+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Underperform",
+   "FromGrade": "Hold",
+   "Action": "down",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 200.75,
+   "priorPriceTarget": 211.84
+  },
+  {
+   "GradeDate": "2025-01-07T10:20:57+00:00",
+   "Firm": "MoffettNathanson",
+   "ToGrade": "Sell",
+   "FromGrade": "Neutral",
+   "Action": "down",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 188.0,
+   "priorPriceTarget": 188.0
+  },
+  {
+   "GradeDate": "2025-01-03T15:29:26+00:00",
+   "Firm": "Bernstein",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2025-01-03T13:56:11+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 256.0
+  },
+  {
+   "GradeDate": "2024-12-26T17:03:32+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 325.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2024-12-18T11:00:18+00:00",
+   "Firm": "Daiwa Capital",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 255.0
+  },
+  {
+   "GradeDate": "2024-12-13T14:28:55+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 273.0,
+   "priorPriceTarget": 273.0
+  },
+  {
+   "GradeDate": "2024-12-10T11:11:52+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-12-03T10:41:07+00:00",
+   "Firm": "HSBC",
+   "ToGrade": "Hold",
+   "FromGrade": "",
+   "Action": "init",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 160.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2024-12-02T11:26:17+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 211.84,
+   "priorPriceTarget": 211.84
+  },
+  {
+   "GradeDate": "2024-11-29T15:34:06+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2024-11-25T14:22:56+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 273.0,
+   "priorPriceTarget": 273.0
+  },
+  {
+   "GradeDate": "2024-11-20T10:50:37+00:00",
+   "Firm": "Susquehanna",
+   "ToGrade": "Positive",
+   "FromGrade": "Positive",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 210.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2024-11-15T11:28:38+00:00",
+   "Firm": "Jefferies",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 211.84,
+   "priorPriceTarget": 211.84
+  },
+  {
+   "GradeDate": "2024-11-04T10:54:32+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 300.0
+  },
+  {
+   "GradeDate": "2024-11-01T18:16:16+00:00",
+   "Firm": "Maxim Group",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 215.0,
+   "priorPriceTarget": 203.0
+  },
+  {
+   "GradeDate": "2024-11-01T13:47:23+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 184.0,
+   "priorPriceTarget": 186.0
+  },
+  {
+   "GradeDate": "2024-11-01T11:30:34+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 262.0,
+   "priorPriceTarget": 261.0
+  },
+  {
+   "GradeDate": "2024-11-01T10:30:19+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-11-01T10:18:56+00:00",
+   "Firm": "DA Davidson",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-11-01T09:52:44+00:00",
+   "Firm": "Oppenheimer",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2024-11-01T09:46:33+00:00",
+   "Firm": "HSBC",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 190.0,
+   "priorPriceTarget": 190.0
+  },
+  {
+   "GradeDate": "2024-10-25T16:17:57+00:00",
+   "Firm": "Keybanc",
+   "ToGrade": "Underweight",
+   "FromGrade": "Sector Weight",
+   "Action": "down",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 200.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2024-10-21T09:54:49+00:00",
+   "Firm": "CFRA",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-10-03T17:20:35+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 256.0
+  },
+  {
+   "GradeDate": "2024-10-01T15:58:30+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 186.0,
+   "priorPriceTarget": 186.0
+  },
+  {
+   "GradeDate": "2024-09-25T14:27:12+00:00",
+   "Firm": "New Street Research",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 225.0,
+   "priorPriceTarget": 225.0
+  },
+  {
+   "GradeDate": "2024-09-24T09:42:31+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-09-19T10:41:39+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-09-16T16:00:10+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2024-09-10T15:48:17+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 265.0,
+   "priorPriceTarget": 265.0
+  },
+  {
+   "GradeDate": "2024-09-10T15:30:03+00:00",
+   "Firm": "Oppenheimer",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2024-09-10T13:10:16+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 285.0
+  },
+  {
+   "GradeDate": "2024-09-10T13:07:33+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 256.0
+  },
+  {
+   "GradeDate": "2024-09-10T13:01:55+00:00",
+   "Firm": "Maxim Group",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 203.0,
+   "priorPriceTarget": 203.0
+  },
+  {
+   "GradeDate": "2024-09-10T12:59:45+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 261.0,
+   "priorPriceTarget": 261.0
+  },
+  {
+   "GradeDate": "2024-09-10T12:45:54+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 273.0,
+   "priorPriceTarget": 273.0
+  },
+  {
+   "GradeDate": "2024-09-10T10:18:32+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-09-09T12:39:52+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 285.0,
+   "priorPriceTarget": 285.0
+  },
+  {
+   "GradeDate": "2024-09-05T16:27:20+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 256.0
+  },
+  {
+   "GradeDate": "2024-09-04T14:02:31+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 236.0,
+   "priorPriceTarget": 190.0
+  },
+  {
+   "GradeDate": "2024-08-28T18:00:21+00:00",
+   "Firm": "Tigress Financial",
+   "ToGrade": "Strong Buy",
+   "FromGrade": "Strong Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 295.0,
+   "priorPriceTarget": 245.0
+  },
+  {
+   "GradeDate": "2024-08-27T14:24:49+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 255.0,
+   "priorPriceTarget": 255.0
+  },
+  {
+   "GradeDate": "2024-08-27T12:21:40+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 273.0,
+   "priorPriceTarget": 273.0
+  },
+  {
+   "GradeDate": "2024-08-27T12:03:39+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2024-08-27T11:39:43+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 256.0
+  },
+  {
+   "GradeDate": "2024-08-27T10:32:52+00:00",
+   "Firm": "Melius Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 265.0,
+   "priorPriceTarget": 265.0
+  },
+  {
+   "GradeDate": "2024-08-19T14:26:39+00:00",
+   "Firm": "MoffettNathanson",
+   "ToGrade": "Neutral",
+   "FromGrade": "",
+   "Action": "init",
+   "priceTargetAction": "Announces",
+   "currentPriceTarget": 211.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2024-08-06T16:12:26+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 273.0,
+   "priorPriceTarget": 273.0
+  },
+  {
+   "GradeDate": "2024-08-05T19:33:19+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-08-02T17:44:09+00:00",
+   "Firm": "Maxim Group",
+   "ToGrade": "Hold",
+   "FromGrade": "Hold",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 203.0,
+   "priorPriceTarget": 195.0
+  },
+  {
+   "GradeDate": "2024-08-02T15:57:25+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 261.0,
+   "priorPriceTarget": 260.0
+  },
+  {
+   "GradeDate": "2024-08-02T13:04:02+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 285.0,
+   "priorPriceTarget": 275.0
+  },
+  {
+   "GradeDate": "2024-08-02T12:01:24+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 265.0
+  },
+  {
+   "GradeDate": "2024-08-02T11:19:02+00:00",
+   "Firm": "Citigroup",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 255.0,
+   "priorPriceTarget": 210.0
+  },
+  {
+   "GradeDate": "2024-08-02T11:14:53+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 186.0,
+   "priorPriceTarget": 187.0
+  },
+  {
+   "GradeDate": "2024-07-29T17:04:14+00:00",
+   "Firm": "TD Cowen",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 220.0
+  },
+  {
+   "GradeDate": "2024-07-26T17:27:02+00:00",
+   "Firm": "Raymond James",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 200.0
+  },
+  {
+   "GradeDate": "2024-07-25T09:11:34+00:00",
+   "Firm": "Baird",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 200.0
+  },
+  {
+   "GradeDate": "2024-07-24T16:06:57+00:00",
+   "Firm": "Barclays",
+   "ToGrade": "Underweight",
+   "FromGrade": "Underweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 187.0,
+   "priorPriceTarget": 164.0
+  },
+  {
+   "GradeDate": "2024-07-24T12:25:40+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 265.0,
+   "priorPriceTarget": 245.0
+  },
+  {
+   "GradeDate": "2024-07-18T14:37:54+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 265.0,
+   "priorPriceTarget": 238.0
+  },
+  {
+   "GradeDate": "2024-07-17T18:19:22+00:00",
+   "Firm": "CFRA",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 240.0
+  },
+  {
+   "GradeDate": "2024-07-15T12:08:21+00:00",
+   "Firm": "Loop Capital",
+   "ToGrade": "Buy",
+   "FromGrade": "Hold",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 300.0,
+   "priorPriceTarget": 170.0
+  },
+  {
+   "GradeDate": "2024-07-15T09:41:27+00:00",
+   "Firm": "Morgan Stanley",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 273.0,
+   "priorPriceTarget": 216.0
+  },
+  {
+   "GradeDate": "2024-07-11T14:00:37+00:00",
+   "Firm": "Wedbush",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 275.0,
+   "priorPriceTarget": 275.0
+  },
+  {
+   "GradeDate": "2024-07-11T13:41:42+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 256.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2024-07-10T10:37:55+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 220.0
+  },
+  {
+   "GradeDate": "2024-07-09T17:17:35+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2024-07-01T13:35:35+00:00",
+   "Firm": "UBS",
+   "ToGrade": "Neutral",
+   "FromGrade": "Neutral",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 190.0,
+   "priorPriceTarget": 190.0
+  },
+  {
+   "GradeDate": "2024-07-01T10:47:53+00:00",
+   "Firm": "Needham",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "reit",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 220.0,
+   "priorPriceTarget": 220.0
+  },
+  {
+   "GradeDate": "2024-06-28T11:53:54+00:00",
+   "Firm": "Oppenheimer",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 200.0
+  },
+  {
+   "GradeDate": "2024-06-26T16:55:14+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2024-06-26T12:12:19+00:00",
+   "Firm": "Rosenblatt",
+   "ToGrade": "Buy",
+   "FromGrade": "Neutral",
+   "Action": "up",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 196.0
+  },
+  {
+   "GradeDate": "2024-06-25T14:31:50+00:00",
+   "Firm": "Evercore ISI Group",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 250.0,
+   "priorPriceTarget": 220.0
+  },
+  {
+   "GradeDate": "2024-06-24T17:24:31+00:00",
+   "Firm": "Melius Research",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 260.0,
+   "priorPriceTarget": 227.0
+  },
+  {
+   "GradeDate": "2024-06-21T09:46:10+00:00",
+   "Firm": "Bernstein",
+   "ToGrade": "Outperform",
+   "FromGrade": "Outperform",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 240.0,
+   "priorPriceTarget": 195.0
+  },
+  {
+   "GradeDate": "2024-06-18T13:44:54+00:00",
+   "Firm": "JP Morgan",
+   "ToGrade": "Overweight",
+   "FromGrade": "Overweight",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 245.0,
+   "priorPriceTarget": 225.0
+  },
+  {
+   "GradeDate": "2024-06-14T16:16:23+00:00",
+   "Firm": "Erste Group",
+   "ToGrade": "Buy",
+   "FromGrade": "Hold",
+   "Action": "up",
+   "priceTargetAction": "",
+   "currentPriceTarget": 0.0,
+   "priorPriceTarget": 0.0
+  },
+  {
+   "GradeDate": "2024-06-12T11:35:48+00:00",
+   "Firm": "B of A Securities",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Maintains",
+   "currentPriceTarget": 230.0,
+   "priorPriceTarget": 230.0
+  },
+  {
+   "GradeDate": "2018-11-29T14:22:18+00:00",
+   "Firm": "Canaccord Genuity",
+   "ToGrade": "Buy",
+   "FromGrade": "Buy",
+   "Action": "main",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 225.0,
+   "priorPriceTarget": 250.0
+  },
+  {
+   "GradeDate": "2018-11-20T12:01:31+00:00",
+   "Firm": "Goldman Sachs",
+   "ToGrade": "Neutral",
+   "FromGrade": "",
+   "Action": "reit",
+   "priceTargetAction": "Lowers",
+   "currentPriceTarget": 182.0,
+   "priorPriceTarget": 209.0
+  },
+  {
+   "GradeDate": "2012-09-12T11:51:00+00:00",
+   "Firm": "Hudson Square",
+   "ToGrade": "Buy",
+   "FromGrade": "",
+   "Action": "main",
+   "priceTargetAction": "Raises",
+   "currentPriceTarget": 900.0,
+   "priorPriceTarget": 700.0
+  }
+ ]
+}

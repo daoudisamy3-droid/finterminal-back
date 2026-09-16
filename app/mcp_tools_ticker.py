@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — 24 outils.
+"""Outils MCP de la famille ticker — 27 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -76,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 24 outils de la famille ticker."""
+    """Enregistre les 27 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -187,18 +187,132 @@ def register(server: FastMCP) -> None:
 
     @server.tool()
     async def ticker_analyst_estimates(symbol: str) -> dict[str, Any]:
-        """PRÉVISIONS DE CHIFFRES par exercice : revenueAvg, epsAvg, ebitdaAvg.
+        """PRÉVISIONS DE CHIFFRES par exercice : revenueAvg, epsAvg, fourchettes.
 
-        FMP seul. À NE PAS CONFONDRE avec `ticker_recommendations`, qui compte
-        des avis. Les deux familles ont été séparées précisément parce qu'un
-        comptage servi sous ce nom obligeait à renifler la forme.
+        FMP d'abord, yfinance ensuite. MÊME FORME (FMP) QUELLE QUE SOIT LA
+        SOURCE, MAIS PAS LA MÊME PROFONDEUR : `source: "fmp"` rend jusqu'à 10
+        exercices avec EBITDA, EBIT, résultat net et SG&A prévisionnels ;
+        `source: "yfinance"` rend DEUX exercices (en cours et suivant), ces
+        quatre familles à `null` (la source ne les publie pas), et cinq clés
+        en plus : `periodLabel` (`0y`/`+1y`), `sourcePeriodEnd`,
+        `yearAgoEps`, `yearAgoRevenue`, `reportedCurrency`. Lire les montants
+        dans `reportedCurrency`, PAS dans la devise de cotation : RIO.L cote
+        en pence et prévoit en dollars. Chez yfinance, `date` est la fin
+        d'exercice résolue ; pour l'exercice suivant c'est l'anniversaire,
+        à quelques jours près chez un émetteur à exercice de 52/53 semaines.
 
-        Pas de couverture -> 404 `data_unavailable`, avec le renvoi vers
-        `/recommendations` dans le `detail`. FMP en panne -> 503. Les deux
-        codes sont distincts à dessein : l'un est définitif, l'autre se
-        retente.
+        À NE PAS CONFONDRE avec `ticker_recommendations`, qui compte des
+        avis : les deux familles ont été séparées précisément parce qu'un
+        comptage servi sous ce nom obligeait à renifler la forme. Pour
+        l'évolution du consensus dans le temps : `ticker_estimate_revisions`.
+
+        Aucune source ne couvre le titre -> 404 `data_unavailable`, avec le
+        renvoi vers `/recommendations` dans le `detail`. Une source en panne
+        et aucune réponse -> 503. Les deux codes sont distincts à dessein :
+        l'un est définitif, l'autre se retente.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/analyst-estimates")
+
+    @server.tool()
+    async def ticker_estimate_revisions(
+        symbol: str, days: int = 30, source: str | None = None
+    ) -> dict[str, Any]:
+        """HISTORIQUE du consensus, tel que NOTRE job l'a capturé chaque jour.
+
+        Lu dans notre base (table de snapshot quotidien, alimentée depuis le
+        2026-09-06), aucun appel à un fournisseur. Une série par
+        (source, exercice) : EPS et chiffre d'affaires moyens et fourchettes,
+        comptes d'analystes ; chez yfinance, en plus, les révisions à la
+        hausse/baisse sur 7 et 30 jours et l'EPS d'il y a 7/30/60/90 jours ;
+        chez FMP, EBITDA/EBIT/résultat net/SG&A. FORME COLONNAIRE :
+        `values[champ][i]` correspond à `snapshot_dates[i]`. `change` donne
+        première et dernière valeur connues de la fenêtre et l'écart relatif.
+
+        JAMAIS DEUX SOURCES DANS UNE SÉRIE, et aucune ne comble l'autre : lire
+        `source` sur chaque série. Un même instrument peut apparaître sous
+        deux symboles stockés (`AIXA` et `AIXA.DE`, mesuré) : séries voisines,
+        jamais fusionnées. `captures` liste chaque tentative, REFUS compris
+        (ex. FMP `refused` 402 sur EOG).
+
+        Périmètre : celui du job (positions ouvertes du portefeuille en
+        yfinance, univers servi par FMP), pas celui du marché. Un titre hors
+        périmètre rend 200 avec `series: []` et `unavailable_reason`
+        (`no_capture_in_window`, `nothing_written_in_window`) ; base
+        injoignable -> `unavailable_reason: "store_unreachable"`, ce qui
+        n'est PAS une absence de donnée.
+
+        `days` : 30 par défaut, 1 à 1095. Un titre FMP pèse ~390 octets par
+        jour et par exercice (10 exercices) : au-delà d'environ 50 jours il
+        DÉPASSE LE PLAFOND du relais. `source` : `yfinance` ou `fmp`.
+        """
+        params: dict[str, Any] = {"days": days}
+        if source is not None:
+            params["source"] = source
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/estimate-revisions",
+            params,
+            narrow_with="days=30 ou moins, ou source=yfinance",
+        )
+
+    @server.tool()
+    async def ticker_growth_estimates(symbol: str) -> dict[str, Any]:
+        """Croissance attendue du BPA : le titre contre un indice de référence.
+
+        Forme propre, pas FMP : `data.periods` liste `0q`, `+1q` (trimestres
+        en cours et suivant), `0y`, `+1y` (exercices) et `LTG` (long terme),
+        chacune avec `stock_trend` et `index_trend` EN FRACTION (0,18 =
+        +18 %), plus `source_period_end`, la fin de période que la source
+        attache à l'étiquette (arrondie au mois). `industry_trend` et
+        `sector_trend` existent dans la forme mais la source ne les remplit
+        pas (mesuré sur 5 titres) ; `comparisons_available` dit lesquelles le
+        sont.
+
+        LA RÉFÉRENCE EST `data.index_symbol`, et c'est `SP5` (S&P 500) y
+        compris pour un titre allemand ou britannique (AIXA.DE, RIO.L
+        mesurés) : ne pas lire `index_trend` comme la croissance du marché
+        local. `stock_trend` est la croissance publiée par la source ; elle
+        peut différer de quelques dixièmes de celle qu'on recalculerait
+        depuis `ticker_analyst_estimates`. `LTG` du titre est souvent `null`.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/growth-estimates")
+
+    @server.tool()
+    async def ticker_analyst_actions(
+        symbol: str, months: int = 24, limit: int = 200
+    ) -> dict[str, Any]:
+        """Relèvements, abaissements, initiations et objectifs de cours, DATÉS.
+
+        Une ligne par note de courtier, la plus récente d'abord : `date`
+        (UTC), `firm`, `from_grade` -> `to_grade`, `action` (`upgrade`,
+        `downgrade`, `maintain`, `reiterate`, `initiate`),
+        `price_target_action`, `price_target` et `prior_price_target`
+        (`null` quand la note n'en porte pas — jamais 0). Forme propre :
+        `data` = `{items, window}`.
+
+        L'HISTORIQUE EST BORNÉ, ET LE DIT : `months` (24 par défaut, 1 à 180)
+        puis `limit` lignes (200 par défaut, 1 à 500). `data.window` donne
+        `rows_in_window`, `rows_served` et `truncated` ; si `truncated` est
+        vrai, la liste n'est PAS l'historique complet de la fenêtre.
+        `rows_available` et `oldest_available` disent jusqu'où la source
+        remonte (2012 sur AAPL).
+
+        À distinguer de `ticker_analyst_grades` (un comptage d'avis sans
+        date) et de `ticker_recommendations` (comptage par mois). Couverture
+        mesurée : les cotations US, ADR compris ; RIO.L et AIXA.DE ne sont
+        PAS servis.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        un symbole inexistant : vérifier l'existence d'un ticker par
+        `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/analyst-actions",
+            {"months": months, "limit": limit},
+        )
 
     @server.tool()
     async def ticker_recommendations(symbol: str) -> dict[str, Any]:
@@ -220,7 +334,10 @@ def register(server: FastMCP) -> None:
         """Consensus des notations analystes (FMP `grades-consensus`).
 
         Pas de fallback. Une source qui échoue rend `source: "none"` et
-        `data: []` — jamais `source: "fmp"` sur un échec.
+        `data: []` — jamais `source: "fmp"` sur un échec. Sur le plan FMP
+        actuel, c'est le cas le plus fréquent : pour l'historique daté des
+        notes, `ticker_analyst_actions` ; pour le comptage par mois,
+        `ticker_recommendations`.
 
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
@@ -233,7 +350,11 @@ def register(server: FastMCP) -> None:
         """Consensus des objectifs de cours : haut, bas, médiane, moyenne.
 
         Forme FMP quelle que soit la source ; le chemin yfinance ajoute
-        `numberOfAnalystOpinions`, un sur-ensemble et non une divergence.
+        `numberOfAnalystOpinions`, un sur-ensemble et non une divergence, et
+        sert la médiane (`targetMedian`) comme FMP. Les objectifs sont dans
+        la DEVISE DE COTATION (RIO.L : pence). Le cours n'est pas servi ici —
+        le lire sur `ticker_quote` ; l'objectif bas peut être au-dessus du
+        cours (AIXA.DE mesuré).
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/price-target")
 

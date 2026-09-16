@@ -1,0 +1,88 @@
+{
+ "_meta": {
+  "symbol": "AIXA.DE",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_analyst_estimates('AIXA.DE'), cache no-op"
+ },
+ "payload": {
+  "info": {
+   "symbol": "AIXA.DE",
+   "nextFiscalYearEnd": 1798675200,
+   "financialCurrency": "EUR"
+  },
+  "earnings_estimate": {
+   "0q": {
+    "avg": 0.31194,
+    "low": 0.30567,
+    "high": 0.31794,
+    "yearAgoEps": 0.11,
+    "numberOfAnalysts": 3,
+    "growth": 1.8358
+   },
+   "+1q": {
+    "avg": 0.45566,
+    "low": 0.40912,
+    "high": 0.48618,
+    "yearAgoEps": 0.43,
+    "numberOfAnalysts": 3,
+    "growth": 0.059699997
+   },
+   "0y": {
+    "avg": 0.73555,
+    "low": 0.64169,
+    "high": 0.81933,
+    "yearAgoEps": 0.76,
+    "numberOfAnalysts": 15,
+    "growth": -0.0322
+   },
+   "+1y": {
+    "avg": 1.3562,
+    "low": 0.98192,
+    "high": 1.63,
+    "yearAgoEps": 0.73555,
+    "numberOfAnalysts": 15,
+    "growth": 0.84379995
+   }
+  },
+  "revenue_estimate": {
+   "0q": {
+    "avg": 180954040,
+    "low": 180280300,
+    "high": 181504010,
+    "numberOfAnalysts": 3,
+    "yearAgoRevenue": 119555000,
+    "growth": 0.5136
+   },
+   "+1q": {
+    "avg": 217464650,
+    "low": 206153460,
+    "high": 223749480,
+    "numberOfAnalysts": 3,
+    "yearAgoRevenue": 187047000,
+    "growth": 0.1626
+   },
+   "0y": {
+    "avg": 576034280,
+    "low": 559020570,
+    "high": 590000000,
+    "numberOfAnalysts": 14,
+    "yearAgoRevenue": 556552000,
+    "growth": 0.035
+   },
+   "+1y": {
+    "avg": 802465090,
+    "low": 697582380,
+    "high": 879778920,
+    "numberOfAnalysts": 14,
+    "yearAgoRevenue": 576034280,
+    "growth": 0.39310002
+   }
+  },
+  "period_end_dates": {
+   "0q": "2026-09-30",
+   "+1q": "2026-12-31",
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  }
+ }
+}

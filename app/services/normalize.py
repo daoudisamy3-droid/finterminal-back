@@ -28,7 +28,7 @@ Chaque source date à partir du champ QU'ELLE fournit, jamais d'une horloge :
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 
@@ -305,57 +305,61 @@ def finnhub_earnings_to_fmp(payload: dict | None) -> list[dict]:
 _PRICE_TARGET_EXTRA_KEYS = ("numberOfAnalystOpinions",)
 
 
-def yfinance_price_target_to_fmp(info: dict | None, symbol: str) -> list[dict]:
-    """Mappe un price target yfinance vers le format FMP (liste à 1 objet).
+def yfinance_price_target_to_fmp(payload: dict | None, symbol: str) -> list[dict]:
+    """Mappe un price target yfinance (payload v2) vers le format FMP (liste à 1 objet).
 
-    Contrairement aux estimations d'analystes, le price target EST la même
-    donnée des deux côtés — un consensus de cibles de cours. Seule la forme
-    diffère, donc un normalizer est légitime ici : il traduit, il n'invente pas.
+    Contrairement au comptage d'avis, le price target EST la même donnée des
+    deux côtés — un consensus de cibles de cours. Seule la forme diffère, donc
+    un normalizer est légitime ici : il traduit, il n'invente pas.
 
-    Mesuré en prod avant correctif, sur le MÊME endpoint :
+    Mesuré en prod avant le premier correctif, sur le MÊME endpoint :
 
         /ticker/AAPL/price-target  source=fmp       type=list
           [{"symbol": "AAPL", "targetHigh": 400, "targetLow": 245,
             "targetConsensus": 340.72, "targetMedian": 360}]
 
         /ticker/EOG/price-target   source=yfinance  type=dict
-          {"targetMeanPrice": 158.51852, "targetHighPrice": 193.0,
-           "targetLowPrice": 127.0, "numberOfAnalystOpinions": 27}
 
-    Type différent (liste contre dict) ET noms de champs différents : le front
-    devait renifler la source pour savoir quoi lire.
+    Entrée (v2, `YFinanceService.get_price_target`) :
 
-    **`targetMedian` reste `null`.** yfinance ne publie pas de médiane. Y
-    recopier `targetMeanPrice` remplirait le champ avec une valeur juste sous
-    un nom faux — moyenne et médiane divergent d'autant plus que les cibles
-    sont dispersées, et c'est précisément quand elles divergent que la médiane
-    aurait de l'intérêt. Sur AAPL, FMP publie les deux : 340,72 contre 360,
-    soit 5,7 % d'écart. `null ≠ une valeur voisine`.
+        {"targets": {"high", "low", "mean", "median"},
+         "numberOfAnalystOpinions": n}
+
+    **`targetMedian` est désormais SERVI** depuis `analyst_price_targets`. La
+    v1 lisait quatre clés de `.info` sans `targetMedianPrice` et en concluait
+    que yfinance ne publiait pas de médiane : c'était le fetcher qui ne la
+    lisait pas. Mesuré le 2026-09-16 : AAPL médiane 335,0 contre moyenne
+    327,20 ; EOG 157,0 contre 161,39. La règle d'origine tient toujours : la
+    médiane ne se recopie JAMAIS depuis la moyenne — absente, elle sort `null`.
 
     `numberOfAnalystOpinions` est conservé en clé **additive** : FMP ne le
-    fournit pas, mais le nombre d'analystes derrière un consensus est ce qui
-    dit s'il vaut quelque chose. Le perdre pour l'uniformité serait jeter de
-    la donnée au nom d'un contrat.
+    fournit pas, et le nombre d'analystes derrière un consensus est ce qui dit
+    s'il vaut quelque chose.
 
-    Aucune cible exploitable -> `[]`. Un objet dont les trois cibles sont
-    `null` n'est pas un consensus, c'est une réponse vide déguisée : mieux
-    vaut une liste vide, que le front sait lire, qu'une ligne de `null` qu'il
-    doit inspecter champ par champ.
+    **Le cours (`current`) n'est pas servi**, alors que la source le donne :
+    ce payload vit 12 h en cache, et un prix caché 12 h est un prix faux. À
+    lire sur `/quote`. Conséquence à connaître, mesurée : AIXA.DE a un objectif
+    BAS (40,0) au-dessus du cours (34,21) — une « fourchette » ne contient pas
+    toujours le cours.
+
+    Aucune cible exploitable -> `[]`. Un objet dont les quatre cibles sont
+    `null` n'est pas un consensus, c'est une réponse vide déguisée.
 
     À savoir : `try_sources` ne bascule sur la source suivante que sur
-    EXCEPTION, jamais sur un résultat vide (contrairement à
-    `try_sources_chain`, qui traite `None` comme un échec). Ce `[]` est donc
-    servi tel quel, avec `source: "yfinance"` et un 200 — et c'est le
-    comportement voulu : une absence de couverture analyste est un fait, pas
-    une panne. FMP, lui, lève `DataIncompleteError` sur liste vide, donc son
-    absence de couverture laisse bien la main à yfinance.
+    EXCEPTION, jamais sur un résultat vide. Ce `[]` est donc servi tel quel,
+    avec `source: "yfinance"` et un 200 — une absence de couverture analyste
+    est un fait, pas une panne.
     """
-    if not info:
+    if not payload or not isinstance(payload, dict):
         return []
-    consensus = _to_float(info.get("targetMeanPrice"))
-    high = _to_float(info.get("targetHighPrice"))
-    low = _to_float(info.get("targetLowPrice"))
-    if consensus is None and high is None and low is None:
+    targets = payload.get("targets") or {}
+    if not isinstance(targets, dict):
+        return []
+    consensus = _to_float(targets.get("mean"))
+    high = _to_float(targets.get("high"))
+    low = _to_float(targets.get("low"))
+    median = _to_float(targets.get("median"))
+    if all(value is None for value in (consensus, high, low, median)):
         return []
     return [
         {
@@ -363,9 +367,8 @@ def yfinance_price_target_to_fmp(info: dict | None, symbol: str) -> list[dict]:
             "targetHigh": high,
             "targetLow": low,
             "targetConsensus": consensus,
-            # yfinance ne fournit pas de médiane. Ne pas y mettre la moyenne.
-            "targetMedian": None,
-            "numberOfAnalystOpinions": info.get("numberOfAnalystOpinions"),
+            "targetMedian": median,
+            "numberOfAnalystOpinions": _rec_int(payload.get("numberOfAnalystOpinions")),
         }
     ]
 
@@ -466,4 +469,274 @@ def fmp_grades_to_recommendations(payload: Any) -> list[dict]:
         if all(value is None for value in counts.values()):
             continue
         out.append({"period": "0m", **counts, "consensus": row.get("consensus")})
+    return out
+
+
+# ---------------------------------------------------------------------------
+# `/analyst-estimates` — yfinance vers la forme FMP
+# ---------------------------------------------------------------------------
+
+# Les 22 clés d'une ligne FMP `/stable/analyst-estimates`, dans l'ordre FMP
+# (fixture réelle `tests/fixtures/estimates/fmp_bac_2026_09_06.json`).
+FMP_ESTIMATE_KEYS = (
+    "symbol", "date",
+    "revenueLow", "revenueHigh", "revenueAvg",
+    "ebitdaLow", "ebitdaHigh", "ebitdaAvg",
+    "ebitLow", "ebitHigh", "ebitAvg",
+    "netIncomeLow", "netIncomeHigh", "netIncomeAvg",
+    "sgaExpenseLow", "sgaExpenseHigh", "sgaExpenseAvg",
+    "epsAvg", "epsHigh", "epsLow",
+    "numAnalystsRevenue", "numAnalystsEps",
+)
+
+# Clés additives du chemin yfinance, hors contrat FMP — même principe que
+# `_QUOTE_DATING_KEYS` : elles s'ajoutent, elles ne remplacent rien.
+#
+# - `periodLabel` : l'étiquette RELATIVE de la source (`0y`, `+1y`). `date`
+#   est notre résolution ; l'étiquette brute permet de la vérifier.
+# - `sourcePeriodEnd` : l'`endDate` que Yahoo publie pour cette étiquette,
+#   arrondie au mois (AAPL `0y` -> `2026-09-30` pour un exercice clos le 27).
+# - `yearAgoEps` / `yearAgoRevenue` : le réalisé de l'exercice précédent, tel
+#   que la source le rattache à la période. AAPL `0y` -> 7,46, égal au BPA
+#   dilué FY2025 du compte de résultat : c'est le recoupement qui prouve que
+#   `0y` est bien FY2026.
+# - `reportedCurrency` : `financialCurrency`. Mesuré : RIO.L cote en pence
+#   (`GBp`) mais ses prévisions sont en USD (BPA `0y` 8,43, à comparer aux
+#   8,65 de l'ADR RIO). Formater ces chiffres dans la devise de cotation
+#   serait faux d'un facteur 100 et d'une devise.
+YF_ESTIMATE_EXTRA_KEYS = (
+    "periodLabel", "sourcePeriodEnd", "yearAgoEps", "yearAgoRevenue", "reportedCurrency",
+)
+
+# Tolérance entre la fin d'exercice exacte (`nextFiscalYearEnd`) et l'`endDate`
+# arrondi que Yahoo attache à `0y`. Mesuré : 3 jours sur AAPL (27 contre 30
+# septembre), 0 sur les trois émetteurs clos au 31 décembre. 7 jours couvrent
+# un exercice de 52/53 semaines qui déborde sur le mois suivant ; un écart plus
+# grand signifie que les deux champs ne désignent pas le même exercice — la
+# situation exacte d'un passage d'exercice mal synchronisé.
+PERIOD_END_TOLERANCE_DAYS = 7
+
+
+def _iso_day(value: Any) -> date | None:
+    if not isinstance(value, str) or len(value) < 10:
+        return None
+    try:
+        return date.fromisoformat(value[:10])
+    except ValueError:
+        return None
+
+
+def yfinance_estimates_anchor(
+    payload: dict | None, today: date
+) -> tuple[date | None, str | None]:
+    """Fin de l'exercice `0y`, résolue ET recoupée. `(date, None)` ou `(None, raison)`.
+
+    **Même règle que le snapshot quotidien** (`estimates_snapshot.resolve_anchor`,
+    garde de 400 jours comprise), importée et non recopiée : l'API et la table
+    d'historique doivent dater une même étiquette de la même façon, sinon une
+    révision lue d'un côté ne se retrouverait pas de l'autre.
+
+    **Plus un recoupement que le snapshot n'a pas** : l'`endDate` que la source
+    attache elle-même à `0y` doit tomber à `PERIOD_END_TOLERANCE_DAYS` jours de
+    l'ancre. C'est une contradiction vérifiable entre deux champs de la même
+    source — la seule que la doctrine autorise à trancher. Elle vise le
+    passage d'exercice : si `nextFiscalYearEnd` avance avant que `0y` ne
+    change d'exercice (ou l'inverse), les deux divergent d'un an, et on ne
+    date rien plutôt que de dater faux.
+
+    `endDate` absent (attribut privé disparu) -> la règle du snapshot seule.
+    """
+    from app.services.estimates_snapshot import resolve_anchor
+
+    payload = payload or {}
+    info = payload.get("info") or {}
+    anchor, reason = resolve_anchor(info.get("nextFiscalYearEnd"), today)
+    if anchor is None:
+        return None, reason
+    source_end = _iso_day((payload.get("period_end_dates") or {}).get("0y"))
+    if source_end is not None:
+        gap = abs((source_end - anchor).days)
+        if gap > PERIOD_END_TOLERANCE_DAYS:
+            return None, (
+                f"nextFiscalYearEnd {anchor.isoformat()} et endDate de 0y "
+                f"{source_end.isoformat()} à {gap} jours "
+                f"(> {PERIOD_END_TOLERANCE_DAYS})"
+            )
+    return anchor, None
+
+
+def yfinance_estimates_to_fmp(
+    payload: dict | None, symbol: str, today: date
+) -> list[dict]:
+    """Prévisions yfinance (`earnings_estimate` + `revenue_estimate`) -> forme FMP.
+
+    **Normaliser vers FMP, et pas une forme propre** : c'est la MÊME donnée des
+    deux côtés — des fourchettes low/avg/high d'EPS et de chiffre d'affaires
+    par exercice, avec un compte d'analystes par métrique. La doctrine qui a
+    RETIRÉ le repli `.recommendations` (un comptage d'avis n'est pas une
+    prévision) est celle qui AUTORISE celui-ci, exactement comme pour le price
+    target : un normalizer qui traduit est légitime, un normalizer qui
+    fabrique ne l'est pas.
+
+    Ce qui en découle, et que le contrat dit :
+
+    - **deux exercices, jamais dix** : seules `0y` et `+1y` sortent. Les
+      trimestres (`0q`, `+1q`) n'ont pas de place dans une forme annuelle, et
+      leur ancrage n'est pas mesuré ;
+    - `date` = fin d'exercice RÉSOLUE (`yfinance_estimates_anchor`), `+1y` à
+      l'anniversaire — une approximation de quelques jours chez un émetteur à
+      exercice de 52/53 semaines, la même que la table d'historique ;
+    - EBITDA, EBIT, résultat net et SG&A prévisionnels à `null` : **absence de
+      concept** chez yfinance, que `source` suffit à lire ;
+    - `null ≠ 0` par le COMPTE d'analystes, jamais par la valeur (RIO rend ses
+      trimestres à 0 dans `revenue_estimate`) — règle importée du snapshot ;
+    - ordre FMP : du plus lointain au plus proche.
+
+    Ancre irrésoluble -> `[]` : une période mal datée est pire qu'une absente.
+    """
+    from app.services.estimates_snapshot import (
+        coerce_count,
+        coerce_estimate,
+        period_end_for_label,
+    )
+
+    if not payload or not isinstance(payload, dict):
+        return []
+    earnings = payload.get("earnings_estimate") or {}
+    revenue = payload.get("revenue_estimate") or {}
+    if not earnings and not revenue:
+        return []
+    anchor, _reason = yfinance_estimates_anchor(payload, today)
+    if anchor is None:
+        return []
+    info = payload.get("info") or {}
+    end_dates = payload.get("period_end_dates") or {}
+
+    rows: list[dict] = []
+    for label in ("+1y", "0y"):
+        eps = earnings.get(label) or {}
+        rev = revenue.get(label) or {}
+        n_eps_raw = eps.get("numberOfAnalysts")
+        n_rev_raw = rev.get("numberOfAnalysts")
+        n_eps = coerce_count(n_eps_raw)
+        n_rev = coerce_count(n_rev_raw)
+        if n_eps is None and n_rev is None:
+            continue
+        period_end = period_end_for_label(label, anchor)
+        if period_end is None:
+            continue
+        row: dict = {key: None for key in FMP_ESTIMATE_KEYS}
+        row.update(
+            {
+                "symbol": symbol,
+                "date": period_end.isoformat(),
+                "revenueLow": coerce_estimate(rev.get("low"), n_rev_raw),
+                "revenueHigh": coerce_estimate(rev.get("high"), n_rev_raw),
+                "revenueAvg": coerce_estimate(rev.get("avg"), n_rev_raw),
+                "epsAvg": coerce_estimate(eps.get("avg"), n_eps_raw),
+                "epsHigh": coerce_estimate(eps.get("high"), n_eps_raw),
+                "epsLow": coerce_estimate(eps.get("low"), n_eps_raw),
+                "numAnalystsRevenue": n_rev,
+                "numAnalystsEps": n_eps,
+                "periodLabel": label,
+                "sourcePeriodEnd": end_dates.get(label),
+                "yearAgoEps": coerce_estimate(eps.get("yearAgoEps"), n_eps_raw),
+                "yearAgoRevenue": coerce_estimate(rev.get("yearAgoRevenue"), n_rev_raw),
+                "reportedCurrency": info.get("financialCurrency"),
+            }
+        )
+        rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# `/analyst-actions` — historique daté des notes (forme propre)
+# ---------------------------------------------------------------------------
+
+# Vocabulaire `Action` de Yahoo, mesuré sur AAPL, EOG et RIO le 2026-09-16 :
+# {main, reit, up, down, init} et rien d'autre, sur 1 700 lignes. Traduction
+# SANS perte, un mot pour un code ; une valeur inconnue passe telle quelle
+# plutôt que d'être rangée de force dans une case voisine.
+_ACTION_WORDS = {
+    "up": "upgrade",
+    "down": "downgrade",
+    "main": "maintain",
+    "reit": "reiterate",
+    "init": "initiate",
+}
+
+ANALYST_ACTION_KEYS = (
+    "date", "firm", "to_grade", "from_grade", "action",
+    "price_target_action", "price_target", "prior_price_target",
+)
+
+
+def _blank_to_none(value: Any) -> Any:
+    if isinstance(value, str):
+        stripped = " ".join(value.split())
+        return stripped or None
+    return value
+
+
+def _positive_target(value: Any) -> float | None:
+    """Un objectif de cours à 0 est une ABSENCE, pas un chiffre.
+
+    Mesuré : Yahoo met `0.0` dans `currentPriceTarget` et `priorPriceTarget`
+    quand la note ne porte pas d'objectif — 89 des 115 lignes de RIO le
+    2026-09-16, dont 87 à `priceTargetAction` vide et 2 `Announces` sans
+    montant — ou n'a pas d'objectif antérieur (94 `priorPriceTarget` à 0,
+    tous sur une note sans objectif ou une annonce). Aucun courtier ne publie un objectif de zéro : le servir
+    tel quel afficherait « objectif abaissé de 380 à 0 ».
+    """
+    number = _to_float(value)
+    if number is None or number != number or number <= 0:
+        return None
+    return number
+
+
+def yfinance_upgrades_downgrades_to_actions(records: Any) -> list[dict]:
+    """Lignes brutes `upgrades_downgrades` -> contrat de la famille, ordre décroissant.
+
+    **Forme propre, documentée, et c'est un choix** : FMP publie bien un
+    historique de notes (`/stable/grades`), mais il n'a été ni appelé ni
+    mesuré — aucune clé FMP dans l'environnement de mesure, et un plan qui
+    refuse déjà `analyst-estimates` sur les lignes du portefeuille. Imiter un
+    vocabulaire qu'on n'a pas vu serait affirmer une compatibilité non
+    vérifiée. Le jour où FMP entre dans la chaîne, il vient avec SON
+    normalizer vers ce contrat.
+
+    Chaque ligne : `date` (ISO, UTC), `firm`, `to_grade`, `from_grade`
+    (`null` quand vide — une initiation n'a pas de note antérieure),
+    `action` (`upgrade` / `downgrade` / `maintain` / `reiterate` /
+    `initiate`), `price_target_action` (`Raises`, `Lowers`, `Maintains`,
+    `Announces`, `Adjusts`, tel que publié, `null` si vide), `price_target` et
+    `prior_price_target` (`null` quand la source met 0).
+
+    Une ligne sans date ou sans courtier est écartée : elle ne se rattache à
+    rien.
+    """
+    if not records or not isinstance(records, list):
+        return []
+    out: list[dict] = []
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        stamp = _blank_to_none(row.get("GradeDate"))
+        firm = _blank_to_none(row.get("Firm"))
+        if not isinstance(stamp, str) or not firm:
+            continue
+        raw_action = _blank_to_none(row.get("Action"))
+        out.append(
+            {
+                "date": stamp,
+                "firm": firm,
+                "to_grade": _blank_to_none(row.get("ToGrade")),
+                "from_grade": _blank_to_none(row.get("FromGrade")),
+                "action": _ACTION_WORDS.get(raw_action, raw_action),
+                "price_target_action": _blank_to_none(row.get("priceTargetAction")),
+                "price_target": _positive_target(row.get("currentPriceTarget")),
+                "prior_price_target": _positive_target(row.get("priorPriceTarget")),
+            }
+        )
+    out.sort(key=lambda item: item["date"], reverse=True)
     return out

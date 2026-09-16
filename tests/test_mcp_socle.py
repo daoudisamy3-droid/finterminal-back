@@ -240,7 +240,9 @@ def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
     cause. Elle a bougé sept fois : 1, puis 21, 24, 39 au périmètre complet,
     40 avec `/portfolio/history`, 41 avec `/portfolio/benchmark`, 42 avec
     `/portfolio/dca`, 43 avec `/ticker/{symbol}/halal`, 45 avec les deux
-    outils watchlist et 46 avec `watchlist_calendar`. Le PUT qui pose la
+    outils watchlist, 46 avec `watchlist_calendar` et 49 avec les trois outils
+    analystes (`ticker_estimate_revisions`, `ticker_growth_estimates`,
+    `ticker_analyst_actions`). Le PUT qui pose la
     cible n'y est PAS, et le statut halal n'a même pas de PUT à exclure : sa
     saisie est un script local. Le périmètre reste en lecture seule, et c'est
     le test suivant qui le vérifie sur les noms.
@@ -248,9 +250,9 @@ def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
     tools = _rpc(client, "tools/list").json()["result"]["tools"]
     names = [t["name"] for t in tools]
 
-    assert len(names) == 46
+    assert len(names) == 49
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 24
+    assert len([n for n in names if n.startswith("ticker_")]) == 27
     assert all(t["description"] for t in tools), "un outil sans description est inutilisable"
 
 
@@ -304,17 +306,28 @@ def test_the_relay_keeps_the_status_and_the_machine_label_of_an_error(
     assert payload["detail"]
 
 
-def test_the_relay_distinguishes_the_second_404_label(client: TestClient):
+def test_the_relay_distinguishes_the_second_404_label(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+):
     """Deux étiquettes de 404 coexistent, et le relais ne les confond pas.
 
-    `analyst-estimates` sur un non-US rend `data_unavailable` — FMP ne publie
-    pas d'estimations hors US — là où `filings` rend `out_of_coverage`. Même
-    code, deux causes, deux étiquettes : c'est exactement ce qu'un agent doit
+    `analyst-estimates` sur un titre qu'aucune source ne couvre rend
+    `data_unavailable`, là où `filings` rend `out_of_coverage`. Même code,
+    deux causes, deux étiquettes : c'est exactement ce qu'un agent doit
     pouvoir lire sans deviner.
 
-    Chemin choisi pour rester HORS RÉSEAU : la route tranche sur le plan de
-    routing, avant tout appel sortant.
+    HORS RÉSEAU : hors US le plan ne nomme plus que yfinance (chantier
+    analysts-yfinance), dont le fetch est remplacé ici par un refus de
+    couverture. Le chemin FMP n'est pas appelé — le plan ne le nomme pas.
     """
+    from app.exceptions import TickerNotFoundError
+
+    async def _not_covered(symbol: str):
+        raise TickerNotFoundError()
+
+    monkeypatch.setattr(
+        client.app.state.yfinance, "get_analyst_estimates", _not_covered
+    )
     payload = _relay(client, "/api/v1/ticker/AIXA.DE/analyst-estimates")
 
     assert payload["http_status"] == 404

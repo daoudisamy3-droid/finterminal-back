@@ -29,12 +29,15 @@ _US_ROUTING: dict[str, list[str]] = {
     "fundamentals": ["fmp", "yfinance"],
     "fundamentals_long": ["edgar", "fmp"],
     "ratios": ["fmp", "yfinance"],
-    # `analyst_estimates` : FMP SEUL, volontairement. Le fallback yfinance
-    # servait `.recommendations` — un COMPTAGE D'AVIS — sous une famille qui
-    # promet des PRÉVISIONS DE CHIFFRES (revenueAvg, epsAvg, ebitdaAvg). Deux
-    # données différentes sous un même nom : le front devait renifler la forme
-    # pour savoir ce qu'il tenait. Le comptage a désormais sa propre famille.
-    "analyst_estimates": ["fmp"],
+    # `analyst_estimates` : FMP, puis yfinance — et ce yfinance-là n'est PAS
+    # celui qui a été retiré. L'ancien repli servait `.recommendations`, un
+    # COMPTAGE D'AVIS, sous une famille qui promet des PRÉVISIONS DE CHIFFRES ;
+    # le comptage vit désormais dans `recommendations`. Le repli actuel sert
+    # `earnings_estimate` + `revenue_estimate` : la MÊME donnée que FMP
+    # (fourchettes d'EPS et de CA par exercice), traduite vers la forme FMP
+    # par `normalize.yfinance_estimates_to_fmp`. Mesuré le 2026-09-16 : FMP
+    # refuse les quatre lignes du portefeuille, yfinance les sert toutes.
+    "analyst_estimates": ["fmp", "yfinance"],
     # `recommendations` : yfinance PRIMAIRE, et l'ordre vient d'une mesure.
     # yfinance couvre AAPL, EOG et RIO avec ses 4 périodes natives ; FMP
     # `grades-consensus` ne couvre qu'AAPL (EOG et RIO rendent []) et n'a
@@ -59,11 +62,12 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "fundamentals": ["yfinance"],
     "fundamentals_long": [],
     "ratios": ["yfinance"],
-    # Vide, et non "yfinance" : hors US, FMP ne répond pas aux estimations, et
-    # yfinance n'en publie tout simplement pas — il publie un comptage d'avis,
-    # qui vit maintenant dans `recommendations`. Une famille sans source est
-    # plus honnête qu'une famille servie par la mauvaise donnée.
-    "analyst_estimates": [],
+    # yfinance seul hors US. Ce commentaire disait « yfinance n'en publie tout
+    # simplement pas » : c'était vrai de l'accesseur alors branché
+    # (`.recommendations`), faux de la source. Mesuré le 2026-09-16 : AIXA.DE
+    # sert `0y`/`+1y` à 15 analystes sur l'EPS, RIO.L à 19. FMP ne publie rien
+    # hors US, d'où son absence ici.
+    "analyst_estimates": ["yfinance"],
     "recommendations": ["yfinance"],
     "insiders": [],
     "holders": [],

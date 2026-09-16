@@ -1,0 +1,88 @@
+{
+ "_meta": {
+  "symbol": "RIO",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_analyst_estimates('RIO'), cache no-op"
+ },
+ "payload": {
+  "info": {
+   "symbol": "RIO",
+   "nextFiscalYearEnd": 1798675200,
+   "financialCurrency": "USD"
+  },
+  "earnings_estimate": {
+   "0q": {
+    "avg": null,
+    "low": null,
+    "high": null,
+    "yearAgoEps": null,
+    "numberOfAnalysts": null,
+    "growth": null
+   },
+   "+1q": {
+    "avg": null,
+    "low": null,
+    "high": null,
+    "yearAgoEps": null,
+    "numberOfAnalysts": null,
+    "growth": null
+   },
+   "0y": {
+    "avg": 8.6537,
+    "low": 8.39,
+    "high": 9.1,
+    "yearAgoEps": 6.692,
+    "numberOfAnalysts": 6.0,
+    "growth": 0.2931
+   },
+   "+1y": {
+    "avg": 8.65013,
+    "low": 7.45,
+    "high": 10.44089,
+    "yearAgoEps": 8.6537,
+    "numberOfAnalysts": 7.0,
+    "growth": -0.0004
+   }
+  },
+  "revenue_estimate": {
+   "0q": {
+    "avg": 0,
+    "low": 0,
+    "high": 0,
+    "numberOfAnalysts": 0,
+    "yearAgoRevenue": null,
+    "growth": null
+   },
+   "+1q": {
+    "avg": 0,
+    "low": 0,
+    "high": 0,
+    "numberOfAnalysts": 0,
+    "yearAgoRevenue": null,
+    "growth": null
+   },
+   "0y": {
+    "avg": 62669041990,
+    "low": 58752000000,
+    "high": 68768000000,
+    "numberOfAnalysts": 19,
+    "yearAgoRevenue": 57638000000.0,
+    "growth": 0.087299995
+   },
+   "+1y": {
+    "avg": 64226142010,
+    "low": 52958300000,
+    "high": 70690087900,
+    "numberOfAnalysts": 20,
+    "yearAgoRevenue": 62669041990.0,
+    "growth": 0.0248
+   }
+  },
+  "period_end_dates": {
+   "0q": null,
+   "+1q": null,
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  }
+ }
+}

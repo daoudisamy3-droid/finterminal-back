@@ -63,4 +63,18 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # source publique ne publie les positions courtes déclarées sous Rule 4560 ;
     # les agrégateurs commerciaux ne font que republier ce même dépôt.
     "short_interest": ["finra"],
+    # Familles analystes du chantier analysts-yfinance (2026-09-16).
+    #
+    # `analyst_actions` : historique DATÉ des notes de courtiers. yfinance
+    # seul — FMP publie un équivalent (`/stable/grades`) mais il n'a pas été
+    # mesuré, et son plan refuse déjà `analyst-estimates` sur les lignes du
+    # portefeuille. Hors US, Yahoo refuse aussi (RIO.L, AIXA.DE mesurés) : la
+    # famille rend alors 200 avec une liste vide et `source: "none"`.
+    "analyst_actions": ["yfinance"],
+    # `growth_estimates` : croissance attendue du titre contre sa référence.
+    # Aucun équivalent FMP.
+    "growth_estimates": ["yfinance"],
+    # `estimate_revisions` : NOTRE table de snapshot, pas un fournisseur. Une
+    # chaîne à une source quand même, pour dégrader en 200 comme `/halal`.
+    "estimate_revisions": ["estimates_snapshot"],
 }

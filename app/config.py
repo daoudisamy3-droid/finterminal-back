@@ -197,6 +197,24 @@ CACHE_TTL: dict[str, int] = {
     "news": 3600,
     "cik_mapping": 86400,
     "analyst_grades": 43200,
+    # Familles analystes servies par yfinance (chantier analysts-yfinance,
+    # 2026-09-16). Aucune sous `fundamentals` : ses 7 jours sont précisément ce
+    # que la Phase 0 des estimations a montré trop long pour ce genre de donnée
+    # (§8.6). Le TTL se cale sur la fréquence de CHANGEMENT :
+    #
+    # - `analyst_estimates` / `growth_estimates` : 12 h. `eps_trend` montre un
+    #   consensus qui bouge d'un jour à l'autre (EOG `0y` : 16,57 -> 16,93 en
+    #   7 jours) ; au-delà d'une demi-journée, la révision du jour est invisible.
+    # - `price_target` : 12 h. Un objectif bouge à chaque note de courtier —
+    #   EOG en a reçu 8 entre le 6 août et le 14 septembre 2026. Il vivait
+    #   sous `fundamentals`, 7 jours.
+    # - `analyst_actions` : 6 h. Une note est un ÉVÉNEMENT daté, publié en
+    #   séance (UBS sur EOG le 2026-09-14 à 14:27 UTC) ; un historique qui
+    #   manque la note du matin est faux sur sa première ligne, la plus lue.
+    "analyst_estimates": 43200,
+    "growth_estimates": 43200,
+    "price_target": 43200,
+    "analyst_actions": 21600,
     "smart_money": 21600,
     "holders": 604800,
     # 13D/13G et Form 144 : dépôts événementiels. 24 h aligne le TTL sur

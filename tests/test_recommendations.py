@@ -199,19 +199,34 @@ def test_yfinance_leads_the_recommendations_plan_and_that_is_measured():
     assert get_data_sources("AIXA.DE")["recommendations"] == ["yfinance"]
 
 
-def test_analyst_estimates_no_longer_routes_to_yfinance_anywhere():
-    """Le fallback retiré ne doit pouvoir revenir par aucune des deux tables."""
-    assert get_data_sources("AAPL")["analyst_estimates"] == ["fmp"]
-    assert get_data_sources("AIXA.DE")["analyst_estimates"] == []
+def test_analyst_estimates_routes_to_fmp_then_to_yfinance_forecasts():
+    """yfinance est revenu dans le plan — mais pour ses PRÉVISIONS, pas ses avis.
+
+    Chantier analysts-yfinance (2026-09-16) : `earnings_estimate` et
+    `revenue_estimate` sont la même donnée que FMP. Le comptage d'avis, lui,
+    ne revient pas : `test_estimates_never_serve_the_opinion_count` garde la
+    porte.
+    """
+    assert get_data_sources("AAPL")["analyst_estimates"] == ["fmp", "yfinance"]
+    assert get_data_sources("AIXA.DE")["analyst_estimates"] == ["yfinance"]
 
 
 # --- Bout en bout ------------------------------------------------------------
 
 
 class _YF:
-    def __init__(self, payload) -> None:
+    def __init__(self, payload, estimates=None) -> None:
         self.payload = payload
         self.calls: list[str] = []
+        # Payload brut `get_analyst_estimates`. `{}` = la source ne sert rien.
+        self.estimates = {} if estimates is None else estimates
+        self.estimate_calls: list[str] = []
+
+    async def get_analyst_estimates(self, symbol: str):
+        self.estimate_calls.append(symbol)
+        if isinstance(self.estimates, Exception):
+            raise self.estimates
+        return self.estimates
 
     async def get_recommendations(self, symbol: str):
         self.calls.append(symbol)
@@ -288,31 +303,56 @@ def test_both_sources_expose_the_same_six_contract_keys():
         assert key in from_fmp, key
 
 
-# --- /analyst-estimates : le fallback retiré ---------------------------------
+# --- /analyst-estimates : FMP puis les PRÉVISIONS yfinance -------------------
 
 
-def test_estimates_never_call_yfinance_again():
+@pytest.fixture(autouse=True)
+def _fixtures_day(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Le jour de capture des fixtures `analysts/` : la garde des 400 jours en dépend."""
+    from datetime import date
+
+    from app.services import analysts
+
+    monkeypatch.setattr(analysts, "today_utc", lambda: date(2026, 9, 16))
+
+
+def _yf_estimates_fixture(name: str) -> dict:
+    path = Path(__file__).resolve().parent / "fixtures" / "analysts" / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8"))["payload"]
+
+
+def test_estimates_never_serve_the_opinion_count():
     """Le test qui compte : la famille ne doit plus JAMAIS servir un comptage.
 
-    Il n'assert pas une valeur mais la PORTE — `yf_func` n'est plus câblé, et
-    le plan de routing ne nomme plus yfinance.
+    Il n'assert pas une valeur mais la PORTE — le chemin yfinance de
+    `/analyst-estimates` n'appelle jamais `get_recommendations`, et ce qu'il
+    sert porte les clés FMP de prévision, aucune clé de comptage.
     """
-    yf = _YF(_fixture("recommendations_yfinance_EOG"))
-    response = _make_client(
-        _FMP(estimates=DataIncompleteError()), yf
-    ).get("/api/v1/ticker/EOG/analyst-estimates")
+    yf = _YF(
+        _fixture("recommendations_yfinance_EOG"),
+        estimates=_yf_estimates_fixture("estimates_eog"),
+    )
+    body = _make_client(_FMP(estimates=DataIncompleteError()), yf).get(
+        "/api/v1/ticker/EOG/analyst-estimates"
+    ).json()
 
-    assert response.status_code == 404
     assert yf.calls == []
+    assert yf.estimate_calls == ["EOG"]
+    assert body["source"] == "yfinance"
+    for row in body["data"]:
+        assert "epsAvg" in row
+        assert not set(row) & {"strongBuy", "buy", "hold", "sell", "strongSell", "period"}
 
 
-def test_no_fmp_coverage_answers_404_data_unavailable_and_names_the_alternative():
+def test_no_coverage_anywhere_answers_404_data_unavailable_and_names_the_alternative():
     """404 et pas 200 + [] : « pas de couverture » n'est pas « couverture vide ».
 
     Le corps porte l'étiquette machine `data_unavailable`, la même que
     `/peers` sur un symbole hors univers, et pointe vers /recommendations.
+    Il nomme les sources essayées.
     """
-    response = _make_client(_FMP(estimates=DataIncompleteError()), _YF([])).get(
+    yf = _YF([])
+    response = _make_client(_FMP(estimates=DataIncompleteError()), yf).get(
         "/api/v1/ticker/EOG/analyst-estimates"
     )
 
@@ -321,10 +361,23 @@ def test_no_fmp_coverage_answers_404_data_unavailable_and_names_the_alternative(
     assert body["error"] == "data_unavailable"
     assert body["symbol"] == "EOG"
     assert "/recommendations" in body["detail"]
+    assert "fmp, yfinance" in body["detail"]
+    assert yf.estimate_calls == ["EOG"]
 
 
-def test_a_non_us_ticker_short_circuits_without_calling_fmp():
-    """Plan vide hors US : 404 sans appel réseau inutile."""
+def test_a_non_us_ticker_never_calls_fmp_and_is_served_by_yfinance():
+    """Plan `[yfinance]` hors US : pas d'appel FMP inutile, et AIXA.DE est servie."""
+    fmp = _FMP(estimates=DataIncompleteError())
+    yf = _YF([], estimates=_yf_estimates_fixture("estimates_aixa_de"))
+    response = _make_client(fmp, yf).get("/api/v1/ticker/AIXA.DE/analyst-estimates")
+
+    assert response.status_code == 200
+    assert response.json()["source"] == "yfinance"
+    assert fmp.estimate_calls == []
+    assert yf.estimate_calls == ["AIXA.DE"]
+
+
+def test_a_non_us_ticker_without_estimates_is_a_404():
     fmp = _FMP(estimates=DataIncompleteError())
     response = _make_client(fmp, _YF([])).get("/api/v1/ticker/AIXA.DE/analyst-estimates")
 
@@ -336,10 +389,10 @@ def test_a_non_us_ticker_short_circuits_without_calling_fmp():
 def test_a_real_fmp_outage_stays_a_503_and_never_becomes_a_404():
     """La distinction qui compte le plus de ce fichier.
 
-    « FMP ne couvre pas ce titre » et « FMP est en panne » ne peuvent pas
-    partager un code. Annoncer une absence définitive pendant une coupure
-    passagère est exactement l'erreur que la gate `out_of_coverage` évite
-    dans l'autre sens.
+    « Aucune source ne couvre ce titre » et « une source est en panne » ne
+    peuvent pas partager un code. Annoncer une absence définitive pendant une
+    coupure passagère est exactement l'erreur que la gate `out_of_coverage`
+    évite dans l'autre sens.
     """
     response = _make_client(
         _FMP(estimates=SourceUnavailableError("fmp", "HTTP 503")), _YF([])
@@ -349,11 +402,32 @@ def test_a_real_fmp_outage_stays_a_503_and_never_becomes_a_404():
     assert "error" not in response.json()
 
 
+def test_an_fmp_outage_is_rescued_by_yfinance_forecasts():
+    """La panne ne devient 503 que si PERSONNE ne répond."""
+    body = _make_client(
+        _FMP(estimates=SourceUnavailableError("fmp", "HTTP 402")),
+        _YF([], estimates=_yf_estimates_fixture("estimates_aapl")),
+    ).get("/api/v1/ticker/AAPL/analyst-estimates").json()
+
+    assert body["source"] == "yfinance"
+    assert [row["periodLabel"] for row in body["data"]] == ["+1y", "0y"]
+
+
+def test_a_yfinance_outage_is_a_503_too():
+    response = _make_client(
+        _FMP(estimates=DataIncompleteError()),
+        _YF([], estimates=SourceUnavailableError("yfinance", "HTTP 500")),
+    ).get("/api/v1/ticker/AAPL/analyst-estimates")
+
+    assert response.status_code == 503
+
+
 def test_an_unknown_ticker_is_a_coverage_answer_too():
-    """FMP répond 404 -> le titre n'est pas couvert, même étiquette."""
-    response = _make_client(_FMP(estimates=TickerNotFoundError()), _YF([])).get(
-        "/api/v1/ticker/ZZZZ/analyst-estimates"
-    )
+    """FMP et yfinance répondent 404 -> le titre n'est pas couvert, même étiquette."""
+    response = _make_client(
+        _FMP(estimates=TickerNotFoundError()),
+        _YF([], estimates=TickerNotFoundError()),
+    ).get("/api/v1/ticker/ZZZZ/analyst-estimates")
 
     assert response.status_code == 404
     assert response.json()["error"] == "data_unavailable"

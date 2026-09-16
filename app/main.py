@@ -18,6 +18,7 @@ from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
 from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
+from app.routes.estimate_revisions import router as estimate_revisions_router
 from app.routes.halal import router as halal_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
@@ -188,6 +189,9 @@ app.include_router(ticker_router)
 # distincts (`/{symbol}/halal` n'existe pas ailleurs), donc l'ordre ne
 # décide de rien — il garde seulement les deux familles lisibles séparément.
 app.include_router(halal_router)
+# Même préfixe, chemin distinct (`/{symbol}/estimate-revisions`) : lecture
+# seule du snapshot d'estimations, dans son propre module comme `/halal`.
+app.include_router(estimate_revisions_router)
 # Monté AVANT `portfolio_router`, dont il partage le préfixe. Aucune route
 # portefeuille ne capte aujourd'hui `/watchlist` — elles sont toutes
 # littérales — mais l'ordre rend l'invariant vrai par construction plutôt

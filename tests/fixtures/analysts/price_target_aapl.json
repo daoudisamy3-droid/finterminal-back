@@ -1,0 +1,16 @@
+{
+ "_meta": {
+  "symbol": "AAPL",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_price_target('AAPL'), cache no-op"
+ },
+ "payload": {
+  "targets": {
+   "high": 405.0,
+   "low": 215.0,
+   "mean": 327.1964,
+   "median": 335.0
+  },
+  "numberOfAnalystOpinions": 39
+ }
+}

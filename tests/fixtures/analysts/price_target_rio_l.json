@@ -1,0 +1,16 @@
+{
+ "_meta": {
+  "symbol": "RIO.L",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_price_target('RIO.L'), cache no-op"
+ },
+ "payload": {
+  "targets": {
+   "high": 9291.7,
+   "low": 6021.1494,
+   "mean": 7574.9785,
+   "median": 7442.8535
+  },
+  "numberOfAnalystOpinions": 21
+ }
+}

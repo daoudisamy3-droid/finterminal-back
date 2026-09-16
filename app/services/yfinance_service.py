@@ -91,8 +91,83 @@ def _series_to_dict(series: Any) -> dict[str, Any]:
         return {}
 
 
+def _native(value: Any) -> Any:
+    """Scalaire numpy -> scalaire Python ; `NaN` -> `None`.
+
+    Même garde que `scripts/snapshot_estimates._native` : `frame.loc[...]`
+    rend des `numpy.int64` / `numpy.float64` que `json` refuse — et un payload
+    qui ne se sérialise pas ne se met pas en cache.
+    """
+    if value is None:
+        return None
+    if hasattr(value, "item"):
+        try:
+            value = value.item()
+        except (AttributeError, ValueError):
+            return None
+    if isinstance(value, float) and value != value:
+        return None
+    return value
+
+
+def _frame_by_period(frame: Any) -> dict[str, dict[str, Any]]:
+    """DataFrame indexé par période (`0q`, `+1y`, `LTG`…) -> `{période: {col: val}}`.
+
+    L'ordre des périodes est celui de la source. Les `NaN` deviennent `None`
+    ici, à la frontière : la logique pure de `normalize` ne connaît pas pandas.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    if frame is None or getattr(frame, "empty", True):
+        return out
+    for label in frame.index:
+        out[str(label)] = {
+            str(column): _native(frame.loc[label, column]) for column in frame.columns
+        }
+    return out
+
+
+def _trend_end_dates(ticker: Any) -> dict[str, str | None]:
+    """`endDate` brut de chaque période de `earningsTrend`, ou `{}`.
+
+    **Lecture d'un attribut PRIVÉ de yfinance** (`Ticker._analysis.
+    _earnings_trend`), et c'est assumé : `_get_periodic_df` jette ce champ,
+    alors qu'il est la seule preuve, fournie par la source elle-même, de
+    l'exercice qu'une étiquette relative (`0y`) désigne. Mesuré le 2026-09-16 :
+    AAPL `0y` -> `2026-09-30` pour un `nextFiscalYearEnd` au `2026-09-27`.
+
+    Aucun appel réseau : le brut est déjà en mémoire après l'accès à
+    `earnings_estimate`. Attribut absent ou de forme inattendue (montée de
+    version) -> `{}`, et l'appelant retombe sur la seule règle
+    `nextFiscalYearEnd`, celle du snapshot quotidien.
+    """
+    try:
+        trend = ticker._analysis._earnings_trend  # noqa: SLF001
+    except AttributeError:
+        return {}
+    if not isinstance(trend, list):
+        return {}
+    out: dict[str, str | None] = {}
+    for item in trend:
+        if isinstance(item, dict) and item.get("period"):
+            end = item.get("endDate")
+            out[str(item["period"])] = end if isinstance(end, str) else None
+    return out
+
+
 class YFinanceService:
     """Wrapper async pour yfinance."""
+
+    # Versions de forme des payloads analystes cachés. Elles entrent dans le
+    # NAMESPACE (même convention qu'`earnings_dates_v2`) : changer la forme
+    # stockée sans les incrémenter servirait l'ancienne jusqu'à expiration.
+    #
+    # `price_target` passe à v2 : le payload caché était un extrait de `.info`
+    # à quatre clés, il devient `analyst_price_targets` (médiane comprise) plus
+    # le compte d'analystes. Les entrées v1 meurent avec leur TTL de 7 jours.
+    _PRICE_TARGET_CACHE_VERSION = "v2"
+    _ANALYST_ESTIMATES_CACHE_VERSION = "v1"
+    _ANALYST_ACTIONS_CACHE_VERSION = "v1"
+    _GROWTH_ESTIMATES_CACHE_VERSION = "v1"
 
     # Tickers Yahoo officiels pour les indices mondiaux.
     YAHOO_INDICES: dict[str, str] = {
@@ -475,20 +550,168 @@ class YFinanceService:
         return await self._get_or_fetch(symbol, "news", "news", _fetch)
 
     async def get_price_target(self, symbol: str) -> dict[str, Any]:
-        """Récupère les price targets analystes depuis yfinance .info."""
+        """Objectifs de cours : `analyst_price_targets` + compte d'analystes.
+
+        Payload caché (v2) : `{"targets": {high, low, mean, median},
+        "numberOfAnalystOpinions": n}`.
+
+        **La médiane existe chez yfinance** — le fetcher v1 ne la lisait pas,
+        et le normalizer en concluait à tort qu'elle n'était pas publiée.
+        Mesuré le 2026-09-16 : AAPL 335,0 pour une moyenne de 327,20 ; EOG
+        157,0 pour 161,39.
+
+        `current` (le cours) est lu par `analyst_price_targets` et **jeté ici**
+        : ce payload vit 12 h en cache, et un prix ne se cache pas sous un TTL
+        de cette taille (cf. `CACHE_TTL["quote"]`). Le cours se lit sur
+        `/quote`.
+
+        Le compte d'analystes vient de `.info`, dans le MÊME thread : l'accesseur
+        public le jette alors que le module `financialData` le porte. Relire le
+        profil caché 7 jours mélangerait deux fraîcheurs dans une même ligne.
+        Il est additif : son échec rend `null`, jamais la ligne entière.
+        """
 
         def _fetch() -> dict[str, Any]:
             ticker = yf.Ticker(symbol, session=self.session)
-            info = ticker.info or {}
+            raw = ticker.analyst_price_targets or {}
+            targets = {
+                key: _native(raw.get(key)) for key in ("high", "low", "mean", "median")
+            }
+            count = None
+            if any(value is not None for value in targets.values()):
+                try:
+                    count = _native((ticker.info or {}).get("numberOfAnalystOpinions"))
+                except Exception as e:  # noqa: BLE001
+                    logger.info("price target %s : compte d'analystes illisible (%s)", symbol, e)
+            return {"targets": targets, "numberOfAnalystOpinions": count}
+
+        return await self._get_or_fetch(
+            symbol,
+            f"price_target_{self._PRICE_TARGET_CACHE_VERSION}",
+            "price_target",
+            _fetch,
+        )
+
+    async def get_analyst_estimates(self, symbol: str) -> dict[str, Any]:
+        """Prévisions EPS et chiffre d'affaires, brutes, pour `/analyst-estimates`.
+
+        Payload caché : `{"info": {symbol, nextFiscalYearEnd, financialCurrency},
+        "earnings_estimate": {période: {...}}, "revenue_estimate": {...},
+        "period_end_dates": {période: endDate brut}}`. La traduction vers la
+        forme FMP (`normalize.yfinance_estimates_to_fmp`) se fait APRÈS le
+        cache : une règle d'ancrage corrigée s'applique aux entrées chaudes.
+
+        `.info` n'est appelé que si la source sert au moins une estimation :
+        c'est lui qui donne la fin d'exercice exacte, et il ne sert à rien sur
+        un titre non couvert.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            ticker = yf.Ticker(symbol, session=self.session)
+            earnings = _frame_by_period(ticker.earnings_estimate)
+            revenue = _frame_by_period(ticker.revenue_estimate)
+            payload: dict[str, Any] = {
+                "info": {},
+                "earnings_estimate": earnings,
+                "revenue_estimate": revenue,
+                "period_end_dates": _trend_end_dates(ticker),
+            }
+            if earnings or revenue:
+                info = ticker.info or {}
+                payload["info"] = {
+                    "symbol": info.get("symbol"),
+                    "nextFiscalYearEnd": _native(info.get("nextFiscalYearEnd")),
+                    "financialCurrency": info.get("financialCurrency"),
+                }
+            return payload
+
+        return await self._get_or_fetch(
+            symbol,
+            f"analyst_estimates_{self._ANALYST_ESTIMATES_CACHE_VERSION}",
+            "analyst_estimates",
+            _fetch,
+        )
+
+    async def get_growth_estimates(self, symbol: str) -> dict[str, Any]:
+        """Croissance attendue du titre contre sa référence, par période.
+
+        Payload caché : `{"periods": {période: {stockTrend, indexTrend, …}},
+        "period_end_dates": {…}, "index_symbol": "SP5" | None}`.
+
+        `index_symbol` vient d'un second appel `quoteSummary` (0,16 s mesuré) :
+        l'accesseur public jette le symbole de l'indice de comparaison, et
+        c'est pourtant ce qui dit à QUOI le titre est comparé. Mesuré le
+        2026-09-16 : `SP5` pour AAPL et EOG, mais AUSSI pour RIO.L et AIXA.DE —
+        une allemande est comparée au S&P 500. Illisible -> `None`, jamais une
+        supposition.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            ticker = yf.Ticker(symbol, session=self.session)
+            periods = _frame_by_period(ticker.growth_estimates)
+            index_symbol = None
+            if periods:
+                try:
+                    raw = ticker._analysis._fetch(["indexTrend"])  # noqa: SLF001
+                    trend = raw["quoteSummary"]["result"][0]["indexTrend"]
+                    value = trend.get("symbol")
+                    index_symbol = value if isinstance(value, str) and value else None
+                except Exception as e:  # noqa: BLE001
+                    logger.info("growth %s : symbole d'indice illisible (%s)", symbol, e)
             return {
-                "targetMeanPrice": info.get("targetMeanPrice"),
-                "targetHighPrice": info.get("targetHighPrice"),
-                "targetLowPrice": info.get("targetLowPrice"),
-                "numberOfAnalystOpinions": info.get("numberOfAnalystOpinions"),
+                "periods": periods,
+                "period_end_dates": _trend_end_dates(ticker),
+                "index_symbol": index_symbol,
             }
 
         return await self._get_or_fetch(
-            symbol, "price_target", "fundamentals", _fetch
+            symbol,
+            f"growth_estimates_{self._GROWTH_ESTIMATES_CACHE_VERSION}",
+            "growth_estimates",
+            _fetch,
+        )
+
+    async def get_upgrades_downgrades(self, symbol: str) -> list[dict[str, Any]]:
+        """Historique daté des relèvements / abaissements, BRUT et COMPLET.
+
+        Rend la liste entière (969 lignes sur AAPL, 2012 → 2026, ~190 Ko) :
+        la fenêtre et le plafond de lignes sont appliqués APRÈS le cache, pour
+        que les paramètres de la route n'entrent pas dans la clé.
+
+        Historique vide chez Yahoo -> `[]`, servi comme un fait : yfinance lève
+        `YFDataException("No upgrade/downgrade history found")`, qu'on
+        distingue d'une panne. Un symbole que Yahoo refuse (mesuré : RIO.L et
+        AIXA.DE, via l'`AttributeError` masquant de yfinance) reste une erreur
+        de source, classée par `_classify_error`.
+        """
+
+        def _fetch() -> list[dict[str, Any]]:
+            from yfinance.exceptions import YFDataException
+
+            ticker = yf.Ticker(symbol, session=self.session)
+            try:
+                frame = ticker.upgrades_downgrades
+            except YFDataException as e:
+                if "no upgrade/downgrade history" in str(e).lower():
+                    return []
+                raise
+            if frame is None or getattr(frame, "empty", True):
+                return []
+            records: list[dict[str, Any]] = []
+            for stamp, row in frame.iterrows():
+                # Index naïf issu d'un epoch (`pd.to_datetime(unit="s")`) : UTC.
+                iso = stamp.isoformat()
+                record = {"GradeDate": iso if stamp.tzinfo else iso + "+00:00"}
+                for column in frame.columns:
+                    record[str(column)] = _native(row[column])
+                records.append(record)
+            return records
+
+        return await self._get_or_fetch(
+            symbol,
+            f"upgrades_downgrades_{self._ANALYST_ACTIONS_CACHE_VERSION}",
+            "analyst_actions",
+            _fetch,
         )
 
     def _sync_fetch_market_quote(self, yahoo_ticker: str) -> dict[str, Any] | None:

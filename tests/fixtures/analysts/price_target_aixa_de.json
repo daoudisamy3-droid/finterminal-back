@@ -1,0 +1,16 @@
+{
+ "_meta": {
+  "symbol": "AIXA.DE",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_price_target('AIXA.DE'), cache no-op"
+ },
+ "payload": {
+  "targets": {
+   "high": 74.0,
+   "low": 40.0,
+   "mean": 48.94,
+   "median": 44.0
+  },
+  "numberOfAnalystOpinions": 15
+ }
+}

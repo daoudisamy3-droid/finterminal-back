@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "symbol": "RIO.L",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_growth_estimates('RIO.L'), cache no-op"
+ },
+ "payload": {
+  "periods": {
+   "0q": {
+    "stockTrend": null,
+    "indexTrend": 0.4987
+   },
+   "+1q": {
+    "stockTrend": null,
+    "indexTrend": 0.24040002
+   },
+   "0y": {
+    "stockTrend": 0.26049998,
+    "indexTrend": 0.3193
+   },
+   "+1y": {
+    "stockTrend": -0.0186,
+    "indexTrend": 0.15359999
+   },
+   "LTG": {
+    "stockTrend": null,
+    "indexTrend": 0.122
+   }
+  },
+  "period_end_dates": {
+   "0q": null,
+   "+1q": null,
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  },
+  "index_symbol": "SP5"
+ }
+}

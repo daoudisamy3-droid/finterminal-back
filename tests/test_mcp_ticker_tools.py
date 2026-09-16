@@ -1,4 +1,4 @@
-"""Les 24 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
+"""Les 27 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
 
 Les trois familles lourdes — `ohlcv`, `filings`, `filings/search` — sont
 entrées sous le plafond de la PR 2, avec un `narrow_with` chacune. `/all`
@@ -36,6 +36,9 @@ EMPTY_ON_UNKNOWN_TOOLS = {
     "ticker_holders",
     "ticker_short_interest",
     "ticker_news",
+    # Mesurées sur `ZZZZ` le 2026-09-16 : 200 et `data` vide, `source: none`.
+    "ticker_growth_estimates",
+    "ticker_analyst_actions",
 }
 
 # Les familles adossées à EDGAR, au 13F ou à FINRA : 404 `out_of_coverage`.
@@ -55,6 +58,10 @@ US_ONLY_TOOLS = {
 # laisserait à l'agent que le renoncement.
 HEAVY_TOOLS = {"ticker_ohlcv", "ticker_filings", "ticker_filings_search"}
 
+# Pas lourde par famille mais lourde par PARAMÈTRE : un titre FMP pèse ~390
+# octets par jour et par exercice, et dépasse le plafond vers 50 jours.
+NARROWED_TOOLS = HEAVY_TOOLS | {"ticker_estimate_revisions"}
+
 # Mesuré : ces trois-là ne servent pas la même FORME selon la source.
 SHAPE_DEPENDS_ON_SOURCE = {
     "ticker_profile",
@@ -73,14 +80,24 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_twenty_four_ticker_tools_are_registered(tools: dict):
-    """23 -> 24 avec `ticker_halal_status`, en connaissance de cause.
+def test_exactly_twenty_seven_ticker_tools_are_registered(tools: dict):
+    """23 -> 24 avec `ticker_halal_status`, puis 27 avec les trois analystes.
 
-    Le seul de la famille qui ne relaie AUCUNE source externe : il sert une
-    saisie manuelle du product owner. Il entre quand même ici, et pas dans la
-    famille `data`, parce qu'il est adressé par symbole comme les 23 autres.
+    `ticker_halal_status` est le seul de la famille qui ne relaie AUCUNE
+    source externe : il sert une saisie manuelle du product owner. Il entre
+    quand même ici, parce qu'il est adressé par symbole comme les autres.
+
+    Les trois ajouts du chantier analysts-yfinance (2026-09-16) :
+    `ticker_estimate_revisions` (notre table de snapshot),
+    `ticker_growth_estimates` et `ticker_analyst_actions` (yfinance).
     """
-    assert len(tools) == 24
+    assert len(tools) == 27
+    for name in (
+        "ticker_estimate_revisions",
+        "ticker_growth_estimates",
+        "ticker_analyst_actions",
+    ):
+        assert name in tools, name
 
 
 def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dict):
@@ -98,7 +115,9 @@ def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dic
     for name in HEAVY_TOOLS:
         assert name in tools
 
-    assert source.count("narrow_with=") == 3, "les trois familles lourdes"
+    assert source.count("narrow_with=") == len(NARROWED_TOOLS), (
+        "les trois familles lourdes, plus l'historique des révisions"
+    )
     assert "AUCUN PARAMÈTRE DE BORNAGE" in tools["ticker_filings"].description
     # Le REFUS lui-même doit nommer l'alternative, pas seulement la
     # description : mesuré en prod, un refus générique laissait l'agent avec
@@ -122,9 +141,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 46
+    assert len(names) == 49
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 24
+    assert len([n for n in names if n.startswith("ticker_")]) == 27
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -159,6 +178,9 @@ def test_only_the_full_text_search_takes_a_second_required_argument(tools: dict)
         ("ticker_insiders", "window_days", 180),
         ("ticker_short_interest", "years", 2),
         ("ticker_news", "limit", 20),
+        ("ticker_estimate_revisions", "days", 30),
+        ("ticker_analyst_actions", "months", 24),
+        ("ticker_analyst_actions", "limit", 200),
     ],
 )
 def test_the_optional_parameters_keep_the_api_defaults(
@@ -176,14 +198,23 @@ def test_the_optional_parameters_keep_the_api_defaults(
 
 
 def test_no_tool_carries_a_parameter_that_belongs_to_another(tools: dict):
+    """Chaque paramètre facultatif vit là où la route l'accepte, et nulle part ailleurs.
+
+    `limit` a désormais DEUX porteurs, et c'est délibéré : `/news` et
+    `/analyst-actions` bornent tous deux un nombre de lignes. Le test le dit
+    plutôt que de le tolérer en silence.
+    """
     owners = {
-        "window_days": "ticker_insiders",
-        "years": "ticker_short_interest",
-        "limit": "ticker_news",
+        "window_days": {"ticker_insiders"},
+        "years": {"ticker_short_interest"},
+        "limit": {"ticker_news", "ticker_analyst_actions"},
+        "days": {"ticker_estimate_revisions"},
+        "months": {"ticker_analyst_actions"},
+        "source": {"ticker_estimate_revisions"},
     }
     for param, owner in owners.items():
-        carriers = [n for n, t in tools.items() if param in t.inputSchema["properties"]]
-        assert carriers == [owner], f"{param} porté par {carriers}"
+        carriers = {n for n, t in tools.items() if param in t.inputSchema["properties"]}
+        assert carriers == owner, f"{param} porté par {carriers}"
 
 
 # --- Les descriptions, qui sont des garanties --------------------------------

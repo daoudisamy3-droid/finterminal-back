@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "symbol": "AAPL",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_growth_estimates('AAPL'), cache no-op"
+ },
+ "payload": {
+  "periods": {
+   "0q": {
+    "stockTrend": 0.0709,
+    "indexTrend": 0.4987
+   },
+   "+1q": {
+    "stockTrend": 0.0137,
+    "indexTrend": 0.24040002
+   },
+   "0y": {
+    "stockTrend": 0.1831,
+    "indexTrend": 0.3193
+   },
+   "+1y": {
+    "stockTrend": 0.0857,
+    "indexTrend": 0.15359999
+   },
+   "LTG": {
+    "stockTrend": null,
+    "indexTrend": 0.122
+   }
+  },
+  "period_end_dates": {
+   "0q": "2026-09-30",
+   "+1q": "2026-12-31",
+   "0y": "2026-09-30",
+   "+1y": "2027-09-30"
+  },
+  "index_symbol": "SP5"
+ }
+}

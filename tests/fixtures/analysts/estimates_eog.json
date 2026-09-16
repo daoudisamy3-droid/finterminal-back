@@ -1,0 +1,88 @@
+{
+ "_meta": {
+  "symbol": "EOG",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_analyst_estimates('EOG'), cache no-op"
+ },
+ "payload": {
+  "info": {
+   "symbol": "EOG",
+   "nextFiscalYearEnd": 1798675200,
+   "financialCurrency": "USD"
+  },
+  "earnings_estimate": {
+   "0q": {
+    "avg": 4.06002,
+    "low": 3.0256,
+    "high": 5.28,
+    "yearAgoEps": 2.71,
+    "numberOfAnalysts": 24,
+    "growth": 0.4982
+   },
+   "+1q": {
+    "avg": 4.12018,
+    "low": 2.70518,
+    "high": 5.26577,
+    "yearAgoEps": 2.27,
+    "numberOfAnalysts": 23,
+    "growth": 0.8151
+   },
+   "0y": {
+    "avg": 16.93215,
+    "low": 14.21378,
+    "high": 20.13,
+    "yearAgoEps": 10.16,
+    "numberOfAnalysts": 28,
+    "growth": 0.66660005
+   },
+   "+1y": {
+    "avg": 14.73138,
+    "low": 7.47369,
+    "high": 19.26,
+    "yearAgoEps": 16.93215,
+    "numberOfAnalysts": 29,
+    "growth": -0.13
+   }
+  },
+  "revenue_estimate": {
+   "0q": {
+    "avg": 7236040680,
+    "low": 5761872120,
+    "high": 8441000000,
+    "numberOfAnalysts": 9,
+    "yearAgoRevenue": 5847000000,
+    "growth": 0.2376
+   },
+   "+1q": {
+    "avg": 7126289290,
+    "low": 5882878630,
+    "high": 8079000000,
+    "numberOfAnalysts": 9,
+    "yearAgoRevenue": 5638000000,
+    "growth": 0.264
+   },
+   "0y": {
+    "avg": 29839714780,
+    "low": 27185750750,
+    "high": 32060000000,
+    "numberOfAnalysts": 9,
+    "yearAgoRevenue": 22632000000,
+    "growth": 0.3185
+   },
+   "+1y": {
+    "avg": 27243496320,
+    "low": 22248320260,
+    "high": 33132000000,
+    "numberOfAnalysts": 9,
+    "yearAgoRevenue": 29839714780,
+    "growth": -0.087
+   }
+  },
+  "period_end_dates": {
+   "0q": "2026-09-30",
+   "+1q": "2026-12-31",
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  }
+ }
+}

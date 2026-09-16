@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -39,7 +39,7 @@ from app.models.universe import (
     read_snapshot,
 )
 from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
-from app.services import normalize, short_interest
+from app.services import analysts, normalize, short_interest
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
@@ -427,71 +427,185 @@ async def get_analyst_estimates(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> Any:
-    """Estimations d'analystes : PRÉVISIONS DE CHIFFRES, FMP seul.
+    """Estimations d'analystes : PRÉVISIONS DE CHIFFRES, forme FMP, FMP puis yfinance.
 
-    `revenueLow/Avg/High`, `epsAvg`, `ebitdaAvg`, `netIncomeAvg`… par exercice.
+    `revenueLow/Avg/High`, `epsLow/Avg/High`, `numAnalystsRevenue`,
+    `numAnalystsEps` par exercice, `date` = fin d'exercice.
 
-    **Le fallback yfinance a été retiré, et ce n'était pas un fallback.** Il
-    servait `.recommendations`, c'est-à-dire un COMPTAGE D'AVIS
-    (`{period, strongBuy, buy, hold, sell, strongSell}`), sous une famille qui
-    promet des prévisions. Mesuré en prod : `/ticker/AAPL/analyst-estimates`
-    rendait 10 lignes prévisionnelles et `/ticker/EOG/analyst-estimates` 4
-    lignes de sondage — deux données différentes sous un même nom de famille,
-    que le front devait distinguer en reniflant la forme
-    (`isYFRecommendations` dans `tickerData.js`).
+    **Deux profondeurs, un contrat.** FMP sert jusqu'à 10 exercices avec
+    EBITDA, EBIT, résultat net et SG&A prévisionnels. yfinance sert DEUX
+    exercices (`0y`, `+1y`) et met ces quatre familles à `null` — absence de
+    concept, pas de donnée. Le chemin yfinance ajoute cinq clés
+    (`normalize.YF_ESTIMATE_EXTRA_KEYS`), dont `reportedCurrency` : RIO.L
+    cote en pence et prévoit en dollars.
 
-    Le comptage a désormais sa propre famille, `/recommendations`, où il est
-    servi pour ce qu'il est. Un normalizer était impossible ici : traduire un
-    comptage en prévisions reviendrait à fabriquer des chiffres d'affaires à
-    partir d'un vote.
+    **Ce repli n'est pas celui qui a été retiré.** L'ancien servait
+    `.recommendations`, un COMPTAGE D'AVIS, sous cette famille ; il vit
+    désormais dans `/recommendations`. Celui-ci sert `earnings_estimate` et
+    `revenue_estimate`, la même donnée que FMP, traduite
+    (`normalize.yfinance_estimates_to_fmp`).
 
-    FMP absent ou sans couverture -> **404 `data_unavailable`**, même étiquette
-    machine que `/peers` sur un symbole hors univers. Pas 503 : la source n'est
-    pas en panne, elle ne couvre pas ce titre — et le front retenterait trois
-    fois pour une réponse qui ne changera pas. Pas non plus un 200 avec `[]` :
-    l'appelant doit pouvoir distinguer « pas de couverture » de « couverture
-    vide », et `/recommendations` est l'alternative à lui indiquer.
+    Aucune source ne couvre le titre -> **404 `data_unavailable`**, même
+    étiquette machine que `/peers`. Au moins une source en PANNE et aucune
+    réponse -> **503** : une coupure passagère n'est pas annoncée comme une
+    absence définitive. Les deux causes ne sont jamais agrégées — c'est pour
+    ça que cette route n'utilise ni `_route` ni `_route_chain`.
     """
     symbol_u = symbol.upper()
-    fmp, _, _ = services
+    fmp, _, yfsvc = services
+    plan = get_data_sources(symbol_u).get("analyst_estimates", [])
 
-    def _no_coverage() -> JSONResponse:
-        return JSONResponse(
-            status_code=404,
-            content=ErrorResponse(
-                error="data_unavailable",
-                detail=(
-                    f"Aucune estimation d'analystes pour {symbol_u} "
-                    "(source fmp). Les recommandations d'analystes, elles, "
-                    f"sont servies par /api/v1/ticker/{symbol_u}/recommendations."
-                ),
-                symbol=symbol_u,
-            ).model_dump(),
-        )
+    async def _fmp() -> Any:
+        return await fmp.get_analyst_estimates(symbol_u)
 
-    # Appel direct plutôt que `_route`, pour ne PAS confondre deux causes que
-    # `try_sources` agrège : « FMP ne couvre pas ce titre » (404) et « FMP est
-    # en panne » (503). Les traiter pareil ferait annoncer une absence
-    # définitive pendant une coupure passagère — exactement l'erreur que la
-    # gate `out_of_coverage` prend soin d'éviter dans l'autre sens.
-    if "fmp" not in get_data_sources(symbol_u).get("analyst_estimates", []):
-        # Ticker non-US : plan vide. FMP ne publie pas d'estimations hors US.
-        return _no_coverage()
+    async def _yf() -> Any:
+        # Lu sur le module à l'appel : les tests figent la date des fixtures.
+        today = analysts.today_utc()
+        payload = await yfsvc.get_analyst_estimates(symbol_u)
+        rows = normalize.yfinance_estimates_to_fmp(payload, symbol_u, today)
+        if not rows and (payload or {}).get("info"):
+            # La source sert des estimations, mais on refuse de les dater :
+            # c'est une donnée écartée, et ça doit se lire dans les logs.
+            _, reason = normalize.yfinance_estimates_anchor(payload, today)
+            logger.warning(
+                "analyst-estimates %s : yfinance écarté (%s)", symbol_u, reason
+            )
+        return rows or None
 
-    try:
-        data = await fmp.get_analyst_estimates(symbol_u)
-    except (TickerNotFoundError, DataIncompleteError):
-        return _no_coverage()
-    except (SourceUnavailableError, RateLimitError) as e:
-        logger.warning("analyst-estimates %s : FMP indisponible (%s)", symbol_u, e)
+    fetchers = {"fmp": _fmp, "yfinance": _yf}
+    failed: list[str] = []
+    for name in plan:
+        fetch = fetchers.get(name)
+        if fetch is None:
+            continue
+        try:
+            data = await fetch()
+        except (TickerNotFoundError, DataIncompleteError):
+            continue
+        except (SourceUnavailableError, RateLimitError) as e:
+            logger.warning(
+                "analyst-estimates %s : %s indisponible (%s)", symbol_u, name, e
+            )
+            failed.append(name)
+            continue
+        if data:
+            return {
+                "source": name,
+                "data": data,
+                "symbol": symbol_u,
+                "family": "analyst_estimates",
+            }
+
+    if failed:
         raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
 
-    return {
-        "source": "fmp",
-        "data": data,
-        "symbol": symbol_u,
-        "family": "analyst_estimates",
-    }
+    tried = ", ".join(plan) if plan else "aucune"
+    return JSONResponse(
+        status_code=404,
+        content=ErrorResponse(
+            error="data_unavailable",
+            detail=(
+                f"Aucune estimation d'analystes pour {symbol_u} "
+                f"(sources : {tried}). Les recommandations d'analystes, elles, "
+                f"sont servies par /api/v1/ticker/{symbol_u}/recommendations."
+            ),
+            symbol=symbol_u,
+        ).model_dump(),
+    )
+
+
+@router.get("/{symbol}/growth-estimates")
+async def get_growth_estimates(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Croissance attendue du BPA : le titre contre sa référence, par période.
+
+    Forme propre (aucun équivalent FMP), documentée dans
+    `app/services/analysts.growth_payload` : `periods` (`0q`, `+1q`, `0y`,
+    `+1y`, `LTG`), chacune avec `stock_trend`, `index_trend`,
+    `industry_trend`, `sector_trend` en FRACTION, plus `index_symbol`.
+
+    **La référence n'est pas celle qu'on croit.** Mesuré le 2026-09-16 : Yahoo
+    compare AAPL et EOG, mais aussi RIO.L et AIXA.DE, au même `SP5`
+    (S&P 500), et ne publie ni secteur ni industrie. `index_symbol` le dit.
+
+    Aucune source -> 200, `periods: []`, `source: "none"`.
+    """
+    symbol_u = symbol.upper()
+    _, _, yfsvc = services
+
+    async def _yf() -> Any:
+        return analysts.growth_payload(await yfsvc.get_growth_estimates(symbol_u))
+
+    builders = {"yfinance": _yf}
+    sources = [
+        (name, builders[name])
+        for name in ROUTING_POLICY[analysts.FAMILY_GROWTH]
+        if name in builders
+    ]
+    return await _route_chain(
+        symbol_u,
+        analysts.FAMILY_GROWTH,
+        sources,
+        empty=analysts.empty_growth_payload(),
+    )
+
+
+@router.get("/{symbol}/analyst-actions")
+async def get_analyst_actions(
+    symbol: str,
+    months: int = Query(
+        analysts.ACTIONS_DEFAULT_MONTHS,
+        ge=1,
+        le=analysts.ACTIONS_MAX_MONTHS,
+        description="Profondeur de l'historique, en mois",
+    ),
+    limit: int = Query(
+        analysts.ACTIONS_DEFAULT_LIMIT,
+        ge=1,
+        le=analysts.ACTIONS_MAX_LIMIT,
+        description="Nombre maximal de lignes servies, les plus récentes d'abord",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Relèvements, abaissements et objectifs de cours, NOTE PAR NOTE et datés.
+
+    Famille NOUVELLE, à côté de `/analyst-grades` et non à sa place : l'une
+    sert un comptage d'avis sans date (FMP `grades-consensus`), celle-ci un
+    historique d'événements. Deux données, deux familles — même raison que la
+    séparation `analyst-estimates` / `recommendations`. `/analyst-grades`
+    reste intact : son contrat est lu par le front.
+
+    `data` = `{"items": [...], "window": {...}}`. `window` dit la fenêtre
+    appliquée, combien de lignes elle contient, combien sont servies et si la
+    liste est tronquée par `limit` : un extrait ne doit jamais se lire comme
+    un historique complet.
+
+    Aucune source -> 200, `items: []`, `source: "none"`. Mesuré : Yahoo
+    refuse RIO.L et AIXA.DE ; l'ADR RIO est servi (115 lignes depuis 2012).
+    """
+    symbol_u = symbol.upper()
+    _, _, yfsvc = services
+    now = datetime.now(tz=timezone.utc)
+
+    async def _yf() -> Any:
+        records = await yfsvc.get_upgrades_downgrades(symbol_u)
+        items = normalize.yfinance_upgrades_downgrades_to_actions(records)
+        return analysts.window_actions(items, months=months, limit=limit, now=now)
+
+    builders = {"yfinance": _yf}
+    sources = [
+        (name, builders[name])
+        for name in ROUTING_POLICY[analysts.FAMILY_ACTIONS]
+        if name in builders
+    ]
+    return await _route_chain(
+        symbol_u,
+        analysts.FAMILY_ACTIONS,
+        sources,
+        empty=analysts.empty_actions_payload(months=months, limit=limit, now=now),
+    )
 
 
 @router.get("/{symbol}/recommendations")
@@ -881,6 +995,11 @@ async def get_analyst_grades(
     """Breakdown des recommandations analystes (Strong Buy / Buy / Hold / Sell / Strong Sell).
 
     Source : FMP /stable/grades-consensus. Pas de fallback yfinance.
+
+    **Laissé intact à dessein** (chantier analysts-yfinance, 2026-09-16) : le
+    front lit ce contrat (`extractAnalystGrades`) pour son seul libellé de
+    consensus. L'historique daté des notes vit dans `/analyst-actions`, le
+    comptage d'avis par période dans `/recommendations`.
     Pour les tickers non couverts par FMP (typiquement les internationaux),
     retourne `data: []` avec un statut 200 plutôt qu'une erreur.
 
@@ -918,6 +1037,11 @@ async def get_price_target(
     Format FMP quelle que soit la source. Le fallback yfinance rendait un
     `dict` aux noms de champs yfinance là où FMP rend une `list` aux siens :
     le front devait renifler la source pour savoir quoi lire.
+
+    Le repli lit `analyst_price_targets` (payload v2, TTL `price_target` de
+    12 h) et sert désormais `targetMedian` — la v1 lisait `.info` sans la
+    médiane. Le cours que la source joint n'est PAS servi : caché 12 h, ce
+    serait un prix périmé.
     """
     fmp, _, yfsvc = services
 

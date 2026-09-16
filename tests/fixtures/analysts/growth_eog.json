@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "symbol": "EOG",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_growth_estimates('EOG'), cache no-op"
+ },
+ "payload": {
+  "periods": {
+   "0q": {
+    "stockTrend": 0.4982,
+    "indexTrend": 0.4987
+   },
+   "+1q": {
+    "stockTrend": 0.8151,
+    "indexTrend": 0.24040002
+   },
+   "0y": {
+    "stockTrend": 0.66660005,
+    "indexTrend": 0.3193
+   },
+   "+1y": {
+    "stockTrend": -0.13,
+    "indexTrend": 0.15359999
+   },
+   "LTG": {
+    "stockTrend": null,
+    "indexTrend": 0.122
+   }
+  },
+  "period_end_dates": {
+   "0q": "2026-09-30",
+   "+1q": "2026-12-31",
+   "0y": "2026-12-31",
+   "+1y": "2027-12-31"
+  },
+  "index_symbol": "SP5"
+ }
+}

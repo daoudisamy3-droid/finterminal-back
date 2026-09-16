@@ -1,0 +1,10 @@
+{
+ "_meta": {
+  "symbol": "AIXA.DE",
+  "captured_at": "2026-09-16T13:38:34+00:00",
+  "how": "YFinanceService.get_upgrades_downgrades('AIXA.DE'), cache no-op",
+  "raised": "TickerNotFoundError",
+  "message": "Ticker introuvable"
+ },
+ "payload": null
+}

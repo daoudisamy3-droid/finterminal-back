@@ -20,12 +20,20 @@ CAGR_SPANS: tuple[int, ...] = (3, 5)
 # Concepts dont la valeur brute du dernier exercice est stockée à côté des
 # ratios. Coût marginal nul sur la ligne, et un ratio affiché devient
 # justifiable sans second appel.
+#
+# Ces colonnes sont des MONTANTS sans colonne de devise, et le schéma d'une
+# table peuplée ne bouge pas sans migration manuelle. Elles ne sont donc
+# remplies que pour un émetteur qui publie en `RAW_INPUTS_CURRENCY` : depuis
+# que `xbrl_facts` sert la devise de présentation (EUR chez SAP, JPY chez
+# Toyota), écrire le montant tel quel ferait lire des yens comme des dollars.
+# Les RATIOS, eux, sont sans unité et restent calculés.
 RAW_INPUTS: tuple[str, ...] = (
     "revenues",
     "net_income",
     "stockholders_equity",
     "assets",
 )
+RAW_INPUTS_CURRENCY = "USD"
 
 METRIC_COLUMNS: tuple[str, ...] = (
     "roe",
@@ -154,9 +162,10 @@ def compute_metrics(fundamentals: dict[str, Any]) -> dict[str, Any]:
     """Ligne de métriques d'un émetteur, depuis ses séries annuelles.
 
     **Toujours une ligne**, même quand tout est à `null`. Un émetteur déposant
-    en `ifrs-full`, `ffd` ou `cef` — 8,5 % du périmètre mesuré — n'a aucun
-    concept us-gaap : sa taxonomie est exposée, ses ratios sont nuls, et il est
-    compté. Jamais exclu en silence.
+    en `ffd` ou `cef` n'a aucun concept extrait : sa taxonomie est exposée, ses
+    ratios sont nuls, et il est compté. Jamais exclu en silence. Un émetteur
+    `ifrs-full` a désormais ses ratios (v4 de `xbrl_facts`) ; ses entrées
+    brutes restent nulles s'il ne publie pas en dollars (cf. `RAW_INPUTS`).
 
     Deux gardes de signe, non négociables :
 
@@ -209,6 +218,9 @@ def compute_metrics(fundamentals: dict[str, Any]) -> dict[str, Any]:
     for span in CAGR_SPANS:
         row[f"revenue_cagr_{span}y"] = cagr(revenues, span, year)
     row["net_income_cagr_3y"] = cagr(net_income, 3, year)
+
+    if (fundamentals or {}).get("currency", RAW_INPUTS_CURRENCY) != RAW_INPUTS_CURRENCY:
+        return row
 
     for name, series in (
         ("revenues", revenues),

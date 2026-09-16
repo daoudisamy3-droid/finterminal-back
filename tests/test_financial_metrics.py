@@ -10,6 +10,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
+import pytest
+
 from app.services import financial_metrics, xbrl_facts
 
 
@@ -222,13 +224,13 @@ def test_fiscal_period_end_carries_the_real_closing_date():
 # ---------------------------------------------------------------------------
 
 
-def test_non_usgaap_issuer_still_yields_a_row():
-    """8,5 % du périmètre dépose en ifrs-full / ffd / cef.
+def test_non_extracted_taxonomy_still_yields_a_row():
+    """Un émetteur `ffd` / `cef` n'a aucun concept extrait.
 
     Taxonomie exposée, ratios nuls, émetteur compté — jamais exclu en silence.
     """
-    row = financial_metrics.compute_metrics(fundamentals(taxonomy="ifrs-full"))
-    assert row["taxonomy"] == "ifrs-full"
+    row = financial_metrics.compute_metrics(fundamentals(taxonomy="ffd"))
+    assert row["taxonomy"] == "ffd"
     assert row["fiscal_year"] is None
     assert all(row[c] is None for c in financial_metrics.METRIC_COLUMNS)
     assert financial_metrics.has_any_metric(row) is False
@@ -264,25 +266,50 @@ def test_every_metric_column_is_present_in_the_row():
 # ---------------------------------------------------------------------------
 
 
-def test_shared_module_now_exposes_fourteen_concepts():
-    """`current_ratio` a demandé d'étendre CONCEPTS, qui sert aussi /fundamentals/long."""
+def test_shared_module_now_exposes_thirty_concepts():
+    """`current_ratio` a porté CONCEPTS à 14, les postes du DCF à 30 (v4)."""
     assert "assets_current" in xbrl_facts.CONCEPTS
     assert "liabilities_current" in xbrl_facts.CONCEPTS
-    assert len(xbrl_facts.CONCEPTS) == 14
+    assert len(xbrl_facts.CONCEPTS) == 30
+
+
+def test_ratios_are_computed_in_any_currency_but_raw_inputs_only_in_usd():
+    """Un ratio est sans unité ; un montant sans colonne de devise ne l'est pas.
+
+    Écrire le chiffre d'affaires de SAP (EUR) ou de Toyota (JPY) dans
+    `revenues` le ferait lire comme des dollars.
+    """
+    data = fundamentals(
+        net_income=series((2025, 10.0)),
+        stockholders_equity=series((2025, 100.0)),
+        revenues=series((2025, 50.0)),
+    )
+    data["currency"] = "EUR"
+    row = financial_metrics.compute_metrics(data)
+    assert row["roe"] == pytest.approx(10.0)
+    assert row["net_margin"] == pytest.approx(20.0)
+    for name in financial_metrics.RAW_INPUTS:
+        assert row[name] is None, name
+
+    data["currency"] = "USD"
+    row = financial_metrics.compute_metrics(data)
+    assert row["revenues"] == 50.0
 
 
 def test_fundamentals_long_cache_version_was_bumped():
     """Changer CONCEPTS ou le contenu servi exige un bump : sinon 7 jours de stale.
 
     v2 = les deux concepts « courant ». v3 = le filtre de forme annuelle.
+    v4 = IFRS, devise de présentation, 30 concepts.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v3"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v4"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():
     """Additionner des sous-postes reconstruirait un total non publié."""
     for name in ("assets_current", "liabilities_current"):
-        _unit, _period, chain = xbrl_facts.CONCEPTS[name]
-        assert len(chain) == 1
+        concept = xbrl_facts.CONCEPTS[name]
+        assert len(concept.usgaap) == 1
+        assert len(concept.ifrs) == 1

@@ -214,9 +214,10 @@ class FinancialMetrics(Base):
     sans second appel.
 
     **La ligne existe même quand tous les ratios sont nuls.** Un émetteur en
-    `ifrs-full`, `ffd` ou `cef` — 8,5 % du périmètre mesuré — n'a aucun concept
-    us-gaap : sa `taxonomy` est exposée, ses ratios sont nuls, et il est
-    compté. Jamais exclu en silence.
+    `ffd` ou `cef` n'a aucun concept extrait : sa `taxonomy` est exposée, ses
+    ratios sont nuls, et il est compté. Jamais exclu en silence. Les émetteurs
+    `ifrs-full` ont leurs ratios depuis la v4 de `xbrl_facts` ; les quatre
+    entrées brutes restent nulles hors USD, faute de colonne de devise.
     """
 
     __tablename__ = "financial_metrics"

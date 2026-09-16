@@ -1,7 +1,8 @@
 """Extraction de séries annuelles depuis les companyfacts XBRL de la SEC.
 
 Logique PURE stdlib : chaînage de tags, déduplication, filtre de période,
-garde-fou d'unités. Aucun réseau — le fetch vit dans `app/services/edgar.py`.
+garde-fou d'unités et de devise. Aucun réseau — le fetch vit dans
+`app/services/edgar.py`.
 
 Remplace le XBRL brut que `/fundamentals/long` servait tel quel (3,5 Mo sur
 EOG) par des séries exploitables (~30 Ko).
@@ -42,13 +43,47 @@ Deux niveaux de choix, à ne pas confondre
    explicite avant ses composantes — et le premier tag qui couvre une année
    gagne.
 
-`tag_used` est exposé par point : le chaînage doit rester auditable, on voit à
-quelle année la SEC a changé de tag.
+`tag_used` et `taxonomy` sont exposés par point : le chaînage doit rester
+auditable, on voit à quelle année la SEC — ou l'émetteur — a changé de tag.
+
+Deux taxonomies : `us-gaap` et `ifrs-full`
+------------------------------------------
+Les émetteurs privés étrangers (20-F, 40-F) déposent en `ifrs-full`. Chaque
+concept porte donc DEUX chaînes, une par taxonomie, mesurées séparément
+(`docs/phase0/xbrl-ifrs-concepts.md`).
+
+- **La taxonomie principale** est celle qui porte le plus de faits dans le
+  DERNIER rapport annuel, pas la simple présence d'une clé. BHP dépose 56 tags
+  `us-gaap` (des annexes pétrolières) à côté de 326 tags `ifrs-full` : le test
+  de présence la classait `us-gaap` et servait quatorze séries vides.
+- **Les émetteurs qui ont changé de référentiel** (Toyota 2007-2020 en us-gaap
+  puis IFRS, Sony, Honda, Vale, Itaú) gardent leur profondeur : la chaîne de la
+  taxonomie principale passe d'abord, celle de l'autre complète les années
+  qu'elle ne couvre pas. Sur une année déclarée dans les deux (l'exercice de
+  transition), la principale gagne — même règle de priorité qu'entre tags.
+
+Une devise par réponse, jamais deux
+-----------------------------------
+Les faits IFRS sont en USD, EUR, GBP, JPY, DKK, CAD… et un même dépôt peut
+porter la même ligne dans deux devises : Toyota déclare ses chiffres en JPY
+**et** une traduction de commodité en USD, TSMC en TWD et en USD. L'ancien
+filtre `USD` aurait servi ces traductions — un seul taux de change appliqué à
+toute la colonne d'un exercice.
+
+La devise servie est la **devise de présentation** : la plus fréquente dans le
+dernier rapport annuel original. Tout fait monétaire dans une autre devise est
+écarté et compté dans `coverage.currency_mismatched`, les devises rencontrées
+sont nommées dans `coverage.other_currencies`. Un émetteur qui a changé de
+devise de présentation (Diageo GBP → USD, argenx EUR → USD) ne garde donc que
+les exercices publiés — ou retraités — dans la devise actuelle.
 """
 
 from __future__ import annotations
 
 import logging
+import re
+from collections import Counter
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -61,71 +96,149 @@ INSTANT = "instant"
 USGAAP = "us-gaap"
 IFRS = "ifrs-full"
 
+# Taxonomies dont on sait extraire les concepts, dans l'ordre de départage
+# quand la taxonomie principale est indécidable.
+SUPPORTED_TAXONOMIES: tuple[str, ...] = (USGAAP, IFRS)
+
+# Natures d'un concept : l'unité attendue en découle, une fois la devise connue.
+MONETARY = "monetary"      # → la devise de présentation ("USD", "EUR"…)
+SHARES = "shares"          # → "shares"
+PER_SHARE = "per_share"    # → "{devise}/shares"
+
+_CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
+_PER_SHARE_RE = re.compile(r"^([A-Z]{3})/shares$")
+
 # Bornes de durée d'un exercice annuel. Les exercices décalés (52/53 semaines
 # chez Apple) tombent dedans, les semestres et trimestres non.
 _ANNUAL_MIN_DAYS = 350
 _ANNUAL_MAX_DAYS = 400
 
-# (unité attendue, type de période, chaîne ordonnée par PRIORITÉ SÉMANTIQUE)
-#
+
+@dataclass(frozen=True)
+class Concept:
+    """Un concept servi : sa nature, son type de période, une chaîne par taxonomie.
+
+    Chaque chaîne est ordonnée par PRIORITÉ SÉMANTIQUE. Une chaîne vide dit
+    que le concept n'a pas d'équivalent retenu dans cette taxonomie.
+    """
+
+    kind: str
+    period_type: str
+    usgaap: tuple[str, ...]
+    ifrs: tuple[str, ...] = ()
+
+    def chain(self, taxonomy: str) -> tuple[str, ...]:
+        if taxonomy == USGAAP:
+            return self.usgaap
+        if taxonomy == IFRS:
+            return self.ifrs
+        return ()
+
+
 # Ces chaînes vivent ici en constantes plutôt que de s'appuyer sur la
 # standardisation d'edgartools : son mapping `Revenue` exclut délibérément
 # `RevenueFromContractWithCustomer*`, rangés sous une clé séparée. C'est correct
 # pour rendre un état financier, mais ça coupe la série d'Apple en 2019. Il n'a
 # par ailleurs aucune entrée pour le flux de trésorerie, le capex ni les fonds
 # propres.
-CONCEPTS: dict[str, tuple[str, str, tuple[str, ...]]] = {
-    "revenues": ("USD", DURATION, (
+#
+# Les chaînes IFRS et les 16 postes ajoutés en v4 sont MESURÉS : panel de 42
+# émetteurs US et 43 émetteurs IFRS, conflits inter-tags recomptés sur les
+# 7 007 émetteurs du bulk — `docs/phase0/xbrl-ifrs-concepts.md`.
+CONCEPTS: dict[str, Concept] = {
+    # ------------------------------------------------------------------
+    # Les 14 concepts historiques
+    # ------------------------------------------------------------------
+    "revenues": Concept(MONETARY, DURATION, (
         "Revenues",
         "SalesRevenueNet",
         "OperatingRevenue",
         "RevenueFromContractWithCustomerExcludingAssessedTax",
         "RevenueFromContractWithCustomerIncludingAssessedTax",
         "RevenuesNetOfInterestExpense",  # banques
+    ), (
+        # Le total du compte de résultat avant le sous-total IFRS 15 : RIO
+        # 2024, 53 658 M$ contre 54 202 M$.
+        "Revenue",
+        "RevenueFromContractsWithCustomers",
     )),
-    "net_income": ("USD", DURATION, ("NetIncomeLoss", "ProfitLoss")),
-    "assets": ("USD", INSTANT, ("Assets",)),
+    # Part du groupe d'abord, résultat consolidé (minoritaires compris) en
+    # repli — même hiérarchie dans les deux taxonomies. RIO 2021 : 21 115 M$
+    # contre 22 597 M$.
+    "net_income": Concept(MONETARY, DURATION,
+        ("NetIncomeLoss", "ProfitLoss"),
+        ("ProfitLossAttributableToOwnersOfParent", "ProfitLoss"),
+    ),
+    "assets": Concept(MONETARY, INSTANT, ("Assets",), ("Assets",)),
     # Absent chez EOG et KO : tous les émetteurs ne taguent pas le total des
-    # passifs. Série vide + missing_concepts, jamais un total reconstitué.
-    "liabilities": ("USD", INSTANT, ("Liabilities",)),
-    "stockholders_equity": ("USD", INSTANT, (
+    # passifs (ni TTE, SNY, BUD, VOD, BTI, SU en IFRS). Série vide +
+    # missing_concepts, jamais un total reconstitué.
+    "liabilities": Concept(MONETARY, INSTANT, ("Liabilities",), ("Liabilities",)),
+    "stockholders_equity": Concept(MONETARY, INSTANT, (
         "StockholdersEquity",
         "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+    ), (
+        "EquityAttributableToOwnersOfParent",
+        "Equity",
     )),
-    "cash_and_equivalents": ("USD", INSTANT, (
+    "cash_and_equivalents": Concept(MONETARY, INSTANT, (
         "CashAndCashEquivalentsAtCarryingValue",
         "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
         "CashAndDueFromBanks",  # banques
-    )),
-    "shares_outstanding_basic": ("shares", DURATION, (
+    ), ("CashAndCashEquivalents",)),
+    "shares_outstanding_basic": Concept(SHARES, DURATION, (
         "WeightedAverageNumberOfSharesOutstandingBasic",
         "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
-    )),
+    ), ("WeightedAverageShares",)),
     # Pas de repli sur le résultat AVANT IMPÔT : il donnerait 12/12 de
     # couverture au prix d'un chiffre voisin mais faux (Apple 2012 : 55 241 M$
     # d'opérationnel contre 55 763 M$ d'avant-impôt). Les banques n'ont pas de
     # résultat opérationnel au sens GAAP — null honnête.
-    "operating_income": ("USD", DURATION, ("OperatingIncomeLoss",)),
+    "operating_income": Concept(MONETARY, DURATION,
+        ("OperatingIncomeLoss",),
+        ("ProfitLossFromOperatingActivities",),
+    ),
     # 4 émetteurs sur 12 seulement : financières, REIT et énergie ne publient
-    # pas de marge brute. Conservé là où il existe (19 ans chez AAPL/MSFT/KO).
-    "gross_profit": ("USD", DURATION, ("GrossProfit",)),
-    "operating_cash_flow": ("USD", DURATION, (
+    # pas de marge brute (21 sur 43 en IFRS). Conservé là où il existe.
+    "gross_profit": Concept(MONETARY, DURATION, ("GrossProfit",), ("GrossProfit",)),
+    "operating_cash_flow": Concept(MONETARY, DURATION, (
         "NetCashProvidedByUsedInOperatingActivities",
         "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    ), (
+        "CashFlowsFromUsedInOperatingActivities",
+        "CashFlowsFromUsedInOperatingActivitiesContinuingOperations",
     )),
     # Pas de tags REIT (`PaymentsForCapitalImprovements`,
     # `PaymentsToAcquireRealEstate`) : entretien et acquisitions sont deux
     # notions différentes, les mélanger donnait un facteur 3,2 sur Prologis.
-    "capex": ("USD", DURATION, (
+    #
+    # IFRS : le tag large (corporelles + incorporelles + immeubles de
+    # placement) est l'analogue exact de `PaymentsToAcquireProductiveAssets`,
+    # déjà en repli côté us-gaap — et c'est l'UNIQUE ligne de capex de RIO,
+    # SAP, BP, Nokia. Il reste derrière le tag corporel : Equinor 2019,
+    # 10 204 M$ contre 14 782 M$.
+    "capex": Concept(MONETARY, DURATION, (
         "PaymentsToAcquirePropertyPlantAndEquipment",
         "PaymentsToAcquireProductiveAssets",
         "PaymentsToAcquireOilAndGasProperty",  # énergie
+    ), (
+        "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+        "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
     )),
-    "long_term_debt": ("USD", INSTANT, (
+    # IFRS : `LongtermBorrowings` est, chez les déposants, la part NON
+    # COURANTE — mesuré, LT + emprunts courants = `Borrowings` sur la
+    # majorité des exercices chez 18 émetteurs sur les 24 qui portent les
+    # deux (RIO 2023 : 12 177 + 824 = 13 001 M$). `Borrowings` n'est PAS en repli : c'est le total, courant
+    # compris, emprunts à court terme compris — plus large que
+    # `LongTermDebt`.
+    "long_term_debt": Concept(MONETARY, INSTANT, (
         "LongTermDebtNoncurrent",
         "LongTermDebt",
         "LongTermDebtAndCapitalLeaseObligations",
         "LongTermBorrowings",
+    ), (
+        "NoncurrentPortionOfNoncurrentBorrowings",
+        "LongtermBorrowings",
     )),
     # Actif et passif courants : ajoutés pour le `current_ratio` du screener
     # bulk, et servis du même coup par `/fundamentals/long`.
@@ -134,12 +247,155 @@ CONCEPTS: dict[str, tuple[str, str, tuple[str, ...]]] = {
     # exactement le même ensemble d'émetteurs**. L'absence est SÉMANTIQUE, pas
     # accidentelle : banques, assureurs et sociétés d'investissement publient
     # un bilan NON CLASSÉ, où la distinction courant / non courant n'existe
-    # pas. Il n'y a donc rien à reconstituer — série vide, `missing_concepts`,
-    # et `current_ratio` à null chez eux. Ne pas chaîner de tags de repli ici :
+    # pas (en IFRS : HSBC, Barclays, TD, RY, Santander, ING, BBVA, BMO, Itaú).
+    # Il n'y a donc rien à reconstituer — série vide, `missing_concepts`, et
+    # `current_ratio` à null chez eux. Ne pas chaîner de tags de repli ici :
     # additionner des sous-postes donnerait un total qui n'est pas celui que
     # l'émetteur a choisi de ne pas publier.
-    "assets_current": ("USD", INSTANT, ("AssetsCurrent",)),
-    "liabilities_current": ("USD", INSTANT, ("LiabilitiesCurrent",)),
+    "assets_current": Concept(MONETARY, INSTANT, ("AssetsCurrent",), ("CurrentAssets",)),
+    "liabilities_current": Concept(
+        MONETARY, INSTANT, ("LiabilitiesCurrent",), ("CurrentLiabilities",)
+    ),
+    # ------------------------------------------------------------------
+    # v4 — les postes du DCF et des ratios de solidité
+    # ------------------------------------------------------------------
+    # Charge d'intérêts TOTALE. `InterestExpenseNonoperating` est son
+    # successeur dans la taxonomie 2023+. Écartés :
+    # - `InterestExpenseDebt`, composante — et pas toujours plus petite : EOG
+    #   2010, 205,9 M$ bruts contre 129,6 M$ nets des intérêts capitalisés ;
+    #   WMT, PGR, CVX n'ont qu'elle et sortent donc à null ;
+    # - IFRS `FinanceCosts`, plus large (intérêts locatifs, désactualisation,
+    #   pertes de change) : SAP 2025, 1 377 M€ contre 492 M€ d'intérêts.
+    #   C'est la seule ligne de RIO, qui sort donc à null — assumé.
+    # Chez une banque, le chiffre est la charge d'intérêts sur DÉPÔTS : le
+    # tag est le même, le sens économique ne l'est pas.
+    "interest_expense": Concept(MONETARY, DURATION, (
+        "InterestExpense",
+        "InterestExpenseNonoperating",
+        "InterestAndDebtExpense",
+    ), ("InterestExpense",)),
+    "income_tax": Concept(MONETARY, DURATION, (
+        "IncomeTaxExpenseBenefit",
+        "IncomeTaxExpenseBenefitContinuingOperations",
+    ), ("IncomeTaxExpenseContinuingOperations",)),
+    # Nécessaire au taux d'impôt effectif. Le premier tag inclut les
+    # sociétés mises en équivalence, le second les exclut : BRK 2017,
+    # 23 838 M$ contre 20 824 M$ — priorité au total.
+    "pretax_income": Concept(MONETARY, DURATION, (
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    ), ("ProfitLossBeforeTax",)),
+    # Le concept le plus piégé du lot. Les trois tags retenus incluent, par
+    # définition, l'amortissement des incorporels ; `Depreciation` seul non
+    # (37 657 conflits sur le bulk où il est plus petit que DDA) — écarté.
+    # Mais l'USAGE varie : Apple 2015-2017 tague la ligne du tableau de flux
+    # (11 257 M$) en `…AccretionNet` et une annexe corporelle (9 200 M$) en
+    # `DepreciationDepletionAndAmortization`. Aucun ordre n'a raison partout
+    # (bulk : DAAN > DDA 1 452 fois, < 586 fois) ; DDA passe en tête parce
+    # qu'il est le plus adopté (3 574 émetteurs contre 480) et que Apple
+    # l'utilise pour la ligne de flux depuis 2018. `tag_used` dit lequel.
+    # IFRS : les variantes « et dépréciations » sont écartées — RIO 2016,
+    # −5 466 M$ contre 4 794 M$ d'amortissements.
+    "depreciation_amortization": Concept(MONETARY, DURATION, (
+        "DepreciationDepletionAndAmortization",
+        "DepreciationAmortizationAndAccretionNet",
+        "DepreciationAndAmortization",
+    ), (
+        "DepreciationAndAmortisationExpense",
+        "AdjustmentsForDepreciationAndAmortisationExpense",
+    )),
+    # La réintégration du tableau de flux d'abord, la charge ensuite : la
+    # seconde peut être nette de la part capitalisée (EOG 2010, 107,4 M$
+    # contre 41 M$). WMT, CAT, T, GE, AIG n'ont que la charge.
+    "share_based_compensation": Concept(MONETARY, DURATION, (
+        "ShareBasedCompensation",
+        "AllocatedShareBasedCompensationExpense",
+    ), (
+        "AdjustmentsForSharebasedPayments",
+        "ExpenseFromSharebasedPaymentTransactionsWithEmployees",
+    )),
+    # Dette courante : TROIS concepts, jamais additionnés ici. Le total
+    # (`debt_current`) n'est publié que par 15 émetteurs US sur 42 ; ses deux
+    # composantes vivent à part. Un consommateur qui veut une dette nette
+    # prend le total s'il existe, sinon la somme des composantes présentes —
+    # en lisant `tag_used`.
+    "debt_current": Concept(MONETARY, INSTANT,
+        ("DebtCurrent",),
+        ("CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",),
+    ),
+    "long_term_debt_current": Concept(MONETARY, INSTANT, (
+        "LongTermDebtCurrent",
+        "LongTermDebtAndCapitalLeaseObligationsCurrent",
+    ), ("CurrentPortionOfLongtermBorrowings",)),
+    # `CommercialPaper` n'est PAS en repli : c'est une composante (GS 2010,
+    # 1,3 Md$ contre 72,4 Md$ d'emprunts courts), partielle chez PFE qui
+    # tague aussi `OtherShortTermBorrowings`. Apple, HD et Realty Income, dont
+    # c'est l'unique ligne, sortent à null.
+    # IFRS : `ShorttermBorrowings` est ambigu selon l'émetteur — RIO y met
+    # TOUS ses emprunts courants (LT + ST = total), Eni seulement la part hors
+    # échéances du long terme (LT + ST + CP = total).
+    "short_term_borrowings": Concept(MONETARY, INSTANT,
+        ("ShortTermBorrowings",),
+        ("ShorttermBorrowings",),
+    ),
+    "shares_outstanding_diluted": Concept(SHARES, DURATION, (
+        "WeightedAverageNumberOfDilutedSharesOutstanding",
+        "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+    ), ("AdjustedWeightedAverageShares",)),
+    # Unité `{devise}/shares`. En IFRS, le BPA est par ACTION ORDINAIRE,
+    # jamais par ADR : un ADR de BP vaut six actions.
+    "eps_diluted": Concept(PER_SHARE, DURATION, (
+        "EarningsPerShareDiluted",
+        "EarningsPerShareBasicAndDiluted",
+    ), (
+        "DilutedEarningsLossPerShare",
+        "BasicAndDilutedEarningsLossPerShare",
+    )),
+    # Total avant composantes. Aucun conflit mesuré côté us-gaap : les trois
+    # tags ne cohabitent pas dans un même dépôt. IFRS : Equinor tague sous
+    # « part du groupe » un montant (269 M$) sans rapport avec ses
+    # dividendes versés (4 791 M$) — le total passe devant.
+    "dividends_paid": Concept(MONETARY, DURATION, (
+        "PaymentsOfDividends",
+        "PaymentsOfDividendsCommonStock",
+        "PaymentsOfOrdinaryDividends",
+    ), (
+        "DividendsPaidClassifiedAsFinancingActivities",
+        "DividendsPaid",
+        "DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+    )),
+    # IFRS : le total rachats + remboursements avant les seules actions
+    # propres — BHP 2019, 5 220 M$ (rachat hors marché) contre 188 M$.
+    "share_repurchases": Concept(MONETARY, DURATION, (
+        "PaymentsForRepurchaseOfEquity",
+        "PaymentsForRepurchaseOfCommonStock",
+    ), (
+        "PaymentsToAcquireOrRedeemEntitysShares",
+        "PurchaseOfTreasuryShares",
+    )),
+    # Hors R&D en cours ACQUISE d'abord, quand l'émetteur la distingue. JNJ
+    # tague sa R&D courante (14 665 M$ en 2025) sous `…Excluding…` et met
+    # sous `ResearchAndDevelopmentExpense` des montants de 0 à 1,8 Md$ qui
+    # n'en sont qu'une fraction. Sur le bulk, 48 émetteurs portent les deux
+    # en conflit ; l'ordre inverse aurait servi le chiffre de JNJ faux d'un
+    # facteur 10 à 100. La variante « logiciels » est un sous-ensemble,
+    # écartée.
+    "research_and_development": Concept(MONETARY, DURATION, (
+        "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost",
+        "ResearchAndDevelopmentExpense",
+    ), ("ResearchAndDevelopmentExpense",)),
+    "goodwill": Concept(MONETARY, INSTANT, ("Goodwill",), ("Goodwill",)),
+    # `InventoryGross` écarté : avant provisions (LLY 2012, 2 826 M$ contre
+    # 2 644 M$ nets).
+    "inventory": Concept(MONETARY, INSTANT, ("InventoryNet",), ("Inventories",)),
+    # Créances CLIENTS. Écartés parce que plus larges : `ReceivablesNetCurrent`
+    # (GE 2016, 42,3 Md$ contre 24,1 Md$ de créances clients) — WMT, DIS et
+    # COST sortent donc à null — et IFRS `TradeAndOtherCurrentReceivables`
+    # (RIO 2016, 3 460 M$ contre 2 283 M$).
+    "accounts_receivable": Concept(MONETARY, INSTANT,
+        ("AccountsReceivableNetCurrent",),
+        ("CurrentTradeReceivables", "TradeReceivables"),
+    ),
 }
 
 
@@ -215,7 +471,8 @@ def _year_of(row: dict[str, Any]) -> int | None:
 # des émetteurs est le bon échange.
 #
 # Ne PAS élargir cet ensemble sans mesurer : chaque forme ajoutée rouvre la
-# porte à une convention d'échelle différente.
+# porte à une convention d'échelle différente. Les 6-K des émetteurs IFRS
+# (jusqu'à 8 400 faits chez BMO) restent dehors pour la même raison.
 ANNUAL_REPORT_FORMS: frozenset[str] = frozenset(
     {
         "10-K", "10-K/A", "10-KT", "10-KT/A",  # émetteurs domestiques
@@ -230,14 +487,164 @@ def _is_annual_report(row: dict[str, Any]) -> bool:
     return str(row.get("form") or "").strip().upper() in ANNUAL_REPORT_FORMS
 
 
+def _form_of(row: dict[str, Any]) -> str:
+    return str(row.get("form") or "").strip().upper()
+
+
+def unit_for(kind: str, currency: str | None) -> str | None:
+    """Unité attendue d'un concept, une fois la devise de présentation connue."""
+    if kind == SHARES:
+        return "shares"
+    if currency is None:
+        return None
+    if kind == PER_SHARE:
+        return f"{currency}/shares"
+    return currency
+
+
+def _currency_of_unit(unit: str) -> str | None:
+    """Devise portée par une unité (`EUR`, `EUR/shares`), sinon None."""
+    if _CURRENCY_RE.match(unit):
+        return unit
+    match = _PER_SHARE_RE.match(unit)
+    return match.group(1) if match else None
+
+
+def _shape_of_unit(unit: str) -> str | None:
+    """Nature d'une unité : montant (`EUR`), par action (`EUR/shares`), ou autre."""
+    if _CURRENCY_RE.match(unit):
+        return MONETARY
+    if _PER_SHARE_RE.match(unit):
+        return PER_SHARE
+    return None
+
+
+def _facts_of(facts: dict[str, Any] | None) -> dict[str, Any]:
+    return ((facts or {}).get("facts") or {}) if isinstance(facts, dict) else {}
+
+
+def _scan_annual_reports(
+    facts: dict[str, Any] | None,
+) -> tuple[tuple[str, str] | None, dict[tuple[str, str], tuple[Counter[str], Counter[str]]]]:
+    """Un seul passage sur les faits des rapports annuels.
+
+    Retourne le dernier rapport annuel ORIGINAL — sinon le dernier annuel — sous
+    la forme `(filed, accn)`, et pour chaque rapport les faits comptés par
+    taxonomie et les faits monétaires comptés par devise. L'original d'abord :
+    un 20-F/A peut ne porter qu'une poignée de faits, et trancher devise ou
+    taxonomie sur lui serait trancher sur un échantillon.
+
+    Un seul passage parce que ce parcours s'ajoute à chaque émetteur du bulk :
+    deux passages en coûtaient le double sur ~7 000 émetteurs.
+    """
+    counts: dict[tuple[str, str], tuple[Counter[str], Counter[str]]] = {}
+    best_original: tuple[str, str] | None = None
+    best_any: tuple[str, str] | None = None
+    all_facts = _facts_of(facts)
+    for taxonomy in SUPPORTED_TAXONOMIES:
+        for node in (all_facts.get(taxonomy) or {}).values():
+            for unit, rows in ((node or {}).get("units") or {}).items():
+                currency = unit if _CURRENCY_RE.match(unit) else None
+                for row in rows or ():
+                    form = row.get("form")
+                    if form not in ANNUAL_REPORT_FORMS:
+                        form = _form_of(row)
+                        if form not in ANNUAL_REPORT_FORMS:
+                            continue
+                    key = (str(row.get("filed") or ""), str(row.get("accn") or ""))
+                    entry = counts.get(key)
+                    if entry is None:
+                        entry = counts[key] = (Counter(), Counter())
+                        if best_any is None or key > best_any:
+                            best_any = key
+                        if not form.endswith("/A") and (
+                            best_original is None or key > best_original
+                        ):
+                            best_original = key
+                    entry[0][taxonomy] += 1
+                    if currency:
+                        entry[1][currency] += 1
+    return best_original or best_any, counts
+
+
+def _most_common(counter: Counter[str], order: tuple[str, ...] = ()) -> str | None:
+    """Clé la plus fréquente ; égalité départagée par `order` puis l'alphabet."""
+    if not counter:
+        return None
+    rank = {name: i for i, name in enumerate(order)}
+    return sorted(
+        counter.items(),
+        key=lambda kv: (-kv[1], rank.get(kv[0], len(rank)), kv[0]),
+    )[0][0]
+
+
+def profile(facts: dict[str, Any] | None) -> tuple[str | None, str | None]:
+    """(taxonomie principale, devise de présentation) d'un payload companyfacts.
+
+    Les deux se lisent sur le DERNIER rapport annuel : c'est lui qui dit en
+    quel référentiel et en quelle devise l'émetteur publie aujourd'hui.
+    Sans rapport annuel exploitable, la taxonomie retombe sur la simple
+    présence (us-gaap avant ifrs-full, puis toute autre clé que `dei`) et la
+    devise est inconnue.
+    """
+    available = set(_facts_of(facts))
+    report, counts = _scan_annual_reports(facts)
+    taxonomy: str | None = None
+    currency: str | None = None
+    if report is not None:
+        by_taxonomy, by_currency = counts[report]
+        taxonomy = _most_common(by_taxonomy, SUPPORTED_TAXONOMIES)
+        currency = _most_common(by_currency, ("USD",))
+    if taxonomy is None:
+        for candidate in SUPPORTED_TAXONOMIES:
+            if candidate in available:
+                taxonomy = candidate
+                break
+    if taxonomy is None:
+        taxonomy = next(iter(sorted(available - {"dei"})), None)
+    return taxonomy, currency
+
+
+def detect_taxonomy(facts: dict[str, Any] | None) -> str | None:
+    """Taxonomie principale du dépôt, ou None si indéterminable."""
+    return profile(facts)[0]
+
+
+def taxonomy_order(primary: str | None) -> tuple[str, ...]:
+    """Taxonomies à parcourir, la principale d'abord."""
+    if primary not in SUPPORTED_TAXONOMIES:
+        return SUPPORTED_TAXONOMIES
+    return (primary,) + tuple(t for t in SUPPORTED_TAXONOMIES if t != primary)
+
+
 # ---------------------------------------------------------------------------
 # Extraction
 # ---------------------------------------------------------------------------
 
 
+@dataclass
+class Skipped:
+    """Points écartés par le garde-fou d'unités, en deux comptes disjoints."""
+
+    unit: int = 0            # une autre unité (ex. `USD/shares` sous un montant)
+    currency: int = 0        # la bonne nature, une autre devise
+    currencies: set[str] | None = None
+
+    def add(self, other: Skipped) -> None:
+        self.unit += other.unit
+        self.currency += other.currency
+        if other.currencies:
+            self.currencies = (self.currencies or set()) | other.currencies
+
+
 def series_for_tag(
-    gaap: dict[str, Any], tag: str, period_type: str, expected_unit: str
-) -> tuple[dict[int, dict[str, Any]], int]:
+    tax_facts: dict[str, Any],
+    tag: str,
+    period_type: str,
+    expected_unit: str | None,
+    taxonomy: str = USGAAP,
+    kind: str | None = None,
+) -> tuple[dict[int, dict[str, Any]], Skipped]:
     """Série annuelle d'UN tag, dédupliquée par `filed` le plus récent.
 
     Deux filtres AVANT la déduplication, et l'ordre compte : on restreint
@@ -245,20 +652,36 @@ def series_for_tag(
     garde le dépôt le plus récent PARMI EUX. Dédupliquer d'abord laisserait un
     proxy plus récent écraser le 10-K qu'il commente.
 
-    Retourne (série par année, nombre de points écartés par le garde-fou
-    d'unités). Le garde-fou n'a jamais mordu sur le panel de mesure, mais un
-    émetteur hors panel peut taguer un `USD/shares` sous un concept monétaire —
-    et un écart silencieux serait une omission silencieuse, d'où le compteur.
+    Retourne (série par année, points écartés). Un point dans une autre DEVISE
+    que celle attendue est compté à part d'un point dans une autre UNITÉ : le
+    premier est une traduction de commodité ou un changement de devise de
+    présentation, le second une erreur de tag. Un écart silencieux serait une
+    omission silencieuse, d'où les compteurs.
     """
-    node = gaap.get(tag)
+    skipped = Skipped()
+    node = tax_facts.get(tag)
     if not node:
-        return {}, 0
+        return {}, skipped
 
+    expected_currency = _currency_of_unit(expected_unit) if expected_unit else None
+    if kind is None:
+        kind = _shape_of_unit(expected_unit) if expected_unit else MONETARY
+        kind = kind or SHARES
     best: dict[int, dict[str, Any]] = {}
-    mismatched = 0
     for unit, rows in (node.get("units") or {}).items():
         if unit != expected_unit:
-            mismatched += len(rows or ())
+            annual = sum(1 for row in rows or () if _is_annual_report(row))
+            other = _currency_of_unit(unit)
+            if (
+                kind in (MONETARY, PER_SHARE)
+                and _shape_of_unit(unit) == kind
+                and other != expected_currency
+            ):
+                skipped.currency += annual
+                if annual:
+                    skipped.currencies = (skipped.currencies or set()) | {other}
+            else:
+                skipped.unit += annual
             continue
         for row in rows or ():
             if not _is_annual_report(row):
@@ -284,72 +707,80 @@ def series_for_tag(
                     "filed": filed,
                     "form": row.get("form"),
                     "tag_used": tag,
+                    "taxonomy": taxonomy,
                 }
-    return best, mismatched
+    return best, skipped
 
 
 def build_concept(
-    gaap: dict[str, Any], spec: tuple[str, str, tuple[str, ...]]
-) -> tuple[list[dict[str, Any]], int]:
+    facts: dict[str, Any] | None,
+    concept: Concept,
+    currency: str | None,
+    taxonomies: tuple[str, ...] = SUPPORTED_TAXONOMIES,
+) -> tuple[list[dict[str, Any]], Skipped]:
     """Série d'un concept, coalescée par priorité sémantique.
 
-    Le premier tag de la chaîne qui couvre une année la garde : un tag moins
-    prioritaire ne remplace JAMAIS un tag plus prioritaire, quelle que soit sa
-    date de dépôt.
+    Les taxonomies sont parcourues dans l'ordre donné (la principale d'abord),
+    et dans chacune la chaîne du concept. Le premier tag qui couvre une année
+    la garde : un tag moins prioritaire ne remplace JAMAIS un tag plus
+    prioritaire, quelle que soit sa date de dépôt.
     """
-    expected_unit, period_type, chain = spec
+    expected_unit = unit_for(concept.kind, currency)
+    all_facts = _facts_of(facts)
     merged: dict[int, dict[str, Any]] = {}
-    mismatched = 0
-    for tag in chain:
-        rows, skipped = series_for_tag(gaap, tag, period_type, expected_unit)
-        mismatched += skipped
-        for year, row in rows.items():
-            merged.setdefault(year, row)
+    skipped = Skipped()
+    for taxonomy in taxonomies:
+        tax_facts = all_facts.get(taxonomy) or {}
+        if not tax_facts:
+            continue
+        for tag in concept.chain(taxonomy):
+            rows, tag_skipped = series_for_tag(
+                tax_facts, tag, concept.period_type, expected_unit, taxonomy,
+                concept.kind,
+            )
+            skipped.add(tag_skipped)
+            for year, row in rows.items():
+                merged.setdefault(year, row)
     ordered = [merged[y] for y in sorted(merged, reverse=True)]
-    return ordered, mismatched
+    return ordered, skipped
 
 
-def detect_taxonomy(facts: dict[str, Any]) -> str | None:
-    """Taxonomie principale du dépôt, ou None si indéterminable."""
-    available = set((facts or {}).get("facts") or {})
-    if USGAAP in available:
-        return USGAAP
-    if IFRS in available:
-        return IFRS
-    return next(iter(sorted(available - {"dei"})), None)
-
-
-def extract_fundamentals(facts: dict[str, Any]) -> dict[str, Any]:
+def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     """Corps de la réponse `/fundamentals/long`, depuis un payload companyfacts.
 
     Ne construit pas l'enveloppe `{source, data, symbol, family}` : elle est
     posée par `_route`, comme pour les autres endpoints EDGAR.
     """
-    gaap = ((facts or {}).get("facts") or {}).get(USGAAP) or {}
+    taxonomy, currency = profile(facts)
+    order = taxonomy_order(taxonomy)
 
     concepts: dict[str, Any] = {}
     missing: list[str] = []
-    mismatched_total = 0
+    skipped_total = Skipped()
     years: list[int] = []
+    used: set[str] = set()
 
-    for name, spec in CONCEPTS.items():
-        expected_unit, period_type, _ = spec
-        series, mismatched = build_concept(gaap, spec)
-        mismatched_total += mismatched
+    for name, concept in CONCEPTS.items():
+        series, skipped = build_concept(facts, concept, currency, order)
+        skipped_total.add(skipped)
         concepts[name] = {
-            "unit": expected_unit,
-            "period_type": period_type,
+            "unit": unit_for(concept.kind, currency),
+            "period_type": concept.period_type,
             "series": series,
         }
         if series:
             years.extend(row["year"] for row in series)
+            used.update(row["taxonomy"] for row in series)
         else:
             missing.append(name)
 
+    payload = facts if isinstance(facts, dict) else {}
     return {
-        "entity_name": (facts or {}).get("entityName"),
-        "cik": str((facts or {}).get("cik") or "").zfill(10) or None,
-        "taxonomy": detect_taxonomy(facts),
+        "entity_name": payload.get("entityName"),
+        "cik": str(payload.get("cik") or "").zfill(10) or None,
+        "taxonomy": taxonomy,
+        "taxonomies_used": [t for t in SUPPORTED_TAXONOMIES if t in used],
+        "currency": currency,
         "concepts": concepts,
         "coverage": {
             "concepts_requested": len(CONCEPTS),
@@ -357,6 +788,8 @@ def extract_fundamentals(facts: dict[str, Any]) -> dict[str, Any]:
             "missing_concepts": missing,
             "years_min": min(years) if years else None,
             "years_max": max(years) if years else None,
-            "unit_mismatched": mismatched_total,
+            "unit_mismatched": skipped_total.unit,
+            "currency_mismatched": skipped_total.currency,
+            "other_currencies": sorted(skipped_total.currencies or ()),
         },
     }

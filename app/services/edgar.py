@@ -201,7 +201,13 @@ class EDGARService:
     # que le schéma bouge — un DEF 14A pouvait écraser le 10-K et faire sortir
     # un résultat net 1000× trop grand. Même leçon que PR #22-23 : le bump ne
     # se limite pas aux changements de forme.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v3"
+    #
+    # v4 : taxonomie `ifrs-full`, devise de présentation servie (`currency`,
+    # `unit` par concept, `coverage.currency_mismatched` et
+    # `other_currencies`), `taxonomy` par point, et 16 postes de plus (30
+    # concepts). La forme ET le contenu changent : un émetteur us-gaap qui
+    # publie en yuans servait des traductions de commodité en dollars.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v4"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.
@@ -210,11 +216,11 @@ class EDGARService:
 
         1. En amont, la regex `is_us_ticker` écarte les tickers non-US avant
            tout appel réseau (`_require_us_coverage` côté route).
-        2. Ici, après le fetch : un émetteur peut passer la regex — `RIO` fait
-           cinq lettres — et ne déposer qu'en `ifrs-full`, sans aucun concept
-           us-gaap. Ces ADR représentent 3,8 % des émetteurs XBRL. Le fetch est
-           le seul moyen de le savoir ; il est caché 7 jours, donc le coût
-           n'est payé qu'une fois.
+        2. Ici, après le fetch : un émetteur peut passer la regex et ne
+           déposer dans AUCUNE des deux taxonomies extraites (`us-gaap`,
+           `ifrs-full`) — fonds (`ffd`, `cef`), SPAC, ou aucun fait. Le fetch
+           est le seul moyen de le savoir ; il est caché 7 jours, donc le coût
+           n'est payé qu'une fois. Depuis la v4, RIO (`ifrs-full`) passe.
 
         Le payload parsé est caché à part : ~30 Ko contre 3,5 Mo pour le brut.
         """
@@ -223,9 +229,9 @@ class EDGARService:
         # depuis Redis à chaque appel, même quand le résultat parsé de 20 Ko
         # était déjà là. Un hit ne coûte plus que sa propre lecture.
         #
-        # La détection IFRS ne perd rien à ce déplacement : une entrée en cache
-        # n'existe que pour un émetteur us-gaap, puisque c'est la seule branche
-        # qui écrit.
+        # La gate de taxonomie ne perd rien à ce déplacement : une entrée en
+        # cache n'existe que pour un émetteur us-gaap ou ifrs-full, puisque
+        # c'est la seule branche qui écrit.
         cache_key = Cache.build_key(
             "edgar",
             "fundamentals_long",
@@ -238,12 +244,14 @@ class EDGARService:
 
         facts = await self.get_company_facts(symbol)
 
-        taxonomy = xbrl_facts.detect_taxonomy(facts)
-        if not ((facts or {}).get("facts") or {}).get(xbrl_facts.USGAAP):
+        available = ((facts or {}).get("facts") or {}) if isinstance(facts, dict) else {}
+        if not any(available.get(t) for t in xbrl_facts.SUPPORTED_TAXONOMIES):
+            taxonomy = xbrl_facts.detect_taxonomy(facts)
             raise OutOfCoverageError(
                 symbol.upper(),
-                "Fondamentaux longs limités à la taxonomie us-gaap ; cet "
-                f"émetteur dépose en {taxonomy or 'une autre taxonomie'}.",
+                "Fondamentaux longs limités aux taxonomies us-gaap et "
+                "ifrs-full ; cet émetteur dépose en "
+                f"{taxonomy or 'aucune taxonomie exploitable'}.",
             )
 
         parsed = xbrl_facts.extract_fundamentals(facts)

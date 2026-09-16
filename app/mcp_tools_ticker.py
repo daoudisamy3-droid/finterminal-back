@@ -157,14 +157,27 @@ def register(server: FastMCP) -> None:
         PROFONDEUR RÉELLE 2006-2025, jamais 30 ans : XBRL n'est obligatoire
         que depuis 2009, les années antérieures ne sont que des comparatifs.
 
-        Chaque point porte `tag_used`, le tag XBRL dont il vient : le
-        chaînage reste auditable, on voit à quelle année la SEC a changé de
-        tag. Un concept absent sort en `series: []` ET dans
+        30 concepts : compte de résultat, bilan, flux, et les postes du DCF
+        (intérêts, impôt, résultat avant impôt, D&A, SBC, dette courante en
+        trois concepts non additionnés, actions diluées, BPA dilué,
+        dividendes versés, rachats, R&D, goodwill, stocks, créances clients).
+
+        Taxonomies `us-gaap` ET `ifrs-full` (émetteurs 20-F / 40-F : RIO,
+        SAP, Toyota…). LES MONTANTS SONT DANS LA DEVISE DE PRÉSENTATION de
+        l'émetteur, jamais convertis : lire `currency` (et `unit` par
+        concept, `{devise}/shares` pour le BPA) avant tout chiffre — SAP est
+        en EUR, Toyota en JPY. Un BPA IFRS est par action ordinaire, pas par
+        ADR. Les faits dans une autre devise sont écartés et comptés dans
+        `coverage.currency_mismatched`.
+
+        Chaque point porte `tag_used` et `taxonomy` : le chaînage reste
+        auditable, on voit à quelle année l'émetteur a changé de tag ou de
+        référentiel. Un concept absent sort en `series: []` ET dans
         `coverage.missing_concepts` — jamais un chiffre voisin à la place.
 
         US uniquement -> 404 `out_of_coverage`. Deuxième gate APRÈS le fetch :
-        un émetteur qui ne dépose qu'en `ifrs-full` (RIO, 3,8 % des émetteurs
-        XBRL) est rejeté avec sa propre raison.
+        un émetteur qui ne dépose ni en `us-gaap` ni en `ifrs-full` (fonds,
+        SPAC) est rejeté avec sa propre raison.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
 

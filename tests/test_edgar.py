@@ -737,16 +737,48 @@ def test_parsed_cache_miss_fetches_and_stores():
     assert any("FUNDAMENTALS_LONG" in k for k in written)
 
 
-def test_ifrs_only_issuer_raises_out_of_coverage():
-    """RIO passe la regex `^[A-Z]{1,5}$` : seule la détection post-fetch
-    l'attrape."""
+def test_issuer_outside_both_taxonomies_raises_out_of_coverage():
+    """Un fonds (`ffd`) passe la regex `^[A-Z]{1,5}$` : seule la détection
+    post-fetch l'attrape."""
     from app.exceptions import OutOfCoverageError
+    from app.services.edgar import EDGARService
+
+    facts = {
+        "entityName": "SOME CLOSED-END FUND",
+        "cik": 1234567,
+        "facts": {"dei": {}, "ffd": {"TotalFeeAmt": {"units": {}}}},
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "company_tickers" in str(request.url):
+            return httpx.Response(200, json={"0": {"cik_str": 1234567, "ticker": "FUND"}})
+        return httpx.Response(200, json=facts)
+
+    service = EDGARService(
+        user_agent="FinTerminal test@example.com",
+        cache=FakeCache(),
+        limiter=RateLimiter(100_000),
+    )
+    attach_mock(service, handler)
+
+    with pytest.raises(OutOfCoverageError) as exc:
+        _run(service.get_fundamentals_long("FUND"))
+    assert "ffd" in exc.value.detail
+    assert exc.value.symbol == "FUND"
+
+
+def test_ifrs_only_issuer_is_now_served():
+    """RIO ne dépose qu'en `ifrs-full` : 404 jusqu'à la v3, servi en v4, dans
+    sa devise de présentation."""
     from app.services.edgar import EDGARService
 
     facts = {
         "entityName": "RIO TINTO PLC",
         "cik": 863064,
-        "facts": {"dei": {}, "ifrs-full": {"Revenue": {"units": {}}}},
+        "facts": {"dei": {}, "ifrs-full": {"Assets": {"units": {"USD": [
+            {"val": 102_789_000_000, "end": "2025-12-31", "filed": "2026-02-20",
+             "form": "20-F", "accn": "0000863064-26-000010"}
+        ]}}}},
     }
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -761,7 +793,9 @@ def test_ifrs_only_issuer_raises_out_of_coverage():
     )
     attach_mock(service, handler)
 
-    with pytest.raises(OutOfCoverageError) as exc:
-        _run(service.get_fundamentals_long("RIO"))
-    assert "ifrs-full" in exc.value.detail
-    assert exc.value.symbol == "RIO"
+    out = _run(service.get_fundamentals_long("RIO"))
+    assert out["taxonomy"] == "ifrs-full"
+    assert out["currency"] == "USD"
+    point = out["concepts"]["assets"]["series"][0]
+    assert point["value"] == 102_789_000_000.0
+    assert point["taxonomy"] == "ifrs-full"

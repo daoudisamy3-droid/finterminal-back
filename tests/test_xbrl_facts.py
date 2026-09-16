@@ -20,12 +20,22 @@ from app.services.xbrl_facts import (
     DURATION,
     IFRS,
     INSTANT,
+    MONETARY,
+    SHARES,
     USGAAP,
-    build_concept,
+    Concept,
     detect_taxonomy,
     extract_fundamentals,
     series_for_tag,
 )
+
+
+def build_concept(gaap, spec, currency="USD"):
+    """Série d'un concept sur un bloc us-gaap seul, devise USD par défaut."""
+    if isinstance(spec, tuple):
+        unit, period, chain = spec
+        spec = Concept(SHARES if unit == "shares" else MONETARY, period, chain)
+    return xbrl_facts.build_concept({"facts": {USGAAP: gaap}}, spec, currency)
 
 
 def _fact(val, end, filed, start=None, form="10-K"):
@@ -239,9 +249,10 @@ def test_wrong_unit_is_dropped_and_counted():
         "USD": [_fact(100, "2024-12-31", "2025-02-01", start="2024-01-01")],
         "USD/shares": [_fact(2.5, "2024-12-31", "2025-02-01", start="2024-01-01")],
     }}
-    series, mismatched = series_for_tag({"Revenues": node}, "Revenues", DURATION, "USD")
+    series, skipped = series_for_tag({"Revenues": node}, "Revenues", DURATION, "USD")
     assert [row["value"] for row in series.values()] == [100.0]
-    assert mismatched == 1
+    assert skipped.unit == 1
+    assert skipped.currency == 0
 
 
 def test_shares_concept_only_accepts_shares_unit():
@@ -249,9 +260,9 @@ def test_shares_concept_only_accepts_shares_unit():
         "shares": [_fact(15_000_000, "2024-12-31", "2025-02-01", start="2024-01-01")],
         "USD": [_fact(999, "2024-12-31", "2025-02-01", start="2024-01-01")],
     }}}
-    series, mismatched = build_concept(gaap, CONCEPTS["shares_outstanding_basic"])
+    series, skipped = build_concept(gaap, CONCEPTS["shares_outstanding_basic"])
     assert series[0]["value"] == 15_000_000.0
-    assert mismatched == 1
+    assert skipped.unit == 1
 
 
 # ---------------------------------------------------------------------------
@@ -279,12 +290,17 @@ def test_coverage_counts_are_consistent():
     assert len(coverage["missing_concepts"]) == len(CONCEPTS) - 1
     assert coverage["years_min"] == coverage["years_max"] == 2024
     assert coverage["unit_mismatched"] == 0
+    assert coverage["currency_mismatched"] == 0
+    assert coverage["other_currencies"] == []
 
 
 def test_every_concept_exposes_unit_and_period_type():
+    """Sans rapport annuel, la devise est inconnue : `unit` monétaire à None,
+    jamais un « USD » supposé."""
     data = extract_fundamentals(_facts({}))
+    assert data["currency"] is None
     for name, block in data["concepts"].items():
-        assert block["unit"] in ("USD", "shares"), name
+        assert block["unit"] in (None, "shares"), name
         assert block["period_type"] in (DURATION, INSTANT), name
         assert block["series"] == []
 
@@ -318,7 +334,7 @@ def test_detect_taxonomy_flags_ifrs_only_issuers():
     assert detect_taxonomy(payload) == IFRS
 
 
-def test_ifrs_payload_yields_no_series():
+def test_ifrs_payload_without_facts_yields_no_series():
     payload = {"entityName": "RIO TINTO PLC", "cik": 863064,
                "facts": {"dei": {}, IFRS: {"Revenue": {"units": {}}}}}
     data = extract_fundamentals(payload)
@@ -347,13 +363,13 @@ def test_malformed_rows_are_skipped_not_fatal():
 def test_operating_income_has_no_pretax_fallback():
     """Le repli avant-impôt donnait 12/12 de couverture au prix d'un chiffre
     faux (Apple 2012 : 55 241 M$ d'opérationnel vs 55 763 M$ d'avant-impôt)."""
-    chain = CONCEPTS["operating_income"][2]
-    assert chain == ("OperatingIncomeLoss",)
+    assert CONCEPTS["operating_income"].usgaap == ("OperatingIncomeLoss",)
+    assert CONCEPTS["operating_income"].ifrs == ("ProfitLossFromOperatingActivities",)
 
 
 def test_capex_chain_excludes_reit_tags():
     """Entretien et acquisitions sont deux notions différentes."""
-    chain = CONCEPTS["capex"][2]
+    chain = CONCEPTS["capex"].usgaap
     assert "PaymentsForCapitalImprovements" not in chain
     assert "PaymentsToAcquireRealEstate" not in chain
 

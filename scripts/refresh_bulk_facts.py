@@ -177,7 +177,11 @@ def build_rows(
         "absent_du_bulk": 0,
         "parses": 0,
         "us_gaap": 0,
-        "non_us_gaap": 0,
+        "ifrs": 0,
+        "autres_taxonomies": 0,
+        # Ratios calculés, entrées brutes laissées nulles : la table n'a pas
+        # de colonne de devise (cf. `financial_metrics.RAW_INPUTS`).
+        "devise_non_usd": 0,
         "avec_ratio": 0,
         "sans_ratio": 0,
         "equity_non_positive": 0,
@@ -207,8 +211,14 @@ def build_rows(
             counters["parses"] += 1
             if metrics.get("taxonomy") == xbrl_facts.USGAAP:
                 counters["us_gaap"] += 1
+            elif metrics.get("taxonomy") == xbrl_facts.IFRS:
+                counters["ifrs"] += 1
             else:
-                counters["non_us_gaap"] += 1
+                counters["autres_taxonomies"] += 1
+            if fundamentals.get("currency") not in (
+                financial_metrics.RAW_INPUTS_CURRENCY, None
+            ):
+                counters["devise_non_usd"] += 1
 
             if financial_metrics.has_any_metric(metrics):
                 counters["avec_ratio"] += 1

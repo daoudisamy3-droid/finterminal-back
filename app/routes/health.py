@@ -139,6 +139,8 @@ async def health(request: Request, deep: bool = Query(False)) -> dict[str, Any]:
             )
         ecb = getattr(state, "ecb", None)
         if ecb is not None:
+            # `ECB_MAIN_RATE` = facilité de dépôt (DFR) depuis le 2026-09-16 :
+            # la sonde interroge la série que le tableau de bord sert en tête.
             checks["ecb"] = await _ping(
                 "ecb", lambda: ecb.get_series_latest("ECB_MAIN_RATE")
             )

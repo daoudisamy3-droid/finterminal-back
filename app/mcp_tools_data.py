@@ -61,6 +61,7 @@ from typing import Any, Literal
 from mcp.server.fastmcp import FastMCP
 
 from app.mcp_server import relay_get
+from app.routes.macro import FredAggregation, FredFrequency, FredUnits
 
 # Clés servies par le back lui-même dans son 400, recopiées ici pour que
 # l'agent les voie AVANT d'appeler. Un test les compare à la source de vérité
@@ -72,7 +73,8 @@ UsSeriesKey = Literal[
     "TREASURY_2Y", "TREASURY_30Y", "UNEMPLOYMENT",
 ]
 EuSeriesKey = Literal[
-    "ECB_MAIN_RATE", "ESTR", "EURIBOR_3M", "GDP_EUR", "HICP", "UNEMPLOYMENT_EUR",
+    "ECB_MAIN_RATE", "ECB_MRR", "ESTR", "EURIBOR_3M", "GDP_EUR", "HICP",
+    "UNEMPLOYMENT_EUR",
 ]
 
 
@@ -477,21 +479,62 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/us/dashboard")
 
     @server.tool()
-    async def macro_us_series(series_key: UsSeriesKey) -> dict[str, Any]:
-        """Historique d'une série macro US (FRED), 120 derniers points.
+    async def macro_us_series(
+        series_key: UsSeriesKey,
+        observation_start: str | None = None,
+        observation_end: str | None = None,
+        units: FredUnits | None = None,
+        frequency: FredFrequency | None = None,
+        aggregation_method: FredAggregation | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any]:
+        """Historique d'une série macro US (FRED), les plus récents d'abord.
+
+        Sans argument optionnel : les 120 derniers points, comme avant.
+        `observation_start` / `observation_end` (AAAA-MM-JJ) bornent la
+        période ; avec une date de début et sans `limit`, TOUT l'intervalle
+        est servi (sinon on n'aurait que les 120 derniers points). `units`
+        demande une transformation calculée par FRED — `pc1` = glissement
+        annuel en %, `chg` = variation, `lin` = niveau. `frequency` agrège
+        vers une fréquence PLUS BASSE (`m`, `q`, `a`…), avec
+        `aggregation_method` (`avg`, `sum`, `eop`), qui exige `frequency`.
+
+        PLAFOND DE TRANSPORT : ~2 000 observations tiennent dans les 200 Ko.
+        Un quotidien depuis 2000 (~7 000 points) est REFUSÉ, pas tronqué :
+        demander `frequency="m"` ou un `limit`.
 
         Les clés valides sont dans le schéma de cet outil : inutile de
         provoquer une erreur pour les découvrir. Côté API, une clé inconnue
-        rend **400** — pas 404 — avec la liste dans `detail`.
+        rend **400** — pas 404 — avec la liste dans `detail`. Un paramètre
+        invalide, une date de début future ou une combinaison que FRED refuse
+        (fréquence plus haute que celle de la série) rendent **422**.
 
         Ce schéma est plus STRICT que l'API : la route accepte `cpi` comme
         `CPI` (elle met en majuscules elle-même), le schéma non. Seule
         divergence d'entrée du MCP, assumée — l'erreur de validation liste les
         mêmes clés, sans aller-retour.
 
-        Enveloppe `{source, series_id, series, data}`, propre à cette famille.
+        `DXY` n'est PAS l'ICE DXY : c'est l'indice dollar large nominal de la
+        Fed (`DTWEXBGS`, 26 devises). Le champ `label` le dit.
+
+        Enveloppe `{source, series_id, series, data}`, propre à cette famille,
+        plus `label`, `params` (paramètres effectivement appliqués) et `count`.
         """
-        return await relay_get(f"/api/v1/macro/us/series/{series_key}")
+        optional = {
+            "observation_start": observation_start,
+            "observation_end": observation_end,
+            "units": units,
+            "frequency": frequency,
+            "aggregation_method": aggregation_method,
+            "limit": limit,
+        }
+        # `None` retiré plutôt que transmis, même raison que le screener.
+        params = {k: v for k, v in optional.items() if v is not None}
+        return await relay_get(
+            f"/api/v1/macro/us/series/{series_key}",
+            params or None,
+            narrow_with="`frequency` (m, q, a) ou un `limit` plus petit",
+        )
 
     @server.tool()
     async def macro_eu_dashboard() -> dict[str, Any]:
@@ -502,13 +545,38 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/eu/dashboard")
 
     @server.tool()
-    async def macro_eu_series(series_key: EuSeriesKey) -> dict[str, Any]:
-        """Observations d'une série macro zone euro (BCE), 120 derniers points.
+    async def macro_eu_series(
+        series_key: EuSeriesKey,
+        start_period: str | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any]:
+        """Observations d'une série macro zone euro (BCE), SDMX-JSON brut.
+
+        Sans argument optionnel : les 120 derniers points, comme avant.
+        `start_period` (AAAA-MM-JJ) borne le début ; sans `limit`, tout
+        l'historique depuis cette date est servi. `limit` = N dernières
+        observations.
+
+        PLAFOND DE TRANSPORT : le SDMX brut pèse ~145 octets par observation,
+        donc ~1 300 observations tiennent dans les 200 Ko. La DFR quotidienne
+        depuis 1999 (10 121 points, 1,47 Mo) est REFUSÉE, pas tronquée :
+        demander un `start_period` plus récent ou un `limit`.
+
+        `ECB_MAIN_RATE` est le taux directeur PILOTE : la facilité de dépôt
+        (DFR). La MRR, plafond du corridor, est sous `ECB_MRR`. Le champ
+        `label` nomme la série servie.
 
         Même contrat que `macro_us_series` : clés dans le schéma, 400 côté API
-        sur une clé inconnue, et un schéma plus strict que la route.
+        sur une clé inconnue, 422 sur un paramètre invalide, et un schéma plus
+        strict que la route.
         """
-        return await relay_get(f"/api/v1/macro/eu/series/{series_key}")
+        optional = {"start_period": start_period, "limit": limit}
+        params = {k: v for k, v in optional.items() if v is not None}
+        return await relay_get(
+            f"/api/v1/macro/eu/series/{series_key}",
+            params or None,
+            narrow_with="un `start_period` plus récent ou un `limit` plus petit",
+        )
 
     # --- Marchés ------------------------------------------------------------
 

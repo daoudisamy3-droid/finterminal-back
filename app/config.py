@@ -154,6 +154,14 @@ FINRA_RATE_LIMIT_PER_SEC: int = 5
 
 FMP_RATE_LIMIT_PER_SEC: int = 5
 
+# FRED plafonne à 120 requêtes/minute PAR CLÉ (429 au-delà) — et non « ~10
+# req/s », chiffre que portait la docstring du client. Avec un limiteur GCRA,
+# le pire cas sur 60 s vaut `rafale + débit × 60` : 20 + 1,5 × 60 = 110, sous
+# le plafond. Le débit brut de 2 req/s autoriserait 20 + 120 = 140. La rafale
+# de 20 couvre les 14 séries du tableau de bord à froid sans attente.
+FRED_RATE_LIMIT_PER_SEC: float = 1.5
+FRED_RATE_BURST: int = 20
+
 # Budget de requêtes SEC, en req/s, PARTAGÉ entre le client httpx d'EDGARService
 # et les appels edgartools (cf. app/services/rate_limiter.py).
 #

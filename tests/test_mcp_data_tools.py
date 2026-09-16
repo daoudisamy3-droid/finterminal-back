@@ -296,3 +296,88 @@ def test_the_data_tools_module_has_no_future_annotations_import():
     statements = [line.strip() for line in inspect.getsource(module).splitlines()]
 
     assert "from __future__ import annotations" not in statements
+
+
+# --- Historique long des séries macro ----------------------------------------
+
+
+def test_the_us_series_tool_exposes_the_history_params(tools: dict):
+    """Les paramètres d'historique sont dans le schéma, avec leurs énumérations."""
+    from app.services.fred import FRED_AGGREGATIONS, FRED_FREQUENCIES, FRED_UNITS
+
+    props = tools["macro_us_series"].inputSchema["properties"]
+    assert {
+        "series_key", "observation_start", "observation_end", "units",
+        "frequency", "aggregation_method", "limit",
+    } <= set(props)
+    assert tools["macro_us_series"].inputSchema["required"] == ["series_key"]
+
+    def enum_of(prop: dict) -> list:
+        for option in prop.get("anyOf", [prop]):
+            if "enum" in option:
+                return option["enum"]
+        return []
+
+    assert enum_of(props["units"]) == list(FRED_UNITS)
+    assert enum_of(props["frequency"]) == list(FRED_FREQUENCIES)
+    assert enum_of(props["aggregation_method"]) == list(FRED_AGGREGATIONS)
+
+
+def test_the_eu_series_tool_exposes_start_period_and_limit(tools: dict):
+    schema = tools["macro_eu_series"].inputSchema
+    assert {"series_key", "start_period", "limit"} <= set(schema["properties"])
+    assert schema["required"] == ["series_key"]
+
+
+def test_the_series_tools_warn_about_the_transport_ceiling(tools: dict):
+    """Un quotidien depuis 2000 dépasse 200 Ko : la description le dit AVANT."""
+    us = tools["macro_us_series"].description
+    eu = tools["macro_eu_series"].description
+    assert "PLAFOND DE TRANSPORT" in us and "REFUSÉ" in us
+    assert "PLAFOND DE TRANSPORT" in eu and "REFUSÉE" in eu
+    assert "120 derniers points" in us and "120 derniers points" in eu
+
+
+def test_the_series_tools_name_what_the_misleading_keys_serve(tools: dict):
+    assert "PAS l'ICE DXY" in tools["macro_us_series"].description
+    eu = tools["macro_eu_series"].description
+    assert "facilité de dépôt" in eu and "ECB_MRR" in eu
+
+
+def test_the_series_tools_forward_only_the_params_given(monkeypatch):
+    """`None` n'est jamais transmis : il deviendrait la chaîne « None »."""
+    import app.mcp_tools_data as module
+
+    calls: list[tuple] = []
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params, narrow_with))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-relay")
+    register(server)
+
+    asyncio.run(server.call_tool("macro_us_series", {"series_key": "CPI"}))
+    asyncio.run(
+        server.call_tool(
+            "macro_us_series",
+            {"series_key": "CPI", "units": "pc1", "observation_start": "2000-01-01"},
+        )
+    )
+    asyncio.run(
+        server.call_tool(
+            "macro_eu_series", {"series_key": "ECB_MAIN_RATE", "start_period": "2020-01-01"}
+        )
+    )
+
+    assert calls[0][:2] == ("/api/v1/macro/us/series/CPI", None)
+    assert calls[1][:2] == (
+        "/api/v1/macro/us/series/CPI",
+        {"observation_start": "2000-01-01", "units": "pc1"},
+    )
+    assert calls[2][:2] == (
+        "/api/v1/macro/eu/series/ECB_MAIN_RATE",
+        {"start_period": "2020-01-01"},
+    )
+    assert all(narrow for _, _, narrow in calls)

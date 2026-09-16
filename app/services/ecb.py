@@ -3,6 +3,17 @@
 Gratuit, illimité, sans clé API. SDMX-JSON via header Accept.
 Doc : https://data.ecb.europa.eu/help/api/data
 Base : https://data-api.ecb.europa.eu/service/data/{flowRef}/{seriesKey}
+
+Taux directeur : depuis mars 2024 le taux qui PILOTE le marché monétaire est
+celui de la facilité de dépôt (DFR), plus celui des opérations principales de
+refinancement (MRR), qui n'en est plus qu'un plafond de corridor. La clé
+`ECB_MAIN_RATE` (« taux directeur », lue par le front) pointe donc sur la DFR ;
+la MRR reste servie sous `ECB_MRR`. Décision : `docs/macro-history.md`.
+
+Historique : `startPeriod` est transmis tel quel à l'API SDMX. Mesuré : il se
+COMBINE avec `lastNObservations` en rendant les N dernières observations
+postérieures à la date — d'où l'absence de `lastNObservations` quand un
+`start_period` est demandé sans limite explicite.
 """
 
 from __future__ import annotations
@@ -23,12 +34,26 @@ from app.services.macro_enrichment import (
 
 logger = logging.getLogger(__name__)
 
+# Version des entrées cachées par série (`latest`, `obs`, `history`). Passée à
+# `v2` quand `ECB_MAIN_RATE` a changé de série (MRR -> DFR) : l'ancienne clé
+# portait le NOM de la clé, donc une entrée écrite avant le déploiement aurait
+# continué de servir la MRR sous l'étiquette DFR jusqu'à expiration. Les clés
+# portent désormais aussi l'identifiant SDMX complet : un futur changement de
+# série invalide le cache par construction.
+_SERIES_CACHE_VERSION = "v2"
+
+# Version du tableau de bord caché par la route (`/macro/eu/dashboard`). `v2` :
+# `ecb_main_rate` sert la DFR, `ecb_mrr` apparaît, chaque indicateur porte
+# `series_id` et `label`.
+DASHBOARD_CACHE_VERSION = "v2"
+
 _ECB_BASE_URL = "https://data-api.ecb.europa.eu/service/data"
 
 # Séries dont la valeur est déjà un taux / % / spread : variation en points
 # uniquement (pas de change_*_pct). Seul HICP n'est pas rate-like.
 _RATE_LIKE_SERIES_ECB: set[str] = {
     "ECB_MAIN_RATE",
+    "ECB_MRR",
     "GDP_EUR",
     "UNEMPLOYMENT_EUR",
     "EURIBOR_3M",
@@ -41,8 +66,13 @@ class EcbClient:
 
     # SERIES key = flowRef + "." + clé complète (sera splittée sur le 1er '.')
     SERIES: dict[str, str] = {
-        # Taux directeur BCE (Main Refinancing Operations Rate)
-        "ECB_MAIN_RATE": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
+        # Taux directeur BCE = taux de la facilité de dépôt (DFR), le taux
+        # pilote depuis 2024. Clé conservée : le front la lit comme « Taux
+        # directeur ». Elle pointait sur la MRR jusqu'au 2026-09-16.
+        "ECB_MAIN_RATE": "FM.D.U2.EUR.4F.KR.DFR.LEV",
+        # Taux des opérations principales de refinancement (MRR), conservé en
+        # second : plafond du corridor, DFR + 15 pb depuis septembre 2024.
+        "ECB_MRR": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
         # Inflation zone euro HICP (Harmonized Index of Consumer Prices)
         "HICP": "ICP.M.U2.N.000000.4.ANR",
         # PIB zone euro (Quarterly GDP, growth rate)
@@ -53,6 +83,18 @@ class EcbClient:
         "EURIBOR_3M": "FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA",
         # €STR (Euro Short-Term Rate)
         "ESTR": "EST.B.EU000A2X2A25.WT",
+    }
+
+    # Libellés SERVIS (dashboard et `/series`) : ils décrivent la série
+    # réellement interrogée, pas le nom de la clé.
+    LABELS: dict[str, str] = {
+        "ECB_MAIN_RATE": "Taux directeur BCE : facilité de dépôt (DFR)",
+        "ECB_MRR": "Taux des opérations principales de refinancement BCE (MRR)",
+        "HICP": "Inflation zone euro (IPCH), glissement annuel",
+        "GDP_EUR": "Croissance du PIB réel zone euro, glissement annuel",
+        "UNEMPLOYMENT_EUR": "Taux de chômage zone euro",
+        "EURIBOR_3M": "Euribor 3 mois (moyenne mensuelle)",
+        "ESTR": "€STR (taux au jour le jour)",
     }
 
     # Taux de référence EUR/USD quotidien (USD pour 1 EUR). Délibérément HORS
@@ -173,7 +215,9 @@ class EcbClient:
             logger.warning("ecb série inconnue : %s", series_key)
             return None
 
-        cache_key = Cache.build_key("ecb", "latest", series_key)
+        cache_key = Cache.build_key(
+            "ecb", "latest", _SERIES_CACHE_VERSION, series_key, full
+        )
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
@@ -185,17 +229,33 @@ class EcbClient:
         return result
 
     async def get_series_observations(
-        self, series_key: str, last_n: int = 120
+        self,
+        series_key: str,
+        last_n: int | None = 120,
+        *,
+        start_period: date | None = None,
     ) -> dict | None:
-        """Observations brutes (SDMX-JSON) d'une série ECB."""
+        """Observations brutes (SDMX-JSON) d'une série ECB.
+
+        `start_period` borne le début (`startPeriod`). `last_n` à `None` ne
+        transmet pas `lastNObservations` : avec un `start_period`, c'est ce qui
+        rend TOUT l'historique depuis la date.
+        """
         full = self.SERIES.get(series_key.upper())
         if full is None:
             return None
-        cache_key = Cache.build_key("ecb", "obs", f"{series_key}:{last_n}")
+        start_id = start_period.isoformat() if start_period is not None else "-"
+        last_id = str(last_n) if last_n is not None else "-"
+        cache_key = Cache.build_key(
+            "ecb", "obs", _SERIES_CACHE_VERSION, series_key, full, last_id, start_id
+        )
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
-        payload = await self._fetch_raw(full, last_n=last_n)
+        params: dict[str, Any] = {}
+        if start_period is not None:
+            params["startPeriod"] = start_period.isoformat()
+        payload = await self._fetch_raw(full, last_n=last_n, params=params)
         if payload is not None:
             await self.cache.set(cache_key, payload, CACHE_TTL["macro"])
         return payload
@@ -288,7 +348,9 @@ class EcbClient:
         full = self.SERIES.get(series_key.upper())
         if full is None:
             return None
-        cache_key = Cache.build_key("ecb", "history", f"{series_key}:{last_n}")
+        cache_key = Cache.build_key(
+            "ecb", "history", _SERIES_CACHE_VERSION, series_key, full, last_n
+        )
         cached = await self.cache.get(cache_key)
         if cached is not None:
             try:
@@ -320,7 +382,11 @@ class EcbClient:
             if isinstance(r, Exception) or not r:
                 out[k.lower()] = None
                 continue
-            out[k.lower()] = build_enriched_indicator(
+            indicator = build_enriched_indicator(
                 r, is_rate_like=(k in _RATE_LIKE_SERIES_ECB)
             )
+            if indicator is not None:
+                indicator["series_id"] = self.SERIES[k]
+                indicator["label"] = self.LABELS[k]
+            out[k.lower()] = indicator
         return out

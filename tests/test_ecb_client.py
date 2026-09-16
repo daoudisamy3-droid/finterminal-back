@@ -1,9 +1,11 @@
 """Tests du client ECB (parsing SDMX-JSON, dashboard zone euro)."""
 
 import asyncio
+from datetime import date
 
 import httpx
 
+from app.services import ecb as ecb_module
 from app.services.ecb import EcbClient
 from tests.conftest import FakeCache, attach_mock
 
@@ -55,8 +57,8 @@ def test_get_series_latest_ok():
     payload = _sdmx_response([("2026-04-15", 4.50)])
 
     def handler(request: httpx.Request) -> httpx.Response:
-        # URL : /service/data/FM/D.U2.EUR.4F.KR.MRR_FR.LEV
-        assert "/service/data/FM/" in request.url.path
+        # URL : /service/data/FM/D.U2.EUR.4F.KR.DFR.LEV
+        assert request.url.path.endswith("/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV")
         return httpx.Response(200, json=payload)
 
     c = _client(handler)
@@ -85,7 +87,7 @@ def test_dashboard_partial_failure():
     )
 
     def handler(request: httpx.Request) -> httpx.Response:
-        if request.url.path.endswith("MRR_FR.LEV"):
+        if request.url.path.endswith("KR.DFR.LEV"):
             return httpx.Response(200, json=main_rate_payload)
         return httpx.Response(500, json={})
 
@@ -104,3 +106,114 @@ def test_dashboard_partial_failure():
     assert enriched["value_1y_ago"] == 3.50
     assert enriched["change_1y_abs"] == 1.0
     assert "history_12mo" in enriched
+    assert enriched["series_id"] == "FM.D.U2.EUR.4F.KR.DFR.LEV"
+    assert enriched["label"] == EcbClient.LABELS["ECB_MAIN_RATE"]
+    assert dash["ecb_mrr"] is None
+
+
+class RecordingCache(FakeCache):
+    def __init__(self) -> None:
+        self.keys: list[str] = []
+
+    async def set(self, key, value, ttl):
+        self.keys.append(key)
+
+
+# --- Taux directeur : DFR en tête, MRR conservée ------------------------------
+
+
+def test_the_policy_rate_key_serves_the_deposit_facility():
+    """Le taux pilote de la BCE est la DFR ; la MRR n'est qu'un plafond de corridor."""
+    assert EcbClient.SERIES["ECB_MAIN_RATE"] == "FM.D.U2.EUR.4F.KR.DFR.LEV"
+    assert EcbClient.SERIES["ECB_MRR"] == "FM.D.U2.EUR.4F.KR.MRR_FR.LEV"
+    assert "DFR" in EcbClient.LABELS["ECB_MAIN_RATE"]
+    assert "MRR" in EcbClient.LABELS["ECB_MRR"]
+
+
+def test_every_series_has_a_served_label():
+    assert set(EcbClient.LABELS) == set(EcbClient.SERIES)
+
+
+def test_mrr_is_still_served_and_rate_like():
+    payload = _sdmx_response([("2025-09-16", 2.40), ("2026-09-16", 2.65)])
+
+    def handler(request):
+        if request.url.path.endswith("MRR_FR.LEV"):
+            return httpx.Response(200, json=payload)
+        return httpx.Response(500, json={})
+
+    dash = _run(_client(handler).get_macro_dashboard_eu())
+    assert dash["ecb_mrr"]["value"] == 2.65
+    assert dash["ecb_mrr"]["change_1y_pct"] is None
+    assert dash["ecb_mrr"]["series_id"] == "FM.D.U2.EUR.4F.KR.MRR_FR.LEV"
+    assert dash["ecb_main_rate"] is None
+
+
+def test_series_cache_keys_carry_a_version_and_the_sdmx_id():
+    """Sans ça, une entrée MRR écrite sous `ECB_MAIN_RATE` survivrait au changement."""
+    cache = RecordingCache()
+    payload = _sdmx_response([("2026-09-16", 2.5)])
+    c = EcbClient(cache=cache)
+    attach_mock(c, lambda r: httpx.Response(200, json=payload))
+    _run(c.get_series_latest("ECB_MAIN_RATE"))
+    _run(c.get_series_observations("ECB_MAIN_RATE"))
+    _run(c.get_series_history("ECB_MAIN_RATE"))
+    assert len(cache.keys) == 3
+    for key in cache.keys:
+        assert ":V2:ECB_MAIN_RATE:FM.D.U2.EUR.4F.KR.DFR.LEV" in key
+    assert ecb_module.DASHBOARD_CACHE_VERSION == "v2"
+
+
+# --- Historique long : startPeriod -------------------------------------------
+
+
+def _capture():
+    seen: list[httpx.Request] = []
+    payload = _sdmx_response([("2026-09-16", 2.5)])
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(200, json=payload)
+
+    return seen, handler
+
+
+def test_default_observations_request_is_unchanged():
+    seen, handler = _capture()
+    _run(_client(handler).get_series_observations("HICP"))
+    assert dict(seen[0].url.params) == {"lastNObservations": "120"}
+
+
+def test_start_period_without_limit_sends_no_last_n():
+    """Mesuré : `startPeriod` + `lastNObservations` rend les N DERNIERS points."""
+    seen, handler = _capture()
+    _run(
+        _client(handler).get_series_observations(
+            "ECB_MAIN_RATE", last_n=None, start_period=date(1999, 1, 1)
+        )
+    )
+    assert dict(seen[0].url.params) == {"startPeriod": "1999-01-01"}
+
+
+def test_start_period_with_limit_sends_both():
+    seen, handler = _capture()
+    _run(
+        _client(handler).get_series_observations(
+            "HICP", last_n=10, start_period=date(2020, 1, 1)
+        )
+    )
+    assert dict(seen[0].url.params) == {
+        "startPeriod": "2020-01-01",
+        "lastNObservations": "10",
+    }
+
+
+def test_observation_cache_key_carries_the_start_period():
+    cache = RecordingCache()
+    c = EcbClient(cache=cache)
+    attach_mock(c, _capture()[1])
+    _run(c.get_series_observations("HICP", last_n=None, start_period=date(2000, 1, 1)))
+    _run(c.get_series_observations("HICP"))
+    assert len(set(cache.keys)) == 2
+    assert cache.keys[0].endswith(":-:2000-01-01")
+    assert cache.keys[1].endswith(":120:-")

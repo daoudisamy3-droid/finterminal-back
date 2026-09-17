@@ -270,8 +270,12 @@ def test_the_production_budget_stays_under_120_requests_per_minute():
     assert worst_case <= 120
     assert FRED_LIMITER.rate_per_sec == config.FRED_RATE_LIMIT_PER_SEC
     assert FRED_LIMITER.capacity == config.FRED_RATE_BURST
-    # Les 14 séries du tableau de bord partent à froid sans attente.
-    assert config.FRED_RATE_BURST >= len(FredClient.SERIES)
+    # Les 14 séries du tableau de bord historique partent à froid sans
+    # attente. Le registre complet (72 clés) ne tient PAS dans la rafale, et
+    # c'est assumé : la macro étendue se charge par groupe, le plus gros en
+    # compte 18 (`docs/macro-extended.md`).
+    assert config.FRED_RATE_BURST >= len(FredClient.CORE_SERIES)
+    assert len(FredClient.CORE_SERIES) == 14
 
 
 def test_the_docstring_no_longer_claims_ten_requests_per_second():

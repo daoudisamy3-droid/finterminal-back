@@ -9,21 +9,29 @@ envoyée à la source est exactement celle d'avant (120 derniers points). Une
 valeur invalide est refusée en **422** AVANT l'appel : laissée passer, elle
 reviendrait en 400 de la source, que les clients traduisent en panne, donc en
 `source: "none"` — une erreur d'appelant déguisée en indisponibilité.
+
+Macro étendue (`docs/macro-extended.md`) : groupes `/us/extended`, courbe
+`/us/curve`, liquidité nette `/us/net-liquidity`, calendrier `/us/calendar`
+(FRED) et positionnement `/cftc/positioning` (CFTC). Même règle : dégradation
+en 200, jamais 500 ; paramètre invalide en 422 avant tout appel.
 """
 
 from __future__ import annotations
 
 import logging
 import time
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
 from app.services import fred as fred_module
+from app.services import macro_extended as mx
+from app.services.cftc import CftcClient
 from app.services.ecb import EcbClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
 
@@ -53,6 +61,41 @@ def _fred(request: Request) -> FredClient | None:
 
 def _ecb(request: Request) -> EcbClient | None:
     return getattr(request.app.state, "ecb", None)
+
+
+def _cftc(request: Request) -> CftcClient | None:
+    return getattr(request.app.state, "cftc", None)
+
+
+def _fred_usable(fred: FredClient | None) -> bool:
+    """Client présent ET clé configurée. Sans clé, aucun appel n'est tenté."""
+    return fred is not None and fred.api_key is not None
+
+
+def _parse_csv_choices(
+    name: str, raw: str | None, allowed: tuple[str, ...]
+) -> list[str] | None:
+    """Liste séparée par des virgules, validée contre `allowed` (422 sinon).
+
+    `None` ou vide -> `None` (tout). Casse normalisée comme les clés de série :
+    `allowed` fixe la casse de référence.
+    """
+    if raw is None or not raw.strip():
+        return None
+    by_norm = {a.lower(): a for a in allowed}
+    out: list[str] = []
+    for part in raw.split(","):
+        token = part.strip()
+        if not token:
+            continue
+        match = by_norm.get(token.lower())
+        if match is None:
+            raise HTTPException(
+                422, f"{name} inconnu : {token}. Valeurs admises : {list(allowed)}"
+            )
+        if match not in out:
+            out.append(match)
+    return out or None
 
 
 def _reject_future(name: str, value: date | None) -> None:
@@ -152,10 +195,17 @@ async def macro_series(
         )
 
     series_id = FredClient.SERIES[key]
+    spec = mx.spec_for(key)
     envelope: dict[str, Any] = {
         "series": key,
         "series_id": series_id,
         "label": FredClient.LABELS[key],
+        # Unité et fréquence MESURÉES (fiche FRED) pour les clés du registre
+        # étendu ; `null` pour les clés historiques non décrites. `units`
+        # (transformation FRED) peut changer l'unité servie : `pc1` rend des %.
+        "unit": spec.unit if spec else None,
+        "frequency": spec.frequency if spec else None,
+        "note": FredClient.NOTES.get(key),
         "params": {
             "observation_start": observation_start.isoformat() if observation_start else None,
             "observation_end": observation_end.isoformat() if observation_end else None,
@@ -265,3 +315,238 @@ async def macro_series_eu(
     if payload is None:
         return {"source": "none", **envelope, "data": None}
     return {"source": "ecb", **envelope, "data": payload}
+
+
+# --- Macro étendue (FRED) ---------------------------------------------------
+
+
+@router.get("/us/extended")
+async def macro_extended(
+    request: Request,
+    groups: str | None = Query(
+        None,
+        description=(
+            "Groupes séparés par des virgules, parmi : "
+            + ", ".join(mx.GROUP_IDS)
+            + ". Défaut : tous."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Macro US étendue, par groupes (valeur, date, deltas, historique court).
+
+    Chaque groupe est caché à part, au TTL de sa série la plus rapide ; chaque
+    série l'est en dessous, au TTL de sa fréquence. Clé FRED absente -> tous
+    les groupes `unavailable`, `source: "none"`, sans aucun appel.
+    """
+    wanted = _parse_csv_choices("groupe", groups, mx.GROUP_IDS) or list(mx.GROUP_IDS)
+    fred = _fred(request)
+    cache = request.app.state.cache
+
+    if not _fred_usable(fred):
+        data = {
+            g: {
+                "label": mx.GROUP_LABELS[g],
+                "status": "unavailable",
+                "unavailable_reason": "fred_key_missing",
+                "indicators": {},
+            }
+            for g in wanted
+        }
+        return {"source": "none", "data": data, "cached": False}
+
+    started = time.monotonic()
+    data = {}
+    all_cached = True
+    for g in wanted:
+        key = Cache.build_key(
+            "fred", "extended", fred_module.EXTENDED_CACHE_VERSION, g
+        )
+        cached = await cache.get(key)
+        if cached is not None:
+            data[g] = cached
+            continue
+        all_cached = False
+        payload = await fred.get_extended_group(g)  # type: ignore[union-attr]
+        if payload["status"] != "unavailable":
+            await cache.set(key, payload, CACHE_TTL[mx.group_ttl_key(g)])
+        data[g] = payload
+    logger.info(
+        "macro/us/extended %s en %.0fms",
+        ",".join(wanted),
+        (time.monotonic() - started) * 1000,
+    )
+    served = any(v.get("status") != "unavailable" for v in data.values())
+    return {
+        "source": "fred" if served else "none",
+        "data": data,
+        "cached": all_cached,
+    }
+
+
+@router.get("/us/curve")
+async def macro_curve(
+    request: Request,
+    curve_date: date | None = Query(
+        None,
+        alias="date",
+        description="Date de la courbe (AAAA-MM-JJ). Défaut : dernière séance.",
+    ),
+) -> dict[str, Any]:
+    """Courbe du Trésor US (1 mois à 30 ans) et réelle (TIPS), à une date.
+
+    Comparaisons servies : un mois et un an avant, chacune lue à UNE séance.
+    """
+    _reject_future("date", curve_date)
+    if curve_date is not None and curve_date < CURVE_MIN_DATE:
+        raise HTTPException(
+            422, "date antérieure au premier point du 10 ans (1962-01-02)"
+        )
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "fred_key_missing",
+        }
+
+    cache = request.app.state.cache
+    key = Cache.build_key(
+        "fred",
+        "curve",
+        fred_module.EXTENDED_CACHE_VERSION,
+        curve_date.isoformat() if curve_date else "latest",
+    )
+    cached = await cache.get(key)
+    if cached is not None:
+        return {"source": "fred", "data": cached, "cached": True}
+    curve = await fred.get_curve(curve_date)  # type: ignore[union-attr]
+    if curve is None:
+        return {"source": "none", "data": None, "cached": False}
+    await cache.set(key, curve, CACHE_TTL["macro"])
+    return {"source": "fred", "data": curve, "cached": False}
+
+
+# Premier point de DGS10, la maturité de référence de la courbe.
+CURVE_MIN_DATE = date(1962, 1, 2)
+
+
+@router.get("/us/net-liquidity")
+async def macro_net_liquidity(
+    request: Request,
+    observation_start: date | None = Query(
+        None,
+        description=(
+            "Première date (AAAA-MM-JJ), au plus tôt 2014-01-01. Défaut : "
+            "deux ans avant aujourd'hui."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Liquidité nette de la Fed, série hebdomadaire longue (mercredis alignés)."""
+    _reject_future("observation_start", observation_start)
+    if (
+        observation_start is not None
+        and observation_start < mx.NET_LIQUIDITY_MIN_START
+    ):
+        raise HTTPException(
+            422,
+            "observation_start avant 2014-01-01 : l'ON RRP n'existe en continu "
+            "que depuis la facilité permanente (fin 2013), la série serait "
+            "trouée.",
+        )
+    start = observation_start or (
+        date.today() - timedelta(days=365 * mx.NET_LIQUIDITY_DEFAULT_YEARS)
+    )
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "fred_key_missing",
+        }
+    data = await fred.get_net_liquidity(start)  # type: ignore[union-attr]
+    if data is None:
+        return {"source": "none", "data": None}
+    return {"source": "fred", "data": data}
+
+
+@router.get("/us/calendar")
+async def macro_calendar(
+    request: Request,
+    days: int = Query(
+        mx.CALENDAR_DEFAULT_DAYS,
+        ge=1,
+        le=mx.CALENDAR_MAX_DAYS,
+        description="Horizon en jours à partir d'aujourd'hui (1 à 90).",
+    ),
+) -> dict[str, Any]:
+    """Prochaines publications macro US suivies (CPI, emploi, PIB, PCE…).
+
+    Source : calendrier FRED (`releases/dates`), filtré sur une liste explicite
+    de publications. Aucune heure servie : l'API FRED n'en donne pas.
+    """
+    today = date.today()
+    start, end = mx.calendar_window(today, days)
+    envelope: dict[str, Any] = {
+        "window": {"start": start.isoformat(), "end": end.isoformat(), "days": days},
+        "tracked": [
+            {"release_id": rid, "key": k, "label": label}
+            for rid, (k, label) in mx.TRACKED_RELEASES.items()
+        ],
+    }
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {
+            "source": "none",
+            "data": {
+                **envelope,
+                "releases": [],
+                "unavailable_reason": "fred_key_missing",
+            },
+        }
+    raw = await fred.get_release_dates(start, end)  # type: ignore[union-attr]
+    if raw is None:
+        return {"source": "none", "data": {**envelope, "releases": []}}
+    return {
+        "source": "fred",
+        "data": {
+            **envelope,
+            "releases": mx.build_calendar(raw["rows"], start, end, today),
+            "fred_rows_read": len(raw["rows"]),
+            "fred_rows_total": raw["count"],
+            "truncated": raw["truncated"],
+        },
+    }
+
+
+# --- Positionnement CFTC ----------------------------------------------------
+
+
+@router.get("/cftc/positioning")
+async def cftc_positioning(
+    request: Request,
+    contracts: str | None = Query(
+        None,
+        description=(
+            "Contrats séparés par des virgules, parmi : "
+            + ", ".join(cot.CONTRACT_KEYS)
+            + ". Défaut : tous."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Positionnement hebdomadaire CFTC (COT) sur une liste explicite de contrats.
+
+    Matières premières : rapport Disaggregated, `managed money`. Financiers :
+    rapport TFF, `leveraged funds`. Données du mardi, publiées le vendredi.
+    """
+    wanted = _parse_csv_choices("contrat", contracts, cot.CONTRACT_KEYS)
+    client = _cftc(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data = await client.get_positioning(wanted)
+    if data is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "cftc_unreachable",
+        }
+    return {"source": "cftc", "data": data}

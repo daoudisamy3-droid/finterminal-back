@@ -126,6 +126,20 @@ FRED_API_KEY: str | None = os.getenv("FRED_API_KEY") or None
 FRED_BASE_URL: str = "https://api.stlouisfed.org/fred"
 
 TWELVEDATA_API_KEY: str | None = os.getenv("TWELVEDATA_API_KEY") or None
+
+# CFTC Commitments of Traders — API Socrata publique, SANS clé (mesuré le
+# 2026-09-17 : 200 sans en-tête). Le jeton d'application est OPTIONNEL : il
+# relève seulement le plafond de débit que Socrata applique aux appels
+# anonymes, sans ouvrir aucune donnée. Absent ⇒ appels anonymes, jamais un
+# boot cassé. Il n'est jamais journalisé.
+CFTC_APP_TOKEN: str | None = os.getenv("CFTC_APP_TOKEN") or None
+CFTC_BASE_URL: str = "https://publicreporting.cftc.gov/resource"
+# Budget propre, `CFTC_LIMITER` : autre régulateur, autre politique, autre
+# sanction (doctrine FINRA). Socrata ne publie pas de plafond chiffré pour
+# l'anonyme ; un positionnement complet coûte 2 requêtes, cachées 6 h. 1 req/s
+# et une rafale de 4 n'approchent aucun plafond raisonnable.
+CFTC_RATE_LIMIT_PER_SEC: float = 1.0
+CFTC_RATE_BURST: int = 4
 TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 
 # FINRA Query API — short interest bimensuel (Rule 4560).
@@ -234,7 +248,25 @@ CACHE_TTL: dict[str, int] = {
     # janvier à mai. 90 jours serviraient le proxy de l'an dernier pendant
     # deux mois précisément dans la fenêtre où il est remplacé.
     "governance": 604800,
+    # Séries macro. Le TTL se cale sur la fréquence de CHANGEMENT MESURÉE de
+    # chaque série (fiche FRED, `docs/phase0/macro-extended.md`) :
+    # - `macro` (6 h) : séries quotidiennes, et tout ce qui était déjà sous
+    #   cette clé (tableaux de bord historiques, `/series`) ;
+    # - `macro_weekly` (12 h) : H.4.1 (jeudi 16:30 ET), inscriptions au chômage
+    #   (jeudi), NFCI et STLFSI (hebdomadaires) ;
+    # - `macro_monthly` (24 h) : mensuelles et trimestrielles. Une publication
+    #   mensuelle vue avec un jour de retard au pire.
+    # - `macro_calendar` (12 h) : dates de publication. Une date change
+    #   rarement ; 12 h suffisent à voir un report annoncé dans la journée.
     "macro": 21600,
+    "macro_weekly": 43200,
+    "macro_monthly": 86400,
+    "macro_calendar": 43200,
+    # Positionnement CFTC : publié le vendredi 15:30 ET (données du mardi).
+    # 6 h et pas 7 jours : même raisonnement que `short_interest`, un TTL
+    # hebdomadaire écrit le jeudi servirait la semaine périmée jusqu'au jeudi
+    # suivant. Coût : 2 requêtes toutes les 6 h au plus.
+    "cftc_cot": 21600,
     "markets": 300,
     "ipo_calendar": 3600,
     "earnings_calendar": 3600,

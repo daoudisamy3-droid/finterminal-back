@@ -219,3 +219,27 @@ def test_volatility_cache_key_rotates_on_ticker_and_on_session():
     assert build_ticker_volatility_cache_key("EOG", day) != (
         build_ticker_volatility_cache_key("RIO", day)
     )
+
+
+# --- Rendement total des lignes en sous-unité ----------------------------------
+
+
+def test_the_payload_says_which_dividend_adjustment_applies():
+    """La série vient de `get_history` ; le payload nomme la règle appliquée.
+
+    EUR → celle de la source. Une ligne en pence → reconstruite
+    (`docs/pence-total-return.md`). Les deux tournent sur les mêmes clôtures
+    figées : seule la devise déclarée change le libellé.
+    """
+    aixa = _aixa()["params"]["dividend_adjustment"]
+    assert aixa["applied"] == "source_adj_close"
+    assert aixa["minor_unit_currencies"] == ["GBX", "GBp", "ILA", "ZAc"]
+    assert aixa["minor_unit_rule"] == "rebuilt_from_close_and_dividends"
+
+    pence = ticker_volatility_payload(
+        "RIO.L", _closes("closes_AIXA_DE.json"), "GBp", "Europe/London"
+    )
+    assert pence["params"]["dividend_adjustment"]["applied"] == (
+        "rebuilt_from_close_and_dividends"
+    )
+    assert pence["shape_version"] == TICKER_VOLATILITY_SHAPE_VERSION == "v2"

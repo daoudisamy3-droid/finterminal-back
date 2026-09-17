@@ -1,0 +1,1902 @@
+{
+ "_provenance": "CONSTRUITE DEPUIS LA DOCUMENTATION, PAS MESUREE. api.eia.gov rend 403 API_KEY_MISSING sur tout chemin sans cle (mesure du 2026-09-17), donc aucune reponse v2 reelle n'a pu etre figee. L'enveloppe response.{total,dateFormat,frequency,data[]} et les noms de colonnes (period, series, value, units) viennent de https://www.eia.gov/opendata/documentation.php. L'identifiant WCESTUS1 et son unite (Thousand Barrels) sont eux VERIFIES, sur la fiche EIA de la serie. Le jour ou une cle existe, ce fichier doit etre remplace par une mesure.",
+ "_anchor_note": "Le dernier point (2026-09-11) porte 423429 milliers de barils, soit exactement les 423.429 millions du tableau 4 du rapport reel fig\u00e9 dans reports.json : c'est ce couple qui verrouille le facteur 1000.",
+ "response": {
+  "total": "270",
+  "dateFormat": "YYYY-MM-DD",
+  "frequency": "weekly",
+  "description": "Weekly ending stocks of crude oil, excluding SPR",
+  "data": [
+   {
+    "period": "2026-09-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423429",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-09-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "403952",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-08-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "405107",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-08-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "406480",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-08-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "408053",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-08-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "409803",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-07-31",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "411707",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-07-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413738",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-07-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "415868",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-07-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418066",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-07-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "420302",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-06-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422545",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-06-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424764",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-06-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426927",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-06-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "429003",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-05-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430965",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-05-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432784",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-05-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434436",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-05-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "435897",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-05-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "437148",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-04-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438171",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-04-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438953",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-04-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439484",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-04-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439756",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-03-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439768",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-03-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439519",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-03-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439015",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-03-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438265",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-02-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "437279",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-02-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436074",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-02-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434668",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-02-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "433083",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-01-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "431343",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-01-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "429473",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-01-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "427503",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-01-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "425462",
+    "units": "MBBL"
+   },
+   {
+    "period": "2026-01-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423381",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-12-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421291",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-12-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "419223",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-12-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417209",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-12-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "415279",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-11-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413461",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-11-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "411784",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-11-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "410273",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-11-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "408951",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-10-31",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "407838",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-10-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "406951",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-10-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "406305",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-10-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "405910",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-10-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "405772",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-09-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "405896",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-09-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "406279",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-09-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "406919",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-09-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "407805",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-08-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "408928",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-08-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "410271",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-08-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "411817",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-08-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413543",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-08-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "415427",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-07-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417441",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-07-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "419559",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-07-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421749",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-07-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423982",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-06-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426226",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-06-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428450",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-06-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430622",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-06-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432713",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-05-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434693",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-05-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436534",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-05-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438211",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-05-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439701",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-05-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "440983",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-04-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "442040",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-04-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "442857",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-04-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443424",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-04-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443733",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-03-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443782",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-03-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443570",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-03-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443103",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-03-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "442387",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-02-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "441434",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-02-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "440259",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-02-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438881",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-02-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "437320",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-01-31",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "435600",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-01-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "433747",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-01-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "431790",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-01-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "429757",
+    "units": "MBBL"
+   },
+   {
+    "period": "2025-01-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "427680",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-12-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "425898",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-12-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423821",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-12-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421788",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-12-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "419831",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-11-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417978",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-11-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "416258",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-11-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "414697",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-11-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413319",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-11-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "412144",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-10-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "411192",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-10-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "410476",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-10-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "410008",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-10-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "409796",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-09-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "409845",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-09-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "410154",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-09-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "410721",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-09-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "411538",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-08-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "412595",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-08-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413877",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-08-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "415367",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-08-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417044",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-08-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418885",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-07-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "420865",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-07-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422956",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-07-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "425128",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-07-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "427352",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-06-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "429596",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-06-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "431829",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-06-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434019",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-06-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436137",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-05-31",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438151",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-05-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "440035",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-05-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "441761",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-05-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443307",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-05-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "444650",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-04-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "445773",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-04-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "446660",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-04-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447299",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-04-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447682",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-03-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447806",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-03-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447668",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-03-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447273",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-03-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "446627",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-03-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "445740",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-02-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "444627",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-02-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443305",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-02-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "441794",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-02-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "440117",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-01-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438300",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-01-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436369",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-01-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434355",
+    "units": "MBBL"
+   },
+   {
+    "period": "2024-01-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432287",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-12-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430197",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-12-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428116",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-12-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426075",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-12-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424105",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-12-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422235",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-11-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "420495",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-11-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418910",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-11-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417504",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-11-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "416299",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-10-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "415313",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-10-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "414563",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-10-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "414059",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-10-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413810",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-09-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "413822",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-09-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "414094",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-09-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "414625",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-09-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "415407",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-09-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "416430",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-08-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417681",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-08-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "419142",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-08-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "420794",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-08-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422613",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-07-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424575",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-07-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426651",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-07-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428814",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-07-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "431033",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-06-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "433276",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-06-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "435512",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-06-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "437710",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-06-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439840",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-06-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "441871",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-05-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443775",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-05-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "445525",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-05-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447098",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-05-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "448471",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-04-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "449626",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-04-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "450548",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-04-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "451223",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-04-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "451643",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-03-31",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "451804",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-03-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "451704",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-03-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "451345",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-03-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "450734",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-03-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "449881",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-02-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "448799",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-02-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447506",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-02-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "446021",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-02-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "444366",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-01-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "442567",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-01-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "440651",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-01-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438647",
+    "units": "MBBL"
+   },
+   {
+    "period": "2023-01-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436585",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-12-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434496",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-12-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432411",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-12-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430363",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-12-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428381",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-12-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426495",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-11-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424735",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-11-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423126",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-11-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421693",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-11-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "420458",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-10-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "419440",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-10-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418655",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-10-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418116",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-10-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417830",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-09-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "417804",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-09-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418039",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-09-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "418533",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-09-09",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "419280",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-09-02",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "420269",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-08-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421489",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-08-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422921",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-08-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424547",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-08-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426344",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-07-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428287",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-07-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430349",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-07-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432501",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-07-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434713",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-07-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436955",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-06-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "439194",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-06-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "441400",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-06-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "443541",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-06-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "445588",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-05-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "447511",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-05-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "449285",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-05-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "450885",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-05-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "452288",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-04-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "453475",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-04-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "454431",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-04-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "455142",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-04-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "455599",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-04-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "455797",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-03-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "455734",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-03-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "455412",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-03-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "454836",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-03-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "454017",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-02-25",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "452967",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-02-18",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "451703",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-02-11",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "450244",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-02-04",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "448612",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-01-28",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "446832",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-01-21",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "444931",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-01-14",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "442937",
+    "units": "MBBL"
+   },
+   {
+    "period": "2022-01-07",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "440882",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-12-31",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "438795",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-12-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436707",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-12-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434652",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-12-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432658",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-12-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430757",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-11-26",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428977",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-11-19",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "427345",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-11-12",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "425886",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-11-05",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424622",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-10-29",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423572",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-10-22",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422753",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-10-15",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422177",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-10-08",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421855",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-10-01",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421792",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-09-24",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "421990",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-09-17",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "422447",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-09-10",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "423158",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-09-03",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "424114",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-08-27",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "425301",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-08-20",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "426704",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-08-13",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "428304",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-08-06",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "430078",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-07-30",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "432001",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-07-23",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "434048",
+    "units": "MBBL"
+   },
+   {
+    "period": "2021-07-16",
+    "series": "WCESTUS1",
+    "series-description": "U.S. Ending Stocks excluding SPR of Crude Oil",
+    "value": "436189",
+    "units": "MBBL"
+   }
+  ]
+ }
+}

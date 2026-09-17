@@ -104,9 +104,11 @@ Compteur MCP : 49 → **51** (ticker 27 → 28, données 21 → 22).
 
 ## Ce qui reste ouvert
 
-- Le défaut « pence » de yfinance touche tout consommateur de
-  `auto_adjust=True` sur une ligne `.L` (`/volatility`, `/portfolio/risk`,
-  `/ohlcv`, watchlist). Pas corrigé ici.
+- ~~Le défaut « pence » de yfinance touche tout consommateur de
+  `auto_adjust=True` sur une ligne `.L`.~~ **Corrigé** dans
+  `YFinanceService.get_history` pour toute ligne cotée en sous-unité (GBp,
+  GBX, ZAc, ILA) : `docs/pence-total-return.md`. La watchlist n'était pas
+  touchée (série brute, prix seul).
 - `PORTFOLIO_INDEX_MAPPING` associe RIO (New York, USD) à ^FTSE (Londres,
   GBP) : deux décalages que le payload signale. Le remplacer par ^GSPC ou
   garder la place d'origine du groupe est un choix produit.

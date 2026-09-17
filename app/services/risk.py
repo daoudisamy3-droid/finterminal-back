@@ -58,6 +58,7 @@ from app.services.risk_metrics import (
     ticker_risk_metrics_payload,
 )
 from app.services.ticker_mapping import resolve_quote_ticker
+from app.services.total_return import adjustment_rule, adjustment_rule_block
 
 logger = logging.getLogger(__name__)
 
@@ -96,11 +97,15 @@ logger = logging.getLogger(__name__)
 # **v5** : deux vues de volatilité par ligne (`native` / `eur`) et un second
 # bloc de covariance en euros. Le bump est OBLIGATOIRE et pas documentaire —
 # cette constante entre dans `build_cache_key` et le payload est caché 7 jours.
-PORTFOLIO_SHAPE_VERSION = "v5"
-# Inchangé : la volatilité par ticker ne porte pas de matrice de corrélation.
-# Bumper les deux prétendrait que ce payload-là a changé (cf. commentaire
-# ci-dessus : une version par payload, jamais une pour deux).
-TICKER_VOLATILITY_SHAPE_VERSION = "v1"
+# **v6** : séries ajustées des lignes cotées en sous-unité (GBp, GBX, ZAc, ILA)
+# RECONSTRUITES (`get_history`, cf. `total_return`) et bloc
+# `params.dividend_adjustment`. Contenu et forme changent : bump obligatoire.
+PORTFOLIO_SHAPE_VERSION = "v6"
+# v1 → v2 : même correctif que le portefeuille — une ligne en pence avait une
+# volatilité bâtie sur un `Adj Close` faux d'un facteur 100 sur ses coupons —
+# plus `params.dividend_adjustment`. Une version par payload, chacune bumpée
+# pour sa propre raison (cf. commentaire ci-dessus).
+TICKER_VOLATILITY_SHAPE_VERSION = "v2"
 
 # Source de change de CE module. `/portfolio/summary` sert
 # `FX_SOURCE_YFINANCE` sous le même nom de champ — deux endpoints, deux
@@ -683,6 +688,12 @@ def ticker_volatility_payload(
             # réponse doit savoir que ce chiffre n'est pas comparable à celui
             # de /portfolio/risk sur une ligne non-USD.
             "fx_converted": False,
+            # Règle de la série « dividendes réinvestis » : celle de la source,
+            # sauf ligne cotée en sous-unité (`total_return`).
+            "dividend_adjustment": {
+                "applied": adjustment_rule(currency),
+                **adjustment_rule_block(),
+            },
         },
         "coverage": {
             "sessions": len(closes),
@@ -844,7 +855,7 @@ class RiskService:
         # UN SEUL appel par symbole, NON ajusté des dividendes : `Close` donne
         # le prix (ajusté des seuls splits), `Dividends` permet de reconstruire
         # le rendement total. `Adj Close` n'est pas lu — faux d'un facteur 100
-        # sur les lignes en pence (cf. `risk_metrics.total_return_levels`).
+        # sur les lignes en pence (cf. `total_return.total_return_levels`).
         async def _rows(sym: str, strict: bool) -> list[dict[str, Any]] | None:
             try:
                 return await self.yfinance.get_history(
@@ -1116,6 +1127,7 @@ class RiskService:
                 "min_sessions_portfolio": MIN_SESSIONS_PORTFOLIO,
                 "horizon": "H+1",
                 "weights_priced_at": "as_of_close",
+                "dividend_adjustment": adjustment_rule_block(),
             },
             "fx": {
                 "source": "ECB",

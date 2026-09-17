@@ -72,6 +72,16 @@ from app.config_portfolio import (
 from app.services.portfolio_history import MAX_CARRY_FORWARD_DAYS
 from app.services.ticker_mapping import PORTFOLIO_TICKER_TO_QUOTE
 
+# La reconstruction du rendement total vit dans `total_return`, partagée avec
+# `YFinanceService.get_history` (lignes cotées en sous-unité). Ce module la
+# RÉEXPORTE pour ses importeurs (`risk.py`, l'extraction, les tests). Ici elle
+# s'applique à TOUTES les lignes : `Adj Close` n'est jamais lu.
+from app.services.total_return import (  # noqa: F401 — réexport
+    TOTAL_RETURN_RULE,
+    parse_dividends,
+    total_return_levels,
+)
+
 # --- Versions et constantes ----------------------------------------------------
 
 # Entre dans la clé de cache (`build_risk_metrics_cache_key`) : la bumper est
@@ -219,76 +229,7 @@ def normalize_currency(code: str | None) -> str | None:
     return mapping.get(code, code.upper())
 
 
-# --- Rendement total reconstruit ----------------------------------------------------
-
-TOTAL_RETURN_RULE = "rebuilt_from_close_and_dividends"
-
-
-def parse_dividends(rows: Sequence[Mapping[str, Any]], until: date) -> dict[date, float]:
-    """Dividendes par date de détachement, depuis les enregistrements `get_history`."""
-    out: dict[date, float] = {}
-    for row in rows:
-        raw_date = row.get("Date", row.get("date"))
-        raw = row.get("Dividends")
-        if raw_date is None or raw is None:
-            continue
-        try:
-            day = datetime.fromisoformat(str(raw_date)[:19]).date()
-            amount = float(raw)
-        except (TypeError, ValueError):
-            continue
-        if math.isfinite(amount) and amount > 0 and day <= until:
-            out[day] = amount
-    return out
-
-
-def total_return_levels(
-    closes: Mapping[date, float], dividends: Mapping[date, float]
-) -> dict[date, float]:
-    """Série de rendement total, reconstruite depuis les clôtures et les coupons.
-
-    ## Pourquoi on ne lit PAS `Adj Close`
-
-    yfinance ajuste les lignes cotées en PENCE avec un facteur cent fois trop
-    petit : mesuré le 2026-09-17 sur RIO.L, BP.L et VOD.L, le facteur du jour
-    de détachement vaut `1 − d/(100·P)` au lieu de `1 − d/P` (RIO.L : 0,999792
-    contre 0,979181 attendu). Le coupon est traité en livres, le cours est en
-    pence. Conséquence : RIO.L sort à **+50,8 %** sur 5 ans « dividendes
-    réinvestis » contre **+112,2 %** réellement — soit, à 0,5 point près, le
-    rendement de PRIX. Rien dans la série ne le signale.
-
-    ## La règle, et sa validation
-
-    Même règle que yfinance : chaque détachement multiplie toutes les clôtures
-    ANTÉRIEURES par `1 − d / clôture de la veille`. Reconstruite ainsi, la
-    série recoupe `Adj Close` à **4,2e-6** près par rendement quotidien sur
-    AAPL, RIO (NYSE), AIXA.DE et ISDW.L — là où yfinance a juste. Une seule
-    règle pour tous les titres, plutôt qu'une branche par devise qui
-    supposerait qu'on connaît toutes les lignes fautives.
-
-    Un détachement sans clôture antérieure dans la série est ignoré : il n'a
-    rien à ajuster.
-    """
-    days = sorted(closes)
-    # Un détachement daté d'un jour sans clôture exploitable (NaN servi ce
-    # jour-là) est porté sur la première séance qui suit : l'omettre
-    # retirerait un coupon entier de la série, sans signal.
-    on_session: dict[date, float] = {}
-    for ex_day, amount in dividends.items():
-        target = next((d for d in days if d >= ex_day), None)
-        if target is not None:
-            on_session[target] = on_session.get(target, 0.0) + amount
-    factor = 1.0
-    out: dict[date, float] = {}
-    for index in range(len(days) - 1, -1, -1):
-        day = days[index]
-        out[day] = closes[day] * factor
-        amount = on_session.get(day)
-        if amount and index > 0:
-            previous = closes[days[index - 1]]
-            if previous > 0 and amount < previous:
-                factor *= 1.0 - amount / previous
-    return out
+# --- Rendement total reconstruit : `app/services/total_return.py` -------------------
 
 
 # --- Drawdown --------------------------------------------------------------------

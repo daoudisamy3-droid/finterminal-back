@@ -22,6 +22,7 @@ from app.exceptions import (
     TickerNotFoundError,
 )
 from app.services import markets_enrichment
+from app.services.total_return import is_minor_unit_currency, rebuild_adjusted_records
 
 logger = logging.getLogger(__name__)
 
@@ -167,6 +168,12 @@ class YFinanceService:
     _PRICE_TARGET_CACHE_VERSION = "v2"
     _ANALYST_ESTIMATES_CACHE_VERSION = "v1"
     _ANALYST_ACTIONS_CACHE_VERSION = "v1"
+    # Série ajustée des dividendes (`get_history(auto_adjust=True)`).
+    # v2 : rendement total RECONSTRUIT sur les lignes cotées en sous-unité
+    # (GBp, GBX, ZAc, ILA), cf. `total_return`. Contenu changé pour ces lignes,
+    # forme inchangée : bump quand même, sinon l'entrée fausse vit 24 h.
+    # L'absence de version (v1) était l'ancien `history_{period}_{interval}`.
+    _ADJUSTED_HISTORY_CACHE_VERSION = "v2"
     _GROWTH_ESTIMATES_CACHE_VERSION = "v1"
 
     # Tickers Yahoo officiels pour les indices mondiaux.
@@ -389,8 +396,23 @@ class YFinanceService:
         Le paramètre entre dans le NAMESPACE DE CACHE, pas seulement dans
         l'appel : deux séries de contenus différents sous une même clé
         serviraient l'une pour l'autre selon qui a chauffé le cache en
-        premier. Le namespace historique reste inchangé pour `auto_adjust=True`
-        — les entrées déjà écrites gardent leur sens.
+        premier.
+
+        **Lignes cotées en sous-unité (GBp, GBX, ZAc, ILA) : la série ajustée
+        est RECONSTRUITE.** L'`Adj Close` de Yahoo y applique le coupon cent
+        fois trop faiblement (RIO.L : +52,0 % servis contre +113,8 % réels
+        sur 5 ans). La devise est lue dans les métadonnées de LA MÊME réponse
+        (`history_metadata`), jamais devinée par le suffixe ; sur ces lignes
+        seulement, un second appel `auto_adjust=False` fournit `Close` et
+        `Dividends`, et `total_return.rebuild_adjusted_records` rend la même
+        forme. Toute autre devise sort telle que yfinance la sert, au bit
+        près. Seul l'intervalle `1d` est corrigé : un facteur reconstruit sur
+        des clôtures hebdomadaires ne serait pas celui de la veille.
+
+        Le namespace ajusté porte `_ADJUSTED_HISTORY_CACHE_VERSION` : son
+        contenu a changé pour ces lignes, et une entrée écrite avant le
+        correctif serait resservie fausse 24 h. Le namespace brut est
+        inchangé — son contenu ne l'est pas.
         """
 
         def _fetch() -> list[dict[str, Any]]:
@@ -400,11 +422,24 @@ class YFinanceService:
             )
             if df is None or df.empty:
                 raise TickerNotFoundError()
-            return _df_to_records(df)
+            if not auto_adjust or interval != "1d":
+                return _df_to_records(df)
+            metadata = getattr(ticker, "history_metadata", None) or {}
+            currency = metadata.get("currency")
+            if not is_minor_unit_currency(currency):
+                return _df_to_records(df)
+            raw = ticker.history(period=period, interval=interval, auto_adjust=False)
+            if raw is None or raw.empty:
+                raise TickerNotFoundError()
+            logger.info(
+                "yfinance %s coté en %s : rendement total reconstruit", symbol, currency
+            )
+            return rebuild_adjusted_records(_df_to_records(raw))
 
-        namespace = f"history_{period}_{interval}"
-        if not auto_adjust:
-            namespace += "_raw"
+        if auto_adjust:
+            namespace = f"history_{self._ADJUSTED_HISTORY_CACHE_VERSION}_{period}_{interval}"
+        else:
+            namespace = f"history_{period}_{interval}_raw"
         return await self._get_or_fetch(symbol, namespace, "ohlcv_daily", _fetch)
 
     async def get_financials(

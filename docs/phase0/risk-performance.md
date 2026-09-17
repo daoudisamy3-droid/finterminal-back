@@ -345,7 +345,9 @@ deselected**, soit +69 : 36 dans `test_risk_metrics.py`, 31 dans
 
 ## 10. Ce qui n'est pas mesuré
 
-- Le défaut « pence » sur les AUTRES consommateurs de `auto_adjust=True` :
+- *(Mesuré depuis : `docs/phase0/pence-total-return.md`, qui trouve aussi
+  ZAc et ILA fautifs et −1,4 point de GARCH sur RIO.L.)* Le défaut « pence »
+  sur les AUTRES consommateurs de `auto_adjust=True` :
   `/volatility` et `/portfolio/risk` sur une ligne `.L`, `/ohlcv`, la
   watchlist. L'effet sur une volatilité est minime (un rendement par
   détachement), sur un rendement cumulé il est de l'ordre du rendement du

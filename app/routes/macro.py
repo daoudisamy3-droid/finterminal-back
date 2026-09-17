@@ -14,6 +14,11 @@ Macro étendue (`docs/macro-extended.md`) : groupes `/us/extended`, courbe
 `/us/curve`, liquidité nette `/us/net-liquidity`, calendrier `/us/calendar`
 (FRED) et positionnement `/cftc/positioning` (CFTC). Même règle : dégradation
 en 200, jamais 500 ; paramètre invalide en 422 avant tout appel.
+
+Énergie (`docs/eia-energy.md`) : `/energy/petroleum` et `/energy/gas-storage`
+(EIA). Les deux répondent **sans aucune clé** ; `EIA_API_KEY` n'ouvre que le
+bloc `seasonal` du pétrole, dont la raison d'indisponibilité nomme la variable
+à poser plutôt qu'une panne.
 """
 
 from __future__ import annotations
@@ -29,10 +34,12 @@ from app.cache import Cache
 from app.config import CACHE_TTL
 from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
+from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import macro_extended as mx
 from app.services.cftc import CftcClient
 from app.services.ecb import EcbClient
+from app.services.eia import EiaClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
 
 logger = logging.getLogger(__name__)
@@ -550,3 +557,203 @@ async def cftc_positioning(
             "unavailable_reason": "cftc_unreachable",
         }
     return {"source": "cftc", "data": data}
+
+
+# --- Énergie EIA ------------------------------------------------------------
+#
+# POURQUOI `/macro/energy/*` ET PAS `/markets/energy/*`. `/markets/*` sert des
+# INSTANTANÉS DE PRIX (indices, devises, matières) : TTL de 300 s, chaîne de
+# sources avec repli, forme normalisée vers FMP. Ce que sert l'EIA n'est pas
+# un prix, c'est une STATISTIQUE PUBLIQUE avec un calendrier de publication —
+# exactement la nature de ce que servent FRED, la BCE et la CFTC, qui vivent
+# tous les trois sous `/macro`. Le positionnement CFTC a déjà tranché le cas :
+# il porte sur des contrats à terme de matières premières et il est sous
+# `/macro/cftc/positioning`, pas sous `/markets`. Ranger des stocks de brut
+# hebdomadaires à côté d'une cotation de CL=F ferait cohabiter un chiffre
+# arrêté au vendredi d'avant avec un prix de la seconde, sous un même préfixe
+# dont le TTL ne peut pas convenir aux deux.
+
+
+def _eia(request: Request) -> EiaClient | None:
+    return getattr(request.app.state, "eia", None)
+
+
+@router.get("/energy/petroleum")
+async def energy_petroleum(request: Request) -> dict[str, Any]:
+    """Weekly Petroleum Status Report : stocks, offre, raffinage, saisonnalité.
+
+    Trois blocs de données mesurées (`stocks`, `supply`, `refining`), servis
+    sans aucune clé depuis les CSV publics du rapport, plus un bloc
+    `seasonal` (écart à la moyenne 5 ans) qui exige `EIA_API_KEY` : le rapport
+    pétrole ne publie pas de moyenne pluriannuelle, contrairement au rapport
+    gaz.
+    """
+    client = _eia(request)
+    today = date.today()
+    if client is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "client_missing",
+        }
+    report = await client.get_petroleum_report()
+    if report is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "eia_unreachable",
+        }
+
+    tables: dict[int, eia_energy.WpsrTable] = {}
+    for raw_number, text in report["raw"].items():
+        number = int(raw_number)
+        parsed = eia_energy.parse_wpsr_table(
+            number, text, eia_energy.WPSR_TABLES[number]
+        )
+        if parsed is not None:
+            tables[number] = parsed
+    if not tables:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "report_unparseable",
+        }
+
+    series = eia_energy.build_petroleum_series(tables)
+    reference = tables[min(tables)].columns
+    # Les tableaux du rapport portent la MÊME semaine (mesuré) ; si l'un
+    # divergeait, on le dirait plutôt que de dater tout le payload sur le
+    # premier venu.
+    period_ends = {t.columns.current_date for t in tables.values()}
+
+    published = {
+        number: eia_energy.http_date_to_iso(stamp)
+        for number, stamp in report["tables"].items()
+    }
+    latest_published = max((p for p in published.values() if p), default=None)
+
+    blocks: dict[str, Any] = {}
+    for block in eia_energy.PETROLEUM_BLOCKS:
+        entries = {
+            key: value
+            for key, value in series.items()
+            if any(m.key == key and m.block == block for m in eia_energy.PETROLEUM_METRICS)
+        }
+        served = any(v.get("status") == "ok" for v in entries.values())
+        blocks[block] = {
+            "label": eia_energy.BLOCK_LABELS[block],
+            "status": "ok" if served else "unavailable",
+            "series": entries,
+        }
+
+    if not client.api_v2_enabled:
+        seasonal = {
+            "status": "unavailable",
+            # La raison nomme la variable À POSER, pas « source
+            # indisponible » : c'est une configuration manquante, pas une
+            # panne, et le lecteur de l'API doit pouvoir la corriger sans
+            # ouvrir le dépôt.
+            "unavailable_reason": "eia_key_missing",
+            "detail": (
+                "L'écart à la moyenne 5 ans du rapport PÉTROLE exige "
+                "l'historique de l'API v2 de l'EIA, donc la variable "
+                "EIA_API_KEY (clé gratuite : "
+                "https://www.eia.gov/opendata/register.php). Le rapport GAZ "
+                "publie sa propre moyenne 5 ans et reste servi sans clé sur "
+                "/api/v1/macro/energy/gas-storage."
+            ),
+            "series": {},
+        }
+    else:
+        histories = await client.get_seasonal_histories(today)
+        computed = eia_energy.build_seasonal_block(
+            series, histories, reference.current_date
+        )
+        seasonal = {
+            "status": (
+                "ok"
+                if any(v.get("status") == "ok" for v in computed.values())
+                else "unavailable"
+            ),
+            "source": "eia_api_v2",
+            "method": (
+                "moyenne des observations situées à +/- "
+                f"{eia_energy.SEASONAL_WINDOW_DAYS} jours de la même semaine "
+                f"calendaire, sur les {eia_energy.SEASONAL_YEARS} années "
+                "précédentes"
+            ),
+            "route_names_verified": eia_energy.V2_ROUTE_VERIFIED,
+            "series": computed,
+        }
+    blocks["seasonal"] = seasonal
+
+    return {
+        "source": "eia",
+        "data": {
+            "report": "weekly_petroleum_status_report",
+            "period_end": reference.current_date.isoformat(),
+            "previous_period_end": reference.previous_date.isoformat(),
+            "year_ago_period_end": reference.year_ago_date.isoformat(),
+            "tables_read": sorted(tables),
+            "tables_aligned": len(period_ends) == 1,
+            "published_at": latest_published,
+            "published_at_by_table": published,
+            "data_age_days": (today - reference.current_date).days,
+            "release": eia_energy.PETROLEUM_RELEASE,
+            "blocks": blocks,
+            "portfolio_links": eia_energy.portfolio_links(
+                eia_energy.PETROLEUM_YAHOO_SYMBOLS
+            ),
+            "no_signal": (
+                "Niveaux et flux publiés par l'EIA. Aucun signal, aucun "
+                "verdict : un stock n'est pas un avis sur un titre."
+            ),
+        },
+    }
+
+
+@router.get("/energy/gas-storage")
+async def energy_gas_storage(request: Request) -> dict[str, Any]:
+    """Weekly Natural Gas Storage Report : stocks par région et écart 5 ans.
+
+    Aucune clé requise, y compris pour l'écart à la moyenne 5 ans : l'EIA
+    publie cette moyenne dans le fichier lui-même.
+    """
+    client = _eia(request)
+    today = date.today()
+    if client is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "client_missing",
+        }
+    report = await client.get_gas_storage_report()
+    if report is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "eia_unreachable",
+        }
+    parsed = eia_energy.parse_gas_storage(report["raw"])
+    if parsed is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "report_unparseable",
+        }
+    return {
+        "source": "eia",
+        "data": {
+            **parsed,
+            "published_at": eia_energy.http_date_to_iso(report["last_modified"]),
+            "data_age_days": eia_energy.age_in_days(parsed["period_end"], today),
+            "release": eia_energy.GAS_RELEASE,
+            "portfolio_links": eia_energy.portfolio_links(
+                eia_energy.GAS_YAHOO_SYMBOLS
+            ),
+            "no_signal": (
+                "Volumes en stockage publiés par l'EIA, et la moyenne 5 ans "
+                "est celle de l'EIA. Aucun signal, aucun verdict."
+            ),
+        },
+    }

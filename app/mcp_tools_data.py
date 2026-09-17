@@ -103,7 +103,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 27 outils portefeuille, watchlist, macro, marchés et screener."""
+    """Enregistre les 29 outils portefeuille, watchlist, macro, énergie, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -797,6 +797,87 @@ def register(server: FastMCP) -> None:
         """
         params = {"contracts": ",".join(contracts)} if contracts else None
         return await relay_get("/api/v1/macro/cftc/positioning", params)
+
+    # --- Énergie (EIA) ------------------------------------------------------
+
+    @server.tool()
+    async def energy_petroleum_status() -> dict[str, Any]:
+        """Stocks, offre et raffinage pétroliers américains (EIA), hebdomadaire.
+
+        Weekly Petroleum Status Report. Aucun paramètre : le rapport sert une
+        semaine, celle qu'il vient de publier.
+
+        QUATRE BLOCS, chacun avec son `status` — lire `status` AVANT `value` :
+
+        - `stocks` (millions de barils) : brut commercial hors SPR, **Cushing**
+          (le point de livraison du WTI, où se forme la base du contrat),
+          essence, distillats, SPR et total hors SPR. Le SPR est servi à part
+          parce que c'est une décision publique, pas un flux de marché : ne
+          jamais l'additionner au commercial pour en tirer un « niveau ».
+        - `supply` (milliers de barils/jour) : production domestique de brut,
+          importations nettes de brut, importations nettes brut + produits.
+        - `refining` : taux d'utilisation de la capacité opérable, en pourcent.
+          Il dit si un mouvement de stocks de brut vient de la demande des
+          raffineurs — sans lui, une baisse de stocks et une hausse
+          d'utilisation se lisent comme deux informations quand c'est la même.
+        - `seasonal` : écart à la moyenne 5 ans. **EXIGE `EIA_API_KEY`** (clé
+          gratuite). Sans elle : `status: "unavailable"`,
+          `unavailable_reason: "eia_key_missing"`, et les trois autres blocs
+          sont servis normalement. Le rapport pétrole ne publie PAS de moyenne
+          pluriannuelle — contrairement au rapport gaz, où elle est gratuite.
+
+        Chaque série porte `value`, `previous`, `change_1w`, `change_1w_pct`,
+        `year_ago` et `change_1y_pct`. Les variations sont CALCULÉES, pas
+        recopiées d'une colonne du rapport.
+
+        FRAÎCHEUR : données arrêtées au VENDREDI (`period_end`), publiées le
+        **mercredi 10:30 ET** ; `published_at` relaie le `Last-Modified` réel
+        des fichiers et `data_age_days` donne l'âge. La donnée a donc entre 5
+        et 12 jours, et ça se lit dans le payload.
+
+        AUCUN SIGNAL. `portfolio_links` dit quelle ligne du portefeuille est
+        adossée au WTI ou au Brent (EOG), rien de plus : un niveau de stocks
+        n'est pas un avis sur un titre.
+
+        Enveloppe `{source, data}` ; `source: "eia"`.
+        """
+        return await relay_get("/api/v1/macro/energy/petroleum")
+
+    @server.tool()
+    async def energy_gas_storage() -> dict[str, Any]:
+        """Stocks de gaz naturel en réservoir souterrain (EIA), hebdomadaire.
+
+        Weekly Natural Gas Storage Report. Aucune clé requise, **y compris
+        pour l'écart à la moyenne 5 ans** : l'EIA publie cette moyenne dans le
+        fichier, on la relaie et on n'ajoute que la soustraction.
+
+        Huit lignes, en milliards de pieds cubes (Bcf) : les cinq régions
+        (`east`, `midwest`, `mountain`, `pacific`, `south_central`), le
+        découpage cavités salines / hors salines du Centre-Sud, et le total
+        `lower_48`. Ne jamais additionner `south_central_salt` et
+        `south_central_nonsalt` AVEC `south_central` : les deux premiers sont
+        les composantes du troisième.
+
+        Par ligne : `stocks`, `previous`, `net_change_1w`, `implied_flow_1w`,
+        `year_ago`, `change_1y_pct`, `five_year_average`,
+        `deviation_vs_five_year` (en Bcf) et `deviation_vs_five_year_pct`.
+        L'ÉCART À LA NORMALE SAISONNIÈRE est la lecture utile : un niveau
+        absolu de stockage ne dit rien sans son mois. `five_year_window`
+        nomme les années couvertes (fenêtre GLISSANTE : elle change chaque
+        année).
+
+        FRAÎCHEUR : la date de publication et celle du rapport SUIVANT sont
+        écrites dans le fichier par l'EIA (`released_date`,
+        `released_time_et`, `next_release_date`), pas déduites d'une règle de
+        calendrier. Données arrêtées au vendredi, publiées le **jeudi
+        10:30 ET**.
+
+        AUCUN SIGNAL. `portfolio_links` dit quelle ligne du portefeuille est
+        adossée au gaz naturel (EOG), rien de plus.
+
+        Enveloppe `{source, data}` ; `source: "eia"`.
+        """
+        return await relay_get("/api/v1/macro/energy/gas-storage")
 
     # --- Marchés ------------------------------------------------------------
 

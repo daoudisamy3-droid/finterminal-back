@@ -337,7 +337,11 @@ discernable de celui du benchmark, ni de zéro.
 
 ## 9. Suite de tests
 
-Base `main` (dbb8df9) : 1 715 passed. Branche : cf. rapport de PR.
+`python -m pytest -m "not network" -q -p no:cacheprovider` — base `main`
+(dbb8df9) : 1 715 passed. Branche : **1 784 passed, 151 skipped, 10
+deselected**, soit +69 : 36 dans `test_risk_metrics.py`, 31 dans
+`test_portfolio_performance.py`, 2 garanties de description MCP. Compteurs MCP
+épinglés passés de 49 à 51 dans les quatre fichiers.
 
 ## 10. Ce qui n'est pas mesuré
 

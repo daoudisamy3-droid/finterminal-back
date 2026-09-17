@@ -558,9 +558,9 @@ def test_the_shape_bump_is_what_protects_the_seven_day_cache():
     « bumper quand la version protège un cache », pas « bumper à chaque
     champ ».
     """
-    assert PORTFOLIO_SHAPE_VERSION == "v5"
+    assert PORTFOLIO_SHAPE_VERSION == "v6"
     positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
-    assert "V5" in build_cache_key(positions, date(2026, 8, 19)).split(":")
+    assert "V6" in build_cache_key(positions, date(2026, 8, 19)).split(":")
 
 
 def test_a_fixing_later_than_the_reference_session_is_never_named():

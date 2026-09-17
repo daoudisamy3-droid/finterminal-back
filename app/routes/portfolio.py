@@ -885,6 +885,37 @@ async def get_benchmark(
     return await service.get_portfolio_benchmark(db)
 
 
+@router.get("/performance")
+async def get_performance(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Performance HORS FLUX (TWR) et mesures de risque, contre ISDW.L.
+
+    Route distincte de `/benchmark`, qui répond à une autre question : « les
+    mêmes flux dans l'ETF » est un rendement pondéré par l'ARGENT (XIRR),
+    celle-ci pondère par le TEMPS. Les mêler ferait dire deux choses à un
+    même payload.
+
+    **Les rendements sont corrigés des flux du jour** : la courbe de
+    `/history` inclut les versements (+316 % mesurés au 2026-09-16), et des
+    rendements lus dessus fabriquent une volatilité de 139 % et un krach par
+    vente. Achats en début de séance, ventes et dividendes en fin de séance.
+
+    Chaque ratio a son seuil d'observations mesuré : sous le seuil, `value:
+    null` et `insufficient_history`, avec les deux comptes. Toutes les
+    hypothèses sont servies dans `assumptions` ; le taux sans risque est
+    l'€STR (base EUR), nommé dans `risk_free`.
+
+    **200 avec `unavailable_reason`**, jamais 404 ni 503 : même contrat que
+    `/history` et `/benchmark`. Payload non caché, reconstruit à chaque appel.
+    """
+    return await service.get_portfolio_performance(
+        db, getattr(request.app.state, "ecb", None)
+    )
+
+
 # `response_model=None` est OBLIGATOIRE ici, et l'oubli ne se voit pas en
 # relecture : FastAPI construit le modèle de réponse depuis l'annotation de
 # retour AU MOMENT D'ENREGISTRER LA ROUTE, donc à l'import du module. Un

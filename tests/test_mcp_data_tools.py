@@ -32,7 +32,7 @@ def tools() -> dict:
 def test_exactly_eighteen_tools_are_registered(tools: dict):
     """15 à l'origine, 17 avec `portfolio_history` et `portfolio_benchmark`,
     18 avec `portfolio_dca`, 20 avec `watchlist` et `watchlist_metrics`, 21 avec
-    `watchlist_calendar`.
+    `watchlist_calendar`, 22 avec `portfolio_performance`.
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
@@ -40,7 +40,8 @@ def test_exactly_eighteen_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 21
+    assert len(tools) == 22
+    assert "portfolio_performance" in tools
 
 
 def test_the_v1_scope_is_complete_at_forty_six_tools():
@@ -68,8 +69,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 49
-    assert len(set(names)) == 49, "deux outils portent le même nom"
+    assert len(names) == 51
+    assert len(set(names)) == 51, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():
@@ -381,3 +382,11 @@ def test_the_series_tools_forward_only_the_params_given(monkeypatch):
         {"start_period": "2020-01-01"},
     )
     assert all(narrow for _, _, narrow in calls)
+
+
+def test_performance_description_says_the_value_curve_is_not_a_return(tools: dict):
+    """Le piège du chantier, écrit là où l'agent le lira avant d'appeler."""
+    text = tools["portfolio_performance"].description
+    for needle in ("CORRIGÉS DES FLUX", "portfolio_history", "insufficient_history", "€STR", "money_weighted"):
+        assert needle in text, needle
+    assert tools["portfolio_performance"].inputSchema.get("properties", {}) == {}

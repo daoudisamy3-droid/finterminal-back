@@ -79,7 +79,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 21 outils portefeuille, watchlist, macro, marchés et screener."""
+    """Enregistre les 22 outils portefeuille, watchlist, macro, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -199,6 +199,36 @@ def register(server: FastMCP) -> None:
         symbole de référence est muet — jamais 404, jamais 503.
         """
         return await relay_get("/api/v1/portfolio/benchmark")
+
+    @server.tool()
+    async def portfolio_performance() -> dict[str, Any]:
+        """Performance HORS FLUX (TWR) et risque du portefeuille, contre ISDW.L.
+
+        Objet métier nu, sans enveloppe.
+
+        LES RENDEMENTS SONT CORRIGÉS DES FLUX DU JOUR : la courbe de
+        `portfolio_history` inclut les versements et ne doit JAMAIS servir à
+        calculer une performance (mesuré : +316 % de variation de valeur pour
+        +23,8 % de TWR). `value_change` porte ce contraste, `twr` la
+        performance.
+
+        `twr` est pondéré par le TEMPS ; `money_weighted` recopie le XIRR de
+        `portfolio_summary`, pondéré par l'ARGENT. Les deux ne se
+        réconcilient pas, et ni l'un ni l'autre ne remplace
+        `portfolio_benchmark` (mêmes flux placés dans l'ETF).
+
+        CHAQUE RATIO A SON SEUIL D'OBSERVATIONS, mesuré : sous le seuil,
+        `value: null` et `unavailable_reason: insufficient_history`, avec les
+        deux comptes. Sur un historique court, la plupart des ratios sont
+        `null` : c'est voulu, pas une panne. Le drawdown et le TWR n'ont pas de
+        seuil.
+
+        Taux sans risque : €STR (base EUR), nommé dans `risk_free`. Toutes les
+        hypothèses sont dans `assumptions`. Arrêté à la dernière séance CLOSE
+        (`as_of`). 200 avec `unavailable_reason` quand il n'y a rien à
+        mesurer — jamais 404, jamais 503.
+        """
+        return await relay_get("/api/v1/portfolio/performance")
 
     @server.tool()
     async def portfolio_risk() -> dict[str, Any]:

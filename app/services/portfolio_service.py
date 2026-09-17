@@ -14,7 +14,7 @@ import asyncio
 import logging
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Mapping
 
 from sqlalchemy import select
@@ -32,6 +32,7 @@ from app.services.dividend_reconciliation import (
     parse_dividends,
     reconcile_ticker,
 )
+from app.services.ecb import EcbClient
 from app.services.fx import FX_SOURCE_YFINANCE, FXService
 from app.config_portfolio import PORTFOLIO_BENCHMARK
 from app.services.portfolio_cash import compute_cash
@@ -59,7 +60,10 @@ from app.services.portfolio_engine import (
     compute_positions,
     parse_splits,
     portfolio_cash_flows,
+    typed_portfolio_cash_flows,
 )
+from app.services.portfolio_performance import build_performance
+from app.services.risk import last_closed_session_date
 from app.services.xirr import (
     REASON_NO_CASH_FLOW,
     REASON_NO_VALUATION,
@@ -287,6 +291,34 @@ def _epoch_to_iso(value: Any) -> str | None:
     except (TypeError, ValueError, OSError, OverflowError):
         return None
     return moment.isoformat().replace("+00:00", "Z")
+
+
+def _history_source(history: Mapping[str, Any]) -> dict[str, Any]:
+    """Ce que la courbe de valeur a déclaré, recopié pour être lisible ici."""
+    keys = (
+        "price_series",
+        "calendar_rule",
+        "stale_price_policy",
+        "max_carry_forward_days",
+        "fx_rule",
+        "fx_max_staleness_days",
+        "silent_sources",
+        "period_requested",
+    )
+    return {key: history.get(key) for key in keys}
+
+
+async def _load_estr(ecb: Any, start: date) -> list[tuple[date, float]] | None:
+    """€STR quotidien depuis `start`. `None` si la BCE ne répond pas."""
+    if ecb is None:
+        return None
+    try:
+        raw = await ecb.get_series_observations("ESTR", last_n=None, start_period=start)
+    except Exception as e:  # noqa: BLE001 — le client ne lève pas, la garde reste
+        logger.warning("Performance : €STR indisponible : %s", e)
+        return None
+    parsed = EcbClient._parse_history(raw)
+    return parsed or None
 
 
 def priced_valuation_date(
@@ -828,6 +860,116 @@ class PortfolioService:
         payload["fx_source"] = FX_SOURCE_YFINANCE
         payload["benchmark_rationale"] = PORTFOLIO_BENCHMARK["rationale"]
         return payload
+
+    async def get_portfolio_performance(
+        self, db: AsyncSession, ecb: Any, *, as_of: date | None = None
+    ) -> dict[str, Any]:
+        """TWR, risque et ratios du portefeuille contre ISDW.L, HORS FLUX.
+
+        Lit ce que les autres endpoints décident déjà, sans le refaire :
+
+        - la courbe de VALEUR de `get_portfolio_history`, bornée à la dernière
+          séance CLOSE (horloge de New York, comme `/portfolio/risk`) — la
+          séance en cours bouge d'un appel à l'autre ;
+        - les flux de `typed_portfolio_cash_flows`, le calcul du XIRR ;
+        - le benchmark de `PORTFOLIO_BENCHMARK`, en rendement total comme
+          `/portfolio/benchmark`, converti par le change de `/history` ;
+        - le XIRR de `/summary`, relu et non recalculé
+          (`money_weighted`) : l'argent pondéré reste servi par un seul
+          endroit.
+
+        `as_of` n'existe que pour figer la séance dans un test.
+        """
+        cutoff = as_of or last_closed_session_date()
+        history = await self.get_portfolio_history(db, until=cutoff)
+        transactions = await self._load_transactions(db)
+        flows, flow_reason, _ = typed_portfolio_cash_flows(transactions)
+
+        symbol = PORTFOLIO_BENCHMARK["symbol"]
+        benchmark_meta = {
+            "symbol": symbol,
+            "name": PORTFOLIO_BENCHMARK["name"],
+            "currency": PORTFOLIO_BENCHMARK["currency"],
+        }
+        points = history.get("points") or []
+        money_weighted = await self._money_weighted_block(db)
+
+        if flow_reason is not None or not points:
+            payload = build_performance(
+                [],
+                [],
+                as_of=cutoff,
+                benchmark_closes={},
+                fx_series={},
+                benchmark=benchmark_meta,
+                estr=None,
+                money_weighted=money_weighted,
+            )
+            payload["unavailable_reason"] = (
+                flow_reason
+                or history.get("unavailable_reason")
+                or payload.get("unavailable_reason")
+            )
+            payload["history_source"] = _history_source(history)
+            payload["fx_source"] = FX_SOURCE_YFINANCE
+            return payload
+
+        first = date.fromisoformat(points[0]["date"])
+        period = history.get("period_requested") or period_covering((cutoff - first).days)
+        try:
+            rows = await self.yfinance.get_history(symbol, period=period, interval="1d")
+        except Exception as e:  # noqa: BLE001 — même défaut amont que /benchmark
+            logger.warning("Performance : benchmark %s indisponible : %s", symbol, e)
+            rows = []
+        fx_raw = await self.fx.get_eurusd_daily_series(period)
+        estr = await _load_estr(ecb, first - timedelta(days=14))
+
+        payload = await asyncio.to_thread(
+            build_performance,
+            points,
+            flows,
+            as_of=cutoff,
+            benchmark_closes=parse_closes(rows),
+            fx_series={date.fromisoformat(d): r for d, r in (fx_raw or {}).items()},
+            benchmark=benchmark_meta,
+            estr=estr,
+            money_weighted=money_weighted,
+        )
+        payload["history_source"] = _history_source(history)
+        payload["fx_source"] = FX_SOURCE_YFINANCE
+        return payload
+
+    async def _money_weighted_block(self, db: AsyncSession) -> dict[str, Any]:
+        """Le XIRR tel que `/summary` le sert — relu, jamais recalculé ici."""
+        note = (
+            "XIRR = rendement PONDÉRÉ PAR L'ARGENT, valorisé aux prix de "
+            "marché de l'instant. Le TWR est pondéré par le TEMPS et arrêté à "
+            "la dernière séance close : les deux ne mesurent pas la même chose "
+            "et ne se réconcilient pas."
+        )
+        keys = (
+            "xirr",
+            "xirr_unavailable_reason",
+            "xirr_valuation_date",
+            "xirr_window_days",
+            "xirr_day_count",
+            "xirr_horizon_warning",
+        )
+        try:
+            totals = (await self.get_portfolio_summary(db)).get("totals") or {}
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Performance : XIRR de /summary indisponible : %s", e)
+            return {
+                "source": "/portfolio/summary",
+                "note": note,
+                **{key: None for key in keys},
+                "xirr_unavailable_reason": "summary_unavailable",
+            }
+        return {
+            "source": "/portfolio/summary",
+            "note": note,
+            **{key: totals.get(key) for key in keys},
+        }
 
     @staticmethod
     def _priced_day_from_summary(summary: dict[str, Any], *, fallback: date) -> date:

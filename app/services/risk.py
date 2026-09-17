@@ -48,6 +48,15 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
+from app.services.risk_metrics import LOOKBACK_PERIOD as METRICS_LOOKBACK_PERIOD
+from app.services.risk_metrics import (
+    REASON_BENCHMARK_UNAVAILABLE,
+    build_risk_metrics_cache_key,
+    normalize_currency,
+    parse_dividends,
+    select_benchmark,
+    ticker_risk_metrics_payload,
+)
 from app.services.ticker_mapping import resolve_quote_ticker
 
 logger = logging.getLogger(__name__)
@@ -806,6 +815,103 @@ class RiskService:
         await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
         return payload
 
+    async def compute_ticker_risk_metrics(
+        self, symbol: str, benchmark_override: str | None = None
+    ) -> dict[str, Any]:
+        """Drawdown, VaR/CVaR, bêta et rendements glissants d'un titre.
+
+        Même moteur de séries que `compute_ticker_volatility` (`get_history`,
+        horloge de la place), sur 10 ans au lieu de 5 — cf.
+        `risk_metrics.LOOKBACK_PERIOD`. Deux séries en une salve, le titre et
+        l'indice, plus les métadonnées de l'indice (devise, fuseau).
+
+        Le choix de l'indice est fait ICI, une fois, et servi tel quel
+        (`benchmark.selection`) ; le calcul pur le lit sans le refaire.
+        """
+        symbol = symbol.upper()
+        info = await self._load_quote_metadata(symbol)
+        cutoff = last_closed_session_date(
+            timezone_name=info.get("exchangeTimezoneName")
+        )
+        benchmark = select_benchmark(symbol, info.get("market"), benchmark_override)
+        bench_symbol = benchmark["symbol"] if benchmark["unavailable_reason"] is None else None
+
+        cache_key = build_risk_metrics_cache_key(symbol, benchmark["symbol"], cutoff)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        # UN SEUL appel par symbole, NON ajusté des dividendes : `Close` donne
+        # le prix (ajusté des seuls splits), `Dividends` permet de reconstruire
+        # le rendement total. `Adj Close` n'est pas lu — faux d'un facteur 100
+        # sur les lignes en pence (cf. `risk_metrics.total_return_levels`).
+        async def _rows(sym: str, strict: bool) -> list[dict[str, Any]] | None:
+            try:
+                return await self.yfinance.get_history(
+                    sym, period=METRICS_LOOKBACK_PERIOD, interval="1d", auto_adjust=False
+                )
+            except TickerNotFoundError:
+                if strict:
+                    raise
+                logger.warning("risk-metrics : %s introuvable chez la source", sym)
+                return None
+            except Exception as e:  # noqa: BLE001
+                logger.warning("risk-metrics : historique %s indisponible (%s)", sym, e)
+                return None
+
+        rows, bench_rows, bench_info = await asyncio.gather(
+            _rows(symbol, True),
+            _rows(bench_symbol, False) if bench_symbol else _none(),
+            self._load_quote_metadata(bench_symbol) if bench_symbol else _empty(),
+        )
+        if rows is None:
+            raise SourceUnavailableError(
+                "yfinance", f"historique de prix indisponible pour {symbol}"
+            )
+        price = parse_closes(rows, cutoff)
+        dividends = parse_dividends(rows, cutoff)
+        bench_closes = parse_closes(bench_rows, cutoff) if bench_rows else None
+        if len(price) < 2:
+            raise OutOfCoverageError(
+                symbol,
+                f"{len(price)} séance(s) exploitable(s) : aucun rendement mesurable",
+            )
+
+        if bench_symbol and not bench_closes:
+            benchmark["unavailable_reason"] = REASON_BENCHMARK_UNAVAILABLE
+        benchmark["price_series"] = "close_split_adjusted_only"
+        benchmark["currency"] = bench_info.get("currency")
+        benchmark["exchange_timezone"] = bench_info.get("exchangeTimezoneName")
+        own_ccy = normalize_currency(info.get("currency"))
+        bench_ccy = normalize_currency(bench_info.get("currency"))
+        # `null` et non `false` quand l'une des deux devises est inconnue : on
+        # ne sait pas, et `false` affirmerait l'accord.
+        benchmark["currency_mismatch"] = (
+            own_ccy != bench_ccy if own_ccy and bench_ccy else None
+        )
+        own_tz = info.get("exchangeTimezoneName")
+        bench_tz = bench_info.get("exchangeTimezoneName")
+        benchmark["close_time_mismatch"] = (
+            own_tz != bench_tz if own_tz and bench_tz else None
+        )
+
+        payload = await asyncio.to_thread(
+            ticker_risk_metrics_payload,
+            symbol,
+            price_closes=price,
+            dividends=dividends,
+            meta=info,
+            benchmark=benchmark,
+            benchmark_closes=bench_closes if benchmark["unavailable_reason"] is None else None,
+        )
+        # Un indice MUET est une panne passagère, pas un fait de la séance : la
+        # clé porte le symbole de l'indice, donc un payload dégradé écrit ici
+        # serait resservi jusqu'à la séance suivante alors que l'indice aura
+        # répondu entre-temps. Il n'est pas mis en cache.
+        if benchmark["unavailable_reason"] != REASON_BENCHMARK_UNAVAILABLE:
+            await self.cache.set(cache_key, payload, CACHE_TTL["risk_metrics"])
+        return payload
+
     async def _load_quote_metadata(self, symbol: str) -> dict[str, Any]:
         """Devise et fuseau de la place. Jamais bloquant : `{}` si la source tombe.
 
@@ -1070,6 +1176,14 @@ class RiskService:
             "garch": garch,
             "garch_measured_in": "USD",
         }
+
+
+async def _none() -> None:
+    return None
+
+
+async def _empty() -> dict[str, Any]:
+    return {}
 
 
 def _position_row(

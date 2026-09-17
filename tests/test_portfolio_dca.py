@@ -547,7 +547,7 @@ def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
     partie sur la consigne de mettre à jour « les trois fichiers », et c'est ce
     test qui a rattrapé le quatrième. Les quatre : `test_mcp_socle.py`,
     `test_mcp_ticker_tools.py`, `test_mcp_data_tools.py` et celui-ci. Les
-    retrouver se fait par `grep -rn "== 4[0-9]" tests/`, jamais de mémoire.
+    retrouver se fait par `grep -rn "== [45][0-9]" tests/`, jamais de mémoire.
     """
     import asyncio
 
@@ -556,7 +556,7 @@ def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
     assert "portfolio_dca" in names
-    assert len(names) == 50
+    assert len(names) == 52
     # Nommer l'outil absent, et pas chercher « target » dans les noms :
     # `ticker_price_target` existe et n'a rien à voir avec l'écriture.
     assert "portfolio_dca_target" not in names

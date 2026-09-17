@@ -279,6 +279,12 @@ CACHE_TTL: dict[str, int] = {
     # vivre un 10-K périmé jusqu'à 14 jours. Recalculer coûte une lecture de
     # cache et un parcours pur, plus les prix yfinance (cachés 24 h).
     "quality": 86400,
+    # Mesures de risque et de performance d'un titre
+    # (`/ticker/{symbol}/risk-metrics`). Même raisonnement que `risk` : la clé
+    # porte la dernière séance close et l'indice de référence, le TTL ne fait
+    # que récupérer la mémoire. Clé propre et non celle de `risk` : une
+    # nouvelle famille de données a sa clé dans cette table (doctrine Cache).
+    "risk_metrics": 604800,
 }
 
 if FMP_API_KEY is None:

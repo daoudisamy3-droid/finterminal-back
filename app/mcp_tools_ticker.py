@@ -134,6 +134,38 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/volatility")
 
+    @server.tool()
+    async def ticker_risk_metrics(symbol: str, benchmark: str | None = None) -> dict[str, Any]:
+        """Drawdown, VaR/CVaR historiques, bêta et rendements glissants du titre.
+
+        Calcul interne sur 10 ans de clôtures, DANS LA DEVISE DE COTATION,
+        sans conversion de change.
+
+        L'INDICE DE RÉFÉRENCE EST TOUJOURS SERVI (`benchmark.symbol`) avec la
+        règle qui l'a choisi (`benchmark.selection`) : `benchmark` passé par
+        l'appelant, sinon le mapping du portefeuille, sinon le marché du titre.
+        Un marché non tabulé rend la régression `null` avec
+        `no_benchmark_rule`. `benchmark.currency_mismatch` et
+        `close_time_mismatch` disent si titre et indice diffèrent de devise ou
+        de fuseau — dans le second cas, lire le bêta HEBDOMADAIRE
+        (`regression.weekly`), le quotidien est écrasé par l'asynchronisme.
+
+        CHAQUE MESURE A SON SEUIL D'OBSERVATIONS, mesuré : sous le seuil,
+        `value: null` et `unavailable_reason: insufficient_history`, jamais un
+        chiffre bruité. PAS DE VaR 10 JOURS (`var.ten_day_note`).
+
+        Le rendement total est RECONSTRUIT depuis les coupons : la série
+        ajustée de la source est fausse d'un facteur 100 sur les lignes en
+        pence (RIO.L). Bêta, alpha et force relative portent sur le PRIX
+        seul, l'indice étant un indice de prix. L'alpha est une ordonnée à
+        l'origine sur rendements bruts, pas un alpha de Jensen.
+
+        Symbole introuvable -> 404 nu. Indice muet -> 200, régression `null`
+        avec `benchmark_unavailable`.
+        """
+        params = {"benchmark": benchmark} if benchmark else None
+        return await relay_get(f"/api/v1/ticker/{symbol}/risk-metrics", params)
+
     # --- Comptes et fondamentaux --------------------------------------------
 
     @server.tool()

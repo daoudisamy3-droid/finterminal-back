@@ -94,13 +94,15 @@ def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
     Les trois ajouts du chantier analysts-yfinance (2026-09-16) :
     `ticker_estimate_revisions` (notre table de snapshot),
     `ticker_growth_estimates` et `ticker_analyst_actions` (yfinance).
-    Puis 28 avec `ticker_quality` (scores de qualité, calculés en interne).
+    Puis 28 avec `ticker_risk_metrics` (chantier risque et performance).
+    Puis 29 avec `ticker_quality` (scores de qualité, calculés en interne).
     """
-    assert len(tools) == 28
+    assert len(tools) == 29
     for name in (
         "ticker_estimate_revisions",
         "ticker_growth_estimates",
         "ticker_analyst_actions",
+        "ticker_risk_metrics",
         "ticker_quality",
     ):
         assert name in tools, name
@@ -147,9 +149,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 50
+    assert len(names) == 52
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 28
+    assert len([n for n in names if n.startswith("ticker_")]) == 29
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -358,3 +360,23 @@ def test_the_ticker_tools_module_has_no_future_annotations_import():
     statements = [line.strip() for line in inspect.getsource(module).splitlines()]
 
     assert "from __future__ import annotations" not in statements
+
+
+def test_risk_metrics_description_carries_its_guarantees(tools: dict):
+    """L'indice toujours servi, les seuils, pas de VaR 10 jours, le défaut pence.
+
+    Quatre avertissements que l'agent ne peut pas inférer du payload seul.
+    """
+    tool = tools["ticker_risk_metrics"]
+    text = tool.description
+    for needle in (
+        "TOUJOURS SERVI",
+        "insufficient_history",
+        "PAS DE VaR 10 JOURS",
+        "facteur 100",
+        "close_time_mismatch",
+    ):
+        assert needle in text, needle
+    props = tool.inputSchema["properties"]
+    assert set(props) == {"symbol", "benchmark"}
+    assert tool.inputSchema["required"] == ["symbol"]

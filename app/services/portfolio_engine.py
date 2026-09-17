@@ -480,7 +480,27 @@ def compute_fee_summary(transactions: list[dict[str, Any]]) -> dict[str, Any]:
 def portfolio_cash_flows(
     transactions: list[dict[str, Any]],
 ) -> tuple[list[tuple[date, float]], str | None, int]:
-    """Flux EUR du portefeuille, du point de vue de l'investisseur.
+    """Flux EUR du portefeuille, sans leur type. Cf. `typed_portfolio_cash_flows`.
+
+    Forme historique, consommée par le XIRR et le benchmark : ils n'ont besoin
+    que de `(date, montant)`. Le calcul vit dans la fonction typée et nulle part
+    ailleurs — deux implémentations du même montant divergeraient le jour où
+    l'une traiterait un cas de plus.
+    """
+    typed, reason, without = typed_portfolio_cash_flows(transactions)
+    return [(when, amount) for when, amount, _ in typed], reason, without
+
+
+def typed_portfolio_cash_flows(
+    transactions: list[dict[str, Any]],
+) -> tuple[list[tuple[date, float, str]], str | None, int]:
+    """Flux EUR du portefeuille, du point de vue de l'investisseur, TYPÉS.
+
+    Chaque flux porte son type (`BUY`, `SELL`, `DIVIDEND`). Le type n'importe
+    pas au XIRR, qui n'escompte que des montants datés ; il importe au TWR de
+    `/portfolio/performance`, qui place un achat en DÉBUT de séance et une
+    vente ou un dividende en FIN de séance (`portfolio_performance.py`). Le
+    signe ne suffirait pas à trancher : la #22 est une vente à montant négatif.
 
     Rend `(flux, None, n)` ou `([], raison, 0)`, où `n` compte les ordres dont
     `net_cash_flow` est absent — ceux qu'il a fallu reconstruire faute de
@@ -524,7 +544,7 @@ def portfolio_cash_flows(
     Les frais sont **inclus** des deux côtés : ils ont quitté la poche. Un XIRR
     hors frais mesurerait le rendement d'un placement que personne n'a fait.
     """
-    flows: list[tuple[date, float]] = []
+    flows: list[tuple[date, float, str]] = []
     # Combien de montants n'ont PAS pu être lus dans `net_cash_flow`, donc
     # combien ont été reconstruits. Sur les données d'aujourd'hui il vaut `0`
     # et doit le rester : la garde de `#75` exige la colonne à la saisie. Un
@@ -560,10 +580,10 @@ def portfolio_cash_flows(
                 gross = _num(tx.get("quantity")) * _num(tx.get("unit_price"))
                 fees = _num(tx.get("fees"))
                 amount = -(gross + fees) if ttype == "BUY" else gross - fees
-            flows.append((when, amount * fx))
+            flows.append((when, amount * fx, ttype))
         elif ttype == "DIVIDEND":
             amount = tx.get("dividend_amount")
             if amount is None:
                 amount = tx.get("net_cash_flow")
-            flows.append((when, _num(amount) * fx))
+            flows.append((when, _num(amount) * fx, ttype))
     return flows, None, without_net_cash_flow

@@ -207,7 +207,14 @@ class EDGARService:
     # `other_currencies`), `taxonomy` par point, et 16 postes de plus (30
     # concepts). La forme ET le contenu changent : un émetteur us-gaap qui
     # publie en yuans servait des traductions de commodité en dollars.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v4"
+    #
+    # v5 : cinq postes de plus pour les scores de qualité (`retained_earnings`,
+    # `ppe_net`, `sga`, `income_taxes_payable`, `shares_outstanding_end`), 35
+    # concepts. La forme change (`coverage.concepts_requested`) ; aucun point
+    # des 30 concepts existants ne bouge. `/quality` lit ce payload : sans
+    # bump, il verrait pendant 7 jours un payload sans ces postes et
+    # servirait Altman et Beneish à null sur tout ticker déjà chaud.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v5"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

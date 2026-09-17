@@ -69,8 +69,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 51
-    assert len(set(names)) == 51, "deux outils portent le même nom"
+    assert len(names) == 52
+    assert len(set(names)) == 52, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

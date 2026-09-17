@@ -396,6 +396,54 @@ CONCEPTS: dict[str, Concept] = {
         ("AccountsReceivableNetCurrent",),
         ("CurrentTradeReceivables", "TradeReceivables"),
     ),
+    # ------------------------------------------------------------------
+    # v5 — les postes des scores de qualité (`quality_scores`)
+    # ------------------------------------------------------------------
+    # Mesurés sur le bulk du 2026-09-16, à l'exercice de référence des
+    # émetteurs à bilan classé (4 703 us-gaap, 525 ifrs-full) —
+    # `docs/phase0/quality-scores.md`. UN tag par chaîne, aucun repli : chacun
+    # a un voisin plus large qu'on ne veut pas servir à sa place.
+    #
+    # Bénéfices non distribués (Altman X2). 98,2 % / 82,1 %. Peut être
+    # NÉGATIF (déficit accumulé) : c'est une valeur, pas une anomalie.
+    "retained_earnings": Concept(MONETARY, INSTANT,
+        ("RetainedEarningsAccumulatedDeficit",),
+        ("RetainedEarnings",),
+    ),
+    # Immobilisations corporelles NETTES (Beneish AQI et DEPI). 77,7 % /
+    # 81,3 %. Écarté : la variante qui inclut les droits d'utilisation des
+    # contrats de location-financement, plus large (12,5 % des émetteurs,
+    # qui sortent donc à null).
+    "ppe_net": Concept(MONETARY, INSTANT,
+        ("PropertyPlantAndEquipmentNet",),
+        ("PropertyPlantAndEquipment",),
+    ),
+    # Frais commerciaux, généraux et administratifs (Beneish SGAI). 37,2 % /
+    # 31,0 % : faible, mais sans lui l'indice de Beneish n'existe pas du tout.
+    # `GeneralAndAdministrativeExpense` (56,8 %) n'est PAS un repli : c'est une
+    # composante, sans les frais commerciaux.
+    "sga": Concept(MONETARY, DURATION,
+        ("SellingGeneralAndAdministrativeExpense",),
+        ("SellingGeneralAndAdministrativeExpense",),
+    ),
+    # Impôt sur le résultat à payer (accruals de Sloan, méthode bilan).
+    # 21,0 % / 46,5 %. Écartés, plus larges : `TaxesPayableCurrent` (toutes
+    # taxes) et IFRS `CurrentTaxLiabilities`. Un émetteur qui ne le présente
+    # pas à part n'a pas un impôt à payer NUL : null, jamais 0.
+    "income_taxes_payable": Concept(MONETARY, INSTANT,
+        ("AccruedIncomeTaxesCurrent",),
+        ("CurrentTaxLiabilitiesCurrent",),
+    ),
+    # Actions en circulation à la CLÔTURE (capitalisation de l'Altman Z
+    # d'origine), et non la moyenne pondérée de l'exercice. 74,0 % des
+    # us-gaap, 30,1 % des ifrs-full. En IFRS ce sont des actions ORDINAIRES
+    # (RIO, SAP, AZN ne le taguent pas hors dimension) : un émetteur 20-F
+    # cote en ADR, dont le ratio n'est pas dans les companyfacts — le Z
+    # d'origine ne lui est donc jamais servi (cf. `quality_scores`).
+    "shares_outstanding_end": Concept(SHARES, INSTANT,
+        ("CommonStockSharesOutstanding",),
+        ("NumberOfSharesOutstanding",),
+    ),
 }
 
 

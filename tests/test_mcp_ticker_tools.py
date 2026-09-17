@@ -44,6 +44,7 @@ EMPTY_ON_UNKNOWN_TOOLS = {
 # Les familles adossées à EDGAR, au 13F ou à FINRA : 404 `out_of_coverage`.
 US_ONLY_TOOLS = {
     "ticker_fundamentals_long",
+    "ticker_quality",
     "ticker_insiders",
     "ticker_holders",
     "ticker_ownership_filings",
@@ -60,7 +61,10 @@ HEAVY_TOOLS = {"ticker_ohlcv", "ticker_filings", "ticker_filings_search"}
 
 # Pas lourde par famille mais lourde par PARAMÈTRE : un titre FMP pèse ~390
 # octets par jour et par exercice, et dépasse le plafond vers 50 jours.
-NARROWED_TOOLS = HEAVY_TOOLS | {"ticker_estimate_revisions"}
+#
+# `ticker_quality` : jusqu'à 169 Ko sur les historiques les plus longs
+# (mesuré sur le bulk, MNKD), `years` les borne.
+NARROWED_TOOLS = HEAVY_TOOLS | {"ticker_estimate_revisions", "ticker_quality"}
 
 # Mesuré : ces trois-là ne servent pas la même FORME selon la source.
 SHAPE_DEPENDS_ON_SOURCE = {
@@ -80,7 +84,7 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_twenty_seven_ticker_tools_are_registered(tools: dict):
+def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
     """23 -> 24 avec `ticker_halal_status`, puis 27 avec les trois analystes.
 
     `ticker_halal_status` est le seul de la famille qui ne relaie AUCUNE
@@ -91,13 +95,15 @@ def test_exactly_twenty_seven_ticker_tools_are_registered(tools: dict):
     `ticker_estimate_revisions` (notre table de snapshot),
     `ticker_growth_estimates` et `ticker_analyst_actions` (yfinance).
     Puis 28 avec `ticker_risk_metrics` (chantier risque et performance).
+    Puis 29 avec `ticker_quality` (scores de qualité, calculés en interne).
     """
-    assert len(tools) == 28
+    assert len(tools) == 29
     for name in (
         "ticker_estimate_revisions",
         "ticker_growth_estimates",
         "ticker_analyst_actions",
         "ticker_risk_metrics",
+        "ticker_quality",
     ):
         assert name in tools, name
 
@@ -118,7 +124,7 @@ def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dic
         assert name in tools
 
     assert source.count("narrow_with=") == len(NARROWED_TOOLS), (
-        "les trois familles lourdes, plus l'historique des révisions"
+        "les trois familles lourdes, l'historique des révisions et les scores de qualité"
     )
     assert "AUCUN PARAMÈTRE DE BORNAGE" in tools["ticker_filings"].description
     # Le REFUS lui-même doit nommer l'alternative, pas seulement la
@@ -143,9 +149,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 51
+    assert len(names) == 52
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 28
+    assert len([n for n in names if n.startswith("ticker_")]) == 29
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -204,11 +210,14 @@ def test_no_tool_carries_a_parameter_that_belongs_to_another(tools: dict):
 
     `limit` a désormais DEUX porteurs, et c'est délibéré : `/news` et
     `/analyst-actions` bornent tous deux un nombre de lignes. Le test le dit
-    plutôt que de le tolérer en silence.
+    plutôt que de le tolérer en silence. `years` aussi : années de short
+    interest d'un côté, exercices de scores de qualité de l'autre — deux
+    bornages de profondeur, même nom, et c'est chaque description qui dit
+    ce qu'il compte.
     """
     owners = {
         "window_days": {"ticker_insiders"},
-        "years": {"ticker_short_interest"},
+        "years": {"ticker_short_interest", "ticker_quality"},
         "limit": {"ticker_news", "ticker_analyst_actions"},
         "days": {"ticker_estimate_revisions"},
         "months": {"ticker_analyst_actions"},

@@ -77,7 +77,10 @@ def test_rio_is_served_in_ifrs_and_usd():
     assert data["concepts"]["revenues"]["unit"] == "USD"
     assert data["concepts"]["eps_diluted"]["unit"] == "USD/shares"
     assert data["concepts"]["shares_outstanding_diluted"]["unit"] == "shares"
-    assert data["coverage"]["concepts_with_data"] == 26
+    # 26 en v4 ; la v5 ajoute bénéfices non distribués, immobilisations
+    # nettes et impôt à payer (RIO ne tague ni SG&A ni actions en fin
+    # d'exercice hors dimension).
+    assert data["coverage"]["concepts_with_data"] == 29
 
 
 def test_rio_2024_values_and_tags():
@@ -200,7 +203,8 @@ def test_sap_is_served_in_euros_and_its_usd_facts_are_counted():
     assert data["concepts"]["eps_diluted"]["unit"] == "EUR/shares"
     assert point(data, "revenues", 2025)["value"] == 36_800_000_000.0
     assert point(data, "eps_diluted", 2025)["value"] == 6.1
-    assert data["coverage"]["currency_mismatched"] == 23
+    # 23 en v4 ; 25 en v5, les nouvelles chaînes portant aussi des faits USD.
+    assert data["coverage"]["currency_mismatched"] == 25
     assert data["coverage"]["other_currencies"] == ["USD"]
     assert data["coverage"]["unit_mismatched"] == 0
 
@@ -211,7 +215,9 @@ def test_toyota_convenience_translations_are_never_served():
     data = served("TM")
     assert data["currency"] == "JPY"
     assert data["coverage"]["other_currencies"] == ["USD"]
-    assert data["coverage"]["currency_mismatched"] == 113
+    # 113 en v4 ; 129 en v5 : les cinq postes ajoutés ont aussi leur
+    # traduction de commodité, écartée et comptée comme les autres.
+    assert data["coverage"]["currency_mismatched"] == 129
     for block in data["concepts"].values():
         assert block["unit"] in ("JPY", "JPY/shares", "shares")
 
@@ -451,8 +457,8 @@ def test_ifrs_depreciation_excludes_impairment_variants():
 def test_coverage_is_consistent_on_real_payloads(symbol):
     data = served(symbol)
     coverage = data["coverage"]
-    assert coverage["concepts_requested"] == len(CONCEPTS) == 30
-    assert coverage["concepts_with_data"] + len(coverage["missing_concepts"]) == 30
+    assert coverage["concepts_requested"] == len(CONCEPTS) == 35
+    assert coverage["concepts_with_data"] + len(coverage["missing_concepts"]) == 35
     for name in coverage["missing_concepts"]:
         assert data["concepts"][name]["series"] == []
     for row in (r for b in data["concepts"].values() for r in b["series"]):

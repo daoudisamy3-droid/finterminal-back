@@ -35,6 +35,7 @@ from pathlib import Path
 from app.services import xbrl_facts
 
 FIXTURES_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "xbrl"
+QUALITY_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "quality"
 
 # Chaque émetteur protège une décision précise (cf. docs/xbrl-ifrs-concepts.md).
 ISSUERS: dict[str, int] = {
@@ -50,6 +51,15 @@ ISSUERS: dict[str, int] = {
     "EOG": 821189,     # intérêts : composante plus grande que le total
     "GE": 40545,       # créances : ReceivablesNetCurrent plus large
     "WMT": 104169,     # intérêts et créances : null honnête
+}
+
+# Émetteurs des tests des scores de qualité (`tests/test_quality_scores.py`),
+# gardés sur TOUS les concepts : un score en croise une dizaine. RIO vient de
+# la liste ci-dessus, déjà complète.
+QUALITY_ISSUERS: dict[str, int] = {
+    "AAPL": 320193,    # référence us-gaap, exercice décalé (septembre)
+    "CAT": 18230,      # industriel, Altman Z d'origine
+    "JPM": 19617,      # banque : bilan non classé, `not_applicable`
 }
 
 # Émetteurs US gardés sur quelques concepts seulement : ils ne servent qu'à un
@@ -118,6 +128,19 @@ def extract(archive: Path) -> None:
             path = FIXTURES_DIR / f"{symbol}.json"
             path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
             print(f"{symbol}: {path.stat().st_size / 1024:.0f} Ko")
+        QUALITY_DIR.mkdir(parents=True, exist_ok=True)
+        for symbol, cik in QUALITY_ISSUERS.items():
+            facts = json.loads(zf.read(f"CIK{cik:010d}.json"))
+            payload = reduce_facts(facts)
+            payload["_fixture"] = {
+                "symbol": symbol,
+                "concepts": "all",
+                "source": "SEC companyfacts.zip (réduit)",
+                "extracted_at": stamp,
+            }
+            path = QUALITY_DIR / f"{symbol}.json"
+            path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+            print(f"quality/{symbol}: {path.stat().st_size / 1024:.0f} Ko")
 
 
 def main() -> None:

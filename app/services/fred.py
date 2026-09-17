@@ -34,7 +34,12 @@ from app.config import (
     FRED_RATE_LIMIT_PER_SEC,
 )
 from app.exceptions import RateLimitError, SourceUnavailableError
-from app.services.macro_enrichment import build_enriched_indicator, parse_iso_date
+from app.services import macro_extended as mx
+from app.services.macro_enrichment import (
+    build_enriched_indicator,
+    parse_iso_date,
+    shift_months,
+)
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -76,6 +81,17 @@ FRED_AGGREGATIONS: tuple[str, ...] = ("avg", "sum", "eop")
 # Plafond FRED de `limit` sur `series/observations`.
 FRED_MAX_LIMIT: int = 100_000
 
+# Version des payloads étendus cachés : groupes de `/macro/us/extended`,
+# courbe, liquidité nette, calendrier. Entre dans chaque clé.
+EXTENDED_CACHE_VERSION = "v1"
+
+# Profondeur lue pour le tableau de bord et les groupes étendus. 400 points :
+# ~1,6 an de quotidien, 7,7 ans d'hebdomadaire, 33 ans de mensuel — assez pour
+# les variations à 12 mois et pour la courbe « il y a un an ». Même valeur que
+# le tableau de bord historique : les deux partagent donc leurs entrées de
+# cache sur les séries communes (DGS2, DGS10, DGS30, T10Y2Y, BAMLH0A0HYM2).
+DASHBOARD_HISTORY_POINTS = 400
+
 
 class FredParameterError(ValueError):
     """FRED a refusé la requête pour un paramètre d'historique (HTTP 400).
@@ -94,7 +110,10 @@ class FredParameterError(ValueError):
 class FredClient:
     """Wrapper async pour l'API FRED."""
 
-    SERIES: dict[str, str] = {
+    # Clés du tableau de bord HISTORIQUE (`/macro/us/dashboard`), figées :
+    # le registre étendu s'ajoute à `SERIES` sans entrer dans ce payload, dont
+    # la forme ne change pas.
+    CORE_SERIES: dict[str, str] = {
         "FED_FUNDS_RATE": "FEDFUNDS",
         "TREASURY_10Y": "DGS10",
         "TREASURY_2Y": "DGS2",
@@ -116,9 +135,16 @@ class FredClient:
         "M2": "M2SL",
     }
 
+    # Registre complet servi par `/macro/us/series/{key}` : les 14 clés
+    # historiques plus le registre étendu (`app/services/macro_extended.py`).
+    SERIES: dict[str, str] = {
+        **CORE_SERIES,
+        **{k: spec.series_id for k, spec in mx.EXTENDED_SERIES.items()},
+    }
+
     # Libellés SERVIS (dashboard et `/series`). Ils décrivent la série
     # réellement interrogée, pas le nom de la clé.
-    LABELS: dict[str, str] = {
+    CORE_LABELS: dict[str, str] = {
         "FED_FUNDS_RATE": "Taux effectif des fonds fédéraux (moyenne mensuelle)",
         "TREASURY_10Y": "Rendement du Trésor US à 10 ans",
         "TREASURY_2Y": "Rendement du Trésor US à 2 ans",
@@ -136,6 +162,18 @@ class FredClient:
         ),
         "RETAIL_SALES": "Ventes de détail US (millions de $)",
         "M2": "Masse monétaire M2 (milliards de $)",
+    }
+    LABELS: dict[str, str] = {
+        **CORE_LABELS,
+        **{k: spec.label for k, spec in mx.EXTENDED_SERIES.items()},
+    }
+
+    # Avertissements servis avec une série (`note`), aujourd'hui la licence
+    # ICE : 3 ans d'historique maximum sur les séries ICE BofA.
+    NOTES: dict[str, str] = {
+        k: spec.note
+        for k, spec in {**mx.EXTENDED_SERIES, **mx.CORE_IN_GROUPS}.items()
+        if spec.note
     }
 
     def __init__(
@@ -237,6 +275,7 @@ class FredClient:
         units: str | None = None,
         frequency: str | None = None,
         aggregation_method: str | None = None,
+        ttl_key: str = "macro",
     ) -> dict | None:
         """Observations brutes FRED, les plus récentes d'abord (`sort_order=desc`).
 
@@ -282,7 +321,7 @@ class FredClient:
                 params,
                 "observations",
                 cache_id,
-                "macro",
+                ttl_key,
             )
         except FredParameterError:
             raise
@@ -340,15 +379,37 @@ class FredClient:
     }
 
     async def get_series_history(
-        self, series_id: str, last_n: int = 400
+        self,
+        series_id: str,
+        last_n: int = DASHBOARD_HISTORY_POINTS,
+        *,
+        ttl_key: str = "macro",
+        observation_start: date | None = None,
+        observation_end: date | None = None,
     ) -> list[tuple[date, float]] | None:
-        """Historique parsé (date, value) trié ASC. Skip les valeurs '.' (manquantes)."""
-        payload = await self.get_series_observations(series_id, limit=last_n)
+        """Historique parsé (date, value) trié ASC. Skip les valeurs '.' (manquantes).
+
+        `ttl_key` n'entre pas dans la clé de cache : deux appelants qui lisent
+        la même série avec les mêmes paramètres partagent l'entrée.
+        """
+        payload = await self.get_series_observations(
+            series_id,
+            limit=last_n,
+            ttl_key=ttl_key,
+            observation_start=observation_start,
+            observation_end=observation_end,
+        )
+        return self._parse_history(payload)
+
+    @classmethod
+    def _parse_history(
+        cls, payload: dict | None
+    ) -> list[tuple[date, float]] | None:
         if not payload:
             return None
         history: list[tuple[date, float]] = []
         for obs in payload.get("observations", []):
-            value = self._parse_value(obs.get("value"))
+            value = cls._parse_value(obs.get("value"))
             if value is None:
                 continue
             d = parse_iso_date(obs.get("date"))
@@ -364,7 +425,7 @@ class FredClient:
         Chaque indicateur porte `series_id` et `label` : le nom de la clé
         (`dxy`) ne dit pas ce qui est servi, le libellé si.
         """
-        keys = list(self.SERIES.keys())
+        keys = list(self.CORE_SERIES.keys())
         results = await asyncio.gather(
             *(self.get_series_history(self.SERIES[k]) for k in keys),
             return_exceptions=True,
@@ -382,3 +443,196 @@ class FredClient:
                 indicator["label"] = self.LABELS[key]
             dashboard[key.lower()] = indicator
         return dashboard
+
+    # --- Macro étendue ------------------------------------------------------
+
+    async def _history_for_key(self, key: str) -> list[tuple[date, float]] | None:
+        """Historique d'une clé du registre, au TTL de sa fréquence mesurée."""
+        spec = mx.spec_for(key)
+        ttl_key = mx.ttl_key_for(spec) if spec else "macro"
+        return await self.get_series_history(self.SERIES[key], ttl_key=ttl_key)
+
+    async def get_extended_group(self, group: str) -> dict[str, Any]:
+        """Un groupe de `/macro/us/extended` : indicateurs enrichis + statut.
+
+        Une série en panne sort à `null` sans faire tomber le groupe. Le
+        groupe `liquidity` porte en plus `net_liquidity`, calculée sur des
+        mercredis alignés (cf. `macro_extended.compute_net_liquidity`).
+        """
+        keys = mx.GROUPS[group]
+        results = await asyncio.gather(
+            *(self._history_for_key(k) for k in keys), return_exceptions=True
+        )
+        indicators: dict[str, Any] = {}
+        histories: dict[str, list[tuple[date, float]]] = {}
+        for key, res in zip(keys, results):
+            if isinstance(res, BaseException) or not res:
+                indicators[key.lower()] = None
+                continue
+            histories[key] = res
+            spec = mx.spec_for(key)
+            indicator = mx.build_group_indicator(res, spec)  # type: ignore[arg-type]
+            if indicator is not None:
+                indicator["label"] = self.LABELS[key]
+            indicators[key.lower()] = indicator
+
+        if group == "liquidity":
+            indicators["net_liquidity"] = self._net_liquidity_from(histories)
+        return {
+            "label": mx.GROUP_LABELS[group],
+            "status": mx.group_status(indicators),
+            "indicators": indicators,
+        }
+
+    @staticmethod
+    def _net_liquidity_from(
+        histories: dict[str, list[tuple[date, float]]],
+    ) -> dict[str, Any] | None:
+        parts = [
+            histories.get("FED_BALANCE_SHEET"),
+            histories.get("TGA_WEDNESDAY"),
+            histories.get("RRP_ON"),
+        ]
+        if any(not p for p in parts):
+            return None
+        points, skipped = mx.compute_net_liquidity(*parts)  # type: ignore[arg-type]
+        if not points:
+            return None
+        return mx.build_net_liquidity_indicator(points, skipped)
+
+    async def get_net_liquidity(
+        self, observation_start: date
+    ) -> dict[str, Any] | None:
+        """Série longue de liquidité nette depuis `observation_start`.
+
+        Trois appels (un par composante), chacun caché sous sa propre clé.
+        `None` si une composante manque : une soustraction à deux termes
+        n'est pas une liquidité nette.
+        """
+        parts = [
+            ("FED_BALANCE_SHEET", "macro_weekly"),
+            ("TGA_WEDNESDAY", "macro_weekly"),
+            ("RRP_ON", "macro"),
+        ]
+        results = await asyncio.gather(
+            *(
+                self.get_series_history(
+                    self.SERIES[key],
+                    last_n=FRED_MAX_LIMIT,
+                    ttl_key=ttl,
+                    observation_start=observation_start,
+                )
+                for key, ttl in parts
+            ),
+            return_exceptions=True,
+        )
+        if any(isinstance(r, BaseException) or not r for r in results):
+            return None
+        points, skipped = mx.compute_net_liquidity(*results)  # type: ignore[arg-type]
+        return {
+            "label": "Liquidité nette de la Fed (bilan - TGA - ON RRP)",
+            "unit": mx.NET_LIQUIDITY_UNIT,
+            "frequency": "weekly",
+            "method": mx.NET_LIQUIDITY_METHOD,
+            "component_series": dict(mx.NET_LIQUIDITY_SERIES),
+            "observation_start": observation_start.isoformat(),
+            "count": len(points),
+            "dates_skipped": skipped,
+            "points": points,
+        }
+
+    async def get_curve(self, requested: date | None = None) -> dict[str, Any] | None:
+        """Courbe des taux à une date (défaut : dernière séance) et comparaisons.
+
+        Sans date, lit les mêmes entrées de cache que le groupe `rates` (400
+        points). Avec une date, lit une fenêtre bornée [date - 13 mois, date]
+        pour chaque maturité — 14 appels à froid, chacun caché.
+        """
+        tenors = (*mx.CURVE_TENORS, *mx.REAL_CURVE_TENORS)
+        keys = [k for _, k, _ in tenors]
+        if requested is None:
+            coros = [self._history_for_key(k) for k in keys]
+        else:
+            start = shift_months(requested, 13)
+            coros = [
+                self.get_series_history(
+                    self.SERIES[k],
+                    last_n=FRED_MAX_LIMIT,
+                    observation_start=start,
+                    observation_end=requested,
+                )
+                for k in keys
+            ]
+        results = await asyncio.gather(*coros, return_exceptions=True)
+        histories = {
+            k: r
+            for k, r in zip(keys, results)
+            if not isinstance(r, BaseException) and r
+        }
+        curve = mx.build_curve(histories, requested)
+        if curve is not None:
+            curve["series"] = {
+                "nominal": {t: self.SERIES[k] for t, k, _ in mx.CURVE_TENORS},
+                "real": {t: self.SERIES[k] for t, k, _ in mx.REAL_CURVE_TENORS},
+            }
+        return curve
+
+    async def get_release_dates(
+        self, start: date, end: date
+    ) -> dict[str, Any] | None:
+        """Dates de publication FRED entre `start` et `end`, TOUTES releases.
+
+        `releases/dates` avec `include_release_dates_with_no_data=true` : sans
+        ce drapeau, FRED exclut précisément les dates FUTURES. La fenêtre passe
+        par `realtime_start`/`realtime_end`. Pagination par 1 000 lignes,
+        plafonnée à `CALENDAR_MAX_PAGES` ; au-delà, `truncated` le dit.
+
+        `None` sur panne (doctrine du client).
+        """
+        rows: list[dict[str, Any]] = []
+        total: int | None = None
+        for page in range(mx.CALENDAR_MAX_PAGES):
+            params: dict[str, Any] = {
+                "realtime_start": start.isoformat(),
+                "realtime_end": end.isoformat(),
+                "include_release_dates_with_no_data": "true",
+                "order_by": "release_date",
+                "sort_order": "asc",
+                "limit": mx.CALENDAR_PAGE_SIZE,
+                "offset": page * mx.CALENDAR_PAGE_SIZE,
+            }
+            cache_id = ":".join(
+                [EXTENDED_CACHE_VERSION, start.isoformat(), end.isoformat(), str(page)]
+            )
+            try:
+                payload = await self._get(
+                    "/releases/dates",
+                    params,
+                    "release_dates",
+                    cache_id,
+                    "macro_calendar",
+                )
+            except (SourceUnavailableError, RateLimitError, FredParameterError) as e:
+                logger.warning(
+                    "fred releases/dates failed: %s: %s", type(e).__name__, e
+                )
+                return None
+            except Exception as e:  # noqa: BLE001
+                logger.warning(
+                    "fred releases/dates unexpected: %s: %s",
+                    type(e).__name__,
+                    str(e) or repr(e),
+                )
+                return None
+            if not isinstance(payload, dict):
+                return None
+            batch = [b for b in (payload.get("release_dates") or []) if isinstance(b, dict)]
+            rows.extend(batch)
+            try:
+                total = int(payload.get("count"))
+            except (TypeError, ValueError):
+                total = None
+            if total is None or len(rows) >= total or not batch:
+                break
+        truncated = total is not None and len(rows) < total
+        return {"rows": rows, "count": total, "truncated": truncated}

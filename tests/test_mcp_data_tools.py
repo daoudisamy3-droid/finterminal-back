@@ -32,7 +32,9 @@ def tools() -> dict:
 def test_exactly_eighteen_tools_are_registered(tools: dict):
     """15 à l'origine, 17 avec `portfolio_history` et `portfolio_benchmark`,
     18 avec `portfolio_dca`, 20 avec `watchlist` et `watchlist_metrics`, 21 avec
-    `watchlist_calendar`, 22 avec `portfolio_performance`.
+    `watchlist_calendar`, 22 avec `portfolio_performance`, 27 avec les cinq
+    outils de la macro étendue (`macro_us_extended`, `macro_us_curve`,
+    `macro_us_net_liquidity`, `macro_calendar`, `cftc_positioning`).
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
@@ -40,8 +42,9 @@ def test_exactly_eighteen_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 22
+    assert len(tools) == 27
     assert "portfolio_performance" in tools
+    assert "cftc_positioning" in tools
 
 
 def test_the_v1_scope_is_complete_at_forty_six_tools():
@@ -69,8 +72,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 52
-    assert len(set(names)) == 52, "deux outils portent le même nom"
+    assert len(names) == 57
+    assert len(set(names)) == 57, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():
@@ -390,3 +393,140 @@ def test_performance_description_says_the_value_curve_is_not_a_return(tools: dic
     for needle in ("CORRIGÉS DES FLUX", "portfolio_history", "insufficient_history", "€STR", "money_weighted"):
         assert needle in text, needle
     assert tools["portfolio_performance"].inputSchema.get("properties", {}) == {}
+
+
+# --- Macro étendue ------------------------------------------------------------
+
+
+def test_the_extended_enums_match_their_source_of_truth(tools: dict):
+    """Groupes et contrats recopiés en `Literal` : comparés à la source."""
+    from app.mcp_tools_data import CotContract, MacroGroup
+    from app.services.cot_positioning import CONTRACT_KEYS
+    from app.services.macro_extended import GROUP_IDS
+
+    assert tuple(MacroGroup.__args__) == GROUP_IDS
+    assert tuple(CotContract.__args__) == CONTRACT_KEYS
+    groups = tools["macro_us_extended"].inputSchema["properties"]["groups"]
+    contracts = tools["cftc_positioning"].inputSchema["properties"]["contracts"]
+    assert groups["items"]["enum"] == list(GROUP_IDS)
+    assert contracts["anyOf"][0]["items"]["enum"] == list(CONTRACT_KEYS)
+
+
+def test_the_extended_tools_take_only_optional_arguments(tools: dict):
+    for name in (
+        "macro_us_curve", "macro_us_net_liquidity",
+        "macro_calendar", "cftc_positioning",
+    ):
+        assert tools[name].inputSchema.get("required", []) == [], name
+
+
+def test_the_extended_tool_requires_one_to_three_groups(tools: dict):
+    """Mesuré : les 7 groupes à froid attendent 28,7 s, le relais coupe à 30 s."""
+    schema = tools["macro_us_extended"].inputSchema
+    assert schema["required"] == ["groups"]
+    groups = schema["properties"]["groups"]
+    assert groups["minItems"] == 1 and groups["maxItems"] == 3
+
+
+def test_the_extended_description_states_its_guarantees(tools: dict):
+    text = tools["macro_us_extended"].description
+    for needle in (
+        "{source, data, cached}", "MERCREDIS ALIGNÉS", "MILLIONS", "WTREGEN",
+        "3 ANS", "licence ICE", "semaine (dernier point)", "OBLIGATOIRE", "28,7 s",
+        "unavailable",
+    ):
+        assert needle in text, needle
+
+
+def test_the_series_tool_warns_about_the_ice_history_limit(tools: dict):
+    text = tools["macro_us_series"].description
+    assert "3 ANS" in text and "licence ICE" in text and "72 clés" in text
+
+
+def test_the_curve_description_says_the_dates_are_aligned(tools: dict):
+    text = tools["macro_us_curve"].description
+    for needle in ("DATES ALIGNÉES", "missing_tenors", "1m_ago", "1y_ago", "422"):
+        assert needle in text, needle
+
+
+def test_the_net_liquidity_description_names_its_floor(tools: dict):
+    text = tools["macro_us_net_liquidity"].description
+    assert "2014-01-01" in text and "MILLIONS" in text and "dates_skipped" in text
+
+
+def test_the_calendar_description_says_what_it_does_not_serve(tools: dict):
+    text = tools["macro_calendar"].description
+    assert "AUCUNE HEURE" in text and "FOMC" in text and "truncated" in text
+
+
+def test_the_cot_description_names_the_report_per_contract_and_no_verdict(tools: dict):
+    text = tools["cftc_positioning"].description
+    for needle in (
+        "UN RAPPORT PAR CONTRAT", "managed_money", "leveraged_funds",
+        "MARDI", "vendredi", "percentile_3y", "pas un signal", "sans verdict",
+    ):
+        assert needle in text, needle
+
+
+def test_the_extended_tools_forward_only_what_is_given(monkeypatch):
+    import app.mcp_tools_data as module
+
+    calls: list[tuple] = []
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-extended")
+    register(server)
+
+    asyncio.run(server.call_tool("macro_us_extended", {"groups": ["credit", "stress"]}))
+    asyncio.run(server.call_tool("macro_us_curve", {}))
+    asyncio.run(server.call_tool("macro_us_curve", {"date": "2026-03-13"}))
+    asyncio.run(server.call_tool("macro_us_net_liquidity", {}))
+    asyncio.run(server.call_tool("macro_calendar", {"days": 45}))
+    asyncio.run(server.call_tool("cftc_positioning", {"contracts": ["CL", "GC"]}))
+    asyncio.run(server.call_tool("cftc_positioning", {}))
+
+    assert calls == [
+        ("/api/v1/macro/us/extended", {"groups": "credit,stress"}),
+        ("/api/v1/macro/us/curve", None),
+        ("/api/v1/macro/us/curve", {"date": "2026-03-13"}),
+        ("/api/v1/macro/us/net-liquidity", None),
+        ("/api/v1/macro/us/calendar", {"days": 45}),
+        ("/api/v1/macro/cftc/positioning", {"contracts": "CL,GC"}),
+        ("/api/v1/macro/cftc/positioning", None),
+    ]
+
+
+def test_the_extended_tools_reach_real_routes():
+    """Chaque outil relaie vers une route qui existe : pas d'outil orphelin."""
+    from app.main import app
+
+    paths = {getattr(r, "path", None) for r in app.routes}
+    for path in (
+        "/api/v1/macro/us/extended", "/api/v1/macro/us/curve",
+        "/api/v1/macro/us/net-liquidity", "/api/v1/macro/us/calendar",
+        "/api/v1/macro/cftc/positioning",
+    ):
+        assert path in paths, path
+
+
+def test_the_extended_tool_refuses_four_groups_before_calling(monkeypatch):
+    import app.mcp_tools_data as module
+    from mcp.server.fastmcp.exceptions import ToolError
+
+    calls: list = []
+
+    async def fake_relay(*args, **kwargs):
+        calls.append(args)
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-extended-bounds")
+    register(server)
+    for bad in ([], ["rates", "credit", "cycle", "stress"], ["bogus"]):
+        with pytest.raises(ToolError):
+            asyncio.run(server.call_tool("macro_us_extended", {"groups": bad}))
+    assert calls == []

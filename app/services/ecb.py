@@ -44,8 +44,10 @@ _SERIES_CACHE_VERSION = "v2"
 
 # Version du tableau de bord caché par la route (`/macro/eu/dashboard`). `v2` :
 # `ecb_main_rate` sert la DFR, `ecb_mrr` apparaît, chaque indicateur porte
-# `series_id` et `label`.
-DASHBOARD_CACHE_VERSION = "v2"
+# `series_id` et `label`. `v3` : `hicp` change de série (flux `ICP` figé à
+# 2025-12 -> flux `HICP`, vivant) ; sans bump, un tableau de bord caché
+# servirait encore l'inflation de décembre 2025.
+DASHBOARD_CACHE_VERSION = "v3"
 
 _ECB_BASE_URL = "https://data-api.ecb.europa.eu/service/data"
 
@@ -73,8 +75,13 @@ class EcbClient:
         # Taux des opérations principales de refinancement (MRR), conservé en
         # second : plafond du corridor, DFR + 15 pb depuis septembre 2024.
         "ECB_MRR": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
-        # Inflation zone euro HICP (Harmonized Index of Consumer Prices)
-        "HICP": "ICP.M.U2.N.000000.4.ANR",
+        # Inflation zone euro (IPCH), glissement annuel. Flux `HICP` depuis
+        # le 2026-09-17 : TOUT le flux `ICP` (`ICP.M.U2.N.000000.4.ANR` et
+        # ses 34 voisines) s'arrête à 2025-12, mesuré. Le flux `HICP` (DSD
+        # `ECB_ICP3`) porte la même mesure, rebasée, jusqu'à 2026-08
+        # (3,2 %), depuis 1991-01. Sur les 348 mois communs, 25 diffèrent
+        # d'un dixième de point (révisions du rebasage), aucun de plus.
+        "HICP": "HICP.M.U2.N.000000.4D0.ANR",
         # PIB zone euro (Quarterly GDP, growth rate)
         "GDP_EUR": "MNA.Q.Y.I9.W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.LR.GY",
         # Chômage zone euro
@@ -90,7 +97,7 @@ class EcbClient:
     LABELS: dict[str, str] = {
         "ECB_MAIN_RATE": "Taux directeur BCE : facilité de dépôt (DFR)",
         "ECB_MRR": "Taux des opérations principales de refinancement BCE (MRR)",
-        "HICP": "Inflation zone euro (IPCH), glissement annuel",
+        "HICP": "Inflation zone euro (IPCH), glissement annuel (flux HICP d'Eurostat)",
         "GDP_EUR": "Croissance du PIB réel zone euro, glissement annuel",
         "UNEMPLOYMENT_EUR": "Taux de chômage zone euro",
         "EURIBOR_3M": "Euribor 3 mois (moyenne mensuelle)",

@@ -161,7 +161,7 @@ def test_series_cache_keys_carry_a_version_and_the_sdmx_id():
     assert len(cache.keys) == 3
     for key in cache.keys:
         assert ":V2:ECB_MAIN_RATE:FM.D.U2.EUR.4F.KR.DFR.LEV" in key
-    assert ecb_module.DASHBOARD_CACHE_VERSION == "v2"
+    assert ecb_module.DASHBOARD_CACHE_VERSION == "v3"
 
 
 # --- Historique long : startPeriod -------------------------------------------
@@ -217,3 +217,30 @@ def test_observation_cache_key_carries_the_start_period():
     assert len(set(cache.keys)) == 2
     assert cache.keys[0].endswith(":-:2000-01-01")
     assert cache.keys[1].endswith(":120:-")
+
+
+# --- HICP : flux vivant ---------------------------------------------------------
+
+
+def test_hicp_reads_the_live_hicp_flow_not_the_frozen_icp_one():
+    """Mesuré le 2026-09-17 : tout `ICP.M.*.ANR` s'arrête à 2025-12.
+
+    `HICP.M.U2.N.000000.4D0.ANR` porte la même mesure jusqu'à 2026-08
+    (3,2 %). Le flux est lu sur le premier segment : l'URL doit viser
+    `/HICP/M.U2.N.000000.4D0.ANR`.
+    """
+    assert EcbClient.SERIES["HICP"] == "HICP.M.U2.N.000000.4D0.ANR"
+    assert EcbClient._split_series(EcbClient.SERIES["HICP"]) == (
+        "HICP",
+        "M.U2.N.000000.4D0.ANR",
+    )
+    seen: list[httpx.Request] = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(200, json=_sdmx_response([("2026-08", 3.2)]))
+
+    c = _client(handler)
+    latest = _run(c.get_series_latest("HICP"))
+    assert latest == {"value": 3.2, "date": "2026-08"}
+    assert seen[0].url.path.endswith("/service/data/HICP/M.U2.N.000000.4D0.ANR")

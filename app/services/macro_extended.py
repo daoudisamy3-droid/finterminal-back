@@ -1,0 +1,586 @@
+"""Macro étendue : registre des séries FRED, groupes, et calculs purs.
+
+Logique pure, sans réseau : le client FRED (`app/services/fred.py`) va
+chercher, ce module décide quoi servir et comment. Décision :
+`docs/macro-extended.md`. Mesures datées de chaque série :
+`docs/phase0/macro-extended.md`.
+
+Quatre choses vivent ici :
+
+1. **`EXTENDED_SERIES`** — une ligne par série ajoutée, avec son identifiant
+   FRED, son libellé servi, son unité et sa fréquence MESURÉES sur la fiche
+   FRED (2026-09-17), son groupe et sa nature (taux ou niveau). Le client FRED
+   en dérive `SERIES` et `LABELS` : une seule source de vérité.
+2. **`GROUPS`** — sept groupes servis par `/macro/us/extended`, chacun
+   cohérent avec le tableau de bord historique (valeur, date, deltas 3/6/12
+   mois, historique court).
+3. **La liquidité nette** — `WALCL − WDTGAL − RRPONTSYD`, calculée SUR DES
+   DATES ALIGNÉES et dans UNE unité. Les trois séries n'ont ni la même
+   fréquence ni la même unité (millions contre milliards) : les soustraire
+   telles quelles serait faux de trois ordres de grandeur.
+4. **La courbe à une date** et **le calendrier de publications**.
+
+Séries écartées, et pourquoi (mesuré) :
+
+- `USSLIND` — arrêtée : dernier point 2020-02, fiche mise à jour le
+  2020-04-14. Remplacée par l'indicateur avancé OCDE `USALOLITOAASTSAM`.
+- `GDPNOW` — une estimation de modèle d'un trimestre non encore publié,
+  donc une PRÉVISION. La doctrine (`debrief_roadmap.md`, cat. 10) écarte les
+  prévisions : le dépôt sert des mesures datées.
+- `DFF` — doublon de `EFFR` avec les week-ends remplis par report du
+  vendredi. `EFFR` (NY Fed) porte les mêmes valeurs aux jours ouvrés, sur les
+  mêmes dates que `SOFR` : les deux se comparent sans alignement.
+- `WTREGEN` n'entre PAS dans la liquidité nette : c'est une MOYENNE
+  hebdomadaire, alors que `WALCL` est un niveau du mercredi. `WDTGAL` est le
+  niveau du mercredi du même compte. Mesuré sur 294 semaines : écart médian de
+  23 Md$ entre les deux variantes, 216 Md$ au pire. `WTREGEN` reste servie
+  comme série.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import Any, Iterable
+
+from app.services.macro_enrichment import (
+    build_enriched_indicator,
+    find_value_at_or_before,
+    shift_months,
+)
+
+# --- Fréquences et TTL ----------------------------------------------------
+
+# Fréquence MESURÉE sur la fiche FRED → clé de `CACHE_TTL`. Le TTL se cale sur
+# la fréquence de CHANGEMENT : une série quotidienne change chaque jour ouvré,
+# une série hebdomadaire une fois par semaine (H.4.1 le jeudi 16:30 ET), une
+# série mensuelle ou trimestrielle une fois par mois au plus.
+FREQUENCY_TTL_KEY: dict[str, str] = {
+    "daily": "macro",  # 6 h
+    "weekly": "macro_weekly",  # 12 h
+    "monthly": "macro_monthly",  # 24 h
+    "quarterly": "macro_monthly",  # 24 h
+}
+
+# Pour l'historique court des séries quotidiennes : un point par semaine (le
+# dernier de la semaine). 250 points quotidiens × 18 séries du groupe « taux »
+# pèseraient ~190 Ko, au bord du plafond MCP de 200 Ko ; 53 points par série
+# gardent la forme de la courbe annuelle.
+DAILY_HISTORY_SAMPLING = "weekly_last"
+
+
+@dataclass(frozen=True)
+class SeriesSpec:
+    """Une série FRED du registre étendu."""
+
+    series_id: str
+    label: str
+    unit: str
+    frequency: str  # daily | weekly | monthly | quarterly
+    group: str
+    # Taux, spread, pourcentage, indicateur 0/1 : la variation se lit en
+    # points, jamais en pourcentage d'un pourcentage.
+    rate_like: bool
+    note: str | None = None
+
+
+# Avertissement de licence, servi avec chaque série ICE BofA. Mesuré le
+# 2026-09-17 : l'export FRED de ces séries commence au 2023-09-18, quelle que
+# soit la date de début demandée.
+ICE_LICENSE_NOTE = (
+    "Série ICE BofA : depuis avril 2026, FRED ne diffuse que 3 ans "
+    "d'historique (licence ICE). Premier point mesuré : 2023-09-18."
+)
+
+EXTENDED_SERIES: dict[str, SeriesSpec] = {
+    # --- Courbe nominale ---------------------------------------------------
+    "TREASURY_1M": SeriesSpec("DGS1MO", "Rendement du Trésor US à 1 mois", "percent", "daily", "rates", True),
+    "TREASURY_3M": SeriesSpec("DGS3MO", "Rendement du Trésor US à 3 mois", "percent", "daily", "rates", True),
+    "TREASURY_6M": SeriesSpec("DGS6MO", "Rendement du Trésor US à 6 mois", "percent", "daily", "rates", True),
+    "TREASURY_1Y": SeriesSpec("DGS1", "Rendement du Trésor US à 1 an", "percent", "daily", "rates", True),
+    "TREASURY_3Y": SeriesSpec("DGS3", "Rendement du Trésor US à 3 ans", "percent", "daily", "rates", True),
+    "TREASURY_5Y": SeriesSpec("DGS5", "Rendement du Trésor US à 5 ans", "percent", "daily", "rates", True),
+    "TREASURY_7Y": SeriesSpec("DGS7", "Rendement du Trésor US à 7 ans", "percent", "daily", "rates", True),
+    "TREASURY_20Y": SeriesSpec("DGS20", "Rendement du Trésor US à 20 ans", "percent", "daily", "rates", True),
+    "SPREAD_10Y_3M": SeriesSpec("T10Y3M", "Écart de rendement Trésor US 10 ans - 3 mois", "percent", "daily", "rates", True),
+    # --- Taux directeurs quotidiens -----------------------------------------
+    "EFFR": SeriesSpec("EFFR", "Taux effectif des fonds fédéraux (quotidien, NY Fed)", "percent", "daily", "rates", True),
+    "SOFR": SeriesSpec("SOFR", "SOFR, taux au jour le jour garanti (NY Fed)", "percent", "daily", "rates", True),
+    "IORB": SeriesSpec("IORB", "Taux de rémunération des réserves (IORB)", "percent", "daily", "rates", True),
+    "FED_TARGET_UPPER": SeriesSpec("DFEDTARU", "Fourchette cible des Fed funds : borne haute", "percent", "daily", "rates", True),
+    "FED_TARGET_LOWER": SeriesSpec("DFEDTARL", "Fourchette cible des Fed funds : borne basse", "percent", "daily", "rates", True),
+    # --- Taux réels et inflation anticipée -----------------------------------
+    "TIPS_5Y": SeriesSpec("DFII5", "Taux réel 5 ans (TIPS)", "percent", "daily", "real_rates", True),
+    "TIPS_10Y": SeriesSpec("DFII10", "Taux réel 10 ans (TIPS)", "percent", "daily", "real_rates", True),
+    "TIPS_30Y": SeriesSpec("DFII30", "Taux réel 30 ans (TIPS)", "percent", "daily", "real_rates", True),
+    "BREAKEVEN_5Y": SeriesSpec("T5YIE", "Point mort d'inflation 5 ans", "percent", "daily", "real_rates", True),
+    "BREAKEVEN_10Y": SeriesSpec("T10YIE", "Point mort d'inflation 10 ans", "percent", "daily", "real_rates", True),
+    "FORWARD_INFLATION_5Y5Y": SeriesSpec("T5YIFR", "Inflation anticipée 5 ans dans 5 ans (5y5y)", "percent", "daily", "real_rates", True),
+    # --- Crédit ----------------------------------------------------------------
+    "IG_OAS": SeriesSpec("BAMLC0A0CM", "Spread ICE BofA US Corporate investment grade (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "BBB_OAS": SeriesSpec("BAMLC0A4CBBB", "Spread ICE BofA US Corporate BBB (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "CCC_OAS": SeriesSpec("BAMLH0A3HYC", "Spread ICE BofA US High Yield CCC et moins (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "EM_CORP_OAS": SeriesSpec("BAMLEMCBPIOAS", "Spread ICE BofA Emerging Markets Corporate Plus (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "EURO_HY_OAS": SeriesSpec("BAMLHE00EHYIOAS", "Spread ICE BofA Euro High Yield (OAS)", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+    "MOODYS_BAA": SeriesSpec("DBAA", "Rendement des obligations Moody's Baa", "percent", "daily", "credit", True),
+    "MOODYS_AAA": SeriesSpec("DAAA", "Rendement des obligations Moody's Aaa", "percent", "daily", "credit", True),
+    "BAA_SPREAD_10Y": SeriesSpec("BAA10Y", "Écart Moody's Baa - Trésor 10 ans", "percent", "daily", "credit", True),
+    "AAA_SPREAD_10Y": SeriesSpec("AAA10Y", "Écart Moody's Aaa - Trésor 10 ans", "percent", "daily", "credit", True),
+    "SLOOS_CI_LARGE": SeriesSpec("DRTSCILM", "SLOOS : banques durcissant le crédit aux grandes et moyennes entreprises (solde net)", "percent", "quarterly", "credit", True),
+    "SLOOS_CI_SMALL": SeriesSpec("DRTSCIS", "SLOOS : banques durcissant le crédit aux petites entreprises (solde net)", "percent", "quarterly", "credit", True),
+    # --- Liquidité Fed -----------------------------------------------------------
+    "FED_BALANCE_SHEET": SeriesSpec("WALCL", "Bilan de la Fed, total de l'actif (niveau du mercredi)", "millions_usd", "weekly", "liquidity", False),
+    "TGA_WEDNESDAY": SeriesSpec("WDTGAL", "Compte du Trésor à la Fed, TGA (niveau du mercredi)", "millions_usd", "weekly", "liquidity", False),
+    "TGA_WEEKLY_AVG": SeriesSpec("WTREGEN", "Compte du Trésor à la Fed, TGA (moyenne de la semaine)", "millions_usd", "weekly", "liquidity", False),
+    "RRP_ON": SeriesSpec("RRPONTSYD", "Prises en pension inversées au jour le jour de la Fed (ON RRP)", "billions_usd", "daily", "liquidity", False),
+    "RESERVES": SeriesSpec("WRESBAL", "Réserves des banques à la Fed (moyenne de la semaine)", "millions_usd", "weekly", "liquidity", False),
+    # --- Cycle et récession ---------------------------------------------------
+    "SAHM_RULE": SeriesSpec("SAHMREALTIME", "Règle de Sahm en temps réel", "percentage_points", "monthly", "cycle", True),
+    "RECESSION_PROBABILITY": SeriesSpec("RECPROUSM156N", "Probabilité de récession lissée (Chauvet-Piger)", "percent", "monthly", "cycle", True),
+    "NBER_RECESSION": SeriesSpec("USREC", "Indicateur de récession NBER (1 = récession)", "binary", "monthly", "cycle", True),
+    "INITIAL_CLAIMS": SeriesSpec("ICSA", "Inscriptions hebdomadaires au chômage", "persons", "weekly", "cycle", False),
+    "CONTINUING_CLAIMS": SeriesSpec("CCSA", "Demandeurs d'allocations chômage en cours", "persons", "weekly", "cycle", False),
+    "NONFARM_PAYROLLS": SeriesSpec("PAYEMS", "Emplois salariés non agricoles", "thousands_persons", "monthly", "cycle", False),
+    "JOB_OPENINGS": SeriesSpec("JTSJOL", "Offres d'emploi (JOLTS)", "thousands", "monthly", "cycle", False),
+    "QUITS_RATE": SeriesSpec("JTSQUR", "Taux de démissions (JOLTS)", "percent", "monthly", "cycle", True),
+    "INDUSTRIAL_PRODUCTION": SeriesSpec("INDPRO", "Production industrielle (indice 2017 = 100)", "index", "monthly", "cycle", False),
+    "CAPACITY_UTILIZATION": SeriesSpec("TCU", "Taux d'utilisation des capacités", "percent", "monthly", "cycle", True),
+    "CORE_CAPEX_ORDERS": SeriesSpec("NEWORDER", "Commandes de biens d'équipement hors défense et aéronautique", "millions_usd", "monthly", "cycle", False),
+    "CONSUMER_SENTIMENT": SeriesSpec("UMCSENT", "Confiance des consommateurs, Université du Michigan", "index", "monthly", "cycle", False),
+    "OECD_LEADING_INDICATOR": SeriesSpec("USALOLITOAASTSAM", "Indicateur composite avancé OCDE, États-Unis (amplitude ajustée)", "index", "monthly", "cycle", False),
+    # --- Stress financier -------------------------------------------------------
+    "NFCI": SeriesSpec("NFCI", "Conditions financières nationales, Fed de Chicago (NFCI)", "index", "weekly", "stress", True),
+    "ANFCI": SeriesSpec("ANFCI", "Conditions financières ajustées, Fed de Chicago (ANFCI)", "index", "weekly", "stress", True),
+    "STLFSI": SeriesSpec("STLFSI4", "Indice de stress financier, Fed de Saint-Louis", "index", "weekly", "stress", True),
+    "VIX": SeriesSpec("VIXCLS", "VIX, volatilité implicite du S&P 500 (clôture)", "index", "daily", "stress", True),
+    # --- Matières premières (prix spot officiels) -------------------------------
+    "WTI_SPOT": SeriesSpec("DCOILWTICO", "Pétrole WTI, spot Cushing", "usd_per_barrel", "daily", "commodities", False),
+    "BRENT_SPOT": SeriesSpec("DCOILBRENTEU", "Pétrole Brent, spot Europe", "usd_per_barrel", "daily", "commodities", False),
+    "HENRY_HUB_SPOT": SeriesSpec("DHHNGSP", "Gaz naturel Henry Hub, spot", "usd_per_mmbtu", "daily", "commodities", False),
+    "COPPER_PRICE": SeriesSpec("PCOPPUSDM", "Cuivre, prix mondial (moyenne mensuelle, FMI)", "usd_per_metric_ton", "monthly", "commodities", False),
+    "IRON_ORE_PRICE": SeriesSpec("PIORECRUSDM", "Minerai de fer, prix mondial (moyenne mensuelle, FMI)", "usd_per_metric_ton", "monthly", "commodities", False),
+}
+
+# Métadonnées des clés HISTORIQUES qui entrent aussi dans un groupe étendu.
+# Leur identifiant et leur libellé restent dans `FredClient` ; seuls unité,
+# fréquence et note sont décrits ici.
+CORE_IN_GROUPS: dict[str, SeriesSpec] = {
+    "TREASURY_2Y": SeriesSpec("DGS2", "", "percent", "daily", "rates", True),
+    "TREASURY_10Y": SeriesSpec("DGS10", "", "percent", "daily", "rates", True),
+    "TREASURY_30Y": SeriesSpec("DGS30", "", "percent", "daily", "rates", True),
+    "SPREAD_10Y_2Y": SeriesSpec("T10Y2Y", "", "percent", "daily", "rates", True),
+    "HIGH_YIELD_SPREAD": SeriesSpec("BAMLH0A0HYM2", "", "percent", "daily", "credit", True, ICE_LICENSE_NOTE),
+}
+
+GROUP_LABELS: dict[str, str] = {
+    "rates": "Courbe des taux et taux directeurs",
+    "real_rates": "Taux réels et inflation anticipée",
+    "credit": "Crédit",
+    "liquidity": "Liquidité de la Fed",
+    "cycle": "Cycle et récession",
+    "stress": "Stress financier",
+    "commodities": "Matières premières (prix spot officiels)",
+}
+
+# Ordre de service des clés dans chaque groupe : la courbe dans l'ordre des
+# maturités, puis les écarts, puis les taux directeurs.
+GROUPS: dict[str, tuple[str, ...]] = {
+    "rates": (
+        "TREASURY_1M", "TREASURY_3M", "TREASURY_6M", "TREASURY_1Y",
+        "TREASURY_2Y", "TREASURY_3Y", "TREASURY_5Y", "TREASURY_7Y",
+        "TREASURY_10Y", "TREASURY_20Y", "TREASURY_30Y",
+        "SPREAD_10Y_2Y", "SPREAD_10Y_3M",
+        "EFFR", "SOFR", "IORB", "FED_TARGET_UPPER", "FED_TARGET_LOWER",
+    ),
+    "real_rates": (
+        "TIPS_5Y", "TIPS_10Y", "TIPS_30Y",
+        "BREAKEVEN_5Y", "BREAKEVEN_10Y", "FORWARD_INFLATION_5Y5Y",
+    ),
+    "credit": (
+        "IG_OAS", "BBB_OAS", "HIGH_YIELD_SPREAD", "CCC_OAS", "EM_CORP_OAS",
+        "EURO_HY_OAS", "MOODYS_AAA", "MOODYS_BAA", "AAA_SPREAD_10Y",
+        "BAA_SPREAD_10Y", "SLOOS_CI_LARGE", "SLOOS_CI_SMALL",
+    ),
+    "liquidity": (
+        "FED_BALANCE_SHEET", "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "RRP_ON",
+        "RESERVES",
+    ),
+    "cycle": (
+        "SAHM_RULE", "RECESSION_PROBABILITY", "NBER_RECESSION",
+        "INITIAL_CLAIMS", "CONTINUING_CLAIMS", "NONFARM_PAYROLLS",
+        "JOB_OPENINGS", "QUITS_RATE", "INDUSTRIAL_PRODUCTION",
+        "CAPACITY_UTILIZATION", "CORE_CAPEX_ORDERS", "CONSUMER_SENTIMENT",
+        "OECD_LEADING_INDICATOR",
+    ),
+    "stress": ("NFCI", "ANFCI", "STLFSI", "VIX"),
+    "commodities": (
+        "WTI_SPOT", "BRENT_SPOT", "HENRY_HUB_SPOT", "COPPER_PRICE",
+        "IRON_ORE_PRICE",
+    ),
+}
+
+GROUP_IDS: tuple[str, ...] = tuple(GROUPS)
+
+
+def spec_for(key: str) -> SeriesSpec | None:
+    """Métadonnées d'une clé de groupe (étendue ou historique)."""
+    return EXTENDED_SERIES.get(key) or CORE_IN_GROUPS.get(key)
+
+
+def ttl_key_for(spec: SeriesSpec) -> str:
+    return FREQUENCY_TTL_KEY[spec.frequency]
+
+
+def group_ttl_key(group: str) -> str:
+    """TTL d'un groupe assemblé : celui de sa série la plus rapide.
+
+    Un groupe qui contient une série quotidienne se recalcule toutes les 6 h,
+    même si ses séries mensuelles restent en cache 24 h en dessous.
+    """
+    order = ["macro", "macro_weekly", "macro_monthly"]
+    keys = [ttl_key_for(spec_for(k)) for k in GROUPS[group]]  # type: ignore[arg-type]
+    return min(keys, key=order.index)
+
+
+def sample_weekly_last(
+    points: list[tuple[date, float]],
+) -> list[tuple[date, float]]:
+    """Garde le dernier point de chaque semaine ISO. `points` trié ASC."""
+    out: dict[tuple[int, int], tuple[date, float]] = {}
+    for d, v in points:
+        iso = d.isocalendar()
+        out[(iso[0], iso[1])] = (d, v)
+    return sorted(out.values(), key=lambda x: x[0])
+
+
+def build_group_indicator(
+    history: list[tuple[date, float]], spec: SeriesSpec
+) -> dict[str, Any] | None:
+    """Indicateur enrichi (forme du tableau de bord historique) + métadonnées.
+
+    Même calcul que `/macro/us/dashboard` — valeur, date, valeurs et
+    variations à 3, 6 et 12 mois — avec un historique court échantillonné à la
+    semaine pour les séries quotidiennes (`history_sampling` le dit).
+    """
+    indicator = build_enriched_indicator(history, is_rate_like=spec.rate_like)
+    if indicator is None:
+        return None
+    sampling = "native"
+    if spec.frequency == "daily":
+        sampling = DAILY_HISTORY_SAMPLING
+        cutoff = shift_months(date.fromisoformat(indicator["date"]), 12)
+        recent = [(d, v) for d, v in history if d >= cutoff]
+        indicator["history_12mo"] = [
+            {"date": d.isoformat(), "value": v}
+            for d, v in sample_weekly_last(sorted(recent))
+        ]
+    indicator["series_id"] = spec.series_id
+    indicator["unit"] = spec.unit
+    indicator["frequency"] = spec.frequency
+    indicator["history_sampling"] = sampling
+    if spec.note:
+        indicator["note"] = spec.note
+    return indicator
+
+
+def group_status(indicators: dict[str, Any]) -> str:
+    """`ok` si tout est servi, `unavailable` si rien, `partial` sinon."""
+    served = sum(1 for v in indicators.values() if v is not None)
+    if served == 0:
+        return "unavailable"
+    if served == len(indicators):
+        return "ok"
+    return "partial"
+
+
+# --- Liquidité nette --------------------------------------------------------
+
+NET_LIQUIDITY_SERIES: dict[str, str] = {
+    "balance_sheet": "WALCL",
+    "tga": "WDTGAL",
+    "rrp": "RRPONTSYD",
+}
+NET_LIQUIDITY_UNIT = "millions_usd"
+# RRPONTSYD est publiée en MILLIARDS, WALCL et WDTGAL en MILLIONS (mesuré sur
+# les fiches FRED). Oublier la conversion au 2023-01-04 aurait retranché
+# 2 229,5 M$ au lieu de 2 229 542 M$ : 8 125 579 M$ servis au lieu de
+# 5 898 267 M$, soit 2,23 billions de dollars de trop.
+RRP_BILLIONS_TO_MILLIONS = 1000.0
+# Première date servie par la série longue. Mesuré sur tout l'historique :
+# avant la facilité ON RRP permanente (fin 2013), `RRPONTSYD` n'a de valeur
+# que les jours d'opération — 4 mercredis alignés sur 53 en 2003, 0 de 2004 à
+# 2006, 16 sur 52 en 2013, puis 50 à 53 par an dès 2014. Un « . » y signifie
+# « pas d'opération », que la doctrine `null ≠ 0` interdit de lire comme zéro.
+# Avant 2014, la série serait donc un gruyère : on la refuse en 422.
+NET_LIQUIDITY_MIN_START = date(2014, 1, 1)
+NET_LIQUIDITY_DEFAULT_YEARS = 2
+NET_LIQUIDITY_METHOD = (
+    "WALCL (niveau du mercredi, M$) - WDTGAL (TGA, niveau du mercredi, M$) - "
+    "RRPONTSYD (ON RRP du même mercredi, Md$ convertis en M$). Une semaine sans "
+    "les trois valeurs au MÊME mercredi est écartée, jamais complétée par report."
+)
+
+
+def compute_net_liquidity(
+    balance_sheet: Iterable[tuple[date, float]],
+    tga: Iterable[tuple[date, float]],
+    rrp: Iterable[tuple[date, float]],
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Série de liquidité nette sur les mercredis où les trois valeurs existent.
+
+    Rend `(points, dates_écartées)`. Chaque point porte ses trois composantes
+    en millions de dollars, pour que la soustraction reste vérifiable.
+
+    Aucun report de valeur : mesuré sur 297 mercredis depuis 2021, l'ON RRP
+    manque 3 fois (2024-06-19, 2024-12-25, 2025-01-01, jours fériés). Prendre
+    la valeur de la veille soustrairait une opération d'un autre jour.
+    """
+    tga_by = dict(tga)
+    rrp_by = dict(rrp)
+    points: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    for d, assets in sorted(balance_sheet):
+        t = tga_by.get(d)
+        r = rrp_by.get(d)
+        if t is None or r is None:
+            skipped.append(d.isoformat())
+            continue
+        rrp_m = r * RRP_BILLIONS_TO_MILLIONS
+        points.append(
+            {
+                "date": d.isoformat(),
+                "value": round(assets - t - rrp_m, 3),
+                "balance_sheet": assets,
+                "tga": t,
+                "rrp": round(rrp_m, 3),
+            }
+        )
+    return points, skipped
+
+
+def build_net_liquidity_indicator(
+    points: list[dict[str, Any]], skipped: list[str]
+) -> dict[str, Any] | None:
+    """Indicateur de la forme du tableau de bord, plus composantes et méthode."""
+    history = [(date.fromisoformat(p["date"]), p["value"]) for p in points]
+    indicator = build_enriched_indicator(history, is_rate_like=False)
+    if indicator is None:
+        return None
+    last = points[-1]
+    indicator.update(
+        {
+            "series_id": None,
+            "label": "Liquidité nette de la Fed (bilan - TGA - ON RRP)",
+            "unit": NET_LIQUIDITY_UNIT,
+            "frequency": "weekly",
+            "history_sampling": "native",
+            "components": {
+                "balance_sheet": last["balance_sheet"],
+                "tga": last["tga"],
+                "rrp": last["rrp"],
+            },
+            "component_series": dict(NET_LIQUIDITY_SERIES),
+            "method": NET_LIQUIDITY_METHOD,
+            "dates_skipped": skipped,
+        }
+    )
+    return indicator
+
+
+# --- Courbe à une date --------------------------------------------------------
+
+# Maturité → clé du registre. Ordre croissant.
+CURVE_TENORS: tuple[tuple[str, str, float], ...] = (
+    ("1M", "TREASURY_1M", 1 / 12),
+    ("3M", "TREASURY_3M", 0.25),
+    ("6M", "TREASURY_6M", 0.5),
+    ("1Y", "TREASURY_1Y", 1.0),
+    ("2Y", "TREASURY_2Y", 2.0),
+    ("3Y", "TREASURY_3Y", 3.0),
+    ("5Y", "TREASURY_5Y", 5.0),
+    ("7Y", "TREASURY_7Y", 7.0),
+    ("10Y", "TREASURY_10Y", 10.0),
+    ("20Y", "TREASURY_20Y", 20.0),
+    ("30Y", "TREASURY_30Y", 30.0),
+)
+REAL_CURVE_TENORS: tuple[tuple[str, str, float], ...] = (
+    ("5Y", "TIPS_5Y", 5.0),
+    ("10Y", "TIPS_10Y", 10.0),
+    ("30Y", "TIPS_30Y", 30.0),
+)
+# La date de référence est lue sur le 10 ans : c'est la maturité dont
+# l'historique FRED est continu depuis 1962 (le 20 ans a un trou 1987-1993,
+# le 30 ans 2002-2006, le 1 mois ne commence qu'en 2001).
+CURVE_REFERENCE_KEY = "TREASURY_10Y"
+CURVE_COMPARISONS: tuple[tuple[str, int], ...] = (("1m_ago", 1), ("1y_ago", 12))
+
+
+def _reference_date(
+    reference: list[tuple[date, float]], target: date
+) -> date | None:
+    found = find_value_at_or_before(reference, target)
+    return found[0] if found else None
+
+
+def _curve_at(
+    tenors: tuple[tuple[str, str, float], ...],
+    histories: dict[str, dict[date, float]],
+    on: date,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    points: list[dict[str, Any]] = []
+    missing: list[str] = []
+    for label, key, years in tenors:
+        value = histories.get(key, {}).get(on)
+        if value is None:
+            missing.append(label)
+        points.append({"tenor": label, "years": years, "value": value})
+    return points, missing
+
+
+def build_curve(
+    histories: dict[str, list[tuple[date, float]]],
+    requested: date | None = None,
+) -> dict[str, Any] | None:
+    """Courbe nominale (et réelle) à une date, et aux dates de comparaison.
+
+    Les dates sont ALIGNÉES : chaque courbe est lue à UNE date de séance,
+    prise sur le 10 ans (dernière séance au plus tard à la date visée). Une
+    maturité sans valeur ce jour-là sort à `null` et est nommée dans
+    `missing_tenors` — jamais complétée par la valeur d'un autre jour, qui
+    mélangerait deux séances dans une même courbe.
+    """
+    reference = sorted(histories.get(CURVE_REFERENCE_KEY) or [])
+    if not reference:
+        return None
+    as_of = _reference_date(reference, requested or reference[-1][0])
+    if as_of is None:
+        return None
+    by_key = {k: dict(v) for k, v in histories.items()}
+
+    curves: dict[str, Any] = {}
+    targets: list[tuple[str, date | None, date | None]] = [
+        ("as_of", as_of, as_of)
+    ]
+    for name, months in CURVE_COMPARISONS:
+        wanted = shift_months(as_of, months)
+        targets.append((name, wanted, _reference_date(reference, wanted)))
+
+    for name, wanted, on in targets:
+        if on is None:
+            curves[name] = {
+                "date": None,
+                "target_date": wanted.isoformat() if wanted else None,
+                "nominal": [],
+                "real": [],
+                "missing_tenors": [t for t, _, _ in CURVE_TENORS],
+                "unavailable_reason": "no_observation_before_target",
+            }
+            continue
+        nominal, missing = _curve_at(CURVE_TENORS, by_key, on)
+        real, missing_real = _curve_at(REAL_CURVE_TENORS, by_key, on)
+        curves[name] = {
+            "date": on.isoformat(),
+            "target_date": wanted.isoformat() if wanted else None,
+            "nominal": nominal,
+            "real": real,
+            "missing_tenors": missing,
+            "missing_real_tenors": missing_real,
+        }
+
+    def _get(curve: dict[str, Any], tenor: str) -> float | None:
+        for p in curve.get("nominal", []):
+            if p["tenor"] == tenor:
+                return p["value"]
+        return None
+
+    now = curves["as_of"]
+    spreads: dict[str, float | None] = {}
+    for label, long_t, short_t in (("10Y_2Y", "10Y", "2Y"), ("10Y_3M", "10Y", "3M")):
+        lv, sv = _get(now, long_t), _get(now, short_t)
+        spreads[label] = round(lv - sv, 4) if lv is not None and sv is not None else None
+
+    return {
+        "as_of": now["date"],
+        "requested_date": requested.isoformat() if requested else None,
+        "unit": "percent",
+        "reference_tenor": "10Y",
+        "curves": curves,
+        # Écarts recalculés sur la courbe servie, à la même séance. FRED publie
+        # aussi T10Y2Y / T10Y3M : mêmes valeurs aux arrondis près.
+        "spreads": spreads,
+    }
+
+
+# --- Calendrier de publications ------------------------------------------------
+
+# Publications suivies, par identifiant de release FRED. Identifiants MESURÉS
+# sur les fiches des séries (lien « release calendar ») le 2026-09-17.
+#
+# Écartée : `101` (FOMC Press Release). Mesuré sur le calendrier FRED, elle
+# apparaît CHAQUE JOUR — c'est un flux de données, pas le calendrier des
+# réunions. La servir ferait croire à une décision de la Fed quotidienne.
+TRACKED_RELEASES: dict[int, tuple[str, str]] = {
+    10: ("CPI", "Indice des prix à la consommation (CPI)"),
+    46: ("PPI", "Indice des prix à la production (PPI)"),
+    50: ("EMPLOYMENT", "Rapport sur l'emploi (NFP, chômage)"),
+    53: ("GDP", "Produit intérieur brut (PIB)"),
+    54: ("PCE", "Revenus et dépenses des ménages (PCE)"),
+    9: ("RETAIL_SALES", "Ventes de détail (estimation avancée)"),
+    192: ("JOLTS", "Offres d'emploi et rotation (JOLTS)"),
+    180: ("JOBLESS_CLAIMS", "Inscriptions hebdomadaires au chômage"),
+    13: ("INDUSTRIAL_PRODUCTION", "Production industrielle et utilisation des capacités (G.17)"),
+    91: ("CONSUMER_SENTIMENT", "Confiance des consommateurs (Université du Michigan)"),
+    27: ("HOUSING_STARTS", "Mises en chantier (New Residential Construction)"),
+}
+
+CALENDAR_DEFAULT_DAYS = 30
+CALENDAR_MAX_DAYS = 90
+# `releases/dates` rend au plus 1 000 lignes par appel, TOUTES publications
+# confondues : mesuré, le calendrier FRED de septembre 2026 en compte 870 (les
+# séries quotidiennes y publient chaque jour). 90 jours tiennent en 3 pages.
+CALENDAR_PAGE_SIZE = 1000
+CALENDAR_MAX_PAGES = 3
+
+
+def build_calendar(
+    rows: Iterable[dict[str, Any]],
+    start: date,
+    end: date,
+    today: date,
+) -> list[dict[str, Any]]:
+    """Filtre les dates de publication sur `TRACKED_RELEASES`, triées.
+
+    Une ligne sans identifiant ou sans date lisible est ignorée ; une date hors
+    de la fenêtre aussi (FRED borne par la période « temps réel », on
+    revérifie).
+    """
+    seen: set[tuple[int, str]] = set()
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        try:
+            rid = int(row.get("release_id"))
+            d = date.fromisoformat(str(row.get("date"))[:10])
+        except (TypeError, ValueError):
+            continue
+        if rid not in TRACKED_RELEASES or not (start <= d <= end):
+            continue
+        if (rid, d.isoformat()) in seen:
+            continue
+        seen.add((rid, d.isoformat()))
+        key, label = TRACKED_RELEASES[rid]
+        out.append(
+            {
+                "date": d.isoformat(),
+                "days_ahead": (d - today).days,
+                "release_id": rid,
+                "key": key,
+                "label": label,
+                "fred_name": row.get("release_name"),
+            }
+        )
+    out.sort(key=lambda x: (x["date"], x["release_id"]))
+    return out
+
+
+def calendar_window(today: date, days: int) -> tuple[date, date]:
+    return today, today + timedelta(days=days)

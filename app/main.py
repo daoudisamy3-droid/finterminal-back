@@ -28,6 +28,7 @@ from app.routes.portfolio import router as portfolio_router
 from app.routes.screener import router as screener_router
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
+from app.services.cftc import CftcClient
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
@@ -71,6 +72,8 @@ async def lifespan(app: FastAPI):
     )
     app.state.ecb = EcbClient(cache=cache)
     app.state.finra = FinraService(cache=cache)
+    # CFTC : sans clé, jeton d'application optionnel (`CFTC_APP_TOKEN`).
+    app.state.cftc = CftcClient(cache=cache)
 
     app.state.fx = FXService(cache=cache)
     app.state.portfolio = PortfolioService(
@@ -93,7 +96,7 @@ async def lifespan(app: FastAPI):
 
     logger.info(
         "FinTerminal Backend démarré (fmp=%s, yfinance=%s, edgar=%s, cache=%s, "
-        "finnhub=%s, fred=%s, twelvedata=%s, finra=%s)",
+        "finnhub=%s, fred=%s, twelvedata=%s, finra=%s, cftc=%s)",
         config.FMP_API_KEY is not None,
         True,
         config.SEC_EDGAR_USER_AGENT is not None,
@@ -105,6 +108,8 @@ async def lifespan(app: FastAPI):
         # présence d'une clé, pour ne pas laisser croire à une source
         # désactivée là où l'accès anonyme suffit.
         "authentifié" if app.state.finra.authenticated else "anonyme",
+        # Même logique pour la CFTC : le jeton ne conditionne pas l'accès.
+        "jeton" if app.state.cftc.authenticated else "anonyme",
     )
 
     # Un serveur MCP NEUF par cycle de vie, jamais un singleton de module :
@@ -121,6 +126,7 @@ async def lifespan(app: FastAPI):
     await app.state.twelvedata.close()
     await app.state.ecb.close()
     await app.state.finra.close()
+    await app.state.cftc.close()
     await app.state.fx.close()
     await close_db()
     await app.state.cache.close()

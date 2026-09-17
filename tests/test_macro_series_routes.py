@@ -286,7 +286,7 @@ def test_eu_default_call_is_unchanged_and_labelled():
     assert resp.status_code == 200
     body = resp.json()
     assert body["source"] == "ecb"
-    assert body["series_id"] == "ICP.M.U2.N.000000.4.ANR"
+    assert body["series_id"] == "HICP.M.U2.N.000000.4D0.ANR"
     assert body["label"] == EcbClient.LABELS["HICP"]
     assert body["params"] == {"start_period": None, "limit": 120}
     assert "dataSets" in body["data"]
@@ -351,7 +351,7 @@ def test_eu_outage_degrades_to_200_none():
     body = h.client.get("/api/v1/macro/eu/series/HICP").json()
     assert body["source"] == "none"
     assert body["data"] is None
-    assert body["series_id"] == "ICP.M.U2.N.000000.4.ANR"
+    assert body["series_id"] == "HICP.M.U2.N.000000.4D0.ANR"
 
 
 # --- Tableaux de bord : clés versionnées, libellés ----------------------------
@@ -380,8 +380,9 @@ def test_eu_dashboard_cache_key_carries_its_version_and_both_rates():
 
     h = Harness(ecb_handler=handler)
     body = h.client.get("/api/v1/macro/eu/dashboard").json()
-    assert h.cache.read == ["ecb:DASHBOARD:V2"]
-    assert h.cache.written == ["ecb:DASHBOARD:V2"]
+    # `v3` : le HICP a changé de flux (ICP figé à 2025-12 -> HICP vivant).
+    assert h.cache.read == ["ecb:DASHBOARD:V3"]
+    assert h.cache.written == ["ecb:DASHBOARD:V3"]
     # La clé lue par le front (`ecb_main_rate`) sert la DFR.
     assert body["data"]["ecb_main_rate"]["value"] == 2.5
     assert "DFR" in body["data"]["ecb_main_rate"]["label"]

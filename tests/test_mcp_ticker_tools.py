@@ -1,4 +1,4 @@
-"""Les 28 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
+"""Les 29 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
 
 Les trois familles lourdes — `ohlcv`, `filings`, `filings/search` — sont
 entrées sous le plafond de la PR 2, avec un `narrow_with` chacune. `/all`

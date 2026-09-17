@@ -29,6 +29,7 @@ from app.routes.screener import router as screener_router
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
 from app.services.cftc import CftcClient
+from app.services.eia import EiaClient
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
@@ -74,6 +75,10 @@ async def lifespan(app: FastAPI):
     app.state.finra = FinraService(cache=cache)
     # CFTC : sans clé, jeton d'application optionnel (`CFTC_APP_TOKEN`).
     app.state.cftc = CftcClient(cache=cache)
+    # EIA : les rapports hebdomadaires de `ir.eia.gov` ne demandent aucune
+    # clé ; `EIA_API_KEY` n'ouvre que l'API v2, donc l'historique, donc la
+    # moyenne 5 ans côté pétrole. Absente, le client est construit quand même.
+    app.state.eia = EiaClient(cache=cache)
 
     app.state.fx = FXService(cache=cache)
     app.state.portfolio = PortfolioService(
@@ -96,7 +101,7 @@ async def lifespan(app: FastAPI):
 
     logger.info(
         "FinTerminal Backend démarré (fmp=%s, yfinance=%s, edgar=%s, cache=%s, "
-        "finnhub=%s, fred=%s, twelvedata=%s, finra=%s, cftc=%s)",
+        "finnhub=%s, fred=%s, twelvedata=%s, finra=%s, cftc=%s, eia=%s)",
         config.FMP_API_KEY is not None,
         True,
         config.SEC_EDGAR_USER_AGENT is not None,
@@ -110,6 +115,10 @@ async def lifespan(app: FastAPI):
         "authentifié" if app.state.finra.authenticated else "anonyme",
         # Même logique pour la CFTC : le jeton ne conditionne pas l'accès.
         "jeton" if app.state.cftc.authenticated else "anonyme",
+        # EIA : les rapports sont servis dans les deux cas. On logge donc ce
+        # que la clé change RÉELLEMENT — l'API v2 — et non « EIA désactivée »,
+        # qui serait faux.
+        "rapports+api_v2" if app.state.eia.api_v2_enabled else "rapports",
     )
 
     # Un serveur MCP NEUF par cycle de vie, jamais un singleton de module :
@@ -127,6 +136,7 @@ async def lifespan(app: FastAPI):
     await app.state.ecb.close()
     await app.state.finra.close()
     await app.state.cftc.close()
+    await app.state.eia.close()
     await app.state.fx.close()
     await close_db()
     await app.state.cache.close()

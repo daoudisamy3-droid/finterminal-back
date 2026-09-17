@@ -140,6 +140,40 @@ CFTC_BASE_URL: str = "https://publicreporting.cftc.gov/resource"
 # et une rafale de 4 n'approchent aucun plafond raisonnable.
 CFTC_RATE_LIMIT_PER_SEC: float = 1.0
 CFTC_RATE_BURST: int = 4
+
+# --- EIA (U.S. Energy Information Administration) ---------------------------
+#
+# DEUX SURFACES, ET UNE SEULE DEMANDE UNE CLÉ.
+#
+# 1. `ir.eia.gov` — les rapports hebdomadaires en CSV, SANS CLÉ. Mesuré le
+#    2026-09-17, sans aucun en-tête : `wpsr/table{n}.csv` et `ngs/wngsr.csv`
+#    rendent 200 en 0,33 à 0,40 s. C'est le chemin par défaut, et il porte
+#    l'essentiel de ce que sert `/macro/energy/*` — y compris l'écart à la
+#    moyenne 5 ans côté GAZ, que l'EIA publie elle-même dans le fichier.
+#
+# 2. `api.eia.gov/v2` — l'API, CLÉ OBLIGATOIRE. Mesuré : sans clé, 403
+#    `API_KEY_MISSING` ; avec une clé fausse, 403 `API_KEY_INVALID`. Elle
+#    n'apporte qu'une chose que les CSV n'ont pas : l'HISTORIQUE, donc l'écart
+#    à la moyenne 5 ans côté PÉTROLE, que le rapport pétrole ne publie pas.
+#
+# Absente ⇒ bloc `seasonal` en `unavailable` avec `eia_key_missing`, l'app
+# démarre et les deux routes répondent 200. Même règle de dégradation
+# gracieuse que toutes les autres clés de ce fichier.
+#
+# La clé est GRATUITE, auto-enregistrable par e-mail en une page :
+# https://www.eia.gov/opendata/register.php — c'est cette URL exacte que
+# l'API renvoie dans son message d'erreur.
+EIA_API_KEY: str | None = os.getenv("EIA_API_KEY") or None
+EIA_API_BASE_URL: str = "https://api.eia.gov/v2"
+EIA_IR_BASE_URL: str = "https://ir.eia.gov"
+# Budget propre, `EIA_LIMITER` — jamais celui d'un autre fournisseur. L'EIA ne
+# publie AUCUN plafond chiffré : sa documentation dit seulement que les
+# programmes « must throttle the number of the requests they make per second
+# and per hour ». Faute de chiffre, on se cale bas. La rafale de 10 couvre
+# l'appel pétrole complet à froid (3 CSV + 7 séries v2) sans attente — même
+# dimensionnement que `FRED_RATE_BURST` pour les 14 séries du tableau de bord.
+EIA_RATE_LIMIT_PER_SEC: float = 2.0
+EIA_RATE_BURST: int = 10
 TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 
 # FINRA Query API — short interest bimensuel (Rule 4560).
@@ -267,6 +301,25 @@ CACHE_TTL: dict[str, int] = {
     # hebdomadaire écrit le jeudi servirait la semaine périmée jusqu'au jeudi
     # suivant. Coût : 2 requêtes toutes les 6 h au plus.
     "cftc_cot": 21600,
+    # Rapports hebdomadaires EIA. Le TTL se cale sur la fréquence de
+    # CHANGEMENT, qui est ici celle de publication : le WPSR paraît le
+    # mercredi 10:30 ET, le WNGSR le jeudi 10:30 ET, et entre deux
+    # publications le chiffre ne bouge pas (l'EIA révise dans le rapport
+    # suivant, pas dans celui-ci).
+    #
+    # 6 h et PAS 7 jours, pour la raison de `short_interest` et de
+    # `cftc_cot` : un TTL hebdomadaire écrit le mardi servirait la semaine
+    # périmée pendant tout le mercredi de publication, c'est-à-dire
+    # précisément le jour où elle vient de changer. À 6 h, le retard maximal
+    # au-delà d'une publication est de 6 h, pour 3 requêtes de 0,35 s.
+    "eia_petroleum": 21600,
+    "eia_gas_storage": 21600,
+    # Historique 5 ans de l'API v2 (moyenne saisonnière pétrole). Même
+    # cadence : la fenêtre ne bouge qu'à l'arrivée d'un rapport. Clé propre et
+    # non celle du rapport : une nouvelle famille de données a sa clé dans
+    # cette table, et deux payloads de formes différentes ne partagent pas un
+    # TTL par commodité.
+    "eia_seasonal": 21600,
     "markets": 300,
     "ipo_calendar": 3600,
     "earnings_calendar": 3600,
@@ -331,6 +384,13 @@ if FRED_API_KEY is None:
     logger.warning("FRED désactivé : clé API absente")
 if TWELVEDATA_API_KEY is None:
     logger.warning("TwelveData désactivé : clé API absente")
+if EIA_API_KEY is None:
+    logger.warning(
+        "EIA API v2 désactivée : EIA_API_KEY absente — les rapports "
+        "hebdomadaires pétrole et gaz restent servis (ir.eia.gov, sans clé), "
+        "seul l'écart à la moyenne 5 ans côté PÉTROLE est indisponible. Clé "
+        "gratuite : https://www.eia.gov/opendata/register.php"
+    )
 if API_SHARED_KEY is None:
     logger.warning(
         "Contrôle d'accès désactivé : FINTERMINAL_API_KEY absente — "

@@ -273,6 +273,12 @@ CACHE_TTL: dict[str, int] = {
     # neuve. Le TTL ne fait que récupérer la mémoire des clés mortes, d'où
     # 7 jours : long à dessein, aucune fenêtre de péremption silencieuse.
     "risk": 604800,
+    # Mesures de risque et de performance d'un titre
+    # (`/ticker/{symbol}/risk-metrics`). Même raisonnement que `risk` : la clé
+    # porte la dernière séance close et l'indice de référence, le TTL ne fait
+    # que récupérer la mémoire. Clé propre et non celle de `risk` : une
+    # nouvelle famille de données a sa clé dans cette table (doctrine Cache).
+    "risk_metrics": 604800,
 }
 
 if FMP_API_KEY is None:

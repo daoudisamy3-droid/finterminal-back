@@ -924,6 +924,57 @@ async def get_volatility(request: Request, symbol: str) -> dict[str, Any]:
     }
 
 
+@router.get("/{symbol}/risk-metrics")
+async def get_risk_metrics(
+    request: Request,
+    symbol: str,
+    benchmark: str | None = Query(
+        None,
+        min_length=1,
+        max_length=20,
+        description=(
+            "Indice de référence imposé (symbole yfinance, ex. `^GSPC`). Sans "
+            "lui, la règle servie dans `benchmark.selection` tranche."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Drawdown, VaR/CVaR historiques, bêta et rendements glissants du titre.
+
+    Calcul interne sur les séries yfinance déjà servies par `/volatility`, sur
+    10 ans (le rendement glissant 5 ans exige plus que 5 ans chargés). Aucune
+    conversion de change : titre et indice sont lus chacun dans sa devise, et
+    `benchmark.currency_mismatch` dit s'ils diffèrent.
+
+    **L'indice est TOUJOURS servi**, avec la règle qui l'a choisi
+    (`benchmark.selection`) : l'appelant, puis le mapping du portefeuille,
+    puis le marché du titre (`MARKET_INDEX_RULE`). Aucune heuristique
+    silencieuse — un marché non tabulé rend la régression `null` avec
+    `no_benchmark_rule`, et le reste du payload vit.
+
+    **Chaque estimateur a son seuil d'observations, mesuré** : sous le seuil,
+    `value: null` et `unavailable_reason: insufficient_history`, jamais un
+    chiffre bruité. Pas de VaR 10 jours (`var.ten_day_note`).
+
+    Symbole introuvable → 404 nu. Moins de deux séances → 404
+    `out_of_coverage`. Source de prix en panne → 503. Indice muet → 200, bloc
+    `regression` à `null` avec `benchmark_unavailable`.
+    """
+    service = request.app.state.risk
+    try:
+        data = await service.compute_ticker_risk_metrics(symbol, benchmark)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
+    except SourceUnavailableError as e:
+        logger.warning("risk-metrics : source indisponible sur %s : %s", symbol, e.reason)
+        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+    return {
+        "source": "yfinance",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "risk_metrics",
+    }
+
+
 @router.get("/{symbol}/dividends-splits")
 async def get_dividends_splits(
     symbol: str,

@@ -41,6 +41,47 @@ INDEX_DISPLAY_NAMES: dict[str, str] = {
     "^HSI": "Hang Seng",
     "^KS11": "KOSPI",
     "^AXJO": "ASX 200",
+    "^AEX": "AEX",
+    "FTSEMIB.MI": "FTSE MIB",
+    "^IBEX": "IBEX 35",
+    "^SSMI": "SMI",
+    "^GSPTSE": "S&P/TSX Composite",
+    "^OMX": "OMX Stockholm 30",
+}
+
+# --- Indice de référence d'un TITRE (`/ticker/{symbol}/risk-metrics`) ---------
+#
+# Règle EXPLICITE, servie dans le payload, jamais une heuristique silencieuse.
+# Trois étages, dans cet ordre, et le payload dit lequel a tranché
+# (`benchmark.selection`) :
+#
+# 1. l'appelant (`?benchmark=`) ;
+# 2. `PORTFOLIO_INDEX_MAPPING` ci-dessus, pour les lignes du portefeuille — y
+#    compris via le symbole de cotation (`AIXA.DE` retrouve `AIXA`) ;
+# 3. cette table, indexée par le champ `market` que yfinance sert pour le
+#    titre. `market` et non le suffixe du symbole : c'est une donnée servie,
+#    lisible dans `get_info`, là où un suffixe se devine (`BRK-B`, `BTC-USD`
+#    n'ont pas de point et ne sont pas pour autant du même marché).
+#
+# Chaque symbole a été sondé chez yfinance le 2026-09-17 (5 séances rendues,
+# devise et fuseau relevés, cf. `docs/phase0/risk-performance.md`). Un marché
+# absent de la table n'a PAS d'indice : le bloc de régression sort `null` avec
+# `no_benchmark_rule`, et le reste du payload vit.
+MARKET_INDEX_RULE: dict[str, str] = {
+    "us_market": "^GSPC",
+    "gb_market": "^FTSE",
+    "de_market": "^GDAXI",
+    "fr_market": "^FCHI",
+    "nl_market": "^AEX",
+    "it_market": "FTSEMIB.MI",
+    "es_market": "^IBEX",
+    "ch_market": "^SSMI",
+    "jp_market": "^N225",
+    "hk_market": "^HSI",
+    "ca_market": "^GSPTSE",
+    "au_market": "^AXJO",
+    "kr_market": "^KS11",
+    "se_market": "^OMX",
 }
 
 COMMODITY_DISPLAY_NAMES: dict[str, str] = {

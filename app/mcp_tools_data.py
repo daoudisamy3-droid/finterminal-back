@@ -56,9 +56,10 @@ diagnostique mal.
 # `issubclass(param.annotation, Context)` lève `TypeError` sur une chaîne, à
 # l'import — l'application ne démarre plus. Un test le verrouille.
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from mcp.server.fastmcp import FastMCP
+from pydantic import Field
 
 from app.mcp_server import relay_get
 from app.routes.macro import FredAggregation, FredFrequency, FredUnits
@@ -68,10 +69,33 @@ from app.routes.macro import FredAggregation, FredFrequency, FredUnits
 # (`FredClient.SERIES` et `EcbClient.SERIES`) : une clé ajoutée côté back sans
 # l'être ici ferait mentir le schéma.
 UsSeriesKey = Literal[
-    "CORE_CPI", "CPI", "DXY", "FED_FUNDS_RATE", "GDP", "HIGH_YIELD_SPREAD",
-    "M2", "PCE", "RETAIL_SALES", "SPREAD_10Y_2Y", "TREASURY_10Y",
-    "TREASURY_2Y", "TREASURY_30Y", "UNEMPLOYMENT",
+    "AAA_SPREAD_10Y", "ANFCI", "BAA_SPREAD_10Y", "BBB_OAS", "BREAKEVEN_10Y",
+    "BREAKEVEN_5Y", "BRENT_SPOT", "CAPACITY_UTILIZATION", "CCC_OAS",
+    "CONSUMER_SENTIMENT", "CONTINUING_CLAIMS", "COPPER_PRICE",
+    "CORE_CAPEX_ORDERS", "CORE_CPI", "CPI", "DXY", "EFFR", "EM_CORP_OAS",
+    "EURO_HY_OAS", "FED_BALANCE_SHEET", "FED_FUNDS_RATE", "FED_TARGET_LOWER",
+    "FED_TARGET_UPPER", "FORWARD_INFLATION_5Y5Y", "GDP", "HENRY_HUB_SPOT",
+    "HIGH_YIELD_SPREAD", "IG_OAS", "INDUSTRIAL_PRODUCTION", "INITIAL_CLAIMS",
+    "IORB", "IRON_ORE_PRICE", "JOB_OPENINGS", "M2", "MOODYS_AAA",
+    "MOODYS_BAA", "NBER_RECESSION", "NFCI", "NONFARM_PAYROLLS",
+    "OECD_LEADING_INDICATOR", "PCE", "QUITS_RATE", "RECESSION_PROBABILITY",
+    "RESERVES", "RETAIL_SALES", "RRP_ON", "SAHM_RULE", "SLOOS_CI_LARGE",
+    "SLOOS_CI_SMALL", "SOFR", "SPREAD_10Y_2Y", "SPREAD_10Y_3M", "STLFSI",
+    "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "TIPS_10Y", "TIPS_30Y", "TIPS_5Y",
+    "TREASURY_10Y", "TREASURY_1M", "TREASURY_1Y", "TREASURY_20Y",
+    "TREASURY_2Y", "TREASURY_30Y", "TREASURY_3M", "TREASURY_3Y",
+    "TREASURY_5Y", "TREASURY_6M", "TREASURY_7Y", "UNEMPLOYMENT", "VIX",
+    "WTI_SPOT",
 ]
+
+# Groupes de `/macro/us/extended` et contrats de `/macro/cftc/positioning`,
+# recopiés pour la même raison que les clés ; un test les compare à
+# `macro_extended.GROUP_IDS` et `cot_positioning.CONTRACT_KEYS`.
+MacroGroup = Literal[
+    "rates", "real_rates", "credit", "liquidity", "cycle", "stress",
+    "commodities",
+]
+CotContract = Literal["ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG"]
 EuSeriesKey = Literal[
     "ECB_MAIN_RATE", "ECB_MRR", "ESTR", "EURIBOR_3M", "GDP_EUR", "HICP",
     "UNEMPLOYMENT_EUR",
@@ -79,7 +103,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 22 outils portefeuille, watchlist, macro, marchés et screener."""
+    """Enregistre les 27 outils portefeuille, watchlist, macro, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -533,6 +557,14 @@ def register(server: FastMCP) -> None:
         Un quotidien depuis 2000 (~7 000 points) est REFUSÉ, pas tronqué :
         demander `frequency="m"` ou un `limit`.
 
+        72 clés : les 14 historiques et le registre étendu (courbe complète,
+        taux réels, points morts, crédit, liquidité Fed, cycle, stress,
+        matières). `unit`, `frequency` et `note` sont servis pour les clés
+        étendues. Les séries ICE BofA (`*_OAS`, `HIGH_YIELD_SPREAD`) n'ont
+        que 3 ANS d'historique sur FRED depuis avril 2026 (licence ICE) :
+        une date de début plus ancienne rend moins que demandé, et `note` le
+        dit.
+
         Les clés valides sont dans le schéma de cet outil : inutile de
         provoquer une erreur pour les découvrir. Côté API, une clé inconnue
         rend **400** — pas 404 — avec la liste dans `detail`. Un paramètre
@@ -607,6 +639,164 @@ def register(server: FastMCP) -> None:
             params or None,
             narrow_with="un `start_period` plus récent ou un `limit` plus petit",
         )
+
+    @server.tool()
+    async def macro_us_extended(
+        groups: Annotated[list[MacroGroup], Field(min_length=1, max_length=3)],
+    ) -> dict[str, Any]:
+        """Macro US étendue (FRED), par groupes : valeur, date, deltas, historique.
+
+        Groupes : `rates` (courbe 1 mois-30 ans, écarts 10-2 et 10-3 mois,
+        EFFR, SOFR, IORB, fourchette cible), `real_rates` (TIPS, points
+        morts, 5y5y), `credit` (spreads ICE BofA IG/BBB/HY/CCC/EM/euro HY,
+        Moody's Aaa/Baa, SLOOS), `liquidity` (bilan Fed, TGA, ON RRP,
+        réserves, et `net_liquidity`), `cycle` (Sahm, probabilité de
+        récession, NBER, inscriptions au chômage, emploi, JOLTS, production,
+        capacités, commandes, confiance, indicateur avancé OCDE), `stress`
+        (NFCI, ANFCI, STLFSI, VIX), `commodities` (WTI, Brent, Henry Hub,
+        cuivre, minerai de fer).
+
+        `groups` est OBLIGATOIRE, de 1 à 3 groupes par appel, et c'est
+        mesuré : charger les 7 groupes à froid coûte 63 appels FRED, soit
+        28,7 s d'attente imposée par le débit de FRED (1,5 req/s après une
+        rafale de 20) — au ras du délai de 30 s du relais. Trois groupes
+        coûtent au pire 43 appels (~15 s) ; une fois en cache, 0 appel.
+        Tailles mesurées : `rates` 41 Ko, `credit` 25 Ko, les autres 10 à
+        17 Ko.
+
+        Enveloppe `{source, data, cached}` ; `data` est indexé par groupe,
+        chacun avec `status` (`ok`, `partial`, `unavailable`) et
+        `indicators`. Un indicateur à `null` est une série en panne, pas une
+        valeur nulle. Clé FRED absente : tous les groupes `unavailable`,
+        `source: "none"`.
+
+        Chaque indicateur porte `unit` (MESURÉE : `millions_usd`,
+        `billions_usd`, `percent`…), `frequency` et `history_sampling` :
+        l'historique court des séries QUOTIDIENNES est échantillonné à la
+        semaine (dernier point), celui des autres est natif.
+        `change_*_pct` est `null` sur les taux et spreads : leur variation se
+        lit en points (`change_*_abs`).
+
+        `net_liquidity` = bilan (WALCL) - TGA (WDTGAL, niveau du mercredi) -
+        ON RRP (converti de milliards en millions), en MILLIONS de dollars,
+        sur des MERCREDIS ALIGNÉS : une semaine sans les trois valeurs est
+        écartée (`dates_skipped`), jamais complétée. `TGA_WEEKLY_AVG`
+        (WTREGEN) est une moyenne de semaine et n'entre PAS dans le calcul.
+
+        Séries ICE BofA : 3 ANS d'historique maximum (licence ICE, `note`).
+
+        Lent à froid (voir plus haut), instantané ensuite : groupes cachés
+        6 à 12 h, séries 6 h à 24 h selon leur fréquence.
+        """
+        return await relay_get(
+            "/api/v1/macro/us/extended",
+            {"groups": ",".join(groups)},
+            narrow_with="`groups` (un seul groupe)",
+        )
+
+    @server.tool()
+    async def macro_us_curve(date: str | None = None) -> dict[str, Any]:
+        """Courbe des taux du Trésor US (1 mois à 30 ans) et réelle (TIPS 5/10/30).
+
+        `date` (AAAA-MM-JJ) optionnelle : défaut, la dernière séance. La
+        réponse porte la courbe à `as_of` et deux comparaisons, `1m_ago` et
+        `1y_ago`. DATES ALIGNÉES : chaque courbe est lue à UNE séance (celle
+        du 10 ans au plus tard à la date visée) ; une maturité sans valeur ce
+        jour-là sort à `null` et est nommée dans `missing_tenors`, jamais
+        remplacée par la valeur d'un autre jour. Maturités absentes par
+        construction : 1 mois avant 2001, 20 ans en 1987-1993, 30 ans en
+        2002-2006.
+
+        `spreads` (10Y-2Y, 10Y-3M) est recalculé sur la courbe servie. Unité :
+        pourcent. Enveloppe `{source, data, cached}`. Date future ou avant
+        1962-01-02 : 422.
+        """
+        params = {"date": date} if date is not None else None
+        return await relay_get("/api/v1/macro/us/curve", params)
+
+    @server.tool()
+    async def macro_us_net_liquidity(
+        observation_start: str | None = None,
+    ) -> dict[str, Any]:
+        """Liquidité nette de la Fed, série hebdomadaire longue.
+
+        Bilan (WALCL) - TGA (WDTGAL) - ON RRP (RRPONTSYD × 1 000), en
+        MILLIONS de dollars, sur les mercredis où les trois valeurs existent.
+        Chaque point porte ses trois composantes : la soustraction se vérifie.
+        `dates_skipped` liste les mercredis écartés (jours fériés sans
+        opération ON RRP) — aucun report de valeur.
+
+        `observation_start` (AAAA-MM-JJ) : défaut deux ans. AU PLUS TÔT
+        2014-01-01, sinon 422 : avant la facilité ON RRP permanente, la série
+        serait trouée (0 mercredi aligné sur 52 en 2004-2006). Depuis 2014,
+        ~660 points, sous le plafond de transport.
+
+        Enveloppe `{source, data}`.
+        """
+        params = (
+            {"observation_start": observation_start}
+            if observation_start is not None
+            else None
+        )
+        return await relay_get(
+            "/api/v1/macro/us/net-liquidity",
+            params,
+            narrow_with="un `observation_start` plus récent",
+        )
+
+    @server.tool()
+    async def macro_calendar(days: int | None = None) -> dict[str, Any]:
+        """Prochaines publications macro US (CPI, PPI, emploi, PIB, PCE, ventes
+        de détail, JOLTS, inscriptions au chômage, production industrielle,
+        Michigan, mises en chantier).
+
+        Source : calendrier FRED (`releases/dates`), filtré sur une liste
+        EXPLICITE (`tracked`, avec les identifiants de release FRED). `days` :
+        horizon de 1 à 90 jours, défaut 30. Chaque ligne donne `date`,
+        `days_ahead`, `key` et `label`. AUCUNE HEURE : l'API FRED n'en sert
+        pas. Les réunions du FOMC n'y sont PAS : la release FRED « FOMC Press
+        Release » apparaît chaque jour et ne dit rien des réunions.
+
+        `truncated: true` si FRED avait plus de lignes que les 3 pages lues
+        (toutes publications confondues, ~870 par mois). Clé FRED absente :
+        `source: "none"` et `releases: []`.
+
+        Enveloppe `{source, data}`.
+        """
+        params = {"days": days} if days is not None else None
+        return await relay_get("/api/v1/macro/us/calendar", params)
+
+    @server.tool()
+    async def cftc_positioning(
+        contracts: list[CotContract] | None = None,
+    ) -> dict[str, Any]:
+        """Positionnement hebdomadaire CFTC (Commitments of Traders), sans verdict.
+
+        Contrats (liste explicite, codes CFTC mesurés) : ES (E-mini S&P 500),
+        NQ (E-mini Nasdaq-100), ZN (T-Note 10 ans), 6E (EUR/USD), CL (WTI),
+        NG (gaz naturel), GC (or), SI (argent), HG (cuivre).
+
+        UN RAPPORT PAR CONTRAT, nommé dans `report` et `category` :
+        matières premières -> Disaggregated, `managed_money` ; financiers ->
+        TFF, `leveraged_funds` (plus `secondary` = gérants d'actifs). Le
+        Legacy « non-commercial » n'est pas servi : sur le S&P 500, il range
+        les fonds indiciels en « commercial » et ne dit ni ce que font les
+        uns ni les autres. Futures seuls.
+
+        Par contrat : `long`, `short`, `net`, `net_change_1w` (null si le
+        rapport précédent manque), `net_pct_open_interest`, et
+        `percentile_3y` = part des rapports des 3 dernières années dont le net
+        est inférieur ou égal au net actuel (100 = plus haut de la fenêtre).
+        C'est une mesure, pas un signal.
+
+        FRAÎCHEUR : données du MARDI (`report_date`), publiées le vendredi
+        15:30 ET ; `data_age_days` et `dataset_last_modified` le disent. Un
+        rapport injoignable met ses seuls contrats en `unavailable`.
+
+        Enveloppe `{source, data}` ; `source: "cftc"`.
+        """
+        params = {"contracts": ",".join(contracts)} if contracts else None
+        return await relay_get("/api/v1/macro/cftc/positioning", params)
 
     # --- Marchés ------------------------------------------------------------
 

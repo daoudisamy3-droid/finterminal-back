@@ -243,8 +243,8 @@ def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
     outils watchlist, 46 avec `watchlist_calendar` et 49 avec les trois outils
     analystes (`ticker_estimate_revisions`, `ticker_growth_estimates`,
     `ticker_analyst_actions`), puis 51 avec `ticker_risk_metrics` et
-    `portfolio_performance`, et 52 avec
-    `ticker_quality`. Le PUT qui pose la
+    `portfolio_performance`, 52 avec `ticker_quality`, et 57 avec les cinq
+    outils de la macro étendue. Le PUT qui pose la
     cible n'y est PAS, et le statut halal n'a même pas de PUT à exclure : sa
     saisie est un script local. Le périmètre reste en lecture seule, et c'est
     le test suivant qui le vérifie sur les noms.
@@ -252,7 +252,7 @@ def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
     tools = _rpc(client, "tools/list").json()["result"]["tools"]
     names = [t["name"] for t in tools]
 
-    assert len(names) == 52
+    assert len(names) == 57
     assert "health" in names
     assert len([n for n in names if n.startswith("ticker_")]) == 29
     assert all(t["description"] for t in tools), "un outil sans description est inutilisable"

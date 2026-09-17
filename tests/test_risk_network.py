@@ -17,6 +17,7 @@ from app.services.ecb import EcbClient
 from app.services.risk import (
     MIN_SESSIONS_GARCH,
     PORTFOLIO_SHAPE_VERSION,
+    TICKER_VOLATILITY_SHAPE_VERSION,
     RiskService,
     last_closed_session_date,
 )
@@ -151,7 +152,10 @@ def test_live_ticker_volatility_on_a_us_and_a_xetra_line():
     for symbol, payload in payloads.items():
         garch = payload["garch"]
         assert payload["params"]["fx_converted"] is False, symbol
-        assert payload["shape_version"] == "v1", symbol
+        # La constante, jamais la valeur écrite en dur : ce test portait « v1 »
+        # et la PR #104 a bumpé la version sans qu'il casse, parce que seul le
+        # marqueur `network` l'écarte de la commande recommandée.
+        assert payload["shape_version"] == TICKER_VOLATILITY_SHAPE_VERSION, symbol
         assert garch["degraded_reason"] is None, symbol
         assert garch["sessions_used"] >= MIN_SESSIONS_GARCH, symbol
         assert garch["omega"] > 0 and garch["alpha"] > 0, symbol

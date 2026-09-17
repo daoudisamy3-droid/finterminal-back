@@ -157,10 +157,13 @@ def register(server: FastMCP) -> None:
         PROFONDEUR RÉELLE 2006-2025, jamais 30 ans : XBRL n'est obligatoire
         que depuis 2009, les années antérieures ne sont que des comparatifs.
 
-        30 concepts : compte de résultat, bilan, flux, et les postes du DCF
+        35 concepts : compte de résultat, bilan, flux, les postes du DCF
         (intérêts, impôt, résultat avant impôt, D&A, SBC, dette courante en
         trois concepts non additionnés, actions diluées, BPA dilué,
-        dividendes versés, rachats, R&D, goodwill, stocks, créances clients).
+        dividendes versés, rachats, R&D, goodwill, stocks, créances clients)
+        et ceux des scores de qualité (bénéfices non distribués,
+        immobilisations nettes, SG&A, impôt à payer, actions en circulation
+        à la clôture).
 
         Taxonomies `us-gaap` ET `ifrs-full` (émetteurs 20-F / 40-F : RIO,
         SAP, Toyota…). LES MONTANTS SONT DANS LA DEVISE DE PRÉSENTATION de

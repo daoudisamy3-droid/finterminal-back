@@ -28,6 +28,9 @@ _US_ROUTING: dict[str, list[str]] = {
     "ohlcv": ["fmp", "yfinance"],
     "fundamentals": ["fmp", "yfinance"],
     "fundamentals_long": ["edgar", "fmp"],
+    # Scores de qualité : EDGAR seul. Le repli FMP de `fundamentals_long` sert
+    # un compte de résultat à une autre forme, que les scores ne lisent pas.
+    "quality": ["edgar"],
     "ratios": ["fmp", "yfinance"],
     # `analyst_estimates` : FMP, puis yfinance — et ce yfinance-là n'est PAS
     # celui qui a été retiré. L'ancien repli servait `.recommendations`, un
@@ -61,6 +64,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "ohlcv": ["yfinance"],
     "fundamentals": ["yfinance"],
     "fundamentals_long": [],
+    "quality": [],
     "ratios": ["yfinance"],
     # yfinance seul hors US. Ce commentaire disait « yfinance n'en publie tout
     # simplement pas » : c'était vrai de l'accesseur alors branché

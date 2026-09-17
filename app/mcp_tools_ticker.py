@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — 27 outils.
+"""Outils MCP de la famille ticker — 28 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -38,7 +38,7 @@ FMP ou 170 clés yfinance brutes ; `earnings-surprises` sert `epsActual` ou
 `'Reported EPS'`, sans une clé commune. Le champ `source` de l'enveloppe est
 la seule chose qui dise laquelle on tient.
 
-**Les familles US-only**, qui rendent 404 `out_of_coverage` hors US — huit
+**Les familles US-only**, qui rendent 404 `out_of_coverage` hors US — neuf
 ici. Permanent, pas passager : inutile de retenter.
 
 **Les trois familles lourdes** — `ohlcv`, `filings`, `filings/search` — sont
@@ -76,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 27 outils de la famille ticker."""
+    """Enregistre les 28 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -183,6 +183,46 @@ def register(server: FastMCP) -> None:
         SPAC) est rejeté avec sa propre raison.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
+
+    @server.tool()
+    async def ticker_quality(symbol: str, years: int | None = None) -> dict[str, Any]:
+        """Scores de qualité fondamentale par exercice, calculés depuis les
+        séries XBRL SEC de `ticker_fundamentals_long` : DuPont 3 et 5
+        facteurs, ROIC, Piotroski F-score, Altman Z et Z″, Beneish M-score,
+        accruals de Sloan (flux et bilan).
+
+        SCORES DE LA LITTÉRATURE, PAS DES VERDICTS. Les seuils publiés
+        (Altman 1,81 / 2,99, Z″ 1,10 / 2,60, Beneish −1,78) sont dans
+        `definitions` et la position du chiffre est servie dans un
+        vocabulaire descriptif (`above_reference_threshold`…). Ne jamais en
+        tirer « en faillite » ou « manipulateur » : un M-score au-dessus du
+        seuil est au-dessus du seuil de Beneish, rien de plus.
+
+        LIRE `status` AVANT `value`. `null` n'est jamais zéro :
+        `missing_inputs` nomme les postes absents, `undefined` une garde de
+        signe (fonds propres ou capital investi négatifs…), `not_applicable`
+        un score sans objet — banques et assureurs, au bilan non classé, ne
+        reçoivent que le DuPont 3 facteurs. Le Piotroski sert son score AVEC
+        `criteria_evaluated` : 6 sur 7 évalués n'est pas 6 sur 9.
+
+        Montants et ratios dans la DEVISE DE PRÉSENTATION (`currency`),
+        jamais convertis ; ratios en fraction (0.25 = 25 %). Le Z d'origine
+        exige une capitalisation : clôture yfinance à la fin d'exercice
+        (`market_value_of_equity` dit laquelle et à quelle date), servie
+        seulement pour un déposant 10-K industriel (SIC 2000-3999) dont la
+        devise de cotation est celle des comptes — sinon seul le Z″.
+
+        `years` borne le nombre d'exercices servis, les plus récents (défaut :
+        tous — médiane 49 Ko, jusqu'à 169 Ko sur les plus longs historiques).
+
+        US uniquement, taxonomies `us-gaap` et `ifrs-full` déposées à la SEC
+        -> 404 `out_of_coverage` sinon, comme `ticker_fundamentals_long`.
+        """
+        params = {"years": years} if years is not None else None
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/quality", params,
+            narrow_with="years=5",
+        )
 
     @server.tool()
     async def ticker_dividends_splits(symbol: str) -> dict[str, Any]:

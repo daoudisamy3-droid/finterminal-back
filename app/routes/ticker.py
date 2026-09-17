@@ -39,7 +39,7 @@ from app.models.universe import (
     read_snapshot,
 )
 from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
-from app.services import analysts, normalize, short_interest
+from app.services import analysts, normalize, quality, short_interest
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
@@ -371,6 +371,35 @@ async def get_fundamentals_long(
         "fundamentals_long",
         fmp_func=lambda s: fmp.get_income_statement(s, limit=20),
         edgar_func=lambda s: edgar.get_fundamentals_long(s),
+        yf_func=None,
+    )
+
+
+@router.get("/{symbol}/quality")
+async def get_quality_scores(
+    symbol: str,
+    years: int | None = Query(
+        None, ge=1, le=40,
+        description="Nombre d'exercices servis, les plus récents (défaut : tous).",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Scores de qualité fondamentale par exercice, depuis les séries XBRL.
+
+    DuPont 3/5, ROIC, Piotroski, Altman Z et Z″, Beneish, accruals de Sloan.
+    Scores de la littérature, jamais des verdicts. Formules et choix :
+    `docs/quality-scores.md`.
+
+    Même gate que `/fundamentals/long` : non-US → 404 `out_of_coverage`, et un
+    émetteur hors `us-gaap`/`ifrs-full` aussi, après le fetch.
+    """
+    _require_us_coverage(symbol, "Scores de qualité fondamentale")
+    _, edgar, yfsvc = services
+    return await _route(
+        symbol,
+        "quality",
+        fmp_func=None,
+        edgar_func=lambda s: quality.get_quality(s, edgar, yfsvc, years),
         yf_func=None,
     )
 

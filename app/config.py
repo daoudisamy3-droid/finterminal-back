@@ -273,6 +273,12 @@ CACHE_TTL: dict[str, int] = {
     # neuve. Le TTL ne fait que récupérer la mémoire des clés mortes, d'où
     # 7 jours : long à dessein, aucune fenêtre de péremption silencieuse.
     "risk": 604800,
+    # Scores de qualité (`/ticker/{s}/quality`). 24 h et PAS les 7 jours de
+    # `fundamentals` qu'il lit : les deux caches se superposent, et un TTL de
+    # 7 jours sur un payload bâti depuis un autre payload de 7 jours ferait
+    # vivre un 10-K périmé jusqu'à 14 jours. Recalculer coûte une lecture de
+    # cache et un parcours pur, plus les prix yfinance (cachés 24 h).
+    "quality": 86400,
 }
 
 if FMP_API_KEY is None:

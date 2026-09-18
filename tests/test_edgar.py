@@ -322,12 +322,16 @@ def client():
         yield c
 
 
+# `/fundamentals/long` a QUITTÉ cette liste le 2026-09-18 : sa source n'est
+# plus la SEC seule (états normalisés de Yahoo hors US, mesurés sur 31
+# cotations locales). Les quatre qui restent LISENT la SEC — l'index
+# `submissions`, la recherche plein texte `efts`, les jeux 13F, les Form 4 —
+# et aucune source de repli n'existe pour elles.
 NON_US_EDGAR_ENDPOINTS = [
     "/api/v1/ticker/AIXA.DE/filings",
     "/api/v1/ticker/AIXA.DE/filings/search?q=risk",
     "/api/v1/ticker/AIXA.DE/holders",
     "/api/v1/ticker/AIXA.DE/insiders",
-    "/api/v1/ticker/AIXA.DE/fundamentals/long",
 ]
 
 

@@ -69,6 +69,37 @@ _SOURCES_UNAVAILABLE_DETAIL = (
 )
 
 
+# Raisons de refus SERVIES par les familles de valorisation, et elles ne disent
+# PAS « la SEC ne couvre pas ce titre ». Depuis que `/fundamentals/long` répond
+# hors US par les états normalisés de Yahoo, cette phrase serait fausse : la
+# donnée existe, c'est ce que ces blocs en exigent qui manque.
+#
+# - PROFONDEUR. Une bande de multiples, un percentile ou un DCF se calculent
+#   sur dix exercices et plus ; la source hors SEC en sert 4 à 5 (mesuré sur
+#   31 cotations locales le 2026-09-18). Quatre points ne font pas une
+#   distribution — le dépôt refuse déjà un quartile sur quatre exercices côté
+#   XBRL (`docs/relative-valuation.md`, cas WMT).
+# - NOMBRE D'ACTIONS DATÉ. La capitalisation par exercice exige un nombre
+#   d'actions daté de son dépôt (`filed`) pour être remis dans la base du
+#   cours ; la source hors SEC ne date aucune publication.
+_SEC_DEPTH_REASON = (
+    "ces blocs exigent dix exercices au moins et un nombre d'actions daté de "
+    "son dépôt. La source hors SEC en sert 4 à 5 et ne date aucune "
+    "publication : quatre points ne font pas une distribution. "
+    "`/fundamentals/long` et `/quality`, eux, répondent sur cette cotation."
+)
+
+# Le bloc sectoriel de `/relative-valuation` s'adosse à l'API SEC `frames`,
+# qui ne connaît QUE `us-gaap` (mesuré : `ifrs-full/Assets` rend 404 en USD,
+# EUR, GBP et JPY). Ce n'est pas un trou de couverture, c'est l'absence de la
+# taxonomie dans l'index — et aucune source gratuite n'en fournit l'équivalent.
+_SEC_FRAMES_REASON = (
+    "les percentiles sectoriels viennent de l'API SEC `frames`, qui ne "
+    "connaît que la taxonomie `us-gaap`, et les multiples exigent dix "
+    "exercices que la source hors SEC ne sert pas."
+)
+
+
 def _require_us_coverage(symbol: str, what: str, reason: str | None = None) -> None:
     """Gate « couverture US uniquement ». Lève `OutOfCoverageError` (→ 404).
 
@@ -401,17 +432,30 @@ async def get_fundamentals_long(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Historique long de fondamentaux (EDGAR prioritaire pour la profondeur).
+    """Séries annuelles de fondamentaux, 37 concepts, dans la devise de publication.
 
-    Non-US → 404 `out_of_coverage`."""
-    _require_us_coverage(symbol, "Historique long de fondamentaux")
-    fmp, edgar, _ = services
+    **Deux univers, deux profondeurs, et la réponse dit laquelle.** Un ticker
+    US passe par les companyfacts XBRL de la SEC : ~20 exercices, taxonomie
+    `us-gaap` ou `ifrs-full`, chaque point daté de son dépôt et de son
+    formulaire. Une cotation hors US (`ASML.AS`, `7203.T`, `RIO.L`…) n'a aucun
+    dépôt SEC et passe par les états normalisés de Yahoo : **4 à 5 exercices**,
+    `taxonomy: "yfinance-normalised"`, `filed` et `form` à `null`.
+
+    `source` nomme laquelle a répondu, `coverage.depth` dit la profondeur, et
+    `currency_basis` dit comment la devise de cotation se rapporte à la devise
+    de publication. **Aucune conversion, jamais** : voir
+    `app/services/yf_fundamentals.py` pour la mesure et les pièges (le signe
+    des sorties de trésorerie, le zéro ambigu des rachats).
+    """
+    fmp, edgar, yfsvc = services
     return await _route(
         symbol,
         "fundamentals_long",
         fmp_func=lambda s: fmp.get_income_statement(s, limit=20),
         edgar_func=lambda s: edgar.get_fundamentals_long(s),
-        yf_func=None,
+        yf_func=(
+            (lambda s: yfsvc.get_fundamentals_long(s)) if yfsvc is not None else None
+        ),
     )
 
 
@@ -430,17 +474,27 @@ async def get_quality_scores(
     Scores de la littérature, jamais des verdicts. Formules et choix :
     `docs/quality-scores.md`.
 
-    Même gate que `/fundamentals/long` : non-US → 404 `out_of_coverage`, et un
-    émetteur hors `us-gaap`/`ifrs-full` aussi, après le fetch.
+    **Même couverture que `/fundamentals/long`, dont il lit le payload.** Un
+    ticker US est servi depuis la SEC sur ~20 exercices, les neuf familles de
+    scores comprises. Une cotation hors US est servie depuis les états
+    normalisés de Yahoo sur 4 à 5 exercices, et **huit familles sur neuf** :
+    seul l'Altman Z d'ORIGINE sort `null`, avec la raison
+    `altman_z_requires_a_sec_sic_code` — sa population d'estimation de 1968 est
+    définie par un code SIC, qui est une classification de la SEC.
     """
-    _require_us_coverage(symbol, "Scores de qualité fondamentale")
     _, edgar, yfsvc = services
     return await _route(
         symbol,
         "quality",
         fmp_func=None,
         edgar_func=lambda s: quality.get_quality(s, edgar, yfsvc, years),
-        yf_func=None,
+        # Dégradation gracieuse : sans service yfinance câblé, la source n'est
+        # pas branchée du tout plutôt que branchée et fautive.
+        yf_func=(
+            (lambda s: quality.get_quality_without_sec(s, yfsvc, years))
+            if yfsvc is not None
+            else None
+        ),
     )
 
 
@@ -1568,7 +1622,9 @@ async def get_shareholder_returns(
 
     Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
     """
-    _require_us_coverage(symbol, "Rendement pour l'actionnaire")
+    _require_us_coverage(
+        symbol, "Rendement pour l'actionnaire", reason=_SEC_DEPTH_REASON
+    )
     _, edgar, yfsvc = services
     data = await relative_value.get_shareholder_returns(symbol, edgar, yfsvc, years)
     return {
@@ -1617,7 +1673,9 @@ async def get_valuation_bands(
 
     Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
     """
-    _require_us_coverage(symbol, "Bandes historiques de multiples")
+    _require_us_coverage(
+        symbol, "Bandes historiques de multiples", reason=_SEC_DEPTH_REASON
+    )
     _, edgar, yfsvc = services
     data = await relative_value.get_valuation_bands(symbol, edgar, yfsvc, years)
     return {
@@ -1656,7 +1714,9 @@ async def get_relative_valuation(
 
     Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
     """
-    _require_us_coverage(symbol, "Comparaison aux pairs et au secteur")
+    _require_us_coverage(
+        symbol, "Comparaison aux pairs et au secteur", reason=_SEC_FRAMES_REASON
+    )
     _, edgar, yfsvc = services
     symbol_u = symbol.upper()
 
@@ -1894,7 +1954,7 @@ async def get_cost_of_capital(
 
     US uniquement → 404 `out_of_coverage`, comme `/fundamentals/long`.
     """
-    _require_us_coverage(symbol, "Coût du capital")
+    _require_us_coverage(symbol, "Coût du capital", reason=_SEC_DEPTH_REASON)
     edgar, yfsvc, risk, fred = _valuation_services(request)
     return await _valuation_envelope(
         symbol,
@@ -1978,7 +2038,7 @@ async def get_discounted_cash_flow(
     avant tout appel.
     """
     _check_horizon(horizon_years)
-    _require_us_coverage(symbol, "DCF")
+    _require_us_coverage(symbol, "DCF", reason=_SEC_DEPTH_REASON)
     edgar, yfsvc, risk, fred = _valuation_services(request)
     return await _valuation_envelope(
         symbol,

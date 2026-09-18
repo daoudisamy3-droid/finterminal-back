@@ -184,10 +184,26 @@ def register(server: FastMCP) -> None:
 
     @server.tool()
     async def ticker_fundamentals_long(symbol: str) -> dict[str, Any]:
-        """Séries annuelles sur ~20 ans, extraites des companyfacts XBRL SEC.
+        """Séries annuelles de fondamentaux, 37 concepts, DEUX UNIVERS.
 
-        PROFONDEUR RÉELLE 2006-2025, jamais 30 ans : XBRL n'est obligatoire
-        que depuis 2009, les années antérieures ne sont que des comparatifs.
+        DEUX SOURCES, DEUX PROFONDEURS, ET `source` DIT LAQUELLE A RÉPONDU.
+        Un ticker US (`^[A-Z]{1,5}$`) est servi par les companyfacts XBRL de
+        la SEC : ~20 ans, taxonomie `us-gaap` ou `ifrs-full`, chaque point
+        daté de son dépôt (`filed`) et de son formulaire (`form`). Toute autre
+        cotation — `ASML.AS`, `7203.T`, `RIO.L`, `2330.TW`, `0700.HK`,
+        `BHP.AX`, `SHOP.TO`… — n'a AUCUN dépôt SEC et est servie par les états
+        normalisés de Yahoo : `source: "yfinance"`,
+        `taxonomy: "yfinance-normalised"`, **4 à 5 exercices seulement**,
+        `filed` et `form` à `null`. Mesuré le 2026-09-18 sur 31 cotations
+        locales : les trois états sur 31/31, 26 à 34 concepts servis.
+
+        QUATRE À CINQ EXERCICES INTERDISENT UN PERCENTILE. La profondeur est
+        dans `coverage.depth` et `coverage.notes` le répète : de quoi calculer
+        un ratio ou une croissance, pas une bande de multiples.
+
+        PROFONDEUR RÉELLE 2006-2025 SUR LE CHEMIN SEC, jamais 30 ans : XBRL
+        n'est obligatoire que depuis 2009, les années antérieures ne sont que
+        des comparatifs.
 
         37 concepts : compte de résultat, bilan, flux, les postes du DCF
         (intérêts, impôt, résultat avant impôt, D&A, SBC, dette courante en
@@ -203,30 +219,59 @@ def register(server: FastMCP) -> None:
         nommé — jamais un payload vide qui se lirait « société sans données ».
 
         Taxonomies `us-gaap` ET `ifrs-full` (émetteurs 20-F / 40-F : RIO,
-        SAP, Toyota…). LES MONTANTS SONT DANS LA DEVISE DE PRÉSENTATION de
+        SAP, Toyota…). LES MONTANTS SONT DANS LA DEVISE DE PUBLICATION de
         l'émetteur, jamais convertis : lire `currency` (et `unit` par
         concept, `{devise}/shares` pour le BPA) avant tout chiffre — SAP est
         en EUR, Toyota en JPY. Un BPA IFRS est par action ordinaire, pas par
         ADR. Les faits dans une autre devise sont écartés et comptés dans
         `coverage.currency_mismatched`.
 
+        LA DEVISE DE COTATION N'EST PAS CELLE DES COMPTES, ET LE CHEMIN
+        YFINANCE LE DIT. `currency_basis.relation` vaut `same`, `minor_unit`
+        (MÊME devise dans une autre unité — GBp face à GBP : facteur 100, pas
+        un change ; mesuré sur 13 cotations, et l'ignorer rend tout multiple
+        faux d'un facteur 100), `fx_needed` (deux devises distinctes,
+        `fx_pair_needed` nomme la paire — RIO.L cote en GBp et publie en USD)
+        ou `unknown`. RIEN N'EST JAMAIS CONVERTI : un montant converti
+        ressemble trait pour trait à un montant publié.
+
         Chaque point porte `tag_used` et `taxonomy` : le chaînage reste
         auditable, on voit à quelle année l'émetteur a changé de tag ou de
-        référentiel. Un concept absent sort en `series: []` ET dans
+        référentiel. Sur le chemin yfinance, `tag_used` est le libellé de
+        ligne de la source (`Total Revenue`, `Capital Expenditure`…). Un
+        concept absent sort en `series: []` ET dans
         `coverage.missing_concepts` — jamais un chiffre voisin à la place.
+        `long_term_debt_current` et `short_term_borrowings` y sont TOUJOURS
+        vides : Yahoo ne publie pas la décomposition de la dette courante, et
+        le dépôt interdit de la reconstruire par somme.
 
-        US uniquement -> 404 `out_of_coverage`. Deuxième gate APRÈS le fetch :
-        un émetteur qui ne dépose ni en `us-gaap` ni en `ifrs-full` (fonds,
-        SPAC) est rejeté avec sa propre raison.
+        DEUX REFUS, ET ILS NE SE CONFONDENT PAS. Chemin SEC : un émetteur qui
+        ne dépose ni en `us-gaap` ni en `ifrs-full` (fonds, SPAC) sort en 404
+        avec sa propre raison, et un ticker qui tombe sur une entité muette en
+        404 `entity_without_xbrl_facts` avec le CIK nommé. Chemin yfinance :
+        une cotation dont la source ne sert AUCUN état sort en 404 « ticker
+        introuvable » — jamais un payload de 37 séries vides.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
 
     @server.tool()
     async def ticker_quality(symbol: str, years: int | None = None) -> dict[str, Any]:
         """Scores de qualité fondamentale par exercice, calculés depuis les
-        séries XBRL SEC de `ticker_fundamentals_long` : DuPont 3 et 5
-        facteurs, ROIC, Piotroski F-score, Altman Z et Z″, Beneish M-score,
-        accruals de Sloan (flux et bilan).
+        séries de `ticker_fundamentals_long` : DuPont 3 et 5 facteurs, ROIC,
+        Piotroski F-score, Altman Z et Z″, Beneish M-score, accruals de Sloan
+        (flux et bilan).
+
+        MÊME COUVERTURE QUE `ticker_fundamentals_long`, DONT IL LIT LE
+        PAYLOAD, ET DONC MÊMES DEUX UNIVERS. Un ticker US : ~20 exercices et
+        les neuf familles de scores. Une cotation hors US (`ASML.AS`,
+        `RIO.L`, `7203.T`…) : 4 à 5 exercices et HUIT familles sur neuf. Seul
+        l'Altman Z d'ORIGINE y sort `null`, raison
+        `sic_unavailable` — sa population d'estimation de 1968 est définie par
+        un code SIC, qui est une classification de la SEC et n'existe pas pour
+        un émetteur sans dépôt. Le Z″ (1995), lui, est servi : il ne lit aucun
+        prix. Mesuré le 2026-09-18 : ASML.AS rend un Piotroski COMPLET (9/9),
+        RIO.L 7 critères sur 9, et 8306.T (MUFG, bilan non classé) le seul
+        DuPont 3 facteurs — exactement comme une banque américaine.
 
         SCORES DE LA LITTÉRATURE, PAS DES VERDICTS. Les seuils publiés
         (Altman 1,81 / 2,99, Z″ 1,10 / 2,60, Beneish −1,78) sont dans
@@ -242,18 +287,25 @@ def register(server: FastMCP) -> None:
         reçoivent que le DuPont 3 facteurs. Le Piotroski sert son score AVEC
         `criteria_evaluated` : 6 sur 7 évalués n'est pas 6 sur 9.
 
-        Montants et ratios dans la DEVISE DE PRÉSENTATION (`currency`),
-        jamais convertis ; ratios en fraction (0.25 = 25 %). Le Z d'origine
-        exige une capitalisation : clôture yfinance à la fin d'exercice
-        (`market_value_of_equity` dit laquelle et à quelle date), servie
-        seulement pour un déposant 10-K industriel (SIC 2000-3999) dont la
-        devise de cotation est celle des comptes — sinon seul le Z″.
+        Montants et ratios dans la DEVISE DE PUBLICATION (`currency`), jamais
+        convertis ; ratios en fraction (0.25 = 25 %). `currency_basis` dit si
+        la devise de cotation en diffère, et par un change ou par une simple
+        sous-unité. Le Z d'origine exige une capitalisation : clôture
+        yfinance à la fin d'exercice (`market_value_of_equity` dit laquelle et
+        à quelle date), servie seulement pour un déposant 10-K industriel
+        (SIC 2000-3999) dont la devise de cotation est celle des comptes —
+        sinon seul le Z″.
+
+        `market_data` dit TOUJOURS pourquoi il n'y a pas de prix, et les
+        raisons ne se confondent pas : `unclassified_balance_sheet` (banque,
+        assureur), `no_domestic_share_count` (déposant 20-F/40-F, prix d'ADR)
+        ou `altman_z_requires_a_sec_sic_code` (cotation hors couverture SEC).
 
         `years` borne le nombre d'exercices servis, les plus récents (défaut :
         tous — médiane 49 Ko, jusqu'à 169 Ko sur les plus longs historiques).
 
-        US uniquement, taxonomies `us-gaap` et `ifrs-full` déposées à la SEC
-        -> 404 `out_of_coverage` sinon, comme `ticker_fundamentals_long`.
+        Un émetteur qui ne dépose dans AUCUNE taxonomie XBRL reconnue (fonds,
+        SPAC) sort en 404 sur le chemin SEC, avec sa propre raison.
         """
         params = {"years": years} if years is not None else None
         return await relay_get(

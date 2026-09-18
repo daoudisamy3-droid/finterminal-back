@@ -21,7 +21,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.services import markets_enrichment
+from app.services import markets_enrichment, yf_fundamentals
 from app.services.total_return import is_minor_unit_currency, rebuild_adjusted_records
 
 logger = logging.getLogger(__name__)
@@ -480,6 +480,34 @@ class YFinanceService:
 
         namespace = f"cashflow_{period}"
         return await self._get_or_fetch(symbol, namespace, "fundamentals", _fetch)
+
+    async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
+        """Séries annuelles de fondamentaux SANS la SEC, forme `/fundamentals/long`.
+
+        Trois états annuels et `.info`, déjà cachés chacun sous sa propre clé
+        (`fundamentals` 7 jours, `profile` 7 jours) — **aucune clé de cache
+        neuve** : le payload est recomposé par un parcours pur à chaque appel,
+        et « on ne cache pas ce qui ne coûte rien à reconstruire ». Le mapping,
+        les signes et la profondeur mesurée vivent dans
+        `app/services/yf_fundamentals.py`.
+
+        Lève `TickerNotFoundError` quand la source ne sert AUCUN état : c'est
+        la même sémantique que les autres fetchers yfinance, et elle laisse
+        `try_sources` rendre un 404 « ticker introuvable » plutôt qu'un 200
+        avec 37 séries vides.
+        """
+        income, balance, cashflow, info = await asyncio.gather(
+            self.get_financials(symbol, period="annual"),
+            self.get_balance_sheet(symbol, period="annual"),
+            self.get_cashflow(symbol, period="annual"),
+            self.get_info(symbol),
+        )
+        payload = yf_fundamentals.build_fundamentals_long(
+            income, balance, cashflow, info
+        )
+        if not yf_fundamentals.has_series(payload):
+            raise TickerNotFoundError()
+        return payload
 
     async def get_dividends(self, symbol: str) -> dict[str, Any]:
         def _fetch() -> dict[str, Any]:

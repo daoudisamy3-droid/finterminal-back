@@ -370,6 +370,28 @@ CACHE_TTL: dict[str, int] = {
     # que récupérer la mémoire. Clé propre et non celle de `risk` : une
     # nouvelle famille de données a sa clé dans cette table (doctrine Cache).
     "risk_metrics": 604800,
+    # Rendement pour l'actionnaire et bandes de multiples
+    # (`/ticker/{s}/shareholder-returns`, `/valuation-bands`). 24 h, et la
+    # raison est celle de `quality` — deux caches qui se superposent
+    # MULTIPLIENT leurs retards, et celui-ci se pose sur les 7 jours de
+    # `fundamentals`. Elle est même plus forte ici : le payload porte un COURS,
+    # et un « percentile courant » calculé sur une clôture d'il y a une semaine
+    # répondrait à « cher la semaine dernière ». Le payload sert `price_date`
+    # pour que la fraîcheur ne se devine pas.
+    "relative_valuation": 86400,
+    # Médiane des pairs. Même cadence que le bloc qu'elle compare : ses
+    # chiffres bougent avec les cours, pas avec les dépôts. Clé propre parce
+    # que le coût est propre — 15,1 s à froid pour dix pairs, mesurées.
+    "relative_valuation_peers": 86400,
+    # Distributions sectorielles tirées des cadres SEC `frames`. 7 jours, et
+    # le TTL se cale ici sur la fréquence de CHANGEMENT comme partout : un
+    # cadre annuel ne bouge que quand de nouveaux 10-K arrivent, et un quartile
+    # calculé sur 200 à 700 sociétés ne se déplace pas d'une poignée de dépôts.
+    # Le coût évité est concret : six cadres, ~4 Mo et ~2 s à froid. Le `n` du
+    # secteur est servi dans la réponse — un cadre se remplit pendant un an
+    # (CY2025 comptait 5 655 sociétés contre 6 056 pour CY2024 au 2026-09-18),
+    # et un percentile sur un cadre encore creux doit se voir.
+    "sector_frames": 604800,
 }
 
 if FMP_API_KEY is None:

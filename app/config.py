@@ -370,6 +370,120 @@ CACHE_TTL: dict[str, int] = {
     # que récupérer la mémoire. Clé propre et non celle de `risk` : une
     # nouvelle famille de données a sa clé dans cette table (doctrine Cache).
     "risk_metrics": 604800,
+    # --- CACHE NÉGATIF FMP -------------------------------------------------
+    #
+    # TROIS clés et non une, parce qu'un refus, une absence et un vide ne sont
+    # PAS la même chose — et parce qu'une panne n'entre dans aucune des trois.
+    # Cf. `FMPService._NEGATIVE_KINDS` pour la table complète.
+    #
+    # Le chiffre qui les justifie, mesuré le 2026-09-18 en production sur sept
+    # symboles JAMAIS consultés par l'application (PG, ADBE, JNJ, XOM, CVX,
+    # WMT, LLY), donc à cache froid par construction : FMP a servi **2 appels
+    # sur 56** (`analyst-estimates` sur ADBE et XOM). Les 54 autres ont
+    # consommé le budget de 250 appels/jour pour rien, et le reconsomment à
+    # CHAQUE requête puisque `_get` n'écrit dans le cache qu'après tous ses
+    # garde-fous. Un seul balayage de sept titres brûle 22 % du budget
+    # quotidien sans servir une ligne.
+    #
+    # `fmp_refusal` — 6 h. Un refus de plan (402, 403, « Legacy Endpoint »,
+    # `Error Message`) est une propriété de l'ABONNEMENT, pas du marché : il ne
+    # change qu'au changement de plan. 6 h borne la perte à 4 appels par couple
+    # (endpoint, symbole) et par jour au lieu d'un par requête, et laisse une
+    # souscription élargie devenir visible LE JOUR MÊME. 7 jours auraient été
+    # défendables sur la fréquence de changement, et inacceptables sur le
+    # risque : un cache négatif trop long transforme une panne de plan
+    # passagère en source morte dont plus rien ne dit qu'elle pourrait revenir.
+    "fmp_refusal": 21600,
+    # `fmp_not_found` — 6 h. FMP ne connaît pas ce symbole. Ce n'est ni un
+    # refus (le plan n'y est pour rien) ni un vide (la ressource n'existe pas).
+    # Même durée que le refus mais clé DISTINCTE : les deux se retunent
+    # séparément, et surtout ils ne se relisent jamais l'un pour l'autre.
+    "fmp_not_found": 21600,
+    # `fmp_empty` — 1 h, et c'est le plus court des trois DÉLIBÉRÉMENT. Un
+    # corps vide sur un symbole valide est une absence de DONNÉE, pas un refus :
+    # elle peut se remplir le jour même (un split annoncé, un dividende
+    # déclaré). C'est exactement l'ambiguïté que `AUDIT_DATA.md` §4.2 nomme
+    # (« pas de split » indiscernable d'« appel échoué ») : on ne la résout pas
+    # ici, on refuse juste de la figer six heures.
+    "fmp_empty": 3600,
+}
+
+# --- Budget de débit TwelveData ---------------------------------------------
+#
+# Plan gratuit : **800 crédits/jour et 8 requêtes/minute**. Le dépôt n'avait
+# aucun limiteur pour cette source alors qu'il en a un par régulateur (SEC,
+# FINRA, CFTC, FRED, EIA) — c'était le seul fournisseur à quota publié sans
+# budget câblé, et `get_time_series` allait le faire sortir du seul usage
+# unitaire qu'il avait.
+#
+# Le dimensionnement suit exactement le raisonnement de `FRED_LIMITER` : avec
+# un GCRA, le pire cas sur une fenêtre de 60 s vaut `rafale + débit × 60`.
+# 4 + (4/60) × 60 = **8**, soit le plafond à la requête près. Un débit plus
+# large aurait autorisé 12 ou 16 départs dans la même minute.
+#
+# Ce limiteur borne la MINUTE, pas le JOUR : les 800 crédits sont tenus par
+# autre chose — TwelveData est DERNIER dans chacune de ses chaînes et son
+# OHLCV quotidien est caché 24 h. Un limiteur ne remplace pas une position
+# dans une chaîne.
+TWELVEDATA_RATE_LIMIT_PER_SEC: float = 4.0 / 60.0
+TWELVEDATA_RATE_BURST: int = 4
+
+# --- Préchauffage de la macro étendue ---------------------------------------
+#
+# Mesuré (`docs/macro-extended.md`) : les 7 groupes de `/macro/us/extended` à
+# froid coûtent **63 appels FRED et 28,7 s** d'attente imposée par
+# `FRED_LIMITER`. Le premier visiteur après expiration paie la totalité.
+#
+# La tâche de fond réchauffe UN groupe à la fois. Quand tout est chaud elle ne
+# coûte AUCUN appel sortant — `get_extended_group` lit le cache de chaque série
+# avant d'appeler FRED — donc un balayage fréquent est gratuit et seul le
+# groupe réellement expiré est repayé.
+#
+# `MACRO_PREWARM_FIRST_DELAY_SECONDS` : le démarrage n'attend rien, et la tâche
+# non plus ne démarre rien pendant que l'application se met en ligne. 30 s.
+# `MACRO_PREWARM_GROUP_SPACING_SECONDS` : 20 s entre deux groupes, soit ~2 min
+# pour un balayage complet. À froid, un groupe coûte 4 à 18 appels ; espacer
+# garantit qu'un balayage ne heurte jamais la rafale de 20 de `FRED_LIMITER`.
+# `MACRO_PREWARM_CYCLE_SECONDS` : 900 s. Le TTL le plus court d'un groupe est
+# `macro` (6 h) ; un balayage tous les quarts d'heure laisse au pire 15 min
+# d'entrée expirée, et coûte 63 lectures Redis quand rien n'a expiré.
+MACRO_PREWARM_ENABLED: bool = (
+    os.getenv("MACRO_PREWARM_ENABLED", "1").strip().lower()
+    not in ("0", "false", "no", "off")
+)
+MACRO_PREWARM_FIRST_DELAY_SECONDS: float = 30.0
+MACRO_PREWARM_GROUP_SPACING_SECONDS: float = 20.0
+MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
+
+# --- Seuils de péremption des jeux RECONSTRUITS -----------------------------
+#
+# Un seuil PAR TABLE, jamais un seuil global : les quatre jeux ne sont pas
+# rafraîchis à la même cadence et un seuil commun serait faux trois fois sur
+# quatre. Servis dans `/api/v1/health` à côté de l'âge mesuré, pour que le
+# lecteur puisse juger lui-même plutôt que de croire une étiquette.
+#
+# - `universe` — instantané FinanceDatabase, rafraîchi à la main. La liste des
+#   sociétés cotées bouge lentement ; au-delà d'un trimestre, radiations et
+#   introductions se sont accumulées assez pour que `/peers` et le screener
+#   servent un univers qui n'existe plus. **90 jours.**
+# - `thirteenf_breadth` — trimestriel par construction, et les jeux structurés
+#   SEC paraissent ~65 jours après la clôture du trimestre. Le seuil doit donc
+#   couvrir un trimestre PLUS ce délai de publication, sinon il crie à chaque
+#   trimestre pendant deux mois. 92 + 65 = 157, arrondi à **165 jours** ;
+#   au-delà, c'est un trimestre entier qui a été sauté.
+# - `financial_metrics` — même cadence trimestrielle, calée sur la saison des
+#   10-K, mais sans délai de publication propre (le bulk est republié tous les
+#   jours). **120 jours.**
+# - `analyst_estimates_capture` — job quotidien à 22:00 UTC. Un consensus bouge
+#   d'un jour à l'autre (EOG `0y` : 16,57 → 16,93 en 7 jours) ; **3 jours**
+#   couvrent un week-end plus une exécution manquée. C'est le seul des quatre
+#   dont le cron n'a jamais été confirmé sur le plan Railway — c'est donc celui
+#   pour lequel l'alerte a le plus de chances de servir.
+FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
+    "universe": 90,
+    "thirteenf_breadth": 165,
+    "financial_metrics": 120,
+    "analyst_estimates_capture": 3,
 }
 
 if FMP_API_KEY is None:

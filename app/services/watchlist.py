@@ -452,6 +452,39 @@ async def load_series(yfinance: Any, symbols: Sequence[str]) -> dict[str, tuple[
 
     Chaque titre demandé a une entrée, toujours. Une clé absente et une série
     vide ne diraient pas la même chose, et une seule des deux doit exister.
+
+    ## LE GROUPÉ A ÉTÉ ÉCRIT, MESURÉ, ET ABANDONNÉ — 2026-09-18
+
+    `yf.download(tickers, group_by="ticker")` est présenté partout comme « un
+    appel pour N titres ». **Il ne l'est pas**, et c'est vérifiable dans la
+    source de la lib : `yfinance.multi.download` appelle `_download_one` PAR
+    TICKER dans un pool de `min(len(tickers), cpu_count() * 2)` threads. Il n'y
+    a pas d'endpoint Yahoo groupé derrière — il y a N allers-retours, comme
+    ici, avec une autre plomberie.
+
+    Mesuré sur 25 titres, un an de séances, **processus neufs et cache vide**,
+    trois répétitions alternées :
+
+        per-ticker (ce code, 8 en vol)   1,012   0,988   1,084  s
+        yf.download groupé               1,023   1,112   1,133  s
+
+    **Aucun gain**, et le groupé est même marginalement plus lent. Le 0,71 s
+    contre 0,17 s relevé au premier essai était un artefact : les deux mesures
+    partageaient un processus, et le groupé passait en SECOND, avec le cache de
+    fuseaux de yfinance et la session TLS déjà chauds.
+
+    Ce que le groupé aurait coûté, en regard de ce zéro : un second namespace
+    de cache — obligatoire, parce que `yf.download` rend un index SANS fuseau
+    (`'2025-09-18T00:00:00'` contre `'2025-09-18T00:00:00-04:00'`) et convertit
+    la trame large en float32 (`Adj Close` 237.0045166015625 contre
+    237.00450134277344) — donc deux contenus différents qu'il aurait fallu
+    empêcher de partager une clé, plus un repli per-ticker pour les symboles
+    qu'un lot laisse vides. Deux chemins et deux caches pour 0 %.
+
+    Le chiffre de « ~4,5 s à froid pour 10 lignes » qui motivait ce chantier
+    appartient à `watchlist_metrics` (25 titres, `.info` + GARCH), pas à cette
+    route-ci : la Phase 0 de `watchlist` mesurait déjà **0,44 s pour 25
+    titres**. Il n'y avait pas de temps à récupérer ici.
     """
     ordered = list(dict.fromkeys(symbols))
     if not ordered:

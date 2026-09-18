@@ -30,6 +30,8 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | back #108 | Alertes de dépôt SEC | Fiche : retard de publication, comptes déclarés inutilisables, changement d’auditeur, départ de dirigeant ; zéro appel réseau de plus |
 | back #109 | Rendement actionnaire et multiples historiques | Fiche : dividendes + rachats, dilution, bandes de P/E et P/FCF, pairs et percentiles sectoriels |
 | back #110 | DCF inversé et coût du capital | Fiche : prime sourcée et datée, sensibilité à ±1 point, croissance implicite avant toute valeur |
+| front #59 | Valorisation et alertes à l’écran | Fiche : DCF inversé, coût du capital, grille de sensibilité, bandes de multiples, pairs, rendement actionnaire, alertes de dépôt |
+| back #112 | Un périmètre qui annonçait mal sa taille | Les alertes disaient « sept types » pour neuf servis ; le nombre est désormais compté dans le code |
 | back #111 | Fiabilité des sources | Socle : cache négatif des refus FMP, chaînes réordonnées sur mesure, repli TwelveData, préchauffage macro, âge des données |
 
 **État : 55 livrés, 6 livrés en partie, 77 à faire, 6 décisions à prendre.** Tests du back 1 501 → 2 020, outils MCP 46 → 59, onglets de la fiche 9 → 12, sections Macro 5 → 14.

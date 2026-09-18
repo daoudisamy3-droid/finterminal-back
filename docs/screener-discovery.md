@@ -372,7 +372,7 @@ en écarte `financial_metrics` : son `refresh_*` la régénère, et une recréat
 au boot masquerait une ingestion oubliée derrière une table vide mais neuve.
 
 Pour la créer à la main (base sans l'application, ou rôle sans droit DDL au
-boot), l'ordre exact est dans `docs/phase0/screener-discovery.md` §6.
+boot), l'ordre exact est dans `docs/phase0/screener-discovery.md` §8.
 
 **Ordre d'ingestion recommandé** — les étapes sont indépendantes, mais
 `--stage bulk` exige l'archive :

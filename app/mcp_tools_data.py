@@ -41,7 +41,7 @@ exactement ce qu'il apprendrait du 400. Il l'apprend même sans aller-retour.
 une inférence fausse tirée de deux 400 qui avaient une autre cause : `CPI`
 n'est pas une clé EU, et `ZZZZ` n'est une clé nulle part.)
 
-## Le screener porte 22 paramètres, et c'est voulu
+## Le screener porte 35 paramètres, et c'est voulu
 
 Les aplatir en un objet libre ferait perdre à l'agent les bornes, les valeurs
 par défaut et les types. Un filtre financier actif exclut par construction les
@@ -49,6 +49,15 @@ par défaut et les types. Un filtre financier actif exclut par construction les
 `TRUE` — et c'est la doctrine `null ≠ 0` appliquée au filtrage, pas un effet
 de bord. La description le dit, parce qu'un total qui chute d'un coup se
 diagnostique mal.
+
+Le compteur est passé de 22 à 35 avec les filtres de DÉCOUVERTE : la
+capitalisation en montant, le rendement du dividende, la dette rapportée à la
+capitalisation, trois scores de qualité pré-calculés, le classement SIC et les
+achats groupés d'initiés. Chacun aurait pu être « simplifié » en un objet de
+filtres libre ; aucun ne l'a été, pour la raison ci-dessus. Le seul paramètre
+volontairement ABSENT du schéma MCP est `q` : la recherche par nom sert un
+humain qui tape dans une barre, pas un agent qui sait déjà quel univers il
+veut.
 """
 
 # PAS de `from __future__ import annotations`. Troisième module concerné, même
@@ -103,7 +112,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 29 outils portefeuille, watchlist, macro, énergie, marchés et screener."""
+    """Enregistre les 30 outils portefeuille, watchlist, macro, énergie, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -947,6 +956,19 @@ def register(server: FastMCP) -> None:
         min_revenue_cagr_3y: float | None = None,
         min_revenue_cagr_5y: float | None = None,
         min_net_income_cagr_3y: float | None = None,
+        min_market_cap: float | None = None,
+        max_market_cap: float | None = None,
+        min_dividend_yield: float | None = None,
+        max_dividend_yield: float | None = None,
+        max_debt_to_market_cap: float | None = None,
+        min_piotroski: float | None = None,
+        min_altman_z2: float | None = None,
+        min_roic: float | None = None,
+        max_roic: float | None = None,
+        min_insider_buyers: float | None = None,
+        min_insider_buy_value: float | None = None,
+        sic: int | None = None,
+        sic_division: str | None = None,
         sort: str | None = None,
         order: str = "desc",
         limit: int = 50,
@@ -981,6 +1003,45 @@ def register(server: FastMCP) -> None:
         dix mois, et deux lignes peuvent porter des périodes distantes de
         11 mois.
 
+        DEUX CAPITALISATIONS, ET ELLES NE SONT PAS INTERCHANGEABLES.
+        `market_cap` est la CATÉGORIE textuelle de FinanceDatabase (« Large
+        Cap »…), dont le dataset ne publie aucune borne chiffrée.
+        `min_market_cap` / `max_market_cap` filtrent le MONTANT en dollars,
+        calculé en interne (cours yfinance × actions déposées à la SEC ×
+        facteur de splits). « Entre 2 et 10 milliards » s'écrit
+        `min_market_cap=2e9, max_market_cap=1e10` — et pas avec la catégorie,
+        qui ne sait pas l'exprimer.
+
+        UN RENDEMENT DE DIVIDENDE ABSENT N'EST PAS ZÉRO. Un émetteur qui ne
+        distribue pas a `dividend_yield: null` : il est écarté par
+        `min_dividend_yield` ET par `max_dividend_yield`. Écrire zéro le ferait
+        apparaître dans « rendement au plus 3 % », où une société qui ne
+        distribue rien n'a rien à faire.
+
+        LES SCORES SONT DES COORDONNÉES, PAS DES VERDICTS. `min_piotroski`
+        (0 à 9), `min_altman_z2` (seuils publiés 1,10 et 2,60) et `min_roic`
+        (en %) sont pré-calculés pour tout l'univers depuis les mêmes séries
+        XBRL que `ticker_quality`. Les seuils cités sont des références de
+        littérature. `piotroski_criteria_evaluated` accompagne chaque score :
+        6 sur 7 n'est pas 6 sur 9, et un critère non calculable n'est jamais
+        compté comme un échec.
+
+        `min_insider_buyers` compte les initiés DISTINCTS ayant déclaré un
+        achat sur le marché pendant la fenêtre du jeu trimestriel SEC — une
+        mesure de dépôts publics, jamais une recommandation. Le jeu accuse
+        plusieurs mois de décalage : appeler `screener_insider_cluster_buys`
+        plutôt que ce filtre donne la fenêtre exacte dans la réponse.
+
+        `sic` et `sic_division` sont le classement de la SEC, DISTINCT du GICS
+        approximé de `sector` — voir `screener_options` pour les divisions
+        réellement présentes.
+
+        QUATRE DATES DE SNAPSHOT EN PLUS dans la réponse
+        (`market_snapshot_date`, `quality_snapshot_date`,
+        `classification_snapshot_date`, `insider_snapshot_date`) : les colonnes
+        de découverte viennent de quatre ingestions indépendantes, et un cours
+        du jour ne se lit pas comme un jeu d'initiés vieux d'un trimestre.
+
         Objet métier nu, sans enveloppe. `limit` borne la réponse.
         """
         params: dict[str, Any] = {
@@ -1007,6 +1068,19 @@ def register(server: FastMCP) -> None:
             "min_revenue_cagr_3y": min_revenue_cagr_3y,
             "min_revenue_cagr_5y": min_revenue_cagr_5y,
             "min_net_income_cagr_3y": min_net_income_cagr_3y,
+            "min_market_cap": min_market_cap,
+            "max_market_cap": max_market_cap,
+            "min_dividend_yield": min_dividend_yield,
+            "max_dividend_yield": max_dividend_yield,
+            "max_debt_to_market_cap": max_debt_to_market_cap,
+            "min_piotroski": min_piotroski,
+            "min_altman_z2": min_altman_z2,
+            "min_roic": min_roic,
+            "max_roic": max_roic,
+            "min_insider_buyers": min_insider_buyers,
+            "min_insider_buy_value": min_insider_buy_value,
+            "sic": sic,
+            "sic_division": sic_division,
             "sort": sort,
         }
         # `None` retiré plutôt que transmis : un `sector=None` en query string
@@ -1015,4 +1089,86 @@ def register(server: FastMCP) -> None:
         params.update({k: v for k, v in optional.items() if v is not None})
         return await relay_get(
             "/api/v1/screener", params, narrow_with="un `limit` plus petit"
+        )
+
+    @server.tool()
+    async def screener_insider_cluster_buys(
+        min_buyers: int = 2,
+        min_buy_value: float | None = None,
+        min_market_cap: float | None = None,
+        max_market_cap: float | None = None,
+        sector: str | None = None,
+        country: str | None = None,
+        sort: str = "insider_buyers",
+        order: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """Titres où PLUSIEURS initiés ont déclaré un achat sur la même fenêtre.
+
+        UNE MESURE, JAMAIS UN SIGNAL D'ACHAT. Le payload sert un compte
+        d'initiés distincts, un montant déclaré et une fenêtre datée ; il n'en
+        tire aucune conclusion. Même doctrine que `ticker_insiders`,
+        `ticker_ownership_filings` et `ticker_quality` : on sert une
+        coordonnée, l'appelant décide.
+
+        C'EST UN OUTIL DE DÉCOUVERTE, et c'est ce qui le distingue de
+        `ticker_insiders`. Celui-ci répond « qui a acheté ce titre ? » et
+        coûte 10,6 s à froid, un titre à la fois ; celui-là répond « sur quels
+        titres du marché plusieurs dirigeants ont-ils acheté ? », ce qui
+        n'était pas une question posable avant. La source est le jeu
+        **Insider Transactions Data Sets** trimestriel de la SEC : tout le
+        marché en une requête, pré-agrégé en base.
+
+        LA FENÊTRE EST DANS LA RÉPONSE, ET IL FAUT LA LIRE. `window_start`,
+        `window_end` et `dataset` bornent les DÉPÔTS du jeu servi. La SEC
+        publie ces jeux avec plusieurs mois de décalage, comme les 13F :
+        mesuré le 2026-09-18, le plus récent disponible était `2026q1`, donc
+        des dépôts de janvier à mars 2026. « Récemment » ne veut PAS dire
+        cette semaine. Ne jamais présenter ces achats comme récents sans
+        citer la fenêtre rendue.
+
+        SEUL L'ACHAT SUR LE MARCHÉ EST COMPTÉ (code de transaction `P`).
+        Mesuré sur `2026q1` : 5 935 achats, contre 24 690 attributions (`A`)
+        et 27 019 retenues d'actions pour l'impôt (`F`). Une attribution de
+        RSU n'est pas une conviction, et la compter comme telle serait
+        l'erreur la plus facile de cette famille.
+
+        LES INITIÉS SONT COMPTÉS DISTINCTS. Un dirigeant qui achète trois fois
+        dépose trois Form 4 ; `insider_buyers` le compte UNE fois, et
+        `insider_buy_transactions` dit combien de transactions il y a eu
+        derrière. Confondre les deux ferait passer une conviction individuelle
+        pour un mouvement collectif.
+
+        `min_buyers` vaut 2 par défaut — c'est ce qui rend le mot « groupés »
+        vrai. Mesuré sur `2026q1` : 469 émetteurs à 2 initiés acheteurs, 266 à
+        3, 153 à 4, 92 à 5.
+
+        Aucun défaut de pays, contrairement à `screener` : le périmètre est
+        déjà celui des déposants Form 4 auprès de la SEC. Filtrer en plus sur
+        le pays du SIÈGE écarterait une société irlandaise cotée au Nasdaq
+        dont cinq dirigeants viennent d'acheter.
+
+        Objet métier nu, sans enveloppe. `limit` borne la réponse.
+        """
+        params: dict[str, Any] = {
+            "min_buyers": min_buyers,
+            "sort": sort,
+            "order": order,
+            "limit": limit,
+            "offset": offset,
+        }
+        optional = {
+            "min_buy_value": min_buy_value,
+            "min_market_cap": min_market_cap,
+            "max_market_cap": max_market_cap,
+            "sector": sector,
+            "country": country,
+        }
+        # `None` retiré plutôt que transmis, même raison que le screener.
+        params.update({k: v for k, v in optional.items() if v is not None})
+        return await relay_get(
+            "/api/v1/screener/insider-cluster-buys",
+            params,
+            narrow_with="un `limit` plus petit ou un `min_buyers` plus élevé",
         )

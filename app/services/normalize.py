@@ -261,6 +261,80 @@ def twelvedata_quote_to_fmp(quote: dict | None, symbol: str) -> list[dict]:
     ]
 
 
+def twelvedata_time_series_to_ohlcv(
+    payload: dict | None,
+) -> list[dict[str, Any]]:
+    """Série `/time_series` TwelveData -> la forme d'enregistrement SERVIE.
+
+    La cible n'est PAS la forme FMP, et c'est un choix mesuré. `/ohlcv` est
+    l'une des familles dont `AUDIT_DATA.md` §1.1 constate déjà que la forme
+    dépend de la source (FMP rend `date/open/...`, yfinance rend
+    `Date/Open/...`). Depuis le 2026-09-18, yfinance est en TÊTE de la chaîne
+    quotidienne : la forme que les consommateurs lisent réellement est la
+    sienne, et c'est celle-là qu'on imite — `Date`, `Open`, `High`, `Low`,
+    `Close`, `Volume`, ordre ASCENDANT, floats. Normaliser vers FMP ferait
+    ressembler le troisième repli à une source que le premier n'imite pas.
+
+    **Trois traits de la source, mesurés le 2026-09-18 et non supposés** :
+
+    1. les valeurs sont des **chaînes** (`"close": "337"`), donc converties ;
+    2. `values` est **descendant** (le plus récent d'abord), donc renversé —
+       `parse_closes` et `close_at_or_before` du dépôt supposent tous l'ordre
+       croissant, et une série à l'envers ferait de `closes[-1]` le point le
+       plus VIEUX sans qu'aucune garde ne le voie ;
+    3. `datetime` vaut `"2026-09-17"` en `1day`, sans heure. On l'étend en
+       `"2026-09-17T00:00:00"` pour que `datetime.fromisoformat` rende la même
+       chose que sur la voie yfinance. **Aucun fuseau n'est ajouté** : la voie
+       groupée de yfinance n'en porte pas non plus, et fabriquer un décalage
+       qu'on n'a pas lu serait inventer l'heure de clôture d'une place.
+
+    **Ce que cette série N'EST PAS, et il faut le savoir avant de la lire** :
+    TwelveData sert une série ajustée des **splits** et **pas des dividendes**,
+    et n'expose aucun paramètre d'ajustement sur le plan gratuit. La voie
+    yfinance de `/ohlcv`, elle, sert un **rendement total** reconstruit
+    (`auto_adjust=True`, cf. la section « Séries de prix yfinance »). Les deux
+    ne répondent donc pas à la même question — `source: "twelvedata"` dans
+    l'enveloppe est la seule chose qui le dise, et c'est pourquoi ce repli est
+    **dernier** : il ne sert que là où aucune série de rendement total n'existe.
+
+    Une ligne dont la clôture est illisible est **écartée**, jamais servie à
+    `null` : un point OHLCV sans clôture n'est pas un point.
+    """
+    if not payload:
+        return []
+    values = payload.get("values")
+    if not isinstance(values, list) or not values:
+        return []
+
+    out: list[dict[str, Any]] = []
+    for row in values:
+        if not isinstance(row, dict):
+            continue
+        raw_date = row.get("datetime")
+        close = _to_float(row.get("close"))
+        if raw_date is None or close is None:
+            continue
+        stamp = str(raw_date).replace(" ", "T")
+        if "T" not in stamp:
+            stamp = f"{stamp}T00:00:00"
+        volume = _to_float(row.get("volume"))
+        out.append(
+            {
+                "Date": stamp,
+                "Open": _to_float(row.get("open")),
+                "High": _to_float(row.get("high")),
+                "Low": _to_float(row.get("low")),
+                "Close": close,
+                # `Volume` reste un entier là où il est entier — c'est ce que
+                # rend la voie yfinance, et un `36632800.0` dans une colonne de
+                # volume se lit comme une moyenne.
+                "Volume": int(volume) if volume is not None else None,
+            }
+        )
+    out.reverse()
+    return out
+
+
 def twelvedata_market_entry(quote: dict | None) -> dict | None:
     """Normalise une quote TwelveData pour /markets/* (indices/forex/commodities).
 

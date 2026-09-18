@@ -141,13 +141,23 @@ async def _route(
     fmp_func: Callable[[str], Awaitable[Any]] | None,
     edgar_func: Callable[[str], Awaitable[Any]] | None,
     yf_func: Callable[[str], Awaitable[Any]] | None,
+    extra_funcs: dict[str, Callable[[str], Awaitable[Any]] | None] | None = None,
 ) -> dict[str, Any]:
-    """Coordonne l'appel multi-source et traduit en HTTPException."""
+    """Coordonne l'appel multi-source et traduit en HTTPException.
+
+    `extra_funcs` ouvre les trois sources historiques à une quatrième sans
+    ajouter un paramètre nommé par fournisseur. `try_sources` accepte depuis
+    toujours un dictionnaire de taille quelconque — c'est cette signature-ci
+    qui figeait le plan à `fmp`/`edgar`/`yfinance`, et c'est pour ça que
+    `ROUTING_POLICY["ohlcv_daily"]` déclarait TwelveData sans que personne ne
+    l'appelle (`AUDIT_DATA.md` §1.4).
+    """
     symbol = symbol.upper()
     fetch_funcs = {
         "fmp": fmp_func,
         "edgar": edgar_func,
         "yfinance": yf_func,
+        **(extra_funcs or {}),
     }
     try:
         return await try_sources(symbol, family, fetch_funcs)
@@ -260,6 +270,7 @@ async def get_quote(
 @router.get("/{symbol}/ohlcv")
 async def get_ohlcv(
     symbol: str,
+    request: Request,
     period: str = Query("max"),
     timeframe: str = Query("1day", description="Bougie : 1day, 1hour, 4hour"),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
@@ -288,12 +299,32 @@ async def get_ohlcv(
     symbol_u = symbol.upper()
 
     if timeframe == "1day":
+        twelvedata = getattr(request.app.state, "twelvedata", None)
+
+        async def _td_series(s: str) -> Any:
+            """Troisième source de prix, et la PREMIÈRE vraie redondance.
+
+            Elle ne lève pas (le client rend `None` + warning) : un `None` ne
+            ferait pas avancer `try_sources`, qui n'avance que sur une
+            exception. On traduit donc l'absence en `DataIncompleteError`,
+            l'espèce que la chaîne comprend et qui dit la vérité — la source a
+            répondu, sans donnée.
+            """
+            if twelvedata is None:
+                raise SourceUnavailableError("twelvedata", "source non câblée")
+            payload = await twelvedata.get_time_series(s, interval="1day")
+            records = normalize.twelvedata_time_series_to_ohlcv(payload)
+            if not records:
+                raise DataIncompleteError()
+            return records
+
         return await _route(
             symbol,
             "ohlcv",
             fmp_func=lambda s: fmp.get_historical_prices(s),
             edgar_func=None,
             yf_func=lambda s: yfsvc.get_history(s, period=period),
+            extra_funcs={"twelvedata": _td_series},
         )
 
     # `base_response` ne porte PLUS `source` : le nom d'une source ne se pose
@@ -1172,11 +1203,16 @@ async def get_news(
     limit: int = Query(20, ge=1, le=100),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """News financières. Finnhub prioritaire (normalisé FMP), FMP puis TwelveData."""
+    """News financières. Finnhub prioritaire (normalisé FMP), puis FMP.
+
+    **TwelveData a quitté cette chaîne** (cf. `ROUTING_POLICY["news"]`) : sa
+    méthode interrogeait `/quote`, brûlait un crédit et rendait toujours `[]`.
+    Une cotation non US sort donc maintenant en `source: "none"` plutôt qu'en
+    `source: "twelvedata"` avec une liste vide.
+    """
     symbol = symbol.upper()
     fmp, _, _ = services
     finnhub = getattr(request.app.state, "finnhub", None)
-    twelvedata = getattr(request.app.state, "twelvedata", None)
 
     to_date = date.today()
     from_date = to_date - timedelta(days=30)
@@ -1194,12 +1230,7 @@ async def get_news(
     async def _fmp() -> Any:
         return await fmp.get_news(symbol, limit=limit)
 
-    async def _td() -> Any:
-        if twelvedata is None:
-            return None
-        return await twelvedata.get_news(symbol)
-
-    builders = {"finnhub": _finnhub, "fmp": _fmp, "twelvedata": _td}
+    builders = {"finnhub": _finnhub, "fmp": _fmp}
     us_listed = is_us_listed(symbol)
     if not us_listed:
         logger.info("routing %s : finnhub skipped (non-US ticker)", symbol)

@@ -7,20 +7,27 @@ source (à la demande, pour debug).
 ## Le bloc `freshness` — dire l'âge des jeux RECONSTRUITS
 
 `AUDIT_DATA.md` §5 ligne 15 : « refreshes manuels (univers, 13F, bulk) et cron
-d'estimations non confirmé ; **pas d'alerte de péremption** ». Quatre jeux sont
-rebâtis par des scripts lancés à la main (ou par un cron Railway qui n'a jamais
-été confirmé), et rien n'avertissait qu'ils dataient. La seule trace était la
-`snapshot_date` servie au fond d'un payload de screener — visible par celui qui
-la cherche, invisible par celui qui ne sait pas qu'il faut la chercher.
+d'estimations non confirmé ; **pas d'alerte de péremption** ». Cinq jeux sont
+rebâtis par des scripts, et rien n'avertissait qu'ils dataient. La seule trace
+était la `snapshot_date` servie au fond d'un payload de screener — visible par
+celui qui la cherche, invisible par celui qui ne sait pas qu'il faut la
+chercher.
+
+**« Cron d'estimations non confirmé » n'est plus vrai depuis le 2026-09-18** :
+il tourne, sur un service Railway dédié, et sa configuration a été retrouvée
+(`docs/phase0/scheduled-refreshes.md` §1). La phrase était restée juste des
+semaines après avoir cessé de l'être, parce qu'aucune lecture du code ne
+pouvait la contredire — c'est précisément ce que le sous-bloc `schedule`
+ci-dessous supprime.
 
 **Lecture seule, aucune écriture, aucun cron.** Un `SELECT max(snapshot_date)`
-par table, quatre requêtes, exécutées à la demande. L'alternative — un booléen
+par table, cinq requêtes, exécutées à la demande. L'alternative — un booléen
 de péremption stocké — serait fausse dès le lendemain et demanderait un job
 pour la retourner : c'est exactement l'arbitrage de `halal_status`, où l'état
 est DÉRIVÉ à la lecture et jamais stocké.
 
 **Le seuil est SERVI à côté de l'âge**, jamais seulement le verdict. Un lecteur
-qui ne partage pas notre choix de 90 ou 165 jours doit pouvoir juger lui-même ;
+qui ne partage pas notre choix de 100 ou 165 jours doit pouvoir juger lui-même ;
 servir « périmé » sans dire à partir de quand, ce serait un verdict, et le
 dépôt sert des mesures.
 

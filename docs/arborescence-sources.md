@@ -219,7 +219,7 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 - **Aucun préchauffage des groupes macro** — Le premier visiteur après expiration du cache paie 63 appels FRED et 28,7 s. Une tâche de fond réglerait ça.
 - **Réveil à froid du service Railway** — Le portefeuille a mis 33 s à répondre après une longue inactivité, contre 0,17 s à chaud. Le front abandonne à 20 s.
 - **Unité de la capitalisation sur les cotations en sous-unité** — Le back ne sert pas l’unité de l’agrégat : le front l’affiche donc sans unité plutôt que d’affirmer un facteur cent.
-- **Mises à jour de données toujours manuelles** — Univers, 13F et comptes en masse : aucune alerte de péremption, et le cron des estimations n’est pas confirmé.
+- ~~**Mises à jour de données toujours manuelles** — Univers, 13F et comptes en masse : aucune alerte de péremption, et le cron des estimations n’est pas confirmé.~~ **Corrigé le 2026-09-18** : alertes de péremption servies par `/api/v1/health` (cinq jeux), cron des estimations confirmé, et univers / 13F / cours planifiés sur Railway. Le bulk de 1,4 Go reste manuel, et le dit. Cf. `docs/scheduled-refreshes.md`.
 - **Aucun taux d’échec mesuré en continu** — Les échecs ne vivent que dans les journaux Railway ; la sonde de santé interroge AAPL en dur.
 - **Capitalisation absente du screener** — Elle y est une catégorie de texte, pas un montant : impossible de filtrer par taille réelle.
 - **44 branches locales anciennes** — Antérieures à ces chantiers, dans les deux dépôts. À trier si tu veux y voir clair.

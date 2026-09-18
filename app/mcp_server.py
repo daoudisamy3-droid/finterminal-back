@@ -332,10 +332,17 @@ def build_server() -> FastMCP:
     # `relay_get` d'ici, et l'import croisé au niveau du module ferait une
     # boucle. Le coût est nul, `build_server()` n'est appelé qu'au démarrage.
     from app.mcp_tools_data import register as register_data_tools
+    from app.mcp_tools_data import register_discovery as register_discovery_tools
     from app.mcp_tools_ticker import register as register_ticker_tools
 
     register_ticker_tools(server)
     register_data_tools(server)
+    # Découverte par le haut : secteurs, industries, distributions sectorielles,
+    # valorisation historique du marché, résolution de symbole, mouvements du
+    # jour. Seconde fonction du MÊME module plutôt qu'un quatrième fichier :
+    # le compteur par module de `test_mcp_data_tools.py` continue de les
+    # couvrir, et c'est lui qui attrape ce que le total global laisse passer.
+    register_discovery_tools(server)
 
     return server
 

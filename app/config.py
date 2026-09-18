@@ -176,6 +176,24 @@ EIA_RATE_LIMIT_PER_SEC: float = 2.0
 EIA_RATE_BURST: int = 10
 TWELVEDATA_BASE_URL: str = "https://api.twelvedata.com"
 
+# multpl.com — CAPE de Shiller, P/E et rendements du S&P 500 depuis 1871.
+#
+# AUCUNE clé, aucune API : du HTML scrapé. `robots.txt` mesuré le 2026-09-18
+# ne porte qu'une ligne `Sitemap:` — ni `Disallow`, ni `Crawl-delay`. Le site
+# ne publie donc AUCUN plafond, et c'est exactement pourquoi on se cale très
+# bas : c'est un site personnel qui rend un service gratuit, pas un
+# fournisseur avec un contrat. Le pire cas — 4 pages à froid, une fois par
+# jour — passe en 8 secondes d'attente imposée, ce que personne ne remarque
+# derrière un cache de 24 h.
+#
+# Budget PROPRE, `MULTPL_LIMITER` (dans `app/services/multpl.py`) : jamais
+# `SEC_LIMITER`, `FRED_LIMITER`, `FINRA_LIMITER`, `CFTC_LIMITER` ni
+# `EIA_LIMITER`. La règle « un limiteur par fournisseur » n'a pas d'exception
+# de commodité, et elle vaut d'autant plus quand la sanction est inconnue.
+MULTPL_BASE_URL: str = "https://www.multpl.com"
+MULTPL_RATE_LIMIT_PER_SEC: float = 0.5
+MULTPL_RATE_BURST: int = 2
+
 # FINRA Query API — short interest bimensuel (Rule 4560).
 #
 # Les credentials sont OPTIONNELS et le resteront tant que l'accès anonyme
@@ -459,6 +477,41 @@ CACHE_TTL: dict[str, int] = {
     # (CY2025 comptait 5 655 sociétés contre 6 056 pour CY2024 au 2026-09-18),
     # et un percentile sur un cadre encore creux doit se voir.
     "sector_frames": 604800,
+    # --- Découverte par le haut (chantier `sectors-and-discovery`) ----------
+    #
+    # Secteurs et industries Yahoo (`yf.Sector`, `yf.Industry`). 24 h, et ce
+    # TTL est le plus AGRESSIF de la table rapporté à ce qu'il protège : la
+    # source est une API INTERNE de Yahoo, sans contrat ni quota publié, et le
+    # coût d'un appel de trop n'est pas un chiffre périmé mais un blocage par
+    # IP. La fréquence de changement le permet : une pondération sectorielle
+    # de marché bouge de quelques centièmes de point par séance — mesuré, la
+    # technologie pèse 32,75 % et le dernier des onze secteurs 1,86 %, des
+    # ordres de grandeur qu'une journée ne déplace pas.
+    #
+    # Le contre-argument (« les poids bougent avec les cours ») est vrai et ne
+    # suffit pas : ces listes servent à CHOISIR un secteur à regarder, pas à
+    # valoriser une position. Un poids au centième près se lit dans
+    # `/screener`, sur nos propres données.
+    "yahoo_sectors": 86400,
+    # Résolution de symbole. 7 jours : une société change de nom ou de place
+    # de cotation quelques fois par décennie. C'est ce TTL long qui a imposé
+    # de RETIRER les cinq champs de prix que `yf.Lookup` sert au passage —
+    # « un prix ne se cache pas sous `profile` », et encore moins sous une
+    # recherche cachée une semaine.
+    "symbol_search": 604800,
+    # Écrans prédéfinis Yahoo (hausses, baisses, plus actifs, plus shortés).
+    # 15 minutes : c'est le seul payload de ce chantier qui porte des PRIX de
+    # séance, donc son TTL se cale sur le marché et non sur la source. Plus
+    # court serait inutile (ces classements ne se relisent pas à la seconde),
+    # plus long servirait un classement du matin comme celui de l'instant.
+    "yahoo_movers": 900,
+    # Valorisation historique du marché (multpl : CAPE, P/E, rendements).
+    # 24 h, et le point de mesure le justifie seul : les séries sont
+    # MENSUELLES depuis 1871. La seule chose qui bouge d'un jour à l'autre est
+    # la ligne « courante », servie à part sous `current` et datée. Un TTL plus
+    # court ferait re-télécharger 600 Ko de HTML pour quatre chiffres
+    # identiques ; c'est un site personnel, pas une API.
+    "market_valuation": 86400,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

@@ -19,6 +19,7 @@ from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
 from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
+from app.routes.discovery import router as discovery_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
 from app.routes.halal import router as halal_router
 from app.routes.health import router as health_router
@@ -39,10 +40,12 @@ from app.services.fmp import FMPService
 from app.services.fred import FredClient
 from app.services.fx import FXService
 from app.services.macro_prewarm import prewarm_loop, should_prewarm
+from app.services.multpl import MultplClient
 from app.services.portfolio_service import PortfolioService
 from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
 from app.log_redaction import install_secret_redaction
+from app.services.yahoo_discovery import YahooDiscoveryService
 from app.services.yfinance_service import YFinanceService
 
 logging.basicConfig(
@@ -81,6 +84,14 @@ async def lifespan(app: FastAPI):
     # clé ; `EIA_API_KEY` n'ouvre que l'API v2, donc l'historique, donc la
     # moyenne 5 ans côté pétrole. Absente, le client est construit quand même.
     app.state.eia = EiaClient(cache=cache)
+
+    # Découverte par le haut (secteurs, industries, recherche, écrans Yahoo).
+    # Aucune clé : l'API interne de Yahoo n'en demande pas. Sa session
+    # `curl_cffi` est construite paresseusement — le boot ne paie rien pour un
+    # service que la plupart des requêtes n'appellent pas.
+    app.state.yahoo_discovery = YahooDiscoveryService(cache=cache)
+    # multpl : HTML scrapé, aucune clé, budget de débit propre.
+    app.state.multpl = MultplClient(cache=cache)
 
     app.state.fx = FXService(cache=cache)
     app.state.portfolio = PortfolioService(
@@ -170,6 +181,8 @@ async def lifespan(app: FastAPI):
     await app.state.finra.close()
     await app.state.cftc.close()
     await app.state.eia.close()
+    await app.state.yahoo_discovery.close()
+    await app.state.multpl.close()
     await app.state.fx.close()
     await close_db()
     await app.state.cache.close()
@@ -278,6 +291,7 @@ app.include_router(portfolio_router)
 app.include_router(macro_router)
 app.include_router(markets_router)
 app.include_router(screener_router)
+app.include_router(discovery_router)
 app.include_router(health_router)
 
 # Écran de consentement OAuth. Il est monté SEUL : `/authorize`, `/token` et

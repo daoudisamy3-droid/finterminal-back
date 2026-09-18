@@ -789,3 +789,195 @@ class WatchlistItem(Base):
             "added_at": self.added_at.isoformat() if self.added_at else None,
             "notes": self.notes,
         }
+
+
+# --- Découverte : ce que le screener ne savait pas filtrer -------------------
+#
+# TABLE NEUVE, et c'est le cœur de l'arbitrage de schéma. `create_all` crée une
+# table manquante au démarrage ; ce qu'il ne sait pas faire, c'est ALTÉRER une
+# table peuplée. Ajouter la capitalisation en montant à `financial_metrics`
+# (6 985 lignes en production) aurait donc exigé un `ALTER TABLE` manuel sur la
+# table qui porte tous les ratios du screener — et un ALTER manqué ne se voit
+# qu'à la première écriture, en production, sous la forme d'une colonne
+# inconnue. Une table neuve naît vide : elle n'a rien à migrer.
+#
+# **Elle n'a PAS sa place dans `_RECREATED_WHEN_EMPTY`**, exactement pour la
+# raison qui en écarte `financial_metrics` : son `refresh_*` la régénère, et
+# une recréation au boot masquerait une ingestion oubliée derrière une table
+# vide mais neuve.
+#
+# QUATRE GROUPES DE COLONNES, QUATRE CADENCES, QUATRE DATES DE SNAPSHOT. Les
+# confondre serait la même faute que confondre `snapshot_date` (univers) et
+# `metrics_snapshot_date` (bulk) dans la réponse du screener : un cours du jour
+# et un jeu d'initiés vieux de cinq mois ne se lisent pas pareil, et une seule
+# date les ferait passer pour aussi frais l'un que l'autre.
+class DiscoveryMetrics(Base):
+    """Ce qu'il faut pour DÉCOUVRIR un titre qu'on ne détient pas.
+
+    Une ligne = un symbole, alimentée par `scripts/refresh_discovery_metrics.py`
+    en manuel, par étapes indépendantes (`--stage`). Chaque étape écrit ses
+    colonnes et SA date de snapshot ; aucune n'a besoin des autres.
+
+    `financial_metrics` n'est pas modifiée. Les deux tables se joignent au
+    screener par `symbol`, en LEFT JOIN, comme elle : sans borne active, la
+    présence de la jointure ne retire aucune ligne de l'univers.
+    """
+
+    __tablename__ = "discovery_metrics"
+
+    symbol = Column(String, primary_key=True)
+    cik = Column(Integer, nullable=True, index=True)
+
+    # --- Étape `market` : la capitalisation devient un MONTANT ---------------
+    #
+    # La chaîne est `capitalisation = cours x actions x facteur de splits`, et
+    # le troisième terme n'est pas une précaution : mesuré sur 600 émetteurs du
+    # périmètre, **6,7 % ont subi un split sur douze mois**, presque tous des
+    # regroupements de micro-capitalisations (ALCE 1:2500, ADTX trois fois).
+    # Un nombre d'actions daté d'un dépôt multiplié par un cours d'aujourd'hui
+    # sans ce facteur est faux du ratio — c'est le piège des splits du module
+    # portefeuille, rencontré ici une quatrième fois.
+    price = Column(Float, nullable=True)
+    price_date = Column(Date, nullable=True)
+    price_currency = Column(String, nullable=True)
+    shares_outstanding = Column(Float, nullable=True)
+    shares_as_of = Column(Date, nullable=True)
+    # `dei_cover_page` | `xbrl_period_end` | `xbrl_diluted_average`. La base est
+    # SERVIE et jamais substituée en silence : trois bases différentes ne
+    # mesurent pas la même chose, et un écart de rachats se lit dans l'écart.
+    shares_basis = Column(String, nullable=True)
+    split_factor_since_shares = Column(Float, nullable=True)
+    market_cap = Column(Float, nullable=True, index=True)
+    # POURQUOI la capitalisation est absente, quand elle l'est. Quatre refus
+    # mesurés, chacun corrigeant un chiffre faux ET plausible : préférentielle
+    # héritant du compte d'actions ordinaires (BAC-PL à 8 741 Md$), ADR d'un
+    # déposant étranger (VIK à 37 561 Md$), second ticker du même CIK (GOOG et
+    # GOOGL comptés deux fois), base d'actions non vérifiée. Une absence sans
+    # raison enverrait chercher la panne au mauvais endroit.
+    market_cap_status = Column(String, nullable=True, index=True)
+    dividend_ttm_per_share = Column(Float, nullable=True)
+    dividend_yield = Column(Float, nullable=True, index=True)  # en %
+    market_snapshot_date = Column(Date, nullable=True)
+
+    # --- Étape `bulk` : les scores de qualité, pré-calculés ------------------
+    #
+    # Mesuré : `compute_quality` coûte **0,54 ms par émetteur**, soit +4 s sur
+    # les 236 s de parse des 6 985 émetteurs du périmètre (+1,6 %). Le calcul à
+    # la demande de `/quality` reste la référence par titre ; ces colonnes
+    # existent pour que l'univers soit FILTRABLE, ce qu'un calcul par titre ne
+    # permet pas.
+    #
+    # Le Z d'origine (1968) n'est PAS ici : il exige un cours, un code SIC
+    # 2000-3999 et un déposant domestique, donc il croiserait trois étapes. Le
+    # Z" (1995) n'exige aucun prix — c'est lui qui se filtre.
+    quality_fiscal_year = Column(Integer, nullable=True)
+    piotroski = Column(Float, nullable=True, index=True)
+    # 6 sur 7 n'est pas 6 sur 9 : le nombre de critères ÉVALUÉS accompagne
+    # toujours le score, sans quoi un trou de données se lirait comme un
+    # jugement défavorable.
+    piotroski_criteria_evaluated = Column(Integer, nullable=True)
+    altman_z2 = Column(Float, nullable=True, index=True)
+    roic = Column(Float, nullable=True, index=True)  # en %
+    dupont_roe = Column(Float, nullable=True)  # en %
+    beneish_m = Column(Float, nullable=True)
+    # Dette totale du dernier exercice, en USD UNIQUEMENT — même règle que les
+    # entrées brutes de `financial_metrics` : un montant sans colonne de devise
+    # ferait lire des euros comme des dollars. Les scores, eux, sont sans unité
+    # et restent calculés dans toutes les devises.
+    total_debt = Column(Float, nullable=True)
+    total_debt_currency = Column(String, nullable=True)
+    bulk_snapshot_date = Column(Date, nullable=True)
+
+    # --- Étape `classification` : le SIC de la SEC, à côté du GICS approximé -
+    #
+    # `universe.sector` vient de FinanceDatabase : un GICS APPROXIMÉ par la
+    # communauté. Le SIC est le classement que la SEC applique elle-même au
+    # déposant. Les deux sont servis côte à côte et aucun ne remplace l'autre :
+    # le GICS parle le vocabulaire de l'investisseur, le SIC celui du
+    # régulateur, et c'est le SIC qui décide si l'Altman Z d'origine s'applique.
+    sic = Column(Integer, nullable=True, index=True)
+    sic_description = Column(String, nullable=True)
+    sic_division = Column(String, nullable=True, index=True)  # lettre A à J
+    country_incorporation = Column(String, nullable=True, index=True)
+    classification_snapshot_date = Column(Date, nullable=True)
+
+    # --- Étape `insiders` : les achats groupés, sur tout le marché -----------
+    #
+    # UNE MESURE, JAMAIS UN SIGNAL D'ACHAT — même règle que `/insiders`. Le
+    # compte d'initiés distincts ayant acheté sur le marché (code `P`) pendant
+    # la fenêtre du jeu trimestriel, rien d'autre.
+    #
+    # La fenêtre est stockée PAR LIGNE parce qu'elle n'est pas « récemment » :
+    # le jeu le plus récent au 2026-09-18 est `2026q1`, donc des dépôts de
+    # janvier à mars 2026. Servir « plusieurs initiés ont acheté récemment »
+    # sans dater la fenêtre serait la seule vraie façon de mentir ici.
+    insider_buyers = Column(Integer, nullable=True, index=True)
+    insider_buy_transactions = Column(Integer, nullable=True)
+    insider_buy_value = Column(Float, nullable=True)
+    insider_window_start = Column(Date, nullable=True)
+    insider_window_end = Column(Date, nullable=True)
+    insider_dataset = Column(String, nullable=True)  # « 2026q1 »
+    insider_snapshot_date = Column(Date, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO) pour l'API."""
+        return {
+            "symbol": self.symbol,
+            "cik": self.cik,
+            "price": self.price,
+            "price_date": self.price_date.isoformat() if self.price_date else None,
+            "price_currency": self.price_currency,
+            "shares_outstanding": self.shares_outstanding,
+            "shares_as_of": (
+                self.shares_as_of.isoformat() if self.shares_as_of else None
+            ),
+            "shares_basis": self.shares_basis,
+            "split_factor_since_shares": self.split_factor_since_shares,
+            "market_cap": self.market_cap,
+            "market_cap_status": self.market_cap_status,
+            "dividend_ttm_per_share": self.dividend_ttm_per_share,
+            "dividend_yield": self.dividend_yield,
+            "market_snapshot_date": (
+                self.market_snapshot_date.isoformat()
+                if self.market_snapshot_date
+                else None
+            ),
+            "quality_fiscal_year": self.quality_fiscal_year,
+            "piotroski": self.piotroski,
+            "piotroski_criteria_evaluated": self.piotroski_criteria_evaluated,
+            "altman_z2": self.altman_z2,
+            "roic": self.roic,
+            "dupont_roe": self.dupont_roe,
+            "beneish_m": self.beneish_m,
+            "total_debt": self.total_debt,
+            "total_debt_currency": self.total_debt_currency,
+            "bulk_snapshot_date": (
+                self.bulk_snapshot_date.isoformat() if self.bulk_snapshot_date else None
+            ),
+            "sic": self.sic,
+            "sic_description": self.sic_description,
+            "sic_division": self.sic_division,
+            "country_incorporation": self.country_incorporation,
+            "classification_snapshot_date": (
+                self.classification_snapshot_date.isoformat()
+                if self.classification_snapshot_date
+                else None
+            ),
+            "insider_buyers": self.insider_buyers,
+            "insider_buy_transactions": self.insider_buy_transactions,
+            "insider_buy_value": self.insider_buy_value,
+            "insider_window_start": (
+                self.insider_window_start.isoformat()
+                if self.insider_window_start
+                else None
+            ),
+            "insider_window_end": (
+                self.insider_window_end.isoformat() if self.insider_window_end else None
+            ),
+            "insider_dataset": self.insider_dataset,
+            "insider_snapshot_date": (
+                self.insider_snapshot_date.isoformat()
+                if self.insider_snapshot_date
+                else None
+            ),
+        }

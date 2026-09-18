@@ -2,16 +2,23 @@
 
 Servis 100 % depuis Postgres : zéro appel réseau externe au runtime.
 
-Deux tables, deux natures — ne pas les confondre :
+TROIS tables, trois natures — ne pas les confondre :
 
 - `universe` (FinanceDatabase) est une couche de **DÉCOUVERTE**. Son GICS est
   approximé par la communauté et son `market_cap` est une CATÉGORIE textuelle,
   pas un montant. Aucune de ces valeurs ne doit alimenter un calcul.
 - `financial_metrics` porte des **ratios calculés** depuis le bulk XBRL de la
   SEC, en interne (`scripts/refresh_bulk_facts.py`). Ceux-là sont des mesures.
+- `discovery_metrics` porte ce qui rend l'univers CHERCHABLE et qui manquait :
+  la capitalisation en **montant**, le rendement du dividende, les scores de
+  qualité pré-calculés, le classement SIC de la SEC et les achats groupés
+  d'initiés (`scripts/refresh_discovery_metrics.py`). Des mesures aussi, mais
+  de quatre sources et de quatre fraîcheurs différentes, d'où quatre dates de
+  snapshot distinctes dans la réponse.
 
-La jointure est un LEFT JOIN : un émetteur sans métrique reste dans la liste
-avec des `null`. Ce n'est qu'un filtre financier ACTIF qui l'écarte.
+Les DEUX jointures sont des LEFT JOIN : un émetteur sans métrique reste dans
+la liste avec des `null`. Ce n'est qu'un filtre ACTIF sur ces colonnes qui
+l'écarte — `null > 15` vaut `UNKNOWN`, pas `TRUE`.
 """
 
 from __future__ import annotations
@@ -25,7 +32,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from app.db.database import get_db
-from app.db.models import FinancialMetrics, Universe
+from app.db.models import DiscoveryMetrics, FinancialMetrics, Universe
 from app.models.universe import (
     ALL_SENTINEL,
     DEFAULT_COUNTRY,
@@ -38,11 +45,13 @@ from app.models.universe import (
     SYMBOL_ORDER,
     UNIVERSE_SOURCE,
     WHITELIST_MIC_US,
+    InsiderClusterResponse,
     MetricBounds,
     ScreenerOptions,
     ScreenerResponse,
     read_snapshot,
 )
+from app.services.discovery_metrics import SIC_DIVISIONS
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +88,75 @@ SORTABLE_METRICS: dict[str, Any] = {
 }
 
 
+# --- Découverte : ce que le screener ne savait pas filtrer -------------------
+#
+# LA CAPITALISATION DEVIENT UN MONTANT, et c'était le premier obstacle.
+# `universe.market_cap` est une CATÉGORIE textuelle — mesuré le 2026-09-18 sur
+# la base de production : six libellés (« Nano Cap » 3 044, « Small Cap »
+# 2 058, « Mid Cap » 1 288, « Micro Cap » 1 273, « Large Cap » 1 007, « Mega
+# Cap » 90) et 797 lignes sans catégorie, sur les 9 557 du périmètre US par
+# défaut. « Toutes les sociétés entre 2 et 10 Md$ » n'y est pas exprimable :
+# la question tombe entre « Mid Cap » et « Large Cap », deux étiquettes dont
+# le dataset ne publie aucune borne.
+#
+# La catégorie n'est PAS retirée. Elle couvre des lignes que le montant ne
+# couvrira jamais — un émetteur sans dépôt XBRL n'a pas de nombre d'actions —
+# et la remplacer aurait vidé un filtre déjà servi au front.
+#
+# `debt_to_market_cap` est une EXPRESSION et non une colonne, parce que ses
+# deux termes viennent de deux étapes d'ingestion différentes : la dette du
+# bulk trimestriel, la capitalisation du cours quotidien. Une colonne figée
+# vieillirait à la vitesse de la plus lente des deux. Le `case` n'est pas une
+# précaution de style : sans lui, une capitalisation à zéro fait lever Postgres
+# en division par zéro au milieu d'une requête de screening.
+DEBT_TO_MARKET_CAP = case(
+    (
+        DiscoveryMetrics.market_cap > 0,
+        DiscoveryMetrics.total_debt / DiscoveryMetrics.market_cap,
+    ),
+    else_=None,
+)
+
+DISCOVERY_SORTABLE: dict[str, Any] = {
+    "market_cap_usd": DiscoveryMetrics.market_cap,
+    "dividend_yield": DiscoveryMetrics.dividend_yield,
+    "debt_to_market_cap": DEBT_TO_MARKET_CAP,
+    "piotroski": DiscoveryMetrics.piotroski,
+    "altman_z2": DiscoveryMetrics.altman_z2,
+    "roic": DiscoveryMetrics.roic,
+    "insider_buyers": DiscoveryMetrics.insider_buyers,
+}
+
+# Tout ce sur quoi `sort=` est accepté. Deux dictionnaires et non un seul :
+# `/options` agrège les bornes de chaque table SÉPARÉMENT, et mélanger les
+# colonnes des deux dans un `select` sans FROM explicite produirait le produit
+# cartésien silencieux que ce module documente déjà plus bas — 5 763 lignes de
+# métriques × 6 985 de découverte, signalées en simple `SAWarning`.
+ALL_SORTABLE: dict[str, Any] = {**SORTABLE_METRICS, **DISCOVERY_SORTABLE}
+
+DISCOVERY_LIST_COLUMNS = (
+    DiscoveryMetrics.market_cap.label("market_cap_usd"),
+    DiscoveryMetrics.market_cap_status,
+    DiscoveryMetrics.price,
+    DiscoveryMetrics.price_date,
+    DiscoveryMetrics.shares_outstanding,
+    DiscoveryMetrics.shares_basis,
+    DiscoveryMetrics.shares_as_of,
+    DiscoveryMetrics.dividend_yield,
+    DEBT_TO_MARKET_CAP.label("debt_to_market_cap"),
+    DiscoveryMetrics.piotroski,
+    DiscoveryMetrics.piotroski_criteria_evaluated,
+    DiscoveryMetrics.altman_z2,
+    DiscoveryMetrics.roic,
+    DiscoveryMetrics.sic,
+    DiscoveryMetrics.sic_description,
+    DiscoveryMetrics.sic_division,
+    DiscoveryMetrics.insider_buyers,
+    DiscoveryMetrics.insider_window_start,
+    DiscoveryMetrics.insider_window_end,
+)
+
+
 def _is_all(value: str | None) -> bool:
     """True si le paramètre neutralise explicitement son filtre."""
     return value is not None and value.strip().lower() == ALL_SENTINEL
@@ -93,6 +171,8 @@ def build_filters(
     mic: str | None,
     market_cap: str | None,
     include_delisted: bool,
+    sic: int | None = None,
+    sic_division: str | None = None,
 ) -> list[ColumnElement[bool]]:
     """Traduit les paramètres catégoriels en clauses WHERE.
 
@@ -121,6 +201,16 @@ def build_filters(
         filters.append(Universe.exchange == exchange.strip().upper())
     if market_cap and not _is_all(market_cap):
         filters.append(Universe.market_cap == market_cap)
+
+    # Le SIC de la SEC vient de `discovery_metrics`, donc d'une table jointe en
+    # LEFT : un filtre SIC actif écarte les émetteurs sans code, exactement
+    # comme un filtre financier écarte ceux sans ratio. Ce n'est pas la même
+    # chose que `sector` — un émetteur peut porter un GICS approximé sans avoir
+    # déposé au trimestre où le SIC a été relevé.
+    if sic is not None:
+        filters.append(DiscoveryMetrics.sic == sic)
+    if sic_division and not _is_all(sic_division):
+        filters.append(DiscoveryMetrics.sic_division == sic_division.strip().upper())
 
     return filters
 
@@ -168,6 +258,38 @@ _METRIC_BOUNDS: dict[str, tuple[Any, str]] = {
     "min_revenue_cagr_3y": (FinancialMetrics.revenue_cagr_3y, "min"),
     "min_revenue_cagr_5y": (FinancialMetrics.revenue_cagr_5y, "min"),
     "min_net_income_cagr_3y": (FinancialMetrics.net_income_cagr_3y, "min"),
+    # --- Bornes de découverte -----------------------------------------------
+    #
+    # `min_market_cap` ET `max_market_cap` : une fourchette, parce que la
+    # question du propriétaire du produit est une fourchette (« entre 2 et
+    # 10 Md$ »). Un plancher seul aurait laissé « pas trop grosse non plus »
+    # inexprimable, et c'est la moitié de la question.
+    "min_market_cap": (DiscoveryMetrics.market_cap, "min"),
+    "max_market_cap": (DiscoveryMetrics.market_cap, "max"),
+    # Le rendement a ses DEUX bornes : un plancher cherche du revenu, un
+    # plafond écarte les rendements qui ne tiennent que parce que le cours est
+    # tombé. Aucun n'est un jugement — ce sont deux questions différentes.
+    "min_dividend_yield": (DiscoveryMetrics.dividend_yield, "min"),
+    "max_dividend_yield": (DiscoveryMetrics.dividend_yield, "max"),
+    # Dette rapportée à la CAPITALISATION, en complément de `lt_debt_to_equity`
+    # qui la rapporte aux capitaux propres. Les deux ne mesurent pas la même
+    # chose et aucun ne remplace l'autre : le levier comptable ne dit rien du
+    # levier tel que le marché le valorise, et les capitaux propres négatifs
+    # (760 émetteurs) rendent le premier `null` là où le second reste lisible.
+    "max_debt_to_market_cap": (DEBT_TO_MARKET_CAP, "max"),
+    # Scores de qualité, pré-calculés par l'étape `bulk`. Seul un PLANCHER est
+    # offert sur le Piotroski et le Z″ : « au plus 3 au Piotroski » n'est pas
+    # une question de découverte, c'est une liste de titres à éviter, et le
+    # dépôt ne sert pas de verdicts.
+    "min_piotroski": (DiscoveryMetrics.piotroski, "min"),
+    "min_altman_z2": (DiscoveryMetrics.altman_z2, "min"),
+    "min_roic": (DiscoveryMetrics.roic, "min"),
+    "max_roic": (DiscoveryMetrics.roic, "max"),
+    # Le plancher d'initiés acheteurs. `>= 2` est la valeur qui donne un sens à
+    # « groupés » ; mesuré sur le jeu `2026q1`, 469 émetteurs du marché entier
+    # le franchissent, 266 à trois initiés, 92 à cinq.
+    "min_insider_buyers": (DiscoveryMetrics.insider_buyers, "min"),
+    "min_insider_buy_value": (DiscoveryMetrics.insider_buy_value, "min"),
 }
 
 
@@ -248,7 +370,7 @@ def build_order(sort: str | None, order: str) -> list[Any]:
     """
     if not sort:
         return [SYMBOL_ORDER]
-    column = SORTABLE_METRICS[sort]
+    column = ALL_SORTABLE[sort]
     direction = column.desc() if order == "desc" else column.asc()
     return [direction.nullslast(), SYMBOL_ORDER]
 
@@ -304,8 +426,87 @@ async def screen(
     min_net_income_cagr_3y: float | None = Query(
         None, description="Croissance du résultat net sur 3 ans, en %"
     ),
+    min_market_cap: float | None = Query(
+        None,
+        ge=0,
+        description=(
+            "Capitalisation MINIMALE, en dollars — un MONTANT, pas la catégorie "
+            "textuelle `market_cap`. « Entre 2 et 10 Md$ » s'écrit "
+            "`min_market_cap=2e9&max_market_cap=1e10`."
+        ),
+    ),
+    max_market_cap: float | None = Query(
+        None, ge=0, description="Capitalisation MAXIMALE, en dollars"
+    ),
+    min_dividend_yield: float | None = Query(
+        None,
+        ge=0,
+        description=(
+            "Rendement du dividende minimal, en %. Un émetteur qui ne distribue "
+            "pas a un rendement `null`, jamais `0` : il est écarté par les deux "
+            "bornes, et c'est voulu."
+        ),
+    ),
+    max_dividend_yield: float | None = Query(
+        None, ge=0, description="Rendement du dividende maximal, en %"
+    ),
+    max_debt_to_market_cap: float | None = Query(
+        None,
+        ge=0,
+        description=(
+            "Plafond de dette totale rapportée à la capitalisation. Complète "
+            "`max_lt_debt_to_equity` sans le remplacer : le levier comptable et "
+            "le levier valorisé par le marché ne mesurent pas la même chose."
+        ),
+    ),
+    min_piotroski: float | None = Query(
+        None,
+        ge=0,
+        le=9,
+        description=(
+            "Plancher de F-score de Piotroski (0 à 9). `piotroski_criteria_evaluated` "
+            "accompagne toujours le score : 6 sur 7 n'est pas 6 sur 9."
+        ),
+    ),
+    min_altman_z2: float | None = Query(
+        None,
+        description=(
+            "Plancher d'Altman Z″ (1995). Les seuils publiés sont 1,10 et 2,60 ; "
+            "ce sont des RÉFÉRENCES de littérature, pas des verdicts."
+        ),
+    ),
+    min_roic: float | None = Query(None, description="Plancher de ROIC, en %"),
+    max_roic: float | None = Query(None, description="Plafond de ROIC, en %"),
+    min_insider_buyers: float | None = Query(
+        None,
+        ge=0,
+        description=(
+            "Nombre minimal d'initiés DISTINCTS ayant déclaré un achat sur le "
+            "marché pendant la fenêtre du jeu trimestriel SEC. Une mesure de "
+            "dépôts publics, jamais une recommandation."
+        ),
+    ),
+    min_insider_buy_value: float | None = Query(
+        None, ge=0, description="Montant minimal acheté par les initiés, en dollars"
+    ),
+    sic: int | None = Query(
+        None,
+        ge=0,
+        le=9999,
+        description=(
+            "Code SIC exact de la SEC (le classement du régulateur, distinct du "
+            "GICS approximé de `sector`)."
+        ),
+    ),
+    sic_division: str | None = Query(
+        None,
+        description=(
+            "Division SIC (`A` à `J`) — voir `sic_divisions` dans `/options` "
+            "pour celles réellement présentes."
+        ),
+    ),
     sort: str | None = Query(
-        None, description=f"Tri sur une métrique : {', '.join(sorted(SORTABLE_METRICS))}"
+        None, description=f"Tri sur une métrique : {', '.join(sorted(ALL_SORTABLE))}"
     ),
     order: str = Query("desc", pattern="^(asc|desc)$", description="Sens du tri"),
     limit: int = Query(SCREENER_DEFAULT_LIMIT, ge=1, le=SCREENER_MAX_LIMIT),
@@ -322,16 +523,51 @@ async def screen(
     émetteurs qui n'ont pas la métrique (cf. `build_metric_filters`). C'est
     voulu — un ROE inconnu n'est pas un ROE de zéro.
     """
-    if sort is not None and sort not in SORTABLE_METRICS:
-        from fastapi import HTTPException
+    from fastapi import HTTPException
 
+    if sort is not None and sort not in ALL_SORTABLE:
         raise HTTPException(
             status_code=422,
             detail=(
                 f"tri inconnu : {sort}. "
-                f"Valeurs acceptées : {', '.join(sorted(SORTABLE_METRICS))}"
+                f"Valeurs acceptées : {', '.join(sorted(ALL_SORTABLE))}"
             ),
         )
+
+    # 422 AVANT TOUT TRAVAIL, jamais un résultat vide. Une fourchette inversée
+    # (`min_market_cap=1e10&max_market_cap=2e9`) est SQL-valide et rend zéro
+    # ligne : l'appelant lirait « aucune société entre 10 et 2 milliards »,
+    # c'est-à-dire un fait, là où il a simplement échangé deux bornes. Même
+    # famille de piège que les dates FRED inversées, refusées en 422.
+    for low_name, low, high_name, high in (
+        ("min_market_cap", min_market_cap, "max_market_cap", max_market_cap),
+        (
+            "min_dividend_yield", min_dividend_yield,
+            "max_dividend_yield", max_dividend_yield,
+        ),
+        ("min_roic", min_roic, "max_roic", max_roic),
+        ("min_roe", min_roe, "max_roe", max_roe),
+        ("min_current_ratio", min_current_ratio, "max_current_ratio", max_current_ratio),
+    ):
+        if low is not None and high is not None and low > high:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"fourchette inversée : {low_name}={low} est supérieur à "
+                    f"{high_name}={high}. Aucune ligne ne peut la satisfaire."
+                ),
+            )
+
+    if sic_division is not None and not _is_all(sic_division):
+        letters = {letter for _low, _high, letter, _label in SIC_DIVISIONS}
+        if sic_division.strip().upper() not in letters:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"division SIC inconnue : {sic_division}. "
+                    f"Valeurs acceptées : {', '.join(sorted(letters))}"
+                ),
+            )
 
     # LES DEUX DÉFAUTS IMPLICITES TOMBENT DÈS QU'IL Y A UNE RECHERCHE, et
     # c'est la ligne sans laquelle la fonctionnalité paraîtrait cassée.
@@ -359,9 +595,22 @@ async def screen(
         mic=mic,
         market_cap=market_cap,
         include_delisted=include_delisted,
+        sic=sic,
+        sic_division=sic_division,
     )
     filters += build_metric_filters(
         {
+            "min_market_cap": min_market_cap,
+            "max_market_cap": max_market_cap,
+            "min_dividend_yield": min_dividend_yield,
+            "max_dividend_yield": max_dividend_yield,
+            "max_debt_to_market_cap": max_debt_to_market_cap,
+            "min_piotroski": min_piotroski,
+            "min_altman_z2": min_altman_z2,
+            "min_roic": min_roic,
+            "max_roic": max_roic,
+            "min_insider_buyers": min_insider_buyers,
+            "min_insider_buy_value": min_insider_buy_value,
             "min_roe": min_roe,
             "max_roe": max_roe,
             "min_roa": min_roa,
@@ -384,12 +633,19 @@ async def screen(
     # PRODUIT CARTÉSIEN silencieux entre les deux tables — il ne le signale
     # qu'en `SAWarning`, et le total explose sans qu'aucune requête n'échoue.
     join_clause = (FinancialMetrics.symbol == Universe.symbol)
+    # DEUXIÈME LEFT JOIN, même règle que le premier. `discovery_metrics` porte
+    # la capitalisation, les scores et les initiés ; sans borne active sur ces
+    # colonnes, sa présence ne doit retirer aucune ligne. Le `select_from`
+    # explicite reste obligatoire : avec deux tables jointes, une inférence de
+    # FROM ne produirait plus un produit cartésien mais DEUX.
+    discovery_join = (DiscoveryMetrics.symbol == Universe.symbol)
 
     total = (
         await session.execute(
             select(func.count())
             .select_from(Universe)
             .outerjoin(FinancialMetrics, join_clause)
+            .outerjoin(DiscoveryMetrics, discovery_join)
             .where(*filters)
         )
     ).scalar_one()
@@ -397,9 +653,10 @@ async def screen(
     rows = (
         (
             await session.execute(
-                select(*LIST_COLUMNS, *METRIC_LIST_COLUMNS)
+                select(*LIST_COLUMNS, *METRIC_LIST_COLUMNS, *DISCOVERY_LIST_COLUMNS)
                 .select_from(Universe)
                 .outerjoin(FinancialMetrics, join_clause)
+                .outerjoin(DiscoveryMetrics, discovery_join)
                 .where(*filters)
                 # Pertinence quand on cherche ET qu'aucun tri n'est demandé.
                 # Un `sort=roe` explicite l'emporte : l'appelant a dit ce qu'il
@@ -422,6 +679,7 @@ async def screen(
 
     snapshot_date, snapshot_source = await read_snapshot(session)
     metrics_snapshot, metrics_source = await read_metrics_snapshot(session)
+    discovery = await read_discovery_snapshots(session)
     return ScreenerResponse(
         items=[dict(row) for row in rows],
         total=total,
@@ -432,6 +690,7 @@ async def screen(
         snapshot_date_source=snapshot_source,
         metrics_snapshot_date=metrics_snapshot,
         metrics_source_snapshot=metrics_source,
+        **discovery,
     )
 
 
@@ -450,6 +709,36 @@ async def read_metrics_snapshot(session: AsyncSession) -> tuple[Any, Any]:
         )
     ).first()
     return (row[0], row[1]) if row else (None, None)
+
+
+async def read_discovery_snapshots(session: AsyncSession) -> dict[str, Any]:
+    """Les QUATRE dates d'ingestion de `discovery_metrics`, jamais fondues en une.
+
+    `max()` et non `limit(1)` : une étape n'écrit que les émetteurs qu'elle
+    couvre, donc la première ligne venue porte souvent des `null` sur les
+    autres étapes. Prendre la date la plus récente de chaque colonne dit
+    quand chaque étape a tourné pour la dernière fois — et une étape jamais
+    lancée reste `null`, ce qu'un `limit(1)` malchanceux aurait dit aussi
+    d'une étape parfaitement à jour.
+    """
+    row = (
+        await session.execute(
+            select(
+                func.max(DiscoveryMetrics.market_snapshot_date),
+                func.max(DiscoveryMetrics.bulk_snapshot_date),
+                func.max(DiscoveryMetrics.classification_snapshot_date),
+                func.max(DiscoveryMetrics.insider_snapshot_date),
+            )
+        )
+    ).first()
+    if row is None:
+        return {}
+    return {
+        "market_snapshot_date": row[0],
+        "quality_snapshot_date": row[1],
+        "classification_snapshot_date": row[2],
+        "insider_snapshot_date": row[3],
+    }
 
 
 @router.get("/options", response_model=ScreenerOptions)
@@ -497,8 +786,39 @@ async def options(
         low, high, count = values[index * 3 : index * 3 + 3]
         metric_bounds[name] = MetricBounds(min=low, max=high, count=count or 0)
 
+    # SECONDE requête d'agrégats, et la séparation est obligatoire. Mettre les
+    # colonnes de `discovery_metrics` dans le `select` précédent ferait inférer
+    # à SQLAlchemy un FROM sur les DEUX tables, donc un produit cartésien de
+    # 5 763 × 6 985 lignes — qui ne lève pas, ne rend pas d'erreur, et fausse
+    # chaque `min`, `max` et `count` en silence sous un simple `SAWarning`.
+    discovery_aggregates: list[Any] = []
+    for column in DISCOVERY_SORTABLE.values():
+        discovery_aggregates += [func.min(column), func.max(column), func.count(column)]
+    discovery_values = (
+        await session.execute(select(*discovery_aggregates).select_from(DiscoveryMetrics))
+    ).first()
+    for index, name in enumerate(DISCOVERY_SORTABLE):
+        low, high, count = discovery_values[index * 3 : index * 3 + 3]
+        metric_bounds[name] = MetricBounds(min=low, max=high, count=count or 0)
+
+    # Les divisions SIC RÉELLEMENT présentes, avec leur compte. Énumérer les dix
+    # du manuel proposerait des filtres que la base ne peut pas satisfaire.
+    division_counts = (
+        await session.execute(
+            select(DiscoveryMetrics.sic_division, func.count())
+            .where(DiscoveryMetrics.sic_division.is_not(None))
+            .group_by(DiscoveryMetrics.sic_division)
+        )
+    ).all()
+    labels = {letter: label for _low, _high, letter, label in SIC_DIVISIONS}
+    sic_divisions = [
+        {"letter": letter, "label": labels.get(letter), "count": count}
+        for letter, count in sorted(division_counts)
+    ]
+
     snapshot_date, snapshot_source = await read_snapshot(session)
     metrics_snapshot, _ = await read_metrics_snapshot(session)
+    discovery = await read_discovery_snapshots(session)
     return ScreenerOptions(
         sector=await distinct(Universe.sector),
         industry=await distinct(Universe.industry),
@@ -507,8 +827,193 @@ async def options(
         exchange=await distinct(Universe.exchange),
         mic=await distinct(Universe.mic),
         metrics=metric_bounds,
+        sic_divisions=sic_divisions,
         source=UNIVERSE_SOURCE,
         snapshot_date=snapshot_date,
         snapshot_date_source=snapshot_source,
         metrics_snapshot_date=metrics_snapshot,
+        **discovery,
+    )
+
+
+# --- Achats groupés d'initiés — la famille de DÉCOUVERTE ---------------------
+#
+# Route ajoutée EN FIN DE FICHIER, à dessein : trois chantiers travaillaient en
+# parallèle sur ce dépôt le 2026-09-18, et une route insérée au milieu se
+# résout en conflit sur chaque hunk voisin.
+#
+# POURQUOI UNE ROUTE, ET PAS SEULEMENT UN FILTRE. `min_insider_buyers` existe
+# aussi sur `/screener`, et il suffirait si la seule question était de filtrer.
+# Elle ne l'est pas : la donnée porte une FENÊTRE et un JEU nommés, et un
+# payload de screener générique ne les mettrait nulle part en évidence. Servir
+# « plusieurs initiés ont acheté récemment » en laissant l'appelant supposer que
+# « récemment » veut dire cette semaine serait faux de cinq mois.
+
+
+@router.get("/insider-cluster-buys", response_model=InsiderClusterResponse)
+async def insider_cluster_buys(
+    min_buyers: int = Query(
+        2,
+        ge=1,
+        le=50,
+        description=(
+            "Nombre minimal d'initiés DISTINCTS ayant déclaré un achat sur le "
+            "marché. Mesuré sur le jeu `2026q1` : 469 émetteurs à 2 initiés, "
+            "266 à 3, 92 à 5."
+        ),
+    ),
+    min_buy_value: float | None = Query(
+        None, ge=0, description="Montant minimal acheté, en dollars"
+    ),
+    min_market_cap: float | None = Query(
+        None, ge=0, description="Capitalisation minimale, en dollars"
+    ),
+    max_market_cap: float | None = Query(
+        None, ge=0, description="Capitalisation maximale, en dollars"
+    ),
+    sector: str | None = Query(None, description="Secteur GICS approximé"),
+    country: str | None = Query(
+        None, description=f"Pays du siège ; `{ALL_SENTINEL}` pour tous"
+    ),
+    include_delisted: bool = Query(False, description="Inclure les sociétés délistées"),
+    sort: str = Query(
+        "insider_buyers",
+        pattern="^(insider_buyers|insider_buy_value|market_cap_usd)$",
+        description="Tri : nombre d'initiés, montant acheté ou capitalisation",
+    ),
+    order: str = Query("desc", pattern="^(asc|desc)$"),
+    limit: int = Query(SCREENER_DEFAULT_LIMIT, ge=1, le=SCREENER_MAX_LIMIT),
+    offset: int = Query(0, ge=0),
+    session: AsyncSession = Depends(get_db),
+) -> InsiderClusterResponse:
+    """Titres où PLUSIEURS initiés ont déclaré un achat sur la même fenêtre.
+
+    UNE MESURE, JAMAIS UN SIGNAL D'ACHAT. Le payload porte le compte d'initiés
+    distincts, le montant déclaré et la fenêtre de dépôt du jeu trimestriel ;
+    il n'en tire aucune conclusion, exactement comme `/insiders`,
+    `/ownership-filings` et `/quality`.
+
+    La source est le jeu **Insider Transactions Data Sets** de la SEC —
+    trimestriel, tout le marché en une requête. C'est ce qui rend la famille
+    possible : lire les initiés titre par titre coûte 10,6 s à froid, donc
+    « quels titres ? » n'était pas une question qu'on pouvait poser.
+
+    Seul le code de transaction `P` (achat sur le marché) est compté. Mesuré
+    sur `2026q1` : 5 935 achats, contre 24 690 attributions (`A`) et 27 019
+    retenues fiscales (`F`). Compter les attributions ferait passer chaque
+    vesting de RSU pour une conviction.
+
+    **La fenêtre est en tête du payload, et ce n'est pas décoratif.** Le jeu
+    le plus récent publié au 2026-09-18 est `2026q1` : « récemment » veut dire
+    janvier-mars 2026, pas cette semaine. La SEC publie chaque jeu avec
+    plusieurs mois de décalage, comme les jeux 13F.
+    """
+    join_clause = (DiscoveryMetrics.symbol == Universe.symbol)
+    metrics_join = (FinancialMetrics.symbol == Universe.symbol)
+
+    filters: list[ColumnElement[bool]] = [
+        DiscoveryMetrics.insider_buyers >= min_buyers
+    ]
+    if not include_delisted:
+        filters.append(Universe.delisted.is_(False))
+    if min_buy_value is not None:
+        filters.append(DiscoveryMetrics.insider_buy_value >= min_buy_value)
+    if min_market_cap is not None:
+        filters.append(DiscoveryMetrics.market_cap >= min_market_cap)
+    if max_market_cap is not None:
+        filters.append(DiscoveryMetrics.market_cap <= max_market_cap)
+    if sector and not _is_all(sector):
+        filters.append(Universe.sector == sector)
+    if country and not _is_all(country):
+        filters.append(Universe.country == country)
+
+    # PAS de défaut `country=United States` ici, contrairement à `/screener`.
+    # Le périmètre est DÉJÀ borné aux déposants de Form 4 auprès de la SEC,
+    # c'est-à-dire aux sociétés cotées aux États-Unis ; y superposer un filtre
+    # sur le PAYS DU SIÈGE écarterait une société irlandaise cotée au Nasdaq
+    # dont cinq dirigeants viennent d'acheter — exactement le titre que cette
+    # famille existe pour rendre trouvable.
+
+    columns = (
+        Universe.symbol,
+        Universe.name,
+        Universe.sector,
+        Universe.industry,
+        Universe.country,
+        Universe.mic,
+        DiscoveryMetrics.insider_buyers,
+        DiscoveryMetrics.insider_buy_transactions,
+        DiscoveryMetrics.insider_buy_value,
+        DiscoveryMetrics.insider_window_start,
+        DiscoveryMetrics.insider_window_end,
+        DiscoveryMetrics.insider_dataset,
+        DiscoveryMetrics.market_cap.label("market_cap_usd"),
+        DiscoveryMetrics.price,
+        DiscoveryMetrics.piotroski,
+        FinancialMetrics.roe,
+    )
+
+    sort_column = {
+        "insider_buyers": DiscoveryMetrics.insider_buyers,
+        "insider_buy_value": DiscoveryMetrics.insider_buy_value,
+        "market_cap_usd": DiscoveryMetrics.market_cap,
+    }[sort]
+    direction = sort_column.desc() if order == "desc" else sort_column.asc()
+
+    total = (
+        await session.execute(
+            select(func.count())
+            .select_from(Universe)
+            .join(DiscoveryMetrics, join_clause)
+            .where(*filters)
+        )
+    ).scalar_one()
+
+    rows = (
+        (
+            await session.execute(
+                select(*columns)
+                .select_from(Universe)
+                # JOIN INTERNE, et c'est la seule route du screener qui en
+                # porte un. Un émetteur sans ligne de découverte n'a aucun
+                # achat d'initié mesuré ; le rendre avec `insider_buyers: null`
+                # dans une famille qui s'appelle « achats groupés » serait la
+                # confusion `null`/`0` faite réponse d'API.
+                .join(DiscoveryMetrics, join_clause)
+                .outerjoin(FinancialMetrics, metrics_join)
+                .where(*filters)
+                # Départage par `SYMBOL_ORDER`, comme partout : sans ordre
+                # total, la pagination rendrait des doublons ou des trous dès
+                # que deux titres ont le même nombre d'acheteurs — et c'est le
+                # cas de 469 titres à deux acheteurs sur un seul trimestre.
+                .order_by(direction.nullslast(), SYMBOL_ORDER)
+                .limit(limit)
+                .offset(offset)
+            )
+        )
+        .mappings()
+        .all()
+    )
+
+    window = (
+        await session.execute(
+            select(
+                func.min(DiscoveryMetrics.insider_window_start),
+                func.max(DiscoveryMetrics.insider_window_end),
+                func.max(DiscoveryMetrics.insider_dataset),
+                func.max(DiscoveryMetrics.insider_snapshot_date),
+            )
+        )
+    ).first()
+
+    return InsiderClusterResponse(
+        items=[dict(row) for row in rows],
+        total=total,
+        limit=limit,
+        offset=offset,
+        min_buyers=min_buyers,
+        dataset=window[2] if window else None,
+        window_start=window[0] if window else None,
+        window_end=window[1] if window else None,
+        snapshot_date=window[3] if window else None,
     )

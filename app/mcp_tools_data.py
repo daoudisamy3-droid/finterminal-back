@@ -41,7 +41,7 @@ exactement ce qu'il apprendrait du 400. Il l'apprend même sans aller-retour.
 une inférence fausse tirée de deux 400 qui avaient une autre cause : `CPI`
 n'est pas une clé EU, et `ZZZZ` n'est une clé nulle part.)
 
-## Le screener porte 22 paramètres, et c'est voulu
+## Le screener porte 35 paramètres, et c'est voulu
 
 Les aplatir en un objet libre ferait perdre à l'agent les bornes, les valeurs
 par défaut et les types. Un filtre financier actif exclut par construction les
@@ -49,6 +49,15 @@ par défaut et les types. Un filtre financier actif exclut par construction les
 `TRUE` — et c'est la doctrine `null ≠ 0` appliquée au filtrage, pas un effet
 de bord. La description le dit, parce qu'un total qui chute d'un coup se
 diagnostique mal.
+
+Le compteur est passé de 22 à 35 avec les filtres de DÉCOUVERTE : la
+capitalisation en montant, le rendement du dividende, la dette rapportée à la
+capitalisation, trois scores de qualité pré-calculés, le classement SIC et les
+achats groupés d'initiés. Chacun aurait pu être « simplifié » en un objet de
+filtres libre ; aucun ne l'a été, pour la raison ci-dessus. Le seul paramètre
+volontairement ABSENT du schéma MCP est `q` : la recherche par nom sert un
+humain qui tape dans une barre, pas un agent qui sait déjà quel univers il
+veut.
 """
 
 # PAS de `from __future__ import annotations`. Troisième module concerné, même
@@ -72,7 +81,8 @@ UsSeriesKey = Literal[
     "AAA_SPREAD_10Y", "ANFCI", "BAA_SPREAD_10Y", "BBB_OAS", "BREAKEVEN_10Y",
     "BREAKEVEN_5Y", "BRENT_SPOT", "CAPACITY_UTILIZATION", "CCC_OAS",
     "CONSUMER_SENTIMENT", "CONTINUING_CLAIMS", "COPPER_PRICE",
-    "CORE_CAPEX_ORDERS", "CORE_CPI", "CPI", "DXY", "EFFR", "EM_CORP_OAS",
+    "CORE_CAPEX_ORDERS", "CORE_CPI", "CORPORATE_PROFITS_ADJUSTED",
+    "CORPORATE_PROFITS_AFTER_TAX", "CPI", "DXY", "EFFR", "EM_CORP_OAS",
     "EURO_HY_OAS", "FED_BALANCE_SHEET", "FED_FUNDS_RATE", "FED_TARGET_LOWER",
     "FED_TARGET_UPPER", "FORWARD_INFLATION_5Y5Y", "GDP", "HENRY_HUB_SPOT",
     "HIGH_YIELD_SPREAD", "IG_OAS", "INDUSTRIAL_PRODUCTION", "INITIAL_CLAIMS",
@@ -93,7 +103,7 @@ UsSeriesKey = Literal[
 # `macro_extended.GROUP_IDS` et `cot_positioning.CONTRACT_KEYS`.
 MacroGroup = Literal[
     "rates", "real_rates", "credit", "liquidity", "cycle", "stress",
-    "commodities",
+    "commodities", "profits",
 ]
 CotContract = Literal["ES", "NQ", "ZN", "6E", "CL", "NG", "GC", "SI", "HG"]
 EuSeriesKey = Literal[
@@ -103,7 +113,7 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 29 outils portefeuille, watchlist, macro, énergie, marchés et screener."""
+    """Enregistre les 30 outils portefeuille, watchlist, macro, énergie, marchés et screener."""
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -947,6 +957,19 @@ def register(server: FastMCP) -> None:
         min_revenue_cagr_3y: float | None = None,
         min_revenue_cagr_5y: float | None = None,
         min_net_income_cagr_3y: float | None = None,
+        min_market_cap: float | None = None,
+        max_market_cap: float | None = None,
+        min_dividend_yield: float | None = None,
+        max_dividend_yield: float | None = None,
+        max_debt_to_market_cap: float | None = None,
+        min_piotroski: float | None = None,
+        min_altman_z2: float | None = None,
+        min_roic: float | None = None,
+        max_roic: float | None = None,
+        min_insider_buyers: float | None = None,
+        min_insider_buy_value: float | None = None,
+        sic: int | None = None,
+        sic_division: str | None = None,
         sort: str | None = None,
         order: str = "desc",
         limit: int = 50,
@@ -981,6 +1004,45 @@ def register(server: FastMCP) -> None:
         dix mois, et deux lignes peuvent porter des périodes distantes de
         11 mois.
 
+        DEUX CAPITALISATIONS, ET ELLES NE SONT PAS INTERCHANGEABLES.
+        `market_cap` est la CATÉGORIE textuelle de FinanceDatabase (« Large
+        Cap »…), dont le dataset ne publie aucune borne chiffrée.
+        `min_market_cap` / `max_market_cap` filtrent le MONTANT en dollars,
+        calculé en interne (cours yfinance × actions déposées à la SEC ×
+        facteur de splits). « Entre 2 et 10 milliards » s'écrit
+        `min_market_cap=2e9, max_market_cap=1e10` — et pas avec la catégorie,
+        qui ne sait pas l'exprimer.
+
+        UN RENDEMENT DE DIVIDENDE ABSENT N'EST PAS ZÉRO. Un émetteur qui ne
+        distribue pas a `dividend_yield: null` : il est écarté par
+        `min_dividend_yield` ET par `max_dividend_yield`. Écrire zéro le ferait
+        apparaître dans « rendement au plus 3 % », où une société qui ne
+        distribue rien n'a rien à faire.
+
+        LES SCORES SONT DES COORDONNÉES, PAS DES VERDICTS. `min_piotroski`
+        (0 à 9), `min_altman_z2` (seuils publiés 1,10 et 2,60) et `min_roic`
+        (en %) sont pré-calculés pour tout l'univers depuis les mêmes séries
+        XBRL que `ticker_quality`. Les seuils cités sont des références de
+        littérature. `piotroski_criteria_evaluated` accompagne chaque score :
+        6 sur 7 n'est pas 6 sur 9, et un critère non calculable n'est jamais
+        compté comme un échec.
+
+        `min_insider_buyers` compte les initiés DISTINCTS ayant déclaré un
+        achat sur le marché pendant la fenêtre du jeu trimestriel SEC — une
+        mesure de dépôts publics, jamais une recommandation. Le jeu accuse
+        plusieurs mois de décalage : appeler `screener_insider_cluster_buys`
+        plutôt que ce filtre donne la fenêtre exacte dans la réponse.
+
+        `sic` et `sic_division` sont le classement de la SEC, DISTINCT du GICS
+        approximé de `sector` — voir `screener_options` pour les divisions
+        réellement présentes.
+
+        QUATRE DATES DE SNAPSHOT EN PLUS dans la réponse
+        (`market_snapshot_date`, `quality_snapshot_date`,
+        `classification_snapshot_date`, `insider_snapshot_date`) : les colonnes
+        de découverte viennent de quatre ingestions indépendantes, et un cours
+        du jour ne se lit pas comme un jeu d'initiés vieux d'un trimestre.
+
         Objet métier nu, sans enveloppe. `limit` borne la réponse.
         """
         params: dict[str, Any] = {
@@ -1007,6 +1069,19 @@ def register(server: FastMCP) -> None:
             "min_revenue_cagr_3y": min_revenue_cagr_3y,
             "min_revenue_cagr_5y": min_revenue_cagr_5y,
             "min_net_income_cagr_3y": min_net_income_cagr_3y,
+            "min_market_cap": min_market_cap,
+            "max_market_cap": max_market_cap,
+            "min_dividend_yield": min_dividend_yield,
+            "max_dividend_yield": max_dividend_yield,
+            "max_debt_to_market_cap": max_debt_to_market_cap,
+            "min_piotroski": min_piotroski,
+            "min_altman_z2": min_altman_z2,
+            "min_roic": min_roic,
+            "max_roic": max_roic,
+            "min_insider_buyers": min_insider_buyers,
+            "min_insider_buy_value": min_insider_buy_value,
+            "sic": sic,
+            "sic_division": sic_division,
             "sort": sort,
         }
         # `None` retiré plutôt que transmis : un `sector=None` en query string
@@ -1015,4 +1090,489 @@ def register(server: FastMCP) -> None:
         params.update({k: v for k, v in optional.items() if v is not None})
         return await relay_get(
             "/api/v1/screener", params, narrow_with="un `limit` plus petit"
+        )
+
+    @server.tool()
+    async def screener_insider_cluster_buys(
+        min_buyers: int = 2,
+        min_buy_value: float | None = None,
+        min_market_cap: float | None = None,
+        max_market_cap: float | None = None,
+        sector: str | None = None,
+        country: str | None = None,
+        sort: str = "insider_buyers",
+        order: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """Titres où PLUSIEURS initiés ont déclaré un achat sur la même fenêtre.
+
+        UNE MESURE, JAMAIS UN SIGNAL D'ACHAT. Le payload sert un compte
+        d'initiés distincts, un montant déclaré et une fenêtre datée ; il n'en
+        tire aucune conclusion. Même doctrine que `ticker_insiders`,
+        `ticker_ownership_filings` et `ticker_quality` : on sert une
+        coordonnée, l'appelant décide.
+
+        C'EST UN OUTIL DE DÉCOUVERTE, et c'est ce qui le distingue de
+        `ticker_insiders`. Celui-ci répond « qui a acheté ce titre ? » et
+        coûte 10,6 s à froid, un titre à la fois ; celui-là répond « sur quels
+        titres du marché plusieurs dirigeants ont-ils acheté ? », ce qui
+        n'était pas une question posable avant. La source est le jeu
+        **Insider Transactions Data Sets** trimestriel de la SEC : tout le
+        marché en une requête, pré-agrégé en base.
+
+        LA FENÊTRE EST DANS LA RÉPONSE, ET IL FAUT LA LIRE. `window_start`,
+        `window_end` et `dataset` bornent les DÉPÔTS du jeu servi. La SEC
+        publie ces jeux avec plusieurs mois de décalage, comme les 13F :
+        mesuré le 2026-09-18, le plus récent disponible était `2026q1`, donc
+        des dépôts de janvier à mars 2026. « Récemment » ne veut PAS dire
+        cette semaine. Ne jamais présenter ces achats comme récents sans
+        citer la fenêtre rendue.
+
+        SEUL L'ACHAT SUR LE MARCHÉ EST COMPTÉ (code de transaction `P`).
+        Mesuré sur `2026q1` : 5 935 achats, contre 24 690 attributions (`A`)
+        et 27 019 retenues d'actions pour l'impôt (`F`). Une attribution de
+        RSU n'est pas une conviction, et la compter comme telle serait
+        l'erreur la plus facile de cette famille.
+
+        LES INITIÉS SONT COMPTÉS DISTINCTS. Un dirigeant qui achète trois fois
+        dépose trois Form 4 ; `insider_buyers` le compte UNE fois, et
+        `insider_buy_transactions` dit combien de transactions il y a eu
+        derrière. Confondre les deux ferait passer une conviction individuelle
+        pour un mouvement collectif.
+
+        `min_buyers` vaut 2 par défaut — c'est ce qui rend le mot « groupés »
+        vrai. Mesuré sur `2026q1` : 469 émetteurs à 2 initiés acheteurs, 266 à
+        3, 153 à 4, 92 à 5.
+
+        Aucun défaut de pays, contrairement à `screener` : le périmètre est
+        déjà celui des déposants Form 4 auprès de la SEC. Filtrer en plus sur
+        le pays du SIÈGE écarterait une société irlandaise cotée au Nasdaq
+        dont cinq dirigeants viennent d'acheter.
+
+        Objet métier nu, sans enveloppe. `limit` borne la réponse.
+        """
+        params: dict[str, Any] = {
+            "min_buyers": min_buyers,
+            "sort": sort,
+            "order": order,
+            "limit": limit,
+            "offset": offset,
+        }
+        optional = {
+            "min_buy_value": min_buy_value,
+            "min_market_cap": min_market_cap,
+            "max_market_cap": max_market_cap,
+            "sector": sector,
+            "country": country,
+        }
+        # `None` retiré plutôt que transmis, même raison que le screener.
+        params.update({k: v for k, v in optional.items() if v is not None})
+        return await relay_get(
+            "/api/v1/screener/insider-cluster-buys",
+            params,
+            narrow_with="un `limit` plus petit ou un `min_buyers` plus élevé",
+        )
+
+
+def register_discovery(server: FastMCP) -> None:
+    """Sept outils de DÉCOUVERTE PAR LE HAUT — chantier `sectors-and-discovery`.
+
+    Tous les autres outils du serveur partent d'un symbole. Ceux-ci partent
+    d'un secteur, d'une industrie, d'un indicateur ou d'un nom, et arrivent à
+    des titres. C'est la moitié de la chaîne que le MCP ne savait pas parcourir.
+
+    Deux avertissements structurels, répétés dans chaque description parce que
+    l'agent ne peut pas les inférer :
+
+    - **la source Yahoo est une API INTERNE**, sans contrat ni version, et son
+      univers est **US** — une pondération sectorielle servie ici n'est pas
+      mondiale ;
+    - **aucun de ces outils ne sert un verdict.** Un poids sectoriel, un CAPE
+      et un percentile sont des coordonnées.
+    """
+
+    # --- Secteurs et industries --------------------------------------------
+
+    @server.tool()
+    async def markets_sectors() -> dict[str, Any]:
+        """Poids des 11 secteurs dans le marché actions AMÉRICAIN (Yahoo).
+
+        Point de départ de la découverte par le haut : quel secteur pèse quoi,
+        combien de sociétés il couvre, combien d'industries il contient.
+
+        SOURCE NON OFFICIELLE. C'est l'API INTERNE de Yahoo Finance : aucun
+        contrat, aucune version, aucun engagement de disponibilité, la forme
+        peut changer sans préavis. Source muette -> 200 avec
+        `source: "none"` et `unavailable_reason`, jamais une erreur.
+
+        UNIVERS US, VÉRIFIÉ ET PAS SUPPOSÉ. Mesuré le 2026-09-18 : 550 sociétés
+        phares sur les 11 secteurs, **0 symbole à suffixe de place**. Le
+        contrôle qui tranche : SK hynix (société coréenne) y figure sous
+        `SKHY`, coté **NasdaqGS en USD** — c'est une cotation américaine d'un
+        émetteur étranger, pas une ligne de Séoul. À l'inverse TSM, ASML, SAP,
+        SHEL, TM et BABA ne sont dans aucun top 50. **Une pondération servie
+        ici est celle du marché actions US, jamais du monde.**
+
+        FRAÎCHEUR : cache de 24 h. Les poids bougent avec les cours ; cet outil
+        sert à CHOISIR un secteur à regarder, pas à valoriser une position.
+
+        `weights_sum` est un contrôle d'intégrité gratuit — mesuré à
+        1,000000013. Une somme qui s'éloigne de 1 dit qu'un secteur manque, et
+        `missing_sectors` le nomme.
+
+        AUCUN VERDICT. Un poids de 32,75 % pour la technologie est une mesure,
+        pas un avis sur la technologie.
+        """
+        return await relay_get("/api/v1/markets/sectors")
+
+    @server.tool()
+    async def markets_sector(
+        key: Annotated[
+            Literal[
+                "basic-materials", "communication-services", "consumer-cyclical",
+                "consumer-defensive", "energy", "financial-services", "healthcare",
+                "industrials", "real-estate", "technology", "utilities",
+            ],
+            Field(description="Clé de secteur Yahoo."),
+        ],
+    ) -> dict[str, Any]:
+        """Un secteur : ses industries pondérées, ses 50 sociétés phares, ses ETF.
+
+        C'est le pas suivant après `markets_sectors` : une fois le secteur
+        choisi, quelles industries le composent et quelles sociétés le portent.
+        Les clés d'industrie rendues ici alimentent `markets_industry`.
+
+        SOURCE NON OFFICIELLE (API interne Yahoo), UNIVERS **US** — voir
+        `markets_sectors`. Cache 24 h.
+
+        TROIS POIDS, TROIS NOMS, ET ILS NE SE MULTIPLIENT PAS AU HASARD.
+        Yahoo les appelle tous « market weight » ; ils sont renommés à la
+        sortie. `overview.market_weight` est une part du MARCHÉ ;
+        `industries[].weight_in_sector` et
+        `top_companies.companies[].weight_in_sector` sont des parts du
+        SECTEUR ; `weight_in_market` est leur produit, **calculé** et signalé
+        comme tel par `weight_in_market_basis`. Les confondre revient à
+        multiplier deux pourcentages qui ne se multiplient pas.
+
+        `top_companies.weights_sum` ne vaut PAS 1 : ce sont les 50 premières
+        sociétés d'un secteur qui en compte des centaines. Mesuré de 0,761
+        (industrials) à 0,992 (communication-services). Lire la somme avant de
+        conclure qu'un secteur est concentré.
+
+        DEUX CHAMPS RETIRÉS, DÉLIBÉRÉMENT. La colonne `rating` de Yahoo
+        (« Strong Buy »…) et ses `research_reports` (texte Morningstar avec
+        `investmentRating` et `targetPrice`) ne sont PAS servis : ce sont des
+        verdicts sans date, sans méthode et sans nombre d'analystes, et ce
+        dépôt ne sert pas de verdict. Le consensus existe ailleurs, daté et
+        compté : `ticker_recommendations` et `ticker_analyst_grades`. Mesuré en
+        prime, `rating` est absent sur 11 des 550 lignes.
+
+        Clé inconnue -> 422 avant tout appel, avec la liste des clés valides.
+        """
+        return await relay_get(f"/api/v1/markets/sectors/{key}")
+
+    @server.tool()
+    async def markets_industry(
+        key: Annotated[
+            str,
+            Field(
+                description=(
+                    "Clé d'industrie Yahoo, en minuscules avec des tirets "
+                    "(`semiconductors`, `oil-gas-e-p`, `banks-diversified`). "
+                    "Les clés valides d'un secteur se lisent dans "
+                    "`markets_sector`."
+                ),
+                min_length=2,
+                max_length=80,
+            ),
+        ],
+    ) -> dict[str, Any]:
+        """Une industrie : sociétés phares, plus performantes, plus forte croissance.
+
+        Le dernier pas de la découverte par le haut : d'une industrie à des
+        titres nommés. Trois listes — `top_companies` (pondérées),
+        `top_performing_companies` (5, par rendement depuis le 1er janvier) et
+        `top_growth_companies` (5, par estimation de croissance).
+
+        SOURCE NON OFFICIELLE (API interne Yahoo), UNIVERS **US**. Cache 24 h.
+
+        ATTENTION À L'UNITÉ, C'EST LE PIÈGE DE CET OUTIL. `ytd_return_ratio` et
+        `growth_estimate_ratio` sont des RATIOS, pas des pourcentages : mesuré,
+        Micron sort à `5.846`, soit **+584,6 %**, et non 5,8 %. Ils ne sont pas
+        multipliés par 100 — choisir une unité à la place de la source est
+        exactement ce qui produit un chiffre cent fois faux.
+
+        `analyst_target_price` est l'objectif d'un tiers, relayé tel quel à
+        côté de `last_price`. Il n'est JAMAIS transformé en « potentiel de
+        hausse » : cet écart serait un verdict fabriqué ici.
+
+        La clé n'est pas validée contre une liste (Yahoo en compte plus de 140
+        et elles bougent) : une clé inconnue rend **200** avec
+        `unavailable_reason: "yahoo_industry_unreachable"`, jamais une erreur.
+        Mesuré : yfinance journalise huit 404 puis rend `None` sans lever.
+        """
+        return await relay_get(f"/api/v1/markets/industries/{key}")
+
+    # --- Fondamentaux par secteur (cadres SEC) ------------------------------
+
+    @server.tool()
+    async def markets_sector_fundamentals(
+        metric: Annotated[
+            Literal["payout_ratio", "fcf_dividend_coverage", "shares_change_pct"] | None,
+            Field(description="Un seul indicateur, ou les trois si absent."),
+        ] = None,
+        year: Annotated[
+            int | None,
+            Field(
+                description=(
+                    "Exercice civil des cadres SEC. Défaut : l'année "
+                    "précédente — un cadre annuel se remplit pendant un an."
+                ),
+                ge=2009, le=2100,
+            ),
+        ] = None,
+    ) -> dict[str, Any]:
+        """Distribution COMPLÈTE de chaque secteur pour un indicateur (cadres SEC).
+
+        Comparer des SECTEURS entre eux, là où `ticker_relative_valuation` ne
+        situe qu'un titre dans le sien. Par secteur : `n`, min, max, quartiles,
+        médiane et écart interquartile. Trié par médiane décroissante.
+
+        Source OFFICIELLE cette fois — l'API SEC `frames`, un concept XBRL pour
+        toutes les sociétés d'une période. Cache 7 jours. Aucun recalcul : la
+        distribution est le même objet que celui que `ticker_relative_valuation`
+        consomme.
+
+        TROIS LIMITES HÉRITÉES DES CADRES, à lire AVANT les chiffres :
+
+        1. **`us-gaap` SEULEMENT.** `ifrs-full` n'existe pas dans l'index
+           `frames` — mesuré, 404 en USD, EUR, GBP et JPY. Ce n'est pas un trou
+           de couverture, c'est l'absence de la taxonomie. Un secteur dont les
+           gros émetteurs déposent en IFRS est décrit par ses seuls déposants
+           us-gaap.
+        2. **AUCUN COURS dans `frames`**, donc aucun multiple : pas de P/E
+           médian par secteur. Les trois indicateurs servis sont sans prix et
+           disent ce que les sociétés FONT de leur trésorerie, pas ce qu'elles
+           coûtent. Un P/E sectoriel demanderait ~6 000 séries de cours —
+           mesuré hors budget, pas jugé inutile.
+        3. **Le secteur vient de notre table `universe`**, par CIK -> ticker,
+           pas de la SEC : `frames` ne porte pas de code SIC. Rattachement
+           mesuré : **4 874 CIK sur 6 265 (77,8 %)**. Les 22 % restants sont
+           ABSENTS, jamais répartis au prorata.
+
+        ET UN PIÈGE PROPRE À CET OUTIL : un exercice en cours n'est pas
+        comparable à un exercice clos. Un cadre se remplit pendant un an
+        (CY2025 comptait 5 655 sociétés contre 6 056 pour CY2024), et les
+        manquants sont ceux qui déposent TARD, pas un échantillon au hasard.
+        Lire `frame_completeness.ratio_vs_previous_year` avant de comparer deux
+        années, et le `n` de chaque secteur avant de comparer deux secteurs.
+
+        Moins de 20 sociétés -> `n` et bornes servis, quartiles à `null` avec
+        `fewer_than_twenty_sector_issuers`. Même seuil que
+        `ticker_relative_valuation`.
+
+        AUCUN VERDICT : une médiane sectorielle est une coordonnée.
+        """
+        params: dict[str, Any] = {}
+        if metric is not None:
+            params["metric"] = metric
+        if year is not None:
+            params["year"] = year
+        return await relay_get(
+            "/api/v1/markets/sector-fundamentals", params,
+            narrow_with="un seul `metric`",
+        )
+
+    # --- Valorisation du marché dans son histoire ---------------------------
+
+    @server.tool()
+    async def markets_valuation_history(
+        series: Annotated[
+            Literal[
+                "SHILLER_CAPE", "SP500_PE", "SP500_DIVIDEND_YIELD",
+                "SP500_EARNINGS_YIELD",
+            ] | None,
+            Field(description="Une seule série, ou les quatre si absent."),
+        ] = None,
+        start_year: Annotated[
+            int | None,
+            Field(description="Première année servie (incluse).", ge=1871, le=2100),
+        ] = None,
+        end_year: Annotated[
+            int | None,
+            Field(description="Dernière année servie (incluse).", ge=1871, le=2100),
+        ] = None,
+        include_series: Annotated[
+            bool,
+            Field(
+                description=(
+                    "Faux : seulement le point courant et sa position. Chaque "
+                    "série complète compte ~1 869 points mensuels."
+                )
+            ),
+        ] = True,
+    ) -> dict[str, Any]:
+        """CAPE de Shiller, P/E et rendements du S&P 500 depuis 1871.
+
+        LE CONTEXTE QUI MANQUE POUR JUGER UN POINT D'ENTRÉE sur un titre qu'on
+        ne détient pas encore : un P/E de 26 n'a pas le même sens en 1982 et en
+        1999. `ticker_valuation_bands` situe un titre dans SON histoire ; ceci
+        situe le MARCHÉ dans la sienne.
+
+        SOURCE NON OFFICIELLE ET FRAGILE : ce sont des pages HTML de
+        multpl.com, scrapées. Ni API, ni schéma, ni versionnage, ni en-tête de
+        fraîcheur — la structure peut changer sans préavis. Le parseur REFUSE
+        alors de servir (unité inattendue, table illisible) plutôt que de
+        servir un nombre lu au mauvais endroit. Les données de Shiller sont
+        publiées par Yale ; multpl les reformate. Cache 24 h ; univers : le
+        S&P 500, donc les États-Unis.
+
+        LE PERCENTILE EST UNE COORDONNÉE, PAS UN AVIS. Un CAPE au 96e
+        percentile de son histoire est au 96e percentile de son histoire : ce
+        n'est ni « cher », ni un signal, ni une recommandation.
+
+        QUATRE CHOSES À SAVOIR AVANT DE LIRE :
+
+        - **`is_estimate` par point.** Mesuré : 0 estimation sur le CAPE, 4 sur
+          chacune des trois autres — les mois dont les bénéfices ne sont pas
+          tous publiés. Les estimations sont EXCLUES de la distribution : une
+          histoire faite de valeurs provisoires ne décrit pas l'histoire.
+        - **`current` n'est PAS le dernier point de `series`.** C'est la valeur
+          du jour, qui duplique le mois en cours ; la servir dans la série
+          donnerait deux points pour le même mois.
+        - **`month` se joint, `date` non.** Mesuré : le rendement du dividende
+          est daté en FIN de mois (`Sep 30`), les trois autres au PREMIER
+          (`Sep 1`) — sur la même page « by-month ».
+        - **le CAPE et le P/E courant ne se lisent pas l'un pour l'autre** : le
+          dénominateur du CAPE est une moyenne sur dix ans de bénéfices réels.
+
+        LE DÉNOMINATEUR EST AILLEURS : les profits des sociétés mesurés par le
+        BEA sont servis par `macro_us_extended(groups=["profits"])` — `CP`
+        (sans ajustements) et `CPATAX` (avec IVA et CCAdj), 318 points
+        trimestriels depuis 1947, qui diffèrent de **8,9 %** au 2026-04-01.
+        Sans eux, un P/E qui monte ne se distingue pas d'un bénéfice qui baisse.
+
+        Plafond de 200 Ko : les quatre séries complètes le heurtent. Réduire
+        avec `series`, `start_year` ou `include_series=false`.
+        """
+        params: dict[str, Any] = {
+            "include_series": "true" if include_series else "false"
+        }
+        if series is not None:
+            params["series"] = series
+        if start_year is not None:
+            params["start_year"] = start_year
+        if end_year is not None:
+            params["end_year"] = end_year
+        return await relay_get(
+            "/api/v1/markets/valuation-history", params,
+            narrow_with="une seule `series`, un `start_year`, ou `include_series=false`",
+        )
+
+    # --- Résolution de symbole ---------------------------------------------
+
+    @server.tool()
+    async def symbol_search(
+        q: Annotated[
+            str,
+            Field(
+                description="Nom de société ou préfixe de symbole.",
+                min_length=1, max_length=120,
+            ),
+        ],
+        limit: Annotated[int, Field(description="Résultats par voie.", ge=1, le=25)] = 10,
+    ) -> dict[str, Any]:
+        """Trouver un titre par son NOM et choisir sa place de cotation.
+
+        `screener(q=…)` cherche dans NOTRE table `universe`, qui est un
+        INVENTAIRE et non une autorité d'existence : `AIXA` en est absent alors
+        qu'AIXTRON cote bel et bien. Cet outil interroge Yahoo, qui connaît la
+        ligne — mesuré, « AIXTRON » rend `AIXA.DE` au premier rang.
+
+        SOURCE NON OFFICIELLE (API interne Yahoo). Cache 7 jours : une société
+        change de nom ou de place quelques fois par décennie.
+
+        DEUX VOIES, SÉPARÉES ET JAMAIS FUSIONNÉES. `by_name` (`yf.Search`)
+        cherche par NOM et groupe PAR SOCIÉTÉ ; `by_symbol` (`yf.Lookup`)
+        cherche par PRÉFIXE DE SYMBOLE, à plat. Leurs classements ne sont pas
+        comparables ; les trier ensemble inventerait un rang.
+
+        LE BIAIS À CONNAÎTRE, MESURÉ ET SYSTÉMATIQUE : **l'ADR américain passe
+        AVANT la cotation principale.** Rio Tinto rend `RIO` (NYSE) avant
+        `RIO.L` ; Toyota `TM` avant `7203.T` ; Taiwan Semiconductor `TSM` avant
+        `2330.TW` ; Sanofi `SNY` avant `SAN.PA` ; Banco Santander `SAN` avant
+        `SAN.MC`. **Prendre le premier résultat, c'est prendre l'ADR sans le
+        savoir.** `listings` montre les places d'une même société côte à côte
+        avec `is_us_listing` : le choix reste à l'appelant.
+
+        Le groupement se fait sur (nom, secteur, industrie) — Yahoo ne donne
+        aucun identifiant d'émetteur. C'est une HEURISTIQUE, nommée dans
+        `grouping` : deux homonymes du même secteur seraient fusionnés à tort.
+
+        AUCUN ISIN N'EST SERVI, et c'est MESURÉ plutôt que prudent.
+        `yfinance.Ticker.isin` n'interroge pas Yahoo mais
+        `markets.businessinsider.com`, et quand il ne trouve pas le ticker
+        exact il prend la PREMIÈRE ligne des résultats : `ASML.AS` rend un ISIN
+        **argentin**, `MC.PA` (LVMH) un ISIN **canadien**, `AIXA.DE` et `RIO.L`
+        rien du tout. Les deux faux PASSENT la validation par clé de contrôle —
+        ce sont de vrais ISIN, d'autres sociétés. Chaque cotation porte donc
+        `isin: null` et `isin_unavailable_reason`.
+
+        AUCUN PRIX non plus : `yf.Lookup` en sert cinq champs, tous retirés.
+        Cette réponse est cachée 7 jours ; un prix de la semaine dernière sous
+        un nom qui n'en promet pas est le défaut que `/summary` a payé. Les
+        cours se lisent dans `ticker_quote`.
+
+        Le `score` de Yahoo n'est pas relayé : mesuré à 430 464 pour « Apple »
+        et 36 168 000 pour « ASML », il n'est pas comparable d'une requête à
+        l'autre. Une recherche sans résultat rend 200 avec des listes vides.
+        """
+        return await relay_get("/api/v1/search", {"q": q, "limit": limit})
+
+    # --- Mouvements du jour -------------------------------------------------
+
+    @server.tool()
+    async def markets_movers(
+        screen: Annotated[
+            Literal["day_gainers", "day_losers", "most_actives", "most_shorted_stocks"],
+            Field(description="Écran prédéfini Yahoo."),
+        ] = "day_gainers",
+        limit: Annotated[int, Field(description="Lignes servies.", ge=1, le=100)] = 25,
+    ) -> dict[str, Any]:
+        """Hausses, baisses, plus actifs, plus shortés du jour — AVEC leur filtre.
+
+        SOURCE NON OFFICIELLE (API interne Yahoo). **US SEULEMENT** (`region:
+        us` dans les quatre écrans). Cache 15 minutes : c'est le seul outil de
+        cette famille qui porte des prix de séance, donc son TTL se cale sur le
+        marché.
+
+        LE FILTRE EST SERVI, ET C'EST LA SEULE RAISON POUR LAQUELLE CET OUTIL
+        EXISTE. Un écran prédéfini est FILTRÉ, et son nom ne le dit pas.
+        Mesuré : `day_gainers` impose une capitalisation intraday >= 2 Md$, un
+        cours >= 5 $ et un volume > 15 000. « Les plus fortes hausses du jour »
+        est donc « les plus fortes hausses parmi les sociétés de plus de 2 Md$
+        cotées au-dessus de 5 $ ». Le champ `filters` porte ces critères : un
+        classement dont on connaît le filtre est une mesure, un classement dont
+        on l'ignore est une impression.
+
+        `most_shorted_stocks` N'A PAS de plancher de CAPITALISATION
+        (`no_market_cap_floor`) et abaisse celui du prix à **1 $** contre 5 $
+        ailleurs — d'où une micro-capitalisation à **+374,13 %** en tête d'un
+        écran de 3 962 lignes le 2026-09-18.
+        **C'est du bruit spéculatif**, servi parce qu'il est la seule vue
+        TRANSVERSALE du short interest, là où `ticker_short_interest` ne répond
+        que titre par titre. Ce dernier reste la mesure : positions déclarées
+        sous la Rule 4560, datées, avec leur âge. Cet écran-ci n'est qu'un
+        classement Yahoo.
+
+        AUCUN VERDICT. Une variation de séance n'est ni un signal, ni une
+        opportunité. Les onze autres écrans de Yahoo ne sont pas exposés :
+        leurs noms portent un jugement (`undervalued_growth_stocks`,
+        `portfolio_anchors`), et ce dépôt ne sert pas de verdict, fût-il celui
+        d'un tiers.
+        """
+        return await relay_get(
+            "/api/v1/markets/movers", {"screen": screen, "limit": limit},
+            narrow_with="un `limit` plus petit",
         )

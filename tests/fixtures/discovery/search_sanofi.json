@@ -1,0 +1,82 @@
+{
+ "query": "Sanofi",
+ "quotes": [
+  {
+   "exchange": "NMS",
+   "shortname": "Sanofi",
+   "quoteType": "EQUITY",
+   "symbol": "SNY",
+   "index": "quotes",
+   "score": 22425.0,
+   "typeDisp": "Equity",
+   "longname": "Sanofi",
+   "exchDisp": "NASDAQ",
+   "sector": "Healthcare",
+   "sectorDisp": "Healthcare",
+   "industry": "Drug Manufacturers—General",
+   "industryDisp": "Drug Manufacturers—General",
+   "dispSecIndFlag": true,
+   "isYahooFinance": true
+  },
+  {
+   "exchange": "PAR",
+   "shortname": "SANOFI",
+   "quoteType": "EQUITY",
+   "symbol": "SAN.PA",
+   "index": "quotes",
+   "score": 20692.0,
+   "typeDisp": "Equity",
+   "longname": "Sanofi",
+   "exchDisp": "Paris",
+   "sector": "Healthcare",
+   "sectorDisp": "Healthcare",
+   "industry": "Drug Manufacturers—General",
+   "industryDisp": "Drug Manufacturers—General",
+   "isYahooFinance": true
+  },
+  {
+   "exchange": "NSI",
+   "shortname": "SANOFI INDIA LIMITED",
+   "quoteType": "EQUITY",
+   "symbol": "SANOFI.NS",
+   "index": "quotes",
+   "score": 20026.0,
+   "typeDisp": "Equity",
+   "longname": "Sanofi India Limited",
+   "exchDisp": "NSE",
+   "sector": "Healthcare",
+   "sectorDisp": "Healthcare",
+   "industry": "Drug Manufacturers—General",
+   "industryDisp": "Drug Manufacturers—General",
+   "isYahooFinance": true
+  },
+  {
+   "exchange": "TOR",
+   "shortname": "SANOFI CDR (CAD HEDGED)",
+   "quoteType": "ETF",
+   "symbol": "SNY.TO",
+   "index": "quotes",
+   "score": 20012.0,
+   "typeDisp": "ETF",
+   "longname": "Sanofi",
+   "exchDisp": "Toronto",
+   "isYahooFinance": true
+  },
+  {
+   "exchange": "PNK",
+   "shortname": "Sanofi",
+   "quoteType": "EQUITY",
+   "symbol": "SNYNF",
+   "index": "quotes",
+   "score": 20008.0,
+   "typeDisp": "Equity",
+   "longname": "Sanofi",
+   "exchDisp": "OTC Markets",
+   "sector": "Healthcare",
+   "sectorDisp": "Healthcare",
+   "industry": "Drug Manufacturers—General",
+   "industryDisp": "Drug Manufacturers—General",
+   "isYahooFinance": true
+  }
+ ]
+}

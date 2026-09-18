@@ -1,0 +1,498 @@
+"""Orchestration et cache des trois blocs « cher ou pas cher ».
+
+La logique est PURE et vit dans `relative_valuation`. Ce module ne fait que
+rassembler ses entrées — toutes déjà servies ailleurs — et les cacher :
+
+1. **`EDGARService.get_fundamentals_long`** — même gate de couverture, même
+   devise de présentation, mêmes déduplications. Aucune série n'est recalculée.
+2. **yfinance**, par le chemin déjà éprouvé par `/quality` : `quality.load_market`
+   est APPELÉE, pas recopiée. C'est elle qui rend la clôture `auto_adjust=False`
+   (ajustée des splits, pas des dividendes — une capitalisation est un prix
+   coté, pas un rendement total) et le plan de splits.
+3. **la table `universe`** pour les pairs et le secteur — aucun appel externe.
+4. **l'API SEC `frames`** pour les percentiles sectoriels, via `sec_frames`.
+
+Trois caches, trois TTL, trois raisons
+--------------------------------------
+- `relative_valuation` (24 h) porte les blocs 1 ET 2 dans UNE entrée : ils
+  lisent exactement les mêmes entrées (fondamentaux + série de clôtures +
+  splits), et deux entrées auraient payé deux fois la série `period="max"`.
+  24 h et pas 7 jours pour la raison de `/quality` : **deux caches qui se
+  superposent MULTIPLIENT leurs retards**, et celui-ci se pose sur les 7 jours
+  de `fundamentals_long`. Le payload porte `price_date`, donc la fraîcheur du
+  cours est lisible et jamais devinée.
+- `relative_valuation_peers` (24 h) : dix pairs à charger, 15,1 s à froid
+  mesurées. Le contenu ne bouge qu'avec les cours, à la même cadence que le
+  bloc courant qu'il compare.
+- `sector_frames` (7 jours) : un cadre annuel ne change que quand de nouveaux
+  10-K arrivent, et un quartile sectoriel calculé sur 200 à 700 sociétés ne
+  bouge pas d'une poignée de dépôts. Sept jours, c'est aussi ce qui évite de
+  retélécharger 4 Mo de cadres à chaque consultation.
+
+`_relative_valuation_payload` remplit les deux premiers blocs et les deux
+routes le découpent : le payload complet est caché, la coupe `years` se fait à
+la SORTIE, comme `/quality`, pour ne pas multiplier les clés.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from datetime import date
+from typing import Any
+
+from sqlalchemy import select
+
+from app.cache import Cache
+from app.config import CACHE_TTL
+from app.db.models import Universe
+from app.services import quality, relative_valuation, sec_frames, xbrl_facts
+
+logger = logging.getLogger(__name__)
+
+# Version de FORME des payloads `/shareholder-returns` et `/valuation-bands`,
+# dans la clé de cache. Toute évolution de forme OU de contenu servi (formule,
+# garde de signe, concept d'actions retenu) la bumpe : sans ça, un ticker déjà
+# chaud servirait l'ancien calcul pendant tout le TTL.
+RELATIVE_VALUATION_CACHE_VERSION = "v1"
+PEERS_CACHE_VERSION = "v1"
+
+# Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
+# tous, mais le nombre est ici pour que le coût soit borné par une constante
+# nommée et pas par un effet de bord de l'autre module.
+PEERS_MAX_LOADED = 10
+
+# Les cadres SEC nécessaires aux percentiles sectoriels. **Un cadre par TAG,
+# et les tags sont les CHAÎNES d'`xbrl_facts`, coalescées dans le même ordre
+# de priorité sémantique.** Ce n'est pas du zèle : mesuré le 2026-09-18,
+# `PaymentsOfDividends` seul ne couvre que 944 sociétés sur CY2024 parce que
+# la majorité des émetteurs tague `PaymentsOfDividendsCommonStock`. Un
+# percentile sectoriel bâti sur le seul premier tag aurait été calculé sur un
+# dixième du secteur, sans que rien ne le dise.
+#
+# Les chaînes sont IMPORTÉES de `CONCEPTS`, jamais recopiées : le jour où un
+# tag entre dans une chaîne, il entre ici aussi.
+SECTOR_CONCEPTS: tuple[tuple[str, str, str, str], ...] = (
+    ("dividends_paid", "dividends", "USD", "annual"),
+    ("net_income", "net_income", "USD", "annual"),
+    ("operating_cash_flow", "operating_cash_flow", "USD", "annual"),
+    ("capex", "capex", "USD", "annual"),
+    ("shares_outstanding_end", "shares", "shares", "instant"),
+)
+
+
+async def _load_inputs(symbol: str, edgar: Any, yfsvc: Any) -> tuple[dict, dict]:
+    """Fondamentaux + bloc de marché. `load_market` de `/quality`, pas une copie."""
+    fundamentals = await edgar.get_fundamentals_long(symbol)
+    market = await _load_market(symbol.upper(), fundamentals, yfsvc)
+    return fundamentals, market
+
+
+async def _load_market(symbol: str, fundamentals: dict, yfsvc: Any) -> dict:
+    """Bloc de marché, sans les deux court-circuits de `/quality`.
+
+    `quality.load_market` saute le chargement pour un bilan NON CLASSÉ, parce
+    qu'aucun de ses scores n'est servi à une banque. Ici c'est faux : JPM a un
+    P/E, un P/B et un rendement pour l'actionnaire parfaitement définis. On
+    garde donc le second court-circuit (déposant non domestique — pas de ratio
+    d'ADR, donc aucun multiple possible) et on retire le premier.
+    """
+    if not relative_valuation.is_domestic_filer(fundamentals):
+        return {
+            "status": "not_requested",
+            "reason": relative_valuation.ADR_BASIS_UNKNOWN,
+            "source": quality.PRICE_SOURCE,
+        }
+    if yfsvc is None:
+        return {"status": "unavailable", "reason": "price_source_not_configured",
+                "source": quality.PRICE_SOURCE}
+    try:
+        info = await yfsvc.get_info(symbol)
+        history = await yfsvc.get_history(symbol, period="max", auto_adjust=False)
+        splits = await yfsvc.get_splits(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.info("Prix indisponibles pour %s : %s", symbol, e)
+        return {"status": "unavailable", "reason": "price_source_unavailable",
+                "source": quality.PRICE_SOURCE}
+    closes = quality._closes(history)
+    if not closes:
+        return {"status": "unavailable", "reason": "no_price_history",
+                "source": quality.PRICE_SOURCE}
+    return {
+        "status": "loaded",
+        "reason": None,
+        "source": quality.PRICE_SOURCE,
+        "price_series": quality.PRICE_SERIES,
+        "quote_currency": (info or {}).get("currency"),
+        "history_start": closes[0][0],
+        "history_end": closes[-1][0],
+        "closes": closes,
+        "splits": quality._splits(splits),
+    }
+
+
+async def _core(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, Any]:
+    """Blocs 1 et 2, cachés ensemble sous une clé versionnée."""
+    cache: Cache = edgar.cache
+    key = Cache.build_key(
+        "relative_valuation", symbol.upper(), RELATIVE_VALUATION_CACHE_VERSION
+    )
+    payload = await cache.get(key)
+    if payload is None:
+        fundamentals, market = await _load_inputs(symbol, edgar, yfsvc)
+        payload = {
+            "entity_name": fundamentals.get("entity_name"),
+            "cik": fundamentals.get("cik"),
+            "taxonomy": fundamentals.get("taxonomy"),
+            "shareholder_returns": relative_valuation.compute_shareholder_returns(
+                fundamentals, market
+            ),
+            "valuation_bands": relative_valuation.compute_valuation_bands(
+                fundamentals, market
+            ),
+            "computed_at": date.today().isoformat(),
+        }
+        await cache.set(key, payload, CACHE_TTL["relative_valuation"])
+    return payload
+
+
+def _cut(block: dict[str, Any], years: int | None, key: str) -> dict[str, Any]:
+    if years is None:
+        return block
+    served = block[key][: max(years, 0)]
+    coverage = {**block["coverage"], "years_served": len(served)}
+    return {**block, key: served, "coverage": coverage}
+
+
+async def get_shareholder_returns(
+    symbol: str, edgar: Any, yfsvc: Any, years: int | None = None
+) -> dict[str, Any]:
+    """Payload `/shareholder-returns` d'un ticker."""
+    core = await _core(symbol, edgar, yfsvc)
+    return {
+        "entity_name": core["entity_name"],
+        "cik": core["cik"],
+        "taxonomy": core["taxonomy"],
+        "computed_at": core["computed_at"],
+        **_cut(core["shareholder_returns"], years, "years"),
+    }
+
+
+async def get_valuation_bands(
+    symbol: str, edgar: Any, yfsvc: Any, years: int | None = None
+) -> dict[str, Any]:
+    """Payload `/valuation-bands` d'un ticker.
+
+    `years` coupe l'HISTORIQUE servi, jamais la distribution : les quartiles et
+    le percentile courant restent ceux de l'histoire COMPLÈTE. Couper les deux
+    rendrait un « percentile sur 10 ans » qui change de sens avec un paramètre
+    d'affichage — le pire des deux mondes.
+    """
+    core = await _core(symbol, edgar, yfsvc)
+    return {
+        "entity_name": core["entity_name"],
+        "cik": core["cik"],
+        "taxonomy": core["taxonomy"],
+        "computed_at": core["computed_at"],
+        **_cut(core["valuation_bands"], years, "history"),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Bloc 3 — pairs
+# ---------------------------------------------------------------------------
+
+
+async def _peer_multiples(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, float | None]:
+    """Multiples courants d'un pair. Ne lève jamais : quatre `null` sur échec."""
+    try:
+        fundamentals, market = await _load_inputs(symbol, edgar, yfsvc)
+    except Exception as e:  # noqa: BLE001
+        logger.info("Pair %s non chargeable : %s", symbol, e)
+        return {name: None for name in relative_valuation.MULTIPLE_DEFINITIONS}
+    return relative_valuation.current_multiples(fundamentals, market)
+
+
+async def load_peer_block(
+    symbol: str, peers: list[str], edgar: Any, yfsvc: Any
+) -> dict[str, Any]:
+    """Médiane des pairs sur les quatre multiples, et prime ou décote.
+
+    Les pairs sont chargés EN PARALLÈLE : le budget SEC reste tenu par
+    `SEC_LIMITER`, qui sérialise les appels quoi qu'il arrive, et les appels
+    yfinance passent par `asyncio.to_thread`. Mesuré à froid en séquentiel :
+    15,1 s pour dix pairs, dont 2,6 s de SEC et 12,4 s de yfinance.
+    """
+    cache: Cache = edgar.cache
+    key = Cache.build_key("relative_valuation_peers", symbol.upper(), PEERS_CACHE_VERSION)
+    cached = await cache.get(key)
+    if cached is not None:
+        return cached
+
+    selected = peers[:PEERS_MAX_LOADED]
+    target_task = _peer_multiples(symbol, edgar, yfsvc)
+    peer_tasks = [_peer_multiples(p, edgar, yfsvc) for p in selected]
+    results = await asyncio.gather(target_task, *peer_tasks)
+    target, peer_values = results[0], dict(zip(selected, results[1:]))
+
+    comparison = relative_valuation.peer_comparison(target, peer_values)
+    served = sum(1 for b in comparison.values() if b["peer_median"] is not None)
+    block = {
+        "status": (
+            relative_valuation.COMPUTED if served == len(comparison)
+            else relative_valuation.PARTIAL if served
+            else relative_valuation.MISSING_INPUTS
+        ),
+        "peers_requested": selected,
+        "peers_comparable": sorted(
+            s for s, v in peer_values.items() if any(x is not None for x in v.values())
+        ),
+        "multiples": comparison,
+    }
+    await cache.set(key, block, CACHE_TTL["relative_valuation_peers"])
+    return block
+
+
+# ---------------------------------------------------------------------------
+# Bloc 3 — percentiles sectoriels via `frames`
+# ---------------------------------------------------------------------------
+
+
+def _ratios_by_cik(frames: dict[str, dict[int, float]]) -> dict[str, dict[int, float]]:
+    """Les trois métriques sectorielles, par CIK, depuis les cadres coalescés.
+
+    Mêmes gardes de signe que le bloc 1 — un taux de distribution sur une
+    perte n'est pas « très négatif », il n'existe pas.
+    """
+    dividends = frames["dividends"]
+    net_income = frames["net_income"]
+    ocf = frames["operating_cash_flow"]
+    capex = frames["capex"]
+    shares = frames["shares"]
+    shares_prev = frames["shares_previous"]
+
+    payout: dict[int, float] = {}
+    for cik, div in dividends.items():
+        ni = net_income.get(cik)
+        if ni is not None and ni > 0:
+            payout[cik] = div / ni
+
+    coverage: dict[int, float] = {}
+    for cik, div in dividends.items():
+        flow, spend = ocf.get(cik), capex.get(cik)
+        if flow is not None and spend is not None and div > 0:
+            coverage[cik] = (flow - spend) / div
+
+    change: dict[int, float] = {}
+    for cik, now in shares.items():
+        before = shares_prev.get(cik)
+        if before is not None and before > 0:
+            change[cik] = 100.0 * (now - before) / before
+
+    return {
+        "payout_ratio": payout,
+        "fcf_dividend_coverage": coverage,
+        "shares_change_pct": change,
+    }
+
+
+async def _coalesced_frame(
+    edgar: Any, concept: str, unit: str, period: str
+) -> tuple[dict[int, float], int]:
+    """La chaîne `us-gaap` d'un concept, coalescée comme dans `xbrl_facts`.
+
+    **Le premier tag qui couvre un CIK gagne**, quel que soit l'ordre d'arrivée
+    des cadres — exactement la règle inter-tags de `xbrl_facts` : l'ordre de la
+    chaîne est une hiérarchie de SENS, pas une chronologie. Un tag moins
+    prioritaire ne remplace jamais un tag plus prioritaire. Rend aussi le
+    nombre d'appels réellement émis, pour que le coût soit mesurable.
+    """
+    merged: dict[int, float] = {}
+    calls = 0
+    for tag in xbrl_facts.CONCEPTS[concept].usgaap:
+        frame = await sec_frames.fetch_frame(edgar, tag, unit, period)
+        calls += 1
+        for cik, value in frame.items():
+            merged.setdefault(cik, value)
+    return merged, calls
+
+
+async def _sector_distributions(
+    year: int, edgar: Any, session: Any
+) -> dict[str, Any]:
+    """Distributions par secteur des trois métriques, pour un exercice.
+
+    **Le cadre brut n'entre jamais dans Redis** : jusqu'à 1 Mo pièce, cinq
+    d'entre eux, et rien de tout cela n'a à traverser une réponse d'API. On
+    cache le résultat RÉDUIT — douze secteurs, trois métriques, quelques
+    centaines de valeurs — sous une clé sans symbole, partagée par tous les
+    émetteurs du secteur.
+    """
+    cache: Cache = edgar.cache
+    key = sec_frames.sector_cache_key(year)
+    cached = await cache.get(key)
+    if cached is not None:
+        return cached
+
+    frames: dict[str, dict[int, float]] = {}
+    calls = 0
+    for concept, key, unit, kind in SECTOR_CONCEPTS:
+        period = (
+            sec_frames.annual_period(year) if kind == "annual"
+            else sec_frames.instant_period(year)
+        )
+        frames[key], used = await _coalesced_frame(edgar, concept, unit, period)
+        calls += used
+    frames["shares_previous"], used = await _coalesced_frame(
+        edgar, "shares_outstanding_end", "shares", sec_frames.instant_period(year - 1)
+    )
+    calls += used
+
+    ratios = _ratios_by_cik(frames)
+
+    # CIK -> secteur, par le mapping CIK déjà caché et la table `universe`.
+    # Aucun appel externe de plus : le mapping sert déjà à résoudre les tickers.
+    cik_to_ticker = await _cik_to_ticker(edgar)
+    needed = {
+        cik_to_ticker[cik]
+        for metric in ratios.values() for cik in metric
+        if cik in cik_to_ticker
+    }
+    sectors: dict[str, str] = {}
+    if session is not None and needed:
+        rows = (
+            await session.execute(
+                select(Universe.symbol, Universe.sector).where(
+                    Universe.symbol.in_(sorted(needed)),
+                    Universe.sector.isnot(None),
+                )
+            )
+        ).all()
+        sectors = {symbol: sector for symbol, sector in rows}
+
+    out: dict[str, dict[str, list[float]]] = {}
+    for metric, by_cik in ratios.items():
+        for cik, value in by_cik.items():
+            ticker = cik_to_ticker.get(cik)
+            sector = sectors.get(ticker) if ticker else None
+            if sector is None:
+                continue
+            out.setdefault(sector, {}).setdefault(metric, []).append(value)
+    for sector in out.values():
+        for values in sector.values():
+            values.sort()
+
+    payload = {
+        "year": year,
+        "taxonomy": sec_frames.USGAAP,
+        "period_annual": sec_frames.annual_period(year),
+        "period_instant": sec_frames.instant_period(year),
+        "frames_requested": calls,
+        "issuers_in_frames": len(
+            set().union(*(set(f) for f in frames.values())) if frames else set()
+        ),
+        "issuers_with_sector": len(sectors),
+        "sectors": out,
+    }
+    await cache.set(key, payload, sec_frames.sector_ttl())
+    return payload
+
+
+async def _cik_to_ticker(edgar: Any) -> dict[int, str]:
+    """`{cik: premier ticker}` depuis le mapping déjà chargé par `EDGARService`."""
+    try:
+        if getattr(edgar, "ticker_to_cik", None) is None:
+            await edgar._load_cik_mapping()
+    except Exception as e:  # noqa: BLE001
+        logger.info("Mapping CIK indisponible : %s", e)
+        return {}
+    mapping = getattr(edgar, "ticker_to_cik", None) or {}
+    out: dict[int, str] = {}
+    for ticker, cik in mapping.items():
+        try:
+            key = int(str(cik))
+        except (TypeError, ValueError):
+            continue
+        out.setdefault(key, ticker)
+    return out
+
+
+async def get_relative_valuation(
+    symbol: str,
+    peers: list[str],
+    sector: str | None,
+    edgar: Any,
+    yfsvc: Any,
+    session: Any,
+) -> dict[str, Any]:
+    """Payload `/relative-valuation` : pairs et secteur."""
+    core = await _core(symbol, edgar, yfsvc)
+    bands = core["valuation_bands"]
+    returns = core["shareholder_returns"]
+
+    peer_block = await load_peer_block(symbol, peers, edgar, yfsvc)
+
+    year = returns["coverage"]["years_max"]
+    sector_block: dict[str, Any] = {
+        "status": relative_valuation.NOT_APPLICABLE,
+        "sector": sector,
+        "reason": None,
+        "taxonomy": sec_frames.USGAAP,
+        "year": year,
+        "metrics": {},
+    }
+    if core["taxonomy"] != sec_frames.USGAAP:
+        sector_block["reason"] = "sector_frames_cover_us_gaap_only"
+    elif sector is None:
+        sector_block["reason"] = "sector_unknown_for_symbol"
+    elif year is None:
+        sector_block["reason"] = "no_fiscal_year_available"
+    else:
+        distributions = await _sector_distributions(year, edgar, session)
+        values = (distributions.get("sectors") or {}).get(sector) or {}
+        latest = returns["years"][0] if returns["years"] else {}
+        own = {
+            "payout_ratio": (latest.get("payout_ratio") or {}).get("value"),
+            "fcf_dividend_coverage": (latest.get("fcf_dividend_coverage") or {}).get("value"),
+            "shares_change_pct": (latest.get("shares") or {}).get("change_pct"),
+        }
+        metrics = relative_valuation.sector_comparison(
+            own, {k: {"values": v} for k, v in values.items()}
+        )
+        served = sum(1 for m in metrics.values() if m["percentile"] is not None)
+        sector_block.update({
+            "status": (
+                relative_valuation.COMPUTED if served == len(metrics)
+                else relative_valuation.PARTIAL if served
+                else relative_valuation.MISSING_INPUTS
+            ),
+            "reason": None,
+            "period_annual": distributions.get("period_annual"),
+            "period_instant": distributions.get("period_instant"),
+            "frames_requested": distributions.get("frames_requested"),
+            "issuers_in_frames": distributions.get("issuers_in_frames"),
+            "issuers_with_sector": distributions.get("issuers_with_sector"),
+            "metrics": metrics,
+        })
+
+    return {
+        "entity_name": core["entity_name"],
+        "cik": core["cik"],
+        "taxonomy": core["taxonomy"],
+        "currency": bands["currency"],
+        "price_basis": bands["price_basis"],
+        "computed_at": core["computed_at"],
+        "peers": peer_block,
+        "sector": sector_block,
+        "definitions": {
+            "premium_pct": (
+                "(multiple de la cible / médiane des pairs − 1) × 100 ; positif = "
+                "prime, négatif = décote"
+            ),
+            "percentile": (
+                "part des sociétés du secteur dont la métrique est inférieure ou "
+                "égale à celle de l'émetteur, en pourcentage"
+            ),
+            "source": relative_valuation.FORMULA_DOC,
+        },
+    }

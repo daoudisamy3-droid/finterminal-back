@@ -42,8 +42,10 @@ from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources
 from app.services import (
     analysts,
     dcf,
+    filing_alerts,
     normalize,
     quality,
+    relative_value,
     short_interest,
     valuation,
 )
@@ -1484,6 +1486,246 @@ async def get_peers(
         snapshot_date_source=snapshot_source,
     )
 
+
+# ---------------------------------------------------------------------------
+# « Cher ou pas cher », sans aucune hypothèse — trois routes, trois blocs
+#
+# Aucune prime de risque, aucun taux d'actualisation, aucune prévision : tout
+# se calcule sur des chiffres publiés. Logique pure dans
+# `app/services/relative_valuation.py`, orchestration et caches dans
+# `app/services/valuation.py`. Décision : `docs/relative-valuation.md`.
+#
+# Les trois passent par `_require_us_coverage` et NON par `_route` : leur
+# source unique est EDGAR + yfinance, il n'y a aucune chaîne de repli à
+# arbitrer, et `app/routing.py` n'a pas à porter une famille qui n'a qu'une
+# source. Même choix que `/risk-metrics` et `/short-interest`.
+# ---------------------------------------------------------------------------
+
+
+@router.get("/{symbol}/shareholder-returns")
+async def get_shareholder_returns(
+    symbol: str,
+    years: int | None = Query(
+        None, ge=1, le=40,
+        description="Nombre d'exercices servis, les plus récents (défaut : tous).",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Rendement pour l'actionnaire et dilution, par exercice, depuis les séries XBRL.
+
+    Dividendes versés, rachats NETS d'actions (rachats bruts − produit
+    d'émission quand l'émetteur le tague ; `net_buybacks.basis` dit lequel des
+    deux est servi), rendement actionnaire, taux de distribution, couverture du
+    dividende par le flux de trésorerie libre, et variation du nombre d'actions
+    d'un exercice à l'autre.
+
+    **Le nombre d'actions est servi sur deux concepts distincts, et le payload
+    le dit** : la DILUTION sur la moyenne pondérée diluée
+    (`shares_outstanding_diluted`, repli sur la base au niveau de la série
+    entière), la CAPITALISATION sur les actions à la clôture
+    (`shares_outstanding_end`). Une moyenne d'exercice multipliée par un cours
+    de fin d'exercice n'est pas une capitalisation.
+
+    **Tout est dans la devise de présentation, jamais converti.** Les trois
+    rendements exigent une capitalisation, donc une devise de cotation égale à
+    celle des comptes et un déposant 10-K : un 20-F cote en ADR, dont le ratio
+    n'est pas dans les companyfacts. Sinon `null` + `price_basis.reason`.
+
+    **Jamais un ratio sur base négative** : taux de distribution sur une perte,
+    couverture d'un dividende nul, rendement sur une capitalisation nulle
+    sortent `undefined` avec leur raison — jamais un chiffre voisin.
+
+    Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Rendement pour l'actionnaire")
+    _, edgar, yfsvc = services
+    data = await relative_value.get_shareholder_returns(symbol, edgar, yfsvc, years)
+    return {
+        "source": "edgar",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "shareholder_returns",
+    }
+
+
+@router.get("/{symbol}/valuation-bands")
+async def get_valuation_bands(
+    symbol: str,
+    years: int | None = Query(
+        None, ge=1, le=40,
+        description=(
+            "Nombre d'exercices d'HISTORIQUE servis, les plus récents. Les "
+            "quartiles et le percentile courant restent calculés sur l'histoire "
+            "complète (défaut : tous)."
+        ),
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Bandes historiques de P/E, P/FCF, EV/EBITDA et P/B, et position actuelle.
+
+    Un multiple par exercice, calculé sur la clôture yfinance
+    (`auto_adjust=False`, ajustée des splits et pas des dividendes) la plus
+    proche de la fin d'exercice, le nombre d'actions étant remis dans la base
+    de son dépôt. Puis médiane, quartiles, extrêmes, et le percentile du
+    multiple COURANT — dernier exercice publié au dernier cours connu — dans sa
+    propre distribution.
+
+    **Aucune conversion de change.** Un multiple croise un prix (devise de
+    cotation) et un montant (devise de présentation) : quand les deux diffèrent
+    — ASML cote en USD et publie en EUR — le multiple n'est pas servi, et
+    `price_basis` nomme les deux devises et la raison. Même refus pour un
+    déposant 20-F/40-F, dont le ratio d'ADR est inconnu.
+
+    **Jamais un multiple sur base négative** : résultat, flux libre, fonds
+    propres ou EBITDA négatif sortent `undefined` avec leur raison. Un P/E de
+    −4 n'est pas « bon marché ».
+
+    `distribution.n` dit sur combien d'exercices la bande est faite et
+    `long_history` si elle en compte au moins dix ; la profondeur XBRL plafonne
+    à 2006-2025, jamais trente ans.
+
+    Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Bandes historiques de multiples")
+    _, edgar, yfsvc = services
+    data = await relative_value.get_valuation_bands(symbol, edgar, yfsvc, years)
+    return {
+        "source": "edgar",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "valuation_bands",
+    }
+
+
+@router.get("/{symbol}/relative-valuation")
+async def get_relative_valuation(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+    session: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Prime ou décote face aux pairs, et percentiles sectoriels SEC `frames`.
+
+    Deux blocs indépendants, chacun avec son `status` :
+
+    - `peers` — les pairs de `/peers` (table `universe`, aucun appel externe
+      pour les choisir), leurs quatre multiples courants, leur médiane, et la
+      prime ou décote de la cible en pourcentage. Un multiple dont moins de
+      trois pairs sont calculables n'est pas servi : une médiane de deux points
+      est une moyenne déguisée.
+    - `sector` — percentiles sectoriels des trois métriques SANS PRIX (taux de
+      distribution, couverture du dividende, variation du nombre d'actions),
+      tirés de l'API SEC `frames`. **`frames` ne connaît QUE `us-gaap`** —
+      mesuré, `ifrs-full` y rend 404 dans toutes les unités — et ne porte ni
+      cours, ni code SIC : un percentile sectoriel de P/E demanderait une
+      capitalisation par société. Le secteur vient de `universe` par le CIK.
+
+    `issuers_in_frames` et `n` par métrique sont servis : un cadre annuel se
+    remplit pendant un an, et un percentile sur un cadre encore creux doit se
+    voir.
+
+    Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Comparaison aux pairs et au secteur")
+    _, edgar, yfsvc = services
+    symbol_u = symbol.upper()
+
+    # `/peers` est APPELÉE, pas réimplémentée : une seconde requête locale
+    # divergerait de la première sans qu'aucun test ne casse, exactement comme
+    # les chaînes de sources d'`earnings_routes`.
+    peers_response = await get_peers(symbol, session)
+    if isinstance(peers_response, JSONResponse):
+        peer_symbols: list[str] = []
+    else:
+        peer_symbols = [row.symbol for row in peers_response.data]
+
+    sector = (
+        await session.execute(
+            select(Universe.sector).where(Universe.symbol == symbol_u)
+        )
+    ).scalar_one_or_none()
+
+    data = await relative_value.get_relative_valuation(
+        symbol, peer_symbols, sector, edgar, yfsvc, session
+    )
+    return {
+        "source": "edgar",
+        "data": data,
+        "symbol": symbol_u,
+        "family": "relative_valuation",
+    }
+@router.get("/{symbol}/filing-alerts")
+async def get_filing_alerts(
+    symbol: str,
+    months: int = Query(
+        filing_alerts.DEFAULT_MONTHS,
+        ge=filing_alerts.MIN_MONTHS,
+        le=filing_alerts.MAX_MONTHS,
+        description="Profondeur de la fenêtre, en mois (24 par défaut)",
+    ),
+    limit: int = Query(
+        filing_alerts.DEFAULT_LIMIT,
+        ge=1,
+        le=filing_alerts.MAX_LIMIT,
+        description="Nombre maximal d'alertes servies, appliqué après la fenêtre",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Les dépôts SEC qui signalent quelque chose — sans jamais rien juger.
+
+    Lit l'index `submissions` déjà téléchargé et caché par `/filings` : dans le
+    cas nominal, **aucun appel réseau supplémentaire**. Neuf types, tous
+    adossés à un champ de l'index et à rien d'autre :
+
+    - **NT 10-K / NT 10-Q** — l'émetteur prévient qu'il ne tiendra pas le délai
+      de dépôt de ses comptes ;
+    - **8-K item 4.02** — des comptes déjà publiés ne doivent plus être
+      utilisés ;
+    - **10-K/A, 10-Q/A** — un rapport déjà publié a été modifié ;
+    - **8-K items 4.01, 5.02, 1.05, 2.01, 1.01** — auditeur, dirigeants,
+      incident de cybersécurité, acquisition ou cession, accord significatif.
+
+    **Aucun item n'est deviné.** Mesuré sur 3 631 8-K de 33 émetteurs, la
+    colonne `items` de l'index est renseignée à 100 % ; un 8-K sans item
+    identifiable n'est jamais servi comme alerte et sort dans
+    `coverage.eight_k_without_items`. Le motif d'un `10-K/A` n'est en revanche
+    porté par aucun champ de l'index — l'étiquette dit « rapport annuel modifié
+    après publication », jamais « retraitement ».
+
+    **Aucun verdict, aucun adjectif.** Chaque alerte porte son type, sa date,
+    son lien EDGAR et une étiquette factuelle. `definitions` donne l'ordre de
+    lecture des types, fixé à l'avance et identique pour tous les émetteurs.
+
+    **L'absence d'alerte n'est pas une absence de risque**, et le payload dit
+    pourquoi : `coverage.index_covers_from` et `window_fully_covered` donnent
+    la profondeur RÉELLEMENT examinée — chez un gros déposant, `recent` est une
+    fenêtre glissante de 12 mois (JPM : 26 173 dépôts, 70 pages non
+    téléchargées derrière). `window.alerts_hidden` dit ce que le plafond cache.
+
+    `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut.
+
+    Non-US → 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Alertes de dépôt SEC")
+    _, edgar, _ = services
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        extracted = await edgar.get_filing_alerts(s)
+        # La fenêtre s'applique APRÈS le cache : `months` et `limit` n'entrent
+        # pas dans la clé, donc en changer ne relit ni ne recalcule rien.
+        return filing_alerts.build_payload(
+            extracted,
+            today=datetime.now(timezone.utc).date(),
+            months=months,
+            limit=limit,
+        )
+
+    return await _route(
+        symbol,
+        "filing_alerts",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
+    )
 
 # ---------------------------------------------------------------------------
 # Coût du capital et DCF — chantier `feat/reverse-dcf-and-wacc`

@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — 31 outils.
+"""Outils MCP de la famille ticker — 30 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -76,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 31 outils de la famille ticker."""
+    """Enregistre les 30 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -712,6 +712,56 @@ def register(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def ticker_filing_alerts(
+        symbol: str, months: int = 24, limit: int = 200
+    ) -> dict[str, Any]:
+        """Dépôts SEC qui signalent un événement — AUCUN VERDICT, AUCUN SCORE.
+
+        Neuf types, chacun adossé à un champ de l'index `submissions` et à
+        rien d'autre : NT 10-K / NT 10-Q (comptes déposés en retard), 8-K item
+        4.02 (comptes publiés déclarés non utilisables par l'émetteur), 10-K/A
+        et 10-Q/A, puis les 8-K items 4.01 (auditeur), 5.02 (dirigeant ou
+        administrateur), 1.05 (incident de cybersécurité), 2.01 (acquisition
+        ou cession) et 1.01 (accord significatif).
+
+        Chaque alerte porte SON TYPE, SA DATE, SON LIEN EDGAR et une étiquette
+        factuelle. Rien d'autre : pas de note, pas de gravité chiffrée, pas
+        d'adjectif. `definitions` donne l'ordre de lecture des types, fixé à
+        l'avance et identique pour tous les émetteurs — c'est un ordre sur des
+        TYPES D'ÉVÉNEMENT, jamais une appréciation de l'émetteur.
+
+        AUCUN ITEM N'EST DEVINÉ. Mesuré sur 3 631 8-K de 33 émetteurs, la
+        colonne `items` de l'index est renseignée à 100,00 %. Un 8-K sans item
+        identifiable n'est jamais servi comme alerte ; il est compté dans
+        `coverage.eight_k_without_items`.
+
+        CE QUE L'INDEX NE DIT PAS, et qui n'est donc pas servi : le MOTIF d'un
+        `10-K/A` — mesuré sur 39 `10-K/A`, `primaryDocDescription` ne distingue
+        jamais un retraitement d'un simple ajout de la Partie III, d'où
+        l'étiquette « rapport annuel modifié après publication » et jamais
+        « retraitement » ; et le DÉSACCORD avec l'auditeur sortant sur un item
+        4.01, qui vit dans le document, pas dans l'index.
+
+        L'ABSENCE D'ALERTE N'EST PAS UNE ABSENCE DE RISQUE, et le payload dit
+        pourquoi. `coverage.index_covers_from`, `depth_examined_months` et
+        `window_fully_covered` donnent la profondeur RÉELLEMENT examinée :
+        chez un gros déposant `recent` est une fenêtre glissante de 12 mois
+        (JPM : 26 173 dépôts, 70 pages laissées de côté). Un déposant étranger
+        ne dépose aucun 8-K (RIO : 0 sur 1 001 dépôts). Et le périmètre est
+        fermé à neuf types, listés dans `definitions`.
+
+        `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut,
+        appliqué APRÈS la fenêtre ; `window.alerts_hidden` dit ce qu'il cache.
+        Pire cas mesuré : 50,1 Ko sur 120 mois (RIOT, 139 alertes).
+
+        US uniquement -> 404 `out_of_coverage`.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/filing-alerts",
+            {"months": months, "limit": limit},
+        )
+
+    @server.tool()
     async def ticker_peers(symbol: str) -> dict[str, Any]:
         """Comparables sectoriels, depuis l'univers FinanceDatabase.
 
@@ -767,6 +817,166 @@ def register(server: FastMCP) -> None:
         n'est pas « j'ai regardé et il n'y a rien ».
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/halal")
+
+
+    @server.tool()
+    async def ticker_shareholder_returns(
+        symbol: str, years: int | None = None
+    ) -> dict[str, Any]:
+        """Rendement pour l'actionnaire et dilution, par exercice, depuis les
+        séries XBRL SEC de `ticker_fundamentals_long` : dividendes versés,
+        rachats nets d'actions, rendement actionnaire, taux de distribution,
+        couverture du dividende par le flux de trésorerie libre, et variation
+        du nombre d'actions d'un exercice à l'autre.
+
+        AUCUNE HYPOTHÈSE. Tout est calculé sur des chiffres publiés — pas de
+        prime de risque, pas de taux d'actualisation, pas de prévision.
+
+        LE RACHAT « NET » NE L'EST PAS TOUJOURS. Lire `net_buybacks.basis` :
+        `repurchases_minus_issuance_proceeds` = rachats bruts moins le produit
+        d'émission d'actions ; `gross_repurchases_only` = l'émetteur ne tague
+        pas d'émission, le chiffre est le rachat BRUT et surestime donc ce qui
+        est réellement rendu. Mesuré : seuls 19 émetteurs sur 50 taguent le
+        produit d'émission. Absence de tag ≠ émission nulle.
+
+        DEUX CONCEPTS D'ACTIONS, DEUX EMPLOIS, tous deux servis. La dilution
+        (`shares.concept`) est sur la moyenne pondérée DILUÉE de l'exercice —
+        le dénominateur du BPA. La capitalisation
+        (`market_value_share_basis`) est sur les actions à la CLÔTURE quand
+        l'émetteur les publie, sinon sur la moyenne diluée, et le champ le dit :
+        la moitié des émetteurs du panel ne tague aucun
+        `CommonStockSharesOutstanding`.
+
+        LES TROIS RENDEMENTS EXIGENT UNE CAPITALISATION, donc un déposant 10-K
+        dont la devise de cotation est celle des comptes. Un 20-F/40-F cote en
+        ADR, dont le ratio n'est pas dans les companyfacts : `null` +
+        `price_basis.reason: foreign_private_issuer_adr_ratio_unknown` (20 des
+        50 émetteurs du panel). Devises divergentes (ASML publie en EUR, cote
+        en USD, 10 sur 50) : même refus, AUCUNE CONVERSION.
+
+        LIRE `status` AVANT `value`. `null` n'est jamais zéro : `undefined` est
+        une garde de signe — taux de distribution sur une PERTE, couverture
+        d'un dividende NUL, rendement sur une capitalisation nulle — et
+        `missing_inputs` nomme les postes absents.
+
+        Montants dans la DEVISE DE PRÉSENTATION (`currency`), jamais convertis ;
+        rendements et taux en fraction (0.03 = 3 %), `shares.change_pct` en
+        pourcentage.
+
+        `years` borne les exercices servis, les plus récents (défaut : tous —
+        médiane 33 Ko, maximum mesuré 54 Ko sur 34 exercices).
+
+        US uniquement, taxonomies `us-gaap` et `ifrs-full` déposées à la SEC
+        -> 404 `out_of_coverage` sinon, comme `ticker_fundamentals_long`.
+        """
+        params = {"years": years} if years is not None else None
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/shareholder-returns", params,
+            narrow_with="years=5",
+        )
+
+    @server.tool()
+    async def ticker_valuation_bands(
+        symbol: str, years: int | None = None
+    ) -> dict[str, Any]:
+        """Bandes historiques de P/E, P/FCF, EV/EBITDA et P/B sur l'histoire de
+        la société, et position du multiple COURANT dans sa propre distribution
+        (médiane, quartiles, extrêmes, percentile).
+
+        AUCUNE HYPOTHÈSE, AUCUNE PRÉVISION : les multiples historiques croisent
+        les comptes publiés de chaque exercice et la clôture yfinance la plus
+        proche de la fin d'exercice ; le multiple courant croise le DERNIER
+        exercice publié et le DERNIER cours connu (`as_of`). Rien n'est projeté.
+
+        AUCUNE CONVERSION DE CHANGE, et c'est le refus le plus fréquent. Un
+        multiple croise un PRIX (devise de cotation) et un MONTANT (devise de
+        présentation) : quand les deux diffèrent, le multiple n'est pas servi.
+        `price_basis` nomme toujours les deux devises et la raison. Même refus
+        pour un déposant 20-F/40-F, dont le ratio d'ADR est inconnu — la
+        concordance de devise ne suffit donc PAS (RIO publie et cote en USD et
+        n'a quand même aucun multiple).
+
+        JAMAIS UN MULTIPLE SUR BASE NÉGATIVE, et il faut LIRE `status` AVANT
+        `value`. Résultat, flux libre, fonds propres ou EBITDA négatif :
+        `null`, statut `undefined`, raison nommée — Altria n'a aucun P/B, ses
+        fonds propres sont négatifs.
+        Un P/E de −4 n'est pas « bon marché », il n'existe pas. Et une
+        capitalisation absente ne se lit JAMAIS comme un résultat négatif : la
+        raison distingue les deux.
+
+        `distribution.n` dit sur combien d'exercices la bande est faite, et
+        `long_history` si elle en compte au moins dix. La profondeur XBRL
+        plafonne à 2006-2025 — jamais trente ans, et souvent moins : EV/EBITDA
+        tombe à 13-14 points là où le P/E en a 18, faute de résultat
+        opérationnel ou d'amortissements tagués.
+
+        `current_percentile` = part des clôtures d'exercice dont le multiple est
+        INFÉRIEUR OU ÉGAL au multiple courant, en pourcentage. 100 signifie « au
+        moins aussi cher que chaque fin d'exercice de son histoire », ce qui est
+        une coordonnée, pas un verdict.
+
+        `years` borne l'HISTORIQUE servi ; les quartiles et le percentile
+        restent calculés sur l'histoire complète (défaut : tous — médiane 28 Ko,
+        maximum mesuré 39 Ko).
+
+        US uniquement -> 404 `out_of_coverage` sinon.
+        """
+        params = {"years": years} if years is not None else None
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/valuation-bands", params,
+            narrow_with="years=5",
+        )
+
+    @server.tool()
+    async def ticker_relative_valuation(symbol: str) -> dict[str, Any]:
+        """Prime ou décote face aux PAIRS, et percentiles SECTORIELS SEC
+        `frames`. Deux blocs indépendants, chacun avec son `status`.
+
+        PAIRS — les mêmes que `ticker_peers` (univers FinanceDatabase, aucun
+        appel externe pour les choisir), leurs quatre multiples courants, leur
+        médiane et la prime de la cible en %. ATTENTION : les pairs sont une
+        DÉCOUVERTE par industrie et pays, pas une sélection par taille. Sur une
+        méga-capitalisation sans pair de même catégorie, la liste tombe sur des
+        micro-capitalisations de la même industrie et la « prime » se compte en
+        milliers de pour cent. Lire `peers_used` avant la prime. Un multiple
+        dont moins de trois pairs sont calculables n'est pas servi.
+
+        SECTEUR — trois métriques SEULEMENT, et toutes SANS PRIX : taux de
+        distribution, couverture du dividende par le flux libre, variation du
+        nombre d'actions. Ce n'est pas un choix de confort : l'API `frames`
+        rend un concept XBRL pour toutes les sociétés d'une période et ne porte
+        AUCUN cours, donc un percentile sectoriel de P/E demanderait une
+        capitalisation pour ~6 000 sociétés.
+
+        `frames` NE CONNAÎT QUE `us-gaap` — mesuré le 2026-09-18,
+        `ifrs-full/Assets` y rend 404 en USD, EUR, GBP et JPY. Un émetteur
+        `ifrs-full` (RIO, SAP, TM, BHP…) sort donc `sector.status:
+        not_applicable` avec `sector_frames_cover_us_gaap_only`. Le secteur
+        lui-même vient de l'univers, pas de la SEC : `frames` ne porte pas non
+        plus de code SIC.
+
+        LIRE `n` ET `issuers_in_frames` AVANT UN PERCENTILE. Un cadre annuel se
+        remplit pendant un an — CY2025 comptait 5 655 sociétés contre 6 056
+        pour CY2024 au 2026-09-18 — et le rattachement au secteur ne couvre que
+        4 083 des 6 563 émetteurs. Sous vingt sociétés dans le secteur, le
+        percentile est `null` avec sa raison.
+
+        LIRE `status` AVANT toute valeur, sur les DEUX blocs : `peers` et
+        `sector` ont chacun le leur, et `not_applicable` sur l'un n'empêche pas
+        l'autre d'être `computed`.
+
+        MÊMES REFUS DE DEVISE QUE `ticker_valuation_bands`, et ils s'appliquent
+        AUSSI aux pairs : un pair dont la devise de cotation diffère de sa
+        devise de présentation, ou qui dépose un 20-F, rend quatre `null` et
+        n'entre dans aucune médiane. AUCUNE CONVERSION nulle part.
+
+        Rendements et taux en fraction, `shares_change_pct` et `premium_pct` en
+        pourcentage. Payload mesuré à 3 Ko.
+
+        US uniquement -> 404 `out_of_coverage` sinon. Symbole absent de
+        l'univers : la réponse vit, `peers` sort simplement sans pair.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/relative-valuation")
 
     @server.tool()
     async def ticker_cost_of_capital(

@@ -252,9 +252,9 @@ def test_tools_list_exposes_health_and_the_ticker_family(client: TestClient):
     tools = _rpc(client, "tools/list").json()["result"]["tools"]
     names = [t["name"] for t in tools]
 
-    assert len(names) == 60
+    assert len(names) == 63
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 30
+    assert len([n for n in names if n.startswith("ticker_")]) == 33
     assert all(t["description"] for t in tools), "un outil sans description est inutilisable"
 
 

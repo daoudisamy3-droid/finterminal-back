@@ -7,12 +7,39 @@ sources à essayer dans l'ordre ; on retourne dès qu'une source répond.
 from __future__ import annotations
 
 ROUTING_POLICY: dict[str, list[str]] = {
-    # News : Finnhub d'abord (qualité supérieure), FMP en backup, TwelveData en dernier.
-    "news": ["finnhub", "fmp", "twelvedata"],
-    # Quote : FMP prioritaire (format historique attendu par le front), backups en plus.
-    "quote": ["fmp", "yfinance", "twelvedata"],
-    # OHLCV daily : FMP prioritaire (déjà câblé), yfinance et TwelveData en backup.
-    "ohlcv_daily": ["fmp", "yfinance", "twelvedata"],
+    # News : Finnhub d'abord (couverture US, 30 jours), FMP ensuite.
+    #
+    # **TwelveData est SORTI, sur une mesure.** `get_news` interrogeait
+    # `/quote`, brûlait un crédit du budget de 800/jour et rendait `[]` quoi
+    # qu'il arrive. Relevé le 2026-09-18 en production :
+    # `GET /ticker/AIXA.DE/news` -> `{"source":"twelvedata","data":[],...}`, et
+    # `GET /ticker/RIO.L/news` à l'identique. Deux défauts dans une seule
+    # ligne : un crédit payé pour rien, et un NOM DE SOURCE posé sur une liste
+    # vide, ce que `tests/test_source_never_lies.py` interdit ailleurs.
+    # La même requête rend maintenant `source: "none"` — c'est la vérité, et
+    # elle ne coûte rien.
+    #
+    # Rien n'est ajouté à la place. `yfinance.get_news` existe mais n'est pas
+    # câblé dans cette route, et l'écrire ici sans l'y brancher reproduirait
+    # exactement le défaut qu'on referme : une politique que la route ne suit
+    # pas (`AUDIT_DATA.md` §4.6).
+    "news": ["finnhub", "fmp"],
+    # Quote : **yfinance en tête depuis le 2026-09-18**. FMP a servi 0 des 7
+    # symboles froids mesurés ce jour-là, et `health?deep` — qui pingue
+    # exactement `fmp.get_quote("AAPL")` — rendait `ok: false`. FMP reste
+    # deuxième : le format servi est le sien, et il ne coûte plus rien tant que
+    # yfinance répond. TwelveData ferme la marche (budget 800/jour).
+    "quote": ["yfinance", "fmp", "twelvedata"],
+    # OHLCV daily : même ordre, et **cette chaîne est enfin SUIVIE**.
+    # `AUDIT_DATA.md` §1.4 constatait depuis le 2026-09-14 que la route
+    # déclarait TwelveData ici sans jamais l'appeler. `twelvedata.get_time_series`
+    # était écrit et mort ; il est branché.
+    #
+    # FMP recule aussi pour une raison propre à cette famille : quand il
+    # répond, il ignore `period` et rend l'historique entier — mesuré le
+    # 2026-09-18, `/ohlcv?period=1y` sur AAPL sort à **206 Ko** par FMP contre
+    # **48 Ko** par yfinance.
+    "ohlcv_daily": ["yfinance", "fmp", "twelvedata"],
     # Earnings calendar : Finnhub meilleur que FMP (couverture mondiale).
     "earnings_calendar": ["finnhub", "fmp"],
     # Macro US : FRED uniquement (illimité).
@@ -22,10 +49,22 @@ ROUTING_POLICY: dict[str, list[str]] = {
     "markets_global": ["yfinance", "twelvedata"],
     # IPO calendar : Finnhub uniquement (gratuit).
     "ipo_calendar": ["finnhub"],
-    # Holders 13F : FMP agrégat primaire (positions-summary), yfinance fallback
-    # pour l'agrégat ET source unique du top détenteurs. US-only (couverture SEC).
-    # Politique consommée directement par app.services.holders (pas via try_sources_chain).
-    "holders": ["fmp", "yfinance"],
+    # Holders 13F : breadth pré-calculée depuis les jeux structurés SEC (table
+    # `thirteenf_breadth`), yfinance pour le top détenteurs et le pourcentage
+    # institutionnel. US-only (couverture SEC).
+    #
+    # **FMP est retiré de cette ligne, et il n'y a rien à recâbler** :
+    # `app/services/holders.py` ne l'appelle plus depuis sa v2 — son endpoint
+    # `institutional-ownership` est « Restricted Endpoint » et n'a jamais
+    # répondu en production. Cette entrée décrivait donc une chaîne que
+    # personne ne parcourt, ce que `AUDIT_DATA.md` §4.6 compte parmi les trois
+    # familles où `ROUTING_POLICY` n'est pas suivi. Deux des trois se referment
+    # ici (`holders`, `ohlcv_daily`) ; la troisième (`quote` et son client
+    # Finnhub jamais utilisé) reste ouverte, cf. le rapport.
+    #
+    # Ligne DOCUMENTAIRE : `holders.py` ne lit pas ce dictionnaire. Elle vaut
+    # pour ce qu'elle dit, pas pour ce qu'elle pilote.
+    "holders": ["sec_bulk", "yfinance"],
     # Séries 1 an de la watchlist : **yfinance SEUL**, et l'exclusion de FMP est
     # une décision mesurée, pas un oubli.
     #

@@ -311,6 +311,14 @@ def test_when_fmp_is_down_the_quote_is_served_by_yfinance_and_is_dated():
 
     Mesuré le 20/08 : `/ticker/EOG/quote` répondait `source: yfinance` avec
     142,61 — la clôture du 14/08 — pendant qu'AAPL passait par FMP.
+
+    **L'assertion sur l'ordre a changé le 2026-09-18, et c'est le sujet du
+    chantier.** Ce test épinglait « FMP a bien été tenté d'abord »
+    (`fmp.calls == ["EOG"]`). La chaîne `quote` a été retournée sur mesure :
+    FMP a servi 0 des 7 symboles froids sondés en production ce jour-là, et
+    `health?deep` — qui pingue exactement `fmp.get_quote("AAPL")` — rendait
+    `ok: false`. Ce qui est vérifié maintenant est l'inverse, et c'est
+    l'économie visée : **yfinance répond, donc FMP n'est même pas appelé.**
     """
     fmp, yfsvc = _DownFMP(), _StubYF(_info("EOG"))
     response = _make_client(fmp, yfsvc).get("/api/v1/ticker/EOG/quote")
@@ -320,8 +328,8 @@ def test_when_fmp_is_down_the_quote_is_served_by_yfinance_and_is_dated():
     assert payload["source"] == "yfinance"
     quote = payload["data"][0]
 
-    # FMP a bien été tenté d'abord, et yfinance lu par la clé courte.
-    assert fmp.calls == ["EOG"]
+    # Le budget de 250 appels/jour n'est pas entamé quand la tête répond.
+    assert fmp.calls == []
     assert yfsvc.quote_calls == ["EOG"] and yfsvc.info_calls == []
     # Le prix servi par le fallback est daté : c'est tout l'objet du correctif.
     assert quote["price"] == 149.48

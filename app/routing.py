@@ -22,16 +22,101 @@ logger = logging.getLogger(__name__)
 
 _US_TICKER_RE = re.compile(r"^[A-Z]{1,5}$")
 
+# --- L'ORDRE DES CHAÎNES EST UNE MESURE, PAS UNE HABITUDE -------------------
+#
+# Mesure du 2026-09-18, en production, sur **sept symboles jamais consultés par
+# l'application** (PG, ADBE, JNJ, XOM, CVX, WMT, LLY) : à cache froid par
+# construction, donc la source annoncée est bien celle qui a RÉPONDU.
+#
+# | famille             | FMP a servi |
+# |---------------------|-------------|
+# | `profile`           | **0 / 7**   |
+# | `quote`             | **0 / 7**   |
+# | `ratios`            | **0 / 7**   |
+# | `fundamentals`      | **0 / 7**   |
+# | `ohlcv` (1day)      | **0 / 7**   |
+# | `dividends_splits`  | **0 / 7**   |
+# | `price_target`      | **0 / 7**   |
+# | `earnings_surprises`| **0 / 7**   |
+# | `analyst_estimates` | **2 / 7**   (ADBE, XOM)
+#
+# Les deux succès sur `analyst-estimates` sont ce qui rend la mesure lisible :
+# **FMP est vivant**, la clé est valide et le quota n'est pas épuisé. Ce n'est
+# donc pas une panne, c'est un plan qui n'ouvre qu'une liste fixe de couples
+# (endpoint, symbole) — exactement le constat de `AUDIT_DATA.md` §1.0.
+#
+# Un balayage de sept titres sur huit familles a consommé **54 appels du budget
+# de 250/jour pour zéro ligne servie**, et les reconsommait à chaque requête.
+# C'est le chiffre qui a décidé DEUX choses, et il faut les lire ensemble :
+#
+# 1. **le cache négatif** (`FMPService._remember_refusal`) ramène le coût d'un
+#    couple refusé de « un appel par requête » à « un appel toutes les 6 h » ;
+# 2. **la position dans la chaîne**. Et c'est ici que le raisonnement compte :
+#    une source DERNIÈRE n'est appelée que si tout ce qui précède a échoué,
+#    donc son coût tombe à **zéro** tant que la tête répond. Reculer FMP est
+#    donc strictement préférable à le SUPPRIMER : ça ne coûte rien pendant que
+#    yfinance sert, et ça garde le chemin de retour ouvert le jour où le plan
+#    change. On ne retire pas une source ; on cesse de la payer d'avance.
+#
+# **LA CONTRAINTE QUI DÉCIDE OÙ LE RECUL EST POSSIBLE, et elle n'est pas dans
+# la mesure de couverture.** `try_sources` ne passe à la source suivante que
+# sur une EXCEPTION ; un résultat vide est un succès. Reculer FMP derrière une
+# tête qui rend `{}` ou `[]` au lieu de lever ne le recule donc pas : ça le
+# SUPPRIME, définitivement et en silence, puisque la tête « réussit » toujours.
+#
+# Le recul n'est appliqué qu'aux familles dont la nouvelle tête SIGNALE
+# l'absence en levant :
+#
+# | famille            | tête yfinance          | absence signalée ? | reculé |
+# |--------------------|------------------------|--------------------|--------|
+# | `quote`            | `get_quote_snapshot`   | `None` -> chaîne   | oui    |
+# | `ohlcv`            | `get_history`          | `TickerNotFound`   | oui    |
+# | `ratios`           | `get_quote_snapshot`   | `TickerNotFound`   | oui    |
+# | `fundamentals`     | `.financials` -> `{}`  | **non**            | non    |
+# | `dividends_splits` | `.dividends` -> `{}`   | **non**            | non    |
+# | `price_target`     | normalizer -> `[]`     | **non**            | non    |
+#
+# Les trois dernières gardent FMP en tête bien qu'il soit mesuré à 0/7 : c'est
+# le **cache négatif** qui y paie l'addition, en ramenant le coût d'un couple
+# refusé à un appel toutes les 6 h. Les faire reculer aurait demandé de changer
+# la sémantique de trois fetchers de `app/routes/ticker.py` — un contrat servi
+# (« 200 avec une liste vide quand personne ne couvre le titre ») contre une
+# économie que le cache négatif fait déjà. On ne change pas un contrat pour
+# gagner ce qu'on a déjà gagné ailleurs.
+#
+# `profile` est le quatrième cas où FMP reste en tête, pour une raison qui lui
+# est propre : c'est la seule famille où le payload FMP est **normalisé**
+# (36 clés) quand le repli sert `.info` **brut** (~170 clés,
+# `AUDIT_DATA.md` §1.1). Et la mesure du 2026-09-14 (« seul `/stable/profile`
+# répond partout ») contredit frontalement celle du 18 : deux mesures
+# contradictoires ne justifient pas de fermer la porte, elles justifient de ne
+# plus payer pour la garder ouverte.
 _US_ROUTING: dict[str, list[str]] = {
+    # FMP EN TÊTE — cf. le bloc ci-dessus, seule exception assumée.
     "profile": ["fmp", "yfinance"],
-    "quote": ["fmp", "yfinance"],
-    "ohlcv": ["fmp", "yfinance"],
+    # FMP 0/7 à froid, et `health?deep` (qui pingue `fmp.get_quote("AAPL")`)
+    # rendait `ok: false` le 2026-09-18. La chaîne servie est celle de
+    # `ROUTING_POLICY["quote"]` ; celle-ci est tenue en phase pour que
+    # `get_data_sources` ne décrive pas un ordre que la route ne suit pas.
+    "quote": ["yfinance", "fmp"],
+    # FMP 0/7 à froid — et quand il répond, il répond MAL : mesuré le
+    # 2026-09-18, `/ohlcv?period=1y` sur AAPL sort de FMP à **206 Ko** contre
+    # **48 Ko** par yfinance, parce que la voie FMP ignore `period` et rend
+    # l'historique entier (`AUDIT_DATA.md` §4.2). 4,3× le payload pour la même
+    # question : la tête de chaîne ne peut pas être celle-là.
+    "ohlcv": ["yfinance", "fmp", "twelvedata"],
+    # FMP 0/7 à froid, et 0 % sur les trois états financiers depuis le
+    # 2026-09-14 (`phase0_fmp_eog_rio.md` §5, AAPL compris). **Non reculé** :
+    # `_yf_composite` rend `{"income": {}, ...}` sans lever quand yfinance est
+    # muet, donc reculer FMP le supprimerait. Le cache négatif paie à sa place.
     "fundamentals": ["fmp", "yfinance"],
     "fundamentals_long": ["edgar", "fmp"],
     # Scores de qualité : EDGAR seul. Le repli FMP de `fundamentals_long` sert
     # un compte de résultat à une autre forme, que les scores ne lisent pas.
     "quality": ["edgar"],
-    "ratios": ["fmp", "yfinance"],
+    # FMP 0/7 à froid, et `/stable/ratios` « ne répond plus pour aucun titre,
+    # AAPL compris » depuis le 2026-09-14. Reculé, pas retiré.
+    "ratios": ["yfinance", "fmp"],
     # `analyst_estimates` : FMP, puis yfinance — et ce yfinance-là n'est PAS
     # celui qui a été retiré. L'ancien repli servait `.recommendations`, un
     # COMPTAGE D'AVIS, sous une famille qui promet des PRÉVISIONS DE CHIFFRES ;
@@ -40,6 +125,14 @@ _US_ROUTING: dict[str, list[str]] = {
     # (fourchettes d'EPS et de CA par exercice), traduite vers la forme FMP
     # par `normalize.yfinance_estimates_to_fmp`. Mesuré le 2026-09-16 : FMP
     # refuse les quatre lignes du portefeuille, yfinance les sert toutes.
+    #
+    # **FMP RESTE EN TÊTE ICI, et c'est la seule famille que la mesure du
+    # 2026-09-18 défend vraiment** : 2 succès sur 7 symboles froids (ADBE,
+    # XOM), contre 0/7 partout ailleurs. Quand FMP répond, il sert **10
+    # exercices** là où le repli yfinance en sert **2**, EBITDA et résultat net
+    # compris. Une source deux fois sur sept mais cinq fois plus profonde vaut
+    # sa place en tête — et le cache négatif paie les cinq refus au prix d'un
+    # appel toutes les 6 h.
     "analyst_estimates": ["fmp", "yfinance"],
     # `recommendations` : yfinance PRIMAIRE, et l'ordre vient d'une mesure.
     # yfinance couvre AAPL, EOG et RIO avec ses 4 périodes natives ; FMP
@@ -48,20 +141,51 @@ _US_ROUTING: dict[str, list[str]] = {
     # devant — c'est l'inverse de l'ordre habituel, et c'est mesuré.
     "recommendations": ["yfinance", "fmp"],
     "insiders": ["edgar", "fmp", "yfinance"],
-    "holders": ["fmp", "yfinance"],
+    # FMP est SORTI du chemin 13F depuis la v2 de `/holders` :
+    # `institutional-ownership` est « Restricted Endpoint » sur le plan souscrit
+    # et n'a jamais répondu en production (cf. l'en-tête de
+    # `app/services/holders.py`). Le laisser ici décrivait une chaîne que
+    # personne ne parcourt.
+    "holders": ["yfinance"],
+    # FMP 0/7 à froid. **Non reculé** : `_yf_ds` rend
+    # `{"dividends": {}, "splits": {}}` sans lever sur un titre qui n'en verse
+    # pas, donc la tête yfinance « réussirait » toujours. Le cache négatif paie
+    # à sa place — et il referme au passage une moitié du piège nommé dans
+    # `AUDIT_DATA.md` §4.2 : « pas de split » reste indiscernable d'« appel
+    # échoué » DANS LA RÉPONSE, mais les deux ne coûtent plus qu'un appel par
+    # heure au lieu d'un par requête (TTL `fmp_empty`, le plus court des trois,
+    # précisément parce qu'un split s'annonce du jour au lendemain).
     "dividends_splits": ["fmp", "yfinance"],
     "earnings_calendar": ["fmp", "yfinance"],
     "news": ["fmp", "yfinance"],
     "filings": ["edgar"],
     "ownership_filings": ["edgar"],
     "governance": ["edgar"],
+    # FMP 0/7 à froid, et le repli yfinance est le plus riche des deux depuis
+    # la PR #100 (`targetMedian`). **Non reculé quand même** :
+    # `yfinance_price_target_to_fmp` rend `[]` sur un titre sans couverture
+    # analyste, et `test_the_route_answers_200_with_an_empty_list_when_nobody_
+    # covers_the_ticker` verrouille précisément que ce `[]` est SERVI. Mettre
+    # yfinance en tête ferait de ce contrat la fin de la chaîne.
     "price_target": ["fmp", "yfinance"],
 }
 
+# Hors US, FMP n'a jamais rien servi et n'apparaît nulle part. TwelveData y
+# entre sur les deux familles de prix — et **seulement là** : c'est la première
+# redondance réelle sur les prix d'une cotation non US, où yfinance était
+# jusqu'ici source unique ET sans recours.
+#
+# Limite connue, nommée plutôt que masquée : TwelveData n'emploie pas les
+# suffixes Yahoo. `AIXA.DE` s'y écrit `AIXA` avec `exchange=XETR`, et la clé
+# `demo` refuse ce couple (401, mesuré le 2026-09-18) — donc le repli est câblé
+# mais sa COUVERTURE hors US n'est pas mesurée. Il rendra `None` sur une
+# cotation dont TwelveData ne reconnaît pas le symbole, ce qui est le
+# comportement d'avant, pas une régression. Un mapping suffixe -> `exchange`
+# est un chantier séparé, et il demande une mesure avant d'être écrit.
 _INTL_ROUTING: dict[str, list[str]] = {
     "profile": ["yfinance"],
-    "quote": ["yfinance"],
-    "ohlcv": ["yfinance"],
+    "quote": ["yfinance", "twelvedata"],
+    "ohlcv": ["yfinance", "twelvedata"],
     "fundamentals": ["yfinance"],
     "fundamentals_long": [],
     "quality": [],

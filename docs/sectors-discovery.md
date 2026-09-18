@@ -331,13 +331,20 @@ intraday ≥ **2 Md$**, cours ≥ **5 $**, volume > **15 000**. « Les plus fort
 hausses du jour » est donc « les plus fortes hausses **parmi les sociétés de
 plus de 2 Md$ cotées au-dessus de 5 $** ».
 
-`most_shorted_stocks` n'a **aucun** de ces planchers — d'où `AEMD` à **+374,13 %**
-en tête d'un écran de **3 962** lignes.
+`most_shorted_stocks` n'a **pas de plancher de capitalisation** et abaisse
+celui du prix à **1 $** (il garde `avgdailyvol3m > 200 000`) — d'où `AEMD` à
+**+374,13 %** en tête d'un écran de **3 962** lignes.
+
+La première version de cette table annonçait « aucun plancher » : c'était
+**faux**, et l'erreur venait de l'avoir inféré de la tête du classement plutôt
+que d'avoir lu la requête. Les quatre requêtes sont désormais recopiées depuis
+`PREDEFINED_SCREENER_QUERIES` et **comparées par test** à ce qui est servi.
+C'est la deuxième fois du chantier qu'une inférence passe pour une mesure.
 
 **Les critères sont servis (`filters`), et c'est la seule raison pour laquelle
 ces écrans sont servis** : un classement dont on connaît le filtre est une
 mesure, un classement dont on l'ignore est une impression. Le bruit spéculatif
-est **nommé** (`no_size_or_price_floor`) plutôt qu'écarté : c'est la seule vue
+est **nommé** (`no_market_cap_floor`) plutôt qu'écarté : c'est la seule vue
 transversale du short interest, là où `/short-interest` ne répond que titre par
 titre — et ce dernier reste la mesure (positions Rule 4560, datées, avec leur
 âge), celui-ci n'étant qu'un classement Yahoo.

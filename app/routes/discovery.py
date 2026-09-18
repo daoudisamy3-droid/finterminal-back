@@ -535,12 +535,13 @@ async def movers(
     `filters` porte ces criteres : un classement dont on connait le filtre est
     une mesure, un classement dont on l'ignore est une impression.
 
-    `most_shorted_stocks` n'impose AUCUN de ces planchers — d'ou une
+    `most_shorted_stocks` n'impose PAS de plancher de CAPITALISATION et
+    abaisse celui du prix a 1 $ (contre 5 $ ailleurs) — d'ou une
     micro-capitalisation a +374,13 % en tete d'un ecran de 3 962 lignes le
     2026-09-18. C'est du bruit speculatif, et il est nomme
-    (`no_size_or_price_floor`) plutot qu'ecarte : ecarter l'ecran priverait de
-    la seule vue transversale du short interest, que `/short-interest` ne sert
-    que titre par titre.
+    (`no_market_cap_floor`) plutot qu'ecarte : ecarter l'ecran priverait de la
+    seule vue transversale du short interest, que `/short-interest` ne sert que
+    titre par titre.
 
     US SEULEMENT (`region: us` dans chacun des quatre). Cache 15 minutes :
     c'est le seul payload de ce chantier qui porte des prix de seance, donc son

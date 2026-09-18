@@ -163,11 +163,17 @@ n'est visible nulle part dans leur nom. Mesuré : `day_gainers` impose
 `region=us`, `intradaymarketcap >= 2 Md$`, `intradayprice >= 5 $`,
 `dayvolume > 15 000` — donc « les plus fortes hausses du jour » est en réalité
 « les plus fortes hausses parmi les sociétés de plus de 2 Md$ cotées au-dessus
-de 5 $ ». `most_shorted_stocks` n'impose **aucun** de ces filtres, d'où
-`AEMD` à **+374,13 %** en tête d'un écran de 3 962 lignes. Les critères sont
-donc SERVIS (`screen_filters`), et le bruit spéculatif est nommé plutôt
-qu'écarté : un écran dont on connaît le filtre est une mesure, un écran dont
-on l'ignore est une impression.
+de 5 $ ». `most_shorted_stocks` n'impose **pas de plancher de
+capitalisation** et abaisse celui du prix à **1 $**, d'où `AEMD` à
+**+374,13 %** en tête d'un écran de 3 962 lignes. Les critères sont donc
+SERVIS (`filters`), et le bruit spéculatif est nommé plutôt qu'écarté : un
+écran dont on connaît le filtre est une mesure, un écran dont on l'ignore est
+une impression.
+
+La première version de `SCREEN_FILTERS` annonçait « aucun plancher » sur le
+quatrième écran. C'était faux, et l'erreur venait de l'avoir inféré de la tête
+du classement plutôt que d'avoir lu la requête. Les quatre requêtes sont
+désormais recopiées depuis `yfinance.screener.screener.PREDEFINED_SCREENER_QUERIES`.
 """
 
 from __future__ import annotations
@@ -235,9 +241,17 @@ SCREEN_FILTERS: dict[str, dict[str, Any]] = {
         "region": "us", "min_intraday_market_cap_usd": 2_000_000_000,
         "min_day_volume": 5_000_000,
     },
-    # Aucun plancher de capitalisation, de prix ni de volume : c'est ce qui
-    # laisse une micro-capitalisation à +374 % arriver en tête.
-    "most_shorted_stocks": {"region": "us", "no_size_or_price_floor": True},
+    # Pas de plancher de CAPITALISATION, et un plancher de prix cinq fois plus
+    # bas que les trois autres (1 $ contre 5 $). C'est ce qui laisse une
+    # micro-capitalisation à +374 % arriver en tête d'un écran de 3 962 lignes.
+    # La première version de cette table annonçait « aucun plancher », ce qui
+    # était FAUX : les deux ci-dessous existent. Lire la requête plutôt que
+    # l'inférer de la tête du classement.
+    "most_shorted_stocks": {
+        "region": "us", "min_intraday_price_usd": 1.0,
+        "min_average_volume_3m": 200_000,
+        "no_market_cap_floor": True,
+    },
 }
 
 _ESSENTIAL_QUOTE_FIELDS = (

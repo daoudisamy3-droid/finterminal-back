@@ -24,7 +24,7 @@ La cause : le script de relevé affichait `{k: str(v)[:300] for ...}`. Il avait
 lui-même converti ce qu'il prétendait mesurer. Les types réels sont `float`,
 `int` et `str` selon le champ.
 
-C'est `test_overview_numbers_arrive_as_strings_and_are_converted` qui l'a
+C'est `test_overview_numbers_arrive_already_typed_and_the_unit_is_named` qui l'a
 attrapé, en échouant sur la fixture réelle. **Une mesure faite à travers une
 conversion ne mesure que la conversion** — au même titre que le `head -c 400`
 qui coupait le code HTTP d'un `curl -w`, déjà en doctrine.
@@ -473,9 +473,26 @@ day_gainers = AND(percentchange > 3, region == 'us',
 ```
 
 **« Les plus fortes hausses du jour » est donc « les plus fortes hausses parmi
-les sociétés de plus de 2 Md$ cotées au-dessus de 5 $ ».** Le nom ne le dit
-pas. `most_shorted_stocks` n'a **aucun** de ces planchers — d'où une
-micro-capitalisation à +374 % en tête de 3 962 lignes.
+les sociétés de plus de 2 Md$ cotées au-dessus de 5 $ ».** Le nom ne le dit pas.
+
+Les quatre requêtes, LUES et non inférées :
+
+| écran | capitalisation | prix | volume | variation |
+|---|---|---|---|---|
+| `day_gainers` | >= 2 Md$ | >= 5 $ | jour > 15 000 | > +3 % |
+| `day_losers` | >= 2 Md$ | >= 5 $ | jour > 20 000 | < −2,5 % |
+| `most_actives` | >= 2 Md$ | — | jour > 5 000 000 | — |
+| `most_shorted_stocks` | **aucune** | > 1 $ | moyen 3 mois > 200 000 | — |
+
+**Correction d'une inférence prise pour une mesure.** La première version de ce
+document et de `SCREEN_FILTERS` annonçait que `most_shorted_stocks` n'avait
+« aucun plancher ». Faux : il en a deux. Ce qui lui manque, et qui explique
+`AEMD` à +374 % en tête de 3 962 lignes, c'est le plancher de
+**capitalisation**, plus un prix plancher cinq fois plus bas (1 $ contre 5 $).
+L'erreur venait de l'avoir déduit de la tête du classement au lieu de lire la
+requête — **deuxième inférence du chantier prise pour une mesure**, après les
+types d'`overview` (§0). Un test compare désormais chaque plancher servi au
+`EquityQuery` que yfinance construit.
 
 Décision : les critères sont **servis** (`filters`). Un classement dont on
 connaît le filtre est une mesure ; un classement dont on l'ignore est une

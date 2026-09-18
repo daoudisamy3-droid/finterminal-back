@@ -1400,9 +1400,10 @@ def register_discovery(server: FastMCP) -> None:
         classement dont on connaît le filtre est une mesure, un classement dont
         on l'ignore est une impression.
 
-        `most_shorted_stocks` N'A AUCUN de ces planchers
-        (`no_size_or_price_floor`) — d'où une micro-capitalisation à
-        **+374,13 %** en tête d'un écran de 3 962 lignes le 2026-09-18.
+        `most_shorted_stocks` N'A PAS de plancher de CAPITALISATION
+        (`no_market_cap_floor`) et abaisse celui du prix à **1 $** contre 5 $
+        ailleurs — d'où une micro-capitalisation à **+374,13 %** en tête d'un
+        écran de 3 962 lignes le 2026-09-18.
         **C'est du bruit spéculatif**, servi parce qu'il est la seule vue
         TRANSVERSALE du short interest, là où `ticker_short_interest` ne répond
         que titre par titre. Ce dernier reste la mesure : positions déclarées

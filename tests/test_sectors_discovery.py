@@ -726,15 +726,49 @@ def test_every_served_screen_declares_its_measured_filters():
         assert filters["region"] == "us", "les quatre écrans sont US"
 
 
-def test_most_shorted_stocks_declares_that_it_has_no_size_floor():
-    """C'est ce qui laisse une micro-capitalisation à +374 % arriver en tête."""
+def test_most_shorted_stocks_has_no_market_cap_floor_but_DOES_have_others():
+    """La nuance a été corrigée après coup, et elle vaut d'être verrouillée.
+
+    La première version de la table annonçait « aucun plancher ». Faux : la
+    requête impose `intradayprice > 1` et `avgdailyvol3m > 200 000`. L'erreur
+    venait de l'avoir inféré de la tête du classement plutôt que d'avoir lu la
+    requête. Ce qui manque vraiment, et qui explique la micro-capitalisation à
+    +374 %, c'est le plancher de CAPITALISATION — et un prix cinq fois plus bas.
+    """
     filters = yahoo_discovery.SCREEN_FILTERS["most_shorted_stocks"]
-    assert filters["no_size_or_price_floor"] is True
+    assert filters["no_market_cap_floor"] is True
     assert "min_intraday_market_cap_usd" not in filters
-    # Alors que `day_gainers`, lui, en a un.
-    assert (
-        yahoo_discovery.SCREEN_FILTERS["day_gainers"]["min_intraday_market_cap_usd"]
-        == 2_000_000_000
+    # Mais il a bien deux autres planchers, et ils sont servis.
+    assert filters["min_intraday_price_usd"] == 1.0
+    assert filters["min_average_volume_3m"] == 200_000
+
+    gainers = yahoo_discovery.SCREEN_FILTERS["day_gainers"]
+    assert gainers["min_intraday_market_cap_usd"] == 2_000_000_000
+    assert gainers["min_intraday_price_usd"] == 5.0
+
+
+def test_the_served_filters_match_the_query_yfinance_actually_sends():
+    """La source de vérité est la requête, pas la tête du classement.
+
+    Chaque plancher servi est comparé au `EquityQuery` que yfinance construit.
+    Un filtre recopié de travers ferait servir une garantie fausse sous le nom
+    `filters` — exactement ce que cet outil existe pour éviter.
+    """
+    from yfinance.screener.screener import PREDEFINED_SCREENER_QUERIES
+
+    expected = {
+        "day_gainers": ("intradaymarketcap", 2000000000),
+        "day_losers": ("intradaymarketcap", 2000000000),
+        "most_actives": ("dayvolume", 5000000),
+        "most_shorted_stocks": ("avgdailyvol3m", 200000),
+    }
+    for screen, (field, value) in expected.items():
+        query = str(PREDEFINED_SCREENER_QUERIES[screen]["query"])
+        assert f"'{field}', {value}" in query, (screen, field)
+        assert "'region', 'us'" in query
+        # Et le plancher de capitalisation ABSENT du quatrième l'est vraiment.
+    assert "intradaymarketcap" not in str(
+        PREDEFINED_SCREENER_QUERIES["most_shorted_stocks"]["query"]
     )
 
 

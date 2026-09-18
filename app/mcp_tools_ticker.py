@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — 28 outils.
+"""Outils MCP de la famille ticker — 31 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -76,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 28 outils de la famille ticker."""
+    """Enregistre les 31 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -767,3 +767,148 @@ def register(server: FastMCP) -> None:
         n'est pas « j'ai regardé et il n'y a rien ».
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/halal")
+
+    @server.tool()
+    async def ticker_cost_of_capital(
+        symbol: str,
+        equity_risk_premium: float | None = None,
+        cost_of_debt: float | None = None,
+    ) -> dict[str, Any]:
+        """Coût moyen pondéré du capital (WACC), CHAQUE TERME AVEC SON ORIGINE.
+
+        C'EST UN MODÈLE SOUS HYPOTHÈSES SERVIES, PAS UNE MESURE. Le WACC n'est
+        pas un fait publié par l'émetteur : c'est un assemblage dont un terme
+        au moins — la prime de risque actions — est une hypothèse. Ne jamais
+        le présenter comme un chiffre relevé dans les comptes.
+
+        LA PRIME DE RISQUE EST UNE HYPOTHÈSE, JAMAIS UNE MESURE, et elle est
+        servie avec sa provenance complète : valeur, date (`as_of`), auteur
+        (Aswath Damodaran, NYU Stern), méthode (prime implicite du S&P 500) et
+        URL du fichier officiel. `age_days` et `stale` disent son âge — la
+        publication est mensuelle. Ne JAMAIS citer la prime sans sa date.
+        `equity_risk_premium` (en fraction : 0.045 = 4,5 %) la surcharge, et la
+        valeur par défaut reste alors servie sous `default_assumption`.
+
+        LE BÊTA EST CALCULÉ, pas lu chez un fournisseur : régression MCO des
+        rendements quotidiens sur 5 ans contre l'indice de `ticker_risk_metrics`,
+        puis ajustement de Blume (`0,67·β + 0,33`) — c'est le bêta de Blume qui
+        entre dans le MEDAF. `r_squared` dit si l'indice explique quoi que ce
+        soit : sur EOG il vaut 0,08, et un bêta à ce R² est une coordonnée, pas
+        une mesure de sensibilité. `benchmark` nomme l'indice et la règle qui
+        l'a choisi.
+
+        LE TAUX SANS RISQUE SUIT LA DEVISE DES COMPTES, pas la place de
+        cotation : Trésor US 10 ans pour des comptes en USD, Bund allemand
+        10 ans pour des comptes en EUR (la zone euro n'a pas d'émetteur
+        souverain unique). Toute autre devise -> `null` + raison, jamais un
+        taux emprunté à une autre devise.
+
+        LE COÛT DE LA DETTE EST MESURÉ (charges d'intérêts / dette moyenne) et
+        servi À CÔTÉ des rendements Moody's Baa/Aaa, qui le RECOUPENT et ne le
+        remplacent jamais. `fiscal_year_used` dit de quel exercice vient le
+        taux : un émetteur peut cesser de taguer une charge qu'il paie toujours
+        (AAPL, dernier tag en 2023), et le repli est borné à trois exercices.
+
+        LIRE `status` AVANT `value`, comme dans `ticker_quality`. `null` n'est
+        jamais zéro : `missing_inputs` nomme les postes absents, `undefined`
+        une garde de signe, `not_applicable` un WACC sans objet. RIO n'a pas de
+        charge d'intérêts dans nos concepts XBRL -> son coût de la dette est
+        `null` avec sa raison, et son WACC aussi.
+
+        BANQUES ET ASSUREURS : `not_applicable`, jamais un chiffre. Un bilan
+        non classé n'a ni résultat opérationnel au sens GAAP ni distinction
+        courant / non courant.
+
+        US uniquement, taxonomies `us-gaap` et `ifrs-full` déposées à la SEC
+        -> 404 `out_of_coverage` sinon, comme `ticker_fundamentals_long`.
+        """
+        params = {
+            k: v
+            for k, v in (
+                ("equity_risk_premium", equity_risk_premium),
+                ("cost_of_debt", cost_of_debt),
+            )
+            if v is not None
+        }
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/cost-of-capital", params or None
+        )
+
+    @server.tool()
+    async def ticker_dcf(
+        symbol: str,
+        horizon_years: int | None = None,
+        terminal_growth: float | None = None,
+        equity_risk_premium: float | None = None,
+        cost_of_debt: float | None = None,
+        revenue_growth: float | None = None,
+        operating_margin: float | None = None,
+        capex_pct_of_revenue: float | None = None,
+    ) -> dict[str, Any]:
+        """DCF INVERSÉ puis DCF direct FCFF — des MODÈLES SOUS HYPOTHÈSES SERVIES.
+
+        CE N'EST PAS UN PRIX À ATTEINDRE ET CE N'EST PAS UN AVIS. Tout ce que
+        cet outil rend est la conséquence arithmétique d'hypothèses qui sont
+        toutes dans la réponse. Les restituer sans les hypothèses qui les
+        produisent transformerait un calcul en affirmation.
+
+        LIRE `reverse_dcf` EN PREMIER, ET C'EST POURQUOI IL EST SERVI EN
+        PREMIER. Il n'affirme aucune valeur : à partir du cours, de la
+        structure de capital et du WACC, il rend la croissance annuelle du flux
+        de trésorerie disponible que le cours actuel SUPPOSE sur la période
+        explicite. `history_comparison` la met en regard de la croissance
+        réellement observée du chiffre d'affaires et du flux libre (3, 5 et
+        10 ans) et `gaps_in_points` sert l'écart. Un écart positif dit que le
+        cours suppose mieux que ce qui a été fait — il ne dit PAS que ce sera
+        fait, ni ce qu'il faut en conclure.
+
+        `dcf_fcff` vient en second et sert TROIS scénarios (bas / central /
+        haut) dont les hypothèses sont dans `assumptions` et la règle qui les
+        fabrique dans `assumption_rules`. `margin_of_safety_pct` est l'écart
+        ARITHMÉTIQUE entre la valeur du modèle et le cours, rien d'autre.
+
+        NE JAMAIS CITER UNE VALEUR SANS SA SENSIBILITÉ. `sensitivity.cells`
+        sert une grille de 9 cellules : ±1 point de prime de risque × ±1 point
+        de croissance perpétuelle, chacune avec son WACC, sa croissance
+        implicite et sa valeur par action. Sur AAPL au 2026-09-18, la
+        croissance implicite va de 14,3 % à 22,0 % selon la cellule — un
+        chiffre unique y serait trompeur.
+
+        LE BESOIN EN FONDS DE ROULEMENT N'EST PAS DANS LE FLUX.
+        `accounts_payable` n'est pas dans les 35 concepts XBRL du dépôt, et un
+        ΔBFR bâti sur les seules créances et les seuls stocks serait à sens
+        unique. `free_cash_flow.components.working_capital_change` est `null`
+        avec sa raison, et la note dit le SENS DU BIAIS.
+
+        VÉRIFIER `free_cash_flow.capex_coherence`. Un capex durablement
+        inférieur aux amortissements (`capex_below_depreciation`) signale le
+        plus souvent que le tag de capex ne porte pas tout l'investissement de
+        l'émetteur — mesuré sur EOG, dont la chaîne retient 269 M$
+        d'acquisitions de gisements au lieu de 6 115 M$ d'investissement de
+        développement. Le flux libre, donc la valeur par action, est alors trop
+        élevé, et rien n'est corrigé en silence.
+
+        Paramètres, tous optionnels et tous servis dans la réponse :
+        `horizon_years` (5 ou 10, défaut 10 ; toute autre valeur -> 422),
+        `terminal_growth`, `equity_risk_premium`, `cost_of_debt`,
+        `revenue_growth`, `operating_margin`, `capex_pct_of_revenue` — les
+        trois derniers portent sur le scénario CENTRAL, les scénarios bas et
+        haut restant à leur écart de la règle. Tous en FRACTION (0.02 = 2 %).
+
+        BANQUES ET ASSUREURS : `not_applicable` + raison, jamais un chiffre. US
+        uniquement -> 404 `out_of_coverage` sinon.
+        """
+        params = {
+            k: v
+            for k, v in (
+                ("horizon_years", horizon_years),
+                ("terminal_growth", terminal_growth),
+                ("equity_risk_premium", equity_risk_premium),
+                ("cost_of_debt", cost_of_debt),
+                ("revenue_growth", revenue_growth),
+                ("operating_margin", operating_margin),
+                ("capex_pct_of_revenue", capex_pct_of_revenue),
+            )
+            if v is not None
+        }
+        return await relay_get(f"/api/v1/ticker/{symbol}/dcf", params or None)

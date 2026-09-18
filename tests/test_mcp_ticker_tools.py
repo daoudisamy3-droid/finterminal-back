@@ -57,6 +57,11 @@ US_ONLY_TOOLS = {
     "ticker_shareholder_returns",
     "ticker_valuation_bands",
     "ticker_relative_valuation",
+    # Dixième : les alertes de dépôt lisent le même index `submissions`, donc
+    # héritent de la même gate. Comme `ticker_filings`, un symbole inexistant
+    # y sort en 404 FRANC (`TickerNotFoundError` sur la résolution du CIK), pas
+    # en 200 avec `data` vide.
+    "ticker_filing_alerts",
 }
 
 # Les seules à passer un `narrow_with` : elles concentrent 89 % des octets
@@ -110,9 +115,12 @@ def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
     `ticker_growth_estimates` et `ticker_analyst_actions` (yfinance).
     Puis 28 avec `ticker_risk_metrics` (chantier risque et performance).
     Puis 29 avec `ticker_quality` (scores de qualité, calculés en interne).
+    Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
+    `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 32
+    assert len(tools) == 33
     for name in (
+        "ticker_filing_alerts",
         "ticker_estimate_revisions",
         "ticker_growth_estimates",
         "ticker_analyst_actions",
@@ -164,9 +172,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 62  # 1 + 32 + 29
+    assert len(names) == 63  # 1 + 33 + 29
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 32
+    assert len([n for n in names if n.startswith("ticker_")]) == 33
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -231,6 +239,11 @@ def test_no_tool_carries_a_parameter_that_belongs_to_another(tools: dict):
     ce qu'il compte. Les deux familles de valorisation relative l'ajoutent
     avec un troisième sens : sur `ticker_valuation_bands`, `years` coupe
     l'HISTORIQUE sans toucher aux quartiles, et sa description le dit.
+
+    `months` en a deux depuis les alertes de dépôt, et `limit` trois : les deux
+    familles bornent une fenêtre d'ÉVÉNEMENTS DATÉS puis un nombre de lignes,
+    dans cet ordre. Une note de courtier et un dépôt SEC n'ont ni la même
+    profondeur utile ni le même volume.
     """
     owners = {
         "window_days": {"ticker_insiders"},
@@ -238,9 +251,9 @@ def test_no_tool_carries_a_parameter_that_belongs_to_another(tools: dict):
             "ticker_short_interest", "ticker_quality",
             "ticker_shareholder_returns", "ticker_valuation_bands",
         },
-        "limit": {"ticker_news", "ticker_analyst_actions"},
+        "limit": {"ticker_news", "ticker_analyst_actions", "ticker_filing_alerts"},
         "days": {"ticker_estimate_revisions"},
-        "months": {"ticker_analyst_actions"},
+        "months": {"ticker_analyst_actions", "ticker_filing_alerts"},
         "source": {"ticker_estimate_revisions"},
     }
     for param, owner in owners.items():

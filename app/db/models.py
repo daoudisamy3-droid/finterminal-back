@@ -13,6 +13,10 @@
 - `halal_status` : statut de conformité SAISI À LA MAIN par le product owner.
   Aucune source externe, aucun calcul. Écrite par `scripts/set_halal_status.py`
   uniquement, jamais par un endpoint ni par un outil MCP.
+- `scheduler_runs` : trace des exécutions de `scripts/scheduled_refresh.py`.
+  Elle ne porte aucune donnée de marché — elle porte la preuve qu'on a essayé,
+  sans laquelle un cron qui échoue tous les jours ressemble à un cron qui
+  marche.
 """
 
 from __future__ import annotations
@@ -980,4 +984,66 @@ class DiscoveryMetrics(Base):
                 if self.insider_snapshot_date
                 else None
             ),
+        }
+
+
+class SchedulerRun(Base):
+    """Une exécution du planificateur : ce qu'elle a fait, ou pas fait, et pourquoi.
+
+    **Cette table existe pour une raison précise : un cron qui échoue tous les
+    jours ressemble à un cron qui marche.** Le code de sortie non nul part dans
+    les journaux Railway, que personne ne lit sans raison de les ouvrir ; le
+    bloc `freshness` de `/api/v1/health`, lui, ne voit que l'âge du jeu — et un
+    jeu quotidien qui n'a pas bougé depuis deux jours ressemble à un jeu qui
+    n'a pas encore bougé aujourd'hui. Ces lignes rendent la troisième
+    information : **on a essayé, et voilà ce que ça a donné.**
+
+    Elle n'est PAS dans `_RECREATED_WHEN_EMPTY` : son état de régime est
+    peuplé, pas vide, et la règle de `docs/no-nominal-ddl.md` écarte de cette
+    liste toute table dont le vide n'est pas exceptionnel.
+
+    `outcome` distingue quatre issues, et les quatre sont utiles :
+
+    | valeur | ce qui s'est passé | code de sortie |
+    |---|---|---|
+    | `ok` | le travail a été fait | 0 |
+    | `skipped` | le jeu était frais, ou la source n'a rien publié de neuf | 0 |
+    | `locked` | une autre exécution tenait le verrou | 0 |
+    | `failed` | au moins une étape a échoué | **non nul** |
+
+    Confondre `skipped` et `ok` effacerait la seule donnée qui dit si la
+    cadence est BIEN CALÉE : un job qui sort toujours `skipped` tourne trop
+    souvent, un job qui sort toujours `ok` tourne peut-être trop peu.
+    """
+
+    __tablename__ = "scheduler_runs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    job = Column(String, nullable=False, index=True)
+    dataset = Column(String, nullable=False, index=True)
+    started_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    finished_at = Column(DateTime(timezone=True), nullable=True)
+    duration_seconds = Column(Float, nullable=True)
+    outcome = Column(String, nullable=False, index=True)
+    # La raison lisible de l'issue — « frais : 0 j < 1 j », « périmé : 4 j >= 1 j »,
+    # « étape 2/4 en échec (code 1) ». C'est la ligne de journal, conservée.
+    reason = Column(Text, nullable=True)
+    exit_code = Column(Integer, nullable=True)
+    # L'âge du jeu AU MOMENT DE LA DÉCISION, pas après le travail : c'est lui
+    # qui justifie l'issue, et le relire après coup donnerait toujours 0.
+    age_days_before = Column(Integer, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "id": self.id,
+            "job": self.job,
+            "dataset": self.dataset,
+            "started_at": self.started_at.isoformat() if self.started_at else None,
+            "finished_at": self.finished_at.isoformat() if self.finished_at else None,
+            "duration_seconds": self.duration_seconds,
+            "outcome": self.outcome,
+            "reason": self.reason,
+            "exit_code": self.exit_code,
+            "age_days_before": self.age_days_before,
         }

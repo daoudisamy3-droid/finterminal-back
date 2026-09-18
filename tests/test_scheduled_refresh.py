@@ -1,0 +1,686 @@
+"""Chantier « refresh planifiés » — la grille, la décision, le verrou, la vue.
+
+Tout est HORS RÉSEAU et HORS BASE RÉELLE : l'horloge est injectée (un
+`date`/`datetime` passé en argument, jamais `now()` lu dans le code testé), la
+base est doublée (les deux lectures d'âge sont remplacées par des fonctions qui
+rendent ce que le scénario veut), et le lanceur d'étapes est une doublure qui
+enregistre ce qu'on lui a demandé au lieu de lancer un sous-processus.
+
+C'est la seule façon de tester un planificateur : sinon on teste l'heure qu'il
+est, ce qui donne une suite qui passe le mardi et tombe le samedi.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from datetime import date, datetime, timedelta, timezone
+from typing import Any
+
+import pytest
+
+from app import config
+from app.services.scheduled_refresh import (
+    JOBS,
+    NOT_SCHEDULED,
+    Job,
+    cron_fields,
+    decide,
+    job_for_dataset,
+    next_run_after,
+    previous_run_at_or_before,
+    schedule_view,
+)
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+UTC = timezone.utc
+
+
+# ---------------------------------------------------------------------------
+# 1. Le cron : ce qu'il sait faire, et ce qu'il REFUSE de faire
+# ---------------------------------------------------------------------------
+
+
+def test_next_run_walks_the_calendar_and_not_the_clock():
+    """`0 23 * * 1-5` : chaque soir de séance, jamais le week-end."""
+    # Vendredi 2026-09-18, 23:30 UTC — la fenêtre du jour est passée.
+    friday_late = datetime(2026, 9, 18, 23, 30, tzinfo=UTC)
+    assert next_run_after("0 23 * * 1-5", friday_late) == datetime(
+        2026, 9, 21, 23, 0, tzinfo=UTC
+    )  # lundi, pas samedi
+
+    # Vendredi 2026-09-18, 22:00 : la fenêtre du jour n'est pas encore passée.
+    friday_early = datetime(2026, 9, 18, 22, 0, tzinfo=UTC)
+    assert next_run_after("0 23 * * 1-5", friday_early) == datetime(
+        2026, 9, 18, 23, 0, tzinfo=UTC
+    )
+
+
+def test_the_previous_run_is_what_makes_a_delay_READABLE():
+    """Un jeu plus vieux que le dernier déclenchement prévu est un jeu dont une
+    exécution a été MANQUÉE ; plus jeune, il attend simplement son tour. Sans
+    cette date, les deux se ressemblent trait pour trait."""
+    sunday = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
+    assert previous_run_at_or_before("0 23 * * 1-5", sunday) == datetime(
+        2026, 9, 18, 23, 0, tzinfo=UTC
+    )
+
+
+def test_a_run_AT_the_boundary_belongs_to_the_past_not_the_future():
+    """`next` est strictement après, `previous` est à ou avant : les deux se
+    complètent sans trou ni recouvrement sur la minute exacte."""
+    exact = datetime(2026, 9, 18, 23, 0, tzinfo=UTC)
+    assert previous_run_at_or_before("0 23 * * 1-5", exact) == exact
+    assert next_run_after("0 23 * * 1-5", exact) > exact
+
+
+def test_quarterly_expressions_land_on_the_months_they_name():
+    got = []
+    moment = datetime(2026, 1, 1, 0, 0, tzinfo=UTC)
+    for _ in range(4):
+        moment = next_run_after("0 2 12 3,6,9,12 *", moment)
+        got.append(moment)
+    assert [m.month for m in got] == [3, 6, 9, 12]
+    assert all(m.day == 12 and m.hour == 2 for m in got)
+
+
+def test_the_parser_REFUSES_what_it_cannot_do_instead_of_guessing():
+    """Un `next_run_at` faux serait pire que pas de `next_run_at` : il se lit
+    comme une mesure."""
+    with pytest.raises(ValueError):
+        cron_fields("0 23 * *")  # 4 champs
+    with pytest.raises(ValueError):
+        cron_fields("0 23 * JAN *")  # nom de mois
+    with pytest.raises(ValueError):
+        cron_fields("0 23 * * 7")  # 7 n'est pas un jour cron (0 = dimanche)
+    with pytest.raises(ValueError):
+        cron_fields("0 99 * * *")  # heure hors bornes
+
+
+def test_restricting_BOTH_day_of_month_and_day_of_week_is_refused():
+    """Le cron standard les combine en OU, pas en ET : `0 3 1 * 1` tombe le 1er
+    du mois ET tous les lundis. Personne n'écrit ça volontairement, donc on
+    interdit d'y tomber plutôt que d'implémenter le piège."""
+    with pytest.raises(ValueError, match="OU"):
+        cron_fields("0 3 1 * 1")
+
+
+# ---------------------------------------------------------------------------
+# 2. La décision : un job frais ne travaille pas, un job périmé travaille
+# ---------------------------------------------------------------------------
+
+
+def _job(**overrides: Any) -> Job:
+    base = dict(
+        name="test",
+        dataset="universe",
+        steps=(("scripts.noop",),),
+        min_interval_days=1,
+        where="railway",
+        cron="0 23 * * *",
+        lock_key=1,
+        purpose="test",
+    )
+    base.update(overrides)
+    return Job(**base)  # type: ignore[arg-type]
+
+
+def test_a_FRESH_dataset_does_not_work():
+    today = date(2026, 9, 18)
+    decision = decide(
+        _job(min_interval_days=1), snapshot_date=today, today=today
+    )
+    assert decision.should_run is False
+    assert decision.age_days == 0
+    assert "frais" in decision.reason
+
+
+def test_a_STALE_dataset_works():
+    today = date(2026, 9, 18)
+    decision = decide(
+        _job(min_interval_days=60), snapshot_date=date(2026, 6, 1), today=today
+    )
+    assert decision.should_run is True
+    assert decision.age_days == 109
+    assert "périmé" in decision.reason
+
+
+def test_the_age_guard_makes_a_MISSED_run_self_healing():
+    """C'est la propriété qui remplace une file de rattrapage : un cron manqué
+    ne se rattrape pas parce qu'on le relance, mais parce que le jeu est encore
+    vieux au tour suivant."""
+    job = _job(min_interval_days=1)
+    # Trois soirs de suite ; les deux premiers échouent (rien n'est écrit).
+    for offset in (1, 2, 3):
+        decision = decide(
+            job, snapshot_date=date(2026, 9, 15), today=date(2026, 9, 15 + offset)
+        )
+        assert decision.should_run is True, "un jeu resté vieux doit retravailler"
+
+
+def test_a_DOUBLE_run_costs_one_query_and_says_why():
+    job = _job(min_interval_days=1)
+    today = date(2026, 9, 18)
+    first = decide(job, snapshot_date=date(2026, 9, 17), today=today)
+    assert first.should_run is True
+    # Le job a travaillé : le jeu porte maintenant la date du jour.
+    second = decide(job, snapshot_date=today, today=today)
+    assert second.should_run is False
+    assert second.reason == "frais : 0 j < 1 j"
+
+
+def test_an_ABSENT_dataset_always_works_whatever_the_cadence_says():
+    """Une table vide n'est pas un jeu frais. Refuser de la remplir sur un
+    argument de cadence serait le pire comportement possible."""
+    decision = decide(
+        _job(min_interval_days=9999), snapshot_date=None, today=date(2026, 9, 18)
+    )
+    assert decision.should_run is True
+    assert "absent" in decision.reason
+
+
+def test_force_overrides_the_guard_because_a_HUMAN_decided():
+    decision = decide(
+        _job(min_interval_days=60),
+        snapshot_date=date(2026, 9, 18),
+        today=date(2026, 9, 18),
+        force=True,
+    )
+    assert decision.should_run is True
+
+
+# ---------------------------------------------------------------------------
+# 3. La règle de publication 13F — ne pas planifier une date sans publication
+# ---------------------------------------------------------------------------
+
+
+def test_13F_does_not_work_when_the_SEC_has_published_NOTHING_new():
+    """Le 13F n'est pas un jeu qu'on rafraîchit, c'est un jeu que la SEC publie,
+    70 jours après la clôture. Déclenché entre deux publications, le job
+    retéléchargerait 180 Mo pour réécrire les mêmes lignes."""
+    job = JOBS["thirteenf"]
+    decision = decide(
+        job,
+        snapshot_date=date(2026, 6, 20),  # ingéré il y a 90 jours
+        today=date(2026, 9, 18),
+        latest_published=date(2026, 6, 30),
+        already_published_through=date(2026, 6, 30),  # déjà ingéré
+    )
+    assert decision.should_run is False
+    assert "rien de neuf publié" in decision.reason
+
+
+def test_13F_works_as_soon_as_a_NEW_quarter_is_published():
+    job = JOBS["thirteenf"]
+    decision = decide(
+        job,
+        snapshot_date=date(2026, 6, 20),
+        today=date(2026, 9, 18),
+        latest_published=date(2026, 6, 30),
+        already_published_through=date(2026, 3, 31),  # un trimestre de retard
+    )
+    assert decision.should_run is True
+
+
+def test_the_13F_cron_fires_only_AFTER_the_70_day_publication_lag():
+    """La cadence est calée sur la règle déjà documentée dans
+    `app/services/thirteenf.py`, pas devinée."""
+    from app.services.thirteenf import (
+        DATASET_PUBLICATION_LAG_DAYS,
+        latest_available_quarter,
+        quarter_end,
+    )
+
+    cron = JOBS["thirteenf"].cron
+    assert cron is not None
+    moment = datetime(2026, 1, 1, tzinfo=UTC)
+    for _ in range(8):
+        moment = next_run_after(cron, moment)
+        year, quarter = latest_available_quarter(moment.date())
+        published_at = quarter_end(year, quarter) + timedelta(
+            days=DATASET_PUBLICATION_LAG_DAYS
+        )
+        assert published_at <= moment.date(), (
+            f"le cron tombe le {moment.date()}, où le jeu {year}-Q{quarter} "
+            f"n'est publié que le {published_at}"
+        )
+
+
+# ---------------------------------------------------------------------------
+# 4. L'invariant des trois seuils — l'inversion ne casse rien de visible
+# ---------------------------------------------------------------------------
+
+
+def _cron_gaps(expression: str, start: datetime, count: int = 12) -> list[float]:
+    moments = []
+    moment = start
+    for _ in range(count):
+        moment = next_run_after(expression, moment)
+        moments.append(moment)
+    return [
+        (b - a).total_seconds() / 86400 for a, b in zip(moments, moments[1:])
+    ]
+
+
+@pytest.mark.parametrize("name", [n for n, j in JOBS.items() if j.scheduled])
+def test_min_interval_is_BELOW_the_cadence_and_the_alert_threshold_is_ABOVE(name):
+    """L'ordre `min_interval_days < cadence < max_age_days` n'est visible nulle
+    part à l'exécution : une inversion rend le job inerte (il refuse toujours de
+    travailler) ou l'alerte bruyante (elle crie entre deux exécutions normales),
+    et aucun des deux ne casse quoi que ce soit."""
+    job = JOBS[name]
+    assert job.cron is not None
+    gaps = _cron_gaps(job.cron, datetime(2026, 1, 1, tzinfo=UTC))
+    smallest, largest = min(gaps), max(gaps)
+
+    assert job.min_interval_days <= smallest, (
+        f"{name} : le job refuserait de travailler à sa propre cadence "
+        f"({job.min_interval_days} j de garde pour un cron de {smallest} j)"
+    )
+    threshold = config.FRESHNESS_MAX_AGE_DAYS[job.dataset]
+    assert largest < threshold, (
+        f"{name} : l'alerte crierait entre deux exécutions normales "
+        f"({largest} j d'écart pour un seuil de {threshold} j)"
+    )
+
+
+def test_every_scheduled_job_has_a_readable_age():
+    """**La règle du chantier, appliquée à lui-même** : un job qui a une cadence
+    et dont l'âge n'est lisible nulle part est un job dont personne ne saura
+    qu'il est mort."""
+    from app.routes.health import _FRESHNESS_SOURCES
+
+    for job in JOBS.values():
+        assert job.dataset in config.FRESHNESS_MAX_AGE_DAYS, job.name
+        assert job.dataset in _FRESHNESS_SOURCES, job.name
+
+
+def test_lock_keys_are_distinct_or_two_jobs_would_block_each_other():
+    keys = [job.lock_key for job in JOBS.values()]
+    assert len(keys) == len(set(keys))
+
+
+def test_what_is_NOT_scheduled_is_NAMED_and_not_merely_absent():
+    """Une absence non expliquée se lit comme un oubli, et quelqu'un finit par
+    « réparer » ce qui était une décision."""
+    assert set(NOT_SCHEDULED) == {"set_halal_status", "transactions_backup"}
+    for name in NOT_SCHEDULED:
+        assert job_for_dataset(name) is None
+    assert "HUMAINE" in NOT_SCHEDULED["set_halal_status"]
+    assert "non reconstructible" in NOT_SCHEDULED["transactions_backup"]
+
+
+def test_the_quarterly_bulk_downloads_the_archive_ONCE_for_four_steps():
+    """1,4 Go par étape feraient 5,6 Go pour le même résultat."""
+    job = JOBS["quarterly_bulk"]
+    assert job.steps[0] == ("scripts.refresh_bulk_facts", "--keep-zip")
+    assert len(job.steps) == 4
+    assert job.where == "workstation"
+    assert job.cron is None
+
+
+def test_the_daily_market_stage_runs_WITHOUT_the_archive():
+    """C'est ce qui le rend éligible à Railway : pas un octet sur le disque."""
+    job = JOBS["discovery_market"]
+    assert job.steps == (
+        ("scripts.refresh_discovery_metrics", "--stage", "market"),
+    )
+    assert "--archive" not in job.steps[0]
+    assert job.where == "railway"
+
+
+# ---------------------------------------------------------------------------
+# 5. Le point d'entrée : verrou, code de sortie, une ligne de journal
+# ---------------------------------------------------------------------------
+
+
+class _FakeLock:
+    """Doublure du verrou consultatif. `granted` dit s'il se laisse prendre."""
+
+    held: set[int] = set()
+
+    def __init__(self, key: int) -> None:
+        self.key = key
+
+    async def __aenter__(self) -> bool:
+        if self.key in _FakeLock.held:
+            return False
+        _FakeLock.held.add(self.key)
+        return True
+
+    async def __aexit__(self, *_exc: object) -> None:
+        _FakeLock.held.discard(self.key)
+
+
+class _Recorder:
+    """Lanceur d'étapes doublé : enregistre, ne lance rien, rend le code voulu."""
+
+    def __init__(self, code: int = 0) -> None:
+        self.code = code
+        self.calls: list[tuple[str, ...]] = []
+
+    def __call__(self, step: tuple[str, ...]) -> int:
+        self.calls.append(step)
+        return self.code
+
+
+def _patched(monkeypatch, *, snapshot_date, lock=_FakeLock):
+    import scripts.scheduled_refresh as sr
+
+    async def fake_snapshot(dataset: str):
+        return snapshot_date
+
+    async def fake_published():
+        return None
+
+    async def fake_record(*_a: Any, **kw: Any) -> None:
+        sr.RECORDED.append(kw)
+
+    sr.RECORDED = []  # type: ignore[attr-defined]
+    monkeypatch.setattr(sr, "read_snapshot_date", fake_snapshot)
+    monkeypatch.setattr(sr, "read_thirteenf_published_through", fake_published)
+    monkeypatch.setattr(sr, "record_run", fake_record)
+    monkeypatch.setattr(sr, "AdvisoryLock", lock)
+    return sr
+
+
+def test_a_fresh_job_does_NOT_launch_a_single_step(monkeypatch):
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 9, 18))
+    runner = _Recorder()
+    code = run(
+        sr.execute(
+            JOBS["discovery_market"],
+            today=date(2026, 9, 18),
+            force=False,
+            dry_run=False,
+            runner=runner,
+        )
+    )
+    assert code == 0
+    assert runner.calls == []
+    assert sr.RECORDED[-1]["outcome"] == "skipped"
+
+
+def test_a_stale_job_launches_its_steps_and_exits_zero(monkeypatch):
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 9, 14))
+    runner = _Recorder()
+    code = run(
+        sr.execute(
+            JOBS["discovery_market"],
+            today=date(2026, 9, 18),
+            force=False,
+            dry_run=False,
+            runner=runner,
+        )
+    )
+    assert code == 0
+    assert runner.calls == [("scripts.refresh_discovery_metrics", "--stage", "market")]
+    assert sr.RECORDED[-1]["outcome"] == "ok"
+
+
+def test_a_FAILED_step_exits_NON_ZERO_and_is_recorded_as_such(monkeypatch):
+    """Sans ça, un cron qui échoue tous les jours ressemble à un cron qui
+    marche : le jeu vieillit, l'alerte s'allume des semaines plus tard, et rien
+    ne dit que la cause est une exécution qui a essayé et raté."""
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 9, 14))
+    runner = _Recorder(code=1)
+    code = run(
+        sr.execute(
+            JOBS["discovery_market"],
+            today=date(2026, 9, 18),
+            force=False,
+            dry_run=False,
+            runner=runner,
+        )
+    )
+    assert code == 1
+    assert sr.RECORDED[-1]["outcome"] == "failed"
+    assert sr.RECORDED[-1]["exit_code"] == 1
+
+
+def test_the_exit_code_of_the_step_is_RELAYED_not_flattened_to_one(monkeypatch):
+    """Les scripts d'ingestion distinguent 2 (refus de configuration) de 1 (le
+    reste) ; aplatir effacerait la seule information utile au bout du cron."""
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 9, 14))
+    code = run(
+        sr.execute(
+            JOBS["discovery_market"],
+            today=date(2026, 9, 18),
+            force=False,
+            dry_run=False,
+            runner=_Recorder(code=2),
+        )
+    )
+    assert code == 2
+
+
+def test_a_failing_step_STOPS_the_chain_instead_of_reading_a_truncated_archive(
+    monkeypatch,
+):
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 1, 1))
+    runner = _Recorder(code=1)
+    code = run(
+        sr.execute(
+            JOBS["quarterly_bulk"],
+            today=date(2026, 9, 18),
+            force=False,
+            dry_run=False,
+            runner=runner,
+        )
+    )
+    assert code == 1
+    assert len(runner.calls) == 1, "les 3 étapes suivantes lisent l'archive ratée"
+
+
+def test_two_runs_do_NOT_step_on_each_other(monkeypatch):
+    """La seconde exécution voit le verrou tenu, ne lance rien, et sort en 0 —
+    ce n'est pas une panne, c'est du travail déjà en cours."""
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 9, 14))
+    job = JOBS["discovery_market"]
+    first = _Recorder()
+    second = _Recorder()
+
+    async def scenario() -> tuple[int, int]:
+        outer = _FakeLock(job.lock_key)
+        assert await outer.__aenter__() is True  # un premier run tient le verrou
+        try:
+            concurrent = await sr.execute(
+                job,
+                today=date(2026, 9, 18),
+                force=False,
+                dry_run=False,
+                runner=second,
+            )
+        finally:
+            await outer.__aexit__()
+        alone = await sr.execute(
+            job, today=date(2026, 9, 18), force=False, dry_run=False, runner=first
+        )
+        return concurrent, alone
+
+    concurrent, alone = run(scenario())
+    assert concurrent == 0
+    assert second.calls == [], "une exécution concurrente ne doit rien lancer"
+    assert sr.RECORDED[0]["outcome"] == "locked"
+    assert alone == 0
+    assert len(first.calls) == 1, "le verrou relâché, le travail se fait"
+
+
+def test_dry_run_decides_and_says_so_without_launching_anything(monkeypatch):
+    sr = _patched(monkeypatch, snapshot_date=date(2026, 9, 14))
+    runner = _Recorder()
+    code = run(
+        sr.execute(
+            JOBS["discovery_market"],
+            today=date(2026, 9, 18),
+            force=False,
+            dry_run=True,
+            runner=runner,
+        )
+    )
+    assert code == 0
+    assert runner.calls == []
+
+
+def test_an_unknown_job_exits_two_and_names_the_ones_that_exist():
+    import scripts.scheduled_refresh as sr
+
+    assert sr.main(["--job", "refresh_everything"]) == 2
+
+
+def test_list_prints_the_grid_without_touching_anything():
+    import scripts.scheduled_refresh as sr
+
+    assert sr.main(["--list"]) == 0
+    rendered = sr.render_list()
+    for name in JOBS:
+        assert name in rendered
+    for name in NOT_SCHEDULED:
+        assert name in rendered
+
+
+# ---------------------------------------------------------------------------
+# 6. Ce que `/api/v1/health` montre de l'automatisation
+# ---------------------------------------------------------------------------
+
+
+def test_health_serves_the_NEXT_run_next_to_the_age(monkeypatch):
+    """Un seuil sans planification visible ne dit pas si le retard est normal."""
+    now = datetime(2026, 9, 18, 12, 0, tzinfo=UTC)
+    view = schedule_view("discovery_metrics_market", now)
+    assert view["mode"] == "scheduled"
+    assert view["cron"] == "0 23 * * 1-5"
+    assert view["timezone"] == "UTC"
+    assert view["next_run_at"] == "2026-09-18T23:00:00+00:00"
+    assert view["last_expected_run_at"] == "2026-09-17T23:00:00+00:00"
+
+
+def test_health_says_MANUAL_rather_than_inventing_a_schedule():
+    """`financial_metrics` est alimenté par un job qui télécharge 1,4 Go : le
+    dire est plus honnête qu'annoncer une planification qui n'existe pas."""
+    view = schedule_view("financial_metrics", datetime(2026, 9, 18, tzinfo=UTC))
+    assert view["mode"] == "manual"
+    assert view["cron"] is None
+    assert view["next_run_at"] is None
+    assert view["manual_interval_days"] == JOBS["quarterly_bulk"].min_interval_days
+
+
+def test_a_dataset_no_job_covers_is_UNMANAGED_and_not_silently_scheduled():
+    view = schedule_view("transactions", datetime(2026, 9, 18, tzinfo=UTC))
+    assert view["mode"] == "unmanaged"
+    assert view["job"] is None
+
+
+def test_the_schedule_block_rides_on_every_freshness_line():
+    import app.routes.health as health_module
+
+    original = health_module.engine
+    health_module.engine = None
+    try:
+        payload = run(health_module._freshness())
+    finally:
+        health_module.engine = original
+
+    for name, entry in payload.items():
+        assert "schedule" in entry, name
+        assert entry["schedule"]["timezone"] == "UTC"
+        # Base injoignable : on ne sait rien de la dernière exécution, et on ne
+        # l'invente pas.
+        assert entry["schedule"]["last_run"] is None
+
+
+def test_health_reads_the_LAST_scheduler_run_from_a_REAL_engine():
+    """Sur un moteur réel (SQLite en mémoire) : c'est la requête elle-même qui
+    est testée, pas seulement la mise en forme. Elle vit sur l'endpoint qui doit
+    répondre quand tout le reste est cassé."""
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, SchedulerRun
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            for offset, outcome in ((3, "ok"), (1, "failed")):
+                await conn.execute(
+                    insert(SchedulerRun).values(
+                        job="discovery_market",
+                        dataset="discovery_metrics_market",
+                        started_at=datetime(2026, 9, 18, tzinfo=UTC)
+                        - timedelta(days=offset),
+                        finished_at=datetime(2026, 9, 18, tzinfo=UTC)
+                        - timedelta(days=offset),
+                        outcome=outcome,
+                        reason="test",
+                        exit_code=0 if outcome == "ok" else 1,
+                        age_days_before=1,
+                    )
+                )
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    payload = run(scenario())
+    last = payload["discovery_metrics_market"]["schedule"]["last_run"]
+    # La PLUS RÉCENTE, et c'est un échec : un jeu qui vieillit pendant qu'une
+    # exécution échoue tous les soirs est le cas que ce bloc existe pour dire.
+    assert last["outcome"] == "failed"
+    assert last["exit_code"] == 1
+    assert last["job"] == "discovery_market"
+    # Les autres jeux n'ont aucune exécution enregistrée : `null`, pas un faux.
+    assert payload["universe"]["schedule"]["last_run"] is None
+
+
+def test_a_MISSING_scheduler_runs_table_does_not_take_the_block_down():
+    """C'est l'état normal tant que ce chantier n'est pas déployé : une
+    observabilité qui fait tomber `/health` le jour de sa mise en service serait
+    une contribution négative."""
+    from sqlalchemy import Table
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        tables = [
+            t
+            for name, t in Base.metadata.tables.items()
+            if name != "scheduler_runs"
+        ]
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all, tables=tables)
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    payload = run(scenario())
+    assert set(payload) == set(config.FRESHNESS_MAX_AGE_DAYS)
+    for entry in payload.values():
+        assert entry["schedule"]["last_run"] is None
+        # L'âge, lui, reste lisible : les deux lectures sont indépendantes.
+        assert entry["unavailable_reason"] == "no_rows"
+
+
+def test_a_table_added_to_the_grid_must_declare_a_snapshot_column():
+    """Le point d'entrée et `/health` lisent la même chose dans deux tables de
+    correspondance distinctes (l'un connaît SQLAlchemy, l'autre doit rester
+    testable sans base) : rien ne garantit qu'elles restent en phase, sauf ce
+    test."""
+    import scripts.scheduled_refresh as sr
+    from app.routes.health import _FRESHNESS_SOURCES
+
+    assert set(sr._SNAPSHOT_COLUMNS) == set(_FRESHNESS_SOURCES)

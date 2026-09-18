@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
@@ -37,6 +38,7 @@ from app.services.finra import FinraService
 from app.services.fmp import FMPService
 from app.services.fred import FredClient
 from app.services.fx import FXService
+from app.services.macro_prewarm import prewarm_loop, should_prewarm
 from app.services.portfolio_service import PortfolioService
 from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
@@ -121,11 +123,42 @@ async def lifespan(app: FastAPI):
         "rapports+api_v2" if app.state.eia.api_v2_enabled else "rapports",
     )
 
+    # Préchauffage de la macro étendue. La tâche est CRÉÉE, jamais attendue :
+    # les 7 groupes à froid coûtent 28,7 s et le healthcheck Railway n'a pas
+    # 28,7 s. Elle ne part pas du tout sans Redis ni sans clé FRED — cf.
+    # `app/services/macro_prewarm.py` pour les quatre gardes.
+    prewarm_task: asyncio.Task[None] | None = None
+    prewarm_on, prewarm_reason = should_prewarm(
+        app.state.fred, cache, enabled=config.MACRO_PREWARM_ENABLED
+    )
+    logger.info("Préchauffage macro : %s", prewarm_reason)
+    if prewarm_on:
+        prewarm_task = asyncio.create_task(
+            prewarm_loop(
+                app.state.fred,
+                first_delay=config.MACRO_PREWARM_FIRST_DELAY_SECONDS,
+                spacing=config.MACRO_PREWARM_GROUP_SPACING_SECONDS,
+                cycle=config.MACRO_PREWARM_CYCLE_SECONDS,
+            ),
+            name="macro-prewarm",
+        )
+
     # Un serveur MCP NEUF par cycle de vie, jamais un singleton de module :
     # son gestionnaire de session refuse d'être relancé deux fois sur la même
     # instance. Cf. `app/mcp_server.py`.
     async with mcp_running():
         yield
+
+    # Annulation AVANT la fermeture des clients : la tâche appelle FRED, et
+    # fermer le client httpx sous elle lui ferait lever au lieu de s'arrêter.
+    # On attend qu'elle soit réellement finie — `cancel()` ne fait que poser la
+    # demande, et un `close()` émis dans la foulée courrait contre elle.
+    if prewarm_task is not None:
+        prewarm_task.cancel()
+        try:
+            await prewarm_task
+        except asyncio.CancelledError:
+            pass
 
     await app.state.fmp.close()
     await app.state.edgar.close()

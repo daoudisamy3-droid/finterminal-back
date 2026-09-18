@@ -842,6 +842,50 @@ def test_the_freshness_block_covers_the_four_rebuilt_datasets_and_only_those():
     }
 
 
+def test_the_freshness_block_reads_a_REAL_engine_and_dates_what_it_finds():
+    """Sur un moteur réel (SQLite en mémoire), pas sur une doublure.
+
+    Les trois autres tests de ce bloc portent sur la logique pure ; celui-ci
+    porte sur le `SELECT max(snapshot_date)` lui-même. Une requête qui ne
+    compile pas ne se verrait qu'en production, sur le seul endpoint qui doit
+    répondre quand tout le reste est cassé.
+    """
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, Universe
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(
+                insert(Universe).values(
+                    symbol="X",
+                    name="x",
+                    snapshot_date=date.today() - timedelta(days=200),
+                    snapshot_date_source="test",
+                )
+            )
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    payload = run(scenario())
+    assert payload["universe"]["age_days"] == 200
+    assert payload["universe"]["stale"] is True
+    assert payload["universe"]["unavailable_reason"] is None
+    # Les trois tables vides disent `no_rows`, pas « frais ».
+    for name in ("thirteenf_breadth", "financial_metrics", "analyst_estimates_capture"):
+        assert payload[name]["unavailable_reason"] == "no_rows"
+        assert payload[name]["stale"] is None
+
+
 def test_the_freshness_block_degrades_instead_of_failing_the_healthcheck():
     """Railway redémarre en boucle un service dont le healthcheck échoue : un
     bloc d'observabilité ne doit jamais pouvoir le faire tomber."""

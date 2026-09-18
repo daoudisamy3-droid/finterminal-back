@@ -46,9 +46,12 @@ deviné.
   publiée. Le dépôt calcule `operating_cash_flow − capex` lui-même et doit
   garder une seule définition du flux libre.
 - **`Share Issued`** (48/48) pour `shares_outstanding_end` — ce sont les
-  actions ÉMISES, autodétention comprise : Toyota en porte 13 048 930 000 quand
-  ses actions en circulation sont 11 841 833 660, soit **+10,2 %**. Deux
-  grandeurs, pas un repli. Seul `Ordinary Shares Number` entre.
+  actions ÉMISES, autodétention comprise : Toyota en porte 15 794 987 460 au
+  2026-03-31 quand ses actions en circulation sont 13 033 384 474, soit
+  **+21,2 %** (l'écart est exactement `Treasury Shares Number`). Deux
+  grandeurs, pas un repli. Seul `Ordinary Shares Number` entre, et il recoupe
+  le chemin SEC au millier près (13 048 929 774 contre 13 048 930 000 servis
+  par `ifrs-full/NumberOfSharesOutstanding` sur l'exercice 2025).
 - **`Total Tax Payable`** (45/48) pour `income_taxes_payable` — plus large que
   l'impôt courant à payer (il englobe le différé). Seul `Income Tax Payable`
   (18/48) entre, et les 30 autres sortent en `null` honnête : même arbitrage

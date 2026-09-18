@@ -514,3 +514,174 @@ Suite complète : **2455 → 2492 passed**, 151 skipped, 11 deselected,
 7. **Un retraitement est invisible hors US.** La source ne date pas ses
    publications ; un chiffre corrigé remplace l'ancien sans trace. Le chemin
    XBRL, lui, voit les deux.
+
+---
+
+## 10. Texte à recopier dans `CLAUDE.md`
+
+`CLAUDE.md` n'est pas versionné : le texte ci-dessous est à recopier tel quel,
+**en remplacement** du paragraphe d'ouverture de la section « Gate
+« couverture US » », et en ajout juste après son tableau des trois causes de
+404.
+
+---
+
+### Gate « couverture US » — 13 endpoints, et TROIS motifs distincts
+
+`_require_us_coverage` (`app/routes/ticker.py`) est appelée par **13** routes,
+et le nombre se vérifie par `grep -c "_require_us_coverage("` moins la
+définition, jamais de mémoire. Il a valu 9, puis 15, puis 13 : le 2026-09-18,
+`fundamentals/long` et `quality` en sont **sorties**.
+
+**Les 13 ne sont pas gatées pour la même raison, et confondre les trois motifs
+fait dire à l'API quelque chose de faux.**
+
+| motif | n | endpoints | justification servie |
+|---|---|---|---|
+| **la source EST la SEC** | 7 | `filings`, `filings/search`, `filing-alerts`, `holders`, `insiders`, `ownership-filings`, `governance` | défaut : « couverture SEC limitée aux émetteurs US » — exact |
+| **la source est FINRA** | 1 | `short-interest` | `reason` propre : c'est notre regex qui écarte `BRK-B`, pas la SEC |
+| **la PROFONDEUR manque** | 5 | `shareholder-returns`, `valuation-bands`, `relative-valuation`, `cost-of-capital`, `dcf` | `_SEC_DEPTH_REASON` / `_SEC_FRAMES_REASON` |
+
+Les cinq derniers lisent le payload de `/fundamentals/long`, **qui répond
+désormais hors US**. Leur faire dire « la SEC ne couvre pas ce titre » serait
+donc faux : la donnée existe, c'est ce qu'ils en exigent qui manque — dix
+exercices au moins et un nombre d'actions daté de son dépôt, là où la source
+hors SEC sert 4 à 5 exercices et ne date aucune publication. Pour
+`/relative-valuation` s'ajoute un motif propre : son bloc sectoriel s'adosse à
+l'API SEC `frames`, qui ne connaît que `us-gaap` (mesuré : `ifrs-full/Assets`
+rend 404 en USD, EUR, GBP et JPY). Un test vérifie que ces cinq refus ne
+contiennent plus « couverture SEC limitée ».
+
+**`insiders` mérite une note, parce que la gate n'y est pas le seul obstacle.**
+Les émetteurs privés étrangers sont **exemptés** de la section 16 : mesuré sur
+les 15 lignes américaines du panel, qui passent pourtant la gate, **7 rendent
+200 avec une liste vide** (DDL, SPOT, STLA, TSM, BABA, NVS, MUFG). Ouvrir la
+gate ne rendrait rien.
+
+### Fondamentaux SANS la SEC — `/fundamentals/long` et `/quality` hors US
+
+**Ces deux familles répondent sur toute cotation que yfinance couvre.** Mesuré
+sur 31 cotations locales (Europe, Royaume-Uni, Japon, Canada, Asie, Afrique du
+Sud, Brésil) : les trois états annuels sur **31/31**, la devise de publication
+sur **31/31**, **4 à 5 exercices**, et après ouverture **26 à 35 concepts sur
+37** (médiane 32) plus **huit familles de scores sur neuf**. Décision :
+`docs/non-us-coverage.md`, mesures : `docs/phase0/non-us-coverage.md`.
+
+`app/services/yf_fundamentals.py` est le **normalizer**, et il rend exactement
+la forme d'`xbrl_facts.extract_fundamentals` — mêmes 37 clés, même
+`{unit, period_type, series}`, même `coverage`. C'est ce qui a permis de ne
+**rien** réécrire dans `quality_scores` : `/quality` ne sait pas d'où vient son
+payload. Un test verrouille l'égalité des jeux de clés, et il tombe le jour où
+un concept est ajouté à `CONCEPTS` sans entrée dans `YF_LINES`.
+
+**Quatre pièges mesurés, et le premier est silencieux :**
+
+1. **LE SIGNE.** Yahoo sert les sorties de trésorerie en **négatif** quand la
+   convention du dépôt est positive (`Capital Expenditure` −12 715 M$ chez
+   AAPL). Sans retournement, le flux libre d'Apple sortirait à 124 197 M$ au
+   lieu de 98 767 — plausible, plus grand que le vrai, et rien pour le dire.
+   Le signe est porté **par ligne** (`flip=True`), jamais par état : retourner
+   tout le tableau mettrait le flux d'exploitation à l'envers.
+2. **LA BASE DE SPLITS EST L'INVERSE DE CELLE DU XBRL.** Yahoo **retraite** les
+   nombres d'actions dans la base du jour : 24 640 M actions servies pour
+   l'exercice NVDA clos le 2024-01-31, quand le 10-K en déclarait 2 464 M.
+   `quality_scores` lit donc une base **déclarée** par le bloc de marché
+   (`share_basis`), au lieu de la deviner. La clé est ABSENTE du bloc du chemin
+   XBRL, qui est inchangé au bit près. Ce qu'elle répare : le critère « n'a pas
+   émis d'actions » du Piotroski sortait refusé au motif
+   `foreign_private_issuer_share_basis_unknown` — **faux pour `ASML.AS`**, qui
+   est la cotation d'Amsterdam d'un émetteur néerlandais.
+3. **TROIS NOMBRES D'ACTIONS QUI NE S'ACCORDENT PAS.** Toyota au 2026-03-31 :
+   `Share Issued` 15 794 987 460, `Ordinary Shares Number` 13 033 384 474,
+   `.info["sharesOutstanding"]` 11 841 833 660. Seul le deuxième entre —
+   substituer le premier gonflerait toute capitalisation de +21,2 %.
+4. **AUCUN `filed`, AUCUN `form`.** La source ne date pas ses publications :
+   un retraitement est **invisible** hors US, et l'Altman Z d'ORIGINE sort
+   `null` avec `sic_unavailable` (sa population de 1968 est définie par un code
+   SIC, une classification de la SEC). Le Z″ est servi. Conséquence heureuse :
+   `/quality` hors US ne fait **aucun** appel de prix, puisque le Z est son
+   seul consommateur de cours.
+
+**Le trou reste un trou.** Rio Tinto 2025 : chiffre d'affaires et capex servis,
+`Operating Cash Flow` absent — l'exercice le plus récent peut être incomplet et
+n'est pas comblé par le précédent. Et le zéro d'un rachat est **ambigu** chez
+Yahoo (`Repurchase Of Capital Stock` vaut 0,0 chez RIO.L, 2330.TW, VALE3.SA) :
+relayé tel quel, ambiguïté nommée dans `coverage.notes`.
+
+**`long_term_debt_current` et `short_term_borrowings` sont TOUJOURS vides** sur
+ce chemin : Yahoo ne décompose pas la dette courante, et le dépôt interdit de
+reconstruire une composante par soustraction.
+
+Cache : **aucune clé neuve** pour `/fundamentals/long` (parcours pur sur trois
+états déjà cachés) ; `yf_fundamentals.SHAPE_VERSION` est **documentaire**.
+`quality_yf:{SYMBOLE}:V1`, TTL `quality` 24 h, **distincte** de
+`quality:{SYMBOLE}:V1` : deux sources, deux profondeurs.
+
+### Devises hors US — quatre relations, et la troisième est un piège à 100
+
+`info["financialCurrency"]` est l'homologue exact de la devise de présentation
+XBRL, servi sur 31/31. Il **diverge** de la devise de cotation sur **25 des 46
+cotations mesurées**, et `currency_basis.relation` distingue quatre cas :
+
+- `same` (21) ;
+- **`minor_unit` (13)** — la MÊME devise dans une autre unité : GBp/GBP
+  (TSCO.L, BARC.L, GSK.L, NG.L, LLOY.L, BA.L…), ZAc/ZAR (SOL.JO), ILA/ILS
+  (LUMI.TA). **Un facteur 100, pas un change.** Le confondre avec le cas
+  suivant refuserait un multiple calculable ; l'ignorer rendrait **tout
+  multiple faux d'un facteur 100** — le piège de `docs/pence-total-return.md`,
+  sur un autre chemin. La liste des sous-unités est **importée** de
+  `total_return`, jamais recopiée ;
+- `fx_needed` (12) — deux devises, et `fx_pair_needed` **nomme la paire** ;
+- `unknown` (1).
+
+**Rien n'est converti, et ce n'est pas un manque de source** : le fixing BCE
+que le dépôt sert déjà couvre l'euro contre une trentaine de devises en
+historique quotidien. Le refus est doctrinal — *un montant converti ressemble
+trait pour trait à un montant publié* — et ce qui est livré est l'inverse d'une
+conversion silencieuse : la paire manquante est nommée.
+
+### Le ratio ADR — pas de source gratuite fiable, et le refus reste
+
+Quatre pistes mesurées le 2026-09-18, détail dans
+`docs/phase0/non-us-coverage.md` §6 :
+
+1. la page de garde du 20-F (`dei:Security12bTitle`, lue dans le `R1.htm`)
+   porte le ratio pour **12 émetteurs sur 25** à programme ADR, **en anglais
+   littéral** (« two », « eight », « one half of one »). Et **son silence ne
+   prouve rien** : l'extraction ne rend que « Common Shares » pour TSM et
+   « Ordinary Shares of 25p » pour AZN, qui ont pourtant tous deux un
+   programme. Une règle « pas de dépositaire ⇒ ratio 1 » serait fausse ;
+2. **aucun fait XBRL** ne l'expose (companyfacts ne sert que du numérique) ;
+3. le recoupement XBRL / Yahoo **se trompe d'un facteur 2 à 30** (TM rend 2,65
+   au lieu de 10, SHOP 0,03 au lieu de 1) ;
+4. le recoupement Yahoo / Yahoo est **exact sur 13 couples sur 13** — mais il
+   exige de connaître la cotation locale du même émetteur, un appariement que
+   nos données ne portent pas et que `/discovery/search` ne fait que par
+   heuristique de nom.
+
+**Le refus nommé reste en place : il vaut mieux qu'un facteur deviné.** Ce que
+la mesure déplace : Yahoo exprime chaque ligne de cotation dans **sa propre
+base**, donc un multiple calculé entièrement depuis une même ligne n'a pas
+besoin du ratio — la question disparaît au lieu d'être résolue. Non exploité,
+faute de profondeur.
+
+### `/screener` — deux univers dans un seul endpoint
+
+**Les filtres CATÉGORIELS couvrent le monde, les bornes FINANCIÈRES non**, et
+sans le dire un zéro se lisait comme un verdict. Mesuré en base réelle :
+`country=all&mic=all` rend **102 268** lignes (117 pays, 84 places) ; la même
+requête avec `min_roe=15` en rend **1 064, dont zéro à suffixe de place** (MIC :
+BATS, XASE, XNAS, XNYS) ; `country=Japan&mic=all&min_roe=15` en rend **9**, et
+les neuf cotent à New York. La cause : `financial_metrics` et
+`discovery_metrics` viennent des companyfacts SEC, donc une cotation hors US
+n'y a aucune ligne, et un LEFT JOIN plus une borne active l'écarte toujours.
+
+`financial_filters` est servi sur chaque réponse — bornes appliquées, univers,
+et une note **seulement quand une borne est active**, qui donne la sortie
+(`/fundamentals/long`, `/quality`). Deux pièges nommés et non corrigés :
+`country` est le pays du **siège** et pas de la place, et `exchange=LSE` seul
+rend 0 parce que le défaut `mic` reste sur la liste blanche américaine.
+
+`universe` porte **112 671** lignes dont seulement **26,6 % d'américaines**,
+117 pays et 84 places avec leur MIC : la découverte par place de cotation était
+déjà exprimable, elle n'était simplement pas dite.

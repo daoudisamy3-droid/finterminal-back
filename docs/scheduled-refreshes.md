@@ -1,0 +1,404 @@
+# Refresh planifiés — un point d'entrée, cinq cadences, et l'âge lisible
+
+> `CLAUDE.md` n'est pas versionné : ce fichier est l'exemplaire de référence de
+> la décision. Les mesures qui la justifient vivent dans
+> `docs/phase0/scheduled-refreshes.md`.
+
+**Décision** : tout jeu reconstruit par un script passe désormais par
+`python -m scripts.scheduled_refresh --job <nom>`, qui lit l'âge du jeu avant de
+travailler ; quatre jobs tournent sur un service cron Railway, un reste manuel
+parce qu'il télécharge 1,4 Go ; et `/api/v1/health` sert la cadence à côté de
+l'âge.
+
+---
+
+## 1. Le problème que ça règle
+
+Six scripts d'ingestion, tous bons — idempotents, validant avant d'écrire,
+rendant un code de sortie discipliné — et **aucun qui sache s'il est utile de le
+lancer**. Un seul était planifié (`snapshot_estimates`), et sa configuration
+vivait entièrement dans le dashboard Railway, invisible à toute revue de code :
+trois fichiers du dépôt écrivaient encore « cron jamais confirmé » alors qu'il
+tournait tous les soirs depuis deux semaines.
+
+Trois défaillances silencieuses, et les trois se ressemblent de l'extérieur :
+
+1. **Un cron qui échoue tous les jours ressemble à un cron qui marche.** Le jeu
+   vieillit, l'alerte de péremption s'allume des semaines plus tard, et rien ne
+   dit que la cause est une exécution qui a essayé et raté.
+2. **Un jeu sans cadence ressemble à un jeu en retard.** `age_days: 3` sur un
+   jeu quotidien, c'est un week-end qui vient de passer ou un cron mort depuis
+   mardi ; l'âge seul ne le dira jamais.
+3. **Un jeu planifié dont l'âge n'est lisible nulle part est une panne qui
+   attend.** C'était le cas de `discovery_metrics_market`, le jeu le plus
+   périssable du dépôt.
+
+---
+
+## 2. Un point d'entrée, et ce qu'il ajoute aux scripts
+
+```bash
+python -m scripts.scheduled_refresh --list                    # la grille
+python -m scripts.scheduled_refresh --job discovery_market    # un tour
+python -m scripts.scheduled_refresh --job thirteenf --dry-run # décide, ne fait rien
+python -m scripts.scheduled_refresh --job universe --force    # passe outre la garde
+```
+
+Il n'a pas réécrit une ligne d'ingestion. Il ajoute **quatre choses qu'aucun
+script ne peut savoir seul**, une fois pour tous :
+
+### a. Il lit l'âge AVANT de travailler
+
+Un `SELECT max(snapshot_date)` sur la table du jeu, puis la décision. Deux
+propriétés en découlent, et ce sont elles qui remplacent une file de
+rattrapage :
+
+- **une exécution ratée se rattrape toute seule au tour suivant** — le jeu est
+  encore vieux, donc le job travaille ;
+- **une exécution en double ne coûte presque rien** — le jeu est frais, le job
+  sort en disant pourquoi. Mesuré : **0,1 s**, contre 72 s pour le travail réel.
+
+### b. Il respecte la règle de publication de la source
+
+Le 13F n'est pas un jeu qu'on rafraîchit : c'est un jeu que la SEC **publie**,
+`DATASET_PUBLICATION_LAG_DAYS = 70` jours après la clôture du trimestre.
+Déclenché entre deux publications, un cron retéléchargerait 180 Mo pour
+réécrire les mêmes lignes. La garde compare le dernier trimestre publié
+(`latest_available_quarter`) au dernier trimestre déjà en base
+(`max(thirteenf_breadth.period)`) et sort si rien n'a bougé. **La règle vivait
+déjà dans le code ; elle n'avait simplement jamais servi à décider.**
+
+### c. Il journalise une ligne, et il la garde
+
+```
+JOB discovery_market | RIEN FAIT | frais : 0 j < 1 j | jeu discovery_metrics_market | prochaine fenêtre 0 23 * * 1-5
+JOB universe         | FAIT      | jeu absent ou table vide | 1 étape(s) exécutée(s) | 72 s
+JOB thirteenf        | ÉCHEC     | périmé : 95 j >= 60 j | étape 1/1 en échec (code 1) | 12 s
+```
+
+La même ligne va dans `scheduler_runs`, parce que **le code de sortie part dans
+des journaux que personne n'ouvre sans raison de les ouvrir**, et que c'est
+justement quand il n'y a pas de raison apparente qu'il faut le voir.
+
+`outcome` distingue quatre issues, et les confondre effacerait la seule donnée
+qui dit si la cadence est bien calée : `ok`, `skipped`, `locked`, `failed`. Un
+job toujours `skipped` tourne trop souvent ; un job toujours `ok` tourne
+peut-être trop peu.
+
+### d. Il sort en code non nul quand le travail a échoué
+
+| code | sens |
+|---|---|
+| **0** | travail fait, OU rien à faire (frais, rien de publié, verrou tenu) |
+| **1** | une étape a échoué |
+| **2** | usage invalide (job inconnu) — ou relayé depuis un script qui refuse sa configuration |
+| **3** | base indisponible : on ne peut même pas lire l'âge |
+
+**« Rien à faire » sort en 0, délibérément.** Un `skip` n'est pas une panne ;
+le faire sortir en non nul apprendrait à ignorer les alertes du cron, ce qui
+coûterait exactement la panne qu'on cherche à voir. Et **le code d'une étape est
+relayé tel quel, jamais aplati en 1** : les scripts d'ingestion distinguent déjà
+2 (refus de configuration) de 1 (le reste).
+
+---
+
+## 3. Les cadences, et la justification de chacune
+
+La cadence se cale sur la **fréquence de CHANGEMENT**, jamais sur celle de
+publication ni sur une habitude. C'est la même règle que les TTL de cache.
+
+| job | jeu | cadence (UTC) | pourquoi celle-là | où |
+|---|---|---|---|---|
+| `estimates` | `analyst_estimates_capture` | `0 22 * * *` | un consensus bouge d'un jour à l'autre, et la série porte un point par jour, week-ends compris — un trou y signifie une journée perdue | Railway |
+| `discovery_market` | `discovery_metrics_market` | `0 23 * * 1-5` | **cours et capitalisations : le jeu le plus périssable du dépôt**, il change à chaque séance | Railway |
+| `universe` | `universe` | `0 1 1 1,4,7,10 *` | la liste des cotées bouge lentement, mais un trimestre d'introductions et de radiations rend `/peers` et le screener faux | Railway |
+| `thirteenf` | `thirteenf_breadth` | `0 2 12 3,6,9,12 *` | il n'y a **rien à chercher** entre deux publications SEC | Railway |
+| `quarterly_bulk` | `financial_metrics` | **manuelle**, ~65 j après chaque clôture | la saison des 10-K et 10-Q | **poste** |
+
+### Les heures, et pourquoi elles ne se croisent pas
+
+- **22:00 `estimates`** — inchangé, et son arbitrage tient toujours : après la
+  clôture US dans les deux régimes d'heure d'été, après la clôture XETRA, et
+  2 h avant minuit UTC pour qu'un run lent ne date pas sa capture du lendemain.
+- **23:00 `discovery_market`** — une heure après, sur le même conteneur. Le job
+  d'estimations dure quelques dizaines de secondes, celui-ci huit minutes :
+  **ils ne peuvent pas se croiser**, et même s'ils le faisaient, le verrou est
+  par job.
+- **Lundi à vendredi, et pas tous les jours** — à 23:00 UTC on est encore le
+  même jour à New York (18:00 ou 19:00 ET) : chaque exécution suit donc la
+  séance du jour. Un passage le samedi retéléchargerait les clôtures du
+  vendredi, pour 8 minutes et 24 lots yfinance.
+- **01:00 et 02:00 pour les trimestriels** — aucune contrainte de marché, donc
+  l'heure sert uniquement à ne croiser aucun autre job.
+- **Le 12 pour le 13F, et pas le 1er** — 31/12 + 70 = 11 mars, 31/03 + 70 =
+  9 juin, 30/06 + 70 = 8 septembre, 30/09 + 70 = 9 décembre. Le 12 passe après
+  les quatre, sans marge inutile. Un test le vérifie en rejouant la règle du
+  code plutôt qu'en recopiant ces dates.
+
+### Le seuil d'alerte doit être plus long que la cadence
+
+```
+min_interval_days (le planificateur)  <  cadence du cron  <  max_age_days (l'alerte)
+```
+
+Deux seuils, deux questions : « est-ce assez vieux pour valoir le travail ? » et
+« est-ce assez vieux pour s'inquiéter ? ». Les confondre casse l'un des deux, et
+**l'inversion ne casse rien de visible** — le job devient inerte, ou l'alerte
+devient bruyante, et la suite reste verte.
+
+C'est ce qui a fait bouger **`universe` de 90 à 100 jours** : un trimestre
+calendaire dure jusqu'à 92 jours, donc le seuil de 90 aurait annoncé le jeu
+périmé la veille de chaque exécution normale, quatre fois par an. Et une alerte
+qui se déclenche quatre fois par an sans qu'il y ait rien à faire apprend à ne
+plus la lire.
+
+`tests/test_scheduled_refresh.py` dérive les intervalles réels de chaque
+expression cron et vérifie l'ordre pour tous les jobs planifiés.
+
+---
+
+## 4. Où tourne quoi, et pourquoi rien ne tourne dans le processus web
+
+**Le processus web peut réchauffer un cache ; il n'écrit jamais un jeu.**
+
+Le précédent existe et il est bon : `app/services/macro_prewarm.py` vit dans le
+`lifespan`, avec ses quatre gardes. Mais il réchauffe un cache — il ne produit
+rien, son échec ne dégrade rien, et un redémarrage au milieu ne laisse aucune
+trace. Une ingestion est l'inverse sur les trois points :
+
+1. **elle écrit**, dans des tables peuplées ;
+2. **elle dure** — 8 minutes pour le plus court, et Railway tue le conteneur à
+   chaque déploiement : un job de 8 minutes serait interrompu à mi-parcours
+   chaque fois qu'on pousse sur `main` ;
+3. **elle concurrence les requêtes** du seul process qui doit répondre.
+
+Un service cron est jetable par construction : il naît pour le job, il meurt
+avec lui, et son interruption n'a aucun spectateur. **Rien de ce chantier ne
+touche le `lifespan`, rien ne retarde le démarrage, rien ne peut faire échouer
+le healthcheck.**
+
+### `quarterly_bulk` reste manuel, et c'est dit franchement
+
+Il télécharge **1,409 Go** et les écrit sur le disque du conteneur (19,30 Go de
+contenu lu à la volée derrière). Railway donne à chaque service un disque
+éphémère dont la taille n'est ni lisible depuis le dépôt, ni garantie. **Un job
+qui remplit le disque échoue à mi-parcours** — après 1,4 Go téléchargés, pendant
+qu'il écrit dans une table de 6 985 lignes. Pour quatre exécutions par an que le
+product owner lance déjà à la main, sur une machine dont il connaît le disque,
+le calcul est vite fait.
+
+**Procédure manuelle, quatre fois par an, ~65 jours après chaque clôture
+trimestrielle** (soit début mars, juin, septembre, décembre) :
+
+```bash
+cd /chemin/vers/finterminal-back
+python -m scripts.scheduled_refresh --job quarterly_bulk
+```
+
+Une seule commande : elle lit l'âge, refuse si le jeu a moins de 60 jours, puis
+enchaîne les quatre étapes dans l'ordre, en partageant **une seule** archive
+(`--keep-zip`, sinon ce seraient 5,6 Go pour le même résultat). Compter ~20 min
+et 2 Go de libre. Pour la lancer quand même sur un jeu frais : `--force`.
+
+Le contournement qu'on n'a pas fait : louer un volume Railway persistant de 2 Go
+à l'année pour quatre exécutions, ou passer `--limit` et ingérer un échantillon
+en laissant croire à un jeu complet.
+
+---
+
+## 5. Garde-fous
+
+| risque | parade |
+|---|---|
+| deux exécutions simultanées | **verrou consultatif Postgres** (`pg_try_advisory_lock`), une clé figée par job. La seconde sort en 0 sans rien lancer |
+| un verrou orphelin | le verrou est attaché à la **session** : il tombe tout seul si le process meurt, est tué ou se déconnecte. Une table de verrous aurait le défaut inverse — un conteneur tué laisse une ligne « en cours » que plus rien n'efface |
+| clé ou variable absente | le script appelé dégrade déjà (code 2, « refus de configuration ») ; le planificateur relaie ce code et l'enregistre. Rien ne plante au boot de l'app |
+| une étape ratée qui en entraîne d'autres | la chaîne **s'arrête à la première étape en échec** : enchaîner sur une archive tronquée écrirait des lignes fausses dans une table peuplée |
+| `scheduler_runs` absente ou illisible | `/api/v1/health` rend `last_run: null` et continue. Le journal en base **ne fait jamais échouer le job** : on sort avec le code du travail, pas celui du journal |
+| le bloc d'observabilité fait tomber le healthcheck | `scheduler_runs` est lue dans **sa propre connexion** : sur asyncpg, une requête qui échoue avorte la transaction implicite, et partager la connexion aurait fait tomber les cinq `max(snapshot_date)` avec elle |
+| le démarrage du web ralenti | aucun code de ce chantier ne tourne dans le `lifespan` |
+
+---
+
+## 6. La marche à suivre sur Railway — exactement
+
+Rien de tout cela ne peut être versionné : Railway ne lit `cronSchedule` que
+depuis le `railway.json` du service auquel il est rattaché, et le service web et
+les services cron **partagent le même dépôt, donc le même fichier**. Un fichier
+unique ne peut pas décrire deux services qui ne diffèrent que par leur commande
+et leur horaire. Ce qui est versionnable l'est (la grille, les cadences, les
+commandes, dans `app/services/scheduled_refresh.py`) ; l'interface ne porte plus
+qu'un pointeur.
+
+### a. Le service existant, à modifier — 1 champ
+
+Service **`soothing-beauty`** (celui qui porte déjà `0 22 * * *`) :
+
+1. ouvrir le projet FinTerminal sur `railway.app` ;
+2. cliquer sur le service **`soothing-beauty`** ;
+3. onglet **Settings** → section **Deploy** → champ **Custom Start Command** ;
+4. remplacer
+
+   ```
+   python -m scripts.snapshot_estimates
+   ```
+
+   par
+
+   ```
+   python -m scripts.scheduled_refresh --job estimates
+   ```
+
+5. **ne pas toucher au Cron Schedule** : `0 22 * * *` reste ;
+6. **Deploy**.
+
+Ce que ça change : la capture gagne la garde d'âge (un double déclenchement ne
+refait plus les 12 appels FMP), la trace en base, et un code de sortie qui
+distingue « rien à faire » de « raté ».
+
+### b. Le service neuf — `discovery_market`
+
+1. dans le projet, **New** → **GitHub Repo** → choisir le dépôt
+   `finterminal-back`, branche **`main`** ;
+2. le service créé, ouvrir **Settings** ;
+3. **Service Name** → `cron-discovery-market` ;
+4. section **Deploy** → **Custom Start Command** :
+
+   ```
+   python -m scripts.scheduled_refresh --job discovery_market
+   ```
+
+5. section **Deploy** → **Cron Schedule** :
+
+   ```
+   0 23 * * 1-5
+   ```
+
+6. **Networking** → **ne pas** générer de domaine : ce service n'écoute sur
+   aucun port ;
+7. **Healthcheck Path** → laisser **vide**. Un service cron ne sert rien, et un
+   healthcheck le ferait échouer en boucle ;
+8. **Variables** → vérifier que `DATABASE_URL`, `SEC_EDGAR_USER_AGENT` et
+   `REDIS_URL` sont bien héritées du projet (elles le sont si elles y sont
+   définies au niveau projet et non au niveau du service web) ;
+9. **Deploy**.
+
+> **`Restart Policy` : ne pas chercher.** L'interface affiche sous le champ
+> « *Services with a cron schedule do not have a restart policy* ». Railway
+> n'applique **aucune** politique de redémarrage à un service cron — ni `NEVER`,
+> ni `ON_FAILURE`. L'API GraphQL sert quand même un `restartPolicyType`
+> résiduel : **l'écran fait foi, pas l'API.**
+
+### c. Les deux services trimestriels
+
+Même procédure que **b**, deux fois :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-universe` | `python -m scripts.scheduled_refresh --job universe` | `0 1 1 1,4,7,10 *` |
+| `cron-13f` | `python -m scripts.scheduled_refresh --job thirteenf` | `0 2 12 3,6,9,12 *` |
+
+### d. Vérifier que ça marche — trois contrôles, dans cet ordre
+
+**1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →
+dernier déploiement → **View Logs**. Chercher la ligne unique :
+
+```
+JOB <nom> | FAIT | … |  ou  JOB <nom> | RIEN FAIT | frais : … 
+```
+
+Un service cron **déploie immédiatement à la création** puis attend son horaire :
+la première ligne apparaît donc tout de suite, sans attendre 23:00.
+
+**2. L'automatisation est visible de l'extérieur.** Sans clé, depuis n'importe
+où :
+
+```bash
+curl -s "$API/api/v1/health" | python -m json.tool
+```
+
+Chaque entrée de `freshness` porte maintenant un sous-bloc `schedule` :
+
+```json
+"discovery_metrics_market": {
+  "snapshot_date": "2026-09-18", "age_days": 0,
+  "max_age_days": 4, "stale": false, "unavailable_reason": null,
+  "schedule": {
+    "mode": "scheduled",
+    "job": "discovery_market",
+    "cron": "0 23 * * 1-5",
+    "timezone": "UTC",
+    "next_run_at": "2026-09-21T23:00:00+00:00",
+    "last_expected_run_at": "2026-09-18T23:00:00+00:00",
+    "last_run": {
+      "job": "discovery_market", "outcome": "ok",
+      "reason": "périmé : 1 j >= 1 j ; 1 étape(s) exécutée(s)",
+      "started_at": "2026-09-18T23:00:04+00:00",
+      "finished_at": "2026-09-18T23:08:11+00:00", "exit_code": 0
+    }
+  }
+}
+```
+
+Ce qu'on lit dedans, et qu'aucun âge ne disait :
+
+- `mode: "manual"` sur `financial_metrics` — **c'est une information, pas un
+  aveu** : ce jeu est alimenté par un job qui télécharge 1,4 Go, et le dire est
+  plus honnête que d'annoncer une planification qui n'existe pas ;
+- `last_run.outcome: "failed"` à côté d'un `stale: false` — **le cas que tout
+  ceci existe pour rendre visible** : le jeu n'est pas encore vieux, mais il va
+  le devenir, et on sait déjà pourquoi ;
+- `last_run: null` à côté d'un `age_days` récent — quelqu'un a rafraîchi à la
+  main, hors planificateur.
+
+**3. Le cron déclenche vraiment.** Le lendemain, relire
+`schedule.last_run.started_at` : il doit être postérieur au
+`last_expected_run_at` de la veille. C'est le seul contrôle qui distingue « un
+service cron existe » de « un service cron s'est exécuté ».
+
+### e. Basculer `quarterly_bulk` sur Railway, si un jour on veut
+
+L'inconnue est la taille du disque éphémère. Pour la lever : créer le service
+comme en **b**, sans horaire, avec la commande
+`python -m scripts.scheduled_refresh --job quarterly_bulk --force`, le déployer
+une fois, et lire les journaux. S'il passe, poser
+`Cron Schedule: 0 3 5 3,6,9,12 *` (65 jours après chaque clôture) et changer
+`where="workstation"` en `where="railway"` dans la grille. S'il échoue sur un
+« no space left on device », on a la réponse et le job reste manuel.
+
+---
+
+## 7. Ce qui ne s'automatise PAS, et c'est écrit dans le code
+
+`app/services/scheduled_refresh.py` porte un dictionnaire `NOT_SCHEDULED` dont
+un test vérifie le contenu. **Une absence non expliquée se lit comme un oubli,
+et quelqu'un finit par « réparer » ce qui était une décision.**
+
+- **`set_halal_status`** — saisie **humaine et sourcée**. Le verdict vient des
+  yeux du product owner, jamais d'un calcul ni d'un agent : c'est exactement
+  pourquoi il n'existe ni endpoint ni outil MCP d'écriture. Un cron ici
+  fabriquerait un verdict de conformité religieuse sans personne derrière.
+- **La sauvegarde de `transactions`** — manuelle et hebdomadaire, par décision
+  documentée. C'est la **seule table non reconstructible** du dépôt : sa copie
+  doit sortir du périmètre Railway, donc être prise par un humain, sur son
+  poste. `transactions` n'est d'ailleurs pas dans le bloc `freshness` non plus —
+  une transaction ancienne n'est pas une transaction périmée.
+
+---
+
+## 8. Ce que ce chantier n'a PAS fait
+
+- **Aucun outil MCP ajouté** ; aucun compteur épinglé touché.
+- **Aucune version de forme de cache bumpée** : rien ici ne passe par un payload
+  caché.
+- **Aucune ligne dans le `lifespan`** : le préchauffage macro reste la seule
+  tâche de fond du processus web, et il reste ce qu'il est — un réchauffeur de
+  cache, pas un écrivain.
+- **Aucun `railway.json`** : voir §6 pour la raison, qui est une contrainte de
+  la plateforme et non un choix.
+- **La taille du disque éphémère Railway n'est pas mesurée** — c'est la seule
+  inconnue qui décide d'un job, et la procédure pour la lever est en §6.e.
+- **Le comportement de Railway sur deux occurrences qui se chevauchent n'est
+  toujours pas connu** (question déjà ouverte dans
+  `docs/phase0/estimates_snapshot_phase0.md` §10.3). Le verrou consultatif la
+  neutralise côté application ; on ne sait pas si la plateforme la pose.

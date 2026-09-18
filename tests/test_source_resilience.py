@@ -793,25 +793,32 @@ def test_the_freshness_entry_compares_the_measured_age_to_its_OWN_threshold():
     assert fresh["max_age_days"] == config.FRESHNESS_MAX_AGE_DAYS["universe"]
     assert fresh["stale"] is False
 
-    stale = _freshness_entry("universe", today - timedelta(days=91), today)
+    stale = _freshness_entry("universe", today - timedelta(days=101), today)
     assert stale["stale"] is True
 
     # Pile sur le seuil : pas encore périmé. `>` et non `>=` — un jeu du jour
     # du seuil a encore l'âge qu'on a jugé acceptable.
-    edge = _freshness_entry("universe", today - timedelta(days=90), today)
+    edge = _freshness_entry("universe", today - timedelta(days=100), today)
     assert edge["stale"] is False
 
 
 def test_each_table_carries_its_OWN_threshold_and_they_differ():
-    """Un seuil global serait faux trois fois sur quatre : quotidien pour la
-    capture d'estimations, trimestriel pour le 13F et le bulk, et le 13F porte
-    en plus les ~65 jours de délai de publication des jeux SEC."""
+    """Un seuil global serait faux quatre fois sur cinq : à chaque séance pour
+    les cours, quotidien pour la capture d'estimations, trimestriel pour le 13F
+    et le bulk, et le 13F porte en plus les ~65 jours de délai de publication
+    des jeux SEC.
+
+    `universe` est passé de 90 à 100 avec la planification trimestrielle : un
+    trimestre calendaire va jusqu'à 92 jours, donc un seuil de 90 aurait crié
+    la veille de chaque exécution normale.
+    """
     t = config.FRESHNESS_MAX_AGE_DAYS
+    assert t["discovery_metrics_market"] == 4
     assert t["analyst_estimates_capture"] == 3
     assert t["financial_metrics"] == 120
     assert t["thirteenf_breadth"] > t["financial_metrics"]
-    assert t["universe"] == 90
-    assert len(set(t.values())) == 4
+    assert t["universe"] == 100
+    assert len(set(t.values())) == 5
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -827,7 +834,7 @@ def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
     assert empty["max_age_days"] == config.FRESHNESS_MAX_AGE_DAYS["financial_metrics"]
 
 
-def test_the_freshness_block_covers_the_four_rebuilt_datasets_and_only_those():
+def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
     """`transactions` n'y est pas : c'est la seule table NON reconstructible du
     dépôt, elle n'a pas de `snapshot_date`, et une transaction ancienne n'est
     pas une transaction périmée."""
@@ -839,6 +846,7 @@ def test_the_freshness_block_covers_the_four_rebuilt_datasets_and_only_those():
         "thirteenf_breadth",
         "financial_metrics",
         "analyst_estimates_capture",
+        "discovery_metrics_market",
     }
 
 
@@ -880,8 +888,13 @@ def test_the_freshness_block_reads_a_REAL_engine_and_dates_what_it_finds():
     assert payload["universe"]["age_days"] == 200
     assert payload["universe"]["stale"] is True
     assert payload["universe"]["unavailable_reason"] is None
-    # Les trois tables vides disent `no_rows`, pas « frais ».
-    for name in ("thirteenf_breadth", "financial_metrics", "analyst_estimates_capture"):
+    # Les tables vides disent `no_rows`, pas « frais ».
+    for name in (
+        "thirteenf_breadth",
+        "financial_metrics",
+        "analyst_estimates_capture",
+        "discovery_metrics_market",
+    ):
         assert payload[name]["unavailable_reason"] == "no_rows"
         assert payload[name]["stale"] is None
 

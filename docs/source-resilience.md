@@ -310,6 +310,16 @@ Railway jamais confirmé), et **rien n'avertissait qu'ils dataient**. La seule
 trace était une `snapshot_date` au fond d'un payload de screener : visible par
 celui qui la cherche, invisible par celui qui ne sait pas qu'il faut la chercher.
 
+> **Post-scriptum du 2026-09-18 — trois choses de ce § ont bougé**, et le texte
+> reste tel qu'il a été écrit. (1) Le cron d'estimations **est confirmé** : il
+> tourne sur un service Railway dédié, configuré hors dépôt, et sa
+> configuration exacte est retrouvée dans `docs/phase0/scheduled-refreshes.md`
+> §1. (2) Le seuil `universe` passe de **90 à 100 jours** : un trimestre
+> calendaire dure jusqu'à 92, donc 90 aurait crié la veille de chaque exécution
+> normale une fois la cadence trimestrielle posée. (3) Un cinquième jeu rejoint
+> le bloc, `discovery_metrics_market` (4 jours). Décision :
+> `docs/scheduled-refreshes.md`.
+
 | jeu | seuil | pourquoi celui-là |
 |---|---|---|
 | `universe` | **90 j** | instantané FinanceDatabase rafraîchi à la main ; la liste des cotées bouge lentement, mais au-delà d'un trimestre radiations et introductions se sont accumulées assez pour que `/peers` et le screener servent un univers qui n'existe plus |

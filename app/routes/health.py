@@ -7,20 +7,27 @@ source (à la demande, pour debug).
 ## Le bloc `freshness` — dire l'âge des jeux RECONSTRUITS
 
 `AUDIT_DATA.md` §5 ligne 15 : « refreshes manuels (univers, 13F, bulk) et cron
-d'estimations non confirmé ; **pas d'alerte de péremption** ». Quatre jeux sont
-rebâtis par des scripts lancés à la main (ou par un cron Railway qui n'a jamais
-été confirmé), et rien n'avertissait qu'ils dataient. La seule trace était la
-`snapshot_date` servie au fond d'un payload de screener — visible par celui qui
-la cherche, invisible par celui qui ne sait pas qu'il faut la chercher.
+d'estimations non confirmé ; **pas d'alerte de péremption** ». Cinq jeux sont
+rebâtis par des scripts, et rien n'avertissait qu'ils dataient. La seule trace
+était la `snapshot_date` servie au fond d'un payload de screener — visible par
+celui qui la cherche, invisible par celui qui ne sait pas qu'il faut la
+chercher.
+
+**« Cron d'estimations non confirmé » n'est plus vrai depuis le 2026-09-18** :
+il tourne, sur un service Railway dédié, et sa configuration a été retrouvée
+(`docs/phase0/scheduled-refreshes.md` §1). La phrase était restée juste des
+semaines après avoir cessé de l'être, parce qu'aucune lecture du code ne
+pouvait la contredire — c'est précisément ce que le sous-bloc `schedule`
+ci-dessous supprime.
 
 **Lecture seule, aucune écriture, aucun cron.** Un `SELECT max(snapshot_date)`
-par table, quatre requêtes, exécutées à la demande. L'alternative — un booléen
+par table, cinq requêtes, exécutées à la demande. L'alternative — un booléen
 de péremption stocké — serait fausse dès le lendemain et demanderait un job
 pour la retourner : c'est exactement l'arbitrage de `halal_status`, où l'état
 est DÉRIVÉ à la lecture et jamais stocké.
 
 **Le seuil est SERVI à côté de l'âge**, jamais seulement le verdict. Un lecteur
-qui ne partage pas notre choix de 90 ou 165 jours doit pouvoir juger lui-même ;
+qui ne partage pas notre choix de 100 ou 165 jours doit pouvoir juger lui-même ;
 servir « périmé » sans dire à partir de quand, ce serait un verdict, et le
 dépôt sert des mesures.
 
@@ -28,6 +35,29 @@ dépôt sert des mesures.
 vide ou une base injoignable ne dit pas qu'un jeu est frais, elle dit qu'on n'a
 pas pu regarder. Même distinction que `source: "none"` et
 `unavailable_reason: "store_unreachable"` sur `/halal`.
+
+## Le sous-bloc `schedule` — un seuil sans planification ne dit rien
+
+L'âge et le seuil répondent « ce jeu est-il vieux ? ». Ils ne répondent pas à
+la question qu'on se pose vraiment en les lisant : **est-ce que ce retard est
+normal ?** Un `age_days: 3` sur un jeu quotidien peut être un week-end qui vient
+de passer ou un cron mort depuis mardi, et les deux se ressemblent trait pour
+trait.
+
+Trois informations tranchent, et aucune ne coûte un appel sortant :
+
+- `next_run_at` / `last_expected_run_at` — calculés depuis l'expression cron,
+  sans lire quoi que ce soit ;
+- `last_run` — la dernière exécution RÉELLE du planificateur, lue dans
+  `scheduler_runs`, avec son issue. C'est elle qui distingue « personne n'a
+  essayé » de « on a essayé et ça a raté », distinction qu'un âge seul ne fera
+  jamais ;
+- `mode` — `scheduled`, `manual` (le job existe mais un humain le lance) ou
+  `unmanaged` (aucun job ne couvre ce jeu).
+
+**Mode `manual` est une information, pas un aveu.** `financial_metrics` est
+alimenté par un job qui télécharge 1,4 Go : le dire est plus honnête que
+d'annoncer une planification qui n'existe pas.
 """
 
 from __future__ import annotations
@@ -46,25 +76,38 @@ from app import config
 from app.db.database import engine
 from app.db.models import (
     AnalystEstimatesCapture,
+    DiscoveryMetrics,
     FinancialMetrics,
+    SchedulerRun,
     ThirteenFBreadth,
     Universe,
 )
 from app.services.fred import FredClient
+from app.services.scheduled_refresh import schedule_view
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/health", tags=["health"])
 
-# Les quatre jeux RECONSTRUCTIBLES et la colonne qui les date. `transactions`
+# Les jeux RECONSTRUCTIBLES et la colonne qui les date. `transactions`
 # n'y est PAS : c'est la seule table non reconstructible du dépôt, elle n'a pas
 # de `snapshot_date` et son âge ne veut rien dire — une transaction ancienne
 # n'est pas une transaction périmée.
+#
+# `discovery_metrics_market` a rejoint la liste avec la planification, et c'est
+# la doctrine appliquée à elle-même : on venait de lui donner la cadence la plus
+# rapide du dépôt (une exécution par séance) alors que son âge n'était lisible
+# nulle part. Un jeu planifié dont personne ne peut lire l'âge est exactement
+# ce que ce bloc existe pour empêcher. Les trois autres dates de
+# `discovery_metrics` (`bulk`, `classification`, `insiders`) suivent la cadence
+# trimestrielle de `financial_metrics`, écrite par le même job : les ajouter
+# servirait trois fois la même information.
 _FRESHNESS_SOURCES: dict[str, Any] = {
     "universe": Universe.snapshot_date,
     "thirteenf_breadth": ThirteenFBreadth.snapshot_date,
     "financial_metrics": FinancialMetrics.snapshot_date,
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
+    "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
 }
 
 
@@ -74,8 +117,8 @@ def _freshness_entry(
     """Une ligne du bloc : l'âge mesuré, le seuil, et le verdict qui en découle.
 
     `age_days` se compte en jours CALENDAIRES depuis la date d'instantané. Pas
-    en jours ouvrés : ces jeux sont rafraîchis à la main, et une main ne suit
-    pas le calendrier boursier.
+    en jours ouvrés : un jour de retard est un jour de retard, que la bourse ait
+    ouvert ou non.
     """
     threshold = config.FRESHNESS_MAX_AGE_DAYS[name]
     if newest is None:
@@ -96,6 +139,76 @@ def _freshness_entry(
     }
 
 
+def _unreadable(name: str, reason: str) -> dict[str, Any]:
+    """Une ligne qu'on n'a pas pu lire. Jamais un `stale: false` de complaisance."""
+    return {
+        "snapshot_date": None,
+        "age_days": None,
+        "max_age_days": config.FRESHNESS_MAX_AGE_DAYS[name],
+        "stale": None,
+        "unavailable_reason": reason,
+    }
+
+
+async def _last_scheduler_runs(conn: Any) -> dict[str, dict[str, Any]]:
+    """Dernière exécution du planificateur par jeu, lue dans `scheduler_runs`.
+
+    **Une seule requête bornée**, pas une par jeu : on lit les 200 dernières
+    lignes et on replie côté Python. Un `DISTINCT ON` serait plus élégant et
+    ne marcherait que sur Postgres, alors que les tests tournent sur SQLite.
+
+    Table absente ⇒ dictionnaire vide, et le bloc `last_run` sort à `null` avec
+    sa raison. C'est l'état normal tant que ce chantier n'est pas déployé : une
+    observabilité qui ferait tomber `/health` le jour de sa mise en service
+    serait une contribution négative.
+    """
+    try:
+        rows = (
+            await conn.execute(
+                select(
+                    SchedulerRun.dataset,
+                    SchedulerRun.job,
+                    SchedulerRun.outcome,
+                    SchedulerRun.reason,
+                    SchedulerRun.started_at,
+                    SchedulerRun.finished_at,
+                    SchedulerRun.exit_code,
+                )
+                .order_by(SchedulerRun.started_at.desc())
+                .limit(200)
+            )
+        ).all()
+    except Exception as e:  # noqa: BLE001
+        logger.info("health schedule : `scheduler_runs` illisible (%s)", e)
+        return {}
+    latest: dict[str, dict[str, Any]] = {}
+    for dataset, job, outcome, reason, started_at, finished_at, exit_code in rows:
+        if dataset in latest:
+            continue
+        latest[dataset] = {
+            "job": job,
+            "outcome": outcome,
+            "reason": reason,
+            "started_at": started_at.isoformat() if started_at else None,
+            "finished_at": finished_at.isoformat() if finished_at else None,
+            "exit_code": exit_code,
+        }
+    return latest
+
+
+def _with_schedule(
+    entry: dict[str, Any],
+    name: str,
+    now: datetime,
+    last_runs: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Greffe le sous-bloc `schedule` sur une ligne de `freshness`."""
+    schedule = dict(schedule_view(name, now))
+    schedule["last_run"] = last_runs.get(name)
+    entry["schedule"] = schedule
+    return entry
+
+
 async def _freshness() -> dict[str, Any]:
     """Âge des quatre jeux reconstruits. Ne lève jamais.
 
@@ -105,19 +218,29 @@ async def _freshness() -> dict[str, Any]:
     qu'il est là pour faire — et Railway redémarre en boucle un service dont le
     healthcheck échoue.
     """
-    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
+    today = now.date()
     if engine is None:
         return {
-            name: {
-                "snapshot_date": None,
-                "age_days": None,
-                "max_age_days": config.FRESHNESS_MAX_AGE_DAYS[name],
-                "stale": None,
-                "unavailable_reason": "database_unreachable",
-            }
+            name: _with_schedule(
+                _unreadable(name, "database_unreachable"), name, now, {}
+            )
             for name in _FRESHNESS_SOURCES
         }
     out: dict[str, Any] = {}
+    # `scheduler_runs` est lue dans SA PROPRE connexion, et avant rien d'autre.
+    # Sur asyncpg, une requête qui échoue (table absente) avorte la transaction
+    # implicite de la connexion : la partager ferait échouer ensuite les cinq
+    # `max(snapshot_date)` avec « current transaction is aborted », et le bloc
+    # entier tomberait à cause d'une table d'observabilité. Une connexion à part
+    # coûte un aller-retour et supprime le couplage.
+    last_runs: dict[str, dict[str, Any]] = {}
+    try:
+        async with engine.connect() as conn:
+            last_runs = await _last_scheduler_runs(conn)
+    except Exception as e:  # noqa: BLE001
+        logger.info("health schedule : base injoignable pour les runs (%s)", e)
+
     try:
         async with engine.connect() as conn:
             for name, column in _FRESHNESS_SOURCES.items():
@@ -127,26 +250,19 @@ async def _freshness() -> dict[str, Any]:
                     ).scalar_one_or_none()
                 except Exception as e:  # noqa: BLE001
                     logger.warning("health freshness %s KO : %s", name, e)
-                    newest = None
-                    out[name] = {
-                        "snapshot_date": None,
-                        "age_days": None,
-                        "max_age_days": config.FRESHNESS_MAX_AGE_DAYS[name],
-                        "stale": None,
-                        "unavailable_reason": "table_unreadable",
-                    }
+                    out[name] = _with_schedule(
+                        _unreadable(name, "table_unreadable"), name, now, last_runs
+                    )
                     continue
-                out[name] = _freshness_entry(name, newest, today)
+                out[name] = _with_schedule(
+                    _freshness_entry(name, newest, today), name, now, last_runs
+                )
     except Exception as e:  # noqa: BLE001
         logger.warning("health freshness : base injoignable (%s)", e)
         return {
-            name: {
-                "snapshot_date": None,
-                "age_days": None,
-                "max_age_days": config.FRESHNESS_MAX_AGE_DAYS[name],
-                "stale": None,
-                "unavailable_reason": "database_unreachable",
-            }
+            name: _with_schedule(
+                _unreadable(name, "database_unreachable"), name, now, {}
+            )
             for name in _FRESHNESS_SOURCES
         }
     return out

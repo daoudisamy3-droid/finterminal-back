@@ -563,15 +563,31 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 
 # --- Seuils de péremption des jeux RECONSTRUITS -----------------------------
 #
-# Un seuil PAR TABLE, jamais un seuil global : les quatre jeux ne sont pas
-# rafraîchis à la même cadence et un seuil commun serait faux trois fois sur
-# quatre. Servis dans `/api/v1/health` à côté de l'âge mesuré, pour que le
-# lecteur puisse juger lui-même plutôt que de croire une étiquette.
+# Un seuil PAR JEU, jamais un seuil global : les cinq jeux ne sont pas
+# rafraîchis à la même cadence — de la séance quotidienne au trimestre — et un
+# seuil commun serait faux quatre fois sur cinq. Servis dans `/api/v1/health` à
+# côté de l'âge mesuré, pour que le lecteur puisse juger lui-même plutôt que de
+# croire une étiquette.
 #
-# - `universe` — instantané FinanceDatabase, rafraîchi à la main. La liste des
-#   sociétés cotées bouge lentement ; au-delà d'un trimestre, radiations et
-#   introductions se sont accumulées assez pour que `/peers` et le screener
-#   servent un univers qui n'existe plus. **90 jours.**
+# **Un seuil doit être PLUS LONG que la cadence qui l'alimente**, et c'est la
+# règle que le chantier « refresh planifiés » a ajoutée en la mesurant sur son
+# premier cas. Sinon il crie entre deux exécutions parfaitement normales, et une
+# alerte qui se déclenche quatre fois par an sans qu'il y ait rien à faire
+# apprend à ne plus la lire. L'ordre à tenir, pour chaque jeu :
+#
+#     min_interval_days (planificateur) < cadence du cron < max_age_days (alerte)
+#
+# `tests/test_scheduled_refresh.py` le verrouille pour tous les jobs planifiés.
+#
+# - `universe` — instantané FinanceDatabase. La liste des sociétés cotées bouge
+#   lentement ; au-delà d'un trimestre, radiations et introductions se sont
+#   accumulées assez pour que `/peers` et le screener servent un univers qui
+#   n'existe plus. **90 → 100 jours.** Le seuil de 90 datait d'un refresh
+#   manuel sans cadence ; il est devenu faux le jour où un cron trimestriel l'a
+#   alimenté, parce qu'un trimestre calendaire dure jusqu'à **92 jours**
+#   (1er juillet → 1er octobre) : le jeu aurait été annoncé périmé la veille de
+#   chaque exécution normale, quatre fois par an. 92 + 8 jours pour rattraper
+#   une exécution manquée = **100**.
 # - `thirteenf_breadth` — trimestriel par construction, et les jeux structurés
 #   SEC paraissent ~65 jours après la clôture du trimestre. Le seuil doit donc
 #   couvrir un trimestre PLUS ce délai de publication, sinon il crie à chaque
@@ -583,13 +599,23 @@ MACRO_PREWARM_CYCLE_SECONDS: float = 900.0
 # - `analyst_estimates_capture` — job quotidien à 22:00 UTC. Un consensus bouge
 #   d'un jour à l'autre (EOG `0y` : 16,57 → 16,93 en 7 jours) ; **3 jours**
 #   couvrent un week-end plus une exécution manquée. C'est le seul des quatre
-#   dont le cron n'a jamais été confirmé sur le plan Railway — c'est donc celui
-#   pour lequel l'alerte a le plus de chances de servir.
+#   dont le cron était câblé avant ce chantier — sur un service Railway dédié,
+#   hors dépôt, ce qui est précisément pourquoi il n'avait jamais été
+#   « confirmé » par lecture du code.
+# - `discovery_metrics_market` — cours, capitalisations et rendements du
+#   dividende, l'étape `market` de `refresh_discovery_metrics`. **Le jeu le
+#   plus périssable du dépôt** : il change à chaque séance. Cron du lundi au
+#   vendredi 23:00 UTC, donc le plus grand intervalle normal est le pont du
+#   week-end — vendredi soir à lundi soir, **3 jours**. **4 jours** laissent la
+#   place à une exécution manquée rattrapée le lendemain, et pas une de plus :
+#   servir un jour de bourse un cours vieux de cinq jours, c'est servir un faux
+#   chiffre plausible, exactement ce que le dépôt refuse ailleurs.
 FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
-    "universe": 90,
+    "universe": 100,
     "thirteenf_breadth": 165,
     "financial_metrics": 120,
     "analyst_estimates_capture": 3,
+    "discovery_metrics_market": 4,
 }
 
 if FMP_API_KEY is None:

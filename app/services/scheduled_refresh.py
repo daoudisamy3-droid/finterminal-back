@@ -1,0 +1,565 @@
+"""Planification des refresh — la grille, la décision, et l'heure d'après.
+
+Ce module ne fait **aucune E/S**. Il porte trois choses, toutes pures :
+
+1. **La grille** (`JOBS`) — un job par jeu reconstruit, avec sa cadence, l'endroit
+   où il tourne, et les commandes qu'il enchaîne.
+2. **La décision** (`decide`) — faut-il travailler, au vu de l'âge du jeu et de
+   la règle de publication de sa source ? Rendue AVANT tout travail.
+3. **L'heure d'après** (`next_run_after`) — servie par `/api/v1/health`, pour
+   qu'un retard se lise comme normal ou anormal.
+
+## Pourquoi la décision est prise sur l'ÂGE et pas sur le calendrier
+
+Un cron qui déclenche « le travail » sans regarder l'état de la base a deux
+défauts symétriques, et les deux se paient en silence :
+
+- **une exécution ratée est perdue** — le conteneur redémarre pendant la
+  fenêtre, personne ne le voit, et le jeu prend un trimestre de retard ;
+- **une exécution en double refait tout** — un redéclenchement manuel le
+  lendemain d'un cron réussi repaie 1,4 Go et 20 minutes pour réécrire les
+  mêmes lignes.
+
+En lisant l'âge d'abord, les deux disparaissent : **une exécution ratée se
+rattrape au tour suivant** (le jeu est encore vieux, donc le job travaille), et
+**une exécution en double ne coûte presque rien** (le jeu est frais, donc le job
+sort en disant pourquoi). C'est la même propriété que `--date` sur
+`snapshot_estimates`, généralisée à tous les jeux.
+
+## `min_interval_days` n'est PAS `FRESHNESS_MAX_AGE_DAYS`
+
+Deux seuils, deux questions, et les confondre casse l'un des deux :
+
+| seuil | question | qui le lit |
+|---|---|---|
+| `min_interval_days` | « est-ce assez vieux pour que ça vaille le coup de retravailler ? » | le planificateur, avant de travailler |
+| `FRESHNESS_MAX_AGE_DAYS` | « est-ce assez vieux pour qu'il faille s'inquiéter ? » | `/api/v1/health`, pour alerter |
+
+Le premier est **plus court** que la cadence du cron (sinon un cron à l'heure
+refuserait de travailler) ; le second est **plus long** (sinon il crierait entre
+deux exécutions normales). L'ordre `min_interval_days < cadence <
+max_age_days` est vérifié par un test, parce qu'une inversion ne casse rien
+visiblement : elle rend juste le job inerte, ou l'alerte bruyante.
+
+## Le fuseau est UTC, et il n'y a pas de discussion
+
+Railway déclenche ses crons en UTC. Une expression calée sur une heure locale
+dériverait de 60 minutes deux fois par an, dans le sens qui ramène le job
+DANS la séance américaine une moitié de l'année — exactement ce que l'heure de
+`snapshot_estimates` avait été choisie pour éviter.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta, timezone
+from typing import Iterable, Literal
+
+__all__ = [
+    "Decision",
+    "Job",
+    "JOBS",
+    "cron_fields",
+    "decide",
+    "job_for_dataset",
+    "next_run_after",
+    "previous_run_at_or_before",
+]
+
+
+# ---------------------------------------------------------------------------
+# Le cron, réduit à ce qu'on écrit vraiment — et qui REFUSE le reste
+# ---------------------------------------------------------------------------
+#
+# Pas de dépendance neuve (`croniter`) pour cinq expressions : le dépôt épingle
+# ses versions et une lib de plus se justifie par un besoin, pas par une
+# commodité. En échange, ce parseur **refuse** ce qu'il ne sait pas faire au
+# lieu de l'interpréter de travers — un `next_run_at` faux serait pire que pas
+# de `next_run_at`, parce qu'il se lit comme une mesure.
+
+_FIELD_BOUNDS: tuple[tuple[str, int, int], ...] = (
+    ("minute", 0, 59),
+    ("hour", 0, 23),
+    ("dom", 1, 31),
+    ("month", 1, 12),
+    ("dow", 0, 6),  # 0 = dimanche, convention cron standard
+)
+
+
+def _parse_field(raw: str, name: str, low: int, high: int) -> frozenset[int]:
+    """Un champ cron → l'ensemble des valeurs qu'il accepte.
+
+    Syntaxe admise : `*`, `n`, `a-b`, `*/s`, `a-b/s`, et des listes séparées par
+    des virgules. Tout le reste lève — noms de mois, `?`, `L`, `#`, pas de
+    silence.
+    """
+    values: set[int] = set()
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            raise ValueError(f"cron : champ {name} vide dans « {raw} »")
+        step = 1
+        if "/" in part:
+            part, _, step_raw = part.partition("/")
+            if not step_raw.isdigit() or int(step_raw) < 1:
+                raise ValueError(f"cron : pas invalide « {step_raw} » ({name})")
+            step = int(step_raw)
+        if part == "*":
+            start, end = low, high
+        elif "-" in part.lstrip("-"):
+            start_raw, _, end_raw = part.partition("-")
+            if not (start_raw.isdigit() and end_raw.isdigit()):
+                raise ValueError(f"cron : plage invalide « {part} » ({name})")
+            start, end = int(start_raw), int(end_raw)
+        elif part.isdigit():
+            start = end = int(part)
+        else:
+            raise ValueError(f"cron : valeur non supportée « {part} » ({name})")
+        if start < low or end > high or start > end:
+            raise ValueError(
+                f"cron : « {part} » hors bornes [{low}, {high}] pour {name}"
+            )
+        values.update(range(start, end + 1, step))
+    return frozenset(values)
+
+
+def cron_fields(expression: str) -> tuple[frozenset[int], ...]:
+    """`"0 23 * * 1-5"` → les cinq ensembles de valeurs acceptées.
+
+    **Restreindre À LA FOIS le jour du mois et le jour de la semaine est
+    refusé.** Le cron standard les combine en OU et non en ET : `0 3 1 * 1`
+    tombe le 1er du mois **et** tous les lundis, ce que personne n'écrit
+    volontairement. Plutôt que d'implémenter ce piège, on interdit d'y tomber.
+    """
+    parts = expression.split()
+    if len(parts) != 5:
+        raise ValueError(
+            f"cron : 5 champs attendus, {len(parts)} reçus dans « {expression} »"
+        )
+    fields = tuple(
+        _parse_field(raw, name, low, high)
+        for raw, (name, low, high) in zip(parts, _FIELD_BOUNDS)
+    )
+    dom_restricted = fields[2] != _parse_field("*", "dom", 1, 31)
+    dow_restricted = fields[4] != _parse_field("*", "dow", 0, 6)
+    if dom_restricted and dow_restricted:
+        raise ValueError(
+            "cron : jour du mois ET jour de semaine restreints — le cron "
+            "standard les combine en OU, ce qui n'est jamais l'intention. "
+            f"Expression refusée : « {expression} »"
+        )
+    return fields
+
+
+def _matches_day(fields: tuple[frozenset[int], ...], moment: date) -> bool:
+    _, _, dom, month, dow = fields
+    if moment.month not in month:
+        return False
+    # `isoweekday()` rend 1 (lundi) à 7 (dimanche) ; le cron veut 0 = dimanche.
+    if moment.isoweekday() % 7 not in dow:
+        return False
+    return moment.day in dom
+
+
+_SEARCH_HORIZON_DAYS = 400 * 4  # 4 ans : large au-delà de toute cadence servie
+
+
+def next_run_after(expression: str, now: datetime) -> datetime | None:
+    """Premier déclenchement STRICTEMENT après `now`. UTC, toujours.
+
+    Balayage jour par jour puis minute par minute dans le jour retenu : au pire
+    1 460 itérations de jour, contre 2 millions pour un balayage minute à
+    minute sur le même horizon. `/api/v1/health` appelle cette fonction une fois
+    par jeu à chaque requête — elle n'a pas le droit de coûter.
+    """
+    fields = cron_fields(expression)
+    now = now.astimezone(timezone.utc)
+    minutes = sorted(fields[0])
+    hours = sorted(fields[1])
+    day = now.date()
+    for offset in range(_SEARCH_HORIZON_DAYS):
+        candidate_day = day + timedelta(days=offset)
+        if not _matches_day(fields, candidate_day):
+            continue
+        for hour in hours:
+            for minute in minutes:
+                candidate = datetime(
+                    candidate_day.year,
+                    candidate_day.month,
+                    candidate_day.day,
+                    hour,
+                    minute,
+                    tzinfo=timezone.utc,
+                )
+                if candidate > now:
+                    return candidate
+    return None
+
+
+def previous_run_at_or_before(expression: str, now: datetime) -> datetime | None:
+    """Dernier déclenchement à `now` ou avant. Symétrique de `next_run_after`.
+
+    C'est cette date qui rend un retard LISIBLE : un jeu plus vieux que le
+    dernier déclenchement prévu est un jeu dont une exécution a été manquée,
+    et non un jeu qui attend son tour.
+    """
+    fields = cron_fields(expression)
+    now = now.astimezone(timezone.utc)
+    minutes = sorted(fields[0], reverse=True)
+    hours = sorted(fields[1], reverse=True)
+    day = now.date()
+    for offset in range(_SEARCH_HORIZON_DAYS):
+        candidate_day = day - timedelta(days=offset)
+        if not _matches_day(fields, candidate_day):
+            continue
+        for hour in hours:
+            for minute in minutes:
+                candidate = datetime(
+                    candidate_day.year,
+                    candidate_day.month,
+                    candidate_day.day,
+                    hour,
+                    minute,
+                    tzinfo=timezone.utc,
+                )
+                if candidate <= now:
+                    return candidate
+    return None
+
+
+# ---------------------------------------------------------------------------
+# La grille
+# ---------------------------------------------------------------------------
+
+Where = Literal["railway", "workstation"]
+
+
+@dataclass(frozen=True)
+class Job:
+    """Un jeu reconstruit, sa cadence, et ce qu'il faut lancer pour le rebâtir.
+
+    `steps` est une SÉQUENCE de commandes, pas une seule : le trimestriel
+    partage une archive de 1,4 Go entre quatre étapes, et la télécharger quatre
+    fois serait 5,6 Go pour le même résultat. Séquentiel et jamais en
+    parallèle — même règle que le préchauffage macro, pour la même raison : ces
+    étapes écrivent dans la même base et tirent sur le même budget SEC.
+    """
+
+    name: str
+    dataset: str
+    steps: tuple[tuple[str, ...], ...]
+    min_interval_days: int
+    where: Where
+    cron: str | None
+    lock_key: int
+    purpose: str
+    publication_rule: str | None = None
+    notes: tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def scheduled(self) -> bool:
+        """Un job est planifié s'il a un cron ET qu'il tourne sur Railway."""
+        return self.cron is not None and self.where == "railway"
+
+
+# Les clés de verrou sont des entiers arbitraires mais FIGÉS : Postgres indexe
+# ses verrous consultatifs par entier, et deux jobs qui partageraient une clé
+# s'excluraient l'un l'autre sans raison. Numérotés à partir de 4_200_000 pour
+# ne heurter aucune autre convention du projet (il n'y en a pas d'autre
+# aujourd'hui — cette plage existe pour que la prochaine ait où aller).
+_LOCK_BASE = 4_200_000
+
+
+JOBS: dict[str, Job] = {
+    # --- Quotidien --------------------------------------------------------
+    "estimates": Job(
+        name="estimates",
+        dataset="analyst_estimates_capture",
+        steps=(("scripts.snapshot_estimates",),),
+        min_interval_days=1,
+        where="railway",
+        cron="0 22 * * *",
+        lock_key=_LOCK_BASE + 1,
+        purpose=(
+            "Consensus d'analystes : la série porte un point par jour, "
+            "week-ends compris, et un trou y signifie une journée perdue."
+        ),
+        notes=(
+            "22:00 UTC : après la clôture US dans les deux régimes d'heure "
+            "d'été, après la clôture XETRA, et 2 h avant minuit UTC pour "
+            "qu'un run lent ne date pas sa capture du lendemain.",
+            "Seul job déjà câblé avant ce chantier.",
+        ),
+    ),
+    # --- Chaque séance US -------------------------------------------------
+    "discovery_market": Job(
+        name="discovery_market",
+        dataset="discovery_metrics_market",
+        steps=(("scripts.refresh_discovery_metrics", "--stage", "market"),),
+        min_interval_days=1,
+        where="railway",
+        cron="0 23 * * 1-5",
+        lock_key=_LOCK_BASE + 2,
+        purpose=(
+            "Cours, capitalisations et rendements du dividende : le jeu le plus "
+            "périssable du dépôt, il change à chaque séance."
+        ),
+        notes=(
+            "SANS `--archive` : l'étape `market` sait se passer des 1,4 Go et "
+            "n'en a pas besoin tous les jours — la base d'actions ne change "
+            "qu'au rythme des dépôts annuels, requalifiée par le trimestriel.",
+            "Lundi à vendredi UTC : à 23:00 UTC on est encore le même jour à "
+            "New York (18:00 ou 19:00 ET), donc chaque exécution suit la "
+            "séance du jour. Un passage le week-end retéléchargerait les "
+            "clôtures du vendredi.",
+            "1 h après `estimates`, qui dure quelques dizaines de secondes : "
+            "les deux ne se croisent jamais sur le même conteneur.",
+        ),
+    ),
+    # --- Trimestriel ------------------------------------------------------
+    "universe": Job(
+        name="universe",
+        dataset="universe",
+        steps=(("scripts.refresh_universe",),),
+        min_interval_days=60,
+        where="railway",
+        cron="0 1 1 1,4,7,10 *",
+        lock_key=_LOCK_BASE + 3,
+        purpose=(
+            "Univers FinanceDatabase : la liste des cotées bouge lentement, "
+            "mais radiations et introductions s'accumulent en un trimestre."
+        ),
+        notes=(
+            "93 Mo lus en flux, rien n'est conservé sur disque : tient dans un "
+            "conteneur Railway sans réserve.",
+            "01:00 UTC un 1er de trimestre : aucune contrainte de marché, donc "
+            "l'heure est choisie pour ne croiser aucun autre job.",
+        ),
+    ),
+    "thirteenf": Job(
+        name="thirteenf",
+        dataset="thirteenf_breadth",
+        steps=(("scripts.refresh_13f",),),
+        min_interval_days=60,
+        where="railway",
+        cron="0 2 12 3,6,9,12 *",
+        lock_key=_LOCK_BASE + 4,
+        purpose=(
+            "Breadth institutionnelle 13F : un jeu structuré par trimestre, "
+            "et rien entre deux."
+        ),
+        publication_rule="thirteenf_latest_published",
+        notes=(
+            "Le 12 et pas le 1er : les jeux structurés SEC paraissent "
+            "`DATASET_PUBLICATION_LAG_DAYS` = 70 jours après la clôture. "
+            "31/12 + 70 = 11 mars, 31/03 + 70 = 9 juin, 30/06 + 70 = "
+            "8 septembre, 30/09 + 70 = 9 décembre — le 12 passe après les "
+            "quatre, sans marge inutile.",
+            "La garde de publication double le cron : même déclenché trop tôt "
+            "à la main, le job refuse de retélécharger un trimestre déjà "
+            "ingéré.",
+            "2 × ~90 Mo en fichier temporaire, effacés à la sortie.",
+        ),
+    ),
+    # --- Trimestriel, et PAS sur Railway ----------------------------------
+    "quarterly_bulk": Job(
+        name="quarterly_bulk",
+        dataset="financial_metrics",
+        steps=(
+            ("scripts.refresh_bulk_facts", "--keep-zip"),
+            (
+                "scripts.refresh_discovery_metrics",
+                "--stage",
+                "bulk",
+                "--archive",
+                "companyfacts.zip",
+            ),
+            ("scripts.refresh_discovery_metrics", "--stage", "classification"),
+            ("scripts.refresh_discovery_metrics", "--stage", "insiders"),
+        ),
+        min_interval_days=60,
+        where="workstation",
+        cron=None,
+        lock_key=_LOCK_BASE + 5,
+        purpose=(
+            "Ratios financiers et scores de qualité du screener, plus la "
+            "classification SIC et les achats groupés d'initiés."
+        ),
+        notes=(
+            "**1,409 Go téléchargés et écrits sur le disque du conteneur**, "
+            "pour 19,30 Go de contenu lu à la volée. C'est le seul job dont "
+            "le coût n'est ni le temps ni le réseau mais le DISQUE, et le "
+            "disque d'un conteneur Railway est éphémère et non mesuré depuis "
+            "le dépôt. Tant que la place n'est pas constatée sur le service "
+            "cron, ce job reste manuel — un job qui remplit le disque d'un "
+            "conteneur échoue à mi-parcours, sur une table peuplée.",
+            "`--keep-zip` à la première étape : les trois suivantes relisent "
+            "la même archive. Sans lui, ce seraient 5,6 Go pour le même "
+            "résultat.",
+            "À relancer ~65 jours après chaque clôture trimestrielle, quand "
+            "la saison de dépôt des 10-K et 10-Q est passée.",
+        ),
+    ),
+}
+
+
+# Les deux écritures que ce chantier laisse DÉLIBÉRÉMENT hors de la grille.
+# Nommées ici plutôt que tues : une absence non expliquée se lit comme un
+# oubli, et quelqu'un finit par « réparer » ce qui était une décision.
+NOT_SCHEDULED: dict[str, str] = {
+    "set_halal_status": (
+        "Saisie HUMAINE et sourcée. Le verdict vient des yeux du product "
+        "owner, jamais d'un calcul ni d'un agent — c'est pour cette raison "
+        "qu'il n'existe ni endpoint ni outil MCP d'écriture. Un cron ici "
+        "fabriquerait un verdict de conformité religieuse sans personne "
+        "derrière."
+    ),
+    "transactions_backup": (
+        "Sauvegarde MANUELLE hebdomadaire, par décision documentée "
+        "(`CLAUDE.md`, section « Sauvegarde de `transactions` »). C'est la "
+        "seule table non reconstructible du dépôt : sa copie doit sortir du "
+        "périmètre Railway, donc être prise par un humain, sur son poste."
+    ),
+}
+
+
+def job_for_dataset(dataset: str) -> Job | None:
+    """Le job qui alimente ce jeu, ou `None` s'il est alimenté à la main."""
+    for job in JOBS.values():
+        if job.dataset == dataset:
+            return job
+    return None
+
+
+# ---------------------------------------------------------------------------
+# La décision
+# ---------------------------------------------------------------------------
+
+Action = Literal["run", "skip"]
+
+
+@dataclass(frozen=True)
+class Decision:
+    """Ce que le planificateur a décidé, et POURQUOI.
+
+    La raison n'est pas décorative : c'est elle que la ligne de journal porte,
+    et c'est la seule chose qui distingue « rien à faire » de « rien fait ».
+    """
+
+    action: Action
+    reason: str
+    age_days: int | None = None
+
+    @property
+    def should_run(self) -> bool:
+        return self.action == "run"
+
+
+def decide(
+    job: Job,
+    *,
+    snapshot_date: date | None,
+    today: date,
+    force: bool = False,
+    already_published_through: date | None = None,
+    latest_published: date | None = None,
+) -> Decision:
+    """Faut-il travailler ? Décidé AVANT tout téléchargement.
+
+    L'ordre des gardes est significatif :
+
+    1. `force` court-circuite tout — c'est un humain qui a décidé, et un
+       planificateur ne discute pas un ordre explicite ;
+    2. **jeu absent ⇒ on travaille**, quoi qu'en dise la règle de publication :
+       une table vide n'est pas un jeu frais, et refuser de la remplir sur un
+       argument de cadence serait le pire des comportements possibles ;
+    3. la **règle de publication** vient avant l'âge, parce qu'un jeu vieux de
+       80 jours dont la source n'a rien publié de neuf ne se rafraîchit pas —
+       il n'y a rien à aller chercher, et le télécharger réécrirait les mêmes
+       lignes en dépensant le budget de la source ;
+    4. l'**âge** tranche le reste.
+    """
+    if force:
+        age = (today - snapshot_date).days if snapshot_date else None
+        return Decision("run", "forcé (--force)", age)
+    if snapshot_date is None:
+        return Decision("run", "jeu absent ou table vide", None)
+
+    age = (today - snapshot_date).days
+
+    if job.publication_rule is not None and latest_published is not None:
+        if (
+            already_published_through is not None
+            and already_published_through >= latest_published
+        ):
+            return Decision(
+                "skip",
+                (
+                    f"rien de neuf publié : la source s'arrête à "
+                    f"{latest_published.isoformat()}, déjà ingéré"
+                ),
+                age,
+            )
+
+    if age < job.min_interval_days:
+        return Decision(
+            "skip",
+            f"frais : {age} j < {job.min_interval_days} j",
+            age,
+        )
+    return Decision("run", f"périmé : {age} j >= {job.min_interval_days} j", age)
+
+
+# ---------------------------------------------------------------------------
+# La vue servie par /api/v1/health
+# ---------------------------------------------------------------------------
+
+
+def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
+    """Le bloc `schedule` d'une ligne de `freshness`.
+
+    **Un seuil sans planification visible ne dit pas si le retard est normal.**
+    Un `age_days: 4` sous un seuil de 4 jours peut être un jeu qui attend son
+    tour ou un cron mort depuis une semaine ; `next_run_at` et
+    `last_expected_run_at` tranchent, et ils ne coûtent aucune lecture.
+
+    Les champs `last_*` sont remplis par l'appelant depuis `scheduler_runs` :
+    ce module ne lit rien. Ils restent `null` quand la table est absente, ce
+    qui est l'état normal avant le premier déploiement de ce chantier.
+    """
+    job = job_for_dataset(dataset)
+    if job is None:
+        return {
+            "mode": "unmanaged",
+            "job": None,
+            "cron": None,
+            "timezone": "UTC",
+            "next_run_at": None,
+            "last_expected_run_at": None,
+        }
+    if not job.scheduled:
+        return {
+            "mode": "manual",
+            "job": job.name,
+            "cron": None,
+            "timezone": "UTC",
+            "next_run_at": None,
+            "last_expected_run_at": None,
+            "manual_interval_days": job.min_interval_days,
+        }
+    assert job.cron is not None  # garanti par `scheduled`
+    previous = previous_run_at_or_before(job.cron, now)
+    upcoming = next_run_after(job.cron, now)
+    return {
+        "mode": "scheduled",
+        "job": job.name,
+        "cron": job.cron,
+        "timezone": "UTC",
+        "next_run_at": upcoming.isoformat() if upcoming else None,
+        "last_expected_run_at": previous.isoformat() if previous else None,
+    }
+
+
+def iter_scheduled() -> Iterable[Job]:
+    """Les jobs réellement portés par un cron Railway."""
+    return (job for job in JOBS.values() if job.scheduled)

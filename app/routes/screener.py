@@ -375,6 +375,51 @@ def build_order(sort: str | None, order: str) -> list[Any]:
     return [direction.nullslast(), SYMBOL_ORDER]
 
 
+# UNIVERS RÉEL DES BORNES FINANCIÈRES, et il n'est pas celui des filtres
+# catégoriels. Mesuré le 2026-09-18 : `country=all&mic=all` rend **102 268**
+# lignes et 117 pays, mais la MÊME requête avec `min_roe=15` en rend **1 064,
+# dont ZÉRO à suffixe de place** : les seuls MIC représentés sont BATS, XASE,
+# XNAS et XNYS. Les 23 pays qui y figurent sont des pays de SIÈGE, pas de
+# cotation — `country=Japan&mic=all&min_roe=15` rend 9 lignes, et les neuf
+# cotent à New York (DDL, TOYO, ZTS…), aucune à Tokyo.
+#
+# La cause n'est pas un trou de données : `financial_metrics` et
+# `discovery_metrics` sont alimentées par les companyfacts XBRL de la SEC, donc
+# une cotation hors US n'y a aucune ligne — et un LEFT JOIN plus une borne
+# active l'écarte TOUJOURS.
+#
+# Un zéro qui ne dit pas pourquoi est le pire des deux mondes : l'appelant
+# conclut « aucune société japonaise ne franchit ce seuil », ce qui est faux.
+# D'où ce bloc, servi sur chaque réponse.
+FINANCIAL_FILTERS_UNIVERSE = "sec_xbrl_filers_us"
+FINANCIAL_FILTERS_NOTE = (
+    "Les bornes financières lisent `financial_metrics` et `discovery_metrics`, "
+    "calculées depuis les companyfacts XBRL de la SEC : ~6 900 émetteurs US. "
+    "Une cotation hors US n'y a aucune ligne et est donc écartée dès qu'une "
+    "borne financière est active, quel que soit `country` ou `mic` — `country` "
+    "est le pays du SIÈGE, pas celui de la place. Mesuré : "
+    "`country=all&mic=all&min_roe=15` rend 1 064 lignes, toutes cotées aux "
+    "États-Unis. Les filtres catégoriels, eux, couvrent tout l'univers "
+    "(102 268 lignes, 117 pays, 84 places). "
+    "Pour un ratio hors US, passer par `/api/v1/ticker/{symbole}/"
+    "fundamentals/long` ou `/quality`."
+)
+
+
+def financial_filters_coverage(applied: list[str]) -> dict[str, Any]:
+    """Ce que les bornes financières couvrent VRAIMENT, et quand ça mord.
+
+    `note` n'apparaît que lorsqu'une borne est active : sans borne, la
+    jointure ne retire rien et l'avertissement serait du bruit sur chaque
+    réponse de découverte catégorielle.
+    """
+    return {
+        "applied": applied,
+        "universe": FINANCIAL_FILTERS_UNIVERSE,
+        "note": FINANCIAL_FILTERS_NOTE if applied else None,
+    }
+
+
 @router.get("", response_model=ScreenerResponse)
 async def screen(
     q: str | None = Query(
@@ -598,8 +643,7 @@ async def screen(
         sic=sic,
         sic_division=sic_division,
     )
-    filters += build_metric_filters(
-        {
+    metric_bounds = {
             "min_market_cap": min_market_cap,
             "max_market_cap": max_market_cap,
             "min_dividend_yield": min_dividend_yield,
@@ -622,8 +666,9 @@ async def screen(
             "min_revenue_cagr_3y": min_revenue_cagr_3y,
             "min_revenue_cagr_5y": min_revenue_cagr_5y,
             "min_net_income_cagr_3y": min_net_income_cagr_3y,
-        }
-    )
+    }
+    filters += build_metric_filters(metric_bounds)
+    applied_financial = sorted(k for k, v in metric_bounds.items() if v is not None)
 
     # LEFT JOIN, jamais INNER : sans borne financière active, la présence de la
     # jointure ne doit retirer aucune ligne de l'univers.
@@ -690,6 +735,7 @@ async def screen(
         snapshot_date_source=snapshot_source,
         metrics_snapshot_date=metrics_snapshot,
         metrics_source_snapshot=metrics_source,
+        financial_filters=financial_filters_coverage(applied_financial),
         **discovery,
     )
 

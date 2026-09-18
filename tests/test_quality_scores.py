@@ -30,7 +30,13 @@ from fastapi.testclient import TestClient
 from app.exceptions import OutOfCoverageError, SourceUnavailableError
 from app.main import out_of_coverage_handler
 from app.routes.ticker import router
-from app.services import financial_metrics, quality, quality_scores, xbrl_facts
+from app.services import (
+    financial_metrics,
+    quality,
+    quality_scores,
+    xbrl_facts,
+    yf_fundamentals,
+)
 from app.services.quality_scores import (
     BENEISH_THRESHOLD,
     NOT_APPLICABLE,
@@ -735,6 +741,28 @@ class _Yf:
         return self.raw["splits"]
 
 
+class _YfFundamentals:
+    """Service yfinance doublé pour le chemin HORS SEC.
+
+    Il sert le payload que `yf_fundamentals` bâtit depuis une fixture d'états
+    réels (`tests/fixtures/yf_fundamentals/AIXA.DE.json`, figée par
+    `scripts.extract_yf_fundamentals_fixtures`). Le détail de ce chemin est
+    testé dans `tests/test_yf_fundamentals.py` ; ici on vérifie seulement que
+    la ROUTE y mène.
+    """
+
+    def __init__(self) -> None:
+        self.cache = FakeCache()
+
+    async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
+        raw = json.loads(
+            (ROOT / "yf_fundamentals" / "AIXA.DE.json").read_text(encoding="utf-8")
+        )
+        return yf_fundamentals.build_fundamentals_long(
+            raw["income"], raw["balance"], raw["cashflow"], raw["info"]
+        )
+
+
 def test_service_caches_the_full_payload_under_a_versioned_key():
     edgar = _Edgar(_fundamentals("quality/AAPL"),
                    submissions={"sic": "3571", "sicDescription": "Electronic Computers"})
@@ -822,12 +850,42 @@ def test_route_serves_the_edgar_envelope():
     assert [y["fiscal_year"] for y in body["data"]["years"]] == [2025, 2024, 2023]
 
 
-def test_route_gates_non_us_tickers_before_any_call():
+def test_route_serves_a_non_us_listing_from_yfinance_without_touching_edgar():
+    """Le 2026-09-18, cette famille est SORTIE de la gate US.
+
+    Elle y était parce que sa seule source était la SEC ; les états normalisés
+    de Yahoo en fournissent une seconde, mesurée sur 31 cotations locales. Ce
+    qui ne change pas : EDGAR n'est pas appelé pour une cotation non US — le
+    plan de routing la mène directement à yfinance, sans un aller-retour
+    inutile chez une source qui n'a rien.
+    """
     edgar = _Edgar(None)
-    r = make_client(edgar).get("/api/v1/ticker/AIXA.DE/quality")
-    assert r.status_code == 404
-    assert r.json()["error"] == "out_of_coverage"
+    r = make_client(edgar, _YfFundamentals()).get("/api/v1/ticker/AIXA.DE/quality")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "yfinance"
     assert edgar.calls == 0
+    assert body["data"]["taxonomy"] == yf_fundamentals.YF_TAXONOMY
+    # Huit familles sur neuf : le Z d'ORIGINE est le seul refusé, et sa raison
+    # nomme le code SIC — pas un « ratio ADR inconnu », qui serait faux ici.
+    row = body["data"]["years"][0]
+    assert row["altman"]["z"]["reason"] == "sic_unavailable"
+    assert row["altman"]["z_double_prime"]["value"] is not None
+    assert row["dupont"]["three_factor"]["value"] is not None
+    assert (
+        body["data"]["market_data"]["reason"] == "altman_z_requires_a_sec_sic_code"
+    )
+
+
+def test_a_non_us_listing_without_a_wired_yfinance_service_degrades_to_503():
+    """Dégradation gracieuse : source non câblée ⇒ 503, jamais un 500.
+
+    C'est la règle transverse du dépôt appliquée au chemin neuf : l'app doit
+    démarrer sans aucune variable d'environnement, donc `app.state.yfinance`
+    peut valoir `None`.
+    """
+    r = make_client(_Edgar(None), None).get("/api/v1/ticker/AIXA.DE/quality")
+    assert r.status_code == 503
 
 
 def test_route_turns_the_post_fetch_gate_into_a_404():

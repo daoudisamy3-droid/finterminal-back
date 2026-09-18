@@ -1,0 +1,457 @@
+"""Séries annuelles de fondamentaux SANS la SEC — états normalisés de Yahoo.
+
+Ce module est le **normalizer** qui permet à `/fundamentals/long` de répondre
+sur une cotation qui n'a aucun dépôt SEC (`ASML.AS`, `7203.T`, `RIO.L`…). Il
+rend exactement la forme de `xbrl_facts.extract_fundamentals` — mêmes 37 clés
+de concepts, même `{unit, period_type, series}`, même bloc `coverage` — parce
+que trois familles lisent ce payload (`/quality`, et demain les blocs de
+valorisation). Une seconde forme les aurait obligés à connaître leur source.
+
+Il est **pur** : il reçoit les trois états déjà aplatis par `YFinanceService`
+(`{libellé de ligne: {date: valeur}}`) plus `.info`, et ne fait aucun appel.
+
+---
+CE QUE LA MESURE AUTORISE, ET CE QU'ELLE INTERDIT (2026-09-18, 48 cotations)
+---------------------------------------------------------------------------
+
+**Profondeur : 4 à 5 exercices, jamais vingt.** Mesuré sur les 31 cotations
+locales du panel : `income_stmt` rend 4 colonnes chez 8 émetteurs et 5 chez 23,
+`balance_sheet` 4 ou 5, `cashflow` 4 ou 5. C'est la limite dure de la source et
+elle est SERVIE (`coverage.years_min/years_max`, `coverage.depth`). Elle
+interdit tout percentile et toute bande de multiples : une distribution de
+quatre points n'est pas une distribution — le dépôt refuse déjà un quartile sur
+quatre exercices côté XBRL (`docs/relative-valuation.md`, cas WMT).
+
+**Le vocabulaire de Yahoo est STANDARDISÉ, et c'est ce qui rend le mapping
+possible.** Vingt lignes du compte de résultat, seize du bilan et neuf du
+tableau de flux sont présentes sur **48/48** cotations du panel — là où XBRL
+demande une chaîne de tags par concept et un arbitrage par émetteur. Les
+chaînes ci-dessous sont donc courtes, et chacune est ordonnée par la même
+**priorité sémantique** qu'`xbrl_facts` : le total explicite avant ses
+composantes, et le premier libellé présent gagne.
+
+**LE PIÈGE DE SIGNE, et il est silencieux.** Yahoo sert les SORTIES de
+trésorerie en NÉGATIF (`Capital Expenditure` −12 715 M$ chez AAPL,
+`Cash Dividends Paid` −15 421, `Repurchase Of Capital Stock` −90 711) quand la
+convention XBRL du dépôt est POSITIVE (`PaymentsToAcquire…`, `PaymentsOfDividends`).
+Les consommateurs calculent `flux libre = flux d'exploitation − capex` : sans
+retournement, le flux libre d'Apple sortirait à 124 197 M$ au lieu de 98 767 —
+un chiffre plausible, plus grand que le vrai, et rien pour le dire. Le signe
+est donc porté par le mapping (`flip=True`), mesuré ligne par ligne, jamais
+deviné.
+
+**QUATRE LIGNES DE YAHOO SONT ÉCARTÉES, chacune sur une mesure :**
+
+- **`Free Cash Flow`** (48/48) — c'est un calcul de Yahoo, pas une ligne
+  publiée. Le dépôt calcule `operating_cash_flow − capex` lui-même et doit
+  garder une seule définition du flux libre.
+- **`Share Issued`** (48/48) pour `shares_outstanding_end` — ce sont les
+  actions ÉMISES, autodétention comprise : Toyota en porte 15 794 987 460 au
+  2026-03-31 quand ses actions en circulation sont 13 033 384 474, soit
+  **+21,2 %** (l'écart est exactement `Treasury Shares Number`). Deux
+  grandeurs, pas un repli. Seul `Ordinary Shares Number` entre, et il recoupe
+  le chemin SEC au millier près (13 048 929 774 contre 13 048 930 000 servis
+  par `ifrs-full/NumberOfSharesOutstanding` sur l'exercice 2025).
+- **`Total Tax Payable`** (45/48) pour `income_taxes_payable` — plus large que
+  l'impôt courant à payer (il englobe le différé). Seul `Income Tax Payable`
+  (18/48) entre, et les 30 autres sortent en `null` honnête : même arbitrage
+  que le refus d'`InterestExpenseDebt` côté XBRL.
+- **`Current Debt And Capital Lease Obligation`** (46/48) pour `debt_current` —
+  il agrège la dette courante et les loyers financiers. Seul `Current Debt`
+  (44/48) entre.
+
+**TROIS CONCEPTS RESTENT VIDES, et ne doivent pas être « réparés ».**
+`long_term_debt_current` et `short_term_borrowings` sont les COMPOSANTES de
+`debt_current` : Yahoo ne publie pas la décomposition, et le dépôt interdit d'y
+substituer une somme (les trois se recouvrent chez 22,5 % des émetteurs qui les
+portent — `CLAUDE.md`, « la dette courante tient en TROIS concepts »).
+`shares_outstanding_basic` reçoit la moyenne de base, qui existe ; c'est
+`share_issuance_proceeds` qui dépend d'une ligne à 28/48 seulement.
+
+**LE ZÉRO DE YAHOO N'EST PAS TOUJOURS UNE MESURE.** `Repurchase Of Capital
+Stock` vaut exactement `0.0` chez RIO.L, 2330.TW et VALE3.SA. Un émetteur qui
+ne rachète pas et un émetteur dont la ligne n'est pas publiée y sont
+**indiscernables**, là où XBRL rend l'un absent et l'autre à zéro. Le zéro est
+relayé tel quel — c'est ce que la source dit — et l'ambiguïté est NOMMÉE dans
+`coverage.notes` plutôt que tranchée par nous.
+
+**Aucun `filed`, aucun `form`, et ça se voit.** Yahoo ne date pas la
+publication et ne nomme pas le document. Chaque point porte donc `filed: null`
+et `form: null` : les deux déduplications d'`xbrl_facts` (par `filed` le plus
+récent, puis par priorité sémantique) n'ont pas d'objet ici puisque Yahoo sert
+déjà une valeur par exercice. Conséquence à connaître : un retraitement
+postérieur est invisible, et `/quality` ne peut pas savoir si l'émetteur dépose
+un 10-K — d'où le statut explicite du bloc de marché (cf. `app/services/quality.py`).
+
+**La devise est celle de PUBLICATION, servie par la source.**
+`info["financialCurrency"]` est l'homologue exact de la devise de présentation
+XBRL, et il DIVERGE de la devise de cotation sur **25 des 46 cotations
+mesurées** — dont **13 par la seule SOUS-UNITÉ** (GBp/GBP chez TSCO.L, BARC.L,
+GSK.L…, ZAc/ZAR chez SOL.JO, ILA/ILS chez LUMI.TA). Les deux sont servies
+(`reporting_currency`, `quote_currency`) et **rien n'est jamais converti** :
+un montant converti ressemble trait pour trait à un montant publié.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.services.xbrl_facts import CONCEPTS, unit_for
+
+#: Étiquette de taxonomie servie par ce chemin. Ni `us-gaap` ni `ifrs-full` :
+#: les états de Yahoo sont une NORMALISATION d'états publiés sous l'un ou
+#: l'autre, et prétendre le contraire ferait croire qu'un tag est derrière
+#: chaque chiffre. `taxonomy` et `tag_used` disent la vérité de la source.
+YF_TAXONOMY = "yfinance-normalised"
+
+#: Version de FORME du payload, **documentaire** : ce chemin ne pose aucune clé
+#: de cache propre (les trois états et `.info` sont déjà cachés chacun sous la
+#: sienne), donc il n'y a rien à invalider. On la bumpe pour dater un changement
+#: de contrat, comme `SUMMARY_SHAPE_VERSION` côté portefeuille — et pas pour
+#: faire semblant d'invalider quelque chose.
+SHAPE_VERSION = "v1"
+
+#: Nature de la source, relayée dans le payload. Même franchise que
+#: `yahoo_discovery.SOURCE_KIND` : ces états viennent d'un fournisseur qui
+#: normalise lui-même, sans contrat public.
+SOURCE_KIND = "yahoo_normalised_statements"
+
+INCOME = "income"
+BALANCE = "balance"
+CASHFLOW = "cashflow"
+
+
+@dataclass(frozen=True)
+class YfLine:
+    """Un concept du dépôt, vu par Yahoo.
+
+    `statement` dit dans lequel des trois états chercher, `labels` est la
+    chaîne ordonnée par priorité sémantique (le premier présent gagne), et
+    `flip` retourne le signe quand Yahoo sert une sortie de trésorerie en
+    négatif là où la convention du dépôt est positive.
+    """
+
+    statement: str
+    labels: tuple[str, ...]
+    flip: bool = False
+    note: str | None = None
+
+
+#: Couverture mesurée le 2026-09-18 sur les 48 cotations du panel, notée
+#: `n/48` en commentaire. Une chaîne vide dit que Yahoo n'a pas d'équivalent
+#: RETENU — jamais qu'on n'a pas cherché.
+YF_LINES: dict[str, YfLine] = {
+    # --- compte de résultat -------------------------------------------------
+    "revenues": YfLine(INCOME, ("Total Revenue", "Operating Revenue")),  # 48/48
+    # Part du groupe d'abord, consolidé en repli : même hiérarchie que
+    # `xbrl_facts` (`ProfitLossAttributableToOwnersOfParent` avant `ProfitLoss`).
+    "net_income": YfLine(
+        INCOME,
+        (
+            "Net Income Common Stockholders",
+            "Net Income",
+            "Net Income Including Noncontrolling Interests",
+        ),
+    ),  # 48/48
+    "operating_income": YfLine(
+        INCOME, ("Operating Income", "Total Operating Income As Reported")
+    ),  # 42/48 — les banques n'en ont pas, null honnête
+    "gross_profit": YfLine(INCOME, ("Gross Profit",)),  # 42/48
+    "pretax_income": YfLine(INCOME, ("Pretax Income",)),  # 48/48
+    "income_tax": YfLine(INCOME, ("Tax Provision",)),  # 48/48
+    "interest_expense": YfLine(INCOME, ("Interest Expense",)),  # 48/48
+    "sga": YfLine(INCOME, ("Selling General And Administration",)),  # 47/48
+    "research_and_development": YfLine(INCOME, ("Research And Development",)),  # 25/48
+    "shares_outstanding_basic": YfLine(INCOME, ("Basic Average Shares",)),  # 48/48
+    "shares_outstanding_diluted": YfLine(INCOME, ("Diluted Average Shares",)),  # 48/48
+    "eps_diluted": YfLine(INCOME, ("Diluted EPS",)),  # 48/48
+    # --- bilan --------------------------------------------------------------
+    "assets": YfLine(BALANCE, ("Total Assets",)),  # 48/48
+    # 48/48 chez Yahoo, là où le tag XBRL `Liabilities` manque chez EOG, KO et
+    # INTC : ce chemin sert donc un passif total à des émetteurs que le chemin
+    # SEC laisse sans Altman Z″.
+    "liabilities": YfLine(BALANCE, ("Total Liabilities Net Minority Interest",)),
+    "stockholders_equity": YfLine(
+        BALANCE, ("Stockholders Equity", "Total Equity Gross Minority Interest")
+    ),  # 48/48
+    "cash_and_equivalents": YfLine(
+        BALANCE,
+        ("Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"),
+    ),  # 48/48
+    "assets_current": YfLine(BALANCE, ("Current Assets",)),  # 42/48
+    "liabilities_current": YfLine(BALANCE, ("Current Liabilities",)),  # 42/48
+    "long_term_debt": YfLine(
+        BALANCE, ("Long Term Debt", "Long Term Debt And Capital Lease Obligation")
+    ),  # 44/48
+    "debt_current": YfLine(BALANCE, ("Current Debt",)),  # 44/48
+    # Les deux COMPOSANTES de la dette courante : Yahoo ne les publie pas
+    # séparément. Vide, et surtout jamais reconstruites par soustraction.
+    "long_term_debt_current": YfLine(BALANCE, ()),
+    "short_term_borrowings": YfLine(BALANCE, ()),
+    "goodwill": YfLine(BALANCE, ("Goodwill",)),  # 44/48
+    "inventory": YfLine(BALANCE, ("Inventory",)),  # 39/48
+    "accounts_receivable": YfLine(BALANCE, ("Accounts Receivable", "Receivables")),  # 44/48
+    "accounts_payable": YfLine(BALANCE, ("Accounts Payable", "Payables")),  # 44/48
+    "retained_earnings": YfLine(BALANCE, ("Retained Earnings",)),  # 47/48
+    "ppe_net": YfLine(BALANCE, ("Net PPE",)),  # 48/48
+    "income_taxes_payable": YfLine(BALANCE, ("Income Tax Payable",)),  # 18/48
+    "shares_outstanding_end": YfLine(BALANCE, ("Ordinary Shares Number",)),  # 48/48
+    # --- tableau de flux ----------------------------------------------------
+    "operating_cash_flow": YfLine(
+        CASHFLOW, ("Operating Cash Flow", "Cash Flow From Continuing Operating Activities")
+    ),  # 48/48
+    "capex": YfLine(
+        CASHFLOW, ("Capital Expenditure", "Purchase Of PPE"), flip=True
+    ),  # 48/48 — servi en négatif par Yahoo
+    "depreciation_amortization": YfLine(
+        CASHFLOW,
+        (
+            "Depreciation And Amortization",
+            "Depreciation Amortization Depletion",
+            "Depreciation",
+        ),
+    ),  # 47/48
+    "share_based_compensation": YfLine(CASHFLOW, ("Stock Based Compensation",)),  # 24/48
+    "dividends_paid": YfLine(
+        CASHFLOW, ("Cash Dividends Paid", "Common Stock Dividend Paid"), flip=True
+    ),  # 45/48
+    "share_repurchases": YfLine(
+        CASHFLOW,
+        ("Repurchase Of Capital Stock", "Common Stock Payments"),
+        flip=True,
+        note="zero_may_be_undisclosed",
+    ),  # 39/48
+    "share_issuance_proceeds": YfLine(
+        CASHFLOW, ("Issuance Of Capital Stock", "Common Stock Issuance")
+    ),  # 28/48
+}
+
+#: Sous-unités monétaires servies par Yahoo comme devise de COTATION. Repris de
+#: `total_return` plutôt que recopié : une seconde liste divergerait.
+from app.services.total_return import MINOR_UNIT_CURRENCIES  # noqa: E402
+
+#: Correspondance sous-unité → unité principale. Sert uniquement à DIRE que
+#: l'écart de devise n'est pas un écart de change, jamais à convertir un
+#: montant : c'est le consommateur d'un prix qui divisera par 100, et la règle
+#: est déjà celle de `docs/pence-total-return.md`.
+MINOR_UNIT_PARENT: dict[str, str] = {
+    "GBp": "GBP",
+    "GBX": "GBP",
+    "ZAc": "ZAR",
+    "ILA": "ILS",
+}
+
+
+@dataclass
+class _Tally:
+    labels_missing: list[str] = field(default_factory=list)
+    zeros_ambiguous: list[str] = field(default_factory=list)
+
+
+def _to_float(value: Any) -> float | None:
+    """Float, ou `None` — un NaN pandas, une chaîne vide et un `None` sont un trou."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        out = float(value)
+    except (TypeError, ValueError):
+        return None
+    if out != out:  # NaN
+        return None
+    return out
+
+
+def _year_of(end: str) -> int | None:
+    """L'année vient de la date de FIN de période, comme côté XBRL."""
+    head = str(end)[:4]
+    return int(head) if head.isdigit() else None
+
+
+def _series_for(
+    statements: dict[str, dict[str, Any]], line: YfLine, tally: _Tally, name: str
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Série d'un concept, du plus récent au plus ancien. Vide si rien ne colle."""
+    rows = statements.get(line.statement) or {}
+    label_used: str | None = None
+    values: dict[str, Any] = {}
+    for label in line.labels:
+        candidate = rows.get(label)
+        if not isinstance(candidate, dict):
+            continue
+        kept = {
+            when: _to_float(raw)
+            for when, raw in candidate.items()
+            if _to_float(raw) is not None
+        }
+        if kept:
+            label_used = label
+            values = kept
+            break
+    if label_used is None:
+        if line.labels:
+            tally.labels_missing.append(name)
+        return [], None
+
+    out: list[dict[str, Any]] = []
+    for when, value in values.items():
+        year = _year_of(when)
+        if year is None:
+            continue
+        if line.flip:
+            value = -value
+        if value == 0 and line.note == "zero_may_be_undisclosed":
+            if name not in tally.zeros_ambiguous:
+                tally.zeros_ambiguous.append(name)
+        out.append(
+            {
+                "year": year,
+                "value": value,
+                "end": str(when)[:10],
+                # Yahoo ne date pas la publication et ne nomme pas le document.
+                # `null` plutôt qu'une invention : `/quality` lit `form` pour
+                # savoir s'il peut croiser un prix.
+                "filed": None,
+                "form": None,
+                "tag_used": label_used,
+                "taxonomy": YF_TAXONOMY,
+            }
+        )
+    # Un exercice par année : si Yahoo en sert deux (changement de clôture), on
+    # garde la fin la plus tardive — c'est l'exercice le plus récent de l'année.
+    best: dict[int, dict[str, Any]] = {}
+    for row in out:
+        held = best.get(row["year"])
+        if held is None or row["end"] > held["end"]:
+            best[row["year"]] = row
+    return sorted(best.values(), key=lambda r: r["year"], reverse=True), label_used
+
+
+def currency_basis(quote: str | None, reporting: str | None) -> dict[str, Any]:
+    """Comment la devise de cotation se rapporte à la devise de publication.
+
+    Quatre cas, et ils ne se traitent pas de la même façon en aval :
+
+    - `same` — rien à faire.
+    - `minor_unit` — MÊME devise, unité différente (GBp/GBP). Ce n'est pas un
+      change : un facteur 100 suffit, et il est nommé. Mesuré sur 13 cotations
+      du panel ; sans lui, tout multiple serait faux d'un facteur 100.
+    - `fx_needed` — deux devises distinctes. Il faudrait un taux DATÉ par
+      exercice, que ce module n'a pas et n'inventera pas. La paire est nommée
+      pour que l'appelant sache exactement ce qui manque.
+    - `unknown` — la source ne dit pas l'une des deux.
+    """
+    if not quote or not reporting:
+        return {"relation": "unknown", "factor": None, "fx_pair_needed": None}
+    if quote == reporting:
+        return {"relation": "same", "factor": 1, "fx_pair_needed": None}
+    parent = MINOR_UNIT_PARENT.get(quote)
+    if parent and parent == reporting:
+        return {"relation": "minor_unit", "factor": 100, "fx_pair_needed": None}
+    return {
+        "relation": "fx_needed",
+        "factor": None,
+        "fx_pair_needed": f"{quote}/{reporting}",
+    }
+
+
+def build_fundamentals_long(
+    income: dict[str, Any] | None,
+    balance: dict[str, Any] | None,
+    cashflow: dict[str, Any] | None,
+    info: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Payload `/fundamentals/long` depuis les trois états annuels de Yahoo.
+
+    Même forme que `xbrl_facts.extract_fundamentals`, plus quatre clés qui
+    disent la provenance et la devise : `source_kind`, `reporting_currency`,
+    `quote_currency`, `currency_basis`. Rend un payload VIDE (aucun concept
+    servi) plutôt que de lever : c'est l'appelant qui décide si le vide vaut un
+    404, comme partout ailleurs dans le dépôt.
+    """
+    statements = {
+        INCOME: income if isinstance(income, dict) else {},
+        BALANCE: balance if isinstance(balance, dict) else {},
+        CASHFLOW: cashflow if isinstance(cashflow, dict) else {},
+    }
+    meta = info if isinstance(info, dict) else {}
+    reporting = meta.get("financialCurrency") or None
+    quote = meta.get("currency") or None
+
+    tally = _Tally()
+    concepts: dict[str, Any] = {}
+    missing: list[str] = []
+    years: list[int] = []
+    no_yahoo_equivalent: list[str] = []
+
+    for name, concept in CONCEPTS.items():
+        line = YF_LINES.get(name)
+        if line is None or not line.labels:
+            no_yahoo_equivalent.append(name)
+            series: list[dict[str, Any]] = []
+        else:
+            series, _ = _series_for(statements, line, tally, name)
+        concepts[name] = {
+            "unit": unit_for(concept.kind, reporting),
+            "period_type": concept.period_type,
+            "series": series,
+        }
+        if series:
+            years.extend(row["year"] for row in series)
+        else:
+            missing.append(name)
+
+    notes: list[str] = []
+    if tally.zeros_ambiguous:
+        notes.append(
+            "Yahoo sert `0` là où un émetteur n'a rien publié : sur "
+            + ", ".join(sorted(tally.zeros_ambiguous))
+            + ", un zéro ne se distingue pas d'une ligne absente."
+        )
+    if no_yahoo_equivalent:
+        notes.append(
+            "Aucun équivalent retenu chez Yahoo pour "
+            + ", ".join(sorted(no_yahoo_equivalent))
+            + " — composantes que le dépôt interdit de reconstruire par somme."
+        )
+    depth = (max(years) - min(years) + 1) if years else 0
+    if depth and depth <= 6:
+        notes.append(
+            f"Profondeur de {depth} exercices : assez pour un ratio ou une "
+            "croissance, pas pour un percentile ni une bande de multiples."
+        )
+
+    return {
+        "entity_name": meta.get("longName") or meta.get("shortName"),
+        "cik": None,
+        "taxonomy": YF_TAXONOMY,
+        "taxonomies_used": [YF_TAXONOMY],
+        "shape_version": SHAPE_VERSION,
+        "currency": reporting,
+        "source_kind": SOURCE_KIND,
+        "reporting_currency": reporting,
+        "quote_currency": quote,
+        "currency_basis": currency_basis(quote, reporting),
+        "concepts": concepts,
+        "coverage": {
+            "concepts_requested": len(CONCEPTS),
+            "concepts_with_data": len(CONCEPTS) - len(missing),
+            "missing_concepts": missing,
+            "years_min": min(years) if years else None,
+            "years_max": max(years) if years else None,
+            "depth": depth,
+            # Les deux compteurs d'écarts d'`xbrl_facts` n'ont pas d'objet ici :
+            # Yahoo ne sert qu'une devise et qu'une unité par état. Servis à
+            # zéro plutôt qu'absents, pour que la forme reste la même.
+            "unit_mismatched": 0,
+            "currency_mismatched": 0,
+            "other_currencies": [],
+            "notes": notes,
+        },
+    }
+
+
+def has_series(payload: dict[str, Any] | None) -> bool:
+    """Vrai si au moins un concept porte un point. Sert à trancher le 404."""
+    concepts = ((payload or {}).get("concepts") or {}).values()
+    return any((block or {}).get("series") for block in concepts)

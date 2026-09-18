@@ -42,9 +42,14 @@ EMPTY_ON_UNKNOWN_TOOLS = {
 }
 
 # Les familles adossées à EDGAR, au 13F ou à FINRA : 404 `out_of_coverage`.
+#
+# `ticker_fundamentals_long` et `ticker_quality` en sont SORTIES le 2026-09-18 :
+# elles y étaient parce que leur seule source était la SEC, et les états
+# normalisés de Yahoo leur en donnent une seconde (mesurée sur 31 cotations
+# locales, `docs/phase0/non-us-coverage.md`). Les treize restantes ne sortent
+# PAS pour la même raison — la SEC est la source pour huit d'entre elles, la
+# profondeur manque pour cinq — et `docs/non-us-coverage.md` tient le tableau.
 US_ONLY_TOOLS = {
-    "ticker_fundamentals_long",
-    "ticker_quality",
     "ticker_insiders",
     "ticker_holders",
     "ticker_ownership_filings",
@@ -52,18 +57,20 @@ US_ONLY_TOOLS = {
     "ticker_short_interest",
     "ticker_filings",
     "ticker_filings_search",
-    # Coût du capital et DCF : ils ne lisent rien d'autre que le payload de
-    # `/fundamentals/long`, donc ils héritent de sa gate — c'est la même raison
-    # qui a fait entrer `ticker_quality` dans cette liste.
+    # Coût du capital, DCF et les trois familles « cher ou pas cher » : elles
+    # lisent le payload de `/fundamentals/long`, qui répond désormais hors US,
+    # et restent pourtant fermées — sur une MESURE, plus par héritage. Une
+    # bande, un percentile ou un DCF demandent dix exercices et un nombre
+    # d'actions daté de son dépôt ; la source hors SEC sert 4 à 5 exercices et
+    # ne date aucune publication. Leur `detail` ne dit donc plus « la SEC ne
+    # couvre pas ce titre », qui serait faux.
     "ticker_cost_of_capital",
     "ticker_dcf",
-    # Les trois familles « cher ou pas cher » : elles ne lisent rien d'autre
-    # que le payload de `/fundamentals/long` et héritent donc de sa gate.
     "ticker_shareholder_returns",
     "ticker_valuation_bands",
     "ticker_relative_valuation",
-    # Dixième : les alertes de dépôt lisent le même index `submissions`, donc
-    # héritent de la même gate. Comme `ticker_filings`, un symbole inexistant
+    # Les alertes de dépôt lisent l'index `submissions` de la SEC, donc la
+    # gate y est définitive et sa raison exacte. Comme `ticker_filings`, un symbole inexistant
     # y sort en 404 FRANC (`TickerNotFoundError` sur la résolution du CIK), pas
     # en 200 avec `data` vide.
     "ticker_filing_alerts",

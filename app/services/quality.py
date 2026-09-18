@@ -143,6 +143,83 @@ async def load_issuer(symbol: str, edgar: Any) -> dict[str, Any]:
     return {"sic": sic, "sic_description": (submissions or {}).get("sicDescription") or None}
 
 
+#: Clé de cache du chemin SANS la SEC. Volontairement DISTINCTE de `quality` :
+#: le payload n'est pas le même (pas de SIC, pas de Z d'origine, 4-5 exercices),
+#: et deux sources sous une même clé feraient servir l'un pour l'autre selon
+#: qui a chauffé l'entrée le premier.
+QUALITY_YF_CACHE_VERSION = "v1"
+
+
+def market_block_without_sec(fundamentals: dict[str, Any]) -> dict[str, Any]:
+    """Bloc de marché du chemin yfinance — AUCUN appel, et c'est mesuré.
+
+    Le seul consommateur d'un prix dans `/quality` est l'Altman Z d'ORIGINE, et
+    il exige en première condition le code SIC de la SEC : c'est la population
+    d'estimation de 1968, et un émetteur sans dépôt SEC n'a pas de SIC. Charger
+    une série de clôtures serait donc payer un appel pour un score qui sortira
+    `null` de toute façon — la même économie que le bilan non classé, qui
+    faisait charger 46 ans de cours à JPM pour rien.
+
+    Ce que le bloc porte quand même, et qui vaut le détour : `share_basis`. La
+    source retraite les nombres d'actions dans la base de splits du JOUR
+    (mesuré sur NVDA), donc le critère « n'a pas émis d'actions » du Piotroski
+    est calculable sans plan de splits — là où, sans cette déclaration, il
+    sortait refusé au motif d'un *ratio ADR inconnu*, faux pour une cotation
+    locale.
+    """
+    return {
+        "status": "not_requested",
+        "reason": "altman_z_requires_a_sec_sic_code",
+        "source": PRICE_SOURCE,
+        "share_basis": quality_scores.CURRENT_SPLIT_SHARE_BASIS,
+        "quote_currency": (fundamentals or {}).get("quote_currency"),
+        "reporting_currency": (fundamentals or {}).get("reporting_currency"),
+        "currency_basis": (fundamentals or {}).get("currency_basis"),
+    }
+
+
+async def get_quality_without_sec(
+    symbol: str,
+    yfsvc: Any,
+    years: int | None = None,
+) -> dict[str, Any]:
+    """Payload `/quality` d'une cotation sans dépôt SEC, caché 24 h.
+
+    Huit familles de scores sur neuf sont servies (DuPont 3 et 5, ROIC,
+    Piotroski, Altman Z″, Beneish, accruals de Sloan sous leurs deux formes) ;
+    seul le Z d'ORIGINE sort `null`, faute de code SIC. La profondeur est celle
+    de la source — 4 à 5 exercices — et elle est dans `coverage`.
+
+    Le TTL est celui du chemin SEC (24 h) : les états yfinance sont eux-mêmes
+    cachés 7 jours, et deux caches qui se superposent MULTIPLIENT leurs retards.
+    """
+    cache: Cache = yfsvc.cache
+    key = Cache.build_key("quality_yf", symbol.upper(), QUALITY_YF_CACHE_VERSION)
+    payload = await cache.get(key)
+    if payload is None:
+        fundamentals = await yfsvc.get_fundamentals_long(symbol)
+        payload = quality_scores.compute_quality(
+            fundamentals,
+            market_block_without_sec(fundamentals),
+            {"sic": None, "sic_description": None},
+        )
+        payload["source_kind"] = fundamentals.get("source_kind")
+        payload["reporting_currency"] = fundamentals.get("reporting_currency")
+        payload["quote_currency"] = fundamentals.get("quote_currency")
+        payload["currency_basis"] = fundamentals.get("currency_basis")
+        payload["fundamentals_coverage"] = fundamentals.get("coverage")
+        payload["computed_at"] = date.today().isoformat()
+        await cache.set(key, payload, CACHE_TTL["quality"])
+    if years is not None:
+        served = payload["years"][: max(years, 0)]
+        payload = {
+            **payload,
+            "years": served,
+            "coverage": {**payload["coverage"], "years_served": len(served)},
+        }
+    return payload
+
+
 async def get_quality(
     symbol: str,
     edgar: Any,

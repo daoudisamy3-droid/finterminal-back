@@ -503,12 +503,18 @@ def test_the_refusal_body_is_flat_and_never_says_out_of_coverage():
         assert body["error"] != "out_of_coverage"
 
 
-def test_a_non_us_ticker_still_gets_out_of_coverage_before_any_fetch():
-    """La regex passe avant : un refus d'entité sur `AIXA.DE` voudrait dire
-    qu'on est allé chercher ses companyfacts, ce qui n'arrive jamais."""
+def test_a_non_us_ticker_never_reaches_the_entity_refusal():
+    """Le refus d'entité muette est un verdict sur des COMPANYFACTS.
+
+    `AIXA.DE` n'a pas de CIK et ne va donc jamais les chercher : depuis le
+    2026-09-18 elle est routée vers les états normalisés de Yahoo, et ce qui
+    compte ici est qu'elle ne reçoive JAMAIS `entity_without_xbrl_facts` — une
+    étiquette qui affirmerait qu'on a lu ses dépôts SEC et qu'ils sont vides.
+    """
     with _client() as client:
-        body = client.get("/api/v1/ticker/AIXA.DE/fundamentals/long").json()
-        assert body["error"] == "out_of_coverage"
+        response = client.get("/api/v1/ticker/AIXA.DE/fundamentals/long")
+        body = response.json()
+        assert body.get("error") != "entity_without_xbrl_facts"
 
 
 def test_the_forms_present_name_the_three_measured_causes():

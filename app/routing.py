@@ -191,8 +191,25 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "quote": ["yfinance", "twelvedata"],
     "ohlcv": ["yfinance", "twelvedata"],
     "fundamentals": ["yfinance"],
-    "fundamentals_long": [],
-    "quality": [],
+    # SORTIES DE LA GATE US LE 2026-09-18, SUR MESURE.
+    #
+    # Ces deux familles étaient vides parce que leur seule source était la SEC.
+    # Mesuré sur 31 cotations locales (Europe, Royaume-Uni, Japon, Canada,
+    # Asie, Afrique du Sud, Brésil) : yfinance sert les TROIS états annuels sur
+    # 31/31, la devise de publication sur 31/31, et 4 à 5 exercices — assez
+    # pour les 37 concepts de `/fundamentals/long` et pour huit des neuf
+    # familles de scores de `/quality`.
+    #
+    # Ce qui ne sort PAS de la gate avec elles, et la raison n'est pas la même
+    # partout : `filings`, `filings/search`, `filing_alerts`, `ownership_filings`
+    # et `governance` LISENT la SEC (index `submissions`, `efts`, DEF 14A) —
+    # aucune source de repli n'existe ; `holders` lit les jeux 13F, qui ne
+    # listent que des positions déclarées aux États-Unis ; `insiders` lit les
+    # Form 4, dont les émetteurs privés étrangers sont EXEMPTÉS (mesuré : 7 des
+    # 15 lignes américaines du panel rendent 200 avec une liste vide).
+    # `docs/non-us-coverage.md` tient le tableau, famille par famille.
+    "fundamentals_long": ["yfinance"],
+    "quality": ["yfinance"],
     "ratios": ["yfinance"],
     # yfinance seul hors US. Ce commentaire disait « yfinance n'en publie tout
     # simplement pas » : c'était vrai de l'accesseur alors branché

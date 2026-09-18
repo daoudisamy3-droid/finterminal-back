@@ -981,6 +981,18 @@ def register(server: FastMCP) -> None:
         ~6 900 émetteurs US vivants. Appeler `screener_options` d'abord pour
         connaître les valeurs acceptées des filtres catégoriels.
 
+        DEUX UNIVERS DANS UN SEUL OUTIL, ET C'EST MESURÉ. Les filtres
+        CATÉGORIELS couvrent le monde : `country="all"` avec `mic="all"` rend
+        **102 268 lignes, 117 pays, 84 places** (Tokyo, Paris, Londres, São
+        Paulo…). Les bornes FINANCIÈRES ne couvrent que les déposants SEC : la
+        même requête avec `min_roe=15` rend **1 064 lignes, toutes cotées aux
+        États-Unis**, aucune à suffixe de place. `country` est le pays du
+        SIÈGE, pas celui de la cotation — `country="Japan"` plus `min_roe=15`
+        rend 9 lignes, et les neuf cotent à New York. Le bloc
+        `financial_filters` de la réponse nomme les bornes appliquées et cet
+        univers. Pour un ratio ou un score sur une cotation hors US, passer
+        par `ticker_fundamentals_long` ou `ticker_quality`, qui y répondent.
+
         UN FILTRE FINANCIER ACTIF EXCLUT LES ÉMETTEURS SANS LA MÉTRIQUE, par
         construction : en SQL, `roe > 15` ne matche jamais `NULL` — trois
         valeurs logiques, et `NULL > 15` vaut `UNKNOWN`. C'est voulu : demander

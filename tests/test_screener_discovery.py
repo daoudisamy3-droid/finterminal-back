@@ -438,3 +438,49 @@ def test_the_list_view_serves_the_amount_next_to_the_category():
     assert {"shares_outstanding", "shares_basis", "shares_as_of"} <= labels
     # `piotroski_criteria_evaluated` accompagne toujours le score.
     assert {"piotroski", "piotroski_criteria_evaluated"} <= labels
+
+
+# ---------------------------------------------------------------------------
+# L'univers des BORNES FINANCIÈRES n'est pas celui des filtres catégoriels
+# ---------------------------------------------------------------------------
+
+
+def test_the_financial_filter_universe_is_named_only_when_a_bound_is_active():
+    """Un zéro hors US venait d'un univers, pas d'un seuil — et rien ne le disait.
+
+    Mesuré le 2026-09-18 en base réelle : `country=all&mic=all` rend 102 268
+    lignes et 117 pays ; la MÊME requête avec `min_roe=15` en rend 1 064, dont
+    aucune à suffixe de place (MIC : BATS, XASE, XNAS, XNYS seulement).
+    `country=Japan&mic=all&min_roe=15` rend 9 lignes, et les neuf cotent à New
+    York. Un appelant sans cet avertissement conclut « aucune société
+    japonaise ne franchit ce seuil » : c'est faux, elles n'entrent simplement
+    pas dans `financial_metrics`.
+
+    La note est ABSENTE sans borne active : sur une découverte purement
+    catégorielle, la jointure ne retire rien et l'avertissement serait du bruit
+    sur chaque réponse.
+    """
+    assert route.financial_filters_coverage([]) == {
+        "applied": [],
+        "universe": route.FINANCIAL_FILTERS_UNIVERSE,
+        "note": None,
+    }
+    active = route.financial_filters_coverage(["min_roe"])
+    assert active["applied"] == ["min_roe"]
+    assert active["note"] == route.FINANCIAL_FILTERS_NOTE
+    # La note DIT l'univers et DIT où aller pour un ratio hors US : un
+    # avertissement qui ne donne pas la sortie ne laisse que le renoncement.
+    assert "SEC" in active["note"]
+    assert "fundamentals/long" in active["note"]
+
+
+def test_the_coverage_block_is_part_of_the_served_contract():
+    """Le champ est dans le modèle de réponse, pas seulement dans un helper.
+
+    `/screener` est l'une des trois seules opérations de l'OpenAPI à porter un
+    modèle Pydantic exploitable : un bloc servi hors modèle serait invisible
+    pour tout consommateur qui lit le schéma.
+    """
+    from app.models.universe import ScreenerResponse
+
+    assert "financial_filters" in ScreenerResponse.model_fields

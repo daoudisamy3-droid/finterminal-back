@@ -101,6 +101,28 @@ PRICE_MAX_GAP_DAYS = 7
 # companyfacts, donc prix × actions n'a pas de sens.
 DOMESTIC_ANNUAL_FORMS = frozenset({"10-K", "10-K/A", "10-KT", "10-KT/A"})
 
+# Base de splits du nombre d'actions servi par les séries, déclarée par le BLOC
+# DE MARCHÉ et non devinée ici. Deux valeurs, et l'écart entre elles est
+# exactement le piège des splits rencontré trois fois dans le dépôt :
+#
+# - `filing_dated` (défaut, chemin XBRL) — le nombre d'actions est dans la base
+#   de son DÉPÔT, la clôture est rétro-ajustée jusqu'à aujourd'hui, donc le
+#   prix doit être remultiplié par les splits postérieurs au dépôt.
+# - `current_split_base` (chemin yfinance) — tous les exercices sont DÉJÀ dans
+#   la base du jour. Mesuré le 2026-09-18 : Yahoo sert `Ordinary Shares Number`
+#   à **24 640 M** pour l'exercice NVDA clos le 2024-01-31, alors que le 10-K en
+#   déclarait 2 464 M — la source a retraité le 10:1 de juin 2024. Comparer deux
+#   exercices n'y demande donc aucun facteur de split.
+#
+# Un seul critère lit cette déclaration : « n'a pas émis d'actions » du
+# Piotroski, qui compare deux exercices. Sans elle, une cotation locale comme
+# `ASML.AS` se voyait refuser le critère au motif d'un `ratio ADR inconnu` —
+# une justification FAUSSE, puisqu'`ASML.AS` n'est pas un certificat américain.
+# La clé est ABSENTE du bloc de marché côté XBRL : le comportement d'origine est
+# donc inchangé au bit près, et un test le verrouille.
+FILING_DATED_SHARE_BASIS = "filing_dated"
+CURRENT_SPLIT_SHARE_BASIS = "current_split_base"
+
 REFERENCES = {
     "dupont": "Soliman (2008) ; décomposition classique ROE = marge × rotation × levier",
     "roic": "Koller, Goedhart & Wessels, Valuation (McKinsey), NOPAT / capital investi",
@@ -481,6 +503,7 @@ def piotroski(
     year: int,
     classified: bool,
     splits: list[tuple[date, Decimal]] | None,
+    share_basis: str | None = None,
 ) -> dict[str, Any]:
     """F-score de Piotroski (2000) : neuf critères, chacun servi à part.
 
@@ -602,6 +625,16 @@ def piotroski(
             return None, None, None
         p_now = series.point("shares_outstanding_end", year)
         p_before = series.point("shares_outstanding_end", year - 1)
+        if share_basis == CURRENT_SPLIT_SHARE_BASIS:
+            # Les deux nombres sont déjà dans la base du jour : la source les a
+            # retraités elle-même (cf. `CURRENT_SPLIT_SHARE_BASIS`). Aucun
+            # facteur, et surtout AUCUN refus — invoquer ici un ratio ADR
+            # inconnu serait faux pour une cotation locale comme `ASML.AS`.
+            adjusted_before = before
+            if adjusted_before <= 0:
+                return None, None, "non_positive_shares"
+            value = now / adjusted_before - 1
+            return value, now <= adjusted_before, None
         forms = {str(p_now.get("form") or ""), str(p_before.get("form") or "")}
         # Les deux points viennent en général de DEUX rapports différents
         # (l'exercice t-1 est repris en comparatif du rapport t, l'exercice t
@@ -1070,7 +1103,9 @@ def compute_quality(
             "fiscal_period_end": period_end,
             "dupont": dupont(series, year, classified),
             "roic": roic(series, year, classified),
-            "piotroski": piotroski(series, year, classified, splits),
+            "piotroski": piotroski(
+                series, year, classified, splits, market.get("share_basis")
+            ),
             "altman": altman(series, year, classified, period_end, market, currency, sic),
             "beneish": beneish(series, year, classified),
             "sloan": sloan(series, year, classified),

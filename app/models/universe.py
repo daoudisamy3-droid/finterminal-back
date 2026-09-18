@@ -240,6 +240,13 @@ class ScreenerResponse(BaseModel):
     quality_snapshot_date: date | None = None
     classification_snapshot_date: date | None = None
     insider_snapshot_date: date | None = None
+    # L'UNIVERS DES BORNES FINANCIÈRES N'EST PAS CELUI DES FILTRES
+    # CATÉGORIELS, et sans ce bloc la différence est invisible. Mesuré le
+    # 2026-09-18 : `country=all&mic=all` rend 102 268 lignes, la même requête
+    # avec `min_roe=15` en rend 1 064 — toutes américaines, parce que les
+    # métriques viennent des companyfacts SEC. Détail et raison :
+    # `app/routes/screener.financial_filters_coverage`.
+    financial_filters: dict[str, Any] | None = None
 
 
 class MetricBounds(BaseModel):

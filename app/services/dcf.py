@@ -1,0 +1,1624 @@
+"""Coût du capital et DCF — logique PURE, aucun réseau, aucun cache.
+
+Le fetch et le cache vivent dans `app/services/valuation.py`, exactement comme
+`quality_scores` / `quality`. Aucune série n'est recalculée ici : les entrées
+comptables sont celles de `EDGARService.get_fundamentals_long`, le bêta est
+celui de `risk_metrics` (PR #102), les taux sont ceux de la macro déjà servie.
+
+Trois règles commandent la conception, et elles sont dans cet ordre
+-------------------------------------------------------------------
+
+1. **La prime de risque actions est une HYPOTHÈSE, jamais une mesure.** Elle
+   est servie avec sa valeur, sa date, son auteur et sa méthode, et l'appelant
+   peut la surcharger. Elle vit dans `EQUITY_RISK_PREMIUM`, constante datée et
+   sourcée, dont la procédure de mise à jour est un script
+   (`scripts/measure_equity_risk_premium.py`). Ne JAMAIS servir une prime sans
+   sa provenance.
+
+2. **Toute valeur est servie avec sa sensibilité** : la grille 3×3 de
+   `sensitivity_grid` dit ce que deviennent le WACC, la croissance implicite
+   et la valeur par action à ±1 point de prime et ±1 point de croissance
+   perpétuelle. Un lecteur voit immédiatement si la conclusion tient ou si
+   elle tient à l'hypothèse.
+
+3. **Le DCF inversé passe devant.** Il n'affirme aucune valeur : il dit quelle
+   croissance le cours actuel suppose, et la compare à la croissance
+   réellement observée. Le DCF direct vient en second, avec trois scénarios
+   dont les hypothèses sont servies et modifiables.
+
+Ce que ce module ne fait pas
+----------------------------
+
+- **Aucun verdict, aucune recommandation.** Le vocabulaire est descriptif,
+  comme `/quality` : un test verrouille l'absence des mots de recommandation
+  dans le payload (`tests/test_dcf.py`).
+- **Aucune conversion de change.** La valeur par action exige que la devise de
+  cotation soit la devise de présentation, et un déposant domestique (10-K) —
+  les deux mêmes conditions que l'Altman Z d'origine, pour les deux mêmes
+  raisons (un 20-F cote en ADR, dont le ratio n'est pas dans les
+  companyfacts).
+- **Aucune variation de besoin en fonds de roulement.** `accounts_payable`
+  n'est pas dans les 35 concepts d'`xbrl_facts` : calculer ΔBFR sur les seuls
+  créances + stocks servirait un nombre à sens unique qui ressemblerait à un
+  ΔBFR complet. Le poste est `null` avec sa raison, et le sens du biais est
+  dit (cf. `WORKING_CAPITAL_NOTE`).
+- **Aucun chiffre pour un bilan non classé.** Banques et assureurs :
+  `not_applicable`, même constante et même raison que `/quality`. Il n'y a pas
+  de résultat opérationnel au sens GAAP chez eux, donc pas de FCFF.
+
+Précision numérique
+-------------------
+Les montants sont lus en `Decimal` (les séries XBRL le sont) puis convertis en
+`float` dès l'entrée du calcul : une actualisation est une suite de puissances
+et de divisions, pas une addition de centimes. La bissection de la croissance
+implicite reprend le motif d'`app/services/xirr.py` — vingt lignes de stdlib,
+aucune dépendance de plus.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+from app.services import quality_scores as qs
+from app.services.financial_metrics import period_end_of
+from app.services.quality_scores import (
+    COMPUTED,
+    DOMESTIC_ANNUAL_FORMS,
+    MISSING_INPUTS,
+    NOT_APPLICABLE,
+    TAX_RATE_CAP,
+    TAX_RATE_FLOOR,
+    UNCLASSIFIED,
+    UNDEFINED,
+    resolve_current_debt,
+)
+
+logger = logging.getLogger(__name__)
+
+# Version de FORME du payload, dans la clé de cache (cf. `valuation.py`).
+DCF_SHAPE_VERSION = "v1"
+
+# Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
+# avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
+# prime de risque et la croissance perpétuelle sont des hypothèses, et les
+# ranger sous `computed` les ferait passer pour des mesures.
+ASSUMPTION = "assumption"
+
+FORMULA_DOC = "docs/reverse-dcf-wacc.md"
+
+
+# ---------------------------------------------------------------------------
+# 1. La prime de risque actions — une hypothèse, datée et sourcée
+# ---------------------------------------------------------------------------
+
+# Prime de risque actions IMPLICITE du S&P 500, publiée mensuellement et
+# gratuitement par Aswath Damodaran (NYU Stern).
+#
+# POURQUOI UNE CONSTANTE ET PAS UN APPEL : le fichier officiel a été mesuré
+# récupérable ET parsable le 2026-09-18 (HTTP 200, 47 357 octets, feuille
+# « Last 12 months data », dernière ligne 2026-09-01 → 4,09 %). Le choix de la
+# figer n'est donc pas un renoncement faute de source, et il est argumenté
+# dans `docs/reverse-dcf-wacc.md` §2 :
+#
+#   - un classeur binaire dont la mise en page n'est pas un contrat : une
+#     colonne déplacée ferait servir un nombre faux sans rien casser ;
+#   - une quatrième autorité extérieure à joindre en séance, avec le budget de
+#     débit et la politique de panne que le dépôt exige de chacune, pour un
+#     nombre qui bouge de quelques points de base par MOIS ;
+#   - une panne de `stern.nyu.edu` rendrait le WACC indisponible, donc il
+#     faudrait de toute façon une constante de repli — autant n'en avoir
+#     qu'une, et qu'elle soit lisible.
+#
+# MISE À JOUR : `python -m scripts.measure_equity_risk_premium` relit le
+# fichier officiel et imprime le bloc à recopier ici. À faire quand
+# `age_days` servi dans le payload dépasse `ERP_STALE_AFTER_DAYS` — le payload
+# le dit lui-même (`stale: true`), personne n'a à s'en souvenir.
+EQUITY_RISK_PREMIUM: dict[str, Any] = {
+    "value": 0.0409,
+    "as_of": "2026-09-01",
+    "author": "Aswath Damodaran (NYU Stern)",
+    "method": (
+        "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise "
+        "le niveau de l'indice et la valeur actuelle des flux attendus "
+        "(dividendes et rachats), moins le rendement du Trésor US à 10 ans. "
+        "Publiée au premier de chaque mois."
+    ),
+    "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
+    "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+    "measured_on": "2026-09-18",
+    "update_procedure": "python -m scripts.measure_equity_risk_premium",
+    # Contexte de la mesure, servi pour que la prime soit relisible sans
+    # rouvrir le fichier : indice et taux 10 ans du même mois.
+    "context": {"sp500_level": 7686.0, "us_treasury_10y": 0.0475},
+}
+
+# Au-delà, le payload sert `stale: true`. 45 jours : la publication est
+# mensuelle, donc 31 jours suffiraient en théorie ; deux semaines de marge
+# évitent de crier au périmé le 2 du mois parce que le fichier n'est pas
+# encore à jour.
+ERP_STALE_AFTER_DAYS = 45
+
+# Bornes de surcharge de la prime par l'appelant. Larges à dessein : ce n'est
+# pas à nous de dire quelle prime est raisonnable, seulement de refuser ce qui
+# n'est pas une prime (un négatif, ou un nombre écrit en points au lieu d'une
+# fraction).
+ERP_MIN = 0.0
+ERP_MAX = 0.20
+
+
+# ---------------------------------------------------------------------------
+# 2. Taux sans risque — un par devise de COMPTES, nommé et daté
+# ---------------------------------------------------------------------------
+
+# Le taux sans risque suit la devise des FLUX qu'on actualise, c'est-à-dire la
+# devise de présentation des comptes (`fundamentals.currency`), jamais celle
+# de la place de cotation : actualiser des euros à un taux américain ferait
+# porter au modèle un écart de taux d'intérêt qui n'a rien à voir avec
+# l'entreprise.
+#
+# USD -> DGS10, le 10 ans du Trésor US, quotidien.
+# EUR -> le 10 ans SOUVERAIN ALLEMAND (Bund). Deux raisons, dans cet ordre :
+#   1. la zone euro n'a pas d'émetteur souverain unique. L'agrégat zone euro
+#      (`IRLTLT01EZM156N`) est une MOYENNE d'émetteurs de qualités de crédit
+#      différentes : il porte le spread italien et le spread grec. Ce n'est
+#      pas un taux sans risque, c'est un mélange ;
+#   2. mesuré le 2026-09-18 sur l'export public FRED : l'agrégat zone euro
+#      s'arrête à 2026-01, la série allemande va jusqu'à 2026-08. La série
+#      doctrinalement juste est aussi la plus fraîche.
+#
+# Le €STR n'est PAS candidat, et c'est une question de maturité, pas de
+# qualité : `/portfolio/performance` s'en sert pour un excès de rendement
+# QUOTIDIEN, où un taux au jour le jour est exactement le bon instrument. Un
+# DCF actualise des flux sur dix ans et une perpétuité — un taux overnight y
+# serait un contresens.
+#
+# Toute autre devise de présentation -> `null` + raison. Pas de repli sur le
+# dollar : un taux emprunté à une autre devise est un chiffre faux qui ne se
+# voit pas.
+RISK_FREE_BY_CURRENCY: dict[str, dict[str, str]] = {
+    "USD": {
+        "series_id": "DGS10",
+        "label": "Rendement du Trésor US à 10 ans (maturité constante)",
+        "provider": "fred",
+        "frequency": "daily",
+    },
+    "EUR": {
+        "series_id": "IRLTLT01DEM156N",
+        "label": (
+            "Rendement souverain allemand à 10 ans (Bund, taux long terme OCDE, "
+            "moyenne mensuelle)"
+        ),
+        "provider": "fred",
+        "frequency": "monthly",
+    },
+}
+
+# Références de marché du coût de la dette, servies À CÔTÉ du taux effectif —
+# jamais à sa place. Ce sont des rendements d'indices d'obligations notées, pas
+# le coût de la dette de l'émetteur.
+COST_OF_DEBT_REFERENCES: dict[str, dict[str, str]] = {
+    "moodys_baa": {
+        "series_id": "DBAA",
+        "label": "Rendement des obligations Moody's Baa (investment grade bas)",
+        "provider": "fred",
+    },
+    "moodys_aaa": {
+        "series_id": "DAAA",
+        "label": "Rendement des obligations Moody's Aaa (meilleure signature)",
+        "provider": "fred",
+    },
+}
+
+
+# ---------------------------------------------------------------------------
+# 3. Paramètres du modèle
+# ---------------------------------------------------------------------------
+
+# Périodes explicites autorisées. Deux valeurs et pas un intervalle : 5 et 10
+# ans sont les deux conventions lues dans la littérature, et le choix est
+# SERVI dans `params.horizon_years`. Un 7 ans silencieux ne se comparerait à
+# rien.
+HORIZONS_ALLOWED: tuple[int, ...] = (5, 10)
+HORIZON_DEFAULT = 10
+
+# Croissance perpétuelle par défaut : 2 %, la cible d'inflation longue de la
+# Fed et de la BCE. C'est une HYPOTHÈSE, servie comme telle et surchargeable.
+# Elle est PLAFONNÉE par le taux sans risque servi : une société ne peut pas
+# croître à perpétuité plus vite que l'économie dont le taux souverain long
+# est le meilleur proxy disponible — sinon elle finit par la dépasser. Le
+# plafonnement se VOIT (`terminal_growth.capped_by_risk_free`).
+TERMINAL_GROWTH_DEFAULT = 0.02
+TERMINAL_GROWTH_MIN = -0.02
+
+# Bornes de la bissection sur la croissance implicite. −50 % à +100 % par an
+# sur toute la période explicite : au-delà, ce n'est plus une croissance, et
+# on sert `null` avec sa raison plutôt qu'une borne déguisée en résultat.
+IMPLIED_GROWTH_MIN = -0.50
+IMPLIED_GROWTH_MAX = 1.00
+BISECTION_ITERATIONS = 200
+BISECTION_TOLERANCE = 1e-10
+
+# Écarts des trois scénarios du DCF direct, en points de pourcentage. Servis
+# dans `assumption_rules` : un scénario dont on ne sait pas comment il a été
+# fabriqué n'est pas un scénario, c'est un chiffre.
+SCENARIO_GROWTH_SPREAD_PP = 3.0
+SCENARIO_MARGIN_SPREAD_PP = 2.0
+SCENARIO_CAPEX_SPREAD_PP = 1.0
+
+# Pas de la grille de sensibilité : ±1 point de prime de risque et ±1 point de
+# croissance perpétuelle (règle 2).
+SENSITIVITY_STEP_PP = 1.0
+
+# Horizons de croissance passée comparés à la croissance implicite.
+HISTORY_HORIZONS_YEARS: tuple[int, ...] = (3, 5, 10)
+
+WORKING_CAPITAL_NOTE = (
+    "Variation du besoin en fonds de roulement NON calculée : `accounts_payable` "
+    "n'est pas dans les 35 concepts d'`xbrl_facts`, et un ΔBFR bâti sur les "
+    "seules créances et les seuls stocks serait à sens unique — il compterait "
+    "l'emploi de trésorerie sans la ressource qui le finance. Conséquence sur le "
+    "sens du biais : pour une société en croissance dont le BFR augmente, exclure "
+    "le ΔBFR SURESTIME le flux libre, donc surestime la valeur du DCF direct et "
+    "SOUS-ESTIME la croissance implicite du DCF inversé ; pour une société "
+    "financée par son poste fournisseurs, le biais est inverse."
+)
+
+# Avertissement servi dans les deux payloads. Il est écrit SANS aucun mot du
+# vocabulaire de la recommandation, et un test le verrouille sur l'ensemble du
+# payload sérialisé (`tests/test_dcf.py`). Même doctrine que le `notice` de
+# `/quality` : on sert la position, l'appelant décide.
+NOTICE = (
+    "Modèle sous hypothèses SERVIES. Le DCF inversé n'affirme aucune valeur : "
+    "il dit quelle croissance le cours actuel suppose, aux hypothèses affichées. "
+    "Le DCF direct affiche trois jeux d'hypothèses et ce qu'ils donnent. Lire "
+    "`sensitivity` avant toute lecture du résultat : un chiffre qui change de "
+    "sens à ±1 point de prime de risque dépend de l'hypothèse, pas de la "
+    "société. Aucune conclusion d'investissement n'en est tirée ici."
+)
+
+REASON_UNCLASSIFIED = UNCLASSIFIED
+REASON_NO_RISK_FREE = "risk_free_rate_unavailable_for_currency"
+REASON_NO_BETA = "beta_unavailable"
+REASON_NO_INTEREST = "interest_expense_not_reported"
+REASON_NO_DEBT = "debt_not_reported"
+REASON_ZERO_DEBT = "no_interest_bearing_debt_reported"
+REASON_NO_TAX = "tax_rate_undefined_non_positive_pretax_income"
+REASON_NO_SHARES = "share_count_unavailable"
+REASON_NO_PRICE = "price_unavailable"
+REASON_CURRENCY = "quote_currency_differs_from_presentation_currency"
+REASON_ADR = "foreign_private_issuer_adr_ratio_unknown"
+REASON_NEGATIVE_FCFF = "non_positive_base_free_cash_flow"
+REASON_G_OVER_WACC = "terminal_growth_at_or_above_wacc"
+REASON_OUT_OF_BRACKET = "implied_growth_outside_search_bracket"
+REASON_NO_WACC = "wacc_unavailable"
+
+
+# ---------------------------------------------------------------------------
+# Petits utilitaires
+# ---------------------------------------------------------------------------
+
+
+def _f(value: Any) -> float | None:
+    """`float` ou `None`. Ne lève jamais : une série peut porter n'importe quoi."""
+    if value is None:
+        return None
+    try:
+        out = float(value)
+    except (TypeError, ValueError):
+        return None
+    return out if out == out else None  # NaN -> None
+
+
+def _round(value: float | None, digits: int = 6) -> float | None:
+    return None if value is None else round(value, digits)
+
+
+def term(
+    value: float | None,
+    *,
+    status: str | None = None,
+    reason: str | None = None,
+    **extra: Any,
+) -> dict[str, Any]:
+    """Un terme servi : sa valeur, son statut, sa raison d'absence, son origine.
+
+    Même contrat de lecture que `/quality` : **`status` se lit AVANT `value`**,
+    et `null` n'est jamais zéro.
+    """
+    if status is None:
+        status = COMPUTED if value is not None else MISSING_INPUTS
+    out: dict[str, Any] = {"value": value, "status": status, "reason": reason}
+    out.update(extra)
+    return out
+
+
+def cagr(first: float | None, last: float | None, years: int) -> float | None:
+    """Croissance annuelle composée, `None` si elle n'est pas définie.
+
+    Une base négative ou nulle ne donne pas de CAGR : `(-3 -> 5)` n'a pas de
+    taux réel, et servir une racine de nombre négatif serait fabriquer un
+    chiffre. Un point d'arrivée négatif non plus.
+    """
+    if first is None or last is None or years <= 0:
+        return None
+    if first <= 0 or last <= 0:
+        return None
+    return (last / first) ** (1.0 / years) - 1.0
+
+
+# ---------------------------------------------------------------------------
+# Lecture des entrées comptables
+# ---------------------------------------------------------------------------
+
+
+def total_debt(series: qs._Series, year: int) -> tuple[float | None, dict[str, Any]]:
+    """Dette financière totale d'un exercice = long terme + courante.
+
+    **Cette addition-là est licite, celle des trois concepts courants ne l'est
+    pas.** `resolve_current_debt` tranche d'abord entre `debt_current`,
+    `long_term_debt_current` et `short_term_borrowings` — jamais leur somme,
+    qui dépasse le total publié chez 22,5 % des émetteurs qui publient les
+    trois. Le RÉSULTAT de cet arbitrage s'ajoute ensuite au long terme, qui est
+    un autre poste du bilan : additionner le long terme et le courant n'est pas
+    additionner deux fois le courant.
+
+    **Les DEUX jambes sont exigées.** Une jambe absente n'est pas une jambe
+    nulle — « absence de tag ≠ dette nulle » est la doctrine d'`xbrl_facts`, et
+    servir le seul long terme sous le nom de « dette totale » sous-estimerait
+    le poids de la dette dans le WACC sans que rien ne le dise. C'est déjà
+    l'arbitrage du ROIC de `/quality`, qui compte `current_debt` dans ses
+    `missing_inputs` ; les deux endpoints doivent refuser aux mêmes endroits,
+    sinon le même émetteur a un capital investi et pas de WACC, ou l'inverse.
+    """
+    ltd = _f(series.value("long_term_debt", year))
+    current, basis, reason = resolve_current_debt(series, year)
+    current_f = _f(current)
+    detail = {
+        "long_term_debt": ltd,
+        "current_debt": current_f,
+        "current_debt_basis": basis,
+        "current_debt_reason": reason
+        or (None if ltd is not None else "long_term_debt_not_reported"),
+    }
+    if ltd is None or current_f is None:
+        return None, detail
+    return ltd + current_f, detail
+
+
+def effective_tax_rate(series: qs._Series, year: int) -> dict[str, Any]:
+    """Taux d'impôt effectif borné à [0 ; 50 %], **exactement comme `/quality`**.
+
+    Mêmes bornes, même écrêtage visible, même refus de substituer un taux légal
+    quand le résultat avant impôt est négatif : un taux négatif ferait un NOPAT
+    subventionné, un taux de 200 % un NOPAT négatif sur un bénéfice, et un taux
+    légal serait une hypothèse de plus non arbitrée. Mesuré sur le bulk :
+    médiane 21,5 %, 7,6 % des taux sous zéro, 5,2 % au-dessus de 50 %.
+    """
+    tax = series.value("income_tax", year)
+    ebt = series.value("pretax_income", year)
+    if tax is None or ebt is None:
+        return term(
+            None,
+            reason="tax_inputs_missing",
+            effective=None,
+            applied=None,
+            bounded=None,
+            bounds=[float(TAX_RATE_FLOOR), float(TAX_RATE_CAP)],
+        )
+    if ebt <= 0:
+        return term(
+            None,
+            status=UNDEFINED,
+            reason=REASON_NO_TAX,
+            effective=None,
+            applied=None,
+            bounded=None,
+            bounds=[float(TAX_RATE_FLOOR), float(TAX_RATE_CAP)],
+        )
+    raw = tax / ebt
+    applied = min(max(raw, TAX_RATE_FLOOR), TAX_RATE_CAP)
+    return term(
+        float(applied),
+        effective=float(raw),
+        applied=float(applied),
+        bounded=bool(applied != raw),
+        bounds=[float(TAX_RATE_FLOOR), float(TAX_RATE_CAP)],
+    )
+
+
+def share_count(
+    series: qs._Series, year: int, splits: list[tuple[date, Decimal]] | None
+) -> dict[str, Any]:
+    """Nombre d'actions RAMENÉ DANS LA BASE D'AUJOURD'HUI.
+
+    C'est le piège des splits, rencontré ici pour la troisième fois du dépôt
+    (portefeuille, Altman Z, puis ce module) : le nombre d'actions XBRL est
+    dans la base de son DÉPÔT, le cours servi est celui d'aujourd'hui. Sur
+    AAPL 2013 — 6 294 M d'actions déposées après le 7:1, puis le 4:1 de 2020 —
+    les multiplier tels quels rate la capitalisation d'un facteur 4.
+    `actions d'aujourd'hui = actions déposées × Π(splits postérieurs au dépôt)`,
+    et le facteur est servi.
+
+    **Actions DILUÉES d'abord**, nombre d'actions en circulation en repli : un
+    DCF se partage entre tous les porteurs qu'il finira par y avoir, et c'est
+    le poste que la PR #101 a livré pour ça. La base retenue est servie —
+    `diluted_weighted_average` et `outstanding_end` ne sont pas le même nombre.
+    """
+    for concept, basis in (
+        ("shares_outstanding_diluted", "diluted_weighted_average"),
+        ("shares_outstanding_end", "outstanding_end"),
+    ):
+        point = series.point(concept, year)
+        if point is None:
+            continue
+        filed = str(point.get("filed") or "")
+        value = _f(point.get("value"))
+        if value is None or value <= 0 or not filed:
+            continue
+        form = str(point.get("form") or "")
+        if form not in DOMESTIC_ANNUAL_FORMS:
+            return term(None, status=UNDEFINED, reason=REASON_ADR, basis=basis, form=form)
+        factor = float(qs._split_factor(splits or [], filed, None))
+        return term(
+            value * factor,
+            basis=basis,
+            shares_as_filed=value,
+            filed=filed,
+            form=form,
+            split_factor_since_filing=factor,
+        )
+    return term(None, reason=REASON_NO_SHARES, basis=None)
+
+
+def free_cash_flow_to_firm(
+    series: qs._Series, year: int, tax_rate: float | None
+) -> dict[str, Any]:
+    """FCFF = EBIT×(1−t) + D&A − capex, ΔBFR exclu et dit.
+
+    `capex` d'`xbrl_facts` est un DÉCAISSEMENT publié en positif : il est
+    soustrait tel quel. Les tags REIT en sont exclus à la source (entretien et
+    acquisitions sont deux notions différentes), donc un foncier sort en
+    `missing_inputs` plutôt qu'avec un capex d'acquisitions.
+    """
+    ebit = _f(series.value("operating_income", year))
+    da = _f(series.value("depreciation_amortization", year))
+    capex = _f(series.value("capex", year))
+    missing = [
+        f"{name}[{year}]"
+        for name, value in (
+            ("operating_income", ebit),
+            ("depreciation_amortization", da),
+            ("capex", capex),
+        )
+        if value is None
+    ]
+    components = {
+        "operating_income": ebit,
+        "tax_rate_applied": tax_rate,
+        "nopat": None if (ebit is None or tax_rate is None) else ebit * (1.0 - tax_rate),
+        "depreciation_amortization": da,
+        "capex": capex,
+        "working_capital_change": None,
+        "working_capital_status": NOT_APPLICABLE,
+        "working_capital_reason": "accounts_payable_not_in_concepts",
+    }
+    coherence = capex_coherence(capex, da)
+    if missing or tax_rate is None:
+        if tax_rate is None:
+            missing.append(f"tax_rate[{year}]")
+        return term(None, reason=None, missing_inputs=missing, components=components,
+                    capex_coherence=coherence, note=WORKING_CAPITAL_NOTE)
+    value = ebit * (1.0 - tax_rate) + da - capex
+    return term(value, missing_inputs=[], components=components,
+                capex_coherence=coherence, note=WORKING_CAPITAL_NOTE)
+
+
+CAPEX_BELOW_DA = "capex_below_depreciation"
+CAPEX_AT_OR_ABOVE_DA = "capex_at_or_above_depreciation"
+
+CAPEX_COHERENCE_NOTE = (
+    "Indicateur de COHÉRENCE, jamais une correction : un capex durablement "
+    "inférieur à la dotation aux amortissements n'est pas soutenable pour une "
+    "entreprise en activité, et signale le plus souvent que le tag de capex ne "
+    "porte pas tout l'investissement de l'émetteur. Mesuré sur EOG au "
+    "2026-09-18 : la chaîne `capex` retient "
+    "`PaymentsToAcquireOilAndGasProperty` (269 M$ en 2025, soit 1,2 % du "
+    "chiffre d'affaires) alors que l'émetteur tague son investissement de "
+    "développement sous `PaymentsToAcquireOilAndGasPropertyAndEquipment` "
+    "(6 115 M$, 27,0 %), absent de la chaîne — pendant que ses amortissements "
+    "valent 4 461 M$. Le flux libre servi est donc trop élevé chez cet "
+    "émetteur, et la valeur par action du DCF direct avec lui. Rien n'est "
+    "corrigé ici : une chaîne de concepts se change dans `xbrl_facts`, avec la "
+    "mesure sur le bulk et le bump de cache que ça impose (cf. "
+    "`docs/phase0/reverse-dcf-wacc.md` §7)."
+)
+
+
+def capex_coherence(capex: float | None, da: float | None) -> dict[str, Any]:
+    """Capex rapporté aux amortissements, en vocabulaire DESCRIPTIF.
+
+    Aucune valeur n'est modifiée, aucune n'est refusée : la position est servie
+    comme les `*_reference_threshold` de `/quality`, et l'appelant décide.
+    Un écart silencieux serait une omission silencieuse.
+    """
+    if capex is None or da is None or da <= 0:
+        return {"ratio": None, "position": None, "capex": capex,
+                "depreciation_amortization": da, "note": CAPEX_COHERENCE_NOTE}
+    ratio = capex / da
+    return {
+        "ratio": ratio,
+        "position": CAPEX_BELOW_DA if ratio < 1.0 else CAPEX_AT_OR_ABOVE_DA,
+        "capex": capex,
+        "depreciation_amortization": da,
+        "note": CAPEX_COHERENCE_NOTE,
+    }
+
+
+# ---------------------------------------------------------------------------
+# WACC
+# ---------------------------------------------------------------------------
+
+
+def cost_of_equity(
+    risk_free: float | None, beta: float | None, premium: float | None
+) -> dict[str, Any]:
+    """MEDAF : `ke = rf + β × prime`. Un terme absent rend `null` + sa raison."""
+    missing = [
+        name
+        for name, value in (
+            ("risk_free_rate", risk_free),
+            ("beta", beta),
+            ("equity_risk_premium", premium),
+        )
+        if value is None
+    ]
+    formula = "capm: risk_free_rate + beta * equity_risk_premium"
+    if missing:
+        return term(None, reason=None, missing_inputs=missing, formula=formula)
+    return term(risk_free + beta * premium, missing_inputs=[], formula=formula)
+
+
+def _cost_of_debt_one_year(series: qs._Series, year: int) -> dict[str, Any]:
+    """Le taux effectif d'UN exercice précis.
+
+    Dette MOYENNE et non dette de clôture : les intérêts sont un flux de
+    l'exercice, la dette de clôture un instantané de sa fin. Une société qui se
+    désendette en décembre afficherait un coût de la dette absurde sur un
+    dénominateur de clôture. Si le bilan d'ouverture manque, on retombe sur la
+    clôture SEULE et la base le dit (`average_of_two_year_ends` /
+    `closing_balance_only`).
+    """
+    interest = _f(series.value("interest_expense", year))
+    debt_end, detail_end = total_debt(series, year)
+    debt_begin, _ = total_debt(series, year - 1)
+    extra = {
+        "interest_expense": interest,
+        "debt_end": debt_end,
+        "debt_begin": debt_begin,
+        "debt_end_detail": detail_end,
+        "average_debt": None,
+        "debt_basis": None,
+        "formula": "interest_expense / average(total_debt[t-1], total_debt[t])",
+    }
+    if interest is None:
+        return term(None, reason=REASON_NO_INTEREST, **extra)
+    if debt_end is None and debt_begin is None:
+        return term(None, reason=REASON_NO_DEBT, **extra)
+    if debt_begin is None or debt_end is None:
+        average = debt_end if debt_end is not None else debt_begin
+        basis = "closing_balance_only"
+    else:
+        average = (debt_begin + debt_end) / 2.0
+        basis = "average_of_two_year_ends"
+    extra["average_debt"] = average
+    extra["debt_basis"] = basis
+    if average is None or average <= 0:
+        return term(None, status=UNDEFINED, reason=REASON_ZERO_DEBT, **extra)
+    return term(interest / average, **extra)
+
+
+# Profondeur de repli du coût de la dette, en exercices. Trois, et la raison
+# est mesurable : entre 2021 et 2023 le taux directeur américain est passé de
+# 0 à plus de 5 %, donc un taux emprunté à un exercice plus ancien a traversé
+# un cycle de taux entier et ne décrit plus le même instrument. En deçà, le
+# taux reste celui de la dette de l'émetteur, et son ÂGE est servi.
+COST_OF_DEBT_MAX_LOOKBACK_YEARS = 3
+
+
+def cost_of_debt_effective(series: qs._Series, year: int) -> dict[str, Any]:
+    """Charges d'intérêts / dette moyenne, à l'exercice de référence ou juste avant.
+
+    **Le repli sur un exercice antérieur existe parce qu'un émetteur peut
+    cesser de TAGUER une charge qu'il paie toujours.** Mesuré sur AAPL : la
+    chaîne `interest_expense` s'arrête à FY2023 (3 933 M$) alors que la dette
+    long terme dépasse 85 Md$ en FY2025 — Apple a fondu la charge dans
+    « Other income/(expense), net ». Servir `null` là serait dire « Apple n'a
+    pas de coût de la dette », ce qui est faux ; servir le taux de 2023 en
+    disant que c'est celui de 2023 est exact et utile. `fiscal_year_used` et
+    `years_before_reference` sont TOUJOURS dans la réponse.
+
+    Au-delà de `COST_OF_DEBT_MAX_LOOKBACK_YEARS`, `null` et la raison.
+
+    `interest_expense` absent de toute la série → `null`. C'est le cas de RIO :
+    `xbrl_facts` écarte délibérément l'IFRS `FinanceCosts`, plus large que la
+    charge d'intérêts (SAP 2025 : 1 377 contre 492 M€), et aucun autre tag ne
+    le remplace. **Aucun repli sur un rendement de marché** : une référence
+    Moody's est le coût d'une SIGNATURE, pas celui de CETTE dette, et la
+    substituer en silence ferait passer une hypothèse pour une mesure.
+    """
+    reference = _cost_of_debt_one_year(series, year)
+    reference.update(fiscal_year_used=year, years_before_reference=0,
+                     lookback_limit_years=COST_OF_DEBT_MAX_LOOKBACK_YEARS)
+    if reference["value"] is not None or reference["reason"] != REASON_NO_INTEREST:
+        return reference
+    for back in range(1, COST_OF_DEBT_MAX_LOOKBACK_YEARS + 1):
+        candidate = _cost_of_debt_one_year(series, year - back)
+        if candidate["value"] is not None:
+            candidate.update(
+                fiscal_year_used=year - back,
+                years_before_reference=back,
+                lookback_limit_years=COST_OF_DEBT_MAX_LOOKBACK_YEARS,
+                note=(
+                    f"Charge d'intérêts non taguée à l'exercice {year} : taux mesuré "
+                    f"sur l'exercice {year - back}, le plus récent qui en porte une. "
+                    "L'âge est servi, jamais masqué."
+                ),
+            )
+            return candidate
+    reference["reason"] = "interest_expense_not_reported_within_lookback"
+    return reference
+
+
+def wacc(
+    ke: float | None,
+    kd: float | None,
+    tax_rate: float | None,
+    equity_value: float | None,
+    debt_value: float | None,
+) -> dict[str, Any]:
+    """`WACC = E/(D+E)·ke + D/(D+E)·kd·(1−t)`, poids par valeur.
+
+    Poids des fonds propres à la VALEUR DE MARCHÉ (cours × actions), poids de
+    la dette à la VALEUR COMPTABLE : c'est la convention praticienne, et elle
+    est servie plutôt que supposée. Une valeur de marché de la dette
+    demanderait un prix d'obligation par ligne, que nous n'avons pas — et la
+    supposer égale au nominal, ce qu'on ferait implicitement, est justement ce
+    que fait la valeur comptable, en le disant.
+
+    Une société **sans dette publiée** n'est pas un cas d'échec : `D = 0`,
+    poids de la dette nul, `WACC = ke`. C'est ce que dit le bilan.
+    """
+    formula = "E/(D+E)*ke + D/(D+E)*kd*(1-t)"
+    missing = [n for n, v in (("cost_of_equity", ke), ("market_value_of_equity", equity_value))
+               if v is None]
+    if missing:
+        return term(None, reason=None, missing_inputs=missing, formula=formula,
+                     weight_equity=None, weight_debt=None)
+    debt = debt_value or 0.0
+    if debt > 0 and (kd is None or tax_rate is None):
+        return term(
+            None, reason=None, formula=formula, weight_equity=None, weight_debt=None,
+            missing_inputs=[n for n, v in (("cost_of_debt", kd), ("tax_rate", tax_rate))
+                            if v is None],
+        )
+    total = equity_value + debt
+    if total <= 0:
+        return term(None, status=UNDEFINED, reason="non_positive_enterprise_capital",
+                     formula=formula, weight_equity=None, weight_debt=None)
+    we = equity_value / total
+    wd = debt / total
+    value = we * ke + (wd * kd * (1.0 - tax_rate) if debt > 0 else 0.0)
+    return term(value, missing_inputs=[], formula=formula,
+                 weight_equity=we, weight_debt=wd)
+
+
+# ---------------------------------------------------------------------------
+# DCF inversé — la lecture par défaut
+# ---------------------------------------------------------------------------
+
+
+def present_value(
+    base_flow: float, growth: float, horizon: int, discount: float, terminal_growth: float
+) -> float | None:
+    """Valeur d'entreprise d'un flux qui croît à `growth` puis à `terminal_growth`.
+
+    Croissance CONSTANTE sur la période explicite, puis perpétuité — la
+    convention du DCF inversé, et celle qui rend le résultat lisible : « le
+    marché suppose X % par an pendant N ans ». Un profil qui s'estompe
+    donnerait un nombre qu'on ne saurait pas nommer.
+    """
+    if discount <= terminal_growth:
+        return None
+    total = 0.0
+    flow = base_flow
+    for period in range(1, horizon + 1):
+        flow = flow * (1.0 + growth)
+        total += flow / (1.0 + discount) ** period
+    terminal = flow * (1.0 + terminal_growth) / (discount - terminal_growth)
+    return total + terminal / (1.0 + discount) ** horizon
+
+
+def implied_growth(
+    enterprise_value: float,
+    base_flow: float,
+    horizon: int,
+    discount: float,
+    terminal_growth: float,
+) -> dict[str, Any]:
+    """Croissance que le cours suppose, par BISSECTION.
+
+    La valeur actuelle est strictement croissante en `g` dès que `base_flow > 0`
+    et `discount > terminal_growth` : la bissection converge donc sans dérivée
+    et sans dépendance, comme le solveur XIRR du dépôt. Hors bornes de
+    recherche, on sert `null` et la raison — une borne rendue comme résultat
+    serait un chiffre fabriqué.
+    """
+    extra = {
+        "method": "bissection sur la valeur actuelle, bornes [-50 % ; +100 %]",
+        "search_bracket": [IMPLIED_GROWTH_MIN, IMPLIED_GROWTH_MAX],
+        "growth_pattern": "constant_over_explicit_period",
+    }
+    if base_flow is None or base_flow <= 0:
+        return term(None, status=UNDEFINED, reason=REASON_NEGATIVE_FCFF, **extra)
+    if discount is None or discount <= terminal_growth:
+        return term(None, status=UNDEFINED, reason=REASON_G_OVER_WACC, **extra)
+    if enterprise_value is None or enterprise_value <= 0:
+        return term(None, status=UNDEFINED, reason="non_positive_market_enterprise_value",
+                     **extra)
+
+    def gap(g: float) -> float:
+        pv = present_value(base_flow, g, horizon, discount, terminal_growth)
+        return float("nan") if pv is None else pv - enterprise_value
+
+    low, high = IMPLIED_GROWTH_MIN, IMPLIED_GROWTH_MAX
+    f_low, f_high = gap(low), gap(high)
+    if f_low != f_low or f_high != f_high or f_low * f_high > 0:
+        return term(None, status=UNDEFINED, reason=REASON_OUT_OF_BRACKET, **extra)
+    for _ in range(BISECTION_ITERATIONS):
+        mid = (low + high) / 2.0
+        f_mid = gap(mid)
+        if abs(f_mid) < BISECTION_TOLERANCE * max(abs(enterprise_value), 1.0):
+            return term(mid, **extra)
+        if f_low * f_mid <= 0:
+            high, f_high = mid, f_mid
+        else:
+            low, f_low = mid, f_mid
+    return term((low + high) / 2.0, **extra)
+
+
+def growth_history(series: qs._Series, years: list[int], tax_rate: float | None) -> dict[str, Any]:
+    """Croissance RÉELLEMENT observée du chiffre d'affaires et du flux libre.
+
+    C'est la moitié utile du DCF inversé : une croissance implicite de 12 %
+    ne dit rien seule, elle dit quelque chose à côté des 4 % que la société a
+    faits sur dix ans. Le taux d'impôt de l'exercice de référence est appliqué
+    à toute la série de FCFF — un FCFF historique recalculé avec le taux de
+    CHAQUE exercice mélangerait un effet fiscal et un effet d'exploitation dans
+    une même pente.
+    """
+    revenue_by_year = {y: _f(series.value("revenues", y)) for y in years}
+    fcff_by_year: dict[int, float | None] = {}
+    for y in years:
+        ebit = _f(series.value("operating_income", y))
+        da = _f(series.value("depreciation_amortization", y))
+        capex = _f(series.value("capex", y))
+        if ebit is None or da is None or capex is None or tax_rate is None:
+            fcff_by_year[y] = None
+        else:
+            fcff_by_year[y] = ebit * (1.0 - tax_rate) + da - capex
+
+    def _cagrs(values: dict[int, float | None]) -> dict[str, Any]:
+        if not years:
+            return {f"{h}y": None for h in HISTORY_HORIZONS_YEARS}
+        latest = max(years)
+        out: dict[str, Any] = {}
+        for horizon in HISTORY_HORIZONS_YEARS:
+            start = latest - horizon
+            out[f"{horizon}y"] = _round(
+                cagr(values.get(start), values.get(latest), horizon), 6
+            )
+        return out
+
+    return {
+        "reference_year": max(years) if years else None,
+        "years_available": len(years),
+        "revenue_cagr": _cagrs(revenue_by_year),
+        "free_cash_flow_cagr": _cagrs(fcff_by_year),
+        "revenues": {str(y): revenue_by_year[y] for y in sorted(years, reverse=True)},
+        "free_cash_flow": {str(y): fcff_by_year[y] for y in sorted(years, reverse=True)},
+        "tax_rate_applied_to_history": tax_rate,
+        "note": (
+            "CAGR sur les exercices publiés ; `null` quand la base ou l'arrivée est "
+            "négative ou nulle — une croissance composée n'y est pas définie."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# DCF direct FCFF — trois scénarios dont les hypothèses sont servies
+# ---------------------------------------------------------------------------
+
+
+def scenario_assumptions(
+    series: qs._Series,
+    year: int,
+    years: list[int],
+    terminal_growth: float,
+    overrides: dict[str, float | None] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Les hypothèses des trois scénarios, DÉRIVÉES DE L'HISTOIRE et servies.
+
+    - **croissance** : le CAGR du chiffre d'affaires sur 5 ans (ou la plus
+      longue période disponible) ; bas et haut à ∓3 points ;
+    - **marge opérationnelle** : celle de l'exercice de référence ; ∓2 points ;
+    - **capex / chiffre d'affaires** : la moyenne des cinq derniers exercices
+      publiés — un capex d'une seule année est un événement, pas un régime ;
+      le scénario BAS porte le capex le PLUS haut (+1 point) ;
+    - **D&A / chiffre d'affaires** : celui de l'exercice de référence, identique
+      dans les trois scénarios ; ce n'est pas la variable qui fait le débat ;
+    - **croissance perpétuelle** : le paramètre, identique dans les trois.
+
+    Aucun écrêtage d'absurdité : un CAGR de +80 % sort tel quel, comme les Z″ à
+    −5 000 000 de `/quality`. C'est la grille de sensibilité qui le rend
+    lisible, pas un plafond arbitraire qui le cacherait.
+    """
+    overrides = {k: v for k, v in (overrides or {}).items() if v is not None}
+    revenue = _f(series.value("revenues", year))
+    ebit = _f(series.value("operating_income", year))
+    da = _f(series.value("depreciation_amortization", year))
+
+    horizon = 5 if (year - 5) in years else (max(years) - min(years) if len(years) > 1 else 0)
+    base_growth = cagr(
+        _f(series.value("revenues", year - horizon)) if horizon else None, revenue, horizon
+    )
+
+    margin = None if (ebit is None or not revenue) else ebit / revenue
+    da_ratio = None if (da is None or not revenue) else da / revenue
+
+    ratios = []
+    for y in sorted(years, reverse=True)[:5]:
+        rev_y = _f(series.value("revenues", y))
+        capex_y = _f(series.value("capex", y))
+        if rev_y and capex_y is not None and rev_y > 0:
+            ratios.append(capex_y / rev_y)
+    capex_ratio = sum(ratios) / len(ratios) if ratios else None
+
+    growth = overrides.get("revenue_growth", base_growth)
+    margin = overrides.get("operating_margin", margin)
+    capex_ratio = overrides.get("capex_pct_of_revenue", capex_ratio)
+    overridden = sorted(overrides)
+
+    def _shift(value: float | None, points: float) -> float | None:
+        return None if value is None else value + points / 100.0
+
+    def _shift_capex(value: float | None, points: float) -> float | None:
+        """Même décalage, **plancher à zéro**.
+
+        Ce n'est pas un écrêtage d'absurdité : un capex négatif n'est pas un
+        capex faible, c'est un encaissement, et la formule le compterait comme
+        une ressource. Le cas se produit dès que le ratio historique est sous
+        un point — EOG, dont le tag de capex ne porte que les acquisitions de
+        gisements (0,98 % du chiffre d'affaires), passait à −0,02 % dans le
+        scénario haut.
+        """
+        shifted = _shift(value, points)
+        return None if shifted is None else max(shifted, 0.0)
+
+    scenarios = {
+        "low": (-SCENARIO_GROWTH_SPREAD_PP, -SCENARIO_MARGIN_SPREAD_PP, +SCENARIO_CAPEX_SPREAD_PP),
+        "central": (0.0, 0.0, 0.0),
+        "high": (+SCENARIO_GROWTH_SPREAD_PP, +SCENARIO_MARGIN_SPREAD_PP, -SCENARIO_CAPEX_SPREAD_PP),
+    }
+    return {
+        name: {
+            "revenue_growth": _shift(growth, dg),
+            "operating_margin": _shift(margin, dm),
+            "capex_pct_of_revenue": _shift_capex(capex_ratio, dc),
+            "da_pct_of_revenue": da_ratio,
+            "terminal_growth": terminal_growth,
+            "base_revenue": revenue,
+            "base_fiscal_year": year,
+            "overridden_by_caller": overridden,
+        }
+        for name, (dg, dm, dc) in scenarios.items()
+    }
+
+
+def run_scenario(
+    assumptions: dict[str, Any],
+    horizon: int,
+    discount: float | None,
+    net_debt: float | None,
+    shares: float | None,
+    price: float | None,
+) -> dict[str, Any]:
+    """Valeur d'entreprise, valeur des fonds propres, valeur par action.
+
+    `FCFF_t = CA_t × [marge×(1−t) + D&A/CA − capex/CA]`, avec le taux d'impôt
+    déjà porté par `margin_after_tax`. La valeur des fonds propres retranche la
+    dette NETTE (dette financière − trésorerie), et la valeur par action la
+    divise par les actions diluées ramenées dans la base d'aujourd'hui.
+    """
+    revenue = assumptions.get("base_revenue")
+    growth = assumptions.get("revenue_growth")
+    margin_after_tax = assumptions.get("margin_after_tax")
+    da_ratio = assumptions.get("da_pct_of_revenue")
+    capex_ratio = assumptions.get("capex_pct_of_revenue")
+    terminal = assumptions.get("terminal_growth")
+    missing = [
+        name
+        for name, value in (
+            ("base_revenue", revenue),
+            ("revenue_growth", growth),
+            ("margin_after_tax", margin_after_tax),
+            ("da_pct_of_revenue", da_ratio),
+            ("capex_pct_of_revenue", capex_ratio),
+            ("wacc", discount),
+        )
+        if value is None
+    ]
+    empty = {
+        "enterprise_value": None,
+        "equity_value": None,
+        "value_per_share": None,
+        "price": price,
+        "margin_of_safety_pct": None,
+        "base_free_cash_flow": None,
+    }
+    if missing:
+        return term(None, reason=None, missing_inputs=missing, **empty)
+    if discount <= terminal:
+        return term(None, status=UNDEFINED, reason=REASON_G_OVER_WACC,
+                     missing_inputs=[], **empty)
+    unit = margin_after_tax + da_ratio - capex_ratio
+    base_flow = revenue * unit
+    ev = present_value(base_flow, growth, horizon, discount, terminal)
+    if ev is None:
+        return term(None, status=UNDEFINED, reason=REASON_G_OVER_WACC,
+                     missing_inputs=[], **empty)
+    filled = {**empty, "enterprise_value": ev, "base_free_cash_flow": base_flow}
+    if net_debt is None:
+        return term(None, reason=None, missing_inputs=["net_debt"], **filled)
+    equity = ev - net_debt
+    filled["equity_value"] = equity
+    if shares is None or shares <= 0:
+        return term(None, reason=REASON_NO_SHARES, missing_inputs=[], **filled)
+    per_share = equity / shares
+    filled["value_per_share"] = per_share
+    if price is not None and price > 0:
+        filled["margin_of_safety_pct"] = (per_share / price - 1.0) * 100.0
+    return term(per_share, missing_inputs=[], **filled)
+
+
+# ---------------------------------------------------------------------------
+# Sensibilité — règle 2
+# ---------------------------------------------------------------------------
+
+
+def sensitivity_grid(
+    *,
+    risk_free: float | None,
+    beta: float | None,
+    premium: float | None,
+    kd: float | None,
+    tax_rate: float | None,
+    equity_value: float | None,
+    debt_value: float | None,
+    market_enterprise_value: float | None,
+    base_flow: float | None,
+    horizon: int,
+    terminal_growth: float,
+    central_assumptions: dict[str, Any] | None,
+    net_debt: float | None,
+    shares: float | None,
+    price: float | None,
+) -> dict[str, Any]:
+    """Grille 3×3 : ±1 point de prime de risque × ±1 point de croissance perpétuelle.
+
+    Chaque cellule refait le WACC, la croissance implicite et la valeur par
+    action du scénario central. C'est la règle 2 du chantier : **une valeur
+    sans sa sensibilité n'est pas servie**. Le coût est nul — neuf
+    actualisations sur une poignée de flottants, aucun appel réseau.
+    """
+    step = SENSITIVITY_STEP_PP / 100.0
+    cells: list[dict[str, Any]] = []
+    for d_erp in (-step, 0.0, step):
+        for d_g in (-step, 0.0, step):
+            erp = None if premium is None else max(premium + d_erp, 0.0)
+            g_term = terminal_growth + d_g
+            ke = cost_of_equity(risk_free, beta, erp)["value"]
+            w = wacc(ke, kd, tax_rate, equity_value, debt_value)["value"]
+            implied = (
+                implied_growth(market_enterprise_value, base_flow, horizon, w, g_term)["value"]
+                if (w is not None and market_enterprise_value is not None
+                    and base_flow is not None)
+                else None
+            )
+            per_share = None
+            if central_assumptions is not None:
+                per_share = run_scenario(
+                    {**central_assumptions, "terminal_growth": g_term},
+                    horizon, w, net_debt, shares, price,
+                )["value"]
+            cells.append({
+                "equity_risk_premium_delta_pp": round(d_erp * 100, 6),
+                "terminal_growth_delta_pp": round(d_g * 100, 6),
+                "equity_risk_premium": _round(erp),
+                "terminal_growth": _round(g_term),
+                "wacc": _round(w),
+                "implied_growth": _round(implied),
+                "value_per_share": _round(per_share, 4),
+            })
+    return {
+        "step_pp": SENSITIVITY_STEP_PP,
+        "axes": ["equity_risk_premium", "terminal_growth"],
+        "scenario": "central",
+        "note": (
+            "Chaque cellule est le modèle complet refait avec la prime et la "
+            "croissance perpétuelle de la cellule. Une conclusion qui change de "
+            "sens d'une cellule à l'autre dépend de l'hypothèse."
+        ),
+        "cells": cells,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Assemblage
+# ---------------------------------------------------------------------------
+
+
+def premium_block(override: float | None) -> dict[str, Any]:
+    """La prime servie, avec sa provenance COMPLÈTE — surchargée ou non.
+
+    Une prime surchargée par l'appelant garde la constante sous
+    `default_assumption` : la réponse doit rester relisible par quelqu'un qui
+    ne connaît pas l'appel qui l'a produite.
+    """
+    ref = dict(EQUITY_RISK_PREMIUM)
+    published = ref.pop("value")
+    as_of = date.fromisoformat(ref["as_of"])
+    age = (date.today() - as_of).days
+    base = {
+        **ref,
+        "age_days": age,
+        "stale": age > ERP_STALE_AFTER_DAYS,
+        "stale_after_days": ERP_STALE_AFTER_DAYS,
+    }
+    if override is None:
+        return term(published, status=ASSUMPTION, source="damodaran",
+                    overridden=False, **base)
+    return term(
+        override,
+        status=ASSUMPTION,
+        source="caller",
+        overridden=True,
+        default_assumption={"value": published, **base},
+        note="Prime imposée par l'appelant ; la source par défaut est conservée ci-dessous.",
+    )
+
+
+def terminal_growth_block(requested: float | None, risk_free: float | None) -> dict[str, Any]:
+    """La croissance perpétuelle servie, PLAFONNÉE par le taux sans risque.
+
+    Le plafond n'est pas une précaution de style : au-delà du taux souverain
+    long, la perpétuité fait croître l'entreprise plus vite que l'économie qui
+    la porte, indéfiniment. Le plafonnement est SERVI, jamais silencieux.
+    """
+    asked = TERMINAL_GROWTH_DEFAULT if requested is None else requested
+    capped = False
+    value = asked
+    if risk_free is not None and asked > risk_free:
+        value, capped = risk_free, True
+    return term(
+        value,
+        status=ASSUMPTION,
+        source="caller" if requested is not None else "default",
+        requested=asked,
+        default=TERMINAL_GROWTH_DEFAULT,
+        capped_by_risk_free=capped,
+        risk_free_cap=risk_free,
+        rule=(
+            "croissance perpétuelle plafonnée par le taux sans risque servi ; "
+            f"défaut {TERMINAL_GROWTH_DEFAULT:.1%}, l'inflation de long terme "
+            "visée par la Fed et la BCE"
+        ),
+    )
+
+
+def risk_free_block(currency: str | None, rates: dict[str, Any] | None) -> dict[str, Any]:
+    """Le taux sans risque de la devise des COMPTES, nommé, daté et sourcé."""
+    spec = RISK_FREE_BY_CURRENCY.get((currency or "").upper())
+    rule = (
+        "souverain 10 ans de la devise de présentation des comptes ; "
+        "USD : Trésor US, EUR : Bund allemand (la zone euro n'a pas d'émetteur unique)"
+    )
+    if spec is None:
+        return term(None, reason=REASON_NO_RISK_FREE, currency=currency,
+                     series_id=None, rule=rule,
+                     supported_currencies=sorted(RISK_FREE_BY_CURRENCY))
+    observed = (rates or {}).get(spec["series_id"])
+    extra = {
+        "currency": (currency or "").upper(),
+        "series_id": spec["series_id"],
+        "label": spec["label"],
+        "source": spec["provider"],
+        "frequency": spec["frequency"],
+        "rule": rule,
+    }
+    if observed is None or observed.get("value") is None:
+        return term(None, reason="rate_source_unavailable", observation_date=None, **extra)
+    # FRED sert les taux en POURCENTS ; tout ce module travaille en fractions.
+    return term(
+        float(observed["value"]) / 100.0,
+        observation_date=observed.get("date"),
+        value_percent=float(observed["value"]),
+        **extra,
+    )
+
+
+def market_reference_block(rates: dict[str, Any] | None) -> dict[str, Any]:
+    """Rendements Moody's Baa/Aaa, servis À CÔTÉ du coût de la dette mesuré."""
+    out: dict[str, Any] = {
+        "note": (
+            "Rendements d'indices d'obligations NOTÉES, pas le coût de la dette de "
+            "cet émetteur. Servis pour recoupement : un taux effectif très loin de "
+            "la fourchette Aaa-Baa signale en général une dette non publiée, une "
+            "charge d'intérêts capitalisée, ou un exercice à dette très mobile."
+        ),
+        "source": "fred",
+    }
+    for key, spec in COST_OF_DEBT_REFERENCES.items():
+        observed = (rates or {}).get(spec["series_id"])
+        value = None if observed is None else observed.get("value")
+        out[key] = {
+            "value": None if value is None else float(value) / 100.0,
+            "series_id": spec["series_id"],
+            "label": spec["label"],
+            "observation_date": None if observed is None else observed.get("date"),
+        }
+    return out
+
+
+def _debt_position(effective: float | None, reference: dict[str, Any]) -> str | None:
+    """Position DESCRIPTIVE du taux effectif dans la fourchette Aaa-Baa.
+
+    Vocabulaire descriptif, jamais un jugement — même doctrine que les
+    `*_reference_threshold` de `/quality`.
+    """
+    aaa = reference.get("moodys_aaa", {}).get("value")
+    baa = reference.get("moodys_baa", {}).get("value")
+    if effective is None or aaa is None or baa is None:
+        return None
+    if effective < aaa:
+        return "below_aaa_reference_yield"
+    if effective > baa:
+        return "above_baa_reference_yield"
+    return "between_aaa_and_baa_reference_yields"
+
+
+def build_cost_of_capital(
+    symbol: str,
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    rates: dict[str, Any] | None,
+    beta_block: dict[str, Any] | None,
+    *,
+    equity_risk_premium: float | None = None,
+    cost_of_debt_override: float | None = None,
+) -> dict[str, Any]:
+    """Payload `/cost-of-capital` : chaque terme du WACC avec son origine.
+
+    `market` : `{"status": "loaded", "price", "price_date", "quote_currency",
+    "splits", "source"}` ou `{"status": "unavailable"|"not_requested",
+    "reason"}`. `rates` : `{series_id: {"value", "date"}}`. `beta_block` : le
+    bloc de régression déjà résolu par `valuation.load_beta`.
+    """
+    fundamentals = fundamentals or {}
+    series = qs._Series(fundamentals)
+    currency = fundamentals.get("currency")
+    classified = series.has_any("assets_current") or series.has_any("liabilities_current")
+    years = sorted(series.values.get("net_income", {}), reverse=True)
+    year = years[0] if years else None
+
+    header = {
+        "symbol": symbol.upper(),
+        "entity_name": fundamentals.get("entity_name"),
+        "cik": fundamentals.get("cik"),
+        "taxonomy": fundamentals.get("taxonomy"),
+        "currency": currency,
+        "balance_sheet": "classified" if classified else "unclassified",
+        "fiscal_year": year,
+        "fiscal_period_end": period_end_of(series.concepts, year) if year else None,
+        "shape_version": DCF_SHAPE_VERSION,
+        "notice": NOTICE,
+        "definitions_doc": FORMULA_DOC,
+    }
+
+    if not classified:
+        # Banques et assureurs : bilan non classé, aucun résultat opérationnel
+        # au sens GAAP, donc aucun FCFF et aucun WACC. `not_applicable`, jamais
+        # un chiffre — même règle et même constante que `/quality`.
+        return {
+            **header,
+            "status": NOT_APPLICABLE,
+            "reason": REASON_UNCLASSIFIED,
+            "applicability_note": (
+                "Bilan non classé (banque, assureur, société d'investissement) : "
+                "ni résultat opérationnel au sens GAAP, ni distinction courant / "
+                "non courant. Un FCFF y serait un chiffre sans référent — la "
+                "valorisation de ces émetteurs passe par des modèles de fonds "
+                "propres que ce module ne sert pas."
+            ),
+            "risk_free_rate": None,
+            "equity_risk_premium": None,
+            "beta": None,
+            "cost_of_equity": None,
+            "cost_of_debt": None,
+            "tax_rate": None,
+            "capital_structure": None,
+            "wacc": None,
+        }
+    if year is None:
+        return {
+            **header,
+            "status": MISSING_INPUTS,
+            "reason": "no_fiscal_year_with_net_income",
+            "risk_free_rate": None, "equity_risk_premium": None, "beta": None,
+            "cost_of_equity": None, "cost_of_debt": None, "tax_rate": None,
+            "capital_structure": None, "wacc": None,
+        }
+
+    rf = risk_free_block(currency, rates)
+    erp = premium_block(equity_risk_premium)
+    beta = dict(beta_block or term(None, reason=REASON_NO_BETA))
+    ke = cost_of_equity(rf["value"], beta.get("value"), erp["value"])
+
+    kd_effective = cost_of_debt_effective(series, year)
+    reference = market_reference_block(rates)
+    kd_effective["position_vs_reference"] = _debt_position(kd_effective["value"], reference)
+    if cost_of_debt_override is not None:
+        kd = term(cost_of_debt_override, status=ASSUMPTION, source="caller",
+                   retained="caller_override", effective=kd_effective,
+                   market_reference=reference,
+                   note="Coût de la dette imposé par l'appelant ; le taux mesuré reste servi.")
+    else:
+        kd = term(
+            kd_effective["value"],
+            status=kd_effective["status"],
+            reason=kd_effective["reason"],
+            source="computed_from_xbrl",
+            retained="effective_interest_rate",
+            effective=kd_effective,
+            market_reference=reference,
+            note=(
+                "Taux RETENU : charges d'intérêts / dette moyenne, mesuré dans les "
+                "comptes. Les rendements Moody's sont servis pour recoupement et ne "
+                "le remplacent JAMAIS — une référence de signature n'est pas le coût "
+                "de cette dette. Sans charge d'intérêts publiée, `null` et la raison."
+            ),
+        )
+
+    tax = effective_tax_rate(series, year)
+    structure = capital_structure(series, year, market, currency, kd_effective)
+    w = wacc(ke["value"], kd["value"], tax["value"],
+             structure["market_value_of_equity"]["value"], structure["book_value_of_debt"]["value"])
+
+    step = SENSITIVITY_STEP_PP / 100.0
+    premium_value = erp["value"]
+    w_sens = {
+        f"equity_risk_premium_{sign}_1pp": _round(
+            wacc(
+                cost_of_equity(rf["value"], beta.get("value"),
+                               None if premium_value is None else max(premium_value + delta, 0.0))["value"],
+                kd["value"], tax["value"],
+                structure["market_value_of_equity"]["value"],
+                structure["book_value_of_debt"]["value"],
+            )["value"]
+        )
+        for sign, delta in (("minus", -step), ("plus", step))
+    }
+
+    return {
+        **header,
+        "status": w["status"],
+        "reason": w["reason"],
+        "risk_free_rate": rf,
+        "equity_risk_premium": erp,
+        "beta": beta,
+        "cost_of_equity": ke,
+        "cost_of_debt": kd,
+        "tax_rate": tax,
+        "capital_structure": structure,
+        "wacc": {**w, "sensitivity": w_sens},
+    }
+
+
+def capital_structure(
+    series: qs._Series,
+    year: int,
+    market: dict[str, Any] | None,
+    currency: str | None,
+    debt_detail: dict[str, Any],
+) -> dict[str, Any]:
+    """Poids du WACC : fonds propres à la valeur de marché, dette au bilan.
+
+    La capitalisation exige les deux mêmes conditions que l'Altman Z
+    d'origine — devise de cotation = devise de présentation, déposant
+    domestique — et pour les deux mêmes raisons. Elles sont servies telles
+    quelles plutôt que contournées par un change : un ADR dont le ratio nous
+    est inconnu ne donne pas un nombre d'actions.
+    """
+    market = market or {"status": "not_requested", "reason": None}
+    # `_parse_splits` et pas une conversion locale : c'est le même parseur que
+    # `/quality`, donc le même traitement d'une date ou d'un ratio illisible.
+    # Deux conversions du même plan de splits divergeraient un jour sur le cas
+    # limite sans qu'aucun test ne casse.
+    shares = share_count(series, year, qs._parse_splits(market.get("splits")))
+    price = _f(market.get("price")) if market.get("status") == "loaded" else None
+    quote_currency = market.get("quote_currency")
+
+    cap_extra = {
+        "price": price,
+        "price_date": market.get("price_date"),
+        "price_source": market.get("source"),
+        "quote_currency": quote_currency,
+        "presentation_currency": currency,
+        "shares": shares,
+    }
+    if market.get("status") != "loaded" or price is None:
+        cap = term(None, reason=market.get("reason") or REASON_NO_PRICE, **cap_extra)
+    elif quote_currency != currency:
+        cap = term(None, status=UNDEFINED, reason=REASON_CURRENCY, **cap_extra)
+    elif shares["value"] is None:
+        cap = term(None, status=shares["status"], reason=shares["reason"], **cap_extra)
+    else:
+        cap = term(price * shares["value"], **cap_extra)
+
+    debt_value, detail = total_debt(series, year)
+    debt = term(
+        debt_value,
+        reason=None if debt_value is not None else (detail.get("current_debt_reason")
+                                                    or REASON_NO_DEBT),
+        basis="book_value",
+        **detail,
+    )
+    cash = _f(series.value("cash_and_equivalents", year))
+    net_debt = None if debt_value is None or cash is None else debt_value - cash
+    total = None
+    if cap["value"] is not None and debt_value is not None:
+        total = cap["value"] + debt_value
+    return {
+        "market_value_of_equity": cap,
+        "book_value_of_debt": debt,
+        "cash_and_equivalents": term(
+            cash, reason=None if cash is not None else "cash_not_reported"
+        ),
+        "net_debt": term(
+            net_debt,
+            reason=None if net_debt is not None else "net_debt_requires_debt_and_cash",
+            formula="total_debt - cash_and_equivalents",
+        ),
+        "enterprise_capital": total,
+        "weights_rule": (
+            "fonds propres à la VALEUR DE MARCHÉ (cours × actions diluées), dette à "
+            "la VALEUR COMPTABLE — aucun prix d'obligation disponible ici"
+        ),
+        "interest_expense": debt_detail.get("interest_expense"),
+    }
+
+
+def build_dcf(
+    cost_block: dict[str, Any],
+    fundamentals: dict[str, Any],
+    *,
+    horizon_years: int = HORIZON_DEFAULT,
+    terminal_growth: float | None = None,
+    scenario_overrides: dict[str, float | None] | None = None,
+) -> dict[str, Any]:
+    """Payload `/dcf` : le DCF INVERSÉ d'abord, le DCF direct ensuite.
+
+    L'ordre des clés n'est pas cosmétique : le DCF inversé n'affirme aucune
+    valeur et c'est la lecture par défaut du chantier (règle 3). Le DCF direct
+    vient après, avec ses trois jeux d'hypothèses affichés.
+    """
+    fundamentals = fundamentals or {}
+    series = qs._Series(fundamentals)
+    base = {k: v for k, v in cost_block.items()
+            if k in ("symbol", "entity_name", "cik", "taxonomy", "currency",
+                     "balance_sheet", "fiscal_year", "fiscal_period_end",
+                     "shape_version", "notice", "definitions_doc")}
+
+    if cost_block.get("status") == NOT_APPLICABLE:
+        return {
+            **base,
+            "status": NOT_APPLICABLE,
+            "reason": cost_block.get("reason"),
+            "applicability_note": cost_block.get("applicability_note"),
+            "cost_of_capital": cost_block,
+            "free_cash_flow": None,
+            "reverse_dcf": None,
+            "dcf_fcff": None,
+        }
+
+    year = cost_block.get("fiscal_year")
+    if year is None:
+        return {
+            **base, "status": MISSING_INPUTS, "reason": "no_fiscal_year_with_net_income",
+            "cost_of_capital": cost_block, "free_cash_flow": None,
+            "reverse_dcf": None, "dcf_fcff": None,
+        }
+
+    years = sorted(series.values.get("net_income", {}))
+    rf = (cost_block.get("risk_free_rate") or {}).get("value")
+    g_term_block = terminal_growth_block(terminal_growth, rf)
+    g_term = g_term_block["value"]
+    w = (cost_block.get("wacc") or {}).get("value")
+    tax_rate = (cost_block.get("tax_rate") or {}).get("value")
+    structure = cost_block.get("capital_structure") or {}
+    cap = (structure.get("market_value_of_equity") or {}).get("value")
+    debt = (structure.get("book_value_of_debt") or {}).get("value")
+    cash = (structure.get("cash_and_equivalents") or {}).get("value")
+    net_debt = (structure.get("net_debt") or {}).get("value")
+    shares = ((structure.get("market_value_of_equity") or {}).get("shares") or {}).get("value")
+    price = (structure.get("market_value_of_equity") or {}).get("price")
+
+    fcff = free_cash_flow_to_firm(series, year, tax_rate)
+    history = growth_history(series, years, tax_rate)
+
+    # Valeur d'entreprise IMPLIQUÉE PAR LE COURS : capitalisation + dette
+    # comptable − trésorerie. C'est le nombre que le DCF inversé prend comme
+    # donné ; tout le reste de ce bloc en découle.
+    market_ev = None
+    if cap is not None and debt is not None and cash is not None:
+        market_ev = cap + debt - cash
+
+    implied = implied_growth(market_ev, fcff["value"], horizon_years, w, g_term) \
+        if (market_ev is not None and fcff["value"] is not None and w is not None) \
+        else term(None, reason=_first_missing(market_ev, fcff["value"], w),
+                   method="bissection sur la valeur actuelle, bornes [-50 % ; +100 %]",
+                   search_bracket=[IMPLIED_GROWTH_MIN, IMPLIED_GROWTH_MAX],
+                   growth_pattern="constant_over_explicit_period")
+
+    comparison = None
+    if implied["value"] is not None:
+        comparison = {
+            key: _round(implied["value"] - value, 6) if value is not None else None
+            for key, value in (
+                (f"implied_minus_revenue_cagr_{h}y", history["revenue_cagr"][f"{h}y"])
+                for h in HISTORY_HORIZONS_YEARS
+            )
+        }
+        comparison.update({
+            f"implied_minus_free_cash_flow_cagr_{h}y": (
+                _round(implied["value"] - history["free_cash_flow_cagr"][f"{h}y"], 6)
+                if history["free_cash_flow_cagr"][f"{h}y"] is not None else None
+            )
+            for h in HISTORY_HORIZONS_YEARS
+        })
+
+    assumptions = scenario_assumptions(series, year, years, g_term, scenario_overrides)
+    for block in assumptions.values():
+        margin = block.get("operating_margin")
+        block["margin_after_tax"] = (
+            None if (margin is None or tax_rate is None) else margin * (1.0 - tax_rate)
+        )
+        block["tax_rate_applied"] = tax_rate
+    scenarios = {
+        name: run_scenario(block, horizon_years, w, net_debt, shares, price)
+        for name, block in assumptions.items()
+    }
+    for name, block in assumptions.items():
+        scenarios[name]["assumptions"] = block
+
+    grid = sensitivity_grid(
+        risk_free=rf,
+        beta=(cost_block.get("beta") or {}).get("value"),
+        premium=(cost_block.get("equity_risk_premium") or {}).get("value"),
+        kd=(cost_block.get("cost_of_debt") or {}).get("value"),
+        tax_rate=tax_rate,
+        equity_value=cap,
+        debt_value=debt,
+        market_enterprise_value=market_ev,
+        base_flow=fcff["value"],
+        horizon=horizon_years,
+        terminal_growth=g_term,
+        central_assumptions=assumptions.get("central"),
+        net_debt=net_debt,
+        shares=shares,
+        price=price,
+    )
+
+    return {
+        **base,
+        "status": implied["status"],
+        "reason": implied["reason"],
+        "params": {
+            "horizon_years": horizon_years,
+            "horizons_allowed": list(HORIZONS_ALLOWED),
+            "growth_pattern": "constant_over_explicit_period",
+            "terminal_growth": g_term_block,
+            "flow": "free_cash_flow_to_firm",
+            "discount_rate": "wacc",
+        },
+        "cost_of_capital": cost_block,
+        "free_cash_flow": {
+            **fcff,
+            "fiscal_year": year,
+            "formula": "operating_income*(1-t) + depreciation_amortization - capex",
+            "history": history,
+        },
+        # --- Le DCF INVERSÉ passe devant (règle 3) -------------------------
+        "reverse_dcf": {
+            "question": (
+                "Quelle croissance annuelle du flux de trésorerie disponible sur "
+                f"{horizon_years} ans le cours actuel suppose-t-il, aux hypothèses servies ?"
+            ),
+            "market_enterprise_value": term(
+                market_ev,
+                reason=None if market_ev is not None else "enterprise_value_inputs_missing",
+                formula="market_value_of_equity + book_value_of_debt - cash_and_equivalents",
+                market_value_of_equity=cap,
+                book_value_of_debt=debt,
+                cash_and_equivalents=cash,
+            ),
+            "base_free_cash_flow": fcff["value"],
+            "implied_growth": implied,
+            "history_comparison": {
+                **history,
+                "gaps_in_points": comparison,
+                "reading": (
+                    "La croissance implicite se lit CONTRE l'histoire de la société, "
+                    "jamais seule. Un écart positif dit que le cours suppose mieux que "
+                    "ce qui a été fait ; il ne dit pas si ce sera fait."
+                ),
+            },
+            "sensitivity": grid,
+        },
+        # --- Le DCF direct vient en second --------------------------------
+        "dcf_fcff": {
+            "scenarios": scenarios,
+            # Recopié ici et pas seulement dans `free_cash_flow` : c'est la
+            # valeur par action qu'un lecteur regarde en premier, et un
+            # indicateur de cohérence rangé deux blocs plus haut ne serait pas
+            # lu au moment où il compte.
+            "capex_coherence": (fcff.get("capex_coherence") or {}),
+            "assumption_rules": {
+                "revenue_growth": (
+                    "CAGR du chiffre d'affaires sur 5 exercices (ou la plus longue "
+                    f"période disponible) ; bas −{SCENARIO_GROWTH_SPREAD_PP:g} pt, "
+                    f"haut +{SCENARIO_GROWTH_SPREAD_PP:g} pt"
+                ),
+                "operating_margin": (
+                    "marge opérationnelle de l'exercice de référence ; "
+                    f"bas −{SCENARIO_MARGIN_SPREAD_PP:g} pt, haut +{SCENARIO_MARGIN_SPREAD_PP:g} pt"
+                ),
+                "capex_pct_of_revenue": (
+                    "moyenne capex / chiffre d'affaires sur 5 exercices ; "
+                    f"bas +{SCENARIO_CAPEX_SPREAD_PP:g} pt (capex plus lourd), "
+                    f"haut −{SCENARIO_CAPEX_SPREAD_PP:g} pt, plancher à 0 "
+                    "(un capex négatif serait un encaissement)"
+                ),
+                "da_pct_of_revenue": (
+                    "D&A / chiffre d'affaires de l'exercice de référence, identique "
+                    "dans les trois scénarios"
+                ),
+                "working_capital_change": WORKING_CAPITAL_NOTE,
+                "overridable": [
+                    "revenue_growth", "operating_margin", "capex_pct_of_revenue",
+                    "terminal_growth", "equity_risk_premium", "cost_of_debt",
+                ],
+            },
+            "sensitivity": grid,
+        },
+    }
+
+
+def _first_missing(market_ev: Any, flow: Any, discount: Any) -> str:
+    if discount is None:
+        return REASON_NO_WACC
+    if flow is None:
+        return "base_free_cash_flow_unavailable"
+    return "enterprise_value_inputs_missing"

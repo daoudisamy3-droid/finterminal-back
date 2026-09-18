@@ -1,0 +1,407 @@
+{
+  "_fixture": {
+    "source": "yfinance + export public FRED",
+    "extracted_at": "2026-09-18T08:27:13+00:00",
+    "script": "python -m scripts.extract_dcf_fixtures",
+    "companyfacts": "réutilisés depuis tests/fixtures/{xbrl,quality}/"
+  },
+  "rates": {
+    "DGS10": {
+      "value": 5.01,
+      "date": "2026-09-16"
+    },
+    "IRLTLT01DEM156N": {
+      "value": 3.18,
+      "date": "2026-08-01"
+    },
+    "DBAA": {
+      "value": 6.44,
+      "date": "2026-09-16"
+    },
+    "DAAA": {
+      "value": 6.0,
+      "date": "2026-09-16"
+    }
+  },
+  "symbols": {
+    "AAPL": {
+      "quote": {
+        "regularMarketPrice": 337.0,
+        "currency": "USD",
+        "regularMarketTime": 1789675201,
+        "exchangeTimezoneName": "America/New_York",
+        "marketState": "PRE"
+      },
+      "splits": {
+        "1987-06-16": 2.0,
+        "2000-06-21": 2.0,
+        "2005-02-28": 2.0,
+        "2014-06-09": 7.0,
+        "2020-08-31": 4.0
+      },
+      "regression": {
+        "daily": {
+          "observations": 1254,
+          "beta": {
+            "value": 1.1826418492918125,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_standard_error": {
+            "value": 0.03236585361951187,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_blume": {
+            "value": 1.1223700390255145,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "correlation": {
+            "value": 0.7183809059926278,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "r_squared": {
+            "value": 0.5160711260947888,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "alpha_annualized_pct": {
+            "value": 6.079210381746597,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          },
+          "alpha_annualized_standard_error_pct": {
+            "value": 8.764674609444587,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          }
+        },
+        "weekly_beta": 1.1441702936235647,
+        "unavailable_reason": null
+      },
+      "benchmark": {
+        "symbol": "^GSPC",
+        "name": "S&P 500",
+        "selection": "market_rule",
+        "rule_key": "us_market",
+        "symbol_market": "us_market",
+        "unavailable_reason": null,
+        "price_series": "close_split_adjusted_only",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "currency_mismatch": false,
+        "close_time_mismatch": false
+      }
+    },
+    "EOG": {
+      "quote": {
+        "regularMarketPrice": 145.47,
+        "currency": "USD",
+        "regularMarketTime": 1789675202,
+        "exchangeTimezoneName": "America/New_York",
+        "marketState": "PRE"
+      },
+      "splits": {
+        "1994-06-16": 2.0,
+        "2005-03-02": 2.0,
+        "2014-04-01": 2.0
+      },
+      "regression": {
+        "daily": {
+          "observations": 1254,
+          "beta": {
+            "value": 0.5570434275825362,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_standard_error": {
+            "value": 0.051755478200361985,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_blume": {
+            "value": 0.7032190964802992,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "correlation": {
+            "value": 0.2910146057701434,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "r_squared": {
+            "value": 0.08468950077155196,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "alpha_annualized_pct": {
+            "value": 11.95507518043066,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          },
+          "alpha_annualized_standard_error_pct": {
+            "value": 14.015385814168951,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          }
+        },
+        "weekly_beta": 0.5228024570893841,
+        "unavailable_reason": null
+      },
+      "benchmark": {
+        "symbol": "^GSPC",
+        "name": "S&P 500",
+        "selection": "portfolio_mapping",
+        "rule_key": "EOG",
+        "symbol_market": "us_market",
+        "unavailable_reason": null,
+        "price_series": "close_split_adjusted_only",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "currency_mismatch": false,
+        "close_time_mismatch": false
+      }
+    },
+    "RIO": {
+      "quote": {
+        "regularMarketPrice": 98.04,
+        "currency": "USD",
+        "regularMarketTime": 1789675261,
+        "exchangeTimezoneName": "America/New_York",
+        "marketState": "PRE"
+      },
+      "splits": {
+        "2010-04-30": 4.0
+      },
+      "regression": {
+        "daily": {
+          "observations": 1228,
+          "beta": {
+            "value": 0.9506251679129386,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 378
+          },
+          "beta_standard_error": {
+            "value": 0.06110726583089236,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 378
+          },
+          "beta_blume": {
+            "value": 0.9669188625016689,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 378
+          },
+          "correlation": {
+            "value": 0.4060242584932587,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 378
+          },
+          "r_squared": {
+            "value": 0.16485569848500053,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 378
+          },
+          "alpha_annualized_pct": {
+            "value": 2.5285726316312114,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 756
+          },
+          "alpha_annualized_standard_error_pct": {
+            "value": 12.288657407269795,
+            "unavailable_reason": null,
+            "observations": 1228,
+            "observations_required": 756
+          }
+        },
+        "weekly_beta": 1.1009449946915062,
+        "unavailable_reason": null
+      },
+      "benchmark": {
+        "symbol": "^FTSE",
+        "name": "FTSE 100",
+        "selection": "portfolio_mapping",
+        "rule_key": "RIO",
+        "symbol_market": "us_market",
+        "unavailable_reason": null,
+        "price_series": "close_split_adjusted_only",
+        "currency": "GBP",
+        "exchange_timezone": "Europe/London",
+        "currency_mismatch": true,
+        "close_time_mismatch": true
+      }
+    },
+    "SAP": {
+      "quote": {
+        "regularMarketPrice": 213.66,
+        "currency": "USD",
+        "regularMarketTime": 1789675253,
+        "exchangeTimezoneName": "America/New_York",
+        "marketState": "PRE"
+      },
+      "splits": {
+        "1998-07-28": 4.0
+      },
+      "regression": {
+        "daily": {
+          "observations": 1254,
+          "beta": {
+            "value": 0.9513202196598212,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_standard_error": {
+            "value": 0.0420326828988765,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_blume": {
+            "value": 0.9673845471720802,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "correlation": {
+            "value": 0.5388401520976521,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "r_squared": {
+            "value": 0.2903487095126209,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "alpha_annualized_pct": {
+            "value": 0.774025261304133,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          },
+          "alpha_annualized_standard_error_pct": {
+            "value": 11.38245241115858,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          }
+        },
+        "weekly_beta": 1.0136299849265942,
+        "unavailable_reason": null
+      },
+      "benchmark": {
+        "symbol": "^GSPC",
+        "name": "S&P 500",
+        "selection": "market_rule",
+        "rule_key": "us_market",
+        "symbol_market": "us_market",
+        "unavailable_reason": null,
+        "price_series": "close_split_adjusted_only",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "currency_mismatch": false,
+        "close_time_mismatch": false
+      }
+    },
+    "JPM": {
+      "quote": {
+        "regularMarketPrice": 349.31,
+        "currency": "USD",
+        "regularMarketTime": 1789675202,
+        "exchangeTimezoneName": "America/New_York",
+        "marketState": "PRE"
+      },
+      "splits": {
+        "1982-04-16": 1.5,
+        "1984-04-16": 1.5,
+        "1998-06-15": 2.0,
+        "2000-06-12": 1.5
+      },
+      "regression": {
+        "daily": {
+          "observations": 1254,
+          "beta": {
+            "value": 0.8888400877865283,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_standard_error": {
+            "value": 0.03188179105392471,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "beta_blume": {
+            "value": 0.9255228588169739,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "correlation": {
+            "value": 0.6188892394345265,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "r_squared": {
+            "value": 0.3830238906878466,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 378
+          },
+          "alpha_annualized_pct": {
+            "value": 7.9731582212981404,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          },
+          "alpha_annualized_standard_error_pct": {
+            "value": 8.633590445008194,
+            "unavailable_reason": null,
+            "observations": 1254,
+            "observations_required": 756
+          }
+        },
+        "weekly_beta": 1.0035705230121945,
+        "unavailable_reason": null
+      },
+      "benchmark": {
+        "symbol": "^GSPC",
+        "name": "S&P 500",
+        "selection": "market_rule",
+        "rule_key": "us_market",
+        "symbol_market": "us_market",
+        "unavailable_reason": null,
+        "price_series": "close_split_adjusted_only",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "currency_mismatch": false,
+        "close_time_mismatch": false
+      }
+    }
+  }
+}

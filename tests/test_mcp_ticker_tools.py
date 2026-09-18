@@ -1,4 +1,4 @@
-"""Les 29 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
+"""Les 31 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
 
 Les trois familles lourdes — `ohlcv`, `filings`, `filings/search` — sont
 entrées sous le plafond de la PR 2, avec un `narrow_with` chacune. `/all`
@@ -52,6 +52,11 @@ US_ONLY_TOOLS = {
     "ticker_short_interest",
     "ticker_filings",
     "ticker_filings_search",
+    # Coût du capital et DCF : ils ne lisent rien d'autre que le payload de
+    # `/fundamentals/long`, donc ils héritent de sa gate — c'est la même raison
+    # qui a fait entrer `ticker_quality` dans cette liste.
+    "ticker_cost_of_capital",
+    "ticker_dcf",
     # Les trois familles « cher ou pas cher » : elles ne lisent rien d'autre
     # que le payload de `/fundamentals/long` et héritent donc de sa gate.
     "ticker_shareholder_returns",
@@ -103,7 +108,7 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
+def test_exactly_thirty_one_ticker_tools_are_registered(tools: dict):
     """23 -> 24 avec `ticker_halal_status`, puis 27 avec les trois analystes.
 
     `ticker_halal_status` est le seul de la famille qui ne relaie AUCUNE
@@ -118,7 +123,7 @@ def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
     Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
     `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 33
+    assert len(tools) == 35
     for name in (
         "ticker_filing_alerts",
         "ticker_estimate_revisions",
@@ -172,9 +177,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 63  # 1 + 33 + 29
+    assert len(names) == 65  # 1 + 35 + 29
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 33
+    assert len([n for n in names if n.startswith("ticker_")]) == 35
 
 
 # --- Les schémas d'entrée ----------------------------------------------------

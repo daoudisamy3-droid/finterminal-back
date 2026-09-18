@@ -384,6 +384,23 @@ CACHE_TTL: dict[str, int] = {
     # que récupérer la mémoire. Clé propre et non celle de `risk` : une
     # nouvelle famille de données a sa clé dans cette table (doctrine Cache).
     "risk_metrics": 604800,
+    # Coût du capital et DCF (`/ticker/{s}/cost-of-capital`, `/ticker/{s}/dcf`).
+    # 15 minutes, le TTL le plus court de cette table après `quote` — et c'est
+    # le PAYLOAD qui l'impose, pas la source : il dépend du COURS, donc il
+    # vieillit à la vitesse du marché, pas à celle des comptes.
+    #
+    # La date de séance est dans la clé, mais elle ne suffit pas : elle ne
+    # bouge pas de la journée, et une valorisation calculée à l'ouverture
+    # serait resservie à la clôture sur le cours de l'ouverture — une valeur
+    # par action et une marge de sécurité fausses de l'amplitude de la séance,
+    # sans rien pour le dire. Les deux jouent ensemble : la clé empêche de
+    # traverser la nuit, le TTL empêche de traverser la séance.
+    #
+    # 15 minutes et pas 60 secondes comme `quote` : ce payload agrège quatre
+    # sources (XBRL 7 j, bêta à la séance, cours 60 s, taux 6 h) et sa lecture
+    # est une lecture d'analyse, pas un ticker de prix. À 60 s le cache ne
+    # servirait à rien ; à 15 min il absorbe les rechargements de page.
+    "valuation": 900,
     # Rendement pour l'actionnaire et bandes de multiples
     # (`/ticker/{s}/shareholder-returns`, `/valuation-bands`). 24 h, et la
     # raison est celle de `quality` — deux caches qui se superposent

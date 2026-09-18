@@ -276,6 +276,20 @@ CACHE_TTL: dict[str, int] = {
     # 13D/13G et Form 144 : dépôts événementiels. 24 h aligne le TTL sur
     # `filings`, qui sert le même `submissions`.
     "ownership": 86400,
+    # Alertes de dépôt (NT, /A, 8-K 4.02/4.01/5.02/1.05/2.01/1.01). 6 h, et
+    # PAS les 24 h de `filings` sous lequel vit l'index qui les produit —
+    # c'est la règle de `/quality` : DEUX CACHES QUI SE SUPERPOSENT MULTIPLIENT
+    # LEURS RETARDS. `submissions` est déjà caché 24 h ; 24 h de plus feraient
+    # 48 h au pire, soit un NT 10-K déposé lundi matin invisible jusqu'à
+    # mercredi matin, sur la famille dont tout l'intérêt est la fraîcheur — un
+    # dépôt peut tomber n'importe quel jour ouvré, et la SEC le publie dans
+    # l'heure. 6 h plafonnent le retard ajouté à un quart de journée.
+    #
+    # 6 h et pas zéro cache : le payload parsé est consulté AVANT le brut (la
+    # leçon de PR #25), et sans lui chaque appel redéscendrait les 4,5 Mo de
+    # `submissions` de JPM depuis Redis pour 24,5 ms de `json.loads` et 14,8 ms
+    # de parcours. 6 h bornent cela à quatre fois par jour et par ticker.
+    "filing_alerts": 21600,
     # Proxy annuel (DEF 14A). 7 jours, PAS 90 : le TTL se cale sur la
     # fréquence de CHANGEMENT, pas sur celle de publication. Le document est
     # annuel mais sa transition est saisonnière — les proxies paraissent de

@@ -34,7 +34,7 @@ from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
 )
-from app.services import governance, ownership, xbrl_facts
+from app.services import filing_alerts, governance, ownership, xbrl_facts
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -529,6 +529,52 @@ class EDGARService:
 
         await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
+
+    # Version de FORME du jeu d'alertes caché. v1 = première version.
+    #
+    # À bumper dès qu'un TYPE entre ou sort de `filing_alerts.ALERT_TYPES`, ou
+    # qu'une étiquette change : ce sont exactement les changements que le
+    # schéma ne trahit pas. Sans bump, un type ajouté resterait invisible sur
+    # tout ticker déjà chaud, et l'appelant lirait « aucune alerte de ce type »
+    # là où il faut lire « ce type n'existait pas quand l'entrée a été écrite ».
+    _FILING_ALERTS_CACHE_VERSION = "v1"
+
+    async def get_filing_alerts(self, symbol: str) -> dict[str, Any]:
+        """Jeu COMPLET d'alertes de dépôt, sans fenêtre. Zéro appel de plus.
+
+        L'index `submissions` est déjà téléchargé et caché 24 h par `/filings`
+        et par `/ownership-filings` : dans le cas nominal cette méthode ne
+        coûte **aucun appel réseau supplémentaire**, seulement une lecture de
+        cache et un parcours pur.
+
+        **La fenêtre n'est PAS appliquée ici, et ce n'est pas un oubli.** Le
+        jeu complet est caché, la fenêtre est appliquée à la sortie par
+        `filing_alerts.build_payload` — même arbitrage que `/analyst-actions` :
+        `months` et `limit` n'entrent pas dans la clé, donc élargir la fenêtre
+        ne relit rien et ne recalcule rien.
+
+        Cache dédié 6 h, sous sa propre version de forme. Le TTL est
+        volontairement plus court que les 24 h de l'index qui l'alimente : deux
+        caches superposés multiplient leurs retards, et un avis de dépôt tardif
+        est précisément la donnée qu'on ne veut pas voir avec deux jours de
+        décalage (cf. le commentaire de `CACHE_TTL["filing_alerts"]`).
+
+        Non-US → 404 `out_of_coverage` (gate côté route, avant tout réseau).
+        """
+        cache_key = Cache.build_key(
+            "edgar",
+            "filing_alerts",
+            symbol.upper(),
+            self._FILING_ALERTS_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        submissions = await self.get_submissions(symbol)
+        extracted = filing_alerts.extract_alerts(submissions)
+        await self.cache.set(cache_key, extracted, CACHE_TTL["filing_alerts"])
+        return extracted
 
     async def _run_metered(self, fn: Any, *args: Any) -> Any:
         """Exécute un bloc edgartools en thread, sous le budget SEC partagé.

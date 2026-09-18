@@ -39,7 +39,7 @@ from app.models.universe import (
     read_snapshot,
 )
 from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
-from app.services import analysts, normalize, quality, short_interest
+from app.services import analysts, filing_alerts, normalize, quality, short_interest
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
@@ -1475,4 +1475,79 @@ async def get_peers(
         data=[{k: v for k, v in row.items() if k != "rn"} for row in rows],
         snapshot_date=snapshot_date,
         snapshot_date_source=snapshot_source,
+    )
+
+
+@router.get("/{symbol}/filing-alerts")
+async def get_filing_alerts(
+    symbol: str,
+    months: int = Query(
+        filing_alerts.DEFAULT_MONTHS,
+        ge=filing_alerts.MIN_MONTHS,
+        le=filing_alerts.MAX_MONTHS,
+        description="Profondeur de la fenêtre, en mois (24 par défaut)",
+    ),
+    limit: int = Query(
+        filing_alerts.DEFAULT_LIMIT,
+        ge=1,
+        le=filing_alerts.MAX_LIMIT,
+        description="Nombre maximal d'alertes servies, appliqué après la fenêtre",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Les dépôts SEC qui signalent quelque chose — sans jamais rien juger.
+
+    Lit l'index `submissions` déjà téléchargé et caché par `/filings` : dans le
+    cas nominal, **aucun appel réseau supplémentaire**. Neuf types, tous
+    adossés à un champ de l'index et à rien d'autre :
+
+    - **NT 10-K / NT 10-Q** — l'émetteur prévient qu'il ne tiendra pas le délai
+      de dépôt de ses comptes ;
+    - **8-K item 4.02** — des comptes déjà publiés ne doivent plus être
+      utilisés ;
+    - **10-K/A, 10-Q/A** — un rapport déjà publié a été modifié ;
+    - **8-K items 4.01, 5.02, 1.05, 2.01, 1.01** — auditeur, dirigeants,
+      incident de cybersécurité, acquisition ou cession, accord significatif.
+
+    **Aucun item n'est deviné.** Mesuré sur 3 631 8-K de 33 émetteurs, la
+    colonne `items` de l'index est renseignée à 100 % ; un 8-K sans item
+    identifiable n'est jamais servi comme alerte et sort dans
+    `coverage.eight_k_without_items`. Le motif d'un `10-K/A` n'est en revanche
+    porté par aucun champ de l'index — l'étiquette dit « rapport annuel modifié
+    après publication », jamais « retraitement ».
+
+    **Aucun verdict, aucun adjectif.** Chaque alerte porte son type, sa date,
+    son lien EDGAR et une étiquette factuelle. `definitions` donne l'ordre de
+    lecture des types, fixé à l'avance et identique pour tous les émetteurs.
+
+    **L'absence d'alerte n'est pas une absence de risque**, et le payload dit
+    pourquoi : `coverage.index_covers_from` et `window_fully_covered` donnent
+    la profondeur RÉELLEMENT examinée — chez un gros déposant, `recent` est une
+    fenêtre glissante de 12 mois (JPM : 26 173 dépôts, 70 pages non
+    téléchargées derrière). `window.alerts_hidden` dit ce que le plafond cache.
+
+    `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut.
+
+    Non-US → 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Alertes de dépôt SEC")
+    _, edgar, _ = services
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        extracted = await edgar.get_filing_alerts(s)
+        # La fenêtre s'applique APRÈS le cache : `months` et `limit` n'entrent
+        # pas dans la clé, donc en changer ne relit ni ne recalcule rien.
+        return filing_alerts.build_payload(
+            extracted,
+            today=datetime.now(timezone.utc).date(),
+            months=months,
+            limit=limit,
+        )
+
+    return await _route(
+        symbol,
+        "filing_alerts",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
     )

@@ -119,18 +119,8 @@ MAX_ALERTS_EXTRACTED = 3000
 # borne comptable : on ne fabrique pas un calendrier pour compter des mois.
 _DAYS_PER_MONTH = 30.44
 
-DISCLAIMER = (
-    "Dépôts SEC listés tels que l'index `submissions` les déclare : forme, "
-    "date, numéro d'accession et, pour les 8-K, la liste d'items publiée par "
-    "la SEC. Aucun document n'est ouvert, aucun texte n'est interprété, aucun "
-    "avis n'est rendu. L'absence d'alerte n'est pas une absence de risque : "
-    "le périmètre est fermé à sept types, la profondeur réellement examinée "
-    "est celle de `coverage.index_covers_from`, et un émetteur peut n'avoir "
-    "déposé aucune de ces formes."
-)
-
 # --------------------------------------------------------------------------
-# Le périmètre : sept types, chacun adossé à un champ de l'index
+# Le périmètre : neuf types, chacun adossé à un champ de l'index
 # --------------------------------------------------------------------------
 #
 # L'ordre est un ordre de LECTURE, fixé à l'avance et identique pour tous les
@@ -196,6 +186,21 @@ ALERT_TYPES: tuple[dict[str, str], ...] = (
 
 _TYPE_ORDER = {spec["type"]: index for index, spec in enumerate(ALERT_TYPES)}
 _LABELS = {spec["type"]: spec["label"] for spec in ALERT_TYPES}
+
+# La phrase servie avec chaque réponse. Elle vit APRÈS `ALERT_TYPES` et compte
+# ses entrées, au lieu d'écrire le nombre à la main : il a déjà divergé — la
+# v1 annonçait « sept types » quand le périmètre en portait neuf. Un périmètre
+# fermé qui annonce mal sa taille est pire qu'un périmètre qui se tait : il
+# invite à conclure sur ce qu'il n'a pas regardé.
+DISCLAIMER = (
+    "Dépôts SEC listés tels que l'index `submissions` les déclare : forme, "
+    "date, numéro d'accession et, pour les 8-K, la liste d'items publiée par "
+    "la SEC. Aucun document n'est ouvert, aucun texte n'est interprété, aucun "
+    "avis n'est rendu. L'absence d'alerte n'est pas une absence de risque : "
+    f"le périmètre est fermé à {len(ALERT_TYPES)} types, la profondeur "
+    "réellement examinée est celle de `coverage.index_covers_from`, et un "
+    "émetteur peut n'avoir déposé aucune de ces formes."
+)
 
 # Item 8-K → type. Le dict est la source de vérité du périmètre 8-K.
 ITEM_TO_TYPE: dict[str, str] = {

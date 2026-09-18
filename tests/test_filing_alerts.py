@@ -286,6 +286,19 @@ def test_a_foreign_private_issuer_files_no_eight_k_and_the_payload_says_so():
     assert "absence d'alerte n'est pas une absence de risque" in data["disclaimer"]
 
 
+def test_the_disclaimer_counts_the_types_instead_of_naming_a_number():
+    """Le nombre annoncé vient de `ALERT_TYPES`, il n'est plus écrit à la main.
+
+    La v1 servait « fermé à sept types » quand le périmètre en portait neuf.
+    Un périmètre fermé qui annonce mal sa taille invite à conclure sur ce
+    qu'il n'a pas regardé — et c'est un défaut qu'aucun schéma ne trahit.
+    """
+    data = payload("RIO")
+    assert f"fermé à {len(fa.ALERT_TYPES)} types" in data["disclaimer"]
+    # Et le nombre annoncé est bien celui que `definitions` sert au lecteur.
+    assert len(data["definitions"]) == len(fa.ALERT_TYPES)
+
+
 def test_nothing_at_all_is_a_different_answer_from_nothing_in_the_window():
     """SPY : zéro alerte sur 367 mois. RIO : zéro sur 24, quatre au-delà."""
     spy = payload("SPY")

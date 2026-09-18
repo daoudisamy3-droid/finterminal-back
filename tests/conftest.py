@@ -180,6 +180,9 @@ class FakeCache:
     async def set(self, key: str, value: Any, ttl: int) -> None:
         return None
 
+    async def delete(self, key: str) -> None:
+        return None
+
     @staticmethod
     def build_key(namespace: str, *parts: Any) -> str:
         chunks = [namespace]

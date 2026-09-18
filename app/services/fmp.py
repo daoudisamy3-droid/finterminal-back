@@ -11,6 +11,7 @@ Le ticker passe en query string (`symbol=...`) et non plus dans l'URL.
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timezone
 from typing import Any
 
 import httpx
@@ -31,8 +32,37 @@ logger = logging.getLogger(__name__)
 _ERROR_REASONS: dict[int, str] = {
     400: "requête refusée (HTTP 400)",
     402: "plan insuffisant (HTTP 402 Payment Required)",
+    403: "accès refusé par le plan (HTTP 403)",
     405: "méthode refusée (HTTP 405)",
     410: "endpoint retiré (HTTP 410)",
+}
+
+# Statuts qui décrivent l'ABONNEMENT et non l'état du service. Chacun est
+# reproductible à l'identique tant que le plan ne change pas, donc chacun est
+# mis en cache négatif. 401 n'y est PAS : une clé invalide est une panne de
+# CONFIGURATION, et la figer six heures ferait survivre l'erreur à sa
+# correction.
+_PLAN_REFUSAL_STATUSES: frozenset[int] = frozenset({400, 402, 403, 405, 410})
+
+# Les trois espèces de non-réponse, et la clé de TTL de chacune. Elles ne se
+# mélangent jamais — c'est tout l'intérêt de les nommer plutôt que de compter
+# un seul « échec » :
+#
+# | espèce        | ce que FMP a dit                    | rappeler FMP ?  |
+# |---------------|-------------------------------------|-----------------|
+# | `refused`     | 400/402/403/405/410, `Error Message`| inutile 6 h     |
+# | `not_found`   | 404 — symbole inconnu de FMP        | inutile 6 h     |
+# | `empty`       | 200 avec un corps vide              | inutile 1 h     |
+#
+# Et ce qui N'ENTRE JAMAIS dans cette table : erreur réseau, timeout, 429,
+# 5xx, corps non-JSON. Ce sont des PANNES — elles disent l'état du service à
+# un instant, pas ce que le plan autorise. Les cacher transformerait une
+# coupure de trente secondes en source éteinte pendant six heures, et rien
+# dans la réponse ne dirait pourquoi.
+_NEGATIVE_KINDS: dict[str, str] = {
+    "refused": "fmp_refusal",
+    "not_found": "fmp_not_found",
+    "empty": "fmp_empty",
 }
 
 
@@ -47,6 +77,78 @@ class FMPService:
     async def close(self) -> None:
         """Ferme le client httpx."""
         await self.client.aclose()
+
+    # --- Cache négatif ------------------------------------------------------
+
+    @staticmethod
+    def negative_key(cache_namespace: str, symbol: str | None, endpoint: str) -> str:
+        """Clé du cache négatif, dans un SOUS-NAMESPACE `neg` bien à part.
+
+        `fmp:NEG:{NAMESPACE}:{SYMBOLE}` ne peut pas entrer en collision avec la
+        clé positive `fmp:{NAMESPACE}:{SYMBOLE}` : un segment de plus, et le
+        segment est réservé. Sans ce segment, un refus écrit sous la clé du
+        succès serait relu comme une réponse — le pire des deux mondes.
+
+        La granularité est celle du REFUS mesuré : par (endpoint, symbole), et
+        non par endpoint. FMP refuse `analyst-estimates` sur EOG et le sert sur
+        ADBE le même jour (mesuré le 2026-09-18) ; un cache par endpoint
+        éteindrait la source pour tout le monde sur le refus d'un seul titre.
+        """
+        return Cache.build_key("fmp", "neg", cache_namespace, symbol or endpoint)
+
+    async def _remember_refusal(
+        self,
+        cache_namespace: str,
+        symbol: str | None,
+        endpoint: str,
+        *,
+        kind: str,
+        reason: str,
+        http_status: int | None,
+    ) -> None:
+        """Enregistre une non-réponse REPRODUCTIBLE. Jamais une panne.
+
+        L'appelant est seul juge de l'espèce : cette méthode ne devine rien et
+        n'est appelée que depuis les branches où la nature du refus est
+        établie. Une panne n'a aucun chemin vers ici — c'est une propriété du
+        code appelant, pas un test défensif posé ici.
+        """
+        ttl_key = _NEGATIVE_KINDS[kind]
+        await self.cache.set(
+            self.negative_key(cache_namespace, symbol, endpoint),
+            {
+                "kind": kind,
+                "reason": reason,
+                "http_status": http_status,
+                "endpoint": endpoint,
+                "at": datetime.now(timezone.utc).isoformat(),
+            },
+            CACHE_TTL[ttl_key],
+        )
+
+    @staticmethod
+    def _replay_refusal(entry: dict[str, Any], endpoint: str) -> Exception:
+        """Rejoue une non-réponse mémorisée SOUS SA PROPRE ESPÈCE.
+
+        Le contrat rendu à l'appelant est exactement celui qu'il aurait eu de
+        FMP : `TickerNotFoundError` sur un 404, `DataIncompleteError` sur un
+        corps vide, `SourceUnavailableError` sur un refus de plan. Rejouer les
+        trois sous une seule exception ferait mentir les chaînes de routing —
+        `try_sources` distingue « au moins une source a dit introuvable » de
+        « toutes ont échoué » pour choisir entre 404 et 503.
+
+        Le motif porte la marque `cache négatif` : un refus relu ne doit pas se
+        lire dans les logs comme un appel sortant qui aurait eu lieu.
+        """
+        kind = entry.get("kind")
+        status = entry.get("http_status")
+        reason = entry.get("reason") or "refus mémorisé"
+        marked = f"{reason} (cache négatif, refus du {entry.get('at')})"
+        if kind == "not_found":
+            return TickerNotFoundError(http_status=status)
+        if kind == "empty":
+            return DataIncompleteError(http_status=status)
+        return SourceUnavailableError("fmp", marked, http_status=status)
 
     async def _get(
         self,
@@ -73,6 +175,12 @@ class FMPService:
 
         Baisser le TTL aurait touché 20 endpoints qui n'ont rien demandé et
         multiplié par 7 leur consommation du budget partagé de 250 appels/jour.
+
+        **Le cache négatif suit la MÊME asymétrie**, et pour la même raison :
+        `bypass_cache` saute la lecture du refus mémorisé, jamais son écriture.
+        Le job de snapshot doit pouvoir constater lui-même qu'un refus tient
+        encore ; l'API, elle, n'a aucune raison de le revérifier vingt fois par
+        heure.
         """
         if self.api_key is None:
             raise SourceUnavailableError("fmp", "clé absente")
@@ -82,20 +190,47 @@ class FMPService:
             cached = await self.cache.get(cache_key)
             if cached is not None:
                 return cached
+            # Le cache négatif est lu APRÈS le positif : un succès mémorisé
+            # doit toujours l'emporter sur un refus plus ancien, et l'inverse
+            # ferait dépendre la réponse de l'ordre des deux écritures.
+            refusal = await self.cache.get(
+                self.negative_key(cache_namespace, symbol, endpoint)
+            )
+            if isinstance(refusal, dict):
+                logger.info(
+                    "FMP %s/%s : refus mémorisé (%s), aucun appel émis",
+                    endpoint,
+                    symbol or "-",
+                    refusal.get("kind"),
+                )
+                raise self._replay_refusal(refusal, endpoint)
 
         full_params = {**params, "apikey": self.api_key}
         url = FMP_BASE_URL + endpoint
         try:
             resp = await self.client.get(url, params=full_params)
         except httpx.RequestError as e:
+            # PANNE, jamais un refus : rien n'est mémorisé. Une coupure de
+            # trente secondes ne doit pas éteindre la source six heures.
             raise SourceUnavailableError("fmp", f"erreur réseau : {e}")
 
         status = resp.status_code
         if status == 429:
+            # Quota atteint : l'état d'un instant, pas ce que le plan autorise.
             raise RateLimitError("fmp", http_status=status)
-        if status in (401, 403):
+        if status == 401:
+            # Clé invalide = panne de CONFIGURATION. Mémoriser un 401 ferait
+            # survivre l'erreur à la correction de la variable.
             raise SourceUnavailableError("fmp", "clé invalide", http_status=status)
         if status == 404:
+            await self._remember_refusal(
+                cache_namespace,
+                symbol,
+                endpoint,
+                kind="not_found",
+                reason="symbole inconnu de FMP (HTTP 404)",
+                http_status=status,
+            )
             raise TickerNotFoundError(http_status=status)
         # TOUT autre statut d'erreur, et pas seulement les 5xx.
         #
@@ -108,11 +243,25 @@ class FMPService:
         # du JSON.
         if status >= 400:
             reason = _ERROR_REASONS.get(status, f"HTTP {status}")
+            if status in _PLAN_REFUSAL_STATUSES:
+                await self._remember_refusal(
+                    cache_namespace,
+                    symbol,
+                    endpoint,
+                    kind="refused",
+                    reason=reason,
+                    http_status=status,
+                )
+            # Tout le reste (5xx, statuts inconnus) est une PANNE : on lève
+            # sans rien mémoriser.
             raise SourceUnavailableError("fmp", reason, http_status=status)
 
         try:
             data = resp.json()
         except Exception:
+            # Un corps non-JSON sous un statut de succès est un accident de
+            # transport (page d'erreur d'un proxy, réponse tronquée), pas un
+            # refus de plan : rien n'est mémorisé.
             raise SourceUnavailableError(
                 "fmp", "réponse non JSON", http_status=status
             )
@@ -131,14 +280,43 @@ class FMPService:
                     endpoint,
                     error_message,
                 )
+            # Un `Error Message` est un refus APPLICATIF servi sous un statut
+            # de succès : « Legacy Endpoint », « Restricted Endpoint », plan
+            # insuffisant. Il est reproductible tant que le plan ne change pas,
+            # donc il se mémorise — c'est le cas le plus coûteux du dépôt,
+            # parce que rien dans le statut HTTP ne le signale.
+            await self._remember_refusal(
+                cache_namespace,
+                symbol,
+                endpoint,
+                kind="refused",
+                reason=error_message,
+                http_status=status,
+            )
             raise SourceUnavailableError("fmp", error_message)
 
         if not data or (isinstance(data, list) and len(data) == 0):
             # Réponse RÉUSSIE sans donnée : le statut est celui du succès, pas
             # un code de refus inventé. C'est ce qui sépare `empty` de
-            # `refused` dans la table des captures.
+            # `refused` dans la table des captures — et c'est pourquoi les deux
+            # ont un TTL différent (1 h contre 6 h).
+            await self._remember_refusal(
+                cache_namespace,
+                symbol,
+                endpoint,
+                kind="empty",
+                reason="réponse vide (HTTP 200 sans donnée)",
+                http_status=status,
+            )
             raise DataIncompleteError(http_status=status)
 
+        # Un succès EFFACE le refus mémorisé, et ce n'est pas une précaution
+        # décorative. Les deux TTL n'ont aucune raison d'être ordonnés : le
+        # positif de `quote` vaut 60 s, le négatif 6 h. Sans cet effacement, un
+        # succès obtenu par `bypass_cache` (le job de snapshot) serait suivi,
+        # 60 s plus tard, du rejeu d'un refus que la source ne fait plus — une
+        # source vivante éteinte par sa propre mémoire.
+        await self.cache.delete(self.negative_key(cache_namespace, symbol, endpoint))
         await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data
 
@@ -225,17 +403,6 @@ class FMPService:
             symbol,
         )
 
-    async def get_key_metrics(
-        self, symbol: str, period: str = "annual", limit: int = 10
-    ) -> Any:
-        return await self._get(
-            "/stable/key-metrics",
-            {"symbol": symbol, "period": period, "limit": limit},
-            f"key_metrics_{period}_{limit}",
-            "fundamentals",
-            symbol,
-        )
-
     async def get_analyst_estimates(
         self, symbol: str, *, bypass_cache: bool = False
     ) -> Any:
@@ -288,18 +455,6 @@ class FMPService:
             {"symbol": symbol, "page": 0, "limit": 100},
             "insider_trading",
             "fundamentals",
-            symbol,
-        )
-
-    async def get_institutional_positions_summary(
-        self, symbol: str, year: int, quarter: int
-    ) -> Any:
-        """Agrégat 13F pour un trimestre donné. Lève DataIncomplete si liste vide."""
-        return await self._get(
-            "/stable/institutional-ownership/symbol-positions-summary",
-            {"symbol": symbol, "year": year, "quarter": quarter},
-            f"institutional_positions_summary_{year}_{quarter}",
-            "holders",
             symbol,
         )
 

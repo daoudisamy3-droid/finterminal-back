@@ -504,6 +504,7 @@ class RecordingCache:
         self.stored = stored
         self.reads = 0
         self.writes: list[tuple[str, object, int]] = []
+        self.deletes: list[str] = []
 
     async def get(self, key: str):
         self.reads += 1
@@ -511,6 +512,12 @@ class RecordingCache:
 
     async def set(self, key: str, value, ttl: int) -> None:
         self.writes.append((key, value, ttl))
+
+    async def delete(self, key: str) -> None:
+        # Un succès FMP efface le refus mémorisé sous la clé négative (cf.
+        # `FMPService._get`). La doublure doit le supporter, sinon c'est elle
+        # qui fait échouer le test et non le code.
+        self.deletes.append(key)
 
     @staticmethod
     def build_key(namespace: str, *parts) -> str:

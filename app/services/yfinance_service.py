@@ -503,18 +503,6 @@ class YFinanceService:
 
         return await self._get_or_fetch(symbol, "splits", "splits", _fetch)
 
-    async def get_major_holders(self, symbol: str) -> Any:
-        def _fetch() -> Any:
-            df = yf.Ticker(symbol, session=self.session).major_holders
-            if df is None:
-                return []
-            try:
-                return _df_to_records(df)
-            except Exception:
-                return []
-
-        return await self._get_or_fetch(symbol, "major_holders", "fundamentals", _fetch)
-
     async def get_institutional_holders(self, symbol: str) -> Any:
         def _fetch() -> Any:
             df = yf.Ticker(symbol, session=self.session).institutional_holders

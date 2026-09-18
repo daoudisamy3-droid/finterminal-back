@@ -93,14 +93,6 @@ class FinnhubClient:
             f"company-news {symbol}",
         )
 
-    async def get_news_sentiment(self, symbol: str) -> dict | None:
-        return await self._safe(
-            lambda: self._get(
-                "/news-sentiment", {"symbol": symbol}, "news_sentiment", symbol, "news"
-            ),
-            f"news-sentiment {symbol}",
-        )
-
     async def get_earnings_calendar(
         self, from_date: str, to_date: str, symbol: str | None = None
     ) -> dict | None:
@@ -125,28 +117,6 @@ class FinnhubClient:
                 "ipo_calendar",
             ),
             "ipo-calendar",
-        )
-
-    async def get_recommendation_trends(self, symbol: str) -> list[dict] | None:
-        return await self._safe(
-            lambda: self._get(
-                "/stock/recommendation", {"symbol": symbol}, "reco_trends", symbol, "analyst_grades"
-            ),
-            f"recommendation {symbol}",
-        )
-
-    async def get_insider_transactions(
-        self, symbol: str, from_date: str, to_date: str
-    ) -> dict | None:
-        return await self._safe(
-            lambda: self._get(
-                "/stock/insider-transactions",
-                {"symbol": symbol, "from": from_date, "to": to_date},
-                "insider_tx",
-                f"{symbol}:{from_date}:{to_date}",
-                "fundamentals",
-            ),
-            f"insider-transactions {symbol}",
         )
 
     async def get_quote(self, symbol: str) -> dict | None:

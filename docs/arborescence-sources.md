@@ -207,6 +207,10 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 
 ### Constaté pendant les livraisons, hors arborescence
 
+- **Deux postes comptables manquants dans l’extraction XBRL** — Le capex pétrolier complet (le flux libre d’EOG sort 2,7 fois trop haut) et les dettes fournisseurs (sans elles, le besoin en fonds de roulement du DCF reste vide). Chacun demande sa mesure sur les 7 000 émetteurs avant d’entrer.
+- **XOM ne sert plus aucune donnée financière** — Le ticker pointe vers une entité SEC dont les comptes sont vides. Le défaut est en amont : il touche les fondamentaux, les scores de qualité, la valorisation et le DCF.
+- **Le screener ne sait pas filtrer sur la taille ni sur la dette** — La capitalisation y est une catégorie de texte. C’est le premier obstacle pour CHERCHER des titres qu’on ne détient pas encore.
+- **La sélection des pairs ignore la taille** — Sur AAPL elle retombe sur des micro-capitalisations, d’où une prime de +3 816 % qui ne veut rien dire.
 - **FMP est toujours en tête des chaînes, et aucun refus n’est mis en cache** — Chaque refus reconsomme le quota de 250 appels par jour. FMP ne répond que pour une liste fixe de symboles.
 - **`AIXA` et `AIXA.DE` en double** — Deux lignes ouvertes pour le même ISIN, deux clés halal distinctes, et la capture quotidienne des estimations passe deux fois. Il faut choisir une forme.
 - **Clé `EIA_API_KEY` à poser sur Railway** — Inscription gratuite sur eia.gov/opendata/register.php. Débloque l’écart saisonnier du pétrole, rien d’autre.

@@ -1,0 +1,713 @@
+"""Le screener comme outil de DÉCOUVERTE : logique pure, aucun réseau, aucune base.
+
+Ce module calcule ce que `scripts/refresh_discovery_metrics.py` écrit dans
+`discovery_metrics`. Il ne redéfinit RIEN de ce qui existe déjà :
+
+- les séries annuelles viennent de `xbrl_facts.extract_fundamentals` ;
+- les ratios du screener restent ceux de `financial_metrics` ;
+- les scores viennent de `quality_scores.compute_quality`, importés et non
+  recopiés — deux implémentations du Piotroski divergeraient sur le critère
+  d'émission d'actions sans qu'aucun test ne casse ;
+- la dette courante passe par `quality_scores.resolve_current_debt`, donc elle
+  ne s'additionne toujours jamais.
+
+Ce qu'il ajoute, et qui n'existait nulle part : la **capitalisation en
+montant**, et l'agrégation des jeux trimestriels d'initiés de la SEC.
+
+La capitalisation, et les trois termes du produit
+------------------------------------------------
+`capitalisation = cours × actions × facteur de splits`.
+
+Le troisième terme est celui qu'on oublie, et le dépôt l'a déjà payé trois
+fois (module portefeuille, Altman Z de `/quality`, bandes de multiples de
+`/relative-valuation`). Un nombre d'actions XBRL est dans la base de son
+DÉPÔT ; une clôture d'aujourd'hui est dans la base d'AUJOURD'HUI. Mesuré le
+2026-09-18 sur 600 émetteurs du périmètre : **40 (6,7 %) ont subi au moins un
+split sur douze mois**, dont ALCE (1 pour 2 500) et ADTX (trois regroupements
+successifs). Sans le facteur, la capitalisation d'ALCE serait 2 500 fois trop
+grande — un résultat qui ne ressemble pas à une panne, seulement à une grosse
+société.
+
+Le `null` reste `null`
+----------------------
+Une capitalisation sans cours, sans actions ou sans facteur de splits
+exploitable n'est pas zéro et n'est pas approchée : elle est absente. Un filtre
+`min_market_cap` écarte alors l'émetteur, exactement comme `roe > 15` écarte un
+ROE inconnu — la doctrine `null ≠ 0` appliquée au filtrage.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from typing import Any, Iterable, Mapping, Sequence
+
+from app.services import quality_scores
+
+logger = logging.getLogger(__name__)
+
+# Version de FORME des lignes écrites par l'ingestion. Elle n'entre dans aucune
+# clé de cache (rien n'est caché ici) : c'est une version DOCUMENTAIRE, au même
+# titre que les `*_SHAPE_VERSION` du module portefeuille, pour dater un
+# changement de contrat de la table.
+DISCOVERY_SHAPE_VERSION = "v1"
+
+# Bases d'actions possibles, de la plus fraîche à la plus ancienne. La base est
+# SERVIE et jamais substituée en silence : `dei` est le nombre de la page de
+# garde du dernier dépôt (quelques semaines), `xbrl_period_end` celui de la
+# clôture d'exercice (jusqu'à douze mois), `xbrl_diluted_average` une MOYENNE
+# d'exercice, qui n'est pas un encours.
+SHARES_BASIS_COVER_PAGE = "dei_cover_page"
+SHARES_BASIS_PERIOD_END = "xbrl_period_end"
+SHARES_BASIS_DILUTED_AVERAGE = "xbrl_diluted_average"
+
+SHARES_BASIS_ORDER: tuple[str, ...] = (
+    SHARES_BASIS_COVER_PAGE,
+    SHARES_BASIS_PERIOD_END,
+    SHARES_BASIS_DILUTED_AVERAGE,
+)
+
+# Code de transaction Form 4 d'un ACHAT SUR LE MARCHÉ. Le seul retenu, et ce
+# choix est la moitié de la mesure.
+#
+# Mesuré sur le jeu `2026q1` (103 733 transactions non dérivées) : `F`
+# (retenue d'actions pour l'impôt) 27 019, `A` (attribution) 24 690, `S`
+# (vente) 22 822, `M` (exercice d'option) 16 300, **`P` (achat) 5 935**. Compter
+# `A` comme un achat ferait passer chaque attribution de RSU pour une
+# conviction ; c'est exactement l'erreur que le vocabulaire de `/insiders`
+# interdit.
+INSIDER_BUY_CODE = "P"
+
+# Symboles SENTINELLES du jeu SEC, à écarter. Mesuré : `ISSUERTRADINGSYMBOL`
+# vaut littéralement « NONE » sur 141 dépôts du jeu `2026q1` et « N/A » sur 34.
+# Sans ce filtre, « NONE » serait le PREMIER titre du classement des achats
+# groupés, avec 141 initiés acheteurs et 1,04 Md$ — un fantôme en tête de la
+# famille de découverte. On joint donc par CIK et le symbole ne sert qu'au
+# rattachement de secours.
+INSIDER_SYMBOL_SENTINELS: frozenset[str] = frozenset(
+    {"", "NONE", "N/A", "NA", "NONE.", "-", "--"}
+)
+
+# Divisions SIC de la SEC (bornes officielles du manuel SIC 1987). Servies à
+# côté du GICS approximé de FinanceDatabase, jamais à sa place : l'un parle le
+# vocabulaire de l'investisseur, l'autre celui du régulateur, et c'est le
+# second qui décide si l'Altman Z d'origine s'applique (SIC 2000-3999).
+SIC_DIVISIONS: tuple[tuple[int, int, str, str], ...] = (
+    (100, 999, "A", "Agriculture, sylviculture et pêche"),
+    (1000, 1499, "B", "Industries extractives"),
+    (1500, 1799, "C", "Construction"),
+    (2000, 3999, "D", "Industrie manufacturière"),
+    (4000, 4999, "E", "Transports, communications et services publics"),
+    (5000, 5199, "F", "Commerce de gros"),
+    (5200, 5999, "G", "Commerce de détail"),
+    (6000, 6799, "H", "Finance, assurance et immobilier"),
+    (7000, 8999, "I", "Services"),
+    (9100, 9999, "J", "Administration publique"),
+)
+
+
+def sic_division(code: Any) -> tuple[str | None, str | None]:
+    """(lettre, libellé) de la division SIC d'un code, ou `(None, None)`.
+
+    Un code hors des bornes du manuel — il en existe, la SEC utilise `6770`
+    « blank checks » comme d'autres codes de commodité — ne se range pas dans
+    une division voisine. `null` plutôt que le voisin, comme partout ailleurs.
+    """
+    try:
+        number = int(str(code).strip())
+    except (TypeError, ValueError):
+        return None, None
+    for low, high, letter, label in SIC_DIVISIONS:
+        if low <= number <= high:
+            return letter, label
+    return None, None
+
+
+def _dec(value: Any) -> Decimal | None:
+    """Nombre → `Decimal` exact et fini, `None` sinon.
+
+    Passage par `str` obligatoire : `Decimal(float)` traîne la poussière
+    binaire du flottant. Même règle que `financial_metrics._dec`. Elle est
+    répétée plutôt qu'importée parce que c'est une CONVERSION de trois lignes,
+    sans décision dedans ; ce qui n'est jamais recopié ici, ce sont les
+    arbitrages — la dette courante et les scores passent par leur module.
+    """
+    if value is None:
+        return None
+    try:
+        number = Decimal(str(value))
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+    return number if number.is_finite() else None
+
+
+def _as_date(value: Any) -> date | None:
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------------------
+# Capitalisation
+# ---------------------------------------------------------------------------
+
+
+def shares_candidates(fundamentals: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Les bases d'actions lisibles dans un payload `/fundamentals/long`.
+
+    Rendues dans l'ordre de `SHARES_BASIS_ORDER`, chacune avec sa valeur et sa
+    date. Le point retenu est le PLUS RÉCENT de chaque concept, daté par son
+    `end` — jamais par `fy`, qui porte l'exercice du dépôt et non celui de la
+    donnée (piège documenté dans `xbrl_facts`).
+    """
+    concepts = (fundamentals or {}).get("concepts") or {}
+    out: list[dict[str, Any]] = []
+    for basis, concept in (
+        (SHARES_BASIS_PERIOD_END, "shares_outstanding_end"),
+        (SHARES_BASIS_DILUTED_AVERAGE, "shares_outstanding_diluted"),
+    ):
+        series = (concepts.get(concept) or {}).get("series") or []
+        best: dict[str, Any] | None = None
+        for point in series:
+            when = _as_date(point.get("end"))
+            value = _dec(point.get("value"))
+            if when is None or value is None or value <= 0:
+                continue
+            if best is None or when > best["as_of"]:
+                best = {"basis": basis, "value": value, "as_of": when}
+        if best is not None:
+            out.append(best)
+    return out
+
+
+def resolve_shares(
+    cover_page: Mapping[str, Any] | None,
+    fundamentals: Mapping[str, Any] | None,
+) -> dict[str, Any] | None:
+    """La base d'actions retenue : la plus FRAÎCHE disponible, nommée.
+
+    `cover_page` est une ligne du cadre SEC `frames`
+    `dei/EntityCommonStockSharesOutstanding` : `{"val": …, "end": …}`. Elle
+    passe en tête parce qu'elle est datée de quelques semaines quand la clôture
+    d'exercice peut avoir douze mois — et une capitalisation d'aujourd'hui se
+    marie mieux avec un encours d'il y a un mois qu'avec un encours d'il y a un
+    an.
+
+    **C'est le contraire de l'arbitrage de `/quality`, et c'est délibéré.**
+    `quality-scores.md` écarte la page de garde `dei` parce que son nombre est
+    daté du DÉPÔT et non de la clôture : pour un Altman Z, qui croise ce nombre
+    avec un cours de FIN D'EXERCICE, c'est disqualifiant. Ici le cours est celui
+    d'aujourd'hui, donc la propriété qui disqualifiait le `dei` — être daté du
+    dépôt — devient exactement ce qu'on cherche. Même donnée, deux emplois,
+    deux verdicts opposés, et la date est servie dans les deux cas.
+
+    Rend `None` si aucune base n'est lisible. Jamais zéro, jamais une moyenne
+    de bases.
+    """
+    if cover_page:
+        value = _dec(cover_page.get("val"))
+        when = _as_date(cover_page.get("end"))
+        if value is not None and value > 0 and when is not None:
+            return {"basis": SHARES_BASIS_COVER_PAGE, "value": value, "as_of": when}
+
+    candidates = shares_candidates(fundamentals or {})
+    for basis in SHARES_BASIS_ORDER:
+        for candidate in candidates:
+            if candidate["basis"] == basis:
+                return candidate
+    return None
+
+
+def split_factor_since(
+    splits: Sequence[tuple[Any, Any]] | None, as_of: date | None
+) -> Decimal:
+    """Produit des splits STRICTEMENT postérieurs à `as_of`. `1` si aucun.
+
+    Le sens : `actions d'aujourd'hui = actions déposées × ce facteur`. Un
+    regroupement (reverse split) a un ratio inférieur à 1 et réduit donc le
+    nombre d'actions, ce qui est le cas dominant du périmètre — 40 émetteurs
+    sur 600, presque tous des micro-capitalisations.
+
+    Strictement postérieurs : un split daté du jour même de la clôture est déjà
+    pris en compte dans le nombre déposé. L'inclure le compterait deux fois.
+    """
+    factor = Decimal(1)
+    if not splits or as_of is None:
+        return factor
+    for when, ratio in splits:
+        day = _as_date(when)
+        value = _dec(ratio)
+        if day is None or value is None or value <= 0:
+            continue
+        if day > as_of:
+            factor *= value
+    return factor
+
+
+# Statuts de la capitalisation. Ils sont SERVIS, jamais tus : une
+# capitalisation absente et une capitalisation refusée ne se diagnostiquent pas
+# pareil, et « pourquoi AAPL n'a-t-il pas de capitalisation ? » doit avoir une
+# réponse dans la ligne elle-même.
+MARKET_CAP_COMPUTED = "computed"
+MARKET_CAP_NO_PRICE = "price_unavailable"
+MARKET_CAP_NO_SHARES = "share_count_unavailable"
+MARKET_CAP_NOT_COMMON = "non_common_share_ticker"
+MARKET_CAP_ADR = "foreign_private_issuer_adr_ratio_unknown"
+MARKET_CAP_SECONDARY = "secondary_ticker_of_the_same_cik"
+MARKET_CAP_UNVERIFIED = "share_basis_unverified"
+
+# Formes de rapport annuel d'un déposant DOMESTIQUE. Importées de
+# `quality_scores`, jamais réécrites : c'est la même frontière, et deux listes
+# divergeraient le jour où la SEC en ajoute une.
+DOMESTIC_ANNUAL_FORMS = quality_scores.DOMESTIC_ANNUAL_FORMS
+
+
+def latest_share_form(fundamentals: Mapping[str, Any] | None) -> str | None:
+    """La forme du dépôt qui porte le point d'actions le plus récent.
+
+    Cherchée sur les deux concepts d'actions, le plus récent par `end`. C'est
+    ce qui distingue un déposant domestique (10-K) d'un déposant privé
+    étranger (20-F/40-F) — donc, en pratique, une action ordinaire d'un ADR.
+    """
+    concepts = (fundamentals or {}).get("concepts") or {}
+    best: tuple[date, str] | None = None
+    for concept in ("shares_outstanding_end", "shares_outstanding_diluted"):
+        for point in (concepts.get(concept) or {}).get("series") or []:
+            when = _as_date(point.get("end"))
+            form = point.get("form")
+            if when is None or not form:
+                continue
+            if best is None or when > best[0]:
+                best = (when, str(form))
+    return best[1] if best else None
+
+
+def qualify_market_cap(
+    symbol: str,
+    *,
+    has_price: bool,
+    has_shares: bool,
+    filer_form: str | None,
+    is_primary_ticker: bool,
+    verified: bool,
+) -> str:
+    """Le statut de la capitalisation d'une ligne. `computed` ou une RAISON.
+
+    Quatre refus, tous mesurés le 2026-09-18 sur les 6 985 émetteurs du
+    périmètre, et chacun corrige un chiffre qui était faux ET plausible :
+
+    1. **Ticker qui n'est pas une action ordinaire.** `BAC-PL` sortait à
+       8 741 Md$ et `WFC-PL` à 3 381 Md$ : `company_tickers.json` fait pointer
+       une préférentielle sur le CIK de la banque, donc le cours de la
+       préférentielle (1 250 $) rencontrait le nombre d'actions ORDINAIRES. Le
+       filtre est la regex stricte `is_us_ticker` du dépôt (`^[A-Z]{1,5}$`),
+       pas une liste de suffixes : elle existe déjà et elle écarte la même
+       chose sur les neuf endpoints à couverture US.
+
+    2. **Déposant privé étranger (20-F/40-F).** VIK sortait à 37 561 Md$, BBD
+       à 36 491, LTM à 29 443, TSM à 11 264 — les capitalisations de quatre
+       sociétés qui, ensemble, ne pèsent pas le dixième de ces chiffres. La
+       cause est nommée dans `docs/relative-valuation.md` : chez un déposant
+       privé étranger, les companyfacts comptent des actions ORDINAIRES et le
+       cours est celui d'un **ADR**, dont le ratio (1 pour 5 chez TSMC) n'est
+       nulle part dans les données. Le refus est le même que celui des
+       multiples de `/relative-valuation`, pour la même raison.
+
+    3. **Second ticker du même CIK.** `GOOG` et `GOOGL` reçoivent tous deux le
+       nombre total d'actions, donc la capitalisation du groupe **en double**
+       dans une liste de découverte ; `HQWWW` (un bon de souscription) hérite
+       du compte d'actions de `HQ`. Le ticker le plus court l'emporte — c'est
+       presque toujours la ligne principale, et c'est déjà le départage que la
+       recherche `q` applique.
+
+    4. **Base non vérifiée.** Sans les companyfacts, la forme du dépôt est
+       inconnue : on ne peut pas distinguer un 10-K d'un 20-F, donc on ne peut
+       pas savoir si le produit a un sens. `null` plutôt qu'un nombre dont on
+       ne sait pas s'il est faux d'un facteur cinq.
+    """
+    from app.routing import is_us_ticker
+
+    if not is_us_ticker(symbol):
+        return MARKET_CAP_NOT_COMMON
+    if not is_primary_ticker:
+        return MARKET_CAP_SECONDARY
+    if not has_price:
+        return MARKET_CAP_NO_PRICE
+    if not has_shares:
+        return MARKET_CAP_NO_SHARES
+    if not verified:
+        return MARKET_CAP_UNVERIFIED
+    if filer_form is not None and filer_form not in DOMESTIC_ANNUAL_FORMS:
+        return MARKET_CAP_ADR
+    if filer_form is None:
+        return MARKET_CAP_UNVERIFIED
+    return MARKET_CAP_COMPUTED
+
+
+def primary_tickers(scope: Sequence[tuple[str, int]]) -> set[str]:
+    """Les symboles qui portent la capitalisation de leur CIK.
+
+    Un CIK, une capitalisation. Le symbole le plus COURT gagne, départagé par
+    l'ordre alphabétique — `GOOG` avant `GOOGL`, `HQ` avant `HQWWW`. Mesuré :
+    le périmètre compte 6 985 symboles pour 5 763 CIK, donc **1 222 lignes**
+    sont des secondes cotations du même émetteur, qui recevraient toutes la
+    capitalisation du groupe.
+    """
+    best: dict[int, str] = {}
+    for symbol, cik in scope:
+        current = best.get(cik)
+        if current is None or (len(symbol), symbol) < (len(current), current):
+            best[cik] = symbol
+    return set(best.values())
+
+
+def market_capitalization(
+    price: Any, shares: Mapping[str, Any] | None, factor: Decimal | None
+) -> float | None:
+    """`cours × actions × facteur`, ou `None`. Jamais zéro par défaut."""
+    close = _dec(price)
+    if close is None or close <= 0 or not shares:
+        return None
+    count = _dec(shares.get("value"))
+    if count is None or count <= 0:
+        return None
+    multiplier = factor if factor is not None else Decimal(1)
+    if multiplier <= 0:
+        return None
+    try:
+        return float(close * count * multiplier)
+    except (InvalidOperation, OverflowError):
+        return None
+
+
+def dividends_in_current_basis(
+    dividends: Sequence[tuple[Any, Any]] | None,
+    splits: Sequence[tuple[Any, Any]] | None,
+) -> Decimal | None:
+    """Somme des coupons de la fenêtre, TOUS ramenés dans la base d'aujourd'hui.
+
+    **Le piège des splits, quatrième instance, et il se voit dans le chiffre.**
+    Mesuré le 2026-09-18 sur les 6 985 émetteurs du périmètre : GMEX sortait à
+    un rendement de **13 340 %** — 50,40 $ de coupons sur douze mois pour un
+    cours de 0,38 $. La société a subi un regroupement de 1 pour 8 064 dans la
+    fenêtre : les coupons versés avant valent, par action d'aujourd'hui,
+    8 064 fois moins. Chaque coupon est donc multiplié par le produit des
+    splits POSTÉRIEURS à son détachement, exactement comme la clôture l'est
+    déjà par Yahoo.
+
+    C'est la même règle que `total_return.py` applique aux séries de
+    rendement : on ne compare jamais deux montants par action de deux bases
+    différentes. Ce module ne recopie pas `total_return_factors` — il applique
+    la règle à une somme de coupons, pas à une série de clôtures — mais il en
+    partage la doctrine, et il l'écrit ici pour que le lecteur la retrouve.
+
+    **Ce qui reste APRÈS correction n'est pas écrêté**, et c'est délibéré :
+    les douze autres rendements au-dessus de 50 % mesurés le même jour sont
+    RÉELS (ELME 894 %, NLOP 183 %, AIV 226 % : des distributions de
+    liquidation de foncières). Même doctrine que le ROE de 649 % de HALO —
+    `max_dividend_yield` est le levier offert à l'appelant, pas un écrêtage
+    imposé.
+    """
+    if not dividends:
+        return None
+    total = Decimal(0)
+    seen = False
+    for when, amount in dividends:
+        day = _as_date(when)
+        coupon = _dec(amount)
+        if day is None or coupon is None or coupon <= 0:
+            continue
+        seen = True
+        total += coupon * split_factor_since(splits, day)
+    return total if seen else None
+
+
+def dividend_yield(dividend_ttm: Any, price: Any) -> float | None:
+    """Rendement du dividende en %, ou `None`.
+
+    **Un émetteur sans dividende rend `None`, pas `0`**, et c'est le point qui
+    compte : `dividend_yield >= 3` et `dividend_yield <= 3` doivent tous deux
+    l'écarter. Écrire zéro le ferait apparaître dans « rendement au plus 3 % »,
+    où il n'a rien à faire — c'est une société qui ne distribue pas, pas une
+    société qui distribue peu. Mesuré : 38,2 % des émetteurs du périmètre ont
+    versé au moins un dividende sur douze mois glissants.
+
+    Le dividende et le cours viennent de la MÊME réponse yfinance, donc de la
+    même devise et de la même unité. C'est ce qui met ce quotient hors de
+    portée du piège `Adj Close` des cotations en sous-unité : on ne lit ni
+    `Adj Close`, ni une devise déduite d'un suffixe.
+    """
+    coupon = _dec(dividend_ttm)
+    close = _dec(price)
+    if coupon is None or close is None:
+        return None
+    if coupon <= 0 or close <= 0:
+        return None
+    return float(coupon / close * 100)
+
+
+# ---------------------------------------------------------------------------
+# Scores de qualité, aplatis en colonnes filtrables
+# ---------------------------------------------------------------------------
+
+
+def total_debt(fundamentals: Mapping[str, Any], year: int | None) -> Decimal | None:
+    """Dette financière totale d'un exercice : long terme + courante.
+
+    La composante courante passe par `quality_scores.resolve_current_debt`, qui
+    prend le total publié s'il existe, sinon la composante publiée SEULE, et
+    jamais une somme de composantes — leur addition dépasse le total publié
+    chez 22,5 % des émetteurs qui publient les trois.
+
+    **Une dette courante non résolue ne vaut pas zéro** : l'absence rend la
+    dette long terme seule, `debt_basis` le dira côté appelant. Une dette long
+    terme absente rend `None` — un émetteur qui ne tague rien n'est pas un
+    émetteur sans dette.
+
+    `quality_scores._Series` est un nom privé, et l'emprunter est assumé :
+    `resolve_current_debt` l'exige en argument, et la seule alternative serait
+    de réécrire ici l'arbitrage des trois concepts de dette courante. Une
+    seconde implémentation divergerait sur `ShorttermBorrowings` — le concept
+    qui inclut déjà les échéances du long terme une fois sur deux en IFRS —
+    sans qu'aucun test ne casse. Un import privé se voit ; une divergence non.
+    """
+    if year is None:
+        return None
+    series = quality_scores._Series(dict(fundamentals or {}))
+    long_term = series.value("long_term_debt", year)
+    if long_term is None:
+        return None
+    current, _basis, _reason = quality_scores.resolve_current_debt(series, year)
+    return long_term + current if current is not None else long_term
+
+
+def _score(block: Any) -> float | None:
+    """La valeur d'un bloc de score, ou `None`. `status` prime sur `value`."""
+    if not isinstance(block, Mapping):
+        return None
+    value = block.get("value")
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number == number else None  # NaN écarté
+
+
+def flatten_quality(quality: Mapping[str, Any] | None) -> dict[str, Any]:
+    """Les scores du DERNIER exercice, à plat, prêts pour des colonnes SQL.
+
+    Un seul exercice, et c'est une décision : filtrer l'univers demande une
+    valeur par émetteur, pas une série. `/quality` reste la route qui sert
+    l'historique complet, avec ses statuts, ses seuils de référence et ses
+    raisons — ce qui est aplati ici est une COORDONNÉE de filtrage, jamais un
+    substitut au payload.
+
+    **Le Z d'origine n'est pas aplati.** Il exige un cours daté à sept jours de
+    la clôture, un code SIC 2000-3999 et un déposant domestique : trois entrées
+    qui appartiennent à trois étapes d'ingestion différentes. Mesuré sur 500
+    émetteurs sans bloc de marché, il sort à 0 % — une colonne toujours nulle
+    n'est pas un filtre. Le Z″ (1995) n'exige aucun prix : **63,4 %**.
+
+    `piotroski` est rendu avec `piotroski_criteria_evaluated` parce que 6 sur 7
+    n'est pas 6 sur 9. Un score partiel sans son dénominateur se lirait comme
+    un score complet médiocre.
+    """
+    years = (quality or {}).get("years") or []
+    if not years:
+        return {
+            "quality_fiscal_year": None,
+            "piotroski": None,
+            "piotroski_criteria_evaluated": None,
+            "altman_z2": None,
+            "roic": None,
+            "dupont_roe": None,
+            "beneish_m": None,
+        }
+    latest = years[0]
+    piotroski_block = latest.get("piotroski") or {}
+    dupont_block = (latest.get("dupont") or {}).get("three_factor") or {}
+    roic_block = latest.get("roic") or {}
+    altman_block = (latest.get("altman") or {}).get("z_double_prime") or {}
+
+    roic_value = _score(roic_block)
+    dupont_value = _score(dupont_block)
+    return {
+        "quality_fiscal_year": latest.get("fiscal_year"),
+        "piotroski": _score(piotroski_block),
+        "piotroski_criteria_evaluated": piotroski_block.get("criteria_evaluated"),
+        "altman_z2": _score(altman_block),
+        # ROIC et ROE sont servis par `/quality` en FRACTION (0,25 = 25 %) ;
+        # les colonnes du screener sont en POURCENT, comme `roe` et `roa` de
+        # `financial_metrics`. Mélanger les deux unités dans une même ligne de
+        # screener rendrait « ROIC ≥ 10 » ambigu, et l'ambiguïté se trancherait
+        # au détriment de l'appelant.
+        "roic": roic_value * 100 if roic_value is not None else None,
+        "dupont_roe": dupont_value * 100 if dupont_value is not None else None,
+        "beneish_m": _score(latest.get("beneish") or {}),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Achats groupés d'initiés — une MESURE, jamais un signal
+# ---------------------------------------------------------------------------
+
+
+def clean_issuer_symbol(raw: Any) -> str | None:
+    """Le symbole de l'émetteur d'un dépôt Form 4, ou `None`.
+
+    `ISSUERTRADINGSYMBOL` n'est pas un champ de confiance : mesuré sur le jeu
+    `2026q1`, il vaut littéralement « NONE » sur 141 dépôts et « N/A » sur 34.
+    Ces chaînes ne sont pas vides — elles traverseraient tout traitement qui ne
+    teste que la vacuité, et « NONE » arriverait EN TÊTE du classement des
+    achats groupés avec 141 initiés et 1,04 Md$.
+    """
+    if raw is None:
+        return None
+    symbol = str(raw).strip().upper()
+    if symbol in INSIDER_SYMBOL_SENTINELS:
+        return None
+    return symbol or None
+
+
+def aggregate_insider_buys(
+    submissions: Mapping[str, Mapping[str, Any]],
+    owners: Mapping[str, Iterable[str]],
+    transactions: Iterable[Mapping[str, Any]],
+) -> dict[int, dict[str, Any]]:
+    """`{cik émetteur: agrégat}` des achats de marché d'un jeu trimestriel.
+
+    **La clé est le CIK de l'émetteur, pas son symbole.** Le symbole est un
+    champ déclaratif du dépôt (cf. `clean_issuer_symbol`) ; le CIK est
+    l'identifiant que la SEC attribue, et c'est celui que `financial_metrics`
+    porte déjà. Joindre par CIK supprime d'un coup les sentinelles, les
+    symboles vides et les changements de ticker.
+
+    **Les initiés sont comptés DISTINCTS, par leur CIK de déclarant.** Un
+    dirigeant qui achète trois fois dans le trimestre dépose trois Form 4 : les
+    compter comme trois personnes ferait passer une conviction individuelle
+    pour un mouvement collectif, ce qui est précisément ce que la famille
+    prétend mesurer. Le nombre de transactions est servi à part.
+
+    Seul le code `P` est retenu (achat sur le marché). Mesuré sur `2026q1` :
+    5 935 achats contre 24 690 attributions et 27 019 retenues fiscales.
+    """
+    aggregates: dict[int, dict[str, Any]] = {}
+    for row in transactions:
+        if (row.get("TRANS_CODE") or "").strip() != INSIDER_BUY_CODE:
+            continue
+        accession = row.get("ACCESSION_NUMBER")
+        submission = submissions.get(accession) if accession else None
+        if not submission:
+            continue
+        try:
+            cik = int(str(submission.get("ISSUERCIK")).strip())
+        except (TypeError, ValueError):
+            continue
+
+        bucket = aggregates.setdefault(
+            cik,
+            {
+                "cik": cik,
+                "symbol": clean_issuer_symbol(submission.get("ISSUERTRADINGSYMBOL")),
+                "buyers": set(),
+                "transactions": 0,
+                "value": Decimal(0),
+                "first_trade": None,
+                "last_trade": None,
+            },
+        )
+        if bucket["symbol"] is None:
+            bucket["symbol"] = clean_issuer_symbol(
+                submission.get("ISSUERTRADINGSYMBOL")
+            )
+        bucket["transactions"] += 1
+        for owner in owners.get(accession, ()):  # type: ignore[arg-type]
+            owner_id = str(owner or "").strip()
+            if owner_id:
+                bucket["buyers"].add(owner_id)
+
+        shares = _dec(row.get("TRANS_SHARES"))
+        price = _dec(row.get("TRANS_PRICEPERSHARE"))
+        # **Un achat à prix nul n'est pas compté en valeur, et la transaction
+        # l'est quand même.** Un prix absent (exercice conditionnel, plan)
+        # n'annule pas l'achat ; l'écrire à zéro écraserait la valeur du titre.
+        if shares is not None and price is not None and shares > 0 and price > 0:
+            bucket["value"] += shares * price
+
+        traded = parse_dataset_date(row.get("TRANS_DATE"))
+        if traded is not None:
+            if bucket["first_trade"] is None or traded < bucket["first_trade"]:
+                bucket["first_trade"] = traded
+            if bucket["last_trade"] is None or traded > bucket["last_trade"]:
+                bucket["last_trade"] = traded
+
+    return aggregates
+
+
+_MONTHS = {
+    "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
+    "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12,
+}
+
+
+def parse_dataset_date(raw: Any) -> date | None:
+    """Date d'un jeu structuré SEC : `31-MAR-2026`, ou ISO en repli.
+
+    Le format n'est pas ISO et ne l'a jamais été dans ces jeux. Le parser à la
+    main plutôt que par `strptime` évite de dépendre de la locale du process :
+    `%b` lit les mois dans la langue courante, et un serveur en français
+    refuserait `MAR`.
+    """
+    if raw is None:
+        return None
+    text = str(raw).strip().upper()
+    if not text:
+        return None
+    parts = text.split("-")
+    if len(parts) == 3 and parts[1] in _MONTHS:
+        try:
+            return date(int(parts[2]), _MONTHS[parts[1]], int(parts[0]))
+        except ValueError:
+            return None
+    return _as_date(text)
+
+
+def insider_rows(
+    aggregates: Mapping[int, Mapping[str, Any]],
+    cik_to_symbol: Mapping[int, str],
+    window: tuple[date | None, date | None],
+    dataset: str,
+    today: date,
+) -> list[dict[str, Any]]:
+    """Agrégats → lignes de `discovery_metrics`, pour les CIK du périmètre.
+
+    Un émetteur du jeu absent du périmètre n'est pas écrit : la table est clée
+    par symbole, et un achat groupé sur un titre que le screener ne sait pas
+    servir n'est atteignable par aucun filtre.
+    """
+    start, end = window
+    rows: list[dict[str, Any]] = []
+    for cik, bucket in aggregates.items():
+        symbol = cik_to_symbol.get(cik)
+        if not symbol:
+            continue
+        rows.append(
+            {
+                "symbol": symbol,
+                "cik": cik,
+                "insider_buyers": len(bucket.get("buyers") or ()),
+                "insider_buy_transactions": bucket.get("transactions") or 0,
+                "insider_buy_value": float(bucket.get("value") or 0) or None,
+                "insider_window_start": start,
+                "insider_window_end": end,
+                "insider_dataset": dataset,
+                "insider_snapshot_date": today,
+            }
+        )
+    return rows

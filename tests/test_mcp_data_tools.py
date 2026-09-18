@@ -56,7 +56,7 @@ def test_exactly_thirty_six_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 36
+    assert len(tools) == 37
     assert "portfolio_performance" in tools
     assert "cftc_positioning" in tools
     assert "markets_sectors" in tools
@@ -88,8 +88,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 72
-    assert len(set(names)) == 72, "deux outils portent le même nom"
+    assert len(names) == 73
+    assert len(set(names)) == 73, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():
@@ -179,16 +179,49 @@ def test_the_schema_is_stricter_than_the_route_and_says_so():
 
 
 def test_the_screener_exposes_every_parameter_of_the_route(tools: dict):
-    """22 paramètres, pas un objet libre.
+    """35 paramètres, pas un objet libre.
 
     Les aplatir ferait perdre à l'agent les valeurs par défaut et les types —
     et c'est précisément ce que l'outil-par-route existe pour préserver.
+
+    Le compteur est passé de 22 à 35 avec les filtres de DÉCOUVERTE. Chacun
+    aurait pu être « simplifié » en un objet de filtres libre ; aucun ne l'a
+    été, pour la raison ci-dessus.
     """
     props = tools["screener"].inputSchema["properties"]
 
-    assert len(props) == 22
+    assert len(props) == 35
     for expected in ("sector", "min_roe", "max_roe", "sort", "order", "limit", "offset"):
         assert expected in props
+    # Les treize filtres de découverte, nommés un par un : un paramètre ajouté
+    # à la route et oublié dans l'outil MCP rendrait le filtre inatteignable
+    # pour l'agent, sans qu'aucun appel n'échoue.
+    for expected in (
+        "min_market_cap", "max_market_cap",
+        "min_dividend_yield", "max_dividend_yield",
+        "max_debt_to_market_cap",
+        "min_piotroski", "min_altman_z2", "min_roic", "max_roic",
+        "min_insider_buyers", "min_insider_buy_value",
+        "sic", "sic_division",
+    ):
+        assert expected in props, expected
+
+
+def test_the_screener_tool_covers_every_bound_the_route_accepts():
+    """Le schéma MCP et les bornes de la route ne doivent pas diverger.
+
+    Le seul écart TOLÉRÉ est `q` : la recherche par nom sert un humain qui
+    tape dans une barre, pas un agent qui sait déjà quel univers il veut.
+    Tout autre filtre absent du schéma serait inatteignable pour l'agent.
+    """
+    import inspect
+
+    from app.mcp_tools_data import register
+    from app.routes.screener import _METRIC_BOUNDS
+
+    source = inspect.getsource(register)
+    for name in _METRIC_BOUNDS:
+        assert f"{name}: float | None = None" in source, name
 
 
 def test_the_screener_keeps_the_api_defaults(tools: dict):

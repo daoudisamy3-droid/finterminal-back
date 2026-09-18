@@ -181,6 +181,38 @@ class UniverseItem(BaseModel):
     revenue_cagr_5y: float | None = None
     net_income_cagr_3y: float | None = None
 
+    # Colonnes de DÉCOUVERTE (`discovery_metrics`), jointes en LEFT elles
+    # aussi. `market_cap` ci-dessus reste la CATÉGORIE textuelle de
+    # FinanceDatabase ; `market_cap_usd` est le montant. Les deux cohabitent à
+    # dessein : la catégorie existe sur des lignes que le montant ne couvre pas
+    # (un émetteur sans dépôt XBRL n'a pas de nombre d'actions), et la
+    # remplacer silencieusement aurait vidé un filtre que le front utilise
+    # déjà. Le nom porte l'unité pour qu'aucun lecteur n'ait à la deviner.
+    market_cap_usd: float | None = None
+    # POURQUOI le montant est absent, quand il l'est. `computed` ou une raison
+    # nommée : `non_common_share_ticker`, `foreign_private_issuer_adr_ratio_unknown`,
+    # `secondary_ticker_of_the_same_cik`, `share_basis_unverified`,
+    # `price_unavailable`, `share_count_unavailable`. Une absence muette
+    # enverrait chercher la panne au mauvais endroit.
+    market_cap_status: str | None = None
+    price: float | None = None
+    price_date: date | None = None
+    shares_outstanding: float | None = None
+    shares_basis: str | None = None
+    shares_as_of: date | None = None
+    dividend_yield: float | None = None
+    debt_to_market_cap: float | None = None
+    piotroski: float | None = None
+    piotroski_criteria_evaluated: int | None = None
+    altman_z2: float | None = None
+    roic: float | None = None
+    sic: int | None = None
+    sic_description: str | None = None
+    sic_division: str | None = None
+    insider_buyers: int | None = None
+    insider_window_start: date | None = None
+    insider_window_end: date | None = None
+
 
 class ScreenerResponse(BaseModel):
     """Réponse de /api/v1/screener.
@@ -200,6 +232,14 @@ class ScreenerResponse(BaseModel):
     snapshot_date_source: str | None = None
     metrics_snapshot_date: date | None = None
     metrics_source_snapshot: date | None = None
+    # QUATRE dates de plus, une par étape d'ingestion de `discovery_metrics`.
+    # Les fondre en une seule ferait passer un jeu d'initiés vieux de cinq mois
+    # pour aussi frais que le cours du jour — c'est exactement la faute que
+    # `metrics_snapshot_date` a été créée pour éviter, au niveau au-dessus.
+    market_snapshot_date: date | None = None
+    quality_snapshot_date: date | None = None
+    classification_snapshot_date: date | None = None
+    insider_snapshot_date: date | None = None
 
 
 class MetricBounds(BaseModel):
@@ -225,10 +265,19 @@ class ScreenerOptions(BaseModel):
     exchange: list[str]
     mic: list[str]
     metrics: dict[str, MetricBounds] = {}
+    # Divisions SIC RÉELLEMENT présentes dans la base, pas les dix du manuel :
+    # proposer une division que l'univers ne porte pas ferait cliquer sur un
+    # filtre qui rend zéro ligne. Chaque entrée porte sa lettre, son libellé et
+    # son compte — `{"letter": "D", "label": "…", "count": 1234}`.
+    sic_divisions: list[dict[str, Any]] = []
     source: str = UNIVERSE_SOURCE
     snapshot_date: date | None = None
     snapshot_date_source: str | None = None
     metrics_snapshot_date: date | None = None
+    market_snapshot_date: date | None = None
+    quality_snapshot_date: date | None = None
+    classification_snapshot_date: date | None = None
+    insider_snapshot_date: date | None = None
 
 
 class PeersResponse(BaseModel):
@@ -243,3 +292,77 @@ class PeersResponse(BaseModel):
     # Renseigné uniquement quand aucun pair n'est calculable (industrie ou pays
     # absent du dataset) : une liste vide n'est jamais rendue sans explication.
     reason: str | None = None
+
+
+# Libellé servi avec chaque réponse d'achats groupés. UNE MESURE, PAS UN SIGNAL.
+#
+# Même doctrine que `/insiders`, `/ownership-filings` et `/quality` : on sert
+# une coordonnée, l'appelant décide. Le compte d'initiés acheteurs est un fait
+# public déposé à la SEC ; « plusieurs dirigeants ont acheté » n'est pas « il
+# faut acheter », et la distance entre les deux est exactement ce que cette
+# phrase protège. Un test verrouille l'absence de vocabulaire de jugement dans
+# le payload.
+INSIDER_CLUSTER_NOTICE = (
+    "Nombre d'initiés distincts ayant déclaré un achat sur le marché "
+    "(code de transaction « P » des Form 3/4/5) pendant la fenêtre de dépôt "
+    "du jeu trimestriel nommé. C'est une mesure de dépôts publics, pas une "
+    "recommandation : aucune conclusion n'en est tirée ici."
+)
+
+
+class InsiderClusterItem(BaseModel):
+    """Un titre où plusieurs initiés ont déclaré un achat sur la fenêtre.
+
+    `insider_buyers` compte des PERSONNES distinctes, pas des transactions :
+    un dirigeant qui achète trois fois dépose trois Form 4, et le compter
+    trois fois ferait passer une conviction individuelle pour un mouvement
+    collectif — ce que la famille prétend justement mesurer.
+    """
+
+    symbol: str
+    name: str | None = None
+    sector: str | None = None
+    industry: str | None = None
+    country: str | None = None
+    mic: str | None = None
+
+    insider_buyers: int | None = None
+    insider_buy_transactions: int | None = None
+    insider_buy_value: float | None = None
+    insider_window_start: date | None = None
+    insider_window_end: date | None = None
+    insider_dataset: str | None = None
+
+    market_cap_usd: float | None = None
+    # POURQUOI le montant est absent, quand il l'est. `computed` ou une raison
+    # nommée : `non_common_share_ticker`, `foreign_private_issuer_adr_ratio_unknown`,
+    # `secondary_ticker_of_the_same_cik`, `share_basis_unverified`,
+    # `price_unavailable`, `share_count_unavailable`. Une absence muette
+    # enverrait chercher la panne au mauvais endroit.
+    market_cap_status: str | None = None
+    price: float | None = None
+    roe: float | None = None
+    piotroski: float | None = None
+
+
+class InsiderClusterResponse(BaseModel):
+    """Réponse de `/api/v1/screener/insider-cluster-buys`.
+
+    `window_start` / `window_end` bornent les DÉPÔTS du jeu, et ils sont en
+    tête du payload pour une raison : le jeu trimestriel le plus récent au
+    2026-09-18 est `2026q1`, donc « récemment » veut dire janvier-mars 2026.
+    Servir cette famille sans dater sa fenêtre serait la seule vraie façon de
+    mentir ici.
+    """
+
+    items: list[InsiderClusterItem]
+    total: int
+    limit: int
+    offset: int
+    min_buyers: int
+    dataset: str | None = None
+    window_start: date | None = None
+    window_end: date | None = None
+    notice: str = INSIDER_CLUSTER_NOTICE
+    source: str = "sec_insider_transactions_data_sets"
+    snapshot_date: date | None = None

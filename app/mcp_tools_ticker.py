@@ -1,4 +1,4 @@
-"""Outils MCP de la famille ticker — 28 outils.
+"""Outils MCP de la famille ticker — 30 outils.
 
 Un outil par route, décision argumentée au §5.5 du rapport de Phase 0. Les
 trois raisons, dans l'ordre de force :
@@ -76,7 +76,7 @@ _EMPTY_ON_UNKNOWN = (
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 28 outils de la famille ticker."""
+    """Enregistre les 30 outils de la famille ticker."""
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -709,6 +709,56 @@ def register(server: FastMCP) -> None:
             f"/api/v1/ticker/{symbol}/filings/search",
             {"q": q},
             narrow_with="une requête `q` plus étroite",
+        )
+
+    @server.tool()
+    async def ticker_filing_alerts(
+        symbol: str, months: int = 24, limit: int = 200
+    ) -> dict[str, Any]:
+        """Dépôts SEC qui signalent un événement — AUCUN VERDICT, AUCUN SCORE.
+
+        Neuf types, chacun adossé à un champ de l'index `submissions` et à
+        rien d'autre : NT 10-K / NT 10-Q (comptes déposés en retard), 8-K item
+        4.02 (comptes publiés déclarés non utilisables par l'émetteur), 10-K/A
+        et 10-Q/A, puis les 8-K items 4.01 (auditeur), 5.02 (dirigeant ou
+        administrateur), 1.05 (incident de cybersécurité), 2.01 (acquisition
+        ou cession) et 1.01 (accord significatif).
+
+        Chaque alerte porte SON TYPE, SA DATE, SON LIEN EDGAR et une étiquette
+        factuelle. Rien d'autre : pas de note, pas de gravité chiffrée, pas
+        d'adjectif. `definitions` donne l'ordre de lecture des types, fixé à
+        l'avance et identique pour tous les émetteurs — c'est un ordre sur des
+        TYPES D'ÉVÉNEMENT, jamais une appréciation de l'émetteur.
+
+        AUCUN ITEM N'EST DEVINÉ. Mesuré sur 3 631 8-K de 33 émetteurs, la
+        colonne `items` de l'index est renseignée à 100,00 %. Un 8-K sans item
+        identifiable n'est jamais servi comme alerte ; il est compté dans
+        `coverage.eight_k_without_items`.
+
+        CE QUE L'INDEX NE DIT PAS, et qui n'est donc pas servi : le MOTIF d'un
+        `10-K/A` — mesuré sur 39 `10-K/A`, `primaryDocDescription` ne distingue
+        jamais un retraitement d'un simple ajout de la Partie III, d'où
+        l'étiquette « rapport annuel modifié après publication » et jamais
+        « retraitement » ; et le DÉSACCORD avec l'auditeur sortant sur un item
+        4.01, qui vit dans le document, pas dans l'index.
+
+        L'ABSENCE D'ALERTE N'EST PAS UNE ABSENCE DE RISQUE, et le payload dit
+        pourquoi. `coverage.index_covers_from`, `depth_examined_months` et
+        `window_fully_covered` donnent la profondeur RÉELLEMENT examinée :
+        chez un gros déposant `recent` est une fenêtre glissante de 12 mois
+        (JPM : 26 173 dépôts, 70 pages laissées de côté). Un déposant étranger
+        ne dépose aucun 8-K (RIO : 0 sur 1 001 dépôts). Et le périmètre est
+        fermé à neuf types, listés dans `definitions`.
+
+        `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut,
+        appliqué APRÈS la fenêtre ; `window.alerts_hidden` dit ce qu'il cache.
+        Pire cas mesuré : 50,1 Ko sur 120 mois (RIOT, 139 alertes).
+
+        US uniquement -> 404 `out_of_coverage`.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/filing-alerts",
+            {"months": months, "limit": limit},
         )
 
     @server.tool()

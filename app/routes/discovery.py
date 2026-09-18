@@ -65,17 +65,17 @@ router = APIRouter(prefix="/api/v1", tags=["discovery"])
 # `fx.approximation` du bloc risque et que `assumptions` de `/performance`.
 _YAHOO_DISCLAIMER = (
     "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans "
-    "engagement de disponibilite : la forme peut changer sans preavis. "
-    "Univers couvert : cotations AMERICAINES uniquement (verifie — 550 "
-    "societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une "
-    "ponderation servie ici est celle du marche actions US, pas du monde."
+    "engagement de disponibilité : la forme peut changer sans préavis. "
+    "Univers couvert : cotations AMÉRICAINES uniquement (vérifié — 550 "
+    "sociétés phares sur 11 secteurs, 0 symbole à suffixe de place). Une "
+    "pondération servie ici est celle du marché actions US, pas du monde."
 )
 
 _MULTPL_DISCLAIMER = (
-    "Page HTML de multpl.com, scrapee : ni API, ni schema, ni versionnage, ni "
-    "en-tete de fraicheur. Les donnees de Shiller sont publiees par Yale ; "
-    "multpl les reformate et y ajoute ses propres series. La structure peut "
-    "changer sans preavis — le parseur refuse alors de servir plutot que de "
+    "Page HTML de multpl.com, scrapée : ni API, ni schéma, ni versionnage, ni "
+    "en-tête de fraîcheur. Les données de Shiller sont publiées par Yale ; "
+    "multpl les reformate et y ajoute ses propres séries. La structure peut "
+    "changer sans préavis — le parseur refuse alors de servir plutôt que de "
     "servir un nombre lu au mauvais endroit."
 )
 
@@ -328,18 +328,18 @@ async def valuation_history(
     ni un signal, ni une recommandation. Aucun mot de jugement n'entre dans ce
     payload et un test le verrouille.
 
-    QUATRE CHOSES A SAVOIR AVANT DE LIRE :
+    QUATRE CHOSES À SAVOIR AVANT DE LIRE :
 
     - `is_estimate` par point. Mesure : 0 estimation sur le CAPE, 4 sur chacune
-      des trois autres series — les mois dont les benefices ne sont pas tous
-      publies. Les estimations sont EXCLUES de la distribution : une histoire
-      faite de valeurs provisoires ne decrit pas l'histoire.
+      des trois autres séries — les mois dont les bénéfices ne sont pas tous
+      publiés. Les estimations sont EXCLUES de la distribution : une histoire
+      faite de valeurs provisoires ne décrit pas l'histoire.
     - `month` (`YYYY-MM`) et `date` ne sont pas interchangeables. Mesure : le
       rendement du dividende est date en FIN de mois (`Sep 30`), les trois
       autres au PREMIER (`Sep 1`). C'est `month` qui se joint, jamais `date`.
     - le CAPE et le P/E courant ne se lisent pas l'un pour l'autre : le
       denominateur du CAPE est une moyenne sur dix ans de benefices reels.
-    - les profits du BEA (`/macro/us/extended?groups=profits`, series `CP` et
+    - les profits du BEA (`/macro/us/extended?groups=profits`, séries `CP` et
       `CPATAX`) sont le DENOMINATEUR de ces ratios. Sans eux, un P/E qui monte
       ne se distingue pas d'un benefice qui baisse. Les deux series sont
       servies separement parce qu'elles different de 8,9 % (mesure au
@@ -421,8 +421,8 @@ async def valuation_history(
             "where": "/api/v1/macro/us/extended?groups=profits",
             "series": ["CORPORATE_PROFITS_AFTER_TAX", "CORPORATE_PROFITS_ADJUSTED"],
             "why": (
-                "Le denominateur de ces ratios, mesure par le BEA. Sans lui, "
-                "un P/E qui monte ne se distingue pas d'un benefice qui baisse."
+                "Le dénominateur de ces ratios, mesuré par le BEA. Sans lui, "
+                "un P/E qui monte ne se distingue pas d'un bénéfice qui baisse."
             ),
         },
         "data": out,

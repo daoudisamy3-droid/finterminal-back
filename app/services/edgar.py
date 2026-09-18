@@ -141,20 +141,29 @@ class EDGARService:
         cache_id: str,
         ttl_key: str,
         params: dict[str, Any] | None = None,
+        skip_cache: bool = False,
     ) -> Any:
         """GET SEC avec cache, budget de débit et mapping d'erreurs.
 
         `params` est passé à httpx qui se charge de l'encodage. Ne JAMAIS
         interpoler une valeur contrôlée par l'utilisateur dans `url` : un `&`
         dans une requête plein-texte y injecterait un paramètre arbitraire.
+
+        `skip_cache` n'existe que pour les cadres `frames` : un cadre annuel
+        pèse jusqu'à 1 Mo, il en faut six pour une distribution sectorielle, et
+        c'est le RÉSULTAT RÉDUIT (quelques Ko) qui est caché par
+        `app/services/relative_value.py`. Cacher les deux ferait entrer 6 Mo dans
+        Redis pour une donnée dont la forme utile en pèse trois mille fois
+        moins. Le budget de débit, lui, s'applique comme partout.
         """
         self._ensure_enabled()
         assert self.client is not None
 
         cache_key = Cache.build_key("edgar", cache_namespace, cache_id)
-        cached = await self.cache.get(cache_key)
-        if cached is not None:
-            return cached
+        if not skip_cache:
+            cached = await self.cache.get(cache_key)
+            if cached is not None:
+                return cached
 
         try:
             await self.limiter.acquire()
@@ -179,7 +188,8 @@ class EDGARService:
         if not data:
             raise DataIncompleteError()
 
-        await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
+        if not skip_cache:
+            await self.cache.set(cache_key, data, CACHE_TTL[ttl_key])
         return data
 
     async def get_company_facts(self, symbol: str) -> Any:
@@ -214,7 +224,14 @@ class EDGARService:
     # des 30 concepts existants ne bouge. `/quality` lit ce payload : sans
     # bump, il verrait pendant 7 jours un payload sans ces postes et
     # servirait Altman et Beneish à null sur tout ticker déjà chaud.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v5"
+    # v6 : un poste de plus, `share_issuance_proceeds`, pour le rachat NET de
+    # `/shareholder-returns` (36 concepts). La forme change
+    # (`coverage.concepts_requested`) ; aucun point des 35 concepts existants
+    # ne bouge. Même raison de bumper que la v5 : `/shareholder-returns` et
+    # `/valuation-bands` LISENT ce payload, et sans bump tout ticker déjà
+    # chaud aurait servi pendant 7 jours un rachat net égal au rachat brut —
+    # un chiffre plausible, plus grand que le vrai, et rien pour le dire.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v6"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

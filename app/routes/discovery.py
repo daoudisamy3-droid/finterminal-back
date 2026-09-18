@@ -1,0 +1,574 @@
+"""Découverte par le HAUT — secteurs, industries, marché, résolution de symbole.
+
+Toutes les routes du dépôt partent d'un SYMBOLE. Celles-ci partent d'un
+secteur, d'une industrie, d'un indicateur ou d'un nom, et arrivent à des
+titres. C'est l'autre sens de la chaîne, et il manquait entièrement.
+
+Quatre familles, quatre sources, quatre contrats de fraîcheur :
+
+| route | source | fraîcheur | ce qu'elle refuse de dire |
+|---|---|---|---|
+| `/markets/sectors[/{key}]`, `/markets/industries/{key}` | Yahoo (API INTERNE) | 24 h | aucun `rating`, aucun rapport d'analyste |
+| `/markets/sector-fundamentals` | cadres SEC `frames` | 7 j | aucun multiple (pas de cours dans `frames`) |
+| `/markets/valuation-history` | multpl (HTML scrapé) + FRED | 24 h | aucun verdict sur le niveau |
+| `/search` | Yahoo (API INTERNE) | 7 j | aucun ISIN (mesuré faux hors US) |
+
+POURQUOI UN ROUTEUR À PART PLUTÔT QUE `markets.py`
+--------------------------------------------------
+`app/routes/markets.py` sert des INSTANTANÉS de marché (indices, devises,
+matières) sous `{source, data, cached}` par `try_sources_chain`. Ces routes-ci
+n'ont chacune qu'une source, aucune chaîne de repli à arbitrer, et trois
+formes de payload différentes. Les mêler obligerait le routeur commun à porter
+une sémantique d'erreur qui ne s'applique qu'à la moitié de ses routes. Même
+arbitrage que `/risk-metrics` et `/short-interest`, qui n'utilisent pas
+`_route` non plus.
+
+TOUJOURS 200, JAMAIS 500
+------------------------
+Aucune de ces sources n'a de contrat. Une source muette rend donc **200** avec
+`source: "none"`, un bloc vide et un `unavailable_reason` machine-lisible —
+jamais un 503 qui pousserait le front à retenter trois fois (React Query) une
+API interne déjà en train de refuser. Les seuls codes non-200 sont des **422**
+émis AVANT tout appel, sur une clé ou une borne invalide : la règle de
+`/macro/us/series`, pour la même raison — une faute de frappe ne doit pas se
+lire « Yahoo indisponible ».
+
+AUCUN VERDICT, NULLE PART
+-------------------------
+Une pondération sectorielle, un CAPE et un percentile sont des MESURES. Aucun
+mot de jugement n'entre dans ces payloads — ni « cher », ni « attractif », ni
+« surpondérer », ni « opportunité » — et un test le verrouille sur les quatre
+familles. C'est la même doctrine que les scores de qualité, le positionnement
+CFTC et le short interest : on sert la coordonnée, l'appelant décide.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import date
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.database import get_db
+from app.services import multpl, sector_distribution, yahoo_discovery
+from app.services.relative_value import _sector_distributions
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/api/v1", tags=["discovery"])
+
+# Avertissement porté par CHAQUE payload adossé à Yahoo, pas seulement par la
+# documentation : un consommateur de l'API n'a pas à ouvrir le dépôt pour
+# apprendre que sa source n'a pas de contrat. Même règle que
+# `fx.approximation` du bloc risque et que `assumptions` de `/performance`.
+_YAHOO_DISCLAIMER = (
+    "API INTERNE de Yahoo Finance, sans contrat public, sans version et sans "
+    "engagement de disponibilite : la forme peut changer sans preavis. "
+    "Univers couvert : cotations AMERICAINES uniquement (verifie — 550 "
+    "societes phares sur 11 secteurs, 0 symbole a suffixe de place). Une "
+    "ponderation servie ici est celle du marche actions US, pas du monde."
+)
+
+_MULTPL_DISCLAIMER = (
+    "Page HTML de multpl.com, scrapee : ni API, ni schema, ni versionnage, ni "
+    "en-tete de fraicheur. Les donnees de Shiller sont publiees par Yale ; "
+    "multpl les reformate et y ajoute ses propres series. La structure peut "
+    "changer sans preavis — le parseur refuse alors de servir plutot que de "
+    "servir un nombre lu au mauvais endroit."
+)
+
+
+def _svc(request: Request) -> yahoo_discovery.YahooDiscoveryService | None:
+    return getattr(request.app.state, "yahoo_discovery", None)
+
+
+def _unavailable(reason: str, **extra: Any) -> dict[str, Any]:
+    """Une source muette : 200, `source: "none"`, la raison nommée."""
+    return {"source": "none", "data": None, "unavailable_reason": reason, **extra}
+
+
+# --- Secteurs et industries -------------------------------------------------
+
+
+@router.get("/markets/sectors")
+async def list_sectors(request: Request) -> dict[str, Any]:
+    """Les onze secteurs Yahoo et leur poids dans le marche actions AMERICAIN.
+
+    Par secteur : son poids de marche, son nombre de societes couvertes, son
+    nombre d'industries, ses effectifs cumules, sa capitalisation et sa
+    description. Trie par poids decroissant.
+
+    `weights_sum` est un controle d'integrite gratuit — mesure a 1,000000013
+    le 2026-09-18. Une somme qui s'eloigne de 1 dit qu'un secteur manque, et
+    `missing_sectors` le nomme ; une vue incomplete n'est jamais cachee.
+
+    Les societes phares et les industries ne sont PAS ici : elles coutent le
+    meme appel mais porteraient la reponse a ~600 Ko pour une vue dont toute
+    la valeur est la colonne de poids. `/markets/sectors/{key}` les sert.
+    """
+    svc = _svc(request)
+    if svc is None:
+        return _unavailable("service_not_configured")
+    result = await svc.get_all_sectors()
+    if result.get("data") is None:
+        return _unavailable("yahoo_sectors_unreachable")
+    return {
+        "source": "yahoo",
+        "source_kind": yahoo_discovery.SOURCE_KIND,
+        "universe": yahoo_discovery.UNIVERSE,
+        "disclaimer": _YAHOO_DISCLAIMER,
+        "data": result["data"],
+        "cached": result.get("cached", False),
+    }
+
+
+@router.get("/markets/sectors/{key}")
+async def get_sector(key: str, request: Request) -> dict[str, Any]:
+    """Un secteur : ses industries ponderees, ses societes phares, ses fonds.
+
+    Trois poids cohabitent et ils ne se multiplient pas entre eux au hasard —
+    d'ou trois noms distincts : `overview.market_weight` est une part du
+    MARCHE, `industries[].weight_in_sector` et
+    `top_companies.companies[].weight_in_sector` sont des parts du SECTEUR, et
+    `weight_in_market` est le produit des deux, **calcule** et nomme comme tel.
+
+    La colonne `rating` de Yahoo (« Strong Buy »…) et ses `research_reports`
+    sont RETIRES : ce sont des verdicts sans date ni methode, et ce depot ne
+    sert pas de verdict. Le consensus d'analystes existe ailleurs, date et
+    compte : `/ticker/{s}/recommendations` et `/ticker/{s}/analyst-grades`.
+
+    Cle inconnue -> 422 AVANT tout appel.
+    """
+    normalised = key.strip().lower()
+    if normalised not in yahoo_discovery.SECTOR_KEYS:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_sector_key",
+                "detail": f"Cle de secteur inconnue : {key}",
+                "valid_keys": list(yahoo_discovery.SECTOR_KEYS),
+            },
+        )
+    svc = _svc(request)
+    if svc is None:
+        return _unavailable("service_not_configured", key=normalised)
+    data = await svc.get_sector(normalised)
+    if data is None:
+        return _unavailable("yahoo_sector_unreachable", key=normalised)
+    return {
+        "source": "yahoo",
+        "source_kind": yahoo_discovery.SOURCE_KIND,
+        "universe": yahoo_discovery.UNIVERSE,
+        "disclaimer": _YAHOO_DISCLAIMER,
+        "data": data,
+    }
+
+
+@router.get("/markets/industries/{key}")
+async def get_industry(key: str, request: Request) -> dict[str, Any]:
+    """Une industrie : societes phares, plus performantes, plus forte croissance.
+
+    `top_performing_companies` classe par rendement depuis le debut d'annee et
+    porte le dernier cours et l'objectif d'analyste — relayes tels quels,
+    jamais transformes en « potentiel », qui serait un verdict fabrique ici.
+    `top_growth_companies` classe par estimation de croissance.
+
+    ATTENTION A L'UNITE : `ytd_return_ratio` et `growth_estimate_ratio` sont
+    des RATIOS, pas des pourcentages (mesure : 5,846 pour Micron, soit
+    +584,6 %). Le nom du champ le dit ; ils ne sont pas multiplies par 100,
+    parce que choisir une unite a la place de la source est exactement ce qui
+    produit un chiffre cent fois faux.
+
+    La cle d'industrie n'est PAS validee contre une liste : Yahoo en compte
+    plus de 140 et elles bougent. Une cle inconnue rend donc 200 avec
+    `unavailable_reason: "yahoo_industry_unreachable"` — mesure, yfinance
+    journalise huit 404 puis rend `None` sans lever. Les cles valides d'un
+    secteur se lisent dans `/markets/sectors/{key}`.
+    """
+    svc = _svc(request)
+    if svc is None:
+        return _unavailable("service_not_configured", key=key)
+    data = await svc.get_industry(key.strip().lower())
+    if data is None:
+        return _unavailable("yahoo_industry_unreachable", key=key)
+    return {
+        "source": "yahoo",
+        "source_kind": yahoo_discovery.SOURCE_KIND,
+        "universe": yahoo_discovery.UNIVERSE,
+        "disclaimer": _YAHOO_DISCLAIMER,
+        "data": data,
+    }
+
+
+# --- Distributions sectorielles de fondamentaux (cadres SEC) -----------------
+
+
+@router.get("/markets/sector-fundamentals")
+async def sector_fundamentals(
+    request: Request,
+    year: int | None = Query(
+        None, ge=2009, le=2100,
+        description=(
+            "Exercice civil des cadres SEC. Defaut : l'annee precedente, "
+            "parce qu'un cadre annuel se remplit pendant un an."
+        ),
+    ),
+    metric: str | None = Query(
+        None,
+        description=(
+            "Un seul indicateur, ou tous si absent. Valeurs : "
+            "payout_ratio, fcf_dividend_coverage, shares_change_pct."
+        ),
+    ),
+    session: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """La distribution COMPLETE de chaque secteur, pour comparer des secteurs.
+
+    `/ticker/{s}/relative-valuation` calcule deja ces distributions et n'en
+    rend qu'un percentile, celui du titre demande. Cette route sert la
+    distribution elle-meme, pour les onze secteurs a la fois : on part d'un
+    indicateur, pas d'un titre qu'on detient deja. **Rien n'est recalcule** —
+    le cadre reduit est le meme objet, sous la meme cle de cache de 7 jours.
+
+    TROIS LIMITES HERITEES DES CADRES, toutes servies dans `limitations` :
+
+    1. `us-gaap` SEULEMENT. `ifrs-full` n'existe pas dans l'index `frames`
+       (404 en USD, EUR, GBP et JPY). Un secteur dont les gros emetteurs
+       deposent en IFRS est decrit par ses seuls deposants us-gaap.
+    2. AUCUN COURS. Les trois indicateurs sont sans prix : un P/E median par
+       secteur demanderait ~6 000 series de cours, mesure hors budget.
+       Ce bloc dit ce que les societes FONT de leur tresorerie, pas ce
+       qu'elles coutent.
+    3. Le secteur vient d'`universe` par CIK -> ticker, pas de la SEC : 77,8 %
+       des CIK d'un cadre sont rattaches, et les 22 % restants sont ABSENTS,
+       jamais repartis au prorata.
+
+    Et un piege propre a la comparaison entre ANNEES : `frame_completeness`
+    compare l'effectif de l'annee demandee a celui de la precedente. Les
+    emetteurs manquants d'un exercice recent sont ceux qui deposent tard, pas
+    un echantillon au hasard.
+
+    Un secteur de moins de 20 societes garde son `n` et ses bornes, mais ses
+    quartiles sortent a `null` avec `fewer_than_twenty_sector_issuers` — meme
+    seuil que `/relative-valuation`, et pour la meme raison.
+    """
+    if metric is not None and metric not in sector_distribution.METRIC_KEYS:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_metric",
+                "detail": f"Indicateur inconnu : {metric}",
+                "valid_metrics": list(sector_distribution.METRIC_KEYS),
+            },
+        )
+    edgar = getattr(request.app.state, "edgar", None)
+    if edgar is None:
+        return _unavailable("edgar_not_configured")
+
+    target = year if year is not None else date.today().year - 1
+    try:
+        payload = await _sector_distributions(target, edgar, session)
+        previous = await _sector_distributions(target - 1, edgar, session)
+    except Exception as e:  # noqa: BLE001 — la route ne rend jamais 500 ici
+        logger.warning("Cadres sectoriels indisponibles (%s) : %s", target, e)
+        return _unavailable("sec_frames_unreachable", year=target)
+
+    if not (payload or {}).get("sectors"):
+        return _unavailable("no_sector_in_frame", year=target)
+
+    if metric is not None:
+        data = sector_distribution.build_sector_view(payload, metric, previous)
+    else:
+        data = sector_distribution.build_all_metrics_view(payload, previous)
+    return {"source": "sec_frames", "data": data}
+
+
+# --- Valorisation du marche dans son histoire -------------------------------
+
+
+@router.get("/markets/valuation-history")
+async def valuation_history(
+    request: Request,
+    series: str | None = Query(
+        None,
+        description=(
+            "Series separees par des virgules. Defaut : les quatre. "
+            "Valeurs : " + ", ".join(multpl.SERIES_KEYS)
+        ),
+    ),
+    start_year: int | None = Query(
+        None, ge=1871, le=2100, description="Premiere annee servie (incluse)."
+    ),
+    end_year: int | None = Query(
+        None, ge=1871, le=2100, description="Derniere annee servie (incluse)."
+    ),
+    include_series: bool = Query(
+        True,
+        description=(
+            "Faux : seulement le point courant et la distribution. Les quatre "
+            "series completes pesent ~1 869 points chacune."
+        ),
+    ),
+) -> dict[str, Any]:
+    """CAPE de Shiller, P/E et rendements du S&P 500 depuis 1871, plus profits.
+
+    C'est le CONTEXTE qui manque pour juger un point d'entree sur un titre
+    qu'on ne detient pas encore : un P/E de 26 n'a pas le meme sens en 1982 et
+    en 1999. `/valuation-bands` situe un titre dans SON histoire ; ceci situe
+    le MARCHE dans la sienne.
+
+    Par serie : `current` (le point du jour, servi a part parce qu'il duplique
+    le mois en cours), `series` (un point par mois, de 1871 a aujourd'hui) et
+    `position` (percentile du point courant, quartiles, min, max, `n`).
+
+    LE PERCENTILE EST UNE COORDONNEE, PAS UN AVIS. Un CAPE au 96e percentile de
+    son histoire est au 96e percentile de son histoire : ce n'est ni « cher »,
+    ni un signal, ni une recommandation. Aucun mot de jugement n'entre dans ce
+    payload et un test le verrouille.
+
+    QUATRE CHOSES A SAVOIR AVANT DE LIRE :
+
+    - `is_estimate` par point. Mesure : 0 estimation sur le CAPE, 4 sur chacune
+      des trois autres series — les mois dont les benefices ne sont pas tous
+      publies. Les estimations sont EXCLUES de la distribution : une histoire
+      faite de valeurs provisoires ne decrit pas l'histoire.
+    - `month` (`YYYY-MM`) et `date` ne sont pas interchangeables. Mesure : le
+      rendement du dividende est date en FIN de mois (`Sep 30`), les trois
+      autres au PREMIER (`Sep 1`). C'est `month` qui se joint, jamais `date`.
+    - le CAPE et le P/E courant ne se lisent pas l'un pour l'autre : le
+      denominateur du CAPE est une moyenne sur dix ans de benefices reels.
+    - les profits du BEA (`/macro/us/extended?groups=profits`, series `CP` et
+      `CPATAX`) sont le DENOMINATEUR de ces ratios. Sans eux, un P/E qui monte
+      ne se distingue pas d'un benefice qui baisse. Les deux series sont
+      servies separement parce qu'elles different de 8,9 % (mesure au
+      2026-04-01) selon qu'on applique ou non les ajustements IVA et CCAdj.
+    """
+    if start_year is not None and end_year is not None and start_year > end_year:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "invalid_year_range",
+                "detail": "start_year est posterieure a end_year",
+            },
+        )
+    keys: tuple[str, ...] = multpl.SERIES_KEYS
+    if series:
+        requested = tuple(k.strip().upper() for k in series.split(",") if k.strip())
+        unknown = [k for k in requested if k not in multpl.SERIES]
+        if unknown:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "error": "unknown_series",
+                    "detail": f"Serie inconnue : {', '.join(unknown)}",
+                    "valid_series": list(multpl.SERIES_KEYS),
+                },
+            )
+        keys = requested
+
+    client = getattr(request.app.state, "multpl", None)
+    if client is None:
+        return _unavailable("service_not_configured")
+
+    result = await client.fetch_all(multpl.SERIES_KEYS)
+    raw = result.get("data") or {}
+    if not raw:
+        return _unavailable("multpl_unreachable")
+
+    out: dict[str, Any] = {}
+    for key in keys:
+        parsed = raw.get(key)
+        if parsed is None:
+            out[key] = {"unavailable_reason": "series_unreachable"}
+            continue
+        full = parsed.get("series") or []
+        # La distribution porte sur l'histoire COMPLETE, jamais sur la coupe.
+        # Un percentile qui change avec un parametre d'affichage serait le pire
+        # des deux mondes — la regle de `years` dans `/valuation-bands`.
+        current = parsed.get("current") or {}
+        position = multpl.describe_position(full, current.get("value"))
+        window = multpl.slice_series(full, start_year, end_year)
+        block: dict[str, Any] = {
+            "key": key,
+            "label": parsed.get("label"),
+            "unit": parsed.get("unit"),
+            "current": current or None,
+            "position_in_full_history": position,
+            "estimates_in_full_series": parsed.get("estimates"),
+            "n_full_series": len(full),
+        }
+        if parsed.get("note"):
+            block["note"] = parsed["note"]
+        if include_series:
+            block["series"] = window
+            block["n_served"] = len(window)
+        out[key] = block
+
+    return {
+        "source": "multpl",
+        "source_kind": "unofficial_html_scrape",
+        "universe": "sp500",
+        "disclaimer": _MULTPL_DISCLAIMER,
+        "params": {
+            "series": list(keys),
+            "start_year": start_year,
+            "end_year": end_year,
+            "include_series": include_series,
+        },
+        "corporate_profits": {
+            "where": "/api/v1/macro/us/extended?groups=profits",
+            "series": ["CORPORATE_PROFITS_AFTER_TAX", "CORPORATE_PROFITS_ADJUSTED"],
+            "why": (
+                "Le denominateur de ces ratios, mesure par le BEA. Sans lui, "
+                "un P/E qui monte ne se distingue pas d'un benefice qui baisse."
+            ),
+        },
+        "data": out,
+        "cached": result.get("cached", False),
+    }
+
+
+# --- Resolution de symbole ---------------------------------------------------
+
+
+@router.get("/search")
+async def search_symbols(
+    request: Request,
+    q: str = Query(..., min_length=1, max_length=120, description="Nom ou symbole."),
+    limit: int = Query(10, ge=1, le=25, description="Resultats par voie."),
+    include_lookup: bool = Query(
+        True, description="Ajouter la recherche par PREFIXE de symbole."
+    ),
+) -> dict[str, Any]:
+    """Trouver un titre par son nom, et choisir sa place de cotation.
+
+    L'autocompletion du depot passe aujourd'hui par `/screener?q=`, qui lit la
+    table `universe`. `universe` est un INVENTAIRE, pas une autorite
+    d'existence : `AIXA` en est absent alors qu'AIXTRON cote bel et bien.
+    Cette route interroge Yahoo, qui connait la ligne.
+
+    DEUX VOIES, SERVIES SEPAREMENT ET JAMAIS FUSIONNEES :
+
+    - `by_name` (`yf.Search`) — recherche par NOM, groupee PAR SOCIETE.
+    - `by_symbol` (`yf.Lookup`) — recherche par PREFIXE DE SYMBOLE, a plat.
+
+    Elles ne repondent pas a la meme question et leurs classements ne sont pas
+    comparables ; un tri commun devrait inventer un rang entre deux scores
+    incomparables.
+
+    LE GROUPEMENT PAR SOCIETE EST LA DECISION DE FOND, et il repare un biais
+    MESURE : l'ADR americain passe systematiquement AVANT la cotation
+    principale. Rio Tinto rend `RIO` (NYSE) avant `RIO.L` ; Toyota `TM` avant
+    `7203.T` ; Sanofi `SNY` avant `SAN.PA` ; Banco Santander `SAN` avant
+    `SAN.MC`. Un appelant qui prend le premier resultat prend l'ADR sans le
+    savoir. `listings` montre les places d'une meme societe cote a cote, avec
+    `is_us_listing` par ligne : le choix reste a l'appelant, et il le fait en
+    voyant les options.
+
+    Le groupement se fait sur (nom, secteur, industrie) — Yahoo ne donne aucun
+    identifiant d'emetteur. C'est une HEURISTIQUE, nommee dans `grouping` :
+    deux societes homonymes du meme secteur seraient fusionnees a tort.
+
+    AUCUN ISIN N'EST SERVI, et c'est mesure plutot que prudent.
+    `yfinance.Ticker.isin` n'interroge pas Yahoo mais `businessinsider.com`, et
+    quand il ne trouve pas le ticker exact il prend la PREMIERE ligne des
+    resultats : `ASML.AS` rend un ISIN ARGENTIN, `MC.PA` (LVMH) un ISIN
+    CANADIEN, `AIXA.DE` et `RIO.L` rien du tout. Les deux faux passent la
+    validation par cle de controle — ce sont de vrais ISIN, d'autres societes.
+    Un identifiant faux qui passe son propre controle d'integrite ne se
+    rattrape pas : chaque cotation porte donc `isin: null` et
+    `isin_unavailable_reason`, pour que l'absence soit nommee plutot que
+    comblee par erreur un jour.
+
+    Aucun prix non plus : `yf.Lookup` en sert cinq champs au passage, tous
+    retires. Cette reponse est cachee 7 JOURS ; un prix de la semaine derniere
+    sous un nom qui ne promet pas un prix est exactement le defaut que
+    `/summary` a paye. Les cours se lisent dans `/ticker/{symbol}/quote`.
+
+    Le champ `score` de Yahoo n'est pas relaye : mesure a 430 464 pour
+    « Apple » et 36 168 000 pour « ASML », il n'est pas comparable d'une
+    requete a l'autre. Un controle negatif (`zzzzzz-not-a-company`) rend 0
+    resultat, sans erreur.
+    """
+    svc = _svc(request)
+    if svc is None:
+        return _unavailable("service_not_configured", query=q)
+    data = await svc.search(q.strip(), max_results=limit, include_lookup=include_lookup)
+    if data is None:
+        return _unavailable("yahoo_search_unreachable", query=q)
+    return {
+        "source": "yahoo",
+        "source_kind": yahoo_discovery.SOURCE_KIND,
+        "disclaimer": _YAHOO_DISCLAIMER,
+        "isin_policy": (
+            "Aucun ISIN n'est servi : `yfinance.Ticker.isin` scrape "
+            "businessinsider.com et rend un ISIN d'une AUTRE societe hors US "
+            "(mesure : ASML.AS -> ISIN argentin, MC.PA -> ISIN canadien), qui "
+            "passe pourtant la validation par cle de controle."
+        ),
+        "data": data,
+    }
+
+
+# --- Mouvements du jour ------------------------------------------------------
+
+
+@router.get("/markets/movers")
+async def movers(
+    request: Request,
+    screen: str = Query(
+        "day_gainers",
+        description="day_gainers | day_losers | most_actives | most_shorted_stocks",
+    ),
+    limit: int = Query(25, ge=1, le=100),
+) -> dict[str, Any]:
+    """Ecrans predefinis Yahoo : hausses, baisses, plus actifs, plus shortes.
+
+    SERVIS AVEC LEUR FILTRE, et c'est la seule raison pour laquelle ils sont
+    servis. Un ecran predefini est FILTRE, et le filtre n'est visible nulle
+    part dans son nom : mesure, `day_gainers` impose `region=us`,
+    capitalisation intraday >= 2 Md$, cours >= 5 $ et volume > 15 000. « Les
+    plus fortes hausses du jour » est donc « les plus fortes hausses parmi les
+    societes de plus de 2 Md$ cotees au-dessus de 5 $ ». Le champ
+    `filters` porte ces criteres : un classement dont on connait le filtre est
+    une mesure, un classement dont on l'ignore est une impression.
+
+    `most_shorted_stocks` n'impose AUCUN de ces planchers — d'ou une
+    micro-capitalisation a +374,13 % en tete d'un ecran de 3 962 lignes le
+    2026-09-18. C'est du bruit speculatif, et il est nomme
+    (`no_size_or_price_floor`) plutot qu'ecarte : ecarter l'ecran priverait de
+    la seule vue transversale du short interest, que `/short-interest` ne sert
+    que titre par titre.
+
+    US SEULEMENT (`region: us` dans chacun des quatre). Cache 15 minutes :
+    c'est le seul payload de ce chantier qui porte des prix de seance, donc son
+    TTL se cale sur le marche et non sur la source.
+
+    Les onze autres ecrans de Yahoo ne sont PAS exposes : leurs noms portent un
+    JUGEMENT (`undervalued_growth_stocks`, `portfolio_anchors`), et ce depot ne
+    sert pas de verdict, fut-il celui d'un tiers.
+    """
+    if screen not in yahoo_discovery.MOVER_SCREENS:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unknown_screen",
+                "detail": f"Ecran inconnu : {screen}",
+                "valid_screens": list(yahoo_discovery.MOVER_SCREENS),
+            },
+        )
+    svc = _svc(request)
+    if svc is None:
+        return _unavailable("service_not_configured", screen=screen)
+    data = await svc.get_movers(screen, count=limit)
+    if data is None:
+        return _unavailable("yahoo_screen_unreachable", screen=screen)
+    return {
+        "source": "yahoo",
+        "source_kind": yahoo_discovery.SOURCE_KIND,
+        "universe": yahoo_discovery.UNIVERSE,
+        "disclaimer": _YAHOO_DISCLAIMER,
+        "data": data,
+    }

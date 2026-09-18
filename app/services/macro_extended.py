@@ -159,6 +159,31 @@ EXTENDED_SERIES: dict[str, SeriesSpec] = {
     "HENRY_HUB_SPOT": SeriesSpec("DHHNGSP", "Gaz naturel Henry Hub, spot", "usd_per_mmbtu", "daily", "commodities", False),
     "COPPER_PRICE": SeriesSpec("PCOPPUSDM", "Cuivre, prix mondial (moyenne mensuelle, FMI)", "usd_per_metric_ton", "monthly", "commodities", False),
     "IRON_ORE_PRICE": SeriesSpec("PIORECRUSDM", "Minerai de fer, prix mondial (moyenne mensuelle, FMI)", "usd_per_metric_ton", "monthly", "commodities", False),
+    # --- Profits des entreprises (chantier `sectors-and-discovery`) ------------
+    #
+    # Le DÉNOMINATEUR du P/E du marché, mesuré par le BEA. Le CAPE et le P/E du
+    # S&P 500 (`/markets/valuation-history`) disent où est le PRIX dans son
+    # histoire ; ces deux séries disent où sont les BÉNÉFICES. Sans elles, un
+    # P/E qui monte ne se distingue pas d'un bénéfice qui baisse.
+    #
+    # Mesuré le 2026-09-18 sur `fredgraph.csv` (sans clé) : les deux séries
+    # comptent **318 points, de 1947-01-01 à 2026-04-01**, aux seuls mois 01,
+    # 04, 07 et 10 — donc TRIMESTRIELLES, vérifié sur les dates plutôt que lu
+    # dans une fiche. Dernier point : `CP` 4 302,416 et `CPATAX` 3 921,445, des
+    # ordres de grandeur qui situent l'unité en MILLIARDS de dollars au taux
+    # annuel désaisonnalisé (les profits annuels des sociétés américaines se
+    # comptent en milliers de milliards).
+    #
+    # LES DEUX, ET PAS UNE : `CP` est le profit après impôt SANS les deux
+    # ajustements comptables du BEA ; `CPATAX` est le même profit AVEC
+    # l'ajustement de valorisation des stocks (IVA) et celui de consommation de
+    # capital (CCAdj). L'écart mesuré au 2026-04-01 est de **381 Md$, soit
+    # 8,9 %** — deux chiffres plausibles, tous deux appelés « profits des
+    # entreprises », et qui ne mesurent pas la même chose. Servir l'un seul
+    # obligerait à choisir à la place de l'appelant ; les servir côte à côte
+    # sous des libellés qui NOMMENT l'ajustement rend l'écart lisible.
+    "CORPORATE_PROFITS_AFTER_TAX": SeriesSpec("CP", "Profits des sociétés après impôt, sans ajustements IVA et CCAdj (BEA)", "billions_usd", "quarterly", "profits", False),
+    "CORPORATE_PROFITS_ADJUSTED": SeriesSpec("CPATAX", "Profits des sociétés après impôt, avec ajustements IVA et CCAdj (BEA)", "billions_usd", "quarterly", "profits", False),
 }
 
 # Métadonnées des clés HISTORIQUES qui entrent aussi dans un groupe étendu.
@@ -180,6 +205,7 @@ GROUP_LABELS: dict[str, str] = {
     "cycle": "Cycle et récession",
     "stress": "Stress financier",
     "commodities": "Matières premières (prix spot officiels)",
+    "profits": "Profits des entreprises (BEA)",
 }
 
 # Ordre de service des clés dans chaque groupe : la courbe dans l'ordre des
@@ -217,6 +243,13 @@ GROUPS: dict[str, tuple[str, ...]] = {
         "WTI_SPOT", "BRENT_SPOT", "HENRY_HUB_SPOT", "COPPER_PRICE",
         "IRON_ORE_PRICE",
     ),
+    # Huitième groupe. Deux séries seulement, et c'est délibéré : un groupe est
+    # l'unité de CHARGEMENT de `/macro/us/extended`, pas une catégorie de
+    # rangement. Glisser les profits dans `cycle` (13 séries) ferait payer onze
+    # appels FRED à qui ne veut que le dénominateur du P/E — et le budget a
+    # déjà dessiné cette API une fois (63 appels et 28,7 s pour les sept
+    # groupes, contre 0 s pour un groupe seul).
+    "profits": ("CORPORATE_PROFITS_AFTER_TAX", "CORPORATE_PROFITS_ADJUSTED"),
 }
 
 GROUP_IDS: tuple[str, ...] = tuple(GROUPS)

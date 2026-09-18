@@ -16,25 +16,39 @@ import asyncio
 import pytest
 from mcp.server.fastmcp import FastMCP
 
-from app.mcp_tools_data import EuSeriesKey, UsSeriesKey, register
+from app.mcp_tools_data import (
+    EuSeriesKey,
+    UsSeriesKey,
+    register,
+    register_discovery,
+)
 
 
 @pytest.fixture(scope="module")
 def tools() -> dict:
     server = FastMCP("test")
     register(server)
+    # Le module porte DEUX fonctions d'enregistrement depuis le chantier
+    # `sectors-and-discovery`. Le compteur par module ne vaut que s'il les
+    # couvre toutes : en oublier une rendrait ce test vert avec sept outils
+    # manquants, c'est-a-dire exactement le faux vert qu'il existe pour
+    # attraper.
+    register_discovery(server)
     return {t.name: t for t in asyncio.run(server.list_tools())}
 
 
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_eighteen_tools_are_registered(tools: dict):
+def test_exactly_thirty_six_tools_are_registered(tools: dict):
     """15 à l'origine, 17 avec `portfolio_history` et `portfolio_benchmark`,
     18 avec `portfolio_dca`, 20 avec `watchlist` et `watchlist_metrics`, 21 avec
     `watchlist_calendar`, 22 avec `portfolio_performance`, 27 avec les cinq
     outils de la macro étendue (`macro_us_extended`, `macro_us_curve`,
-    `macro_us_net_liquidity`, `macro_calendar`, `cftc_positioning`).
+    `macro_us_net_liquidity`, `macro_calendar`, `cftc_positioning`), **36 avec
+    les sept de la découverte par le haut** (`markets_sectors`,
+    `markets_sector`, `markets_industry`, `markets_sector_fundamentals`,
+    `markets_valuation_history`, `symbol_search`, `markets_movers`).
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
@@ -42,9 +56,11 @@ def test_exactly_eighteen_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 29
+    assert len(tools) == 36
     assert "portfolio_performance" in tools
     assert "cftc_positioning" in tools
+    assert "markets_sectors" in tools
+    assert "symbol_search" in tools
 
 
 def test_the_v1_scope_is_complete_at_forty_six_tools():
@@ -72,8 +88,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 65
-    assert len(set(names)) == 65, "deux outils portent le même nom"
+    assert len(names) == 72
+    assert len(set(names)) == 72, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

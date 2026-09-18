@@ -1,0 +1,381 @@
+{
+ "key": "semiconductors",
+ "name": "Semiconductors",
+ "sector_key": "technology",
+ "sector_name": "Technology",
+ "symbol": "^YH31130020",
+ "overview": {
+  "companies_count": 60,
+  "market_cap": 10613908570112,
+  "message_board_id": "INDEXYH31130020",
+  "description": "Semiconductor companies that design, manufacture, and market integrated circuits, microprocessors, logic devices, chipsets, and memory chips for a wide variety of users. Includes companies that design, manufacture, and market general-application integrated circuits and memory and memory-intensive products.",
+  "industries_count": null,
+  "market_weight": 0.37370625,
+  "employee_count": 1296358
+ },
+ "top_companies": [
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corporation",
+   "rating": "Strong Buy",
+   "market weight": 0.43176347
+  },
+  {
+   "symbol": "AVGO",
+   "name": "Broadcom Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.14026949
+  },
+  {
+   "symbol": "SKHY",
+   "name": "SK hynix Inc.",
+   "rating": null,
+   "market weight": 0.10719941
+  },
+  {
+   "symbol": "MU",
+   "name": "Micron Technology, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.09096678
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.07298687
+  },
+  {
+   "symbol": "INTC",
+   "name": "Intel Corporation",
+   "rating": "Buy",
+   "market weight": 0.047343582
+  },
+  {
+   "symbol": "TXN",
+   "name": "Texas Instruments Incorporated",
+   "rating": "Buy",
+   "market weight": 0.01947898
+  },
+  {
+   "symbol": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.017605903
+  },
+  {
+   "symbol": "QCOM",
+   "name": "QUALCOMM Incorporated",
+   "rating": "Hold",
+   "market weight": 0.01650142
+  },
+  {
+   "symbol": "ADI",
+   "name": "Analog Devices, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.014527518
+  },
+  {
+   "symbol": "MPWR",
+   "name": "Monolithic Power Systems, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.0047550085
+  },
+  {
+   "symbol": "NXPI",
+   "name": "NXP Semiconductors N.V.",
+   "rating": "Buy",
+   "market weight": 0.0047009666
+  },
+  {
+   "symbol": "ALAB",
+   "name": "Astera Labs, Inc.",
+   "rating": "Buy",
+   "market weight": 0.004173815
+  },
+  {
+   "symbol": "CBRS",
+   "name": "Cerebras Systems Inc.",
+   "rating": null,
+   "market weight": 0.0038658604
+  },
+  {
+   "symbol": "MCHP",
+   "name": "Microchip Technology Incorporated",
+   "rating": "Buy",
+   "market weight": 0.0031620353
+  },
+  {
+   "symbol": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "rating": "Strong Buy",
+   "market weight": 0.002649343
+  },
+  {
+   "symbol": "ON",
+   "name": "ON Semiconductor Corporation",
+   "rating": "Buy",
+   "market weight": 0.0022188018
+  },
+  {
+   "symbol": "GFS",
+   "name": "GLOBALFOUNDRIES Inc.",
+   "rating": "Buy",
+   "market weight": 0.002083335
+  },
+  {
+   "symbol": "MTSI",
+   "name": "MACOM Technology Solutions Holdings, Inc.",
+   "rating": "Buy",
+   "market weight": 0.0016898355
+  },
+  {
+   "symbol": "SITM",
+   "name": "SiTime Corporation",
+   "rating": "Strong Buy",
+   "market weight": 0.0015052488
+  },
+  {
+   "symbol": "SMTC",
+   "name": "Semtech Corporation",
+   "rating": "Strong Buy",
+   "market weight": 0.0013930752
+  },
+  {
+   "symbol": "LSCC",
+   "name": "Lattice Semiconductor Corporation",
+   "rating": "Strong Buy",
+   "market weight": 0.0012863625
+  },
+  {
+   "symbol": "SWKS",
+   "name": "Skyworks Solutions, Inc.",
+   "rating": "Hold",
+   "market weight": 0.0011062413
+  },
+  {
+   "symbol": "QRVO",
+   "name": "Qorvo, Inc.",
+   "rating": "Hold",
+   "market weight": 0.0008518033
+  },
+  {
+   "symbol": "RMBS",
+   "name": "Rambus Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.0007648276
+  },
+  {
+   "symbol": "SLAB",
+   "name": "Silicon Laboratories Inc.",
+   "rating": "Hold",
+   "market weight": 0.000598388
+  },
+  {
+   "symbol": "MXL",
+   "name": "MaxLinear, Inc.",
+   "rating": "Buy",
+   "market weight": 0.00057495
+  },
+  {
+   "symbol": "ALGM",
+   "name": "Allegro MicroSystems, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.0005107509
+  },
+  {
+   "symbol": "CRUS",
+   "name": "Cirrus Logic, Inc.",
+   "rating": "Buy",
+   "market weight": 0.0004923196
+  },
+  {
+   "symbol": "PI",
+   "name": "Impinj, Inc.",
+   "rating": "Buy",
+   "market weight": 0.0004543174
+  },
+  {
+   "symbol": "VSH",
+   "name": "Vishay Intertechnology, Inc.",
+   "rating": "Buy",
+   "market weight": 0.0004049782
+  },
+  {
+   "symbol": "DIOD",
+   "name": "Diodes Incorporated",
+   "rating": "Strong Buy",
+   "market weight": 0.0003450015
+  },
+  {
+   "symbol": "SYNA",
+   "name": "Synaptics Incorporated",
+   "rating": "Hold",
+   "market weight": 0.0003021865
+  },
+  {
+   "symbol": "NVTS",
+   "name": "Navitas Semiconductor Corporation",
+   "rating": "Hold",
+   "market weight": 0.0002394849
+  },
+  {
+   "symbol": "POWI",
+   "name": "Power Integrations, Inc.",
+   "rating": "Buy",
+   "market weight": 0.0002268269
+  },
+  {
+   "symbol": "LASR",
+   "name": "nLIGHT, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.0001839695
+  },
+  {
+   "symbol": "SKYT",
+   "name": "SkyWater Technology Inc",
+   "rating": "Hold",
+   "market weight": 0.0001302797
+  },
+  {
+   "symbol": "AMBQ",
+   "name": null,
+   "rating": "Buy",
+   "market weight": 0.0001259468
+  },
+  {
+   "symbol": "POET",
+   "name": "POET Technologies Inc.",
+   "rating": "Strong Buy",
+   "market weight": 0.0001076917
+  },
+  {
+   "symbol": "WOLF",
+   "name": "Wolfspeed, Inc.",
+   "rating": "Hold",
+   "market weight": 0.0001064256
+  },
+  {
+   "symbol": "AIP",
+   "name": "Arteris, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 9.06695e-05
+  },
+  {
+   "symbol": "CEVA",
+   "name": "CEVA, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 6.93996e-05
+  },
+  {
+   "symbol": "AOSL",
+   "name": "Alpha and Omega Semiconductor Limited",
+   "rating": "Buy",
+   "market weight": 6.22481e-05
+  },
+  {
+   "symbol": "NVEC",
+   "name": "NVE Corporation",
+   "rating": "Hold",
+   "market weight": 3.96454e-05
+  },
+  {
+   "symbol": "MRAM",
+   "name": "Everspin Technologies, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 3.00114e-05
+  },
+  {
+   "symbol": "ALMU",
+   "name": "Aeluma, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 1.87948e-05
+  },
+  {
+   "symbol": "GSIT",
+   "name": "GSI Technology, Inc.",
+   "rating": "Buy",
+   "market weight": 1.63641e-05
+  },
+  {
+   "symbol": "QUIK",
+   "name": "QuickLogic Corporation",
+   "rating": "Buy",
+   "market weight": 1.59595e-05
+  },
+  {
+   "symbol": "PXLW",
+   "name": "Pixelworks, Inc.",
+   "rating": "Strong Buy",
+   "market weight": 3.3899e-06
+  }
+ ],
+ "top_performing_companies": [
+  {
+   "symbol": "MXL",
+   "name": "MaxLinear, Inc.",
+   "ytd return": 3.459,
+   " last price": 77.72,
+   "target price": 94.5454
+  },
+  {
+   "symbol": "MU",
+   "name": "Micron Technology, Inc.",
+   "ytd return": 2.4598,
+   " last price": 987.45,
+   "target price": 1513.11
+  },
+  {
+   "symbol": "INTC",
+   "name": "Intel Corporation",
+   "ytd return": 1.9667,
+   " last price": 109.47,
+   "target price": 116.372
+  },
+  {
+   "symbol": "MRVL",
+   "name": "Marvell Technology, Inc.",
+   "ytd return": 1.8262,
+   " last price": 240.17,
+   "target price": 289.041
+  },
+  {
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "ytd return": 1.5589,
+   " last price": 548.01,
+   "target price": 616.508
+  }
+ ],
+ "top_growth_companies": [
+  {
+   "symbol": "MU",
+   "name": "Micron Technology, Inc.",
+   "ytd return": 2.4598,
+   " growth estimate": 5.8461538462
+  },
+  {
+   "symbol": "SMTC",
+   "name": "Semtech Corporation",
+   "ytd return": 1.4834,
+   " growth estimate": 3.8571428571
+  },
+  {
+   "symbol": "SITM",
+   "name": "SiTime Corporation",
+   "ytd return": 0.7442,
+   " growth estimate": 3.8333333333
+  },
+  {
+   "symbol": "CRDO",
+   "name": "Credo Technology Group Holding Ltd",
+   "ytd return": 0.201,
+   " growth estimate": 3.0
+  },
+  {
+   "symbol": "CEVA",
+   "name": "CEVA, Inc.",
+   "ytd return": 0.4043,
+   " growth estimate": 2.6
+  }
+ ]
+}

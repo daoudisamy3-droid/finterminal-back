@@ -1966,10 +1966,12 @@ async def get_discounted_cash_flow(
     Un résultat qui change de sens d'une cellule à l'autre dépend de
     l'hypothèse, pas de la société.
 
-    **Le besoin en fonds de roulement n'est PAS dans le flux** :
-    `accounts_payable` n'est pas dans nos 35 concepts XBRL, et un ΔBFR bâti sur
-    les seules créances et les seuls stocks serait à sens unique. Le poste est
-    `null`, sa raison est nommée et le SENS DU BIAIS est dit.
+    **Le besoin en fonds de roulement n'est PAS dans le flux** : les trois
+    jambes sont servies depuis la v7 d'`xbrl_facts` (`accounts_receivable`,
+    `inventory`, `accounts_payable`), mais faire entrer le ΔBFR déplacerait le
+    flux libre de tous les émetteurs et demande sa propre mesure. Le poste est
+    `null`, sa raison est nommée (`working_capital_change_not_in_flow`) et le
+    SENS DU BIAIS est dit.
 
     Banques et assureurs : `not_applicable` + raison, jamais un chiffre. US
     uniquement → 404 `out_of_coverage`. `horizon_years` hors {5, 10} → 422

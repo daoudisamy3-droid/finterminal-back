@@ -6,9 +6,11 @@ partage que `quality` / `quality_scores`, et pour la même raison : un
 correctif d'`xbrl_facts` ou de `risk_metrics` profite à la valorisation sans
 qu'on y touche.
 
-1. **`EDGARService.get_fundamentals_long`** — les 35 séries XBRL, dans la
-   devise de présentation, avec la même gate de couverture (regex US avant
-   tout réseau, taxonomie après le fetch). Caché 7 jours.
+1. **`EDGARService.get_fundamentals_long`** — les séries XBRL (`len(CONCEPTS)`,
+   qui se vérifie et ne se mémorise pas), dans la devise de présentation, avec
+   les mêmes gates de couverture : regex US avant tout réseau, taxonomie après
+   le fetch, et entité muette après le parse (404
+   `entity_without_xbrl_facts`). Caché 7 jours.
 2. **`RiskService.compute_ticker_risk_metrics`** — le bêta par RÉGRESSION de
    la PR #102, avec son R², son nombre d'observations, son seuil et son
    indice. Jamais un bêta recalculé ici : deux régressions du même titre qui

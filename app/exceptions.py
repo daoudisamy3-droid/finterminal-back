@@ -97,3 +97,65 @@ class OutOfCoverageError(Exception):
         self.symbol = symbol
         self.detail = detail
         super().__init__(f"{symbol} hors couverture : {detail}")
+
+
+class EntityWithoutXBRLFactsError(OutOfCoverageError):
+    """Le CIK sur lequel le ticker se résout ne porte AUCUN fait exploitable.
+
+    Ce n'est PAS « la SEC ne couvre pas ce titre », et c'est toute la raison
+    d'être de cette sous-classe. `company_tickers.json` fait correspondre un
+    ticker à UN CIK, et une société peut en avoir plusieurs — holding,
+    véhicule de financement, entité successeur. `XOM` se résout ainsi vers le
+    CIK 2115436, créé en 2025, qui ne porte que des faits de 10-Q et de
+    POSASR ; les vingt exercices d'ExxonMobil vivent sous le CIK 34088, que
+    la table de correspondance ne cite plus.
+
+    Servir un payload vide dans ce cas se lit comme « société sans données » —
+    une affirmation fausse, et la pire des trois sorties possibles (la bonne
+    donnée, un refus nommé, un vide muet). Mesuré sur l'univers au 2026-09-18 :
+    **529 des 10 422 tickers** de la table sortaient ainsi, dont 469 passent la
+    regex US et atteignaient donc réellement les endpoints.
+
+    Sous-classe d'`OutOfCoverageError` pour une raison précise : toutes les
+    routes adossées à EDGAR laissent DÉJÀ passer cette famille sans l'attraper
+    (`except OutOfCoverageError: raise`), donc le refus traverse la pile sans
+    qu'aucune route ne change. Seul le handler diffère — Starlette choisit le
+    plus spécifique en remontant la MRO — et sert `entity_without_xbrl_facts`
+    au lieu d'`out_of_coverage`.
+    """
+
+    def __init__(
+        self,
+        symbol: str,
+        cik: str,
+        entity_name: str | None = None,
+        taxonomy: str | None = None,
+        forms_present: list[str] | None = None,
+    ) -> None:
+        self.cik = cik
+        self.entity_name = entity_name
+        self.taxonomy = taxonomy
+        self.forms_present = forms_present or []
+        named = f" « {entity_name} »" if entity_name else ""
+        # Les formes réellement déposées sont DANS le message, parce que les
+        # trois causes mesurées ne se distinguent que par elles : `XOM` porte
+        # 10-Q et POSASR (mauvais CIK), `CNI` 7 028 faits tous en 6-K (déposant
+        # MJDS dont l'annuel vit ailleurs), `TY` des N-CSRS (fonds fermé). Sans
+        # cette ligne, les trois recevraient le même refus opaque.
+        seen = (
+            f" Formes réellement déposées sous ce CIK : "
+            f"{', '.join(self.forms_present)}."
+            if self.forms_present
+            else " Aucun fait XBRL sous ce CIK."
+        )
+        super().__init__(
+            symbol,
+            f"Le CIK {cik}{named}, sur lequel {symbol} se résout via "
+            "company_tickers.json, ne porte aucun fait XBRL de RAPPORT ANNUEL "
+            f"(10-K, 20-F, 40-F et leurs /A).{seen} Aucune série ne peut en "
+            "être bâtie. Une même société peut déposer sous plusieurs CIK "
+            "(holding, entité de financement, entité successeur) et la table "
+            "de correspondance de la SEC n'en cite qu'un. Ce n'est PAS une "
+            "absence de couverture SEC : les exercices existent peut-être sous "
+            "un autre CIK, que rien dans les companyfacts ne désigne.",
+        )

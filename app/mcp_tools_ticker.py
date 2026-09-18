@@ -189,13 +189,18 @@ def register(server: FastMCP) -> None:
         PROFONDEUR RÉELLE 2006-2025, jamais 30 ans : XBRL n'est obligatoire
         que depuis 2009, les années antérieures ne sont que des comparatifs.
 
-        35 concepts : compte de résultat, bilan, flux, les postes du DCF
+        37 concepts : compte de résultat, bilan, flux, les postes du DCF
         (intérêts, impôt, résultat avant impôt, D&A, SBC, dette courante en
         trois concepts non additionnés, actions diluées, BPA dilué,
-        dividendes versés, rachats, R&D, goodwill, stocks, créances clients)
-        et ceux des scores de qualité (bénéfices non distribués,
-        immobilisations nettes, SG&A, impôt à payer, actions en circulation
-        à la clôture).
+        dividendes versés, rachats, émissions, R&D, goodwill, stocks,
+        créances clients, dettes fournisseurs) et ceux des scores de qualité
+        (bénéfices non distribués, immobilisations nettes, SG&A, impôt à
+        payer, actions en circulation à la clôture).
+
+        UN TICKER PEUT TOMBER SUR UNE ENTITÉ MUETTE : `company_tickers.json`
+        ne donne qu'un CIK par ticker et une société peut en avoir plusieurs.
+        Le refus est alors 404 `entity_without_xbrl_facts`, avec le CIK
+        nommé — jamais un payload vide qui se lirait « société sans données ».
 
         Taxonomies `us-gaap` ET `ifrs-full` (émetteurs 20-F / 40-F : RIO,
         SAP, Toyota…). LES MONTANTS SONT DANS LA DEVISE DE PRÉSENTATION de
@@ -1084,19 +1089,21 @@ def register(server: FastMCP) -> None:
         croissance implicite va de 14,3 % à 22,0 % selon la cellule — un
         chiffre unique y serait trompeur.
 
-        LE BESOIN EN FONDS DE ROULEMENT N'EST PAS DANS LE FLUX.
-        `accounts_payable` n'est pas dans les 35 concepts XBRL du dépôt, et un
-        ΔBFR bâti sur les seules créances et les seuls stocks serait à sens
-        unique. `free_cash_flow.components.working_capital_change` est `null`
-        avec sa raison, et la note dit le SENS DU BIAIS.
+        LE BESOIN EN FONDS DE ROULEMENT N'EST PAS DANS LE FLUX. Les trois
+        jambes sont pourtant servies depuis la v7 d'`xbrl_facts`
+        (`accounts_receivable`, `inventory`, `accounts_payable`) : ce qui
+        manque est la mesure qui autorise à déplacer le flux libre de tous les
+        émetteurs. `free_cash_flow.components.working_capital_change` est
+        `null` avec sa raison, et la note dit le SENS DU BIAIS.
 
         VÉRIFIER `free_cash_flow.capex_coherence`. Un capex durablement
         inférieur aux amortissements (`capex_below_depreciation`) signale le
         plus souvent que le tag de capex ne porte pas tout l'investissement de
-        l'émetteur — mesuré sur EOG, dont la chaîne retient 269 M$
-        d'acquisitions de gisements au lieu de 6 115 M$ d'investissement de
-        développement. Le flux libre, donc la valeur par action, est alors trop
-        élevé, et rien n'est corrigé en silence.
+        l'émetteur. Le cas qui a fait naître l'indicateur — EOG, 269 M$
+        d'acquisitions de gisements servis au lieu de 6 115 M$ d'investissement
+        de développement — est CORRIGÉ à la source depuis la v7 d'`xbrl_facts`.
+        L'indicateur reste, parce que le sous-tagage n'est propre à aucun
+        secteur.
 
         Paramètres, tous optionnels et tous servis dans la réponse :
         `horizon_years` (5 ou 10, défaut 10 ; toute autre valeur -> 422),

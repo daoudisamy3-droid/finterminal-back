@@ -79,8 +79,9 @@ def test_rio_is_served_in_ifrs_and_usd():
     assert data["concepts"]["shares_outstanding_diluted"]["unit"] == "shares"
     # 26 en v4 ; la v5 ajoute bénéfices non distribués, immobilisations
     # nettes et impôt à payer (RIO ne tague ni SG&A ni actions en fin
-    # d'exercice hors dimension).
-    assert data["coverage"]["concepts_with_data"] == 29
+    # d'exercice hors dimension) ; la v7 ajoute les dettes fournisseurs, que
+    # RIO tague sous `TradeAndOtherCurrentPayablesToTradeSuppliers`.
+    assert data["coverage"]["concepts_with_data"] == 30
 
 
 def test_rio_2024_values_and_tags():
@@ -215,9 +216,9 @@ def test_toyota_convenience_translations_are_never_served():
     data = served("TM")
     assert data["currency"] == "JPY"
     assert data["coverage"]["other_currencies"] == ["USD"]
-    # 113 en v4 ; 129 en v5 : les cinq postes ajoutés ont aussi leur
+    # 113 en v4 ; 129 en v5 ; 133 en v7 : chaque poste ajouté a aussi sa
     # traduction de commodité, écartée et comptée comme les autres.
-    assert data["coverage"]["currency_mismatched"] == 129
+    assert data["coverage"]["currency_mismatched"] == 133
     for block in data["concepts"].values():
         assert block["unit"] in ("JPY", "JPY/shares", "shares")
 
@@ -457,8 +458,8 @@ def test_ifrs_depreciation_excludes_impairment_variants():
 def test_coverage_is_consistent_on_real_payloads(symbol):
     data = served(symbol)
     coverage = data["coverage"]
-    assert coverage["concepts_requested"] == len(CONCEPTS) == 36
-    assert coverage["concepts_with_data"] + len(coverage["missing_concepts"]) == 36
+    assert coverage["concepts_requested"] == len(CONCEPTS) == 37
+    assert coverage["concepts_with_data"] + len(coverage["missing_concepts"]) == 37
     for name in coverage["missing_concepts"]:
         assert data["concepts"][name]["series"] == []
     for row in (r for b in data["concepts"].values() for r in b["series"]):

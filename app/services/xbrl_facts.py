@@ -212,6 +212,32 @@ CONCEPTS: dict[str, Concept] = {
     # `PaymentsToAcquireRealEstate`) : entretien et acquisitions sont deux
     # notions différentes, les mélanger donnait un facteur 3,2 sur Prologis.
     #
+    # `PaymentsToAcquireOilAndGasPropertyAndEquipment` passe DEVANT
+    # `PaymentsToAcquireOilAndGasProperty` : « property AND equipment » est
+    # l'englobant, « property » sa composante d'acquisition de gisements. Le
+    # défaut mesuré sur EOG : 269 M$ d'acquisitions servis en 2025 au lieu de
+    # 6 115 M$ d'investissement, un flux de trésorerie libre **2,7 fois trop
+    # haut**. Le sens de l'inclusion est mesuré sur le bulk et pas supposé :
+    # sur les 15 émetteurs qui taguent les deux, l'englobant est plus grand 29
+    # fois, plus petit 17 fois, égal 10 fois — un rapport médian de 1,00, soit
+    # la signature d'un total et de sa composante confondus la plupart du temps
+    # et disjoints quand l'émetteur achète des gisements. Il reste DERRIÈRE
+    # `PaymentsToAcquireProductiveAssets`, mesuré plus large (62 contre 8).
+    #
+    # Les autres variantes sectorielles sont recensées sur le bulk et
+    # ÉCARTÉES, chacune parce qu'elle est une composante ou une autre notion —
+    # `docs/phase0/xbrl-concepts-v7.md` §2 porte le classement complet :
+    # `PaymentsToExploreAndDevelopOilAndGasProperties` (exploration et
+    # développement, disjoint de l'acquisition, 3,56× le tag d'acquisition),
+    # `PaymentsToAcquireOilAndGasEquipment`, `PaymentsToAcquireMiningAssets`
+    # et `PaymentsToAcquireMineralRights` (minier, 0,25× et 0,56× le tag
+    # corporel), `PaymentsToAcquireMachineryAndEquipment` et
+    # `…OtherPropertyPlantAndEquipment` (composantes nommées),
+    # `PaymentsToAcquireWaterAndWasteWaterSystems` (services publics, 0,13×),
+    # `PaymentsForFlightEquipment` (transport, 0,78×),
+    # `PaymentsToAcquireEquipmentOnLease` (flotte louée à des tiers),
+    # `PaymentsToDevelopSoftware` / `PaymentsForSoftware` (incorporels).
+    #
     # IFRS : le tag large (corporelles + incorporelles + immeubles de
     # placement) est l'analogue exact de `PaymentsToAcquireProductiveAssets`,
     # déjà en repli côté us-gaap — et c'est l'UNIQUE ligne de capex de RIO,
@@ -220,7 +246,8 @@ CONCEPTS: dict[str, Concept] = {
     "capex": Concept(MONETARY, DURATION, (
         "PaymentsToAcquirePropertyPlantAndEquipment",
         "PaymentsToAcquireProductiveAssets",
-        "PaymentsToAcquireOilAndGasProperty",  # énergie
+        "PaymentsToAcquireOilAndGasPropertyAndEquipment",  # énergie, englobant
+        "PaymentsToAcquireOilAndGasProperty",  # énergie, acquisitions seules
     ), (
         "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
         "PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
@@ -422,6 +449,47 @@ CONCEPTS: dict[str, Concept] = {
     "accounts_receivable": Concept(MONETARY, INSTANT,
         ("AccountsReceivableNetCurrent",),
         ("CurrentTradeReceivables", "TradeReceivables"),
+    ),
+    # Dettes FOURNISSEURS — la ressource du besoin en fonds de roulement, en
+    # face des deux emplois déjà servis (`accounts_receivable`, `inventory`).
+    # Son absence était la cause NOMMÉE du ΔBFR nul de `/dcf`.
+    #
+    # Les deux chaînes sont le MIROIR EXACT de celle des créances, et ce n'est
+    # pas une coquetterie : un ΔBFR qui soustrairait des « dettes fournisseurs
+    # et autres » à des « créances clients » mélangerait deux bases de mesure
+    # dans une même différence, et le résultat ressemblerait trait pour trait à
+    # un ΔBFR juste. Mesuré sur les 5 739 émetteurs us-gaap et 585 ifrs-full du
+    # bulk qui portent une devise de présentation :
+    #
+    # - `AccountsPayableCurrent` (3 929 émetteurs) puis, en repli, sa variante
+    #   explicitement commerciale `AccountsPayableTradeCurrent` (525), mesurée
+    #   plus étroite (526 exercices contre 85, rapport médian 0,790) — total
+    #   avant composante, comme partout.
+    # - `TradeAndOtherCurrentPayablesToTradeSuppliers` (312) puis
+    #   `TradeAndOtherPayablesToTradeSuppliers` (161, rapport médian 1,000),
+    #   exactement `CurrentTradeReceivables` puis `TradeReceivables`.
+    #
+    # ÉCARTÉS, chacun sur une mesure, et tous plus larges :
+    # - `AccountsPayableAndAccruedLiabilitiesCurrent` (1 359 émetteurs, et 388
+    #   n'ont QUE lui) : il agrège les charges à payer — rapport médian 0,463
+    #   entre les dettes fournisseurs seules et lui, soit un poste **2,2 fois
+    #   trop grand**. Même famille que `ReceivablesNetCurrent`, écarté côté
+    #   créances. Ces 388 émetteurs sortent à null, honnêtement.
+    # - `AccountsPayableAndOtherAccruedLiabilitiesCurrent` (604), même motif ;
+    #   `AccountsPayableCurrentAndNoncurrent` (390) et
+    #   `AccountsPayableRelatedPartiesCurrent` (510), autre périmètre.
+    # - IFRS `TradeAndOtherCurrentPayables` (422, la couverture la plus large)
+    #   inclut les « autres » : rapport médian 0,543 contre la variante
+    #   fournisseurs, sur 1 313 exercices communs. Le prendre gagnerait 110
+    #   émetteurs et casserait la symétrie avec les créances, où son homologue
+    #   `TradeAndOtherCurrentReceivables` est déjà écarté (1,262× sur 1 159
+    #   exercices). `TradeAndOtherPayables` : non courant compris.
+    "accounts_payable": Concept(MONETARY, INSTANT,
+        ("AccountsPayableCurrent", "AccountsPayableTradeCurrent"),
+        (
+            "TradeAndOtherCurrentPayablesToTradeSuppliers",
+            "TradeAndOtherPayablesToTradeSuppliers",
+        ),
     ),
     # ------------------------------------------------------------------
     # v5 — les postes des scores de qualité (`quality_scores`)
@@ -640,6 +708,32 @@ def _scan_annual_reports(
                     if currency:
                         entry[1][currency] += 1
     return best_original or best_any, counts
+
+
+def forms_present(facts: dict[str, Any] | None, limit: int = 6) -> list[str]:
+    """Formes de dépôt qui portent les faits us-gaap / ifrs-full, les plus
+    nombreuses d'abord.
+
+    Sert UNIQUEMENT à justifier un refus : quand aucune série n'a pu être
+    bâtie, dire « aucun fait de rapport annuel » laisse le lecteur deviner ce
+    qu'il y avait à la place. Les trois causes mesurées sur l'univers sont
+    différentes et se lisent d'un coup d'œil ici — `XOM` ne porte que des 10-Q
+    et un POSASR (mauvais CIK), `CNI` 7 028 faits tous en 6-K (déposant MJDS
+    dont l'annuel n'est pas sous ce CIK), `TY` des N-CSRS (fonds fermé).
+
+    Parcours complet des faits, donc réservé au chemin d'erreur : sur un
+    émetteur servi, personne ne l'appelle.
+    """
+    counts: Counter[str] = Counter()
+    all_facts = _facts_of(facts)
+    for taxonomy in SUPPORTED_TAXONOMIES:
+        for node in (all_facts.get(taxonomy) or {}).values():
+            for rows in ((node or {}).get("units") or {}).values():
+                for row in rows or ():
+                    form = _form_of(row)
+                    if form:
+                        counts[form] += 1
+    return [form for form, _ in counts.most_common(limit)]
 
 
 def _most_common(counter: Counter[str], order: tuple[str, ...] = ()) -> str | None:

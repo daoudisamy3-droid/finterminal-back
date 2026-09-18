@@ -266,14 +266,16 @@ def test_every_metric_column_is_present_in_the_row():
 # ---------------------------------------------------------------------------
 
 
-def test_shared_module_now_exposes_thirty_six_concepts():
+def test_shared_module_now_exposes_thirty_seven_concepts():
     """`current_ratio` a porté CONCEPTS à 14, les postes du DCF à 30 (v4),
     ceux des scores de qualité à 35 (v5), le produit d'émission d'actions à
-    36 (v6, rachat NET de `/shareholder-returns`)."""
+    36 (v6, rachat NET de `/shareholder-returns`), les dettes fournisseurs à
+    37 (v7, la ressource du BFR en face de ses deux emplois)."""
     assert "assets_current" in xbrl_facts.CONCEPTS
     assert "liabilities_current" in xbrl_facts.CONCEPTS
     assert "share_issuance_proceeds" in xbrl_facts.CONCEPTS
-    assert len(xbrl_facts.CONCEPTS) == 36
+    assert "accounts_payable" in xbrl_facts.CONCEPTS
+    assert len(xbrl_facts.CONCEPTS) == 37
 
 
 def test_ratios_are_computed_in_any_currency_but_raw_inputs_only_in_usd():
@@ -307,10 +309,13 @@ def test_fundamentals_long_cache_version_was_bumped():
     v5 = cinq postes des scores de qualité, 35 concepts.
     v6 = `share_issuance_proceeds`, 36 concepts — sans lui le rachat NET de
     `/shareholder-returns` vaudrait le rachat BRUT pendant tout le TTL.
+    v7 = `accounts_payable` (37 concepts) ET le capex énergie corrigé — sans
+    lui, EOG aurait servi 269 M$ de capex au lieu de 6 115 M$ pendant 7 jours,
+    sur un payload que `/dcf`, `/quality` et `/valuation-bands` relisent.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v6"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v7"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

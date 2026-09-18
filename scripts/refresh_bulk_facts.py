@@ -182,6 +182,13 @@ def build_rows(
         # Ratios calculés, entrées brutes laissées nulles : la table n'a pas
         # de colonne de devise (cf. `financial_metrics.RAW_INPUTS`).
         "devise_non_usd": 0,
+        # Émetteurs dont le CIK résolu ne porte AUCUNE série : le cas `XOM`,
+        # où `company_tickers.json` désigne une entité successeur sans
+        # comptes. Le service le refuse en 404 `entity_without_xbrl_facts` ;
+        # l'ingestion, elle, doit finir, donc elle écrit la ligne vide — mais
+        # elle la COMPTE. Sans ce compteur, 529 tickers de la table
+        # ressemblaient à des émetteurs sans ratios, ce qu'ils ne sont pas.
+        "sans_fait_exploitable": 0,
         "avec_ratio": 0,
         "sans_ratio": 0,
         "equity_non_positive": 0,
@@ -219,6 +226,8 @@ def build_rows(
                 financial_metrics.RAW_INPUTS_CURRENCY, None
             ):
                 counters["devise_non_usd"] += 1
+            if (fundamentals.get("coverage") or {}).get("concepts_with_data") == 0:
+                counters["sans_fait_exploitable"] += 1
 
             if financial_metrics.has_any_metric(metrics):
                 counters["avec_ratio"] += 1

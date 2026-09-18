@@ -53,6 +53,21 @@ ISSUERS: dict[str, int] = {
     "WMT": 104169,     # intérêts et créances : null honnête
 }
 
+# Le défaut d'ENTITÉ, en deux fixtures qu'il faut lire ensemble (v7).
+#
+# `company_tickers.json` fait correspondre `XOM` au CIK 2115436, créé en 2025 :
+# il DÉPOSE bien en us-gaap, donc il passe la gate de taxonomie, mais ses seuls
+# faits viennent de 10-Q et de POSASR — aucune série. Les dix-neuf exercices
+# d'ExxonMobil vivent sous le CIK 34088, que la table ne cite plus.
+#
+# Les deux sont figés parce que l'un sans l'autre ne prouve rien : le premier
+# seul se lirait « émetteur sans données », ce qui est exactement l'affirmation
+# fausse que le refus `entity_without_xbrl_facts` existe pour ne plus servir.
+ENTITY_ISSUERS: dict[str, int] = {
+    "XOM_mapped": 2115436,   # le CIK servi par company_tickers.json : muet
+    "XOM_filer": 34088,      # le CIK qui publie les comptes : 2006-2025
+}
+
 # Émetteurs des tests des scores de qualité (`tests/test_quality_scores.py`),
 # gardés sur TOUS les concepts : un score en croise une dizaine. RIO vient de
 # la liste ci-dessus, déjà complète.
@@ -68,7 +83,10 @@ QUALITY_ISSUERS: dict[str, int] = {
 FOCUS: dict[str, tuple[str, ...]] = {
     "AAPL": ("depreciation_amortization", "short_term_borrowings", "revenues"),
     "JNJ": ("research_and_development",),
-    "EOG": ("interest_expense",),
+    # `capex` depuis la v7 : EOG est le cas mesuré du tag englobant
+    # (`…OilAndGasPropertyAndEquipment`, 6 115 M$) contre sa composante
+    # d'acquisition (`…OilAndGasProperty`, 269 M$).
+    "EOG": ("interest_expense", "capex"),
     "GE": ("accounts_receivable",),
     "WMT": ("interest_expense", "accounts_receivable", "share_based_compensation"),
 }
@@ -122,6 +140,19 @@ def extract(archive: Path) -> None:
             payload["_fixture"] = {
                 "symbol": symbol,
                 "concepts": list(FOCUS.get(symbol) or ()) or "all",
+                "source": "SEC companyfacts.zip (réduit)",
+                "extracted_at": stamp,
+            }
+            path = FIXTURES_DIR / f"{symbol}.json"
+            path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+            print(f"{symbol}: {path.stat().st_size / 1024:.0f} Ko")
+        for symbol, cik in ENTITY_ISSUERS.items():
+            facts = json.loads(zf.read(f"CIK{cik:010d}.json"))
+            payload = reduce_facts(facts)
+            payload["_fixture"] = {
+                "symbol": symbol,
+                "cik": cik,
+                "concepts": "all",
                 "source": "SEC companyfacts.zip (réduit)",
                 "extracted_at": stamp,
             }

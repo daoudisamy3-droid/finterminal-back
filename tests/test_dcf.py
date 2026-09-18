@@ -619,16 +619,35 @@ def test_the_wacc_sensitivity_to_the_premium_is_served_on_the_cost_block():
 # ---------------------------------------------------------------------------
 
 
-def test_accounts_payable_is_absent_from_the_concepts_and_that_is_the_reason_served():
-    """Le test verrouille la CAUSE, pas seulement l'effet : le jour où le
-    concept entre dans `xbrl_facts`, il casse et force à rouvrir le ΔBFR."""
-    assert "accounts_payable" not in xbrl_facts.CONCEPTS
-    assert "accounts_receivable" in xbrl_facts.CONCEPTS
-    assert "inventory" in xbrl_facts.CONCEPTS
+def test_the_three_working_capital_legs_are_now_served_and_the_reason_changed():
+    """Le test précédent verrouillait l'ABSENCE d'`accounts_payable` et devait
+    casser le jour où le concept entrerait. Il est entré (v7) : la raison
+    servie ne peut plus être « le concept manque », ce serait faux.
+
+    Ce qui manque maintenant est d'une autre nature — la mesure sur l'univers
+    qui autorise à faire bouger le flux libre de TOUS les émetteurs — et c'est
+    elle que la nouvelle raison nomme. Le poste reste `null` : une valeur
+    servie sans mesure serait le défaut inverse.
+    """
+    for leg in ("accounts_receivable", "inventory", "accounts_payable"):
+        assert leg in xbrl_facts.CONCEPTS, leg
     components = dcf_block("AAPL")["free_cash_flow"]["components"]
     assert components["working_capital_change"] is None
     assert components["working_capital_status"] == NOT_APPLICABLE
-    assert components["working_capital_reason"] == "accounts_payable_not_in_concepts"
+    assert components["working_capital_reason"] == "working_capital_change_not_in_flow"
+    assert "accounts_payable_not_in_concepts" not in json.dumps(dcf_block("AAPL"))
+
+
+def test_the_three_legs_are_readable_by_the_caller_on_a_real_payload():
+    """« L'appelant peut faire le calcul » n'est une promesse que si les trois
+    séries sont réellement là, sur le même exercice et dans la même devise."""
+    year = 2025
+    legs = {
+        leg: series("AAPL", leg, year)
+        for leg in ("accounts_receivable", "inventory", "accounts_payable")
+    }
+    assert all(v is not None for v in legs.values()), legs
+    assert legs["accounts_payable"] == 69_860_000_000.0
 
 
 def test_the_working_capital_note_says_which_way_the_bias_goes():
@@ -653,22 +672,22 @@ def test_the_free_cash_flow_of_apple_is_recomputed_by_hand():
     assert expected == pytest.approx(111_263_891_892.5, abs=1.0)
 
 
-def test_the_capex_coherence_indicator_flags_eog_without_changing_a_number():
-    """Mesuré le 2026-09-18 : la chaîne `capex` retient
-    `PaymentsToAcquireOilAndGasProperty` (269 M$) chez EOG, alors que
-    l'émetteur tague son investissement de développement sous
-    `PaymentsToAcquireOilAndGasPropertyAndEquipment` (6 115 M$), absent de la
-    chaîne. Le capex sert donc 6 % des amortissements.
+def test_the_eog_capex_defect_is_fixed_at_the_source_and_the_indicator_stays():
+    """Le cas qui a fait naître `capex_coherence` est corrigé en v7.
 
-    Rien n'est corrigé : une chaîne de concepts se change dans `xbrl_facts`,
-    avec la mesure sur le bulk et le bump de cache que ça impose. Mais un écart
-    silencieux serait une omission silencieuse, donc il est SERVI.
+    Avant : la chaîne retenait `PaymentsToAcquireOilAndGasProperty` (269 M$,
+    les seules acquisitions de gisements) pour 4 461 M$ d'amortissements, soit
+    un ratio de 0,06 et un flux libre 2,7 fois trop haut. Après : le tag
+    englobant `…OilAndGasPropertyAndEquipment` (6 115 M$) passe devant.
+
+    L'indicateur, lui, RESTE servi : le sous-tagage n'est propre à aucun
+    secteur, et une chaîne ne peut pas prétendre couvrir 7 007 émetteurs.
     """
     coherence = dcf_block("EOG")["free_cash_flow"]["capex_coherence"]
-    assert coherence["capex"] == 269_000_000.0
+    assert coherence["capex"] == 6_115_000_000.0
     assert coherence["depreciation_amortization"] == 4_461_000_000.0
-    assert coherence["ratio"] == pytest.approx(269 / 4461, rel=1e-6)
-    assert coherence["position"] == dcf.CAPEX_BELOW_DA
+    assert coherence["ratio"] == pytest.approx(6115 / 4461, rel=1e-6)
+    assert coherence["position"] == dcf.CAPEX_AT_OR_ABOVE_DA
     # Recopié dans le bloc du DCF direct : c'est là que la valeur par action
     # se lit, et un avertissement deux blocs plus haut ne serait pas vu.
     assert dcf_block("EOG")["dcf_fcff"]["capex_coherence"] == coherence
@@ -830,12 +849,24 @@ def test_the_caller_can_move_the_central_assumptions():
 
 def test_a_negative_capex_is_floored_at_zero():
     """Un capex négatif n'est pas un capex faible, c'est un encaissement, et
-    la formule le compterait comme une ressource. Le cas se produit sur EOG,
-    dont le ratio historique est sous un point."""
+    la formule le compterait comme une ressource.
+
+    EOG servait ce cas AVANT la v7, par accident : son ratio capex / CA tenait
+    sous un point parce que la chaîne ne retenait que ses acquisitions de
+    gisements. Le tag corrigé le porte à 21,9 %, donc le plancher se teste
+    maintenant sur la fonction elle-même, où il vit — et le scénario haut
+    d'EOG, qui ne descend plus à zéro, vérifie l'autre moitié de la règle.
+    """
+    floored = dcf.build_dcf(
+        cost_block("EOG"), fundamentals("EOG"), horizon_years=10,
+        scenario_overrides={"capex_pct_of_revenue": 0.005},
+    )["dcf_fcff"]["scenarios"]["high"]["assumptions"]
+    assert floored["capex_pct_of_revenue"] == 0.0
     high = dcf_block("EOG")["dcf_fcff"]["scenarios"]["high"]["assumptions"]
     central = dcf_block("EOG")["dcf_fcff"]["scenarios"]["central"]["assumptions"]
-    assert central["capex_pct_of_revenue"] < 0.01
-    assert high["capex_pct_of_revenue"] == 0.0
+    assert central["capex_pct_of_revenue"] == pytest.approx(0.2187, abs=1e-4)
+    assert high["capex_pct_of_revenue"] == pytest.approx(central[
+        "capex_pct_of_revenue"] - 0.01, abs=1e-9)
 
 
 # ---------------------------------------------------------------------------

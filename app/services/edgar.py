@@ -25,6 +25,7 @@ from app.config import (
 )
 from app.exceptions import (
     DataIncompleteError,
+    EntityWithoutXBRLFactsError,
     OutOfCoverageError,
     RateLimitError,
     SourceUnavailableError,
@@ -231,20 +232,39 @@ class EDGARService:
     # `/valuation-bands` LISENT ce payload, et sans bump tout ticker déjà
     # chaud aurait servi pendant 7 jours un rachat net égal au rachat brut —
     # un chiffre plausible, plus grand que le vrai, et rien pour le dire.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v6"
+    #
+    # v7 : deux postes comptables qui manquaient (37 concepts). La forme change
+    # (`coverage.concepts_requested`, un bloc `accounts_payable` de plus) ET le
+    # contenu de `capex` change pour une partie des émetteurs, ce qui suffirait
+    # seul à bumper :
+    #
+    # - `capex` gagne `PaymentsToAcquireOilAndGasPropertyAndEquipment` devant
+    #   `PaymentsToAcquireOilAndGasProperty`. Sans bump, EOG aurait servi
+    #   pendant 7 jours un capex de 269 M$ au lieu de 6 115 M$ — et
+    #   `/dcf`, `/quality` et `/valuation-bands` lisent ce payload ;
+    # - `accounts_payable` entre dans `CONCEPTS` : la ressource du besoin en
+    #   fonds de roulement, en face des deux emplois déjà servis.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v7"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.
 
-        **Deux gates de couverture, deux critères, la même erreur.**
+        **Trois gates, trois critères, et DEUX étiquettes d'erreur.**
 
         1. En amont, la regex `is_us_ticker` écarte les tickers non-US avant
-           tout appel réseau (`_require_us_coverage` côté route).
+           tout appel réseau (`_require_us_coverage` côté route) →
+           `out_of_coverage`.
         2. Ici, après le fetch : un émetteur peut passer la regex et ne
            déposer dans AUCUNE des deux taxonomies extraites (`us-gaap`,
            `ifrs-full`) — fonds (`ffd`, `cef`), SPAC, ou aucun fait. Le fetch
            est le seul moyen de le savoir ; il est caché 7 jours, donc le coût
-           n'est payé qu'une fois. Depuis la v4, RIO (`ifrs-full`) passe.
+           n'est payé qu'une fois. Depuis la v4, RIO (`ifrs-full`) passe. →
+           `out_of_coverage`.
+        3. Après le parse : la taxonomie est là mais AUCUN concept n'a de
+           série, parce que le CIK résolu n'est pas celui qui publie les
+           comptes (`XOM` → CIK 2115436, dix-neuf ans sous le 34088). →
+           `entity_without_xbrl_facts`, une étiquette distincte parce que la
+           SEC couvre parfaitement ce titre.
 
         Le payload parsé est caché à part : ~30 Ko contre 3,5 Mo pour le brut.
         """
@@ -279,6 +299,35 @@ class EDGARService:
             )
 
         parsed = xbrl_facts.extract_fundamentals(facts)
+
+        # Troisième gate, et elle ne dit PAS la même chose que la deuxième.
+        # Celle du dessus écarte les émetteurs qui ne déposent dans aucune des
+        # deux taxonomies (fonds, SPAC) : la SEC ne porte rien d'exploitable
+        # pour eux, `out_of_coverage` est exact. Celle-ci attrape le cas
+        # inverse : l'émetteur DÉPOSE bien en us-gaap ou en ifrs-full, mais le
+        # CIK sur lequel le ticker se résout ne porte aucun fait de rapport
+        # annuel — parce que ce n'est pas le CIK qui publie les comptes.
+        #
+        # `XOM` en est l'exemple : CIK 2115436, us-gaap présent, 10-Q et
+        # POSASR seulement, 0 concept servi ; les exercices 2006-2025 vivent
+        # sous le CIK 34088, absent de `company_tickers.json`. Sans cette
+        # gate, `/fundamentals/long`, `/quality`, `/valuation-bands` et `/dcf`
+        # servaient un payload vide, `currency: null`, qui se lit comme
+        # « société sans données » — l'affirmation la plus fausse des trois.
+        #
+        # 529 tickers de la table sur 10 422 étaient dans ce cas au 2026-09-18,
+        # dont 469 passent la regex US. Le critère est le PAYLOAD, pas une
+        # liste : aucune série, donc rien à servir. Et il est déterministe —
+        # aucune heuristique de nom, aucun appel réseau de plus.
+        if parsed["coverage"]["concepts_with_data"] == 0:
+            raise EntityWithoutXBRLFactsError(
+                symbol.upper(),
+                parsed.get("cik") or await self.get_cik(symbol),
+                parsed.get("entity_name"),
+                parsed.get("taxonomy"),
+                xbrl_facts.forms_present(facts),
+            )
+
         await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])
         return parsed
 

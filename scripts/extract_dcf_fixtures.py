@@ -36,11 +36,13 @@ manque — c'est la même règle que l'extraction XBRL sans réseau.
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import csv
 import io
 import json
 import logging
+import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -60,6 +62,7 @@ logger = logging.getLogger("extract_dcf_fixtures")
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "dcf"
 PANEL: tuple[str, ...] = ("AAPL", "EOG", "RIO", "SAP", "JPM")
+EOG_CIK = 821189
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
 
 
@@ -145,8 +148,14 @@ async def collect() -> dict[str, Any]:
     return out
 
 
-async def capture_eog_companyfacts() -> None:
-    """Le SEUL appel SEC du script : les companyfacts complets d'EOG.
+async def capture_eog_companyfacts(archive: Path | None = None) -> None:
+    """Les companyfacts complets d'EOG — depuis l'archive locale si elle est là.
+
+    `--archive companyfacts.zip` lit le bulk déjà téléchargé, comme
+    `scripts/extract_xbrl_fixtures`, et ne touche PAS au réseau : c'est le
+    chemin à prendre quand seul le XBRL change (une chaîne de concepts), parce
+    que rafraîchir le cours et les taux du même coup mélangerait deux causes
+    dans un seul diff de fixture. Sans `--archive`, une requête SEC.
 
     `tests/fixtures/xbrl/EOG.json` existe déjà mais il est réduit au seul
     concept `interest_expense` (son `FOCUS` dans `extract_xbrl_fixtures`), ce
@@ -158,19 +167,27 @@ async def capture_eog_companyfacts() -> None:
     Une requête, via `SEC_LIMITER` comme tout appel sortant vers la SEC.
     `SEC_EDGAR_USER_AGENT` absent → on saute, et la fixture existante reste.
     """
-    if not SEC_EDGAR_USER_AGENT:
-        logger.warning("SEC_EDGAR_USER_AGENT absent : companyfacts EOG non rafraîchis")
-        return
-    edgar = EDGARService(SEC_EDGAR_USER_AGENT, Cache())
-    try:
-        facts = await edgar.get_company_facts("EOG")
-    finally:
-        await edgar.close()
+    if archive is not None:
+        with zipfile.ZipFile(archive) as zf:
+            facts = json.loads(zf.read(f"CIK{EOG_CIK:010d}.json"))
+        origin = "SEC companyfacts.zip (réduit aux tags des concepts)"
+    else:
+        if not SEC_EDGAR_USER_AGENT:
+            logger.warning(
+                "SEC_EDGAR_USER_AGENT absent : companyfacts EOG non rafraîchis"
+            )
+            return
+        edgar = EDGARService(SEC_EDGAR_USER_AGENT, Cache())
+        try:
+            facts = await edgar.get_company_facts("EOG")
+        finally:
+            await edgar.close()
+        origin = "SEC companyfacts (réduit aux tags des concepts)"
     payload = reduce_facts(facts)
     payload["_fixture"] = {
         "symbol": "EOG",
         "concepts": "all",
-        "source": "SEC companyfacts (réduit aux tags des 35 concepts)",
+        "source": origin,
         "extracted_at": datetime.now(tz=timezone.utc).isoformat(timespec="seconds"),
         "script": "python -m scripts.extract_dcf_fixtures",
     }
@@ -183,7 +200,19 @@ async def capture_eog_companyfacts() -> None:
 
 
 def main() -> int:
-    asyncio.run(capture_eog_companyfacts())
+    parser = argparse.ArgumentParser(description="Fixtures du DCF inversé")
+    parser.add_argument(
+        "--archive", type=Path, default=None,
+        help="bulk companyfacts.zip local : évite l'appel SEC",
+    )
+    parser.add_argument(
+        "--facts-only", action="store_true",
+        help="ne rafraîchit que les companyfacts (aucun appel cours/taux)",
+    )
+    args = parser.parse_args()
+    asyncio.run(capture_eog_companyfacts(args.archive))
+    if args.facts_only:
+        return 0
     payload = asyncio.run(collect())
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / "inputs.json"

@@ -643,7 +643,7 @@ def test_v5_appends_five_concepts_without_touching_the_thirty_others():
     # section des flux où il a sa place sémantique : on vérifie donc
     # l'ensemble, pas la queue de la liste. Le compteur, lui, reste épinglé.
     assert tuple(names[-5:]) == NEW_CONCEPTS
-    assert len(names) == 36
+    assert len(names) == 37
     other_tags = {
         tag for name, c in xbrl_facts.CONCEPTS.items() if name not in NEW_CONCEPTS
         for tag in c.usgaap + c.ifrs

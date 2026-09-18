@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
-from app.exceptions import OutOfCoverageError
+from app.exceptions import EntityWithoutXBRLFactsError, OutOfCoverageError
 from app.mcp_server import attach as attach_mcp
 from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
@@ -229,6 +229,32 @@ async def out_of_coverage_handler(
         status_code=404,
         content=ErrorResponse(
             error="out_of_coverage", detail=exc.detail, symbol=exc.symbol
+        ).model_dump(),
+    )
+
+
+@app.exception_handler(EntityWithoutXBRLFactsError)
+async def entity_without_xbrl_facts_handler(
+    request: Request, exc: EntityWithoutXBRLFactsError
+) -> JSONResponse:
+    """Même statut que la gate de couverture, autre étiquette — et c'est le fond.
+
+    `out_of_coverage` affirme que la SEC ne couvre pas ce titre. Sur `XOM`
+    c'est FAUX : la SEC le couvre, et vingt exercices existent sous un autre
+    CIK. C'est notre résolution ticker → CIK qui tombe sur une entité muette.
+    Servir la mauvaise raison dans une réponse d'API envoie chercher la panne
+    au mauvais endroit — la leçon du `reason` de FINRA, appliquée une seconde
+    fois. Le statut reste 404 (la ressource n'existe pas telle que demandée),
+    seule la justification change, et elle nomme le CIK pour que le lecteur
+    voie exactement sur quoi le ticker est tombé.
+
+    Déclaré APRÈS le handler générique et pour une sous-classe : Starlette
+    remonte la MRO de l'exception et retient le handler le plus spécifique.
+    """
+    return JSONResponse(
+        status_code=404,
+        content=ErrorResponse(
+            error="entity_without_xbrl_facts", detail=exc.detail, symbol=exc.symbol
         ).model_dump(),
     )
 

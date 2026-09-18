@@ -37,11 +37,12 @@ Ce que ce module ne fait pas
   les deux mêmes conditions que l'Altman Z d'origine, pour les deux mêmes
   raisons (un 20-F cote en ADR, dont le ratio n'est pas dans les
   companyfacts).
-- **Aucune variation de besoin en fonds de roulement.** `accounts_payable`
-  n'est pas dans les 35 concepts d'`xbrl_facts` : calculer ΔBFR sur les seuls
-  créances + stocks servirait un nombre à sens unique qui ressemblerait à un
-  ΔBFR complet. Le poste est `null` avec sa raison, et le sens du biais est
-  dit (cf. `WORKING_CAPITAL_NOTE`).
+- **Aucune variation de besoin en fonds de roulement.** Les trois jambes
+  existent depuis la v7 d'`xbrl_facts` (`accounts_receivable`, `inventory`,
+  `accounts_payable`) ; ce qui manque est la mesure sur l'univers qui
+  autoriserait à déplacer le flux libre de tous les émetteurs. Le poste est
+  `null` avec sa raison (`working_capital_change_not_in_flow`), et le sens du
+  biais est dit (cf. `WORKING_CAPITAL_NOTE`).
 - **Aucun chiffre pour un bilan non classé.** Banques et assureurs :
   `not_applicable`, même constante et même raison que `/quality`. Il n'y a pas
   de résultat opérationnel au sens GAAP chez eux, donc pas de FCFF.
@@ -256,14 +257,20 @@ SENSITIVITY_STEP_PP = 1.0
 HISTORY_HORIZONS_YEARS: tuple[int, ...] = (3, 5, 10)
 
 WORKING_CAPITAL_NOTE = (
-    "Variation du besoin en fonds de roulement NON calculée : `accounts_payable` "
-    "n'est pas dans les 35 concepts d'`xbrl_facts`, et un ΔBFR bâti sur les "
-    "seules créances et les seuls stocks serait à sens unique — il compterait "
-    "l'emploi de trésorerie sans la ressource qui le finance. Conséquence sur le "
-    "sens du biais : pour une société en croissance dont le BFR augmente, exclure "
-    "le ΔBFR SURESTIME le flux libre, donc surestime la valeur du DCF direct et "
-    "SOUS-ESTIME la croissance implicite du DCF inversé ; pour une société "
-    "financée par son poste fournisseurs, le biais est inverse."
+    "Variation du besoin en fonds de roulement NON calculée, et la raison a "
+    "changé de nature : depuis la v7 d'`xbrl_facts`, les TROIS jambes sont "
+    "servies (`accounts_receivable`, `inventory` et désormais "
+    "`accounts_payable`). Ce qui manque n'est plus une donnée mais la mesure "
+    "qui autorise à la faire entrer dans le flux — un ΔBFR déplace le flux "
+    "libre, donc la valeur par action et la croissance implicite, de TOUS les "
+    "émetteurs, et le dépôt ne change pas un chiffre servi sans l'avoir mesuré "
+    "sur l'univers. Le sens du biais, lui, est inchangé : pour une société en "
+    "croissance dont le BFR augmente, exclure le ΔBFR SURESTIME le flux libre, "
+    "donc surestime la valeur du DCF direct et SOUS-ESTIME la croissance "
+    "implicite du DCF inversé ; pour une société financée par son poste "
+    "fournisseurs, le biais est inverse. Les trois séries sont lisibles dans "
+    "`/fundamentals/long` : l'appelant peut faire le calcul, l'API ne le fait "
+    "pas à sa place tant qu'elle ne l'a pas mesuré."
 )
 
 # Avertissement servi dans les deux payloads. Il est écrit SANS aucun mot du
@@ -503,7 +510,11 @@ def free_cash_flow_to_firm(
         "capex": capex,
         "working_capital_change": None,
         "working_capital_status": NOT_APPLICABLE,
-        "working_capital_reason": "accounts_payable_not_in_concepts",
+        # La raison a changé avec la v7 d'`xbrl_facts` : `accounts_payable` y
+        # est entré, donc « le concept manque » serait devenu faux. Ce qui
+        # manque maintenant, c'est la mesure sur l'univers qui autorise à faire
+        # entrer le ΔBFR dans le flux — une raison différente, et vraie.
+        "working_capital_reason": "working_capital_change_not_in_flow",
     }
     coherence = capex_coherence(capex, da)
     if missing or tax_rate is None:
@@ -523,17 +534,16 @@ CAPEX_COHERENCE_NOTE = (
     "Indicateur de COHÉRENCE, jamais une correction : un capex durablement "
     "inférieur à la dotation aux amortissements n'est pas soutenable pour une "
     "entreprise en activité, et signale le plus souvent que le tag de capex ne "
-    "porte pas tout l'investissement de l'émetteur. Mesuré sur EOG au "
-    "2026-09-18 : la chaîne `capex` retient "
-    "`PaymentsToAcquireOilAndGasProperty` (269 M$ en 2025, soit 1,2 % du "
-    "chiffre d'affaires) alors que l'émetteur tague son investissement de "
-    "développement sous `PaymentsToAcquireOilAndGasPropertyAndEquipment` "
-    "(6 115 M$, 27,0 %), absent de la chaîne — pendant que ses amortissements "
-    "valent 4 461 M$. Le flux libre servi est donc trop élevé chez cet "
-    "émetteur, et la valeur par action du DCF direct avec lui. Rien n'est "
-    "corrigé ici : une chaîne de concepts se change dans `xbrl_facts`, avec la "
-    "mesure sur le bulk et le bump de cache que ça impose (cf. "
-    "`docs/phase0/reverse-dcf-wacc.md` §7)."
+    "porte pas tout l'investissement de l'émetteur. Le cas qui a fait naître "
+    "cet indicateur est CORRIGÉ à la source depuis la v7 d'`xbrl_facts` : la "
+    "chaîne `capex` retenait chez EOG `PaymentsToAcquireOilAndGasProperty` "
+    "(269 M$ en 2025, ses seules acquisitions de gisements) au lieu de "
+    "`PaymentsToAcquireOilAndGasPropertyAndEquipment` (6 115 M$, son "
+    "investissement de développement), pour 4 461 M$ d'amortissements — un "
+    "flux libre 2,7 fois trop haut. L'indicateur reste servi, parce que le "
+    "sous-tagage n'est pas propre à un secteur et qu'aucune chaîne ne peut "
+    "prétendre couvrir tous les émetteurs : `tag_used`, dans "
+    "`/fundamentals/long`, dit toujours d'où vient le chiffre."
 )
 
 
@@ -900,9 +910,11 @@ def scenario_assumptions(
         Ce n'est pas un écrêtage d'absurdité : un capex négatif n'est pas un
         capex faible, c'est un encaissement, et la formule le compterait comme
         une ressource. Le cas se produit dès que le ratio historique est sous
-        un point — EOG, dont le tag de capex ne porte que les acquisitions de
-        gisements (0,98 % du chiffre d'affaires), passait à −0,02 % dans le
-        scénario haut.
+        un point. EOG en était l'exemple — 0,98 % du chiffre d'affaires, donc
+        −0,02 % dans le scénario haut — mais pour une mauvaise raison : son
+        capex ne portait que les acquisitions de gisements. La v7 d'`xbrl_facts`
+        l'a corrigé (21,9 %), et le plancher reste : les émetteurs dont le
+        capex est réellement négligeable, eux, n'ont pas disparu.
         """
         shifted = _shift(value, points)
         return None if shifted is None else max(shifted, 0.0)

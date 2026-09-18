@@ -1,0 +1,352 @@
+"""Coût du capital et DCF : récupération des entrées et cache.
+
+La logique est pure et vit dans `app/services/dcf.py`. Ce module ne fait que
+rassembler ses quatre entrées, toutes déjà servies ailleurs — c'est le même
+partage que `quality` / `quality_scores`, et pour la même raison : un
+correctif d'`xbrl_facts` ou de `risk_metrics` profite à la valorisation sans
+qu'on y touche.
+
+1. **`EDGARService.get_fundamentals_long`** — les 35 séries XBRL, dans la
+   devise de présentation, avec la même gate de couverture (regex US avant
+   tout réseau, taxonomie après le fetch). Caché 7 jours.
+2. **`RiskService.compute_ticker_risk_metrics`** — le bêta par RÉGRESSION de
+   la PR #102, avec son R², son nombre d'observations, son seuil et son
+   indice. Jamais un bêta recalculé ici : deux régressions du même titre qui
+   divergeraient sans qu'aucun test ne casse est exactement ce que la doctrine
+   du module unique interdit. Caché à la séance.
+3. **yfinance** — le cours (`get_quote_snapshot`, TTL 60 s, JAMAIS `get_info`
+   dont le TTL de 7 jours a déjà figé quatre lignes de portefeuille pendant
+   une semaine) et le plan de splits, pour ramener le nombre d'actions XBRL
+   dans la base d'aujourd'hui.
+4. **FRED** — le taux sans risque de la devise des comptes et les deux
+   rendements Moody's du recoupement. Trois séries au plus par appel, toutes
+   déjà cachées 6 h par le client macro et partagées avec `/macro/us/*`.
+
+Aucune de ces quatre entrées ne fait tomber la réponse : une panne rend son
+terme `null` avec sa raison, et le reste du payload vit. C'est la règle
+transverse du dépôt, et elle a ici une conséquence utile — le coût de la dette
+d'un émetteur sans charge d'intérêts publiée (RIO) est `null` pendant que son
+coût des fonds propres est servi.
+
+Le cache, et pourquoi sa clé est particulière
+---------------------------------------------
+**Le payload dépend du COURS.** Deux conséquences, et aucune n'est optionnelle :
+
+- **la clé porte la date de séance** (`last_closed_session_date` sur l'horloge
+  de la place du titre), donc une réponse ne peut pas traverser une séance ;
+- **le TTL est court** (`valuation`, 15 minutes). La date de séance seule ne
+  suffirait pas : elle ne bouge pas de la journée, et une valorisation calculée
+  à l'ouverture serait resservie à la clôture sur le cours de l'ouverture.
+
+La clé porte aussi TOUS les paramètres qui changent la réponse — horizon,
+croissance perpétuelle, prime surchargée, coût de la dette surchargé, les trois
+hypothèses de scénario. Deux réponses différentes sous une même clé se
+serviraient l'une pour l'autre ; c'est la leçon de `benchmark` dans la clé de
+`risk-metrics`.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import date, datetime, timezone
+from typing import Any
+
+from app.cache import Cache
+from app.config import CACHE_TTL
+from app.services import dcf
+from app.services.quality_scores import MISSING_INPUTS
+from app.services.risk import last_closed_session_date
+from app.services.risk_metrics import MIN_SESSIONS_REGRESSION
+
+logger = logging.getLogger(__name__)
+
+PRICE_SOURCE = "yfinance"
+BETA_SOURCE = "finterminal:ticker/risk-metrics"
+RATES_SOURCE = "fred"
+
+
+async def load_rates(currency: str | None, fred: Any) -> dict[str, Any]:
+    """Les taux servis : sans risque de la devise des comptes + Moody's Baa/Aaa.
+
+    Ne lève jamais. Une clé FRED absente ou une panne rend un dictionnaire
+    vide, donc un taux `null` avec sa raison — jamais un taux inventé, et
+    surtout jamais le taux d'une autre devise.
+    """
+    wanted: list[str] = []
+    spec = dcf.RISK_FREE_BY_CURRENCY.get((currency or "").upper())
+    if spec is not None:
+        wanted.append(spec["series_id"])
+    wanted.extend(ref["series_id"] for ref in dcf.COST_OF_DEBT_REFERENCES.values())
+    if fred is None or getattr(fred, "api_key", None) in (None, ""):
+        logger.info("valuation : FRED non configuré, taux servis à null")
+        return {}
+    out: dict[str, Any] = {}
+    for series_id in wanted:
+        try:
+            observed = await fred.get_series_latest(series_id)
+        except Exception as e:  # noqa: BLE001
+            logger.info("valuation : série FRED %s indisponible (%s)", series_id, e)
+            continue
+        if observed and observed.get("value") is not None:
+            out[series_id] = observed
+    return out
+
+
+async def load_market(symbol: str, yfsvc: Any) -> dict[str, Any]:
+    """Cours courant, devise de cotation et plan de splits. Ne lève jamais.
+
+    Le prix vient de `get_quote_snapshot` et de nulle part ailleurs : c'est le
+    même `.info` que `get_info`, mais sous le TTL `quote` de 60 s. Le lire dans
+    `get_info` le figerait sur la cadence du profil — sept jours, le défaut qui
+    a servi AIXA à 41,27 contre 37,30 pendant une semaine.
+    """
+    if yfsvc is None:
+        return {"status": "unavailable", "reason": "price_source_not_configured",
+                "source": PRICE_SOURCE}
+    try:
+        quote = await yfsvc.get_quote_snapshot(symbol)
+        splits = await yfsvc.get_splits(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.info("valuation : cours indisponible pour %s : %s", symbol, e)
+        return {"status": "unavailable", "reason": "price_source_unavailable",
+                "source": PRICE_SOURCE}
+    quote = quote or {}
+    price = quote.get("regularMarketPrice") or quote.get("currentPrice")
+    if price is None:
+        return {"status": "unavailable", "reason": "no_quoted_price",
+                "source": PRICE_SOURCE}
+    when = quote.get("regularMarketTime")
+    if isinstance(when, (int, float)):
+        price_date = datetime.fromtimestamp(float(when), tz=timezone.utc).date().isoformat()
+    else:
+        price_date = str(when)[:10] if when else None
+    return {
+        "status": "loaded",
+        "reason": None,
+        "source": PRICE_SOURCE,
+        "price": float(price),
+        "price_date": price_date,
+        "quote_currency": quote.get("currency"),
+        "exchange_timezone": quote.get("exchangeTimezoneName"),
+        "market_state": quote.get("marketState"),
+        "splits": _splits(splits),
+    }
+
+
+def _splits(raw: Any) -> list[tuple[str, float]]:
+    out: list[tuple[str, float]] = []
+    for when, ratio in (raw or {}).items():
+        try:
+            out.append((str(when)[:10], float(ratio)))
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+async def load_beta(symbol: str, risk: Any) -> dict[str, Any]:
+    """Le bêta de `/ticker/{s}/risk-metrics`, jamais un bêta recalculé ici.
+
+    Le bêta RETENU est le **bêta de Blume** (`0,67·β + 0,33`) et non le bêta
+    brut : un coût du capital regarde devant, et les bêtas historiques
+    reviennent vers 1. Les deux sont servis, avec l'erreur-type, le R², le
+    nombre d'observations, son seuil et l'indice régressé — un bêta sans son R²
+    ne dit pas si l'indice explique quoi que ce soit.
+
+    Sous `MIN_SESSIONS_REGRESSION` (378 séances, seuil mesuré pour un
+    écart-type du bêta ≤ 0,25), `risk_metrics` sert déjà `null` : on le
+    recopie, on ne le contourne pas.
+    """
+    if risk is None:
+        return dcf.term(None, reason="risk_service_not_configured", source=BETA_SOURCE)
+    try:
+        payload = await risk.compute_ticker_risk_metrics(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.info("valuation : bêta indisponible pour %s : %s", symbol, e)
+        return dcf.term(None, reason="risk_metrics_unavailable", source=BETA_SOURCE)
+    regression = (payload or {}).get("regression") or {}
+    daily = regression.get("daily")
+    benchmark = (payload or {}).get("benchmark") or {}
+    common = {
+        "source": BETA_SOURCE,
+        "method": (
+            "régression MCO des rendements quotidiens sur 5 ans, prix seuls des deux "
+            "côtés (l'indice est un indice de prix), puis ajustement de Blume"
+        ),
+        "retained": "blume",
+        "benchmark": {
+            k: benchmark.get(k)
+            for k in ("symbol", "name", "selection", "rule_key", "currency",
+                      "currency_mismatch", "close_time_mismatch", "unavailable_reason")
+            if k in benchmark
+        },
+        "observations_required": MIN_SESSIONS_REGRESSION,
+    }
+    if not daily:
+        return dcf.term(
+            None,
+            reason=regression.get("unavailable_reason") or dcf.REASON_NO_BETA,
+            observations=None, raw=None, blume=None, standard_error=None,
+            r_squared=None, **common,
+        )
+    raw = (daily.get("beta") or {}).get("value")
+    blume = (daily.get("beta_blume") or {}).get("value")
+    return dcf.term(
+        blume,
+        reason=None if blume is not None
+        else (daily.get("beta_blume") or {}).get("unavailable_reason"),
+        observations=daily.get("observations"),
+        raw=raw,
+        blume=blume,
+        standard_error=(daily.get("beta_standard_error") or {}).get("value"),
+        r_squared=(daily.get("r_squared") or {}).get("value"),
+        weekly=(regression.get("weekly") or {}).get("beta", {}).get("value")
+        if regression.get("weekly") else None,
+        **common,
+    )
+
+
+def build_cache_key(
+    kind: str, symbol: str, session: date, params: dict[str, Any]
+) -> str:
+    """Clé de cache : famille, forme, titre, **date de séance**, paramètres.
+
+    La date de séance ET les paramètres sont dans la clé. Sans la date, une
+    réponse traverserait la nuit ; sans les paramètres, un `horizon_years=5`
+    servirait la réponse d'un `horizon_years=10` demandé une minute plus tôt.
+    """
+    signature = ",".join(
+        f"{k}={params[k]!r}" for k in sorted(params) if params[k] is not None
+    ) or "default"
+    return Cache.build_key(
+        "valuation", kind, dcf.DCF_SHAPE_VERSION, symbol.upper(),
+        session.isoformat(), signature,
+    )
+
+
+def current_session() -> date:
+    """Dernière séance close, **horloge de New York**, sans aucun appel.
+
+    C'est la gate `_require_us_coverage` qui autorise le raccourci : les deux
+    routes n'acceptent que des symboles `^[A-Z]{1,5}$`, donc des lignes cotées
+    aux États-Unis, y compris les ADR de déposants étrangers (RIO). Demander
+    son fuseau à la source pour retrouver New York coûterait un appel avant
+    même de regarder le cache — et c'est le cache qui doit trancher en premier,
+    sinon il ne fait plus économiser que le calcul pur, qui ne coûte rien.
+    """
+    return last_closed_session_date()
+
+
+async def _inputs(
+    symbol: str, edgar: Any, yfsvc: Any, risk: Any, fred: Any
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Les quatre entrées. `get_fundamentals_long` est la seule à pouvoir lever.
+
+    Elle porte la gate de couverture après fetch (taxonomie), et `_route` la
+    laisse remonter jusqu'au handler `out_of_coverage` : l'attraper ici la
+    transformerait en 500.
+    """
+    fundamentals = await edgar.get_fundamentals_long(symbol)
+    market = await load_market(symbol.upper(), yfsvc)
+    beta = await load_beta(symbol.upper(), risk)
+    rates = await load_rates((fundamentals or {}).get("currency"), fred)
+    return fundamentals, market, beta, rates
+
+
+async def get_cost_of_capital(
+    symbol: str,
+    edgar: Any,
+    yfsvc: Any,
+    risk: Any,
+    fred: Any,
+    *,
+    equity_risk_premium: float | None = None,
+    cost_of_debt: float | None = None,
+) -> dict[str, Any]:
+    """Payload `/cost-of-capital`, caché `valuation` (15 min, clé à la séance)."""
+    cache: Cache = edgar.cache
+    session = current_session()
+    key = build_cache_key(
+        "cost_of_capital", symbol, session,
+        {"erp": equity_risk_premium, "kd": cost_of_debt},
+    )
+    cached = await cache.get(key)
+    if cached is not None:
+        return cached
+    fundamentals, market, beta, rates = await _inputs(symbol, edgar, yfsvc, risk, fred)
+    payload = dcf.build_cost_of_capital(
+        symbol, fundamentals, market, rates, beta,
+        equity_risk_premium=equity_risk_premium,
+        cost_of_debt_override=cost_of_debt,
+    )
+    payload["computed_at"] = _now()
+    payload["as_of_session"] = session.isoformat()
+    await cache.set(key, payload, CACHE_TTL["valuation"])
+    return payload
+
+
+async def get_dcf(
+    symbol: str,
+    edgar: Any,
+    yfsvc: Any,
+    risk: Any,
+    fred: Any,
+    *,
+    horizon_years: int = dcf.HORIZON_DEFAULT,
+    terminal_growth: float | None = None,
+    equity_risk_premium: float | None = None,
+    cost_of_debt: float | None = None,
+    revenue_growth: float | None = None,
+    operating_margin: float | None = None,
+    capex_pct_of_revenue: float | None = None,
+) -> dict[str, Any]:
+    """Payload `/dcf` : DCF inversé d'abord, DCF direct FCFF ensuite."""
+    cache: Cache = edgar.cache
+    session = current_session()
+    key = build_cache_key("dcf", symbol, session, {
+        "h": horizon_years, "g": terminal_growth, "erp": equity_risk_premium,
+        "kd": cost_of_debt, "rg": revenue_growth, "om": operating_margin,
+        "cx": capex_pct_of_revenue,
+    })
+    cached = await cache.get(key)
+    if cached is not None:
+        return cached
+    fundamentals, market, beta, rates = await _inputs(symbol, edgar, yfsvc, risk, fred)
+    cost_block = dcf.build_cost_of_capital(
+        symbol, fundamentals, market, rates, beta,
+        equity_risk_premium=equity_risk_premium,
+        cost_of_debt_override=cost_of_debt,
+    )
+    cost_block["computed_at"] = _now()
+    cost_block["as_of_session"] = session.isoformat()
+    payload = dcf.build_dcf(
+        cost_block,
+        fundamentals,
+        horizon_years=horizon_years,
+        terminal_growth=terminal_growth,
+        scenario_overrides={
+            "revenue_growth": revenue_growth,
+            "operating_margin": operating_margin,
+            "capex_pct_of_revenue": capex_pct_of_revenue,
+        },
+    )
+    payload["computed_at"] = cost_block["computed_at"]
+    payload["as_of_session"] = session.isoformat()
+    await cache.set(key, payload, CACHE_TTL["valuation"])
+    return payload
+
+
+def _now() -> str:
+    return (
+        datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    )
+
+
+__all__ = [
+    "MISSING_INPUTS",
+    "build_cache_key",
+    "get_cost_of_capital",
+    "get_dcf",
+    "load_beta",
+    "load_market",
+    "load_rates",
+]

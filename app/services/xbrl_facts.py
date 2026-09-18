@@ -373,6 +373,33 @@ CONCEPTS: dict[str, Concept] = {
         "PaymentsToAcquireOrRedeemEntitysShares",
         "PurchaseOfTreasuryShares",
     )),
+    # Produit de l'ÉMISSION d'actions, côté TRÉSORERIE. Ajouté pour le
+    # rachat NET de `/shareholder-returns` : rachats bruts − émissions est le
+    # flux de trésorerie réellement rendu aux actionnaires, et les deux
+    # termes viennent de la même section du tableau de flux.
+    #
+    # Mesuré sur un panel de 50 émetteurs (30 US, 20 déposants 20-F) —
+    # `docs/phase0/relative-valuation.md`. Trois voisins ÉCARTÉS, chacun sur
+    # une mesure, et aucun n'est un repli acceptable :
+    #
+    # - `ProceedsFromStockOptionsExercised` (17/50, plus répandu que le
+    #   total !) est une COMPOSANTE : les seules levées d'options, sans les
+    #   plans d'achat salariés ni les émissions de marché. Même famille que
+    #   `CommercialPaper` sous la dette courante.
+    # - `StockIssuedDuringPeriodValueNewIssues` (11/50) n'est pas un flux de
+    #   trésorerie mais une valeur de l'état de variation des capitaux
+    #   propres : une action remise en paiement d'une acquisition y figure
+    #   pour sa valeur et n'encaisse rien. Deux bases de mesure.
+    # - `ProceedsFromIssuanceOfCommonStockNetOfIssuanceCosts` : net des
+    #   frais, donc pas la même grandeur que le brut.
+    #
+    # Couverture du total : 16/50 en us-gaap, 3/50 en ifrs-full — soit
+    # 19/50 (38 %). Absence de tag ≠ émission nulle : le consommateur sert
+    # alors le rachat BRUT et le dit (`net_buybacks.basis`).
+    "share_issuance_proceeds": Concept(MONETARY, DURATION,
+        ("ProceedsFromIssuanceOfCommonStock",),
+        ("ProceedsFromIssuingShares",),
+    ),
     # Hors R&D en cours ACQUISE d'abord, quand l'émetteur la distingue. JNJ
     # tague sa R&D courante (14 665 M$ en 2025) sous `…Excluding…` et met
     # sous `ResearchAndDevelopmentExpense` des montants de 0 à 1,8 Md$ qui

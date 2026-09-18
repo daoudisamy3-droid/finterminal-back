@@ -159,6 +159,10 @@ _US_ROUTING: dict[str, list[str]] = {
     "earnings_calendar": ["fmp", "yfinance"],
     "news": ["fmp", "yfinance"],
     "filings": ["edgar"],
+    # Alertes de dépôt : EDGAR seul, et il n'y a pas de repli possible. Elles
+    # se lisent dans l'index `submissions` de la SEC ; aucune autre source ne
+    # publie la colonne `items` d'un 8-K.
+    "filing_alerts": ["edgar"],
     "ownership_filings": ["edgar"],
     "governance": ["edgar"],
     # FMP 0/7 à froid, et le repli yfinance est le plus riche des deux depuis
@@ -203,6 +207,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "earnings_calendar": ["yfinance"],
     "news": ["yfinance"],
     "filings": [],
+    "filing_alerts": [],
     "ownership_filings": [],
     "governance": [],
     "price_target": ["yfinance"],

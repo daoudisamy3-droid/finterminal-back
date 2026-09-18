@@ -457,8 +457,8 @@ def test_ifrs_depreciation_excludes_impairment_variants():
 def test_coverage_is_consistent_on_real_payloads(symbol):
     data = served(symbol)
     coverage = data["coverage"]
-    assert coverage["concepts_requested"] == len(CONCEPTS) == 35
-    assert coverage["concepts_with_data"] + len(coverage["missing_concepts"]) == 35
+    assert coverage["concepts_requested"] == len(CONCEPTS) == 36
+    assert coverage["concepts_with_data"] + len(coverage["missing_concepts"]) == 36
     for name in coverage["missing_concepts"]:
         assert data["concepts"][name]["series"] == []
     for row in (r for b in data["concepts"].values() for r in b["series"]):

@@ -266,12 +266,14 @@ def test_every_metric_column_is_present_in_the_row():
 # ---------------------------------------------------------------------------
 
 
-def test_shared_module_now_exposes_thirty_five_concepts():
+def test_shared_module_now_exposes_thirty_six_concepts():
     """`current_ratio` a porté CONCEPTS à 14, les postes du DCF à 30 (v4),
-    ceux des scores de qualité à 35 (v5)."""
+    ceux des scores de qualité à 35 (v5), le produit d'émission d'actions à
+    36 (v6, rachat NET de `/shareholder-returns`)."""
     assert "assets_current" in xbrl_facts.CONCEPTS
     assert "liabilities_current" in xbrl_facts.CONCEPTS
-    assert len(xbrl_facts.CONCEPTS) == 35
+    assert "share_issuance_proceeds" in xbrl_facts.CONCEPTS
+    assert len(xbrl_facts.CONCEPTS) == 36
 
 
 def test_ratios_are_computed_in_any_currency_but_raw_inputs_only_in_usd():
@@ -303,10 +305,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     v2 = les deux concepts « courant ». v3 = le filtre de forme annuelle.
     v4 = IFRS, devise de présentation, 30 concepts.
     v5 = cinq postes des scores de qualité, 35 concepts.
+    v6 = `share_issuance_proceeds`, 36 concepts — sans lui le rachat NET de
+    `/shareholder-returns` vaudrait le rachat BRUT pendant tout le TTL.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v5"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v6"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

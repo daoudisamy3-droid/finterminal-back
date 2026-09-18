@@ -276,6 +276,20 @@ CACHE_TTL: dict[str, int] = {
     # 13D/13G et Form 144 : dépôts événementiels. 24 h aligne le TTL sur
     # `filings`, qui sert le même `submissions`.
     "ownership": 86400,
+    # Alertes de dépôt (NT, /A, 8-K 4.02/4.01/5.02/1.05/2.01/1.01). 6 h, et
+    # PAS les 24 h de `filings` sous lequel vit l'index qui les produit —
+    # c'est la règle de `/quality` : DEUX CACHES QUI SE SUPERPOSENT MULTIPLIENT
+    # LEURS RETARDS. `submissions` est déjà caché 24 h ; 24 h de plus feraient
+    # 48 h au pire, soit un NT 10-K déposé lundi matin invisible jusqu'à
+    # mercredi matin, sur la famille dont tout l'intérêt est la fraîcheur — un
+    # dépôt peut tomber n'importe quel jour ouvré, et la SEC le publie dans
+    # l'heure. 6 h plafonnent le retard ajouté à un quart de journée.
+    #
+    # 6 h et pas zéro cache : le payload parsé est consulté AVANT le brut (la
+    # leçon de PR #25), et sans lui chaque appel redéscendrait les 4,5 Mo de
+    # `submissions` de JPM depuis Redis pour 24,5 ms de `json.loads` et 14,8 ms
+    # de parcours. 6 h bornent cela à quatre fois par jour et par ticker.
+    "filing_alerts": 21600,
     # Proxy annuel (DEF 14A). 7 jours, PAS 90 : le TTL se cale sur la
     # fréquence de CHANGEMENT, pas sur celle de publication. Le document est
     # annuel mais sa transition est saisonnière — les proxies paraissent de
@@ -406,6 +420,45 @@ CACHE_TTL: dict[str, int] = {
     # (« pas de split » indiscernable d'« appel échoué ») : on ne la résout pas
     # ici, on refuse juste de la figer six heures.
     "fmp_empty": 3600,
+    # Coût du capital et DCF (`/ticker/{s}/cost-of-capital`, `/ticker/{s}/dcf`).
+    # 15 minutes, le TTL le plus court de cette table après `quote` — et c'est
+    # le PAYLOAD qui l'impose, pas la source : il dépend du COURS, donc il
+    # vieillit à la vitesse du marché, pas à celle des comptes.
+    #
+    # La date de séance est dans la clé, mais elle ne suffit pas : elle ne
+    # bouge pas de la journée, et une valorisation calculée à l'ouverture
+    # serait resservie à la clôture sur le cours de l'ouverture — une valeur
+    # par action et une marge de sécurité fausses de l'amplitude de la séance,
+    # sans rien pour le dire. Les deux jouent ensemble : la clé empêche de
+    # traverser la nuit, le TTL empêche de traverser la séance.
+    #
+    # 15 minutes et pas 60 secondes comme `quote` : ce payload agrège quatre
+    # sources (XBRL 7 j, bêta à la séance, cours 60 s, taux 6 h) et sa lecture
+    # est une lecture d'analyse, pas un ticker de prix. À 60 s le cache ne
+    # servirait à rien ; à 15 min il absorbe les rechargements de page.
+    "valuation": 900,
+    # Rendement pour l'actionnaire et bandes de multiples
+    # (`/ticker/{s}/shareholder-returns`, `/valuation-bands`). 24 h, et la
+    # raison est celle de `quality` — deux caches qui se superposent
+    # MULTIPLIENT leurs retards, et celui-ci se pose sur les 7 jours de
+    # `fundamentals`. Elle est même plus forte ici : le payload porte un COURS,
+    # et un « percentile courant » calculé sur une clôture d'il y a une semaine
+    # répondrait à « cher la semaine dernière ». Le payload sert `price_date`
+    # pour que la fraîcheur ne se devine pas.
+    "relative_valuation": 86400,
+    # Médiane des pairs. Même cadence que le bloc qu'elle compare : ses
+    # chiffres bougent avec les cours, pas avec les dépôts. Clé propre parce
+    # que le coût est propre — 15,1 s à froid pour dix pairs, mesurées.
+    "relative_valuation_peers": 86400,
+    # Distributions sectorielles tirées des cadres SEC `frames`. 7 jours, et
+    # le TTL se cale ici sur la fréquence de CHANGEMENT comme partout : un
+    # cadre annuel ne bouge que quand de nouveaux 10-K arrivent, et un quartile
+    # calculé sur 200 à 700 sociétés ne se déplace pas d'une poignée de dépôts.
+    # Le coût évité est concret : six cadres, ~4 Mo et ~2 s à froid. Le `n` du
+    # secteur est servi dans la réponse — un cadre se remplit pendant un an
+    # (CY2025 comptait 5 655 sociétés contre 6 056 pour CY2024 au 2026-09-18),
+    # et un percentile sur un cadre encore creux doit se voir.
+    "sector_frames": 604800,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

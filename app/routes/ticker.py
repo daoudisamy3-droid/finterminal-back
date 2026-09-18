@@ -39,7 +39,16 @@ from app.models.universe import (
     read_snapshot,
 )
 from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
-from app.services import analysts, normalize, quality, short_interest
+from app.services import (
+    analysts,
+    dcf,
+    filing_alerts,
+    normalize,
+    quality,
+    relative_value,
+    short_interest,
+    valuation,
+)
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
@@ -1506,4 +1515,480 @@ async def get_peers(
         data=[{k: v for k, v in row.items() if k != "rn"} for row in rows],
         snapshot_date=snapshot_date,
         snapshot_date_source=snapshot_source,
+    )
+
+
+# ---------------------------------------------------------------------------
+# « Cher ou pas cher », sans aucune hypothèse — trois routes, trois blocs
+#
+# Aucune prime de risque, aucun taux d'actualisation, aucune prévision : tout
+# se calcule sur des chiffres publiés. Logique pure dans
+# `app/services/relative_valuation.py`, orchestration et caches dans
+# `app/services/valuation.py`. Décision : `docs/relative-valuation.md`.
+#
+# Les trois passent par `_require_us_coverage` et NON par `_route` : leur
+# source unique est EDGAR + yfinance, il n'y a aucune chaîne de repli à
+# arbitrer, et `app/routing.py` n'a pas à porter une famille qui n'a qu'une
+# source. Même choix que `/risk-metrics` et `/short-interest`.
+# ---------------------------------------------------------------------------
+
+
+@router.get("/{symbol}/shareholder-returns")
+async def get_shareholder_returns(
+    symbol: str,
+    years: int | None = Query(
+        None, ge=1, le=40,
+        description="Nombre d'exercices servis, les plus récents (défaut : tous).",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Rendement pour l'actionnaire et dilution, par exercice, depuis les séries XBRL.
+
+    Dividendes versés, rachats NETS d'actions (rachats bruts − produit
+    d'émission quand l'émetteur le tague ; `net_buybacks.basis` dit lequel des
+    deux est servi), rendement actionnaire, taux de distribution, couverture du
+    dividende par le flux de trésorerie libre, et variation du nombre d'actions
+    d'un exercice à l'autre.
+
+    **Le nombre d'actions est servi sur deux concepts distincts, et le payload
+    le dit** : la DILUTION sur la moyenne pondérée diluée
+    (`shares_outstanding_diluted`, repli sur la base au niveau de la série
+    entière), la CAPITALISATION sur les actions à la clôture
+    (`shares_outstanding_end`). Une moyenne d'exercice multipliée par un cours
+    de fin d'exercice n'est pas une capitalisation.
+
+    **Tout est dans la devise de présentation, jamais converti.** Les trois
+    rendements exigent une capitalisation, donc une devise de cotation égale à
+    celle des comptes et un déposant 10-K : un 20-F cote en ADR, dont le ratio
+    n'est pas dans les companyfacts. Sinon `null` + `price_basis.reason`.
+
+    **Jamais un ratio sur base négative** : taux de distribution sur une perte,
+    couverture d'un dividende nul, rendement sur une capitalisation nulle
+    sortent `undefined` avec leur raison — jamais un chiffre voisin.
+
+    Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Rendement pour l'actionnaire")
+    _, edgar, yfsvc = services
+    data = await relative_value.get_shareholder_returns(symbol, edgar, yfsvc, years)
+    return {
+        "source": "edgar",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "shareholder_returns",
+    }
+
+
+@router.get("/{symbol}/valuation-bands")
+async def get_valuation_bands(
+    symbol: str,
+    years: int | None = Query(
+        None, ge=1, le=40,
+        description=(
+            "Nombre d'exercices d'HISTORIQUE servis, les plus récents. Les "
+            "quartiles et le percentile courant restent calculés sur l'histoire "
+            "complète (défaut : tous)."
+        ),
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Bandes historiques de P/E, P/FCF, EV/EBITDA et P/B, et position actuelle.
+
+    Un multiple par exercice, calculé sur la clôture yfinance
+    (`auto_adjust=False`, ajustée des splits et pas des dividendes) la plus
+    proche de la fin d'exercice, le nombre d'actions étant remis dans la base
+    de son dépôt. Puis médiane, quartiles, extrêmes, et le percentile du
+    multiple COURANT — dernier exercice publié au dernier cours connu — dans sa
+    propre distribution.
+
+    **Aucune conversion de change.** Un multiple croise un prix (devise de
+    cotation) et un montant (devise de présentation) : quand les deux diffèrent
+    — ASML cote en USD et publie en EUR — le multiple n'est pas servi, et
+    `price_basis` nomme les deux devises et la raison. Même refus pour un
+    déposant 20-F/40-F, dont le ratio d'ADR est inconnu.
+
+    **Jamais un multiple sur base négative** : résultat, flux libre, fonds
+    propres ou EBITDA négatif sortent `undefined` avec leur raison. Un P/E de
+    −4 n'est pas « bon marché ».
+
+    `distribution.n` dit sur combien d'exercices la bande est faite et
+    `long_history` si elle en compte au moins dix ; la profondeur XBRL plafonne
+    à 2006-2025, jamais trente ans.
+
+    Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Bandes historiques de multiples")
+    _, edgar, yfsvc = services
+    data = await relative_value.get_valuation_bands(symbol, edgar, yfsvc, years)
+    return {
+        "source": "edgar",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "valuation_bands",
+    }
+
+
+@router.get("/{symbol}/relative-valuation")
+async def get_relative_valuation(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+    session: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Prime ou décote face aux pairs, et percentiles sectoriels SEC `frames`.
+
+    Deux blocs indépendants, chacun avec son `status` :
+
+    - `peers` — les pairs de `/peers` (table `universe`, aucun appel externe
+      pour les choisir), leurs quatre multiples courants, leur médiane, et la
+      prime ou décote de la cible en pourcentage. Un multiple dont moins de
+      trois pairs sont calculables n'est pas servi : une médiane de deux points
+      est une moyenne déguisée.
+    - `sector` — percentiles sectoriels des trois métriques SANS PRIX (taux de
+      distribution, couverture du dividende, variation du nombre d'actions),
+      tirés de l'API SEC `frames`. **`frames` ne connaît QUE `us-gaap`** —
+      mesuré, `ifrs-full` y rend 404 dans toutes les unités — et ne porte ni
+      cours, ni code SIC : un percentile sectoriel de P/E demanderait une
+      capitalisation par société. Le secteur vient de `universe` par le CIK.
+
+    `issuers_in_frames` et `n` par métrique sont servis : un cadre annuel se
+    remplit pendant un an, et un percentile sur un cadre encore creux doit se
+    voir.
+
+    Non-US → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Comparaison aux pairs et au secteur")
+    _, edgar, yfsvc = services
+    symbol_u = symbol.upper()
+
+    # `/peers` est APPELÉE, pas réimplémentée : une seconde requête locale
+    # divergerait de la première sans qu'aucun test ne casse, exactement comme
+    # les chaînes de sources d'`earnings_routes`.
+    peers_response = await get_peers(symbol, session)
+    if isinstance(peers_response, JSONResponse):
+        peer_symbols: list[str] = []
+    else:
+        peer_symbols = [row.symbol for row in peers_response.data]
+
+    sector = (
+        await session.execute(
+            select(Universe.sector).where(Universe.symbol == symbol_u)
+        )
+    ).scalar_one_or_none()
+
+    data = await relative_value.get_relative_valuation(
+        symbol, peer_symbols, sector, edgar, yfsvc, session
+    )
+    return {
+        "source": "edgar",
+        "data": data,
+        "symbol": symbol_u,
+        "family": "relative_valuation",
+    }
+@router.get("/{symbol}/filing-alerts")
+async def get_filing_alerts(
+    symbol: str,
+    months: int = Query(
+        filing_alerts.DEFAULT_MONTHS,
+        ge=filing_alerts.MIN_MONTHS,
+        le=filing_alerts.MAX_MONTHS,
+        description="Profondeur de la fenêtre, en mois (24 par défaut)",
+    ),
+    limit: int = Query(
+        filing_alerts.DEFAULT_LIMIT,
+        ge=1,
+        le=filing_alerts.MAX_LIMIT,
+        description="Nombre maximal d'alertes servies, appliqué après la fenêtre",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Les dépôts SEC qui signalent quelque chose — sans jamais rien juger.
+
+    Lit l'index `submissions` déjà téléchargé et caché par `/filings` : dans le
+    cas nominal, **aucun appel réseau supplémentaire**. Neuf types, tous
+    adossés à un champ de l'index et à rien d'autre :
+
+    - **NT 10-K / NT 10-Q** — l'émetteur prévient qu'il ne tiendra pas le délai
+      de dépôt de ses comptes ;
+    - **8-K item 4.02** — des comptes déjà publiés ne doivent plus être
+      utilisés ;
+    - **10-K/A, 10-Q/A** — un rapport déjà publié a été modifié ;
+    - **8-K items 4.01, 5.02, 1.05, 2.01, 1.01** — auditeur, dirigeants,
+      incident de cybersécurité, acquisition ou cession, accord significatif.
+
+    **Aucun item n'est deviné.** Mesuré sur 3 631 8-K de 33 émetteurs, la
+    colonne `items` de l'index est renseignée à 100 % ; un 8-K sans item
+    identifiable n'est jamais servi comme alerte et sort dans
+    `coverage.eight_k_without_items`. Le motif d'un `10-K/A` n'est en revanche
+    porté par aucun champ de l'index — l'étiquette dit « rapport annuel modifié
+    après publication », jamais « retraitement ».
+
+    **Aucun verdict, aucun adjectif.** Chaque alerte porte son type, sa date,
+    son lien EDGAR et une étiquette factuelle. `definitions` donne l'ordre de
+    lecture des types, fixé à l'avance et identique pour tous les émetteurs.
+
+    **L'absence d'alerte n'est pas une absence de risque**, et le payload dit
+    pourquoi : `coverage.index_covers_from` et `window_fully_covered` donnent
+    la profondeur RÉELLEMENT examinée — chez un gros déposant, `recent` est une
+    fenêtre glissante de 12 mois (JPM : 26 173 dépôts, 70 pages non
+    téléchargées derrière). `window.alerts_hidden` dit ce que le plafond cache.
+
+    `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut.
+
+    Non-US → 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Alertes de dépôt SEC")
+    _, edgar, _ = services
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        extracted = await edgar.get_filing_alerts(s)
+        # La fenêtre s'applique APRÈS le cache : `months` et `limit` n'entrent
+        # pas dans la clé, donc en changer ne relit ni ne recalcule rien.
+        return filing_alerts.build_payload(
+            extracted,
+            today=datetime.now(timezone.utc).date(),
+            months=months,
+            limit=limit,
+        )
+
+    return await _route(
+        symbol,
+        "filing_alerts",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
+    )
+
+# ---------------------------------------------------------------------------
+# Coût du capital et DCF — chantier `feat/reverse-dcf-and-wacc`
+#
+# Deux routes et pas une : le WACC se lit seul (c'est lui qu'on conteste en
+# premier dans une valorisation), et c'est la partie chère à calculer. Le
+# payload de `/dcf` embarque le bloc complet de `/cost-of-capital`, donc
+# personne n'a à faire deux appels pour lire un chiffre et son taux
+# d'actualisation.
+#
+# Toutes deux passent par `_require_us_coverage` : elles ne lisent rien
+# d'autre que le payload de `/fundamentals/long`, donc hériter de sa gate est
+# la seule façon de ne pas avoir deux réponses différentes pour la même
+# couverture. Même arbitrage que `/quality`.
+# ---------------------------------------------------------------------------
+
+
+async def _valuation_envelope(
+    symbol: str, family: str, build: Callable[[str], Awaitable[Any]]
+) -> dict[str, Any]:
+    """Enveloppe `{source, data, symbol, family}` d'un payload CALCULÉ.
+
+    Ces deux routes ne passent PAS par `try_sources` / `ROUTING_POLICY`, et
+    c'est délibéré : il n'y a pas de chaîne de sources à essayer. Le payload
+    est un assemblage de quatre entrées qui jouent des rôles différents et ne
+    se remplacent pas — les séries XBRL, le bêta, le cours et les taux. Un plan
+    de routing dirait « essaie edgar, sinon fmp », ce qui n'a aucun sens ici.
+    C'est le même choix que `/volatility` et `/risk-metrics`, qui construisent
+    leur enveloppe à la main pour la même raison.
+
+    `source: "edgar"` : les séries comptables commandent tout le reste, et
+    **l'origine de chaque terme est dans le payload**, ce qu'un champ unique ne
+    saurait de toute façon pas porter.
+
+    `OutOfCoverageError` n'est pas attrapée : elle a son handler applicatif
+    (404 `out_of_coverage`), et l'attraper ici la ferait sortir en 500 — la
+    faute exacte que `_route` documente.
+    """
+    symbol = symbol.upper()
+    try:
+        data = await build(symbol)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol} introuvable")
+    except SourceUnavailableError as e:
+        logger.warning("%s : source indisponible sur %s : %s", family, symbol, e.reason)
+        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+    except (OutOfCoverageError, HTTPException):
+        raise
+    except Exception:
+        logger.exception("Erreur inattendue sur %s/%s", symbol, family)
+        raise HTTPException(500, "Erreur interne")
+    return {"source": "edgar", "data": data, "symbol": symbol, "family": family}
+
+
+def _valuation_services(request: Request) -> tuple[Any, Any, Any, Any]:
+    """(edgar, yfinance, risk, fred) depuis `app.state`, `None` si non câblé.
+
+    `getattr` et non un accès direct : la règle de dégradation gracieuse veut
+    que l'app démarre sans aucune variable d'environnement, donc `fred` peut
+    ne pas être configuré. Un terme absent rend `null` avec sa raison ; il ne
+    fait pas tomber la réponse.
+    """
+    state = request.app.state
+    return (
+        state.edgar,
+        getattr(state, "yfinance", None),
+        getattr(state, "risk", None),
+        getattr(state, "fred", None),
+    )
+
+
+def _check_horizon(horizon_years: int) -> None:
+    """422 AVANT tout appel sur un horizon hors liste.
+
+    Deux valeurs et pas un intervalle : 5 et 10 ans sont les deux conventions
+    de la littérature, et le choix est servi dans `params.horizon_years`. Un
+    7 ans accepté en silence produirait un chiffre qui ne se compare à rien.
+    """
+    if horizon_years not in dcf.HORIZONS_ALLOWED:
+        raise HTTPException(
+            422,
+            "horizon_years doit valoir "
+            + " ou ".join(str(h) for h in dcf.HORIZONS_ALLOWED),
+        )
+
+
+@router.get("/{symbol}/cost-of-capital")
+async def get_cost_of_capital(
+    request: Request,
+    symbol: str,
+    equity_risk_premium: float | None = Query(
+        None, ge=dcf.ERP_MIN, le=dcf.ERP_MAX,
+        description=(
+            "Prime de risque actions imposée, en FRACTION (0.045 = 4,5 %). Sans "
+            "elle, la prime servie est la constante datée et sourcée du dépôt "
+            "(Damodaran, prime implicite mensuelle) — sa provenance complète est "
+            "toujours dans la réponse."
+        ),
+    ),
+    cost_of_debt: float | None = Query(
+        None, ge=0.0, le=0.5,
+        description=(
+            "Coût de la dette imposé, en fraction. Utile pour un émetteur dont la "
+            "charge d'intérêts n'est pas dans nos concepts (RIO) : le taux mesuré "
+            "reste servi à côté."
+        ),
+    ),
+) -> dict[str, Any]:
+    """WACC d'un titre, **chaque terme servi avec son origine**.
+
+    Coût des fonds propres par le MEDAF : taux sans risque NOMMÉ et daté (le
+    souverain 10 ans de la devise des COMPTES — Trésor US en USD, Bund
+    allemand en EUR, parce que la zone euro n'a pas d'émetteur unique et que
+    son agrégat de taux longs est une moyenne d'émetteurs de crédits
+    différents), bêta CALCULÉ par régression (`/risk-metrics`, ajusté de
+    Blume), prime de risque SOURCÉE.
+
+    **La prime de risque est une hypothèse, jamais une mesure.** Elle est
+    servie avec sa valeur, sa date, son auteur et sa méthode, et
+    `equity_risk_premium` la surcharge.
+
+    Coût de la dette : charges d'intérêts / dette MOYENNE, mesuré dans les
+    comptes, servi à côté des rendements Moody's Baa/Aaa qui le recoupent et
+    ne le remplacent jamais. Poids des fonds propres à la valeur de marché,
+    dette à la valeur comptable, taux d'impôt effectif borné à [0 ; 50 %]
+    exactement comme `/quality`.
+
+    **`null` + raison quand un terme manque**, jamais un repli silencieux :
+    RIO n'a pas de charge d'intérêts dans nos concepts (l'IFRS `FinanceCosts`
+    est écarté à la source, plus large que la charge d'intérêts), donc son
+    coût de la dette est `null`.
+
+    Banques et assureurs (bilan non classé) : `not_applicable` avec sa raison,
+    jamais un chiffre — même règle et même constante que `/quality`.
+
+    US uniquement → 404 `out_of_coverage`, comme `/fundamentals/long`.
+    """
+    _require_us_coverage(symbol, "Coût du capital")
+    edgar, yfsvc, risk, fred = _valuation_services(request)
+    return await _valuation_envelope(
+        symbol,
+        "cost_of_capital",
+        lambda s: valuation.get_cost_of_capital(
+            s, edgar, yfsvc, risk, fred,
+            equity_risk_premium=equity_risk_premium,
+            cost_of_debt=cost_of_debt,
+        ),
+    )
+
+
+@router.get("/{symbol}/dcf")
+async def get_discounted_cash_flow(
+    request: Request,
+    symbol: str,
+    horizon_years: int = Query(
+        dcf.HORIZON_DEFAULT,
+        description="Période explicite : 5 ou 10 ans. Le choix est servi dans `params`.",
+    ),
+    terminal_growth: float | None = Query(
+        None, ge=dcf.TERMINAL_GROWTH_MIN, le=dcf.ERP_MAX,
+        description=(
+            "Croissance perpétuelle en fraction (0.02 = 2 %). Plafonnée par le "
+            "taux sans risque servi, et le plafonnement se voit dans la réponse."
+        ),
+    ),
+    equity_risk_premium: float | None = Query(
+        None, ge=dcf.ERP_MIN, le=dcf.ERP_MAX,
+        description="Prime de risque actions imposée, en fraction.",
+    ),
+    cost_of_debt: float | None = Query(
+        None, ge=0.0, le=0.5, description="Coût de la dette imposé, en fraction."
+    ),
+    revenue_growth: float | None = Query(
+        None, ge=-0.5, le=1.0,
+        description=(
+            "Croissance du chiffre d'affaires du scénario CENTRAL, en fraction. "
+            "Les scénarios bas et haut restent à ∓3 points de celui-ci."
+        ),
+    ),
+    operating_margin: float | None = Query(
+        None, ge=-1.0, le=1.0,
+        description="Marge opérationnelle du scénario central, en fraction.",
+    ),
+    capex_pct_of_revenue: float | None = Query(
+        None, ge=0.0, le=1.0,
+        description="Capex / chiffre d'affaires du scénario central, en fraction.",
+    ),
+) -> dict[str, Any]:
+    """DCF **INVERSÉ d'abord**, DCF direct FCFF ensuite. Jamais un objectif de cours.
+
+    **Le DCF inversé passe devant parce qu'il n'affirme aucune valeur** : à
+    partir du cours, de la structure de capital et du WACC, il rend la
+    croissance du flux de trésorerie disponible que le cours actuel suppose sur
+    la période explicite, et la compare à la croissance RÉELLEMENT observée du
+    chiffre d'affaires et du flux libre (`history_comparison`). C'est la
+    lecture par défaut.
+
+    Le **DCF direct FCFF** vient en second, avec trois scénarios (bas /
+    central / haut) dont les hypothèses sont SERVIES (`assumption_rules`) et
+    modifiables par paramètre : croissance, marge, capex. Il rend la valeur par
+    action et la marge de sécurité, c'est-à-dire l'écart arithmétique entre la
+    valeur du modèle et le cours — un écart, pas un conseil.
+
+    **Toute valeur est servie avec sa sensibilité** (`sensitivity`) : la grille
+    3×3 dit ce que deviennent le WACC, la croissance implicite et la valeur par
+    action à ±1 point de prime de risque et ±1 point de croissance perpétuelle.
+    Un résultat qui change de sens d'une cellule à l'autre dépend de
+    l'hypothèse, pas de la société.
+
+    **Le besoin en fonds de roulement n'est PAS dans le flux** :
+    `accounts_payable` n'est pas dans nos 35 concepts XBRL, et un ΔBFR bâti sur
+    les seules créances et les seuls stocks serait à sens unique. Le poste est
+    `null`, sa raison est nommée et le SENS DU BIAIS est dit.
+
+    Banques et assureurs : `not_applicable` + raison, jamais un chiffre. US
+    uniquement → 404 `out_of_coverage`. `horizon_years` hors {5, 10} → 422
+    avant tout appel.
+    """
+    _check_horizon(horizon_years)
+    _require_us_coverage(symbol, "DCF")
+    edgar, yfsvc, risk, fred = _valuation_services(request)
+    return await _valuation_envelope(
+        symbol,
+        "dcf",
+        lambda s: valuation.get_dcf(
+            s, edgar, yfsvc, risk, fred,
+            horizon_years=horizon_years,
+            terminal_growth=terminal_growth,
+            equity_risk_premium=equity_risk_premium,
+            cost_of_debt=cost_of_debt,
+            revenue_growth=revenue_growth,
+            operating_margin=operating_margin,
+            capex_pct_of_revenue=capex_pct_of_revenue,
+        ),
     )

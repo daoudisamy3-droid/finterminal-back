@@ -1,4 +1,4 @@
-"""Les 29 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
+"""Les 31 outils ticker : schémas, descriptions, et ce qu'elles doivent dire.
 
 Les trois familles lourdes — `ohlcv`, `filings`, `filings/search` — sont
 entrées sous le plafond de la PR 2, avec un `narrow_with` chacune. `/all`
@@ -52,6 +52,21 @@ US_ONLY_TOOLS = {
     "ticker_short_interest",
     "ticker_filings",
     "ticker_filings_search",
+    # Coût du capital et DCF : ils ne lisent rien d'autre que le payload de
+    # `/fundamentals/long`, donc ils héritent de sa gate — c'est la même raison
+    # qui a fait entrer `ticker_quality` dans cette liste.
+    "ticker_cost_of_capital",
+    "ticker_dcf",
+    # Les trois familles « cher ou pas cher » : elles ne lisent rien d'autre
+    # que le payload de `/fundamentals/long` et héritent donc de sa gate.
+    "ticker_shareholder_returns",
+    "ticker_valuation_bands",
+    "ticker_relative_valuation",
+    # Dixième : les alertes de dépôt lisent le même index `submissions`, donc
+    # héritent de la même gate. Comme `ticker_filings`, un symbole inexistant
+    # y sort en 404 FRANC (`TickerNotFoundError` sur la résolution du CIK), pas
+    # en 200 avec `data` vide.
+    "ticker_filing_alerts",
 }
 
 # Les seules à passer un `narrow_with` : elles concentrent 89 % des octets
@@ -64,7 +79,16 @@ HEAVY_TOOLS = {"ticker_ohlcv", "ticker_filings", "ticker_filings_search"}
 #
 # `ticker_quality` : jusqu'à 169 Ko sur les historiques les plus longs
 # (mesuré sur le bulk, MNKD), `years` les borne.
-NARROWED_TOOLS = HEAVY_TOOLS | {"ticker_estimate_revisions", "ticker_quality"}
+#
+# `ticker_shareholder_returns` (max mesuré 54 Ko) et `ticker_valuation_bands`
+# (39 Ko) sont sous le plafond partout où ils ont été mesurés, mais portent
+# `years` pour la même raison que `ticker_quality` : un émetteur à très long
+# historique n'a pas encore été rencontré, et un refus qui ne nomme pas
+# l'alternative laisse l'agent renoncer.
+NARROWED_TOOLS = HEAVY_TOOLS | {
+    "ticker_estimate_revisions", "ticker_quality",
+    "ticker_shareholder_returns", "ticker_valuation_bands",
+}
 
 # Mesuré : ces trois-là ne servent pas la même FORME selon la source.
 SHAPE_DEPENDS_ON_SOURCE = {
@@ -84,7 +108,7 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
+def test_exactly_thirty_one_ticker_tools_are_registered(tools: dict):
     """23 -> 24 avec `ticker_halal_status`, puis 27 avec les trois analystes.
 
     `ticker_halal_status` est le seul de la famille qui ne relaie AUCUNE
@@ -96,9 +120,12 @@ def test_exactly_twenty_eight_ticker_tools_are_registered(tools: dict):
     `ticker_growth_estimates` et `ticker_analyst_actions` (yfinance).
     Puis 28 avec `ticker_risk_metrics` (chantier risque et performance).
     Puis 29 avec `ticker_quality` (scores de qualité, calculés en interne).
+    Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
+    `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 29
+    assert len(tools) == 35
     for name in (
+        "ticker_filing_alerts",
         "ticker_estimate_revisions",
         "ticker_growth_estimates",
         "ticker_analyst_actions",
@@ -124,7 +151,8 @@ def test_the_three_heavy_families_are_here_and_carry_a_narrowing_hint(tools: dic
         assert name in tools
 
     assert source.count("narrow_with=") == len(NARROWED_TOOLS), (
-        "les trois familles lourdes, l'historique des révisions et les scores de qualité"
+        "les trois familles lourdes, l'historique des révisions, les scores de "
+        "qualité et les deux familles de valorisation relative"
     )
     assert "AUCUN PARAMÈTRE DE BORNAGE" in tools["ticker_filings"].description
     # Le REFUS lui-même doit nommer l'alternative, pas seulement la
@@ -149,9 +177,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 59  # 1 + 29 + 29
+    assert len(names) == 65  # 1 + 35 + 29
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 29
+    assert len([n for n in names if n.startswith("ticker_")]) == 35
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -213,14 +241,24 @@ def test_no_tool_carries_a_parameter_that_belongs_to_another(tools: dict):
     plutôt que de le tolérer en silence. `years` aussi : années de short
     interest d'un côté, exercices de scores de qualité de l'autre — deux
     bornages de profondeur, même nom, et c'est chaque description qui dit
-    ce qu'il compte.
+    ce qu'il compte. Les deux familles de valorisation relative l'ajoutent
+    avec un troisième sens : sur `ticker_valuation_bands`, `years` coupe
+    l'HISTORIQUE sans toucher aux quartiles, et sa description le dit.
+
+    `months` en a deux depuis les alertes de dépôt, et `limit` trois : les deux
+    familles bornent une fenêtre d'ÉVÉNEMENTS DATÉS puis un nombre de lignes,
+    dans cet ordre. Une note de courtier et un dépôt SEC n'ont ni la même
+    profondeur utile ni le même volume.
     """
     owners = {
         "window_days": {"ticker_insiders"},
-        "years": {"ticker_short_interest", "ticker_quality"},
-        "limit": {"ticker_news", "ticker_analyst_actions"},
+        "years": {
+            "ticker_short_interest", "ticker_quality",
+            "ticker_shareholder_returns", "ticker_valuation_bands",
+        },
+        "limit": {"ticker_news", "ticker_analyst_actions", "ticker_filing_alerts"},
         "days": {"ticker_estimate_revisions"},
-        "months": {"ticker_analyst_actions"},
+        "months": {"ticker_analyst_actions", "ticker_filing_alerts"},
         "source": {"ticker_estimate_revisions"},
     }
     for param, owner in owners.items():

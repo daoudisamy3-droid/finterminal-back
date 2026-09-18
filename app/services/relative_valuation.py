@@ -1,0 +1,962 @@
+"""« Cher ou pas cher », sans aucune hypothèse — logique PURE.
+
+Trois blocs, tous calculés sur des chiffres PUBLIÉS : rendement pour
+l'actionnaire et dilution, bandes historiques de multiples, comparaison aux
+pairs et au secteur. **Aucune prime de risque, aucun taux d'actualisation,
+aucune prévision** — c'est la même frontière que `/quality` trace en refusant
+un WACC.
+
+Aucun réseau ici : le fetch, le cache et l'appel `frames` vivent dans
+`app/services/relative_value.py` et `app/services/sec_frames.py`. Décision :
+`docs/relative-valuation.md`, mesures : `docs/phase0/relative-valuation.md`.
+
+Rien n'est recalculé
+--------------------
+Les séries viennent du payload de `EDGARService.get_fundamentals_long` : même
+gate de couverture, même devise de présentation, mêmes déduplications, même
+null honnête. Le vocabulaire de statut, la capitalisation et la dette courante
+sont IMPORTÉS de `quality_scores` — jamais recopiés. Deux implémentations de
+la même capitalisation divergeraient sur le plan de splits sans qu'aucun test
+ne casse, exactement comme les deux reconstructions de rendement total que
+`total_return.py` interdit.
+
+Le nombre d'actions : DEUX concepts, deux emplois, et le dire
+-------------------------------------------------------------
+Quatre candidats existent dans les données ; trois sont servis, et l'arbitrage
+est mesuré sur un panel de 50 émetteurs :
+
+| concept | période | mesure | panel |
+|---|---|---|---|
+| `shares_outstanding_end` (`CommonStockSharesOutstanding`) | instantané | actions en circulation à la clôture | **25/50 vides** |
+| `shares_outstanding_diluted` | durée | moyenne pondérée DILUÉE de l'exercice | 47/50 |
+| `shares_outstanding_basic` | durée | moyenne pondérée de base | 48/50 |
+| page de garde (`dei`) | instantané | actions à la DATE DU DÉPÔT | non retenu |
+
+- **La DILUTION est servie sur `shares_outstanding_diluted`.** C'est le
+  dénominateur du BPA, donc exactement la grandeur qui dilue l'actionnaire, et
+  c'est le seul des deux instantanés à couvrir le panel (KO, JNJ, PG, CVX,
+  PEP, MRK, ABBV, T, VZ et MCD ne taguent AUCUN `CommonStockSharesOutstanding`
+  non dimensionnel). Repli sur `shares_outstanding_basic` **au niveau de la
+  SÉRIE ENTIÈRE**, jamais année par année : mélanger les deux bases ferait
+  apparaître une « relution » le jour du changement de base.
+- **La CAPITALISATION est servie sur `shares_outstanding_end`** quand
+  l'émetteur le publie — les actions réellement en circulation à la clôture,
+  le choix de l'Altman Z d'origine. **Sinon, et seulement sinon**, elle
+  retombe sur `shares_outstanding_diluted`, et `market_value_share_basis` le
+  DIT dans la réponse ainsi que dans chaque bloc de capitalisation
+  (`shares_basis`). S'arrêter au refus aurait coûté le P/E de Coca-Cola et de
+  neuf autres émetteurs du panel sans rien rendre de plus vrai ; substituer
+  en silence aurait été le chiffre voisin que le dépôt proscrit. L'écart entre
+  les deux bases est celui des rachats de l'exercice, mesuré à 0,4 % (KO) et
+  2,3 % (AAPL). Le choix est fait UNE FOIS par émetteur, jamais année par
+  année : une bande dont la base d'actions change en cours de route montrerait
+  une marche qui n'existe pas.
+- **La page de garde `dei` reste écartée**, comme dans `quality_scores` : son
+  nombre est daté du DÉPÔT et non de la clôture, donc il ne se marie avec
+  aucun des deux.
+
+Le piège des splits, rencontré une troisième fois
+-------------------------------------------------
+Dès qu'un nombre d'actions daté rencontre un prix rétro-ajusté, le produit est
+faux du ratio de split. La clôture yfinance (`auto_adjust=False`) est ajustée
+des splits jusqu'à AUJOURD'HUI ; le nombre d'actions est dans la base de son
+DÉPÔT. On remet donc le prix dans la base du dépôt —
+`prix = clôture × Π(splits postérieurs au dépôt)` — avec le `_split_factor` de
+`quality_scores`, et le facteur est servi. `capitalisation` généralise
+`quality_scores.market_value_of_equity` sur deux axes seulement (le concept
+d'actions, la date du cours) et un test vérifie qu'elle rend le MÊME flottant
+au bit près sur le cas commun : c'est ce qui garantit qu'il n'y a qu'une
+capitalisation dans le dépôt.
+
+Devises : on ne convertit pas, on refuse et on le dit
+-----------------------------------------------------
+Un multiple croise un PRIX (devise de cotation) et un MONTANT (devise de
+présentation). Quand les deux diffèrent — ASML cote en USD et publie en EUR,
+RIO.L cote en GBp et publie en USD — il faudrait un taux par exercice qu'aucun
+chiffre publié ne donne. **Le multiple n'est alors pas servi** : `null`, le
+statut `undefined` et la raison `quote_currency_differs_from_presentation_currency`,
+les deux devises étant toujours dans le payload. Mesuré sur 50 émetteurs :
+10 divergent (20 %).
+
+Le second refus est l'ADR, et il mord PLUS FORT que la devise : chez un
+déposant 20-F/40-F, les actions des companyfacts sont des actions ORDINAIRES
+et le prix est celui d'un ADR, dont le ratio n'est pas dans les companyfacts
+(un ADR de BP vaut six actions). 20 émetteurs du panel sur 50 sont dans ce
+cas, dont dix dont la devise CONCORDE pourtant (RIO, BHP, SHEL, BP, AZN, NVS,
+DEO, TTE, EQNR, HSBC) : la concordance de devise ne suffit pas.
+
+Jamais un ratio sur base négative
+----------------------------------
+Même règle que le ROE sur fonds propres négatifs : un P/E sur un résultat
+négatif, un P/B sur des fonds propres négatifs, un EV/EBITDA sur un EBITDA
+négatif ou un taux de distribution sur une perte ne sont pas « très bas », ils
+n'ont pas de sens. `null`, statut `undefined`, et la raison nommée.
+"""
+
+from __future__ import annotations
+
+import logging
+from bisect import bisect_right
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+# `NOT_APPLICABLE` est importé pour être RÉEXPORTÉ : `relative_value` le lit
+# sous `relative_valuation.NOT_APPLICABLE`, pour que le vocabulaire de statut
+# ait une seule porte d'entrée dans ce chantier comme il en a une seule dans
+# `quality_scores`.
+from app.services.quality_scores import (
+    COMPUTED,
+    DOMESTIC_ANNUAL_FORMS,
+    MISSING_INPUTS,
+    NOT_APPLICABLE,
+    PARTIAL,
+    PRICE_MAX_GAP_DAYS,
+    UNDEFINED,
+    _block,
+    _div,
+    _Inputs,
+    _parse_splits,
+    _Series,
+    _split_factor,
+    resolve_current_debt,
+)
+
+logger = logging.getLogger(__name__)
+
+FORMULA_DOC = "docs/relative-valuation.md"
+
+# Raisons de refus, toutes machine-lisibles et toutes servies telles quelles.
+CURRENCY_MISMATCH = "quote_currency_differs_from_presentation_currency"
+ADR_BASIS_UNKNOWN = "foreign_private_issuer_adr_ratio_unknown"
+NO_SHARE_COUNT = "no_period_end_share_count"
+NO_PRICE = "no_close_near_fiscal_year_end"
+MARKET_NOT_LOADED = "market_data_not_loaded"
+
+# Bases de rachat net, servies dans `net_buybacks.basis`.
+NET_OF_ISSUANCE = "repurchases_minus_issuance_proceeds"
+GROSS_ONLY = "gross_repurchases_only"
+
+# Bases du nombre d'actions servi pour la dilution.
+SHARES_DILUTED = "shares_outstanding_diluted"
+SHARES_BASIC = "shares_outstanding_basic"
+SHARES_END = "shares_outstanding_end"
+
+# Les quatre multiples servis. La clé est celle du payload, la valeur son
+# libellé de formule — servi, jamais seulement commenté.
+MULTIPLE_DEFINITIONS: dict[str, str] = {
+    "pe": "capitalisation / résultat net (part du groupe)",
+    "pfcf": "capitalisation / (flux d'exploitation − capex)",
+    "pb": "capitalisation / fonds propres",
+    "ev_ebitda": (
+        "(capitalisation + dette financière − trésorerie) / "
+        "(résultat opérationnel + dotations aux amortissements)"
+    ),
+}
+
+# Seuil d'un historique « long » au sens du chantier. En dessous, la
+# distribution est servie quand même mais `long_history` est faux : dix points
+# annuels sont déjà peu pour lire un quartile, cinq ne veulent rien dire.
+LONG_HISTORY_YEARS = 10
+
+
+# ---------------------------------------------------------------------------
+# Type de déposant — mesuré sur la forme des faits, pas sur le suffixe
+# ---------------------------------------------------------------------------
+
+
+def filer_form(fundamentals: dict[str, Any]) -> str | None:
+    """Forme du dernier rapport annuel : `10-K`, `20-F`, `40-F`…
+
+    `quality.py` lisait la forme du seul point `shares_outstanding_end`, ce qui
+    suffit à son usage mais **classe 20-F dix émetteurs domestiques** qui ne
+    taguent pas ce concept (KO, JNJ, PG, CVX, PEP, MRK, ABBV, T, VZ, MCD). On
+    prend donc la forme la plus fréquente sur l'exercice le plus récent, TOUS
+    concepts confondus : 50/50 exacts sur le panel, dont les dix ci-dessus.
+    """
+    concepts = (fundamentals or {}).get("concepts") or {}
+    years: list[int] = []
+    for block in concepts.values():
+        years.extend(
+            p["year"] for p in (block or {}).get("series") or []
+            if isinstance(p.get("year"), int)
+        )
+    if not years:
+        return None
+    latest = max(years)
+    counts: dict[str, int] = {}
+    for block in concepts.values():
+        for p in (block or {}).get("series") or []:
+            if p.get("year") == latest and p.get("form"):
+                counts[str(p["form"])] = counts.get(str(p["form"]), 0) + 1
+    if not counts:
+        return None
+    return max(sorted(counts), key=lambda f: counts[f])
+
+
+def is_domestic_filer(fundamentals: dict[str, Any]) -> bool:
+    return filer_form(fundamentals) in DOMESTIC_ANNUAL_FORMS
+
+
+def price_basis(
+    fundamentals: dict[str, Any], market: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Ce qui autorise — ou interdit — de croiser un prix et un montant publié.
+
+    Servi tel quel dans les deux payloads : un consommateur doit pouvoir lire
+    POURQUOI un multiple est nul sans deviner.
+    """
+    currency = (fundamentals or {}).get("currency")
+    form = filer_form(fundamentals)
+    quote = (market or {}).get("quote_currency")
+    usable, reason = True, None
+    if not market or market.get("status") != "loaded":
+        usable, reason = False, (market or {}).get("reason") or MARKET_NOT_LOADED
+    elif form not in DOMESTIC_ANNUAL_FORMS:
+        usable, reason = False, ADR_BASIS_UNKNOWN
+    elif quote != currency:
+        usable, reason = False, CURRENCY_MISMATCH
+    return {
+        "usable": usable,
+        "reason": reason,
+        "presentation_currency": currency,
+        "quote_currency": quote,
+        "annual_report_form": form,
+        "price_source": (market or {}).get("source"),
+        "price_series": (market or {}).get("price_series"),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Capitalisation : par exercice (clôture d'exercice) et au comptant
+# ---------------------------------------------------------------------------
+
+
+def _period_end(series: _Series, year: int) -> str | None:
+    """Fin d'exercice, prise sur le premier concept qui la porte."""
+    for name in (SHARES_END, "assets", "stockholders_equity", "net_income"):
+        point = series.point(name, year)
+        if point and point.get("end"):
+            return str(point["end"])
+    for name in series.points:
+        point = series.point(name, year)
+        if point and point.get("end"):
+            return str(point["end"])
+    return None
+
+
+def normalise_market(market: dict[str, Any] | None) -> dict[str, Any]:
+    """Clôtures en `(date, Decimal)` et splits parsés — la normalisation de `/quality`.
+
+    `quality.load_market` rend des dates ISO et des `float` ; `compute_quality`
+    les convertit avant d'appeler les scores. On fait exactement la même
+    conversion, avec le même `_parse_splits`, pour que les deux chemins voient
+    la même série au bit près.
+    """
+    out = dict(market or {"status": "not_requested", "reason": None})
+    if out.get("status") != "loaded":
+        return out
+    out["closes"] = sorted(
+        (d if isinstance(d, date) else date.fromisoformat(str(d)[:10]), Decimal(str(c)))
+        for d, c in out.get("closes") or []
+    )
+    out["splits"] = _parse_splits(out.get("splits"))
+    return out
+
+
+def public_market(market: dict[str, Any]) -> dict[str, Any]:
+    """Le bloc de marché SANS les séries — elles pèsent des centaines de Ko."""
+    return {k: v for k, v in (market or {}).items() if k not in ("closes", "splits")}
+
+
+def share_count_concept(series: _Series) -> tuple[str, str | None]:
+    """Concept d'actions servi pour la CAPITALISATION, et sa raison de repli.
+
+    `shares_outstanding_end` d'abord — les actions réellement en circulation à
+    la clôture, la base de l'Altman Z d'origine. Mais **25 émetteurs du panel
+    de 50 n'en ont aucun point** : KO, JNJ, PG, CVX, PEP, MRK, ABBV, T, VZ,
+    MCD et la quasi-totalité des déposants étrangers ne taguent pas
+    `CommonStockSharesOutstanding` hors dimension. Refuser là s'arrêterait
+    coûterait le P/E de Coca-Cola, et le refus ne serait pas plus honnête —
+    juste plus pauvre.
+
+    Repli sur `shares_outstanding_diluted`, la moyenne pondérée DILUÉE de
+    l'exercice, **et la base est SERVIE dans chaque capitalisation**
+    (`shares_basis`). L'écart avec le nombre de clôture est celui des rachats
+    de l'année, mesuré à 0,4 % (KO) à 2,3 % (AAPL) sur le panel — ce n'est pas
+    la même grandeur, et c'est pourquoi elle est nommée plutôt que substituée
+    en silence.
+
+    Le choix se fait UNE FOIS pour l'émetteur, jamais année par année : une
+    bande de multiples dont la base d'actions change en cours de route
+    montrerait une marche qui n'existe pas.
+
+    **Le repli se déclenche aussi sur une série TROP COURTE**, pas seulement
+    sur une série vide : Walmart tague `CommonStockSharesOutstanding` sur 4
+    exercices contre 19 pour la moyenne diluée, et une bande de 4 points
+    n'a pas de quartile lisible — elle décrirait en plus une autre période que
+    les séries affichées à côté. Seuil : **la moitié** des exercices couverts
+    par la moyenne diluée. Sur les 30 émetteurs US du panel, il ne fait basculer
+    que WMT (4/19) et EOG (6/19) ; AAPL (18/19), NEE (16/19) et LMT (14/18)
+    restent sur le nombre de clôture, donc sur exactement la même base que
+    l'Altman Z de `/quality`.
+    """
+    end_years = len(series.values.get(SHARES_END) or {})
+    diluted_years = len(series.values.get(SHARES_DILUTED) or {})
+    if end_years and end_years * 2 >= diluted_years:
+        return SHARES_END, None
+    if diluted_years:
+        return SHARES_DILUTED, (
+            "no_period_end_share_count" if not end_years
+            else "period_end_share_count_covers_fewer_than_half_the_years"
+        )
+    return SHARES_END, NO_SHARE_COUNT
+
+
+def capitalisation(
+    series: _Series,
+    year: int,
+    concept: str,
+    market: dict[str, Any] | None,
+    currency: str | None,
+    at: str = "fiscal_year_end",
+    period_end: str | None = None,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Capitalisation d'un exercice, ou (None, raison).
+
+    Généralise `quality_scores.market_value_of_equity` sur deux axes, et sur
+    deux seulement — le reste est identique, un test vérifie l'égalité **au bit
+    près** sur le cas commun plutôt qu'un nombre écrit à la main :
+
+    1. **le concept d'actions** (`shares_outstanding_end` ou son repli), parce
+       que la moitié des émetteurs ne publie pas le premier ;
+    2. **la date du cours** — `fiscal_year_end` reconstitue la capitalisation
+       HISTORIQUE d'un exercice, `latest` répond à « cher AUJOURD'HUI ».
+
+    Les trois exigences ne bougent pas : devise de cotation = devise de
+    présentation (aucune conversion), rapport domestique (un 20-F cote en ADR),
+    et **les deux nombres dans la même base** — la clôture yfinance est
+    rétro-ajustée jusqu'à aujourd'hui, le nombre d'actions est dans la base de
+    son dépôt, d'où `prix = clôture × Π(splits postérieurs au dépôt)`.
+    """
+    if not market or market.get("status") != "loaded":
+        return None, (market or {}).get("reason") or MARKET_NOT_LOADED
+    if market.get("quote_currency") != currency:
+        return None, CURRENCY_MISMATCH
+    point = series.point(concept, year)
+    if point is None:
+        return None, NO_SHARE_COUNT
+    if str(point.get("form") or "") not in DOMESTIC_ANNUAL_FORMS:
+        return None, ADR_BASIS_UNKNOWN
+    closes: list[tuple[date, Decimal]] = market.get("closes") or []
+    if not closes:
+        return None, "no_price_history"
+
+    if at == "latest":
+        close_date, close = closes[-1]
+    else:
+        if not period_end:
+            return None, "fiscal_period_end_unknown"
+        end = date.fromisoformat(period_end[:10])
+        index = bisect_right([d for d, _ in closes], end) - 1
+        if index < 0 or (end - closes[index][0]).days > PRICE_MAX_GAP_DAYS:
+            return None, NO_PRICE
+        close_date, close = closes[index]
+
+    factor = _split_factor(market.get("splits") or [], point["filed"], None)
+    price = close * factor
+    shares = Decimal(str(point["value"]))
+    return {
+        "value": float(price * shares),
+        "price": float(price),
+        "price_close_split_adjusted": float(close),
+        "price_date": close_date.isoformat(),
+        "split_factor_since_filing": float(factor),
+        "shares": float(shares),
+        "shares_basis": concept,
+        "shares_filed": point["filed"],
+        "price_source": market.get("source"),
+        "price_series": market.get("price_series"),
+    }, None
+
+
+# ---------------------------------------------------------------------------
+# Bloc 1 — rendement pour l'actionnaire et dilution
+# ---------------------------------------------------------------------------
+
+
+def shares_concept_served(series: _Series) -> tuple[str, str | None]:
+    """Concept d'actions servi pour la DILUTION, et sa raison de repli.
+
+    Le choix se fait UNE FOIS pour toute la série, jamais année par année :
+    un repli ponctuel ferait apparaître une relution artificielle l'année du
+    changement de base — la moyenne diluée dépasse toujours la base.
+    """
+    if series.has_any(SHARES_DILUTED):
+        return SHARES_DILUTED, None
+    if series.has_any(SHARES_BASIC):
+        return SHARES_BASIC, "diluted_share_count_unavailable"
+    return SHARES_DILUTED, "no_share_count"
+
+
+def shareholder_year(
+    series: _Series,
+    year: int,
+    shares_concept: str,
+    market_value: dict[str, Any] | None,
+    market_value_reason: str | None,
+) -> dict[str, Any]:
+    """Un exercice du bloc « rendement pour l'actionnaire »."""
+    inputs = _Inputs(series, year)
+    dividends = inputs("dividends_paid")
+    repurchases = inputs("share_repurchases")
+    issuance = series.value("share_issuance_proceeds", year)
+
+    if repurchases is None:
+        net_buybacks, basis = None, None
+    elif issuance is None:
+        net_buybacks, basis = repurchases, GROSS_ONLY
+    else:
+        net_buybacks, basis = repurchases - issuance, NET_OF_ISSUANCE
+
+    cash_returned = None
+    if dividends is not None and net_buybacks is not None:
+        cash_returned = dividends + net_buybacks
+    elif dividends is not None and not series.has_any("share_repurchases"):
+        # L'émetteur ne rachète pas d'actions du tout : le dividende EST le
+        # montant rendu. Distinct d'un rachat non tagué sur une seule année.
+        cash_returned = dividends
+
+    mv = Decimal(str(market_value["value"])) if market_value else None
+
+    def yield_block(name: str, numerator: Decimal | None, definition: str) -> dict[str, Any]:
+        local = _Inputs(series, year)
+        if numerator is None:
+            local.mark_missing(f"{name}[{year}]")
+            return _block(None, local, definition, status=MISSING_INPUTS)
+        if mv is None:
+            return _block(None, None, definition, status=UNDEFINED,
+                          reason=market_value_reason or MARKET_NOT_LOADED)
+        if mv <= 0:
+            return _block(None, None, definition, status=UNDEFINED,
+                          reason="non_positive_market_value")
+        return _block(_div(numerator, mv), None, definition, status=COMPUTED)
+
+    # Taux de distribution : jamais sur une perte. Un taux de 1 200 % sur un
+    # résultat de 1 M$ et un taux négatif sur une perte sont tous deux du bruit.
+    net_income = inputs("net_income")
+    if dividends is None or net_income is None:
+        payout = _block(None, inputs, "dividendes versés / résultat net",
+                        status=MISSING_INPUTS)
+    elif net_income <= 0:
+        payout = _block(None, None, "dividendes versés / résultat net",
+                        status=UNDEFINED, reason="non_positive_net_income")
+    else:
+        payout = _block(_div(dividends, net_income), None,
+                        "dividendes versés / résultat net", status=COMPUTED)
+
+    # Couverture du dividende par le flux de trésorerie libre. La BASE est le
+    # dividende : un dividende nul n'a pas de couverture (division par zéro,
+    # pas « couverture infinie »). Le flux libre, LUI, peut être négatif — une
+    # couverture de −0,3× est une information, pas une absurdité.
+    ocf = inputs("operating_cash_flow")
+    capex = inputs("capex")
+    fcf = ocf - capex if ocf is not None and capex is not None else None
+    if dividends is None or fcf is None:
+        coverage = _block(None, inputs, "(flux d'exploitation − capex) / dividendes versés",
+                          status=MISSING_INPUTS, free_cash_flow=None)
+    elif dividends <= 0:
+        coverage = _block(None, None, "(flux d'exploitation − capex) / dividendes versés",
+                          status=UNDEFINED, reason="no_dividend_paid",
+                          free_cash_flow=float(fcf))
+    else:
+        coverage = _block(_div(fcf, dividends), None,
+                          "(flux d'exploitation − capex) / dividendes versés",
+                          status=COMPUTED, free_cash_flow=float(fcf))
+
+    shares = series.value(shares_concept, year)
+    previous = series.value(shares_concept, year - 1)
+    change = None
+    if shares is not None and previous is not None and previous > 0:
+        change = _div(shares - previous, previous)
+    direction = None
+    if change is not None:
+        direction = "dilution" if change > 0 else ("accretion" if change < 0 else "stable")
+
+    return {
+        "year": year,
+        "period_end": _period_end(series, year),
+        "dividends_paid": float(dividends) if dividends is not None else None,
+        "share_repurchases_gross": float(repurchases) if repurchases is not None else None,
+        "share_issuance_proceeds": float(issuance) if issuance is not None else None,
+        "net_buybacks": {
+            "value": float(net_buybacks) if net_buybacks is not None else None,
+            "basis": basis,
+        },
+        "cash_returned_to_shareholders": (
+            float(cash_returned) if cash_returned is not None else None
+        ),
+        "market_value_of_equity": market_value,
+        "shareholder_yield": yield_block(
+            "cash_returned", cash_returned,
+            "(dividendes versés + rachats nets) / capitalisation",
+        ),
+        "dividend_yield": yield_block(
+            "dividends_paid", dividends, "dividendes versés / capitalisation",
+        ),
+        "buyback_yield": yield_block(
+            "net_buybacks", net_buybacks, "rachats nets / capitalisation",
+        ),
+        "payout_ratio": payout,
+        "fcf_dividend_coverage": coverage,
+        "shares": {
+            "concept": shares_concept,
+            "value": float(shares) if shares is not None else None,
+            "previous": float(previous) if previous is not None else None,
+            "change_pct": float(change * 100) if change is not None else None,
+            "direction": direction,
+        },
+    }
+
+
+def compute_shareholder_returns(
+    fundamentals: dict[str, Any], market: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Payload `/shareholder-returns` : un bloc par exercice, du plus récent."""
+    series = _Series(fundamentals or {})
+    currency = (fundamentals or {}).get("currency")
+    market = normalise_market(market)
+    basis = price_basis(fundamentals, market)
+    concept, fallback_reason = shares_concept_served(series)
+    cap_concept, cap_reason = share_count_concept(series)
+
+    years = sorted(
+        {
+            y
+            for name in ("dividends_paid", "share_repurchases", "net_income",
+                         "operating_cash_flow", concept)
+            for y in (series.values.get(name) or {})
+        },
+        reverse=True,
+    )
+
+    rows: list[dict[str, Any]] = []
+    for year in years:
+        mv, reason = capitalisation(
+            series, year, cap_concept, market, currency,
+            at="fiscal_year_end", period_end=_period_end(series, year),
+        )
+        rows.append(shareholder_year(series, year, concept, mv, reason))
+
+    computed = sum(1 for r in rows if r["shareholder_yield"]["status"] == COMPUTED)
+    if not rows:
+        status = MISSING_INPUTS
+    elif computed == len(rows):
+        status = COMPUTED
+    elif computed:
+        status = PARTIAL
+    else:
+        status = UNDEFINED if not basis["usable"] else MISSING_INPUTS
+
+    used = [
+        "dividends_paid", "share_repurchases", "share_issuance_proceeds",
+        "net_income", "operating_cash_flow", "capex", concept, cap_concept,
+    ]
+    return {
+        "currency": currency,
+        "shares_concept": concept,
+        "shares_concept_reason": fallback_reason,
+        "market_value_share_basis": cap_concept,
+        "market_value_share_basis_reason": cap_reason,
+        "price_basis": basis,
+        "market_data": public_market(market),
+        "status": status,
+        "years": rows,
+        "coverage": {
+            "years_served": len(rows),
+            "years_min": min(years) if years else None,
+            "years_max": max(years) if years else None,
+            "years_with_shareholder_yield": computed,
+            "inputs_used": sorted(set(used)),
+            "inputs_missing": sorted(
+                {name for name in used if not series.has_any(name)}
+            ),
+        },
+        "definitions": {
+            "shareholder_yield": "(dividendes versés + rachats nets) / capitalisation",
+            "net_buybacks": (
+                "rachats bruts − produit d'émission d'actions quand l'émetteur "
+                "le tague, sinon rachats bruts (`basis` le dit)"
+            ),
+            "payout_ratio": "dividendes versés / résultat net",
+            "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+            "shares_change_pct": (
+                f"variation du nombre d'actions ({concept}) d'un exercice à "
+                "l'autre, en pourcentage"
+            ),
+            "source": FORMULA_DOC,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Bloc 2 — bandes historiques de multiples
+# ---------------------------------------------------------------------------
+
+
+def _multiples_for(
+    series: _Series,
+    year: int,
+    market_value: Decimal | None,
+    market_reason: str | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Les quatre multiples d'un exercice, chacun avec son statut.
+
+    **L'absence de capitalisation et la base négative sont deux refus
+    distincts, et le second ne doit jamais masquer le premier.** Un P/E nul
+    parce que la devise de cotation diffère de la devise de présentation ne dit
+    PAS que le résultat est négatif — c'était le défaut de la première version,
+    et il aurait fait lire « JPMorgan perd de l'argent » à qui n'a pas de prix.
+    """
+    out: dict[str, dict[str, Any]] = {}
+
+    def emit(name: str, base: Decimal | None, missing: list[str],
+             negative_reason: str) -> None:
+        definition = MULTIPLE_DEFINITIONS[name]
+        if market_value is None:
+            out[name] = _block(None, None, definition, status=UNDEFINED,
+                               reason=market_reason or MARKET_NOT_LOADED)
+            return
+        if base is None:
+            local = _Inputs(series, year)
+            for label in missing:
+                local.mark_missing(label)
+            out[name] = _block(None, local, definition, status=MISSING_INPUTS)
+            return
+        if base <= 0:
+            out[name] = _block(None, None, definition, status=UNDEFINED,
+                               reason=negative_reason)
+            return
+        out[name] = _block(_div(market_value, base), None, definition, status=COMPUTED)
+
+    net_income = series.value("net_income", year)
+    emit("pe", net_income, [f"net_income[{year}]"], "non_positive_earnings")
+
+    ocf = series.value("operating_cash_flow", year)
+    capex = series.value("capex", year)
+    fcf = ocf - capex if ocf is not None and capex is not None else None
+    missing = [f"{n}[{year}]" for n, v in (("operating_cash_flow", ocf), ("capex", capex))
+               if v is None]
+    emit("pfcf", fcf, missing, "non_positive_free_cash_flow")
+
+    equity = series.value("stockholders_equity", year)
+    emit("pb", equity, [f"stockholders_equity[{year}]"], "non_positive_equity")
+
+    # EV/EBITDA. La dette courante passe par `resolve_current_debt` : le total
+    # s'il existe, sinon la composante publiée SEULE — jamais une somme, les
+    # trois concepts se recouvrant chez 22,5 % des émetteurs qui les portent.
+    operating = series.value("operating_income", year)
+    da = series.value("depreciation_amortization", year)
+    ebitda = operating + da if operating is not None and da is not None else None
+    current_debt, debt_basis, debt_reason = resolve_current_debt(series, year)
+    lt_debt = series.value("long_term_debt", year)
+    cash = series.value("cash_and_equivalents", year)
+    missing = [f"{n}[{year}]" for n, v in (
+        ("operating_income", operating), ("depreciation_amortization", da),
+        ("long_term_debt", lt_debt), ("cash_and_equivalents", cash),
+    ) if v is None]
+    definition = MULTIPLE_DEFINITIONS["ev_ebitda"]
+    if market_value is None:
+        out["ev_ebitda"] = _block(None, None, definition, status=UNDEFINED,
+                                  reason=market_reason or MARKET_NOT_LOADED)
+    elif missing:
+        local = _Inputs(series, year)
+        for label in missing:
+            local.mark_missing(label)
+        out["ev_ebitda"] = _block(None, local, definition, status=MISSING_INPUTS)
+    elif ebitda is None or ebitda <= 0:
+        out["ev_ebitda"] = _block(None, None, definition, status=UNDEFINED,
+                                  reason="non_positive_ebitda")
+    else:
+        # `current_debt` peut être None sans faute : 57 % des émetteurs à
+        # bilan classé ne taguent AUCUN des trois concepts de dette courante.
+        # On ne le compte pas comme manquant — on le dit dans `current_debt_basis`.
+        ev = market_value + lt_debt + (current_debt or Decimal(0)) - cash
+        if ev <= 0:
+            out["ev_ebitda"] = _block(None, None, definition, status=UNDEFINED,
+                                      reason="non_positive_enterprise_value")
+        else:
+            out["ev_ebitda"] = _block(
+                _div(ev, ebitda), None, definition, status=COMPUTED,
+                enterprise_value=float(ev), ebitda=float(ebitda),
+                current_debt=float(current_debt) if current_debt is not None else None,
+                current_debt_basis=debt_basis, current_debt_reason=debt_reason,
+            )
+    return out
+
+
+def _quantile(sorted_values: list[float], q: float) -> float | None:
+    """Quantile par interpolation linéaire — la définition de `numpy.percentile`.
+
+    Écrite ici plutôt qu'importée : le module doit rester stdlib pur, et
+    `statistics.quantiles` n'expose pas la même méthode d'interpolation (elle
+    utilise `n+1`, ce qui décale les quartiles sur de petits échantillons —
+    exactement notre cas, dix à vingt points).
+    """
+    if not sorted_values:
+        return None
+    if len(sorted_values) == 1:
+        return sorted_values[0]
+    position = q * (len(sorted_values) - 1)
+    low = int(position)
+    high = min(low + 1, len(sorted_values) - 1)
+    weight = position - low
+    return sorted_values[low] * (1 - weight) + sorted_values[high] * weight
+
+
+def percentile_of(sorted_values: list[float], value: float | None) -> float | None:
+    """Rang du point courant dans sa propre distribution, en pourcentage.
+
+    Définition servie, parce qu'il en existe plusieurs : **part des valeurs
+    historiques inférieures ou égales**, bornes comprises. Un multiple courant
+    au-dessus de tout son historique sort à 100, au-dessous à 0. La
+    distribution n'inclut PAS le point courant : il est calculé au dernier
+    cours connu, elle est faite de clôtures d'exercice.
+    """
+    if value is None or not sorted_values:
+        return None
+    below = sum(1 for v in sorted_values if v <= value)
+    return round(100.0 * below / len(sorted_values), 1)
+
+
+def _distribution(history: list[dict[str, Any]], name: str,
+                  current: float | None) -> dict[str, Any]:
+    values = sorted(
+        row["multiples"][name]["value"]
+        for row in history
+        if row["multiples"][name]["value"] is not None
+    )
+    return {
+        "n": len(values),
+        "long_history": len(values) >= LONG_HISTORY_YEARS,
+        "min": values[0] if values else None,
+        "q1": _quantile(values, 0.25),
+        "median": _quantile(values, 0.5),
+        "q3": _quantile(values, 0.75),
+        "max": values[-1] if values else None,
+        "current_percentile": percentile_of(values, current),
+    }
+
+
+def compute_valuation_bands(
+    fundamentals: dict[str, Any], market: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Payload `/valuation-bands` : un multiple par exercice, plus sa distribution."""
+    series = _Series(fundamentals or {})
+    currency = (fundamentals or {}).get("currency")
+    market = normalise_market(market)
+    basis = price_basis(fundamentals, market)
+    cap_concept, cap_reason = share_count_concept(series)
+
+    years = sorted(
+        {
+            y
+            for name in ("net_income", "stockholders_equity", "operating_cash_flow",
+                         "operating_income")
+            for y in (series.values.get(name) or {})
+        },
+        reverse=True,
+    )
+
+    history: list[dict[str, Any]] = []
+    for year in years:
+        mv, reason = capitalisation(
+            series, year, cap_concept, market, currency,
+            at="fiscal_year_end", period_end=_period_end(series, year),
+        )
+        value = Decimal(str(mv["value"])) if mv else None
+        history.append({
+            "year": year,
+            "period_end": _period_end(series, year),
+            "market_value_of_equity": mv,
+            "market_value_reason": reason,
+            "multiples": _multiples_for(series, year, value, reason),
+        })
+
+    # Le point COURANT : les fondamentaux du dernier exercice disponible, au
+    # DERNIER cours connu. C'est la seule façon de répondre « cher
+    # aujourd'hui » sans prévision — on ne projette rien, on reprend le dernier
+    # chiffre publié.
+    current: dict[str, Any] = {"year": None, "market_value_of_equity": None,
+                               "reason": MARKET_NOT_LOADED, "multiples": {}}
+    if years:
+        spot, reason = capitalisation(
+            series, years[0], cap_concept, market, currency, at="latest"
+        )
+        value = Decimal(str(spot["value"])) if spot else None
+        current = {
+            "year": years[0],
+            "market_value_of_equity": spot,
+            "reason": reason,
+            "multiples": _multiples_for(series, years[0], value, reason),
+        }
+
+    bands = {
+        name: {
+            "definition": MULTIPLE_DEFINITIONS[name],
+            "current": (current["multiples"].get(name) or {}).get("value"),
+            "distribution": _distribution(
+                history, name, (current["multiples"].get(name) or {}).get("value")
+            ),
+        }
+        for name in MULTIPLE_DEFINITIONS
+    }
+
+    served = sum(1 for b in bands.values() if b["distribution"]["n"])
+    if not basis["usable"]:
+        status = UNDEFINED
+    elif served == len(bands):
+        status = COMPUTED
+    elif served:
+        status = PARTIAL
+    else:
+        status = MISSING_INPUTS
+
+    return {
+        "currency": currency,
+        "market_value_share_basis": cap_concept,
+        "market_value_share_basis_reason": cap_reason,
+        "price_basis": basis,
+        "market_data": public_market(market),
+        "status": status,
+        "as_of": (current.get("market_value_of_equity") or {}).get("price_date"),
+        "bands": bands,
+        "current": current,
+        "history": history,
+        "coverage": {
+            "years_served": len(history),
+            "years_min": min(years) if years else None,
+            "years_max": max(years) if years else None,
+            "inputs_used": [
+                "net_income", "stockholders_equity", "operating_cash_flow", "capex",
+                "operating_income", "depreciation_amortization", "long_term_debt",
+                "debt_current", "long_term_debt_current", "short_term_borrowings",
+                "cash_and_equivalents", SHARES_END,
+            ],
+            "inputs_missing": sorted(
+                name for name in (
+                    "net_income", "stockholders_equity", "operating_cash_flow", "capex",
+                    "operating_income", "depreciation_amortization", "long_term_debt",
+                    "cash_and_equivalents", SHARES_END,
+                ) if not series.has_any(name)
+            ),
+        },
+        "definitions": {
+            **MULTIPLE_DEFINITIONS,
+            "current_percentile": (
+                "part des clôtures d'exercice dont le multiple est inférieur ou "
+                "égal au multiple courant, en pourcentage"
+            ),
+            "source": FORMULA_DOC,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Bloc 3 — pairs et secteur
+# ---------------------------------------------------------------------------
+
+
+def current_multiples(
+    fundamentals: dict[str, Any], market: dict[str, Any] | None
+) -> dict[str, float | None]:
+    """Les quatre multiples COURANTS d'un émetteur, ou `null` chacun.
+
+    Utilisée pour la cible ET pour chaque pair : un pair dont la devise de
+    cotation diffère de sa devise de présentation, ou qui dépose un 20-F, rend
+    quatre `null` et n'entre dans aucune médiane.
+    """
+    series = _Series(fundamentals or {})
+    currency = (fundamentals or {}).get("currency")
+    market = normalise_market(market)
+    if not price_basis(fundamentals, market)["usable"]:
+        return {name: None for name in MULTIPLE_DEFINITIONS}
+    years = sorted(
+        {y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})},
+        reverse=True,
+    )
+    if not years:
+        return {name: None for name in MULTIPLE_DEFINITIONS}
+    cap_concept, _ = share_count_concept(series)
+    spot, reason = capitalisation(
+        series, years[0], cap_concept, market, currency, at="latest"
+    )
+    value = Decimal(str(spot["value"])) if spot else None
+    computed = _multiples_for(series, years[0], value, reason)
+    return {name: computed[name]["value"] for name in MULTIPLE_DEFINITIONS}
+
+
+def peer_comparison(
+    target: dict[str, float | None], peers: dict[str, dict[str, float | None]]
+) -> dict[str, Any]:
+    """Médiane des pairs par multiple, et prime ou décote de la cible en %.
+
+    La médiane est celle des pairs SEULS — la cible n'y entre pas, sinon elle
+    tirerait sa propre référence vers elle. Un multiple dont moins de trois
+    pairs sont calculables n'est pas servi : une « médiane » de deux points est
+    une moyenne déguisée.
+    """
+    out: dict[str, Any] = {}
+    for name in MULTIPLE_DEFINITIONS:
+        values = sorted(v for v in (p.get(name) for p in peers.values()) if v is not None)
+        used = [s for s, p in sorted(peers.items()) if p.get(name) is not None]
+        median = _quantile(values, 0.5) if len(values) >= 3 else None
+        own = target.get(name)
+        premium = None
+        if median is not None and own is not None and median > 0:
+            premium = round(100.0 * (own / median - 1.0), 1)
+        out[name] = {
+            "definition": MULTIPLE_DEFINITIONS[name],
+            "target": own,
+            "peer_median": median,
+            "peer_q1": _quantile(values, 0.25) if len(values) >= 3 else None,
+            "peer_q3": _quantile(values, 0.75) if len(values) >= 3 else None,
+            "peers_used": used,
+            "premium_pct": premium,
+            "reason": None if median is not None else "fewer_than_three_comparable_peers",
+        }
+    return out
+
+
+# Les métriques dont un percentile SECTORIEL est calculable depuis `frames`.
+# Toutes SANS PRIX, et ce n'est pas un choix de confort : `frames` rend un
+# concept XBRL pour toutes les sociétés d'une période et ne porte AUCUN cours
+# (ni aucun code SIC). Un percentile sectoriel de P/E demanderait une
+# capitalisation par société, donc ~5 000 séries de prix. Mesuré et refusé.
+SECTOR_METRIC_DEFINITIONS: dict[str, str] = {
+    "payout_ratio": "dividendes versés / résultat net",
+    "fcf_dividend_coverage": "(flux d'exploitation − capex) / dividendes versés",
+    "shares_change_pct": "variation du nombre d'actions d'un exercice à l'autre, en %",
+}
+
+
+def sector_comparison(
+    own: dict[str, float | None], distributions: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    """Position de l'émetteur dans la distribution SECTORIELLE de chaque métrique."""
+    out: dict[str, Any] = {}
+    for name, definition in SECTOR_METRIC_DEFINITIONS.items():
+        dist = distributions.get(name) or {}
+        values = dist.get("values") or []
+        value = own.get(name)
+        out[name] = {
+            "definition": definition,
+            "value": value,
+            "n": len(values),
+            "q1": _quantile(values, 0.25),
+            "median": _quantile(values, 0.5),
+            "q3": _quantile(values, 0.75),
+            "percentile": percentile_of(values, value) if len(values) >= 20 else None,
+            "reason": None if len(values) >= 20 else "fewer_than_twenty_sector_issuers",
+        }
+    return out

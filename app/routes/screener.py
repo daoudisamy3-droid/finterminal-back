@@ -156,6 +156,38 @@ DISCOVERY_LIST_COLUMNS = (
     DiscoveryMetrics.insider_window_end,
 )
 
+# Les colonnes de `/screener/insider-cluster-buys`, au niveau du MODULE et
+# non dans la fonction : c'est ce qui rend leur accord avec
+# `InsiderClusterItem` vérifiable par un test. La version précédente les
+# déclarait dans le corps de la route, et `market_cap_status` y manquait —
+# le modèle promettait donc un champ que la requête ne demandait pas.
+INSIDER_CLUSTER_COLUMNS = (
+    Universe.symbol,
+    Universe.name,
+    Universe.sector,
+    Universe.industry,
+    Universe.country,
+    Universe.mic,
+    DiscoveryMetrics.insider_buyers,
+    DiscoveryMetrics.insider_buy_transactions,
+    DiscoveryMetrics.insider_buy_value,
+    DiscoveryMetrics.insider_window_start,
+    DiscoveryMetrics.insider_window_end,
+    DiscoveryMetrics.insider_dataset,
+    DiscoveryMetrics.market_cap.label("market_cap_usd"),
+    # La RAISON de l'absence voyage avec le montant, ici comme dans
+    # `/screener`. Le modèle la déclarait sans que la requête la demande :
+    # la colonne sortait `null` sur TOUTES les lignes, y compris celles
+    # dont la capitalisation est servie. Un champ toujours nul promet une
+    # information qu'il ne porte pas, et se lit comme une donnée manquante
+    # au lieu d'un oubli de `select`.
+    DiscoveryMetrics.market_cap_status,
+    DiscoveryMetrics.price,
+    DiscoveryMetrics.piotroski,
+    FinancialMetrics.roe,
+)
+
+
 
 def _is_all(value: str | None) -> bool:
     """True si le paramètre neutralise explicitement son filtre."""
@@ -980,24 +1012,7 @@ async def insider_cluster_buys(
     # dont cinq dirigeants viennent d'acheter — exactement le titre que cette
     # famille existe pour rendre trouvable.
 
-    columns = (
-        Universe.symbol,
-        Universe.name,
-        Universe.sector,
-        Universe.industry,
-        Universe.country,
-        Universe.mic,
-        DiscoveryMetrics.insider_buyers,
-        DiscoveryMetrics.insider_buy_transactions,
-        DiscoveryMetrics.insider_buy_value,
-        DiscoveryMetrics.insider_window_start,
-        DiscoveryMetrics.insider_window_end,
-        DiscoveryMetrics.insider_dataset,
-        DiscoveryMetrics.market_cap.label("market_cap_usd"),
-        DiscoveryMetrics.price,
-        DiscoveryMetrics.piotroski,
-        FinancialMetrics.roe,
-    )
+    columns = INSIDER_CLUSTER_COLUMNS
 
     sort_column = {
         "insider_buyers": DiscoveryMetrics.insider_buyers,

@@ -484,3 +484,30 @@ def test_the_coverage_block_is_part_of_the_served_contract():
     from app.models.universe import ScreenerResponse
 
     assert "financial_filters" in ScreenerResponse.model_fields
+
+
+def test_every_field_the_insider_model_promises_is_actually_selected():
+    """Un champ déclaré et jamais demandé sort `null` sur TOUTES les lignes.
+
+    C'est le défaut que ce test ferme : `market_cap_status` était dans
+    `InsiderClusterItem` et absent du `select` de la route, donc servi vide
+    y compris pour les émetteurs dont la capitalisation, elle, était servie.
+    Un `null` uniforme ne se lit pas comme un oubli de requête — il se lit
+    comme une donnée que la source n'a pas, et envoie chercher la panne à
+    l'ingestion.
+
+    Le test compare les DEUX listes plutôt qu'un champ : le prochain champ
+    ajouté au modèle sans entrée dans les colonnes cassera ici, pas en
+    production.
+    """
+    from app.models.universe import InsiderClusterItem
+
+    served = {
+        getattr(column, "name", getattr(column, "key", None))
+        for column in route.INSIDER_CLUSTER_COLUMNS
+    }
+    promised = set(InsiderClusterItem.model_fields)
+    # `insider_window_*` et `insider_dataset` sont servis à la fois par ligne
+    # et en tête de réponse : la fenêtre borne le JEU, pas chaque titre.
+    assert promised <= served, f"promis mais jamais demandé : {sorted(promised - served)}"
+    assert "market_cap_status" in served

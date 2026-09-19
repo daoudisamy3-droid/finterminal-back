@@ -356,7 +356,60 @@ Ce qu'on lit dedans, et qu'aucun âge ne disait :
 `last_expected_run_at` de la veille. C'est le seul contrôle qui distingue « un
 service cron existe » de « un service cron s'est exécuté ».
 
-### e. Basculer `quarterly_bulk` sur Railway, si un jour on veut
+### e. Les trois pièges constatés en configurant vraiment les services (19/09)
+
+La procédure ci-dessus est juste ; ce qui manquait, ce sont les trois manières de
+la rater. Les trois ont été **lues dans les journaux Railway**, pas déduites.
+
+**1. La commande collée dans `Custom Build Command` au lieu de
+`Custom Start Command`.** Les deux champs sont voisins dans la même section
+**Deploy**. Le job tourne alors *pendant la construction de l'image*, là où
+**aucune variable de service n'existe** :
+
+```
+[INFO] python -m scripts.scheduled_refresh --job universe
+JOB universe | BASE INDISPONIBLE | DATABASE_URL absente
+Build Failed: ... "sh -c python -m scripts.scheduled_refresh --job universe" ... exit code: 3
+```
+
+Ce que l'incident apprend sur le point d'entrée : **il a fait son travail**. Il a
+refusé de travailler sans base et il est sorti en code 3, donc la construction a
+échoué *au lieu* de livrer un service qui tourne à vide. Le défaut était dans le
+champ ; le code l'a rendu visible.
+
+Ce champ **ne se vide pas par l'API** : `buildCommand: null` est reçu comme « ne
+rien changer » — la mutation répond `true` et la valeur reste. Une chaîne
+**vide** le neutralise, et n'ôte rien à l'installation des dépendances :
+`pip install -r requirements.txt` est une étape antérieure et distincte.
+
+**2. Les espaces de la commande perdus au collage.**
+
+```
+python -mscripts.scheduled_refresh--job discovery_market
+-> No module named scripts.scheduled_refresh--job
+```
+
+Le conteneur passe en **CRASHED**. Les deux espaces à relire sont `-m ` et
+` --job` ; rien dans l'interface ne les signale, la commande est un champ libre.
+
+**3. Les variables ne sont PAS héritées.** Le point 8 de **b** disait de
+« vérifier qu'elles sont héritées du projet » : **elles ne le sont pas.** Un
+service neuf naît avec ses seules variables `RAILWAY_*`, et un cron sans
+`DATABASE_URL` échoue proprement mais échoue. Chaque service cron porte donc les
+siennes, et la forme à saisir est la **référence**, jamais la valeur recopiée :
+
+| variable | valeur à saisir | requise par |
+|---|---|---|
+| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` | les quatre jobs |
+| `SEC_EDGAR_USER_AGENT` | `${{finterminal-back.SEC_EDGAR_USER_AGENT}}` | `discovery_market`, `thirteenf` |
+| `REDIS_URL` | `${{Redis.REDIS_URL}}` | aucun — facultatif, seul le cache en dépend |
+
+La référence n'est pas une commodité : elle **suit la rotation du mot de passe
+Postgres**, qu'un secret recopié dans quatre services ne suivrait pas. Et
+`universe` n'appelle pas la SEC — il lit un seul flux FinanceDatabase — donc lui
+donner un agent SEC serait un secret de plus pour rien.
+
+### f. Basculer `quarterly_bulk` sur Railway, si un jour on veut
 
 L'inconnue est la taille du disque éphémère. Pour la lever : créer le service
 comme en **b**, sans horaire, avec la commande

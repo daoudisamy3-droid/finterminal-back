@@ -983,15 +983,40 @@ def register(server: FastMCP) -> None:
 
         DEUX UNIVERS DANS UN SEUL OUTIL, ET C'EST MESURÉ. Les filtres
         CATÉGORIELS couvrent le monde : `country="all"` avec `mic="all"` rend
-        **102 268 lignes, 117 pays, 84 places** (Tokyo, Paris, Londres, São
-        Paulo…). Les bornes FINANCIÈRES ne couvrent que les déposants SEC : la
-        même requête avec `min_roe=15` rend **1 064 lignes, toutes cotées aux
-        États-Unis**, aucune à suffixe de place. `country` est le pays du
-        SIÈGE, pas celui de la cotation — `country="Japan"` plus `min_roe=15`
-        rend 9 lignes, et les neuf cotent à New York. Le bloc
+        **102 268 lignes, 117 pays, 84 codes de place pour 71 MIC** (Tokyo,
+        Paris, Londres, São Paulo…). Les bornes FINANCIÈRES ne couvrent que les
+        déposants SEC : la même requête avec `min_roe=15` rend **1 064 lignes,
+        toutes cotées aux États-Unis**, aucune à suffixe de place. `country` est
+        le pays du SIÈGE, pas celui de la cotation — `country="Japan"` plus
+        `min_roe=15` rend 9 lignes, et les neuf cotent à New York. Le bloc
         `financial_filters` de la réponse nomme les bornes appliquées et cet
         univers. Pour un ratio ou un score sur une cotation hors US, passer
         par `ticker_fundamentals_long` ou `ticker_quality`, qui y répondent.
+
+        COMBIEN LA BORNE A ÉCARTÉ FAUTE DE DONNÉE EST SERVI, et c'est le champ
+        à lire avant de conclure quoi que ce soit d'un total bas.
+        `financial_filters.rows_without_metrics_in_scope` compte les lignes du
+        périmètre catégoriel qui n'ont AUCUNE ligne de métrique — donc celles
+        auxquelles la borne n'a rien pu appliquer, par opposition à celles qui
+        ont été mesurées puis écartées. Mesuré le 2026-09-19 :
+        `country="Japan"` avec `mic="all"` compte 5 617 lignes vivantes dont
+        **5 586 sans aucune métrique, soit 99,4 %** ; `min_piotroski=7` y rend
+        0 et `min_roe=15` y rend 9. Sans ce nombre, les deux se lisent « le
+        critère est rare au Japon », ce qui est FAUX : la question n'a pas pu
+        être posée. Le champ vaut `null`, et jamais `0`, quand aucune borne
+        n'est active — zéro affirmerait qu'aucune ligne n'est sans métrique,
+        alors que 2 032 des 7 309 lignes du périmètre par défaut le sont.
+
+        `exchange` ET `mic` DÉSIGNENT LA MÊME CHOSE, une place, et ce sont deux
+        colonnes : 84 codes `exchange` pour 71 MIC, plus 347 lignes qui portent
+        un code sans MIC. La relation est fonctionnelle dans ce sens — aucun
+        code ne porte deux MIC — mais pas dans l'autre : `XLON` porte `LSE`
+        (3 391 lignes) ET `IOB` (786), d'où deux nombres qu'on lit souvent l'un
+        pour l'autre. Un `exchange` explicite LÈVE le défaut de places
+        américaines, au même titre qu'un `mic` explicite : `exchange="LSE"`
+        rendait 0 tant qu'il ne le levait pas, et 77 des 84 codes étaient dans
+        ce cas. Le défaut `country="United States"` reste, lui — pour tout
+        Londres, `exchange="LSE"` AVEC `country="all"`.
 
         UN FILTRE FINANCIER ACTIF EXCLUT LES ÉMETTEURS SANS LA MÉTRIQUE, par
         construction : en SQL, `roe > 15` ne matche jamais `NULL` — trois

@@ -264,6 +264,46 @@ def test_the_screener_points_at_its_options_tool(tools: dict):
     assert "screener_options" in tools["screener"].description
 
 
+def test_the_screener_says_HOW_MANY_rows_the_bound_could_not_evaluate(tools: dict):
+    """Dire qu'une absence arrive sans dire à quel point laisse conclure à l'envers.
+
+    La description annonçait l'univers restreint aux déposants SEC. Elle ne
+    donnait aucun ordre de grandeur, donc un agent qui lit `total: 0` sur
+    `country="Japan"` + `min_piotroski=7` conclut « aucune société japonaise ne
+    franchit ce seuil ». Mesuré le 2026-09-19 : 5 586 des 5 617 lignes
+    japonaises vivantes n'ont AUCUNE métrique — 99,4 % — et le total de 0 ne
+    dit rien du marché japonais.
+
+    Le champ est nommé dans la description parce qu'un agent ne devine pas
+    qu'un chiffre existe : une description est une garantie, pas de la
+    documentation.
+    """
+    description = tools["screener"].description
+
+    assert "rows_without_metrics_in_scope" in description
+    assert "99,4 %" in description
+    # Et `null` ≠ `0` est dit, sans quoi un agent lirait un `null` comme un zéro.
+    assert "`null`, et jamais `0`" in description
+
+
+def test_the_screener_description_stops_confusing_the_two_venue_columns(tools: dict):
+    """« 84 places » était faux : 84 codes `exchange` pour 71 MIC.
+
+    Les deux colonnes ont déjà été confondues deux fois dans ce dépôt, dont une
+    fois dans le constat même du défaut `exchange=LSE` — qui attribuait à
+    `exchange = 'LSE'` les 4 177 lignes de `mic = 'XLON'`, alors que le code en
+    porte 3 391 et que les 786 autres sont `IOB`. Une description qui compte des
+    « places » sans dire laquelle des deux colonnes elle compte reconduit la
+    confusion chez l'appelant.
+    """
+    description = tools["screener"].description
+
+    assert "84 codes de place pour 71 MIC" in description
+    assert "84 places" not in description
+    # Et le comportement corrigé est dit : `exchange` lève le défaut de place.
+    assert "exchange" in description and "LÈVE le défaut" in description
+
+
 # --- Les enveloppes, qui ne sont PAS celle des tickers -----------------------
 
 

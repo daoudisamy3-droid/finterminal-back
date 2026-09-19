@@ -105,57 +105,113 @@ ailleurs. À rouvrir au premier symptôme.
 **Où** : `universe.delisted`, alimentée par `scripts/refresh_universe.py`.
 **Constaté le** : 2026-09-19, en mesurant le taux de réussite du chemin
 fondamentaux hors US (`docs/phase0/screener-hors-us.md` §2.4).
+**PRÉCISÉ le 2026-09-19** par `docs/phase0/screener-couverture-places.md` §4 :
+origine tranchée, ampleur chiffrée, et une règle de correction **écartée sur
+mesure**. Reste ouvert.
 
-Sur un tirage aléatoire de 135 symboles hors US **filtré sur `not delisted`**,
-plusieurs lignes sortent en 404 chez Yahoo parce que le titre n'existe plus :
+`RPS.L` (RPS Group, racheté par Tetra Tech en 2023) est `delisted = false`, et
+`XLNX` (Xilinx, racheté par AMD, radié en février 2022) aussi — **une ligne du
+NASDAQ, donc le défaut n'est pas hors US.**
 
-| symbole | ce qu'il est devenu |
-|---|---|
-| `RPS.L` | RPS Group, racheté par Tetra Tech en 2023 |
-| `ENGI.MI` | ligne milanaise disparue |
-| `3390.T` | ligne tokyoïte disparue |
-| `005390.KS` | ligne séoulienne disparue |
+**Ce qui est désormais tranché, et qui ne l'était pas :**
 
-**Le compteur de 10 403 lignes radiées est donc un plancher**, et le filtre
-`not delisted` ne protège pas de ce qu'il promet. Conséquence directe : toute
-mesure de couverture faite sur `not delisted` sous-estime le taux de réussite
-d'une source externe, puisqu'elle lui demande des titres morts.
+1. **L'origine est l'AMONT.** Trois fichiers de `JerBouma/FinanceDatabase`
+   comparés ligne à ligne à la base : **zéro désaccord sur 11 623 symboles
+   communs**. `_as_bool` est fidèle, l'ingestion ne perd rien, `RPS.L` est
+   `False` chez FinanceDatabase.
+2. **L'ampleur** (deux graines `setseed`, 30 lignes par strate et par graine,
+   578 appels Yahoo) : **18,3 %** des lignes vivantes de XNYS+XNAS
+   (IC 95 % [10,6 % ; 29,9 %], soit ~1 580 lignes) et **25,0 %** de XLON hors
+   lignes internationales (IC [15,8 % ; 37,2 %], ~402 lignes) n'ont **aucune**
+   série de prix. Dans l'autre sens, 3,3 % et 5,0 % des lignes radiées cotent
+   encore sous leur symbole.
+3. **La carte de la confiance** : la part de lignes radiées va de **32,4 % sur
+   `XNAS`** à **0,1 % sur `XSHE` et `XSHG`**. La source suit les places
+   anglo-saxonnes et ne suit quasiment pas la Chine continentale.
 
-**Ce qui manque pour décider** : le volume. Un échantillon de 135 symboles montre
-que le défaut existe ; il ne dit pas combien de lignes sont concernées. Le
-mesurer demande de confronter l'univers entier à une source de cotation, donc
-exactement l'appel en masse que cette Phase 0 a renoncé à émettre.
+**Ce qui manque pour décider n'est plus le volume : c'est une source de
+radiation qui ne soit pas un prix.** Les deux signaux disponibles sont
+confondus, et c'est ça le vrai obstacle :
 
-**Non tranché.** Le correctif est dans `refresh_universe.py`, pas dans un
-consommateur : une ligne radiée doit être marquée à l'ingestion, sinon chaque
-appelant réinvente sa propre garde.
+- **« cote encore » n'est pas une preuve** — c'est une réattribution de symbole.
+  `LB` porte « L Brands, Inc. » et ce qui cote sous `LB` est **LandBridge** ;
+  `VG` porte « Vonage » et ce qui cote est **Venture Global**. Même défaut que
+  `GORO` chez FINRA. La règle « cote encore ⇒ le drapeau est faux » produirait
+  des **titres vivants marqués radiés**, c'est-à-dire le pire des deux sens ;
+- **« aucune clôture » est binaire** — zéro ligne, sur 120, rend une dernière
+  clôture de plus de deux ans. Le signal confond de vraies radiations (Meggitt,
+  Sanne, Leaf Group, Raven Property) et des instruments qui ne sont pas des
+  actions ordinaires (obligations, bons, préférentielles, units de SPAC) ;
+- **aucune contradiction interne n'est disponible** : **zéro** des 10 403 lignes
+  radiées a une ligne dans `discovery_metrics`, la seule table à porter un prix
+  daté.
 
-**Où sont les mesures** : `docs/phase0/screener-hors-us.md` §2.4.
+**Non tranché, et le champ est laissé tel quel à dessein.** Le correctif est
+dans `refresh_universe.py`, pas dans un consommateur.
+
+**Où sont les mesures** : `docs/phase0/screener-couverture-places.md` §4 et
+`docs/phase0/screener-hors-us.md` §2.4.
 
 ---
 
-## 4. `exchange=LSE` seul rend zéro au screener
+## 4. `universe` ne se purge jamais : elle cumule au lieu de refléter
 
-**Où** : `app/routes/screener.py`, interaction entre le défaut `mic` et le
-paramètre `exchange`.
-**Constaté le** : 2026-09-18 (`docs/non-us-coverage.md`, point ouvert n° 6),
-**toujours ouvert** au 2026-09-19.
+**Où** : `scripts/refresh_universe.py`, `upsert_rows` / `build_upsert`.
+**Constaté le** : 2026-09-19, en instruisant l'entrée 3
+(`docs/phase0/screener-couverture-places.md` §4.2).
 
-Sans `mic` explicite, le screener borne à la liste blanche des places
-américaines (`WHITELIST_MIC_US`). `exchange` **ne lève pas** ce défaut :
-`exchange=LSE&country=all` rend donc **0**, alors que 4 177 lignes de l'univers
-portent `exchange = 'LSE'`.
+`TWTR` est **absent** de `NMS.csv` amont et **présent** en base avec
+`delisted = true`. L'upsert est `ON CONFLICT (symbol) DO UPDATE` et ne supprime
+rien : une ligne retirée du dataset reste en base **indéfiniment, figée sur sa
+dernière valeur connue**.
 
-**Pourquoi ça compte plus qu'il n'y paraît** : c'est le premier geste d'un
-utilisateur qui cherche Londres, et le zéro se lit « il n'y a rien », pas
-« votre filtre a été écrasé par un défaut ». C'est le même défaut de lecture que
-le zéro des bornes financières, que la PR #117 a corrigé en le NOMMANT — sauf
-qu'ici il n'est pas nommé du tout.
+`universe` n'est donc pas un miroir du dataset amont, c'est son **cumul**. Une
+ligne peut y être fausse sans que l'amont soit fautif, simplement parce que
+l'amont ne la porte plus — et c'est un mode de défaillance de plus pour
+l'entrée 3, indépendant de la qualité de la source.
 
-**Ce qui manque pour décider** : l'arbitrage. Trois sorties possibles, aucune
-mesurée — faire lever le défaut `mic` par `exchange` comme `q` le fait déjà,
-refuser la combinaison en 422, ou la servir en nommant le défaut appliqué. La
-première est la plus proche de ce que `q` fait déjà, donc la moins surprenante.
+Constat voisin, mesuré au passage : `NMS.csv` compte 7 058 lignes et la base
+7 043 sous `exchange = 'NMS'`. Les 15 manquants ont été réclamés par un fichier
+alphabétiquement antérieur — `build_rows` garde la première occurrence et
+journalise le rejet — donc leur `exchange` est celui de l'autre place.
 
-**Où sont les mesures** : `docs/phase0/non-us-coverage.md` §7.2 (`exchange=LSE`
-rend 0) et `docs/phase0/screener-hors-us.md` §1.5 (les 4 177 lignes de XLON).
+**Ce qui manque pour décider** : l'arbitrage, et il n'est pas évident.
+Supprimer les lignes absentes de l'amont perdrait les symboles qui ont
+simplement changé de fichier (les 15 ci-dessus en sont la preuve vivante). Les
+marquer radiées serait **inventer un verdict** à partir d'une absence, ce que la
+doctrine interdit. Une troisième voie — une colonne « vu au dernier run » —
+demanderait un `ALTER TABLE` manuel, `create_all` n'émettant que du `CREATE`
+conditionnel.
+
+**Non tranché.**
+
+**Où sont les mesures** : `docs/phase0/screener-couverture-places.md` §4.2.
+
+---
+
+## ~~5. `exchange=LSE` seul rend zéro au screener~~ — TRANCHÉ le 2026-09-19
+
+**Corrigé** par `fix/screener-couverture-et-places`. Décision :
+`docs/screener-couverture-et-places.md` §3, mesures :
+`docs/phase0/screener-couverture-places.md` §1. Ferme aussi le point ouvert
+n° 6 de `docs/non-us-coverage.md`.
+
+La cause n'était aucune des trois hypothèses avancées : **un défaut de PLACE
+survivait à une désignation de PLACE.** Un `exchange` explicite lève désormais
+le défaut de liste blanche US, exactement comme un `mic` explicite lève le sien —
+la relation `exchange → mic` étant fonctionnelle (aucun des 84 codes ne porte
+deux MIC), la levée ne peut qu'ajouter des lignes aux codes non US et ne peut
+rien changer aux codes US.
+
+`exchange=LSE` passe de 0 à **533**, `&country=all` à **2 697**. Ce n'était pas
+le cas de Londres : **77 des 84 codes** rendaient zéro, soit **92 236 lignes
+vivantes** inatteignables.
+
+Deux chiffres à ne plus confondre, et l'entrée précédente les confondait :
+`exchange = 'LSE'` fait **3 391** lignes, `mic = 'XLON'` en fait **4 177** — les
+786 de différence sont `IOB`.
+
+**Reste ouvert, volontairement** : le défaut `country=United States` n'est pas
+levé par `exchange`, donc `exchange=LSE` rend les 533 lignes de siège américain
+et pas les 2 697 de la place. C'est exactement ce que rend déjà `mic=XLON` ; le
+changer demanderait de changer aussi `mic`, donc un contrat déjà servi.

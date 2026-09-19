@@ -811,6 +811,13 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     `universe` est passé de 90 à 100 avec la planification trimestrielle : un
     trimestre calendaire va jusqu'à 92 jours, donc un seuil de 90 aurait crié
     la veille de chaque exécution normale.
+
+    `cvm_financial_metrics` est le sixième, et le plus long : son job est
+    SEMESTRIEL (`0 3 1 6,12 *`), soit 183 jours entre deux passages, parce que
+    la CVM remplit un millésime pendant sa saison de dépôt et ne le republie
+    pas au fil de l'eau — 86,1 % des dépôts de l'exercice 2024 reçus fin mars,
+    95,3 % fin mai. 200 laisse 17 jours de marge pour un run raté rattrapé au
+    tour suivant.
     """
     t = config.FRESHNESS_MAX_AGE_DAYS
     assert t["discovery_metrics_market"] == 4
@@ -818,7 +825,11 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     assert t["financial_metrics"] == 120
     assert t["thirteenf_breadth"] > t["financial_metrics"]
     assert t["universe"] == 100
-    assert len(set(t.values())) == 5
+    assert t["cvm_financial_metrics"] == 200
+    # Le plus long de tous : c'est le seul jeu dont la source publie une fois
+    # par an, et le seul job semestriel de la grille.
+    assert t["cvm_financial_metrics"] == max(t.values())
+    assert len(set(t.values())) == 6
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -837,7 +848,14 @@ def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
 def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
     """`transactions` n'y est pas : c'est la seule table NON reconstructible du
     dépôt, elle n'a pas de `snapshot_date`, et une transaction ancienne n'est
-    pas une transaction périmée."""
+    pas une transaction périmée.
+
+    `cvm_financial_metrics` y entre EN MÊME TEMPS que la table qu'elle date, et
+    pas après : un jeu peuplé dont l'âge n'est lisible nulle part est une panne
+    qui attend son heure. Le cas s'est déjà produit une fois —
+    `discovery_metrics_market`, la donnée la plus périssable du dépôt, a vécu un
+    chantier entier sans âge lisible.
+    """
     from app.routes.health import _FRESHNESS_SOURCES
 
     assert set(_FRESHNESS_SOURCES) == set(config.FRESHNESS_MAX_AGE_DAYS)
@@ -847,6 +865,7 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         "financial_metrics",
         "analyst_estimates_capture",
         "discovery_metrics_market",
+        "cvm_financial_metrics",
     }
 
 

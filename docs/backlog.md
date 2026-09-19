@@ -130,7 +130,27 @@ exactement l'appel en masse que cette Phase 0 a renoncé à émettre.
 consommateur : une ligne radiée doit être marquée à l'ingestion, sinon chaque
 appelant réinvente sa propre garde.
 
-**Où sont les mesures** : `docs/phase0/screener-hors-us.md` §2.4.
+### Le défaut joue aussi DANS L'AUTRE SENS, et là il est chiffré
+
+Mesuré le 2026-09-19 en appariant les déposants de la CVM brésilienne à
+`universe` (`docs/phase0/cvm-bresil.md` §6.4) : **96 sociétés cotées à B3 et
+déposantes à la CVM sont totalement ABSENTES de `universe`** — Azul, Americanas,
+Grupo Casas Bahia, Allos, Auren, Azzas 2154, Brava Energia, Brisanet… et **1 de
+plus y est marquée radiée à tort**.
+
+Ce n'est plus seulement « des lignes mortes déclarées vivantes », c'est aussi
+« des lignes vivantes absentes ». Et cette moitié-là **est** chiffrée, parce que
+l'appariement s'est fait contre un registre officiel complet (B3 + CVM) et non
+contre une source de cotation à interroger titre par titre.
+
+**Conséquence immédiate et gratuite** : un `refresh_universe` à jour ferait
+passer la couverture de `cvm_financial_metrics` de **251 à ~347 émetteurs**,
+sans une seule requête de plus vers la CVM. C'est le levier le moins cher
+identifié sur ce périmètre.
+
+**Où sont les mesures** : `docs/phase0/screener-hors-us.md` §2.4 (le sens
+« mortes déclarées vivantes ») et `docs/phase0/cvm-bresil.md` §6.4 (le sens
+« vivantes absentes », chiffré).
 
 ---
 

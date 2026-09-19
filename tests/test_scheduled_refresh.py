@@ -787,3 +787,128 @@ def test_a_table_added_to_the_grid_must_declare_a_snapshot_column():
     from app.routes.health import _FRESHNESS_SOURCES
 
     assert set(sr._SNAPSHOT_COLUMNS) == set(_FRESHNESS_SOURCES)
+# ---------------------------------------------------------------------------
+# Le surveillant : `python -m scripts.check_schedules`
+# ---------------------------------------------------------------------------
+
+
+def _watchdog_payload(**entries: Any) -> dict[str, Any]:
+    """Un bloc `freshness` minimal, une entrée par jeu nommé."""
+    return dict(entries)
+
+
+def _entry(
+    *,
+    observed: bool | None = True,
+    stale: bool = False,
+    age: int = 1,
+    cap: int = 4,
+    mode: str = "scheduled",
+    started: str | None = "2026-09-19T00:00:00+00:00",
+    reason: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "age_days": age,
+        "max_age_days": cap,
+        "stale": stale,
+        "unavailable_reason": reason,
+        "schedule": {
+            "mode": mode,
+            "expected_run_observed": observed,
+            "last_expected_run_at": "2026-09-18T23:00:00+00:00",
+            "last_run": {"started_at": started} if started else None,
+        },
+    }
+
+
+def _run_watchdog(payload: dict[str, Any], argv: list[str] | None = None) -> int:
+    """Lance le surveillant sur un bloc `freshness` fourni."""
+    import scripts.check_schedules as watchdog
+
+    async def fake_freshness() -> dict[str, Any]:
+        return payload
+
+    original = watchdog._freshness
+    watchdog._freshness = fake_freshness
+    try:
+        return watchdog.main(argv or [])
+    finally:
+        watchdog._freshness = original
+
+
+def test_a_MISSED_run_wakes_the_watchdog_even_when_the_data_is_still_FRESH():
+    """L'incident du 2026-09-18, exactement. Le cron échouait, `stale` valait
+    `false` et l'âge disait 1 jour sous un seuil de 4 : la donnée n'était pas
+    encore vieille, et c'est PRÉCISÉMENT pourquoi personne n'a rien vu. Un
+    surveillant qui n'écouterait que la péremption arriverait trois jours trop
+    tard."""
+    code = _run_watchdog(
+        _watchdog_payload(
+            discovery_metrics_market=_entry(observed=False, stale=False, age=1, started=None)
+        )
+    )
+    assert code == 1
+
+
+def test_a_STALE_dataset_wakes_it_too_even_when_the_cron_did_run():
+    """L'autre moitié des pannes : le cron s'exécute et la donnée vieillit quand
+    même (source muette, job manuel oublié). Ne garder que le passage manqué
+    laisserait celle-là passer."""
+    code = _run_watchdog(
+        _watchdog_payload(
+            financial_metrics=_entry(observed=True, stale=True, age=130, cap=120)
+        )
+    )
+    assert code == 1
+
+
+def test_an_UNDECIDABLE_state_does_NOT_wake_it():
+    """`null` veut dire « la journalisation a commencé après l'heure attendue » :
+    l'état normal du premier jour de service. Sortir en non nul là-dessus
+    apprendrait à ignorer ce script, ce qui coûterait la panne suivante — la
+    même raison qui fait sortir « rien à faire » en 0 côté planificateur."""
+    code = _run_watchdog(
+        _watchdog_payload(
+            analyst_estimates_capture=_entry(observed=None, started=None)
+        )
+    )
+    assert code == 0
+
+
+def test_a_manual_dataset_is_never_reproached_for_having_no_cron():
+    """`financial_metrics` est en mode manuel et l'assume (1,4 Go téléchargés).
+    Lui reprocher un passage manqué serait accuser une planification qui
+    n'existe pas et que la doctrine nomme."""
+    code = _run_watchdog(
+        _watchdog_payload(
+            financial_metrics=_entry(observed=None, mode="manual", age=1, cap=120)
+        )
+    )
+    assert code == 0
+
+
+def test_an_unreachable_database_is_NOT_reported_as_a_missed_run():
+    """Deux pannes différentes, deux codes différents : 3 pour l'infrastructure,
+    1 pour un cron. Les confondre enverrait chercher la panne au mauvais
+    endroit — et `_freshness` ne lève jamais, donc rien d'autre ne distingue les
+    deux."""
+    dead = {
+        name: {
+            "age_days": None,
+            "max_age_days": None,
+            "stale": None,
+            "unavailable_reason": "database_unreachable",
+            "schedule": {"mode": "scheduled", "expected_run_observed": None},
+        }
+        for name in ("universe", "thirteenf_breadth")
+    }
+    assert _run_watchdog(dead) == 3
+
+
+def test_the_watchdog_reads_the_SAME_function_that_health_serves():
+    """Le lien qui garantit qu'il n'y aura jamais deux avis sur le même état.
+    Si quelqu'un réimplémente la lecture dans le script, ce test tombe."""
+    import app.routes.health as health_module
+    import scripts.check_schedules as watchdog
+
+    assert watchdog._freshness is health_module._freshness

@@ -472,8 +472,69 @@ et quelqu'un finit par « réparer » ce qui était une décision.**
 - **Aucun `railway.json`** : voir §6 pour la raison, qui est une contrainte de
   la plateforme et non un choix.
 - **La taille du disque éphémère Railway n'est pas mesurée** — c'est la seule
-  inconnue qui décide d'un job, et la procédure pour la lever est en §6.e.
+  inconnue qui décide d'un job, et la procédure pour la lever est en §6.f.
 - **Le comportement de Railway sur deux occurrences qui se chevauchent n'est
   toujours pas connu** (question déjà ouverte dans
   `docs/phase0/estimates_snapshot_phase0.md` §10.3). Le verrou consultatif la
   neutralise côté application ; on ne sait pas si la plateforme la pose.
+
+## 9. Le surveillant — un passage manqué doit RÉVEILLER
+
+`python -m scripts.check_schedules`, porté par un cinquième service cron
+(`cron-watchdog`, `0 6 * * *`), après les deux jobs quotidiens de 22:00 et 23:00.
+
+**Ce qui manquait n'était pas l'information, c'était le lecteur.** Depuis §6.d,
+`/health` sait dire qu'un passage attendu n'a pas eu lieu. Mais il faut ouvrir la
+page pour le voir, donc y penser, donc soupçonner la panne avant de la
+constater — et la panne du 2026-09-18 s'est justement présentée comme un
+portefeuille en bonne santé : `stale: false`, âge de 1 jour sous un seuil de 4.
+
+Le surveillant **sort en code non nul** quand il trouve quelque chose. Le service
+Railway passe alors au rouge, qui est le signal que l'utilisateur regarde déjà —
+c'est lui qui a repéré « last run failed » sans qu'on le lui demande.
+
+### Il ne réimplémente rien, et un test le verrouille
+
+Il appelle `app.routes.health._freshness()`, donc **exactement** ce que sert
+`/health`. Recalculer l'état ici produirait un second avis, et deux avis sur la
+même question divergent tôt ou tard sans que rien ne le dise. Importer une
+fonction privée est le prix de cette garantie ;
+`test_the_watchdog_reads_the_SAME_function_that_health_serves` tombe si quelqu'un
+réécrit la lecture dans le script.
+
+### Deux motifs d'alerte, et ils ne disent pas la même chose
+
+| motif | quand | pourquoi les deux |
+|---|---|---|
+| **passage manqué** | `expected_run_observed` vaut `false` | signal **précoce** : il prévient AVANT que la donnée vieillisse — le cas du 18/09, où la donnée était encore fraîche |
+| **jeu périmé** | `stale` vaut `true` | signal **tardif**, mais vrai même quand la cause n'est pas un cron : source muette, job manuel oublié |
+
+Les fondre perdrait la précocité du premier ; n'en garder qu'un laisserait passer
+l'autre moitié des pannes.
+
+### Codes de sortie, et pourquoi `null` sort en 0
+
+| code | sens |
+|---|---|
+| **0** | rien à signaler, OU rien de décidable |
+| **1** | au moins un passage manqué, ou au moins un jeu périmé |
+| **3** | base indisponible |
+
+**3 et pas 1 quand la base est morte** : deux pannes différentes, et les
+confondre enverrait chercher la cause au mauvais endroit. `_freshness` ne lève
+jamais, donc rien d'autre ne les distingue.
+
+**`null` sort en 0**, et c'est la même règle que le « rien à faire » du
+planificateur : un `null` veut dire « la journalisation a commencé après l'heure
+attendue », l'état normal du premier jour de service. Crier dessus apprendrait à
+ignorer ce script, ce qui coûterait la panne suivante. Il est quand même compté
+et affiché — un `null` qui durerait des semaines est un signal qu'on lit, pas une
+alarme qu'on subit.
+
+### Ce qu'il ne sait pas faire, et ça se dit
+
+**Si lui-même ne tourne pas, personne ne le saura.** Un surveillant du
+surveillant n'existe pas et la régression est infinie. Le seul garde-fou réel est
+qu'il porte le même cron, la même journalisation et le même écran que les quatre
+autres services : son silence se lit au même endroit que le leur.
+

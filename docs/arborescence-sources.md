@@ -10,7 +10,7 @@ Légende : **P1** fort intérêt et coût faible, à faire d’abord ; **P2** en
 
 ## Livré en production
 
-Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à **73** outils, relus dans le code et non recopiés.
+Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (34 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à **73** outils, relus dans le code et non recopiés.
 
 | PR | Livraison | Ce que ça couvre |
 |---|---|---|
@@ -43,10 +43,17 @@ Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (rout
 | front #60 | Découverte : secteurs, valorisation du marché, recherche par nom | Screener à huit filtres, achats groupés d’initiés, deux onglets Marchés, et une barre de recherche qui trouve enfin AIXA |
 | back #119 | Les trois manières de rater la configuration Railway | Champ build au lieu de start, espaces perdus au collage, variables non héritées — les trois lus dans les journaux, pas déduits |
 | back #120 | Un passage de cron manqué se voit enfin | `/health` rapproche l’heure attendue et l’exécution constatée, au lieu de laisser deux champs à comparer à l’œil |
+| back #122 | Un passage manqué RÉVEILLE, au lieu d’attendre qu’on regarde | Cinquième service cron : il lit ce que sert `/health` et sort en code non nul, donc le service passe au rouge — le canal dont on a la preuve qu’il est lu |
+| front #61 | Fondamentaux et qualité hors US, à l’écran | 31 cotations locales sur 31, 8 familles de scores sur 9, et les cinq familles fermées disent une raison qui n’invoque plus la SEC |
+| back #123 | Les pairs choisis par la TAILLE, plus par l’alphabet | KO comparé à Pepsi, Monster et Keurig au lieu d’Allied Motion ; l’ordre alphabétique servait un pair 1 000 fois plus petit pour 7,5 % des émetteurs |
+| front #62 | La sélection des pairs s’explique | Quatre régimes : bande vide (AAPL n’a aucun comparable, le plus proche pèse 5,3 %), bande étroite, liste plafonnée, ordre historique nommé |
+| back #124 | Servir le CIK qui publie les comptes, et le PROUVER par les chiffres | XOM sert 31 concepts sur 2006-2025 ; 531 tickers sur 534 restent en refus nommé, parce qu’un mauvais CIK rend les comptes d’une AUTRE société |
 
-**État au 2026-09-19 : 62 livrés, 8 livrés en partie, 68 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
-Soit **43 % de l’arborescence livrée** (62 sur 144, les écartés étant hors total : une décision prise n’est pas un retard).
-Tests du back 1 501 → 2 498, outils MCP 46 → 73, routes du back → 86, onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 16 scripts, refresh automatiques 1 non confirmé → 4 prouvés en exécution.
+**État au 2026-09-19 (deuxième relecture du jour) : 63 livrés, 7 livrés en partie, 68 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
+Soit **44 % de l’arborescence livrée** (63 sur 144, les écartés étant hors total : une décision prise n’est pas un retard).
+Tests du back 1 501 → 2 562, outils MCP 46 → 73 (inchangé par les cinq dernières livraisons), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
+
+**La barre bouge peu alors que six livraisons sont tombées le 19/09, et c’est normal** : elles ont surtout corrigé des chiffres FAUX, pas ajouté des fonctions. Une prime de +3 816 % remplacée par un vide qui s’explique, un cron mort rendu audible, XOM qui repasse de « aucune donnée » à 31 concepts sur vingt ans — rien de tout cela n’est une case de l’arborescence. L’avancement compte des ajouts ; il ne compte pas la justesse.
 
 ### Livrés
 
@@ -56,7 +63,7 @@ Tests du back 1 501 → 2 498, outils MCP 46 → 73, routes du back → 86, ongl
 | FMP sorti de la tête des chaînes, cache négatif sur les refus | Socle technique | back #111 |
 | Libellés corrigés : « DXY » → « Dollar large (Fed) », BCE MRR → DFR | Socle technique | back #99 + front #54 |
 | Repli prix quotidien TwelveData time_series | Socle technique | back #111 |
-| Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Socle technique | back #111 + #116 · 4 crons Railway |
+| Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Socle technique | back #111 + #116 + #122 · 5 crons Railway |
 | Nettoyage : twelvedata.get_news, 9 méthodes mortes | Socle technique | back #111 |
 | Bandeau d’alertes de dépôt : NT 10-K/Q, 10-K/A, 8-K 4.02, 4.01, 5.02, 1.05 | Fiche ticker › Vue d’ensemble | back #108 |
 | Drawdown maximal, graphique « underwater », durée de récupération | Fiche ticker › Prix & Graphique | back #102 + front #56 |
@@ -106,6 +113,7 @@ Tests du back 1 501 → 2 498, outils MCP 46 → 73, routes du back → 86, ongl
 | Dates de publication officielles (CPI, emploi, PIB…) | Macro › Calendrier macro | back #105 + front #57 |
 | Un outil par nouvelle route, mêmes règles (lecture seule, 200 Ko) | Agent MCP | back #100 à #107 |
 | Indicateurs dérivés : drawdown, bêta, force relative, VaR | Agent MCP | back #102 |
+| Comptes IFRS des émetteurs étrangers (ifrs-full) | Fiche ticker › Fondamentaux | back #101 + #117 + front #61 |
 | Capitalisation en montant et dette / capitalisation | Screener | back #113 + front #60 |
 | Scores Piotroski et Altman en filtre | Screener | back #113 + front #60 |
 | Achats groupés d’initiés sur tout le marché | Screener | back #113 + front #60 |
@@ -124,7 +132,6 @@ Tests du back 1 501 → 2 498, outils MCP 46 → 73, routes du back → 86, ongl
 - **VaR et CVaR du portefeuille** (back #102 + front #56, Portefeuille › Portefeuille) — Mêmes seuils d’observations : servis dès que l’historique suffit.
 - **Rapport hebdomadaire pétrole, perspectives à court terme** (back #107 + front #58, Macro › Énergie & commerce mondial) — Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA.
 - **Classement SIC et Fama-French** (back #113, Screener) — La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.
-- **Comptes IFRS des émetteurs étrangers (ifrs-full)** (back #101 + #117, Fiche ticker › Fondamentaux) — Servis par la SEC pour les déposants, et désormais SANS la SEC pour les 31 cotations locales testées. Le front n’affiche pas encore ce second chemin.
 
 ## À faire
 
@@ -219,20 +226,22 @@ Tests du back 1 501 → 2 498, outils MCP 46 → 73, routes du back → 86, ongl
 
 ### Constaté pendant les livraisons, hors arborescence
 
-- **Affichage hors US : le back est livré, le front attend** — back #117 sert les fondamentaux et 8 familles de scores sur 31 cotations locales sur 31. Le front n’en montre rien : 10 fichiers modifiés dorment dans un chantier à l’arrêt (`wt-front-intl`). C’est le plus gros écart entre ce qui est calculé et ce qui est visible.
-- **Fonds de roulement et conversion de devises** — 7 fichiers modifiés non commités (`wt-wc`). Le besoin en fonds de roulement du DCF attend les dettes fournisseurs, arrivées avec back #115 ; la conversion de devise reste une décision non tranchée (quel taux pour un exercice clos).
-- **Vérification quotidienne des crons** — `/health` sait dire qu’un passage attendu n’a pas eu lieu depuis back #120. Personne ne lit ce champ automatiquement : il faut encore ouvrir la page pour le voir.
-- **Le badge « last run failed » de Railway reste figé** — il garde l’échec du 18/09 alors que le service est sain et que le passage du 19/09 a réussi. L’API Railway n’expose aucun historique de runs cron : rien à remettre à zéro, le prochain passage l’écrasera.
-- **XOM ne sert toujours aucune donnée financière** — back #115 NOMME désormais l’entité SEC vide au lieu de rendre un trou muet, mais le ticker pointe encore sur elle. Le défaut touche les fondamentaux, les scores, la valorisation et le DCF.
-- **La sélection des pairs ignore la taille** — sur AAPL elle retombe sur des micro-capitalisations, d’où une prime de +3 816 % qui ne veut rien dire. La capitalisation est maintenant un montant filtrable (back #113) : le correctif est à portée.
-- **`AIXA` et `AIXA.DE` en double** — deux lignes ouvertes pour le même ISIN, deux clés halal distinctes, et la capture quotidienne des estimations passe deux fois. Il faut choisir une forme.
-- **Clé `EIA_API_KEY` à poser sur Railway** — inscription gratuite sur eia.gov/opendata/register.php. Débloque l’écart saisonnier du pétrole, rien d’autre. Seule action qui reste côté utilisateur.
-- **Unité de la capitalisation sur les cotations en sous-unité** — le back ne sert pas l’unité de l’agrégat : le front l’affiche donc sans unité plutôt que d’affirmer un facteur cent.
-- **Aucun taux d’échec mesuré en continu** — les échecs des appels sortants ne vivent que dans les journaux Railway ; la sonde de santé interroge AAPL en dur.
-- **Réveil à froid du service Railway** — le portefeuille a mis 33 s à répondre après une longue inactivité, contre 0,17 s à chaud. Le front abandonne à 20 s.
+- **Cinq familles lisent encore le CIK de la table d’origine** — `/filings`, `/governance`, `/ownership-filings`, `/insiders` et `/short-interest` ne passent pas par la résolution de back #124, parce que le recoupement chiffré des faits XBRL ne s’y applique pas : elles n’en lisent aucun. Conséquence mesurée : XOM y sert les 29 dépôts de la holding, et `/governance` rend « aucun proxy déposé » alors que le proxy 2026 existe sous le bon CIK. Demande sa propre Phase 0.
+- **Le bulk `financial_metrics` n’est pas résolu** — `refresh_bulk_facts.py` est centré CIK et ne connaît pas le ticker : les trois émetteurs substitués (XOM, CLBK, DMRC) restent sans ratios de screener.
+- **1 265 tickers sortent en 404 nu, sans étiquette** — leur CIK est absent de l’archive bulk. Défaut distinct de celui que back #124 a fermé (534 tickers à entité vide, 3 corrigés, 531 en refus nommé), et il n’a pas encore sa mesure.
+- **L’industrie mêle des modèles économiques, et le tri par taille le rend visible** — les pairs de taille d’EOG sont majoritairement des midstream, d’où un P/E qui passe de +6,3 % à −32,4 % : deux chiffres justes, deux questions. Couper par SIC n’est pas mesuré.
+- **Fonds de roulement et conversion de devises** — 7 fichiers modifiés non commités (`wt-wc`). Les dettes fournisseurs sont arrivées avec back #115, donc le fonds de roulement est débloqué ; la conversion attend une DÉCISION : quel taux pour un exercice clos (clôture, moyenne, ou jour).
+- **Aucune borne financière hors US dans le screener** — les bornes ne couvrent que les déposants SEC. Le front le dit depuis front #61, mais la couverture reste à faire côté back.
+- **`AIXA` et `AIXA.DE` en double** — deux lignes ouvertes pour le même ISIN, deux clés halal distinctes, et la capture quotidienne des estimations passe deux fois.
+- **Clé `EIA_API_KEY` à poser sur Railway** — gratuite ; débloque l’écart saisonnier du pétrole, rien d’autre. Seule action qui reste côté utilisateur.
+- **Le badge « last run failed » de Railway reste figé** — il garde le dernier échec connu même quand le service est sain. L’API Railway n’expose aucun historique de runs cron : le prochain passage l’écrase.
+- **Unité de la capitalisation sur les cotations en sous-unité** — le back ne sert pas l’unité de l’agrégat ; hors US, `market_cap_status` manque aussi par ligne.
+- **Aucun taux d’échec mesuré en continu** — les échecs ne vivent que dans les journaux Railway ; la sonde de santé interroge AAPL en dur. Le full-text SEC a rendu 44 HTTP 500 passagers sur 987 appels, sans que rien ne le compte.
+- **Réveil à froid du service Railway** — 33 s après une longue inactivité contre 0,17 s à chaud, là où le front abandonne à 20 s.
 - **Ticket yfinance rédigé, jamais envoyé** — le défaut `Adj Close` des cotations en sous-unité est contourné chez nous, pas corrigé en amont.
-- **Clé FRED absente en local** — elle existe sur Railway. Sans elle, les mesures locales passent par l’export public de FRED, ce qui marche mais limite les vérifications.
-- **44 branches locales anciennes** — antérieures à ces chantiers, dans les deux dépôts. À trier si tu veux y voir clair.
+- **Dérive de compteur dans la doc du front** — son `CLAUDE.md` annonce 286 assertions pour `check:valuation` là où le script en compte 287. Signalé par un chantier qui a refusé de le corriger pour ne pas mélanger deux sujets.
+- **Clé FRED absente en local** — elle existe sur Railway ; sans elle les mesures locales passent par l’export public.
+- **44 branches locales anciennes** — antérieures à ces chantiers, dans les deux dépôts.
 
 ## Décisions à prendre avant de coder
 

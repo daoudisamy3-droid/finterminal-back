@@ -297,14 +297,29 @@ une « médiane » de deux points est une moyenne déguisée. La médiane est ce
 des pairs **seuls** — la cible n'y entre pas, sinon elle tirerait sa propre
 référence vers elle.
 
-**La limite à dire, pas à corriger ici** : `/peers` est une découverte par
-industrie et pays, **pas une sélection par taille**. Sur AAPL, aucun pair
-« Mega Cap » n'existe dans son industrie et la liste retombe sur des
-micro-capitalisations (`AMOT, ATER, BCHT, BKSY…`), d'où un P/B servi en prime
-de **+3 306 %**. Le chiffre n'est pas faux, il est inutilisable sans savoir sur
-quoi il porte : `peers_used` est servi sur chaque multiple et l'avertissement
-est en toutes lettres dans la description MCP. Corriger la sélection touche
-`/peers` et `universe` — autre chantier.
+**La limite nommée ici a été CORRIGÉE le 2026-09-19, dans `/peers`.** La
+version de ce document disait : « `/peers` est une découverte par industrie et
+pays, pas une sélection par taille. Sur AAPL […] la liste retombe sur des
+micro-capitalisations (`AMOT, ATER, BCHT, BKSY…`), d'où un P/B servi en prime de
++3 306 % […] Corriger la sélection touche `/peers` et `universe` — autre
+chantier. » C'est ce chantier-là : les pairs sont classés par proximité de
+capitalisation en MONTANT et bornés à un ordre de grandeur. Décision et mesures :
+**`docs/peers-taille.md`** et `docs/phase0/peers-taille.md`.
+
+Trois conséquences pour ce bloc, aucune formule touchée :
+
+- `peers.selection` est SERVI (critère, effectif avant et après filtrage,
+  candidats écartés faute de capitalisation connue). Il est **recopié** depuis
+  `/peers`, jamais recalculé — même raison qui fait appeler la route plutôt que
+  réécrire sa requête ;
+- `PEERS_CACHE_VERSION` passe **`v1` → `v2`** : la liste change, donc les
+  médianes et les primes changent (AAPL, P/B mesuré : **+3 769,7 % → +702,9 %**
+  face à ses comparables de taille, puis `null` quand la bande est vide) ;
+- **rien n'est écrêté.** La règle « moins de trois pairs calculables ⇒ pas de
+  médiane » fait le reste : sur les sujets sans candidat dans la bande (3,5 %
+  des 3 293 mesurés, dont AAPL, AMZN, TSLA), la prime sort `null` avec sa
+  raison. Un `null` nommé plutôt qu'un nombre bâti sur des émetteurs 100 000
+  fois plus petits.
 
 ### 6.2 Secteur — trois métriques SANS PRIX, et c'est `frames` qui l'impose
 
@@ -345,7 +360,7 @@ cadre encore creux doit se voir.
 | payload | constante | clé | TTL |
 |---|---|---|---|
 | blocs 1 + 2 | `RELATIVE_VALUATION_CACHE_VERSION` (`relative_value.py`) — `v1` | `relative_valuation:{SYMBOLE}:V1` | `relative_valuation` **24 h** |
-| pairs | `PEERS_CACHE_VERSION` — `v1` | `relative_valuation_peers:{SYMBOLE}:V1` | `relative_valuation_peers` **24 h** |
+| pairs | `PEERS_CACHE_VERSION` — **`v2`** (bump du 2026-09-19 : sélection par taille) | `relative_valuation_peers:{SYMBOLE}:V2` | `relative_valuation_peers` **24 h** |
 | distributions sectorielles | `SECTOR_FRAMES_CACHE_VERSION` (`sec_frames.py`) — `v1` | `sector_frames:V1:{année}` — **sans symbole** | `sector_frames` **7 j** |
 
 - **Blocs 1 et 2 partagent UNE entrée** : ils lisent exactement les mêmes
@@ -458,8 +473,13 @@ Deux tests d'invariant qui valent plus que leurs valeurs :
    une entité dont les companyfacts ne portent que `ffd`, `dei` et 94 tags
    `us-gaap`. Le défaut est **en amont** (il touche `/fundamentals/long` et
    `/quality` aussi) et n'est pas corrigé ici, seulement nommé.
-2. **La sélection des pairs ignore la taille.** Se corrige dans `/peers` et
-   `universe`, pas ici.
+2. ~~**La sélection des pairs ignore la taille.**~~ **Corrigé le 2026-09-19**
+   dans `/peers` (`docs/peers-taille.md`). Ce qui reste ouvert est plus étroit :
+   l'industrie FinanceDatabase est le seul axe de comparabilité, et elle mêle
+   des modèles économiques différents — les dix pairs de taille d'EOG (E&P) sont
+   majoritairement des midstream (`KMI`, `EPD`, `WMB`, `TRGP`, `OKE`), dont les
+   multiples sont structurellement plus élevés. Mesuré, pas corrigé : couper par
+   code SIC demanderait de mesurer d'abord ce que ça retire.
 3. **Aucun percentile sectoriel de multiple.** Mesuré comme hors budget
    (~6 000 séries de prix), pas comme inutile.
 4. **Le `frames` d'un exercice en cours est incomplet** et le reste pendant un

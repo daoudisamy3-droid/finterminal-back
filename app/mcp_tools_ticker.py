@@ -820,7 +820,28 @@ def register(server: FastMCP) -> None:
 
     @server.tool()
     async def ticker_peers(symbol: str) -> dict[str, Any]:
-        """Comparables sectoriels, depuis l'univers FinanceDatabase.
+        """Comparables de même industrie, classés par PROXIMITÉ DE TAILLE.
+
+        `data` est une LISTE de pairs, chacun avec sa capitalisation en montant
+        (`market_cap_usd`) et son rapport à celle de la cible
+        (`market_cap_ratio`). `selection` dit COMMENT la liste a été bâtie :
+        critère, effectif du pool avant filtrage, effectif dans la bande, et
+        combien de candidats ont été écartés faute de capitalisation connue
+        (65,6 % des candidats en portent une en moyenne, mesuré).
+
+        LIRE `selection.criterion` AVANT `data`. Deux valeurs, jamais
+        interchangeables : `market_cap_proximity_within_band` (classement par
+        rapport de capitalisations, borné à un ordre de grandeur) et
+        `alphabetical_subject_market_cap_unknown` (la capitalisation de la CIBLE
+        est inconnue — un ADR, par exemple : aucun classement par taille n'est
+        possible, l'ordre historique est servi et `market_cap_ratio` est `null`).
+
+        UNE LISTE COURTE OU VIDE EST UNE MESURE, PAS UNE PANNE. 6,9 % des
+        sujets n'ont pas trois candidats dans la bande, 3,5 % n'en ont aucun :
+        une mega-cap n'a pas de comparable de sa taille dans son industrie.
+        `selection.nearest_candidate_ratio` dit alors à quelle distance est le
+        plus proche. Ne jamais compléter une liste courte par des émetteurs
+        d'une autre taille : c'est exactement le défaut corrigé.
 
         Symbole absent de l'univers -> 404 `data_unavailable`. C'est, avec
         `ticker_profile`, le moyen de vérifier qu'un ticker existe.
@@ -989,14 +1010,25 @@ def register(server: FastMCP) -> None:
         """Prime ou décote face aux PAIRS, et percentiles SECTORIELS SEC
         `frames`. Deux blocs indépendants, chacun avec son `status`.
 
-        PAIRS — les mêmes que `ticker_peers` (univers FinanceDatabase, aucun
-        appel externe pour les choisir), leurs quatre multiples courants, leur
-        médiane et la prime de la cible en %. ATTENTION : les pairs sont une
-        DÉCOUVERTE par industrie et pays, pas une sélection par taille. Sur une
-        méga-capitalisation sans pair de même catégorie, la liste tombe sur des
-        micro-capitalisations de la même industrie et la « prime » se compte en
-        milliers de pour cent. Lire `peers_used` avant la prime. Un multiple
-        dont moins de trois pairs sont calculables n'est pas servi.
+        PAIRS — les mêmes que `ticker_peers` (univers FinanceDatabase + le
+        montant de capitalisation de `discovery_metrics`, aucun appel externe
+        pour les choisir), leurs quatre multiples courants, leur médiane et la
+        prime de la cible en %. LIRE `peers.selection` ET `peers_used` AVANT LA
+        PRIME : `selection.criterion` dit si la liste a été classée par
+        proximité de capitalisation et bornée à un ordre de grandeur
+        (`market_cap_proximity_within_band`) ou si la taille de la cible était
+        inconnue (`alphabetical_subject_market_cap_unknown`, un ADR par
+        exemple). Un multiple dont moins de trois pairs sont calculables n'est
+        pas servi.
+
+        AUCUNE PRIME N'EST ÉCRÊTÉE, et une prime énorme reste possible. Ce qui
+        a changé le 2026-09-19 est la SÉLECTION, pas le résultat : la liste
+        était alphabétique, donc le P/B d'AAPL se mesurait contre des
+        nano-capitalisations et sortait à +3 769,7 % ; face à des comparables de
+        sa taille il vaut +702,9 %, et ce chiffre-là est réel. Quand aucun
+        candidat n'entre dans la bande (AAPL, AMZN, TSLA — 3,5 % des sujets
+        mesurés), la prime est `null` avec sa raison, jamais un nombre bâti sur
+        des émetteurs 100 000 fois plus petits.
 
         SECTEUR — trois métriques SEULEMENT, et toutes SANS PRIX : taux de
         distribution, couverture du dividende par le flux libre, variation du

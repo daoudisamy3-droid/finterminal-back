@@ -55,7 +55,15 @@ logger = logging.getLogger(__name__)
 # garde de signe, concept d'actions retenu) la bumpe : sans ça, un ticker déjà
 # chaud servirait l'ancien calcul pendant tout le TTL.
 RELATIVE_VALUATION_CACHE_VERSION = "v1"
-PEERS_CACHE_VERSION = "v1"
+# `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
+# proximité de capitalisation, donc la LISTE change, donc les médianes et les
+# primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
+# comparaison pendant les 24 h du TTL — le P/B d'AAPL est passé de +3 769,7 % à
+# +702,9 % sur la mesure du 2026-09-19, et c'est exactement le genre d'écart
+# qu'un cache non bumpé rend invisible. `RELATIVE_VALUATION_CACHE_VERSION` n'est
+# PAS bumpée : les blocs 1 et 2 ne lisent aucun pair, leur contenu ne change
+# pas, et on ne bumpe pas un cache dont le contenu ne change pas.
+PEERS_CACHE_VERSION = "v2"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -214,7 +222,11 @@ async def _peer_multiples(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, floa
 
 
 async def load_peer_block(
-    symbol: str, peers: list[str], edgar: Any, yfsvc: Any
+    symbol: str,
+    peers: list[str],
+    edgar: Any,
+    yfsvc: Any,
+    selection: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Médiane des pairs sur les quatre multiples, et prime ou décote.
 
@@ -222,6 +234,13 @@ async def load_peer_block(
     `SEC_LIMITER`, qui sérialise les appels quoi qu'il arrive, et les appels
     yfinance passent par `asyncio.to_thread`. Mesuré à froid en séquentiel :
     15,1 s pour dix pairs, dont 2,6 s de SEC et 12,4 s de yfinance.
+
+    `selection` est le bloc que `/peers` a servi : il est RECOPIÉ ici, sans être
+    recalculé. Une prime face à une médiane de pairs ne se lit pas sans savoir
+    comment la liste a été bâtie — critère, effectif avant et après filtrage,
+    candidats écartés faute de capitalisation connue. C'est la même raison qui
+    fait passer `peers_requested` dans le payload depuis la v1, poussée jusqu'au
+    bout : le nombre servi devient auditable sans relire le dépôt.
     """
     cache: Cache = edgar.cache
     key = Cache.build_key("relative_valuation_peers", symbol.upper(), PEERS_CACHE_VERSION)
@@ -247,6 +266,7 @@ async def load_peer_block(
         "peers_comparable": sorted(
             s for s, v in peer_values.items() if any(x is not None for x in v.values())
         ),
+        "selection": selection,
         "multiples": comparison,
     }
     await cache.set(key, block, CACHE_TTL["relative_valuation_peers"])
@@ -424,13 +444,19 @@ async def get_relative_valuation(
     edgar: Any,
     yfsvc: Any,
     session: Any,
+    selection: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Payload `/relative-valuation` : pairs et secteur."""
+    """Payload `/relative-valuation` : pairs et secteur.
+
+    `selection` vient de `/peers` et n'est jamais recalculé ici : deux
+    sélections calculées séparément divergeraient sans qu'aucun test ne casse,
+    exactement comme les chaînes de sources d'`earnings_routes`.
+    """
     core = await _core(symbol, edgar, yfsvc)
     bands = core["valuation_bands"]
     returns = core["shareholder_returns"]
 
-    peer_block = await load_peer_block(symbol, peers, edgar, yfsvc)
+    peer_block = await load_peer_block(symbol, peers, edgar, yfsvc, selection)
 
     year = returns["coverage"]["years_max"]
     sector_block: dict[str, Any] = {

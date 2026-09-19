@@ -33,6 +33,7 @@ from app.exceptions import OutOfCoverageError
 from app.main import out_of_coverage_handler
 from app.routes.ticker import router
 from app.services import (
+    peer_selection,
     quality,
     quality_scores,
     relative_valuation as rv,
@@ -793,6 +794,50 @@ def test_the_cache_keys_carry_a_shape_version():
     assert sec_frames.SECTOR_FRAMES_CACHE_VERSION.upper() in sec_frames.sector_cache_key(2025)
     # La clé sectorielle ne porte AUCUN symbole : un cadre sert tout le secteur.
     assert "AAPL" not in sec_frames.sector_cache_key(2025)
+
+
+def test_the_peer_cache_version_was_bumped_when_the_peer_LIST_changed():
+    """La liste de pairs a changé de critère, donc son cache change de clé.
+
+    `/peers` classe désormais par proximité de capitalisation au lieu de l'ordre
+    alphabétique : les pairs changent, donc les médianes et les primes changent.
+    Sans bump, un ticker déjà chaud aurait servi l'ancienne comparaison pendant
+    les 24 h du TTL — sur AAPL, un P/B à +3 769,7 % au lieu de +702,9 %.
+
+    Et `RELATIVE_VALUATION_CACHE_VERSION` n'a PAS bougé : les blocs
+    `shareholder_returns` et `valuation_bands` ne lisent aucun pair, leur
+    contenu est inchangé, et on ne bumpe pas un cache dont le contenu ne change
+    pas (même règle que `history_…_raw` au chantier pence).
+    """
+    assert relative_value.PEERS_CACHE_VERSION == "v2"
+    assert relative_value.RELATIVE_VALUATION_CACHE_VERSION == "v1"
+
+
+def test_the_peer_block_echoes_the_selection_it_was_given():
+    """La prime ne se lit pas sans savoir comment la liste a été bâtie.
+
+    Le bloc est RECOPIÉ depuis `/peers`, jamais recalculé ici : deux sélections
+    calculées séparément divergeraient sans qu'aucun test ne casse.
+    """
+    selection = {
+        "criterion": peer_selection.CRITERION_SIZE_BAND,
+        "band_factor": 10.0,
+        "candidates": 132,
+        "candidates_with_market_cap": 79,
+        "candidates_without_market_cap": 53,
+        "candidates_within_band": 28,
+        "served": 10,
+    }
+    edgar = _FrameEdgar({})
+    block = run(
+        relative_value.load_peer_block("EOG", [], edgar, None, selection)
+    )
+    assert block["selection"] == selection
+    # Et il traverse le cache : une entrée chaude doit rester auditable.
+    cached = run(
+        relative_value.load_peer_block("EOG", [], edgar, None, None)
+    )
+    assert cached["selection"] == selection
 
 
 def test_the_three_ttls_exist_and_are_what_the_doctrine_says():

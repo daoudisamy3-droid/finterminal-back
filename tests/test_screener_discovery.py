@@ -463,6 +463,10 @@ def test_the_financial_filter_universe_is_named_only_when_a_bound_is_active():
     assert route.financial_filters_coverage([]) == {
         "applied": [],
         "universe": route.FINANCIAL_FILTERS_UNIVERSE,
+        # Le comptage ajouté le 2026-09-19 suit la même règle que la note : il
+        # ne dit quelque chose que quand une borne est active. `null` et pas `0`
+        # — zéro affirmerait qu'aucune ligne du périmètre n'est sans métrique.
+        "rows_without_metrics_in_scope": None,
         "note": None,
     }
     active = route.financial_filters_coverage(["min_roe"])
@@ -511,3 +515,359 @@ def test_every_field_the_insider_model_promises_is_actually_selected():
     # et en tête de réponse : la fenêtre borne le JEU, pas chaque titre.
     assert promised <= served, f"promis mais jamais demandé : {sorted(promised - served)}"
     assert "market_cap_status" in served
+
+
+# ---------------------------------------------------------------------------
+# `exchange` et `mic` sont DEUX colonnes, et le défaut de place ne survit pas
+# à une désignation de place explicite
+# ---------------------------------------------------------------------------
+
+
+def whitelist_clauses(filters) -> list[str]:
+    """Les clauses qui portent la liste blanche de MIC américaine."""
+    return [rendered for f in filters if "universe.mic IN" in (rendered := sql(f))]
+
+
+def test_an_explicit_exchange_lifts_the_us_mic_default():
+    """`exchange=LSE` rendait ZÉRO, et le zéro était garanti par construction.
+
+    Mesuré sur la base de production le 2026-09-19 : 3 391 lignes portent
+    `exchange = 'LSE'`, toutes avec `mic = 'XLON'`. La liste blanche par défaut
+    (`XNYS, XNAS, XASE, ARCX, BATS`) est DISJOINTE de `XLON`, donc la
+    conjonction ne pouvait rien rendre quoi que porte la base — un zéro qui ne
+    mesure rien.
+
+    Ce n'était pas le cas particulier de Londres : **77 des 84 codes
+    `exchange`** rendaient 0 avec `exchange=` seul, soit **92 236 lignes
+    vivantes** inatteignables. Les 7 qui marchaient sont exactement les codes des
+    places américaines, pour lesquels la clause était redondante.
+
+    La cause n'est donc ni la liste blanche (juste comme défaut), ni un défaut du
+    filtre `exchange` (il compare la bonne colonne) : c'est qu'un défaut de PLACE
+    survivait à une désignation de PLACE. `exchange` et `mic` nomment la même
+    chose — 84 codes pour 71 MIC, et aucun code ne porte deux MIC.
+    """
+    filtres = route.build_filters(
+        sector=None, industry=None, country=None, exchange="LSE", mic=None,
+        market_cap=None, include_delisted=False,
+    )
+    rendu = " ".join(sql(f) for f in filtres)
+
+    assert "universe.exchange = 'LSE'" in rendu
+    assert whitelist_clauses(filtres) == [], (
+        "le défaut de place a survécu à une désignation de place : "
+        "c'est exactement le défaut mesuré"
+    )
+
+
+def test_a_us_exchange_code_cannot_regress_and_the_proof_is_structural():
+    """Lever le défaut ne peut RIEN changer aux codes de places américaines.
+
+    La non-régression est prouvée, pas relue : un code `exchange` ne portant
+    qu'un seul MIC (mesuré, zéro exception sur 84), la clause de liste blanche
+    est soit entièrement redondante — code d'une place US — soit entièrement
+    excluante. La lever ne peut donc qu'ajouter des lignes aux codes non US.
+
+    Vérifié par la route sur la base de production le 2026-09-19 :
+    `exchange=NMS` rend 3 852 avant comme après, `exchange=NYQ` 2 361 avant comme
+    après. Ce test verrouille la forme du SQL qui rend ça vrai.
+    """
+    filtres = route.build_filters(
+        sector=None, industry=None, country=None, exchange="NMS", mic=None,
+        market_cap=None, include_delisted=False,
+    )
+    rendu = " ".join(sql(f) for f in filtres)
+
+    assert "universe.exchange = 'NMS'" in rendu
+    # La clause retirée était redondante pour ce code : NMS n'existe que sous
+    # XNAS, qui est dans la liste blanche. Aucune ligne ne peut donc entrer ni
+    # sortir — et c'est pour ça qu'on peut la retirer sans arbitrage.
+    assert "XNAS" in route.WHITELIST_MIC_US
+
+
+def test_exchange_all_neutralises_its_own_filter_and_lifts_NOTHING():
+    """`all` neutralise un filtre, il ne DÉSIGNE pas une place.
+
+    La nuance n'est pas cosmétique : si `exchange=all` levait le défaut de place,
+    écrire « toutes les places » ferait passer le screener de 7 309 lignes
+    américaines à 102 268 lignes mondiales sans qu'aucun paramètre n'ait nommé
+    une place. Le sentinel dit « ne filtre pas sur cet axe », pas « change le
+    périmètre par défaut ».
+    """
+    filtres = route.build_filters(
+        sector=None, industry=None, country=None, exchange="all", mic=None,
+        market_cap=None, include_delisted=False,
+    )
+    rendu = " ".join(sql(f) for f in filtres)
+
+    assert "universe.exchange" not in rendu
+    assert len(whitelist_clauses(filtres)) == 1
+
+
+def test_a_blank_venue_value_designates_NOTHING_on_either_column():
+    """`exchange="   "` ne doit ni filtrer ni lever : ce n'est pas une place.
+
+    `exchange=""` était déjà traité comme absent — une chaîne vide est falsy —
+    mais `"   "` passait la garde et produisait `universe.exchange = ''`, soit un
+    filtre sur « la place dont le code est vide » : zéro ligne, et rien pour le
+    dire. Tant que le défaut de place s'appliquait par-dessus, ce zéro se
+    confondait avec les 77 autres ; maintenant qu'un `exchange` explicite lève le
+    défaut, il deviendrait un zéro qu'on attribuerait à la levée — donc au
+    correctif.
+
+    Deux valeurs qui veulent dire la même chose doivent se comporter pareil, et
+    la même normalisation vaut pour `mic` : sinon les deux paramètres de la même
+    colonne divergent sur le même caractère.
+    """
+    for blanc in ("", "   ", "\t"):
+        par_exchange = route.build_filters(
+            sector=None, industry=None, country=None, exchange=blanc, mic=None,
+            market_cap=None, include_delisted=True,
+        )
+        par_mic = route.build_filters(
+            sector=None, industry=None, country=None, exchange=None, mic=blanc,
+            market_cap=None, include_delisted=True,
+        )
+        for filtres in (par_exchange, par_mic):
+            rendu = " ".join(sql(f) for f in filtres)
+            assert "= ''" not in rendu, f"{blanc!r} a produit un filtre sur le vide"
+            # Et le défaut de place tient : une valeur blanche ne lève rien.
+            assert len(whitelist_clauses(filtres)) == 1, blanc
+
+
+def test_an_explicit_mic_still_wins_and_both_clauses_coexist():
+    """Nommer les deux colonnes filtre sur les deux — l'une ne mange pas l'autre.
+
+    `mic=XLON&exchange=IOB` est une question légitime et précise : XLON porte
+    DEUX codes de place, `LSE` (3 391 lignes) et `IOB` (786), et l'appelant a le
+    droit de ne vouloir que le second.
+    """
+    filtres = route.build_filters(
+        sector=None, industry=None, country=None, exchange="IOB", mic="XLON",
+        market_cap=None, include_delisted=False,
+    )
+    rendu = " ".join(sql(f) for f in filtres)
+
+    assert "universe.mic = 'XLON'" in rendu
+    assert "universe.exchange = 'IOB'" in rendu
+
+
+def test_an_explicit_exchange_does_NOT_lift_the_country_default():
+    """Chaque paramètre explicite lève le défaut de SON axe, pas des autres.
+
+    Conséquence assumée et mesurée : `exchange=LSE` rend **533** lignes — des
+    sociétés de siège américain cotées à Londres — et pas 2 697. C'est exactement
+    ce que rend déjà `mic=XLON` (572, l'écart étant les 786 lignes `IOB` que
+    XLON porte aussi). Faire lever les deux défauts par `exchange` l'aurait rendu
+    plus permissif que `mic`, pour deux paramètres qui désignent la même chose.
+
+    Tout Londres s'écrit `exchange=LSE&country=all`, et la description du
+    paramètre le dit.
+    """
+    filtres = route.build_filters(
+        sector=None, industry=None, country="United States", exchange="LSE",
+        mic=None, market_cap=None, include_delisted=False,
+    )
+    rendu = " ".join(sql(f) for f in filtres)
+
+    assert "universe.country = 'United States'" in rendu
+    assert "universe.exchange = 'LSE'" in rendu
+
+
+# ---------------------------------------------------------------------------
+# Le chiffre qui manquait : COMBIEN la borne a écarté faute de donnée
+# ---------------------------------------------------------------------------
+
+
+class _CountingSession:
+    """Session qui capture les requêtes et rend des comptes convenus.
+
+    Elle sert à lire le SQL RÉELLEMENT émis par `count_total_and_scope` sans
+    Postgres. Le NOMBRE de requêtes émises fait partie du contrat mesuré : une
+    de plus, c'est un aller-retour de plus par appel de screener.
+    """
+
+    def __init__(self, total: int = 42, without: int = 5586) -> None:
+        self.statements: list[str] = []
+        self._total = total
+        self._without = without
+
+    async def execute(self, statement):  # noqa: ANN001, ANN202
+        self.statements.append(sql(statement))
+        total, without = self._total, self._without
+
+        class _Row:
+            pass
+
+        row = _Row()
+        row.total = total
+        row.without_metrics = without
+
+        class _Result:
+            def one(self):  # noqa: ANN202
+                return row
+
+            def scalar_one(self):  # noqa: ANN202
+                return total
+
+        return _Result()
+
+
+def test_the_scope_count_rides_in_the_SAME_query_as_the_total():
+    """UNE requête, deux `count(*) FILTER`, un seul parcours du périmètre.
+
+    Le total et le comptage ont des sélectivités OPPOSÉES : le total part de
+    l'index de la borne (≤ 6 989 lignes de `financial_metrics`), le comptage du
+    parcours de `universe` (112 671 lignes, 187 Mo). Deux requêtes parcourent
+    donc deux fois le périmètre et paient deux allers-retours. Mesuré sur la base
+    de production le 2026-09-19, travail serveur ajouté au seul total :
+
+    | périmètre | deux requêtes | une requête |
+    |---|---:|---:|
+    | défaut US + `min_roe=15` | +9,67 ms | +4,97 ms |
+    | `country=Japan` + `min_roe=15` | +7,76 ms | +3,39 ms |
+    | `country=all&mic=all` + `min_roe=15` | +41,33 ms | +38,63 ms |
+    | `q=bank` + `min_roe=15` | +125,62 ms | **+51,24 ms** |
+
+    Le pire cas est la recherche libre, parce que `name` n'est pas indexé : deux
+    parcours séquentiels au lieu d'un doublent le poste dominant. C'est ce que ce
+    test empêche de réintroduire par une « simplification » en deux requêtes.
+    """
+    import asyncio
+
+    session = _CountingSession()
+    categorical = route.build_filters(
+        sector=None, industry=None, country="Japan", exchange=None, mic="all",
+        market_cap=None, include_delisted=False,
+    )
+    metric_filters = route.build_metric_filters({"min_roe": 15.0})
+
+    total, without = asyncio.run(
+        route.count_total_and_scope(
+            session, categorical=categorical, metric_filters=metric_filters
+        )
+    )
+
+    assert (total, without) == (42, 5586)
+    assert len(session.statements) == 1, session.statements
+    rendu = session.statements[0]
+    # Deux agrégats filtrés, et le PÉRIMÈTRE en WHERE : la borne ne doit pas
+    # entrer dans le WHERE, sinon le comptage porterait sur les lignes déjà
+    # écartées par la borne, c'est-à-dire sur l'ensemble vide.
+    assert rendu.count("FILTER (WHERE") == 2, rendu
+    assert "FILTER (WHERE financial_metrics.roe >= 15.0)" in rendu
+    assert "WHERE universe.delisted IS false AND universe.country = 'Japan'" in rendu
+
+
+def test_the_count_asks_BOTH_metric_tables_for_absence():
+    """Une absence de métrique, c'est l'absence dans les DEUX tables.
+
+    Les bornes de découverte (`min_market_cap`, `min_piotroski`, `min_altman_z2`,
+    `min_roic`, `min_insider_*`) lisent `discovery_metrics`, les autres
+    `financial_metrics`. N'interroger qu'une table donnerait un compte juste
+    aujourd'hui — les deux jeux de symboles sont identiques, 6 989 lignes
+    chacune, zéro symbole de découverte absent des métriques — et faux le jour où
+    les deux ingestions divergeront. S'appuyer sur l'égalité mesurée serait
+    s'appuyer sur un invariant d'ingestion, pas sur le schéma.
+    """
+    rendu = sql(route.ABSENT_FROM_BOTH_METRIC_TABLES)
+
+    assert "financial_metrics.symbol IS NULL" in rendu
+    assert "discovery_metrics.symbol IS NULL" in rendu
+    assert " AND " in rendu
+
+
+def test_without_a_bound_the_query_is_EXACTLY_the_one_from_before():
+    """Aucun octet de SQL en plus sur la découverte purement catégorielle.
+
+    Deux raisons, et la seconde est la plus forte : le comptage coûte son
+    parcours (jusqu'à 41 ms serveur sur l'univers entier), et sans borne active
+    il répondrait à une question que personne n'a posée — aucune ligne n'a été
+    écartée faute de métrique, puisque aucune métrique n'a été demandée.
+    """
+    import asyncio
+
+    session = _CountingSession()
+    categorical = route.build_filters(
+        sector=None, industry=None, country="Japan", exchange=None, mic="all",
+        market_cap=None, include_delisted=False,
+    )
+
+    total, without = asyncio.run(
+        route.count_total_and_scope(
+            session, categorical=categorical, metric_filters=[]
+        )
+    )
+
+    assert without is None
+    assert total == 42
+    assert len(session.statements) == 1
+    assert "FILTER" not in session.statements[0]
+
+
+def test_the_served_field_is_null_and_not_zero_when_no_bound_is_active():
+    """`null` ≠ `0`, et ici le zéro serait l'INVERSE de la vérité.
+
+    Servir 0 se lirait « aucune ligne du périmètre n'est sans métrique », alors
+    que sur le périmètre par défaut 2 032 lignes sur 7 309 n'en ont aucune
+    (mesuré le 2026-09-19). Le champ ne dit quelque chose que quand une borne est
+    active ; le reste du temps il dit qu'il n'a pas regardé.
+    """
+    sans_borne = route.financial_filters_coverage([])
+    assert sans_borne["rows_without_metrics_in_scope"] is None
+    assert sans_borne["note"] is None
+
+    avec_borne = route.financial_filters_coverage(["min_roe"], 5586)
+    assert avec_borne["rows_without_metrics_in_scope"] == 5586
+    assert avec_borne["applied"] == ["min_roe"]
+
+
+def test_the_field_is_ADDITIVE_and_the_old_keys_are_untouched():
+    """Le front lit ce bloc : les trois clés d'avant gardent leur nom et leur sens."""
+    bloc = route.financial_filters_coverage(["min_piotroski"], 5586)
+
+    assert set(bloc) == {
+        "applied",
+        "universe",
+        "note",
+        "rows_without_metrics_in_scope",
+    }
+    assert bloc["universe"] == route.FINANCIAL_FILTERS_UNIVERSE
+    assert bloc["note"] == route.FINANCIAL_FILTERS_NOTE
+
+
+def test_the_note_names_the_field_that_carries_the_number():
+    """Une note qui dit « ça arrive » sans dire où lire à quel point est à moitié faite.
+
+    Mesuré sur `country=Japan` : 5 586 lignes sur 5 617, soit **99,4 %**, sont
+    sorties parce que la borne n'avait rien à leur appliquer. `min_piotroski=7`
+    y rend 0 et `min_roe=15` y rend 9 : sans le nombre, les deux se lisent « le
+    critère est rare au Japon », ce qui est faux.
+    """
+    assert "rows_without_metrics_in_scope" in route.FINANCIAL_FILTERS_NOTE
+    # Et la note ne doit plus confondre les deux colonnes de place : 84 codes
+    # `exchange`, 71 MIC.
+    assert "84 codes de place pour 71 MIC" in route.FINANCIAL_FILTERS_NOTE
+
+
+def test_every_active_bound_produces_exactly_one_clause():
+    """L'invariant qui tient ensemble `applied` et le choix de la requête.
+
+    `financial_filters_coverage` décide d'après `applied` (les bornes non nulles)
+    et `count_total_and_scope` d'après `metric_filters` (les clauses produites).
+    Les deux doivent être vides ensemble ou pleines ensemble, sans quoi on
+    servirait un `rows_without_metrics_in_scope` calculé sur un périmètre qui
+    n'est pas celui du total — ou l'inverse, un `null` alors que le comptage a
+    été payé.
+    """
+    bornes = {
+        "min_roe": 15.0,
+        "max_roe": None,
+        "min_piotroski": 7.0,
+        "min_market_cap": 2e9,
+        "max_debt_to_market_cap": None,
+    }
+    actives = [k for k, v in bornes.items() if v is not None]
+
+    assert len(route.build_metric_filters(bornes)) == len(actives) == 3
+    assert route.build_metric_filters({k: None for k in bornes}) == []

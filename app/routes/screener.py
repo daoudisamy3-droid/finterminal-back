@@ -206,6 +206,19 @@ def _is_all(value: str | None) -> bool:
     return value is not None and value.strip().lower() == ALL_SENTINEL
 
 
+def _blank_to_none(value: str | None) -> str | None:
+    """Une valeur blanche est une ABSENCE, jamais une valeur à filtrer.
+
+    Même doctrine que `clean_sector` sur `universe.sector` : `null` ≠ `""`, dans
+    les deux sens. `""` était déjà traité comme absent partout — une chaîne vide
+    est falsy — mais `"   "` ne l'était pas et produisait un filtre sur la chaîne
+    vide, donc zéro ligne sans que rien ne le dise.
+    """
+    if value is None:
+        return None
+    return value.strip() or None
+
+
 def build_filters(
     *,
     sector: str | None,
@@ -276,8 +289,8 @@ def build_filters(
     # Deux valeurs qui veulent dire la même chose doivent se comporter pareil,
     # et la même normalisation vaut pour `mic` — sinon les deux paramètres de la
     # même colonne divergent sur le même caractère.
-    exchange = exchange.strip() or None if exchange is not None else None
-    mic = mic.strip() or None if mic is not None else None
+    exchange = _blank_to_none(exchange)
+    mic = _blank_to_none(mic)
 
     # Un `exchange` explicite est une désignation de PLACE : il lève le défaut
     # de place. Cette condition doit rester IDENTIQUE à celle qui pose la clause

@@ -1,6 +1,7 @@
 # Arborescence FinTerminal — sources gratuites à ajouter
 
-Analyse du 2026-09-16, en lecture seule. Base de comparaison : `finterminal-back@5264e39`, `finterminal-front@701f826`, `AUDIT_DATA.md` du 14/09.
+Arborescence arrêtée le 2026-09-16 (base de comparaison : `finterminal-back@5264e39`, `finterminal-front@701f826`, `AUDIT_DATA.md` du 14/09).
+**Avancement relu le 2026-09-19** sur `finterminal-back@eb72c34` et `finterminal-front@46746f6`.
 Règles : rien de payant (clé gratuite sans carte acceptée), aucun doublon avec l’existant, remplacement seulement si meilleur, scraping gardé mais signalé.
 
 **147 éléments** — 117 ajout, 12 remplace, 6 à afficher, 4 correctif, 8 à arbitrer, dont 54 en priorité 1.
@@ -9,7 +10,7 @@ Légende : **P1** fort intérêt et coût faible, à faire d’abord ; **P2** en
 
 ## Livré en production
 
-Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à 57 outils.
+Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à **73** outils, relus dans le code et non recopiés.
 
 | PR | Livraison | Ce que ça couvre |
 |---|---|---|
@@ -33,8 +34,19 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | front #59 | Valorisation et alertes à l’écran | Fiche : DCF inversé, coût du capital, grille de sensibilité, bandes de multiples, pairs, rendement actionnaire, alertes de dépôt |
 | back #112 | Un périmètre qui annonçait mal sa taille | Les alertes disaient « sept types » pour neuf servis ; le nombre est désormais compté dans le code |
 | back #111 | Fiabilité des sources | Socle : cache négatif des refus FMP, chaînes réordonnées sur mesure, repli TwelveData, préchauffage macro, âge des données |
+| back #113 | Screener : chercher par la taille et par la qualité | La capitalisation devient un MONTANT et non une catégorie de texte ; huit filtres de découverte, division SIC, achats groupés d’initiés sur tout le marché |
+| back #114 | Du secteur vers le titre, et non du titre vers le secteur | Marchés : secteurs et industries, valorisation du marché depuis 1871, profits des entreprises, recherche par nom avec choix de la place |
+| back #115 | Deux postes comptables qui manquaient (XBRL v7) | Chaîne capex complète (le flux libre d’EOG sortait 2,7 fois trop haut), dettes fournisseurs, et l’entité SEC vide est NOMMÉE au lieu de rendre un trou muet |
+| back #116 | Un point d’entrée qui lit l’âge avant de travailler | Planificateur : cinq cadences, verrou Postgres, trace en base, et un code de sortie qui distingue « rien à faire » de « raté » |
+| back #117 | Fondamentaux et scores de qualité HORS US, sans la SEC | 31 cotations locales sur 31 servies, 8 familles de scores sur 9 ; les cinq familles qui restent fermées disent désormais pourquoi |
+| back #118 | Un champ promis par le modèle et jamais servi | Screener : le statut de capitalisation manquait dans la vue des achats groupés ; un test compare maintenant le modèle aux colonnes servies |
+| front #60 | Découverte : secteurs, valorisation du marché, recherche par nom | Screener à huit filtres, achats groupés d’initiés, deux onglets Marchés, et une barre de recherche qui trouve enfin AIXA |
+| back #119 | Les trois manières de rater la configuration Railway | Champ build au lieu de start, espaces perdus au collage, variables non héritées — les trois lus dans les journaux, pas déduits |
+| back #120 | Un passage de cron manqué se voit enfin | `/health` rapproche l’heure attendue et l’exécution constatée, au lieu de laisser deux champs à comparer à l’œil |
 
-**État : 55 livrés, 6 livrés en partie, 77 à faire, 6 décisions à prendre.** Tests du back 1 501 → 2 020, outils MCP 46 → 59, onglets de la fiche 9 → 12, sections Macro 5 → 14.
+**État au 2026-09-19 : 62 livrés, 8 livrés en partie, 68 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
+Soit **43 % de l’arborescence livrée** (62 sur 144, les écartés étant hors total : une décision prise n’est pas un retard).
+Tests du back 1 501 → 2 498, outils MCP 46 → 73, routes du back → 86, onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 16 scripts, refresh automatiques 1 non confirmé → 4 prouvés en exécution.
 
 ### Livrés
 
@@ -44,12 +56,11 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | FMP sorti de la tête des chaînes, cache négatif sur les refus | Socle technique | back #111 |
 | Libellés corrigés : « DXY » → « Dollar large (Fed) », BCE MRR → DFR | Socle technique | back #99 + front #54 |
 | Repli prix quotidien TwelveData time_series | Socle technique | back #111 |
-| Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Socle technique | back #111 |
+| Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Socle technique | back #111 + #116 · 4 crons Railway |
 | Nettoyage : twelvedata.get_news, 9 méthodes mortes | Socle technique | back #111 |
 | Bandeau d’alertes de dépôt : NT 10-K/Q, 10-K/A, 8-K 4.02, 4.01, 5.02, 1.05 | Fiche ticker › Vue d’ensemble | back #108 |
 | Drawdown maximal, graphique « underwater », durée de récupération | Fiche ticker › Prix & Graphique | back #102 + front #56 |
 | Force relative contre l’indice, rendements glissants | Fiche ticker › Prix & Graphique | back #102 + front #56 |
-| Comptes IFRS des émetteurs étrangers (ifrs-full) | Fiche ticker › Fondamentaux | back #101 |
 | Postes manquants : intérêts, impôt, D&A, SBC, dette CT, actions diluées, dividendes versés, rachats, R&D, goodwill, stocks, créances | Fiche ticker › Fondamentaux | back #101 |
 | Historique du nombre d’actions (get_shares_full, dei) | Fiche ticker › Fondamentaux | back #109 |
 | Bêta calculé par régression (R², bêta ajusté de Blume) | Fiche ticker › Valorisation › Valeur intrinsèque | back #102 + front #56 |
@@ -95,6 +106,14 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | Dates de publication officielles (CPI, emploi, PIB…) | Macro › Calendrier macro | back #105 + front #57 |
 | Un outil par nouvelle route, mêmes règles (lecture seule, 200 Ko) | Agent MCP | back #100 à #107 |
 | Indicateurs dérivés : drawdown, bêta, force relative, VaR | Agent MCP | back #102 |
+| Capitalisation en montant et dette / capitalisation | Screener | back #113 + front #60 |
+| Scores Piotroski et Altman en filtre | Screener | back #113 + front #60 |
+| Achats groupés d’initiés sur tout le marché | Screener | back #113 + front #60 |
+| Poids, leaders, meilleures croissances et ETF par secteur et industrie | Marchés › Secteurs | back #114 + front #60 |
+| Médianes sectorielles des fondamentaux | Marchés › Secteurs | back #114 + front #60 |
+| CAPE de Shiller, P/E et rendement du S&P depuis 1871 | Marchés › Valorisation du marché | back #114 + front #60 |
+| Profits des entreprises (NIPA) | Marchés › Valorisation du marché | back #114 + front #60 |
+| Résolution de symbole et choix de la place (yf.Search, yf.Lookup) | Recherche globale | back #114 + front #60 |
 
 ### Livrés en partie
 
@@ -104,6 +123,8 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 - **Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW** (back #102 + front #56, Portefeuille › Portefeuille) — Calculés et affichés, mais volontairement vides : 134 observations sur les 756 requises. Le compteur est montré à la place du chiffre.
 - **VaR et CVaR du portefeuille** (back #102 + front #56, Portefeuille › Portefeuille) — Mêmes seuils d’observations : servis dès que l’historique suffit.
 - **Rapport hebdomadaire pétrole, perspectives à court terme** (back #107 + front #58, Macro › Énergie & commerce mondial) — Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA.
+- **Classement SIC et Fama-French** (back #113, Screener) — La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.
+- **Comptes IFRS des émetteurs étrangers (ifrs-full)** (back #101 + #117, Fiche ticker › Fondamentaux) — Servis par la SEC pour les déposants, et désormais SANS la SEC pour les 31 cotations locales testées. Le front n’affiche pas encore ce second chemin.
 
 ## À faire
 
@@ -118,8 +139,6 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | Calendrier des dividendes à venir | Portefeuille › Portefeuille | Ajout | non officiel | Dates ex-dividende et de paiement par ligne. |
 | Composition d’ISDW : principales positions, poids sectoriels, frais | Portefeuille › Benchmark | Ajout | non officiel | Testé sur ISDW.L : top 10, 11 secteurs, frais. |
 | Écarts sectoriels portefeuille contre ISDW | Portefeuille › Benchmark | Ajout | calcul interne | Sur- et sous-pondérations lisibles. |
-| Poids, leaders, meilleures croissances et ETF par secteur et industrie | Marchés › Secteurs | Ajout | non officiel | 11 secteurs, 50 leaders chacun ; univers US. |
-| Capitalisation en montant et dette / capitalisation | Screener | Ajout | officiel | La capitalisation n’est aujourd’hui qu’une catégorie texte. |
 | Deuxième source, monde : ~190 critères gratuits (dette, dette nette/EBITDA, secteur, région) | Screener | Ajout | non officiel | Présélection charia hors US ; les champs netepsbasic/netepsdiluted sont bogués dans la bibliothèque. |
 | Actualités générales du marché | Actualités | Ajout | officiel | Clé gratuite déjà en place. |
 | OHLCV hebdomadaire et mensuel | Agent MCP | Remplace | non officiel | Aujourd’hui plafonné à ~4 ans en quotidien. |
@@ -129,7 +148,6 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
 | Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Socle technique | Remplace | non officiel | Remplace FMP historical-chart, probablement cassé ; 1wk/1mo passent sous le plafond MCP de 200 Ko. |
-| Résolution de symbole et choix de la place (yf.Search, yf.Lookup) | Recherche globale | Ajout | non officiel | AIXTRON → AIXA.DE en premier : règle le piège AIXA / AIXA.DE à l’import. |
 | Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places | Fiche ticker › Vue d’ensemble | Ajout | officiel | Champs présents dans la réponse actuelle mais non relayés. |
 | Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter) | Fiche ticker › Fondamentaux | Ajout | officiel | Couvre RIO et les émetteurs étrangers. |
 | Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant | Fiche ticker › Valorisation | Ajout | non officiel | Présentes dans /profile en brut, jamais exploitées. |
@@ -148,15 +166,11 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | Stress tests historiques (2008, 2020, 2022) | Portefeuille › Portefeuille | Ajout | calcul interne | Impact d’un krach connu sur le portefeuille actuel. |
 | Prochains résultats, BPA forward et état de séance en un appel | Portefeuille › Watchlist | Ajout | non officiel | 81 clés par titre, en lot. |
 | Alertes de nouveaux dépôts SEC | Portefeuille › Watchlist | Ajout | officiel | Quasi temps réel sur les titres suivis. |
-| Médianes sectorielles des fondamentaux | Marchés › Secteurs | Ajout | officiel | Agrégats pour tout le marché, sans dimension. |
 | Structure par terme des futures VIX, SKEW, instantané des indices | Marchés › Volatilité | Ajout | non officiel | Absent du terminal ; stable dans les faits mais non documenté. |
-| CAPE de Shiller, P/E et rendement du S&P depuis 1871 | Marchés › Valorisation du marché | Ajout | scraping | Un appel par mois : contexte de valorisation de long terme. |
 | Courbe des taux zone euro, Bund 10 ans | Macro › Courbe & taux réels | Ajout | officiel | Aucune courbe euro aujourd’hui. |
 | Estimation du PIB en temps réel | Macro › Cycle & récession | Ajout | officiel | Fed d’Atlanta. |
 | Consensus, réel et précédent, tous pays | Macro › Calendrier macro | Ajout | non officiel | 575 événements testés ; point d’accès interne, repli silencieux. |
 | Recherche libre de séries FRED | Macro › Exploration | Ajout | officiel | Surtout utile à l’agent MCP. |
-| Scores Piotroski et Altman en filtre | Screener | Ajout | calcul interne | Réutilise les calculs de l’onglet Qualité. |
-| Achats groupés d’initiés sur tout le marché | Screener | Ajout | officiel | Sans les 10 s par titre du Form 4. |
 | Flux CNBC : Top News, Economy, Earnings, Market Insider | Actualités | Ajout | non officiel | RSS publié pour la syndication ; titres et liens seulement, cache 30-60 min. |
 | Outil multi-tickers (comparaison, watchlist) | Agent MCP | Ajout | calcul interne | Trou n°12 de l’audit. |
 
@@ -187,7 +201,6 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | Frais et performances des ETF halal US | Portefeuille › Benchmark | Ajout | officiel | Comparaison entre véhicules charia. |
 | État des séances par région | Marchés › Indices · Forex · Matières | Ajout | non officiel | Ouvert ou fermé, sans table de jours fériés. |
 | Performance et valorisation par secteur et industrie | Marchés › Secteurs | Ajout | scraping | Exposé aux blocages et aux changements de HTML. |
-| Profits des entreprises (NIPA) | Marchés › Valorisation du marché | Ajout | officiel | Agrégat des bénéfices américains. |
 | Positions des primary dealers | Marchés › Positionnement | Ajout | officiel | Hebdomadaire, sans clé. |
 | Hausses, baisses, plus actifs, plus shortés | Marchés › Mouvements du jour | Ajout | non officiel | US seulement ; peu utile à 3-10 ans. |
 | Splits à venir, monde | Marchés › IPO & splits | Ajout | non officiel | Point d’accès interne : repli silencieux. |
@@ -195,7 +208,6 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 | Portefeuille de titres de la Fed (SOMA) | Macro › Liquidité | Ajout | officiel | Détail du bilan, hebdomadaire. |
 | Trafic des détroits et des ports | Macro › Énergie & commerce mondial | Ajout | officiel | Quotidien ; flux du commerce mondial. |
 | Valeurs telles que publiées à l’époque, ampleur des révisions | Macro › Exploration | Ajout | officiel | Évite les biais de relecture. |
-| Classement SIC et Fama-French | Screener | Ajout | officiel | Complète le GICS approximé. |
 | Documents du FOMC | Actualités | Ajout | officiel | Communiqués et minutes. |
 | Simulateur d’objectif : valeur future, mensualité, durée | Outils | Ajout | calcul interne | Saisie libre, sans donnée externe. |
 
@@ -207,22 +219,20 @@ Mergé en squash et vérifié sur la production les 16 et 17 septembre 2026 (rou
 
 ### Constaté pendant les livraisons, hors arborescence
 
-- **Deux postes comptables manquants dans l’extraction XBRL** — Le capex pétrolier complet (le flux libre d’EOG sort 2,7 fois trop haut) et les dettes fournisseurs (sans elles, le besoin en fonds de roulement du DCF reste vide). Chacun demande sa mesure sur les 7 000 émetteurs avant d’entrer.
-- **XOM ne sert plus aucune donnée financière** — Le ticker pointe vers une entité SEC dont les comptes sont vides. Le défaut est en amont : il touche les fondamentaux, les scores de qualité, la valorisation et le DCF.
-- **Le screener ne sait pas filtrer sur la taille ni sur la dette** — La capitalisation y est une catégorie de texte. C’est le premier obstacle pour CHERCHER des titres qu’on ne détient pas encore.
-- **La sélection des pairs ignore la taille** — Sur AAPL elle retombe sur des micro-capitalisations, d’où une prime de +3 816 % qui ne veut rien dire.
-- **FMP est toujours en tête des chaînes, et aucun refus n’est mis en cache** — Chaque refus reconsomme le quota de 250 appels par jour. FMP ne répond que pour une liste fixe de symboles.
-- **`AIXA` et `AIXA.DE` en double** — Deux lignes ouvertes pour le même ISIN, deux clés halal distinctes, et la capture quotidienne des estimations passe deux fois. Il faut choisir une forme.
-- **Clé `EIA_API_KEY` à poser sur Railway** — Inscription gratuite sur eia.gov/opendata/register.php. Débloque l’écart saisonnier du pétrole, rien d’autre.
-- **Clé FRED absente en local** — Elle existe sur Railway. Sans elle, les mesures passent par l’export public de FRED, ce qui marche mais limite les vérifications.
-- **Ticket yfinance rédigé, jamais envoyé** — Le défaut `Adj Close` des cotations en sous-unité est contourné chez nous, pas corrigé en amont.
-- **Aucun préchauffage des groupes macro** — Le premier visiteur après expiration du cache paie 63 appels FRED et 28,7 s. Une tâche de fond réglerait ça.
-- **Réveil à froid du service Railway** — Le portefeuille a mis 33 s à répondre après une longue inactivité, contre 0,17 s à chaud. Le front abandonne à 20 s.
-- **Unité de la capitalisation sur les cotations en sous-unité** — Le back ne sert pas l’unité de l’agrégat : le front l’affiche donc sans unité plutôt que d’affirmer un facteur cent.
-- ~~**Mises à jour de données toujours manuelles** — Univers, 13F et comptes en masse : aucune alerte de péremption, et le cron des estimations n’est pas confirmé.~~ **Corrigé le 2026-09-18** : alertes de péremption servies par `/api/v1/health` (cinq jeux), cron des estimations confirmé, et univers / 13F / cours planifiés sur Railway. Le bulk de 1,4 Go reste manuel, et le dit. Cf. `docs/scheduled-refreshes.md`.
-- **Aucun taux d’échec mesuré en continu** — Les échecs ne vivent que dans les journaux Railway ; la sonde de santé interroge AAPL en dur.
-- **Capitalisation absente du screener** — Elle y est une catégorie de texte, pas un montant : impossible de filtrer par taille réelle.
-- **44 branches locales anciennes** — Antérieures à ces chantiers, dans les deux dépôts. À trier si tu veux y voir clair.
+- **Affichage hors US : le back est livré, le front attend** — back #117 sert les fondamentaux et 8 familles de scores sur 31 cotations locales sur 31. Le front n’en montre rien : 10 fichiers modifiés dorment dans un chantier à l’arrêt (`wt-front-intl`). C’est le plus gros écart entre ce qui est calculé et ce qui est visible.
+- **Fonds de roulement et conversion de devises** — 7 fichiers modifiés non commités (`wt-wc`). Le besoin en fonds de roulement du DCF attend les dettes fournisseurs, arrivées avec back #115 ; la conversion de devise reste une décision non tranchée (quel taux pour un exercice clos).
+- **Vérification quotidienne des crons** — `/health` sait dire qu’un passage attendu n’a pas eu lieu depuis back #120. Personne ne lit ce champ automatiquement : il faut encore ouvrir la page pour le voir.
+- **Le badge « last run failed » de Railway reste figé** — il garde l’échec du 18/09 alors que le service est sain et que le passage du 19/09 a réussi. L’API Railway n’expose aucun historique de runs cron : rien à remettre à zéro, le prochain passage l’écrasera.
+- **XOM ne sert toujours aucune donnée financière** — back #115 NOMME désormais l’entité SEC vide au lieu de rendre un trou muet, mais le ticker pointe encore sur elle. Le défaut touche les fondamentaux, les scores, la valorisation et le DCF.
+- **La sélection des pairs ignore la taille** — sur AAPL elle retombe sur des micro-capitalisations, d’où une prime de +3 816 % qui ne veut rien dire. La capitalisation est maintenant un montant filtrable (back #113) : le correctif est à portée.
+- **`AIXA` et `AIXA.DE` en double** — deux lignes ouvertes pour le même ISIN, deux clés halal distinctes, et la capture quotidienne des estimations passe deux fois. Il faut choisir une forme.
+- **Clé `EIA_API_KEY` à poser sur Railway** — inscription gratuite sur eia.gov/opendata/register.php. Débloque l’écart saisonnier du pétrole, rien d’autre. Seule action qui reste côté utilisateur.
+- **Unité de la capitalisation sur les cotations en sous-unité** — le back ne sert pas l’unité de l’agrégat : le front l’affiche donc sans unité plutôt que d’affirmer un facteur cent.
+- **Aucun taux d’échec mesuré en continu** — les échecs des appels sortants ne vivent que dans les journaux Railway ; la sonde de santé interroge AAPL en dur.
+- **Réveil à froid du service Railway** — le portefeuille a mis 33 s à répondre après une longue inactivité, contre 0,17 s à chaud. Le front abandonne à 20 s.
+- **Ticket yfinance rédigé, jamais envoyé** — le défaut `Adj Close` des cotations en sous-unité est contourné chez nous, pas corrigé en amont.
+- **Clé FRED absente en local** — elle existe sur Railway. Sans elle, les mesures locales passent par l’export public de FRED, ce qui marche mais limite les vérifications.
+- **44 branches locales anciennes** — antérieures à ces chantiers, dans les deux dépôts. À trier si tu veux y voir clair.
 
 ## Décisions à prendre avant de coder
 

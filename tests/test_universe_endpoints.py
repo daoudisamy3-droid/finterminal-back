@@ -737,12 +737,33 @@ def test_reponse_porte_les_deux_snapshots_distincts(client):
 
 
 def test_options_expose_les_bornes_observees_par_metrique(client):
+    """Les SEIZE métriques servies, et l'histoire de ce test vaut la peine.
+
+    Il épinglait NEUF métriques alors que la route en sert seize depuis la
+    PR #113 (filtres de découverte : capitalisation en montant, Piotroski,
+    Altman Z″, ROIC, dette/capitalisation, rendement du dividende, achats
+    groupés d'initiés). Il n'a pas échoué pendant tout ce temps parce qu'il ne
+    s'exécutait NULLE PART : il exige un vrai Postgres, le poste de travail n'en
+    a pas, et la CI le sautait faute de `TEST_DATABASE_URL`.
+
+    **Un test qui ne tourne pas ne protège rien, et il pourrit.** Celui-ci a
+    échoué à la première seconde où un Postgres jetable est apparu en CI, et
+    c'est la meilleure preuve que le service en valait la peine.
+
+    La liste reste écrite à la main plutôt que dérivée de la route : la dériver
+    ferait comparer la route à elle-même, et une métrique supprimée par erreur
+    passerait sans bruit.
+    """
     payload = client.get("/api/v1/screener/options").json()
     metrics = payload["metrics"]
     assert set(metrics) == {
+        # Les neuf d'origine, adossées à `financial_metrics`.
         "roe", "roa", "net_margin", "operating_margin", "lt_debt_to_equity",
         "current_ratio", "revenue_cagr_3y", "revenue_cagr_5y",
         "net_income_cagr_3y",
+        # Les sept de la PR #113, adossées à `discovery_metrics`.
+        "market_cap_usd", "piotroski", "altman_z2", "roic",
+        "debt_to_market_cap", "dividend_yield", "insider_buyers",
     }
     # `roa` est porté par 3 émetteurs de la fixture, `roe` par un seul.
     assert metrics["roa"]["count"] == 3

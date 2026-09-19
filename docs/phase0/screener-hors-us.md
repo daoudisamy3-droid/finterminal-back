@@ -22,13 +22,21 @@ question posée, plus un **oui partiel défendable** dont le périmètre est nom
 | **Le taux de réussite** | **51,1 %** sur un tirage aléatoire de l'univers hors US (23/45, IC 95 % [37 % ; 65 %]) — pas 100 %. Le « 31/31 » de la PR #117 porte sur un panel choisi de grandes capitalisations |
 | **Le coût total** | **326 940 appels et 4,0 h** pour tout l'univers ; **189 654 appels et 2,3 h** pour les places principales. Contre **1 requête** côté SEC : un rapport de **41 934 pour 1** en appels par émetteur |
 | **Ce qui casse en premier** | le **débit Yahoo** et la **nature de l'usage** — pas le temps, pas le disque (67 à 116 Mo, sans objet). Puis la profondeur (4 exercices), puis le schéma (`market_cap` sans colonne de devise) |
-| **Le verdict** | **NON à l'échelle de l'univers.** Deux des huit bornes ne suivraient pas de toute façon, une troisième est dégradée à 74 % |
-| **Le oui partiel** | **la liste de places principales**, et non un seuil de taille : elle fait gagner 24,5 points de réussite, le seuil de taille 4,4 (non significatif). Si un chantier part, **piste F** — 1 948 émetteurs, 11 688 appels, **8 min 36 s**, ~1 558 servis |
-| **Une source en masse ?** | **Non.** `filings.xbrl.org` sert 3 919 entités ESEF, gratuitement et sans restriction de licence, **mais zéro pour l'Allemagne et l'Irlande**, en 16 130 requêtes et 14 à 73 Go. ESAP n'ouvre qu'en **2027**, avec les comptes en **2028** |
+| **Le verdict** | **NON par Yahoo à l'échelle de l'univers.** Deux des huit bornes ne suivraient pas de toute façon, une troisième est dégradée à 74 % |
+| **Une source en masse ?** | **Pas de source mondiale — mais DEUX dumps nationaux gratuits.** CVM Brésil : open data, **16 exercices, 16 requêtes, 1 225 émetteurs**. OpenDART Corée : **11 exercices, 44 requêtes, 1 709 émetteurs** (compte gratuit requis). `filings.xbrl.org` sert 3 919 entités ESEF **mais zéro pour l'Allemagne et l'Irlande**. ESAP n'ouvre qu'en **2027**, comptes en **2028** |
+| **Le oui partiel — la recommandation** | **Brésil + Corée par leurs dumps : 2 934 émetteurs pour 60 requêtes**, contre 17 604 par Yahoo pour le même périmètre. **300 fois moins de requêtes, 3 à 4 fois plus de profondeur, 50 % d'émetteurs en plus** que la meilleure piste Yahoo (F : 1 948 émetteurs, 11 688 appels). Et à 16 exercices, le CAGR 5 ans redevient calculable |
+| **Si l'on reste sur Yahoo** | le critère qui porte est **la liste de places**, pas un seuil de taille : +24,5 points de réussite contre +4,4 (non significatif à n = 45) |
+| **Ce que rien ne couvre** | Japon (2 885 émetteurs), Inde (5 555), Hong Kong (1 588), Australie (1 580), Xetra (979) — **pas de dump, et Yahoo à 6 appels l'unité** |
 | **En attendant** | **garder le 200 et ne pas refuser** — un refus jetterait les 9 lignes justes du cas Japon. Ajouter **un champ** : `rows_without_metrics_in_scope`, qui vaut **5 586 sur 5 617** au Japon, soit 99,4 %. Et corriger deux défauts gratuits : `exchange=LSE` seul rend 0, et `universe.delisted` est faux |
 
 **Appels sortants émis par toute cette Phase 0 : 885 vers Yahoo, 39 vers
-`filings.xbrl.org`. Aucun HTTP 429. Aucune écriture en base.**
+`filings.xbrl.org`, et une poignée de sondes `HEAD` vers les portails nationaux.
+Aucun HTTP 429. Aucune écriture en base.**
+
+**Recommandation en une phrase** : ne pas engager le chantier Yahoo à l'échelle
+de l'univers ; instruire à la place **le Brésil par la CVM** (le moins cher du
+dépôt : open data, CSV normalisé, seize exercices, seize requêtes), et d'ici là
+ajouter au screener le seul chiffre qui manque — combien la borne a écarté.
 
 ---
 
@@ -552,13 +560,17 @@ et la première n'est pas une question de moyens :
    déjà tranchée. Un screener « hors US » qui refuse deux de ses huit bornes et
    en dégrade une troisième n'est pas le screener qu'on croit livrer.
 
-**Ce que ce non ne dit PAS** : il ne dit pas qu'une autre source ferait mieux.
-Le §5 mesure qu'aucune n'existe aujourd'hui — l'index ESEF gratuit couvre
-3 919 entités **sans l'Allemagne**, et le point d'accès unique européen n'ouvre
-qu'en 2027, avec les comptes en 2028. Le choix réel n'est donc pas « Yahoo ou une
-archive », c'est **« Yahoo, ou attendre 2028, ou un périmètre réduit »**.
+**Ce non porte sur le CHEMIN YAHOO, pas sur l'objectif.** Le §5 a trouvé mieux
+là où il existe : **deux dumps nationaux gratuits** — CVM Brésil (open data,
+16 exercices, 16 requêtes) et OpenDART Corée (11 exercices, 44 requêtes) —
+couvrent **2 934 émetteurs pour 60 requêtes**, contre 17 604 par Yahoo pour le
+même périmètre et quatre exercices. **Là où un dump existe, il bat Yahoo de
+trois ordres de grandeur en requêtes ET de trois à quatre fois en profondeur.**
+Mais il n'en existe pour aucun des marchés qui pèsent le plus — ni Japon, ni
+Inde, ni Hong Kong, ni Australie, ni Xetra.
 
-**Le « oui » partiel existe, et il est mesurable.** Il est au §4.
+**Le « oui » partiel existe, et il est mesurable.** Il est au §4 — et c'est le
+§4.5, pas le §4.4, qu'il faut lire en premier.
 
 ---
 
@@ -677,6 +689,47 @@ facteur 1,6 seulement — ce n'est pas un compromis avantageux, c'est **un autre
 produit**, et il faut le présenter comme tel plutôt que comme une première étape
 vers A.
 
+### 4.5 Et la piste que le §5 fait apparaître — meilleure que toutes les autres
+
+Le sondage des sources en masse (§5.3) change la réponse à cette section, et il
+faut le dire ici parce que c'est la conclusion opérationnelle du document :
+**là où un dump national existe, il bat le chemin Yahoo sur les deux axes à la
+fois.**
+
+| périmètre | source | émetteurs | requêtes | profondeur | appels par émetteur |
+|---|---|---:|---:|---:|---:|
+| **Brésil (BVMF)** | CVM, open data | **1 225** | **16** | **16 exercices** | **0,013** |
+| **Corée (XKRX+XKOS)** | OpenDART | **1 709** | **44** | 11 exercices | **0,026** |
+| **les deux** | — | **2 934** | **60** | 11 à 16 | **0,020** |
+| le même périmètre par Yahoo | yfinance | 2 934 | **17 604** | **4** | 6 |
+| piste F (§4.4) | yfinance | 1 948 | 11 688 | 4 | 6 |
+
+**2 934 émetteurs pour 60 requêtes et onze à seize exercices**, contre 1 948
+émetteurs pour 11 688 requêtes et quatre exercices. Ce n'est pas un compromis
+meilleur, c'est un ordre de grandeur différent : **300 fois moins de requêtes,
+trois à quatre fois plus de profondeur, et 50 % d'émetteurs en plus.**
+
+Et la profondeur n'est pas un détail de confort : à seize exercices, le **CAGR
+5 ans redevient calculable** — la borne que le §3.4 déclare impossible sur le
+chemin Yahoo. Le Brésil rendrait donc **les huit bornes**, à la seule réserve de
+la capitalisation en montant, qui reste un verrou de schéma et non de données.
+
+**Ce que ça coûte quand même, et qui n'est pas nul** : deux parseurs à écrire, un
+par source, et ils n'ont rien en commun — CSV normalisé côté CVM (le moins cher
+du dépôt : pas de XBRL, pas de chaîne de tags), TXT coréen côté OpenDART, avec
+un mapping de libellés de comptes et une session authentifiée à rejouer. Plus
+deux entrées dans `JOBS`, deux seuils de fraîcheur, et deux devises de
+présentation (BRL, KRW) qui butent sur le même `market_cap` sans colonne de
+devise.
+
+**Ce que ça ne couvre pas, et il faut le dire aussi franchement que le reste** :
+2 934 émetteurs, c'est **5,4 % du dénominateur hors US**. Le Japon (2 885), l'Inde
+(5 555), Hong Kong (1 588), l'Australie (1 580) et Xetra (979) n'ont pas de dump
+et resteraient exactement là où ils sont aujourd'hui. **Un screener « hors US »
+qui ne couvre que le Brésil et la Corée est une promesse qu'il faut nommer avec
+précision**, sinon le zéro japonais reviendra sous une autre forme — et ce
+document existe parce que ce zéro-là avait été mal nommé une première fois.
+
 ---
 
 ## 5. UNE SOURCE EN MASSE HORS US — ce qui a été sondé
@@ -686,7 +739,7 @@ L'archive SEC est ce qui rend le chemin US soutenable : **une requête** pour
 légal pour l'Europe et pour l'Asie. Les mesures ci-dessous sont de **première
 main** sur la piste principale (§5.1), et documentaires sur les autres.
 
-### 5.1 `filings.xbrl.org` — la seule piste sérieuse, et elle échoue sur la géographie
+### 5.1 `filings.xbrl.org` — la piste européenne, et elle échoue sur la géographie
 
 L'index des dépôts **ESEF** tenu par XBRL International. ESEF est obligatoire
 depuis l'exercice 2020 pour tout émetteur d'un marché réglementé de l'UE : le
@@ -767,7 +820,8 @@ dépôt sait déjà lire `ifrs-full`. `xbrl_facts.CONCEPTS` porte un
 priorité sémantique des chaînes de tags IFRS est écrite et testée. Ce qu'il
 faudrait écrire est **l'enveloppe** — xBRL-JSON (OIM) n'a pas la forme des
 companyfacts SEC — pas le mapping des concepts. Le chantier est donc plus petit
-qu'il n'y paraît, et c'est la seule piste dont on puisse le dire.
+qu'il n'y paraît, et c'est la seule piste du §5 dont on puisse le dire — les deux
+dumps nationaux du §5.3, eux, demandent chacun leur propre parseur.
 
 ### 5.2 ESAP — la bonne réponse, et elle n'existe pas avant 2028
 
@@ -782,32 +836,111 @@ puis 2029 et 2030 pour les phases suivantes.
 **Écartée parce qu'elle n'existe pas encore**, et c'est le seul motif. À
 réinterroger en 2028 : c'est la piste qui rendrait ce document caduc.
 
-### 5.3 Les autres pistes, et le motif de chaque échec
+### 5.3 TROIS dumps nationaux existent — et c'est la découverte du chantier
 
-| piste | ce qui existe | verdict |
+Le sondage a été mené place par place, et il contredit ce que j'attendais. **Il
+n'y a pas d'archive mondiale, mais il y a des archives NATIONALES**, et l'une
+d'elles est un équivalent exact de `companyfacts.zip` pour son marché.
+
+#### CVM Brésil — un vrai équivalent, vérifié de première main
+
+`https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_<ANNÉE>.zip`,
+**sans clé, sans compte, en open data**. Mesuré par requête `HEAD` le
+2026-09-19 :
+
+| exercice | `Content-Type` | `Content-Length` |
+|---|---|---:|
+| 2010 | `application/zip` | 8 900 829 |
+| 2020 | `application/zip` | 12 637 854 |
+| 2024 | `application/zip` | **13 396 371** |
+| 2025 | `application/zip` | 12 753 312 |
+
+**2010 à 2025, soit seize exercices**, ~215 Mo compressés au total, et donc **16
+requêtes HTTP**. Contenu du millésime 2024 : 298 Mo décompressés, 19 CSV dont
+`BPA` (actif), `BPP` (passif), `DRE` (résultat), `DFC_MI`/`DFC_MD` (flux),
+`DMPL` (capitaux propres), chacun en version consolidée et individuelle. Les
+colonnes sont déjà normalisées (`CD_CONTA`, `DS_CONTA`, `VL_CONTA`,
+`ESCALA_MOEDA`, `ORDEM_EXERC`) : **aucun parseur XBRL à écrire**. 709 sociétés
+dans l'index 2024.
+
+**Seize exercices contre quatre chez Yahoo, en 16 requêtes contre 7 350.** C'est
+le meilleur rapport valeur/coût de toute cette Phase 0, et il couvre les **1 225
+émetteurs vivants de BVMF**.
+
+#### OpenDART Corée — un dump réel, derrière un compte gratuit
+
+La page vitrine est vide ; la liste réelle est servie par
+`https://opendart.fss.or.kr/disclosureinfo/fnltt/dwld/list.do` (anonyme) et
+chaque fichier par `.../cmm/downloadFnlttZip.do?fl_nm=<NOM>`. Inventaire mesuré :
+**172 ZIP**, nomenclature `ANNÉE_TRIMESTRE_ÉTAT_HORODATAGE.zip`, exercices **2015
+à 2026**, quatre états par période (`BS`, `PL`, `CF`, `CE` — les quatre dont on a
+besoin), `4Q` = annuel, soit **44 fichiers annuels pour 2015-2025**.
+
+Licence **favorable**, vérifiée dans les conditions d'utilisation : service
+gratuit par principe (art. 11①), le copyright du FSS porte sur l'API et les
+programmes et non sur les données (art. 16①), et la seule interdiction de mise à
+disposition de tiers porte sur les **identifiants**, pas sur les données
+(art. 19②).
+
+**Le blocage est un compte, pas un quota** : le téléchargement anonyme rend
+HTTP 200 avec 975 octets de `text/html` — la page d'erreur du site, pas un ZIP —
+même avec `Referer`, un agent de navigateur et le cookie de session. Il faut un
+compte OpenDART connecté (inscription gratuite). Coût d'exploitation restant :
+rejouer une session authentifiée, et **parser du TXT coréen**, donc écrire un
+mapping de libellés de comptes. Couvre **1 709 émetteurs vivants** (622 XKRX +
+1 087 XKOS).
+
+#### TWSE / TPEx Taïwan — une requête, 1 048 sociétés, et aucun historique
+
+`https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci`, **sans clé** : vérifié
+de première main, HTTP 200, **893 277 octets**, 2,7 s. 143 endpoints au total,
+dont 27 financiers (bilan `t187ap07_*`, résultat global `t187ap06_*`), déclinés
+par secteur et par statut de cotation. TPEx expose le même schéma pour le marché
+hors cote.
+
+**Deux limites, et elles sont dirimantes pour un screener** : le service ne rend
+que le **dernier trimestre** (aucun historique, donc aucun CAGR et **aucun
+Piotroski**, qui compare deux exercices), et **il n'y a pas de tableau de flux de
+trésorerie**. Utile comme flux à **accumuler** à partir d'aujourd'hui, inutile
+pour reconstituer le passé. Couvre 1 432 émetteurs vivants (696 XTAI + 736 ROCO).
+
+### 5.4 Les pistes écartées, chacune sur un motif nommé
+
+| piste | ce qui existe | motif de l'écart |
 |---|---|---|
-| **EDINET** (FSA, Japon) | API v2 gratuite, **mais** une `Subscription-Key` est exigée et la documentation impose ~3 s entre deux appels | **écartée pour l'ACCÈS EN MASSE** : à 3 s par appel, les 3 054 lignes japonaises de XJPX coûteraient ~2,5 h pour l'index seul. Pas d'archive |
-| **OpenDART** (FSS, Corée) | clé de 40 caractères obligatoire, plafond constaté ~20 000 requêtes/jour, **et une page de téléchargement en masse** des états financiers KOSPI/KOSDAQ en TXT | **la piste la plus prometteuse d'Asie**, et la seule à offrir quelque chose qui ressemble à un dump. Couvre **un pays** : 630 émetteurs XKRX + 1 089 XKOS dans notre univers |
-| **OAM nationaux** (AMF/BALO, Bundesanzeiger, NSM du FCA) | 27 mécanismes nationaux, un par État membre, chacun avec sa propre interface | **écartée** : c'est la raison d'être d'ESAP. 27 intégrations pour couvrir ce qu'une archive couvrirait, et l'Allemagne — celle qui manque le plus — est précisément derrière le Bundesanzeiger |
-| **Registres de comptes déposés** (INPI, Companies House) | comptes annuels déposés au greffe | **écartée pour ce besoin** : ces registres visent les sociétés au sens large, pas les cotées, et le format y est majoritairement non structuré ou dans un schéma national sans lien avec `ifrs-full` |
-| **HKEX, SGX, ASX, SEDAR+, CVM, BSE/NSE** | portails de dépôt, par émetteur | **non mesuré en détail**, et aucun n'annonce d'archive complète gratuite. C'est le trou d'exploration de ce document, et il porte sur ~18 251 émetteurs de places asiatiques |
-| **jeux de données académiques / Hugging Face** | non trouvé d'équivalent redistribuant ces dépôts en masse | **écartée faute d'objet** |
+| **EDINET** (FSA, Japon) | API v2 gratuite, `Subscription-Key` obligatoire (compte + authentification multifacteur) | **une requête par document, et pas de plage de dates** : `?from=…&to=…` rend **HTTP 404**, le paramètre `date` est unitaire — donc ~3 650 requêtes d'index pour dix ans, plus une par document. Les seuls fichiers en masse sont des **listes de codes**, pas des données. Throttling actif mais **aucune valeur chiffrée dans la spec** (le « 3 s » qui circule est communautaire). Et un **mur légal à 10 ans** : passé la période de consultation, le document n'est plus récupérable par l'API, jamais |
+| **HKEX** | HKEXnews, portail documentaire | **PDF, aucun XBRL d'états financiers.** Le Data Marketplace est un catalogue commercial sans jeu gratuit ni tarif public |
+| **SGX** | SGXNet | **PDF uniquement.** Le XBRL singapourien existe chez l'ACRA, par document et payant, et couvre les sociétés en général, pas les cotées |
+| **ASX** | annonces | **PDF uniquement**, aucun format structuré |
+| **BSE / NSE** (Inde) | XBRL **obligatoire** (SEBI) pour résultats et comptes annuels | **aucune archive ni API en masse gratuite** : diffusion par société et par dépôt. Le MCA facture au document. C'est le cas le plus frustrant — la donnée est structurée et existe, seul l'accès en masse manque. **5 555 émetteurs vivants** (1 884 XNSE + 3 671 XBOM) hors d'atteinte |
+| **SEDAR+** (Canada) | recherche web | **doublement écarté** : pas d'API ni de téléchargement en masse, **et pas de mandat XBRL** au Canada, donc des PDF non structurés |
+| **OAM nationaux UE** (AMF/BALO, Bundesanzeiger, NSM du FCA) | 27 mécanismes, un par État | **c'est la raison d'être d'ESAP.** 27 intégrations pour ce qu'une archive couvrirait — et l'Allemagne, celle qui manque le plus au §5.1, est précisément derrière le Bundesanzeiger |
+| **Registres de comptes déposés** (INPI, Companies House) | comptes annuels au greffe | visent les sociétés au sens large et non les cotées, dans un schéma national sans lien avec `ifrs-full` |
+| **jeux de données académiques / Hugging Face** | rien trouvé côté Europe | **non sondé côté Asie** — seul angle non exploré, nommé au §7 |
 
-### 5.4 La réponse, en une ligne
+### 5.5 La réponse — non pour le monde, oui par marché
 
-**Non, il n'existe pas d'équivalent de `companyfacts.zip` pour l'Europe et
-l'Asie.** Ce qui existe est (a) un index ESEF gratuit, permissif et
-machine-lisible qui couvre **3 919 entités sans l'Allemagne ni l'Irlande**, au
-prix de 16 130 requêtes et 14 à 73 Go ; (b) un point d'accès unique européen qui
-**ouvrira en 2027 et ne portera les comptes qu'en 2028** ; (c) pour l'Asie, des
-API nationales à clé et à quota, dont une seule — OpenDART — offre un semblant de
-dump, pour un seul pays.
+**Il n'existe aucun équivalent mondial de `companyfacts.zip`.** Ce qui existe :
 
-Ce que ça change pour le verdict du §3 : **l'alternative à Yahoo n'existe pas
-aujourd'hui**, donc le choix n'est pas « Yahoo ou une archive », c'est « Yahoo, ou
-attendre 2028, ou rien ». C'est ce qui rend la recommandation du §6 — dire la
-limite plutôt que la combler — moins un pis-aller qu'une position tenable pour
-dix-huit mois.
+| source | émetteurs de notre univers | requêtes | profondeur | obstacle |
+|---|---:|---:|---:|---|
+| **CVM Brésil** | **1 225** | **16** | **16 exercices** | aucun. CSV normalisé, open data |
+| **OpenDART Corée** | **1 709** | **44** | 11 exercices | compte gratuit + parseur de TXT coréen |
+| TWSE/TPEx Taïwan | 1 432 | ~2 | **dernier trimestre** | ni historique ni flux de trésorerie |
+| `filings.xbrl.org` ESEF | ~3 919 entités | 16 130 | 2020-2025 | **zéro DE, zéro IE** ; 14 à 73 Go |
+| ESAP | tout l'UE | — | — | **n'ouvre qu'en 2027, comptes en 2028** |
+
+**Brésil et Corée réunis : 2 934 émetteurs pour 60 requêtes**, avec onze à seize
+exercices de profondeur. Le même périmètre par Yahoo coûterait **17 604
+requêtes** et ne rendrait que quatre exercices. **Le rapport est de 293 pour 1 en
+requêtes, et de 3 à 4 pour 1 en profondeur, dans le bon sens.**
+
+Ce que ça change pour le verdict du §3 : **l'alternative à Yahoo n'est pas
+« rien », elle est « par marché »** — et elle est meilleure que Yahoo partout où
+elle existe. Ce que ça ne change pas : elle n'existe pour **aucun** des marchés
+qui pèsent le plus dans notre dénominateur. Le Japon (2 885 émetteurs), l'Inde
+(5 555), Hong Kong (1 588), l'Australie (1 580) et l'Allemagne (979 sur XETR)
+restent hors d'atteinte en masse. Voir le §4.5, qui en tire la conséquence.
 
 ---
 
@@ -901,7 +1034,24 @@ chantier n'écrit rien dans `app/` :
   qualité de toute découverte, financière ou non — et il déplace la moitié de
   l'écart mesuré au §4.3.
 
-### 6.3 Et l'issue qui n'exige aucun chantier
+### 6.3 L'ordre dans lequel engager, si l'on engage
+
+Conséquence directe des §4.5 et §5.5, et c'est la seule recommandation de
+séquence de ce document :
+
+1. **Instruire le Brésil par la CVM** — 13 Mo à télécharger, aucun compte,
+   aucune clé, aucun parseur XBRL. C'est le seul pas dont le coût d'instruction
+   est inférieur à une demi-journée, et il répond à la question qui reste
+   ouverte : le CSV se mappe-t-il sur les 37 concepts du dépôt ? **Tant que cette
+   question n'est pas tranchée, tout le reste est prématuré.**
+2. **Trancher la nature de l'usage yfinance** (§3.3 point 1). Ce n'est pas une
+   mesure, c'est une décision, et elle conditionne tout périmètre au-delà de la
+   piste F.
+3. **Trancher la capitalisation en montant** (§3.3 point 3) — colonne de devise,
+   conversion, ou borne restreinte au périmètre US. Aucun dump ne résout celle-là.
+4. Et seulement ensuite, la Corée, puis éventuellement une piste Yahoo.
+
+### 6.4 Et l'issue qui n'exige aucun chantier
 
 `/fundamentals/long` et `/quality` répondent déjà sur toute cotation que Yahoo
 couvre, et la note du screener y renvoie. Pour l'usage réel — « j'ai repéré
@@ -935,12 +1085,18 @@ requêtes.
    dans les six.
 6. **Le nombre exact d'entrées périmées de `universe`.** `RPS.L` le prouve, le
    volume ne l'est pas.
-7. **L'accès en masse aux états financiers en ASIE hors Corée et Japon.** HKEX,
-   ASX, SGX, TWSE/TPEx, BSE/NSE, SEDAR+ et la CVM brésilienne n'ont pas été
-   sondés en détail. C'est le trou d'exploration assumé de ce document, et il
-   porte sur **18 251 émetteurs de places asiatiques vivants** — 33,5 % du
-   dénominateur, contre 8 288 pour les places européennes. Si une de ces places
-   publiait un dump, elle vaudrait plus que tout le §5.1.
+7. **Le CONTENU des deux dumps nationaux.** L'existence, la profondeur, le
+   volume et la licence de la CVM et d'OpenDART sont mesurés ; **ce qu'ils
+   contiennent réellement ne l'est pas**. Personne n'a encore ouvert un CSV de la
+   CVM pour vérifier que `DS_CONTA` se mappe sur les 37 concepts du dépôt, ni
+   compté combien d'émetteurs de BVMF y figurent effectivement. Le rapprochement
+   est en plus impossible par identifiant : la CVM indexe par **CNPJ**,
+   `universe` par symbole Yahoo. **C'est le prochain travail, et il ne coûte
+   qu'un téléchargement de 13 Mo.**
+8. **Le volume d'OpenDART**, faute de compte : les 44 fichiers annuels n'ont pas
+   pu être pesés, le téléchargement anonyme rendant la page d'erreur du site.
+9. **Les jeux de données académiques et Hugging Face côté ASIE.** Sondés pour
+   l'Europe, pas pour l'Asie. Seul angle du §5 non exploré.
 8. **Le recoupement entre les 3 919 entités ESEF et notre univers.** Impossible
    sans LEI ni ISIN dans `universe` ; les 47 % du §5.1 sont un rapport d'ordres
    de grandeur, pas une intersection.

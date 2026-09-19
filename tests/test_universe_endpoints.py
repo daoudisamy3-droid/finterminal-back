@@ -737,12 +737,33 @@ def test_reponse_porte_les_deux_snapshots_distincts(client):
 
 
 def test_options_expose_les_bornes_observees_par_metrique(client):
+    """Les SEIZE métriques servies, et l'histoire de ce test vaut la peine.
+
+    Il épinglait NEUF métriques alors que la route en sert seize depuis la
+    PR #113 (filtres de découverte : capitalisation en montant, Piotroski,
+    Altman Z″, ROIC, dette/capitalisation, rendement du dividende, achats
+    groupés d'initiés). Il n'a pas échoué pendant tout ce temps parce qu'il ne
+    s'exécutait NULLE PART : il exige un vrai Postgres, le poste de travail n'en
+    a pas, et la CI le sautait faute de `TEST_DATABASE_URL`.
+
+    **Un test qui ne tourne pas ne protège rien, et il pourrit.** Celui-ci a
+    échoué à la première seconde où un Postgres jetable est apparu en CI, et
+    c'est la meilleure preuve que le service en valait la peine.
+
+    La liste reste écrite à la main plutôt que dérivée de la route : la dériver
+    ferait comparer la route à elle-même, et une métrique supprimée par erreur
+    passerait sans bruit.
+    """
     payload = client.get("/api/v1/screener/options").json()
     metrics = payload["metrics"]
     assert set(metrics) == {
+        # Les neuf d'origine, adossées à `financial_metrics`.
         "roe", "roa", "net_margin", "operating_margin", "lt_debt_to_equity",
         "current_ratio", "revenue_cagr_3y", "revenue_cagr_5y",
         "net_income_cagr_3y",
+        # Les sept de la PR #113, adossées à `discovery_metrics`.
+        "market_cap_usd", "piotroski", "altman_z2", "roic",
+        "debt_to_market_cap", "dividend_yield", "insider_buyers",
     }
     # `roa` est porté par 3 émetteurs de la fixture, `roe` par un seul.
     assert metrics["roa"]["count"] == 3
@@ -924,3 +945,199 @@ def test_un_terme_trop_long_est_refuse_avant_la_base(client):
     """Un symbole fait au plus 24 caractères : au-delà, rien à matcher."""
     reponse = client.get("/api/v1/screener", params={"q": "A" * 200, "limit": 50})
     assert reponse.status_code == 422
+
+
+# ---------------------------------------------------------------------------
+# Screener : `exchange` désigne une PLACE, donc il lève le défaut de place
+# ---------------------------------------------------------------------------
+
+
+def test_exchange_hors_us_ne_rend_plus_zero(client):
+    """`exchange=LSE` rendait 0 : le défaut de MIC US survivait au paramètre.
+
+    Dans la fixture, `0IDR.L` est la seule ligne `exchange=LSE` (`mic=XLON`,
+    siège américain). La liste blanche par défaut étant disjointe de XLON, la
+    requête rendait 0 — un zéro garanti par construction, qui se lit « il n'y a
+    rien à Londres ».
+
+    Mesuré en production le 2026-09-19 avant correctif : 0 ligne, alors que 3 391
+    portent `exchange = 'LSE'`. Après : 533 avec le défaut de pays, 2 697 avec
+    `country=all`.
+    """
+    payload = client.get(
+        "/api/v1/screener", params={"exchange": "LSE", "limit": 200}
+    ).json()
+    assert payload["total"] == 1
+    assert symbols(payload) == ["0IDR.L"]
+
+
+def test_exchange_hors_us_avec_country_all_rend_toute_la_place(client):
+    """Les deux axes se cumulent : la place par `exchange`, le siège par `country`."""
+    payload = client.get(
+        "/api/v1/screener",
+        params={"exchange": "GER", "country": "all", "limit": 200},
+    ).json()
+    assert payload["total"] == 8
+    assert "AIXA.DE" in symbols(payload)
+    assert all(item["exchange"] == "GER" for item in payload["items"])
+
+
+def test_exchange_seul_garde_le_defaut_de_pays(client):
+    """Conséquence assumée : `exchange` lève le défaut de PLACE, pas celui de PAYS.
+
+    `exchange=GER` rend la seule ligne XETRA de siège américain (`EO5.DE`), pas
+    les huit. C'est exactement ce que rend `mic=XETR`, et c'est voulu : deux
+    paramètres qui désignent la même chose ne doivent pas avoir deux portées.
+    """
+    payload = client.get(
+        "/api/v1/screener", params={"exchange": "GER", "limit": 200}
+    ).json()
+    assert symbols(payload) == ["EO5.DE"]
+
+
+def test_exchange_us_ne_regresse_pas(client):
+    """Le correctif ne peut RIEN changer aux codes de places américaines.
+
+    Un code `exchange` ne porte qu'un seul MIC (mesuré, zéro exception sur 84) :
+    la clause de liste blanche était donc soit entièrement redondante — cas des
+    codes US — soit entièrement excluante. `exchange=NYQ` rend 15 lignes avant
+    comme après sur la fixture, 2 361 avant comme après en production.
+    """
+    payload = client.get(
+        "/api/v1/screener", params={"exchange": "NYQ", "limit": 200}
+    ).json()
+    assert payload["total"] == 15
+    assert all(item["mic"] == "XNYS" for item in payload["items"])
+
+
+def test_exchange_atteint_lotc_comme_mic_le_faisait_deja(client):
+    """`exchange=PNK` rend l'OTC, exactement comme `mic=OTCM`.
+
+    Deux chemins vers le même périmètre, et c'est la preuve que la levée porte
+    sur l'AXE et pas sur une place particulière.
+    """
+    par_exchange = client.get(
+        "/api/v1/screener", params={"exchange": "PNK", "limit": 200}
+    ).json()
+    par_mic = client.get("/api/v1/screener", params={"mic": "OTCM"}).json()
+    assert set(symbols(par_exchange)) == set(symbols(par_mic)) == {"ADNY", "AEDC", "AEGG"}
+
+
+def test_exchange_all_ne_leve_aucun_defaut(client):
+    """`all` neutralise SON filtre ; il ne redéfinit pas le périmètre par défaut."""
+    avec_all = client.get(
+        "/api/v1/screener", params={"exchange": "all", "limit": 200}
+    ).json()
+    defaut = client.get("/api/v1/screener", params={"limit": 200}).json()
+    assert avec_all["total"] == defaut["total"] == 33
+
+
+# ---------------------------------------------------------------------------
+# Screener : COMBIEN la borne a écarté faute de métrique
+# ---------------------------------------------------------------------------
+
+
+def test_le_comptage_dit_combien_de_lignes_navaient_aucune_metrique(client):
+    """Le chiffre qui manquait : la note disait que ça arrive, pas à quel point.
+
+    Sur la fixture, le périmètre par défaut compte 33 lignes dont 11 n'ont de
+    ligne NI dans `financial_metrics` NI dans `discovery_metrics`. `min_roe=0`
+    rend 1 ligne (EOG) : sans le comptage, ce 1 sur 33 se lit « une seule société
+    a un ROE positif », alors qu'un tiers du périmètre n'a pas pu être interrogé.
+
+    Mesuré en production le 2026-09-19 sur le cas du brief : `country=Japan`
+    compte 5 617 lignes vivantes, dont 5 586 sans aucune métrique — 99,4 %.
+    """
+    payload = client.get(
+        "/api/v1/screener", params={"min_roe": 0, "limit": 200}
+    ).json()
+    assert payload["total"] == 1
+    assert payload["financial_filters"]["rows_without_metrics_in_scope"] == 11
+    assert payload["financial_filters"]["applied"] == ["min_roe"]
+
+
+def test_le_comptage_porte_sur_le_perimetre_CATEGORIEL_et_pas_sur_le_total(client):
+    """Le comptage ne bouge pas quand on serre la borne : il compte le périmètre.
+
+    C'est la propriété qui le rend lisible. `min_roe=0` rend 1 ligne et
+    `min_roe=99` en rend 0 ; les deux ont 11 lignes sans métrique, parce que
+    l'absence de donnée ne dépend pas du seuil demandé. Un comptage qui suivrait
+    le total serait un second total, pas une mesure de couverture.
+    """
+    large = client.get("/api/v1/screener", params={"min_roe": 0, "limit": 200}).json()
+    serre = client.get("/api/v1/screener", params={"min_roe": 99, "limit": 200}).json()
+
+    assert (large["total"], serre["total"]) == (1, 0)
+    assert (
+        large["financial_filters"]["rows_without_metrics_in_scope"]
+        == serre["financial_filters"]["rows_without_metrics_in_scope"]
+        == 11
+    )
+
+    # Et il SUIT le périmètre catégoriel : ajouter `sector=Energy` le fait
+    # tomber de 11 à 7, parce que 7 des 11 lignes sans métrique sont classées
+    # Energy. Un chiffre qui ne bougerait pas là serait un compteur global
+    # déguisé en compteur de périmètre.
+    sectoriel = client.get(
+        "/api/v1/screener",
+        params={"sector": "Energy", "min_roe": 0, "limit": 200},
+    ).json()
+    assert sectoriel["financial_filters"]["rows_without_metrics_in_scope"] == 7
+
+
+def test_un_zero_de_couverture_se_distingue_dun_zero_de_critere(client):
+    """DEUX zéros, deux causes, et c'est le champ qui les sépare.
+
+    `country=Germany&mic=all&min_roe=0` rend 0 sur 7 lignes, dont **7** sans
+    aucune métrique : le zéro est un zéro de COUVERTURE, la question n'a pas pu
+    être posée. `min_roe=99` sur le périmètre US rend 0 sur 33 lignes dont 11
+    sans métrique : là, 22 lignes ont été mesurées puis écartées sur leur mesure.
+    Le même `total: 0` porte deux faits opposés.
+    """
+    couverture = client.get(
+        "/api/v1/screener",
+        params={"country": "Germany", "mic": "all", "min_roe": 0, "limit": 200},
+    ).json()
+    critere = client.get(
+        "/api/v1/screener", params={"min_roe": 99, "limit": 200}
+    ).json()
+
+    assert couverture["total"] == critere["total"] == 0
+    assert couverture["financial_filters"]["rows_without_metrics_in_scope"] == 7
+    assert critere["financial_filters"]["rows_without_metrics_in_scope"] == 11
+
+
+def test_le_comptage_est_null_sans_borne_active(client):
+    """Sans borne, rien n'a été écarté faute de métrique — et rien n'est compté.
+
+    `null` et pas `0` : zéro affirmerait qu'aucune ligne du périmètre n'est sans
+    métrique, alors qu'il y en a 11 sur 33.
+    """
+    payload = client.get("/api/v1/screener", params={"limit": 200}).json()
+    assert payload["total"] == 33
+    assert payload["financial_filters"]["rows_without_metrics_in_scope"] is None
+    assert payload["financial_filters"]["note"] is None
+
+
+def test_le_total_est_inchange_par_larrivee_du_comptage(client):
+    """Non-régression du total, sur toutes les bornes que la fixture exerce.
+
+    Le comptage voyage dans la MÊME requête que le total, sous forme de
+    `count(*) FILTER (WHERE …)`. Si cette réécriture changeait un seul total,
+    c'est ici que ça se verrait — et en production les six périmètres mesurés
+    rendent le même total avant et après.
+    """
+    cas = [
+        ({"min_roe": 0}, 1),
+        ({"max_lt_debt_to_equity": 0.5}, 1),
+        ({"min_roa": 0}, 2),
+        ({"min_market_cap": 50e9}, 7),
+        ({"min_roe": 0, "min_roa": 0}, 1),
+        ({"sector": "Energy", "min_roe": 0}, 1),
+    ]
+    for params, attendu in cas:
+        payload = client.get(
+            "/api/v1/screener", params={**params, "limit": 200}
+        ).json()
+        assert payload["total"] == attendu, params
+        assert payload["total"] == len(payload["items"]), params

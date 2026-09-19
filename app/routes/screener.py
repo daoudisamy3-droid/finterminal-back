@@ -18,7 +18,19 @@ TROIS tables, trois natures — ne pas les confondre :
 
 Les DEUX jointures sont des LEFT JOIN : un émetteur sans métrique reste dans
 la liste avec des `null`. Ce n'est qu'un filtre ACTIF sur ces colonnes qui
-l'écarte — `null > 15` vaut `UNKNOWN`, pas `TRUE`.
+l'écarte — `null > 15` vaut `UNKNOWN`, pas `TRUE`. Combien de lignes du
+périmètre sont dans ce cas est SERVI, dans
+`financial_filters.rows_without_metrics_in_scope` : dire qu'une absence arrive
+sans dire à quel point laissait lire « le critère est rare » là où il faut lire
+« la question n'a pas pu être posée ».
+
+DEUX COLONNES DE PLACE, `exchange` et `mic`, et les confondre a déjà coûté deux
+fois. Mesuré le 2026-09-19 : 84 valeurs d'`exchange` pour 71 de `mic`, plus 347
+lignes qui portent un `exchange` sans MIC. La relation est fonctionnelle dans ce
+sens — aucun code `exchange` ne porte deux MIC — mais pas dans l'autre : `XLON`
+porte `LSE` (3 391 lignes) ET `IOB` (786). D'où deux nombres qu'on lit souvent
+l'un pour l'autre : `exchange = 'LSE'` fait **3 391** lignes, `mic = 'XLON'`
+**4 177**. Le screener filtre sur les deux, séparément.
 """
 
 from __future__ import annotations
@@ -27,7 +39,7 @@ import logging
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -194,6 +206,19 @@ def _is_all(value: str | None) -> bool:
     return value is not None and value.strip().lower() == ALL_SENTINEL
 
 
+def _blank_to_none(value: str | None) -> str | None:
+    """Une valeur blanche est une ABSENCE, jamais une valeur à filtrer.
+
+    Même doctrine que `clean_sector` sur `universe.sector` : `null` ≠ `""`, dans
+    les deux sens. `""` était déjà traité comme absent partout — une chaîne vide
+    est falsy — mais `"   "` ne l'était pas et produisait un filtre sur la chaîne
+    vide, donc zéro ligne sans que rien ne le dise.
+    """
+    if value is None:
+        return None
+    return value.strip() or None
+
+
 def build_filters(
     *,
     sector: str | None,
@@ -211,6 +236,40 @@ def build_filters(
     Deux défauts implicites, tous deux neutralisables par un paramètre explicite :
     `country=United States` et la whitelist de MIC US (`mic=all` ou `mic=OTCM`
     pour élargir). Les lignes délistées sont exclues sauf `include_delisted=true`.
+
+    **UN `exchange` EXPLICITE LÈVE LE DÉFAUT DE PLACE, comme un `mic`
+    explicite** — c'est la correction du défaut mesuré ci-dessous. `exchange` et
+    `mic` désignent la MÊME chose, une place de cotation : l'univers porte
+    **84 codes `exchange` pour 71 MIC**, et la relation est FONCTIONNELLE dans
+    ce sens (mesuré sur la base de production le 2026-09-19 : **zéro** code
+    `exchange` porte plus d'un MIC ; quatre MIC portent plusieurs codes, dont
+    `XLON` = `LSE` + `IOB`). Un code `exchange` est donc une désignation de
+    place strictement plus fine qu'un MIC, et un défaut de place n'a aucune
+    raison de survivre à une désignation de place plus précise.
+
+    Sans cette levée, `exchange=LSE` rendait **0** : le défaut restait sur la
+    liste blanche américaine, disjointe de `XLON` par construction, donc le
+    zéro était garanti quoi que porte la base. Et ce n'était pas un cas
+    particulier de Londres — **77 des 84 codes `exchange` rendaient 0**,
+    c'est-à-dire **92 236 lignes vivantes inatteignables** par `exchange=`
+    seul. Les 7 qui marchaient sont exactement les codes des places
+    américaines, pour lesquels la clause était redondante.
+
+    Non-régression PROUVÉE et non pas relue : un code `exchange` ne portant
+    qu'un seul MIC, la clause de liste blanche est soit entièrement redondante
+    (code d'une place US) soit entièrement excluante (toute autre place). La
+    lever ne peut donc qu'AJOUTER des lignes aux codes non US, jamais en
+    retirer ni en changer un seul aux codes US.
+
+    Ce qui NE change pas, et il faut le dire plutôt que de le découvrir :
+    le défaut `country=United States` reste. `exchange=LSE` rend **533** lignes
+    (des sociétés de siège américain cotées à Londres), pas 2 697 — exactement
+    ce que rend déjà `mic=XLON`. Chaque paramètre explicite lève le défaut de
+    SON axe, et le pays du siège est un autre axe que la place. Tout Londres
+    s'écrit `exchange=LSE&country=all`.
+
+    `exchange=all` ne lève rien : ce sentinel neutralise le filtre de place,
+    il ne DÉSIGNE aucune place.
     """
     filters: list[ColumnElement[bool]] = []
 
@@ -220,8 +279,28 @@ def build_filters(
     if country and not _is_all(country):
         filters.append(Universe.country == country)
 
+    # UNE VALEUR BLANCHE N'EST PAS UNE DÉSIGNATION, sur les deux colonnes de
+    # place. `exchange=""` était déjà traité comme absent — une chaîne vide est
+    # falsy — mais `exchange="   "` passait la garde et produisait
+    # `universe.exchange = ''`, c'est-à-dire un filtre sur « la place dont le
+    # code est vide » : zéro ligne, sans que rien ne le dise. Le défaut rendait
+    # ce zéro invisible parmi les autres ; maintenant que `exchange` lève le
+    # défaut de place, il deviendrait un zéro qu'on attribuerait à la levée.
+    # Deux valeurs qui veulent dire la même chose doivent se comporter pareil,
+    # et la même normalisation vaut pour `mic` — sinon les deux paramètres de la
+    # même colonne divergent sur le même caractère.
+    exchange = _blank_to_none(exchange)
+    mic = _blank_to_none(mic)
+
+    # Un `exchange` explicite est une désignation de PLACE : il lève le défaut
+    # de place. Cette condition doit rester IDENTIQUE à celle qui pose la clause
+    # `exchange` plus bas — si les deux divergeaient, on pourrait lever le défaut
+    # sans filtrer, c'est-à-dire élargir le screener au monde entier sur une
+    # valeur que rien ne filtre.
+    venue_named = bool(exchange) and not _is_all(exchange)
     if mic is None:
-        filters.append(Universe.mic.in_(sorted(WHITELIST_MIC_US)))
+        if not venue_named:
+            filters.append(Universe.mic.in_(sorted(WHITELIST_MIC_US)))
     elif not _is_all(mic):
         filters.append(Universe.mic == mic.strip().upper())
 
@@ -432,22 +511,151 @@ FINANCIAL_FILTERS_NOTE = (
     "est le pays du SIÈGE, pas celui de la place. Mesuré : "
     "`country=all&mic=all&min_roe=15` rend 1 064 lignes, toutes cotées aux "
     "États-Unis. Les filtres catégoriels, eux, couvrent tout l'univers "
-    "(102 268 lignes, 117 pays, 84 places). "
+    "(102 268 lignes, 117 pays, 84 codes de place pour 71 MIC). "
+    "`rows_without_metrics_in_scope` compte combien de lignes du périmètre "
+    "catégoriel n'ont AUCUNE ligne de métrique : ces lignes sont sorties par "
+    "absence de donnée, pas pour avoir échoué au critère. "
     "Pour un ratio hors US, passer par `/api/v1/ticker/{symbole}/"
     "fundamentals/long` ou `/quality`."
 )
 
+# Le champ qui manquait : COMBIEN la borne a écarté faute de donnée.
+#
+# La note dit que ça arrive. Elle ne dit pas que ça arrive à 99,4 %. Mesuré sur
+# la base de production le 2026-09-19, `country=Japan` sans borne :
+#
+#   5 617 lignes vivantes, dont 31 portent une ligne de métrique
+#         et 5 586 n'en portent AUCUNE — soit 99,4 %.
+#
+# Un appelant qui lit « total: 9 » sur `min_roe=15`, ou « total: 0 » sur
+# `min_piotroski=7` (mesuré : 0), ne peut pas distinguer « le critère est rare »
+# de « la question n'a pas pu être posée à 5 586 lignes sur 5 617 ». Le premier
+# est un fait sur le marché japonais, le second un fait sur notre couverture, et
+# ils appellent des conclusions opposées.
+#
+# CE QUE LE CHAMP COMPTE, EXACTEMENT : les lignes qui satisfont tous les filtres
+# CATÉGORIELS (recherche, pays, place, secteur, radiation, SIC…) et qui n'ont de
+# ligne NI dans `financial_metrics` NI dans `discovery_metrics`. Donc les lignes
+# auxquelles AUCUNE borne financière ne pouvait s'appliquer, quelle que soit la
+# borne demandée. Ce n'est pas le nombre de lignes écartées par la borne : une
+# ligne qui porte un `roe` de 3 % et échoue à `min_roe=15` n'y est pas, et ne
+# doit pas y être — elle a été mesurée, puis écartée sur sa mesure.
+#
+# Les DEUX tables, et pas seulement `financial_metrics` : les bornes de
+# découverte (`min_market_cap`, `min_piotroski`, `min_altman_z2`, `min_roic`,
+# `min_insider_*`) lisent `discovery_metrics`. Les deux jeux de symboles sont
+# identiques aujourd'hui (6 989 lignes chacun, zéro symbole de découverte absent
+# des métriques, mesuré) — la seconde condition est donc gratuite en résultat
+# comme en coût, et elle reste JUSTE le jour où les deux ingestions divergeront.
+# S'appuyer sur l'égalité mesurée serait s'appuyer sur un invariant
+# d'ingestion, pas sur le schéma.
+ABSENT_FROM_BOTH_METRIC_TABLES = and_(
+    FinancialMetrics.symbol.is_(None), DiscoveryMetrics.symbol.is_(None)
+)
 
-def financial_filters_coverage(applied: list[str]) -> dict[str, Any]:
+# LEFT JOIN, jamais INNER : sans borne financière active, la présence de la
+# jointure ne doit retirer aucune ligne de l'univers.
+#
+# `select_from(Universe).outerjoin(...)` est explicite à dessein. Laisser
+# SQLAlchemy inférer le FROM depuis les colonnes sélectionnées produit un
+# PRODUIT CARTÉSIEN silencieux entre les deux tables — il ne le signale qu'en
+# `SAWarning`, et le total explose sans qu'aucune requête n'échoue.
+#
+# La seconde jointure suit la même règle. `discovery_metrics` porte la
+# capitalisation, les scores et les initiés ; sans borne active sur ces
+# colonnes, sa présence ne doit retirer aucune ligne. Le `select_from` explicite
+# reste obligatoire : avec deux tables jointes, une inférence de FROM ne
+# produirait plus un produit cartésien mais DEUX.
+METRICS_JOIN = FinancialMetrics.symbol == Universe.symbol
+DISCOVERY_JOIN = DiscoveryMetrics.symbol == Universe.symbol
+
+
+async def count_total_and_scope(
+    session: AsyncSession,
+    *,
+    categorical: list[ColumnElement[bool]],
+    metric_filters: list[ColumnElement[bool]],
+) -> tuple[int, int | None]:
+    """Le total servi, et combien de lignes du périmètre n'ont aucune métrique.
+
+    DEUX COMPTES EN UNE REQUÊTE, et c'est la mesure qui a choisi la forme.
+
+    Le total et le comptage du périmètre ont des sélectivités OPPOSÉES : le
+    total part de la borne, donc de l'index de `financial_metrics` (≤ 6 989
+    lignes) ; le comptage part de `fm.symbol IS NULL`, donc du parcours du
+    périmètre catégoriel dans `universe` (112 671 lignes, 187 Mo). Deux requêtes
+    séparées parcourent donc DEUX fois ce périmètre et paient deux allers-
+    retours. Mesuré sur la base de production le 2026-09-19, travail serveur
+    ajouté au seul total :
+
+    | périmètre | deux requêtes | une requête `FILTER` |
+    |---|---:|---:|
+    | défaut US + `min_roe=15` | +9,67 ms | **+4,97 ms** |
+    | `country=Japan` + `min_roe=15` | +7,76 ms | **+3,39 ms** |
+    | `country=all&mic=all` + `min_roe=15` | +41,33 ms | **+38,63 ms** |
+    | `q=bank` + `min_roe=15` | +125,62 ms | **+51,24 ms** |
+
+    Une requête, un parcours, un aller-retour : jamais plus cher, et 2,5 fois
+    moins cher sur le pire cas — la recherche libre, où `name` n'est pas indexé
+    et où le parcours séquentiel est déjà le poste dominant.
+
+    **Le total reste identique.** `count(*) FILTER (WHERE …)` applique les mêmes
+    prédicats avec la même logique à trois valeurs, `NULL` compris : vérifié sur
+    six périmètres, total et comptage d'accord avec les deux requêtes séparées.
+
+    **Sans borne active, le `count(*)` nu d'avant.** Pas un octet de SQL en plus
+    sur la découverte purement catégorielle : aucun risque de régression là où il
+    n'y a rien à mesurer, et pas de comptage payé pour une question que personne
+    n'a posée.
+    """
+    if metric_filters:
+        counts = (
+            await session.execute(
+                select(
+                    func.count().filter(*metric_filters).label("total"),
+                    func.count()
+                    .filter(ABSENT_FROM_BOTH_METRIC_TABLES)
+                    .label("without_metrics"),
+                )
+                .select_from(Universe)
+                .outerjoin(FinancialMetrics, METRICS_JOIN)
+                .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
+                .where(*categorical)
+            )
+        ).one()
+        return counts.total, counts.without_metrics
+
+    total = (
+        await session.execute(
+            select(func.count())
+            .select_from(Universe)
+            .outerjoin(FinancialMetrics, METRICS_JOIN)
+            .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
+            .where(*categorical)
+        )
+    ).scalar_one()
+    return total, None
+
+
+def financial_filters_coverage(
+    applied: list[str], rows_without_metrics: int | None = None
+) -> dict[str, Any]:
     """Ce que les bornes financières couvrent VRAIMENT, et quand ça mord.
 
-    `note` n'apparaît que lorsqu'une borne est active : sans borne, la
-    jointure ne retire rien et l'avertissement serait du bruit sur chaque
-    réponse de découverte catégorielle.
+    `note` et `rows_without_metrics_in_scope` n'apparaissent que lorsqu'une
+    borne est active : sans borne, la jointure ne retire rien, l'avertissement
+    serait du bruit sur chaque réponse de découverte catégorielle, et le
+    comptage répondrait à une question que personne n'a posée — tout en coûtant
+    son parcours (mesuré : jusqu'à 41 ms serveur sur l'univers entier).
+
+    `null` et pas `0` quand aucune borne n'est active : zéro se lirait
+    « aucune ligne sans métrique », c'est-à-dire l'inverse de la vérité sur le
+    périmètre par défaut, où 2 032 lignes sur 7 309 n'en ont aucune.
     """
     return {
         "applied": applied,
         "universe": FINANCIAL_FILTERS_UNIVERSE,
+        "rows_without_metrics_in_scope": rows_without_metrics if applied else None,
         "note": FINANCIAL_FILTERS_NOTE if applied else None,
     }
 
@@ -473,7 +681,16 @@ async def screen(
             f"`{DEFAULT_COUNTRY}`. Avec `q`, le défaut tombe."
         ),
     ),
-    exchange: str | None = Query(None, description="Code place (NYQ, NMS, FRA…)"),
+    exchange: str | None = Query(
+        None,
+        description=(
+            "Code place (NYQ, NMS, FRA, LSE…), 84 valeurs pour 71 MIC. Un code "
+            "explicite LÈVE le défaut de place au même titre que `mic` : "
+            "`exchange=LSE` rendait 0 tant qu'il ne le levait pas. Le défaut "
+            f"`country={DEFAULT_COUNTRY}` reste, lui — pour tout Londres, "
+            "`exchange=LSE&country=all`."
+        ),
+    ),
     mic: str | None = Query(
         None,
         description=(
@@ -663,8 +880,13 @@ async def screen(
     elif country is None:
         country = DEFAULT_COUNTRY
 
-    filters = build_search_filter(q)
-    filters += build_filters(
+    # Les DEUX listes restent séparées jusqu'au bout, et ce n'est pas du
+    # rangement : le comptage du périmètre porte sur les catégoriels SEULS.
+    # Les fondre puis tenter de les redécouper produirait le chiffre qu'on
+    # cherche précisément à ne pas servir — « combien de lignes la borne a
+    # écartées », toutes causes confondues.
+    categorical = build_search_filter(q)
+    categorical += build_filters(
         sector=sector,
         industry=industry,
         country=country,
@@ -699,41 +921,21 @@ async def screen(
             "min_revenue_cagr_5y": min_revenue_cagr_5y,
             "min_net_income_cagr_3y": min_net_income_cagr_3y,
     }
-    filters += build_metric_filters(metric_bounds)
+    metric_filters = build_metric_filters(metric_bounds)
+    filters = categorical + metric_filters
     applied_financial = sorted(k for k, v in metric_bounds.items() if v is not None)
 
-    # LEFT JOIN, jamais INNER : sans borne financière active, la présence de la
-    # jointure ne doit retirer aucune ligne de l'univers.
-    #
-    # `select_from(Universe).outerjoin(...)` est explicite à dessein. Laisser
-    # SQLAlchemy inférer le FROM depuis les colonnes sélectionnées produit un
-    # PRODUIT CARTÉSIEN silencieux entre les deux tables — il ne le signale
-    # qu'en `SAWarning`, et le total explose sans qu'aucune requête n'échoue.
-    join_clause = (FinancialMetrics.symbol == Universe.symbol)
-    # DEUXIÈME LEFT JOIN, même règle que le premier. `discovery_metrics` porte
-    # la capitalisation, les scores et les initiés ; sans borne active sur ces
-    # colonnes, sa présence ne doit retirer aucune ligne. Le `select_from`
-    # explicite reste obligatoire : avec deux tables jointes, une inférence de
-    # FROM ne produirait plus un produit cartésien mais DEUX.
-    discovery_join = (DiscoveryMetrics.symbol == Universe.symbol)
-
-    total = (
-        await session.execute(
-            select(func.count())
-            .select_from(Universe)
-            .outerjoin(FinancialMetrics, join_clause)
-            .outerjoin(DiscoveryMetrics, discovery_join)
-            .where(*filters)
-        )
-    ).scalar_one()
+    total, rows_without_metrics = await count_total_and_scope(
+        session, categorical=categorical, metric_filters=metric_filters
+    )
 
     rows = (
         (
             await session.execute(
                 select(*LIST_COLUMNS, *METRIC_LIST_COLUMNS, *DISCOVERY_LIST_COLUMNS)
                 .select_from(Universe)
-                .outerjoin(FinancialMetrics, join_clause)
-                .outerjoin(DiscoveryMetrics, discovery_join)
+                .outerjoin(FinancialMetrics, METRICS_JOIN)
+                .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
                 .where(*filters)
                 # Pertinence quand on cherche ET qu'aucun tri n'est demandé.
                 # Un `sort=roe` explicite l'emporte : l'appelant a dit ce qu'il
@@ -767,7 +969,9 @@ async def screen(
         snapshot_date_source=snapshot_source,
         metrics_snapshot_date=metrics_snapshot,
         metrics_source_snapshot=metrics_source,
-        financial_filters=financial_filters_coverage(applied_financial),
+        financial_filters=financial_filters_coverage(
+            applied_financial, rows_without_metrics
+        ),
         **discovery,
     )
 

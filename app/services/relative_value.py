@@ -54,15 +54,18 @@ logger = logging.getLogger(__name__)
 # dans la clé de cache. Toute évolution de forme OU de contenu servi (formule,
 # garde de signe, concept d'actions retenu) la bumpe : sans ça, un ticker déjà
 # chaud servirait l'ancien calcul pendant tout le TTL.
-RELATIVE_VALUATION_CACHE_VERSION = "v1"
+# `v2` : `cik_source` entre dans le payload — le CIK servi peut ne plus être
+# celui de `company_tickers.json` (cf. `app/services/cik_resolution.py`), et un
+# multiple qui ne nomme pas son entité est inutilisable. Même raison que
+# `/quality`. La PR #123 avait laissé cette constante à `v1` faute de
+# changement de contenu ; ici la FORME change pour tous les émetteurs.
+RELATIVE_VALUATION_CACHE_VERSION = "v2"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
 # comparaison pendant les 24 h du TTL — le P/B d'AAPL est passé de +3 769,7 % à
 # +702,9 % sur la mesure du 2026-09-19, et c'est exactement le genre d'écart
-# qu'un cache non bumpé rend invisible. `RELATIVE_VALUATION_CACHE_VERSION` n'est
-# PAS bumpée : les blocs 1 et 2 ne lisent aucun pair, leur contenu ne change
-# pas, et on ne bumpe pas un cache dont le contenu ne change pas.
+# qu'un cache non bumpé rend invisible.
 PEERS_CACHE_VERSION = "v2"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
@@ -151,6 +154,8 @@ async def _core(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, Any]:
         payload = {
             "entity_name": fundamentals.get("entity_name"),
             "cik": fundamentals.get("cik"),
+            # Provenance du CIK — cf. `app/services/cik_resolution.py`.
+            "cik_source": fundamentals.get("cik_source"),
             "taxonomy": fundamentals.get("taxonomy"),
             "shareholder_returns": relative_valuation.compute_shareholder_returns(
                 fundamentals, market
@@ -180,6 +185,7 @@ async def get_shareholder_returns(
     return {
         "entity_name": core["entity_name"],
         "cik": core["cik"],
+        "cik_source": core.get("cik_source"),
         "taxonomy": core["taxonomy"],
         "computed_at": core["computed_at"],
         **_cut(core["shareholder_returns"], years, "years"),
@@ -200,6 +206,7 @@ async def get_valuation_bands(
     return {
         "entity_name": core["entity_name"],
         "cik": core["cik"],
+        "cik_source": core.get("cik_source"),
         "taxonomy": core["taxonomy"],
         "computed_at": core["computed_at"],
         **_cut(core["valuation_bands"], years, "history"),
@@ -504,6 +511,7 @@ async def get_relative_valuation(
     return {
         "entity_name": core["entity_name"],
         "cik": core["cik"],
+        "cik_source": core.get("cik_source"),
         "taxonomy": core["taxonomy"],
         "currency": bands["currency"],
         "price_basis": bands["price_basis"],

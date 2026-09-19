@@ -1,0 +1,26 @@
+{
+ "source": "SEC companyfacts bulk + efts.sec.gov entity_filter",
+ "archive": "companyfacts.zip",
+ "extracted_at": "2026-09-19T10:28:48+00:00",
+ "symbol": "GORO",
+ "decision": "refused_no_common_facts",
+ "mapped_cik": "0001515964",
+ "entity_search_buckets": [
+  {
+   "key": "GOLD RESOURCE CORP  (GORO)  (CIK 0001160791)",
+   "doc_count": 24
+  }
+ ],
+ "mapped_facts": {
+  "cik": "1515964",
+  "entityName": "Goldgroup Mining Inc.",
+  "facts": {}
+ },
+ "candidate_facts": {
+  "0001160791": {
+   "cik": 1160791,
+   "entityName": "GOLD RESOURCE CORP",
+   "facts": {}
+  }
+ }
+}

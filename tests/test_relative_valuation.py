@@ -804,13 +804,19 @@ def test_the_peer_cache_version_was_bumped_when_the_peer_LIST_changed():
     Sans bump, un ticker déjà chaud aurait servi l'ancienne comparaison pendant
     les 24 h du TTL — sur AAPL, un P/B à +3 769,7 % au lieu de +702,9 %.
 
-    Et `RELATIVE_VALUATION_CACHE_VERSION` n'a PAS bougé : les blocs
-    `shareholder_returns` et `valuation_bands` ne lisent aucun pair, leur
-    contenu est inchangé, et on ne bumpe pas un cache dont le contenu ne change
-    pas (même règle que `history_…_raw` au chantier pence).
+    `RELATIVE_VALUATION_CACHE_VERSION` n'a PAS bougé POUR CETTE RAISON-LÀ : les
+    blocs `shareholder_returns` et `valuation_bands` ne lisent aucun pair, leur
+    contenu est inchangé par le tri des pairs, et on ne bumpe pas un cache dont
+    le contenu ne change pas (même règle que `history_…_raw` au chantier pence).
+
+    Elle est passée à `v2` pour une raison INDÉPENDANTE, arrivée après : les
+    deux blocs portent désormais `cik_source`, la provenance du CIK servi
+    (`app/services/cik_resolution.py`), donc leur FORME change pour tous les
+    émetteurs. Les deux versions valent `v2` sans que ce soit la même décision —
+    d'où deux commentaires distincts sur les deux constantes.
     """
     assert relative_value.PEERS_CACHE_VERSION == "v2"
-    assert relative_value.RELATIVE_VALUATION_CACHE_VERSION == "v1"
+    assert relative_value.RELATIVE_VALUATION_CACHE_VERSION == "v2"
 
 
 def test_the_peer_block_echoes_the_selection_it_was_given():

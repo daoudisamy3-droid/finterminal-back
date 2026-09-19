@@ -1133,6 +1133,11 @@ def compute_quality(
     return {
         "entity_name": fundamentals.get("entity_name"),
         "cik": fundamentals.get("cik"),
+        # D'où vient ce CIK, et — quand ce n'est pas celui de
+        # `company_tickers.json` — ce qui a permis de le retenir. Un score bâti
+        # sur les comptes d'une entité doit nommer l'entité ; le lecteur n'a
+        # pas à ouvrir le dépôt pour l'apprendre. `null` hors chemin SEC.
+        "cik_source": fundamentals.get("cik_source"),
         "taxonomy": fundamentals.get("taxonomy"),
         "currency": currency,
         "balance_sheet": "classified" if classified else "unclassified",

@@ -1,0 +1,1266 @@
+{
+ "source": "SEC companyfacts bulk + efts.sec.gov entity_filter",
+ "archive": "companyfacts.zip",
+ "extracted_at": "2026-09-19T10:28:47+00:00",
+ "symbol": "SHOT",
+ "decision": "refused_contradicted",
+ "mapped_cik": "0002104879",
+ "entity_search_buckets": [
+  {
+   "key": "Safer Shot, Inc.  (CIK 0001101093)",
+   "doc_count": 7
+  },
+  {
+   "key": "Jupiter Wellness, Inc.  (SHOT, SHOTW)  (CIK 0001760903)",
+   "doc_count": 3
+  },
+  {
+   "key": "Pocket Shot Co  (PHCG)  (CIK 0001351573)",
+   "doc_count": 3
+  },
+  {
+   "key": "Safety Shot, Inc.  (SHOT, SHOTW)  (CIK 0001760903)",
+   "doc_count": 2
+  }
+ ],
+ "mapped_facts": {
+  "cik": "0002104879",
+  "entityName": "RMG ML SPORTS HOLDINGS",
+  "facts": {
+   "us-gaap": {
+    "AccountsPayableAndAccruedLiabilitiesCurrent": {
+     "label": "Accounts Payable and Accrued Liabilities, Current",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 5212,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       }
+      ]
+     }
+    },
+    "AdditionalPaidInCapital": {
+     "label": "Additional Paid in Capital",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 24233,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       }
+      ]
+     }
+    },
+    "Assets": {
+     "label": "Assets",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 140008,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 218190044,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "AssetsCurrent": {
+     "label": "Assets, Current",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 30000,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 1238885,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "Cash": {
+     "label": "Cash",
+     "units": {
+      "USD": [
+       {
+        "end": "2026-06-30",
+        "val": 1140947,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "GeneralAndAdministrativeExpense": {
+     "label": "General and Administrative Expense",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": 6669234,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       },
+       {
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "val": 6598933,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2"
+       }
+      ]
+     }
+    },
+    "IncreaseDecreaseInPrepaidExpense": {
+     "label": "Increase (Decrease) in Prepaid Expense",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": 45728,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       }
+      ]
+     }
+    },
+    "Liabilities": {
+     "label": "Liabilities",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 130640,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 13109607,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "LiabilitiesAndStockholdersEquity": {
+     "label": "Liabilities and Equity",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 140008,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 218190044,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "LiabilitiesCurrent": {
+     "label": "Liabilities, Current",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 130640,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 119607,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "NetCashProvidedByUsedInFinancingActivities": {
+     "label": "Net Cash Provided by (Used in) Financing Activities",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": 217788924,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       }
+      ]
+     }
+    },
+    "NetCashProvidedByUsedInInvestingActivities": {
+     "label": "Net Cash Provided by (Used in) Investing Activities",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": -216500000,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       }
+      ]
+     }
+    },
+    "NetCashProvidedByUsedInOperatingActivities": {
+     "label": "Net Cash Provided by (Used in) Operating Activities",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": -147977,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       }
+      ]
+     }
+    },
+    "NetIncomeLoss": {
+     "label": "Net Income (Loss) Attributable to Parent",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "val": -70301,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q1"
+       },
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": -6206403,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       },
+       {
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "val": -6136102,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2"
+       }
+      ]
+     }
+    },
+    "NonoperatingIncomeExpense": {
+     "label": "Nonoperating Income (Expense)",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": 462831,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       },
+       {
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "val": 462831,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2"
+       }
+      ]
+     }
+    },
+    "PreferredStockParOrStatedValuePerShare": {
+     "label": "Preferred Stock, Par or Stated Value Per Share",
+     "units": {
+      "USD/shares": [
+       {
+        "end": "2025-12-31",
+        "val": 0.0001,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 0.0001,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "PreferredStockSharesAuthorized": {
+     "label": "Preferred Stock, Shares Authorized",
+     "units": {
+      "shares": [
+       {
+        "end": "2025-12-31",
+        "val": 5000000,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 5000000,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "PrepaidExpenseCurrent": {
+     "label": "Prepaid Expense, Current",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 30000,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": 91438,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "RepaymentsOfNotesPayable": {
+     "label": "Repayments of Notes Payable",
+     "units": {
+      "USD": [
+       {
+        "start": "2026-01-01",
+        "end": "2026-06-30",
+        "val": 316379,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12"
+       }
+      ]
+     }
+    },
+    "RetainedEarningsAccumulatedDeficit": {
+     "label": "Retained Earnings (Accumulated Deficit)",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": -15632,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": -11812437,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    },
+    "StockholdersEquity": {
+     "label": "Stockholders' Equity Attributable to Parent",
+     "units": {
+      "USD": [
+       {
+        "end": "2025-12-31",
+        "val": 9368,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2025Q4I"
+       },
+       {
+        "end": "2026-03-31",
+        "val": -60933,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q1I"
+       },
+       {
+        "end": "2026-06-30",
+        "val": -11811694,
+        "accn": "0001213900-26-088370",
+        "fy": 2026,
+        "fp": "Q2",
+        "form": "10-Q",
+        "filed": "2026-08-12",
+        "frame": "CY2026Q2I"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "candidate_facts": {
+  "0001760903": {
+   "cik": 1760903,
+   "entityName": "BONK, INC.",
+   "facts": {
+    "us-gaap": {
+     "AdditionalPaidInCapital": {
+      "label": "Additional Paid in Capital",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 215979259,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 215979259,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 215979259,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        }
+       ]
+      }
+     },
+     "Assets": {
+      "label": "Assets",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 40973415,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 40973415,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 40973415,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 31590964,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "AssetsCurrent": {
+      "label": "Assets, Current",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 6042025,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 6042025,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 6042025,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 4269748,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "Cash": {
+      "label": "Cash",
+      "units": {
+       "USD": [
+        {
+         "end": "2026-06-30",
+         "val": 214475,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "GeneralAndAdministrativeExpense": {
+      "label": "General and Administrative Expense",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": 4645181,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        },
+        {
+         "start": "2026-04-01",
+         "end": "2026-06-30",
+         "val": 2424609,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2"
+        }
+       ]
+      }
+     },
+     "IncreaseDecreaseInPrepaidExpense": {
+      "label": "Increase (Decrease) in Prepaid Expense",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": -829411,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        }
+       ]
+      }
+     },
+     "Liabilities": {
+      "label": "Liabilities",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 5977071,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 5977071,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 5977071,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 4066788,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "LiabilitiesAndStockholdersEquity": {
+      "label": "Liabilities and Equity",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 40973415,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 40973415,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 40973415,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 31590964,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "LiabilitiesCurrent": {
+      "label": "Liabilities, Current",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 5977071,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 5977071,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 5977071,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 4066788,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "NetCashProvidedByUsedInFinancingActivities": {
+      "label": "Net Cash Provided by (Used in) Financing Activities",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": -100000,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        }
+       ]
+      }
+     },
+     "NetCashProvidedByUsedInInvestingActivities": {
+      "label": "Net Cash Provided by (Used in) Investing Activities",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": 2204089,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        }
+       ]
+      }
+     },
+     "NetCashProvidedByUsedInOperatingActivities": {
+      "label": "Net Cash Provided by (Used in) Operating Activities",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": -4167954,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        }
+       ]
+      }
+     },
+     "NetIncomeLoss": {
+      "label": "Net Income (Loss) Attributable to Parent",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-03-31",
+         "val": -1828643,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "start": "2026-01-01",
+         "end": "2026-03-31",
+         "val": -1828643,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q1"
+        },
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": -7883314,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        },
+        {
+         "start": "2026-04-01",
+         "end": "2026-06-30",
+         "val": -6054673,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2"
+        }
+       ]
+      }
+     },
+     "NonoperatingIncomeExpense": {
+      "label": "Nonoperating Income (Expense)",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": -7222227,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        },
+        {
+         "start": "2026-04-01",
+         "end": "2026-06-30",
+         "val": -4021114,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2"
+        }
+       ]
+      }
+     },
+     "PreferredStockParOrStatedValuePerShare": {
+      "label": "Preferred Stock, Par or Stated Value Per Share",
+      "units": {
+       "USD/shares": [
+        {
+         "end": "2025-12-31",
+         "val": 0.001,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 0.001,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 0.001,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 0.001,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "PreferredStockSharesAuthorized": {
+      "label": "Preferred Stock, Shares Authorized",
+      "units": {
+       "shares": [
+        {
+         "end": "2025-12-31",
+         "val": 1000000,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 1000000,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 1000000,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 1000000,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "PrepaidExpenseCurrent": {
+      "label": "Prepaid Expense, Current",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 1839484,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 1839484,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 1839484,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 1010073,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "RepaymentsOfNotesPayable": {
+      "label": "Repayments of Notes Payable",
+      "units": {
+       "USD": [
+        {
+         "start": "2026-01-01",
+         "end": "2026-06-30",
+         "val": 100000,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14"
+        }
+       ]
+      }
+     },
+     "RetainedEarningsAccumulatedDeficit": {
+      "label": "Retained Earnings (Accumulated Deficit)",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": -183492179,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": -183492179,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": -183492179,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": -191375494,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     },
+     "StockholdersEquity": {
+      "label": "Stockholders' Equity Attributable to Parent",
+      "units": {
+       "USD": [
+        {
+         "end": "2025-12-31",
+         "val": 34996344,
+         "accn": "0001493152-26-014015",
+         "fy": 2025,
+         "fp": "FY",
+         "form": "10-K",
+         "filed": "2026-03-31"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 34996344,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2025-12-31",
+         "val": 34996344,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2025Q4I"
+        },
+        {
+         "end": "2026-03-31",
+         "val": 33283502,
+         "accn": "0001493152-26-022743",
+         "fy": 2026,
+         "fp": "Q1",
+         "form": "10-Q",
+         "filed": "2026-05-13"
+        },
+        {
+         "end": "2026-03-31",
+         "val": 33283502,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q1I"
+        },
+        {
+         "end": "2026-06-30",
+         "val": 27524176,
+         "accn": "0001493152-26-038241",
+         "fy": 2026,
+         "fp": "Q2",
+         "form": "10-Q",
+         "filed": "2026-08-14",
+         "frame": "CY2026Q2I"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

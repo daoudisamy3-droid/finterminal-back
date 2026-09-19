@@ -312,10 +312,13 @@ def test_fundamentals_long_cache_version_was_bumped():
     v7 = `accounts_payable` (37 concepts) ET le capex énergie corrigé — sans
     lui, EOG aurait servi 269 M$ de capex au lieu de 6 115 M$ pendant 7 jours,
     sur un payload que `/dcf`, `/quality` et `/valuation-bands` relisent.
+    v8 = `cik_source` (le CIK servi peut ne plus être celui de la table SEC) —
+    sans lui, `XOM` aurait servi son ancien refus pendant 7 jours, et les
+    payloads déjà chauds n'auraient nommé aucune provenance.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v7"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v8"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

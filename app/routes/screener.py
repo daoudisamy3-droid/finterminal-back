@@ -266,6 +266,24 @@ def build_filters(
     if country and not _is_all(country):
         filters.append(Universe.country == country)
 
+    # UNE VALEUR BLANCHE N'EST PAS UNE DÉSIGNATION, sur les deux colonnes de
+    # place. `exchange=""` était déjà traité comme absent — une chaîne vide est
+    # falsy — mais `exchange="   "` passait la garde et produisait
+    # `universe.exchange = ''`, c'est-à-dire un filtre sur « la place dont le
+    # code est vide » : zéro ligne, sans que rien ne le dise. Le défaut rendait
+    # ce zéro invisible parmi les autres ; maintenant que `exchange` lève le
+    # défaut de place, il deviendrait un zéro qu'on attribuerait à la levée.
+    # Deux valeurs qui veulent dire la même chose doivent se comporter pareil,
+    # et la même normalisation vaut pour `mic` — sinon les deux paramètres de la
+    # même colonne divergent sur le même caractère.
+    exchange = exchange.strip() or None if exchange is not None else None
+    mic = mic.strip() or None if mic is not None else None
+
+    # Un `exchange` explicite est une désignation de PLACE : il lève le défaut
+    # de place. Cette condition doit rester IDENTIQUE à celle qui pose la clause
+    # `exchange` plus bas — si les deux divergeaient, on pourrait lever le défaut
+    # sans filtrer, c'est-à-dire élargir le screener au monde entier sur une
+    # valeur que rien ne filtre.
     venue_named = bool(exchange) and not _is_all(exchange)
     if mic is None:
         if not venue_named:

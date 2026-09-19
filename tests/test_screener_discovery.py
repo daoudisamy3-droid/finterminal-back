@@ -604,6 +604,37 @@ def test_exchange_all_neutralises_its_own_filter_and_lifts_NOTHING():
     assert len(whitelist_clauses(filtres)) == 1
 
 
+def test_a_blank_venue_value_designates_NOTHING_on_either_column():
+    """`exchange="   "` ne doit ni filtrer ni lever : ce n'est pas une place.
+
+    `exchange=""` était déjà traité comme absent — une chaîne vide est falsy —
+    mais `"   "` passait la garde et produisait `universe.exchange = ''`, soit un
+    filtre sur « la place dont le code est vide » : zéro ligne, et rien pour le
+    dire. Tant que le défaut de place s'appliquait par-dessus, ce zéro se
+    confondait avec les 77 autres ; maintenant qu'un `exchange` explicite lève le
+    défaut, il deviendrait un zéro qu'on attribuerait à la levée — donc au
+    correctif.
+
+    Deux valeurs qui veulent dire la même chose doivent se comporter pareil, et
+    la même normalisation vaut pour `mic` : sinon les deux paramètres de la même
+    colonne divergent sur le même caractère.
+    """
+    for blanc in ("", "   ", "\t"):
+        par_exchange = route.build_filters(
+            sector=None, industry=None, country=None, exchange=blanc, mic=None,
+            market_cap=None, include_delisted=True,
+        )
+        par_mic = route.build_filters(
+            sector=None, industry=None, country=None, exchange=None, mic=blanc,
+            market_cap=None, include_delisted=True,
+        )
+        for filtres in (par_exchange, par_mic):
+            rendu = " ".join(sql(f) for f in filtres)
+            assert "= ''" not in rendu, f"{blanc!r} a produit un filtre sur le vide"
+            # Et le défaut de place tient : une valeur blanche ne lève rien.
+            assert len(whitelist_clauses(filtres)) == 1, blanc
+
+
 def test_an_explicit_mic_still_wins_and_both_clauses_coexist():
     """Nommer les deux colonnes filtre sur les deux — l'une ne mange pas l'autre.
 

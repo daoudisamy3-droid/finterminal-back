@@ -2,27 +2,45 @@
 
 Servis 100 % depuis Postgres : zéro appel réseau externe au runtime.
 
-TROIS tables, trois natures — ne pas les confondre :
+QUATRE tables, quatre natures — ne pas les confondre :
 
 - `universe` (FinanceDatabase) est une couche de **DÉCOUVERTE**. Son GICS est
   approximé par la communauté et son `market_cap` est une CATÉGORIE textuelle,
   pas un montant. Aucune de ces valeurs ne doit alimenter un calcul.
 - `financial_metrics` porte des **ratios calculés** depuis le bulk XBRL de la
   SEC, en interne (`scripts/refresh_bulk_facts.py`). Ceux-là sont des mesures.
+- `cvm_financial_metrics` porte les **mêmes neuf ratios**, calculés par le
+  **même code** (`financial_metrics.compute_metrics`) depuis les CSV DFP de la
+  CVM brésilienne (`scripts/refresh_cvm_bresil.py`). Périmètre DISJOINT du
+  précédent : un émetteur brésilien n'a pas de CIK, donc aucune ligne SEC.
 - `discovery_metrics` porte ce qui rend l'univers CHERCHABLE et qui manquait :
   la capitalisation en **montant**, le rendement du dividende, les scores de
   qualité pré-calculés, le classement SIC de la SEC et les achats groupés
   d'initiés (`scripts/refresh_discovery_metrics.py`). Des mesures aussi, mais
   de quatre sources et de quatre fraîcheurs différentes, d'où quatre dates de
-  snapshot distinctes dans la réponse.
+  snapshot distinctes dans la réponse. **Elle reste entièrement SEC** : aucune
+  capitalisation brésilienne n'est calculée.
 
-Les DEUX jointures sont des LEFT JOIN : un émetteur sans métrique reste dans
+Les TROIS jointures sont des LEFT JOIN : un émetteur sans métrique reste dans
 la liste avec des `null`. Ce n'est qu'un filtre ACTIF sur ces colonnes qui
 l'écarte — `null > 15` vaut `UNKNOWN`, pas `TRUE`. Combien de lignes du
 périmètre sont dans ce cas est SERVI, dans
 `financial_filters.rows_without_metrics_in_scope` : dire qu'une absence arrive
 sans dire à quel point laissait lire « le critère est rare » là où il faut lire
 « la question n'a pas pu être posée ».
+
+DEUX SOURCES DE RATIOS NE SE FONDENT PAS EN SILENCE. Un `roe` SEC et un `roe`
+CVM ne reposent pas sur les mêmes conventions — la CVM ne publie aucun « total
+du passif », son `sga` est scindé en commercial et administratif, et son
+`goodwill` manque chez les banques. Chaque ligne servie porte donc
+`metrics_source`, qui NOMME la table qui l'a remplie, et la priorité est
+**au niveau de la LIGNE, pas de la valeur** : une ligne qui a un enregistrement
+SEC sert ses neuf ratios ET ses deux dates d'exercice depuis la SEC, `null`
+compris ; une ligne qui n'en a pas les sert depuis la CVM. Jamais un `roe` SEC
+à côté d'un `current_ratio` brésilien — ce serait la fusion muette que le dépôt
+refuse. Recouvrement mesuré le 2026-09-19 en production : **ZÉRO ligne porte
+les deux**, donc la règle n'arbitre rien aujourd'hui ; elle existe pour le jour
+où une société brésilienne déposera aussi un 20-F.
 
 DEUX COLONNES DE PLACE, `exchange` et `mic`, et les confondre a déjà coûté deux
 fois. Mesuré le 2026-09-19 : 84 valeurs d'`exchange` pour 71 de `mic`, plus 347
@@ -39,12 +57,17 @@ import logging
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import and_, case, func, or_, select
+from sqlalchemy import and_, case, func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from app.db.database import get_db
-from app.db.models import DiscoveryMetrics, FinancialMetrics, Universe
+from app.db.models import (
+    CvmFinancialMetrics,
+    DiscoveryMetrics,
+    FinancialMetrics,
+    Universe,
+)
 from app.models.universe import (
     ALL_SENTINEL,
     DEFAULT_COUNTRY,
@@ -70,33 +93,100 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/screener", tags=["screener"])
 
 
-# Colonnes financières remontées en vue liste. `LIST_COLUMNS` reste intacte :
-# elle est partagée avec `/peers`, qui n'a pas à porter des ratios.
-METRIC_LIST_COLUMNS = (
-    FinancialMetrics.fiscal_year,
-    FinancialMetrics.fiscal_period_end,
-    FinancialMetrics.roe,
-    FinancialMetrics.roa,
-    FinancialMetrics.net_margin,
-    FinancialMetrics.operating_margin,
-    FinancialMetrics.lt_debt_to_equity,
-    FinancialMetrics.current_ratio,
-    FinancialMetrics.revenue_cagr_3y,
-    FinancialMetrics.revenue_cagr_5y,
-    FinancialMetrics.net_income_cagr_3y,
+# Les NEUF ratios, dans leurs DEUX tables. Deux dictionnaires nommés plutôt
+# qu'une liste de couples : `/options` doit agréger chaque table SÉPARÉMENT,
+# faute de quoi un `select` portant des colonnes des deux ferait inférer à
+# SQLAlchemy un FROM sur les deux, donc le produit cartésien silencieux que ce
+# module documente plus bas.
+RATIO_NAMES: tuple[str, ...] = (
+    "roe",
+    "roa",
+    "net_margin",
+    "operating_margin",
+    "lt_debt_to_equity",
+    "current_ratio",
+    "revenue_cagr_3y",
+    "revenue_cagr_5y",
+    "net_income_cagr_3y",
 )
 
-# Métriques triables et exposées dans `/options`.
+RATIO_COLUMNS_SEC: dict[str, Any] = {
+    name: getattr(FinancialMetrics, name) for name in RATIO_NAMES
+}
+RATIO_COLUMNS_CVM: dict[str, Any] = {
+    name: getattr(CvmFinancialMetrics, name) for name in RATIO_NAMES
+}
+
+# Codes de provenance servis dans `metrics_source`. Des codes machine stables,
+# pas des libellés : c'est le consommateur qui traduit.
+METRICS_SOURCE_SEC = "sec_xbrl"
+METRICS_SOURCE_CVM = "cvm_dfp"
+
+
+def served(sec_column: Any, cvm_column: Any) -> Any:
+    """La colonne SEC si la ligne a un enregistrement SEC, sinon celle de la CVM.
+
+    LA PRIORITÉ EST AU NIVEAU DE LA LIGNE, PAS DE LA VALEUR, et c'est toute la
+    décision. Un `coalesce(fm.roe, cvm.roe)` serait plus court et servirait, sur
+    une ligne présente des deux côtés, un `roe` brésilien dès que le `roe` SEC
+    est `null` — donc un `roe` CVM à côté d'un `current_ratio` SEC, sous une
+    seule étiquette de provenance. Les deux référentiels n'ont pas les mêmes
+    conventions (pas de total du passif côté CVM, `sga` scindé, `goodwill`
+    absent chez les banques) : mélanger leurs ratios dans une même ligne est
+    exactement la fusion muette que le dépôt refuse.
+
+    Le discriminant est donc la PRÉSENCE de la ligne SEC, jamais la valeur du
+    ratio. Conséquence assumée : une ligne SEC dont le `roe` est `null` sert
+    `null`, et non le `roe` brésilien qu'elle pourrait avoir. C'est le prix du
+    « une ligne, une source », et `metrics_source` dit toujours laquelle.
+
+    Recouvrement mesuré le 2026-09-19 en production : **0 ligne** porte à la
+    fois un enregistrement `financial_metrics` et un `cvm_financial_metrics`
+    (0 aussi avec `discovery_metrics`). La règle n'arbitre donc rien
+    aujourd'hui ; elle est écrite maintenant parce qu'un ratio faux servi sous
+    un nom juste ne se remarque pas.
+    """
+    return case((FinancialMetrics.symbol.is_not(None), sec_column), else_=cvm_column)
+
+
+# LA PROVENANCE EST UN CHAMP SERVI, jamais une déduction du suffixe du symbole.
+# `null` quand la ligne n'a de métrique dans aucune des deux tables : une
+# provenance vide est alors la vérité, pas un oubli — et c'est cohérent avec les
+# neuf ratios, nuls sur la même ligne.
+METRICS_SOURCE = case(
+    (FinancialMetrics.symbol.is_not(None), literal(METRICS_SOURCE_SEC)),
+    (CvmFinancialMetrics.symbol.is_not(None), literal(METRICS_SOURCE_CVM)),
+    else_=literal(None),
+)
+
+# Colonnes financières remontées en vue liste. `LIST_COLUMNS` reste intacte :
+# elle est partagée avec `/peers`, qui n'a pas à porter des ratios — et qui ne
+# sert donc ni ratio ni `metrics_source`, les deux absents ensemble.
+#
+# Les deux dates d'exercice suivent la MÊME règle de ligne que les ratios :
+# dater un ratio brésilien avec la clôture d'un exercice SEC serait la moitié la
+# plus discrète du mélange.
+METRIC_LIST_COLUMNS = (
+    served(FinancialMetrics.fiscal_year, CvmFinancialMetrics.fiscal_year).label(
+        "fiscal_year"
+    ),
+    served(
+        FinancialMetrics.fiscal_period_end, CvmFinancialMetrics.fiscal_period_end
+    ).label("fiscal_period_end"),
+    *(
+        served(RATIO_COLUMNS_SEC[name], RATIO_COLUMNS_CVM[name]).label(name)
+        for name in RATIO_NAMES
+    ),
+    METRICS_SOURCE.label("metrics_source"),
+)
+
+# Métriques triables, et la MÊME expression que la vue liste. Trier sur la
+# colonne SEC nue remettrait toutes les lignes brésiliennes en `nullslast` :
+# `sort=roe` sur un périmètre brésilien aurait rendu un ordre alphabétique en
+# annonçant un classement par rentabilité.
 SORTABLE_METRICS: dict[str, Any] = {
-    "roe": FinancialMetrics.roe,
-    "roa": FinancialMetrics.roa,
-    "net_margin": FinancialMetrics.net_margin,
-    "operating_margin": FinancialMetrics.operating_margin,
-    "lt_debt_to_equity": FinancialMetrics.lt_debt_to_equity,
-    "current_ratio": FinancialMetrics.current_ratio,
-    "revenue_cagr_3y": FinancialMetrics.revenue_cagr_3y,
-    "revenue_cagr_5y": FinancialMetrics.revenue_cagr_5y,
-    "net_income_cagr_3y": FinancialMetrics.net_income_cagr_3y,
+    name: served(RATIO_COLUMNS_SEC[name], RATIO_COLUMNS_CVM[name])
+    for name in RATIO_NAMES
 }
 
 
@@ -341,14 +431,81 @@ def build_metric_filters(bounds: dict[str, float | None]) -> list[ColumnElement[
     couverture mesurée plafonne à 79,3 % (`roa`) et descend à 34,1 %
     (`net_income_cagr_3y`). Le premier filtre financier actif fait donc tomber
     le total bien plus que le second.
+
+    LES ONZE BORNES DE RATIO S'ÉCRIVENT EN `OR`, PAS EN `CASE`, ET C'EST LA
+    MESURE QUI L'A DÉCIDÉ — pas le confort de lecture. La forme évidente
+    compare l'expression SERVIE, donc un `CASE` ; elle a pour elle une seule
+    définition pour filtrer, trier et servir, ce que le dépôt exige déjà de
+    `DEBT_TO_MARKET_CAP`. Elle est aussi **non indexable**.
+
+    Mesuré le 2026-09-19 en production, travail serveur de la requête d'items
+    (`EXPLAIN ANALYZE`, `min_roe=15`) :
+
+    | périmètre | avant | `CASE` | `OR` gardé |
+    |---|---:|---:|---:|
+    | défaut US | 5,47 ms | 14,60 ms | **10,74 ms** |
+    | `country=Japan` | 3,31 ms | 9,26 ms | **5,65 ms** |
+    | `country=all&mic=all` | 6,63 ms | 41,40 ms | **36,16 ms** |
+    | `country=Brazil` | 1,14 ms | 3,99 ms | **2,72 ms** |
+    | `mic=BVMF` | 0,88 ms | 3,64 ms | **2,69 ms** |
+    | `q=bank` | 4,48 ms | 49,45 ms | 49,89 ms |
+
+    `OR` est de 13 à 39 % moins cher partout, SAUF sur la recherche libre où les
+    deux se valent — là, le parcours séquentiel de `universe.name`, qui n'est pas
+    indexé, domine tout le reste. **Aucune des deux formes ne rend son index à la
+    requête** : dès qu'une borne peut être satisfaite par l'une OU l'autre table,
+    le planificateur cesse de partir de `financial_metrics.roe` et parcourt le
+    périmètre. Le levier restant est celui que
+    `docs/screener-couverture-et-places.md` §5 nomme déjà — un index trigram sur
+    `universe.name`, créé à la main — et il n'est pas tiré ici.
+
+    Le prix de la forme `OR` est d'écrire la règle de priorité une seconde fois,
+    là où le `CASE` de `served()` la porte déjà. C'est ce que le test
+    d'équivalence sur table de vérité paie : deux écritures de la même règle
+    divergeraient sur le cas limite sans qu'aucun autre test ne casse.
+
+    L'ÉQUIVALENCE EST EXACTE, et elle tient au garde `fm.symbol IS NULL` :
+
+    - ligne AVEC enregistrement SEC : la seconde branche est fausse par
+      construction, donc seule `fm.roe >= v` peut passer — et c'est bien
+      `fm.roe` que la ligne sert ;
+    - ligne SANS enregistrement SEC : `fm.roe` est `NULL`, donc la première
+      branche vaut `UNKNOWN` et jamais `TRUE` ; seule `cvm.roe >= v` peut
+      passer — et c'est bien `cvm.roe` que la ligne sert.
+
+    Sans ce garde (`or_(fm.roe >= v, cvm.roe >= v)`), une ligne présente des
+    deux côtés serait rendue parce que le ratio CVM franchit le seuil alors
+    qu'elle SERT le ratio SEC : la liste contiendrait un titre dont la valeur
+    affichée ne satisfait pas le filtre. C'est invisible aujourd'hui — le
+    recouvrement mesuré est de zéro ligne — et ce serait indétectable demain.
+    Un test compare les deux formes clause par clause.
     """
     filters: list[ColumnElement[bool]] = []
     for name, value in bounds.items():
         if value is None:
             continue
-        column, comparison = _METRIC_BOUNDS[name]
-        filters.append(column >= value if comparison == "min" else column <= value)
+        ratio = _RATIO_OF_BOUND.get(name)
+        _column, comparison = _METRIC_BOUNDS[name]
+        if ratio is not None:
+            filters.append(ratio_bound(ratio, value, comparison))
+            continue
+        filters.append(
+            _column >= value if comparison == "min" else _column <= value
+        )
     return filters
+
+
+def ratio_bound(ratio: str, value: float, comparison: str) -> ColumnElement[bool]:
+    """La borne d'un ratio, dans les DEUX tables, avec la priorité de ligne.
+
+    Voir `build_metric_filters` pour la démonstration d'équivalence avec la
+    comparaison sur l'expression servie, et la mesure qui a écarté celle-ci.
+    """
+    sec, cvm = RATIO_COLUMNS_SEC[ratio], RATIO_COLUMNS_CVM[ratio]
+    no_sec_row = FinancialMetrics.symbol.is_(None)
+    if comparison == "min":
+        return or_(sec >= value, and_(no_sec_row, cvm >= value))
+    return or_(sec <= value, and_(no_sec_row, cvm <= value))
 
 
 # Bornes exposées : uniquement celles qui portent une question de screening
@@ -357,18 +514,30 @@ def build_metric_filters(bounds: dict[str, float | None]) -> list[ColumnElement[
 # Trois plafonds SONT utiles : la dette (soutenabilité), le ROE (un ROE de
 # 5 000 % vient de capitaux propres quasi nuls, pas d'une performance), et le
 # ratio de liquidité (au-delà d'un certain niveau, c'est du capital qui dort).
+#
+# LES ONZE BORNES DE RATIO PORTENT SUR L'EXPRESSION SERVIE, pas sur la colonne
+# SEC : c'est ce qui fait que `country=Brazil&min_roe=15` cesse de rendre zéro.
+# Elles sont donc les SEULES bornes de ce dictionnaire à couvrir deux pays ;
+# toutes celles du bloc de découverte ci-dessous restent américaines, et la note
+# servie le dit.
 _METRIC_BOUNDS: dict[str, tuple[Any, str]] = {
-    "min_roe": (FinancialMetrics.roe, "min"),
-    "max_roe": (FinancialMetrics.roe, "max"),
-    "min_roa": (FinancialMetrics.roa, "min"),
-    "min_net_margin": (FinancialMetrics.net_margin, "min"),
-    "min_operating_margin": (FinancialMetrics.operating_margin, "min"),
-    "max_lt_debt_to_equity": (FinancialMetrics.lt_debt_to_equity, "max"),
-    "min_current_ratio": (FinancialMetrics.current_ratio, "min"),
-    "max_current_ratio": (FinancialMetrics.current_ratio, "max"),
-    "min_revenue_cagr_3y": (FinancialMetrics.revenue_cagr_3y, "min"),
-    "min_revenue_cagr_5y": (FinancialMetrics.revenue_cagr_5y, "min"),
-    "min_net_income_cagr_3y": (FinancialMetrics.net_income_cagr_3y, "min"),
+    "min_roe": (SORTABLE_METRICS["roe"], "min"),
+    "max_roe": (SORTABLE_METRICS["roe"], "max"),
+    "min_roa": (SORTABLE_METRICS["roa"], "min"),
+    "min_net_margin": (SORTABLE_METRICS["net_margin"], "min"),
+    "min_operating_margin": (SORTABLE_METRICS["operating_margin"], "min"),
+    "max_lt_debt_to_equity": (SORTABLE_METRICS["lt_debt_to_equity"], "max"),
+    "min_current_ratio": (SORTABLE_METRICS["current_ratio"], "min"),
+    "max_current_ratio": (SORTABLE_METRICS["current_ratio"], "max"),
+    "min_revenue_cagr_3y": (SORTABLE_METRICS["revenue_cagr_3y"], "min"),
+    "min_revenue_cagr_5y": (SORTABLE_METRICS["revenue_cagr_5y"], "min"),
+    "min_net_income_cagr_3y": (SORTABLE_METRICS["net_income_cagr_3y"], "min"),
+    #
+    # Ci-dessous, les bornes de DÉCOUVERTE. Elles lisent `discovery_metrics`,
+    # qui est ENTIÈREMENT SEC : aucune ligne brésilienne n'en a, donc chacune
+    # écarte le Brésil comme elle écartait déjà le Japon. La note servie les
+    # nomme une par une plutôt que de laisser l'appelant les découvrir sur un
+    # zéro.
     # --- Bornes de découverte -----------------------------------------------
     #
     # `min_market_cap` ET `max_market_cap` : une fourchette, parce que la
@@ -401,6 +570,18 @@ _METRIC_BOUNDS: dict[str, tuple[Any, str]] = {
     # le franchissent, 266 à trois initiés, 92 à cinq.
     "min_insider_buyers": (DiscoveryMetrics.insider_buyers, "min"),
     "min_insider_buy_value": (DiscoveryMetrics.insider_buy_value, "min"),
+}
+
+# Quelles bornes portent sur un RATIO à deux sources, et lequel. Dérivé du
+# registre ci-dessus plutôt que réécrit à la main : une borne de ratio ajoutée
+# là et oubliée ici serait servie sur la seule table SEC, donc muette au Brésil,
+# sans qu'aucun test de branchement ne s'en aperçoive — la borne pointerait bien
+# une colonne réelle.
+_RATIO_OF_BOUND: dict[str, str] = {
+    bound: name
+    for bound, (column, _comparison) in _METRIC_BOUNDS.items()
+    for name in RATIO_NAMES
+    if column is SORTABLE_METRICS[name]
 }
 
 
@@ -502,20 +683,56 @@ def build_order(sort: str | None, order: str) -> list[Any]:
 # Un zéro qui ne dit pas pourquoi est le pire des deux mondes : l'appelant
 # conclut « aucune société japonaise ne franchit ce seuil », ce qui est faux.
 # D'où ce bloc, servi sur chaque réponse.
-FINANCIAL_FILTERS_UNIVERSE = "sec_xbrl_filers_us"
+#
+# LE CODE D'UNIVERS A CHANGÉ DE VALEUR LE 2026-09-19, et c'était le choix le
+# moins mauvais. Le front affiche ce code sous « univers réellement couvert »
+# via une table de libellés ; garder `sec_xbrl_filers_us` l'aurait laissé
+# afficher « déposants XBRL à la SEC (émetteurs américains) » sur un screener
+# qui couvre aussi le Brésil, c'est-à-dire une affirmation FAUSSE servie à
+# l'utilisateur. Le code composite, lui, sort tel quel tant que le front ne l'a
+# pas appris : moins lisible, mais jamais faux. C'est la règle de
+# `ECB_MAIN_RATE` — on corrige la donnée sous une clé stable plutôt que d'en
+# ajouter une juste à côté d'une fausse. `universes` sert la liste, pour qu'un
+# consommateur n'ait pas à découper une chaîne.
+SEC_METRICS_UNIVERSE = "sec_xbrl_filers_us"
+CVM_METRICS_UNIVERSE = "cvm_dfp_filers_br"
+FINANCIAL_FILTERS_UNIVERSES = (SEC_METRICS_UNIVERSE, CVM_METRICS_UNIVERSE)
+FINANCIAL_FILTERS_UNIVERSE = f"{SEC_METRICS_UNIVERSE}_and_{CVM_METRICS_UNIVERSE}"
 FINANCIAL_FILTERS_NOTE = (
-    "Les bornes financières lisent `financial_metrics` et `discovery_metrics`, "
-    "calculées depuis les companyfacts XBRL de la SEC : ~6 900 émetteurs US. "
-    "Une cotation hors US n'y a aucune ligne et est donc écartée dès qu'une "
-    "borne financière est active, quel que soit `country` ou `mic` — `country` "
-    "est le pays du SIÈGE, pas celui de la place. Mesuré : "
-    "`country=all&mic=all&min_roe=15` rend 1 064 lignes, toutes cotées aux "
-    "États-Unis. Les filtres catégoriels, eux, couvrent tout l'univers "
-    "(102 268 lignes, 117 pays, 84 codes de place pour 71 MIC). "
+    "DEUX SOURCES DE RATIOS, aux périmètres disjoints, et chaque ligne dit "
+    "laquelle la sert dans `metrics_source`. `financial_metrics` vient des "
+    "companyfacts XBRL de la SEC (6 989 lignes, émetteurs US) ; "
+    "`cvm_financial_metrics` des CSV DFP de la CVM brésilienne (512 lignes, "
+    "344 émetteurs, en réaux, profondeur médiane de 17 exercices depuis 2009). "
+    "Recouvrement mesuré le 2026-09-19 : ZÉRO ligne porte les deux. Une ligne "
+    "sert les ratios d'UNE source, jamais un mélange — un `roe` SEC et un `roe` "
+    "CVM ne reposent pas sur les mêmes conventions. "
+    "SEULES LES NEUF COLONNES DE RATIO couvrent le Brésil : `roe`, `roa`, "
+    "`net_margin`, `operating_margin`, `lt_debt_to_equity`, `current_ratio`, "
+    "`revenue_cagr_3y`, `revenue_cagr_5y`, `net_income_cagr_3y`. Mesuré : "
+    "`country=Brazil&mic=all&min_roe=15` rendait 10 lignes et en rend 121 ; "
+    "`mic=BVMF&min_roe=15` rendait 0 et en rend 112. "
+    "CE QU'UN SCREENER BRÉSIL NE PEUT PAS PROMETTRE, et ce n'est pas un oubli : "
+    "`min_market_cap` et `max_market_cap` (aucune capitalisation brésilienne "
+    "n'est calculée — le nombre d'actions publié par la CVM est déclaré en "
+    "milliers par 183 émetteurs sur 611, sans rien qui les distingue, donc "
+    "inexploitable), `min_dividend_yield`, `max_dividend_yield`, "
+    "`max_debt_to_market_cap`, `min_piotroski`, `min_altman_z2`, `min_roic`, "
+    "`max_roic`, `min_insider_buyers` et `min_insider_buy_value` : ces dix "
+    "bornes lisent `discovery_metrics`, entièrement SEC. Un M-score de Beneish "
+    "n'arrivera pas non plus sur ce périmètre — la CVM sépare les charges "
+    "commerciales des administratives, donc `sga` n'y est pas publié. "
+    "Ailleurs qu'aux États-Unis et au Brésil, une borne financière écarte "
+    "toujours la ligne, quel que soit `country` ou `mic` — `country` est le pays "
+    "du SIÈGE, pas celui de la place. Les filtres catégoriels, eux, couvrent "
+    "tout l'univers (112 688 lignes, 117 pays, 84 codes de place pour 71 MIC). "
     "`rows_without_metrics_in_scope` compte combien de lignes du périmètre "
-    "catégoriel n'ont AUCUNE ligne de métrique : ces lignes sont sorties par "
-    "absence de donnée, pas pour avoir échoué au critère. "
-    "Pour un ratio hors US, passer par `/api/v1/ticker/{symbole}/"
+    "catégoriel n'ont AUCUNE ligne de métrique dans les TROIS tables : ces "
+    "lignes sont sorties par absence de donnée, pas pour avoir échoué au "
+    "critère. Il ne dit pas tout : une ligne brésilienne porte ses ratios mais "
+    "aucun score de découverte, donc `min_piotroski` l'écarte sans que ce "
+    "compteur la compte. "
+    "Pour un ratio ailleurs, passer par `/api/v1/ticker/{symbole}/"
     "fundamentals/long` ou `/quality`."
 )
 
@@ -549,8 +766,24 @@ FINANCIAL_FILTERS_NOTE = (
 # comme en coût, et elle reste JUSTE le jour où les deux ingestions divergeront.
 # S'appuyer sur l'égalité mesurée serait s'appuyer sur un invariant
 # d'ingestion, pas sur le schéma.
-ABSENT_FROM_BOTH_METRIC_TABLES = and_(
-    FinancialMetrics.symbol.is_(None), DiscoveryMetrics.symbol.is_(None)
+# LES TROIS TABLES depuis le 2026-09-19, et la troisième change le chiffre. Une
+# ligne brésilienne appariée porte désormais ses neuf ratios : elle n'est plus
+# « sans aucune métrique », donc elle sort de ce comptage. Mesuré en production,
+# `country=Brazil` sans borne : le compteur passe de 1 233 à 911 lignes.
+#
+# CE QUE LE COMPTEUR NE DIT TOUJOURS PAS, et il faut le savoir avant de s'y
+# appuyer : il compte les lignes sans AUCUNE métrique, pas les lignes que la
+# borne DEMANDÉE n'a pas pu mesurer. Une ligne brésilienne a ses ratios et aucun
+# score de découverte : `min_piotroski` l'écarte, et ce compteur ne la compte
+# pas. La définition de la PR #132 est gardée telle quelle — la changer en
+# « lignes que les bornes demandées n'ont pu mesurer » en ferait un second
+# total, qui bougerait avec le seuil, et c'est précisément ce qu'un test
+# interdit. La limite est nommée dans la note servie plutôt que corrigée en
+# silence.
+ABSENT_FROM_ALL_METRIC_TABLES = and_(
+    FinancialMetrics.symbol.is_(None),
+    CvmFinancialMetrics.symbol.is_(None),
+    DiscoveryMetrics.symbol.is_(None),
 )
 
 # LEFT JOIN, jamais INNER : sans borne financière active, la présence de la
@@ -566,7 +799,14 @@ ABSENT_FROM_BOTH_METRIC_TABLES = and_(
 # colonnes, sa présence ne doit retirer aucune ligne. Le `select_from` explicite
 # reste obligatoire : avec deux tables jointes, une inférence de FROM ne
 # produirait plus un produit cartésien mais DEUX.
+#
+# La TROISIÈME, `cvm_financial_metrics`, n'échappe à aucune des deux règles, et
+# le risque monte avec elle : 112 688 × 6 989 × 512 × 6 989 lignes si le FROM
+# était inféré, pour un `SAWarning` et un total qui explose sans qu'aucune
+# requête n'échoue. C'est arrivé dans ce dépôt ; le `select_from(Universe)` est
+# la seule chose qui l'empêche.
 METRICS_JOIN = FinancialMetrics.symbol == Universe.symbol
+CVM_JOIN = CvmFinancialMetrics.symbol == Universe.symbol
 DISCOVERY_JOIN = DiscoveryMetrics.symbol == Universe.symbol
 
 
@@ -614,11 +854,12 @@ async def count_total_and_scope(
                 select(
                     func.count().filter(*metric_filters).label("total"),
                     func.count()
-                    .filter(ABSENT_FROM_BOTH_METRIC_TABLES)
+                    .filter(ABSENT_FROM_ALL_METRIC_TABLES)
                     .label("without_metrics"),
                 )
                 .select_from(Universe)
                 .outerjoin(FinancialMetrics, METRICS_JOIN)
+                .outerjoin(CvmFinancialMetrics, CVM_JOIN)
                 .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
                 .where(*categorical)
             )
@@ -630,6 +871,7 @@ async def count_total_and_scope(
             select(func.count())
             .select_from(Universe)
             .outerjoin(FinancialMetrics, METRICS_JOIN)
+            .outerjoin(CvmFinancialMetrics, CVM_JOIN)
             .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
             .where(*categorical)
         )
@@ -655,6 +897,10 @@ def financial_filters_coverage(
     return {
         "applied": applied,
         "universe": FINANCIAL_FILTERS_UNIVERSE,
+        # ADDITIF, et il porte la liste que le code composite ne fait que
+        # concaténer : un consommateur qui veut afficher un libellé par source
+        # n'a pas à découper une chaîne pour les retrouver.
+        "universes": list(FINANCIAL_FILTERS_UNIVERSES),
         "rows_without_metrics_in_scope": rows_without_metrics if applied else None,
         "note": FINANCIAL_FILTERS_NOTE if applied else None,
     }
@@ -935,6 +1181,7 @@ async def screen(
                 select(*LIST_COLUMNS, *METRIC_LIST_COLUMNS, *DISCOVERY_LIST_COLUMNS)
                 .select_from(Universe)
                 .outerjoin(FinancialMetrics, METRICS_JOIN)
+                .outerjoin(CvmFinancialMetrics, CVM_JOIN)
                 .outerjoin(DiscoveryMetrics, DISCOVERY_JOIN)
                 .where(*filters)
                 # Pertinence quand on cherche ET qu'aucun tri n'est demandé.
@@ -957,7 +1204,12 @@ async def screen(
     )
 
     snapshot_date, snapshot_source = await read_snapshot(session)
-    metrics_snapshot, metrics_source = await read_metrics_snapshot(session)
+    (
+        metrics_snapshot,
+        metrics_source,
+        cvm_snapshot,
+        cvm_source,
+    ) = await read_metrics_snapshot(session)
     discovery = await read_discovery_snapshots(session)
     return ScreenerResponse(
         items=[dict(row) for row in rows],
@@ -969,6 +1221,8 @@ async def screen(
         snapshot_date_source=snapshot_source,
         metrics_snapshot_date=metrics_snapshot,
         metrics_source_snapshot=metrics_source,
+        cvm_snapshot_date=cvm_snapshot,
+        cvm_source_snapshot=cvm_source,
         financial_filters=financial_filters_coverage(
             applied_financial, rows_without_metrics
         ),
@@ -976,21 +1230,42 @@ async def screen(
     )
 
 
-async def read_metrics_snapshot(session: AsyncSession) -> tuple[Any, Any]:
-    """Date d'ingestion du bulk et date de publication SEC de l'archive.
+async def read_metrics_snapshot(session: AsyncSession) -> tuple[Any, Any, Any, Any]:
+    """Les QUATRE dates des deux sources de ratios, en UNE requête.
 
-    Distinctes du snapshot de l'univers : les deux jeux se rafraîchissent
+    Distinctes du snapshot de l'univers : les jeux se rafraîchissent
     indépendamment, en manuel. Les confondre masquerait un bulk périmé derrière
     un univers frais.
+
+    DEUX DATES DE PLUS POUR LA CVM, et surtout PAS UN ALLER-RETOUR DE PLUS.
+    Ajouter une seconde requête aurait coûté un aller-retour complet sur CHAQUE
+    réponse du screener, borne active ou non : mesuré depuis ce poste vers
+    Railway EU West, l'aller-retour vaut ~21 ms, soit plus que le travail
+    serveur de la troisième jointure sur la plupart des périmètres. C'est la
+    leçon de la PR #132 appliquée au même endroit : une requête, un aller-retour.
+
+    Les fondre dans `metrics_snapshot_date` serait en revanche la faute que ce
+    champ a été créé pour éviter, un cran plus bas : le bulk SEC est trimestriel
+    et manuel, la CVM semestrielle et planifiée (`0 3 1 6,12 *`). Un bulk frais
+    masquerait une CVM vieille de huit mois, ou l'inverse.
+
+    `max()` côté CVM et `limit(1)` côté SEC : l'asymétrie est celle du code
+    d'avant, gardée pour ne pas changer une valeur servie en passant. Sur la CVM,
+    `max()` est le bon choix dès la première écriture — une ingestion
+    interrompue laisserait des dates différentes d'une ligne à l'autre, et « la
+    première ligne venue » d'une table sans `ORDER BY` n'est pas un choix.
     """
     row = (
         await session.execute(
             select(
-                FinancialMetrics.snapshot_date, FinancialMetrics.source_snapshot
-            ).limit(1)
+                select(FinancialMetrics.snapshot_date).limit(1).scalar_subquery(),
+                select(FinancialMetrics.source_snapshot).limit(1).scalar_subquery(),
+                select(func.max(CvmFinancialMetrics.snapshot_date)).scalar_subquery(),
+                select(func.max(CvmFinancialMetrics.source_snapshot)).scalar_subquery(),
+            )
         )
     ).first()
-    return (row[0], row[1]) if row else (None, None)
+    return tuple(row) if row else (None, None, None, None)  # type: ignore[return-value]
 
 
 async def read_discovery_snapshots(session: AsyncSession) -> dict[str, Any]:
@@ -1021,6 +1296,45 @@ async def read_discovery_snapshots(session: AsyncSession) -> dict[str, Any]:
         "classification_snapshot_date": row[2],
         "insider_snapshot_date": row[3],
     }
+
+
+def merge_bounds(
+    current: MetricBounds | None,
+    low: float | None,
+    high: float | None,
+    count: int,
+    universe_code: str,
+) -> MetricBounds:
+    """Les bornes d'un ratio, ÉTENDUES à une seconde table sans perdre le détail.
+
+    `/options` promet « les bornes RÉELLEMENT observées par ratio ». Depuis que
+    le screener peut rendre un ratio brésilien, s'arrêter aux bornes SEC ferait
+    de cette phrase une promesse fausse — et pas d'un cheveu : mesuré le
+    2026-09-19, le `roa` minimal est de −27 816 côté SEC et de −2 114 023 côté
+    CVM. Un curseur calibré sur la première valeur ne peut pas atteindre des
+    lignes que le screener, lui, rend.
+
+    `min` et `max` sont donc l'UNION des deux tables, et `count` leur somme.
+    Mais une somme seule effacerait ce que ce chantier passe son temps à rendre
+    visible : `count_by_source` garde le compte PAR univers, pour qu'un front
+    puisse dire « 5 201 lignes SEC et 447 brésiliennes » au lieu de « 5 648 »
+    sans savoir de quoi elles sont faites.
+
+    Les `None` ne participent pas : une table sans aucune valeur sur un ratio
+    n'abaisse pas le minimum à zéro.
+    """
+    if current is None:
+        return MetricBounds(
+            min=low, max=high, count=count, count_by_source={universe_code: count}
+        )
+    lows = [v for v in (current.min, low) if v is not None]
+    highs = [v for v in (current.max, high) if v is not None]
+    return MetricBounds(
+        min=min(lows) if lows else None,
+        max=max(highs) if highs else None,
+        count=current.count + count,
+        count_by_source={**(current.count_by_source or {}), universe_code: count},
+    )
 
 
 @router.get("/options", response_model=ScreenerOptions)
@@ -1058,21 +1372,40 @@ async def options(
     # 1,16 s à ~0,7 s. Le reste du temps vient des six `distinct()` sur
     # `universe`, antérieurs à ce chantier — c'est là qu'il faudra creuser si
     # l'endpoint devient gênant.
-    aggregates: list[Any] = []
-    for column in SORTABLE_METRICS.values():
-        aggregates += [func.min(column), func.max(column), func.count(column)]
-    values = (await session.execute(select(*aggregates))).first()
-
+    #
+    # DEUX REQUÊTES POUR LES NEUF RATIOS, une par table, et la séparation est
+    # OBLIGATOIRE pour la même raison qu'en dessous : mettre les colonnes des
+    # deux tables dans un seul `select` ferait inférer à SQLAlchemy un FROM sur
+    # les deux, donc un produit cartésien de 6 989 × 512 lignes qui fausserait
+    # chaque `min`, `max` et `count` sous un simple `SAWarning`. Un `min()` sur
+    # un produit cartésien reste juste par chance ; le `count()`, jamais.
     metric_bounds: dict[str, MetricBounds] = {}
-    for index, name in enumerate(SORTABLE_METRICS):
-        low, high, count = values[index * 3 : index * 3 + 3]
-        metric_bounds[name] = MetricBounds(min=low, max=high, count=count or 0)
+    for universe_code, columns, table in (
+        (SEC_METRICS_UNIVERSE, RATIO_COLUMNS_SEC, FinancialMetrics),
+        (CVM_METRICS_UNIVERSE, RATIO_COLUMNS_CVM, CvmFinancialMetrics),
+    ):
+        aggregates: list[Any] = []
+        for column in columns.values():
+            aggregates += [func.min(column), func.max(column), func.count(column)]
+        values = (
+            await session.execute(select(*aggregates).select_from(table))
+        ).first()
+        for index, name in enumerate(columns):
+            low, high, count = values[index * 3 : index * 3 + 3]
+            metric_bounds[name] = merge_bounds(
+                metric_bounds.get(name), low, high, count or 0, universe_code
+            )
 
-    # SECONDE requête d'agrégats, et la séparation est obligatoire. Mettre les
-    # colonnes de `discovery_metrics` dans le `select` précédent ferait inférer
+    # TROISIÈME requête d'agrégats, et la séparation est obligatoire. Mettre les
+    # colonnes de `discovery_metrics` dans un `select` précédent ferait inférer
     # à SQLAlchemy un FROM sur les DEUX tables, donc un produit cartésien de
     # 5 763 × 6 985 lignes — qui ne lève pas, ne rend pas d'erreur, et fausse
     # chaque `min`, `max` et `count` en silence sous un simple `SAWarning`.
+    #
+    # Ces sept métriques n'ont qu'UNE source, et `count_by_source` le dit au lieu
+    # de le laisser deviner : une clé unique se lit comme « ce chiffre ne couvre
+    # que la SEC », là où l'absence du champ se lirait comme « on n'a pas
+    # regardé ».
     discovery_aggregates: list[Any] = []
     for column in DISCOVERY_SORTABLE.values():
         discovery_aggregates += [func.min(column), func.max(column), func.count(column)]
@@ -1081,7 +1414,12 @@ async def options(
     ).first()
     for index, name in enumerate(DISCOVERY_SORTABLE):
         low, high, count = discovery_values[index * 3 : index * 3 + 3]
-        metric_bounds[name] = MetricBounds(min=low, max=high, count=count or 0)
+        metric_bounds[name] = MetricBounds(
+            min=low,
+            max=high,
+            count=count or 0,
+            count_by_source={SEC_METRICS_UNIVERSE: count or 0},
+        )
 
     # Les divisions SIC RÉELLEMENT présentes, avec leur compte. Énumérer les dix
     # du manuel proposerait des filtres que la base ne peut pas satisfaire.
@@ -1099,7 +1437,9 @@ async def options(
     ]
 
     snapshot_date, snapshot_source = await read_snapshot(session)
-    metrics_snapshot, _ = await read_metrics_snapshot(session)
+    metrics_snapshot, _source, cvm_snapshot, _cvm_source = await read_metrics_snapshot(
+        session
+    )
     discovery = await read_discovery_snapshots(session)
     return ScreenerOptions(
         sector=await distinct(Universe.sector),
@@ -1114,6 +1454,7 @@ async def options(
         snapshot_date=snapshot_date,
         snapshot_date_source=snapshot_source,
         metrics_snapshot_date=metrics_snapshot,
+        cvm_snapshot_date=cvm_snapshot,
         **discovery,
     )
 

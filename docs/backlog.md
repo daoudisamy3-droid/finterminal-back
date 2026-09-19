@@ -237,3 +237,41 @@ Deux chiffres à ne plus confondre, et l'entrée précédente les confondait :
 levé par `exchange`, donc `exchange=LSE` rend les 533 lignes de siège américain
 et pas les 2 697 de la place. C'est exactement ce que rend déjà `mic=XLON` ; le
 changer demanderait de changer aussi `mic`, donc un contrat déjà servi.
+
+---
+
+## 6. Le front affiche un code machine sous « univers réellement couvert »
+
+**Constaté le 2026-09-19**, en branchant la CVM au screener
+(`docs/screener-bresil.md` §8). Ce n'est pas un défaut de sortie : c'est le prix
+assumé d'un arbitrage, et il attend une ligne côté front.
+
+`financial_filters.universe` est passé de `sec_xbrl_filers_us` à
+`sec_xbrl_filers_us_and_cvm_dfp_filers_br`. Le front traduit cette valeur par une
+table de libellés (`src/components/coverage/labels.js`, `SCREENER_UNIVERSES`) qui
+rend `null` sur un code inconnu, puis affiche la valeur brute en repli
+(`FinancialUniverseNotice.jsx` : `{view.universeText ?? view.universe ?? '—'}`).
+**Le code composite sort donc tel quel dans l'interface.**
+
+**Pourquoi la valeur a changé plutôt que d'être laissée** : garder l'ancien code
+aurait laissé le front afficher « déposants XBRL à la SEC (émetteurs
+américains) » sous « univers réellement couvert » sur un screener qui couvre
+aussi le Brésil — une affirmation FAUSSE servie à l'utilisateur, sans qu'il ait
+rien à faire pour la voir. Un code machine est moins lisible ; il n'est pas faux.
+C'est la règle d'`ECB_MAIN_RATE` : on corrige la donnée sous une clé stable
+plutôt que d'ajouter une clé juste à côté d'une fausse.
+
+**Ce qui manque** : deux modifications front, aucune mesure.
+
+1. `SCREENER_UNIVERSES` doit apprendre le nouveau code — ou, mieux, lire la liste
+   `financial_filters.universes` (additive, servie depuis le 2026-09-19) et
+   composer les libellés des deux codes élémentaires. La seconde option ne se
+   périme pas au troisième pays.
+2. `FinancialUniverseNotice.jsx` porte une phrase **en dur**, affichée sur un
+   total nul : « il dit que l'univers de cette borne ne contient que des
+   déposants SEC ». Elle est devenue fausse. La `note` du serveur, elle, est
+   rendue verbatim et dit déjà la vérité — c'est ce qui rend ce défaut supportable
+   en attendant.
+
+**Où sont les mesures** : `docs/phase0/screener-bresil.md` ; la décision et la
+liste complète des fichiers front concernés : `docs/screener-bresil.md` §8.

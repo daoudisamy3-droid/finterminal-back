@@ -51,7 +51,12 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.db.database import Base, get_db
-from app.db.models import DiscoveryMetrics, FinancialMetrics, Universe
+from app.db.models import (
+    CvmFinancialMetrics,
+    DiscoveryMetrics,
+    FinancialMetrics,
+    Universe,
+)
 from app.models.universe import SNAPSHOT_SOURCE_COMMIT
 from scripts.refresh_universe import build_rows, build_upsert, parse_csv
 
@@ -241,6 +246,17 @@ def client():
                 tables=[
                     Universe.__table__,
                     FinancialMetrics.__table__,
+                    # CRÉÉE MAIS LAISSÉE VIDE, à dessein. Le screener la joint
+                    # depuis le 2026-09-19 : sans la créer, chaque requête
+                    # échouerait sur une relation inexistante. Sans ligne
+                    # dedans, ce module continue de mesurer EXACTEMENT ce qu'il
+                    # mesurait — non-régression du chemin américain, et les deux
+                    # comptages épinglés plus bas (11 et 7) ne bougent pas :
+                    # toutes les lignes ont `cvm.symbol IS NULL`, donc la
+                    # troisième condition d'absence est vraie partout. Le Brésil
+                    # se teste dans `test_screener_bresil.py`, sur son propre
+                    # schéma, pour ne pas déplacer les totaux de cette fixture.
+                    CvmFinancialMetrics.__table__,
                     DiscoveryMetrics.__table__,
                 ],
             )

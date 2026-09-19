@@ -169,6 +169,23 @@ class UniverseItem(BaseModel):
     exchange: str | None = None
     mic: str | None = None
 
+    # QUELLE SOURCE A REMPLI CES NEUF RATIOS — `sec_xbrl` ou `cvm_dfp`, et
+    # `null` quand la ligne n'en a aucun. La provenance est SERVIE parce que les
+    # deux référentiels n'ont pas les mêmes conventions : la CVM ne publie aucun
+    # « total du passif », son `sga` est scindé, son `goodwill` manque chez les
+    # banques. Un `roe` de 21,3 % ne veut pas dire la même chose selon le
+    # référentiel qui l'a produit, et rien d'autre dans la ligne ne permettrait
+    # de le savoir — un suffixe `.SA` est une place de cotation, pas une source
+    # comptable.
+    #
+    # LA PROVENANCE EST AU NIVEAU DE LA LIGNE : les neuf ratios ET les deux
+    # dates d'exercice viennent tous de la source nommée ici, `null` compris.
+    # Jamais un `roe` SEC à côté d'un `current_ratio` brésilien.
+    #
+    # `null` sur `/peers`, qui ne sert aucun ratio : la provenance y est absente
+    # avec ce qu'elle qualifie, pas à sa place.
+    metrics_source: str | None = None
+
     fiscal_year: int | None = None
     fiscal_period_end: date | None = None
     roe: float | None = None
@@ -232,6 +249,15 @@ class ScreenerResponse(BaseModel):
     snapshot_date_source: str | None = None
     metrics_snapshot_date: date | None = None
     metrics_source_snapshot: date | None = None
+    # DEUX dates pour la CVM, distinctes des deux précédentes. Les deux
+    # ingestions n'ont pas la même cadence — le bulk SEC est trimestriel et
+    # manuel, la CVM semestrielle et planifiée (`0 3 1 6,12 *`) — donc les
+    # fondre ferait passer une CVM vieille de huit mois pour aussi fraîche qu'un
+    # bulk du trimestre. `cvm_source_snapshot` est la date de RÉCEPTION du
+    # millésime le plus récent lu chez la CVM, jamais une fin d'exercice : un
+    # émetteur à clôture décalée en sert légitimement une qui est dans le futur.
+    cvm_snapshot_date: date | None = None
+    cvm_source_snapshot: date | None = None
     # QUATRE dates de plus, une par étape d'ingestion de `discovery_metrics`.
     # Les fondre en une seule ferait passer un jeu d'initiés vieux de cinq mois
     # pour aussi frais que le cours du jour — c'est exactement la faute que
@@ -252,14 +278,27 @@ class ScreenerResponse(BaseModel):
 class MetricBounds(BaseModel):
     """Bornes observées d'une métrique, pour que le front calibre ses champs.
 
-    `count` est le nombre d'émetteurs qui portent la métrique — un curseur
-    calibré sur des bornes issues de 300 lignes ne se présente pas comme un
-    curseur calibré sur 5 000.
+    `count` est le nombre de lignes de métrique qui portent la valeur — un
+    curseur calibré sur des bornes issues de 300 lignes ne se présente pas comme
+    un curseur calibré sur 5 000.
+
+    `min` et `max` sont l'UNION des tables qui portent la métrique, et `count`
+    leur somme : depuis que le screener rend des ratios brésiliens, s'arrêter
+    aux bornes SEC ferait de « bornes réellement observées » une promesse
+    fausse. Mesuré le 2026-09-19, le `roa` minimal vaut −27 816 côté SEC et
+    −2 114 023 côté CVM.
+
+    `count_by_source` garde le DÉTAIL que la somme efface, par code d'univers
+    (`sec_xbrl_filers_us`, `cvm_dfp_filers_br`). Une somme seule dirait
+    « 5 648 lignes » sans dire de quoi elles sont faites, et un front ne pourrait
+    plus annoncer la couverture par source. Les sept métriques de découverte
+    n'ont qu'une clé, et c'est l'information : elles ne couvrent que la SEC.
     """
 
     min: float | None = None
     max: float | None = None
     count: int = 0
+    count_by_source: dict[str, int] | None = None
 
 
 class ScreenerOptions(BaseModel):
@@ -281,6 +320,7 @@ class ScreenerOptions(BaseModel):
     snapshot_date: date | None = None
     snapshot_date_source: str | None = None
     metrics_snapshot_date: date | None = None
+    cvm_snapshot_date: date | None = None
     market_snapshot_date: date | None = None
     quality_snapshot_date: date | None = None
     classification_snapshot_date: date | None = None

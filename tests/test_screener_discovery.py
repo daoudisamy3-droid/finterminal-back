@@ -463,6 +463,11 @@ def test_the_financial_filter_universe_is_named_only_when_a_bound_is_active():
     assert route.financial_filters_coverage([]) == {
         "applied": [],
         "universe": route.FINANCIAL_FILTERS_UNIVERSE,
+        # DEUX univers depuis le 2026-09-19, et la liste est servie à côté du
+        # code composite pour qu'un consommateur n'ait pas à découper une chaîne.
+        # Elle ne dépend PAS de la borne : ce sont les univers que les bornes
+        # peuvent lire, pas ceux que la requête a touchés.
+        "universes": ["sec_xbrl_filers_us", "cvm_dfp_filers_br"],
         # Le comptage ajouté le 2026-09-19 suit la même règle que la note : il
         # ne dit quelque chose que quand une borne est active. `null` et pas `0`
         # — zéro affirmerait qu'aucune ligne du périmètre n'est sans métrique.
@@ -472,9 +477,10 @@ def test_the_financial_filter_universe_is_named_only_when_a_bound_is_active():
     active = route.financial_filters_coverage(["min_roe"])
     assert active["applied"] == ["min_roe"]
     assert active["note"] == route.FINANCIAL_FILTERS_NOTE
-    # La note DIT l'univers et DIT où aller pour un ratio hors US : un
+    # La note DIT les univers et DIT où aller pour un ratio ailleurs : un
     # avertissement qui ne donne pas la sortie ne laisse que le renoncement.
     assert "SEC" in active["note"]
+    assert "CVM" in active["note"]
     assert "fundamentals/long" in active["note"]
 
 
@@ -710,6 +716,12 @@ class _CountingSession:
             def scalar_one(self):  # noqa: ANN202
                 return total
 
+            def first(self):  # noqa: ANN202
+                # Les lecteurs de dates d'instantané appellent `first()`. Quatre
+                # `None` suffisent : ce qui est vérifié ici est le NOMBRE de
+                # requêtes émises, pas les dates rendues.
+                return (None, None, None, None)
+
         return _Result()
 
 
@@ -755,26 +767,42 @@ def test_the_scope_count_rides_in_the_SAME_query_as_the_total():
     # entrer dans le WHERE, sinon le comptage porterait sur les lignes déjà
     # écartées par la borne, c'est-à-dire sur l'ensemble vide.
     assert rendu.count("FILTER (WHERE") == 2, rendu
-    assert "FILTER (WHERE financial_metrics.roe >= 15.0)" in rendu
+    # La borne interroge les DEUX tables de ratios depuis le 2026-09-19, sous la
+    # priorité de ligne. Sans le garde `financial_metrics.symbol IS NULL`, une
+    # ligne présente des deux côtés serait comptée sur un ratio qu'elle ne sert
+    # pas.
+    assert (
+        "FILTER (WHERE financial_metrics.roe >= 15.0 OR "
+        "financial_metrics.symbol IS NULL AND cvm_financial_metrics.roe >= 15.0)"
+    ) in rendu
     assert "WHERE universe.delisted IS false AND universe.country = 'Japan'" in rendu
+    # TROIS jointures, toutes en LEFT, et un seul FROM explicite.
+    assert rendu.count("LEFT OUTER JOIN") == 3, rendu
+    assert "CROSS JOIN" not in rendu
 
 
-def test_the_count_asks_BOTH_metric_tables_for_absence():
-    """Une absence de métrique, c'est l'absence dans les DEUX tables.
+def test_the_count_asks_ALL_THREE_metric_tables_for_absence():
+    """Une absence de métrique, c'est l'absence dans les TROIS tables.
 
     Les bornes de découverte (`min_market_cap`, `min_piotroski`, `min_altman_z2`,
-    `min_roic`, `min_insider_*`) lisent `discovery_metrics`, les autres
-    `financial_metrics`. N'interroger qu'une table donnerait un compte juste
-    aujourd'hui — les deux jeux de symboles sont identiques, 6 989 lignes
-    chacune, zéro symbole de découverte absent des métriques — et faux le jour où
-    les deux ingestions divergeront. S'appuyer sur l'égalité mesurée serait
-    s'appuyer sur un invariant d'ingestion, pas sur le schéma.
+    `min_roic`, `min_insider_*`) lisent `discovery_metrics`, les onze bornes de
+    ratio lisent `financial_metrics` ET `cvm_financial_metrics`. Oublier la
+    troisième compterait comme « sans métrique » 322 lignes brésiliennes qui
+    portent désormais leurs neuf ratios — mesuré en production le 2026-09-19 sur
+    `country=Brazil` : le compteur passe de 1 202 à 880.
+
+    N'interroger qu'une table donnerait par ailleurs un compte juste aujourd'hui
+    entre les deux tables SEC — les deux jeux de symboles sont identiques,
+    6 989 lignes chacune — et faux le jour où les deux ingestions divergeront.
+    S'appuyer sur l'égalité mesurée serait s'appuyer sur un invariant
+    d'ingestion, pas sur le schéma.
     """
-    rendu = sql(route.ABSENT_FROM_BOTH_METRIC_TABLES)
+    rendu = sql(route.ABSENT_FROM_ALL_METRIC_TABLES)
 
     assert "financial_metrics.symbol IS NULL" in rendu
+    assert "cvm_financial_metrics.symbol IS NULL" in rendu
     assert "discovery_metrics.symbol IS NULL" in rendu
-    assert " AND " in rendu
+    assert rendu.count(" AND ") == 2, rendu
 
 
 def test_without_a_bound_the_query_is_EXACTLY_the_one_from_before():
@@ -822,18 +850,38 @@ def test_the_served_field_is_null_and_not_zero_when_no_bound_is_active():
     assert avec_borne["applied"] == ["min_roe"]
 
 
-def test_the_field_is_ADDITIVE_and_the_old_keys_are_untouched():
-    """Le front lit ce bloc : les trois clés d'avant gardent leur nom et leur sens."""
-    bloc = route.financial_filters_coverage(["min_piotroski"], 5586)
+def test_the_block_keeps_its_keys_and_universe_changes_VALUE_not_NAME():
+    """Le front lit ce bloc. Quatre clés gardent leur nom ; une change de VALEUR.
+
+    `universe` passe de `sec_xbrl_filers_us` au code composite, et c'était le
+    choix le moins mauvais. Le front l'affiche sous « univers réellement
+    couvert » via une table de libellés : garder l'ancien code l'aurait laissé
+    afficher « déposants XBRL à la SEC (émetteurs américains) » sur un screener
+    qui couvre aussi le Brésil — une affirmation FAUSSE servie à l'utilisateur.
+    Le code composite sort tel quel tant que le front ne l'a pas appris : moins
+    lisible, jamais faux. C'est la règle d'`ECB_MAIN_RATE` — on corrige la
+    donnée sous une clé stable plutôt que d'ajouter une clé juste à côté d'une
+    fausse.
+
+    `universes` est ADDITIF et porte la liste, pour qu'un consommateur n'ait pas
+    à découper la chaîne composite.
+    """
+    bloc = route.financial_filters_coverage(["min_piotroski"], 880)
 
     assert set(bloc) == {
         "applied",
         "universe",
+        "universes",
         "note",
         "rows_without_metrics_in_scope",
     }
     assert bloc["universe"] == route.FINANCIAL_FILTERS_UNIVERSE
     assert bloc["note"] == route.FINANCIAL_FILTERS_NOTE
+    # Le code composite CONTIENT les deux codes élémentaires, donc un
+    # consommateur qui teste `universe.startswith("sec_xbrl_filers_us")` ne
+    # devient pas faux : il devient incomplet, ce qui est le but.
+    assert bloc["universe"] == "sec_xbrl_filers_us_and_cvm_dfp_filers_br"
+    assert bloc["universes"] == list(route.FINANCIAL_FILTERS_UNIVERSES)
 
 
 def test_the_note_names_the_field_that_carries_the_number():
@@ -871,3 +919,280 @@ def test_every_active_bound_produces_exactly_one_clause():
 
     assert len(route.build_metric_filters(bornes)) == len(actives) == 3
     assert route.build_metric_filters({k: None for k in bornes}) == []
+
+
+# ---------------------------------------------------------------------------
+# La TROISIÈME source de ratios — la CVM brésilienne
+# ---------------------------------------------------------------------------
+
+
+def test_a_ratio_bound_asks_both_tables_under_a_ROW_LEVEL_guard():
+    """La borne interroge les deux tables, et le garde dit laquelle compte.
+
+    Sans le garde `financial_metrics.symbol IS NULL`, `or_(fm.roe >= v,
+    cvm.roe >= v)` rendrait une ligne présente des DEUX côtés parce que son
+    ratio brésilien franchit le seuil, alors qu'elle SERT son ratio SEC : la
+    liste contiendrait un titre dont la valeur affichée ne satisfait pas le
+    filtre. Invisible aujourd'hui — le recouvrement mesuré en production le
+    2026-09-19 est de ZÉRO ligne — et indétectable demain.
+    """
+    rendu = sql(route.build_metric_filters({"min_roe": 15.0})[0])
+
+    assert "financial_metrics.roe >= 15.0" in rendu
+    assert "cvm_financial_metrics.roe >= 15.0" in rendu
+    assert "financial_metrics.symbol IS NULL" in rendu
+    assert " OR " in rendu
+    # Et le sens de comparaison suit la borne, des deux côtés.
+    plafond = sql(route.build_metric_filters({"max_current_ratio": 3.0})[0])
+    assert "financial_metrics.current_ratio <= 3.0" in plafond
+    assert "cvm_financial_metrics.current_ratio <= 3.0" in plafond
+
+
+def test_the_or_form_is_EQUIVALENT_to_comparing_the_served_expression():
+    """L'équivalence est le seul argument qui autorise la forme rapide.
+
+    La forme évidente — comparer l'expression servie, donc un `CASE` — est
+    logiquement identique et NON indexable. Mesuré en production le 2026-09-19,
+    travail serveur de la requête d'items : `CASE` 14,60 ms contre `OR` 10,74 ms
+    sur le défaut US, 9,26 contre 5,65 au Japon, 3,99 contre 2,72 sur le Brésil —
+    de 13 à 39 % moins cher, sauf sur la recherche libre (49,45 contre 49,89) où
+    le parcours séquentiel de `universe.name` domine.
+
+    La forme `OR` écrit donc la règle de priorité une SECONDE fois, à côté du
+    `CASE` de `served()`. C'est ce que ce test paie : deux écritures de la même
+    règle divergeraient sur le cas limite — une ligne présente des deux côtés —
+    sans qu'aucun autre test ne casse. L'équivalence est vérifiée sur la TABLE DE
+    VÉRITÉ et non sur le SQL, parce que c'est le comportement qui doit coïncider,
+    pas la syntaxe.
+    """
+    for served_value, sec_present, cvm_value, expected in (
+        # (valeur servie, ligne SEC présente, valeur CVM, la borne passe-t-elle)
+        (20.0, True, None, True),  # SEC seule, au-dessus
+        (10.0, True, None, False),  # SEC seule, en dessous
+        (None, True, 20.0, False),  # SEC présente mais nulle : la CVM ne prend PAS
+        (20.0, False, 20.0, True),  # CVM seule, au-dessus
+        (10.0, False, 10.0, False),  # CVM seule, en dessous
+        (None, False, None, False),  # aucune des deux
+    ):
+        # Forme `CASE` : la ligne passe si la valeur SERVIE franchit le seuil.
+        par_le_case = served_value is not None and served_value >= 15.0
+        # Forme `OR` : première branche sur la valeur SEC, seconde gardée.
+        sec_value = served_value if sec_present else None
+        par_le_or = (sec_value is not None and sec_value >= 15.0) or (
+            not sec_present and cvm_value is not None and cvm_value >= 15.0
+        )
+        assert par_le_case == par_le_or == expected, (served_value, sec_present)
+
+
+def test_no_discovery_bound_ever_reaches_the_cvm_table():
+    """Les onze bornes de découverte restent SEC, et ce n'est pas un oubli.
+
+    `discovery_metrics` est bâtie sur les companyfacts et sur un cours yfinance :
+    aucune ligne brésilienne n'y est, et aucune capitalisation brésilienne n'est
+    calculée. Les brancher sur la CVM demanderait un nombre d'actions, que la
+    Phase 0 a mesuré INEXPLOITABLE — 183 émetteurs sur 611 déclarent leur capital
+    en milliers, sans rien qui les distingue.
+    """
+    for name in (
+        "min_market_cap",
+        "max_market_cap",
+        "min_dividend_yield",
+        "max_dividend_yield",
+        "max_debt_to_market_cap",
+        "min_piotroski",
+        "min_altman_z2",
+        "min_roic",
+        "max_roic",
+        "min_insider_buyers",
+        "min_insider_buy_value",
+    ):
+        rendu = sql(route.build_metric_filters({name: 1.0})[0])
+        assert "cvm_financial_metrics" not in rendu, name
+        assert name not in route._RATIO_OF_BOUND, name
+
+
+def test_every_ratio_bound_is_DERIVED_and_none_is_forgotten():
+    """Les onze bornes de ratio sont dérivées du registre, pas réécrites.
+
+    Une borne de ratio ajoutée au registre et oubliée dans la table de
+    correspondance serait servie sur la seule table SEC — donc muette au Brésil —
+    sans qu'aucun test de branchement ne s'en aperçoive : elle pointerait bien
+    une colonne réelle.
+    """
+    assert len(route._RATIO_OF_BOUND) == 11
+    assert set(route._RATIO_OF_BOUND.values()) == set(route.RATIO_NAMES)
+    for bound, ratio in route._RATIO_OF_BOUND.items():
+        assert route._METRIC_BOUNDS[bound][0] is route.SORTABLE_METRICS[ratio], bound
+
+
+def test_a_served_row_never_blends_two_ratio_sources():
+    """UNE ligne, UNE source, et la provenance est SERVIE.
+
+    Un `coalesce(fm.roe, cvm.roe)` par colonne servirait, sur une ligne présente
+    des deux côtés, un `roe` brésilien à côté d'un `current_ratio` américain sous
+    une seule étiquette. Les deux référentiels n'ont pas les mêmes conventions —
+    la CVM ne publie aucun « total du passif », son `sga` est scindé, son
+    `goodwill` manque chez les banques — donc le mélange est exactement la fusion
+    muette que le dépôt refuse.
+
+    Le discriminant est la PRÉSENCE de la ligne SEC, identique pour les neuf
+    ratios ET les deux dates d'exercice.
+    """
+    labels = [c.name for c in route.METRIC_LIST_COLUMNS]
+    assert labels[-1] == "metrics_source"
+    assert set(route.RATIO_NAMES) <= set(labels)
+    assert {"fiscal_year", "fiscal_period_end"} <= set(labels)
+
+    for column in route.METRIC_LIST_COLUMNS:
+        if column.name == "metrics_source":
+            continue
+        rendu = sql(column)
+        assert "CASE WHEN (financial_metrics.symbol IS NOT NULL)" in rendu, column.name
+        assert "coalesce" not in rendu.lower(), column.name
+
+
+def test_metrics_source_NAMES_the_table_and_is_null_when_there_is_none():
+    """Un ratio sans provenance nommée est un ratio dont on ne sait rien.
+
+    Un suffixe `.SA` est une place de COTATION, pas une source comptable : rien
+    d'autre dans la ligne ne permettrait de savoir quel référentiel a produit un
+    `roe` de 21,3 %. Et `null` quand la ligne n'a aucune métrique — la provenance
+    est alors absente avec ce qu'elle qualifie, pas à sa place.
+    """
+    rendu = sql(route.METRICS_SOURCE)
+
+    assert "'sec_xbrl'" in rendu
+    assert "'cvm_dfp'" in rendu
+    assert "ELSE NULL" in rendu
+    # L'ordre est une PRIORITÉ : la SEC d'abord. L'inverse servirait un ratio
+    # brésilien sur une ligne qui a aussi un dépôt SEC.
+    assert rendu.index("'sec_xbrl'") < rendu.index("'cvm_dfp'")
+    assert route.METRICS_SOURCE_SEC == "sec_xbrl"
+    assert route.METRICS_SOURCE_CVM == "cvm_dfp"
+
+    from app.models.universe import UniverseItem
+
+    assert UniverseItem.model_fields["metrics_source"].annotation == (str | None)
+
+
+def test_the_three_joins_are_LEFT_with_ONE_explicit_from():
+    """Trois LEFT JOIN, un `select_from`, zéro produit cartésien.
+
+    Avec trois tables jointes, laisser SQLAlchemy inférer le FROM depuis les
+    colonnes ne produirait plus un produit cartésien mais TROIS : 112 688 ×
+    6 989 × 512 × 6 989 lignes, signalées en simple `SAWarning`, sans qu'aucune
+    requête n'échoue.
+    """
+    from app.db.models import CvmFinancialMetrics
+
+    statement = (
+        select(Universe.symbol)
+        .select_from(Universe)
+        .outerjoin(FinancialMetrics, route.METRICS_JOIN)
+        .outerjoin(CvmFinancialMetrics, route.CVM_JOIN)
+        .outerjoin(DiscoveryMetrics, route.DISCOVERY_JOIN)
+    )
+    rendu = sql(statement)
+
+    assert rendu.count("LEFT OUTER JOIN") == 3
+    assert "CROSS JOIN" not in rendu
+    assert sql(route.CVM_JOIN) == "cvm_financial_metrics.symbol = universe.symbol"
+
+
+def test_the_options_bounds_UNION_the_two_tables_and_keep_the_detail():
+    """`/options` promet « les bornes réellement observées ». Deux tables, donc.
+
+    Mesuré en production le 2026-09-19 : le `roa` minimal vaut −27 816 côté SEC
+    et **−2 114 023** côté CVM. Un curseur calibré sur la première valeur ne peut
+    pas atteindre des lignes que le screener, lui, rend — la promesse serait
+    fausse, et pas d'un cheveu.
+
+    `count_by_source` garde ce que la somme efface : un front peut dire
+    « 6 040 lignes SEC et 509 brésiliennes » au lieu de « 6 549 » sans savoir de
+    quoi elles sont faites.
+    """
+    sec = route.merge_bounds(None, -27815.8, 1613.0, 6040, "sec_xbrl_filers_us")
+    assert sec.count_by_source == {"sec_xbrl_filers_us": 6040}
+
+    both = route.merge_bounds(sec, -2114022.7, 986.9, 509, "cvm_dfp_filers_br")
+    assert both.min == -2114022.7
+    assert both.max == 1613.0
+    assert both.count == 6549
+    assert both.count_by_source == {
+        "sec_xbrl_filers_us": 6040,
+        "cvm_dfp_filers_br": 509,
+    }
+
+
+def test_a_table_with_no_value_on_a_ratio_does_not_pull_the_bound_to_zero():
+    """Un `None` ne participe pas à l'union. Sinon un minimum tomberait à zéro.
+
+    `null` ≠ `0`, y compris dans un agrégat : une table sans aucune valeur sur un
+    ratio n'a pas observé zéro, elle n'a rien observé.
+    """
+    sec = route.merge_bounds(None, 2.0, 8.0, 12, "sec_xbrl_filers_us")
+    vide = route.merge_bounds(sec, None, None, 0, "cvm_dfp_filers_br")
+
+    assert (vide.min, vide.max) == (2.0, 8.0)
+    assert vide.count == 12
+    assert vide.count_by_source == {"sec_xbrl_filers_us": 12, "cvm_dfp_filers_br": 0}
+
+
+def test_the_note_NAMES_what_a_brazil_screener_cannot_promise():
+    """Une promesse imprécise ramène le zéro japonais sous une autre forme.
+
+    Le zéro de `country=Japan` avait été mal nommé une première fois ; un
+    screener « Brésil » qui porte les neuf ratios mais ni la capitalisation ni le
+    Beneish doit le dire avant qu'on le découvre sur un total nul.
+    """
+    note = route.FINANCIAL_FILTERS_NOTE
+
+    assert "metrics_source" in note
+    assert "min_market_cap" in note
+    assert "Beneish" in note
+    assert "sga" in note
+    assert "milliers" in note  # la mesure qui écarte le nombre d'actions
+    # Et la limite du compteur, nommée plutôt que corrigée en silence.
+    assert "rows_without_metrics_in_scope" in note
+    assert "min_piotroski" in note
+    # Les deux mesures qui prouvent que le zéro est levé.
+    assert "121" in note
+    assert "112" in note
+
+
+def test_the_response_carries_the_two_cvm_dates_too():
+    """Six dates de métriques, jamais fondues : deux cadences différentes.
+
+    Le bulk SEC est trimestriel et manuel, la CVM semestrielle et planifiée
+    (`0 3 1 6,12 *`). Les fondre ferait passer une CVM vieille de huit mois pour
+    aussi fraîche qu'un bulk du trimestre — la faute exacte que
+    `metrics_snapshot_date` a été créée pour éviter, un cran au-dessus.
+    """
+    from app.models.universe import ScreenerOptions, ScreenerResponse
+
+    assert {"cvm_snapshot_date", "cvm_source_snapshot"} <= set(
+        ScreenerResponse.model_fields
+    )
+    assert "cvm_snapshot_date" in ScreenerOptions.model_fields
+
+
+def test_the_four_metric_dates_ride_in_ONE_query():
+    """Une date de plus ne doit pas coûter un aller-retour de plus.
+
+    Mesuré depuis ce poste vers Railway EU West, l'aller-retour vaut ~21 ms, soit
+    plus que le travail serveur de la troisième jointure sur la plupart des
+    périmètres : une seconde requête de dates aurait coûté, sur CHAQUE réponse du
+    screener, borne active ou non, davantage que la fonctionnalité elle-même.
+    Mesuré par la route, l'écart apparié est passé de +29,5 à −3,7 ms sur le
+    témoin sans borne — c'est-à-dire dans le bruit.
+    """
+    import asyncio
+
+    session = _CountingSession()
+    result = asyncio.run(route.read_metrics_snapshot(session))
+
+    assert len(session.statements) == 1, session.statements
+    assert len(result) == 4
+    rendu = session.statements[0]
+    assert "financial_metrics" in rendu
+    assert "cvm_financial_metrics" in rendu

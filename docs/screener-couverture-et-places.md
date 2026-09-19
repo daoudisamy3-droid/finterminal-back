@@ -81,6 +81,13 @@ rendent le même comptage) et il **bouge** quand on resserre le périmètre
 catégoriel (`sector=Energy` le fait passer de 11 à 7 sur la fixture). Un compteur
 qui suivrait le total serait un second total, pas une mesure de couverture.
 
+> **Mise à jour du 2026-09-19** : elles sont **TROIS** depuis
+> `feat/screener-bresil`, qui a joint `cvm_financial_metrics`
+> (`docs/screener-bresil.md` §5). Le compteur change de valeur sur les périmètres
+> brésiliens — `country=Brazil` passe de 1 202 à **880** — et **pas d'un iota au
+> Japon ni sur le défaut US** : les 5 586 de ce document restent exacts. Sa
+> définition, elle, n'a pas bougé.
+
 **Les DEUX tables, pas seulement `financial_metrics`.** Cinq bornes
 (`min_market_cap`, `min_piotroski`, `min_altman_z2`, `min_roic`,
 `min_insider_*`) lisent `discovery_metrics`. Les deux jeux de symboles sont

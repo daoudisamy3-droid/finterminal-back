@@ -931,9 +931,18 @@ def register(server: FastMCP) -> None:
         catégories de capitalisation y sont énumérés tels que la base les
         contient. Un libellé approché ne matchera rien.
 
-        DEUX DATES DISTINCTES, à ne pas confondre : `snapshot_date` date
-        l'univers, `metrics_snapshot_date` date les ratios financiers. Les
-        mélanger masquerait un bulk périmé derrière un univers frais.
+        TROIS DATES DISTINCTES, à ne pas confondre : `snapshot_date` date
+        l'univers, `metrics_snapshot_date` les ratios SEC, `cvm_snapshot_date`
+        les ratios brésiliens. Les mélanger masquerait un jeu périmé derrière un
+        univers frais.
+
+        LES BORNES DU BLOC `metrics` SONT L'UNION DES DEUX SOURCES DE RATIOS, et
+        `count_by_source` garde le détail par univers : une somme seule dirait
+        combien de lignes portent la métrique sans dire de quoi elles sont
+        faites. Mesuré le 2026-09-19, le `roa` minimal vaut −27 816 côté SEC et
+        −2 114 023 côté CVM : un seuil calibré sur le premier n'atteindrait pas
+        des lignes que `screener` rend. Les sept métriques de découverte n'ont
+        qu'une clé, et c'est l'information — elles ne couvrent que la SEC.
         """
         return await relay_get("/api/v1/screener/options")
 
@@ -977,35 +986,72 @@ def register(server: FastMCP) -> None:
     ) -> dict[str, Any]:
         """Filtre l'univers d'actions sur des critères sectoriels et financiers.
 
-        Ratios calculés en interne depuis les companyfacts XBRL de la SEC, pour
-        ~6 900 émetteurs US vivants. Appeler `screener_options` d'abord pour
-        connaître les valeurs acceptées des filtres catégoriels.
+        Ratios calculés en interne, depuis DEUX sources : les companyfacts XBRL
+        de la SEC (6 989 émetteurs US) et les CSV DFP de la CVM brésilienne
+        (512 lignes, 344 émetteurs, profondeur médiane de 17 exercices depuis
+        2009). Appeler `screener_options` d'abord pour connaître les valeurs
+        acceptées des filtres catégoriels.
+
+        DEUX SOURCES DE RATIOS, ET CHAQUE LIGNE DIT LAQUELLE LA SERT.
+        `metrics_source` vaut `"sec_xbrl"` ou `"cvm_dfp"`, et `null` quand la
+        ligne n'a aucun ratio. Le champ n'est pas décoratif : un `roe` SEC et un
+        `roe` CVM ne reposent pas sur les mêmes conventions — la CVM ne publie
+        aucun « total du passif », son `sga` est scindé en commercial et
+        administratif, son `goodwill` manque chez les banques. Une ligne sert les
+        ratios d'UNE source, les deux dates d'exercice comprises, jamais un
+        mélange. Recouvrement mesuré le 2026-09-19 : ZÉRO ligne porte les deux,
+        et un suffixe `.SA` est une place de COTATION, pas une source comptable
+        (`VALE` et `VALE3.SA` sont le même émetteur par deux référentiels).
 
         DEUX UNIVERS DANS UN SEUL OUTIL, ET C'EST MESURÉ. Les filtres
         CATÉGORIELS couvrent le monde : `country="all"` avec `mic="all"` rend
-        **102 268 lignes, 117 pays, 84 codes de place pour 71 MIC** (Tokyo,
+        **112 688 lignes, 117 pays, 84 codes de place pour 71 MIC** (Tokyo,
         Paris, Londres, São Paulo…). Les bornes FINANCIÈRES ne couvrent que les
-        déposants SEC : la même requête avec `min_roe=15` rend **1 064 lignes,
-        toutes cotées aux États-Unis**, aucune à suffixe de place. `country` est
-        le pays du SIÈGE, pas celui de la cotation — `country="Japan"` plus
-        `min_roe=15` rend 9 lignes, et les neuf cotent à New York. Le bloc
-        `financial_filters` de la réponse nomme les bornes appliquées et cet
-        univers. Pour un ratio ou un score sur une cotation hors US, passer
-        par `ticker_fundamentals_long` ou `ticker_quality`, qui y répondent.
+        États-Unis et le Brésil : la même requête avec `min_roe=15` rend
+        **1 176 lignes**. `country` est le pays du SIÈGE, pas celui de la
+        cotation — `country="Japan"` plus `min_roe=15` rend 9 lignes, et les neuf
+        cotent à New York. Le bloc `financial_filters` de la réponse nomme les
+        bornes appliquées et les deux univers (`universes`). Pour un ratio ou un
+        score sur une cotation ailleurs, passer par
+        `ticker_fundamentals_long` ou `ticker_quality`, qui y répondent.
+
+        LE BRÉSIL EST SERVI PAR LES NEUF COLONNES DE RATIO, ET PAR RIEN D'AUTRE.
+        `roe`, `roa`, `net_margin`, `operating_margin`, `lt_debt_to_equity`,
+        `current_ratio`, `revenue_cagr_3y`, `revenue_cagr_5y` et
+        `net_income_cagr_3y` y répondent : mesuré le 2026-09-19,
+        `country="Brazil"` avec `mic="all"` et `min_roe=15` rendait **10** lignes
+        — toutes cotées à New York — et en rend **121** ; `mic="BVMF"` avec
+        `min_roe=15` rendait **0** et en rend **112**. En revanche ONZE bornes
+        restent américaines et écartent TOUJOURS une ligne brésilienne :
+        `min_market_cap`, `max_market_cap`, `min_dividend_yield`,
+        `max_dividend_yield`, `max_debt_to_market_cap`, `min_piotroski`,
+        `min_altman_z2`, `min_roic`, `max_roic`, `min_insider_buyers` et
+        `min_insider_buy_value`. Aucune capitalisation brésilienne n'est
+        calculée, et ce n'est pas un oubli : le nombre d'actions publié par la
+        CVM est déclaré en milliers par 183 émetteurs sur 611, sans rien qui les
+        distingue. Un M-score de Beneish n'arrivera pas non plus sur ce
+        périmètre, faute de `sga` publié.
 
         COMBIEN LA BORNE A ÉCARTÉ FAUTE DE DONNÉE EST SERVI, et c'est le champ
         à lire avant de conclure quoi que ce soit d'un total bas.
         `financial_filters.rows_without_metrics_in_scope` compte les lignes du
-        périmètre catégoriel qui n'ont AUCUNE ligne de métrique — donc celles
-        auxquelles la borne n'a rien pu appliquer, par opposition à celles qui
-        ont été mesurées puis écartées. Mesuré le 2026-09-19 :
-        `country="Japan"` avec `mic="all"` compte 5 617 lignes vivantes dont
-        **5 586 sans aucune métrique, soit 99,4 %** ; `min_piotroski=7` y rend
-        0 et `min_roe=15` y rend 9. Sans ce nombre, les deux se lisent « le
-        critère est rare au Japon », ce qui est FAUX : la question n'a pas pu
-        être posée. Le champ vaut `null`, et jamais `0`, quand aucune borne
-        n'est active — zéro affirmerait qu'aucune ligne n'est sans métrique,
-        alors que 2 032 des 7 309 lignes du périmètre par défaut le sont.
+        périmètre catégoriel qui n'ont AUCUNE ligne de métrique dans les TROIS
+        tables — donc celles auxquelles la borne n'a rien pu appliquer, par
+        opposition à celles qui ont été mesurées puis écartées. Mesuré le
+        2026-09-19 : `country="Japan"` avec `mic="all"` compte 5 617 lignes
+        vivantes dont **5 586 sans aucune métrique, soit 99,4 %** ;
+        `min_piotroski=7` y rend 0 et `min_roe=15` y rend 9. Sans ce nombre, les
+        deux se lisent « le critère est rare au Japon », ce qui est FAUX : la
+        question n'a pas pu être posée. Le champ vaut `null`, et jamais `0`,
+        quand aucune borne n'est active — zéro affirmerait qu'aucune ligne n'est
+        sans métrique, alors que 2 040 des 7 309 lignes du périmètre par défaut
+        le sont.
+
+        CE QU'IL NE DIT PAS, et il faut le savoir avant de s'y appuyer : une
+        ligne brésilienne porte ses neuf ratios et AUCUN score de découverte,
+        donc `min_piotroski` l'écarte sans que ce compteur la compte. Mesuré :
+        `country="Brazil"` fait tomber le compteur de 1 202 à **880** grâce à la
+        CVM, mais `mic="BVMF"` plus `min_piotroski` rend toujours 0.
 
         `exchange` ET `mic` DÉSIGNENT LA MÊME CHOSE, une place, et ce sont deux
         colonnes : 84 codes `exchange` pour 71 MIC, plus 347 lignes qui portent
@@ -1074,11 +1120,13 @@ def register(server: FastMCP) -> None:
         approximé de `sector` — voir `screener_options` pour les divisions
         réellement présentes.
 
-        QUATRE DATES DE SNAPSHOT EN PLUS dans la réponse
-        (`market_snapshot_date`, `quality_snapshot_date`,
-        `classification_snapshot_date`, `insider_snapshot_date`) : les colonnes
-        de découverte viennent de quatre ingestions indépendantes, et un cours
-        du jour ne se lit pas comme un jeu d'initiés vieux d'un trimestre.
+        SIX DATES DE SNAPSHOT EN PLUS dans la réponse (`market_snapshot_date`,
+        `quality_snapshot_date`, `classification_snapshot_date`,
+        `insider_snapshot_date`, `cvm_snapshot_date`, `cvm_source_snapshot`) :
+        les colonnes de découverte viennent de quatre ingestions indépendantes et
+        les ratios brésiliens d'une cinquième, semestrielle. Un cours du jour ne
+        se lit pas comme un jeu d'initiés vieux d'un trimestre, ni comme une
+        ingestion CVM vieille de huit mois.
 
         Objet métier nu, sans enveloppe. `limit` borne la réponse.
         """

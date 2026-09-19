@@ -22,3 +22,21 @@ pytest>=8.0
 # `app/`, l'image de prod se met à exiger un binaire compilé pour un chemin de
 # code qui n'existe pas.
 pyxirr==0.10.8
+
+# aiosqlite — MOTEUR DE TEST, et sa place ici a été trouvée par la CI.
+#
+# Une dizaine de tests montent un vrai moteur SQLAlchemy asynchrone
+# (`sqlite+aiosqlite:///:memory:`) plutôt que de simuler une base : c'est la
+# requête elle-même qui est testée, pas la mise en forme de son résultat. Voir
+# `test_health_reads_the_LAST_scheduler_run_from_a_REAL_engine`.
+#
+# Il était installé dans le venv du poste de travail et déclaré NULLE PART,
+# donc invisible en local et absent partout ailleurs. La première exécution de
+# `.github/workflows/tests.yml` l'a rendu visible : 2 543 passed, 19 en
+# `ModuleNotFoundError`. C'est la valeur d'une vérification qui ne tourne pas
+# sur la machine qui a tout installé à la main — un venv accumule ce que
+# personne n'a écrit.
+#
+# Il reste hors de `requirements.txt` : la production parle à Postgres, jamais
+# à SQLite.
+aiosqlite==0.22.1

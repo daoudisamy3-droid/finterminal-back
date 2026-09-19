@@ -489,3 +489,59 @@ Deux tests d'invariant qui valent plus que leurs valeurs :
    (repli sous le seuil de la moitié). Assumé et nommé
    (`market_value_share_basis`), mais deux endpoints servent alors deux
    capitalisations différentes pour la même société.
+
+## 12. Les trois routes rendaient 500, et pendant des semaines
+
+Mesuré en production le 2026-09-19 sur `OZK`, `SJT` et `IBN` : les trois routes
+de ce document rendaient **HTTP 500 `Internal Server Error`**, corps en texte
+brut de 21 octets, pendant que les quatre autres familles adossées au MÊME
+payload (`/fundamentals/long`, `/quality`, `/cost-of-capital`, `/dcf`)
+rendaient un 404 propre. Le défaut portait sur les **1 251 tickers à regex US
+dont le CIK est absent de l'archive bulk** (mesure :
+`docs/phase0/tickers-sans-donnee.md`).
+
+**La cause est structurelle et non locale.** Ces trois routes appellent
+`relative_value` directement, sans passer par `_route` — qui était le SEUL
+endroit où `TickerNotFoundError` était traduite en réponse HTTP. L'exception
+remontait donc nue jusqu'à Starlette. Deux règles du dépôt tombaient d'un coup :
+« jamais de 500 » et « corps plat ».
+
+### Deux handlers GLOBAUX, et aucun contrat nouveau
+
+`app/main.py` porte désormais `ticker_not_found_handler` (404) et
+`source_unavailable_handler` (503), à côté de ceux d'`OutOfCoverageError` et
+d'`EntityWithoutXBRLFactsError`.
+
+Ils **reproduisent au caractère près** ce que `_route` sert déjà : `detail` nu,
+**aucun champ `error`**. C'est le contrat documenté de « introuvable chez toutes
+les sources », et c'est ce qui le distingue des deux autres causes de 404, qui
+portent une étiquette. Ajouter une étiquette ici aurait fait répondre deux
+routes différemment sur le même ticker — le défaut qu'on corrige, pas son
+remède.
+
+Global plutôt que trois `try/except` : une route future qui appellerait un
+service sans passer par `_route` est couverte sans que personne y pense.
+`_route` continue de lever sa propre `HTTPException`, donc **les familles
+routées ne changent pas d'un octet**, et un test le vérifie.
+
+### Deux pièges rencontrés en écrivant les tests
+
+1. **`TestClient` relève l'exception au lieu de rendre la réponse**, sauf avec
+   `raise_server_exceptions=False`. Sans ce drapeau, le test passe en croyant
+   vérifier un statut qu'il n'a jamais lu.
+2. **Un 500 de fixture ressemble trait pour trait au 500 de production.**
+   `/relative-valuation` interroge la base AVANT d'appeler le service : une
+   première version des tests passait `None` comme session, et les trois cas de
+   cette route sortaient en 500 — on aurait pu conclure que le handler ne
+   marchait pas sur elle, alors qu'il n'était jamais atteint. Chaque méthode de
+   la fausse session a été ajoutée parce qu'un appel réel l'exigeait, jamais par
+   précaution : une session qui répond à tout masque le jour où la route change
+   de question.
+
+### Ce qui reste
+
+`/filings` sert 164 Ko pour `IBN`, 129 Ko pour `SJT` et 106 Ko pour `CNTHP`
+pendant que `/fundamentals/long` répond « ticker introuvable » sur les mêmes
+symboles. Les deux réponses sont exactes — l'index `submissions` existe, les
+faits XBRL non — mais la contradiction n'est nommée nulle part. C'est un sujet
+d'étiquetage, instruit dans `docs/phase0/tickers-sans-donnee.md`.

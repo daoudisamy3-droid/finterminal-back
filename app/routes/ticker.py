@@ -64,7 +64,7 @@ router = APIRouter(prefix="/api/v1/ticker", tags=["ticker"])
 
 # Message unique renvoyé au client quand toutes les sources d'une famille ont
 # échoué. Volontairement sans détail : le diagnostic vit dans les logs.
-_SOURCES_UNAVAILABLE_DETAIL = (
+SOURCES_UNAVAILABLE_DETAIL = (
     "Données temporairement indisponibles pour ce ticker "
     "(toutes les sources ont échoué)"
 )
@@ -211,7 +211,7 @@ async def _route(
         logger.warning(
             "Sources indisponibles sur %s/%s : %s", symbol, family, e.reason
         )
-        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
     except OutOfCoverageError:
         # Gate de couverture levée par une source APRÈS le fetch (cf.
         # `EDGARService.get_fundamentals_long`). Elle a son propre handler
@@ -621,7 +621,7 @@ async def get_analyst_estimates(
             }
 
     if failed:
-        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
 
     tried = ", ".join(plan) if plan else "aucune"
     return JSONResponse(
@@ -1039,7 +1039,7 @@ async def get_volatility(request: Request, symbol: str) -> dict[str, Any]:
         raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
     except SourceUnavailableError as e:
         logger.warning("volatility : source indisponible sur %s : %s", symbol, e.reason)
-        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
     return {
         "source": "yfinance",
         "data": data,
@@ -1090,7 +1090,7 @@ async def get_risk_metrics(
         raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
     except SourceUnavailableError as e:
         logger.warning("risk-metrics : source indisponible sur %s : %s", symbol, e.reason)
-        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
     return {
         "source": "yfinance",
         "data": data,
@@ -1947,7 +1947,7 @@ async def _valuation_envelope(
         raise HTTPException(404, f"Ticker {symbol} introuvable")
     except SourceUnavailableError as e:
         logger.warning("%s : source indisponible sur %s : %s", family, symbol, e.reason)
-        raise HTTPException(503, _SOURCES_UNAVAILABLE_DETAIL)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
     except (OutOfCoverageError, HTTPException):
         raise
     except Exception:

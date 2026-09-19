@@ -400,6 +400,52 @@ JOBS: dict[str, Job] = {
             "la saison de dépôt des 10-K et 10-Q est passée.",
         ),
     ),
+    # --- Semestriel, et sur Railway parce qu'il ne touche AUCUN disque -----
+    "cvm_bresil": Job(
+        name="cvm_bresil",
+        dataset="cvm_financial_metrics",
+        steps=(("scripts.refresh_cvm_bresil",),),
+        min_interval_days=150,
+        where="railway",
+        cron="0 3 1 6,12 *",
+        lock_key=_LOCK_BASE + 6,
+        purpose=(
+            "Ratios financiers des émetteurs brésiliens, depuis les CSV DFP "
+            "open data de la CVM. Dix-sept exercices, là où le chemin Yahoo "
+            "hors US n'en sert que quatre."
+        ),
+        notes=(
+            "**Sur Railway, contrairement à `quarterly_bulk`, et la raison est "
+            "le disque.** Les dix-sept millésimes pèsent ~198 Mo, mais ils sont "
+            "téléchargés EN MÉMOIRE un à un et libérés : l'empreinte est celle "
+            "d'un millésime (13,6 Mo au pire) et **rien n'est écrit sur le "
+            "disque du conteneur**. La question qui maintient `quarterly_bulk` "
+            "en manuel — la taille d'un disque éphémère, non mesurable depuis "
+            "le dépôt — ne se pose donc pas ici, plutôt que d'être tranchée à "
+            "l'estime.",
+            "**Semestriel, et la cadence est MESURÉE sur la saison de dépôt, "
+            "pas lue dans une doc.** Sur le millésime 2024 : **86,1 % des "
+            "dépôts reçus fin mars, 93,4 % fin avril, 95,3 % fin mai**. Un "
+            "passage au 1er juin capte donc la saison entière. Le second, au "
+            "1er décembre, existe pour deux raisons distinctes : la queue "
+            "d'amendements court **jusqu'à deux ans** (le dernier dépôt du "
+            "millésime 2024 a été reçu le 2026-04-17), et **9 émetteurs sur "
+            "709 clôturent en février, mars ou juin** — leur exercice n'existe "
+            "pas encore au 1er juin.",
+            "Une cadence trimestrielle serait le défaut que "
+            "`docs/doctrine-donnee-reconstruite.md` reproche à un refresh 13F "
+            "planifié entre deux publications SEC : deux des quatre passages "
+            "retéléchargeraient 198 Mo pour réécrire les mêmes lignes.",
+            "03:00 UTC un 1er juin ou décembre : ne croise ni `universe` "
+            "(01:00, 1er de trimestre civil), ni `thirteenf` (02:00, le 12), ni "
+            "les deux quotidiens de 22:00 et 23:00.",
+            "Durée mesurée bout en bout : **622 s**, dont 70 s de parse et "
+            "551 s d'appariement B3. C'est l'appariement qui domine, et il est "
+            "borné par sa pause de politesse (1 218 requêtes à 5/s) et non par "
+            "le calcul — B3 n'est pas un régulateur du dépôt et n'a donc pas de "
+            "limiteur partagé à emprunter.",
+        ),
+    ),
 }
 
 

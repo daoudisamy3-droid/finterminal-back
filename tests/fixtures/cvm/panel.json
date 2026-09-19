@@ -1,0 +1,26 @@
+{
+ "33000167000101": {
+  "nom": "petrobras",
+  "decision_protegee": "le plus gros bilan de BVMF, échelle MIL"
+ },
+ "33592510000154": {
+  "nom": "vale",
+  "decision_protegee": "publie aussi en USD — la CVM sert des réaux"
+ },
+ "60872504000123": {
+  "nom": "itau",
+  "decision_protegee": "plan BANCAIRE : équité en 2.07, impôt en 3.06"
+ },
+ "60746948000112": {
+  "nom": "bradesco",
+  "decision_protegee": "plan bancaire : 3.08 n'est pas l'impôt"
+ },
+ "00000000000191": {
+  "nom": "banco_do_brasil",
+  "decision_protegee": "CNPJ servi `191` par B3"
+ },
+ "61079117000105": {
+  "nom": "alpargatas",
+  "decision_protegee": "industriel de référence, ON et PN"
+ }
+}

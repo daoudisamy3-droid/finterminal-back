@@ -90,6 +90,7 @@ from app import config  # noqa: F401
 from app.db.database import engine
 from app.db.models import (
     AnalystEstimatesCapture,
+    CvmFinancialMetrics,
     DiscoveryMetrics,
     FinancialMetrics,
     SchedulerRun,
@@ -113,6 +114,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "financial_metrics": FinancialMetrics.snapshot_date,
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
+    "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
 }
 
 

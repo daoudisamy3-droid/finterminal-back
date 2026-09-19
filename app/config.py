@@ -616,6 +616,13 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     "financial_metrics": 120,
     "analyst_estimates_capture": 3,
     "discovery_metrics_market": 4,
+    # CVM Brésil : job SEMESTRIEL (`0 3 1 6,12 *`), soit 182 ou 183 jours entre
+    # deux passages. Le seuil doit être PLUS LONG que la cadence, sinon l'alerte
+    # crie entre deux exécutions normales — deux fois par an, jusqu'à ce qu'on
+    # apprenne à ne plus la lire. 200 laisse 17 jours de marge pour un run raté
+    # rattrapé au tour suivant. L'ordre invariant tient :
+    # `min_interval_days` 150 < cadence 183 < `max_age_days` 200.
+    "cvm_financial_metrics": 200,
 }
 
 if FMP_API_KEY is None:

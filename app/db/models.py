@@ -289,6 +289,159 @@ class FinancialMetrics(Base):
         }
 
 
+class CvmFinancialMetrics(Base):
+    """Ratios financiers d'un émetteur BRÉSILIEN, depuis les CSV DFP de la CVM.
+
+    Une ligne = un symbole Yahoo (`PETR4.SA`). Alimentée exclusivement par
+    `scripts/refresh_cvm_bresil.py`, en manuel. Logique pure dans
+    `app/services/cvm_facts.py`, ratios calculés par
+    `app/services/financial_metrics.compute_metrics` — **le même code que le
+    bulk SEC**, donc les mêmes gardes de signe et le même CAGR.
+
+    UNE TABLE NEUVE, ET C'EST LA DÉCISION DE FOND
+    ---------------------------------------------
+    Ces lignes ne peuvent PAS entrer dans `financial_metrics`, et le blocage a
+    été vérifié sur le schéma de production, pas déduit du modèle :
+
+        financial_metrics.cik  ->  integer, NOT NULL, 6 989 lignes peuplées
+
+    Un émetteur brésilien n'a pas de CIK. Trois issues, deux inacceptables :
+
+    1. **Y écrire le code CVM** — refusé. Ce serait « un chiffre faux sous un nom
+       qui promet », exactement ce que le dépôt refuse pour
+       `discovery_metrics.market_cap` dont la clé de tri s'appelle
+       `market_cap_usd`. Et ce n'est pas qu'une question de nom : les deux
+       espaces d'identifiants SE RECOUVRENT NUMÉRIQUEMENT — les codes CVM font 3
+       à 6 chiffres, et **1 471 des 6 989 lignes existantes portent un CIK
+       ≤ 999 999**. Une collision sur une colonne indexée rapprocherait deux
+       sociétés sans rapport.
+    2. **`ALTER TABLE financial_metrics ALTER COLUMN cik DROP NOT NULL`** —
+       possible, mais c'est un DDL manuel sur une table peuplée, donc une
+       décision du product owner et pas un effet de bord de `create_all`
+       (`docs/no-nominal-ddl.md`). Il en faudrait un second pour la devise,
+       faute de quoi les quatre entrées brutes resteraient nulles
+       (`RAW_INPUTS_CURRENCY`).
+    3. **Une table NEUVE** — retenue. `create_all` crée une table absente sans
+       toucher aux autres : c'est exactement le chemin qu'a pris `halal_status`,
+       et il ne coûte aucune migration. Elle porte sa propre colonne `currency`,
+       donc **les montants peuvent y entrer honnêtement**, ce que
+       `financial_metrics` ne permet pas.
+
+    Elle n'est **pas** dans `_RECREATED_WHEN_EMPTY` et ne doit pas y entrer : son
+    état de régime est d'être peuplée, et une ingestion oubliée se verrait comme
+    un âge dans `/health`, pas comme une table neuve.
+
+    Ce que la table NE fait PAS
+    ---------------------------
+    Elle n'écrit rien dans `universe`, rien dans `financial_metrics`, et
+    **surtout rien dans `discovery_metrics.market_cap`** : c'est un `Float` sans
+    devise dont la clé de tri s'appelle `market_cap_usd`, et y mettre des réaux
+    serait un chiffre faux sous un nom qui promet des dollars. La Phase 0 le
+    nomme comme point ouvert ; il le reste.
+
+    Le branchement au screener n'est PAS fait ici — `app/routes/screener.py`
+    appartient à un autre chantier. La table est peuplée et surveillée ; sa
+    jointure attendra, et c'est dit dans `docs/cvm-bresil.md` plutôt que
+    supposé.
+    """
+
+    __tablename__ = "cvm_financial_metrics"
+
+    # Symbole Yahoo, appuyé sur le code de négociation que B3 publie à côté du
+    # CNPJ. Un émetteur à deux classes (ON et PN) occupe donc DEUX lignes portant
+    # les mêmes ratios — ce sont deux titres, et le screener filtre des titres.
+    symbol = Column(String, primary_key=True)
+
+    # Les DEUX identifiants qui prouvent l'appariement, stockés tous les deux.
+    # Un seul ne permettrait pas de rejouer le contrôle de concordance sans
+    # refaire les appels.
+    cnpj = Column(String, nullable=False, index=True)
+    cvm_code = Column(Integer, nullable=True, index=True)
+
+    # `source` dit d'où vient la ligne (`cvm_facts.SOURCE`). La colonne existe
+    # parce qu'une ligne doit se nommer : sans elle, la seule façon de savoir
+    # qu'un ratio vient du Brésil serait de reconnaître un suffixe de symbole.
+    source = Column(String, nullable=False, index=True)
+
+    # La DEVISE, et c'est ce que `financial_metrics` n'a pas. Elle est ce qui
+    # autorise les quatre entrées brutes ci-dessous : un montant sans devise est
+    # un montant faux dès qu'il en existe plus d'une.
+    currency = Column(String, nullable=False)
+
+    # Périmètre de consolidation effectivement retenu (`con` ou `ind`), et
+    # `mixed` quand il diffère d'un état à l'autre — 4 émetteurs sur 709 en 2024.
+    # Servi plutôt que lissé : un ratio qui mêle deux périmètres doit pouvoir se
+    # repérer.
+    consolidation = Column(String, nullable=True)
+
+    fiscal_year = Column(Integer, nullable=True, index=True)
+    fiscal_period_end = Column(Date, nullable=True)
+
+    # Ratios, mêmes noms et même arithmétique que `financial_metrics`.
+    roe = Column(Float, nullable=True, index=True)
+    roa = Column(Float, nullable=True, index=True)
+    net_margin = Column(Float, nullable=True, index=True)
+    operating_margin = Column(Float, nullable=True, index=True)
+    lt_debt_to_equity = Column(Float, nullable=True, index=True)
+    current_ratio = Column(Float, nullable=True, index=True)
+    revenue_cagr_3y = Column(Float, nullable=True, index=True)
+    revenue_cagr_5y = Column(Float, nullable=True, index=True)
+    net_income_cagr_3y = Column(Float, nullable=True, index=True)
+
+    # Entrées brutes du dernier exercice, en `currency`.
+    revenues = Column(Float, nullable=True)
+    net_income = Column(Float, nullable=True)
+    stockholders_equity = Column(Float, nullable=True)
+    assets = Column(Float, nullable=True)
+
+    # Profondeur réellement servie, par ligne : deux émetteurs du même millésime
+    # n'ont pas le même historique, et un CAGR 5 ans absent doit se distinguer
+    # d'un CAGR 5 ans nul.
+    years_min = Column(Integer, nullable=True)
+    years_max = Column(Integer, nullable=True)
+    concepts_with_data = Column(Integer, nullable=True)
+
+    source_snapshot = Column(Date, nullable=True)  # millésime le plus récent lu
+    snapshot_date = Column(Date, nullable=False)  # date d'ingestion
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "symbol": self.symbol,
+            "cnpj": self.cnpj,
+            "cvm_code": self.cvm_code,
+            "source": self.source,
+            "currency": self.currency,
+            "consolidation": self.consolidation,
+            "fiscal_year": self.fiscal_year,
+            "fiscal_period_end": (
+                self.fiscal_period_end.isoformat() if self.fiscal_period_end else None
+            ),
+            "roe": self.roe,
+            "roa": self.roa,
+            "net_margin": self.net_margin,
+            "operating_margin": self.operating_margin,
+            "lt_debt_to_equity": self.lt_debt_to_equity,
+            "current_ratio": self.current_ratio,
+            "revenue_cagr_3y": self.revenue_cagr_3y,
+            "revenue_cagr_5y": self.revenue_cagr_5y,
+            "net_income_cagr_3y": self.net_income_cagr_3y,
+            "revenues": self.revenues,
+            "net_income": self.net_income,
+            "stockholders_equity": self.stockholders_equity,
+            "assets": self.assets,
+            "years_min": self.years_min,
+            "years_max": self.years_max,
+            "concepts_with_data": self.concepts_with_data,
+            "source_snapshot": (
+                self.source_snapshot.isoformat() if self.source_snapshot else None
+            ),
+            "snapshot_date": (
+                self.snapshot_date.isoformat() if self.snapshot_date else None
+            ),
+        }
+
+
 # --- OAuth (connecteur claude.ai) -------------------------------------------
 #
 # POSTGRES ET NON REDIS, et l'arbitrage tient au MODE DE DÉFAILLANCE, pas à la

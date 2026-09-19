@@ -82,6 +82,7 @@ from app import config
 from app.db.database import engine
 from app.db.models import (
     AnalystEstimatesCapture,
+    CvmFinancialMetrics,
     DiscoveryMetrics,
     FinancialMetrics,
     SchedulerRun,
@@ -114,6 +115,12 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     "financial_metrics": FinancialMetrics.snapshot_date,
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
+    # `cvm_financial_metrics` entre en même temps que la table, et pas après :
+    # c'est la doctrine appliquée à l'écriture même. Un jeu peuplé dont l'âge
+    # n'est lisible nulle part est une panne qui attend son heure, et le cas
+    # s'est déjà produit une fois (`discovery_metrics_market`, la donnée la plus
+    # périssable du dépôt, a vécu un chantier entier sans âge lisible).
+    "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
 }
 
 

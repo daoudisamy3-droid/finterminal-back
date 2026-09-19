@@ -51,6 +51,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
+    services:
+      # Postgres JETABLE, détruit avec le job. Il n'y a rien à préserver : les
+      # tests créent leur propre schéma, le traduisent par `schema_translate_map`
+      # et ne touchent aucune table de production.
+      #
+      # La version n'est PAS alignée sur celle de Railway, et c'est assumé : ces
+      # tests exercent le SQL que SQLAlchemy génère, pas une fonctionnalité
+      # propre à une version. Si un jour un test dépend d'un comportement
+      # versionné, c'est ici qu'il faudra l'épingler — et le dire.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        # Sans sonde de santé, pytest démarre avant Postgres et les douze tests
+        # échouent sur une connexion refusée — un rouge qui n'apprend rien.
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - uses: actions/checkout@v4
 
@@ -69,6 +92,19 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Suite hors réseau
+        # `TEST_DATABASE_URL` réveille les 12 tests de
+        # `tests/test_universe_endpoints.py`, qui montent un VRAI Postgres au
+        # lieu d'en simuler un. Sans elle ils se skippent — et ils se skippaient
+        # partout : pas de Postgres sur le poste de travail, pas de service dans
+        # la CI. Douze tests qui ne tournaient NULLE PART, sur la table de
+        # 112 671 lignes que le screener interroge.
+        #
+        # Le garde-fou de `tests/conftest.py` n'accepte qu'un hôte local et LÈVE
+        # sur tout autre : un conteneur de service GitHub est joignable sur
+        # `localhost`, donc il passe, et un `TEST_DATABASE_URL` de production ne
+        # passerait jamais par accident.
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
         run: python -m pytest -m "not network" -q
 
       - name: Compteur d'outils MCP

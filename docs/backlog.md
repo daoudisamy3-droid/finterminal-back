@@ -165,10 +165,53 @@ Ce n'est plus seulement « des lignes mortes déclarées vivantes », c'est auss
 l'appariement s'est fait contre un registre officiel complet (B3 + CVM) et non
 contre une source de cotation à interroger titre par titre.
 
-**Conséquence immédiate et gratuite** : un `refresh_universe` à jour ferait
-passer la couverture de `cvm_financial_metrics` de **251 à ~347 émetteurs**,
-sans une seule requête de plus vers la CVM. C'est le levier le moins cher
-identifié sur ce périmètre.
+### ~~Conséquence immédiate et gratuite~~ — MESURÉE FAUSSE le 2026-09-19
+
+Cette entrée annonçait qu'un `refresh_universe` à jour porterait la couverture
+de `cvm_financial_metrics` de **251 à ~347 émetteurs** « sans une seule requête
+de plus ». **Le refresh a été exécuté, et il ne l'a pas fait.**
+
+Mesuré avant / après (`--job universe --force`, 91 s, snapshot 2026-09-06 →
+2026-09-13) :
+
+| | avant | après |
+|---|---:|---:|
+| univers servi | 102 268 | **102 285** (+17) |
+| Brésil, toutes places | 1 233 | **1 233** |
+| place BVMF | 1 394 | **1 394** |
+
+**Dix-sept lignes insérées sur tout l'univers**, aucune au Brésil. La
+prédiction reposait sur une inférence — « ces sociétés sont absentes, donc notre
+instantané est en retard » — qui n'a jamais été testée.
+
+**Ce que la mesure a trouvé à la place : deux défauts distincts, que cette
+entrée avait fondus en un seul.**
+
+1. **Des lignes PRÉSENTES et cachées par un `delisted` faux.** `AZUL4.SA` est en
+   base et marquée radiée ; Azul cote. Sur la place BVMF, `include_delisted=true`
+   rend **1 454 lignes contre 1 394** : **60 lignes** sont écartées du service
+   par ce drapeau. Un refresh ne pouvait rien y faire — le drapeau vient de
+   l'amont, où il est faux, et l'entrée 3 a déjà mesuré **zéro désaccord** entre
+   notre base et la source. Le défaut `delisted` n'est donc pas américain ni
+   britannique : il est **aussi brésilien**.
+2. **Des lignes VRAIMENT absentes de l'amont.** `AMER3` (Americanas), `ALOS3`
+   (Allos), `BHIA3` (Casas Bahia), `AURE3` (Auren) : **0 occurrence** dans
+   `database/equities/SAO.csv` de FinanceDatabase, vérifié dans le fichier source
+   lui-même (1 455 lignes). Aucun refresh ne les fera apparaître.
+
+**Le vrai levier, et il est ailleurs** : l'API B3 que le chantier CVM a déjà
+mesurée publie les codes de négociation, le CNPJ et le `codeCVM` **dans une
+seule réponse**. C'est une source d'univers pour B3, indépendante de
+FinanceDatabase, et elle est déjà prouvée sur 557 émetteurs concordants. Elle
+répondrait aux DEUX moitiés du défaut — les absentes et les mal radiées — pour
+une requête. Sa fragilité est nommée dans `docs/cvm-bresil.md` §5.3 : API non
+documentée, sans quota annoncé, sans repli.
+
+**Leçon de méthode, et c'est pour ça que cette correction reste ici au lieu
+d'être effacée** : « ces lignes sont absentes » et « notre instantané est
+périmé » sont deux affirmations différentes. La première était mesurée, la
+seconde était déduite, et c'est la seconde qui a été annoncée comme un gain
+gratuit.
 
 **Où sont les mesures** : `docs/phase0/screener-hors-us.md` §2.4 (le sens
 « mortes déclarées vivantes ») et `docs/phase0/cvm-bresil.md` §6.4 (le sens

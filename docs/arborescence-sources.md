@@ -10,7 +10,7 @@ Légende : **P1** fort intérêt et coût faible, à faire d’abord ; **P2** en
 
 ## Livré en production
 
-Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (34 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à **73** outils, relus dans le code et non recopiés.
+Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à **73** outils, relus dans le code et non recopiés.
 
 | PR | Livraison | Ce que ça couvre |
 |---|---|---|
@@ -48,12 +48,15 @@ Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (34 l
 | back #123 | Les pairs choisis par la TAILLE, plus par l’alphabet | KO comparé à Pepsi, Monster et Keurig au lieu d’Allied Motion ; l’ordre alphabétique servait un pair 1 000 fois plus petit pour 7,5 % des émetteurs |
 | front #62 | La sélection des pairs s’explique | Quatre régimes : bande vide (AAPL n’a aucun comparable, le plus proche pèse 5,3 %), bande étroite, liste plafonnée, ordre historique nommé |
 | back #124 | Servir le CIK qui publie les comptes, et le PROUVER par les chiffres | XOM sert 31 concepts sur 2006-2025 ; 531 tickers sur 534 restent en refus nommé, parce qu’un mauvais CIK rend les comptes d’une AUTRE société |
+| back #126 | Les dépôts et le proxy du CIK qui DÉPOSE vraiment | XOM passe de 29 dépôts sans aucun 10-K à 1 027 dont 7 10-K et 6 proxies ; « aucun proxy déposé » était une affirmation FAUSSE, elle disparaît |
+| back #127 | La suite de tests quitte le poste de travail | Cinq exécutions tuées par la mémoire (7,7 Go, 2 pris par les navigateurs). Vérifiée sur GitHub en 4 min — et son premier passage a trouvé `aiosqlite` installé en local et déclaré nulle part |
+| front #63 | Un compteur de doc qui avait dérivé | 286 assertions annoncées contre 287 comptées, et la raison pour laquelle une fixture reste datée d'avant #123 est désormais écrite |
 
-**État au 2026-09-19 (deuxième relecture du jour) : 63 livrés, 7 livrés en partie, 68 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
+**État au 2026-09-19 (troisième relecture du jour) : 63 livrés, 7 livrés en partie, 68 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
 Soit **44 % de l’arborescence livrée** (63 sur 144, les écartés étant hors total : une décision prise n’est pas un retard).
-Tests du back 1 501 → 2 562, outils MCP 46 → 73 (inchangé par les cinq dernières livraisons), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
+Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui n’y arrive plus), outils MCP 46 → 73 (inchangé par les cinq dernières livraisons), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
 
-**La barre bouge peu alors que six livraisons sont tombées le 19/09, et c’est normal** : elles ont surtout corrigé des chiffres FAUX, pas ajouté des fonctions. Une prime de +3 816 % remplacée par un vide qui s’explique, un cron mort rendu audible, XOM qui repasse de « aucune donnée » à 31 concepts sur vingt ans — rien de tout cela n’est une case de l’arborescence. L’avancement compte des ajouts ; il ne compte pas la justesse.
+**La barre bouge peu alors que six livraisons sont tombées le 19/09, et c’est normal** : elles ont surtout corrigé des chiffres FAUX, pas ajouté des fonctions. Une prime de +3 816 % remplacée par un vide qui s’explique, un cron mort rendu audible, XOM qui repasse de « aucune donnée » à 31 concepts sur vingt ans — rien de tout cela n’est une case de l’arborescence. L’avancement compte des ajouts ; il ne compte pas la justesse. Neuf livraisons plus tard la barre n’a bougé que d’un point, et deux d’entre elles ne touchent même pas le terminal : elles réparent la façon dont on le vérifie.
 
 ### Livrés
 
@@ -226,7 +229,8 @@ Tests du back 1 501 → 2 562, outils MCP 46 → 73 (inchangé par les cinq dern
 
 ### Constaté pendant les livraisons, hors arborescence
 
-- **Cinq familles lisent encore le CIK de la table d’origine** — `/filings`, `/governance`, `/ownership-filings`, `/insiders` et `/short-interest` ne passent pas par la résolution de back #124, parce que le recoupement chiffré des faits XBRL ne s’y applique pas : elles n’en lisent aucun. Conséquence mesurée : XOM y sert les 29 dépôts de la holding, et `/governance` rend « aucun proxy déposé » alors que le proxy 2026 existe sous le bon CIK. Demande sa propre Phase 0.
+- **`/insiders` et `/ownership-filings` : il faudrait une UNION, pas une substitution** — les Form 4 existent des DEUX côtés avec une date de bascule (CLBK : 900 sous l’ancien CIK jusqu’au 14/07, puis 36 sous le nouveau dès le 22/07), donc aucun CIK ne porte l’histoire complète. back #126 a refusé de les toucher et la mesure lui donne raison : imposer notre CIK faisait passer XOM de 20 blocs à 0. L’union doublerait le travail edgartools sous un plafond déjà consommé à 10 s, pour un gain d’un ticker sur trois.
+- **Les tests réseau ne sont pas dans la CI, et c’est un choix** — ils dépendent de la SEC, de la BCE et de Yahoo : un run du 19/09 a rendu 3 échecs dus à un HTTP 503 de la BCE, étrangers à la branche. Une CI qui rougit sur la panne d’un tiers apprend à ignorer le rouge. Ils restent à lancer à la main avant une livraison sensible — et le poste ne peut plus les lancer tous.
 - **Le bulk `financial_metrics` n’est pas résolu** — `refresh_bulk_facts.py` est centré CIK et ne connaît pas le ticker : les trois émetteurs substitués (XOM, CLBK, DMRC) restent sans ratios de screener.
 - **1 265 tickers sortent en 404 nu, sans étiquette** — leur CIK est absent de l’archive bulk. Défaut distinct de celui que back #124 a fermé (534 tickers à entité vide, 3 corrigés, 531 en refus nommé), et il n’a pas encore sa mesure.
 - **L’industrie mêle des modèles économiques, et le tri par taille le rend visible** — les pairs de taille d’EOG sont majoritairement des midstream, d’où un P/E qui passe de +6,3 % à −32,4 % : deux chiffres justes, deux questions. Couper par SIC n’est pas mesuré.
@@ -239,9 +243,8 @@ Tests du back 1 501 → 2 562, outils MCP 46 → 73 (inchangé par les cinq dern
 - **Aucun taux d’échec mesuré en continu** — les échecs ne vivent que dans les journaux Railway ; la sonde de santé interroge AAPL en dur. Le full-text SEC a rendu 44 HTTP 500 passagers sur 987 appels, sans que rien ne le compte.
 - **Réveil à froid du service Railway** — 33 s après une longue inactivité contre 0,17 s à chaud, là où le front abandonne à 20 s.
 - **Ticket yfinance rédigé, jamais envoyé** — le défaut `Adj Close` des cotations en sous-unité est contourné chez nous, pas corrigé en amont.
-- **Dérive de compteur dans la doc du front** — son `CLAUDE.md` annonce 286 assertions pour `check:valuation` là où le script en compte 287. Signalé par un chantier qui a refusé de le corriger pour ne pas mélanger deux sujets.
 - **Clé FRED absente en local** — elle existe sur Railway ; sans elle les mesures locales passent par l’export public.
-- **44 branches locales anciennes** — antérieures à ces chantiers, dans les deux dépôts.
+- **Les branches locales anciennes restent à trier** — les 16 worktrees de chantiers fusionnés ont été retirés le 19/09 (il ne reste que `wt-wc`, intact), mais les branches elles-mêmes sont toujours là dans les deux dépôts.
 
 ## Décisions à prendre avant de coder
 

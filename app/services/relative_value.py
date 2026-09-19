@@ -54,9 +54,19 @@ logger = logging.getLogger(__name__)
 # dans la clé de cache. Toute évolution de forme OU de contenu servi (formule,
 # garde de signe, concept d'actions retenu) la bumpe : sans ça, un ticker déjà
 # chaud servirait l'ancien calcul pendant tout le TTL.
-# v2 : `cik_source` entre dans le payload, meme raison que `/quality`.
+# `v2` : `cik_source` entre dans le payload — le CIK servi peut ne plus être
+# celui de `company_tickers.json` (cf. `app/services/cik_resolution.py`), et un
+# multiple qui ne nomme pas son entité est inutilisable. Même raison que
+# `/quality`. La PR #123 avait laissé cette constante à `v1` faute de
+# changement de contenu ; ici la FORME change pour tous les émetteurs.
 RELATIVE_VALUATION_CACHE_VERSION = "v2"
-PEERS_CACHE_VERSION = "v1"
+# `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
+# proximité de capitalisation, donc la LISTE change, donc les médianes et les
+# primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
+# comparaison pendant les 24 h du TTL — le P/B d'AAPL est passé de +3 769,7 % à
+# +702,9 % sur la mesure du 2026-09-19, et c'est exactement le genre d'écart
+# qu'un cache non bumpé rend invisible.
+PEERS_CACHE_VERSION = "v2"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante
@@ -219,7 +229,11 @@ async def _peer_multiples(symbol: str, edgar: Any, yfsvc: Any) -> dict[str, floa
 
 
 async def load_peer_block(
-    symbol: str, peers: list[str], edgar: Any, yfsvc: Any
+    symbol: str,
+    peers: list[str],
+    edgar: Any,
+    yfsvc: Any,
+    selection: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Médiane des pairs sur les quatre multiples, et prime ou décote.
 
@@ -227,6 +241,13 @@ async def load_peer_block(
     `SEC_LIMITER`, qui sérialise les appels quoi qu'il arrive, et les appels
     yfinance passent par `asyncio.to_thread`. Mesuré à froid en séquentiel :
     15,1 s pour dix pairs, dont 2,6 s de SEC et 12,4 s de yfinance.
+
+    `selection` est le bloc que `/peers` a servi : il est RECOPIÉ ici, sans être
+    recalculé. Une prime face à une médiane de pairs ne se lit pas sans savoir
+    comment la liste a été bâtie — critère, effectif avant et après filtrage,
+    candidats écartés faute de capitalisation connue. C'est la même raison qui
+    fait passer `peers_requested` dans le payload depuis la v1, poussée jusqu'au
+    bout : le nombre servi devient auditable sans relire le dépôt.
     """
     cache: Cache = edgar.cache
     key = Cache.build_key("relative_valuation_peers", symbol.upper(), PEERS_CACHE_VERSION)
@@ -252,6 +273,7 @@ async def load_peer_block(
         "peers_comparable": sorted(
             s for s, v in peer_values.items() if any(x is not None for x in v.values())
         ),
+        "selection": selection,
         "multiples": comparison,
     }
     await cache.set(key, block, CACHE_TTL["relative_valuation_peers"])
@@ -429,13 +451,19 @@ async def get_relative_valuation(
     edgar: Any,
     yfsvc: Any,
     session: Any,
+    selection: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Payload `/relative-valuation` : pairs et secteur."""
+    """Payload `/relative-valuation` : pairs et secteur.
+
+    `selection` vient de `/peers` et n'est jamais recalculé ici : deux
+    sélections calculées séparément divergeraient sans qu'aucun test ne casse,
+    exactement comme les chaînes de sources d'`earnings_routes`.
+    """
     core = await _core(symbol, edgar, yfsvc)
     bands = core["valuation_bands"]
     returns = core["shareholder_returns"]
 
-    peer_block = await load_peer_block(symbol, peers, edgar, yfsvc)
+    peer_block = await load_peer_block(symbol, peers, edgar, yfsvc, selection)
 
     year = returns["coverage"]["years_max"]
     sector_block: dict[str, Any] = {

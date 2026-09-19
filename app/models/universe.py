@@ -287,18 +287,79 @@ class ScreenerOptions(BaseModel):
     insider_snapshot_date: date | None = None
 
 
+class PeerItem(UniverseItem):
+    """Une ligne de pair : une ligne d'univers PLUS sa distance de taille.
+
+    `market_cap_ratio` est le rapport `capitalisation du pair / capitalisation
+    du sujet`. Il est SERVI parce qu'une liste ordonnée par taille sans le
+    rapport obligerait le lecteur à refaire la division pour savoir à quelle
+    distance il regarde — et c'est exactement ce que l'ancienne liste
+    alphabétique ne disait pas (`ATER` valait 2,6e-06 fois AAPL).
+
+    `null` quand la capitalisation du sujet est inconnue : le rapport n'existe
+    pas, il ne vaut pas zéro. Le champ n'est ajouté qu'ici et pas sur
+    `UniverseItem` : au screener il serait nul sur chaque ligne, faute de sujet.
+    """
+
+    market_cap_ratio: float | None = None
+
+
+class PeerSelection(BaseModel):
+    """COMMENT la liste de pairs a été bâtie — critère, effectifs, écartés.
+
+    Servi parce qu'un comparable dont on ne sait pas d'où il vient est
+    inutilisable, et parce que le défaut corrigé était précisément un tri par
+    défaut qui passait pour un choix. Logique et mesures :
+    `app/services/peer_selection.py`, `docs/peers-taille.md`.
+
+    `candidates` est l'effectif AVANT filtrage (le pool dédupliqué par raison
+    sociale), `candidates_within_band` celui d'après, et
+    `candidates_without_market_cap` dit combien ont été écartés faute de
+    capitalisation connue — trois nombres, parce qu'une liste de deux pairs ne
+    veut pas dire la même chose selon qu'elle sort de 4 candidats ou de 1 006.
+    """
+
+    criterion: str
+    band_factor: float
+    subject_market_cap_usd: float | None = None
+    subject_market_cap_status: str | None = None
+    candidates: int
+    candidates_with_market_cap: int
+    candidates_without_market_cap: int
+    # `null` (et non `0`) quand le critère est le repli alphabétique : aucune
+    # bande n'a été appliquée, donc son effectif n'existe pas.
+    candidates_within_band: int | None = None
+    served: int
+    # Le plus proche en taille, dans la bande ou non. C'est ce qui transforme
+    # une liste vide en mesure : sur AAPL, le candidat le plus proche vaut
+    # 0,053 fois le sujet, et rien dans son industrie n'approche sa taille.
+    nearest_candidate_symbol: str | None = None
+    nearest_candidate_ratio: float | None = None
+    reason: str | None = None
+    notice: str
+
+
 class PeersResponse(BaseModel):
-    """Réponse de /api/v1/ticker/{symbol}/peers (enveloppe ticker standard)."""
+    """Réponse de /api/v1/ticker/{symbol}/peers (enveloppe ticker standard).
+
+    `data` reste une LISTE — le front la consomme comme telle. `selection` est
+    un bloc ADDITIF au niveau de l'enveloppe : changer `data` en objet aurait
+    cassé les consommateurs pour ranger deux nombres.
+    """
 
     symbol: str
     family: str = "peers"
     source: str = UNIVERSE_SOURCE
-    data: list[UniverseItem]
+    data: list[PeerItem]
     snapshot_date: date | None = None
     snapshot_date_source: str | None = None
     # Renseigné uniquement quand aucun pair n'est calculable (industrie ou pays
     # absent du dataset) : une liste vide n'est jamais rendue sans explication.
     reason: str | None = None
+    # Absent seulement quand il n'y a pas de sélection à décrire (industrie ou
+    # pays absent du dataset) : il n'y a alors aucun candidat, donc aucun
+    # critère appliqué.
+    selection: PeerSelection | None = None
 
 
 # Libellé servi avec chaque réponse d'achats groupés. UNE MESURE, PAS UN SIGNAL.

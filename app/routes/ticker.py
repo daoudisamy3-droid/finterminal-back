@@ -20,7 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config_routing import ROUTING_POLICY
 from app.db import database as db_module
 from app.db.database import get_db
-from app.db.models import Universe
+from app.db.models import DiscoveryMetrics, Universe
 from app.exceptions import (
     DataIncompleteError,
     OutOfCoverageError,
@@ -44,6 +44,7 @@ from app.services import (
     dcf,
     filing_alerts,
     normalize,
+    peer_selection,
     quality,
     relative_value,
     short_interest,
@@ -1459,12 +1460,12 @@ async def get_peers(
     symbol: str,
     session: AsyncSession = Depends(get_db),
 ) -> Any:
-    """Pairs sectoriels d'un ticker, servis depuis l'univers FinanceDatabase.
+    """Pairs d'un ticker, choisis par PROXIMITÉ DE CAPITALISATION.
 
     Découverte uniquement : la classification GICS du dataset est approximée par
     la communauté et n'alimente aucun signal. Zéro appel réseau externe.
 
-    Sélection : même industrie, même pays, non délisté, symbole cible exclu.
+    Pool : même industrie, même pays, non délisté, symbole cible exclu.
     Deux durcissements imposés par les données réelles :
 
     - **périmètre de cotation.** Le pool est restreint aux places US quand la
@@ -1475,8 +1476,23 @@ async def get_peers(
       sous d'autres symboles (`0IDR.L`, `EO5.F`…). Une seule ligne par société
       est retenue, la première par ordre de symbole.
 
-    Les pairs de même catégorie de capitalisation passent devant, puis tri par
-    symbole croissant : l'ordre est totalement déterministe. Maximum 10.
+    **La TAILLE tranche ensuite, et c'est le correctif de ce chantier.** Le pool
+    était servi par ordre alphabétique derrière la catégorie textuelle
+    `universe.market_cap` : mesuré en production le 2026-09-19, `peers/AAPL`
+    servait `ATER` (2,6e-06 fois la cible) et `BCHT` (9,4e-06). Les candidats
+    sont maintenant classés par proximité de capitalisation en MONTANT
+    (`discovery_metrics.market_cap`, PR #113) et bornés à un ordre de grandeur ;
+    `selection` dit le critère, l'effectif avant et après filtrage, et combien
+    de candidats ont été écartés faute de capitalisation connue. Maximum 10.
+
+    **Une liste courte ou vide est une mesure, pas une panne** : 6,9 % des
+    sujets n'ont pas trois candidats dans la bande et 3,5 % n'en ont aucun —
+    une mega-cap n'a pas de comparable de sa taille dans son industrie.
+    `selection.nearest_candidate_ratio` dit alors à quelle distance est le plus
+    proche. Et quand la capitalisation de la CIBLE est inconnue (`RIO` : ADR,
+    `share_basis_unverified`), aucun classement par taille n'est possible :
+    l'ordre historique est servi et `selection.criterion` le NOMME, au lieu de
+    laisser un tri par défaut passer pour un choix.
 
     Symbole absent de l'univers -> 404 + corps `ErrorResponse` (jamais une liste
     vide silencieuse). Symbole présent mais industrie ou pays absent du dataset
@@ -1543,32 +1559,65 @@ async def get_peers(
         )
         .label("rn")
     )
-    pool = select(*LIST_COLUMNS, rank_in_company).where(*filters).subquery()
+    # Le MONTANT de capitalisation vient de `discovery_metrics`, joint en LEFT :
+    # un candidat sans ligne de découverte reste dans le pool et sera compté
+    # dans `candidates_without_market_cap`, jamais retiré en silence.
+    pool = (
+        select(
+            *LIST_COLUMNS,
+            DiscoveryMetrics.market_cap.label("market_cap_usd"),
+            DiscoveryMetrics.market_cap_status,
+            rank_in_company,
+        )
+        .outerjoin(DiscoveryMetrics, DiscoveryMetrics.symbol == Universe.symbol)
+        .where(*filters)
+        .subquery()
+    )
 
     same_cap = (
         case((pool.c.market_cap == target.market_cap, 0), else_=1)
         if target.market_cap is not None
         else literal(0)
     )
+    # PAS de `LIMIT 10` ici, et c'est le prix assumé du classement par taille :
+    # les dix plus proches ne sont pas les dix premiers, donc le pool entier est
+    # rapporté. Mesuré en production le 2026-09-19 sur le plus gros pool du
+    # dépôt (PANW, 1 006 candidats) : 30,9 ms avant, 85,8 ms après ; AAPL passe
+    # de 24,6 à 31,2 ms. L'ordre demandé reste l'ordre HISTORIQUE, parce que
+    # c'est lui que `select_peers` sert en repli quand la taille de la cible est
+    # inconnue.
     rows = (
         (
             await session.execute(
                 select(pool)
                 .where(pool.c.rn == 1)
                 .order_by(same_cap.asc(), pool.c.symbol.collate("C").asc())
-                .limit(PEERS_MAX)
             )
         )
         .mappings()
         .all()
     )
+    candidates = [{k: v for k, v in row.items() if k != "rn"} for row in rows]
+
+    subject_cap, subject_cap_status = (
+        await session.execute(
+            select(DiscoveryMetrics.market_cap, DiscoveryMetrics.market_cap_status).where(
+                DiscoveryMetrics.symbol == symbol_u
+            )
+        )
+    ).first() or (None, None)
+
+    served, selection = peer_selection.select_peers(
+        subject_cap, subject_cap_status, candidates, PEERS_MAX
+    )
 
     return PeersResponse(
         symbol=symbol_u,
         source=UNIVERSE_SOURCE,
-        data=[{k: v for k, v in row.items() if k != "rn"} for row in rows],
+        data=served,
         snapshot_date=snapshot_date,
         snapshot_date_source=snapshot_source,
+        selection=selection,
     )
 
 
@@ -1696,11 +1745,22 @@ async def get_relative_valuation(
 
     Deux blocs indépendants, chacun avec son `status` :
 
-    - `peers` — les pairs de `/peers` (table `universe`, aucun appel externe
-      pour les choisir), leurs quatre multiples courants, leur médiane, et la
-      prime ou décote de la cible en pourcentage. Un multiple dont moins de
-      trois pairs sont calculables n'est pas servi : une médiane de deux points
-      est une moyenne déguisée.
+    - `peers` — les pairs de `/peers` (table `universe` + le montant de
+      capitalisation de `discovery_metrics`, aucun appel externe pour les
+      choisir), leurs quatre multiples courants, leur médiane, et la prime ou
+      décote de la cible en pourcentage. Un multiple dont moins de trois pairs
+      sont calculables n'est pas servi : une médiane de deux points est une
+      moyenne déguisée.
+
+      **`peers.selection` SE LIT AVANT la prime**, et c'est la correction du
+      2026-09-19 : la liste était alphabétique, donc la « prime » d'AAPL se
+      mesurait contre des nano-capitalisations (P/B **+3 769,7 %**). Les pairs
+      sont désormais classés par proximité de capitalisation et bornés à un
+      ordre de grandeur — le même P/B sort à **+702,9 %**, et ce chiffre-là est
+      réel. **Rien n'est écrêté** : on corrige la sélection, jamais le résultat.
+      Conséquence assumée : quand aucun candidat n'entre dans la bande (AAPL,
+      AMZN, TSLA — 3,5 % des sujets mesurés), la prime sort `null` avec
+      `fewer_than_three_comparable_peers` plutôt qu'un nombre illisible.
     - `sector` — percentiles sectoriels des trois métriques SANS PRIX (taux de
       distribution, couverture du dividende, variation du nombre d'actions),
       tirés de l'API SEC `frames`. **`frames` ne connaît QUE `us-gaap`** —
@@ -1726,8 +1786,16 @@ async def get_relative_valuation(
     peers_response = await get_peers(symbol, session)
     if isinstance(peers_response, JSONResponse):
         peer_symbols: list[str] = []
+        peer_selection_block: dict[str, Any] | None = None
     else:
         peer_symbols = [row.symbol for row in peers_response.data]
+        # Le bloc de sélection est RECOPIÉ, jamais recalculé : c'est la même
+        # raison qui fait appeler `/peers` plutôt que réécrire sa requête.
+        peer_selection_block = (
+            peers_response.selection.model_dump()
+            if peers_response.selection is not None
+            else None
+        )
 
     sector = (
         await session.execute(
@@ -1736,7 +1804,7 @@ async def get_relative_valuation(
     ).scalar_one_or_none()
 
     data = await relative_value.get_relative_valuation(
-        symbol, peer_symbols, sector, edgar, yfsvc, session
+        symbol, peer_symbols, sector, edgar, yfsvc, session, peer_selection_block
     )
     return {
         "source": "edgar",

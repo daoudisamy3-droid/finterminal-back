@@ -43,6 +43,8 @@ import unicodedata
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
+from app.services import cik_resolution
+
 # Seule forme retenue. Sur 20 émetteurs sondés, aucune autre n'apparaît :
 # ni `DEFM14A` (proxy de fusion) ni `DEFR14A` (révision). `DEFA14A` existe
 # bien (5 chez JPM, 3 chez BAC) mais ce sont des documents COMPLÉMENTAIRES —
@@ -191,12 +193,29 @@ def select_proxy(submissions: Any) -> dict[str, Any] | None:
         accession = str(accessions[index]).strip()
         if not accession:
             continue
+        # Le CIK est celui de la LIGNE quand l'index est fusionné, et ce n'est
+        # pas un raffinement : mesuré, la même accession lue avec le CIK de
+        # l'en-tête fait échouer CHAQUE champ en `FilingNotFoundError` et rend un
+        # payload quasi vide en 0,4 s — rapide, plausible, silencieusement
+        # dégradé, sans qu'aucune exception ne remonte. Cf.
+        # `docs/phase0/cik-cinq-familles.md` §3.
+        line_cik = cik_resolution.row_cik(recent, accession)
+        entity = None
+        if line_cik is not None:
+            # Le nom vit à la RACINE de l'index fusionné, pas dans une colonne :
+            # deux valeurs répétées sur un millier de lignes coûtaient 20 Ko et
+            # faisaient refuser `/filings` au plafond MCP.
+            names = submissions.get(cik_resolution.MERGED_ENTITY_NAMES)
+            if isinstance(names, dict):
+                entity = names.get(line_cik)
         return {
             "form": PROXY_FORM,
             "filed_date": str(dates[index]),
             "accession_number": accession,
-            "cik": coerce_int(submissions.get("cik")),
-            "entity_name": clean_text(submissions.get("name")),
+            "cik": coerce_int(line_cik if line_cik is not None else submissions.get("cik")),
+            "entity_name": clean_text(
+                entity if entity is not None else submissions.get("name")
+            ),
         }
     return None
 

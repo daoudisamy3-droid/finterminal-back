@@ -1311,14 +1311,22 @@ async def get_filings(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Filings SEC (US uniquement). Non-US → 404 `out_of_coverage`."""
+    """Filings SEC (US uniquement). Non-US → 404 `out_of_coverage`.
+
+    L'index servi est l'**union** des dépôts du CIK de `company_tickers.json` et,
+    quand la table pointe une entité qui ne dépose aucun rapport annuel, de ceux
+    du CIK déclarant. Chaque ligne de `filings.recent` porte son `cik` et son
+    `entityName` ; `cik_source` dit si une fusion a eu lieu, ce qu'elle a
+    apporté, et **d'où vient la preuve** — cette famille ne lit aucun fait XBRL
+    et n'a donc rien recoupé elle-même. Décision : `docs/cik-cinq-familles.md`.
+    """
     _require_us_coverage(symbol, "Filings SEC")
     _, edgar, _ = services
     return await _route(
         symbol,
         "filings",
         fmp_func=None,
-        edgar_func=lambda s: edgar.get_submissions(s),
+        edgar_func=lambda s: edgar.get_filings_payload(s),
         yf_func=None,
     )
 
@@ -1329,7 +1337,11 @@ async def search_filings(
     q: str = Query(..., min_length=1),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Recherche textuelle dans les filings SEC. Non-US → 404 `out_of_coverage`."""
+    """Recherche textuelle dans les filings SEC. Non-US → 404 `out_of_coverage`.
+
+    Interroge les DEUX CIK quand la table pointe une entité vide : `efts.sec.gov`
+    accepte une liste de CIK, donc l'union tient dans le même appel qu'avant.
+    """
     _require_us_coverage(symbol, "Recherche plein-texte dans les filings SEC")
     _, edgar, _ = services
     return await _route(
@@ -1871,12 +1883,17 @@ async def get_filing_alerts(
         extracted = await edgar.get_filing_alerts(s)
         # La fenêtre s'applique APRÈS le cache : `months` et `limit` n'entrent
         # pas dans la clé, donc en changer ne relit ni ne recalcule rien.
-        return filing_alerts.build_payload(
+        payload = filing_alerts.build_payload(
             extracted,
             today=datetime.now(timezone.utc).date(),
             months=months,
             limit=limit,
         )
+        # `build_payload` rend un dict neuf : la provenance, portée par le jeu
+        # caché, est recopiée à la sortie. Sur tous les émetteurs — « pas de
+        # fusion » est une information, pas une absence.
+        payload["cik_source"] = extracted.get("cik_source")
+        return payload
 
     return await _route(
         symbol,

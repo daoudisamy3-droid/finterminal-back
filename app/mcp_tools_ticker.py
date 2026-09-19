@@ -631,6 +631,15 @@ def register(server: FastMCP) -> None:
         blocs vides et `unavailable_reason: "no_proxy_filed"` : ne pas avoir
         déposé est un fait, pas une panne.
 
+        `no_proxy_filed` ÉTAIT FAUX sur les tickers dont `company_tickers.json`
+        pointe une holding qui ne dépose aucun rapport annuel. Le proxy est
+        désormais cherché dans l'union des dépôts des deux CIK, et `cik_source`
+        dit sous lequel il a été trouvé — mesuré : `XOM`, `CLBK` et `DMRC`
+        rendaient tous trois `no_proxy_filed` alors que leur proxy existe
+        (pay ratio 181, 1 et 7). Sur un proxy volumineux et un cache froid, le
+        premier appel peut sortir en 503 au plafond de 18 s (mesuré 16,5 s sur
+        `XOM`) ; la relance répond, et le payload est alors caché 7 jours.
+
         US uniquement -> 404.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/governance")
@@ -732,19 +741,30 @@ def register(server: FastMCP) -> None:
         1 000 dépôts en colonnes parallèles (`accessionNumber`, `filingDate`,
         `form`, `primaryDocument`…), plus 24 champs d'entité.
 
-        AUCUN PARAMÈTRE DE BORNAGE, et la taille varie de trois ordres de
-        grandeur selon le déposant. Mesuré le 2026-08-21 :
+        L'index est l'UNION des dépôts du CIK de `company_tickers.json` et,
+        quand ce CIK ne dépose aucun rapport annuel, de ceux du CIK qui publie
+        réellement les comptes. Chaque ligne de `filings.recent` porte alors son
+        `cik`, `cik_entity_names` nomme les deux entités, et `cik_source` dit ce
+        que la fusion a apporté. AUCUNE ligne n'est remplacée : le `8-K12B` qui
+        documente la réorganisation reste servi. La preuve de l'identité des deux
+        CIK vient du recoupement des faits XBRL de `ticker_fundamentals_long`,
+        pas de cette famille — `cik_source.proof_inherited_from` le dit.
 
-            XOM      6 049 octets   (holding neuve, 28 dépôts)
+        AUCUN PARAMÈTRE DE BORNAGE, et la taille varie de trois ordres de
+        grandeur selon le déposant. Mesuré le 2026-09-19 :
+
+            DMRC   196 768 octets   passe (fusionné, 1 038 dépôts)
+            XOM    198 838          passe (fusionné, 1 027 dépôts)
+            CLBK   208 828          REFUSÉ (fusionné, 1 090 dépôts)
             AAPL   164 361          passe
             WFC    187 471          passe
             BAC  1 780 938          REFUSÉ
             JPM  4 568 807          REFUSÉ — pire cas du dépôt
 
         Sur un gros déposant, cet outil est donc une impasse : passer par
-        `ticker_filings_search`, qui interroge le plein texte et rend 55 à
-        65 Ko. Ajouter `form` et `limit` côté API est une dette assumée de la
-        v1, pas un oubli.
+        `ticker_filings_search`, qui interroge le plein texte, rend 55 à 65 Ko
+        et interroge lui aussi les DEUX CIK. Ajouter `form` et `limit` côté API
+        est une dette assumée de la v1, pas un oubli.
 
         US uniquement -> 404 `out_of_coverage`.
         """
@@ -767,6 +787,12 @@ def register(server: FastMCP) -> None:
         Mesuré sur `q=risk` : 55 934 octets sur AAPL, 64 343 sur JPM, 67 437
         sur RIO. Confortablement sous le plafond, y compris chez les déposants
         où `ticker_filings` est refusé.
+
+        Interroge les DEUX CIK quand `company_tickers.json` pointe une entité
+        qui ne dépose aucun rapport annuel : `efts.sec.gov` accepte une liste de
+        CIK, donc l'union tient dans le même appel. Mesuré sur
+        `q=annual report` : `XOM` 79 documents sous le seul CIK de la table,
+        **1 120** sur les deux.
 
         US uniquement -> 404 `out_of_coverage`.
         """
@@ -814,6 +840,11 @@ def register(server: FastMCP) -> None:
         (JPM : 26 173 dépôts, 70 pages laissées de côté). Un déposant étranger
         ne dépose aucun 8-K (RIO : 0 sur 1 001 dépôts). Et le périmètre est
         fermé à neuf types, listés dans `definitions`.
+
+        L'index lu est l'UNION des deux CIK quand `company_tickers.json` pointe
+        une entité qui ne dépose aucun rapport annuel, et `cik_source` le dit.
+        Mesuré : `XOM` passe de 3 à 30 alertes, `CLBK` de 6 à 19, `DMRC` de 6 à
+        58 — 55 alertes réelles que la holding cachait, sans un appel de plus.
 
         `months` : 1 à 120, 24 par défaut. `limit` : 1 à 400, 200 par défaut,
         appliqué APRÈS la fenêtre ; `window.alerts_hidden` dit ce qu'il cache.

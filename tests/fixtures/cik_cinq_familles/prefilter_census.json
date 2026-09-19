@@ -1,0 +1,879 @@
+{
+ "captured": "2026-09-19",
+ "criterion": "aucune forme de rapport annuel (10-K, 10-KT, 20-F, 40-F, /A compris) dans submissions.filings.recent",
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "cik": "0000320193",
+   "name": "Apple Inc.",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MSFT",
+   "cik": "0000789019",
+   "name": "MICROSOFT CORP",
+   "recent_rows": 1002,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "JPM",
+   "cik": "0000019617",
+   "name": "JPMORGAN CHASE & CO",
+   "recent_rows": 26190,
+   "extra_pages": 70,
+   "annual_reports_in_recent": 1,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "BAC",
+   "cik": "0000070858",
+   "name": "BANK OF AMERICA CORP /DE/",
+   "recent_rows": 11347,
+   "extra_pages": 21,
+   "annual_reports_in_recent": 1,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "GS",
+   "cik": "0000886982",
+   "name": "GOLDMAN SACHS GROUP INC",
+   "recent_rows": 16217,
+   "extra_pages": 38,
+   "annual_reports_in_recent": 1,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "KO",
+   "cik": "0000021344",
+   "name": "COCA COLA CO",
+   "recent_rows": 1000,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "XOM",
+   "cik": "0002115436",
+   "name": "ExxonMobil Holdings Corp",
+   "recent_rows": 29,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "CVX",
+   "cik": "0000093410",
+   "name": "CHEVRON CORP",
+   "recent_rows": 1003,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "WMT",
+   "cik": "0000104169",
+   "name": "Walmart Inc.",
+   "recent_rows": 1000,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 3,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "T",
+   "cik": "0000732717",
+   "name": "AT&T INC.",
+   "recent_rows": 1006,
+   "extra_pages": 4,
+   "annual_reports_in_recent": 4,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "EOG",
+   "cik": "0000821189",
+   "name": "EOG RESOURCES INC",
+   "recent_rows": 1000,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "NVDA",
+   "cik": "0001045810",
+   "name": "NVIDIA CORP",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "TSLA",
+   "cik": "0001318605",
+   "name": "Tesla, Inc.",
+   "recent_rows": 1003,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 13,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "META",
+   "cik": "0001326801",
+   "name": "Meta Platforms, Inc.",
+   "recent_rows": 1002,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 2,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "AMZN",
+   "cik": "0001018724",
+   "name": "AMAZON COM INC",
+   "recent_rows": 1001,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "GOOGL",
+   "cik": "0001652044",
+   "name": "Alphabet Inc.",
+   "recent_rows": 1013,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 3,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "BRK-B",
+   "cik": "0001067983",
+   "name": "BERKSHIRE HATHAWAY INC",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "UNH",
+   "cik": "0000731766",
+   "name": "UNITEDHEALTH GROUP INC",
+   "recent_rows": 1009,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "JNJ",
+   "cik": "0000200406",
+   "name": "JOHNSON & JOHNSON",
+   "recent_rows": 1004,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "PG",
+   "cik": "0000080424",
+   "name": "PROCTER & GAMBLE Co",
+   "recent_rows": 1003,
+   "extra_pages": 3,
+   "annual_reports_in_recent": 5,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "HD",
+   "cik": "0000354950",
+   "name": "HOME DEPOT, INC.",
+   "recent_rows": 1000,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MA",
+   "cik": "0001141391",
+   "name": "Mastercard Inc",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "V",
+   "cik": "0001403161",
+   "name": "VISA INC.",
+   "recent_rows": 1002,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "PFE",
+   "cik": "0000078003",
+   "name": "PFIZER INC",
+   "recent_rows": 1002,
+   "extra_pages": 3,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MRK",
+   "cik": "0000310158",
+   "name": "Merck & Co., Inc.",
+   "recent_rows": 1011,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "ABBV",
+   "cik": "0001551152",
+   "name": "AbbVie Inc.",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "LLY",
+   "cik": "0000059478",
+   "name": "ELI LILLY & Co",
+   "recent_rows": 1009,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 5,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "CRM",
+   "cik": "0001108524",
+   "name": "Salesforce, Inc.",
+   "recent_rows": 1000,
+   "extra_pages": 5,
+   "annual_reports_in_recent": 3,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "ORCL",
+   "cik": "0001341439",
+   "name": "ORACLE CORP",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "ADBE",
+   "cik": "0000796343",
+   "name": "ADOBE INC.",
+   "recent_rows": 1006,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "NFLX",
+   "cik": "0001065280",
+   "name": "NETFLIX INC",
+   "recent_rows": 1000,
+   "extra_pages": 3,
+   "annual_reports_in_recent": 3,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "INTC",
+   "cik": "0000050863",
+   "name": "INTEL CORP",
+   "recent_rows": 1001,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "AMD",
+   "cik": "0000002488",
+   "name": "ADVANCED MICRO DEVICES INC",
+   "recent_rows": 1000,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "QCOM",
+   "cik": "0000804328",
+   "name": "QUALCOMM INC/DE",
+   "recent_rows": 1000,
+   "extra_pages": 3,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "CSCO",
+   "cik": "0000858877",
+   "name": "CISCO SYSTEMS, INC.",
+   "recent_rows": 1004,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "TXN",
+   "cik": "0000097476",
+   "name": "TEXAS INSTRUMENTS INC",
+   "recent_rows": 1008,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "AVGO",
+   "cik": "0001730168",
+   "name": "Broadcom Inc.",
+   "recent_rows": 993,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MU",
+   "cik": "0000723125",
+   "name": "MICRON TECHNOLOGY INC",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "AMAT",
+   "cik": "0000006951",
+   "name": "APPLIED MATERIALS INC /DE",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 13,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "LRCX",
+   "cik": "0000707549",
+   "name": "LAM RESEARCH CORP",
+   "recent_rows": 1004,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 12,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "RIO",
+   "cik": "0000863064",
+   "name": "RIO TINTO PLC",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 23,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "BHP",
+   "cik": "0000811809",
+   "name": "BHP Group Ltd",
+   "recent_rows": 1001,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 14,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "TM",
+   "cik": "0001094517",
+   "name": "TOYOTA MOTOR CORP/",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 42,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SAP",
+   "cik": "0001000184",
+   "name": "SAP SE",
+   "recent_rows": 666,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 30,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "DEO",
+   "cik": "0000835403",
+   "name": "DIAGEO PLC",
+   "recent_rows": 796,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 28,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SHOP",
+   "cik": "0001594805",
+   "name": "SHOPIFY INC.",
+   "recent_rows": 541,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 13,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SPOT",
+   "cik": "0001639920",
+   "name": "Spotify Technology S.A.",
+   "recent_rows": 374,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SE",
+   "cik": "0001703399",
+   "name": "Sea Ltd",
+   "recent_rows": 496,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "BABA",
+   "cik": "0001577552",
+   "name": "Alibaba Group Holding Ltd",
+   "recent_rows": 655,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 13,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "NIO",
+   "cik": "0001736541",
+   "name": "NIO Inc.",
+   "recent_rows": 422,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "F",
+   "cik": "0000037996",
+   "name": "FORD MOTOR CO",
+   "recent_rows": 1000,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "GM",
+   "cik": "0001467858",
+   "name": "General Motors Co",
+   "recent_rows": 1003,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "DAL",
+   "cik": "0000027904",
+   "name": "DELTA AIR LINES, INC.",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "UAL",
+   "cik": "0000100517",
+   "name": "United Airlines Holdings, Inc.",
+   "recent_rows": 1002,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "LUV",
+   "cik": "0000092380",
+   "name": "SOUTHWEST AIRLINES CO",
+   "recent_rows": 1005,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 12,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "BA",
+   "cik": "0000012927",
+   "name": "BOEING CO",
+   "recent_rows": 1006,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "LMT",
+   "cik": "0000936468",
+   "name": "LOCKHEED MARTIN CORP",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "RTX",
+   "cik": "0000101829",
+   "name": "RTX Corp",
+   "recent_rows": 1003,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "GE",
+   "cik": "0000040545",
+   "name": "GENERAL ELECTRIC CO",
+   "recent_rows": 1004,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "HON",
+   "cik": "0000773840",
+   "name": "HONEYWELL INTERNATIONAL INC",
+   "recent_rows": 1003,
+   "extra_pages": 3,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "CAT",
+   "cik": "0000018230",
+   "name": "CATERPILLAR INC",
+   "recent_rows": 1002,
+   "extra_pages": 3,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "DE",
+   "cik": "0000315189",
+   "name": "DEERE & CO",
+   "recent_rows": 1002,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 13,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MMM",
+   "cik": "0000066740",
+   "name": "3M CO",
+   "recent_rows": 1001,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "UPS",
+   "cik": "0001090727",
+   "name": "UNITED PARCEL SERVICE INC",
+   "recent_rows": 1001,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "FDX",
+   "cik": "0001048911",
+   "name": "FEDEX CORP",
+   "recent_rows": 1011,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 12,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "NKE",
+   "cik": "0000320187",
+   "name": "NIKE, Inc.",
+   "recent_rows": 1009,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SBUX",
+   "cik": "0000829224",
+   "name": "STARBUCKS CORP",
+   "recent_rows": 1014,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MCD",
+   "cik": "0000063908",
+   "name": "MCDONALDS CORP",
+   "recent_rows": 1001,
+   "extra_pages": 2,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "TGT",
+   "cik": "0000027419",
+   "name": "TARGET CORP",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 10,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "COST",
+   "cik": "0000909832",
+   "name": "COSTCO WHOLESALE CORP /NEW",
+   "recent_rows": 1003,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 11,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "CLBK",
+   "cik": "0002115119",
+   "name": "Columbia Financial, Inc./MD/",
+   "recent_rows": 82,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "DMRC",
+   "cik": "0002119322",
+   "name": "Digimarc Corp",
+   "recent_rows": 39,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "PLTR",
+   "cik": "0001321655",
+   "name": "Palantir Technologies Inc.",
+   "recent_rows": 991,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "RDDT",
+   "cik": "0001713445",
+   "name": "Reddit, Inc.",
+   "recent_rows": 481,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 2,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "CRWD",
+   "cik": "0001535527",
+   "name": "CrowdStrike Holdings, Inc.",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SMCI",
+   "cik": "0001375365",
+   "name": "Super Micro Computer, Inc.",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 9,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "RIVN",
+   "cik": "0001874178",
+   "name": "Rivian Automotive, Inc. / DE",
+   "recent_rows": 531,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 5,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "MNKD",
+   "cik": "0000899460",
+   "name": "MANNKIND CORP",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 14,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "AKTS",
+   "cik": "0002035832",
+   "name": "Aktis Oncology, Inc.",
+   "recent_rows": 60,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 1,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "GORO",
+   "cik": "0001515964",
+   "name": "Goldgroup Mining Inc.",
+   "recent_rows": 21,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "NVRI",
+   "cik": "0002104052",
+   "name": "Enviri Corp",
+   "recent_rows": 56,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "RNA",
+   "cik": "0002093101",
+   "name": "Atrium Therapeutics, Inc.",
+   "recent_rows": 43,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "OP",
+   "cik": "0002119416",
+   "name": "OpenPayd Global Holdings Ltd",
+   "recent_rows": 16,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "HYAC",
+   "cik": "0002111838",
+   "name": "Haymaker Acquisition Corp V",
+   "recent_rows": 9,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "MTAL",
+   "cik": "0002107724",
+   "name": "Metals Acquisition Corp. II",
+   "recent_rows": 30,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "ELEV",
+   "cik": "0002131124",
+   "name": "Elevation Acquisition Group Inc.",
+   "recent_rows": 2,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "CBAT",
+   "cik": "0002086841",
+   "name": "CBAK Energy Technology Ltd",
+   "recent_rows": 10,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "XPRO",
+   "cik": "0002126198",
+   "name": "Expro Ltd",
+   "recent_rows": 16,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "REAX",
+   "cik": "0002136387",
+   "name": "Real REMAX Group Inc.",
+   "recent_rows": 53,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "DTSS",
+   "cik": "0002110423",
+   "name": "Datasea Intelligent Technology Ltd.",
+   "recent_rows": 15,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "TMDX",
+   "cik": "0001756262",
+   "name": "TransMedics Group, Inc.",
+   "recent_rows": 626,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 7,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "VOXR",
+   "cik": "0001907909",
+   "name": "VOX ROYALTY CORP.",
+   "recent_rows": 167,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 6,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "ALKT",
+   "cik": "0001529274",
+   "name": "ALKAMI TECHNOLOGY, INC.",
+   "recent_rows": 602,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 5,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "PLD",
+   "cik": "0001045609",
+   "name": "Prologis, Inc.",
+   "recent_rows": 1002,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 8,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "SPY",
+   "cik": "0000884394",
+   "name": "SPDR S&P 500 ETF TRUST",
+   "recent_rows": 275,
+   "extra_pages": 0,
+   "annual_reports_in_recent": 0,
+   "prefilter_fires": true
+  },
+  {
+   "ticker": "AMC",
+   "cik": "0001411579",
+   "name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+   "recent_rows": 1001,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 12,
+   "prefilter_fires": false
+  },
+  {
+   "ticker": "GME",
+   "cik": "0001326380",
+   "name": "GameStop Corp.",
+   "recent_rows": 1000,
+   "extra_pages": 1,
+   "annual_reports_in_recent": 15,
+   "prefilter_fires": false
+  }
+ ]
+}

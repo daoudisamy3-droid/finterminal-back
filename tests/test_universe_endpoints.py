@@ -41,6 +41,7 @@ Une variable remplie à la main est une intention, pas un défaut.
 from __future__ import annotations
 
 import asyncio
+import math
 from datetime import date
 from pathlib import Path
 
@@ -50,7 +51,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.db.database import Base, get_db
-from app.db.models import FinancialMetrics, Universe
+from app.db.models import DiscoveryMetrics, FinancialMetrics, Universe
 from app.models.universe import SNAPSHOT_SOURCE_COMMIT
 from scripts.refresh_universe import build_rows, build_upsert, parse_csv
 
@@ -101,6 +102,39 @@ def metric_fixture_rows() -> list[dict]:
     return [
         {**base, **row, "source_snapshot": SNAPSHOT, "snapshot_date": SNAPSHOT}
         for row in METRIC_ROWS
+    ]
+
+
+# Capitalisations en MONTANT (`discovery_metrics`), sans quoi `/peers` n'a plus
+# rien à classer : depuis la PR #113 c'est cette table qui porte le montant,
+# `universe.market_cap` n'étant qu'une catégorie de texte. Les valeurs sont
+# celles mesurées le 2026-09-19 en production, arrondies au dixième de milliard.
+#
+# `ET` est là SANS montant, et c'est le cas le plus utile de la liste : Energy
+# Transfer est un vrai émetteur du pool dont `market_cap_status` vaut
+# `share_basis_unverified`. Il doit être COMPTÉ dans les écartés, jamais servi
+# comme si sa taille était connue.
+DISCOVERY_CAPS: dict[str, float | None] = {
+    "EOG": 75.65e9, "COP": 158.37e9, "EPD": 83.98e9, "KMI": 70.90e9,
+    "LNG": 55.42e9, "DVN": 53.47e9, "FANG": 53.88e9, "MPC": 45.0e9,
+    "CQP": 31.40e9, "EQT": 31.28e9, "EXE": 20.25e9, "APA": 15.72e9,
+    "AR": 10.72e9, "AM": 10.06e9, "CHRD": 3.0e9, "CLMT": 1.6e9,
+    "NGL": 0.5e9, "REPX": 0.39e9, "MCF": 0.35e9, "AGIG": 0.05e9,
+    "BATL": 0.03e9, "ET": None,
+}
+
+
+def discovery_fixture_rows() -> list[dict]:
+    base = {c.name: None for c in DiscoveryMetrics.__table__.columns}
+    return [
+        {
+            **base,
+            "symbol": symbol,
+            "market_cap": cap,
+            "market_cap_status": "computed" if cap else "share_basis_unverified",
+            "market_snapshot_date": SNAPSHOT,
+        }
+        for symbol, cap in DISCOVERY_CAPS.items()
     ]
 
 
@@ -204,11 +238,18 @@ def client():
             await conn.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{SCHEMA}"'))
             await conn.run_sync(
                 Base.metadata.create_all,
-                tables=[Universe.__table__, FinancialMetrics.__table__],
+                tables=[
+                    Universe.__table__,
+                    FinancialMetrics.__table__,
+                    DiscoveryMetrics.__table__,
+                ],
             )
             await conn.execute(build_upsert(fixture_rows()))
             await conn.execute(
                 FinancialMetrics.__table__.insert(), metric_fixture_rows()
+            )
+            await conn.execute(
+                DiscoveryMetrics.__table__.insert(), discovery_fixture_rows()
             )
 
     async def _teardown() -> None:
@@ -384,18 +425,24 @@ def test_options_alimente_les_dropdowns(client):
 # ---------------------------------------------------------------------------
 
 
-def test_peers_eog_pairs_energie_us(client):
+def test_peers_eog_classes_par_proximite_de_capitalisation(client):
+    """Les dix plus PROCHES en taille, plus jamais les dix premiers de l'alphabet.
+
+    C'est le correctif du 2026-09-19 vu depuis le vrai SQL : l'ancienne liste
+    commençait par `AM` (10,1 Md$, soit 0,13 fois EOG) parce qu'elle était
+    triée par symbole. Elle commence maintenant par `KMI` (0,94 fois).
+    """
     payload = client.get("/api/v1/ticker/EOG/peers").json()
     assert symbols(payload, "data") == [
-        "AM",
-        "APA",
-        "AR",
+        "KMI",
+        "EPD",
+        "LNG",
+        "FANG",
+        "DVN",
+        "MPC",
         "COP",
         "CQP",
-        "DVN",
-        "EPD",
         "EQT",
-        "ET",
         "EXE",
     ]
     assert payload["source"] == "financedatabase"
@@ -406,7 +453,50 @@ def test_peers_eog_pairs_energie_us(client):
     for item in payload["data"]:
         assert item["industry"] == "Oil, Gas & Consumable Fuels"
         assert item["country"] == "United States"
-        assert item["market_cap"] == "Large Cap"
+
+
+def test_peers_la_distance_de_taille_croit_le_long_de_la_liste(client):
+    """Le rapport servi permet de vérifier l'ordre sans refaire la sélection.
+
+    `|ln(rapport)|` et non `|rapport − 1|` : deux fois plus gros doit être aussi
+    loin que deux fois plus petit.
+    """
+    payload = client.get("/api/v1/ticker/EOG/peers").json()
+    distances = [abs(math.log(item["market_cap_ratio"])) for item in payload["data"]]
+    assert distances == sorted(distances)
+
+
+def test_peers_la_selection_est_servie_avec_ses_effectifs(client):
+    """Critère, effectif avant et après filtrage, candidats sans capitalisation."""
+    s = client.get("/api/v1/ticker/EOG/peers").json()["selection"]
+    assert s["criterion"] == "market_cap_proximity_within_band"
+    assert s["band_factor"] == 10.0
+    assert s["subject_market_cap_usd"] == 75.65e9
+    assert s["subject_market_cap_status"] == "computed"
+    assert s["candidates"] > s["candidates_with_market_cap"] > s["candidates_within_band"]
+    assert s["candidates_within_band"] == 13
+    assert s["served"] == 10
+    assert s["nearest_candidate_symbol"] == "KMI"
+    assert s["reason"] is None
+    assert s["notice"]
+
+
+def test_peers_ecarte_les_micro_capitalisations_et_compte_les_montants_inconnus(client):
+    """Deux exclusions différentes, et le payload ne les confond pas.
+
+    `AGIG` et `BATL` sont hors bande (0,05 et 0,03 Md$ contre 75,65) ; `ET` est
+    dans le pool avec une capitalisation INCONNUE
+    (`share_basis_unverified`). Le premier cas est un choix de taille, le second
+    une absence de donnée — et une absence se compte.
+    """
+    payload = client.get("/api/v1/ticker/EOG/peers").json()
+    served = set(symbols(payload, "data"))
+    assert {"AGIG", "BATL", "CHRD", "CLMT", "MCF", "REPX"}.isdisjoint(served)
+    assert "ET" not in served
+    assert payload["selection"]["candidates_without_market_cap"] >= 1
+    for item in payload["data"]:
+        assert item["market_cap_usd"] is not None
+        assert item["market_cap_status"] == "computed"
 
 
 def test_peers_exclut_la_cible_et_ses_multi_cotations(client):
@@ -423,15 +513,28 @@ def test_peers_max_10(client):
 def test_peers_deterministe(client):
     a = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
     b = symbols(client.get("/api/v1/ticker/EOG/peers").json(), "data")
-    assert a == b == sorted(a)
+    assert a == b
+    # L'ordre n'est plus alphabétique, et c'est tout l'objet du chantier.
+    assert a != sorted(a)
 
 
-def test_peers_priorise_la_meme_categorie_de_capitalisation(client):
-    """MCF est Small Cap : ses pairs Small Cap passent devant les Large Cap."""
-    data = client.get("/api/v1/ticker/MCF/peers").json()["data"]
-    caps = [item["market_cap"] for item in data]
-    assert caps[0] == "Small Cap"
-    assert caps.index("Small Cap") < caps.index("Large Cap")
+def test_peers_le_montant_remplace_la_categorie_pour_trancher(client):
+    """MCF (0,35 Md$) : ses pairs sont ceux de SA taille, pas de SA catégorie.
+
+    La catégorie textuelle servait de premier critère, et elle est trop grossière
+    pour ça : `Small Cap` couvre deux ordres de grandeur, et deux lignes de la
+    même catégorie peuvent être 100 fois l'une de l'autre. Le montant tranche
+    maintenant, la catégorie reste servie pour mémoire.
+    """
+    payload = client.get("/api/v1/ticker/MCF/peers").json()
+    assert symbols(payload, "data") == ["REPX", "NGL", "CLMT", "AGIG", "CHRD"]
+    assert payload["selection"]["candidates_within_band"] == 5
+    # `AGIG` est Micro Cap et `CHRD` Mid Cap : deux catégories différentes de
+    # celle de MCF, toutes deux à moins d'un ordre de grandeur. C'est la mesure
+    # qui décide, plus l'étiquette.
+    served = {item["symbol"]: item["market_cap"] for item in payload["data"]}
+    assert served["AGIG"] == "Micro Cap"
+    assert served["CHRD"] == "Mid Cap"
 
 
 def test_peers_symbole_insensible_a_la_casse(client):
@@ -453,11 +556,18 @@ def test_peers_hors_whitelist_reste_sur_sa_place(client):
     # AIXN.DE est la même société (AIXTRON SE) sous un autre symbole.
     assert "AIXN.DE" not in symbols(payload, "data")
     assert all(item["mic"] == "XETR" for item in payload["data"])
+    # Aucune de ces lignes n'a de capitalisation en montant : l'ordre servi est
+    # l'ordre HISTORIQUE, et le payload le dit au lieu de le laisser croire à un
+    # classement par taille.
+    assert payload["selection"]["criterion"] == "alphabetical_subject_market_cap_unknown"
+    assert payload["selection"]["reason"] == "subject_market_cap_unknown"
+    assert all(item["market_cap_ratio"] is None for item in payload["data"])
 
 
 def test_peers_otc_reste_sur_lotc(client):
     payload = client.get("/api/v1/ticker/ADNY/peers").json()
     assert set(symbols(payload, "data")) == {"AEDC", "AEGG"}
+    assert payload["selection"]["criterion"] == "alphabetical_subject_market_cap_unknown"
 
 
 def test_peers_ticker_absent_renvoie_404_data_unavailable(client):
@@ -479,6 +589,10 @@ def test_peers_liste_vide_jamais_silencieuse(client):
     assert payload["data"] == []
     assert payload["reason"] is not None
     assert "aucun pair calculable" in payload["reason"]
+    # Aucun candidat n'a été examiné, donc aucun critère n'a été appliqué : le
+    # bloc de sélection est absent plutôt que rempli de zéros qui laisseraient
+    # croire qu'une bande a écarté quelqu'un.
+    assert payload["selection"] is None
 
 
 def test_peers_exclut_les_delistes(client):

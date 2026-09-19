@@ -674,6 +674,10 @@ def test_the_route_wraps_the_payload_in_the_standard_envelope(client):
         "definitions",
         "excluded_items",
         "disclaimer",
+        # Servi sur TOUS les émetteurs : « pas de fusion » est une information,
+        # pas une absence. Ici la doublure ne porte pas de provenance, donc le
+        # champ vaut `null` — la clé, elle, est toujours là.
+        "cik_source",
     }
     assert "data" not in body["data"]
 

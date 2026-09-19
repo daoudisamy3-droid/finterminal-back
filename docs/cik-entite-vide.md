@@ -199,13 +199,16 @@ une garantie et que « le refus est toujours 404 » ne serait plus vrai.
 
 ## Ce qui reste ouvert
 
-1. **`/filings`, `/governance`, `/ownership-filings`, `/insiders` et
-   `/short-interest` lisent toujours le CIK de la table.** `XOM` y sert les 29
-   dépôts de la holding, et `/governance` rend `no_proxy_filed` alors que le
-   proxy existe sous le 34088. Le recoupement chiffré ne s'y applique pas tel
-   quel : ces familles ne lisent pas de faits XBRL. Refermer ce trou demande sa
-   propre Phase 0 — le faire « par cohérence » sans mesure serait l'erreur que
-   ce chantier a évitée trois fois.
+1. ~~**`/filings`, `/governance`, `/ownership-filings`, `/insiders` et
+   `/short-interest` lisent toujours le CIK de la table.**~~ **Traité par
+   `docs/cik-cinq-familles.md`**, et la Phase 0 réclamée ici a redessiné le
+   périmètre : `/filings`, `/governance`, `/filing-alerts` (famille que ce
+   point ne listait pas) et `/filings/search` servent désormais l'**union** des
+   deux index, CIK par ligne ; `/holders` et `/short-interest` ne dépendent
+   d'aucun CIK ; et `/insiders` et `/ownership-filings` sont **refusés sur
+   mesure** — ils passent par le mapping d'edgartools, qui résout déjà `XOM` et
+   `CLBK` vers le CIK déclarant, et les tiers déposent des DEUX côtés selon la
+   date. Le `no_proxy_filed` faux est corrigé.
 2. **Le bulk `financial_metrics` n'est pas résolu** : `refresh_bulk_facts.py`
    est centré CIK et ne connaît pas le ticker. Les trois émetteurs substitués y
    restent sans ratios de screener.

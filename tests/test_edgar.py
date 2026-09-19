@@ -224,9 +224,33 @@ def test_company_facts_and_submissions_hit_expected_paths():
 
 
 def _capture_search_handler(captured: list[httpx.Request]):
+    """Ne capture QUE l'appel plein-texte.
+
+    `search_filings` lit d'abord l'index `submissions` : c'est là que vit le
+    pré-filtre qui décide s'il faut interroger un second CIK. L'index rendu ici
+    porte un `10-K`, donc le pré-filtre reste muet et la recherche part sur le
+    seul CIK de la table — le chemin nominal, exactement comme avant.
+    """
+
     def handler(request: httpx.Request) -> httpx.Response:
-        if "company_tickers" in str(request.url):
+        url = str(request.url)
+        if "company_tickers" in url:
             return httpx.Response(200, json=TICKERS_PAYLOAD)
+        if "/submissions/" in url:
+            return httpx.Response(
+                200,
+                json={
+                    "cik": "0000821189",
+                    "name": "EOG RESOURCES INC",
+                    "filings": {
+                        "recent": {
+                            "form": ["10-K"],
+                            "filingDate": ["2026-02-20"],
+                            "accessionNumber": ["0000821189-26-000012"],
+                        }
+                    },
+                },
+            )
         captured.append(request)
         return httpx.Response(200, json={"hits": {"total": {"value": 1}}})
 
@@ -371,6 +395,13 @@ def test_us_ticker_is_not_gated(client, monkeypatch):
         async def get_submissions(self, symbol):
             return {"cik": "0000821189", "filings": {"recent": {}}}
 
+        async def get_filings_payload(self, symbol):
+            # La route passe par `get_filings_payload`, qui compose l'index
+            # resolu et `cik_source`. On delegue : la doublure garde donc
+            # exactement son comportement, valeur rendue comme exception.
+            index = await self.get_submissions(symbol)
+            return {**index, "cik_source": {"merged": False}}
+
         async def close(self):
             pass
 
@@ -398,6 +429,13 @@ def test_503_does_not_leak_source_internals(client):
         async def get_submissions(self, symbol):
             raise SourceUnavailableError("edgar", leaky)
 
+        async def get_filings_payload(self, symbol):
+            # La route passe par `get_filings_payload`, qui compose l'index
+            # resolu et `cik_source`. On delegue : la doublure garde donc
+            # exactement son comportement, valeur rendue comme exception.
+            index = await self.get_submissions(symbol)
+            return {**index, "cik_source": {"merged": False}}
+
         async def close(self):
             pass
 
@@ -418,6 +456,13 @@ def test_500_does_not_leak_exception_text(client):
         async def get_submissions(self, symbol):
             raise ValueError("secret interne /var/run/token")
 
+        async def get_filings_payload(self, symbol):
+            # La route passe par `get_filings_payload`, qui compose l'index
+            # resolu et `cik_source`. On delegue : la doublure garde donc
+            # exactement son comportement, valeur rendue comme exception.
+            index = await self.get_submissions(symbol)
+            return {**index, "cik_source": {"merged": False}}
+
         async def close(self):
             pass
 
@@ -436,6 +481,13 @@ def test_unknown_us_ticker_still_404_on_filings(client):
     class _EdgarStub:
         async def get_submissions(self, symbol):
             raise TickerNotFoundError()
+
+        async def get_filings_payload(self, symbol):
+            # La route passe par `get_filings_payload`, qui compose l'index
+            # resolu et `cik_source`. On delegue : la doublure garde donc
+            # exactement son comportement, valeur rendue comme exception.
+            index = await self.get_submissions(symbol)
+            return {**index, "cik_source": {"merged": False}}
 
         async def close(self):
             pass

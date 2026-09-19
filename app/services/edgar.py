@@ -260,6 +260,22 @@ class EDGARService:
         entity_filter = aggregations.get("entity_filter") or {}
         return list(entity_filter.get("buckets") or [])
 
+    def _cik_resolution_cache_key(self, symbol: str, mapped_cik: str) -> str:
+        """Clé de la DÉCISION de résolution. Le CIK de la table y entre.
+
+        C'est le point à ne pas simplifier : la décision est prise CONTRE ce
+        CIK-là, et c'est précisément lui qui bouge dans ce défaut. Une clé par
+        symbole seul servirait pendant 7 jours une substitution justifiée
+        contre un CIK qui n'est plus celui du ticker.
+        """
+        return Cache.build_key(
+            "edgar",
+            "cik_resolution",
+            symbol.upper(),
+            str(mapped_cik or "").zfill(10),
+            self._CIK_RESOLUTION_CACHE_VERSION,
+        )
+
     async def resolve_reporting_cik(
         self, symbol: str, mapped_facts: dict[str, Any] | None
     ) -> dict[str, Any] | None:
@@ -282,12 +298,8 @@ class EDGARService:
         Même raison que l'identifiant SDMX complet dans les clés BCE :
         l'invalidation est portée par la clé, pas par le TTL.
         """
-        cache_key = Cache.build_key(
-            "edgar",
-            "cik_resolution",
-            symbol.upper(),
-            str((mapped_facts or {}).get("cik") or "").zfill(10),
-            self._CIK_RESOLUTION_CACHE_VERSION,
+        cache_key = self._cik_resolution_cache_key(
+            symbol, str((mapped_facts or {}).get("cik") or "")
         )
         cached = await self.cache.get(cache_key)
         if isinstance(cached, dict):
@@ -521,18 +533,189 @@ class EDGARService:
         return parsed
 
     async def get_submissions(self, symbol: str) -> Any:
+        """Index `submissions` BRUT du CIK de `company_tickers.json`.
+
+        Inchangé, et volontairement : son entrée de cache reste l'objet de la
+        SEC, octet pour octet. C'est `get_submissions_resolved` qui compose,
+        à la requête, l'index servi — donc **aucun bump de cette clé**, la règle
+        du dépôt étant qu'on ne bumpe pas un cache dont le contenu ne change
+        pas, même quand le code qui le consomme change.
+        """
         cik = await self.get_cik(symbol)
         url = f"{SEC_EDGAR_DATA_URL}/submissions/CIK{cik}.json"
         return await self._get(url, "submissions", symbol, "filings")
 
+    async def get_submissions_by_cik(self, cik: str) -> Any:
+        """Index `submissions` d'un CIK qu'aucun ticker ne désigne dans la table.
+
+        Namespace de cache distinct (`submissions_cik`), même raison que
+        `get_company_facts_by_cik` : le chemin normal est caché par symbole, et
+        ici il n'y a pas de symbole — c'est justement le cas où la table n'en
+        cite plus.
+        """
+        padded = str(cik).zfill(10)
+        url = f"{SEC_EDGAR_DATA_URL}/submissions/CIK{padded}.json"
+        return await self._get(url, "submissions_cik", padded, "filings")
+
+    async def reporting_cik_for_index(
+        self, symbol: str, submissions: Any
+    ) -> dict[str, Any] | None:
+        """Décision de résolution pour une famille qui ne lit AUCUN fait XBRL.
+
+        Ces familles n'ont rien à recouper : elles **héritent** de la décision
+        du chemin XBRL, prise par `cik_resolution` et inchangée ici. Aucune
+        nouvelle règle de substitution n'est introduite — les quatre conditions
+        de la règle sont vérifiées telles quelles, condition (1) comprise.
+
+        **Trois portes, dans cet ordre, et l'ordre est le budget réseau :**
+
+        1. **Pré-filtre gratuit.** L'index que l'appelant tient déjà porte-t-il
+           un rapport annuel ? Si oui, on ne cherche rien. Mesuré sur 82
+           émetteurs normaux — `JPM`, `BAC`, `GS` et les 20-F compris — il ne se
+           déclenche **jamais** : c'est ce qui rend le coût réseau **nul** sur
+           le chemin nominal.
+        2. **Décision déjà en cache.** Elle est écrite par le chemin XBRL comme
+           par celui-ci, sous la même clé (symbole + CIK de la table), positive
+           comme négative. Un hit coûte zéro appel.
+        3. **Sinon, le pipeline de la PR #124 à l'identique** : companyfacts du
+           CIK de la table, gate de taxonomie, condition (1) sur le parse, puis
+           `resolve_reporting_cik`. Mesuré à froid : 3 appels, 3,1 à 3,7 Mo,
+           0,85 à 1,95 s, une fois par semaine et par ticker.
+
+        Ne lève jamais : une source indisponible laisse l'index de la table tel
+        quel. Le défaut de départ est un CIK incomplet, pas une panne.
+        """
+        # Porte 1 — gratuite. Ce n'est PAS la condition (1) de la règle, et
+        # elle ne la remplace pas : cf. `cik_resolution.index_carries_annual_report`.
+        if cik_resolution.index_carries_annual_report(submissions):
+            return None
+
+        mapped_cik = str(
+            (submissions or {}).get("cik") or await self.get_cik(symbol)
+        ).zfill(10)
+
+        # Porte 2 — la décision est partagée avec `/fundamentals/long`. Le
+        # négatif y est caché comme le positif : sans cela, chacun des 531 refus
+        # de la PR #124 repaierait son appel à l'index full-text.
+        cached = await self.cache.get(
+            self._cik_resolution_cache_key(symbol, mapped_cik)
+        )
+        if isinstance(cached, dict):
+            return cached if cached.get("substituted") else None
+
+        # Porte 3 — le pipeline complet, dans l'ordre exact de
+        # `get_fundamentals_long`.
+        try:
+            facts = await self.get_company_facts(symbol)
+        except (TickerNotFoundError, DataIncompleteError, SourceUnavailableError) as e:
+            logger.warning(
+                "edgar résolution %s : companyfacts indisponible (%s)", symbol, e
+            )
+            return None
+
+        available = ((facts or {}).get("facts") or {}) if isinstance(facts, dict) else {}
+        if not any(available.get(t) for t in xbrl_facts.SUPPORTED_TAXONOMIES):
+            # Cas B de la PR #124 : aucune taxonomie exploitable, donc aucun
+            # fait à recouper. La règle est inapplicable par construction, et
+            # interroger l'index full-text serait un appel pour rien.
+            return None
+
+        if xbrl_facts.extract_fundamentals(facts)["coverage"]["concepts_with_data"]:
+            # Condition (1) ne tient pas : le CIK de la table publie bien des
+            # séries annuelles. Aucune substitution, donc aucune fusion.
+            return None
+
+        return await self.resolve_reporting_cik(symbol, facts)
+
+    async def get_submissions_resolved(
+        self, symbol: str
+    ) -> tuple[Any, dict[str, Any]]:
+        """`(index servi, provenance)` — l'index FUSIONNÉ quand il y a lieu.
+
+        On fusionne, on ne substitue pas, et la mesure l'impose : les deux index
+        sont réels et aucun ne répond seul. Le CIK de la table porte le `8-K12B`
+        qui documente la réorganisation elle-même — et, sur `CLBK`, le dépôt le
+        plus récent des deux côtés (2026-09-09 contre 2026-07-21) ; le candidat
+        porte trente ans de rapports annuels (`XOM` : 3 554 dépôts contre 29).
+        Servir l'un cacherait l'histoire, servir l'autre cacherait l'entité qui
+        dépose aujourd'hui.
+
+        **Rien n'est mis en cache ici.** Les deux index le sont déjà sous leurs
+        propres clés (24 h), et la composition coûte 3,8 à 6,8 ms de CPU mesurés.
+        Un troisième cache par-dessus deux caches ne ferait que multiplier les
+        retards, ce que `CLAUDE.md` proscrit explicitement.
+        """
+        submissions = await self.get_submissions(symbol)
+        resolution = await self.reporting_cik_for_index(symbol, submissions)
+
+        mapped_cik = str((submissions or {}).get("cik") or "").zfill(10) or None
+        mapped_name = (submissions or {}).get("name")
+
+        if resolution is None:
+            return submissions, cik_resolution.provenance_not_merged(
+                mapped_cik, mapped_name
+            )
+
+        try:
+            other = await self.get_submissions_by_cik(resolution["cik"])
+        except (TickerNotFoundError, DataIncompleteError, SourceUnavailableError) as e:
+            logger.warning(
+                "edgar submissions CIK%s indisponible : %s", resolution["cik"], e
+            )
+            return submissions, cik_resolution.provenance_not_merged(
+                mapped_cik, mapped_name
+            )
+
+        merged, stats = cik_resolution.merge_submissions(submissions, other)
+        return merged, cik_resolution.provenance_merged(
+            mapped_cik, mapped_name, resolution, stats
+        )
+
+    async def get_filings_payload(self, symbol: str) -> dict[str, Any]:
+        """Ce que `/filings` sert : l'index résolu, plus sa provenance.
+
+        `cik_source` est servi sur **tous** les émetteurs, fusionnés ou non :
+        « pas de fusion » est une information, pas une absence. Sans ce bloc, un
+        dépôt servi sous un CIK que l'appelant n'a pas demandé serait
+        indiscernable d'un dépôt de l'entité qu'il croit interroger.
+        """
+        index, source = await self.get_submissions_resolved(symbol)
+        payload = dict(index) if isinstance(index, dict) else {"filings": index}
+        payload["cik_source"] = source
+        return payload
+
+    # Version de la clé `filings_search`. La clé n'en portait pas : elle est
+    # ajoutée avec ce chantier, ce qui invalide par construction les entrées
+    # écrites avant. Le CONTENU change — `ciks` peut désormais porter les DEUX
+    # CIK, et l'union est mesurée additive (`CLBK` : 43 + 248 = 291 documents).
+    # Sans bump, un ticker déjà chaud aurait servi pendant 24 h une recherche
+    # bornée à l'entité vide (`XOM` : 79 documents au lieu de 1 120).
+    _FILINGS_SEARCH_CACHE_VERSION = "v2"
+
     async def search_filings(self, symbol: str, query: str) -> Any:
-        cik = await self.get_cik(symbol)
+        """Recherche plein texte, sur les DEUX CIK quand il y a lieu.
+
+        `efts.sec.gov` accepte plusieurs CIK séparés par une virgule dans
+        `ciks` : l'union tient donc dans **le même appel qu'avant**, et c'est le
+        seul endroit du chantier où elle est gratuite. Mesuré sur
+        `q=annual report` : `XOM` 79 documents sous le seul CIK de la table,
+        1 049 sous le CIK déclarant, **1 120 sur les deux**, pour 58 577 octets.
+
+        Le prix, nommé : cette famille est la seule des quatre à ne pas lire
+        l'index `submissions`, dont le pré-filtre a besoin. Elle paie donc **un
+        appel de plus sur un cache `submissions` froid, et zéro sinon** — c'est
+        la même clé, le même TTL de 24 h et le même objet que `/filings`.
+        """
+        index, source = await self.get_submissions_resolved(symbol)
+        ciks = str((index or {}).get("cik") or await self.get_cik(symbol)).zfill(10)
+        if source.get("merged") and source.get("reporting_cik"):
+            ciks = f"{ciks},{source['reporting_cik']}"
         return await self._get(
             SEC_EDGAR_SEARCH_URL,
             "filings_search",
-            f"{symbol}:{query}",
+            f"{symbol}:{query}:{ciks}:{self._FILINGS_SEARCH_CACHE_VERSION}",
             "filings",
-            params={"q": query, "ciks": cik},
+            params={"q": query, "ciks": ciks},
         )
 
     # ------------------------------------------------------------------
@@ -700,7 +883,17 @@ class EDGARService:
         return result
 
     # Version de FORME du payload gouvernance.
-    _GOVERNANCE_CACHE_VERSION = "v1"
+    #
+    # v2 : l'accession du proxy est cherchée dans l'index RÉSOLU, et le payload
+    # porte `cik_source`. La forme change (un bloc de plus, sur tous les
+    # émetteurs) ET le contenu change là où la table pointe une entité vide :
+    # `XOM`, `CLBK` et `DMRC` passaient tous trois par un
+    # `unavailable_reason: "no_proxy_filed"` **faux** — le proxy existe sous le
+    # CIK déclarant (mesuré : pay ratio 181, 1 et 7, `parse_failed: 0`). Sans
+    # bump, un ticker déjà chaud aurait servi cette affirmation fausse pendant
+    # les 7 jours du TTL, et une affirmation fausse sur une société est
+    # exactement ce que ce dépôt refuse de laisser vivre dans un cache.
+    _GOVERNANCE_CACHE_VERSION = "v2"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -738,7 +931,11 @@ class EDGARService:
         if cached is not None:
             return cached
 
-        submissions = await self.get_submissions(symbol)
+        # L'index RÉSOLU, pas celui du seul CIK de la table. C'est ce qui
+        # supprime le `no_proxy_filed` faux : mesuré, les trois tickers
+        # substitués n'ont aucun DEF 14A sous le CIK de la table et en ont 6, 4
+        # et 16 sous le CIK déclarant. `select_proxy` lit le CIK de la LIGNE.
+        submissions, cik_source = await self.get_submissions_resolved(symbol)
         selection = governance.select_proxy(submissions)
 
         if selection is None and not governance.has_extra_pages(submissions):
@@ -747,6 +944,7 @@ class EDGARService:
             result = governance.build_payload(
                 symbol, proxy=None, unavailable_reason="no_proxy_filed"
             )
+            result["cik_source"] = cik_source
             await self.cache.set(cache_key, result, CACHE_TTL["governance"])
             return result
 
@@ -782,6 +980,7 @@ class EDGARService:
                 "edgar", f"governance failed: {type(e).__name__}"
             )
 
+        result["cik_source"] = cik_source
         await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
 
@@ -792,7 +991,14 @@ class EDGARService:
     # schéma ne trahit pas. Sans bump, un type ajouté resterait invisible sur
     # tout ticker déjà chaud, et l'appelant lirait « aucune alerte de ce type »
     # là où il faut lire « ce type n'existait pas quand l'entrée a été écrite ».
-    _FILING_ALERTS_CACHE_VERSION = "v1"
+    #
+    # v2 : les alertes sont extraites de l'index RÉSOLU, et le jeu caché porte
+    # `cik_source`. Le contenu change là où la table pointe une entité vide —
+    # mesuré : `XOM` passe de 3 à **30** alertes, `CLBK` de 6 à 19, `DMRC` de 6
+    # à **58**. Sans bump, ces 55 alertes réelles seraient restées invisibles
+    # pendant les 6 h du TTL, et l'appelant aurait lu « aucune alerte » là où il
+    # faut lire « aucune alerte sous la holding ».
+    _FILING_ALERTS_CACHE_VERSION = "v2"
 
     async def get_filing_alerts(self, symbol: str) -> dict[str, Any]:
         """Jeu COMPLET d'alertes de dépôt, sans fenêtre. Zéro appel de plus.
@@ -826,8 +1032,12 @@ class EDGARService:
         if cached is not None:
             return cached
 
-        submissions = await self.get_submissions(symbol)
+        submissions, cik_source = await self.get_submissions_resolved(symbol)
         extracted = filing_alerts.extract_alerts(submissions)
+        # `cik_source` voyage AVEC le jeu caché : la fenêtre est appliquée après
+        # le cache, donc la provenance doit survivre au cache pour arriver dans
+        # le payload. Mesuré à 0,6-0,7 ms de CPU sur l'index fusionné.
+        extracted["cik_source"] = cik_source
         await self.cache.set(cache_key, extracted, CACHE_TTL["filing_alerts"])
         return extracted
 

@@ -97,3 +97,65 @@ ailleurs. À rouvrir au premier symptôme.
 
 **Où sont les mesures** : `docs/phase0/lifespan-ddl-guard.md` §2.4.
 **Où est la décision qui l'a laissée ouverte** : `docs/no-nominal-ddl.md` §6.
+
+---
+
+## 3. `universe.delisted` affirme « vivant » sur des lignes qui ne cotent plus
+
+**Où** : `universe.delisted`, alimentée par `scripts/refresh_universe.py`.
+**Constaté le** : 2026-09-19, en mesurant le taux de réussite du chemin
+fondamentaux hors US (`docs/phase0/screener-hors-us.md` §2.4).
+
+Sur un tirage aléatoire de 135 symboles hors US **filtré sur `not delisted`**,
+plusieurs lignes sortent en 404 chez Yahoo parce que le titre n'existe plus :
+
+| symbole | ce qu'il est devenu |
+|---|---|
+| `RPS.L` | RPS Group, racheté par Tetra Tech en 2023 |
+| `ENGI.MI` | ligne milanaise disparue |
+| `3390.T` | ligne tokyoïte disparue |
+| `005390.KS` | ligne séoulienne disparue |
+
+**Le compteur de 10 403 lignes radiées est donc un plancher**, et le filtre
+`not delisted` ne protège pas de ce qu'il promet. Conséquence directe : toute
+mesure de couverture faite sur `not delisted` sous-estime le taux de réussite
+d'une source externe, puisqu'elle lui demande des titres morts.
+
+**Ce qui manque pour décider** : le volume. Un échantillon de 135 symboles montre
+que le défaut existe ; il ne dit pas combien de lignes sont concernées. Le
+mesurer demande de confronter l'univers entier à une source de cotation, donc
+exactement l'appel en masse que cette Phase 0 a renoncé à émettre.
+
+**Non tranché.** Le correctif est dans `refresh_universe.py`, pas dans un
+consommateur : une ligne radiée doit être marquée à l'ingestion, sinon chaque
+appelant réinvente sa propre garde.
+
+**Où sont les mesures** : `docs/phase0/screener-hors-us.md` §2.4.
+
+---
+
+## 4. `exchange=LSE` seul rend zéro au screener
+
+**Où** : `app/routes/screener.py`, interaction entre le défaut `mic` et le
+paramètre `exchange`.
+**Constaté le** : 2026-09-18 (`docs/non-us-coverage.md`, point ouvert n° 6),
+**toujours ouvert** au 2026-09-19.
+
+Sans `mic` explicite, le screener borne à la liste blanche des places
+américaines (`WHITELIST_MIC_US`). `exchange` **ne lève pas** ce défaut :
+`exchange=LSE&country=all` rend donc **0**, alors que 4 177 lignes de l'univers
+portent `exchange = 'LSE'`.
+
+**Pourquoi ça compte plus qu'il n'y paraît** : c'est le premier geste d'un
+utilisateur qui cherche Londres, et le zéro se lit « il n'y a rien », pas
+« votre filtre a été écrasé par un défaut ». C'est le même défaut de lecture que
+le zéro des bornes financières, que la PR #117 a corrigé en le NOMMANT — sauf
+qu'ici il n'est pas nommé du tout.
+
+**Ce qui manque pour décider** : l'arbitrage. Trois sorties possibles, aucune
+mesurée — faire lever le défaut `mic` par `exchange` comme `q` le fait déjà,
+refuser la combinaison en 422, ou la servir en nommant le défaut appliqué. La
+première est la plus proche de ce que `q` fait déjà, donc la moins surprenante.
+
+**Où sont les mesures** : `docs/phase0/non-us-coverage.md` §7.2 (`exchange=LSE`
+rend 0) et `docs/phase0/screener-hors-us.md` §1.5 (les 4 177 lignes de XLON).

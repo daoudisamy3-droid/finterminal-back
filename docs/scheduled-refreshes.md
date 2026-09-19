@@ -330,6 +330,7 @@ Chaque entrée de `freshness` porte maintenant un sous-bloc `schedule` :
     "timezone": "UTC",
     "next_run_at": "2026-09-21T23:00:00+00:00",
     "last_expected_run_at": "2026-09-18T23:00:00+00:00",
+    "expected_run_observed": true,
     "last_run": {
       "job": "discovery_market", "outcome": "ok",
       "reason": "périmé : 1 j >= 1 j ; 1 étape(s) exécutée(s)",
@@ -351,10 +352,31 @@ Ce qu'on lit dedans, et qu'aucun âge ne disait :
 - `last_run: null` à côté d'un `age_days` récent — quelqu'un a rafraîchi à la
   main, hors planificateur.
 
-**3. Le cron déclenche vraiment.** Le lendemain, relire
-`schedule.last_run.started_at` : il doit être postérieur au
-`last_expected_run_at` de la veille. C'est le seul contrôle qui distingue « un
-service cron existe » de « un service cron s'est exécuté ».
+**3. Le cron déclenche vraiment**, et **ce contrôle n'est plus à faire à la
+main**. Il consistait à relire le lendemain `schedule.last_run.started_at` et à
+le comparer au `last_expected_run_at` de la veille : c'est exactement la
+comparaison que `expected_run_observed` fait désormais dans la réponse.
+
+Ce que la version manuelle coûtait, mesuré le 2026-09-18 : le service
+`cron-discovery-market` a échoué **avant que Python démarre**, donc aucune ligne
+n'est allée dans `scheduler_runs`, donc `last_run` est resté à `null` — et un
+`null` se lit « personne n'a encore eu besoin de rafraîchir » aussi bien que
+« le cron est mort ». Pendant ce temps `stale` valait `false` et l'âge disait
+1 jour sous un seuil de 4 : **rien dans la réponse ne signalait la panne**, qui
+n'a été vue que dans l'interface Railway.
+
+Les trois valeurs sont des mesures, pas des verdicts :
+
+| valeur | ce qui a été mesuré |
+|---|---|
+| `true` | une exécution a démarré à l'heure attendue ou après — **même si elle a échoué** : l'issue est servie à part, et confondre les deux rendrait un cron qui tourne mal indiscernable d'un cron mort |
+| `false` | la journalisation couvrait cette heure et n'a rien enregistré |
+| `null` | rien ne peut être dit : jeu sans cron, ou **journalisation commencée après l'heure attendue** |
+
+Ce dernier `null` est le seul choix défendable, et il coûte un `min(started_at)`
+sur `scheduler_runs`. Sans lui, la table vide du premier jour rendrait `false`
+partout : une alerte qui crie le jour de son installation est une alerte qu'on
+apprend à ignorer, et elle aurait détruit la valeur du `false` qui compte.
 
 ### e. Les trois pièges constatés en configurant vraiment les services (19/09)
 

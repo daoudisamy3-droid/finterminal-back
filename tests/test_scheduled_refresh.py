@@ -675,6 +675,109 @@ def test_a_MISSING_scheduler_runs_table_does_not_take_the_block_down():
         assert entry["unavailable_reason"] == "no_rows"
 
 
+def _freshness_with_runs(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """`/health` sur un moteur reel, peuple des lignes de `scheduler_runs`."""
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, SchedulerRun
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            for row in rows:
+                await conn.execute(insert(SchedulerRun).values(**row))
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    return run(scenario())
+
+
+def _run_row(started: datetime, outcome: str = "ok") -> dict[str, Any]:
+    return {
+        "job": "discovery_market",
+        "dataset": "discovery_metrics_market",
+        "started_at": started,
+        "finished_at": started,
+        "outcome": outcome,
+        "reason": "test",
+        "exit_code": 0 if outcome == "ok" else 1,
+        "age_days_before": 1,
+    }
+
+
+def test_a_run_AFTER_the_expected_hour_is_observed():
+    """Le cas normal, et il doit valoir `true` meme quand l'issue est un echec :
+    la question posee est « quelque chose a-t-il tourne », pas « ca s'est bien
+    passe ». Les deux sont servies separement, et les confondre rendrait un cron
+    qui tourne et echoue indiscernable d'un cron mort."""
+    now = datetime.now(UTC)
+    payload = _freshness_with_runs(
+        [
+            _run_row(now - timedelta(days=40)),
+            _run_row(now - timedelta(minutes=5), outcome="failed"),
+        ]
+    )
+    schedule = payload["discovery_metrics_market"]["schedule"]
+    assert schedule["expected_run_observed"] is True
+    assert schedule["last_run"]["outcome"] == "failed"
+
+
+def test_a_MISSED_run_is_named_false_when_the_log_covered_that_hour():
+    """L'incident du 2026-09-18 : le service Railway echouait avant meme que
+    Python demarre, donc AUCUNE ligne n'etait ecrite — l'age seul disait « pas
+    encore perime » et le cron etait mort. La journalisation couvre l'heure
+    attendue (une ligne vieille de 40 jours le prouve), donc l'absence est une
+    mesure et non une ignorance."""
+    now = datetime.now(UTC)
+    payload = _freshness_with_runs([_run_row(now - timedelta(days=40))])
+    schedule = payload["discovery_metrics_market"]["schedule"]
+    assert schedule["expected_run_observed"] is False
+    # Le dernier passage connu est bien servi : `false` n'efface pas l'historique.
+    assert schedule["last_run"] is not None
+
+
+def test_a_LOG_started_after_the_expected_hour_says_NULL_and_not_false():
+    """Le faux positif a ne pas livrer. Le premier jour, la table ne contient
+    que des lignes posterieures a l'heure attendue : `false` accuserait un cron
+    qui allait parfaitement bien la veille, et une alerte qui crie le jour de son
+    installation est une alerte qu'on apprend a ignorer."""
+    now = datetime.now(UTC)
+    payload = _freshness_with_runs([_run_row(now - timedelta(seconds=30))])
+    universe = payload["universe"]["schedule"]
+    # `universe` n'a aucune ligne, et la journalisation commence il y a 30 s :
+    # son dernier passage attendu (un 1er de trimestre) precede la table.
+    assert universe["last_run"] is None
+    assert universe["expected_run_observed"] is None
+
+
+def test_an_EMPTY_scheduler_runs_table_says_NULL_on_every_line():
+    """Table presente et vide : elle n'est temoin de rien. C'est `null` partout,
+    pas `false` partout."""
+    payload = _freshness_with_runs([])
+    for name, entry in payload.items():
+        assert entry["schedule"]["expected_run_observed"] is None, name
+
+
+def test_a_dataset_without_a_cron_cannot_have_a_missed_run():
+    """`financial_metrics` est en mode manuel : il n'a aucune heure attendue,
+    donc la question ne se pose pas. `false` y serait un reproche adresse a une
+    planification qui n'existe pas et que la doc assume."""
+    now = datetime.now(UTC)
+    payload = _freshness_with_runs([_run_row(now - timedelta(days=40))])
+    manual = payload["financial_metrics"]["schedule"]
+    assert manual["mode"] == "manual"
+    assert manual["last_expected_run_at"] is None
+    assert manual["expected_run_observed"] is None
+
+
 def test_a_table_added_to_the_grid_must_declare_a_snapshot_column():
     """Le point d'entrée et `/health` lisent la même chose dans deux tables de
     correspondance distinctes (l'un connaît SQLAlchemy, l'autre doit rester

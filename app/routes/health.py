@@ -52,6 +52,12 @@ Trois informations tranchent, et aucune ne coûte un appel sortant :
   `scheduler_runs`, avec son issue. C'est elle qui distingue « personne n'a
   essayé » de « on a essayé et ça a raté », distinction qu'un âge seul ne fera
   jamais ;
+- `expected_run_observed` — **le rapprochement des deux précédents, fait ici**.
+  Servir `last_expected_run_at` et `last_run` côte à côte laissait la
+  comparaison au lecteur, donc à personne : un cron mort se lisait comme un jeu
+  qui attend son tour. `true` / `false` / `null`, et le `null` est celui d'une
+  journalisation commencée après l'heure attendue — dire `false` là serait un
+  faux positif garanti à chaque mise en service ;
 - `mode` — `scheduled`, `manual` (le job existe mais un humain le lance) ou
   `unmanaged` (aucun job ne couvre ce jeu).
 
@@ -150,7 +156,9 @@ def _unreadable(name: str, reason: str) -> dict[str, Any]:
     }
 
 
-async def _last_scheduler_runs(conn: Any) -> dict[str, dict[str, Any]]:
+async def _last_scheduler_runs(
+    conn: Any,
+) -> tuple[dict[str, dict[str, Any]], datetime | None]:
     """Dernière exécution du planificateur par jeu, lue dans `scheduler_runs`.
 
     **Une seule requête bornée**, pas une par jeu : on lit les 200 dernières
@@ -161,7 +169,22 @@ async def _last_scheduler_runs(conn: Any) -> dict[str, dict[str, Any]]:
     sa raison. C'est l'état normal tant que ce chantier n'est pas déployé : une
     observabilité qui ferait tomber `/health` le jour de sa mise en service
     serait une contribution négative.
+
+    Second retour : **la date de la plus ancienne exécution enregistrée**, toutes
+    lignes confondues. Elle ne sert pas à afficher un âge, elle sert à savoir de
+    quoi la table est témoin. Sans elle, l'absence d'exécution avant une heure
+    donnée serait indiscernable de l'absence de journalisation à cette heure-là,
+    et `expected_run_observed` dirait « non constaté » sur un cron qui allait
+    parfaitement bien la veille de la mise en service.
     """
+    since: datetime | None = None
+    try:
+        since = (
+            await conn.execute(select(func.min(SchedulerRun.started_at)))
+        ).scalar_one_or_none()
+    except Exception as e:  # noqa: BLE001
+        logger.info("health schedule : `scheduler_runs` illisible (%s)", e)
+        return {}, None
     try:
         rows = (
             await conn.execute(
@@ -180,7 +203,7 @@ async def _last_scheduler_runs(conn: Any) -> dict[str, dict[str, Any]]:
         ).all()
     except Exception as e:  # noqa: BLE001
         logger.info("health schedule : `scheduler_runs` illisible (%s)", e)
-        return {}
+        return {}, None
     latest: dict[str, dict[str, Any]] = {}
     for dataset, job, outcome, reason, started_at, finished_at, exit_code in rows:
         if dataset in latest:
@@ -193,7 +216,62 @@ async def _last_scheduler_runs(conn: Any) -> dict[str, dict[str, Any]]:
             "finished_at": finished_at.isoformat() if finished_at else None,
             "exit_code": exit_code,
         }
-    return latest
+    return latest, _as_utc(since)
+
+
+def _as_utc(value: datetime | str | None) -> datetime | None:
+    """Une date comparable, ou `None`. Un naïf est lu comme UTC.
+
+    Postgres rend ces colonnes avec leur fuseau, SQLite les rend naïves : sans
+    cette normalisation, la comparaison lèverait `can't compare offset-naive and
+    offset-aware datetimes` en test et nulle part en production — soit le pire
+    endroit pour une différence de comportement.
+    """
+    if value is None:
+        return None
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value)
+        except ValueError:
+            return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value
+
+
+def _expected_run_observed(
+    schedule: dict[str, Any],
+    last_run: dict[str, Any] | None,
+    recording_since: datetime | None,
+) -> bool | None:
+    """Le dernier passage attendu a-t-il laissé une trace ? `None` si indécidable.
+
+    **Le rapprochement que personne ne fait à l'œil.** `last_expected_run_at` et
+    `last_run` sont servis côte à côte depuis le chantier précédent, et un
+    passage manqué n'est visible qu'en comparant les deux — ce qui suppose de
+    savoir qu'il faut le faire. Un cron mort se lit alors comme un jeu qui
+    attend son tour : c'est exactement ce qui est arrivé le 2026-09-18, où un
+    service Railway a échoué cinq fois de suite sans que rien ne le dise en
+    dehors de l'interface Railway.
+
+    Les trois valeurs sont des mesures, pas des verdicts :
+
+    - `true` — une exécution a démarré à l'heure attendue ou après ;
+    - `false` — la journalisation couvrait cette heure et n'a rien enregistré ;
+    - `null` — rien ne peut être dit : jeu sans cron, ou journalisation
+      commencée APRÈS l'heure attendue. Un `false` dans ce dernier cas serait un
+      faux positif à chaque mise en service, et une alerte qui crie le jour de
+      son installation est une alerte qu'on apprend à ignorer.
+    """
+    expected = _as_utc(schedule.get("last_expected_run_at"))
+    if expected is None:
+        return None
+    started = _as_utc((last_run or {}).get("started_at"))
+    if started is not None and started >= expected:
+        return True
+    if recording_since is None or recording_since > expected:
+        return None
+    return False
 
 
 def _with_schedule(
@@ -201,10 +279,15 @@ def _with_schedule(
     name: str,
     now: datetime,
     last_runs: dict[str, dict[str, Any]],
+    recording_since: datetime | None = None,
 ) -> dict[str, Any]:
     """Greffe le sous-bloc `schedule` sur une ligne de `freshness`."""
     schedule = dict(schedule_view(name, now))
-    schedule["last_run"] = last_runs.get(name)
+    last_run = last_runs.get(name)
+    schedule["last_run"] = last_run
+    schedule["expected_run_observed"] = _expected_run_observed(
+        schedule, last_run, recording_since
+    )
     entry["schedule"] = schedule
     return entry
 
@@ -235,9 +318,10 @@ async def _freshness() -> dict[str, Any]:
     # entier tomberait à cause d'une table d'observabilité. Une connexion à part
     # coûte un aller-retour et supprime le couplage.
     last_runs: dict[str, dict[str, Any]] = {}
+    recording_since: datetime | None = None
     try:
         async with engine.connect() as conn:
-            last_runs = await _last_scheduler_runs(conn)
+            last_runs, recording_since = await _last_scheduler_runs(conn)
     except Exception as e:  # noqa: BLE001
         logger.info("health schedule : base injoignable pour les runs (%s)", e)
 
@@ -251,11 +335,19 @@ async def _freshness() -> dict[str, Any]:
                 except Exception as e:  # noqa: BLE001
                     logger.warning("health freshness %s KO : %s", name, e)
                     out[name] = _with_schedule(
-                        _unreadable(name, "table_unreadable"), name, now, last_runs
+                        _unreadable(name, "table_unreadable"),
+                        name,
+                        now,
+                        last_runs,
+                        recording_since,
                     )
                     continue
                 out[name] = _with_schedule(
-                    _freshness_entry(name, newest, today), name, now, last_runs
+                    _freshness_entry(name, newest, today),
+                    name,
+                    now,
+                    last_runs,
+                    recording_since,
                 )
     except Exception as e:  # noqa: BLE001
         logger.warning("health freshness : base injoignable (%s)", e)

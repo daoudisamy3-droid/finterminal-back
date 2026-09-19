@@ -336,6 +336,23 @@ Les quatre CIK frères sont nommés ici et dans les limites connues de la
 décision : la donnée existe, l'API dit qu'elle existe peut-être ailleurs, elle
 ne la sert pas.
 
+> **Post-scriptum du 2026-09-19 — rouvert et tranché autrement.** L'ouverture
+> laissée en §7.3 (« c'est l'heuristique de nom qui est refusée, pas la
+> résolution ») a été instruite : `docs/phase0/cik-entite-vide.md`. La SEC
+> publie bien un lien ticker → CIK indépendant de `company_tickers.json` —
+> l'agrégat `entity_filter` du full-text, où le ticker est écrit à côté du CIK —
+> et il nomme un candidat pour **23** tickers, dont les quatre CIK frères de
+> cette section. **Mais douze de ces 23 candidats sont une autre société** :
+> `GORO` pointerait sur Gold Resource Corp, `SHOT` sur une société dont l'actif
+> vaut 31 M$ contre 218 M$. Ce qui tranche n'est donc ni le nom, ni le numéro de
+> dossier Exchange Act, ni le `8-K12B`, ni la continuité des dépôts (les trois
+> ont été mesurés et rejetés, §4 du nouveau rapport) : c'est le **recoupement
+> chiffré des faits XBRL des deux entités**, zéro contradiction tolérée.
+> Résultat : **3 substitutions** (`XOM`, `CLBK`, `DMRC`) et **531 refus
+> conservés** sur les 534 du cas C au 2026-09-19. Et la mesure qui achève le
+> débat sur le nom : les deux CIK de `XOM` **et** ceux de `NVRI` portent un
+> `entityName` identique au caractère près, or `NVRI` se contredit 116 fois.
+
 ---
 
 ## 5. Non-régression — sur 7 007 émetteurs, pas sur trois titres
@@ -403,9 +420,11 @@ Parcours complet des mesures de cette section : 282,9 s de mur pour 7 007
    Mesurer combien d'émetteurs sont exactement dans ce cas, et si les
    conventions d'échelle du 6-K posent le problème mesuré en v3, est un
    chantier à part.
-3. **Les 4 CIK frères** (§4.2) restent refusés. Si la SEC publiait un lien
-   successeur → prédécesseur exploitable, la décision serait à rouvrir : c'est
-   l'heuristique de nom qui est refusée, pas la résolution.
+3. ~~**Les 4 CIK frères** (§4.2) restent refusés.~~ **Fermé le 2026-09-19** —
+   trois d'entre eux (`XOM`, `CLBK`, `DMRC`) sont servis, le quatrième
+   (`NVRI`) reste refusé sur une contradiction chiffrée, et `CBAT` n'a aucun
+   point commun. Cf. le post-scriptum de la §4.2 et
+   `docs/phase0/cik-entite-vide.md`.
 4. **Aucun tag sectoriel de la §2 n'est réexaminé.** Si un émetteur suivi sort
    un jour avec `capex_coherence` en `capex_below_depreciation` et un seul tag
    de la §2 pour tout investissement, la question se reposera — avec, comme

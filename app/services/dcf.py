@@ -80,7 +80,9 @@ from app.services.quality_scores import (
 logger = logging.getLogger(__name__)
 
 # Version de FORME du payload, dans la clé de cache (cf. `valuation.py`).
-DCF_SHAPE_VERSION = "v1"
+# v2 : `cik_source` entre dans l'en-tête du payload — une valeur par action
+# doit nommer l'entité dont elle vient (cf. `app/services/cik_resolution.py`).
+DCF_SHAPE_VERSION = "v2"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
@@ -1239,6 +1241,10 @@ def build_cost_of_capital(
         "symbol": symbol.upper(),
         "entity_name": fundamentals.get("entity_name"),
         "cik": fundamentals.get("cik"),
+        # Provenance du CIK — cf. `app/services/cik_resolution.py`. Une valeur
+        # par action qui ne dit pas de quelle entité elle vient est
+        # inutilisable. `null` hors chemin SEC.
+        "cik_source": fundamentals.get("cik_source"),
         "taxonomy": fundamentals.get("taxonomy"),
         "currency": currency,
         "balance_sheet": "classified" if classified else "unclassified",
@@ -1439,9 +1445,10 @@ def build_dcf(
     fundamentals = fundamentals or {}
     series = qs._Series(fundamentals)
     base = {k: v for k, v in cost_block.items()
-            if k in ("symbol", "entity_name", "cik", "taxonomy", "currency",
-                     "balance_sheet", "fiscal_year", "fiscal_period_end",
-                     "shape_version", "notice", "definitions_doc")}
+            if k in ("symbol", "entity_name", "cik", "cik_source", "taxonomy",
+                     "currency", "balance_sheet", "fiscal_year",
+                     "fiscal_period_end", "shape_version", "notice",
+                     "definitions_doc")}
 
     if cost_block.get("status") == NOT_APPLICABLE:
         return {

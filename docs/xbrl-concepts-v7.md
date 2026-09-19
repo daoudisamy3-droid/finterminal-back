@@ -233,6 +233,18 @@ est **écartée sur mesure**, et pas par principe :
 **Un payload vide sans raison est le défaut à supprimer ; la raison est donc
 servie, pour les 529, et pas une résolution qui en couvrirait 4.**
 
+> **Post-scriptum du 2026-09-19.** Les points 2 et 3 tenaient : la résolution
+> par heuristique de nom reste refusée, et sur une mesure plus dure encore — les
+> deux CIK de `XOM` **comme** ceux de `NVRI` portent un `entityName` identique
+> au caractère près, or `NVRI` se contredit sur 116 faits. Le point 3, en
+> revanche, est tombé : la SEC publie bien un lien ticker → CIK indépendant de
+> `company_tickers.json` (l'agrégat `entity_filter` du full-text), et un
+> recoupement CHIFFRÉ des faits des deux entités remplace l'heuristique de nom.
+> `XOM`, `CLBK` et `DMRC` sont désormais servis, **531 des 534 tickers du cas C
+> restent en 404 `entity_without_xbrl_facts`**, et le payload porte la
+> provenance du CIK dans `cik_source`. Décision :
+> `docs/cik-entite-vide.md` ; mesures : `docs/phase0/cik-entite-vide.md`.
+
 ### La forme du refus
 
 404, corps plat, **étiquette machine distincte** :

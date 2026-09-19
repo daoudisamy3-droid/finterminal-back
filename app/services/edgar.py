@@ -35,7 +35,13 @@ from app.services.edgar_smart_money import (
     compute_smart_money_signal,
     extract_market_transactions,
 )
-from app.services import filing_alerts, governance, ownership, xbrl_facts
+from app.services import (
+    cik_resolution,
+    filing_alerts,
+    governance,
+    ownership,
+    xbrl_facts,
+)
 from app.services.rate_limiter import RateLimiter
 
 logger = logging.getLogger(__name__)
@@ -198,6 +204,158 @@ class EDGARService:
         url = f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyfacts/CIK{cik}.json"
         return await self._get(url, "companyfacts", symbol, "fundamentals")
 
+    async def get_company_facts_by_cik(self, cik: str) -> Any:
+        """Companyfacts d'un CIK qu'AUCUN ticker ne désigne dans la table SEC.
+
+        Namespace de cache distinct (`companyfacts_cik`) : la même archive est
+        cachée par symbole pour le chemin normal, et un CIK n'a pas de symbole
+        ici — c'est précisément le cas où la table n'en cite plus.
+        """
+        padded = str(cik).zfill(10)
+        url = f"{SEC_EDGAR_DATA_URL}/api/xbrl/companyfacts/CIK{padded}.json"
+        return await self._get(url, "companyfacts_cik", padded, "fundamentals")
+
+    # Version de la DÉCISION de résolution mise en cache (pas du payload).
+    # v1 : première version, cf. `app/services/cik_resolution.py`.
+    _CIK_RESOLUTION_CACHE_VERSION = "v1"
+
+    async def _annual_filers_named_by_sec(self, symbol: str) -> list[dict[str, Any]]:
+        """Agrégat `entity_filter` de l'index full-text, borné aux rapports annuels.
+
+        Un seul appel, sous `SEC_LIMITER` comme tout ce qui touche
+        `efts.sec.gov`. L'agrégat est calculé sur l'ENSEMBLE du résultat, pas
+        sur la page de dix documents : aucune pagination à faire.
+
+        Ne lève jamais. Une panne de l'index ne doit pas transformer un refus
+        nommé en 503 : le défaut de départ est un CIK vide, pas une source
+        indisponible.
+        """
+        self._ensure_enabled()
+        assert self.client is not None
+        try:
+            await self.limiter.acquire()
+            resp = await self.client.get(
+                SEC_EDGAR_SEARCH_URL,
+                params={
+                    "entityName": symbol.upper(),
+                    "forms": ",".join(cik_resolution.ANNUAL_SEARCH_FORMS),
+                },
+            )
+        except httpx.RequestError as e:
+            logger.warning("edgar entity search %s injoignable : %s", symbol, e)
+            return []
+        if resp.status_code != 200:
+            logger.warning(
+                "edgar entity search %s : HTTP %s", symbol, resp.status_code
+            )
+            return []
+        try:
+            data = resp.json()
+        except Exception:  # noqa: BLE001
+            logger.warning("edgar entity search %s : réponse non JSON", symbol)
+            return []
+        if not isinstance(data, dict):
+            return []
+        aggregations = data.get("aggregations") or {}
+        entity_filter = aggregations.get("entity_filter") or {}
+        return list(entity_filter.get("buckets") or [])
+
+    async def resolve_reporting_cik(
+        self, symbol: str, mapped_facts: dict[str, Any] | None
+    ) -> dict[str, Any] | None:
+        """Le CIK qui publie réellement les comptes de ce ticker, ou `None`.
+
+        Appelée UNIQUEMENT quand le CIK de `company_tickers.json` ne rend
+        aucune série annuelle. Règle, mesures et refus : `cik_resolution`.
+
+        La décision est cachée, **positive comme négative** : sans le cache du
+        négatif, chaque appel sur l'un des 531 tickers qui restent en 404
+        repaierait l'appel à l'index full-text. `None` n'étant pas stockable
+        (il se confond avec l'absence d'entrée), c'est un dict portant
+        `substituted` qui est écrit.
+
+        **Le CIK de la table entre dans la clé**, et c'est le point à ne pas
+        simplifier : la décision est prise CONTRE ce CIK-là, et c'est
+        précisément lui qui bouge dans ce défaut — `XOM` a changé d'entité en
+        2025. Une clé par symbole seul servirait pendant 7 jours une
+        substitution justifiée contre un CIK qui n'est plus celui du ticker.
+        Même raison que l'identifiant SDMX complet dans les clés BCE :
+        l'invalidation est portée par la clé, pas par le TTL.
+        """
+        cache_key = Cache.build_key(
+            "edgar",
+            "cik_resolution",
+            symbol.upper(),
+            str((mapped_facts or {}).get("cik") or "").zfill(10),
+            self._CIK_RESOLUTION_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if isinstance(cached, dict):
+            return cached if cached.get("substituted") else None
+
+        decision = await self._resolve_reporting_cik_uncached(symbol, mapped_facts)
+        await self.cache.set(
+            cache_key,
+            decision if decision is not None else {"substituted": False},
+            CACHE_TTL["fundamentals"],
+        )
+        return decision
+
+    async def _resolve_reporting_cik_uncached(
+        self, symbol: str, mapped_facts: dict[str, Any] | None
+    ) -> dict[str, Any] | None:
+        mapped_cik = str((mapped_facts or {}).get("cik") or "").zfill(10)
+        buckets = await self._annual_filers_named_by_sec(symbol)
+        candidates = cik_resolution.candidates_from_entity_filter(
+            buckets, symbol, mapped_cik
+        )
+        if not candidates:
+            return None
+
+        mapped_index = cik_resolution.latest_fact_index(mapped_facts)
+        accepted: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for candidate in candidates[: cik_resolution.MAX_CANDIDATES]:
+            try:
+                facts = await self.get_company_facts_by_cik(candidate["cik"])
+            except (TickerNotFoundError, DataIncompleteError):
+                continue
+            except SourceUnavailableError as e:
+                logger.warning(
+                    "edgar companyfacts CIK%s indisponible : %s", candidate["cik"], e
+                )
+                continue
+            evidence = cik_resolution.crosscheck(
+                mapped_index, cik_resolution.latest_fact_index(facts)
+            )
+            if not evidence["passes"]:
+                continue
+            parsed = xbrl_facts.extract_fundamentals(facts)
+            if parsed["coverage"]["concepts_with_data"] == 0:
+                continue
+            candidate = {**candidate, "entity_name": parsed.get("entity_name")}
+            accepted.append((candidate, evidence))
+
+        # Deux candidats défendables, c'est une ambiguïté, pas un choix : on ne
+        # départage pas deux jeux de comptes qui se valent.
+        if len(accepted) != 1:
+            if len(accepted) > 1:
+                logger.warning(
+                    "edgar résolution %s ambiguë : %s CIK défendables",
+                    symbol,
+                    len(accepted),
+                )
+            return None
+
+        candidate, evidence = accepted[0]
+        return cik_resolution.provenance_substituted(
+            candidate,
+            mapped_cik,
+            (mapped_facts or {}).get("entityName"),
+            xbrl_facts.forms_present(mapped_facts),
+            evidence,
+            len(candidates),
+        )
+
     # Version de FORME du payload fundamentals_long. v1 = passage du XBRL brut
     # (3,5 Mo servis tels quels) aux séries annuelles parsées.
     #
@@ -244,7 +402,16 @@ class EDGARService:
     #   `/dcf`, `/quality` et `/valuation-bands` lisent ce payload ;
     # - `accounts_payable` entre dans `CONCEPTS` : la ressource du besoin en
     #   fonds de roulement, en face des deux emplois déjà servis.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v7"
+    #
+    # v8 : le CIK servi peut ne plus être celui de `company_tickers.json`, et le
+    # payload porte désormais `cik_source` — d'où vient le CIK et comment il a
+    # été retenu. La forme change pour TOUS les émetteurs (un bloc de plus) et
+    # le contenu change pour ceux que la table faisait pointer sur une entité
+    # vide : `XOM` passait d'un 404 à vingt exercices. Sans bump, un ticker
+    # déjà chaud aurait servi pendant 7 jours un payload sans provenance — un
+    # chiffre qui ne dit pas de quelle entité il vient. Règle et mesures :
+    # `app/services/cik_resolution.py` et `docs/cik-entite-vide.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v8"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.
@@ -262,11 +429,14 @@ class EDGARService:
            `out_of_coverage`.
         3. Après le parse : la taxonomie est là mais AUCUN concept n'a de
            série, parce que le CIK résolu n'est pas celui qui publie les
-           comptes (`XOM` → CIK 2115436, dix-neuf ans sous le 34088). →
-           `entity_without_xbrl_facts`, une étiquette distincte parce que la
-           SEC couvre parfaitement ce titre.
+           comptes (`XOM` → CIK 2115436, vingt exercices sous le 34088). On
+           cherche alors le CIK déclarant (`resolve_reporting_cik`) ; sans
+           candidat défendable, `entity_without_xbrl_facts`, une étiquette
+           distincte parce que la SEC couvre parfaitement ce titre.
 
         Le payload parsé est caché à part : ~30 Ko contre 3,5 Mo pour le brut.
+        **Il porte toujours `cik_source`** : d'où vient le CIK servi, et, quand
+        il n'est pas celui de la table, ce qui a permis de le retenir.
         """
         # Le cache parsé est consulté AVANT le brut. L'inverse obligeait à
         # désérialiser les companyfacts complets — jusqu'à 7,5 Mo sur JPM —
@@ -315,17 +485,36 @@ class EDGARService:
         # servaient un payload vide, `currency: null`, qui se lit comme
         # « société sans données » — l'affirmation la plus fausse des trois.
         #
-        # 529 tickers de la table sur 10 422 étaient dans ce cas au 2026-09-18,
-        # dont 469 passent la regex US. Le critère est le PAYLOAD, pas une
-        # liste : aucune série, donc rien à servir. Et il est déterministe —
-        # aucune heuristique de nom, aucun appel réseau de plus.
+        # 534 tickers de la table sur 10 438 étaient dans ce cas au 2026-09-19,
+        # dont 474 passent la regex US. Le critère est le PAYLOAD, pas une
+        # liste : aucune série, donc rien à servir.
+        #
+        # Depuis, la gate ne refuse plus AVANT d'avoir cherché le CIK qui
+        # publie réellement les comptes. La règle est dans
+        # `app/services/cik_resolution.py` : l'index full-text de la SEC nomme
+        # les CIK qu'elle attache au ticker exact ET qui déposent un rapport
+        # annuel, puis les faits XBRL des deux entités doivent s'accorder sans
+        # AUCUNE contradiction. Mesuré sur les 987 tickers des cas B et C :
+        # 23 candidats nommés, **3 retenus** (`XOM`, `CLBK`, `DMRC`), 20
+        # refusés — dont sept où le candidat est démontrablement une autre
+        # société (`GORO`, `OP`, `HYAC`, `BRKH`, `SHOT`…). Le refus nommé reste
+        # donc la sortie de 531 tickers sur 534.
         if parsed["coverage"]["concepts_with_data"] == 0:
-            raise EntityWithoutXBRLFactsError(
-                symbol.upper(),
-                parsed.get("cik") or await self.get_cik(symbol),
-                parsed.get("entity_name"),
-                parsed.get("taxonomy"),
-                xbrl_facts.forms_present(facts),
+            resolution = await self.resolve_reporting_cik(symbol, facts)
+            if resolution is None:
+                raise EntityWithoutXBRLFactsError(
+                    symbol.upper(),
+                    parsed.get("cik") or await self.get_cik(symbol),
+                    parsed.get("entity_name"),
+                    parsed.get("taxonomy"),
+                    xbrl_facts.forms_present(facts),
+                )
+            facts = await self.get_company_facts_by_cik(resolution["cik"])
+            parsed = xbrl_facts.extract_fundamentals(facts)
+            parsed["cik_source"] = resolution
+        else:
+            parsed["cik_source"] = cik_resolution.provenance_from_table(
+                parsed.get("cik"), parsed.get("entity_name")
             )
 
         await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])

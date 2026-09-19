@@ -112,9 +112,16 @@ class EntityWithoutXBRLFactsError(OutOfCoverageError):
 
     Servir un payload vide dans ce cas se lit comme « société sans données » —
     une affirmation fausse, et la pire des trois sorties possibles (la bonne
-    donnée, un refus nommé, un vide muet). Mesuré sur l'univers au 2026-09-18 :
-    **529 des 10 422 tickers** de la table sortaient ainsi, dont 469 passent la
+    donnée, un refus nommé, un vide muet). Mesuré sur l'univers au 2026-09-19 :
+    **534 des 10 438 tickers** de la table sortaient ainsi, dont 474 passent la
     regex US et atteignaient donc réellement les endpoints.
+
+    **Ce refus n'est plus la première réponse, il est la dernière.** Depuis
+    `app/services/cik_resolution.py`, le service cherche d'abord le CIK qui
+    publie réellement les comptes, et ne lève qu'à défaut de candidat
+    défendable : mesuré, 3 tickers sur 534 sont servis (`XOM`, `CLBK`, `DMRC`)
+    et **531 sortent toujours ici**. Le message le dit — un refus qui tairait
+    la recherche laisserait croire qu'elle n'a pas été faite.
 
     Sous-classe d'`OutOfCoverageError` pour une raison précise : toutes les
     routes adossées à EDGAR laissent DÉJÀ passer cette famille sans l'attraper
@@ -157,5 +164,11 @@ class EntityWithoutXBRLFactsError(OutOfCoverageError):
             "(holding, entité de financement, entité successeur) et la table "
             "de correspondance de la SEC n'en cite qu'un. Ce n'est PAS une "
             "absence de couverture SEC : les exercices existent peut-être sous "
-            "un autre CIK, que rien dans les companyfacts ne désigne.",
+            "un autre CIK, que rien dans les companyfacts ne désigne. Cet "
+            "autre CIK a été CHERCHÉ — index d'entités du full-text SEC borné "
+            "aux rapports annuels, puis recoupement chiffré des faits XBRL des "
+            "deux entités — et aucun candidat ne s'accorde avec les comptes de "
+            "ce CIK sans contradiction. Un candidat rapproché par ressemblance "
+            "de nom servirait les comptes d'une autre société sous ce ticker : "
+            "on refuse à la place (docs/cik-entite-vide.md).",
         )

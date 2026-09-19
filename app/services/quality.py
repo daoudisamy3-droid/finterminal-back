@@ -36,7 +36,11 @@ logger = logging.getLogger(__name__)
 # Version de FORME du payload `/quality`, dans la clé de cache. Toute
 # évolution de forme OU de contenu servi (formule, borne, garde) la bumpe :
 # sans ça, un ticker déjà chaud servirait l'ancien calcul pendant tout le TTL.
-QUALITY_CACHE_VERSION = "v1"
+# v2 : `cik_source` entre dans le payload — le CIK servi peut ne plus être
+# celui de `company_tickers.json` (cf. `app/services/cik_resolution.py`), et un
+# score qui ne nomme pas son entité est inutilisable. La forme change pour tous
+# les émetteurs, le contenu pour les trois tickers substitués.
+QUALITY_CACHE_VERSION = "v2"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"

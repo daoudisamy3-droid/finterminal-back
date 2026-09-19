@@ -215,8 +215,15 @@ def register(server: FastMCP) -> None:
 
         UN TICKER PEUT TOMBER SUR UNE ENTITÉ MUETTE : `company_tickers.json`
         ne donne qu'un CIK par ticker et une société peut en avoir plusieurs.
-        Le refus est alors 404 `entity_without_xbrl_facts`, avec le CIK
-        nommé — jamais un payload vide qui se lirait « société sans données ».
+        Le CIK qui publie les comptes est alors cherché, et il n'est retenu
+        que si l'index d'entités de la SEC lui attache le ticker EXACT et que
+        les faits XBRL des deux entités ne se contredisent sur AUCUN de leurs
+        points communs (mesuré : 3 tickers sur 534 le sont, `XOM` en fait
+        partie). LIRE `cik_source` : il dit toujours d'où vient le CIK servi,
+        et, en cas de substitution, ce qui l'a prouvée. Sans candidat
+        défendable, le refus est 404 `entity_without_xbrl_facts` avec le CIK
+        nommé — jamais un payload vide qui se lirait « société sans données »,
+        jamais les comptes d'une société rapprochée par son nom.
 
         Taxonomies `us-gaap` ET `ifrs-full` (émetteurs 20-F / 40-F : RIO,
         SAP, Toyota…). LES MONTANTS SONT DANS LA DEVISE DE PUBLICATION de
@@ -247,8 +254,9 @@ def register(server: FastMCP) -> None:
 
         DEUX REFUS, ET ILS NE SE CONFONDENT PAS. Chemin SEC : un émetteur qui
         ne dépose ni en `us-gaap` ni en `ifrs-full` (fonds, SPAC) sort en 404
-        avec sa propre raison, et un ticker qui tombe sur une entité muette en
-        404 `entity_without_xbrl_facts` avec le CIK nommé. Chemin yfinance :
+        avec sa propre raison, et un ticker qui tombe sur une entité muette
+        SANS CIK déclarant défendable en 404 `entity_without_xbrl_facts` avec
+        le CIK nommé. Chemin yfinance :
         une cotation dont la source ne sert AUCUN état sort en 404 « ticker
         introuvable » — jamais un payload de 37 séries vides.
         """

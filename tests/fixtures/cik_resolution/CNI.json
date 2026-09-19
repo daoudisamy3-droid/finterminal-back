@@ -1,0 +1,40 @@
+{
+ "source": "SEC companyfacts bulk + efts.sec.gov entity_filter",
+ "archive": "companyfacts.zip",
+ "extracted_at": "2026-09-19T10:28:48+00:00",
+ "symbol": "CNI",
+ "decision": "refused_no_candidate",
+ "mapped_cik": "0000016868",
+ "entity_search_buckets": [
+  {
+   "key": "CANADIAN NATIONAL RAILWAY CO  (CNI)  (CIK 0000016868)",
+   "doc_count": 26
+  }
+ ],
+ "mapped_facts": {
+  "cik": 16868,
+  "entityName": "CANADIAN NATIONAL RAILWAY CO",
+  "facts": {
+   "us-gaap": {
+    "AccountsPayableAndAccruedLiabilitiesCurrent": {
+     "label": "Accounts Payable and Accrued Liabilities, Current",
+     "units": {
+      "CAD": [
+       {
+        "end": "2009-12-31",
+        "val": 1167000000,
+        "accn": "0000016868-11-000011",
+        "fy": 2010,
+        "fp": "FY",
+        "form": "6-K",
+        "filed": "2011-02-09",
+        "frame": "CY2009Q4I"
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "candidate_facts": {}
+}

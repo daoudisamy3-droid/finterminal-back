@@ -360,12 +360,29 @@ bornes.
 
 ## 11. CE QUI RESTE OUVERT
 
-1. **`universe` est le facteur limitant, pas la CVM.** 180 des 512 lignes CVM
-   n'ont **aucune** ligne d'univers, et `docs/phase0/cvm-bresil.md` §6.4 nomme 96
-   déposants cotés absents. Un `refresh_universe` à jour porterait la couverture
-   de 251 à ~347 émetteurs **sans une ligne de code de plus** : la jointure porte
-   sur le symbole. Au moment de la prise finale, `universe.snapshot_date` était
-   encore au 2026-09-13 et le rafraîchissement annoncé n'avait pas écrit.
+1. **`universe` est le facteur limitant, pas la CVM** — mais le remède annoncé
+   n'en est pas un. 180 des 512 lignes CVM n'ont **aucune** ligne d'univers.
+   `docs/phase0/cvm-bresil.md` §6.4 en déduisait qu'un `refresh_universe` à jour
+   porterait la couverture de 251 à ~347 émetteurs « sans une ligne de code de
+   plus ». **Ce refresh a été exécuté le 2026-09-19 et ne l'a pas fait** : 17
+   lignes insérées sur tout l'univers, **zéro au Brésil** (1 233 avant, 1 233
+   après ; BVMF 1 394 dans les deux cas). Le `snapshot_date` au 2026-09-13 lu à
+   la prise finale est la valeur POSTÉRIEURE au refresh, pas une écriture en
+   retard.
+
+   La mesure a séparé deux défauts que cette déduction confondait
+   (`docs/backlog.md` entrée 3) : **60 lignes BVMF sont présentes mais cachées
+   par un `delisted` faux** — `AZUL4.SA` est en base, marquée radiée, et Azul
+   cote (`include_delisted=true` rend 1 454 lignes contre 1 394) — tandis que
+   `AMER3`, `ALOS3`, `BHIA3` et `AURE3` sont **vraiment absentes de l'amont**
+   (0 occurrence dans `SAO.csv` de FinanceDatabase, 1 455 lignes vérifiées).
+   Aucun refresh ne touche ni l'un ni l'autre : le drapeau vient de la source,
+   où il est faux, et les absentes n'y sont pas.
+
+   **Le levier réel est l'API B3**, déjà mesurée par le chantier CVM (557
+   émetteurs concordants, codes de négociation + CNPJ + `codeCVM` en une seule
+   réponse) : elle répond aux deux moitiés. Sa fragilité est nommée en
+   `docs/cvm-bresil.md` §5.3.
 2. **La requête d'items ne retrouve pas son index**, et le levier est un index
    trigram sur `universe.name`, créé à la main — même réserve que
    `docs/screener-couverture-et-places.md` §5 point 3. Pire cas mesuré : `q=bank`

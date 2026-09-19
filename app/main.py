@@ -13,7 +13,12 @@ from fastapi.responses import JSONResponse
 from app import config
 from app.cache import Cache
 from app.db.database import close_db, init_db
-from app.exceptions import EntityWithoutXBRLFactsError, OutOfCoverageError
+from app.exceptions import (
+    EntityWithoutXBRLFactsError,
+    OutOfCoverageError,
+    SourceUnavailableError,
+    TickerNotFoundError,
+)
 from app.mcp_server import attach as attach_mcp
 from app.oauth_wiring import attach_oauth
 from app.mcp_server import running as mcp_running
@@ -28,6 +33,12 @@ from app.routes.markets import router as markets_router
 from app.routes.oauth_consent import router as oauth_consent_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.screener import router as screener_router
+# `SOURCES_UNAVAILABLE_DETAIL` est PARTAGÉ avec `_route`, pas recopié : deux
+# définitions du même message finiraient par diverger, et deux routes qui
+# répondent différemment à la même panne est précisément le défaut que les
+# handlers ci-dessous corrigent. Il était privé (`_SOURCES_UNAVAILABLE_DETAIL`)
+# jusqu'à ce qu'un second lecteur en ait besoin.
+from app.routes.ticker import SOURCES_UNAVAILABLE_DETAIL
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
 from app.services.cftc import CftcClient
@@ -269,6 +280,77 @@ async def entity_without_xbrl_facts_handler(
         content=ErrorResponse(
             error="entity_without_xbrl_facts", detail=exc.detail, symbol=exc.symbol
         ).model_dump(),
+    )
+
+
+@app.exception_handler(TickerNotFoundError)
+async def ticker_not_found_handler(
+    request: Request, exc: TickerNotFoundError
+) -> JSONResponse:
+    """Le filet des routes qui n'appellent PAS `_route`, et il y en avait trois.
+
+    Mesuré en production le 2026-09-19 : `/shareholder-returns`,
+    `/valuation-bands` et `/relative-valuation` rendaient **HTTP 500
+    `Internal Server Error`** en texte brut sur `OZK`, `SJT` et `IBN`, quand
+    les quatre autres familles du même payload rendaient un 404 propre. Ces
+    trois routes appellent `relative_value` directement au lieu de passer par
+    `_route`, qui est le seul endroit où `TickerNotFoundError` était traduite —
+    donc l'exception remontait nue jusqu'à Starlette.
+
+    Le défaut portait sur les **1 251 tickers à regex US** dont le CIK est
+    absent de l'archive bulk (mesure : `docs/phase0/tickers-sans-donnee.md`),
+    et il viole deux règles du dépôt à la fois : « jamais de 500 » et
+    « corps plat ».
+
+    **Ce handler ne crée AUCUN contrat nouveau, et c'est la moitié de la
+    décision.** Il reproduit au caractère près ce que `_route` sert déjà :
+    statut 404, `detail` nu, **aucun champ `error`** — le contrat que la
+    doctrine documente pour « ticker introuvable chez toutes les sources », et
+    qui le distingue de `out_of_coverage` et de `entity_without_xbrl_facts`.
+    Ajouter une étiquette ici ferait répondre deux routes différemment sur le
+    même ticker, ce qui est exactement le défaut qu'on corrige.
+
+    Global plutôt que trois `try/except` : une route future qui appellerait un
+    service sans passer par `_route` serait couverte sans que personne ait à y
+    penser. `_route` continue de lever sa propre `HTTPException`, donc les
+    familles routées ne passent pas ici et ne changent pas d'un octet.
+
+    Le symbole est lu dans le chemin : `TickerNotFoundError` ne le porte pas,
+    et l'inventer à partir du message serait moins fiable que de le lire là où
+    FastAPI l'a déjà décodé.
+    """
+    raw = request.path_params.get("symbol")
+    symbol = str(raw).upper() if raw else ""
+    detail = f"Ticker {symbol} introuvable" if symbol else "Ticker introuvable"
+    return JSONResponse(status_code=404, content={"detail": detail})
+
+
+@app.exception_handler(SourceUnavailableError)
+async def source_unavailable_handler(
+    request: Request, exc: SourceUnavailableError
+) -> JSONResponse:
+    """Même filet, même raison, autre statut — et le motif reste au serveur.
+
+    Le trou structurel qui laissait fuir `TickerNotFoundError` laisse fuir
+    celle-ci par le même chemin : une route qui n'appelle pas `_route` n'a
+    personne pour la traduire. 503 et pas 404, comme `_route` : une source en
+    panne est passagère, et le front a raison de retenter.
+
+    `exc.reason` agrège les messages bruts des sources — noms de classes,
+    conseils d'edgartools, fragments de traceback. Il part au **log serveur**
+    et s'arrête là ; le client reçoit le message stable que servent déjà les
+    familles routées. C'est la règle de la clé partagée appliquée aux erreurs :
+    ce qui aide à diagnostiquer n'a pas à être publié.
+    """
+    symbol = request.path_params.get("symbol") or "?"
+    logger.warning(
+        "Source indisponible hors _route sur %s (%s) : %s",
+        symbol,
+        request.url.path,
+        exc.reason,
+    )
+    return JSONResponse(
+        status_code=503, content={"detail": SOURCES_UNAVAILABLE_DETAIL}
     )
 
 

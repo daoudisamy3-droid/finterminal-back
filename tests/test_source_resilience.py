@@ -935,3 +935,180 @@ def test_the_freshness_block_degrades_instead_of_failing_the_healthcheck():
         assert entry["stale"] is None
         assert entry["unavailable_reason"] == "database_unreachable"
         assert entry["max_age_days"] == config.FRESHNESS_MAX_AGE_DAYS[name]
+
+
+# ---------------------------------------------------------------------------
+# L'âge servi est celui de la tranche la plus VIEILLE
+#
+# `universe` vient de 85 CSV amont dont les dates de dernier commit s'étalent,
+# mesuré le 2026-09-20, de 7 jours (`NYQ`, `NMS`) à 110 jours (`BTS`, `NAE`,
+# `OBB`, `OEM`, `OQX`). `max(snapshot_date)` annonçait 7 jours pour tout
+# l'univers : la tranche brésilienne `SAO.csv` (49 jours réels) était donnée
+# 42 jours trop jeune, sous un champ que l'API sert et que le front affiche.
+# ---------------------------------------------------------------------------
+
+
+def _freshness_sur_deux_tranches(vieille: int, recente: int) -> dict[str, Any]:
+    """Un univers bâti de deux fichiers amont d'âges différents."""
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, Universe
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            # Une seule ligne sur la tranche vieille, deux sur la récente :
+            # le poids ne doit RIEN changer au verdict.
+            await conn.execute(
+                insert(Universe).values(
+                    [
+                        {
+                            "symbol": "BTS1",
+                            "name": "tranche abandonnee",
+                            "snapshot_date": date.today() - timedelta(days=vieille),
+                            "snapshot_date_source": "github_commit",
+                        },
+                        {
+                            "symbol": "NYQ1",
+                            "name": "tranche vivante",
+                            "snapshot_date": date.today() - timedelta(days=recente),
+                            "snapshot_date_source": "github_commit",
+                        },
+                        {
+                            "symbol": "NYQ2",
+                            "name": "tranche vivante",
+                            "snapshot_date": date.today() - timedelta(days=recente),
+                            "snapshot_date_source": "github_commit",
+                        },
+                    ]
+                )
+            )
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    return run(scenario())
+
+
+def test_l_age_servi_ne_rajeunit_JAMAIS_la_tranche_la_plus_vieille():
+    """Le verrou du défaut, avec les deux âges mesurés le 2026-09-20."""
+    payload = _freshness_sur_deux_tranches(vieille=49, recente=7)
+    univers = payload["universe"]
+
+    # Avant ce chantier : 7. C'est très exactement le défaut.
+    assert univers["age_days"] == 49
+    assert univers["snapshot_date"] == (date.today() - timedelta(days=49)).isoformat()
+    # 42 jours, l'écart mesuré sur `SAO.csv`.
+    assert univers["age_days"] - 7 == 42
+
+
+def test_le_sous_bloc_slices_porte_les_DEUX_ages_et_leur_poids():
+    """Additif : un consommateur qui l'ignore n'est pas cassé, celui qui le lit
+    voit que l'univers a plusieurs âges — ce qu'un champ unique ne peut pas dire."""
+    payload = _freshness_sur_deux_tranches(vieille=49, recente=7)
+    slices = payload["universe"]["slices"]
+
+    assert slices["distinct_dates"] == 2
+    assert slices["rows_total"] == 3
+    assert slices["oldest"]["age_days"] == 49
+    assert slices["oldest"]["rows"] == 1
+    assert slices["newest"]["age_days"] == 7
+    assert slices["newest"]["rows"] == 2
+    # La ligne globale et la plus vieille tranche disent la MÊME chose.
+    assert payload["universe"]["age_days"] == slices["oldest"]["age_days"]
+
+
+def test_slices_compte_les_lignes_qui_JUSTIFIENT_le_verdict_de_peremption():
+    """`stale` sans le poids serait un verdict ; avec, c'est une mesure.
+
+    Mesuré en production : 7 lignes sur 112 688 dépassent le seuil de 100
+    jours, et ce sont cinq fichiers amont qui n'ont qu'un seul commit dans
+    toute leur histoire — un âge que nul `refresh_universe` ne fera baisser.
+    """
+    payload = _freshness_sur_deux_tranches(vieille=110, recente=7)
+    univers = payload["universe"]
+
+    assert univers["max_age_days"] == 100
+    assert univers["stale"] is True
+    assert univers["slices"]["rows_over_threshold"] == 1
+    assert univers["slices"]["rows_total"] == 3
+    # Le poids est servi À CÔTÉ du verdict, jamais à sa place.
+    assert univers["slices"]["newest"]["age_days"] == 7
+
+
+def test_les_jeux_mono_fichier_gardent_la_regle_du_plus_RECENT():
+    """Le basculement `min` est réservé aux jeux bâtis de plusieurs fichiers.
+
+    Les cinq autres viennent d'une ingestion unique, datée d'un seul tenant :
+    les y basculer n'apporterait rien qu'une requête différente.
+    """
+    import app.routes.health as health_module
+
+    assert health_module._FRESHNESS_OLDEST_SLICE_WINS == frozenset({"universe"})
+    assert set(health_module._FRESHNESS_OLDEST_SLICE_WINS) <= set(
+        health_module._FRESHNESS_SOURCES
+    )
+
+
+def test_read_snapshot_est_DETERMINISTE_et_sert_la_tranche_la_plus_vieille():
+    """Le `limit(1)` sans `order_by` rendait une ligne arbitraire.
+
+    Invisible tant que les 112 688 lignes partageaient une date ; non
+    déterministe dès qu'elles ne la partagent plus. Le screener sert cette
+    date sous « Univers arrêté au… ».
+    """
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.db.models import Base, Universe
+    from app.models.universe import read_snapshot
+
+    vieille = date(2026, 8, 2)
+    recente = date(2026, 9, 13)
+
+    async def scenario() -> list[tuple[Any, Any]]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(
+                insert(Universe).values(
+                    [
+                        {
+                            "symbol": "NYQ1",
+                            "snapshot_date": recente,
+                            "snapshot_date_source": "github_commit",
+                        },
+                        {
+                            "symbol": "SAO1",
+                            "snapshot_date": vieille,
+                            "snapshot_date_source": "github_commit",
+                        },
+                        {
+                            "symbol": "AAA1",
+                            "snapshot_date": recente,
+                            "snapshot_date_source": "github_commit",
+                        },
+                    ]
+                )
+            )
+        maker = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            out = []
+            for _ in range(3):
+                async with maker() as session:
+                    out.append(await read_snapshot(session))
+            return out
+        finally:
+            await engine.dispose()
+
+    lectures = run(scenario())
+    assert lectures == [(vieille, "github_commit")] * 3, (
+        "la date servie doit être stable d'un appel à l'autre ET la plus vieille"
+    )

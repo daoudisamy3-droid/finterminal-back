@@ -143,10 +143,38 @@ LIST_COLUMNS = (
 
 
 async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
-    """Date du snapshot en base et son origine (None si l'univers est vide)."""
+    """Date du snapshot en base et son origine (None si l'univers est vide).
+
+    **La ligne la plus ANCIENNE, pas une ligne au hasard.** Ce `limit(1)` était
+    sans `order_by` : il rendait la date d'une ligne arbitraire, ce qui ne se
+    voyait pas tant que les 112 688 lignes partageaient la même date. Depuis
+    que `refresh_universe` date chaque ligne par son fichier amont
+    (`resolve_file_snapshots`), elles ne la partagent plus — mesuré au
+    2026-09-20, **5 dates distinctes de 7 à 110 jours d'âge**. Sans tri, le
+    screener aurait servi une date qui change d'un appel à l'autre selon le
+    plan choisi par Postgres : un défaut non déterministe, donc le plus cher à
+    diagnostiquer.
+
+    **La plus ancienne, pour la même raison qu'au bloc `freshness` de
+    `/health`** : une date servie sous le libellé « Univers arrêté au… » ne doit
+    annoncer aucune tranche plus jeune qu'elle n'est. `max` aurait daté la
+    tranche brésilienne du screener au 2026-09-13 quand `SAO.csv` n'a pas bougé
+    depuis le 2026-08-02.
+
+    Le raffinement laissé ouvert : dater le jeu de résultats RÉELLEMENT servi
+    plutôt que l'univers entier. Il demande de toucher la requête du screener,
+    hors du périmètre de ce chantier.
+    """
     row = (
         await session.execute(
-            select(Universe.snapshot_date, Universe.snapshot_date_source).limit(1)
+            select(Universe.snapshot_date, Universe.snapshot_date_source)
+            # `symbol` ne départage que les ex æquo de date, pour que la
+            # SOURCE rendue soit stable elle aussi. Pas `SYMBOL_ORDER` ici :
+            # son `COLLATE "C"` existe pour rendre un curseur de pagination
+            # reproductible d'une base à l'autre, et SQLite — sur lequel
+            # tournent les tests — ne connaît pas cette collation.
+            .order_by(Universe.snapshot_date.asc(), Universe.symbol.asc())
+            .limit(1)
         )
     ).first()
     return (row[0], row[1]) if row else (None, None)

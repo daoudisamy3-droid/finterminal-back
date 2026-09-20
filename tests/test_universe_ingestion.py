@@ -155,3 +155,227 @@ def test_upsert_est_un_on_conflict_do_update_sur_symbol(frame):
         if column.name == "symbol":
             continue
         assert f"{column.name} = excluded.{column.name}" in sql
+
+
+# ---------------------------------------------------------------------------
+# L'âge servi est celui de la donnée servie, pas celui du dossier
+#
+# Mesuré le 2026-09-20 : les 85 CSV amont s'étalent de 7 à 110 jours d'âge, et
+# `refresh_universe` posait la date du DOSSIER sur les 85. `SAO.csv` (tranche
+# brésilienne, servie par le screener depuis la PR #136) n'avait pas bougé
+# depuis le 2026-08-02 et était annoncée au 2026-09-13 : 42 jours trop jeune.
+# ---------------------------------------------------------------------------
+
+DOSSIER = date(2026, 9, 13)
+VIEUX = date(2026, 8, 2)
+
+
+def _deux_fichiers(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Coupe la fixture en deux « fichiers amont » aux symboles disjoints."""
+    milieu = len(frame) // 2
+    recent = frame.iloc[:milieu].copy()
+    ancien = frame.iloc[milieu:].copy()
+    return recent, ancien
+
+
+def test_chaque_ligne_porte_la_date_de_SON_fichier_amont(frame):
+    """Le verrou du défaut : deux fichiers d'âges différents, deux dates."""
+    recent, ancien = _deux_fichiers(frame)
+    rows, _ = build_rows(
+        [("NYQ.csv", recent), ("SAO.csv", ancien)],
+        DOSSIER,
+        SNAPSHOT_SOURCE_COMMIT,
+        {"NYQ.csv": DOSSIER, "SAO.csv": VIEUX},
+    )
+    par_symbole = {r["symbol"]: r["snapshot_date"] for r in rows}
+    symboles_recents = {s for s in recent["symbol"] if isinstance(s, str) and s}
+    symboles_anciens = {s for s in ancien["symbol"] if isinstance(s, str) and s}
+
+    assert symboles_anciens, "la fixture doit porter des lignes du second fichier"
+    assert all(par_symbole[s] == DOSSIER for s in symboles_recents if s in par_symbole)
+    assert all(par_symbole[s] == VIEUX for s in symboles_anciens if s in par_symbole)
+
+
+def test_la_tranche_ancienne_n_est_JAMAIS_rajeunie_par_la_date_du_dossier(frame):
+    """Le défaut mesuré, formulé comme une interdiction.
+
+    Avant ce chantier, les deux fichiers sortaient à `DOSSIER` : la tranche du
+    2026-08-02 était annoncée 42 jours trop jeune. Aucune ligne ne doit porter
+    une date POSTÉRIEURE à celle du commit de son propre fichier.
+    """
+    recent, ancien = _deux_fichiers(frame)
+    rows, _ = build_rows(
+        [("NYQ.csv", recent), ("SAO.csv", ancien)],
+        DOSSIER,
+        SNAPSHOT_SOURCE_COMMIT,
+        {"NYQ.csv": DOSSIER, "SAO.csv": VIEUX},
+    )
+    dates = {r["snapshot_date"] for r in rows}
+    assert dates == {DOSSIER, VIEUX}, "les deux âges doivent survivre à l'ingestion"
+    assert min(dates) == VIEUX
+    # 42 jours, le chiffre exact du défaut.
+    assert (DOSSIER - VIEUX).days == 42
+
+
+def test_un_fichier_sans_date_individuelle_retombe_sur_celle_du_dossier(frame):
+    """Le repli est l'ANCIEN comportement, donc jamais une régression."""
+    recent, ancien = _deux_fichiers(frame)
+    rows, _ = build_rows(
+        [("NYQ.csv", recent), ("SAO.csv", ancien)],
+        DOSSIER,
+        SNAPSHOT_SOURCE_COMMIT,
+        {"SAO.csv": VIEUX},  # NYQ.csv absent de la table
+    )
+    par_fichier = {r["symbol"]: r["snapshot_date"] for r in rows}
+    symboles_recents = {s for s in recent["symbol"] if isinstance(s, str) and s}
+    assert all(par_fichier[s] == DOSSIER for s in symboles_recents if s in par_fichier)
+
+
+def test_sans_table_de_dates_le_comportement_est_celui_d_avant(frame):
+    """`file_snapshots=None` doit rendre exactement l'ancien résultat."""
+    avant, _ = build_rows([("f.csv", frame)], SNAPSHOT, SNAPSHOT_SOURCE_COMMIT)
+    apres, _ = build_rows([("f.csv", frame)], SNAPSHOT, SNAPSHOT_SOURCE_COMMIT, None)
+    assert avant == apres
+    assert {r["snapshot_date"] for r in apres} == {SNAPSHOT}
+
+
+# ---------------------------------------------------------------------------
+# `resolve_file_snapshots` — la forme est dictée par le quota MESURÉ
+#
+# API GitHub anonyme : 60 req/h (mesuré le 2026-09-20 sur `/rate_limit`). Un
+# appel par fichier en coûterait 85, donc au-dessus du quota. La marche
+# descendante dans le journal du dossier en coûte 21 pour les mêmes 85 dates.
+# ---------------------------------------------------------------------------
+
+
+class _FakeResponse:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def json(self):
+        return self._payload
+
+
+class _FakeGitHub:
+    """Un dépôt amont en dur : commits du dossier, détails, et par fichier."""
+
+    def __init__(self, log, details, par_fichier=None, fail_on=()):
+        self.log = log
+        self.details = details
+        self.par_fichier = par_fichier or {}
+        self.fail_on = fail_on
+        self.calls: list[str] = []
+
+    def get(self, url, headers=None):
+        self.calls.append(url)
+        if any(token in url for token in self.fail_on):
+            raise RuntimeError("API GitHub indisponible")
+        if "per_page=100" in url:
+            return _FakeResponse(self.log)
+        if "/commits/" in url:
+            return _FakeResponse(self.details[url.rsplit("/", 1)[-1]])
+        name = url.split("database/equities/")[1].split("&")[0]
+        return _FakeResponse(self.par_fichier.get(name, []))
+
+
+def _commit(sha, iso):
+    return {"sha": sha, "commit": {"committer": {"date": iso}}}
+
+
+def _detail(fichiers):
+    return {"files": [{"filename": f"database/equities/{n}"} for n in fichiers]}
+
+
+def test_la_marche_date_chaque_fichier_par_SON_commit():
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    gh = _FakeGitHub(
+        log=[
+            _commit("aaa", "2026-09-13T15:08:25Z"),
+            _commit("bbb", "2026-08-02T17:21:02Z"),
+        ],
+        details={
+            "aaa": _detail(["NYQ.csv", "NMS.csv"]),
+            "bbb": _detail(["SAO.csv", "NYQ.csv"]),
+        },
+    )
+    dates, stats = resolve_file_snapshots(
+        gh, ["NYQ.csv", "NMS.csv", "SAO.csv"], DOSSIER
+    )
+    assert dates["NYQ.csv"] == date(2026, 9, 13)
+    assert dates["NMS.csv"] == date(2026, 9, 13)
+    # Le commit le PLUS RÉCENT gagne : NYQ est touché deux fois.
+    assert dates["SAO.csv"] == date(2026, 8, 2)
+    assert stats["fell_back_to_folder_date"] == []
+
+
+def test_un_fichier_que_la_marche_n_atteint_pas_est_interroge_nominativement():
+    """Mesuré : 5 fichiers sur 85 ont un seul commit, hors de portée de la marche."""
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    gh = _FakeGitHub(
+        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        details={"aaa": _detail(["NYQ.csv"])},
+        par_fichier={"BTS.csv": [_commit("zzz", "2026-06-02T10:00:00Z")]},
+    )
+    dates, stats = resolve_file_snapshots(gh, ["NYQ.csv", "BTS.csv"], DOSSIER)
+    assert dates["NYQ.csv"] == date(2026, 9, 13)
+    assert dates["BTS.csv"] == date(2026, 6, 2)
+    assert stats["fell_back_to_folder_date"] == []
+    assert any("path=database/equities/BTS.csv" in c for c in gh.calls)
+
+
+def test_le_budget_d_appels_borne_le_cout_et_le_repli_est_NOMME():
+    """Le quota anonyme est de 60/h : le run ne doit jamais le dépasser."""
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    gh = _FakeGitHub(
+        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        details={"aaa": _detail(["NYQ.csv"])},
+        par_fichier={"BTS.csv": [_commit("zzz", "2026-06-02T10:00:00Z")]},
+    )
+    dates, stats = resolve_file_snapshots(
+        gh, ["NYQ.csv", "BTS.csv"], DOSSIER, budget=2
+    )
+    assert stats["api_calls"] <= 2
+    assert "BTS.csv" not in dates
+    assert stats["fell_back_to_folder_date"] == ["BTS.csv"]
+
+
+def test_une_API_en_panne_ne_tue_pas_le_run_et_le_dit():
+    """L'observabilité ne doit jamais faire échouer l'ingestion elle-même."""
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    gh = _FakeGitHub(log=[], details={}, fail_on=("per_page=100", "per_page=1"))
+    dates, stats = resolve_file_snapshots(gh, ["NYQ.csv", "SAO.csv"], DOSSIER)
+    assert dates == {}
+    assert stats["fell_back_to_folder_date"] == ["NYQ.csv", "SAO.csv"]
+
+
+def test_une_liste_de_fichiers_TRONQUEE_ne_rajeunit_jamais_un_fichier():
+    """L'API plafonne `files` à 300 par commit, sans le dire.
+
+    Un fichier absent d'une liste tronquée n'est pas daté par ce commit-là : il
+    tombe sur un commit PLUS ANCIEN ou sur l'appel nominatif. La troncature
+    dégrade donc vers le trop vieux et vers le coût, jamais vers le mensonge.
+    """
+    from scripts.refresh_universe import GITHUB_COMMIT_FILES_CAP, resolve_file_snapshots
+
+    bourrage = [f"X{i}.csv" for i in range(GITHUB_COMMIT_FILES_CAP)]
+    gh = _FakeGitHub(
+        log=[
+            _commit("aaa", "2026-09-13T15:08:25Z"),
+            _commit("bbb", "2026-08-02T17:21:02Z"),
+        ],
+        details={
+            # SAO.csv a bien été touché le 13/09 mais tombe hors des 300.
+            "aaa": _detail(bourrage),
+            "bbb": _detail(["SAO.csv"]),
+        },
+    )
+    dates, stats = resolve_file_snapshots(gh, ["SAO.csv"], DOSSIER)
+    assert stats["commits_truncated"] == 1
+    assert dates["SAO.csv"] == date(2026, 8, 2)  # plus vieux, jamais plus jeune

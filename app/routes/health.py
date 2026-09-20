@@ -36,6 +36,36 @@ vide ou une base injoignable ne dit pas qu'un jeu est frais, elle dit qu'on n'a
 pas pu regarder. Même distinction que `source: "none"` et
 `unavailable_reason: "store_unreachable"` sur `/halal`.
 
+## L'âge servi est celui de la tranche la plus VIEILLE, pas de la plus récente
+
+Un jeu bâti de plusieurs fichiers amont n'a pas un âge, il en a autant que de
+fichiers — et `max(snapshot_date)` servait le plus flatteur. Mesuré le
+2026-09-20 sur `universe` : les 85 CSV de FinanceDatabase s'étalent de **7
+jours** (`NYQ`, `NMS`) à **110 jours** (`BTS`, `NAE`, `OBB`, `OEM`, `OQX`), et
+`/health` annonçait **7 jours** pour l'ensemble. La tranche brésilienne
+`SAO.csv`, servie par le screener depuis la PR #136, date du 2026-08-02 : elle
+était annoncée **42 jours trop jeune**, sous un champ que l'API sert et que le
+front affiche.
+
+**Le champ global change donc de VALEUR, il ne change pas de nom.** C'est
+l'arbitrage d'`ECB_MAIN_RATE` : corriger la donnée sous une clé stable rend le
+consommateur juste sans le toucher, là où ajouter une clé juste à côté d'une
+fausse le laisse faux. Ce que ça déplace, chiffré, est dans
+`docs/universe-freshness.md` §3 — `age_days` 7 → 110, `stale` `false` → `true`,
+et `scripts/check_schedules.py` qui alerte en conséquence.
+
+**Le `stale` qui en résulte est vrai et n'est pas rattrapable par un run**, et
+c'est la mesure qui le dit : les cinq fichiers les plus vieux n'ont **qu'un
+seul commit dans toute leur histoire** (2026-06-02, leur création). Leur âge
+croît sans borne, aucun `refresh_universe` ne le fera baisser, et **aucune
+valeur de `max_age_days` ne le contient durablement** — la relever ne ferait
+que repousser la même alerte. Le seuil reste donc à 100, inchangé et non
+retouché pour faire verdir le voyant : ce serait exactement l'étiquette
+confortable que ce dépôt proscrit. Le sous-bloc `slices` ci-dessous est ce qui
+rend le verdict lisible plutôt qu'alarmant — **7 lignes sur 112 688**
+dépassent le seuil. L'arbitrage qui reste (écarter ces tranches abandonnées de
+l'amont, ou assumer l'alerte) est nommé ouvert et appartient au product owner.
+
 ## Le sous-bloc `schedule` — un seuil sans planification ne dit rien
 
 L'âge et le seuil répondent « ce jeu est-il vieux ? ». Ils ne répondent pas à
@@ -123,6 +153,31 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
 }
 
+# Les jeux bâtis de PLUSIEURS fichiers amont d'âges différents, où la ligne de
+# `freshness` doit dater la tranche la PLUS ANCIENNE et non la plus récente.
+#
+# `universe` est le seul aujourd'hui, et c'est un fait mesuré : il vient de 85
+# CSV de FinanceDatabase dont les dates de dernier commit s'étalent, au
+# 2026-09-20, de **7 jours** (`NYQ`, `NMS`) à **110 jours** (`BTS`, `NAE`,
+# `OBB`, `OEM`, `OQX`). `max(snapshot_date)` — la règle d'avant — annonçait
+# **7 jours** pour tout l'univers, donc **42 jours trop jeune** pour la tranche
+# brésilienne `SAO.csv` (49 jours réels), celle que le screener sert depuis la
+# PR #136.
+#
+# **`min` et pas `max`, parce qu'un bloc de fraîcheur répond au pire cas.** La
+# question qu'on pose à `freshness` n'est pas « quelque chose est-il récent ? »
+# mais « puis-je me fier à la fraîcheur de ce qu'on me sert ? », et la seule
+# réponse qui ne rajeunisse AUCUNE tranche est celle de la plus vieille. C'est
+# le raisonnement d'`ECB_MAIN_RATE` : corriger la valeur sous une clé stable
+# rend le consommateur juste sans le toucher, là où une clé neuve à côté d'une
+# fausse le laisse faux. Le prix est nommé dans `docs/universe-freshness.md` et
+# dans la PR : `age_days` passe de 7 à 110 et `stale` de `false` à `true`.
+#
+# Les cinq autres jeux viennent chacun d'une ingestion unique et datée d'un
+# seul tenant : `max` y est la même valeur que `min`, et les y basculer
+# n'apporterait rien qu'une requête différente.
+_FRESHNESS_OLDEST_SLICE_WINS: frozenset[str] = frozenset({"universe"})
+
 
 def _freshness_entry(
     name: str, newest: date | None, today: date
@@ -149,6 +204,64 @@ def _freshness_entry(
         "max_age_days": threshold,
         "stale": age > threshold,
         "unavailable_reason": None,
+    }
+
+
+async def _slices(conn: Any, name: str, today: date) -> dict[str, Any] | None:
+    """La distribution des dates d'instantané d'un jeu multi-fichiers. ADDITIF.
+
+    **Un consommateur qui ignore ce bloc n'est pas cassé**, c'est la règle
+    d'additivité que le dépôt applique déjà (`ECB_MRR` ajoutée à côté de
+    `ECB_MAIN_RATE`, `market_cap_status` ajouté à côté de `market_cap`). Il
+    porte ce que le couple `snapshot_date` / `age_days` ne peut pas porter à
+    lui seul : **le fait qu'il y ait plusieurs âges**, et lesquels.
+
+    Sans lui, le passage de `max` à `min` serait un échange de mensonge contre
+    mensonge — `age_days: 110` laisserait croire que les 112 688 lignes datent
+    de 110 jours, alors que **7 d'entre elles** seulement sont dans ce cas.
+    `rows_at_oldest` est le nombre qui rend le verdict lisible au lieu
+    d'alarmant, et `rows_over_threshold` dit combien de lignes justifient
+    réellement le `stale`.
+
+    `distinct_dates` vaut 1 quand l'ingestion n'a pas pu dater les fichiers un
+    par un et a tout posé sur la date du dossier : le repli se lit ici, sans
+    qu'aucun champ ait eu à l'affirmer.
+
+    Ne lève jamais : un bloc d'observabilité en plus ne doit pas faire tomber
+    celui d'avant. Illisible ⇒ `None`, et la ligne sort sans `slices`.
+    """
+    column = _FRESHNESS_SOURCES[name]
+    threshold = config.FRESHNESS_MAX_AGE_DAYS[name]
+    try:
+        rows = (
+            await conn.execute(
+                select(column, func.count()).group_by(column).order_by(column)
+            )
+        ).all()
+    except Exception as e:  # noqa: BLE001
+        logger.info("health slices %s illisible : %s", name, e)
+        return None
+    dated = [(d, int(n)) for d, n in rows if d is not None]
+    if not dated:
+        return None
+    oldest, oldest_rows = dated[0]
+    newest, newest_rows = dated[-1]
+    return {
+        "distinct_dates": len(dated),
+        "rows_total": sum(n for _, n in dated),
+        "oldest": {
+            "snapshot_date": oldest.isoformat(),
+            "age_days": (today - oldest).days,
+            "rows": oldest_rows,
+        },
+        "newest": {
+            "snapshot_date": newest.isoformat(),
+            "age_days": (today - newest).days,
+            "rows": newest_rows,
+        },
+        "rows_over_threshold": sum(
+            n for d, n in dated if (today - d).days > threshold
+        ),
     }
 
 
@@ -335,9 +448,15 @@ async def _freshness() -> dict[str, Any]:
     try:
         async with engine.connect() as conn:
             for name, column in _FRESHNESS_SOURCES.items():
+                # `min` pour les jeux bâtis de plusieurs fichiers amont d'âges
+                # différents (cf. `_FRESHNESS_OLDEST_SLICE_WINS`), `max` pour
+                # les autres. C'est la seule ligne qui décide qu'aucune tranche
+                # ne sera annoncée plus jeune qu'elle n'est.
+                oldest_wins = name in _FRESHNESS_OLDEST_SLICE_WINS
+                aggregate = func.min(column) if oldest_wins else func.max(column)
                 try:
-                    newest = (
-                        await conn.execute(select(func.max(column)))
+                    dates_it = (
+                        await conn.execute(select(aggregate))
                     ).scalar_one_or_none()
                 except Exception as e:  # noqa: BLE001
                     logger.warning("health freshness %s KO : %s", name, e)
@@ -349,8 +468,13 @@ async def _freshness() -> dict[str, Any]:
                         recording_since,
                     )
                     continue
+                entry = _freshness_entry(name, dates_it, today)
+                if oldest_wins:
+                    slices = await _slices(conn, name, today)
+                    if slices is not None:
+                        entry["slices"] = slices
                 out[name] = _with_schedule(
-                    _freshness_entry(name, newest, today),
+                    entry,
                     name,
                     now,
                     last_runs,

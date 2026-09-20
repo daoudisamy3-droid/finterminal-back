@@ -37,10 +37,14 @@ symbole Yahoo tient, prouvé par deux identifiants écrits par deux autorités.
 | planification | `JOBS["cvm_bresil"]`, semestriel, sur Railway |
 | fraîcheur | `FRESHNESS_MAX_AGE_DAYS["cvm_financial_metrics"] = 200` |
 
-**Ce qui n'est PAS livré, et c'est délibéré** : la jointure au screener.
-`app/routes/screener.py` appartient à un autre chantier, qui tournait en
-parallèle. La table est peuplée et surveillée ; **elle n'est encore lue par
-aucune route**, et c'est un point ouvert nommé au §7 plutôt qu'un oubli.
+**Ce qui n'était PAS livré ici, et c'était délibéré** : la jointure au screener.
+`app/routes/screener.py` appartenait à un autre chantier, qui tournait en
+parallèle. **Elle l'a été le 2026-09-19 par `feat/screener-bresil`** — décision :
+`docs/screener-bresil.md`, mesures : `docs/phase0/screener-bresil.md`. Les trois
+exigences posées au §8 point 1 sont tenues : `LEFT JOIN`, `select_from(Universe)`
+explicite, et le coût mesuré (travail serveur ×1,19 à ×1,56 sur une réponse
+complète, +4,5 à +56,3 ms par la route). `country=Brazil&mic=all&min_roe=15` passe
+de 10 à **121** lignes, `mic=BVMF&min_roe=15` de **0** à **112**.
 
 ### 1.1 CE QUI A ÉTÉ ÉCRIT EN PRODUCTION
 
@@ -332,19 +336,22 @@ garantit qu'elles restent en phase.
 
 ## 8. CE QUI RESTE OUVERT
 
-1. **La jointure au screener.** La table est peuplée et surveillée, et **aucune
-   route ne la lit**. `app/routes/screener.py` appartient à un autre chantier.
-   Le jour où elle se branche : `LEFT JOIN` et jamais `INNER` (sinon la présence
-   de la table retirerait des lignes de l'univers), `select_from(Universe)`
-   explicite (sinon produit cartésien signalé en simple `SAWarning`), et **le
-   coût du parcours à mesurer, pas à supposer** — `name` n'est pas indexé et le
-   screener fait déjà un séquentiel sur 112 671 lignes.
-2. **Ce que le screener promettrait.** Un screener « Brésil » qui porte les neuf
-   ratios mais **pas** `min_market_cap` (pas de capitalisation, cf. §5.2 et
-   §5.3) ni Beneish (pas de SG&A) est une promesse à **nommer avec précision**,
-   sinon le zéro japonais reviendra sous une autre forme — et
-   `screener-hors-us.md` existe parce que ce zéro-là avait été mal nommé une
-   première fois.
+1. ~~**La jointure au screener.**~~ **TRANCHÉ le 2026-09-19** par
+   `feat/screener-bresil` (`docs/screener-bresil.md`). Les trois exigences posées
+   ici sont tenues, et la mesure a ajouté un résultat que ce point n'attendait
+   pas : **aucune écriture de la borne ne rend son index à la requête d'items**,
+   parce qu'une borne satisfiable par l'une OU l'autre table ne peut plus être
+   attaquée depuis l'index d'une seule. Le levier restant est bien celui que ce
+   point désignait — l'absence d'index sur `name`.
+2. ~~**Ce que le screener promettrait.**~~ **TRANCHÉ le 2026-09-19.** Les onze
+   bornes qui restent américaines sont nommées une par une dans la note servie et
+   dans la description de l'outil MCP : `min_market_cap`, `max_market_cap`,
+   `min_dividend_yield`, `max_dividend_yield`, `max_debt_to_market_cap`,
+   `min_piotroski`, `min_altman_z2`, `min_roic`, `max_roic`,
+   `min_insider_buyers`, `min_insider_buy_value` — plus Beneish, impossible faute
+   de `sga` publié. Un test vérifie que la note les porte, parce que
+   `screener-hors-us.md` existe précisément parce que ce zéro-là avait été mal
+   nommé une première fois.
 3. **`universe` est le facteur limitant, pas la CVM.** 96 déposants cotés
    absents, 1 marqué radié à tort. Se corrige dans `scripts/refresh_universe.py`
    et pas dans un consommateur, sinon chacun réinvente sa garde.

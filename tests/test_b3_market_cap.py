@@ -602,3 +602,234 @@ def test_the_three_exchange_rate_columns_exist_on_the_model():
     assert "market_cap_fx_rate" in columns
     assert "market_cap_fx_rate_date" in columns
     assert "market_cap_fx_source" in columns
+
+
+# ---------------------------------------------------------------------------
+# La note servie BASCULE sur la donnée — et le test peut échouer
+# ---------------------------------------------------------------------------
+
+
+def _note_on_a_real_engine(rows: list[dict]) -> tuple[str, bool]:
+    """Monte une base réelle, y insère `rows`, et rend la note que `/screener` servirait.
+
+    SQLite en mémoire, comme les tests de fraîcheur : ce qui est vérifié est la
+    REQUÊTE, pas le registre. Une sonde qui ne compile pas ne se verrait qu'en
+    production, sur la réponse la plus lue du dépôt.
+    """
+    import asyncio
+
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.db.models import Base, DiscoveryMetrics, Universe
+    from app.routes import screener as route
+
+    async def scenario() -> tuple[str, bool]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        maker = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
+            async with maker() as session:
+                for row in rows:
+                    await session.execute(
+                        insert(Universe).values(
+                            symbol=row["symbol"],
+                            mic=row["mic"],
+                            delisted=False,
+                            snapshot_date=date(2026, 9, 20),
+                            snapshot_date_source="test",
+                        )
+                    )
+                    await session.execute(
+                        insert(DiscoveryMetrics).values(
+                            symbol=row["symbol"], market_cap=row["market_cap"]
+                        )
+                    )
+                await session.commit()
+                probe = (await route.read_metrics_snapshot(session))[4]
+            return route.financial_filters_coverage(["min_roe"], 0, probe)["note"], probe
+        finally:
+            await engine.dispose()
+
+    return asyncio.run(scenario())
+
+
+def test_the_served_note_is_DERIVED_from_the_data_and_flips_with_it():
+    """Le défaut que la PR #64 vient de corriger côté front, refusé ici.
+
+    Une note qui affirme en DUR « `min_market_cap` restera américaine » devient
+    fausse le jour de l'ingestion B3, et rien dans le code ne le signale. Elle
+    est donc calculée sur l'état réel : `discovery_metrics` porte-t-elle au
+    moins une capitalisation hors des places américaines ?
+
+    Les deux moitiés du test sont indispensables. Sans la seconde, un `return
+    NOTE_EN_DUR` passerait la première.
+    """
+    us_only = [{"symbol": "AAPL", "mic": "XNAS", "market_cap": 3.4e12}]
+    avec_bvmf = us_only + [
+        {"symbol": "PETR4.SA", "mic": "BVMF", "market_cap": 51.6e9}
+    ]
+
+    note_us, probe_us = _note_on_a_real_engine(us_only)
+    note_br, probe_br = _note_on_a_real_engine(avec_bvmf)
+
+    # 1. Sans capitalisation hors US : la note NOMME la borne qui ne répondra pas.
+    assert probe_us is False
+    assert "AUCUNE capitalisation hors des" in note_us
+    assert "min_market_cap" in note_us
+
+    # 2. UNE SEULE ligne BVMF avec une capitalisation, et la phrase BASCULE.
+    assert probe_br is True
+    assert "RÉPONDENT désormais hors des États-Unis" in note_br
+    assert "AUCUNE capitalisation hors des" not in note_br
+
+    # 3. Et les deux notes sont bien DIFFÉRENTES : c'est ce qu'un `return` en
+    #    dur ferait échouer, et c'est tout l'objet de ce test.
+    assert note_us != note_br
+
+
+def test_a_null_mic_is_not_a_proof_that_a_line_is_non_american():
+    """Le booléen doit AFFIRMER, pas supposer.
+
+    Une ligne sans MIC porte une place inconnue : la compter comme non
+    américaine ferait basculer la note sur une ignorance.
+    """
+    import asyncio
+
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.db.models import Base, DiscoveryMetrics, Universe
+    from app.routes import screener as route
+
+    async def scenario() -> bool:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        maker = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
+            async with maker() as session:
+                await session.execute(
+                    insert(Universe).values(
+                        symbol="ZZZZ", mic=None, delisted=False,
+                        snapshot_date=date(2026, 9, 20), snapshot_date_source="test",
+                    )
+                )
+                await session.execute(
+                    insert(DiscoveryMetrics).values(symbol="ZZZZ", market_cap=1.0)
+                )
+                await session.commit()
+                return (await route.read_metrics_snapshot(session))[4]
+        finally:
+            await engine.dispose()
+
+    assert asyncio.run(scenario()) is False
+
+
+def test_a_non_us_line_WITHOUT_a_market_cap_does_not_flip_the_note():
+    """Contrôle négatif : c'est la capitalisation qui compte, pas la place.
+
+    Les 115 lignes brésiliennes refusées portent un `market_cap_status` et
+    aucun montant. Elles ne doivent pas faire promettre une borne qu'elles ne
+    peuvent pas satisfaire.
+    """
+    note, probe = _note_on_a_real_engine(
+        [{"symbol": "USIM5.SA", "mic": "BVMF", "market_cap": None}]
+    )
+    assert probe is False
+    assert "AUCUNE capitalisation hors des" in note
+
+
+# ---------------------------------------------------------------------------
+# Le décompte non daté : converti en refus MESURÉ là où un témoin existe
+# ---------------------------------------------------------------------------
+
+
+def test_the_witness_exists_only_where_B3_declares_ONE_share_category():
+    """`marketCap` porte la SOCIÉTÉ. Il ne parle de notre ligne que si l'émetteur
+    n'a qu'une catégorie — sinon un ratio de 0,4 sortirait sur une ligne juste."""
+    assert mc.has_single_share_category(SUPPLEMENTS["WEGE"]) is True   # PN = 0
+    assert mc.has_single_share_category(SUPPLEMENTS["CSRN"]) is True   # PN = 0
+    assert mc.has_single_share_category(SUPPLEMENTS["PETR"]) is False  # ON et PN
+    assert mc.has_single_share_category(SUPPLEMENTS["USIM"]) is False
+    assert mc.has_single_share_category(None) is False
+
+
+def test_the_band_comes_from_the_measurement_and_not_from_a_habit():
+    """159 lignes sur 160 entre 0,918 et 1,108 ; une seule à 0,054 ; RIEN entre
+    les deux. La bande est quatre fois et demie plus large que l'écart légitime
+    maximal, et elle attrape le plus petit split qui existe — le facteur 2."""
+    low, high = mc.CORROBORATION_BAND
+    assert (low, high) == (0.5, 2.0)
+    # Les extrêmes LÉGITIMES mesurés passent, avec une marge confortable.
+    for observed in (0.9175, 1.1081, 1.0055):
+        assert mc.share_count_is_disputed(observed) is False
+    # Un split 2:1 non répercuté tombe pile sur la borne : il est refusé.
+    assert mc.share_count_is_disputed(2.0) is True
+    assert mc.share_count_is_disputed(0.5) is True
+    # Et le seul cas réel du périmètre, `JFEN3` : un facteur 18,6.
+    assert mc.share_count_is_disputed(0.0538) is True
+
+
+def test_a_missing_witness_never_refuses_anything():
+    """261 lignes sur 421 n'ont aucun témoin. `null ≠ 0` : on sert, et le
+    document nomme ce qui n'a pas pu être corroboré."""
+    assert mc.corroboration_ratio(48.65, Decimal("5446501379"), None) is None
+    assert mc.corroboration_ratio(None, Decimal("10"), 1e9) is None
+    assert mc.corroboration_ratio(48.65, None, 1e9) is None
+    assert mc.corroboration_ratio(48.65, Decimal("10"), 0) is None
+    assert mc.share_count_is_disputed(None) is False
+
+
+def test_the_disputed_count_is_refused_BEFORE_the_rate_and_AFTER_the_shares():
+    """On ne dispute un décompte qu'une fois qu'on l'a, et un décompte disputé
+    ne mérite pas qu'on lui cherche un taux."""
+    common = dict(
+        klass=mc.SHARE_CLASS_COMMON,
+        issuer_confirmed=True,
+        preferred_class_is_shared=False,
+        price_currency="BRL",
+        has_price=True,
+    )
+    assert (
+        mc.qualify_market_cap(has_shares=False, share_count_disputed=True, has_fx=True, **common)
+        == dm.MARKET_CAP_NO_SHARES
+    )
+    assert (
+        mc.qualify_market_cap(has_shares=True, share_count_disputed=True, has_fx=False, **common)
+        == dm.MARKET_CAP_SHARE_COUNT_DISPUTED
+    )
+    assert (
+        mc.qualify_market_cap(has_shares=True, share_count_disputed=False, has_fx=True, **common)
+        == dm.MARKET_CAP_COMPUTED
+    )
+
+
+def test_the_ratio_is_taken_BEFORE_conversion_so_the_rate_cannot_cause_a_refusal():
+    """Les deux membres sont en réaux. Si le change entrait dans le contrôle,
+    une ligne serait refusée pour une raison qui n'est pas la sienne."""
+    shares = Decimal("4197317998")
+    ratio = mc.corroboration_ratio(51.28, shares, 217_260_061_399.98)
+    assert ratio == pytest.approx(0.9907, rel=1e-3)
+    assert mc.share_count_is_disputed(ratio) is False
+
+
+# ---------------------------------------------------------------------------
+# Le taux suit la SÉANCE DE CHAQUE LIGNE
+# ---------------------------------------------------------------------------
+
+
+def test_two_lines_closed_on_different_days_get_different_rates():
+    """Mesuré : dans une même passe, 229 lignes closent au 2026-09-16 et 75 au
+    2026-09-18. Un taux unique aurait daté les premières de deux jours de trop —
+    0,19 % d'inexactitude connue, gratuite à supprimer."""
+    usd, brl = ECB["usd_per_eur"], ECB["brl_per_eur"]
+    vieille = mc.usd_per_brl(usd, brl, date(2026, 9, 16))
+    fraiche = mc.usd_per_brl(usd, brl, date(2026, 9, 18))
+    assert vieille is not None and fraiche is not None
+    assert vieille[1] == date(2026, 9, 16)
+    assert fraiche[1] == date(2026, 9, 18)
+    assert vieille[0] != fraiche[0]
+    # L'écart mesuré entre les deux fixings, sur lequel repose l'arbitrage.
+    assert abs(fraiche[0] / vieille[0] - 1) == pytest.approx(0.0019, abs=5e-4)

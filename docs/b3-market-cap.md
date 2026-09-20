@@ -482,14 +482,20 @@ plutôt que supprimée** — c'est la trace du raisonnement, comme
 4. **Les 60 lignes BVMF cachées par un `delisted` faux** (`docs/backlog.md`
    entrée 3) ne sont pas dans le périmètre et ne reçoivent rien. Le levier est
    l'univers, pas ce chantier.
-5. **Le screener ne promet toujours rien de neuf à l'appelant.** Les bornes
-   `min_market_cap` et `max_market_cap` **fonctionneront** dès l'ingestion, sans
-   une ligne de code — mais la note servie par `/screener` les nomme encore
-   parmi les onze bornes « qui resteront américaines »
-   (`docs/screener-bresil.md` §6), et un test l'épingle. **Cette note devra être
+5. **Le screener ne promet toujours rien de neuf à l'appelant, et RIEN NE LE
+   DIRA.** Les bornes `min_market_cap` et `max_market_cap` **fonctionneront**
+   dès l'ingestion, sans une ligne de code — mais la note servie par
+   `/screener` les nomme encore parmi les onze bornes « qui resteront
+   américaines » (`docs/screener-bresil.md` §6). **Cette note devra être
    réécrite le jour de l'ingestion, pas avant** : l'annoncer sur une table vide
    serait une promesse fausse, et le zéro japonais reviendrait sous une autre
    forme.
+
+   Le piège est que `test_a_brazil_scope_can_never_satisfy_a_market_cap_bound`
+   travaille sur son **propre schéma de fixtures**, qui ne porte aucune ligne
+   `discovery_metrics` brésilienne : il restera **vert** le jour où la note
+   deviendra fausse en production. C'est un test qui vérifie la note, pas la
+   vérité de la note — et la distinction se paie exactement ce jour-là.
 6. **Les 99 lignes muettes chez yfinance n'ont pas été recoupées une par une**
    contre B3. Savoir lesquelles sont réellement radiées demanderait l'annuaire
    B3 complet.

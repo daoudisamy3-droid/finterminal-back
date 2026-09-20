@@ -62,6 +62,7 @@ from app.services.discovery_metrics import (
     MARKET_CAP_NO_PRICE,
     MARKET_CAP_NO_SHARES,
     MARKET_CAP_PRICE_CURRENCY,
+    MARKET_CAP_SHARE_COUNT_DISPUTED,
     MARKET_CAP_SHARED_PREFERRED,
 )
 
@@ -71,9 +72,13 @@ __all__ = [
     "SHARES_BASIS_B3_PREFERRED",
     "SHARE_CLASS_COMMON",
     "SHARE_CLASS_PREFERRED",
+    "CORROBORATION_BAND",
     "TRADING_CODE_RE",
+    "corroboration_ratio",
+    "has_single_share_category",
     "issuer_is_corroborated",
     "market_cap_usd",
+    "share_count_is_disputed",
     "parse_b3_amount",
     "parse_trading_code",
     "qualify_market_cap",
@@ -281,6 +286,81 @@ def issuer_is_corroborated(
     return True
 
 
+# Bande du corroborateur, **mesurée et non choisie**. Sur les 160 lignes
+# corroborables du 2026-09-20 — celles dont B3 déclare une seule catégorie
+# d'actions, donc dont le compte de classe EST le total de la société :
+#
+#     0,918 ─────────── 1,108      159 lignes
+#     0,054                          1 ligne  (`JFEN3`)
+#     rien entre 0,11 et 0,91
+#
+# L'écart légitime maximal vaut donc **11 %** — une différence de date
+# d'instantané entre le décompte de B3 et celui de Yahoo. La bande retenue est
+# **quatre fois et demie plus large** : elle ne peut pas refuser une ligne pour
+# une raison de calendrier, et elle attrape le plus petit split ou regroupement
+# qui existe, le facteur 2. C'est le même genre de séparation nette que la
+# bimodalité mesurée en amont sur `marketCap` : on borne dans le vide, pas dans
+# la distribution.
+CORROBORATION_BAND: tuple[float, float] = (0.5, 2.0)
+
+
+def has_single_share_category(fiche: Mapping[str, Any] | None) -> bool:
+    """L'émetteur n'a-t-il qu'UNE catégorie d'actions chez B3 ?
+
+    C'est la condition d'existence du témoin, et elle est lue dans la DONNÉE :
+    le compte de la catégorie cotée vaut le total de la société, donc le
+    `marketCap` de yfinance — qui porte la société entière — parle de la même
+    chose que notre ligne.
+
+    Sur un émetteur à deux catégories il n'y a **aucun témoin** : `marketCap`
+    couvre les deux lignes, et le comparer à une seule rendrait un ratio de
+    0,4 ou 0,6 sur des lignes parfaitement justes. Ces lignes sont servies sans
+    corroboration, et le document le nomme.
+    """
+    if not isinstance(fiche, Mapping):
+        return False
+    total = parse_b3_amount(fiche.get("totalNumberShares"))
+    if total is None:
+        return False
+    common = parse_b3_amount(fiche.get("numberCommonShares"))
+    preferred = parse_b3_amount(fiche.get("numberPreferredShares"))
+    return (common is None) != (preferred is None) and total in (common, preferred)
+
+
+def corroboration_ratio(
+    price: Any, shares: Decimal | None, quoted_market_cap: Any
+) -> float | None:
+    """`(cours × actions) / capitalisation cotée`, dans la devise de COTATION.
+
+    `None` dès qu'un terme manque : sans témoin on ne refuse rien, on sert et
+    on le dit. Le quotient est pris avant conversion — les deux membres sont en
+    réaux, donc le taux de change n'entre pas dans le contrôle et ne peut pas
+    en être la cause.
+    """
+    close = _dec(price)
+    quoted = _dec(quoted_market_cap)
+    if close is None or close <= 0 or shares is None or shares <= 0:
+        return None
+    if quoted is None or quoted <= 0:
+        return None
+    try:
+        return float(close * shares / quoted)
+    except (InvalidOperation, ZeroDivisionError, OverflowError):
+        return None
+
+
+def share_count_is_disputed(ratio: float | None) -> bool:
+    """Le témoin contredit-il FRANCHEMENT le décompte ? `False` sans témoin.
+
+    Strictement hors de la bande : un ratio de 2,0 tout rond est exactement ce
+    qu'un split 2:1 non répercuté produit, donc il est refusé.
+    """
+    if ratio is None:
+        return False
+    low, high = CORROBORATION_BAND
+    return not (low < ratio < high)
+
+
 def usd_per_brl(
     usd_per_eur: Mapping[str, Any] | None,
     brl_per_eur: Mapping[str, Any] | None,
@@ -335,6 +415,7 @@ def qualify_market_cap(
     price_currency: str | None,
     has_price: bool,
     has_shares: bool,
+    share_count_disputed: bool = False,
     has_fx: bool,
 ) -> str:
     """Le statut d'une ligne BVMF : `computed`, ou une RAISON servie.
@@ -361,6 +442,17 @@ def qualify_market_cap(
        GBp et de l'USD.
     4. **Cours, actions, taux** — les trois termes du produit, dans cet ordre.
 
+    5. **Décompte contredit par la capitalisation cotée**
+       (`share_count_contradicted_by_market_cap`) — entre les actions et le
+       taux, parce qu'on ne peut disputer un décompte qu'une fois qu'on l'a.
+       B3 ne date pas son décompte : un split survenu depuis sa dernière mise à
+       jour interne le rend faux d'un FACTEUR. Là où l'émetteur n'a qu'une
+       catégorie, `marketCap` porte la même société que notre ligne et sert de
+       témoin ; mesuré sur 160 lignes corroborables, **une seule** est hors
+       bande — `JFEN3`, à 0,054, soit un facteur 18,6 : B3 lui attribue
+       2 560 549 actions pour un capital social de 3,10 Md BRL, ce qui ferait
+       1 209 BRL par action sur une ligne qui cote 0,43.
+
     Aucun refus n'écrit un montant : `null` reste `null`, et un filtre
     `min_market_cap` écarte la ligne comme `roe > 15` écarte un ROE inconnu.
     """
@@ -376,6 +468,8 @@ def qualify_market_cap(
         return MARKET_CAP_PRICE_CURRENCY
     if not has_shares:
         return MARKET_CAP_NO_SHARES
+    if share_count_disputed:
+        return MARKET_CAP_SHARE_COUNT_DISPUTED
     if not has_fx:
         return MARKET_CAP_FX_UNAVAILABLE
     return MARKET_CAP_COMPUTED

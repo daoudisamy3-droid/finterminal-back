@@ -275,6 +275,14 @@ MARKET_CAP_ISSUER_UNVERIFIED = "b3_issuer_not_corroborated"
 MARKET_CAP_SHARED_PREFERRED = "preferred_share_count_shared_between_classes"
 MARKET_CAP_PRICE_CURRENCY = "price_currency_unexpected"
 MARKET_CAP_FX_UNAVAILABLE = "fx_rate_unavailable"
+# Le décompte d'actions de B3 n'est pas daté : un split survenu depuis sa
+# dernière mise à jour interne le rend faux d'un FACTEUR, sans que rien dans le
+# payload ne le dise. Là où l'émetteur n'a qu'une seule catégorie d'actions, le
+# `marketCap` de yfinance porte la même société que notre ligne et sert de
+# témoin. Mesuré sur 160 lignes corroborables : **159 entre 0,918 et 1,108, une
+# seule à 0,054** — et RIEN entre 0,11 et 0,91. Ce refus est celui de cette
+# unique ligne, pas une prudence.
+MARKET_CAP_SHARE_COUNT_DISPUTED = "share_count_contradicted_by_market_cap"
 
 # Formes de rapport annuel d'un déposant DOMESTIQUE. Importées de
 # `quality_scores`, jamais réécrites : c'est la même frontière, et deux listes

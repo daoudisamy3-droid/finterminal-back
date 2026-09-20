@@ -935,3 +935,225 @@ def test_the_freshness_block_degrades_instead_of_failing_the_healthcheck():
         assert entry["stale"] is None
         assert entry["unavailable_reason"] == "database_unreachable"
         assert entry["max_age_days"] == config.FRESHNESS_MAX_AGE_DAYS[name]
+
+
+# ---------------------------------------------------------------------------
+# L'âge servi est celui de la tranche la plus VIEILLE
+#
+# `universe` vient de 85 CSV amont dont les dates de dernier commit s'étalent,
+# mesuré le 2026-09-20, de 7 jours (`NYQ`, `NMS`) à 110 jours (`BTS`, `NAE`,
+# `OBB`, `OEM`, `OQX`). `max(snapshot_date)` annonçait 7 jours pour tout
+# l'univers : la tranche brésilienne `SAO.csv` (49 jours réels) était donnée
+# 42 jours trop jeune, sous un champ que l'API sert et que le front affiche.
+# ---------------------------------------------------------------------------
+
+
+
+
+def _univers(*tranches: tuple[str, int, str, int]) -> dict[str, Any]:
+    """Un univers bâti de plusieurs tranches amont.
+
+    Chaque tranche : (code de place, âge en jours, source amont, nb de lignes).
+    """
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, Universe
+
+    lignes = []
+    for code, age, source, n in tranches:
+        for i in range(n):
+            lignes.append(
+                {
+                    "symbol": f"{code}{i}",
+                    "name": code,
+                    "exchange": code,
+                    "snapshot_date": date.today() - timedelta(days=age),
+                    "snapshot_date_source": source,
+                }
+            )
+
+    async def scenario() -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(insert(Universe).values(lignes))
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    return run(scenario())
+
+
+COMMIT = "github_commit"
+JAMAIS = "github_commit_never_updated"
+
+
+def test_l_age_servi_ne_rajeunit_JAMAIS_la_tranche_la_plus_vieille():
+    """Le verrou du défaut, avec les deux âges mesurés le 2026-09-20."""
+    payload = _univers(("SAO", 49, COMMIT, 1), ("NYQ", 7, COMMIT, 2))
+    univers = payload["universe"]
+
+    # Avant ce chantier : 7. C'est très exactement le défaut.
+    assert univers["age_days"] == 49
+    assert univers["snapshot_date"] == (date.today() - timedelta(days=49)).isoformat()
+    # 42 jours, l'écart mesuré sur `SAO.csv`.
+    assert univers["age_days"] - 7 == 42
+
+
+def test_le_sous_bloc_slices_porte_les_DEUX_ages_et_leur_poids():
+    """Additif : un consommateur qui l'ignore n'est pas cassé, celui qui le lit
+    voit que l'univers a plusieurs âges — ce qu'un champ unique ne peut pas dire."""
+    slices = _univers(("SAO", 49, COMMIT, 1), ("NYQ", 7, COMMIT, 2))["universe"][
+        "slices"
+    ]
+
+    assert slices["distinct_dates"] == 2
+    assert slices["rows_total"] == 3
+    assert slices["oldest"]["age_days"] == 49
+    assert slices["oldest"]["rows"] == 1
+    assert slices["newest"]["age_days"] == 7
+    assert slices["newest"]["rows"] == 2
+
+
+# ---------------------------------------------------------------------------
+# « En retard » et « abandonné par l'amont » sont deux faits, donc deux champs
+# ---------------------------------------------------------------------------
+
+
+def test_une_tranche_ABANDONNEE_par_l_amont_ne_rougit_PAS_stale():
+    """Le premier sens du verrou.
+
+    Mesuré : `BTS`, `NAE`, `OBB`, `OEM`, `OQX` — 7 lignes sur 112 688 — n'ont
+    qu'un seul commit amont depuis leur création du 2026-06-02. Aucun
+    `refresh_universe` ne fera baisser cet âge, donc une alerte de péremption
+    serait perpétuelle et inagissable.
+    """
+    payload = _univers(("BTS", 110, JAMAIS, 3), ("NYQ", 7, COMMIT, 2))
+    univers = payload["universe"]
+
+    assert univers["stale"] is False, "une place abandonnée ne dit pas un retard"
+    assert univers["age_days"] == 7
+    assert univers["max_age_days"] == 100, "le seuil n'est pas relevé pour verdir"
+
+
+def test_une_tranche_ENTRETENUE_au_dela_du_seuil_rougit_TOUJOURS_stale():
+    """Le second sens, et c'est lui qui interdit de maquiller.
+
+    Même âge, même poids : seule change l'origine amont. Un jeu réellement en
+    retard doit toujours crier — sinon le partage serait une mise en sourdine.
+    """
+    payload = _univers(("XXX", 110, COMMIT, 3), ("NYQ", 7, COMMIT, 2))
+    univers = payload["universe"]
+
+    assert univers["stale"] is True
+    assert univers["age_days"] == 110
+    assert univers["abandoned_slices"]["count"] == 0
+
+
+def test_les_tranches_abandonnees_sont_NOMMEES_et_PESEES_jamais_masquees():
+    """On ne cache pas 7 lignes mortes : on les nomme."""
+    bloc = _univers(
+        ("BTS", 110, JAMAIS, 3),
+        ("NAE", 110, JAMAIS, 1),
+        ("OBB", 112, JAMAIS, 1),
+        ("NYQ", 7, COMMIT, 2),
+    )["universe"]["abandoned_slices"]
+
+    assert bloc["count"] == 3
+    assert bloc["rows"] == 5
+    assert bloc["exchanges"] == ["BTS", "NAE", "OBB"]
+    assert bloc["oldest_age_days"] == 112
+    assert bloc["criterion"], "le critère est servi, pas seulement appliqué"
+
+
+def test_slices_et_abandoned_slices_PARTITIONNENT_la_table():
+    """La somme se vérifie de l'extérieur : rien n'est perdu entre les deux."""
+    univers = _univers(
+        ("BTS", 110, JAMAIS, 3), ("SAO", 49, COMMIT, 4), ("NYQ", 7, COMMIT, 2)
+    )["universe"]
+
+    assert univers["slices"]["rows_total"] == 6
+    assert univers["abandoned_slices"]["rows"] == 3
+    assert univers["slices"]["rows_total"] + univers["abandoned_slices"]["rows"] == 9
+
+
+def test_une_tranche_jamais_mise_a_jour_mais_RECENTE_reste_entretenue():
+    """Les deux moitiés du critère sont nécessaires.
+
+    Un fichier créé hier n'a évidemment qu'un commit : le déclarer abandonné
+    écarterait de `stale` toute place neuve.
+    """
+    univers = _univers(("NEW", 3, JAMAIS, 2), ("NYQ", 7, COMMIT, 2))["universe"]
+
+    assert univers["abandoned_slices"]["count"] == 0
+    assert univers["slices"]["rows_total"] == 4
+    assert univers["age_days"] == 7
+
+
+def test_les_jeux_mono_fichier_gardent_la_regle_du_plus_RECENT():
+    """Le basculement `min` est réservé aux jeux bâtis de plusieurs fichiers."""
+    import app.routes.health as health_module
+
+    assert health_module._FRESHNESS_OLDEST_SLICE_WINS == frozenset({"universe"})
+    assert set(health_module._FRESHNESS_OLDEST_SLICE_WINS) <= set(
+        health_module._FRESHNESS_SOURCES
+    )
+
+
+def test_read_snapshot_est_DETERMINISTE_et_ecarte_les_tranches_abandonnees():
+    """Le `limit(1)` sans `order_by` rendait une ligne arbitraire.
+
+    Invisible tant que les 112 688 lignes partageaient une date ; non
+    déterministe dès qu'elles ne la partagent plus. Le screener sert cette date
+    sous « Univers arrêté au… », et la SOURCE rendue doit rester
+    `github_commit` — sinon le front annonce « la date du dataset amont n'a pas
+    pu être lue » pour une valeur qu'il ne connaît pas.
+    """
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.db.models import Base, Universe
+    from app.models.universe import read_snapshot
+
+    abandonnee = date.today() - timedelta(days=110)
+    vieille = date.today() - timedelta(days=49)
+    recente = date.today() - timedelta(days=7)
+
+    async def scenario() -> list[tuple[Any, Any]]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(
+                insert(Universe).values(
+                    [
+                        {"symbol": "NYQ1", "snapshot_date": recente,
+                         "snapshot_date_source": COMMIT},
+                        {"symbol": "BTS1", "snapshot_date": abandonnee,
+                         "snapshot_date_source": JAMAIS},
+                        {"symbol": "SAO1", "snapshot_date": vieille,
+                         "snapshot_date_source": COMMIT},
+                        {"symbol": "AAA1", "snapshot_date": recente,
+                         "snapshot_date_source": COMMIT},
+                    ]
+                )
+            )
+        maker = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            out = []
+            for _ in range(3):
+                async with maker() as session:
+                    out.append(await read_snapshot(session))
+            return out
+        finally:
+            await engine.dispose()
+
+    lectures = run(scenario())
+    assert lectures == [(vieille, COMMIT)] * 3, (
+        "stable d'un appel à l'autre, la plus vieille ENTRETENUE, source github_commit"
+    )

@@ -19,6 +19,14 @@ au total, dont 59 s de téléchargement et de parse des 85 CSV et 43 s d'écritu
 Les deux phases sont séquentielles par construction — rien n'est écrit avant que
 le dernier fichier ne soit validé — donc la durée est la somme, pas le maximum.
 
+**Chaque ligne porte la date du commit de SON fichier amont, pas celle du
+dossier** (`resolve_file_snapshots`, mesures : `docs/phase0/bresil-b3-univers-capitalisation.md`).
+Les 85 fichiers s'étalent de 7 à 110 jours d'âge au 2026-09-20 : une date de
+dossier appliquée uniformément annonçait la tranche brésilienne `SAO.csv`
+42 jours trop jeune. Surcoût mesuré : **+19 appels à l'API GitHub par run**
+(2 → 21), loin sous le quota anonyme de 60 req/h, et une seule fois par
+trimestre.
+
 Garanties :
 - le schéma est validé AVANT toute insertion ; une colonne attendue manquante
   fait échouer le run sans écrire une seule ligne ;
@@ -34,18 +42,19 @@ import io
 import logging
 import sys
 from datetime import date, datetime, timezone
-from typing import Any
+from typing import Any, NamedTuple
 
 import httpx
 import pandas as pd
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
-from app import config  # noqa: F401
+from app import config
 from app.db.database import engine
 from app.db.models import Universe
 from app.models.universe import (
     EXPECTED_COLUMNS,
     SNAPSHOT_SOURCE_COMMIT,
+    SNAPSHOT_SOURCE_NEVER_UPDATED,
     SNAPSHOT_SOURCE_RUN,
 )
 
@@ -59,8 +68,66 @@ GITHUB_COMMITS_URL = (
     "https://api.github.com/repos/JerBouma/FinanceDatabase/commits"
     "?path=database/equities&per_page=1&sha=main"
 )
+# Journal du DOSSIER, une page de 100 commits : la matière première de la marche
+# descendante de `resolve_file_snapshots`.
+GITHUB_DIR_LOG_URL = (
+    "https://api.github.com/repos/JerBouma/FinanceDatabase/commits"
+    "?path=database/equities&per_page=100&sha=main"
+)
+GITHUB_COMMIT_DETAIL_URL = (
+    "https://api.github.com/repos/JerBouma/FinanceDatabase/commits/{sha}"
+)
+# `per_page=2` et non 1 : **deux commits suffisent à trancher, et le second est
+# GRATUIT**. Un fichier dont cette réponse ne rend qu'une seule ligne n'a qu'un
+# commit dans tout son historique — l'amont l'a écrit une fois et n'y est jamais
+# revenu. C'est le fait que `SNAPSHOT_SOURCE_NEVER_UPDATED` enregistre, et il
+# ne coûte pas un appel de plus : la page est simplement moins petite.
+GITHUB_FILE_COMMITS_URL = (
+    "https://api.github.com/repos/JerBouma/FinanceDatabase/commits"
+    "?path=database/equities/{name}&per_page=2&sha=main"
+)
 HTTP_TIMEOUT = httpx.Timeout(60.0, connect=15.0)
 UPSERT_BATCH = 1000
+
+# Budget d'appels à l'API GitHub pour dater les 85 fichiers, un par run.
+#
+# **60 req/h, c'est la limite ANONYME mesurée le 2026-09-20** (`/rate_limit` :
+# `"limit": 60`). Ce seul nombre condamne la forme naïve : un appel
+# `/commits?path=<fichier>` par fichier coûterait **85 appels**, soit au-dessus
+# du quota, donc un run qui devrait attendre la remise à zéro horaire au milieu
+# de son ingestion. D'où la marche descendante ci-dessous, mesurée à **21
+# appels** pour les mêmes 85 dates.
+#
+# 50 laisse 10 appels de marge sous le quota. Le dépassement n'échoue pas le
+# run : les fichiers non datés retombent sur la date du dossier, exactement le
+# comportement d'avant ce chantier, et le compte est journalisé.
+GITHUB_API_BUDGET = 50
+# Au-delà, on arrête la marche et on interroge les fichiers restants un par un :
+# mesuré, la marche date 79 fichiers sur 85 en 13 appels puis ne rend plus
+# qu'un fichier tous les neuf commits, là où un appel par fichier en rend un.
+WALK_MAX_COMMITS = 20
+# L'API GitHub plafonne `files` à 300 entrées par commit. Au-delà, la liste est
+# TRONQUÉE sans le dire. La troncature ne peut pas produire une date trop
+# jeune — un fichier absent de la liste n'est pas daté par ce commit-là et sera
+# daté par un commit PLUS ANCIEN, ou par un appel nominatif en phase 2. Elle
+# dégrade donc vers le trop vieux et vers le coût, jamais vers le mensonge.
+GITHUB_COMMIT_FILES_CAP = 300
+EQUITIES_PREFIX = "database/equities/"
+
+
+class FileSnapshot(NamedTuple):
+    """La date d'un fichier amont, et ce qu'on a pu constater de son historique.
+
+    `source` vaut `SNAPSHOT_SOURCE_NEVER_UPDATED` quand on a VÉRIFIÉ que
+    l'historique entier du fichier tient en un commit, et `github_commit`
+    sinon — y compris quand on ne l'a pas vérifié. **Le doute va vers
+    `github_commit`**, donc vers « entretenu », donc vers un jeu qui peut
+    rougir `stale` : on ne déclare jamais une tranche abandonnée par défaut de
+    mesure, parce que ce serait éteindre une alerte sans l'avoir méritée.
+    """
+
+    date: date
+    source: str
 
 
 class SchemaError(RuntimeError):
@@ -102,6 +169,189 @@ def resolve_snapshot(client: httpx.Client) -> tuple[date, str]:
             "Date de commit indisponible (%s) : repli sur la date d'exécution", exc
         )
         return datetime.now(timezone.utc).date(), SNAPSHOT_SOURCE_RUN
+
+
+def _commit_date(raw: str) -> date:
+    """`2026-08-02T17:21:02Z` -> `date(2026, 8, 2)`."""
+    return datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+
+
+def _equities_csv_touched(detail: dict[str, Any]) -> tuple[list[str], bool]:
+    """Les CSV de `database/equities` qu'un commit touche, et s'il est tronqué."""
+    files = detail.get("files") or []
+    names = [
+        str(f.get("filename", "")).split("/")[-1]
+        for f in files
+        if str(f.get("filename", "")).startswith(EQUITIES_PREFIX)
+        and str(f.get("filename", "")).endswith(".csv")
+    ]
+    return names, len(files) >= GITHUB_COMMIT_FILES_CAP
+
+
+def resolve_file_snapshots(
+    client: httpx.Client,
+    filenames: list[str],
+    folder_date: date,
+    budget: int = GITHUB_API_BUDGET,
+    abandon_after_days: int | None = None,
+) -> tuple[dict[str, FileSnapshot], dict[str, Any]]:
+    """Date du dernier commit de CHAQUE fichier amont, pas du dossier.
+
+    **Le défaut que cette fonction supprime, mesuré le 2026-09-20.**
+    `resolve_snapshot` rend la date du dernier commit touchant *le dossier*
+    `database/equities`, et `build_rows` l'appliquait uniformément aux 85
+    fichiers. Or les 85 fichiers n'ont pas le même âge : mesuré ce jour, ils
+    s'étalent de **7 jours** (`NYQ`/`NMS`, commit du 2026-09-13) à **110 jours**
+    (`BTS`, `NAE`, `OBB`, `OEM`, `OQX`, commit du 2026-06-02). `SAO.csv` — la
+    tranche brésilienne que le screener sert depuis la PR #136 — date du
+    2026-08-02, soit **49 jours**, et était annoncée à **7**. Une tranche datée
+    **42 jours trop jeune**, sous un champ que l'API sert et que le front
+    affiche.
+
+    **La forme est dictée par le quota, qui est mesuré et pas supposé.** L'API
+    GitHub anonyme plafonne à **60 requêtes par heure** (`/rate_limit`, mesuré
+    le 2026-09-20). La forme évidente — un appel `?path=<fichier>` par
+    fichier — en coûte **85**, donc ne tient pas dans le quota. Deux phases :
+
+    1. **Marche descendante dans le journal du DOSSIER.** Un commit porte la
+       liste des fichiers qu'il touche ; on remonte les commits du plus récent
+       au plus ancien et on attribue la date du commit à tout fichier pas
+       encore daté. Mesuré : **13 appels datent 79 fichiers sur 85**, `SAO.csv`
+       compris, parce que les commits de FinanceDatabase sont des lots (un seul
+       commit du 2026-08-02 touche 79 CSV).
+    2. **Un appel nominatif par fichier restant.** Mesuré : **6 fichiers**, donc
+       6 appels. La marche s'essouffle (un fichier tous les neuf commits après
+       le 13e appel) là où l'appel nominatif en rend un par appel — d'où la
+       bascule plutôt qu'une marche poursuivie.
+
+    **Coût total mesuré : 21 appels pour 85 dates exactes**, contre 85 pour la
+    forme naïve et 2 pour l'ancienne. Une fois par run trimestriel, jamais par
+    requête HTTP servie.
+
+    Ce qui reste sur la date du DOSSIER (budget épuisé, API en panne) est
+    compté et rendu dans le second membre : c'est exactement le comportement
+    d'avant ce chantier, donc aucune régression, et le run ne meurt pas pour un
+    champ d'observabilité.
+
+    **On constate en passant si l'amont a JAMAIS mis un fichier à jour**, et ce
+    constat ne coûte aucun appel de plus. La phase 2 vise déjà exactement les
+    fichiers candidats — ceux que la marche n'a pas atteints, donc les plus
+    vieux — et `per_page=2` au lieu de `per_page=1` suffit à distinguer « un
+    seul commit dans tout l'historique » de « au moins deux ». Un fichier daté
+    par la marche à une date plus récente que `abandon_after_days` ne peut pas
+    être abandonné, donc on ne dépense rien pour lui ; s'il est plus ancien, il
+    reçoit sa confirmation nominative.
+
+    Le fait enregistré est « jamais mis à jour », pas « abandonné » : le
+    verdict croise ce fait avec l'âge et se dérive à la lecture, dans
+    `app/models/universe.abandoned_slice_clause`.
+    """
+    remaining = set(filenames)
+    dated: dict[str, FileSnapshot] = {}
+    calls = 0
+    truncated = 0
+    walked = 0
+    confirmed = 0
+    today = datetime.now(timezone.utc).date()
+
+    def _get(url: str) -> Any:
+        nonlocal calls
+        calls += 1
+        resp = client.get(url, headers={"Accept": "application/vnd.github+json"})
+        resp.raise_for_status()
+        return resp.json()
+
+    # Phase 1 — la marche descendante.
+    try:
+        log = _get(GITHUB_DIR_LOG_URL)
+        for commit in log:
+            if not remaining or walked >= WALK_MAX_COMMITS or calls >= budget:
+                break
+            detail = _get(GITHUB_COMMIT_DETAIL_URL.format(sha=commit["sha"]))
+            walked += 1
+            touched, was_truncated = _equities_csv_touched(detail)
+            truncated += int(was_truncated)
+            when = _commit_date(commit["commit"]["committer"]["date"])
+            for name in touched:
+                if name in remaining:
+                    remaining.discard(name)
+                    # La marche prouve qu'un commit existe, jamais qu'il est le
+                    # seul : le doute va donc vers « entretenu ».
+                    dated[name] = FileSnapshot(when, SNAPSHOT_SOURCE_COMMIT)
+    except Exception as exc:  # noqa: BLE001 - l'observabilité ne tue pas le run
+        logger.warning("Marche des commits interrompue (%s)", exc)
+
+    def _too_old(when: date) -> bool:
+        """Assez vieux pour que la question de l'abandon se pose."""
+        return (
+            abandon_after_days is not None
+            and (today - when).days > abandon_after_days
+        )
+
+    # Phase 2 — un appel nominatif par fichier que la marche n'a pas atteint,
+    # plus les rares que la marche a datés AU-DELÀ du seuil d'abandon : eux
+    # seuls peuvent encore basculer, et il faut alors savoir combien de commits
+    # ils portent.
+    to_confirm = sorted(remaining) + sorted(
+        name for name, snap in dated.items() if _too_old(snap.date)
+    )
+    for name in to_confirm:
+        if calls >= budget:
+            break
+        try:
+            commits = _get(GITHUB_FILE_COMMITS_URL.format(name=name))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Date de %s indisponible (%s)", name, exc)
+            continue
+        if not commits:
+            continue
+        when = _commit_date(commits[0]["commit"]["committer"]["date"])
+        # `per_page=2` : une seule ligne rendue ⇒ l'historique ENTIER du
+        # fichier tient en un commit, l'amont ne l'a jamais mis à jour.
+        source = (
+            SNAPSHOT_SOURCE_NEVER_UPDATED
+            if len(commits) == 1
+            else SNAPSHOT_SOURCE_COMMIT
+        )
+        confirmed += int(source == SNAPSHOT_SOURCE_NEVER_UPDATED)
+        dated[name] = FileSnapshot(when, source)
+
+    fell_back = sorted(set(filenames) - set(dated))
+    never_updated = sorted(
+        name
+        for name, snap in dated.items()
+        if snap.source == SNAPSHOT_SOURCE_NEVER_UPDATED
+    )
+    stats = {
+        "api_calls": calls,
+        "budget": budget,
+        "commits_walked": walked,
+        "commits_truncated": truncated,
+        "resolved": len(dated),
+        "never_updated_upstream": never_updated,
+        "fell_back_to_folder_date": fell_back,
+    }
+    if never_updated:
+        logger.info(
+            "%d fichier(s) dont l'amont n'a JAMAIS publié de mise à jour "
+            "(un seul commit dans tout l'historique) : %s. Au-delà de %s jours "
+            "d'âge, /health les nommera comme tranches abandonnées plutôt que "
+            "de rougir `stale`.",
+            len(never_updated),
+            ", ".join(never_updated),
+            abandon_after_days,
+        )
+    if fell_back:
+        logger.warning(
+            "%d fichier(s) non datés individuellement (%d appels sur un budget "
+            "de %d) : repli sur la date du dossier %s — %s",
+            len(fell_back),
+            calls,
+            budget,
+            folder_date,
+            ", ".join(fell_back[:10]),
+        )
+    return dated, stats
 
 
 def parse_csv(text: str, filename: str) -> pd.DataFrame:
@@ -149,18 +399,44 @@ def build_rows(
     frames: list[tuple[str, pd.DataFrame]],
     snapshot_date: date,
     snapshot_date_source: str,
+    file_snapshots: dict[str, FileSnapshot] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Aplatit les CSV en lignes prêtes pour l'upsert.
 
     Retourne les lignes retenues et la liste NOMINATIVE des rejets. Une ligne
     est rejetée si son symbole est absent/vide, ou s'il double un symbole déjà
     vu (la première occurrence gagne) — `symbol` est la clé primaire.
+
+    **`snapshot_date` date la DONNÉE, et la donnée d'une ligne est le FICHIER
+    d'où elle vient.** `file_snapshots` porte, par fichier amont, la date du
+    dernier commit de CE fichier (cf. `resolve_file_snapshots`) ; une ligne
+    reçoit la date de son propre fichier. Un fichier absent de la table
+    retombe sur `snapshot_date`, la date du dossier — le comportement d'avant
+    ce chantier, conservé comme repli et jamais comme règle.
+
+    **`snapshot_date_source` garde `github_commit` pour tout ce qui est
+    entretenu**, et c'est ce qui protège le front. `ScreenerFooter.jsx` teste
+    `snapshotDateSource !== 'github_commit'` pour afficher « la date du dataset
+    amont n'a pas pu être lue » : lui servir une autre valeur sur une tranche
+    normale lui ferait annoncer un échec de lecture là où la lecture a été plus
+    FINE qu'avant. `github_commit` reste donc exact et majoritaire — c'est
+    toujours la date d'un commit GitHub, simplement celui du fichier plutôt que
+    celui du dossier. C'est la règle `ECB_MAIN_RATE` appliquée à une colonne.
+
+    La seule autre valeur écrite ici, `github_commit_never_updated`, porte un
+    fait mesuré sur **5 fichiers de 85** — l'amont ne les a jamais mis à jour.
+    Elle n'atteint pas le front : `read_snapshot` écarte les tranches
+    abandonnées, donc la source qu'il rend est toujours `github_commit`.
     """
     rows: list[dict[str, Any]] = []
     rejected: list[str] = []
     seen: dict[str, str] = {}
+    per_file = file_snapshots or {}
 
     for filename, df in frames:
+        snap = per_file.get(filename)
+        file_date = snap.date if snap else snapshot_date
+        file_source = snap.source if snap else snapshot_date_source
         for record in df.to_dict("records"):
             symbol = _clean(record.get("symbol"))
             name = _clean(record.get("name"))
@@ -188,8 +464,8 @@ def build_rows(
                     "mic": _clean(record.get("mic")),
                     "summary": _clean(record.get("summary")),
                     "delisted": _as_bool(record.get("delisted")),
-                    "snapshot_date": snapshot_date,
-                    "snapshot_date_source": snapshot_date_source,
+                    "snapshot_date": file_date,
+                    "snapshot_date_source": file_source,
                 }
             )
     return rows, rejected
@@ -240,12 +516,32 @@ async def refresh() -> int:
     ) as client:
         files = list_equity_files(client)
         snapshot_date, snapshot_source = resolve_snapshot(client)
+        file_snapshots, api_stats = resolve_file_snapshots(
+            client,
+            [meta["name"] for meta in files],
+            snapshot_date,
+            abandon_after_days=config.FRESHNESS_MAX_AGE_DAYS["universe"],
+        )
         logger.info(
-            "%d fichiers à ingérer, snapshot_date=%s (%s)",
+            "%d fichiers à ingérer, date du dossier=%s (%s) ; "
+            "%d datés individuellement en %d appels API (budget %d, "
+            "%d commits parcourus)",
             len(files),
             snapshot_date,
             snapshot_source,
+            api_stats["resolved"],
+            api_stats["api_calls"],
+            api_stats["budget"],
+            api_stats["commits_walked"],
         )
+        if file_snapshots:
+            logger.info(
+                "Étalement des dates amont : la plus ancienne %s, la plus "
+                "récente %s, %d dates distinctes",
+                min(s.date for s in file_snapshots.values()),
+                max(s.date for s in file_snapshots.values()),
+                len({s.date for s in file_snapshots.values()}),
+            )
 
         # Tout est téléchargé et validé AVANT la moindre écriture : une colonne
         # manquante dans le 84e fichier ne doit pas laisser 84 fichiers insérés.
@@ -262,7 +558,9 @@ async def refresh() -> int:
                 len(frames[-1][1]),
             )
 
-    rows, rejected = build_rows(frames, snapshot_date, snapshot_source)
+    rows, rejected = build_rows(
+        frames, snapshot_date, snapshot_source, file_snapshots
+    )
     try:
         inserted, updated = await upsert_rows(rows)
     finally:
@@ -271,14 +569,20 @@ async def refresh() -> int:
 
     for reason in rejected:
         logger.warning("REJET %s", reason)
+    dates_written = {row["snapshot_date"] for row in rows}
     logger.info(
         "Ingestion terminée : %d insérées, %d mises à jour, %d rejetées "
-        "(snapshot_date=%s, source=%s)",
+        "(dates amont : %d distinctes, de %s à %s ; date du dossier=%s, "
+        "source=%s, %d fichier(s) sur la date du dossier)",
         inserted,
         updated,
         len(rejected),
+        len(dates_written),
+        min(dates_written) if dates_written else None,
+        max(dates_written) if dates_written else None,
         snapshot_date,
         snapshot_source,
+        len(api_stats["fell_back_to_folder_date"]),
     )
     return 0
 

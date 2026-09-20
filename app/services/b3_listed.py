@@ -46,6 +46,16 @@ C'est le même principe que l'appariement à deux identifiants de
 `docs/cvm-bresil.md` §6 : un champ écrit par la place **à côté** de
 l'identifiant, jamais une comparaison de libellés.
 
+## Le second faux vert, à connaître AVANT d'ajouter un point d'entrée paginé
+
+Ce module n'appelle aucun point d'entrée paginé, donc il n'y est pas exposé —
+mais la trappe est armée pour la session qui en ajoutera un.
+**`pageSize >= 150` rend HTTP 200, 91 octets, `results: []`, `totalRecords:
+null` et `totalPages: null`.** Mesuré à 150, 200, 250, 300, 500, 1 000, 2 000 et
+5 000 : toutes vides, toutes en 200. `pageSize=120` fonctionne. Un client qui
+« optimiserait » en montant la page obtiendrait un annuaire VIDE sans aucune
+erreur. La borne exacte entre 120 et 150 n'a pas été mesurée.
+
 ## Débit
 
 B3 n'est **pas** un régulateur du dépôt : elle n'a ni `SEC_LIMITER`, ni

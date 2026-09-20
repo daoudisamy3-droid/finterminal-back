@@ -62,7 +62,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import base64
 import csv
 import io
 import json
@@ -70,8 +69,6 @@ import logging
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -99,7 +96,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app.config  # noqa: E402,F401  (charge `.env` avant que l'engine ne se fige)
 from app.db.database import Base, engine  # noqa: E402
 from app.db.models import CvmFinancialMetrics  # noqa: E402
-from app.services import cvm_facts, financial_metrics  # noqa: E402
+from app.services import b3_listed, cvm_facts, financial_metrics  # noqa: E402
 
 logger = logging.getLogger("refresh_cvm_bresil")
 
@@ -112,19 +109,20 @@ CVM_URL = (
 # Chaque millésime porte deux exercices, donc 2010 ouvre la profondeur à 2009.
 FIRST_YEAR = 2010
 
-B3_DETAIL = (
-    "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/"
-    "CompanyCall/GetDetail/{payload}"
-)
-
+# Le transport B3 vit dans `app/services/b3_listed.py` depuis le chantier
+# `b3-market-cap` : deux ingestions parlent maintenant à cette interface, et
+# deux transports auraient divergé sur le double décodage JSON ou sur la pause
+# de politesse sans qu'aucun test ne casse. Les constantes sont réexportées
+# ici parce qu'elles sont citées par les mesures et la documentation.
+#
 # B3 n'est PAS un régulateur du dépôt : elle n'a ni `SEC_LIMITER`, ni
 # `FINRA_LIMITER`, ni `CFTC_LIMITER`, et la règle « un limiteur par régulateur »
 # interdit d'emprunter celui d'un autre par commodité. Faute de limiteur propre,
-# le script s'auto-borne par une pause explicite et **journalise le nombre
-# d'appels émis**. 709 requêtes à 5 par seconde tiennent en ~2,5 minutes, une
-# fois par an.
-B3_DELAY_SECONDS = 0.20
-B3_TIMEOUT = 30.0
+# le transport s'auto-borne par une pause explicite et le script **journalise le
+# nombre d'appels émis**. 709 requêtes à 5 par seconde tiennent en ~2,5 minutes,
+# une fois par an.
+B3_DELAY_SECONDS = b3_listed.B3_DELAY_SECONDS
+B3_TIMEOUT = b3_listed.B3_TIMEOUT
 
 DOWNLOAD_CHUNK = 1 << 20  # 1 Mio
 UPSERT_BATCH = 500
@@ -266,37 +264,17 @@ def digest_vintage(
 def b3_detail(cvm_code: int) -> dict[str, Any] | None:
     """La fiche B3 d'un déposant, par son code CVM.
 
-    Deux pièges de transport, tous deux mesurés et non supposés :
+    Relais vers `app/services/b3_listed.get_detail`, qui porte les deux pièges
+    de transport mesurés — le **JSON doublement encodé** (sans le second
+    `json.loads`, 709 requêtes rendaient 0 appariement et zéro erreur) et le
+    **charset lu dans l'en-tête et jamais présumé**. La pause de politesse de
+    0,20 s est désormais DANS le transport : l'appelant ne peut plus l'oublier,
+    et c'est pour cela que `resolve_symbols` ne la pose plus lui-même.
 
-    1. **La réponse est du JSON DOUBLEMENT encodé** — un `json.loads` rend une
-       `str`. Sans le second, chaque réponse passait sans lever et ressortait
-       sans `cnpj` : 709 requêtes pour 0 appariement, et zéro erreur signalée.
-       Le faux vert exact que le dépôt proscrit.
-    2. **Le jeu de caractères diffère d'un point d'entrée à l'autre** — ce
-       point-ci sert du `ISO-8859-1`. Il est lu dans l'en-tête, jamais présumé.
+    La signature est conservée : c'est elle que `scripts/extract_cvm_fixtures`
+    et les mesures citent.
     """
-    body = json.dumps(
-        {"codeCVM": str(cvm_code), "language": "pt-br"}, separators=(",", ":")
-    )
-    payload = base64.b64encode(body.encode("utf-8")).decode("ascii")
-    request = urllib.request.Request(
-        B3_DETAIL.format(payload=payload),
-        headers={"Accept": "application/json", "User-Agent": "finterminal-cvm"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=B3_TIMEOUT) as response:
-            charset = response.headers.get_content_charset() or "utf-8"
-            text = response.read().decode(charset, errors="replace")
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        logger.warning("B3 codeCVM %s : %s", cvm_code, type(exc).__name__)
-        return None
-    try:
-        decoded = json.loads(text)
-        if isinstance(decoded, str):
-            decoded = json.loads(decoded)
-    except json.JSONDecodeError:
-        return None
-    return decoded if isinstance(decoded, dict) else None
+    return b3_listed.get_detail(cvm_code)
 
 
 def resolve_symbols(
@@ -315,7 +293,14 @@ def resolve_symbols(
     l'émetteur de la racine du symbole (`PETR4.SA` → `PETR`) et la chercher dans
     `issuingCompany` donne, pour `EMBR`, « EMBRAST INDÚSTRIA E COMÉRCIO » — pas
     Embraer. 1 604 des 3 525 entrées de l'annuaire B3 portent une racine sans
-    être cotées. `EMBR3.SA` aurait reçu les comptes d'une autre société.
+    être cotées.
+
+    **Et `EMBR3` n'existe pas** : Embraer cote `EMBJ3` (ISIN `BREMBJACNOR1`),
+    mesuré le 2026-09-20 par `GetDetail`, par l'indice IBRA et par l'échec de
+    yfinance. La ligne `EMBR3.SA` vient de l'amont FinanceDatabase, avec l'ISIN
+    de l'ADR. La voie courte aurait donc servi les comptes d'EMBRAST sous un
+    symbole qui n'est pas un code de négociation B3 — cf.
+    `docs/phase0/b3-api.md` §2.4.
     """
     by_code: dict[int, str] = {}
     for cnpj, row in index.items():
@@ -340,7 +325,9 @@ def resolve_symbols(
         counters["b3_queried"] += 1
         detail = b3_detail(cvm_code)
         calls += 1
-        time.sleep(B3_DELAY_SECONDS)
+        # La pause de politesse est dans le transport (`b3_listed.call`), plus
+        # ici : la poser aux deux endroits doublerait le coût de l'appariement
+        # (551 s mesurées) sans rien ménager de plus.
         if not detail or not detail.get("cnpj"):
             continue
         counters["b3_answered"] += 1

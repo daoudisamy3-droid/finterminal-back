@@ -54,14 +54,22 @@ déjà : seule change la valeur qu'on y écrit. `docs/no-nominal-ddl.md` s'appli
 sans être invoqué — `create_all` n'ajoute pas de colonne à une table peuplée, et
 ce chantier n'en demande aucune.
 
-**`snapshot_date_source` ne change pas de vocabulaire**, et c'est le point qui a
-dicté la forme. `github_commit` reste exact : c'est toujours la date d'un commit
-GitHub, simplement celui du fichier plutôt que celui du dossier. Le front teste
+**`snapshot_date_source` garde `github_commit` pour tout ce qui est
+entretenu**, et c'est le point qui a dicté la forme. Le front teste
 `snapshotDateSource !== 'github_commit'` pour afficher « la date du dataset
-amont n'a pas pu être lue » ; une troisième valeur lui aurait fait annoncer un
-échec de lecture **au moment précis où la lecture devenait plus fine**. C'est la
-règle `ECB_MAIN_RATE` appliquée à une colonne : corriger la donnée sous une
-étiquette stable rend le consommateur juste sans le toucher.
+amont n'a pas pu être lue » ; servir une autre valeur sur une tranche normale
+lui aurait fait annoncer un échec de lecture **au moment précis où la lecture
+devenait plus fine**. C'est la règle `ECB_MAIN_RATE` appliquée à une colonne.
+
+La seule autre valeur écrite, `github_commit_never_updated`, porte un fait
+mesuré sur **5 fichiers de 85** — l'amont ne les a jamais mis à jour — et sert
+de première moitié au critère d'abandon (§3.3). Elle n'atteint pas le front :
+`read_snapshot` écarte les tranches abandonnées.
+
+Le constat **ne coûte aucun appel de plus** : la phase 2 vise déjà exactement
+les fichiers candidats — les plus vieux, ceux que la marche n'atteint pas — et
+`per_page=2` au lieu de `per_page=1` suffit à distinguer « un seul commit dans
+tout l'historique » de « au moins deux ».
 
 **Le coût réseau est mesuré, pas supposé** (§6.3 des mesures). L'API GitHub
 anonyme plafonne à **60 req/h** : un appel par fichier en coûterait 85, donc
@@ -76,13 +84,14 @@ le comportement d'avant**, et le compte est journalisé.
 ### 3.1 Le champ global change de VALEUR, pas de nom
 
 `freshness.universe` date désormais la tranche la **plus ancienne**
-(`min(snapshot_date)`) et non la plus récente.
+(`min(snapshot_date)`) et non la plus récente — **parmi les tranches
+ENTRETENUES** (§3.3).
 
 | champ | avant | après |
 |---|---|---|
-| `snapshot_date` | `2026-09-13` | `2026-06-02` |
-| `age_days` | **7** | **110** |
-| `stale` | `false` | **`true`** |
+| `snapshot_date` | `2026-09-13` | `2026-08-02` |
+| `age_days` | **7** | **49** |
+| `stale` | `false` | `false` |
 | `max_age_days` | 100 | 100 *(inchangé)* |
 
 C'est l'arbitrage `ECB_MAIN_RATE`, assumé et lisible : **corriger la valeur sous
@@ -96,91 +105,172 @@ question qu'on lui pose n'est pas « quelque chose est-il récent ? » mais
 « puis-je me fier à la fraîcheur de ce qu'on me sert ? », et la seule réponse
 qui ne rajeunisse aucune tranche est celle de la plus vieille.
 
+**49 et non 110** parce que les cinq tranches de 110 jours sont abandonnées par
+l'amont et sortent du calcul de `stale` : c'est le partage du §3.3, et il ne les
+cache pas, il les nomme ailleurs.
+
 ### 3.2 Le sous-bloc `slices`, ADDITIF
 
 Sans lui, le passage de `max` à `min` échangerait un mensonge contre un autre :
-`age_days: 110` laisserait croire que les 112 688 lignes datent de 110 jours,
-alors que **7 d'entre elles** seulement sont dans ce cas.
+`age_days: 49` laisserait croire que les 112 681 lignes entretenues datent
+toutes de 49 jours, alors que 11 224 d'entre elles datent de 7 jours.
 
 ```json
 "slices": {
-  "distinct_dates": 5, "rows_total": 112688,
-  "oldest": {"snapshot_date": "2026-06-02", "age_days": 110, "rows": 7},
+  "distinct_dates": 4, "rows_total": 112681,
+  "oldest": {"snapshot_date": "2026-08-02", "age_days": 49, "rows": 62000},
   "newest": {"snapshot_date": "2026-09-13", "age_days": 7, "rows": 11224},
-  "rows_over_threshold": 7
+  "rows_over_threshold": 0
 }
 ```
-
-Les trois nombres sont mesurés le 2026-09-20 : **7 lignes** au 2026-06-02
-(`BTS` 3, `NAE` 1, `OBB` 1, `OEM` 1, `OQX` 1) et **11 224** au 2026-09-13
-(`NYQ.csv` 4 166 + `NMS.csv` 7 058). Ils ne seront écrits en base qu'au
-prochain `refresh_universe` : **aucune ingestion n'a été lancée par cette
-branche.**
 
 **Un consommateur qui ignore ce bloc n'est pas cassé** — c'est la règle
 d'additivité que le dépôt applique déjà (`ECB_MRR` à côté d'`ECB_MAIN_RATE`,
 `market_cap_status` à côté de `market_cap`). `rows_over_threshold` est ce qui
-rend le `stale` **lisible plutôt qu'alarmant**. `distinct_dates: 1` signale à
-lui seul que l'ingestion n'a pas pu dater les fichiers un par un et a tout posé
-sur la date du dossier : le repli se lit, sans qu'aucun champ ait eu à
+rend un futur `stale` **lisible plutôt qu'alarmant**. `distinct_dates: 1`
+signale à lui seul que l'ingestion n'a pas pu dater les fichiers un par un et a
+tout posé sur la date du dossier : le repli se lit, sans qu'aucun champ ait eu à
 l'affirmer.
 
 Le bloc n'est servi que pour `universe` (`_FRESHNESS_OLDEST_SLICE_WINS`). Les
 cinq autres jeux viennent chacun d'une ingestion unique, datée d'un seul tenant.
 
-### 3.3 Pourquoi le seuil n'a PAS été retouché
+### 3.3 « En retard » et « abandonné par l'amont » sont DEUX faits
 
-`stale` passe à `true` et **le seuil reste à 100**. Le réflexe serait de le
-relever pour faire verdir le voyant ; la mesure l'interdit.
+**C'est l'arbitrage rendu par le product owner après une première version de
+cette branche**, qui faisait passer `stale` à `true` en permanence. Il est
+motivé, et le motif est une mesure.
 
-**Les cinq fichiers les plus vieux n'ont qu'un seul commit dans toute leur
-histoire** (2026-06-02, leur création). Leur âge croît d'un jour par jour,
-indéfiniment. Donc :
+`stale` veut dire **« notre rafraîchissement est en retard »**. C'est ce que
+`scripts/check_schedules.py` lit, c'est ce sur quoi on agit, et c'est un signal
+qui marche — un cron au rouge a déjà été repéré grâce à lui. Une alerte
+perpétuelle le détruirait.
 
-- **aucun `refresh_universe` ne fera baisser cet âge** — c'est le no-op du §1.2
-  des mesures, généralisé ;
-- **aucune valeur de `max_age_days` ne le contient durablement** : 130 ou 200 ne
-  font que déplacer la date à laquelle l'alerte repart.
+Or les cinq tranches de 110 jours ne disent pas un retard. **Elles n'ont qu'un
+seul commit dans tout leur historique amont** (2026-06-02, leur création) :
+FinanceDatabase les a écrites une fois et n'y est jamais revenu. Aucun
+`refresh_universe` ne fera baisser cet âge, et **aucune valeur de
+`max_age_days` ne le contient durablement** — 130 ou 200 ne font que repousser
+la même alerte, tout en émoussant le seuil pour les tranches qui méritent qu'on
+crie. Deux faits différents sous un seul mot, c'est ce que ce dépôt refuse
+ailleurs ; ils méritent deux champs.
 
-Relever le seuil serait donc l'**étiquette confortable sur la mauvaise donnée**
-que ce dépôt proscrit, et elle n'achèterait même pas le confort qu'elle promet.
+**Le critère se mesure, il ne se devine pas.** Une tranche est déclarée
+abandonnée quand les **deux** conditions tiennent :
+
+1. l'historique amont du fichier tient en **un seul commit** — constaté à
+   l'ingestion, enregistré dans `snapshot_date_source` sous
+   `github_commit_never_updated` ;
+2. son âge dépasse **`max_age_days`, le même seuil de 100 jours** — pas un
+   second seuil de complaisance — appliqué à la LECTURE.
+
+Les deux sont nécessaires : un fichier jamais mis à jour mais récent n'est pas
+abandonné, il vient d'être créé.
+
+**Le critère a été vérifié avant d'être écrit**, et il ne capture aucune petite
+place légitimement stable :
+
+| fichier | taille | commits amont | âge | verdict |
+|---|---:|---:|---:|---|
+| `OBB.csv` | 233 o | **1** | 110 j | **abandonné** |
+| `SAT.csv` | **258 o** | **2** | 49 j | entretenu |
+| `NAE.csv` | 260 o | **1** | 110 j | **abandonné** |
+| `OEM.csv` | 321 o | **1** | 110 j | **abandonné** |
+| `OQX.csv` | 901 o | **1** | 110 j | **abandonné** |
+| `ENX.csv` | 969 o | **2** | 49 j | entretenu |
+| `PCX.csv` | 2 280 o | 5 | 44 j | entretenu |
+| `BTS.csv` | 2 710 o | **1** | 110 j | **abandonné** |
+| `SAP.csv` | 13 545 o | **2** | 70 j | entretenu |
+
+**C'est l'historique amont qui sépare, pas la taille** : `SAT.csv` pèse 258
+octets — moins que `NAE.csv` — et reste entretenu. Et surtout, **`SAP.csv` est
+né dans le même lot du 2026-06-02 que les cinq abandonnés** : l'amont y est
+revenu le 2026-07-12, aux autres jamais. Le critère retient exactement 5
+fichiers sur 85, et le contrôle négatif tient.
+
+Deux des cinq ne portent d'ailleurs qu'une ligne de **test de l'amont** —
+`YTESTQFTACHYON` (« TACHYON HEARBEAT ») dans `NAE.csv`, `TESTM` dans `OBB.csv`.
+
+**Rien n'est masqué.** Le bloc `abandoned_slices` est servi, toujours :
+
+```json
+"abandoned_slices": {
+  "count": 5, "rows": 7,
+  "exchanges": ["BTS", "NAE", "OBB", "OEM", "OQX"],
+  "oldest_snapshot_date": "2026-06-02", "oldest_age_days": 110,
+  "criterion": "upstream history is a single commit AND age exceeds max_age_days"
+}
+```
+
+**Le poids en lignes est servi à côté du compte** pour qu'on ne puisse jamais
+confondre « 5 tranches » et « 7 lignes sur 112 688 ». Le critère lui-même est
+servi, comme `max_age_days` l'est à côté de `age_days` : un lecteur qui ne
+partage pas notre définition doit pouvoir la juger. Et `slices` et
+`abandoned_slices` **partitionnent la table** — la somme de leurs lignes se
+vérifie de l'extérieur.
+
+**Le partage ne met rien en sourdine**, et c'est le second test qui le prouve :
+une tranche ENTRETENUE au-delà du seuil rougit toujours `stale` et le
+surveillant crie toujours `JEU PÉRIMÉ`. Vérifié sur la production
+reconstituée :
+
+| scénario | `age_days` | `stale` | surveillant |
+|---|---:|---|---|
+| 5 tranches abandonnées (7 lignes) + 800 entretenues | **49** | **`false`** | **pas d'alerte de péremption** |
+| 1 tranche entretenue à 150 j + 500 à 7 j | **150** | **`true`** | **`JEU PÉRIMÉ / âge 150 j >= seuil 100 j`** |
 
 ### 3.4 Ce que ça déplace chez les consommateurs
 
 | consommateur | effet | action requise |
 |---|---|---|
-| `scripts/check_schedules.py` | alerte `universe \| JEU PÉRIMÉ \| âge 110 j >= seuil 100 j`, **sortie 1** | **arbitrage product owner** (§4) |
-| `/api/v1/screener` (`snapshot_date`) | `2026-09-13` → `2026-06-02` via `read_snapshot` | aucune — le front affiche la date telle quelle |
+| `scripts/check_schedules.py` | **reste vert sur `universe`** — et crie toujours sur une tranche entretenue en retard | **aucune** |
+| `/api/v1/screener` (`snapshot_date`) | `2026-09-13` → `2026-08-02` via `read_snapshot` | aucune — le front affiche la date telle quelle |
 | `/api/v1/ticker/{s}/peers` (`snapshot_date`) | idem | aucune |
-| `ScreenerFooter.jsx` (front) | affiche une date plus ancienne ; `snapshotDateSource` inchangé, donc **pas** de mention « date d'ingestion » | **aucune** — le front n'est pas touché |
-| outil MCP `health` | `freshness.universe` change de valeur, gagne `slices` | aucune — relais transparent |
+| `ScreenerFooter.jsx` (front) | affiche une date plus ancienne ; `snapshotDateSource` reste `github_commit`, donc **pas** de mention « date d'ingestion » | **aucune** — le front n'est pas touché |
+| outil MCP `health` | `freshness.universe` change de valeur, gagne `slices` et `abandoned_slices` | aucune — relais transparent |
 | tout lecteur de `freshness.universe.age_days` | valeur plus grande, jamais plus petite | aucune rupture de forme |
+
+**Pourquoi le front ne bouge pas, alors qu'une troisième valeur de
+`snapshot_date_source` existe désormais.** `github_commit_never_updated` n'est
+écrite que sur les lignes des tranches abandonnées, et `read_snapshot` les
+écarte : la source rendue au screener est donc toujours `github_commit`. Le
+test `!== 'github_commit'` du front continue de ne s'allumer que sur un vrai
+repli d'ingestion, ce pour quoi il a été écrit.
 
 **`read_snapshot` était non déterministe** et ce chantier le corrige au passage :
 son `limit(1)` n'avait pas d'`order_by`, ce qui ne se voyait pas tant que les
 112 688 lignes partageaient une date. Dès qu'elles ne la partagent plus, la date
 servie par le screener aurait changé d'un appel à l'autre selon le plan de
-Postgres. Elle sert maintenant la ligne la plus ancienne, de façon stable.
+Postgres. Elle sert maintenant la plus vieille ligne ENTRETENUE, de façon
+stable.
 
 ## 4. Ce qui reste ouvert
 
-1. **L'alerte permanente du surveillant.** `universe` sort désormais en `JEU
-   PÉRIMÉ` sur 7 lignes de 112 688, venues de cinq tranches que l'amont a
-   abandonnées. Trois issues, toutes des décisions produit : écarter ces
-   tranches de l'ingestion ; leur donner un seuil propre ; ou assumer
-   l'alerte. **Non tranché ici** — le surveillant n'a pas été touché.
-2. **Dater le jeu de RÉSULTATS plutôt que l'univers entier.** `read_snapshot`
-   sert la plus vieille date de toute la table ; une recherche qui ne rend que
-   des lignes `NYQ` mériterait la date de `NYQ`. Cela demande de toucher la
-   requête du screener, hors périmètre (chantier `feat/b3-market-cap` en cours
-   sur ces fichiers).
+1. **Dater le jeu de RÉSULTATS plutôt que l'univers entier.** `read_snapshot`
+   sert la plus vieille date entretenue de toute la table ; une recherche qui ne
+   rend que des lignes `NYQ` mériterait la date de `NYQ`. Cela demande de
+   toucher la requête du screener, hors périmètre (chantier
+   `feat/b3-market-cap` en cours sur ces fichiers).
+2. **Les lignes zombies, et le partage les rend plus importantes.**
+   `refresh_universe` n'efface rien (§1.3 des mesures) : un symbole retiré de
+   l'amont garde sa dernière date connue indéfiniment et pèserait sur
+   `min(snapshot_date)` — **du côté ENTRETENU**, puisque sa source resterait
+   `github_commit`. Il rougirait donc `stale` sans qu'aucun rafraîchissement
+   n'y puisse rien : exactement le défaut que le §3.3 vient de fermer, par une
+   autre porte. Le cas ne se produit pas aujourd'hui (les deux ensembles
+   coïncident exactement, §1.4 des mesures) et **n'est pas traité ici**, mais
+   il est désormais visible dans un champ servi.
 3. **La stabilité de l'étalement dans le temps.** Une seule photo, le
    2026-09-20, cinq dates distinctes. Rien ne dit que c'est la norme.
-4. **Les lignes zombies.** `refresh_universe` n'efface rien (§1.3 des mesures) :
-   un symbole retiré de l'amont garde sa dernière date connue indéfiniment et
-   pèsera donc sur `min(snapshot_date)`. Le cas ne se produit pas aujourd'hui
-   (les deux ensembles coïncident exactement) mais la propriété est désormais
-   visible dans un champ servi.
+4. **Le critère d'abandon repose sur une seule observation par fichier.** Cinq
+   fichiers à un commit aujourd'hui ; je n'ai pas mesuré combien des 85 sont à
+   un commit tout en restant sous le seuil, donc combien pourraient basculer
+   au prochain trimestre. Le contrôle négatif (`SAP.csv`, `SAT.csv`) tient,
+   mais il porte sur quelques fichiers, pas sur les 85.
+5. **Une place réellement retirée par l'amont** (fichier supprimé, pas
+   abandonné) n'est couverte par rien : elle n'apparaîtrait plus dans le
+   listing, ses lignes resteraient en base avec leur dernière date et leur
+   dernière source. C'est le cas zombie du point 2, à l'échelle d'une place.
 
 ## 5. Surface à rebaser pour `feat/b3-market-cap`
 

@@ -8,13 +8,14 @@ communauté, et `market_cap` est une catégorie textuelle, jamais un montant.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import and_, not_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app import config
 from app.db.models import Universe
 
 # Nom de source remonté dans toutes les réponses de la couche universe.
@@ -48,6 +49,24 @@ def clean_sector(raw: Any) -> str | None:
 # Origines possibles de snapshot_date, remontées telles quelles dans les réponses.
 SNAPSHOT_SOURCE_COMMIT = "github_commit"
 SNAPSHOT_SOURCE_RUN = "ingestion_run"
+
+# Un fichier amont dont l'historique ENTIER tient en un seul commit : l'amont
+# l'a écrit une fois et n'y est jamais revenu.
+#
+# **C'est un FAIT MESURÉ, pas un verdict.** Le nom dit ce qu'on a constaté —
+# l'amont n'a jamais mis ce fichier à jour — et pas ce qu'on en conclut. Le
+# verdict « tranche abandonnée » croise ce fait avec l'âge, et il est DÉRIVÉ à
+# la lecture dans `/health`, jamais stocké : c'est l'arbitrage de `halal_status`
+# et du bloc `freshness` lui-même, où un booléen de péremption stocké serait
+# faux dès le lendemain.
+#
+# Mesuré le 2026-09-20, ce fait sépare exactement ce qu'il doit séparer. Les
+# six fichiers créés par le lot du 2026-06-02 : `SAP.csv` a reçu un second
+# commit le 2026-07-12, les cinq autres (`BTS`, `NAE`, `OBB`, `OEM`, `OQX`)
+# jamais. Et la TAILLE ne sépare rien — `SAT.csv` pèse 258 octets, moins que
+# `NAE.csv` (260), et porte deux commits : une petite place entretenue reste
+# entretenue.
+SNAPSHOT_SOURCE_NEVER_UPDATED = "github_commit_never_updated"
 
 # Défaut du screener : cohérence avec le gate US-only des endpoints d'analyse.
 DEFAULT_COUNTRY = "United States"
@@ -142,6 +161,41 @@ LIST_COLUMNS = (
 )
 
 
+def abandoned_slice_clause(today: date):
+    """La clause SQL qui isole les tranches amont ABANDONNÉES.
+
+    **Deux faits différents méritaient deux champs.** `stale` veut dire « notre
+    rafraîchissement est en retard » — c'est ce que `scripts/check_schedules.py`
+    lit et ce sur quoi on agit. Une tranche dont l'historique amont tient en un
+    seul commit ne dit pas ça : elle dit que **l'amont a abandonné cette
+    place**, et aucun `refresh_universe` n'y changera jamais rien. Les fondre
+    sous un seul mot donnerait une alerte perpétuelle et inagissable, qui
+    détruirait la seule qui marche.
+
+    Le critère croise donc **deux mesures** :
+
+    1. l'amont n'a jamais mis ce fichier à jour (`SNAPSHOT_SOURCE_NEVER_UPDATED`,
+       constaté à l'ingestion) ;
+    2. son âge dépasse le seuil de péremption du jeu — **le même seuil, 100
+       jours, pas un second seuil de complaisance**.
+
+    Les deux sont nécessaires : un fichier jamais mis à jour mais RÉCENT n'est
+    pas abandonné, il vient d'être créé. Mesuré le 2026-09-20, le croisement
+    retient exactement 5 fichiers sur 85 — `BTS`, `NAE`, `OBB`, `OEM`, `OQX`,
+    soit **7 lignes sur 112 688** — et laisse dehors `SAP.csv`, né dans le même
+    lot du 2026-06-02 mais revu le 2026-07-12.
+
+    **Le verdict est dérivé à la lecture**, d'où le `today` en paramètre : une
+    tranche entretenue qui franchit le seuil doit rougir `stale` le jour même,
+    sans attendre une réingestion.
+    """
+    floor = today - timedelta(days=config.FRESHNESS_MAX_AGE_DAYS["universe"])
+    return and_(
+        Universe.snapshot_date_source == SNAPSHOT_SOURCE_NEVER_UPDATED,
+        Universe.snapshot_date < floor,
+    )
+
+
 async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
     """Date du snapshot en base et son origine (None si l'univers est vide).
 
@@ -161,6 +215,14 @@ async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
     tranche brésilienne du screener au 2026-09-13 quand `SAO.csv` n'a pas bougé
     depuis le 2026-08-02.
 
+    **Les tranches ABANDONNÉES par l'amont sont écartées** (cf.
+    `abandoned_slice_clause`), pour la même raison qu'au bloc `freshness` :
+    dater tout l'univers du 2026-06-02 à cause de 7 lignes venues de places que
+    FinanceDatabase n'écrit plus vieillirait de 61 jours une donnée entretenue.
+    Effet de bord voulu : la source rendue reste `github_commit`, donc le front
+    n'affiche jamais « la date du dataset amont n'a pas pu être lue » pour une
+    valeur qu'il ne connaît pas.
+
     Le raffinement laissé ouvert : dater le jeu de résultats RÉELLEMENT servi
     plutôt que l'univers entier. Il demande de toucher la requête du screener,
     hors du périmètre de ce chantier.
@@ -168,6 +230,7 @@ async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
     row = (
         await session.execute(
             select(Universe.snapshot_date, Universe.snapshot_date_source)
+            .where(not_(abandoned_slice_clause(date.today())))
             # `symbol` ne départage que les ex æquo de date, pour que la
             # SOURCE rendue soit stable elle aussi. Pas `SYMBOL_ORDER` ici :
             # son `COLLATE "C"` existe pour rendre un curseur de pagination

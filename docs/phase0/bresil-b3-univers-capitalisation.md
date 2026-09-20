@@ -722,7 +722,11 @@ trois portes :
    notre cadence.
 2. **Aucune valeur de `max_age_days` ne contient durablement cet âge.** Relever
    le seuil de 100 à 130, ou à 200, ne fait que déplacer la date à laquelle
-   l'alerte repart. C'est pourquoi le seuil n'a **pas** été retouché.
+   l'alerte repart, tout en émoussant le seuil pour les tranches qui méritent
+   qu'on crie. C'est pourquoi le seuil n'a **pas** été retouché — et pourquoi
+   la solution n'est pas un seuil mais un **partage** : « en retard » et
+   « abandonné par l'amont » sont deux faits, et le §6.5 mesure le critère qui
+   les sépare.
 3. Le poids de ces cinq tranches est dérisoire : **7 lignes sur 112 688**
    (`BTS` 3, `NAE` 1, `OBB` 1, `OEM` 1, `OQX` 1), soit **4 425 octets sur
    93 269 538** du dataset — 0,005 %.
@@ -791,15 +795,108 @@ const isRunDate = snapshotDateSource && snapshotDateSource !== COMMIT_SOURCE;
 // -> « (date d'ingestion, la date du dataset amont n'a pas pu être lue) »
 ```
 
-**Introduire une troisième valeur de `snapshot_date_source` (`github_commit_file`
-par exemple) aurait fait afficher au front « la date du dataset amont n'a pas pu
-être lue » — une affirmation FAUSSE, précisément au moment où la lecture est
-devenue plus fine.** D'où la décision de ne pas toucher au vocabulaire :
-`github_commit` reste exact, c'est toujours la date d'un commit GitHub. C'est la
-règle `ECB_MAIN_RATE` appliquée à une colonne — corriger la donnée sous une
-étiquette stable rend le consommateur juste sans le toucher.
+**Marquer les tranches ENTRETENUES d'une valeur autre que `github_commit`
+aurait fait afficher au front « la date du dataset amont n'a pas pu être lue » —
+une affirmation FAUSSE, précisément au moment où la lecture est devenue plus
+fine.** D'où la décision : `github_commit` reste la valeur de tout ce qui est
+entretenu, et c'est la règle `ECB_MAIN_RATE` appliquée à une colonne — corriger
+la donnée sous une étiquette stable rend le consommateur juste sans le toucher.
 
-### 6.5 Ce que je n'ai PAS mesuré, nommé
+La seule autre valeur écrite, `github_commit_never_updated` (§6.5), ne porte que
+sur les 5 fichiers abandonnés et **n'atteint jamais le front** : `read_snapshot`
+écarte ces tranches, donc la source servie au screener reste `github_commit`.
+Le test `!== 'github_commit'` continue de ne s'allumer que sur un vrai repli
+d'ingestion, ce pour quoi il a été écrit.
+
+### 6.5 Le critère d'ABANDON, vérifié avant d'être écrit
+
+Le §6.2 montre que l'âge des cinq tranches les plus vieilles croît sans borne.
+L'arbitrage du product owner (2026-09-20) en tire la conséquence : `stale` doit
+continuer de vouloir dire « notre rafraîchissement est en retard », donc une
+tranche que l'amont a abandonnée ne doit pas le rougir — mais elle doit être
+**nommée**. Reste à mesurer le critère qui sépare les deux.
+
+**Critère proposé** : l'historique amont du fichier tient en **un seul commit**
+ET son âge dépasse `max_age_days` (100 jours, le même seuil, pas un second).
+
+**(a) Combien de fichiers dépassent le seuil aujourd'hui ? Cinq.** Les 85 dates
+du §6.1 donnent directement la réponse : `BTS`, `NAE`, `OBB`, `OEM`, `OQX`, à
+110 jours. Tous les autres sont à 70 jours ou moins.
+
+**(b) Ces cinq n'ont-ils qu'un commit ? Oui, les cinq** (`m_critere.py`,
+`critere_out.json`, `per_page=30`).
+
+**(c) Le critère capture-t-il une petite place légitimement stable ? Non.**
+C'est la vérification qui compte, et elle tient dans un tableau :
+
+| fichier | taille | commits amont | âge | verdict |
+|---|---:|---:|---:|---|
+| `OBB.csv` | 233 o | **1** | 110 j | **abandonné** |
+| `SAT.csv` | **258 o** | **2** | 49 j | entretenu |
+| `NAE.csv` | 260 o | **1** | 110 j | **abandonné** |
+| `OEM.csv` | 321 o | **1** | 110 j | **abandonné** |
+| `OQX.csv` | 901 o | **1** | 110 j | **abandonné** |
+| `ENX.csv` | 969 o | **2** | 49 j | entretenu |
+| `PCX.csv` | 2 280 o | 5 | 44 j | entretenu |
+| `BTS.csv` | 2 710 o | **1** | 110 j | **abandonné** |
+| `OQB.csv` | 4 137 o | 5 | 44 j | entretenu |
+| `SAP.csv` | 13 545 o | **2** | 70 j | entretenu |
+
+**La taille ne sépare rien.** `SAT.csv` pèse 258 octets — moins que `NAE.csv`
+(260) — et porte deux commits : une petite place entretenue reste entretenue,
+et le critère ne l'approche même pas (49 jours, très loin du seuil).
+
+**Le contrôle décisif est `SAP.csv`.** Son historique : `2026-07-12`, puis
+`2026-06-02`. **Il est né dans le MÊME lot de création que les cinq
+abandonnés** — le 2026-06-02, FinanceDatabase a créé six fichiers de place.
+L'amont est revenu sur un seul d'entre eux. Le critère distingue exactement
+celui-là des cinq autres, et il le distingue par la bonne raison.
+
+**(d) Combien des 85 sont hors de portée de la marche ?** Six — les cinq plus
+`SAP.csv` — et 30 fichiers ont été touchés **au moins deux fois** en seulement
+14 commits, donc ne peuvent structurellement pas être candidats.
+
+**(e) Ce que les fichiers abandonnés contiennent**, lu dans les CSV bruts :
+
+```
+NAE.csv : YTESTQFTACHYON, "TACHYON HEARBEAT"   <- ligne de TEST de l'amont
+OBB.csv : TESTM, (aucun nom)                   <- ligne de TEST de l'amont
+OEM.csv : GPKE, Graystone Park Enterprises Inc.
+OQX.csv : SLVRF, Silver One Resources Inc.
+BTS.csv : CATG, CBOE, VXZ                      <- 3 lignes
+```
+
+**Deux des cinq ne portent qu'une ligne de test de l'amont.** Ce ne sont pas
+des places de cotation abandonnées au sens métier : ce sont des artefacts que
+FinanceDatabase a produits une fois et n'a jamais nettoyés. Le critère les
+attrape pour la bonne raison — personne n'y est jamais revenu.
+
+**(f) Le surveillant, dans les deux sens**, sur la production reconstituée
+(`m_surveillant.py`) :
+
+| scénario | `age_days` | `stale` | `scripts/check_schedules.py` |
+|---|---:|---|---|
+| 5 tranches abandonnées (7 lignes) + 800 lignes entretenues | **49** | **`false`** | **pas d'alerte de péremption** |
+| 1 tranche ENTRETENUE à 150 j + 500 lignes à 7 j | **150** | **`true`** | **`JEU PÉRIMÉ / âge 150 j >= seuil 100 j`** |
+
+**Le partage éteint l'alerte inagissable sans mettre en sourdine celle qui
+sert.** C'était la condition posée par l'arbitrage, et elle est vérifiée dans
+les deux sens.
+
+### 6.6 Ce que la partie 6.5 n'a PAS mesuré
+
+1. **Combien des 85 fichiers sont à un commit unique tout en restant sous le
+   seuil.** Le savoir coûterait ~85 appels, au-dessus du quota anonyme de 60/h.
+   Je sais que 30 fichiers ont ≥ 2 commits et que 6 sont hors de portée de la
+   marche ; les 49 restants ne sont pas départagés. **Conséquence : je ne peux
+   pas dire combien de tranches basculeraient si l'amont s'arrêtait demain.**
+2. **La profondeur d'historique avant le 2026-06-02.** `per_page=30` ne rend
+   qu'un commit pour les cinq : je n'ai pas vérifié qu'aucune réécriture
+   d'historique amont n'a effacé des commits antérieurs.
+3. **Le comportement d'une place SUPPRIMÉE en amont** (fichier retiré du
+   listing), qui est un cas différent de l'abandon et qu'aucun champ ne couvre.
+
+### 6.7 Ce que je n'ai PAS mesuré, nommé
 
 1. **La profondeur de l'historique des 5 fichiers abandonnés avant le
    2026-06-02.** `per_page=10` ne rend qu'un commit pour chacun ; je n'ai pas

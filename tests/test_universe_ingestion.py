@@ -8,15 +8,20 @@ multi-cotations d'une même société, places hors whitelist US.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from app.db.models import Universe
-from app.models.universe import EXPECTED_COLUMNS, SNAPSHOT_SOURCE_COMMIT
+from app.models.universe import (
+    EXPECTED_COLUMNS,
+    SNAPSHOT_SOURCE_COMMIT,
+    SNAPSHOT_SOURCE_NEVER_UPDATED,
+)
 from scripts.refresh_universe import (
+    FileSnapshot,
     SchemaError,
     build_rows,
     build_upsert,
@@ -185,7 +190,8 @@ def test_chaque_ligne_porte_la_date_de_SON_fichier_amont(frame):
         [("NYQ.csv", recent), ("SAO.csv", ancien)],
         DOSSIER,
         SNAPSHOT_SOURCE_COMMIT,
-        {"NYQ.csv": DOSSIER, "SAO.csv": VIEUX},
+        {"NYQ.csv": FileSnapshot(DOSSIER, SNAPSHOT_SOURCE_COMMIT),
+         "SAO.csv": FileSnapshot(VIEUX, SNAPSHOT_SOURCE_COMMIT)},
     )
     par_symbole = {r["symbol"]: r["snapshot_date"] for r in rows}
     symboles_recents = {s for s in recent["symbol"] if isinstance(s, str) and s}
@@ -208,7 +214,8 @@ def test_la_tranche_ancienne_n_est_JAMAIS_rajeunie_par_la_date_du_dossier(frame)
         [("NYQ.csv", recent), ("SAO.csv", ancien)],
         DOSSIER,
         SNAPSHOT_SOURCE_COMMIT,
-        {"NYQ.csv": DOSSIER, "SAO.csv": VIEUX},
+        {"NYQ.csv": FileSnapshot(DOSSIER, SNAPSHOT_SOURCE_COMMIT),
+         "SAO.csv": FileSnapshot(VIEUX, SNAPSHOT_SOURCE_COMMIT)},
     )
     dates = {r["snapshot_date"] for r in rows}
     assert dates == {DOSSIER, VIEUX}, "les deux âges doivent survivre à l'ingestion"
@@ -224,7 +231,7 @@ def test_un_fichier_sans_date_individuelle_retombe_sur_celle_du_dossier(frame):
         [("NYQ.csv", recent), ("SAO.csv", ancien)],
         DOSSIER,
         SNAPSHOT_SOURCE_COMMIT,
-        {"SAO.csv": VIEUX},  # NYQ.csv absent de la table
+        {"SAO.csv": FileSnapshot(VIEUX, SNAPSHOT_SOURCE_COMMIT)},  # NYQ.csv absent
     )
     par_fichier = {r["symbol"]: r["snapshot_date"] for r in rows}
     symboles_recents = {s for s in recent["symbol"] if isinstance(s, str) and s}
@@ -305,10 +312,10 @@ def test_la_marche_date_chaque_fichier_par_SON_commit():
     dates, stats = resolve_file_snapshots(
         gh, ["NYQ.csv", "NMS.csv", "SAO.csv"], DOSSIER
     )
-    assert dates["NYQ.csv"] == date(2026, 9, 13)
-    assert dates["NMS.csv"] == date(2026, 9, 13)
+    assert dates["NYQ.csv"].date == date(2026, 9, 13)
+    assert dates["NMS.csv"].date == date(2026, 9, 13)
     # Le commit le PLUS RÉCENT gagne : NYQ est touché deux fois.
-    assert dates["SAO.csv"] == date(2026, 8, 2)
+    assert dates["SAO.csv"].date == date(2026, 8, 2)
     assert stats["fell_back_to_folder_date"] == []
 
 
@@ -322,8 +329,8 @@ def test_un_fichier_que_la_marche_n_atteint_pas_est_interroge_nominativement():
         par_fichier={"BTS.csv": [_commit("zzz", "2026-06-02T10:00:00Z")]},
     )
     dates, stats = resolve_file_snapshots(gh, ["NYQ.csv", "BTS.csv"], DOSSIER)
-    assert dates["NYQ.csv"] == date(2026, 9, 13)
-    assert dates["BTS.csv"] == date(2026, 6, 2)
+    assert dates["NYQ.csv"].date == date(2026, 9, 13)
+    assert dates["BTS.csv"].date == date(2026, 6, 2)
     assert stats["fell_back_to_folder_date"] == []
     assert any("path=database/equities/BTS.csv" in c for c in gh.calls)
 
@@ -378,4 +385,116 @@ def test_une_liste_de_fichiers_TRONQUEE_ne_rajeunit_jamais_un_fichier():
     )
     dates, stats = resolve_file_snapshots(gh, ["SAO.csv"], DOSSIER)
     assert stats["commits_truncated"] == 1
-    assert dates["SAO.csv"] == date(2026, 8, 2)  # plus vieux, jamais plus jeune
+    assert dates["SAO.csv"].date == date(2026, 8, 2)  # plus vieux, jamais plus jeune
+
+
+# ---------------------------------------------------------------------------
+# « Jamais mis à jour en amont » — le FAIT que le verdict d'abandon croisera
+#
+# Mesuré le 2026-09-20 : 5 fichiers sur 85 n'ont qu'un seul commit dans tout
+# leur historique (`BTS`, `NAE`, `OBB`, `OEM`, `OQX`, créés le 2026-06-02).
+# `SAP.csv`, né dans le MÊME lot, a reçu un second commit le 2026-07-12 : c'est
+# l'historique amont qui sépare, pas la taille ni la date de création.
+# ---------------------------------------------------------------------------
+
+SEUIL = 100
+
+
+def test_un_fichier_a_commit_UNIQUE_est_marque_jamais_mis_a_jour():
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    gh = _FakeGitHub(
+        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        details={"aaa": _detail(["NYQ.csv"])},
+        par_fichier={"BTS.csv": [_commit("zzz", "2026-01-02T10:00:00Z")]},
+    )
+    dates, stats = resolve_file_snapshots(
+        gh, ["NYQ.csv", "BTS.csv"], DOSSIER, abandon_after_days=SEUIL
+    )
+    assert dates["BTS.csv"].source == SNAPSHOT_SOURCE_NEVER_UPDATED
+    assert stats["never_updated_upstream"] == ["BTS.csv"]
+    # La marche ne prouve jamais l'unicité : le doute va vers « entretenu ».
+    assert dates["NYQ.csv"].source == SNAPSHOT_SOURCE_COMMIT
+
+
+def test_un_fichier_a_DEUX_commits_reste_entretenu_meme_tres_vieux():
+    """`SAP.csv` : même lot de création, un second commit, donc entretenu."""
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    gh = _FakeGitHub(
+        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        details={"aaa": _detail(["NYQ.csv"])},
+        par_fichier={
+            "SAP.csv": [
+                _commit("yyy", "2026-01-12T10:00:00Z"),
+                _commit("zzz", "2026-01-02T10:00:00Z"),
+            ]
+        },
+    )
+    dates, stats = resolve_file_snapshots(
+        gh, ["NYQ.csv", "SAP.csv"], DOSSIER, abandon_after_days=SEUIL
+    )
+    assert dates["SAP.csv"].source == SNAPSHOT_SOURCE_COMMIT
+    assert stats["never_updated_upstream"] == []
+
+
+def test_le_constat_d_unicite_ne_coute_AUCUN_appel_de_plus():
+    """`per_page=2` au lieu de 1 : la page est plus grande, pas plus nombreuse.
+
+    La phase 2 vise déjà exactement les fichiers candidats — les plus vieux,
+    ceux que la marche n'atteint pas.
+    """
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    def _gh():
+        return _FakeGitHub(
+            log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+            details={"aaa": _detail(["NYQ.csv"])},
+            par_fichier={"BTS.csv": [_commit("zzz", "2026-01-02T10:00:00Z")]},
+        )
+
+    sans, stats_sans = resolve_file_snapshots(_gh(), ["NYQ.csv", "BTS.csv"], DOSSIER)
+    avec, stats_avec = resolve_file_snapshots(
+        _gh(), ["NYQ.csv", "BTS.csv"], DOSSIER, abandon_after_days=SEUIL
+    )
+    assert stats_avec["api_calls"] == stats_sans["api_calls"]
+    assert avec["BTS.csv"].date == sans["BTS.csv"].date
+
+
+def test_un_fichier_jamais_mis_a_jour_mais_RECENT_n_est_pas_signale():
+    """Les deux moitiés du critère sont nécessaires ; celle-ci est mesurée ici,
+    l'autre (l'âge) est appliquée à la lecture dans `/health`."""
+    from scripts.refresh_universe import resolve_file_snapshots
+
+    frais = (date.today() - timedelta(days=3)).isoformat() + "T10:00:00Z"
+    gh = _FakeGitHub(
+        log=[_commit("aaa", "2026-09-13T15:08:25Z")],
+        details={"aaa": _detail(["NYQ.csv"])},
+        par_fichier={"NEW.csv": [_commit("zzz", frais)]},
+    )
+    dates, stats = resolve_file_snapshots(
+        gh, ["NYQ.csv", "NEW.csv"], DOSSIER, abandon_after_days=SEUIL
+    )
+    # Un fichier neuf n'a qu'un commit par construction : on l'enregistre,
+    # mais c'est `/health` qui refuse de le déclarer abandonné, sur son âge.
+    assert dates["NEW.csv"].source == SNAPSHOT_SOURCE_NEVER_UPDATED
+    assert (date.today() - dates["NEW.csv"].date).days < SEUIL
+
+
+def test_le_repli_sur_la_date_du_dossier_garde_la_source_du_dossier(frame):
+    """Budget épuisé : la ligne retombe sur l'ANCIEN comportement, entretenue."""
+    recent, ancien = _deux_fichiers(frame)
+    rows, _ = build_rows(
+        [("NYQ.csv", recent), ("SAO.csv", ancien)],
+        DOSSIER,
+        SNAPSHOT_SOURCE_COMMIT,
+        {"SAO.csv": FileSnapshot(VIEUX, SNAPSHOT_SOURCE_NEVER_UPDATED)},
+    )
+    par_symbole = {r["symbol"]: r["snapshot_date_source"] for r in rows}
+    symboles_recents = {s for s in recent["symbol"] if isinstance(s, str) and s}
+    assert all(
+        par_symbole[s] == SNAPSHOT_SOURCE_COMMIT
+        for s in symboles_recents
+        if s in par_symbole
+    )
+    assert SNAPSHOT_SOURCE_NEVER_UPDATED in set(par_symbole.values())

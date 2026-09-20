@@ -19,27 +19,32 @@ Ce qui se rejoue :
 |---|---|
 | `python -m scripts.measure_b3_market_cap perimetre --out <f>` | le périmètre, les racines, les classes préférentielles partagées |
 | `python -m scripts.measure_b3_market_cap faux-verts --out <f>` | les quatre racines inventées, et ce que B3 en dit |
-| `python -m scripts.refresh_b3_market_cap --dry-run --dump <dir>` | **l'entonnoir complet**, ligne par ligne, sans écrire nulle part |
+| `python -m scripts.refresh_b3_market_cap --dry-run --dump <dir>` | **l'entonnoir complet**, ligne par ligne, taux et témoin compris, sans écrire nulle part |
 | `python -m scripts.extract_b3_fixtures` | refige les fiches B3 et les taux BCE réels des tests |
 
 ---
 
-## Résumé — les sept nombres qui tranchent
+## Résumé — les huit nombres qui tranchent
 
 1. **421** lignes d'action vivantes sur BVMF (306 ON + 115 PN), **328** racines.
-2. **306** reçoivent une capitalisation ; **115** sont refusées, chacune avec sa
-   raison servie.
-3. **118 des 306** appartiennent à un émetteur multi-classes : ce sont
-   exactement les lignes que recopier le `marketCap` de yfinance aurait
-   faussées.
+2. **305** reçoivent une capitalisation (920,0 Md $) ; **116** sont refusées,
+   chacune avec sa raison servie — dont **60 refus STRUCTURELS** identiques sur
+   les quatre passes du jour.
+3. **118 des lignes servies** appartiennent à un émetteur multi-classes : ce
+   sont exactement celles que recopier le `marketCap` de yfinance aurait
+   faussées. Ce sont aussi celles qui n'ont **aucun témoin** pour corroborer
+   leur décompte d'actions.
 4. **La garde à deux témoins ne suffit pas, et c'est mesuré** : `EMBR`
    (« EMBRAST ») les passe tous les deux. Il en faut **quatre**.
 5. Le quatrième témoin — le CNPJ contre l'index CVM — rend **313 couples, 313
    concordants, 0 désaccord**. Il n'arbitre rien aujourd'hui.
 6. **627 requêtes B3 par exécution, 0 échec**, latence médiane **0,23 s** ;
    421 cours yfinance en **34,7 s** à 8 fils.
-7. Le taux BCE croisé au 2026-09-18 : **1 BRL = 0,19470921 USD**, les deux
-   jambes du même fixing.
+7. Le taux BCE est résolu **par ligne** : 229 lignes au fixing du 2026-09-16,
+   75 au 2026-09-18, 1 au 2026-09-03 — les deux jambes du même jour à chaque
+   fois.
+8. La bande du corroborateur est **mesurée** : 159 lignes sur 160 entre 0,918
+   et 1,108, **rien entre 0,11 et 0,91**, une seule à 0,054.
 
 ---
 
@@ -205,19 +210,25 @@ le CNPJ de Banco do Brasil comme `191`, la CVM comme `00.000.000/0001-91`.
 
 `python -m scripts.refresh_b3_market_cap --dry-run --dump <dir>`, au 2026-09-20.
 
-| statut servi | lignes | ce qu'il dit |
-|---|---:|---|
-| **`computed`** | **306** | capitalisation servie, en dollars |
-| `price_unavailable` | 56 | yfinance ne sert aucune clôture sur douze mois |
-| `b3_issuer_not_corroborated` | 37 | les quatre témoins ne concordent pas |
-| `preferred_share_count_shared_between_classes` | 22 | un seul compte PN pour deux classes |
-| **total** | **421** | |
+| statut servi | lignes | stable ? | ce qu'il dit |
+|---|---:|---|---|
+| **`computed`** | **305** | non | capitalisation servie, en dollars |
+| `price_unavailable` | 56 | **non** | yfinance ne sert aucune clôture sur douze mois |
+| `b3_issuer_not_corroborated` | **37** | **oui** | les quatre témoins ne concordent pas |
+| `preferred_share_count_shared_between_classes` | **22** | **oui** | un seul compte PN pour deux classes |
+| `share_count_contradicted_by_market_cap` | **1** | **oui** | `JFEN3`, décompte démenti d'un facteur 18,6 |
+| **total** | **421** | | |
 
-**297 des 306 portent déjà des ratios CVM** : la capitalisation et les ratios se
-rejoignent donc sur la même ligne, ce qui est tout l'intérêt de l'écrire dans
-`discovery_metrics` plutôt qu'à côté.
+Somme des 305 capitalisations servies : **920,0 Md USD**.
 
-Somme des 306 capitalisations servies : **921,5 Md USD**.
+**LES DEUX MOITIÉS DU REFUS NE SE LISENT PAS PAREIL.** Les **60 refus
+structurels** (37 + 22 + 1) tiennent à ce que B3 déclare : ils sont
+**identiques sur les quatre passes** du 2026-09-20. Les 56 refus faute de cours
+tiennent à la couverture yfinance du moment, mesurée **322, 322, 322 puis
+291** lignes servies sur 421 dans la même journée — la dernière passe, celle
+qui demandait un témoin sur les 421 lignes au lieu des 195 utiles. C'est une
+propriété du job et de la source, pas du chantier, et elle est au point ouvert
+n° 5 de la décision.
 
 Les dix premières :
 
@@ -282,7 +293,48 @@ C'est un écart d'instantané, pas de définition.
 
 ---
 
-## 5. LE CHANGE — un taux, une date, deux jambes du même jour
+## 4.3 LE TÉMOIN DU DÉCOMPTE — une bande mesurée, un seul refus
+
+B3 ne date pas son décompte. Là où l'émetteur n'a qu'**une** catégorie
+d'actions — lu dans la donnée, pas déduit de notre univers : le compte de la
+catégorie cotée vaut le `totalNumberShares` — le `marketCap` de yfinance porte
+la même société que notre ligne et sert de témoin.
+
+Quotient pris **avant conversion**, donc le change ne peut pas en être la
+cause. Sur les **160 lignes corroborables** :
+
+| bande de `(cours × actions B3) / marketCap` | lignes |
+|---|---:|
+| < 0,10 | **1** |
+| 0,10 → 0,90 | **0** |
+| 0,90 → 0,96 | 3 |
+| 0,96 → 1,04 | **134** |
+| 1,04 → 1,10 | 19 |
+| 1,10 → 1,25 | 3 |
+| ≥ 1,25 | **0** |
+
+**L'écart légitime maximal vaut 11 %** (0,918 sur `MEAL3`, 1,108 sur `LPSB3`),
+et il n'y a **rien entre 0,11 et 0,91**. La bande retenue — **]0,5 ; 2,0[** —
+est 4,5 fois plus large que l'écart légitime et attrape le plus petit split qui
+existe, le facteur 2.
+
+**Elle écarte exactement une ligne :** `JFEN3`, à **0,0538**. B3 lui attribue
+**2 560 549 actions** pour un `stockCapital` de **3 095 855 579,15 BRL**, soit
+1 209 BRL par action sur une ligne qui cote **0,43**. Le contrôle de cohérence
+du product owner est tenu : la borne écarte **1** ligne, très loin des 41 à
+split connu — donc elle ne refuse pas sur le calendrier.
+
+**261 lignes n'ont AUCUN témoin** : un émetteur à deux catégories a un
+`marketCap` qui couvre ses deux lignes, et le comparer à une seule rendrait 0,4
+ou 0,6 sur des lignes justes. Servies non corroborées, et nommées comme telles.
+
+Le témoin n'est demandé qu'aux **195 lignes** qui peuvent en avoir un, et pas
+aux 421 : une requête payée pour un nombre qu'on jetterait, sur une source dont
+la couverture se dégrade quand on la pousse.
+
+---
+
+## 5. LE CHANGE — un taux PAR LIGNE, et deux jambes du même jour
 
 La BCE ne publie pas de série USD/BRL. Les deux jambes viennent du **même flux
 `EXR`**, à une lettre de clé près, et sont prises **à la même date de fixing**.
@@ -295,6 +347,26 @@ La BCE ne publie pas de série USD/BRL. Les deux jambes viennent du **même flux
 
 Le 0,194709 du 2026-09-18 reproduit exactement la mesure amont
 (`docs/phase0/b3-univers-capitalisation.md` §2.2).
+
+**LE TAUX EST RÉSOLU PAR LIGNE, À LA DATE DE SA CLÔTURE.** Une passe ne porte
+pas une seule date : mesuré le 2026-09-20, les taux réellement servis sont
+
+| fixing servi | lignes |
+|---|---:|
+| 2026-09-16 | **229** |
+| 2026-09-18 | **75** |
+| 2026-09-03 | **1** |
+
+Un taux unique — celui du jour d'ingestion — aurait daté les 229 premières de
+deux jours de trop : **0,19 %**. Petit devant le facteur 5,14 que la conversion
+corrige, mais connu, et gratuit à supprimer puisque la série entière est déjà
+chargée.
+
+**L'alignement a révélé un défaut que le taux unique cachait.** `SHOW3.SA`,
+close au 2026-09-03, sortait en `fx_rate_unavailable` : la fenêtre demandée à
+la BCE partait du jour d'ingestion moins 15 jours, soit le 2026-09-05. Le
+fixing existait, on ne l'avait pas demandé. La fenêtre part désormais de la
+clôture la plus **ancienne** du lot — 23 fixings communs au lieu de 10.
 
 **Un croisement entre deux jours fabriquerait un taux qui n'a jamais existé.**
 La BCE ne publie ni le week-end ni les jours fériés TARGET, et les deux séries
@@ -323,7 +395,7 @@ ligne qui en vaut 51,6 — **le défaut `RIO.L`, à un facteur 5,14 près**.
 |---|---:|---:|
 | périmètre (2 `SELECT`) | 1 454 + 512 lignes | < 1 s |
 | **B3** (328 `supplement` + 299 `detail`) | **627 requêtes** | ~5 min |
-| cours yfinance, 8 fils | 421 symboles | **34,7 s** |
+| cours yfinance, 8 fils | 421 séries + **195 témoins** | **34 s** |
 | change BCE | 2 requêtes | < 1 s |
 
 Côté B3 : **627 requêtes par exécution, 0 erreur réseau, 0 HTTP 5xx, 0 HTTP

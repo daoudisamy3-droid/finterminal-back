@@ -412,6 +412,14 @@ garantit qu'elles restent en phase.
    une contribution chez FinanceDatabase, gratuite et hors de notre contrôle.
    Mesures : `docs/phase0/b3-univers-capitalisation.md` §1.
 
+   **Et le trou n'est pas seulement fait de lignes ABSENTES : il y a aussi des
+   lignes FAUSSES.** `universe` porte **`EMBR3.SA` sous le nom « Embraer
+   S.A. », non radiée**, avec l'ISIN de l'ADR (`US29082A1079`) — alors
+   qu'Embraer cote `EMBJ3` et que la racine `EMBR` appartient à EMBRAST. Une
+   ligne absente ne trompe personne ; une ligne fausse, si. C'est le piège que
+   le §6.1 décrivait en théorie, rencontré en production par la garde à quatre
+   témoins de `docs/b3-market-cap.md` §3.
+
    **Ce qui reste vrai du point d'origine** : la correction n'a pas sa place
    dans un consommateur, sinon chacun réinvente sa garde.
 4. **Les dividendes et les rachats de la DMPL.** `5.04.06`, `5.04.07` et

@@ -41,15 +41,22 @@ sur 421 reçoivent une capitalisation en dollars.**
 | | aujourd'hui en base | ce que le `--dry-run` calcule |
 |---|---:|---:|
 | lignes `.SA` dans `discovery_metrics` | **0** | **421** |
-| dont portant une capitalisation | **0** | **306** |
-| dont portant aussi des ratios CVM | 0 | **297** |
-| capitalisation totale | — | **921,5 Md $** |
-| lignes refusées **avec leur raison servie** | — | **115** |
+| dont portant une capitalisation | **0** | **305** |
+| capitalisation totale | — | **920,0 Md $** |
+| refus **structurels**, stables d'une passe à l'autre | — | **60** |
+| refus faute de cours servi par yfinance | — | **56** |
 
 **La colonne de droite n'est pas encore en base, et c'est délibéré.** Le script
 a tourné en `--dry-run` : il calcule les 421 lignes et n'écrit que des fichiers.
-L'ingestion réelle, et l'`ALTER TABLE` qu'elle exige (§4.3), sont **deux
+L'ingestion réelle, et l'`ALTER TABLE` qu'elle exige (§4.4), sont **deux
 décisions du product owner** — nommées au point ouvert n° 3.
+
+**Et les deux moitiés du refus ne se lisent pas pareil.** Les **60 refus
+structurels** (§5) ne bougent pas d'une passe à l'autre : ils tiennent à ce que
+B3 déclare. Les **56 refus faute de cours** tiennent à la couverture yfinance du
+moment, mesurée quatre fois le même jour à **322, 322, 322 puis 291** lignes
+servies sur 421. C'est une propriété du job, pas du chantier, et le point ouvert
+n° 5 la nomme.
 
 ---
 
@@ -134,6 +141,16 @@ servi diffère de la racine demandée (`QQQQQQ` est rabattu par **préfixe** sur
 garde à deux témoins est donc nécessaire et **pas suffisante** — c'est la
 mesure la plus importante de ce chantier.
 
+**Et `EMBR3.SA` n'est pas un symbole MANQUANT, c'est une ligne FAUSSE de notre
+inventaire.** La distinction compte : les 180 symboles du point ouvert n° 3 sont
+absents de l'amont, donc un consommateur ne les voit pas et ne conclut rien.
+`EMBR3.SA` est présent, vivant, nommé « Embraer S.A. », et porte l'ISIN de
+l'**ADR** (`US29082A1079`) sur une ligne que la place ne cote pas. Un
+consommateur le voit et le croit. C'est très exactement le piège que
+`docs/cvm-bresil.md` §6.1 décrivait **en théorie** depuis le chantier CVM —
+« la racine n'est pas une clé » — attrapé ici **en vrai**, sur une ligne de
+production, par une garde qui n'existait pas quand la théorie a été écrite.
+
 ### 3.2 Le troisième témoin — un capital social non nul
 
 EMBRAST porte `stockCapital: "0,00"` et `totalNumberShares: "0"`. **Une société
@@ -211,7 +228,28 @@ EXR.D.BRL.EUR.SP00.A   5,8857 le 2026-09-18
 et une clé neuve aurait invalidé toutes les entrées de change du bloc risque
 pour une raison de refactoring. Un test l'épingle.
 
-### 4.2 Le fixing BCE, et pas un spot
+### 4.2 Le taux suit la séance de CHAQUE LIGNE
+
+Une même passe ne porte pas une seule date de clôture. Mesuré le 2026-09-20 :
+**229 lignes closent au 2026-09-16, 75 au 2026-09-18 et une au 2026-09-03**.
+Un taux unique — celui du jour d'ingestion — aurait daté les 229 premières de
+deux jours de trop, soit **0,19 %** d'inexactitude. Petit devant le facteur
+5,14 que la conversion corrige, mais **connu et gratuit à supprimer** : la
+série entière est déjà chargée, aligner coûte une lecture de dictionnaire.
+Une inexactitude connue qu'on laisse est une dette qui se raconte mal.
+
+Ce qui rend l'alignement honnête plutôt que cosmétique, c'est que la valeur
+reste **auditable ligne à ligne** : `market_cap_fx_rate` et
+`market_cap_fx_rate_date` sont écrits à côté du montant, donc le taux servi à
+`PETR4` se vérifie sans rien savoir des 420 autres lignes.
+
+**L'alignement a révélé un défaut, et c'est ce qui le valide** : la fenêtre
+demandée à la BCE partait du jour d'ingestion, donc `SHOW3.SA`, close au
+2026-09-03, sortait en `fx_rate_unavailable` — un refus pour une raison qui
+n'était pas dans la donnée, puisque le fixing existait. La fenêtre part
+désormais de la clôture la plus **ancienne** du lot.
+
+### 4.3 Le fixing BCE, et pas un spot
 
 Même arbitrage que `docs/phase0/etape0_fx.md` : le fixing est **figé une fois
 publié**, là où « la barre yfinance du jour bouge d'une requête à l'autre ». Une
@@ -223,7 +261,7 @@ forcément les mêmes jours : chercher « la dernière date connue de chaque sé
 fabriquerait un croisement entre deux jours, c'est-à-dire **un taux qui n'a
 jamais existé**. C'est la règle de l'`as_of` unique de `/macro/us/curve`.
 
-### 4.3 Trois colonnes, et un `ALTER TABLE` qui est une DÉCISION
+### 4.4 Trois colonnes, et un `ALTER TABLE` qui est une DÉCISION
 
 `market_cap_fx_rate`, `market_cap_fx_rate_date`, `market_cap_fx_source`.
 **Un taux ne se sert jamais sans sa date** — même règle que `fx_as_of` de
@@ -264,12 +302,17 @@ quelle place vient la ligne. Un test vérifie la disjonction.
 
 | statut | lignes | ce qu'il dit |
 |---|---:|---|
-| `computed` | **306** | capitalisation servie, en dollars |
+| `computed` | **305** | capitalisation servie, en dollars |
 | `price_unavailable` | 56 | yfinance ne sert aucune clôture sur douze mois |
-| `b3_issuer_not_corroborated` | 37 | les témoins ne concordent pas (dont `EMBR3`, `JBSS3`, `PNVL4`) |
-| `preferred_share_count_shared_between_classes` | 22 | un seul compte PN pour deux classes cotées |
+| `b3_issuer_not_corroborated` | **37** | les témoins ne concordent pas (dont `EMBR3`, `JBSS3`, `PNVL4`) |
+| `preferred_share_count_shared_between_classes` | **22** | un seul compte PN pour deux classes cotées |
+| `share_count_contradicted_by_market_cap` | **1** | `JFEN3`, dont le décompte est démenti d'un facteur 18,6 |
 | `price_currency_unexpected` | 0 | la devise lue n'est pas le réal |
 | `fx_rate_unavailable` | 0 | la BCE n'a servi aucun fixing exploitable |
+
+Les trois en gras — **60 lignes** — sont les refus **structurels** : ils
+tiennent à ce que B3 déclare, et ils sont identiques sur les quatre passes du
+2026-09-20.
 
 ### 5.1 Le compte préférentiel est PARTAGÉ — 12 racines, 24 lignes
 
@@ -283,7 +326,45 @@ répartir demanderait une proportion que B3 ne publie pas.
 **La ligne ordinaire de ces émetteurs n'est pas concernée** : `USIM3` est
 servie.
 
-### 5.2 Ce qui n'est PAS écrit, et pourquoi
+### 5.2 Le décompte non daté devient un refus MESURÉ là où un témoin existe
+
+B3 ne date pas son décompte : un split survenu depuis sa dernière mise à jour
+interne le rend faux **d'un facteur**, et rien dans le payload ne le dit. Là où
+l'émetteur n'a qu'**une** catégorie d'actions, il y a un témoin — le
+`marketCap` de yfinance porte alors la même société que notre ligne.
+
+Le quotient `(cours × actions B3) / marketCap` est pris **avant conversion**,
+donc le change ne peut pas en être la cause. Mesuré sur les **160 lignes
+corroborables** du 2026-09-20 :
+
+| bande | lignes |
+|---|---:|
+| **0,918 → 1,108** | **159** |
+| rien entre 0,11 et 0,91 | 0 |
+| **0,054** | **1** — `JFEN3` |
+
+**L'écart légitime maximal vaut 11 %** : c'est une différence de date
+d'instantané entre le décompte de B3 et celui de Yahoo. La bande retenue,
+**]0,5 ; 2,0[**, est **4,5 fois plus large** — elle ne peut pas refuser une
+ligne pour une raison de calendrier — et elle attrape le plus petit split ou
+regroupement qui existe, le facteur 2. On borne dans le vide, pas dans la
+distribution.
+
+**Elle écarte exactement UNE ligne sur 160.** `JFEN3` : B3 lui attribue
+**2 560 549 actions** pour un capital social de **3,10 Md BRL**, soit 1 209 BRL
+par action sur une ligne qui cote **0,43**. Facteur 18,6.
+
+**Sur les 261 lignes sans témoin, il n'y a rien à mesurer, et on le dit.** Un
+émetteur à deux catégories a un `marketCap` qui couvre ses deux lignes : le
+comparer à une seule rendrait 0,4 ou 0,6 sur des lignes parfaitement justes.
+Ces lignes sont servies **non corroborées**, et c'est le point ouvert n° 1.
+
+**Le témoin n'est demandé que là où il peut exister** — 195 requêtes au lieu de
+421. Le demander partout aurait doublé la charge yfinance du job pour un nombre
+qu'on aurait jeté, et la couverture yfinance se dégrade quand on la pousse :
+mesurée 322, 322, 322 puis **291** lignes sur 421 dans la même journée.
+
+### 5.3 Ce qui n'est PAS écrit, et pourquoi
 
 - **Aucune ligne pour les 670 BDR, les 271 parts de fonds et les 11 droits.**
   Trois refus de **nature** : un BDR est le certificat d'un titre étranger, une
@@ -463,39 +544,58 @@ plutôt que supprimée** — c'est la trace du raisonnement, comme
 
 ## 10. CE QUI RESTE OUVERT
 
-1. **Le décompte d'actions de B3 n'est pas daté, et sa fréquence de mise à jour
-   n'est pas mesurée.** Conséquence : `shares_as_of` et
-   `split_factor_since_shares` sont `null`, et **41 des 421 lignes ont connu un
-   split sur douze mois**. Le risque résiduel — un split survenu entre la mise à
-   jour interne de B3 et la séance servie — n'est **pas borné**. Le lever
-   demanderait deux relevés espacés, ce qu'une session ne peut pas faire.
-2. **Le taux est celui de l'instantané, pas celui de la séance de chaque
-   ligne.** Les 246 lignes closes au 2026-09-16 portent le fixing du 2026-09-18 :
-   l'écart entre les deux taux vaut **0,19 %**, contre le facteur 5,14 que la
-   conversion corrige. C'est l'arbitrage tel qu'il a été tranché ; l'alignement
-   par ligne est possible **sans une requête de plus**, la série entière étant
-   déjà chargée.
+1. **Le décompte d'actions de B3 n'est pas daté, et le risque n'est borné QUE
+   là où un témoin existe.** `shares_as_of` et `split_factor_since_shares`
+   restent `null`, et **41 des 421 lignes ont connu un split sur douze mois**.
+   Sur les **160 lignes corroborables**, le `marketCap` coté transforme ce
+   risque en refus mesuré (§5.2) et en écarte **une**. Sur les **261 autres** —
+   les émetteurs à deux catégories — **il n'y a aucun témoin** : `marketCap`
+   couvre leurs deux lignes à la fois. Ces lignes sont servies **non
+   corroborées**, et rien dans le payload ne les distingue aujourd'hui des
+   corroborées. Le lever demanderait deux relevés espacés du décompte B3, ce
+   qu'une session ne peut pas faire.
+
+2. ~~**Le taux est celui de l'instantané.**~~ **TRANCHÉ le 2026-09-20** : le
+   taux suit la séance de CHAQUE ligne (§4.2), les 0,19 % ont disparu, et
+   l'alignement a révélé puis refermé un défaut — `SHOW3.SA`, close au
+   2026-09-03, sortait en `fx_rate_unavailable` parce que la fenêtre BCE
+   partait du jour d'ingestion et non de la clôture la plus ancienne du lot.
+
 3. **L'`ALTER TABLE` des trois colonnes de change, et l'ingestion elle-même.**
-   Aucune écriture en production n'a eu lieu. Le script refuse d'écrire tant que
-   les colonnes manquent et rend le DDL exact ; les deux sont des décisions du
-   product owner.
-4. **Les 60 lignes BVMF cachées par un `delisted` faux** (`docs/backlog.md`
+   Aucune écriture en production n'a eu lieu. Le script refuse d'écrire tant
+   que les colonnes manquent et rend le DDL exact ; les deux sont des décisions
+   du product owner.
+
+4. ~~**Le screener ne promet rien de neuf, et rien ne le dira.**~~ **TRANCHÉ le
+   2026-09-20 : la note servie est DÉRIVÉE de la donnée.** Elle était une
+   constante de module affirmant « aucune capitalisation brésilienne n'est
+   calculée » — c'est-à-dire, mot pour mot, le défaut que la PR #64 venait de
+   corriger côté front, où une phrase en dur affirmait un univers devenu faux.
+   `financial_filters_note` prend désormais un booléen lu **sur la base** —
+   `discovery_metrics` porte-t-elle au moins une capitalisation hors des places
+   américaines ? — dans la **même requête** que les quatre dates d'instantané,
+   donc sans aller-retour de plus.
+
+   **Et le test peut échouer.**
+   `test_the_served_note_is_DERIVED_from_the_data_and_flips_with_it` monte une
+   base réelle, y met une ligne `XNAS` puis une ligne `BVMF` capitalisée, et
+   exige que la phrase BASCULE. Vérifié **en cassant le code**, pas en lisant
+   le test : remettre la note en dur le fait tomber, et retirer le filtre de
+   place de la sonde aussi.
+
+5. **La couverture yfinance varie d'une passe à l'autre, et elle décide du
+   nombre de lignes servies.** Mesurée quatre fois le 2026-09-20 : **322, 322,
+   322 puis 291** lignes sur 421. Les 60 refus structurels, eux, ne bougent
+   pas. Conséquence assumée : une ligne peut perdre sa capitalisation un soir
+   de mauvaise passe, et sa ligne dira `price_unavailable` — ce qui est vrai.
+   **Ce qu'on ne fera PAS**, c'est conserver le montant de la veille sous une
+   `market_snapshot_date` du jour : ce serait servir un prix périmé sous une
+   date fraîche, exactement ce que le dépôt refuse ailleurs.
+
+6. **Les 60 lignes BVMF cachées par un `delisted` faux** (`docs/backlog.md`
    entrée 3) ne sont pas dans le périmètre et ne reçoivent rien. Le levier est
    l'univers, pas ce chantier.
-5. **Le screener ne promet toujours rien de neuf à l'appelant, et RIEN NE LE
-   DIRA.** Les bornes `min_market_cap` et `max_market_cap` **fonctionneront**
-   dès l'ingestion, sans une ligne de code — mais la note servie par
-   `/screener` les nomme encore parmi les onze bornes « qui resteront
-   américaines » (`docs/screener-bresil.md` §6). **Cette note devra être
-   réécrite le jour de l'ingestion, pas avant** : l'annoncer sur une table vide
-   serait une promesse fausse, et le zéro japonais reviendrait sous une autre
-   forme.
 
-   Le piège est que `test_a_brazil_scope_can_never_satisfy_a_market_cap_bound`
-   travaille sur son **propre schéma de fixtures**, qui ne porte aucune ligne
-   `discovery_metrics` brésilienne : il restera **vert** le jour où la note
-   deviendra fausse en production. C'est un test qui vérifie la note, pas la
-   vérité de la note — et la distinction se paie exactement ce jour-là.
-6. **Les 99 lignes muettes chez yfinance n'ont pas été recoupées une par une**
+7. **Les 99 lignes muettes chez yfinance n'ont pas été recoupées une par une**
    contre B3. Savoir lesquelles sont réellement radiées demanderait l'annuaire
    B3 complet.

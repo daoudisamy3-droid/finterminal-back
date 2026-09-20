@@ -366,9 +366,20 @@ La première version dérivait l'émetteur de la **racine** du symbole Yahoo
 
 **C'est faux.** Dans cet annuaire, **`EMBR` est « EMBRAST INDÚSTRIA E
 COMÉRCIO »** (`marketIndicator` 99, enregistrée et non cotée) — pas Embraer.
-`EMBR3.SA` aurait reçu les comptes d'une autre société. **1 604 des 3 525
-entrées de l'annuaire portent une racine sans être cotées** : la racine n'est
-pas une clé.
+**1 604 des 3 525 entrées de l'annuaire portent une racine sans être cotées** :
+la racine n'est pas une clé.
+
+> **Correction de fait, 2026-09-20.** Cette mesure écrivait ici « `EMBR3.SA`
+> aurait reçu les comptes d'une autre société », ce qui supposait que `EMBR3`
+> était le code de négociation d'Embraer. **Il ne l'est pas : Embraer cote
+> `EMBJ3`** (ISIN `BREMBJACNOR1`), mesuré par `GetDetail(codeCVM=20087)`, par
+> le portefeuille de l'indice IBRA et par l'échec de yfinance sur `EMBR3.SA`.
+> `cvm_financial_metrics` porte d'ailleurs `EMBJ3.SA`, et c'est `universe` —
+> donc l'amont FinanceDatabase — qui porte `EMBR3.SA` sous le nom « Embraer
+> S.A. », avec l'ISIN de l'ADR. La conclusion du paragraphe ne change pas, son
+> exemple est plus fort : la voie courte aurait servi les comptes d'EMBRAST
+> sous un symbole qui n'existe pas à B3. Cf. `docs/phase0/b3-api.md` §2.4 et
+> `docs/phase0/b3-market-cap.md`.
 
 Second piège, mesuré et refermé : **B3 sert le CNPJ de Banco do Brasil comme
 `"191"`**, la CVM comme `"00.000.000/0001-91"`. Sans zéro-remplissage à 14
@@ -427,8 +438,20 @@ Energia, Brisanet… C'est un trou de **notre** inventaire, pas de la CVM —
 symétrique du `universe.delisted` non fiable que `screener-hors-us.md` §2.4 a
 mesuré (`RPS.L`, racheté en 2023, y est `false`).
 
-**Conséquence chiffrée** : un `refresh_universe` à jour ferait passer la
-couverture de **251 à ~347 émetteurs**, sans une seule requête de plus côté CVM.
+~~**Conséquence chiffrée** : un `refresh_universe` à jour ferait passer la
+couverture de **251 à ~347 émetteurs**, sans une seule requête de plus côté
+CVM.~~
+
+> **Mesurée FAUSSE, 2026-09-20.** La tranche BVMF d'`universe` est
+> rigoureusement identique au `SAO.csv` amont (**1 454 = 1 454**, différence
+> symétrique vide dans les deux sens) et **les 180 symboles manquants sont
+> absents de l'amont, les 180 sans exception**. Un refresh écrirait **0 ligne**,
+> et le run forcé du 2026-09-19 l'a confirmé : 92 s de travail réel, 112 688
+> lignes réécrites, **zéro ligne brésilienne ajoutée**. La prédiction reposait
+> sur une inférence — « ces sociétés sont absentes, donc notre instantané est en
+> retard » — jamais testée. Le trou est celui de FinanceDatabase. Mesures :
+> `docs/phase0/b3-univers-capitalisation.md` §1.4, décision :
+> `docs/cvm-bresil.md` point ouvert n° 3.
 
 ---
 

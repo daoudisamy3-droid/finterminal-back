@@ -268,8 +268,20 @@ pire que pas de chantier.
 **La racine du symbole n'est PAS une clé.** Dériver l'émetteur de `PETR4.SA` →
 `PETR` et le chercher dans `issuingCompany` donne, pour `EMBR`, **« EMBRAST
 INDÚSTRIA E COMÉRCIO »** — pas Embraer. 1 604 des 3 525 entrées de l'annuaire
-portent une racine sans être cotées. `EMBR3.SA` aurait reçu les comptes d'une
-autre société.
+portent une racine sans être cotées.
+
+**Et l'exemple était plus mauvais encore qu'annoncé : `EMBR3` N'EXISTE PAS.**
+Ce paragraphe disait « `EMBR3.SA` aurait reçu les comptes d'une autre société »,
+ce qui supposait que `EMBR3` était le code d'Embraer. **Embraer cote `EMBJ3`**
+(ISIN `BREMBJACNOR1`), mesuré trois fois le 2026-09-20 et de trois façons
+indépendantes : `GetDetail(codeCVM=20087)` rend `code: "EMBJ3"`, le portefeuille
+de l'indice IBRA porte `EMBJ3` et aucune ligne commençant par `EMBR`, et
+`yfinance.Ticker("EMBR3.SA")` ne sert rien du tout. `cvm_financial_metrics`
+porte d'ailleurs bien `EMBJ3.SA`. La ligne `EMBR3.SA` que `universe` porte sous
+le nom « Embraer S.A. » vient de l'amont FinanceDatabase, avec l'ISIN de l'ADR
+(`US29082A1079`) : **la voie courte aurait servi les comptes d'EMBRAST sous un
+symbole qui n'est pas un code de négociation B3.** Mesures :
+`docs/phase0/b3-api.md` §2.4 et `docs/phase0/b3-market-cap.md`.
 
 **Le CNPJ doit être zéro-rempli à 14 chiffres.** B3 sert celui de Banco do
 Brasil comme `191`, la CVM comme `00.000.000/0001-91`. Sans remplissage,
@@ -292,9 +304,22 @@ des sociétés bien cotées et bien déposantes. C'est un trou de **notre**
 inventaire, pas de la CVM — symétrique du `universe.delisted` non fiable que
 `screener-hors-us.md` §2.4 a mesuré.
 
-**Un `refresh_universe` à jour ferait passer la couverture de 251 à ~347
+~~**Un `refresh_universe` à jour ferait passer la couverture de 251 à ~347
 émetteurs, sans une seule requête de plus côté CVM.** C'est le levier le moins
-cher de ce chantier, et il est hors de son périmètre.
+cher de ce chantier, et il est hors de son périmètre.~~
+
+**Cette phrase est FAUSSE, mesurée le 2026-09-20, et le point ouvert n° 3
+porte la correction complète.** La tranche BVMF d'`universe` est rigoureusement
+identique au `SAO.csv` amont (**1 454 = 1 454**, différence symétrique vide dans
+les deux sens) et **les 180 symboles manquants sont absents de l'amont, les 180
+sans exception**. Relancer le script écrirait **0 ligne** — et le refresh forcé
+du 2026-09-19 l'a fait : 92 s de travail réel, 0 ligne brésilienne ajoutée. Le
+trou est celui de FinanceDatabase, pas celui de notre cadence. Le levier réel
+est l'annuaire B3, et il coûte un chantier.
+
+La phrase est barrée plutôt que supprimée : c'est la trace du raisonnement,
+comme `docs/phase0/currency-conversion.md` a gardé une recommandation devenue
+caduque.
 
 ---
 
@@ -352,9 +377,43 @@ garantit qu'elles restent en phase.
    de `sga` publié. Un test vérifie que la note les porte, parce que
    `screener-hors-us.md` existe précisément parce que ce zéro-là avait été mal
    nommé une première fois.
-3. **`universe` est le facteur limitant, pas la CVM.** 96 déposants cotés
-   absents, 1 marqué radié à tort. Se corrige dans `scripts/refresh_universe.py`
-   et pas dans un consommateur, sinon chacun réinvente sa garde.
+3. **`universe` est le facteur limitant, pas la CVM — mais le remède annoncé
+   ici était FAUX, et il l'est de façon mesurée.** Ce point disait : « se
+   corrige dans `scripts/refresh_universe.py` », et §6.3 promettait qu'un
+   `refresh_universe` à jour porterait la couverture de 251 à ~347 émetteurs
+   « sans une seule requête de plus ». **Relancer n'écrirait 0 ligne.**
+
+   | affirmation | mesure du 2026-09-20 |
+   |---|---|
+   | lignes CVM sans ligne d'univers | **180 / 512** — le chiffre tient exactement |
+   | déposants cotés absents | **95** (la doc disait 96) ; couverture **249 → 344** |
+   | « un refresh à jour comblerait le trou » | **FAUX** |
+   | tranche BVMF d'`universe` vs `SAO.csv` amont | **1 454 = 1 454**, différence symétrique **vide dans les deux sens** |
+   | les 180 symboles manquants, cherchés dans l'amont | **0 présent — les 180 sont absents de la source** |
+
+   Le refresh a en plus été **exécuté** le 2026-09-19, forcé à la main : 92
+   secondes de travail réel, 112 688 lignes réécrites, **zéro ligne
+   brésilienne ajoutée** (1 233 avant, 1 233 après). Le script fait exactement
+   ce qu'il annonce, sur une source qui ne porte pas la donnée : **le trou est
+   celui de FinanceDatabase, pas celui de notre cadence.** Six des sept
+   sociétés nommées au §6.3 — Americanas, Grupo Casas Bahia, Allos, Auren,
+   Azzas 2154, Brava Energia — sont absentes du `SAO.csv` lui-même.
+
+   La septième, Azul, est d'une autre nature : l'amont porte `AZUL4.SA` marqué
+   radié, la table CVM porte `AZUL3.SA` et quatre autres codes, **et aucun des
+   cinq n'est dans l'amont**. C'est un désaccord de NOMENCLATURE, pas une
+   absence — et la radiation déclarée par l'amont est corroborée par yfinance,
+   qui ne sert plus rien sur `AZUL4.SA`. Le « 1 marqué radié à tort » que ce
+   point supposait **n'a pas été reproduit**.
+
+   **Les deux seules voies ouvertes**, et elles sont hors de
+   `refresh_universe` : une seconde source d'univers pour BVMF — l'annuaire B3,
+   qui porte `issuingCompany`, `cnpj` et `codeCVM` dans une seule réponse — ou
+   une contribution chez FinanceDatabase, gratuite et hors de notre contrôle.
+   Mesures : `docs/phase0/b3-univers-capitalisation.md` §1.
+
+   **Ce qui reste vrai du point d'origine** : la correction n'a pas sa place
+   dans un consommateur, sinon chacun réinvente sa garde.
 4. **Les dividendes et les rachats de la DMPL.** `5.04.06`, `5.04.07` et
    `5.04.04` sont standardisés sur 467 émetteurs. C'est un mouvement de capitaux
    propres et non un flux de trésorerie, et les deux formes brésiliennes de

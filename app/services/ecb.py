@@ -104,10 +104,21 @@ class EcbClient:
         "ESTR": "€STR (taux au jour le jour)",
     }
 
-    # Taux de référence EUR/USD quotidien (USD pour 1 EUR). Délibérément HORS
-    # de SERIES : `get_macro_dashboard_eu` itère sur SERIES, et un taux de
-    # change n'est pas un indicateur du dashboard macro. L'y mettre changerait
-    # la forme d'un payload servi par un autre endpoint.
+    # Taux de référence quotidiens du flux `EXR` : la devise cotée pour 1 EUR.
+    # Délibérément HORS de SERIES : `get_macro_dashboard_eu` itère sur SERIES,
+    # et un taux de change n'est pas un indicateur du dashboard macro. L'y
+    # mettre changerait la forme d'un payload servi par un autre endpoint.
+    #
+    # **La devise est un PARAMÈTRE, plus une constante de module**, et le coût
+    # de ce passage a été mesuré avant d'être payé : la BCE publie l'EUR/BRL
+    # sur le MÊME flux, avec la même clé de série à une lettre près
+    # (`EXR.D.BRL.EUR.SP00.A`, vérifié le 2026-09-18 à 5,8857), donc le
+    # parseur, la forme de cache et le TTL sont inchangés. Seule la clé de
+    # série bouge. Mesures : `docs/phase0/b3-univers-capitalisation.md` §2.2.
+    FX_REFERENCE_SERIES: str = "EXR.D.{currency}.EUR.SP00.A"
+
+    # Conservée : `scripts/extract_risk_fixtures.py` et `tests/test_risk_network.py`
+    # l'épinglent, et c'est l'identifiant SDMX exact que le bloc risque sert.
     FX_EURUSD_SERIES: str = "EXR.D.USD.EUR.SP00.A"
 
     def __init__(self, cache: Cache) -> None:
@@ -313,10 +324,10 @@ class EcbClient:
         history.sort(key=lambda x: x[0])
         return history
 
-    async def get_eurusd_reference_rates(
-        self, start: date, end: date
+    async def get_reference_rates(
+        self, currency: str, start: date, end: date
     ) -> dict[str, float] | None:
-        """Taux de référence EUR/USD quotidiens (USD pour 1 EUR), bornés par dates.
+        """Taux de référence BCE quotidiens (`currency` pour 1 EUR), bornés par dates.
 
         Rendus en `{date ISO: taux}` — sérialisable tel quel, donc cachable.
         `None` si la série est indisponible : l'appelant décide quoi en faire,
@@ -328,16 +339,22 @@ class EcbClient:
         `etape0_fx.md` : +0,64 point de volatilité annualisée sur la ligne EUR,
         contre un spot aligné sur les US. Ce qu'elle achète : un taux **figé**,
         là où la barre yfinance du jour bouge d'une requête à l'autre.
+
+        **La clé de cache de l'EUR/USD ne change pas.** `build_key` uppercase
+        ses parts, donc `"eur" + "usd"` rend exactement le `EURUSD` d'avant :
+        généraliser la méthode n'invalide aucune entrée déjà écrite, et le
+        dépôt ne bumpe pas un cache dont le contenu ne change pas.
         """
+        code = currency.strip().upper()
         cache_key = Cache.build_key(
-            "ecb", "fx", "eurusd", start.isoformat(), end.isoformat()
+            "ecb", "fx", "eur" + code, start.isoformat(), end.isoformat()
         )
         cached = await self.cache.get(cache_key)
         if cached is not None:
             return cached
 
         payload = await self._fetch_raw(
-            self.FX_EURUSD_SERIES,
+            self.FX_REFERENCE_SERIES.format(currency=code),
             params={"startPeriod": start.isoformat(), "endPeriod": end.isoformat()},
         )
         history = self._parse_history(payload)
@@ -347,6 +364,17 @@ class EcbClient:
         rates = {d.isoformat(): v for d, v in history}
         await self.cache.set(cache_key, rates, CACHE_TTL["fx_reference"])
         return rates
+
+    async def get_eurusd_reference_rates(
+        self, start: date, end: date
+    ) -> dict[str, float] | None:
+        """Taux de référence EUR/USD quotidiens (USD pour 1 EUR), bornés par dates.
+
+        Conservée telle quelle : c'est la porte du bloc risque
+        (`app/services/risk.py`), et la renommer aurait fait diverger la mesure
+        de change de `/portfolio/risk` pour une raison de style.
+        """
+        return await self.get_reference_rates("USD", start, end)
 
     async def get_series_history(
         self, series_key: str, last_n: int = 400

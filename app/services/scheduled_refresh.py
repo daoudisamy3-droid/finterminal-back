@@ -316,6 +316,45 @@ JOBS: dict[str, Job] = {
             "les deux ne se croisent jamais sur le même conteneur.",
         ),
     ),
+    # --- Chaque séance B3 -------------------------------------------------
+    "b3_market_cap": Job(
+        name="b3_market_cap",
+        dataset="discovery_metrics_market_bvmf",
+        steps=(("scripts.refresh_b3_market_cap",),),
+        min_interval_days=1,
+        where="railway",
+        cron="30 21 * * 1-5",
+        lock_key=_LOCK_BASE + 7,
+        purpose=(
+            "Capitalisation des lignes d'action de la place BVMF : cours B3 de "
+            "la ligne × actions B3 de la MÊME catégorie, converti au fixing "
+            "BCE du jour. Elle change à chaque séance, comme son homologue "
+            "américaine."
+        ),
+        notes=(
+            "**21:30 UTC, et l'heure est contrainte par trois choses.** B3 "
+            "clôture à 17:00 à São Paulo et son after-market à 17:55, soit "
+            "20:00 et 20:55 UTC — le Brésil n'a plus d'heure d'été depuis "
+            "2019, donc l'écart ne dérive pas dans l'année, contrairement à "
+            "celui de New York. 21:30 UTC est donc après la séance, et c'est "
+            "encore le MÊME jour à São Paulo (18:30), donc chaque exécution "
+            "date la séance du jour. Elle ne croise ni `estimates` (22:00) ni "
+            "`discovery_market` (23:00) : le run mesuré dure ~6 min.",
+            "Lundi à vendredi : un passage le week-end réécrirait la clôture "
+            "du vendredi sous une date d'instantané plus jeune, donc une "
+            "fraîcheur affichée meilleure que la donnée.",
+            "**627 requêtes B3 par exécution** : une fiche `supplement` par "
+            "racine (328) et une fiche `detail` par racine reconnue (299), "
+            "à 0,20 s de pause chacune. B3 ne sert "
+            "AUCUN en-tête de quota et Cloudflare est en frontal : le nombre "
+            "d'appels est journalisé à chaque run parce qu'aucune réponse ne "
+            "le dira. C'est la même interface que `cvm_bresil` : un blocage "
+            "d'IP coûterait les deux chantiers, pas un seul.",
+            "Aucun disque, aucune archive : 627 réponses JSON de quelques "
+            "kilo-octets et 421 séries de cours lues en mémoire. La question "
+            "qui maintient `quarterly_bulk` en manuel ne se pose pas.",
+        ),
+    ),
     # --- Trimestriel ------------------------------------------------------
     "universe": Job(
         name="universe",

@@ -121,6 +121,26 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # s'est déjà produit une fois (`discovery_metrics_market`, la donnée la plus
     # périssable du dépôt, a vécu un chantier entier sans âge lisible).
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
+    # La tranche BRÉSILIENNE de `discovery_metrics` a sa propre ligne, et c'est
+    # la doctrine plutôt qu'une commodité : elle est écrite par un AUTRE job
+    # (`b3_market_cap`, `30 21 * * 1-5`) que la tranche américaine, sur une
+    # autre place, avec ses propres pannes. Un `max()` sur toute la table
+    # rendrait la date la plus fraîche des deux — donc une tranche brésilienne
+    # morte depuis trois semaines se lirait « 0 jour » derrière la tranche
+    # américaine du jour, et le cron mort serait invisible. C'est exactement le
+    # défaut que ce bloc existe pour empêcher.
+    "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
+}
+
+# Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et
+# additif : `_FRESHNESS_SOURCES` garde sa forme « un nom, une colonne », et un
+# jeu sans filtre ne coûte rien de plus.
+#
+# Le discriminant est le suffixe de cotation et non `price_currency` : une
+# ligne brésilienne dont le cours est absent n'a pas de devise, et elle doit
+# quand même compter dans l'âge du jeu.
+_FRESHNESS_FILTERS: dict[str, Any] = {
+    "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
 }
 
 
@@ -335,9 +355,13 @@ async def _freshness() -> dict[str, Any]:
     try:
         async with engine.connect() as conn:
             for name, column in _FRESHNESS_SOURCES.items():
+                statement = select(func.max(column))
+                condition = _FRESHNESS_FILTERS.get(name)
+                if condition is not None:
+                    statement = statement.where(condition)
                 try:
                     newest = (
-                        await conn.execute(select(func.max(column)))
+                        await conn.execute(statement)
                     ).scalar_one_or_none()
                 except Exception as e:  # noqa: BLE001
                     logger.warning("health freshness %s KO : %s", name, e)

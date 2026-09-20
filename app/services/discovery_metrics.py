@@ -260,6 +260,22 @@ MARKET_CAP_ADR = "foreign_private_issuer_adr_ratio_unknown"
 MARKET_CAP_SECONDARY = "secondary_ticker_of_the_same_cik"
 MARKET_CAP_UNVERIFIED = "share_basis_unverified"
 
+# --- Les cinq refus de la place BVMF ---------------------------------------
+#
+# **Un seul registre de `market_cap_status` pour tout le dépôt**, et c'est
+# délibéré : la colonne est indexée et lue par un seul consommateur, donc deux
+# vocabulaires côte à côte obligeraient chaque lecteur à savoir de quelle place
+# vient la ligne avant de savoir ce que le mot veut dire. Les valeurs
+# américaines et brésiliennes sont disjointes et se lisent sans contexte.
+#
+# La logique qui les attribue vit dans `app/services/b3_market_cap.py` — elle
+# n'a aucune entrée en commun avec `qualify_market_cap` ci-dessous, qui repose
+# sur la regex `is_us_ticker` et sur la forme du dépôt SEC.
+MARKET_CAP_ISSUER_UNVERIFIED = "b3_issuer_not_corroborated"
+MARKET_CAP_SHARED_PREFERRED = "preferred_share_count_shared_between_classes"
+MARKET_CAP_PRICE_CURRENCY = "price_currency_unexpected"
+MARKET_CAP_FX_UNAVAILABLE = "fx_rate_unavailable"
+
 # Formes de rapport annuel d'un déposant DOMESTIQUE. Importées de
 # `quality_scores`, jamais réécrites : c'est la même frontière, et deux listes
 # divergeraient le jour où la SEC en ajoute une.

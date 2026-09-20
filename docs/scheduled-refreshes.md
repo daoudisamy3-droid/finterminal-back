@@ -298,6 +298,27 @@ Même procédure que **b**, deux fois :
 | `cron-universe` | `python -m scripts.scheduled_refresh --job universe` | `0 1 1 1,4,7,10 *` |
 | `cron-13f` | `python -m scripts.scheduled_refresh --job thirteenf` | `0 2 12 3,6,9,12 *` |
 
+### c bis. Le service quotidien de la place brésilienne
+
+Ajouté par `feat/b3-market-cap` (décision : `docs/b3-market-cap.md`). Même
+procédure que **b**, une fois :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-b3-market-cap` | `python -m scripts.scheduled_refresh --job b3_market_cap` | `30 21 * * 1-5` |
+
+**21:30 UTC, et l'heure est contrainte.** B3 clôture à 20:00 UTC et son
+after-market à 20:55 ; le Brésil n'a plus d'heure d'été depuis 2019, donc
+l'écart ne dérive pas dans l'année. 21:30 UTC est après la séance et **encore le
+même jour à São Paulo** (18:30), donc chaque exécution date la séance du jour.
+Elle ne croise ni `cron-estimates` (22:00) ni `cron-discovery-market` (23:00) :
+le run mesuré dure ~6 minutes.
+
+**À ne créer qu'APRÈS l'`ALTER TABLE` des trois colonnes de change**
+(`docs/b3-market-cap.md` §4.3). Sans elles, le job sort en code 2 tous les soirs
+avec le DDL exact dans ses logs — ce qui est le bon comportement, mais un
+service rouge en permanence est un service qu'on apprend à ne plus lire.
+
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 
 **1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →

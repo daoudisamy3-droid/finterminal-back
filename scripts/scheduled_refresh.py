@@ -115,6 +115,17 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "analyst_estimates_capture": AnalystEstimatesCapture.snapshot_date,
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
+    "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
+}
+
+# Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre
+# additif que dans `/api/v1/health`, et pour la même raison : sans filtre, la
+# tranche brésilienne de `discovery_metrics` hériterait de l'âge de la tranche
+# américaine, donc le planificateur la croirait fraîche chaque soir et ne
+# travaillerait jamais. Une garde d'âge qui lit la mauvaise ligne rend le job
+# inerte sans rien casser de visible.
+_SNAPSHOT_FILTERS: dict[str, Any] = {
+    "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
 }
 
 
@@ -137,9 +148,13 @@ async def read_snapshot_date(dataset: str) -> date | None:
     if engine is None:
         raise DatabaseUnavailable("DATABASE_URL absente")
     column = _SNAPSHOT_COLUMNS[dataset]
+    statement = select(func.max(column))
+    condition = _SNAPSHOT_FILTERS.get(dataset)
+    if condition is not None:
+        statement = statement.where(condition)
     async with engine.connect() as conn:
         try:
-            return (await conn.execute(select(func.max(column)))).scalar_one_or_none()
+            return (await conn.execute(statement)).scalar_one_or_none()
         except Exception as exc:  # noqa: BLE001 — table pas encore créée
             logger.info("âge de %s illisible (%s) : traité comme absent", dataset, exc)
             return None

@@ -485,17 +485,24 @@ def test_the_counter_does_not_count_what_a_discovery_bound_discards(client):
 def test_a_brazil_scope_can_never_satisfy_a_market_cap_bound(client):
     """Ce qu'un screener Brésil NE PEUT PAS promettre, vérifié et pas seulement dit.
 
-    Aucune capitalisation brésilienne n'est calculée : le nombre d'actions publié
-    par la CVM est déclaré en milliers par 183 émetteurs sur 611, sans rien qui
-    les distingue, donc inexploitable (`docs/phase0/cvm-bresil.md` §5). Une borne
-    de capitalisation sur B3 rend donc zéro, et la note le dit AVANT qu'on le
-    découvre sur un total nul.
+    **Cette fixture ne porte aucune capitalisation hors des places américaines**
+    — les deux lignes de `discovery_metrics` sont `EOG` et `VALE`, toutes deux
+    en `XNYS`. C'est CETTE condition, et elle seule, qui fait que la note nomme
+    `min_market_cap` : depuis `feat/b3-market-cap`, la phrase est DÉRIVÉE de
+    l'état réel de la base et non écrite en dur.
+
+    Le test ne peut donc pas rester vert le jour où la note deviendra fausse :
+    il resterait vert sur SA fixture, qui restera juste. La bascule, elle, est
+    vérifiée sur un moteur réel par
+    `tests/test_b3_market_cap.py::test_the_served_note_is_DERIVED_from_the_data_and_flips_with_it`,
+    qui échoue si la note redevient une constante.
     """
     payload = get(client, country="all", mic="BVMF", min_market_cap=1)
 
     assert payload["total"] == 0
     note = payload["financial_filters"]["note"]
     assert "min_market_cap" in note
+    assert "AUCUNE capitalisation hors des" in note
     assert "Beneish" in note
 
 

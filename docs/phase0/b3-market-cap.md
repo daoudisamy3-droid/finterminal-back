@@ -28,8 +28,8 @@ Ce qui se rejoue :
 
 1. **421** lignes d'action vivantes sur BVMF (306 ON + 115 PN), **328** racines.
 2. **305** reçoivent une capitalisation (920,0 Md $) ; **116** sont refusées,
-   chacune avec sa raison servie — dont **60 refus STRUCTURELS** identiques sur
-   les quatre passes du jour.
+   chacune avec sa raison servie — dont **60 refus STRUCTURELS** invariants
+   d'une passe à l'autre.
 3. **118 des lignes servies** appartiennent à un émetteur multi-classes : ce
    sont exactement celles que recopier le `marketCap` de yfinance aurait
    faussées. Ce sont aussi celles qui n'ont **aucun témoin** pour corroborer
@@ -223,12 +223,17 @@ Somme des 305 capitalisations servies : **920,0 Md USD**.
 
 **LES DEUX MOITIÉS DU REFUS NE SE LISENT PAS PAREIL.** Les **60 refus
 structurels** (37 + 22 + 1) tiennent à ce que B3 déclare : ils sont
-**identiques sur les quatre passes** du 2026-09-20. Les 56 refus faute de cours
-tiennent à la couverture yfinance du moment, mesurée **322, 322, 322 puis
-291** lignes servies sur 421 dans la même journée — la dernière passe, celle
-qui demandait un témoin sur les 421 lignes au lieu des 195 utiles. C'est une
-propriété du job et de la source, pas du chantier, et elle est au point ouvert
-n° 5 de la décision.
+**invariants d'une passe à l'autre** : 37 et 22 sur les cinq exécutions du
+2026-09-20, et 1 sur les trois où le contrôle du décompte existait. Les 56 refus
+faute de cours
+tiennent à la couverture yfinance du moment : **322 lignes servies sur 421 à
+quatre passes sur cinq, 291 à la cinquième**, dans la même journée.
+
+**La cause de la passe à 291 n'est PAS établie**, et il faut le dire parce que
+l'explication commode était fausse : la passe qui demandait un témoin sur les
+421 lignes au lieu des 195 utiles a servi **322** cours comme les autres. Le
+volume de requêtes n'explique donc rien. C'est une propriété du job et de la
+source, pas du chantier, et elle est au point ouvert n° 5 de la décision.
 
 Les dix premières :
 

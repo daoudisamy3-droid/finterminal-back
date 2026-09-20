@@ -278,10 +278,14 @@ def _one_quote(job: tuple[str, bool]) -> dict[str, Any]:
     # `fast_info` coûte une requête de cotation de plus (0,28 s mesurées) là où
     # `.info` en coûte plusieurs. La demander sur les 421 lignes doublerait la
     # charge Yahoo du job pour un témoin qui n'existe que sur les émetteurs à
-    # UNE catégorie d'actions — et la couverture yfinance, mesurée quatre fois
-    # le 2026-09-20, tombe de 322 à 291 lignes sur 421 quand on la pousse. On
-    # ne demande donc que ce qu'on va lire : `want_witness` est calculé depuis
-    # les fiches B3, qui sont déjà là quand les cours partent.
+    # UNE catégorie d'actions. On ne demande donc que ce qu'on va lire :
+    # `want_witness` est calculé depuis les fiches B3, qui sont déjà là quand
+    # les cours partent — 195 requêtes au lieu de 421.
+    #
+    # **La raison est le gaspillage, pas la couverture.** Celle-ci varie d'une
+    # passe à l'autre (322 lignes servies sur 421 à quatre passes sur cinq, 291
+    # à la cinquième, le 2026-09-20) et la passe qui demandait le plus de
+    # témoins a servi 322 : le lien n'est pas établi, et on ne l'affirme pas.
     if want_witness:
         try:
             fast = ticker.fast_info

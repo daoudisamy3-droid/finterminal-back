@@ -54,9 +54,11 @@ décisions du product owner** — nommées au point ouvert n° 3.
 **Et les deux moitiés du refus ne se lisent pas pareil.** Les **60 refus
 structurels** (§5) ne bougent pas d'une passe à l'autre : ils tiennent à ce que
 B3 déclare. Les **56 refus faute de cours** tiennent à la couverture yfinance du
-moment, mesurée quatre fois le même jour à **322, 322, 322 puis 291** lignes
-servies sur 421. C'est une propriété du job, pas du chantier, et le point ouvert
-n° 5 la nomme.
+moment : **322 lignes servies sur 421 à quatre passes sur cinq, et 291 à la
+cinquième**, le même jour. C'est une propriété du job et de la source, pas du
+chantier, et le point ouvert n° 5 la nomme. **La cause de la passe à 291 n'est
+pas établie** — la passe qui demandait le plus de témoins a servi 322 comme les
+autres, donc ce n'est pas le nombre de requêtes qui l'explique.
 
 ---
 
@@ -311,8 +313,9 @@ quelle place vient la ligne. Un test vérifie la disjonction.
 | `fx_rate_unavailable` | 0 | la BCE n'a servi aucun fixing exploitable |
 
 Les trois en gras — **60 lignes** — sont les refus **structurels** : ils
-tiennent à ce que B3 déclare, et ils sont identiques sur les quatre passes du
-2026-09-20.
+tiennent à ce que B3 déclare, et ils ne bougent pas d'une passe à l'autre :
+**37 et 22 sont identiques sur les cinq exécutions** du 2026-09-20, et le refus
+du décompte vaut **1** sur les trois où le contrôle existait.
 
 ### 5.1 Le compte préférentiel est PARTAGÉ — 12 racines, 24 lignes
 
@@ -360,9 +363,11 @@ comparer à une seule rendrait 0,4 ou 0,6 sur des lignes parfaitement justes.
 Ces lignes sont servies **non corroborées**, et c'est le point ouvert n° 1.
 
 **Le témoin n'est demandé que là où il peut exister** — 195 requêtes au lieu de
-421. Le demander partout aurait doublé la charge yfinance du job pour un nombre
-qu'on aurait jeté, et la couverture yfinance se dégrade quand on la pousse :
-mesurée 322, 322, 322 puis **291** lignes sur 421 dans la même journée.
+421 — et la raison se suffit à elle-même : une requête payée pour un nombre
+qu'on jetterait n'a pas à être émise vers une source qu'on ne maîtrise pas.
+**Ce n'est PAS justifié par la couverture** : la passe qui demandait 421 témoins
+a servi 322 cours comme les autres. Les 291 d'une cinquième passe restent
+inexpliqués, et ils sont au point ouvert n° 5 à ce titre.
 
 ### 5.3 Ce qui n'est PAS écrit, et pourquoi
 
@@ -584,9 +589,11 @@ plutôt que supprimée** — c'est la trace du raisonnement, comme
    place de la sonde aussi.
 
 5. **La couverture yfinance varie d'une passe à l'autre, et elle décide du
-   nombre de lignes servies.** Mesurée quatre fois le 2026-09-20 : **322, 322,
-   322 puis 291** lignes sur 421. Les 60 refus structurels, eux, ne bougent
-   pas. Conséquence assumée : une ligne peut perdre sa capitalisation un soir
+   nombre de lignes servies.** Mesurée cinq fois le 2026-09-20 : **322 lignes
+   sur 421 à quatre passes, 291 à la cinquième**. **La cause n'est pas
+   établie** — la passe qui demandait le plus de témoins Yahoo a servi 322
+   comme les autres, donc ce n'est pas le volume de requêtes. Les 60 refus
+   structurels, eux, ne bougent pas. Conséquence assumée : une ligne peut perdre sa capitalisation un soir
    de mauvaise passe, et sa ligne dira `price_unavailable` — ce qui est vrai.
    **Ce qu'on ne fera PAS**, c'est conserver le montant de la veille sous une
    `market_snapshot_date` du jour : ce serait servir un prix périmé sous une

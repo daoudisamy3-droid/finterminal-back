@@ -26,8 +26,9 @@ brésilienne**, donc pas de tri par taille ni de fourchette de capitalisation su
 B3 ». Mesuré, ce zéro coûte cher :
 `country=Brazil&mic=all&min_market_cap=1e9` rend **0**,
 `max_debt_to_market_cap=1` rend **0**, et `/peers` sert ses pairs brésiliens dans
-l'ordre **alphabétique** sur 100 % des sujets, faute de savoir laquelle est la
-plus grosse.
+l'ordre **alphabétique** — mesuré sur `PETR4.SA`, `VALE3.SA` et `WEGE3.SA`, et
+vrai **par construction** puisque `candidates_with_market_cap` vaut 0 sur tout le
+BVMF, faute de savoir laquelle est la plus grosse.
 
 La cause était nommée : `cvm_facts` a écarté le nombre d'actions de la CVM parce
 que **183 émetteurs sur 611 le déclarent en milliers sans rien qui les
@@ -37,13 +38,18 @@ capitalisation.
 **Réponse : B3 le publie, par CATÉGORIE, dans une seule unité — et 306 lignes
 sur 421 reçoivent une capitalisation en dollars.**
 
-| | avant | après |
+| | aujourd'hui en base | ce que le `--dry-run` calcule |
 |---|---:|---:|
 | lignes `.SA` dans `discovery_metrics` | **0** | **421** |
 | dont portant une capitalisation | **0** | **306** |
 | dont portant aussi des ratios CVM | 0 | **297** |
-| capitalisation totale servie | — | **921,5 Md $** |
+| capitalisation totale | — | **921,5 Md $** |
 | lignes refusées **avec leur raison servie** | — | **115** |
+
+**La colonne de droite n'est pas encore en base, et c'est délibéré.** Le script
+a tourné en `--dry-run` : il calcule les 421 lignes et n'écrit que des fichiers.
+L'ingestion réelle, et l'`ALTER TABLE` qu'elle exige (§4.3), sont **deux
+décisions du product owner** — nommées au point ouvert n° 3.
 
 ---
 

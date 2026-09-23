@@ -1,0 +1,54 @@
+{
+ "extracted_at": "2026-09-20T10:08:16+00:00",
+ "source": "B3 GetListedSupplementCompany",
+ "fiches": {
+  "QQQQQQ": {
+   "stockCapital": "1,00",
+   "quotedPerSharSince": "18/12/2024",
+   "commonSharesForm": "",
+   "preferredSharesForm": "Escritural",
+   "hasCommom": "",
+   "hasPreferred": "VORTX DTVM LTDA.",
+   "roundLot": "1",
+   "tradingName": "ETF QQQQ    ",
+   "numberCommonShares": "0",
+   "numberPreferredShares": "30.000",
+   "totalNumberShares": "30.000",
+   "code": "QQQQ",
+   "codeCVM": "0",
+   "segment": "BOLSA"
+  },
+  "ZZZZ": {
+   "stockCapital": "1,00",
+   "quotedPerSharSince": "16/12/2002",
+   "commonSharesForm": "Nominativa",
+   "preferredSharesForm": "Nominativa",
+   "hasCommom": "",
+   "hasPreferred": "",
+   "roundLot": "1",
+   "tradingName": "ISIN GENERIC",
+   "numberCommonShares": "1",
+   "numberPreferredShares": "1",
+   "totalNumberShares": "2",
+   "code": "ZZZZ",
+   "codeCVM": "0",
+   "segment": "BOLSA"
+  },
+  "XXXX": {
+   "stockCapital": "1,00",
+   "quotedPerSharSince": "11/08/2000",
+   "commonSharesForm": "",
+   "preferredSharesForm": "Escritural",
+   "hasCommom": "",
+   "hasPreferred": "CBLC",
+   "roundLot": "1",
+   "tradingName": "RCS         ",
+   "numberCommonShares": "0",
+   "numberPreferredShares": "1",
+   "totalNumberShares": "1",
+   "code": "XXXX",
+   "codeCVM": "0",
+   "segment": "MB"
+  }
+ }
+}

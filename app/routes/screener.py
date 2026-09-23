@@ -698,7 +698,21 @@ SEC_METRICS_UNIVERSE = "sec_xbrl_filers_us"
 CVM_METRICS_UNIVERSE = "cvm_dfp_filers_br"
 FINANCIAL_FILTERS_UNIVERSES = (SEC_METRICS_UNIVERSE, CVM_METRICS_UNIVERSE)
 FINANCIAL_FILTERS_UNIVERSE = f"{SEC_METRICS_UNIVERSE}_and_{CVM_METRICS_UNIVERSE}"
-FINANCIAL_FILTERS_NOTE = (
+# LA PHRASE SUR LA CAPITALISATION EST DÉRIVÉE DE LA DONNÉE, PAS ÉCRITE EN DUR.
+#
+# La version d'avant affirmait « aucune capitalisation brésilienne n'est
+# calculée » en constante de module. Le jour où l'ingestion B3 en écrit une,
+# cette phrase devient FAUSSE et **rien dans le code ne le signale** : c'est
+# mot pour mot le défaut que la PR #64 vient de corriger côté front, où une
+# phrase en dur affirmait un univers devenu faux. Le refaire dans le back le
+# lendemain serait indéfendable.
+#
+# `_financial_filters_note` prend donc l'état RÉEL — `discovery_metrics`
+# porte-t-elle au moins une capitalisation sur une ligne qui n'est pas d'une
+# place américaine ? — et bâtit la phrase à partir de lui. Le booléen est lu
+# dans la même requête que les quatre dates d'instantané : aucun aller-retour
+# de plus (cf. `read_metrics_snapshot`).
+_NOTE_PREFIX = (
     "DEUX SOURCES DE RATIOS, aux périmètres disjoints, et chaque ligne dit "
     "laquelle la sert dans `metrics_source`. `financial_metrics` vient des "
     "companyfacts XBRL de la SEC (6 989 lignes, émetteurs US) ; "
@@ -713,15 +727,29 @@ FINANCIAL_FILTERS_NOTE = (
     "`country=Brazil&mic=all&min_roe=15` rendait 10 lignes et en rend 121 ; "
     "`mic=BVMF&min_roe=15` rendait 0 et en rend 112. "
     "CE QU'UN SCREENER BRÉSIL NE PEUT PAS PROMETTRE, et ce n'est pas un oubli : "
-    "`min_market_cap` et `max_market_cap` (aucune capitalisation brésilienne "
-    "n'est calculée — le nombre d'actions publié par la CVM est déclaré en "
-    "milliers par 183 émetteurs sur 611, sans rien qui les distingue, donc "
-    "inexploitable), `min_dividend_yield`, `max_dividend_yield`, "
-    "`max_debt_to_market_cap`, `min_piotroski`, `min_altman_z2`, `min_roic`, "
-    "`max_roic`, `min_insider_buyers` et `min_insider_buy_value` : ces dix "
-    "bornes lisent `discovery_metrics`, entièrement SEC. Un M-score de Beneish "
-    "n'arrivera pas non plus sur ce périmètre — la CVM sépare les charges "
-    "commerciales des administratives, donc `sga` n'y est pas publié. "
+)
+
+# La moitié VARIABLE : elle dit ce que la base porte VRAIMENT, à la seconde où
+# la réponse est construite.
+_NOTE_NO_NON_US_MARKET_CAP = (
+    "`min_market_cap` et `max_market_cap` (vérifié sur la donnée à chaque "
+    "réponse : `discovery_metrics` ne porte AUCUNE capitalisation hors des "
+    "places américaines), `max_debt_to_market_cap` (qui en dépend), "
+)
+_NOTE_WITH_NON_US_MARKET_CAP = (
+    "`min_market_cap`, `max_market_cap` et `max_debt_to_market_cap` "
+    "RÉPONDENT désormais hors des États-Unis — vérifié sur la donnée à chaque "
+    "réponse : `discovery_metrics` porte au moins une capitalisation sur une "
+    "place non américaine. Les lignes sans capitalisation disent pourquoi dans "
+    "`market_cap_status`. Restent américaines : "
+)
+_NOTE_SUFFIX = (
+    "`min_dividend_yield`, `max_dividend_yield`, "
+    "`min_piotroski`, `min_altman_z2`, `min_roic`, "
+    "`max_roic`, `min_insider_buyers` et `min_insider_buy_value` : ces "
+    "bornes lisent `discovery_metrics`. Un M-score de Beneish "
+    "n'arrivera pas non plus sur le périmètre brésilien — la CVM sépare les "
+    "charges commerciales des administratives, donc `sga` n'y est pas publié. "
     "Ailleurs qu'aux États-Unis et au Brésil, une borne financière écarte "
     "toujours la ligne, quel que soit `country` ou `mic` — `country` est le pays "
     "du SIÈGE, pas celui de la place. Les filtres catégoriels, eux, couvrent "
@@ -735,6 +763,50 @@ FINANCIAL_FILTERS_NOTE = (
     "Pour un ratio ailleurs, passer par `/api/v1/ticker/{symbole}/"
     "fundamentals/long` ou `/quality`."
 )
+
+
+# LA SONDE, et elle est volontairement la plus PAUVRE qui réponde à la
+# question. `EXISTS` s'arrête à la première ligne trouvée, attaque l'index de
+# `market_cap` et joint `universe` sur sa clé primaire.
+#
+# Le périmètre US est celui de `WHITELIST_MIC_US`, le même que le défaut du
+# screener : une ligne dont le MIC n'y est pas est hors des places américaines.
+# Un `mic` NUL ne compte PAS — une place inconnue n'est pas une preuve, et le
+# booléen doit affirmer, pas supposer.
+NON_US_MARKET_CAP_EXISTS = (
+    select(1)
+    .select_from(DiscoveryMetrics)
+    .join(Universe, Universe.symbol == DiscoveryMetrics.symbol)
+    .where(
+        DiscoveryMetrics.market_cap.is_not(None),
+        Universe.mic.is_not(None),
+        Universe.mic.not_in(sorted(WHITELIST_MIC_US)),
+    )
+    .exists()
+)
+
+
+def financial_filters_note(non_us_market_cap: bool) -> str:
+    """La note servie, BÂTIE sur l'état réel de la base.
+
+    `non_us_market_cap` répond à une question et une seule : `discovery_metrics`
+    porte-t-elle au moins une capitalisation sur une ligne qui n'est PAS d'une
+    place américaine ? C'est exactement ce que les trois bornes de
+    capitalisation peuvent honorer, et c'est ce que la note affirme — ni plus,
+    ni par déduction.
+
+    **La note n'est donc jamais une promesse sur l'avenir.** L'ingestion B3
+    peut écrire ses 306 capitalisations sans qu'aucune ligne de ce module ne
+    change : la phrase bascule d'elle-même, sur la donnée, à la réponse
+    suivante.
+    """
+    variable = (
+        _NOTE_WITH_NON_US_MARKET_CAP
+        if non_us_market_cap
+        else _NOTE_NO_NON_US_MARKET_CAP
+    )
+    return _NOTE_PREFIX + variable + _NOTE_SUFFIX
+
 
 # Le champ qui manquait : COMBIEN la borne a écarté faute de donnée.
 #
@@ -880,7 +952,9 @@ async def count_total_and_scope(
 
 
 def financial_filters_coverage(
-    applied: list[str], rows_without_metrics: int | None = None
+    applied: list[str],
+    rows_without_metrics: int | None = None,
+    non_us_market_cap: bool = False,
 ) -> dict[str, Any]:
     """Ce que les bornes financières couvrent VRAIMENT, et quand ça mord.
 
@@ -902,7 +976,10 @@ def financial_filters_coverage(
         # n'a pas à découper une chaîne pour les retrouver.
         "universes": list(FINANCIAL_FILTERS_UNIVERSES),
         "rows_without_metrics_in_scope": rows_without_metrics if applied else None,
-        "note": FINANCIAL_FILTERS_NOTE if applied else None,
+        # La note est CALCULÉE, jamais recopiée d'une constante : cf.
+        # `financial_filters_note`. Un défaut à `False` est le seul honnête —
+        # « on n'a pas regardé » ne doit pas promettre une couverture.
+        "note": financial_filters_note(non_us_market_cap) if applied else None,
     }
 
 
@@ -1209,6 +1286,7 @@ async def screen(
         metrics_source,
         cvm_snapshot,
         cvm_source,
+        non_us_market_cap,
     ) = await read_metrics_snapshot(session)
     discovery = await read_discovery_snapshots(session)
     return ScreenerResponse(
@@ -1224,13 +1302,15 @@ async def screen(
         cvm_snapshot_date=cvm_snapshot,
         cvm_source_snapshot=cvm_source,
         financial_filters=financial_filters_coverage(
-            applied_financial, rows_without_metrics
+            applied_financial, rows_without_metrics, non_us_market_cap
         ),
         **discovery,
     )
 
 
-async def read_metrics_snapshot(session: AsyncSession) -> tuple[Any, Any, Any, Any]:
+async def read_metrics_snapshot(
+    session: AsyncSession,
+) -> tuple[Any, Any, Any, Any, bool]:
     """Les QUATRE dates des deux sources de ratios, en UNE requête.
 
     Distinctes du snapshot de l'univers : les jeux se rafraîchissent
@@ -1243,6 +1323,14 @@ async def read_metrics_snapshot(session: AsyncSession) -> tuple[Any, Any, Any, A
     Railway EU West, l'aller-retour vaut ~21 ms, soit plus que le travail
     serveur de la troisième jointure sur la plupart des périmètres. C'est la
     leçon de la PR #132 appliquée au même endroit : une requête, un aller-retour.
+
+    **Le cinquième champ n'est pas une date, et il est là pour la même raison
+    que les deux précédentes : ne pas payer un aller-retour.** Il répond à
+    « `discovery_metrics` porte-t-elle au moins une capitalisation hors des
+    places américaines ? », et c'est lui qui fait basculer la note servie. Un
+    `EXISTS` s'arrête à la première ligne trouvée et attaque l'index de
+    `market_cap` ; le mettre dans une seconde requête aurait coûté ~21 ms sur
+    CHAQUE réponse pour un booléen.
 
     Les fondre dans `metrics_snapshot_date` serait en revanche la faute que ce
     champ a été créé pour éviter, un cran plus bas : le bulk SEC est trimestriel
@@ -1262,10 +1350,13 @@ async def read_metrics_snapshot(session: AsyncSession) -> tuple[Any, Any, Any, A
                 select(FinancialMetrics.source_snapshot).limit(1).scalar_subquery(),
                 select(func.max(CvmFinancialMetrics.snapshot_date)).scalar_subquery(),
                 select(func.max(CvmFinancialMetrics.source_snapshot)).scalar_subquery(),
+                NON_US_MARKET_CAP_EXISTS,
             )
         )
     ).first()
-    return tuple(row) if row else (None, None, None, None)  # type: ignore[return-value]
+    if row is None:
+        return (None, None, None, None, False)
+    return (row[0], row[1], row[2], row[3], bool(row[4]))
 
 
 async def read_discovery_snapshots(session: AsyncSession) -> dict[str, Any]:
@@ -1437,9 +1528,13 @@ async def options(
     ]
 
     snapshot_date, snapshot_source = await read_snapshot(session)
-    metrics_snapshot, _source, cvm_snapshot, _cvm_source = await read_metrics_snapshot(
-        session
-    )
+    (
+        metrics_snapshot,
+        _source,
+        cvm_snapshot,
+        _cvm_source,
+        _non_us_market_cap,
+    ) = await read_metrics_snapshot(session)
     discovery = await read_discovery_snapshots(session)
     return ScreenerOptions(
         sector=await distinct(Universe.sector),

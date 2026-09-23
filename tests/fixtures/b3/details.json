@@ -1,0 +1,198 @@
+{
+ "extracted_at": "2026-09-20T10:08:16+00:00",
+ "source": "B3 GetDetail",
+ "fiches": {
+  "PETR": {
+   "issuingCompany": "PETR",
+   "companyName": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+   "tradingName": "PETROBRAS",
+   "cnpj": "33000167000101",
+   "industryClassification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "industryClassificationEng": null,
+   "activity": "Pesquisa. lavra. refinação. processamento. comércio e transporte de petróleo. de seus derivados. de gás natural e de outros hidrocarbonetos fluidos. além das atividades vinculadas à energia.",
+   "website": "www.petrobras.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "17",
+   "market": "BOVESPA NIVEL 2",
+   "institutionCommon": "BRADESCO",
+   "institutionPreferred": "BRADESCO",
+   "code": "PETR4",
+   "codeCVM": "9512",
+   "lastDate": "18/09/2026 23:35:06",
+   "otherCodes": [
+    {
+     "code": "PETR3",
+     "isin": "BRPETRACNOR9"
+    },
+    {
+     "code": "PETR4",
+     "isin": "BRPETRACNPR6"
+    },
+    {
+     "code": "PETR-DEB62",
+     "isin": "BRPETRDBS092"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "20/07/1977"
+  },
+  "USIM": {
+   "issuingCompany": "USIM",
+   "companyName": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+   "tradingName": "USIMINAS",
+   "cnpj": "60894730000105",
+   "industryClassification": "Materiais Básicos / Siderurgia e Metalurgia / Siderurgia",
+   "industryClassificationEng": null,
+   "activity": "Venda de produtos siderúrgicos. como Chapas Grossas. Laminados a quente. a frio. placas. galvanizados. entre outros.",
+   "website": "www.usiminas.com",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "16",
+   "market": "BOVESPA NIVEL 1",
+   "institutionCommon": "BRADESCO",
+   "institutionPreferred": "BRADESCO",
+   "code": "USIM5",
+   "codeCVM": "14320",
+   "lastDate": "18/09/2026 23:43:17",
+   "otherCodes": [
+    {
+     "code": "USIM3",
+     "isin": "BRUSIMACNOR3"
+    },
+    {
+     "code": "USIM5",
+     "isin": "BRUSIMACNPA6"
+    },
+    {
+     "code": "USIM6",
+     "isin": "BRUSIMACNPB4"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "18/04/1994"
+  },
+  "WEGE": {
+   "issuingCompany": "WEGE",
+   "companyName": "WEG S.A.",
+   "tradingName": "WEG",
+   "cnpj": "84429695000111",
+   "industryClassification": "Bens Industriais / Máquinas e Equipamentos / Motores . Compressores e Outros",
+   "industryClassificationEng": null,
+   "activity": "A WEG SA é uma sociedade de participação não operacional (holding) e também sociedade de comando do Grupo WEG.",
+   "website": "www.weg.net/br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "18",
+   "market": "NOVO MERCADO",
+   "institutionCommon": "BRADESCO",
+   "institutionPreferred": "BRADESCO",
+   "code": "WEGE3",
+   "codeCVM": "5410",
+   "lastDate": "18/09/2026 23:44:43",
+   "otherCodes": [
+    {
+     "code": "WEGE3",
+     "isin": "BRWEGEACNOR0"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "02/08/2004"
+  },
+  "JBSS": {
+   "issuingCompany": "JBSS",
+   "companyName": "JBS N.V.",
+   "tradingName": "JBS N.V.",
+   "cnpj": "49115815000105",
+   "industryClassification": "Consumo não Cíclico / Alimentos Processados / Carnes e Derivados",
+   "industryClassificationEng": null,
+   "activity": "Participação em outras sociedades. como sócia ou acionista. no Brasil ou no exterior",
+   "website": "",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "14",
+   "market": "BDR / CDA",
+   "institutionCommon": "",
+   "institutionPreferred": "BRADESCO",
+   "code": "JBSS32",
+   "codeCVM": "80233",
+   "lastDate": "18/09/2026 23:29:31",
+   "otherCodes": [
+    {
+     "code": "JBSS32",
+     "isin": "BRJBSSBDR002"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": null
+  },
+  "CSRN": {
+   "issuingCompany": "CSRN",
+   "companyName": "CIA ENERGETICA DO RIO GDE NORTE - COSERN",
+   "tradingName": "COSERN",
+   "cnpj": "08324196000181",
+   "industryClassification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "industryClassificationEng": null,
+   "activity": "Serviço Público de Distribuição de Energia Elétrica",
+   "website": "www.cosern.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "8",
+   "market": "BALCAO NAO ORG.",
+   "institutionCommon": "ITAU CORRETORA ACOES",
+   "institutionPreferred": "ITAU CORRETORA ACOES",
+   "code": null,
+   "codeCVM": "18139",
+   "lastDate": "18/09/2026 23:16:34",
+   "otherCodes": null,
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": null
+  },
+  "B3SA": {
+   "issuingCompany": "B3SA",
+   "companyName": "B3 S.A. - BRASIL. BOLSA. BALCÃO",
+   "tradingName": "B3",
+   "cnpj": "09346601000125",
+   "industryClassification": "Financeiro / Serviços Financeiros Diversos / Serviços Financeiros Diversos",
+   "industryClassificationEng": null,
+   "activity": "Principais atividades: administrar mercados organizados de títulos e valores mobiliários; prestar serviços de registro. compensação e liquidação e de suporte à operações de financiamento",
+   "website": "WWW.B3.COM.BR",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "18",
+   "market": "NOVO MERCADO",
+   "institutionCommon": "BRADESCO",
+   "institutionPreferred": "",
+   "code": "B3SA3",
+   "codeCVM": "21610",
+   "lastDate": "18/09/2026 23:11:05",
+   "otherCodes": [
+    {
+     "code": "B3SA3",
+     "isin": "BRB3SAACNOR6"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "20/08/2008"
+  },
+  "EMBR": null
+ }
+}

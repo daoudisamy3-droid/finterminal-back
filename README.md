@@ -9,6 +9,7 @@ API FastAPI multi-source pour l'analyse financière de tickers US et internation
 - **yfinance** — fallback universel (US + international)
 - **Jeux structurés 13F SEC** — breadth institutionnelle, pré-calculée en base par `scripts/refresh_13f.py`
 - **CVM (Brésil)** — open data, sans clé ni compte : ratios financiers des émetteurs brésiliens sur **dix-sept exercices**, pré-calculés en base par `scripts/refresh_cvm_bresil.py`. Décision : `docs/cvm-bresil.md`
+- **B3 (Brésil)** — annuaire des sociétés cotées, sans clé ni compte : nombre d'actions **par catégorie** (ordinaires / préférentielles), d'où la capitalisation **par ligne de cotation**, convertie en dollars au fixing BCE du jour. `scripts/refresh_b3_market_cap.py`. Décision : `docs/b3-market-cap.md`
 
 Routing automatique selon le format du ticker, fallback gracieux si une source est indisponible.
 

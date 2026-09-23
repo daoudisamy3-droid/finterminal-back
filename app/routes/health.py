@@ -170,6 +170,26 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # s'est déjà produit une fois (`discovery_metrics_market`, la donnée la plus
     # périssable du dépôt, a vécu un chantier entier sans âge lisible).
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
+    # La tranche BRÉSILIENNE de `discovery_metrics` a sa propre ligne, et c'est
+    # la doctrine plutôt qu'une commodité : elle est écrite par un AUTRE job
+    # (`b3_market_cap`, `30 21 * * 1-5`) que la tranche américaine, sur une
+    # autre place, avec ses propres pannes. Un `max()` sur toute la table
+    # rendrait la date la plus fraîche des deux — donc une tranche brésilienne
+    # morte depuis trois semaines se lirait « 0 jour » derrière la tranche
+    # américaine du jour, et le cron mort serait invisible. C'est exactement le
+    # défaut que ce bloc existe pour empêcher.
+    "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
+}
+
+# Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et
+# additif : `_FRESHNESS_SOURCES` garde sa forme « un nom, une colonne », et un
+# jeu sans filtre ne coûte rien de plus.
+#
+# Le discriminant est le suffixe de cotation et non `price_currency` : une
+# ligne brésilienne dont le cours est absent n'a pas de devise, et elle doit
+# quand même compter dans l'âge du jeu.
+_FRESHNESS_FILTERS: dict[str, Any] = {
+    "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
 }
 
 # Les jeux bâtis de PLUSIEURS fichiers amont d'âges différents, où la ligne de
@@ -548,6 +568,17 @@ async def _freshness() -> dict[str, Any]:
                     # rougir `stale` produirait une alerte que rien ne peut
                     # éteindre. Elles sont servies à part, jamais tues.
                     query = query.where(not_(abandoned_slice_clause(today)))
+                # Les deux réglages sont ORTHOGONAUX et se cumulent :
+                # `_FRESHNESS_OLDEST_SLICE_WINS` choisit QUELLE date d'un jeu
+                # répond (la plus vieille, pour ne rajeunir aucune tranche),
+                # `_FRESHNESS_FILTERS` choisit SUR QUELLES LIGNES la question
+                # est posée (la tranche BVMF de `discovery_metrics`, qui a sa
+                # propre planification et son propre seuil). Un jeu restreint à
+                # un sous-ensemble peut parfaitement, demain, être lui aussi
+                # bâti de plusieurs tranches d'âges différents.
+                condition = _FRESHNESS_FILTERS.get(name)
+                if condition is not None:
+                    query = query.where(condition)
                 try:
                     dates_it = (await conn.execute(query)).scalar_one_or_none()
                 except Exception as e:  # noqa: BLE001

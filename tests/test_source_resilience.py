@@ -855,8 +855,17 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
     qui attend son heure. Le cas s'est déjà produit une fois —
     `discovery_metrics_market`, la donnée la plus périssable du dépôt, a vécu un
     chantier entier sans âge lisible.
+
+    **`discovery_metrics_market_bvmf` est la septième, et elle lit la MÊME
+    colonne que la cinquième.** Ce n'est pas un doublon : `discovery_metrics`
+    est écrite par DEUX jobs, sur deux places, à deux cadences. Un seul `max()`
+    rendrait la date la plus fraîche des deux, donc une tranche brésilienne
+    morte depuis trois semaines se lirait « 0 jour » derrière la tranche
+    américaine du jour — et le cron mort serait invisible. Le filtre qui les
+    sépare vit dans `_FRESHNESS_FILTERS` ; `tests/test_b3_market_cap.py` le
+    vérifie sur un moteur réel.
     """
-    from app.routes.health import _FRESHNESS_SOURCES
+    from app.routes.health import _FRESHNESS_FILTERS, _FRESHNESS_SOURCES
 
     assert set(_FRESHNESS_SOURCES) == set(config.FRESHNESS_MAX_AGE_DAYS)
     assert set(_FRESHNESS_SOURCES) == {
@@ -866,7 +875,19 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         "analyst_estimates_capture",
         "discovery_metrics_market",
         "cvm_financial_metrics",
+        "discovery_metrics_market_bvmf",
     }
+    # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
+    # sinon le second n'est qu'une copie du premier sous un autre nom.
+    partagees = [
+        name
+        for name, column in _FRESHNESS_SOURCES.items()
+        if sum(1 for other in _FRESHNESS_SOURCES.values() if other is column) > 1
+    ]
+    assert partagees, "le cas doit exister, sinon ce contrôle ne mesure rien"
+    assert sum(1 for name in partagees if name in _FRESHNESS_FILTERS) == (
+        len(partagees) - 1
+    ), "une seule des lignes qui partagent une colonne peut rester sans filtre"
 
 
 def test_the_freshness_block_reads_a_REAL_engine_and_dates_what_it_finds():

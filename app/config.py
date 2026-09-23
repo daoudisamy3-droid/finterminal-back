@@ -616,6 +616,13 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     "financial_metrics": 120,
     "analyst_estimates_capture": 3,
     "discovery_metrics_market": 4,
+    # Capitalisation BVMF : job à chaque séance B3 (`30 21 * * 1-5`), donc au
+    # plus 3 jours entre deux passages (vendredi → lundi). 4 laisse exactement
+    # un jour de marge, comme son homologue américaine — assez pour qu'un
+    # vendredi férié à São Paulo ne fasse pas crier l'alerte, pas assez pour
+    # qu'un cron mort passe une semaine inaperçu. L'ordre invariant tient :
+    # `min_interval_days` 1 < cadence 1 à 3 < `max_age_days` 4.
+    "discovery_metrics_market_bvmf": 4,
     # CVM Brésil : job SEMESTRIEL (`0 3 1 6,12 *`), soit 182 ou 183 jours entre
     # deux passages. Le seuil doit être PLUS LONG que la cadence, sinon l'alerte
     # crie entre deux exécutions normales — deux fois par an, jusqu'à ce qu'on

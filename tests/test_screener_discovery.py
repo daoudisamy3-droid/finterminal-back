@@ -476,7 +476,7 @@ def test_the_financial_filter_universe_is_named_only_when_a_bound_is_active():
     }
     active = route.financial_filters_coverage(["min_roe"])
     assert active["applied"] == ["min_roe"]
-    assert active["note"] == route.FINANCIAL_FILTERS_NOTE
+    assert active["note"] == route.financial_filters_note(False)
     # La note DIT les univers et DIT où aller pour un ratio ailleurs : un
     # avertissement qui ne donne pas la sortie ne laisse que le renoncement.
     assert "SEC" in active["note"]
@@ -717,10 +717,13 @@ class _CountingSession:
                 return total
 
             def first(self):  # noqa: ANN202
-                # Les lecteurs de dates d'instantané appellent `first()`. Quatre
-                # `None` suffisent : ce qui est vérifié ici est le NOMBRE de
-                # requêtes émises, pas les dates rendues.
-                return (None, None, None, None)
+                # Les lecteurs de dates d'instantané appellent `first()`. La
+                # doublure rend la MÊME forme que la vraie requête — quatre
+                # dates plus le booléen qui fait basculer la note — parce
+                # qu'une doublure d'une forme plus courte ne mesure plus la
+                # requête qu'elle double. Les valeurs, elles, n'importent pas :
+                # ce qui est vérifié ici est le NOMBRE de requêtes émises.
+                return (None, None, None, None, False)
 
         return _Result()
 
@@ -876,7 +879,7 @@ def test_the_block_keeps_its_keys_and_universe_changes_VALUE_not_NAME():
         "rows_without_metrics_in_scope",
     }
     assert bloc["universe"] == route.FINANCIAL_FILTERS_UNIVERSE
-    assert bloc["note"] == route.FINANCIAL_FILTERS_NOTE
+    assert bloc["note"] == route.financial_filters_note(False)
     # Le code composite CONTIENT les deux codes élémentaires, donc un
     # consommateur qui teste `universe.startswith("sec_xbrl_filers_us")` ne
     # devient pas faux : il devient incomplet, ce qui est le but.
@@ -892,10 +895,13 @@ def test_the_note_names_the_field_that_carries_the_number():
     y rend 0 et `min_roe=15` y rend 9 : sans le nombre, les deux se lisent « le
     critère est rare au Japon », ce qui est faux.
     """
-    assert "rows_without_metrics_in_scope" in route.FINANCIAL_FILTERS_NOTE
-    # Et la note ne doit plus confondre les deux colonnes de place : 84 codes
-    # `exchange`, 71 MIC.
-    assert "84 codes de place pour 71 MIC" in route.FINANCIAL_FILTERS_NOTE
+    # Les DEUX états de la note, parce qu'une phrase qui n'est vraie que dans
+    # un des deux est une phrase qui deviendra fausse sans prévenir.
+    for note in (route.financial_filters_note(False), route.financial_filters_note(True)):
+        assert "rows_without_metrics_in_scope" in note
+        # Et la note ne doit plus confondre les deux colonnes de place : 84
+        # codes `exchange`, 71 MIC.
+        assert "84 codes de place pour 71 MIC" in note
 
 
 def test_every_active_bound_produces_exactly_one_clause():
@@ -1145,13 +1151,12 @@ def test_the_note_NAMES_what_a_brazil_screener_cannot_promise():
     screener « Brésil » qui porte les neuf ratios mais ni la capitalisation ni le
     Beneish doit le dire avant qu'on le découvre sur un total nul.
     """
-    note = route.FINANCIAL_FILTERS_NOTE
+    note = route.financial_filters_note(False)
 
     assert "metrics_source" in note
     assert "min_market_cap" in note
     assert "Beneish" in note
     assert "sga" in note
-    assert "milliers" in note  # la mesure qui écarte le nombre d'actions
     # Et la limite du compteur, nommée plutôt que corrigée en silence.
     assert "rows_without_metrics_in_scope" in note
     assert "min_piotroski" in note
@@ -1192,7 +1197,7 @@ def test_the_four_metric_dates_ride_in_ONE_query():
     result = asyncio.run(route.read_metrics_snapshot(session))
 
     assert len(session.statements) == 1, session.statements
-    assert len(result) == 4
+    assert len(result) == 5  # quatre dates + le booléen de la note
     rendu = session.statements[0]
     assert "financial_metrics" in rendu
     assert "cvm_financial_metrics" in rendu

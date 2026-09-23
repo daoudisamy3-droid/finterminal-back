@@ -1016,6 +1016,29 @@ class DiscoveryMetrics(Base):
     dividend_yield = Column(Float, nullable=True, index=True)  # en %
     market_snapshot_date = Column(Date, nullable=True)
 
+    # --- Le change d'une capitalisation CONVERTIE ---------------------------
+    #
+    # `market_cap` est servi sous la clé `market_cap_usd`, et le front épingle
+    # le symbole `$` sur le NOM du champ (`peersSelection.js`). Une ligne cotée
+    # en réaux est donc convertie **à l'écriture**, et les trois colonnes
+    # ci-dessous sont ce qui distingue une mesure d'un chiffre : sans le taux
+    # et sa date, le montant n'est pas rejouable et personne ne peut dire de
+    # quel jour il date. **Un taux ne se sert jamais sans sa date** — même
+    # règle que `fx_as_of` de `/portfolio/summary` et que `fx.approximation`
+    # du bloc risque.
+    #
+    # Elles restent `null` sur les 6 989 lignes américaines, qui cotent en
+    # dollars et ne convertissent rien : un `1.0` y affirmerait une conversion
+    # qui n'a pas eu lieu.
+    #
+    # `market_cap_fx_rate` est le nombre de dollars pour UNE unité de la devise
+    # de cotation (`price_currency`), dans ce sens et pas l'autre : c'est celui
+    # qui multiplie, donc celui qui se vérifie à la main depuis `price`,
+    # `shares_outstanding` et `market_cap`.
+    market_cap_fx_rate = Column(Float, nullable=True)
+    market_cap_fx_rate_date = Column(Date, nullable=True)
+    market_cap_fx_source = Column(String, nullable=True)
+
     # --- Étape `bulk` : les scores de qualité, pré-calculés ------------------
     #
     # Mesuré : `compute_quality` coûte **0,54 ms par émetteur**, soit +4 s sur
@@ -1099,6 +1122,13 @@ class DiscoveryMetrics(Base):
                 if self.market_snapshot_date
                 else None
             ),
+            "market_cap_fx_rate": self.market_cap_fx_rate,
+            "market_cap_fx_rate_date": (
+                self.market_cap_fx_rate_date.isoformat()
+                if self.market_cap_fx_rate_date
+                else None
+            ),
+            "market_cap_fx_source": self.market_cap_fx_source,
             "quality_fiscal_year": self.quality_fiscal_year,
             "piotroski": self.piotroski,
             "piotroski_criteria_evaluated": self.piotroski_criteria_evaluated,

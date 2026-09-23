@@ -244,3 +244,68 @@ def test_hicp_reads_the_live_hicp_flow_not_the_frozen_icp_one():
     latest = _run(c.get_series_latest("HICP"))
     assert latest == {"value": 3.2, "date": "2026-08"}
     assert seen[0].url.path.endswith("/service/data/HICP/M.U2.N.000000.4D0.ANR")
+
+
+# --- La devise du flux EXR est un PARAMÈTRE, plus une constante --------------
+
+
+def test_the_reference_rate_series_is_built_from_the_currency():
+    """`EXR.D.{currency}.EUR.SP00.A` — une lettre de clé sépare l'USD du BRL.
+
+    Mesuré le 2026-09-18 : la BCE sert EUR/BRL à 5,8857 sur le MÊME flux, avec
+    le même parseur et la même forme de cache. Le coût de la généralisation est
+    donc celui d'un format de chaîne, et c'est ce qui l'a fait retenir contre
+    une seconde source de change.
+    """
+    assert EcbClient.FX_REFERENCE_SERIES.format(currency="USD") == (
+        EcbClient.FX_EURUSD_SERIES
+    )
+    assert EcbClient.FX_REFERENCE_SERIES.format(currency="BRL") == (
+        "EXR.D.BRL.EUR.SP00.A"
+    )
+
+
+def test_the_currency_reaches_the_url_and_nothing_else_moves():
+    seen: list[httpx.Request] = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(200, json=_sdmx_response([("2026-09-18", 5.8857)]))
+
+    c = _client(handler)
+    rates = _run(c.get_reference_rates("brl", date(2026, 9, 14), date(2026, 9, 18)))
+    assert rates == {"2026-09-18": 5.8857}
+    assert seen[0].url.path.endswith("/service/data/EXR/D.BRL.EUR.SP00.A")
+    assert dict(seen[0].url.params) == {
+        "startPeriod": "2026-09-14",
+        "endPeriod": "2026-09-18",
+    }
+
+
+def test_the_eurusd_cache_key_is_UNCHANGED_by_the_generalisation():
+    """`build_key` uppercase ses parts : `"eur" + "usd"` rend le `EURUSD` d'avant.
+
+    Le dépôt ne bumpe pas un cache dont le contenu ne change pas. Une clé neuve
+    aurait invalidé toutes les entrées de change du bloc risque pour une raison
+    de refactoring.
+    """
+    cache = RecordingCache()
+    c = EcbClient(cache=cache)
+    attach_mock(c, lambda r: httpx.Response(200, json=_sdmx_response([("2026-09-18", 1.146)])))
+    _run(c.get_eurusd_reference_rates(date(2026, 9, 14), date(2026, 9, 18)))
+    assert cache.keys == ["ecb:FX:EURUSD:2026-09-14:2026-09-18"]
+
+    cache_brl = RecordingCache()
+    c2 = EcbClient(cache=cache_brl)
+    attach_mock(c2, lambda r: httpx.Response(200, json=_sdmx_response([("2026-09-18", 5.8857)])))
+    _run(c2.get_reference_rates("BRL", date(2026, 9, 14), date(2026, 9, 18)))
+    assert cache_brl.keys == ["ecb:FX:EURBRL:2026-09-14:2026-09-18"]
+
+
+def test_the_eurusd_door_of_the_risk_block_still_exists():
+    """`risk.py` et les fixtures l'appellent : la renommer aurait fait diverger
+    la mesure de change de `/portfolio/risk` pour une raison de style."""
+    c = _client(lambda r: httpx.Response(200, json=_sdmx_response([("2026-09-18", 1.146)])))
+    assert _run(c.get_eurusd_reference_rates(date(2026, 9, 18), date(2026, 9, 18))) == {
+        "2026-09-18": 1.146
+    }

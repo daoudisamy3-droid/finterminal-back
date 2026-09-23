@@ -36,6 +36,54 @@ vide ou une base injoignable ne dit pas qu'un jeu est frais, elle dit qu'on n'a
 pas pu regarder. Même distinction que `source: "none"` et
 `unavailable_reason: "store_unreachable"` sur `/halal`.
 
+## L'âge servi est celui de la tranche la plus VIEILLE, pas de la plus récente
+
+Un jeu bâti de plusieurs fichiers amont n'a pas un âge, il en a autant que de
+fichiers — et `max(snapshot_date)` servait le plus flatteur. Mesuré le
+2026-09-20 sur `universe` : les 85 CSV de FinanceDatabase s'étalent de **7
+jours** (`NYQ`, `NMS`) à **110 jours** (`BTS`, `NAE`, `OBB`, `OEM`, `OQX`), et
+`/health` annonçait **7 jours** pour l'ensemble. La tranche brésilienne
+`SAO.csv`, servie par le screener depuis la PR #136, date du 2026-08-02 : elle
+était annoncée **42 jours trop jeune**, sous un champ que l'API sert et que le
+front affiche.
+
+**Le champ global change donc de VALEUR, il ne change pas de nom.** C'est
+l'arbitrage d'`ECB_MAIN_RATE` : corriger la donnée sous une clé stable rend le
+consommateur juste sans le toucher, là où ajouter une clé juste à côté d'une
+fausse le laisse faux. Ce que ça déplace, chiffré, est dans
+`docs/universe-freshness.md` §3 — `age_days` 7 → 49.
+
+## « En retard » et « abandonné par l'amont » sont DEUX faits, donc deux champs
+
+La tranche la plus vieille de `universe` a **110 jours**, et la servir telle
+quelle rougirait `stale` pour toujours. Mais la mesure dit *pourquoi* elle est
+vieille, et ce pourquoi change tout : **les cinq fichiers concernés n'ont
+qu'un seul commit dans toute leur histoire** (2026-06-02, leur création).
+
+- `stale` veut dire **« notre rafraîchissement est en retard »**. C'est ce que
+  `scripts/check_schedules.py` lit et ce sur quoi on agit.
+- Une tranche jamais mise à jour en amont ne dit pas ça. Elle dit que
+  **FinanceDatabase a abandonné cette place**, et aucun `refresh_universe` n'y
+  changera jamais rien.
+
+Les fondre sous un seul mot donnerait une alerte perpétuelle que rien ne peut
+éteindre — et une alerte qu'on apprend à ignorer détruit celle qui marche.
+**Aucun seuil ne répare ça** : l'âge d'une place abandonnée croît sans borne,
+donc relever `max_age_days` de 100 à 130 ou 200 ne ferait que repousser la même
+alerte, tout en émoussant le seuil pour les tranches qui, elles, méritent qu'on
+crie. Le seuil reste donc **à 100, inchangé**, et il sert deux fois : à juger
+les tranches entretenues, et comme moitié du critère d'abandon.
+
+**Rien n'est masqué pour autant.** `abandoned_slices` compte ces tranches, les
+pèse en LIGNES (7 sur 112 688), les date et les nomme par code de place ; le
+critère lui-même est servi à côté, comme `max_age_days` l'est à côté de
+`age_days`. `slices` et `abandoned_slices` partitionnent la table, donc la
+somme de leurs lignes se vérifie de l'extérieur.
+
+Et le partage ne dispense de rien : **une tranche ENTRETENUE au-delà du seuil
+rougit toujours `stale`**, parce que celle-là, un rafraîchissement la répare.
+Deux tests verrouillent les deux sens.
+
 ## Le sous-bloc `schedule` — un seuil sans planification ne dit rien
 
 L'âge et le seuil répondent « ce jeu est-il vieux ? ». Ils ne répondent pas à
@@ -75,7 +123,7 @@ from datetime import date, datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import func, select
+from sqlalchemy import func, not_, select
 from sqlalchemy import text
 
 from app import config
@@ -89,6 +137,7 @@ from app.db.models import (
     ThirteenFBreadth,
     Universe,
 )
+from app.models.universe import abandoned_slice_clause
 from app.services.fred import FredClient
 from app.services.scheduled_refresh import schedule_view
 
@@ -143,6 +192,31 @@ _FRESHNESS_FILTERS: dict[str, Any] = {
     "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
 }
 
+# Les jeux bâtis de PLUSIEURS fichiers amont d'âges différents, où la ligne de
+# `freshness` doit dater la tranche la PLUS ANCIENNE et non la plus récente.
+#
+# `universe` est le seul aujourd'hui, et c'est un fait mesuré : il vient de 85
+# CSV de FinanceDatabase dont les dates de dernier commit s'étalent, au
+# 2026-09-20, de **7 jours** (`NYQ`, `NMS`) à **110 jours** (`BTS`, `NAE`,
+# `OBB`, `OEM`, `OQX`). `max(snapshot_date)` — la règle d'avant — annonçait
+# **7 jours** pour tout l'univers, donc **42 jours trop jeune** pour la tranche
+# brésilienne `SAO.csv` (49 jours réels), celle que le screener sert depuis la
+# PR #136.
+#
+# **`min` et pas `max`, parce qu'un bloc de fraîcheur répond au pire cas.** La
+# question qu'on pose à `freshness` n'est pas « quelque chose est-il récent ? »
+# mais « puis-je me fier à la fraîcheur de ce qu'on me sert ? », et la seule
+# réponse qui ne rajeunisse AUCUNE tranche est celle de la plus vieille. C'est
+# le raisonnement d'`ECB_MAIN_RATE` : corriger la valeur sous une clé stable
+# rend le consommateur juste sans le toucher, là où une clé neuve à côté d'une
+# fausse le laisse faux. Le prix est nommé dans `docs/universe-freshness.md` et
+# dans la PR : `age_days` passe de 7 à 110 et `stale` de `false` à `true`.
+#
+# Les cinq autres jeux viennent chacun d'une ingestion unique et datée d'un
+# seul tenant : `max` y est la même valeur que `min`, et les y basculer
+# n'apporterait rien qu'une requête différente.
+_FRESHNESS_OLDEST_SLICE_WINS: frozenset[str] = frozenset({"universe"})
+
 
 def _freshness_entry(
     name: str, newest: date | None, today: date
@@ -169,6 +243,131 @@ def _freshness_entry(
         "max_age_days": threshold,
         "stale": age > threshold,
         "unavailable_reason": None,
+    }
+
+
+async def _abandoned_slices(conn: Any, today: date) -> dict[str, Any] | None:
+    """Les tranches amont que FinanceDatabase n'écrit plus. SERVI, jamais masqué.
+
+    **`stale` et « abandonné » sont deux faits différents, et les fondre sous
+    un seul mot casse le seul qui serve.** `stale` veut dire « notre
+    rafraîchissement est en retard » : c'est ce que `scripts/check_schedules.py`
+    lit et ce sur quoi on agit. Une tranche dont l'historique amont tient en un
+    seul commit ne dit pas ça — elle dit que l'amont a abandonné cette place,
+    et **aucun `refresh_universe` n'y changera jamais rien**. La laisser rougir
+    `stale` produirait une alerte perpétuelle et inagissable, donc une alerte
+    qu'on apprend à ignorer, donc la perte de celle qui marche.
+
+    **Elles ne sont pas cachées pour autant** : ce bloc les compte, les pèse en
+    LIGNES, les date et les NOMME par code de place. Sept lignes mortes se
+    nomment, elles ne se taisent pas — et le poids est servi à côté du compte
+    pour qu'on ne puisse jamais confondre « 5 tranches » et « 7 lignes sur
+    112 688 ».
+
+    Mesuré le 2026-09-20 : `BTS`, `NAE`, `OBB`, `OEM`, `OQX`, tous créés le
+    2026-06-02 et jamais retouchés, dont deux ne portent qu'une ligne de TEST
+    de l'amont (`YTESTQFTACHYON`, `TESTM`). Le critère ne capture aucune petite
+    place légitimement stable : `SAT.csv` pèse 258 octets — moins que `NAE` —
+    et porte deux commits, donc reste entretenu ; `SAP.csv`, né dans le même
+    lot du 2026-06-02, a reçu un second commit le 2026-07-12 et reste entretenu
+    lui aussi. **C'est l'historique amont qui sépare, pas la taille.**
+    """
+    try:
+        rows = (
+            await conn.execute(
+                select(
+                    Universe.exchange,
+                    func.count(),
+                    func.min(Universe.snapshot_date),
+                )
+                .where(abandoned_slice_clause(today))
+                .group_by(Universe.exchange)
+                .order_by(Universe.exchange)
+            )
+        ).all()
+    except Exception as e:  # noqa: BLE001
+        logger.info("health abandoned_slices illisible : %s", e)
+        return None
+    venues = [(code, int(n), oldest) for code, n, oldest in rows]
+    oldest_date = min((d for _, _, d in venues if d is not None), default=None)
+    return {
+        "count": len(venues),
+        "rows": sum(n for _, n, _ in venues),
+        "exchanges": [code for code, _, _ in venues],
+        "oldest_snapshot_date": oldest_date.isoformat() if oldest_date else None,
+        "oldest_age_days": (today - oldest_date).days if oldest_date else None,
+        # Le critère est SERVI, pas seulement appliqué : un lecteur qui ne
+        # partage pas notre définition doit pouvoir la juger, comme il juge
+        # `max_age_days` à côté de `age_days`.
+        "criterion": (
+            "upstream history is a single commit AND age exceeds max_age_days"
+        ),
+    }
+
+
+async def _slices(conn: Any, name: str, today: date) -> dict[str, Any] | None:
+    """La distribution des dates d'instantané d'un jeu multi-fichiers. ADDITIF.
+
+    **Un consommateur qui ignore ce bloc n'est pas cassé**, c'est la règle
+    d'additivité que le dépôt applique déjà (`ECB_MRR` ajoutée à côté de
+    `ECB_MAIN_RATE`, `market_cap_status` ajouté à côté de `market_cap`). Il
+    porte ce que le couple `snapshot_date` / `age_days` ne peut pas porter à
+    lui seul : **le fait qu'il y ait plusieurs âges**, et lesquels.
+
+    Sans lui, le passage de `max` à `min` serait un échange de mensonge contre
+    mensonge — `age_days: 110` laisserait croire que les 112 688 lignes datent
+    de 110 jours, alors que **7 d'entre elles** seulement sont dans ce cas.
+    `rows_at_oldest` est le nombre qui rend le verdict lisible au lieu
+    d'alarmant, et `rows_over_threshold` dit combien de lignes justifient
+    réellement le `stale`.
+
+    `distinct_dates` vaut 1 quand l'ingestion n'a pas pu dater les fichiers un
+    par un et a tout posé sur la date du dossier : le repli se lit ici, sans
+    qu'aucun champ ait eu à l'affirmer.
+
+    **Ce bloc décrit les tranches ENTRETENUES**, celles dont `age_days` et
+    `stale` parlent — les abandonnées ont leur propre bloc. Les deux
+    partitionnent la table : `slices.rows_total + abandoned_slices.rows` est le
+    nombre de lignes de `universe`, et c'est vérifiable de l'extérieur.
+
+    Ne lève jamais : un bloc d'observabilité en plus ne doit pas faire tomber
+    celui d'avant. Illisible ⇒ `None`, et la ligne sort sans `slices`.
+    """
+    column = _FRESHNESS_SOURCES[name]
+    threshold = config.FRESHNESS_MAX_AGE_DAYS[name]
+    try:
+        rows = (
+            await conn.execute(
+                select(column, func.count())
+                .where(not_(abandoned_slice_clause(today)))
+                .group_by(column)
+                .order_by(column)
+            )
+        ).all()
+    except Exception as e:  # noqa: BLE001
+        logger.info("health slices %s illisible : %s", name, e)
+        return None
+    dated = [(d, int(n)) for d, n in rows if d is not None]
+    if not dated:
+        return None
+    oldest, oldest_rows = dated[0]
+    newest, newest_rows = dated[-1]
+    return {
+        "distinct_dates": len(dated),
+        "rows_total": sum(n for _, n in dated),
+        "oldest": {
+            "snapshot_date": oldest.isoformat(),
+            "age_days": (today - oldest).days,
+            "rows": oldest_rows,
+        },
+        "newest": {
+            "snapshot_date": newest.isoformat(),
+            "age_days": (today - newest).days,
+            "rows": newest_rows,
+        },
+        "rows_over_threshold": sum(
+            n for d, n in dated if (today - d).days > threshold
+        ),
     }
 
 
@@ -355,14 +554,33 @@ async def _freshness() -> dict[str, Any]:
     try:
         async with engine.connect() as conn:
             for name, column in _FRESHNESS_SOURCES.items():
-                statement = select(func.max(column))
+                # `min` pour les jeux bâtis de plusieurs fichiers amont d'âges
+                # différents (cf. `_FRESHNESS_OLDEST_SLICE_WINS`), `max` pour
+                # les autres. C'est la seule ligne qui décide qu'aucune tranche
+                # ne sera annoncée plus jeune qu'elle n'est.
+                oldest_wins = name in _FRESHNESS_OLDEST_SLICE_WINS
+                aggregate = func.min(column) if oldest_wins else func.max(column)
+                query = select(aggregate)
+                if oldest_wins:
+                    # Les tranches ABANDONNÉES par l'amont sont écartées du
+                    # calcul : leur âge croît sans borne et aucun
+                    # rafraîchissement ne le fera baisser, donc les laisser
+                    # rougir `stale` produirait une alerte que rien ne peut
+                    # éteindre. Elles sont servies à part, jamais tues.
+                    query = query.where(not_(abandoned_slice_clause(today)))
+                # Les deux réglages sont ORTHOGONAUX et se cumulent :
+                # `_FRESHNESS_OLDEST_SLICE_WINS` choisit QUELLE date d'un jeu
+                # répond (la plus vieille, pour ne rajeunir aucune tranche),
+                # `_FRESHNESS_FILTERS` choisit SUR QUELLES LIGNES la question
+                # est posée (la tranche BVMF de `discovery_metrics`, qui a sa
+                # propre planification et son propre seuil). Un jeu restreint à
+                # un sous-ensemble peut parfaitement, demain, être lui aussi
+                # bâti de plusieurs tranches d'âges différents.
                 condition = _FRESHNESS_FILTERS.get(name)
                 if condition is not None:
-                    statement = statement.where(condition)
+                    query = query.where(condition)
                 try:
-                    newest = (
-                        await conn.execute(statement)
-                    ).scalar_one_or_none()
+                    dates_it = (await conn.execute(query)).scalar_one_or_none()
                 except Exception as e:  # noqa: BLE001
                     logger.warning("health freshness %s KO : %s", name, e)
                     out[name] = _with_schedule(
@@ -373,8 +591,16 @@ async def _freshness() -> dict[str, Any]:
                         recording_since,
                     )
                     continue
+                entry = _freshness_entry(name, dates_it, today)
+                if oldest_wins:
+                    slices = await _slices(conn, name, today)
+                    if slices is not None:
+                        entry["slices"] = slices
+                    abandoned = await _abandoned_slices(conn, today)
+                    if abandoned is not None:
+                        entry["abandoned_slices"] = abandoned
                 out[name] = _with_schedule(
-                    _freshness_entry(name, newest, today),
+                    entry,
                     name,
                     now,
                     last_runs,

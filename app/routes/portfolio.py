@@ -887,6 +887,79 @@ async def get_benchmark(
     return await service.get_portfolio_benchmark(db)
 
 
+@router.get("/benchmark/composition")
+async def get_benchmark_composition(
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Principales positions, poids sectoriels et frais du benchmark.
+
+    Décrit le FONDS, pas le portefeuille — d'où l'absence de session : ce
+    panneau répond même quand la base est absente.
+
+    **« Principales positions » et jamais « composition » du fonds.**
+    `top_holdings` sert 10 lignes, mesurées à **36,43 %** de l'encours ;
+    `weight_covered`, `weight_not_covered` et `is_complete_portfolio: false`
+    existent pour qu'un consommateur ne normalise pas ces dix poids à 100 %.
+
+    **Les frais sont une FRACTION** (`0.006` = 0,60 %), et `fees.unit` le dit.
+    Le second témoin mesuré, `.info.netExpenseRatio`, vaut `0.6` — un
+    POURCENTAGE du même chiffre. Les deux concordent et ne s'additionnent
+    jamais ; c'est la classe de défaut déjà payée sur les cotations en
+    sous-unité (`GBp` ×100).
+
+    **`refused_fields` nomme ce qui n'est PAS servi, avec sa mesure** :
+    l'encours (deux témoins irréconciliables, dont un artefact démontré par sa
+    colonne `Category Average`) et les quatre multiples d'`equity_holdings`
+    (un P/E de 0,03911 n'existe pas). Un refus muet serait indiscernable d'un
+    oubli.
+
+    **200 avec `unavailable_reason`**, jamais 404 ni 503 — même contrat que
+    `/benchmark`, dont ce panneau partage le sous-onglet. Quatre raisons
+    distinctes : `not_a_fund` (le symbole répond mais n'est pas un fonds),
+    `symbol_not_found`, `source_unavailable`, `no_benchmark_sector_weightings`.
+    """
+    return await service.get_benchmark_composition()
+
+
+@router.get("/benchmark/sector-gaps")
+async def get_benchmark_sector_gaps(
+    db: AsyncSession = Depends(get_db),
+    service: PortfolioService = Depends(get_portfolio_service),
+) -> dict[str, Any]:
+    """Écarts de poids sectoriel du portefeuille contre le benchmark.
+
+    **Deux nomenclatures, une table EXPLICITE.** Le fonds est classé par Yahoo
+    (11 clés snake_case), le portefeuille en GICS niveau 1 (`universe.sector`).
+    La correspondance est une bijection 11↔11 écrite à la main : une
+    normalisation de chaînes ne rapproche correctement que **4 paires sur 11**,
+    et les 7 poids ratés tomberaient hors du total sans que la somme cesse
+    d'avoir l'air juste. `sector_mapping_rule` nomme la règle, et les deux
+    taxonomies sont servies.
+
+    Elle rapproche des **libellés**, pas des **constituants** : Yahoo et GICS
+    ne classent pas chaque société identiquement, et `caveats` le dit.
+
+    **Les ONZE secteurs sont énumérés**, y compris les sept que le
+    portefeuille ne détient pas — à `0.0`, parce que le dénominateur est connu
+    et qu'aucun euro n'y est placé. C'est l'écart assumé avec `by_sector` de
+    `/summary`, qui n'énumère que les secteurs présents : là-bas on décrit une
+    répartition, ici on en compare deux.
+
+    **Rien n'est jeté en silence.** Une ligne sans secteur connu va dans
+    `portfolio_unknown_sector`, jamais répartie au prorata ni retirée du
+    total ; une clé amont inconnue va dans `unmapped`. `totals` sert les trois
+    termes de l'identité de clôture (`portfolio_mapped_pct`,
+    `portfolio_unknown_pct`, `benchmark_pct`) et `gap_sum_closes` dit si elle
+    tient — le benchmark sommant à **1,000000004** et non à 1.
+
+    **AUCUN VERDICT.** Un écart se mesure : le signe porte l'information
+    (positif = le portefeuille pèse plus), et il n'y a ni seuil, ni couleur
+    d'alerte, ni « à renforcer ». La classification du portefeuille est
+    communautaire et n'alimente aucun signal.
+    """
+    return await service.get_benchmark_sector_gaps(db)
+
+
 @router.get("/performance")
 async def get_performance(
     request: Request,

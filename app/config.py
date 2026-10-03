@@ -314,6 +314,13 @@ CACHE_TTL: dict[str, int] = {
     # janvier à mai. 90 jours serviraient le proxy de l'an dernier pendant
     # deux mois précisément dans la fenêtre où il est remplacé.
     "governance": 604800,
+    # Composition d'un fonds (`funds_data`). 24 h, et le TTL se cale comme
+    # partout sur la fréquence de CHANGEMENT : BlackRock publie le portefeuille
+    # d'ISDW mensuellement, et le ratio de frais change au mieux une fois l'an.
+    # 24 h sont donc largement plus courtes que la donnée, ce qui est le bon
+    # sens de l'erreur — et PAS les 7 jours de `fundamentals`, qui feraient
+    # qu'un rééquilibrage mensuel resterait invisible un quart du mois.
+    "fund_composition": 86400,
     # Séries macro. Le TTL se cale sur la fréquence de CHANGEMENT MESURÉE de
     # chaque série (fiche FRED, `docs/phase0/macro-extended.md`) :
     # - `macro` (6 h) : séries quotidiennes, et tout ce qui était déjà sous

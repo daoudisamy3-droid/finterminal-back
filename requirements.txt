@@ -1,6 +1,13 @@
 fastapi==0.115.0
 uvicorn[standard]==0.32.0
 httpx>=0.28.1,<0.29
+# Le plafond `<0.3` est une DÉCISION mesurée, pas un héritage : en 0.2.x un
+# symbole inconnu LÈVE et le code HTTP 404 survit dans `__context__`, ce qui est
+# tout ce sur quoi `_http_status` s'appuie pour rendre un 404 propre. En 1.7.0 il
+# ne lève PLUS (`.info` rend 1 clé, `.history` 0 ligne) : nos routes rendraient
+# 200 avec un payload creux. Lire docs/yfinance-1x-arbitrage.md AVANT de le lever
+# — les conditions d'une bascule y sont écrites, et tests/test_yfinance_pin.py
+# les verrouille.
 yfinance>=0.2.50,<0.3
 redis==5.1.1
 python-dotenv==1.0.1

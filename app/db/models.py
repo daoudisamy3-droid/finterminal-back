@@ -123,6 +123,28 @@ class Universe(Base):
     delisted = Column(Boolean, nullable=False, default=False, index=True)
     snapshot_date = Column(Date, nullable=False)
     snapshot_date_source = Column(String, nullable=False)
+    # QUI A FOURNI LA LIGNE. `snapshot_date_source` répond à « comment
+    # connaît-on la DATE de cette ligne » ; c'est une autre question, et les
+    # confondre reviendrait à déduire la source d'un symbole de son suffixe —
+    # ce que la PR #136 a refusé en servant `metrics_source` par ligne.
+    #
+    # **NOT NULL avec un défaut SERVEUR**, et c'est le défaut qui porte la
+    # migration : l'`ALTER TABLE` écrit `'financedatabase'` sur les 112 687
+    # lignes existantes sans qu'aucun script ait à les parcourir. Les valeurs
+    # sont nommées dans `app/models/universe.py`
+    # (`PROVENANCE_FINANCEDATABASE`, `PROVENANCE_B3_LISTED`) ; le littéral est
+    # recopié ici parce que ce module ne peut pas importer celui-là sans boucle,
+    # et un test verrouille l'accord des deux.
+    #
+    # Indexée : `/health` et le planificateur datent la tranche `b3_listed`
+    # seule, soit 177 lignes à retrouver parmi 112 864.
+    provenance = Column(
+        String,
+        nullable=False,
+        index=True,
+        server_default="financedatabase",
+        default="financedatabase",
+    )
 
     def to_dict(self) -> dict:
         """Sérialise la ligne (dates en ISO) pour l'API."""
@@ -141,6 +163,7 @@ class Universe(Base):
                 self.snapshot_date.isoformat() if self.snapshot_date else None
             ),
             "snapshot_date_source": self.snapshot_date_source,
+            "provenance": self.provenance,
         }
 
 

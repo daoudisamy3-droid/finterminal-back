@@ -21,6 +21,7 @@ from app.models.universe import (
     SNAPSHOT_SOURCE_NEVER_UPDATED,
 )
 from scripts.refresh_universe import (
+    QUARANTINED_SYMBOLS,
     FileSnapshot,
     SchemaError,
     build_rows,
@@ -135,6 +136,57 @@ def test_fixture_ne_produit_aucun_rejet(frame):
     )
     assert rejets == []
     assert len(rows) == 54
+
+
+# ---------------------------------------------------------------------------
+# Quarantaine : une ligne de l'amont attribuée au MAUVAIS émetteur
+# ---------------------------------------------------------------------------
+
+
+def test_un_symbole_en_quarantaine_est_rejete_nominativement(frame):
+    """La ligne n'entre pas, et le rejet dit LEQUEL et POURQUOI."""
+    pollue = frame.copy()
+    pollue.loc[pollue["symbol"] == "AAPL", "symbol"] = "EMBR3.SA"
+    rows, rejets = build_rows([("sao.csv", pollue)], SNAPSHOT, SNAPSHOT_SOURCE_COMMIT)
+
+    assert "EMBR3.SA" not in {r["symbol"] for r in rows}
+    assert len(rows) == len(frame) - 1
+    assert len(rejets) == 1
+    assert "EMBR3.SA" in rejets[0]
+    assert "quarantaine" in rejets[0]
+    # La RAISON voyage avec le rejet : un refus muet serait indiscernable d'un
+    # symbole absent, et c'est précisément ce qu'on veut pouvoir distinguer.
+    assert QUARANTINED_SYMBOLS["EMBR3.SA"] in rejets[0]
+
+
+def test_la_quarantaine_NOMME_EMBR3_et_dit_de_qui_le_code_est(frame):
+    """Épingle l'entrée : la retirer doit être un geste DÉLIBÉRÉ, pas un oubli.
+
+    Mesuré le 2026-10-03 en production : `universe` portait `EMBR3.SA` sous le
+    nom « Embraer S.A. », et `cvm_financial_metrics` portait `EMBJ3.SA` — le
+    code réel d'Embraer. `EMBR3.SA` est inconnu de la CVM (0 ligne).
+    """
+    raison = QUARANTINED_SYMBOLS["EMBR3.SA"]
+    assert "EMBJ3" in raison
+    assert "EMBRAST" in raison
+
+
+def test_la_quarantaine_agit_AVANT_la_deduplication(frame):
+    """Deux fichiers, deux rejets nommés — pas un rejet puis un doublon.
+
+    L'ordre compte : si la déduplication passait d'abord, le second fichier
+    sortirait en « doublon ignoré » et la vraie raison disparaîtrait du journal.
+    """
+    pollue = frame.copy()
+    pollue.loc[pollue["symbol"] == "AAPL", "symbol"] = "EMBR3.SA"
+    _, rejets = build_rows(
+        [("sao.csv", pollue), ("sao_bis.csv", pollue)], SNAPSHOT, SNAPSHOT_SOURCE_COMMIT
+    )
+
+    quarantaine = [r for r in rejets if "quarantaine" in r]
+    assert len(quarantaine) == 2
+    assert any("sao.csv" in r for r in quarantaine)
+    assert any("sao_bis.csv" in r for r in quarantaine)
 
 
 # ---------------------------------------------------------------------------

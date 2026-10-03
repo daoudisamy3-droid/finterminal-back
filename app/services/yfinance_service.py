@@ -18,11 +18,13 @@ from curl_cffi import requests as curl_requests
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.exceptions import (
+    NotAFundError,
     RateLimitError,
     SourceUnavailableError,
     TickerNotFoundError,
 )
 from app.services import markets_enrichment, yf_fundamentals
+from app.services.benchmark_composition import FUND_PROBE_ATTRIBUTE
 from app.services.total_return import is_minor_unit_currency, rebuild_adjusted_records
 
 logger = logging.getLogger(__name__)
@@ -40,6 +42,58 @@ def _stringify_keys(obj: Any) -> Any:
     if isinstance(obj, list):
         return [_stringify_keys(v) for v in obj]
     return obj
+
+
+def _top_holdings_records(df: Any) -> list[dict[str, Any]]:
+    """`top_holdings` (DataFrame 10×2) → `[{symbol, name, weight}]`.
+
+    L'index porte les SYMBOLES Yahoo, suffixe de place compris (`ASML.AS`
+    mesuré) — ce ne sont pas des identifiants d'émetteur. L'ordre amont est
+    décroissant et il est conservé : retrier ici ferait mentir
+    `weight_covered`, qui décrit les PREMIÈRES lignes du fonds.
+    """
+    if df is None:
+        return []
+    try:
+        if df.empty:
+            return []
+        out: list[dict[str, Any]] = []
+        for symbol, row in df.iterrows():
+            out.append(
+                {
+                    "symbol": str(symbol),
+                    "name": row.get("Name"),
+                    "weight": row.get("Holding Percent"),
+                }
+            )
+        return out
+    except Exception:
+        logger.exception("top_holdings illisible")
+        return []
+
+
+def _fund_operation(df: Any, symbol: str, row_label: str) -> Any:
+    """Une ligne de `fund_operations`, dans la colonne DU FONDS.
+
+    La colonne est nommée d'après le symbole (`ISDW.L` mesuré) ; la seconde,
+    `Category Average`, n'est JAMAIS lue — elle est `null` sur 2 des 3 lignes
+    et répète exactement la valeur du fonds sur la troisième (`Total Net
+    Assets`, 220805.7 des deux côtés), ce qui en fait un artefact et non une
+    moyenne. Lire la colonne par son nom plutôt que par sa position est ce qui
+    garantit qu'on ne servira jamais l'une pour l'autre.
+    """
+    if df is None:
+        return None
+    try:
+        if df.empty or row_label not in df.index:
+            return None
+        column = symbol if symbol in df.columns else df.columns[0]
+        if column == "Category Average":
+            return None
+        return df.loc[row_label, column]
+    except Exception:
+        logger.exception("fund_operations illisible (ligne=%s)", row_label)
+        return None
 
 
 def _df_to_records(df: Any) -> list[dict[str, Any]]:
@@ -347,7 +401,16 @@ class YFinanceService:
     async def _safe_call(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         try:
             return await asyncio.to_thread(func, *args, **kwargs)
-        except (TickerNotFoundError, RateLimitError, SourceUnavailableError):
+        # `NotAFundError` traverse comme les trois autres : c'est une
+        # classification DÉJÀ faite, par `_classify_funds_error`, sur une
+        # chaîne d'exceptions que `_classify_error` lirait comme une panne de
+        # source. La relire ici la transformerait en 503.
+        except (
+            TickerNotFoundError,
+            RateLimitError,
+            SourceUnavailableError,
+            NotAFundError,
+        ):
             raise
         except Exception as e:
             logger.exception("yfinance call failed (func=%s)", getattr(func, "__name__", "?"))
@@ -584,6 +647,125 @@ class YFinanceService:
             "calendar_dates",
             _fetch,
         )
+
+    # --- Composition d'un FONDS ---------------------------------------------
+    #
+    # Mesures : `docs/phase0/benchmark-isdw-composition.md` (2026-10-04).
+    #
+    # Trois comportements MESURÉS, et il faut les trois pour écrire la garde :
+    #
+    # | symbole | signature |
+    # |---|---|
+    # | fonds (`ISDW.L`) | les 9 attributs répondent |
+    # | action (`MSFT`) | `YFDataException("No Fund data found.")` ← `KeyError('topHoldings')`, **aucun statut HTTP** |
+    # | inconnu | `curl_cffi HTTPError "HTTP Error 404: "` au PREMIER maillon |
+    #
+    # **`funds_data` n'a PAS le gestionnaire d'erreur cassé de `.info`.** Sur
+    # un symbole inconnu, `.info` lève `AttributeError: 'NoneType' object has
+    # no attribute 'text'` et le 404 ne survit que dans `__context__` ;
+    # `funds_data` lève l'`HTTPError` directement. `_http_status` y trouve donc
+    # le 404 au premier tour de boucle, et `_classify_error` en fait un
+    # `TickerNotFoundError` — la classification existante est RÉUTILISÉE, pas
+    # réécrite.
+    #
+    # **`t.funds_data` ne lève jamais à la construction**, ce qui interdit de
+    # garder sur l'accès à l'attribut. La sonde porte sur
+    # `sector_weightings` — et SURTOUT PAS sur `description`, qui RÉPOND sur
+    # une action ordinaire avec le résumé d'activité de l'émetteur (1 977
+    # caractères sur MSFT). C'est le faux vert de ce chantier : une structure
+    # plausible là où l'on attend un refus, même famille que `?mic=BVMF` seul.
+
+    async def get_funds_data(self, symbol: str) -> dict[str, Any]:
+        """Composition d'un fonds. Lève `NotAFundError` sur une action ordinaire.
+
+        **Un seul appel réseau**, et c'est une décision : les frais existent
+        aussi dans `.info` (`netExpenseRatio`, en POURCENTAGE), mais `.info`
+        est précisément l'appel au mode de panne dégradé ci-dessus. Le chemin
+        `funds_data` porte le témoin en FRACTION et échoue proprement ; aller
+        chercher le second coûterait un appel de plus pour la même valeur dans
+        une unité de plus, donc une occasion de les confondre.
+
+        Ce que cette méthode NE fait pas : aucune décision de fond. Elle
+        extrait les attributs exploitables de leurs `DataFrame` et s'arrête.
+        Les refus, les unités et les `""` → `null` sont dans
+        `app/services/benchmark_composition.py`, en un seul endroit.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            data = yf.Ticker(symbol, session=self.session).funds_data
+            # LA SONDE. `getattr` sur l'attribut mesuré comme levant, jamais
+            # sur `description`. La classification a lieu ICI et pas dans
+            # `_safe_call` : lui ne connaît que `_classify_error`, qui ne peut
+            # pas distinguer « pas un fonds » d'une panne (cf. docstring de
+            # `_classify_funds_error`). Les quatre exceptions que celle-ci rend
+            # traversent `_safe_call` sans retouche.
+            try:
+                weightings = getattr(data, FUND_PROBE_ATTRIBUTE)
+            except Exception as e:  # noqa: BLE001
+                raise self._classify_funds_error(e) from e
+            return {
+                "sector_weightings": _stringify_keys(dict(weightings or {})),
+                "top_holdings": _top_holdings_records(data.top_holdings),
+                "asset_classes": _stringify_keys(dict(data.asset_classes or {})),
+                "fund_overview": _stringify_keys(dict(data.fund_overview or {})),
+                "description": data.description,
+                # `Annual Report Expense Ratio`, une FRACTION (0.006 = 0,60 %).
+                "expense_ratio": _fund_operation(
+                    data.fund_operations, symbol, "Annual Report Expense Ratio"
+                ),
+                "holdings_turnover": _fund_operation(
+                    data.fund_operations, symbol, "Annual Holdings Turnover"
+                ),
+                # `Total Net Assets` n'est PAS extrait : la colonne
+                # `Category Average` du même DataFrame répète la valeur du
+                # fonds à l'identique (220805.7 des deux côtés) alors qu'elle
+                # est `null` sur les deux autres lignes, et `.info.netAssets`
+                # rend 1 621 580 930 pour la même grandeur. Ne pas l'extraire
+                # est plus sûr que l'extraire puis refuser de le servir.
+            }
+
+        return await self._get_or_fetch(
+            symbol, "funds_data", "fund_composition", _fetch
+        )
+
+    @classmethod
+    def _classify_funds_error(cls, e: Exception) -> Exception:
+        """« Pas un fonds » AVANT de déléguer à `_classify_error`.
+
+        Déroulé de la chaîne de MSFT dans `_classify_error`, à la lettre :
+        `_http_status` rend `None` (aucune `HTTPError`), puis « no fund data
+        found » ne contient ni `"not found"`, ni `"no data found"`, ni
+        `"expecting value"`, ni `"rate limit"` — dernière branche,
+        **`SourceUnavailableError` → 503**.
+
+        Un 503 serait FAUX : Yahoo a répondu, correctement, « cet instrument
+        n'est pas un fonds ». Et un 503 pousse le front à retenter trois fois
+        (React Query) une réponse qui ne changera jamais — exactement le
+        raisonnement qui a fixé le 404 de `_require_us_coverage`.
+
+        Le discriminant alternatif `info["quoteType"]` est mesuré fiable
+        (`"ETF"` sur ISDW.L, `"EQUITY"` sur MSFT) mais NON retenu : un second
+        appel réseau, au mode de panne dégradé, pour une information que
+        `funds_data` donne déjà.
+        """
+        # Le statut d'abord, comme partout : c'est une mesure, pas une
+        # heuristique de sous-chaîne. Un symbole inconnu rend 404 ici.
+        if cls._http_status(e) is not None:
+            return cls._classify_error(e)
+        node: BaseException | None = e
+        seen: set[int] = set()
+        for _ in range(10):
+            if node is None or id(node) in seen:
+                break
+            seen.add(id(node))
+            if isinstance(node, KeyError) and "topHoldings" in str(node):
+                return NotAFundError(symbol=None)
+            if type(node).__name__ == "YFDataException" and (
+                "no fund data" in str(node).lower()
+            ):
+                return NotAFundError(symbol=None)
+            node = node.__context__ or node.__cause__
+        return cls._classify_error(e)
 
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         """Historique des splits, `{date stringifiée: ratio}`.

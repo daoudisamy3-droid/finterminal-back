@@ -22,7 +22,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import CACHE_TTL
 from app.db.models import Transaction, Universe
+from app.exceptions import NotAFundError, TickerNotFoundError
 from app.models.universe import SECTOR_TAXONOMY, clean_sector
+from app.services import benchmark_composition as BC
 from app.services.dividend_reconciliation import (
     DETACHMENT_STATUS_VALUES,
     DIVIDENDS_STATUS_VALUES,
@@ -859,6 +861,103 @@ class PortfolioService:
         # l'autre demande de savoir laquelle porte quel nom.
         payload["fx_source"] = FX_SOURCE_YFINANCE
         payload["benchmark_rationale"] = PORTFOLIO_BENCHMARK["rationale"]
+        return payload
+
+    # --- Le sous-onglet Benchmark : deux panneaux, UNE source --------------
+    #
+    # Les deux méthodes qui suivent se branchent sur le benchmark DÉJÀ déclaré
+    # (`PORTFOLIO_BENCHMARK`), jamais sur un second symbole : ISDW est le
+    # benchmark du dépôt, et deux endroits qui déclareraient « le benchmark »
+    # finiraient par en déclarer deux.
+    #
+    # Mesures : `docs/phase0/benchmark-isdw-composition.md`.
+    # Décisions : `docs/benchmark-isdw-composition.md`.
+
+    async def _funds_data_or_reason(self, symbol: str) -> tuple[Any, str | None]:
+        """`(relevé, None)` ou `(None, raison)`. Ne lève jamais.
+
+        Les quatre causes mesurées se distinguent par le TYPE de l'exception,
+        que `YFinanceService.get_funds_data` a déjà classifiée en réutilisant
+        `_http_status`. On ne relit aucun message ici : ce serait la troisième
+        lecture de la même chaîne, et c'est exactement le défaut que
+        `_http_status` existe pour empêcher.
+        """
+        try:
+            return await self.yfinance.get_funds_data(symbol), None
+        except NotAFundError:
+            # Le symbole répond mais n'est pas un fonds. PAS une panne : un
+            # 503 ferait retenter trois fois une réponse figée.
+            logger.warning("Benchmark %s : pas un fonds", symbol)
+            return None, BC.REASON_NOT_A_FUND
+        except TickerNotFoundError:
+            logger.warning("Benchmark %s : symbole introuvable", symbol)
+            return None, BC.REASON_SYMBOL_NOT_FOUND
+        except Exception as e:  # noqa: BLE001
+            # RateLimitError, SourceUnavailableError, et toute panne réseau.
+            logger.warning("Benchmark %s : composition indisponible : %s", symbol, e)
+            return None, BC.REASON_SOURCE_UNAVAILABLE
+
+    async def get_benchmark_composition(self) -> dict[str, Any]:
+        """Principales positions, poids sectoriels et frais du benchmark.
+
+        Aucune lecture de base : ce panneau ne décrit que le FONDS, pas le
+        portefeuille. C'est pourquoi il ne prend pas de session — et c'est
+        aussi ce qui le rend lisible quand la base est absente, la dégradation
+        gracieuse du dépôt.
+        """
+        symbol = PORTFOLIO_BENCHMARK["symbol"]
+        as_of = datetime.now(timezone.utc)
+        identity = {
+            "symbol": symbol,
+            "currency": PORTFOLIO_BENCHMARK["currency"],
+            "name": PORTFOLIO_BENCHMARK["name"],
+            "as_of": as_of,
+        }
+        raw, reason = await self._funds_data_or_reason(symbol)
+        if reason is not None:
+            payload = BC.unavailable(reason, **identity)
+        else:
+            payload = BC.build_composition(raw, **identity)
+        payload["benchmark_rationale"] = PORTFOLIO_BENCHMARK["rationale"]
+        return payload
+
+    async def get_benchmark_sector_gaps(
+        self, db: AsyncSession, *, valuation_date: date | None = None
+    ) -> dict[str, Any]:
+        """Écarts sectoriels du portefeuille contre le benchmark, sur 11 secteurs.
+
+        **L'exposition sectorielle du portefeuille est LUE dans `/summary`**,
+        pas recalculée : `compute_sector_exposure` la produit déjà, avec sa
+        part `unknown` et sa base `current_value_eur`. Deux calculs de la même
+        règle finissent par diverger, et deux panneaux du même sous-onglet
+        afficheraient alors deux poids pour le même secteur.
+        """
+        as_of = valuation_date or datetime.now(timezone.utc).date()
+        summary = await self.get_portfolio_summary(db, valuation_date=as_of)
+        exposure = (summary.get("totals") or {}).get("sector_exposure") or {}
+        symbol = PORTFOLIO_BENCHMARK["symbol"]
+        raw, reason = await self._funds_data_or_reason(symbol)
+        weights = (raw or {}).get("sector_weightings") or {}
+
+        payload = BC.build_sector_gaps(
+            weights,
+            exposure,
+            symbol=symbol,
+            # La DATE DES PRIX, lue dans `/summary` comme `/benchmark` le fait
+            # déjà : l'écart se fige avec les prix au lieu de glisser à chaque
+            # minuit.
+            valuation_date=self._priced_day_from_summary(
+                summary, fallback=as_of
+            ).isoformat(),
+            as_of=datetime.now(timezone.utc),
+        )
+        if reason is not None:
+            # La raison de la SOURCE prime sur celle du portefeuille : sans
+            # poids benchmark il n'y a pas d'écart, et dire
+            # `no_benchmark_sector_weightings` quand la cause mesurée est
+            # `not_a_fund` cacherait un défaut de configuration derrière un
+            # défaut de donnée.
+            payload["unavailable_reason"] = reason
         return payload
 
     async def get_portfolio_performance(

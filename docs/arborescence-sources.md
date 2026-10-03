@@ -135,6 +135,8 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 - **VaR et CVaR du portefeuille** (back #102 + front #56, Portefeuille › Portefeuille) — Mêmes seuils d’observations : servis dès que l’historique suffit.
 - **Rapport hebdomadaire pétrole, perspectives à court terme** (back #107 + front #58, Macro › Énergie & commerce mondial) — Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA.
 - **Classement SIC et Fama-French** (back #113, Screener) — La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.
+- **Composition d’ISDW : principales positions, poids sectoriels, frais** (back #144, Portefeuille › Benchmark) — `GET /portfolio/benchmark/composition` sert les 10 premières positions (36,43 % du fonds, et le payload le dit), les 11 poids sectoriels et les frais en FRACTION. **Le front reste à faire.** Quatre champs attendus sont refusés avec leur mesure dans `refused_fields` : l’encours (deux témoins irréconciliables, dont un artefact démontré par sa colonne `Category Average`) et les 4 multiples d’`equity_holdings` (un P/E de 0,03911 n’existe pas). `description` et `categoryName` restent `null` — chaîne vide et `null` à la source.
+- **Écarts sectoriels portefeuille contre ISDW** (back #144, Portefeuille › Benchmark) — `GET /portfolio/benchmark/sector-gaps` sert les 11 secteurs, les 7 non détenus compris. **Le front reste à faire.** L’exposition du portefeuille est LUE dans `/summary`, jamais recalculée, et la correspondance des deux nomenclatures (11 clés Yahoo ↔ 11 secteurs GICS) est une table explicite : mesuré, un rapprochement de chaînes n’en réussirait que 4 sur 11. Aucune sur- ou sous-pondération n’est QUALIFIÉE : le signe de `gap_pct` porte l’information, sans seuil ni verdict.
 
 ## À faire
 
@@ -147,8 +149,6 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | Ajout | officiel | Distingue une vente programmée d’une vente discrétionnaire. |
 | Dates ex-dividende et de paiement ; 3e source pour les dates de résultats | Fiche ticker › Résultats & Calendrier | Ajout | non officiel | Aide à trancher les 34 désaccords sur 63 entre les deux routes actuelles. |
 | Calendrier des dividendes à venir | Portefeuille › Portefeuille | Ajout | non officiel | Dates ex-dividende et de paiement par ligne. |
-| Composition d’ISDW : principales positions, poids sectoriels, frais | Portefeuille › Benchmark | Ajout | non officiel | Testé sur ISDW.L : top 10, 11 secteurs, frais. |
-| Écarts sectoriels portefeuille contre ISDW | Portefeuille › Benchmark | Ajout | calcul interne | Sur- et sous-pondérations lisibles. |
 | Deuxième source, monde : ~190 critères gratuits (dette, dette nette/EBITDA, secteur, région) | Screener | Ajout | non officiel | Présélection charia hors US ; les champs netepsbasic/netepsdiluted sont bogués dans la bibliothèque. |
 | Actualités générales du marché | Actualités | Ajout | officiel | Clé gratuite déjà en place. |
 | OHLCV hebdomadaire et mensuel | Agent MCP | Remplace | non officiel | Aujourd’hui plafonné à ~4 ans en quotidien. |
@@ -518,8 +518,8 @@ Nouveau sous-onglet.
 
 | Élément | Type | P | Fiabilité | Source | Pourquoi |
 |---|---|---|---|---|---|
-| Composition d’ISDW : principales positions, poids sectoriels, frais | Ajout | P1 | non officiel | yfinance funds_data | Testé sur ISDW.L : top 10, 11 secteurs, frais. |
-| Écarts sectoriels portefeuille contre ISDW | Ajout | P1 | calcul interne | funds_data + exposition existante | Sur- et sous-pondérations lisibles. |
+| Composition d’ISDW : principales positions, poids sectoriels, frais | Ajout | P1 | non officiel | yfinance funds_data | **Back livré (#144)**, front à faire. Top 10 = 36,43 % du fonds, 11 secteurs, frais en fraction ; encours et multiples refusés avec leur mesure. |
+| Écarts sectoriels portefeuille contre ISDW | Ajout | P1 | calcul interne | funds_data + exposition existante | **Back livré (#144)**, front à faire. 11 secteurs énumérés, correspondance Yahoo↔GICS par table explicite, aucun verdict. |
 | Attribution de performance (Brinson) | Ajout | P3 | calcul interne | méthode AnalystPrep L3 | Poids de l’indice approximés. |
 | Frais et performances des ETF halal US | Ajout | P3 | officiel | SEC N-CSR, 497K | Comparaison entre véhicules charia. |
 

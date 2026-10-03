@@ -45,6 +45,42 @@ class SourceUnavailableError(Exception):
         super().__init__(f"Source {source} indisponible : {reason}")
 
 
+class NotAFundError(Exception):
+    """L'instrument existe, il répond, mais ce n'est pas un fonds.
+
+    **Ni un 404 ni un 503, et c'est tout l'intérêt de cette classe.** Mesuré
+    sur `MSFT` (`docs/phase0/benchmark-isdw-composition.md` §6.2),
+    `funds_data.sector_weightings` lève
+    `YFDataException("No Fund data found.")` depuis un
+    `KeyError('topHoldings')`, **sans aucune `HTTPError` dans la chaîne**.
+
+    Déroulée dans `YFinanceService._classify_error`, cette chaîne sort en
+    `SourceUnavailableError` : `_http_status` rend `None`, et « no fund data
+    found » ne contient ni `"not found"`, ni `"no data found"`. Un 503 serait
+    faux — Yahoo a répondu, correctement — et pousserait le front à retenter
+    trois fois (React Query) une réponse qui ne changera jamais. C'est le même
+    raisonnement qui a fixé le 404 de `_require_us_coverage`.
+
+    Les consommateurs (les deux panneaux du sous-onglet Benchmark) la rendent
+    en **200 avec `unavailable_reason: "not_a_fund"`**, comme
+    `/portfolio/benchmark` rend déjà ses refus : un symbole de référence qui
+    n'est pas un fonds est un défaut de configuration, pas une ressource
+    absente.
+
+    `symbol` est optionnel : la classification a lieu dans une fonction de
+    classe qui lit une chaîne d'exceptions, pas un symbole.
+    """
+
+    def __init__(self, symbol: str | None = None) -> None:
+        self.symbol = symbol
+        named = f" ({symbol})" if symbol else ""
+        super().__init__(
+            f"L'instrument{named} répond mais n'est pas un fonds : "
+            "`funds_data` n'a aucune donnée de portefeuille à servir. Ce n'est "
+            "ni une panne de source, ni un symbole introuvable."
+        )
+
+
 class DataIncompleteError(Exception):
     """Données partielles mais utilisables, ou réponse vide.
 

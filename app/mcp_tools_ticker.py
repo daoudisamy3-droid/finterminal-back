@@ -336,6 +336,55 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/dividends-splits")
 
+    @server.tool()
+    async def ticker_calendar_dates(symbol: str) -> dict[str, Any]:
+        """Prochaines dates ANNONCÉES : ex-dividende, paiement, résultats.
+
+        LA DATE DE RÉSULTATS N'EST PAS UNE TROISIÈME SOURCE, et c'est mesuré.
+        Elle vient de Yahoo, le même fournisseur que la jambe yfinance de
+        `ticker_earnings_surprises`, par un autre point d'entrée : sur 32
+        titres, 26 dates IDENTIQUES sur 26 comparables et AUCUNE différente.
+        Ne pas la compter comme un avis distinct, et ne pas conclure qu'une
+        date est confirmée parce qu'elle apparaît ici ET là. Le recoupement
+        des dates de publication est celui de `watchlist_calendar`, qui
+        confronte deux routes et ne tient pas celle-ci pour un témoin. Le
+        payload le répète dans `earnings_date_independence`.
+
+        CES DATES SONT SOUVENT DANS LE PASSÉ : deux tiers des valeurs
+        mesurées, jusqu'à 1989-08-08 sur un titre. Le champ porte la dernière
+        date connue, pas la prochaine. NE JAMAIS lire `ex_dividend.date`
+        comme un détachement à venir : lire `is_upcoming` (booléen calculé) et
+        `days_until` (SIGNÉ, négatif pour une date passée), servis à côté de
+        chaque date.
+
+        LA DATE DE PAIEMENT EST ABSENTE SUR LA MAJORITÉ DES TITRES — 13 sur
+        21 mesurés, en pratique un champ de cotation américaine. Elle reste
+        alors `null` avec `unavailable_reason: not_served_by_source`, et elle
+        n'est JAMAIS dérivée du détachement : les décalages réels mesurés vont
+        de +5 à +41 jours, donc aucune règle ne la reconstitue.
+
+        `pair_consistent: false` signale un paiement ANTÉRIEUR au détachement
+        (mesuré sur un titre, 361 jours à l'envers) : les deux champs ne
+        décrivent alors pas le même cycle de dividende. Ne pas calculer un
+        délai de règlement sans l'avoir vérifié.
+
+        `earnings_dates` est une LISTE, parfois vide (`[]` mesuré) : une liste
+        vide est une réponse, pas une absence. `next_earnings_date` ne retient
+        que les dates à venir, et vaut `null` si la seule date connue est
+        passée.
+
+        Les six champs d'estimation (`earnings_estimates`,
+        `revenue_estimates`) sont `null` quand la source ne les sert pas, et
+        LES DEUX BLOCS SONT INDÉPENDANTS : un titre mesuré sert les revenus et
+        pas les résultats.
+
+        Source UNIQUE (yfinance), aucun repli : aucune autre source du dépôt
+        ne sert de date de paiement. Symbole inconnu, ou titre sur lequel la
+        source lève (4 mesurés) → 404. Source qui répond sans rien porter →
+        200, champs `null` et `unavailable_reason`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/calendar-dates")
+
     # --- Analystes ----------------------------------------------------------
 
     @server.tool()

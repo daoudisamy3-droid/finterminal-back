@@ -382,6 +382,84 @@ def test_provenance_is_a_NOT_NULL_indexed_column_with_a_server_default():
     assert PROVENANCE_FINANCEDATABASE in str(column.server_default.arg)
 
 
+def test_a_row_written_WITHOUT_provenance_lands_as_financedatabase():
+    """Le défaut PYTHON porte les inserts ORM, le défaut SERVEUR porte le DDL.
+
+    Les deux sont nécessaires et ne couvrent pas le même chemin :
+    `server_default` écrit `'financedatabase'` sur les 112 687 lignes au moment
+    de l'`ALTER TABLE` et sur tout `INSERT` SQL brut qui omet la colonne ;
+    `default` est ce qui fait qu'un `Universe.__table__.insert()` sans la clé —
+    la forme qu'ont les fixtures `watchlist` et toutes celles à venir — n'arrive
+    pas en `NULL` sur une colonne `NOT NULL`. Retirer l'un des deux en le
+    croyant redondant casse l'autre chemin, et ce test est là pour ça.
+
+    **ET LA MOITIÉ QUI COMPTE VRAIMENT : une clé PRÉSENTE à `None` est
+    refusée, et aucun défaut ne peut la rattraper.** SQLAlchemy ne substitue un
+    défaut qu'à une clé ABSENTE. C'est exactement ce qui a fait rougir la CI de
+    ce lot : `tests/test_screener_bresil.py` bâtit ses lignes sur un
+    `{colonne: None for ...}`, qui défait le défaut par construction. La
+    correction appartenait donc à la fixture, pas à la colonne — et sans ce
+    second volet, quelqu'un « réparerait » le cas en rendant la colonne
+    nullable, ce qui rouvrirait la vraie faille : une ligne d'univers dont on
+    ne sait plus qui l'a fournie.
+    """
+    import asyncio
+
+    from sqlalchemy import select
+    from sqlalchemy.exc import IntegrityError
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    base = {
+        "name": "Sans provenance",
+        "country": "Brazil",
+        "exchange": "SAO",
+        "mic": "BVMF",
+        "delisted": False,
+        "snapshot_date": date(2026, 10, 3),
+        "snapshot_date_source": "github_commit",
+    }
+
+    async def scenario() -> tuple[str | None, bool]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Universe.__table__.create)
+            # 1. clé ABSENTE : le défaut Python doit la remplir.
+            await conn.execute(
+                Universe.__table__.insert(), [{**base, "symbol": "ABSENTE.SA"}]
+            )
+        refuse = False
+        try:
+            async with engine.begin() as conn:
+                # 2. clé PRÉSENTE à None : aucun défaut ne s'applique.
+                await conn.execute(
+                    Universe.__table__.insert(),
+                    [{**base, "symbol": "NULL.SA", "provenance": None}],
+                )
+        except IntegrityError:
+            refuse = True
+        async with engine.connect() as conn:
+            servi = (
+                await conn.execute(
+                    select(Universe.provenance).where(
+                        Universe.symbol == "ABSENTE.SA"
+                    )
+                )
+            ).scalar_one()
+        await engine.dispose()
+        return servi, refuse
+
+    servi, refuse = asyncio.run(scenario())
+    assert servi == PROVENANCE_FINANCEDATABASE
+    assert refuse is True, (
+        "une clé posée à None doit être REFUSÉE : si elle passait, une ligne "
+        "d'univers existerait sans qu'on sache qui l'a fournie"
+    )
+    # Les deux défauts sont déclarés, et chacun couvre un chemin différent.
+    column = Universe.__table__.c.provenance
+    assert column.default is not None and column.server_default is not None
+    assert column.default.arg == PROVENANCE_FINANCEDATABASE
+
+
 def test_provenance_is_served_by_to_dict():
     row = Universe(**_row("AESO3.SA", AESO))
     assert row.to_dict()["provenance"] == PROVENANCE_B3_LISTED

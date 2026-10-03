@@ -78,6 +78,25 @@ FinanceDatabase**, dont 659 BDR.
 serveur `'financedatabase'`**. C'est le défaut qui porte la migration : les
 112 687 lignes existantes la reçoivent sans qu'aucun script ne les parcoure.
 
+**Les DEUX défauts sont déclarés, et ils ne couvrent pas le même chemin.**
+`server_default` écrit `'financedatabase'` sur les 112 687 lignes au moment de
+l'`ALTER TABLE`, et sur tout `INSERT` SQL brut qui omet la colonne ; `default`
+(côté Python) est ce qui fait qu'un `Universe.__table__.insert()` sans la clé
+n'arrive pas en `NULL` sur une colonne `NOT NULL`. Retirer l'un en le croyant
+redondant casse l'autre chemin.
+
+**Et le piège, mesuré sur la CI de ce lot** : un défaut ne s'applique qu'à une
+clé **ABSENTE** du dict. Une clé **présente à `None`** est refusée, et aucun
+défaut ne peut la rattraper — mesuré, une ligne sans la clé ressort à
+`'financedatabase'`, la même ligne avec `provenance=None` est refusée par la
+contrainte. `tests/test_screener_bresil.py` bâtissait ses lignes sur un
+`{colonne: None for colonne in Universe.__table__.columns}`, qui défait le
+défaut par construction : 16 erreurs de setup, une seule ligne de fixture en
+cause. La correction appartenait donc à la **fixture** et pas à la colonne, et
+`tests/test_b3_universe.py` épingle désormais les deux moitiés — pour que
+personne ne « répare » le cas en rendant la colonne nullable, ce qui rouvrirait
+la vraie faille : une ligne d'univers dont on ne sait plus qui l'a fournie.
+
 → **`scripts/refresh_universe.py` l'écrit EXPLICITEMENT** dans ses lignes, donc
 dans le `set_` de son upsert `DO UPDATE`. Sans ça, une ligne posée par ce
 chantier que FinanceDatabase rattraperait un jour garderait `b3_listed`,

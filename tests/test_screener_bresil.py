@@ -39,7 +39,7 @@ from app.db.models import (
     FinancialMetrics,
     Universe,
 )
-from app.models.universe import SNAPSHOT_SOURCE_RUN
+from app.models.universe import PROVENANCE_FINANCEDATABASE, SNAPSHOT_SOURCE_RUN
 from tests.db_guard import make_engine as _make_engine
 
 SCHEMA = "bresil_test"
@@ -148,11 +148,26 @@ DISCOVERY_ROWS = [
 
 
 def universe_fixture_rows() -> list[dict]:
+    """Les lignes d'univers de la fixture, TOUTES colonnes posées.
+
+    **`base` met chaque colonne à `None` explicitement, et c'est ce qui rend
+    `provenance` obligatoire ici.** Un défaut Python ne s'applique qu'à une clé
+    ABSENTE du dict : mesuré, une ligne sans la clé ressort à
+    `'financedatabase'`, une ligne avec la clé à `None` est refusée par la
+    contrainte `NOT NULL`. Le `base` à `None` défait donc le défaut par
+    construction, quel que soit le modèle — c'est pour cela que la correction
+    est ici et pas sur la colonne.
+
+    Ces lignes sont des lignes d'amont : elles portent la provenance d'amont.
+    `tests/test_b3_universe.py` épingle les deux comportements pour que
+    personne ne « répare » ça en rendant la colonne nullable.
+    """
     base = {c.name: None for c in Universe.__table__.columns}
     return [
         {
             **base,
             "delisted": False,
+            "provenance": PROVENANCE_FINANCEDATABASE,
             **row,
             "snapshot_date": SNAPSHOT,
             "snapshot_date_source": SNAPSHOT_SOURCE_RUN,

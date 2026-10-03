@@ -25,3 +25,8 @@ CLAUDE.md
 # 1,41 Go pendant les ~5 minutes que dure l'ingestion : un `git add .` lancé
 # dans cette fenêtre la ramasserait.
 companyfacts.zip
+
+# Dépôts de mesure locaux des ingestions (`--dump mesures/`). Jamais
+# versionnés : ce sont des sorties de run, pas des décisions. Les mesures qui
+# font foi vivent dans `docs/phase0/`.
+mesures/

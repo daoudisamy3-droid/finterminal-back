@@ -8,7 +8,27 @@ pydantic==2.9.2
 curl_cffi==0.7.4
 # Aucun import direct : requis par edgartools ; pin >=5 pour éviter lxml 4.x.
 lxml>=5.0.0
-sqlalchemy>=2.0
+# `sqlalchemy[asyncio]` et PAS `sqlalchemy` nu : l'extra est ce qui tire
+# greenlet, et sans greenlet l'application ne DÉMARRE PLUS.
+#
+# Mesuré le 2026-10-03, et le défaut ne vient d'aucun commit :
+#
+#   build du 23/09 (image servie)  -> sqlalchemy-2.0.54 + greenlet-3.5.6
+#   build du 02/10 (même commit)   -> sqlalchemy-2.1.2, AUCUN greenlet
+#   métadonnées de 2.1.2           -> `greenlet>=1; extra == "asyncio"`
+#
+# SQLAlchemy 2.1 a sorti greenlet de ses dépendances dures ; en 2.0.x il venait
+# seul. Avec `>=2.0` sans extra, le même commit produit donc une image saine ou
+# une image morte selon la DATE du build. `cron-b3-market-cap`, premier service
+# reconstruit depuis la sortie de 2.1, a CRASHÉ à l'import — et ce n'est pas un
+# défaut de cron : `app/main.py` importe `app.db.database`, dont la garde lève
+# `ImportError` AVANT qu'uvicorn ne boote. Aucun healthcheck ne rattrape ça.
+#
+# L'extra plutôt qu'un `greenlet>=3` en dur : il déclare l'INTENTION (on utilise
+# l'extension asyncio) et suivra si SQLAlchemy change d'implémentation. Et
+# AUCUN plafond `<2.1` : ça masquerait un extra non déclaré au lieu de le
+# déclarer, et il faudrait le lever un jour sans savoir pourquoi il était là.
+sqlalchemy[asyncio]>=2.0
 asyncpg>=0.29
 openpyxl>=3.1
 python-multipart>=0.0.9

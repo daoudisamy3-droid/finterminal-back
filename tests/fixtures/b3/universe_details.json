@@ -1,0 +1,244 @@
+{
+ "extracted_at": "2026-10-03T11:47:43+00:00",
+ "source": "B3 GetDetail",
+ "decisions": {
+  "26174": "AESO3 — cas nominal : un seul code declare, activity servi",
+  "11975": "AZEV — refus trading_code_not_declared (B3 declare AZEV3/AZEV4)",
+  "23825": "MOVI — refus trading_code_not_declared (B3 declare MOVI3)",
+  "24112": "AZUL — suffixes de droit/recu DECLARES, dont le 97 omis par A5",
+  "19305": "BIOM — cinq codes declares dont trois de souscription",
+  "906": "BBDC — suffixe a deux chiffres sur une racine de quatre",
+  "999999": "code inconnu — B3 rend 200 et {} (refus b3_fiche_vide)"
+ },
+ "fiches": {
+  "26174": {
+   "issuingCompany": "AESO",
+   "companyName": "AUREN OPERAÇÕES S.A.",
+   "tradingName": "AESOPERACOES",
+   "cnpj": "00194724000113",
+   "industryClassification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "industryClassificationEng": null,
+   "activity": "Geração e comercialização de energia elétrica",
+   "website": "http://ri.aesbrasil.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "1",
+   "market": "BOLSA",
+   "institutionCommon": "ITAU CORRETORA ACOES",
+   "institutionPreferred": "",
+   "code": "AESO3",
+   "codeCVM": "26174",
+   "lastDate": "02/10/2026 23:10:20",
+   "otherCodes": [
+    {
+     "code": "AESO3",
+     "isin": "BRAESOACNOR0"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "03/12/2021"
+  },
+  "11975": {
+   "issuingCompany": "AZEV",
+   "companyName": "AZEVEDO E TRAVASSOS S.A.",
+   "tradingName": "AZEVEDO",
+   "cnpj": "61351532000168",
+   "industryClassification": "Bens Industriais / Construção e Engenharia / Construção Pesada",
+   "industryClassificationEng": null,
+   "activity": "Execução de obras de construção pesada junto à órgãos púbicos e iniciativa privada.",
+   "website": "www.azevedotravassos.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "1",
+   "market": "BOLSA",
+   "institutionCommon": "ITAU CORRETORA ACOES",
+   "institutionPreferred": "ITAU CORRETORA ACOES",
+   "code": "AZEV4",
+   "codeCVM": "11975",
+   "lastDate": "02/10/2026 23:10:44",
+   "otherCodes": [
+    {
+     "code": "AZEV3",
+     "isin": "BRAZEVACNOR0"
+    },
+    {
+     "code": "AZEV4",
+     "isin": "BRAZEVACNPR7"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "11/09/1984"
+  },
+  "23825": {
+   "issuingCompany": "MOVI",
+   "companyName": "MOVIDA PARTICIPACOES SA",
+   "tradingName": "MOVIDA",
+   "cnpj": "21314559000166",
+   "industryClassification": "Consumo Cíclico / Diversos / Aluguel de carros",
+   "industryClassificationEng": null,
+   "activity": "Aluguel de carros e gestão de frotas",
+   "website": "www.ri.movida.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "18",
+   "market": "NOVO MERCADO",
+   "institutionCommon": "BRADESCO",
+   "institutionPreferred": "",
+   "code": "MOVI3",
+   "codeCVM": "23825",
+   "lastDate": "02/10/2026 23:32:56",
+   "otherCodes": [
+    {
+     "code": "MOVI3",
+     "isin": "BRMOVIACNOR0"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "08/02/2017"
+  },
+  "24112": {
+   "issuingCompany": "AZUL",
+   "companyName": "AZUL S.A.",
+   "tradingName": "AZUL",
+   "cnpj": "09305994000129",
+   "industryClassification": "Bens Industriais / Transporte / Transporte Aéreo",
+   "industryClassificationEng": null,
+   "activity": "Transporte e Logística",
+   "website": "www.voeazul.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "17",
+   "market": "BOVESPA NIVEL 2",
+   "institutionCommon": "ITAU CORRETORA ACOES",
+   "institutionPreferred": "ITAU CORRETORA ACOES",
+   "code": "AZUL97",
+   "codeCVM": "24112",
+   "lastDate": "02/10/2026 23:10:45",
+   "otherCodes": [
+    {
+     "code": "AZUL3",
+     "isin": "BRAZULACNOR7"
+    },
+    {
+     "code": "AZUL98",
+     "isin": "BRAZULCDAM13"
+    },
+    {
+     "code": "AZUL97",
+     "isin": "BRAZULCDAXX7"
+    },
+    {
+     "code": "AZUL99",
+     "isin": "BRAZULCDAYY3"
+    },
+    {
+     "code": "AZUL19",
+     "isin": "BRAZULN05OR2"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "11/04/2017"
+  },
+  "19305": {
+   "issuingCompany": "BIOM",
+   "companyName": "BIOMM S.A.",
+   "tradingName": "BIOMM",
+   "cnpj": "04752991000110",
+   "industryClassification": "Saúde / Medicamentos e Outros Produtos / Medicamentos e Outros Produtos",
+   "industryClassificationEng": null,
+   "activity": "Empresa brasileira com sua atividade focada no desenvolvimento e comercialização de medicamentos biotecnológicos por meio de parcerias estratégicas e fabricação própria.",
+   "website": "www.biomm.com",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "17",
+   "market": "BOVESPA NIVEL 2",
+   "institutionCommon": "ITAU CORRETORA ACOES",
+   "institutionPreferred": "ITAUBANCO - ACOES",
+   "code": "BIOM3",
+   "codeCVM": "19305",
+   "lastDate": "02/10/2026 23:12:41",
+   "otherCodes": [
+    {
+     "code": "BIOM3",
+     "isin": "BRBIOMACNOR2"
+    },
+    {
+     "code": "BIOM12",
+     "isin": "BRBIOMD01M15"
+    },
+    {
+     "code": "BIOM13",
+     "isin": "BRBIOMN04OR0"
+    },
+    {
+     "code": "BIOM14",
+     "isin": "BRBIOMN05OR7"
+    },
+    {
+     "code": "BIOM11",
+     "isin": "BRBIOMN06OR5"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "03/02/2014"
+  },
+  "906": {
+   "issuingCompany": "BBDC",
+   "companyName": "BCO BRADESCO S.A.",
+   "tradingName": "BRADESCO",
+   "cnpj": "60746948000112",
+   "industryClassification": "Financeiro / Intermediários Financeiros / Bancos",
+   "industryClassificationEng": null,
+   "activity": "Prática de operações bancárias em geral. inclusive câmbio",
+   "website": "www.bradesco.com.br",
+   "hasQuotation": "S",
+   "status": "A",
+   "marketIndicator": "16",
+   "market": "BOVESPA NIVEL 1",
+   "institutionCommon": "BRADESCO",
+   "institutionPreferred": "BRADESCO",
+   "code": "BBDC10",
+   "codeCVM": "906",
+   "lastDate": "02/10/2026 23:12:04",
+   "otherCodes": [
+    {
+     "code": "BBDC3",
+     "isin": "BRBBDCACNOR1"
+    },
+    {
+     "code": "BBDC4",
+     "isin": "BRBBDCACNPR8"
+    },
+    {
+     "code": "BBDC9",
+     "isin": "BRBBDCR14OR9"
+    },
+    {
+     "code": "BBDC10",
+     "isin": "BRBBDCR14PR6"
+    }
+   ],
+   "hasEmissions": false,
+   "hasBDR": false,
+   "typeBDR": null,
+   "describleCategoryBVMF": null,
+   "dateQuotation": "26/11/1946"
+  },
+  "999999": null
+ }
+}

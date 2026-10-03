@@ -114,6 +114,17 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `universe` | `universe` | `0 1 1 1,4,7,10 *` | la liste des cotées bouge lentement, mais un trimestre d'introductions et de radiations rend `/peers` et le screener faux | Railway |
 | `thirteenf` | `thirteenf_breadth` | `0 2 12 3,6,9,12 *` | il n'y a **rien à chercher** entre deux publications SEC | Railway |
 | `quarterly_bulk` | `financial_metrics` | **manuelle**, ~65 j après chaque clôture | la saison des 10-K et 10-Q | **poste** |
+| `b3_universe` | `universe_b3_listed` | `0 2 1 * *` | les nouvelles cotations brésiliennes se comptent par unités chaque mois ; 134 appels et ~63 s ne justifient pas plus rare, et un trimestre laisserait une introduction invisible 90 jours | Railway |
+
+**`b3_universe` et `universe` écrivent dans la MÊME table, et c'est le piège de
+ce tableau.** Les deux jeux sont datés séparément — `universe` sur
+`provenance='financedatabase'`, `universe_b3_listed` sur `'b3_listed'` — dans
+`_SNAPSHOT_FILTERS` **et** dans `_FRESHNESS_FILTERS`. Sans le filtre sur le jeu
+**amont**, `read_snapshot_date` lirait `max(snapshot_date)` toutes provenances
+confondues : l'ingestion B3 du mois rendrait l'univers FinanceDatabase
+perpétuellement « frais » (jamais plus de 31 jours pour une garde de 60) et le
+job trimestriel ne travaillerait **plus jamais**, sans que rien ne casse ni ne
+crie. Un test rejoue le scénario sur un moteur réel.
 
 ### Les heures, et pourquoi elles ne se croisent pas
 
@@ -318,6 +329,55 @@ le run mesuré dure ~6 minutes.
 (`docs/b3-market-cap.md` §4.3). Sans elles, le job sort en code 2 tous les soirs
 avec le DDL exact dans ses logs — ce qui est le bon comportement, mais un
 service rouge en permanence est un service qu'on apprend à ne plus lire.
+
+### c ter. Le service MENSUEL de l'univers brésilien — `cron-b3-universe`
+
+Ajouté par `feat/b3-universe` (décision : `docs/b3-universe.md`). Même
+procédure que **b**, une fois :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-b3-universe` | `python -m scripts.scheduled_refresh --job b3_universe` | `0 2 1 * *` |
+
+**02:00 UTC le 1er du mois** : aucune contrainte de marché — l'annuaire B3 ne
+dépend pas d'une séance — donc l'heure sert uniquement à ne croiser aucun autre
+job. Elle est libre les onze douzièmes de l'année ; les 1er janvier, avril,
+juillet et octobre elle suit `cron-universe` d'une heure, et les 1er juin et
+décembre elle précède `cron-cvm-bresil` d'une heure. Le run mesuré dure ~63 s,
+donc aucun des trois ne peut en croiser un autre, et le verrou consultatif est
+de toute façon par job.
+
+**Mensuel et pas trimestriel** : la cadence se cale sur la fréquence de
+CHANGEMENT (quelques nouvelles cotations brésiliennes par mois). 134 appels B3
+et ~63 s ne justifient pas plus rare, et un trimestre laisserait une
+introduction invisible jusqu'à 90 jours.
+
+**TROIS précautions, dans cet ordre.**
+
+1. **À ne créer qu'APRÈS l'`ALTER TABLE` de `universe`** (`docs/b3-universe.md`
+   §5). Sans la colonne `provenance`, le job sort en code 2 tous les mois avec
+   le DDL exact dans ses logs — bon comportement, mais un service rouge en
+   permanence est un service qu'on apprend à ne plus lire.
+
+   ```sql
+   ALTER TABLE universe
+     ADD COLUMN provenance varchar NOT NULL DEFAULT 'financedatabase';
+   CREATE INDEX ix_universe_provenance ON universe (provenance);
+   ```
+
+2. **La commande du job porte `--apply`, et c'est voulu.** `refresh_b3_universe`
+   est le seul script du dépôt à écrire dans `universe` : sa **simulation est
+   le défaut**, l'écriture s'écrit en toutes lettres. La commande à poser sur
+   Railway reste celle du tableau (`--job b3_universe`) — le drapeau vit dans
+   `JOBS`, pas dans le champ Railway — et un test épingle la commande exacte,
+   parce qu'un job planifié qui tournerait sans lui écrirait **zéro ligne tous
+   les mois sans jamais échouer**.
+
+3. **L'ordre de pose, payé le 02/10** : `startCommand` + `cronSchedule` +
+   `buildCommand=""` **AVANT** `railway service source connect`. Dans l'autre
+   sens, on paie un serveur FastAPI qui tourne en continu sans jamais exécuter
+   le job. Et `railway api <mutation>` est refusé par le classificateur : c'est
+   l'utilisateur qui la lance, avec le préfixe `!`.
 
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 

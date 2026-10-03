@@ -68,6 +68,33 @@ SNAPSHOT_SOURCE_RUN = "ingestion_run"
 # entretenue.
 SNAPSHOT_SOURCE_NEVER_UPDATED = "github_commit_never_updated"
 
+# La date d'une ligne venue de l'annuaire B3 est celle de SON INGESTION, et ce
+# n'est pas un échec de lecture : c'est la nature de la source.
+#
+# **B3 ne date pas son annuaire**, et c'est mesuré (`docs/b3-universe.md` §3).
+# Des 23 clés que `GetDetail` sert, deux portent une date et aucune ne date le
+# jeu : `lastDate` horodate la FICHE — 131 valeurs distinctes sur 134 fiches,
+# toutes du jour de la mesure — et `dateQuotation` est la date de PREMIÈRE
+# cotation de la ligne (`07/09/1971` sur certaines). Aucune ne peut jouer le
+# rôle de `snapshot_date`.
+#
+# **Valeur NEUVE, et surtout pas `SNAPSHOT_SOURCE_RUN`.** Celle-là signifie
+# « l'API GitHub était indisponible, on s'est rabattu sur la date du jour » —
+# un incident. La réutiliser ferait lire un fonctionnement normal comme une
+# panne, et c'est exactement ce que le front faisait en testant l'inégalité au
+# chemin heureux plutôt que la valeur d'échec.
+SNAPSHOT_SOURCE_B3 = "b3_get_detail_run"
+
+# QUI A FOURNI LA LIGNE — une question différente de « comment connaît-on sa
+# DATE », à laquelle `snapshot_date_source` répond.
+#
+# Les confondre est exactement ce que la PR #136 a refusé en servant
+# `metrics_source` par ligne plutôt qu'en déduisant la source du suffixe du
+# symbole. `universe` porte 1 453 lignes `.SA` venues de FinanceDatabase, dont
+# 659 BDR : le suffixe de cotation ne dit rien de l'origine de la ligne.
+PROVENANCE_FINANCEDATABASE = "financedatabase"
+PROVENANCE_B3_LISTED = "b3_listed"
+
 # Défaut du screener : cohérence avec le gate US-only des endpoints d'analyse.
 DEFAULT_COUNTRY = "United States"
 

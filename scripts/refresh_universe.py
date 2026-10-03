@@ -53,6 +53,7 @@ from app.db.database import engine
 from app.db.models import Universe
 from app.models.universe import (
     EXPECTED_COLUMNS,
+    PROVENANCE_FINANCEDATABASE,
     SNAPSHOT_SOURCE_COMMIT,
     SNAPSHOT_SOURCE_NEVER_UPDATED,
     SNAPSHOT_SOURCE_RUN,
@@ -506,6 +507,17 @@ def build_rows(
                     "delisted": _as_bool(record.get("delisted")),
                     "snapshot_date": file_date,
                     "snapshot_date_source": file_source,
+                    # **ÉCRITE EXPLICITEMENT, et pas laissée au défaut
+                    # serveur.** Ce script est `ON CONFLICT DO UPDATE` : sans
+                    # cette clé, `provenance` sortirait du `set_` et une ligne
+                    # posée par `refresh_b3_universe` que FinanceDatabase
+                    # rattraperait un jour garderait `b3_listed`, c'est-à-dire
+                    # une provenance devenue FAUSSE. Et une provenance fausse
+                    # ne se remarque pas, contrairement à une absente.
+                    #
+                    # Le cas arrivera : `docs/cvm-bresil.md` §6.3 dit que le
+                    # trou est celui de l'amont, et un amont se répare.
+                    "provenance": PROVENANCE_FINANCEDATABASE,
                 }
             )
     return rows, rejected

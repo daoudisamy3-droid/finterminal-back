@@ -98,6 +98,7 @@ from app.db.models import (
     Universe,
 )
 from app.log_redaction import install_secret_redaction
+from app.models.universe import PROVENANCE_B3_LISTED, PROVENANCE_FINANCEDATABASE
 from app.services.scheduled_refresh import JOBS, NOT_SCHEDULED, Decision, Job, decide
 from app.services.thirteenf import latest_available_quarter, quarter_end
 
@@ -116,6 +117,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "discovery_metrics_market": DiscoveryMetrics.market_snapshot_date,
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
     "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
+    "universe_b3_listed": Universe.snapshot_date,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre
@@ -126,6 +128,18 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
 # inerte sans rien casser de visible.
 _SNAPSHOT_FILTERS: dict[str, Any] = {
     "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
+    # La tranche B3 d'`universe`, par sa COLONNE de provenance et jamais par le
+    # suffixe `.SA` : l'univers porte 1 453 lignes `.SA` venues de
+    # FinanceDatabase, dont 659 BDR.
+    "universe_b3_listed": Universe.provenance == PROVENANCE_B3_LISTED,
+    # **ET l'univers amont, restreint lui aussi — c'est la moitié qu'on
+    # oublie, et c'est une panne MUETTE.** `read_snapshot_date` lit
+    # `max(snapshot_date)` : sans ce filtre, l'ingestion B3 du mois rendrait
+    # l'univers FinanceDatabase perpétuellement « frais » (jamais plus de 31
+    # jours, pour une garde de 60) et le job trimestriel `universe` ne
+    # travaillerait **plus jamais**. Rien ne casserait, rien ne crierait : le
+    # jeu vieillirait simplement sans fin.
+    "universe": Universe.provenance == PROVENANCE_FINANCEDATABASE,
 }
 
 

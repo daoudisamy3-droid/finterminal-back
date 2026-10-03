@@ -1,0 +1,94 @@
+{
+ "orphelins": 180,
+ "codes_cvm_distincts": 134,
+ "corrobores": 177,
+ "refuses": 3,
+ "refuses_par_raison": {
+  "trading_code_not_declared": 3
+ },
+ "refuses_nommes": [
+  {
+   "symbol": "AZEV11.SA",
+   "cvm_code": 11975,
+   "raison": "trading_code_not_declared",
+   "societe": "AZEVEDO E TRAVASSOS S.A.",
+   "codes_declares_par_b3": [
+    "AZEV3",
+    "AZEV4"
+   ],
+   "roe": -553.5244933037313
+  },
+  {
+   "symbol": "AZEV12.SA",
+   "cvm_code": 11975,
+   "raison": "trading_code_not_declared",
+   "societe": "AZEVEDO E TRAVASSOS S.A.",
+   "codes_declares_par_b3": [
+    "AZEV3",
+    "AZEV4"
+   ],
+   "roe": -553.5244933037313
+  },
+  {
+   "symbol": "MOVI9.SA",
+   "cvm_code": 23825,
+   "raison": "trading_code_not_declared",
+   "societe": "MOVIDA PARTICIPACOES SA",
+   "codes_declares_par_b3": [
+    "MOVI3"
+   ],
+   "roe": 10.727258269077069
+  }
+ ],
+ "activity_servis": 168,
+ "activity_absents": 9,
+ "summary_non_nuls": 177,
+ "suffixes": {
+  "par_suffixe": {
+   "10": 2,
+   "11": 14,
+   "12": 7,
+   "13": 2,
+   "14": 2,
+   "15": 1,
+   "19": 1,
+   "3": 101,
+   "3B": 5,
+   "4": 14,
+   "4B": 1,
+   "5": 3,
+   "5B": 2,
+   "6": 7,
+   "6B": 2,
+   "7": 1,
+   "9": 2,
+   "97": 1,
+   "98": 2,
+   "99": 7
+  },
+  "droits_recus": 24,
+  "hors_recensement_A5": {
+   "15": 1,
+   "19": 1,
+   "97": 1
+  }
+ },
+ "orphelins_a_roe": 157,
+ "corrobores_a_roe": 154,
+ "refuses_a_roe": 3,
+ "sector_ecrits": 0,
+ "market_cap_ecrits": 0,
+ "b3": {
+  "appels": 134,
+  "fiches_vides": 0,
+  "secondes": null,
+  "note_duree": "La duree bout en bout mesuree ce jour (30 971,9 s) est un artefact du POSTE (processus suspendu pendant la passe), pas une mesure de B3 : 0 echec et 0 fiche vide sur 134 appels, et le transport b3_listed borne chaque appel a 30 s. La latence reelle a ete remesuree a part sur 10 appels : mediane 0,414 s, moyenne 0,473 s (pause de politesse de 0,20 s comprise), soit 63,4 s extrapolees pour 134 appels."
+ },
+ "snapshot_date": "2026-10-03",
+ "provenance_ecrite": "b3_listed",
+ "seuil_fraicheur_jours": 45,
+ "colonnes_manquantes": [
+  "provenance"
+ ],
+ "provenance_avant": {}
+}

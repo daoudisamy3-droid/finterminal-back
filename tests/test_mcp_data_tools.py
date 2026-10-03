@@ -56,7 +56,7 @@ def test_exactly_thirty_six_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 37
+    assert len(tools) == 38
     assert "portfolio_performance" in tools
     assert "cftc_positioning" in tools
     assert "markets_sectors" in tools
@@ -88,8 +88,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 73
-    assert len(set(names)) == 73, "deux outils portent le même nom"
+    assert len(names) == 75
+    assert len(set(names)) == 75, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

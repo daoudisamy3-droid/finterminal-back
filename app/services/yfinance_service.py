@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+from datetime import date, datetime
 from typing import Any, Callable
 
 import yfinance as yf
@@ -111,6 +112,40 @@ def _native(value: Any) -> Any:
     return value
 
 
+def _iso_or_native(value: Any) -> Any:
+    """Une date -> ISO ; tout le reste -> scalaire Python.
+
+    `Ticker.calendar` rend des `datetime.date` NUS (pas des `Timestamp`), que
+    `json` refuse : un payload qui ne se sérialise pas ne se met pas en cache,
+    et l'échec apparaîtrait au `set`, après l'appel réseau, donc à chaque fois.
+    """
+    if isinstance(value, datetime):
+        return value.date().isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    return _native(value)
+
+
+def _calendar_to_dict(calendar: Any) -> dict[str, Any]:
+    """`Ticker.calendar` -> dict sérialisable, dates en ISO, listes préservées.
+
+    `Earnings Date` est une LISTE de dates (parfois vide) : elle reste une
+    liste. L'aplatir en scalaire perdrait les publications multiples et
+    transformerait `[]` — une réponse — en `None`, une absence.
+
+    `calendar` peut rendre `None` : la garde est ici, en un seul endroit.
+    """
+    if not isinstance(calendar, dict):
+        return {}
+    out: dict[str, Any] = {}
+    for key, value in calendar.items():
+        if isinstance(value, (list, tuple)):
+            out[str(key)] = [_iso_or_native(v) for v in value]
+        else:
+            out[str(key)] = _iso_or_native(value)
+    return out
+
+
 def _frame_by_period(frame: Any) -> dict[str, dict[str, Any]]:
     """DataFrame indexé par période (`0q`, `+1y`, `LTG`…) -> `{période: {col: val}}`.
 
@@ -175,6 +210,9 @@ class YFinanceService:
     # L'absence de version (v1) était l'ancien `history_{period}_{interval}`.
     _ADJUSTED_HISTORY_CACHE_VERSION = "v2"
     _GROWTH_ESTIMATES_CACHE_VERSION = "v1"
+    # Dates de `Ticker.calendar`. Famille neuve : elle expose sa version dès
+    # l'écriture, comme l'invariant du dépôt l'exige.
+    _CALENDAR_CACHE_VERSION = "v1"
 
     # Tickers Yahoo officiels pour les indices mondiaux.
     YAHOO_INDICES: dict[str, str] = {
@@ -514,6 +552,38 @@ class YFinanceService:
             return _series_to_dict(yf.Ticker(symbol, session=self.session).dividends)
 
         return await self._get_or_fetch(symbol, "dividends", "fundamentals", _fetch)
+
+    async def get_calendar(self, symbol: str) -> dict[str, Any]:
+        """`Ticker.calendar` : dates ex-dividende, de paiement, de résultats.
+
+        TTL `calendar_dates` (24 h), namespace porteur de
+        `_CALENDAR_CACHE_VERSION`. Pas `fundamentals` : le raisonnement est en
+        commentaire dans `app/config.py`, et il tient à ce que ce champ
+        BASCULE — un détachement passe d'« à venir » à « passé » du jour au
+        lendemain.
+
+        **Cette méthode ne rattrape RIEN**, et c'est délibéré. Sur quatre
+        titres mesurés (ISDW.L, VOXR.DE, VUSA.L, CSWI), `calendar` lève
+        `AttributeError: 'NoneType' object has no attribute 'text'`, le vrai
+        motif étant un `HTTP Error 404` dans `__context__`.
+        `_safe_call` -> `_classify_error` -> `_http_status` sait déjà remonter
+        cette chaîne et en faire un `TickerNotFoundError` ; rattraper ici
+        écraserait cette classification et transformerait une panne Yahoo (5xx)
+        en « ce titre n'a pas de calendrier ».
+
+        Rend `{}` quand la source répond sans rien porter — une réponse, à ne
+        pas confondre avec l'exception ci-dessus.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            return _calendar_to_dict(yf.Ticker(symbol, session=self.session).calendar)
+
+        return await self._get_or_fetch(
+            symbol,
+            f"calendar_{self._CALENDAR_CACHE_VERSION}",
+            "calendar_dates",
+            _fetch,
+        )
 
     async def get_splits(self, symbol: str) -> dict[str, Any]:
         """Historique des splits, `{date stringifiée: ratio}`.

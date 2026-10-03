@@ -41,6 +41,7 @@ from app.models.universe import (
 from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
 from app.services import (
     analysts,
+    calendar_dates,
     dcf,
     filing_alerts,
     normalize,
@@ -1096,6 +1097,55 @@ async def get_risk_metrics(
         "data": data,
         "symbol": symbol.upper(),
         "family": "risk_metrics",
+    }
+
+
+@router.get("/{symbol}/calendar-dates")
+async def get_calendar_dates(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Dates ex-dividende, de paiement et de résultats, depuis `Ticker.calendar`.
+
+    Décision : `docs/yahoo-calendar-dates.md`. Mesures :
+    `docs/phase0/yahoo-calendar-dates.md`.
+
+    **UNE SEULE SOURCE, et aucune chaîne de repli** : ni FMP ni Finnhub ne
+    servent de date de paiement de dividende dans ce dépôt, donc il n'y a rien
+    à mettre derrière. Pas de `try_sources` pour une source unique — il
+    donnerait l'illusion d'un repli qui n'existe pas.
+
+    **LA DATE DE RÉSULTATS N'EST PAS UNE TROISIÈME SOURCE**, et le payload le
+    dit lui-même dans `earnings_date_independence` : mesuré sur 32 titres, elle
+    est identique à celle de la jambe yfinance de `/earnings-surprises` 26 fois
+    sur 26 comparables, et différente 0 fois. Même fournisseur, autre point
+    d'entrée. Le recoupement des dates de publication reste celui de
+    `/portfolio/watchlist/calendar`, qui confronte deux routes et ne compte pas
+    celle-ci pour un témoin.
+
+    **Deux tiers des dates mesurées sont dans le PASSÉ** (jusqu'à 1989 sur un
+    titre) : chaque date est servie avec `is_upcoming` et un `days_until`
+    signé, calculés. La date de paiement est absente sur la majorité des titres
+    et reste `null` — jamais dérivée du détachement.
+
+    Symbole introuvable, ou titre sur lequel `calendar` lève (4 mesurés) → 404
+    nu. Panne Yahoo → 503. Source qui répond sans rien porter → **200**, champs
+    `null` et `unavailable_reason: not_served_by_source` : une réponse vide
+    n'est pas une panne.
+    """
+    _, _, yfsvc = services
+    try:
+        raw = await yfsvc.get_calendar(symbol.upper())
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
+    except (RateLimitError, SourceUnavailableError) as e:
+        logger.warning("calendar-dates : source indisponible sur %s : %s", symbol, e)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    return {
+        "source": "yfinance",
+        "data": calendar_dates.build_dates(raw, today=date.today()),
+        "symbol": symbol.upper(),
+        "family": calendar_dates.FAMILY,
     }
 
 

@@ -27,12 +27,14 @@ from app.config_portfolio import (
 from app.db.database import get_db
 from app.db.models import PortfolioSettings, Transaction
 from app.exceptions import ImportAbortedError, SourceUnavailableError
+from app.services import dividend_calendar
 from app.services.fx import FXService
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
 from app.services.risk import RiskService
+from app.services.ticker_mapping import resolve_quote_ticker
 from app.utils.isin import is_valid_isin
 
 logger = logging.getLogger(__name__)
@@ -1018,6 +1020,60 @@ async def get_risk(
     except SourceUnavailableError as e:
         logger.warning("risk : sources indisponibles (%s)", e.reason)
         raise HTTPException(503, "Sources de prix indisponibles")
+
+
+@router.get("/dividends/calendar")
+async def get_dividends_calendar(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Calendrier des dividendes À VENIR, ligne par ligne du portefeuille.
+
+    Décision : `docs/yahoo-calendar-dates.md`. Mesures :
+    `docs/phase0/yahoo-calendar-dates.md`.
+
+    **« À venir » EXIGE un filtre sur la date du jour, et c'est la mesure qui
+    le dit** : deux tiers des `Ex-Dividend Date` servies par la source sont
+    dans le PASSÉ — jusqu'à `1989-08-08` sur un titre mesuré — parce que le
+    champ porte la dernière date connue et non la prochaine. Chaque ligne sort
+    donc avec son `status` (`upcoming`/`past`) et un `days_until` signé, et
+    `upcoming_count` ne compte que les lignes réellement à venir. La donnée est
+    servie telle qu'elle est ; elle n'est jamais présentée comme une promesse.
+
+    **La date de paiement est ABSENTE sur la majorité des titres** (13 sur 21
+    mesurés) et reste alors `null`, avec son motif. Elle n'est **jamais
+    dérivée** du détachement : les décalages réellement mesurés sur ce
+    portefeuille vont de +5 jours (AIXA) à +41 jours (RIO), soit un facteur 8.
+
+    **Lignes OUVERTES seulement** : un dividende à venir sur une ligne vendue
+    ne sera pas touché. Deux lignes peuvent partager un `quote_symbol` (AIXA et
+    AIXA.DE sont deux lignes du même émetteur) — elles sont servies toutes les
+    deux, sous leur propre ticker, et la cotation partagée n'est interrogée
+    **qu'une fois**.
+
+    Ne dit RIEN des dividendes déjà touchés : ils se lisent dans
+    `dividends_reconciliation` de `/summary`, qui part d'une autre source
+    (`Ticker.dividends`, avec les montants) et répond à une autre question.
+
+    **200 toujours**, y compris sur un portefeuille vide (`items: []`) et quand
+    toutes les sources sont muettes : aucune ligne ne disparaît jamais du
+    calendrier, parce qu'une ligne qu'on ne voit plus est indiscernable d'une
+    ligne perdue. Pas de 404 sur portefeuille vide, contrairement à `/risk` :
+    un portefeuille sans ligne a bien un calendrier, il est vide.
+    """
+    result = await db.execute(select(Transaction).order_by(Transaction.date))
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # Pas de plan de splits : ce calendrier ne lit aucune quantité ni aucun
+    # prix, seulement des dates. Aller les chercher coûterait un appel réseau
+    # par ligne pour un champ que personne ne lit — la raison de
+    # `/macro-context`, appliquée au même endroit.
+    positions = compute_positions(transactions)["open_positions"]
+    lines = [(p["ticker"], resolve_quote_ticker(p["ticker"])) for p in positions]
+
+    today = datetime.now(timezone.utc).date()
+    items = await dividend_calendar.load_calendar(
+        request.app.state.yfinance, lines, today
+    )
+    return dividend_calendar.build_payload(list(items.values()), as_of=today)
 
 
 @router.get("/macro-context")

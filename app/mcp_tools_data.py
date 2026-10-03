@@ -484,6 +484,56 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/watchlist/metrics")
 
     @server.tool()
+    async def portfolio_dividends_calendar() -> dict[str, Any]:
+        """Dividendes À VENIR, ligne par ligne du portefeuille.
+
+        Objet métier nu, sans enveloppe. LECTURE SEULE.
+
+        `upcoming_count` EST LE SEUL CHIFFRE À LIRE POUR « COMBIEN DE
+        DIVIDENDES ARRIVENT », et il est presque toujours inférieur à `count`.
+        Mesuré sur le portefeuille réel : 6 lignes, UNE SEULE à venir. La
+        raison est dans la source — deux tiers des dates qu'elle sert sont
+        dans le PASSÉ, jusqu'à 1989-08-08 sur un titre, parce que le champ
+        porte la dernière date connue et non la prochaine. NE PAS compter les
+        lignes de `items` pour répondre à cette question.
+
+        Chaque ligne porte son `status` : `upcoming` (détachement à venir,
+        aujourd'hui inclus), `past` (détachement déjà passé — la donnée est
+        vraie, l'échéance non), ou `null`. `days_until` est SIGNÉ.
+
+        `status: null` recouvre DEUX situations à ne jamais confondre :
+        `not_served_by_source` (la source a répondu, ce titre n'a pas de
+        calendrier de dividende — c'est un FAIT sur l'émetteur) et
+        `source_unavailable` (la source est muette — rappeler plus tard peut
+        servir). Aucune ligne ne disparaît jamais : une ligne absente serait
+        indiscernable d'une ligne perdue.
+
+        LA DATE DE PAIEMENT EST ABSENTE SUR LA MAJORITÉ DES TITRES et reste
+        alors `null`. Elle n'est JAMAIS dérivée du détachement : les décalages
+        réels mesurés sur ce portefeuille vont de +5 jours (AIXA) à +41 jours
+        (RIO), soit un facteur 8.
+
+        DEUX LIGNES PEUVENT PARTAGER UN `quote_symbol` — `AIXA` et `AIXA.DE`
+        sont deux lignes ouvertes du MÊME émetteur (ISIN DE000A0WMPJ6). Elles
+        servent donc les mêmes dates : c'est une cotation commune, PAS deux
+        dividendes. Ne pas les additionner.
+
+        LIGNES OUVERTES SEULEMENT : un dividende à venir sur une ligne vendue
+        ne sera pas touché. Et ce calendrier ne dit RIEN des dividendes DÉJÀ
+        TOUCHÉS — ceux-là se lisent dans `dividends_reconciliation` de
+        `portfolio_summary`, qui part d'une autre source (avec les montants)
+        et répond à une autre question. Aucun montant n'est servi ici : la
+        source ne donne qu'une date.
+
+        AUCUN CONSEIL, AUCUN RENDEMENT PROJETÉ. Ce sont des dates annoncées
+        par une source, pas un revenu promis — un dividende peut être révisé
+        ou annulé après son annonce.
+
+        200 avec `items: []` sur un portefeuille vide — jamais 404.
+        """
+        return await relay_get("/api/v1/portfolio/dividends/calendar")
+
+    @server.tool()
     async def watchlist_calendar() -> dict[str, Any]:
         """Prochaine publication de résultats des titres suivis, RECOUPÉE entre deux routes.
 

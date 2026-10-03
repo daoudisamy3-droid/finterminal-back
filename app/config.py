@@ -371,6 +371,28 @@ CACHE_TTL: dict[str, int] = {
     # essayé d'abord, sur un budget partagé de 250 appels/jour — 8 titres
     # suivis en consomment 8.
     "earnings_dates": 86400,
+    # `Ticker.calendar` : dates ex-dividende, de paiement, et de résultats.
+    # 24 h, et SURTOUT PAS les 7 jours de `fundamentals`. Même raisonnement que
+    # `earnings_dates` et `splits` : le TTL se cale sur la fréquence de
+    # CHANGEMENT, et ici le prix de l'écart se paie au pire moment.
+    #
+    # Une déclaration de dividende est un ÉVÉNEMENT : le conseil annonce, et la
+    # date de détachement tombe deux à six semaines plus tard. Sous 7 jours de
+    # cache, un dividende déclaré lundi restait invisible jusqu'au lundi
+    # suivant sur l'écran « dividendes à venir » — soit jusqu'à un sixième du
+    # préavis, sur la famille dont tout l'intérêt est l'anticipation. Et ce
+    # champ est celui qui BASCULE : un détachement passe d'« à venir » à
+    # « passé » du jour au lendemain, et la bascule doit être visible le jour
+    # où elle a lieu, pas une semaine après.
+    #
+    # Pas de superposition de caches : `/portfolio/dividends/calendar` ne pose
+    # aucune clé à lui, il relit celle-ci. Deux caches qui se superposent
+    # MULTIPLIENT leurs retards (la règle de `/quality`), et un panneau qui
+    # cacherait 24 h par-dessus 24 h ferait vivre une date périmée deux jours.
+    #
+    # Coût : un appel par symbole de COTATION et par jour — 5 pour les 6 lignes
+    # du portefeuille, AIXA et AIXA.DE partageant leur cotation.
+    "calendar_dates": 86400,
     # Short interest FINRA : 24 h, PAS « bimensuel ». Même raisonnement que
     # `governance` — le TTL se cale sur la fréquence de CHANGEMENT, pas sur
     # celle de publication. La donnée change 24 fois par an à dates connues

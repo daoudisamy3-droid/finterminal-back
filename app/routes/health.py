@@ -137,7 +137,11 @@ from app.db.models import (
     ThirteenFBreadth,
     Universe,
 )
-from app.models.universe import abandoned_slice_clause
+from app.models.universe import (
+    PROVENANCE_B3_LISTED,
+    PROVENANCE_FINANCEDATABASE,
+    abandoned_slice_clause,
+)
 from app.services.fred import FredClient
 from app.services.scheduled_refresh import schedule_view
 
@@ -179,6 +183,18 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # américaine du jour, et le cron mort serait invisible. C'est exactement le
     # défaut que ce bloc existe pour empêcher.
     "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
+    # La tranche B3 d'`universe` a sa propre ligne, pour la même raison
+    # exactement que la tranche brésilienne de `discovery_metrics` : elle est
+    # écrite par un AUTRE job (`b3_universe`, `0 2 1 * *`), depuis une AUTRE
+    # source (l'annuaire B3, interrogé en direct) que les 85 CSV GitHub de
+    # FinanceDatabase, et avec ses propres pannes.
+    #
+    # Et ici l'absence de ligne propre serait fausse DANS LES DEUX SENS, parce
+    # qu'`universe` est daté par sa tranche la plus VIEILLE : un `min()` global
+    # daterait les 177 lignes B3 du jour de 110 jours (l'âge de `BTS.csv`), et
+    # un `max()` global daterait tout l'univers du jour de la dernière
+    # ingestion B3. Les deux masqueraient le cron qu'on cherche à surveiller.
+    "universe_b3_listed": Universe.snapshot_date,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et
@@ -190,6 +206,27 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
 # quand même compter dans l'âge du jeu.
 _FRESHNESS_FILTERS: dict[str, Any] = {
     "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
+    # Le discriminant est la colonne `provenance`, **jamais le suffixe du
+    # symbole**. `universe` porte déjà 1 453 lignes `.SA` venues de
+    # FinanceDatabase, dont 659 BDR : un filtre par suffixe daterait la
+    # tranche B3 avec l'âge de l'amont, c'est-à-dire exactement l'inverse de ce
+    # pour quoi ce filtre existe. C'est aussi la règle de `b3_listed` — « un
+    # champ écrit par la place à côté de l'identifiant, jamais une comparaison
+    # de libellés » — appliquée à notre propre écriture.
+    "universe_b3_listed": Universe.provenance == PROVENANCE_B3_LISTED,
+    # **ET SON SYMÉTRIQUE, qui n'est pas de la cosmétique.** Le jour où deux
+    # jobs écrivent dans la même table, le jeu d'origine doit être restreint
+    # LUI AUSSI, sinon la tranche neuve le date. Côté `/health` l'effet est
+    # discret — `universe` répond par sa tranche la plus vieille, que 177
+    # lignes du jour ne déplacent pas — mais `slices.newest` annoncerait la
+    # date de B3 sous l'étiquette de FinanceDatabase.
+    #
+    # Côté PLANIFICATEUR, le même oubli serait une panne muette : il lit
+    # `max(snapshot_date)`, donc la tranche B3 du mois rendrait l'univers
+    # amont perpétuellement « frais » et le job trimestriel ne travaillerait
+    # **plus jamais**. Un registre tenu des deux côtés, et un test qui compare
+    # les deux, est ce qui empêche de ne corriger qu'une moitié.
+    "universe": Universe.provenance == PROVENANCE_FINANCEDATABASE,
 }
 
 # Les jeux bâtis de PLUSIEURS fichiers amont d'âges différents, où la ligne de
@@ -335,15 +372,21 @@ async def _slices(conn: Any, name: str, today: date) -> dict[str, Any] | None:
     """
     column = _FRESHNESS_SOURCES[name]
     threshold = config.FRESHNESS_MAX_AGE_DAYS[name]
+    query = (
+        select(column, func.count())
+        .where(not_(abandoned_slice_clause(today)))
+        .group_by(column)
+        .order_by(column)
+    )
+    # Le MÊME filtre que la ligne qu'il décrit. Sans lui, `slices.newest`
+    # daterait les tranches amont avec l'ingestion B3 du mois, sous
+    # l'étiquette de FinanceDatabase — et ce bloc existe précisément pour
+    # qu'aucune tranche ne soit annoncée autrement qu'elle n'est.
+    condition = _FRESHNESS_FILTERS.get(name)
+    if condition is not None:
+        query = query.where(condition)
     try:
-        rows = (
-            await conn.execute(
-                select(column, func.count())
-                .where(not_(abandoned_slice_clause(today)))
-                .group_by(column)
-                .order_by(column)
-            )
-        ).all()
+        rows = (await conn.execute(query)).all()
     except Exception as e:  # noqa: BLE001
         logger.info("health slices %s illisible : %s", name, e)
         return None

@@ -818,6 +818,12 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     pas au fil de l'eau — 86,1 % des dépôts de l'exercice 2024 reçus fin mars,
     95,3 % fin mai. 200 laisse 17 jours de marge pour un run raté rattrapé au
     tour suivant.
+
+    `universe_b3_listed` est le huitième, et il partage sa TABLE avec
+    `universe` sans partager son seuil : l'un vient de 85 CSV GitHub
+    rafraîchis trimestriellement, l'autre d'un annuaire B3 interrogé tous les
+    mois. Leur donner les mêmes 100 jours laisserait une tranche mensuelle
+    morte depuis trois mois se lire comme fraîche.
     """
     t = config.FRESHNESS_MAX_AGE_DAYS
     assert t["discovery_metrics_market"] == 4
@@ -826,10 +832,14 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     assert t["thirteenf_breadth"] > t["financial_metrics"]
     assert t["universe"] == 100
     assert t["cvm_financial_metrics"] == 200
+    assert t["universe_b3_listed"] == 45
+    # Deux jeux dans la même table, deux seuils : le partage d'une table ne
+    # fait pas le partage d'une cadence.
+    assert t["universe_b3_listed"] != t["universe"]
     # Le plus long de tous : c'est le seul jeu dont la source publie une fois
     # par an, et le seul job semestriel de la grille.
     assert t["cvm_financial_metrics"] == max(t.values())
-    assert len(set(t.values())) == 6
+    assert len(set(t.values())) == 7
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -864,6 +874,14 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
     américaine du jour — et le cron mort serait invisible. Le filtre qui les
     sépare vit dans `_FRESHNESS_FILTERS` ; `tests/test_b3_market_cap.py` le
     vérifie sur un moteur réel.
+
+    **`universe_b3_listed` est la huitième, et elle lit la MÊME colonne que la
+    première.** Même raison, et un cran plus loin : là où la tranche
+    brésilienne de `discovery_metrics` pouvait laisser sa jumelle américaine
+    sans filtre, les deux tranches d'`universe` sont filtrées toutes les deux —
+    le jeu amont est daté par la plus VIEILLE de ses tranches, donc la tranche
+    B3 du jour l'aurait rajeuni, et côté planificateur elle l'aurait rendu
+    perpétuellement frais (`docs/b3-universe.md` §4, A7).
     """
     from app.routes.health import _FRESHNESS_FILTERS, _FRESHNESS_SOURCES
 
@@ -876,18 +894,26 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         "discovery_metrics_market",
         "cvm_financial_metrics",
         "discovery_metrics_market_bvmf",
+        "universe_b3_listed",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # sinon le second n'est qu'une copie du premier sous un autre nom.
-    partagees = [
-        name
-        for name, column in _FRESHNESS_SOURCES.items()
-        if sum(1 for other in _FRESHNESS_SOURCES.values() if other is column) > 1
-    ]
+    #
+    # **Le contrôle est PAR GROUPE de colonne, et pas en somme globale.** Une
+    # somme sur tout le registre se laisserait compenser : deux groupes dont
+    # l'un a zéro ligne non filtrée et l'autre deux passeraient pour corrects.
+    groupes: dict[int, list[str]] = {}
+    for name, column in _FRESHNESS_SOURCES.items():
+        groupes.setdefault(id(column), []).append(name)
+    partagees = [noms for noms in groupes.values() if len(noms) > 1]
     assert partagees, "le cas doit exister, sinon ce contrôle ne mesure rien"
-    assert sum(1 for name in partagees if name in _FRESHNESS_FILTERS) == (
-        len(partagees) - 1
-    ), "une seule des lignes qui partagent une colonne peut rester sans filtre"
+    assert len(partagees) == 2, "DiscoveryMetrics.market et Universe.snapshot"
+    for noms in partagees:
+        sans_filtre = [n for n in noms if n not in _FRESHNESS_FILTERS]
+        assert len(sans_filtre) <= 1, (
+            f"{sans_filtre} partagent une colonne sans filtre : chacun lirait "
+            "l'âge des lignes de l'autre"
+        )
 
 
 def test_the_freshness_block_reads_a_REAL_engine_and_dates_what_it_finds():

@@ -485,6 +485,46 @@ JOBS: dict[str, Job] = {
             "limiteur partagé à emprunter.",
         ),
     ),
+    # --- Mensuel ----------------------------------------------------------
+    "b3_universe": Job(
+        name="b3_universe",
+        dataset="universe_b3_listed",
+        steps=(("scripts.refresh_b3_universe", "--apply"),),
+        min_interval_days=25,
+        where="railway",
+        cron="0 2 1 * *",
+        lock_key=_LOCK_BASE + 8,
+        purpose=(
+            "Les lignes brésiliennes porteuses de ratios CVM que "
+            "FinanceDatabase ignore : sans ligne dans `universe`, le screener "
+            "ne peut pas les servir, son LEFT JOIN partant de l'univers."
+        ),
+        notes=(
+            "**`--apply` est OBLIGATOIRE dans la commande, et c'est voulu.** "
+            "Ce script est le seul du dépôt à écrire dans `universe` ; sa "
+            "simulation est donc le DÉFAUT, et l'écriture s'écrit en toutes "
+            "lettres. Un job planifié qui ne porterait pas le drapeau "
+            "tournerait tous les mois sans jamais rien écrire — c'est le genre "
+            "de panne silencieuse que la grille existe pour empêcher, donc un "
+            "test épingle la commande exacte.",
+            "**Mensuel, et la cadence est calée sur la fréquence de CHANGEMENT "
+            "et non sur celle de publication** : les nouvelles cotations "
+            "brésiliennes se comptent par unités chaque mois. 134 appels B3 et "
+            "~60 s : le coût ne justifierait pas plus rare, et un trimestre "
+            "laisserait une introduction invisible jusqu'à 90 jours.",
+            "02:00 UTC le 1er du mois : ne croise ni `universe` (01:00, 1er de "
+            "trimestre civil), ni `cvm_bresil` (03:00, 1er juin et décembre), "
+            "ni `thirteenf` (02:00, le 12 du mois).",
+            "**134 requêtes B3 par exécution**, une par code CVM distinct — "
+            "pas une par symbole, et surtout pas l'annuaire paginé "
+            "`GetInitialCompanies` (3 525 appels, ~26 min, et son piège "
+            "`pageSize >= 150` qui rend 200 avec `results: []`). B3 ne sert "
+            "aucun en-tête de quota : le nombre d'appels est journalisé parce "
+            "qu'aucune réponse ne le dira.",
+            "Aucun disque, aucune archive : 134 réponses JSON de quelques "
+            "kilo-octets lues en mémoire.",
+        ),
+    ),
 }
 
 

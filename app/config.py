@@ -630,6 +630,19 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # rattrapé au tour suivant. L'ordre invariant tient :
     # `min_interval_days` 150 < cadence 183 < `max_age_days` 200.
     "cvm_financial_metrics": 200,
+    # Tranche B3 d'`universe` : job MENSUEL (`0 2 1 * *`), soit 28 à 31 jours
+    # entre deux passages. 45 laisse 14 jours de marge pour un run raté
+    # rattrapé au tour suivant, sans qu'un cron mort passe deux mois inaperçu.
+    # L'ordre invariant tient : `min_interval_days` 25 < cadence 28-31 <
+    # `max_age_days` 45.
+    #
+    # **Un seuil PROPRE, et pas les 100 jours d'`universe`.** Les deux tranches
+    # vivent dans la même table mais n'ont ni la même source, ni la même
+    # cadence, ni les mêmes pannes : l'amont est 85 CSV GitHub rafraîchis
+    # trimestriellement, la tranche B3 est un annuaire interrogé tous les mois.
+    # Leur donner le même seuil laisserait une tranche mensuelle morte depuis
+    # trois mois se lire comme fraîche.
+    "universe_b3_listed": 45,
 }
 
 if FMP_API_KEY is None:

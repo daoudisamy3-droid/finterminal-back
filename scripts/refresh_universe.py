@@ -395,6 +395,33 @@ def _as_bool(value: Any) -> bool:
     return str(value).strip().lower() == "true"
 
 
+# Symboles de l'amont attribués au MAUVAIS ÉMETTEUR, écartés par leur nom.
+#
+# Ce registre ne corrige rien et n'invente rien : il REFUSE une ligne dont on a
+# mesuré qu'elle nomme une société qui ne cote pas sous ce code. Une ligne
+# absente est un trou ; une ligne présente sous un faux nom est une affirmation
+# fausse, et elle est cherchable — c'est pire.
+#
+# Pourquoi ici et pas en base : `universe` est RÉGÉNÉRÉE par ce script, donc une
+# correction écrite en base serait effacée au rafraîchissement suivant. Le refus
+# doit vivre dans le code qui ingère, et il réutilise le mécanisme de rejet
+# nominatif déjà en place pour les symboles absents et les doublons.
+#
+# N'y entre qu'un symbole dont la fausseté est MESURÉE et datée, jamais une
+# intuition de ressemblance. Un test épingle chaque entrée : la retirer est un
+# geste délibéré.
+QUARANTINED_SYMBOLS: dict[str, str] = {
+    # Mesuré le 2026-10-03 en production : `universe` portait cette ligne sous
+    # le nom « Embraer S.A. », mais ce code appartient à EMBRAST — Embraer cote
+    # EMBJ3. `cvm_financial_metrics` porte bien `EMBJ3.SA` (CNPJ
+    # 07689002000189, code CVM 20087) et ne connaît `EMBR3.SA` sur AUCUNE ligne.
+    # La garde à deux témoins de B3 refusait déjà sa capitalisation
+    # (`b3_issuer_not_corroborated`), donc aucun CHIFFRE faux n'était servi ;
+    # c'est le NOM qui l'était.
+    "EMBR3.SA": "code attribué à EMBRAST, Embraer cote EMBJ3",
+}
+
+
 def build_rows(
     frames: list[tuple[str, pd.DataFrame]],
     snapshot_date: date,
@@ -404,8 +431,12 @@ def build_rows(
     """Aplatit les CSV en lignes prêtes pour l'upsert.
 
     Retourne les lignes retenues et la liste NOMINATIVE des rejets. Une ligne
-    est rejetée si son symbole est absent/vide, ou s'il double un symbole déjà
-    vu (la première occurrence gagne) — `symbol` est la clé primaire.
+    est rejetée pour TROIS raisons, chacune nommée dans le journal : son symbole
+    est absent/vide ; il figure dans `QUARANTINED_SYMBOLS` (attribué au mauvais
+    émetteur) ; ou il double un symbole déjà vu (la première occurrence gagne)
+    — `symbol` est la clé primaire. La quarantaine est testée AVANT le doublon,
+    sinon la seconde occurrence d'un symbole faux sortirait sous l'étiquette
+    « doublon » et sa vraie raison quitterait le journal.
 
     **`snapshot_date` date la DONNÉE, et la donnée d'une ligne est le FICHIER
     d'où elle vient.** `file_snapshots` porte, par fichier amont, la date du
@@ -443,6 +474,15 @@ def build_rows(
             if symbol is None:
                 rejected.append(
                     f"{filename} : symbole absent (name={name!r}) — ligne ignorée"
+                )
+                continue
+            # AVANT la déduplication, délibérément : si le doublon passait
+            # d'abord, la seconde occurrence sortirait en « doublon ignoré » et
+            # la vraie raison du refus disparaîtrait du journal.
+            if symbol in QUARANTINED_SYMBOLS:
+                rejected.append(
+                    f"{filename} : symbole {symbol!r} en quarantaine "
+                    f"({QUARANTINED_SYMBOLS[symbol]}, name={name!r}) — ligne ignorée"
                 )
                 continue
             if symbol in seen:

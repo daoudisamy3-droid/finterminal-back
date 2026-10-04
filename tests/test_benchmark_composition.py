@@ -395,6 +395,275 @@ def test_an_absent_expense_ratio_is_null_never_zero():
 
 
 # ===========================================================================
+# 4 bis. L'UNITÉ DU TAUX DE ROTATION — mesurée sur 24 fonds, pas supposée
+#
+# Mesures : `docs/phase0/benchmark-turnover-unit.md` (2026-10-04).
+#
+# Le champ était servi en NOMBRE NU : rien ne disait si `0.32950002` valait
+# 32,95 % ou 0,33 %. Un facteur 100, exactement la classe de défaut déjà payée
+# sur `GBp` et déjà traitée sur les frais.
+#
+# Ce qui tranche n'est PAS un second témoin dans une autre unité — il n'en
+# existe pas pour cette ligne (cf. le test dédié). C'est la comparaison
+# INTER-FONDS sur la MÊME ligne de `fund_operations`.
+# ===========================================================================
+
+# `funds_data.fund_operations` relevé le 2026-10-04, ligne `Annual Holdings
+# Turnover`, colonne DU FONDS puis colonne `Category Average`. Recopié tel
+# quel. Ces valeurs ne sont PAS des fixtures de calcul : elles sont la preuve
+# de l'unité, et un test les relit.
+TURNOVER_BY_FUND = {
+    # symbole: (colonne du fonds, colonne Category Average)
+    "ISDW.L": (0.32950002, None),  # non catégorisé chez Yahoo -> pas de moyenne
+    "VOO": (0.02, 0.9461),
+    "VTI": (0.03, 0.9461),
+    "SPY": (0.03, 0.9461),
+    "QQQ": (0.0, 0.6156),
+    "TQQQ": (0.25, None),
+    "UVXY": (0.0, None),
+    "ARKK": (0.43, 0.9136),
+    "HYG": (0.22, 0.7432),
+    "JNK": (0.78, 0.7432),
+    "AGG": (0.62, 1.2448),
+    "DBMF": (0.0, 1.0842),
+    "KMLM": (2.51, 1.0842),
+    "BOND": (4.35, 1.6444),
+    "BIL": (6.35, 0.6276),
+}
+
+# `Ticker.info["annualHoldingsTurnover"]`, même date, sur les 15 ETF ci-dessus
+# PLUS 9 fonds communs. ABSENT sur les 15 ETF sans exception ; présent sur les
+# 9 fonds communs, qui rendent en échange `<NA>` sur la ligne
+# `fund_operations`. `_ABSENT` distingue « la clé n'existe pas » de « la clé
+# vaut null » — ici c'est bien la clé qui manque.
+_ABSENT = object()
+INFO_TURNOVER_BY_FUND = {
+    # Les 15 ETF : pas un seul ne porte la clé.
+    "ISDW.L": _ABSENT,
+    "VOO": _ABSENT,
+    "VTI": _ABSENT,
+    "SPY": _ABSENT,
+    "QQQ": _ABSENT,
+    "TQQQ": _ABSENT,
+    "UVXY": _ABSENT,
+    "ARKK": _ABSENT,
+    "HYG": _ABSENT,
+    "JNK": _ABSENT,
+    "AGG": _ABSENT,
+    "DBMF": _ABSENT,
+    "KMLM": _ABSENT,
+    "BOND": _ABSENT,
+    "BIL": _ABSENT,
+    # Fonds communs : la clé existe, et sur la MÊME échelle que ci-dessus.
+    "VFINX": 0.02,
+    "VTSAX": 0.03,
+    "FXAIX": 0.03,
+    "SWPPX": 0.03,
+    "TRBCX": 0.183,
+    "DODGX": 0.2,
+    "FCNTX": 0.29,
+    "AGTHX": 0.32,
+    "PTTRX": 4.97,
+}
+
+# Et la réciproque, MESURÉE : sur ces 9 fonds communs, la ligne
+# `fund_operations:Annual Holdings Turnover` rend `<NA>`. C'est ce qui fait
+# des deux lectures des COMPLÉMENTAIRES et non des concurrentes — sans cette
+# mesure, « aucun symbole ne porte les deux » ne serait qu'une tautologie du
+# relevé.
+MUTUAL_FUNDS_WITH_NO_FUND_OPERATIONS_TURNOVER = frozenset(
+    {
+        "VFINX",
+        "VTSAX",
+        "FXAIX",
+        "SWPPX",
+        "TRBCX",
+        "DODGX",
+        "FCNTX",
+        "AGTHX",
+        "PTTRX",
+    }
+)
+
+
+def test_the_holdings_turnover_is_served_as_a_FRACTION_and_the_unit_is_pinned():
+    """`0.32950002` vaut 32,95 % — et le payload le DIT, sur le modèle de `fees`.
+
+    Même forme que le bloc `fees` : la valeur, la valeur en pourcentage à
+    côté, l'unité, et la LIGNE source nommée. Le front n'a pas à multiplier
+    par 100 en espérant avoir deviné la bonne unité.
+    """
+    turnover = _composition()["holdings_turnover"]
+    assert turnover["turnover"] == 0.32950002
+    assert turnover["unit"] == "fraction"
+    assert turnover["turnover_pct"] == pytest.approx(32.950002)
+    # La source est NOMMÉE, exactement comme pour les frais : c'est la ligne
+    # lue qui fixe l'unité, et deux lignes du même DataFrame pourraient ne pas
+    # partager la leur.
+    assert turnover["source"] == (
+        "yfinance.funds_data.fund_operations:Annual Holdings Turnover"
+    )
+    # La convention est celle des frais, pas une seconde convention.
+    assert turnover["unit"] == _composition()["fees"]["unit"]
+
+
+def test_a_holdings_turnover_WITHOUT_a_unit_can_never_come_back():
+    """L'anti-retour. Un nombre nu ne peut plus sortir de ce payload.
+
+    C'est le défaut corrigé : le champ était un `float`, et le front l'a rendu
+    en nombre nu avec la mention « servie sans unité déclarée ». Un
+    refactor qui le reconvertirait en scalaire fait tomber ce test.
+    """
+    for payload in (
+        _composition(),
+        _composition(holdings_turnover=None),
+        BC.unavailable(
+            BC.REASON_SOURCE_UNAVAILABLE,
+            symbol="ISDW.L",
+            currency="USD",
+            name="x",
+            as_of=AS_OF,
+        ),
+    ):
+        turnover = payload["holdings_turnover"]
+        assert isinstance(turnover, dict), "jamais un scalaire"
+        assert not isinstance(turnover, (int, float))
+        # Les quatre champs qui décrivent le CHAMP, toujours là.
+        assert set(turnover) == {
+            "turnover",
+            "turnover_pct",
+            "unit",
+            "source",
+            "note",
+        }
+        assert turnover["unit"] == "fraction"
+        assert turnover["source"].endswith(":Annual Holdings Turnover")
+
+
+def test_an_absent_holdings_turnover_is_null_but_KEEPS_its_unit():
+    """Un fonds qui ne publie pas sa rotation n'a pas une rotation nulle.
+
+    Même règle que les frais : `unit` et `source` décrivent le champ, pas la
+    valeur, et restent remplis quand la valeur manque. Mesuré : les neuf
+    fonds communs du relevé rendent `null` sur cette ligne de
+    `fund_operations`.
+    """
+    turnover = _composition(holdings_turnover=None)["holdings_turnover"]
+    assert turnover["turnover"] is None
+    assert turnover["turnover_pct"] is None
+    assert turnover["unit"] == "fraction"
+
+
+def test_the_unit_is_settled_by_funds_that_serve_MORE_than_one():
+    """La preuve directe : la MÊME ligne rend des valeurs > 1.
+
+    Une grandeur qui atteint `6.35` n'est pas « une part de 1 ». Et elle n'est
+    pas un POURCENTAGE : `BIL` est un fonds de bons du Trésor à 1-3 mois, dont
+    les échéances imposent mécaniquement de renouveler tout le portefeuille
+    plusieurs fois par an — 635 % se tient, 6,35 % est impossible. La colonne
+    `Category Average` le confirme sans passer par un seul fonds :
+    `Intermediate Core-Plus Bond` vaut `1.6444`, et une moyenne de catégorie
+    ne dépasse pas 1 si l'échelle est bornée par 1.
+    """
+    fund_values = {s: v for s, (v, _) in TURNOVER_BY_FUND.items()}
+    above_one = {s: v for s, v in fund_values.items() if v > 1.0}
+    assert above_one == {"KMLM": 2.51, "BOND": 4.35, "BIL": 6.35}
+
+    cat_values = [c for _, c in TURNOVER_BY_FUND.values() if c is not None]
+    assert max(cat_values) == 1.6444
+
+    # L'autre bout de l'échelle, et il exclut la lecture en pourcentage : un
+    # fonds indiciel large à 0,02 renouvelle 2 % de son portefeuille par an,
+    # ce que Vanguard publie. À 0,02 % il le garderait 5 000 ans.
+    assert fund_values["VOO"] == 0.02
+    assert fund_values["VTI"] == fund_values["SPY"] == 0.03
+    # L'écart indiciel large / obligataire actif est d'un facteur ~300, et il
+    # ne tient que dans la lecture en fraction.
+    assert fund_values["BIL"] / fund_values["VOO"] == pytest.approx(317.5)
+
+    # La même ligne sert donc une grandeur NON bornée par 1, et le payload le
+    # dit plutôt que de laisser écrire un invariant `<= 1`.
+    note = _composition()["holdings_turnover"]["note"].lower()
+    assert "6,35" in note or "6.35" in note
+
+
+def test_the_percentage_TWIN_of_the_fees_does_NOT_exist_for_the_turnover():
+    """Le piège d'unité des frais ne se reproduit PAS ici, et c'est mesuré.
+
+    Pour les frais, le même fait existe en DEUX unités sur le même symbole :
+    `fund_operations` rend `0.006` et `.info.netExpenseRatio` rend `0.6`. Pour
+    la rotation, `.info` n'a qu'UNE clé, `annualHoldingsTurnover`, et elle est
+    ABSENTE des QUINZE ETF mesurés, sans exception. Les deux lectures sont
+    donc COMPLÉMENTAIRES, jamais concurrentes : aucun des 24 symboles du
+    relevé ne les porte toutes les deux, et aucune confrontation à facteur 100
+    n'est possible sur un même fonds.
+    """
+    etfs = set(TURNOVER_BY_FUND)
+    assert len(etfs) == 15
+    for symbol in etfs:
+        assert INFO_TURNOVER_BY_FUND[symbol] is _ABSENT, symbol
+        # ... alors que la ligne `fund_operations` du même symbole, elle, répond.
+        assert TURNOVER_BY_FUND[symbol][0] is not None, symbol
+
+    mutual_funds = set(INFO_TURNOVER_BY_FUND) - etfs
+    assert len(mutual_funds) == 9
+    # 24 fonds relevés en tout, et la partition est nette.
+    assert len(etfs | mutual_funds) == 24
+
+    # La réciproque est MESURÉE, pas déduite du relevé : ces 9 fonds rendent
+    # bien `<NA>` sur la ligne `fund_operations`, donc la complémentarité est
+    # un fait sur la source et non un trou dans l'échantillon.
+    assert mutual_funds == MUTUAL_FUNDS_WITH_NO_FUND_OPERATIONS_TURNOVER
+    for symbol in mutual_funds:
+        assert INFO_TURNOVER_BY_FUND[symbol] is not _ABSENT, symbol
+    for symbol in mutual_funds:
+        value = INFO_TURNOVER_BY_FUND[symbol]
+        assert value is not _ABSENT
+        assert symbol not in TURNOVER_BY_FUND
+
+    # Et la lecture `.info` est sur la MÊME échelle, pas sur celle d'un
+    # pourcentage : `PTTRX` y vaut 4.97 — 497 %, ce que PIMCO publie pour ce
+    # fonds obligataire. Un pourcentage y mettrait 497.
+    assert INFO_TURNOVER_BY_FUND["PTTRX"] == 4.97
+    assert max(
+        v for v in INFO_TURNOVER_BY_FUND.values() if v is not _ABSENT
+    ) == 4.97
+    # Les deux indiciels larges concordent d'une lecture à l'autre, à
+    # l'identique : `.info` 0.02 sur VFINX contre `fund_operations` 0.02 sur
+    # VOO, même indice, même échelle.
+    assert INFO_TURNOVER_BY_FUND["VFINX"] == TURNOVER_BY_FUND["VOO"][0]
+
+
+def test_the_category_average_is_null_on_ISDW_but_NOT_on_the_turnover_LINE():
+    """Nuance mesurée, et elle corrige une généralisation du dépôt.
+
+    `docs/benchmark-isdw-composition.md` disait la colonne `Category Average`
+    « `null` sur 2 des 3 lignes ». Vrai sur ISDW.L — faux en général : elle
+    est RENSEIGNÉE sur la ligne de rotation de 12 des 15 ETF relevés. Ce qui
+    la vide sur ISDW.L n'est pas la ligne, c'est que le fonds n'a AUCUNE
+    catégorie chez Yahoo (`categoryName` et `.info.category` tous deux nuls,
+    déjà mesuré). La colonne reste non lue — mais pour la bonne raison.
+    """
+    assert TURNOVER_BY_FUND["ISDW.L"][1] is None
+    served = {s: c for s, (_, c) in TURNOVER_BY_FUND.items() if c is not None}
+    assert len(served) == 12
+    assert len(TURNOVER_BY_FUND) == 15
+    assert served["SPY"] == served["VOO"] == served["VTI"] == 0.9461
+
+    # Le refus de LIRE cette colonne est inchangé — mais son motif servi dit
+    # désormais ce qui la vide, au lieu de l'imputer à la colonne.
+    motive = _composition()["refused_fields"]["category_average"]
+    assert "SUR CE FONDS" in motive
+    assert "12 des 15" in motive
+    # Et aucune moyenne de catégorie n'entre dans le payload comme DONNÉE :
+    # le seul endroit où ce chiffre apparaît est le motif du refus.
+    payload = _composition()
+    assert 0.9461 not in payload["sector_weightings"]["weights"].values()
+    assert payload["holdings_turnover"]["turnover"] == 0.32950002
+    assert "category" not in payload["holdings_turnover"]
+
+
+# ===========================================================================
 # 5. CE QUE LE PAYLOAD REFUSE DE SERVIR — nommé, avec sa mesure
 # ===========================================================================
 
@@ -546,6 +815,9 @@ def test_the_four_unavailable_reasons_are_distinct_and_all_render_200():
         assert out["top_holdings"]["holdings"] == []
         assert out["sector_weightings"]["weights"] == {}
         assert out["fees"]["expense_ratio"] is None
+        # Le bloc de rotation aussi : il porte son unité même sans valeur.
+        assert out["holdings_turnover"]["turnover"] is None
+        assert out["holdings_turnover"]["unit"] == "fraction"
         assert out["benchmark_symbol"] == "ISDW.L"
 
 
@@ -875,6 +1147,54 @@ def test_the_two_paths_the_front_will_consume_exist_and_serve_200(client):
         assert response.json()["benchmark_symbol"] == "ISDW.L"
 
 
+def test_the_ROUTE_serves_the_unit_on_200_and_on_every_refusal(client):
+    """Le contrat vu du front : 200 toujours, et l'unité toujours là.
+
+    Sur le chemin nominal comme sur les quatre refus, `holdings_turnover`
+    porte son `unit` et sa ligne source. Le front n'a donc jamais à tester la
+    présence du bloc avant sa valeur — c'est la discipline qui évite les
+    `?? 0`, et elle couvre maintenant ce champ comme `fees`.
+    """
+    body = client.get(COMPOSITION_PATH).json()
+    turnover = body["holdings_turnover"]
+    assert turnover["turnover"] == 0.32950002
+    assert turnover["turnover_pct"] == pytest.approx(32.950002)
+    assert turnover["unit"] == "fraction"
+    assert turnover["source"].endswith(":Annual Holdings Turnover")
+
+    from app.routes.portfolio import get_portfolio_service
+
+    for reason in (
+        BC.REASON_NOT_A_FUND,
+        BC.REASON_SYMBOL_NOT_FOUND,
+        BC.REASON_SOURCE_UNAVAILABLE,
+        BC.REASON_NO_SECTOR_WEIGHTINGS,
+    ):
+
+        class _Refusing:
+            _reason = reason
+
+            async def get_benchmark_composition(self):
+                return BC.unavailable(
+                    self._reason,
+                    symbol=PORTFOLIO_BENCHMARK["symbol"],
+                    currency=PORTFOLIO_BENCHMARK["currency"],
+                    name=PORTFOLIO_BENCHMARK["name"],
+                    as_of=AS_OF,
+                )
+
+        client.app.dependency_overrides[get_portfolio_service] = _Refusing
+        response = client.get(COMPOSITION_PATH)
+        # Jamais 404, jamais 503 : un benchmark muet est un défaut de source.
+        assert response.status_code == 200, reason
+        refused = response.json()["holdings_turnover"]
+        assert response.json()["unavailable_reason"] == reason
+        assert refused["turnover"] is None
+        # Et surtout : pas de valeur, mais l'unité EST là.
+        assert refused["unit"] == "fraction"
+        assert refused["source"].endswith(":Annual Holdings Turnover")
+
+
 def test_the_composition_route_needs_NO_database(client):
     """Elle ne décrit que le fonds : elle répond base absente.
 
@@ -900,7 +1220,10 @@ def test_the_payload_is_FLAT_json_with_no_source_envelope(client):
     body = client.get(COMPOSITION_PATH).json()
     assert "data" not in body
     assert "family" not in body
-    assert body["shape_version"] == BC.COMPOSITION_SHAPE_VERSION == "v1"
+    # `v2` : `holdings_turnover` est passé du NOMBRE NU au bloc qui porte son
+    # unité. Le scalaire v1 et le bloc v2 ne se lisent pas de la même façon,
+    # et c'est exactement ce que `shape_version` existe pour signaler.
+    assert body["shape_version"] == BC.COMPOSITION_SHAPE_VERSION == "v2"
     assert body["source"] == "yfinance"
 
     gaps = client.get(SECTOR_GAPS_PATH).json()

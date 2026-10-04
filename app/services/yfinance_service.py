@@ -713,6 +713,12 @@ class YFinanceService:
                 "expense_ratio": _fund_operation(
                     data.fund_operations, symbol, "Annual Report Expense Ratio"
                 ),
+                # `Annual Holdings Turnover`, une FRACTION elle aussi (0.3295
+                # = 32,95 %), mais NON bornée par 1 : la même ligne rend 6.35
+                # sur BIL. Mesurée sur 24 fonds, et c'est l'inter-fonds qui a
+                # tranché l'unité — `.info` n'a AUCUN jumeau pour cette ligne,
+                # contrairement aux frais
+                # (`docs/phase0/benchmark-turnover-unit.md`).
                 "holdings_turnover": _fund_operation(
                     data.fund_operations, symbol, "Annual Holdings Turnover"
                 ),

@@ -2,7 +2,13 @@
 
 `CLAUDE.md` n'est pas versionné : **ce fichier est l'exemplaire de référence de
 la décision.** Les mesures qui la fondent sont dans
-`docs/phase0/benchmark-isdw-composition.md` (2026-10-04).
+`docs/phase0/benchmark-isdw-composition.md` (2026-10-04), et celles de l'unité
+du taux de rotation dans `docs/phase0/benchmark-turnover-unit.md` (2026-10-04,
+§3 bis).
+
+**`composition` est en `shape_version` `v2`** depuis le 2026-10-04 :
+`holdings_turnover` est passé du nombre nu au bloc qui porte son unité (§3
+bis). `sector-gaps` est inchangé, en `v1`.
 
 **Périmètre : BACK UNIQUEMENT.** Le sous-onglet front « Portefeuille ›
 Benchmark » est un autre lot. Ce fichier existe donc d'abord pour que le front
@@ -40,7 +46,7 @@ sémantiques d'erreur. Le front ne gère donc qu'un seul chemin : lire
 
 ```json
 {
-  "shape_version": "v1",
+  "shape_version": "v2",
   "source": "yfinance",
   "benchmark_symbol": "ISDW.L",
   "benchmark_currency": "USD",
@@ -94,7 +100,13 @@ sémantiques d'erreur. Le front ne gère donc qu'un seul chemin : lire
     "sum": 1.0
   },
 
-  "holdings_turnover": 0.32950002,
+  "holdings_turnover": {
+    "turnover": 0.32950002,
+    "turnover_pct": 32.950002,
+    "unit": "fraction",
+    "source": "yfinance.funds_data.fund_operations:Annual Holdings Turnover",
+    "note": "FRACTION : 0,3295 = 32,95 % … et elle n'est PAS bornée par 1 …"
+  },
   "refused_fields": {"net_assets": "…", "price_earnings": "…", "…": "…"},
   "caveats": ["…", "…"]
 }
@@ -163,7 +175,7 @@ Le front n'a pas à deviner ce qui peut manquer ni ce que `null` y signifie.
 | `fees.expense_ratio` / `_pct` | ratio non publié | **Un fonds sans ratio publié n'a pas des frais nuls.** Jamais `0.0` par défaut. `unit` et `source` restent remplis : ils décrivent le CHAMP, pas la valeur. |
 | `top_holdings.weight_covered` / `_not_covered` | aucune ligne servie | `holdings: []` et `count: 0` en même temps. |
 | `holdings.name` | nom absent | `symbol` est, lui, toujours présent. |
-| `holdings_turnover` | non publié | Servi (0,3295 mesuré), mais son `Category Average` ne l'est pas. |
+| `holdings_turnover.turnover` / `_pct` | rotation non publiée | **Un fonds sans rotation publiée n'a pas une rotation nulle.** Jamais `0.0` par défaut. `unit` et `source` restent remplis : ils décrivent le CHAMP, pas la valeur — exactement comme `fees`. Mesuré : les 9 fonds communs du relevé rendent `null` sur cette ligne de `fund_operations`. |
 | `sector_weightings.sum` / `sums_to_one` | `weights` vide | `{}` + `sum: null` ≠ « tous les poids à zéro ». |
 | `asset_classes.sum` | `weights` vide | idem. |
 | `gaps[].benchmark_pct` et `gap_pct` | le secteur GICS n'a pas de poids amont | Ne peut arriver que si la source cesse de servir une des 11 clés. **`gap_pct: null` n'est jamais 0** : l'un des deux termes manque. |
@@ -282,6 +294,102 @@ unité :
 
 **`expense_ratio: null` n'est jamais `0.0`.** Un fonds sans ratio publié n'a pas
 des frais nuls.
+
+---
+
+## 3 bis. ARBITRAGE — le taux de rotation : l'unité, mesurée sur 24 fonds
+
+**Ajouté le 2026-10-04.** Mesures :
+`docs/phase0/benchmark-turnover-unit.md`.
+
+**Le défaut corrigé.** `holdings_turnover` était servi en **nombre nu**, sans
+`unit`, à côté d'un bloc `fees` qui en portait un. Rien ne disait si
+`0.32950002` valait **32,95 %** ou **0,33 %**. Le front a dû le rendre en
+nombre nu avec la mention « servie sans unité déclarée ». **Même classe de
+défaut que la capitalisation servie sans unité, déjà payée dans ce dépôt.**
+
+**Décision : `unit: "fraction"`.** `0.32950002` = **32,95 %**. Le même mot
+d'unité que `fees`, délibérément : une seconde convention pour la même échelle
+serait un piège de plus.
+
+### 3 bis.1 Ce qui tranche n'est PAS un second témoin — il n'y en a pas
+
+Pour les frais, le même fait existe en **deux unités sur le même symbole**
+(`0.006` contre `0.6`). **Mesuré : ce n'est pas le cas de la rotation.**
+
+```
+ISDW.L .info["annualHoldingsTurnover"]  ->  <ABSENT>
+```
+
+Et le partage est systématique sur les 24 fonds relevés : les **15 ETF**
+servent la ligne `fund_operations` et n'ont pas la clé `.info` ; les **9 fonds
+communs** ont la clé `.info` et rendent `<NA>` sur la ligne `fund_operations`.
+**Aucun symbole ne porte les deux**, donc aucune confrontation à facteur 100
+n'est possible sur un même fonds.
+
+### 3 bis.2 C'est la comparaison INTER-FONDS qui tranche, et elle est sans appel
+
+Sur la **même ligne**, `fund_operations:Annual Holdings Turnover` :
+
+| fonds | servi | lu en fraction | lu en pourcentage |
+|---|---:|---|---|
+| VOO (S&P 500) | 0.02 | 2 %/an — ce que Vanguard publie | 0,02 %/an — titres gardés **5 000 ans** |
+| ISDW.L | 0.32950002 | 32,95 % | 0,33 % |
+| KMLM | **2.51** | 251 % | 2,51 % |
+| BOND (PIMCO) | **4.35** | 435 % | 4,35 % |
+| BIL (T-Bill 1-3 mois) | **6.35** | 635 % | 6,35 % — **impossible** : la maturité impose ≥ 4 renouvellements/an |
+
+**Trois fonds dépassent 1.** La grandeur n'est donc **pas une part de 1**, et
+la colonne `Category Average` de `Intermediate Core-Plus Bond` le confirme sans
+passer par un seul fonds : elle vaut **1.6444**. Une *moyenne* de catégorie à
+1,64 interdit une échelle plafonnée à 1.
+
+**Et la lecture en pourcentage meurt aux deux bouts** : impossible sur BIL,
+absurde sur VOO. Reste la fraction.
+
+**Témoin interne, même DataFrame** : la ligne voisine
+`Annual Report Expense Ratio` vaut `0.000945` sur SPY — dont les frais publiés
+sont `0,0945 %`. La DataFrame entière est en fractions, une seule convention.
+
+### 3 bis.3 Ce que le payload sert, sur le modèle EXACT de `fees`
+
+- `holdings_turnover.turnover` — la valeur, telle que mesurée ;
+- `holdings_turnover.turnover_pct` — **à côté**, comme `expense_ratio_pct` ;
+- `holdings_turnover.unit: "fraction"` ;
+- `holdings_turnover.source` — **la ligne exacte** nommée, c'est elle qui fixe
+  l'unité ;
+- `holdings_turnover.note` — dit les deux choses qu'on ne peut pas deviner.
+
+**`unit` et `source` restent remplis quand `turnover` est `null`**, y compris
+dans le squelette d'`unavailable()` : ils décrivent le CHAMP, pas la valeur.
+Et **`turnover: null` n'est jamais `0.0`** — un fonds sans rotation publiée n'a
+pas une rotation nulle.
+
+### 3 bis.4 La fraction n'est PAS bornée par 1, et la `note` le dit
+
+Mesuré jusqu'à **6,35**. **Aucun invariant ne peut exiger `<= 1`** sur ce
+champ, ni côté back, ni côté front. C'est la même discipline que la somme
+sectorielle à `1.000000004` : une borne qui a l'air évidente et que la vraie
+donnée franchit. La `note` servie porte le 6,35 pour que le prochain lecteur
+n'ait pas à le redécouvrir.
+
+### 3 bis.5 `shape_version` passe à `v2` — et c'est une RUPTURE pour le front
+
+`holdings_turnover` était un `float`, il devient un objet. **Un scalaire et un
+objet ne se lisent pas de la même façon**, et `shape_version` existe
+exactement pour signaler cela. Le front doit lire
+`holdings_turnover.turnover_pct` (ou `.turnover` avec `.unit`) au lieu du
+scalaire, et peut retirer la mention « servie sans unité déclarée ».
+
+C'est le seul champ de `composition` dont la forme change ; `sector-gaps` est
+intact et reste en `v1`.
+
+### 3 bis.6 Pourquoi pas `unit: null` avec une raison nommée
+
+Parce que la mesure tranche. Servir un refus quand la donnée répond serait se
+couvrir, pas être prudent — et le dépôt distingue les deux. La règle « un champ
+qu'on ne sait pas remplir reste `null` avec sa raison » reste entière : elle ne
+s'applique pas ici.
 
 ---
 
@@ -449,6 +557,23 @@ Servies, pas tues.
    `Annual Holdings Turnover` »** : elle y vaut **`null`**. Elle ne répète la
    valeur du fonds que sur `Total Net Assets`. Cela **renforce** le diagnostic
    d'artefact sur cette ligne précise au lieu de le diluer sur trois.
+
+   **CORRECTION du 2026-10-04**, et elle porte sur ce que ce point avait
+   généralisé. Le `null` ci-dessus est vrai d'**ISDW.L**, pas de la colonne :
+   remesurée sur 15 ETF, `Category Average` est **renseignée sur la ligne
+   `Annual Holdings Turnover` de 12 d'entre eux** (`0.9461` pour les trois
+   `Large Blend` SPY/VOO/VTI, `1.6444` pour `Intermediate Core-Plus Bond`).
+   **Ce qui la vide sur ISDW.L, c'est que ce fonds n'a AUCUNE catégorie chez
+   Yahoo** — déjà mesuré par ailleurs (`categoryName` nul, `.info.category`
+   absent, §1.3). Sans catégorie, pas de moyenne de catégorie.
+
+   **La décision ne change pas** : la colonne reste non lue, et le diagnostic
+   d'artefact sur `Total Net Assets` est même **renforcé** — la colonne se
+   révèle capable de servir de vraies moyennes, ce qui rend d'autant plus
+   anormal qu'elle recopie le fonds à l'identique sur cette seule ligne. Seul
+   le **motif servi** dans `refused_fields["category_average"]` a été corrigé,
+   pour ne plus imputer à la colonne un vide qui vient du fonds. Mesures :
+   `docs/phase0/benchmark-turnover-unit.md` §4.
 
 Et un point qui l'étend : **`.info` se contredit sur l'encours** (§6), ce qui
 achève d'écarter l'encours des deux côtés. Le brief suggérait « si tu veux

@@ -644,16 +644,35 @@ def test_route_is_declared_for_both_universes():
 
 
 def test_the_mcp_tool_count_is_unchanged():
-    """Le compteur reste à 75 : la case s'expose par un PARAMÈTRE.
+    """Le module n'enregistre aucun outil de plus : la case s'expose par un PARAMÈTRE.
 
-    Le compte vient de `list_tools()` du serveur RÉELLEMENT construit, comme
-    `tests/test_mcp_socle.py` — pas d'un `grep` sur les décorateurs, qui rend 74
-    et qui est faux.
+    **Compté par MODULE et non sur le total global, et c'est mesuré.** La
+    première version de ce test assertait `== 75` sur le total. Le 2026-10-04
+    un chantier PARALLÈLE (back #149, le screener mondial) a ajouté deux
+    outils dans `app/mcp_tools_data.py` et porté le total à **77** : ce test
+    rougissait alors que ce lot n'ajoute aucun outil. Un compteur global
+    mesure le travail des AUTRES ; le sous-compteur du module mesure le
+    nôtre, et `app/mcp_tools_ticker.py` reste à 36.
+
+    Le compte vient de `list_tools()` du serveur réellement construit, comme
+    `tests/test_mcp_socle.py`. **Et la note « un grep rend 74, il est faux »
+    était imprécise, mesuré le 2026-10-04 : ce n'est pas la commande qui est
+    fausse, c'est son PÉRIMÈTRE** — sur `app/mcp_tools_*.py` seuls le grep
+    rend 74 parce que le dernier outil est `health`, déclaré dans
+    `app/mcp_server.py` ; sur les trois modules il retombe juste. Un grep
+    juste reste fragile (il compte des décorateurs, pas des outils
+    enregistrés, et ne verrait pas un nom en doublon), d'où `list_tools()`.
     """
-    from app.mcp_server import build_server
+    from mcp.server.fastmcp import FastMCP
 
-    tools = asyncio.run(build_server().list_tools())
-    assert len({t.name for t in tools}) == 75
+    from app.mcp_tools_ticker import register
+
+    serveur = FastMCP("test")
+    register(serveur)
+    noms = {t.name for t in asyncio.run(serveur.list_tools())}
+    assert len(noms) == 36
+    assert "ticker_fundamentals_long" in noms
+    assert not [n for n in noms if "ttm" in n.lower()]
 
 
 def test_ticker_fundamentals_long_accepts_a_period_parameter():

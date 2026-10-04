@@ -35,7 +35,7 @@ from app.config import CACHE_TTL
 from app.main import out_of_coverage_handler
 from app.exceptions import OutOfCoverageError
 from app.routes.ticker import router
-from app.services import dcf, valuation, xbrl_facts
+from app.services import dcf, total_return, valuation, xbrl_facts
 from app.services import quality_scores as qs_module
 from app.services.quality_scores import (
     NOT_APPLICABLE,
@@ -1935,3 +1935,231 @@ def test_math_module_is_not_needed_for_nan_handling():
     assert dcf._f("12.5") == 12.5
     assert dcf._f("douze") is None
     assert not math.isnan(dcf._f(1.0))
+
+
+# ---------------------------------------------------------------------------
+# 19. La devise de la CONCLUSION — la garde, et les DEUX refus qui la portent
+#
+# Mesure : `docs/phase0/devise-dcf.md` (M6). Décision : `docs/devise-dcf.md`
+# (D1, D3, D5). Ce lot livre la GARDE, pas la conversion : aucun taux n'est lu,
+# aucune division par cent n'est faite, les refus sont NOMMÉS.
+# ---------------------------------------------------------------------------
+
+
+def _cost_block_with_the_coverage_locks_lifted(symbol: str) -> dict[str, Any]:
+    """Le cost block de `symbol` AVEC les deux verrous de couverture levés.
+
+    C'est tout l'objet de la section. Aujourd'hui SAP est refusé deux fois —
+    ratio ADR inconnu sur les actions, devise divergente sur la
+    capitalisation — et le DCF s'arrête donc faute de WACC. Le jour où le
+    dépôt lèvera le verrou ADR (c'est son but, cf. `non-us-coverage.md` §6),
+    la capitalisation redeviendra disponible et `run_scenario` recevra un
+    `value_per_share` en EUR, un `price` en USD et les divisera.
+
+    Ce helper simule EXACTEMENT cette levée, et rien d'autre : le nombre
+    d'actions est celui DÉPOSÉ dans la fixture (20-F SAP 2025,
+    `AdjustedWeightedAverageShares` = 1 175 000 000, aucun split postérieur au
+    dépôt), la capitalisation est `price × shares`, et le WACC est recalculé
+    par `dcf.wacc` depuis les termes déjà servis. Aucun chiffre inventé.
+    """
+    block = json.loads(json.dumps(cost_block(symbol)))
+    structure = block["capital_structure"]
+    cap = structure["market_value_of_equity"]
+    # Les deux verrous SONT là avant la levée — sinon ce test ne mesure rien.
+    assert cap["reason"] == dcf.REASON_CURRENCY
+    assert cap["shares"]["reason"] == dcf.REASON_ADR
+    assert block["wacc"]["value"] is None
+
+    series = qs_module._Series(fundamentals(symbol))
+    point = series.point("shares_outstanding_diluted", block["fiscal_year"])
+    filed_shares = float(point["value"])
+    cap["shares"] = dcf.term(filed_shares, basis="diluted_weighted_average",
+                             shares_as_filed=filed_shares, filed=point["filed"],
+                             form=point["form"], split_factor_since_filing=1.0)
+    cap["value"] = cap["price"] * filed_shares
+    cap["status"] = "computed"
+    cap["reason"] = None
+    block["wacc"] = {
+        **dcf.wacc(block["cost_of_equity"]["value"], block["cost_of_debt"]["value"],
+                   block["tax_rate"]["value"], cap["value"],
+                   structure["book_value_of_debt"]["value"]),
+        "sensitivity": block["wacc"]["sensitivity"],
+    }
+    return block
+
+
+def test_lifting_the_coverage_lock_does_not_turn_a_refusal_into_a_wrong_number():
+    """LE test du lot. Il doit ROUGIR si quelqu'un retire la garde.
+
+    Chemin RÉEL et complet : devise de cotation (USD) ≠ devise de publication
+    (EUR), WACC **présent**, `price` et `shares` **présents**. Sans garde
+    explicite, `margin_of_safety_pct` serait un `float` — un chiffre faux
+    jusqu'à 15,81 % (écart maximal mesuré entre taux candidats sur un exercice,
+    `docs/phase0/devise-dcf.md` M5.2) — et aucun autre test du dépôt ne
+    casserait.
+
+    `value_per_share` reste SERVI : il est juste, dans la devise de
+    publication. Seule la comparaison au cours est refusée, et elle dit
+    pourquoi.
+    """
+    out = dcf.build_dcf(_cost_block_with_the_coverage_locks_lifted("SAP"),
+                        fundamentals("SAP"))
+
+    # Le verrou est bien levé : le calcul n'est PAS arrêté par un `null` de WACC.
+    assert out["cost_of_capital"]["wacc"]["value"] is not None
+    assert out["reverse_dcf"]["implied_growth"]["value"] is not None
+
+    assert out["currency"] == "EUR"
+    assert out["value_per_share_currency"] == "EUR"
+
+    for name, scenario in out["dcf_fcff"]["scenarios"].items():
+        assert scenario["value_per_share"] is not None, name
+        assert scenario["price"] == 213.66, name
+        assert scenario["value_per_share_currency"] == "EUR", name
+        assert scenario["price_currency"] == "USD", name
+        # La garde : refus NOMMÉ, et pas un `null` obtenu par effet de bord.
+        assert scenario["margin_of_safety_pct"] is None, name
+        assert scenario["margin_of_safety_reason"] == dcf.REASON_CURRENCY, name
+
+
+def test_the_margin_of_safety_is_served_when_the_two_currencies_agree():
+    """Le témoin positif : la garde ne refuse QUE la divergence.
+
+    AAPL cote et publie en USD, et la marge de sécurité est servie sans
+    raison. Sans ce témoin, une garde qui refuserait tout passerait le test
+    précédent.
+    """
+    out = dcf_block("AAPL")
+    assert out["value_per_share_currency"] == "USD"
+    for name, scenario in out["dcf_fcff"]["scenarios"].items():
+        assert scenario["value_per_share_currency"] == "USD", name
+        assert scenario["price_currency"] == "USD", name
+        assert isinstance(scenario["margin_of_safety_pct"], float), name
+        assert scenario["margin_of_safety_reason"] is None, name
+
+
+def test_a_minor_unit_and_a_real_exchange_rate_are_TWO_distinct_refusals():
+    """La distinction qui porte ce lot, et elle est MESURÉE.
+
+    Sur le panel de 91 symboles de `docs/phase0/devise-dcf.md` (M1),
+    **13 divergences sont des sous-unités** (`GBp`/`GBX` → `GBP`, `ZAc` →
+    `ZAR`, `ILA` → `ILS` : un facteur **100**, constant et connu) et **34 sont
+    de vrais écarts de change** (un taux daté et sourcé est requis). Les deux
+    ne se réparent pas pareil, donc ils ne se nomment pas pareil : confondre
+    un facteur de sous-unité avec un change est exactement la faute chiffrée
+    par `docs/pence-total-return.md` (+50,8 % de rendement servi au lieu de
+    +112,2 %).
+    """
+    assert dcf.REASON_MINOR_UNIT != dcf.REASON_CURRENCY
+
+    # Même devise : aucune garde.
+    assert dcf.currency_refusal("USD", "USD") is None
+    assert dcf.currency_refusal("EUR", "EUR") is None
+
+    # Sous-unité de LA devise de publication : un facteur 100, pas un taux.
+    for minor, parent in total_return.MINOR_UNIT_PARENT.items():
+        assert dcf.currency_refusal(minor, parent) == dcf.REASON_MINOR_UNIT, minor
+
+    # Vrai écart de change : un taux daté est requis.
+    assert dcf.currency_refusal("USD", "EUR") == dcf.REASON_CURRENCY
+    assert dcf.currency_refusal("EUR", "USD") == dcf.REASON_CURRENCY
+    # Une sous-unité d'une AUTRE devise est un change (plus une division par
+    # cent) : le refus qui compte est celui du taux manquant.
+    assert dcf.currency_refusal("GBp", "USD") == dcf.REASON_CURRENCY
+    # Devise inconnue d'un côté : la comparaison n'est pas démontrée licite.
+    assert dcf.currency_refusal(None, "EUR") == dcf.REASON_CURRENCY
+    assert dcf.currency_refusal("USD", None) == dcf.REASON_CURRENCY
+    # La casse est signifiante, comme dans `total_return` : `GBP` est la livre.
+    assert dcf.currency_refusal("GBP", "GBP") is None
+
+
+def test_the_minor_unit_table_is_IMPORTED_and_never_recopied():
+    """Une seule table pour un seul fait.
+
+    `MINOR_UNIT_PARENT` vit dans `total_return.py`, à côté de l'ensemble des
+    sous-unités, et son commentaire le dit : deux tables du même fait
+    divergeraient au premier ajout. `dcf` l'importe donc — identité d'objet,
+    pas égalité de contenu, parce qu'une copie égale aujourd'hui serait
+    inégale demain.
+    """
+    assert dcf.MINOR_UNIT_PARENT is total_return.MINOR_UNIT_PARENT
+
+
+def test_a_minor_unit_quote_names_its_own_refusal_through_run_scenario():
+    """La raison de sous-unité traverse réellement `run_scenario`.
+
+    Aucune fixture du dépôt ne publie en `GBP` — le périmètre DCF est
+    américain (`_require_us_coverage`) — donc la garde est épinglée sur la
+    fonction elle-même, avec des hypothèses complètes et un cours positif.
+    """
+    assumptions = {
+        "base_revenue": 1_000.0,
+        "revenue_growth": 0.05,
+        "margin_after_tax": 0.20,
+        "da_pct_of_revenue": 0.05,
+        "capex_pct_of_revenue": 0.04,
+        "terminal_growth": 0.02,
+        "flow_definition": dcf.FLOW_EXCLUDING_WC,
+    }
+    served = dcf.run_scenario(assumptions, 10, 0.09, 0.0, 100.0, 50.0,
+                              value_currency="GBP", price_currency="GBp")
+    assert served["value_per_share"] is not None
+    assert served["value"] == served["value_per_share"]
+    assert served["margin_of_safety_pct"] is None
+    assert served["margin_of_safety_reason"] == dcf.REASON_MINOR_UNIT
+    assert served["value_per_share_currency"] == "GBP"
+    assert served["price_currency"] == "GBp"
+
+    # Et AUCUNE conversion n'est faite : la valeur par action est inchangée,
+    # ni divisée ni multipliée par cent (D3 — ce lot livre la garde).
+    same = dcf.run_scenario(assumptions, 10, 0.09, 0.0, 100.0, 50.0,
+                            value_currency="GBP", price_currency="GBP")
+    assert same["value_per_share"] == served["value_per_share"]
+    assert same["margin_of_safety_reason"] is None
+    assert same["margin_of_safety_pct"] is not None
+
+
+def test_both_callers_of_run_scenario_pass_the_two_currencies():
+    """Un seul des deux appelants corrigé serait pire que rien.
+
+    `run_scenario` est appelé à DEUX endroits — la grille de sensibilité et le
+    DCF direct. Les deux devises sont donc des paramètres **nommés et
+    obligatoires** : un appelant qui les oublierait lèverait `TypeError` au
+    lieu de retomber en silence sur « les devises concordent ».
+    """
+    import inspect
+
+    for fn in (dcf.run_scenario, dcf.sensitivity_grid):
+        params = inspect.signature(fn).parameters
+        for name in ("value_currency", "price_currency"):
+            assert name in params, (fn.__name__, name)
+            assert params[name].kind is inspect.Parameter.KEYWORD_ONLY, name
+            assert params[name].default is inspect.Parameter.empty, name
+
+    with pytest.raises(TypeError):
+        dcf.run_scenario({}, 10, 0.09, 0.0, 100.0, 50.0)
+
+    # La grille hérite de la même garde : ses cellules refusent aussi.
+    out = dcf.build_dcf(_cost_block_with_the_coverage_locks_lifted("SAP"),
+                        fundamentals("SAP"))
+    cells = out["reverse_dcf"]["sensitivity"]["cells"]
+    assert any(cell["value_per_share"] is not None for cell in cells)
+
+
+def test_the_conclusion_currency_survives_the_base_filter_of_build_dcf():
+    """Le piège de ce champ : le filtre `base` ne recopie que des clés NOMMÉES.
+
+    Un champ de devise absent de cette liste ne serait jamais servi par
+    `/dcf`, en silence — et une valeur par action sans sa devise est
+    inutilisable, exactement la classe de défaut de « la capitalisation servie
+    sans unité », déjà payée deux fois dans ce dépôt.
+    """
+    block = cost_block("SAP")
+    assert block["value_per_share_currency"] == "EUR"
+    # Servi sur le payload COMPLET…
+    assert dcf_block("AAPL")["value_per_share_currency"] == "USD"
+    # … et sur chacun des chemins de refus précoce de `build_dcf`.
+    assert dcf_block("JPM")["value_per_share_currency"] is not None
+    no_year = dcf.build_dcf({**block, "fiscal_year": None}, fundamentals("SAP"))
+    assert no_year["reason"] == "no_fiscal_year_with_net_income"
+    assert no_year["value_per_share_currency"] == "EUR"

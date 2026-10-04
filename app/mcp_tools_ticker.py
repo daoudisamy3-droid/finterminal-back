@@ -1256,6 +1256,19 @@ def register(server: FastMCP) -> None:
         fabrique dans `assumption_rules`. `margin_of_safety_pct` est l'écart
         ARITHMÉTIQUE entre la valeur du modèle et le cours, rien d'autre.
 
+        LA DEVISE DE LA CONCLUSION EST SERVIE, ET ELLE N'EST PAS CELLE DU
+        COURS. `value_per_share_currency` dit en quelle devise le modèle
+        conclut — celle de PUBLICATION des comptes — et `price_currency` celle
+        de COTATION. Quand elles diffèrent, `margin_of_safety_pct` est `null`
+        et `margin_of_safety_reason` dit laquelle des deux réparations manque,
+        et elles ne sont pas la même : un taux de change DATÉ
+        (`quote_currency_differs_from_presentation_currency`), ou une simple
+        division par cent quand la cotation est une sous-unité de la devise
+        des comptes — les pence, par exemple
+        (`quote_currency_is_a_minor_unit_of_presentation_currency`). Aucune
+        conversion n'est faite : le refus est NOMMÉ, jamais comblé. La valeur
+        par action, elle, reste servie — elle est juste, dans sa devise.
+
         NE JAMAIS CITER UNE VALEUR SANS SA SENSIBILITÉ. `sensitivity.cells`
         sert une grille de 9 cellules : ±1 point de prime de risque × ±1 point
         de croissance perpétuelle, chacune avec son WACC, sa croissance

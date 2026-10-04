@@ -90,6 +90,11 @@ from app.services.quality_scores import (
     UNDEFINED,
     resolve_current_debt,
 )
+# La table sous-unité → unité principale est IMPORTÉE, jamais recopiée : son
+# propre commentaire dit pourquoi (deux tables du même fait divergeraient au
+# premier ajout). `total_return` est du stdlib pur, donc cet import ne casse
+# pas la règle « aucun réseau, aucun cache » de ce module.
+from app.services.total_return import MINOR_UNIT_PARENT
 
 logger = logging.getLogger(__name__)
 
@@ -112,7 +117,19 @@ logger = logging.getLogger(__name__)
 # signalé que le désaccord des commentaires : sans ce désaccord, la fusion
 # passait propre en servant DEUX formes distinctes sous un seul nom de version.
 # Un numéro de forme n'est pas un compteur local à une branche.
-DCF_SHAPE_VERSION = "v3"
+#
+# `v4` : la devise de la CONCLUSION entre dans l'en-tête
+# (`value_per_share_currency`) et chaque scénario porte désormais
+# `value_per_share_currency`, `price_currency` et `margin_of_safety_reason` —
+# la garde de devise de `docs/devise-dcf.md` D3. La forme change ET le contenu
+# change (un `margin_of_safety_pct` qui était un nombre sur un émetteur à
+# devise divergente devient `null` avec sa raison), donc le bump n'est pas
+# optionnel : sans lui, un payload déjà chaud servirait pendant les 15 minutes
+# du TTL une valeur par action SANS sa devise, indistinguable d'un payload à
+# jour. Même raisonnement que `v3`, et même rappel : un numéro de forme n'est
+# pas un compteur local à une branche — si une autre branche a déjà pris `v4`,
+# c'est `v5` ici, pas une fusion silencieuse de deux formes sous un seul nom.
+DCF_SHAPE_VERSION = "v4"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
@@ -354,6 +371,16 @@ REASON_NO_TAX = "tax_rate_undefined_non_positive_pretax_income"
 REASON_NO_SHARES = "share_count_unavailable"
 REASON_NO_PRICE = "price_unavailable"
 REASON_CURRENCY = "quote_currency_differs_from_presentation_currency"
+# Le facteur de sous-unité N'EST PAS un taux de change, et les deux refus sont
+# donc DISTINCTS. Mesuré sur le panel de 91 symboles de
+# `docs/phase0/devise-dcf.md` (M1) : 13 divergences sont des sous-unités
+# (`GBp`/`GBX` → `GBP`, `ZAc` → `ZAR`, `ILA` → `ILS`), 34 sont de vrais écarts
+# de change. Elles ne se réparent pas pareil — un facteur 100 constant et connu
+# d'un côté, un taux DATÉ et SOURCÉ de l'autre — donc un appelant doit pouvoir
+# les distinguer. Les confondre est la faute chiffrée par
+# `docs/pence-total-return.md` : +50,8 % de rendement total servi au lieu de
+# +112,2 %.
+REASON_MINOR_UNIT = "quote_currency_is_a_minor_unit_of_presentation_currency"
 REASON_ADR = "foreign_private_issuer_adr_ratio_unknown"
 REASON_NEGATIVE_FCFF = "non_positive_base_free_cash_flow"
 REASON_G_OVER_WACC = "terminal_growth_at_or_above_wacc"
@@ -1253,6 +1280,45 @@ def scenario_assumptions(
     }
 
 
+def currency_refusal(
+    price_currency: str | None, value_currency: str | None
+) -> str | None:
+    """Nom du refus de la comparaison valeur ↔ cours, ou `None` si elle est licite.
+
+    `value_currency` est la devise de PUBLICATION des comptes (celle de la
+    valeur par action), `price_currency` celle de COTATION. La marge de
+    sécurité les divise : si elles diffèrent, le quotient n'a pas d'unité.
+
+    **Deux refus distincts, et ce n'est pas un détail de nommage** :
+
+    - `REASON_MINOR_UNIT` quand la cotation est une SOUS-UNITÉ de la devise de
+      publication (`GBp` contre `GBP`) : il manque une division par cent,
+      facteur constant et connu, aucun taux ni aucune date ;
+    - `REASON_CURRENCY` dans tous les autres cas de divergence : il manque un
+      taux de change DATÉ et SOURCÉ (cf. `docs/devise-dcf.md` D1 — taux moyen
+      de l'exercice pour les flux, taux de clôture pour les positions, taux du
+      jour pour un cours).
+
+    Une sous-unité d'une AUTRE devise (`GBp` contre `USD`) rend
+    `REASON_CURRENCY` : il y faut les deux opérations, et celle qui bloque est
+    le taux. Une devise inconnue d'un côté rend aussi `REASON_CURRENCY` — la
+    licéité de la comparaison n'est alors pas démontrée, et c'est déjà la
+    lecture de `capital_structure`.
+
+    **Aucune conversion n'est faite ici.** Ce module nomme le refus ; il ne
+    divise pas par cent et ne lit aucun taux (`docs/devise-dcf.md` D3 : ce lot
+    livre la garde, parce qu'aucun émetteur ne serait débloqué par une
+    conversion tant que le ratio ADR est inconnu).
+    """
+    if price_currency is None or value_currency is None:
+        return REASON_CURRENCY
+    if price_currency == value_currency:
+        return None
+    if MINOR_UNIT_PARENT.get(price_currency) == value_currency:
+        return REASON_MINOR_UNIT
+    return REASON_CURRENCY
+
+
 def run_scenario(
     assumptions: dict[str, Any],
     horizon: int,
@@ -1260,6 +1326,9 @@ def run_scenario(
     net_debt: float | None,
     shares: float | None,
     price: float | None,
+    *,
+    value_currency: str | None,
+    price_currency: str | None,
 ) -> dict[str, Any]:
     """Valeur d'entreprise, valeur des fonds propres, valeur par action.
 
@@ -1268,7 +1337,36 @@ def run_scenario(
     si `flow_definition` le demande. La valeur des fonds propres retranche la
     dette NETTE (dette financière − trésorerie), et la valeur par action la
     divise par les actions diluées ramenées dans la base d'aujourd'hui.
+
+    **Les DEUX devises sont des paramètres obligatoires**, et pas par
+    coquetterie : `value_per_share` sort en devise de PUBLICATION et `price`
+    arrive en devise de COTATION. Les diviser sans vérifier qu'elles
+    concordent rendrait un `margin_of_safety_pct` sans unité — jusqu'à 15,81 %
+    d'écart mesuré entre taux candidats sur un exercice
+    (`docs/phase0/devise-dcf.md` M5.2). Le refus du dépôt était INDIRECT :
+    devise divergente → capitalisation `undefined` → WACC `null` → tout
+    `null`, alors que `price` et `shares` sont remplis MÊME SUR CE REFUS
+    (`capital_structure`, dict `cap_extra`). Qui lèvera le verrou du ratio ADR
+    aurait donc obtenu un chiffre faux ; la garde est ici, nommée, et ne
+    dépend plus d'aucun effet de bord.
+
+    `value_per_share` reste SERVI dans tous les cas : il est juste, dans sa
+    devise, et cette devise est maintenant dite (`value_per_share_currency`).
+    Seule la comparaison au cours est refusée, avec sa raison
+    (`margin_of_safety_reason` — cf. `currency_refusal` pour la disjonction
+    sous-unité / change).
+
+    `margin_of_safety_reason` ne nomme que ce qui est PROPRE à la marge de
+    sécurité : la devise, puis l'absence de cours. Quand le scénario entier
+    manque d'un ingrédient (pas de WACC, pas d'actions), ce sont `status`,
+    `reason` et `missing_inputs` du scénario qui le disent, et ce champ reste
+    `None`.
     """
+    # La devise se tranche AVANT tout calcul : c'est une propriété des unités,
+    # pas du résultat, et elle vaut donc même sur les chemins de refus.
+    mos_reason = currency_refusal(price_currency, value_currency)
+    if mos_reason is None and (price is None or price <= 0):
+        mos_reason = REASON_NO_PRICE
     revenue = assumptions.get("base_revenue")
     growth = assumptions.get("revenue_growth")
     margin_after_tax = assumptions.get("margin_after_tax")
@@ -1295,8 +1393,15 @@ def run_scenario(
         "enterprise_value": None,
         "equity_value": None,
         "value_per_share": None,
+        # La valeur par action NOMME sa devise, et le cours la sienne. Une
+        # valeur par action sans son unité est inutilisable — c'est la classe
+        # de défaut de « la capitalisation servie sans unité », déjà payée deux
+        # fois dans ce dépôt.
+        "value_per_share_currency": value_currency,
         "price": price,
+        "price_currency": price_currency,
         "margin_of_safety_pct": None,
+        "margin_of_safety_reason": mos_reason,
         "base_free_cash_flow": None,
     }
     if missing:
@@ -1319,7 +1424,9 @@ def run_scenario(
         return term(None, reason=REASON_NO_SHARES, missing_inputs=[], **filled)
     per_share = equity / shares
     filled["value_per_share"] = per_share
-    if price is not None and price > 0:
+    # LA GARDE. `per_share` est en devise de PUBLICATION, `price` en devise de
+    # COTATION : sans `mos_reason is None`, ce quotient n'aurait pas d'unité.
+    if mos_reason is None:
         filled["margin_of_safety_pct"] = (per_share / price - 1.0) * 100.0
     return term(per_share, missing_inputs=[], **filled)
 
@@ -1346,6 +1453,8 @@ def sensitivity_grid(
     net_debt: float | None,
     shares: float | None,
     price: float | None,
+    value_currency: str | None,
+    price_currency: str | None,
 ) -> dict[str, Any]:
     """Grille 3×3 : ±1 point de prime de risque × ±1 point de croissance perpétuelle.
 
@@ -1373,6 +1482,7 @@ def sensitivity_grid(
                 per_share = run_scenario(
                     {**central_assumptions, "terminal_growth": g_term},
                     horizon, w, net_debt, shares, price,
+                    value_currency=value_currency, price_currency=price_currency,
                 )["value"]
             cells.append({
                 "equity_risk_premium_delta_pp": round(d_erp * 100, 6),
@@ -1564,6 +1674,15 @@ def build_cost_of_capital(
         "cik_source": fundamentals.get("cik_source"),
         "taxonomy": fundamentals.get("taxonomy"),
         "currency": currency,
+        # La devise dans laquelle le DCF CONCLUT. C'est la devise de
+        # PUBLICATION des comptes, parce que la valeur par action descend du
+        # FCFF, et le dire explicitement n'est pas une redite de `currency` :
+        # l'en-tête portait jusqu'ici UN seul champ de devise, et rien ne
+        # disait que la conclusion n'était pas dans la devise du COURS auquel
+        # elle est comparée (`capital_structure.market_value_of_equity`
+        # .quote_currency). Une valeur par action sans son unité est
+        # inutilisable — cf. `docs/devise-dcf.md` D3.
+        "value_per_share_currency": currency,
         "balance_sheet": "classified" if classified else "unclassified",
         "fiscal_year": year,
         "fiscal_period_end": period_end_of(series.concepts, year) if year else None,
@@ -1762,11 +1881,15 @@ def build_dcf(
     """
     fundamentals = fundamentals or {}
     series = qs._Series(fundamentals)
+    # Filtre par clés NOMMÉMENT listées : un champ absent de cette liste ne
+    # serait JAMAIS servi par `/dcf`, en silence. C'est le piège qui guette
+    # `value_per_share_currency` — la devise de la conclusion, qui doit
+    # voyager jusqu'au payload y compris sur les chemins de refus précoce.
     base = {k: v for k, v in cost_block.items()
             if k in ("symbol", "entity_name", "cik", "cik_source", "taxonomy",
-                     "currency", "balance_sheet", "fiscal_year",
-                     "fiscal_period_end", "shape_version", "notice",
-                     "definitions_doc")}
+                     "currency", "value_per_share_currency", "balance_sheet",
+                     "fiscal_year", "fiscal_period_end", "shape_version",
+                     "notice", "definitions_doc")}
 
     # La DÉFINITION demandée survit au refus. `params` complet n'a pas de sens
     # ici — il n'y a ni horizon retenu ni scénario — mais le nom de la
@@ -1813,6 +1936,11 @@ def build_dcf(
     net_debt = (structure.get("net_debt") or {}).get("value")
     shares = ((structure.get("market_value_of_equity") or {}).get("shares") or {}).get("value")
     price = (structure.get("market_value_of_equity") or {}).get("price")
+    # Les DEUX devises de la conclusion, relues là où elles sont déjà servies
+    # (`cap_extra`). Elles descendent jusqu'à `run_scenario`, qui les EXIGE :
+    # le refus ne dépend plus de l'absence accidentelle de WACC.
+    price_currency = (structure.get("market_value_of_equity") or {}).get("quote_currency")
+    value_currency = cost_block.get("currency")
 
     fcff = free_cash_flow_to_firm(
         series, year, tax_rate, include_working_capital=include_working_capital
@@ -1863,7 +1991,9 @@ def build_dcf(
         )
         block["tax_rate_applied"] = tax_rate
     scenarios = {
-        name: run_scenario(block, horizon_years, w, net_debt, shares, price)
+        name: run_scenario(block, horizon_years, w, net_debt, shares, price,
+                           value_currency=value_currency,
+                           price_currency=price_currency)
         for name, block in assumptions.items()
     }
     for name, block in assumptions.items():
@@ -1885,6 +2015,8 @@ def build_dcf(
         net_debt=net_debt,
         shares=shares,
         price=price,
+        value_currency=value_currency,
+        price_currency=price_currency,
     )
 
     return {

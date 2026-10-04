@@ -54,8 +54,11 @@ MINOR_UNIT_CURRENCIES: frozenset[str] = frozenset({"GBp", "GBX", "ZAc", "ILA"})
 #: l'ensemble des sous-unités, et pas dans chacun des modules qui en ont
 #: besoin : deux tables du même fait divergeraient au premier ajout, et c'est
 #: exactement le piège que `MINOR_UNIT_CURRENCIES` évite déjà pour la liste.
-#: `yf_fundamentals` (qui NOMME la relation de devise) et `currency` (qui
-#: CONVERTIT) l'importent tous deux.
+#: `yf_fundamentals` (qui NOMME la relation de devise) et `dcf` (qui NOMME le
+#: refus de la marge de sécurité, cf. `dcf.currency_refusal`) l'importent déjà.
+#: Le module qui CONVERTIRA un jour — `app/services/currency.py`, **à venir,
+#: il n'existe pas sur le disque** — l'importera aussi ; ne pas aller le
+#: chercher aujourd'hui (constat du 2026-10-04, `docs/devise-dcf.md` D5).
 MINOR_UNIT_PARENT: dict[str, str] = {
     "GBp": "GBP",
     "GBX": "GBP",

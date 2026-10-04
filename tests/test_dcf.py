@@ -22,6 +22,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -34,7 +35,8 @@ from app.config import CACHE_TTL
 from app.main import out_of_coverage_handler
 from app.exceptions import OutOfCoverageError
 from app.routes.ticker import router
-from app.services import dcf, valuation, xbrl_facts
+from app.services import dcf, total_return, valuation, xbrl_facts
+from app.services import quality_scores as qs_module
 from app.services.quality_scores import (
     NOT_APPLICABLE,
     TAX_RATE_CAP,
@@ -108,8 +110,35 @@ def cost_block(symbol: str) -> dict[str, Any]:
 
 
 @lru_cache(maxsize=None)
-def dcf_block(symbol: str, horizon: int = 10) -> dict[str, Any]:
-    return dcf.build_dcf(cost_block(symbol), fundamentals(symbol), horizon_years=horizon)
+def dcf_block(symbol: str, horizon: int = 10, include_wc: bool = False) -> dict[str, Any]:
+    return dcf.build_dcf(
+        cost_block(symbol), fundamentals(symbol), horizon_years=horizon,
+        include_working_capital=include_wc,
+    )
+
+
+WC_ONLY_PATHS = {"CAT": "quality/CAT"}
+
+
+@lru_cache(maxsize=None)
+def wc_fundamentals(name: str) -> dict[str, Any]:
+    """Fixtures qui ne servent QUE le ΔBFR — pas de cours, donc pas de payload.
+
+    `CAT` protège une décision de ce chantier-ci : un industriel dont le
+    déplacement du flux est près de SIX fois celui d'Apple (×5,96 mesuré), sur
+    un companyfacts réel. Il n'entre pas dans `PATHS` parce qu'il n'a pas de
+    cotation figée, et qu'une entrée sans cours ferait échouer les tests
+    paramétrés sur le panel.
+
+    **Cette fonction a été morte du 2026-10-04 au jour de ce correctif** : elle
+    lisait `tests/fixtures/CAT.json`, qui n'existe pas, et aucun test ne
+    l'appelait. Une docstring qui affirme protéger une décision sans qu'aucune
+    assertion ne la lise se lit comme une preuve et n'en est pas. Le chemin est
+    corrigé sur la fixture qui existe, et
+    `test_the_caterpillar_displacement_is_five_times_the_apple_one` l'appelle.
+    """
+    facts = json.loads((ROOT / f"{WC_ONLY_PATHS[name]}.json").read_text(encoding="utf-8"))
+    return xbrl_facts.extract_fundamentals(facts)
 
 
 def series(symbol: str, concept: str, year: int) -> float:
@@ -619,22 +648,27 @@ def test_the_wacc_sensitivity_to_the_premium_is_served_on_the_cost_block():
 # ---------------------------------------------------------------------------
 
 
-def test_the_three_working_capital_legs_are_now_served_and_the_reason_changed():
-    """Le test précédent verrouillait l'ABSENCE d'`accounts_payable` et devait
-    casser le jour où le concept entrerait. Il est entré (v7) : la raison
-    servie ne peut plus être « le concept manque », ce serait faux.
+def test_the_working_capital_change_is_now_MEASURED_and_served_by_default():
+    """Troisième écriture de ce test, et chaque réécriture est une mesure.
 
-    Ce qui manque maintenant est d'une autre nature — la mesure sur l'univers
-    qui autorise à faire bouger le flux libre de TOUS les émetteurs — et c'est
-    elle que la nouvelle raison nomme. Le poste reste `null` : une valeur
-    servie sans mesure serait le défaut inverse.
+    La 1re écriture verrouillait l'ABSENCE d'`accounts_payable` dans les
+    concepts et devait casser le jour où il entrerait ; la 2e écriture (la v7
+    d'`xbrl_facts`) verrouillait un
+    poste encore `null` avec une raison d'une autre nature — « la mesure sur
+    l'univers manque ». **Cette mesure est faite.** Le ΔBFR est donc SERVI et
+    chiffré, même quand il n'entre pas dans le flux : un terme qui déplace le
+    flux de −10,5 % en médiane ne peut pas rester `null`.
+
+    Ce qui reste `null` pour le défaut, c'est l'ENTRÉE du terme dans le flux,
+    et `working_capital_reason` dit laquelle des deux absences on regarde.
     """
     for leg in ("accounts_receivable", "inventory", "accounts_payable"):
         assert leg in xbrl_facts.CONCEPTS, leg
     components = dcf_block("AAPL")["free_cash_flow"]["components"]
-    assert components["working_capital_change"] is None
-    assert components["working_capital_status"] == NOT_APPLICABLE
-    assert components["working_capital_reason"] == "working_capital_change_not_in_flow"
+    assert components["working_capital_change"] == 3_899_000_000.0
+    assert components["working_capital_status"] == "computed"
+    assert components["working_capital_in_flow"] is False
+    assert components["working_capital_reason"] == dcf.REASON_WC_NOT_IN_FLOW
     assert "accounts_payable_not_in_concepts" not in json.dumps(dcf_block("AAPL"))
 
 
@@ -650,13 +684,624 @@ def test_the_three_legs_are_readable_by_the_caller_on_a_real_payload():
     assert legs["accounts_payable"] == 69_860_000_000.0
 
 
-def test_the_working_capital_note_says_which_way_the_bias_goes():
-    """Nommer un trou sans dire de quel côté il penche laisse le lecteur
-    croire que l'erreur est symétrique. Elle ne l'est pas."""
+def _cat_working_capital() -> dict[str, Any]:
+    """Le bloc ΔBFR de CAT, par les fonctions SERVIES et non par une copie.
+
+    CAT n'a pas de cotation figée, donc pas de `cost_block`, donc pas de
+    payload : le chemin passe par les mêmes appels que `build_dcf` fait —
+    exercice de référence = dernier exercice avec un résultat net, taux
+    effectif d'`effective_tax_rate`, puis `free_cash_flow_to_firm`.
+    """
+    series = qs_module._Series(wc_fundamentals("CAT"))
+    years = sorted(series.values.get("net_income", {}))
+    year = max(years)
+    tax = dcf.effective_tax_rate(series, year)["value"]
+    flow = dcf.free_cash_flow_to_firm(series, year, tax, include_working_capital=False)
+    return flow["working_capital"]
+
+
+def test_the_caterpillar_displacement_is_five_times_the_apple_one():
+    """La fixture `wc_fundamentals` PROTÈGE enfin quelque chose.
+
+    Du 2026-10-04 au jour de ce correctif, elle lisait `tests/fixtures/CAT.json`
+    — un fichier qui n'existe pas — et **aucun test ne l'appelait**. Sa
+    docstring affirmait protéger une décision de ce chantier. Un commentaire
+    qui affirme protéger quelque chose et ne protège rien est pire qu'un vide :
+    il se lit comme une preuve.
+
+    Le chiffre qu'elle annonçait, lui, était JUSTE : −20,9 %. Vérifié le
+    2026-10-04 sur le companyfacts réel du bulk SEC du 2026-10-03 (CIK 18230)
+    ET sur la fixture réduite — les deux rendent la même valeur à la décimale,
+    donc la fixture n'a pas dérivé de la source.
+
+    C'est l'argument de fond du chantier, sur un seul émetteur : 1 653 M$ de
+    besoin en fonds de roulement consommés en 2025 retirent un cinquième du
+    flux libre. Un terme de cette taille passé sous silence serait un chiffre
+    voisin servi sous le nom d'une mesure.
+    """
+    block = _cat_working_capital()
+    assert block["value"] == 1_653_000_000.0
+    assert block["direction"] == dcf.WC_CONSUMED
+    assert block["bias_when_excluded"] == dcf.WC_BIAS_OVERSTATES
+    assert block["flow_excluding_working_capital_change"] == pytest.approx(
+        7_917_537_821.67923, rel=REL
+    )
+    assert block["flow_including_working_capital_change"] == pytest.approx(
+        6_264_537_821.67923, rel=REL
+    )
+    assert block["displacement_pct"] == pytest.approx(-20.87770260438636, rel=REL)
+    # Le flux reste largement positif : un déplacement d'un cinquième ne change
+    # pas le signe, et la réponse le dit au lieu de le laisser deviner.
+    assert block["flow_sign_changes"] is False
+
+    # Six fois Apple, pas cinq : l'ancienne docstring arrondissait vers le bas.
+    apple = dcf_block("AAPL")["free_cash_flow"]["working_capital"]
+    ratio = abs(block["displacement_pct"]) / abs(apple["displacement_pct"])
+    assert ratio == pytest.approx(5.957769801329239, rel=1e-9)
+
+
+def test_the_bias_direction_is_no_longer_a_SENTENCE_but_a_MEASURE():
+    """La phrase qui décrivait deux cas de figure (« pour une société en
+    croissance… ; pour une société financée par ses fournisseurs… ») n'a plus
+    de raison d'être : on sait maintenant lequel des deux cas on regarde.
+
+    Le sens du biais est donc SERVI PAR ÉMETTEUR — le signe du ΔBFR — et
+    chiffré par `displacement_pct`. Le test vérifie les deux sens sur deux
+    émetteurs réels, parce qu'un seul sens vérifié laisserait passer une
+    inversion de signe.
+    """
+    apple = dcf_block("AAPL")["free_cash_flow"]["working_capital"]
+    assert apple["direction"] == dcf.WC_CONSUMED
+    assert apple["bias_when_excluded"] == dcf.WC_BIAS_OVERSTATES
+    assert apple["displacement_pct"] == pytest.approx(-3.5042815181829168, rel=REL)
+
+    eog = dcf_block("EOG")["free_cash_flow"]["working_capital"]
+    assert eog["value"] == -380_000_000.0
+    assert eog["direction"] == dcf.WC_RELEASED
+    assert eog["bias_when_excluded"] == dcf.WC_BIAS_UNDERSTATES
+    assert eog["displacement_pct"] == pytest.approx(11.363623544223156, rel=REL)
+
+    # CAT, l'industriel : même sens que AAPL, amplitude six fois plus grande.
+    cat = _cat_working_capital()
+    assert cat["bias_when_excluded"] == dcf.WC_BIAS_OVERSTATES
+    assert abs(cat["displacement_pct"]) > 5 * abs(apple["displacement_pct"])
+
+    # La note ne décrit plus un biais hypothétique : elle dit ce qui a été
+    # mesuré et pourquoi le défaut est ce qu'il est.
     note = dcf_block("AAPL")["free_cash_flow"]["note"]
-    assert "accounts_payable" in note
-    assert "SURESTIME" in note
-    assert "SOUS-ESTIME" in note
+    assert "49,8 %" in note and "−10,5 %" in note
+    assert "include_working_capital" in note
+    # Et ces deux chiffres sont ceux de la mesure commitée, pas deux nombres
+    # recopiés : `test_every_working_capital_figure_SERVED_has_its_MEASUREMENT`
+    # vérifie qu'ils sont dans `docs/phase0/working-capital-univers.md`.
+    assert WC_MEASUREMENT_DOC in note
+
+
+# ---------------------------------------------------------------------------
+# 9 bis. Les DEUX définitions de flux : nommées, disjointes, jamais échangées
+#
+# Relecture du lot « fonds de roulement ». Chaque test d'ici garde une exigence
+# qui, cassée, rendrait une réponse PLAUSIBLE et FAUSSE : deux définitions du
+# flux libre sous un seul nom de champ, c'est le nom servi qui tient tout.
+# ---------------------------------------------------------------------------
+
+
+def test_the_flow_definition_is_NAMED_on_every_payload_INCLUDING_the_refusals():
+    """Un flux libre qui change de définition sans se nommer est invisible.
+
+    Le champ `value` de `free_cash_flow` porte deux grandeurs différentes selon
+    `include_working_capital`. Ce qui rend deux réponses comparables n'est donc
+    pas le champ mais `params.flow_definition` — et il doit être servi PARTOUT,
+    y compris quand aucun flux ne l'est : un appelant qui a demandé le ΔBFR et
+    reçoit `not_applicable` doit pouvoir ranger la réponse sous la définition
+    qu'il a demandée, sinon il la rangera sous l'autre.
+    """
+    assert dcf.FLOW_EXCLUDING_WC != dcf.FLOW_INCLUDING_WC
+    for symbol in sorted(PATHS):
+        for include, expected in ((False, dcf.FLOW_EXCLUDING_WC),
+                                  (True, dcf.FLOW_INCLUDING_WC)):
+            params = dcf_block(symbol, 10, include).get("params") or {}
+            assert params.get("flow_definition") == expected, (symbol, include)
+            assert params.get("include_working_capital") is include, (symbol, include)
+    # JPM sort en `not_applicable` et n'a AUCUN flux : c'est exactement le cas
+    # où la définition demandée doit survivre au refus.
+    jpm = dcf_block("JPM", 10, True)
+    assert jpm["status"] == NOT_APPLICABLE
+    assert jpm["free_cash_flow"] is None
+
+
+def test_no_payload_ever_serves_one_definition_under_the_OTHER_s_name():
+    """La faute qu'on empêche : le flux ΔBFR inclus servi sous le nom de la
+    définition qui l'exclut, ou l'inverse.
+
+    Le test ne relit pas une étiquette, il confronte la VALEUR servie à celle
+    des deux flux que le bloc `working_capital` expose côte à côte. Si un
+    chemin de code servait l'un sous le nom de l'autre, l'égalité tomberait.
+    """
+    for symbol in sorted(PATHS):
+        for include in (False, True):
+            fcff = dcf_block(symbol, 10, include)["free_cash_flow"]
+            if fcff is None:
+                continue
+            wc = fcff["working_capital"]
+            if fcff["flow_definition"] == dcf.FLOW_EXCLUDING_WC:
+                assert fcff["value"] == wc["flow_excluding_working_capital_change"]
+                assert wc["in_flow"] is False, symbol
+                assert fcff["components"]["working_capital_in_flow"] is False, symbol
+            else:
+                assert fcff["value"] == wc["flow_including_working_capital_change"]
+                if fcff["value"] is not None:
+                    assert wc["in_flow"] is True, symbol
+                    assert fcff["components"]["working_capital_in_flow"] is True, symbol
+            # La série historique suit la MÊME définition que le flux de base :
+            # un CAGR d'une définition comparé à une croissance implicite de
+            # l'autre serait un écart entre deux grandeurs.
+            assert fcff["history"]["flow_definition"] == fcff["flow_definition"], symbol
+
+
+def test_the_two_working_capital_refusals_are_DISJOINT_and_both_REACHABLE():
+    """Deux absences de nature différente, et les confondre enverrait chercher
+    la panne au mauvais endroit — la leçon du `reason` de FINRA.
+
+    `..._not_in_flow` : la donnée EST là, c'est une décision de défaut.
+    `..._unavailable_for_fiscal_year` : la donnée MANQUE.
+
+    Le test exige les deux moitiés : qu'aucune réponse ne porte les deux
+    raisons à la fois, et que chacune soit réellement atteignable sur le
+    panel — une raison inatteignable est du code mort qui se lit comme une
+    garantie.
+    """
+    assert dcf.REASON_WC_NOT_IN_FLOW != dcf.REASON_WC_UNAVAILABLE
+    seen: set[str] = set()
+    for symbol in sorted(PATHS):
+        for include in (False, True):
+            # Les CHAMPS de raison, et non le payload sérialisé : la note sert
+            # désormais les deux noms de raison en clair pour énoncer leur
+            # précédence, donc un `in json.dumps(...)` les trouverait tous les
+            # deux partout et ne vérifierait plus rien.
+            flow = dcf_block(symbol, 10, include)["free_cash_flow"] or {}
+            hits = {
+                r
+                for r in (
+                    (flow.get("components") or {}).get("working_capital_reason"),
+                    ((flow.get("working_capital") or {}).get("reason")),
+                    flow.get("reason"),
+                )
+                if r in (dcf.REASON_WC_NOT_IN_FLOW, dcf.REASON_WC_UNAVAILABLE)
+            }
+            assert len(hits) <= 1, (symbol, include, sorted(hits))
+            seen |= hits
+    assert seen == {dcf.REASON_WC_NOT_IN_FLOW, dcf.REASON_WC_UNAVAILABLE}
+    # Et le chemin de chacune, nommé : AAPL a ses trois jambes (décision),
+    # SAP n'a pas son stock (donnée).
+    assert dcf_block("AAPL")["free_cash_flow"]["components"][
+        "working_capital_reason"] == dcf.REASON_WC_NOT_IN_FLOW
+    assert dcf_block("SAP")["free_cash_flow"]["components"][
+        "working_capital_reason"] == dcf.REASON_WC_UNAVAILABLE
+
+
+def test_the_data_absence_OUTRANKS_the_flow_decision_in_the_reason():
+    """La PRÉCÉDENCE des deux refus, qui n'était écrite nulle part.
+
+    En `include_working_capital=false`, un émetteur SANS ΔBFR calculable porte
+    `..._unavailable_for_fiscal_year` et **non** `..._not_in_flow` : la donnée
+    absente gagne sur la décision. C'est le bon comportement — la donnée manque
+    réellement, et servir « le défaut l'a exclu » laisserait croire qu'un
+    `include=true` la ferait apparaître.
+
+    Mais la conséquence doit être lisible : un appelant qui teste
+    `reason == ..._not_in_flow` pour détecter « le défaut l'a exclu »
+    n'obtiendra RIEN chez ces émetteurs. SAP est exactement ce cas.
+    """
+    # Le même émetteur, les deux modes, la MÊME raison : c'est la précédence.
+    for include in (False, True):
+        components = dcf_block("SAP", 10, include)["free_cash_flow"]["components"]
+        assert components["working_capital_reason"] == dcf.REASON_WC_UNAVAILABLE
+        assert components["working_capital_in_flow"] is False
+    # Là où la donnée EST présente, le mode décide bien de la raison.
+    assert dcf_block("AAPL", 10, False)["free_cash_flow"]["components"][
+        "working_capital_reason"] == dcf.REASON_WC_NOT_IN_FLOW
+    assert dcf_block("AAPL", 10, True)["free_cash_flow"]["components"][
+        "working_capital_reason"] is None
+    # Et la règle est NOMMÉE dans le texte servi, pas seulement dans ce test.
+    assert dcf.WC_REASON_PRECEDENCE == "data_absence_outranks_flow_decision"
+    note = dcf.WORKING_CAPITAL_NOTE
+    assert dcf.REASON_WC_UNAVAILABLE in note and dcf.REASON_WC_NOT_IN_FLOW in note
+    # Elle est aussi SERVIE comme un champ, pas seulement en prose : un agent
+    # n'a pas à déduire la précédence d'un paragraphe pour la respecter. Et
+    # elle est là dans les deux modes et chez les deux profils d'émetteur.
+    for symbol in ("AAPL", "SAP"):
+        for include in (False, True):
+            block = dcf_block(symbol, 10, include)["free_cash_flow"]["working_capital"]
+            assert block["reason_precedence"] == dcf.WC_REASON_PRECEDENCE
+
+
+def test_the_working_capital_flag_defaults_to_FALSE_at_the_THREE_levels():
+    """Un défaut qui ne serait faux qu'à deux niveaux sur trois laisserait un
+    appelant recevoir une AUTRE définition du flux sans l'avoir demandée.
+
+    Les trois niveaux sont lus là où ils sont déclarés — signature de service,
+    `Query` de la route, schéma de l'outil MCP — puis le défaut EFFECTIF est
+    vérifié de bout en bout sur la route.
+    """
+    import inspect
+
+    from app.routes import ticker as ticker_routes
+
+    assert inspect.signature(dcf.build_dcf).parameters[
+        "include_working_capital"].default is False
+    assert inspect.signature(valuation.get_dcf).parameters[
+        "include_working_capital"].default is False
+    query = inspect.signature(
+        ticker_routes.get_discounted_cash_flow
+    ).parameters["include_working_capital"].default
+    assert query.default is False
+
+    # Défaut EFFECTIF de la route : sans le paramètre, la définition servie est
+    # celle qui EXCLUT le ΔBFR.
+    with _client() as client:
+        body = client.get("/api/v1/ticker/AAPL/dcf").json()["data"]
+        assert body["params"]["include_working_capital"] is False
+        assert body["params"]["flow_definition"] == dcf.FLOW_EXCLUDING_WC
+        asked = client.get(
+            "/api/v1/ticker/AAPL/dcf?include_working_capital=true"
+        ).json()["data"]
+        assert asked["params"]["flow_definition"] == dcf.FLOW_INCLUDING_WC
+        assert asked["free_cash_flow"]["value"] != body["free_cash_flow"]["value"]
+
+
+def test_the_mcp_tool_cannot_include_the_working_capital_without_being_asked():
+    """L'outil MCP suit la convention du module : chaque paramètre absent vaut
+    `None` et n'est PAS relayé, donc le défaut servi est celui de la route.
+
+    Ce qui est épinglé ici est l'effet, pas la lettre : le schéma ne déclare
+    aucun défaut vrai, et le paramètre n'est pas obligatoire. Un jour où
+    quelqu'un écrirait `include_working_capital: bool = True`, ce test tombe.
+    """
+    from mcp.server.fastmcp import FastMCP
+
+    from app.mcp_tools_ticker import register
+
+    server = FastMCP("test")
+    register(server)
+    tool = next(t for t in run(server.list_tools()) if t.name == "ticker_dcf")
+    prop = tool.inputSchema["properties"]["include_working_capital"]
+    assert prop.get("default") in (None, False), prop
+    assert "include_working_capital" not in (tool.inputSchema.get("required") or [])
+    # La FORMULATION comptait : la description annonçait « défaut `false` »
+    # alors que le défaut DÉCLARÉ par l'outil est « non précisé ». La signature
+    # reste `bool | None = None` — c'est la convention `if v is not None` des
+    # sept autres paramètres du même outil, et la changer pour `bool = False`
+    # relaierait un `false` explicite là où l'outil n'en relaie aucun. C'est
+    # donc le texte qui a été corrigé, pas la signature.
+    description = tool.description or ""
+    assert "défaut `false`" not in description
+    assert "non précisé" in description
+    assert "le service applique SON défaut, qui est `false`" in description
+
+
+def test_the_working_capital_flag_and_its_assumption_are_IN_THE_CACHE_KEY():
+    """Le point le plus dangereux du lot.
+
+    Deux appels qui ne diffèrent que par `include_working_capital` servent deux
+    grandeurs DIFFÉRENTES sous le même nom de champ. Hors clé de cache, le
+    second serait resservi au premier pendant les 15 minutes du TTL. Même
+    faute pour `working_capital_pct_of_revenue` : une hypothèse hors clé est
+    une réponse qui ne correspond pas à ce qu'on a demandé.
+    """
+    from datetime import date
+
+    day = date(2026, 9, 17)
+    base = valuation.build_cache_key(
+        "dcf", "AAPL", day, {"h": 10, "iwc": None, "wc": None})
+    flagged = valuation.build_cache_key(
+        "dcf", "AAPL", day, {"h": 10, "iwc": True, "wc": None})
+    assumed = valuation.build_cache_key(
+        "dcf", "AAPL", day, {"h": 10, "iwc": None, "wc": 0.01})
+    assert len({base, flagged, assumed}) == 3
+
+    # Et de bout en bout : un cache qui MÉMORISE, deux appels qui ne diffèrent
+    # que par le drapeau. `FakeCache` ne sert jamais rien — il ne pourrait pas
+    # attraper un resservi.
+    class _RecordingCache:
+        enabled = True
+
+        def __init__(self) -> None:
+            self.store: dict[str, Any] = {}
+
+        async def get(self, key: str) -> Any:
+            return self.store.get(key)
+
+        async def set(self, key: str, value: Any, ttl: int) -> None:
+            self.store[key] = value
+
+        async def delete(self, key: str) -> None:
+            self.store.pop(key, None)
+
+        build_key = staticmethod(FakeCache.build_key)
+
+    edgar = _FakeEdgar(fundamentals("AAPL"))
+    edgar.cache = _RecordingCache()
+    kwargs = dict(edgar=edgar, yfsvc=_FakeYFinance(), risk=_FakeRisk(), fred=_FakeFred())
+    excluded = run(valuation.get_dcf("AAPL", **kwargs))
+    included = run(valuation.get_dcf("AAPL", include_working_capital=True, **kwargs))
+    assert excluded["params"]["flow_definition"] == dcf.FLOW_EXCLUDING_WC
+    assert included["params"]["flow_definition"] == dcf.FLOW_INCLUDING_WC
+    assert included["free_cash_flow"]["value"] != excluded["free_cash_flow"]["value"]
+    assert len(edgar.cache.store) == 2, sorted(edgar.cache.store)
+    # Le cache sert bien quelque chose : le même appel repasse par lui.
+    again = run(valuation.get_dcf("AAPL", include_working_capital=True, **kwargs))
+    assert again is included or again == included
+    assert len(edgar.cache.store) == 2
+    # Et l'hypothèse de ΔBFR aussi, sinon deux scénarios se serviraient l'un
+    # pour l'autre.
+    run(valuation.get_dcf("AAPL", include_working_capital=True,
+                          working_capital_pct_of_revenue=0.01, **kwargs))
+    assert len(edgar.cache.store) == 3, sorted(edgar.cache.store)
+
+
+def test_a_year_without_a_working_capital_change_gets_a_NULL_flow_never_the_other_definition():
+    """La garde anti-faux-vert du lot.
+
+    Le ΔBFR demandé et introuvable sur l'exercice : le flux reste `null` et la
+    raison le dit. Retomber en silence sur la définition qui l'exclut servirait
+    un chiffre juste sous le nom d'une définition qu'il n'a pas — exactement le
+    chiffre plausible que ce module refuse. La preuve que le retour silencieux
+    était POSSIBLE : l'autre valeur est servie à côté, non nulle.
+    """
+    sap = dcf_block("SAP", 10, True)["free_cash_flow"]
+    assert sap["flow_definition"] == dcf.FLOW_INCLUDING_WC
+    assert sap["value"] is None
+    assert sap["status"] == valuation.MISSING_INPUTS
+    assert sap["reason"] == dcf.REASON_WC_UNAVAILABLE
+    assert sap["working_capital"]["missing_inputs"] == ["inventory[2025]", "inventory[2024]"]
+    fallback = sap["working_capital"]["flow_excluding_working_capital_change"]
+    assert fallback == pytest.approx(7_432_189_094.449854, rel=REL)
+    assert dcf_block("SAP", 10, False)["free_cash_flow"]["value"] == \
+        pytest.approx(fallback, rel=REL)
+    # Le DCF inversé en aval lit `base_free_cash_flow` : il doit être `null`
+    # lui aussi, pas la valeur de l'autre définition.
+    reverse = dcf_block("SAP", 10, True)["reverse_dcf"]
+    assert reverse["base_free_cash_flow"] is None
+    assert reverse["base_flow_definition"] == dcf.FLOW_INCLUDING_WC
+
+    # Même garde SUR LA SÉRIE : AAPL ne tague aucune des trois jambes en 2007,
+    # donc 2008 n'a pas de ΔBFR. Son flux ΔBFR inclus est `null`, alors que le
+    # flux de l'autre définition existe et vaut 6,43 Md$.
+    excluding = dcf_block("AAPL", 10, False)["free_cash_flow"]["history"]["free_cash_flow"]
+    including = dcf_block("AAPL", 10, True)["free_cash_flow"]["history"]["free_cash_flow"]
+    assert excluding["2008"] == pytest.approx(6_432_155_105.51575, rel=REL)
+    assert including["2008"] is None
+    assert including["2009"] == pytest.approx(8_693_385_725.802198, rel=REL)
+
+
+def test_the_working_capital_coverage_matches_the_DATA_and_not_an_assumption():
+    """`working_capital_coverage` dit quels exercices ont un ΔBFR.
+
+    Le test ne relit pas la liste servie, il la RECALCULE depuis les trois
+    jambes de la fixture : une couverture servie par hypothèse (« les dix
+    derniers exercices », « tous ceux qui ont un chiffre d'affaires ») se lirait
+    exactement pareil et serait fausse.
+    """
+    from app.services import quality_scores as qs
+
+    history = dcf_block("AAPL")["free_cash_flow"]["history"]
+    coverage = history["working_capital_coverage"]
+    series_aapl = qs._Series(fundamentals("AAPL"))
+    years = sorted(int(y) for y in history["revenues"])
+
+    def computable(year: int) -> bool:
+        return all(
+            series_aapl.value(leg, y) is not None
+            for leg in dcf.WC_LEGS
+            for y in (year, year - 1)
+        )
+
+    available, missing = dcf.WC_YEARS_KEY, dcf.WC_YEARS_MISSING_KEY
+    assert coverage["years_total"] == len(years)
+    assert coverage[available] == [y for y in years if computable(y)]
+    assert coverage[missing] == [y for y in years if not computable(y)]
+    assert not set(coverage[available]) & set(coverage[missing])
+    assert len(coverage[available]) + len(coverage[missing]) == len(years)
+    # Mesuré sur la fixture : aucune des trois jambes n'est taguée en 2007,
+    # donc 2007 ET 2008 sortent — un ΔBFR se prend sur DEUX exercices.
+    assert coverage[missing] == [2007, 2008]
+    assert all(series_aapl.value(leg, 2007) is None for leg in dcf.WC_LEGS)
+    assert coverage[available] == list(range(2009, 2026))
+
+    # EOG : la chaîne 5 ans tient, la chaîne 10 ans NON, et la réponse le dit
+    # au lieu de servir un CAGR dont une borne change de définition.
+    eog = dcf_block("EOG")["free_cash_flow"]["history"]["working_capital_coverage"]
+    assert eog["chain"]["complete_3y"] is True
+    assert eog["chain"]["complete_5y"] is True
+    assert eog["chain"]["complete_10y"] is False
+    assert eog[available] == list(range(2017, 2026))
+    assert set(eog["chain"]) == {f"complete_{h}y" for h in dcf.HISTORY_HORIZONS_YEARS}
+
+
+def test_the_two_years_available_counters_no_longer_share_a_NAME():
+    """Collision de nom corrigée avant la mise en production du bloc neuf.
+
+    `free_cash_flow.history.years_available` compte les exercices avec un
+    chiffre d'affaires. Le bloc `working_capital_coverage`, deux niveaux plus
+    bas, comptait les exercices avec un ΔBFR — sous le MÊME nom. Deux noms
+    identiques pour deux grandeurs différentes à deux niveaux voisins est un
+    contrat qu'on ne peut plus corriger une fois servi ; celui-ci n'était pas
+    encore en production, donc il est renommé maintenant.
+
+    Le test épingle les deux faits qui comptent : le nouveau nom DIT ce qu'il
+    compte, et l'ancien n'est plus dans le bloc du ΔBFR.
+    """
+    history = dcf_block("AAPL")["free_cash_flow"]["history"]
+    coverage = history["working_capital_coverage"]
+
+    assert dcf.WC_YEARS_KEY == "fiscal_years_with_working_capital_change"
+    assert dcf.WC_YEARS_MISSING_KEY == "fiscal_years_without_working_capital_change"
+    assert dcf.WC_YEARS_KEY in coverage and dcf.WC_YEARS_MISSING_KEY in coverage
+    # L'ancien nom a DISPARU du bloc du ΔBFR…
+    assert "years_available" not in coverage
+    assert "years_missing" not in coverage
+    # … et reste celui du niveau du dessus, qui compte autre chose.
+    assert history["years_available"] == len(history["revenues"])
+    assert history["years_available"] != len(coverage[dcf.WC_YEARS_KEY])
+    # La note du bloc dit elle-même pourquoi les deux noms diffèrent.
+    assert "years_available" in coverage["note"]
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# Le document de mesure, et la sonde qui le produit. Les textes servis
+# citaient auparavant deux noms qui n'ont JAMAIS existé dans le dépôt.
+WC_MEASUREMENT_DOC = "docs/phase0/working-capital-univers.md"
+WC_PROBE = "scripts/measure_working_capital_universe.py"
+WC_PHANTOM_DOCS = (
+    "docs/phase0/working-capital-and-currency.md",
+    "docs/working-capital-and-currency.md",
+)
+
+# Les chiffres qui étaient servis SANS mesure et qui ont été RETIRÉS le
+# 2026-10-04 plutôt que remplacés par une approximation. Chacun exigeait un
+# cours, donc le payload complet des deux DCF, donc un bêta par émetteur :
+# hors budget sur l'univers, et un panel choisi ne mesure pas un univers.
+WC_RETIRED_FIGURES = ("24,0 %", "10,3 %", "13,4 %")
+
+# Un pourcentage à la française : « 49,8 % », « 1 234,5 % ». C'est la forme
+# exacte de ce que ces textes servent, et donc la forme à surveiller. Le signe
+# n'est pas capturé : « −10,5 % » rend « 10,5 % », qui se retrouve tel quel
+# dans le document de mesure.
+FR_PERCENT = re.compile(r"\d+(?:[   ]\d{3})*,\d+[   ]?%")
+
+
+def _mcp_dcf_description() -> str:
+    """La description de l'outil MCP `ticker_dcf`, telle qu'elle est SERVIE.
+
+    Pas la docstring relue à la main : l'objet que `list_tools` rend, parce que
+    c'est lui que l'agent lit.
+    """
+    from mcp.server.fastmcp import FastMCP
+
+    from app.mcp_tools_ticker import register
+
+    server = FastMCP("test")
+    register(server)
+    tools = {t.name: t for t in asyncio.run(server.list_tools())}
+    return tools["ticker_dcf"].description
+
+
+def _route_working_capital_description() -> str:
+    """La description du `Query` d'`include_working_capital`, via l'OpenAPI.
+
+    C'est le texte que l'appelant HTTP reçoit, et non une relecture du source.
+    """
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    schema = app.openapi()
+    for path, methods in schema["paths"].items():
+        if not path.endswith("/dcf"):
+            continue
+        for operation in methods.values():
+            for parameter in operation.get("parameters", []):
+                if parameter["name"] == "include_working_capital":
+                    return parameter.get("description", "")
+    raise AssertionError("le paramètre `include_working_capital` n'est plus servi")
+
+
+def _wc_paragraph(text: str, start: str, stop: str) -> str:
+    """Le paragraphe ΔBFR d'un texte qui parle aussi d'autre chose.
+
+    La description de l'outil MCP sert d'autres chiffres, MESURÉS ailleurs (la
+    fourchette de croissance implicite d'AAPL, le capex d'EOG). Les passer dans
+    ce test les ferait exiger une entrée dans le document du ΔBFR, où ils n'ont
+    rien à faire.
+    """
+    assert start in text, start
+    assert stop in text, stop
+    return text[text.index(start): text.index(stop)]
+
+
+def test_every_working_capital_figure_SERVED_has_its_MEASUREMENT():
+    """Ce test VERROUILLAIT UNE ABSENCE ; il verrouille désormais la PRÉSENCE.
+
+    Dans sa première écriture (2026-10-04) il épinglait le fait que la note, la
+    docstring du module, la description de la route et celle de l'outil MCP
+    servaient quatre pourcentages qu'aucune mesure du dépôt ne reproduisait, et
+    renvoyaient vers deux documents inexistants. Il devait casser le jour où la
+    mesure serait faite. Elle l'est : `scripts/measure_working_capital_universe.py`
+    la produit et `docs/phase0/working-capital-univers.md` l'écrit.
+
+    L'INTENTION est inchangée — empêcher le retour d'un chiffre sans source — et
+    le test l'applique maintenant dans l'autre sens, sans liste de nombres à
+    tenir à jour : **tout pourcentage à la française servi dans un texte du lot
+    ΔBFR doit se retrouver littéralement dans le document de mesure.** Ajouter
+    un chiffre quelque part sans le mesurer casse ce test.
+    """
+    assert (REPO_ROOT / WC_MEASUREMENT_DOC).exists(), WC_MEASUREMENT_DOC
+    assert (REPO_ROOT / WC_PROBE).exists(), WC_PROBE
+    measurement = (REPO_ROOT / WC_MEASUREMENT_DOC).read_text(encoding="utf-8")
+
+    note = dcf.WORKING_CAPITAL_NOTE
+    module = dcf.__doc__
+    route = _route_working_capital_description()
+    mcp = _wc_paragraph(
+        _mcp_dcf_description(), "LE BESOIN EN FONDS DE ROULEMENT", "VÉRIFIER"
+    )
+    served = {
+        "dcf.WORKING_CAPITAL_NOTE": note,
+        "docstring du module dcf": _wc_paragraph(
+            module, "Aucune variation de besoin en fonds de roulement", "Aucun chiffre"
+        ),
+        "Query de la route": route,
+        "description de l'outil MCP": mcp,
+        # Les deux docstrings qui portaient leurs propres chiffres non mesurés.
+        "docstring de working_capital_change": dcf.working_capital_change.__doc__,
+        "docstring de scenario_assumptions": dcf.scenario_assumptions.__doc__,
+    }
+
+    # 1. Chaque pourcentage servi est dans le document de mesure.
+    for where, text in served.items():
+        figures = set(FR_PERCENT.findall(text))
+        assert figures, f"{where} ne sert plus aucun chiffre — vérifier ce test"
+        for figure in sorted(figures):
+            assert figure in measurement, (
+                f"{figure} est servi dans {where} mais absent de "
+                f"{WC_MEASUREMENT_DOC} : un chiffre servi sans mesure est "
+                "exactement ce que ce dépôt interdit."
+            )
+
+    # 2. Les SIX emplacements citent le document qui EXISTE, et aucun ne cite
+    #    plus les deux noms fantômes. Un chiffre corrigé à cinq endroits sur
+    #    six est pire qu'avant : on ne sait plus lequel croire.
+    for where, text in served.items():
+        assert WC_MEASUREMENT_DOC in text, (
+            f"{where} sert des chiffres sans nommer le document qui les mesure"
+        )
+    assert WC_MEASUREMENT_DOC in module
+    for where, text in served.items():
+        for phantom in WC_PHANTOM_DOCS:
+            assert phantom not in text, (where, phantom)
+
+    # 3. Les chiffres RETIRÉS ne sont revenus nulle part — ni dans les quatre
+    #    textes, ni dans les docstrings des deux fonctions qui en portaient.
+    everywhere = "\n".join(
+        [
+            *served.values(),
+            module,
+            dcf.working_capital_change.__doc__,
+            dcf.scenario_assumptions.__doc__,
+            dcf.working_capital_coverage.__doc__,
+            dcf.free_cash_flow_to_firm.__doc__,
+        ]
+    )
+    for retired in WC_RETIRED_FIGURES:
+        assert retired not in everywhere, (
+            f"{retired} a été RETIRÉ parce qu'il n'est pas mesurable depuis ce "
+            "chemin (il exige un cours et un bêta par émetteur). Le remettre "
+            "exige de le mesurer d'abord."
+        )
+
+    # 4. Le constat d'origine reste lisible : c'est lui qui explique pourquoi
+    #    ce test existe et pourquoi il a changé de sens.
+    assert (REPO_ROOT / "docs" / "working-capital-mesure-absente.md").exists()
 
 
 def test_the_free_cash_flow_of_apple_is_recomputed_by_hand():
@@ -1024,8 +1669,15 @@ def test_no_recommendation_word_appears_in_any_payload(symbol: str):
     """Le verrou du chantier. `/quality` interdit « zone de détresse » et
     « manipulateur » ; ici on interdit le vocabulaire de la recommandation,
     et sur les DEUX payloads de tous les émetteurs du panel — y compris ceux
-    qui sortent en `not_applicable`, dont les notices sont du texte libre."""
-    for payload in (cost_block(symbol), dcf_block(symbol)):
+    qui sortent en `not_applicable`, dont les notices sont du texte libre.
+
+    Le payload ΔBFR INCLUS est balayé lui aussi : il apporte ses propres textes
+    (`working_capital_rule`, les raisons, le sens du biais), et un verrou qui ne
+    couvrirait que le défaut laisserait le vocabulaire dériver dans la branche
+    optionnelle sans qu'aucun test ne casse.
+    """
+    for payload in (cost_block(symbol), dcf_block(symbol),
+                    dcf_block(symbol, 10, True)):
         text = _payload_text(payload)
         for word in FORBIDDEN_WORDS:
             assert not _forbidden_hit(text, word), (
@@ -1283,3 +1935,259 @@ def test_math_module_is_not_needed_for_nan_handling():
     assert dcf._f("12.5") == 12.5
     assert dcf._f("douze") is None
     assert not math.isnan(dcf._f(1.0))
+
+
+# ---------------------------------------------------------------------------
+# 19. La devise de la CONCLUSION — la garde, et les DEUX refus qui la portent
+#
+# Mesure : `docs/phase0/devise-dcf.md` (M6). Décision : `docs/devise-dcf.md`
+# (D1, D3, D5). Ce lot livre la GARDE, pas la conversion : aucun taux n'est lu,
+# aucune division par cent n'est faite, les refus sont NOMMÉS.
+# ---------------------------------------------------------------------------
+
+
+def _cost_block_with_the_coverage_locks_lifted(symbol: str) -> dict[str, Any]:
+    """Le cost block de `symbol` AVEC les deux verrous de couverture levés.
+
+    C'est tout l'objet de la section. Aujourd'hui SAP est refusé deux fois —
+    ratio ADR inconnu sur les actions, devise divergente sur la
+    capitalisation — et le DCF s'arrête donc faute de WACC. Le jour où le
+    dépôt lèvera le verrou ADR (c'est son but, cf. `non-us-coverage.md` §6),
+    la capitalisation redeviendra disponible et `run_scenario` recevra un
+    `value_per_share` en EUR, un `price` en USD et les divisera.
+
+    Ce helper simule EXACTEMENT cette levée, et rien d'autre : le nombre
+    d'actions est celui DÉPOSÉ dans la fixture (20-F SAP 2025,
+    `AdjustedWeightedAverageShares` = 1 175 000 000, aucun split postérieur au
+    dépôt), la capitalisation est `price × shares`, et le WACC est recalculé
+    par `dcf.wacc` depuis les termes déjà servis. Aucun chiffre inventé.
+    """
+    block = json.loads(json.dumps(cost_block(symbol)))
+    structure = block["capital_structure"]
+    cap = structure["market_value_of_equity"]
+    # Les deux verrous SONT là avant la levée — sinon ce test ne mesure rien.
+    assert cap["reason"] == dcf.REASON_CURRENCY
+    assert cap["shares"]["reason"] == dcf.REASON_ADR
+    assert block["wacc"]["value"] is None
+
+    series = qs_module._Series(fundamentals(symbol))
+    point = series.point("shares_outstanding_diluted", block["fiscal_year"])
+    filed_shares = float(point["value"])
+    cap["shares"] = dcf.term(filed_shares, basis="diluted_weighted_average",
+                             shares_as_filed=filed_shares, filed=point["filed"],
+                             form=point["form"], split_factor_since_filing=1.0)
+    cap["value"] = cap["price"] * filed_shares
+    cap["status"] = "computed"
+    cap["reason"] = None
+    block["wacc"] = {
+        **dcf.wacc(block["cost_of_equity"]["value"], block["cost_of_debt"]["value"],
+                   block["tax_rate"]["value"], cap["value"],
+                   structure["book_value_of_debt"]["value"]),
+        "sensitivity": block["wacc"]["sensitivity"],
+    }
+    return block
+
+
+def test_lifting_the_coverage_lock_does_not_turn_a_refusal_into_a_wrong_number():
+    """LE test du lot. Il doit ROUGIR si quelqu'un retire la garde.
+
+    Chemin RÉEL et complet : devise de cotation (USD) ≠ devise de publication
+    (EUR), WACC **présent**, `price` et `shares` **présents**. Sans garde
+    explicite, `margin_of_safety_pct` serait un `float` — un chiffre faux
+    jusqu'à 15,81 % (écart maximal mesuré entre taux candidats sur un exercice,
+    `docs/phase0/devise-dcf.md` M5.2) — et aucun autre test du dépôt ne
+    casserait.
+
+    `value_per_share` reste SERVI : il est juste, dans la devise de
+    publication. Seule la comparaison au cours est refusée, et elle dit
+    pourquoi.
+    """
+    out = dcf.build_dcf(_cost_block_with_the_coverage_locks_lifted("SAP"),
+                        fundamentals("SAP"))
+
+    # Le verrou est bien levé : le calcul n'est PAS arrêté par un `null` de WACC.
+    assert out["cost_of_capital"]["wacc"]["value"] is not None
+    assert out["reverse_dcf"]["implied_growth"]["value"] is not None
+
+    assert out["currency"] == "EUR"
+    assert out["value_per_share_currency"] == "EUR"
+
+    for name, scenario in out["dcf_fcff"]["scenarios"].items():
+        assert scenario["value_per_share"] is not None, name
+        assert scenario["price"] == 213.66, name
+        assert scenario["value_per_share_currency"] == "EUR", name
+        assert scenario["price_currency"] == "USD", name
+        # La garde : refus NOMMÉ, et pas un `null` obtenu par effet de bord.
+        assert scenario["margin_of_safety_pct"] is None, name
+        assert scenario["margin_of_safety_reason"] == dcf.REASON_CURRENCY, name
+
+
+def test_the_margin_of_safety_is_served_when_the_two_currencies_agree():
+    """Le témoin positif : la garde ne refuse QUE la divergence.
+
+    AAPL cote et publie en USD, et la marge de sécurité est servie sans
+    raison. Sans ce témoin, une garde qui refuserait tout passerait le test
+    précédent.
+    """
+    out = dcf_block("AAPL")
+    assert out["value_per_share_currency"] == "USD"
+    for name, scenario in out["dcf_fcff"]["scenarios"].items():
+        assert scenario["value_per_share_currency"] == "USD", name
+        assert scenario["price_currency"] == "USD", name
+        assert isinstance(scenario["margin_of_safety_pct"], float), name
+        assert scenario["margin_of_safety_reason"] is None, name
+
+
+def test_a_minor_unit_and_a_real_exchange_rate_are_TWO_distinct_refusals():
+    """La distinction qui porte ce lot, et elle est MESURÉE.
+
+    Sur le panel de 91 symboles de `docs/phase0/devise-dcf.md` (M1),
+    **13 divergences sont des sous-unités** (`GBp`/`GBX` → `GBP`, `ZAc` →
+    `ZAR`, `ILA` → `ILS` : un facteur **100**, constant et connu) et **34 sont
+    de vrais écarts de change** (un taux daté et sourcé est requis). Les deux
+    ne se réparent pas pareil, donc ils ne se nomment pas pareil : confondre
+    un facteur de sous-unité avec un change est exactement la faute chiffrée
+    par `docs/pence-total-return.md` (+50,8 % de rendement servi au lieu de
+    +112,2 %).
+    """
+    assert dcf.REASON_MINOR_UNIT != dcf.REASON_CURRENCY
+
+    # Même devise : aucune garde.
+    assert dcf.currency_refusal("USD", "USD") is None
+    assert dcf.currency_refusal("EUR", "EUR") is None
+
+    # Sous-unité de LA devise de publication : un facteur 100, pas un taux.
+    for minor, parent in total_return.MINOR_UNIT_PARENT.items():
+        assert dcf.currency_refusal(minor, parent) == dcf.REASON_MINOR_UNIT, minor
+
+    # Vrai écart de change : un taux daté est requis.
+    assert dcf.currency_refusal("USD", "EUR") == dcf.REASON_CURRENCY
+    assert dcf.currency_refusal("EUR", "USD") == dcf.REASON_CURRENCY
+    # Une sous-unité d'une AUTRE devise est un change (plus une division par
+    # cent) : le refus qui compte est celui du taux manquant.
+    assert dcf.currency_refusal("GBp", "USD") == dcf.REASON_CURRENCY
+    # Devise inconnue d'un côté : la comparaison n'est pas démontrée licite.
+    assert dcf.currency_refusal(None, "EUR") == dcf.REASON_CURRENCY
+    assert dcf.currency_refusal("USD", None) == dcf.REASON_CURRENCY
+    # La casse est signifiante, comme dans `total_return` : `GBP` est la livre.
+    assert dcf.currency_refusal("GBP", "GBP") is None
+
+
+def test_the_absence_of_a_PRICE_outranks_the_currency_check():
+    """Précédence, et c'est celle de `capital_structure`, pas une autre.
+
+    Sans cours, il n'y a pas de devise de cotation à comparer : `market` non
+    chargé rend `price` ET `quote_currency` à `None`. Servir là un refus de
+    DEVISE nommerait un défaut d'unité là où il n'y a qu'une donnée
+    manquante — et `capital_structure` tranche déjà dans ce sens (la branche
+    `REASON_NO_PRICE` passe AVANT la comparaison des devises).
+    """
+    assumptions = {
+        "base_revenue": 1_000.0,
+        "revenue_growth": 0.05,
+        "margin_after_tax": 0.20,
+        "da_pct_of_revenue": 0.05,
+        "capex_pct_of_revenue": 0.04,
+        "terminal_growth": 0.02,
+        "flow_definition": dcf.FLOW_EXCLUDING_WC,
+    }
+    served = dcf.run_scenario(assumptions, 10, 0.09, 0.0, 100.0, None,
+                              value_currency="EUR", price_currency=None)
+    assert served["value_per_share"] is not None
+    assert served["margin_of_safety_pct"] is None
+    assert served["margin_of_safety_reason"] == dcf.REASON_NO_PRICE
+    # La devise de la conclusion reste dite, même sans cours à comparer.
+    assert served["value_per_share_currency"] == "EUR"
+    assert served["price_currency"] is None
+
+
+def test_the_minor_unit_table_is_IMPORTED_and_never_recopied():
+    """Une seule table pour un seul fait.
+
+    `MINOR_UNIT_PARENT` vit dans `total_return.py`, à côté de l'ensemble des
+    sous-unités, et son commentaire le dit : deux tables du même fait
+    divergeraient au premier ajout. `dcf` l'importe donc — identité d'objet,
+    pas égalité de contenu, parce qu'une copie égale aujourd'hui serait
+    inégale demain.
+    """
+    assert dcf.MINOR_UNIT_PARENT is total_return.MINOR_UNIT_PARENT
+
+
+def test_a_minor_unit_quote_names_its_own_refusal_through_run_scenario():
+    """La raison de sous-unité traverse réellement `run_scenario`.
+
+    Aucune fixture du dépôt ne publie en `GBP` — le périmètre DCF est
+    américain (`_require_us_coverage`) — donc la garde est épinglée sur la
+    fonction elle-même, avec des hypothèses complètes et un cours positif.
+    """
+    assumptions = {
+        "base_revenue": 1_000.0,
+        "revenue_growth": 0.05,
+        "margin_after_tax": 0.20,
+        "da_pct_of_revenue": 0.05,
+        "capex_pct_of_revenue": 0.04,
+        "terminal_growth": 0.02,
+        "flow_definition": dcf.FLOW_EXCLUDING_WC,
+    }
+    served = dcf.run_scenario(assumptions, 10, 0.09, 0.0, 100.0, 50.0,
+                              value_currency="GBP", price_currency="GBp")
+    assert served["value_per_share"] is not None
+    assert served["value"] == served["value_per_share"]
+    assert served["margin_of_safety_pct"] is None
+    assert served["margin_of_safety_reason"] == dcf.REASON_MINOR_UNIT
+    assert served["value_per_share_currency"] == "GBP"
+    assert served["price_currency"] == "GBp"
+
+    # Et AUCUNE conversion n'est faite : la valeur par action est inchangée,
+    # ni divisée ni multipliée par cent (D3 — ce lot livre la garde).
+    same = dcf.run_scenario(assumptions, 10, 0.09, 0.0, 100.0, 50.0,
+                            value_currency="GBP", price_currency="GBP")
+    assert same["value_per_share"] == served["value_per_share"]
+    assert same["margin_of_safety_reason"] is None
+    assert same["margin_of_safety_pct"] is not None
+
+
+def test_both_callers_of_run_scenario_pass_the_two_currencies():
+    """Un seul des deux appelants corrigé serait pire que rien.
+
+    `run_scenario` est appelé à DEUX endroits — la grille de sensibilité et le
+    DCF direct. Les deux devises sont donc des paramètres **nommés et
+    obligatoires** : un appelant qui les oublierait lèverait `TypeError` au
+    lieu de retomber en silence sur « les devises concordent ».
+    """
+    import inspect
+
+    for fn in (dcf.run_scenario, dcf.sensitivity_grid):
+        params = inspect.signature(fn).parameters
+        for name in ("value_currency", "price_currency"):
+            assert name in params, (fn.__name__, name)
+            assert params[name].kind is inspect.Parameter.KEYWORD_ONLY, name
+            assert params[name].default is inspect.Parameter.empty, name
+
+    with pytest.raises(TypeError):
+        dcf.run_scenario({}, 10, 0.09, 0.0, 100.0, 50.0)
+
+    # La grille hérite de la même garde : ses cellules refusent aussi.
+    out = dcf.build_dcf(_cost_block_with_the_coverage_locks_lifted("SAP"),
+                        fundamentals("SAP"))
+    cells = out["reverse_dcf"]["sensitivity"]["cells"]
+    assert any(cell["value_per_share"] is not None for cell in cells)
+
+
+def test_the_conclusion_currency_survives_the_base_filter_of_build_dcf():
+    """Le piège de ce champ : le filtre `base` ne recopie que des clés NOMMÉES.
+
+    Un champ de devise absent de cette liste ne serait jamais servi par
+    `/dcf`, en silence — et une valeur par action sans sa devise est
+    inutilisable, exactement la classe de défaut de « la capitalisation servie
+    sans unité », déjà payée deux fois dans ce dépôt.
+    """
+    block = cost_block("SAP")
+    assert block["value_per_share_currency"] == "EUR"
+    # Servi sur le payload COMPLET…
+    assert dcf_block("AAPL")["value_per_share_currency"] == "USD"
+    # … et sur chacun des chemins de refus précoce de `build_dcf`.
+    assert dcf_block("JPM")["value_per_share_currency"] is not None
+    no_year = dcf.build_dcf({**block, "fiscal_year": None}, fundamentals("SAP"))
+    assert no_year["reason"] == "no_fiscal_year_with_net_income"
+    assert no_year["value_per_share_currency"] == "EUR"

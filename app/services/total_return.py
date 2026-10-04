@@ -50,6 +50,29 @@ SOURCE_ADJUSTED_RULE = "source_adj_close"
 # Chacune des trois familles a été MESURÉE fautive (cf. docstring du module).
 MINOR_UNIT_CURRENCIES: frozenset[str] = frozenset({"GBp", "GBX", "ZAc", "ILA"})
 
+#: Correspondance sous-unité → unité principale. Elle vit ICI, à côté de
+#: l'ensemble des sous-unités, et pas dans chacun des modules qui en ont
+#: besoin : deux tables du même fait divergeraient au premier ajout, et c'est
+#: exactement le piège que `MINOR_UNIT_CURRENCIES` évite déjà pour la liste.
+#: `yf_fundamentals` (qui NOMME la relation de devise) et `dcf` (qui NOMME le
+#: refus de la marge de sécurité, cf. `dcf.currency_refusal`) l'importent déjà.
+#: Le module qui CONVERTIRA un jour — `app/services/currency.py`, **à venir,
+#: il n'existe pas sur le disque** — l'importera aussi ; ne pas aller le
+#: chercher aujourd'hui (constat du 2026-10-04, `docs/devise-dcf.md` D5).
+MINOR_UNIT_PARENT: dict[str, str] = {
+    "GBp": "GBP",
+    "GBX": "GBP",
+    "ZAc": "ZAR",
+    "ILA": "ILS",
+}
+
+#: Facteur entre une sous-unité et son unité principale. Cent partout — un
+#: penny, un cent sud-africain et un agora valent tous un centième de leur
+#: unité. **Ce n'est PAS un taux de change**, et le confondre avec un change
+#: est la faute mesurée par `docs/pence-total-return.md` (+50,8 % de rendement
+#: total servi au lieu de +112,2 % sur RIO.L).
+MINOR_UNIT_FACTOR = 100
+
 # Colonnes de prix réécrites par `auto_adjust=True` (cf. `yfinance.utils.auto_adjust`).
 _PRICE_COLUMNS = ("Open", "High", "Low")
 

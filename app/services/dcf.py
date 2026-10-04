@@ -37,12 +37,26 @@ Ce que ce module ne fait pas
   les deux mêmes conditions que l'Altman Z d'origine, pour les deux mêmes
   raisons (un 20-F cote en ADR, dont le ratio n'est pas dans les
   companyfacts).
-- **Aucune variation de besoin en fonds de roulement.** Les trois jambes
-  existent depuis la v7 d'`xbrl_facts` (`accounts_receivable`, `inventory`,
-  `accounts_payable`) ; ce qui manque est la mesure sur l'univers qui
-  autoriserait à déplacer le flux libre de tous les émetteurs. Le poste est
-  `null` avec sa raison (`working_capital_change_not_in_flow`), et le sens du
-  biais est dit (cf. `WORKING_CAPITAL_NOTE`).
+- **Aucune variation de besoin en fonds de roulement DANS LE FLUX PAR DÉFAUT.**
+  La mesure sur l'univers est faite et COMMITÉE — sonde
+  `scripts/measure_working_capital_universe.py`, résultat
+  `docs/phase0/working-capital-univers.md` — et elle a tranché dans les deux
+  sens. Le terme est trop gros pour être passé sous silence : déplacement
+  médian du flux **−10,5 %** (Q1 −34,8 %, Q3 1,9 %) sur 610 émetteurs, dont
+  **67,9 %** bougent de plus de 10 %. Et sa couverture est trop partielle pour
+  devenir le défaut : **49,8 %** des émetteurs dont le FCFF est calculable ont
+  aussi un ΔBFR sur l'exercice de référence, et **56,2 %** de ceux-là — AUTRE
+  dénominateur, les deux chiffres ne s'additionnent pas — portent une chaîne
+  complète sur dix exercices. Il est donc **servi, chiffré, et offert en
+  option** — `include_working_capital=True` — jamais appliqué en silence.
+  **Trois chiffres ont été RETIRÉS de ces textes le 2026-10-04 au lieu d'être
+  remplacés** : la part du panel coté dont une conclusion bascule, et son
+  détail par critère. Ils exigent un cours et un bêta par émetteur, donc le
+  payload complet des deux DCF sur tout l'univers, et ne sont pas mesurables
+  depuis ce chemin ; un panel choisi ne mesure pas un univers. Le constat
+  d'origine — quatre pourcentages servis sans aucune mesure dans le dépôt, et
+  deux documents cités qui n'existaient pas — reste lisible dans
+  `docs/working-capital-mesure-absente.md`.
 - **Aucun chiffre pour un bilan non classé.** Banques et assureurs :
   `not_applicable`, même constante et même raison que `/quality`. Il n'y a pas
   de résultat opérationnel au sens GAAP chez eux, donc pas de FCFF.
@@ -76,13 +90,46 @@ from app.services.quality_scores import (
     UNDEFINED,
     resolve_current_debt,
 )
+# La table sous-unité → unité principale est IMPORTÉE, jamais recopiée : son
+# propre commentaire dit pourquoi (deux tables du même fait divergeraient au
+# premier ajout). `total_return` est du stdlib pur, donc cet import ne casse
+# pas la règle « aucun réseau, aucun cache » de ce module.
+from app.services.total_return import MINOR_UNIT_PARENT
 
 logger = logging.getLogger(__name__)
 
 # Version de FORME du payload, dans la clé de cache (cf. `valuation.py`).
-# v2 : `cik_source` entre dans l'en-tête du payload — une valeur par action
+#
+# `v2` : `cik_source` entre dans l'en-tête du payload — une valeur par action
 # doit nommer l'entité dont elle vient (cf. `app/services/cik_resolution.py`).
-DCF_SHAPE_VERSION = "v2"
+#
+# `v3` : le bloc `free_cash_flow.working_capital` apparaît — le ΔBFR mesuré, sa
+# couverture exercice par exercice, les DEUX valeurs du flux et le déplacement
+# entre elles — et `params.flow_definition` nomme la définition retenue. La
+# forme change ET le contenu peut changer (sur demande explicite), donc le bump
+# n'est pas optionnel : sans lui, un payload déjà chaud servirait pendant les
+# 15 minutes du TTL une réponse sans le bloc, indistinguable d'un émetteur sans
+# ΔBFR.
+#
+# POURQUOI `v3` ET NON `v2` : ce chantier et `cik_source` ont été écrits en
+# parallèle et ont bumpé v1 -> `v2` CHACUN DE SON CÔTÉ. Au rebase, git a
+# auto-fusionné la LIGNE DE VALEUR (les deux la portaient à `"v2"`) et n'a
+# signalé que le désaccord des commentaires : sans ce désaccord, la fusion
+# passait propre en servant DEUX formes distinctes sous un seul nom de version.
+# Un numéro de forme n'est pas un compteur local à une branche.
+#
+# `v4` : la devise de la CONCLUSION entre dans l'en-tête
+# (`value_per_share_currency`) et chaque scénario porte désormais
+# `value_per_share_currency`, `price_currency` et `margin_of_safety_reason` —
+# la garde de devise de `docs/devise-dcf.md` D3. La forme change ET le contenu
+# change (un `margin_of_safety_pct` qui était un nombre sur un émetteur à
+# devise divergente devient `null` avec sa raison), donc le bump n'est pas
+# optionnel : sans lui, un payload déjà chaud servirait pendant les 15 minutes
+# du TTL une valeur par action SANS sa devise, indistinguable d'un payload à
+# jour. Même raisonnement que `v3`, et même rappel : un numéro de forme n'est
+# pas un compteur local à une branche — si une autre branche a déjà pris `v4`,
+# c'est `v5` ici, pas une fusion silencieuse de deux formes sous un seul nom.
+DCF_SHAPE_VERSION = "v4"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
@@ -258,21 +305,47 @@ SENSITIVITY_STEP_PP = 1.0
 # Horizons de croissance passée comparés à la croissance implicite.
 HISTORY_HORIZONS_YEARS: tuple[int, ...] = (3, 5, 10)
 
+# Définitions du flux, SERVIES dans `params.flow_definition` et dans la clé de
+# cache. Deux définitions, jamais confondues : c'est le nom qui rend comparables
+# deux réponses prises à deux dates.
+FLOW_EXCLUDING_WC = "fcff_excluding_working_capital_change"
+FLOW_INCLUDING_WC = "fcff_including_working_capital_change"
+
+WORKING_CAPITAL_RULE = (
+    "ΔBFR = Δ(créances clients + stocks − dettes fournisseurs) entre DEUX "
+    "exercices CONSÉCUTIFS. Un exercice isolé, ou un trou d'un an dans l'une "
+    "des trois jambes, ne donne rien — et n'est jamais remplacé par une "
+    "variation sur deux jambes. Signe : une HAUSSE du besoin CONSOMME de la "
+    "trésorerie, donc `FCFF = EBIT×(1−t) + D&A − capex − ΔBFR`."
+)
+
 WORKING_CAPITAL_NOTE = (
-    "Variation du besoin en fonds de roulement NON calculée, et la raison a "
-    "changé de nature : depuis la v7 d'`xbrl_facts`, les TROIS jambes sont "
-    "servies (`accounts_receivable`, `inventory` et désormais "
-    "`accounts_payable`). Ce qui manque n'est plus une donnée mais la mesure "
-    "qui autorise à la faire entrer dans le flux — un ΔBFR déplace le flux "
-    "libre, donc la valeur par action et la croissance implicite, de TOUS les "
-    "émetteurs, et le dépôt ne change pas un chiffre servi sans l'avoir mesuré "
-    "sur l'univers. Le sens du biais, lui, est inchangé : pour une société en "
-    "croissance dont le BFR augmente, exclure le ΔBFR SURESTIME le flux libre, "
-    "donc surestime la valeur du DCF direct et SOUS-ESTIME la croissance "
-    "implicite du DCF inversé ; pour une société financée par son poste "
-    "fournisseurs, le biais est inverse. Les trois séries sont lisibles dans "
-    "`/fundamentals/long` : l'appelant peut faire le calcul, l'API ne le fait "
-    "pas à sa place tant qu'elle ne l'a pas mesuré."
+    "Le ΔBFR est MESURÉ et servi, mais il n'entre PAS dans le flux par défaut, "
+    "et les deux moitiés de cette phrase sont mesurées sur l'univers "
+    "(`docs/phase0/working-capital-univers.md`, bulk SEC du 2026-10-03, sonde "
+    "`scripts/measure_working_capital_universe.py`). "
+    "Pourquoi il est servi : sur les 610 émetteurs à bilan classé, FCFF "
+    "calculable, ΔBFR calculable et FCFF positif, l'inclure déplace le flux de "
+    "−10,5 % en médiane (Q1 −34,8 %, Q3 1,9 %) et 67,9 % d'entre eux bougent de "
+    "plus de 10 %. Un terme de cette taille passé sous silence serait un chiffre "
+    "voisin servi sous le nom d'une mesure. "
+    "Pourquoi il n'est pas le défaut : sur les 1 339 émetteurs dont le FCFF hors "
+    "ΔBFR est calculable, le ΔBFR de l'exercice de référence ne l'est que pour "
+    "667, soit 49,8 % ; et parmi CES 667 — le dénominateur change ici, et les "
+    "deux pourcentages ne se comparent donc pas — la chaîne tient sur dix "
+    "exercices pour 56,2 %. En faire le défaut ferait porter au même champ deux "
+    "définitions selon la couverture, et comparerait une croissance implicite "
+    "ΔBFR inclus à des CAGR historiques qui, une fois sur deux, ne peuvent pas "
+    "l'inclure. "
+    "PRÉCÉDENCE DES DEUX REFUS, parce qu'un appelant la devinerait de travers : "
+    "quand le ΔBFR n'est pas calculable, `working_capital_reason` porte "
+    "`working_capital_change_unavailable_for_fiscal_year` MÊME en "
+    "`include_working_capital=false` — la donnée absente gagne sur la décision. "
+    "`working_capital_change_not_in_flow` ne paraît donc que là où la donnée EST "
+    "présente et où le défaut l'a écartée : tester cette seule raison pour "
+    "détecter « le défaut l'a exclu » ne rend rien chez les émetteurs sans ΔBFR. "
+    "`include_working_capital=true` bascule la définition ; "
+    "`params.flow_definition` dit toujours laquelle a servi."
 )
 
 # Avertissement servi dans les deux payloads. Il est écrit SANS aucun mot du
@@ -298,11 +371,51 @@ REASON_NO_TAX = "tax_rate_undefined_non_positive_pretax_income"
 REASON_NO_SHARES = "share_count_unavailable"
 REASON_NO_PRICE = "price_unavailable"
 REASON_CURRENCY = "quote_currency_differs_from_presentation_currency"
+# Le facteur de sous-unité N'EST PAS un taux de change, et les deux refus sont
+# donc DISTINCTS. Mesuré sur le panel de 91 symboles de
+# `docs/phase0/devise-dcf.md` (M1) : 13 divergences sont des sous-unités
+# (`GBp`/`GBX` → `GBP`, `ZAc` → `ZAR`, `ILA` → `ILS`), 34 sont de vrais écarts
+# de change. Elles ne se réparent pas pareil — un facteur 100 constant et connu
+# d'un côté, un taux DATÉ et SOURCÉ de l'autre — donc un appelant doit pouvoir
+# les distinguer. Les confondre est la faute chiffrée par
+# `docs/pence-total-return.md` : +50,8 % de rendement total servi au lieu de
+# +112,2 %.
+REASON_MINOR_UNIT = "quote_currency_is_a_minor_unit_of_presentation_currency"
 REASON_ADR = "foreign_private_issuer_adr_ratio_unknown"
 REASON_NEGATIVE_FCFF = "non_positive_base_free_cash_flow"
 REASON_G_OVER_WACC = "terminal_growth_at_or_above_wacc"
 REASON_OUT_OF_BRACKET = "implied_growth_outside_search_bracket"
 REASON_NO_WACC = "wacc_unavailable"
+# ΔBFR : deux absences DIFFÉRENTES, et les confondre reviendrait à dire « pas
+# de donnée » là où il y a une donnée et une décision.
+REASON_WC_NOT_IN_FLOW = "working_capital_change_not_in_flow"
+REASON_WC_UNAVAILABLE = "working_capital_change_unavailable_for_fiscal_year"
+
+# La PRÉCÉDENCE des deux refus, nommée ici parce qu'elle est servie et qu'un
+# appelant la devinerait de travers : quand le ΔBFR n'est PAS calculable,
+# `working_capital_reason` porte `REASON_WC_UNAVAILABLE` même en
+# `include_working_capital=false`. La donnée absente gagne sur la décision.
+# Conséquence qu'il faut lire : tester `reason == ..._not_in_flow` pour détecter
+# « le défaut l'a exclu » ne rend RIEN chez ces émetteurs — il n'y avait rien à
+# exclure. Épinglé par `tests/test_dcf.py`.
+WC_REASON_PRECEDENCE = "data_absence_outranks_flow_decision"
+
+# Le nom du décompte d'exercices du bloc `working_capital_coverage`. Il DIT ce
+# qu'il compte, parce que `free_cash_flow.history.years_available` existe deux
+# niveaux plus haut et compte autre chose — les exercices avec un chiffre
+# d'affaires. Deux `years_available` voisins pour deux grandeurs différentes
+# est un contrat qu'on ne peut plus corriger après coup ; celui-ci n'était pas
+# encore en production au moment du renommage.
+WC_YEARS_KEY = "fiscal_years_with_working_capital_change"
+WC_YEARS_MISSING_KEY = "fiscal_years_without_working_capital_change"
+
+# Vocabulaire DESCRIPTIF du sens du ΔBFR, comme les `*_reference_threshold` de
+# `/quality` : on sert la position, jamais un jugement.
+WC_CONSUMED = "working_capital_consumed_cash"
+WC_RELEASED = "working_capital_released_cash"
+WC_UNCHANGED = "working_capital_unchanged"
+
+WC_LEGS: tuple[str, ...] = ("accounts_receivable", "inventory", "accounts_payable")
 
 
 # ---------------------------------------------------------------------------
@@ -482,15 +595,127 @@ def share_count(
     return term(None, reason=REASON_NO_SHARES, basis=None)
 
 
+def working_capital(series: qs._Series, year: int) -> float | None:
+    """Besoin en fonds de roulement d'un exercice, `None` si une jambe manque.
+
+    **Les TROIS jambes sont exigées.** Deux emplois sans la ressource qui les
+    finance donneraient un besoin systématiquement trop grand, et il aurait
+    l'air juste — c'est la faute que la v7 d'`xbrl_facts` a rendue évitable en
+    ajoutant `accounts_payable` en face de ses deux emplois.
+    """
+    legs = [_f(series.value(leg, year)) for leg in WC_LEGS]
+    if any(value is None for value in legs):
+        return None
+    receivable, inventory, payable = legs
+    return receivable + inventory - payable
+
+
+def working_capital_change(series: qs._Series, year: int) -> dict[str, Any]:
+    """ΔBFR entre `year - 1` et `year`, ou `null` avec la jambe qui manque.
+
+    **Deux exercices CONSÉCUTIFS, jamais deux exercices quelconques.** Un trou
+    d'un an dans une seule des trois jambes suffit à ne rien rendre : un ΔBFR
+    mesuré sur deux ans compté comme un ΔBFR annuel doublerait le terme sans
+    que rien ne le dise.
+
+    Ce que cette exigence coûte est MESURÉ
+    (`docs/phase0/working-capital-univers.md`) : sur les 1 339 émetteurs dont le
+    FCFF hors ΔBFR est calculable, **667** seulement portent les trois jambes
+    sur le couple CONSÉCUTIF incluant l'exercice de référence, soit **49,8 %**.
+    Pour mémoire et sur un autre périmètre — des symboles, pas des CIK
+    distincts, et des exercices COMMUNS, pas consécutifs — la §3.3 de
+    `docs/phase0/xbrl-concepts-v7.md` compte 2 438 émetteurs à trois jambes :
+    les deux nombres ne mesurent pas la même chose et ne se soustraient pas.
+
+    Le SENS est servi en vocabulaire descriptif (`direction`) : une hausse du
+    besoin consomme de la trésorerie. Aucun verdict — ni « dégradation », ni
+    « tension ».
+    """
+    current = working_capital(series, year)
+    previous = working_capital(series, year - 1)
+    detail = {
+        "fiscal_year": year,
+        "previous_fiscal_year": year - 1,
+        "basis": "consecutive_fiscal_year_ends",
+        "rule": WORKING_CAPITAL_RULE,
+        "working_capital": current,
+        "working_capital_previous": previous,
+        "legs": {
+            leg: {
+                str(year): _f(series.value(leg, year)),
+                str(year - 1): _f(series.value(leg, year - 1)),
+            }
+            for leg in WC_LEGS
+        },
+    }
+    missing = [
+        f"{leg}[{y}]"
+        for y in (year, year - 1)
+        for leg in WC_LEGS
+        if series.value(leg, y) is None
+    ]
+    if current is None or previous is None:
+        return term(None, reason=REASON_WC_UNAVAILABLE, missing_inputs=missing,
+                    direction=None, **detail)
+    change = current - previous
+    direction = (
+        WC_UNCHANGED if change == 0 else (WC_CONSUMED if change > 0 else WC_RELEASED)
+    )
+    return term(change, missing_inputs=[], direction=direction, **detail)
+
+
+def working_capital_coverage(series: qs._Series, years: list[int]) -> dict[str, Any]:
+    """Quels exercices ont un ΔBFR, et lesquels n'en ont pas.
+
+    Exigence de la décision : la couverture n'est pas totale, donc elle est
+    SERVIE exercice par exercice. Sans cette liste, un CAGR de flux libre
+    calculé sur une série partiellement ΔBFR-incluse ne serait pas
+    identifiable depuis la réponse.
+    """
+    available = [y for y in sorted(years) if working_capital_change(series, y)["value"] is not None]
+    missing = [y for y in sorted(years) if y not in set(available)]
+    latest = max(years) if years else None
+    chains: dict[str, bool] = {}
+    for horizon in HISTORY_HORIZONS_YEARS:
+        window = [] if latest is None else list(range(latest - horizon + 1, latest + 1))
+        chains[f"complete_{horizon}y"] = bool(window) and all(y in set(available) for y in window)
+    return {
+        WC_YEARS_KEY: available,
+        WC_YEARS_MISSING_KEY: missing,
+        "years_total": len(years),
+        "chain": chains,
+        "note": (
+            f"`{WC_YEARS_MISSING_KEY}` liste les exercices SANS ΔBFR calculable. Un "
+            "CAGR de flux libre ΔBFR inclus n'est servi que si toute sa fenêtre est "
+            f"dans `{WC_YEARS_KEY}` — un CAGR dont une borne change de définition ne "
+            "mesure pas une croissance. Ces deux clés ne portent PAS le nom "
+            "`years_available` de `free_cash_flow.history`, qui compte les exercices "
+            "avec un chiffre d'affaires : deux noms identiques pour deux grandeurs "
+            "différentes à deux niveaux voisins seraient illisibles."
+        ),
+    }
+
+
 def free_cash_flow_to_firm(
-    series: qs._Series, year: int, tax_rate: float | None
+    series: qs._Series,
+    year: int,
+    tax_rate: float | None,
+    *,
+    include_working_capital: bool = False,
 ) -> dict[str, Any]:
-    """FCFF = EBIT×(1−t) + D&A − capex, ΔBFR exclu et dit.
+    """FCFF = EBIT×(1−t) + D&A − capex [− ΔBFR], et les DEUX valeurs sont servies.
 
     `capex` d'`xbrl_facts` est un DÉCAISSEMENT publié en positif : il est
     soustrait tel quel. Les tags REIT en sont exclus à la source (entretien et
     acquisitions sont deux notions différentes), donc un foncier sort en
     `missing_inputs` plutôt qu'avec un capex d'acquisitions.
+
+    **Le ΔBFR est toujours MESURÉ, et n'entre dans la valeur servie que si
+    l'appelant le demande.** Les deux valeurs sont servies côte à côte avec le
+    déplacement entre elles, parce qu'un terme qui déplace le flux de −10,5 %
+    en médiane ne peut pas être laissé au lecteur à deviner. `flow_definition`
+    dit laquelle des deux porte `value` — c'est ce nom qui rend deux réponses
+    comparables d'une date à l'autre.
     """
     ebit = _f(series.value("operating_income", year))
     da = _f(series.value("depreciation_amortization", year))
@@ -504,29 +729,96 @@ def free_cash_flow_to_firm(
         )
         if value is None
     ]
+    change = working_capital_change(series, year)
+    delta = change["value"]
     components = {
         "operating_income": ebit,
         "tax_rate_applied": tax_rate,
         "nopat": None if (ebit is None or tax_rate is None) else ebit * (1.0 - tax_rate),
         "depreciation_amortization": da,
         "capex": capex,
-        "working_capital_change": None,
-        "working_capital_status": NOT_APPLICABLE,
-        # La raison a changé avec la v7 d'`xbrl_facts` : `accounts_payable` y
-        # est entré, donc « le concept manque » serait devenu faux. Ce qui
-        # manque maintenant, c'est la mesure sur l'univers qui autorise à faire
-        # entrer le ΔBFR dans le flux — une raison différente, et vraie.
-        "working_capital_reason": "working_capital_change_not_in_flow",
+        "working_capital_change": delta,
+        "working_capital_status": change["status"],
+        # La raison DIT laquelle des deux absences on regarde : le terme n'est
+        # pas dans le flux (décision, données présentes) ou il n'est pas
+        # calculable (données absentes). Les confondre enverrait chercher la
+        # panne au mauvais endroit — la leçon du `reason` de FINRA.
+        "working_capital_reason": (
+            change["reason"] if delta is None
+            else (None if include_working_capital else REASON_WC_NOT_IN_FLOW)
+        ),
+        "working_capital_in_flow": bool(include_working_capital and delta is not None),
     }
     coherence = capex_coherence(capex, da)
+    definition = FLOW_INCLUDING_WC if include_working_capital else FLOW_EXCLUDING_WC
     if missing or tax_rate is None:
         if tax_rate is None:
             missing.append(f"tax_rate[{year}]")
         return term(None, reason=None, missing_inputs=missing, components=components,
-                    capex_coherence=coherence, note=WORKING_CAPITAL_NOTE)
-    value = ebit * (1.0 - tax_rate) + da - capex
+                    capex_coherence=coherence, note=WORKING_CAPITAL_NOTE,
+                    flow_definition=definition,
+                    working_capital=_working_capital_block(change, None, include_working_capital))
+    excluding = ebit * (1.0 - tax_rate) + da - capex
+    including = None if delta is None else excluding - delta
+    if include_working_capital and delta is None:
+        # Demandé mais non calculable : on ne retombe PAS en silence sur l'autre
+        # définition. `value` reste `null` et la raison le dit — un flux servi
+        # sous le nom d'une définition qu'il n'a pas est exactement le chiffre
+        # plausible que ce module refuse.
+        return term(None, status=MISSING_INPUTS, reason=REASON_WC_UNAVAILABLE,
+                    missing_inputs=change["missing_inputs"], components=components,
+                    capex_coherence=coherence, note=WORKING_CAPITAL_NOTE,
+                    flow_definition=definition,
+                    working_capital=_working_capital_block(change, excluding,
+                                                           include_working_capital))
+    value = including if include_working_capital else excluding
     return term(value, missing_inputs=[], components=components,
-                capex_coherence=coherence, note=WORKING_CAPITAL_NOTE)
+                capex_coherence=coherence, note=WORKING_CAPITAL_NOTE,
+                flow_definition=definition,
+                working_capital=_working_capital_block(change, excluding,
+                                                       include_working_capital))
+
+
+WC_BIAS_OVERSTATES = "excluded_flow_overstates_free_cash_flow"
+WC_BIAS_UNDERSTATES = "excluded_flow_understates_free_cash_flow"
+
+
+def _working_capital_block(
+    change: dict[str, Any], excluding: float | None, included: bool
+) -> dict[str, Any]:
+    """Le ΔBFR, les deux flux, le déplacement, et le sens du biais — CHIFFRÉ.
+
+    Le sens du biais était servi comme une phrase générale (« pour une société
+    en croissance dont le BFR augmente… »). Il est désormais mesuré POUR CET
+    ÉMETTEUR : le signe du ΔBFR le dit, et le déplacement le chiffre. Une
+    phrase qui décrit deux cas de figure quand on connaît celui qu'on regarde
+    n'est plus une garantie, c'est du bruit.
+    """
+    delta = change["value"]
+    including = None if (delta is None or excluding is None) else excluding - delta
+    displacement = None
+    if delta is not None and excluding not in (None, 0):
+        displacement = (including / excluding - 1.0) * 100.0
+    bias = None
+    if delta is not None and delta != 0:
+        bias = WC_BIAS_OVERSTATES if delta > 0 else WC_BIAS_UNDERSTATES
+    return {
+        **change,
+        "in_flow": bool(included and delta is not None),
+        # La précédence des deux refus, SERVIE et non seulement commentée. Un
+        # agent qui lit ce bloc n'a pas à déduire de la prose que l'absence de
+        # donnée masque la décision : le champ le dit.
+        "reason_precedence": WC_REASON_PRECEDENCE,
+        "flow_excluding_working_capital_change": excluding,
+        "flow_including_working_capital_change": including,
+        "displacement_pct": displacement,
+        "bias_when_excluded": bias,
+        "flow_sign_changes": (
+            None if (excluding is None or including is None)
+            else (excluding > 0) != (including > 0)
+        ),
+        "note": WORKING_CAPITAL_NOTE,
+    }
 
 
 CAPEX_BELOW_DA = "capex_below_depreciation"
@@ -801,7 +1093,13 @@ def implied_growth(
     return term((low + high) / 2.0, **extra)
 
 
-def growth_history(series: qs._Series, years: list[int], tax_rate: float | None) -> dict[str, Any]:
+def growth_history(
+    series: qs._Series,
+    years: list[int],
+    tax_rate: float | None,
+    *,
+    include_working_capital: bool = False,
+) -> dict[str, Any]:
     """Croissance RÉELLEMENT observée du chiffre d'affaires et du flux libre.
 
     C'est la moitié utile du DCF inversé : une croissance implicite de 12 %
@@ -810,6 +1108,14 @@ def growth_history(series: qs._Series, years: list[int], tax_rate: float | None)
     à toute la série de FCFF — un FCFF historique recalculé avec le taux de
     CHAQUE exercice mélangerait un effet fiscal et un effet d'exploitation dans
     une même pente.
+
+    **La série suit la MÊME définition de flux que le flux de base**, ΔBFR
+    compris ou non. C'est l'argument qui a écarté l'inclusion par défaut :
+    comparer une croissance implicite ΔBFR inclus à un CAGR qui ne peut pas
+    l'inclure ferait un écart en points entre deux grandeurs différentes. Un
+    exercice sans ΔBFR rend donc son FCFF `null`, et le CAGR dont une borne
+    manque est `null` à son tour — honnêtement, et non sur la définition
+    d'à côté.
     """
     revenue_by_year = {y: _f(series.value("revenues", y)) for y in years}
     fcff_by_year: dict[int, float | None] = {}
@@ -819,8 +1125,12 @@ def growth_history(series: qs._Series, years: list[int], tax_rate: float | None)
         capex = _f(series.value("capex", y))
         if ebit is None or da is None or capex is None or tax_rate is None:
             fcff_by_year[y] = None
-        else:
-            fcff_by_year[y] = ebit * (1.0 - tax_rate) + da - capex
+            continue
+        flow = ebit * (1.0 - tax_rate) + da - capex
+        if include_working_capital:
+            delta = working_capital_change(series, y)["value"]
+            flow = None if delta is None else flow - delta
+        fcff_by_year[y] = flow
 
     def _cagrs(values: dict[int, float | None]) -> dict[str, Any]:
         if not years:
@@ -842,9 +1152,14 @@ def growth_history(series: qs._Series, years: list[int], tax_rate: float | None)
         "revenues": {str(y): revenue_by_year[y] for y in sorted(years, reverse=True)},
         "free_cash_flow": {str(y): fcff_by_year[y] for y in sorted(years, reverse=True)},
         "tax_rate_applied_to_history": tax_rate,
+        "flow_definition": FLOW_INCLUDING_WC if include_working_capital else FLOW_EXCLUDING_WC,
+        "working_capital_coverage": working_capital_coverage(series, years),
         "note": (
             "CAGR sur les exercices publiés ; `null` quand la base ou l'arrivée est "
-            "négative ou nulle — une croissance composée n'y est pas définie."
+            "négative ou nulle — une croissance composée n'y est pas définie. "
+            "`flow_definition` dit si le ΔBFR est dans la série ; quand il y est, "
+            "un exercice sans ΔBFR rend son flux `null` plutôt que de revenir à "
+            "l'autre définition."
         ),
     }
 
@@ -860,6 +1175,8 @@ def scenario_assumptions(
     years: list[int],
     terminal_growth: float,
     overrides: dict[str, float | None] | None = None,
+    *,
+    include_working_capital: bool = False,
 ) -> dict[str, dict[str, Any]]:
     """Les hypothèses des trois scénarios, DÉRIVÉES DE L'HISTOIRE et servies.
 
@@ -871,6 +1188,18 @@ def scenario_assumptions(
       le scénario BAS porte le capex le PLUS haut (+1 point) ;
     - **D&A / chiffre d'affaires** : celui de l'exercice de référence, identique
       dans les trois scénarios ; ce n'est pas la variable qui fait le débat ;
+    - **ΔBFR / chiffre d'affaires** (seulement si le ΔBFR est demandé dans le
+      flux) : la MOYENNE des cinq derniers exercices, identique dans les trois
+      scénarios. La moyenne et non l'exercice de référence, et c'est mesuré
+      (`docs/phase0/working-capital-univers.md`) : sur 613 émetteurs portant au
+      moins trois rapports ΔBFR/chiffre d'affaires dans cette même fenêtre de
+      cinq exercices, le ΔBFR de l'exercice de référence n'a le même signe que
+      la moyenne que **69,7 %** du temps, et son rapport à la moyenne a une
+      médiane de 0,689 pour un Q1 de −0,21 et un Q3 de 1,66. **Un ΔBFR d'un
+      seul exercice est un
+      événement, pas un régime** — exactement l'argument du capex moyen.
+      Identique dans les trois scénarios pour la même raison : un signe
+      instable ne fabrique pas une fourchette ;
     - **croissance perpétuelle** : le paramètre, identique dans les trois.
 
     Aucun écrêtage d'absurdité : un CAGR de +80 % sort tel quel, comme les Z″ à
@@ -891,16 +1220,23 @@ def scenario_assumptions(
     da_ratio = None if (da is None or not revenue) else da / revenue
 
     ratios = []
+    wc_ratios = []
     for y in sorted(years, reverse=True)[:5]:
         rev_y = _f(series.value("revenues", y))
         capex_y = _f(series.value("capex", y))
         if rev_y and capex_y is not None and rev_y > 0:
             ratios.append(capex_y / rev_y)
+        if include_working_capital and rev_y and rev_y > 0:
+            delta_y = working_capital_change(series, y)["value"]
+            if delta_y is not None:
+                wc_ratios.append(delta_y / rev_y)
     capex_ratio = sum(ratios) / len(ratios) if ratios else None
+    wc_ratio = sum(wc_ratios) / len(wc_ratios) if wc_ratios else None
 
     growth = overrides.get("revenue_growth", base_growth)
     margin = overrides.get("operating_margin", margin)
     capex_ratio = overrides.get("capex_pct_of_revenue", capex_ratio)
+    wc_ratio = overrides.get("working_capital_pct_of_revenue", wc_ratio)
     overridden = sorted(overrides)
 
     def _shift(value: float | None, points: float) -> float | None:
@@ -932,6 +1268,9 @@ def scenario_assumptions(
             "operating_margin": _shift(margin, dm),
             "capex_pct_of_revenue": _shift_capex(capex_ratio, dc),
             "da_pct_of_revenue": da_ratio,
+            "working_capital_pct_of_revenue": wc_ratio,
+            "working_capital_years_used": len(wc_ratios),
+            "flow_definition": FLOW_INCLUDING_WC if include_working_capital else FLOW_EXCLUDING_WC,
             "terminal_growth": terminal_growth,
             "base_revenue": revenue,
             "base_fiscal_year": year,
@@ -941,6 +1280,45 @@ def scenario_assumptions(
     }
 
 
+def currency_refusal(
+    price_currency: str | None, value_currency: str | None
+) -> str | None:
+    """Nom du refus de la comparaison valeur ↔ cours, ou `None` si elle est licite.
+
+    `value_currency` est la devise de PUBLICATION des comptes (celle de la
+    valeur par action), `price_currency` celle de COTATION. La marge de
+    sécurité les divise : si elles diffèrent, le quotient n'a pas d'unité.
+
+    **Deux refus distincts, et ce n'est pas un détail de nommage** :
+
+    - `REASON_MINOR_UNIT` quand la cotation est une SOUS-UNITÉ de la devise de
+      publication (`GBp` contre `GBP`) : il manque une division par cent,
+      facteur constant et connu, aucun taux ni aucune date ;
+    - `REASON_CURRENCY` dans tous les autres cas de divergence : il manque un
+      taux de change DATÉ et SOURCÉ (cf. `docs/devise-dcf.md` D1 — taux moyen
+      de l'exercice pour les flux, taux de clôture pour les positions, taux du
+      jour pour un cours).
+
+    Une sous-unité d'une AUTRE devise (`GBp` contre `USD`) rend
+    `REASON_CURRENCY` : il y faut les deux opérations, et celle qui bloque est
+    le taux. Une devise inconnue d'un côté rend aussi `REASON_CURRENCY` — la
+    licéité de la comparaison n'est alors pas démontrée, et c'est déjà la
+    lecture de `capital_structure`.
+
+    **Aucune conversion n'est faite ici.** Ce module nomme le refus ; il ne
+    divise pas par cent et ne lit aucun taux (`docs/devise-dcf.md` D3 : ce lot
+    livre la garde, parce qu'aucun émetteur ne serait débloqué par une
+    conversion tant que le ratio ADR est inconnu).
+    """
+    if price_currency is None or value_currency is None:
+        return REASON_CURRENCY
+    if price_currency == value_currency:
+        return None
+    if MINOR_UNIT_PARENT.get(price_currency) == value_currency:
+        return REASON_MINOR_UNIT
+    return REASON_CURRENCY
+
+
 def run_scenario(
     assumptions: dict[str, Any],
     horizon: int,
@@ -948,38 +1326,91 @@ def run_scenario(
     net_debt: float | None,
     shares: float | None,
     price: float | None,
+    *,
+    value_currency: str | None,
+    price_currency: str | None,
 ) -> dict[str, Any]:
     """Valeur d'entreprise, valeur des fonds propres, valeur par action.
 
-    `FCFF_t = CA_t × [marge×(1−t) + D&A/CA − capex/CA]`, avec le taux d'impôt
-    déjà porté par `margin_after_tax`. La valeur des fonds propres retranche la
+    `FCFF_t = CA_t × [marge×(1−t) + D&A/CA − capex/CA (− ΔBFR/CA)]`, avec le
+    taux d'impôt déjà porté par `margin_after_tax` et le dernier terme seulement
+    si `flow_definition` le demande. La valeur des fonds propres retranche la
     dette NETTE (dette financière − trésorerie), et la valeur par action la
     divise par les actions diluées ramenées dans la base d'aujourd'hui.
+
+    **Les DEUX devises sont des paramètres obligatoires**, et pas par
+    coquetterie : `value_per_share` sort en devise de PUBLICATION et `price`
+    arrive en devise de COTATION. Les diviser sans vérifier qu'elles
+    concordent rendrait un `margin_of_safety_pct` sans unité — jusqu'à 15,81 %
+    d'écart mesuré entre taux candidats sur un exercice
+    (`docs/phase0/devise-dcf.md` M5.2). Le refus du dépôt était INDIRECT :
+    devise divergente → capitalisation `undefined` → WACC `null` → tout
+    `null`, alors que `price` et `shares` sont remplis MÊME SUR CE REFUS
+    (`capital_structure`, dict `cap_extra`). Qui lèvera le verrou du ratio ADR
+    aurait donc obtenu un chiffre faux ; la garde est ici, nommée, et ne
+    dépend plus d'aucun effet de bord.
+
+    `value_per_share` reste SERVI dans tous les cas : il est juste, dans sa
+    devise, et cette devise est maintenant dite (`value_per_share_currency`).
+    Seule la comparaison au cours est refusée, avec sa raison
+    (`margin_of_safety_reason` — cf. `currency_refusal` pour la disjonction
+    sous-unité / change).
+
+    `margin_of_safety_reason` ne nomme que ce qui est PROPRE à la marge de
+    sécurité : l'absence de cours d'abord, la devise ensuite — la même
+    précédence que `capital_structure`, parce que sans cours il n'y a pas de
+    devise de cotation à comparer. Quand le scénario entier manque d'un
+    ingrédient (pas de WACC, pas d'actions), ce sont `status`, `reason` et
+    `missing_inputs` du scénario qui le disent, et ce champ reste à la raison
+    de devise s'il y en a une, sinon à `None`.
     """
+    # La devise se tranche AVANT tout calcul : c'est une propriété des unités,
+    # pas du résultat, et elle vaut donc même sur les chemins de refus.
+    #
+    # PRÉCÉDENCE, et elle est celle de `capital_structure`, pas une autre :
+    # l'absence de COURS passe devant la devise. Sans cours, il n'y a pas de
+    # devise de cotation à comparer — `market` non chargé rend `price` ET
+    # `quote_currency` à `None` — et servir là un refus de devise nommerait un
+    # défaut d'unité là où il n'y a qu'une donnée manquante.
+    if price is None or price <= 0:
+        mos_reason = REASON_NO_PRICE
+    else:
+        mos_reason = currency_refusal(price_currency, value_currency)
     revenue = assumptions.get("base_revenue")
     growth = assumptions.get("revenue_growth")
     margin_after_tax = assumptions.get("margin_after_tax")
     da_ratio = assumptions.get("da_pct_of_revenue")
     capex_ratio = assumptions.get("capex_pct_of_revenue")
     terminal = assumptions.get("terminal_growth")
-    missing = [
-        name
-        for name, value in (
-            ("base_revenue", revenue),
-            ("revenue_growth", growth),
-            ("margin_after_tax", margin_after_tax),
-            ("da_pct_of_revenue", da_ratio),
-            ("capex_pct_of_revenue", capex_ratio),
-            ("wacc", discount),
-        )
-        if value is None
+    # Le ΔBFR n'entre dans le flux unitaire que si la définition le demande, et
+    # il est alors EXIGÉ : sans lui, le scénario retomberait en silence sur
+    # l'autre définition tout en portant son nom.
+    wants_wc = assumptions.get("flow_definition") == FLOW_INCLUDING_WC
+    wc_ratio = assumptions.get("working_capital_pct_of_revenue")
+    required = [
+        ("base_revenue", revenue),
+        ("revenue_growth", growth),
+        ("margin_after_tax", margin_after_tax),
+        ("da_pct_of_revenue", da_ratio),
+        ("capex_pct_of_revenue", capex_ratio),
+        ("wacc", discount),
     ]
+    if wants_wc:
+        required.append(("working_capital_pct_of_revenue", wc_ratio))
+    missing = [name for name, value in required if value is None]
     empty = {
         "enterprise_value": None,
         "equity_value": None,
         "value_per_share": None,
+        # La valeur par action NOMME sa devise, et le cours la sienne. Une
+        # valeur par action sans son unité est inutilisable — c'est la classe
+        # de défaut de « la capitalisation servie sans unité », déjà payée deux
+        # fois dans ce dépôt.
+        "value_per_share_currency": value_currency,
         "price": price,
+        "price_currency": price_currency,
         "margin_of_safety_pct": None,
+        "margin_of_safety_reason": mos_reason,
         "base_free_cash_flow": None,
     }
     if missing:
@@ -987,7 +1418,7 @@ def run_scenario(
     if discount <= terminal:
         return term(None, status=UNDEFINED, reason=REASON_G_OVER_WACC,
                      missing_inputs=[], **empty)
-    unit = margin_after_tax + da_ratio - capex_ratio
+    unit = margin_after_tax + da_ratio - capex_ratio - (wc_ratio if wants_wc else 0.0)
     base_flow = revenue * unit
     ev = present_value(base_flow, growth, horizon, discount, terminal)
     if ev is None:
@@ -1002,7 +1433,9 @@ def run_scenario(
         return term(None, reason=REASON_NO_SHARES, missing_inputs=[], **filled)
     per_share = equity / shares
     filled["value_per_share"] = per_share
-    if price is not None and price > 0:
+    # LA GARDE. `per_share` est en devise de PUBLICATION, `price` en devise de
+    # COTATION : sans `mos_reason is None`, ce quotient n'aurait pas d'unité.
+    if mos_reason is None:
         filled["margin_of_safety_pct"] = (per_share / price - 1.0) * 100.0
     return term(per_share, missing_inputs=[], **filled)
 
@@ -1029,6 +1462,8 @@ def sensitivity_grid(
     net_debt: float | None,
     shares: float | None,
     price: float | None,
+    value_currency: str | None,
+    price_currency: str | None,
 ) -> dict[str, Any]:
     """Grille 3×3 : ±1 point de prime de risque × ±1 point de croissance perpétuelle.
 
@@ -1056,6 +1491,7 @@ def sensitivity_grid(
                 per_share = run_scenario(
                     {**central_assumptions, "terminal_growth": g_term},
                     horizon, w, net_debt, shares, price,
+                    value_currency=value_currency, price_currency=price_currency,
                 )["value"]
             cells.append({
                 "equity_risk_premium_delta_pp": round(d_erp * 100, 6),
@@ -1247,6 +1683,15 @@ def build_cost_of_capital(
         "cik_source": fundamentals.get("cik_source"),
         "taxonomy": fundamentals.get("taxonomy"),
         "currency": currency,
+        # La devise dans laquelle le DCF CONCLUT. C'est la devise de
+        # PUBLICATION des comptes, parce que la valeur par action descend du
+        # FCFF, et le dire explicitement n'est pas une redite de `currency` :
+        # l'en-tête portait jusqu'ici UN seul champ de devise, et rien ne
+        # disait que la conclusion n'était pas dans la devise du COURS auquel
+        # elle est comparée (`capital_structure.market_value_of_equity`
+        # .quote_currency). Une valeur par action sans son unité est
+        # inutilisable — cf. `docs/devise-dcf.md` D3.
+        "value_per_share_currency": currency,
         "balance_sheet": "classified" if classified else "unclassified",
         "fiscal_year": year,
         "fiscal_period_end": period_end_of(series.concepts, year) if year else None,
@@ -1435,6 +1880,7 @@ def build_dcf(
     horizon_years: int = HORIZON_DEFAULT,
     terminal_growth: float | None = None,
     scenario_overrides: dict[str, float | None] | None = None,
+    include_working_capital: bool = False,
 ) -> dict[str, Any]:
     """Payload `/dcf` : le DCF INVERSÉ d'abord, le DCF direct ensuite.
 
@@ -1444,11 +1890,25 @@ def build_dcf(
     """
     fundamentals = fundamentals or {}
     series = qs._Series(fundamentals)
+    # Filtre par clés NOMMÉMENT listées : un champ absent de cette liste ne
+    # serait JAMAIS servi par `/dcf`, en silence. C'est le piège qui guette
+    # `value_per_share_currency` — la devise de la conclusion, qui doit
+    # voyager jusqu'au payload y compris sur les chemins de refus précoce.
     base = {k: v for k, v in cost_block.items()
             if k in ("symbol", "entity_name", "cik", "cik_source", "taxonomy",
-                     "currency", "balance_sheet", "fiscal_year",
-                     "fiscal_period_end", "shape_version", "notice",
-                     "definitions_doc")}
+                     "currency", "value_per_share_currency", "balance_sheet",
+                     "fiscal_year", "fiscal_period_end", "shape_version",
+                     "notice", "definitions_doc")}
+
+    # La DÉFINITION demandée survit au refus. `params` complet n'a pas de sens
+    # ici — il n'y a ni horizon retenu ni scénario — mais le nom de la
+    # définition, lui, en a : sans lui, un appelant qui a demandé le ΔBFR et
+    # reçoit un refus rangerait la réponse sous l'AUTRE définition.
+    asked = {
+        "flow_definition": FLOW_INCLUDING_WC if include_working_capital
+        else FLOW_EXCLUDING_WC,
+        "include_working_capital": bool(include_working_capital),
+    }
 
     if cost_block.get("status") == NOT_APPLICABLE:
         return {
@@ -1456,6 +1916,7 @@ def build_dcf(
             "status": NOT_APPLICABLE,
             "reason": cost_block.get("reason"),
             "applicability_note": cost_block.get("applicability_note"),
+            "params": asked,
             "cost_of_capital": cost_block,
             "free_cash_flow": None,
             "reverse_dcf": None,
@@ -1466,6 +1927,7 @@ def build_dcf(
     if year is None:
         return {
             **base, "status": MISSING_INPUTS, "reason": "no_fiscal_year_with_net_income",
+            "params": asked,
             "cost_of_capital": cost_block, "free_cash_flow": None,
             "reverse_dcf": None, "dcf_fcff": None,
         }
@@ -1483,9 +1945,18 @@ def build_dcf(
     net_debt = (structure.get("net_debt") or {}).get("value")
     shares = ((structure.get("market_value_of_equity") or {}).get("shares") or {}).get("value")
     price = (structure.get("market_value_of_equity") or {}).get("price")
+    # Les DEUX devises de la conclusion, relues là où elles sont déjà servies
+    # (`cap_extra`). Elles descendent jusqu'à `run_scenario`, qui les EXIGE :
+    # le refus ne dépend plus de l'absence accidentelle de WACC.
+    price_currency = (structure.get("market_value_of_equity") or {}).get("quote_currency")
+    value_currency = cost_block.get("currency")
 
-    fcff = free_cash_flow_to_firm(series, year, tax_rate)
-    history = growth_history(series, years, tax_rate)
+    fcff = free_cash_flow_to_firm(
+        series, year, tax_rate, include_working_capital=include_working_capital
+    )
+    history = growth_history(
+        series, years, tax_rate, include_working_capital=include_working_capital
+    )
 
     # Valeur d'entreprise IMPLIQUÉE PAR LE COURS : capitalisation + dette
     # comptable − trésorerie. C'est le nombre que le DCF inversé prend comme
@@ -1518,7 +1989,10 @@ def build_dcf(
             for h in HISTORY_HORIZONS_YEARS
         })
 
-    assumptions = scenario_assumptions(series, year, years, g_term, scenario_overrides)
+    assumptions = scenario_assumptions(
+        series, year, years, g_term, scenario_overrides,
+        include_working_capital=include_working_capital,
+    )
     for block in assumptions.values():
         margin = block.get("operating_margin")
         block["margin_after_tax"] = (
@@ -1526,7 +2000,9 @@ def build_dcf(
         )
         block["tax_rate_applied"] = tax_rate
     scenarios = {
-        name: run_scenario(block, horizon_years, w, net_debt, shares, price)
+        name: run_scenario(block, horizon_years, w, net_debt, shares, price,
+                           value_currency=value_currency,
+                           price_currency=price_currency)
         for name, block in assumptions.items()
     }
     for name, block in assumptions.items():
@@ -1548,6 +2024,8 @@ def build_dcf(
         net_debt=net_debt,
         shares=shares,
         price=price,
+        value_currency=value_currency,
+        price_currency=price_currency,
     )
 
     return {
@@ -1560,13 +2038,24 @@ def build_dcf(
             "growth_pattern": "constant_over_explicit_period",
             "terminal_growth": g_term_block,
             "flow": "free_cash_flow_to_firm",
+            # La DÉFINITION du flux est servie, parce qu'un flux libre qui
+            # changerait de définition sans se nommer serait invisible pour un
+            # lecteur qui compare deux dates. Elle entre aussi dans la clé de
+            # cache (cf. `valuation.build_cache_key`).
+            "flow_definition": fcff.get("flow_definition"),
+            "include_working_capital": bool(include_working_capital),
+            "working_capital_rule": WORKING_CAPITAL_RULE,
             "discount_rate": "wacc",
         },
         "cost_of_capital": cost_block,
         "free_cash_flow": {
             **fcff,
             "fiscal_year": year,
-            "formula": "operating_income*(1-t) + depreciation_amortization - capex",
+            "formula": (
+                "operating_income*(1-t) + depreciation_amortization - capex"
+                " - working_capital_change" if include_working_capital
+                else "operating_income*(1-t) + depreciation_amortization - capex"
+            ),
             "history": history,
         },
         # --- Le DCF INVERSÉ passe devant (règle 3) -------------------------
@@ -1584,6 +2073,8 @@ def build_dcf(
                 cash_and_equivalents=cash,
             ),
             "base_free_cash_flow": fcff["value"],
+            "base_flow_definition": fcff.get("flow_definition"),
+            "working_capital": fcff.get("working_capital"),
             "implied_growth": implied,
             "history_comparison": {
                 **history,
@@ -1624,9 +2115,17 @@ def build_dcf(
                     "D&A / chiffre d'affaires de l'exercice de référence, identique "
                     "dans les trois scénarios"
                 ),
+                "working_capital_pct_of_revenue": (
+                    "MOYENNE du ΔBFR / chiffre d'affaires sur 5 exercices, identique "
+                    "dans les trois scénarios, et prise en compte SEULEMENT si "
+                    "`include_working_capital=true` — un ΔBFR d'un seul exercice est un "
+                    "événement, pas un régime (même signe que la moyenne 69,7 % du "
+                    "temps, mesuré sur 613 émetteurs)"
+                ),
                 "working_capital_change": WORKING_CAPITAL_NOTE,
                 "overridable": [
                     "revenue_growth", "operating_margin", "capex_pct_of_revenue",
+                    "working_capital_pct_of_revenue",
                     "terminal_growth", "equity_risk_premium", "cost_of_debt",
                 ],
             },

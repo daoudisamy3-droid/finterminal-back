@@ -1231,6 +1231,8 @@ def register(server: FastMCP) -> None:
         revenue_growth: float | None = None,
         operating_margin: float | None = None,
         capex_pct_of_revenue: float | None = None,
+        include_working_capital: bool | None = None,
+        working_capital_pct_of_revenue: float | None = None,
     ) -> dict[str, Any]:
         """DCF INVERSÉ puis DCF direct FCFF — des MODÈLES SOUS HYPOTHÈSES SERVIES.
 
@@ -1254,6 +1256,19 @@ def register(server: FastMCP) -> None:
         fabrique dans `assumption_rules`. `margin_of_safety_pct` est l'écart
         ARITHMÉTIQUE entre la valeur du modèle et le cours, rien d'autre.
 
+        LA DEVISE DE LA CONCLUSION EST SERVIE, ET ELLE N'EST PAS CELLE DU
+        COURS. `value_per_share_currency` dit en quelle devise le modèle
+        conclut — celle de PUBLICATION des comptes — et `price_currency` celle
+        de COTATION. Quand elles diffèrent, `margin_of_safety_pct` est `null`
+        et `margin_of_safety_reason` dit laquelle des deux réparations manque,
+        et elles ne sont pas la même : un taux de change DATÉ
+        (`quote_currency_differs_from_presentation_currency`), ou une simple
+        division par cent quand la cotation est une sous-unité de la devise
+        des comptes — les pence, par exemple
+        (`quote_currency_is_a_minor_unit_of_presentation_currency`). Aucune
+        conversion n'est faite : le refus est NOMMÉ, jamais comblé. La valeur
+        par action, elle, reste servie — elle est juste, dans sa devise.
+
         NE JAMAIS CITER UNE VALEUR SANS SA SENSIBILITÉ. `sensitivity.cells`
         sert une grille de 9 cellules : ±1 point de prime de risque × ±1 point
         de croissance perpétuelle, chacune avec son WACC, sa croissance
@@ -1261,12 +1276,42 @@ def register(server: FastMCP) -> None:
         croissance implicite va de 14,3 % à 22,0 % selon la cellule — un
         chiffre unique y serait trompeur.
 
-        LE BESOIN EN FONDS DE ROULEMENT N'EST PAS DANS LE FLUX. Les trois
-        jambes sont pourtant servies depuis la v7 d'`xbrl_facts`
-        (`accounts_receivable`, `inventory`, `accounts_payable`) : ce qui
-        manque est la mesure qui autorise à déplacer le flux libre de tous les
-        émetteurs. `free_cash_flow.components.working_capital_change` est
-        `null` avec sa raison, et la note dit le SENS DU BIAIS.
+        LE BESOIN EN FONDS DE ROULEMENT EST MESURÉ ET SERVI, MAIS HORS DU FLUX
+        PAR DÉFAUT. `free_cash_flow.working_capital` porte le ΔBFR de
+        l'exercice, son SENS (`working_capital_consumed_cash` /
+        `..._released_cash`), les DEUX valeurs du flux et le déplacement en %
+        entre elles. `include_working_capital=true` le fait entrer dans le flux,
+        et `params.flow_definition` dit toujours laquelle des deux définitions a
+        servi : NE JAMAIS COMPARER DEUX RÉPONSES SANS LIRE CE CHAMP.
+
+        Le défaut est mesuré, pas frileux, et la mesure est COMMITÉE
+        (`docs/phase0/working-capital-univers.md`, bulk SEC du 2026-10-03) :
+        inclure le ΔBFR déplace le flux de −10,5 % en médiane (Q1 −34,8 %,
+        Q3 1,9 %) sur 610 émetteurs, dont 67,9 % bougent de plus de 10 %, donc
+        le terme est chiffré dans la réponse. Mais il n'est calculable que pour
+        49,8 % des émetteurs dont le FCFF l'est (667 sur 1 339), et la chaîne ne
+        tient sur les dix exercices de l'historique que pour 56,2 % DE CES 667
+        — le dénominateur change entre ces deux pourcentages, ils ne se
+        comparent pas et ne s'additionnent pas. En faire le défaut ferait donc
+        porter au même champ deux définitions selon la couverture.
+
+        PRÉCÉDENCE DES DEUX REFUS. Quand le ΔBFR n'est pas calculable,
+        `working_capital_reason` porte
+        `working_capital_change_unavailable_for_fiscal_year` MÊME en
+        `include_working_capital=false` : la donnée absente gagne sur la
+        décision. `working_capital_change_not_in_flow` ne paraît donc que là où
+        la donnée EST présente et où le défaut l'a écartée — tester cette seule
+        raison pour détecter « le défaut l'a exclu » ne rend RIEN chez les
+        émetteurs sans ΔBFR.
+
+        Quand il est demandé et qu'un exercice ne l'a pas, le flux de cet
+        exercice est `null` — jamais un retour silencieux à l'autre définition.
+        `working_capital_coverage` dit quels exercices en ont un et lesquels
+        n'en ont pas, sous les clés
+        `fiscal_years_with_working_capital_change` et
+        `fiscal_years_without_working_capital_change` : elles ne portent PAS le
+        nom `years_available` du niveau du dessus, qui compte les exercices
+        avec un chiffre d'affaires.
 
         VÉRIFIER `free_cash_flow.capex_coherence`. Un capex durablement
         inférieur aux amortissements (`capex_below_depreciation`) signale le
@@ -1280,9 +1325,17 @@ def register(server: FastMCP) -> None:
         Paramètres, tous optionnels et tous servis dans la réponse :
         `horizon_years` (5 ou 10, défaut 10 ; toute autre valeur -> 422),
         `terminal_growth`, `equity_risk_premium`, `cost_of_debt`,
-        `revenue_growth`, `operating_margin`, `capex_pct_of_revenue` — les
-        trois derniers portent sur le scénario CENTRAL, les scénarios bas et
-        haut restant à leur écart de la règle. Tous en FRACTION (0.02 = 2 %).
+        `revenue_growth`, `operating_margin`, `capex_pct_of_revenue`,
+        `working_capital_pct_of_revenue` — ces quatre-là portent sur le scénario
+        CENTRAL, les scénarios bas et haut restant à leur écart de la règle, et
+        le dernier n'a d'effet que si `include_working_capital` vaut `true`.
+        Tous en FRACTION (0.02 = 2 %). Plus `include_working_capital` (booléen),
+        dont le défaut DÉCLARÉ ici est « non précisé » : omis, le paramètre
+        n'est pas relayé et le service applique SON défaut, qui est `false`.
+        La nuance n'est pas rhétorique — les huit paramètres de cet outil
+        partagent la convention `if v is not None`, et annoncer « défaut
+        `false` » laisserait croire que l'outil envoie `false`, donc qu'un
+        changement de défaut côté service ne changerait rien ici.
 
         BANQUES ET ASSUREURS : `not_applicable` + raison, jamais un chiffre. US
         uniquement -> 404 `out_of_coverage` sinon.
@@ -1297,6 +1350,8 @@ def register(server: FastMCP) -> None:
                 ("revenue_growth", revenue_growth),
                 ("operating_margin", operating_margin),
                 ("capex_pct_of_revenue", capex_pct_of_revenue),
+                ("working_capital_pct_of_revenue", working_capital_pct_of_revenue),
+                ("include_working_capital", include_working_capital),
             )
             if v is not None
         }

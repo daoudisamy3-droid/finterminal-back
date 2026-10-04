@@ -341,6 +341,13 @@ C'est la raison pour laquelle la borne servie est 18 ans et pas 20. Mesuré sur
 | 20 ans | 204 919, 204 919, 204 919 | REFUSÉ (119 octets de trop) | 0 octet |
 | `max` | 205 026, 205 026, 204 966 | REFUSÉ | **60 octets** |
 
+**Et c'est pour cette raison que ce document se contredit en apparence**, ce
+qui est voulu plutôt que corrigé : le tableau du §1 porte `ISDW.L | 1wk | 20y`
+à **204 783 octets, donc un PASSAGE**, là où les trois appels du tableau
+ci-dessus rendent 204 919, donc un refus. 136 octets séparent les deux
+mesures de la même chose. Lisser l'un sur l'autre masquerait exactement le
+fait qui décide de la borne.
+
 Le balayage de la section 2 avait rendu 204 826 octets à 19 ans — donc un
 REFUS — là où ces trois appels rendent 204 743, donc un passage. **L'écart
 entre deux mesures de la même chose dépasse la marge au plafond.** La cause

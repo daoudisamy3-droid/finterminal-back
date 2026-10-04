@@ -10,7 +10,7 @@ Lecture seule : aucune écriture en base, aucun DDL.
   `universe`, 7 082 résolus en CIK, soit
   **5 889 CIK distincts** — un émetteur est un
   déposant, pas une ligne de cotation ;
-- durée du parcours : 430,9 s.
+- durée du parcours : 357,0 s.
 
 ## 1. Les cinq dénominateurs, et ils ne sont pas les mêmes
 

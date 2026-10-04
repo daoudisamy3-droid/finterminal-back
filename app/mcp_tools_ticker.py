@@ -281,7 +281,13 @@ def register(server: FastMCP) -> None:
         `concept_absent_from_interim_statement` (cadre présent, POSTE absent :
         ce n'est pas le même refus), `interims_older_than_ttm_cutoff`,
         `interim_period_missing_from_window`, `interim_cadence_unreadable`,
-        `no_ttm_value_served` ; plus `cadence_months`, `periods_used`,
+        `concept_not_verifiable_by_period_aggregation` (poste PAR ACTION : le
+        BPA glissant est le quotient de deux agrégats, pas l'agrégat d'une
+        période, et le nombre d'actions bouge pendant la fenêtre — la somme des
+        BPA trimestriels manque de 0,95 % sur `INTC` à 3,12 % sur `6758.T` ;
+        cette fenêtre n'est PAS démontrée et ne peut pas l'être par
+        agrégation), `no_ttm_value_served` — NEUF statuts en tout ;
+        plus `cadence_months`, `periods_used`,
         `periods_missing`, `interim_aggregate`, `relative_gap`. **`months_covered` ne
         vaut 12 que si la fenêtre est PROUVÉE** ; ailleurs il est `null`, parce
         qu'une durée supposée vaut un chiffre inventé.

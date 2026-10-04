@@ -800,3 +800,121 @@ def test_repair_true_is_absent_from_the_lot():
         source = (REPO_ROOT / path).read_text(encoding="utf-8")
         assert "repair=True" not in source, path
         assert "repair =" not in source, path
+
+
+#: Un dénombrement de statuts annoncé en français, en mots ou en chiffres —
+#: « NEUF statuts », « 9 statuts ». Sert à attraper un texte servi qui affirme
+#: un compte que le code contredit.
+#:
+#: `un` et `une` en sont volontairement ABSENTS : « un statut de fenêtre par
+#: concept » parle de GRANULARITÉ, pas du cardinal de l'ensemble, et la première
+#: écriture de ce test échouait dessus sur une phrase parfaitement juste. Un
+#: texte ne peut pas annoncer sérieusement que l'ensemble ne compte qu'un
+#: statut, donc rien n'est perdu à ne pas le surveiller.
+_NUMBER_WORDS = {
+    "deux": 2, "trois": 3, "quatre": 4, "cinq": 5,
+    "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11,
+    "douze": 12,
+}
+ANNOUNCED_WORD = re.compile(
+    r"\b(" + "|".join(_NUMBER_WORDS) + r")\s+statuts?\b", re.IGNORECASE
+)
+ANNOUNCED_DIGIT = re.compile(r"\b(\d+)\s+statuts?\b", re.IGNORECASE)
+
+
+def _announced_status_counts(text: str) -> list[int]:
+    """Tous les dénombrements de statuts qu'un texte ANNONCE."""
+    flat = _normalise(text)
+    out = [_NUMBER_WORDS[m.group(1).lower()] for m in ANNOUNCED_WORD.finditer(flat)]
+    out += [int(m.group(1)) for m in ANNOUNCED_DIGIT.finditer(flat)]
+    return out
+
+
+def test_every_window_status_is_CITED_in_the_texts_that_ENUMERATE_them():
+    """LE DÉFAUT QU'UN AGENT DU FRONT A TROUVÉ, ET QUI VALAIT UNE LIVRAISON FAUSSE.
+
+    Mesuré le 2026-10-04 : `WINDOW_STATUSES` portait **9** entrées, la
+    description de la route en annonçait « HUIT » et n'en citait que **8**, et
+    la description de l'outil MCP en citait **8** sans annoncer de compte. Le
+    manquant était le même des deux côtés :
+    `concept_not_verifiable_by_period_aggregation`, celui du BPA.
+
+    Ces deux textes ne sont pas de la documentation : ils sont servis par
+    l'OpenAPI et par `list_tools()`, donc ils SONT le contrat. Un front qui
+    construit sa table de libellés en les croyant livre huit libellés, et le
+    statut du BPA tombe dans le trou du chemin heureux — précisément la faute
+    que le front a payée par ailleurs.
+
+    Ce test porte sur le FOND, pas sur le mot : il ne cherche ni « neuf » ni un
+    nombre écrit en dur. Il exige que **chaque entrée de `WINDOW_STATUSES` soit
+    citée** dans les deux textes de contrat, et il n'a donc **aucune liste à
+    maintenir** — ajouter un statut à la constante sans le citer casse ce test.
+    """
+    statuses = list(yf_ttm.WINDOW_STATUSES)
+    assert len(statuses) == len(set(statuses)), "les statuts doivent être distincts"
+
+    # Les deux textes qui ÉNUMÈRENT les statuts sont les deux CONTRATS : celui
+    # de l'appelant HTTP et celui de l'agent MCP. Ils sont lus tels qu'ils sont
+    # SERVIS, pas relus dans le source.
+    enumerating = {
+        "description de la route (OpenAPI réelle)": _route_ttm_description(),
+        "description de l'outil MCP (list_tools)": _mcp_fundamentals_long_description(),
+    }
+    for where, text in enumerating.items():
+        flat = _normalise(text)
+        missing = [status for status in statuses if status not in flat]
+        assert not missing, (
+            f"{where} ne cite pas {len(missing)} statut(s) sur {len(statuses)} : "
+            f"{missing}. Un texte SERVI qui énumère les statuts doit les "
+            "énumérer TOUS — un consommateur qui le croit construit une table "
+            "incomplète."
+        )
+
+
+def test_no_served_text_announces_a_status_count_the_code_contradicts():
+    """Tout dénombrement ANNONCÉ dans un texte servi doit valoir la longueur réelle.
+
+    Second volet du même défaut, et il est distinct du premier : la route
+    annonçait « HUIT statuts » en en citant huit, donc elle était cohérente avec
+    elle-même et fausse quand même. C'est la classe de faute payée trois fois le
+    2026-10-04 — un texte servi qui affirme un dénombrement que le code
+    contredit.
+
+    Aucun nombre n'est écrit en dur ici : le compte attendu est
+    `len(WINDOW_STATUSES)`, et les comptes annoncés sont extraits par regex,
+    en mots français comme en chiffres.
+
+    LIMITE CONNUE, à lire avant de supprimer ce test. La regex ne distingue pas
+    un CARDINAL de l'ensemble (« NEUF statuts, nommés et disjoints : … ») d'un
+    dénombrement d'OBSERVATIONS qui emploie les mêmes mots (« Trois statuts chez
+    un même émetteur », phrase juste, dans `docs/ttm-non-us.md`). Elle ne
+    surveille donc que les textes SERVIS, pas la documentation — et si un jour
+    un texte servi porte légitimement un dénombrement qui n'est pas le cardinal,
+    la bonne réponse est de reformuler ou de restreindre la portée, **pas** de
+    retirer la garde : c'est un cardinal faux qui a coûté une table de libellés
+    incomplète au front. `un`/`une` sont déjà exclus pour cette raison.
+    """
+    attendu = len(yf_ttm.WINDOW_STATUSES)
+    served = {
+        "description de la route (OpenAPI réelle)": _route_ttm_description(),
+        "description de l'outil MCP (list_tools)": _mcp_fundamentals_long_description(),
+        "docstring du module yf_ttm": yf_ttm.__doc__ or "",
+        "docstring de build_ttm": yf_ttm.build_ttm.__doc__ or "",
+        "notes du payload": " ".join(
+            built("AAPL")["ttm_coverage"]["notes"]
+            + built("RIO.L")["ttm_coverage"]["notes"]
+            + built("IBE.MC")["ttm_coverage"]["notes"]
+        ),
+    }
+    vus = 0
+    for where, text in served.items():
+        for annonce in _announced_status_counts(text):
+            vus += 1
+            assert annonce == attendu, (
+                f"{where} annonce {annonce} statuts alors que "
+                f"`WINDOW_STATUSES` en porte {attendu}."
+            )
+    assert vus >= 1, (
+        "plus aucun texte servi ne dénombre les statuts — vérifier ce test "
+        "plutôt que de le supprimer"
+    )

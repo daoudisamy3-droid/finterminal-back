@@ -2314,13 +2314,19 @@ async def get_fundamentals_ttm(
     LUI-MÊME.** Chaque concept porte un bloc `window` : le rythme de publication
     lu dans les états intermédiaires (`cadence_months`), les périodes réellement
     sommées (`periods_used`), celles qui manquent (`periods_missing`), la somme
-    (`interim_aggregate`), l'écart relatif, et surtout `window.status`. HUIT statuts,
+    (`interim_aggregate`), l'écart relatif, et surtout `window.status`. NEUF statuts,
     nommés et DISJOINTS : `verified_against_interim_periods`,
     `interim_aggregate_diverges_from_ttm`, `no_interim_statement_available` (émetteur
     semestriel, aucun cadre intermédiaire), `concept_absent_from_interim_statement`
     (cadre présent, POSTE absent — ce n'est pas le même refus),
     `interims_older_than_ttm_cutoff`, `interim_period_missing_from_window`,
-    `interim_cadence_unreadable`, `no_ttm_value_served`.
+    `interim_cadence_unreadable`,
+    `concept_not_verifiable_by_period_aggregation` (poste PAR ACTION : le BPA
+    glissant est le quotient de deux agrégats, pas l'agrégat d'une période, et
+    le nombre d'actions bouge pendant la fenêtre — la somme des BPA
+    trimestriels manque de 0,95 % sur `INTC` à 3,12 % sur `6758.T`, donc cette
+    fenêtre n'est PAS démontrée et ne peut pas l'être par agrégation),
+    `no_ttm_value_served`.
     **`months_covered` ne vaut 12 que quand la fenêtre est PROUVÉE** — ailleurs
     il est `null`, parce qu'une durée supposée vaut un chiffre inventé.
 

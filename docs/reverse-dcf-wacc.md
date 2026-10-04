@@ -309,32 +309,118 @@ indéfiniment. Défaut : 2 %, l'inflation de long terme visée par la Fed et la
 BCE — une **hypothèse**, servie comme telle.
 
 `margin_of_safety_pct` est l'écart **arithmétique** entre la valeur du modèle
-et le cours. Rien d'autre.
+et le cours. Rien d'autre — **mais il n'est servi que si les deux termes sont
+dans la MÊME devise**, et c'est une garde explicite depuis le 2026-10-04.
+
+La valeur par action sort de comptes libellés en devise de **PUBLICATION** ; le
+cours est en devise de **COTATION**. Les deux diffèrent réellement (RIO.L cote
+en pence et publie en dollars). Le payload dit donc maintenant **les deux
+unités, là où elles sont divisées** :
+
+| champ | ce qu'il dit |
+| --- | --- |
+| `value_per_share_currency` | la devise de la valeur du modèle (= celle des comptes) |
+| `price_currency` | la devise du cours, par scénario |
+| `margin_of_safety_reason` | pourquoi l'écart n'est **pas** servi, quand il ne l'est pas |
+
+**Trois refus, disjoints, et leur précédence est servie et non devinée :**
+
+1. **`price_unavailable`** — ni cours ni devise de cotation. Une donnée manque ;
+   ce n'est pas un défaut d'unité. Ce refus passe **avant** les deux autres,
+   comme il le fait déjà dans `capital_structure` : deux absences différentes ne
+   se confondent pas.
+2. **`quote_currency_is_a_minor_unit_of_presentation_currency`** — `GBp`/`GBX`
+   vers `GBP`, `ZAc` vers `ZAR`, `ILA` vers `ILS`. Ce qui manque est une
+   **division par cent**, facteur constant et connu : **ni taux, ni date**.
+3. **`quote_currency_differs_from_presentation_currency`** — tout le reste. Ce
+   qui manque est un **taux daté et sourcé**.
+
+**Aucune conversion n'est faite.** Un facteur de sous-unité **n'est pas** un taux
+de change, et les confondre est la faute mesurée par `docs/pence-total-return.md`
+(+50,8 % de rendement total servi au lieu de +112,2 % sur RIO.L). D'où la
+séparation des refus 2 et 3 : un appelant doit pouvoir distinguer « il me manque
+un taux » de « il me manque une division par cent ».
+
+La décision sur **quel** taux, le jour où la conversion s'écrira, est déjà prise,
+datée et sourcée — comme la prime de risque de la règle 1 : **`docs/devise-dcf.md`**,
+mesurée dans `docs/phase0/devise-dcf.md`. En résumé : **taux moyen de l'exercice
+pour les flux, taux de clôture pour les positions** (recoupé à 0,21 % et 0,03 %
+sur les 54 périodes que Diageo publie dans les deux devises), et les capitaux
+propres comptables ne sont **pas** traduisibles (`RetainedEarnings` à +45,86 %
+du meilleur candidat).
 
 ---
 
-## 8. Le besoin en fonds de roulement n'est pas dans le flux
+## 8. Le besoin en fonds de roulement est MESURÉ et servi, hors du flux par défaut
 
-`accounts_payable` **n'est pas** dans les 35 concepts d'`xbrl_facts`. Sont
-présents `accounts_receivable` et `inventory` — **les deux emplois du BFR sans
-la ressource qui les finance.**
+> **Cette section disait « le besoin en fonds de roulement n'est pas dans le
+> flux », et chacune de ses prémisses est devenue fausse.** Réécrite le
+> 2026-10-04. Le chemin précédent est conservé ci-dessous parce qu'il explique
+> *pourquoi* le refus avait raison tant qu'il a duré.
 
-**Le ΔBFR n'est donc pas calculé, et il n'est pas approximé sur les deux postes
-disponibles.** Un ΔBFR à sens unique ressemblerait trait pour trait à un ΔBFR
-complet ; c'est la famille de faute que le dépôt refuse partout. Le poste sort
-`null` avec `accounts_payable_not_in_concepts`.
+`accounts_payable` **est arrivé** avec back #115 (chaîne capex complète +
+dettes fournisseurs). Les **trois** jambes du BFR sont donc servies —
+`accounts_receivable`, `inventory`, `accounts_payable` — et le poste qui
+bloquait tout n'existe plus.
 
-**Le sens du biais est servi**, parce qu'un trou nommé sans son sens laisse
-croire que l'erreur est symétrique : pour une société en croissance dont le BFR
-augmente, exclure le ΔBFR **surestime** le flux libre, donc **surestime** la
-valeur du DCF direct et **sous-estime** la croissance implicite du DCF inversé ;
-pour une société financée par ses fournisseurs, le biais est inverse.
+**Le ΔBFR est aujourd'hui mesuré, chiffré et servi, dans les deux modes**, et
+`include_working_capital=true` le fait entrer dans le flux. `params.flow_definition`
+nomme **toujours** celle des deux définitions qui a servi —
+`fcff_excluding_working_capital_change` ou `fcff_including_working_capital_change` :
+**ne jamais comparer deux réponses sans lire ce champ.** Le drapeau entre dans la
+clé de cache, sans quoi une réponse « ΔBFR inclus » serait resservie pendant
+15 minutes à un appelant qui ne l'a pas demandé, sous le même nom de champ.
 
-**Ordre de grandeur mesuré** : chez AAPL, la variation de (créances + stocks)
-entre FY2024 et FY2025 vaut **+4 799 M$**, soit **4,3 %** d'un FCFF de
-111 264 M$ — et c'est le **majorant** du terme manquant, pas le terme. Ce n'est
-donc pas lui qui décide, et c'est exactement pourquoi l'exclure en le disant
-vaut mieux que l'approximer.
+**Le défaut reste FAUX, et il est mesuré** (`docs/phase0/working-capital-univers.md`,
+sonde `scripts/measure_working_capital_universe.py`, bulk `companyfacts` du
+2026-10-03) : le ΔBFR n'est calculable que pour **49,8 %** des émetteurs dont le
+FCFF l'est (667 sur 1 339), donc en faire le défaut ferait porter au même nom de
+champ **deux définitions selon la couverture**. Les cinq dénominateurs sont posés
+un par un dans le document de mesure : 5 732 CIK lus → 4 433 à bilan classé →
+1 339 à FCFF calculable → 667 avec ΔBFR → 610 à FCFF positif. **49,8 % et les
+56,2 % de profondeur à dix exercices n'ont PAS le même dénominateur** (le second
+compte sur 667, pas sur 1 339).
+
+**Ce que le terme déplace, mesuré sur 610 émetteurs** : médiane **−10,5 %**
+(Q1 −34,8 %, Q3 +1,9 %), et **67,9 %** sont déplacés de plus de 10 %. Chez
+Caterpillar le déplacement est de **−20,88 %**, soit **×5,96** celui d'Apple.
+
+**Le sens du biais est servi comme une MESURE, pas comme une phrase** —
+`excluded_flow_overstates_free_cash_flow` / `..._understates_...` — parce qu'un
+trou nommé sans son sens laisse croire que l'erreur est symétrique : pour une
+société en croissance dont le BFR augmente, exclure le ΔBFR **surestime** le flux
+libre, donc **surestime** la valeur du DCF direct et **sous-estime** la croissance
+implicite du DCF inversé ; pour une société financée par ses fournisseurs, le
+biais est inverse.
+
+**Quand le ΔBFR est demandé et qu'un exercice ne l'a pas, le flux de cet exercice
+est `null`** — jamais un retour silencieux à l'autre définition.
+`fiscal_years_with_working_capital_change` et son pendant `..._without_...` disent
+quels exercices en portent un. **Deux refus, et leur précédence est servie** :
+`working_capital_change_unavailable_for_fiscal_year` (la donnée manque) passe
+**avant** `working_capital_change_not_in_flow` (le défaut l'a exclu) —
+`reason_precedence = "data_absence_outranks_flow_decision"`. Un appelant qui
+testerait seulement le second n'obtiendrait rien chez les émetteurs sans ΔBFR.
+
+**Un chiffre refusé, et c'est le plus important de la section** : « une conclusion
+bascule sur 24,0 % du panel coté » **a été servi sans aucune mesure, et il est
+retiré** (avec les 10,3 % et 13,4 % qui l'accompagnaient). « Bascule » exige un
+cours, donc les deux DCF complets, un bêta régressé et un taux sans risque par
+émetteur : hors budget, et un panel choisi ne mesure pas un univers. Le seul
+critère de bascule sans cours est servi, **nommé pour ce qu'il est** :
+`flow_sign_changes`, **9,3 %** des 667 — **à ne pas lire comme « une conclusion
+bascule »**.
+
+### Ce que disait cette section, et pourquoi elle avait raison alors
+
+Tant qu'`accounts_payable` manquait, le ΔBFR n'était **ni calculé ni approximé
+sur les deux postes disponibles** : un ΔBFR à sens unique ressemble trait pour
+trait à un ΔBFR complet, et c'est la famille de faute que ce dépôt refuse
+partout. L'ordre de grandeur alors mesuré chez AAPL — variation de
+(créances + stocks) de **+4 799 M$** entre FY2024 et FY2025, soit **4,3 %** d'un
+FCFF de 111 264 M$ — était le **majorant** du terme manquant, pas le terme : ce
+n'était donc pas lui qui décidait, et c'est exactement pourquoi l'exclure en le
+disant valait mieux que l'approximer.
 
 ---
 

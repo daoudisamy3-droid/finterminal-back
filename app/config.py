@@ -541,6 +541,25 @@ CACHE_TTL: dict[str, int] = {
     # court ferait re-télécharger 600 Ko de HTML pour quatre chiffres
     # identiques ; c'est un site personnel, pas une API.
     "market_valuation": 86400,
+    # Fil d'actualités générales de marché (`/markets/news`, Finnhub
+    # `/news?category=general`). 900 s, et la cadence du fil le fixe seule :
+    # mesuré le 2026-10-04, l'écart MÉDIAN entre deux publications est de
+    # 19,4 minutes (moyenne 56,1 min, trou maximal 23,1 h). Un quart d'heure
+    # reste donc sous la médiane — au pire un article de retard dans le cas
+    # typique — et c'est la valeur que `yahoo_movers` a déjà retenue pour la
+    # même raison.
+    #
+    # Et PAS les 3 600 s de `news` : ce TTL-là sert les actualités d'un
+    # ÉMETTEUR, consultées à la demande, où une heure de retard ne change
+    # rien. Ici le panneau est la page elle-même ; une heure de cache sur un
+    # fil qui publie toutes les 19,4 minutes cacherait jusqu'à trois articles,
+    # dont celui du haut — le seul que l'on lise.
+    #
+    # Coût du choix : au plus 4 appels par heure sur un plafond mesuré de
+    # 60 appels par minute, propre à cet endpoint. Le refus, lui, n'est JAMAIS
+    # caché (cf. `market_news.refusal`) : un quota se vide en moins d'une
+    # minute, le cacher 900 s en ferait un quart d'heure de page vide.
+    "market_news": 900,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

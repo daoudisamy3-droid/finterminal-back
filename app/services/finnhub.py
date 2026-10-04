@@ -124,3 +124,33 @@ class FinnhubClient:
             lambda: self._get("/quote", {"symbol": symbol}, "quote", symbol, "quote"),
             f"quote {symbol}",
         )
+
+    async def get_general_news(self) -> list[dict]:
+        """Fil d'actualités générales de marché (`/news?category=general`).
+
+        **Seule méthode de ce client qui NE passe PAS par `_safe`, et c'est
+        volontaire.** `_safe` écrase `RateLimitError` et
+        `SourceUnavailableError` en un même `None` : le caller ne peut plus
+        dire « quota dépassé » de « réseau mort », et une liste vide servie sur
+        un quota dépassé est indiscernable d'une journée sans actualité. Les
+        autres méthodes s'en accommodent parce qu'elles alimentent une chaîne de
+        repli qui essaie une autre source ; ce fil n'a pas de seconde source,
+        donc son refus doit porter sa raison jusqu'à la route.
+
+        Les exceptions remontent donc telles quelles, et
+        `app/routes/markets.py` les traduit en `unavailable_reason` nommés
+        (`app/services/market_news.py`). Le cache, l'authentification et la
+        traduction des statuts HTTP restent ceux de `_get` — aucun second
+        client n'est écrit.
+
+        Mesuré le 2026-10-04 : 100 articles par appel, et un plafond de
+        **60 appels** par minute **par endpoint** — saturer `/quote` ne ferme
+        pas `/news` (`docs/phase0/market-news.md`).
+        """
+        return await self._get(
+            "/news",
+            {"category": "general"},
+            "market_news",
+            "general",
+            "market_news",
+        )

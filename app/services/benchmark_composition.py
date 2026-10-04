@@ -104,7 +104,12 @@ from typing import Any, Mapping
 
 from app.models.universe import SECTOR_TAXONOMY
 
-COMPOSITION_SHAPE_VERSION = "v1"
+# `v2` depuis le 2026-10-04 : `holdings_turnover` était un NOMBRE NU, sans
+# unité déclarée, et devient un bloc sur le modèle de `fees`
+# (`docs/phase0/benchmark-turnover-unit.md`). Un scalaire et un objet ne se
+# lisent pas de la même façon : c'est exactement ce que ce champ existe pour
+# signaler au front.
+COMPOSITION_SHAPE_VERSION = "v2"
 SECTOR_GAPS_SHAPE_VERSION = "v1"
 SOURCE = "yfinance"
 
@@ -223,9 +228,14 @@ REFUSED_FIELDS: dict[str, str] = {
     ),
     "category_average": (
         "La colonne Category Average de fund_operations et d'equity_holdings "
-        "est null sur 9 des 10 lignes mesurées, et répète exactement la valeur "
-        "du fonds sur la 10e (Total Net Assets, 220805.7 des 2 côtés). Ce "
-        "n'est pas une moyenne de catégorie exploitable."
+        "est null sur 9 des 10 lignes mesurées SUR CE FONDS, et répète "
+        "exactement la valeur du fonds sur la 10e (Total Net Assets, 220805.7 "
+        "des 2 côtés). Remesuré le 2026-10-04 : ce vide vient de ce fonds-ci, "
+        "qui n'a AUCUNE catégorie chez Yahoo, et non de la colonne — elle est "
+        "renseignée sur la ligne Annual Holdings Turnover de 12 des 15 ETF "
+        "relevés (0,9461 en Large Blend). Elle reste non servie : sur ISDW.L "
+        "il n'y a rien à servir, et la seule valeur qu'elle y rend est "
+        "l'artefact de Total Net Assets."
     ),
 }
 
@@ -233,6 +243,27 @@ EXPENSE_RATIO_SOURCE = (
     "yfinance.funds_data.fund_operations:Annual Report Expense Ratio"
 )
 EXPENSE_RATIO_UNIT = "fraction"
+
+# Même modèle que les frais, et volontairement le MÊME mot d'unité : une
+# seconde convention pour la même échelle serait un piège de plus.
+# Mesures : `docs/phase0/benchmark-turnover-unit.md` (2026-10-04).
+HOLDINGS_TURNOVER_SOURCE = (
+    "yfinance.funds_data.fund_operations:Annual Holdings Turnover"
+)
+HOLDINGS_TURNOVER_UNIT = "fraction"
+HOLDINGS_TURNOVER_NOTE = (
+    "FRACTION : 0,3295 = 32,95 % du portefeuille du fonds renouvelé sur "
+    "l'exercice. L'unité est MESURÉE sur la même ligne chez d'autres fonds, "
+    "pas déduite : elle y sert des valeurs SUPÉRIEURES à 1 (6,35 sur BIL, "
+    "4,35 sur BOND, 2,51 sur KMLM, et jusqu'à 1,6444 en moyenne de "
+    "catégorie), donc la grandeur n'est pas une part de 1 et AUCUN invariant "
+    "ne peut exiger `<= 1`. À l'autre bout, un indiciel large reste à 0,02 "
+    "(VOO) — 2 % par an, ce que publie son émetteur ; la lecture en "
+    "pourcentage y mettrait 0,02 %, soit un portefeuille gardé 5 000 ans. "
+    "Contrairement aux frais, cette ligne n'a AUCUN jumeau en pourcentage : "
+    "`.info.annualHoldingsTurnover` est absent des 15 ETF mesurés, et sur les "
+    "9 fonds communs il sert la MÊME échelle (4,97 sur PTTRX)."
+)
 
 COMPOSITION_CAVEATS: tuple[str, ...] = (
     "`top_holdings` sert les 10 PREMIÈRES lignes, soit 36,43 % du fonds. Ce "
@@ -242,6 +273,11 @@ COMPOSITION_CAVEATS: tuple[str, ...] = (
     "mesuré, `.info.netExpenseRatio`, vaut 0.6 — un POURCENTAGE. Les deux "
     "disent la même chose et ne s'additionnent jamais ; `fees.unit` dit "
     "laquelle des deux unités ce payload porte.",
+    "Le taux de rotation est servi en FRACTION (0,3295 = 32,95 %), et cette "
+    "fraction n'est PAS bornée par 1 : la même ligne amont rend 6,35 sur BIL. "
+    "`holdings_turnover.unit` et `.source` disent l'unité et la ligne lue. "
+    "Aucun jumeau en pourcentage n'existe pour cette ligne, contrairement aux "
+    "frais.",
     "`financial_services` à 0,0 est un ZÉRO MESURÉ, cohérent avec le filtre "
     "AAOIFI du fonds, et non un trou de donnée.",
     "Les poids sectoriels somment à 1,000000004 et non à 1 : `healthcare` vaut "
@@ -372,7 +408,13 @@ def _skeleton(
             ),
         },
         "asset_classes": {"weights": {}, "sum": None},
-        "holdings_turnover": None,
+        "holdings_turnover": {
+            "turnover": None,
+            "turnover_pct": None,
+            "unit": HOLDINGS_TURNOVER_UNIT,
+            "source": HOLDINGS_TURNOVER_SOURCE,
+            "note": HOLDINGS_TURNOVER_NOTE,
+        },
         "refused_fields": dict(REFUSED_FIELDS),
         "caveats": list(COMPOSITION_CAVEATS),
     }
@@ -410,8 +452,8 @@ def build_composition(
 
     `raw` est ce que `YFinanceService.get_funds_data` rend : les attributs
     exploitables, déjà extraits de leurs `DataFrame`, sans décision de fond.
-    Toutes les décisions de fond — unité des frais, refus, `""` → `null` —
-    sont prises ici, en un seul endroit.
+    Toutes les décisions de fond — unité des frais, unité du taux de rotation,
+    refus, `""` → `null` — sont prises ici, en un seul endroit.
     """
     payload = _skeleton(symbol=symbol, currency=currency, name=name, as_of=as_of)
 
@@ -502,7 +544,16 @@ def build_composition(
             "sum": sum(classes.values()),
         }
 
-    payload["holdings_turnover"] = _as_float(raw.get("holdings_turnover"))
+    turnover = _as_float(raw.get("holdings_turnover"))
+    payload["holdings_turnover"].update(
+        {
+            "turnover": turnover,
+            # Dérivé et NOMMÉ, comme `expense_ratio_pct`. Servir les deux
+            # unités côte à côte est le seul moyen de rendre la confusion
+            # impossible — et ce champ était justement servi en nombre nu.
+            "turnover_pct": turnover * 100 if turnover is not None else None,
+        }
+    )
     return payload
 
 

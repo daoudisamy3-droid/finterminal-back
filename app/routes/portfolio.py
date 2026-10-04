@@ -907,6 +907,14 @@ async def get_benchmark_composition(
     jamais ; c'est la classe de défaut déjà payée sur les cotations en
     sous-unité (`GBp` ×100).
 
+    **Le taux de rotation est une FRACTION lui aussi** (`0.3295` = 32,95 %), et
+    `holdings_turnover.unit` le dit depuis le `shape_version` **`v2`** — il
+    était servi en nombre nu. **Cette fraction n'est PAS bornée par 1** : la
+    même ligne amont rend `6.35` sur BIL, donc aucun consommateur ne peut
+    supposer `<= 1`. Contrairement aux frais, cette ligne n'a **aucun jumeau en
+    pourcentage** chez la source : c'est la comparaison entre fonds qui a fixé
+    l'unité (`docs/phase0/benchmark-turnover-unit.md`).
+
     **`refused_fields` nomme ce qui n'est PAS servi, avec sa mesure** :
     l'encours (deux témoins irréconciliables, dont un artefact démontré par sa
     colonne `Category Average`) et les quatre multiples d'`equity_holdings`

@@ -160,3 +160,62 @@ def test_an_unknown_symbol_is_a_CLEAN_404_unlike_dot_info():
             run(service.get_funds_data("ZZQQNOTAREALTICKER.XX"))
     finally:
         run(service.close())
+
+
+def test_the_turnover_LINE_really_serves_values_above_one_on_other_funds():
+    """Remesure LIVE de ce qui FIXE l'unité de `holdings_turnover`.
+
+    Ce test ne verrouille pas un chiffre — une rotation bouge d'un exercice à
+    l'autre. Il verrouille le FAIT qui tranche l'unité : la ligne `Annual
+    Holdings Turnover` de `fund_operations` sert, sur d'autres fonds que le
+    benchmark, des valeurs **> 1**. Une grandeur qui dépasse 1 n'est pas une
+    part de 1, et à l'autre bout un indiciel large reste à quelques
+    centièmes. Si ce test tombe, c'est l'unité servie qu'il faut rouvrir — pas
+    le code qui la sert.
+
+    Mesures du 2026-10-04 : `docs/phase0/benchmark-turnover-unit.md`.
+    """
+    import curl_cffi.requests as curl_requests
+    import yfinance as yf
+
+    session = curl_requests.Session(impersonate="chrome124")
+    try:
+        high = yf.Ticker("BIL", session=session).funds_data.fund_operations
+        low = yf.Ticker("VOO", session=session).funds_data.fund_operations
+
+        row = "Annual Holdings Turnover"
+        bil = float(high.loc[row, "BIL"])
+        voo = float(low.loc[row, "VOO"])
+    finally:
+        session.close()
+
+    # Le fait qui tranche : > 1 existe sur cette ligne.
+    assert bil > 1.0, f"BIL={bil} : l'unité servie doit être rouverte"
+    # Et l'autre bout de l'échelle reste très en dessous de 1.
+    assert 0.0 <= voo < 0.2, f"VOO={voo}"
+    # Deux ordres de grandeur d'écart : c'est ce rapport qui exclut la lecture
+    # en pourcentage, pas un seuil choisi.
+    assert bil / max(voo, 1e-9) > 20.0
+
+
+def test_the_benchmark_has_NO_second_turnover_witness_in_dot_info():
+    """`.info.annualHoldingsTurnover` est ABSENT sur le benchmark.
+
+    C'est la différence mesurée avec les frais, qui existent en DEUX unités
+    sur le même symbole (`0.006` contre `0.6`). Si cette clé apparaissait un
+    jour sur ISDW.L, il faudrait confronter les deux lectures avant de
+    continuer à servir l'unité actuelle — d'où ce test.
+    """
+    import curl_cffi.requests as curl_requests
+    import yfinance as yf
+
+    session = curl_requests.Session(impersonate="chrome124")
+    try:
+        info = yf.Ticker(PORTFOLIO_BENCHMARK["symbol"], session=session).info
+    finally:
+        session.close()
+
+    assert "annualHoldingsTurnover" not in info
+    # Le témoin de frais en POURCENTAGE, lui, est bien là : la mesure qui
+    # distingue les deux champs tient dans ces deux lignes.
+    assert info.get("netExpenseRatio") == 0.6

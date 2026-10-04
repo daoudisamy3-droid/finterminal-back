@@ -2073,6 +2073,34 @@ def test_a_minor_unit_and_a_real_exchange_rate_are_TWO_distinct_refusals():
     assert dcf.currency_refusal("GBP", "GBP") is None
 
 
+def test_the_absence_of_a_PRICE_outranks_the_currency_check():
+    """Précédence, et c'est celle de `capital_structure`, pas une autre.
+
+    Sans cours, il n'y a pas de devise de cotation à comparer : `market` non
+    chargé rend `price` ET `quote_currency` à `None`. Servir là un refus de
+    DEVISE nommerait un défaut d'unité là où il n'y a qu'une donnée
+    manquante — et `capital_structure` tranche déjà dans ce sens (la branche
+    `REASON_NO_PRICE` passe AVANT la comparaison des devises).
+    """
+    assumptions = {
+        "base_revenue": 1_000.0,
+        "revenue_growth": 0.05,
+        "margin_after_tax": 0.20,
+        "da_pct_of_revenue": 0.05,
+        "capex_pct_of_revenue": 0.04,
+        "terminal_growth": 0.02,
+        "flow_definition": dcf.FLOW_EXCLUDING_WC,
+    }
+    served = dcf.run_scenario(assumptions, 10, 0.09, 0.0, 100.0, None,
+                              value_currency="EUR", price_currency=None)
+    assert served["value_per_share"] is not None
+    assert served["margin_of_safety_pct"] is None
+    assert served["margin_of_safety_reason"] == dcf.REASON_NO_PRICE
+    # La devise de la conclusion reste dite, même sans cours à comparer.
+    assert served["value_per_share_currency"] == "EUR"
+    assert served["price_currency"] is None
+
+
 def test_the_minor_unit_table_is_IMPORTED_and_never_recopied():
     """Une seule table pour un seul fait.
 

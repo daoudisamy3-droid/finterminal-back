@@ -1357,16 +1357,25 @@ def run_scenario(
     sous-unité / change).
 
     `margin_of_safety_reason` ne nomme que ce qui est PROPRE à la marge de
-    sécurité : la devise, puis l'absence de cours. Quand le scénario entier
-    manque d'un ingrédient (pas de WACC, pas d'actions), ce sont `status`,
-    `reason` et `missing_inputs` du scénario qui le disent, et ce champ reste
-    `None`.
+    sécurité : l'absence de cours d'abord, la devise ensuite — la même
+    précédence que `capital_structure`, parce que sans cours il n'y a pas de
+    devise de cotation à comparer. Quand le scénario entier manque d'un
+    ingrédient (pas de WACC, pas d'actions), ce sont `status`, `reason` et
+    `missing_inputs` du scénario qui le disent, et ce champ reste à la raison
+    de devise s'il y en a une, sinon à `None`.
     """
     # La devise se tranche AVANT tout calcul : c'est une propriété des unités,
     # pas du résultat, et elle vaut donc même sur les chemins de refus.
-    mos_reason = currency_refusal(price_currency, value_currency)
-    if mos_reason is None and (price is None or price <= 0):
+    #
+    # PRÉCÉDENCE, et elle est celle de `capital_structure`, pas une autre :
+    # l'absence de COURS passe devant la devise. Sans cours, il n'y a pas de
+    # devise de cotation à comparer — `market` non chargé rend `price` ET
+    # `quote_currency` à `None` — et servir là un refus de devise nommerait un
+    # défaut d'unité là où il n'y a qu'une donnée manquante.
+    if price is None or price <= 0:
         mos_reason = REASON_NO_PRICE
+    else:
+        mos_reason = currency_refusal(price_currency, value_currency)
     revenue = assumptions.get("base_revenue")
     growth = assumptions.get("revenue_growth")
     margin_after_tax = assumptions.get("margin_after_tax")

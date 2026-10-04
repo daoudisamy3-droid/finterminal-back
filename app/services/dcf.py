@@ -46,6 +46,13 @@ Ce que ce module ne fait pas
   **51,9 %** de chaîne complète sur dix exercices). Il est donc **servi,
   chiffré, et offert en option** — `include_working_capital=True` — jamais
   appliqué en silence. Décision : `docs/working-capital-and-currency.md`.
+  **AVERTISSEMENT DE RELECTURE (2026-10-04) : les deux documents nommés ci-dessus
+  N'EXISTENT PAS dans le dépôt, et aucun script n'y reproduit ces quatre
+  pourcentages.** Ils sont laissés en place parce que les supprimer effacerait
+  l'argument du défaut avec le chiffre, mais ils ne sont pas vérifiables en
+  l'état : l'écart et la sonde qui le fermerait sont décrits dans
+  `docs/working-capital-mesure-absente.md`, et verrouillés par un test qui
+  cassera le jour où la mesure sera faite.
 - **Aucun chiffre pour un bilan non classé.** Banques et assureurs :
   `not_applicable`, même constante et même raison que `/quality`. Il n'y a pas
   de résultat opérationnel au sens GAAP chez eux, donc pas de FCFF.
@@ -1713,12 +1720,23 @@ def build_dcf(
                      "fiscal_period_end", "shape_version", "notice",
                      "definitions_doc")}
 
+    # La DÉFINITION demandée survit au refus. `params` complet n'a pas de sens
+    # ici — il n'y a ni horizon retenu ni scénario — mais le nom de la
+    # définition, lui, en a : sans lui, un appelant qui a demandé le ΔBFR et
+    # reçoit un refus rangerait la réponse sous l'AUTRE définition.
+    asked = {
+        "flow_definition": FLOW_INCLUDING_WC if include_working_capital
+        else FLOW_EXCLUDING_WC,
+        "include_working_capital": bool(include_working_capital),
+    }
+
     if cost_block.get("status") == NOT_APPLICABLE:
         return {
             **base,
             "status": NOT_APPLICABLE,
             "reason": cost_block.get("reason"),
             "applicability_note": cost_block.get("applicability_note"),
+            "params": asked,
             "cost_of_capital": cost_block,
             "free_cash_flow": None,
             "reverse_dcf": None,
@@ -1729,6 +1747,7 @@ def build_dcf(
     if year is None:
         return {
             **base, "status": MISSING_INPUTS, "reason": "no_fiscal_year_with_net_income",
+            "params": asked,
             "cost_of_capital": cost_block, "free_cash_flow": None,
             "reverse_dcf": None, "dcf_fcff": None,
         }

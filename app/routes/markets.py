@@ -14,13 +14,14 @@ import time
 from datetime import date, timedelta
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Query, Request
 
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.config_routing import ROUTING_POLICY
+from app.exceptions import RateLimitError, SourceUnavailableError
 from app.routing import try_sources_chain
-from app.services import normalize
+from app.services import market_news, normalize
 
 logger = logging.getLogger(__name__)
 
@@ -137,3 +138,88 @@ async def ipo_calendar(request: Request) -> dict[str, Any]:
     ipos = payload.get("ipoCalendar", []) if isinstance(payload, dict) else []
     await cache.set(cache_key, ipos, CACHE_TTL["ipo_calendar"])
     return {"source": "finnhub", "data": ipos, "cached": False}
+
+
+@router.get("/news")
+async def market_news_route(
+    request: Request,
+    limit: int = Query(
+        100,
+        ge=1,
+        le=100,
+        description=(
+            "Nombre d'articles servis, du plus récent au plus ancien. Borné à "
+            "100 parce que c'est ce que la source rend par appel (mesuré le "
+            "2026-10-04 : 100 articles, aucune pagination exposée sur ce "
+            "fil). Hors bornes -> 422 AVANT tout appel réseau."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Actualités générales de marché (Finnhub `/news?category=general`).
+
+    Sert des titres, des liens, des dates et le nom du média. **Rien d'autre :**
+    aucun classement éditorial, aucun sentiment, aucun résumé reformulé, aucun
+    regroupement par thème, aucune note. Le `summary` servi est celui de la
+    source, tel quel.
+
+    CE FIL N'EST PAS UNE ÉDITION DU JOUR, et c'est la mesure qui l'impose :
+    le 2026-10-04, un appel a rendu 100 articles étalés sur 92,6 heures, dont
+    3 articles seulement de moins de 24 heures, avec un trou de 23,1 heures
+    entre deux publications. Le bloc `window` sert l'amplitude réelle du lot et
+    chaque article porte sa date — un intitulé « aujourd'hui » serait faux
+    99 fois sur 100. Mesure : docs/phase0/market-news.md.
+
+    TOUJOURS 200, JAMAIS 500. Les quatre refus sont nommés et disjoints dans
+    `unavailable_reason`, avec `data: null` — jamais une liste vide, qui serait
+    indiscernable d'une journée sans actualité :
+
+    - `finnhub_key_missing` : aucune clé, aucun appel tenté ;
+    - `finnhub_rate_limited` : quota dépassé (60 appels par minute et par
+      endpoint, mesuré). Ce refus n'est PAS caché : il se vide en moins d'une
+      minute ;
+    - `finnhub_unavailable` : réseau, clé refusée, 5xx, réponse non JSON ;
+    - `source_returned_empty` : la source a répondu et rien n'est servable.
+
+    Décision et arbitrages (déduplication, fenêtre, cache, quota) :
+    docs/market-news.md.
+    """
+    finnhub = getattr(request.app.state, "finnhub", None)
+    cache = request.app.state.cache
+    if finnhub is None:
+        return market_news.refusal(market_news.REASON_KEY_MISSING)
+
+    # La clé de cache ne porte PAS `limit` : la source rend le même lot de 100
+    # quelle que soit la troncature demandée, et une clé par limite ferait
+    # jusqu'à 100 appels là où un seul suffit. La troncature est appliquée
+    # APRÈS lecture du cache.
+    cache_key = Cache.build_key("finnhub", "market_news", "general")
+    cached = await cache.get(cache_key)
+    if cached is not None:
+        return market_news.served(market_news.normalize_feed(cached, limit), True)
+
+    try:
+        items = await finnhub.get_general_news()
+    except RateLimitError:
+        logger.warning("market-news: quota Finnhub dépassé")
+        return market_news.refusal(market_news.REASON_RATE_LIMITED)
+    except SourceUnavailableError as e:
+        logger.warning("market-news: source indisponible : %s", e)
+        return market_news.refusal(market_news.REASON_UNAVAILABLE)
+    except Exception as e:  # noqa: BLE001
+        # Garde anti-500 de back #130 : une route qui rend « Internal Server
+        # Error » en texte brut là où ses voisines rendent un refus propre est
+        # le défaut qu'on ne repaie pas. Tout imprévu sort en refus NOMMÉ.
+        logger.warning("market-news: erreur inattendue : %s", e)
+        return market_news.refusal(market_news.REASON_UNAVAILABLE)
+
+    feed = market_news.normalize_feed(items, limit)
+    if feed["count"] == 0:
+        # La source a répondu, correctement, et rien n'est servable. On ne
+        # cache pas : un lot vide caché 900 s fige une anomalie.
+        return market_news.refusal(market_news.REASON_EMPTY)
+
+    # On cache le BRUT, pas le normalisé : la normalisation est pure et
+    # rejouable, et cacher le brut laisse la troncature libre sans second
+    # appel. Les refus, eux, ne sont jamais cachés.
+    await cache.set(cache_key, items, CACHE_TTL["market_news"])
+    return market_news.served(feed, False)

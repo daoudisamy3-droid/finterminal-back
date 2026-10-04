@@ -116,10 +116,31 @@ class GlobalScreenerCoverage(BaseModel):
 
 
 class GlobalScreenerRefusal(BaseModel):
-    """Un critère DEMANDÉ et refusé, avec le nom de la raison."""
+    """Une borne REFUSÉE, avec le nom de sa raison.
+
+    Servie par `/options`, jamais dans une liste de résultats : une borne
+    refusée fait répondre 422 à la route de présélection, elle ne la traverse
+    pas. Un refus qu'on ne lit nulle part se lit comme une fonction manquante,
+    d'où sa présence dans les options.
+    """
 
     criterion: str
     unavailable_reason: str
+
+
+class GlobalScreenerCriterion(BaseModel):
+    """Une borne ACCEPTÉE, avec son champ amont, son opérateur et son UNITÉ.
+
+    L'unité est le champ qui compte pour un appelant : `total_debt_to_equity_max`
+    attend un POURCENTAGE là où `net_debt_to_ebitda_max` attend un RAPPORT, et
+    rien dans les deux noms ne le dit.
+    """
+
+    criterion: str
+    yahoo_field: str
+    operator: str
+    unit: str
+    label: str
 
 
 class GlobalScreenerItem(BaseModel):
@@ -215,8 +236,8 @@ class GlobalScreenerOptions(BaseModel):
     exchanges_declared_but_empty: list[str]
     industries_declared_but_empty: list[str]
 
-    criteria: list[dict[str, str]]
-    criteria_refused: list[dict[str, str]]
+    criteria: list[GlobalScreenerCriterion]
+    criteria_refused: list[GlobalScreenerRefusal]
 
     page_size_max: int
     source: str = "yahoo_screener"

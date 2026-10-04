@@ -331,10 +331,34 @@ def test_the_relative_window_start_follows_the_grammar_yfinance_accepts():
     now = _clock("2026-10-04")
     assert relative_window_start("3y", now=now) == date(2023, 10, 4)
     assert relative_window_start("4y", now=now) == date(2022, 10, 4)
-    assert relative_window_start("6mo", now=now) == date(2026, 4, 7)
+    assert relative_window_start("6mo", now=now) == date(2026, 4, 4)
     assert relative_window_start("5d", now=now) == date(2026, 9, 29)
     assert relative_window_start("max", now=now) is None
     assert relative_window_start("ytd", now=now) is None
+
+
+@pytest.mark.parametrize(
+    "period",
+    ["1d", "5d", "30d", "1mo", "6mo", "18mo", "1y", "2y", "3y", "4y", "17y", "40y"],
+)
+def test_the_window_start_is_the_arithmetic_OF_YFINANCE_itself(period: str):
+    """L'arithmétique est relue dans la source amont, pas devinée.
+
+    `utils._interval_to_timedelta` rend un `relativedelta`, donc des mois et
+    des années CIVILS. Compter `6mo` comme 180 jours décalait la borne de
+    3 jours au 2026-10-04 — assez pour signaler une première bougie tronquée
+    qui ne l'est pas. Ce test confronte les deux calculs sur douze profondeurs
+    et sur le 29 février, le seul jour où le report de fin de mois mord.
+    """
+    from dateutil.relativedelta import relativedelta
+    from yfinance import utils
+
+    assert utils.is_valid_period_format(period), period
+    for clock in (_clock("2026-10-04"), _clock("2028-02-29"), _clock("2026-01-31")):
+        expected = (clock - utils._interval_to_timedelta(period)).date()
+        assert relative_window_start(period, now=clock) == expected, (period, clock)
+    # Garde-fou du test : `relativedelta` est bien ce que la source emploie.
+    assert isinstance(utils._interval_to_timedelta("6mo"), relativedelta)
 
 
 # --- 4. le service ------------------------------------------------------------
@@ -686,8 +710,27 @@ def test_the_measurement_document_names_the_probe_that_produces_it():
 
 
 def test_repair_true_is_still_absent_from_the_new_path():
-    """10 échecs sur 10 sous pandas 3. Le lot n'a pas eu besoin de le ressusciter."""
-    source = (REPO_ROOT / "app" / "services" / "ohlcv_intervals.py").read_text(
-        encoding="utf-8"
-    )
-    assert "repair" not in source
+    """10 échecs sur 10 sous pandas 3. Le lot n'a pas eu besoin de le ressusciter.
+
+    Le contrôle porte sur l'AST et non sur le texte : la docstring du module
+    CITE la source de `yfinance`, où le mot apparaît, et c'est précisément
+    cette citation qui documente pourquoi l'agrégation du quotidien est le bon
+    chemin. Un `grep "repair"` aurait donc interdit l'explication en même
+    temps que l'appel. Ce que l'on interdit est l'ARGUMENT, pas le mot.
+    """
+    import ast
+
+    for module in ("ohlcv_intervals.py", "yfinance_service.py"):
+        tree = ast.parse(
+            (REPO_ROOT / "app" / "services" / module).read_text(encoding="utf-8")
+        )
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                for keyword in node.keywords:
+                    assert keyword.arg != "repair", (module, node.lineno)
+            if isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = (
+                    node.targets if isinstance(node, ast.Assign) else [node.target]
+                )
+                for target in targets:
+                    assert getattr(target, "id", None) != "repair", module

@@ -33,6 +33,23 @@ cotés, chacun multiplié par le facteur de SA séance. C'est ce que fait
 `aggregate_records`, et c'est le seul chemin que les lignes en sous-unité
 empruntent en hebdomadaire et en mensuel.
 
+**`yfinance` dit la même chose, dans sa propre source, et c'est la
+corroboration la plus forte de ce lot.** `scrapers/history.py`, dans la
+branche que l'option `repair` ouvre pour `5d`/`1wk`/`1mo`/`3mo`, commente :
+
+    # Yahoo's way of adjusting mutiday intervals is fundamentally broken.
+    # Have to fetch 1d, adjust, then resample.
+
+« Fetch 1d, adjust, then resample » est mot pour mot le chemin retenu ici. Et
+cette correction amont n'est accessible **que derrière l'option `repair`**,
+qui est INTERDITE dans ce dépôt — 10 échecs sur 10 sous pandas 3, et
+`tests/test_yfinance_pin.py` vérifie qu'elle n'est passée nulle part. Ce
+module livre donc ce que cette option aurait livré, sans elle.
+
+Son `_resample` emploie `W-MON` et `MS` avec `label='left'` et
+`closed='left'` : exactement les seaux de `bucket_start`. L'ancrage n'est pas
+une convention choisie ici, c'est celle de la source.
+
 **Ce n'est pas une reconstruction de la source, c'est sa reproduction.** Mesuré
 sur les fixtures : la même agrégation appliquée à la série quotidienne BRUTE
 redonne les bougies hebdomadaires et mensuelles brutes de Yahoo, ouverture,
@@ -296,23 +313,33 @@ def relative_window_start(period: str, *, now: datetime | None = None) -> date |
     """Premier jour couvert par une profondeur RELATIVE. `None` sinon.
 
     `yfinance` accepte toute profondeur de la forme `<N>d`, `<N>mo` ou `<N>y`
-    — mesuré : `3y` rend 753 seances et `4y` 1 004, alors qu'aucune des deux
-    n'est dans son propre menu. La même grammaire est relue ici pour savoir
-    OÙ la fenêtre commence ; `max` et `ytd` n'en ont pas, et rendent `None`.
+    — mesuré : `3y` rend 753 séances et `4y` 1 004, alors qu'aucune des deux
+    n'est dans son propre menu (`is_valid_period_format`). `max` et `ytd`
+    n'ont pas de borne de gauche calculable et rendent `None`.
+
+    **L'arithmétique est celle de `yfinance`, relue dans sa source et non
+    devinée** : `utils._interval_to_timedelta` rend un `relativedelta`, donc
+    des MOIS et des ANNÉES CIVILS, pas 30 ou 365 jours. La première écriture
+    de cette fonction comptait `6mo` comme 180 jours et se décalait de 3 jours
+    sur `2026-10-04` — assez pour signaler une première bougie tronquée qui ne
+    l'est pas, ou l'inverse. Le calcul est reproduit sans dépendre de
+    `dateutil` : un mois civil retiré ramène au même numéro de jour, ou au
+    dernier jour du mois quand ce numéro n'existe pas.
     """
     clock = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
     text = period.strip().lower()
-    for suffix, days in (("mo", 30), ("y", 365), ("d", 1)):
+    for suffix in ("mo", "y", "d"):
         if not text.endswith(suffix):
             continue
         head = text[: -len(suffix)]
         if not head.isdigit():
             return None
         count = int(head)
-        if suffix == "y":
-            try:
-                return clock.replace(year=clock.year - count)
-            except ValueError:  # 29 fevrier
-                return clock.replace(year=clock.year - count, day=28)
-        return clock - timedelta(days=count * days)
+        if suffix == "d":
+            return clock - timedelta(days=count)
+        months = count * 12 if suffix == "y" else count
+        total = (clock.year * 12 + clock.month - 1) - months
+        year, month = divmod(total, 12)
+        day = min(clock.day, calendar.monthrange(year, month + 1)[1])
+        return date(year, month + 1, day)
     return None

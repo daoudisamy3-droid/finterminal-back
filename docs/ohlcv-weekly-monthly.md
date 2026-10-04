@@ -178,6 +178,17 @@ de SA séance. Le correctif #104 n'est pas réécrit : `total_return_factors` et
 que regrouper leur sortie. Un facteur de sous-unité n'est pas un taux de change,
 et rien ici ne le traite comme tel.
 
+**Et `yfinance` tranche dans le même sens, dans sa propre source.** La branche
+que son option `repair` ouvre pour `5d`/`1wk`/`1mo`/`3mo` porte ce commentaire :
+« Yahoo's way of adjusting mutiday intervals is fundamentally broken. Have to
+fetch 1d, adjust, then resample. » C'est mot pour mot le chemin retenu ici.
+Cette correction amont n'est accessible que derrière cette option, **interdite
+dans ce dépôt** (10 échecs sur 10 sous pandas 3) : ce lot livre donc ce qu'elle
+aurait livré, sans elle, et sans toucher à l'épingle `yfinance<0.3`. Son
+`_resample` emploie en prime `W-MON` et `MS` avec `label='left'`,
+`closed='left'` — l'ancrage des seaux vient de la source, pas d'un arbitrage
+local. Mesures : `docs/phase0/ohlcv-weekly-monthly.md` §6.2 bis.
+
 Trois autres candidats ont été mesurés et écartés (§6.2 des mesures) : la série
 ajustée de la source (fausse de 111 %), la bougie brute multipliée par un
 facteur de fin de seau (fausse de 7,68 % sur l'ouverture), la reconstruction

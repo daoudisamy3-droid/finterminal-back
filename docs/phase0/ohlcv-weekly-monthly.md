@@ -616,6 +616,53 @@ Mesuré sur RIO.L, 10 ans, 522 seaux hebdomadaires et 120 mensuels :
 - **(d)** est exacte par construction : chaque bougie n'y porte que des prix
   réellement cotés, chacun multiplié par le facteur de SA séance.
 
+### 6.2 bis `yfinance` dit la MÊME chose dans sa propre source
+
+C'est la corroboration la plus forte du lot, et elle n'est pas une mesure de
+plus : c'est une lecture du code amont. `yfinance/scrapers/history.py`, dans
+la branche que l'option `repair` ouvre pour `5d`/`1wk`/`1mo`/`3mo`, commente :
+
+    # Yahoo's way of adjusting mutiday intervals is fundamentally broken.
+    # Have to fetch 1d, adjust, then resample.
+
+« Fetch 1d, adjust, then resample » est mot pour mot le candidat (d). Les
+auteurs de la bibliothèque qualifient donc eux-mêmes l'ajustement multi-jours
+de Yahoo de « fondamentalement cassé » — ce que le tableau ci-dessus mesure à
+un écart relatif de 1,114 sur RIO.L.
+
+Deux conséquences :
+
+1. **La seule correction amont est derrière l'option `repair`, INTERDITE dans
+   ce dépôt** (10 échecs sur 10 sous pandas 3,
+   `docs/yfinance-1x-arbitrage.md`, et `tests/test_yfinance_pin.py` vérifie
+   qu'elle n'est passée nulle part). Ce lot livre ce que cette option aurait
+   livré, sans elle — et sans toucher à l'épingle `yfinance<0.3`.
+2. **L'ancrage des seaux n'est pas une convention choisie ici.** Le
+   `_resample` de `yfinance` emploie `W-MON` et `MS` avec `label='left'` et
+   `closed='left'` : exactement `bucket_start`. Le lundi du seau et le premier
+   du mois viennent de la source, pas d'un arbitrage local.
+
+Et une nuance qui limite la portée de la citation : cette branche ne s'exécute
+que si l'option est demandée. Sans elle, `yfinance` transmet `interval` à
+Yahoo (`params = {"range": period}`) et sert les bougies multi-jours de Yahoo
+telles quelles — c'est-à-dire le candidat (a), celui qui est faux sur une
+ligne en sous-unité.
+
+### 6.2 ter La borne de gauche de la fenêtre, relue dans la source
+
+`partial_candles.first` compare le premier seau servi au premier jour que la
+fenêtre couvre, donc il faut savoir où `yfinance` ouvre sa fenêtre. La
+réponse est dans `utils._interval_to_timedelta` : elle rend un
+`relativedelta`, donc des **mois et des années CIVILS**, pas 30 ou 365 jours.
+Mesuré, les deux calculs coïncident sur douze profondeurs (`1d` à `40y`), sur
+le 29 février 2028 et sur le 31 janvier 2026.
+
+La première écriture de `relative_window_start` comptait `6mo` comme 180
+jours : au 2026-10-04 elle rendait `2026-04-07` au lieu de `2026-04-04`, soit
+**3 jours d'écart** — assez pour signaler tronquée une première bougie qui ne
+l'est pas. Un test confronte désormais les deux arithmétiques plutôt que
+d'épingler des dates écrites à la main.
+
 Sur AAPL (USD), la source est juste sur la clôture (écart 4,2e-7) et (d) la
 reproduit. La règle du dépôt ne bouge donc pas : **on ne corrige que ce qui
 est mesuré fautif.**

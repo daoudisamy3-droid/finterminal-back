@@ -1,0 +1,18 @@
+{
+ "query": {
+  "operator": "EQ",
+  "operands": [
+   "region",
+   "zz"
+  ]
+ },
+ "params": {
+  "size": 5
+ },
+ "response": {
+  "kind": "ok",
+  "status": 200,
+  "total": 0,
+  "quotes": []
+ }
+}

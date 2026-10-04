@@ -1,0 +1,30 @@
+{
+ "query": {
+  "operator": "AND",
+  "operands": [
+   {
+    "operator": "EQ",
+    "operands": [
+     "exchange",
+     "PAR"
+    ]
+   },
+   {
+    "operator": "GT",
+    "operands": [
+     "returnonequity.lasttwelvemonths",
+     1000000000.0
+    ]
+   }
+  ]
+ },
+ "params": {
+  "size": 5
+ },
+ "response": {
+  "kind": "ok",
+  "status": 200,
+  "total": 0,
+  "quotes": []
+ }
+}

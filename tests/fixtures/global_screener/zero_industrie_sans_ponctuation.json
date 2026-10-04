@@ -1,0 +1,18 @@
+{
+ "query": {
+  "operator": "EQ",
+  "operands": [
+   "industry",
+   "Oil Gas Integrated"
+  ]
+ },
+ "params": {
+  "size": 5
+ },
+ "response": {
+  "kind": "ok",
+  "status": 200,
+  "total": 0,
+  "quotes": []
+ }
+}

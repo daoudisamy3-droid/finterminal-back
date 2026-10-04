@@ -149,7 +149,7 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | Ajout | officiel | Distingue une vente programmée d’une vente discrétionnaire. |
 | Dates ex-dividende et de paiement ; 3e source pour les dates de résultats | Fiche ticker › Résultats & Calendrier | Ajout | non officiel | Aide à trancher les 34 désaccords sur 63 entre les deux routes actuelles. |
 | Calendrier des dividendes à venir | Portefeuille › Portefeuille | Ajout | non officiel | Dates ex-dividende et de paiement par ligne. |
-| Deuxième source, monde : ~190 critères gratuits (dette, dette nette/EBITDA, secteur, région) | Screener | Ajout | non officiel | Présélection charia hors US ; les champs netepsbasic/netepsdiluted sont bogués dans la bibliothèque. |
+| Deuxième source, monde : 85 critères gratuits en FILTRE (dette nette/EBITDA, levier, rentabilité, secteur, région) | Screener | Ajout | non officiel | Présélection charia hors US. **Mesuré le 2026-10-04 : 85 critères et non ~190, et ce sont des FILTRES — l'endpoint ne rend aucune valeur de critère.** Le bug `netepsbasic`/`netepsdiluted` est une virgule manquante dans `yfinance.const` : le nom collé n'est pas refusé, il est IGNORÉ en silence et la réponse s'élargit au périmètre entier. Voir `docs/phase0/global-screener.md`. |
 | Actualités générales du marché | Actualités | Ajout | officiel | Clé gratuite déjà en place. |
 | OHLCV hebdomadaire et mensuel | Agent MCP | Remplace | non officiel | Aujourd’hui plafonné à ~4 ans en quotidien. |
 
@@ -654,7 +654,7 @@ Existant : univers ~112 k titres, 9 ratios pré-calculés.
 | Élément | Type | P | Fiabilité | Source | Pourquoi |
 |---|---|---|---|---|---|
 | Capitalisation en montant et dette / capitalisation | Ajout | P1 | officiel | SEC frames × prix | La capitalisation n’est aujourd’hui qu’une catégorie texte. |
-| Deuxième source, monde : ~190 critères gratuits (dette, dette nette/EBITDA, secteur, région) | Ajout | P1 | non officiel | yf.screen | Présélection charia hors US ; les champs netepsbasic/netepsdiluted sont bogués dans la bibliothèque. |
+| Deuxième source, monde : 85 critères gratuits en FILTRE (dette nette/EBITDA, levier, rentabilité, secteur, région) | Ajout | P1 | non officiel | yf.screen | Présélection charia hors US. **Mesuré le 2026-10-04 : 85 critères et non ~190, et ce sont des FILTRES — l'endpoint ne rend aucune valeur de critère.** Le bug `netepsbasic`/`netepsdiluted` est une virgule manquante dans `yfinance.const` : le nom collé n'est pas refusé, il est IGNORÉ en silence et la réponse s'élargit au périmètre entier. Voir `docs/phase0/global-screener.md`. |
 | Scores Piotroski et Altman en filtre | Ajout | P2 | calcul interne | XBRL | Réutilise les calculs de l’onglet Qualité. |
 | Achats groupés d’initiés sur tout le marché | Ajout | P2 | officiel | SEC Insider Transactions Data Sets | Sans les 10 s par titre du Form 4. |
 | Classement SIC et Fama-French | Ajout | P3 | officiel | SEC submissions, edgartools | Complète le GICS approximé. |

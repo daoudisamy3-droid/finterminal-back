@@ -1,0 +1,30 @@
+{
+ "query": {
+  "operator": "AND",
+  "operands": [
+   {
+    "operator": "EQ",
+    "operands": [
+     "exchange",
+     "PAR"
+    ]
+   },
+   {
+    "operator": "GT",
+    "operands": [
+     "zzz_pas_un_champ",
+     -1000000000000000.0
+    ]
+   }
+  ]
+ },
+ "params": {
+  "size": 0
+ },
+ "response": {
+  "kind": "ok",
+  "status": 200,
+  "total": 885,
+  "quotes": []
+ }
+}

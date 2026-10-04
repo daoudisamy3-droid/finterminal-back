@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -916,6 +916,22 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         )
 
 
+# Instant de reference de TOUS les scenarios de fraicheur de ce fichier.
+#
+# Fixe, et choisi expres : a 23h30 UTC le 1er mars, l'heure LOCALE du poste
+# (UTC+1 en hiver, UTC+2 en ete) tombe DEJA le 2 mars. Les deux dates civiles
+# diffèrent donc toujours, a n'importe quelle heure de passage — si quelqu'un
+# reintroduit une lecture d'horloge locale dans un scenario, l'age calcule se
+# decale d'un jour et le test rougit TOUT DE SUITE, au lieu d'attendre la
+# fenetre de minuit a 02h00 qui avait cache le defaut.
+#
+# Fixe plutot que « l'heure UTC lue une fois » : une date d'instantane n'a
+# aucune raison de dependre du jour ou la suite tourne, et deux lectures
+# d'horloge — meme toutes deux en UTC — gardent une fenetre de course de
+# quelques millisecondes a minuit.
+MAINTENANT = datetime(2026, 3, 1, 23, 30, tzinfo=timezone.utc)
+
+
 def test_the_freshness_block_reads_a_REAL_engine_and_dates_what_it_finds():
     """Sur un moteur réel (SQLite en mémoire), pas sur une doublure.
 
@@ -938,14 +954,14 @@ def test_the_freshness_block_reads_a_REAL_engine_and_dates_what_it_finds():
                 insert(Universe).values(
                     symbol="X",
                     name="x",
-                    snapshot_date=date.today() - timedelta(days=200),
+                    snapshot_date=MAINTENANT.date() - timedelta(days=200),
                     snapshot_date_source="test",
                 )
             )
         original = health_module.engine
         health_module.engine = engine
         try:
-            return await health_module._freshness()
+            return await health_module._freshness(now=MAINTENANT)
         finally:
             health_module.engine = original
             await engine.dispose()
@@ -1016,7 +1032,7 @@ def _univers(*tranches: tuple[str, int, str, int]) -> dict[str, Any]:
                     "symbol": f"{code}{i}",
                     "name": code,
                     "exchange": code,
-                    "snapshot_date": date.today() - timedelta(days=age),
+                    "snapshot_date": MAINTENANT.date() - timedelta(days=age),
                     "snapshot_date_source": source,
                 }
             )
@@ -1029,7 +1045,7 @@ def _univers(*tranches: tuple[str, int, str, int]) -> dict[str, Any]:
         original = health_module.engine
         health_module.engine = engine
         try:
-            return await health_module._freshness()
+            return await health_module._freshness(now=MAINTENANT)
         finally:
             health_module.engine = original
             await engine.dispose()
@@ -1048,7 +1064,7 @@ def test_l_age_servi_ne_rajeunit_JAMAIS_la_tranche_la_plus_vieille():
 
     # Avant ce chantier : 7. C'est très exactement le défaut.
     assert univers["age_days"] == 49
-    assert univers["snapshot_date"] == (date.today() - timedelta(days=49)).isoformat()
+    assert univers["snapshot_date"] == (MAINTENANT.date() - timedelta(days=49)).isoformat()
     # 42 jours, l'écart mesuré sur `SAO.csv`.
     assert univers["age_days"] - 7 == 42
 
@@ -1168,9 +1184,9 @@ def test_read_snapshot_est_DETERMINISTE_et_ecarte_les_tranches_abandonnees():
     from app.db.models import Base, Universe
     from app.models.universe import read_snapshot
 
-    abandonnee = date.today() - timedelta(days=110)
-    vieille = date.today() - timedelta(days=49)
-    recente = date.today() - timedelta(days=7)
+    abandonnee = MAINTENANT.date() - timedelta(days=110)
+    vieille = MAINTENANT.date() - timedelta(days=49)
+    recente = MAINTENANT.date() - timedelta(days=7)
 
     async def scenario() -> list[tuple[Any, Any]]:
         engine = create_async_engine("sqlite+aiosqlite:///:memory:")
@@ -1195,7 +1211,7 @@ def test_read_snapshot_est_DETERMINISTE_et_ecarte_les_tranches_abandonnees():
             out = []
             for _ in range(3):
                 async with maker() as session:
-                    out.append(await read_snapshot(session))
+                    out.append(await read_snapshot(session, today=MAINTENANT.date()))
             return out
         finally:
             await engine.dispose()
@@ -1204,3 +1220,170 @@ def test_read_snapshot_est_DETERMINISTE_et_ecarte_les_tranches_abandonnees():
     assert lectures == [(vieille, COMMIT)] * 3, (
         "stable d'un appel à l'autre, la plus vieille ENTRETENUE, source github_commit"
     )
+
+
+# ===========================================================================
+# L'HORLOGE DU BLOC DE FRAÎCHEUR — injectée, jamais lue deux fois
+# ===========================================================================
+#
+# Mesuré le 2026-10-04 : SEPT tests de ce fichier ne pouvaient échouer
+# qu'entre minuit et 02h00 heure locale. Ils bâtissaient leurs lignes avec
+# `date.today()` — la date LOCALE — quand `_freshness()` compte l'âge sur la
+# date **UTC**. À 00h22 locale il était 22h22 UTC la veille : deux dates
+# civiles différentes, donc un âge d'un jour trop court (`assert 199 == 200`).
+# Les 22 autres heures, ils étaient verts ; la CI, en UTC, ne les a jamais vus
+# rougir. **Un test qui dépend de l'heure est pire qu'un test rouge : il
+# apprend à ne pas croire le rouge.**
+#
+# La production a RAISON de compter en UTC — une date d'instantané est une date
+# UTC. Le défaut était donc entièrement dans les tests, et le correctif n'est
+# pas de recopier `datetime.now(timezone.utc).date()` de leur côté : deux
+# lectures d'horloge, même alignées sur UTC, gardent une fenêtre de course de
+# quelques millisecondes à minuit. `_freshness()` accepte désormais un `now`
+# injecté, comme `calendar_dates.build_dates(today=…)` et
+# `halal_status.build_payload(today=…)` le faisaient déjà : l'horloge se lit
+# UNE fois, du côté de l'appelant.
+
+
+def test_le_bloc_de_fraicheur_lit_l_horloge_QU_ON_LUI_DONNE():
+    """Deux `now` à un jour d'écart, sur la MÊME ligne : un âge, puis un de plus.
+
+    C'est la preuve que l'horloge est injectée et non lue : si `_freshness()`
+    consultait l'horloge lui-même, les deux appels rendraient le MÊME âge et
+    ce test échouerait. Il ne dépend d'aucune heure de passage, donc il vaut
+    aussi la nuit.
+    """
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, Universe
+
+    # Une date fixe, et volontairement un instant où l'heure LOCALE du poste
+    # (UTC+1 ou UTC+2) tombe le lendemain : un correctif qui aurait seulement
+    # remplacé une horloge par l'autre se verrait ici.
+    veille = datetime(2026, 3, 1, 23, 30, tzinfo=timezone.utc)
+    lendemain = veille + timedelta(days=1)
+    instantane = veille.date() - timedelta(days=200)
+
+    async def scenario(now: datetime) -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(
+                insert(Universe).values(
+                    symbol="X", name="x",
+                    snapshot_date=instantane, snapshot_date_source="test",
+                )
+            )
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness(now=now)
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    assert run(scenario(veille))["universe"]["age_days"] == 200
+    assert run(scenario(lendemain))["universe"]["age_days"] == 201
+
+
+def test_aucun_test_de_ce_fichier_ne_lit_l_horloge_LOCALE():
+    """L'appel `date.today()` est banni de ce fichier, et le test dit pourquoi.
+
+    Il y a coûté sept tests rouges une nuit sur douze heures. La garde porte sur
+    le fichier entier et non sur les seules fonctions concernées : le prochain
+    scénario de fraîcheur sera écrit par copie d'un voisin, et c'est le voisin
+    qu'il faut garder propre.
+
+    **La garde lit l'ARBRE SYNTAXIQUE, pas le texte.** Une recherche de chaîne
+    aurait été fausse dans les deux sens : elle attrape les docstrings qui
+    NOMMENT l'appel pour en expliquer le bannissement — celle-ci comprise —
+    et elle raterait un `from datetime import date as d; d.today()`. Chercher
+    un nœud d'appel, c'est chercher ce qui s'exécute. Première version de cette
+    garde écrite en `str in`, et elle échouait sur sa propre documentation.
+    """
+    import ast
+
+    arbre = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    coupables = [
+        n.lineno
+        for n in ast.walk(arbre)
+        if isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Attribute)
+        and n.func.attr == "today"
+    ]
+    assert coupables == [], (
+        "ce fichier compare des âges calculés en UTC : une horloge LOCALE y "
+        "rend les tests faux entre minuit et 02h00, et verts le reste du "
+        "temps. Bâtir les lignes sur `MAINTENANT` et passer l'horloge en "
+        f"paramètre. Lignes fautives : {coupables}"
+    )
+
+
+def test_read_snapshot_compte_en_UTC_comme_le_bloc_de_fraicheur():
+    """La MÊME règle d'abandon ne peut pas s'évaluer sur deux horloges.
+
+    Défaut trouvé le 2026-10-04 en corrigeant les tests : `read_snapshot`
+    passait `date.today()` — la date LOCALE — à `abandoned_slice_clause`, quand
+    `/health` lui passe la date UTC. Or le verdict d'abandon est DÉRIVÉ de ce
+    `today` (c'est pourquoi la fonction le prend en paramètre), et il décide
+    quelles tranches sont écartées de la date servie au screener sous
+    « Univers arrêté au… ».
+
+    Conséquence mesurable : pendant les heures où les deux dates civiles
+    diffèrent, une tranche pile sur le seuil pouvait être abandonnée pour
+    `/health` et entretenue pour le screener — deux réponses pour une même
+    ligne, et aucune des deux ne se contredisant à l'écran.
+
+    Ce test épingle la borne : une tranche dont l'âge dépasse le seuil d'un
+    jour EXACTEMENT est écartée, et le `today` qui en décide est celui qu'on
+    donne. Avant le correctif, `read_snapshot` n'acceptait pas de `today`.
+    """
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app import config
+    from app.db.models import Base, Universe
+    from app.models.universe import read_snapshot
+
+    seuil = config.FRESHNESS_MAX_AGE_DAYS["universe"]
+    reference = MAINTENANT.date()
+    # Une tranche JAMAIS mise à jour et juste au-delà du seuil : abandonnée.
+    abandonnee = reference - timedelta(days=seuil + 1)
+    entretenue = reference - timedelta(days=5)
+
+    async def scenario(today: date) -> tuple[Any, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(
+                insert(Universe).values(
+                    [
+                        {"symbol": "OLD1", "snapshot_date": abandonnee,
+                         "snapshot_date_source": JAMAIS},
+                        {"symbol": "NEW1", "snapshot_date": entretenue,
+                         "snapshot_date_source": COMMIT},
+                    ]
+                )
+            )
+        maker = async_sessionmaker(engine, expire_on_commit=False)
+        try:
+            async with maker() as session:
+                return await read_snapshot(session, today=today)
+        finally:
+            await engine.dispose()
+
+    # Au jour de référence, la vieille tranche est abandonnée : la date servie
+    # est celle de la tranche ENTRETENUE.
+    date_servie, source = run(scenario(reference))
+    assert date_servie == entretenue
+    assert source == COMMIT
+
+    # Reculé d'un jour, le même jeu met la vieille tranche PILE au seuil, donc
+    # elle n'est plus abandonnée et c'est elle qui date l'univers. C'est la
+    # preuve que le verdict suit le `today` qu'on donne, et non une horloge
+    # lue au fond de la pile.
+    date_servie, source = run(scenario(reference - timedelta(days=1)))
+    assert date_servie == abandonnee
+    assert source == JAMAIS

@@ -183,7 +183,9 @@ def register(server: FastMCP) -> None:
         )
 
     @server.tool()
-    async def ticker_fundamentals_long(symbol: str) -> dict[str, Any]:
+    async def ticker_fundamentals_long(
+        symbol: str, period: str | None = None
+    ) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, 37 concepts, DEUX UNIVERS.
 
         DEUX SOURCES, DEUX PROFONDEURS, ET `source` DIT LAQUELLE A RÉPONDU.
@@ -259,7 +261,74 @@ def register(server: FastMCP) -> None:
         le CIK nommé. Chemin yfinance :
         une cotation dont la source ne sert AUCUN état sort en 404 « ticker
         introuvable » — jamais un payload de 37 séries vides.
+
+        AGRÉGAT GLISSANT : `period="ttm"`. Mesure et arbitrages dans
+        `docs/phase0/ttm-non-us.md` et `docs/ttm-non-us.md`. Sans ce paramètre
+        (défaut), rien ne change : les séries ANNUELLES décrites ci-dessus.
+
+        `period="ttm"` SERT UNE AUTRE FORME, et elle est plus étroite : **19
+        concepts de FLUX et pas 37**. Les 18 autres concepts du dépôt sont des
+        concepts d'INSTANT (bilan) et n'ont pas de version glissante — la source
+        n'expose aucun bilan TTM. Une seule période, jamais une série :
+        `period_end` porte l'arrêté, et il n'y a aucune profondeur à lire.
+
+        LA SOURCE NE DÉCLARE PAS LA DURÉE QU'ELLE COUVRE. Chaque concept porte
+        donc un bloc `window` qui dit si la fenêtre de douze mois a pu être
+        RECOMPOSÉE depuis les états intermédiaires publiés : `window.status`
+        parmi `verified_against_interim_periods`,
+        `interim_aggregate_diverges_from_ttm`, `no_interim_statement_available`
+        (émetteur semestriel, aucun cadre intermédiaire),
+        `concept_absent_from_interim_statement` (cadre présent, POSTE absent :
+        ce n'est pas le même refus), `interims_older_than_ttm_cutoff`,
+        `interim_period_missing_from_window`, `interim_cadence_unreadable`,
+        `no_ttm_value_served` ; plus `cadence_months`, `periods_used`,
+        `periods_missing`, `interim_aggregate`, `relative_gap`. **`months_covered` ne
+        vaut 12 que si la fenêtre est PROUVÉE** ; ailleurs il est `null`, parce
+        qu'une durée supposée vaut un chiffre inventé.
+
+        LIRE `window.status` AVANT LE CHIFFRE — c'est la seule façon de ne pas
+        prendre un agrégat invérifiable pour un agrégat mesuré. Mesuré le
+        2026-10-04, sur 43 cotations et 4 postes : fenêtre prouvée sur 103
+        cellules sur 172, aucune période intermédiaire sur 37 sur 172, trou dans
+        la grille sur 11 sur 172, poste absent sur 10 sur 172, intérims en
+        retard sur 10 sur 172, somme divergente sur 1 sur 172.
+
+        LE CAS LE PLUS FAIBLE DU PANEL EST `RIO.L`, et c'est lui qui justifiait
+        ce chantier : l'émetteur publie par semestre, Yahoo n'en sert aucun cadre
+        trimestriel, et **aucune** de ses fenêtres n'est vérifiable. Sept autres
+        cotations semestrielles du panel sont dans ce cas.
+
+        `equals_last_annual` dit quand le TTM ne vaut rien de plus que
+        l'exercice clos — arithmétiquement normal quand l'exercice vient de
+        clore, et vrai sur 27 cellules sur 172 du panel.
+
+        DEVISE DE PUBLICATION, JAMAIS CONVERTIE, même contrat que l'annuel. Le
+        cadre TTM ne porte aucune devise : elle vient d'un champ UNIQUE par
+        émetteur, sans dimension par période, et cette borne ne peut pas être
+        levée.
+
+        REFUS : aucune valeur servie -> 404 « ticker introuvable », comme
+        l'annuel. Cadre de flux vide alors que le résultat répond -> 200 avec
+        les concepts de flux à `null` et la raison `ttm_cashflow_frame_empty`
+        (mesuré sur 2 cotations sur 31 hors US). `period` autre que `ttm` ->
+        refus nommé `unsupported_period`, jamais un repli silencieux sur
+        l'annuel. FIN DU BLOC TTM.
         """
+        if period is not None:
+            if period != "ttm":
+                # Refus NOMMÉ plutôt qu'un repli muet : un appelant qui demande
+                # `quarter` et reçoit l'annuel ne saura jamais qu'il s'est
+                # trompé de grandeur.
+                return {
+                    "http_status": 422,
+                    "error": "unsupported_period",
+                    "detail": (
+                        "`period` n'accepte que `ttm`. Sans paramètre, la "
+                        "réponse porte les séries annuelles."
+                    ),
+                    "symbol": symbol,
+                }
+            return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/ttm")
         return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
 
     @server.tool()

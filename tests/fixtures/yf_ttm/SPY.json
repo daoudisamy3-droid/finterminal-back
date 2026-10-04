@@ -1,0 +1,15 @@
+{
+ "annual_cashflow": {},
+ "annual_income": {},
+ "info": {
+  "currency": "USD",
+  "financialCurrency": "USD",
+  "longName": "State Street SPDR S&P 500 ETF Trust",
+  "shortName": "State Street SPDR S&P 500 ETF T"
+ },
+ "quarterly_cashflow": {},
+ "quarterly_income": {},
+ "symbol": "SPY",
+ "ttm_cashflow": {},
+ "ttm_income": {}
+}

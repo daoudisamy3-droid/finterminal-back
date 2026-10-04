@@ -172,6 +172,18 @@ _US_ROUTING: dict[str, list[str]] = {
     # covers_the_ticker` verrouille précisément que ce `[]` est SERVI. Mettre
     # yfinance en tête ferait de ce contrat la fin de la chaîne.
     "price_target": ["fmp", "yfinance"],
+    # Agrégat glissant (TTM) : yfinance SEUL, et dans les DEUX univers.
+    #
+    # Ce n'est pas un oubli de la SEC : les companyfacts XBRL ne contiennent
+    # aucun agrégat glissant. Le TTM n'existe que parce que Yahoo le calcule, et
+    # la case s'appelait « TTM hors US » par habitude, pas par mesure — le
+    # contrôle américain répond 7 sur 7 et sa fenêtre est prouvée. Refuser un
+    # ticker US ici serait une restriction inventée.
+    #
+    # `fmp` est absent faute de mesure : aucune des campagnes de Phase 0 n'a
+    # relevé un endpoint TTM chez lui, et un repli non mesuré est un repli qui
+    # mentira le jour où il répondra. `docs/ttm-non-us.md` tient l'arbitrage.
+    "fundamentals_ttm": ["yfinance"],
 }
 
 # Hors US, FMP n'a jamais rien servi et n'apparaît nulle part. TwelveData y
@@ -228,6 +240,18 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "ownership_filings": [],
     "governance": [],
     "price_target": ["yfinance"],
+    # Agrégat glissant (TTM) : yfinance SEUL, et dans les DEUX univers.
+    #
+    # Ce n'est pas un oubli de la SEC : les companyfacts XBRL ne contiennent
+    # aucun agrégat glissant. Le TTM n'existe que parce que Yahoo le calcule, et
+    # la case s'appelait « TTM hors US » par habitude, pas par mesure — le
+    # contrôle américain répond 7 sur 7 et sa fenêtre est prouvée. Refuser un
+    # ticker US ici serait une restriction inventée.
+    #
+    # `fmp` est absent faute de mesure : aucune des campagnes de Phase 0 n'a
+    # relevé un endpoint TTM chez lui, et un repli non mesuré est un repli qui
+    # mentira le jour où il répondra. `docs/ttm-non-us.md` tient l'arbitrage.
+    "fundamentals_ttm": ["yfinance"],
 }
 
 

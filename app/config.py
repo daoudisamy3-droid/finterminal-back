@@ -582,6 +582,19 @@ CACHE_TTL: dict[str, int] = {
     # cours, c'est ici que ça se règle), et une clé partagée ferait croire que
     # les deux séries ont la même nature.
     "ohlcv_periodic": 86400,
+    # Cadres TTM de Yahoo (`ttm_income_stmt`, `ttm_cashflow`).
+    #
+    # 24 h, et PAS les 7 jours de `fundamentals` sous lesquels vivent les états
+    # annuels : le TTL se cale sur la fréquence de CHANGEMENT, et un agrégat
+    # glissant change à chaque publication intermédiaire, pas une fois l'an.
+    # Mesuré le 2026-10-04 : 40 cotations sur 43 du panel portent un arrêté au
+    # 2026-06-30 — autrement dit la colonne entière se décale d'un coup quand le
+    # trimestre tombe. Sous 7 jours, la publication du jour resterait invisible
+    # une semaine sur la grandeur dont la fraîcheur est la raison d'être.
+    #
+    # Les quatre états qui PROUVENT la fenêtre (trimestriels et annuels) gardent
+    # leur propre TTL `fundamentals` : ils ne sont pas re-téléchargés ici.
+    "fundamentals_ttm": 86400,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

@@ -23,7 +23,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.services import markets_enrichment, yf_fundamentals
+from app.services import markets_enrichment, yf_fundamentals, yf_ttm
 from app.services.benchmark_composition import FUND_PROBE_ATTRIBUTE
 from app.services.ohlcv_intervals import (
     BUCKET_RULES,
@@ -1187,3 +1187,99 @@ class YFinanceService:
     async def get_ycommodities_snapshot(self) -> dict[str, Any]:
         """Snapshot commodities via yfinance."""
         return await self._market_snapshot(self.YAHOO_COMMODITIES)
+
+    # --- Agrégat glissant (TTM), ajouté en fin de classe ---------------------
+    #
+    # `_TTM_CACHE_VERSION` entre dans le NAMESPACE, comme les familles
+    # analystes : la forme stockée est celle des cadres BRUTS de Yahoo, et si
+    # elle changeait, une entrée écrite avant resterait servie jusqu'à son TTL.
+
+    _TTM_CACHE_VERSION = "v1"
+
+    async def get_ttm_income_statement(self, symbol: str) -> dict[str, Any]:
+        """`Ticker.ttm_income_stmt` aplati, sous son propre TTL (`fundamentals_ttm`).
+
+        **Pas sous `fundamentals`** (7 jours) : un agrégat glissant change à
+        chaque publication intermédiaire. Cf. le commentaire du TTL dans
+        `app/config.py`.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            ticker = yf.Ticker(symbol, session=self.session)
+            return _df_to_dict(ticker.ttm_income_stmt)
+
+        namespace = f"ttm_income_{self._TTM_CACHE_VERSION}"
+        return await self._get_or_fetch(symbol, namespace, "fundamentals_ttm", _fetch)
+
+    async def get_ttm_cashflow(self, symbol: str) -> dict[str, Any]:
+        """`Ticker.ttm_cashflow` aplati, même TTL que le compte de résultat TTM.
+
+        Mesuré le 2026-10-04 : ce cadre est VIDE là où le compte de résultat
+        répond sur 2 cotations sur 31 hors US (`IBE.MC` et `RELIANCE.NS`). Le
+        vide est relayé tel quel — c'est `yf_ttm` qui en fait un refus NOMMÉ, et
+        non une levée qui effacerait le compte de résultat.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            ticker = yf.Ticker(symbol, session=self.session)
+            return _df_to_dict(ticker.ttm_cashflow)
+
+        namespace = f"ttm_cashflow_{self._TTM_CACHE_VERSION}"
+        return await self._get_or_fetch(symbol, namespace, "fundamentals_ttm", _fetch)
+
+    async def get_fundamentals_ttm(self, symbol: str) -> dict[str, Any]:
+        """Agrégat glissant des 19 concepts de FLUX, AVEC la preuve de sa fenêtre.
+
+        Sept appels, et quatre d'entre eux ne servent qu'à PROUVER la fenêtre de
+        douze mois : les deux cadres TTM portent une date d'arrêté mais ne
+        déclarent jamais la durée qu'ils couvrent, et les cadres trimestriels et
+        annuels sont les seules pièces qui permettent de la recomposer. Ils sont
+        déjà cachés chacun sous sa clé (`fundamentals`, 7 jours ; `profile`,
+        7 jours) : les mobiliser ici ne coûte **aucune** requête neuve quand le
+        cache est chaud. Le mapping, les signes et la qualification de la
+        fenêtre vivent dans `app/services/yf_ttm.py`.
+
+        **Le 404 vient de `.info`, PAS des cadres TTM**, et c'est une mesure du
+        2026-10-04 qui l'impose : sur un symbole inconnu, `ttm_income_stmt`,
+        `ttm_cashflow`, `income_stmt` et `quarterly_income_stmt` rendent tous un
+        cadre VIDE et **ne lèvent pas** — un ETF, un indice, une paire de
+        devises et un ticker inexistant y sont indiscernables. Seul `.info`
+        lève, et c'est `_http_status` qui y lit le 404 réel dans le
+        `__context__` de l'`HTTPError` de curl_cffi. `get_info` est donc appelé
+        SANS `return_exceptions`, pour que sa levée traverse.
+
+        Lève `TickerNotFoundError` quand la source ne sert AUCUNE valeur : même
+        sémantique que `get_fundamentals_long`, et elle laisse `try_sources`
+        rendre un 404 plutôt qu'un 200 avec 19 concepts vides.
+        """
+        # `.info` d'abord et seul : c'est le seul appel dont la levée NOMME un
+        # ticker introuvable. Le mettre dans le `gather` ferait qu'un cadre vide
+        # arrivé plus vite déciderait à sa place.
+        info = await self.get_info(symbol)
+        (
+            ttm_income,
+            ttm_cashflow,
+            quarterly_income,
+            quarterly_cashflow,
+            annual_income,
+            annual_cashflow,
+        ) = await asyncio.gather(
+            self.get_ttm_income_statement(symbol),
+            self.get_ttm_cashflow(symbol),
+            self.get_financials(symbol, period="quarterly"),
+            self.get_cashflow(symbol, period="quarterly"),
+            self.get_financials(symbol, period="annual"),
+            self.get_cashflow(symbol, period="annual"),
+        )
+        payload = yf_ttm.build_ttm(
+            ttm_income,
+            ttm_cashflow,
+            quarterly_income,
+            quarterly_cashflow,
+            annual_income,
+            annual_cashflow,
+            info,
+        )
+        if not yf_ttm.has_value(payload):
+            raise TickerNotFoundError()
+        return payload

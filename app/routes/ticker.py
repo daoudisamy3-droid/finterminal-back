@@ -2287,3 +2287,82 @@ async def get_discounted_cash_flow(
             include_working_capital=include_working_capital,
         ),
     )
+
+
+# ---------------------------------------------------------------------------
+# Agrégat glissant (TTM) — ajouté en FIN de fichier, cf. `docs/ttm-non-us.md`.
+
+
+@router.get("/{symbol}/fundamentals/ttm")
+async def get_fundamentals_ttm(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Agrégat glissant (TTM) des 19 concepts de FLUX, **avec la preuve de sa fenêtre**.
+
+    DIX-NEUF CONCEPTS, PAS TRENTE-SEPT. Les 37 concepts de `/fundamentals/long`
+    se partagent en 19 de flux (`period_type: "duration"`) et 18 d'instant
+    (bilan). Un agrégat glissant n'existe que pour les premiers : la source
+    n'expose aucun bilan TTM, et en inventer un exigerait de choisir une date
+    d'arrêté. Les concepts de bilan restent servis par `/fundamentals/long`.
+
+    UNE SEULE PÉRIODE, JAMAIS UNE SÉRIE. `period_end` porte l'arrêté servi par
+    la source. Il n'y a aucune profondeur ici, donc rien à comparer dans le
+    temps depuis ce payload.
+
+    **LA SOURCE NE DÉCLARE PAS LA DURÉE QU'ELLE COUVRE, ET LE DÉPÔT LA VÉRIFIE
+    LUI-MÊME.** Chaque concept porte un bloc `window` : le rythme de publication
+    lu dans les états intermédiaires (`cadence_months`), les périodes réellement
+    sommées (`periods_used`), celles qui manquent (`periods_missing`), la somme
+    (`interim_aggregate`), l'écart relatif, et surtout `window.status`. NEUF statuts,
+    nommés et DISJOINTS : `verified_against_interim_periods`,
+    `interim_aggregate_diverges_from_ttm`, `no_interim_statement_available` (émetteur
+    semestriel, aucun cadre intermédiaire), `concept_absent_from_interim_statement`
+    (cadre présent, POSTE absent — ce n'est pas le même refus),
+    `interims_older_than_ttm_cutoff`, `interim_period_missing_from_window`,
+    `interim_cadence_unreadable`,
+    `concept_not_verifiable_by_period_aggregation` (poste PAR ACTION : le BPA
+    glissant est le quotient de deux agrégats, pas l'agrégat d'une période, et
+    le nombre d'actions bouge pendant la fenêtre — la somme des BPA
+    trimestriels manque de 0,95 % sur `INTC` à 3,12 % sur `6758.T`, donc cette
+    fenêtre n'est PAS démontrée et ne peut pas l'être par agrégation),
+    `no_ttm_value_served`.
+    **`months_covered` ne vaut 12 que quand la fenêtre est PROUVÉE** — ailleurs
+    il est `null`, parce qu'une durée supposée vaut un chiffre inventé.
+
+    LIRE `window.status` AVANT LE CHIFFRE. Mesuré le 2026-10-04, sur 43 cotations
+    et 4 postes (`docs/phase0/ttm-non-us.md`) : la fenêtre est prouvée sur 103
+    cellules sur 172, invérifiable faute de période intermédiaire sur 37 sur
+    172, trouée sur 11 sur 172, en retard sur 10 sur 172, et divergente sur 1
+    sur 172. **La cotation qui justifiait ce chantier est la plus faible du
+    panel** : `RIO.L` publie par semestre, Yahoo n'en sert aucun cadre
+    trimestriel, et aucune de ses fenêtres n'est vérifiable.
+
+    DEVISE DE PUBLICATION, JAMAIS CONVERTIE. `reporting_currency`,
+    `quote_currency` et `currency_basis` comme sur `/fundamentals/long` ; chaque
+    concept porte son `unit`. La sous-unité (GBp face à GBP, facteur 100) n'est
+    **pas** un taux de change. Limite qu'on ne peut pas lever : la devise vient
+    d'un champ unique par émetteur, sans dimension par période.
+
+    `equals_last_annual` dit quand le TTM ne vaut rien de plus que l'exercice
+    clos — ce qui est arithmétiquement normal quand l'exercice vient de clore,
+    et vrai sur 27 cellules sur 172 du panel mesuré.
+
+    DEUX REFUS, ET ILS NE SE CONFONDENT PAS. Une cotation dont la source ne sert
+    aucune valeur sort en 404 « ticker introuvable », comme `/fundamentals/long`
+    — jamais un 200 avec 19 concepts vides. Un cadre de flux vide alors que le
+    compte de résultat répond sort en 200, avec les concepts de flux à `null` et
+    la raison `ttm_cashflow_frame_empty` : mesuré sur 2 cotations sur 31 hors US.
+
+    Aucun ratio, aucune croissance, aucun verdict : la route relaie et vérifie.
+    """
+    _, _, yfsvc = services
+    return await _route(
+        symbol,
+        "fundamentals_ttm",
+        fmp_func=None,
+        edgar_func=None,
+        yf_func=(
+            (lambda s: yfsvc.get_fundamentals_ttm(s)) if yfsvc is not None else None
+        ),
+    )

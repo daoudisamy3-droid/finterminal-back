@@ -1,0 +1,15 @@
+{
+ "annual_cashflow": {},
+ "annual_income": {},
+ "info": {
+  "currency": null,
+  "financialCurrency": null,
+  "longName": null,
+  "shortName": null
+ },
+ "quarterly_cashflow": {},
+ "quarterly_income": {},
+ "symbol": "VOXR.DE",
+ "ttm_cashflow": {},
+ "ttm_income": {}
+}

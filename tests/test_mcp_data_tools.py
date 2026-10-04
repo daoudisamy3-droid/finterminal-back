@@ -40,7 +40,7 @@ def tools() -> dict:
 # --- L'inventaire ------------------------------------------------------------
 
 
-def test_exactly_thirty_six_tools_are_registered(tools: dict):
+def test_exactly_forty_tools_are_registered(tools: dict):
     """15 à l'origine, 17 avec `portfolio_history` et `portfolio_benchmark`,
     18 avec `portfolio_dca`, 20 avec `watchlist` et `watchlist_metrics`, 21 avec
     `watchlist_calendar`, 22 avec `portfolio_performance`, 27 avec les cinq
@@ -48,7 +48,9 @@ def test_exactly_thirty_six_tools_are_registered(tools: dict):
     `macro_us_net_liquidity`, `macro_calendar`, `cftc_positioning`), **36 avec
     les sept de la découverte par le haut** (`markets_sectors`,
     `markets_sector`, `markets_industry`, `markets_sector_fundamentals`,
-    `markets_valuation_history`, `symbol_search`, `markets_movers`).
+    `markets_valuation_history`, `symbol_search`, `markets_movers`), **40 avec
+    les deux du screener MONDIAL** (`screener_global`,
+    `screener_global_options`) — cf. `docs/global-screener.md`.
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
@@ -56,7 +58,7 @@ def test_exactly_thirty_six_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 38
+    assert len(tools) == 40
     assert "portfolio_performance" in tools
     assert "cftc_positioning" in tools
     assert "markets_sectors" in tools
@@ -88,8 +90,8 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 75
-    assert len(set(names)) == 75, "deux outils portent le même nom"
+    assert len(names) == 77
+    assert len(set(names)) == 77, "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

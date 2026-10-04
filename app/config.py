@@ -560,6 +560,15 @@ CACHE_TTL: dict[str, int] = {
     # caché (cf. `market_news.refusal`) : un quota se vide en moins d'une
     # minute, le cacher 900 s en ferait un quart d'heure de page vide.
     "market_news": 900,
+    # Screener MONDIAL (`yf.screen`, cf. `docs/global-screener.md`). 1 h, et
+    # le TTL se cale sur la fréquence de CHANGEMENT comme partout ailleurs
+    # dans cette table : ce payload ne porte pas un classement de séance mais
+    # une PRÉSÉLECTION, qui bouge à la publication des comptes. Plus court
+    # serait du gaspillage — une réponse coûte une page, un comptage de
+    # périmètre et un comptage par CHAMP borné, donc jusqu'à vingt-quatre
+    # allers-retours pour une seule réponse. Plus long servirait la liste de
+    # la veille à quelqu'un qui vient de voir un résultat trimestriel.
+    "yahoo_global_screener": 3600,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

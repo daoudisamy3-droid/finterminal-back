@@ -1,0 +1,30 @@
+{
+ "query": {
+  "operator": "AND",
+  "operands": [
+   {
+    "operator": "EQ",
+    "operands": [
+     "exchange",
+     "JPX"
+    ]
+   },
+   {
+    "operator": "GT",
+    "operands": [
+     "netdebtebitda.lasttwelvemonths",
+     -1000000000000000.0
+    ]
+   }
+  ]
+ },
+ "params": {
+  "size": 0
+ },
+ "response": {
+  "kind": "ok",
+  "status": 200,
+  "total": 3433,
+  "quotes": []
+ }
+}

@@ -1711,3 +1711,245 @@ def register_discovery(server: FastMCP) -> None:
             "/api/v1/markets/movers", {"screen": screen, "limit": limit},
             narrow_with="un `limit` plus petit",
         )
+
+    # --- Screener MONDIAL -------------------------------------------------
+    #
+    # DEUX outils de screener, et surtout pas un seul avec un commutateur.
+    # `screener` part de notre Postgres et range une ligne par PAYS DU SIÈGE ;
+    # celui-ci part de Yahoo et range une ligne par NIVEAU DE COTATION. Un
+    # commutateur sur un outil unique ferait que l'agent lirait une
+    # description qui promet les deux référentiels à la fois, donc aucun —
+    # c'est la raison même de la règle « un outil par route » de ce module, et
+    # c'est ce que `metrics_source` empêche côté payload depuis #136.
+    #
+    # Le `limit` est borné à 150 là où la route HTTP va à 250 : mesuré, une
+    # page de 250 lignes pèse jusqu'à 254 436 octets, au-dessus du plafond de
+    # relais. Cf. `docs/phase0/global-screener.md` §13.
+
+    @server.tool()
+    async def screener_global_options() -> dict[str, Any]:
+        """Valeurs acceptées par `screener_global`, et celles qui MENTENT.
+
+        À APPELER AVANT `screener_global`. Les quatre listes vivantes — 50
+        régions, 74 codes de place, 11 secteurs, 89 industries — y sont
+        énumérées telles que la source les connaît.
+
+        TROIS LISTES DE VALEURS MORTES Y SONT SERVIES AUSSI, et c'est la
+        seule raison pour laquelle cet outil existe. La bibliothèque yfinance
+        DÉCLARE des valeurs que Yahoo ne connaît pas : 9 régions, 8 places et
+        56 industries rendent zéro ligne en statut 200, sans erreur et sans un
+        mot. Un agent qui ne verrait que les listes vivantes lirait « aucune
+        société ne correspond » là où il faut lire « cette valeur n'existe
+        pas ». `screener_global` les refuse d'ailleurs par leur nom.
+
+        Les bornes acceptées y sont servies AVEC LEUR UNITÉ, et il en faut
+        deux : `total_debt_to_equity_max` attend un POURCENTAGE quand
+        `net_debt_to_ebitda_max` attend un RAPPORT, et rien dans les deux noms
+        ne le dit. `criteria_refused` liste les bornes que cette route refuse,
+        chacune avec le nom de sa raison.
+
+        Aucun appel sortant : tout vient de mesures commitées.
+        """
+        return await relay_get("/api/v1/screener/global/options")
+
+    @server.tool()
+    async def screener_global(
+        region: Annotated[
+            str | None,
+            Field(description="Région de COTATION Yahoo en deux lettres (`fr`, `jp`)."),
+        ] = None,
+        exchange: Annotated[
+            str | None,
+            Field(description="Code de place Yahoo (`PAR`, `LSE`, `JPX`, `SAO`)."),
+        ] = None,
+        sector: Annotated[str | None, Field(description="Secteur Yahoo.")] = None,
+        industry: Annotated[str | None, Field(description="Industrie Yahoo.")] = None,
+        net_debt_to_ebitda_max: Annotated[
+            float | None, Field(description="Dette nette / EBITDA, PLAFOND. Un rapport.")
+        ] = None,
+        net_debt_to_ebitda_min: Annotated[
+            float | None, Field(description="Dette nette / EBITDA, PLANCHER. Un rapport.")
+        ] = None,
+        total_debt_to_ebitda_max: Annotated[
+            float | None, Field(description="Dette totale / EBITDA, PLAFOND. Un rapport.")
+        ] = None,
+        total_debt_to_equity_max: Annotated[
+            float | None,
+            Field(description="Dette totale / fonds propres, PLAFOND, en POURCENTAGE."),
+        ] = None,
+        lt_debt_to_equity_max: Annotated[
+            float | None,
+            Field(description="Dette long terme / fonds propres, PLAFOND, en POURCENTAGE."),
+        ] = None,
+        ebit_interest_coverage_min: Annotated[
+            float | None, Field(description="EBIT / charges d'intérêts, PLANCHER.")
+        ] = None,
+        roe_min: Annotated[
+            float | None, Field(description="Rentabilité des capitaux propres, en POURCENTAGE.")
+        ] = None,
+        roe_max: Annotated[
+            float | None, Field(description="Plafond de ROE, en POURCENTAGE.")
+        ] = None,
+        roa_min: Annotated[
+            float | None, Field(description="Rentabilité de l'actif, en POURCENTAGE.")
+        ] = None,
+        roic_min: Annotated[
+            float | None, Field(description="Rentabilité du capital total, en POURCENTAGE.")
+        ] = None,
+        net_margin_min: Annotated[
+            float | None, Field(description="Marge nette, en POURCENTAGE.")
+        ] = None,
+        gross_margin_min: Annotated[
+            float | None, Field(description="Marge brute, en POURCENTAGE.")
+        ] = None,
+        ebitda_margin_min: Annotated[
+            float | None, Field(description="Marge d'EBITDA, en POURCENTAGE.")
+        ] = None,
+        current_ratio_min: Annotated[
+            float | None, Field(description="Liquidité générale, PLANCHER. Un rapport.")
+        ] = None,
+        quick_ratio_min: Annotated[
+            float | None, Field(description="Liquidité réduite, PLANCHER. Un rapport.")
+        ] = None,
+        pe_max: Annotated[
+            float | None, Field(description="Cours / bénéfice, PLAFOND. Une borne, pas une mesure.")
+        ] = None,
+        price_to_book_max: Annotated[
+            float | None, Field(description="Cours / actif net comptable, PLAFOND.")
+        ] = None,
+        ev_to_ebitda_max: Annotated[
+            float | None, Field(description="Valeur d'entreprise / EBITDA, PLAFOND.")
+        ] = None,
+        dividend_yield_min: Annotated[
+            float | None, Field(description="Rendement du dividende, PLANCHER, en POURCENTAGE.")
+        ] = None,
+        revenue_growth_1y_min: Annotated[
+            float | None,
+            Field(description="Croissance du CA sur douze mois glissants, en POURCENTAGE."),
+        ] = None,
+        sort: Annotated[
+            Literal["symbol", "market_cap", "price", "volume",
+                    "net_debt_to_ebitda", "roe", "pe", "dividend_yield"],
+            Field(description="Champ de tri. Aucun n'est un score."),
+        ] = "market_cap",
+        order: Annotated[
+            Literal["asc", "desc"], Field(description="Sens du tri.")
+        ] = "desc",
+        limit: Annotated[
+            int,
+            Field(
+                description=(
+                    "Lignes servies, de 1 à 150. La route HTTP va à 250 ; "
+                    "cet outil s'arrête plus bas, cf. la docstring."
+                ),
+                ge=1,
+                le=150,
+            ),
+        ] = 50,
+        offset: Annotated[int, Field(description="Décalage de page.", ge=0)] = 0,
+    ) -> dict[str, Any]:
+        """Présélection MONDIALE hors US, par le levier et la rentabilité.
+
+        SOURCE NON OFFICIELLE (API interne Yahoo), et un référentiel qui N'EST
+        PAS celui de l'outil `screener`. Celui-ci range une ligne par PAYS DU
+        SIÈGE depuis notre base ; celui-là range une ligne par NIVEAU DE
+        COTATION chez Yahoo. **Les deux comptes ne se comparent pas** : notre
+        base met 4 474 lignes sous « Germany », Yahoo en met 72 587 sous
+        `region=de` parce qu'il y range Francfort, Stuttgart, Munich et Xetra
+        avec les cross-cotations américaines. Chaque ligne porte
+        `metrics_source: yahoo_screener_quote` pour cette raison.
+
+        QUAND LE PRÉFÉRER À `screener` : hors des États-Unis, et seulement là.
+        Mesuré le 2026-10-04 sur 28 pays non américains, notre base porte
+        57 091 lignes d'univers et ne peut poser une borne financière que sur
+        1 183 d'entre elles (2,07 %), dont 463 brésiliennes et zéro
+        saoudienne. La même question atteint 54 642 lignes chez Yahoo. Sur les
+        États-Unis, `screener` reste meilleur : il sert nos propres ratios,
+        calculés depuis le XBRL de la SEC, et il rend leurs VALEURS.
+
+        TROIS REFUS, et il faut les lire AVANT d'appeler.
+
+        1. **AUCUNE VALEUR DE CRITÈRE N'EST RENDUE.** Les 85 critères de cette
+        source sont des FILTRES, jamais des colonnes. Mesuré : une liste de
+        champs demandée dans le corps de la requête est ignorée, et la réponse
+        porte 82 clés de cotation de forme fixe dont aucune n'est le critère
+        filtré. On peut donc filtrer sur la dette nette / EBITDA de milliers de
+        lignes et n'en afficher la valeur pour aucune. La réponse le dit
+        elle-même avec `criterion_values_served: false`. Pour obtenir la
+        valeur d'un ratio, il faut ensuite appeler `ticker_ratios` ou
+        `ticker_fundamentals` titre par titre.
+
+        2. **AUCUNE BORNE MONÉTAIRE.** Pas de capitalisation minimale, pas de
+        plancher de chiffre d'affaires, pas de dette en montant. Les montants
+        de cette source sont dans la devise de l'ÉMETTEUR : `7203.T` rend
+        33 826 197 733 376 avec `currency: JPY`. Un seuil unique appliqué à
+        travers les places ne comparerait rien. Les bornes refusées sont
+        servies avec leur raison par `screener_global_options`, et les passer
+        quand même fait répondre 422 plutôt que d'être ignorées en silence.
+
+        3. **LE PÉRIMÈTRE EST OBLIGATOIRE** : `region` ou `exchange`. Sans
+        lui, la source rend son univers actions entier, soit un annuaire et
+        non une présélection.
+
+        AUCUN ZÉRO MUET. Un résultat vide porte toujours `zero_reason`, parmi
+        sept raisons disjointes : valeur de périmètre déclarée par la
+        bibliothèque mais morte chez Yahoo (9 régions, 8 places, 56
+        industries), périmètre réellement vide, aucune ligne du périmètre ne
+        PORTANT le critère, bornes trop étroites, ou page au-delà du total.
+        Et `criteria_coverage` est servi même quand la page est pleine :
+        sur la place `JPX`, 3 433 des 3 834 lignes portent la dette nette /
+        EBITDA, donc 401 sortent de la liste sans qu'aucune valeur ne soit
+        fausse — les banques en tête, qui n'ont ni EBITDA ni liquidité
+        générale chez cette source.
+
+        DEUX UNITÉS PAR LIGNE, ET ELLES DIFFÈRENT. `price_unit` est la devise
+        de cotation et peut être une SOUS-UNITÉ (`GBp`, `ZAc`, `ILA`, `KWF`
+        mesurées) ; `market_cap_unit` est l'unité MAJEURE de cette même devise
+        (`GBP`, `ZAR`, `ILS`, `KWD`). Le facteur est déjà appliqué par la
+        source. `reporting_currency` est la devise des COMPTES et n'est
+        l'unité de rien ici : `SHEL.L` cote en GBp, publie en USD et porte une
+        capitalisation en GBP.
+
+        `limit` S'ARRÊTE À 150 ALORS QUE LA ROUTE HTTP VA À 250, et ce n'est
+        pas une coquille : une page de 250 lignes pèse jusqu'à 254 436 octets,
+        au-dessus du plafond du relais, parce qu'un champ absent coûte plus
+        cher qu'un champ rempli — chaque absence porte son nom de raison
+        plutôt qu'un `0.0` trompeur. À 150, même en supposant chaque ligne
+        aussi lourde que la plus lourde mesurée, la réponse tient.
+        Mesure : `docs/phase0/global-screener.md` §13.
+
+        AUCUN VERDICT. Un screener PRÉSÉLECTIONNE : il n'y a ici ni score
+        composite, ni classement par qualité, ni recommandation.
+        """
+        params: dict[str, Any] = {"sort": sort, "order": order,
+                                  "limit": limit, "offset": offset}
+        # Convention du dépôt : `X | None = None` puis `if v is not None`. Un
+        # paramètre absent ne doit PAS partir en chaîne vide — la route refuse
+        # désormais tout nom qu'elle ne connaît pas, et une valeur vide
+        # vaudrait une borne posée à zéro.
+        for name, value in (
+            ("region", region), ("exchange", exchange), ("sector", sector),
+            ("industry", industry),
+            ("net_debt_to_ebitda_max", net_debt_to_ebitda_max),
+            ("net_debt_to_ebitda_min", net_debt_to_ebitda_min),
+            ("total_debt_to_ebitda_max", total_debt_to_ebitda_max),
+            ("total_debt_to_equity_max", total_debt_to_equity_max),
+            ("lt_debt_to_equity_max", lt_debt_to_equity_max),
+            ("ebit_interest_coverage_min", ebit_interest_coverage_min),
+            ("roe_min", roe_min), ("roe_max", roe_max), ("roa_min", roa_min),
+            ("roic_min", roic_min), ("net_margin_min", net_margin_min),
+            ("gross_margin_min", gross_margin_min),
+            ("ebitda_margin_min", ebitda_margin_min),
+            ("current_ratio_min", current_ratio_min),
+            ("quick_ratio_min", quick_ratio_min),
+            ("pe_max", pe_max), ("price_to_book_max", price_to_book_max),
+            ("ev_to_ebitda_max", ev_to_ebitda_max),
+            ("dividend_yield_min", dividend_yield_min),
+            ("revenue_growth_1y_min", revenue_growth_1y_min),
+        ):
+            if value is not None:
+                params[name] = value
+        return await relay_get(
+            "/api/v1/screener/global", params,
+            narrow_with="un `limit` plus petit",
+        )

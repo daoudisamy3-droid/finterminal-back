@@ -33,6 +33,7 @@ from app.routes.markets import router as markets_router
 from app.routes.oauth_consent import router as oauth_consent_router
 from app.routes.portfolio import router as portfolio_router
 from app.routes.screener import router as screener_router
+from app.routes.screener_global import router as screener_global_router
 # `SOURCES_UNAVAILABLE_DETAIL` est PARTAGÉ avec `_route`, pas recopié : deux
 # définitions du même message finiraient par diverger, et deux routes qui
 # répondent différemment à la même panne est précisément le défaut que les
@@ -57,6 +58,7 @@ from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
 from app.log_redaction import install_secret_redaction
 from app.services.yahoo_discovery import YahooDiscoveryService
+from app.services.yahoo_global_screener import YahooGlobalScreener
 from app.services.yfinance_service import YFinanceService
 
 logging.basicConfig(
@@ -101,6 +103,13 @@ async def lifespan(app: FastAPI):
     # `curl_cffi` est construite paresseusement — le boot ne paie rien pour un
     # service que la plupart des requêtes n'appellent pas.
     app.state.yahoo_discovery = YahooDiscoveryService(cache=cache)
+    # Screener MONDIAL (`/api/v1/screener/global`). Même API interne que
+    # `yahoo_discovery` et même doctrine : session paresseuse, aucune clé,
+    # ne lève jamais. Un service SÉPARÉ et non une méthode de plus sur le
+    # précédent : `yahoo_discovery` part d'un secteur et arrive à des
+    # titres US, celui-ci part d'une place hors US et arrive à une
+    # présélection (cf. `docs/global-screener.md`).
+    app.state.yahoo_global_screener = YahooGlobalScreener(cache=cache)
     # multpl : HTML scrapé, aucune clé, budget de débit propre.
     app.state.multpl = MultplClient(cache=cache)
 
@@ -193,6 +202,7 @@ async def lifespan(app: FastAPI):
     await app.state.cftc.close()
     await app.state.eia.close()
     await app.state.yahoo_discovery.close()
+    await app.state.yahoo_global_screener.close()
     await app.state.multpl.close()
     await app.state.fx.close()
     await close_db()
@@ -373,6 +383,13 @@ app.include_router(portfolio_router)
 app.include_router(macro_router)
 app.include_router(markets_router)
 app.include_router(screener_router)
+# Screener MONDIAL, monté APRÈS le screener de base et sous un préfixe plus
+# long (`/api/v1/screener/global`). Les chemins sont littéraux des deux
+# côtés, donc l'ordre ne décide de rien ; il garde seulement lisible le
+# fait que les deux routes ne servent PAS le même référentiel — l'une part
+# de Postgres et du pays du siège, l'autre de Yahoo et de la région de
+# cotation (cf. `docs/global-screener.md`).
+app.include_router(screener_global_router)
 app.include_router(discovery_router)
 app.include_router(health_router)
 

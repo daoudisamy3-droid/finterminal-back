@@ -1,0 +1,18 @@
+{
+ "query": {
+  "operator": "EQ",
+  "operands": [
+   "exchange",
+   "PAR"
+  ]
+ },
+ "params": {
+  "size": 0
+ },
+ "response": {
+  "kind": "ok",
+  "status": 200,
+  "total": 885,
+  "quotes": []
+ }
+}

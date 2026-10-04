@@ -770,6 +770,50 @@ def test_the_page_size_ceiling_is_250_and_refused_above():
     ).status_code == 200
 
 
+def test_a_REFUSED_bound_is_422_and_NEVER_silently_ignored():
+    """Le défaut que ce lot combat, et qu'il aurait été ridicule de reproduire.
+
+    FastAPI ignore par défaut un paramètre de requête inconnu. Un appelant qui
+    écrit `market_cap_min=2e9` — la première chose qu'on veut dans un screener
+    mondial — recevrait une liste NON filtrée sans aucun moyen de le savoir.
+    C'est l'exact pendant de ce que fait Yahoo avec un nom de critère inconnu :
+    élargir la réponse au périmètre entier, en statut 200 et sans un mot.
+    """
+    _, replayer = leverage_service()
+    client = app_with_route(replayer)
+
+    refused = client.get(
+        "/api/v1/screener/global?exchange=PAR&market_cap_min=2000000000"
+    )
+    assert refused.status_code == 422
+    assert "market_cap_min" in refused.json()["detail"]
+    assert "borne_monetaire_non_comparable_entre_places" in refused.json()["detail"]
+
+    esg = client.get("/api/v1/screener/global?exchange=PAR&esg_score_min=50")
+    assert esg.status_code == 422
+    assert "score_de_jugement_tiers" in esg.json()["detail"]
+
+    unknown = client.get("/api/v1/screener/global?exchange=PAR&roe_minimum=10")
+    assert unknown.status_code == 422
+    assert "roe_minimum" in unknown.json()["detail"]
+
+    # Et la liste des noms acceptés est DÉRIVÉE de la table des critères.
+    assert set(svc.CRITERIA) <= route.ACCEPTED_QUERY_NAMES
+    assert not set(svc.REFUSED_CRITERIA) & route.ACCEPTED_QUERY_NAMES
+
+
+def test_the_response_has_NO_always_empty_criteria_refused_field():
+    """Un champ toujours vide se lit comme une garantie et n'en est pas une.
+
+    Une borne refusée ne traverse jamais la route : elle fait 422. Servir à
+    côté une liste `criteria_refused` éternellement vide laisserait croire
+    qu'elle se remplirait un jour. Le détail des refus est servi par
+    `/options`, où il est réellement rempli.
+    """
+    assert "criteria_refused" not in models.GlobalScreenerResponse.model_fields
+    assert "criteria_refused" in models.GlobalScreenerOptions.model_fields
+
+
 def test_an_unknown_sort_field_is_refused_by_the_route_and_not_relayed():
     """Yahoo refuse un champ de tri inconnu en 400 — le seul endroit de cette
     API où un nom faux se voit. On ne compte pas sur lui pour autant.

@@ -67,6 +67,15 @@ SORT_FIELDS: dict[str, str] = {
     "dividend_yield": "forward_dividend_yield",
 }
 
+#: Les noms de paramètres de requête ACCEPTÉS. Dérivé de `CRITERIA` plutôt que
+#: recopié : deux listes du même fait divergeraient au premier ajout, et c'est
+#: celle-ci qui décide ce qui part chez Yahoo.
+ACCEPTED_QUERY_NAMES: frozenset[str] = frozenset({
+    "region", "exchange", "sector", "industry",
+    "limit", "offset", "sort", "order",
+    *CRITERIA,
+})
+
 SOURCE_UNAVAILABLE_DETAIL = (
     "Le screener mondial de Yahoo Finance est injoignable. C'est une API "
     "interne sans contrat : aucune valeur n'est servie à sa place."
@@ -88,6 +97,48 @@ def collect_bounds(values: dict[str, float | None]) -> dict[str, float]:
         for name in CRITERIA
         if values.get(name) is not None
     }
+
+
+def validate_query_names(
+    asked: list[str], accepted: frozenset[str]
+) -> None:
+    """Un paramètre REFUSÉ ou inconnu fait 422, il n'est jamais ignoré.
+
+    C'est le même défaut que celui que tout ce module combat, et il serait
+    ridicule de le reproduire chez nous : FastAPI ignore par défaut un
+    paramètre de requête qu'il ne connaît pas. Un appelant qui écrirait
+    `market_cap_min=2e9` — la première chose qu'on veut dans un screener
+    mondial — recevrait une liste NON filtrée et n'aurait aucun moyen de le
+    savoir. Mesure analogue, du côté de Yahoo : un nom de critère inconnu
+    élargit la réponse au périmètre entier en statut 200.
+
+    La borne refusée sort donc avec sa raison NOMMÉE, celle-là même que
+    `/options` sert.
+    """
+    for name in asked:
+        if name in accepted:
+            continue
+        reason = REFUSED_CRITERIA.get(name)
+        if reason is not None:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"`{name}` est une borne REFUSÉE par cette route : "
+                    f"{reason}. Elle n'est pas ignorée en silence — c'est "
+                    "précisément le défaut que cette route combat. Le détail "
+                    "des refus est servi par "
+                    "/api/v1/screener/global/options."
+                ),
+            )
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"`{name}` n'est pas un paramètre de cette route. Un "
+                "paramètre ignoré en silence rendrait une liste NON filtrée "
+                "sans que l'appelant puisse le savoir. Paramètres acceptés : "
+                "/api/v1/screener/global/options."
+            ),
+        )
 
 
 def validate_scope(
@@ -309,6 +360,7 @@ async def screen_global(
         ),
     ),
     order: str = Query("desc", pattern="^(asc|desc)$", description="`asc` ou `desc`."),
+    request: Request = None,  # type: ignore[assignment]
     service: YahooGlobalScreener = Depends(_service),
 ) -> GlobalScreenerResponse:
     """Présélection mondiale, servie depuis le screener de Yahoo Finance.
@@ -326,6 +378,8 @@ async def screen_global(
 
     Mesure : `docs/phase0/global-screener.md`.
     """
+    if request is not None:
+        validate_query_names(list(request.query_params), ACCEPTED_QUERY_NAMES)
     validate_scope(region, exchange, sector, industry)
     if sort not in SORT_FIELDS:
         raise HTTPException(
@@ -395,7 +449,6 @@ async def screen_global(
             scope_total=None,
             filters_applied=[],
             criteria_coverage=[],
-            criteria_refused=[],
             zero_reason=None,
             unavailable_reason=str(out.get("kind") or "unavailable"),
         )
@@ -409,7 +462,6 @@ async def screen_global(
         scope_total=out["scope_total"],
         filters_applied=out["filters_applied"],
         criteria_coverage=out["criteria_coverage"],
-        criteria_refused=[],
         zero_reason=out["zero_reason"],
     )
 

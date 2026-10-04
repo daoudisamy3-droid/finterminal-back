@@ -183,7 +183,10 @@ class GlobalScreenerResponse(BaseModel):
 
     filters_applied: list[GlobalScreenerFilter]
     criteria_coverage: list[GlobalScreenerCoverage]
-    criteria_refused: list[GlobalScreenerRefusal]
+    # Pas de `criteria_refused` ICI : une borne refusée ne traverse jamais la
+    # route, elle la fait répondre 422 avec sa raison nommée. Un champ qui
+    # serait toujours vide se lirait comme une garantie et n'en serait pas une.
+    # La liste complète des refus est servie par `/options`.
 
     zero_reason: str | None = None
     unavailable_reason: str | None = None

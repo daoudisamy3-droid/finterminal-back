@@ -1,5 +1,29 @@
 # ΔBFR : quatre pourcentages servis, aucune mesure dans le dépôt
 
+> **FERMÉ le 2026-10-04.** La sonde décrite plus bas a été écrite
+> (`scripts/measure_working_capital_universe.py`) et passée sur le bulk SEC du
+> 2026-10-03 ; la mesure est dans
+> **`docs/phase0/working-capital-univers.md`**. Onze des quatorze chiffres ont
+> été remplacés par leur valeur mesurée, les trois autres — **24,0 %**,
+> **10,3 %**, **13,4 %** — ont été **RETIRÉS** des textes servis, parce qu'ils
+> exigent un cours et un bêta par émetteur et ne sont pas mesurables depuis ce
+> chemin. Les deux documents nommés en §1 comme sources n'ont jamais existé et
+> ne seront pas créés : les citations du code pointent désormais le fichier qui
+> existe.
+>
+> **Résultat qui contredit le constat ci-dessous, et il faut le lire :** onze
+> des chiffres servis sans mesure se sont révélés JUSTES, six à moins d'un
+> demi-point. Une mesure avait donc bien existé par ce même chemin de calcul,
+> et n'avait simplement jamais été commitée. Cela ne rachète pas l'écart de
+> méthode — un chiffre juste sans source reste invérifiable, et il était
+> impossible de distinguer les onze qui tombaient juste des trois qui n'étaient
+> pas mesurables du tout — mais c'est une information différente de « des
+> chiffres inventés », et le §9 de la mesure la détaille.
+>
+> Ce document est conservé en l'état parce qu'il explique pourquoi la sonde
+> existe, et parce que le test qui verrouillait l'ABSENCE de mesure
+> (`tests/test_dcf.py`) verrouille maintenant sa PRÉSENCE en s'y référant.
+
 **Constat du 2026-10-04, branche `feat/working-capital-and-currency`.** Ce
 document n'établit aucun chiffre. Il nomme un écart et décrit la sonde qui le
 fermerait.

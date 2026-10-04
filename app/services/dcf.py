@@ -38,21 +38,25 @@ Ce que ce module ne fait pas
   raisons (un 20-F cote en ADR, dont le ratio n'est pas dans les
   companyfacts).
 - **Aucune variation de besoin en fonds de roulement DANS LE FLUX PAR DÉFAUT.**
-  La mesure sur l'univers est faite (`docs/phase0/working-capital-and-currency.md`)
-  et elle a tranché dans les deux sens : le terme est trop gros pour être passé
-  sous silence (déplacement médian du flux **−10,6 %**, et **24,0 %** du panel
-  modélisable change de conclusion), et sa couverture est trop partielle pour
-  devenir le défaut (**49,4 %** des émetteurs dont le FCFF est calculable, et
-  **51,9 %** de chaîne complète sur dix exercices). Il est donc **servi,
-  chiffré, et offert en option** — `include_working_capital=True` — jamais
-  appliqué en silence. Décision : `docs/working-capital-and-currency.md`.
-  **AVERTISSEMENT DE RELECTURE (2026-10-04) : les deux documents nommés ci-dessus
-  N'EXISTENT PAS dans le dépôt, et aucun script n'y reproduit ces quatre
-  pourcentages.** Ils sont laissés en place parce que les supprimer effacerait
-  l'argument du défaut avec le chiffre, mais ils ne sont pas vérifiables en
-  l'état : l'écart et la sonde qui le fermerait sont décrits dans
-  `docs/working-capital-mesure-absente.md`, et verrouillés par un test qui
-  cassera le jour où la mesure sera faite.
+  La mesure sur l'univers est faite et COMMITÉE — sonde
+  `scripts/measure_working_capital_universe.py`, résultat
+  `docs/phase0/working-capital-univers.md` — et elle a tranché dans les deux
+  sens. Le terme est trop gros pour être passé sous silence : déplacement
+  médian du flux **−10,5 %** (Q1 −34,8 %, Q3 1,9 %) sur 610 émetteurs, dont
+  **67,9 %** bougent de plus de 10 %. Et sa couverture est trop partielle pour
+  devenir le défaut : **49,8 %** des émetteurs dont le FCFF est calculable ont
+  aussi un ΔBFR sur l'exercice de référence, et **56,2 %** de ceux-là — AUTRE
+  dénominateur, les deux chiffres ne s'additionnent pas — portent une chaîne
+  complète sur dix exercices. Il est donc **servi, chiffré, et offert en
+  option** — `include_working_capital=True` — jamais appliqué en silence.
+  **Trois chiffres ont été RETIRÉS de ces textes le 2026-10-04 au lieu d'être
+  remplacés** : la part du panel coté dont une conclusion bascule, et son
+  détail par critère. Ils exigent un cours et un bêta par émetteur, donc le
+  payload complet des deux DCF sur tout l'univers, et ne sont pas mesurables
+  depuis ce chemin ; un panel choisi ne mesure pas un univers. Le constat
+  d'origine — quatre pourcentages servis sans aucune mesure dans le dépôt, et
+  deux documents cités qui n'existaient pas — reste lisible dans
+  `docs/working-capital-mesure-absente.md`.
 - **Aucun chiffre pour un bilan non classé.** Banques et assureurs :
   `not_applicable`, même constante et même raison que `/quality`. Il n'y a pas
   de résultat opérationnel au sens GAAP chez eux, donc pas de FCFF.
@@ -300,21 +304,31 @@ WORKING_CAPITAL_RULE = (
 
 WORKING_CAPITAL_NOTE = (
     "Le ΔBFR est MESURÉ et servi, mais il n'entre PAS dans le flux par défaut, "
-    "et les deux moitiés de cette phrase sont mesurées "
-    "(`docs/phase0/working-capital-and-currency.md`). Pourquoi il est servi : "
-    "sur 638 émetteurs de l'univers à bilan classé et FCFF positif, l'inclure "
-    "déplace le flux de −10,6 % en médiane (Q1 −35,6 %, Q3 +1,9 %), 68,2 % des "
-    "émetteurs bougent de plus de 10 %, et sur le sous-panel coté 24,0 % "
-    "changent de conclusion (croissance implicite qui change de signe : 10,3 % ; "
-    "marge de sécurité qui bascule : 13,4 %). Un terme de cette taille passé "
-    "sous silence serait un chiffre voisin servi sous le nom d'une mesure. Pourquoi "
-    "il n'est pas le défaut : il n'est calculable que pour 49,4 % des émetteurs "
-    "dont le FCFF l'est, et la chaîne complète sur dix exercices ne tient que "
-    "pour 51,9 % d'entre eux — en faire le défaut ferait porter au même champ "
-    "deux définitions selon la couverture, et comparerait une croissance "
-    "implicite ΔBFR inclus à des CAGR historiques qui, une fois sur deux, ne "
-    "peuvent pas l'inclure. `include_working_capital=true` bascule la "
-    "définition ; `params.flow_definition` dit toujours laquelle a servi."
+    "et les deux moitiés de cette phrase sont mesurées sur l'univers "
+    "(`docs/phase0/working-capital-univers.md`, bulk SEC du 2026-10-03, sonde "
+    "`scripts/measure_working_capital_universe.py`). "
+    "Pourquoi il est servi : sur les 610 émetteurs à bilan classé, FCFF "
+    "calculable, ΔBFR calculable et FCFF positif, l'inclure déplace le flux de "
+    "−10,5 % en médiane (Q1 −34,8 %, Q3 1,9 %) et 67,9 % d'entre eux bougent de "
+    "plus de 10 %. Un terme de cette taille passé sous silence serait un chiffre "
+    "voisin servi sous le nom d'une mesure. "
+    "Pourquoi il n'est pas le défaut : sur les 1 339 émetteurs dont le FCFF hors "
+    "ΔBFR est calculable, le ΔBFR de l'exercice de référence ne l'est que pour "
+    "667, soit 49,8 % ; et parmi CES 667 — le dénominateur change ici, et les "
+    "deux pourcentages ne se comparent donc pas — la chaîne tient sur dix "
+    "exercices pour 56,2 %. En faire le défaut ferait porter au même champ deux "
+    "définitions selon la couverture, et comparerait une croissance implicite "
+    "ΔBFR inclus à des CAGR historiques qui, une fois sur deux, ne peuvent pas "
+    "l'inclure. "
+    "PRÉCÉDENCE DES DEUX REFUS, parce qu'un appelant la devinerait de travers : "
+    "quand le ΔBFR n'est pas calculable, `working_capital_reason` porte "
+    "`working_capital_change_unavailable_for_fiscal_year` MÊME en "
+    "`include_working_capital=false` — la donnée absente gagne sur la décision. "
+    "`working_capital_change_not_in_flow` ne paraît donc que là où la donnée EST "
+    "présente et où le défaut l'a écartée : tester cette seule raison pour "
+    "détecter « le défaut l'a exclu » ne rend rien chez les émetteurs sans ΔBFR. "
+    "`include_working_capital=true` bascule la définition ; "
+    "`params.flow_definition` dit toujours laquelle a servi."
 )
 
 # Avertissement servi dans les deux payloads. Il est écrit SANS aucun mot du
@@ -349,6 +363,24 @@ REASON_NO_WACC = "wacc_unavailable"
 # de donnée » là où il y a une donnée et une décision.
 REASON_WC_NOT_IN_FLOW = "working_capital_change_not_in_flow"
 REASON_WC_UNAVAILABLE = "working_capital_change_unavailable_for_fiscal_year"
+
+# La PRÉCÉDENCE des deux refus, nommée ici parce qu'elle est servie et qu'un
+# appelant la devinerait de travers : quand le ΔBFR n'est PAS calculable,
+# `working_capital_reason` porte `REASON_WC_UNAVAILABLE` même en
+# `include_working_capital=false`. La donnée absente gagne sur la décision.
+# Conséquence qu'il faut lire : tester `reason == ..._not_in_flow` pour détecter
+# « le défaut l'a exclu » ne rend RIEN chez ces émetteurs — il n'y avait rien à
+# exclure. Épinglé par `tests/test_dcf.py`.
+WC_REASON_PRECEDENCE = "data_absence_outranks_flow_decision"
+
+# Le nom du décompte d'exercices du bloc `working_capital_coverage`. Il DIT ce
+# qu'il compte, parce que `free_cash_flow.history.years_available` existe deux
+# niveaux plus haut et compte autre chose — les exercices avec un chiffre
+# d'affaires. Deux `years_available` voisins pour deux grandeurs différentes
+# est un contrat qu'on ne peut plus corriger après coup ; celui-ci n'était pas
+# encore en production au moment du renommage.
+WC_YEARS_KEY = "fiscal_years_with_working_capital_change"
+WC_YEARS_MISSING_KEY = "fiscal_years_without_working_capital_change"
 
 # Vocabulaire DESCRIPTIF du sens du ΔBFR, comme les `*_reference_threshold` de
 # `/quality` : on sert la position, jamais un jugement.
@@ -557,9 +589,16 @@ def working_capital_change(series: qs._Series, year: int) -> dict[str, Any]:
     **Deux exercices CONSÉCUTIFS, jamais deux exercices quelconques.** Un trou
     d'un an dans une seule des trois jambes suffit à ne rien rendre : un ΔBFR
     mesuré sur deux ans compté comme un ΔBFR annuel doublerait le terme sans
-    que rien ne le dise. Mesuré sur l'univers : 2 438 émetteurs portent les
-    trois jambes sur au moins deux exercices communs, mais seulement **1 921**
-    sur un couple consécutif incluant l'exercice de référence.
+    que rien ne le dise.
+
+    Ce que cette exigence coûte est MESURÉ
+    (`docs/phase0/working-capital-univers.md`) : sur les 1 339 émetteurs dont le
+    FCFF hors ΔBFR est calculable, **667** seulement portent les trois jambes
+    sur le couple CONSÉCUTIF incluant l'exercice de référence, soit **49,8 %**.
+    Pour mémoire et sur un autre périmètre — des symboles, pas des CIK
+    distincts, et des exercices COMMUNS, pas consécutifs — la §3.3 de
+    `docs/phase0/xbrl-concepts-v7.md` compte 2 438 émetteurs à trois jambes :
+    les deux nombres ne mesurent pas la même chose et ne se soustraient pas.
 
     Le SENS est servi en vocabulaire descriptif (`direction`) : une hausse du
     besoin consomme de la trésorerie. Aucun verdict — ni « dégradation », ni
@@ -614,15 +653,18 @@ def working_capital_coverage(series: qs._Series, years: list[int]) -> dict[str, 
         window = [] if latest is None else list(range(latest - horizon + 1, latest + 1))
         chains[f"complete_{horizon}y"] = bool(window) and all(y in set(available) for y in window)
     return {
-        "years_available": available,
-        "years_missing": missing,
+        WC_YEARS_KEY: available,
+        WC_YEARS_MISSING_KEY: missing,
         "years_total": len(years),
         "chain": chains,
         "note": (
-            "`years_missing` liste les exercices SANS ΔBFR calculable. Un CAGR de "
-            "flux libre ΔBFR inclus n'est servi que si toute sa fenêtre est dans "
-            "`years_available` — un CAGR dont une borne change de définition ne "
-            "mesure pas une croissance."
+            f"`{WC_YEARS_MISSING_KEY}` liste les exercices SANS ΔBFR calculable. Un "
+            "CAGR de flux libre ΔBFR inclus n'est servi que si toute sa fenêtre est "
+            f"dans `{WC_YEARS_KEY}` — un CAGR dont une borne change de définition ne "
+            "mesure pas une croissance. Ces deux clés ne portent PAS le nom "
+            "`years_available` de `free_cash_flow.history`, qui compte les exercices "
+            "avec un chiffre d'affaires : deux noms identiques pour deux grandeurs "
+            "différentes à deux niveaux voisins seraient illisibles."
         ),
     }
 
@@ -643,7 +685,7 @@ def free_cash_flow_to_firm(
 
     **Le ΔBFR est toujours MESURÉ, et n'entre dans la valeur servie que si
     l'appelant le demande.** Les deux valeurs sont servies côte à côte avec le
-    déplacement entre elles, parce qu'un terme qui déplace le flux de −10,6 %
+    déplacement entre elles, parce qu'un terme qui déplace le flux de −10,5 %
     en médiane ne peut pas être laissé au lecteur à deviner. `flow_definition`
     dit laquelle des deux porte `value` — c'est ce nom qui rend deux réponses
     comparables d'une date à l'autre.
@@ -736,6 +778,10 @@ def _working_capital_block(
     return {
         **change,
         "in_flow": bool(included and delta is not None),
+        # La précédence des deux refus, SERVIE et non seulement commentée. Un
+        # agent qui lit ce bloc n'a pas à déduire de la prose que l'absence de
+        # donnée masque la décision : le champ le dit.
+        "reason_precedence": WC_REASON_PRECEDENCE,
         "flow_excluding_working_capital_change": excluding,
         "flow_including_working_capital_change": including,
         "displacement_pct": displacement,
@@ -1117,11 +1163,13 @@ def scenario_assumptions(
       dans les trois scénarios ; ce n'est pas la variable qui fait le débat ;
     - **ΔBFR / chiffre d'affaires** (seulement si le ΔBFR est demandé dans le
       flux) : la MOYENNE des cinq derniers exercices, identique dans les trois
-      scénarios. La moyenne et non l'exercice de référence, et c'est mesuré :
-      sur 646 émetteurs à trois ΔBFR consécutifs au moins, le ΔBFR de
-      l'exercice de référence n'a le même signe que la moyenne que **69,8 %**
-      du temps, et son rapport à la moyenne a une médiane de 0,885 pour un Q1
-      de −0,28 et un Q3 de 1,94. **Un ΔBFR d'un seul exercice est un
+      scénarios. La moyenne et non l'exercice de référence, et c'est mesuré
+      (`docs/phase0/working-capital-univers.md`) : sur 613 émetteurs portant au
+      moins trois rapports ΔBFR/chiffre d'affaires dans cette même fenêtre de
+      cinq exercices, le ΔBFR de l'exercice de référence n'a le même signe que
+      la moyenne que **69,7 %** du temps, et son rapport à la moyenne a une
+      médiane de 0,689 pour un Q1 de −0,21 et un Q3 de 1,66. **Un ΔBFR d'un
+      seul exercice est un
       événement, pas un régime** — exactement l'argument du capex moyen.
       Identique dans les trois scénarios pour la même raison : un signe
       instable ne fabrique pas une fourchette ;
@@ -1930,8 +1978,8 @@ def build_dcf(
                     "MOYENNE du ΔBFR / chiffre d'affaires sur 5 exercices, identique "
                     "dans les trois scénarios, et prise en compte SEULEMENT si "
                     "`include_working_capital=true` — un ΔBFR d'un seul exercice est un "
-                    "événement, pas un régime (même signe que la moyenne 69,8 % du "
-                    "temps, mesuré sur 646 émetteurs)"
+                    "événement, pas un régime (même signe que la moyenne 69,7 % du "
+                    "temps, mesuré sur 613 émetteurs)"
                 ),
                 "working_capital_change": WORKING_CAPITAL_NOTE,
                 "overridable": [

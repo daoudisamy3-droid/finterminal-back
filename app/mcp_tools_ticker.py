@@ -1271,16 +1271,34 @@ def register(server: FastMCP) -> None:
         et `params.flow_definition` dit toujours laquelle des deux définitions a
         servi : NE JAMAIS COMPARER DEUX RÉPONSES SANS LIRE CE CHAMP.
 
-        Le défaut est mesuré, pas frileux : inclure le ΔBFR déplace le flux de
-        −10,6 % en médiane (Q1 −35,6 %, Q3 +1,9 %) et fait basculer une
-        conclusion sur 24,0 % du panel coté, donc le terme est chiffré dans la
-        réponse ; mais il n'est calculable que pour 49,4 % des émetteurs dont le
-        FCFF l'est, et sur 51,9 % d'entre eux seulement pour les dix exercices
-        de l'historique, donc en faire le défaut ferait porter au même champ
-        deux définitions selon la couverture. Quand il est demandé et qu'un
-        exercice ne l'a pas, le flux de cet exercice est `null` — jamais un
-        retour silencieux à l'autre définition. `working_capital_coverage` dit
-        quels exercices en ont un et lesquels n'en ont pas.
+        Le défaut est mesuré, pas frileux, et la mesure est COMMITÉE
+        (`docs/phase0/working-capital-univers.md`, bulk SEC du 2026-10-03) :
+        inclure le ΔBFR déplace le flux de −10,5 % en médiane (Q1 −34,8 %,
+        Q3 1,9 %) sur 610 émetteurs, dont 67,9 % bougent de plus de 10 %, donc
+        le terme est chiffré dans la réponse. Mais il n'est calculable que pour
+        49,8 % des émetteurs dont le FCFF l'est (667 sur 1 339), et la chaîne ne
+        tient sur les dix exercices de l'historique que pour 56,2 % DE CES 667
+        — le dénominateur change entre ces deux pourcentages, ils ne se
+        comparent pas et ne s'additionnent pas. En faire le défaut ferait donc
+        porter au même champ deux définitions selon la couverture.
+
+        PRÉCÉDENCE DES DEUX REFUS. Quand le ΔBFR n'est pas calculable,
+        `working_capital_reason` porte
+        `working_capital_change_unavailable_for_fiscal_year` MÊME en
+        `include_working_capital=false` : la donnée absente gagne sur la
+        décision. `working_capital_change_not_in_flow` ne paraît donc que là où
+        la donnée EST présente et où le défaut l'a écartée — tester cette seule
+        raison pour détecter « le défaut l'a exclu » ne rend RIEN chez les
+        émetteurs sans ΔBFR.
+
+        Quand il est demandé et qu'un exercice ne l'a pas, le flux de cet
+        exercice est `null` — jamais un retour silencieux à l'autre définition.
+        `working_capital_coverage` dit quels exercices en ont un et lesquels
+        n'en ont pas, sous les clés
+        `fiscal_years_with_working_capital_change` et
+        `fiscal_years_without_working_capital_change` : elles ne portent PAS le
+        nom `years_available` du niveau du dessus, qui compte les exercices
+        avec un chiffre d'affaires.
 
         VÉRIFIER `free_cash_flow.capex_coherence`. Un capex durablement
         inférieur aux amortissements (`capex_below_depreciation`) signale le
@@ -1298,8 +1316,13 @@ def register(server: FastMCP) -> None:
         `working_capital_pct_of_revenue` — ces quatre-là portent sur le scénario
         CENTRAL, les scénarios bas et haut restant à leur écart de la règle, et
         le dernier n'a d'effet que si `include_working_capital` vaut `true`.
-        Tous en FRACTION (0.02 = 2 %). Plus `include_working_capital` (booléen,
-        défaut `false`).
+        Tous en FRACTION (0.02 = 2 %). Plus `include_working_capital` (booléen),
+        dont le défaut DÉCLARÉ ici est « non précisé » : omis, le paramètre
+        n'est pas relayé et le service applique SON défaut, qui est `false`.
+        La nuance n'est pas rhétorique — les huit paramètres de cet outil
+        partagent la convention `if v is not None`, et annoncer « défaut
+        `false` » laisserait croire que l'outil envoie `false`, donc qu'un
+        changement de défaut côté service ne changerait rien ici.
 
         BANQUES ET ASSUREURS : `not_applicable` + raison, jamais un chiffre. US
         uniquement -> 404 `out_of_coverage` sinon.

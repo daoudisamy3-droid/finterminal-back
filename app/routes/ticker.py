@@ -2144,12 +2144,16 @@ async def get_discounted_cash_flow(
         description=(
             "Fait entrer la variation du besoin en fonds de roulement DANS le flux "
             "libre : `FCFF = EBIT×(1−t) + D&A − capex − ΔBFR`. Défaut `false`, et "
-            "ce défaut est mesuré, pas frileux — le terme déplace le flux de "
-            "−10,6 % en médiane mais n'est calculable que pour 49,4 % des "
-            "émetteurs, donc en faire le défaut ferait porter au même champ deux "
-            "définitions selon la couverture. Le ΔBFR est servi et chiffré dans "
-            "les DEUX cas (`free_cash_flow.working_capital`), et "
-            "`params.flow_definition` dit laquelle des deux définitions a servi."
+            "ce défaut est mesuré, pas frileux "
+            "(`docs/phase0/working-capital-univers.md`) — le terme déplace le flux "
+            "de −10,5 % en médiane mais n'est calculable que pour 49,8 % des "
+            "émetteurs dont le FCFF l'est, donc en faire le défaut ferait porter au "
+            "même champ deux définitions selon la couverture. Le ΔBFR est servi et "
+            "chiffré dans les DEUX cas (`free_cash_flow.working_capital`), et "
+            "`params.flow_definition` dit laquelle des deux définitions a servi. "
+            "Chez un émetteur SANS ΔBFR calculable, la raison servie est "
+            "`working_capital_change_unavailable_for_fiscal_year` même ici en "
+            "`false` : la donnée absente gagne sur la décision."
         ),
     ),
     working_capital_pct_of_revenue: float | None = Query(
@@ -2185,14 +2189,18 @@ async def get_discounted_cash_flow(
 
     **Le besoin en fonds de roulement est MESURÉ, servi, et hors du flux par
     défaut** — `include_working_capital=true` le fait entrer. Les deux moitiés
-    de cette règle sont mesurées sur l'univers : inclure le ΔBFR déplace le flux
-    de **−10,6 %** en médiane et fait basculer une conclusion sur **24,0 %** du
-    panel coté, donc le terme est servi et chiffré
+    de cette règle sont mesurées sur l'univers
+    (`docs/phase0/working-capital-univers.md`) : inclure le ΔBFR déplace le flux
+    de **−10,5 %** en médiane (Q1 −34,8 %, Q3 1,9 %) et **67,9 %** des émetteurs
+    bougent de plus de 10 %, donc le terme est servi et chiffré
     (`free_cash_flow.working_capital` : la valeur, son sens, les deux flux, le
-    déplacement en %) ; mais il n'est calculable que pour **49,4 %** des
+    déplacement en %) ; mais il n'est calculable que pour **49,8 %** des
     émetteurs dont le FCFF l'est, donc il n'est pas le défaut.
     `params.flow_definition` nomme toujours la définition qui a servi, et la
-    couverture est donnée exercice par exercice.
+    couverture est donnée exercice par exercice
+    (`fiscal_years_with_working_capital_change`, qui ne porte PAS le nom
+    `years_available` du niveau du dessus : celui-là compte les exercices avec
+    un chiffre d'affaires).
 
     Banques et assureurs : `not_applicable` + raison, jamais un chiffre. US
     uniquement → 404 `out_of_coverage`. `horizon_years` hors {5, 10} → 422

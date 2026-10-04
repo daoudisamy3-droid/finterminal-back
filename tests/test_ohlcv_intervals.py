@@ -32,6 +32,7 @@ from typing import Any
 import pandas as pd
 import pytest
 
+from app.exceptions import RateLimitError, SourceUnavailableError
 from app.services import ohlcv_intervals as oi
 from app.services import yfinance_service as yfs
 from app.services.ohlcv_intervals import (
@@ -575,6 +576,57 @@ def test_the_minor_unit_rule_is_named_in_the_payload():
     ).json()
     assert body["adjustment_rule"]["minor_unit_rule"]
     assert "sous-unité" in json.dumps(body["adjustment_rule"], ensure_ascii=False)
+
+
+class _FailingYF:
+    """Service yfinance qui ne sait que tomber, d'une façon nommée."""
+
+    def __init__(self, error: Exception) -> None:
+        self._error = error
+
+    async def get_history(self, symbol, period="max", interval="1d", **kwargs):
+        raise self._error
+
+
+@pytest.mark.parametrize("timeframe", ("1week", "1month"))
+def test_a_ticker_the_source_does_not_know_is_a_CLEAN_404(timeframe: str):
+    """Mesuré en réseau réel : `ZZZZ` et `TWTR` sortent en 404, pas en 500.
+
+    Et c'est MIEUX que ce que `CLAUDE.md` documente pour les autres familles
+    yfinance, où un symbole inexistant sort en 503 parce que yfinance plante
+    dans son propre gestionnaire d'erreur. Ici `get_history` lève
+    `TickerNotFoundError` sur un DataFrame vide, avant que ce gestionnaire
+    n'ait pu brouiller la cause.
+    """
+    from app.exceptions import TickerNotFoundError
+
+    response = _client(_FailingYF(TickerNotFoundError())).get(
+        f"/api/v1/ticker/ZZZZ/ohlcv?timeframe={timeframe}"
+    )
+    assert response.status_code == 404
+    assert "ZZZZ" in response.json()["detail"]
+
+
+@pytest.mark.parametrize("timeframe", ("1week", "1month"))
+@pytest.mark.parametrize(
+    "error",
+    [
+        pytest.param(SourceUnavailableError("yfinance", "HTTP 503"), id="indisponible"),
+        pytest.param(RateLimitError("yfinance"), id="rate-limit"),
+    ],
+)
+def test_a_source_in_failure_is_a_503_and_NEVER_a_500(error, timeframe: str):
+    """Les refus sont NOMMÉS et DISJOINTS, et jamais une trace Python.
+
+    404 « introuvable » et 503 « source en panne » ne se confondent pas : le
+    premier est définitif, le second se retente. Un 500 ne dirait ni l'un ni
+    l'autre.
+    """
+    response = _client(_FailingYF(error)).get(
+        f"/api/v1/ticker/AAPL/ohlcv?timeframe={timeframe}"
+    )
+    assert response.status_code == 503
+    assert response.status_code != 500
 
 
 def test_an_unknown_timeframe_is_refused_and_the_refusal_names_the_five():

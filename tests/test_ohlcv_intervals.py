@@ -655,15 +655,34 @@ def test_no_new_mcp_tool_was_added_for_the_weekly_and_monthly_candles():
 
     `timeframe` est l'axe d'intervalle que `ticker_ohlcv` sert déjà (`1day`,
     `1hour`, `4hour`). Deux noms pour un seul axe coûteraient à chaque agent
-    qui lit la liste, et un 76e outil forcerait quatre compteurs épinglés plus
-    deux sous-compteurs à être rebasés. Le compte mesuré depuis `list_tools()`
-    reste donc celui du socle.
-    """
-    from app.mcp_server import build_server
+    qui lit la liste, et un outil de plus forcerait quatre compteurs épinglés
+    plus deux sous-compteurs à être rebasés.
 
-    assert len(asyncio.run(build_server().list_tools())) == 75
-    assert "ticker_ohlcv" in _mcp_tools()
-    assert "ticker_ohlcv_weekly" not in _mcp_tools()
+    **Compté par MODULE et non sur le total global, et c'est mesuré.** La
+    première version de ce test assertait `len(build_server().list_tools())
+    == 75` : le 2026-10-04 un chantier PARALLÈLE (back #149, le screener
+    mondial) a ajouté deux outils dans `app/mcp_tools_data.py` et porté le
+    total à **77**, ce qui a fait rougir ce test alors que ce lot n'avait
+    ajouté aucun outil. Un compteur global mesure donc le travail des
+    AUTRES ; le sous-compteur du module mesure le nôtre. C'est la raison pour
+    laquelle `CLAUDE.md` écrit que « le compteur par MODULE attrape ce que le
+    total global laisse passer » — ici il attrape l'inverse, un faux rouge, et
+    la parade est la même.
+
+    L'absence d'outil neuf est épinglée par un BALAYAGE des noms et non par un
+    nom deviné : un `ticker_ohlcv_weekly` que l'on pense à interdire est
+    précisément celui que personne n'écrira.
+    """
+    noms = set(_mcp_tools())
+
+    assert len(noms) == 36
+    assert "ticker_ohlcv" in noms
+    intervalles = sorted(
+        n
+        for n in noms
+        if any(k in n.lower() for k in ("week", "month", "interval", "hourly", "daily"))
+    )
+    assert intervalles == [], intervalles
 
 
 def test_the_tool_description_names_the_two_new_timeframes_and_their_bounds():

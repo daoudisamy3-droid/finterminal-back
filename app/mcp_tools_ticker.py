@@ -1231,6 +1231,8 @@ def register(server: FastMCP) -> None:
         revenue_growth: float | None = None,
         operating_margin: float | None = None,
         capex_pct_of_revenue: float | None = None,
+        include_working_capital: bool | None = None,
+        working_capital_pct_of_revenue: float | None = None,
     ) -> dict[str, Any]:
         """DCF INVERSÉ puis DCF direct FCFF — des MODÈLES SOUS HYPOTHÈSES SERVIES.
 
@@ -1261,12 +1263,24 @@ def register(server: FastMCP) -> None:
         croissance implicite va de 14,3 % à 22,0 % selon la cellule — un
         chiffre unique y serait trompeur.
 
-        LE BESOIN EN FONDS DE ROULEMENT N'EST PAS DANS LE FLUX. Les trois
-        jambes sont pourtant servies depuis la v7 d'`xbrl_facts`
-        (`accounts_receivable`, `inventory`, `accounts_payable`) : ce qui
-        manque est la mesure qui autorise à déplacer le flux libre de tous les
-        émetteurs. `free_cash_flow.components.working_capital_change` est
-        `null` avec sa raison, et la note dit le SENS DU BIAIS.
+        LE BESOIN EN FONDS DE ROULEMENT EST MESURÉ ET SERVI, MAIS HORS DU FLUX
+        PAR DÉFAUT. `free_cash_flow.working_capital` porte le ΔBFR de
+        l'exercice, son SENS (`working_capital_consumed_cash` /
+        `..._released_cash`), les DEUX valeurs du flux et le déplacement en %
+        entre elles. `include_working_capital=true` le fait entrer dans le flux,
+        et `params.flow_definition` dit toujours laquelle des deux définitions a
+        servi : NE JAMAIS COMPARER DEUX RÉPONSES SANS LIRE CE CHAMP.
+
+        Le défaut est mesuré, pas frileux : inclure le ΔBFR déplace le flux de
+        −10,6 % en médiane (Q1 −35,6 %, Q3 +1,9 %) et fait basculer une
+        conclusion sur 24,0 % du panel coté, donc le terme est chiffré dans la
+        réponse ; mais il n'est calculable que pour 49,4 % des émetteurs dont le
+        FCFF l'est, et sur 51,9 % d'entre eux seulement pour les dix exercices
+        de l'historique, donc en faire le défaut ferait porter au même champ
+        deux définitions selon la couverture. Quand il est demandé et qu'un
+        exercice ne l'a pas, le flux de cet exercice est `null` — jamais un
+        retour silencieux à l'autre définition. `working_capital_coverage` dit
+        quels exercices en ont un et lesquels n'en ont pas.
 
         VÉRIFIER `free_cash_flow.capex_coherence`. Un capex durablement
         inférieur aux amortissements (`capex_below_depreciation`) signale le
@@ -1280,9 +1294,12 @@ def register(server: FastMCP) -> None:
         Paramètres, tous optionnels et tous servis dans la réponse :
         `horizon_years` (5 ou 10, défaut 10 ; toute autre valeur -> 422),
         `terminal_growth`, `equity_risk_premium`, `cost_of_debt`,
-        `revenue_growth`, `operating_margin`, `capex_pct_of_revenue` — les
-        trois derniers portent sur le scénario CENTRAL, les scénarios bas et
-        haut restant à leur écart de la règle. Tous en FRACTION (0.02 = 2 %).
+        `revenue_growth`, `operating_margin`, `capex_pct_of_revenue`,
+        `working_capital_pct_of_revenue` — ces quatre-là portent sur le scénario
+        CENTRAL, les scénarios bas et haut restant à leur écart de la règle, et
+        le dernier n'a d'effet que si `include_working_capital` vaut `true`.
+        Tous en FRACTION (0.02 = 2 %). Plus `include_working_capital` (booléen,
+        défaut `false`).
 
         BANQUES ET ASSUREURS : `not_applicable` + raison, jamais un chiffre. US
         uniquement -> 404 `out_of_coverage` sinon.
@@ -1297,6 +1314,8 @@ def register(server: FastMCP) -> None:
                 ("revenue_growth", revenue_growth),
                 ("operating_margin", operating_margin),
                 ("capex_pct_of_revenue", capex_pct_of_revenue),
+                ("working_capital_pct_of_revenue", working_capital_pct_of_revenue),
+                ("include_working_capital", include_working_capital),
             )
             if v is not None
         }

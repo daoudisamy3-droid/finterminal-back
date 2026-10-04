@@ -227,20 +227,15 @@ YF_LINES: dict[str, YfLine] = {
     ),  # 28/48
 }
 
-#: Sous-unités monétaires servies par Yahoo comme devise de COTATION. Repris de
-#: `total_return` plutôt que recopié : une seconde liste divergerait.
-from app.services.total_return import MINOR_UNIT_CURRENCIES  # noqa: E402
-
-#: Correspondance sous-unité → unité principale. Sert uniquement à DIRE que
-#: l'écart de devise n'est pas un écart de change, jamais à convertir un
-#: montant : c'est le consommateur d'un prix qui divisera par 100, et la règle
-#: est déjà celle de `docs/pence-total-return.md`.
-MINOR_UNIT_PARENT: dict[str, str] = {
-    "GBp": "GBP",
-    "GBX": "GBP",
-    "ZAc": "ZAR",
-    "ILA": "ILS",
-}
+#: Sous-unités monétaires servies par Yahoo comme devise de COTATION, et leur
+#: unité principale. Repris de `total_return` plutôt que recopiés : une seconde
+#: liste divergerait. Ici la correspondance sert uniquement à DIRE que l'écart
+#: de devise n'est pas un écart de change ; c'est `app/services/currency.py`
+#: qui applique le facteur, sur demande explicite de l'appelant.
+from app.services.total_return import (  # noqa: E402
+    MINOR_UNIT_CURRENCIES,
+    MINOR_UNIT_PARENT,
+)
 
 
 @dataclass

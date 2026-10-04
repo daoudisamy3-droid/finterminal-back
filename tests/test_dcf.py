@@ -108,8 +108,25 @@ def cost_block(symbol: str) -> dict[str, Any]:
 
 
 @lru_cache(maxsize=None)
-def dcf_block(symbol: str, horizon: int = 10) -> dict[str, Any]:
-    return dcf.build_dcf(cost_block(symbol), fundamentals(symbol), horizon_years=horizon)
+def dcf_block(symbol: str, horizon: int = 10, include_wc: bool = False) -> dict[str, Any]:
+    return dcf.build_dcf(
+        cost_block(symbol), fundamentals(symbol), horizon_years=horizon,
+        include_working_capital=include_wc,
+    )
+
+
+@lru_cache(maxsize=None)
+def wc_fundamentals(name: str) -> dict[str, Any]:
+    """Fixtures qui ne servent QUE le ΔBFR — pas de cours, donc pas de payload.
+
+    `CAT` protège une décision de ce chantier-ci : un industriel dont le
+    déplacement du flux (−20,9 %) est cinq fois celui d'Apple, sur des
+    montants recopiés du 10-K. Il n'entre pas dans `PATHS` parce qu'il n'a pas
+    de cotation figée, et qu'une entrée sans cours ferait échouer les tests
+    paramétrés sur le panel.
+    """
+    facts = json.loads((ROOT / f"{name}.json").read_text(encoding="utf-8"))
+    return xbrl_facts.extract_fundamentals(facts)
 
 
 def series(symbol: str, concept: str, year: int) -> float:
@@ -619,22 +636,26 @@ def test_the_wacc_sensitivity_to_the_premium_is_served_on_the_cost_block():
 # ---------------------------------------------------------------------------
 
 
-def test_the_three_working_capital_legs_are_now_served_and_the_reason_changed():
-    """Le test précédent verrouillait l'ABSENCE d'`accounts_payable` et devait
-    casser le jour où le concept entrerait. Il est entré (v7) : la raison
-    servie ne peut plus être « le concept manque », ce serait faux.
+def test_the_working_capital_change_is_now_MEASURED_and_served_by_default():
+    """Troisième écriture de ce test, et chaque réécriture est une mesure.
 
-    Ce qui manque maintenant est d'une autre nature — la mesure sur l'univers
-    qui autorise à faire bouger le flux libre de TOUS les émetteurs — et c'est
-    elle que la nouvelle raison nomme. Le poste reste `null` : une valeur
-    servie sans mesure serait le défaut inverse.
+    v1 verrouillait l'ABSENCE d'`accounts_payable` dans les concepts et devait
+    casser le jour où il entrerait ; v2 (la v7 d'`xbrl_facts`) verrouillait un
+    poste encore `null` avec une raison d'une autre nature — « la mesure sur
+    l'univers manque ». **Cette mesure est faite.** Le ΔBFR est donc SERVI et
+    chiffré, même quand il n'entre pas dans le flux : un terme qui déplace le
+    flux de −10,6 % en médiane ne peut pas rester `null`.
+
+    Ce qui reste `null` pour le défaut, c'est l'ENTRÉE du terme dans le flux,
+    et `working_capital_reason` dit laquelle des deux absences on regarde.
     """
     for leg in ("accounts_receivable", "inventory", "accounts_payable"):
         assert leg in xbrl_facts.CONCEPTS, leg
     components = dcf_block("AAPL")["free_cash_flow"]["components"]
-    assert components["working_capital_change"] is None
-    assert components["working_capital_status"] == NOT_APPLICABLE
-    assert components["working_capital_reason"] == "working_capital_change_not_in_flow"
+    assert components["working_capital_change"] == 3_899_000_000.0
+    assert components["working_capital_status"] == "computed"
+    assert components["working_capital_in_flow"] is False
+    assert components["working_capital_reason"] == dcf.REASON_WC_NOT_IN_FLOW
     assert "accounts_payable_not_in_concepts" not in json.dumps(dcf_block("AAPL"))
 
 
@@ -650,13 +671,32 @@ def test_the_three_legs_are_readable_by_the_caller_on_a_real_payload():
     assert legs["accounts_payable"] == 69_860_000_000.0
 
 
-def test_the_working_capital_note_says_which_way_the_bias_goes():
-    """Nommer un trou sans dire de quel côté il penche laisse le lecteur
-    croire que l'erreur est symétrique. Elle ne l'est pas."""
+def test_the_bias_direction_is_no_longer_a_SENTENCE_but_a_MEASURE():
+    """La phrase qui décrivait deux cas de figure (« pour une société en
+    croissance… ; pour une société financée par ses fournisseurs… ») n'a plus
+    de raison d'être : on sait maintenant lequel des deux cas on regarde.
+
+    Le sens du biais est donc SERVI PAR ÉMETTEUR — le signe du ΔBFR — et
+    chiffré par `displacement_pct`. Le test vérifie les deux sens sur deux
+    émetteurs réels, parce qu'un seul sens vérifié laisserait passer une
+    inversion de signe.
+    """
+    apple = dcf_block("AAPL")["free_cash_flow"]["working_capital"]
+    assert apple["direction"] == dcf.WC_CONSUMED
+    assert apple["bias_when_excluded"] == dcf.WC_BIAS_OVERSTATES
+    assert apple["displacement_pct"] == pytest.approx(-3.5042815181829168, rel=REL)
+
+    eog = dcf_block("EOG")["free_cash_flow"]["working_capital"]
+    assert eog["value"] == -380_000_000.0
+    assert eog["direction"] == dcf.WC_RELEASED
+    assert eog["bias_when_excluded"] == dcf.WC_BIAS_UNDERSTATES
+    assert eog["displacement_pct"] == pytest.approx(11.363623544223156, rel=REL)
+
+    # La note ne décrit plus un biais hypothétique : elle dit ce qui a été
+    # mesuré et pourquoi le défaut est ce qu'il est.
     note = dcf_block("AAPL")["free_cash_flow"]["note"]
-    assert "accounts_payable" in note
-    assert "SURESTIME" in note
-    assert "SOUS-ESTIME" in note
+    assert "49,4 %" in note and "−10,6 %" in note
+    assert "include_working_capital" in note
 
 
 def test_the_free_cash_flow_of_apple_is_recomputed_by_hand():

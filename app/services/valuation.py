@@ -300,14 +300,23 @@ async def get_dcf(
     revenue_growth: float | None = None,
     operating_margin: float | None = None,
     capex_pct_of_revenue: float | None = None,
+    working_capital_pct_of_revenue: float | None = None,
+    include_working_capital: bool = False,
 ) -> dict[str, Any]:
-    """Payload `/dcf` : DCF inversé d'abord, DCF direct FCFF ensuite."""
+    """Payload `/dcf` : DCF inversé d'abord, DCF direct FCFF ensuite.
+
+    `include_working_capital` change la DÉFINITION du flux libre, donc il entre
+    dans la clé de cache comme n'importe quel paramètre — sans quoi une réponse
+    ΔBFR inclus serait resservie à un appelant qui ne l'a pas demandé, sous le
+    même nom de champ et pendant les 15 minutes du TTL.
+    """
     cache: Cache = edgar.cache
     session = current_session()
     key = build_cache_key("dcf", symbol, session, {
         "h": horizon_years, "g": terminal_growth, "erp": equity_risk_premium,
         "kd": cost_of_debt, "rg": revenue_growth, "om": operating_margin,
-        "cx": capex_pct_of_revenue,
+        "cx": capex_pct_of_revenue, "wc": working_capital_pct_of_revenue,
+        "iwc": include_working_capital or None,
     })
     cached = await cache.get(key)
     if cached is not None:
@@ -329,7 +338,9 @@ async def get_dcf(
             "revenue_growth": revenue_growth,
             "operating_margin": operating_margin,
             "capex_pct_of_revenue": capex_pct_of_revenue,
+            "working_capital_pct_of_revenue": working_capital_pct_of_revenue,
         },
+        include_working_capital=include_working_capital,
     )
     payload["computed_at"] = cost_block["computed_at"]
     payload["as_of_session"] = session.isoformat()

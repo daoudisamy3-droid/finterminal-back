@@ -2139,6 +2139,28 @@ async def get_discounted_cash_flow(
         None, ge=0.0, le=1.0,
         description="Capex / chiffre d'affaires du scénario central, en fraction.",
     ),
+    include_working_capital: bool = Query(
+        False,
+        description=(
+            "Fait entrer la variation du besoin en fonds de roulement DANS le flux "
+            "libre : `FCFF = EBIT×(1−t) + D&A − capex − ΔBFR`. Défaut `false`, et "
+            "ce défaut est mesuré, pas frileux — le terme déplace le flux de "
+            "−10,6 % en médiane mais n'est calculable que pour 49,4 % des "
+            "émetteurs, donc en faire le défaut ferait porter au même champ deux "
+            "définitions selon la couverture. Le ΔBFR est servi et chiffré dans "
+            "les DEUX cas (`free_cash_flow.working_capital`), et "
+            "`params.flow_definition` dit laquelle des deux définitions a servi."
+        ),
+    ),
+    working_capital_pct_of_revenue: float | None = Query(
+        None, ge=-1.0, le=1.0,
+        description=(
+            "ΔBFR / chiffre d'affaires du scénario central, en fraction. N'a d'effet "
+            "que si `include_working_capital=true`. Sans lui, la moyenne des cinq "
+            "derniers exercices est utilisée — un ΔBFR d'un seul exercice est un "
+            "événement, pas un régime."
+        ),
+    ),
 ) -> dict[str, Any]:
     """DCF **INVERSÉ d'abord**, DCF direct FCFF ensuite. Jamais un objectif de cours.
 
@@ -2161,12 +2183,16 @@ async def get_discounted_cash_flow(
     Un résultat qui change de sens d'une cellule à l'autre dépend de
     l'hypothèse, pas de la société.
 
-    **Le besoin en fonds de roulement n'est PAS dans le flux** : les trois
-    jambes sont servies depuis la v7 d'`xbrl_facts` (`accounts_receivable`,
-    `inventory`, `accounts_payable`), mais faire entrer le ΔBFR déplacerait le
-    flux libre de tous les émetteurs et demande sa propre mesure. Le poste est
-    `null`, sa raison est nommée (`working_capital_change_not_in_flow`) et le
-    SENS DU BIAIS est dit.
+    **Le besoin en fonds de roulement est MESURÉ, servi, et hors du flux par
+    défaut** — `include_working_capital=true` le fait entrer. Les deux moitiés
+    de cette règle sont mesurées sur l'univers : inclure le ΔBFR déplace le flux
+    de **−10,6 %** en médiane et fait basculer une conclusion sur **24,0 %** du
+    panel coté, donc le terme est servi et chiffré
+    (`free_cash_flow.working_capital` : la valeur, son sens, les deux flux, le
+    déplacement en %) ; mais il n'est calculable que pour **49,4 %** des
+    émetteurs dont le FCFF l'est, donc il n'est pas le défaut.
+    `params.flow_definition` nomme toujours la définition qui a servi, et la
+    couverture est donnée exercice par exercice.
 
     Banques et assureurs : `not_applicable` + raison, jamais un chiffre. US
     uniquement → 404 `out_of_coverage`. `horizon_years` hors {5, 10} → 422
@@ -2187,5 +2213,7 @@ async def get_discounted_cash_flow(
             revenue_growth=revenue_growth,
             operating_margin=operating_margin,
             capex_pct_of_revenue=capex_pct_of_revenue,
+            working_capital_pct_of_revenue=working_capital_pct_of_revenue,
+            include_working_capital=include_working_capital,
         ),
     )

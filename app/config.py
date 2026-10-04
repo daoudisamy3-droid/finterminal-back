@@ -569,6 +569,19 @@ CACHE_TTL: dict[str, int] = {
     # allers-retours pour une seule réponse. Plus long servirait la liste de
     # la veille à quelqu'un qui vient de voir un résultat trimestriel.
     "yahoo_global_screener": 3600,
+    # Bougies HEBDOMADAIRES et MENSUELLES (`/ohlcv?timeframe=1week|1month`).
+    # 24 h, pas une semaine ni un mois — et la raison est exactement celle que
+    # ce bloc applique partout : le TTL se cale sur la fréquence de CHANGEMENT
+    # de la donnée, et la donnée qui change ici est la DERNIÈRE bougie, celle
+    # du seau en cours. Mesuré le 2026-10-04 sur AAPL : la bougie `1month` du
+    # `2026-10-01` ne portait que 2 séances sur 21, et elle en gagne une par
+    # jour ouvré. Un TTL d'un mois servirait donc un mois d'octobre figé au 2
+    # octobre pendant 29 jours, sous une forme indiscernable d'un mois plein.
+    # Clé distincte d'`ohlcv_daily` bien que de même valeur : l'axe est réel
+    # (le jour où l'on voudra détacher les bougies closes de la bougie en
+    # cours, c'est ici que ça se règle), et une clé partagée ferait croire que
+    # les deux séries ont la même nature.
+    "ohlcv_periodic": 86400,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

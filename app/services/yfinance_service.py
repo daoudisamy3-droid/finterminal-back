@@ -25,6 +25,11 @@ from app.exceptions import (
 )
 from app.services import markets_enrichment, yf_fundamentals
 from app.services.benchmark_composition import FUND_PROBE_ATTRIBUTE
+from app.services.ohlcv_intervals import (
+    BUCKET_RULES,
+    REBUILT_INTERVALS,
+    aggregate_records,
+)
 from app.services.total_return import is_minor_unit_currency, rebuild_adjusted_records
 
 logger = logging.getLogger(__name__)
@@ -507,13 +512,27 @@ class YFinanceService:
         seulement, un second appel `auto_adjust=False` fournit `Close` et
         `Dividends`, et `total_return.rebuild_adjusted_records` rend la même
         forme. Toute autre devise sort telle que yfinance la sert, au bit
-        près. Seul l'intervalle `1d` est corrigé : un facteur reconstruit sur
-        des clôtures hebdomadaires ne serait pas celui de la veille.
+        près.
 
-        Le namespace ajusté porte `_ADJUSTED_HISTORY_CACHE_VERSION` : son
-        contenu a changé pour ces lignes, et une entrée écrite avant le
-        correctif serait resservie fausse 24 h. Le namespace brut est
-        inchangé — son contenu ne l'est pas.
+        **`1wk` et `1mo` sont corrigés AUSSI, mais par un autre chemin.** La
+        version précédente de cette docstring disait « seul l'intervalle `1d`
+        est corrigé : un facteur reconstruit sur des clôtures hebdomadaires ne
+        serait pas celui de la veille ». La réserve est JUSTE et elle est
+        mesurée — reconstruire directement sur les bougies hebdomadaires rend
+        +406,75 % au lieu de +429,13 % sur RIO.L en mensuel sur 10 ans — mais
+        la conclusion qu'on en tirait, laisser ces intervalles à la source,
+        servait le défaut ×100 intact : +137,74 % au lieu de +429,13 %. Le
+        chemin retenu agrège la série QUOTIDIENNE déjà corrigée
+        (`ohlcv_intervals.aggregate_records`), de sorte que chaque bougie ne
+        porte que des prix réellement cotés, chacun multiplié par le facteur
+        de SA séance. Mesures : `docs/phase0/ohlcv-weekly-monthly.md`.
+
+        Le namespace ajusté porte `_ADJUSTED_HISTORY_CACHE_VERSION`, et il
+        reste à `v2` : tous les appelants du dépôt passent `1d` (mesuré —
+        `portfolio_service`, `risk`, `watchlist`, `watchlist_chart`,
+        `quality`, `relative_value`), donc aucune entrée `1wk` ni `1mo` n'a
+        jamais été écrite et il n'y a rien de faux à faire expirer. Le
+        namespace brut est inchangé — son contenu ne l'est pas.
         """
 
         def _fetch() -> list[dict[str, Any]]:
@@ -523,25 +542,35 @@ class YFinanceService:
             )
             if df is None or df.empty:
                 raise TickerNotFoundError()
-            if not auto_adjust or interval != "1d":
+            if not auto_adjust or interval not in REBUILT_INTERVALS:
                 return _df_to_records(df)
             metadata = getattr(ticker, "history_metadata", None) or {}
             currency = metadata.get("currency")
             if not is_minor_unit_currency(currency):
                 return _df_to_records(df)
-            raw = ticker.history(period=period, interval=interval, auto_adjust=False)
+            # Le second appel est TOUJOURS quotidien, quel que soit
+            # l'intervalle demandé : c'est la seule granularité où le facteur
+            # de rendement total est celui de la veille.
+            raw = ticker.history(period=period, interval="1d", auto_adjust=False)
             if raw is None or raw.empty:
                 raise TickerNotFoundError()
             logger.info(
-                "yfinance %s coté en %s : rendement total reconstruit", symbol, currency
+                "yfinance %s coté en %s : rendement total reconstruit (%s)",
+                symbol,
+                currency,
+                interval,
             )
-            return rebuild_adjusted_records(_df_to_records(raw))
+            daily = rebuild_adjusted_records(_df_to_records(raw))
+            if interval == "1d":
+                return daily
+            return aggregate_records(daily, interval)
 
         if auto_adjust:
             namespace = f"history_{self._ADJUSTED_HISTORY_CACHE_VERSION}_{period}_{interval}"
         else:
             namespace = f"history_{period}_{interval}_raw"
-        return await self._get_or_fetch(symbol, namespace, "ohlcv_daily", _fetch)
+        ttl = "ohlcv_periodic" if interval in BUCKET_RULES else "ohlcv_daily"
+        return await self._get_or_fetch(symbol, namespace, ttl, _fetch)
 
     async def get_financials(
         self, symbol: str, period: str = "annual"

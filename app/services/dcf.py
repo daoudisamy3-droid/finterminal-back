@@ -61,6 +61,26 @@ Ce que ce module ne fait pas
   `not_applicable`, même constante et même raison que `/quality`. Il n'y a pas
   de résultat opérationnel au sens GAAP chez eux, donc pas de FCFF.
 
+L'ÉCART ROIC MOINS WACC — servi, étiqueté, plafonné
+---------------------------------------------------
+`value_creation_spread` sert la différence des deux taux, en POINTS DE
+POURCENTAGE. Elle est servie parce que la commensurabilité des deux jambes est
+MESURÉE et non supposée : elles écrêtent le même taux d'impôt effectif aux
+mêmes bornes (`effective_tax_rate` refait le calcul de la ligne `roic` et
+importe ses deux constantes), sur le même exercice et dans la même devise, et
+la garde du bilan non classé sort `not_applicable` des deux côtés.
+
+Ce qui reste asymétrique est ÉTIQUETÉ dans le payload (`bases`) et non
+corrigé : capital investi COMPTABLE de clôture contre fonds propres à la
+VALEUR DE MARCHÉ, rendement d'exercice ÉCOULÉ contre coût SPOT. Retraiter l'un
+pour ressembler à l'autre ajouterait une estimation non mesurée.
+
+Sa couverture est PLAFONNÉE et structurellement nulle hors US : 28,6 % du
+panel de référence portent l'écart, contre 64,3 % le ROIC seul et 42,9 % le
+WACC seul, parce que `/quality` est sorti de la gate US le 18/09 et que ce
+module ne l'est pas. Un écran hors US affiche donc un bloc vide, et il doit en
+dire la raison. Mesure et sonde : docs/phase0/roic-wacc-spread.md.
+
 Précision numérique
 -------------------
 Les montants sont lus en `Decimal` (les séries XBRL le sont) puis convertis en
@@ -129,7 +149,24 @@ logger = logging.getLogger(__name__)
 # jour. Même raisonnement que `v3`, et même rappel : un numéro de forme n'est
 # pas un compteur local à une branche — si une autre branche a déjà pris `v4`,
 # c'est `v5` ici, pas une fusion silencieuse de deux formes sous un seul nom.
-DCF_SHAPE_VERSION = "v4"
+# `v5` : `value_creation_spread` apparaît dans le payload de
+# `/cost-of-capital`, donc aussi dans `data.cost_of_capital` de `/dcf`. La
+# forme change ; le contenu des champs existants, lui, ne change pas d'un bit
+# (l'ajout est strictement additif). Le bump n'est pourtant PAS optionnel :
+# sans lui, un payload déjà chaud servirait pendant les 15 minutes du TTL une
+# réponse SANS le bloc, indistinguable d'un émetteur dont l'écart est refusé —
+# et c'est précisément la confusion que ce lot existe pour supprimer.
+#
+# VALEUR LAISSÉE PAR CE CHANTIER : `v5`. Vérifié le 2026-10-04 avant de la
+# prendre — `main` et les QUATRE autres branches ouvertes (`feat/global-
+# screener`, `feat/market-news`, `feat/ohlcv-weekly-monthly`, `feat/ttm-non-us`)
+# portaient toutes `v4`, dans leur dernier commit comme dans leur copie de
+# travail. Un numéro de forme n'est pas un compteur local à une branche : si
+# une autre branche prend `v5` d'ici la fusion, c'est `v6` ici, pas une fusion
+# silencieuse de deux formes sous un seul nom. Git auto-fusionne la ligne de
+# valeur quand les deux côtés écrivent la même chaîne — c'est arrivé sur
+# `v2`, et seul le désaccord des commentaires l'a signalé.
+DCF_SHAPE_VERSION = "v5"
 
 # Statut propre à ce module : une valeur POSÉE, pas calculée. `/quality` n'en
 # avait pas besoin — il ne sert que des scores lus dans des comptes. Ici la
@@ -386,6 +423,11 @@ REASON_NEGATIVE_FCFF = "non_positive_base_free_cash_flow"
 REASON_G_OVER_WACC = "terminal_growth_at_or_above_wacc"
 REASON_OUT_OF_BRACKET = "implied_growth_outside_search_bracket"
 REASON_NO_WACC = "wacc_unavailable"
+# Écart ROIC − WACC. `REASON_NO_WACC` est RÉUTILISÉ pour la jambe modélisée :
+# un second nom pour la même absence obligerait l'appelant à tester deux codes
+# pour un seul fait.
+REASON_NO_ROIC = "roic_unavailable"
+REASON_FISCAL_YEAR_MISMATCH = "fiscal_year_mismatch"
 # ΔBFR : deux absences DIFFÉRENTES, et les confondre reviendrait à dire « pas
 # de donnée » là où il y a une donnée et une décision.
 REASON_WC_NOT_IN_FLOW = "working_capital_change_not_in_flow"
@@ -416,6 +458,62 @@ WC_RELEASED = "working_capital_released_cash"
 WC_UNCHANGED = "working_capital_unchanged"
 
 WC_LEGS: tuple[str, ...] = ("accounts_receivable", "inventory", "accounts_payable")
+
+# ---------------------------------------------------------------------------
+# Écart ROIC − WACC
+# ---------------------------------------------------------------------------
+
+# L'UNITÉ, et elle n'est pas discutable : la différence de deux taux est en
+# POINTS DE POURCENTAGE, jamais en pourcentage. `value` reste une FRACTION,
+# même base que `roic` et `wacc`, pour que le lecteur refasse la soustraction
+# sur les deux nombres qu'il voit — exactement la convention de
+# `reverse_dcf.history_comparison.gaps_in_points`, que le front rend déjà avec
+# son unité `points`. C'est `unit` qui dit que cette fraction compte des
+# points, et pas un commentaire.
+VALUE_CREATION_UNIT = "percentage_points"
+VALUE_CREATION_UNIT_BASIS = (
+    "`value` est une FRACTION, dans la même base que `roic` et `wacc` : la "
+    "soustraction se refait à l'œil sur les deux nombres servis. Elle compte "
+    "des POINTS DE POURCENTAGE, pas des pourcents — 0,0694 se lit « 6,94 "
+    "points », et l'écrire « 6,94 % » en ferait un taux qui ne rapporte rien "
+    "à rien."
+)
+
+# La PRÉCÉDENCE des refus, servie comme un CHAMP — même raison que
+# `WC_REASON_PRECEDENCE` : trois refus peuvent s'appliquer ensemble et rien ne
+# disait lequel sort. L'ordre : le bilan non classé d'abord (il n'y a ni ROIC
+# ni WACC à comparer, et c'est le refus que les DEUX endpoints partagent),
+# puis l'absence d'une jambe, puis la divergence d'exercice. L'absence passe
+# devant la divergence parce que servir `fiscal_year_mismatch` sur une jambe
+# manquante laisserait croire qu'aligner les exercices ferait apparaître
+# l'écart, alors qu'il n'y a rien à aligner.
+VALUE_CREATION_REASON_PRECEDENCE = (
+    "not_applicable_outranks_data_absence_outranks_fiscal_year_mismatch"
+)
+
+VALUE_CREATION_MEASUREMENT_DOC = "docs/phase0/roic-wacc-spread.md"
+VALUE_CREATION_DECISION_DOC = "docs/roic-wacc-spread.md"
+
+# LA NOTE SERVIE. Ses trois pourcentages sont mesurés et chacun se retrouve
+# LITTÉRALEMENT dans `VALUE_CREATION_MEASUREMENT_DOC` — c'est la règle 2 du
+# dépôt, et `tests/test_dcf.py::test_every_roic_wacc_spread_figure_SERVED_has
+# _its_MEASUREMENT` l'extrait par regex et le vérifie, sans liste à tenir.
+VALUE_CREATION_NOTE = (
+    "Différence de deux taux, donc des POINTS DE POURCENTAGE. Ses deux jambes "
+    "ne reposent pas sur la même base, et l'asymétrie est ÉTIQUETÉE et non "
+    "corrigée (champ `bases`) : le ROIC rapporte un NOPAT à un capital investi "
+    "COMPTABLE de clôture, le WACC pondère des fonds propres à la VALEUR DE "
+    "MARCHÉ ; le ROIC est un rendement d'exercice ÉCOULÉ, le WACC un coût SPOT "
+    "— souverain 10 ans du jour, cours du jour. C'est la convention "
+    "praticienne, écrite ici plutôt que supposée connue. Ce qui rend les deux "
+    "jambes comparables est MESURÉ, pas supposé : même taux d'impôt effectif "
+    "au dernier chiffre, même exercice, même devise. Sa couverture est "
+    "PLAFONNÉE et structurellement nulle hors US — 28,6 % du panel de "
+    "référence portent l'écart, contre 64,3 % qui portent le ROIC seul et "
+    "42,9 % le WACC seul, parce que `/quality` est sorti de la gate US et que "
+    "`/cost-of-capital` ne l'est pas. Mesure et panel : "
+    "docs/phase0/roic-wacc-spread.md."
+)
 
 
 # ---------------------------------------------------------------------------
@@ -1649,6 +1747,225 @@ def _debt_position(effective: float | None, reference: dict[str, Any]) -> str | 
     return "between_aaa_and_baa_reference_yields"
 
 
+def value_creation_spread(
+    series: qs._Series,
+    year: int | None,
+    classified: bool,
+    wacc_value: float | None,
+    *,
+    wacc_sensitivity: dict[str, float | None] | None = None,
+    currency: str | None = None,
+    roic_year: int | None = None,
+    roic_block: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Écart ROIC − WACC, en POINTS DE POURCENTAGE, avec ses deux bases NOMMÉES.
+
+    Le chemin passe par ici et non par `/quality` parce que ce module tient
+    déjà tout : il construit le même `qs._Series`, résout le même `year` par la
+    même expression, porte la même garde `classified` et détient le WACC. Le
+    ROIC n'est donc pas recopié — `qs.roic` est APPELÉ.
+
+    **Ce qui autorise la soustraction est mesuré, pas supposé.** Les deux
+    jambes écrêtent le MÊME taux d'impôt effectif aux MÊMES bornes :
+    `effective_tax_rate` refait le calcul de la ligne `roic` et importe
+    `TAX_RATE_FLOOR` / `TAX_RATE_CAP` de `quality_scores`, avec le même refus
+    sur un résultat avant impôt négatif. Sur les quatre émetteurs du panel de
+    référence qui portent les deux grandeurs, le taux est identique au dernier
+    chiffre, l'exercice est identique et la devise est identique — et la garde
+    du bilan non classé sort `not_applicable` DES DEUX CÔTÉS.
+
+    **Ce qui ne l'autorise pas est étiqueté, pas corrigé** (`bases`) : un
+    capital investi COMPTABLE de clôture contre des fonds propres à la VALEUR
+    DE MARCHÉ, et un rendement d'exercice ÉCOULÉ contre un coût SPOT.
+
+    **La couverture est plafonnée, et elle est SERVIE** : 28,6 % du panel de
+    référence portent l'écart. Elle est structurellement nulle hors US, parce
+    que `/quality` est sorti de la gate US et que ce module ne l'est pas — un
+    écran hors US doit donc afficher la RAISON, jamais un tiret nu. Mesure :
+    docs/phase0/roic-wacc-spread.md.
+
+    Trois refus nommés et disjoints, et leur PRÉCÉDENCE est un champ
+    (`reason_precedence`) parce que plusieurs peuvent s'appliquer ensemble :
+    `roic_unavailable`, `wacc_unavailable`, `fiscal_year_mismatch`.
+
+    **Honnêteté sur la portée de `fiscal_year_mismatch`** : appelé depuis
+    `build_cost_of_capital`, `roic_year` VAUT `year`, donc la garde ne filtre
+    rien — c'est un TRIPWIRE, pas un filtre. Les deux endpoints résolvent
+    aujourd'hui leur exercice avec la même expression (`sorted(net_income)`
+    décroissant) écrite à deux endroits ; la garde casse le jour où l'une des
+    deux bouge. La divergence qu'elle ne peut PAS voir est celle des deux
+    caches indépendants de `/quality` et `/cost-of-capital` : c'est pour elle
+    que `roic_fiscal_year` est SERVI, afin qu'un lecteur la constate.
+    """
+    roic_year = year if roic_year is None else roic_year
+    if roic_block is None and year is not None:
+        roic_block = qs.roic(series, year, classified)
+    roic_block = roic_block or {}
+    roic_value = roic_block.get("value")
+
+    sens_in = wacc_sensitivity or {}
+    bases = {
+        # Le champ qui NOMME les deux bases. Pas une note de bas de page : un
+        # lecteur qui ne connaît pas la convention ne peut pas la déduire du
+        # nombre, et c'est ce nombre-là qu'il croira sans vérifier.
+        "roic": {
+            "numerator": "nopat_of_the_closed_fiscal_year",
+            "capital_base": "book_value_closing_balances",
+            "capital_formula": (
+                "stockholders_equity + long_term_debt + current_debt "
+                "- cash_and_equivalents"
+            ),
+            "time_basis": "trailing_fiscal_year",
+        },
+        "wacc": {
+            "equity_weight_base": "market_value",
+            "debt_weight_base": "book_value",
+            "time_basis": "spot",
+            "spot_inputs": ["sovereign_10y_of_the_day", "quote_price_of_the_day"],
+        },
+        "shared": {
+            "tax_rate": "effective_tax_rate_bounded_to_the_same_two_bounds",
+            "tax_rate_bounds": [float(TAX_RATE_FLOOR), float(TAX_RATE_CAP)],
+            "fiscal_year": year,
+            "currency": currency,
+            # UNE seule devise de présentation est lue, et les deux jambes la
+            # lisent au même endroit (`fundamentals["currency"]`). Il n'y a donc
+            # PAS de refus `currency_mismatch` ici : il serait inatteignable par
+            # construction, et une raison inatteignable se lit comme une
+            # garantie. La garde de devise qui mord est celle de la CONCLUSION
+            # du DCF (`REASON_CURRENCY`), qui compare la devise des comptes à
+            # celle du cours — pas deux devises de comptes.
+            "currency_is_single_sourced": True,
+        },
+        "asymmetry": (
+            "Un rendement comptable d'exercice clos rapporté à un coût de "
+            "marché du jour. Les deux termes ne sont pas mesurés sur la même "
+            "base ni à la même date."
+        ),
+        "asymmetry_handling": "labeled_not_corrected",
+        "convention": (
+            "Convention praticienne (Damodaran calcule le même écart de la "
+            "même façon). Aucun des deux termes n'est retraité pour ressembler "
+            "à l'autre : un capital investi réévalué au marché serait une "
+            "estimation de plus, non mesurée."
+        ),
+    }
+
+    base: dict[str, Any] = {
+        "formula": "roic - wacc",
+        "unit": VALUE_CREATION_UNIT,
+        "unit_basis": VALUE_CREATION_UNIT_BASIS,
+        "reason_precedence": VALUE_CREATION_REASON_PRECEDENCE,
+        "fiscal_year": year,
+        "roic_fiscal_year": roic_year,
+        "currency": currency,
+        "bases": bases,
+        "note": VALUE_CREATION_NOTE,
+        "measurement_doc": VALUE_CREATION_MEASUREMENT_DOC,
+        "decision_doc": VALUE_CREATION_DECISION_DOC,
+    }
+
+    def served_roic() -> dict[str, Any] | None:
+        if not roic_block:
+            return None
+        return {
+            "value": roic_value,
+            "status": roic_block.get("status"),
+            "reason": roic_block.get("reason"),
+            "nopat": roic_block.get("nopat"),
+            "invested_capital": roic_block.get("invested_capital"),
+            "tax_rate_effective": roic_block.get("tax_rate_effective"),
+            "tax_rate_applied": roic_block.get("tax_rate_applied"),
+            "tax_rate_bounded": roic_block.get("tax_rate_bounded"),
+            "current_debt_basis": roic_block.get("current_debt_basis"),
+            "fiscal_year": roic_year,
+        }
+
+    def sensitivity(spread_served: bool) -> dict[str, Any]:
+        """L'écart à ±1 point de prime. Le ROIC n'y bouge pas d'un bit."""
+        cells: dict[str, Any] = {}
+        for sign in ("minus", "plus"):
+            key = f"equity_risk_premium_{sign}_1pp"
+            w = sens_in.get(key)
+            cells[key] = {
+                "wacc": w,
+                "roic": roic_value if spread_served else None,
+                # NON ARRONDI, délibérément : la cellule doit être la
+                # différence EXACTE des deux nombres servis à côté d'elle,
+                # sinon le lecteur qui refait la soustraction n'obtient pas ce
+                # qu'il lit. `wacc` l'est déjà (il vient de `w_sens`), le ROIC
+                # ne l'est pas, et un arrondi de la différence casserait
+                # l'identité sans rien gagner à l'écran.
+                "value": (
+                    roic_value - w
+                    if spread_served and w is not None and roic_value is not None
+                    else None
+                ),
+            }
+        return {
+            "step_pp": SENSITIVITY_STEP_PP,
+            "axis": "equity_risk_premium",
+            # LE FAIT QUI COMPTE : toute la sensibilité de l'écart à la prime
+            # vit dans la jambe WACC. Le ROIC est lu dans des comptes clos.
+            "roic_invariant_to_premium": True,
+            "note": (
+                "Une prime plus élevée fait un coût du capital plus élevé, donc "
+                "un écart plus bas, d'autant de points. Le ROIC ne dépend "
+                "d'aucune hypothèse de marché et ne se déplace pas."
+            ),
+            **cells,
+        }
+
+    if not classified:
+        # Banques et assureurs : ni ROIC ni WACC des DEUX côtés, même constante
+        # et même raison que `/quality`. `missing_legs` reste vide — rien ne
+        # MANQUE, le calcul est hors sujet, et confondre les deux ferait
+        # chercher une donnée absente.
+        return {
+            **base,
+            "value": None,
+            "status": NOT_APPLICABLE,
+            "reason": REASON_UNCLASSIFIED,
+            "missing_legs": [],
+            "roic": None,
+            "wacc": None,
+            "sensitivity": sensitivity(False),
+        }
+
+    missing_legs = [
+        name for name, value in (("roic", roic_value), ("wacc", wacc_value))
+        if value is None
+    ]
+    if missing_legs:
+        reason, status = (
+            REASON_NO_ROIC if "roic" in missing_legs else REASON_NO_WACC,
+            MISSING_INPUTS,
+        )
+    elif roic_year != year:
+        # `undefined` et NON `missing_inputs` : les deux jambes sont là, rien
+        # ne manque — c'est la soustraction qui n'a pas de sens entre deux
+        # exercices. Les deux statuts sont disjoints et mènent le lecteur à
+        # deux endroits différents.
+        reason, status = REASON_FISCAL_YEAR_MISMATCH, UNDEFINED
+    else:
+        reason, status = None, COMPUTED
+
+    return {
+        **base,
+        # NON ARRONDI : `value` doit être exactement `roic - wacc` sur les deux
+        # nombres que le même payload sert, au bit près. Un arrondi à six
+        # décimales rendrait l'identité fausse au septième chiffre sans rien
+        # gagner — ni `roic` ni `wacc` ne sont arrondis.
+        "value": None if reason else roic_value - wacc_value,
+        "status": status,
+        "reason": reason,
+        "missing_legs": missing_legs,
+        "roic": served_roic(),
+        "wacc": wacc_value,
+        "sensitivity": sensitivity(reason is None),
+    }
+
+
 def build_cost_of_capital(
     symbol: str,
     fundamentals: dict[str, Any],
@@ -1723,6 +2040,13 @@ def build_cost_of_capital(
             "tax_rate": None,
             "capital_structure": None,
             "wacc": None,
+            # Servi, et NON `None` comme ses voisins : c'est le seul refus de
+            # ce payload que `/quality` partage mot pour mot, et le front doit
+            # pouvoir afficher sa raison NOMMÉE sans la déduire de l'enveloppe.
+            # Un tiret nu est le défaut qu'on refuse de reproduire.
+            "value_creation_spread": value_creation_spread(
+                series, year, False, None, currency=currency
+            ),
         }
     if year is None:
         return {
@@ -1732,6 +2056,11 @@ def build_cost_of_capital(
             "risk_free_rate": None, "equity_risk_premium": None, "beta": None,
             "cost_of_equity": None, "cost_of_debt": None, "tax_rate": None,
             "capital_structure": None, "wacc": None,
+            # Aucun exercice du tout : il n'y a pas DEUX jambes dont une
+            # manque, il n'y a pas de série. La raison nommée est celle de
+            # l'enveloppe (`no_fiscal_year_with_net_income`) ; servir
+            # `roic_unavailable` ici désignerait la mauvaise cause.
+            "value_creation_spread": None,
         }
 
     rf = risk_free_block(currency, rates)
@@ -1796,6 +2125,14 @@ def build_cost_of_capital(
         "tax_rate": tax,
         "capital_structure": structure,
         "wacc": {**w, "sensitivity": w_sens},
+        # L'écart ROIC − WACC. Il vit ICI et non dans `/quality` parce que ce
+        # module tient déjà les quatre choses qu'il faut : la même série, le
+        # même `year`, la même garde `classified` et le WACC. Le ROIC n'est pas
+        # recopié, `qs.roic` est appelé.
+        "value_creation_spread": value_creation_spread(
+            series, year, classified, w["value"],
+            wacc_sensitivity=w_sens, currency=currency,
+        ),
     }
 
 

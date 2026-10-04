@@ -2149,6 +2149,20 @@ async def get_cost_of_capital(
     Banques et assureurs (bilan non classé) : `not_applicable` avec sa raison,
     jamais un chiffre — même règle et même constante que `/quality`.
 
+    **`value_creation_spread` : l'écart ROIC − WACC, en POINTS DE
+    POURCENTAGE.** Le ROIC n'est pas recopié de `/quality`, il est appelé, donc
+    les deux endpoints servent le même chiffre au dernier bit. Les deux bases
+    sont NOMMÉES dans le champ `bases` plutôt que supposées connues : capital
+    investi comptable de clôture d'un côté, fonds propres à la valeur de marché
+    de l'autre ; exercice écoulé d'un côté, coût spot de l'autre. L'écart sort
+    avec sa sensibilité à ±1 point de prime de risque, dont la totalité vit
+    dans la jambe WACC. Trois refus nommés et disjoints — `roic_unavailable`,
+    `wacc_unavailable`, `fiscal_year_mismatch` — et leur précédence est un
+    champ. Sa couverture est plafonnée et structurellement nulle hors US :
+    28,6 % du panel de référence la portent, contre 64,3 % pour le ROIC seul,
+    parce que `/quality` est sorti de la gate US et que cette route ne l'est
+    pas. Mesure : docs/phase0/roic-wacc-spread.md.
+
     US uniquement → 404 `out_of_coverage`, comme `/fundamentals/long`.
     """
     _require_us_coverage(symbol, "Coût du capital", reason=_SEC_DEPTH_REASON)

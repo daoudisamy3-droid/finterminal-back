@@ -2191,3 +2191,362 @@ def test_the_conclusion_currency_survives_the_base_filter_of_build_dcf():
     no_year = dcf.build_dcf({**block, "fiscal_year": None}, fundamentals("SAP"))
     assert no_year["reason"] == "no_fiscal_year_with_net_income"
     assert no_year["value_per_share_currency"] == "EUR"
+
+
+# ---------------------------------------------------------------------------
+# 19. L'ÉCART ROIC − WACC — la case « Qualité › ROIC contre WACC »
+#
+# Ce bloc sert la soustraction la plus tentante à commenter du terminal, et
+# chaque test d'ici garde une exigence qui, cassée, rendrait le chiffre
+# PLAUSIBLE ET FAUX :
+#
+#   - la soustraction de deux grandeurs qui n'écrêtent pas le même taux
+#     d'impôt (le NOPAT du ROIC et le bouclier fiscal du WACC) ;
+#   - la soustraction de deux exercices différents ;
+#   - un écart servi en « pourcentage » alors que c'est une différence de deux
+#     taux, donc des POINTS ;
+#   - un refus qui ne dit pas LAQUELLE des deux jambes manque ;
+#   - un mot de verdict sur le signe.
+# ---------------------------------------------------------------------------
+
+VC_MEASUREMENT_DOC = "docs/phase0/roic-wacc-spread.md"
+VC_DECISION_DOC = "docs/roic-wacc-spread.md"
+VC_PROBE = "scripts/measure_roic_wacc_spread.py"
+
+
+def _route_description(suffix: str) -> str:
+    """La description d'une route telle que l'OpenAPI RÉELLE la sert.
+
+    Même motif que `_route_working_capital_description` : le texte que
+    l'appelant HTTP reçoit, et non une relecture du source.
+    """
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    schema = app.openapi()
+    for path, methods in schema["paths"].items():
+        if not path.endswith(suffix):
+            continue
+        for operation in methods.values():
+            return operation.get("description", "")
+    raise AssertionError(f"aucune route ne termine par {suffix}")
+
+
+def spread(symbol: str) -> dict[str, Any]:
+    """Le bloc tel qu'il est SERVI par `/cost-of-capital`, pas recalculé."""
+    return cost_block(symbol)["value_creation_spread"]
+
+
+def test_the_spread_is_SERVED_by_cost_of_capital_and_IS_the_difference():
+    """L'écart existe, et c'est LITTÉRALEMENT `roic − wacc`.
+
+    Le test ne relit pas une étiquette : il refait la soustraction depuis les
+    deux valeurs que le MÊME payload sert à côté. Si un chemin de code servait
+    un écart calculé sur d'autres jambes que celles affichées, l'égalité
+    tomberait.
+    """
+    for symbol in ("AAPL", "EOG"):
+        s = spread(symbol)
+        assert s["status"] == "computed", (symbol, s["reason"])
+        assert s["value"] == pytest.approx(s["roic"]["value"] - s["wacc"], rel=REL)
+        # Et la jambe WACC est bien celle du payload, pas une autre.
+        assert s["wacc"] == cost_block(symbol)["wacc"]["value"]
+
+
+def test_the_served_ROIC_is_the_ONE_of_the_quality_endpoint_to_the_LAST_DIGIT():
+    """**La seule chose qui autorise cette case.**
+
+    L'écart est servi par `/cost-of-capital` et le ROIC est affiché par
+    `/quality`. Si les deux chiffres divergeaient d'un bit, l'écran servirait
+    une soustraction que le lecteur ne pourrait pas refaire sur les deux
+    nombres qu'il voit — la pire des deux fautes possibles, parce qu'elle est
+    invisible.
+    """
+    for symbol in ("AAPL", "EOG", "SAP"):
+        served = compute_quality(fundamentals(symbol))["years"][0]
+        block = cost_block(symbol)
+        assert served["fiscal_year"] == block["fiscal_year"], symbol
+        assert block["value_creation_spread"]["roic"]["value"] == served["roic"]["value"], symbol
+
+
+def test_the_tax_rate_is_IDENTICAL_on_BOTH_LEGS_to_the_last_digit():
+    """La commensurabilité est STRUCTURELLE, et ce test la verrouille.
+
+    Le NOPAT du ROIC et le bouclier fiscal du WACC écrêtent le même taux
+    effectif aux mêmes bornes, parce que `effective_tax_rate` refait le calcul
+    de la ligne `roic` — mêmes constantes IMPORTÉES, même refus sur un résultat
+    avant impôt négatif. Le jour où l'un des deux prendrait un taux légal ou
+    une autre borne, l'écart deviendrait la différence de deux NOPAT
+    différents, et rien ne le dirait. Ce test casserait d'abord.
+    """
+    seen = 0
+    for symbol in sorted(PATHS):
+        series = qs_module._Series(fundamentals(symbol))
+        year = cost_block(symbol)["fiscal_year"]
+        if year is None:
+            continue
+        classified = (series.has_any("assets_current")
+                      or series.has_any("liabilities_current"))
+        leg_roic = qs_module.roic(series, year, classified)["tax_rate_applied"]
+        leg_wacc = dcf.effective_tax_rate(series, year)["applied"]
+        if leg_roic is None or leg_wacc is None:
+            continue
+        assert leg_roic == leg_wacc, symbol
+        assert TAX_RATE_FLOOR <= leg_roic <= TAX_RATE_CAP, symbol
+        seen += 1
+    assert seen >= 3, "la commensurabilité n'est plus mesurée sur rien"
+
+
+def test_the_spread_carries_its_UNIT_and_it_is_POINTS_not_PERCENT():
+    """Un écart de deux taux est en POINTS DE POURCENTAGE, jamais en pourcentage.
+
+    C'est exactement la classe de défaut du taux de rotation (#146) et de la
+    capitalisation en sous-unité. La valeur reste une FRACTION — même base que
+    `roic` et `wacc`, pour que la soustraction se refasse à l'œil — et c'est
+    `unit` qui dit que cette fraction exprime des points, comme
+    `gaps_in_points` du DCF inversé.
+    """
+    s = spread("AAPL")
+    assert s["unit"] == dcf.VALUE_CREATION_UNIT == "percentage_points"
+    assert "point" in s["unit_basis"].lower()
+    # La fraction, pas le pourcentage : un écart de 77 points sort à ~0,77.
+    assert abs(s["value"]) < 10.0
+    # Et l'unité est servie MÊME SUR LES REFUS : un appelant qui range un
+    # `null` doit savoir dans quelle unité le trou se trouve.
+    assert spread("RIO")["unit"] == "percentage_points"
+    assert spread("JPM")["unit"] == "percentage_points"
+
+
+def test_the_THREE_refusals_are_DISJOINT_and_each_one_is_REACHABLE():
+    """Trois absences de nature différente ; les confondre enverrait chercher
+    la panne au mauvais endroit.
+
+    `roic_unavailable` : la jambe mesurée manque. `wacc_unavailable` : la jambe
+    modélisée manque. `fiscal_year_mismatch` : les deux existent mais ne
+    portent pas sur le même exercice. Une raison inatteignable est du code mort
+    qui se lit comme une garantie — le test exige donc les trois chemins.
+    """
+    assert len({dcf.REASON_NO_ROIC, dcf.REASON_NO_WACC,
+                dcf.REASON_FISCAL_YEAR_MISMATCH}) == 3
+
+    # 1. La jambe WACC manque : RIO n'a pas de capitalisation (ratio ADR).
+    rio = spread("RIO")
+    assert rio["value"] is None
+    assert rio["reason"] == dcf.REASON_NO_WACC
+    assert rio["missing_legs"] == ["wacc"]
+    assert rio["roic"]["value"] is not None
+
+    # 2. La jambe ROIC manque, le WACC est là.
+    series = qs_module._Series(fundamentals("AAPL"))
+    year = cost_block("AAPL")["fiscal_year"]
+    no_roic = dcf.value_creation_spread(
+        series, year, True, 0.09,
+        roic_block={"value": None, "status": "missing_inputs",
+                    "reason": "current_debt_not_reported"},
+    )
+    assert no_roic["reason"] == dcf.REASON_NO_ROIC
+    assert no_roic["missing_legs"] == ["roic"]
+
+    # 3. Les deux exercices divergent : le refus de comparabilité.
+    mismatch = dcf.value_creation_spread(series, year, True, 0.09, roic_year=year - 1)
+    assert mismatch["value"] is None
+    assert mismatch["reason"] == dcf.REASON_FISCAL_YEAR_MISMATCH
+    assert mismatch["missing_legs"] == []
+    assert mismatch["fiscal_year"] == year
+    assert mismatch["roic_fiscal_year"] == year - 1
+
+    # Et jamais deux raisons à la fois sur un même bloc.
+    for block in (rio, no_roic, mismatch, spread("AAPL"), spread("JPM")):
+        named = {block["reason"]} & {dcf.REASON_NO_ROIC, dcf.REASON_NO_WACC,
+                                     dcf.REASON_FISCAL_YEAR_MISMATCH}
+        assert len(named) <= 1
+
+
+def test_the_DATA_ABSENCE_outranks_the_mismatch_and_the_PRECEDENCE_is_SERVED():
+    """La précédence des refus, SERVIE comme un champ — la leçon de #147.
+
+    Quand une jambe manque ET que les exercices divergent, c'est l'absence qui
+    est servie : dire « mismatch » laisserait croire qu'aligner les exercices
+    ferait apparaître l'écart, alors qu'il n'y a rien à aligner. Et la règle
+    elle-même est dans le payload, parce que rien ne la disait.
+    """
+    series = qs_module._Series(fundamentals("AAPL"))
+    year = cost_block("AAPL")["fiscal_year"]
+    both = dcf.value_creation_spread(
+        series, year, True, None, roic_year=year - 1,
+        roic_block={"value": None, "status": "missing_inputs", "reason": "x"},
+    )
+    assert both["reason"] in (dcf.REASON_NO_ROIC, dcf.REASON_NO_WACC)
+    assert both["reason"] != dcf.REASON_FISCAL_YEAR_MISMATCH
+    # Les DEUX jambes manquantes sont nommées : rien n'est perdu quand la
+    # précédence n'en sert qu'une seule comme `reason`.
+    assert both["missing_legs"] == ["roic", "wacc"]
+    assert both["reason_precedence"] == dcf.VALUE_CREATION_REASON_PRECEDENCE
+    # Servie même au chemin heureux : la règle ne dépend pas du résultat.
+    assert spread("AAPL")["reason_precedence"] == dcf.VALUE_CREATION_REASON_PRECEDENCE
+
+
+def test_an_unclassified_balance_sheet_refuses_the_spread_on_BOTH_SIDES():
+    """JPM : `not_applicable` de part et d'autre, même constante, même raison.
+
+    C'est la garde qui fait que les deux endpoints refusent AUX MÊMES
+    ENDROITS. Si `/quality` servait un ROIC là où `/cost-of-capital` sort
+    `not_applicable`, l'écart serait un nombre moins un trou.
+    """
+    jpm = spread("JPM")
+    assert jpm["status"] == NOT_APPLICABLE
+    assert jpm["reason"] == UNCLASSIFIED == dcf.REASON_UNCLASSIFIED
+    assert jpm["value"] is None
+    served = compute_quality(fundamentals("JPM"))["years"][0]["roic"]
+    assert served["status"] == NOT_APPLICABLE
+    assert served["reason"] == jpm["reason"]
+    # Et le refus voyage jusqu'au payload `/dcf`, que le front est seul à lire.
+    assert dcf_block("JPM")["cost_of_capital"]["value_creation_spread"]["reason"] == (
+        jpm["reason"]
+    )
+
+
+def test_the_sensitivity_moves_the_WACC_LEG_ONLY_and_the_ROIC_STAYS_PUT():
+    """Toute valeur dérivée de la prime sort avec sa sensibilité à ±1 point.
+
+    Et le fait qui compte pour le lecteur : **la totalité de cette sensibilité
+    vit dans la jambe WACC.** Le ROIC est un rendement lu dans des comptes
+    clos, il ne bouge pas d'un bit quand la prime bouge — donc l'écart se
+    déplace exactement de l'opposé du WACC.
+    """
+    s = spread("AAPL")
+    sens = s["sensitivity"]
+    assert sens["step_pp"] == dcf.SENSITIVITY_STEP_PP == 1.0
+    assert sens["axis"] == "equity_risk_premium"
+    assert sens["roic_invariant_to_premium"] is True
+    served = cost_block("AAPL")["wacc"]["sensitivity"]
+    for sign in ("minus", "plus"):
+        cell = sens[f"equity_risk_premium_{sign}_1pp"]
+        assert cell["wacc"] == served[f"equity_risk_premium_{sign}_1pp"]
+        assert cell["value"] == pytest.approx(s["roic"]["value"] - cell["wacc"], rel=REL)
+        assert cell["roic"] == s["roic"]["value"]
+    # Une prime PLUS élevée fait un WACC plus élevé, donc un écart plus BAS.
+    assert (sens["equity_risk_premium_plus_1pp"]["value"]
+            < s["value"]
+            < sens["equity_risk_premium_minus_1pp"]["value"])
+    # Sans sensibilité servie, les cellules sont `null` — jamais inventées.
+    blind = dcf.value_creation_spread(
+        qs_module._Series(fundamentals("AAPL")),
+        cost_block("AAPL")["fiscal_year"], True, 0.09, wacc_sensitivity=None,
+    )
+    assert blind["sensitivity"]["equity_risk_premium_plus_1pp"]["wacc"] is None
+    assert blind["sensitivity"]["equity_risk_premium_plus_1pp"]["value"] is None
+
+
+def test_the_TWO_BASES_are_NAMED_IN_THE_PAYLOAD_not_in_a_footnote():
+    """L'asymétrie résiduelle est ÉTIQUETÉE, pas corrigée — arbitrage A1.
+
+    Le ROIC rapporte un NOPAT à un capital investi COMPTABLE de clôture, le
+    WACC pondère des fonds propres à la VALEUR DE MARCHÉ ; le ROIC est un
+    rendement d'exercice ÉCOULÉ, le WACC un coût SPOT. C'est la convention
+    praticienne et elle doit être dans le payload : un lecteur qui ne la
+    connaît pas ne peut pas la déduire du nombre.
+    """
+    bases = spread("AAPL")["bases"]
+    assert bases["roic"]["capital_base"] == "book_value_closing_balances"
+    assert bases["wacc"]["equity_weight_base"] == "market_value"
+    assert bases["wacc"]["debt_weight_base"] == "book_value"
+    assert bases["roic"]["time_basis"] == "trailing_fiscal_year"
+    assert bases["wacc"]["time_basis"] == "spot"
+    assert bases["asymmetry_handling"] == "labeled_not_corrected"
+    assert bases["shared"]["fiscal_year"] == cost_block("AAPL")["fiscal_year"]
+    assert bases["shared"]["currency"] == cost_block("AAPL")["currency"]
+    # Les bases sont nommées MÊME QUAND L'ÉCART EST REFUSÉ : c'est ce qui dit
+    # au lecteur ce qu'il aurait comparé.
+    assert spread("RIO")["bases"]["wacc"]["time_basis"] == "spot"
+
+
+def test_the_spread_payload_carries_NO_VERDICT_WORD():
+    """Un écart positif est le chiffre le plus tentant à commenter du terminal.
+
+    Interdiction absolue : la position par rapport à zéro porte le signe, le
+    vocabulaire ne porte rien. Recherche par FRONTIÈRE DE MOT, comme
+    `check-valuation.mjs`.
+    """
+    forbidden = (
+        "crée de la valeur", "création de valeur", "détruit", "destruction",
+        "avantage durable", "rentable", "rentabilité",
+        "verdict", "recommand", "conseill", "acheter", "vendre", "attractif",
+        "opportunité", "surperform", "sous-perform", "bon", "mauvais",
+        "excellent", "sain", "risqué", "idéal", "devrait", "severity",
+    )
+    texts = [json.dumps(spread(s), ensure_ascii=False) for s in sorted(PATHS)]
+    texts += [dcf.VALUE_CREATION_NOTE, dcf.value_creation_spread.__doc__]
+    body = "\n".join(texts)
+    for word in forbidden:
+        assert not re.search(rf"(^|[^\w]){re.escape(word)}", body, re.IGNORECASE), word
+
+
+def test_the_shape_version_is_BUMPED_because_the_payload_shape_CHANGED():
+    """`value_creation_spread` apparaît dans `/cost-of-capital` et `/dcf`.
+
+    Sans bump, un payload déjà chaud servirait pendant les 15 minutes du TTL
+    une réponse SANS le bloc, indistinguable d'un émetteur sans écart. Et le
+    numéro n'est pas un compteur local à une branche : `v4` était la valeur de
+    `main` ET des quatre autres branches ouvertes le 2026-10-04.
+    """
+    assert dcf.DCF_SHAPE_VERSION == "v5"
+    assert cost_block("AAPL")["shape_version"] == "v5"
+    assert dcf_block("AAPL")["shape_version"] == "v5"
+
+
+def test_every_roic_wacc_spread_figure_SERVED_has_its_MEASUREMENT():
+    """Règle 2, dans la FORME de son prédécesseur et sans liste à maintenir.
+
+    Tout pourcentage à la française servi dans un texte du lot « écart ROIC −
+    WACC » doit se retrouver LITTÉRALEMENT dans le document de mesure. La route
+    `/dcf` est précisément celle qui servait 14 pourcentages dont 3 sans aucune
+    mesure : ajouter un chiffre ici sans le mesurer casse ce test.
+    """
+    assert (REPO_ROOT / VC_MEASUREMENT_DOC).exists(), VC_MEASUREMENT_DOC
+    assert (REPO_ROOT / VC_DECISION_DOC).exists(), VC_DECISION_DOC
+    assert (REPO_ROOT / VC_PROBE).exists(), VC_PROBE
+    measurement = (REPO_ROOT / VC_MEASUREMENT_DOC).read_text(encoding="utf-8")
+
+    served = {
+        "dcf.VALUE_CREATION_NOTE": dcf.VALUE_CREATION_NOTE,
+        "note servie dans le payload": spread("AAPL")["note"],
+        "paragraphe du module dcf": _wc_paragraph(
+            dcf.__doc__, "L'ÉCART ROIC MOINS WACC", "Précision numérique"
+        ),
+        "description de la route /cost-of-capital": _route_description("/cost-of-capital"),
+        "docstring de value_creation_spread": dcf.value_creation_spread.__doc__,
+    }
+    for where, text in served.items():
+        figures = set(FR_PERCENT.findall(text))
+        assert figures, f"{where} ne sert plus aucun chiffre — vérifier ce test"
+        for figure in sorted(figures):
+            assert figure in measurement, (
+                f"{figure} est servi dans {where} mais absent de "
+                f"{VC_MEASUREMENT_DOC} : un chiffre servi sans mesure est "
+                "exactement ce que ce dépôt interdit."
+            )
+        assert VC_MEASUREMENT_DOC in text, (
+            f"{where} sert des chiffres sans nommer le document qui les mesure"
+        )
+
+
+def test_the_spread_travels_to_the_TWO_routes_the_front_and_the_agent_read():
+    """Le front n'appelle QUE `/dcf` (la famille `COST_OF_CAPITAL` est déclarée
+    dans `front/src/lib/api.js` et jamais appelée seule).
+
+    Un champ ajouté au bloc du coût du capital et perdu en route par `/dcf`
+    serait donc invisible à l'écran tout en passant tous les tests de service.
+    """
+    with _client() as client:
+        alone = client.get("/api/v1/ticker/AAPL/cost-of-capital").json()["data"]
+        inside = client.get("/api/v1/ticker/AAPL/dcf").json()["data"]["cost_of_capital"]
+        for payload in (alone, inside):
+            s = payload["value_creation_spread"]
+            assert s["status"] == "computed", s["reason"]
+            assert s["value"] == pytest.approx(
+                s["roic"]["value"] - payload["wacc"]["value"], rel=REL
+            )
+            assert s["unit"] == "percentage_points"
+        assert alone["value_creation_spread"]["value"] == (
+            inside["value_creation_spread"]["value"]
+        )

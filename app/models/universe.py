@@ -8,7 +8,7 @@ communauté, et `market_cap` est une catégorie textuelle, jamais un montant.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from pydantic import BaseModel
@@ -223,8 +223,24 @@ def abandoned_slice_clause(today: date):
     )
 
 
-async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
+async def read_snapshot(
+    session: AsyncSession, *, today: date | None = None
+) -> tuple[Any, Any]:
     """Date du snapshot en base et son origine (None si l'univers est vide).
+
+    **`today` est injectable, et il se compte en UTC.** Cette fonction passait
+    `date.today()` — la date LOCALE — à `abandoned_slice_clause`, quand le bloc
+    `freshness` de `/health` lui passe la date UTC. Or le verdict d'abandon est
+    DÉRIVÉ de ce `today` (c'est précisément pourquoi la fonction le prend en
+    paramètre) et il décide quelles tranches sont écartées de la date servie au
+    screener sous « Univers arrêté au… ».
+
+    La même règle s'évaluait donc sur deux horloges : pendant les heures où les
+    deux dates civiles diffèrent, une tranche pile sur le seuil pouvait être
+    abandonnée pour `/health` et entretenue pour le screener. Deux réponses
+    pour une même ligne, et aucune des deux ne se contredisant à l'écran.
+    Trouvé le 2026-10-04 en corrigeant sept tests qui ne pouvaient rougir
+    qu'entre minuit et 02h00 locales.
 
     **La ligne la plus ANCIENNE, pas une ligne au hasard.** Ce `limit(1)` était
     sans `order_by` : il rendait la date d'une ligne arbitraire, ce qui ne se
@@ -254,10 +270,11 @@ async def read_snapshot(session: AsyncSession) -> tuple[Any, Any]:
     plutôt que l'univers entier. Il demande de toucher la requête du screener,
     hors du périmètre de ce chantier.
     """
+    today = today or datetime.now(timezone.utc).date()
     row = (
         await session.execute(
             select(Universe.snapshot_date, Universe.snapshot_date_source)
-            .where(not_(abandoned_slice_clause(date.today())))
+            .where(not_(abandoned_slice_clause(today)))
             # `symbol` ne départage que les ex æquo de date, pour que la
             # SOURCE rendue soit stable elle aussi. Pas `SYMBOL_ORDER` ici :
             # son `COLLATE "C"` existe pour rendre un curseur de pagination

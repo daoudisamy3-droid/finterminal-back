@@ -561,7 +561,7 @@ def _with_schedule(
     return entry
 
 
-async def _freshness() -> dict[str, Any]:
+async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
     """Âge des quatre jeux reconstruits. Ne lève jamais.
 
     Base absente ou injoignable ⇒ les quatre lignes sortent à `null` avec
@@ -569,8 +569,22 @@ async def _freshness() -> dict[str, Any]:
     d'observabilité qui fait tomber le healthcheck serait le contraire de ce
     qu'il est là pour faire — et Railway redémarre en boucle un service dont le
     healthcheck échoue.
+
+    **`now` est injectable, et l'âge se compte en UTC.** Une date d'instantané
+    est une date UTC ; la compter contre une date LOCALE rend l'âge faux d'un
+    jour pendant les heures où les deux dates civiles diffèrent. Le paramètre
+    existe pour que l'appelant — un test, surtout — lise l'horloge UNE fois et
+    bâtisse ses lignes ET son attente sur la même valeur : deux lectures, même
+    toutes deux en UTC, gardent une fenêtre de course de quelques millisecondes
+    à minuit. Même choix que `calendar_dates.build_dates(today=…)` et
+    `halal_status.build_payload(today=…)`.
+
+    Mesuré le 2026-10-04 : sept tests de `test_source_resilience.py` bâtissaient
+    leurs lignes avec `date.today()` et ne pouvaient échouer qu'entre minuit et
+    02h00 locales — verts les 22 autres heures, et jamais rouges en CI, qui
+    tourne en UTC.
     """
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     today = now.date()
     if engine is None:
         return {

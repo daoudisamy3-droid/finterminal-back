@@ -287,3 +287,65 @@ Les trois points de contact possibles :
 
 Un jeu neuf bâti de plusieurs fichiers amont devra s'inscrire dans
 `_FRESHNESS_OLDEST_SLICE_WINS` pour hériter de la même honnêteté.
+
+## 6. L'horloge du verdict d'abandon — UTC des deux côtés, et injectable
+
+**Correctif du 2026-10-04.** `abandoned_slice_clause(today)` prend son `today`
+en paramètre parce que le verdict d'abandon est DÉRIVÉ à la lecture, jamais
+stocké (§2). Mais ses deux appelants ne lui donnaient pas la même horloge :
+
+| appelant | horloge passée | ce qu'il sert |
+|---|---|---|
+| `app/routes/health.py` `_freshness()` | `datetime.now(timezone.utc).date()` | `age_days`, `stale`, `slices`, `abandoned_slices` |
+| `app/models/universe.py` `read_snapshot()` | **`date.today()` — la date LOCALE** | « Univers arrêté au… » du screener |
+
+**Conséquence, et elle est servie** : pendant les heures où les deux dates
+civiles diffèrent — toute la plage entre minuit local et minuit UTC, soit une à
+deux heures selon la saison pour un serveur en Europe — une tranche pile sur le
+seuil d'abandon pouvait être **écartée pour `/health` et retenue par le
+screener**, ou l'inverse. Deux réponses pour une même ligne, et aucune des deux
+ne se contredisant à l'écran : il fallait comparer les deux routes au même
+instant pour le voir.
+
+**Ce qui change** : `read_snapshot(session, *, today=None)` compte en UTC par
+défaut, et accepte une date injectée. `_freshness(*, now=None)` fait de même.
+Les deux rejoignent l'idiome déjà en place dans
+`calendar_dates.build_dates(today=…)` et `halal_status.build_payload(today=…)` :
+**l'horloge se lit une fois, chez l'appelant.**
+
+### Comment le défaut a été trouvé, et pourquoi il faut le raconter
+
+Pas par une revue de code : par **sept tests qui ne pouvaient rougir qu'entre
+minuit et 02h00 heure locale**. Ils bâtissaient leurs lignes avec
+`date.today()` quand `_freshness()` comptait en UTC, d'où un âge d'un jour trop
+court (`assert 199 == 200`) mesuré à 00h22 locale, et verts les vingt-deux
+autres heures. La CI, en UTC, ne les a jamais vus rougir.
+
+**Un test qui dépend de l'heure est plus dangereux qu'un test rouge : il
+apprend à ne pas croire le rouge.** Et celui-ci cachait un vrai défaut de
+production, qu'aucune lecture du code n'avait relevé en trois semaines.
+
+### Ce qui garde le correctif
+
+Dans `tests/test_source_resilience.py` :
+
+- **`MAINTENANT = datetime(2026, 3, 1, 23, 30, tzinfo=timezone.utc)`**, instant
+  fixe de tous les scénarios de fraîcheur. Choisi exprès : à cette heure UTC,
+  la date LOCALE d'un poste européen est **déjà le lendemain**. Les deux dates
+  diffèrent donc à n'importe quelle heure de passage — une lecture d'horloge
+  locale réintroduite décale l'âge d'un jour et rougit **tout de suite**, au
+  lieu d'attendre la fenêtre qui avait caché le défaut.
+- un test qui appelle `_freshness(now=…)` **deux fois à un jour d'écart sur la
+  même ligne** et exige 200 puis 201 : si la fonction lisait l'horloge
+  elle-même, les deux appels rendraient le même âge ;
+- un test qui exige que `read_snapshot` suive le `today` qu'on lui donne, en
+  faisant basculer une tranche de part et d'autre du seuil d'abandon ;
+- une garde qui bannit tout appel `.today()` du fichier **en lisant l'arbre
+  syntaxique, pas le texte**. Sa première version, écrite en recherche de
+  chaîne, échouait sur sa propre documentation — et aurait raté un
+  `from datetime import date as d; d.today()`. Chercher un nœud d'appel, c'est
+  chercher ce qui s'exécute.
+
+Instant fixe plutôt que « l'heure UTC lue une fois » : deux lectures d'horloge,
+même toutes deux en UTC, gardent une fenêtre de course de quelques
+millisecondes à minuit.

@@ -1,0 +1,693 @@
+"""OHLCV hebdomadaire et mensuel — hors réseau, fixtures réelles.
+
+Fixtures : `python -m scripts.measure_ohlcv_intervals fixtures` (réponses
+brutes de `yfinance.Ticker.history`, `auto_adjust=True` ET `False`, aux trois
+intervalles `1d`/`1wk`/`1mo`, 2 ans, extraites le 2026-10-04). Mesures :
+`docs/phase0/ohlcv-weekly-monthly.md`. Décision :
+`docs/ohlcv-weekly-monthly.md`.
+
+Cinq choses sont prouvées ici :
+
+1. le défaut « sous-unité » est DANS la fixture hebdomadaire et mensuelle, pas
+   seulement dans la quotidienne — c'était l'hypothèse à vérifier, elle est
+   fausse dans le sens le plus coûteux ;
+2. l'agrégation du quotidien corrigé le corrige, et REPRODUIT les bougies de
+   la source sur une ligne US ;
+3. les lignes qui ne sont pas en sous-unité sortent AU BIT PRÈS de la source,
+   aux trois intervalles ;
+4. la bougie incomplète est NOMMÉE, aux deux bords, sur une horloge injectée ;
+5. aucun chiffre servi par la route ou par l'outil MCP n'échappe au document
+   de mesure.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import pytest
+
+from app.services import ohlcv_intervals as oi
+from app.services import yfinance_service as yfs
+from app.services.ohlcv_intervals import (
+    BUCKET_RULES,
+    TIMEFRAME_TO_INTERVAL,
+    aggregate_records,
+    bucket_end,
+    bucket_start,
+    partial_candles,
+    relative_window_start,
+)
+from app.services.total_return import rebuild_adjusted_records
+from app.services.yfinance_service import YFinanceService
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "ohlcv_intervals"
+
+MEASUREMENT_DOC = "docs/phase0/ohlcv-weekly-monthly.md"
+DECISION_DOC = "docs/ohlcv-weekly-monthly.md"
+PROBE = "scripts/measure_ohlcv_intervals.py"
+
+PENCE = ("RIO_L", "BP_L")
+CONTROLS = ("AAPL", "ISDW_L")
+BUCKETS = tuple(BUCKET_RULES)
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+def _load(name: str) -> dict[str, Any]:
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def _records(block: dict[str, Any]) -> list[dict[str, Any]]:
+    return [dict(zip(block["columns"], row)) for row in block["rows"]]
+
+
+def _series(fixture: dict[str, Any], interval: str, kind: str) -> list[dict[str, Any]]:
+    return _records(fixture["intervals"][interval][kind])
+
+
+def _bits(records: list[dict[str, Any]]) -> str:
+    return json.dumps(records, sort_keys=True, default=str)
+
+
+def _by_bucket(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    return {str(r["Date"])[:10]: r for r in rows}
+
+
+def _total_return(records: list[dict[str, Any]]) -> float:
+    return (float(records[-1]["Close"]) / float(records[0]["Close"]) - 1.0) * 100.0
+
+
+# --- 1. le défaut est dans la fixture, aux trois intervalles -------------------
+
+
+@pytest.mark.parametrize("name", PENCE)
+@pytest.mark.parametrize("interval", BUCKETS)
+def test_the_pence_defect_survives_the_interval(name: str, interval: str):
+    """L'`auto_adjust` de Yahoo est AUSSI faux en hebdo et en mensuel.
+
+    L'hypothèse de départ du lot était que `1wk`/`1mo` passaient simplement
+    sous le plafond MCP. Elle ne disait rien du correctif — et le correctif ne
+    s'appliquait QU'À `1d` (`get_history` : `if not auto_adjust or interval !=
+    "1d"`). Résultat mesuré : la série « dividendes réinvestis » servie en
+    hebdomadaire sur une ligne en pence est le prix NU, à 0,5 point près.
+    """
+    fixture = _load(name)
+    assert fixture["currency"] == "GBp"
+    served = _series(fixture, interval, "adjusted")
+    raw = _series(fixture, interval, "raw")
+    price_only = _total_return(raw)
+    source_adjusted = _total_return(served)
+    corrected = _total_return(
+        aggregate_records(
+            rebuild_adjusted_records(_series(fixture, "1d", "raw")), interval
+        )
+    )
+    # Le coupon n'apporte presque rien à la série de la source…
+    assert abs(source_adjusted - price_only) < 1.5
+    # …alors que reconstruit, il en apporte plusieurs points.
+    assert corrected - price_only > 5.0
+
+
+def test_rio_l_weekly_and_monthly_regain_the_coupons_the_source_loses():
+    """La preuve sur RIO.L, chiffrée, aux deux nouveaux intervalles.
+
+    Mesure de référence du dépôt, 10 ans au 2026-10-04 : la source sert
+    +165,59 % en hebdomadaire là où la série corrigée rend +461,35 %. La
+    fixture ne couvre que 2 ans ; l'écart y est plus petit mais de même signe
+    et de même nature, et c'est lui qu'on verrouille.
+    """
+    fixture = _load("RIO_L")
+    daily_corrected = rebuild_adjusted_records(_series(fixture, "1d", "raw"))
+    for interval in BUCKETS:
+        served = _total_return(_series(fixture, interval, "adjusted"))
+        corrected = _total_return(aggregate_records(daily_corrected, interval))
+        assert corrected > served + 5.0, (interval, served, corrected)
+
+
+# --- 2. l'agrégation reproduit la source --------------------------------------
+
+
+@pytest.mark.parametrize("interval", BUCKETS)
+def test_the_aggregation_reproduces_the_source_bars_on_a_us_line(interval: str):
+    """Sur AAPL, l'agrégat du quotidien EST la bougie que Yahoo sert.
+
+    Mesuré sur 10 ans : **0 seau discordant** sur 522 hebdomadaires et 120
+    mensuels, ouverture, plus haut, plus bas et clôture confondus. C'est ce
+    qui autorise à servir un agrégat : ce n'est pas une reconstruction de la
+    source, c'est sa reproduction.
+    """
+    fixture = _load("AAPL")
+    mine = _by_bucket(aggregate_records(_series(fixture, "1d", "raw"), interval))
+    theirs = _by_bucket(_series(fixture, interval, "raw"))
+    common = sorted(set(mine) & set(theirs))
+    assert len(common) > 20
+    # Le premier et le dernier seau sont tronqués par la fenêtre `2y` : ils
+    # sont exclus, et c'est exactement ce que `partial_candles` nomme.
+    for key in common[1:-1]:
+        for column in ("Open", "High", "Low", "Close", "Volume"):
+            assert float(mine[key][column]) == pytest.approx(
+                float(theirs[key][column]), rel=1e-9
+            ), (interval, key, column)
+
+
+@pytest.mark.parametrize("name", ("RIO_L", "ISDW_L"))
+def test_the_two_yahoo_series_contradict_each_other_on_a_closed_first_day(name: str):
+    """MESURE CONTRAIRE : sur Londres, Yahoo se contredit lui-même.
+
+    Quand le premier jour du seau est férié, l'ouverture hebdomadaire de Yahoo
+    porte un prix qu'AUCUNE séance de son propre quotidien ne porte. Mesuré
+    sur 10 ans : **23 seaux hebdomadaires sur 522 et 4 mensuels sur 120** sur
+    RIO.L, 6 et 1 sur ISDW.L, contre **0** sur AAPL. Exemple nommé :
+    `2026-05-25` (lundi de Pentecôte britannique), ouverture agrégée 7999,0
+    contre 7777,0 servie par Yahoo.
+
+    Ce test ne juge pas laquelle des deux est juste. Il verrouille le fait que
+    l'écart EXISTE et qu'il est localisé sur les seaux ouverts un jour de
+    fermeture — pour qu'il ne soit pas imputé plus tard à l'agrégation.
+    """
+    fixture = _load(name)
+    daily = _series(fixture, "1d", "raw")
+    offenders: list[str] = []
+    for interval in BUCKETS:
+        mine = _by_bucket(aggregate_records(daily, interval))
+        theirs = _by_bucket(_series(fixture, interval, "raw"))
+        for key in sorted(set(mine) & set(theirs))[1:-1]:
+            left, right = float(mine[key]["Open"]), float(theirs[key]["Open"])
+            if right and abs(left - right) / abs(right) > 0.01:
+                offenders.append(key)
+                held = [
+                    str(r["Date"])[:10]
+                    for r in daily
+                    if bucket_start(date.fromisoformat(str(r["Date"])[:10]), interval)
+                    == date.fromisoformat(key)
+                ]
+                # La place était fermée le premier jour du seau.
+                assert held and held[0] != key, (interval, key, held[:1])
+    assert offenders, "la discordance a disparu — ré-extraire les fixtures"
+
+
+@pytest.mark.parametrize("name", PENCE + CONTROLS)
+@pytest.mark.parametrize("interval", BUCKETS)
+def test_the_aggregation_conserves_volume_dividends_and_splits(
+    name: str, interval: str
+):
+    """Rien ne se perd dans le seau : volume sommé, coupons sommés, splits multipliés."""
+    daily = _series(_load(name), "1d", "raw")
+    bars = aggregate_records(daily, interval)
+    assert sum(int(r["Volume"]) for r in bars) == sum(int(r["Volume"]) for r in daily)
+    assert sum(float(r["Dividends"]) for r in bars) == pytest.approx(
+        sum(float(r["Dividends"]) for r in daily), rel=1e-12
+    )
+    product_daily, product_bars = 1.0, 1.0
+    for row in daily:
+        if float(row["Stock Splits"]):
+            product_daily *= float(row["Stock Splits"])
+    for row in bars:
+        if float(row["Stock Splits"]):
+            product_bars *= float(row["Stock Splits"])
+    assert product_bars == pytest.approx(product_daily, rel=1e-12)
+
+
+@pytest.mark.parametrize("name", PENCE + CONTROLS)
+@pytest.mark.parametrize("interval", BUCKETS)
+def test_the_aggregated_records_have_the_exact_shape_of_the_source(
+    name: str, interval: str
+):
+    """Mêmes clés, même ordre, même nombre de bougies que la source."""
+    fixture = _load(name)
+    bars = aggregate_records(_series(fixture, "1d", "raw"), interval)
+    theirs = _series(fixture, interval, "raw")
+    assert [list(r.keys()) for r in bars] == [list(theirs[0].keys())] * len(bars)
+    assert abs(len(bars) - len(theirs)) <= 1
+
+
+def test_the_bucket_of_a_week_is_its_monday_even_when_the_market_was_closed():
+    """Les seaux de Yahoo sont ancrés sur le lundi, férié ou non — mesuré."""
+    bars = _series(_load("AAPL"), "1wk", "raw")
+    for row in bars:
+        day = date.fromisoformat(str(row["Date"])[:10])
+        assert day.weekday() == 0, row["Date"]
+        assert bucket_start(day, "1wk") == day
+        assert bucket_end(day, "1wk") == day.fromordinal(day.toordinal() + 6)
+    monthly = _series(_load("AAPL"), "1mo", "raw")
+    for row in monthly:
+        day = date.fromisoformat(str(row["Date"])[:10])
+        assert day.day == 1, row["Date"]
+        assert bucket_start(day, "1mo") == day
+
+
+def test_an_interval_without_a_bucket_is_refused_by_name():
+    for interval in ("1d", "1h", "3mo", ""):
+        with pytest.raises(ValueError, match="intervalle sans seau"):
+            aggregate_records([], interval)
+        with pytest.raises(ValueError, match="intervalle sans seau"):
+            bucket_start(date(2026, 10, 4), interval)
+
+
+# --- 3. la bougie incomplète est nommée ---------------------------------------
+
+
+def _clock(day: str) -> datetime:
+    return datetime.fromisoformat(f"{day}T12:00:00+00:00")
+
+
+def test_the_month_in_progress_is_named_and_a_closed_month_is_not():
+    """Le cas mesuré : AAPL, bougie `1mo` du `2026-10-01`, 2 séances sur 21."""
+    bars = _series(_load("AAPL"), "1mo", "raw")
+    assert str(bars[-1]["Date"])[:10] == "2026-10-01"
+    block = partial_candles(
+        bars, "1mo", window_start=None, now=_clock("2026-10-04")
+    )
+    assert block["last"]["bucket_start"] == "2026-10-01"
+    assert block["last"]["bucket_end"] == "2026-10-31"
+    assert block["last"]["reason"] == "seau_calendaire_en_cours"
+    # Le même mois, une fois clos, n'est plus nommé.
+    closed = partial_candles(
+        bars, "1mo", window_start=None, now=_clock("2026-11-02")
+    )
+    assert closed["last"] is None
+
+
+def test_the_week_in_progress_is_named_and_the_closed_one_is_not():
+    bars = _series(_load("AAPL"), "1wk", "raw")
+    last = str(bars[-1]["Date"])[:10]
+    assert last == "2026-09-28"
+    # Mercredi 30/09 : le seau du 28/09 court encore.
+    running = partial_candles(bars, "1wk", window_start=None, now=_clock("2026-09-30"))
+    assert running["last"]["bucket_end"] == "2026-10-04"
+    # Lundi 05/10 : il est clos.
+    assert (
+        partial_candles(bars, "1wk", window_start=None, now=_clock("2026-10-05"))["last"]
+        is None
+    )
+
+
+def test_the_first_candle_truncated_by_the_window_is_named():
+    """Le bord gauche mesuré : même bougie, deux contenus.
+
+    Yahoo tronque la première bougie à la borne demandée mais la DATE du lundi
+    de son seau. Mesuré sur AAPL : `2026-08-31` sort avec Open=319,6 sur une
+    fenêtre ouverte le lundi 31/08 et Open=326,87 sur une fenêtre ouverte le
+    mercredi 02/09. Rien ne les distingue dans l'enregistrement.
+    """
+    bars = _series(_load("AAPL"), "1wk", "raw")
+    first = date.fromisoformat(str(bars[0]["Date"])[:10])
+    inside = partial_candles(
+        bars, "1wk", window_start=first + pd.Timedelta(days=2).to_pytimedelta()
+    )
+    assert inside["first"]["reason"] == "seau_ouvert_avant_la_fenetre_demandee"
+    assert inside["first"]["bucket_start"] == first.isoformat()
+    aligned = partial_candles(bars, "1wk", window_start=first)
+    assert aligned["first"] is None
+
+
+def test_an_absolute_depth_says_why_the_left_edge_is_not_measurable():
+    """`max` et `ytd` : pas de borne de gauche, donc un refus NOMMÉ, pas un `False`."""
+    bars = _series(_load("AAPL"), "1wk", "raw")
+    block = partial_candles(bars, "1wk", window_start=None, now=_clock("2026-10-04"))
+    assert block["first"] is None
+    assert "profondeur absolue" in block["first_unavailable_reason"]
+    assert block["bucket"] == BUCKET_RULES["1wk"]
+    assert block["unit"] == "date ISO 8601"
+
+
+def test_an_empty_series_says_so_rather_than_claiming_completeness():
+    block = partial_candles([], "1mo", window_start=None, now=_clock("2026-10-04"))
+    assert block["first_unavailable_reason"] == "serie_vide"
+    assert block["last"] is None
+
+
+def test_the_relative_window_start_follows_the_grammar_yfinance_accepts():
+    """`yfinance` accepte toute profondeur `<N>y` — mesuré : `4y` rend 1 004 séances."""
+    now = _clock("2026-10-04")
+    assert relative_window_start("3y", now=now) == date(2023, 10, 4)
+    assert relative_window_start("4y", now=now) == date(2022, 10, 4)
+    assert relative_window_start("6mo", now=now) == date(2026, 4, 7)
+    assert relative_window_start("5d", now=now) == date(2026, 9, 29)
+    assert relative_window_start("max", now=now) is None
+    assert relative_window_start("ytd", now=now) is None
+
+
+# --- 4. le service ------------------------------------------------------------
+
+
+class _FakeTicker:
+    """`yf.Ticker` rejoué depuis une fixture à trois intervalles."""
+
+    def __init__(self, fixture: dict[str, Any], calls: list) -> None:
+        self._fixture = fixture
+        self._calls = calls
+        self.history_metadata: dict[str, Any] = {}
+
+    def _frame(self, block: dict[str, Any]) -> pd.DataFrame:
+        records = _records(block)
+        index = pd.DatetimeIndex(
+            pd.to_datetime([r["Date"] for r in records], utc=True)
+        ).tz_convert(self._fixture["exchange_timezone"])
+        index.name = "Date"
+        columns = [c for c in block["columns"] if c != "Date"]
+        return pd.DataFrame({c: [r[c] for r in records] for c in columns}, index=index)
+
+    def history(self, period, interval, auto_adjust):
+        self._calls.append((period, interval, auto_adjust))
+        self.history_metadata = {
+            "currency": self._fixture["currency"],
+            "exchangeTimezoneName": self._fixture["exchange_timezone"],
+        }
+        block = self._fixture["intervals"][interval][
+            "adjusted" if auto_adjust else "raw"
+        ]
+        return self._frame(block)
+
+
+class _NoCache:
+    enabled = False
+
+    async def get(self, key):
+        return None
+
+    async def set(self, key, value, ttl):
+        return None
+
+
+def _service(monkeypatch, name: str):
+    fixture = _load(name)
+    calls: list = []
+    monkeypatch.setattr(
+        yfs.yf, "Ticker", lambda symbol, session=None: _FakeTicker(fixture, calls)
+    )
+    service = YFinanceService(cache=_NoCache())
+    return service, fixture, calls
+
+
+def _close(service):
+    close = getattr(service, "close", None)
+    if close is not None:
+        run(close())
+
+
+@pytest.mark.parametrize("name", PENCE)
+@pytest.mark.parametrize("interval", BUCKETS)
+def test_a_pence_line_is_served_aggregated_from_the_corrected_daily(
+    monkeypatch, name: str, interval: str
+):
+    """Deux appels : l'intervalle demandé (pour la devise), puis le QUOTIDIEN brut."""
+    service, fixture, calls = _service(monkeypatch, name)
+    try:
+        rows = run(service.get_history(name, period="2y", interval=interval))
+    finally:
+        _close(service)
+    assert calls == [("2y", interval, True), ("2y", "1d", False)]
+    expected = aggregate_records(
+        rebuild_adjusted_records(_series(fixture, "1d", "raw")), interval
+    )
+    assert _bits(rows) == _bits(expected)
+    assert _bits(rows) != _bits(_series(fixture, interval, "adjusted"))
+
+
+@pytest.mark.parametrize("name", CONTROLS)
+@pytest.mark.parametrize("interval", ("1d",) + BUCKETS)
+def test_a_line_that_is_not_in_a_minor_unit_is_served_bit_for_bit(
+    monkeypatch, name: str, interval: str
+):
+    """Un seul appel, et la série de la source inchangée — la règle ne bouge pas."""
+    service, fixture, calls = _service(monkeypatch, name)
+    try:
+        rows = run(service.get_history(name, period="2y", interval=interval))
+    finally:
+        _close(service)
+    assert calls == [("2y", interval, True)]
+    assert _bits(rows) == _bits(_series(fixture, interval, "adjusted"))
+
+
+@pytest.mark.parametrize("interval", BUCKETS)
+def test_the_raw_series_is_never_aggregated_nor_rebuilt(monkeypatch, interval: str):
+    """`auto_adjust=False` : le prix RÉELLEMENT COTÉ, sans détour."""
+    service, fixture, calls = _service(monkeypatch, "RIO_L")
+    try:
+        rows = run(
+            service.get_history(
+                "RIO.L", period="2y", interval=interval, auto_adjust=False
+            )
+        )
+    finally:
+        _close(service)
+    assert calls == [("2y", interval, False)]
+    assert _bits(rows) == _bits(_series(fixture, interval, "raw"))
+
+
+def test_an_interval_outside_the_three_is_served_untouched(monkeypatch):
+    """`REBUILT_INTERVALS` est la liste CLOSE des intervalles corrigés."""
+    assert oi.REBUILT_INTERVALS == frozenset({"1d", "1wk", "1mo"})
+
+
+def test_the_cache_namespace_separates_the_intervals(monkeypatch):
+    """Deux séries de contenus différents sous une même clé se serviraient l'une
+    pour l'autre selon qui a chauffé le cache en premier."""
+    from app.cache import Cache
+
+    keys: list[str] = []
+
+    class _Recording(_NoCache):
+        enabled = True
+
+        async def set(self, key, value, ttl):
+            keys.append(key)
+
+    fixture = _load("AAPL")
+    calls: list = []
+    monkeypatch.setattr(
+        yfs.yf, "Ticker", lambda symbol, session=None: _FakeTicker(fixture, calls)
+    )
+    service = YFinanceService(cache=_Recording())
+    try:
+        for interval in ("1d",) + BUCKETS:
+            run(service.get_history("AAPL", period="2y", interval=interval))
+    finally:
+        _close(service)
+    version = YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION
+    assert keys == [
+        Cache.build_key("yfinance", f"history_{version}_2y_{iv}", "AAPL")
+        for iv in ("1d",) + BUCKETS
+    ]
+    assert len(set(keys)) == 3
+
+
+# --- 5. la route --------------------------------------------------------------
+
+
+def _client(yfsvc: Any):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from app.exceptions import OutOfCoverageError
+    from app.main import out_of_coverage_handler
+    from app.routes.ticker import router
+
+    app = FastAPI()
+    app.include_router(router)
+    app.add_exception_handler(OutOfCoverageError, out_of_coverage_handler)
+    app.state.fmp = None
+    app.state.edgar = None
+    app.state.yfinance = yfsvc
+    app.state.twelvedata = None
+    return TestClient(app)
+
+
+class _YF:
+    """Service yfinance rejoué depuis la fixture, au niveau `get_history`."""
+
+    def __init__(self, name: str) -> None:
+        self._fixture = _load(name)
+        self.calls: list[tuple[str, str, str]] = []
+
+    async def get_history(self, symbol, period="max", interval="1d", **kwargs):
+        self.calls.append((symbol, period, interval))
+        if interval in BUCKETS and self._fixture["currency"] == "GBp":
+            return aggregate_records(
+                rebuild_adjusted_records(_series(self._fixture, "1d", "raw")), interval
+            )
+        return _series(self._fixture, interval, "adjusted")
+
+
+@pytest.mark.parametrize("timeframe", ("1week", "1month"))
+def test_the_route_serves_the_two_new_timeframes(timeframe: str):
+    yfsvc = _YF("AAPL")
+    body = _client(yfsvc).get(
+        f"/api/v1/ticker/AAPL/ohlcv?timeframe={timeframe}&period=2y"
+    ).json()
+    assert body["source"] == "yfinance"
+    assert body["family"] == "ohlcv"
+    assert body["symbol"] == "AAPL"
+    assert yfsvc.calls == [("AAPL", "2y", TIMEFRAME_TO_INTERVAL[timeframe])]
+    assert len(body["data"]) > 10
+
+
+def test_the_payload_names_the_partial_candle():
+    """La bougie incomplète sort DANS le payload, pas dans une docstring."""
+    body = _client(_YF("AAPL")).get(
+        "/api/v1/ticker/AAPL/ohlcv?timeframe=1month&period=2y"
+    ).json()
+    block = body["partial_candles"]
+    assert block["interval"] == "1mo"
+    assert block["bucket"] == BUCKET_RULES["1mo"]
+    assert block["unit"] == "date ISO 8601"
+    assert set(block) >= {"first", "last", "rule", "as_of"}
+
+
+def test_the_minor_unit_rule_is_named_in_the_payload():
+    """Un agent doit pouvoir lire COMMENT la série a été bâtie."""
+    body = _client(_YF("RIO_L")).get(
+        "/api/v1/ticker/RIO.L/ohlcv?timeframe=1week&period=2y"
+    ).json()
+    assert body["adjustment_rule"]["minor_unit_rule"]
+    assert "sous-unité" in json.dumps(body["adjustment_rule"], ensure_ascii=False)
+
+
+def test_an_unknown_timeframe_is_refused_and_the_refusal_names_the_five():
+    response = _client(_YF("AAPL")).get("/api/v1/ticker/AAPL/ohlcv?timeframe=1wk")
+    assert response.status_code == 400
+    detail = response.json()["detail"]
+    for allowed in ("1day", "1hour", "4hour", "1week", "1month"):
+        assert allowed in detail
+
+
+# --- 6. les compteurs MCP et la règle du chiffre mesuré -----------------------
+
+
+def _mcp_tools():
+    from mcp.server.fastmcp import FastMCP
+
+    from app.mcp_tools_ticker import register
+
+    server = FastMCP("test")
+    register(server)
+    return {t.name: t for t in asyncio.run(server.list_tools())}
+
+
+def test_no_new_mcp_tool_was_added_for_the_weekly_and_monthly_candles():
+    """L'arbitrage, verrouillé : un PARAMÈTRE, pas un outil.
+
+    `timeframe` est l'axe d'intervalle que `ticker_ohlcv` sert déjà (`1day`,
+    `1hour`, `4hour`). Deux noms pour un seul axe coûteraient à chaque agent
+    qui lit la liste, et un 76e outil forcerait quatre compteurs épinglés plus
+    deux sous-compteurs à être rebasés. Le compte mesuré depuis `list_tools()`
+    reste donc celui du socle.
+    """
+    from app.mcp_server import build_server
+
+    assert len(asyncio.run(build_server().list_tools())) == 75
+    assert "ticker_ohlcv" in _mcp_tools()
+    assert "ticker_ohlcv_weekly" not in _mcp_tools()
+
+
+def test_the_tool_description_names_the_two_new_timeframes_and_their_bounds():
+    description = _mcp_tools()["ticker_ohlcv"].description
+    for token in ("1week", "1month", "18 ans", "3 ans"):
+        assert token in description, token
+
+
+def _route_timeframe_description() -> str:
+    """La description servie du `Query` `timeframe`, via l'OpenAPI RÉELLE."""
+    from fastapi import FastAPI
+
+    from app.routes.ticker import router
+
+    app = FastAPI()
+    app.include_router(router)
+    schema = app.openapi()
+    for path, methods in schema["paths"].items():
+        if not path.endswith("/ohlcv"):
+            continue
+        for operation in methods.values():
+            for parameter in operation.get("parameters", []):
+                if parameter["name"] == "timeframe":
+                    return parameter.get("description", "")
+    raise AssertionError("le paramètre `timeframe` n'est plus servi")
+
+
+def _paragraph(text: str, start: str, stop: str) -> str:
+    assert start in text, start
+    assert stop in text, stop
+    return text[text.index(start) : text.index(stop)]
+
+
+#: Un nombre d'octets à la française, tel que ces textes le servent :
+#: « 204 800 octets », « 506 454 octets ». Le séparateur peut être une espace
+#: ordinaire, insécable ou fine insécable.
+FR_BYTES = re.compile(r"\d+(?:[   ]\d{3})*[   ]?octets")
+
+#: Une profondeur en années servie comme une borne : « 17 ans », « 3 ans ».
+FR_YEARS = re.compile(r"\d+(?:[   ]\d{3})*[   ]ans?\b")
+
+
+def test_every_bound_SERVED_has_its_MEASUREMENT():
+    """Tout chiffre servi par ce lot est LITTÉRALEMENT dans le document de mesure.
+
+    Même forme, même intention que
+    `tests/test_dcf.py::test_every_working_capital_figure_SERVED_has_its_MEASUREMENT` :
+    les nombres sont EXTRAITS par expression régulière des textes réellement
+    servis — la description du `Query` par l'OpenAPI, celle de l'outil MCP par
+    `list_tools` — et aucun n'est listé ici. Ajouter « jusqu'à 25 ans » dans
+    une docstring sans l'avoir mesuré casse ce test.
+    """
+    assert (REPO_ROOT / MEASUREMENT_DOC).exists(), MEASUREMENT_DOC
+    assert (REPO_ROOT / DECISION_DOC).exists(), DECISION_DOC
+    assert (REPO_ROOT / PROBE).exists(), PROBE
+    measurement = (REPO_ROOT / MEASUREMENT_DOC).read_text(encoding="utf-8")
+
+    served = {
+        "description de l'outil MCP": _paragraph(
+            _mcp_tools()["ticker_ohlcv"].description,
+            "LES BOUGIES HEBDOMADAIRES ET MENSUELLES",
+            "FIN DU BLOC HEBDO",
+        ),
+        "Query `timeframe` de la route": _route_timeframe_description(),
+        "docstring du module ohlcv_intervals": oi.__doc__,
+    }
+    for where, text in served.items():
+        figures = set(FR_BYTES.findall(text)) | set(FR_YEARS.findall(text))
+        assert figures, f"{where} ne sert plus aucun chiffre — vérifier ce test"
+        for figure in sorted(figures):
+            normalised = figure.replace(" ", " ").replace(" ", " ")
+            assert (
+                figure in measurement
+                or normalised in measurement.replace(" ", " ").replace(
+                    " ", " "
+                )
+            ), (
+                f"« {figure} » est servi dans {where} mais absent de "
+                f"{MEASUREMENT_DOC} : un chiffre servi sans mesure est "
+                "exactement ce que ce dépôt interdit."
+            )
+        assert MEASUREMENT_DOC in text, (
+            f"{where} sert des chiffres sans nommer le document qui les mesure"
+        )
+
+
+def test_the_measurement_document_names_the_probe_that_produces_it():
+    measurement = (REPO_ROOT / MEASUREMENT_DOC).read_text(encoding="utf-8")
+    assert PROBE in measurement
+    assert "python -m scripts.measure_ohlcv_intervals" in measurement
+    # Mode POSITIONNEL : aucune sous-mesure ne se passe par `--mesure`.
+    assert "--mesure" not in measurement
+    probe = (REPO_ROOT / PROBE).read_text(encoding="utf-8")
+    assert '"mesure"' in probe
+    assert "--mesure" not in probe
+
+
+def test_repair_true_is_still_absent_from_the_new_path():
+    """10 échecs sur 10 sous pandas 3. Le lot n'a pas eu besoin de le ressusciter."""
+    source = (REPO_ROOT / "app" / "services" / "ohlcv_intervals.py").read_text(
+        encoding="utf-8"
+    )
+    assert "repair" not in source

@@ -753,7 +753,7 @@ def register(server: FastMCP) -> None:
         """Historique de prix OHLCV.
 
         `period` : `1mo`, `6mo`, `1y`, `5y`, `max`… `timeframe` : `1day`
-        (défaut), `1hour`, `4hour`.
+        (défaut), `1hour`, `4hour`, `1week`, `1month`.
 
         LE DÉFAUT `max` DÉPASSE LE PLAFOND SUR LA PLUPART DES TITRES, et c'est
         assumé. Mesuré le 2026-08-21, en octets servis :
@@ -767,6 +767,49 @@ def register(server: FastMCP) -> None:
         différent ferait rendre à cet outil autre chose que l'endpoint REST
         pour les mêmes arguments, et restreindre la fenêtre par défaut serait
         une troncature déguisée en réglage. Le refus, lui, dit quoi faire.
+
+        LES BOUGIES HEBDOMADAIRES ET MENSUELLES, pour les longues profondeurs.
+        Mesuré le 2026-10-04 sur 9 titres nommés, 7 profondeurs, en octets
+        réellement servis (`docs/phase0/ohlcv-weekly-monthly.md`) :
+
+            timeframe=1day    passe jusqu'à 3 ans   (pire cas 157 426 octets)
+            timeframe=1week   passe jusqu'à 18 ans  (pire cas 196 937 octets)
+            timeframe=1month  passe sur toute la profondeur publiée
+                              (pire cas 151 708 octets, GE, 778 bougies)
+
+        Au-delà, le refus est NOMMÉ (`payload_too_large`) et dit la taille :
+        `1day` sur `4y` sort à 209 510 octets, `1week` sur `20y` à
+        204 919 octets et `1week` sur `max` à 468 959 octets sur AAPL. Il n'y a
+        AUCUNE troncature silencieuse.
+
+        La borne hebdomadaire s'arrête à 18 ans et pas à 20 parce qu'au-delà
+        **le verdict n'est plus déterministe** : trois appels identiques sur
+        ISDW.L à 20 ans rendent 204 919 octets, à 19 ans 204 743, et `max`
+        oscille de 60 octets d'un appel à l'autre. La bougie en cours gagne et
+        perd des chiffres de volume en séance, et cela suffit à franchir le
+        plafond dans un sens ou dans l'autre.
+
+        TROIS RÉSERVES MESURÉES, et aucune n'est un détail :
+
+        1. **La dernière bougie est la période EN COURS.** La source la sert
+           comme une période pleine. Mesuré sur AAPL : la bougie `1month`
+           datée `2026-10-01` portait l'agrégat de 2 séances sur 21, et son
+           volume (102 830 352) ne se recoupe même pas avec la somme des
+           volumes quotidiens (69 551 800). Le bloc `partial_candles` du
+           payload la nomme ; elle n'est jamais retirée en silence.
+        2. **La PREMIÈRE bougie peut être tronquée par la fenêtre.** La source
+           la date du lundi de son seau quoi qu'il arrive : la bougie
+           `2026-08-31` sort avec Open=319,6 sur une fenêtre ouverte ce
+           lundi-là et Open=326,87 sur une fenêtre ouverte le mercredi
+           suivant. `partial_candles.first` la nomme aussi.
+        3. **`1month` n'est PAS plus profond que `1day` partout.** Sur 8 des
+           18 titres mesurés — AAPL, KO, XOM, PG, JNJ, CAT, BA, DIS — le
+           mensuel de Yahoo commence plus tard que son propre quotidien,
+           jusqu'à 8 400 jours plus tard (1985-01-01 contre 1962-01-02). Pour
+           ces titres, `1week` est le seul intervalle qui couvre tout
+           l'historique sous le plafond.
+
+        FIN DU BLOC HEBDO. `1week` et `1month` sont yfinance-seul, sans repli.
 
         `1hour` et `4hour` sont FMP-seul, sans repli : ils rendent
         `source: "none"` et `data: []` quand FMP ne couvre pas le titre.

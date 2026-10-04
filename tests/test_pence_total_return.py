@@ -334,13 +334,43 @@ def test_the_raw_series_is_never_rebuilt(monkeypatch):
     assert cache.keys == [Cache.build_key("yfinance", "history_2y_1d_raw", "RIO.L")]
 
 
-def test_only_the_daily_interval_is_rebuilt(monkeypatch):
+@pytest.mark.parametrize("interval", ["1wk", "1mo"])
+def test_the_second_call_is_always_daily_whatever_the_interval(monkeypatch, interval):
+    """Ce test épinglait une ABSENCE ; il épingle désormais la granularité.
+
+    Dans sa première écriture (2026-09-17) il verrouillait le fait que SEUL
+    `1d` était reconstruit — `get_history` lisait
+    `if not auto_adjust or interval != "1d"`. La raison était juste et elle est
+    mesurée : un facteur reconstruit sur des clôtures hebdomadaires est faux
+    de 1,04 % en mensuel sur RIO.L. Mais la conséquence était de servir le
+    défaut ×100 intact en hebdomadaire — +165,59 % de rendement total au lieu
+    de +461,35 % sur 10 ans (`docs/phase0/ohlcv-weekly-monthly.md` §6.2).
+
+    Le lot « OHLCV hebdomadaire et mensuel » corrige ces deux intervalles en
+    AGRÉGEANT le quotidien corrigé. Ce qui reste à verrouiller, et que ce test
+    verrouille, c'est que le second appel est **toujours quotidien** : c'est
+    la seule granularité où le facteur est celui de la veille.
+
+    Les intervalles hors des trois (`1h`, `5d`…) sortent toujours de la source
+    en un seul appel, cf. `test_an_interval_outside_the_three_keeps_one_call`.
+    """
     service, _, calls, _ = _service(monkeypatch, "RIO_L")
     try:
-        run(service.get_history("RIO.L", period="2y", interval="1wk"))
+        run(service.get_history("RIO.L", period="2y", interval=interval))
     finally:
         _close(service)
-    assert calls == [("2y", "1wk", True)]
+    assert calls == [("2y", interval, True), ("2y", "1d", False)]
+
+
+@pytest.mark.parametrize("interval", ["1h", "5d", "3mo"])
+def test_an_interval_outside_the_three_keeps_one_call(monkeypatch, interval):
+    """`REBUILT_INTERVALS` est la liste CLOSE des intervalles corrigés."""
+    service, _, calls, _ = _service(monkeypatch, "RIO_L")
+    try:
+        run(service.get_history("RIO.L", period="2y", interval=interval))
+    finally:
+        _close(service)
+    assert calls == [("2y", interval, True)]
 
 
 # --- Caches -------------------------------------------------------------------------

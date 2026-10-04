@@ -1,0 +1,318 @@
+"""Bougies hebdomadaires et mensuelles : seaux, agrégation, bougie incomplète.
+
+Mesures : `docs/phase0/ohlcv-weekly-monthly.md`. Décision :
+`docs/ohlcv-weekly-monthly.md`. Sonde : `scripts/measure_ohlcv_intervals.py`.
+
+Ce module existe pour DEUX raisons mesurées, et aucune autre.
+
+## 1. Le défaut « sous-unité » ne traverse pas l'intervalle
+
+`app/services/total_return.py` est le module UNIQUE du correctif des lignes
+cotées en sous-unité (GBp, GBX, ZAc, ILA) : Yahoo y applique le coupon cent
+fois trop faiblement. Jusqu'au 2026-10-04 ce correctif ne s'appliquait QU'À
+l'intervalle `1d`, et sa docstring disait pourquoi — « un facteur reconstruit
+sur des clôtures hebdomadaires ne serait pas celui de la veille ». **C'est
+vrai, et c'est mesuré** : reconstruire directement sur les bougies hebdo rend
++836,88 % au lieu de +825,22 % sur RIO.L en mensuel sur 10 ans, soit 1,2 %
+d'écart relatif maximum par bougie.
+
+Trois corrections ont été mesurées sur RIO.L, 10 ans, 562 bougies
+hebdomadaires et 130 mensuelles (`docs/phase0/ohlcv-weekly-monthly.md` §5) :
+
+- **(a) l'`auto_adjust` de Yahoo à cet intervalle** : +298,55 % contre
+  +788,67 % attendus en hebdomadaire. C'est le défaut ×100, intact.
+- **(b) la bougie brute multipliée par le facteur de fin de seau** : exacte sur
+  la clôture (écart nul sur 562 et 130 bougies) mais fausse de **7,68 %** sur
+  l'ouverture des bougies qui contiennent un détachement — l'ouverture a été
+  cotée AVANT le détachement, pas après.
+- **(c) la reconstruction appliquée aux bougies hebdo** : fausse de 1,2 %.
+
+Aucune des trois ne tient. Celle qui tient est **l'agrégation de la série
+quotidienne DÉJÀ corrigée** : chaque bougie n'y porte que des prix réellement
+cotés, chacun multiplié par le facteur de SA séance. C'est ce que fait
+`aggregate_records`, et c'est le seul chemin que les lignes en sous-unité
+empruntent en hebdomadaire et en mensuel.
+
+**Ce n'est pas une reconstruction de la source, c'est sa reproduction.** Mesuré
+sur les fixtures : la même agrégation appliquée à la série quotidienne BRUTE
+redonne les bougies hebdomadaires et mensuelles brutes de Yahoo, ouverture,
+plus haut, plus bas, clôture et volume — à la précision du flottant sur les
+seaux complets. Le volume hebdomadaire de Yahoo est la somme EXACTE des
+volumes quotidiens (écart nul sur 562 seaux sur 562), et les dividendes comme
+les splits y sont conservés au centième près.
+
+Les lignes qui ne sont PAS en sous-unité continuent de sortir de la source
+INCHANGÉES au bit près, exactement comme en quotidien. La règle du dépôt ne
+bouge pas : on ne corrige que ce qui est mesuré fautif.
+
+## 2. La bougie incomplète doit être NOMMÉE
+
+Yahoo sert le seau calendaire EN COURS comme une période pleine. Mesuré le
+2026-10-04 sur AAPL : la bougie `1mo` datée `2026-10-01` porte O=330.0,
+H=334.54, L=325.81, C=333.69 — l'agrégat des **2 seules séances** d'octobre,
+sur 21 attendues. Rien, dans l'enregistrement servi, ne l'en distingue.
+
+Et le bord GAUCHE est atteint aussi : une fenêtre ouverte en milieu de semaine
+fait servir la première bougie TRONQUÉE mais DATÉE du lundi de son seau. La
+même bougie `2026-08-31` sort avec Open=316.98 sur une fenêtre ouverte le lundi
+et Open=326.87 sur une fenêtre ouverte le mercredi suivant.
+
+`partial_candles` nomme les deux bords. La règle est CALENDAIRE et non
+boursière : un seau est déclaré incomplet tant que sa date de fin n'est pas
+passée. Un samedi, la semaine n'a plus de séance à recevoir mais son seau n'est
+pas clos — la bougie est alors signalée incomplète **par excès**. C'est le sens
+du refus dans ce dépôt : un faux rouge se vérifie, un faux vert se propage.
+"""
+
+from __future__ import annotations
+
+import calendar
+from collections.abc import Mapping, Sequence
+from datetime import date, datetime, timedelta, timezone
+from typing import Any
+
+#: Intervalles servis par ce module, et le nom du seau de chacun. Les clés sont
+#: le vocabulaire yfinance ; la route, elle, sert `1week` / `1month` (cf.
+#: `TIMEFRAME_TO_INTERVAL`).
+BUCKET_RULES: dict[str, str] = {
+    "1wk": "semaine ISO, ouverte le lundi",
+    "1mo": "mois civil",
+}
+
+#: Vocabulaire de la route → vocabulaire yfinance. `timeframe` est l'axe
+#: d'intervalle que `/ohlcv` sert DÉJÀ (`1day`, `1hour`, `4hour`) ; `1week` et
+#: `1month` s'y ajoutent plutôt que d'ouvrir un second axe qui nommerait la
+#: même chose deux fois.
+TIMEFRAME_TO_INTERVAL: dict[str, str] = {
+    "1day": "1d",
+    "1week": "1wk",
+    "1month": "1mo",
+}
+
+#: Intervalles pour lesquels le correctif « sous-unité » est appliqué. `1d` par
+#: le chemin historique (`rebuild_adjusted_records` seul), `1wk` et `1mo` par
+#: l'agrégation de ce même quotidien corrigé.
+REBUILT_INTERVALS: frozenset[str] = frozenset({"1d", *BUCKET_RULES})
+
+#: Colonnes dont l'agrégat est une SOMME. `Capital Gains` n'apparaît que sur les
+#: fonds ; l'omettre la ferait tomber dans le réducteur par défaut (« dernière
+#: valeur du seau »), ce qui perdrait les distributions intermédiaires.
+_SUMMED = ("Volume", "Dividends", "Capital Gains")
+
+#: Le nom de colonne des splits, servi avec une espace par yfinance.
+_SPLITS = "Stock Splits"
+
+
+def bucket_start(day: date, interval: str) -> date:
+    """Premier jour du seau qui contient `day`.
+
+    Lundi de la semaine ISO pour `1wk`, premier du mois civil pour `1mo` —
+    **les ancrages de Yahoo, mesurés** : une semaine dont le lundi est férié
+    reste datée de ce lundi (AAPL, `2026-09-07`, Labor Day).
+    """
+    if interval == "1wk":
+        return day - timedelta(days=day.weekday())
+    if interval == "1mo":
+        return day.replace(day=1)
+    raise ValueError(f"intervalle sans seau : {interval}")
+
+
+def bucket_end(day: date, interval: str) -> date:
+    """Dernier jour du seau qui contient `day`. Dimanche, ou fin de mois."""
+    start = bucket_start(day, interval)
+    if interval == "1wk":
+        return start + timedelta(days=6)
+    return start.replace(day=calendar.monthrange(start.year, start.month)[1])
+
+
+def _row_day(row: Mapping[str, Any]) -> date | None:
+    raw = row.get("Date", row.get("date"))
+    if raw is None:
+        return None
+    try:
+        return date.fromisoformat(str(raw)[:10])
+    except ValueError:
+        return None
+
+
+def _offset_suffix(row: Mapping[str, Any]) -> str:
+    """Le décalage horaire du `Date` d'une ligne, tel que la source le sert.
+
+    Il est RECOPIÉ et non recalculé : le dépôt ne porte pas de table de fuseaux,
+    et reconstruire `+01:00` à partir du nom de place serait une donnée
+    déduite. Le décalage retenu est celui de la PREMIÈRE ligne du seau — pour
+    un seau qui chevauche un changement d'heure, la partie DATE reste juste et
+    c'est elle que tout le dépôt lit.
+    """
+    raw = str(row.get("Date", row.get("date", "")))
+    return raw[19:] if len(raw) > 19 else ""
+
+
+def _finite(value: Any) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number
+
+
+def aggregate_records(
+    rows: Sequence[Mapping[str, Any]], interval: str
+) -> list[dict[str, Any]]:
+    """Séries quotidiennes → bougies hebdomadaires ou mensuelles.
+
+    Ouverture = première du seau, plus haut = maximum, plus bas = minimum,
+    clôture = dernière, volume et dividendes = somme, splits = produit des
+    rapports non nuls. L'ORDRE DES CLÉS de la source est conservé, et toute
+    colonne inconnue prend la dernière valeur du seau plutôt que d'être
+    supprimée : une colonne perdue en silence est une donnée perdue.
+    """
+    if interval not in BUCKET_RULES:
+        raise ValueError(f"intervalle sans seau : {interval}")
+    buckets: dict[date, list[Mapping[str, Any]]] = {}
+    for row in rows:
+        day = _row_day(row)
+        if day is None:
+            continue
+        buckets.setdefault(bucket_start(day, interval), []).append(row)
+
+    out: list[dict[str, Any]] = []
+    for start in sorted(buckets):
+        group = buckets[start]
+        keys = list(group[0].keys())
+        record: dict[str, Any] = {}
+        for key in keys:
+            if key in ("Date", "date"):
+                record[key] = f"{start.isoformat()}T00:00:00{_offset_suffix(group[0])}"
+            elif key == "Open":
+                record[key] = next(
+                    (v for v in (_finite(r.get(key)) for r in group) if v is not None),
+                    group[0].get(key),
+                )
+            elif key == "High":
+                values = [v for v in (_finite(r.get(key)) for r in group) if v is not None]
+                record[key] = max(values) if values else group[-1].get(key)
+            elif key == "Low":
+                values = [v for v in (_finite(r.get(key)) for r in group) if v is not None]
+                record[key] = min(values) if values else group[-1].get(key)
+            elif key == "Close":
+                record[key] = next(
+                    (
+                        v
+                        for v in (_finite(r.get(key)) for r in reversed(group))
+                        if v is not None
+                    ),
+                    group[-1].get(key),
+                )
+            elif key in _SUMMED:
+                total = 0.0
+                for row in group:
+                    value = _finite(row.get(key))
+                    if value is not None:
+                        total += value
+                sample = group[0].get(key)
+                record[key] = int(total) if isinstance(sample, int) else total
+            elif key == _SPLITS:
+                product = 1.0
+                seen = False
+                for row in group:
+                    ratio = _finite(row.get(key))
+                    if ratio:
+                        product *= ratio
+                        seen = True
+                record[key] = product if seen else 0.0
+            else:
+                record[key] = group[-1].get(key)
+        out.append(record)
+    return out
+
+
+def partial_candles(
+    bars: Sequence[Mapping[str, Any]],
+    interval: str,
+    *,
+    window_start: date | None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Nomme les bougies INCOMPLÈTES de la série, aux deux bords.
+
+    `window_start` : premier jour que la fenêtre demandée couvre, quand il est
+    connu. Il l'est pour une profondeur relative (`5y`, `3mo`) ; il ne l'est pas
+    pour `max` ni `ytd`, et le bloc le dit alors au lieu de le deviner.
+
+    L'horloge s'INJECTE (`now`) : un verdict daté qui lit l'heure du système
+    n'est pas testable, et ce dépôt a déjà payé ce piège (PR #145).
+    """
+    clock = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+    block: dict[str, Any] = {
+        "interval": interval,
+        "bucket": BUCKET_RULES.get(interval),
+        "rule": (
+            "un seau est declare incomplet tant que sa date de fin n'est pas "
+            "passee ; la regle est calendaire et non boursiere, donc un samedi "
+            "la bougie de la semaine est signalee incomplete par exces"
+        ),
+        "as_of": clock.isoformat(),
+        "unit": "date ISO 8601",
+        "first": None,
+        "last": None,
+        "first_unavailable_reason": None,
+    }
+    if not bars:
+        block["first_unavailable_reason"] = "serie_vide"
+        return block
+
+    last_day = _row_day(bars[-1])
+    if last_day is not None:
+        end = bucket_end(last_day, interval)
+        if end > clock:
+            block["last"] = {
+                "date": str(bars[-1].get("Date")),
+                "bucket_start": bucket_start(last_day, interval).isoformat(),
+                "bucket_end": end.isoformat(),
+                "reason": "seau_calendaire_en_cours",
+            }
+
+    first_day = _row_day(bars[0])
+    if window_start is None:
+        block["first_unavailable_reason"] = (
+            "profondeur absolue (`max`, `ytd`) : la borne de gauche de la "
+            "fenetre n'est pas connue de ce chemin, donc la troncature de la "
+            "premiere bougie n'est pas mesurable ici"
+        )
+    elif first_day is not None:
+        start = bucket_start(first_day, interval)
+        if start < window_start:
+            block["first"] = {
+                "date": str(bars[0].get("Date")),
+                "bucket_start": start.isoformat(),
+                "window_start": window_start.isoformat(),
+                "reason": "seau_ouvert_avant_la_fenetre_demandee",
+            }
+    return block
+
+
+def relative_window_start(period: str, *, now: datetime | None = None) -> date | None:
+    """Premier jour couvert par une profondeur RELATIVE. `None` sinon.
+
+    `yfinance` accepte toute profondeur de la forme `<N>d`, `<N>mo` ou `<N>y`
+    — mesuré : `3y` rend 753 seances et `4y` 1 004, alors qu'aucune des deux
+    n'est dans son propre menu. La même grammaire est relue ici pour savoir
+    OÙ la fenêtre commence ; `max` et `ytd` n'en ont pas, et rendent `None`.
+    """
+    clock = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+    text = period.strip().lower()
+    for suffix, days in (("mo", 30), ("y", 365), ("d", 1)):
+        if not text.endswith(suffix):
+            continue
+        head = text[: -len(suffix)]
+        if not head.isdigit():
+            return None
+        count = int(head)
+        if suffix == "y":
+            try:
+                return clock.replace(year=clock.year - count)
+            except ValueError:  # 29 fevrier
+                return clock.replace(year=clock.year - count, day=28)
+        return clock - timedelta(days=count * days)
+    return None

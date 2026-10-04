@@ -52,6 +52,12 @@ from app.services import (
     valuation,
 )
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
+from app.services.ohlcv_intervals import (
+    TIMEFRAME_TO_INTERVAL,
+    partial_candles,
+    relative_window_start,
+)
+from app.services.total_return import adjustment_rule_block
 from app.services.edgar import EDGARService
 from app.services.finra import FinraService
 from app.services.fmp import FMPService
@@ -314,7 +320,23 @@ async def get_ohlcv(
     symbol: str,
     request: Request,
     period: str = Query("max"),
-    timeframe: str = Query("1day", description="Bougie : 1day, 1hour, 4hour"),
+    timeframe: str = Query(
+        "1day",
+        description=(
+            "Bougie : 1day, 1hour, 4hour, 1week, 1month. `1week` et `1month` "
+            "existent pour la PROFONDEUR : sous le plafond de transport MCP de "
+            "204 800 octets, le quotidien ne passe que jusqu'à 3 ans, "
+            "l'hebdomadaire jusqu'à 18 ans et le mensuel jusqu'au bout de ce "
+            "que Yahoo publie (pire cas mesuré 151 708 octets, GE, 778 "
+            "bougies). Deux réserves MESURÉES, et elles ne sont pas des "
+            "détails : (1) la dernière bougie est la période EN COURS, servie "
+            "comme une période pleine par la source — le bloc "
+            "`partial_candles` la nomme ; (2) sur 8 des 18 titres mesurés, "
+            "dont AAPL, KO et XOM, le mensuel de Yahoo commence PLUS TARD que "
+            "son propre quotidien, jusqu'à 8 400 jours plus tard. Mesures : "
+            "docs/phase0/ohlcv-weekly-monthly.md."
+        ),
+    ),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Historique de prix OHLCV.
@@ -323,6 +345,14 @@ async def get_ohlcv(
     - `1day` (défaut) : bougies daily, FMP + fallback yfinance.
     - `1hour` / `4hour` : bougies intraday, FMP `/stable/historical-chart/...` uniquement.
       Pas de fallback yfinance ; renvoie `data: []` si FMP ne couvre pas le ticker.
+    - `1week` / `1month` : bougies hebdomadaires et mensuelles, yfinance seul.
+      Aucun repli : FMP ne sert plus cette famille (`AUDIT_DATA.md` §1.4) et son
+      `historical-chart` n'a pas de granularité au-delà de la journée.
+
+    Ces deux-là portent DEUX blocs que `1day` n'a pas, et ils ne sont pas
+    décoratifs : `partial_candles` nomme les bougies incomplètes aux deux
+    bords, `adjustment_rule` dit comment la série « dividendes réinvestis » a
+    été bâtie. Décision : `docs/ohlcv-weekly-monthly.md`.
 
     Sur le chemin intraday, `source` vaut `"fmp"` **uniquement si FMP a rendu
     de la donnée**, et `"none"` sinon. Il était posé avant le `try` et
@@ -331,14 +361,46 @@ async def get_ohlcv(
     `{"source":"fmp","data":[]}` pendant que `/health?deep=true` rendait
     `fmp {"ok": false}`.
     """
-    if timeframe not in ("1day", "1hour", "4hour"):
+    if timeframe not in ("1day", "1hour", "4hour", "1week", "1month"):
         raise HTTPException(
             status_code=400,
-            detail=f"Invalid timeframe: {timeframe}. Use 1day, 1hour, or 4hour.",
+            detail=(
+                f"Invalid timeframe: {timeframe}. "
+                "Use 1day, 1hour, 4hour, 1week, or 1month."
+            ),
         )
 
     fmp, _, yfsvc = services
     symbol_u = symbol.upper()
+
+    if timeframe in ("1week", "1month"):
+        # Branche AJOUTÉE, yfinance seul. Elle ne passe pas par `_route` : le
+        # plan de routing de la famille `ohlcv` déclare trois sources, et
+        # laisser la chaîne tenter FMP sur une granularité qu'il ne sert pas
+        # rendrait un `source` menteur — le défaut même que
+        # `tests/test_source_never_lies.py` verrouille.
+        interval = TIMEFRAME_TO_INTERVAL[timeframe]
+        try:
+            data = await yfsvc.get_history(symbol_u, period=period, interval=interval)
+        except TickerNotFoundError:
+            raise HTTPException(404, f"Ticker {symbol_u} introuvable")
+        except (SourceUnavailableError, RateLimitError) as e:
+            logger.warning(
+                "yfinance %s indisponible pour %s : %s", interval, symbol_u, e
+            )
+            raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+        return {
+            "source": "yfinance",
+            "data": data,
+            "symbol": symbol_u,
+            "family": "ohlcv",
+            "partial_candles": partial_candles(
+                data,
+                interval,
+                window_start=relative_window_start(period),
+            ),
+            "adjustment_rule": adjustment_rule_block(),
+        }
 
     if timeframe == "1day":
         twelvedata = getattr(request.app.state, "twelvedata", None)

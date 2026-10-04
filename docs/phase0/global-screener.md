@@ -538,6 +538,12 @@ portent `netdebtebitda.lasttwelvemonths`.
 **Totaux hors États-Unis** : `total` = **113 607**, `avec_CA` = **43 556**,
 `avec dette nette/EBITDA` = **40 305**.
 
+Un écart de cette table à garder sous la main, parce que c'est lui que la
+route sert dans `criteria_coverage` : sur `JPX`, **3 433** des **3 834** lignes
+du périmètre portent la dette nette/EBITDA. **401** ne la portent donc PAS, et
+une borne de levier les écarte sans qu'aucune de leurs valeurs ne soit fausse.
+Les banques sont les premières concernées (cf. §5.4).
+
 Trois places gonflent leur `total` sans gonfler leur couverture — MIL
 (29 979 pour 1 018), TAI (17 936 pour 1 118), VIE (7 836 pour 1 081). Ce sont
 des codes de place qui rangent aussi des certificats et des lignes
@@ -666,3 +672,98 @@ d'allers-retours. C'est ce coût que le cache amortit, à
 publication des comptes, pas la séance : aucune valeur de critère n'est servie
 (§6) et les seuls prix de la réponse sont ceux de la cotation, déjà retardés de
 quinze minutes par la source.
+
+## 13. Le poids d'une réponse, et pourquoi l'outil MCP borne plus bas que la route
+
+Le relais MCP du dépôt refuse — il ne tronque pas — toute réponse au-dessus de
+**204 800** octets (`PAYLOAD_LIMIT_BYTES`, 200 Ko). Le plafond se mesure sur
+les octets SERVIS, avant désérialisation, donc exactement ce que cette mesure
+pèse.
+
+Première série, tri par capitalisation décroissante, les lignes les mieux
+remplies :
+
+| place | `limit` | lignes | octets | octets/ligne |
+| --- | --- | --- | --- | --- |
+| LSE | 250 | 250 | 170 541 | 682 |
+| PAR | 250 | 250 | 167 019 | 668 |
+| NSI | 250 | 250 | 165 007 | 660 |
+| JPX | 250 | 250 | 163 926 | 656 |
+| LSE | 150 | 150 | 101 583 | 677 |
+| LSE | 100 | 100 | 67 934 | 679 |
+
+À ce régime, `limit=250` passe. **Et c'est le piège** : ce tri sert les lignes
+les plus GARNIES, donc les plus légères en raisons d'indisponibilité. Dix-huit
+combinaisons de place et de tri ont été pesées ; **sept dépassent le plafond** :
+
+| place / tri | lignes | octets | octets/ligne | raisons servies | verdict |
+| --- | --- | --- | --- | --- | --- |
+| MIL / prix croissant | 250 | **254 436** | 1 018 | 2 000 | **dépasse** |
+| TAI / symbole croissant | 250 | **253 596** | 1 014 | 2 000 | **dépasse** |
+| MIL / symbole décroissant | 250 | **250 961** | 1 004 | 1 920 | **dépasse** |
+| KOE / symbole croissant | 250 | **233 993** | 936 | 1 426 | **dépasse** |
+| VIE / symbole croissant | 250 | **220 468** | 882 | 1 229 | **dépasse** |
+| JNB / symbole croissant | 250 | **215 635** | 863 | 1 048 | **dépasse** |
+| SAO / symbole croissant | 250 | **211 738** | 847 | 1 035 | **dépasse** |
+| BSE / capitalisation croissante | 250 | 204 431 | 818 | 892 | 99,8 % |
+| LSE / symbole croissant | 250 | 201 080 | 804 | 920 | 98,2 % |
+| HKG / capitalisation croissante | 250 | 200 544 | 802 | 801 | 97,9 % |
+| SET / symbole croissant | 250 | 191 206 | 765 | 587 | sous le plafond |
+| MIL / symbole croissant | 250 | 176 991 | 708 | 394 | sous le plafond |
+| JPX / symbole croissant | 250 | 172 327 | 689 | 256 | sous le plafond |
+
+La cause est NOMMÉE et elle est le prix de la doctrine : **un champ absent
+coûte plus cher qu'un champ rempli.** Une ligne sans cotation exploitable
+porte jusqu'à **8** entrées dans `unavailable_reasons`, chacune un nom de champ
+plus un nom de raison. C'est voulu — `0.0` serait moins lourd et faux — mais ça
+change le dimensionnement.
+
+Le pire cas, mesuré par pas sur `MIL` trié par prix croissant :
+
+| `limit` | octets | part du plafond |
+| --- | --- | --- |
+| 250 | 254 436 | **124,2 %** |
+| 200 | 203 780 | **99,5 %** |
+| 180 | 183 551 | 89,6 % |
+| 160 | 163 302 | 79,7 % |
+| **150** | **153 183** | **74,8 %** |
+| 140 | 143 055 | 69,9 % |
+| 120 | 122 799 | 60,0 % |
+| 100 | 102 541 | 50,1 % |
+
+Et la ligne la plus lourde rencontrée, seule : **1 091** octets
+(`WEXE26.MI`, 8 raisons d'indisponibilité ; `TAI` plafonne à 1 074).
+
+**D'où la borne de l'outil MCP : `limit` de 1 à 150, défaut 50.** Ce n'est pas
+le plus grand `limit` qui passe — c'est le plus grand qui passe *même si
+chaque ligne était la plus lourde jamais mesurée* :
+150 × 1 091 = **163 650** octets, soit **79,9 %** du plafond. À 200, la même
+arithmétique donne 218 200 octets, au-dessus du plafond, et la mesure réelle
+tient à 99,5 % — un demi-pour-cent de marge n'est pas une marge.
+
+La route HTTP garde son `limit` à **250** : elle n'a pas ce plafond, et le
+borner priverait le front d'une page pleine. Les deux bornes diffèrent donc, et
+la description de l'outil MCP le dit — un agent qui lirait 250 sur la route et
+recevrait un refus à 250 par l'outil n'aurait aucun moyen de comprendre.
+
+### 13 bis. L'outil MCP appelé pour de vrai, à travers le relais
+
+Mesures prises en appelant `build_server().call_tool(...)` sur l'application
+réelle, donc à travers `relay_get` et son plafond :
+
+| appel | octets du payload MCP |
+| --- | --- |
+| `screener_global(exchange="PAR", net_debt_to_ebitda_max=3, roe_min=10, limit=2)` | **3 456** |
+| `screener_global(exchange="MIL", sort="price", order="asc", limit=150)` — le pire cas | **163 002**, soit **79,6 %** du plafond |
+| `screener_global(exchange="BER", limit=5)` — place morte | **251**, `http_status: 422`, raison nommée |
+| `screener_global(sector="Energy", limit=5)` — sans périmètre | **204**, `http_status: 422` |
+| `screener_global_options()` | **12 043** |
+
+Le pire cas réel à `limit=150` (163 002) tombe juste sous la borne
+arithmétique du §13 (150 × 1 091 = 163 650), ce qui confirme la borne plutôt
+que de la contredire. Les deux refus en 422 traversent le relais avec leur
+`detail` intact : ils ne sont ni traduits en prose, ni réduits à un booléen
+d'erreur.
+
+Le schéma d'entrée de l'outil porte **28** paramètres, et son `limit` déclare
+`minimum: 1`, `maximum: 150`, `default: 50`.

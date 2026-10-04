@@ -242,14 +242,41 @@ dit laquelle des deux il borne.
   heure borne le coût d'un balayage de places (une requête de comptage par
   critère appliqué, plus une de page) sans servir une liste de la veille.
 
-## 5. Ce que ce lot ne livre PAS
+## 5. Les deux outils MCP, et pourquoi DEUX
 
-1. **Aucun outil MCP.** Le compteur est à 75, épinglé par plusieurs tests, et
-   un autre chantier le détient. Un `screener_global` serait le bon ajout et il
-   est nommé ici plutôt que glissé : il ne peut pas être un paramètre de
-   l'outil `screener` existant, pour la raison même du §1 — deux référentiels
-   sous un seul nom.
-2. **Aucune correspondance `mic` ↔ code de place Yahoo.** Elle n'est pas
+Ajoutés dans `app/mcp_tools_data.py`, à côté de `screener` et
+`screener_options` dont ils sont les jumeaux mondiaux — **pas** dans
+`app/mcp_tools_ticker.py` : le compteur PAR MODULE du dépôt existe pour
+attraper une répartition fausse derrière un total juste, et un outil de
+screener rangé dans la famille ticker en serait une.
+
+- **`screener_global`** — la présélection. Son `limit` s'arrête à **150** là
+  où la route HTTP va à **250**, parce qu'une page de 250 lignes pèse jusqu'à
+  **254 436** octets et que le relais refuse au-dessus de **204 800**. Les
+  deux bornes diffèrent donc, et la description le dit : un agent qui lirait
+  250 sur la route et recevrait un refus à 250 par l'outil n'aurait aucun
+  moyen de comprendre.
+- **`screener_global_options`** — le vocabulaire, et surtout les **valeurs
+  MORTES**. C'est ce second outil qui justifie d'en faire deux : sans lui, un
+  agent n'a aucun moyen de distinguer « cette place n'existe pas » de « cette
+  place rend zéro en silence », puisque la route refuse les valeurs mortes en
+  422 **en renvoyant vers `/options`** — une adresse qu'il ne peut pas
+  atteindre sans outil.
+
+**Ni l'un ni l'autre n'est un paramètre de l'outil `screener` existant.** Un
+commutateur `source=` ferait lire à l'agent une description qui promet à la
+fois le pays du siège et le niveau de cotation, donc aucun des deux : c'est la
+règle « un outil par route » de ce module, et c'est ce que `metrics_source`
+empêche côté payload. Un test vérifie que l'outil `screener` n'a gagné ni
+commutateur de source ni vocabulaire Yahoo.
+
+Les trois refus du §3 sont **dans la description**, pas seulement dans le
+payload : un agent décide d'appeler sur sa seule lecture. Un test les y
+épingle, lus depuis `list_tools()` et non depuis la docstring.
+
+## 6. Ce que ce lot ne livre PAS
+
+1. **Aucune correspondance `mic` ↔ code de place Yahoo.** Elle n'est pas
    mesurée, donc elle n'existe pas.
 3. **Aucune borne monétaire**, cf. §3.
 4. **Aucune conversion de devise.**

@@ -939,6 +939,23 @@ def _openapi_descriptions() -> dict[str, str]:
     return out
 
 
+def _mcp_descriptions() -> dict[str, str]:
+    """Les descriptions des deux outils MCP, telles que `list_tools()` les rend.
+
+    Pas une relecture des docstrings : l'objet que l'agent reçoit. C'est la
+    forme de `_mcp_dcf_description` de `tests/test_dcf.py`, et elle compte
+    parce qu'une description d'outil est lue par un modèle qui décide d'appeler
+    ou non — donc un chiffre faux y pèse plus lourd qu'ailleurs.
+    """
+    from app.mcp_server import build_server
+
+    tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
+    return {
+        "description MCP de %s" % name: tools[name].description
+        for name in ("screener_global", "screener_global_options")
+    }
+
+
 def test_every_figure_SERVED_by_the_global_screener_has_its_MEASUREMENT():
     """Tout nombre servi est LITTÉRALEMENT dans le document de mesure.
 
@@ -964,7 +981,12 @@ def test_every_figure_SERVED_by_the_global_screener_has_its_MEASUREMENT():
             REPO_ROOT / DECISION_DOC
         ).read_text(encoding="utf-8"),
         **_openapi_descriptions(),
+        **_mcp_descriptions(),
     }
+    # Les deux textes SERVIS que l'agent lit sont bien dans le balayage : sans
+    # ça, ce test se contenterait de l'OpenAPI et laisserait passer un chiffre
+    # faux là où il coûte le plus cher.
+    assert "description MCP de screener_global" in served
 
     for where, text in served.items():
         for figure in sorted(_figures(text)):
@@ -1004,15 +1026,106 @@ def test_the_probe_is_POSITIONAL_and_offers_every_measured_mode():
         assert '"%s":' % mode in source, mode
 
 
-def test_the_mcp_tool_count_is_UNTOUCHED_by_this_lot():
-    """Aucun outil MCP neuf : un autre chantier détient le compteur.
+def test_the_two_mcp_tools_exist_and_live_in_the_DATA_module():
+    """Le compteur, mesuré depuis `list_tools()` — jamais par un grep.
 
-    Le test ne compte pas les outils (`tests/test_mcp_socle.py` le fait depuis
-    `list_tools`, et un `grep` donnerait un chiffre faux) : il vérifie que ce
-    lot n'a touché à aucun module MCP.
+    `grep -c "@server.tool"` sur `app/mcp_tools_*.py` rend un chiffre faux :
+    il manque `health`, déclaré dans `app/mcp_server.py`. Le compteur se lit
+    donc où l'agent le lit.
+
+    Et les deux outils vivent dans le module DATA, à côté de `screener` et
+    `screener_options`, pas dans le module ticker. Le compteur PAR MODULE est
+    ce qui attrape une répartition fausse derrière un total juste — c'est lui
+    qui a rattrapé un oubli du dépôt par le passé.
     """
-    for name in ("app/mcp_server.py", "app/mcp_tools_data.py",
-                 "app/mcp_tools_ticker.py"):
-        source = (REPO_ROOT / name).read_text(encoding="utf-8")
-        assert "screener_global" not in source, name
-        assert "yahoo_global_screener" not in source, name
+    from app.mcp_server import build_server
+
+    names = [t.name for t in asyncio.run(build_server().list_tools())]
+    assert "screener_global" in names
+    assert "screener_global_options" in names
+    assert len(names) == len(set(names)), "deux outils portent le même nom"
+
+    data = (REPO_ROOT / "app" / "mcp_tools_data.py").read_text(encoding="utf-8")
+    assert "async def screener_global(" in data
+    assert "async def screener_global_options(" in data
+    # Le module ticker n'est PAS touché : un autre chantier y travaille.
+    ticker = (REPO_ROOT / "app" / "mcp_tools_ticker.py").read_text(encoding="utf-8")
+    assert "screener_global" not in ticker
+    # Et la règle de ces trois modules, qui casse le démarrage si on l'oublie.
+    # Lue LIGNE PAR LIGNE : le module parle de cet import dans un commentaire,
+    # et chercher la sous-chaîne y trouverait sa propre mise en garde.
+    assert not any(
+        line.strip() == "from __future__ import annotations"
+        for line in data.splitlines()
+    )
+
+
+def test_the_mcp_tool_is_SEPARATE_from_the_existing_screener_tool():
+    """Deux référentiels ne passent pas sous un seul nom d'outil.
+
+    Un commutateur `source=` sur l'outil `screener` existant ferait que
+    l'agent lirait une description promettant à la fois le pays du siège et le
+    niveau de cotation, donc aucun des deux. C'est la raison même de la règle
+    « un outil par route » de ce module, et c'est ce que `metrics_source`
+    empêche côté payload.
+    """
+    from app.mcp_server import build_server
+
+    tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
+    assert "screener" in tools and "screener_global" in tools
+    schema = tools["screener"].inputSchema["properties"]
+    # L'outil existant n'a gagné NI commutateur de source NI vocabulaire Yahoo.
+    for forbidden in ("source", "referential", "region"):
+        assert forbidden not in schema, forbidden
+
+
+def test_the_mcp_description_carries_the_three_REFUSALS_an_agent_must_read():
+    """Un agent décide d'appeler sur la seule lecture de la description.
+
+    Les trois refus doivent donc y être, pas seulement dans le payload : sinon
+    il appelle en espérant une colonne de dette nette/EBITDA, ou pose une
+    borne de capitalisation, et ne comprend le refus qu'après coup.
+    """
+    description = _mcp_descriptions()["description MCP de screener_global"]
+    # 1. Les critères sont des FILTRES, jamais des colonnes.
+    assert "FILTRES" in description
+    assert "AUCUNE VALEUR DE CRITÈRE N'EST RENDUE" in description
+    assert "criterion_values_served" in description
+    # 2. Aucune borne monétaire, et la mesure qui l'impose.
+    assert "AUCUNE BORNE MONÉTAIRE" in description
+    assert "33 826 197 733 376" in description
+    # 3. Le référentiel, et le fait que les comptes ne se comparent pas.
+    # `list_tools()` DÉSINDENTE la docstring : comparer avec l'indentation du
+    # source ne vérifierait rien de ce que l'agent lit réellement.
+    assert "NIVEAU DE" in description and "COTATION" in description
+    assert "ne se comparent pas" in description
+    assert "metrics_source: yahoo_screener_quote" in description
+    # Et la borne de page, qui diffère de celle de la route HTTP.
+    assert "150" in description and "250" in description
+    # Zéro verdict.
+    assert "AUCUN VERDICT" in description
+
+
+def test_the_mcp_limit_is_bounded_BELOW_the_http_route_by_MEASURE():
+    """Mesuré : une page de 250 lignes pèse jusqu'à 254 436 octets, soit
+    124,2 % du plafond de relais — le refus serait systématique sur les places
+    dont les lignes portent peu de cotation.
+
+    La borne de 150 n'est pas le plus grand `limit` qui passe : c'est le plus
+    grand qui passe MÊME SI chaque ligne était la plus lourde jamais mesurée
+    (1 091 octets), soit 163 650 octets pour un plafond de 204 800.
+    """
+    from app.mcp_server import PAYLOAD_LIMIT_BYTES, build_server
+
+    tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
+    limit = tools["screener_global"].inputSchema["properties"]["limit"]
+    assert limit["maximum"] == 150
+    assert limit["minimum"] == 1
+    assert limit["default"] == 50
+    # La route HTTP, elle, garde 250 : les deux bornes diffèrent exprès.
+    assert svc.PAGE_SIZE_MAX == 250
+    assert limit["maximum"] < svc.PAGE_SIZE_MAX
+    # Et l'arithmétique du pire cas tient, plafond du dépôt à l'appui.
+    assert PAYLOAD_LIMIT_BYTES == 204800
+    assert limit["maximum"] * 1091 == 163650 < PAYLOAD_LIMIT_BYTES
+    assert 200 * 1091 > PAYLOAD_LIMIT_BYTES

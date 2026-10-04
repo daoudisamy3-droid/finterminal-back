@@ -184,7 +184,7 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 75  # 1 + 36 + 38
+    assert len(names) == 77  # 1 + 36 + 40
     assert "health" in names
     assert len([n for n in names if n.startswith("ticker_")]) == 36
 

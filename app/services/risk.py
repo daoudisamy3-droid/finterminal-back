@@ -143,7 +143,7 @@ logger = logging.getLogger(__name__)
 # portefeuille déjà chaud servirait un payload SANS le nouveau bloc jusqu'à
 # expiration, et le front le lirait comme une absence de mesure. C'est
 # exactement le défaut des PR #18/#19.
-PORTFOLIO_SHAPE_VERSION = "v7"
+PORTFOLIO_SHAPE_VERSION = "v8"
 # v1 → v2 : même correctif que le portefeuille — une ligne en pence avait une
 # volatilité bâtie sur un `Adj Close` faux d'un facteur 100 sur ses coupons —
 # plus `params.dividend_adjustment`. Une version par payload, chacune bumpée

@@ -99,11 +99,22 @@ from app.services.risk_metrics import (
     metric,
     ols,
 )
+from app.services import mirr as mirr_module
 from app.services.xirr import DAY_COUNT_CONVENTION, HORIZON_WARNING_BELOW_DAYS
 
 # Payload non caché (reconstruit à chaque appel, comme `/history` et
 # `/benchmark`) : version DOCUMENTAIRE, elle n'entre dans aucune clé.
-PERFORMANCE_SHAPE_VERSION = "v1"
+#
+# v2 : bloc `mirr_*` dans `money_weighted`, plus `terminal_value_eur` et
+# `xirr_first_cash_flow` recopiés de `/summary`. Forme additive — aucun champ
+# retiré, aucun champ changé de sens.
+#
+# ET UN NUMÉRO DE FORME N'EST PAS UN COMPTEUR LOCAL À UNE BRANCHE : le 04/10,
+# `DCF_SHAPE_VERSION` est passé en `v2` par DEUX branches en parallèle, git a
+# AUTO-FUSIONNÉ la ligne de valeur et n'a signalé que le désaccord des
+# commentaires. Avant de bumper, relire la valeur sur `main`, pas dans sa
+# propre branche.
+PERFORMANCE_SHAPE_VERSION = "v2"
 
 ESTR_SERIES = "EST.B.EU000A2X2A25.WT"
 ESTR_DAY_COUNT = "ACT/360"
@@ -152,6 +163,20 @@ ASSUMPTIONS: tuple[str, ...] = (
     "moyenne(r_p − rf) × 252 / β.",
     "Drawdown mesuré à partir de la clôture de la première séance, sur "
     "l'indice de richesse du TWR — jamais sur la courbe de valeur.",
+    "MIRR : taux de financement ET taux de réinvestissement posés à l'€STR "
+    "moyen de la fenêtre, celui que `risk_free.mean_annual_pct` sert dans ce "
+    "même payload. Deux hypothèses distinctes qui prennent la même valeur pour "
+    "deux raisons mesurées : les achats sont financés par de la trésorerie en "
+    "euros (aucun emprunt, aucun levier dans le modèle de transactions), et "
+    "les produits de vente et dividendes ne sont PAS replacés "
+    "automatiquement — ils dorment en liquidités sur le compte. Les deux taux "
+    "sont surchargeables par requête, et le taux servi reste dans la réponse. "
+    "Mesures : docs/phase0/portfolio-mirr.md.",
+    "MIRR et XIRR lisent les MÊMES flux (`typed_portfolio_cash_flows`), la "
+    "MÊME valeur terminale et la MÊME date de valorisation, toutes relues de "
+    "/portfolio/summary et jamais redérivées ici. Quand les deux taux posés "
+    "valent le XIRR, le MIRR vaut le XIRR : l'écart des deux mesures est donc "
+    "la distance entre les taux déclarés et le taux interne, et rien d'autre.",
 )
 
 
@@ -454,6 +479,89 @@ def benchmark_eur_levels(
     return levels, carried, reference, reference_day
 
 
+def money_weighted_with_mirr(
+    money_weighted: Mapping[str, Any] | None,
+    flows: Sequence[tuple[date, float, str]],
+    risk_free: Mapping[str, Any],
+    *,
+    finance_override: float | None = None,
+    reinvestment_override: float | None = None,
+) -> dict[str, Any] | None:
+    """`money_weighted` enrichi du bloc `mirr_*`. Fonction pure.
+
+    **Les flux ne sont PAS redérivés, et la valeur terminale non plus.** Les
+    flux arrivent de `typed_portfolio_cash_flows`, le même appel qui alimente
+    le TWR et le XIRR ; la valeur terminale et la date de valorisation sont
+    relues dans `money_weighted`, que `/summary` a remplies. Une seconde
+    lecture de l'un des trois divergerait un jour sans crier — c'est
+    exactement ce que l'écart de 7,8e-6 € entre la valeur de `/summary` et le
+    dernier point de `/history` rendrait indétectable.
+
+    **Le taux posé est celui que `risk_free.mean_annual_pct` SERT**, jamais
+    une seconde moyenne calculée ici : deux moyennes d'€STR dans un même
+    payload seraient deux hypothèses sous un seul nom.
+    """
+    if not money_weighted:
+        return None
+    block = dict(money_weighted)
+    raw_valuation = block.get("xirr_valuation_date")
+    terminal = block.get("terminal_value_eur")
+    mean_pct = risk_free.get("mean_annual_pct")
+    reference = None if mean_pct is None else mean_pct / 100.0
+
+    if not raw_valuation or terminal is None:
+        # Sans date de valorisation ou sans valeur terminale, le dernier flux
+        # du calcul pondéré par l'argent est inconnu. Le MIRR ne le fabrique
+        # pas : il se refuse, et la raison dit lequel des deux manque.
+        reason = (
+            mirr_module.REASON_MONEY_WEIGHTED_UNAVAILABLE
+            if not raw_valuation
+            else mirr_module.REASON_NO_VALUATION
+        )
+        block.update(
+            {
+                "mirr": None,
+                "mirr_unavailable_reason": reason,
+                "mirr_window_days": None,
+                "mirr_first_cash_flow": None,
+                "mirr_cash_flows": 0,
+                "mirr_valuation_date": raw_valuation,
+                "mirr_day_count": None,
+                "mirr_annualized": True,
+                "mirr_horizon_warning": None,
+                "mirr_horizon_warning_below_days": HORIZON_WARNING_BELOW_DAYS,
+                "mirr_finance_rate": None,
+                "mirr_reinvestment_rate": None,
+                "mirr_vs_xirr_pp": None,
+            }
+        )
+        return block
+
+    valuation = date.fromisoformat(str(raw_valuation))
+    # La valeur terminale est le DERNIER flux du calcul, exactement comme
+    # `/summary` la pose avant d'appeler le XIRR.
+    amounts = [(when, amount) for when, amount, _ in flows]
+    amounts.append((valuation, float(terminal)))
+
+    finance = reference if finance_override is None else finance_override
+    reinvestment = reference if reinvestment_override is None else reinvestment_override
+    block.update(
+        mirr_module.build_payload(
+            amounts,
+            valuation_date=valuation,
+            finance_rate=finance,
+            reinvestment_rate=reinvestment,
+            finance_rate_overridden=finance_override is not None,
+            reinvestment_rate_overridden=reinvestment_override is not None,
+            reference_rate=reference,
+            reference_first_date=risk_free.get("first_date"),
+            reference_last_date=risk_free.get("last_date"),
+            xirr=block.get("xirr"),
+        )
+    )
+    return block
+
+
 def build_performance(
     points: Sequence[Mapping[str, Any]],
     flows: Sequence[tuple[date, float, str]],
@@ -464,6 +572,8 @@ def build_performance(
     benchmark: Mapping[str, str],
     estr: Sequence[tuple[date, float]] | None,
     money_weighted: Mapping[str, Any] | None = None,
+    mirr_finance_rate: float | None = None,
+    mirr_reinvestment_rate: float | None = None,
 ) -> dict[str, Any]:
     """Payload complet de `/portfolio/performance`. Fonction pure."""
     window = [p for p in points if p.get("date") and date.fromisoformat(p["date"]) <= as_of]
@@ -508,6 +618,17 @@ def build_performance(
         "money_weighted": dict(money_weighted) if money_weighted else None,
         "assumptions": list(ASSUMPTIONS),
     }
+    # Les chemins de REFUS portent eux aussi le bloc `mirr_*` : sans moyenne
+    # d'€STR servie, il sort `null` avec sa raison nommée. Un refus qui perd
+    # des champs obligerait l'appelant à tester leur présence avant leur
+    # valeur, et c'est précisément ce que la structure toujours servie évite.
+    base["money_weighted"] = money_weighted_with_mirr(
+        money_weighted,
+        flows,
+        base["risk_free"],
+        finance_override=mirr_finance_rate,
+        reinvestment_override=mirr_reinvestment_rate,
+    )
 
     if not window:
         return {**base, "unavailable_reason": REASON_NO_VALUATION}
@@ -613,6 +734,16 @@ def build_performance(
     return {
         **base,
         "unavailable_reason": None,
+        # Recalculé avec le `risk_free` DÉFINITIF : c'est ici seulement que la
+        # moyenne d'€STR de la fenêtre existe, et le MIRR doit poser le taux
+        # que le payload sert, pas un autre.
+        "money_weighted": money_weighted_with_mirr(
+            money_weighted,
+            flows,
+            risk_free,
+            finance_override=mirr_finance_rate,
+            reinvestment_override=mirr_reinvestment_rate,
+        ),
         "coverage": {
             "first_session": first.isoformat(),
             "last_session": last.isoformat(),

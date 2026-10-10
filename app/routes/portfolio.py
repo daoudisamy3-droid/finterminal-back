@@ -28,6 +28,7 @@ from app.db.database import get_db
 from app.db.models import PortfolioSettings, Transaction
 from app.exceptions import ImportAbortedError, SourceUnavailableError
 from app.services import dividend_calendar
+from app.services import mirr
 from app.services.fx import FXService
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
@@ -973,6 +974,25 @@ async def get_performance(
     request: Request,
     db: AsyncSession = Depends(get_db),
     service: PortfolioService = Depends(get_portfolio_service),
+    mirr_finance_rate: float | None = Query(
+        None, ge=mirr.RATE_MIN, le=mirr.RATE_MAX,
+        description=(
+            "Taux de FINANCEMENT du MIRR imposé, en FRACTION (0.03 = 3 %). "
+            "Il escompte les flux NÉGATIFS (les achats). Sans lui, le taux "
+            "posé est l'€STR moyen de la fenêtre, celui que `risk_free` sert "
+            "dans la même réponse — et sa provenance reste servie dans les "
+            "deux cas."
+        ),
+    ),
+    mirr_reinvestment_rate: float | None = Query(
+        None, ge=mirr.RATE_MIN, le=mirr.RATE_MAX,
+        description=(
+            "Taux de RÉINVESTISSEMENT du MIRR imposé, en FRACTION. Il porte "
+            "les flux POSITIFS (ventes, dividendes, valeur terminale) jusqu'à "
+            "la date de valorisation. Hypothèse DISTINCTE de celle du "
+            "financement, même quand les deux prennent la même valeur."
+        ),
+    ),
 ) -> dict[str, Any]:
     """Performance HORS FLUX (TWR) et mesures de risque, contre ISDW.L.
 
@@ -980,6 +1000,18 @@ async def get_performance(
     mêmes flux dans l'ETF » est un rendement pondéré par l'ARGENT (XIRR),
     celle-ci pondère par le TEMPS. Les mêler ferait dire deux choses à un
     même payload.
+
+    **TROIS mesures de rendement, et elles ne se réconcilient pas.** `twr`
+    pondère par le TEMPS ; `money_weighted` porte les deux mesures pondérées
+    par l'ARGENT — le `xirr` recopié de `/summary`, et le `mirr` calculé sur
+    les MÊMES flux et la MÊME valeur terminale, sous deux taux DÉCLARÉS
+    (financement et réinvestissement). Aucune des trois ne classe les autres.
+
+    Le MIRR pose ce que le XIRR suppose. Quand les deux taux valent le XIRR,
+    le MIRR vaut le XIRR : l'écart servi dans `mirr_vs_xirr_pp` mesure la
+    distance entre les taux posés et le taux interne du portefeuille, et rien
+    d'autre. Les deux taux sont surchargeables et leur source est servie.
+    Mesures : `docs/phase0/portfolio-mirr.md`.
 
     **Les rendements sont corrigés des flux du jour** : la courbe de
     `/history` inclut les versements (+316 % mesurés au 2026-09-16), et des
@@ -995,7 +1027,10 @@ async def get_performance(
     `/history` et `/benchmark`. Payload non caché, reconstruit à chaque appel.
     """
     return await service.get_portfolio_performance(
-        db, getattr(request.app.state, "ecb", None)
+        db,
+        getattr(request.app.state, "ecb", None),
+        mirr_finance_rate=mirr_finance_rate,
+        mirr_reinvestment_rate=mirr_reinvestment_rate,
     )
 
 

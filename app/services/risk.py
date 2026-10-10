@@ -912,8 +912,16 @@ def _risk_contribution_block(
             )
         by_quote_ticker[quote] = entry
 
-    recomposed = float(contribution.sum())
-    gap = recomposed - daily
+    # TOUT EN POINTS DE POURCENTAGE, et l'écart est la différence LITTÉRALE des
+    # deux champs servis à côté. Ce n'est pas cosmétique : calculé en fractions
+    # puis multiplié par 100, l'écart sortait à −3,47e-16 là où la différence
+    # des deux champs servis vaut −2,22e-16. Un lecteur qui refait la
+    # soustraction à la calculette doit retomber sur le chiffre servi, sinon le
+    # champ de contrôle a besoin d'être contrôlé à son tour.
+    recomposed_pct = float(contribution.sum()) * 100
+    served_pct = daily * 100
+    gap_pct = recomposed_pct - served_pct
+    gap_relative = gap_pct / served_pct
     share_sum_pct = float(share.sum()) * 100
     return {
         "method": RISK_CONTRIBUTION_METHOD,
@@ -922,15 +930,15 @@ def _risk_contribution_block(
         "by_ticker": by_ticker,
         "by_quote_ticker": by_quote_ticker,
         "recomposition": {
-            "sum_contribution_daily_pct": recomposed * 100,
-            "served_volatility_daily_pct": daily * 100,
+            "sum_contribution_daily_pct": recomposed_pct,
+            "served_volatility_daily_pct": served_pct,
             # En POINT DE POURCENTAGE quotidien, la même unité que les deux
             # champs du dessus — un écart servi dans une autre unité que les
             # grandeurs qu'il sépare ne se vérifie pas à la calculette.
-            "gap_daily_pct": gap * 100,
-            "gap_relative": gap / daily,
+            "gap_daily_pct": gap_pct,
+            "gap_relative": gap_relative,
             "tolerance_relative": RECOMPOSITION_TOLERANCE_RELATIVE,
-            "within_tolerance": abs(gap / daily)
+            "within_tolerance": abs(gap_relative)
             <= RECOMPOSITION_TOLERANCE_RELATIVE,
             "sum_percent_of_total": share_sum_pct,
             "sum_percent_of_total_gap": share_sum_pct - 100.0,

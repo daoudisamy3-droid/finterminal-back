@@ -116,11 +116,24 @@ et `Σ part_i = 100 %` n'est exact que trois fois sur six. **Épingler l'égalit
 exacte aurait rougi une fois sur deux.** D'où `gap_daily_pct`, `gap_relative`,
 `sum_percent_of_total_gap`, et une tolérance servie avec son verdict booléen.
 
+**Et pas seulement une fois sur deux : une fois sur deux MACHINES.** La CI a
+mesuré que le dernier bit n'est pas portable — même code, mêmes données,
+`numpy==2.5.2` épinglé des deux côtés, et cinq valeurs qui changent entre
+Windows et Linux (§8 des mesures). La demande initiale du chantier
+(« `Σ_i PCTR_i = 1` exactement ») est donc fausse comme propriété, et aucune
+tolérance ne la rendrait vraie : c'est la tolérance qu'il faut servir.
+
 `RECOMPOSITION_TOLERANCE_RELATIVE = 1e-12`, **mesurée** : le pire écart observé
 vaut 2,50e-16 (~4 000 fois moins, de quoi absorber un changement de numpy ou de
 BLAS), et la tolérance reste treize ordres de grandeur sous la seule erreur de
 méthode qu'elle doit attraper — le mélange des fenêtres, qui déplace la
 recomposition de 1,439 %.
+
+**L'écart servi est la différence LITTÉRALE des deux champs voisins**, et ce
+point a été corrigé en cours de route parce qu'il était faux : calculé en
+fractions puis multiplié par 100, `gap_daily_pct` rendait −3,47e-16 là où la
+soustraction des deux champs servis donne −2,22e-16. Un champ de contrôle qui
+ne se refait pas à la calculette a besoin d'être contrôlé à son tour.
 
 ## D5. Les σ viennent de la DIAGONALE DU BLOC, jamais des lignes
 
@@ -156,12 +169,20 @@ pas toujours bruyamment** : mesuré, `np.linalg.inv` lève `Singular matrix` sur
 la matrice 3×3 des fixtures en base dollar et **ne lève pas** sur la même
 dégénérescence en base euro, où il rend un inverse dont `inv @ cov − I` dépasse
 0,06 ; sur les six lignes de production il ne lève pas non plus et l'erreur
-atteint 1,18. Un `try/except` autour de `inv` serait donc un faux vert. Le
-rang, lui, tombe dans tous les cas.
+atteint 1,18.
 
-La plus petite valeur propre est **négative** dans trois cas mesurés sur
-quatre. Elle est servie telle quelle : la borner à zéro masquerait exactement
-ce qu'on mesure.
+**Et la CI a mesuré plus fort : il lève ou non pour le MÊME bloc selon la
+machine** (§8 des mesures). Une variante qui inverserait échouerait donc
+bruyamment sur un poste et silencieusement sur un autre, pour le même
+portefeuille. Un `try/except LinAlgError` est un faux vert ; le rang, lui,
+tombe dans tous les cas et sur toutes les machines.
+
+La plus petite valeur propre est du **bruit autour de zéro, de signe
+arbitraire** — mesurée à +1,96e-19 sur un poste et −2,58e-35 sur l'autre pour
+le même bloc. Elle est servie telle quelle : la borner à zéro masquerait
+exactement ce qu'on mesure. Ce qui dit la dégénérescence est le **rapport** à
+la plus grande, mesuré de 1e-32 à 8,5e-17, là où un bloc de rang plein rend
+0,374.
 
 **Ce que ça ouvre et ce que ça ferme.** Un bêta de ligne contre le
 portefeuille et un risk parity sont hors de portée tant que la matrice est de

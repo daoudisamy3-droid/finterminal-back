@@ -63,6 +63,37 @@ PROBE = "scripts/measure_risk_contribution.py"
 # tickers du portefeuille pointent sur une seule cotation.
 QUOTE_BY_TICKER = {"EOG": "EOG", "AIXA": "AIXA.DE", "AIXA.DE": "AIXA.DE"}
 
+# L'epsilon machine du float64. Il sert de BORNE là où une valeur exacte ne
+# peut pas être épinglée — et ce n'est pas de la prudence, c'est une mesure :
+# la CI du 2026-10-10 a fait rougir CINQ assertions de ce fichier qui passaient
+# sur le poste, à `numpy==2.5.2` épinglé des deux côtés. Le LAPACK du wheel
+# diffère entre Windows et Linux, et **le dernier bit d'une décomposition de
+# matrice singulière n'est pas portable**. Détail et table dans
+# `docs/phase0/portfolio-risk-contribution.md`, §8.
+#
+# Le dépôt avait déjà payé exactement ça : `docs/benchmark-isdw-composition.md`
+# §6 mesure des poids sectoriels qui somment à `1.000000004` et conclut qu'« un
+# invariant écrit sur l'égalité exacte aurait échoué sur la vraie donnée ».
+# D'où `WEIGHT_SUM_TOLERANCE = 1e-6` là-bas, 250 fois l'écart mesuré.
+#
+# **AUCUNE borne ci-dessous n'a été élargie jusqu'à ce que ça passe.** Chacune
+# a deux justifications : un majorant STRUCTUREL de l'erreur d'arrondi de
+# l'opération concernée, et le pire écart RÉELLEMENT mesuré, qui lui est
+# inférieur. La table est au §8 du document de mesure.
+_EPSILON = np.finfo(float).eps
+
+# Sommer `n` flottants accumule au pire ~`n · eps` d'erreur relative. Les blocs
+# mesurés ont 2, 3 et 6 lignes, donc 6 eps au pire ; borné au-dessus à la
+# puissance de deux suivante. Pire écart mesuré : 1,13 eps (bloc `portfolio` de
+# production, `gap_relative` = −2,504946e-16).
+_SUM_BOUND = 8 * _EPSILON
+
+# `ρ_ij = cov_ij / (√cov_ii · √cov_jj)` : deux racines et une division, donc au
+# pire 3 eps. Pire écart mesuré à 1 : 1,00 eps (la CI rend 0,9999999999999998
+# là où le poste rend 1.0 exactement). Même borne pour la fusion de deux
+# colonnes identiques, un ratio de sommes : pire écart mesuré 0,88 eps.
+_RATIO_BOUND = 4 * _EPSILON
+
 
 def _load(name: str) -> dict[str, Any]:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
@@ -218,52 +249,74 @@ def test_the_contributions_RECOMPOSE_the_served_volatility(base: str):
 
 
 def test_the_recomposition_gap_is_SERVED_and_not_promised():
-    """L'écart n'est PAS exactement nul, et c'est pour ça qu'il est un champ.
+    """L'écart n'est pas toujours nul, et **AUCUN test ne peut épingler lequel**.
 
     Mesuré sur six blocs réels (deux en production le 2026-10-10, quatre sur
-    ces fixtures) : trois ont un écart exactement nul et trois un écart d'un
-    dernier bit. Épingler l'égalité exacte aurait donc rougi une fois sur
-    deux, selon l'ordre de sommation que numpy choisit. On sert l'écart.
+    ces fixtures) : trois écarts exactement nuls, trois d'un dernier bit. Puis
+    la CI a mesuré plus fort — **le dernier bit n'est pas reproductible d'une
+    machine à l'autre**, à numpy épinglé identique (`numpy==2.5.2`). Trois
+    valeurs épinglées ici ont rougi sur Linux après être passées sur Windows,
+    et c'est le LAPACK du wheel qui change, pas le code.
+
+    Ce test épingle donc l'INTENTION, qui tient sur toute plateforme : l'écart
+    est SERVI, il est la différence littérale entre les deux champs voisins, et
+    il tient dans quelques derniers bits. Quelle valeur il prend exactement est
+    une mesure, elle vit dans `docs/phase0/portfolio-risk-contribution.md`.
     """
     two_lines = covariance_block(
         _usd_returns(), {"EOG": 0.6, "AIXA": 0.4}, ["EOG", "AIXA"], QUOTE_BY_TICKER
     )["risk_contribution"]["recomposition"]
     three_lines = _block()["risk_contribution"]["recomposition"]
 
-    assert two_lines["gap_relative"] == pytest.approx(-1.878116795059058e-16, abs=1e-24)
-    assert two_lines["gap_relative"] != 0.0
-    assert three_lines["gap_relative"] == 0.0
-    # Les deux passent la tolérance, et la tolérance est la MÊME.
-    assert two_lines["within_tolerance"] is three_lines["within_tolerance"] is True
-    assert (
-        two_lines["tolerance_relative"]
-        == three_lines["tolerance_relative"]
-        == RECOMPOSITION_TOLERANCE_RELATIVE
-    )
+    for recomposition in (two_lines, three_lines):
+        # L'écart est la DIFFÉRENCE LITTÉRALE des deux champs servis à côté :
+        # un lecteur le refait à la calculette, sans arrondi intermédiaire.
+        assert recomposition["gap_daily_pct"] == (
+            recomposition["sum_contribution_daily_pct"]
+            - recomposition["served_volatility_daily_pct"]
+        )
+        assert recomposition["gap_relative"] == (
+            recomposition["gap_daily_pct"]
+            / recomposition["served_volatility_daily_pct"]
+        )
+        # Quelques derniers bits, jamais plus — c'est ça qui est vrai partout.
+        assert abs(recomposition["gap_relative"]) <= _SUM_BOUND
+        assert recomposition["within_tolerance"] is True
+        assert recomposition["tolerance_relative"] == (
+            RECOMPOSITION_TOLERANCE_RELATIVE
+        )
 
 
-def test_the_sum_of_the_shares_is_NOT_exactly_one_hundred_and_says_so():
+def test_the_sum_of_the_shares_is_NOT_promised_to_be_exactly_one_hundred():
     """`Σ_i part_i = 1` est une identité en réels, une CHANCE en flottant.
 
-    Mesuré : 100,0 exactement sur le bloc dollar de ces fixtures,
-    99,99999999999999 sur le bloc euro — même code, même composition, deux
-    bases. Servir l'écart est la seule façon de ne pas affirmer une exactitude
-    qui dépend de l'ordre de sommation.
-    """
-    usd = _block("usd")["risk_contribution"]["recomposition"]
-    eur = _block("eur")["risk_contribution"]["recomposition"]
+    Le cadrage du chantier demandait « `Σ_i PCTR_i = 1` exactement ». C'est
+    mesurablement faux comme PROPRIÉTÉ : 100,0 exactement sur trois des six
+    blocs mesurés, 99,99999999999999 sur les trois autres, sans régularité de
+    base ni de composition. **Et la CI a montré que même le résultat par bloc
+    n'est pas reproductible** : le bloc euro de ces fixtures rend
+    99,99999999999999 sur Windows et 100,0 sur Linux, à numpy épinglé
+    identique.
 
-    assert usd["sum_percent_of_total"] == 100.0
-    assert usd["sum_percent_of_total_gap"] == 0.0
-    assert eur["sum_percent_of_total"] == 99.99999999999999
-    assert eur["sum_percent_of_total_gap"] == pytest.approx(
-        -1.4210854715202004e-14, abs=1e-20
-    )
-    # Et l'écart servi est bien la différence à 100, pas une autre grandeur.
-    for recomposition in (usd, eur):
-        assert recomposition["sum_percent_of_total_gap"] == (
-            recomposition["sum_percent_of_total"] - 100.0
-        )
+    Donc aucune valeur n'est épinglée : ce qui est vérifié est que l'écart est
+    SERVI, qu'il est la différence littérale à 100, et qu'il tient dans
+    quelques derniers bits.
+    """
+    for base in ("usd", "eur"):
+        recomposition = _block(base)["risk_contribution"]["recomposition"]
+        total = recomposition["sum_percent_of_total"]
+        gap = recomposition["sum_percent_of_total_gap"]
+        assert gap == total - 100.0, base
+        # Même borne, portée à l'échelle du champ : il est en POINTS de
+        # pourcentage, donc l'erreur relative se lit sur 100. Pire écart
+        # mesuré : −1,421085e-14, soit 0,64 eps relatif.
+        assert abs(gap) <= 100.0 * _SUM_BOUND, base
+        # Et la somme servie est bien celle des parts servies, pas un 100
+        # posé : si le champ était écrit en dur, l'égalité tomberait.
+        lines = _block(base)["risk_contribution"]["by_ticker"].values()
+        assert total == pytest.approx(
+            sum(r["percent_of_total"] for r in lines), abs=1e-12
+        ), base
 
 
 # ---------------------------------------------------------------------------
@@ -339,45 +392,82 @@ def test_two_lines_on_the_same_quote_ticker_make_the_matrix_SINGULAR():
     assert conditioning["rank"] == 2
     assert conditioning["full_rank"] is False
     assert conditioning["degraded_reason"] is None
-    # La corrélation des deux lignes du même sous-jacent vaut 1 — au flottant
-    # près, et le « près » est mesuré : exactement 1.0 en base dollar,
-    # 0,9999999999999998 en base euro. Ce n'est PAS la diagonale (que le
-    # module pose à 1.0 exprès), c'est un terme hors diagonale, donc une
-    # mesure brute.
+    # La corrélation des deux lignes du même sous-jacent vaut 1 AU FLOTTANT
+    # PRÈS, et le « près » n'est pas épinglable : mesuré 1.0 exactement sur
+    # Windows et 0,9999999999999998 sur Linux, pour la MÊME base dollar et le
+    # MÊME `numpy==2.5.2`. Ce n'est PAS la diagonale — celle-là, le module la
+    # pose à 1.0 exprès depuis la v2 — c'est un terme hors diagonale, donc une
+    # mesure brute, donc soumise au LAPACK de la plateforme.
     left, right = block["tickers"].index("AIXA"), block["tickers"].index("AIXA.DE")
-    assert block["correlation"][left][right] == 1.0
-    assert _block("eur")["correlation"][left][right] == 0.9999999999999998
-    # Et aucune contribution n'est `null` pour autant.
+    for base in ("usd", "eur"):
+        correlation = _block(base)["correlation"][left][right]
+        assert abs(correlation - 1.0) <= _RATIO_BOUND, base
+        # Et la diagonale, elle, est posée : l'égalité y est stricte.
+        assert _block(base)["correlation"][left][left] == 1.0, base
+    # Aucune contribution n'est `null` pour autant : Euler n'inverse rien.
     for row in block["risk_contribution"]["by_ticker"].values():
         assert row["degraded_reason"] is None
         assert row["percent_of_total"] is not None
 
 
-def test_the_smallest_eigenvalue_can_be_NEGATIVE_and_is_served_as_measured():
+def test_the_smallest_eigenvalue_is_served_RAW_sign_included():
     """Une covariance de rang incomplet n'est pas semi-définie positive en
-    flottant, et borner le signe masquerait la dégénérescence qu'on mesure."""
-    assert _block("usd")["risk_contribution"]["conditioning"][
-        "smallest_eigenvalue"
-    ] == pytest.approx(1.9574820459263198e-19, abs=1e-30)
-    negative = _block("eur")["risk_contribution"]["conditioning"][
-        "smallest_eigenvalue"
-    ]
-    assert negative == pytest.approx(-1.8398995016696046e-20, abs=1e-30)
-    assert negative < 0
+    flottant, et borner le signe masquerait la dégénérescence qu'on mesure.
+
+    La VALEUR n'est pas épinglable — mesurée à +1,96e-19 sur Windows et
+    −2,58e-35 sur Linux pour le même bloc, le même code et le même numpy. Ce
+    qui est épinglé est l'INTENTION : le champ servi est exactement ce que
+    numpy rend, sans écrêtage ni valeur absolue, et la direction dégénérée se
+    voit dans le rapport à la plus grande valeur propre.
+    """
+    for base in ("usd", "eur"):
+        conditioning = _block(base)["risk_contribution"]["conditioning"]
+        # La direction dégénérée : la plus petite valeur propre est nulle à la
+        # précision machine devant la plus grande. Son SIGNE n'est pas
+        # contraint — c'est tout le propos.
+        assert conditioning["largest_eigenvalue"] > 0, base
+        # 1e-12 sur le RAPPORT, et la borne est mesurée des deux côtés :
+        # rapports observés 8,5e-17 (fixtures USD), 1e-32 (fixtures USD sur
+        # Linux) et 2,6e-19 (production USD) — tous au moins quatre ordres de
+        # grandeur sous la borne ; et la plus petite valeur propre NON
+        # dégénérée d'un bloc de rang plein vaut 0,37 fois la plus grande
+        # (mesuré, bloc à deux lignes), donc douze ordres AU-DESSUS. Aucune
+        # valeur de bruit ne passe pour une vraie valeur propre, et l'inverse
+        # non plus.
+        assert abs(conditioning["smallest_eigenvalue"]) < (
+            conditioning["largest_eigenvalue"] * 1e-12
+        ), base
+        assert isinstance(conditioning["smallest_eigenvalue"], float), base
+
+    # SERVI TEL QUEL — aucun `max(0.0, …)`, aucun `abs()`. Vérifié sur le
+    # helper, avec une matrice dont on contrôle les valeurs propres : si un
+    # écrêtage était ajouté, l'égalité tomberait sur la branche négative.
+    negative = np.array([[1.0, 1.0], [1.0, 1.0 - 2 ** -52]], dtype=float)
+    eigenvalues = np.linalg.eigvalsh(negative)
+    assert eigenvalues[0] < 0, "la matrice témoin doit porter une valeur propre < 0"
+    served = risk_module._conditioning_block(negative, 2)
+    assert served["smallest_eigenvalue"] == float(eigenvalues[0])
+    assert served["largest_eigenvalue"] == float(eigenvalues[-1])
+    assert served["smallest_eigenvalue"] < 0
 
 
 def test_np_linalg_inv_is_NOT_a_reliable_detector_of_this_degeneracy():
     """La mesure qui justifie de servir le RANG plutôt qu'un `try/except`.
 
-    Même dégénérescence, même taille de matrice, deux bases de devise :
-    `np.linalg.inv` lève `Singular matrix` sur le bloc dollar et ne lève PAS
-    sur le bloc euro, où il rend un inverse dont `inv @ cov − I` dépasse
-    0,06. Mesuré en production le 2026-10-10 sur les six lignes réelles, il ne
-    lève pas non plus et l'erreur atteint 1,18.
+    **`np.linalg.inv` échoue de deux façons sur la même dégénérescence, et
+    laquelle n'est pas prévisible.** Mesuré sur la matrice 3×3 des fixtures :
+    il lève `Singular matrix` en base dollar sur Windows, et ne lève PAS sur
+    Linux pour cette même base — à `numpy==2.5.2` épinglé des deux côtés. En
+    base euro il ne lève nulle part et rend un inverse dont `inv @ cov − I`
+    atteint 0,06 ; sur les six lignes de production, 1,18.
 
     Autrement dit : une variante qui inverserait la matrice échouerait
-    BRUYAMMENT une fois sur deux et SILENCIEUSEMENT l'autre. Le rang, lui,
-    tombe à 2 sur 3 dans les deux cas.
+    BRUYAMMENT sur une machine et SILENCIEUSEMENT sur une autre, pour le même
+    portefeuille. Un `try/except LinAlgError` serait donc un faux vert.
+
+    Ce test épingle la seule chose vraie partout : **ou bien `inv` lève, ou
+    bien son résultat est manifestement faux** — jamais un inverse utilisable
+    — et le RANG, lui, tombe dans tous les cas.
     """
 
     def covariance_of(base: str) -> np.ndarray:
@@ -387,16 +477,28 @@ def test_np_linalg_inv_is_NOT_a_reliable_detector_of_this_degeneracy():
         )
         return np.array(block["correlation"], dtype=float) * np.outer(sigma, sigma)
 
-    with pytest.raises(np.linalg.LinAlgError):
-        np.linalg.inv(covariance_of("usd"))
-
-    euro = covariance_of("eur")
-    inverse = np.linalg.inv(euro)  # NE lève pas
-    error = float(np.abs(inverse @ euro - np.eye(3)).max())
-    assert error > 0.06
-
+    outcomes: set[str] = set()
     for base in ("usd", "eur"):
-        assert _block(base)["risk_contribution"]["conditioning"]["rank"] == 2
+        covariance = covariance_of(base)
+        try:
+            inverse = np.linalg.inv(covariance)
+        except np.linalg.LinAlgError:
+            outcomes.add("raises")
+            continue
+        error = float(np.abs(inverse @ covariance - np.eye(3)).max())
+        # Borne mesurée des deux côtés : un inverse CORRECT rend 2,84e-19 et
+        # 2,22e-16 (les deux blocs de rang plein des fixtures), un inverse de
+        # matrice singulière rend 0,0615 et 1,18. 1e-6 est dix ordres de
+        # grandeur au-dessus du premier et cinq sous le second — il ne peut
+        # confondre ni l'un avec l'autre.
+        assert error > 1e-6, (base, error)
+        outcomes.add("silently_wrong")
+
+    assert outcomes, "aucune des deux bases n'a été évaluée"
+    assert outcomes <= {"raises", "silently_wrong"}
+    # Le rang, lui, est le même partout.
+    for base in ("usd", "eur"):
+        assert _block(base)["risk_contribution"]["conditioning"]["rank"] == 2, base
 
 
 def test_merging_two_identical_columns_moves_NOTHING():
@@ -411,20 +513,27 @@ def test_merging_two_identical_columns_moves_NOTHING():
         _usd_returns(), {"EOG": 0.5, "AIXA": 0.5}, ["EOG", "AIXA"], QUOTE_BY_TICKER
     )
 
-    # La volatilité du bloc est identique AU BIT.
-    assert three["volatility"]["daily_pct"] == merged["volatility"]["daily_pct"]
-    assert three["volatility"]["annualized_pct"] == merged["volatility"]["annualized_pct"]
+    # La volatilité du bloc ne bouge pas : identique au dernier bit près.
+    # L'égalité STRICTE a été mesurée sur les deux plateformes, mais elle n'est
+    # pas épinglée — le dernier bit de ce dépôt n'est pas portable (cf.
+    # `test_np_linalg_inv_is_NOT_a_reliable_detector_of_this_degeneracy`).
+    assert three["volatility"]["daily_pct"] == pytest.approx(
+        merged["volatility"]["daily_pct"], rel=_RATIO_BOUND
+    )
+    assert three["volatility"]["annualized_pct"] == pytest.approx(
+        merged["volatility"]["annualized_pct"], rel=_RATIO_BOUND
+    )
 
     group = three["risk_contribution"]["by_quote_ticker"]["AIXA.DE"]
     line = merged["risk_contribution"]["by_ticker"]["AIXA"]
     assert group["lines"] == 2
     assert group["tickers"] == ["AIXA", "AIXA.DE"]
-    # Le MCTR du groupe EST celui de la colonne fusionnée, au bit près.
-    assert group["marginal_daily_pct"] == line["marginal_daily_pct"]
-    # La part, elle, diffère d'un dernier bit — l'une est une somme de deux
-    # termes, l'autre un terme unique.
+    # Le MCTR du groupe EST celui de la colonne fusionnée.
+    assert group["marginal_daily_pct"] == pytest.approx(
+        line["marginal_daily_pct"], rel=_RATIO_BOUND
+    )
     assert group["percent_of_total"] == pytest.approx(
-        line["percent_of_total"], abs=1e-13
+        line["percent_of_total"], rel=_RATIO_BOUND
     )
     assert group["percent_of_total"] == pytest.approx(72.70464700834383, abs=1e-10)
     assert group["weight"] == pytest.approx(

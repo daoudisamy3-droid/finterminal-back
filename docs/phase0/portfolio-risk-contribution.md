@@ -99,10 +99,22 @@ est celui du dernier bit. Six blocs mesurés :
 |---|---:|---:|---|
 | production, USD | −4,440892e-16 | **−2,504946e-16** | non — 99,99999999999999 |
 | production, EUR | −2,220446e-16 | −1,251197e-16 | **oui** |
-| fixtures, 2 lignes USD | −3,469447e-16 | −1,878117e-16 | non — 99,99999999999999 |
+| fixtures, 2 lignes USD | −2,220446e-16 | −1,201995e-16 | non — 99,99999999999999 |
 | fixtures, 2 lignes EUR | 0 | 0 | **oui** |
 | fixtures, 3 lignes USD | 0 | 0 | **oui** |
 | fixtures, 3 lignes EUR | 0 | 0 | non — 99,99999999999999 |
+
+**Relevé sur le poste (Windows 11, Python 3.13.15, `numpy==2.5.2`). Trois de
+ces valeurs ne sont PAS reproductibles sur un autre LAPACK — voir §8.**
+
+**Et un défaut de notre propre code, trouvé par le test qui vérifiait ce
+champ** : `gap_daily_pct` était calculé en fractions puis multiplié par 100, ce
+qui rendait **−3,469447e-16** là où la différence des deux champs servis à côté
+vaut **−2,220446e-16**. Un lecteur qui refaisait la soustraction à la
+calculette ne retombait pas sur le chiffre servi. Le calcul est désormais fait
+en points de pourcentage, et un test exige l'égalité LITTÉRALE
+`gap_daily_pct == sum_contribution_daily_pct − served_volatility_daily_pct`.
+Un champ de contrôle qui a besoin d'être contrôlé ne contrôle rien.
 
 **Trois blocs sur six ferment exactement, trois à un dernier bit. Et
 `Σ_i part_i = 1` n'est exact que trois fois sur six, sans régularité** : même
@@ -298,3 +310,80 @@ absence de mesure — exactement le défaut des PR #18/#19.
 `TICKER_VOLATILITY_SHAPE_VERSION` et `TICKER_RISK_METRICS_SHAPE_VERSION` ne
 sont **pas** touchées : leurs payloads n'ont pas changé, et bumper l'une
 prétendrait que les autres ont changé aussi.
+
+---
+
+## 8. LE DERNIER BIT N'EST PAS PORTABLE — mesuré par la CI, contre ce fichier
+
+**C'est la mesure la plus réutilisable du chantier, et elle a été payée par
+cinq tests rouges.** La première version de `tests/test_risk_contribution.py`
+épinglait des flottants EXACTS, relevés sur le poste. La CI
+(`ubuntu-latest`, Python 3.13, **`numpy==2.5.2` — la même épingle**) en a fait
+rougir cinq, et aucun autre test du dépôt :
+[run 38062578874](https://github.com/daoudisamy3-droid/finterminal-back/actions/runs/38062578874)
+— 5 échecs, 3 374 passés, 1 skippé, 17 désélectionnés.
+
+| grandeur | poste (Windows) | CI (Linux) | écart |
+|---|---:|---:|---|
+| `Σ part`, fixtures 3 lignes EUR | 99,99999999999999 | **100,0** | 1 ulp |
+| `corr(AIXA, AIXA.DE)`, fixtures 3 lignes USD | 1.0 **exactement** | **0,9999999999999998** | 1 ulp |
+| plus petite valeur propre, fixtures 3 lignes USD | **+1,9574820459263198e-19** | **−2,578775925769956e-35** | signe ET 16 ordres de grandeur |
+| `np.linalg.inv`, fixtures 3 lignes USD | **lève `Singular matrix`** | **ne lève pas** | comportement |
+| MCTR groupe vs ligne fusionnée, 3 lignes USD | égaux au bit | 2,899767174980491 vs 2,8997671749804916 | 1 ulp |
+
+Même code, mêmes données, même version de numpy : c'est le **LAPACK du wheel**
+qui diffère, et sur une matrice de rang incomplet le dernier bit de toute
+décomposition est du bruit dont la valeur dépend de la machine.
+
+**Ce que ça change pour les conclusions du chantier : rien ne s'affaiblit, deux
+choses se renforcent.**
+
+- §4 disait « `inv` lève en dollar et pas en euro ». C'est **plus fort** : il
+  lève ou non **pour le MÊME bloc selon la machine**. Une variante qui
+  inverserait échouerait bruyamment sur un poste et silencieusement sur un
+  autre, pour le même portefeuille. **Un `try/except LinAlgError` est donc un
+  faux vert**, et c'est le RANG qu'il faut lire — il vaut 2 sur 3 et 5 sur 6
+  partout.
+- §4 disait aussi « la plus petite valeur propre est négative trois fois sur
+  quatre ». C'est **plus juste de dire que son signe est arbitraire** : du
+  bruit autour de zéro. Elle est servie telle quelle, et c'est le RAPPORT à la
+  plus grande qui dit la dégénérescence — mesuré de 1e-32 à 8,5e-17, là où la
+  plus petite valeur propre d'un bloc de **rang plein** vaut **0,374** fois la
+  plus grande. Douze ordres de grandeur séparent les deux régimes.
+
+**Ce que le dépôt savait déjà, et que ce chantier a dû réapprendre.**
+`docs/benchmark-isdw-composition.md` §6 a mesuré le 2026-10-04 des poids
+sectoriels qui somment à `1.000000004` et conclut : « un invariant écrit sur
+l'égalité exacte aurait échoué sur la vraie donnée ». La leçon vaut une fois de
+plus, et sous une forme plus vicieuse : là-bas l'égalité exacte échouait sur
+**toutes** les machines, donc tout de suite ; ici elle passait sur celle du
+développeur. **Une épingle de dernier bit est verte jusqu'à ce qu'elle change
+de machine.**
+
+### Les bornes posées, toutes mesurées des DEUX côtés
+
+Aucune n'a été élargie jusqu'à ce que ça passe. Chacune a un majorant
+STRUCTUREL (l'erreur d'arrondi que l'opération peut produire) et un pire écart
+RÉELLEMENT mesuré, qui lui est inférieur.
+
+| borne | sur quoi | majorant structurel | pire écart mesuré | marge |
+|---|---|---|---:|---:|
+| `8 · eps` (1,78e-15) | `recomposition.gap_relative` | somme de `n ≤ 6` flottants ⇒ ~6 eps | 1,13 eps (−2,504946e-16, production USD) | ×7 |
+| `100 · 8 · eps` (1,78e-13) | `sum_percent_of_total_gap` | la même, portée à l'échelle du champ (points de %) | 0,64 eps (−1,421085e-14) | ×12,5 |
+| `4 · eps` (8,88e-16) | `│corr − 1│` hors diagonale | `cov/(√cov·√cov)` ⇒ 3 arrondis | 1,00 eps (0,9999999999999998, CI) | ×4 |
+| `4 · eps` (8,88e-16) | fusion de deux colonnes identiques | ratio de sommes ⇒ ~3 eps | 0,88 eps (1,955e-16, part du groupe, USD) | ×4,5 |
+| `1e-12` | `λ_min / λ_max` | — | 8,5e-17 (fixtures USD), 2,6e-19 (production USD) | ×10⁴, et ×10¹² sous le rang plein (0,374) |
+| `1e-6` | `max│inv@cov − I│` au-dessus duquel l'inverse est du bruit | — | inverse CORRECT 2,84e-19 et 2,22e-16 ; inverse de matrice singulière 0,0615 et 1,18 | 10 ordres au-dessus du correct, 5 sous le faux |
+| `1e-12` (SERVI) | `RECOMPOSITION_TOLERANCE_RELATIVE` | — | 2,504946e-16 | ×4 000 |
+
+### Ce qui n'a PAS été épinglé, et pourquoi
+
+Trois faits de ce document sont des **mesures datées**, pas des invariants, et
+aucun test ne les épingle : lesquels des six blocs ferment exactement, quelle
+valeur prend la plus petite valeur propre, et si `inv` lève. Les épingler, à
+quelque tolérance que ce soit, reviendrait à épingler une propriété du LAPACK
+installé. Ils sont ici, datés, avec la plateforme qui les a produits.
+
+**Les cinq tests ont tous été GARDÉS.** Ce qu'ils prouvent est vrai ; c'est
+leur manière de l'épingler qui était fausse. Un test supprimé pour faire verdir
+une CI coûte plus cher que le flottant qu'il poursuivait.

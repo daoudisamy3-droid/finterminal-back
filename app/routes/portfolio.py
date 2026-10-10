@@ -1077,6 +1077,26 @@ async def get_risk(
     lues dynamiquement depuis les transactions, aucun ticker en dur. Mesure
     seulement : aucune allocation n'est proposée.
 
+    CONTRIBUTION DE CHAQUE LIGNE AU RISQUE — `portfolio.risk_contribution` et
+    son jumeau dans `portfolio_eur` : décomposition d'Euler du bloc EMPIRIQUE
+    seul. Le bloc `garch` est univarié, il n'existe aucune covariance GARCH
+    ici, donc rien n'y est décomposé. DEUX AXES ÉTIQUETÉS, jamais additionnés
+    entre eux : `by_ticker` découpe par LIGNE, sur les mêmes clés que
+    `weights` ; `by_quote_ticker` découpe par SYMBOLE DE COTATION, donc par
+    sous-jacent, et chacun somme à 100 % du même risque. Le second existe
+    parce que le premier peut masquer une concentration sans la fausser —
+    mesuré, deux lignes de 11,95 % et 11,93 % de poids portent ensemble
+    32,89 % du risque. Les σ de la décomposition sont ceux des séances
+    INTERSECTÉES du bloc et jamais ceux de
+    `positions[].volatility_annualized_pct` : les deux fenêtres s'écartent
+    jusqu'à 12,07 points annualisés, et les mélanger fait manquer la
+    recomposition de 1,439 %. D'où `recomposition`, qui sert l'écart entre
+    Σ w_i·MCTR_i et la volatilité du bloc comme un CHAMP et non comme une
+    promesse, avec sa tolérance. Une contribution de 0,0 est une MESURE ; une
+    absence porte sa raison. Décision :
+    `docs/portfolio-risk-contribution.md`, mesures :
+    `docs/phase0/portfolio-risk-contribution.md`.
+
     404 `out_of_coverage` quand le portefeuille est vide — il n'y a alors pas
     de ressource à servir, et il n'y en aura pas tant qu'aucune transaction
     n'est saisie. 503 quand **aucune** ligne n'a d'historique de prix : c'est

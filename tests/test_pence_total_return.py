@@ -395,7 +395,25 @@ def test_the_adjusted_namespace_is_bumped_and_the_raw_one_is_not(monkeypatch):
 
 
 def test_the_payload_versions_protecting_rebuilt_content_are_bumped():
+    """Les deux versions ont bien été bumpées PAR CE CHANTIER, et au moins.
+
+    `PORTFOLIO_SHAPE_VERSION` était épinglé littéralement à `"v6"` ici, et
+    l'épingle a fait ce qu'une épingle littérale finit toujours par faire :
+    elle est tombée sur un bump de `/portfolio/risk` qui n'avait rien à voir
+    avec les cotations en sous-unité (la décomposition d'Euler,
+    `docs/portfolio-risk-contribution.md`, v7). C'est exactement la leçon déjà
+    payée par `test_the_dca_version_is_INDEPENDENT_of_the_summary_one` : elle
+    mesurait le NUMÉRO au lieu de l'INTENTION.
+
+    L'intention de CE chantier est que la version soit **au moins** celle de
+    son propre bump — v5 → v6 — et qu'elle entre dans la clé de cache. C'est
+    vrai à tous les numéros au-dessus.
+
+    `TICKER_VOLATILITY_SHAPE_VERSION` garde son épingle littérale : son
+    payload n'a pas d'autre chantier en cours, et c'est elle qu'on lit dans la
+    clé ci-dessous.
+    """
     assert TICKER_VOLATILITY_SHAPE_VERSION == "v2"
-    assert PORTFOLIO_SHAPE_VERSION == "v6"
+    assert int(PORTFOLIO_SHAPE_VERSION.removeprefix("v")) >= 6
     key = build_ticker_volatility_cache_key("RIO.L", date(2026, 9, 16))
     assert "V2" in key.split(":")

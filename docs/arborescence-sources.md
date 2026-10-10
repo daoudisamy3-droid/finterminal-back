@@ -172,7 +172,7 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Recherche filtrée par formulaire, item et dates | Fiche ticker › News & Filings | Remplace | officiel | La recherche actuelle envoie la requête brute, sans filtre. |
 | Volatilité implicite et chaîne d’options | Fiche ticker › Risque | Ajout | non officiel | Mesure de risque seulement ; aucune option détenue. |
 | Rendement pondéré par le temps (TWR) et MIRR, à côté du XIRR | Portefeuille › Portefeuille | Ajout | calcul interne | Isole la performance de gestion de l’effet des versements. |
-| Contribution de chaque ligne au risque | Portefeuille › Portefeuille | Ajout | calcul interne | Repère les concentrations cachées. |
+| Contribution de chaque ligne au risque | Portefeuille › Portefeuille | Ajout | calcul interne | Repère les concentrations cachées. **La source annoncée était inexacte** : `/risk` ne sert pas de covariance, elle se reconstruit depuis `correlation` et les volatilités servies — mesuré le 2026-10-10, zéro appel réseau. |
 | Stress tests historiques (2008, 2020, 2022) | Portefeuille › Portefeuille | Ajout | calcul interne | Impact d’un krach connu sur le portefeuille actuel. |
 | Prochains résultats, BPA forward et état de séance en un appel | Portefeuille › Watchlist | Ajout | non officiel | 81 clés par titre, en lot. |
 | Alertes de nouveaux dépôts SEC | Portefeuille › Watchlist | Ajout | officiel | Quasi temps réel sur les titres suivis. |
@@ -498,7 +498,7 @@ Onglets Portefeuille et Watchlist ; un sous-onglet Benchmark à créer.
 | VaR et CVaR du portefeuille | Ajout | P1 | calcul interne | covariance /risk existante | S’appuie sur la matrice déjà calculée. |
 | Calendrier des dividendes à venir | Ajout | P1 | non officiel | yfinance calendar | Dates ex-dividende et de paiement par ligne. |
 | Rendement pondéré par le temps (TWR) et MIRR, à côté du XIRR | Ajout | P2 | calcul interne | transactions | Isole la performance de gestion de l’effet des versements. |
-| Contribution de chaque ligne au risque | Ajout | P2 | calcul interne | covariance existante | Repère les concentrations cachées. |
+| Contribution de chaque ligne au risque | Ajout | P2 | calcul interne | corrélations + volatilités /risk, covariance RECONSTRUITE | Repère les concentrations cachées. **Mesuré le 2026-10-10 : `/risk` ne sert AUCUNE covariance** — il sert `correlation` et `volatility_daily_pct_by_ticker`, et `cov_ij = ρ_ij × σ_i × σ_j` la reconstruit exactement (écart ≤ 2,2e-19). Zéro appel réseau. Le piège : les σ du bloc sont sur les séances INTERSECTÉES, pas sur la fenêtre propre des lignes — écart mesuré de −12,07 à +11,05 points annualisés. Voir `docs/portfolio-risk-contribution.md`. |
 | Stress tests historiques (2008, 2020, 2022) | Ajout | P2 | calcul interne | OHLCV long | Impact d’un krach connu sur le portefeuille actuel. |
 | Change officiel H.10 en repli du spot yfinance | À arbitrer | P2 | officiel | FRED DEXUSEU | La doctrine refuse une troisième source de change ; ici c’est un repli, pas un taux affiché. |
 | Régression Fama-French 5 facteurs + momentum | À arbitrer | P3 | officiel | Ken French (via OpenBB) | Écartée par la doctrine (« 4 lignes seulement »). |

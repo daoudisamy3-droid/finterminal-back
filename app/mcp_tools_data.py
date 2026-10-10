@@ -286,6 +286,32 @@ def register(server: FastMCP) -> None:
         (`weights_priced_at: "as_of_close"`), pas d'un prix live : c'est ce qui
         rend la réponse reproductible.
 
+        CONTRIBUTION DE CHAQUE LIGNE AU RISQUE : `risk_contribution`, dans
+        chacun des deux blocs de covariance, est une décomposition d'Euler du
+        bloc EMPIRIQUE seul — `garch` est univarié, aucune covariance GARCH
+        n'existe dans ce payload, donc rien n'y est décomposé. DEUX AXES
+        ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` par LIGNE, sur
+        les mêmes clés que `weights`, et `by_quote_ticker` par SYMBOLE DE
+        COTATION, donc par sous-jacent. Chacun somme à 100 % du même risque.
+        Le second axe existe parce que le premier peut MASQUER une
+        concentration sans la fausser : mesuré, deux lignes de 11,95 % et
+        11,93 % de poids portent ensemble 32,89 % du risque du bloc, soit la
+        première contribution du portefeuille, et `lines_sharing_a_quote_ticker`
+        nomme les lignes concernées.
+
+        NE PAS LIRE LES σ DE LA DÉCOMPOSITION DANS `positions[]`. Ceux du bloc
+        sont mesurés sur ses séances INTERSECTÉES,
+        `positions[].volatility_annualized_pct` sur l'historique propre à
+        chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points
+        annualisés, et les mélanger fait manquer la recomposition de 1,439 %.
+        C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la
+        volatilité du bloc comme un CHAMP, avec sa tolérance, et non comme une
+        promesse. Une contribution de 0,0 est une MESURE ; une absence porte
+        sa raison dans son propre `degraded_reason`. `conditioning` donne le
+        rang de la matrice : la décomposition n'inverse rien, donc elle reste
+        définie à rang incomplet, mais toute variante qui inverserait ne le
+        serait pas. Mesures : docs/phase0/portfolio-risk-contribution.md.
+
         Change au FIXING ECB, pas au spot — cf. `portfolio_summary`.
         """
         return await relay_get("/api/v1/portfolio/risk")

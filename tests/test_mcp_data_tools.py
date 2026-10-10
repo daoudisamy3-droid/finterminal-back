@@ -92,7 +92,11 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
     assert len(names) == 79
-    assert len(set(names)) == 78, "deux outils portent le même nom"
+    # Unicite epinglee par COMPARAISON et non par un NOMBRE : ce test veut
+    # l'absence de doublon, pas un total. Ecrit en dur, il se perime a chaque
+    # outil ajoute et rougit pour une raison qui n'est pas la sienne — c'est
+    # la forme deja retenue dans tests/test_global_screener.py.
+    assert len(set(names)) == len(names), "deux outils portent le même nom"
 
 
 def test_no_mutating_tool_exists_anywhere():

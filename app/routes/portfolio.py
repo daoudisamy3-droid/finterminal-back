@@ -34,6 +34,7 @@ from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
+from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.utils.isin import is_valid_isin
@@ -1155,6 +1156,88 @@ async def get_risk(
         return await service.compute(positions)
     except SourceUnavailableError as e:
         logger.warning("risk : sources indisponibles (%s)", e.reason)
+        raise HTTPException(503, "Sources de prix indisponibles")
+
+
+@router.get("/stress/historical")
+async def get_historical_stress(
+    request: Request, db: AsyncSession = Depends(get_db)
+) -> dict[str, Any]:
+    """Stress tests historiques 2008 / 2020 / 2022 sur l'exposition d'AUJOURD'HUI.
+
+    **CE QUE CETTE ROUTE MESURE : une EXPOSITION HYPOTHÉTIQUE.** Elle applique
+    les poids de la clôture `as_of` à des rendements de 2008, 2020 et 2022,
+    c'est-à-dire à une histoire où ce portefeuille n'existait pas. Elle répond
+    à « ce que l'exposition d'aujourd'hui aurait subi pendant CET épisode », et
+    à rien d'autre. Contrefactuelle par construction, et le champ
+    `measure.kind` le dit dans chaque réponse.
+
+    **Ce n'est donc jamais un rendement réellement obtenu.** L'histoire réelle
+    du portefeuille est mesurée ailleurs, par le `twr` de
+    `/api/v1/portfolio/performance`. Deux mesures, deux questions, jamais
+    réconciliées — même idiome que `/portfolio/risk` (clôture `as_of`) contre
+    `/portfolio/summary` (prix de marché), chacun disant lequel il est.
+
+    **La couverture est servie avec chaque épisode, en POIDS et en LIGNES**, et
+    chaque ligne non couverte porte sa raison nommée
+    (`no_price_history_before_<date>`). La profondeur d'historique est mesurée
+    par ligne : 2008 ne couvre pas tout le portefeuille, et un impact qui ne le
+    dirait pas serait faux. **Les poids ne sont jamais renormalisés à 100 % sur
+    les lignes couvertes** — ils somment à `weight_covered`.
+
+    **Deux grandeurs étiquetées par bloc de devise, jamais l'une sans
+    l'autre** : `impact_pct` (sur le portefeuille entier, mécaniquement
+    SOUS-ESTIMÉE, et le payload le dit) et `impact_on_covered_part_pct` (sur la
+    part couverte seulement). Deux blocs symétriques, `portfolio` en USD et
+    `portfolio_eur` en devise de compte, convertis au fixing ECB sur les PRIX
+    avant le rendement — jamais d'interpolation, une séance sans fixing sort en
+    refus nommé.
+
+    **Aucune date d'épisode n'est écrite en dur.** Seule la fenêtre calendaire
+    de recherche est une constante ; le pic et le creux sont mesurés sur les
+    clôtures quotidiennes de `^GSPC`, et le payload sert les dates mesurées, le
+    nom de la série et le drawdown de référence.
+
+    **Aucun verdict.** Un drawdown n'est ni bon ni mauvais, une dispersion
+    entre lignes est une mesure et pas un jugement.
+
+    **ÉPISODES MESURÉS, et le choix de la série ne les déplace pas.** Sur
+    `^GSPC` : pic 2007-10-09 → creux 2009-03-09, drawdown de référence
+    **−56,775 %** ; 2020-02-19 → 2020-03-23, **−33,925 %** ; 2022-01-03 →
+    2022-10-12, **−25,425 %**. Rejouée sur `^SP500TR`, la dérivation rend les
+    MÊMES six dates (3 sur 3) avec des drawdowns de −55,250 %, −33,790 % et
+    −24,492 % : c'est l'amplitude qui change, pas la datation. Les rendements
+    de ligne sont des rendements TOTAUX — l'écart au prix seul atteint
+    9,46 points sur RIO en 2022. Mesures :
+    `docs/phase0/portfolio-historical-stress.md`.
+
+    **AUCUN CHIFFRE DE COUVERTURE N'EST ÉCRIT DANS CETTE DESCRIPTION**, et
+    c'est délibéré : la couverture dépend de la COMPOSITION du portefeuille et
+    change à chaque transaction. Elle est mesurée à chaque appel et vit dans le
+    payload. Un pourcentage de couverture figé dans une description serait faux
+    dès la transaction suivante, sans que personne ne le relise.
+
+    404 `out_of_coverage` quand le portefeuille est vide : il n'y a aucune
+    exposition à stresser. 503 quand la série de référence ou tous les
+    historiques de prix manquent — sans référence, aucun épisode ne peut être
+    daté, et une date écrite en dur serait un chiffre sans mesure.
+    """
+    service: PortfolioStressService = request.app.state.portfolio_stress
+
+    result = await db.execute(select(Transaction).order_by(Transaction.date))
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    # Même raison qu'au `/risk` : sans le plan de splits, `quantity` (base du
+    # jour de l'ordre) multiplié par une clôture rétro-ajustée donne une valeur
+    # de marché divisée par le ratio, donc des POIDS faux.
+    splits = await load_split_map(
+        request.app.state.yfinance, (tx["ticker"] for tx in transactions)
+    )
+    positions = compute_positions(transactions, splits=splits)["open_positions"]
+
+    try:
+        return await service.compute(positions)
+    except SourceUnavailableError as e:
+        logger.warning("stress : sources indisponibles (%s)", e.reason)
         raise HTTPException(503, "Sources de prix indisponibles")
 
 

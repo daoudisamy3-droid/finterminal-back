@@ -54,6 +54,7 @@ from app.services.fx import FXService
 from app.services.macro_prewarm import prewarm_loop, should_prewarm
 from app.services.multpl import MultplClient
 from app.services.portfolio_service import PortfolioService
+from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
 from app.log_redaction import install_secret_redaction
@@ -120,6 +121,13 @@ async def lifespan(app: FastAPI):
     # RiskService ne possède aucun client réseau propre (il emprunte yfinance
     # et ecb) : rien à fermer au shutdown.
     app.state.risk = RiskService(
+        cache=cache, yfinance=app.state.yfinance, ecb=app.state.ecb
+    )
+    # Même composition, même absence de client propre : `PortfolioStressService`
+    # emprunte yfinance et ecb, donc rien à fermer au shutdown. Un service
+    # composé n'appelle pas `close()` sur ses dépendances, sinon elles seraient
+    # fermées deux fois.
+    app.state.portfolio_stress = PortfolioStressService(
         cache=cache, yfinance=app.state.yfinance, ecb=app.state.ecb
     )
     await init_db()

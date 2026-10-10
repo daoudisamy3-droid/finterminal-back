@@ -763,6 +763,112 @@ class YFinanceService:
             symbol, "funds_data", "fund_composition", _fetch
         )
 
+    # --- Chaîne d'options et volatilité implicite ---------------------------
+    #
+    # Mesures : `docs/phase0/implied-volatility-options.md` (2026-10-10).
+    #
+    # **`Ticker.options` et `Ticker.option_chain` ne suffisent PAS, et c'est la
+    # décision structurante de cette famille.** Mesuré sur le panel de 14
+    # cotations :
+    #
+    # | symbole | `options` | `option_chain()` | bloc de cotation |
+    # |---|---|---|---|
+    # | `AAPL` | 21 échéances | la chaîne la plus proche | 90 clés |
+    # | `RIO.L`, `AIXA.DE`, `PETR4.SA`, `6758.T`, `ISDW.L`, `VUSA.L` | `()` | trois champs `None` | **62 à 84 clés** |
+    # | `ZZZZ`, `AIXA` | `()` | trois champs `None` | **0 clé** |
+    #
+    # Une cotation connue SANS options listées et un symbole qui N'EXISTE PAS
+    # servent donc exactement le même vide, et **aucun des deux ne lève**.
+    # C'est le piège #1 du dépôt — le gestionnaire d'erreur de yfinance — et il
+    # se reproduit ICI en **0.2.66**, pas seulement dans la 1.7.0 refusée le
+    # 2026-10-04. Servir ce vide tel quel rendrait 200 avec un payload creux
+    # sur un symbole inexistant, au lieu d'un 404 propre.
+    #
+    # Le discriminateur est l'attribut privé `Ticker._underlying`, que
+    # `_download_options` ne renseigne QUE lorsque `optionChain.result` est non
+    # vide, c'est-à-dire lorsque Yahoo connaît le symbole. **Lecture d'un
+    # attribut privé assumée**, même famille que `Ticker._analysis
+    # ._earnings_trend` : aucun appel réseau en plus, et c'est la SEULE preuve
+    # fournie par la source elle-même de la différence entre les deux vides.
+    # À revérifier à chaque montée de version ; son absence dégrade sans
+    # casser (`underlying` vide ⇒ traité comme inconnu, donc 404, le sens
+    # prudent).
+    #
+    # **Aucune dépendance à l'ordre n'a été mesurée** sur trois ordres
+    # d'appel : les empreintes `repr` des IV et des strikes sont identiques, et
+    # le vide reste vide au second accès. La parade du dépôt est quand même
+    # appliquée — **la sonde et la donnée sont la MÊME lecture** : le cours de
+    # référence est lu dans le bloc `underlying` que porte la réponse de
+    # chaîne, et jamais dans un `.info` séparé, donc le cours et les strikes
+    # auxquels on le compare ne peuvent pas venir de deux instants.
+    #
+    # Ni cache ni classification ici : cette méthode rend le BRUT. Le cache et
+    # les refus sont dans `app/services/option_chain.py` et dans la route, en
+    # un seul endroit.
+
+    async def get_option_chain(
+        self, symbol: str, expiration: str | None = None
+    ) -> dict[str, Any]:
+        """Chaîne d'options brute, plus le bloc de cotation de la MÊME lecture.
+
+        Rend `{"underlying", "expirations", "calls", "puts", "expiration"}`.
+        `underlying` vide ⇒ Yahoo ne connaît pas le symbole (mesuré : 0 clé
+        sur `ZZZZ` contre 62 à 84 sur une cotation hors US sans options).
+        `expirations` vide avec un `underlying` peuplé ⇒ cotation connue sans
+        options listées. **Les deux ne se confondent pas.**
+
+        `expiration` à `None` rend la chaîne la plus proche, qui vient de la
+        même réponse que la liste d'échéances — une lecture au lieu de deux.
+        """
+
+        def _fetch() -> dict[str, Any]:
+            ticker = yf.Ticker(symbol, session=self.session)
+            # `ticker.options` déclenche la lecture SANS date, celle qui
+            # renseigne `_underlying` et la liste d'échéances. yfinance la fait
+            # de toute façon avant une chaîne datée (`option_chain` appelle
+            # `_download_options()` quand son cache d'échéances est vide), donc
+            # elle ne coûte aucune lecture de plus — et elle évite le
+            # `ValueError` que `option_chain(date)` lève sur une échéance
+            # absente, qui sortirait de `_safe_call` en 503 alors que c'est une
+            # faute d'appelant.
+            expirations = list(ticker.options)
+            underlying = getattr(ticker, "_underlying", {}) or {}  # noqa: SLF001
+            if expiration is not None and expiration not in expirations:
+                return {
+                    "underlying": _stringify_keys(dict(underlying)),
+                    "expirations": expirations,
+                    "expiration": None,
+                    "expiration_rejected": expiration,
+                    "calls": [],
+                    "puts": [],
+                }
+            chain = (
+                ticker.option_chain()
+                if expiration is None
+                else ticker.option_chain(expiration)
+            )
+            served = expiration
+            if served is None and expirations:
+                served = expirations[0]
+            return {
+                "underlying": _stringify_keys(dict(underlying)),
+                "expirations": expirations,
+                "expiration": served,
+                "expiration_rejected": None,
+                "calls": (
+                    chain.calls.to_dict(orient="records")
+                    if chain.calls is not None
+                    else []
+                ),
+                "puts": (
+                    chain.puts.to_dict(orient="records")
+                    if chain.puts is not None
+                    else []
+                ),
+            }
+
+        return await self._safe_call(_fetch)
+
     @classmethod
     def _classify_funds_error(cls, e: Exception) -> Exception:
         """« Pas un fonds » AVANT de déléguer à `_classify_error`.

@@ -135,6 +135,60 @@ def register(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/ticker/{symbol}/volatility")
 
     @server.tool()
+    async def ticker_implied_volatility(
+        symbol: str, expiration: str | None = None
+    ) -> dict[str, Any]:
+        """Volatilité implicite à la monnaie, structure par terme et skew.
+
+        MESURE DE RISQUE SEULEMENT. Aucune option n'est détenue, aucune
+        position n'est suggérée, aucun verdict n'est servi — aucun ordre de
+        préférence, aucun qualificatif, aucune lecture de l'écart.
+
+        LA VOLATILITÉ IMPLICITE EST UN PRIX, PAS UNE MESURE DU PASSÉ. Elle est
+        extraite du prix auquel un contrat se négocie aujourd'hui. La
+        volatilité réalisée et le GARCH(1,1) de `ticker_volatility` sont
+        calculés sur des clôtures DÉJÀ observées. Le bloc `comparison` sert les
+        deux côte à côte, chaque base ÉTIQUETÉE, l'écart en POINTS, et
+        `comparable` y est toujours faux sur `horizon_mismatch` : la jambe
+        implicite court jusqu'à l'échéance, la jambe modèle prévoit la séance
+        suivante. Les deux jambes sont servies en POURCENTAGE — la source
+        rend l'IV en FRACTION, et les mélanger ferait un facteur 100.
+
+        `impliedVolatility == 0.0` N'EXISTE PAS chez la source : 0 ligne sur
+        4 907 mesurées. Sa sentinelle vaut 1.0000000000000003e-05, servie 288
+        fois sur 4 907 (5,87 %), dont 288 sur 288 dans la monnaie. Elle sort en
+        `null` avec `source_sentinel_not_a_volatility`, jamais en `0.0`.
+
+        L'ÂGE EST LE VRAI DÉFAUT DE CETTE SOURCE : 43,73 % des lignes
+        mesurées n'avaient pas traité depuis plus de 7 jours, 18,61 % depuis
+        plus de 30, jusqu'à 689,9 jours. Chaque point porte `age_days`,
+        `as_of` et `stale` ; aucun n'est nullé. Lire
+        `term_structure.points_all_fresh` avant de lire la courbe.
+
+        DEUX VIDES INDISCERNABLES CHEZ LA SOURCE, DEUX RÉPONSES DISTINCTES
+        ICI. Une cotation connue sans options listées rend 200 avec tout à
+        `null` et `no_listed_options_on_this_quotation` — et ce n'est pas une
+        absence de volatilité implicite pour l'émetteur : `SAP` sert 15
+        échéances sur sa cotation de New York quand `SAP.DE` n'en sert aucune.
+        Un symbole inconnu rend 404. Six cotations hors US du panel sont dans
+        le premier cas.
+
+        Ne sert PAS, chacun avec sa raison dans `refused` : aucun grec (la
+        source n'en rend pas), aucun rang ni percentile d'IV (aucun historique
+        d'IV n'est archivé), aucun skew résumé en un nombre (exige des deltas
+        non servis), aucune IV à maturité constante (exigerait d'interpoler
+        entre deux échéances), aucun ratio put/call (lu partout comme un
+        verdict).
+
+        Décision : docs/implied-volatility-options.md. Mesures :
+        docs/phase0/implied-volatility-options.md.
+        """
+        query = f"?expiration={expiration}" if expiration else ""
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/implied-volatility{query}"
+        )
+
+    @server.tool()
     async def ticker_risk_metrics(symbol: str, benchmark: str | None = None) -> dict[str, Any]:
         """Drawdown, VaR/CVaR historiques, bêta et rendements glissants du titre.
 

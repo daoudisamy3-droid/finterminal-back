@@ -606,6 +606,33 @@ CACHE_TTL: dict[str, int] = {
     # Les quatre états qui PROUVENT la fenêtre (trimestriels et annuels) gardent
     # leur propre TTL `fundamentals` : ils ne sont pas re-téléchargés ici.
     "fundamentals_ttm": 86400,
+    # Chaîne d'options et volatilité implicite
+    # (`/ticker/{s}/implied-volatility`). **15 minutes**, et c'est le PAYLOAD
+    # qui l'impose : il est fait de PRIX. Une volatilité implicite est extraite
+    # du prix auquel un contrat se négocie, et la moneyness de chaque strike
+    # est rapportée au cours du sous-jacent lu dans la même réponse. Les deux
+    # bougent en séance.
+    #
+    # Pas de date de séance dans la clé, contrairement à `risk` et à
+    # `risk_metrics` — et c'est la différence de fond. Là-bas, la réponse est
+    # fonction de la dernière séance CLOSE, donc une clé datée suffit à
+    # invalider. Ici la réponse est fonction de l'INSTANT : une clé datée du
+    # jour laisserait servir à la clôture la chaîne lue à l'ouverture, soit une
+    # structure par terme et un skew faux de toute l'amplitude de la séance,
+    # sans rien pour le dire. C'est exactement l'arbitrage de `valuation`.
+    #
+    # 15 minutes et pas les 60 s de `quote` : une réponse à froid coûte 1 + N
+    # lectures sortantes, une par échéance — mesuré le 2026-10-10, 0,239 s pour
+    # la première et 0,077 s en médiane pour les suivantes, soit ~1,9 s pour
+    # les 21 échéances d'AAPL. À 60 s le cache ne servirait à rien ; à 15 min il
+    # absorbe les rechargements de l'onglet Risque. Et pas plus : au-delà d'un
+    # quart d'heure, l'IV servie n'est plus celle que le marché cote.
+    #
+    # La fraîcheur de la DONNÉE est un problème distinct de celle du cache, et
+    # elle est portée par le payload : 43,73 % des 4 907 lignes mesurées
+    # n'avaient pas traité depuis plus de 7 jours. Un TTL court ne rajeunit pas
+    # un strike qui n'a pas traité — d'où `age_days` et `stale` par point.
+    "option_chain": 900,
 }
 
 # --- Budget de débit TwelveData ---------------------------------------------

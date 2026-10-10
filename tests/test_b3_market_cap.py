@@ -532,19 +532,76 @@ def test_the_cron_fires_after_the_B3_close_and_on_the_SAME_brazilian_day():
 
 def test_the_two_slices_of_discovery_metrics_are_aged_SEPARATELY():
     """Deux jobs écrivent la même colonne sur deux places : un `max()` global
-    rendrait la date la plus fraîche des deux, donc une tranche brésilienne
-    morte depuis trois semaines se lirait « 0 jour » derrière la tranche
-    américaine du jour."""
+    rendrait la date la plus fraîche des deux, donc **chacune** daterait
+    l'autre — dans le sens qu'on avait prévu comme dans celui qu'on n'avait
+    pas prévu.
+
+    **L'assertion de ce test disait `us not in _FRESHNESS_FILTERS`, et elle
+    avait l'air juste pour une raison qu'il faut garder écrite : le docstring
+    ne raisonnait QUE DANS UN SENS.** Il disait « une tranche brésilienne
+    morte depuis trois semaines se lirait 0 jour derrière la tranche
+    américaine du jour » — vrai, et c'est le scénario que
+    `test_the_brazilian_age_ignores_the_american_lines_ON_A_REAL_ENGINE`
+    éprouve. Le scénario INVERSE n'était testé nulle part, et c'est lui qui est
+    arrivé en production : `b3_market_cap` (`30 21 * * 1-5`) écrit la date du
+    jour sur ses 546 lignes `.SA`, puis 90 minutes plus tard `discovery_market`
+    (`0 23 * * 1-5`) lit le `max()` NON FILTRÉ de la même colonne, y trouve la
+    date du jour, et saute. Journal réel : `skipped | frais : 0 j < 1 j` à
+    chaque jour ouvré, et les 6 989 émetteurs US ne se rafraîchissaient **plus
+    jamais**. Mesures : `docs/phase0/discovery-metrics-symmetric-filter.md`.
+
+    **Deux jeux qui partagent une colonne de date doivent TOUS DEUX porter un
+    filtre.** Celui qui écrit le plus souvent date sinon celui qui écrit le
+    moins souvent, et la garde d'âge devient inerte sans rien casser. C'est la
+    règle qu'`universe` / `universe_b3_listed` appliquait déjà et que la paire
+    `discovery_metrics` avait oubliée — sur sa propre table.
+    """
+    from sqlalchemy import not_
+
+    from app.db.models import DiscoveryMetrics
     from app.routes.health import _FRESHNESS_FILTERS, _FRESHNESS_SOURCES
     from scripts.scheduled_refresh import _SNAPSHOT_COLUMNS, _SNAPSHOT_FILTERS
 
     us, br = "discovery_metrics_market", "discovery_metrics_market_bvmf"
     assert _FRESHNESS_SOURCES[us] is _FRESHNESS_SOURCES[br]  # même colonne
-    assert br in _FRESHNESS_FILTERS and us not in _FRESHNESS_FILTERS
+    # LES DEUX, et dans LES DEUX registres.
+    assert us in _FRESHNESS_FILTERS and br in _FRESHNESS_FILTERS
+    assert us in _SNAPSHOT_FILTERS and br in _SNAPSHOT_FILTERS
+
+    # **Disjoints et complémentaires, et le contrôle ne réécrit AUCUN
+    # littéral.** Le filtre américain est comparé à la NÉGATION du filtre
+    # brésilien, par comparaison structurelle d'expressions SQLAlchemy : le
+    # jour où le suffixe de cotation change, les deux bougent ensemble et ce
+    # test reste vrai. Épingler `'%.SA'` ici en ferait une troisième copie du
+    # discriminant, donc un troisième endroit à tenir en phase.
+    for registre in (_FRESHNESS_FILTERS, _SNAPSHOT_FILTERS):
+        assert registre[us].compare(not_(registre[br])), (
+            "le filtre US doit être le complément EXACT du filtre BVMF, "
+            "sinon une ligne tombe dans les deux tranches ou dans aucune"
+        )
+        assert registre[br].compare(not_(registre[us]))
+        # Le discriminant porte bien sur la colonne `symbol`, et la partition
+        # est donc totale : `symbol` est la clé PRIMAIRE de la table, donc NOT
+        # NULL par contrainte — aucune ligne ne peut rendre `UNKNOWN` sur le
+        # `LIKE` et s'échapper des deux tranches. Mesuré : 0 `symbol` NULL.
+        # `is` ne marche pas ici : SQLAlchemy annote la colonne quand
+        # l'expression est bâtie depuis un attribut de modèle, donc `.left`
+        # est un clone qui s'affiche à l'identique. Le nom et la table sont ce
+        # qu'on veut vérifier de toute façon.
+        gauche = registre[br].left
+        assert gauche.name == "symbol"
+        assert gauche.table is DiscoveryMetrics.__table__
+    assert [c.name for c in DiscoveryMetrics.__table__.primary_key] == ["symbol"]
+    assert DiscoveryMetrics.__table__.c.symbol.nullable is False
+
     # Les deux registres décrivent la même chose et rien ne garantit qu'ils
-    # restent en phase — sauf ce test.
+    # restent en phase — sauf ce test. **Il ne suffit pas** : les deux ont
+    # vécu dix mois faux de la MÊME façon, donc en phase, et cette égalité
+    # passait sans rien attraper. C'est la garde structurelle de
+    # `test_source_resilience.py` qui mesure la COMPLÉTUDE.
     assert set(_FRESHNESS_FILTERS) == set(_SNAPSHOT_FILTERS)
     assert _SNAPSHOT_COLUMNS[br] is _FRESHNESS_SOURCES[br]
+    assert _SNAPSHOT_COLUMNS[us] is _FRESHNESS_SOURCES[us]
 
 
 def test_the_brazilian_age_ignores_the_american_lines_ON_A_REAL_ENGINE():
@@ -552,6 +609,13 @@ def test_the_brazilian_age_ignores_the_american_lines_ON_A_REAL_ENGINE():
 
     Scénario : la tranche américaine est du jour, la tranche brésilienne a
     trois semaines. Sans filtre, `/health` annoncerait un jeu brésilien frais.
+
+    **Ce test est la MOITIÉ d'une paire, et c'est la paire qui dit que le
+    filtre marche.** Son miroir —
+    `test_the_american_age_ignores_the_brazilian_lines_ON_A_REAL_ENGINE`,
+    juste en dessous — joue le sens INVERSE, celui qui est réellement arrivé en
+    production. Celui-ci a existé seul pendant tout le chantier B3, et c'est
+    précisément pour ça que l'autre sens n'a pas été vu. Les deux restent.
     """
     import asyncio
     from datetime import date as _date
@@ -588,6 +652,164 @@ def test_the_brazilian_age_ignores_the_american_lines_ON_A_REAL_ENGINE():
     assert payload["discovery_metrics_market"]["snapshot_date"] == "2026-09-18"
     assert payload["discovery_metrics_market_bvmf"]["snapshot_date"] == "2026-08-28"
     assert payload["discovery_metrics_market_bvmf"]["stale"] is True
+
+
+def test_the_american_age_ignores_the_brazilian_lines_ON_A_REAL_ENGINE():
+    """**Le sens que la production a pris, et qu'aucun test ne jouait.**
+
+    Miroir exact du test ci-dessus : la tranche brésilienne est du jour, la
+    tranche américaine a neuf jours. Sans filtre sur la tranche US, `/health`
+    annonce `discovery_metrics_market` à 1 jour et `stale: false` pour un
+    seuil de 4 — c'est-à-dire le jeu le plus périssable du dépôt annoncé frais
+    alors que ses 6 989 émetteurs ne bougent plus.
+
+    Les chiffres du scénario sont ceux mesurés en production le 2026-10-10
+    (`docs/phase0/discovery-metrics-symmetric-filter.md`), rejoués ici sur un
+    moteur réel : tranche US au 2026-10-01, tranche `.SA` au 2026-10-09.
+
+    **L'horloge est DONNÉE, jamais lue.** `_freshness` compte en UTC, et
+    23:30 UTC le 10 octobre est déjà le 11 à Paris : si quelqu'un réintroduit
+    une lecture d'horloge locale, les deux âges se décalent d'un jour et ce
+    test rougit tout de suite, au lieu d'attendre la fenêtre de minuit à 02h00
+    qui a déjà caché ce défaut sept fois.
+    """
+    import asyncio
+    from datetime import date as _date, datetime as _dt, timezone as _tz
+
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, DiscoveryMetrics
+
+    maintenant = _dt(2026, 10, 10, 23, 30, tzinfo=_tz.utc)
+
+    async def scenario() -> dict:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            # 6 989 lignes US en production ; deux suffisent à poser la
+            # question, et un `max()` ne compte pas les lignes.
+            await conn.execute(
+                insert(DiscoveryMetrics).values(
+                    symbol="AAPL", market_snapshot_date=_date(2026, 10, 1)
+                )
+            )
+            await conn.execute(
+                insert(DiscoveryMetrics).values(
+                    symbol="MSFT", market_snapshot_date=_date(2026, 10, 1)
+                )
+            )
+            await conn.execute(
+                insert(DiscoveryMetrics).values(
+                    symbol="PETR4.SA", market_snapshot_date=_date(2026, 10, 9)
+                )
+            )
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness(now=maintenant)
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    payload = asyncio.run(scenario())
+    us = payload["discovery_metrics_market"]
+    br = payload["discovery_metrics_market_bvmf"]
+
+    # La tranche US est datée par SES lignes, et son âge est le vrai.
+    assert us["snapshot_date"] == "2026-10-01"
+    assert us["age_days"] == 9
+    assert us["max_age_days"] == 4
+    assert us["stale"] is True
+
+    # Et la tranche brésilienne reste fraîche : le correctif ne déplace pas
+    # l'autre moitié. Un filtre qui rendrait les DEUX vieilles serait une
+    # régression silencieuse de la ligne BVMF.
+    assert br["snapshot_date"] == "2026-10-09"
+    assert br["age_days"] == 1
+    assert br["stale"] is False
+
+
+def test_the_B3_job_does_NOT_make_the_daily_discovery_market_job_INERT():
+    """**La panne MUETTE qui a réellement eu lieu, et la moitié du correctif
+    qui débloque le rafraîchissement.**
+
+    `/health` ne fait que DIRE l'âge. C'est `read_snapshot_date` qui décide si
+    le job travaille, et sans ce test la moitié « planificateur » du correctif
+    n'est gardée par rien — or c'est elle qui remet les 6 989 émetteurs US en
+    mouvement. Le mécanisme, lu dans `scheduler_runs` : `b3_market_cap`
+    (`30 21 * * 1-5`) écrit la date du jour sur ses 546 lignes `.SA`, puis 90
+    minutes plus tard `discovery_market` (`0 23 * * 1-5`) lit un `max()` non
+    filtré, y trouve la date du jour, et rend `skip`.
+
+    Les deux lectures sont faites côte à côte — sans filtre et avec — parce
+    que c'est l'ÉCART qui est la mesure : un test qui ne lirait que la valeur
+    filtrée passerait aussi sur une table où les deux tranches sont à la même
+    date, donc sur un scénario qui ne pose pas la question.
+    """
+    import asyncio
+    from datetime import date as _date
+
+    from sqlalchemy import func, insert, select
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import scripts.scheduled_refresh as sr
+    from app.db.models import Base, DiscoveryMetrics
+    from app.services.scheduled_refresh import JOBS, decide
+
+    aujourdhui = _date(2026, 10, 10)
+
+    async def lire() -> tuple[_date | None, _date | None]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(
+                insert(DiscoveryMetrics).values(
+                    symbol="AAPL", market_snapshot_date=_date(2026, 10, 1)
+                )
+            )
+            await conn.execute(
+                insert(DiscoveryMetrics).values(
+                    symbol="PETR4.SA", market_snapshot_date=aujourdhui
+                )
+            )
+        colonne = sr._SNAPSHOT_COLUMNS["discovery_metrics_market"]
+        original = sr.engine
+        sr.engine = engine
+        try:
+            async with engine.connect() as conn:
+                # Ce que le planificateur lisait AVANT : le `max()` nu.
+                sans = (await conn.execute(select(func.max(colonne)))).scalar_one()
+            # Ce qu'il lit MAINTENANT : la vraie fonction, filtre compris.
+            avec = await sr.read_snapshot_date("discovery_metrics_market")
+        finally:
+            sr.engine = original
+            await engine.dispose()
+        return sans, avec
+
+    sans_filtre, avec_filtre = asyncio.run(lire())
+    assert sans_filtre == aujourdhui  # la tranche .SA masquait la tranche US
+    assert avec_filtre == _date(2026, 10, 1)
+
+    job = JOBS["discovery_market"]
+    # Sans filtre : `skip`, tous les jours ouvrés, pour toujours.
+    avant = decide(job, snapshot_date=sans_filtre, today=aujourdhui)
+    assert avant.action == "skip" and avant.age_days == 0
+    assert avant.reason == "frais : 0 j < 1 j"  # la ligne exacte du journal
+    # Avec filtre : `run`, dès le premier passage après déploiement.
+    apres = decide(job, snapshot_date=avec_filtre, today=aujourdhui)
+    assert apres.action == "run" and apres.should_run is True
+    assert apres.age_days == 9
+
+    # Et le job brésilien n'est pas déplacé : sa propre lecture reste celle de
+    # ses propres lignes. Un correctif qui rendrait les deux jobs actifs tous
+    # les jours sur toute la table coûterait 627 requêtes B3 par séance pour
+    # rien.
+    bvmf = decide(
+        JOBS["b3_market_cap"], snapshot_date=aujourdhui, today=aujourdhui
+    )
+    assert bvmf.action == "skip"
 
 
 def test_the_three_exchange_rate_columns_exist_on_the_model():

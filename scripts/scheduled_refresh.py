@@ -83,7 +83,7 @@ import time
 from datetime import date, datetime, timezone
 from typing import Any, Awaitable, Callable, Iterable
 
-from sqlalchemy import func, select
+from sqlalchemy import func, not_, select
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
@@ -121,13 +121,45 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre
-# additif que dans `/api/v1/health`, et pour la même raison : sans filtre, la
-# tranche brésilienne de `discovery_metrics` hériterait de l'âge de la tranche
-# américaine, donc le planificateur la croirait fraîche chaque soir et ne
-# travaillerait jamais. Une garde d'âge qui lit la mauvaise ligne rend le job
-# inerte sans rien casser de visible.
+# additif que dans `/api/v1/health`, et pour la même raison : sans filtre, une
+# tranche hériterait de l'âge de l'autre, donc le planificateur la croirait
+# fraîche et ne travaillerait jamais. Une garde d'âge qui lit la mauvaise ligne
+# rend le job inerte sans rien casser de visible.
+#
+# **LA RÈGLE, et elle vaut dans LES DEUX SENS : deux jeux qui partagent une
+# colonne de date doivent TOUS DEUX porter un filtre.** Sinon celui qui écrit
+# le plus souvent date celui qui écrit le moins souvent, et laquelle des deux
+# moitiés masque l'autre ne dépend pas de l'ordre d'arrivée des chantiers mais
+# de la CADENCE d'écriture. Ce commentaire ne raisonnait que dans un sens — la
+# tranche brésilienne héritant de l'américaine — et c'est l'autre sens qui est
+# arrivé en production.
+#
+# La tranche BVMF, nommée UNE FOIS et réutilisée par son complément juste en
+# dessous : la négation d'une expression ne peut pas se désynchroniser d'elle,
+# là où un second littéral `"%.SA"` le pourrait.
+_BVMF_SLICE = DiscoveryMetrics.symbol.like("%.SA")
+
 _SNAPSHOT_FILTERS: dict[str, Any] = {
-    "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
+    "discovery_metrics_market_bvmf": _BVMF_SLICE,
+    # **ET LA TRANCHE AMÉRICAINE — c'est ICI que l'oubli coûtait vraiment.**
+    # `/health` ne fait que DIRE l'âge ; `read_snapshot_date` DÉCIDE. Sans ce
+    # filtre, le `max()` nu trouvait la date du jour écrite 90 minutes plus tôt
+    # par `b3_market_cap` sur les 546 lignes `.SA`, et `discovery_market`
+    # rendait `skip` — **tous les jours ouvrés, et pour toujours**. Journal réel
+    # relevé dans `scheduler_runs` : `skipped | frais : 0 j < 1 j` les 2, 5, 6,
+    # 7, 8 et 9 octobre 2026, soit chaque passage du cron depuis la première
+    # écriture brésilienne. Les capitalisations, Piotroski, Altman, ROIC, SIC et
+    # achats d'initiés des 6 989 émetteurs US ne se rafraîchissaient plus.
+    #
+    # Rien ne cassait, rien ne criait : `/health` servait `stale: false` parce
+    # qu'il lisait la même date fausse que le planificateur. **Deux lecteurs
+    # faux de la même façon se confirment l'un l'autre** — c'est pour ça que la
+    # garde qui compte est structurelle (complétude des filtres par colonne
+    # partagée) et pas une comparaison des deux registres entre eux.
+    #
+    # Mesures : `docs/phase0/discovery-metrics-symmetric-filter.md`,
+    # décision : `docs/discovery-metrics-symmetric-filter.md`.
+    "discovery_metrics_market": not_(_BVMF_SLICE),
     # La tranche B3 d'`universe`, par sa COLONNE de provenance et jamais par le
     # suffixe `.SA` : l'univers porte 1 453 lignes `.SA` venues de
     # FinanceDatabase, dont 659 BDR.

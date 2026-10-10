@@ -204,8 +204,47 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
 # Le discriminant est le suffixe de cotation et non `price_currency` : une
 # ligne brésilienne dont le cours est absent n'a pas de devise, et elle doit
 # quand même compter dans l'âge du jeu.
+#
+# La tranche BVMF de `discovery_metrics`, nommée UNE FOIS et réutilisée telle
+# quelle par son complément juste en dessous. Un second littéral `"%.SA"` à
+# côté du premier serait un second endroit à tenir en phase, et la forme même
+# du défaut que ce correctif referme : deux moitiés d'un partage, dont une
+# seule bouge.
+_BVMF_SLICE = DiscoveryMetrics.symbol.like("%.SA")
+
 _FRESHNESS_FILTERS: dict[str, Any] = {
-    "discovery_metrics_market_bvmf": DiscoveryMetrics.symbol.like("%.SA"),
+    "discovery_metrics_market_bvmf": _BVMF_SLICE,
+    # **ET SON SYMÉTRIQUE — la moitié que le chantier B3 a oubliée, sur SA
+    # PROPRE table.** La règle générale : *deux jeux qui partagent une colonne
+    # de date doivent TOUS DEUX porter un filtre, sinon celui qui écrit le plus
+    # souvent date celui qui écrit le moins souvent, et la garde d'âge devient
+    # inerte sans rien casser.* Elle était écrite trois paragraphes plus bas
+    # pour `universe`, et pas appliquée ici.
+    #
+    # Le mécanisme, mesuré en production le 2026-10-10 : `b3_market_cap`
+    # (`30 21 * * 1-5`) écrit la date du jour sur ses 546 lignes `.SA`, puis 90
+    # minutes plus tard `discovery_market` (`0 23 * * 1-5`) lit le `max()` NON
+    # FILTRÉ de la MÊME colonne, y trouve la date du jour, et saute. `/health`
+    # servait `discovery_metrics_market` à 1 jour et `stale: false` pour un
+    # seuil de 4, alors que ses 6 989 lignes US datent du 2026-10-01 — soit 9
+    # jours. Mesures : `docs/phase0/discovery-metrics-symmetric-filter.md`.
+    #
+    # **`not_(_BVMF_SLICE)` et pas `symbol.not_like("%.SA")`, et le motif n'est
+    # PAS la sémantique du NULL.** Mesuré le 2026-10-10 sur le moteur réel de
+    # la production, en lecture seule : `NOT (NULL LIKE '%.SA')` et
+    # `NULL NOT LIKE '%.SA'` rendent tous deux NULL, et SQLAlchemy compile les
+    # deux formes à l'identique. Elles sont donc rigoureusement
+    # interchangeables — c'est la mesure qui le dit, pas la documentation SQL.
+    # Le choix est structurel : la négation de l'expression du JUMEAU ne peut
+    # pas se désynchroniser de lui, là où une seconde chaîne littérale le
+    # pourrait.
+    #
+    # La partition est TOTALE sans qu'aucune ligne ne s'échappe : `symbol` est
+    # la clé PRIMAIRE de `discovery_metrics`, donc NOT NULL par contrainte de
+    # schéma, et aucun `LIKE` ne peut rendre `UNKNOWN`. Mesuré : 0 `symbol`
+    # NULL sur 7 535 lignes, dont 6 989 US et 546 `.SA` — les deux tranches se
+    # recomposent exactement.
+    "discovery_metrics_market": not_(_BVMF_SLICE),
     # Le discriminant est la colonne `provenance`, **jamais le suffixe du
     # symbole**. `universe` porte déjà 1 453 lignes `.SA` venues de
     # FinanceDatabase, dont 659 BDR : un filtre par suffixe daterait la

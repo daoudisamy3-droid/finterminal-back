@@ -26,6 +26,42 @@ Trois règles héritées de la Phase 0 (`phase0_risque_v2.md`), toutes mesurées
 Et une règle propre à l'étape 0 (`etape0_fx.md`) : la conversion USD se fait
 sur les **prix**, avant le rendement, au taux de référence ECB du jour même.
 Jour sans taux → rendement `null` → séance exclue. Jamais d'interpolation.
+
+CONTRIBUTION DE CHAQUE LIGNE AU RISQUE — décomposition d'Euler, bloc
+EMPIRIQUE seul (`docs/portfolio-risk-contribution.md`, mesures
+`docs/phase0/portfolio-risk-contribution.md`). `MCTR_i = (Σ_j w_j·cov_ij)/σ_p`,
+`contribution_i = w_i·MCTR_i`, `part_i = contribution_i/σ_p`. Le bloc `garch`
+n'y entre jamais : il est univarié, aucune covariance n'y existe, donc rien
+n'y est décomposé. Deux axes étiquetés, jamais additionnés entre eux —
+`by_ticker` par ligne et `by_quote_ticker` par sous-jacent. Quatre mesures
+fondent la forme servie, et chacune contredit une intuition :
+
+1. **Les σ_i de la décomposition sont ceux de la DIAGONALE du bloc, pas ceux
+   des lignes.** `volatility_daily_pct_by_ticker` est `sqrt(diag(cov))` sur
+   les séances INTERSECTÉES ; `positions[].volatility_annualized_pct` est
+   mesurée sur l'historique propre à chaque ligne. Mesuré en production le
+   2026-10-10 : l'écart va de −12,07 à +11,05 points annualisés selon la
+   ligne, et prendre les secondes fait manquer la recomposition de **1,439 %**
+   — treize ordres de grandeur au-dessus de l'écart de flottant.
+2. **L'écart de recomposition est un CHAMP, pas une promesse.** Mesuré sur six
+   blocs réels : au pire 2,50e-16 en relatif, soit un dernier bit — et
+   `Σ part_i` vaut exactement 1,0 sur trois blocs et 0,9999999999999999 sur
+   les trois autres. L'exactitude n'est pas une propriété, c'est une chance de
+   flottant, donc elle se sert au lieu de s'affirmer.
+3. **La matrice peut être SINGULIÈRE, et la décomposition reste définie** :
+   elle n'inverse rien. Deux lignes du portefeuille réel partagent un symbole
+   de cotation (`AIXA` et `AIXA.DE` → `AIXA.DE`), donc la matrice est de rang
+   5 sur 6. `np.linalg.inv` n'est PAS un détecteur fiable de ce défaut : sur
+   les trois lignes des fixtures il lève `Singular matrix`, sur les six lignes
+   de production il ne lève pas et rend un inverse dont `inv @ cov − I`
+   dépasse **1,18**. `conditioning` sert le rang, mesuré à chaque appel.
+4. **Ce doublon ne FAUSSE pas le risque, il le MASQUE.** Fusionner deux
+   colonnes identiques laisse la volatilité du bloc inchangée au bit près
+   (linéarité d'une somme pondérée) : il n'y a aucun double comptage à
+   corriger. Mais les deux lignes apparaissent à ~12 % de poids chacune et
+   portent ensemble la PREMIÈRE contribution du portefeuille — un lecteur qui
+   trie par poids ne la voit pas. D'où le second axe `by_quote_ticker`, qui
+   ne corrige rien et rend visible.
 """
 
 from __future__ import annotations
@@ -100,7 +136,13 @@ logger = logging.getLogger(__name__)
 # **v6** : séries ajustées des lignes cotées en sous-unité (GBp, GBX, ZAc, ILA)
 # RECONSTRUITES (`get_history`, cf. `total_return`) et bloc
 # `params.dividend_adjustment`. Contenu et forme changent : bump obligatoire.
-PORTFOLIO_SHAPE_VERSION = "v6"
+# **v7** : décomposition d'Euler (`portfolio.risk_contribution` et son jumeau
+# dans `portfolio_eur`) et `lines_sharing_a_quote_ticker` au premier niveau.
+# La forme change et le payload est caché 7 jours : sans bump, tout
+# portefeuille déjà chaud servirait un payload SANS le nouveau bloc jusqu'à
+# expiration, et le front le lirait comme une absence de mesure. C'est
+# exactement le défaut des PR #18/#19.
+PORTFOLIO_SHAPE_VERSION = "v7"
 # v1 → v2 : même correctif que le portefeuille — une ligne en pence avait une
 # volatilité bâtie sur un `Adj Close` faux d'un facteur 100 sur ses coupons —
 # plus `params.dividend_adjustment`. Une version par payload, chacune bumpée
@@ -135,6 +177,90 @@ MIN_SESSIONS_PORTFOLIO = 250
 # Garde de dégénérescence sur α : en dessous, « aucun effet ARCH » — le modèle
 # ne réagit plus aux chocs. Mesuré à 7,674e-10 sur un fit annoncé convergé.
 _ALPHA_FLOOR = 1e-6
+
+# --- Décomposition d'Euler : étiquettes et tolérance -------------------------
+
+RISK_CONTRIBUTION_METHOD = "euler"
+
+# D'OÙ SORTENT LES CONTRIBUTIONS, dit dans le payload. Le bloc `garch` est
+# UNIVARIÉ : il n'y a aucune covariance GARCH dans ce module, donc aucune
+# décomposition n'y est définie, et les deux blocs ne se mélangent jamais
+# (docstring du module). Mesuré en production le 2026-10-10, le bloc `garch`
+# d'une ligne de 455 séances est entièrement `null` (`insufficient_history`) :
+# une ligne absente du modèle ne peut pas porter une part d'un total qui, lui,
+# l'inclurait.
+RISK_CONTRIBUTION_MEASURED_ON = "empirical_covariance"
+
+# Deux refus, DISJOINTS, et tous deux atteignables (un test les parcourt).
+# `absent_from_covariance` : la ligne n'a aucun rendement exploitable, elle
+# n'est pas dans la matrice — sa cause est dans le `degraded_reason` de sa
+# propre ligne de `positions`. `not_measurable` : elle y est, mais sa
+# contribution n'est pas un nombre fini. Les confondre enverrait chercher la
+# panne au mauvais endroit, comme le `reason` de FINRA.
+REASON_ABSENT_FROM_COVARIANCE = "absent_from_covariance"
+REASON_NOT_MEASURABLE = "not_measurable"
+# Un GROUPE de lignes dont une seule manque n'est pas mesurable : la somme
+# serait servie sous le nom du sous-jacent alors qu'elle n'en couvre qu'une
+# partie. Distinct des deux refus ci-dessus — ici la ligne est peut-être
+# parfaitement mesurée, c'est sa VOISINE qui manque.
+REASON_INCOMPLETE_GROUP = "incomplete_group"
+# Le rang d'une matrice se lit par SVD, et la SVD peut ne pas converger
+# (mesuré : `LinAlgError: SVD did not converge` sur une matrice portant un
+# `nan`). Le conditionnement sort alors `null` avec cette raison plutôt que de
+# faire tomber tout le bloc.
+REASON_CONDITIONING_UNAVAILABLE = "conditioning_unavailable"
+
+# TOLÉRANCE MESURÉE, PAS CHOISIE. `Σ_i w_i·MCTR_i` vaut `(wᵀΣw)/σ_p`, donc
+# `σ_p` exactement — en arithmétique réelle. En flottant, l'ordre de sommation
+# diffère de celui de `w @ cov @ w` et l'écart est celui du dernier bit.
+# Mesuré sur six blocs réels (deux en production le 2026-10-10, quatre sur les
+# fixtures du dépôt) : |écart relatif| ≤ 2,50e-16, et l'écart absolu sur la
+# volatilité quotidienne ≤ 4,5e-16 point de pourcentage.
+#
+# 1e-12 est donc ~4 000 fois le pire écart mesuré — assez large pour ne jamais
+# rougir sur un changement de version de numpy ou de BLAS — et reste treize
+# ordres de grandeur SOUS la seule erreur de méthode que ce contrôle doit
+# attraper : mélanger la fenêtre du bloc et celle des lignes déplace la
+# recomposition de 1,439 % (production) et de −0,6948 % (fixtures).
+RECOMPOSITION_TOLERANCE_RELATIVE = 1e-12
+
+# Ce que le payload dit de lui-même. Les CINQ grandeurs servies ici sont
+# mesurées dans `docs/phase0/portfolio-risk-contribution.md`, et un test les
+# en extrait par regex pour refuser qu'une seule apparaisse sans s'y
+# retrouver littéralement.
+RISK_CONTRIBUTION_NOTE = (
+    "Décomposition d'Euler de la volatilité de CE bloc empirique, et de lui "
+    "seul : MCTR_i = (Σ_j w_j·cov_ij)/σ_p, contribution_i = w_i·MCTR_i, "
+    "part_i = contribution_i/σ_p. Le bloc `garch` est univarié — il n'existe "
+    "aucune covariance GARCH dans ce payload — donc rien n'y est décomposé et "
+    "les deux blocs ne se mélangent jamais. "
+    "Les σ_i utilisés sont ceux de la diagonale de ce bloc, mesurés sur ses "
+    "séances INTERSECTÉES, jamais ceux de "
+    "`positions[].volatility_annualized_pct`, qui portent l'historique propre "
+    "à chaque ligne : les deux fenêtres s'écartent jusqu'à 12,07 points "
+    "annualisés, et les mélanger fait manquer la recomposition de 1,439 %. "
+    "C'est pourquoi `recomposition` sert l'écart entre Σ w_i·MCTR_i et la "
+    "volatilité de ce bloc comme un CHAMP et non comme une promesse. "
+    "La décomposition n'inverse aucune matrice : elle reste définie à rang "
+    "incomplet, et `conditioning` donne ce rang à chaque appel. "
+    "DEUX AXES SERVIS, ÉTIQUETÉS, JAMAIS ADDITIONNÉS ENTRE EUX : `by_ticker` "
+    "découpe le risque par LIGNE, sur les mêmes clés que `weights` ; "
+    "`by_quote_ticker` le découpe par SYMBOLE DE COTATION, donc par "
+    "sous-jacent, en additionnant les lignes qui partagent le même symbole "
+    "(`lines_sharing_a_quote_ticker`, au premier niveau du payload). Les deux "
+    "somment chacun à 100 % du même risque. Le second existe parce que le "
+    "premier peut MASQUER une concentration sans la fausser : mesuré en "
+    "production le 2026-10-10, deux lignes pesant 11,95 % et 11,93 % portent "
+    "ensemble 32,89 % du risque de ce bloc, soit la première contribution du "
+    "portefeuille — un lecteur qui trie par poids ne la voit pas. La fusion "
+    "ne déplace aucun chiffre : par linéarité d'une somme pondérée, fusionner "
+    "deux colonnes identiques laisse la volatilité du bloc inchangée au bit "
+    "près et la part du groupe à un dernier bit près. Le second axe ne corrige "
+    "rien, il rend visible. "
+    "Une contribution de 0,0 est une MESURE ; une absence porte sa raison "
+    "dans son propre `degraded_reason`. "
+    "Mesures : docs/phase0/portfolio-risk-contribution.md."
+)
 
 _DEFAULT_TIMEZONE = "America/New_York"
 
@@ -437,28 +563,39 @@ def covariance_block(
     returns_by_ticker: Mapping[str, Mapping[date, float]],
     weights_by_ticker: Mapping[str, float],
     tickers: Sequence[str],
+    quote_by_ticker: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Volatilité de portefeuille et corrélations, sur séances intersectées.
+    """Volatilité de portefeuille, corrélations et contributions d'Euler.
 
     `vol_annualisée = sqrt(252 × wᵀΣw)`, Σ = covariance empirique (ddof=1) des
     rendements simples USD. Aucun modèle : ce bloc ne suppose ni loi, ni
     stationnarité, ni persistance. C'est ce qui le sépare du bloc GARCH.
+
+    `quote_by_ticker` ne sert QU'au second axe des contributions (par
+    sous-jacent) : il ne touche ni la matrice, ni les poids, ni la volatilité.
+    Absent, chaque ligne est son propre groupe.
     """
     usable = [t for t in tickers if returns_by_ticker.get(t)]
     pairwise = pairwise_session_counts(returns_by_ticker, usable)
 
     if len(usable) < 2:
-        return _empty_portfolio_block("insufficient_positions", pairwise)
+        return _empty_portfolio_block(
+            "insufficient_positions", pairwise, tickers, quote_by_ticker
+        )
 
     sessions = intersect_sessions(returns_by_ticker, usable)
     if len(sessions) < MIN_SESSIONS_PORTFOLIO:
-        block = _empty_portfolio_block("insufficient_intersection", pairwise)
+        block = _empty_portfolio_block(
+            "insufficient_intersection", pairwise, tickers, quote_by_ticker
+        )
         block["n_sessions"] = len(sessions)
         return block
 
     weights = np.array([weights_by_ticker.get(t, 0.0) for t in usable], dtype=float)
     if not np.isfinite(weights).all() or weights.sum() <= 0:
-        return _empty_portfolio_block("no_market_value", pairwise)
+        return _empty_portfolio_block(
+            "no_market_value", pairwise, tickers, quote_by_ticker
+        )
 
     matrix = np.array(
         [[returns_by_ticker[t][d] for d in sessions] for t in usable], dtype=float
@@ -466,7 +603,9 @@ def covariance_block(
     covariance = np.cov(matrix, ddof=1)
     variance = float(weights @ covariance @ weights)
     if not math.isfinite(variance) or variance <= 0:
-        return _empty_portfolio_block("degenerate_covariance", pairwise)
+        return _empty_portfolio_block(
+            "degenerate_covariance", pairwise, tickers, quote_by_ticker
+        )
 
     stdev = np.sqrt(np.diag(covariance))
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -491,6 +630,18 @@ def covariance_block(
             "daily_pct": daily * 100,
             "annualized_pct": daily * math.sqrt(ANNUALIZATION_FACTOR) * 100,
         },
+        # Calculé depuis `covariance` et `weights`, PAS depuis les champs
+        # servis juste en dessous. L'aller-retour `ρ_ij × σ_i × σ_j` retombe
+        # bien sur Σ (écart max mesuré 2,2e-19), mais il est INDÉFINI dès
+        # qu'une ligne a une variance nulle : la diagonale de `correlation`
+        # reste `null` dans ce cas, par doctrine, et le produit sort en `nan`.
+        # Mesuré : reconstruire Σ depuis le payload d'un bloc portant une
+        # ligne plate fait lever `LinAlgError: SVD did not converge`. Un
+        # consommateur ne peut donc pas refaire cette décomposition dans tous
+        # les cas — c'est la seconde raison de la servir.
+        "risk_contribution": _risk_contribution_block(
+            covariance, weights, usable, tickers, daily, quote_by_ticker
+        ),
         "n_sessions": len(sessions),
         "first_session": sessions[0].isoformat(),
         "last_session": sessions[-1].isoformat(),
@@ -509,10 +660,18 @@ def covariance_block(
     }
 
 
-def _empty_portfolio_block(reason: str, pairwise: dict[str, int]) -> dict[str, Any]:
+def _empty_portfolio_block(
+    reason: str,
+    pairwise: dict[str, int],
+    tickers: Sequence[str],
+    quote_by_ticker: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
     """Bloc portefeuille entièrement `null`, cause nommée."""
     return {
         "volatility": {"daily_pct": None, "annualized_pct": None},
+        "risk_contribution": _empty_risk_contribution(
+            reason, tickers, quote_by_ticker
+        ),
         "n_sessions": None,
         "first_session": None,
         "last_session": None,
@@ -522,6 +681,270 @@ def _empty_portfolio_block(reason: str, pairwise: dict[str, int]) -> dict[str, A
         "correlation": None,
         "pairwise_sessions": pairwise,
         "degraded_reason": reason,
+    }
+
+
+def _null_contribution(reason: str) -> dict[str, Any]:
+    """Contribution d'une ligne entièrement `null`, cause nommée.
+
+    Les champs sont PRÉSENTS et `null`, jamais absents : un champ qui apparaît
+    et disparaît selon le cas force le consommateur à tester sa présence avant
+    sa valeur, et c'est là que naissent les `?? 0`. Le contrat est celui de
+    `_position_row`.
+    """
+    return {
+        "weight": None,
+        "volatility_daily_pct": None,
+        "marginal_daily_pct": None,
+        "contribution_daily_pct": None,
+        "percent_of_total": None,
+        "degraded_reason": reason,
+    }
+
+
+def _group_by_quote(
+    tickers: Sequence[str], quote_by_ticker: Mapping[str, str] | None
+) -> dict[str, list[str]]:
+    """Lignes regroupées par symbole de COTATION, ordre d'apparition préservé.
+
+    Sans mapping, chaque ligne est son propre groupe — ce n'est pas une
+    hypothèse sur le monde, c'est la lecture exacte des entrées fournies : on
+    ne sait pas que deux tickers se cotent au même endroit, donc on ne le dit
+    pas. `_assemble` passe toujours le mapping réel, celui que
+    `resolve_quote_ticker` a servi pour charger les séries — jamais une
+    heuristique de suffixe.
+    """
+    groups: dict[str, list[str]] = {}
+    for ticker in tickers:
+        # AUCUNE normalisation de casse ici : les clés doivent être EXACTEMENT
+        # celles de `weights`, `tickers` et `positions[].ticker`. Deux
+        # conventions de casse dans un même payload, c'est un `by_ticker` qui
+        # ne se joint plus aux poids servis à côté.
+        quote = (quote_by_ticker or {}).get(ticker, ticker)
+        groups.setdefault(quote, []).append(ticker)
+    return groups
+
+
+def _empty_risk_contribution(
+    reason: str,
+    tickers: Sequence[str],
+    quote_by_ticker: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Décomposition entièrement `null`, LIGNE PAR LIGNE, cause nommée.
+
+    `by_ticker` énumère toutes les lignes plutôt que de rendre `null` en bloc :
+    une absence qui porte le nom de la ligne concernée coûte moins cher à
+    lire qu'un trou muet, et c'est la même règle que `coverage.missing_concepts`
+    ailleurs dans le dépôt.
+    """
+    return {
+        "method": RISK_CONTRIBUTION_METHOD,
+        "measured_on": RISK_CONTRIBUTION_MEASURED_ON,
+        "note": RISK_CONTRIBUTION_NOTE,
+        "by_ticker": {t: _null_contribution(reason) for t in tickers},
+        "by_quote_ticker": {
+            q: {
+                "tickers": sorted(g),
+                "lines": len(g),
+                "weight": None,
+                "marginal_daily_pct": None,
+                "contribution_daily_pct": None,
+                "percent_of_total": None,
+                "degraded_reason": reason,
+            }
+            for q, g in _group_by_quote(tickers, quote_by_ticker).items()
+        },
+        "recomposition": {
+            "sum_contribution_daily_pct": None,
+            "served_volatility_daily_pct": None,
+            "gap_daily_pct": None,
+            "gap_relative": None,
+            "tolerance_relative": RECOMPOSITION_TOLERANCE_RELATIVE,
+            "within_tolerance": None,
+            "sum_percent_of_total": None,
+            "sum_percent_of_total_gap": None,
+        },
+        "conditioning": {
+            "lines": None,
+            "rank": None,
+            "full_rank": None,
+            "smallest_eigenvalue": None,
+            "largest_eigenvalue": None,
+            "degraded_reason": reason,
+        },
+        "degraded_reason": reason,
+    }
+
+
+def _conditioning_block(covariance: np.ndarray, lines: int) -> dict[str, Any]:
+    """Rang et valeurs propres extrêmes de Σ — ce qui rend le refus d'inverser
+    vérifiable depuis la réponse.
+
+    La décomposition d'Euler n'inverse rien, donc elle survit à un rang
+    incomplet. Une variante qui inverserait (bêta d'une ligne contre le
+    portefeuille, risk parity) ne survivrait pas — et **`np.linalg.inv` n'est
+    pas un détecteur fiable** : sur la MÊME dégénérescence, il lève
+    `Singular matrix` sur la matrice 3×3 des fixtures en base dollar, et il ne
+    lève PAS sur la même 3×3 en base euro (`inv @ cov − I` y atteint 0,06) ni
+    sur la 6×6 de production (1,18). Il échouerait donc bruyamment une fois
+    sur deux et silencieusement l'autre. Le rang, lui, tombe dans tous les
+    cas.
+    """
+    try:
+        eigenvalues = np.linalg.eigvalsh(covariance)
+        rank = int(np.linalg.matrix_rank(covariance))
+    except np.linalg.LinAlgError as e:  # pragma: no cover — dépend de LAPACK
+        logger.warning("risk : conditionnement de la covariance illisible (%s)", e)
+        return {
+            "lines": lines,
+            "rank": None,
+            "full_rank": None,
+            "smallest_eigenvalue": None,
+            "largest_eigenvalue": None,
+            "degraded_reason": REASON_CONDITIONING_UNAVAILABLE,
+        }
+    # La plus petite valeur propre mesurée en production vaut −8,4e-22 : elle
+    # est NÉGATIVE. Une covariance empirique de rang incomplet n'est pas
+    # semi-définie positive en flottant, et ce signe est servi tel quel — le
+    # borner à zéro masquerait précisément la dégénérescence qu'on mesure.
+    return {
+        "lines": lines,
+        "rank": rank,
+        "full_rank": rank == lines,
+        "smallest_eigenvalue": float(eigenvalues[0]),
+        "largest_eigenvalue": float(eigenvalues[-1]),
+        "degraded_reason": None,
+    }
+
+
+def _risk_contribution_block(
+    covariance: np.ndarray,
+    weights: np.ndarray,
+    usable: Sequence[str],
+    tickers: Sequence[str],
+    daily: float,
+    quote_by_ticker: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Décomposition d'Euler de `daily` sur les lignes de `usable`.
+
+    `daily` est l'écart-type quotidien que le bloc SERT, pas une seconde
+    estimation : `Σ_i w_i·MCTR_i` doit le recomposer, et l'écart est servi.
+
+    Les lignes de `tickers` absentes de `usable` sont NOMMÉES avec leur refus
+    plutôt qu'omises — elles n'ont pas disparu du portefeuille, elles ne sont
+    simplement pas dans la matrice.
+    """
+    marginal = (covariance @ weights) / daily
+    contribution = weights * marginal
+    share = contribution / daily
+    sigma = np.sqrt(np.diag(covariance))
+
+    by_ticker: dict[str, dict[str, Any]] = {}
+    for index, ticker in enumerate(usable):
+        values = (
+            marginal[index],
+            contribution[index],
+            share[index],
+            sigma[index],
+            weights[index],
+        )
+        if not all(math.isfinite(float(v)) for v in values):
+            by_ticker[ticker] = _null_contribution(REASON_NOT_MEASURABLE)
+            continue
+        by_ticker[ticker] = {
+            "weight": float(weights[index]),
+            # RECOPIÉ depuis la diagonale, à côté de la contribution qu'il
+            # explique. C'est le même arbitrage que `capex_coherence`, recopié
+            # dans le bloc du DCF direct : un avertissement deux blocs plus
+            # haut ne serait pas vu, et c'est ici que le lecteur serait tenté
+            # d'aller chercher le σ de `positions[]`, qui est sur une AUTRE
+            # fenêtre.
+            "volatility_daily_pct": float(sigma[index]) * 100,
+            "marginal_daily_pct": float(marginal[index]) * 100,
+            "contribution_daily_pct": float(contribution[index]) * 100,
+            "percent_of_total": float(share[index]) * 100,
+            "degraded_reason": None,
+        }
+    for ticker in tickers:
+        by_ticker.setdefault(
+            ticker, _null_contribution(REASON_ABSENT_FROM_COVARIANCE)
+        )
+
+    # SECOND AXE, sur le même risque : par sous-jacent. Une simple somme des
+    # parts par ligne — la décomposition d'Euler est linéaire en les colonnes,
+    # donc fusionner deux colonnes identiques ne déplace rien (mesuré,
+    # 1,39e-17). Ce n'est pas une correction du premier axe, c'est une seconde
+    # lecture du MÊME total : les deux somment à 100 %, et on ne les additionne
+    # jamais entre eux — même règle que les trois axes de `/summary`.
+    by_quote_ticker: dict[str, dict[str, Any]] = {}
+    for quote, group in _group_by_quote(tickers, quote_by_ticker).items():
+        rows = [by_ticker[t] for t in group]
+        incomplete = next(
+            (r["degraded_reason"] for r in rows if r["degraded_reason"] is not None),
+            None,
+        )
+        entry: dict[str, Any] = {"tickers": sorted(group), "lines": len(group)}
+        if incomplete is not None:
+            entry.update(
+                weight=None,
+                marginal_daily_pct=None,
+                contribution_daily_pct=None,
+                percent_of_total=None,
+                # Une ligne seule garde SA raison ; un groupe de plusieurs
+                # dont une manque porte `incomplete_group`, parce que le
+                # défaut n'est plus celui de la ligne qu'on lit.
+                degraded_reason=incomplete
+                if len(group) == 1
+                else REASON_INCOMPLETE_GROUP,
+            )
+        else:
+            weight = sum(r["weight"] for r in rows)
+            contributed = sum(r["contribution_daily_pct"] for r in rows)
+            entry.update(
+                weight=weight,
+                # MCTR du groupe = celui de la colonne FUSIONNÉE, par
+                # linéarité. `null` si le groupe ne pèse rien : on ne divise
+                # pas par zéro pour servir un chiffre.
+                marginal_daily_pct=(contributed / weight) if weight else None,
+                contribution_daily_pct=contributed,
+                percent_of_total=sum(r["percent_of_total"] for r in rows),
+                degraded_reason=None,
+            )
+        by_quote_ticker[quote] = entry
+
+    # TOUT EN POINTS DE POURCENTAGE, et l'écart est la différence LITTÉRALE des
+    # deux champs servis à côté. Ce n'est pas cosmétique : calculé en fractions
+    # puis multiplié par 100, l'écart sortait à −3,47e-16 là où la différence
+    # des deux champs servis vaut −2,22e-16. Un lecteur qui refait la
+    # soustraction à la calculette doit retomber sur le chiffre servi, sinon le
+    # champ de contrôle a besoin d'être contrôlé à son tour.
+    recomposed_pct = float(contribution.sum()) * 100
+    served_pct = daily * 100
+    gap_pct = recomposed_pct - served_pct
+    gap_relative = gap_pct / served_pct
+    share_sum_pct = float(share.sum()) * 100
+    return {
+        "method": RISK_CONTRIBUTION_METHOD,
+        "measured_on": RISK_CONTRIBUTION_MEASURED_ON,
+        "note": RISK_CONTRIBUTION_NOTE,
+        "by_ticker": by_ticker,
+        "by_quote_ticker": by_quote_ticker,
+        "recomposition": {
+            "sum_contribution_daily_pct": recomposed_pct,
+            "served_volatility_daily_pct": served_pct,
+            # En POINT DE POURCENTAGE quotidien, la même unité que les deux
+            # champs du dessus — un écart servi dans une autre unité que les
+            # grandeurs qu'il sépare ne se vérifie pas à la calculette.
+            "gap_daily_pct": gap_pct,
+            "gap_relative": gap_relative,
+            "tolerance_relative": RECOMPOSITION_TOLERANCE_RELATIVE,
+            "within_tolerance": abs(gap_relative)
+            <= RECOMPOSITION_TOLERANCE_RELATIVE,
+            "sum_percent_of_total": share_sum_pct,
+            "sum_percent_of_total_gap": share_sum_pct - 100.0,
+        },
+        "conditioning": _conditioning_block(covariance, len(usable)),
+        "degraded_reason": None,
     }
 
 
@@ -1073,7 +1496,13 @@ class RiskService:
             row["weight_eur"] = eur_weights.get(row["ticker"])
 
         tickers = [row["ticker"] for row in rows]
-        portfolio = covariance_block(returns, weights, tickers)
+        # LE SYMBOLE DE COTATION EST UNE DONNÉE, PAS UNE DÉDUCTION : c'est
+        # celui que `resolve_quote_ticker` a servi pour charger la série de
+        # chaque ligne, quelques lignes plus haut. Deux tickers qui le
+        # partagent lisent le MÊME historique — ce n'est pas une
+        # ressemblance de nom, c'est la même série.
+        quote_by_ticker = {row["ticker"]: row["quote_ticker"] for row in rows}
+        portfolio = covariance_block(returns, weights, tickers, quote_by_ticker)
         # MÊME FONCTION, AUTRE SÉRIE. Le bloc euro n'est pas un changement
         # d'échelle du bloc dollar, et c'est la matrice qui le prouve : mesuré
         # sur les 4 lignes réelles, la corrélation RIO/AIXA passe de +0,2220 à
@@ -1087,7 +1516,9 @@ class RiskService:
         # le dénominateur. Ils sont quand même servis séparément, parce que
         # l'égalité cesse dès que deux lignes ont des dates de clôture
         # différentes — un jour férié d'un seul côté suffit.
-        portfolio_eur = covariance_block(eur_returns, eur_weights, tickers)
+        portfolio_eur = covariance_block(
+            eur_returns, eur_weights, tickers, quote_by_ticker
+        )
 
         garch: dict[str, Any] = {}
         for row in rows:
@@ -1171,6 +1602,17 @@ class RiskService:
             # défaut, jamais le fixing suivant.
             "fx_source": FX_SOURCE_ECB,
             "fx_as_of": _last_fixing_on_or_before(eurusd, as_of or cutoff),
+            # DEUX LIGNES, UN SOUS-JACENT : le fait est servi au premier
+            # niveau parce qu'il ne concerne pas un bloc mais la COMPOSITION.
+            # `{}` quand aucune ligne n'en partage — une absence mesurée, pas
+            # un champ qui disparaît. Ce qu'il change à la lecture est dans
+            # `risk_contribution.by_quote_ticker` : le risque n'est pas
+            # faussé par le doublon, il est MASQUÉ par lui.
+            "lines_sharing_a_quote_ticker": {
+                quote: group
+                for quote, group in _group_by_quote(tickers, quote_by_ticker).items()
+                if len(group) > 1
+            },
             "positions": rows,
             "portfolio": portfolio,
             "portfolio_eur": portfolio_eur,

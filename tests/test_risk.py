@@ -557,10 +557,22 @@ def test_the_shape_bump_is_what_protects_the_seven_day_cache():
     `/summary`, lui, n'est pas caché et n'a pas eu à bumper : la règle est
     « bumper quand la version protège un cache », pas « bumper à chaque
     champ ».
+
+    L'épingle n'est plus littérale, et c'est la leçon de
+    `test_the_dca_version_is_INDEPENDENT_of_the_summary_one` : écrite
+    `== "v6"`, elle tombait sur le bump suivant (v7, la décomposition
+    d'Euler — `docs/portfolio-risk-contribution.md`) et mesurait le NUMÉRO au
+    lieu de l'INTENTION. Ce qui doit tenir à tous les numéros : la version du
+    MODULE est celle qui entre dans la clé, et c'est vérifié en la lisant au
+    lieu de la recopier.
     """
-    assert PORTFOLIO_SHAPE_VERSION == "v6"
     positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
-    assert "V6" in build_cache_key(positions, date(2026, 8, 19)).split(":")
+    parts = build_cache_key(positions, date(2026, 8, 19)).split(":")
+    assert PORTFOLIO_SHAPE_VERSION.upper() in parts
+    # Et aucune version PÉRIMÉE ne traîne dans la clé : un bump qui laisserait
+    # l'ancienne valeur quelque part ne protégerait rien.
+    stale = {f"V{n}" for n in range(1, 20)} - {PORTFOLIO_SHAPE_VERSION.upper()}
+    assert not stale & set(parts)
 
 
 def test_a_fixing_later_than_the_reference_session_is_never_named():

@@ -189,6 +189,47 @@ def register(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def ticker_volatility_cones(symbol: str) -> dict[str, Any]:
+        """Cônes de volatilité réalisée : OÙ SE SITUE la volatilité du moment.
+
+        Pour huit longueurs de fenêtre (10 à 252 séances), la distribution de
+        la volatilité réalisée glissante sur TOUT l'historique disponible (min,
+        p25, médiane, p75, max), la valeur COURANTE de cette fenêtre, et son
+        PERCENTILE dans sa propre distribution.
+
+        CE N'EST PAS UNE PRÉVISION (`params.is_forecast: false`) et ce n'est
+        pas le GARCH de `ticker_volatility`, qui vit sur le même onglet : là un
+        modèle ajusté et une variance à H+1, ici aucun paramètre estimé. Un
+        percentile est une coordonnée — il ne dit ni ce que la volatilité va
+        faire, ni si son niveau est souhaitable.
+
+        DANS LA DEVISE DE COTATION, sans conversion, comme `ticker_volatility`.
+        Non comparable à `volatility_annualized_pct.eur` de `portfolio_risk`.
+
+        LE SEUIL DE 1 000 SÉANCES DE `ticker_volatility` N'EST PAS HÉRITÉ : il
+        protège l'estimation d'une persistance GARCH, et un cône n'estime rien.
+        Chaque fenêtre porte son propre seuil — au moins cinq fenêtres NON
+        CHEVAUCHANTES, de sorte qu'au plus 25 % du jeu de comparaison recouvre
+        la fenêtre courante. Sous le seuil : `status:
+        "insufficient_history"`, tout à `null`, et LES DEUX COMPTES servis
+        (`observations`, `observations_required`). Mesuré sur TTAN (457
+        séances) : 5 fenêtres servies, 3 refusées, là où son GARCH est
+        entièrement `null`.
+
+        QUOTIDIEN SEUL, mesuré : 61 seaux hebdomadaires sur 1 998 de RIO.L —
+        3,05 % — portent une ouverture qu'aucune séance du quotidien ne porte,
+        0 sur 2 392 pour AAPL. Estimateur close-to-close et lui seul : 20,07 %
+        des séances de RIO.L portent `High == Low`, donc une fourchette nulle
+        qu'aucun estimateur de Parkinson ou Garman-Klass n'accepte.
+
+        Aucune fenêtre servable -> 404 `out_of_coverage`. Chaque chiffre de
+        cette description est refait par
+        `python -m scripts.measure_volatility_cones all` et écrit dans
+        docs/phase0/volatility-cones.md.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/volatility-cones")
+
+    @server.tool()
     async def ticker_risk_metrics(symbol: str, benchmark: str | None = None) -> dict[str, Any]:
         """Drawdown, VaR/CVaR historiques, bêta et rendements glissants du titre.
 

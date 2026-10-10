@@ -371,6 +371,32 @@ def build_cache_key(positions: Sequence[Mapping[str, Any]], cutoff: date) -> str
     )
 
 
+def build_ticker_cones_cache_key(symbol: str, cutoff: date) -> str:
+    """Clé de cache des cônes : famille `risk`, ticker, `as_of`.
+
+    La version de forme vit dans `volatility_cones.CONE_SHAPE_VERSION`, à côté
+    du payload qu'elle protège — elle est lue ici par import LOCAL pour la même
+    raison de cycle que `compute_ticker_volatility_cones`.
+
+    **Pas de nouvelle entrée dans `CACHE_TTL`, et c'est argumenté.** Le payload
+    est fonction de (`as_of`, historique complet) : la clé porte `as_of`, donc
+    une séance close produit une clé neuve et l'invalidation est portée par la
+    CLÉ, pas par le TTL — exactement comme `/portfolio/risk`. Ouvrir une entrée
+    `volatility_cones` laisserait croire que cette famille change à une autre
+    cadence que les deux autres familles de risque, ce qui serait faux : les
+    trois lisent les mêmes clôtures quotidiennes.
+    """
+    from app.services.volatility_cones import CONE_SHAPE_VERSION
+
+    return Cache.build_key(
+        "ticker",
+        "volatility_cones",
+        CONE_SHAPE_VERSION,
+        symbol.upper(),
+        cutoff.isoformat(),
+    )
+
+
 def build_ticker_volatility_cache_key(symbol: str, cutoff: date) -> str:
     """Clé de cache de la volatilité d'un ticker : famille `risk`, ticker, `as_of`.
 
@@ -1165,9 +1191,23 @@ class RiskService:
         self.ecb = ecb
 
     async def _load_closes(
-        self, quote_ticker: str, until: date, *, strict: bool = False
+        self,
+        quote_ticker: str,
+        until: date,
+        *,
+        strict: bool = False,
+        period: str = LOOKBACK_PERIOD,
     ) -> dict[date, float] | None:
-        """Clôtures 5 ans d'un symbole. `None` si la source est en panne.
+        """Clôtures d'un symbole, bornées à `until`. `None` si la source tombe.
+
+        `period` vaut 5 ans par défaut — la fenêtre du GARCH et du bloc
+        portefeuille. Les cônes de volatilité réalisée passent `max` : ils
+        situent la volatilité du moment dans son PROPRE historique, donc le
+        plus long disponible. Le paramètre existe pour que ce soit **le même
+        chemin de chargement**, pas un second : une deuxième construction de
+        série divergerait un jour sans crier, et le namespace de cache de
+        `get_history` porte déjà `period`, donc deux fenêtres ne peuvent pas
+        partager une entrée.
 
         `strict=True` laisse remonter `TickerNotFoundError` : sur un endpoint
         mono-ticker, un symbole qui n'existe pas est un 404, pas un 503 — un
@@ -1177,7 +1217,7 @@ class RiskService:
         """
         try:
             rows = await self.yfinance.get_history(
-                quote_ticker, period=LOOKBACK_PERIOD, interval="1d"
+                quote_ticker, period=period, interval="1d"
             )
         except TickerNotFoundError:
             if strict:
@@ -1404,6 +1444,85 @@ class RiskService:
                 e.reason,
             )
             return None, "price_history_unavailable"
+
+    async def compute_ticker_volatility_cones(
+        self, symbol: str, *, now: datetime | None = None
+    ) -> dict[str, Any]:
+        """Cônes de volatilité réalisée d'un titre, dans sa devise de cotation.
+
+        **L'horloge est lue UNE FOIS, ici, et passée partout ensuite.** C'est la
+        leçon du défaut de production de back #145, où deux appelants lisaient
+        deux horloges (`datetime.now(timezone.utc).date()` contre
+        `date.today()`) : `as_of`, la clé de cache et `computed_at` doivent
+        tous les trois descendre du MÊME instant, sinon un payload peut porter
+        une date de séance et un horodatage qui ne s'accordent pas. `now` est
+        injectable pour les tests, jamais relu au milieu du calcul.
+
+        Même moteur de séries que `/volatility` et `/risk-metrics`, sur `max`
+        au lieu de `5y` ou `10y` : un cône situe la volatilité dans son PROPRE
+        historique. Aucune conversion de change, même raison que `/volatility`.
+
+        **Le seuil de 1 000 séances de `/volatility` n'est PAS hérité**, et
+        c'est argumenté dans `docs/volatility-cones.md` : il existe pour qu'une
+        persistance GARCH soit estimée et non bruitée, or un cône n'estime
+        aucun paramètre. Le cône porte son propre seuil, PAR FENÊTRE. Mesuré
+        sur TTAN (457 séances, GARCH entièrement `null`) : cinq fenêtres sur
+        huit sont servies, trois refusées avec leurs deux comptes. Un historique
+        trop court pour TOUTE fenêtre sort en 404 `out_of_coverage`, comme
+        `/volatility` — mais pour sa propre raison.
+        """
+        # Import LOCAL et non en tête de module : `volatility_cones` importe
+        # `annualized_volatility_pct` et `simple_returns` d'ici, précisément
+        # pour ne pas réécrire la convention d'annualisation. L'importer en
+        # tête fermerait le cycle et casserait le boot.
+        from app.services import volatility_cones as cones
+
+        symbol = symbol.upper()
+        instant = now or datetime.now(tz=timezone.utc)
+        info = await self._load_quote_metadata(symbol)
+        currency = info.get("currency")
+        timezone_name = info.get("exchangeTimezoneName")
+        cutoff = last_closed_session_date(instant, timezone_name)
+
+        cache_key = build_ticker_cones_cache_key(symbol, cutoff)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        closes = await self._load_closes(
+            symbol, cutoff, strict=True, period=cones.LOOKBACK_PERIOD
+        )
+        if closes is None:
+            raise SourceUnavailableError(
+                "yfinance", f"historique de prix indisponible pour {symbol}"
+            )
+        if not closes:
+            raise OutOfCoverageError(
+                symbol,
+                "aucune séance close exploitable : il n'y a pas d'historique "
+                "dans lequel situer la volatilité du moment",
+            )
+
+        payload = await asyncio.to_thread(
+            cones.volatility_cones_payload,
+            symbol,
+            closes,
+            currency,
+            timezone_name,
+            computed_at=instant,
+        )
+        if cones.every_window_refused(payload):
+            shortest = payload["cones"][0]
+            raise OutOfCoverageError(
+                symbol,
+                f"{len(closes)} séances exploitables : aucune des "
+                f"{len(payload['cones'])} fenêtres n'atteint son seuil — la "
+                f"plus courte en exige {shortest['observations_required']} "
+                f"observations glissantes et n'en a que "
+                f"{shortest['observations']}",
+            )
+        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        return payload
 
     async def compute_ticker_risk_metrics(
         self, symbol: str, benchmark_override: str | None = None

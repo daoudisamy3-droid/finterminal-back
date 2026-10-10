@@ -206,7 +206,7 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Estimations forward pluriannuelles (fourchette, nombre d’analystes) | Fiche ticker › Analystes | Ajout | scraping | Anti-robot agressif : risque élevé depuis Railway. |
 | Communiqués des émetteurs étrangers (6-K) | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Équivalent du 8-K pour RIO. |
 | Actualités hors US en repli | Fiche ticker › News & Filings | Ajout | scraping | Finnhub ne couvre que les US. |
-| Cônes de volatilité réalisée | Fiche ticker › Risque | Ajout | calcul interne | Situe la volatilité du moment dans son historique. |
+| Cônes de volatilité réalisée | Fiche ticker › Risque | Ajout | calcul interne | **Back livré (#157)**, front à faire. Huit fenêtres de 10 à 252 séances sur tout l'historique ; seuil PAR FENÊTRE, pas les 1 000 séances du GARCH. |
 | Attribution de performance (Brinson) | Portefeuille › Benchmark | Ajout | calcul interne | Poids de l’indice approximés. |
 | Frais et performances des ETF halal US | Portefeuille › Benchmark | Ajout | officiel | Comparaison entre véhicules charia. |
 | État des séances par région | Marchés › Indices · Forex · Matières | Ajout | non officiel | Ouvert ou fermé, sans table de jours fériés. |
@@ -483,7 +483,7 @@ Nouvel onglet ticker.
 | Volatilité GARCH (carte existante, déplacée ici) | À afficher | P2 | calcul interne | /volatility existant | Regroupe les mesures de risque au même endroit. |
 | VaR et CVaR historiques | Ajout | P1 | calcul interne | OHLCV existant | Perte extrême probable. |
 | Volatilité implicite et chaîne d’options | Ajout | P2 | non officiel | yfinance option_chain · Cboe | Mesure de risque seulement ; aucune option détenue. |
-| Cônes de volatilité réalisée | Ajout | P3 | calcul interne | méthode OpenBB | Situe la volatilité du moment dans son historique. |
+| Cônes de volatilité réalisée | Ajout | P3 | calcul interne | méthode OpenBB | **Back livré (#157)**, front à faire. Distribution de la volatilité réalisée glissante (min/p25/médiane/p75/max), valeur courante et son percentile, par fenêtre. Seuil en fenêtres NON CHEVAUCHANTES (`k = 5`, part recouvrante ≤ 25 %) et non les 1 000 séances de `/volatility` : un cône n'estime aucun paramètre. TTAN sert 5 fenêtres sur 8 là où son GARCH est entièrement `null`. Quotidien seul (3,05 % des seaux hebdo de RIO.L portent une ouverture orpheline), close-to-close seul (20,07 % des séances de RIO.L ont `High == Low`), devise de cotation sans conversion, payload 7,3 à 7,6 Ko. Aucun verdict. |
 
 ### Portefeuille
 

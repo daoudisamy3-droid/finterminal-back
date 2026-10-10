@@ -887,7 +887,7 @@ def test_the_MCP_tool_is_counted_by_MODULE_and_its_name_is_found_by_SWEEP():
     register(server)
     tools = run(server.list_tools())
     names = [t.name for t in tools]
-    assert len(tools) == 37, (
+    assert len(tools) == 38, (
         "compteur du MODULE `mcp_tools_ticker`, pas le total global"
     )
     assert len(set(names)) == len(names), "deux outils portent le même nom"

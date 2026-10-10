@@ -1202,6 +1202,65 @@ async def get_implied_volatility(
     }
 
 
+@router.get("/{symbol}/volatility-cones")
+async def get_volatility_cones(request: Request, symbol: str) -> dict[str, Any]:
+    """Cônes de volatilité réalisée : SITUER la volatilité du moment, pas la prévoir.
+
+    Pour huit longueurs de fenêtre (10 à 252 séances), la distribution de la
+    volatilité réalisée glissante sur **tout l'historique disponible** — min,
+    p25, médiane, p75, max — la valeur **courante** de cette même fenêtre, et
+    son **percentile** dans sa propre distribution. Un percentile est une
+    coordonnée : il ne dit ni ce que la volatilité va faire, ni si son niveau
+    est souhaitable.
+
+    **Ce n'est pas le GARCH de `/volatility`**, qui vit sur le même onglet. Là,
+    un modèle ajusté et une variance à H+1 ; ici, aucun paramètre estimé,
+    aucune hypothèse de loi, et `params.is_forecast: false`. Les deux ne se
+    remplacent pas.
+
+    **Dans la devise de COTATION, sans conversion**, comme `/volatility` : hors
+    contexte portefeuille, la part EUR/USD d'une ligne en euros est du bruit
+    importé. Le chiffre n'est donc pas comparable à
+    `volatility_annualized_pct.eur` de `/portfolio/risk`.
+
+    **Le seuil de 1 000 séances de `/volatility` n'est pas hérité.** Il protège
+    l'estimation d'une persistance GARCH, et un cône n'estime rien. Le cône
+    porte **son propre seuil, par fenêtre** : au moins cinq fenêtres NON
+    CHEVAUCHANTES, de sorte qu'au plus 25 % du jeu de comparaison recouvre la
+    fenêtre courante. Sous le seuil, la fenêtre sort à `null` avec sa raison et
+    **ses deux comptes** (`observations`, `observations_required`) — jamais un
+    chiffre bâti sur des fenêtres quasi identiques. Mesuré sur TTAN, 457
+    séances : cinq fenêtres servies, trois refusées, là où son GARCH est
+    entièrement `null`.
+
+    **Le QUOTIDIEN seul**, et c'est mesuré : 61 seaux hebdomadaires sur 1 998
+    de RIO.L — **3,05 %** — portent une ouverture qu'aucune séance du quotidien
+    ne porte, contre 0 sur 2 392 pour AAPL. L'estimateur est le close-to-close
+    et il est seul, parce que les estimateurs à fourchette liraient des colonnes
+    dont **20,07 %** des séances de RIO.L portent `High == Low`.
+
+    Aucune fenêtre servable → 404 `out_of_coverage`. Symbole introuvable → 404
+    nu. Source de prix en panne → 503. Décision :
+    `docs/volatility-cones.md`, mesures : `docs/phase0/volatility-cones.md`.
+    """
+    service = request.app.state.risk
+    try:
+        data = await service.compute_ticker_volatility_cones(symbol)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
+    except SourceUnavailableError as e:
+        logger.warning(
+            "volatility-cones : source indisponible sur %s : %s", symbol, e.reason
+        )
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    return {
+        "source": "yfinance",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "volatility_cones",
+    }
+
+
 @router.get("/{symbol}/risk-metrics")
 async def get_risk_metrics(
     request: Request,

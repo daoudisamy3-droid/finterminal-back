@@ -670,7 +670,15 @@ def test_the_mcp_tool_count_is_unchanged():
     serveur = FastMCP("test")
     register(serveur)
     noms = {t.name for t in asyncio.run(serveur.list_tools())}
-    assert len(noms) == 37
+    # 2026-10-10 : 37 -> 38, `ticker_volatility_cones` ajouté dans CE module
+    # par le lot des cônes de volatilité réalisée (le 37e venait du lot voisin
+    # de la volatilité implicite). **La limite du sous-compteur se voit ici** :
+    # il protège d'une branche voisine qui touche un AUTRE module, pas d'une
+    # qui touche le même. Et le dépôt porte PLUS de compteurs épinglés que les
+    # quatre annoncés par `CLAUDE.md` — treize au 2026-10-10, retrouvés par
+    # `grep -rn "len(noms) ==\|len(tools) ==\|len(names) ==\|len(set(names))"
+    # tests/`, jamais de mémoire.
+    assert len(noms) == 38
     assert "ticker_fundamentals_long" in noms
     assert not [n for n in noms if "ttm" in n.lower()]
 

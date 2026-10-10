@@ -961,7 +961,13 @@ class PortfolioService:
         return payload
 
     async def get_portfolio_performance(
-        self, db: AsyncSession, ecb: Any, *, as_of: date | None = None
+        self,
+        db: AsyncSession,
+        ecb: Any,
+        *,
+        as_of: date | None = None,
+        mirr_finance_rate: float | None = None,
+        mirr_reinvestment_rate: float | None = None,
     ) -> dict[str, Any]:
         """TWR, risque et ratios du portefeuille contre ISDW.L, HORS FLUX.
 
@@ -1003,6 +1009,8 @@ class PortfolioService:
                 benchmark=benchmark_meta,
                 estr=None,
                 money_weighted=money_weighted,
+                mirr_finance_rate=mirr_finance_rate,
+                mirr_reinvestment_rate=mirr_reinvestment_rate,
             )
             payload["unavailable_reason"] = (
                 flow_reason
@@ -1033,18 +1041,36 @@ class PortfolioService:
             benchmark=benchmark_meta,
             estr=estr,
             money_weighted=money_weighted,
+            mirr_finance_rate=mirr_finance_rate,
+            mirr_reinvestment_rate=mirr_reinvestment_rate,
         )
         payload["history_source"] = _history_source(history)
         payload["fx_source"] = FX_SOURCE_YFINANCE
         return payload
 
     async def _money_weighted_block(self, db: AsyncSession) -> dict[str, Any]:
-        """Le XIRR tel que `/summary` le sert — relu, jamais recalculé ici."""
+        """Le XIRR tel que `/summary` le sert — relu, jamais recalculé ici.
+
+        **Il sert aussi les DEUX termes dont le MIRR a besoin et que lui seul
+        connaît** : `terminal_value_eur` (la valeur terminale que le XIRR a
+        réellement escomptée, c'est-à-dire `totals.current_value_eur`) et
+        `xirr_valuation_date` (la date des PRIX, décidée par
+        `priced_valuation_date`). Le MIRR les LIT ici au lieu de les refaire.
+
+        Ce n'est pas une précaution de style : mesuré le 2026-10-09, la valeur
+        terminale de `/summary` vaut **312,8709884526533 €** (prix de marché)
+        et le dernier point de la courbe de `/history` **312,87099623420823 €**
+        (clôtures). Deux nombres à 7,8e-6 € l'un de l'autre, donc deux nombres
+        qu'aucune relecture ne distinguerait — et un MIRR bâti sur le second
+        reposerait sur une valeur terminale que le XIRR n'a jamais vue.
+        """
         note = (
-            "XIRR = rendement PONDÉRÉ PAR L'ARGENT, valorisé aux prix de "
-            "marché de l'instant. Le TWR est pondéré par le TEMPS et arrêté à "
-            "la dernière séance close : les deux ne mesurent pas la même chose "
-            "et ne se réconcilient pas."
+            "XIRR et MIRR = rendements PONDÉRÉS PAR L'ARGENT, valorisés aux "
+            "prix de marché de l'instant ; le MIRR sous une hypothèse de "
+            "réinvestissement EXPLICITE, le XIRR sans aucune. Le TWR est "
+            "pondéré par le TEMPS et arrêté à la dernière séance close. Les "
+            "TROIS ne mesurent pas la même chose, ne se réconcilient pas et "
+            "ne se classent pas."
         )
         keys = (
             "xirr",
@@ -1053,6 +1079,7 @@ class PortfolioService:
             "xirr_window_days",
             "xirr_day_count",
             "xirr_horizon_warning",
+            "xirr_first_cash_flow",
         )
         try:
             totals = (await self.get_portfolio_summary(db)).get("totals") or {}
@@ -1063,11 +1090,17 @@ class PortfolioService:
                 "note": note,
                 **{key: None for key in keys},
                 "xirr_unavailable_reason": "summary_unavailable",
+                "terminal_value_eur": None,
             }
         return {
             "source": "/portfolio/summary",
             "note": note,
             **{key: totals.get(key) for key in keys},
+            # La valeur terminale du calcul pondéré par l'argent, servie sous
+            # son RÔLE et non sous son nom de total : dans `money_weighted`,
+            # `current_value_eur` se lirait comme une duplication du total de
+            # `/summary`, alors que c'est le dernier FLUX du XIRR.
+            "terminal_value_eur": totals.get("current_value_eur"),
         }
 
     @staticmethod

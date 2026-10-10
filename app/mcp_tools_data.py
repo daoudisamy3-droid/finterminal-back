@@ -246,10 +246,31 @@ def register(server: FastMCP) -> None:
         +23,8 % de TWR). `value_change` porte ce contraste, `twr` la
         performance.
 
-        `twr` est pondéré par le TEMPS ; `money_weighted` recopie le XIRR de
-        `portfolio_summary`, pondéré par l'ARGENT. Les deux ne se
-        réconcilient pas, et ni l'un ni l'autre ne remplace
+        TROIS MESURES DE RENDEMENT, ET ELLES NE SE RÉCONCILIENT PAS. `twr` est
+        pondéré par le TEMPS. `money_weighted` porte les deux mesures pondérées
+        par l'ARGENT : le `xirr` recopié de `portfolio_summary`, et le `mirr`
+        calculé sur les MÊMES flux, la MÊME valeur terminale
+        (`terminal_value_eur`) et la MÊME date de valorisation. Aucune des
+        trois ne classe les autres, et aucune ne remplace
         `portfolio_benchmark` (mêmes flux placés dans l'ETF).
+
+        LE MIRR POSE CE QUE LE XIRR SUPPOSE. Il exige deux hypothèses — un taux
+        de FINANCEMENT pour les flux négatifs, un taux de RÉINVESTISSEMENT pour
+        les flux positifs — toutes deux posées à l'€STR moyen de la fenêtre,
+        celui que `risk_free` sert dans la même réponse, et toutes deux
+        surchargeables par requête. `mirr_rate_assumption` porte la série, son
+        auteur, sa méthode, ses bornes de date et son âge en jours.
+
+        L'ÉCART MIRR − XIRR NE MESURE QUE CETTE HYPOTHÈSE. Quand les deux taux
+        posés valent le XIRR, le MIRR vaut le XIRR — c'est la définition du
+        TRI. `mirr_vs_xirr_pp` mesure donc la distance entre les taux déclarés
+        et le taux interne du portefeuille, jamais une qualité de gestion. Un
+        taux de réinvestissement plus bas que le taux interne donne
+        mécaniquement un MIRR plus bas que le XIRR. Mesures :
+        docs/phase0/portfolio-mirr.md.
+
+        `mirr: null` + `mirr_unavailable_reason` quand il manque un achat, une
+        rentrée, une durée, une valeur terminale ou le taux — JAMAIS `0.0`.
 
         CHAQUE RATIO A SON SEUIL D'OBSERVATIONS, mesuré : sous le seuil,
         `value: null` et `unavailable_reason: insufficient_history`, avec les

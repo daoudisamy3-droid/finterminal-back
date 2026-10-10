@@ -675,7 +675,7 @@ def test_no_new_mcp_tool_was_added_for_the_weekly_and_monthly_candles():
     """
     noms = set(_mcp_tools())
 
-    assert len(noms) == 36
+    assert len(noms) == 37
     assert "ticker_ohlcv" in noms
     intervalles = sorted(
         n

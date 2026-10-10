@@ -1111,6 +1111,97 @@ async def get_volatility(request: Request, symbol: str) -> dict[str, Any]:
     }
 
 
+@router.get("/{symbol}/implied-volatility")
+async def get_implied_volatility(
+    request: Request,
+    symbol: str,
+    expiration: str | None = Query(
+        None,
+        min_length=10,
+        max_length=10,
+        description=(
+            "Échéance (ISO `AAAA-MM-JJ`) dont le skew est servi. Sans elle, "
+            "l'échéance la plus proche. Une échéance non listée rend 404 "
+            "`out_of_coverage` AVEC la liste de celles que la source sert : le "
+            "calendrier d'options n'est pas régulier, et les écarts entre deux "
+            "échéances consécutives vont de 2 à 364 jours sur le panel mesuré."
+        ),
+    ),
+) -> dict[str, Any]:
+    """Volatilité implicite à la monnaie, structure par terme et skew.
+
+    **MESURE DE RISQUE SEULEMENT. Aucune option n'est détenue, aucune position
+    n'est suggérée, aucun verdict n'est servi** — aucun ordre de préférence,
+    aucun qualificatif, aucune lecture de l'écart. Un test grep une liste de mots
+    interdits dans les textes réellement servis par cette route et par son
+    outil MCP.
+
+    **La volatilité implicite est un PRIX, pas une mesure du passé.** Elle est
+    extraite du prix auquel un contrat se négocie aujourd'hui ; la volatilité
+    réalisée et le GARCH(1,1) de `/volatility` sont calculés sur des clôtures
+    déjà observées. Les deux s'expriment en pourcentage annualisé et ne
+    mesurent pas la même chose : le bloc `comparison` les sert côte à côte avec
+    **chaque base étiquetée** et l'écart en POINTS, comme `/cost-of-capital`
+    sert les deux bases de l'écart ROIC − WACC. `comparable` y est toujours
+    faux, sur `horizon_mismatch` : la jambe implicite court jusqu'à l'échéance,
+    la jambe modèle prévoit la séance suivante.
+
+    **`impliedVolatility == 0.0` n'existe pas chez la source** — 0 ligne sur
+    4 907 mesurées. Sa sentinelle d'absence vaut `1.0000000000000003e-05`,
+    servie **288 fois sur 4 907 (5,87 %)**, dont **288 sur 288 dans la
+    monnaie** : le solveur de Yahoo ne sait pas inverser une option cotée sous
+    sa valeur intrinsèque. Toute valeur sous `params.sentinel_ceiling` sort en
+    `null` avec `source_sentinel_not_a_volatility`, et la valeur brute reste
+    dans `implied_volatility_source` pour que le refus soit auditable.
+
+    **L'âge de la donnée est le vrai défaut de cette source, et il est dans le
+    payload.** `lastTradeDate` date le dernier échange du contrat, pas la
+    lecture : **43,73 %** des lignes mesurées n'avaient pas traité depuis plus
+    de 7 jours, **18,61 %** depuis plus de 30, jusqu'à **689,9 jours**. Chaque
+    point porte `age_days`, `as_of` et `stale` ; aucun n'est remplacé par
+    `null` — un échange qui a eu lieu est un fait. `term_structure
+    .points_all_fresh` dit si la courbe entière est datée du même marché.
+
+    **Trois sorties, trois codes, et les deux premières ne se confondent pas
+    chez la source.** Une cotation connue SANS options listées et un symbole
+    qui n'existe pas rendent tous deux un tuple d'échéances VIDE, et aucun des
+    deux ne lève (mesuré en yfinance 0.2.66, pas seulement dans la 1.7.0
+    refusée) :
+
+    - cotation connue sans options listées → **200**, tout à `null`,
+      `unavailable_reason: "no_listed_options_on_this_quotation"`. Le texte ne
+      dit jamais que le titre n'a pas de volatilité implicite : `SAP` sert 15
+      échéances sur sa cotation de New York quand `SAP.DE` n'en sert aucune ;
+    - symbole inconnu → **404 nu**, sur le bloc de cotation de la MÊME lecture
+      (0 clé contre 62 à 84 pour une cotation hors US sans options) ;
+    - échéance demandée non listée → **404 `out_of_coverage`** avec la liste.
+
+    Le symbole est **résolu** avant toute lecture (`AIXA` → `AIXA.DE`) :
+    mesuré, `AIXA` est inconnu de Yahoo et sortirait en 404 sur une ligne
+    réellement détenue.
+
+    Décision : `docs/implied-volatility-options.md`. Mesures :
+    `docs/phase0/implied-volatility-options.md`, rejouables par
+    `python -m scripts.measure_option_chain all --out <fichier>`.
+    """
+    service = request.app.state.risk
+    try:
+        data = await service.compute_implied_volatility(symbol, expiration)
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol.upper()} introuvable")
+    except SourceUnavailableError as e:
+        logger.warning(
+            "implied-volatility : source indisponible sur %s : %s", symbol, e.reason
+        )
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    return {
+        "source": "yfinance",
+        "data": data,
+        "symbol": symbol.upper(),
+        "family": "implied_volatility",
+    }
+
+
 @router.get("/{symbol}/risk-metrics")
 async def get_risk_metrics(
     request: Request,

@@ -670,7 +670,7 @@ def test_the_mcp_tool_count_is_unchanged():
     serveur = FastMCP("test")
     register(serveur)
     noms = {t.name for t in asyncio.run(serveur.list_tools())}
-    assert len(noms) == 36
+    assert len(noms) == 37
     assert "ticker_fundamentals_long" in noms
     assert not [n for n in noms if "ttm" in n.lower()]
 

@@ -84,6 +84,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
+from app.services import option_chain
 from app.services.risk_metrics import LOOKBACK_PERIOD as METRICS_LOOKBACK_PERIOD
 from app.services.risk_metrics import (
     REASON_BENCHMARK_UNAVAILABLE,
@@ -382,6 +383,30 @@ def build_ticker_volatility_cache_key(symbol: str, cutoff: date) -> str:
         TICKER_VOLATILITY_SHAPE_VERSION,
         symbol.upper(),
         cutoff.isoformat(),
+    )
+
+
+def build_implied_volatility_cache_key(symbol: str, expiration: str | None) -> str:
+    """Clé de cache de la volatilité implicite.
+
+    **L'échéance demandée entre dans la clé**, et pas seulement le symbole :
+    elle choisit le skew servi, donc elle change le payload. Deux appels sur
+    deux échéances ne peuvent pas partager une entrée — c'est la règle
+    d'`auto_adjust` dans le namespace des séries de prix.
+
+    **Aucune date de séance dans la clé, et c'est le TTL qui invalide ici** —
+    l'inverse de `/portfolio/risk`. Une chaîne d'options bouge EN SÉANCE : son
+    IV est extraite de prix de contrats, et le cours de référence est celui de
+    l'instant. Une clé datée du jour laisserait servir à la clôture l'IV
+    calculée à l'ouverture. Même arbitrage que le TTL `valuation` de 15
+    minutes, à ceci près qu'ici la date de séance n'apporte rien du tout.
+    """
+    return Cache.build_key(
+        "ticker",
+        "implied_volatility",
+        option_chain.SHAPE_VERSION,
+        symbol.upper(),
+        expiration or "NEAREST",
     )
 
 
@@ -1248,6 +1273,137 @@ class RiskService:
         )
         await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
         return payload
+
+    async def compute_implied_volatility(
+        self, symbol: str, expiration: str | None = None
+    ) -> dict[str, Any]:
+        """Volatilité implicite et chaîne d'options. **Mesure de risque seulement.**
+
+        Décision : `docs/implied-volatility-options.md`. Mesures :
+        `docs/phase0/implied-volatility-options.md`. Toute la logique de refus
+        est dans `app/services/option_chain.py` ; cette méthode orchestre les
+        lectures, le cache et la confrontation.
+
+        **Le symbole est résolu AVANT toute lecture** (`resolve_quote_ticker`),
+        et c'est nécessaire : mesuré, `AIXA` — le ticker tel que le portefeuille
+        le stocke — est INCONNU de Yahoo (0 clé de cotation), donc sortirait en
+        404 sur une ligne réellement détenue. `AIXA.DE`, lui, est connu et ne
+        porte pas d'options listées, ce qui est la bonne réponse.
+
+        **Une seule lecture classe le symbole**, parce qu'elle porte à la fois
+        la liste d'échéances, la chaîne la plus proche et le bloc de cotation.
+        Les lectures suivantes, une par échéance, ne servent qu'à la structure
+        par terme — coût mesuré : 0,077 s par lecture (médiane AAPL), soit
+        ~1,9 s pour les 21 échéances d'AAPL à froid.
+
+        Lève `TickerNotFoundError` sur un symbole inconnu — jamais un 200 avec
+        une chaîne vide, qui se lirait comme « ce titre n'a pas de volatilité
+        implicite ».
+        """
+        requested = symbol.upper()
+        resolved = resolve_quote_ticker(requested).upper()
+
+        cache_key = build_implied_volatility_cache_key(resolved, expiration)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        first = await self.yfinance.get_option_chain(resolved)
+        underlying = first.get("underlying") or {}
+        expirations = list(first.get("expirations") or [])
+
+        # LE DISCRIMINATEUR, et il vient de la MÊME lecture. Un bloc de
+        # cotation vide signifie que `optionChain.result` était une liste vide,
+        # donc que Yahoo ne connaît pas le symbole. `expirations` seul ne le
+        # dirait pas : il est vide dans les DEUX cas.
+        if not underlying:
+            raise TickerNotFoundError()
+
+        now = datetime.now(tz=timezone.utc)
+        volatility, volatility_reason = await self._implied_volatility_counterpart(
+            resolved
+        )
+
+        if not expirations:
+            payload = option_chain.empty_payload(
+                requested_symbol=requested,
+                resolved_symbol=resolved,
+                underlying=underlying,
+                volatility_payload=volatility,
+                volatility_unavailable_reason=volatility_reason,
+                now=now,
+            )
+            await self.cache.set(cache_key, payload, CACHE_TTL["option_chain"])
+            return payload
+
+        if expiration is not None and expiration not in expirations:
+            raise OutOfCoverageError(
+                resolved,
+                f"l'échéance {expiration} n'est pas listée pour {resolved} ; "
+                f"échéances servies par la source : {', '.join(expirations)}",
+            )
+
+        measured = expirations[: option_chain.MAX_EXPIRATIONS_MEASURED]
+        chains: dict[str, tuple[list[Any], list[Any]]] = {
+            measured[0]: (first.get("calls") or [], first.get("puts") or [])
+        }
+        for iso in measured[1:]:
+            raw = await self.yfinance.get_option_chain(resolved, iso)
+            chains[iso] = (raw.get("calls") or [], raw.get("puts") or [])
+
+        skew_expiration = expiration or measured[0]
+        if skew_expiration not in chains:
+            raw = await self.yfinance.get_option_chain(resolved, skew_expiration)
+            chains[skew_expiration] = (raw.get("calls") or [], raw.get("puts") or [])
+
+        payload = option_chain.build_payload(
+            requested_symbol=requested,
+            resolved_symbol=resolved,
+            classification=option_chain.CLASS_SERVED,
+            underlying=underlying,
+            expirations_available=expirations,
+            chains=chains,
+            skew_expiration=skew_expiration,
+            volatility_payload=volatility,
+            volatility_unavailable_reason=volatility_reason,
+            now=now,
+        )
+        await self.cache.set(cache_key, payload, CACHE_TTL["option_chain"])
+        return payload
+
+    async def _implied_volatility_counterpart(
+        self, symbol: str
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        """La jambe HISTORIQUE de la confrontation, ou son refus NOMMÉ.
+
+        Elle réutilise `compute_ticker_volatility` — le même moteur, le même
+        cache, les mêmes gardes — plutôt que de recalculer un GARCH ici : deux
+        implémentations du même modèle divergeraient sur un cas limite sans
+        qu'aucun test ne casse, et le dépôt interdit déjà ce genre de recopie
+        pour la reconstruction du rendement total.
+
+        Son refus est RELAYÉ, jamais avalé. Mesuré sur le panel : TTAN ne
+        totalise **457 séances** contre les 1 000 exigées par
+        `min_sessions_garch`, donc la jambe historique sort à `null` avec
+        `insufficient_history_for_garch` — et la jambe implicite, elle, vit.
+        Un refus d'une moitié ne doit pas effacer l'autre.
+        """
+        try:
+            return await self.compute_ticker_volatility(symbol), None
+        except OutOfCoverageError:
+            return None, "insufficient_history_for_garch"
+        except TickerNotFoundError:
+            # Impossible en pratique : la chaîne d'options vient d'établir que
+            # le symbole existe. Nommé quand même plutôt que laissé remonter —
+            # un 404 sur la jambe secondaire ne doit pas tuer la principale.
+            return None, "symbol_unknown_to_price_history"
+        except SourceUnavailableError as e:
+            logger.warning(
+                "implied-volatility : jambe GARCH indisponible sur %s (%s)",
+                symbol,
+                e.reason,
+            )
+            return None, "price_history_unavailable"
 
     async def compute_ticker_risk_metrics(
         self, symbol: str, benchmark_override: str | None = None

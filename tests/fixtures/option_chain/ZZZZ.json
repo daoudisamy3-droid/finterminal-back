@@ -1,0 +1,12 @@
+{
+  "symbol": "ZZZZ",
+  "decision_protegee": "symbole_inconnu_bloc_de_cotation_vide",
+  "extracted_at": "2026-10-10T14:43:35Z",
+  "yfinance_version": "0.2.66",
+  "sentinel_ceiling": 0.0001,
+  "stale_after_days": 7,
+  "underlying": {},
+  "expirations": [],
+  "expirations_frozen": [],
+  "chains": {}
+}

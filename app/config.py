@@ -419,6 +419,17 @@ CACHE_TTL: dict[str, int] = {
     # neuve. Le TTL ne fait que récupérer la mémoire des clés mortes, d'où
     # 7 jours : long à dessein, aucune fenêtre de péremption silencieuse.
     "risk": 604800,
+    # Stress tests historiques (`/portfolio/stress/historical`). Même mécanique
+    # d'invalidation que `risk` — la clé porte `as_of` et l'empreinte des
+    # positions — donc le même 7 jours, et une clé PROPRE : une nouvelle
+    # famille de données a sa clé dans cette table (doctrine Cache). La
+    # partager avec `risk` ferait vivre deux payloads de formes différentes
+    # sous un même budget, et bumper l'un prétendrait que l'autre a changé.
+    #
+    # Ce que le TTL récupère ici est particulièrement cher à reconstruire :
+    # une série `period="max"` par ligne (9 137 séances sur RIO) plus la série
+    # de référence (24 811 séances), et trois appels ECB bornés.
+    "portfolio_stress": 604800,
     # Scores de qualité (`/ticker/{s}/quality`). 24 h et PAS les 7 jours de
     # `fundamentals` qu'il lit : les deux caches se superposent, et un TTL de
     # 7 jours sur un payload bâti depuis un autre payload de 7 jours ferait

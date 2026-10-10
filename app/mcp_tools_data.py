@@ -291,6 +291,79 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/risk")
 
     @server.tool()
+    async def portfolio_historical_stress() -> dict[str, Any]:
+        """Stress tests 2008 / 2020 / 2022 appliqués à l'exposition D'AUJOURD'HUI.
+
+        EXPOSITION HYPOTHÉTIQUE, CONTREFACTUELLE PAR CONSTRUCTION. Les poids
+        de la clôture `as_of` sont appliqués à des rendements d'une histoire où
+        ce portefeuille N'EXISTAIT PAS. La réponse dit « ce que l'exposition
+        d'aujourd'hui aurait subi pendant CET épisode », et rien d'autre.
+        `measure.kind` vaut `hypothetical_exposure` dans chaque payload.
+
+        CE N'EST DONC PAS UN RENDEMENT RÉELLEMENT OBTENU, et il ne faut pas le
+        présenter comme tel. L'histoire RÉELLE du portefeuille est mesurée par
+        `portfolio_performance` (`twr`). Deux mesures, deux questions, JAMAIS
+        réconciliées — même idiome que `portfolio_risk` (clôture `as_of`)
+        contre `portfolio_summary` (prix de marché).
+
+        LA COUVERTURE EST LA MOITIÉ DE LA RÉPONSE, et elle est servie par
+        épisode EN POIDS ET EN LIGNES. La profondeur d'historique est mesurée
+        par ligne, et 2008 ne couvre PAS tout le portefeuille : ne jamais citer
+        un impact sans citer `coverage.weight_covered`,
+        `coverage.lines_covered` et `coverage.is_complete_portfolio`. Chaque
+        ligne non couverte porte sa raison nommée
+        (`no_price_history_before_<date>`), jamais un `0.0` muet.
+
+        LES POIDS NE SONT JAMAIS RENORMALISÉS À 100 % sur les lignes
+        couvertes : ils somment à `weight_covered`
+        (`coverage.weights_renormalized: false`).
+
+        DEUX GRANDEURS ÉTIQUETÉES PAR BLOC, JAMAIS L'UNE SANS L'AUTRE.
+        `impact_pct` porte le portefeuille entier et est MÉCANIQUEMENT
+        SOUS-ESTIMÉE — `is_understated_by_construction: true` — parce que la
+        part non couverte n'apporte aucun rendement à la somme, et cette
+        absence n'est pas un zéro mesuré. `impact_on_covered_part_pct` est la
+        même grandeur ramenée à la part couverte, et son étiquette le dit.
+
+        DEUX BLOCS DE DEVISE SYMÉTRIQUES, `portfolio` en USD et
+        `portfolio_eur` en devise de compte, convertis au fixing ECB
+        (`EXR.D.USD.EUR.SP00.A`) sur les PRIX avant le rendement. Aucune
+        interpolation, aucun report : une séance sans fixing sort en refus
+        nommé (`no_fx_fixing_on_<date>`) et annule l'agrégat de ce bloc plutôt
+        que de le rendre amputé. L'écart entre les deux blocs n'est pas une
+        erreur : c'est le change.
+
+        AUCUNE DATE D'ÉPISODE N'EST ÉCRITE EN DUR. Seule la fenêtre calendaire
+        de recherche est une constante ; le pic et le creux sont MESURÉS sur
+        les clôtures quotidiennes de `^GSPC`, dont le nom et le drawdown de
+        référence sont dans `reference`. Ce drawdown est un drawdown de PRIX
+        (un indice ne sert aucun détachement) là où les rendements de ligne
+        sont des rendements TOTAUX : ne pas les comparer terme à terme.
+
+        AUCUN VERDICT. Un drawdown n'est ni bon ni mauvais, et une dispersion
+        entre lignes est une mesure, jamais un jugement sur la résistance du
+        portefeuille.
+
+        ÉPISODES MESURÉS, et le choix de la série ne les déplace pas. Sur
+        `^GSPC` : pic 2007-10-09 → creux 2009-03-09, drawdown de référence
+        −56,775 % ; 2020-02-19 → 2020-03-23, −33,925 % ; 2022-01-03 →
+        2022-10-12, −25,425 %. Rejouée sur `^SP500TR`, la dérivation rend les
+        MÊMES six dates (3 sur 3), avec des drawdowns de −55,250 %, −33,790 %
+        et −24,492 % : l'amplitude change, la datation non. Les rendements de
+        ligne sont des rendements TOTAUX — l'écart au prix seul atteint
+        9,46 points sur RIO en 2022. Mesures :
+        `docs/phase0/portfolio-historical-stress.md`.
+
+        AUCUN CHIFFRE DE COUVERTURE N'EST ÉCRIT ICI, et c'est délibéré : la
+        couverture dépend de la COMPOSITION et change à chaque transaction.
+        La lire dans le payload, jamais dans cette description.
+
+        404 `out_of_coverage` sur un portefeuille vide ; 503 si la série de
+        référence manque, puisqu'aucun épisode ne peut alors être daté.
+        """
+        return await relay_get("/api/v1/portfolio/stress/historical")
+
+    @server.tool()
     async def portfolio_dca() -> dict[str, Any]:
         """Discipline DCA : cible déclarée, versé réel par mois, écart.
 

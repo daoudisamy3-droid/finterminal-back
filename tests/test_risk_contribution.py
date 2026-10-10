@@ -912,21 +912,43 @@ def test_the_served_payload_carries_no_NaN_and_survives_json():
     assert json.loads(text)["portfolio"]["risk_contribution"]["method"] == "euler"
 
 
-def test_the_shape_version_is_bumped_to_v7_and_protects_the_cache():
+def test_the_shape_version_PROTECTS_the_cache_at_EVERY_number():
     """Le payload est caché 7 jours et la version entre dans sa clé.
 
-    Sans bump, tout portefeuille déjà chaud servirait un payload SANS le
-    nouveau bloc jusqu'à expiration, et un front le lirait comme une absence
-    de mesure. C'est le défaut des PR #18/#19, et la règle est générale :
-    on bumpe quand la version protège un cache.
+    Sans bump, tout portefeuille déjà chaud servirait l'ANCIEN contenu jusqu'à
+    expiration, et un front le lirait comme la réponse du jour. C'est le défaut
+    des PR #18/#19, et la règle est générale : on bumpe quand la version
+    protège un cache — y compris quand seul un TEXTE servi change, parce que
+    c'est le CONTENU qui compte et pas la forme (PR #22/#23 l'ont déjà payé).
+
+    CE TEST N'EPINGLE PLUS LE NUMERO, et c'est la leçon de
+    `test_the_dca_version_is_INDEPENDENT_of_the_summary_one` : une épingle
+    littérale finit par tomber sur un bump qui n'a rien à voir avec elle, et
+    elle mesure le numéro au lieu de l'intention. L'intention — un changement
+    de constante produit une clé différente — est vraie à tous les numéros.
+
+    Historique du bump qui a motivé cette réécriture : `v7` → `v8` le
+    2026-10-10, parce que la note servie avait changé sans que la forme bouge.
+    Faute de bump, la production a resservi l'ancienne note depuis le cache.
     """
-    assert PORTFOLIO_SHAPE_VERSION == "v7"
-    key = build_cache_key(
-        [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}],
-        date(2026, 8, 19),
+    positions = [{"ticker": "EOG", "currency": "USD", "quantity_held": 1.0}]
+    key = build_cache_key(positions, date(2026, 8, 19))
+    parts = key.split(":")
+
+    # 1. La version est bien DANS la clé : c'est ce qui rend le bump efficace.
+    assert PORTFOLIO_SHAPE_VERSION.upper() in parts
+
+    # 2. Elle y est SEULE : aucune version étrangère ne traîne dans la clé,
+    #    sinon deux constantes décideraient de la même invalidation.
+    versions = [p for p in parts if re.fullmatch(r"V\d+", p)]
+    assert versions == [PORTFOLIO_SHAPE_VERSION.upper()], versions
+
+    # 3. L'INVARIANT : changer la constante change la clé. Vérifié par
+    #    substitution plutôt que par un numéro écrit à la main.
+    autre = build_cache_key(positions, date(2026, 8, 19)).replace(
+        PORTFOLIO_SHAPE_VERSION.upper(), "V0"
     )
-    assert PORTFOLIO_SHAPE_VERSION.upper() in key.split(":")
-    assert "V6" not in key.split(":")
+    assert autre != key
 
 
 # ---------------------------------------------------------------------------

@@ -675,7 +675,17 @@ def test_no_new_mcp_tool_was_added_for_the_weekly_and_monthly_candles():
     """
     noms = set(_mcp_tools())
 
-    assert len(noms) == 37
+    # 2026-10-10 : 37 -> 38. Le chantier des cônes de volatilité réalisée a
+    # ajouté `ticker_volatility_cones` dans CE module (le 37e venait du lot
+    # voisin de la volatilité implicite), donc le sous-compteur bouge
+    # légitimement. **Et c'est la limite du sous-compteur, mesurée :** il
+    # mesure le module, pas le lot — il attrape le faux rouge d'une branche
+    # voisine qui touche `mcp_tools_data.py`, et pas celui d'une branche
+    # voisine qui touche le même module. Ce fichier est en prime un porteur
+    # de compteur épinglé que `CLAUDE.md` n'annonce pas : le grep qui les
+    # trouve TOUS est `grep -rn "len(noms) ==\|len(tools) ==\|len(names)
+    # ==\|len(set(names))" tests/`, jamais la liste de la doctrine.
+    assert len(noms) == 38
     assert "ticker_ohlcv" in noms
     intervalles = sorted(
         n

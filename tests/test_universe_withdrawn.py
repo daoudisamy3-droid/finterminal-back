@@ -1005,6 +1005,16 @@ def test_aucun_mot_de_JUGEMENT_dans_le_bloc_SERVI():
 
     C'est le payload qu'un front affiche et qu'un agent recopie : un mot de
     jugement y coûterait plus cher que n'importe où ailleurs.
+
+    **Le contrôle NE S'ÉTEND PAS aux textes du screener, et c'est mesuré.** Les
+    trois occurrences qu'il y trouverait sont un DÉMENTI ou une description
+    neutre : « LES SCORES SONT DES COORDONNÉES, PAS DES VERDICTS », « jamais une
+    recommandation », « cinq dirigeants viennent d'acheter ». Interdire le mot y
+    interdirait le démenti — c'est exactement ce que
+    `tests/test_screener_discovery.FORBIDDEN_WORDS` documente déjà, et un test
+    qui force à retirer le démenti ferait le contraire de ce qu'il protège. Le
+    bloc de `/health`, lui, n'a aucun démenti à porter : la liste de mots nus y
+    est le bon outil.
     """
     corps = json.dumps(_freshness(*PRODUCTION)["universe"], ensure_ascii=False)
     for mot in MOTS_DE_JUGEMENT:

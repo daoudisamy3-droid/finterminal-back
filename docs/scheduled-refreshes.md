@@ -561,8 +561,19 @@ et quelqu'un finit par « réparer » ce qui était une décision.**
 
 ## 9. Le surveillant — un passage manqué doit RÉVEILLER
 
-`python -m scripts.check_schedules`, porté par un cinquième service cron
-(`cron-watchdog`, `0 6 * * *`), après les deux jobs quotidiens de 22:00 et 23:00.
+`python -m scripts.check_schedules`, porté par le service cron `cron-watchdog`
+(`0 6 * * *`), après les deux jobs quotidiens de 22:00 et 23:00.
+
+> **Correctif du 2026-10-10.** Ce paragraphe disait « un **cinquième** service
+> cron ». Vérifié sur Railway (`railway status --json`, projet
+> `imaginative-connection`, environnement `production`) : le projet porte **12
+> services, dont HUIT crons** — `cron-13f`, `cron-b3-universe`,
+> `cron-b3-market-cap`, `cron-watchdog`, `cron-estimates`, `cron-universe`,
+> `cron-discovery-market`, `cron-cvm` — plus `finterminal-back`,
+> `finterminal-front`, `Postgres` et `Redis`. Le rang « cinquième » était juste
+> le jour où il a été écrit et faux dès le service suivant : **un rang se
+> périme, un nom non.** C'est la même leçon que les compteurs globaux d'outils
+> MCP, et la raison pour laquelle ce document ne compte plus les services.
 
 **Ce qui manquait n'était pas l'information, c'était le lecteur.** Depuis §6.d,
 `/health` sait dire qu'un passage attendu n'a pas eu lieu. Mais il faut ouvrir la

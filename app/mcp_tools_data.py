@@ -1175,8 +1175,12 @@ def register(server: FastMCP) -> None:
 
         DEUX UNIVERS DANS UN SEUL OUTIL, ET C'EST MESURÉ. Les filtres
         CATÉGORIELS couvrent le monde : `country="all"` avec `mic="all"` rend
-        **112 688 lignes, 117 pays, 84 codes de place pour 71 MIC** (Tokyo,
-        Paris, Londres, São Paulo…). Les bornes FINANCIÈRES ne couvrent que les
+        tous les pays et toutes les places que porte l'univers (Tokyo,
+        Paris, Londres, São Paulo…). **Les effectifs ne sont PAS figés ici** :
+        `screener_options` les COMPTE à chaque réponse, et les quatre relevés
+        que ce texte portait étaient tous devenus faux à l'ingestion du
+        2026-10-10 — un compte qui bouge à chaque ingestion n'a rien à faire
+        dans un texte servi. Les bornes FINANCIÈRES ne couvrent que les
         États-Unis et le Brésil : la même requête avec `min_roe=15` rend
         **1 176 lignes**. `country` est le pays du SIÈGE, pas celui de la
         cotation — `country="Japan"` plus `min_roe=15` rend 9 lignes, et les neuf
@@ -1224,15 +1228,18 @@ def register(server: FastMCP) -> None:
         CVM, mais `mic="BVMF"` plus `min_piotroski` rend toujours 0.
 
         `exchange` ET `mic` DÉSIGNENT LA MÊME CHOSE, une place, et ce sont deux
-        colonnes : 84 codes `exchange` pour 71 MIC, plus 347 lignes qui portent
-        un code sans MIC. La relation est fonctionnelle dans ce sens — aucun
-        code ne porte deux MIC — mais pas dans l'autre : `XLON` porte `LSE`
-        (3 391 lignes) ET `IOB` (786), d'où deux nombres qu'on lit souvent l'un
-        pour l'autre. Un `exchange` explicite LÈVE le défaut de places
-        américaines, au même titre qu'un `mic` explicite : `exchange="LSE"`
-        rendait 0 tant qu'il ne le levait pas, et 77 des 84 codes étaient dans
-        ce cas. Le défaut `country="United States"` reste, lui — pour tout
-        Londres, `exchange="LSE"` AVEC `country="all"`.
+        colonnes : il y a plus de codes `exchange` que de MIC, et des lignes
+        portent un code sans MIC — `screener_options` donne les effectifs à
+        chaque réponse, parce qu'ils bougent à chaque ingestion et que les
+        chiffres figés ici étaient devenus faux. La relation est fonctionnelle
+        dans ce sens — aucun code ne porte deux MIC — mais pas dans l'autre :
+        mesuré le 2026-09-19, `XLON` porte `LSE` (3 391 lignes) ET `IOB` (786),
+        d'où deux nombres qu'on lit souvent l'un pour l'autre. Un `exchange`
+        explicite LÈVE le défaut de places américaines, au même titre qu'un
+        `mic` explicite : `exchange="LSE"` rendait 0 tant qu'il ne le levait
+        pas, et c'était le cas de la quasi-totalité des codes. Le défaut
+        `country="United States"` reste, lui — pour tout Londres,
+        `exchange="LSE"` AVEC `country="all"`.
 
         UN FILTRE FINANCIER ACTIF EXCLUT LES ÉMETTEURS SANS LA MÉTRIQUE, par
         construction : en SQL, `roe > 15` ne matche jamais `NULL` — trois

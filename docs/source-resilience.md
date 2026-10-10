@@ -320,9 +320,20 @@ celui qui la cherche, invisible par celui qui ne sait pas qu'il faut la chercher
 > le bloc, `discovery_metrics_market` (4 jours). Décision :
 > `docs/scheduled-refreshes.md`.
 
+> **Correctif du 2026-10-10 — le tableau ci-dessous était resté FAUX sous un
+> post-scriptum qui le corrigeait en prose.** Le §(2) ci-dessus annonce le
+> passage de 90 à 100 jours depuis le 2026-09-18 ; la ligne `universe` du
+> tableau annonçait toujours 90, et c'est elle qu'on lit. **Une correction en
+> prose au-dessus d'un tableau faux laisse le tableau faux** — le lecteur prend
+> la cellule, pas l'astérisque, exactement comme pour le chiffre servi de
+> `/screener`. Le tableau porte maintenant la valeur du code
+> (`config.FRESHNESS_MAX_AGE_DAYS`), et il n'énumère plus un effectif de jeux :
+> ils étaient quatre quand ce § a été écrit, **huit au 2026-10-10**, et un
+> effectif se périme.
+
 | jeu | seuil | pourquoi celui-là |
 |---|---|---|
-| `universe` | **90 j** | instantané FinanceDatabase rafraîchi à la main ; la liste des cotées bouge lentement, mais au-delà d'un trimestre radiations et introductions se sont accumulées assez pour que `/peers` et le screener servent un univers qui n'existe plus |
+| `universe` | **100 j** | instantané FinanceDatabase ; la liste des cotées bouge lentement, mais au-delà d'un trimestre radiations et introductions se sont accumulées assez pour que `/peers` et le screener servent un univers qui n'existe plus. **100 et pas 90** : le job est trimestriel (`0 1 1 1,4,7,10 *`) et un trimestre calendaire va jusqu'à **92 jours**, donc 90 criait la veille de chaque exécution normale. Le budget qui reste pour l'âge de la tranche amont la plus vieille le jour de l'ingestion est donc de **8 jours**, et un test le vérifie désormais sans aucun nombre en dur (`docs/universe-withdrawn-upstream.md` §5) |
 | `thirteenf_breadth` | **165 j** | trimestriel, **plus** le délai de publication des jeux structurés SEC (~65 j après la clôture). 92 + 65 = 157, arrondi. Un seuil trimestriel nu crierait à chaque trimestre pendant deux mois |
 | `financial_metrics` | **120 j** | même cadence trimestrielle, calée sur la saison des 10-K, mais sans délai de publication propre (le bulk est republié quotidiennement) |
 | `analyst_estimates_capture` | **3 j** | job quotidien à 22:00 UTC ; un consensus bouge d'un jour à l'autre. 3 jours couvrent un week-end plus une exécution manquée. C'est le seul des quatre dont le cron n'a jamais été confirmé — donc celui où l'alerte a le plus de chances de servir |
@@ -333,7 +344,9 @@ lendemain et demanderait un job pour le retourner — même arbitrage que
 `halal_status`, où l'état est DÉRIVÉ à la lecture et jamais stocké.
 
 **Le seuil est SERVI à côté de l'âge**, jamais seulement le verdict : un lecteur
-qui ne partage pas nos 90 ou 165 jours doit pouvoir juger lui-même. Servir
+qui ne partage pas le seuil d'un jeu doit pouvoir juger lui-même — et le relire
+dans la réponse (`max_age_days`) plutôt qu'ici, puisque ce document ne connaît
+que sa propre base. Servir
 « périmé » sans dire à partir de quand serait un verdict, et le dépôt sert des
 mesures.
 

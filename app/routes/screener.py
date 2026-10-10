@@ -753,7 +753,23 @@ _NOTE_SUFFIX = (
     "Ailleurs qu'aux États-Unis et au Brésil, une borne financière écarte "
     "toujours la ligne, quel que soit `country` ou `mic` — `country` est le pays "
     "du SIÈGE, pas celui de la place. Les filtres catégoriels, eux, couvrent "
-    "tout l'univers (112 688 lignes, 117 pays, 84 codes de place pour 71 MIC). "
+    # LE COMPTE DE LIGNES A ÉTÉ RETIRÉ, pas mis à jour, et c'est l'arbitrage.
+    #
+    # Ce texte affirmait « 112 688 lignes, 117 pays, 84 codes de place pour
+    # 71 MIC ». Mesuré le 2026-10-10 après l'ingestion : **127 143 lignes,
+    # 118 pays, 89 codes de place, 77 MIC** — les QUATRE étaient faux, pas
+    # seulement le premier. Même classe de défaut que back #158 : un relevé
+    # figé dans un texte SERVI, que le verrou « aucun chiffre sans sa mesure »
+    # ne peut pas voir — il vérifie qu'un chiffre est MESURÉ, pas qu'il est
+    # ENCORE VRAI.
+    #
+    # Un relevé qui bouge à chaque ingestion n'a rien à faire en dur ici ; le
+    # mettre à jour le remettrait à rôtir au prochain run. L'affirmation
+    # qualitative, elle, reste vraie sans entretien. Les valeurs vivent dans
+    # `/api/v1/screener/options`, qui les COMPTE à chaque réponse.
+    # `tests/test_universe_withdrawn.py` interdit leur retour.
+    "tout l'univers — tous les pays et toutes les places que `universe` porte, "
+    "dont les valeurs exactes se lisent dans `/api/v1/screener/options`. "
     "`rows_without_metrics_in_scope` compte combien de lignes du périmètre "
     "catégoriel n'ont AUCUNE ligne de métrique dans les TROIS tables : ces "
     "lignes sont sorties par absence de donnée, pas pour avoir échoué au "
@@ -1007,7 +1023,14 @@ async def screen(
     exchange: str | None = Query(
         None,
         description=(
-            "Code place (NYQ, NMS, FRA, LSE…), 84 valeurs pour 71 MIC. Un code "
+            # LES DEUX EFFECTIFS SONT RETIRÉS, pas mis à jour : « 84 valeurs
+            # pour 71 MIC » valait **89 et 77** au 2026-10-10, et l'ingestion
+            # amont a en prime appliqué un renommage de places. Un effectif qui
+            # bouge à chaque ingestion n'a rien à faire dans un texte servi ;
+            # `/screener/options` les COMPTE à chaque réponse.
+            "Code place (NYQ, NMS, FRA, LSE…), plus fine qu'un MIC — plusieurs "
+            "codes peuvent partager un MIC, et `/screener/options` donne les "
+            "valeurs réellement présentes. Un code "
             "explicite LÈVE le défaut de place au même titre que `mic` : "
             "`exchange=LSE` rendait 0 tant qu'il ne le levait pas. Le défaut "
             f"`country={DEFAULT_COUNTRY}` reste, lui — pour tout Londres, "

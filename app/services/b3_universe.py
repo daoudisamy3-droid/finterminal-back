@@ -239,4 +239,14 @@ def build_row(
         "snapshot_date": today,
         "snapshot_date_source": SNAPSHOT_SOURCE_B3,
         "provenance": PROVENANCE_B3_LISTED,
+        # `null`, DÉCIDÉ et pas laissé au défaut. FinanceDatabase ne porte pas
+        # ces symboles : cet ingesteur n'a rien observé en amont et ne peut rien
+        # confirmer. `null` veut dire « jamais mesuré », jamais « retirée » —
+        # et c'est le filtre de provenance du bloc `withdrawn_slices` de
+        # `/health` qui garantit que ces 128 lignes n'y entrent pas.
+        #
+        # Le jour où FinanceDatabase rattraperait ces symboles,
+        # `refresh_universe` les upserterait avec sa propre provenance ET sa
+        # confirmation : rien à faire ici.
+        "upstream_confirmed_at": None,
     }

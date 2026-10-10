@@ -899,9 +899,15 @@ def test_the_note_names_the_field_that_carries_the_number():
     # un des deux est une phrase qui deviendra fausse sans prévenir.
     for note in (route.financial_filters_note(False), route.financial_filters_note(True)):
         assert "rows_without_metrics_in_scope" in note
-        # Et la note ne doit plus confondre les deux colonnes de place : 84
-        # codes `exchange`, 71 MIC.
-        assert "84 codes de place pour 71 MIC" in note
+        # Et la note ne doit plus confondre les deux colonnes de place. Cette
+        # exigence portait le relevé « 84 codes de place pour 71 MIC » ; il a
+        # été RETIRÉ le 2026-10-10 parce qu'il était devenu FAUX (mesuré : 89
+        # codes pour 77 MIC, l'amont ayant en prime renommé des places). Elle
+        # porte donc maintenant sur l'INTENTION : la note renvoie à l'endpoint
+        # qui COMPTE et ne fige aucun effectif.
+        # `tests/test_universe_withdrawn.py` interdit leur retour.
+        assert "84 codes de place pour 71 MIC" not in note
+        assert "screener/options" in note
 
 
 def test_every_active_bound_produces_exactly_one_clause():

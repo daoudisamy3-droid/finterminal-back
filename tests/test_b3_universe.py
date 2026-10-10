@@ -158,15 +158,35 @@ def test_the_script_refuses_to_write_without_the_column_and_RENDERS_the_DDL():
     """`create_all` n'ajoute jamais une colonne à une table qui existe déjà :
     sans cette garde, l'ingestion échouerait à l'`INSERT`, en production, sur
     un message de driver. C'est le comportement qu'a eu `refresh_b3_market_cap`
-    pour ses trois colonnes de change, et il a bien servi."""
-    assert REQUIRED_COLUMNS == ("provenance",)
+    pour ses trois colonnes de change, et il a bien servi.
+
+    **`upstream_confirmed_at` a rejoint la liste le 2026-10-10**, parce que
+    `build_row` la NOMME désormais — à `null`, décidé : FinanceDatabase ne porte
+    pas ces symboles, donc cet ingesteur n'observe rien en amont. Un `INSERT`
+    qui nomme une colonne absente échoue sur un message de driver au lieu de ce
+    refus. Le test épingle l'INVARIANT — toute colonne que ce script écrit est
+    exigée et son DDL est rendu — et pas un effectif de colonnes.
+    """
+    from app.db.models import Universe
+
+    assert set(REQUIRED_COLUMNS) == {"provenance", "upstream_confirmed_at"}
+    # Toute colonne exigée existe vraiment dans le modèle : une faute de frappe
+    # ferait refuser l'écriture pour toujours.
+    assert set(REQUIRED_COLUMNS) <= {c.name for c in Universe.__table__.columns}
     assert "ALTER TABLE universe" in REQUIRED_DDL
-    assert "provenance" in REQUIRED_DDL
+    for colonne in REQUIRED_COLUMNS:
+        assert colonne in REQUIRED_DDL, colonne
     assert "NOT NULL" in REQUIRED_DDL
     assert f"'{PROVENANCE_FINANCEDATABASE}'" in REQUIRED_DDL
+    # `upstream_confirmed_at` est l'INVERSE délibéré : aucun défaut, parce
+    # qu'aucune valeur n'est juste sur les lignes existantes — personne n'a
+    # observé l'amont pour elles, et `null` est la seule réponse honnête.
+    confirmation = REQUIRED_DDL[REQUIRED_DDL.index("upstream_confirmed_at"):]
+    assert "NOT NULL" not in confirmation
+    assert "DEFAULT" not in confirmation.upper()
     # L'index est dans le DDL : la colonne est filtrée par /health et par le
     # planificateur, sur 112 864 lignes dont 177 la portent.
-    assert "CREATE INDEX" in REQUIRED_DDL
+    assert REQUIRED_DDL.count("CREATE INDEX") == len(REQUIRED_COLUMNS)
 
 
 # ---------------------------------------------------------------------------

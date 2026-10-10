@@ -90,6 +90,38 @@ GITHUB_FILE_COMMITS_URL = (
 HTTP_TIMEOUT = httpx.Timeout(60.0, connect=15.0)
 UPSERT_BATCH = 1000
 
+# La colonne que ce chantier ajoute à une table PEUPLÉE. `create_all` n'émet
+# que du `CREATE` conditionnel : il ne l'ajoutera JAMAIS, et le défaut ne se
+# verrait qu'à l'`INSERT`, en production, au milieu d'un lot de 1 000 lignes.
+# D'où la vérification explicite, qui refuse d'écrire et rend le DDL exact — un
+# `ALTER TABLE` sur une table peuplée est une décision du product owner et pas
+# un effet de bord d'un script (`docs/no-nominal-ddl.md`). Même forme que
+# `scripts/refresh_b3_universe.py`, qui a déjà servi deux fois.
+REQUIRED_COLUMNS = ("upstream_confirmed_at",)
+
+# Le DDL exact, rendu dans le refus.
+#
+# **AUCUN défaut, et c'est l'inverse de `provenance`.** Là-bas le défaut
+# serveur portait la migration — toutes les lignes existantes recevaient une
+# valeur juste. Ici il n'y a aucune valeur juste à écrire : personne n'a observé
+# l'amont pour ces 127 015 lignes, et `null` est la seule réponse honnête. Un
+# défaut daterait une observation qui n'a pas eu lieu.
+#
+# **L'index est MESURÉ, pas supposé.** Sans lui, les deux lectures du bloc
+# coûtent **93,3 ms** (`max` sur la provenance) et **67,5 ms** (les groupes sous
+# la référence) de balayage séquentiel sur les 180 Mo de la table — mesuré par
+# `EXPLAIN (ANALYZE)` en production le 2026-10-10 — soit **+146 %** sur les
+# 110,4 ms que les trois requêtes `universe` coûtent déjà à `/health`, un
+# endpoint que Railway interroge en boucle. Avec l'index, `max()` devient un
+# parcours ordonné et le filtre `< référence` sélectionne 4 229 lignes sur
+# 127 143, soit 3,3 % — sous le seuil où Postgres préfère un index.
+REQUIRED_DDL = (
+    "ALTER TABLE universe\n"
+    "  ADD COLUMN upstream_confirmed_at date;\n"
+    "CREATE INDEX ix_universe_upstream_confirmed_at\n"
+    "  ON universe (upstream_confirmed_at);"
+)
+
 # Budget d'appels à l'API GitHub pour dater les 85 fichiers, un par run.
 #
 # **60 req/h, c'est la limite ANONYME mesurée le 2026-09-20** (`/rate_limit` :
@@ -428,6 +460,8 @@ def build_rows(
     snapshot_date: date,
     snapshot_date_source: str,
     file_snapshots: dict[str, FileSnapshot] | None = None,
+    *,
+    confirmed_at: date | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Aplatit les CSV en lignes prêtes pour l'upsert.
 
@@ -459,6 +493,20 @@ def build_rows(
     fait mesuré sur **5 fichiers de 85** — l'amont ne les a jamais mis à jour.
     Elle n'atteint pas le front : `read_snapshot` écarte les tranches
     abandonnées, donc la source qu'il rend est toujours `github_commit`.
+
+    **`confirmed_at` est la date de CE RUN, et elle est INJECTÉE.** C'est un
+    fait positif et mesuré : *l'ingestion a réellement trouvé ce symbole dans
+    les données amont*. L'horloge se lit UNE fois, chez `refresh()` — deux
+    lectures, même toutes deux en UTC, pourraient dater deux lignes d'un même
+    run de deux jours civils différents (back #145).
+
+    **La clé est écrite MÊME quand la valeur est `None`**, et c'est le piège
+    exact que `provenance` documente juste au-dessus : `build_upsert` construit
+    son `set_` depuis TOUTES les colonnes de la table, donc une clé absente du
+    lot ferait écrire `excluded.upstream_confirmed_at`, c'est-à-dire le défaut
+    de la colonne, c'est-à-dire **`null` par-dessus une date déjà mesurée**. Une
+    confirmation effacée ne se remarque pas — elle fait juste passer la ligne
+    pour retirée au tour suivant.
     """
     rows: list[dict[str, Any]] = []
     rejected: list[str] = []
@@ -518,16 +566,32 @@ def build_rows(
                     # Le cas arrivera : `docs/cvm-bresil.md` §6.3 dit que le
                     # trou est celui de l'amont, et un amont se répare.
                     "provenance": PROVENANCE_FINANCEDATABASE,
+                    # L'INGESTION A VU L'AMONT PORTER CE SYMBOLE. Écrite
+                    # explicitement, et pour la même raison que `provenance`
+                    # juste au-dessus : omise, elle sortirait du `set_` de
+                    # l'upsert et écraserait une date déjà mesurée par `null`.
+                    "upstream_confirmed_at": confirmed_at,
                 }
             )
     return rows, rejected
 
 
-def build_upsert(batch: list[dict[str, Any]]):
-    """Construit l'upsert idempotent : ON CONFLICT (symbol) DO UPDATE."""
-    from sqlalchemy.dialects.postgresql import insert as pg_insert
+def build_upsert(batch: list[dict[str, Any]], *, insert: Any = None):
+    """Construit l'upsert idempotent : ON CONFLICT (symbol) DO UPDATE.
 
-    stmt = pg_insert(Universe).values(batch)
+    `insert` est injectable **pour les tests seulement** — même seam que
+    `scripts/refresh_b3_universe.build_upsert` et que le `limiter`
+    d'`EDGARService` — pour que la sémantique de l'upsert se vérifie sur un
+    moteur RÉEL et pas sur une chaîne SQL compilée. C'est ce qui permet de
+    jouer deux ingestions de suite et de constater qu'une ligne non upsertée
+    **garde** sa confirmation. En production, c'est toujours le dialecte
+    Postgres.
+    """
+    if insert is None:
+        from sqlalchemy.dialects.postgresql import insert as pg_insert
+
+        insert = pg_insert
+    stmt = insert(Universe).values(batch)
     updatable = {
         column.name: stmt.excluded[column.name]
         for column in Universe.__table__.columns
@@ -536,14 +600,55 @@ def build_upsert(batch: list[dict[str, Any]]):
     return stmt.on_conflict_do_update(index_elements=["symbol"], set_=updatable)
 
 
+async def check_columns() -> list[str]:
+    """Les colonnes manquantes d'`universe`. Vide si tout est là.
+
+    Ne lève pas : l'appelant décide quoi en faire. Table absente ⇒ liste vide,
+    parce que `create_all` la créera complète.
+    """
+    from sqlalchemy import inspect as sa_inspect
+
+    if engine is None:
+        raise RuntimeError("DATABASE_URL absente : ingestion impossible")
+
+    def _columns(connection: Any) -> set[str]:
+        inspector = sa_inspect(connection)
+        if not inspector.has_table(Universe.__tablename__):
+            return set()
+        return {c["name"] for c in inspector.get_columns(Universe.__tablename__)}
+
+    async with engine.connect() as conn:
+        present = await conn.run_sync(_columns)
+    if not present:
+        return []
+    return [name for name in REQUIRED_COLUMNS if name not in present]
+
+
 async def upsert_rows(rows: list[dict[str, Any]]) -> tuple[int, int]:
-    """Écrit les lignes en base. Retourne (insérées, mises à jour)."""
+    """Écrit les lignes en base. Retourne (insérées, mises à jour).
+
+    **Refuse d'écrire tant qu'`upstream_confirmed_at` manque**, et rend le DDL.
+    `build_upsert` nomme toutes les colonnes de la table : sans la garde,
+    l'échec viendrait du driver, au milieu d'un lot de 1 000 lignes, en
+    production.
+    """
     from sqlalchemy import select
 
     from app.db.database import Base
 
     if engine is None:
         raise RuntimeError("DATABASE_URL absente : ingestion impossible")
+
+    missing = await check_columns()
+    if missing:
+        raise SchemaError(
+            "colonnes absentes de `universe` : "
+            + ", ".join(missing)
+            + ". `create_all` n'ajoute jamais une colonne à une table qui "
+            "existe (docs/no-nominal-ddl.md). Le DDL à passer À LA MAIN, une "
+            "fois, est une décision du product owner :\n\n"
+            + REQUIRED_DDL
+        )
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
@@ -560,7 +665,16 @@ async def upsert_rows(rows: list[dict[str, Any]]) -> tuple[int, int]:
 
 
 async def refresh() -> int:
-    """Exécute l'ingestion complète. Retourne le code de sortie du process."""
+    """Exécute l'ingestion complète. Retourne le code de sortie du process.
+
+    **L'horloge se lit ICI, une seule fois, en UTC.** C'est la date que chaque
+    ligne retenue reçoit dans `upstream_confirmed_at` : deux lectures d'horloge
+    pourraient dater deux lignes d'un même run de deux jours civils différents,
+    et la référence du bloc servi est un `max()` sur cette colonne — donc un run
+    à cheval sur minuit ferait passer la première moitié de l'univers pour
+    retirée (back #145).
+    """
+    confirmed_at = datetime.now(timezone.utc).date()
     with httpx.Client(
         timeout=HTTP_TIMEOUT,
         follow_redirects=True,
@@ -611,7 +725,11 @@ async def refresh() -> int:
             )
 
     rows, rejected = build_rows(
-        frames, snapshot_date, snapshot_source, file_snapshots
+        frames,
+        snapshot_date,
+        snapshot_source,
+        file_snapshots,
+        confirmed_at=confirmed_at,
     )
     try:
         inserted, updated = await upsert_rows(rows)
@@ -623,12 +741,15 @@ async def refresh() -> int:
         logger.warning("REJET %s", reason)
     dates_written = {row["snapshot_date"] for row in rows}
     logger.info(
-        "Ingestion terminée : %d insérées, %d mises à jour, %d rejetées "
+        "Ingestion terminée : %d insérées, %d mises à jour, %d rejetées, "
+        "%d symbole(s) confirmé(s) en amont au %s "
         "(dates amont : %d distinctes, de %s à %s ; date du dossier=%s, "
         "source=%s, %d fichier(s) sur la date du dossier)",
         inserted,
         updated,
         len(rejected),
+        len(rows),
+        confirmed_at,
         len(dates_written),
         min(dates_written) if dates_written else None,
         max(dates_written) if dates_written else None,

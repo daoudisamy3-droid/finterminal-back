@@ -145,6 +145,35 @@ class Universe(Base):
         server_default="financedatabase",
         default="financedatabase",
     )
+    # QUAND L'INGESTION A VU L'AMONT PORTER CE SYMBOLE POUR LA DERNIÈRE FOIS.
+    #
+    # **Un TROISIÈME fait, donc un troisième champ.** `snapshot_date_source`
+    # répond à « COMMENT connaît-on la date de cette ligne »,
+    # `provenance` à « QUI a fourni la ligne ». « Cette ligne est-elle ENCORE
+    # publiée en amont » n'est ni l'un ni l'autre, et le dépôt a déjà tranché
+    # deux fois que ces questions ne se mélangent pas.
+    #
+    # **Et surtout : ce n'est pas `snapshot_date`.** `snapshot_date` date le
+    # FICHIER amont ; cette colonne date NOTRE OBSERVATION. Les deux coïncident
+    # aujourd'hui par accident — l'amont publie quotidiennement depuis le
+    # 2026-10-04, donc tout fichier encore présent porte un commit récent et
+    # toutes ses lignes reçoivent une date récente. Le jour où l'amont
+    # ralentira, une ligne parfaitement présente portera de nouveau une vieille
+    # `snapshot_date`, et la coïncidence tombera.
+    #
+    # **NULLABLE, sans défaut ni server_default, et c'est l'inverse de
+    # `provenance` ci-dessus.** Un défaut daterait les 127 015 lignes
+    # existantes d'une observation qui n'a jamais eu lieu. `null` veut dire
+    # « jamais mesuré », **jamais `0`, jamais « retirée »** : deux populations
+    # restent `null` et elles sont nommées dans
+    # `docs/universe-withdrawn-upstream.md` — les lignes écrites avant
+    # l'existence de la colonne, et les 128 lignes `provenance='b3_listed'`,
+    # que FinanceDatabase ne porte pas du tout.
+    #
+    # Le verdict « retirée de l'amont » est DÉRIVÉ à la lecture
+    # (`withdrawn_from_upstream_clause`), jamais stocké : une ligne peut
+    # REVENIR — mesuré, `BTS`, `OEM` et `OQX` après 126 jours de silence.
+    upstream_confirmed_at = Column(Date, nullable=True, index=True)
 
     def to_dict(self) -> dict:
         """Sérialise la ligne (dates en ISO) pour l'API."""
@@ -164,6 +193,15 @@ class Universe(Base):
             ),
             "snapshot_date_source": self.snapshot_date_source,
             "provenance": self.provenance,
+            # `null` quand l'amont n'a jamais été vu porter ce symbole depuis
+            # que la colonne existe. Servi plutôt que tu : une observation
+            # manquante qu'on ne peut pas lire de l'extérieur n'est pas
+            # mesurable.
+            "upstream_confirmed_at": (
+                self.upstream_confirmed_at.isoformat()
+                if self.upstream_confirmed_at
+                else None
+            ),
         }
 
 

@@ -90,7 +90,12 @@ UPSERT_BATCH = 500
 # un effet de bord d'un script (`docs/no-nominal-ddl.md`). C'est le
 # comportement qu'a eu `refresh_b3_market_cap` pour ses trois colonnes de
 # change le 2026-09-23, et il a bien servi.
-REQUIRED_COLUMNS = ("provenance",)
+# `upstream_confirmed_at` rejoint la liste parce que `build_row` la NOMME
+# désormais (à `null`, décidé) : un `INSERT` qui nomme une colonne absente
+# échoue sur un message de driver au lieu du refus propre ci-dessous. La
+# colonne vient de `feat/universe-withdrawn-upstream` ; ce script ne l'écrit
+# jamais autrement qu'à `null` — FinanceDatabase ne porte pas ces symboles.
+REQUIRED_COLUMNS = ("provenance", "upstream_confirmed_at")
 
 # Le DDL exact, rendu dans le refus. Le défaut SERVEUR porte la migration :
 # les 112 687 lignes existantes reçoivent `'financedatabase'` sans qu'aucun
@@ -99,7 +104,15 @@ REQUIRED_COLUMNS = ("provenance",)
 REQUIRED_DDL = (
     "ALTER TABLE universe\n"
     "  ADD COLUMN provenance varchar NOT NULL DEFAULT 'financedatabase';\n"
-    "CREATE INDEX ix_universe_provenance ON universe (provenance);"
+    "CREATE INDEX ix_universe_provenance ON universe (provenance);\n"
+    # Celle-ci N'A PAS de défaut, et c'est l'inverse délibéré de la première :
+    # il n'existe aucune valeur juste à écrire sur les lignes existantes —
+    # personne n'a observé l'amont pour elles — et `null` est la seule réponse
+    # honnête (`docs/universe-withdrawn-upstream.md`).
+    "ALTER TABLE universe\n"
+    "  ADD COLUMN upstream_confirmed_at date;\n"
+    "CREATE INDEX ix_universe_upstream_confirmed_at\n"
+    "  ON universe (upstream_confirmed_at);"
 )
 
 

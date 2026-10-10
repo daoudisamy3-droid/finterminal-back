@@ -84,6 +84,32 @@ Et le partage ne dispense de rien : **une tranche ENTRETENUE au-delà du seuil
 rougit toujours `stale`**, parce que celle-là, un rafraîchissement la répare.
 Deux tests verrouillent les deux sens.
 
+## « Retirée de l'amont » est un TROISIÈME fait, et il s'écrit à l'INGESTION
+
+L'abandon d'un **FICHIER** se lit à la lecture : `snapshot_date_source` le
+porte. Le retrait d'une **LIGNE** ne s'observe qu'à l'**INGESTION** — c'est une
+absence dans les données amont, et à la lecture il n'en reste aucune trace.
+`refresh_universe` upserte et n'efface jamais rien : une ligne que l'amont ne
+publie plus garde sa date, garde sa source `github_commit`, n'est donc **pas**
+abandonnée au sens ci-dessus, et tient le `min` indéfiniment.
+
+D'où `universe.upstream_confirmed_at` — la date de la dernière ingestion qui a
+réellement trouvé ce symbole en amont — et d'où `withdrawn_slices`, qui dérive
+le verdict à la lecture. Mesuré le 2026-10-10 : **4 225** lignes entretenues
+dans ce cas, sur 62 places dont 60 portent aussi des lignes fraîches.
+
+**Et ces lignes RESTENT dans le `min`**, contrairement aux abandonnées. Elles
+sont **servies** (le screener part d'`universe`), elles sont **actionnables**
+(cesser de les servir), et une absence n'est pas une disparition (`BTS`, `OEM`,
+`OQX` : 126 jours de silence puis retour le 2026-10-06). Ce bloc ne supprime
+donc pas le rouge à venir : **il le rend VRAI, EXPLIQUÉ et ACTIONNABLE.**
+Décision : `docs/universe-withdrawn-upstream.md`.
+
+**`slices` et `abandoned_slices` partitionnent la PROVENANCE qu'ils nomment, et
+pas la table** — l'énoncé d'avant était faux de 128 lignes
+(`docs/universe-freshness.md` §8.1). `withdrawn_slices` n'est pas une troisième
+classe : c'est un **sous-ensemble** de `slices`, et `subset_of` le dit.
+
 ## Le sous-bloc `schedule` — un seuil sans planification ne dit rien
 
 L'âge et le seuil répondent « ce jeu est-il vieux ? ». Ils ne répondent pas à
@@ -140,7 +166,10 @@ from app.db.models import (
 from app.models.universe import (
     PROVENANCE_B3_LISTED,
     PROVENANCE_FINANCEDATABASE,
+    UPSTREAM_NEVER_MEASURED,
     abandoned_slice_clause,
+    upstream_reference_select,
+    withdrawn_from_upstream_clause,
 )
 from app.services.fred import FredClient
 from app.services.scheduled_refresh import schedule_view
@@ -293,6 +322,53 @@ _FRESHNESS_FILTERS: dict[str, Any] = {
 # n'apporterait rien qu'une requête différente.
 _FRESHNESS_OLDEST_SLICE_WINS: frozenset[str] = frozenset({"universe"})
 
+# Le PÉRIMÈTRE que les blocs de tranches décrivent, NOMMÉ dans le payload.
+#
+# **Sans ce nom, l'invariant de partition était faux et illisible à la fois.**
+# `slices` et `abandoned_slices` affirmaient que leur somme était le nombre de
+# lignes d'`universe`, « vérifiable de l'extérieur ». Mesuré sur la production
+# servie le 2026-10-10 : **127 011 + 4 = 127 015 pour `count(*) = 127 143`**.
+# Les 128 lignes `provenance='b3_listed'` n'appartenaient à AUCUN des deux
+# blocs — `_slices` appliquait le filtre de provenance, `_abandoned_slices`
+# n'en appliquait aucun.
+#
+# La somme rend donc la PROVENANCE, et il faut la nommer pour que le lecteur
+# puisse le vérifier. Les autres lignes de la table sont datées par leur propre
+# ligne de `freshness` (`universe_b3_listed`, qui sert son poids depuis ce
+# chantier) : la somme des deux périmètres rend bien TOUTE la table.
+#
+# Registre séparé de `_FRESHNESS_FILTERS` à dessein : celui-là porte des
+# conditions SQL quelconques, celui-ci porte l'ÉTIQUETTE servie. Un test exige
+# que les deux nomment la même provenance.
+_SLICE_SCOPE_PROVENANCE: dict[str, str] = {
+    "universe": PROVENANCE_FINANCEDATABASE,
+}
+
+# Les lignes de `freshness` qui servent le POIDS de leur périmètre.
+#
+# `universe` sert déjà le sien par `slices.rows_total + abandoned_slices.rows`.
+# `universe_b3_listed` ne servait rien : l'invariant de partition ne pouvait
+# donc pas se fermer de l'extérieur sur la table entière, ce qui était tout son
+# intérêt. Un `count(*)` sur 128 lignes retrouvées par `ix_universe_provenance`.
+_FRESHNESS_SCOPE_ROWS: frozenset[str] = frozenset({"universe_b3_listed"})
+
+# Les jeux pour lesquels on mesure ce que l'amont ne publie plus.
+#
+# `universe` est le seul, et c'est un fait sur l'ingesteur et non un choix :
+# `refresh_universe` est le seul script du dépôt qui upserte depuis un
+# INVENTAIRE amont complet à chaque run, donc le seul où « absent de l'amont »
+# se lit comme « pas upserté par le dernier run ».
+_WITHDRAWN_UPSTREAM_TRACKED: frozenset[str] = frozenset({"universe"})
+
+# Le critère, SERVI à côté du verdict — comme `max_age_days` l'est à côté de
+# `age_days`, et comme `abandoned_slices.criterion`. Un lecteur qui ne partage
+# pas notre définition doit pouvoir la juger sans lire ce code.
+_WITHDRAWN_CRITERION = (
+    "row not written by the most recent upstream ingestion of this provenance: "
+    "upstream_confirmed_at is null, or older than "
+    "max(upstream_confirmed_at) over the same provenance"
+)
+
 
 def _freshness_entry(
     name: str, newest: date | None, today: date
@@ -322,7 +398,9 @@ def _freshness_entry(
     }
 
 
-async def _abandoned_slices(conn: Any, today: date) -> dict[str, Any] | None:
+async def _abandoned_slices(
+    conn: Any, today: date, *, name: str = "universe"
+) -> dict[str, Any] | None:
     """Les tranches amont que FinanceDatabase n'écrit plus. SERVI, jamais masqué.
 
     **`stale` et « abandonné » sont deux faits différents, et les fondre sous
@@ -347,26 +425,43 @@ async def _abandoned_slices(conn: Any, today: date) -> dict[str, Any] | None:
     et porte deux commits, donc reste entretenu ; `SAP.csv`, né dans le même
     lot du 2026-06-02, a reçu un second commit le 2026-07-12 et reste entretenu
     lui aussi. **C'est l'historique amont qui sépare, pas la taille.**
+
+    **LE FILTRE DE PROVENANCE, ajouté le 2026-10-10, répare un invariant qui
+    était FAUX en production.** Ce bloc n'en appliquait aucun là où `_slices` en
+    applique un : les 128 lignes `provenance='b3_listed'` n'appartenaient donc à
+    aucun des deux, et la somme annoncée « vérifiable de l'extérieur » rendait
+    **127 015 pour `count(*) = 127 143`**. Le test qui gardait l'invariant ne
+    pouvait pas le voir — sa fixture n'écrit jamais `provenance`, donc toutes
+    ses lignes retombent sur le défaut `financedatabase`, et le cas de
+    production (une table à DEUX provenances) n'était exercé par aucun test.
+    Aucune ligne B3 ne porte `github_commit_never_updated` aujourd'hui — B3
+    écrit `b3_get_detail_run` — donc le défaut ne se voyait QUE par la somme.
     """
+    scope = _FRESHNESS_FILTERS.get(name)
+    query = (
+        select(
+            Universe.exchange,
+            func.count(),
+            func.min(Universe.snapshot_date),
+        )
+        .where(abandoned_slice_clause(today))
+        .group_by(Universe.exchange)
+        .order_by(Universe.exchange)
+    )
+    if scope is not None:
+        query = query.where(scope)
     try:
-        rows = (
-            await conn.execute(
-                select(
-                    Universe.exchange,
-                    func.count(),
-                    func.min(Universe.snapshot_date),
-                )
-                .where(abandoned_slice_clause(today))
-                .group_by(Universe.exchange)
-                .order_by(Universe.exchange)
-            )
-        ).all()
+        rows = (await conn.execute(query)).all()
     except Exception as e:  # noqa: BLE001
         logger.info("health abandoned_slices illisible : %s", e)
         return None
     venues = [(code, int(n), oldest) for code, n, oldest in rows]
     oldest_date = min((d for _, _, d in venues if d is not None), default=None)
     return {
+        # Le périmètre sur lequel la partition tient. Servi, parce que la somme
+        # `slices.rows_total + abandoned_slices.rows` rend cette PROVENANCE et
+        # non la table entière — et qu'un lecteur doit pouvoir le vérifier.
+        "provenance": _SLICE_SCOPE_PROVENANCE.get(name),
         "count": len(venues),
         "rows": sum(n for _, n, _ in venues),
         "exchanges": [code for code, _, _ in venues],
@@ -403,8 +498,22 @@ async def _slices(conn: Any, name: str, today: date) -> dict[str, Any] | None:
 
     **Ce bloc décrit les tranches ENTRETENUES**, celles dont `age_days` et
     `stale` parlent — les abandonnées ont leur propre bloc. Les deux
-    partitionnent la table : `slices.rows_total + abandoned_slices.rows` est le
-    nombre de lignes de `universe`, et c'est vérifiable de l'extérieur.
+    partitionnent la **PROVENANCE** que les deux nomment, et non la table :
+    `slices.rows_total + abandoned_slices.rows` est le nombre de lignes
+    d'`universe` de cette provenance, et c'est vérifiable de l'extérieur. Les
+    autres lignes de la table sont datées par leur propre ligne de `freshness`,
+    qui sert son `rows` — donc la somme des deux périmètres rend `count(*)`.
+
+    Mesuré le 2026-10-10 : **127 011 + 4 = 127 015**, et `count(*) = 127 143`.
+    L'énoncé d'avant disait « le nombre de lignes de `universe` » et il était
+    faux de 128 lignes, parce que ce bloc filtrait la provenance et l'autre non.
+
+    **Les lignes RETIRÉES DE L'AMONT sont DEDANS, et c'est un arbitrage.** Elles
+    sont servies — le screener part d'`universe` — donc les écarter du `min`
+    ferait mentir `/health` sur de la donnée qu'on distribue. Le bloc
+    `withdrawn_slices` les NOMME et les PÈSE, mais il est un **sous-ensemble**
+    de celui-ci, pas une troisième classe de partition : les additionner
+    compterait deux fois.
 
     Ne lève jamais : un bloc d'observabilité en plus ne doit pas faire tomber
     celui d'avant. Illisible ⇒ `None`, et la ligne sort sans `slices`.
@@ -435,6 +544,8 @@ async def _slices(conn: Any, name: str, today: date) -> dict[str, Any] | None:
     oldest, oldest_rows = dated[0]
     newest, newest_rows = dated[-1]
     return {
+        # Le périmètre sur lequel l'invariant de partition tient.
+        "provenance": _SLICE_SCOPE_PROVENANCE.get(name),
         "distinct_dates": len(dated),
         "rows_total": sum(n for _, n in dated),
         "oldest": {
@@ -451,6 +562,261 @@ async def _slices(conn: Any, name: str, today: date) -> dict[str, Any] | None:
             n for d, n in dated if (today - d).days > threshold
         ),
     }
+
+
+async def _withdrawn_slices(name: str, today: date) -> dict[str, Any] | None:
+    """Les lignes que l'amont ne publie plus. SERVI, jamais masqué, jamais levé.
+
+    **Le fait que l'ingestion doit ÉCRIRE, parce que la lecture ne peut pas le
+    voir.** L'abandon d'un FICHIER se lit à la lecture (`snapshot_date_source`
+    le porte) ; le retrait d'une LIGNE ne s'observe qu'à l'INGESTION — c'est une
+    absence dans les données amont, et il n'en reste aucune trace ensuite. D'où
+    `universe.upstream_confirmed_at`, et d'où ce bloc qui dérive le verdict.
+
+    **Pourquoi ces lignes RESTENT dans le `min` servi**, contrairement aux
+    tranches abandonnées. Trois raisons, et la troisième est la plus forte :
+
+    1. **Elles sont SERVIES.** Le screener part d'`universe` : une ligne retirée
+       sort dans les résultats. Si `/health` cessait de la compter dans l'âge
+       servi, il mentirait sur de la donnée qu'on distribue — exactement le
+       « cacher le trou » que la barre de couverture du Benchmark existe pour
+       empêcher, et que la non-renormalisation des poids du stress test
+       réaffirme.
+    2. **Une tranche abandonnée n'est pas actionnable, une ligne retirée l'est.**
+       `abandoned_slices` est écartée parce qu'« aucun `refresh_universe` n'y
+       changera jamais rien ». Ici une action existe : cesser de servir la
+       ligne. Le rouge est donc VRAI et il désigne une décision.
+    3. **Une absence n'est pas une disparition.** Mesuré : `BTS`, `OEM` et `OQX`
+       ont porté 126 jours de silence puis **sont revenues le 2026-10-06**.
+       Supprimer ou masquer sur une seule absence observée répéterait l'erreur
+       qu'« élargir le critère d'abandon » aurait commise.
+
+    **Conséquence, et elle est écrite noir sur blanc** : ce bloc NE SUPPRIME PAS
+    le rouge à venir, il le rend VRAI, EXPLIQUÉ et ACTIONNABLE. `max_age_days`
+    n'est pas relevé — le dépôt l'a déjà refusé deux fois.
+
+    **Ce bloc n'est PAS une troisième classe de partition** : `subset_of` le dit
+    dans le payload. Les lignes retirées sont des tranches ENTRETENUES, donc
+    elles sont déjà dans `slices.rows_total`. Les additionner compterait deux
+    fois.
+
+    **Sa propre connexion, et ce n'est pas du zèle.** Sur asyncpg, une requête
+    qui échoue — la colonne peut ne pas exister tant que l'`ALTER TABLE` n'a pas
+    été passé — avorte la transaction IMPLICITE de la connexion. Partager celle
+    de la boucle ferait tomber les SEPT autres lignes de `freshness` en
+    « table_unreadable » à cause d'un bloc d'observabilité, et `universe` est la
+    PREMIÈRE clé du registre. C'est exactement la raison pour laquelle
+    `_last_scheduler_runs` a déjà sa connexion à part.
+
+    Illisible ⇒ `None`, et la ligne sort sans le bloc. Jamais un faux `0`.
+    """
+    if engine is None:
+        return None
+    scope = _FRESHNESS_FILTERS.get(name)
+    threshold = config.FRESHNESS_MAX_AGE_DAYS[name]
+    try:
+        async with engine.connect() as conn:
+            reference = (
+                await conn.execute(upstream_reference_select(scope))
+            ).scalar_one_or_none()
+            # UNE SEULE requête groupée pour tout le reste, et c'est voulu : le
+            # poids des lignes retirées, celui de la population jamais
+            # confirmée, `rows_over_threshold` et la tranche confirmée la plus
+            # vieille se dérivent tous des mêmes groupes. Trois requêtes
+            # séparées coûteraient trois balayages de la table pour la même
+            # information.
+            #
+            # Groupé par (place, date d'instantané, date de confirmation) : au
+            # plus quelques centaines de groupes mesurés — 62 couples sur les
+            # tranches anciennes, 89 places sur les récentes, et deux dates de
+            # confirmation distinctes.
+            #
+            # LES TRANCHES ABANDONNÉES SONT ÉCARTÉES, et sans ça
+            # `subset_of: "slices"` serait FAUX. Une ligne abandonnée est elle
+            # aussi absente de l'amont — mais elle est déjà nommée et pesée par
+            # `abandoned_slices`, que `slices` exclut. La compter ici ferait une
+            # ligne présente dans deux blocs dont l'un se déclare
+            # sous-ensemble de celui qui l'exclut : la confusion « 5 tranches /
+            # 7 lignes » déplacée d'un cran. Mesuré le 2026-10-10 : 4 229 lignes
+            # non confirmées, dont 4 abandonnées, donc **4 225** ici.
+            # LE VERDICT EST ÉVALUÉ PAR LA BASE, pas reclassé ici : la clause
+            # est sélectionnée comme un DRAPEAU. Recopier la règle en Python
+            # pour économiser une colonne aurait produit deux implémentations
+            # divergeant sur le cas limite — le `null`, c'est-à-dire exactement
+            # celui que l'arbitrage a dû trancher — sans qu'aucun test ne casse.
+            #
+            # **SANS RÉFÉRENCE, aucun drapeau n'est calculable** : la clause
+            # compare à une date, et il n'y en a pas. On ne force donc rien —
+            # on compte seulement ce qui reste mesurable, le poids de la
+            # population jamais confirmée, et le bloc le dit sous
+            # `never_measured`.
+            jamais_vue = Universe.upstream_confirmed_at.is_(None).label("jamais")
+            if reference is None:
+                count_only = (
+                    select(func.count())
+                    .select_from(Universe)
+                    .where(jamais_vue)
+                    .where(not_(abandoned_slice_clause(today)))
+                )
+                if scope is not None:
+                    count_only = count_only.where(scope)
+                rows = [
+                    (None, None, False, True,
+                     int((await conn.execute(count_only)).scalar_one()))
+                ]
+            else:
+                retiree = withdrawn_from_upstream_clause(reference).label(
+                    "retiree"
+                )
+                grouped = (
+                    select(
+                        Universe.exchange,
+                        Universe.snapshot_date,
+                        retiree,
+                        jamais_vue,
+                        func.count(),
+                    )
+                    .where(not_(abandoned_slice_clause(today)))
+                    .group_by(
+                        Universe.exchange,
+                        Universe.snapshot_date,
+                        retiree,
+                        jamais_vue,
+                    )
+                    .order_by(Universe.exchange, Universe.snapshot_date)
+                )
+                if scope is not None:
+                    grouped = grouped.where(scope)
+                rows = (await conn.execute(grouped)).all()
+    except Exception as e:  # noqa: BLE001
+        logger.info("health withdrawn_slices illisible (%s) : %s", name, e)
+        return None
+
+    # `bool(...)` et non `is True` : SQLite rend ses booléens en 0/1.
+    groups = [
+        (code, when, bool(retire), bool(jamais), int(n))
+        for code, when, retire, jamais, n in rows
+    ]
+    never = sum(n for _, _, _, jamais, n in groups if jamais)
+
+    # `null` n'est JAMAIS `0`. Sans référence, rien n'a été observé sur ce
+    # périmètre et AUCUN verdict n'est dérivable — l'état de la production entre
+    # l'`ALTER TABLE` et la première ingestion. Servir « 0 ligne retirée » y
+    # serait un faux vert sur la mesure même que ce bloc existe pour produire.
+    if reference is None:
+        return {
+            "provenance": _SLICE_SCOPE_PROVENANCE.get(name),
+            "subset_of": "slices",
+            "reference_date": None,
+            "reference_age_days": None,
+            "criterion": _WITHDRAWN_CRITERION,
+            "max_age_days": threshold,
+            "count": None,
+            "rows": None,
+            "rows_over_threshold": None,
+            "exchanges": None,
+            "rows_without_exchange": None,
+            "oldest_snapshot_date": None,
+            "oldest_age_days": None,
+            "oldest_confirmed_snapshot_date": None,
+            "oldest_confirmed_lag_days": None,
+            "rows_never_confirmed": never,
+            "unavailable_reason": UPSTREAM_NEVER_MEASURED,
+        }
+
+    withdrawn = [
+        (code, when, n) for code, when, retire, _, n in groups if retire
+    ]
+    venues = sorted({code for code, _, _ in withdrawn if code is not None})
+    oldest = min((when for _, when, _ in withdrawn if when is not None), default=None)
+    # La tranche amont la plus vieille que la DERNIÈRE ingestion a confirmée.
+    # C'est la grandeur que le seuil de péremption et la cadence du cron doivent
+    # couvrir ENSEMBLE, et elle n'était lisible nulle part.
+    # La NÉGATION du même drapeau : « confirmée par la dernière ingestion ».
+    oldest_confirmed = min(
+        (
+            when
+            for _, when, retire, _, _ in groups
+            if when is not None and not retire
+        ),
+        default=None,
+    )
+    return {
+        "provenance": _SLICE_SCOPE_PROVENANCE.get(name),
+        # Les lignes retirées sont ENTRETENUES : elles sont déjà comptées dans
+        # `slices.rows_total`. Ce bloc en est une VUE, pas une classe de plus.
+        "subset_of": "slices",
+        # La date de la dernière ingestion qui a confirmé au moins un symbole.
+        # Servie à côté du verdict : c'est elle qui le fonde.
+        "reference_date": reference.isoformat(),
+        "reference_age_days": (today - reference).days,
+        "criterion": _WITHDRAWN_CRITERION,
+        "max_age_days": threshold,
+        # Un COMPTE de places ET un POIDS en lignes : on ne confond jamais
+        # « 62 places » et « 4 225 lignes ».
+        "count": len(venues),
+        "rows": sum(n for _, _, n in withdrawn),
+        # Ce que `abandoned_slices` ne porte pas, et c'est lui qui rend le rouge
+        # ACTIONNABLE : combien de ces lignes dépassent réellement le seuil.
+        "rows_over_threshold": sum(
+            n for _, when, n in withdrawn
+            if when is not None and (today - when).days > threshold
+        ),
+        "exchanges": venues,
+        # LE COMPLÉMENT HONNÊTE DU COMPTE DE PLACES. Mesuré : **45** des lignes
+        # retirées portent un `exchange` NUL (toutes dans la tranche du
+        # 2026-08-07), donc `rows` ne se répartit PAS entièrement sur
+        # `exchanges` et `count` ne les voit pas. Sans ce champ, une somme par
+        # place se lirait comme le total. Même doctrine que
+        # `portfolio_unknown_sector` et `candidates_without_market_cap` : on ne
+        # répartit pas, on ne retire pas, on NOMME.
+        "rows_without_exchange": sum(
+            n for code, _, n in withdrawn if code is None
+        ),
+        "oldest_snapshot_date": oldest.isoformat() if oldest else None,
+        "oldest_age_days": (today - oldest).days if oldest else None,
+        # LES DEUX TERMES, pas leur différence seule : la soustraction se
+        # vérifie sans refaire la mesure, comme les trois composantes de la
+        # liquidité nette. `oldest_confirmed_lag_days` ne DÉRIVE PAS avec le
+        # temps — les deux dates sont stockées — là où `slices.oldest.age_days`
+        # grandit chaque jour.
+        "oldest_confirmed_snapshot_date": (
+            oldest_confirmed.isoformat() if oldest_confirmed else None
+        ),
+        "oldest_confirmed_lag_days": (
+            (reference - oldest_confirmed).days if oldest_confirmed else None
+        ),
+        # « Jamais confirmée » et « confirmée puis perdue » sont deux histoires
+        # d'observation : seule la seconde a été VUE disparaître. Les fondre
+        # enverrait chercher la panne au mauvais endroit.
+        "rows_never_confirmed": never,
+        "unavailable_reason": None,
+    }
+
+
+async def _scope_rows(conn: Any, name: str) -> int | None:
+    """Le POIDS du périmètre d'une ligne de `freshness`. `None` si illisible.
+
+    Sert à fermer l'invariant de partition **de l'extérieur** : sans le poids de
+    la tranche B3, `slices.rows_total + abandoned_slices.rows` ne pouvait pas
+    être rapproché de `count(*)`, ce qui était tout l'intérêt de l'invariant.
+    """
+    # `select_from` EXPLICITE : un `select(func.count())` sans `where` n'a aucun
+    # FROM à inférer et rend `SELECT count(*)`, donc **1** et pas le nombre de
+    # lignes. La table est déduite de la colonne du registre plutôt qu'écrite en
+    # dur, pour qu'une entrée future ne compte pas la mauvaise table.
+    query = (
+        select(func.count())
+        .select_from(_FRESHNESS_SOURCES[name].parent.class_)
+    )
+    condition = _FRESHNESS_FILTERS.get(name)
+    if condition is not None:
+        query = query.where(condition)
+    try:
+        return int((await conn.execute(query)).scalar_one())
+    except Exception as e:  # noqa: BLE001
+        logger.info("health scope_rows %s illisible : %s", name, e)
+        return None
 
 
 def _unreadable(name: str, reason: str) -> dict[str, Any]:
@@ -692,9 +1058,22 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                     slices = await _slices(conn, name, today)
                     if slices is not None:
                         entry["slices"] = slices
-                    abandoned = await _abandoned_slices(conn, today)
+                    abandoned = await _abandoned_slices(conn, today, name=name)
                     if abandoned is not None:
                         entry["abandoned_slices"] = abandoned
+                if name in _FRESHNESS_SCOPE_ROWS:
+                    rows_in_scope = await _scope_rows(conn, name)
+                    if rows_in_scope is not None:
+                        entry["rows"] = rows_in_scope
+                if name in _WITHDRAWN_UPSTREAM_TRACKED:
+                    # HORS de cette connexion, délibérément : la colonne peut
+                    # ne pas exister, et sur asyncpg une requête qui échoue
+                    # avorte la transaction implicite — les sept lignes
+                    # suivantes de la boucle tomberaient à cause d'un bloc
+                    # d'observabilité.
+                    withdrawn_block = await _withdrawn_slices(name, today)
+                    if withdrawn_block is not None:
+                        entry["withdrawn_slices"] = withdrawn_block
                 out[name] = _with_schedule(
                     entry,
                     name,

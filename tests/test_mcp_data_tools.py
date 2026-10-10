@@ -294,7 +294,7 @@ def test_the_screener_says_HOW_MANY_rows_the_bound_could_not_evaluate(tools: dic
 
 
 def test_the_screener_description_stops_confusing_the_two_venue_columns(tools: dict):
-    """« 84 places » était faux : 84 codes `exchange` pour 71 MIC.
+    """« 84 places » était faux : il y a plus de codes `exchange` que de MIC.
 
     Les deux colonnes ont déjà été confondues deux fois dans ce dépôt, dont une
     fois dans le constat même du défaut `exchange=LSE` — qui attribuait à
@@ -302,11 +302,20 @@ def test_the_screener_description_stops_confusing_the_two_venue_columns(tools: d
     porte 3 391 et que les 786 autres sont `IOB`. Une description qui compte des
     « places » sans dire laquelle des deux colonnes elle compte reconduit la
     confusion chez l'appelant.
+
+    **Les EFFECTIFS ont été retirés le 2026-10-10, et ce test pinnait l'un
+    d'eux.** « 84 codes de place pour 71 MIC » valait **89 et 77** après
+    l'ingestion de ce soir : ce test EXIGEAIT donc un chiffre faux, et le
+    rendait irretirable. L'exigence porte maintenant sur ce qu'elle voulait
+    dire — les deux colonnes sont distinguées, et l'effectif se lit là où il est
+    COMPTÉ. `tests/test_universe_withdrawn.py` interdit le retour des relevés.
     """
     description = tools["screener"].description
 
-    assert "84 codes de place pour 71 MIC" in description
+    assert "84 codes de place pour 71 MIC" not in description
     assert "84 places" not in description
+    assert "plus de codes `exchange` que de MIC" in description
+    assert "screener_options" in description
     # Et le comportement corrigé est dit : `exchange` lève le défaut de place.
     assert "exchange" in description and "LÈVE le défaut" in description
 

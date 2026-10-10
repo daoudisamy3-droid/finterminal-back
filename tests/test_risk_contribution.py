@@ -1124,3 +1124,62 @@ def test_the_two_documents_open_on_the_repo_s_own_warning():
     # Les mesures datent ce qu'elles mesurent : sans date, un chiffre de
     # production n'est pas rejouable.
     assert "2026-10-10" in measurement
+
+
+def test_the_SERVED_note_carries_NO_weight_and_NO_share_of_its_own() -> None:
+    """Un releve de poids en dur se perime a la SEANCE suivante.
+
+    Mesure du 2026-10-10 : la note servait « deux lignes pesant 11,95 % et
+    11,93 % portent ensemble 32,89 % du risque, soit la premiere contribution
+    du portefeuille ». Le MEME jour, la route servait des poids de 11,65 % et
+    11,64 % et une part de 31,79 % en base contre 30,05 % en devise de compte.
+    **Aucune des deux devises ne donnait 32,89 %**, et « premiere
+    contribution » etait vrai en base et FAUX en compte sur le MEME payload.
+
+    Le verrou « aucun chiffre servi sans sa mesure » ne pouvait pas l'attraper :
+    ces trois chiffres ETAIENT dans le document de mesure. Il verifie qu'un
+    chiffre est mesure, pas qu'il est ENCORE vrai. Celui-ci interdit donc la
+    classe entiere : une note qui DECRIT une propriete permanente ne porte
+    aucun releve, et les chiffres se lisent dans `by_quote_ticker` du bloc
+    qu'on consulte.
+
+    Il balaie les textes REELLEMENT servis, sans liste de nombres a maintenir.
+    """
+    import re
+
+    from app.services.risk import RISK_CONTRIBUTION_NOTE
+
+    textes = {"note servie": RISK_CONTRIBUTION_NOTE}
+
+    # Un pourcentage a la francaise, hors les 100 % de l'identite de
+    # recomposition (une CONSTANTE de la decomposition d'Euler, pas un releve)
+    # et hors le 0,0 qui nomme une mesure.
+    motif = re.compile(r"\b\d{1,3},\d+\s*%")
+    for ou, texte in textes.items():
+        # DEROGATIONS, chacune avec sa raison — et non une liste de valeurs
+        # attendues : un pourcentage n'a le droit d'etre en dur que s'il decrit
+        # le CALCUL (stable) et non le PORTEFEUILLE (qui bouge a chaque seance
+        # et dont le rang depend de la base). Un ajout devra se justifier ici,
+        # et c'est exactement le point de controle voulu.
+        #   « 1,439 % » = l'ecart de recomposition qu'on obtient en MELANGEANT
+        #   les deux fenetres. C'est l'erreur de methode que la tolerance de
+        #   1e-12 existe pour attraper : propriete de la decomposition, vraie
+        #   pour tout portefeuille, mesuree dans docs/phase0/.
+        DEROGATIONS = {"1,439 %", "0,0 %"}
+        trouves = [m for m in motif.findall(texte) if m.strip() not in DEROGATIONS]
+        assert not trouves, (
+            f"{ou} porte {len(trouves)} pourcentage(s) en dur : {trouves}. "
+            "Un poids ou une part se lit dans le payload, jamais dans une "
+            "phrase — les poids bougent a chaque seance et le rang du groupe "
+            "depend de la base."
+        )
+
+    # La moitie POSITIVE : la note doit toujours dire OU lire les chiffres,
+    # sinon la retirer les rendrait introuvables.
+    assert "by_quote_ticker" in RISK_CONTRIBUTION_NOTE
+
+    # LIMITE NOMMEE, hors perimetre de ce correctif : la note porte encore
+    # « 12,07 points » (l'ecart entre les deux fenetres), un releve sur CE
+    # portefeuille qui bougera lui aussi. Il n'est pas suivi d'un « % »,
+    # donc ce motif ne le voit pas. A trancher avec les autres chiffres en
+    # dur du depot, pas ici.

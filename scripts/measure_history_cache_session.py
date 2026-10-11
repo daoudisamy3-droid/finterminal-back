@@ -1,19 +1,24 @@
 """Mesure : la séance dans la clé de cache de la série historique yfinance.
 
-Quatre sous-mesures, toutes rejouables, **positionnelles** (`mesure` est un
+Cinq sous-mesures, toutes rejouables, **positionnelles** (`mesure` est un
 argument positionnel, pas un drapeau — c'est la convention des deux plus gros
 `measure_*` du dépôt, `measure_cvm_bresil.py` et `measure_devise_dcf.py`) :
 
 * `namespaces` — TOUS les namespaces de série historique réellement produits,
-  lus dans le code (constantes des douze appelants), jamais déduits.
+  lus dans le code (constantes des douze appelants), jamais déduits. Dit aussi,
+  par INTROSPECTION de signature, laquelle des quatre fonctions de parse porte
+  une borne de séance.
 * `horloge`    — l'instant où la clé tourne, exprimé dans l'heure LOCALE de
   chaque place servie, confronté aux bornes de séance RÉELLEMENT observées dans
   une série intrajournalière. Répond à « le défaut New York est-il acceptable ».
 * `reseau`     — le coût réseau : nombre de fetchs par symbole et par jour,
-  avant et après, par SIMULATION sur un calendrier réel et trois profils de
+  avant et après, par SIMULATION sur un calendrier réel et CINQ profils de
   lecture injectés. C'est la mesure qui peut tuer la PR.
 * `empreinte`  — le nombre d'entrées Redis conservées simultanément et leur
   taille, avant et après. Répond à « faut-il baisser le TTL ».
+* `exposition` — ce que chaque lecture reçoit RÉELLEMENT : une bougie close ou
+  une bougie partielle, et depuis combien de temps. C'est la sous-mesure qui
+  chiffre ce que la clé referme, et la seule qui exhibe ses deux régressions.
 
 Aucun réseau n'est nécessaire si `--series` pointe sur un JSON déjà constitué.
 Sans ce fichier, `horloge` et `empreinte` émettent des appels yfinance et

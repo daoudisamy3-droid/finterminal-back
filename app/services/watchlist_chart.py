@@ -82,12 +82,21 @@ from app.services.watchlist import (
     RETURNS,
     SERIES_INTERVAL,
     SERIES_PERIOD,
+    SESSION_BOUNDARY,
     parse_closes,
+    session_cutoff,
 )
 
 logger = logging.getLogger(__name__)
 
-CHART_SHAPE_VERSION = "v1"
+# v2 : la séance EN COURS est écartée (`session_boundary`), la MÊME borne que
+# le tableau. Mesuré avant : une bougie partielle sur UNE série ajoutait une
+# date au calendrier UNION, `sessions` passait de 260 à 261, et 6 séries sur 7
+# recevaient un point par REPORT. Ces 6 reports étaient NOMMÉS dans
+# `carried_forward_dates` ; le seul point non nommé du graphe était celui de la
+# série qui portait la bougie. Bump DOCUMENTAIRE comme celui du tableau : ce
+# numéro n'entre dans aucune clé de cache.
+CHART_SHAPE_VERSION = "v2"
 
 FAMILY = "watchlist_chart"
 
@@ -356,6 +365,10 @@ def build_payload(
         "value_decimals": VALUE_DECIMALS,
         "price_series": PRICE_SERIES,
         "returns": RETURNS,
+        # La MÊME borne que `GET /watchlist`, importée et non recopiée : deux
+        # bornes différentes feraient deux dernières séances différentes pour
+        # une même série, lue sous une même clé de cache.
+        "session_boundary": SESSION_BOUNDARY,
         "calendar_rule": CALENDAR_RULE,
         "stale_price_policy": STALE_PRICE_POLICY,
         "max_carry_forward_days": MAX_CARRY_FORWARD_DAYS,
@@ -384,8 +397,12 @@ def build_payload(
             "du titre. Les clôtures sont ajustées des splits et PAS des "
             "dividendes : ce sont des rendements de PRIX. Calendrier UNION avec "
             "report borné de la dernière clôture connue, reports nommés série "
-            "par série. Une série qui démarre après la séance de référence est "
-            "marquée `partial` et garde sa propre `base_date`. La courbe du "
+            "par série. La séance EN COURS est écartée par la même règle "
+            "calendaire que le tableau (`session_boundary`) : le dernier point "
+            "de chaque courbe est une séance close, au prix d'un retard de 3 h "
+            "à 18 h selon la place. Une série qui démarre après la séance de "
+            "référence est marquée `partial` — le drapeau qualifie le DÉBUT de "
+            "la série, jamais sa fin — et garde sa propre `base_date`. La courbe du "
             "PORTEFEUILLE n'est pas ici : rebasée, elle afficherait une "
             "performance venue des versements — `/portfolio/benchmark` compare "
             "le portefeuille, flux pour flux."
@@ -400,6 +417,7 @@ async def build_chart(
     *,
     total: int,
     benchmark_symbol: str,
+    until: date | None = None,
 ) -> dict[str, Any]:
     """Assemble le payload complet. Ne lève jamais.
 
@@ -410,16 +428,22 @@ async def build_chart(
     """
     kept = list(dict.fromkeys(symbols))[:MAX_SERIES]
 
+    # UNE seule lecture d'horloge, partagée par les séries ET par l'indice.
+    # Deux bornes distinctes rouvriraient le défaut par le calendrier UNION :
+    # une date d'indice au-delà de la borne des titres ferait un point de plus
+    # à toutes les courbes, par report.
+    bound = session_cutoff() if until is None else until
+
     loaded, index = await asyncio.gather(
         series_loader(yfinance, kept) if kept else _none_map(),
         load_index(yfinance, benchmark_symbol),
     )
 
     closes_by_symbol: dict[str, list[tuple[date, float]]] = {
-        symbol: parse_closes(loaded.get(symbol, ("none", None))[1] or [])
+        symbol: parse_closes(loaded.get(symbol, ("none", None))[1] or [], bound)
         for symbol in kept
     }
-    index_closes = parse_closes(index[1] or [])
+    index_closes = parse_closes(index[1] or [], bound)
 
     everything = {**closes_by_symbol}
     if index_closes:

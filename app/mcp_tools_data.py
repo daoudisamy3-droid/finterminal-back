@@ -511,9 +511,13 @@ def register(server: FastMCP) -> None:
         depuis son écran.
 
         CE N'EST PAS UN PRIX : `last_close` est une CLÔTURE, servie avec sa
-        date dans `last_close_date`. Elle sort d'une série cachée 24 h, donc
-        elle ne bouge pas en séance. Un prix de marché se lit dans
-        `portfolio_summary` ou `ticker_quote`.
+        date dans `last_close_date`. La séance EN COURS est écartée par une
+        règle calendaire, nommée dans `session_boundary` : aucune barre datée
+        du jour UTC courant n'entre dans les colonnes. La contrepartie est un
+        retard sur la clôture la plus récente — mesuré de 3 h à 18 h selon la
+        place —, et c'est `last_close_date` et `coverage.window_end` qui le
+        disent. Un prix de marché se lit dans `portfolio_summary` ou
+        `ticker_quote`.
 
         AUCUNE DEVISE N'EST SERVIE ICI. `last_close` est un nombre nu, à lire
         avec `mic` et `exchange` — 37,54 sur XETR et 206,74 sur XNAS ne sont

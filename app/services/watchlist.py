@@ -57,16 +57,33 @@ vienne », après l'incident mesuré où AIXA a été servi à 41,27 contre 37,3
 clôture pendant six jours.
 
 La watchlist ne sert donc **pas un prix** : elle sert une **clôture datée**.
-`last_close` ne va jamais sans `last_close_date`, et c'est ce qui rend la
-colonne honnête sous un cache de 24 h. Servir un vrai prix coûterait un appel
-`quote` par titre — c'est le panier de la PR 2, pas celui-ci.
+`last_close` ne va jamais sans `last_close_date`. Servir un vrai prix coûterait
+un appel `quote` par titre — c'est le panier de la PR 2, pas celui-ci.
+
+**La date ne suffisait PAS, et c'est mesuré.** Cette section affirmait que
+`last_close_date` « rend la colonne honnête sous un cache de 24 h ». Faux :
+`parse_closes` n'avait aucune borne, donc la barre EN COURS de la séance
+entrait et `build_metrics` la servait sous le nom `last_close`, **datée du
+jour**. La date était juste et la chose datée n'était pas une clôture. Mesuré
+par injection le 2026-10-11 sur les six lignes suivies, 42 instants
+intraséance : **12 des 16 champs servis** bougeaient, `change_1d_pct` servait
+le signe INVERSE de la vraie séance sur **11 instants sur 42**, et le cache ne
+figeait pas la valeur *à une clôture* — il la figeait *à l'instant du miss*.
+
+D'où `session_cutoff` : une borne **CALENDAIRE**, nommée dans le payload
+(`session_boundary`), qui écarte toute séance datée du jour UTC courant. Elle
+n'exige **aucune table d'heures de clôture**, donc elle traite XJPX comme
+XNAS. Son prix est un retard **borné et lisible** — 18 h sur XJPX, 4 h sur
+XNYS/XNAS à l'heure d'été, 3 h à l'heure d'hiver. Décision :
+`docs/watchlist-cloture.md`, mesures : `docs/phase0/watchlist-cloture.md`.
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, datetime, timedelta
+import math
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable, Mapping, Sequence
 
 from app.config_routing import ROUTING_POLICY
@@ -76,6 +93,10 @@ from app.routing import try_sources_chain
 
 logger = logging.getLogger(__name__)
 
+# v3 : la séance EN COURS est écartée (`session_boundary`), donc des VALEURS
+# changent sur les douze champs que la bougie partielle touchait, et une clé
+# s'ajoute au payload.
+#
 # v2 : `sector` par ligne, et le bloc `sector_classification` qui le date.
 #
 # Bump DOCUMENTAIRE, comme celui de `SUMMARY_SHAPE_VERSION`, et il faut le dire
@@ -84,7 +105,7 @@ logger = logging.getLogger(__name__)
 # (`ohlcv_daily`, 24 h, par symbole), jamais sur le payload, qui est reconstruit
 # à chaque appel. La version existe pour que deux payloads de formes
 # différentes ne portent pas le même numéro.
-WATCHLIST_SHAPE_VERSION = "v2"
+WATCHLIST_SHAPE_VERSION = "v3"
 
 # Taxonomie et normalisation du secteur : définies UNE fois, dans la couche
 # universe à qui la colonne appartient, et partagées avec `/portfolio/summary`.
@@ -189,21 +210,73 @@ REASON_NO_PRICE_SERIES = "no_price_series"
 
 FAMILY = "watchlist"
 
+# --- La BORDURE, et c'est une règle de CALENDRIER ---------------------------
+#
+# Nommée dans le payload à côté de `price_series`, `returns` et `period` : une
+# borne qui retarde la dernière clôture de 18 h sur XJPX doit être lisible sans
+# lire le code.
+SESSION_BOUNDARY = "exclude_sessions_dated_on_or_after_today_utc"
 
-def parse_closes(rows: Sequence[Mapping[str, Any]]) -> list[tuple[date, float]]:
-    """Enregistrements `get_history` -> `[(date, clôture)]` triés, sans `NaN`.
+
+def session_cutoff(now: datetime | None = None) -> date:
+    """La dernière date pouvant porter une séance close. La veille, en UTC.
+
+    **Aucune table d'heures de clôture, et c'est la décision.**
+    `risk.last_closed_session_date` consulte `_MARKET_CLOSE_LOCAL` (deux
+    entrées) et traite une place absente de la table autrement qu'une place
+    présente. Le réutiliser ici demanderait le fuseau de chaque ligne — or
+    `universe` porte `mic` et `exchange`, jamais `exchangeTimezoneName`, et
+    aller le chercher coûterait un **second appel réseau par titre**, ce que ce
+    module refuse par construction (un appel par titre, 0,44 s pour 25).
+
+    La règle retenue tient donc en une soustraction de dates : une séance datée
+    du jour UTC courant n'est jamais servie. Elle est identique pour toutes les
+    places, et elle est **sûre** pour toute place située à l'est de UTC−8 —
+    minuit UTC du lendemain est postérieur à la clôture de la séance du jour
+    partout où le dépôt sert des lignes (mesuré sur XJPX, XNYS et XNAS, aux
+    deux régimes d'heure d'été).
+
+    Son prix est un retard, **borné et visible** dans `last_close_date` et
+    `coverage.window_end` : **18 h** sur XJPX (la clôture de Tokyo apparaît à
+    l'ouverture de la séance suivante), **4 h** sur XNYS/XNAS en heure d'été,
+    **3 h** en heure d'hiver. Un jour de retard nommé vaut mieux qu'un prix
+    d'aujourd'hui sous un nom de clôture.
+
+    `now` entre par la porte pour que la règle se teste sans horloge.
+    """
+    clock = now or datetime.now(tz=timezone.utc)
+    return clock.astimezone(timezone.utc).date() - timedelta(days=1)
+
+
+def parse_closes(
+    rows: Sequence[Mapping[str, Any]] | None, until: date | None = None
+) -> list[tuple[date, float]]:
+    """Enregistrements `get_history` -> `[(date, clôture)]` triés et BORNÉS.
 
     Même lecture tolérante que `portfolio_history.parse_closes` — `Date`,
-    `date` ou `index` selon ce que la source a rendu — et **même rejet des
-    `NaN`**, indispensable : yfinance en rend un sur la séance du jour des
-    places européennes, mesuré sur AIXA.DE et ISDW.L. Un `NaN` n'est pas une
-    clôture, et le laisser entrer contaminerait `max`, `min` et toute variation
-    qui le touche.
+    `date` ou `index` selon ce que la source a rendu.
 
-    Rend une LISTE de paires et non un dict, contrairement au module
-    portefeuille : ici l'ordre est l'information — « la séance précédente » n'a
-    de sens que dans une suite.
+    **Rejet de valeur aligné sur `risk.parse_closes` : `math.isfinite` et
+    `> 0`.** Le docstring annonçait un « même rejet » qu'il ne faisait pas :
+    c'était vrai à la lettre et trompeur, parce que le test était `value != value`, donc le
+    `NaN` et **rien d'autre**. Mesuré sur 26 cas de lignes identiques, `+inf`,
+    `−inf`, `0.0` et `−12,5` entraient ici et étaient rejetés là-bas, puis
+    traversaient `max()`, `min()` et toutes les variations. Le `NaN` reste le
+    cas réel — yfinance en rend un sur la séance du jour des places
+    européennes, mesuré sur AIXA.DE et ISDW.L — et la même séance a déjà été
+    servie avec un close puis avec `NaN` à quelques minutes d'écart.
+
+    **`until` est la BORDURE**, et son défaut est `session_cutoff()`, jamais
+    « pas de borne » : un appelant qui ne passe rien obtient la règle. Sans
+    elle, la barre EN COURS de la séance entrait et `build_metrics` la servait
+    sous le nom `last_close` — 12 des 16 champs servis bougeaient en séance.
+
+    Rend une LISTE de paires et non un dict, contrairement aux deux homonymes :
+    ici l'ordre est l'information — « la séance précédente » n'a de sens que
+    dans une suite. Les trois ne fusionnent pas, et
+    `docs/watchlist-cloture.md` dit pourquoi.
     """
+    bound = session_cutoff() if until is None else until
     out: dict[date, float] = {}
     for row in rows or []:
         raw_date = row.get("Date") or row.get("date") or row.get("index")
@@ -214,11 +287,13 @@ def parse_closes(rows: Sequence[Mapping[str, Any]]) -> list[tuple[date, float]]:
             value = float(raw_close)
         except (TypeError, ValueError):
             continue
-        if value != value:  # NaN
+        if not math.isfinite(value) or value <= 0:
             continue
         try:
             when = datetime.fromisoformat(str(raw_date)).date()
         except ValueError:
+            continue
+        if when > bound:
             continue
         out[when] = value
     return sorted(out.items())
@@ -403,6 +478,8 @@ def build_row(
     universe_row: Mapping[str, Any] | None,
     source: str,
     rows: Sequence[Mapping[str, Any]] | None,
+    *,
+    until: date | None = None,
 ) -> dict[str, Any]:
     """Une ligne servie : le favori, son identité d'univers, ses six colonnes.
 
@@ -415,8 +492,15 @@ def build_row(
     n'a répondu. Il n'est jamais posé d'avance : c'est le contrat de
     `tests/test_source_never_lies.py`, et la raison pour laquelle
     `unavailable_reason` et `source` sont décidés au même endroit.
+
+    **`has_series` est calculé APRÈS la bordure, et c'est voulu.** Une ligne
+    dont la seule barre serait celle du jour sortait avec un prix intraséance
+    sous `last_close` et `source: "yfinance"` : une ligne d'apparence complète
+    dont aucun champ n'était une clôture. Elle sort maintenant comme la ligne
+    muette qu'elle est, avec `unavailable_reason: "no_price_series"` — on n'a
+    aucune séance close pour elle, et c'est un fait, pas un trou.
     """
-    closes = parse_closes(rows or [])
+    closes = parse_closes(rows or [], until)
     has_series = bool(closes)
     return {
         "symbol": item["symbol"],
@@ -555,6 +639,11 @@ def build_payload(
         "period": SERIES_PERIOD,
         "price_series": PRICE_SERIES,
         "returns": RETURNS,
+        # La BORDURE, nommée comme les trois constantes au-dessus. Le dépôt
+        # nomme ses règles dans le payload plutôt que de les laisser déduire
+        # (`calendar_rule`, `fx_rule`, `stale_price_policy`) : un retard de
+        # 18 h sur XJPX doit être lisible sans ouvrir le code.
+        "session_boundary": SESSION_BOUNDARY,
         "max_symbols": WATCHLIST_MAX_SYMBOLS,
         "count": len(rows),
         "total": len(rows) if total is None else total,
@@ -580,8 +669,12 @@ def build_payload(
         "note": (
             "Clôtures ajustées des SPLITS et pas des dividendes : les variations "
             "sont des rendements de PRIX, pas des rendements totaux. "
-            "`last_close` est une CLÔTURE datée, pas un prix temps réel — son "
-            "cache vaut 24 h, et c'est `last_close_date` qui en donne l'âge. "
+            "`last_close` est une CLÔTURE datée, pas un prix temps réel : la "
+            "séance EN COURS est écartée par une règle calendaire "
+            "(`session_boundary`), et c'est `last_close_date` qui dit de quelle "
+            "séance la valeur vient. La contrepartie est un retard sur la "
+            "clôture la plus récente, de 3 h à 18 h selon la place, lisible "
+            "dans `last_close_date` et `coverage.window_end`. "
             "Une colonne à `null` n'est pas une valeur nulle : le bloc "
             "`coverage` de la ligne dit quelle fenêtre manquait."
         ),

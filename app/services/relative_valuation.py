@@ -97,7 +97,7 @@ from __future__ import annotations
 
 import logging
 from bisect import bisect_right
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -122,6 +122,13 @@ from app.services.quality_scores import (
     resolve_current_debt,
 )
 
+# L'HORLOGE, et rien d'autre. `last_closed_session_date` est une fonction
+# PURE — ni cache, ni réseau, ni base — et `app/services/valuation.py` a posé
+# le précédent de cet import exact, pour exactement cette question (cf.
+# `price_cutoff` ci-dessous). Le sens de la dépendance est tenu : un module de
+# logique pure lit une horloge, il n'appelle aucun orchestrateur.
+from app.services.risk import last_closed_session_date
+
 logger = logging.getLogger(__name__)
 
 FORMULA_DOC = "docs/relative-valuation.md"
@@ -132,6 +139,14 @@ ADR_BASIS_UNKNOWN = "foreign_private_issuer_adr_ratio_unknown"
 NO_SHARE_COUNT = "no_period_end_share_count"
 NO_PRICE = "no_close_near_fiscal_year_end"
 MARKET_NOT_LOADED = "market_data_not_loaded"
+NO_CLOSED_SESSION = "no_close_at_or_before_the_last_closed_session"
+
+# --- LA BORDURE DU PRIX COURANT, servie dans `price_basis` -------------------
+#
+# Nommée à côté de `price_series` et `price_source`, parce qu'un prix choisi
+# par une règle doit dire laquelle. L'étiquette est DESCRIPTIVE et ne porte
+# aucun jugement, comme tout le vocabulaire de ce module.
+SESSION_BOUNDARY = "exclude_closes_dated_after_the_last_closed_new_york_session"
 
 # Bases de rachat net, servies dans `net_buybacks.basis`.
 NET_OF_ISSUANCE = "repurchases_minus_issuance_proceeds"
@@ -199,13 +214,19 @@ def is_domestic_filer(fundamentals: dict[str, Any]) -> bool:
 
 
 def price_basis(
-    fundamentals: dict[str, Any], market: dict[str, Any] | None
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
 ) -> dict[str, Any]:
     """Ce qui autorise — ou interdit — de croiser un prix et un montant publié.
 
     Servi tel quel dans les deux payloads : un consommateur doit pouvoir lire
-    POURQUOI un multiple est nul sans deviner.
+    POURQUOI un multiple est nul sans deviner. Depuis ce lot il porte aussi la
+    règle qui choisit QUELLE clôture est éligible (`session_boundary`) et la
+    date qu'elle produit (`price_cutoff`) — sans quoi `price_date` serait un
+    résultat sans règle lisible.
     """
+    bound = price_cutoff() if until is None else until
     currency = (fundamentals or {}).get("currency")
     form = filer_form(fundamentals)
     quote = (market or {}).get("quote_currency")
@@ -224,12 +245,57 @@ def price_basis(
         "annual_report_form": form,
         "price_source": (market or {}).get("source"),
         "price_series": (market or {}).get("price_series"),
+        "session_boundary": SESSION_BOUNDARY,
+        "price_cutoff": bound.isoformat(),
     }
 
 
 # ---------------------------------------------------------------------------
 # Capitalisation : par exercice (clôture d'exercice) et au comptant
 # ---------------------------------------------------------------------------
+
+
+def price_cutoff(now: datetime | None = None) -> date:
+    """Dernière date pouvant porter une clôture, **horloge de New York**.
+
+    ## Pourquoi une bordure, alors que #163 a mis la séance dans la clé
+
+    #163 a refermé la contamination INTER-séance : une bougie partielle d'hier
+    ne traverse plus la nuit. Elle dit elle-même ce qu'elle ne ferme pas —
+    « une bougie partielle servie PENDANT sa propre séance ». Or ces trois
+    routes cachent leur payload **24 h sous une clé qui ne porte aucune date
+    de séance** : un défaut de cache en séance y figeait donc le prix d'une
+    barre non close pour toute la durée du TTL. La clé protège la SÉRIE, pas
+    le multiple qui en dérive.
+
+    ## Pourquoi l'horloge de New York, et pas la règle calendaire de #162
+
+    `watchlist.session_cutoff` retire toute séance datée du jour UTC parce que
+    la watchlist sert des lignes de quatre fuseaux et n'a pas le droit à un
+    second appel réseau par titre. **Ici la question ne se pose pas** : les
+    trois routes passent par `_require_us_coverage`, donc leurs symboles
+    vérifient `^[A-Z]{1,5}$`, et la devise de cotation doit déjà égaler la
+    devise de présentation pour qu'un multiple soit servi. New York est dans
+    `_MARKET_CLOSE_LOCAL`, donc la bordure n'y approxime rien.
+
+    C'est exactement le raccourci — et la justification — de
+    `valuation.current_session`, qui sert `/cost-of-capital` et `/dcf` sous la
+    même gate. On ne crée pas une quatrième règle de bordure : on réemploie la
+    troisième, qui existait déjà pour la même population de symboles.
+
+    Appliquée ici la règle calendaire coûterait **4 h de retard de plus** en
+    heure d'été (3 h en hiver) sur chaque séance US, entre 16:00 et 20:00 ET.
+    Mesure : `docs/phase0/multiple-courant-cloture.md`.
+
+    ## Ce que la règle coûte, et il est nommé
+
+    Le seuil de New York est à **16:00 PILE**, quand le dépôt mesure lui-même
+    un dernier print régulier à **16:00:03** (`risk.py:272-276`). Trois
+    secondes par séance où la barre peut encore bouger d'un print. Cette
+    asymétrie est celle de `_MARKET_CLOSE_LOCAL`, elle est NOMMÉE et non
+    réparée ici : élargir la table est un autre lot.
+    """
+    return last_closed_session_date(now)
 
 
 def _period_end(series: _Series, year: int) -> str | None:
@@ -321,6 +387,7 @@ def capitalisation(
     currency: str | None,
     at: str = "fiscal_year_end",
     period_end: str | None = None,
+    until: date | None = None,
 ) -> tuple[dict[str, Any] | None, str | None]:
     """Capitalisation d'un exercice, ou (None, raison).
 
@@ -338,6 +405,21 @@ def capitalisation(
     et **les deux nombres dans la même base** — la clôture yfinance est
     rétro-ajustée jusqu'à aujourd'hui, le nombre d'actions est dans la base de
     son dépôt, d'où `prix = clôture × Π(splits postérieurs au dépôt)`.
+
+    **`until` est la BORDURE, et son défaut EST la garde** — jamais « pas de
+    borne ». Un appelant qui ne passe rien obtient `price_cutoff()`, comme
+    `watchlist.parse_closes` depuis #162. Elle s'applique aux DEUX branches,
+    et c'est ce qui rend l'invariant total : aucune clôture postérieure à la
+    dernière séance close ne peut entrer dans une capitalisation, quel que
+    soit le `at`. Sur la branche `fiscal_year_end` c'est, par construction, un
+    no-op — une fin d'exercice est toujours antérieure — et un test le vérifie
+    plutôt que de l'affirmer.
+
+    Ce que la bordure ferme sur `latest` : `closes[-1]` servait la DERNIÈRE
+    LIGNE de la série, c'est-à-dire la barre EN COURS pendant une séance. Le
+    payload l'étiquetait pourtant `price_series:
+    "close_split_adjusted_only"`, `price_close_split_adjusted` et
+    `price_date` — trois noms qui promettent une clôture.
     """
     if not market or market.get("status") != "loaded":
         return None, (market or {}).get("reason") or MARKET_NOT_LOADED
@@ -351,6 +433,12 @@ def capitalisation(
     closes: list[tuple[date, Decimal]] = market.get("closes") or []
     if not closes:
         return None, "no_price_history"
+
+    # LA BORDURE. Elle coupe la série une seule fois, avant les deux branches.
+    bound = price_cutoff() if until is None else until
+    closes = closes[: bisect_right([d for d, _ in closes], bound)]
+    if not closes:
+        return None, NO_CLOSED_SESSION
 
     if at == "latest":
         close_date, close = closes[-1]
@@ -520,13 +608,22 @@ def shareholder_year(
 
 
 def compute_shareholder_returns(
-    fundamentals: dict[str, Any], market: dict[str, Any] | None
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
 ) -> dict[str, Any]:
-    """Payload `/shareholder-returns` : un bloc par exercice, du plus récent."""
+    """Payload `/shareholder-returns` : un bloc par exercice, du plus récent.
+
+    **Cette route ne croise AUCUN prix courant** : ses capitalisations sont
+    toutes `at="fiscal_year_end"`. `until` n'y change donc rien, et il est
+    passé pour que `price_basis` nomme la même règle que les deux autres
+    routes — un test verrouille l'identité du payload avec et sans borne.
+    """
     series = _Series(fundamentals or {})
     currency = (fundamentals or {}).get("currency")
     market = normalise_market(market)
-    basis = price_basis(fundamentals, market)
+    bound = price_cutoff() if until is None else until
+    basis = price_basis(fundamentals, market, bound)
     concept, fallback_reason = shares_concept_served(series)
     cap_concept, cap_reason = share_count_concept(series)
 
@@ -545,6 +642,7 @@ def compute_shareholder_returns(
         mv, reason = capitalisation(
             series, year, cap_concept, market, currency,
             at="fiscal_year_end", period_end=_period_end(series, year),
+            until=bound,
         )
         rows.append(shareholder_year(series, year, concept, mv, reason))
 
@@ -749,13 +847,21 @@ def _distribution(history: list[dict[str, Any]], name: str,
 
 
 def compute_valuation_bands(
-    fundamentals: dict[str, Any], market: dict[str, Any] | None
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
 ) -> dict[str, Any]:
-    """Payload `/valuation-bands` : un multiple par exercice, plus sa distribution."""
+    """Payload `/valuation-bands` : un multiple par exercice, plus sa distribution.
+
+    `until` borne le prix du point COURANT à la dernière séance close
+    (cf. `price_cutoff`). L'historique n'en dépend pas : il ne lit que des
+    clôtures d'exercice, toutes antérieures.
+    """
     series = _Series(fundamentals or {})
     currency = (fundamentals or {}).get("currency")
     market = normalise_market(market)
-    basis = price_basis(fundamentals, market)
+    bound = price_cutoff() if until is None else until
+    basis = price_basis(fundamentals, market, bound)
     cap_concept, cap_reason = share_count_concept(series)
 
     years = sorted(
@@ -773,6 +879,7 @@ def compute_valuation_bands(
         mv, reason = capitalisation(
             series, year, cap_concept, market, currency,
             at="fiscal_year_end", period_end=_period_end(series, year),
+            until=bound,
         )
         value = Decimal(str(mv["value"])) if mv else None
         history.append({
@@ -783,15 +890,18 @@ def compute_valuation_bands(
             "multiples": _multiples_for(series, year, value, reason),
         })
 
-    # Le point COURANT : les fondamentaux du dernier exercice disponible, au
-    # DERNIER cours connu. C'est la seule façon de répondre « cher
-    # aujourd'hui » sans prévision — on ne projette rien, on reprend le dernier
-    # chiffre publié.
+    # Le point COURANT : les fondamentaux du dernier exercice disponible, à la
+    # clôture de la DERNIÈRE SÉANCE CLOSE. C'est la seule façon de répondre
+    # « cher aujourd'hui » sans prévision — on ne projette rien, on reprend le
+    # dernier chiffre publié. Et pas « la dernière ligne de la série » : une
+    # barre en cours de séance n'est pas une clôture, alors que les trois noms
+    # servis en annoncent une (cf. `capitalisation`).
     current: dict[str, Any] = {"year": None, "market_value_of_equity": None,
                                "reason": MARKET_NOT_LOADED, "multiples": {}}
     if years:
         spot, reason = capitalisation(
-            series, years[0], cap_concept, market, currency, at="latest"
+            series, years[0], cap_concept, market, currency, at="latest",
+            until=bound,
         )
         value = Decimal(str(spot["value"])) if spot else None
         current = {
@@ -868,18 +978,27 @@ def compute_valuation_bands(
 
 
 def current_multiples(
-    fundamentals: dict[str, Any], market: dict[str, Any] | None
+    fundamentals: dict[str, Any],
+    market: dict[str, Any] | None,
+    until: date | None = None,
 ) -> dict[str, float | None]:
     """Les quatre multiples COURANTS d'un émetteur, ou `null` chacun.
 
     Utilisée pour la cible ET pour chaque pair : un pair dont la devise de
     cotation diffère de sa devise de présentation, ou qui dépose un 20-F, rend
     quatre `null` et n'entre dans aucune médiane.
+
+    **C'est le second consommateur du prix courant**, et il sert
+    `/relative-valuation` : onze émetteurs par appel (la cible et ses dix
+    pairs). Une médiane de pairs et une prime en % en dérivent, donc une barre
+    non close y contamine un chiffre de COMPARAISON et pas seulement le
+    chiffre de la cible. Même borne, même défaut.
     """
     series = _Series(fundamentals or {})
     currency = (fundamentals or {}).get("currency")
     market = normalise_market(market)
-    if not price_basis(fundamentals, market)["usable"]:
+    bound = price_cutoff() if until is None else until
+    if not price_basis(fundamentals, market, bound)["usable"]:
         return {name: None for name in MULTIPLE_DEFINITIONS}
     years = sorted(
         {y for name in ("net_income", "stockholders_equity") for y in (series.values.get(name) or {})},
@@ -889,7 +1008,7 @@ def current_multiples(
         return {name: None for name in MULTIPLE_DEFINITIONS}
     cap_concept, _ = share_count_concept(series)
     spot, reason = capitalisation(
-        series, years[0], cap_concept, market, currency, at="latest"
+        series, years[0], cap_concept, market, currency, at="latest", until=bound
     )
     value = Decimal(str(spot["value"])) if spot else None
     computed = _multiples_for(series, years[0], value, reason)

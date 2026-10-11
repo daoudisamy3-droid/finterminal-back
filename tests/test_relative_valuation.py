@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -514,10 +515,27 @@ def test_the_aapl_band_quartiles_are_those_of_its_own_history():
 
 
 def test_the_current_multiple_uses_the_latest_close_not_the_fiscal_year_end():
-    """« Cher AUJOURD'HUI » se lit au dernier cours, pas à la dernière clôture d'exercice."""
+    """« Cher AUJOURD'HUI » se lit à la dernière clôture, pas à la fin d'exercice.
+
+    **Ce test a survécu à l'ajout d'une BORDURE, et ça se dit.** Depuis le lot
+    `fix/current-multiple-partial-candle`, le prix courant est borné à la
+    dernière séance CLOSE (`relative_valuation.price_cutoff`). Son intention
+    tient — la dernière clôture reste la dernière clôture, et ce qu'il
+    interdit c'est de retomber sur la fin d'exercice — mais sa dernière ligne
+    de fixture ne tombe PAS, parce qu'elle est datée de plus d'un an avant la
+    borne du jour.
+
+    La ligne ajoutée ci-dessous rend ce fait EXPLICITE : sans elle, le test
+    affirmerait « la dernière ligne de la série » là où le code sert « la
+    dernière clôture éligible », et ne mesurerait plus son intention — le
+    symétrique de la leçon de `tests/test_portfolio_dca.py:490`. La garde
+    elle-même vit dans `tests/test_current_multiple_close.py`.
+    """
     served = bands("AAPL")
     current = served["current"]["market_value_of_equity"]
     last_close = quality._closes(_market_raw()["AAPL"]["history"])[-1]
+    # La dernière ligne de la fixture est éligible : elle précède la borne.
+    assert date.fromisoformat(str(last_close[0])[:10]) <= rv.price_cutoff()
     assert current["price_close_split_adjusted"] == pytest.approx(
         last_close[1], rel=REL
     )
@@ -812,11 +830,29 @@ def test_the_peer_cache_version_was_bumped_when_the_peer_LIST_changed():
     Elle est passée à `v2` pour une raison INDÉPENDANTE, arrivée après : les
     deux blocs portent désormais `cik_source`, la provenance du CIK servi
     (`app/services/cik_resolution.py`), donc leur FORME change pour tous les
-    émetteurs. Les deux versions valent `v2` sans que ce soit la même décision —
-    d'où deux commentaires distincts sur les deux constantes.
+    émetteurs. Les deux versions valaient `v2` sans que ce soit la même
+    décision — d'où deux commentaires distincts sur les deux constantes.
+
+    **Puis une TROISIÈME raison, encore indépendante, les a passées à `v3`** :
+    le prix du multiple courant est borné à la dernière séance close
+    (`fix/current-multiple-partial-candle`). Les deux épingles littérales de
+    ce test sont tombées à cette occasion, sur un changement qui n'avait rien
+    à voir avec le tri des pairs — exactement la leçon de
+    `tests/test_portfolio_dca.py:490`. Il est donc rouvert sur son INTENTION :
+    le bump obtenu alors ne doit pas être défait, et les deux constantes
+    restent deux décisions séparées.
     """
-    assert relative_value.PEERS_CACHE_VERSION == "v2"
-    assert relative_value.RELATIVE_VALUATION_CACHE_VERSION == "v2"
+    import re
+
+    for constant in (
+        relative_value.PEERS_CACHE_VERSION,
+        relative_value.RELATIVE_VALUATION_CACHE_VERSION,
+    ):
+        assert re.fullmatch(r"v[0-9]+", constant), constant
+        # `2` est le palier que CE test protège : celui du changement de
+        # critère de `/peers`. Un retour en dessous serait une régression ;
+        # un passage au-dessus est le travail d'un autre chantier.
+        assert int(constant[1:]) >= 2, constant
 
 
 def test_the_peer_block_echoes_the_selection_it_was_given():

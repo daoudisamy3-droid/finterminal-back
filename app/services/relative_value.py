@@ -59,14 +59,27 @@ logger = logging.getLogger(__name__)
 # multiple qui ne nomme pas son entité est inutilisable. Même raison que
 # `/quality`. La PR #123 avait laissé cette constante à `v1` faute de
 # changement de contenu ; ici la FORME change pour tous les émetteurs.
-RELATIVE_VALUATION_CACHE_VERSION = "v2"
+# `v3` : le PRIX servi change. Le multiple courant était calculé sur
+# `closes[-1]`, c'est-à-dire la dernière LIGNE de la série — donc la barre en
+# cours pendant une séance — sous les étiquettes `price_series:
+# "close_split_adjusted_only"` et `price_date`. Il est désormais borné à la
+# dernière séance CLOSE (`relative_valuation.price_cutoff`), et `price_basis`
+# gagne `session_boundary` et `price_cutoff` : forme ET contenu changent.
+# **Le bump est obligatoire ici et pas facultatif** : cette clé ne porte
+# AUCUNE date de séance, contrairement à `portfolio:risk` et
+# `ticker:volatility*`, et le TTL vaut 24 h. Sans bump, tout ticker déjà chaud
+# aurait servi l'ancien prix pendant toute cette durée — la leçon #158 -> #159.
+RELATIVE_VALUATION_CACHE_VERSION = "v3"
 # `v2` : `/peers` ne choisit plus ses pairs par ordre alphabétique mais par
 # proximité de capitalisation, donc la LISTE change, donc les médianes et les
 # primes changent. Sans ce bump, tout ticker déjà chaud aurait servi l'ancienne
 # comparaison pendant les 24 h du TTL — le P/B d'AAPL est passé de +3 769,7 % à
 # +702,9 % sur la mesure du 2026-09-19, et c'est exactement le genre d'écart
 # qu'un cache non bumpé rend invisible.
-PEERS_CACHE_VERSION = "v2"
+# `v3` : même raison, portée aux ONZE émetteurs du bloc. `current_multiples`
+# borne désormais son prix, donc les quatre multiples de la cible, ceux de
+# chaque pair, les médianes et les primes en % changent tous.
+PEERS_CACHE_VERSION = "v3"
 
 # Plafond de pairs chargés. `/peers` en rend dix au maximum ; on les prend
 # tous, mais le nombre est ici pour que le coût soit borné par une constante

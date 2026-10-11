@@ -876,12 +876,27 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
     vérifie sur un moteur réel.
 
     **`universe_b3_listed` est la huitième, et elle lit la MÊME colonne que la
-    première.** Même raison, et un cran plus loin : là où la tranche
-    brésilienne de `discovery_metrics` pouvait laisser sa jumelle américaine
-    sans filtre, les deux tranches d'`universe` sont filtrées toutes les deux —
-    le jeu amont est daté par la plus VIEILLE de ses tranches, donc la tranche
-    B3 du jour l'aurait rajeuni, et côté planificateur elle l'aurait rendu
-    perpétuellement frais (`docs/b3-universe.md` §4, A7).
+    première.** Même raison, et un cran plus loin : les deux tranches
+    d'`universe` sont filtrées toutes les deux — le jeu amont est daté par la
+    plus VIEILLE de ses tranches, donc la tranche B3 du jour l'aurait rajeuni,
+    et côté planificateur elle l'aurait rendu perpétuellement frais
+    (`docs/b3-universe.md` §4, A7).
+
+    **Ce docstring affirmait que « la tranche brésilienne de
+    `discovery_metrics` pouvait laisser sa jumelle américaine sans filtre », et
+    l'assertion ci-dessous tolérait donc UN jeu non filtré par colonne
+    partagée (`len(sans_filtre) <= 1`).** C'était faux, et le défaut a vécu en
+    production : `b3_market_cap` écrivait la date du jour sur les lignes `.SA`
+    à 21:30, et 90 minutes plus tard la garde d'âge non filtrée de
+    `discovery_market` y lisait un jeu frais et sautait — chaque jour ouvré,
+    muettement (`docs/discovery-metrics-symmetric-filter.md`).
+
+    La tolérance avait l'air juste parce qu'elle décrivait l'ORDRE d'arrivée :
+    un jeu existant, un jeu neuf qui vient se tailler une tranche dedans. Mais
+    la direction du masquage ne dépend pas de l'ordre d'arrivée, elle dépend de
+    **qui écrit le plus souvent** — et le jeu neuf écrivait à chaque séance là
+    où l'ancien le faisait aussi. `== []`, donc : **pour toute colonne partagée
+    par deux jeux ou plus, CHACUN porte un filtre**, dans les deux registres.
     """
     from app.routes.health import _FRESHNESS_FILTERS, _FRESHNESS_SOURCES
 
@@ -897,23 +912,50 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         "universe_b3_listed",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
-    # sinon le second n'est qu'une copie du premier sous un autre nom.
+    # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui
+    # écrit le moins souvent et la garde d'âge devient inerte sans rien casser.
     #
     # **Le contrôle est PAR GROUPE de colonne, et pas en somme globale.** Une
     # somme sur tout le registre se laisserait compenser : deux groupes dont
     # l'un a zéro ligne non filtrée et l'autre deux passeraient pour corrects.
+    #
+    # **Et il est DÉRIVÉ des registres, sans aucune liste de noms à tenir.** Le
+    # jour où quelqu'un ajoute un troisième jeu sur une colonne déjà partagée,
+    # ce test rougit tout seul — c'est la forme non périssable que le dépôt
+    # retient ailleurs : une comparaison entre deux longueurs d'ensembles
+    # plutôt qu'un total écrit en dur. (La formule n'est pas recopiée ici : le
+    # grep qui recense les compteurs épinglés d'outils MCP la cherche
+    # littéralement et ne filtre rien, donc l'écrire ajouterait une ligne de
+    # leurre à son relevé.)
+    # `len(partagees) == 2` reste épinglé parce que c'est un INVARIANT de forme
+    # du registre (deux colonnes sont partagées aujourd'hui), pas un compteur
+    # qui mesure le travail d'un autre chantier : y ajouter une colonne
+    # partagée est une décision, et elle doit passer par ici.
+    #
+    # **Les DEUX registres, pas seulement celui de `/health`.** Ils ont vécu
+    # faux de la MÊME façon, donc en phase, et l'égalité
+    # `set(_FRESHNESS_FILTERS) == set(_SNAPSHOT_FILTERS)` que vérifient les
+    # tests B3 passait sans rien attraper. Deux registres en phase peuvent être
+    # faux ensemble ; seule la complétude le voit.
+    from scripts.scheduled_refresh import _SNAPSHOT_FILTERS
+
     groupes: dict[int, list[str]] = {}
     for name, column in _FRESHNESS_SOURCES.items():
         groupes.setdefault(id(column), []).append(name)
     partagees = [noms for noms in groupes.values() if len(noms) > 1]
     assert partagees, "le cas doit exister, sinon ce contrôle ne mesure rien"
     assert len(partagees) == 2, "DiscoveryMetrics.market et Universe.snapshot"
-    for noms in partagees:
-        sans_filtre = [n for n in noms if n not in _FRESHNESS_FILTERS]
-        assert len(sans_filtre) <= 1, (
-            f"{sans_filtre} partagent une colonne sans filtre : chacun lirait "
-            "l'âge des lignes de l'autre"
-        )
+    for registre, etiquette in (
+        (_FRESHNESS_FILTERS, "_FRESHNESS_FILTERS"),
+        (_SNAPSHOT_FILTERS, "_SNAPSHOT_FILTERS"),
+    ):
+        for noms in partagees:
+            sans_filtre = [n for n in noms if n not in registre]
+            assert sans_filtre == [], (
+                f"{sans_filtre} partagent une colonne sans filtre dans "
+                f"{etiquette} : chacun lirait l'âge des lignes de l'autre, et "
+                "celui qui écrit le plus souvent daterait l'autre"
+            )
 
 
 # Instant de reference de TOUS les scenarios de fraicheur de ce fichier.

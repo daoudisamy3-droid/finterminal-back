@@ -446,6 +446,31 @@ travaillerait jamais**. Une garde qui lit la mauvaise ligne rend un job inerte
 sans rien casser de visible. Un test vérifie que les deux registres restent en
 phase.
 
+> **CORRECTION du 2026-10-10 — « un jeu sans filtre ne coûte rien de plus » est
+> FAUX, et c'est ce chantier-ci qui l'a payé sur sa propre table.** Le
+> raisonnement ci-dessus ne va que dans UN sens : il protège la tranche
+> brésilienne neuve d'être datée par l'américaine, et conclut que l'américaine
+> peut rester sans filtre. Le sens inverse est arrivé en production. Les deux
+> tranches sont écrites **à chaque séance**, et c'est `b3_market_cap` (21:30
+> UTC) qui écrit le premier : 90 minutes plus tard, `discovery_market` (23:00
+> UTC) lisait le `max()` non filtré, y trouvait la date du jour, et sautait —
+> `skipped | frais : 0 j < 1 j` à chaque jour ouvré du 2026-10-02 au
+> 2026-10-09, pendant que `/health` servait `stale: false` pour une tranche US
+> vieille de 9 jours.
+>
+> **Laquelle des deux moitiés masque l'autre ne dépend pas de l'ordre d'arrivée
+> des chantiers, mais de la CADENCE d'écriture.** La règle est donc : *deux jeux
+> qui partagent une colonne de date doivent TOUS DEUX porter un filtre.* Le
+> paragraphe original est conservé parce qu'il dit comment l'erreur a été
+> raisonnée. Décision et mesures :
+> `docs/discovery-metrics-symmetric-filter.md` et son homologue dans
+> `docs/phase0/`.
+>
+> Et « un test vérifie que les deux registres restent en phase » **ne suffisait
+> pas** : les deux ont vécu faux de la MÊME façon, donc en phase, et
+> l'égalité passait sans rien attraper. La garde qui compte est la complétude
+> des filtres par colonne partagée, dans les deux registres.
+
 ### 6.2 Ce que Railway demande, et que personne ne peut versionner à ma place
 
 Un service cron de plus, même forme que les quatre autres

@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from pydantic import BaseModel
-from sqlalchemy import and_, not_, select
+from sqlalchemy import and_, func, not_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import config
@@ -221,6 +221,88 @@ def abandoned_slice_clause(today: date):
         Universe.snapshot_date_source == SNAPSHOT_SOURCE_NEVER_UPDATED,
         Universe.snapshot_date < floor,
     )
+
+
+# Le bloc `withdrawn_slices` de `/health` n'a RIEN pu mesurer : la colonne
+# existe mais aucune ingestion ne l'a encore écrite sur ce périmètre. C'est
+# l'état de la production entre l'`ALTER TABLE` et le premier
+# `refresh_universe`, et il ne doit surtout pas se lire « 0 ligne retirée ».
+UPSTREAM_NEVER_MEASURED = "never_measured"
+
+
+def upstream_reference_select(scope: Any = None):
+    """`max(upstream_confirmed_at)` sur un périmètre : la date de la dernière
+    ingestion qui a réellement confirmé au moins un symbole.
+
+    **Le périmètre DOIT être filtré par provenance**, et c'est la leçon exacte
+    que `_FRESHNESS_FILTERS` et `_SNAPSHOT_FILTERS` portent déjà pour
+    `universe` : les 128 lignes `provenance='b3_listed'` n'ont aucune
+    confirmation amont — `refresh_b3_universe` est un autre ingesteur et
+    FinanceDatabase ne porte pas ces symboles — donc les laisser entrer ne
+    décalerait pas la référence (elles sont `null`) mais les ferait compter
+    parmi les lignes retirées, en nommant une place que l'amont n'a jamais eu à
+    publier.
+
+    `None` quand rien n'a jamais été confirmé : pas de référence, donc **pas de
+    verdict**, et le bloc le dit sous `UPSTREAM_NEVER_MEASURED`.
+    """
+    query = select(func.max(Universe.upstream_confirmed_at))
+    if scope is not None:
+        query = query.where(scope)
+    return query
+
+
+def withdrawn_from_upstream_clause(reference: date):
+    """La clause SQL qui isole les lignes que la dernière ingestion n'a pas vues.
+
+    **Le fait, et il est positif de l'autre côté.** `refresh_universe` upserte
+    (`ON CONFLICT (symbol) DO UPDATE`) et **n'efface jamais rien** : une ligne
+    que l'amont ne porte plus n'est pas upsertée, donc sa confirmation reste
+    celle d'un run antérieur — ou reste `null` si elle n'a jamais été confirmée.
+    L'écart avec `reference`, la dernière confirmation observée sur le même
+    périmètre, EST l'absence.
+
+    **Pourquoi `null` entre dans la clause alors que `null` veut dire « jamais
+    mesuré ».** Parce que les deux ne sont pas en contradiction ici, et c'est
+    mesuré : `build_rows` bâtit une ligne pour CHAQUE enregistrement de CHAQUE
+    fichier amont, quelle que soit la date de commit du fichier. Donc après une
+    ingestion aboutie, tout symbole présent en amont porte la date du run, et
+    une confirmation `null` sur ce périmètre signifie « pas vu par ce run ».
+    Recoupement sur la production du 2026-10-10 : le run a écrit **122 786**
+    lignes (14 279 + 108 507, journalisées) pour **127 015** lignes de la
+    provenance, soit **4 229** lignes non confirmées — et **60 des 62 places**
+    concernées portent AUSSI des lignes datées de la fenêtre du run, donc leur
+    fichier a bien été lu.
+
+    Le bloc servi distingue malgré tout les deux populations
+    (`rows_never_confirmed`) : « jamais confirmée » et « confirmée puis perdue »
+    sont deux histoires d'observation, et seule la seconde a été VUE disparaître.
+
+    **Le verdict est dérivé à la lecture**, d'où la `reference` en paramètre :
+    un booléen écrit en base serait faux dès le lendemain, puisqu'une ligne peut
+    REVENIR — mesuré, `BTS`, `OEM` et `OQX` sont revenues le 2026-10-06 après
+    126 jours de silence. Même arbitrage qu'`abandoned_slice_clause` et que la
+    péremption de `halal_status`.
+
+    **Connu et non traité** : un symbole présent en amont mais REFUSÉ par
+    `QUARANTINED_SYMBOLS` n'est pas upserté, donc pas confirmé, donc compté ici.
+    Mesuré le 2026-10-10 : **aucune ligne dans ce cas** — `EMBR3.SA`, seul
+    symbole en quarantaine, n'a aucune ligne dans `universe`. Le cas ne mordrait
+    que sur un symbole DÉJÀ présent qu'on mettrait en quarantaine ensuite.
+    **Une seule implémentation, et elle est ÉVALUÉE PAR LA BASE.** Le bloc
+    servi de `/health` ne reclasse rien en Python : il sélectionne cette clause
+    comme un DRAPEAU dans sa requête groupée et lit le résultat. Recopier la
+    règle côté Python pour économiser une colonne aurait produit deux
+    implémentations divergeant sur le cas limite — le `null`, c'est-à-dire
+    exactement celui que l'arbitrage a dû trancher — sans qu'aucun test ne
+    casse. C'est l'interdiction de recopier la reconstruction du rendement
+    total, appliquée à un verdict.
+    """
+    return or_(
+        Universe.upstream_confirmed_at.is_(None),
+        Universe.upstream_confirmed_at < reference,
+    )
+
 
 
 async def read_snapshot(

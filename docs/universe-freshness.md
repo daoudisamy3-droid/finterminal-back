@@ -209,6 +209,11 @@ partage pas notre définition doit pouvoir la juger. Et `slices` et
 `abandoned_slices` **partitionnent la table** — la somme de leurs lignes se
 vérifie de l'extérieur.
 
+> **FAUX, et corrigé en §8.1 (2026-10-10).** La somme rend la **PROVENANCE** que
+> les deux blocs nomment, et pas la table : mesuré, `127 011 + 4 = 127 015` pour
+> `count(*) = 127 143`, les 128 lignes `b3_listed` n'étant dans aucun des deux.
+> Ne pas lire le paragraphe ci-dessus sans §8.1.
+
 **Le partage ne met rien en sourdine**, et c'est le second test qui le prouve :
 une tranche ENTRETENUE au-delà du seuil rougit toujours `stale` et le
 surveillant crie toujours `JEU PÉRIMÉ`. Vérifié sur la production
@@ -349,3 +354,121 @@ Dans `tests/test_source_resilience.py` :
 Instant fixe plutôt que « l'heure UTC lue une fois » : deux lectures d'horloge,
 même toutes deux en UTC, gardent une fenêtre de course de quelques
 millisecondes à minuit.
+
+---
+
+## 7. Les DEUX agrégats, face à face — la section qui manquait
+
+**Ce document décrivait le `min` et le `max` séparément, et aucun document ne
+les réconciliait.** Vérifié le 2026-10-10 : le mot `max` n'apparaissait ici que
+pour désigner l'ancien comportement de `/health` et la constante
+`max_age_days` ; `read_snapshot_date`, `scripts/scheduled_refresh.py` et
+`min_interval_days` n'y étaient **jamais nommés**. Deux agrégats tournent sur la
+même colonne de la même table, dans deux sens opposés, et rien ne disait
+pourquoi.
+
+| | **l'AFFICHAGE** | **le PLANIFICATEUR** |
+|---|---|---|
+| la question | « quelle est la plus vieille donnée que je SERS ? » | « ai-je du TRAVAIL ? » |
+| qui lit | `app/routes/health.py` `_freshness()` | `scripts/scheduled_refresh.py` `read_snapshot_date()` |
+| l'agrégat | **`min(snapshot_date)`** | **`max(snapshot_date)`** |
+| le filtre | `_FRESHNESS_FILTERS` (provenance amont) + tranches abandonnées écartées | `_SNAPSHOT_FILTERS` (provenance amont) |
+| le seuil comparé | `FRESHNESS_MAX_AGE_DAYS` (100 j) | `min_interval_days` du job (60 j) |
+| ce qu'il déclenche | `stale`, et le surveillant `check_schedules` | `run` ou `skip`, avant tout travail |
+
+**Ce ne sont pas deux versions d'un chiffre, ce sont deux questions**, et c'est
+l'idiome du dépôt partout ailleurs : `twr` contre `value_change`,
+`/portfolio/risk` à la clôture contre `/summary` au prix de marché, le fixing
+BCE contre le spot yfinance. Chacun est juste pour sa question et faux pour
+l'autre :
+
+- **le `min` est juste pour l'affichage et serait absurde pour le
+  planificateur.** Une seule tranche ancienne — par exemple les 2 785 lignes du
+  2026-08-02 que l'amont ne publie plus — rendrait l'univers perpétuellement
+  « périmé » aux yeux du planificateur, qui retravaillerait à chaque passage
+  sans jamais faire baisser ce `min` : 93 Mo relus tous les trimestres pour rien.
+- **le `max` est juste pour le planificateur et serait un mensonge à
+  l'affichage.** C'est exactement le défaut de §1 : il annonçait 7 jours pour
+  une tranche brésilienne de 49. Et depuis que l'amont publie quotidiennement,
+  le `max` vaut **0 jour** quand la plus vieille tranche servie en vaut **69** —
+  l'écart n'a jamais été aussi large.
+
+**Mesuré le 2026-10-10, sur la même colonne, au même instant : `min` servi =
+2026-08-02 (69 jours), `max` lu par le planificateur = 2026-10-10 (0 jour).**
+Les deux sont justes.
+
+Les deux filtres sont tenus dans **deux registres distincts** (`_FRESHNESS_FILTERS`
+côté route, `_SNAPSHOT_FILTERS` côté script) et un test compare leurs clés : le
+jour où un jeu gagne un filtre d'un seul côté, l'autre lit l'âge des lignes de
+son voisin, et la panne est **muette** — le job devient inerte, ou l'alerte
+devient bruyante, sans que rien ne casse.
+
+## 8. Relecture du 2026-10-10 — NEUF relevés de ce document étaient devenus faux
+
+Ils ne sont pas effacés, ils sont **datés** : supprimer un relevé priverait le
+dépôt de la trace du raisonnement, et c'est ce que le dépôt fait partout
+(`docs/phase0/currency-conversion.md`, le post-scriptum de
+`docs/source-resilience.md` §7).
+
+**Et la leçon est plus large que ces neuf lignes** : un âge, un compte de lignes
+et une date sont des relevés qui se périment. On les écrit **le moins possible**,
+et **jamais dans un texte SERVI** — c'est l'arbitrage rendu le même jour sur la
+note de `/api/v1/screener`, où « 112 688 lignes, 117 pays, 84 codes de place
+pour 71 MIC » était servi en dur et où les **quatre** chiffres étaient faux.
+
+| § | ce qui était écrit | mesuré le 2026-10-10 |
+|---|---|---|
+| 3.1 | `age_days` **49** | **69** (tranche du 2026-08-02) |
+| 3.2 | « les 112 681 lignes entretenues » | **127 011** |
+| 3.2 | `oldest` 49 j / **62 000** lignes | 69 j / **2 785** lignes |
+| 3.2 | « les cinq autres jeux » | **sept** autres (`cvm_financial_metrics`, `discovery_metrics_market_bvmf` et `universe_b3_listed` ont rejoint le bloc) |
+| 3.3 | `SAP.csv` à **70 j**, entretenu | l'amont publie **quotidiennement** depuis le 2026-10-04 : âge amont maximal **4 jours**, et **zéro** fichier sur 88 est « entretenu mais gelé » |
+| 3.3 | `abandoned_slices` : count **5**, rows **7**, `oldest_age_days` **110** | count **3** (`BTS`, `NAE`, `OBB`), rows **4**, `oldest_age_days` **130** — `OEM` et `OQX` sont **revenues le 2026-10-06** après 126 jours de silence |
+| 3.3 | « 7 lignes sur 112 688 » | **4 lignes sur 127 143** |
+| 3.3 | « `slices` et `abandoned_slices` **partitionnent la table**, et c'est vérifiable de l'extérieur » | **FAUX, et ce n'était pas un relevé périmé mais une erreur** : voir ci-dessous |
+| 3.4 | « `check_schedules` **reste vert** sur `universe` » | vrai aujourd'hui, et **il passera au ROUGE le 2026-11-11** sans qu'aucune cadence ne l'éteigne |
+
+### 8.1 L'invariant de partition était FAUX en production, pas périmé
+
+`slices.rows_total + abandoned_slices.rows` **n'est pas** le nombre de lignes
+d'`universe`. Mesuré sur la production servie : **127 011 + 4 = 127 015**, pour
+`count(*) = 127 143`. Les **128 lignes `provenance='b3_listed'`
+n'appartenaient à AUCUN des deux blocs** — `_slices` applique le filtre de
+provenance, `_abandoned_slices` n'en appliquait aucun.
+
+**Et le test qui gardait l'invariant ne pouvait pas le voir** :
+`tests/test_source_resilience.py::test_slices_et_abandoned_slices_PARTITIONNENT_la_table`
+passe parce que sa fixture **n'écrit jamais la colonne `provenance`** — toutes
+ses lignes retombent sur le défaut `financedatabase`. Le cas de production, une
+table à **deux** provenances, n'était exercé par aucun test de ce bloc.
+
+L'énoncé est donc **corrigé, pas seulement redaté** :
+
+> `slices.rows_total + abandoned_slices.rows` est le nombre de lignes
+> d'`universe` **de la provenance que les deux blocs NOMMENT** (champ
+> `provenance`). Les autres lignes de la table appartiennent à une autre
+> provenance et sont datées par **leur propre ligne de `freshness`**, qui sert
+> désormais son poids (`universe_b3_listed.rows`). La somme des deux périmètres
+> rend `count(*)`, et c'est cette somme qui est vérifiable de l'extérieur.
+
+Mesuré : **127 011 + 4 + 128 = 127 143.**
+
+Pourquoi la provenance et non la table : les deux tranches d'`universe` n'ont ni
+la même source, ni la même cadence, ni le même seuil (100 jours contre 45), ni
+les mêmes pannes. Un invariant qui mélangerait les deux redemanderait à
+`_abandoned_slices` de nommer des places B3 sous le critère d'un amont GitHub
+que B3 n'a jamais eu à publier. **Le partage par provenance est déjà celui de
+`_FRESHNESS_FILTERS` et de `_SNAPSHOT_FILTERS` ; l'invariant le rejoint au lieu
+de le contredire.**
+
+### 8.2 Le point 2 de §4 s'est réalisé, mot pour mot
+
+Le §4.2 prédisait : « une ligne retirée par l'amont reste chez nous du côté
+entretenu : elle rougira le voyant de péremption sans recours, par la porte que
+le partage *en retard / abandonné* vient justement de fermer. Nommé, non
+traité. »
+
+**C'est arrivé.** 4 229 lignes de `universe` ne figurent dans aucun des 88
+fichiers amont, et 4 225 d'entre elles sont du côté **entretenu**. La décision
+qui les traite est `docs/universe-withdrawn-upstream.md`. Les points 3, 4 et 5
+de §4 restent ouverts ; le point 1 aussi.

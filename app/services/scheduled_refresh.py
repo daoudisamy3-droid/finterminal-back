@@ -62,6 +62,7 @@ __all__ = [
     "cron_fields",
     "decide",
     "job_for_dataset",
+    "max_interval_between_runs",
     "next_run_after",
     "previous_run_at_or_before",
 ]
@@ -194,6 +195,55 @@ def next_run_after(expression: str, now: datetime) -> datetime | None:
                 if candidate > now:
                     return candidate
     return None
+
+
+def max_interval_between_runs(
+    expression: str,
+    *,
+    start: datetime | None = None,
+    horizon_days: int = 366 * 6,
+) -> timedelta | None:
+    """L'écart MAXIMAL entre deux déclenchements consécutifs. Pur, dérivé.
+
+    **Le seuil d'affichage et la cadence de rafraîchissement sont COUPLÉS, et
+    rien ne le vérifiait.** `FRESHNESS_MAX_AGE_DAYS` doit être plus long que la
+    cadence du cron, sinon l'alerte crie entre deux exécutions NORMALES — c'est
+    écrit en prose en tête de ce module (« l'ordre `min_interval_days < cadence
+    < max_age_days` ») et la « cadence » n'y était qu'un mot. Cette fonction la
+    chiffre.
+
+    Un cron trimestriel ne donne pas un écart mais quatre : mesuré sur
+    `0 1 1 1,4,7,10 *`, les quatre écarts valent **90, 91, 92 et 92 jours**.
+    C'est le plus GRAND qui borne le seuil, parce que c'est lui qui décide si
+    l'alerte peut crier sans qu'aucune exécution n'ait été manquée.
+
+    `horizon_days` est une FENÊTRE DE BALAYAGE, pas un seuil : six ans suffisent
+    à voir tous les écarts de la cadence la plus lente du registre (semestrielle,
+    12 déclenchements), et un horizon trop court rendrait un maximum trop petit
+    — donc un invariant faussement rassurant. `None` quand l'expression ne
+    déclenche pas deux fois dans la fenêtre, ou n'est pas une expression valide :
+    jamais un écart de zéro, qui se lirait comme « pas de contrainte ».
+    """
+    try:
+        cron_fields(expression)
+    except ValueError:
+        return None
+    moment = (start or datetime(2026, 1, 1, tzinfo=timezone.utc)).astimezone(
+        timezone.utc
+    )
+    limit = moment + timedelta(days=horizon_days)
+    widest: timedelta | None = None
+    previous: datetime | None = None
+    while True:
+        upcoming = next_run_after(expression, moment)
+        if upcoming is None or upcoming > limit:
+            break
+        if previous is not None:
+            gap = upcoming - previous
+            widest = gap if widest is None or gap > widest else widest
+        previous = upcoming
+        moment = upcoming
+    return widest
 
 
 def previous_run_at_or_before(expression: str, now: datetime) -> datetime | None:

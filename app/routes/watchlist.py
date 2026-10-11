@@ -188,6 +188,12 @@ async def list_watchlist(
     Mesuré le 2026-09-13, **12 symboles sur 60 tirés de l'univers** ne rendent
     aucune séance — ce n'est pas un cas de bord.
 
+    La séance EN COURS est écartée par une règle calendaire, nommée dans
+    `session_boundary` : aucune barre datée du jour UTC courant n'entre dans les
+    colonnes. La contrepartie est un retard sur la clôture la plus récente —
+    mesuré de 3 h à 18 h selon la place —, lisible dans `last_close_date` et
+    `coverage.window_end`. Mesures : `docs/phase0/watchlist-cloture.md`.
+
     Coût : un `history(1y)` par titre, caché 24 h sous `ohlcv_daily`. Mesuré en
     Phase 0 : **0,44 s à froid pour 25 titres**, et quasiment rien à chaud.
     """
@@ -297,7 +303,10 @@ async def watchlist_chart(
 
     Une série qui ne couvre pas la fenêtre est servie AVEC CE QU'ELLE A, marquée
     `partial`, et garde sa propre `base_date`. Elle ne disparaît pas et ne fait
-    pas échouer le graphe.
+    pas échouer le graphe. **`partial` qualifie le DÉBUT de la série, jamais sa
+    fin** : la séance EN COURS, elle, est écartée par la même règle calendaire
+    que le tableau (`session_boundary`), donc le dernier point de chaque courbe
+    est une séance close. Mesures : `docs/phase0/watchlist-cloture.md`.
 
     Plafond de 10 séries, indice non compris : au-delà ce n'est pas le
     réseau qui cède, c'est la lecture. `total` et `count` diffèrent quand la

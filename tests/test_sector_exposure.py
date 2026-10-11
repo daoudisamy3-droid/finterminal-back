@@ -651,6 +651,24 @@ def test_the_shape_versions_moved_because_the_shapes_did():
     Ils existent pour que deux payloads de formes différentes ne portent pas le
     même. `totals` gagne un bloc, la ligne de watchlist gagne un champ — les
     deux formes ont changé.
+
+    **Ce test épinglait les deux NUMÉROS (`v11` et `v2`), et l'épingle est
+    tombée** sur le bump de `WATCHLIST_SHAPE_VERSION` qu'a demandé l'exclusion
+    de la bougie partielle (`docs/watchlist-cloture.md`) — un changement qui n'a
+    rien à voir avec l'exposition sectorielle. Même leçon que
+    `tests/test_portfolio_dca.py::test_the_dca_version_is_INDEPENDENT_of_the_summary_one` :
+    une épingle littérale mesure le numéro au lieu de l'intention.
+
+    L'intention est que les deux constantes soient **distinctes** et aient
+    **dépassé** la valeur qu'elles avaient quand ce chantier a livré (`v10` et
+    `v1`) : chacune peut bouger sans l'autre, et c'est vrai à tous les numéros
+    suivants.
     """
-    assert SUMMARY_SHAPE_VERSION == "v11"
-    assert W.WATCHLIST_SHAPE_VERSION == "v2"
+
+    def rang(version: str) -> int:
+        assert version.startswith("v"), version
+        return int(version[1:])
+
+    assert rang(SUMMARY_SHAPE_VERSION) > 10
+    assert rang(W.WATCHLIST_SHAPE_VERSION) > 1
+    assert SUMMARY_SHAPE_VERSION != W.WATCHLIST_SHAPE_VERSION

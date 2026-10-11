@@ -328,10 +328,24 @@ def test_the_raw_series_is_never_rebuilt(monkeypatch):
         _close(service)
     assert calls == [("2y", "1d", False)]
     assert _bits(rows) == _bits(_records(fixture["raw"]))
-    # Namespace brut INCHANGÉ : son contenu n'a pas bougé.
+    # Namespace brut : ni version de forme, ni reconstruction — son CONTENU n'a
+    # pas bougé. Il porte en revanche la SÉANCE depuis le lot « bougie
+    # partielle / clé de cache », et l'intention épinglée ici est le préfixe,
+    # pas la chaîne entière : recopier la date reviendrait à épingler une
+    # horloge.
     from app.cache import Cache
+    from app.services.risk import last_closed_session_date
 
-    assert cache.keys == [Cache.build_key("yfinance", "history_2y_1d_raw", "RIO.L")]
+    assert len(cache.keys) == 1
+    assert cache.keys[0] == Cache.build_key(
+        "yfinance",
+        YFinanceService.history_namespace(
+            "2y", "1d", auto_adjust=False, session=last_closed_session_date()
+        ),
+        "RIO.L",
+    )
+    assert cache.keys[0].startswith("yfinance:HISTORY_2Y_1D_RAW_SESSION_")
+    assert YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION.upper() not in cache.keys[0]
 
 
 @pytest.mark.parametrize("interval", ["1wk", "1mo"])
@@ -378,6 +392,7 @@ def test_an_interval_outside_the_three_keeps_one_call(monkeypatch, interval):
 
 def test_the_adjusted_namespace_is_bumped_and_the_raw_one_is_not(monkeypatch):
     from app.cache import Cache
+    from app.services.risk import last_closed_session_date
 
     assert YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION == "v2"
     service, _, _, cache = _service(monkeypatch, "AAPL")
@@ -386,12 +401,32 @@ def test_the_adjusted_namespace_is_bumped_and_the_raw_one_is_not(monkeypatch):
         run(service.get_history("AAPL", period="2y", auto_adjust=False))
     finally:
         _close(service)
+    seance = last_closed_session_date()
     assert cache.keys == [
-        Cache.build_key("yfinance", "history_v2_2y_1d", "AAPL"),
-        Cache.build_key("yfinance", "history_2y_1d_raw", "AAPL"),
+        Cache.build_key(
+            "yfinance",
+            YFinanceService.history_namespace(
+                "2y", "1d", auto_adjust=True, session=seance
+            ),
+            "AAPL",
+        ),
+        Cache.build_key(
+            "yfinance",
+            YFinanceService.history_namespace(
+                "2y", "1d", auto_adjust=False, session=seance
+            ),
+            "AAPL",
+        ),
     ]
-    # L'ancienne clé ajustée (sans version) n'est plus jamais écrite ni lue.
+    # Les deux formes restent DISTINCTES, et la version de forme ne vit que
+    # dans l'ajustée — c'est l'intention de ce test, et la séance ajoutée au
+    # namespace ne la change pas.
+    assert "HISTORY_V2_2Y_1D_SESSION_" in cache.keys[0]
+    assert "HISTORY_2Y_1D_RAW_SESSION_" in cache.keys[1]
+    # L'ancienne clé ajustée (sans version NI séance) n'est plus jamais écrite.
     assert Cache.build_key("yfinance", "history_2y_1d", "AAPL") not in cache.keys
+    assert Cache.build_key("yfinance", "history_v2_2y_1d", "AAPL") not in cache.keys
+    assert Cache.build_key("yfinance", "history_2y_1d_raw", "AAPL") not in cache.keys
 
 
 def test_the_payload_versions_protecting_rebuilt_content_are_bumped():

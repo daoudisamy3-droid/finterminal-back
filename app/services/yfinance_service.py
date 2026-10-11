@@ -30,6 +30,12 @@ from app.services.ohlcv_intervals import (
     REBUILT_INTERVALS,
     aggregate_records,
 )
+# `last_closed_session_date` est une fonction d'HORLOGE, sans dépendance au
+# reste du module risque. L'import est à sens UNIQUE et mesuré : `risk` ne
+# charge pas `yfinance_service`, ni directement ni transitivement, donc aucun
+# cycle. Elle est importée et non recopiée — deux horloges qui dériveraient
+# feraient dériver la clé de cache de la série et l'`as_of` qui la borne.
+from app.services.risk import last_closed_session_date
 from app.services.total_return import is_minor_unit_currency, rebuild_adjusted_records
 
 logger = logging.getLogger(__name__)
@@ -533,6 +539,11 @@ class YFinanceService:
         `quality`, `relative_value`), donc aucune entrée `1wk` ni `1mo` n'a
         jamais été écrite et il n'y a rien de faux à faire expirer. Le
         namespace brut est inchangé — son contenu ne l'est pas.
+
+        **LA SÉANCE ENTRE DANS LE NAMESPACE**, cf. `history_namespace`. Sans
+        elle, un défaut de cache survenu EN SÉANCE y figeait une bougie
+        partielle et la servait pendant tout le TTL de 86 400 s, soit la
+        séance du jour et la quasi totalité de la suivante.
         """
 
         def _fetch() -> list[dict[str, Any]]:
@@ -565,12 +576,98 @@ class YFinanceService:
                 return daily
             return aggregate_records(daily, interval)
 
-        if auto_adjust:
-            namespace = f"history_{self._ADJUSTED_HISTORY_CACHE_VERSION}_{period}_{interval}"
-        else:
-            namespace = f"history_{period}_{interval}_raw"
+        namespace = self.history_namespace(
+            period,
+            interval,
+            auto_adjust=auto_adjust,
+            session=last_closed_session_date(),
+        )
         ttl = "ohlcv_periodic" if interval in BUCKET_RULES else "ohlcv_daily"
         return await self._get_or_fetch(symbol, namespace, ttl, _fetch)
+
+    @staticmethod
+    def history_namespace(
+        period: str,
+        interval: str,
+        *,
+        auto_adjust: bool,
+        session: date,
+    ) -> str:
+        """Namespace de cache d'une série historique. **La séance en fait partie.**
+
+        ## Le défaut que cette fonction referme
+
+        La clé servie valait `yfinance:HISTORY_1Y_1D_RAW:RS` : ni date de
+        séance, ni horloge, sous un TTL de 86 400 s. Un défaut de cache à
+        09:31 ET y gelait donc le prix d'UNE MINUTE de séance et le servait
+        1 440 minutes. Les 390 minutes d'exposition d'une séance en
+        devenaient 1 440 — la séance du jour ET la quasi totalité de la
+        suivante.
+
+        C'est ce mécanisme, et lui seul, qui explique le cas du 10/10 :
+        `/portfolio/risk` a servi 37,73 € pour la clôture AIXA.DE du
+        2026-10-09 que la source donne à 36,41 € (−3,50 %), alors que
+        `risk.parse_closes` BORNE déjà. La bordure n'y pouvait rien — son
+        `cutoff` valait 10-09, donc elle a GARDÉ la bougie du 10-09, qui était
+        la bougie partielle capturée pendant la séance XETRA du 10-09 et
+        conservée par le cache. **Une bordure au parse ne protège pas d'une
+        bougie partielle d'HIER. Seule la clé peut.**
+
+        ## Pourquoi `last_closed_session_date` est utilisable ICI
+
+        Employée en BORDURE, elle DÉTRUIT de la donnée : une place non tabulée
+        (`Asia/Tokyo`, `Europe/Paris`) retombe sur `now_local.date() - 1 j`,
+        donc elle coûterait un jour de retard PERMANENT à `6525.T`. Employée
+        en CLÉ DE CACHE, le même repli ne fait que PLANIFIER UN RE-FETCH :
+        « cette série se re-télécharge à minuit local au lieu de 15:00 ».
+        Aucune donnée perdue. C'est ce qui autorise cette réutilisation là où
+        une autre ne le serait pas.
+
+        ## Pourquoi le fuseau par DÉFAUT, et pas celui du symbole
+
+        `get_history` ne reçoit aucun fuseau. Celui de la place vit dans
+        `exchangeTimezoneName`, servi par `get_info` — donc un appel réseau.
+        L'exiger coûterait UN APPEL AVANT DE REGARDER LE CACHE, exactement le
+        raccourci que `valuation.current_session` refuse déjà en prose.
+
+        Mesuré sur les onze symboles servis (watchlist, portefeuille,
+        benchmark), quatre fuseaux : la rotation de clé tombe à 16:00 EDT,
+        c'est-à-dire 05:00 JST, 22:00 CEST et 21:00 BST. Elle ne tombe DANS
+        aucune barre de séance observée (0 sur 11) et chaque séance locale
+        tient ENTIÈREMENT dans une seule fenêtre de validité de clé (11 sur
+        11). La contamination inter-séance passe de 128 lectures à 0.
+
+        Ce que le défaut coûte, et il est nommé : sur une place asiatique, la
+        première lecture après la rotation peut tomber à l'OUVERTURE de Tokyo
+        et y capturer une bougie d'une minute, servie jusqu'à la rotation
+        suivante. Mesuré : 2 couples (profil, symbole) sur 65 régressent sur
+        ce point, tous deux sur `6525.T`, et aucun ne régresse sur la
+        contamination inter-séance.
+
+        ## Le coût réseau, mesuré
+
+        `last_closed_session_date` est une fonction d'HORLOGE — ni calendrier
+        de bourse, ni férié, ni week-end. Elle prend EXACTEMENT une valeur
+        nouvelle par jour CIVIL, samedi et dimanche compris, soit la cadence
+        que le TTL de 86 400 s imposait déjà. Simulé sur 28 jours et cinq
+        profils de lecture : +1 fetch au pire (trois profils), 0 sur les deux
+        autres.
+        Le nombre de fetchs ne monte pas ; c'est son MOMENT qui change.
+
+        Mesures : `docs/phase0/bougie-partielle-cache.md`.
+        Décision : `docs/bougie-partielle-cache.md`.
+        """
+        if auto_adjust:
+            base = (
+                f"history_{YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION}"
+                f"_{period}_{interval}"
+            )
+        else:
+            base = f"history_{period}_{interval}_raw"
+        # `_session_` est écrit en clair plutôt qu'accolé : la date se repère
+        # dans la clé sans la connaître, et aucune `period` de requête ne peut
+        # produire la même chaîne par accident.
+        return f"{base}_session_{session.isoformat()}"
 
     async def get_financials(
         self, symbol: str, period: str = "annual"

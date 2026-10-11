@@ -499,12 +499,27 @@ def test_the_cache_namespace_separates_the_intervals(monkeypatch):
             run(service.get_history("AAPL", period="2y", interval=interval))
     finally:
         _close(service)
-    version = YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION
+    from app.services.risk import last_closed_session_date
+
+    seance = last_closed_session_date()
     assert keys == [
-        Cache.build_key("yfinance", f"history_{version}_2y_{iv}", "AAPL")
+        Cache.build_key(
+            "yfinance",
+            YFinanceService.history_namespace(
+                "2y", iv, auto_adjust=True, session=seance
+            ),
+            "AAPL",
+        )
         for iv in ("1d",) + BUCKETS
     ]
     assert len(set(keys)) == 3
+    # L'intervalle reste le discriminant de ce test. La SÉANCE s'ajoute au
+    # namespace depuis le lot « bougie partielle / clé de cache » et ne doit
+    # surtout pas effacer cette séparation : elle est la MÊME sur les trois.
+    version = YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION
+    for key, iv in zip(keys, ("1d",) + BUCKETS):
+        assert f"HISTORY_{version.upper()}_2Y_{iv.upper()}_SESSION_" in key
+    assert len({k.rsplit("_SESSION_", 1)[1] for k in keys}) == 1
 
 
 # --- 5. la route --------------------------------------------------------------

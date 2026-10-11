@@ -490,6 +490,8 @@ def test_no_TTL_and_no_SHAPE_VERSION_moves_with_this_change():
     cas #158 -> #159, où un TEXTE avait changé sans bump et était resté sept
     jours en cache.
     """
+    import re
+
     from app.config import CACHE_TTL
     from app.services.portfolio_service import SUMMARY_SHAPE_VERSION
     from app.services.risk import (
@@ -498,13 +500,39 @@ def test_no_TTL_and_no_SHAPE_VERSION_moves_with_this_change():
     )
     from app.services.watchlist import WATCHLIST_SHAPE_VERSION
 
+    # Ce qui appartient VRAIMENT a ce chantier, et qui s'epingle donc par valeur :
+    # les deux TTL que la cle protege, et la version de forme du module touche.
     assert CACHE_TTL["ohlcv_daily"] == 86400
     assert CACHE_TTL["ohlcv_periodic"] == 86400
     assert YFinanceService._ADJUSTED_HISTORY_CACHE_VERSION == "v2"
-    assert PORTFOLIO_SHAPE_VERSION == "v8"
-    assert TICKER_VOLATILITY_SHAPE_VERSION == "v2"
-    assert SUMMARY_SHAPE_VERSION == "v11"
-    assert WATCHLIST_SHAPE_VERSION == "v2"
+
+    # Les versions de forme des payloads DERIVES ne s'epinglent PAS par valeur.
+    # Elles mesureraient le travail des AUTRES chantiers — exactement le defaut
+    # du compteur GLOBAL d'outils MCP, et celui de `test_portfolio_dca.py:490`
+    # (« elle mesurait le NUMERO au lieu de l'intention »). Cette version-ci a
+    # d'ailleurs rougi le jour meme : elle epinglait `WATCHLIST_SHAPE_VERSION`
+    # a « v2 », et la PR voisine du meme lot l'a portee a « v3 » — deux PR sans
+    # AUCUN fichier commun, donc sans conflit git, et pourtant couplees par
+    # cette assertion. Zero fichier commun ne veut pas dire zero couplage.
+    derivees = {
+        "PORTFOLIO_SHAPE_VERSION": PORTFOLIO_SHAPE_VERSION,
+        "TICKER_VOLATILITY_SHAPE_VERSION": TICKER_VOLATILITY_SHAPE_VERSION,
+        "SUMMARY_SHAPE_VERSION": SUMMARY_SHAPE_VERSION,
+        "WATCHLIST_SHAPE_VERSION": WATCHLIST_SHAPE_VERSION,
+    }
+    for nom, valeur in derivees.items():
+        assert re.fullmatch(r"v\d+", valeur), (nom, valeur)
+
+    # L'INVARIANT qui tient a tous les numeros, et la vraie raison pour laquelle
+    # ce chantier n'a bumpe aucune de ces quatre versions : le namespace de la
+    # serie ne depend d'AUCUNE d'elles. Si l'une y entrait, la bumper
+    # invaliderait la serie brute de tous les consommateurs sans qu'aucun
+    # contenu de serie n'ait change.
+    namespace = YFinanceService.history_namespace(
+        "1y", "1d", auto_adjust=False, session=date(2026, 10, 9)
+    )
+    for nom, valeur in derivees.items():
+        assert valeur not in namespace, (nom, valeur, namespace)
 
 
 def test_this_change_adds_no_MCP_tool():

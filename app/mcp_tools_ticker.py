@@ -966,7 +966,9 @@ def register(server: FastMCP) -> None:
            datée `2026-10-01` portait l'agrégat de 2 séances sur 21, et son
            volume (102 830 352) ne se recoupe même pas avec la somme des
            volumes quotidiens (69 551 800). Le bloc `partial_candles` du
-           payload la nomme ; elle n'est jamais retirée en silence.
+           payload la nomme ; elle n'est jamais retirée en silence. Il la
+           nomme par la règle CALENDAIRE à ces deux intervalles, et par une
+           règle de SÉANCE sur `1day` — cf. LA BOUGIE DU JOUR, plus bas.
         2. **La PREMIÈRE bougie peut être tronquée par la fenêtre.** La source
            la date du lundi de son seau quoi qu'il arrive : la bougie
            `2026-08-31` sort avec Open=319,6 sur une fenêtre ouverte ce
@@ -983,6 +985,35 @@ def register(server: FastMCP) -> None:
 
         `1hour` et `4hour` sont FMP-seul, sans repli : ils rendent
         `source: "none"` et `data: []` quand FMP ne couvre pas le titre.
+
+        LA BOUGIE DU JOUR, sur le timeframe PAR DÉFAUT. `1day` porte lui aussi
+        un bloc `partial_candles`, mais sa règle n'est PAS calendaire — et ce
+        n'est pas un raffinement. Appliquée à un seau d'un jour, la règle
+        calendaire déclare la barre complète à CHAQUE instant de la séance
+        (mesuré : 0 instant sur 48 où elle la nommerait), et c'est pourquoi ce
+        timeframe ne portait aucun bloc jusqu'au 2026-10-14.
+
+        La règle servie est celle de la SÉANCE : la dernière ligne est nommée
+        en cours tant que sa date égale la date locale de sa place, lue sur le
+        DÉCALAGE que la source attache à la ligne (`-04:00` sur XNAS, `+09:00`
+        sur `6525.T`). Aucune heure de clôture n'est supposée — le dépôt n'en
+        tabule que deux — donc la bougie reste signalée en cours de la cloche à
+        minuit local : un excès PRUDENT, mesuré à 8 h/jour sur New York et
+        9 h/jour sur Tokyo, pour **ZÉRO faux négatif** sur 48 instants et deux
+        places. Une barre encore en mouvement n'est donc jamais déclarée
+        complète. Décalage absent de la ligne (chemins FMP et TwelveData) :
+        `last: null` avec `last_unavailable_reason`, jamais un repli sur UTC,
+        qui serait un fuseau inventé.
+
+        CE QUE LA BARRE DU JOUR PEUT ENCORE BOUGER, mesuré le 2026-10-14 sur
+        cinq titres : l'amplitude intra-séance de la bougie du jour vaut de
+        1,80 % (KEX) à 5,83 % (ARDX) de sa clôture, et 66,40 points sur MPWR.
+        Lire `data[-1]` en séance sans lire ce bloc, c'est lire un nombre qui
+        bougera dans cette bande avant la cloche.
+
+        `1hour` et `4hour` NE PORTENT AUCUN BLOC : leur seau n'est pas une
+        séance, et cette règle n'y a pas été mesurée. On ne promet pas ce
+        qu'on ne sert pas.
 
         PIÈGE CONNU, aujourd'hui dormant : sur le chemin FMP, `period` est
         IGNORÉ — mesuré le 2026-08-20, AAPL rendait 206 099 octets pour `1y`

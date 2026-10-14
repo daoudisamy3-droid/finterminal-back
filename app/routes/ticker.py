@@ -331,10 +331,20 @@ async def get_ohlcv(
             "bougies). Deux réserves MESURÉES, et elles ne sont pas des "
             "détails : (1) la dernière bougie est la période EN COURS, servie "
             "comme une période pleine par la source — le bloc "
-            "`partial_candles` la nomme ; (2) sur 8 des 18 titres mesurés, "
+            "`partial_candles` la nomme sur `1day`, `1week` et `1month`, "
+            "chacun avec SA règle : seau calendaire pour les deux longs, règle "
+            "de SÉANCE pour le quotidien (la ligne est nommée en cours tant "
+            "que sa date égale la date locale de sa place, lue sur le décalage "
+            "de la ligne ; aucune heure de clôture n'est supposée, donc elle "
+            "reste signalée en cours de la cloche à minuit local — excès "
+            "prudent mesuré à 8 h/jour sur New York, et ZÉRO faux négatif sur "
+            "48 instants). `1hour` et `4hour` ne portent aucun bloc : leur "
+            "seau n'est pas une séance et cette règle n'y a pas été mesurée ; "
+            "(2) sur 8 des 18 titres mesurés, "
             "dont AAPL, KO et XOM, le mensuel de Yahoo commence PLUS TARD que "
             "son propre quotidien, jusqu'à 8 400 jours plus tard. Mesures : "
-            "docs/phase0/ohlcv-weekly-monthly.md."
+            "docs/phase0/ohlcv-weekly-monthly.md et "
+            "docs/phase0/ohlcv-bougie-quotidienne.md."
         ),
     ),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
@@ -422,7 +432,7 @@ async def get_ohlcv(
                 raise DataIncompleteError()
             return records
 
-        return await _route(
+        reponse = await _route(
             symbol,
             "ohlcv",
             fmp_func=lambda s: fmp.get_historical_prices(s),
@@ -430,6 +440,20 @@ async def get_ohlcv(
             yf_func=lambda s: yfsvc.get_history(s, period=period),
             extra_funcs={"twelvedata": _td_series},
         )
+        # La bougie du jour est servie comme une période PLEINE par la source, et
+        # ce timeframe est le DÉFAUT de la route : c'est donc ici que l'absence
+        # de bloc coûtait le plus. Mesuré le 2026-10-14, amplitude intra-séance
+        # de la barre du jour : 1,80 % (KEX) à 5,83 % (ARDX) de sa clôture.
+        # Le seau calendaire ne sait pas répondre sur un seau d'un jour — la
+        # règle de SÉANCE le fait, sans table d'heures de clôture
+        # (`DAILY_SESSION_RULE`). Pas de `window_start` : une bougie quotidienne
+        # est une séance, la fenêtre la garde ou non mais ne la coupe jamais.
+        return {
+            **reponse,
+            "partial_candles": partial_candles(
+                reponse.get("data") or [], "1d", window_start=None
+            ),
+        }
 
     # `base_response` ne porte PLUS `source` : le nom d'une source ne se pose
     # qu'une fois son succès constaté (cf. `tests/test_source_never_lies.py`).

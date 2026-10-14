@@ -66,6 +66,7 @@ import sys
 import time as _time
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 UTC = timezone.utc
 
@@ -374,14 +375,39 @@ def mesure_fige(dire: Trace, tours: int, attente: int) -> dict[str, Any]:
     dire("figerait l'objet de la mesure. `6525.T` est le TEMOIN — sa seance est")
     dire("fermee depuis des heures, sa barre DOIT etre immobile.")
     dire()
+    dire("DEUX PRECAUTIONS DE METHODE, et la premiere a failli me manquer :")
+    dire("  1. On suit `Volume` AUTANT que `Close`. Un `Close` qui cesse de bouger")
+    dire("     peut simplement vouloir dire que le titre ne s'echange plus active-")
+    dire("     ment, PAS que la source a fige la barre. Le volume bouge a chaque")
+    dire("     print et il est REVISE apres la cloche par la consolidation : c'est")
+    dire("     lui le temoin honnete du figeage.")
+    dire("  2. `last_closed_session_date` est journalisee a CHAQUE tour, horloge de")
+    dire("     New York. C'est elle qui rend l'empietement LISIBLE : l'instant ou")
+    dire("     elle bascule sur le jour courant, confronte a l'instant ou la barre")
+    dire("     cesse enfin de bouger. L'ECART ENTRE LES DEUX EST LA FENETRE.")
+    dire()
+
+    from app.services.risk import last_closed_session_date
+
+    ny = ZoneInfo("America/New_York")
     symboles = PANEL_US + TEMOIN
     precedent: dict[str, Any] = {}
     mouvements = {s: 0 for s in symboles}
+    dernier_mouvement: dict[str, str] = {}
+    bascule_borne: str | None = None
+    borne_avant: date | None = None
     for tour in range(1, tours + 1):
         maintenant = datetime.now(UTC)
-        dire("--- tour %d/%d  %s UTC  /  %s New York"
+        local = maintenant.astimezone(ny)
+        borne = last_closed_session_date(local, "America/New_York")
+        if borne_avant is not None and borne != borne_avant:
+            bascule_borne = local.isoformat()
+            dire("    >>> LA BORNE BASCULE : %s -> %s a %s New York"
+                 % (borne_avant, borne, local.strftime("%H:%M:%S")))
+        borne_avant = borne
+        dire("--- tour %d/%d  %s UTC  /  %s New York  | last_closed_session_date=%s"
              % (tour, tours, maintenant.strftime("%H:%M:%S"),
-                (maintenant + timedelta(hours=-4)).strftime("%Y-%m-%d %H:%M:%S")))
+                local.strftime("%Y-%m-%d %H:%M:%S"), borne.isoformat()))
         for s in symboles:
             barre = _derniere_barre(s)
             if barre is None or "erreur" in barre:
@@ -402,6 +428,7 @@ def mesure_fige(dire: Trace, tours: int, attente: int) -> dict[str, Any]:
                         ecarts.append("%s %.6f -> %.6f (%+.6f)" % (c, a, b, b - a))
                 if ecarts:
                     mouvements[s] += 1
+                    dernier_mouvement[s] = local.isoformat()
                     dire("    %-8s BOUGE : %s" % (s, " | ".join(ecarts)))
                 else:
                     dire("    %-8s immobile  %s  close=%.6f  volume=%d"
@@ -418,7 +445,30 @@ def mesure_fige(dire: Trace, tours: int, attente: int) -> dict[str, Any]:
         dire("    %-8s %-7s %d" % (s, "TEMOIN" if s in TEMOIN else "US", mouvements[s]))
     if mouvements.get("6525.T", 0) and sum(mouvements.values()) == mouvements["6525.T"]:
         dire("  ATTENTION : seul le TEMOIN bouge — suspecter l'instrument, pas le marche.")
-    return {"tours": tours, "attente_s": attente, "mouvements": mouvements}
+
+    dire()
+    dire("  --- LA MESURE CHERCHEE : l'instant du DERNIER mouvement, par titre")
+    for s in symboles:
+        dire("    %-8s %s" % (s, dernier_mouvement.get(s, "aucun mouvement observe")))
+    dire("  --- bascule de `last_closed_session_date` : %s"
+         % (bascule_borne or "pas observee dans la fenetre"))
+    dire()
+    if bascule_borne and dernier_mouvement:
+        dire("  LA FENETRE est l'ecart entre la bascule de la borne et le dernier")
+        dire("  mouvement observe. Un dernier mouvement APRES la bascule prouve que")
+        dire("  `last_closed_session_date` declare la seance close pendant que la")
+        dire("  source sert encore une barre mouvante — et en donne la LARGEUR.")
+    else:
+        dire("  FENETRE NON CONCLUANTE : il manque la bascule ou tout mouvement.")
+        dire("  Ne RIEN affirmer dans ce cas : la sonde doit couvrir 15:50 -> 16:40")
+        dire("  heure de New York un JOUR DE BOURSE, sinon elle ne mesure rien.")
+    return {
+        "tours": tours,
+        "attente_s": attente,
+        "mouvements": mouvements,
+        "dernier_mouvement": dernier_mouvement,
+        "bascule_borne": bascule_borne,
+    }
 
 
 # --- CLI ----------------------------------------------------------------------

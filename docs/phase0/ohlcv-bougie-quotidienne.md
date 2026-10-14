@@ -282,3 +282,24 @@ Les douze : `ohlcv_daily_partial_candle`, `ohlcv_intervals`, `mcp_ticker_tools`,
 description (`DÉPASSE LE PLAFOND`, `period=1y`, `IGNORÉ`, `206 099`) dans deux
 tests d'un AUTRE fichier. Les réécrire sans les garder aurait rougi la suite
 loin de sa cause — la leçon #163/#162, appliquée cette fois **avant** le merge.
+
+---
+
+## §10. Le bloc ne déplace AUCUNE borne de transport
+
+Le plafond MCP est de **204 800 octets**, et la borne de `1day` est à **3 ans**
+(pire cas mesuré 157 426 octets, `docs/phase0/ohlcv-weekly-monthly.md`). Un bloc
+ajouté sur le timeframe le plus volumineux pourrait donc déplacer cette borne.
+Mesuré :
+
+| | octets |
+|---|---|
+| bloc `partial_candles` `1d`, bougie NOMMÉE (le plus gros) | **659** |
+| bloc `partial_candles` `1d`, rien de partiel | 527 |
+| pire cas `1day` à 3 ans, avant | 157 426 |
+| pire cas `1day` à 3 ans, après | **158 085** |
+| **marge restante sous le plafond** | **46 715** |
+
+**La borne de 3 ans ne bouge pas**, et aucun refus `payload_too_large` ne change
+de seuil. Vérifié plutôt que supposé : c'est exactement le genre d'effet qu'un
+diff ne montre pas.

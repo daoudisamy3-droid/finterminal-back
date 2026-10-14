@@ -137,8 +137,9 @@ supposé.
   de cette table. Le seuil de New York reste à **16:00 pile**, sans marge, face
   à un dernier print régulier mesuré à **16:00:03** — nommé, non élargi.
 - **La barre, une fois la cloche passée, est-elle figée chez la source ?**
-  Mesuré le 2026-10-14 de 17:04 à 17:24 à New York, 21 lectures hors cache sur
-  six titres : **zéro mouvement**, témoin de Tokyo compris. La fenêtre
+  Mesuré le 2026-10-14 de 17:04:31 à 17:28:46 à New York — 25 lectures hors
+  cache sur six titres, soit 24 comparaisons champ par champ : **zéro
+  mouvement**, témoin de Tokyo compris. La fenêtre
   réellement ouverte entre 16:00:00 et le figeage reste donc **bornée par le
   bas à 3 s et non mesurée par le haut** — la sonde `fige` est faite pour être
   tirée un jour de bourse entre 15:50 et 16:40, ce qui n'a pas été fait ici.

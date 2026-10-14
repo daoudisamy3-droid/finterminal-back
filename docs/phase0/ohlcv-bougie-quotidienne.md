@@ -194,13 +194,20 @@ quelque part dans cet intervalle.
 
 ## §6. La barre est-elle figée après la cloche ? (`fige`)
 
-21 lectures **hors cache** (yfinance en direct), 6 titres, une par minute, de
-**21:04:31 à 21:24:43 UTC** — soit **17:04 à 17:24 à New York**, donc de T+64 à
-T+84 minutes après la cloche.
+25 lectures **hors cache** (yfinance en direct), 6 titres, une par minute, de
+**21:04:31 à 21:28:46 UTC** — soit **17:04:31 à 17:28:46 à New York**, donc de
+T+64 à T+88 minutes après la cloche. 24 comparaisons champ par champ.
 
-**Résultat : zéro mouvement.** Aucun des cinq titres américains, et aucun
-mouvement du témoin `6525.T` (séance de Tokyo fermée depuis des heures), sur
-`Open`, `High`, `Low`, `Close` ni `Volume`.
+**Résultat : zéro mouvement**, 0 sur 24 comparaisons pour chacun des six
+titres — les cinq américains et le témoin `6525.T` (séance de Tokyo fermée
+depuis des heures) — sur `Open`, `High`, `Low`, `Close` ni `Volume`.
+
+> **PIÈGE D'OUTILLAGE, rencontré sur cette mesure même.** `grep -c 'BOUGE'` sur
+> la trace rend **1** et pourtant la barre n'a pas bougé : le mot est dans le
+> TITRE du bilan (« nombre de tours où la barre a BOUGÉ »). Un compteur de
+> motif qui attrape son propre en-tête est de la même famille que le
+> `grep -cE "^FAILED"` qui sort en code 1 pour prouver une absence. Lire le
+> bilan, pas le compte de motif.
 
 Ce que cela établit, et surtout ce que cela **n'établit pas** :
 

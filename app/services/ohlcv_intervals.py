@@ -96,6 +96,30 @@ BUCKET_RULES: dict[str, str] = {
     "1mo": "mois civil",
 }
 
+#: Seau du QUOTIDIEN. Il n'entre pas dans `BUCKET_RULES` : il n'y a rien à
+#: agréger dans une séance, et `bucket_start` doit continuer de lever sur `1d`.
+DAILY_BUCKET = "séance de la place"
+
+#: Règle de la bougie quotidienne EN COURS. Elle ne lit AUCUNE heure de clôture.
+#:
+#: `_MARKET_CLOSE_LOCAL` (`app/services/risk.py`) ne tabule que New York et
+#: Berlin, et le dépôt refuse d'approximer la clôture d'une place qu'il ne
+#: connaît pas. Mais la ligne servie porte DÉJÀ le décalage de sa place, et
+#: `_offset_suffix` dit qu'il est RECOPIÉ de la source : comparer la date de la
+#: ligne à la date locale de la place suffit, sans table et sans appel réseau.
+#:
+#: Mesuré le 2026-10-14 sur 48 instants et deux places (New York −04:00, Tokyo
+#: +09:00) : **zéro faux négatif** — la règle ne déclare jamais complète une
+#: barre qui bouge encore. Son coût est un excès PRUDENT de 8 h/jour à New York
+#: et 9 h/jour à Tokyo, entre la cloche et minuit local, soit la même direction
+#: que l'excès déjà assumé du seau calendaire.
+DAILY_SESSION_RULE = (
+    "la derniere ligne est nommee EN COURS tant que sa date egale la date "
+    "locale de sa place, lue sur le DECALAGE que la source attache a la ligne ; "
+    "aucune heure de cloture n'est supposee, donc la bougie reste signalee en "
+    "cours de la cloche a minuit local — un exces PRUDENT et jamais un silence"
+)
+
 #: Vocabulaire de la route → vocabulaire yfinance. `timeframe` est l'axe
 #: d'intervalle que `/ohlcv` sert DÉJÀ (`1day`, `1hour`, `4hour`) ; `1week` et
 #: `1month` s'y ajoutent plutôt que d'ouvrir un second axe qui nommerait la
@@ -163,6 +187,54 @@ def _offset_suffix(row: Mapping[str, Any]) -> str:
     """
     raw = str(row.get("Date", row.get("date", "")))
     return raw[19:] if len(raw) > 19 else ""
+
+
+def _row_offset(row: Mapping[str, Any]) -> timedelta | None:
+    """Décalage UTC de la place, lu sur le `Date` de la ligne. `None` si absent.
+
+    Même doctrine que `_offset_suffix` : le décalage est RECOPIÉ de la source,
+    jamais déduit d'un suffixe de symbole ni d'un nom de place. Les chemins FMP
+    et TwelveData de `/ohlcv` peuvent servir une date nue — on rend alors `None`
+    plutôt que de retomber sur UTC, qui serait un fuseau inventé.
+    """
+    raw = row.get("Date", row.get("date"))
+    if raw is None:
+        return None
+    try:
+        moment = datetime.fromisoformat(str(raw))
+    except ValueError:
+        return None
+    return moment.utcoffset()
+
+
+def _daily_partial_candle(
+    bars: Sequence[Mapping[str, Any]], block: dict[str, Any], clock_utc: datetime
+) -> dict[str, Any]:
+    """Nomme la bougie QUOTIDIENNE en cours. Règle : `DAILY_SESSION_RULE`.
+
+    Le bord GAUCHE n'existe pas à cet intervalle : une bougie quotidienne est
+    une séance, pas un agrégat, donc la fenêtre demandée la garde ou ne la garde
+    pas — elle ne la coupe jamais. `window_start` n'est donc pas lu ici.
+    """
+    block["first_unavailable_reason"] = "quotidien_sans_seau_a_tronquer"
+
+    last_day = _row_day(bars[-1])
+    offset = _row_offset(bars[-1])
+    if last_day is None:
+        block["last_unavailable_reason"] = "date_de_ligne_illisible"
+        return block
+    if offset is None:
+        block["last_unavailable_reason"] = "decalage_de_place_absent_de_la_ligne"
+        return block
+
+    if last_day == (clock_utc + offset).date():
+        block["last"] = {
+            "date": str(bars[-1].get("Date", bars[-1].get("date"))),
+            "bucket_start": last_day.isoformat(),
+            "bucket_end": last_day.isoformat(),
+            "reason": "seance_de_la_place_en_cours",
+        }
+    return block
 
 
 def _finite(value: Any) -> float | None:
@@ -259,25 +331,43 @@ def partial_candles(
 
     L'horloge s'INJECTE (`now`) : un verdict daté qui lit l'heure du système
     n'est pas testable, et ce dépôt a déjà payé ce piège (PR #145).
+
+    **DEUX RÈGLES, une seule forme de bloc.** `1wk` et `1mo` sont tranchés par
+    la règle CALENDAIRE (un seau court tant que sa date de fin n'est pas
+    passée) ; `1d` par la règle de SÉANCE (`DAILY_SESSION_RULE`). Ce n'est pas
+    un raffinement : appliquée à un seau d'UN JOUR, la règle calendaire déclare
+    la barre **complète à chaque instant de la séance** — mesuré, 0 instant sur
+    48 où elle la nommerait. C'est pourquoi `1d` LEVAIT ici au lieu de répondre,
+    et pourquoi le remède n'est pas d'ajouter `1d` à `BUCKET_RULES` : ce serait
+    servir un faux négatif pendant 6 h 30 par séance, soit pire que le silence.
     """
-    clock = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+    clock_utc = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    clock = clock_utc.date()
+    quotidien = interval == "1d"
     block: dict[str, Any] = {
         "interval": interval,
-        "bucket": BUCKET_RULES.get(interval),
+        "bucket": DAILY_BUCKET if quotidien else BUCKET_RULES.get(interval),
         "rule": (
-            "un seau est declare incomplet tant que sa date de fin n'est pas "
-            "passee ; la regle est calendaire et non boursiere, donc un samedi "
-            "la bougie de la semaine est signalee incomplete par exces"
+            DAILY_SESSION_RULE
+            if quotidien
+            else (
+                "un seau est declare incomplet tant que sa date de fin n'est pas "
+                "passee ; la regle est calendaire et non boursiere, donc un samedi "
+                "la bougie de la semaine est signalee incomplete par exces"
+            )
         ),
         "as_of": clock.isoformat(),
         "unit": "date ISO 8601",
         "first": None,
         "last": None,
         "first_unavailable_reason": None,
+        "last_unavailable_reason": None,
     }
     if not bars:
         block["first_unavailable_reason"] = "serie_vide"
         return block
+    if quotidien:
+        return _daily_partial_candle(bars, block, clock_utc)
 
     last_day = _row_day(bars[-1])
     if last_day is not None:

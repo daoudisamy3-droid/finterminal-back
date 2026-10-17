@@ -1,7 +1,8 @@
 # Arborescence FinTerminal — sources gratuites à ajouter
 
 Arborescence arrêtée le 2026-09-16 (base de comparaison : `finterminal-back@5264e39`, `finterminal-front@701f826`, `AUDIT_DATA.md` du 14/09).
-**Avancement relu le 2026-09-19** sur `finterminal-back@eb72c34` et `finterminal-front@46746f6`.
+**Avancement relu le 2026-10-17** sur `finterminal-back@bed56e3` et `finterminal-front@c331e78`.
+**Ce fichier est la copie COMMITÉE d’une page vivante** : la vue à jour est l’artefact « Arborescence FinTerminal », et ses compteurs sont DÉRIVÉS de ses données — le statut d’un élément s’y lit en cherchant son libellé exact dans `DONE`, `PARTIEL` puis `REFUSE`. Les trois listes ci-dessous ont été reconstruites depuis cette source le 2026-10-17, après avoir dérivé d’un mois : elles annonçaient 63 livrés quand la page en comptait 77.
 Règles : rien de payant (clé gratuite sans carte acceptée), aucun doublon avec l’existant, remplacement seulement si meilleur, scraping gardé mais signalé.
 
 **147 éléments** — 117 ajout, 12 remplace, 6 à afficher, 4 correctif, 8 à arbitrer, dont 54 en priorité 1.
@@ -10,7 +11,7 @@ Légende : **P1** fort intérêt et coût faible, à faire d’abord ; **P2** en
 
 ## Livré en production
 
-Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP est passé de 46 à **73** outils, relus dans le code et non recopiés.
+Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP était passé de 46 à **73** outils à cette date ; il en porte **80** au 2026-10-17, relus par `list_tools()` et non recopiés.
 
 | PR | Livraison | Ce que ça couvre |
 |---|---|---|
@@ -52,9 +53,9 @@ Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 l
 | back #127 | La suite de tests quitte le poste de travail | Cinq exécutions tuées par la mémoire (7,7 Go, 2 pris par les navigateurs). Vérifiée sur GitHub en 4 min — et son premier passage a trouvé `aiosqlite` installé en local et déclaré nulle part |
 | front #63 | Un compteur de doc qui avait dérivé | 286 assertions annoncées contre 287 comptées, et la raison pour laquelle une fixture reste datée d'avant #123 est désormais écrite |
 
-**État au 2026-09-19 (troisième relecture du jour) : 63 livrés, 7 livrés en partie, 68 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
-Soit **44 % de l’arborescence livrée** (63 sur 144, les écartés étant hors total : une décision prise n’est pas un retard).
-Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui n’y arrive plus), outils MCP 46 → 73 (inchangé par les cinq dernières livraisons), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
+**État au 2026-10-17 : 77 livrés, 7 livrés en partie, 54 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
+Soit **53 % de l’arborescence livrée** (77 sur 144, les écartés étant hors total : une décision prise n’est pas un retard). 53,47 % exactement — il faut 78 cases pour que l’arrondi change.
+Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur le poste, qui n’y arrive plus), outils MCP 46 → **80** (relus par `list_tools()`, qui compte des outils enregistrés et non des décorateurs), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
 
 **La barre bouge peu alors que six livraisons sont tombées le 19/09, et c’est normal** : elles ont surtout corrigé des chiffres FAUX, pas ajouté des fonctions. Une prime de +3 816 % remplacée par un vide qui s’explique, un cron mort rendu audible, XOM qui repasse de « aucune donnée » à 31 concepts sur vingt ans — rien de tout cela n’est une case de l’arborescence. L’avancement compte des ajouts ; il ne compte pas la justesse. Neuf livraisons plus tard la barre n’a bougé que d’un point, et deux d’entre elles ne touchent même pas le terminal : elles réparent la façon dont on le vérifie.
 
@@ -125,18 +126,31 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | CAPE de Shiller, P/E et rendement du S&P depuis 1871 | Marchés › Valorisation du marché | back #114 + front #60 |
 | Profits des entreprises (NIPA) | Marchés › Valorisation du marché | back #114 + front #60 |
 | Résolution de symbole et choix de la place (yf.Search, yf.Lookup) | Recherche globale | back #114 + front #60 |
+| Calendrier des dividendes à venir | Portefeuille › Portefeuille | back #143 |
+| Composition d’ISDW : principales positions, poids sectoriels, frais | Portefeuille › Benchmark | back #144 + front #66 |
+| Écarts sectoriels portefeuille contre ISDW | Portefeuille › Benchmark | back #144 + front #66 |
+| Actualités générales du marché | Actualités | back #148 + front #68 |
+| Deuxième source, monde : 85 critères gratuits en FILTRE (dette nette/EBITDA, ROE, marges, secteur, région) | Screener | back #149 + front #71 |
+| OHLCV hebdomadaire et mensuel | Agent MCP | back #151 |
+| TTM hors US (ttm_income_stmt, ttm_cashflow) | Fiche ticker › Fondamentaux | back #152 + front #70 |
+| ROIC contre WACC (écart de création de valeur) | Fiche ticker › Qualité | back #150 + front #69 |
+| Contribution de chaque ligne au risque | Portefeuille › Portefeuille | back #154 + front #73 |
+| Stress tests historiques (2008, 2020, 2022) | Portefeuille › Portefeuille | back #155 + front #73 |
+| Rendement pondéré par le temps (TWR) et MIRR, à côté du XIRR | Portefeuille › Portefeuille | back #153 + front #73 |
+| Cônes de volatilité réalisée | Fiche ticker › Risque | back #157 + front #72 |
+| Volatilité implicite et chaîne d’options | Fiche ticker › Risque | back #156 + front #72 |
+| Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Socle technique | back #151 + back #167 |
 
 ### Livrés en partie
 
 - **ROIC, dette/EBITDA, couverture des intérêts calculés depuis le XBRL** (back #103, Fiche ticker › Valorisation) — Le ROIC est calculé et affiché dans l’onglet Qualité ; dette/EBITDA et couverture des intérêts restent vides dans l’onglet Valorisation.
 - **Taux sans risque euro pour les lignes européennes** (back #102, Fiche ticker › Valorisation › Valeur intrinsèque) — €STR utilisé pour la performance du portefeuille ; pas encore comme taux d’actualisation sur la fiche titre.
-- **ROIC contre WACC (écart de création de valeur)** (back #103, Fiche ticker › Qualité) — Le ROIC est là ; l’écart avec le WACC attend l’arbitrage sur la prime de risque.
 - **Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW** (back #102 + front #56, Portefeuille › Portefeuille) — Calculés et affichés, mais volontairement vides : 134 observations sur les 756 requises. Le compteur est montré à la place du chiffre.
 - **VaR et CVaR du portefeuille** (back #102 + front #56, Portefeuille › Portefeuille) — Mêmes seuils d’observations : servis dès que l’historique suffit.
 - **Rapport hebdomadaire pétrole, perspectives à court terme** (back #107 + front #58, Macro › Énergie & commerce mondial) — Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA.
 - **Classement SIC et Fama-French** (back #113, Screener) — La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.
-- **Composition d’ISDW : principales positions, poids sectoriels, frais** (back #144, Portefeuille › Benchmark) — `GET /portfolio/benchmark/composition` sert les 10 premières positions (36,43 % du fonds, et le payload le dit), les 11 poids sectoriels et les frais en FRACTION. **Le front reste à faire.** Quatre champs attendus sont refusés avec leur mesure dans `refused_fields` : l’encours (deux témoins irréconciliables, dont un artefact démontré par sa colonne `Category Average`) et les 4 multiples d’`equity_holdings` (un P/E de 0,03911 n’existe pas). `description` et `categoryName` restent `null` — chaîne vide et `null` à la source.
-- **Écarts sectoriels portefeuille contre ISDW** (back #144, Portefeuille › Benchmark) — `GET /portfolio/benchmark/sector-gaps` sert les 11 secteurs, les 7 non détenus compris. **Le front reste à faire.** L’exposition du portefeuille est LUE dans `/summary`, jamais recalculée, et la correspondance des deux nomenclatures (11 clés Yahoo ↔ 11 secteurs GICS) est une table explicite : mesuré, un rapprochement de chaînes n’en réussirait que 4 sur 11. Aucune sur- ou sous-pondération n’est QUALIFIÉE : le signe de `gap_pct` porte l’information, sans seuil ni verdict.
+
+- **Dates ex-dividende et de paiement ; 3e source pour les dates de résultats** (back #143, Fiche ticker › Résultats & Calendrier) — Les deux dates sont servies. Le 3e TÉMOIN, lui, est refusé sur mesure : le calendrier Yahoo est identique à la lecture yfinance déjà servie (26 comparaisons sur 26), donc il ne départage rien et n’est pas compté. Le désaccord entre les deux routes reste ENTIER, confirmé à 54,5 %. La date de paiement manque sur 13 titres sur 21 et n’est jamais dérivée.
 
 ## À faire
 
@@ -145,19 +159,12 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
 | Passer yfinance en 1.x, ou corriger la compatibilité pandas 3 | Socle technique | Correctif | non officiel | repair=True plante avec pandas 3.0.5 (ValueError) ; la branche 0.2 n’est plus maintenue. Tester history, .info et earnings_dates avant. |
-| TTM hors US (ttm_income_stmt, ttm_cashflow) | Fiche ticker › Fondamentaux | Ajout | non officiel | Testé sur RIO.L : fonctionne là où la SEC ne répond pas. |
 | Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | Ajout | officiel | Distingue une vente programmée d’une vente discrétionnaire. |
-| Dates ex-dividende et de paiement ; 3e source pour les dates de résultats | Fiche ticker › Résultats & Calendrier | Ajout | non officiel | Aide à trancher les 34 désaccords sur 63 entre les deux routes actuelles. |
-| Calendrier des dividendes à venir | Portefeuille › Portefeuille | Ajout | non officiel | Dates ex-dividende et de paiement par ligne. |
-| Deuxième source, monde : 85 critères gratuits en FILTRE (dette nette/EBITDA, levier, rentabilité, secteur, région) | Screener | Ajout | non officiel | Présélection charia hors US. **Mesuré le 2026-10-04 : 85 critères et non ~190, et ce sont des FILTRES — l'endpoint ne rend aucune valeur de critère.** Le bug `netepsbasic`/`netepsdiluted` est une virgule manquante dans `yfinance.const` : le nom collé n'est pas refusé, il est IGNORÉ en silence et la réponse s'élargit au périmètre entier. Voir `docs/phase0/global-screener.md`. |
-| Actualités générales du marché | Actualités | Ajout | officiel | Clé gratuite déjà en place. |
-| OHLCV hebdomadaire et mensuel | Agent MCP | Remplace | non officiel | Aujourd’hui plafonné à ~4 ans en quotidien. |
 
 ### Priorité 2
 
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
-| Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Socle technique | Remplace | non officiel | Remplace FMP historical-chart, probablement cassé ; 1wk/1mo passent sous le plafond MCP de 200 Ko. |
 | Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places | Fiche ticker › Vue d’ensemble | Ajout | officiel | Champs présents dans la réponse actuelle mais non relayés. |
 | Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter) | Fiche ticker › Fondamentaux | Ajout | officiel | Couvre RIO et les émetteurs étrangers. |
 | Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant | Fiche ticker › Valorisation | Ajout | non officiel | Présentes dans /profile en brut, jamais exploitées. |
@@ -170,10 +177,6 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Historique propre des surprises, profondeur 10 ans | Fiche ticker › Résultats & Calendrier | Remplace | scraping | Remplace les 12 lignes actuelles, dont la forme diffère de FMP. |
 | Guidance et réconciliation non-GAAP du communiqué de résultats | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Le vrai manque du module résultats, avant les transcripts. Parsing heuristique. |
 | Recherche filtrée par formulaire, item et dates | Fiche ticker › News & Filings | Remplace | officiel | La recherche actuelle envoie la requête brute, sans filtre. |
-| Volatilité implicite et chaîne d’options | Fiche ticker › Risque | Ajout | non officiel | Mesure de risque seulement ; aucune option détenue. |
-| Rendement pondéré par le temps (TWR) et MIRR, à côté du XIRR | Portefeuille › Portefeuille | Ajout | calcul interne | Isole la performance de gestion de l’effet des versements. |
-| Contribution de chaque ligne au risque | Portefeuille › Portefeuille | Ajout | calcul interne | Repère les concentrations cachées. **La source annoncée était inexacte** : `/risk` ne sert pas de covariance, elle se reconstruit depuis `correlation` et les volatilités servies — mesuré le 2026-10-10, zéro appel réseau. |
-| Stress tests historiques (2008, 2020, 2022) | Portefeuille › Portefeuille | Ajout | calcul interne | Impact d’un krach connu sur le portefeuille actuel. |
 | Prochains résultats, BPA forward et état de séance en un appel | Portefeuille › Watchlist | Ajout | non officiel | 81 clés par titre, en lot. |
 | Alertes de nouveaux dépôts SEC | Portefeuille › Watchlist | Ajout | officiel | Quasi temps réel sur les titres suivis. |
 | Structure par terme des futures VIX, SKEW, instantané des indices | Marchés › Volatilité | Ajout | non officiel | Absent du terminal ; stable dans les faits mais non documenté. |
@@ -206,7 +209,6 @@ Tests du back 1 501 → 2 612 (mesurés par la CI et non plus sur le poste, qui 
 | Estimations forward pluriannuelles (fourchette, nombre d’analystes) | Fiche ticker › Analystes | Ajout | scraping | Anti-robot agressif : risque élevé depuis Railway. |
 | Communiqués des émetteurs étrangers (6-K) | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Équivalent du 8-K pour RIO. |
 | Actualités hors US en repli | Fiche ticker › News & Filings | Ajout | scraping | Finnhub ne couvre que les US. |
-| Cônes de volatilité réalisée | Fiche ticker › Risque | Ajout | calcul interne | **Back livré (#157)**, front à faire. Huit fenêtres de 10 à 252 séances sur tout l'historique ; seuil PAR FENÊTRE, pas les 1 000 séances du GARCH. |
 | Attribution de performance (Brinson) | Portefeuille › Benchmark | Ajout | calcul interne | Poids de l’indice approximés. |
 | Frais et performances des ETF halal US | Portefeuille › Benchmark | Ajout | officiel | Comparaison entre véhicules charia. |
 | État des séances par région | Marchés › Indices · Forex · Matières | Ajout | non officiel | Ouvert ou fermé, sans table de jours fériés. |
@@ -319,7 +321,7 @@ FinTerminal
 | Historique FRED complet (observation_start, units, frequency) | Correctif | P1 | officiel | FRED | Aujourd’hui 120 points, soit ~6 mois en quotidien. units=pc1 donne le glissement annuel calculé par FRED. |
 | FMP sorti de la tête des chaînes, cache négatif sur les refus | Remplace | P1 | officiel | FMP → yfinance | FMP répond 0 fois sur 37 titres tirés au hasard ; chaque refus consomme le quota de 250/jour. |
 | Libellés corrigés : « DXY » → « Dollar large (Fed) », BCE MRR → DFR | Correctif | P1 | officiel | FRED DTWEXBGS · ECBDFR | DTWEXBGS n’est pas le DXY ; le taux pilote de la BCE est la facilité de dépôt. |
-| Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Remplace | P2 | non officiel | yfinance history | Remplace FMP historical-chart, probablement cassé ; 1wk/1mo passent sous le plafond MCP de 200 Ko. |
+| Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Remplace | P2 | non officiel | yfinance history | **LIVRÉ** : hebdo et mensuel par back #151, horaire et 4 h par back #167. Servis par yfinance et non FMP, ancrés sur l’ouverture de séance, bougie en cours NOMMÉE. Borne de l’horaire : 5 mois, la plus courte du catalogue. |
 | Récupération groupée : yf.download et /v7/finance/quote en lot | Remplace | P2 | non officiel | Yahoo | Watchlist ~4,5 s à froid avec un Ticker par titre ; 4 titres sur 1 an en 0,4 s en lot. |
 | Repli prix quotidien TwelveData time_series | Ajout | P2 | officiel | TwelveData | Méthode déjà écrite, jamais appelée : première vraie redondance face à yfinance. |
 | Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Ajout | P3 | calcul interne | interne | Les refresh sont manuels et le cron des estimations n’est pas confirmé. |

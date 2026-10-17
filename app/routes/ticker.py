@@ -798,7 +798,7 @@ async def get_analyst_actions(
     """
     symbol_u = symbol.upper()
     _, _, yfsvc = services
-    now = datetime.now(tz=timezone.utc)
+    now = analysts.now_utc()
 
     async def _yf() -> Any:
         records = await yfsvc.get_upgrades_downgrades(symbol_u)

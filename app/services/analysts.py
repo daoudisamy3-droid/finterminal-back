@@ -187,11 +187,32 @@ def _fraction(value: Any) -> float | None:
     return number if number == number else None
 
 
+def now_utc() -> datetime:
+    """Instant UTC de référence des familles analystes.
+
+    Même raison que `today_utc`, et c'est la même horloge : la FENÊTRE de
+    `/analyst-actions` se compte depuis cet instant, et elle est jugée contre
+    des fixtures GELÉES. La route lisait `datetime.now()` en ligne, donc
+    aucun test ne pouvait la figer — et le 2026-10-17 la dernière ligne en
+    fenêtre de `actions_rio` (2024-10-16) est sortie des 24 mois, faisant
+    tomber `rows_in_window` de 12 à 11 sur `main` NU, arbre propre.
+
+    Une bougie en cours, une fenêtre glissante, un ancrage d'exercice : dès
+    qu'un verdict se compte depuis une horloge, celle-ci passe par une
+    fonction. Sinon le test ne casse pas quand le code casse, il casse quand
+    la DATE change.
+    """
+    return datetime.now(tz=timezone.utc)
+
+
 def today_utc() -> date:
     """Jour UTC de référence de l'ancrage des exercices yfinance.
 
     Une fonction et pas `date.today()` en ligne : la garde des 400 jours de
     l'ancrage dépend du jour, et les tests figent celui de leurs fixtures
     réelles plutôt que de casser un an plus tard.
+
+    Dérivée de `now_utc` : UNE seule horloge par module, sinon figer l'une
+    laisse l'autre lire le temps réel.
     """
-    return datetime.now(tz=timezone.utc).date()
+    return now_utc().date()

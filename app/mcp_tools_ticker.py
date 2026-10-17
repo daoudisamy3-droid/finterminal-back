@@ -983,8 +983,86 @@ def register(server: FastMCP) -> None:
 
         FIN DU BLOC HEBDO. `1week` et `1month` sont yfinance-seul, sans repli.
 
-        `1hour` et `4hour` sont FMP-seul, sans repli : ils rendent
-        `source: "none"` et `data: []` quand FMP ne couvre pas le titre.
+        LES BOUGIES INTRADAY `1hour` / `4hour`. Cette description disait
+        « FMP-seul, sans repli » : c'était vrai jusqu'au 2026-10-17 et c'est
+        devenu faux le jour où la jambe yfinance a été câblée. La chaîne servie
+        est **yfinance EN TÊTE, puis FMP** ; FMP est muet sur les deux
+        granularités intraday (vérifié sur les routes servies : `source: "none"`
+        et `data: []`) mais reste en second parce qu'il est le seul 4 h coté du
+        dépôt. Les deux jambes tombées rendent toujours `source: "none"` et
+        `data: []`, jamais un nom de source sur une liste vide.
+
+        L'INTRADAY EST LA GRANULARITÉ LA PLUS COURTE DU CATALOGUE, et de loin.
+        Mesuré le 2026-10-17 sur six titres et cinq places, en octets servis
+        bloc compris (`docs/phase0/ohlcv-intraday-hourly.md`) :
+
+            timeframe=1hour   passe jusqu'à 5 mois
+                              (pire cas 188 099 octets, AIXA.DE, 91,8 % du plafond)
+            period=6mo        REFUSÉ (220 243 octets, AIXA.DE)
+
+        Par titre la borne est plus large — 6 mois sur MPWR, AAPL, RIO.L et
+        BHP.AX, 9 mois sur 6525.T (187 196 octets) — mais 5 mois est la seule
+        borne qui tient sur tout le panel. À comparer aux 3 ans de `1day`, aux
+        18 ans de `1week` et à la profondeur entière de `1month`.
+
+        ET `max` N'EST PAS LE MAXIMUM EN HORAIRE, c'est contre-intuitif et
+        c'est mesuré : `max` rend 3 487 barres quand `730d` en rend 5 082, et
+        `731d` rend 0 ligne. La garde de 730 jours de Yahoo porte sur la
+        REQUÊTE, pas sur ce qu'elle retourne. Les intervalles plus fins qu'une
+        heure plafonnent eux à 60 jours.
+
+        LA BARRE INTRADAY EN COURS EST NOMMÉE, sous une TROISIÈME règle — ni
+        calendaire, ni de séance : la barre est en cours tant que la fin de son
+        seau — son début PLUS la durée du seau, 60 min en `1hour` et 240 min en
+        `4hour` — n'est pas PROUVABLEMENT passée. Le début et le décalage de la
+        place sont lus sur la ligne servie, et aucune heure de clôture n'est
+        supposée.
+
+        PROUVABLEMENT, et c'est le mot qui porte le sens : la comparaison se
+        fait sur le PLANCHER DE FRAÎCHEUR de la donnée — l'instant présent
+        tronqué à la période de rotation de la clé de cache de la série,
+        60 min — et non sur l'instant de lecture. Un bloc ne peut pas prouver
+        qu'une barre est finale plus finement que la grille par laquelle sa
+        donnée lui parvient ; il préfère donc nommer en cours une barre déjà
+        finale plutôt que déclarer finale une barre dont la valeur servie a pu
+        être capturée avant sa fermeture. Conséquence concrète : sur une place
+        dont le seau ferme entre deux rotations — New York ouvre à 09:30, ses
+        seaux finissent à la demie — la barre reste signalée jusqu'à 30 min de
+        plus.
+
+        L'excès est donc BORNÉ par la durée du seau PLUS la période de
+        rotation : au pire 90 min en `1hour` et 270 min en `4hour` sur New
+        York, 60 min et 240 min sur une place ouvrant à l'heure pleine (Tokyo,
+        Londres, Francfort, Sydney — mesuré). À comparer aux 8 à 9 h/jour du
+        quotidien. Le faux négatif, lui, est STRUCTURELLEMENT IMPOSSIBLE : le
+        pas intra-séance ne dépasse jamais la durée du seau (27 582 intervalles
+        intra-journée mesurés, zéro dépassement), donc la dernière barre d'une
+        séance commence moins d'une durée de seau avant la cloche. Une séance
+        ÉCOURTÉE la raccourcit, ce qui produit un excès et jamais un silence.
+        Mesuré : ZÉRO faux négatif sur 1 785 couples (barre, instant) et trois
+        places, l'excès étant payé sur New York seule.
+
+        DEUX RÉSERVES INTRADAY QU'AUCUN CHAMP NE PORTE, et c'est délibéré.
+
+        1. **Le volume de la PREMIÈRE barre de chaque séance vaut 0 hors des
+           places américaines** : 93,2 % des séances sur AIXA.DE, 91,2 % sur
+           BHP.AX, 82,0 % sur 6525.T, 62,5 % sur RIO.L, et 0 % sur MPWR et
+           AAPL. La même barre change même de volume selon la profondeur
+           demandée. Rien dans la ligne ne distingue ce zéro d'un vrai zéro :
+           elle sort de la source INCHANGÉE, et réécrire en `null` serait une
+           seconde décision avec sa propre mesure. Un VWAP ou un profil de
+           volume horaire perd donc la barre d'ouverture.
+        2. **L'intraday est un PRIX, le `1day` servi est un rendement total
+           reconstruit.** `auto_adjust` est sans effet à l'intervalle horaire
+           (6 538 barres de RIO.L dont 6 portent un dividende, 0 clôture
+           différente, écart maximal 0,000000 %), donc l'écart MÉDIAN entre la
+           barre horaire et la séance du même jour monte à 4,22 % sur BHP.AX et
+           jusqu'à 8,93 %. Ne pas lire les deux granularités comme deux vues
+           d'une même grandeur. La dernière barre d'une séance est en outre
+           TRONQUÉE sans que la ligne le dise (New York : dernière barre à
+           15:30 pour une cloche à 16:00).
+
+        FIN DU BLOC INTRADAY.
 
         LA BOUGIE DU JOUR, sur le timeframe PAR DÉFAUT. `1day` porte lui aussi
         un bloc `partial_candles`, mais sa règle n'est PAS calendaire — et ce
@@ -1011,9 +1089,10 @@ def register(server: FastMCP) -> None:
         Lire `data[-1]` en séance sans lire ce bloc, c'est lire un nombre qui
         bougera dans cette bande avant la cloche.
 
-        `1hour` et `4hour` NE PORTENT AUCUN BLOC : leur seau n'est pas une
-        séance, et cette règle n'y a pas été mesurée. On ne promet pas ce
-        qu'on ne sert pas.
+        `1hour` et `4hour` portent eux aussi un bloc, sous la règle de SEAU
+        décrite plus haut — ce texte disait le contraire jusqu'au 2026-10-17,
+        et la raison du refus d'alors était bonne : la règle n'y avait pas
+        encore été mesurée. Elle l'est.
 
         PIÈGE CONNU, aujourd'hui dormant : sur le chemin FMP, `period` est
         IGNORÉ — mesuré le 2026-08-20, AAPL rendait 206 099 octets pour `1y`
@@ -1024,7 +1103,13 @@ def register(server: FastMCP) -> None:
         return await relay_get(
             f"/api/v1/ticker/{symbol}/ohlcv",
             {"period": period, "timeframe": timeframe},
-            narrow_with="period=1y (~48 Ko) ; period=5y (~240 Ko) dépasse déjà",
+            narrow_with=(
+                "period=1y (~48 Ko) ; period=5y (~240 Ko) dépasse déjà. "
+                "En timeframe=1hour ou 4hour la borne est BIEN plus courte : "
+                "period=5mo passe sur tout le panel (pire cas 188 099 octets), "
+                "period=6mo dépasse (220 243 octets) — et noter que period=max "
+                "y rend MOINS que period=730d (3 487 barres contre 5 082)"
+            ),
         )
 
     @server.tool()

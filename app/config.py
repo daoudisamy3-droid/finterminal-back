@@ -251,7 +251,58 @@ CACHE_TTL: dict[str, int] = {
     # second sur la cadence du premier.
     "quote": 60,
     "ohlcv_daily": 86400,
+    # Chemin FMP de `/ohlcv?timeframe=1hour|4hour` (`fmp.get_historical_chart`).
+    # Sa clé ne porte NI date NI heure (`fmp:INTRADAY_1HOUR:MPWR`), donc ces
+    # 300 s sont tout ce qui borne le figeage d'une barre : jusqu'à 8,3 % de la
+    # durée d'un seau horaire, et à la frontière d'une heure l'entrée survit
+    # dans le seau suivant, où c'est l'AVANT-DERNIÈRE barre qui est servie
+    # comme dernière. Exposition réelle dans le code, DORMANTE en production
+    # (FMP est muet sur les deux granularités intraday, vérifié le 2026-10-17).
+    # Inchangé par le lot horaire : la jambe yfinance a ses deux clés à elle,
+    # juste en dessous.
     "ohlcv_intraday": 300,
+    # Bougies INTRADAY yfinance (`/ohlcv?timeframe=1hour|4hour`), **3 600 s =
+    # LA PÉRIODE DE ROTATION DE LA CLÉ**. Mesures :
+    # `docs/phase0/ohlcv-intraday-hourly.md` §M5.
+    #
+    # **UNE SEULE CLÉ POUR LES DEUX INTERVALLES, et la raison n'est pas une
+    # simplification.** La première écriture de ce lot en posait deux —
+    # 3 600 s pour `1h`, 14 400 s pour `4h`, « la durée du seau » — et le second
+    # était un RÉGLAGE MORT : `history_namespace` porte `_bucket_<AAAA-MM-JJTHH>`,
+    # donc la clé tourne toutes les HEURES pour les deux intervalles, et une
+    # entrée `4h` devient inatteignable au bout de 60 minutes au plus. Un TTL de
+    # 14 400 s n'était donc jamais atteint : un nombre qui se lit comme une
+    # garantie et qui ne fait rien, exactement la classe de défaut que ce dépôt
+    # démonte ailleurs (la phrase en dur devenue fausse, la politique que
+    # personne ne parcourt).
+    #
+    # **Pourquoi le seau de `4h` ne peut PAS être sa propre clé** : il est ancré
+    # sur l'OUVERTURE DE SÉANCE (09:30 et 13:30 à New York, mesuré), pas sur une
+    # grille UTC de quatre heures — une grille UTC tournerait au MILIEU d'un
+    # seau — et l'heure d'ouverture d'une place n'est connue que par
+    # `exchangeTimezoneName`, donc par un appel réseau AVANT de regarder le
+    # cache. L'HEURE est la granularité la plus FINE que la clé puisse porter
+    # sans ce raccourci, et c'est elle qui plafonne le réglage.
+    #
+    # Conséquence assumée et chiffrée : une série `4h` est re-téléchargée
+    # jusqu'à **quatre fois plus souvent que son seau ne l'exige** — au pire
+    # 7 fetchs par séance au lieu de 2 sur une place américaine. C'est le prix
+    # de ne pas appeler le réseau avant le cache.
+    #
+    # **Et la distinction à garder, qui est #163 transposé d'une granularité :
+    # ce n'est plus le TTL qui protège la justesse, c'est la CLÉ.** Le TTL ne
+    # borne que la durée de vie d'une entrée déjà devenue inatteignable. Un TTL
+    # plus LONG ne redeviendrait donc pas faux, il deviendrait inutile — et un
+    # TTL plus COURT ne suffisait pas : mesuré, 300 s avec la clé à la SÉANCE
+    # laisse toujours **6 barres périmées** pour **288 fetchs/jour**, la clé
+    # restant plus GROSSIÈRE que le défaut. C'est pourquoi un seul suffit.
+    #
+    # Ce que la clé à la séance coûtait, chiffré sur la séance MPWR du
+    # 2026-10-16 : 1 seule rotation de clé en 36 h (à 16:00 New York), jusqu'à
+    # 6 barres manquantes, et une dernière barre servie qui diverge de +1,17 %
+    # à +2,26 % de la vraie — borne INFÉRIEURE, le mouvement intra-barre
+    # n'étant pas mesurable un samedi.
+    "ohlcv_intraday_bucket": 3600,
     "fundamentals": 604800,
     # Splits. 24 h, et PAS les 7 jours de `fundamentals` sous lesquels ils
     # vivaient — même raisonnement que `governance` et `short_interest` : le TTL

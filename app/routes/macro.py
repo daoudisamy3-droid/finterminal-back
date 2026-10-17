@@ -62,6 +62,30 @@ FredFrequency = Literal[
 FredAggregation = Literal["avg", "sum", "eop"]
 
 
+def today_local() -> date:
+    """Jour de référence des routes macro. Une FONCTION, et une seule.
+
+    Elle existe pour être FIGÉE par un test. Deux paramètres de
+    `/macro/{us,eu}/series/{clé}` étaient vérifiés contre `date.today() + 1
+    jour`, valeur que `parametrize` évalue à la COLLECTE quand la route lit son
+    horloge à la REQUÊTE : un run qui enjambe minuit compare un paramètre
+    d'hier à un aujourd'hui qui a changé, la date cesse d'être future, le 422
+    devient 200 — et l'appel sortant que le test interdit PART réellement.
+
+    Les CINQ lectures d'horloge du module passent par ici, pas seulement les
+    deux de `_reject_future`. Figer une horloge en laissant les autres lire le
+    temps réel est exactement l'asymétrie qui avait rendu invisible le défaut
+    de `/analyst-actions` : les deux chemins affichaient le même nombre, et
+    rien ne distinguait celui qui était figé de celui qui ne l'était pas.
+
+    Reste LOCALE, comme l'était `date.today()` : zéro changement de ce qui est
+    servi. Que l'âge d'une donnée doive se compter en UTC est une autre
+    question, mesurée et argumentée ailleurs (`freshness`, dans
+    `app/routes/health.py`) ; elle n'est pas tranchée ici.
+    """
+    return date.today()
+
+
 def _fred(request: Request) -> FredClient | None:
     return getattr(request.app.state, "fred", None)
 
@@ -111,7 +135,7 @@ def _reject_future(name: str, value: date | None) -> None:
     Mesuré côté BCE : `startPeriod=2030-01-01` rend un 400 HTML, qui
     sortirait en `source: "none"`. Une date future est une erreur d'appelant.
     """
-    if value is not None and value > date.today():
+    if value is not None and value > today_local():
         raise HTTPException(422, f"{name} est dans le futur : {value.isoformat()}")
 
 
@@ -461,7 +485,7 @@ async def macro_net_liquidity(
             "trouée.",
         )
     start = observation_start or (
-        date.today() - timedelta(days=365 * mx.NET_LIQUIDITY_DEFAULT_YEARS)
+        today_local() - timedelta(days=365 * mx.NET_LIQUIDITY_DEFAULT_YEARS)
     )
     fred = _fred(request)
     if not _fred_usable(fred):
@@ -491,7 +515,7 @@ async def macro_calendar(
     Source : calendrier FRED (`releases/dates`), filtré sur une liste explicite
     de publications. Aucune heure servie : l'API FRED n'en donne pas.
     """
-    today = date.today()
+    today = today_local()
     start, end = mx.calendar_window(today, days)
     envelope: dict[str, Any] = {
         "window": {"start": start.isoformat(), "end": end.isoformat(), "days": days},
@@ -589,7 +613,7 @@ async def energy_petroleum(request: Request) -> dict[str, Any]:
     gaz.
     """
     client = _eia(request)
-    today = date.today()
+    today = today_local()
     if client is None:
         return {
             "source": "none",
@@ -720,7 +744,7 @@ async def energy_gas_storage(request: Request) -> dict[str, Any]:
     publie cette moyenne dans le fichier lui-même.
     """
     client = _eia(request)
-    today = date.today()
+    today = today_local()
     if client is None:
         return {
             "source": "none",

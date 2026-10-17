@@ -11,6 +11,13 @@ est verrouillé ici :
 - les libellés servis disent ce qu'est la série (`DXY` ≠ ICE DXY, taux
   directeur BCE = DFR) ;
 - les clés de cache des tableaux de bord portent leur version.
+
+**L'horloge des routes macro est FIGÉE ici** (`_frozen_clock`). Le cas « date de
+début dans le futur » se juge contre un jour, et `parametrize` évalue ses valeurs
+à la COLLECTE : un `date.today() + 1 jour` calculé là était comparé, à la
+REQUÊTE, à un aujourd'hui qui avait pu changer entre-temps. Un run qui enjambe
+minuit rendait alors 200 au lieu de 422 **et laissait partir l'appel sortant que
+ces tests existent pour interdire**. Figé, le test ne lit plus l'horloge du tout.
 """
 
 from __future__ import annotations
@@ -31,6 +38,24 @@ from app.services.ecb import EcbClient
 from app.services.fred import FredClient
 from app.services.rate_limiter import RateLimiter
 from tests.conftest import FakeCache, attach_mock
+
+# Jour de l'horloge figée : celui des données de ce fichier (`FRED_OBS`, le SDMX
+# de la BCE). N'importe quel jour ferait l'affaire ; celui-là évite d'en inventer
+# un second.
+CLOCK_DAY = date(2026, 9, 16)
+# Le LENDEMAIN de l'horloge — l'intention épinglée, pas un numéro. Il est dans le
+# PASSÉ réel, donc ces cas ne peuvent pas passer sans l'horloge figée.
+FUTURE_DAY = (CLOCK_DAY + timedelta(days=1)).isoformat()
+
+
+@pytest.fixture(autouse=True)
+def _frozen_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fige l'UNIQUE horloge de `app/routes/macro.py`.
+
+    Les cinq lectures du module passent par `today_local` : il n'y a pas d'autre
+    horloge à figer, donc pas de chemin qui resterait sur le temps réel.
+    """
+    monkeypatch.setattr(macro_routes, "today_local", lambda: CLOCK_DAY)
 
 
 class RecordingCache(FakeCache):
@@ -221,7 +246,7 @@ def test_every_history_param_is_forwarded():
         {"observation_start": "hier"},
         {"observation_end": "2020/01/01"},
         {"observation_start": "2020-01-01", "observation_end": "2019-12-31"},
-        {"observation_start": (date.today() + timedelta(days=1)).isoformat()},
+        {"observation_start": FUTURE_DAY},
         {"limit": 0},
         {"limit": fred_module.FRED_MAX_LIMIT + 1},
         {"limit": "beaucoup"},
@@ -232,6 +257,25 @@ def test_invalid_us_params_are_refused_before_calling_fred(params):
     resp = h.client.get("/api/v1/macro/us/series/CPI", params=params)
     assert resp.status_code == 422
     assert h.fred_requests == []
+
+
+def test_the_future_guard_bounds_on_the_day_itself_and_reads_the_injected_clock():
+    """La borne est `>`, pas `>=` — et les deux routes lisent la MÊME horloge.
+
+    Le jour de l'horloge passe, son lendemain est refusé. Les deux moitiés sont
+    nécessaires : seule la seconde dépend de l'horloge injectée (le lendemain de
+    `CLOCK_DAY` est dans le passé réel), seule la première distingue `>` de `>=`.
+    """
+    h = Harness()
+    today = CLOCK_DAY.isoformat()
+
+    us = "/api/v1/macro/us/series/CPI"
+    assert h.client.get(us, params={"observation_start": today}).status_code == 200
+    assert h.client.get(us, params={"observation_start": FUTURE_DAY}).status_code == 422
+
+    eu = "/api/v1/macro/eu/series/HICP"
+    assert h.client.get(eu, params={"start_period": today}).status_code == 200
+    assert h.client.get(eu, params={"start_period": FUTURE_DAY}).status_code == 422
 
 
 def test_a_combination_fred_refuses_comes_back_as_422_with_its_message():
@@ -329,7 +373,7 @@ def test_eu_start_period_with_limit_sends_both():
     [
         {"start_period": "2000-01"},
         {"start_period": "zzz"},
-        {"start_period": (date.today() + timedelta(days=1)).isoformat()},
+        {"start_period": FUTURE_DAY},
         {"limit": 0},
         {"limit": macro_routes.ECB_MAX_LIMIT + 1},
     ],

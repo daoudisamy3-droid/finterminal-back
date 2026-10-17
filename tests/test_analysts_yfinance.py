@@ -46,7 +46,13 @@ def _payload(name: str) -> Any:
 
 
 @pytest.fixture(autouse=True)
-def _capture_day(monkeypatch: pytest.MonkeyPatch) -> None:
+def _capture_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fige l'horloge des fixtures, l'INSTANT comme le JOUR.
+
+    `now_utc` est ce que lit la fenêtre de `/analyst-actions` : sans lui, le
+    test de la route jugeait une fixture gelée contre le temps réel.
+    """
+    monkeypatch.setattr(analysts, "now_utc", lambda: CAPTURE_NOW)
     monkeypatch.setattr(analysts, "today_utc", lambda: CAPTURE_DAY)
 
 

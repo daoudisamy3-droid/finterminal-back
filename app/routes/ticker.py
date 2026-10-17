@@ -338,13 +338,59 @@ async def get_ohlcv(
             "de la ligne ; aucune heure de clôture n'est supposée, donc elle "
             "reste signalée en cours de la cloche à minuit local — excès "
             "prudent mesuré à 8 h/jour sur New York, et ZÉRO faux négatif sur "
-            "48 instants). `1hour` et `4hour` ne portent aucun bloc : leur "
-            "seau n'est pas une séance et cette règle n'y a pas été mesurée ; "
-            "(2) sur 8 des 18 titres mesurés, "
+            "48 instants). `1hour` et `4hour` portent eux aussi un bloc depuis "
+            "le 2026-10-17, sous une TROISIÈME règle : la barre est nommée en "
+            "cours tant que la fin de son seau — son début PLUS la durée du "
+            "seau, 60 min en `1hour` et 240 min en `4hour` — n'est pas "
+            "PROUVABLEMENT passée. Prouvablement, et non simplement passée : la "
+            "comparaison porte sur le PLANCHER DE FRAÎCHEUR de la donnée "
+            "servie, c'est-à-dire l'instant présent tronqué à la période de "
+            "rotation de la clé de cache de la série (60 min), et non sur "
+            "l'instant de lecture. Ce bloc ne peut pas prouver qu'une barre est "
+            "finale plus finement que la grille par laquelle sa donnée lui "
+            "parvient, et il préfère nommer en cours une barre déjà finale que "
+            "l'inverse : sur une place dont le seau ferme entre deux rotations "
+            "(New York ouvre à 09:30, ses seaux finissent à la demie), la barre "
+            "reste signalée jusqu'à 30 min de plus. Le début et le décalage de "
+            "la place sont lus sur la ligne servie et aucune heure de clôture "
+            "n'est supposée, donc l'excès est BORNÉ par la durée du seau plus "
+            "la période de rotation — au pire 90 min en `1hour` et 270 min en "
+            "`4hour` sur New York, 60 min et 240 min sur une place ouvrant à "
+            "l'heure pleine, contre 8 h/jour pour le quotidien. Le faux "
+            "négatif, lui, est structurellement impossible : "
+            "le pas intra-séance ne dépasse jamais la durée du seau (27 582 "
+            "intervalles intra-journée mesurés, zéro dépassement), donc une "
+            "séance ÉCOURTÉE produit un excès et jamais un silence. Mesuré : "
+            "ZÉRO faux négatif sur 1 785 couples et trois places, pour un "
+            "excès payé sur New York seule ; (2) sur 8 des 18 titres mesurés, "
             "dont AAPL, KO et XOM, le mensuel de Yahoo commence PLUS TARD que "
-            "son propre quotidien, jusqu'à 8 400 jours plus tard. Mesures : "
-            "docs/phase0/ohlcv-weekly-monthly.md et "
-            "docs/phase0/ohlcv-bougie-quotidienne.md."
+            "son propre quotidien, jusqu'à 8 400 jours plus tard. "
+            "TROIS RÉSERVES PROPRES À L'INTRADAY, toutes mesurées. (a) LA "
+            "PROFONDEUR EST LA PLUS COURTE DU CATALOGUE : 5 mois sous le "
+            "plafond de transport MCP, pire cas 188 099 octets (AIXA.DE, "
+            "91,8 % du plafond), et `6mo` est la première profondeur qui "
+            "échoue (220 243 octets) — contre `1day` 3 ans, `1week` 18 ans et "
+            "`1month` toute la profondeur publiée. Et `max` n'y est PAS le "
+            "maximum : `max` rend 3 487 barres quand `730d` en rend 5 082, "
+            "la garde de 730 jours de Yahoo portant sur la REQUÊTE et non sur "
+            "ce qu'elle retourne. (b) LE VOLUME DE LA PREMIÈRE BARRE DE CHAQUE "
+            "SÉANCE VAUT 0 HORS DES PLACES AMÉRICAINES : 93,2 % des séances "
+            "sur AIXA.DE, 91,2 % sur BHP.AX, 82,0 % sur 6525.T, 62,5 % sur "
+            "RIO.L, 0 % sur MPWR et AAPL — et la même barre change de volume "
+            "selon la profondeur demandée. La ligne sort de la source "
+            "INCHANGÉE : rien ne distingue ce zéro d'un vrai zéro, et le "
+            "réécrire en null serait une seconde décision. (c) L'INTRADAY EST "
+            "UN PRIX, LE `1day` SERVI EST UN RENDEMENT TOTAL RECONSTRUIT : "
+            "`auto_adjust` est sans effet à l'intervalle horaire (6 538 barres "
+            "de RIO.L dont 6 portent un dividende, 0 clôture différente), donc "
+            "l'écart médian entre la barre horaire et la séance du même jour "
+            "monte à 4,22 % sur BHP.AX et jusqu'à 8,93 %. Ce ne sont pas deux "
+            "granularités d'une même grandeur. La dernière barre d'une séance "
+            "est en outre TRONQUÉE sans que la ligne le dise (New York : "
+            "dernière barre à 15:30 pour une cloche à 16:00). Mesures : "
+            "docs/phase0/ohlcv-weekly-monthly.md, "
+            "docs/phase0/ohlcv-bougie-quotidienne.md et "
+            "docs/phase0/ohlcv-intraday-hourly.md."
         ),
     ),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
@@ -353,8 +399,18 @@ async def get_ohlcv(
 
     timeframe :
     - `1day` (défaut) : bougies daily, FMP + fallback yfinance.
-    - `1hour` / `4hour` : bougies intraday, FMP `/stable/historical-chart/...` uniquement.
-      Pas de fallback yfinance ; renvoie `data: []` si FMP ne couvre pas le ticker.
+    - `1hour` / `4hour` : bougies intraday, **yfinance EN TÊTE puis FMP**, par
+      `_route_chain`. Ce texte disait « FMP uniquement, pas de fallback
+      yfinance » : c'était vrai jusqu'au 2026-10-17 et c'est devenu faux le
+      jour où la jambe yfinance a été câblée. FMP est muet sur les deux
+      granularités intraday — vérifié sur les routes servies, `source: "none"`
+      et `data: []` sur MPWR `1hour` et AAPL `4hour` — mais il reste en second
+      parce qu'il est le seul 4 h **coté** du dépôt. Le vocabulaire diffère
+      entre les deux jambes : yfinance veut `1h`/`4h`, FMP veut
+      `1hour`/`4hour`, et `240m` est MUET chez la source (0 ligne, aucune
+      levée) donc aucun chemin ne doit l'atteindre. Contrat d'erreur
+      INCHANGÉ : 200 + `data: []` + `source: "none"` quand les deux jambes
+      tombent.
     - `1week` / `1month` : bougies hebdomadaires et mensuelles, yfinance seul.
       Aucun repli : FMP ne sert plus cette famille (`AUDIT_DATA.md` §1.4) et son
       `historical-chart` n'a pas de granularité au-delà de la journée.
@@ -364,12 +420,24 @@ async def get_ohlcv(
     bords, `adjustment_rule` dit comment la série « dividendes réinvestis » a
     été bâtie. Décision : `docs/ohlcv-weekly-monthly.md`.
 
-    Sur le chemin intraday, `source` vaut `"fmp"` **uniquement si FMP a rendu
-    de la donnée**, et `"none"` sinon. Il était posé avant le `try` et
+    Sur le chemin intraday, `source` ne nomme **que la source qui a réellement
+    rendu de la donnée**, et `"none"` sinon. Il était posé avant le `try` et
     survivait à tous les `except` : mesuré en prod le 20/08, les trois appels
     `/ohlcv?timeframe=1hour` sur AAPL, EOG et un ticker inexistant rendaient
     `{"source":"fmp","data":[]}` pendant que `/health?deep=true` rendait
-    `fmp {"ok": false}`.
+    `fmp {"ok": false}`. La garde a changé de MÉCANISME avec la chaîne :
+    `try_sources_chain` tient `result is not None` pour un succès, donc chaque
+    jambe lève `DataIncompleteError` sur une liste vide — sinon le même défaut
+    reviendrait par une autre porte.
+
+    **AUCUN bump de version de forme n'est dû par ce lot, et l'absence est
+    écrite pour que personne ne la « répare ».** Vérifié par `inspect.getsource`
+    plutôt que par grep de fichier : ni `_route`, ni `_route_chain`, ni
+    `get_ohlcv` ne portent `cache.get`, `cache.set`, `build_key` ou
+    `SHAPE_VERSION`, et il n'existe aucune `*_SHAPE_VERSION` pour la famille
+    `ohlcv`. Ce qui est caché est la SÉRIE, dans le namespace du service, et son
+    invalidation est STRUCTURELLE : le seau entre dans la clé, donc la clé
+    change d'elle-même.
     """
     if timeframe not in ("1day", "1hour", "4hour", "1week", "1month"):
         raise HTTPException(
@@ -455,28 +523,63 @@ async def get_ohlcv(
             ),
         }
 
-    # `base_response` ne porte PLUS `source` : le nom d'une source ne se pose
-    # qu'une fois son succès constaté (cf. `tests/test_source_never_lies.py`).
-    base_response = {
-        "symbol": symbol_u,
-        "family": "ohlcv",
+    # --- `1hour` / `4hour` : chaîne ORDONNÉE yfinance puis FMP ----------------
+    #
+    # Par `_route_chain`, et pas par une branche écrite à la main : il rend
+    # exactement `{"source":"none","data":[],"symbol","family"}` à l'échec
+    # total, c'est-à-dire le contrat servi aujourd'hui, INCHANGÉ — un 404/503
+    # de `_route` l'aurait cassé.
+    #
+    # **Chaque jambe lève `DataIncompleteError` sur une liste VIDE**, sur le
+    # modèle de `_td_series` ci-dessus. `try_sources_chain` tient
+    # `result is not None` pour un succès : sans ces deux gardes, une liste vide
+    # serait servie sous un nom de source — le défaut exact que
+    # `tests/test_source_never_lies.py` verrouille, et dont `/ohlcv` intraday
+    # était l'un des deux cas d'origine.
+    #
+    # **AUCUNE entrée n'est ajoutée à `ROUTING_POLICY`** (`app/config_routing.py`),
+    # et c'est délibéré : `_route_chain` prend une liste explicite, donc
+    # déclarer une famille intraday que `try_sources_chain` ne lirait pas
+    # reproduirait le défaut d'`AUDIT_DATA.md` §4.6 — « une politique que la
+    # route ne suit pas ». L'ordre servi est en revanche celui que la famille
+    # `ohlcv` déclare déjà (`_US_ROUTING["ohlcv"] = ["yfinance","fmp",...]`).
+    #
+    # FMP reste en SECOND et n'est pas retiré : c'est le seul 4 h **coté** du
+    # dépôt, et il ne coûte rien tant que yfinance répond. Il reçoit le
+    # vocabulaire de la ROUTE (`1hour`/`4hour`), jamais celui de yfinance —
+    # `get_historical_chart` refuse tout le reste.
+    interval = TIMEFRAME_TO_INTERVAL[timeframe]
+
+    async def _yf_intraday(_: str) -> Any:
+        rows = await yfsvc.get_history(symbol_u, period=period, interval=interval)
+        if not rows:
+            raise DataIncompleteError()
+        return rows
+
+    async def _fmp_intraday(_: str) -> Any:
+        candles = await fmp.get_historical_chart(symbol_u, timeframe)
+        if not candles:
+            raise DataIncompleteError()
+        return candles
+
+    reponse = await _route_chain(
+        symbol_u,
+        "ohlcv",
+        [
+            ("yfinance", lambda: _yf_intraday(symbol_u)),
+            ("fmp", lambda: _fmp_intraday(symbol_u)),
+        ],
+    )
+    # La barre en cours est servie comme un seau plein par la source, ici aussi.
+    # Pas de `window_start` : la grille intraday est ancrée sur l'ouverture de
+    # séance et la fenêtre demandée est une date, donc elle ne coupe jamais un
+    # seau — le bloc le DIT au lieu de laisser `first` nul sans raison.
+    return {
+        **reponse,
+        "partial_candles": partial_candles(
+            reponse.get("data") or [], interval, window_start=None
+        ),
     }
-    try:
-        data = await fmp.get_historical_chart(symbol_u, timeframe)
-    except (TickerNotFoundError, DataIncompleteError):
-        logger.warning(
-            "FMP historical-chart %s : ticker %s non couvert", timeframe, symbol_u
-        )
-        return {**base_response, "source": "none", "data": []}
-    except (SourceUnavailableError, RateLimitError) as e:
-        logger.warning(
-            "FMP historical-chart %s indisponible pour %s : %s",
-            timeframe,
-            symbol_u,
-            e,
-        )
-        return {**base_response, "source": "none", "data": []}
-    return {**base_response, "source": "fmp", "data": data}
 
 
 @router.get("/{symbol}/fundamentals")

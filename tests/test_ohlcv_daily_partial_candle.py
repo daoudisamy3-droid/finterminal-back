@@ -288,16 +288,27 @@ def _ohlcv_timeframe_description() -> str:
     raise AssertionError("le paramètre `timeframe` a disparu de l'OpenAPI servi")
 
 
-def test_the_served_OpenAPI_names_the_daily_rule_and_excludes_the_intraday():
-    """Le texte était FAUX dans l'OpenAPI réellement servi, pas dans un commentaire."""
+def test_the_served_OpenAPI_names_the_daily_rule_and_ITS_OWN_scope():
+    """Le texte était FAUX dans l'OpenAPI réellement servi, pas dans un commentaire.
+
+    **Ce test épinglait en plus « ne portent aucun bloc », et cette phrase est
+    tombée le 2026-10-17** : le lot intraday a mesuré la règle de seau et sert
+    désormais un bloc sur `1hour` et `4hour`. Le refus d'alors était JUSTE —
+    « on ne promet pas ce qu'on ne sert pas » — et l'épingler par sa phrase
+    plutôt que par son intention a fait de ce test un verrou sur une absence
+    temporaire. Ce qui appartient vraiment à CE chantier est la règle de SÉANCE
+    du quotidien et son chiffrage : c'est cela qui reste épinglé ici, et le
+    périmètre intraday est épinglé par son propre fichier.
+    """
     description = _ohlcv_timeframe_description()
     assert "partial_candles" in description
-    # Les trois intervalles qui portent le bloc sont nommés…
-    for timeframe in ("1day", "1week", "1month"):
+    # Les cinq intervalles portent maintenant un bloc, chacun sous SA règle.
+    for timeframe in ("1day", "1week", "1month", "1hour", "4hour"):
         assert timeframe in description, timeframe
-    # …et les deux qui ne le portent PAS le sont aussi, explicitement.
-    assert "1hour" in description and "4hour" in description
-    assert "ne portent aucun bloc" in description
+    # Et ce que ce chantier-ci a mesuré est nommé, lui, par ce qu'il dit.
+    assert "règle de SÉANCE" in description
+    assert "minuit local" in description
+    assert "8 h/jour" in description
 
 
 def _mcp_ohlcv_description() -> str:
@@ -321,8 +332,14 @@ def test_the_MCP_description_names_the_daily_rule_and_KEEPS_its_pinned_measures(
     assert "1hour" in description and "4hour" in description
     # Celles-ci nomment ce que le lot ajoute, et elles seules échouent avant.
     assert "LA BOUGIE DU JOUR" in description
-    assert "NE PORTENT AUCUN BLOC" in description
     assert "ZÉRO faux négatif" in description
+    # `NE PORTENT AUCUN BLOC` était épinglé ici jusqu'au 2026-10-17. Le lot
+    # intraday a mesuré la règle que ce texte disait non mesurée, donc la
+    # phrase est tombée avec son objet. On épingle à sa place ce que ce
+    # chantier-ci a réellement produit — la règle de séance et son excès —
+    # parce que c'est ça qui doit survivre aux lots suivants.
+    assert "règle de SÉANCE" in description or "la SÉANCE" in description
+    assert "8 h/jour" in description
     for epingle in ("DÉPASSE LE PLAFOND", "period=1y", "IGNORÉ", "206 099"):
         assert epingle in description, epingle
 
@@ -379,14 +396,25 @@ def test_the_default_timeframe_payload_CARRIES_the_block():
     assert body["partial_candles"]["rule"] == DAILY_SESSION_RULE
 
 
-def test_the_intraday_timeframes_still_carry_NO_block():
-    """Et le texte servi le dit : on ne promet pas ce qu'on ne sert pas.
+def test_the_intraday_timeframes_carry_their_OWN_rule_not_the_daily_one():
+    """Ce test vérifiait l'ABSENCE de bloc sur `1hour`. Elle a été comblée.
 
-    `1hour`/`4hour` sont FMP-seul. Leur seau n'est pas une séance et la règle
-    de ce lot ne s'y applique pas ; plutôt que de bâtir un bloc sur une règle
-    non mesurée, la description les EXCLUT nommément.
+    À sa date, l'absence était un refus justifié : la règle de seau n'était pas
+    mesurée. Elle l'est depuis le 2026-10-17, donc ce qui reste à protéger ici
+    n'est plus l'absence mais la SÉPARATION — la règle de SÉANCE du quotidien
+    ne doit jamais être servie sur un seau intraday, ni l'inverse. C'est la
+    même erreur de catégorie que celle que ce chantier a fermée pour `1d`, vue
+    de l'autre côté.
     """
-    body = _client(_YFQuotidien([])).get(
-        "/api/v1/ticker/MPWR/ohlcv?timeframe=1hour"
+    body = _client(_YFQuotidien(
+        [{"Datetime": "2026-10-16T14:30:00-04:00", "Close": 1.0}]
+    )).get("/api/v1/ticker/MPWR/ohlcv?timeframe=1hour").json()
+
+    assert body["partial_candles"]["interval"] == "1h"
+    assert body["partial_candles"]["rule"] != DAILY_SESSION_RULE
+    assert body["partial_candles"]["bucket"] != BUCKET_RULES.get("1h")
+    # Et réciproquement, le quotidien ne porte pas la règle de seau.
+    quotidien = _client(_YFQuotidien(_rows(["2026-10-13", "2026-10-14"]))).get(
+        "/api/v1/ticker/MPWR/ohlcv?period=1mo"
     ).json()
-    assert "partial_candles" not in body
+    assert quotidien["partial_candles"]["rule"] == DAILY_SESSION_RULE

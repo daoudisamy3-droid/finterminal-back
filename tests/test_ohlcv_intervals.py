@@ -51,6 +51,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "ohlcv_intervals"
 
 MEASUREMENT_DOC = "docs/phase0/ohlcv-weekly-monthly.md"
+#: Les documents de mesure dans lesquels les textes SERVIS de cette famille
+#: peuvent puiser. Il n'y en avait qu'un ; la description du `Query`
+#: `timeframe` en cite trois depuis que les trois granularités portent leur
+#: bloc — hebdo/mensuel, quotidien, intraday. Un texte doit NOMMER le document
+#: d'où vient chacun de ses chiffres, et c'est cette liste qui le rend
+#: vérifiable sans affaiblir la règle.
+MEASUREMENT_DOCS = (
+    MEASUREMENT_DOC,
+    "docs/phase0/ohlcv-bougie-quotidienne.md",
+    "docs/phase0/ohlcv-intraday-hourly.md",
+)
 DECISION_DOC = "docs/ohlcv-weekly-monthly.md"
 PROBE = "scripts/measure_ohlcv_intervals.py"
 
@@ -751,19 +762,45 @@ FR_YEARS = re.compile(r"\d+(?:[   ]\d{3})*[   ]ans?\b")
 
 
 def test_every_bound_SERVED_has_its_MEASUREMENT():
-    """Tout chiffre servi par ce lot est LITTÉRALEMENT dans le document de mesure.
+    """Tout chiffre servi par ce lot est LITTERALEMENT dans son document de mesure.
 
-    Même forme, même intention que
+    Meme forme, meme intention que
     `tests/test_dcf.py::test_every_working_capital_figure_SERVED_has_its_MEASUREMENT` :
-    les nombres sont EXTRAITS par expression régulière des textes réellement
-    servis — la description du `Query` par l'OpenAPI, celle de l'outil MCP par
-    `list_tools` — et aucun n'est listé ici. Ajouter « jusqu'à 25 ans » dans
-    une docstring sans l'avoir mesuré casse ce test.
+    les nombres sont EXTRAITS par expression reguliere des textes reellement
+    servis - la description du `Query` par l'OpenAPI, celle de l'outil MCP par
+    `list_tools` - et aucun n'est liste ici. Ajouter « jusqu'a 25 ans » dans
+    une docstring sans l'avoir mesure casse ce test.
+
+    **UN TEXTE SERVI PEUT DESORMAIS PUISER DANS PLUSIEURS DOCUMENTS**, et c'est
+    le lot intraday du 2026-10-17 qui l'a impose : la description du `Query`
+    `timeframe` porte maintenant la borne hebdomadaire (18 ans), la regle
+    quotidienne ET la borne horaire (5 mois, 188 099 octets). Un document de
+    reference unique rendait ce test ROUGE sur un texte JUSTE.
+
+    La verification n'est donc PAS « le chiffre est dans l'un des documents » -
+    ce serait l'affaiblir. Elle est : **le chiffre est dans un document que CE
+    TEXTE NOMME.** Un texte qui servirait une borne horaire sans citer le
+    document horaire echoue toujours.
     """
-    assert (REPO_ROOT / MEASUREMENT_DOC).exists(), MEASUREMENT_DOC
+    for document in MEASUREMENT_DOCS:
+        assert (REPO_ROOT / document).exists(), document
     assert (REPO_ROOT / DECISION_DOC).exists(), DECISION_DOC
     assert (REPO_ROOT / PROBE).exists(), PROBE
-    measurement = (REPO_ROOT / MEASUREMENT_DOC).read_text(encoding="utf-8")
+
+    def flatten(text: str) -> str:
+        """Espaces de TOUTE nature ramenees a une simple.
+
+        Les documents coupent leurs lignes AU MILIEU d'un nombre (« pire cas
+        188 099
+octets ») : une normalisation qui ne traiterait que
+        l'insecable conclurait a tort que le chiffre est absent.
+        """
+        return re.sub(r"\s+", " ", text.replace(" ", " ").replace(" ", " "))
+
+    documents = {
+        name: flatten((REPO_ROOT / name).read_text(encoding="utf-8"))
+        for name in MEASUREMENT_DOCS
+    }
 
     served = {
         "description de l'outil MCP": _paragraph(
@@ -776,22 +813,15 @@ def test_every_bound_SERVED_has_its_MEASUREMENT():
     }
     for where, text in served.items():
         figures = set(FR_BYTES.findall(text)) | set(FR_YEARS.findall(text))
-        assert figures, f"{where} ne sert plus aucun chiffre — vérifier ce test"
+        assert figures, f"{where} ne sert plus aucun chiffre - verifier ce test"
+        cites = [name for name in MEASUREMENT_DOCS if name in text]
+        assert cites, f"{where} sert des chiffres sans nommer aucun document"
         for figure in sorted(figures):
-            normalised = figure.replace(" ", " ").replace(" ", " ")
-            assert (
-                figure in measurement
-                or normalised in measurement.replace(" ", " ").replace(
-                    " ", " "
-                )
-            ), (
-                f"« {figure} » est servi dans {where} mais absent de "
-                f"{MEASUREMENT_DOC} : un chiffre servi sans mesure est "
-                "exactement ce que ce dépôt interdit."
+            assert any(flatten(figure) in documents[name] for name in cites), (
+                f"« {figure} » est servi dans {where} mais absent des documents "
+                f"que ce texte NOMME ({', '.join(cites)}) : un chiffre servi "
+                "sans mesure est exactement ce que ce depot interdit."
             )
-        assert MEASUREMENT_DOC in text, (
-            f"{where} sert des chiffres sans nommer le document qui les mesure"
-        )
 
 
 def test_the_measurement_document_names_the_probe_that_produces_it():

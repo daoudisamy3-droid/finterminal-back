@@ -1,9 +1,16 @@
-"""Bougies hebdomadaires et mensuelles : seaux, agrégation, bougie incomplète.
+"""Seaux d'intervalle, agrégation, bougie incomplète — du mois à l'HORAIRE.
 
-Mesures : `docs/phase0/ohlcv-weekly-monthly.md`. Décision :
-`docs/ohlcv-weekly-monthly.md`. Sonde : `scripts/measure_ohlcv_intervals.py`.
+Ce titre disait « Bougies hebdomadaires et mensuelles » jusqu'au 2026-10-17, et
+il était devenu faux deux fois : la bougie QUOTIDIENNE y est nommée depuis
+#166, et l'INTRADAY horaire l'est depuis ce lot (§3).
 
-Ce module existe pour DEUX raisons mesurées, et aucune autre.
+Mesures : `docs/phase0/ohlcv-weekly-monthly.md` (hebdo, mensuel),
+`docs/phase0/ohlcv-bougie-quotidienne.md` (quotidien) et
+`docs/phase0/ohlcv-intraday-hourly.md` (horaire). Décision :
+`docs/ohlcv-weekly-monthly.md`. Sondes :
+`scripts/measure_ohlcv_intervals.py`, `scripts/measure_ohlcv_hourly.py`.
+
+Ce module existe pour TROIS raisons mesurées, et aucune autre.
 
 ## 1. Le défaut « sous-unité » ne traverse pas l'intervalle
 
@@ -79,6 +86,67 @@ boursière : un seau est déclaré incomplet tant que sa date de fin n'est pas
 passée. Un samedi, la semaine n'a plus de séance à recevoir mais son seau n'est
 pas clos — la bougie est alors signalée incomplète **par excès**. C'est le sens
 du refus dans ce dépôt : un faux rouge se vérifie, un faux vert se propage.
+
+## 3. L'INTRADAY horaire, et le faux vert que son arrivée a refermé
+
+Mesures : `docs/phase0/ohlcv-intraday-hourly.md`.
+
+**La colonne d'horodatage change de nom.** En quotidien, hebdomadaire et
+mensuel la source sert `Date` ; aux neuf intervalles intraday mesurés elle sert
+`Datetime`. `_row_day`, `_row_offset` et `_offset_suffix` ne lisaient que
+`Date`/`date` : sur une vraie ligne horaire, `partial_candles("1h")` **ne levait
+pas** et rendait silencieusement un bloc portant le texte de la règle
+CALENDAIRE, `bucket: null` et deux nuls SANS RAISON. Un bloc qui annonce une
+règle qui ne s'applique pas est indiscernable d'un bloc correct — c'est
+pourquoi le refus porte désormais sur l'INTERVALLE et jamais sur le nom de la
+colonne.
+
+**La règle intraday est celle d'`INTRADAY_BUCKET_RULE`**, et le renversement
+par rapport au quotidien est mesuré : appliquée à un seau d'UN JOUR, une règle
+de fin de seau déclare la barre complète à chaque instant de la séance ; sur un
+seau d'UNE HEURE elle fonctionne, parce que la fin du seau tombe DANS la
+journée et que la série porte l'instant. La conclusion de #166 ne se
+transportait pas d'une granularité.
+
+**On n'agrège RIEN en intraday, on nomme.** `4h` est l'agrégation EXACTE de son
+propre `1h` chez la source — 0 écart OHLC sur 40 champs comparés, 0 écart de
+volume sur 10 seaux — et son ancrage est l'OUVERTURE de séance, celui qu'aurait
+pris l'agrégation. `bucket_start`, `bucket_end` et `aggregate_records`
+continuent donc de lever sur `1h` et `4h` : elles rendent des `date`, qui ne
+peuvent pas exprimer un seau intra-journée.
+
+**`1h` et `4h` restent HORS de `REBUILT_INTERVALS`, et c'est une DÉCISION
+mesurée, pas une omission.** Sur RIO.L, cotée en GBp, la série horaire porte
+**6 538 barres dont 6 avec un dividende non nul**, et `auto_adjust=True` contre
+`False` rend **0 clôture différente**, écart maximal **0,000000 %** : la source
+n'ajuste rien à cet intervalle, donc il n'y a aucun défaut ×100 à corriger.
+
+Le TÉMOIN qui rend la mesure concluante est le `1day` SERVI, qui est lui bel et
+bien ajusté : c'est l'écart mesuré juste en dessous. Un second témoin — le
+nombre de clôtures que `auto_adjust` déplace sur la même fenêtre de RIO.L en
+QUOTIDIEN — a été cité au cadrage de ce lot ; **il n'est dans aucun document de
+mesure du dépôt, donc son chiffre n'est pas servi ici.**
+
+La réserve que cela ouvre est la plus importante du lot : **l'horaire est un
+PRIX, le `1day` servi est un rendement total reconstruit.** Écart MÉDIAN mesuré
+entre la barre horaire et la séance du même jour : 0,73 % (MPWR), 1,13 %
+(6525.T), **4,22 % (BHP.AX)**, jusqu'à 8,93 % au pire. Ce ne sont pas deux
+granularités d'une même grandeur, et les textes servis le disent.
+
+Deux effets de bord sortent de la source INCHANGÉS, et sont NOMMÉS dans les
+textes servis plutôt que transformés :
+
+- **le volume nul de la première barre de séance, hors places américaines** :
+  AIXA.DE 680 séances sur 730 (**93,2 %**), BHP.AX 91,2 %, 6525.T 82,0 %,
+  RIO.L 62,5 %, **0 %** sur MPWR et AAPL. La même barre change de volume selon
+  la profondeur demandée (`BHP.AX 2026-09-16T15:00+10:00` vaut 0 en tête de
+  fenêtre `1mo` et 477 782 au milieu de `730d`). On ne réécrit PAS en `null` :
+  rien ne distingue ce zéro d'un vrai zéro, et le réécrire serait sa propre
+  décision avec sa propre mesure ;
+- **la dernière barre d'une séance est TRONQUÉE** et la ligne ne le dit pas :
+  New York ouvre à 09:30 et sa dernière barre horaire est datée 15:30, donc
+  elle ne couvre que 30 minutes. En `4h`, une séance de 6 h 30 rend une barre
+  pleine de 4 h et une tronquée de 2 h 30.
 """
 
 from __future__ import annotations
@@ -120,12 +188,89 @@ DAILY_SESSION_RULE = (
     "cours de la cloche a minuit local — un exces PRUDENT et jamais un silence"
 )
 
+#: Seaux INTRADAY servis, et la DURÉE de chacun en minutes. Les clés sont le
+#: vocabulaire yfinance ; la route sert `1hour` / `4hour`.
+#:
+#: **`240m` n'y est PAS, et ce n'est pas un oubli** : mesuré, la source rend
+#: 0 ligne sur `240m` SANS LEVER, quand `4h` rend ses 10 barres sur 5 jours.
+#: Seule cette orthographe-là marche, et aucun chemin ne doit atteindre l'autre.
+#:
+#: La durée est ce que la RÈGLE lit — jamais une heure de clôture. Elle est
+#: mesurée : le pas intra-séance vaut 60 minutes sur **27 582 intervalles
+#: intra-journée** (6 titres, 5 places), **sans aucune exception**, et le `4h`
+#: avance de 240 minutes exactement (5 écarts sur 5 séances, MPWR).
+INTRADAY_BUCKET_MINUTES: dict[str, int] = {"1h": 60, "4h": 240}
+
+#: Période, en minutes, à laquelle tourne la clé de cache de la série intraday
+#: (`YFinanceService.history_namespace`, empreinte `_bucket_<AAAA-MM-JJTHH>`).
+#:
+#: **Elle vit ICI et non dans le service, parce que c'est le VERDICT qui en
+#: dépend.** Une entrée rangée sous l'empreinte `…THH` a forcément été cherchée
+#: dans `[HH:00, HH+1:00)` : elle est donc au moins aussi fraîche que `HH:00`,
+#: et JAMAIS plus. Ce plancher est la seule chose que ce module sache de la
+#: fraîcheur de la donnée qu'on lui passe, et `_rotation_floor` le calcule.
+#:
+#: Le format de l'empreinte, côté service, DOIT rester à cette granularité.
+#: `tests/test_ohlcv_intraday_hourly.py` le vérifie sur la clé réellement
+#: construite, pas sur cette constante : une constante qui décrirait autre chose
+#: que le code serait pire que pas de constante.
+INTRADAY_KEY_ROTATION_MINUTES = 60
+
+#: Règle de la bougie INTRADAY en cours. Comme `DAILY_SESSION_RULE`, elle ne lit
+#: AUCUNE heure de clôture : le début du seau ET le décalage de la place sont
+#: lus sur la ligne servie (`_row_instant`, `_row_offset`), recopiés de la
+#: source et jamais déduits d'un suffixe de symbole.
+#:
+#: **L'argument qui la justifie est STRUCTUREL, et sa prémisse est mesurée.** Le
+#: pas intra-séance ne dépasse JAMAIS la durée du seau — 27 582 intervalles
+#: intra-journée au pas de 60 minutes, 0 dépassement. Donc la dernière barre
+#: d'une séance commence forcément moins d'une durée de seau avant la cloche :
+#: sinon la grille aurait émis une barre de plus DANS la séance. Le faux négatif
+#: est par conséquent **structurellement impossible**, et l'excès est **borné
+#: par la durée du seau** — 60 min en `1h`, 240 min en `4h`, contre 8 à 9 h par
+#: séance pour la règle de séance du quotidien.
+#:
+#: Une séance ÉCOURTÉE raccourcit sa dernière barre : elle produit donc un
+#: EXCÈS, jamais un silence. C'est l'inverse du risque qu'on pouvait craindre.
+#:
+#: Mesuré sur 435 instants injectés, 1 785 couples (barre, instant) et trois
+#: places : **0 faux négatif et 0 excès**, et 0/0 encore au pas d'une minute.
+INTRADAY_BUCKET_RULE = (
+    "la derniere barre est nommee EN COURS tant que la fin de son seau n'est "
+    "pas PROUVABLEMENT passee : le debut de la barre PLUS la duree du seau "
+    "(60 min en `1h`, 240 min en `4h`) compare non pas a l'instant de LECTURE "
+    "mais au PLANCHER DE FRAICHEUR de la donnee, c'est-a-dire l'instant present "
+    "tronque a la periode de rotation de la cle de cache de la serie (60 min). "
+    "Le debut et le DECALAGE de la place sont lus sur la ligne servie, donc "
+    "aucune heure de cloture n'est supposee. Ce bloc ne peut pas prouver qu'une "
+    "barre est finale plus finement que la GRILLE par laquelle sa donnee lui "
+    "parvient : sur une place dont le seau se ferme entre deux rotations (New "
+    "York ouvre a 09:30, donc ses seaux finissent a la demie), la barre reste "
+    "nommee en cours jusqu'a 30 min de plus — un EXCES prudent, jamais une "
+    "barre declaree finale qui porterait un chiffre capture avant sa "
+    "fermeture. L'exces est donc borne par la duree du seau PLUS la periode de "
+    "rotation : au pire 90 min en `1h` et 270 min en `4h` sur New York, "
+    "60 min et 240 min sur une place qui ouvre a l'heure pleine. Le faux "
+    "negatif est STRUCTURELLEMENT IMPOSSIBLE : le pas intra-seance ne depasse "
+    "jamais la duree du seau (27 582 intervalles intra-journee mesures, pas de "
+    "60 min, zero depassement), donc la derniere barre d'une seance commence "
+    "moins d'une duree de seau avant la cloche — une seance ECOURTEE la "
+    "raccourcit, ce qui produit un EXCES et jamais un silence"
+)
+
 #: Vocabulaire de la route → vocabulaire yfinance. `timeframe` est l'axe
 #: d'intervalle que `/ohlcv` sert DÉJÀ (`1day`, `1hour`, `4hour`) ; `1week` et
 #: `1month` s'y ajoutent plutôt que d'ouvrir un second axe qui nommerait la
 #: même chose deux fois.
+#:
+#: **Attention en touchant les deux entrées intraday** : `FMPService.
+#: get_historical_chart` attend le vocabulaire de la ROUTE (`1hour`/`4hour`) et
+#: refuse tout le reste. Lui passer la valeur de ce dictionnaire casserait la
+#: jambe FMP en silence.
 TIMEFRAME_TO_INTERVAL: dict[str, str] = {
     "1day": "1d",
+    "1hour": "1h",
+    "4hour": "4h",
     "1week": "1wk",
     "1month": "1mo",
 }
@@ -133,6 +278,13 @@ TIMEFRAME_TO_INTERVAL: dict[str, str] = {
 #: Intervalles pour lesquels le correctif « sous-unité » est appliqué. `1d` par
 #: le chemin historique (`rebuild_adjusted_records` seul), `1wk` et `1mo` par
 #: l'agrégation de ce même quotidien corrigé.
+#:
+#: **`1h` et `4h` en sont ABSENTS par DÉCISION, pas par omission** (cf. §3 de la
+#: docstring de module) : la source n'ajuste RIEN à l'intervalle horaire —
+#: 6 538 barres de RIO.L dont 6 portent un dividende, `auto_adjust=True` contre
+#: `False` rend 0 clôture différente, écart maximal 0,000000 %. Il n'y a donc
+#: aucun défaut GBp ×100 à corriger ici, et reconstruire reviendrait à fabriquer
+#: une série que la source ne sert pas.
 REBUILT_INTERVALS: frozenset[str] = frozenset({"1d", *BUCKET_RULES})
 
 #: Colonnes dont l'agrégat est une SOMME. `Capital Gains` n'apparaît que sur les
@@ -166,8 +318,26 @@ def bucket_end(day: date, interval: str) -> date:
     return start.replace(day=calendar.monthrange(start.year, start.month)[1])
 
 
+#: Clés sous lesquelles la source porte son horodatage, dans l'ordre de lecture.
+#:
+#: `Date` en quotidien, hebdomadaire et mensuel ; **`Datetime` aux neuf
+#: intervalles intraday mesurés**, dont `1h` et `4h`. Les variantes minuscules
+#: sont celles des chemins FMP et TwelveData. C'était la cause MÉCANIQUE du faux
+#: vert refermé par ce lot : ne lire que `Date` rendait tout ce module aveugle à
+#: une vraie ligne horaire, sans lever.
+_STAMP_KEYS = ("Date", "date", "Datetime", "datetime")
+
+
+def _row_stamp(row: Mapping[str, Any]) -> Any:
+    """La valeur d'horodatage d'une ligne, quelle que soit la clé qui la porte."""
+    for key in _STAMP_KEYS:
+        if key in row and row[key] is not None:
+            return row[key]
+    return None
+
+
 def _row_day(row: Mapping[str, Any]) -> date | None:
-    raw = row.get("Date", row.get("date"))
+    raw = _row_stamp(row)
     if raw is None:
         return None
     try:
@@ -177,7 +347,7 @@ def _row_day(row: Mapping[str, Any]) -> date | None:
 
 
 def _offset_suffix(row: Mapping[str, Any]) -> str:
-    """Le décalage horaire du `Date` d'une ligne, tel que la source le sert.
+    """Le décalage horaire de l'horodatage d'une ligne, tel que la source le sert.
 
     Il est RECOPIÉ et non recalculé : le dépôt ne porte pas de table de fuseaux,
     et reconstruire `+01:00` à partir du nom de place serait une donnée
@@ -185,26 +355,38 @@ def _offset_suffix(row: Mapping[str, Any]) -> str:
     un seau qui chevauche un changement d'heure, la partie DATE reste juste et
     c'est elle que tout le dépôt lit.
     """
-    raw = str(row.get("Date", row.get("date", "")))
+    raw = str(_row_stamp(row) or "")
     return raw[19:] if len(raw) > 19 else ""
 
 
+def _row_instant(row: Mapping[str, Any]) -> datetime | None:
+    """L'INSTANT d'une ligne, décalage compris. `None` s'il est illisible.
+
+    C'est ce que la règle intraday lit, et c'est ce qui la distingue de la règle
+    quotidienne : une barre horaire n'a pas de DATE pour seau, elle a un début
+    et une durée. `fromisoformat` accepte aussi bien `2026-10-16T09:30:00-04:00`
+    (yfinance) que `2026-08-20 15:30:00` (FMP, date NUE) — la seconde rend un
+    instant naïf, et c'est `_row_offset` qui dit alors que le décalage manque.
+    """
+    raw = _row_stamp(row)
+    if raw is None:
+        return None
+    try:
+        return datetime.fromisoformat(str(raw))
+    except ValueError:
+        return None
+
+
 def _row_offset(row: Mapping[str, Any]) -> timedelta | None:
-    """Décalage UTC de la place, lu sur le `Date` de la ligne. `None` si absent.
+    """Décalage UTC de la place, lu sur l'horodatage de la ligne. `None` si absent.
 
     Même doctrine que `_offset_suffix` : le décalage est RECOPIÉ de la source,
     jamais déduit d'un suffixe de symbole ni d'un nom de place. Les chemins FMP
     et TwelveData de `/ohlcv` peuvent servir une date nue — on rend alors `None`
     plutôt que de retomber sur UTC, qui serait un fuseau inventé.
     """
-    raw = row.get("Date", row.get("date"))
-    if raw is None:
-        return None
-    try:
-        moment = datetime.fromisoformat(str(raw))
-    except ValueError:
-        return None
-    return moment.utcoffset()
+    moment = _row_instant(row)
+    return None if moment is None else moment.utcoffset()
 
 
 def _daily_partial_candle(
@@ -233,6 +415,102 @@ def _daily_partial_candle(
             "bucket_start": last_day.isoformat(),
             "bucket_end": last_day.isoformat(),
             "reason": "seance_de_la_place_en_cours",
+        }
+    return block
+
+
+def _rotation_floor(moment: datetime) -> datetime:
+    """`moment` tronqué à la période de rotation de la clé de cache.
+
+    **C'est le PLANCHER DE FRAÎCHEUR de la donnée servie**, et c'est tout ce que
+    ce module sache d'elle. Une série rangée sous l'empreinte `…THH` a été
+    cherchée dans `[HH:00, HH+1:00)` : elle vaut donc au mieux ce que la source
+    disait à `HH:00`.
+
+    Le flottement est fait sur l'UTC, parce que c'est en UTC que la clé est
+    construite (`history_namespace`) : flotter sur le fuseau de la place
+    donnerait un plancher que le cache ne réalise pas.
+    """
+    minutes = INTRADAY_KEY_ROTATION_MINUTES
+    depuis_minuit = (moment.hour * 60 + moment.minute) // minutes * minutes
+    return moment.replace(
+        hour=depuis_minuit // 60,
+        minute=depuis_minuit % 60,
+        second=0,
+        microsecond=0,
+    )
+
+
+def _intraday_partial_candle(
+    bars: Sequence[Mapping[str, Any]],
+    block: dict[str, Any],
+    clock_utc: datetime,
+    interval: str,
+) -> dict[str, Any]:
+    """Nomme la bougie INTRADAY en cours. Règle : `INTRADAY_BUCKET_RULE`.
+
+    ## Le verdict se prend sur le PLANCHER, pas sur l'instant de LECTURE
+
+    **C'était un FAUX VERT, pas un retard, et c'est la direction interdite.**
+    La première écriture de ce lot comparait la fin du seau à `clock_utc`. Or la
+    clé de cache de la série tourne à l'heure PLEINE en UTC, tandis que New York
+    ouvre à 13:30 UTC : ses seaux se ferment à la DEMIE. Une entrée écrite à
+    14:15 contient donc la barre 13:30 **en cours**, rangée sous `…T14` ; lue à
+    14:35, elle était déclarée **FINALE** — 14:35 > 14:30 — alors que le chiffre
+    servi était celui capturé à 14:15. Pendant 30 minutes le payload servait
+    **une barre dite finale portant une valeur non finale**, soit la classe que
+    #163 a fermée : un chiffre faux sous une étiquette fausse.
+
+    La cause n'est ni le TTL ni la granularité de la clé : c'est que le verdict
+    raisonnait sur l'instant de LECTURE quand la fraîcheur de la donnée est
+    celle du FETCH. **Une grille plus fine ne fermerait pas le défaut** — elle
+    resterait une grille, et elle ne peut pas coïncider avec une heure
+    d'ouverture qu'on ne connaît pas sans appeler le réseau AVANT le cache (une
+    place ouvrant à :15 la raterait encore).
+
+    Remède à coût réseau NUL : une barre n'est déclarée finale que si sa fin de
+    seau est antérieure ou égale au plancher de fraîcheur
+    (`_rotation_floor`). Sur New York, fin de seau 14:30 et plancher 14:00 : non
+    prouvablement finale, donc **nommée en cours jusqu'à 15:00**. Les 30 minutes
+    de faux vert deviennent 30 minutes d'EXCÈS prudent, et c'est le sens que ce
+    dépôt a déjà assumé à l'échelle de la journée en #166.
+
+    ## Le bord GAUCHE
+
+    Il n'existe pas à cet intervalle, et la raison n'est pas celle du quotidien :
+    la grille intraday est ancrée sur l'OUVERTURE de la séance (mesuré — la
+    première barre porte l'heure d'ouverture sur 730/730 séances à New York et
+    729/729 à Sydney) tandis que la fenêtre demandée est une DATE. Une fenêtre
+    ne peut donc pas couper un seau en deux ; elle garde la barre ou ne la garde
+    pas. `window_start` n'est pas lu ici.
+
+    Ce que le bord gauche a tout de même à dire — le `Volume: 0` de la première
+    barre de la fenêtre — est NOMMÉ dans les textes servis et nulle part
+    ailleurs : inventer un champ pour le porter serait décider à la place de
+    l'appelant, et réécrire ce zéro en `null` serait une seconde décision avec
+    sa propre mesure.
+    """
+
+    block["first_unavailable_reason"] = "intraday_sans_seau_a_tronquer"
+
+    moment = _row_instant(bars[-1])
+    if moment is None:
+        block["last_unavailable_reason"] = "horodatage_de_ligne_illisible"
+        return block
+    if moment.utcoffset() is None:
+        block["last_unavailable_reason"] = "decalage_de_place_absent_de_la_ligne"
+        return block
+
+    fin = moment + timedelta(minutes=INTRADAY_BUCKET_MINUTES[interval])
+    # Le PLANCHER, jamais l'instant de lecture : cf. la docstring. Une barre
+    # n'est déclarée finale que si la donnée servie ne PEUT PAS venir d'un fetch
+    # antérieur à la fermeture de son seau.
+    if _rotation_floor(clock_utc) < fin:
+        block["last"] = {
+            "date": str(_row_stamp(bars[-1])),
+            "bucket_start": moment.isoformat(),
+            "bucket_end": fin.isoformat(),
+            "reason": "seau_intraday_en_cours",
         }
     return block
 
@@ -332,32 +610,64 @@ def partial_candles(
     L'horloge s'INJECTE (`now`) : un verdict daté qui lit l'heure du système
     n'est pas testable, et ce dépôt a déjà payé ce piège (PR #145).
 
-    **DEUX RÈGLES, une seule forme de bloc.** `1wk` et `1mo` sont tranchés par
+    **TROIS RÈGLES, une seule forme de bloc.** `1wk` et `1mo` sont tranchés par
     la règle CALENDAIRE (un seau court tant que sa date de fin n'est pas
-    passée) ; `1d` par la règle de SÉANCE (`DAILY_SESSION_RULE`). Ce n'est pas
-    un raffinement : appliquée à un seau d'UN JOUR, la règle calendaire déclare
-    la barre **complète à chaque instant de la séance** — mesuré, 0 instant sur
-    48 où elle la nommerait. C'est pourquoi `1d` LEVAIT ici au lieu de répondre,
-    et pourquoi le remède n'est pas d'ajouter `1d` à `BUCKET_RULES` : ce serait
+    passée) ; `1d` par la règle de SÉANCE (`DAILY_SESSION_RULE`) ; `1h` et `4h`
+    par la règle de SEAU (`INTRADAY_BUCKET_RULE`). Ce n'est pas un raffinement :
+    appliquée à un seau d'UN JOUR, la règle calendaire déclare la barre
+    **complète à chaque instant de la séance** — mesuré, 0 instant sur 48 où
+    elle la nommerait. C'est pourquoi `1d` LEVAIT ici au lieu de répondre, et
+    pourquoi le remède n'est pas d'ajouter `1d` à `BUCKET_RULES` : ce serait
     servir un faux négatif pendant 6 h 30 par séance, soit pire que le silence.
+    Sur un seau d'UNE HEURE, en revanche, la même famille de règle fonctionne —
+    la fin du seau tombe DANS la journée et la série porte l'instant. La
+    conclusion de #166 ne se transportait pas, et c'est la mesure qui l'a dit.
+
+    **TOUT AUTRE INTERVALLE LÈVE, et le refus ne dépend plus de la COLONNE.**
+    Jusqu'au 2026-10-17 il en dépendait : une ligne à clé `Date` faisait lever
+    `bucket_end`, tandis qu'une vraie ligne intraday (clé `Datetime`) rendait
+    silencieusement un bloc annonçant la règle calendaire avec deux nuls sans
+    raison. Un refus qui dépend du nom d'une colonne est un accident ; celui-ci
+    porte sur l'intervalle, la seule chose dont dépend la règle. Le contrôle
+    précède la lecture des lignes : sur une série VIDE aussi, un intervalle
+    inconnu lève au lieu de rendre `serie_vide`.
     """
+    quotidien = interval == "1d"
+    intraday = interval in INTRADAY_BUCKET_MINUTES
+    if not (quotidien or intraday or interval in BUCKET_RULES):
+        raise ValueError(f"intervalle sans seau : {interval}")
+
     clock_utc = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     clock = clock_utc.date()
-    quotidien = interval == "1d"
+    minutes = INTRADAY_BUCKET_MINUTES.get(interval)
+    if quotidien:
+        bucket: str | None = DAILY_BUCKET
+        rule = DAILY_SESSION_RULE
+    elif intraday:
+        bucket = (
+            f"seau de {minutes} minutes, ancre sur l'ouverture de la seance "
+            "(ancrage de la SOURCE, mesure)"
+        )
+        rule = INTRADAY_BUCKET_RULE
+    else:
+        bucket = BUCKET_RULES[interval]
+        rule = (
+            "un seau est declare incomplet tant que sa date de fin n'est pas "
+            "passee ; la regle est calendaire et non boursiere, donc un samedi "
+            "la bougie de la semaine est signalee incomplete par exces"
+        )
     block: dict[str, Any] = {
         "interval": interval,
-        "bucket": DAILY_BUCKET if quotidien else BUCKET_RULES.get(interval),
-        "rule": (
-            DAILY_SESSION_RULE
-            if quotidien
-            else (
-                "un seau est declare incomplet tant que sa date de fin n'est pas "
-                "passee ; la regle est calendaire et non boursiere, donc un samedi "
-                "la bougie de la semaine est signalee incomplete par exces"
-            )
+        "bucket": bucket,
+        "rule": rule,
+        # L'intraday date son verdict à l'INSTANT : une date seule ne dirait pas
+        # quel seau était en cours, et `unit` dit laquelle des deux on lit.
+        "as_of": clock_utc.isoformat() if intraday else clock.isoformat(),
+        "unit": (
+            "instant ISO 8601, decalage recopie de la ligne"
+            if intraday
+            else "date ISO 8601"
         ),
-        "as_of": clock.isoformat(),
-        "unit": "date ISO 8601",
         "first": None,
         "last": None,
         "first_unavailable_reason": None,
@@ -368,6 +678,8 @@ def partial_candles(
         return block
     if quotidien:
         return _daily_partial_candle(bars, block, clock_utc)
+    if intraday:
+        return _intraday_partial_candle(bars, block, clock_utc, interval)
 
     last_day = _row_day(bars[-1])
     if last_day is not None:

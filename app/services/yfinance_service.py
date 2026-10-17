@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from typing import Any, Callable
 
 import yfinance as yf
@@ -27,6 +27,7 @@ from app.services import markets_enrichment, yf_fundamentals, yf_ttm
 from app.services.benchmark_composition import FUND_PROBE_ATTRIBUTE
 from app.services.ohlcv_intervals import (
     BUCKET_RULES,
+    INTRADAY_BUCKET_MINUTES,
     REBUILT_INTERVALS,
     aggregate_records,
 )
@@ -39,6 +40,28 @@ from app.services.risk import last_closed_session_date
 from app.services.total_return import is_minor_unit_currency, rebuild_adjusted_records
 
 logger = logging.getLogger(__name__)
+
+#: Le format de l'empreinte de seau dans la clé. Il RÉALISE la période annoncée
+#: par `INTRADAY_KEY_ROTATION_MINUTES`, qui vit dans `ohlcv_intervals` parce que
+#: c'est le VERDICT de la bougie en cours qui en dépend : une entrée rangée sous
+#: `…THH` ne peut pas être plus fraîche que `HH:00`, et le bloc ne déclare une
+#: barre finale que si son seau est fermé AVANT ce plancher.
+#:
+#: Tout changement ici change la période réelle, donc rend faux à la fois le TTL
+#: ci-dessous ET le plancher du verdict. Un test compare les deux sur la clé
+#: réellement construite, pas sur la constante.
+_INTRADAY_BUCKET_STAMP = "%Y-%m-%dT%H"
+
+#: Clé de `CACHE_TTL` des intervalles intraday. **Une seule pour `1h` et `4h`**,
+#: et sa valeur est la période de ROTATION de la clé, pas la durée du seau : la
+#: clé tourne à l'heure pour les deux, donc un TTL de 4 h sur `4h` ne serait
+#: jamais atteint — un réglage mort qui se lirait comme une garantie. Ce n'est
+#: pas le TTL qui protège la justesse ici, c'est la clé (#163 transposé).
+_INTRADAY_TTL_KEY = "ohlcv_intraday_bucket"
+
+_HISTORY_TTL_KEY: dict[str, str] = {
+    interval: _INTRADAY_TTL_KEY for interval in INTRADAY_BUCKET_MINUTES
+}
 
 # `Response.raise_for_status` de curl_cffi : `HTTP Error {code}: {raison}`.
 # Ancré sur trois chiffres pour ne pas capturer un nombre qui traînerait dans
@@ -581,8 +604,11 @@ class YFinanceService:
             interval,
             auto_adjust=auto_adjust,
             session=last_closed_session_date(),
+            now=datetime.now(timezone.utc),
         )
-        ttl = "ohlcv_periodic" if interval in BUCKET_RULES else "ohlcv_daily"
+        ttl = _HISTORY_TTL_KEY.get(interval) or (
+            "ohlcv_periodic" if interval in BUCKET_RULES else "ohlcv_daily"
+        )
         return await self._get_or_fetch(symbol, namespace, ttl, _fetch)
 
     @staticmethod
@@ -592,8 +618,70 @@ class YFinanceService:
         *,
         auto_adjust: bool,
         session: date,
+        now: datetime | None = None,
     ) -> str:
         """Namespace de cache d'une série historique. **La séance en fait partie.**
+
+        ## Et pour l'INTRADAY, c'est le SEAU, pas la séance
+
+        `1h` et `4h` portent `_bucket_<AAAA-MM-JJTHH>` à la place de
+        `_session_<AAAA-MM-JJ>`. C'est #163 transposé d'une granularité : la
+        séance en clé pour la série quotidienne, le seau en clé pour l'horaire.
+        Le chemin quotidien, hebdomadaire et mensuel n'est PAS touché.
+
+        **L'empreinte est à l'HEURE pour LES DEUX intervalles, et c'est une
+        LIMITE, pas un choix de confort.** Le seau de `4h` est ancré sur
+        l'OUVERTURE DE SÉANCE (09:30 et 13:30 à New York, mesuré) : une grille
+        UTC de quatre heures tournerait au milieu d'un seau, et l'heure
+        d'ouverture d'une place n'est connue que par `exchangeTimezoneName`,
+        donc par un appel réseau AVANT de regarder le cache. L'heure est donc la
+        granularité la plus FINE que cette clé puisse porter. Conséquence
+        assumée : une série `4h` est re-téléchargée jusqu'à **quatre fois plus
+        souvent que son seau ne l'exige** — 7 fetchs par séance au lieu de 2 sur
+        une place américaine. C'est aussi pourquoi `1h` et `4h` partagent UN
+        SEUL TTL, calé sur la rotation de la clé et non sur la durée du seau :
+        un TTL de 4 h ne serait jamais atteint (cf. `ohlcv_intraday_bucket`).
+
+        **Ce que la clé à la séance coûtait en horaire, mesuré** : 1 seule
+        rotation de clé sur 36 heures (à 16:00 New York), donc une série
+        fetchée à 10:00 servie jusqu'à 16:00 et une fetchée à 16:01 servie
+        pendant 24 heures — sur une barre d'une heure. Jusqu'à 6 barres
+        manquantes, et une dernière barre servie qui diverge de +1,17 % à
+        +2,26 % de la vraie (séance MPWR du 2026-10-16, borne INFÉRIEURE).
+
+        **LE COÛT, et il ne se maquille pas derrière le précédent de #163** :
+        7 fetchs par séance et par symbole au lieu de 1, soit **+6 fetchs par
+        séance et par symbole CONSULTÉ**, quand #163 coûtait **+0,8
+        fetch/jour**. L'ordre de grandeur n'est pas le même. Ce qui le rend
+        acceptable est que `/ohlcv` est une route **à la demande** : vérifié par
+        grep, aucun appelant du dépôt ne demande `1h` ni `4h` — les six autres
+        appelants de `get_history` (`portfolio_service`, `portfolio_stress`,
+        `risk`, `risk_metrics`, `watchlist`, `watchlist_chart`) passent tous
+        `1d`. Le coût est donc proportionnel aux consultations, pas un coût de
+        fond.
+
+        **L'INVARIANT, et il n'est pas exactement celui qu'on écrirait** : une
+        barre FINALE n'est servie périmée que si la fin de son seau tombe
+        STRICTEMENT à l'intérieur d'une heure d'horloge. Les places dont la
+        grille est à l'heure pleine en UTC (Tokyo `+09:00`, Londres `+00:00`,
+        Francfort `+01:00`, Sydney `+11:00` — mesuré) sont à **zéro
+        exposition** : la fin du seau coïncide avec la rotation de clé. New York
+        ouvre à **09:30**, donc ses seaux se terminent à la demie et la barre
+        finale peut être servie périmée **jusqu'à 30 minutes**. Mesuré sur le
+        panel : 2 symboles sur 6. Une clé à la demi-heure ramènerait cette
+        exposition à zéro, au prix de 14 fetchs par séance au lieu de 7 ;
+        l'arbitrage n'est pas rendu, et il est NOMMÉ plutôt que tu.
+
+        La barre EN COURS, elle, peut être figée jusqu'à la durée de son seau —
+        et c'est voulu : le bloc `partial_candles` la DIT en cours, ce qui est
+        la doctrine de cette route (« `/ohlcv` ne borne pas, il nomme »).
+
+        **`auto_adjust` reste dans le namespace, et en horaire il n'y sert à
+        RIEN** : mesuré, les deux séries sont identiques au bit près à cet
+        intervalle (6 538 barres de RIO.L, 0 clôture différente), donc les deux
+        clés porteraient le même contenu. Il n'est pas retiré — ce serait
+        toucher le chemin quotidien, où il distingue deux séries de sens
+        opposé — il est nommé.
 
         ## Le défaut que cette fonction referme
 
@@ -664,6 +752,15 @@ class YFinanceService:
             )
         else:
             base = f"history_{period}_{interval}_raw"
+        if interval in INTRADAY_BUCKET_MINUTES:
+            # L'heure UTC, et non l'heure de la place : le fuseau du symbole vit
+            # dans `exchangeTimezoneName`, donc derrière un appel réseau, et
+            # l'exiger coûterait UN APPEL AVANT DE REGARDER LE CACHE — le
+            # raccourci que `valuation.current_session` refuse déjà en prose.
+            # La granularité, elle, ne change pas avec le fuseau : tous les
+            # décalages mesurés sont des heures entières.
+            moment = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+            return f"{base}_bucket_{moment.strftime(_INTRADAY_BUCKET_STAMP)}"
         # `_session_` est écrit en clair plutôt qu'accolé : la date se repère
         # dans la clé sans la connaître, et aucune `period` de requête ne peut
         # produire la même chaîne par accident.

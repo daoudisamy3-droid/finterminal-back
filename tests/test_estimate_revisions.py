@@ -24,7 +24,22 @@ import pytest
 
 from app.services import estimate_revisions as rev
 
-TODAY = date.today()
+# Jour GELÉ. Les lignes du snapshot sont bâties relativement à lui, et
+# l'horloge de la route est figée dessus par `_frozen_clock` : le test ne lit
+# donc plus l'horloge du tout. Avant, `date.today()` était lu à la COLLECTE et
+# la route relisait la sienne à la REQUÊTE — troisième exemplaire de la famille
+# de #168 et #169, resté INERTE parce que ses lignes sont à 26 jours de leurs
+# bornes, et une marge n'est pas une garde.
+CLOCK_DAY = date(2026, 9, 16)
+TODAY = CLOCK_DAY
+
+
+@pytest.fixture(autouse=True)
+def _frozen_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fige l'UNIQUE horloge de `app/routes/estimate_revisions.py`."""
+    from app.routes import estimate_revisions as rev_routes
+
+    monkeypatch.setattr(rev_routes, "today_local", lambda: CLOCK_DAY)
 
 
 def _row(source: str, symbol: str, period_end: str, day: date, **values: Any) -> dict[str, Any]:

@@ -38,6 +38,30 @@ from app.services.estimate_revisions import (
 
 logger = logging.getLogger(__name__)
 
+
+def today_local() -> date:
+    """Jour de référence de la fenêtre de `/estimate-revisions`. UNE fonction.
+
+    Troisième module du dépôt à porter son horloge dans une fonction, après
+    `analysts.now_utc` (back #168) et `macro.today_local` (back #169), et pour la
+    même raison : `since` se compte depuis ce jour, et un test qui bâtit ses
+    lignes à la COLLECTE les jugeait contre un `date.today()` relu à la REQUÊTE.
+
+    Ce troisième exemplaire était INERTE, et la marge a été mesurée avant d'être
+    corrigée : il fallait reculer les lignes de **26 jours** pour le faire
+    rougir, parce qu'elles sont aux décalages 0, 1, 2 et 40 jours quand les
+    bornes servies sont à 29 et 59 — le COMPTE ne pouvait pas témoigner de la
+    borne, exactement le trou de panel qui avait rendu la mutation de #168
+    verte. Un défaut qu'aucun panel ne voit n'est pas corrigé : il attend un
+    panel. Une ligne ajoutée près de la borne l'aurait armé sans prévenir.
+
+    Reste LOCALE, comme l'était `date.today()` : zéro changement de ce qui est
+    servi. Que l'âge d'une donnée doive se compter en UTC est une autre
+    question, mesurée pour `freshness` dans `app/routes/health.py`, et elle
+    n'est pas tranchée ici.
+    """
+    return date.today()
+
 router = APIRouter(prefix="/api/v1/ticker", tags=["analysts"])
 
 
@@ -108,7 +132,7 @@ async def get_estimate_revisions(
     périmètre répond vide, avec sa raison.
     """
     symbol_u = symbol.upper()
-    since = date.today() - timedelta(days=days - 1)
+    since = today_local() - timedelta(days=days - 1)
     symbols = candidate_symbols(symbol_u)
 
     async def _fetch() -> dict[str, Any]:

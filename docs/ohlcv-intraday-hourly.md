@@ -379,6 +379,36 @@ dans le code (M5.a) : namespace `intraday_{interval}`, clé `fmp:INTRADAY_1HOUR:
 jusqu'à 300 s dans le seau suivant, et c'est l'avant-dernière barre qui est
 servie comme dernière. Il n'est pas corrigé par ce lot : il ne sert rien.
 
+### Ce que ce lot NE ferme PAS : la DONNÉE reste périmée, seule sa DÉCLARATION est corrigée
+
+**À lire avant de croire le lot complet.** Le correctif porte sur le *verdict* —
+plus aucune barre n'est déclarée finale en portant un chiffre non final. Il ne
+porte pas sur la *fraîcheur* : sur une place dont les seaux ne se ferment pas sur
+la grille de rotation de la clé, la donnée servie peut avoir **jusqu'à 30 minutes
+de retard** sur New York, et le payload dit alors « en cours » plutôt que de
+servir un chiffre faux. L'excès de déclaration est borné par la durée du seau
+**plus** la période de rotation : au pire **90 min en `1h` et 270 min en `4h` sur
+New York**, contre 60 et 240 sur une place qui ouvre à l'heure pleine.
+
+**L'option évidente a été mesurée et ÉCARTÉE, et c'est l'arbitrage qui compte :**
+faire tourner la clé à la **demi-heure** ramène l'exposition à **zéro** sur New
+York — et fait passer la série de **7 à 14 fetchs par séance** et par symbole,
+pour une donnée dont le consommateur sait déjà, par le payload, qu'elle peut être
+en cours. Doubler le trafic sortant vers la source pour supprimer un excès de
+prudence déjà nommé n'a pas été jugé rentable.
+
+**Et une grille plus fine ne fermerait pas le défaut de toute façon** : elle
+resterait une grille, et elle ne peut pas coïncider avec une heure d'ouverture
+qu'on ne connaît pas **avant** de consulter le cache — une place ouvrant à `:15`
+la raterait encore. Fermer réellement l'écart demanderait de faire entrer
+l'ouverture de la place dans la clé, donc une seconde lecture (le fuseau, déjà
+caché 7 jours) **avant** le cache de la série : chantier à part, non mesuré, et
+qui ne se décide pas sans chiffrer ce qu'il coûte au premier appel par symbole.
+
+C'est écrit ici parce que `CLAUDE.md` n'est pas versionné et qu'un docstring se
+lit en ouvrant le module : **un résidu connu doit être dans le document de
+décision**, sinon il n'existe que pour qui a déjà lu le code.
+
 ---
 
 ## 4. Les bornes, en octets, et un fait contre-intuitif

@@ -48,7 +48,18 @@ concurrency:
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    # ÉPINGLÉE, et pas `ubuntu-latest`. Le journal du runner annonce, daté :
+    # « The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19,
+    # 2026 ». Cette suite dépend de la mémoire de la machine — c'est la raison
+    # d'être du fichier, lire l'en-tête — et une image qui change sous elle
+    # ferait rougir la CI sans qu'aucun commit ait bougé, soit exactement le
+    # rouge qui apprend à ignorer le rouge. Une bascule se CHOISIT, se mesure
+    # sur une PR, et ne se subit pas un lundi matin.
+    #
+    # À REVOIR quand Ubuntu 26 aura été essayé sur une PR dédiée, ou au plus
+    # tard quand GitHub annoncera la fin de `ubuntu-24.04` : une épingle qu'on
+    # oublie devient à son tour une panne annoncée.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
 
     services:

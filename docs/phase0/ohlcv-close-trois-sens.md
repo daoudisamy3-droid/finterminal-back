@@ -193,6 +193,16 @@ sondée. **C'est le constat ci-dessus qui porte la réserve, pas le
 nom** — et c'est précisément la faute de M6.e, qui avait mis sa
 conclusion dans une phrase générale et sa réserve en bas de page.
 
+**Le COÛT en octets, mesuré avant qu'on le demande.** La raison
+servie s'allonge pour dire les deux axes, et le payload horaire est la
+famille qui frôle le plus le plafond MCP — mesuré à **189 263 o =
+92,41 %** des 200 Ko sur AIXA.DE au lot horaire, soit **15 537 o de
+marge**. Le bloc `adjustment_rule` complet pèse **804 o** sur `1h` et
+`4h` (359 o sur `1day`, 724 o sur la jambe TwelveData, 499 o sur
+`source: "none"`), et il apparaît **une fois par réponse, pas par
+barre** : il consomme donc **5,2 % de la marge**. Le poste à surveiller
+reste `partial_candles` (1 755-1 900 o), pas celui-ci.
+
 Un troisième fait, gratuit et utile : le rapport **exactement 1,0000
 sur 426 séances** de CRWD dit que sur New York la dernière barre
 horaire EST la clôture quotidienne. M6.c mesurait 0,1030 % d'écart sur

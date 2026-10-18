@@ -1094,6 +1094,35 @@ def register(server: FastMCP) -> None:
         et la raison du refus d'alors était bonne : la règle n'y avait pas
         encore été mesurée. Elle l'est.
 
+        CE QUE `Close` CONTIENT DÉPEND DU TIMEFRAME, et les CINQ granularités
+        portent désormais le bloc `adjustment_rule` qui le DIT. Trois règles,
+        trois noms servis :
+
+            1day, 1week, 1month   source_adj_close — ou
+                                  rebuilt_from_close_and_dividends sur une
+                                  ligne cotée en sous-unité (pence, cents,
+                                  agorot), où la source est fausse d'un
+                                  facteur 100
+            1hour, 4hour          unadjusted_close
+
+        `minor_unit_applies` dit si cette exception de devise porte sur la
+        granularité demandée, et `applied` n'est servi QUE sur l'intraday :
+        c'est le seul cas où la règle ne dépend PAS de la devise de cotation,
+        laquelle est absente de la réponse servie. Sur les trois autres, la
+        deviner serait inventer un champ.
+
+        CES TROIS SÉRIES NE SONT PAS ALIGNÉES, et c'est un REFUS MESURÉ, pas un
+        oubli. Aligner sur le prix brut déplacerait 488 des 501 points servis
+        sur MPWR, 474 sur 487 sur 6525.T et 476 sur 508 sur BHP.AX, d'une
+        médiane de 0,6666 %, 0,7014 % et 3,9597 % et jusqu'à 7,9267 % sur le
+        point le plus ancien — dans le sens qui RETIRE le dividende d'une
+        performance. Et le défaut est INVISIBLE là où on le vérifie : les deux
+        séries sont identiques au bit près sur les 13 dernières séances de MPWR
+        et de 6525.T, et les 32 dernières de BHP.AX. Tout contrôle de cette
+        famille doit donc porter sur des bougies ANCIENNES. Mesures :
+        docs/phase0/ohlcv-close-trois-sens.md, décision :
+        docs/ohlcv-close-trois-sens.md.
+
         PIÈGE CONNU, aujourd'hui dormant : sur le chemin FMP, `period` est
         IGNORÉ — mesuré le 2026-08-20, AAPL rendait 206 099 octets pour `1y`
         comme pour `max`. FMP ne sert plus cette famille depuis, donc le

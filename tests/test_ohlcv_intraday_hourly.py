@@ -1300,8 +1300,16 @@ def test_both_legs_down_keeps_the_200_and_the_EMPTY_contract(timeframe: str):
         "symbol": "ZZZZ",
         "family": "ohlcv",
         "partial_candles": body["partial_candles"],
+        # Ajouté par le lot « `Close` porte trois sens », sur le modèle exact de
+        # `partial_candles` : un bloc DESCRIPTIF entre dans le contrat vide, le
+        # contrat d'ERREUR restant 200 + `data: []` + `source: "none"`.
+        "adjustment_rule": body["adjustment_rule"],
     }
     assert body["partial_candles"]["first_unavailable_reason"] == "serie_vide"
+    # Aucune série n'a été servie, donc AUCUNE règle ne s'y applique — et le
+    # bloc le dit au lieu d'affirmer celle de la jambe de tête.
+    assert body["adjustment_rule"]["applied"] is None
+    assert "aucune source" in body["adjustment_rule"]["applied_unavailable_reason"]
 
 
 def test_the_intraday_timeframes_are_NOT_declared_in_ROUTING_POLICY():

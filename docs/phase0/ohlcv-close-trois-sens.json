@@ -1,0 +1,230 @@
+{
+  "period": "2y",
+  "regles": {
+    "rebuilt_intervals": [
+      "1d",
+      "1mo",
+      "1wk"
+    ],
+    "rows": [
+      {
+        "timeframe": "1day",
+        "interval": "1d",
+        "minor_unit_applies": true,
+        "applied": null
+      },
+      {
+        "timeframe": "1hour",
+        "interval": "1h",
+        "minor_unit_applies": false,
+        "applied": "dividend_unadjusted_close"
+      },
+      {
+        "timeframe": "1month",
+        "interval": "1mo",
+        "minor_unit_applies": true,
+        "applied": null
+      },
+      {
+        "timeframe": "1week",
+        "interval": "1wk",
+        "minor_unit_applies": true,
+        "applied": null
+      },
+      {
+        "timeframe": "4hour",
+        "interval": "4h",
+        "minor_unit_applies": false,
+        "applied": "dividend_unadjusted_close"
+      }
+    ]
+  },
+  "ecart": {
+    "rows": [
+      {
+        "symbol": "MPWR",
+        "currency": "USD",
+        "sessions": 501,
+        "moved_points": 488,
+        "median_pct": 0.6665601404904444,
+        "p95_pct": 1.5220316927974722,
+        "max_pct": 1.5220531522497722,
+        "oldest_pct": -1.5220398118894274
+      },
+      {
+        "symbol": "6525.T",
+        "currency": "JPY",
+        "sessions": 487,
+        "moved_points": 474,
+        "median_pct": 0.7013971621456501,
+        "p95_pct": 1.798719447981975,
+        "max_pct": 1.7987291761752624,
+        "oldest_pct": -1.7987131400290215
+      },
+      {
+        "symbol": "BHP.AX",
+        "currency": "AUD",
+        "sessions": 508,
+        "moved_points": 476,
+        "median_pct": 3.9596541305175994,
+        "p95_pct": 7.926694657403252,
+        "max_pct": 7.9267060718642774,
+        "oldest_pct": -7.926693680867375
+      }
+    ]
+  },
+  "bord": {
+    "gradient": [
+      {
+        "symbol": "MPWR",
+        "medians": {
+          "5": 0.0,
+          "21": 0.0,
+          "63": 0.14749051859108667,
+          "252": 0.29961962615157656,
+          "501": 0.6665601404904444
+        }
+      },
+      {
+        "symbol": "6525.T",
+        "medians": {
+          "5": 0.0,
+          "21": 0.0,
+          "63": 0.3490021468629513,
+          "252": 0.3490071168088149,
+          "487": 0.7013971621456501
+        }
+      },
+      {
+        "symbol": "BHP.AX",
+        "medians": {
+          "5": 0.0,
+          "21": 0.0,
+          "63": 0.0,
+          "252": 2.134396669212866,
+          "508": 3.9596541305175994
+        }
+      }
+    ],
+    "right_edge": [
+      {
+        "symbol": "MPWR",
+        "first_session": "2024-10-17",
+        "last_session": "2026-10-16",
+        "last_differing_session": "2026-09-29",
+        "identical_trailing_sessions": 13
+      },
+      {
+        "symbol": "6525.T",
+        "first_session": "2024-10-16",
+        "last_session": "2026-10-16",
+        "last_differing_session": "2026-09-28",
+        "identical_trailing_sessions": 13
+      },
+      {
+        "symbol": "BHP.AX",
+        "first_session": "2024-10-16",
+        "last_session": "2026-10-16",
+        "last_differing_session": "2026-09-02",
+        "identical_trailing_sessions": 32
+      }
+    ]
+  },
+  "splits": {
+    "candidates_probed": 14,
+    "retained": [
+      {
+        "symbol": "CRWD",
+        "place": "New York",
+        "split_date": "2026-07-02",
+        "split_ratio": 4.0,
+        "hourly_sessions_before_split": 655,
+        "hourly_jump_at_split": 0.997353761795386,
+        "hourly_over_daily_before_split_median": 1.0,
+        "hourly_sessions_compared": 426,
+        "auto_adjust_moved_sessions": 0,
+        "auto_adjust_sessions_compared": 730
+      },
+      {
+        "symbol": "ANET",
+        "place": "New York",
+        "split_date": "2024-12-04",
+        "split_ratio": 4.0,
+        "hourly_sessions_before_split": 262,
+        "hourly_jump_at_split": 0.9822444758690554,
+        "hourly_over_daily_before_split_median": 0.9999268500881483,
+        "hourly_sessions_compared": 33,
+        "auto_adjust_moved_sessions": 0,
+        "auto_adjust_sessions_compared": 730
+      }
+    ],
+    "rejected": [
+      {
+        "symbol": "NVDA",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "SMCI",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "MSTR",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "AVGO",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "LRCX",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "7203.T",
+        "place": "Tokyo",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "9432.T",
+        "place": "Tokyo",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "6525.T",
+        "place": "Tokyo",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "AIXA.DE",
+        "place": "Francfort",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "RIO.L",
+        "place": "Londres",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "BHP.AX",
+        "place": "Sydney",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "MPWR",
+        "place": "New York",
+        "motif": "aucun split"
+      }
+    ],
+    "hourly_over_daily_medians": [
+      1.0,
+      0.9999268500881483
+    ],
+    "auto_adjust_moved_sessions_total": 0,
+    "verdict": "split_adjusted"
+  }
+}

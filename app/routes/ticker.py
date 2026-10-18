@@ -477,7 +477,9 @@ async def get_ohlcv(
                 interval,
                 window_start=relative_window_start(period),
             ),
-            "adjustment_rule": adjustment_rule_block(),
+            # Cette branche est yfinance-SEUL, sans repli : la source est donc
+            # connue sans la lire, et c'est celle dont la règle est mesurée.
+            "adjustment_rule": adjustment_rule_block(interval, "yfinance"),
         }
 
     if timeframe == "1day":
@@ -521,6 +523,18 @@ async def get_ohlcv(
             "partial_candles": partial_candles(
                 reponse.get("data") or [], "1d", window_start=None
             ),
+            # Ce timeframe est le DÉFAUT de la route, et c'est ici que
+            # l'absence du bloc coûtait le plus : le front ne demande jamais
+            # autre chose (`useTickerOHLCV` n'envoie aucun `timeframe`), donc
+            # 100 % de ce qu'il affiche sort de cette branche. Le bloc y est
+            # JUSTE depuis toujours — il manquait, il ne mentait pas.
+            # LA SOURCE EST LE SECOND AXE, et elle est passée. Cette branche a
+            # TROIS jambes, et elles ne servent pas la même grandeur :
+            # TwelveData sert les splits sans les dividendes (mesuré), et
+            # l'ajustement de FMP n'a jamais été mesuré. Affirmer la règle de
+            # yfinance parce que le timeframe vaut `1day` serait un mensonge
+            # sur le chemin dégradé.
+            "adjustment_rule": adjustment_rule_block("1d", reponse.get("source")),
         }
 
     # --- `1hour` / `4hour` : chaîne ORDONNÉE yfinance puis FMP ----------------
@@ -579,6 +593,13 @@ async def get_ohlcv(
         "partial_candles": partial_candles(
             reponse.get("data") or [], interval, window_start=None
         ),
+        # La granularité où servir le bloc hebdomadaire TEL QUEL aurait
+        # remplacé une absence par un MENSONGE : il affirme l'`Adj Close` de la
+        # source et son exception sous-unité, quand la série horaire ne porte
+        # aucun ajustement de DIVIDENDE, pour aucune devise — elle porte en
+        # revanche celui des SPLITS, mesuré. `adjustment_rule_block` le dérive
+        # de `REBUILT_INTERVALS` et sert `dividend_unadjusted_close`.
+        "adjustment_rule": adjustment_rule_block(interval, reponse.get("source")),
     }
 
 

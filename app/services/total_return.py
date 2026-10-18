@@ -29,6 +29,23 @@ jour de split sans coupon (AAPL, GSK.L, ULVR.L, NPN.JO).
   du symbole : `.L` porte aussi des lignes en GBP (VUSA.L) et en USD
   (ISDW.L), que la source ajuste juste.
 
+**Et une TROISIÈME règle, qui n'est pas une exception de DEVISE mais de
+GRANULARITÉ.** Sur un intervalle hors `REBUILT_INTERVALS` — l'intraday horaire
+et 4 h — la source n'ajuste AUCUN DIVIDENDE, pour aucune devise
+(`UNADJUSTED_RULE`), et `auto_adjust` y est sans effet (0 clôture déplacée sur
+6 538 barres de RIO.L). Les trois règles portent trois noms distincts, et
+`adjustment_rule_block` sert celle qui s'applique réellement plutôt que
+d'affirmer la seule règle de la devise.
+
+**Le nom de cette troisième règle nomme le DIVIDENDE et pas le split, et les
+deux axes ont été mesurés séparément.** La série horaire EST ajustée des
+splits : rapport de 1,0000 à la série quotidienne sur les 426 séances qui
+précèdent le 4:1 de CRWD, 0,9999 sur ANET, et aucun saut au passage (M4). Un
+nom qui aurait dit « non ajusté » tout court aurait donc affirmé le contraire
+de la mesure sur cet axe, dans le champ même qui existe pour l'empêcher.
+Mesures : `docs/phase0/ohlcv-close-trois-sens.md`, décision :
+`docs/ohlcv-close-trois-sens.md`.
+
 `risk_metrics` reconstruit, lui, sur TOUTES les lignes (PR #102) : il ne lit
 jamais `Adj Close`, et la reconstruction recoupe la source à 4e-6 là où
 celle-ci est juste. Les deux usages partagent la même fonction de facteurs.
@@ -41,8 +58,26 @@ from collections.abc import Mapping, Sequence
 from datetime import date, datetime
 from typing import Any
 
+from app.services.ohlcv_intervals import REBUILT_INTERVALS
+
 TOTAL_RETURN_RULE = "rebuilt_from_close_and_dividends"
 SOURCE_ADJUSTED_RULE = "source_adj_close"
+
+#: Troisième règle, et ce n'est PAS un défaut de la source : la série sort
+#: d'elle sans aucun ajustement de dividende. C'est ce qu'elle SERT en
+#: intraday, où `auto_adjust` est sans effet — mesuré sur RIO.L, cotée en GBp,
+#: 6 538 barres horaires dont 6 portent un dividende, **0 clôture déplacée**,
+#: écart maximal 0,000000 % (`docs/phase0/ohlcv-intraday-hourly.md` M6.a). Il
+#: n'y a donc aucun facteur 100 à corriger là : il n'y a aucun ajustement DE
+#: DIVIDENDE.
+#:
+#: **Le nom porte `dividend_` parce que l'autre axe a été mesuré, et qu'il
+#: répond l'inverse.** La série horaire est ajustée des SPLITS (M4 : rapport
+#: 1,0000 à la quotidienne sur les 426 séances précédant le 4:1 de CRWD,
+#: 0,9999 sur ANET, aucun saut au passage). Un nom qui aurait prétendu à
+#: l'absence d'ajustement en général aurait été faux sur cet axe — et un NOM
+#: servi est une affirmation, exactement comme un chiffre servi.
+UNADJUSTED_RULE = "dividend_unadjusted_close"
 
 # Sous-unités monétaires servies par Yahoo comme devise de cotation. `GBX` est
 # le code ISO-like que d'autres fournisseurs emploient pour le penny ; Yahoo
@@ -91,9 +126,48 @@ def adjustment_rule(currency: str | None) -> str:
     return TOTAL_RETURN_RULE if is_minor_unit_currency(currency) else SOURCE_ADJUSTED_RULE
 
 
-def adjustment_rule_block() -> dict[str, Any]:
-    """Bloc de payload qui dit comment la série « dividendes réinvestis » est bâtie."""
-    return {
+def adjustment_rule_block(
+    interval: str | None = None, source: str | None = None
+) -> dict[str, Any]:
+    """Bloc de payload qui dit comment la série « dividendes réinvestis » est bâtie.
+
+    **Sans `interval`, la sortie est celle d'avant, au bit près.** C'est le
+    contrat des trois appelants déjà en place — `/ticker/{s}/volatility`,
+    `/portfolio/risk` et `/ticker/{s}/volatility-cones` — qui l'étalent par
+    `**splat` dans leur propre bloc après y avoir posé `applied` eux-mêmes. Un
+    `applied` surgissant ici écraserait le leur, et ce lot ne touche pas leurs
+    payloads.
+
+    **Avec `interval`, le bloc dit si l'exception sous-unité PORTE sur cette
+    granularité**, et elle ne porte que sur les intervalles reconstruits. La
+    table consultée est `REBUILT_INTERVALS`, celle que
+    `yfinance_service.get_history` lit déjà pour décider : deux tables du même
+    fait divergeraient au premier ajout, exactement le piège que ce module
+    nomme pour `MINOR_UNIT_PARENT`.
+
+    Hors de ces intervalles, la règle ne dépend plus de la devise — la source
+    n'ajuste rien — donc `applied` est servi, et c'est le SEUL cas où le bloc
+    affirme une règle unique. Sur un intervalle reconstruit, `applied` est
+    ABSENT à dessein : la règle y dépend de la devise de cotation, qui n'est
+    pas dans la réponse servie, et la deviner serait inventer un champ.
+
+    **`source` est un SECOND axe, et l'ignorer ferait MENTIR ce bloc.** Toute
+    la règle ci-dessus est mesurée sur la jambe yfinance, qui est en tête de la
+    famille (`_US_ROUTING["ohlcv"] = ["yfinance", "fmp", "twelvedata"]`). Les
+    replis ne servent pas la même grandeur : `normalize.py` a MESURÉ le
+    2026-09-18 que TwelveData sert une série ajustée des **splits** et **pas
+    des dividendes**, et l'ajustement de la jambe FMP n'a **jamais** été
+    mesuré. Servir `source_adj_close` parce que le timeframe est `1day`, quand
+    c'est TwelveData qui a répondu, remplacerait une absence par une
+    affirmation fausse — exactement le défaut que ce bloc existe pour fermer.
+
+    Donc : hors jambe yfinance, `applied` vaut `None` et
+    `applied_unavailable_reason` dit ce qui est su et ce qui ne l'est pas. Le
+    vocabulaire de règle n'est PAS étendu pour l'occasion — nommer la série de
+    TwelveData demanderait d'arbitrer un quatrième nom de règle, ce que ce lot
+    ne fait pas et ce que `docs/ohlcv-close-trois-sens.md` laisse ouvert.
+    """
+    bloc: dict[str, Any] = {
         "default": SOURCE_ADJUSTED_RULE,
         "minor_unit_currencies": sorted(MINOR_UNIT_CURRENCIES),
         "minor_unit_rule": TOTAL_RETURN_RULE,
@@ -103,6 +177,51 @@ def adjustment_rule_block() -> dict[str, Any]:
             "facteur 100 fois trop petit"
         ),
     }
+    if interval is None:
+        return bloc
+
+    ajuste = interval in REBUILT_INTERVALS
+    # `None` vaut yfinance : c'est la jambe de tête de la famille, et la seule
+    # dont la règle soit mesurée. Un appelant qui ne sait pas quelle source a
+    # répondu n'est pas un appelant servi par une autre.
+    mesuree = source in (None, "yfinance")
+    bloc["interval"] = interval
+    bloc["minor_unit_applies"] = ajuste and mesuree
+
+    if mesuree:
+        if not ajuste:
+            bloc["applied"] = UNADJUSTED_RULE
+            bloc["applied_reason"] = (
+                "`auto_adjust` est SANS EFFET à cette granularité — mesuré sur "
+                "RIO.L, 6 538 barres dont 6 portent un dividende, 0 clôture "
+                "déplacée — donc aucun ajustement de DIVIDENDE n'a lieu, pour "
+                "aucune devise. La série est en revanche ajustée des SPLITS "
+                "(rapport 1,0000 à la série quotidienne sur les 426 séances "
+                "précédant le 4:1 de CRWD) : ne pas l'en corriger une seconde "
+                "fois"
+            )
+        return bloc
+
+    bloc["applied"] = None
+    if source == "twelvedata":
+        bloc["applied_unavailable_reason"] = (
+            "cette source sert une série ajustée des SPLITS et PAS des "
+            "dividendes (mesuré le 2026-09-18, et elle n'expose aucun "
+            "paramètre d'ajustement sur le plan gratuit) : ce n'est donc ni la "
+            f"règle `{SOURCE_ADJUSTED_RULE}` ni `{UNADJUSTED_RULE}`, et nommer "
+            "sa série demanderait d'arbitrer un quatrième nom de règle"
+        )
+    elif source == "none":
+        bloc["applied_unavailable_reason"] = (
+            "aucune source n'a répondu : il n'y a pas de série, donc pas de "
+            "règle qui s'y applique"
+        )
+    else:
+        bloc["applied_unavailable_reason"] = (
+            f"l'ajustement de la jambe `{source}` n'a jamais été mesuré ; "
+            "l'affirmer d'après le timeframe servirait une règle supposée"
+        )
+    return bloc
 
 
 def _row_day(row: Mapping[str, Any]) -> date | None:

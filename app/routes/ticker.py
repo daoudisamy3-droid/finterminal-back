@@ -596,8 +596,9 @@ async def get_ohlcv(
         # La granularité où servir le bloc hebdomadaire TEL QUEL aurait
         # remplacé une absence par un MENSONGE : il affirme l'`Adj Close` de la
         # source et son exception sous-unité, quand la série horaire ne porte
-        # aucun ajustement, pour aucune devise. `adjustment_rule_block` le
-        # dérive de `REBUILT_INTERVALS` et sert `unadjusted_close`.
+        # aucun ajustement de DIVIDENDE, pour aucune devise — elle porte en
+        # revanche celui des SPLITS, mesuré. `adjustment_rule_block` le dérive
+        # de `REBUILT_INTERVALS` et sert `dividend_unadjusted_close`.
         "adjustment_rule": adjustment_rule_block(interval, reponse.get("source")),
     }
 

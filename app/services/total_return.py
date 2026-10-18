@@ -31,12 +31,19 @@ jour de split sans coupon (AAPL, GSK.L, ULVR.L, NPN.JO).
 
 **Et une TROISIÈME règle, qui n'est pas une exception de DEVISE mais de
 GRANULARITÉ.** Sur un intervalle hors `REBUILT_INTERVALS` — l'intraday horaire
-et 4 h — la source ne sert AUCUN ajustement, pour aucune devise : la série y
-est le cours BRUT (`UNADJUSTED_RULE`), et `auto_adjust` y est sans effet (0
-clôture déplacée sur 6 538 barres de RIO.L). Les trois règles portent trois
-noms distincts, et `adjustment_rule_block` sert celle qui s'applique
-réellement plutôt que d'affirmer la seule règle de la devise. Mesures :
-`docs/phase0/ohlcv-close-trois-sens.md`, décision :
+et 4 h — la source n'ajuste AUCUN DIVIDENDE, pour aucune devise
+(`UNADJUSTED_RULE`), et `auto_adjust` y est sans effet (0 clôture déplacée sur
+6 538 barres de RIO.L). Les trois règles portent trois noms distincts, et
+`adjustment_rule_block` sert celle qui s'applique réellement plutôt que
+d'affirmer la seule règle de la devise.
+
+**Le nom de cette troisième règle nomme le DIVIDENDE et pas le split, et les
+deux axes ont été mesurés séparément.** La série horaire EST ajustée des
+splits : rapport de 1,0000 à la série quotidienne sur les 426 séances qui
+précèdent le 4:1 de CRWD, 0,9999 sur ANET, et aucun saut au passage (M4). Un
+nom qui aurait dit « non ajusté » tout court aurait donc affirmé le contraire
+de la mesure sur cet axe, dans le champ même qui existe pour l'empêcher.
+Mesures : `docs/phase0/ohlcv-close-trois-sens.md`, décision :
 `docs/ohlcv-close-trois-sens.md`.
 
 `risk_metrics` reconstruit, lui, sur TOUTES les lignes (PR #102) : il ne lit
@@ -61,8 +68,16 @@ SOURCE_ADJUSTED_RULE = "source_adj_close"
 #: intraday, où `auto_adjust` est sans effet — mesuré sur RIO.L, cotée en GBp,
 #: 6 538 barres horaires dont 6 portent un dividende, **0 clôture déplacée**,
 #: écart maximal 0,000000 % (`docs/phase0/ohlcv-intraday-hourly.md` M6.a). Il
-#: n'y a donc aucun facteur 100 à corriger là : il n'y a aucun ajustement.
-UNADJUSTED_RULE = "unadjusted_close"
+#: n'y a donc aucun facteur 100 à corriger là : il n'y a aucun ajustement DE
+#: DIVIDENDE.
+#:
+#: **Le nom porte `dividend_` parce que l'autre axe a été mesuré, et qu'il
+#: répond l'inverse.** La série horaire est ajustée des SPLITS (M4 : rapport
+#: 1,0000 à la quotidienne sur les 426 séances précédant le 4:1 de CRWD,
+#: 0,9999 sur ANET, aucun saut au passage). Un nom qui aurait prétendu à
+#: l'absence d'ajustement en général aurait été faux sur cet axe — et un NOM
+#: servi est une affirmation, exactement comme un chiffre servi.
+UNADJUSTED_RULE = "dividend_unadjusted_close"
 
 # Sous-unités monétaires servies par Yahoo comme devise de cotation. `GBX` est
 # le code ISO-like que d'autres fournisseurs emploient pour le penny ; Yahoo
@@ -179,8 +194,11 @@ def adjustment_rule_block(
             bloc["applied_reason"] = (
                 "`auto_adjust` est SANS EFFET à cette granularité — mesuré sur "
                 "RIO.L, 6 538 barres dont 6 portent un dividende, 0 clôture "
-                "déplacée — donc la série est le cours BRUT et aucun ajustement "
-                "de dividende n'a lieu, pour aucune devise"
+                "déplacée — donc aucun ajustement de DIVIDENDE n'a lieu, pour "
+                "aucune devise. La série est en revanche ajustée des SPLITS "
+                "(rapport 1,0000 à la série quotidienne sur les 426 séances "
+                "précédant le 4:1 de CRWD) : ne pas l'en corriger une seconde "
+                "fois"
             )
         return bloc
 

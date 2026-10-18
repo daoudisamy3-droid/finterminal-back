@@ -8,8 +8,13 @@ Sonde : `scripts/measure_ohlcv_close_meanings.py`, rejouable sous-mesure par
 sous-mesure.
 
 ```
-python -m scripts.measure_ohlcv_close_meanings all --out <f> [--json <f>] [--cache-dir <d>]
+python -m scripts.measure_ohlcv_close_meanings all    --out <f> [--json <f>] [--cache-dir <d>]
+python -m scripts.measure_ohlcv_close_meanings splits --out <f> [--json <f>] [--cache-dir <d>]
 ```
+
+**Les sections `M4.a`, `M6.a`, `M6.c` et `M6.e` citées dans ce document
+appartiennent à `docs/phase0/ohlcv-intraday-hourly.md`**, le document du lot
+horaire, et non à celui-ci. Les sections de celui-ci sont M1 à M4.
 
 Mesuré le **2026-10-18**, sur `main@e3b2e71`.
 
@@ -64,10 +69,10 @@ reconstruire. Deux tables du même fait divergeraient au premier ajout.
 | `timeframe` | intervalle | règle servie | `minor_unit_applies` | `applied` |
 |---|---|---|---|---|
 | `1day` | `1d` | `source_adj_close / rebuilt_from_close_and_dividends` | oui | — (dépend de la devise) |
-| `1hour` | `1h` | `unadjusted_close` | NON | `unadjusted_close` |
+| `1hour` | `1h` | `dividend_unadjusted_close` | NON | `dividend_unadjusted_close` |
 | `1month` | `1mo` | `source_adj_close / rebuilt_from_close_and_dividends` | oui | — (dépend de la devise) |
 | `1week` | `1wk` | `source_adj_close / rebuilt_from_close_and_dividends` | oui | — (dépend de la devise) |
-| `4hour` | `4h` | `unadjusted_close` | NON | `unadjusted_close` |
+| `4hour` | `4h` | `dividend_unadjusted_close` | NON | `dividend_unadjusted_close` |
 
 **`applied` n'est servi QUE sur l'intraday**, et c'est la seule
 affirmation de règle unique du bloc : ailleurs la règle dépend de la
@@ -75,7 +80,7 @@ devise de cotation, absente de la réponse servie. La deviner serait
 inventer un champ.
 
 Les trois noms de règle sont DISTINCTS : `source_adj_close`,
-`rebuilt_from_close_and_dividends`, `unadjusted_close`.
+`rebuilt_from_close_and_dividends`, `dividend_unadjusted_close`.
 
 ### M2 L'écart entre la série SERVIE et le prix COTÉ
 
@@ -125,3 +130,72 @@ ANCIENNES.** Un contrôle sur les dernières séances conclut à tort que
 les deux granularités concordent, et l'écart grossit à mesure qu'on
 remonte — c'est le même mode de panne qu'une bougie partielle qui ne
 se voit pas sur le dernier point.
+
+### M4 Le SPLIT est-il ajusté en horaire ? Le NOM disait plus que la mesure
+
+Le troisième nom de règle nommait l'absence d'ajustement de
+**DIVIDENDE**, mesurée en M6.a du document horaire (6 538 barres de
+RIO.L, 6 portant un dividende, **0 clôture déplacée**). Le **split**
+est un AUTRE mécanisme, et ce nom ne disait rien de lui. **Un nom
+servi est une affirmation, exactement comme un chiffre servi** — donc
+on le mesure au lieu de le choisir par prudence.
+
+La sonde **cherche** son panel : elle lit la colonne `Stock Splits` de
+la série quotidienne de chaque candidat et ne retient que les lignes
+qui portent un split DANS la fenêtre horaire, avec au moins 5 séances
+cotées de chaque côté. **14 candidats sondés sur quatre places,
+2 retenus.**
+
+| ligne | place | split | ratio | continuité au split | horaire / quotidien AVANT le split | `auto_adjust` |
+|---|---|---|---:|---:|---:|---|
+| CRWD | New York | 2026-07-02 | 4,0000 | 0,9974 | **1,0000** (426 séances) | 0/730 déplacées |
+| ANET | New York | 2024-12-04 | 4,0000 | 0,9822 | **0,9999** (33 séances) | 0/730 déplacées |
+
+Trois contrôles indépendants, et ils concordent :
+
+1. **La série ne saute pas au passage du split.** Un 4:1 non ajusté
+   ferait un rapport de 4 entre la dernière barre d'avant et la
+   première d'après ; on mesure **0,9974** et **0,9822**, soit le
+   mouvement de cours réel d'une nuit.
+2. **LE DÉCISIF — le recoupement avec la série QUOTIDIENNE**, qui est
+   ajustée des splits. Sur les séances ANTÉRIEURES au split, le
+   rapport vaut **exactement 1,0000 sur les 426 séances de CRWD** et
+   0,9999 sur les 33 d'ANET : l'horaire est servi dans la base
+   d'AUJOURD'HUI, comme le quotidien. Le bruit de fond de ce contrôle
+   est connu et vaut ~0,1 % (M6.c du document horaire : la dernière
+   barre horaire n'est pas la clôture), soit trois ordres de grandeur
+   sous le facteur 4 qu'un split non ajusté ferait apparaître.
+3. **`auto_adjust` ne déplace rien** : **0 séance sur 730**, sur les
+   deux lignes. L'ajustement de split ne vient donc PAS de ce
+   paramètre — il est déjà dans la série que Yahoo sert. C'est M6.a
+   confirmé par un second chemin.
+
+**CONCLUSION, et elle RENOMME la règle.** La série horaire est ajustée
+des splits et pas des dividendes. `unadjusted_close` affirmait
+l'absence d'ajustement en général, donc le CONTRAIRE de la mesure sur
+l'axe des splits — dans le champ même qui existe pour empêcher ça. Le
+nom servi devient **`dividend_unadjusted_close`**. **Aucun chiffre
+servi ne change : c'est un nom.**
+
+**RÉSERVE, et c'est la leçon de M6.e appliquée à cette mesure-ci.**
+Les deux lignes retenues sont à **New York**. Le panel balayait quatre
+places, mais **douze candidats sur quatorze n'ont AUCUN split dans la
+fenêtre de deux ans** — dont toutes les lignes hors US (Tokyo,
+Francfort, Londres, Sydney). **Cette mesure n'est donc pas
+transportable hors de New York, et elle ne prétend pas l'être.**
+
+Ce qui la rend néanmoins suffisante pour renommer : le nouveau nom
+**RETIRE** une affirmation au lieu d'en ajouter une. Tout ce qu'il
+affirme encore — pas d'ajustement de dividende — est mesuré sur
+**Londres** (RIO.L, M6.a), et il ne dit plus rien des splits. Un nom
+qui en dit moins ne peut pas être démenti par une place qu'on n'a pas
+sondée. **C'est le constat ci-dessus qui porte la réserve, pas le
+nom** — et c'est précisément la faute de M6.e, qui avait mis sa
+conclusion dans une phrase générale et sa réserve en bas de page.
+
+Un troisième fait, gratuit et utile : le rapport **exactement 1,0000
+sur 426 séances** de CRWD dit que sur New York la dernière barre
+horaire EST la clôture quotidienne. M6.c mesurait 0,1030 % d'écart sur
+RIO.L (Londres), et M2 ci-dessus 0,0000 % sur BHP.AX (Sydney). **La
+variable cachée est encore la PLACE** — troisième fois que ce lot la
+rencontre, sur trois axes différents.

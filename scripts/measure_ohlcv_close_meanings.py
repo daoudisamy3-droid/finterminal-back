@@ -3,6 +3,7 @@
     python -m scripts.measure_ohlcv_close_meanings regles  --out <f> [--json <f>]
     python -m scripts.measure_ohlcv_close_meanings ecart   --out <f> [--json <f>]
     python -m scripts.measure_ohlcv_close_meanings bord    --out <f> [--json <f>]
+    python -m scripts.measure_ohlcv_close_meanings splits  --out <f> [--json <f>]
     python -m scripts.measure_ohlcv_close_meanings all     --out <f> [--json <f>]
 
 **LECTURE SEULE** côté dépôt et côté base : aucun `INSERT`, aucun `create_all`,
@@ -18,15 +19,16 @@ d'ici, et `tests/test_ohlcv_close_meanings.py` refuse tout chiffre servi qui ne
 se retrouverait pas littéralement dans le document de mesure.
 
 **LE CACHE DE SÉRIES N'EST PAS CODÉ EN DUR, et c'est un correctif de méthode.**
-`scripts/measure_ohlcv_hourly.py` fixe son `CACHE_DIR` sur le scratchpad d'une
-SESSION (`.../4936cde7-.../scratchpad`), ce qui rend sa promesse de rejouabilité
-fausse dès que la session change : le répertoire disparaît et toutes ses
-sous-mesures « sans réseau » redeviennent des sondes réseau. Ici le répertoire
-se donne par `--cache-dir` ou par `OHLCV_MEASURE_CACHE`, et le défaut est un
-sous-dossier stable du répertoire temporaire du système. Pointer l'option sur le
-cache d'un lot précédent rejoue les mêmes séries sans un seul appel.
+`scripts/measure_ohlcv_hourly.py` fixait son `CACHE_DIR` sur le scratchpad d'une
+SESSION, ce qui rendait sa promesse de rejouabilité fausse dès que la session
+change : le répertoire disparaît et toutes ses sous-mesures « sans réseau »
+redeviennent des sondes réseau. **Les DEUX sondes prennent désormais
+`--cache-dir`, à défaut `OHLCV_MEASURE_CACHE`, à défaut le même sous-dossier
+STABLE du répertoire temporaire du système** — et elles partagent déjà leur
+convention de nom de fichier (`m1h_serie_…`), donc pointer l'une sur le cache de
+l'autre rejoue les mêmes séries sans un seul appel.
 
-Les trois sous-mesures :
+Les quatre sous-mesures :
 
 `regles`  — la TABLE INTERVALLE → RÈGLE, **zéro appel réseau**. Elle ne lit pas
             une liste écrite à la main : elle dérive de `REBUILT_INTERVALS`,
@@ -49,6 +51,24 @@ Les trois sous-mesures :
             sur des fenêtres emboîtées (5, 21, 63, 252 séances, puis tout).
             C'est elle qui interdit de vérifier ce lot sur des bougies
             récentes. Réutilise les séries de `ecart`.
+
+`splits`  — LE SPLIT EST-IL AJUSTÉ EN HORAIRE ? Le troisième nom de règle ne
+            disait rien des splits, et **un nom servi est une affirmation comme
+            un chiffre servi**. La sonde CHERCHE son panel au lieu de le
+            supposer : elle lit la colonne `Stock Splits` de la série
+            quotidienne de chaque candidat, retient les lignes qui portent un
+            split DANS la fenêtre horaire, et balaie PLUSIEURS places — la
+            leçon de M6.e, dans ce même lot, est qu'une conclusion tirée d'une
+            seule ligne ne se transporte pas. Puis elle tranche par TROIS
+            contrôles indépendants : la continuité de la série au passage du
+            split, le RECOUPEMENT de l'horaire avec le quotidien sur des
+            séances ANTÉRIEURES au split (le quotidien, lui, est ajusté des
+            splits), et l'effet d'`auto_adjust` autour du split. Le second est
+            le décisif : son bruit de fond est connu et vaut ~0,1 % (la
+            dernière barre horaire n'est pas la clôture, M6.c), soit trois
+            ordres de grandeur sous le facteur qu'un split ferait apparaître.
+            **~3 appels Yahoo par candidat** à froid, zéro si le cache est
+            fourni.
 """
 
 from __future__ import annotations
@@ -79,6 +99,39 @@ PANEL: tuple[tuple[str, str, str], ...] = (
 #: parlent de la même fenêtre et leurs chiffres se recoupent.
 PERIODE = "2y"
 
+#: Profondeur HORAIRE demandée, et ce n'est PAS `max` : mesuré au lot horaire,
+#: `max` rend 729 jours là où `730d` en rend davantage — la garde de Yahoo
+#: porte sur la REQUÊTE, pas sur la donnée. On demande donc la borne explicite.
+PERIODE_HORAIRE = "730d"
+
+#: Candidats du contrôle des splits, et le mot CANDIDAT est le point : aucun
+#: n'est retenu sans qu'un split ait été LU dans sa série. Le panel balaie
+#: QUATRE places, parce que la trouvaille de ce lot est que la variable cachée
+#: n'est pas que la devise mais aussi la place — Sydney inclut son enchère de
+#: clôture dans sa série horaire là où Londres ne l'inclut pas. Un contrôle de
+#: split mesuré sur New York seule serait la faute que M6.e a payée.
+SPLIT_CANDIDATES: tuple[tuple[str, str], ...] = (
+    ("CRWD", "New York"),
+    ("NVDA", "New York"),
+    ("SMCI", "New York"),
+    ("MSTR", "New York"),
+    ("AVGO", "New York"),
+    ("LRCX", "New York"),
+    ("ANET", "New York"),
+    ("7203.T", "Tokyo"),
+    ("9432.T", "Tokyo"),
+    ("6525.T", "Tokyo"),
+    ("AIXA.DE", "Francfort"),
+    ("RIO.L", "Londres"),
+    ("BHP.AX", "Sydney"),
+    ("MPWR", "New York"),
+)
+
+#: Séances cotées exigées de chaque côté du split pour qu'une ligne soit
+#: retenue. Trop peu de barres d'un côté et le recoupement ne porterait sur
+#: rien ; le seuil est nommé plutôt que laissé au hasard du calendrier.
+MIN_SEANCES_PAR_COTE = 5
+
 Trace = Callable[..., None]
 
 
@@ -91,23 +144,32 @@ def _cache_dir(brut: str | None) -> Path:
     return Path(tempfile.gettempdir()) / "finterminal-ohlcv-measures"
 
 
-def _serie_path(cache: Path, symbol: str, raw: bool) -> Path:
+def _serie_path(
+    cache: Path, symbol: str, raw: bool, interval: str = "1d", periode: str = PERIODE
+) -> Path:
     safe = symbol.replace(".", "_")
     # Même convention de nom que `measure_ohlcv_hourly.py`, volontairement :
     # pointer `--cache-dir` sur le cache de ce lot-là rejoue ses séries.
-    return cache / f"m1h_serie_{safe}_{PERIODE}_1d{'_raw' if raw else ''}.json"
+    return cache / f"m1h_serie_{safe}_{periode}_{interval}{'_raw' if raw else ''}.json"
 
 
-def _serie(cache: Path, symbol: str, *, raw: bool) -> list[dict[str, Any]]:
+def _serie(
+    cache: Path,
+    symbol: str,
+    *,
+    raw: bool,
+    interval: str = "1d",
+    periode: str = PERIODE,
+) -> list[dict[str, Any]]:
     """Série figée si elle existe, sinon un appel Yahoo qui la fige."""
-    chemin = _serie_path(cache, symbol, raw)
+    chemin = _serie_path(cache, symbol, raw, interval, periode)
     if chemin.exists():
         return json.loads(chemin.read_text(encoding="utf-8"))
 
     import yfinance as yf
 
     ticker = yf.Ticker(symbol)
-    df = ticker.history(period=PERIODE, interval="1d", auto_adjust=not raw)
+    df = ticker.history(period=periode, interval=interval, auto_adjust=not raw)
     if df is None or df.empty:
         raise SystemExit(f"{symbol} : aucune ligne servie")
     records: list[dict[str, Any]] = []
@@ -349,10 +411,206 @@ def mesure_bord(dire: Trace, cache: Path) -> dict[str, Any]:
     return {"gradient": gradient, "right_edge": bords}
 
 
+def _splits_lus(records: list[dict[str, Any]]) -> list[tuple[str, float]]:
+    """Les splits RÉELLEMENT portés par la série, jamais une liste écrite."""
+    cle = _date_key(records)
+    lus: list[tuple[str, float]] = []
+    for ligne in records:
+        ratio = ligne.get("Stock Splits")
+        if ratio in (None, 0, 0.0):
+            continue
+        lus.append((str(ligne[cle])[:10], float(ratio)))
+    return lus
+
+
+def _clotures_par_jour(records: list[dict[str, Any]]) -> dict[str, float]:
+    """Clôture de la DERNIÈRE barre de chaque journée cotée."""
+    cle = _date_key(records)
+    par_jour: dict[str, float] = {}
+    for ligne in records:
+        valeur = ligne.get("Close")
+        if valeur is None:
+            continue
+        par_jour[str(ligne[cle])[:10]] = float(valeur)
+    return par_jour
+
+
+def mesure_splits(dire: Trace, cache: Path) -> dict[str, Any]:
+    dire("## M4 — le SPLIT est-il ajusté dans la série horaire ?")
+    dire("")
+    dire("Le troisième nom de règle nommait l'absence d'ajustement de")
+    dire("DIVIDENDE, mesurée en M6.a (0 clôture déplacée sur 6 538 barres). Elle")
+    dire("ne disait RIEN des splits. Un nom servi étant une affirmation comme un")
+    dire("chiffre servi, on le mesure avant de le garder.")
+    dire("")
+
+    retenus: list[dict[str, Any]] = []
+    rejetes: list[dict[str, Any]] = []
+    for symbol, place in SPLIT_CANDIDATES:
+        quot = _serie(cache, symbol, raw=False)
+        lus = _splits_lus(quot)
+        jours = sorted(_clotures_par_jour(quot))
+        if not lus:
+            rejetes.append({"symbol": symbol, "place": place, "motif": "aucun split"})
+            continue
+        # Le split le plus RÉCENT : c'est celui qui a le plus de chances de
+        # tenir dans la fenêtre horaire, bien plus courte que la quotidienne.
+        jour_split, ratio = lus[-1]
+        avant = [j for j in jours if j < jour_split]
+        apres = [j for j in jours if j >= jour_split]
+        if len(avant) < MIN_SEANCES_PAR_COTE or len(apres) < MIN_SEANCES_PAR_COTE:
+            rejetes.append(
+                {
+                    "symbol": symbol,
+                    "place": place,
+                    "motif": f"split {jour_split} trop au bord de la fenêtre",
+                }
+            )
+            continue
+        retenus.append(
+            {
+                "symbol": symbol,
+                "place": place,
+                "split_date": jour_split,
+                "split_ratio": ratio,
+            }
+        )
+
+    dire(f"Candidats sondés : {len(SPLIT_CANDIDATES)}. Retenus : {len(retenus)}.")
+    dire("")
+    for ligne in rejetes:
+        dire(f"- écarté {ligne['symbol']} ({ligne['place']}) : {ligne['motif']}")
+    dire("")
+
+    if not retenus:
+        dire("**AUCUNE ligne retenue : la question reste OUVERTE, et le nom ne")
+        dire("peut pas s'appuyer sur une mesure.**")
+        return {
+            "candidates_probed": len(SPLIT_CANDIDATES),
+            "retained": [],
+            "rejected": rejetes,
+            "verdict": None,
+        }
+
+    dire(
+        "| ligne | place | split | ratio | continuité au split | horaire /"
+        " quotidien AVANT le split | `auto_adjust` |"
+    )
+    dire("|---|---|---|---:|---:|---:|---|")
+
+    details: list[dict[str, Any]] = []
+    for ligne in retenus:
+        symbol = ligne["symbol"]
+        jour_split = ligne["split_date"]
+        ratio = ligne["split_ratio"]
+        horaire = _serie(
+            cache, symbol, raw=False, interval="1h", periode=PERIODE_HORAIRE
+        )
+        h_brut = _serie(cache, symbol, raw=True, interval="1h", periode=PERIODE_HORAIRE)
+        quot = _serie(cache, symbol, raw=False)
+
+        h_jours = _clotures_par_jour(horaire)
+        q_jours = _clotures_par_jour(quot)
+
+        # Contrôle 1 — continuité AU passage du split.
+        av = sorted(j for j in h_jours if j < jour_split)
+        ap = sorted(j for j in h_jours if j >= jour_split)
+        saut = h_jours[av[-1]] / h_jours[ap[0]] if av and ap else None
+
+        # Contrôle 2 — LE DÉCISIF. L'horaire contre le quotidien, sur les
+        # séances ANTÉRIEURES au split. Le quotidien est ajusté des splits ; si
+        # l'horaire est dans la même base, le rapport vaut 1 à son bruit de
+        # fond près (~0,1 %, la dernière barre n'est pas la clôture, M6.c). S'il
+        # est brut, il vaut le ratio du split.
+        rapports = [
+            h_jours[j] / q_jours[j]
+            for j in sorted(h_jours)
+            if j < jour_split and j in q_jours and q_jours[j]
+        ]
+        mediane = statistics.median(rapports) if rapports else None
+
+        # Contrôle 3 — `auto_adjust` change-t-il quelque chose en horaire ?
+        hb_jours = _clotures_par_jour(h_brut)
+        communs = [j for j in h_jours if j in hb_jours]
+        deplacees = sum(1 for j in communs if abs(h_jours[j] - hb_jours[j]) > 1e-9)
+
+        details.append(
+            {
+                **ligne,
+                "hourly_sessions_before_split": len(av),
+                "hourly_jump_at_split": saut,
+                "hourly_over_daily_before_split_median": mediane,
+                "hourly_sessions_compared": len(rapports),
+                "auto_adjust_moved_sessions": deplacees,
+                "auto_adjust_sessions_compared": len(communs),
+            }
+        )
+        dire(
+            f"| {symbol} | {ligne['place']} | {jour_split} | {_fr(ratio)} | "
+            f"{'—' if saut is None else _fr(saut)} | "
+            f"{'—' if mediane is None else _fr(mediane)}"
+            f" ({len(rapports)} séances) | "
+            f"{deplacees}/{len(communs)} déplacées |"
+        )
+
+    dire("")
+    medianes = [
+        d["hourly_over_daily_before_split_median"]
+        for d in details
+        if d["hourly_over_daily_before_split_median"] is not None
+    ]
+    avec_mediane = [
+        d for d in details if d["hourly_over_daily_before_split_median"] is not None
+    ]
+    ajuste = bool(medianes) and all(abs(m - 1.0) < 0.05 for m in medianes)
+    brut = bool(avec_mediane) and all(
+        abs(d["hourly_over_daily_before_split_median"] - d["split_ratio"])
+        / d["split_ratio"]
+        < 0.05
+        for d in avec_mediane
+    )
+    total_deplacees = sum(d["auto_adjust_moved_sessions"] for d in details)
+
+    if ajuste and not brut:
+        verdict = "split_adjusted"
+        dire("**La série horaire est AJUSTÉE DES SPLITS.** Le rapport à la série")
+        dire("quotidienne vaut 1 sur toutes les séances antérieures au split, et")
+        dire("la série ne saute pas au passage : elle est servie dans la base")
+        dire("d'AUJOURD'HUI, exactement comme la quotidienne.")
+        dire("")
+        dire("**Donc ce nom affirmait plus que la mesure** : la série")
+        dire("n'est pas « non ajustée », elle est ajustée des splits et pas des")
+        dire("dividendes. C'est le NOM qui change, et aucun chiffre servi.")
+    elif brut and not ajuste:
+        verdict = "raw"
+        dire("**La série horaire est BRUTE, splits compris.** Le nom")
+        dire("le nom de la règle intraday est exact et le reste.")
+    else:
+        verdict = "indetermine"
+        dire("**Les contrôles ne concordent pas : la question reste OUVERTE.** Ne")
+        dire("rien renommer sur une mesure qui ne tranche pas.")
+
+    dire("")
+    dire(f"`auto_adjust` : {total_deplacees} séance(s) déplacée(s) sur tout le")
+    dire("panel — aucun effet en horaire, ni sur les dividendes (M6.a) ni sur les")
+    dire("splits. L'ajustement de split ne vient donc PAS de lui : il est déjà")
+    dire("dans la série que Yahoo sert.")
+
+    return {
+        "candidates_probed": len(SPLIT_CANDIDATES),
+        "retained": details,
+        "rejected": rejetes,
+        "hourly_over_daily_medians": medianes,
+        "auto_adjust_moved_sessions_total": total_deplacees,
+        "verdict": verdict,
+    }
+
+
 SOUS_MESURES: dict[str, Callable[[Trace, Path], dict[str, Any]]] = {
     "regles": mesure_regles,
     "ecart": mesure_ecart,
     "bord": mesure_bord,
+    "splits": mesure_splits,
 }
 
 

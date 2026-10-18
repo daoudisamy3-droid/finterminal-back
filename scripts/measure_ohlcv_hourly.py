@@ -125,8 +125,10 @@ import asyncio
 import io
 import json
 import logging
+import os
 import statistics
 import sys
+import tempfile
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -150,11 +152,24 @@ UTC = timezone.utc
 REPO = Path(__file__).resolve().parents[1]
 
 #: Répertoire des séries figées par `intervalles`, pour que `bougie` et
-#: `quatreh` puissent être rejouées SANS réseau. Il vit dans le scratchpad de
-#: session, jamais dans le dépôt : ce ne sont pas des fixtures de test.
+#: `quatreh` puissent être rejouées SANS réseau. Il ne vit PAS dans le dépôt :
+#: ce ne sont pas des fixtures de test.
+#:
+#: **Il était codé en dur sur le scratchpad d'une SESSION**, ce qui rendait
+#: FAUSSE la promesse de rejouabilité de cette sonde : le répertoire disparaît
+#: avec la session, et toutes les sous-mesures annoncées « sans réseau »
+#: redeviennent silencieusement des sondes réseau. Une sonde qui ne peut plus
+#: être rejouée ne justifie plus les chiffres qu'elle a produits.
+#:
+#: Il se donne donc par `--cache-dir`, à défaut par `OHLCV_MEASURE_CACHE`, à
+#: défaut par un sous-dossier STABLE du répertoire temporaire du système — le
+#: MÊME défaut que `scripts/measure_ohlcv_close_meanings.py`, avec lequel la
+#: convention de nom de fichier (`m1h_serie_…`) est déjà partagée : pointer
+#: l'une des deux sondes sur le cache de l'autre rejoue les mêmes séries sans
+#: un seul appel.
 CACHE_DIR = Path(
-    "C:/Users/daoud/AppData/Local/Temp/claude/C--Users-daoud/"
-    "4936cde7-70cd-4df2-a2dc-a4fb336702c9/scratchpad"
+    os.environ.get("OHLCV_MEASURE_CACHE")
+    or Path(tempfile.gettempdir()) / "finterminal-ohlcv-measures"
 )
 
 #: Panel NOMMÉ, six lignes, cinq places. Chacune est là pour une raison.
@@ -3001,7 +3016,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--out", required=True, help="fichier de trace (obligatoire)")
     parser.add_argument("--json", dest="json_out", help="résultats structurés")
+    parser.add_argument(
+        "--cache-dir",
+        help=(
+            "répertoire des séries figées ; à défaut OHLCV_MEASURE_CACHE, à "
+            "défaut un sous-dossier stable du répertoire temporaire du système"
+        ),
+    )
     args = parser.parse_args(argv)
+
+    if args.cache_dir:
+        # Le module porte le répertoire en global parce que trois fonctions le
+        # lisent ; l'argument le remplace AVANT toute sous-mesure.
+        global CACHE_DIR
+        CACHE_DIR = Path(args.cache_dir)
 
     dire = Trace(args.out)
     resultat: dict[str, Any] = {

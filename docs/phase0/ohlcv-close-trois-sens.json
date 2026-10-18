@@ -17,7 +17,7 @@
         "timeframe": "1hour",
         "interval": "1h",
         "minor_unit_applies": false,
-        "applied": "unadjusted_close"
+        "applied": "dividend_unadjusted_close"
       },
       {
         "timeframe": "1month",
@@ -35,7 +35,7 @@
         "timeframe": "4hour",
         "interval": "4h",
         "minor_unit_applies": false,
-        "applied": "unadjusted_close"
+        "applied": "dividend_unadjusted_close"
       }
     ]
   },
@@ -129,5 +129,102 @@
         "identical_trailing_sessions": 32
       }
     ]
+  },
+  "splits": {
+    "candidates_probed": 14,
+    "retained": [
+      {
+        "symbol": "CRWD",
+        "place": "New York",
+        "split_date": "2026-07-02",
+        "split_ratio": 4.0,
+        "hourly_sessions_before_split": 655,
+        "hourly_jump_at_split": 0.997353761795386,
+        "hourly_over_daily_before_split_median": 1.0,
+        "hourly_sessions_compared": 426,
+        "auto_adjust_moved_sessions": 0,
+        "auto_adjust_sessions_compared": 730
+      },
+      {
+        "symbol": "ANET",
+        "place": "New York",
+        "split_date": "2024-12-04",
+        "split_ratio": 4.0,
+        "hourly_sessions_before_split": 262,
+        "hourly_jump_at_split": 0.9822444758690554,
+        "hourly_over_daily_before_split_median": 0.9999268500881483,
+        "hourly_sessions_compared": 33,
+        "auto_adjust_moved_sessions": 0,
+        "auto_adjust_sessions_compared": 730
+      }
+    ],
+    "rejected": [
+      {
+        "symbol": "NVDA",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "SMCI",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "MSTR",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "AVGO",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "LRCX",
+        "place": "New York",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "7203.T",
+        "place": "Tokyo",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "9432.T",
+        "place": "Tokyo",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "6525.T",
+        "place": "Tokyo",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "AIXA.DE",
+        "place": "Francfort",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "RIO.L",
+        "place": "Londres",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "BHP.AX",
+        "place": "Sydney",
+        "motif": "aucun split"
+      },
+      {
+        "symbol": "MPWR",
+        "place": "New York",
+        "motif": "aucun split"
+      }
+    ],
+    "hourly_over_daily_medians": [
+      1.0,
+      0.9999268500881483
+    ],
+    "auto_adjust_moved_sessions_total": 0,
+    "verdict": "split_adjusted"
   }
 }

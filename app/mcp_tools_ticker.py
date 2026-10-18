@@ -1103,13 +1103,22 @@ def register(server: FastMCP) -> None:
                                   ligne cotée en sous-unité (pence, cents,
                                   agorot), où la source est fausse d'un
                                   facteur 100
-            1hour, 4hour          unadjusted_close
+            1hour, 4hour          dividend_unadjusted_close
 
         `minor_unit_applies` dit si cette exception de devise porte sur la
         granularité demandée, et `applied` n'est servi QUE sur l'intraday :
         c'est le seul cas où la règle ne dépend PAS de la devise de cotation,
         laquelle est absente de la réponse servie. Sur les trois autres, la
         deviner serait inventer un champ.
+
+        LE TROISIÈME NOM NOMME LE DIVIDENDE, PAS LE SPLIT, et les deux axes
+        ont été mesurés séparément. La série horaire n'est pas ajustée des
+        dividendes (0 clôture déplacée sur 6 538 barres de RIO.L) mais ELLE
+        EST ajustée des splits : rapport de 1,0000 à la série quotidienne sur
+        les 426 séances qui précèdent le 4:1 de CRWD, 0,9999 sur ANET, et
+        aucun saut au passage du split. NE JAMAIS corriger une barre horaire
+        d'un split : elle l'est déjà. Mesuré sur New York SEULE — aucune des
+        lignes hors US du panel n'a splitté dans la fenêtre horaire.
 
         CES TROIS SÉRIES NE SONT PAS ALIGNÉES, et c'est un REFUS MESURÉ, pas un
         oubli. Aligner sur le prix brut déplacerait 488 des 501 points servis

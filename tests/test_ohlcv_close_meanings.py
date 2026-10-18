@@ -188,6 +188,28 @@ def test_the_three_rule_names_are_DISTINCT():
     assert len({SOURCE_ADJUSTED_RULE, TOTAL_RETURN_RULE, UNADJUSTED_RULE}) == 3
 
 
+def test_the_intraday_rule_name_claims_ONLY_what_is_MEASURED():
+    """Un nom servi est une affirmation, exactement comme un chiffre servi.
+
+    Ce qui est mesuré est l'absence d'ajustement de **DIVIDENDE** : M6.a, 6 538
+    barres horaires de RIO.L dont 6 portent un dividende, 0 clôture déplacée.
+    Les SPLITS sont un AUTRE mécanisme, et M4 les a mesurés séparément : la
+    série horaire EST ajustée des splits — rapport horaire / quotidien de
+    1,0000 sur les 426 séances antérieures au 4:1 de CRWD, 0,9999 sur ANET, et
+    aucun saut au passage du split (0,9974 et 0,9822 pour un ratio de 4).
+
+    Un nom qui dit « non ajusté » tout court affirmerait donc le CONTRAIRE de
+    la mesure sur cet axe, dans le champ même qui existe pour empêcher ça.
+    Cette garde épingle la VALEUR servie, et pas la constante : c'est la chaîne
+    qu'un consommateur lit, donc c'est elle qui est la garantie.
+    """
+    assert UNADJUSTED_RULE == "dividend_unadjusted_close"
+    # L'INTENTION, au-delà de la chaîne exacte : le nom doit NOMMER ce qui
+    # n'est pas ajusté. Un futur renommage qui garde le sens reste vert ; un
+    # renommage qui reprend la prétention générale redevient rouge.
+    assert "dividend" in UNADJUSTED_RULE
+
+
 # --- 3. la ROUTE : les CINQ granularités portent le bloc ---------------------
 
 
@@ -466,6 +488,29 @@ def test_every_figure_SERVED_by_this_lot_has_its_MEASUREMENT():
         )
 
 
+def test_the_MCP_description_WARNS_that_the_hourly_series_is_ALREADY_split_adjusted():
+    """MESURÉ : sans cette garde, supprimer l'avertissement laisse tout VERT.
+
+    Une description d'outil MCP est une GARANTIE, pas de la documentation. Un
+    agent qui compare une barre horaire à une clôture quotidienne peut
+    légitimement vouloir ramener l'une dans la base de l'autre ; M4 a mesuré
+    qu'elles y sont DÉJÀ (rapport 1,0000 à la quotidienne sur les 426 séances
+    précédant le 4:1 de CRWD). Perdre cette phrase ferait corriger deux fois,
+    donc servirait un prix faux du ratio du split — le mode de panne exact du
+    défaut `Adj Close` ×100, sur un autre axe.
+
+    Les trois assertions sont la garantie, sa MESURE, et sa RÉSERVE : la
+    mesure ne porte que sur New York, et une garantie servie sans sa limite
+    est la faute que M6.e a payée.
+    """
+    servi = _bloc_servi()
+    bas = servi.lower()
+
+    assert "split" in bas, "la garantie elle-même"
+    assert "1,0000" in servi, "la mesure qui l'autorise"
+    assert "new york" in bas, "la réserve, servie AVEC la garantie"
+
+
 def test_the_measurement_document_names_the_probe_that_produces_it():
     mesure = (REPO_ROOT / MEASUREMENT_DOC).read_text(encoding="utf-8")
     assert PROBE in mesure
@@ -473,9 +518,30 @@ def test_the_measurement_document_names_the_probe_that_produces_it():
 
 
 def test_the_module_docstring_of_total_return_names_the_THIRD_rule():
-    """Le module qui porte les trois noms doit nommer les trois règles."""
+    """Le module qui porte les trois noms doit nommer les trois règles.
+
+    Cette garde épinglait le mot « BRUT », c'est-à-dire **la prétention
+    elle-même** : M4 a mesuré que la série horaire est ajustée des SPLITS, donc
+    « le cours brut » y était faux. Un test qui verrouille le vocabulaire d'un
+    défaut le rend plus coûteux à corriger que si personne ne l'avait écrit.
+    Elle porte désormais sur ce qui est mesuré — la distinction des deux axes.
+    """
     from app.services import total_return
 
     doc = total_return.__doc__ or ""
-    assert "BRUT" in doc or "brut" in doc
+    # Aplati, pour la même raison que le test des chiffres servis : une phrase
+    # coupée en fin de ligne ferait conclure à tort qu'elle est absente.
+    plat = re.sub(r"\s+", " ", doc)
     assert "intraday" in doc or "horaire" in doc
+    assert "DIVIDENDE" in doc or "dividende" in doc
+
+    # MESURÉ : exiger le MOT « splits » laisse la mutation « retirer l'axe des
+    # splits » entièrement VERTE, parce que ce mot est DÉJÀ dans la docstring,
+    # pour une autre raison — la section pence dit « les splits ne sont pas en
+    # cause ». Un test qui cherche un mot présent par ailleurs ne teste rien.
+    # C'est la garde qui porte la CLAIM, donc, et pas son vocabulaire.
+    assert "ajustée des SPLITS" in plat or "ajustée des splits" in plat
+
+    # Et l'ancienne prétention ne doit jamais revenir : « le cours BRUT »
+    # affirmait l'absence d'ajustement en général, ce que M4 dément.
+    assert "cours BRUT" not in doc

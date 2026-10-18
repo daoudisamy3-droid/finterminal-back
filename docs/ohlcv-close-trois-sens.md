@@ -40,8 +40,10 @@ La règle par intervalle **dérive de `REBUILT_INTERVALS`**, la table que
 une seconde table du même fait : elles divergeraient au premier ajout, et c'est
 le piège que `total_return` nomme déjà pour `MINOR_UNIT_PARENT`.
 
-Troisième nom de règle ajouté, `UNADJUSTED_RULE = "unadjusted_close"`. Les trois
-sont distincts, et un test le vérifie — deux noms égaux rendraient le bloc muet.
+Troisième nom de règle ajouté,
+`UNADJUSTED_RULE = "dividend_unadjusted_close"` (cf. D7 : ce nom sort d'une
+mesure). Les trois sont distincts, et un test le vérifie — deux noms égaux
+rendraient le bloc muet.
 
 ## D2 — On NOMME, on n'ALIGNE pas. Le refus, avec son chiffre
 
@@ -132,6 +134,43 @@ RIO.L. Et la variable cachée n'est pas que la devise — c'est aussi la **place
 Sydney incluant son enchère de clôture dans sa série horaire là où Londres ne
 l'inclut pas.
 
+## D7 — Le NOM de la troisième règle sort d'une MESURE, pas d'une prudence
+
+La v1 de ce lot servait `unadjusted_close`. Ce nom nommait ce qui avait été
+mesuré sur l'axe des DIVIDENDES (M6.a du lot horaire : `auto_adjust` sans
+effet, 0 clôture déplacée sur 6 538 barres), et **rien** sur l'axe des SPLITS,
+qui n'avait jamais été mesuré. La relecture avant merge a posé la question dans
+le bon ordre : **un nom servi est une affirmation, exactement comme un chiffre
+servi**, donc il tombe sous la même règle — pas de nom servi sans sa mesure.
+
+Le réflexe était de renommer par prudence, en nom plus faible. **C'eût été
+choisir un nom sur une ignorance**, c'est-à-dire la même faute d'un cran plus
+bas. M4 mesure donc l'axe manquant, et il tranche : la série horaire **est**
+ajustée des splits — rapport **exactement 1,0000** à la série quotidienne sur
+les 426 séances précédant le 4:1 de CRWD, 0,9999 sur ANET, aucun saut au
+passage du split, et `auto_adjust` ne déplace **0 séance sur 730**.
+
+Donc `unadjusted_close` n'était pas seulement imprécis : il affirmait le
+**contraire** de la mesure sur cet axe, dans le champ même qui existe pour
+empêcher ça. Le nom servi est **`dividend_unadjusted_close`**, et la raison
+servie dit désormais les deux axes — elle disait « la série est le cours BRUT »,
+ce qui portait la même prétention que le nom.
+
+**Zéro chiffre servi ne change** : c'est un nom et une phrase.
+
+Trois effets de bord, tous nommés :
+
+- **Un test épinglait le mot « BRUT »** dans la docstring du module, donc le
+  vocabulaire du défaut. Un test qui verrouille les mots d'une erreur la rend
+  plus coûteuse à corriger que si personne ne l'avait écrite ; il porte
+  maintenant sur la distinction des deux axes.
+- **La réserve de M4 est nommée et NON levée** : les deux lignes retenues sont
+  à New York, douze candidats sur quatorze n'ayant aucun split dans la fenêtre
+  horaire de deux ans. Ce qui autorise quand même le renommage est que le
+  nouveau nom **retire** une affirmation au lieu d'en ajouter une — tout ce
+  qu'il affirme encore est mesuré, sur Londres.
+- **Aucun bump de version de forme**, pour la raison de D5, inchangée.
+
 ## Hors périmètre, non touché
 
 - Le défaut **GBp ×100** : fermé, mesuré, non rouvert.
@@ -147,10 +186,14 @@ l'inclut pas.
 1. Le quatrième nom de règle pour la jambe TwelveData (D4).
 2. L'ajustement de la jambe FMP, **jamais mesuré** — il demande une clé, donc
    une mesure à part.
-3. Les splits de la série horaire : `auto_adjust` sans effet dit que les
-   **dividendes** ne sont pas ajustés ; que les **splits** le soient ou non n'a
-   pas été mesuré, et `unadjusted_close` ne prétend rien là-dessus.
-4. `scripts/measure_ohlcv_hourly.py` code son `CACHE_DIR` en dur sur le
-   scratchpad d'une **session**, ce qui rend fausse sa promesse de
-   rejouabilité. La sonde de ce lot prend un `--cache-dir` ; celle du lot
-   horaire n'a **pas** été modifiée (hors périmètre).
+3. ~~Les splits de la série horaire.~~ **FERMÉ par M4** : la série horaire
+   est ajustée des splits, le nom servi devient `dividend_unadjusted_close`
+   (cf. D7). **Reste ouvert, plus étroit et nommé** : la mesure ne porte que
+   sur **New York**, aucune ligne hors US du panel n'ayant splitté dans la
+   fenêtre horaire de deux ans. Le jour où l'une le fait, la mesure se rejoue
+   en ajoutant son symbole à `SPLIT_CANDIDATES`.
+4. ~~Le `CACHE_DIR` en dur de `scripts/measure_ohlcv_hourly.py`.~~ **FERMÉ** :
+   il prend le même `--cache-dir` / `OHLCV_MEASURE_CACHE` que la sonde de ce
+   lot, avec le même défaut stable, et les deux partagent déjà leur convention
+   de nom de fichier — pointer l'une sur le cache de l'autre rejoue les mêmes
+   séries sans un appel.

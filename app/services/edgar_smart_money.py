@@ -35,6 +35,36 @@ Le vocabulaire ACCUMULATION / DISTRIBUTION / NEUTRE est conservé : le front le
 mappe déjà. Le signal breadth 13F utilise un vocabulaire distinct
 (BREADTH_UP/DOWN/STABLE, cf. `app/services/thirteenf.py`) — les deux ne se
 croisent jamais.
+
+Plans de cession 10b5-1 : la répartition est servie, le verdict ne bouge pas
+----------------------------------------------------------------------------
+Le drapeau de vente programmée **vit sur le Form 4 lui-même** — la case
+`<aff10b5One>` du schéma XML, qu'edgartools expose en `Ownership.aff10b5_one`.
+Il n'y a donc **aucune jointure à faire** avec les Form 144 de
+`/ownership-filings`, et **aucun appel réseau de plus** : l'objet est déjà
+construit. Mesuré le 2026-10-24 (`docs/phase0/smart-money-10b5-1.md`) : case
+renseignée sur **276 dépôts sur 276**, et **138 sur 138** sur le périmètre du
+signal ; lecture **0,0003 s cumulées**.
+
+**Et pourtant le verdict ne l'utilise pas. C'est un refus mesuré, pas un
+oubli.** Le TODO d'`app/services/ownership.py` proposait d'écarter les ventes
+programmées du signal, « précisément le bruit que l'asymétrie cherche à
+écarter ». Chiffré sur 16 émetteurs, ça déplace **8 verdicts sur 16**, dont
+6 `DISTRIBUTION` → `NEUTRE`. Deux raisons de ne pas le faire ici :
+
+1. **Les seuils ne suivraient pas.** `ABNORMAL_SELLING_BPS` et
+   `ABNORMAL_SELLING_MIN_SELLERS` sont calibrés sur 61 tickers dont les ventes
+   programmées étaient COMPTÉES. Changer le numérateur sans recalibrer le
+   seuil, c'est déplacer le verdict en silence — recalibrer est un chantier.
+2. **Pire, ça fabriquerait une absence.** Sur MSFT, NET et AMZN, **100 % des
+   ventes sont programmées** : les retirer de la liste rend `no_market_trades`,
+   soit « aucun initié n'a échangé », alors qu'ils ont vendu 68,1 M$, 245,1 M$
+   et 403,7 M$. Un vide fabriqué est pire qu'un verdict discutable.
+
+Ce que le lot sert est donc la RÉPARTITION (`rule_10b5_1`), auditable à côté
+du verdict, et le verdict reste exactement ce qu'il était. Les deux comptes
+sont servis parce qu'ils ne se déduisent pas l'un de l'autre : **90,4 % des
+transactions de vente sont programmées, pour 50,4 % de la valeur**.
 """
 
 from __future__ import annotations
@@ -130,6 +160,14 @@ def extract_market_transactions(form4: Any, insider: str | None) -> list[dict]:
     if empty:
         return out
 
+    # La case `<aff10b5One>` est au niveau du DOCUMENT, pas de la transaction :
+    # UNE lecture par dépôt, recopiée sur chacune de ses lignes. C'est pour ça
+    # que le champ servi s'appelle `filing_10b5_1_plan` et pas autrement — il
+    # dit le niveau auquel il est connu. Absente, elle reste `None` : `False`
+    # affirmerait « vente discrétionnaire » sur une absence de donnée.
+    raw_plan = getattr(form4, "aff10b5_one", None)
+    plan_flag = bool(raw_plan) if raw_plan is not None else None
+
     for _, row in mt.iterrows():
         ad = row.get("AcquiredDisposed") if hasattr(row, "get") else getattr(row, "AcquiredDisposed", None)
         if ad not in ("A", "D"):
@@ -163,6 +201,7 @@ def extract_market_transactions(form4: Any, insider: str | None) -> list[dict]:
                 "price": price,
                 "value": value,
                 "security_title": security_title,
+                "filing_10b5_1_plan": plan_flag,
             }
         )
     return out
@@ -182,6 +221,45 @@ def _aggregate_value(side_transactions: list[dict]) -> float | None:
     if any(v is None for v in values):
         return None
     return float(sum(values))
+
+
+def _disposal_plan_split(sales: list[dict]) -> dict:
+    """Répartit les CESSIONS entre plan 10b5-1, discrétionnaire et inconnu.
+
+    Le drapeau vient de la case `<aff10b5One>` du Form 4, lue au niveau du
+    dépôt (cf. `extract_market_transactions`). Trois seaux et pas deux, parce
+    qu'une case absente n'est pas une case décochée : la ranger d'office en
+    discrétionnaire inventerait la donnée. **Les deux premiers seaux ne somment
+    donc pas au total des ventes** — c'est `*_plan_unknown` qui rend l'écart
+    lisible, plutôt qu'un total qui mentirait d'un peu.
+
+    Chaque valeur suit la règle de `_aggregate_value` : seau vide → 0.0 (vrai
+    zéro), un prix manquant dans le seau → None pour CE seau seulement.
+
+    Pourquoi seulement les cessions : la feuille porte sur les plans de
+    CESSION, et la mesure le confirme — sur 138 dépôts à transactions
+    open-market, la case n'est jamais cochée sur un achat (93 dépôts cochés,
+    tous en code `S`). Le drapeau reste porté par CHAQUE transaction, achats
+    compris ; seul l'agrégat est réservé aux ventes.
+    """
+    planned = [t for t in sales if t.get("filing_10b5_1_plan") is True]
+    discretionary = [t for t in sales if t.get("filing_10b5_1_plan") is False]
+    unknown = [t for t in sales if t.get("filing_10b5_1_plan") is None]
+
+    def _shares(side: list[dict]) -> int:
+        return sum(int(t.get("shares") or 0) for t in side)
+
+    return {
+        "shares_disposed_planned": _shares(planned),
+        "shares_disposed_discretionary": _shares(discretionary),
+        "shares_disposed_plan_unknown": _shares(unknown),
+        "value_disposed_planned": _aggregate_value(planned),
+        "value_disposed_discretionary": _aggregate_value(discretionary),
+        "value_disposed_plan_unknown": _aggregate_value(unknown),
+        "n_disposals_planned": len(planned),
+        "n_disposals_discretionary": len(discretionary),
+        "n_disposals_plan_unknown": len(unknown),
+    }
 
 
 def _selling_intensity_bps(
@@ -312,6 +390,10 @@ def compute_smart_money_signal(
         # magique. `selling_intensity_bps` est None si la capitalisation manque.
         "selling_intensity_bps": intensity_bps,
         "abnormal_selling_reasons": abnormal_reasons,
+        # Répartition des cessions par plan 10b5-1. RENSEIGNE, ne JUGE pas :
+        # aucun de ces champs n'entre dans l'arbitrage du verdict ci-dessus.
+        # Cf. le refus mesuré en tête de module.
+        "rule_10b5_1": _disposal_plan_split(sales),
         "market_cap_usd": market_cap,
         "thresholds": {
             "min_distinct_buyers": MIN_DISTINCT_INSIDERS,

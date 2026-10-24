@@ -775,6 +775,26 @@ def register(server: FastMCP) -> None:
         exclus. `null` n'est pas `0` — `0` est une variation réelle nulle,
         `null` une donnée manquante.
 
+        PLANS DE CESSION 10b5-1 : chaque transaction porte
+        `filing_10b5_1_plan`, et `signal.rule_10b5_1` répartit les cessions
+        entre programmées, discrétionnaires et inconnues. Le drapeau vient de
+        la case officielle du Form 4 lui-même, pas d'un rapprochement avec les
+        Form 144 de `ticker_ownership_filings` — ce sont deux choses
+        différentes : ici des exécutions, là-bas des préavis.
+
+        CE DRAPEAU NE CHANGE PAS LE VERDICT, et c'est une décision mesurée,
+        pas un oubli : au 2026-10-24, le faire entrer dans l'arbitrage
+        déplaçait la moitié des verdicts du panel, sous des seuils calibrés
+        sur une population qui comptait les ventes programmées. Le détail est
+        dans `docs/smart-money-10b5-1.md`. Ne pas lire une part programmée
+        élevée comme un verdict atténué — c'est précisément ce que le refus
+        laisse à l'appelant.
+
+        Le drapeau est connu au niveau du DÉPÔT et recopié sur ses
+        transactions. `null` n'est pas `false` : `null` = case absente, `false`
+        = case explicitement décochée. Les seaux programmé et discrétionnaire
+        ne somment donc pas au total des ventes quand il reste des inconnus.
+
         `window_days` : fenêtre d'observation, 180 par défaut.
 
         US uniquement -> 404 `out_of_coverage`. Endpoint LENT : mesuré

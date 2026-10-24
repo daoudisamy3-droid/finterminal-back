@@ -598,6 +598,61 @@ def _company_with_filings(filings):
     return _Company
 
 
+class _UnsortableFilings:
+    """La VRAIE forme d'`EntityFilings` : ni `sort_by`, ni ordre garanti.
+
+    Mesuré sur edgartools 5.49 — `hasattr(filings, "sort_by")` est **False**,
+    et aucune méthode du type ne contient « sort ». Le code appelait pourtant
+    `sort_by` dans un try/except : l'appel levait à chaque requête et était
+    avalé. La fixture `_FakeFilings`, elle, EXPOSE `sort_by` — elle rendait
+    donc le défaut invisible aux tests. Celle-ci ne l'expose pas.
+    """
+
+    def __init__(self, filings):
+        self._filings = list(filings)
+
+    def __len__(self):
+        return len(self._filings)
+
+    def __iter__(self):
+        return iter(self._filings)
+
+
+def test_the_cap_keeps_the_most_recent_even_without_a_sortable_collection(monkeypatch):
+    """Le cap doit garder les dépôts RÉCENTS, et le garantir lui-même.
+
+    L'ordre natif de la sélection est décroissant aujourd'hui (vérifié sur
+    CRWD, 138 dépôts), si bien que le cap gardait les bons par chance. Ce test
+    sert la collection dans l'ordre INVERSE — le plus ancien d'abord — pour
+    que l'ordre natif ne puisse plus porter la garantie à la place du tri.
+    """
+    from datetime import date, timedelta
+
+    from app.services.edgar import _fetch_smart_money_sync
+
+    today = date.today()
+    # Croissant : le plus ANCIEN en tête. Sans tri, le cap garderait ceux-là.
+    filings = [_FakeFiling(today - timedelta(days=5 * i)) for i in range(11, -1, -1)]
+
+    class _Company:
+        def __init__(self, symbol):
+            self.cik = 821189
+
+        def get_filings(self, form, filing_date):
+            return _UnsortableFilings(filings)
+
+    _install_fake_edgar(monkeypatch, _Company)
+
+    out = _fetch_smart_money_sync("EOG", 365, 4, None, RateLimiter(100_000))
+    sig = out["signal"]
+
+    assert sig["filings_count"] == 4
+    # Les 4 plus RÉCENTS sont à 0, 5, 10 et 15 jours : 15 j de recul.
+    # Sans tri, ce seraient les 4 plus anciens (55, 50, 45, 40 j) et la
+    # fenêtre effective vaudrait 55.
+    assert sig["window_days_effective"] == 15
+
+
 def test_window_days_effective_equals_requested_when_not_truncated(monkeypatch):
     from datetime import date, timedelta
 

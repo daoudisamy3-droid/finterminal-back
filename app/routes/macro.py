@@ -34,10 +34,12 @@ from app.cache import Cache
 from app.config import CACHE_TTL
 from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
+from app.services import euro_curve
 from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import macro_extended as mx
 from app.services.cftc import CftcClient
+from app.services.euro_curve_service import fetch_euro_curve
 from app.services.ecb import EcbClient
 from app.services.eia import EiaClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
@@ -459,6 +461,64 @@ async def macro_curve(
 
 # Premier point de DGS10, la maturité de référence de la courbe.
 CURVE_MIN_DATE = date(1962, 1, 2)
+
+# Première séance du flux `YC` de la BCE, MESURÉE et uniforme sur les onze
+# maturités et les deux variantes de notation — pas une maturité plus courte
+# que les autres, contrairement à la courbe américaine (1 mois après 2001,
+# trou de 1987-1993 sur le 20 ans).
+EURO_CURVE_MIN_DATE = date(2004, 9, 6)
+
+
+@router.get("/eu/curve")
+async def macro_eu_curve(
+    request: Request,
+    curve_date: date | None = Query(
+        None,
+        alias="date",
+        description="Date de la courbe (AAAA-MM-JJ). Défaut : dernière séance.",
+    ),
+) -> dict[str, Any]:
+    """Courbe des taux zone euro (3 mois à 30 ans) et Bund 10 ans, à une date.
+
+    Servie dans LES DEUX variantes de notation — AAA et toutes notations —
+    parce que l'écart entre elles vaut 71,93 pb au 10 ans : servir « la courbe
+    zone euro » sans dire laquelle serait se tromper de 72 pb au point le plus
+    lu. Le modèle est nommé : la BCE ne publie la courbe euro qu'en ajustement
+    de Svensson, en capitalisation continue.
+    """
+    _reject_future("date", curve_date)
+    if curve_date is not None and curve_date < EURO_CURVE_MIN_DATE:
+        raise HTTPException(
+            422,
+            "date antérieure à la première séance du flux YC de la BCE "
+            f"({EURO_CURVE_MIN_DATE.isoformat()})",
+        )
+    ecb = getattr(request.app.state, "ecb", None)
+    if ecb is None:
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "ecb_unavailable",
+        }
+
+    cache = request.app.state.cache
+    key = Cache.build_key(
+        "macro",
+        "eu_curve",
+        euro_curve.CURVE_CACHE_VERSION,
+        curve_date.isoformat() if curve_date else "latest",
+    )
+    cached = await cache.get(key)
+    if cached is not None:
+        return {"source": "ecb", "data": cached, "cached": True}
+
+    curve = await fetch_euro_curve(
+        ecb, getattr(request.app.state, "bundesbank", None), curve_date
+    )
+    if curve is None:
+        return {"source": "none", "data": None, "cached": False}
+    await cache.set(key, curve, CACHE_TTL["macro"])
+    return {"source": "ecb", "data": curve, "cached": False}
 
 
 @router.get("/us/net-liquidity")

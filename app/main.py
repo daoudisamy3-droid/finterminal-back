@@ -44,6 +44,7 @@ from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
 from app.services.cftc import CftcClient
 from app.services.eia import EiaClient
+from app.services.bundesbank import BundesbankClient
 from app.services.ecb import EcbClient
 from app.services.edgar import EDGARService
 from app.services.finnhub import FinnhubClient
@@ -91,6 +92,10 @@ async def lifespan(app: FastAPI):
         api_key=config.TWELVEDATA_API_KEY, cache=cache
     )
     app.state.ecb = EcbClient(cache=cache)
+    # Bundesbank : le Bund 10 ans quotidien, second objet de la feuille courbe.
+    # Autre hôte que la BCE, autre forme SDMX (JSON 1.0), budget de débit
+    # propre — cf. `app/services/bundesbank.py`.
+    app.state.bundesbank = BundesbankClient(cache=cache)
     app.state.finra = FinraService(cache=cache)
     # CFTC : sans clé, jeton d'application optionnel (`CFTC_APP_TOKEN`).
     app.state.cftc = CftcClient(cache=cache)
@@ -206,6 +211,7 @@ async def lifespan(app: FastAPI):
     await app.state.fred.close()
     await app.state.twelvedata.close()
     await app.state.ecb.close()
+    await app.state.bundesbank.close()
     await app.state.finra.close()
     await app.state.cftc.close()
     await app.state.eia.close()

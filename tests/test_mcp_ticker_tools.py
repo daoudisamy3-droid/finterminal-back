@@ -375,6 +375,45 @@ def test_the_two_smart_money_vocabularies_are_kept_apart(tools: dict):
     assert "BREADTH_UP" in holders and "ACCUMULATION" not in holders
 
 
+def test_the_10b5_1_flag_announces_that_it_does_not_move_the_verdict(tools: dict):
+    """Le piège qu'un agent tomberait sans ça.
+
+    Une part programmée à 96 % se lit spontanément comme « la DISTRIBUTION
+    n'en est pas une ». Mesuré, faire entrer le drapeau dans l'arbitrage
+    déplacerait 8 verdicts sur 16 — on ne l'a donc PAS fait, et la description
+    doit le dire, sans quoi elle laisse l'agent conclure à notre place.
+    """
+    insiders = tools["ticker_insiders"].description
+
+    assert "filing_10b5_1_plan" in insiders
+    assert "rule_10b5_1" in insiders
+    assert "NE CHANGE PAS LE VERDICT" in insiders
+    # L'INTENTION est épinglée, pas le NOMBRE. Le compte de verdicts déplacés
+    # est un tirage sur une fenêtre GLISSANTE : le rejouer un autre jour rend
+    # un autre chiffre, et une épingle littérale finirait par mesurer la date
+    # au lieu de la garantie. Ce qui doit tenir, c'est que la description
+    # ADOSSE son refus à une mesure datée plutôt qu'à une opinion.
+    assert "mesuré" in insiders.lower()
+    assert "docs/smart-money-10b5-1.md" in insiders
+
+
+def test_the_two_10b5_1_families_say_they_are_not_the_same_thing(tools: dict):
+    """Form 4 = exécutions, Form 144 = préavis. Deux dates, deux faits.
+
+    Les deux outils portent un drapeau 10b5-1 et ils ne parlent pas du même
+    événement. Chacun doit nommer l'autre pour que la confusion coûte cher à
+    faire plutôt qu'à éviter.
+    """
+    insiders = tools["ticker_insiders"].description
+    ownership = tools["ticker_ownership_filings"].description
+
+    # Le signal dit qu'il ne lit PAS les Form 144 pour son drapeau.
+    assert "Form 144" in insiders
+    assert "ticker_ownership_filings" in insiders
+    # Et les préavis disent qu'ils ne sont pas des transactions exécutées.
+    assert "PRÉAVIS" in ownership.upper()
+
+
 def test_estimates_and_recommendations_point_at_each_other(tools: dict):
     """Deux données différentes qui ont partagé un nom de famille.
 

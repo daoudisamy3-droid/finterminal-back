@@ -1,7 +1,7 @@
 # Arborescence FinTerminal — sources gratuites à ajouter
 
 Arborescence arrêtée le 2026-09-16 (base de comparaison : `finterminal-back@5264e39`, `finterminal-front@701f826`, `AUDIT_DATA.md` du 14/09).
-**Avancement relu le 2026-10-17** sur `finterminal-back@bed56e3` et `finterminal-front@c331e78`.
+**Avancement relu le 2026-10-24** sur `finterminal-back@580ac52` et `finterminal-front@c331e78`.
 **Ce fichier est la copie COMMITÉE d’une page vivante** : la vue à jour est l’artefact « Arborescence FinTerminal », et ses compteurs sont DÉRIVÉS de ses données — le statut d’un élément s’y lit en cherchant son libellé exact dans `DONE`, `PARTIEL` puis `REFUSE`. Les trois listes ci-dessous ont été reconstruites depuis cette source le 2026-10-17, après avoir dérivé d’un mois : elles annonçaient 63 livrés quand la page en comptait 77.
 Règles : rien de payant (clé gratuite sans carte acceptée), aucun doublon avec l’existant, remplacement seulement si meilleur, scraping gardé mais signalé.
 
@@ -53,8 +53,9 @@ Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 l
 | back #127 | La suite de tests quitte le poste de travail | Cinq exécutions tuées par la mémoire (7,7 Go, 2 pris par les navigateurs). Vérifiée sur GitHub en 4 min — et son premier passage a trouvé `aiosqlite` installé en local et déclaré nulle part |
 | front #63 | Un compteur de doc qui avait dérivé | 286 assertions annoncées contre 287 comptées, et la raison pour laquelle une fixture reste datée d'avant #123 est désormais écrite |
 
-**État au 2026-10-17 : 77 livrés, 7 livrés en partie, 54 à faire, 6 décisions à prendre, 3 écartés sur mesure.**
-Soit **53 % de l’arborescence livrée** (77 sur 144, les écartés étant hors total : une décision prise n’est pas un retard). 53,47 % exactement — il faut 78 cases pour que l’arrondi change.
+**État au 2026-10-24 : 78 livrés, 7 livrés en partie, 51 à faire, 6 décisions à prendre, 5 écartés sur mesure.**
+Soit **55 % de l’arborescence livrée** (78 sur 142, les écartés étant hors total : une décision prise n’est pas un retard). 54,93 % exactement.
+**Et la barre a bougé de DEUX points pour UNE seule case cochée** — c’est arithmétique, pas une faveur : le lot 10b5-1 livre une feuille et en écarte **deux sur mesure**, et un élément écarté quitte le dénominateur. 77/144 = 53,47 % devient 78/142 = 54,93 %. Une décision prise n’est pas un retard, mais elle n’est pas non plus une livraison : ce qui a été ajouté au terminal, c’est **une** feuille.
 Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur le poste, qui n’y arrive plus), outils MCP 46 → **80** (relus par `list_tools()`, qui compte des outils enregistrés et non des décorateurs), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
 
 **La barre bouge peu alors que six livraisons sont tombées le 19/09, et c’est normal** : elles ont surtout corrigé des chiffres FAUX, pas ajouté des fonctions. Une prime de +3 816 % remplacée par un vide qui s’explique, un cron mort rendu audible, XOM qui repasse de « aucune donnée » à 31 concepts sur vingt ans — rien de tout cela n’est une case de l’arborescence. L’avancement compte des ajouts ; il ne compte pas la justesse. Neuf livraisons plus tard la barre n’a bougé que d’un point, et deux d’entre elles ne touchent même pas le terminal : elles réparent la façon dont on le vérifie.
@@ -140,6 +141,7 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 | Cônes de volatilité réalisée | Fiche ticker › Risque | back #157 + front #72 |
 | Volatilité implicite et chaîne d’options | Fiche ticker › Risque | back #156 + front #72 |
 | Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Socle technique | back #151 + back #167 |
+| Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | back #173 |
 
 ### Livrés en partie
 
@@ -159,7 +161,6 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
 | Passer yfinance en 1.x, ou corriger la compatibilité pandas 3 | Socle technique | Correctif | non officiel | repair=True plante avec pandas 3.0.5 (ValueError) ; la branche 0.2 n’est plus maintenue. Tester history, .info et earnings_dates avant. |
-| Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | Ajout | officiel | Distingue une vente programmée d’une vente discrétionnaire. |
 
 ### Priorité 2
 
@@ -172,7 +173,7 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 | Auditeur et attestation du contrôle interne | Fiche ticker › Qualité | Ajout | officiel | Tiré du XBRL du dépôt. |
 | Dilution à venir : programme ATM, enregistrement S-3 | Fiche ticker › Qualité | Ajout | officiel | Signal utile sur les petites capitalisations. |
 | Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana) | Fiche ticker › Halal | Ajout | officiel | Un signal « détenu par des fonds charia », jamais un verdict. |
-| Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders | Fiche ticker › Smart Money | Ajout | non officiel | Le Form 4 ne couvre que les US ; get_major_holders est déjà écrit. |
+| Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders | Fiche ticker › Smart Money | Ajout | non officiel | Le Form 4 ne couvre que les US. **Fiche corrigée le 24/10/2026** : « get_major_holders est déjà écrit » se lisait comme « déjà dans le back ». Mesuré : **0 occurrence dans tout le dépôt**. La méthode existe côté yfinance, elle n’est branchée nulle part ici — la feuille coûte une implémentation entière, pas un branchement. |
 | Accumulation d’un bloc 13D/G (comparaison au dépôt précédent) | Fiche ticker › Smart Money | Ajout | officiel | Repère un activiste qui monte. |
 | Historique propre des surprises, profondeur 10 ans | Fiche ticker › Résultats & Calendrier | Remplace | scraping | Remplace les 12 lignes actuelles, dont la forme diffère de FMP. |
 | Guidance et réconciliation non-GAAP du communiqué de résultats | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Le vrai manque du module résultats, avant les transcripts. Parsing heuristique. |
@@ -200,8 +201,6 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 | Pairs alternatifs « les gens regardent aussi » | Fiche ticker › Valorisation › Valorisation relative | Ajout | non officiel | AIXA.DE → WAF.DE, EVT.DE, JEN.DE, IFX.DE : pairs hors US. |
 | Multiples justifiés (P/E, P/B) | Fiche ticker › Valorisation › Valorisation relative | Ajout | calcul interne | Multiple cohérent avec la croissance et le ROE. |
 | Lettres de commentaires de la SEC (CORRESP) | Fiche ticker › Qualité | Ajout | officiel | Alerte comptable précoce. |
-| Achats nets des initiés sur 6 mois | Fiche ticker › Smart Money | Ajout | non officiel | Synthèse prête à l’emploi, utile hors US. |
-| Drapeaux d’anomalie des Form 144, Forms 3 et 5 | Fiche ticker › Smart Money | Ajout | officiel | Complète les préavis de vente déjà affichés. |
 | Défauts de livraison (fails-to-deliver) | Fiche ticker › Smart Money | Ajout | officiel | Complète le short interest FINRA. |
 | Volumes échangés hors bourse (ATS, hebdomadaire) | Fiche ticker › Smart Money | Ajout | officiel | Publié avec 2 à 4 semaines de retard. |
 | Politique de trading des initiés, attributions proches d’une info privilégiée, TSR des pairs, courses aux procurations | Fiche ticker › Gouvernance | Ajout | officiel | Champs non lus du même document. audit_fees et beneficial_ownership restent exclus (doctrine). |
@@ -228,6 +227,8 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 - **Récupération groupée : yf.download et /v7/finance/quote en lot** (Écarté sur mesure, Socle technique) — yf.download n’est pas un appel groupé : la bibliothèque télécharge titre par titre dans des fils parallèles. Mesuré dans des processus neufs : aucun gain (1,01 s contre 1,02 s sur 25 titres). Le gain du premier essai était un artefact.
 - **Ratios AAOIFI mesurés, sans verdict : dette / cap. moyenne 36 mois, trésorerie et placements / cap., créances / actif, revenus d’intérêts / CA** (Refusé le 17/09/2026, Fiche ticker › Halal) — Un ratio calculé et affiché passerait pour un contrôle de conformité, même présenté comme une mesure. Le statut halal reste une saisie manuelle et sourcée.
 - **Montant de purification des dividendes** (Refusé le 17/09/2026, Fiche ticker › Halal) — Même décision, et aucune source gratuite ne donne la part de revenus non conformes.
+- **Achats nets des initiés sur 6 mois** (Refusé sur mesure le 24/10/2026, Fiche ticker › Smart Money) — La fiche annonçait « utile hors US » : **mesuré faux sur 7 tickers hors US sur 7**. `netSharePurchaseActivity` rend `Purchases 0 / 0 transaction` et `Sales <NA>` sur AIXA.DE, RIO.L, NVO, 6525.T, MC.PA et SAP.DE, et **lève** sur VOXR.DE. La cause est structurelle : Yahoo dérive cette synthèse des Form 4 de la SEC, qui n’existent pas hors US — et ces zéros sont des ABSENCES, pas des mesures. Sur US c’est un DOUBLON de `net_shares`/`net_value`, que `/insiders` sert déjà sur 180 jours par défaut, soit exactement 6 mois — **et un doublon qui compte autre chose** : sur EOG, Yahoo annonce **83 987 actions achetées en 36 transactions** quand la doctrine open-market en compte **0**, parce qu’il range les attributions et les exercices d’options dans ses « achats ». Les ventes, elles, concordent à l’action près (54 204 / 4). Voir `docs/smart-money-10b5-1.md` §3.
+- **Drapeaux d’anomalie des Form 144, Forms 3 et 5** (Refusé sur mesure le 24/10/2026, Fiche ticker › Smart Money) — Mesuré sur 8 émetteurs et **730 jours**, la fenêtre maximale de l’endpoint : **2 Form 5** en tout, sur un seul émetteur et un seul initié, soit **0,13 %** des 1 563 Form 4 de la même fenêtre ; et **17 Form 3 portant 0 transaction**, puisque c’est un état de détention initial. edgartools 5.49 n’expose **aucun** des champs d’anomalie du schéma (`form3HoldingsReported`, `form4TransactionsReported`, `notSubjectToSection16`, `deemedExecutionDate`, `dateOfOriginalSubmission` : 0 occurrence chacun). Quant au volet Form 144 « annoncé vs exécuté », c’est la jointure que le dépôt a déjà refusée, et elle reste réellement coûteuse. Un drapeau à portée a été **nommé sans être livré**, parce que la feuille ne le nomme pas : le retard de déclaration du Form 4 (433 transactions, médiane 2 jours, 6,5 % au-delà de 4). Voir `docs/smart-money-10b5-1.md` §4.
 
 ### Constaté pendant les livraisons, hors arborescence
 
@@ -432,10 +433,10 @@ Nouvel onglet ; la route /halal existe mais n’est affichée nulle part.
 | Élément | Type | P | Fiabilité | Source | Pourquoi |
 |---|---|---|---|---|---|
 | Plans de cession 10b5-1 et valeur nette par transaction | Ajout | P1 | officiel | edgartools TransactionSummary | Distingue une vente programmée d’une vente discrétionnaire. |
-| Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders | Ajout | P2 | non officiel | yfinance | Le Form 4 ne couvre que les US ; get_major_holders est déjà écrit. |
+| Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders | Ajout | P2 | non officiel | yfinance | Le Form 4 ne couvre que les US. **Fiche corrigée le 24/10/2026** : « get_major_holders est déjà écrit » se lisait comme « déjà dans le back ». Mesuré : **0 occurrence dans tout le dépôt**. La méthode existe côté yfinance, elle n’est branchée nulle part ici — la feuille coûte une implémentation entière, pas un branchement. |
 | Accumulation d’un bloc 13D/G (comparaison au dépôt précédent) | Ajout | P2 | officiel | edgartools | Repère un activiste qui monte. |
-| Achats nets des initiés sur 6 mois | Ajout | P3 | non officiel | Yahoo netSharePurchaseActivity | Synthèse prête à l’emploi, utile hors US. |
-| Drapeaux d’anomalie des Form 144, Forms 3 et 5 | Ajout | P3 | officiel | edgartools | Complète les préavis de vente déjà affichés. |
+| Achats nets des initiés sur 6 mois | Ajout | P3 | non officiel | Yahoo netSharePurchaseActivity | **ÉCARTÉ SUR MESURE le 24/10/2026.** « Utile hors US » est **mesuré faux sur 7 tickers hors US sur 7** : `netSharePurchaseActivity` rend `Purchases 0 / 0 transaction` et `Sales <NA>`, et lève sur VOXR.DE — Yahoo dérive cette synthèse des Form 4, absents hors US. Sur US, doublon de `net_shares`/`net_value` déjà servis sur 180 j (= 6 mois), **et doublon qui compte autre chose** : 83 987 actions « achetées » sur EOG contre 0 en open-market. Voir `docs/smart-money-10b5-1.md` §3. |
+| Drapeaux d’anomalie des Form 144, Forms 3 et 5 | Ajout | P3 | officiel | edgartools | **ÉCARTÉ SUR MESURE le 24/10/2026.** Sur 730 j, la fenêtre maximale de l’endpoint : **2 Form 5** (0,13 % des 1 563 Form 4, un seul émetteur, un seul initié) et **17 Form 3 portant 0 transaction**. edgartools 5.49 n’expose aucun des cinq champs d’anomalie du schéma. Le volet Form 144 « annoncé vs exécuté » est la jointure déjà refusée. Voir `docs/smart-money-10b5-1.md` §4. |
 | Défauts de livraison (fails-to-deliver) | Ajout | P3 | officiel | SEC | Complète le short interest FINRA. |
 | Volumes échangés hors bourse (ATS, hebdomadaire) | Ajout | P3 | officiel | FINRA OTC | Publié avec 2 à 4 semaines de retard. |
 

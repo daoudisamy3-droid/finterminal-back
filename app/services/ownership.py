@@ -77,12 +77,25 @@ PLANNED_SALES_DISCLAIMER = (
     "avec les transactions exécutées du signal insiders (Form 4)."
 )
 
-# TODO (hors périmètre de cette PR) : rapprocher les Form 144 des Form 4 pour
-# afficher « annoncé vs exécuté » — le préavis EOG/Crisp du 2026-05-28
-# (1 887 actions à 136,17 $) correspond exactement à la transaction Form 4 déjà
-# servie par /insiders. Et exploiter `is_10b5_1_plan` dans le signal insiders
-# v2 : une vente programmée est précisément le bruit que l'asymétrie cherche à
-# écarter.
+# TODO : rapprocher les Form 144 des Form 4 pour afficher « annoncé vs
+# exécuté » — le préavis EOG/Crisp du 2026-05-28 (1 887 actions à 136,17 $)
+# correspond exactement à la transaction Form 4 déjà servie par /insiders.
+# Celui-là demande bien la jointure des deux endpoints, et elle reste chère.
+#
+# La seconde moitié de ce TODO est TRANCHÉE (2026-10-24, `docs/smart-money-10b5-1.md`)
+# et ce n'est PAS dans le sens qu'il proposait. Elle disait « exploiter
+# `is_10b5_1_plan` dans le signal insiders v2, une vente programmée étant le
+# bruit que l'asymétrie cherche à écarter ». Deux mesures l'ont retournée :
+#
+# 1. le drapeau n'a jamais eu besoin de venir d'ici. Le Form 4 porte sa propre
+#    case `<aff10b5One>`, renseignée sur 276 dépôts sur 276 et lue en 0,0003 s
+#    cumulées, sans aucun appel réseau. `/insiders` la sert déjà ;
+# 2. la faire entrer dans le VERDICT déplace 8 verdicts sur 16, et fabrique un
+#    `no_market_trades` sur trois émetteurs dont 100 % des ventes sont
+#    programmées — alors que leurs initiés ont vendu des centaines de millions.
+#
+# Le signal sert donc la RÉPARTITION (`signal.rule_10b5_1`) et laisse le
+# verdict intact. Ne pas rouvrir sans recalibrer d'abord les seuils.
 
 
 # ---------------------------------------------------------------------------

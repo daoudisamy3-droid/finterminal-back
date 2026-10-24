@@ -733,12 +733,15 @@ class EDGARService:
 
     # Version de FORME du payload caché, à incrémenter à chaque changement de
     # structure du signal. v2 = window_days_requested/effective ; v3 = signal
-    # asymétrique (selling_intensity_bps, abnormal_selling_reasons, thresholds).
+    # asymétrique (selling_intensity_bps, abnormal_selling_reasons, thresholds) ;
+    # v4 = drapeau 10b5-1 (`filing_10b5_1_plan` sur chaque transaction, bloc
+    # `rule_10b5_1` sur le signal). La FORME change des deux côtés : sans bump,
+    # tout ticker déjà chaud servirait un payload sans le drapeau pendant 6 h.
     #
     # `market_cap` n'entre PAS dans la clé : il bougerait à chaque requête et
     # ferait exploser le cache pour une normalisation dont la sensibilité est
     # très inférieure au TTL de 6 h.
-    _SMART_MONEY_CACHE_VERSION = "v3"
+    _SMART_MONEY_CACHE_VERSION = "v4"
 
     async def get_smart_money(
         self,
@@ -1113,25 +1116,27 @@ def _fetch_smart_money_sync(
     if filings is None:
         raise SourceUnavailableError("edgar", "get_filings returned None")
 
-    # Tri DESC explicite (format pyarrow utilisé par edgartools en interne).
-    try:
-        filings = filings.sort_by([("filing_date", "descending")])
-    except Exception as e:  # noqa: BLE001
-        # sort_by indisponible → on continue avec l'ordre natif (best-effort).
-        logger.debug("edgar sort_by descending échec : %s", e)
+    # Tri DESC, et il est fait ICI parce qu'il ne l'était PAS.
+    #
+    # Le code appelait `filings.sort_by([("filing_date", "descending")])` dans
+    # un try/except. Mesuré sur edgartools 5.49 : `EntityFilings` **n'expose
+    # aucune méthode de tri** (`hasattr(f, "sort_by")` est False), donc cet
+    # appel levait `AttributeError` à CHAQUE requête et était avalé en
+    # `logger.debug`. Le cap gardait quand même les dépôts les plus récents,
+    # parce que l'ordre natif de la sélection est déjà décroissant (vérifié
+    # sur CRWD : 138 dépôts, dates strictement décroissantes) — par chance, et
+    # non par garantie. Si cet ordre natif changeait, le cap aurait gardé les
+    # plus ANCIENS sans que rien ne le dise.
+    #
+    # On trie donc la liste nous-mêmes, sur des métadonnées déjà en main :
+    # aucun appel réseau, et la garantie devient réelle. Le tri précède le cap,
+    # sinon il ne sert à rien.
+    filings_all = list(filings)
+    filings_all.sort(key=lambda f: (_filing_date(f) or date.min), reverse=True)
 
-    try:
-        total_in_window = len(filings)
-    except TypeError:
-        total_in_window = 0
-
+    total_in_window = len(filings_all)
     window_truncated = total_in_window > max_filings
-
-    if hasattr(filings, "head"):
-        bounded = filings.head(max_filings)
-    else:
-        bounded = filings[:max_filings]
-    filings_list = list(bounded)
+    filings_list = filings_all[:max_filings]
 
     if not filings_list:
         empty_signal = compute_smart_money_signal(

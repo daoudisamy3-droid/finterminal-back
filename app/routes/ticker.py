@@ -1031,6 +1031,16 @@ async def get_insiders(
 
     Le cap de filings peut réduire la fenêtre réellement couverte : lire
     `signal.window_days_effective`, pas le `window_days` demandé.
+
+    **Plans de cession 10b5-1.** Chaque transaction porte
+    `filing_10b5_1_plan` et `signal.rule_10b5_1` répartit les cessions entre
+    programmées, discrétionnaires et inconnues. Le drapeau est la case
+    officielle du Form 4 (`aff10b5One`), connue au niveau du DÉPÔT et recopiée
+    sur ses transactions — à ne pas confondre avec les préavis Form 144 de
+    `/ownership-filings`. `null` ≠ `false`. **Il n'entre pas dans le
+    verdict** : mesuré, l'y faire entrer déplacerait 8 verdicts sur 16
+    (cf. `docs/smart-money-10b5-1.md`).
+
     Non-US → 404 `out_of_coverage`."""
     _require_us_coverage(symbol, "Signal insiders (Form 4)")
     fmp, edgar, yfsvc = services

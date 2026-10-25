@@ -573,6 +573,44 @@ contrôle d'accès, qui empêche un modèle de poser le verdict** — la clé pa
 partant en clair dans le bundle du SPA, un POST derrière elle serait ouvert à
 quiconque ouvre les devtools.
 
+### Décision proposée au lot 1, et pourquoi le cas de `halal_status` ne se recopie PAS
+
+Le réflexe est de conclure « donc un script local, comme `set_halal_status` ».
+**C'est insuffisant, et la raison est dans la nature de la donnée.** Un statut
+halal est un verdict **humain** recopié d'un certificateur : le faire saisir par
+un humain est exactement juste. Une proposition est une sortie **de machine**
+dont toute la valeur tient à l'instant où elle a été produite — le lot 1 promet
+un prix d'entrée pris à la première clôture **APRÈS** la proposition. Si seul un
+humain écrit, l'horodatage devient celui de sa **transcription**, pas celui de la
+proposition, et la garantie de non-connaissance du futur tombe avec. On aurait un
+journal inattaquable d'une date fausse.
+
+Trois chemins, et le défaut de chacun :
+
+| chemin | ce qui cloche |
+|---|---|
+| route d'écriture derrière la clé partagée | la clé part dans le bundle : un journal servant à **juger** l'équipe serait falsifiable par quiconque ouvre les devtools, et l'horodatage serait auto-déclaré |
+| saisie humaine (modèle `set_halal_status`) | l'horodatage devient celui de la transcription → le prix d'entrée n'est plus « la clôture d'après », et la cadence quotidienne demande un travail manuel que le cadrage exclut |
+| **script local lancé par la session qui propose** | aucune surface publique, aucune clé nouvelle, et l'horodatage est celui de la **base** |
+
+**Retenu : le troisième**, avec trois contraintes qui en font la valeur et qui
+sont à écrire dans le lot, pas supposées :
+
+1. **La table est en AJOUT SEUL, et le script n'expose aucun chemin de
+   modification ni de suppression.** Un journal qu'on peut réécrire ne mesure
+   rien.
+2. **L'horodatage vient du serveur de base, jamais de l'appelant.** C'est la
+   seule valeur qu'un processus qui se juge lui-même ne peut pas choisir.
+3. **Aucun outil MCP d'écriture n'est ajouté** : la surface de lecture reste en
+   lecture seule, donc un modèle qui consulte le portefeuille fictif ne peut pas
+   récrire son propre historique. C'est la moitié de la garantie du dépôt qui,
+   elle, se recopie telle quelle.
+
+Coût assumé et nommé : les propositions ne peuvent être enregistrées que depuis
+une session qui a `DATABASE_URL`, donc depuis le poste. C'est déjà la condition
+de toutes les ingestions du dépôt (`refresh_*`), et c'est le prix de n'ouvrir
+aucune route d'écriture sur une API dont la clé est publique.
+
 ### Où les jeux neufs se brancheront : `/health` suit 8 jeux, avec un seuil chacun
 
 La règle du bloc veut que « tout jeu reconstruit part avec sa planification, son
@@ -663,7 +701,7 @@ découvert la même chose une troisième fois.
 
 | lot | ce qui est tranché par la mesure |
 |---|---|
-| **1** portefeuille fictif | Aucun relais en écriture dans les 81 outils : la voie est un script local, pas un outil MCP. Tables neuves, donc aucun `ALTER TABLE` à risque. Le bloc de fraîcheur de `/health` suit 8 jeux avec un seuil chacun (3 à 200 j) : c'est le gabarit à remplir, pas à concevoir. |
+| **1** portefeuille fictif | Aucun relais en écriture dans les 81 outils. **Voie retenue : script local lancé par la session qui propose**, table en ajout seul, horodatage pris sur la base — pas une saisie humaine, qui daterait la transcription et non la proposition. Tables neuves, donc aucun `ALTER TABLE` à risque. Le bloc de fraîcheur de `/health` suit 8 jeux avec un seuil chacun (3 à 200 j) : gabarit à remplir, pas à concevoir. |
 | **2** exclusion éthique | Le rapprochement par ISIN **n'a pas de colonne** : ticker (56,47 %) ou rien, sauf à ingérer l'ISIN dans `universe`. GLEIF ne porte **aucun nom** et résout 52,16 % des ISIN d'AFSC. AFSC et OHCHR portent le signal ; UE et Royaume-Uni coûtent 48 Mo pour 14 noms. Scoreur : `token_sort_ratio`, jamais `WRatio` nu. Extracteur OHCHR : se vérifier contre 214, pas contre ce qu'il lit. |
 | **3** filtre sectoriel | **Trois** vocabulaires, 7 libellés communs sur 89 : une colonne par taxonomie, pas une normalisation. Le filtre mord **pendant** la recherche côté US (69 libellés) et **après** côté mondial. `AIXA` n'a aucune fiche. |
 | **4** multi-tickers | Un comité coûte **370 appels et 5,2 Mo** (`ohlcv` à `1y`), pas 14,9 Mo. Un plafond de titres **par outil** : 23 sur 37 tiennent dix titres, `ohlcv` n'en tient **pas un** au défaut. Et 61 % du temps à chaud vient de deux outils que la doctrine ne dit pas lents. |

@@ -1,0 +1,7092 @@
+{
+  "as_of": "2026-10-25",
+  "identifiers": {
+    "colonnes_identifiantes": [
+      "halal_status.isin",
+      "thirteenf_breadth.cusips",
+      "transactions.isin"
+    ],
+    "universe_colonnes": [
+      "symbol",
+      "name",
+      "sector",
+      "industry",
+      "country",
+      "market_cap",
+      "exchange",
+      "mic",
+      "summary",
+      "delisted",
+      "snapshot_date",
+      "snapshot_date_source",
+      "provenance",
+      "upstream_confirmed_at"
+    ],
+    "universe_total": 127143,
+    "universe_vivants": 105794,
+    "universe_symboles_distincts": 127143,
+    "universe_noms_non_nuls": 126222,
+    "transactions_isin_distincts": 8,
+    "halal_status_lignes": 0,
+    "watchlist": [
+      "6525.T",
+      "ARDX",
+      "KEX",
+      "MPWR",
+      "RS",
+      "TTAN"
+    ],
+    "isin_sur_universe": false
+  },
+  "write": {
+    "outils_mcp_total": 81,
+    "noms_en_double": 0,
+    "relais_en_ecriture": {
+      "get": 86,
+      "post": 0,
+      "put": 0,
+      "patch": 0,
+      "delete": 0
+    },
+    "outils_nommant_une_ecriture": [],
+    "tables_non_reconstructibles": [
+      "transactions"
+    ],
+    "note": "Un outil d'écriture n'existe pas : le dépôt documente que c'est l'ABSENCE d'outil MCP, et non un contrôle d'accès, qui empêche un modèle de poser un verdict (cf. `scripts/set_halal_status.py`)."
+  },
+  "var": {
+    "lignes": [
+      {
+        "ticker": "RIO",
+        "quote_symbol": "RIO",
+        "isin": "US7672041008",
+        "currency": "USD",
+        "weight": 0.132202908542651,
+        "quantity": 0.54168507,
+        "seances_disponibles": 9147,
+        "premiere_seance": "1990-06-28",
+        "derniere_seance": "2026-10-23"
+      },
+      {
+        "ticker": "AIXA",
+        "quote_symbol": "AIXA.DE",
+        "isin": "DE000A0WMPJ6",
+        "currency": "EUR",
+        "weight": 0.09338744060635067,
+        "quantity": 1.00136051,
+        "seances_disponibles": 7411,
+        "premiere_seance": "1997-11-11",
+        "derniere_seance": "2026-10-23"
+      },
+      {
+        "ticker": "EOG",
+        "quote_symbol": "EOG",
+        "isin": "US26875P1012",
+        "currency": "USD",
+        "weight": 0.18077994331208327,
+        "quantity": 0.37901706,
+        "seances_disponibles": 9332,
+        "premiere_seance": "1989-10-04",
+        "derniere_seance": "2026-10-23"
+      },
+      {
+        "ticker": "TMDX",
+        "quote_symbol": "TMDX",
+        "isin": "US89377M1099",
+        "currency": "USD",
+        "weight": 0.20645788791371128,
+        "quantity": 0.9975679,
+        "seances_disponibles": 1881,
+        "premiere_seance": "2019-05-02",
+        "derniere_seance": "2026-10-23"
+      },
+      {
+        "ticker": "AIXA.DE",
+        "quote_symbol": "AIXA.DE",
+        "isin": "DE000A0WMPJ6",
+        "currency": "EUR",
+        "weight": 0.09326055868365596,
+        "quantity": 1.0,
+        "seances_disponibles": 7411,
+        "premiere_seance": "1997-11-11",
+        "derniere_seance": "2026-10-23"
+      },
+      {
+        "ticker": "TTAN",
+        "quote_symbol": "TTAN",
+        "isin": "US81764X1037",
+        "currency": "USD",
+        "weight": 0.29391126094154796,
+        "quantity": 1.15391443,
+        "seances_disponibles": 467,
+        "premiere_seance": "2024-12-12",
+        "derniere_seance": "2026-10-23"
+      }
+    ],
+    "nb_lignes": 6,
+    "intersection_seances": 457,
+    "intersection_premiere": "2024-12-12",
+    "intersection_derniere": "2026-10-23",
+    "ligne_la_plus_courte": 467,
+    "lignes_partageant_un_isin": {
+      "DE000A0WMPJ6": [
+        "AIXA",
+        "AIXA.DE"
+      ]
+    },
+    "poids_cumule_des_doublons": {
+      "DE000A0WMPJ6": 0.186648
+    },
+    "seuils_du_depot": {
+      "var_95_cvar_95": 189,
+      "var_99_cvar_99": 504,
+      "regression": 378,
+      "ratios_moyenne": 756,
+      "garch": 1000,
+      "covariance_portefeuille": 250
+    },
+    "seuils_franchis_sur_intersection": {
+      "var_95_cvar_95": true,
+      "var_99_cvar_99": false,
+      "regression": true,
+      "ratios_moyenne": false,
+      "garch": false,
+      "covariance_portefeuille": true
+    },
+    "historique_portefeuille": {
+      "points": 168,
+      "sessions": 168,
+      "complete_points": 168,
+      "from": "2026-03-03",
+      "to": "2026-10-23"
+    },
+    "concentration": {
+      "servie": {
+        "basis": "current_value_eur",
+        "lines": 6,
+        "hhi": 0.1965864315900901,
+        "equal_weight_hhi": 0.16666666666666666,
+        "effective_lines": 5.0868210583583835,
+        "max_weight": 0.2939112609415479
+      },
+      "fusionnee_par_isin": {
+        "lines": 5,
+        "hhi": 0.2140051613600601,
+        "effective_lines": 4.672784495685676,
+        "max_weight": 0.2939112609415479
+      }
+    },
+    "faisabilite_numerique": {
+      "intersection_observations": 456,
+      "lignes_telles_que_servies": {
+        "lignes": [
+          "RIO",
+          "AIXA",
+          "EOG",
+          "TMDX",
+          "AIXA.DE",
+          "TTAN"
+        ],
+        "poids_normalises": [
+          0.132203,
+          0.093387,
+          0.18078,
+          0.206458,
+          0.093261,
+          0.293911
+        ],
+        "observations": 456,
+        "rang_covariance": 5,
+        "rang_plein": false,
+        "valeur_propre_min": 6.088666627889369e-19,
+        "cholesky_reussit": true,
+        "cholesky_erreur": null,
+        "correlation_max_hors_diagonale": 1.0,
+        "var_95_historique_pct": 2.4037,
+        "cvar_95_historique_pct": 3.6748,
+        "var_95_parametrique_pct": 2.8596,
+        "var_95_monte_carlo_pct": 2.7636
+      },
+      "lignes_fusionnees_par_isin": {
+        "lignes": [
+          "RIO",
+          "AIXA",
+          "EOG",
+          "TMDX",
+          "TTAN"
+        ],
+        "poids_normalises": [
+          0.132203,
+          0.186648,
+          0.18078,
+          0.206458,
+          0.293911
+        ],
+        "observations": 456,
+        "rang_covariance": 5,
+        "rang_plein": true,
+        "valeur_propre_min": 0.0002755672025357091,
+        "cholesky_reussit": true,
+        "cholesky_erreur": null,
+        "correlation_max_hors_diagonale": 0.20434433812529973,
+        "var_95_historique_pct": 2.4037,
+        "cvar_95_historique_pct": 3.6748,
+        "var_95_parametrique_pct": 2.8596,
+        "var_95_monte_carlo_pct": 2.7612
+      }
+    }
+  },
+  "industry": {
+    "universe_total": 127143,
+    "universe_industry_renseigne": 110222,
+    "universe_industry_taux": 86.69,
+    "universe_industries_distinctes": 69,
+    "universe_industries": [
+      "Aerospace & Defense",
+      "Air Freight & Logistics",
+      "Airlines",
+      "Auto Components",
+      "Automobiles",
+      "Banks",
+      "Beverages",
+      "Biotechnology",
+      "Building Products",
+      "Capital Markets",
+      "Chemicals",
+      "Commercial Services & Supplies",
+      "Communications Equipment",
+      "Construction & Engineering",
+      "Construction Materials",
+      "Consumer Finance",
+      "Containers & Packaging",
+      "Distributors",
+      "Diversified Consumer Services",
+      "Diversified Financial Services",
+      "Diversified Telecommunication Services",
+      "Electrical Equipment",
+      "Electric Utilities",
+      "Electronic Equipment, Instruments & Components",
+      "Energy Equipment & Services",
+      "Entertainment",
+      "Equity Real Estate Investment Trusts (REITs)",
+      "Food Products",
+      "Food & Staples Retailing",
+      "Gas Utilities",
+      "Health Care Equipment & Supplies",
+      "Health Care Providers & Services",
+      "Health Care Technology",
+      "Hotels, Restaurants & Leisure",
+      "Household Durables",
+      "Household Products",
+      "Independent Power and Renewable Electricity Producers",
+      "Industrial Conglomerates",
+      "Insurance",
+      "Interactive Media & Services",
+      "Internet & Direct Marketing Retail",
+      "IT Services",
+      "Leisure Products",
+      "Life Sciences Tools & Services",
+      "Machinery",
+      "Marine",
+      "Media",
+      "Metals & Mining",
+      "Mortgage Real Estate Investment Trusts (REITs)",
+      "Multiline Retail",
+      "Multi-Utilities",
+      "Oil, Gas & Consumable Fuels",
+      "Paper & Forest Products",
+      "Personal Products",
+      "Pharmaceuticals",
+      "Professional Services",
+      "Real Estate Management & Development",
+      "Road & Rail",
+      "Semiconductors & Semiconductor Equipment",
+      "Software",
+      "Specialty Retail",
+      "Technology Hardware, Storage & Peripherals",
+      "Textiles, Apparel & Luxury Goods",
+      "Thrifts & Mortgage Finance",
+      "Tobacco",
+      "Trading Companies & Distributors",
+      "Transportation Infrastructure",
+      "Water Utilities",
+      "Wireless Telecommunication Services"
+    ],
+    "universe_secteurs": [
+      "Communication Services",
+      "Consumer Discretionary",
+      "Consumer Staples",
+      "Energy",
+      "Financials",
+      "Health Care",
+      "Industrials",
+      "Information Technology",
+      "Materials",
+      "Real Estate",
+      "Utilities"
+    ],
+    "profils": [
+      {
+        "symbol": "6525.T",
+        "http_status": 200,
+        "source": "yfinance",
+        "industry": "Semiconductor Equipment & Materials",
+        "sector": "Technology",
+        "isin": null
+      },
+      {
+        "symbol": "AIXA",
+        "http_status": 404,
+        "source": null,
+        "industry": null,
+        "sector": null,
+        "isin": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "http_status": 200,
+        "source": "yfinance",
+        "industry": "Semiconductor Equipment & Materials",
+        "sector": "Technology",
+        "isin": null
+      },
+      {
+        "symbol": "ARDX",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Biotechnology",
+        "sector": "Healthcare",
+        "isin": "US0396971071"
+      },
+      {
+        "symbol": "CRWD",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Software - Infrastructure",
+        "sector": "Technology",
+        "isin": "US22788C1053"
+      },
+      {
+        "symbol": "EOG",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Oil & Gas Exploration & Production",
+        "sector": "Energy",
+        "isin": "US26875P1012"
+      },
+      {
+        "symbol": "KEX",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Marine Shipping",
+        "sector": "Industrials",
+        "isin": "US4972661064"
+      },
+      {
+        "symbol": "MPWR",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Semiconductors",
+        "sector": "Technology",
+        "isin": "US6098391054"
+      },
+      {
+        "symbol": "NVO",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Drug Manufacturers - General",
+        "sector": "Healthcare",
+        "isin": "US6701002056"
+      },
+      {
+        "symbol": "RIO",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Industrial Materials",
+        "sector": "Basic Materials",
+        "isin": "US7672041008"
+      },
+      {
+        "symbol": "RS",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Steel",
+        "sector": "Basic Materials",
+        "isin": "US7595091023"
+      },
+      {
+        "symbol": "TMDX",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Medical - Devices",
+        "sector": "Healthcare",
+        "isin": "US89377M1099"
+      },
+      {
+        "symbol": "TTAN",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Software - Application",
+        "sector": "Technology",
+        "isin": "US81764X1037"
+      },
+      {
+        "symbol": "VOXR",
+        "http_status": 200,
+        "source": "fmp",
+        "industry": "Other Precious Metals",
+        "sector": "Basic Materials",
+        "isin": "CA92919F1036"
+      }
+    ],
+    "profil_industry_renseigne": 13,
+    "profil_isin_renseigne": 11,
+    "profil_servis": 13,
+    "profil_sources": {
+      "yfinance": 2,
+      "fmp": 11
+    },
+    "profil_isin_par_source": {
+      "fmp": 11,
+      "yfinance": 0
+    },
+    "vocabulaires": {
+      "universe_financedatabase": {
+        "libelles": 69,
+        "secteurs": 11,
+        "servi_par": [
+          "/screener",
+          "/peers",
+          "items de l'univers"
+        ]
+      },
+      "screener_global_yahoo": {
+        "libelles_utilisables": 89,
+        "libelles_declares_mais_vides": 56,
+        "intersection_des_deux_listes": [],
+        "liste_utilisables": [
+          "Advertising Agencies",
+          "Agricultural Inputs",
+          "Airlines",
+          "Aluminum",
+          "Apparel Manufacturing",
+          "Apparel Retail",
+          "Asset Management",
+          "Auto & Truck Dealerships",
+          "Auto Manufacturers",
+          "Auto Parts",
+          "Biotechnology",
+          "Broadcasting",
+          "Building Materials",
+          "Capital Markets",
+          "Chemicals",
+          "Coking Coal",
+          "Communication Equipment",
+          "Computer Hardware",
+          "Confectioners",
+          "Conglomerates",
+          "Consulting Services",
+          "Consumer Electronics",
+          "Copper",
+          "Credit Services",
+          "Department Stores",
+          "Discount Stores",
+          "Education & Training Services",
+          "Electronic Components",
+          "Electronic Gaming & Multimedia",
+          "Entertainment",
+          "Farm Products",
+          "Financial Conglomerates",
+          "Food Distribution",
+          "Footwear & Accessories",
+          "Furnishings, Fixtures & Appliances",
+          "Gambling",
+          "Gold",
+          "Grocery Stores",
+          "Health Information Services",
+          "Healthcare Plans",
+          "Home Improvement Retail",
+          "Household & Personal Products",
+          "Industrial Distribution",
+          "Information Technology Services",
+          "Infrastructure Operations",
+          "Insurance Brokers",
+          "Internet Content & Information",
+          "Internet Retail",
+          "Leisure",
+          "Lodging",
+          "Lumber & Wood Production",
+          "Luxury Goods",
+          "Marine Shipping",
+          "Medical Care Facilities",
+          "Medical Devices",
+          "Medical Distribution",
+          "Metal Fabrication",
+          "Mortgage Finance",
+          "Other Industrial Metals & Mining",
+          "Other Precious Metals & Mining",
+          "Packaged Foods",
+          "Packaging & Containers",
+          "Paper & Paper Products",
+          "Personal Services",
+          "Pharmaceutical Retailers",
+          "Publishing",
+          "Railroads",
+          "Real Estate Services",
+          "Recreational Vehicles",
+          "Residential Construction",
+          "Resorts & Casinos",
+          "Restaurants",
+          "Semiconductors",
+          "Shell Companies",
+          "Silver",
+          "Solar",
+          "Specialty Business Services",
+          "Specialty Chemicals",
+          "Specialty Industrial Machinery",
+          "Specialty Retail",
+          "Steel",
+          "Telecom Services",
+          "Textile Manufacturing",
+          "Thermal Coal",
+          "Tobacco",
+          "Travel Services",
+          "Trucking",
+          "Uranium",
+          "Waste Management"
+        ],
+        "liste_vides": [
+          "Aerospace Defense",
+          "Airports Air Services",
+          "Banks Diversified",
+          "Banks Regional",
+          "Beverages - Brewers",
+          "Beverages - Non-Alcoholic",
+          "Beverages - Wineries & Distilleries",
+          "Building Products Equipment",
+          "Business Equipment Supplies",
+          "Diagnostics Research",
+          "Drug Manufacturers General",
+          "Drug Manufacturers Specialty Generic",
+          "Electrical Equipment Parts",
+          "Electronics Computer Distribution",
+          "Engineering Construction",
+          "Farm Heavy Construction Machinery",
+          "Financial Data Stock Exchanges",
+          "Insurance Diversified",
+          "Insurance Life",
+          "Insurance Property Casualty",
+          "Insurance Reinsurance",
+          "Insurance Specialty",
+          "Integrated Freight Logistics",
+          "Medical Instruments Supplies",
+          "Oil Gas Drilling",
+          "Oil Gas E P",
+          "Oil Gas Equipment Services",
+          "Oil Gas Integrated",
+          "Oil Gas Midstream",
+          "Oil Gas Refining Marketing",
+          "Pollution Treatment Controls",
+          "Real Estate Development",
+          "Real Estate Diversified",
+          "Reit Diversified",
+          "Reit Healthcare Facilities",
+          "Reit Hotel Motel",
+          "Reit Industrial",
+          "Reit Mortgage",
+          "Reit Office",
+          "Reit Residential",
+          "Reit Retail",
+          "Reit Specialty",
+          "Rental Leasing Services",
+          "Scientific Technical Instruments",
+          "Security Protection Services",
+          "Semiconductor Equipment Materials",
+          "Software Application",
+          "Software Infrastructure",
+          "Staffing Employment Services",
+          "Tools Accessories",
+          "Utilities Diversified",
+          "Utilities Independent Power Producers",
+          "Utilities Regulated Electric",
+          "Utilities Regulated Gas",
+          "Utilities Regulated Water",
+          "Utilities Renewable"
+        ],
+        "regions": 50,
+        "places": 74,
+        "secteurs": 11
+      },
+      "profile_fmp_et_yahoo": {
+        "libelles_observes": [
+          "Biotechnology",
+          "Drug Manufacturers - General",
+          "Industrial Materials",
+          "Marine Shipping",
+          "Medical - Devices",
+          "Oil & Gas Exploration & Production",
+          "Other Precious Metals",
+          "Semiconductor Equipment & Materials",
+          "Semiconductors",
+          "Software - Application",
+          "Software - Infrastructure",
+          "Steel"
+        ],
+        "absents_de_universe_industry": [
+          "Drug Manufacturers - General",
+          "Industrial Materials",
+          "Marine Shipping",
+          "Medical - Devices",
+          "Oil & Gas Exploration & Production",
+          "Other Precious Metals",
+          "Semiconductor Equipment & Materials",
+          "Semiconductors",
+          "Software - Application",
+          "Software - Infrastructure",
+          "Steel"
+        ],
+        "presents_dans_universe_industry": [
+          "Biotechnology"
+        ]
+      },
+      "recouvrement_global_contre_financedatabase": {
+        "communs": [
+          "Airlines",
+          "Biotechnology",
+          "Capital Markets",
+          "Chemicals",
+          "Entertainment",
+          "Specialty Retail",
+          "Tobacco"
+        ],
+        "nb_communs": 7
+      },
+      "fmp_contre_yahoo_orthographes": {
+        "egalite_exacte_avec_les_utilisables": [
+          "Biotechnology",
+          "Marine Shipping",
+          "Semiconductors",
+          "Steel"
+        ],
+        "rapproches_apres_normalisation": {
+          "Medical - Devices": "Medical Devices"
+        },
+        "retrouves_dans_les_industries_VIDES": {
+          "Drug Manufacturers - General": "Drug Manufacturers General",
+          "Software - Application": "Software Application",
+          "Software - Infrastructure": "Software Infrastructure"
+        },
+        "retrouves_dans_les_VIDES_seulement_en_supprimant_le_et": {
+          "Semiconductor Equipment & Materials": "Semiconductor Equipment Materials"
+        },
+        "introuvables_partout": [
+          "Industrial Materials",
+          "Oil & Gas Exploration & Production",
+          "Other Precious Metals"
+        ],
+        "comptes": {
+          "servis": 12,
+          "exacts": 4,
+          "apres_normalisation": 1,
+          "dans_les_vides": 3,
+          "dans_les_vides_sans_et": 1,
+          "introuvables": 3
+        }
+      }
+    },
+    "filtrage_des_activites_interdites": {
+      "familles": {
+        "banques": [
+          "Banks",
+          "Thrifts & Mortgage Finance",
+          "Capital Markets",
+          "Consumer Finance"
+        ],
+        "assurances": [
+          "Insurance"
+        ],
+        "alcool_et_tabac": [
+          "Beverages",
+          "Tobacco"
+        ],
+        "jeux_et_loisirs": [
+          "Hotels, Restaurants & Leisure"
+        ],
+        "armement": [
+          "Aerospace & Defense"
+        ]
+      },
+      "screener_us_lignes_par_industrie": {
+        "Banks": 495,
+        "Thrifts & Mortgage Finance": 11,
+        "Capital Markets": 576,
+        "Consumer Finance": 86,
+        "Insurance": 159,
+        "Beverages": 26,
+        "Tobacco": 4,
+        "Hotels, Restaurants & Leisure": 131,
+        "Aerospace & Defense": 62
+      },
+      "screener_global_industries_vides": [
+        "Aerospace Defense",
+        "Airports Air Services",
+        "Banks Diversified",
+        "Banks Regional",
+        "Beverages - Brewers",
+        "Beverages - Non-Alcoholic",
+        "Beverages - Wineries & Distilleries",
+        "Building Products Equipment",
+        "Business Equipment Supplies",
+        "Diagnostics Research",
+        "Drug Manufacturers General",
+        "Drug Manufacturers Specialty Generic",
+        "Electrical Equipment Parts",
+        "Electronics Computer Distribution",
+        "Engineering Construction",
+        "Farm Heavy Construction Machinery",
+        "Financial Data Stock Exchanges",
+        "Insurance Diversified",
+        "Insurance Life",
+        "Insurance Property Casualty",
+        "Insurance Reinsurance",
+        "Insurance Specialty",
+        "Integrated Freight Logistics",
+        "Medical Instruments Supplies",
+        "Oil Gas Drilling",
+        "Oil Gas E P",
+        "Oil Gas Equipment Services",
+        "Oil Gas Integrated",
+        "Oil Gas Midstream",
+        "Oil Gas Refining Marketing",
+        "Pollution Treatment Controls",
+        "Real Estate Development",
+        "Real Estate Diversified",
+        "Reit Diversified",
+        "Reit Healthcare Facilities",
+        "Reit Hotel Motel",
+        "Reit Industrial",
+        "Reit Mortgage",
+        "Reit Office",
+        "Reit Residential",
+        "Reit Retail",
+        "Reit Specialty",
+        "Rental Leasing Services",
+        "Scientific Technical Instruments",
+        "Security Protection Services",
+        "Semiconductor Equipment Materials",
+        "Software Application",
+        "Software Infrastructure",
+        "Staffing Employment Services",
+        "Tools Accessories",
+        "Utilities Diversified",
+        "Utilities Independent Power Producers",
+        "Utilities Regulated Electric",
+        "Utilities Regulated Gas",
+        "Utilities Regulated Water",
+        "Utilities Renewable"
+      ],
+      "note": "Deux screeners, deux réponses à la même question. Le compte par industrie dit lequel sait écarter, et lequel ne sait pas."
+    }
+  },
+  "committee": {
+    "plafond_mcp_octets": 204800,
+    "titres": [
+      "MPWR",
+      "ARDX",
+      "KEX",
+      "RS",
+      "TTAN",
+      "RIO",
+      "EOG",
+      "CRWD",
+      "6525.T",
+      "AIXA.DE"
+    ],
+    "outils_par_titre": 37,
+    "appels_total": 370,
+    "servis_200": 344,
+    "refus": 26,
+    "octets_servis_total": 15620589,
+    "octets_max_une_reponse": 2054933,
+    "reponses_au_dessus_du_plafond": [
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_ohlcv",
+        "bytes": 1046257
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_ohlcv",
+        "bytes": 576247
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_ohlcv",
+        "bytes": 2054933
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_ohlcv",
+        "bytes": 1527351
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_ohlcv",
+        "bytes": 1737888
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_ohlcv",
+        "bytes": 1776259
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_ohlcv",
+        "bytes": 343704
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_ohlcv",
+        "bytes": 1406085
+      }
+    ],
+    "secondes_sequentielles": 46.7,
+    "par_outil": {
+      "ticker_profile": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 29402,
+        "octets_max": 6808,
+        "secondes_total": 0.39,
+        "secondes_max": 0.102,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_ratios": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 4687,
+        "octets_max": 495,
+        "secondes_total": 2.67,
+        "secondes_max": 0.389,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_fundamentals": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 303903,
+        "octets_max": 34521,
+        "secondes_total": 0.46,
+        "secondes_max": 0.058,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_fundamentals_long": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 525735,
+        "octets_max": 81008,
+        "secondes_total": 0.41,
+        "secondes_max": 0.067,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_quality": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 510132,
+        "octets_max": 74518,
+        "secondes_total": 0.35,
+        "secondes_max": 0.04,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_shareholder_returns": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 183044,
+        "octets_max": 31712,
+        "secondes_total": 0.28,
+        "secondes_max": 0.031,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_dcf": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 290337,
+        "octets_max": 37562,
+        "secondes_total": 0.83,
+        "secondes_max": 0.105,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_cost_of_capital": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 77455,
+        "octets_max": 9804,
+        "secondes_total": 0.72,
+        "secondes_max": 0.092,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_valuation_bands": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 161711,
+        "octets_max": 28649,
+        "secondes_total": 0.29,
+        "secondes_max": 0.036,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_relative_valuation": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 30861,
+        "octets_max": 4124,
+        "secondes_total": 14.39,
+        "secondes_max": 4.179,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_peers": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 83861,
+        "octets_max": 10199,
+        "secondes_total": 1.29,
+        "secondes_max": 0.146,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_analyst_estimates": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 11917,
+        "octets_max": 1222,
+        "secondes_total": 0.41,
+        "secondes_max": 0.051,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_estimate_revisions": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 91065,
+        "octets_max": 34624,
+        "secondes_total": 0.69,
+        "secondes_max": 0.089,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_growth_estimates": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 8004,
+        "octets_max": 809,
+        "secondes_total": 0.32,
+        "secondes_max": 0.041,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_analyst_actions": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 124011,
+        "octets_max": 40347,
+        "secondes_total": 0.91,
+        "secondes_max": 0.316,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_recommendations": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 3632,
+        "octets_max": 372,
+        "secondes_total": 0.27,
+        "secondes_max": 0.031,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_analyst_grades": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 690,
+        "octets_max": 72,
+        "secondes_total": 0.33,
+        "secondes_max": 0.038,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_price_target": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 2005,
+        "octets_max": 212,
+        "secondes_total": 0.38,
+        "secondes_max": 0.045,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_earnings_surprises": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 22885,
+        "octets_max": 2769,
+        "secondes_total": 0.41,
+        "secondes_max": 0.054,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_earnings_calendar": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 3205,
+        "octets_max": 567,
+        "secondes_total": 0.29,
+        "secondes_max": 0.032,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_calendar_dates": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 19833,
+        "octets_max": 2000,
+        "secondes_total": 0.29,
+        "secondes_max": 0.034,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_filings": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 1169606,
+        "octets_max": 166834,
+        "secondes_total": 0.52,
+        "secondes_max": 0.158,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_filing_alerts": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 45242,
+        "octets_max": 7386,
+        "secondes_total": 0.29,
+        "secondes_max": 0.037,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_governance": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 37422,
+        "octets_max": 8110,
+        "secondes_total": 0.27,
+        "secondes_max": 0.031,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_news": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 87997,
+        "octets_max": 13826,
+        "secondes_total": 0.3,
+        "secondes_max": 0.035,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_insiders": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 160328,
+        "octets_max": 111102,
+        "secondes_total": 0.33,
+        "secondes_max": 0.041,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_holders": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 33101,
+        "octets_max": 4170,
+        "secondes_total": 0.31,
+        "secondes_max": 0.06,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_ownership_filings": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 130211,
+        "octets_max": 17289,
+        "secondes_total": 0.33,
+        "secondes_max": 0.048,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_short_interest": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 171304,
+        "octets_max": 21946,
+        "secondes_total": 0.29,
+        "secondes_max": 0.038,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_ohlcv": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 10692987,
+        "octets_max": 2054933,
+        "secondes_total": 1.08,
+        "secondes_max": 0.162,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_volatility": {
+        "appels": 10,
+        "servis_200": 8,
+        "octets_total": 10264,
+        "octets_max": 1290,
+        "secondes_total": 0.37,
+        "secondes_max": 0.048,
+        "statuts": {
+          "200": 8,
+          "404": 2
+        }
+      },
+      "ticker_volatility_cones": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 71340,
+        "octets_max": 7211,
+        "secondes_total": 0.35,
+        "secondes_max": 0.037,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_implied_volatility": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 278442,
+        "octets_max": 62674,
+        "secondes_total": 14.23,
+        "secondes_max": 3.787,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_risk_metrics": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 220920,
+        "octets_max": 25632,
+        "secondes_total": 0.39,
+        "secondes_max": 0.047,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_quote": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 4338,
+        "octets_max": 453,
+        "secondes_total": 0.28,
+        "secondes_max": 0.032,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_dividends_splits": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 15772,
+        "octets_max": 5483,
+        "secondes_total": 0.39,
+        "secondes_max": 0.045,
+        "statuts": {
+          "200": 10
+        }
+      },
+      "ticker_halal_status": {
+        "appels": 10,
+        "servis_200": 10,
+        "octets_total": 2940,
+        "octets_max": 300,
+        "secondes_total": 0.56,
+        "secondes_max": 0.06,
+        "statuts": {
+          "200": 10
+        }
+      }
+    },
+    "par_titre": {
+      "MPWR": {
+        "appels": 37,
+        "octets_servis": 1701958,
+        "secondes": 8.66
+      },
+      "ARDX": {
+        "appels": 37,
+        "octets_servis": 1123537,
+        "secondes": 4.48
+      },
+      "KEX": {
+        "appels": 37,
+        "octets_servis": 2632960,
+        "secondes": 4.12
+      },
+      "RS": {
+        "appels": 37,
+        "octets_servis": 2140773,
+        "secondes": 4.06
+      },
+      "TTAN": {
+        "appels": 37,
+        "octets_servis": 455090,
+        "secondes": 5.61
+      },
+      "RIO": {
+        "appels": 37,
+        "octets_servis": 2264027,
+        "secondes": 3.4
+      },
+      "EOG": {
+        "appels": 37,
+        "octets_servis": 2446982,
+        "secondes": 5.77
+      },
+      "CRWD": {
+        "appels": 37,
+        "octets_servis": 1022499,
+        "secondes": 6.91
+      },
+      "6525.T": {
+        "appels": 37,
+        "octets_servis": 256128,
+        "secondes": 1.69
+      },
+      "AIXA.DE": {
+        "appels": 37,
+        "octets_servis": 1576635,
+        "secondes": 1.98
+      }
+    },
+    "ohlcv_period_1y": {
+      "detail": [
+        {
+          "symbol": "MPWR",
+          "http_status": 200,
+          "bytes": 48508,
+          "seconds": 0.289,
+          "over_limit": false
+        },
+        {
+          "symbol": "ARDX",
+          "http_status": 200,
+          "bytes": 47710,
+          "seconds": 0.192,
+          "over_limit": false
+        },
+        {
+          "symbol": "KEX",
+          "http_status": 200,
+          "bytes": 48327,
+          "seconds": 0.227,
+          "over_limit": false
+        },
+        {
+          "symbol": "RS",
+          "http_status": 200,
+          "bytes": 48182,
+          "seconds": 0.213,
+          "over_limit": false
+        },
+        {
+          "symbol": "TTAN",
+          "http_status": 200,
+          "bytes": 47189,
+          "seconds": 0.263,
+          "over_limit": false
+        },
+        {
+          "symbol": "RIO",
+          "http_status": 200,
+          "bytes": 48233,
+          "seconds": 0.307,
+          "over_limit": false
+        },
+        {
+          "symbol": "EOG",
+          "http_status": 200,
+          "bytes": 49063,
+          "seconds": 0.842,
+          "over_limit": false
+        },
+        {
+          "symbol": "CRWD",
+          "http_status": 200,
+          "bytes": 47487,
+          "seconds": 0.28,
+          "over_limit": false
+        },
+        {
+          "symbol": "6525.T",
+          "http_status": 200,
+          "bytes": 45564,
+          "seconds": 0.212,
+          "over_limit": false
+        },
+        {
+          "symbol": "AIXA.DE",
+          "http_status": 200,
+          "bytes": 48689,
+          "seconds": 0.245,
+          "over_limit": false
+        }
+      ],
+      "octets_total": 478952,
+      "octets_max": 49063,
+      "au_dessus_du_plafond": 0,
+      "servis_200": 10
+    },
+    "detail": [
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2279,
+        "seconds": 0.102,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 493,
+        "seconds": 0.307,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 32395,
+        "seconds": 0.058,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 78397,
+        "seconds": 0.067,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 74486,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 28178,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 36760,
+        "seconds": 0.1,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9679,
+        "seconds": 0.092,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 23186,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 4093,
+        "seconds": 4.179,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 10199,
+        "seconds": 0.132,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1196,
+        "seconds": 0.039,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 677,
+        "seconds": 0.071,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 801,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 16043,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 364,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 69,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 203,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2697,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 404,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1983,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 163551,
+        "seconds": 0.158,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 4881,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 8110,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9687,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 14610,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4102,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 17146,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21880,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1046257,
+        "seconds": 0.116,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1277,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7190,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 50921,
+        "seconds": 2.39,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25270,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 453,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 1747,
+        "seconds": 0.045,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "MPWR",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 294,
+        "seconds": 0.053,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2411,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 434,
+        "seconds": 0.34,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 28726,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 58027,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 62176,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 23846,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 35575,
+        "seconds": 0.102,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9609,
+        "seconds": 0.083,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 19687,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3821,
+        "seconds": 1.486,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9883,
+        "seconds": 0.14,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1179,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 373,
+        "seconds": 0.062,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 799,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 6166,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 364,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 69,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 194,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2769,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 239,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1984,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 156633,
+        "seconds": 0.052,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 6829,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 6710,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 6515,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 8618,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4168,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 17289,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21841,
+        "seconds": 0.025,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 576247,
+        "seconds": 0.069,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1281,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7191,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 15998,
+        "seconds": 1.194,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25085,
+        "seconds": 0.033,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 406,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 101,
+        "seconds": 0.039,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "ARDX",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 294,
+        "seconds": 0.06,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3371,
+        "seconds": 0.046,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 481,
+        "seconds": 0.389,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 32198,
+        "seconds": 0.049,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 78333,
+        "seconds": 0.049,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 72153,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 29926,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 36789,
+        "seconds": 0.096,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9618,
+        "seconds": 0.082,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 25850,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3784,
+        "seconds": 1.438,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3622,
+        "seconds": 0.114,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1180,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 370,
+        "seconds": 0.059,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 801,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5309,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 359,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 68,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 196,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2708,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 399,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1991,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 152080,
+        "seconds": 0.045,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5478,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5067,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 10440,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 1870,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4151,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 16791,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21254,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 2054933,
+        "seconds": 0.162,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1282,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7211,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 16623,
+        "seconds": 0.748,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25326,
+        "seconds": 0.043,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 427,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 229,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "KEX",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 292,
+        "seconds": 0.055,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2029,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 484,
+        "seconds": 0.265,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 31483,
+        "seconds": 0.053,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 81008,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 71458,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 29886,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 37442,
+        "seconds": 0.095,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9791,
+        "seconds": 0.082,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 26814,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3969,
+        "seconds": 1.47,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9832,
+        "seconds": 0.118,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1188,
+        "seconds": 0.051,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 669,
+        "seconds": 0.068,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 804,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 7438,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 358,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 67,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 197,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2711,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 567,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1973,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 166834,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5489,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3548,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 10921,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 2231,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4144,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 16919,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21070,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1527351,
+        "seconds": 0.135,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1282,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7204,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 23071,
+        "seconds": 0.765,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25352,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 427,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 4472,
+        "seconds": 0.043,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RS",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 290,
+        "seconds": 0.059,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1319,
+        "seconds": 0.039,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 428,
+        "seconds": 0.255,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 29305,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 19681,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 22143,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 7717,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 34901,
+        "seconds": 0.09,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9637,
+        "seconds": 0.081,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 8666,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 4078,
+        "seconds": 2.751,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9784,
+        "seconds": 0.135,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1184,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 17490,
+        "seconds": 0.071,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 806,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 19525,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 364,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 69,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 201,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1031,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 402,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1983,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 54091,
+        "seconds": 0.039,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5134,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3627,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 13357,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 19159,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4082,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 16986,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 20556,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 86753,
+        "seconds": 0.039,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 404,
+        "bytes": 164,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 6857,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 22398,
+        "seconds": 1.174,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 10560,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 421,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 101,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "TTAN",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 294,
+        "seconds": 0.053,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1696,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 485,
+        "seconds": 0.341,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 34521,
+        "seconds": 0.053,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 50207,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 48638,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 16083,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 35998,
+        "seconds": 0.104,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9678,
+        "seconds": 0.08,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 14435,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2939,
+        "seconds": 0.132,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5431,
+        "seconds": 0.118,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1193,
+        "seconds": 0.042,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 17589,
+        "seconds": 0.072,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 781,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2427,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 359,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 68,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 199,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1344,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 240,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1956,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 162352,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 4174,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1077,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 13826,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 970,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4160,
+        "seconds": 0.06,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 10951,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21218,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1737888,
+        "seconds": 0.144,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1285,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7208,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 23719,
+        "seconds": 1.352,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25632,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 426,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 2582,
+        "seconds": 0.044,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "RIO",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 292,
+        "seconds": 0.059,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1375,
+        "seconds": 0.033,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 483,
+        "seconds": 0.158,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 30105,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 78182,
+        "seconds": 0.05,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 74518,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 31712,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 37562,
+        "seconds": 0.105,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9804,
+        "seconds": 0.09,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 28649,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 4053,
+        "seconds": 1.496,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9966,
+        "seconds": 0.136,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1197,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 18521,
+        "seconds": 0.072,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 806,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 26281,
+        "seconds": 0.051,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 367,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 68,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 201,
+        "seconds": 0.039,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2701,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 401,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1979,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 156918,
+        "seconds": 0.047,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 7386,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 3426,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 11211,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 1768,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4124,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 17039,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21539,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1776259,
+        "seconds": 0.147,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1283,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7199,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 48399,
+        "seconds": 2.524,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25289,
+        "seconds": 0.047,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 436,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 5483,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "EOG",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 292,
+        "seconds": 0.058,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1611,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 495,
+        "seconds": 0.212,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 32166,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 38660,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 40588,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 15696,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 35310,
+        "seconds": 0.09,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9639,
+        "seconds": 0.091,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 14424,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 4124,
+        "seconds": 1.395,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9897,
+        "seconds": 0.146,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1189,
+        "seconds": 0.043,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 373,
+        "seconds": 0.063,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 801,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 40347,
+        "seconds": 0.056,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 372,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 69,
+        "seconds": 0.033,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 200,
+        "seconds": 0.045,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2718,
+        "seconds": 0.054,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 404,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1989,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 157147,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5871,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5857,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 11917,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 111102,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 4170,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 17090,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 200,
+        "bytes": 21946,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 343704,
+        "seconds": 0.064,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1284,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7181,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 62674,
+        "seconds": 3.787,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 20616,
+        "seconds": 0.038,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 442,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 132,
+        "seconds": 0.045,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "CRWD",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 294,
+        "seconds": 0.056,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 6503,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 416,
+        "seconds": 0.149,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 23799,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 21271,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 22060,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 357,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 332,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 345,
+        "seconds": 0.018,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 360,
+        "seconds": 0.021,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 274,
+        "seconds": 0.02,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 9842,
+        "seconds": 0.127,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1222,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 379,
+        "seconds": 0.062,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 796,
+        "seconds": 0.041,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 237,
+        "seconds": 0.275,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 362,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 71,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 212,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1477,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 74,
+        "seconds": 0.031,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1995,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 146,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 157,
+        "seconds": 0.02,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 169,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 61,
+        "seconds": 0.035,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 159,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 155,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 182,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 210,
+        "seconds": 0.02,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 137510,
+        "seconds": 0.061,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 404,
+        "bytes": 166,
+        "seconds": 0.048,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 6921,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7320,
+        "seconds": 0.136,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 12551,
+        "seconds": 0.036,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 451,
+        "seconds": 0.025,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 300,
+        "seconds": 0.026,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "6525.T",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 298,
+        "seconds": 0.053,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_profile",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 6808,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_ratios",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 488,
+        "seconds": 0.249,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_fundamentals",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 29205,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_fundamentals_long",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 21969,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_quality",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 21912,
+        "seconds": 0.04,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_shareholder_returns",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 358,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_dcf",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 333,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_cost_of_capital",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 346,
+        "seconds": 0.018,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_valuation_bands",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 361,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_relative_valuation",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 275,
+        "seconds": 0.023,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_peers",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 5405,
+        "seconds": 0.125,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_analyst_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 1189,
+        "seconds": 0.047,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_estimate_revisions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 34624,
+        "seconds": 0.089,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_growth_estimates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 809,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_analyst_actions",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 238,
+        "seconds": 0.316,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_recommendations",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 363,
+        "seconds": 0.025,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_analyst_grades",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 72,
+        "seconds": 0.029,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_price_target",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 202,
+        "seconds": 0.027,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_earnings_surprises",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2729,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_earnings_calendar",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 75,
+        "seconds": 0.032,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_calendar_dates",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 2000,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_filings",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 148,
+        "seconds": 0.018,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_filing_alerts",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 159,
+        "seconds": 0.024,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_governance",
+        "role": "analyste",
+        "http_status": 404,
+        "bytes": 171,
+        "seconds": 0.02,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_news",
+        "role": "analyste",
+        "http_status": 200,
+        "bytes": 62,
+        "seconds": 0.033,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_insiders",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 161,
+        "seconds": 0.022,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_holders",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 157,
+        "seconds": 0.019,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_ownership_filings",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 184,
+        "seconds": 0.025,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_short_interest",
+        "role": "smart_money",
+        "http_status": 404,
+        "bytes": 212,
+        "seconds": 0.021,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_ohlcv",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1406085,
+        "seconds": 0.146,
+        "over_limit": true,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 1290,
+        "seconds": 0.034,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_volatility_cones",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7178,
+        "seconds": 0.037,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_implied_volatility",
+        "role": "quant",
+        "http_status": 200,
+        "bytes": 7319,
+        "seconds": 0.162,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_risk_metrics",
+        "role": "risque",
+        "http_status": 200,
+        "bytes": 25239,
+        "seconds": 0.033,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_quote",
+        "role": "trader",
+        "http_status": 200,
+        "bytes": 449,
+        "seconds": 0.03,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_dividends_splits",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 625,
+        "seconds": 0.028,
+        "over_limit": false,
+        "error": null
+      },
+      {
+        "symbol": "AIXA.DE",
+        "tool": "ticker_halal_status",
+        "role": "conformite",
+        "http_status": 200,
+        "bytes": 300,
+        "seconds": 0.055,
+        "over_limit": false,
+        "error": null
+      }
+    ],
+    "comite_aux_arguments_reels": {
+      "note": "Comité dont `ticker_ohlcv` est appelé avec la fenêtre que son propre refus recommande. C'est le seul comité qu'un agent puisse réellement lire : aux arguments par défaut, 8 réponses sur 10 ne sont pas servies.",
+      "octets_total": 5406554,
+      "octets_max_une_reponse": 166834,
+      "octets_economises": 10214035
+    }
+  },
+  "batch": {
+    "plafond_mcp_octets": 204800,
+    "outils_mesures": 37,
+    "batchables_a_10_titres_au_pire_cas": [
+      "ticker_ownership_filings",
+      "ticker_news",
+      "ticker_cost_of_capital",
+      "ticker_peers",
+      "ticker_governance",
+      "ticker_filing_alerts",
+      "ticker_volatility_cones",
+      "ticker_profile",
+      "ticker_dividends_splits",
+      "ticker_relative_valuation",
+      "ticker_holders",
+      "ticker_earnings_surprises",
+      "ticker_calendar_dates",
+      "ticker_volatility",
+      "ticker_analyst_estimates",
+      "ticker_growth_estimates",
+      "ticker_earnings_calendar",
+      "ticker_ratios",
+      "ticker_quote",
+      "ticker_recommendations",
+      "ticker_halal_status",
+      "ticker_price_target",
+      "ticker_analyst_grades"
+    ],
+    "nb_batchables_a_10": 23,
+    "refuses_meme_a_UN_titre": [
+      "ticker_ohlcv"
+    ],
+    "detail": [
+      {
+        "outil": "ticker_ohlcv",
+        "octets_max_un_titre": 2054933,
+        "octets_moyen_un_titre": 1069299,
+        "titres_max_au_pire_cas": 0,
+        "titres_max_en_moyenne": 0
+      },
+      {
+        "outil": "ticker_filings",
+        "octets_max_un_titre": 166834,
+        "octets_moyen_un_titre": 146201,
+        "titres_max_au_pire_cas": 1,
+        "titres_max_en_moyenne": 1
+      },
+      {
+        "outil": "ticker_insiders",
+        "octets_max_un_titre": 111102,
+        "octets_moyen_un_titre": 20041,
+        "titres_max_au_pire_cas": 1,
+        "titres_max_en_moyenne": 10
+      },
+      {
+        "outil": "ticker_fundamentals_long",
+        "octets_max_un_titre": 81008,
+        "octets_moyen_un_titre": 52574,
+        "titres_max_au_pire_cas": 2,
+        "titres_max_en_moyenne": 3
+      },
+      {
+        "outil": "ticker_quality",
+        "octets_max_un_titre": 74518,
+        "octets_moyen_un_titre": 51013,
+        "titres_max_au_pire_cas": 2,
+        "titres_max_en_moyenne": 4
+      },
+      {
+        "outil": "ticker_implied_volatility",
+        "octets_max_un_titre": 62674,
+        "octets_moyen_un_titre": 27844,
+        "titres_max_au_pire_cas": 3,
+        "titres_max_en_moyenne": 7
+      },
+      {
+        "outil": "ticker_fundamentals",
+        "octets_max_un_titre": 34521,
+        "octets_moyen_un_titre": 30390,
+        "titres_max_au_pire_cas": 5,
+        "titres_max_en_moyenne": 6
+      },
+      {
+        "outil": "ticker_dcf",
+        "octets_max_un_titre": 37562,
+        "octets_moyen_un_titre": 36292,
+        "titres_max_au_pire_cas": 5,
+        "titres_max_en_moyenne": 5
+      },
+      {
+        "outil": "ticker_estimate_revisions",
+        "octets_max_un_titre": 34624,
+        "octets_moyen_un_titre": 9106,
+        "titres_max_au_pire_cas": 5,
+        "titres_max_en_moyenne": 22
+      },
+      {
+        "outil": "ticker_analyst_actions",
+        "octets_max_un_titre": 40347,
+        "octets_moyen_un_titre": 12401,
+        "titres_max_au_pire_cas": 5,
+        "titres_max_en_moyenne": 16
+      },
+      {
+        "outil": "ticker_shareholder_returns",
+        "octets_max_un_titre": 31712,
+        "octets_moyen_un_titre": 22880,
+        "titres_max_au_pire_cas": 6,
+        "titres_max_en_moyenne": 8
+      },
+      {
+        "outil": "ticker_valuation_bands",
+        "octets_max_un_titre": 28649,
+        "octets_moyen_un_titre": 20214,
+        "titres_max_au_pire_cas": 7,
+        "titres_max_en_moyenne": 10
+      },
+      {
+        "outil": "ticker_risk_metrics",
+        "octets_max_un_titre": 25632,
+        "octets_moyen_un_titre": 22092,
+        "titres_max_au_pire_cas": 7,
+        "titres_max_en_moyenne": 9
+      },
+      {
+        "outil": "ticker_short_interest",
+        "octets_max_un_titre": 21946,
+        "octets_moyen_un_titre": 21413,
+        "titres_max_au_pire_cas": 9,
+        "titres_max_en_moyenne": 9
+      },
+      {
+        "outil": "ticker_ownership_filings",
+        "octets_max_un_titre": 17289,
+        "octets_moyen_un_titre": 16276,
+        "titres_max_au_pire_cas": 11,
+        "titres_max_en_moyenne": 12
+      },
+      {
+        "outil": "ticker_news",
+        "octets_max_un_titre": 13826,
+        "octets_moyen_un_titre": 8800,
+        "titres_max_au_pire_cas": 14,
+        "titres_max_en_moyenne": 23
+      },
+      {
+        "outil": "ticker_cost_of_capital",
+        "octets_max_un_titre": 9804,
+        "octets_moyen_un_titre": 9682,
+        "titres_max_au_pire_cas": 20,
+        "titres_max_en_moyenne": 21
+      },
+      {
+        "outil": "ticker_peers",
+        "octets_max_un_titre": 10199,
+        "octets_moyen_un_titre": 8386,
+        "titres_max_au_pire_cas": 20,
+        "titres_max_en_moyenne": 24
+      },
+      {
+        "outil": "ticker_governance",
+        "octets_max_un_titre": 8110,
+        "octets_moyen_un_titre": 4678,
+        "titres_max_au_pire_cas": 25,
+        "titres_max_en_moyenne": 43
+      },
+      {
+        "outil": "ticker_filing_alerts",
+        "octets_max_un_titre": 7386,
+        "octets_moyen_un_titre": 5655,
+        "titres_max_au_pire_cas": 27,
+        "titres_max_en_moyenne": 36
+      },
+      {
+        "outil": "ticker_volatility_cones",
+        "octets_max_un_titre": 7211,
+        "octets_moyen_un_titre": 7134,
+        "titres_max_au_pire_cas": 28,
+        "titres_max_en_moyenne": 28
+      },
+      {
+        "outil": "ticker_profile",
+        "octets_max_un_titre": 6808,
+        "octets_moyen_un_titre": 2940,
+        "titres_max_au_pire_cas": 30,
+        "titres_max_en_moyenne": 69
+      },
+      {
+        "outil": "ticker_dividends_splits",
+        "octets_max_un_titre": 5483,
+        "octets_moyen_un_titre": 1577,
+        "titres_max_au_pire_cas": 37,
+        "titres_max_en_moyenne": 129
+      },
+      {
+        "outil": "ticker_relative_valuation",
+        "octets_max_un_titre": 4124,
+        "octets_moyen_un_titre": 3858,
+        "titres_max_au_pire_cas": 49,
+        "titres_max_en_moyenne": 53
+      },
+      {
+        "outil": "ticker_holders",
+        "octets_max_un_titre": 4171,
+        "octets_moyen_un_titre": 4138,
+        "titres_max_au_pire_cas": 49,
+        "titres_max_en_moyenne": 49
+      },
+      {
+        "outil": "ticker_earnings_surprises",
+        "octets_max_un_titre": 2769,
+        "octets_moyen_un_titre": 2288,
+        "titres_max_au_pire_cas": 73,
+        "titres_max_en_moyenne": 89
+      },
+      {
+        "outil": "ticker_calendar_dates",
+        "octets_max_un_titre": 2000,
+        "octets_moyen_un_titre": 1983,
+        "titres_max_au_pire_cas": 102,
+        "titres_max_en_moyenne": 103
+      },
+      {
+        "outil": "ticker_volatility",
+        "octets_max_un_titre": 1290,
+        "octets_moyen_un_titre": 1283,
+        "titres_max_au_pire_cas": 158,
+        "titres_max_en_moyenne": 159
+      },
+      {
+        "outil": "ticker_analyst_estimates",
+        "octets_max_un_titre": 1222,
+        "octets_moyen_un_titre": 1192,
+        "titres_max_au_pire_cas": 167,
+        "titres_max_en_moyenne": 171
+      },
+      {
+        "outil": "ticker_growth_estimates",
+        "octets_max_un_titre": 809,
+        "octets_moyen_un_titre": 800,
+        "titres_max_au_pire_cas": 253,
+        "titres_max_en_moyenne": 255
+      },
+      {
+        "outil": "ticker_earnings_calendar",
+        "octets_max_un_titre": 567,
+        "octets_moyen_un_titre": 320,
+        "titres_max_au_pire_cas": 361,
+        "titres_max_en_moyenne": 639
+      },
+      {
+        "outil": "ticker_ratios",
+        "octets_max_un_titre": 495,
+        "octets_moyen_un_titre": 469,
+        "titres_max_au_pire_cas": 413,
+        "titres_max_en_moyenne": 436
+      },
+      {
+        "outil": "ticker_quote",
+        "octets_max_un_titre": 453,
+        "octets_moyen_un_titre": 434,
+        "titres_max_au_pire_cas": 452,
+        "titres_max_en_moyenne": 472
+      },
+      {
+        "outil": "ticker_recommendations",
+        "octets_max_un_titre": 372,
+        "octets_moyen_un_titre": 363,
+        "titres_max_au_pire_cas": 550,
+        "titres_max_en_moyenne": 563
+      },
+      {
+        "outil": "ticker_halal_status",
+        "octets_max_un_titre": 300,
+        "octets_moyen_un_titre": 294,
+        "titres_max_au_pire_cas": 682,
+        "titres_max_en_moyenne": 696
+      },
+      {
+        "outil": "ticker_price_target",
+        "octets_max_un_titre": 212,
+        "octets_moyen_un_titre": 200,
+        "titres_max_au_pire_cas": 966,
+        "titres_max_en_moyenne": 1021
+      },
+      {
+        "outil": "ticker_analyst_grades",
+        "octets_max_un_titre": 72,
+        "octets_moyen_un_titre": 69,
+        "titres_max_au_pire_cas": 2844,
+        "titres_max_en_moyenne": 2968
+      }
+    ]
+  },
+  "mesures_presentes": [
+    "batch",
+    "committee",
+    "exclusion",
+    "freshness",
+    "identifiers",
+    "industry",
+    "var",
+    "write"
+  ],
+  "exclusion": {
+    "telechargements": {
+      "afsc": {
+        "url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+        "http_status": 200,
+        "octets": 47592,
+        "secondes": 0.8,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\afsc\\investigate-dataset.xlsx"
+      },
+      "gleif_isin_lei": {
+        "url": "https://mapping.gleif.org/api/v2/isin-lei/dd26207b-a9f7-4f4d-931a-506f893d8442/download",
+        "http_status": 200,
+        "octets": 32859831,
+        "secondes": 3.7,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\gleif\\isin-lei.zip"
+      },
+      "ofac_ns_cmic": {
+        "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_PRIM.CSV",
+        "http_status": 200,
+        "octets": 268508,
+        "secondes": 2.3,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\ofac_ns_cmic\\ofac_ns_cmic.csv"
+      },
+      "un_sc_consolidated": {
+        "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+        "http_status": 200,
+        "octets": 2175904,
+        "secondes": 1.9,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\un_sc_consolidated\\un_sc_consolidated.xml"
+      },
+      "eu_fsf": {
+        "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+        "http_status": 200,
+        "octets": 25899600,
+        "secondes": 1.7,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\eu_fsf\\eu_fsf.xml"
+      },
+      "uk_fcdo": {
+        "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+        "http_status": 200,
+        "octets": 22051514,
+        "secondes": 1.4,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\uk_fcdo\\uk_fcdo.xml"
+      },
+      "nbim": {
+        "url": "https://nbim.no/en/responsibility/exclusion-of-companies",
+        "http_status": 200,
+        "octets": 126364,
+        "secondes": 1.3,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\nbim\\nbim.html"
+      },
+      "nz_super_fund": {
+        "url": "https://nzsuperfund.nz/how-we-invest/sustainable-investment/exclusions/",
+        "http_status": 200,
+        "octets": 175179,
+        "secondes": 2.6,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\nz_super_fund\\nz_super_fund.html"
+      },
+      "ohchr": {
+        "url": "https://www.ohchr.org/sites/default/files/documents/hrbodies/hrcouncil/sessions-regular/session63/advance-versions/a-hrc-63-20-aev.pdf",
+        "http_status": 200,
+        "octets": 563498,
+        "secondes": 0.8,
+        "chemin": "C:\\Users\\daoud\\AppData\\Local\\Temp\\claude\\C--Users-daoud\\9e6894ec-5b96-4298-b913-f6e46534e5c8\\scratchpad\\dl\\ohchr\\a-hrc-63-20.pdf"
+      }
+    },
+    "univers": {
+      "lignes": 127143,
+      "noms_distincts_normalises": 71370
+    },
+    "afsc": {
+      "colonnes": [
+        "Company Short Name",
+        "Company Standard Name",
+        "Country of HQ",
+        "Primary Symbol",
+        "Primary Exchange Short",
+        "Primary Exchange Name",
+        "Industry",
+        "Primary ISIN",
+        "Summary",
+        "Divestment Shortlist",
+        "Prisons",
+        "Occupations",
+        "Borders",
+        "Link"
+      ],
+      "lignes": 255,
+      "avec_isin": 255,
+      "avec_ticker": 255,
+      "taux_isin_dans_le_fichier": 100.0,
+      "shortlist": 103,
+      "occupations": 187,
+      "prisons": 56,
+      "borders": 61,
+      "places": {
+        "NYSE": 72,
+        "TASE": 70,
+        "NASDAQ": 38,
+        "TKS": 11,
+        "PAR": 8,
+        "LSE": 7,
+        "KRX": 7,
+        "TSX": 5,
+        "ETR": 5,
+        "STO": 4,
+        "SWX": 2,
+        "SHENZHEN": 2
+      },
+      "rapprochement_par_isin": {
+        "possible": false,
+        "note": "l'univers ne porte pas d'ISIN : le taux n'est pas calculable, il est NUL par construction"
+      },
+      "rapprochement_par_ticker_exact": {
+        "rapproches": 144,
+        "taux": 56.47
+      },
+      "rapprochement_par_nom_exact": {
+        "rapproches": 66,
+        "taux": 25.88
+      },
+      "non_rapproches_exemples": [
+        {
+          "name": "A. P. Moller Maersk A/S",
+          "ticker": "MAERSK B",
+          "isin": "DK0010244425",
+          "exchange": "STO"
+        },
+        {
+          "name": "ABB Ltd",
+          "ticker": "ABBN",
+          "isin": "CH0012221716",
+          "exchange": "SWX"
+        },
+        {
+          "name": "Adama Ltd",
+          "ticker": "553",
+          "isin": "CNE000000Q52",
+          "exchange": "SHENZHEN"
+        },
+        {
+          "name": "Afcon Holdings Ltd",
+          "ticker": "AFHL",
+          "isin": "IL0005780130",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Alony-Hetz Properties & Investments Ltd",
+          "ticker": "ALHE",
+          "isin": "IL0003900136",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Ashot- Ashkelon Industries Ltd",
+          "ticker": "ASHO",
+          "isin": "IL0003120172",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Ashtrom Group Ltd",
+          "ticker": "ASHG",
+          "isin": "IL0011323156",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Atlas Copco AB",
+          "ticker": "ATCO A",
+          "isin": "SE0017486889",
+          "exchange": "STO"
+        },
+        {
+          "name": "B Communications Ltd",
+          "ticker": "BCOM",
+          "isin": "IL0011076630",
+          "exchange": "TASE"
+        },
+        {
+          "name": "B Gaon Holdings Ltd",
+          "ticker": "GAON-M",
+          "isin": "IL0011047441",
+          "exchange": "TASE"
+        },
+        {
+          "name": "BAE Systems PLC",
+          "ticker": "BA.",
+          "isin": "GB0002634946",
+          "exchange": "LSE"
+        },
+        {
+          "name": "Bank Hapoalim BM",
+          "ticker": "POLI",
+          "isin": "IL0006625771",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Bank Leumi Le-Israel BM",
+          "ticker": "LUMI",
+          "isin": "IL0006046119",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Bank of Jerusalem Ltd",
+          "ticker": "JBNK",
+          "isin": "IL0007260180",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Baran Group Ltd",
+          "ticker": "BRAN",
+          "isin": "IL0002860133",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Berkshire Hathaway Inc",
+          "ticker": "BRK.A",
+          "isin": "US0846707026",
+          "exchange": "NYSE"
+        },
+        {
+          "name": "Bezeq The Israeli Telecommunication Corp Ltd",
+          "ticker": "BEZQ",
+          "isin": "IL0002300114",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Bright Dairy & Food Co Ltd",
+          "ticker": "600597",
+          "isin": "CNE000001C99",
+          "exchange": "SHG"
+        },
+        {
+          "name": "C Mer Industries Ltd",
+          "ticker": "CMER",
+          "isin": "IL0003380123",
+          "exchange": "TASE"
+        },
+        {
+          "name": "Canon Inc",
+          "ticker": "7751",
+          "isin": "JP3242800005",
+          "exchange": "TKS"
+        },
+        {
+          "name": "Carrefour",
+          "ticker": "CA",
+          "isin": "FR0000120172",
+          "exchange": "PAR"
+        },
+        {
+          "name": "Cemex SAB de CV",
+          "ticker": "CEMEXCPO",
+          "isin": "MXP225611567",
+          "exchange": "MEX"
+        },
+        {
+          "name": "Chocoladefabriken Lindt & Spruengli AG",
+          "ticker": "LISN",
+          "isin": "CH0010570767",
+          "exchange": "SWX"
+        },
+        {
+          "name": "Colt CZ Group SE",
+          "ticker": "CZG",
+          "isin": "CZ0009008942",
+          "exchange": "PSE"
+        },
+        {
+          "name": "Danya Cebus Ltd",
+          "ticker": "DNYA",
+          "isin": "IL0011731374",
+          "exchange": "TASE"
+        }
+      ]
+    },
+    "gleif": {
+      "fichiers_dans_le_zip": [
+        "lei-isin-20261025T081510.csv"
+      ],
+      "entete_et_premieres_lignes": [
+        "LEI,ISIN",
+        "00EHHQ2ZHDCFXJCPCL46,US92204Q1031",
+        "00KLB2PFTM3060S2N216,US4138382027"
+      ],
+      "lignes": 9351997,
+      "afsc_isin_resolus_en_lei": 133,
+      "afsc_isin_taux_resolution": 52.16,
+      "note": "Le fichier ne porte QUE (LEI, ISIN). Il ne contient aucun nom : rapprocher une liste à noms seuls exige en plus le fichier LEI (Golden Copy), qui n'est pas celui-ci."
+    },
+    "listes_a_noms_seuls": {
+      "ofac_ns_cmic": {
+        "lignes": 486,
+        "individus": 118,
+        "entites": 368,
+        "programmes": {
+          "UKRAINE-EO13662": 193,
+          "UKRAINE-EO13662] [RUSSIA-EO14024": 88,
+          "NS-PLC": 75,
+          "CMIC-EO13959": 68,
+          "HKAA": 39,
+          "RUSSIA-EO14024": 6,
+          "PAIPA": 5,
+          "SDGT] [NS-PLC": 3,
+          "UKRAINE-EO13662] [VENEZUELA-EO13850": 2,
+          "561-Related": 1,
+          "UKRAINE-EO13662] [IRAN-EO13902] [RUSSIA-EO14024": 1,
+          "UKRAINE-EO13662] [IRAN-CON-ARMS-EO] [RUSSIA-EO14024": 1
+        },
+        "ns_cmic_lignes": 68,
+        "ns_cmic_avec_isin_dans_les_remarques": 53,
+        "noms_a_rapprocher": 368,
+        "rapproches_exact": 24,
+        "rapproches_apres_nettoyage": 15,
+        "taux_exact_pct": 6.52,
+        "taux_apres_nettoyage_pct": 10.6,
+        "approche_echantillon": 200,
+        "approche_par_scoreur": {
+          "WRatio": {
+            "candidats_score_90": 118,
+            "candidats_apres_garde_de_longueur": 9,
+            "exemples": [
+              {
+                "liste": "BANK OF KUNLUN CO LTD",
+                "univers": "ku",
+                "score": 90.0
+              },
+              {
+                "liste": "GAZPROMBANK JOINT STOCK COMPANY",
+                "univers": "sto",
+                "score": 90.0
+              },
+              {
+                "liste": "BM BANK JSC",
+                "univers": "nk",
+                "score": 90.0
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA",
+                "univers": "sberbank of russia",
+                "score": 90.0
+              },
+              {
+                "liste": "OAO NOVATEK",
+                "univers": "pao novatek",
+                "score": 90.9
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+                "univers": "public joint stock company gazprom",
+                "score": 95.0
+              },
+              {
+                "liste": "SURGUTNEFTEGAS",
+                "univers": "surgutneftegas vz adr 10",
+                "score": 90.0
+              },
+              {
+                "liste": "LUKOIL OAO",
+                "univers": "oi",
+                "score": 90.0
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "OAO NOVATEK",
+                "univers": "pao novatek",
+                "score": 90.9
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+                "univers": "public joint stock company gazprom",
+                "score": 95.0
+              },
+              {
+                "liste": "SURGUTNEFTEGAS",
+                "univers": "surgutneftegas vz adr 10",
+                "score": 90.0
+              },
+              {
+                "liste": "ROSE GROUP LIMITED",
+                "univers": "greenrose acquisition",
+                "score": 90.0
+              },
+              {
+                "liste": "BANK VTB 24 PUBLIC JOINT STOCK COMPANY",
+                "univers": "vtb bank public joint stock",
+                "score": 95.0
+              },
+              {
+                "liste": "SB SECURITIES SA",
+                "univers": "sk securities",
+                "score": 92.3
+              },
+              {
+                "liste": "BM HOLDING AG",
+                "univers": "bmg resources",
+                "score": 90.0
+              },
+              {
+                "liste": "BOM ASSET MANAGEMENT LTD",
+                "univers": "bmo asset management",
+                "score": 95.0
+              }
+            ]
+          },
+          "token_sort_ratio": {
+            "candidats_score_90": 6,
+            "candidats_apres_garde_de_longueur": 6,
+            "exemples": [
+              {
+                "liste": "OAO NOVATEK",
+                "univers": "pao novatek",
+                "score": 90.9
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+                "univers": "public joint stock company gazprom",
+                "score": 93.2
+              },
+              {
+                "liste": "SB INTERNATIONAL SARL",
+                "univers": "sa sa international",
+                "score": 90.0
+              },
+              {
+                "liste": "BANK VTB 24 PUBLIC JOINT STOCK COMPANY",
+                "univers": "vtb bank public joint stock",
+                "score": 94.7
+              },
+              {
+                "liste": "SB SECURITIES SA",
+                "univers": "db securities",
+                "score": 92.3
+              },
+              {
+                "liste": "BOM ASSET MANAGEMENT LTD",
+                "univers": "bmo asset management",
+                "score": 95.0
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "OAO NOVATEK",
+                "univers": "pao novatek",
+                "score": 90.9
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+                "univers": "public joint stock company gazprom",
+                "score": 93.2
+              },
+              {
+                "liste": "SB INTERNATIONAL SARL",
+                "univers": "sa sa international",
+                "score": 90.0
+              },
+              {
+                "liste": "BANK VTB 24 PUBLIC JOINT STOCK COMPANY",
+                "univers": "vtb bank public joint stock",
+                "score": 94.7
+              },
+              {
+                "liste": "SB SECURITIES SA",
+                "univers": "db securities",
+                "score": 92.3
+              },
+              {
+                "liste": "BOM ASSET MANAGEMENT LTD",
+                "univers": "bmo asset management",
+                "score": 95.0
+              }
+            ]
+          },
+          "ratio": {
+            "candidats_score_90": 5,
+            "candidats_apres_garde_de_longueur": 5,
+            "exemples": [
+              {
+                "liste": "OAO NOVATEK",
+                "univers": "pao novatek",
+                "score": 90.9
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+                "univers": "public joint stock company gazprom",
+                "score": 93.2
+              },
+              {
+                "liste": "SB SECURITIES SA",
+                "univers": "sk securities",
+                "score": 92.3
+              },
+              {
+                "liste": "BOM ASSET MANAGEMENT LTD",
+                "univers": "bmo asset management",
+                "score": 95.0
+              },
+              {
+                "liste": "BM BANK PUBLIC JOINT STOCK COMPANY",
+                "univers": "vtb bank public joint stock",
+                "score": 94.3
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "OAO NOVATEK",
+                "univers": "pao novatek",
+                "score": 90.9
+              },
+              {
+                "liste": "PUBLIC JOINT STOCK COMPANY GAZPROM NEFT",
+                "univers": "public joint stock company gazprom",
+                "score": 93.2
+              },
+              {
+                "liste": "SB SECURITIES SA",
+                "univers": "sk securities",
+                "score": 92.3
+              },
+              {
+                "liste": "BOM ASSET MANAGEMENT LTD",
+                "univers": "bmo asset management",
+                "score": 95.0
+              },
+              {
+                "liste": "BM BANK PUBLIC JOINT STOCK COMPANY",
+                "univers": "vtb bank public joint stock",
+                "score": 94.3
+              }
+            ]
+          }
+        }
+      },
+      "un_sc_consolidated": {
+        "lignes": null,
+        "individus": 733,
+        "entites": 274,
+        "noms_a_rapprocher": 274,
+        "rapproches_exact": 0,
+        "rapproches_apres_nettoyage": 2,
+        "taux_exact_pct": 0.0,
+        "taux_apres_nettoyage_pct": 0.73,
+        "approche_echantillon": 200,
+        "approche_par_scoreur": {
+          "WRatio": {
+            "candidats_score_90": 151,
+            "candidats_apres_garde_de_longueur": 5,
+            "exemples": [
+              {
+                "liste": "BUTEMBO AIRLINES (BAL)",
+                "univers": "ines",
+                "score": 90.0
+              },
+              {
+                "liste": "CONGOMET TRADING HOUSE",
+                "univers": "trad",
+                "score": 90.0
+              },
+              {
+                "liste": "MACHANGA LTD",
+                "univers": "ga",
+                "score": 90.0
+              },
+              {
+                "liste": "TWIRWANEHO",
+                "univers": "ne",
+                "score": 90.0
+              },
+              {
+                "liste": "LORD’S RESISTANCE ARMY",
+                "univers": "esi",
+                "score": 90.0
+              },
+              {
+                "liste": "VIV ANSANM",
+                "univers": "san",
+                "score": 90.0
+              },
+              {
+                "liste": "IDLEB COMPANY FOR SPINNING",
+                "univers": "comp",
+                "score": 90.0
+              },
+              {
+                "liste": "AVIATRANS ANSTALT",
+                "univers": "via",
+                "score": 90.0
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "HARA COMPANY",
+                "univers": "dharani finance",
+                "score": 90.0
+              },
+              {
+                "liste": "MAKIN",
+                "univers": "making science",
+                "score": 90.0
+              },
+              {
+                "liste": "PARCHIN CHEMICAL INDUSTRIES",
+                "univers": "archean chemical industries",
+                "score": 92.6
+              },
+              {
+                "liste": "KORYO BANK",
+                "univers": "o bank",
+                "score": 90.0
+              },
+              {
+                "liste": "KOTI CORP",
+                "univers": "kotia enterprises",
+                "score": 90.0
+              }
+            ]
+          },
+          "token_sort_ratio": {
+            "candidats_score_90": 1,
+            "candidats_apres_garde_de_longueur": 1,
+            "exemples": [
+              {
+                "liste": "PARCHIN CHEMICAL INDUSTRIES",
+                "univers": "paints chemical industries",
+                "score": 90.6
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "PARCHIN CHEMICAL INDUSTRIES",
+                "univers": "paints chemical industries",
+                "score": 90.6
+              }
+            ]
+          },
+          "ratio": {
+            "candidats_score_90": 1,
+            "candidats_apres_garde_de_longueur": 1,
+            "exemples": [
+              {
+                "liste": "PARCHIN CHEMICAL INDUSTRIES",
+                "univers": "archean chemical industries",
+                "score": 92.6
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "PARCHIN CHEMICAL INDUSTRIES",
+                "univers": "archean chemical industries",
+                "score": 92.6
+              }
+            ]
+          }
+        }
+      },
+      "eu_fsf": {
+        "lignes": null,
+        "individus": 4490,
+        "entites": 1779,
+        "noms_a_rapprocher": 1779,
+        "rapproches_exact": 5,
+        "rapproches_apres_nettoyage": 11,
+        "taux_exact_pct": 0.28,
+        "taux_apres_nettoyage_pct": 0.9,
+        "approche_echantillon": 200,
+        "approche_par_scoreur": {
+          "WRatio": {
+            "candidats_score_90": 130,
+            "candidats_apres_garde_de_longueur": 8,
+            "exemples": [
+              {
+                "liste": "Arab Revolutionary Brigades",
+                "univers": "ades",
+                "score": 90.0
+              },
+              {
+                "liste": "Gama'a al-Islamiyya",
+                "univers": "slam",
+                "score": 90.0
+              },
+              {
+                "liste": "Kurdistan Workers' Party",
+                "univers": "ist",
+                "score": 90.0
+              },
+              {
+                "liste": "Parti communiste des Philippines",
+                "univers": "ines",
+                "score": 90.0
+              },
+              {
+                "liste": "Palestinian Islamic Jihad",
+                "univers": "slam",
+                "score": 90.0
+              },
+              {
+                "liste": "Shining Path",
+                "univers": "sh",
+                "score": 90.0
+              },
+              {
+                "liste": "Grupo Abu Sayyaf",
+                "univers": "ab",
+                "score": 90.0
+              },
+              {
+                "liste": "Al Rashid Trust",
+                "univers": "sh",
+                "score": 90.0
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "BIF",
+                "univers": "biffa",
+                "score": 90.0
+              },
+              {
+                "liste": "TPD",
+                "univers": "tp",
+                "score": 90.0
+              },
+              {
+                "liste": "BAL",
+                "univers": "transglobal assets",
+                "score": 90.0
+              },
+              {
+                "liste": "Iran Electronics Industries",
+                "univers": "rada electronic industries",
+                "score": 90.6
+              },
+              {
+                "liste": "GDAE",
+                "univers": "bpembangdaerah jawa bdbanr",
+                "score": 90.0
+              },
+              {
+                "liste": "Hara Company",
+                "univers": "dharani finance",
+                "score": 90.0
+              },
+              {
+                "liste": "TSA",
+                "univers": "matsa resources",
+                "score": 90.0
+              },
+              {
+                "liste": "Raka",
+                "univers": "hindprakash indust",
+                "score": 90.0
+              }
+            ]
+          },
+          "token_sort_ratio": {
+            "candidats_score_90": 1,
+            "candidats_apres_garde_de_longueur": 1,
+            "exemples": [
+              {
+                "liste": "Iran Electronics Industries",
+                "univers": "rada electronic industries",
+                "score": 90.6
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "Iran Electronics Industries",
+                "univers": "rada electronic industries",
+                "score": 90.6
+              }
+            ]
+          },
+          "ratio": {
+            "candidats_score_90": 1,
+            "candidats_apres_garde_de_longueur": 1,
+            "exemples": [
+              {
+                "liste": "Iran Electronics Industries",
+                "univers": "rada electronic industries",
+                "score": 90.6
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "Iran Electronics Industries",
+                "univers": "rada electronic industries",
+                "score": 90.6
+              }
+            ]
+          }
+        }
+      },
+      "uk_fcdo": {
+        "lignes": null,
+        "individus": 4058,
+        "entites": 2350,
+        "noms_a_rapprocher": 2350,
+        "rapproches_exact": 9,
+        "rapproches_apres_nettoyage": 42,
+        "taux_exact_pct": 0.38,
+        "taux_apres_nettoyage_pct": 2.17,
+        "approche_echantillon": 200,
+        "approche_par_scoreur": {
+          "WRatio": {
+            "candidats_score_90": 113,
+            "candidats_apres_garde_de_longueur": 0,
+            "exemples": [
+              {
+                "liste": "HAJI KHAIRULLAH HAJI SATTAR MONEY EXCHANGE",
+                "univers": "change",
+                "score": 90.0
+              },
+              {
+                "liste": "ROSHAN MONEY EXCHANGE",
+                "univers": "change",
+                "score": 90.0
+              },
+              {
+                "liste": "HAQQANI NETWORK (HQN)",
+                "univers": "two",
+                "score": 90.0
+              },
+              {
+                "liste": "ABDALLAH AZZAM BRIGADES (AAB)",
+                "univers": "ades",
+                "score": 90.0
+              },
+              {
+                "liste": "ABU SAYYAF GROUP",
+                "univers": "ab",
+                "score": 90.0
+              },
+              {
+                "liste": "AFGHAN SUPPORT COMMITTEE (ASC)",
+                "univers": "port",
+                "score": 90.0
+              },
+              {
+                "liste": "AL MOUAKAOUNE BIDDAM",
+                "univers": "kao",
+                "score": 90.0
+              },
+              {
+                "liste": "AL MOULATHAMOUN",
+                "univers": "am",
+                "score": 90.0
+              }
+            ],
+            "exemples_apres_garde": []
+          },
+          "token_sort_ratio": {
+            "candidats_score_90": 0,
+            "candidats_apres_garde_de_longueur": 0,
+            "exemples": [],
+            "exemples_apres_garde": []
+          },
+          "ratio": {
+            "candidats_score_90": 0,
+            "candidats_apres_garde_de_longueur": 0,
+            "exemples": [],
+            "exemples_apres_garde": []
+          }
+        }
+      }
+    },
+    "pages_html_sans_liste_structuree": {
+      "nbim": {
+        "octets_html": 126359,
+        "tableaux": 1,
+        "cellules": 1212,
+        "items_de_liste": 59,
+        "candidats_societes": 287,
+        "exemples": [
+          "&nbsp; Severe environmental damage",
+          "&nbsp;Company",
+          "&nbsp;Former MMC Norilsk Nickel PJSC",
+          "&nbsp;Former PT Astra International Tbk",
+          "2030 Climate action plan",
+          "AES Andes SA",
+          "AES Corp/The",
+          "AGL Energy Ltd",
+          "ALLETE Inc",
+          "Aboitiz Power Corp",
+          "About the fund",
+          "Accessibility statement (in Norwegian)"
+        ],
+        "rapprochement": {
+          "noms_a_rapprocher": 287,
+          "rapproches_exact": 25,
+          "rapproches_apres_nettoyage": 119,
+          "taux_exact_pct": 8.71,
+          "taux_apres_nettoyage_pct": 50.17,
+          "approche_echantillon": 143,
+          "approche_par_scoreur": {
+            "WRatio": {
+              "candidats_score_90": 124,
+              "candidats_apres_garde_de_longueur": 44,
+              "exemples": [
+                {
+                  "liste": "&nbsp;Company",
+                  "univers": "sp",
+                  "score": 90.0
+                },
+                {
+                  "liste": "&nbsp;Former PT Astra International Tbk",
+                  "univers": "pt astra international tbk",
+                  "score": 95.0
+                },
+                {
+                  "liste": "2030 Climate action plan",
+                  "univers": "acti",
+                  "score": 90.0
+                },
+                {
+                  "liste": "AES Corp/The",
+                  "univers": "aes",
+                  "score": 90.0
+                },
+                {
+                  "liste": "About the fund",
+                  "univers": "ab",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Accessibility statement (in Norwegian)",
+                  "univers": "ateme",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Airbus SE&nbsp;",
+                  "univers": "sp",
+                  "score": 90.0
+                },
+                {
+                  "liste": "All investments",
+                  "univers": "stm",
+                  "score": 90.0
+                }
+              ],
+              "exemples_apres_garde": [
+                {
+                  "liste": "&nbsp;Former PT Astra International Tbk",
+                  "univers": "pt astra international tbk",
+                  "score": 95.0
+                },
+                {
+                  "liste": "Astra International Tbk PT",
+                  "univers": "pt astra international tbk",
+                  "score": 95.0
+                },
+                {
+                  "liste": "BWX Technologies Inc&nbsp;",
+                  "univers": "bwx technologies",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+                  "univers": "bezeq the israel telecommunication",
+                  "score": 98.6
+                },
+                {
+                  "liste": "CEZ AS",
+                  "univers": "cez a s",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Centrais Eletricas Brasileiras SA",
+                  "univers": "centrais eletricas brasileiras sa eletrobras",
+                  "score": 95.0
+                },
+                {
+                  "liste": "Chugoku Electric Power Co Inc/The",
+                  "univers": "the chugoku electric power",
+                  "score": 95.0
+                },
+                {
+                  "liste": "Consultations",
+                  "univers": "consultatio",
+                  "score": 91.7
+                }
+              ]
+            },
+            "token_sort_ratio": {
+              "candidats_score_90": 19,
+              "candidats_apres_garde_de_longueur": 19,
+              "exemples": [
+                {
+                  "liste": "Astra International Tbk PT",
+                  "univers": "pt astra international tbk",
+                  "score": 100.0
+                },
+                {
+                  "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+                  "univers": "bezeq the israel telecommunication",
+                  "score": 98.6
+                },
+                {
+                  "liste": "Consultations",
+                  "univers": "consultatio",
+                  "score": 91.7
+                },
+                {
+                  "liste": "Dian Swastatika Sentosa Tbk PT",
+                  "univers": "pt dian swastatika sentosa tbk",
+                  "score": 100.0
+                },
+                {
+                  "liste": "ElSewedy Electric Co",
+                  "univers": "elswedy electric",
+                  "score": 97.0
+                },
+                {
+                  "liste": "Electricity Generating PCL",
+                  "univers": "electricity generating pcl reg",
+                  "score": 92.9
+                },
+                {
+                  "liste": "Formosa Chemicals &amp; Fibre Corp",
+                  "univers": "formosa chemicals fibre",
+                  "score": 92.0
+                },
+                {
+                  "liste": "Gudang Garam tbk pt",
+                  "univers": "pt gudang garam tbk",
+                  "score": 100.0
+                }
+              ],
+              "exemples_apres_garde": [
+                {
+                  "liste": "Astra International Tbk PT",
+                  "univers": "pt astra international tbk",
+                  "score": 100.0
+                },
+                {
+                  "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+                  "univers": "bezeq the israel telecommunication",
+                  "score": 98.6
+                },
+                {
+                  "liste": "Consultations",
+                  "univers": "consultatio",
+                  "score": 91.7
+                },
+                {
+                  "liste": "Dian Swastatika Sentosa Tbk PT",
+                  "univers": "pt dian swastatika sentosa tbk",
+                  "score": 100.0
+                },
+                {
+                  "liste": "ElSewedy Electric Co",
+                  "univers": "elswedy electric",
+                  "score": 97.0
+                },
+                {
+                  "liste": "Electricity Generating PCL",
+                  "univers": "electricity generating pcl reg",
+                  "score": 92.9
+                },
+                {
+                  "liste": "Formosa Chemicals &amp; Fibre Corp",
+                  "univers": "formosa chemicals fibre",
+                  "score": 92.0
+                },
+                {
+                  "liste": "Gudang Garam tbk pt",
+                  "univers": "pt gudang garam tbk",
+                  "score": 100.0
+                }
+              ]
+            },
+            "ratio": {
+              "candidats_score_90": 17,
+              "candidats_apres_garde_de_longueur": 17,
+              "exemples": [
+                {
+                  "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+                  "univers": "bezeq the israel telecommunication",
+                  "score": 98.6
+                },
+                {
+                  "liste": "Consultations",
+                  "univers": "consultatio",
+                  "score": 91.7
+                },
+                {
+                  "liste": "Dian Swastatika Sentosa Tbk PT",
+                  "univers": "pt dian swastatika sentosa tbk",
+                  "score": 90.0
+                },
+                {
+                  "liste": "ElSewedy Electric Co",
+                  "univers": "elswedy electric",
+                  "score": 97.0
+                },
+                {
+                  "liste": "Electricity Generating PCL",
+                  "univers": "electricity generating pcl reg",
+                  "score": 92.9
+                },
+                {
+                  "liste": "Formosa Chemicals &amp; Fibre Corp",
+                  "univers": "formosa chemicals fibre",
+                  "score": 92.0
+                },
+                {
+                  "liste": "HK Electric Investments &amp; HK Electric Investments Ltd",
+                  "univers": "hk electric investments and hk electric investments",
+                  "score": 96.1
+                },
+                {
+                  "liste": "Hanjaya Mandala Sampoerna Tbk PT",
+                  "univers": "pt hanjaya mandala sampoerna tbk",
+                  "score": 90.6
+                }
+              ],
+              "exemples_apres_garde": [
+                {
+                  "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+                  "univers": "bezeq the israel telecommunication",
+                  "score": 98.6
+                },
+                {
+                  "liste": "Consultations",
+                  "univers": "consultatio",
+                  "score": 91.7
+                },
+                {
+                  "liste": "Dian Swastatika Sentosa Tbk PT",
+                  "univers": "pt dian swastatika sentosa tbk",
+                  "score": 90.0
+                },
+                {
+                  "liste": "ElSewedy Electric Co",
+                  "univers": "elswedy electric",
+                  "score": 97.0
+                },
+                {
+                  "liste": "Electricity Generating PCL",
+                  "univers": "electricity generating pcl reg",
+                  "score": 92.9
+                },
+                {
+                  "liste": "Formosa Chemicals &amp; Fibre Corp",
+                  "univers": "formosa chemicals fibre",
+                  "score": 92.0
+                },
+                {
+                  "liste": "HK Electric Investments &amp; HK Electric Investments Ltd",
+                  "univers": "hk electric investments and hk electric investments",
+                  "score": 96.1
+                },
+                {
+                  "liste": "Hanjaya Mandala Sampoerna Tbk PT",
+                  "univers": "pt hanjaya mandala sampoerna tbk",
+                  "score": 90.6
+                }
+              ]
+            }
+          }
+        },
+        "note": "Aucun fichier structuré publié : le lot 2 devrait SCRAPER, donc porter une source fragile à côté de sources qui servent un fichier."
+      },
+      "nz_super_fund": {
+        "octets_html": 175173,
+        "tableaux": 1,
+        "cellules": 1,
+        "items_de_liste": 40,
+        "candidats_societes": 27,
+        "exemples": [
+          "- Derivatives",
+          "- Director governance",
+          "Actual portfolio Risks",
+          "Artboard",
+          "Balancing risk and return Risk and volatility",
+          "Beliefs",
+          "Cannabis Exclusion Policy (PDF, 1.3 MB) Uploaded: September 2017",
+          "Climate change - Climate engagement",
+          "Collaboration",
+          "Engagement",
+          "Exclusions",
+          "Facebook"
+        ],
+        "rapprochement": {
+          "noms_a_rapprocher": 27,
+          "rapproches_exact": 0,
+          "rapproches_apres_nettoyage": 0,
+          "taux_exact_pct": 0.0,
+          "taux_apres_nettoyage_pct": 0.0,
+          "approche_echantillon": 27,
+          "approche_par_scoreur": {
+            "WRatio": {
+              "candidats_score_90": 25,
+              "candidats_apres_garde_de_longueur": 4,
+              "exemples": [
+                {
+                  "liste": "- Derivatives",
+                  "univers": "1st derivatives",
+                  "score": 95.0
+                },
+                {
+                  "liste": "- Director governance",
+                  "univers": "rec",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Actual portfolio Risks",
+                  "univers": "port",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Artboard",
+                  "univers": "art",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Balancing risk and return Risk and volatility",
+                  "univers": "volati",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Beliefs",
+                  "univers": "be",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Climate change - Climate engagement",
+                  "univers": "change",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Collaboration",
+                  "univers": "ab",
+                  "score": 90.0
+                }
+              ],
+              "exemples_apres_garde": [
+                {
+                  "liste": "- Derivatives",
+                  "univers": "1st derivatives",
+                  "score": 95.0
+                },
+                {
+                  "liste": "Facebook",
+                  "univers": "leverage shares 2x facebook etc a",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Home",
+                  "univers": "wisdom homes of america",
+                  "score": 90.0
+                },
+                {
+                  "liste": "Monitoring",
+                  "univers": "intelligent monitoring",
+                  "score": 90.0
+                }
+              ]
+            },
+            "token_sort_ratio": {
+              "candidats_score_90": 0,
+              "candidats_apres_garde_de_longueur": 0,
+              "exemples": [],
+              "exemples_apres_garde": []
+            },
+            "ratio": {
+              "candidats_score_90": 0,
+              "candidats_apres_garde_de_longueur": 0,
+              "exemples": [],
+              "exemples_apres_garde": []
+            }
+          }
+        },
+        "note": "Aucun fichier structuré publié : le lot 2 devrait SCRAPER, donc porter une source fragile à côté de sources qui servent un fichier."
+      }
+    },
+    "ohchr": {
+      "octets": 563498,
+      "pages": 18,
+      "caracteres_extraits": 49184,
+      "pages_sans_texte": 0,
+      "paragraphes_numerotes_pris_pour_des_societes": 48,
+      "societes_sur_UNE_ligne": 166,
+      "societes_extraites": 212,
+      "numeros_manquants_entre_1_et_214": [
+        181,
+        198
+      ],
+      "etats_de_siege": {
+        "Israel": 189,
+        "United States of America": 8,
+        "Spain": 3,
+        "China": 2,
+        "France": 2,
+        "South Africa": 1,
+        "Luxembourg": 1,
+        "Kingdom of the Netherlands": 1,
+        "(j) Israel": 1,
+        "United Kingdom of Great Britain": 1,
+        "Germany": 1,
+        "United Kingdom of Great Britain and Northern Ireland": 1,
+        "Mexico": 1
+      },
+      "types_implication": {
+        "Contribution": 199,
+        "Direct linkage": 13
+      },
+      "rapproches_exact": 24,
+      "rapprochement": {
+        "noms_a_rapprocher": 212,
+        "rapproches_exact": 24,
+        "rapproches_apres_nettoyage": 22,
+        "taux_exact_pct": 11.32,
+        "taux_apres_nettoyage_pct": 21.7,
+        "approche_echantillon": 166,
+        "approche_par_scoreur": {
+          "WRatio": {
+            "candidats_score_90": 131,
+            "candidats_apres_garde_de_longueur": 18,
+            "exemples": [
+              {
+                "liste": "A. Barkan and Partners Ltd.",
+                "univers": "partners",
+                "score": 90.0
+              },
+              {
+                "liste": "Ackerstein Industries Ltd.",
+                "univers": "ies",
+                "score": 90.0
+              },
+              {
+                "liste": "Adama Agricultural Solutions Ltd.",
+                "univers": "adama",
+                "score": 90.0
+              },
+              {
+                "liste": "Africa Israel Investment Ltd.",
+                "univers": "stm",
+                "score": 90.0
+              },
+              {
+                "liste": "Agrifood Marketing Ltd.",
+                "univers": "d m",
+                "score": 90.0
+              },
+              {
+                "liste": "Airbnb Inc.",
+                "univers": "airbnb inc class a",
+                "score": 90.0
+              },
+              {
+                "liste": "All-In Trade Israel Ltd.",
+                "univers": "israel",
+                "score": 90.0
+              },
+              {
+                "liste": "Alon Blue Square Israel Ltd.",
+                "univers": "square",
+                "score": 90.0
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "Airbnb Inc.",
+                "univers": "airbnb inc class a",
+                "score": 90.0
+              },
+              {
+                "liste": "Alony-Hetz Properties and Investments Ltd.",
+                "univers": "alony hetz properties investments",
+                "score": 95.0
+              },
+              {
+                "liste": "Altice International Ltd.",
+                "univers": "atlantic international",
+                "score": 90.5
+              },
+              {
+                "liste": "Amot Investments Ltd.",
+                "univers": "amot investment",
+                "score": 96.8
+              },
+              {
+                "liste": "Bank Hapoalim Ltd.",
+                "univers": "bank hapoalim bm",
+                "score": 95.0
+              },
+              {
+                "liste": "Bank Leumi Le-Israel Ltd.",
+                "univers": "bank leumi le israel bm",
+                "score": 95.0
+              },
+              {
+                "liste": "Bezeq, the Israeli Telecommunications Corp. Ltd.",
+                "univers": "bezeq the israel telecommunication",
+                "score": 97.1
+              },
+              {
+                "liste": "Construcciones y Auxiliar de Ferrocarriles S.A. (CAF)",
+                "univers": "construcciones y auxiliar de ferrocarriles",
+                "score": 95.0
+              }
+            ]
+          },
+          "token_sort_ratio": {
+            "candidats_score_90": 9,
+            "candidats_apres_garde_de_longueur": 9,
+            "exemples": [
+              {
+                "liste": "Alony-Hetz Properties and Investments Ltd.",
+                "univers": "alony hetz properties investments",
+                "score": 94.3
+              },
+              {
+                "liste": "Altice International Ltd.",
+                "univers": "atlantic international",
+                "score": 90.5
+              },
+              {
+                "liste": "Amot Investments Ltd.",
+                "univers": "amot investment",
+                "score": 96.8
+              },
+              {
+                "liste": "Bank Leumi Le-Israel Ltd.",
+                "univers": "bank leumi le israel bm",
+                "score": 93.0
+              },
+              {
+                "liste": "Bezeq, the Israeli Telecommunications Corp. Ltd.",
+                "univers": "bezeq the israel telecommunication",
+                "score": 97.1
+              },
+              {
+                "liste": "Construcciones y Auxiliar de Ferrocarriles S.A. (CAF)",
+                "univers": "construcciones y auxiliar de ferrocarriles",
+                "score": 92.3
+              },
+              {
+                "liste": "EPR Systems Ltd.",
+                "univers": "ebr systems",
+                "score": 90.9
+              },
+              {
+                "liste": "Maman Cargo Terminals and Handling",
+                "univers": "maman cargo terminals handling",
+                "score": 93.8
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "Alony-Hetz Properties and Investments Ltd.",
+                "univers": "alony hetz properties investments",
+                "score": 94.3
+              },
+              {
+                "liste": "Altice International Ltd.",
+                "univers": "atlantic international",
+                "score": 90.5
+              },
+              {
+                "liste": "Amot Investments Ltd.",
+                "univers": "amot investment",
+                "score": 96.8
+              },
+              {
+                "liste": "Bank Leumi Le-Israel Ltd.",
+                "univers": "bank leumi le israel bm",
+                "score": 93.0
+              },
+              {
+                "liste": "Bezeq, the Israeli Telecommunications Corp. Ltd.",
+                "univers": "bezeq the israel telecommunication",
+                "score": 97.1
+              },
+              {
+                "liste": "Construcciones y Auxiliar de Ferrocarriles S.A. (CAF)",
+                "univers": "construcciones y auxiliar de ferrocarriles",
+                "score": 92.3
+              },
+              {
+                "liste": "EPR Systems Ltd.",
+                "univers": "ebr systems",
+                "score": 90.9
+              },
+              {
+                "liste": "Maman Cargo Terminals and Handling",
+                "univers": "maman cargo terminals handling",
+                "score": 93.8
+              }
+            ]
+          },
+          "ratio": {
+            "candidats_score_90": 10,
+            "candidats_apres_garde_de_longueur": 10,
+            "exemples": [
+              {
+                "liste": "Alony-Hetz Properties and Investments Ltd.",
+                "univers": "alony hetz properties investments",
+                "score": 94.3
+              },
+              {
+                "liste": "Altice International Ltd.",
+                "univers": "atlantic international",
+                "score": 90.5
+              },
+              {
+                "liste": "Amot Investments Ltd.",
+                "univers": "amot investment",
+                "score": 96.8
+              },
+              {
+                "liste": "Bank Leumi Le-Israel Ltd.",
+                "univers": "bank leumi le israel bm",
+                "score": 93.0
+              },
+              {
+                "liste": "Bezeq, the Israeli Telecommunications Corp. Ltd.",
+                "univers": "bezeq the israel telecommunication",
+                "score": 97.1
+              },
+              {
+                "liste": "Construcciones y Auxiliar de Ferrocarriles S.A. (CAF)",
+                "univers": "construcciones y auxiliar de ferrocarriles",
+                "score": 92.3
+              },
+              {
+                "liste": "EPR Systems Ltd.",
+                "univers": "ebr systems",
+                "score": 90.9
+              },
+              {
+                "liste": "Maman Cargo Terminals and Handling",
+                "univers": "maman cargo terminals handling",
+                "score": 93.8
+              }
+            ],
+            "exemples_apres_garde": [
+              {
+                "liste": "Alony-Hetz Properties and Investments Ltd.",
+                "univers": "alony hetz properties investments",
+                "score": 94.3
+              },
+              {
+                "liste": "Altice International Ltd.",
+                "univers": "atlantic international",
+                "score": 90.5
+              },
+              {
+                "liste": "Amot Investments Ltd.",
+                "univers": "amot investment",
+                "score": 96.8
+              },
+              {
+                "liste": "Bank Leumi Le-Israel Ltd.",
+                "univers": "bank leumi le israel bm",
+                "score": 93.0
+              },
+              {
+                "liste": "Bezeq, the Israeli Telecommunications Corp. Ltd.",
+                "univers": "bezeq the israel telecommunication",
+                "score": 97.1
+              },
+              {
+                "liste": "Construcciones y Auxiliar de Ferrocarriles S.A. (CAF)",
+                "univers": "construcciones y auxiliar de ferrocarriles",
+                "score": 92.3
+              },
+              {
+                "liste": "EPR Systems Ltd.",
+                "univers": "ebr systems",
+                "score": 90.9
+              },
+              {
+                "liste": "Maman Cargo Terminals and Handling",
+                "univers": "maman cargo terminals handling",
+                "score": 93.8
+              }
+            ]
+          }
+        }
+      },
+      "exemples_extraits": [
+        {
+          "nom": "A. Barkan and Partners Ltd.",
+          "activites": "(a), (g)",
+          "etat": "Israel",
+          "implication": "Contribution"
+        },
+        {
+          "nom": "Absoluteskin Cosmetics (Pty) Ltd.",
+          "activites": "(g)",
+          "etat": "South Africa",
+          "implication": "Direct linkage"
+        },
+        {
+          "nom": "Ackerstein Industries Ltd.",
+          "activites": "(a)",
+          "etat": "Israel",
+          "implication": "Contribution"
+        },
+        {
+          "nom": "Adama Agricultural Solutions Ltd.",
+          "activites": "(a), (e)",
+          "etat": "Israel",
+          "implication": "Contribution"
+        },
+        {
+          "nom": "Adama Ltd.",
+          "activites": "(a), (e)",
+          "etat": "China",
+          "implication": "Contribution"
+        },
+        {
+          "nom": "Africa Israel Investment Ltd.",
+          "activites": "(a), (e), (g)",
+          "etat": "Israel",
+          "implication": "Contribution"
+        },
+        {
+          "nom": "Agrifood Marketing Ltd.",
+          "activites": "(e), (g)",
+          "etat": "Israel",
+          "implication": "Contribution"
+        },
+        {
+          "nom": "Ahava – Dead Sea Laboratories Ltd.",
+          "activites": "(g)",
+          "etat": "Israel",
+          "implication": "Contribution"
+        }
+      ],
+      "note_extraction": "212 sur 214 : les deux manquants sont des lignes dont le libellé d'activité sort de la classe (a)-(i) mesurée. L'extracteur du lot 2 doit donc être VÉRIFIÉ sur le compte annoncé par le rapport, jamais sur le nombre de lignes qu'il réussit à lire."
+    }
+  },
+  "freshness": {
+    "http_status": 200,
+    "jeux_suivis": 8,
+    "jeux": {
+      "universe": {
+        "age_days": 84,
+        "max_age_days": 100
+      },
+      "thirteenf_breadth": {
+        "age_days": 68,
+        "max_age_days": 165
+      },
+      "financial_metrics": {
+        "age_days": 37,
+        "max_age_days": 120
+      },
+      "analyst_estimates_capture": {
+        "age_days": 1,
+        "max_age_days": 3
+      },
+      "discovery_metrics_market": {
+        "age_days": 2,
+        "max_age_days": 4
+      },
+      "cvm_financial_metrics": {
+        "age_days": 36,
+        "max_age_days": 200
+      },
+      "discovery_metrics_market_bvmf": {
+        "age_days": 2,
+        "max_age_days": 4
+      },
+      "universe_b3_listed": {
+        "age_days": 22,
+        "max_age_days": 45
+      }
+    },
+    "scheduler_runs_lu": true,
+    "note": "Gabarit à remplir par chaque jeu neuf des lots 1 à 3 : un nom, un âge, un seuil. Les lots 2 et 3 ajoutent des sources rechargées (listes d'exclusion, table industrie), donc autant d'entrées ici."
+  }
+}

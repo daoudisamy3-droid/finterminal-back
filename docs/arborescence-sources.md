@@ -11,7 +11,7 @@ Légende : **P1** fort intérêt et coût faible, à faire d’abord ; **P2** en
 
 ## Livré en production
 
-Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP était passé de 46 à **73** outils à cette date ; il en porte **80** au 2026-10-17, relus par `list_tools()` et non recopiés.
+Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 livraisons) (routes interrogées, bundle front réellement servi). L’agent MCP était passé de 46 à **73** outils à cette date ; il en porte **81** au 2026-10-25, relus par `list_tools()` et non recopiés.
 
 | PR | Livraison | Ce que ça couvre |
 |---|---|---|
@@ -181,7 +181,7 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 | Prochains résultats, BPA forward et état de séance en un appel | Portefeuille › Watchlist | Ajout | non officiel | 81 clés par titre, en lot. |
 | Alertes de nouveaux dépôts SEC | Portefeuille › Watchlist | Ajout | officiel | Quasi temps réel sur les titres suivis. |
 | Structure par terme des futures VIX, SKEW, instantané des indices | Marchés › Volatilité | Ajout | non officiel | Absent du terminal ; stable dans les faits mais non documenté. |
-| Courbe des taux zone euro, Bund 10 ans | Macro › Courbe & taux réels | Ajout | officiel | Aucune courbe euro aujourd’hui. |
+| Courbe des taux zone euro, Bund 10 ans | Macro › Courbe & taux réels | Ajout | officiel | **Back livré (#174)**, front à faire. La seule courbe euro publiée est un MODÈLE (Svensson, capitalisation continue), nommé dans le payload ; deux variantes de notation servies côte à côte (72 pb d’écart à 10 ans), 11 maturités de 3 mois à 30 ans, Bund 10 ans chez la Bundesbank. |
 | Estimation du PIB en temps réel | Macro › Cycle & récession | Ajout | officiel | Fed d’Atlanta. |
 | Consensus, réel et précédent, tous pays | Macro › Calendrier macro | Ajout | non officiel | 575 événements testés ; point d’accès interne, repli silencieux. |
 | Recherche libre de séries FRED | Macro › Exploration | Ajout | officiel | Surtout utile à l’agent MCP. |
@@ -593,7 +593,7 @@ Existant : bandeau de situation, politique monétaire, courbe, inflation, activi
 | Courbe complète 1 mois → 30 ans et écart 10 ans − 3 mois | Ajout | P1 | officiel | FRED DGS1MO…DGS20, T10Y3M | Le 10 ans − 3 mois est le meilleur signal de récession de la courbe. |
 | Taux réels et points morts d’inflation | Ajout | P1 | officiel | FRED DFII5/10/30, T5YIE, T10YIE, T5YIFR | Actualisation des valorisations, anticipations d’inflation. |
 | Taux directeurs quotidiens : EFFR, SOFR, IORB, fourchette Fed, DFR BCE | Ajout | P2 | officiel | FRED · NY Fed | FEDFUNDS actuel est mensuel. |
-| Courbe des taux zone euro, Bund 10 ans | Ajout | P2 | officiel | BCE YC · OCDE | Aucune courbe euro aujourd’hui. |
+| Courbe des taux zone euro, Bund 10 ans | Ajout | P2 | officiel | BCE YC `SV_C_YM` · Bundesbank BBSIS | **Back livré (#174)**, front à faire. La BCE ne publie aucune courbe euro cotée : seul un Svensson en capitalisation continue (`SV_C_YM`), désormais nommé dans le payload. Deux variantes de notation servies (AAA et toutes notations, **71,93 pb** d’écart à 10 ans, 773 octets chacune donc aucun arbitrage de budget) ; `G_N_W` écarté sur trois mesures (deux maturités et son propre calendrier). Zéro-coupon `SR_` retenu contre `PY_` (coût borné à 2,81–6,51 pb), `IF_` écarté (47 pb). Écarts 10 ans − 2 ans et 10 ans − 3 mois recalculés, **38/38** concordants avec les séries officielles — et `SRS_*` manque dans `G_N_C`, donc le recalcul est la seule option uniforme. Profondeur 2004-09-06, une seule séance par courbe, `missing_tenors` nommés. Registre de courbe SÉPARÉ de `EcbClient.SERIES` : y ranger les 22 clés aurait fait passer le tableau de bord zone euro de 7 à 29 appels sortants. Bund en SDMX-JSON 1.0 (tout sous `data`), hôte distinct avec son propre limiteur, lu à l’`as_of` de la courbe. |
 | Prime de terme | Ajout | P3 | officiel | FRED THREEFYTP10 | Modèle Kim-Wright. |
 
 #### Crédit · nouveau

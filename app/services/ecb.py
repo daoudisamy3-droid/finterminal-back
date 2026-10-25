@@ -27,6 +27,7 @@ import httpx
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.services.euro_curve import CURVE_CACHE_VERSION
 from app.services.macro_enrichment import (
     build_enriched_indicator,
     parse_ecb_period,
@@ -404,6 +405,69 @@ class EcbClient:
                 CACHE_TTL["macro"],
             )
         return history or None
+
+    # --- Séries de COURBE, hors du registre du tableau de bord --------------
+    #
+    # `SERIES` et les séries de courbe sont deux ensembles distincts, et les
+    # confondre coûterait 22 appels par chargement de tableau de bord :
+    # `get_macro_dashboard_eu` **itère sur `SERIES`**, donc y ranger les 11
+    # maturités × 2 variantes de notation le ferait passer de 7 à 29 appels
+    # sortants pour une page qui n'en affiche que sept. C'est exactement
+    # l'écart `SERIES` / `CORE_SERIES` que `fred.py` a dû creuser, vu une
+    # seconde fois ; le registre de courbe vit dans `app/services/euro_curve.py`
+    # et les clés y sont construites par `series_key`.
+
+    @staticmethod
+    def curve_cache_key(full_key: str, start: date, end: date) -> str:
+        """Clé de cache d'une série de courbe, bornée par ses deux dates.
+
+        Porte **l'identifiant SDMX complet** comme les clés par série depuis la
+        PR #99 — un futur changement de série invalide le cache par
+        construction — **plus** la version de forme propre à la famille courbe.
+        """
+        return Cache.build_key(
+            "ecb",
+            "curve",
+            CURVE_CACHE_VERSION,
+            full_key,
+            start.isoformat(),
+            end.isoformat(),
+        )
+
+    async def get_curve_series_history(
+        self, full_key: str, start: date, end: date
+    ) -> list[tuple[date, float]] | None:
+        """Historique d'une série de courbe, désignée par sa clé SDMX complète.
+
+        Ne passe PAS par `SERIES` : la courbe n'est pas un indicateur du
+        tableau de bord, et l'y inscrire changerait la forme d'un payload servi
+        par un autre endpoint.
+
+        **Bornée par dates, jamais par `lastNObservations`** : le piège est
+        documenté en tête de module pour `startPeriod`, et la cohérence de
+        méthode avec le client Bundesbank — où le compte cache la moitié de
+        l'historique sans rien dire — vaut mieux qu'une économie de paramètre.
+        """
+        cache_key = self.curve_cache_key(full_key, start, end)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            try:
+                return [(date.fromisoformat(d), float(v)) for d, v in cached]
+            except (TypeError, ValueError):
+                pass
+        payload = await self._fetch_raw(
+            full_key,
+            params={"startPeriod": start.isoformat(), "endPeriod": end.isoformat()},
+        )
+        history = self._parse_history(payload)
+        if not history:
+            return None
+        await self.cache.set(
+            cache_key,
+            [[d.isoformat(), v] for d, v in history],
+            CACHE_TTL["macro"],
+        )
+        return history
 
     async def get_macro_dashboard_eu(self) -> dict[str, Any]:
         """Dashboard zone euro enrichi : valeurs courantes + 3mo/6mo/1y + history 12 mois."""

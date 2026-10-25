@@ -5,7 +5,7 @@ Arborescence arrêtée le 2026-09-16 (base de comparaison : `finterminal-back@52
 **Ce fichier est la copie COMMITÉE d’une page vivante** : la vue à jour est l’artefact « Arborescence FinTerminal », et ses compteurs sont DÉRIVÉS de ses données — le statut d’un élément s’y lit en cherchant son libellé exact dans `DONE`, `PARTIEL` puis `REFUSE`. Les trois listes ci-dessous ont été reconstruites depuis cette source le 2026-10-17, après avoir dérivé d’un mois : elles annonçaient 63 livrés quand la page en comptait 77.
 Règles : rien de payant (clé gratuite sans carte acceptée), aucun doublon avec l’existant, remplacement seulement si meilleur, scraping gardé mais signalé.
 
-**147 éléments** — 117 ajout, 12 remplace, 6 à afficher, 4 correctif, 8 à arbitrer, dont 54 en priorité 1.
+**148 éléments** — 118 ajout, 12 remplace, 6 à afficher, 4 correctif, 8 à arbitrer, dont 54 en priorité 1.
 
 Légende : **P1** fort intérêt et coût faible, à faire d’abord ; **P2** ensuite ; **P3** plus tard. Fiabilité : officiel, non officiel (API interne), scraping, calcul interne.
 
@@ -487,6 +487,7 @@ Nouvel onglet ticker.
 | VaR et CVaR historiques | Ajout | P1 | calcul interne | OHLCV existant | Perte extrême probable. |
 | Volatilité implicite et chaîne d’options | Ajout | P2 | non officiel | yfinance option_chain · Cboe | Mesure de risque seulement ; aucune option détenue. |
 | Cônes de volatilité réalisée | Ajout | P3 | calcul interne | méthode OpenBB | **Back livré (#157)**, front à faire. Distribution de la volatilité réalisée glissante (min/p25/médiane/p75/max), valeur courante et son percentile, par fenêtre. Seuil en fenêtres NON CHEVAUCHANTES (`k = 5`, part recouvrante ≤ 25 %) et non les 1 000 séances de `/volatility` : un cône n'estime aucun paramètre. TTAN sert 5 fenêtres sur 8 là où son GARCH est entièrement `null`. Quotidien seul (3,05 % des seaux hebdo de RIO.L portent une ouverture orpheline), close-to-close seul (20,07 % des séances de RIO.L ont `High == Low`), devise de cotation sans conversion, payload 7,3 à 7,6 Ko. Aucun verdict. |
+| Profil de volatilité intrajournalier (saisonnalité horaire) | Ajout | P3 | calcul interne | /ohlcv 1hour (back #167) · Andersen & Bollerslev 1997 | Volatilité moyenne par heure de séance, mesurée sur les barres horaires déjà servies : elle dit à quelle heure un titre bouge le plus, pas dans quel sens. Mesuré dans deux vidéos indépendantes : la saisonnalité de la volatilité tient hors échantillon, les biais de direction calendaires non. Profondeur limitée à 5 mois, comme l’horaire servi. |
 
 ### Portefeuille
 

@@ -194,6 +194,27 @@ MULTPL_BASE_URL: str = "https://www.multpl.com"
 MULTPL_RATE_LIMIT_PER_SEC: float = 0.5
 MULTPL_RATE_BURST: int = 2
 
+# Bundesbank — rendement quotidien du Bund 10 ans (`BBSIS`), sans clé.
+#
+# Second objet de la feuille « Courbe des taux zone euro, Bund 10 ans » : le
+# flux `YC` de la BCE est un composite zone euro dont le `REF_AREA` est figé à
+# `U2`, sans aucune dimension d'émetteur. Le Bund vient donc forcément
+# d'ailleurs. Mesures : `docs/phase0/euro-yield-curve.md` §6.
+#
+# **Aucune limite n'est documentée**, et c'est précisément la raison d'être
+# conservateur : la courbe n'a besoin que d'UN appel par séance, donc un débit
+# large n'achèterait rien et une sanction inconnue se paierait cher. Même
+# raisonnement que `MULTPL_LIMITER`, dont la sanction est elle aussi inconnue.
+#
+# Budget PROPRE, `BUNDESBANK_LIMITER` (dans `app/services/bundesbank.py`) :
+# jamais `SEC_LIMITER`, `FRED_LIMITER`, `FINRA_LIMITER`, `CFTC_LIMITER`,
+# `EIA_LIMITER` ni `MULTPL_LIMITER`. La BCE, elle, n'a pas de limiteur du tout
+# (gratuite, illimitée, sans clé) — ce n'est pas une raison pour que le nouvel
+# hôte emprunte celui d'un autre fournisseur.
+BUNDESBANK_BASE_URL: str = "https://api.statistiken.bundesbank.de/rest/data"
+BUNDESBANK_RATE_LIMIT_PER_SEC: float = 2.0
+BUNDESBANK_RATE_BURST: int = 5
+
 # FINRA Query API — short interest bimensuel (Rule 4560).
 #
 # Les credentials sont OPTIONNELS et le resteront tant que l'accès anonyme

@@ -899,6 +899,51 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/us/curve", params)
 
     @server.tool()
+    async def macro_eu_curve(date: str | None = None) -> dict[str, Any]:
+        """Courbe des taux zone euro (3 mois à 30 ans) et Bund 10 ans.
+
+        SERVIE DANS DEUX VARIANTES DE NOTATION, `aaa` et `all_ratings`, et
+        aucune n'est un défaut : l'écart entre elles est mesuré à 15,9 pb à
+        3 mois, **71,9 pb à 10 ans** et 81,9 pb à 20 ans. Citer « la courbe
+        zone euro » sans dire laquelle est une erreur de 72 pb au point le
+        plus lu. Chaque variante porte son `label` et son code d'instrument.
+
+        CE N'EST PAS UNE COURBE DE POINTS COTÉS. La BCE ne publie la courbe
+        euro qu'en ajustement de **Svensson** en capitalisation continue
+        (`method.provider_model = "SV_C_YM"`, `method.quoted_points = false`),
+        taux zéro-coupon au comptant. Elle n'est donc **pas directement
+        comparable** aux rendements au pair de `macro_us_curve` : la BCE
+        publie aussi une famille au pair, mesurée à 2,81 pb du comptant à
+        10 ans et 6,51 pb au maximum.
+
+        `date` (AAAA-MM-JJ) optionnelle : défaut, la dernière séance. DATES
+        ALIGNÉES : une seule `as_of` pour tout le payload, lue sur le 10 ans et
+        commune aux deux variantes ; une maturité sans valeur ce jour-là sort à
+        `null` et est nommée dans `missing_tenors`, jamais remplacée par la
+        valeur d'un autre jour. Comparaisons `1m_ago` et `1y_ago`, chacune lue
+        à UNE séance. **Aucune maturité sous 3 mois n'existe** — pas de
+        pendant au 1 mois américain.
+
+        `spreads` (10Y-2Y, 10Y-3M) est RECALCULÉ sur la courbe servie, par
+        variante : recoupé 38 fois sur 38 contre les séries d'écart officielles
+        de la BCE, qui n'existent que pour la variante AAA.
+
+        `bund_10y` est un objet DISTINCT, pas une maturité de la courbe : un
+        émetteur allemand contre un composite zone euro (écart mesuré de −3,5 à
+        +9,3 pb sur le 10 ans). Source Bundesbank, quotidienne, et **lue à
+        l'`as_of` de la courbe** — elle est souvent plus fraîche d'une séance,
+        et `source_last_date` le dit. Absente à cette date : `null` avec
+        `unavailable_reason`, jamais reportée.
+
+        Trous = fêtes TARGET (13 jours ouvrés sur deux ans) : aucune
+        interpolation, aucun report. Unité : pourcent par an. Enveloppe
+        `{source, data, cached}`. Date future ou antérieure au 2004-09-06
+        (première séance du flux) : 422.
+        """
+        params = {"date": date} if date is not None else None
+        return await relay_get("/api/v1/macro/eu/curve", params)
+
+    @server.tool()
     async def macro_us_net_liquidity(
         observation_start: str | None = None,
     ) -> dict[str, Any]:

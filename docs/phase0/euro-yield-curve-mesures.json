@@ -1,0 +1,1469 @@
+{
+  "alignment": {
+    "G_N_A": {
+      "dates_beyond_reference": [],
+      "distinct_dates_any_tenor": 40,
+      "observations_per_tenor": {
+        "10Y": 40,
+        "15Y": 40,
+        "1Y": 40,
+        "20Y": 40,
+        "2Y": 40,
+        "30Y": 40,
+        "3M": 40,
+        "3Y": 40,
+        "5Y": 40,
+        "6M": 40,
+        "7Y": 40
+      },
+      "reference_sessions": 40,
+      "reference_window": [
+        "2026-08-28",
+        "2026-10-22"
+      ],
+      "tenors_with_holes_on_reference_dates": {}
+    },
+    "G_N_C": {
+      "dates_beyond_reference": [],
+      "distinct_dates_any_tenor": 40,
+      "observations_per_tenor": {
+        "10Y": 40,
+        "15Y": 40,
+        "1Y": 40,
+        "20Y": 40,
+        "2Y": 40,
+        "30Y": 40,
+        "3M": 40,
+        "3Y": 40,
+        "5Y": 40,
+        "6M": 40,
+        "7Y": 40
+      },
+      "reference_sessions": 40,
+      "reference_window": [
+        "2026-08-28",
+        "2026-10-22"
+      ],
+      "tenors_with_holes_on_reference_dates": {}
+    }
+  },
+  "bund": {
+    "bundesbank_bbsis_d_10y": {
+      "body_head": "{\"status\":406,\"title\":\"If you ask for a resource representation that we don't support, a 406 HTTP status code will be returned.\"}",
+      "bytes": 129,
+      "http_status": 406,
+      "url": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A"
+    },
+    "ecb_irs_de_10y": {
+      "bytes": 3765,
+      "http_status": 200,
+      "observations": [
+        [
+          "2026-07",
+          3.07
+        ],
+        [
+          "2026-08",
+          3.185
+        ],
+        [
+          "2026-09",
+          3.473
+        ]
+      ],
+      "series_count": 1,
+      "series_labels": [
+        "Monthly",
+        "Germany",
+        "Long-term interest rate for convergence purposes",
+        "Debt security issued",
+        "10 years",
+        "Unspecified counterpart sector",
+        "Euro",
+        "New business",
+        "Unspecified"
+      ],
+      "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.DE.L.L40.CI.0000.EUR.N.Z"
+    },
+    "ecb_irs_de_10y_daily": {
+      "body_head": "{\"type\":\"/service/data/IRS/D.DE.L.L40.CI.0000.EUR.N.Z\",\"title\":\"Not Found\",\"status\":404,\"detail\":\"No Series was returned for the query: <?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?><Da",
+      "bytes": 460,
+      "http_status": 404,
+      "url": "https://data-api.ecb.europa.eu/service/data/IRS/D.DE.L.L40.CI.0000.EUR.N.Z"
+    },
+    "ecb_irs_de_keys": {
+      "body_head": "<html lang=\"en\"><head><title>European Central Bank</title><style type=\"text/css\"> body{ font-family: \"Droid Sans\", sans-serif; margin:0; padding:0; background-color: #9099ab; text-align: center; } h1{",
+      "bytes": 12174,
+      "http_status": 400,
+      "url": "https://data-api.ecb.europa.eu/service/data/IRS/.DE...."
+    }
+  },
+  "bund_detail": {
+    "bundesbank_formats": {
+      "csv": {
+        "body_head": "﻿\"\";BBSIS.D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A;BBSIS.D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A_FLAGS\n\"\";Zinsstrukturkurve (Svensson-Methode) / Börsennotierte             Bundeswertpapiere / 10,0 Jahr(e) RLZ / Tageswerte;\nDezimalstellen;2;\nDimension;Eins;\nEinheit;Prozent;\nFormat der ",
+        "bytes": 533,
+        "content_type": "application/vnd.bbk.data+csv;version=1.0.0;charset=UTF-8",
+        "http_status": 200
+      },
+      "default_xml": {
+        "body_head": "<?xml version=\"1.0\" ?><message:GenericData xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:generic=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic\" xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message\" xmlns:common=\"http://www.sdmx.org/resources/sdmxml",
+        "bytes": 4257,
+        "content_type": "application/vnd.sdmx.genericdata+xml;version=2.1;charset=UTF-8",
+        "http_status": 200
+      },
+      "json_accept": {
+        "body_head": "{\"meta\":{\"schema\":\"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/data-message/tools/schemas/1.0/sdmx-json-data-schema.json\",\"id\":\"BBSIS_D_I_ZST_ZI_EUR_S1311_B_A604_R10XX_R_A_A__Z__Z_A\",\"test\":false,\"prepared\":\"2026-10-23T10:51:19.000Z\",\"contentLanguages\":[\"de\"],\"sender\":{\"id\":\"BBK\",\"n",
+        "bytes": 4175,
+        "content_type": "application/json;charset=UTF-8",
+        "http_status": 200
+      }
+    },
+    "bundesbank_url": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A",
+    "ecb_irs_de_inventory": {
+      "bytes": 1334,
+      "dimensions": {
+        "BS_COUNT_SECTOR": [
+          "0000"
+        ],
+        "CURRENCY_TRANS": [
+          "EUR"
+        ],
+        "FREQ": [
+          "M"
+        ],
+        "IR_BUS_COV": [
+          "N"
+        ],
+        "IR_FV_TYPE": [
+          "Z"
+        ],
+        "IR_TYPE": [
+          "L"
+        ],
+        "MATURITY_CAT": [
+          "CI"
+        ],
+        "REF_AREA": [
+          "DE"
+        ],
+        "TR_TYPE": [
+          "L40"
+        ]
+      },
+      "http_status": 200,
+      "series_count": 1
+    },
+    "ecb_irs_de_monthly": {
+      "first_observation": [
+        "1990-01",
+        7.63
+      ],
+      "http_status": 200,
+      "last_observations": [
+        [
+          "2026-04",
+          3.0
+        ],
+        [
+          "2026-05",
+          3.045
+        ],
+        [
+          "2026-06",
+          2.964
+        ],
+        [
+          "2026-07",
+          3.07
+        ],
+        [
+          "2026-08",
+          3.185
+        ],
+        [
+          "2026-09",
+          3.473
+        ]
+      ],
+      "title": "Germany, Long-term interest rate for convergence purposes - Unspecified rate type, Debt security issued, 10 years maturity, New business coverage, denominated in Euro - Unspecified counterpart sector"
+    }
+  },
+  "bund_vs_curve": {
+    "bund_minus_aaa_bp": {
+      "max": 9.25,
+      "mean": 3.71,
+      "min": -3.52,
+      "n": 38
+    },
+    "dates_in_bund_without_curve": [
+      "2026-10-23"
+    ],
+    "depth_with_last_n_5000": {
+      "observations": 3472,
+      "window": [
+        "2013-02-14",
+        "2026-10-23"
+      ]
+    },
+    "depth_with_start_period": {
+      "observations": 7416,
+      "window": [
+        "1997-08-07",
+        "2026-10-23"
+      ]
+    },
+    "rows": [
+      {
+        "aaa_composite_10y": 3.355151665,
+        "all_ratings_10y": 3.7869779662,
+        "bund_10y": 3.32,
+        "bund_minus_aaa_bp": -3.52,
+        "date": "2026-09-01"
+      },
+      {
+        "aaa_composite_10y": 3.3918508877,
+        "all_ratings_10y": 3.8249337289,
+        "bund_10y": 3.45,
+        "bund_minus_aaa_bp": 5.81,
+        "date": "2026-09-02"
+      },
+      {
+        "aaa_composite_10y": 3.3646241735,
+        "all_ratings_10y": 3.7887590778,
+        "bund_10y": 3.42,
+        "bund_minus_aaa_bp": 5.54,
+        "date": "2026-09-03"
+      },
+      {
+        "aaa_composite_10y": 3.3464967597,
+        "all_ratings_10y": 3.7675946677,
+        "bund_10y": 3.4,
+        "bund_minus_aaa_bp": 5.35,
+        "date": "2026-09-04"
+      },
+      {
+        "aaa_composite_10y": 3.3894926929,
+        "all_ratings_10y": 3.8124437828,
+        "bund_10y": 3.41,
+        "bund_minus_aaa_bp": 2.05,
+        "date": "2026-09-07"
+      },
+      {
+        "aaa_composite_10y": 3.3784560737,
+        "all_ratings_10y": 3.8033854154,
+        "bund_10y": 3.45,
+        "bund_minus_aaa_bp": 7.15,
+        "date": "2026-09-08"
+      },
+      {
+        "aaa_composite_10y": 3.4265660386,
+        "all_ratings_10y": 3.857746608,
+        "bund_10y": 3.45,
+        "bund_minus_aaa_bp": 2.34,
+        "date": "2026-09-09"
+      },
+      {
+        "aaa_composite_10y": 3.5032094198,
+        "all_ratings_10y": 3.9520375537,
+        "bund_10y": 3.51,
+        "bund_minus_aaa_bp": 0.68,
+        "date": "2026-09-10"
+      },
+      {
+        "aaa_composite_10y": 3.5227293419,
+        "all_ratings_10y": 3.9710904313,
+        "bund_10y": 3.56,
+        "bund_minus_aaa_bp": 3.73,
+        "date": "2026-09-11"
+      },
+      {
+        "aaa_composite_10y": 3.5409400409,
+        "all_ratings_10y": 4.0085148246,
+        "bund_10y": 3.59,
+        "bund_minus_aaa_bp": 4.91,
+        "date": "2026-09-14"
+      },
+      {
+        "aaa_composite_10y": 3.5437008047,
+        "all_ratings_10y": 4.0040135618,
+        "bund_10y": 3.61,
+        "bund_minus_aaa_bp": 6.63,
+        "date": "2026-09-15"
+      },
+      {
+        "aaa_composite_10y": 3.5334760721,
+        "all_ratings_10y": 3.9912532164,
+        "bund_10y": 3.61,
+        "bund_minus_aaa_bp": 7.65,
+        "date": "2026-09-16"
+      },
+      {
+        "aaa_composite_10y": 3.4875063501,
+        "all_ratings_10y": 3.942351665,
+        "bund_10y": 3.58,
+        "bund_minus_aaa_bp": 9.25,
+        "date": "2026-09-17"
+      },
+      {
+        "aaa_composite_10y": 3.529753074,
+        "all_ratings_10y": 4.003952718,
+        "bund_10y": 3.55,
+        "bund_minus_aaa_bp": 2.02,
+        "date": "2026-09-18"
+      },
+      {
+        "aaa_composite_10y": 3.4738456172,
+        "all_ratings_10y": 3.9369309728,
+        "bund_10y": 3.52,
+        "bund_minus_aaa_bp": 4.62,
+        "date": "2026-09-21"
+      },
+      {
+        "aaa_composite_10y": 3.4527398521,
+        "all_ratings_10y": 3.91686336,
+        "bund_10y": 3.5,
+        "bund_minus_aaa_bp": 4.73,
+        "date": "2026-09-22"
+      },
+      {
+        "aaa_composite_10y": 3.5236609264,
+        "all_ratings_10y": 4.0168958701,
+        "bund_10y": 3.52,
+        "bund_minus_aaa_bp": -0.37,
+        "date": "2026-09-23"
+      },
+      {
+        "aaa_composite_10y": 3.5661681763,
+        "all_ratings_10y": 4.0646327167,
+        "bund_10y": 3.62,
+        "bund_minus_aaa_bp": 5.38,
+        "date": "2026-09-24"
+      },
+      {
+        "aaa_composite_10y": 3.614700864,
+        "all_ratings_10y": 4.1131287892,
+        "bund_10y": 3.63,
+        "bund_minus_aaa_bp": 1.53,
+        "date": "2026-09-25"
+      },
+      {
+        "aaa_composite_10y": 3.6313186552,
+        "all_ratings_10y": 4.1303118882,
+        "bund_10y": 3.69,
+        "bund_minus_aaa_bp": 5.87,
+        "date": "2026-09-28"
+      },
+      {
+        "aaa_composite_10y": 3.6076715398,
+        "all_ratings_10y": 4.1418764682,
+        "bund_10y": 3.68,
+        "bund_minus_aaa_bp": 7.23,
+        "date": "2026-09-29"
+      },
+      {
+        "aaa_composite_10y": 3.5816574153,
+        "all_ratings_10y": 4.1308144782,
+        "bund_10y": 3.64,
+        "bund_minus_aaa_bp": 5.83,
+        "date": "2026-09-30"
+      },
+      {
+        "aaa_composite_10y": 3.5921733451,
+        "all_ratings_10y": 4.1916936407,
+        "bund_10y": 3.66,
+        "bund_minus_aaa_bp": 6.78,
+        "date": "2026-10-01"
+      },
+      {
+        "aaa_composite_10y": 3.4639685465,
+        "all_ratings_10y": 4.1148360951,
+        "bund_10y": 3.49,
+        "bund_minus_aaa_bp": 2.6,
+        "date": "2026-10-02"
+      },
+      {
+        "aaa_composite_10y": 3.5019810931,
+        "all_ratings_10y": 4.1168223869,
+        "bund_10y": 3.51,
+        "bund_minus_aaa_bp": 0.8,
+        "date": "2026-10-05"
+      },
+      {
+        "aaa_composite_10y": 3.5187645217,
+        "all_ratings_10y": 4.1000815181,
+        "bund_10y": 3.52,
+        "bund_minus_aaa_bp": 0.12,
+        "date": "2026-10-06"
+      },
+      {
+        "aaa_composite_10y": 3.5383512187,
+        "all_ratings_10y": 4.1643438889,
+        "bund_10y": 3.55,
+        "bund_minus_aaa_bp": 1.16,
+        "date": "2026-10-07"
+      },
+      {
+        "aaa_composite_10y": 3.51918971,
+        "all_ratings_10y": 4.1258286142,
+        "bund_10y": 3.57,
+        "bund_minus_aaa_bp": 5.08,
+        "date": "2026-10-08"
+      },
+      {
+        "aaa_composite_10y": 3.5112034635,
+        "all_ratings_10y": 4.1128163996,
+        "bund_10y": 3.53,
+        "bund_minus_aaa_bp": 1.88,
+        "date": "2026-10-09"
+      },
+      {
+        "aaa_composite_10y": 3.4986692518,
+        "all_ratings_10y": 4.1084986546,
+        "bund_10y": 3.53,
+        "bund_minus_aaa_bp": 3.13,
+        "date": "2026-10-12"
+      },
+      {
+        "aaa_composite_10y": 3.491778165,
+        "all_ratings_10y": 4.0873565521,
+        "bund_10y": 3.49,
+        "bund_minus_aaa_bp": -0.18,
+        "date": "2026-10-13"
+      },
+      {
+        "aaa_composite_10y": 3.510796188,
+        "all_ratings_10y": 4.1208863805,
+        "bund_10y": 3.51,
+        "bund_minus_aaa_bp": -0.08,
+        "date": "2026-10-14"
+      },
+      {
+        "aaa_composite_10y": 3.390425514,
+        "all_ratings_10y": 4.0003502169,
+        "bund_10y": 3.45,
+        "bund_minus_aaa_bp": 5.96,
+        "date": "2026-10-15"
+      },
+      {
+        "aaa_composite_10y": 3.4444646497,
+        "all_ratings_10y": 4.0406774734,
+        "bund_10y": 3.48,
+        "bund_minus_aaa_bp": 3.55,
+        "date": "2026-10-16"
+      },
+      {
+        "aaa_composite_10y": 3.4690828084,
+        "all_ratings_10y": 4.0948987027,
+        "bund_10y": 3.49,
+        "bund_minus_aaa_bp": 2.09,
+        "date": "2026-10-19"
+      },
+      {
+        "aaa_composite_10y": 3.440101577,
+        "all_ratings_10y": 4.0900559616,
+        "bund_10y": 3.48,
+        "bund_minus_aaa_bp": 3.99,
+        "date": "2026-10-20"
+      },
+      {
+        "aaa_composite_10y": 3.4291547786,
+        "all_ratings_10y": 4.0878301717,
+        "bund_10y": 3.47,
+        "bund_minus_aaa_bp": 4.08,
+        "date": "2026-10-21"
+      },
+      {
+        "aaa_composite_10y": 3.3844008945,
+        "all_ratings_10y": 4.103741307,
+        "bund_10y": 3.44,
+        "bund_minus_aaa_bp": 5.56,
+        "date": "2026-10-22"
+      },
+      {
+        "aaa_composite_10y": null,
+        "all_ratings_10y": null,
+        "bund_10y": 3.39,
+        "bund_minus_aaa_bp": null,
+        "date": "2026-10-23"
+      }
+    ]
+  },
+  "calendar": {
+    "G_N_A": {
+      "business_days_missing": [
+        "2024-12-25",
+        "2024-12-26",
+        "2024-12-31",
+        "2025-01-01",
+        "2025-04-18",
+        "2025-04-21",
+        "2025-05-01",
+        "2025-12-25",
+        "2025-12-26",
+        "2026-01-01",
+        "2026-04-03",
+        "2026-04-06",
+        "2026-05-01"
+      ],
+      "business_days_missing_count": 13,
+      "data_type": "SR_10Y",
+      "last_date": "2026-10-22",
+      "observations": 520,
+      "window": [
+        "2024-10-08",
+        "2026-10-22"
+      ]
+    },
+    "G_N_C": {
+      "business_days_missing": [
+        "2024-12-25",
+        "2024-12-26",
+        "2024-12-31",
+        "2025-01-01",
+        "2025-04-18",
+        "2025-04-21",
+        "2025-05-01",
+        "2025-12-25",
+        "2025-12-26",
+        "2026-01-01",
+        "2026-04-03",
+        "2026-04-06",
+        "2026-05-01"
+      ],
+      "business_days_missing_count": 13,
+      "data_type": "SR_10Y",
+      "last_date": "2026-10-22",
+      "observations": 520,
+      "window": [
+        "2024-10-08",
+        "2026-10-22"
+      ]
+    },
+    "G_N_W": {
+      "business_days_missing": [
+        "2024-12-24",
+        "2024-12-25",
+        "2024-12-26",
+        "2024-12-31",
+        "2025-01-01",
+        "2025-04-18",
+        "2025-04-21",
+        "2025-05-01",
+        "2025-12-24",
+        "2025-12-25",
+        "2025-12-26",
+        "2025-12-31",
+        "2026-01-01",
+        "2026-04-03",
+        "2026-04-06",
+        "2026-05-01"
+      ],
+      "business_days_missing_count": 16,
+      "data_type": "SR_3M",
+      "last_date": "2026-10-23",
+      "observations": 520,
+      "window": [
+        "2024-10-04",
+        "2026-10-23"
+      ]
+    },
+    "aaa_vs_aaa_aa_last_date": {
+      "G_N_A": "2026-10-22",
+      "G_N_W": "2026-10-23",
+      "same": false
+    },
+    "aaa_vs_all_ratings": {
+      "dates_only_in_aaa": [],
+      "dates_only_in_all_ratings": [],
+      "same_last_date": true
+    }
+  },
+  "conventions": {
+    "by_tenor": {
+      "10Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.8585435062
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.3563498531
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.3844008945
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -2.81,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "15Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.9621399249
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.5159083467
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.5693591126
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -5.35,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "1Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.1038429746
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 2.8681858551
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 2.8697335938
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -0.15,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "20Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.8132184144
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.5873209847
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.652445856
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -6.51,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "2Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.1564316551
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.0045461831
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.0074951382
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -0.29,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "30Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.2617741078
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.5823529328
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.6176511365
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -3.53,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "3M": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 2.728615842
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 2.5874156903
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 2.5875792968
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -0.02,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "3Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.1690915813
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.0543547859
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.0579270609
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -0.36,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "5Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.351266778
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.1271441642
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.1332973024
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -0.62,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "6M": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 2.9212328423
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 2.7095214898
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 2.7100764112
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -0.06,
+        "same_date": true,
+        "unit": "Percent per annum"
+      },
+      "7Y": {
+        "IF": {
+          "date": "2026-10-22",
+          "value": 3.5972410936
+        },
+        "PY": {
+          "date": "2026-10-22",
+          "value": 3.218401876
+        },
+        "SR": {
+          "date": "2026-10-22",
+          "value": 3.2311853004
+        },
+        "model": "Svensson model - continuous compounding - yield error minimisation",
+        "par_minus_spot_bp": -1.28,
+        "same_date": true,
+        "unit": "Percent per annum"
+      }
+    }
+  },
+  "freshness": {
+    "measured_on": "2026-10-24",
+    "series": {
+      "G_N_A/10Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.20921992630835
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.3844008945
+        ]
+      },
+      "G_N_A/15Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.576353555272046
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.5693591126
+        ]
+      },
+      "G_N_A/1Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.298838461460412
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          2.8697335938
+        ]
+      },
+      "G_N_A/20Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.779293043246166
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.652445856
+        ]
+      },
+      "G_N_A/2Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.64126153598198
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.0074951382
+        ]
+      },
+      "G_N_A/30Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.988680065192988
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.6176511365
+        ]
+      },
+      "G_N_A/3M": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.034172388015244
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          2.5875792968
+        ]
+      },
+      "G_N_A/3Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.9515779981757713
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.0579270609
+        ]
+      },
+      "G_N_A/5Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          3.4572221881024747
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.1332973024
+        ]
+      },
+      "G_N_A/6M": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.121920290025289
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          2.7100764112
+        ]
+      },
+      "G_N_A/7Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          3.828505244973507
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.2311853004
+        ]
+      },
+      "G_N_C/10Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.262767322619997
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          4.103741307
+        ]
+      },
+      "G_N_C/15Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.646854774245137
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          4.3656851922
+        ]
+      },
+      "G_N_C/1Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.297177455845652
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.0686994449
+        ]
+      },
+      "G_N_C/20Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          4.853753794889721
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          4.4712881003
+        ]
+      },
+      "G_N_C/2Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.655493572001728
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.2934731912
+        ]
+      },
+      "G_N_C/30Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          5.056951195894824
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          4.4133343167
+        ]
+      },
+      "G_N_C/3M": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.00166453155179
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          2.7466016412
+        ]
+      },
+      "G_N_C/3Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.9711613621793522
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.4335539408
+        ]
+      },
+      "G_N_C/5Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          3.483732057943961
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.6551647693
+        ]
+      },
+      "G_N_C/6M": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          2.102527884309075
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          2.8777500374
+        ]
+      },
+      "G_N_C/7Y": {
+        "age_days": 2,
+        "first_observation": [
+          "2004-09-06",
+          3.865320225215381
+        ],
+        "http_first": 200,
+        "http_last": 200,
+        "last_observation": [
+          "2026-10-22",
+          3.854430734
+        ]
+      }
+    }
+  },
+  "inventory": {
+    "aaa_aa_data_types": [
+      "SR_3M",
+      "SR_6M"
+    ],
+    "candidate_tenors_available": {
+      "10Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "15Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "1Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "20Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "2Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "30Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "3M": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": true
+      },
+      "3Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "5Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      },
+      "6M": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": true
+      },
+      "7Y": {
+        "G_N_A": true,
+        "G_N_C": true,
+        "G_N_W": false
+      }
+    },
+    "data_type_families": {
+      "BETA0": 1,
+      "BETA1": 1,
+      "BETA2": 1,
+      "BETA3": 1,
+      "IF": 358,
+      "PY": 358,
+      "SR": 358,
+      "SRS": 3,
+      "TAU1": 1,
+      "TAU2": 1
+    },
+    "http_status": 200,
+    "instruments": [
+      {
+        "code": "G_N_C",
+        "label": "Government bond, nominal, all issuers all ratings included"
+      },
+      {
+        "code": "G_N_A",
+        "label": "Government bond, nominal, all issuers whose rating is triple A"
+      },
+      {
+        "code": "G_N_W",
+        "label": "Government bond, nominal, all issuers whose rating is between AAA and AA"
+      }
+    ],
+    "only_in_aaa": [
+      "SRS_10Y_1Y",
+      "SRS_10Y_2Y",
+      "SRS_10Y_3M"
+    ],
+    "only_in_all_ratings": [],
+    "payload_bytes": 140997,
+    "series_per_instrument": {
+      "G_N_A": 1083,
+      "G_N_C": 1080,
+      "G_N_W": 2
+    },
+    "series_total": 2165,
+    "spot_months_only": [
+      "SR_3M",
+      "SR_4M",
+      "SR_5M",
+      "SR_6M",
+      "SR_7M",
+      "SR_8M",
+      "SR_9M",
+      "SR_10M",
+      "SR_11M"
+    ],
+    "spot_rate_count": 358,
+    "spot_whole_years": [
+      "SR_1Y",
+      "SR_2Y",
+      "SR_3Y",
+      "SR_4Y",
+      "SR_5Y",
+      "SR_6Y",
+      "SR_7Y",
+      "SR_8Y",
+      "SR_9Y",
+      "SR_10Y",
+      "SR_11Y",
+      "SR_12Y",
+      "SR_13Y",
+      "SR_14Y",
+      "SR_15Y",
+      "SR_16Y",
+      "SR_17Y",
+      "SR_18Y",
+      "SR_19Y",
+      "SR_20Y",
+      "SR_21Y",
+      "SR_22Y",
+      "SR_23Y",
+      "SR_24Y",
+      "SR_25Y",
+      "SR_26Y",
+      "SR_27Y",
+      "SR_28Y",
+      "SR_29Y",
+      "SR_30Y"
+    ]
+  },
+  "measured_on": "2026-10-24",
+  "payload": {
+    "bytes_per_observation": 46.9,
+    "mcp_cap_bytes": 204800,
+    "observations_per_tenor": {
+      "10Y": 260,
+      "15Y": 260,
+      "1Y": 260,
+      "20Y": 260,
+      "2Y": 260,
+      "30Y": 260,
+      "3M": 260,
+      "3Y": 260,
+      "5Y": 260,
+      "6M": 260,
+      "7Y": 260
+    },
+    "single_session_bytes": 773,
+    "with_1y_history_bytes": 134971,
+    "with_1y_history_fits": true
+  },
+  "payload_ceiling": {
+    "by_depth": {
+      "130": {
+        "bytes": 67183,
+        "fits": true,
+        "observations_total": 1430
+      },
+      "260": {
+        "bytes": 134240,
+        "fits": true,
+        "observations_total": 2860
+      },
+      "390": {
+        "bytes": 201309,
+        "fits": true,
+        "observations_total": 4290
+      },
+      "520": {
+        "bytes": 268360,
+        "fits": false,
+        "observations_total": 5720
+      }
+    },
+    "mcp_cap_bytes": 204800
+  },
+  "ratings": {
+    "all_ratings_minus_aaa": {
+      "10Y": {
+        "aaa": 3.3844008945,
+        "all_ratings": 4.103741307,
+        "same_date": true,
+        "spread_bp": 71.93
+      },
+      "15Y": {
+        "aaa": 3.5693591126,
+        "all_ratings": 4.3656851922,
+        "same_date": true,
+        "spread_bp": 79.63
+      },
+      "1Y": {
+        "aaa": 2.8697335938,
+        "all_ratings": 3.0686994449,
+        "same_date": true,
+        "spread_bp": 19.9
+      },
+      "20Y": {
+        "aaa": 3.652445856,
+        "all_ratings": 4.4712881003,
+        "same_date": true,
+        "spread_bp": 81.88
+      },
+      "2Y": {
+        "aaa": 3.0074951382,
+        "all_ratings": 3.2934731912,
+        "same_date": true,
+        "spread_bp": 28.6
+      },
+      "30Y": {
+        "aaa": 3.6176511365,
+        "all_ratings": 4.4133343167,
+        "same_date": true,
+        "spread_bp": 79.57
+      },
+      "3M": {
+        "aaa": 2.5875792968,
+        "all_ratings": 2.7466016412,
+        "same_date": true,
+        "spread_bp": 15.9
+      },
+      "3Y": {
+        "aaa": 3.0579270609,
+        "all_ratings": 3.4335539408,
+        "same_date": true,
+        "spread_bp": 37.56
+      },
+      "5Y": {
+        "aaa": 3.1332973024,
+        "all_ratings": 3.6551647693,
+        "same_date": true,
+        "spread_bp": 52.19
+      },
+      "6M": {
+        "aaa": 2.7100764112,
+        "all_ratings": 2.8777500374,
+        "same_date": true,
+        "spread_bp": 16.77
+      },
+      "7Y": {
+        "aaa": 3.2311853004,
+        "all_ratings": 3.854430734,
+        "same_date": true,
+        "spread_bp": 62.32
+      }
+    },
+    "curves": {
+      "G_N_A": {
+        "10Y": {
+          "date": "2026-10-22",
+          "value": 3.3844008945
+        },
+        "15Y": {
+          "date": "2026-10-22",
+          "value": 3.5693591126
+        },
+        "1Y": {
+          "date": "2026-10-22",
+          "value": 2.8697335938
+        },
+        "20Y": {
+          "date": "2026-10-22",
+          "value": 3.652445856
+        },
+        "2Y": {
+          "date": "2026-10-22",
+          "value": 3.0074951382
+        },
+        "30Y": {
+          "date": "2026-10-22",
+          "value": 3.6176511365
+        },
+        "3M": {
+          "date": "2026-10-22",
+          "value": 2.5875792968
+        },
+        "3Y": {
+          "date": "2026-10-22",
+          "value": 3.0579270609
+        },
+        "5Y": {
+          "date": "2026-10-22",
+          "value": 3.1332973024
+        },
+        "6M": {
+          "date": "2026-10-22",
+          "value": 2.7100764112
+        },
+        "7Y": {
+          "date": "2026-10-22",
+          "value": 3.2311853004
+        }
+      },
+      "G_N_C": {
+        "10Y": {
+          "date": "2026-10-22",
+          "value": 4.103741307
+        },
+        "15Y": {
+          "date": "2026-10-22",
+          "value": 4.3656851922
+        },
+        "1Y": {
+          "date": "2026-10-22",
+          "value": 3.0686994449
+        },
+        "20Y": {
+          "date": "2026-10-22",
+          "value": 4.4712881003
+        },
+        "2Y": {
+          "date": "2026-10-22",
+          "value": 3.2934731912
+        },
+        "30Y": {
+          "date": "2026-10-22",
+          "value": 4.4133343167
+        },
+        "3M": {
+          "date": "2026-10-22",
+          "value": 2.7466016412
+        },
+        "3Y": {
+          "date": "2026-10-22",
+          "value": 3.4335539408
+        },
+        "5Y": {
+          "date": "2026-10-22",
+          "value": 3.6551647693
+        },
+        "6M": {
+          "date": "2026-10-22",
+          "value": 2.8777500374
+        },
+        "7Y": {
+          "date": "2026-10-22",
+          "value": 3.854430734
+        }
+      },
+      "G_N_W": {
+        "10Y": {
+          "http_status": 404
+        },
+        "15Y": {
+          "http_status": 404
+        },
+        "1Y": {
+          "http_status": 404
+        },
+        "20Y": {
+          "http_status": 404
+        },
+        "2Y": {
+          "http_status": 404
+        },
+        "30Y": {
+          "http_status": 404
+        },
+        "3M": {
+          "date": "2026-10-23",
+          "value": 2.619330786
+        },
+        "3Y": {
+          "http_status": 404
+        },
+        "5Y": {
+          "http_status": 404
+        },
+        "6M": {
+          "date": "2026-10-23",
+          "value": 2.79751559
+        },
+        "7Y": {
+          "http_status": 404
+        }
+      }
+    }
+  }
+}

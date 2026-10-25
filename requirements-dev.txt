@@ -40,3 +40,31 @@ pyxirr==0.10.8
 # Il reste hors de `requirements.txt` : la production parle à Postgres, jamais
 # à SQLite.
 aiosqlite==0.22.1
+
+# pypdf — lecture du PDF de l'OHCHR dans `scripts/measure_equipe_fonds.py`.
+#
+# La base ONU des sociétés liées aux colonies n'est publiée qu'en PDF
+# (`A/HRC/63/20`, annexe I). La Phase 0 du bloc « équipe du fonds » mesure son
+# extractibilité — 212 lignes sur 214, deux pièges documentés dans
+# `docs/phase0/equipe-fonds.md` — et sans cette épingle la mesure n'est pas
+# rejouable : c'est la leçon d'`aiosqlite` juste au-dessus, appliquée avant que
+# la CI n'ait eu à la redonner.
+#
+# Hors de `requirements.txt` : aucun chemin de production ne lit de PDF. Le jour
+# où un extracteur entre dans `app/` (lot 2), il descend d'un fichier.
+pypdf>=6.0
+
+# rapidfuzz — DÉPENDANCE TRANSITIVE DEVENUE DIRECTE, et c'est la raison de
+# l'épingle.
+#
+# `pip show` la donne `Required-by: edgartools`. Elle était donc installée sans
+# que le dépôt l'ait demandée, et `scripts/measure_equipe_fonds.py` l'importe
+# désormais pour mesurer le rapprochement approché des listes d'exclusion. Une
+# montée d'edgartools qui la laisserait tomber casserait la mesure sans toucher
+# une ligne de code.
+#
+# « Une dépendance dont on dépend se déclare » — la phrase est déjà dans
+# `requirements.txt` à propos de numpy ; elle vaut ici. Et elle vaudra une
+# seconde fois quand le lot 2 l'importera dans `app/` : elle changera alors de
+# fichier, parce qu'elle sera dans un chemin servi.
+rapidfuzz>=3.0

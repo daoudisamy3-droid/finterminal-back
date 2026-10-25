@@ -836,6 +836,21 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # Leur donner le même seuil laisserait une tranche mensuelle morte depuis
     # trois mois se lire comme fraîche.
     "universe_b3_listed": 45,
+    # Livre fictif de l'équipe du fonds : job à chaque séance US
+    # (`30 23 * * 1-5`), donc au plus 3 jours entre deux passages
+    # (vendredi → lundi). 4 laisse un jour de marge, exactement comme les deux
+    # jeux de découverte, et pas plus : la série de valorisations est la SEULE
+    # donnée du lot qu'on ne peut pas reconstruire — la clôture servie
+    # aujourd'hui pour hier n'est plus celle qu'on aurait lue hier. Un cron mort
+    # ici ne se rattrape pas, il laisse un trou définitif dans la série qui
+    # porte l'alpha. L'ordre invariant tient : `min_interval_days` 1 < cadence
+    # 1 à 3 < `max_age_days` 4.
+    #
+    # À savoir avant de diagnostiquer une alerte : un jour férié américain ne
+    # produit AUCUNE valorisation (aucune ligne n'a de clôture à cette date, et
+    # le dépôt ne reporte jamais la veille). L'âge monte donc légitimement à 2
+    # ou 3 jours autour d'un férié, et c'est la marge du seuil qui l'absorbe.
+    "fund_valuation": 4,
 }
 
 if FMP_API_KEY is None:

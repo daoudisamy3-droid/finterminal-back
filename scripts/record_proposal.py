@@ -1,0 +1,226 @@
+"""Enregistre UNE proposition de l'équipe du fonds — le seul chemin d'écriture.
+
+Il n'existe **aucun endpoint d'écriture et aucun outil MCP d'écriture** pour
+cette donnée, et ce script est la raison pour laquelle on peut s'en passer.
+Mesuré en Phase 0 §6 (`docs/phase0/equipe-fonds.md`) : sur les 86 `relay_get`
+du serveur MCP, il y a **zéro** relais en écriture, dans aucun verbe.
+
+Les trois chemins possibles ont été pesés, et les deux premiers ruinent la
+garantie que le journal existe pour porter :
+
+1. **une route derrière la clé partagée** — la clé part en clair dans le
+   bundle du SPA (`app/middleware.py` : « une gêne, pas un secret »). Un
+   journal qui sert à JUGER l'équipe serait falsifiable par quiconque ouvre
+   les devtools, et son horodatage serait auto-déclaré ;
+2. **une saisie humaine** (le modèle de `set_halal_status`) — l'horodatage
+   deviendrait celui de la TRANSCRIPTION, et « prix d'entrée = première
+   clôture APRÈS la proposition » tomberait avec. On garderait un journal
+   inattaquable d'une date fausse. Le cas de `halal_status` ne se recopie pas :
+   un statut halal est un verdict HUMAIN recopié d'un certificateur, une
+   proposition est une sortie de MACHINE dont toute la valeur tient à
+   l'instant de production ;
+3. **un script local lancé par la session qui propose** — aucune surface
+   publique, aucune clé nouvelle, et l'horodatage est celui de la BASE.
+
+C'est le troisième. Coût assumé et nommé : une proposition ne peut être
+enregistrée que depuis une session qui a `DATABASE_URL`, donc depuis le poste.
+C'est déjà la condition de toutes les ingestions du dépôt (`refresh_*`).
+
+AUCUN APPEL RÉSEAU, AUCUN PRIX LU. Ce script ne connaît pas le cours du titre
+qu'on lui donne, et c'est voulu : le prix d'entrée est posé plus tard, par le
+job du soir, à la première clôture postérieure à CET instant.
+
+    python -m scripts.record_proposal --symbol MPWR --role "FO · analyste actions" \
+        --action BUY --conviction 4 --horizon-days 180 \
+        --thesis "Marge brute en hausse six trimestres, dette nette négative."
+
+    python -m scripts.record_proposal --symbol MPWR --role "FO · analyste actions" \
+        --action EXIT --conviction 2 --horizon-days 1 \
+        --thesis "Thèse invalidée : la marge se contracte."
+
+Garanties :
+- **ajout seul** : ce script n'a ni `--update`, ni `--delete`, ni `--force`, et
+  n'en aura pas ;
+- **l'horodatage n'est jamais fourni** : `recorded_at` est un `server_default`
+  de la base, et la garde refuse un champ `recorded_at` en entrée ;
+- rien n'est écrit si un champ obligatoire manque, est vide une fois
+  `strip()` appliqué, ou porte une valeur hors bornes
+  (`fund_journal.validate_proposal`, testé seul et sans base) ;
+- un `BUY` crée sa ligne fictive EN ATTENTE D'ENTRÉE dans la même transaction :
+  une proposition sans ligne, ou une ligne sans proposition, n'existe jamais ;
+- un `EXIT` exige une ligne ouverte du MÊME poste sur ce symbole, et refuse
+  d'en solder une deuxième fois ;
+- `--dry-run` valide et affiche sans ouvrir de transaction.
+
+Codes de sortie : 0 succès, 2 saisie refusée, 3 base indisponible, 1 le reste.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import logging
+import sys
+from typing import Any, Iterable
+
+from sqlalchemy import insert, select, update
+
+# Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
+from app import config  # noqa: F401
+from app.db import database as db_module
+from app.db.models import FundPosition, FundProposal
+from app.services.fund_journal import (
+    ACTION_BUY,
+    ACTION_EXIT,
+    ACTIONS,
+    DEFAULT_NOTIONAL_EUR,
+    MAX_CONVICTION,
+    MIN_CONVICTION,
+    PENDING_REASON_NO_SESSION_YET,
+    FundJournalError,
+    validate_proposal,
+)
+from app.services.ticker_mapping import resolve_quote_ticker
+
+logger = logging.getLogger("record_proposal")
+
+
+def _render(fields: dict[str, Any], quote_symbol: str) -> None:
+    print("\n--- proposition à enregistrer ---")
+    print(f"  symbol          : {fields['symbol']}  (coté : {quote_symbol})")
+    print(f"  role            : {fields['role']}")
+    print(f"  action          : {fields['action']}")
+    print(f"  conviction      : {fields['conviction']}")
+    print(f"  horizon_days    : {fields['horizon_days']}")
+    print(f"  notional_eur    : {fields['notional_eur']}")
+    print(f"  thesis          : {fields['thesis']}")
+    print(f"  notes           : {fields['notes']}")
+    print("  recorded_at     : posé par la BASE à l'insertion (jamais ici)")
+
+
+async def _write(fields: dict[str, Any], quote_symbol: str) -> int:
+    session_factory = db_module.AsyncSessionLocal
+    if session_factory is None:
+        logger.error(
+            "DATABASE_URL absente : impossible d'écrire. Renseigner .env avant "
+            "de relancer."
+        )
+        return 3
+
+    async with session_factory() as session:
+        if fields["action"] == ACTION_EXIT:
+            # La ligne à solder : même symbole, MÊME POSTE, pas déjà soldée.
+            # Le poste porte sa ligne de bout en bout — c'est ce qui rend la
+            # notation par poste interprétable, et le prix est qu'un autre
+            # poste ne peut pas solder à sa place.
+            target = (
+                await session.execute(
+                    select(FundPosition)
+                    .join(FundProposal, FundProposal.id == FundPosition.proposal_id)
+                    .where(
+                        FundPosition.symbol == fields["symbol"],
+                        FundProposal.role == fields["role"],
+                        FundPosition.exit_proposal_id.is_(None),
+                    )
+                    .order_by(FundPosition.id)
+                )
+            ).scalars().first()
+            if target is None:
+                logger.error(
+                    "aucune ligne ouverte sur %s pour le poste %r : un EXIT ne "
+                    "crée pas de position, il en solde une.",
+                    fields["symbol"],
+                    fields["role"],
+                )
+                return 2
+
+        result = await session.execute(insert(FundProposal).values(**fields))
+        proposal_id = result.inserted_primary_key[0]
+
+        if fields["action"] == ACTION_BUY:
+            await session.execute(
+                insert(FundPosition).values(
+                    proposal_id=proposal_id,
+                    symbol=fields["symbol"],
+                    quote_symbol=quote_symbol,
+                    pending_reason=PENDING_REASON_NO_SESSION_YET,
+                )
+            )
+        else:
+            # `exit_proposal_id IS NULL` dans le WHERE : on ne solde pas deux
+            # fois. La garde est dans la requête, pas dans une relecture
+            # préalable qui laisserait une fenêtre entre les deux.
+            await session.execute(
+                update(FundPosition)
+                .where(
+                    FundPosition.id == target.id,
+                    FundPosition.exit_proposal_id.is_(None),
+                )
+                .values(exit_proposal_id=proposal_id)
+            )
+        await session.commit()
+
+    print(f"\nEnregistré : proposition #{proposal_id}.")
+    print(
+        "Le prix d'entrée sera posé par `python -m scripts.value_fund_book` à la "
+        "première clôture POSTÉRIEURE à cet instant."
+    )
+    return 0
+
+
+def main(argv: Iterable[str] | None = None) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    parser = argparse.ArgumentParser(
+        description=(
+            "Enregistre une proposition du portefeuille fictif. Ajout seul : "
+            "ce script ne sait ni modifier ni supprimer."
+        )
+    )
+    parser.add_argument("--symbol", required=True, help="symbole, forme portefeuille")
+    parser.add_argument("--role", required=True, help="le poste qui propose")
+    parser.add_argument("--action", required=True, choices=list(ACTIONS))
+    parser.add_argument(
+        "--conviction",
+        required=True,
+        type=float,
+        help=f"échelle {MIN_CONVICTION} à {MAX_CONVICTION}",
+    )
+    parser.add_argument("--horizon-days", required=True, type=int)
+    parser.add_argument("--thesis", required=True, help="pourquoi, verbatim")
+    parser.add_argument(
+        "--notional-eur",
+        type=float,
+        default=None,
+        help=f"taille de la ligne fictive (défaut {DEFAULT_NOTIONAL_EUR:.0f} €)",
+    )
+    parser.add_argument("--notes", default=None)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(list(argv) if argv is not None else None)
+
+    try:
+        fields = validate_proposal(
+            {
+                "symbol": args.symbol,
+                "role": args.role,
+                "action": args.action,
+                "conviction": args.conviction,
+                "horizon_days": args.horizon_days,
+                "thesis": args.thesis,
+                "notional_eur": args.notional_eur,
+                "notes": args.notes,
+            }
+        )
+    except FundJournalError as exc:
+        logger.error("saisie refusée : %s", exc)
+        return 2
+
+    quote_symbol = resolve_quote_ticker(fields["symbol"])
+    _render(fields, quote_symbol)
+    if args.dry_run:
+        print("\n--dry-run : rien n'a été écrit.")
+        return 0
+    return asyncio.run(_write(fields, quote_symbol))
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

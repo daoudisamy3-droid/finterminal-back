@@ -288,6 +288,26 @@ _MARKET_CLOSE_LOCAL: dict[str, time] = {
 # --- Horloge : quelle est la dernière séance close ? -------------------------
 
 
+def market_close_local(timezone_name: str | None = None) -> time | None:
+    """L'heure de clôture TABULÉE d'une place, ou `None` si elle ne l'est pas.
+
+    Accesseur public de `_MARKET_CLOSE_LOCAL`, ajouté pour que le journal du
+    portefeuille fictif (`app/services/fund_journal.py`) décide de sa séance
+    d'entrée sur CETTE table et n'en écrive pas une seconde. Les heures y sont
+    mesurées (dernier print régulier sur EOG et AIXA.DE) : une copie
+    divergerait sans qu'aucun test ne casse.
+
+    `None` est une réponse, pas un défaut : l'appelant doit alors choisir son
+    propre repli, et les deux appelants ne le choisissent pas du même côté.
+    `last_closed_session_date` recule d'un jour (« quelle barre est sûrement
+    close ? ») ; `entry_session` saute le jour local en entier (« quelle
+    clôture est sûrement à venir ? »). Reculer d'un jour là-bas servirait une
+    bougie partielle ; reculer d'un jour ici rendrait éligible une séance déjà
+    close, c'est-à-dire la connaissance du futur.
+    """
+    return _MARKET_CLOSE_LOCAL.get(timezone_name or _DEFAULT_TIMEZONE)
+
+
 def last_closed_session_date(
     now: datetime | None = None, timezone_name: str | None = None
 ) -> date:

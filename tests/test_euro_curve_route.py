@@ -245,4 +245,19 @@ def test_the_tool_description_carries_the_guarantees_it_must_carry():
 
 
 def test_the_tool_counter_moved_by_exactly_one():
-    assert len(_tools()) == 81
+    # **HUITIÈME compteur global épinglé du dépôt, et le grep documenté ne le
+    # trouve pas.** `CLAUDE.md` cherche `len(names) ==`, `len(noms) ==`,
+    # `len(tools) ==`… : ici le compteur porte sur un APPEL (`len(_tools())`),
+    # donc aucun de ces motifs ne matche. Il ne s'est vu qu'en lançant la suite
+    # complète, pour la deuxième fois consécutive — après les trois compteurs
+    # par module du chantier de la courbe euro.
+    #
+    # La forme qui les trouve TOUS est le fichier, pas le nom de variable :
+    #     grep -rln "list_tools()" tests/
+    #
+    # 84 depuis le portefeuille fictif noté (3 outils de lecture), 81 depuis
+    # cette courbe. Et le nom de ce test ne décrit plus que son origine : il
+    # épingle un compteur GLOBAL dans un fichier de chantier, ce que la
+    # doctrine du dépôt déconseille précisément parce que chaque branche le
+    # périme.
+    assert len(_tools()) == 84

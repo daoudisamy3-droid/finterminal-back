@@ -910,6 +910,10 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         "cvm_financial_metrics",
         "discovery_metrics_market_bvmf",
         "universe_b3_listed",
+        # Livre fictif de l'équipe du fonds : entré dans le bloc EN MÊME
+        # TEMPS que ses tables, et sur sa propre colonne
+        # (`fund_valuation.session_date`), qu'aucun autre jeu ne partage.
+        "fund_valuation",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

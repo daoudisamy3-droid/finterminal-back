@@ -93,6 +93,7 @@ from app.db.models import (
     CvmFinancialMetrics,
     DiscoveryMetrics,
     FinancialMetrics,
+    FundValuation,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -118,6 +119,11 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "cvm_financial_metrics": CvmFinancialMetrics.snapshot_date,
     "discovery_metrics_market_bvmf": DiscoveryMetrics.market_snapshot_date,
     "universe_b3_listed": Universe.snapshot_date,
+    # Livre fictif : la date de la SÉANCE valorisée, jamais `recorded_at`.
+    # Un passage relancé à la main ce soir pour une séance ancienne
+    # porterait un `recorded_at` du jour, et le planificateur croirait le
+    # jeu frais — ce qui vieillit est la donnée, pas son écriture.
+    "fund_valuation": FundValuation.session_date,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

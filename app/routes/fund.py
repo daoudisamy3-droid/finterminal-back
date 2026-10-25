@@ -1,0 +1,171 @@
+"""Portefeuille fictif de l'équipe du fonds — TROIS ROUTES, toutes en LECTURE.
+
+**Aucun POST, aucun PUT, aucun PATCH, aucun DELETE ici, et il ne faut pas en
+ajouter.** L'écriture passe par deux scripts locaux :
+
+    python -m scripts.record_proposal     # une proposition, à la main ou par
+                                          # la session qui propose
+    python -m scripts.value_fund_book     # le job du soir (cron Railway)
+
+Le raisonnement est celui de `/halal`, et il est plus fort ici. La clé partagée
+n'est pas une authentification : elle part en clair dans le bundle du SPA
+(`app/middleware.py`). Une route d'écriture derrière elle serait ouverte à
+quiconque ouvre les devtools — sur un journal dont **tout l'objet est de pouvoir
+être opposé à ceux qui l'écrivent**. Un journal falsifiable ne mesure rien.
+
+Et la seconde moitié de la garantie, mesurée en Phase 0 §6 : il n'existe aucun
+relais en écriture dans les 81 outils MCP. C'est l'ABSENCE d'outil, et non un
+contrôle d'accès, qui empêche un modèle de réécrire son propre historique.
+
+Décision : `docs/portefeuille-fictif-note.md`, mesures :
+`docs/phase0/portefeuille-fictif-note.md`.
+"""
+
+from __future__ import annotations
+
+import logging
+from datetime import date
+from typing import Any
+
+from fastapi import APIRouter, Query, Request
+
+from app.config_portfolio import PORTFOLIO_BENCHMARK
+from app.db import database as db_module
+from app.services.fund_book import (
+    FAMILY,
+    benchmark_price_returns,
+    build_book_payload,
+    build_journal_payload,
+    build_scorecard_payload,
+    read_rows,
+)
+from app.services.risk import last_closed_session_date
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/api/v1/fund", tags=["fund"])
+
+#: Plafond du journal. 500 lignes de propositions tiennent largement sous les
+#: 200 Ko du plafond MCP ; au-delà, `window.truncated` le dit plutôt que de
+#: servir une liste coupée en silence.
+_DEFAULT_LIMIT = 100
+_MAX_LIMIT = 500
+
+STORE_UNREACHABLE = "store_unreachable"
+
+
+def _unavailable(reason: str = STORE_UNREACHABLE) -> dict[str, Any]:
+    """Base muette : on dit qu'on n'a pas pu REGARDER, pas que c'est vide.
+
+    Un livre vide et un livre illisible sont deux faits différents, et les
+    confondre servirait un scorecard parfaitement nul à quelqu'un dont les
+    lignes existent. 200 dans les deux cas, comme `/halal` : ne pas avoir de
+    proposition est un fait sur notre propre travail, pas une ressource
+    absente.
+    """
+    return {"source": "none", "data": {"unavailable_reason": reason}, "family": FAMILY}
+
+
+@router.get("/proposals")
+async def get_fund_proposals(
+    role: str | None = Query(None, description="Filtre sur le poste qui a proposé"),
+    symbol: str | None = Query(None, description="Filtre sur le symbole proposé"),
+    limit: int = Query(_DEFAULT_LIMIT, ge=1, le=_MAX_LIMIT),
+) -> dict[str, Any]:
+    """Le JOURNAL des propositions — ajout seul, horodaté par la base.
+
+    Une ligne par acte de proposition, de la plus récente à la plus ancienne.
+    Rien n'est jamais modifié ni supprimé : solder une ligne n'altère pas la
+    proposition qui l'a ouverte, c'est une proposition `EXIT` de plus.
+
+    `write_path` est servi dans le payload, et ce n'est pas de la décoration :
+    un consommateur doit pouvoir constater, sans lire le dépôt, qu'il n'existe
+    ni route ni outil d'écriture et que l'horodatage vient de l'horloge du
+    serveur de base.
+    """
+    try:
+        proposals, _, _ = await read_rows(db_module.AsyncSessionLocal)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/proposals : lecture impossible : %s", e)
+        return _unavailable()
+    data = build_journal_payload(proposals, role=role, symbol=symbol, limit=limit)
+    return {"source": "fund_journal", "data": data, "family": FAMILY}
+
+
+@router.get("/book")
+async def get_fund_book(request: Request) -> dict[str, Any]:
+    """Les LIGNES FICTIVES et leur dernière valorisation connue.
+
+    `status` est DÉRIVÉ à la lecture, jamais stocké : `PENDING_ENTRY` tant que
+    la première clôture postérieure à la proposition n'a pas eu lieu, `OPEN`
+    ensuite, `CLOSED` une fois soldée.
+
+    **Aucun ordre n'a jamais été passé.** Ces lignes n'existent que dans cette
+    base ; elles servent à noter un dispositif, pas à décider à la place de
+    son utilisateur.
+
+    `totals.unpriced_lines` est le complément honnête de `totals.value_eur` :
+    une ligne non valorisée sort de la somme, donc un total servi sans ce
+    compteur se lirait comme un livre complet.
+    """
+    try:
+        proposals, positions, valuations = await read_rows(db_module.AsyncSessionLocal)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/book : lecture impossible : %s", e)
+        return _unavailable()
+    data = build_book_payload(proposals, positions, valuations)
+    return {"source": "fund_book", "data": data, "family": FAMILY}
+
+
+@router.get("/scorecard")
+async def get_fund_scorecard(request: Request) -> dict[str, Any]:
+    """La NOTATION, par poste : taux de réussite, coefficient d'information, alpha.
+
+    Les quatre grandeurs ne mesurent pas la même chose et ne se fusionnent
+    pas : le taux de réussite juge ce qu'un poste a FAIT (propositions
+    soldées), l'IC juge s'il a su CLASSER ses idées (rendement à l'horizon
+    revendiqué), l'alpha et le bêta portent sur les séances du livre.
+
+    **Tout est `null` tant que le seuil d'observations n'est pas atteint**, avec
+    le compte servi à côté (`observations`, `observations_required`). C'est la
+    bonne réponse et non un trou : un taux de réussite sur trois soldes et un
+    alpha sur quinze séances ne sont pas des chiffres. Les seuils sont servis
+    dans `convention`.
+
+    Référence : l'ETF du portefeuille réel, lu **en prix** comme le livre —
+    aucun dividende n'étant crédité d'aucun côté. `caveats` nomme ce que cette
+    symétrie laisse en dehors (frais, écart achat-vente, avantage d'un ETF de
+    capitalisation).
+
+    Référence muette → la régression sort en `null` avec sa raison, le reste du
+    payload vit. 200 toujours.
+    """
+    try:
+        proposals, positions, valuations = await read_rows(db_module.AsyncSessionLocal)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/scorecard : lecture impossible : %s", e)
+        return _unavailable()
+
+    as_of = last_closed_session_date()
+    benchmark_returns: dict[date, float] = {}
+    yfinance = getattr(request.app.state, "yfinance", None)
+    if yfinance is not None:
+        try:
+            rows = await yfinance.get_history(
+                PORTFOLIO_BENCHMARK["symbol"],
+                period="10y",
+                interval="1d",
+                auto_adjust=False,
+            )
+            benchmark_returns = benchmark_price_returns(rows or [], as_of)
+        except Exception as e:  # noqa: BLE001
+            # La référence muette ne met pas le scorecard par terre : les
+            # comptes, le taux de réussite et l'IC n'en dépendent pas. Seule la
+            # régression sort en `null`, et elle le dit.
+            logger.warning("fund/scorecard : référence indisponible : %s", e)
+
+    data = build_scorecard_payload(
+        proposals, positions, valuations, benchmark_returns, as_of=as_of
+    )
+    data["benchmark_available"] = bool(benchmark_returns)
+    return {"source": "fund_scorecard", "data": data, "family": FAMILY}

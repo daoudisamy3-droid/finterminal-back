@@ -159,6 +159,7 @@ from app.db.models import (
     CvmFinancialMetrics,
     DiscoveryMetrics,
     FinancialMetrics,
+    FundValuation,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -224,6 +225,16 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # un `max()` global daterait tout l'univers du jour de la dernière
     # ingestion B3. Les deux masqueraient le cron qu'on cherche à surveiller.
     "universe_b3_listed": Universe.snapshot_date,
+    # Le livre fictif de l'équipe du fonds entre ici EN MÊME TEMPS que ses
+    # tables, pas après : c'est la règle du dépôt appliquée à l'écriture même,
+    # et le cas s'est déjà produit une fois (`discovery_metrics_market`, la
+    # donnée la plus périssable, a vécu un chantier entier sans âge lisible).
+    #
+    # La date est celle de la SÉANCE valorisée, jamais `recorded_at` : un job
+    # relancé à la main ce soir pour la séance de la semaine dernière mettrait
+    # un `recorded_at` du jour sur une valorisation vieille de cinq séances, et
+    # l'âge se lirait « 0 ». Ce qui vieillit, c'est la donnée, pas l'écriture.
+    "fund_valuation": FundValuation.session_date,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

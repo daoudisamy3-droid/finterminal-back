@@ -17,6 +17,12 @@
   Elle ne porte aucune donnée de marché — elle porte la preuve qu'on a essayé,
   sans laquelle un cron qui échoue tous les jours ressemble à un cron qui
   marche.
+- `fund_proposal` / `fund_position` / `fund_valuation` : le portefeuille FICTIF
+  de l'équipe du fonds. Trois tables en **ajout seul**, écrites par deux
+  scripts locaux (`scripts/record_proposal.py` et `scripts/value_fund_book.py`)
+  et par eux seuls — aucune route d'écriture, aucun outil MCP d'écriture. Leur
+  horodatage vient du serveur de base, jamais de l'appelant : c'est la seule
+  valeur qu'un processus qui se juge lui-même ne peut pas choisir.
 """
 
 from __future__ import annotations
@@ -29,9 +35,12 @@ from sqlalchemy import (
     Date,
     DateTime,
     Float,
+    ForeignKey,
     Integer,
     String,
     Text,
+    UniqueConstraint,
+    func,
 )
 
 from app.db.database import Base
@@ -1290,4 +1299,266 @@ class SchedulerRun(Base):
             "reason": self.reason,
             "exit_code": self.exit_code,
             "age_days_before": self.age_days_before,
+        }
+
+
+# ---------------------------------------------------------------------------
+# Portefeuille FICTIF de l'équipe du fonds — trois tables en AJOUT SEUL
+# ---------------------------------------------------------------------------
+#
+# Ces trois tables servent à JUGER un dispositif qui produit lui-même les
+# lignes qu'on y lit. Tout leur contrat vient de là, et il tient en trois
+# points :
+#
+# 1. **Ajout seul.** Aucun script n'expose de chemin de modification ni de
+#    suppression. Un journal qu'on peut réécrire ne mesure rien.
+# 2. **L'horodatage vient du SERVEUR DE BASE** (`server_default=func.now()`),
+#    jamais de l'appelant. Mesuré en Phase 0 §6 : il n'existe aucun relais en
+#    écriture dans les 81 outils MCP, donc la seule alternative crédible était
+#    une saisie humaine — qui daterait la TRANSCRIPTION et non la proposition,
+#    et ferait tomber « prix d'entrée = première clôture APRÈS la proposition »
+#    sans qu'aucun test ne casse.
+# 3. **Aucun outil MCP d'écriture n'est ajouté.** La surface de lecture reste
+#    en lecture seule, donc un modèle qui consulte le portefeuille fictif ne
+#    peut pas récrire son propre historique.
+#
+# AUCUNE des trois n'entre dans `_RECREATED_WHEN_EMPTY` : leur état de régime
+# est peuplé, et le vide y est l'état du premier jour. Elles sont NEUVES, donc
+# `create_all` les crée d'un seul tenant et aucun `ALTER TABLE` n'est en jeu —
+# mais la contrepartie est la même que pour `halal_status` : **le schéma doit
+# être complet du premier coup**, une colonne ajoutée après coup sur une table
+# déjà créée n'étant jamais émise. D'où un `notes` partout.
+#
+# PREMIÈRES CLÉS ÉTRANGÈRES DU DÉPÔT, et c'est délibéré. Les neuf autres tables
+# n'en portent aucune parce qu'aucune ne dépend d'une autre pour avoir du sens.
+# Ici la chaîne proposition → position → valorisation EST la mesure : une
+# valorisation orpheline ne casserait rien visiblement, elle ferait juste
+# disparaître une ligne du scorecard. À savoir : SQLite ne les applique pas
+# sans `PRAGMA foreign_keys=ON`, donc c'est Postgres qui les tient, et aucun
+# test ne prétend le contraire.
+
+
+class FundProposal(Base):
+    """Une proposition de l'équipe du fonds : la revendication, horodatée.
+
+    Une ligne = un acte de proposition, **immuable**. Ni `updated_at`, ni
+    colonne d'état : solder une position n'altère pas la proposition qui l'a
+    ouverte, c'est une proposition `EXIT` de plus. L'absence d'`updated_at` est
+    donc un fait de conception et non un oubli — une ligne d'ajout seul n'a pas
+    de date de modification.
+
+    `role` est du TEXTE LIBRE non vide, et pas une énumération : l'équipe est
+    décrite sur une page qui bouge encore, et figer ses intitulés ici
+    obligerait à déployer pour renommer un poste. Même arbitrage que
+    `verified_source` dans `halal_status`. Contrepartie assumée : deux
+    orthographes d'un même poste produisent deux lignes de notation, ce qui se
+    VOIT au lieu de se deviner.
+
+    `conviction` est le signal dont le coefficient d'information mesure le
+    pouvoir de classement — une échelle bornée, commune à tous les postes
+    (`app/services/fund_journal.py`), et pas un agrément.
+    """
+
+    __tablename__ = "fund_proposal"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+    # L'HORLOGE DE LA BASE. `server_default` et non `default` : un `default`
+    # côté Python ferait de l'horodatage une valeur que le processus jugé
+    # choisit, ce qui est exactement ce que ce lot interdit.
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+
+    # Le symbole sous sa forme PORTEFEUILLE (`AIXA`, jamais `AIXA.DE`), comme
+    # `transactions.ticker` et `halal_status.symbol` : c'est la clé de
+    # jointure avec le reste du dépôt. Le symbole de COTATION est résolu plus
+    # tard par `resolve_quote_ticker` et vit sur la position.
+    symbol = Column(String, nullable=False, index=True)
+    role = Column(String, nullable=False, index=True)
+    action = Column(String, nullable=False, index=True)  # cf. fund_journal.ACTIONS
+    conviction = Column(Float, nullable=False)
+    horizon_days = Column(Integer, nullable=False)
+
+    # La taille retenue AU MOMENT de la saisie. Écrite par ligne et non lue
+    # dans une constante : changer la convention du livre ne doit pas réécrire
+    # le passé.
+    notional_eur = Column(Float, nullable=False)
+
+    # La thèse, verbatim, NOT NULL. Une proposition sans raison n'est pas
+    # jugeable après coup : on saurait qu'elle a eu tort, pas pourquoi.
+    thesis = Column(Text, nullable=False)
+    notes = Column(Text, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. `recorded_at` en ISO, jamais en epoch."""
+        return {
+            "id": self.id,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
+            "symbol": self.symbol,
+            "role": self.role,
+            "action": self.action,
+            "conviction": self.conviction,
+            "horizon_days": self.horizon_days,
+            "notional_eur": self.notional_eur,
+            "thesis": self.thesis,
+            "notes": self.notes,
+        }
+
+
+class FundPosition(Base):
+    """Une ligne du livre fictif. L'entrée et la sortie sont GELÉES À L'ÉCRITURE.
+
+    Une position par proposition `BUY` (`proposal_id` unique). Les champs
+    d'entrée sont résolus APRÈS la proposition, par le job du soir, et
+    **écrits une seule fois** : `scripts/value_fund_book.py` refuse d'écraser
+    une entrée déjà posée, et il en va de même de la sortie.
+
+    POURQUOI GELER UN PRIX QU'ON SAURAIT RECALCULER. « La première clôture
+    après telle date » est déterministe, donc l'entrée pourrait se dériver à
+    chaque lecture. Deux raisons de la figer : une clôture déjà servie **peut
+    être révisée** chez la source entre deux lectures (−0,44 % mesuré sur la
+    valeur du portefeuille du 2026-09-16), et le prix d'entrée est la pièce
+    qu'on veut pouvoir opposer plus tard. Ce qui porte la garantie de
+    non-connaissance du futur, en revanche, c'est la DATE et non le nombre.
+
+    `entry_price` est la clôture **ajustée des splits seulement** — ce que la
+    ligne a COÛTÉ, même convention que `/portfolio/history`, pas le niveau de
+    rendement total qui se réécrit à chaque détachement.
+    """
+
+    __tablename__ = "fund_position"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    proposal_id = Column(
+        Integer, ForeignKey("fund_proposal.id"), nullable=False, unique=True, index=True
+    )
+
+    symbol = Column(String, nullable=False, index=True)
+    # Le symbole réellement coté (`AIXA` → `AIXA.DE`), résolu une fois et
+    # conservé : c'est lui qu'on redemande à la source chaque soir, et le
+    # mapping peut changer sans que la ligne déjà prise doive changer de série.
+    quote_symbol = Column(String, nullable=False)
+    # Résolue à l'entrée, depuis la MÊME réponse que la série de prix — jamais
+    # déduite du suffixe du symbole (règle `history_metadata` du dépôt).
+    currency = Column(String, nullable=True)
+
+    entry_date = Column(Date, nullable=True, index=True)
+    entry_price = Column(Float, nullable=True)
+    # Nombre d'euros que vaut UNE unité de la devise de cotation, même
+    # convention que `transactions.fx_rate_to_eur`. 1,0 sur une ligne en euros.
+    entry_fx_rate_to_eur = Column(Float, nullable=True)
+    entry_fx_source = Column(String, nullable=True)
+    quantity = Column(Float, nullable=True)
+    entry_resolved_at = Column(DateTime(timezone=True), nullable=True)
+
+    # Pourquoi l'entrée n'est pas encore posée : trois raisons disjointes
+    # (`fund_journal.PENDING_REASON_*`). Une attente normale et un défaut de
+    # données ne se lisent pas de la même façon.
+    pending_reason = Column(String, nullable=True)
+
+    # La proposition `EXIT` qui a soldé la ligne. Nullable : une position
+    # ouverte n'a pas de sortie, et c'est la moitié de la définition de son
+    # état.
+    exit_proposal_id = Column(Integer, ForeignKey("fund_proposal.id"), nullable=True)
+    exit_date = Column(Date, nullable=True)
+    exit_price = Column(Float, nullable=True)
+    exit_fx_rate_to_eur = Column(Float, nullable=True)
+    exit_resolved_at = Column(DateTime(timezone=True), nullable=True)
+
+    notes = Column(Text, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. **Aucun `status` ici** : il se DÉRIVE.
+
+        `fund_journal.position_status` le calcule à la lecture. Le stocker
+        serait faux dès l'écriture suivante et demanderait un travail pour le
+        retourner — même raison que l'état de péremption de `halal_status`.
+        """
+        return {
+            "id": self.id,
+            "proposal_id": self.proposal_id,
+            "symbol": self.symbol,
+            "quote_symbol": self.quote_symbol,
+            "currency": self.currency,
+            "entry_date": self.entry_date.isoformat() if self.entry_date else None,
+            "entry_price": self.entry_price,
+            "entry_fx_rate_to_eur": self.entry_fx_rate_to_eur,
+            "entry_fx_source": self.entry_fx_source,
+            "quantity": self.quantity,
+            "entry_resolved_at": (
+                self.entry_resolved_at.isoformat() if self.entry_resolved_at else None
+            ),
+            "pending_reason": self.pending_reason,
+            "exit_proposal_id": self.exit_proposal_id,
+            "exit_date": self.exit_date.isoformat() if self.exit_date else None,
+            "exit_price": self.exit_price,
+            "exit_fx_rate_to_eur": self.exit_fx_rate_to_eur,
+            "exit_resolved_at": (
+                self.exit_resolved_at.isoformat() if self.exit_resolved_at else None
+            ),
+            "notes": self.notes,
+        }
+
+
+class FundValuation(Base):
+    """La valorisation d'une ligne fictive à une séance. Une ligne par soir.
+
+    C'est la série dont le scorecard tire les rendements quotidiens du livre,
+    donc elle est **la seule donnée du lot qu'on ne peut pas reconstruire** :
+    une séance non valorisée le soir ne se rattrape pas, la clôture servie
+    aujourd'hui pour hier n'étant plus celle qu'on aurait lue hier.
+
+    `UniqueConstraint(position_id, session_date)` porte l'idempotence du job :
+    une seconde exécution le même soir ne crée pas de doublon, et le job n'a
+    pas à savoir s'il a déjà tourné.
+
+    Les TROIS termes du calcul sont stockés à côté du résultat (`close_native`,
+    `fx_rate_to_eur`, `cost_eur`) : la soustraction se vérifie sans refaire les
+    appels, exactement comme les trois composantes de la liquidité nette.
+    """
+
+    __tablename__ = "fund_valuation"
+    __table_args__ = (
+        UniqueConstraint(
+            "position_id", "session_date", name="uq_fund_valuation_position_session"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    position_id = Column(
+        Integer, ForeignKey("fund_position.id"), nullable=False, index=True
+    )
+
+    # La séance valorisée, et la colonne que lit le bloc `freshness` de
+    # `/api/v1/health`. C'est elle qui rend un job du soir mort VISIBLE.
+    session_date = Column(Date, nullable=False, index=True)
+
+    close_native = Column(Float, nullable=False)
+    currency = Column(String, nullable=False)
+    fx_rate_to_eur = Column(Float, nullable=True)
+    value_eur = Column(Float, nullable=True)
+    # Le coût GELÉ de la ligne, recopié de la position : `pnl_eur` se relit
+    # sans joindre, et un changement de convention du notionnel ne déplace pas
+    # les valorisations déjà écrites.
+    cost_eur = Column(Float, nullable=True)
+    pnl_eur = Column(Float, nullable=True)
+
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "id": self.id,
+            "position_id": self.position_id,
+            "session_date": self.session_date.isoformat() if self.session_date else None,
+            "close_native": self.close_native,
+            "currency": self.currency,
+            "fx_rate_to_eur": self.fx_rate_to_eur,
+            "value_eur": self.value_eur,
+            "cost_eur": self.cost_eur,
+            "pnl_eur": self.pnl_eur,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
         }

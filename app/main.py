@@ -26,6 +26,7 @@ from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
 from app.routes.discovery import router as discovery_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
+from app.routes.fund import router as fund_router
 from app.routes.halal import router as halal_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
@@ -394,6 +395,12 @@ app.include_router(estimate_revisions_router)
 # silence. Starlette résout dans l'ordre d'enregistrement.
 app.include_router(watchlist_router)
 app.include_router(portfolio_router)
+# Portefeuille FICTIF de l'équipe du fonds. Préfixe propre (`/api/v1/fund`)
+# et non un sous-chemin de `/api/v1/portfolio` : ce livre n'a jamais porté
+# d'ordre, et le ranger sous le portefeuille réel finirait par faire
+# additionner les deux. Trois routes, toutes en lecture — l'écriture passe
+# par deux scripts locaux (`app/routes/fund.py` dit pourquoi).
+app.include_router(fund_router)
 app.include_router(macro_router)
 app.include_router(markets_router)
 app.include_router(screener_router)

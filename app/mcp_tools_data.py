@@ -113,7 +113,12 @@ EuSeriesKey = Literal[
 
 
 def register(server: FastMCP) -> None:
-    """Enregistre les 30 outils portefeuille, watchlist, macro, énergie, marchés et screener."""
+    """Enregistre les outils portefeuille, watchlist, macro, énergie, marchés, screener et livre fictif.
+
+    **Sans compteur dans cette phrase, à dessein.** Elle annonçait « 30 »
+    pour 42 outils réellement enregistrés. Le compte se lit depuis
+    `list_tools()` — jamais ici, jamais de mémoire.
+    """
 
     # --- Portefeuille -------------------------------------------------------
 
@@ -2129,3 +2134,140 @@ def register_discovery(server: FastMCP) -> None:
             "/api/v1/screener/global", params,
             narrow_with="un `limit` plus petit",
         )
+
+    # --- Portefeuille FICTIF de l'équipe du fonds ---------------------------
+    #
+    # TROIS OUTILS, TOUS EN LECTURE, et l'absence d'un quatrième est la
+    # garantie du lot. Il n'existe aucun outil MCP qui enregistre une
+    # proposition : un modèle qui consulte ce livre ne peut pas récrire son
+    # propre historique, et c'est l'ABSENCE d'outil — pas un contrôle d'accès —
+    # qui le tient. La clé partagée part en clair dans le bundle du SPA, donc
+    # elle n'aurait rien tenu du tout.
+
+    @server.tool()
+    async def fund_proposals(
+        role: str | None = None,
+        symbol: str | None = None,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Le JOURNAL des propositions de l'équipe du fonds — ajout seul, horodaté par la base.
+
+        CET OUTIL NE SAIT QUE LIRE, et il n'existe AUCUN outil d'écriture pour
+        cette donnée dans ce serveur MCP. Une proposition s'enregistre par un
+        script local (`python -m scripts.record_proposal`), lancé depuis le
+        poste par la session qui propose. Ce n'est pas une commodité : le
+        journal existe pour pouvoir être OPPOSÉ à ceux qui l'écrivent, et son
+        horodatage est pris sur l'horloge du serveur de base — la seule valeur
+        qu'un processus qui se juge lui-même ne peut pas choisir.
+
+        CE N'EST PAS UN PORTEFEUILLE RÉEL ET AUCUN ORDRE N'A ÉTÉ PASSÉ. Ces
+        lignes servent à noter un dispositif dans le temps. Le portefeuille
+        réel se lit dans `portfolio_summary`, et les deux ne s'additionnent
+        jamais.
+
+        Une ligne par ACTE de proposition, du plus récent au plus ancien :
+        `BUY` ouvre une ligne fictive, `EXIT` solde une ligne ouverte du même
+        poste. Il n'y a pas de vente à découvert. Solder ne modifie jamais la
+        proposition d'origine — c'est une proposition de plus.
+
+        `conviction` vit sur une échelle bornée de 1 à 5 : c'est le SIGNAL dont
+        le coefficient d'information mesure le pouvoir de classement, pas un
+        agrément. `thesis` est obligatoire — une proposition sans raison se
+        juge après coup sur son résultat et jamais sur son raisonnement.
+
+        `window.truncated` dit si la liste est coupée, avec `rows_available` à
+        côté : un journal tronqué en silence ferait croire à un comité moins
+        actif qu'il n'est.
+
+        Base injoignable → `source: "none"` et `unavailable_reason:
+        "store_unreachable"`. « Je n'ai pas pu regarder » n'est pas « il n'y a
+        rien ».
+        """
+        params: dict[str, Any] = {"limit": limit}
+        if role is not None:
+            params["role"] = role
+        if symbol is not None:
+            params["symbol"] = symbol
+        return await relay_get(
+            "/api/v1/fund/proposals", params, narrow_with="un `limit` plus petit"
+        )
+
+    @server.tool()
+    async def fund_book() -> dict[str, Any]:
+        """Les LIGNES FICTIVES du livre et leur dernière valorisation connue.
+
+        LECTURE SEULE, et **aucun ordre n'a jamais été passé** : ce livre
+        n'existe que dans notre base. Ne jamais le présenter comme une
+        position détenue, ni l'additionner au portefeuille réel.
+
+        `status` est DÉRIVÉ, jamais stocké :
+
+        - `PENDING_ENTRY` — la première clôture POSTÉRIEURE à la proposition
+          n'a pas encore eu lieu, ou n'a pas pu être lue. `pending_reason`
+          nomme lequel des trois cas : `no_session_after_proposal` (attente
+          normale), `price_unavailable` (défaut de données),
+          `fx_unsupported_currency` (limite assumée — le livre ne porte que
+          l'euro et le dollar, le dépôt n'ayant qu'un seul chemin de change).
+        - `OPEN` — entrée posée, pas encore soldée.
+        - `CLOSED` — soldée par une proposition `EXIT`.
+
+        LE PRIX D'ENTRÉE EST LA PREMIÈRE CLÔTURE APRÈS LA PROPOSITION, jamais
+        celle qui la précède : c'est ce qui interdit la connaissance du futur,
+        et c'est la DATE qui porte cette garantie, pas le nombre. Le prix est
+        gelé à l'écriture et n'est jamais révisé.
+
+        `entry_price` est une clôture ajustée des SPLITS SEULEMENT — ce que la
+        ligne a coûté, même convention que `/portfolio/history`. Ce n'est pas
+        un niveau de rendement total.
+
+        `totals.unpriced_lines` est le complément honnête de
+        `totals.value_eur` : une ligne non valorisée sort de la somme, donc un
+        total servi sans ce compteur se lirait comme un livre complet.
+        """
+        return await relay_get("/api/v1/fund/book")
+
+    @server.tool()
+    async def fund_scorecard() -> dict[str, Any]:
+        """La NOTATION de l'équipe du fonds, POSTE PAR POSTE — et tout y est `null` au début.
+
+        LECTURE SEULE. Quatre grandeurs, QUI NE SE FUSIONNENT PAS en un score
+        unique : elles ne répondent pas à la même question, et un chiffre
+        agrégé ne dirait plus ce qu'il suppose.
+
+        | grandeur | sur quoi | lisible à partir de |
+        |---|---|---|
+        | `hit_rate` | propositions SOLDÉES | 25 soldes |
+        | `information_coefficient` | rendement à l'HORIZON revendiqué | 17 horizons écoulés |
+        | `regression.beta` | séances du livre | 378 séances |
+        | `regression.alpha_annualized_pct` | séances du livre | 756 séances |
+
+        **Un `null` ici est la bonne réponse, pas un trou**, et il arrive avec
+        `observations` et `observations_required` à côté. Un taux de réussite
+        sur trois soldes et un alpha sur quinze séances ne sont pas des
+        chiffres. Ne jamais présenter un bloc `null` comme « pas de
+        performance » ni combler l'absence par une moyenne : les seuils
+        viennent de critères écrits (erreur-type bornée), pas d'une préférence.
+
+        `information_coefficient` est un SPEARMAN sur les rangs : il mesure si
+        un poste sait CLASSER ses idées, pas si ses convictions sont
+        proportionnelles aux rendements. `no_conviction_spread` signifie qu'un
+        poste a mis la même note partout — ce n'est PAS un manque
+        d'historique, et attendre n'y changera rien.
+
+        `hit_rate` et `hit_rate_vs_benchmark` sont servis côte à côte parce
+        qu'ils diffèrent : en marché porteur, gagner de l'argent huit fois sur
+        dix peut rester sous l'indice.
+
+        La performance du livre est CHAÎNÉE sur l'ensemble commun de deux
+        séances consécutives. La valeur brute d'un livre monte quand on y
+        ajoute une ligne, et une lecture naïve mesurerait l'activité du comité
+        au lieu de sa valeur ajoutée — le défaut est documenté et mesuré sur le
+        portefeuille réel (+316,1 % dont l'essentiel est de l'argent apporté).
+
+        `caveats` nomme ce que ce livre ne porte pas : aucun frais (ils pèsent
+        52 % du gain total sur le compte réel), aucun écart achat-vente, aucun
+        dividende — et la référence est lue en prix elle aussi, donc un ETF de
+        capitalisation garde un avantage non corrigé. Un livre fictif rentable
+        ne dit pas qu'il l'aurait été.
+        """
+        return await relay_get("/api/v1/fund/scorecard")

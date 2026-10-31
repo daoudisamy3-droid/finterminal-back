@@ -575,6 +575,45 @@ JOBS: dict[str, Job] = {
             "kilo-octets lues en mémoire.",
         ),
     ),
+    # --- Chaque séance US, le livre fictif --------------------------------
+    "fund_valuation": Job(
+        name="fund_valuation",
+        dataset="fund_valuation",
+        steps=(("scripts.value_fund_book",),),
+        min_interval_days=1,
+        where="railway",
+        cron="30 23 * * 1-5",
+        lock_key=_LOCK_BASE + 9,
+        purpose=(
+            "Le portefeuille FICTIF de l'équipe du fonds : poser les prix "
+            "d'entrée que les propositions de la veille ont rendus possibles, "
+            "et ajouter une valorisation par ligne exposée. C'est la seule "
+            "donnée du bloc qu'on ne peut pas reconstruire — la clôture servie "
+            "demain pour aujourd'hui n'est plus celle qu'on aurait lue ce soir, "
+            "et une séance manquée laisse un trou définitif dans la série qui "
+            "porte l'alpha."
+        ),
+        notes=(
+            "23:30 UTC, lundi à vendredi : à cette heure on est encore le même "
+            "jour à New York (18:30 ou 19:30 ET), donc chaque exécution "
+            "valorise la séance du jour. 30 minutes APRÈS `discovery_market` "
+            "(23:00) pour ne pas croiser son conteneur.",
+            "**Le job ne décide rien et ne juge rien.** Il pose un prix "
+            "d'entrée à la première clôture POSTÉRIEURE à la proposition, ce "
+            "qui est de l'arithmétique de calendrier, et n'écrit jamais de "
+            "proposition : celles-ci viennent de `scripts.record_proposal`, "
+            "lancé à la main depuis le poste.",
+            "**Idempotent par le SCHÉMA et non par la décision d'âge** : une "
+            "entrée déjà posée n'est jamais réécrite (`WHERE entry_price IS "
+            "NULL`), et une valorisation déjà présente heurte "
+            "`UniqueConstraint(position_id, session_date)`. Une relance le même "
+            "soir ne change donc rien, et c'est voulu — un conteneur redémarré "
+            "ou un lancement manuel sont des choses normales.",
+            "Un soir sans aucune ligne n'est PAS un échec : le livre peut être "
+            "vide, et sortir en code non nul apprendrait à ignorer l'alerte du "
+            "cron.",
+        ),
+    ),
 }
 
 

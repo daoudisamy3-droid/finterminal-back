@@ -1,0 +1,564 @@
+{
+  "urls": {
+    "afsc": {
+      "url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": false,
+      "jeton_en_parametre": false,
+      "codable_en_dur": true,
+      "last_modified": "Thu, 31 Jul 2025 16:07:01 GMT",
+      "etag": "\"b9e8-63b3bd4e6408d\"",
+      "content_length": "47592"
+    },
+    "ofac_ns_cmic": {
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_PRIM.CSV",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": false,
+      "jeton_en_parametre": false,
+      "codable_en_dur": true,
+      "last_modified": "Wed, 28 Oct 2026 14:03:10 GMT",
+      "etag": "\"88cc3e73bf0b0289118cd70f1866b6f7\"",
+      "content_length": "268508"
+    },
+    "un_sc_consolidated": {
+      "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": false,
+      "jeton_en_parametre": false,
+      "codable_en_dur": true,
+      "last_modified": "Fri, 30 Oct 2026 23:02:43 GMT",
+      "etag": "\"0x8DF36D9E805F9E4\"",
+      "content_length": "2177571"
+    },
+    "eu_fsf": {
+      "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": false,
+      "jeton_en_parametre": true,
+      "codable_en_dur": false,
+      "last_modified": "Fri, 23 Oct 2026 15:10:13 GMT",
+      "etag": null,
+      "content_length": "25899600"
+    },
+    "uk_fcdo": {
+      "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": false,
+      "jeton_en_parametre": false,
+      "codable_en_dur": true,
+      "last_modified": "Fri, 30 Oct 2026 16:07:36 GMT",
+      "etag": "\"bff0e8db7baaf3f9a7b09a9e29b38043\"",
+      "content_length": "22084189"
+    },
+    "gleif_isin_lei": {
+      "url": "https://mapping.gleif.org/api/v2/isin-lei/dd26207b-a9f7-4f4d-931a-506f893d8442/download",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": true,
+      "jeton_en_parametre": false,
+      "codable_en_dur": false,
+      "last_modified": null,
+      "etag": null,
+      "content_length": null
+    },
+    "nbim": {
+      "url": "https://nbim.no/en/responsibility/exclusion-of-companies",
+      "http_status": 200,
+      "empreinte_dans_le_chemin": false,
+      "jeton_en_parametre": false,
+      "codable_en_dur": true,
+      "last_modified": null,
+      "etag": null,
+      "content_length": null
+    }
+  },
+  "klp": {
+    "page": {
+      "url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue",
+      "http_status": 200,
+      "octets": 41255,
+      "secondes": 0.7,
+      "content_type": "text/html;charset=utf-8",
+      "last_modified": null,
+      "etag": null,
+      "chemin": null
+    },
+    "classeurs_trouves": [
+      "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue/_/attachment/inline/f1f3be45-fe2f-472e-8ddc-4984b135455b:679b5b6f10f33bcae6c619597bafc702b30657aa/KLP%20List%20per%20October%202026.xlsx"
+    ],
+    "telechargement": {
+      "url": "https://www.klp.no/en/corporate-responsibility-and-responsible-investments/exclusion-and-dialogue/_/attachment/inline/f1f3be45-fe2f-472e-8ddc-4984b135455b:679b5b6f10f33bcae6c619597bafc702b30657aa/KLP%20List%20per%20October%202026.xlsx",
+      "http_status": 200,
+      "octets": 106460,
+      "secondes": 0.4,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "last_modified": null,
+      "etag": null,
+      "chemin": "C:\\Users\\daoud\\.cache\\finterminal-phase0\\exclusions\\klp\\klp-list.xlsx"
+    },
+    "url_stable": false,
+    "nom_de_fichier": "KLP%20List%20per%20October%202026.xlsx",
+    "feuilles": [
+      "KLP list",
+      "Dropdown list"
+    ],
+    "entete": [
+      "Excluded companies",
+      "Re-included companies",
+      "Exclusion criteria",
+      "Comments",
+      "Excluded",
+      "Exclusion revoked",
+      "Rationale (NO)",
+      "Rationale (EN)"
+    ],
+    "lignes": 940,
+    "colonnes_reperees": {
+      "nom_exclu": "Excluded companies",
+      "nom_reinclus": "Re-included companies",
+      "date_exclusion": "Excluded",
+      "date_revocation": "Exclusion revoked",
+      "motif": "Exclusion criteria",
+      "pays": null,
+      "isin": null,
+      "ticker": null
+    },
+    "colonnes_comptees": {
+      "lignes_avec_un_nom_exclu": 785,
+      "lignes_avec_un_nom_reinclus": 155,
+      "lignes_avec_une_date_de_revocation": 155,
+      "lignes_sans_aucun_nom": 0
+    },
+    "noms": 785,
+    "noms_distincts": 785,
+    "motifs": {
+      "Coal production": 335,
+      "Conduct based": 239,
+      "Gambling": 133,
+      "Alcohol production": 88,
+      "Controversial weapons": 54,
+      "Tobacco production": 37,
+      "Coal power production": 24,
+      "Oil sand": 16,
+      "Cannabis production": 13,
+      "Adult Entertainment": 1
+    },
+    "rapprochement": {
+      "noms_a_rapprocher": 785,
+      "rapproches_exact": 113,
+      "rapproches_apres_nettoyage": 305,
+      "taux_exact_pct": 14.39,
+      "taux_apres_nettoyage_pct": 53.25,
+      "approche_echantillon": 200,
+      "approche_par_scoreur": {
+        "WRatio": {
+          "candidats_score_90": 184,
+          "candidats_apres_garde_de_longueur": 72,
+          "exemples": [
+            {
+              "liste": "Kentucky Utilities Co",
+              "univers": "ies",
+              "score": 90.0
+            },
+            {
+              "liste": "Anheuser-Busch InBev Worldwide Inc",
+              "univers": "worldwide",
+              "score": 90.0
+            },
+            {
+              "liste": "Appalachian Power Co",
+              "univers": "pal",
+              "score": 90.0
+            },
+            {
+              "liste": "Bacardi Ltd",
+              "univers": "car",
+              "score": 90.0
+            },
+            {
+              "liste": "Vale Canada Ltd",
+              "univers": "vale",
+              "score": 90.0
+            },
+            {
+              "liste": "Indiana Michigan Power Co",
+              "univers": "gan",
+              "score": 90.0
+            },
+            {
+              "liste": "Duke Energy Florida LLC",
+              "univers": "duke energy",
+              "score": 90.0
+            },
+            {
+              "liste": "Diageo Investment Corp",
+              "univers": "diageo",
+              "score": 90.0
+            }
+          ],
+          "exemples_apres_garde": [
+            {
+              "liste": "PTT PCL",
+              "univers": "ptt pcl reg shares foreign ba",
+              "score": 90.0
+            },
+            {
+              "liste": "Star Entertainment Grp Ltd/The",
+              "univers": "the star entertainment",
+              "score": 95.0
+            },
+            {
+              "liste": "CenterPoint Energy Resources Corp",
+              "univers": "centerpoint energy",
+              "score": 90.0
+            },
+            {
+              "liste": "AviChina Industry & Technology Co Ltd",
+              "univers": "avichina industry technology co ltd class h",
+              "score": 90.0
+            },
+            {
+              "liste": "Centrais Eletricas Brasileiras SA",
+              "univers": "centrais eletricas brasileiras sa eletrobras",
+              "score": 95.0
+            },
+            {
+              "liste": "Astra International Tbk PT",
+              "univers": "pt astra international tbk",
+              "score": 95.0
+            },
+            {
+              "liste": "OPAP SA",
+              "univers": "opapb 271020 7y 100000",
+              "score": 90.0
+            },
+            {
+              "liste": "Indo Tambangraya Megah Tbk PT",
+              "univers": "pt indo tambangraya megah tbk",
+              "score": 95.0
+            }
+          ]
+        },
+        "token_sort_ratio": {
+          "candidats_score_90": 26,
+          "candidats_apres_garde_de_longueur": 26,
+          "exemples": [
+            {
+              "liste": "AviChina Industry & Technology Co Ltd",
+              "univers": "china technology industry",
+              "score": 94.3
+            },
+            {
+              "liste": "Astra International Tbk PT",
+              "univers": "pt astra international tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "Indo Tambangraya Megah Tbk PT",
+              "univers": "pt indo tambangraya megah tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "Bukit Asam Tbk PT",
+              "univers": "pt bukit asam tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "United Tractors Tbk PT",
+              "univers": "pt united tractors tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "Novolipetsk Steel PJSC",
+              "univers": "pjsc novolipetsk steel",
+              "score": 100.0
+            },
+            {
+              "liste": "Rosneft Oil Co PJSC",
+              "univers": "pjsc rosneft oil",
+              "score": 91.4
+            },
+            {
+              "liste": "LUKOIL PJSC",
+              "univers": "pjsc lukoil",
+              "score": 100.0
+            }
+          ],
+          "exemples_apres_garde": [
+            {
+              "liste": "AviChina Industry & Technology Co Ltd",
+              "univers": "china technology industry",
+              "score": 94.3
+            },
+            {
+              "liste": "Astra International Tbk PT",
+              "univers": "pt astra international tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "Indo Tambangraya Megah Tbk PT",
+              "univers": "pt indo tambangraya megah tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "Bukit Asam Tbk PT",
+              "univers": "pt bukit asam tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "United Tractors Tbk PT",
+              "univers": "pt united tractors tbk",
+              "score": 100.0
+            },
+            {
+              "liste": "Novolipetsk Steel PJSC",
+              "univers": "pjsc novolipetsk steel",
+              "score": 100.0
+            },
+            {
+              "liste": "Rosneft Oil Co PJSC",
+              "univers": "pjsc rosneft oil",
+              "score": 91.4
+            },
+            {
+              "liste": "LUKOIL PJSC",
+              "univers": "pjsc lukoil",
+              "score": 100.0
+            }
+          ]
+        },
+        "ratio": {
+          "candidats_score_90": 17,
+          "candidats_apres_garde_de_longueur": 17,
+          "exemples": [
+            {
+              "liste": "Genting Plantations Bhd",
+              "univers": "genting plantations berhad",
+              "score": 93.9
+            },
+            {
+              "liste": "Tenaga Nasional Bhd",
+              "univers": "tenaga nasional berhad",
+              "score": 92.7
+            },
+            {
+              "liste": "LVMH Moet Hennessy Louis Vuitton SE",
+              "univers": "lvmh moët hennessy louis vuitton",
+              "score": 96.9
+            },
+            {
+              "liste": "Genting Malaysia Bhd",
+              "univers": "genting malaysia berhad",
+              "score": 93.0
+            },
+            {
+              "liste": "Hanjaya Mandala Sampoerna Tbk PT",
+              "univers": "pt hanjaya mandala sampoerna tbk",
+              "score": 90.6
+            },
+            {
+              "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+              "univers": "bezeq the israel telecommunication",
+              "score": 98.6
+            },
+            {
+              "liste": "Vedanta Resources Ltd",
+              "univers": "dana resources",
+              "score": 90.3
+            },
+            {
+              "liste": "Ta Ann Holdings Bhd",
+              "univers": "ta ann holdings berhad",
+              "score": 92.7
+            }
+          ],
+          "exemples_apres_garde": [
+            {
+              "liste": "Genting Plantations Bhd",
+              "univers": "genting plantations berhad",
+              "score": 93.9
+            },
+            {
+              "liste": "Tenaga Nasional Bhd",
+              "univers": "tenaga nasional berhad",
+              "score": 92.7
+            },
+            {
+              "liste": "LVMH Moet Hennessy Louis Vuitton SE",
+              "univers": "lvmh moët hennessy louis vuitton",
+              "score": 96.9
+            },
+            {
+              "liste": "Genting Malaysia Bhd",
+              "univers": "genting malaysia berhad",
+              "score": 93.0
+            },
+            {
+              "liste": "Hanjaya Mandala Sampoerna Tbk PT",
+              "univers": "pt hanjaya mandala sampoerna tbk",
+              "score": 90.6
+            },
+            {
+              "liste": "Bezeq The Israeli Telecommunication Corp Ltd",
+              "univers": "bezeq the israel telecommunication",
+              "score": 98.6
+            },
+            {
+              "liste": "Vedanta Resources Ltd",
+              "univers": "dana resources",
+              "score": 90.3
+            },
+            {
+              "liste": "Ta Ann Holdings Bhd",
+              "univers": "ta ann holdings berhad",
+              "score": 92.7
+            }
+          ]
+        }
+      }
+    }
+  },
+  "afsc": {
+    "page_sondees": {
+      "https://investigate.afsc.org/": {
+        "url": "https://investigate.afsc.org/",
+        "http_status": 403,
+        "octets": 560,
+        "secondes": 0.3,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": null,
+        "etag": null,
+        "chemin": null,
+        "fichiers": []
+      },
+      "https://afsc.org/investigate": {
+        "url": "https://afsc.org/investigate",
+        "http_status": 403,
+        "octets": 560,
+        "secondes": 0.7,
+        "content_type": "text/html; charset=utf-8",
+        "last_modified": null,
+        "etag": null,
+        "chemin": null,
+        "fichiers": []
+      }
+    },
+    "fichiers_decouverts": [],
+    "url_figee": {
+      "url": "https://afsc.org/sites/default/files/2025-07/investigate-dataset-july-2025.xlsx",
+      "http_status": 200,
+      "octets": 47592,
+      "secondes": 0.8,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "last_modified": "Thu, 31 Jul 2025 16:07:01 GMT",
+      "etag": "\"688b94a5-b9e8\"",
+      "chemin": "C:\\Users\\daoud\\.cache\\finterminal-phase0\\exclusions\\afsc\\investigate-dataset.xlsx"
+    },
+    "url_figee_repond_encore": true,
+    "un_fichier_plus_recent_est_publie": false
+  },
+  "dbio": {
+    "page_canonique": {
+      "url": "https://www.dontbuyintooccupation.org/",
+      "http_status": 200,
+      "octets": 260917,
+      "secondes": 0.8,
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified": null,
+      "etag": null,
+      "chemin": null
+    },
+    "pdf_dans_la_page": [
+      "https://dontbuyintooccupation.org/wp-content/uploads/2024/11/DBIO-4-arabic-final.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2024/11/DBIO-4-arabic-final.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2024/11/DBIO-4-arabic-final.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2024/11/DBIO-4-arabic-final.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Exec-SUmmary-Norwegian-Oversettelse-DBIO-norsk-revidert-hon-og-kf.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Executive-Summary_ARABIC.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/Executive-Summary-NEDERLANDSE.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-EXECUTIVE-SUMMARY_-GERMAN.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Summary_ESPANOL.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Exec-Summary-FRANCAIS.pdf"
+    ],
+    "candidats_retenus": [
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/Executive-Summary-NEDERLANDSE.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Summary_ESPANOL.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Exec-Summary-FRANCAIS.pdf"
+    ],
+    "candidats_ecartes_pour_la_langue": [
+      "https://dontbuyintooccupation.org/wp-content/uploads/2024/11/DBIO-4-arabic-final.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Exec-SUmmary-Norwegian-Oversettelse-DBIO-norsk-revidert-hon-og-kf.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-Executive-Summary_ARABIC.pdf",
+      "https://dontbuyintooccupation.org/wp-content/uploads/2021/09/DBIO-EXECUTIVE-SUMMARY_-GERMAN.pdf"
+    ],
+    "telechargement": {
+      "url": "https://rightsforum.org/wp-content/uploads/2025/11/2025-DBIO-V-report.pdf",
+      "http_status": 200,
+      "octets": 5765943,
+      "secondes": 0.8,
+      "content_type": "application/pdf",
+      "last_modified": "Tue, 25 Nov 2025 10:29:13 GMT",
+      "etag": "\"692584f9-57fb37\"",
+      "chemin": "C:\\Users\\daoud\\.cache\\finterminal-phase0\\exclusions\\dbio\\2025-DBIO-V-report.pdf"
+    },
+    "miroir": true,
+    "pages": 120,
+    "pages_sans_texte": 0,
+    "comptes_annonces": [
+      15,
+      17,
+      28,
+      104,
+      158,
+      4500
+    ],
+    "criteres_publies": {
+      "exige_une_des_trois_bases": true,
+      "nomme_who_profits": true,
+      "nomme_afsc": true,
+      "nomme_base_onu": true,
+      "profils_tires_des_autres_bases": true
+    },
+    "annexe_trouvee": true,
+    "noms_extraits": 89,
+    "exemples": [
+      "See https:/ /dontbuyintooccupation.org/",
+      "See https:/ /docs.un.org/en/A/HRC/56/55",
+      "See https:/ /www.ohchr.org/sites/default/files/Documents/Issues/Business/LetterSOMO.pdf",
+      "UN General Assembly, Report of the Working Group on the issue of human rights and transnational corporations and other",
+      "See https:/ /www.banktrack.org/download/statement_on_the_implications_of_the_guiding_principles_on_business_and_",
+      "See https:/ /docs.un.org/en/A/HRC/58/L.32/Rev.1",
+      "See https:/ /www.un.org/unispal/document/a-hrc-59-23-from-economy-of-occupation-to-economy-of-genocide-report-",
+      "See https:/ /www.un.org/unispal/document/a-hrc-59-23-from-economy-of-occupation-to-economy-of-genocide-report-",
+      "See https:/ /www.icj-cij.org/case/131",
+      "See https:/ /www.banktrack.org/download/statement_on_the_implications_of_the_guiding_principles_on_business_and_"
+    ],
+    "rapprochement": {
+      "noms_a_rapprocher": 89,
+      "rapproches_exact": 0,
+      "rapproches_apres_nettoyage": 0,
+      "taux_exact_pct": 0.0,
+      "taux_apres_nettoyage_pct": 0.0,
+      "approche_echantillon": 89,
+      "approche_par_scoreur": {
+        "WRatio": {
+          "candidats_score_90": 0,
+          "candidats_apres_garde_de_longueur": 0,
+          "exemples": [],
+          "exemples_apres_garde": []
+        },
+        "token_sort_ratio": {
+          "candidats_score_90": 0,
+          "candidats_apres_garde_de_longueur": 0,
+          "exemples": [],
+          "exemples_apres_garde": []
+        },
+        "ratio": {
+          "candidats_score_90": 0,
+          "candidats_apres_garde_de_longueur": 0,
+          "exemples": [],
+          "exemples_apres_garde": []
+        }
+      }
+    }
+  }
+}

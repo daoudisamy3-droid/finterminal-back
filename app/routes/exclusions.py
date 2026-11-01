@@ -23,9 +23,10 @@ import logging
 from datetime import date, datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
+from app.db import database as db_module
 from app.db.models import ExclusionEntry, ExclusionMatch, ExclusionSourceState
 from app.services.exclusion_sources import SOURCE_KEYS
 from app.services.exclusions import (
@@ -48,13 +49,6 @@ def _unavailable(reason: str = "store_unreachable") -> dict[str, Any]:
     return {"source": "none", "data": {"unavailable_reason": reason}, "family": FAMILY}
 
 
-async def _factory(request: Request) -> Any:
-    """La fabrique de sessions, lue au même endroit que les routes du lot 1."""
-    from app.db import database as db_module
-
-    return db_module.AsyncSessionLocal
-
-
 async def _latest_snapshots(session: Any) -> dict[str, date]:
     """Le dernier instantané ÉCRIT par source.
 
@@ -73,7 +67,6 @@ async def _latest_snapshots(session: Any) -> dict[str, date]:
 
 @router.get("/check")
 async def check_exclusions(
-    request: Request,
     symbols: str = Query(..., description="symboles séparés par une virgule, 1 à 50"),
 ) -> dict[str, Any]:
     """« Ces titres sont-ils sur une liste d'exclusion publiée ? »
@@ -87,7 +80,7 @@ async def check_exclusions(
         return {"source": "none", "data": {"unavailable_reason": "no_symbol"}, "family": FAMILY}
     demandes = demandes[:MAX_SYMBOLS]
 
-    factory = await _factory(request)
+    factory = db_module.AsyncSessionLocal
     if factory is None:
         return _unavailable()
 
@@ -164,14 +157,14 @@ async def check_exclusions(
 
 
 @router.get("/sources")
-async def exclusion_sources_state(request: Request) -> dict[str, Any]:
+async def exclusion_sources_state() -> dict[str, Any]:
     """L'état de chaque source : sa date de liste, son instantané, son issue.
 
     C'est la route qui dit ce que vaut un « non » servi par `/check`, et elle
     sert aussi les sources ÉCARTÉES avec leur motif mesuré : une absence
     expliquée vaut mieux qu'une absence muette.
     """
-    factory = await _factory(request)
+    factory = db_module.AsyncSessionLocal
     if factory is None:
         return _unavailable()
     try:
@@ -200,13 +193,12 @@ async def exclusion_sources_state(request: Request) -> dict[str, Any]:
 
 @router.get("")
 async def list_exclusions(
-    request: Request,
     source: str | None = Query(None, description=f"une des sources : {', '.join(SOURCE_KEYS)}"),
     q: str | None = Query(None, description="filtre sur le nom publié"),
     limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
 ) -> dict[str, Any]:
     """Les entrées de l'instantané courant, fenêtrées, avec ce que la fenêtre cache."""
-    factory = await _factory(request)
+    factory = db_module.AsyncSessionLocal
     if factory is None:
         return _unavailable()
     try:

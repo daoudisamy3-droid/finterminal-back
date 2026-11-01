@@ -17,6 +17,12 @@ n'efface pas sa dernière liste : seul l'état est écrit, avec son motif. C'est
 phrase du plan — « une source muette garde sa dernière liste et le dit, jamais
 une liste vide » — et c'est une table qui la tient, pas une intention.
 
+**`--rematch` recalcule les rapprochements SANS rien télécharger**, et ce
+chemin existe parce que l'empreinte protège trop bien : une modification de la
+règle de rapprochement (`clean_name`, la politique d'une source, des titres
+neufs dans `universe`) ne se propage pas tant que le fichier source ne bouge
+pas. C'est la leçon des versions de clé de cache du dépôt, sur un autre objet.
+
 **Le rapprochement approché n'est PAS ici.** Ce job n'écrit que les
 rapprochements déterministes (ticker publié, nom exact, nom nettoyé de sa forme
 juridique) ; les candidats approchés demandent un humain et se proposent par
@@ -85,11 +91,40 @@ def _report(rapport: dict[str, Any]) -> None:
     _write("  résumé : " + ", ".join(f"{k}={v}" for k, v in rapport["summary"].items() if v))
 
 
-async def _run(keys: list[str] | None, dry_run: bool, today: date | None) -> int:
+async def _run(
+    keys: list[str] | None, dry_run: bool, today: date | None, rematch: bool = False
+) -> int:
     session_factory = db_module.AsyncSessionLocal
     if session_factory is None:
         logger.error("DATABASE_URL absente : rien à ingérer.")
         return 3
+
+    if rematch:
+        # Aucun client HTTP : ce chemin ne télécharge rien, par construction.
+        service = ExclusionIngestService(session_factory, None)
+        try:
+            rapport = await service.rematch(keys)
+        except Exception as exc:  # noqa: BLE001
+            logger.error("base indisponible ou schéma absent : %s", type(exc).__name__)
+            return 3
+        _write("EXCLUSIONS — RECALCUL DES RAPPROCHEMENTS (aucun téléchargement)")
+        for key, ligne in rapport["sources"].items():
+            _write(
+                f"  {key:14} {ligne['outcome']:12} "
+                + " | ".join(
+                    part
+                    for part in (
+                        f"instantané du {ligne['snapshot_date']}" if ligne.get("snapshot_date") else "",
+                        f"{ligne['parsed_rows']} entrées" if ligne.get("parsed_rows") else "",
+                        f"{ligne['rapprochements_ecrits']} rapprochements neufs"
+                        if ligne.get("rapprochements_ecrits") is not None
+                        else "",
+                        f"{ligne['matches']} au total" if ligne.get("matches") is not None else "",
+                    )
+                    if part
+                )
+            )
+        return 0
 
     async with httpx.AsyncClient(timeout=TIMEOUT) as client:
         service = ExclusionIngestService(session_factory, client)
@@ -132,6 +167,16 @@ def main(argv: list[str] | None = None) -> int:
         help="télécharge, parse et rapproche, mais n'écrit rien.",
     )
     parser.add_argument(
+        "--rematch",
+        action="store_true",
+        help=(
+            "recalcule les rapprochements de l'instantané courant SANS rien "
+            "télécharger. À lancer après une modification de la règle de "
+            "rapprochement : sinon elle ne se propage qu'au prochain changement "
+            "du fichier source."
+        ),
+    )
+    parser.add_argument(
         "--today",
         help="date de l'instantané (ISO), pour rejouer une ingestion. Défaut : aujourd'hui UTC.",
     )
@@ -146,7 +191,10 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    return asyncio.run(_run(args.source, args.dry_run, jour))
+    if args.rematch and (args.dry_run or args.today):
+        logger.error("--rematch ne se combine ni avec --dry-run ni avec --today.")
+        return 2
+    return asyncio.run(_run(args.source, args.dry_run, jour, args.rematch))
 
 
 if __name__ == "__main__":

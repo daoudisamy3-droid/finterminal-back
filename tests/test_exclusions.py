@@ -659,3 +659,88 @@ def test_la_route_liste_fenetre_et_filtre_sur_l_instantane_courant(monkeypatch):
     }
     assert [e["company_name"] for e in cherche["entries"]] == ["Boeing Co"]
     asyncio.run(engine.dispose())
+
+
+def test_un_changement_de_REGLE_ne_casse_pas_la_jointure_entre_entree_et_rapprochement(
+    monkeypatch,
+):
+    """Le cas Boeing, et c'est le défaut le plus silencieux rencontré dans ce lot.
+
+    KLP publie « Boeing Co/The », stocké sous la clé `boeing co the`. Après la
+    correction de `clean_name` (l'article retiré DANS la boucle), un
+    rapprochement recalculé portait la clé `boeing` : la route ne joignait plus
+    rien et Boeing perdait sa ligne « Controversial weapons » **sans aucune
+    erreur**. La clé de jointure est donc celle que l'ENTRÉE porte, et la règle
+    courante ne sert qu'à CHERCHER dans l'univers.
+    """
+    import sqlalchemy as sa
+    from fastapi.testclient import TestClient
+
+    engine, factory = _engine()
+
+    async def prepare():
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        async with factory() as session:
+            session.add(
+                Universe(
+                    symbol="BA",
+                    name="Boeing Company (The)",
+                    snapshot_date=date(2026, 10, 11),
+                    snapshot_date_source="test",
+                )
+            )
+            # L'entrée porte une clé écrite par une RÈGLE ANCIENNE : c'est le
+            # cas réel, et c'est ce qui doit continuer de joindre.
+            session.add(
+                ExclusionEntry(
+                    source="klp",
+                    snapshot_date=date(2026, 11, 1),
+                    list_date=date(2026, 10, 1),
+                    company_name="Boeing Co/The",
+                    name_clean="boeing co the",
+                    reason="Controversial weapons",
+                    evidence_url="https://www.klp.no/x.xlsx",
+                )
+            )
+            await session.commit()
+        service = ExclusionIngestService(factory, None)
+        return await service.rematch(["klp"])
+
+    rapport = asyncio.run(prepare())
+    assert rapport["sources"]["klp"]["matches"] == 1
+
+    app = _app_on(factory, monkeypatch)
+    with TestClient(app) as client:
+        data = client.get("/api/v1/exclusions/check", params={"symbols": "BA"}).json()["data"]
+    membership = data["symbols"][0]["memberships"]
+    assert data["symbols"][0]["excluded"] is True
+    assert membership[0]["reason"] == "Controversial weapons"
+    assert membership[0]["company_name"] == "Boeing Co/The"
+
+    async def check_key():
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionMatch))).scalars().all()
+            # La clé gravée est celle de l'ENTRÉE, pas celle que la règle
+            # courante recalculerait (`boeing`).
+            assert [(m.name_clean, m.symbol) for m in rows] == [("boeing co the", "BA")]
+        await engine.dispose()
+
+    asyncio.run(check_key())
+
+
+def test_rematch_ne_telecharge_rien_du_tout():
+    """Le chemin de recalcul n'a même pas de client HTTP : il ne peut pas appeler."""
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        service = ExclusionIngestService(factory, None)
+        rapport = await service.rematch(["klp"])
+        # Aucun instantané : le recalcul le dit plutôt que d'inventer.
+        assert rapport["sources"]["klp"]["outcome"] == "no_snapshot"
+        await engine.dispose()
+
+    asyncio.run(run())

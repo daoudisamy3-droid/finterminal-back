@@ -105,6 +105,37 @@ donc **servi** (`match_notes`), jamais refusé.
 
 ---
 
+## 3 bis. Le défaut le plus silencieux du lot : une clé DÉRIVÉE puis STOCKÉE
+
+`exclusion_entry.name_clean` est écrit à l'ingestion ; les rapprochements, eux,
+peuvent être recalculés. **Changer la règle désynchronise les deux**, et le cas
+a été rencontré sur des données réelles : KLP publie « Boeing Co/The », stocké
+sous `boeing co the`. Après correction de `clean_name`, le rapprochement
+recalculé portait `boeing`, la route ne joignait plus rien, et **Boeing perdait
+sa ligne « Controversial weapons » sans aucune erreur** — il restait exclu par
+AFSC pour « Occupations », donc rien ne clignotait.
+
+Deux conséquences, et un test épingle chacune :
+
+1. **la clé de jointure est celle que l'ENTRÉE porte** ; la règle courante ne
+   sert qu'à CHERCHER dans l'univers. C'est la même leçon que les versions de
+   clé de cache du dépôt, appliquée à une valeur dérivée stockée ;
+2. **une modification de la règle exige `--rematch`**, qui recalcule les
+   rapprochements de l'instantané courant sans rien télécharger. Sans lui, la
+   correction n'arrive qu'au prochain changement du fichier source — c'est-à-dire
+   jamais, pour AFSC.
+
+`--rematch` n'efface rien : un rapprochement validé à la main ne doit jamais
+être supprimé par un job, donc les liens devenus orphelins après un changement
+de règle restent en base, inertes (ils ne joignent aucune entrée).
+
+**Et la correction qui a produit ce défaut valait la peine** : l'article tombe
+désormais DANS la boucle de nettoyage, parce que l'univers écrit « Boeing
+Company (The) » — article en FIN, donc les formes juridiques ne tombaient plus.
+La variante « article retiré après la boucle » a été écrite, mesurée à **+0**, et
+jetée. La bonne version vaut **+8 noms rapprochés** (KLP 419 → 427), zéro
+nouvelle clé au-dessus de 25 lignes, zéro clé vide.
+
 ## 4. Deux régimes de date, et un seuil d'âge qui ne porte pas sur la donnée
 
 `list_date` est la date que la **source** publie ; `snapshot_date` est le jour

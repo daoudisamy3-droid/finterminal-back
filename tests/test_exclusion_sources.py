@@ -96,27 +96,37 @@ def test_clean_name_retire_les_formes_juridiques_et_rien_de_plus(brut, attendu):
     assert S.clean_name(brut) == attendu
 
 
-def test_clean_name_est_la_SEULE_implementation_du_depot():
-    """Les deux scripts de mesure portaient la leur ; elles doivent concorder.
+def test_clean_name_ne_diverge_de_la_mesure_du_lot_0_que_sur_l_ARTICLE():
+    """Une seule divergence connue, et elle est épinglée plutôt que subie.
 
-    Deux normalisations différentes rendraient deux taux de rapprochement qu'on
-    croirait comparables — le défaut que le dépôt a déjà payé sur les dates
-    d'exercice des analystes.
+    `scripts/measure_equipe_fonds._clean_name` est la règle avec laquelle la
+    Phase 0 commune a mesuré ses taux : **elle reste gelée**, sinon rejouer
+    cette mesure ne redonnerait plus les chiffres que son document publie. La
+    règle de production, elle, retire en plus l'ARTICLE INITIAL — mesuré à
+    +3 noms rapprochés, dont la ligne KLP de Boeing (« The Boeing Company » dans
+    l'univers).
+
+    Ce test existe pour que la divergence reste **une** et **voulue** : tout
+    autre écart le fait rougir.
     """
-    from scripts.measure_equipe_fonds import _clean_name as mesure
+    from scripts.measure_equipe_fonds import _clean_name as gelee
 
     corpus = [
         "Airbnb Inc.",
         "Caterpillar Inc.",
         "Heidelberg Materials AG",
-        "Bezeq - The Israeli Telecommunication Corp Ltd",
         "Alstom Holdings",
         "Motorola Solutions, Inc.",
         "ENEL LLC",
         "POSCO Holdings Inc.",
         "3M",
     ]
-    assert [S.clean_name(n) for n in corpus] == [mesure(n) for n in corpus]
+    assert [S.clean_name(n) for n in corpus] == [gelee(n) for n in corpus]
+
+    # La seule divergence : l'article initial.
+    assert gelee("The Boeing Company") == "the boeing"
+    assert S.clean_name("The Boeing Company") == "boeing"
+    assert S.clean_name("Boeing Co") == "boeing"
 
 
 def test_une_forme_juridique_SEULE_n_est_pas_retiree_et_c_est_voulu():

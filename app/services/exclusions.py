@@ -146,7 +146,19 @@ def derive_matches(
         company = (getattr(entry, "company_name", "") or "").strip()
         if not company:
             continue
-        cleaned = clean_name(company)
+        # DEUX CLÉS, ET IL FAUT LES DEUX. `lookup` cherche dans l'univers avec
+        # la règle COURANTE ; `cleaned` est la clé de jointure, et c'est celle
+        # que l'entrée PORTE quand elle vient de la base.
+        #
+        # Les confondre casse la jointure à chaque changement de règle, et le
+        # cas a été rencontré : KLP publie « Boeing Co/The », stocké sous
+        # `boeing co the` ; après correction de `clean_name`, le rapprochement
+        # recalculé portait `boeing` et la route ne joignait plus rien — Boeing
+        # perdait sa ligne « Controversial weapons » en silence. Même famille
+        # que les versions de clé de cache du dépôt : une valeur DÉRIVÉE puis
+        # STOCKÉE doit rester la clé, sinon elle divergera de son code.
+        lookup = clean_name(company)
+        cleaned = (getattr(entry, "name_clean", None) or lookup).strip()
         hits: list[tuple[str, str, int]] = []
 
         ticker = (getattr(entry, "ticker", None) or "").strip()
@@ -156,8 +168,8 @@ def derive_matches(
         for symbol in index.by_name.get(company.casefold(), ()):
             hits.append((symbol, METHOD_NAME, len(index.by_name[company.casefold()])))
 
-        if cleaned:
-            symbols = index.by_clean.get(cleaned, ())
+        if lookup:
+            symbols = index.by_clean.get(lookup, ())
             for symbol in symbols:
                 hits.append((symbol, METHOD_CLEAN, len(symbols)))
 

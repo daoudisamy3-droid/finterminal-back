@@ -34,7 +34,7 @@ from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any, Mapping, Sequence
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import ExclusionEntry, ExclusionMatch, ExclusionSourceState, Universe
@@ -235,6 +235,60 @@ class ExclusionIngestService:
         )
 
     # -------------------------------------------------------------------- run
+
+    async def rematch(self, keys: Sequence[str] | None = None) -> dict[str, Any]:
+        """Recalcule les rapprochements de l'instantané COURANT, sans rien télécharger.
+
+        **Ce chemin existe parce que l'empreinte protège trop bien.** Le job
+        n'écrit un instantané que si le fichier a changé — donc une
+        modification de la RÈGLE de rapprochement (`clean_name`, la politique
+        de méthodes d'une source, l'arrivée de titres neufs dans `universe`) ne
+        se propage pas tant que la source ne bouge pas. C'est exactement le
+        défaut que le dépôt a payé sur les caches de payload : un correctif
+        appliqué au code mais pas aux entrées déjà écrites.
+
+        Mesuré en l'écrivant : après avoir corrigé l'ordre de retrait de
+        l'article dans `clean_name`, les 8 rapprochements KLP neufs n'existaient
+        pas tant que ce chemin n'avait pas tourné, et KLP répondait `unchanged`.
+
+        Rien n'est supprimé : les rapprochements déjà présents sont laissés
+        tels quels, et un lien validé à la main n'est jamais touché.
+        """
+        if self.session_factory is None:
+            raise RuntimeError("DATABASE_URL absente.")
+        demandees = list(keys) if keys else list(SOURCE_KEYS)
+        rapport: dict[str, Any] = {"mode": "rematch", "sources": {}}
+        async with self.session_factory() as session:
+            index = await self._universe_index(session)
+            jours = await session.execute(
+                select(ExclusionEntry.source, func.max(ExclusionEntry.snapshot_date)).group_by(
+                    ExclusionEntry.source
+                )
+            )
+            courant = {s: d for s, d in jours.all()}
+            for key in demandees:
+                jour = courant.get(key)
+                if jour is None:
+                    rapport["sources"][key] = {"outcome": "no_snapshot"}
+                    continue
+                rows = await session.execute(
+                    select(ExclusionEntry).where(
+                        ExclusionEntry.source == key, ExclusionEntry.snapshot_date == jour
+                    )
+                )
+                entries = rows.scalars().all()
+                matches, counts = derive_matches(key, entries, index)
+                ecrits = await self._write_matches(session, key, matches)
+                rapport["sources"][key] = {
+                    "outcome": "rematched",
+                    "snapshot_date": jour.isoformat(),
+                    "parsed_rows": len(entries),
+                    "matches": len(matches),
+                    "match_counts": counts,
+                    **ecrits,
+                }
+            await session.commit()
+        return rapport
 
     async def refresh(
         self,

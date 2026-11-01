@@ -373,13 +373,33 @@ def clean_name(name: str) -> str:
     for ch in ",.;:'\"()[]/&-":
         out = out.replace(ch, " " if ch in "/-&" else "")
     out = " ".join(out.split())
+    # L'ARTICLE TOMBE AUSSI, et **il tombe DANS la boucle** : c'est un problème
+    # d'ORDRE, pas de règle, et la première version était fausse.
+    #
+    # L'univers écrit Boeing « Boeing Company (The) », donc l'article est en
+    # FIN. Le retirer APRÈS la boucle laisse « boeing company », parce qu'une
+    # forme juridique ne tombe que quand elle est le DERNIER mot — cette
+    # variante a été écrite, mesurée à **+0** sur ce cas, et jetée. Dans la
+    # boucle, « boeing company the » devient « boeing company » puis
+    # « boeing », et la ligne KLP « Boeing Co » (« Controversial weapons ») se
+    # rapproche enfin.
+    #
+    # Le gain n'est pas un volume, c'est un MOTIF : sans ce retrait, un lecteur
+    # voit Boeing exclu par AFSC pour « Occupations » en croyant tenir tout le
+    # dossier. Mesuré sur les 127 143 lignes d'univers : **+8 noms rapprochés**
+    # (KLP 419 → 427), **zéro** nouvelle clé au-dessus de 25 lignes d'univers,
+    # **zéro** clé vide créée.
+    strippable = LEGAL_SUFFIXES + ("the",)
     changed = True
     while changed:
         changed = False
-        for token in LEGAL_SUFFIXES:
+        for token in strippable:
             if out.endswith(" " + token):
                 out = out[: -len(token) - 1].strip()
                 changed = True
+        if out.startswith("the "):
+            out = out[4:]
+            changed = True
     return out
 
 

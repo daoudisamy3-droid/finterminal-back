@@ -1608,10 +1608,20 @@ class ExclusionEntry(Base):
 
     `UniqueConstraint(source, snapshot_date, name_clean)` porte l'idempotence de
     l'ingestion : deux exécutions le même jour ne créent pas de doublon, et le
-    script n'a pas à savoir s'il a déjà tourné. Le prix est assumé et mesuré :
-    deux sociétés dont les noms se nettoient en la même chaîne dans la même
-    liste n'entreraient qu'une fois — sur KLP, **785 noms pour 785 noms
-    distincts**, donc aucune perte observée.
+    script n'a pas à savoir s'il a déjà tourné.
+
+    **Le prix est réel et il est mesuré : 20 lignes sur 5 040 n'entrent pas**,
+    parce que deux noms d'une même liste se nettoient en la même chaîne. Les
+    regarder une à une était nécessaire avant d'accepter la contrainte, et
+    elles disent toutes la même chose — c'est **le même groupe sous deux
+    formes** : `Rolls-Royce Holdings PLC` / `Rolls-Royce PLC`, `BAE Systems
+    PLC` / `BAE Systems Holdings Inc`, `Diageo Capital PLC` / `Diageo Capital
+    BV`, `Heineken Holding NV` / `Heineken NV`, `Leidos Holdings Inc` /
+    `Leidos Inc`, `China Communications Construction Company Limited` /
+    `… Group (Limited)`, plus deux doublons verbatim côté UE. Aucune exclusion
+    n'est donc perdue : le groupe reste exclu, et le rapprochement se fait de
+    toute façon sur le nom nettoyé. Le compte est servi par l'ingestion
+    (`doublons_de_nom_nettoye`) plutôt que tu.
     """
 
     __tablename__ = "exclusion_entry"

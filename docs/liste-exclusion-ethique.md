@@ -33,6 +33,13 @@ Les mélanger ferait disparaître ce qui rend une exclusion défendable : le
 rapprochement est une opération **séparée, faillible**, dont la méthode doit
 rester lisible ligne par ligne.
 
+**L'unicité `(source, snapshot_date, name_clean)` coûte 20 lignes sur 5 040**, et
+elles ont été regardées une à une : ce sont toutes **le même groupe sous deux
+formes** (`Rolls-Royce Holdings PLC` / `Rolls-Royce PLC`, `BAE Systems PLC` /
+`BAE Systems Holdings Inc`, `Heineken Holding NV` / `Heineken NV`…) ou des
+doublons verbatim. Aucune exclusion n'est perdue, et le compte est servi par
+l'ingestion plutôt que tu.
+
 ---
 
 ## 2. LE MÊME PIÈGE EXISTE DANS DEUX SOURCES, et il inverse le sens des lignes

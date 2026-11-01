@@ -2271,3 +2271,97 @@ def register_discovery(server: FastMCP) -> None:
         ne dit pas qu'il l'aurait été.
         """
         return await relay_get("/api/v1/fund/scorecard")
+
+    @server.tool()
+    async def exclusions_check(symbols: str) -> dict[str, Any]:
+        """Ces titres sont-ils sur une liste d'exclusion PUBLIÉE ? — 1 à 50 symboles.
+
+        LECTURE SEULE. À appeler AVANT toute proposition, même fictive.
+
+        **Une exclusion ici n'est pas un jugement : c'est l'appartenance
+        littérale d'un nom à une liste publiée**, servie avec son motif tel que
+        la source l'écrit, la date de la liste et l'URL de preuve. Aucun modèle
+        n'évalue les liens d'une société, et aucun verdict charia n'est rendu —
+        ce statut se vérifie à la main sur Musaffa, hors de cette API.
+
+        **`excluded: false` NE SE LIT JAMAIS SEUL.** Le bloc `coverage` dit sur
+        combien des sept sources le « non » s'appuie, et
+        `verdict_is_complete` dit si l'une manque. Un « non » adossé à deux
+        sources n'est pas un « non » : c'est un trou d'ingestion, et le prendre
+        pour un feu vert est le seul vrai danger de cet outil.
+
+        Trois limites, toutes mesurées, à dire quand on cite ce résultat :
+
+        - **un nom non rapproché reste une exclusion.** L'essentiel des listes
+          porte des sociétés NON COTÉES — 212 des sociétés de l'OHCHR sont pour
+          la plupart israéliennes et non cotées. L'absence de symbole rapproché
+          n'est pas l'absence d'exclusion ;
+        - **`match_method` n'a pas la même force selon sa valeur.**
+          `ticker_exact` est un identifiant publié par la source ;
+          `name_clean` est un nom nettoyé de sa forme juridique, et il est
+          volontairement REFUSÉ sur les listes de sanctions, où « ENEL LLC »
+          rapprochait Enel SpA sur 11 lignes ;
+        - **le silence des listes de sanctions ne dit rien.** ONU, UE et
+          Royaume-Uni rapprochent moins de 0,4 % de leurs entités d'un univers
+          d'actions : ne pas y figurer n'est pas une information.
+        """
+        return await relay_get("/api/v1/exclusions/check", params={"symbols": symbols})
+
+    @server.tool()
+    async def exclusions_sources() -> dict[str, Any]:
+        """L'état des sept sources d'exclusion : ce qu'elles valent, et depuis quand.
+
+        LECTURE SEULE. C'est l'outil qui dit ce que vaut un « non » rendu par
+        `exclusions_check`, et il faut le lire avant de conclure quoi que ce
+        soit d'une absence.
+
+        **DEUX DATES PAR SOURCE, et les confondre est l'erreur à ne pas faire.**
+        `list_date` est la date que la SOURCE publie ; `snapshot_date` est le
+        jour de NOTRE lecture. Quatre sources sur sept ne datent pas leur
+        fichier : pour celles-là `list_date` est `null`, et servir notre
+        fraîcheur à sa place ferait passer un fichier de 16 mois pour une liste
+        du jour — c'est exactement le cas d'AFSC, dont le fichier public est
+        figé au 31/07/2025.
+
+        `last_outcome` distingue quatre issues et elles ne se confondent pas :
+        `written` (la liste a changé, elle est réécrite), `unchanged` (le
+        fichier est identique au dernier), `unreachable` (la source est muette,
+        et sa DERNIÈRE liste continue d'être servie), `refused` (le fichier a
+        changé de forme et on refuse de le deviner).
+
+        Le bloc `refused` liste les sources ÉCARTÉES avec leur motif mesuré —
+        DBIO parce que ses sociétés viennent, de son propre aveu, des listes
+        déjà lues ici ; NBIM et le NZ Super Fund parce qu'une page HTML sans
+        date de publication n'a aucun âge à surveiller. Une absence expliquée
+        vaut mieux qu'une absence muette.
+        """
+        return await relay_get("/api/v1/exclusions/sources")
+
+    @server.tool()
+    async def exclusions_list(
+        source: str | None = None,
+        q: str | None = None,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Les entrées des listes d'exclusion, telles qu'elles sont publiées.
+
+        LECTURE SEULE. Sert l'instantané COURANT de chaque source : une société
+        retirée d'une liste n'y figure plus, et c'est voulu — KLP a 155
+        sociétés réintégrées et l'OHCHR une annexe entière de sociétés qui ne
+        sont plus impliquées.
+
+        `source` filtre sur une clé (`afsc`, `ohchr`, `klp`, `ofac_ns_cmic`,
+        `un_sc`, `eu_fsf`, `uk_fcdo`), `q` sur le nom publié. La fenêtre est
+        bornée à 500 entrées et `window.truncated` dit ce qu'elle cache — une
+        liste tronquée en silence se lit comme une liste complète.
+
+        `reason` est le motif PUBLIÉ, mot pour mot, jamais traduit ni regroupé :
+        « Gambling » (KLP), « Contribution » (OHCHR) et « CMIC-EO13959 » (OFAC)
+        ne sont pas trois façons de dire la même chose.
+        """
+        params: dict[str, Any] = {"limit": limit}
+        if source:
+            params["source"] = source
+        if q:
+            params["q"] = q
+        return await relay_get("/api/v1/exclusions", params=params)

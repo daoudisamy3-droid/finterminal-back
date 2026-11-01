@@ -41,18 +41,11 @@ pyxirr==0.10.8
 # à SQLite.
 aiosqlite==0.22.1
 
-# pypdf — lecture du PDF de l'OHCHR dans `scripts/measure_equipe_fonds.py`.
+# pypdf a DESCENDU D'UN FICHIER au lot 2, comme ce commentaire l'annonçait.
 #
-# La base ONU des sociétés liées aux colonies n'est publiée qu'en PDF
-# (`A/HRC/63/20`, annexe I). La Phase 0 du bloc « équipe du fonds » mesure son
-# extractibilité — 212 lignes sur 214, deux pièges documentés dans
-# `docs/phase0/equipe-fonds.md` — et sans cette épingle la mesure n'est pas
-# rejouable : c'est la leçon d'`aiosqlite` juste au-dessus, appliquée avant que
-# la CI n'ait eu à la redonner.
-#
-# Hors de `requirements.txt` : aucun chemin de production ne lit de PDF. Le jour
-# où un extracteur entre dans `app/` (lot 2), il descend d'un fichier.
-pypdf>=6.0
+# Il vit désormais dans `requirements.txt` : `app/services/exclusion_sources.py`
+# lit l'annexe I du rapport OHCHR, et c'est un cron de production qui
+# l'exécute. La raison est écrite à son nouvel emplacement.
 
 # rapidfuzz — DÉPENDANCE TRANSITIVE DEVENUE DIRECTE, et c'est la raison de
 # l'épingle.

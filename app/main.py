@@ -26,6 +26,7 @@ from app.middleware import SharedKeyMiddleware
 from app.models.responses import ErrorResponse
 from app.routes.discovery import router as discovery_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
+from app.routes.exclusions import router as exclusions_router
 from app.routes.fund import router as fund_router
 from app.routes.halal import router as halal_router
 from app.routes.health import router as health_router
@@ -401,6 +402,12 @@ app.include_router(portfolio_router)
 # additionner les deux. Trois routes, toutes en lecture — l'écriture passe
 # par deux scripts locaux (`app/routes/fund.py` dit pourquoi).
 app.include_router(fund_router)
+# Liste d'exclusion éthique. Préfixe propre (`/api/v1/exclusions`) et non un
+# sous-chemin de `/halal` : une exclusion est l'appartenance littérale d'un nom
+# à une liste publiée, là où le statut charia est un verdict que ce dépôt ne
+# rend pas. Trois routes, toutes en lecture — les listes sont rechargées par
+# `scripts/refresh_exclusions.py` (`app/routes/exclusions.py` dit pourquoi).
+app.include_router(exclusions_router)
 app.include_router(macro_router)
 app.include_router(markets_router)
 app.include_router(screener_router)

@@ -40,6 +40,17 @@ asyncpg>=0.29
 openpyxl>=3.1
 python-multipart>=0.0.9
 
+# pypdf — la base ONU OHCHR des sociétés liées aux colonies n'est publiée
+# QU'EN PDF (`A/HRC/63/20`, annexe I), et c'est la seule liste du lot 2 qui ne
+# porte que des sociétés. Elle est donc lue par un chemin de production :
+# `app/services/exclusion_sources.parse_ohchr`, exécuté par le cron
+# `cron-exclusions`. Mesuré : 212 lignes sur les 214 que numérote le tableau,
+# et l'extracteur est borné à l'annexe I — l'annexe II liste les sociétés qui
+# ne sont PLUS impliquées, et balayer le document entier les exclurait à tort.
+# Il était dans `requirements-dev.txt` jusqu'au lot 2, avec un commentaire qui
+# prévoyait exactement cette descente.
+pypdf>=6.0
+
 # Pins de version — même raisonnement que le bloc arch/scipy ci-dessous et que
 # le pin de l'interpréteur (PR #29) : ce qui n'est pas épinglé bouge sans
 # commit, et les paquets à wheels compilés (cp313) suivent en silence.

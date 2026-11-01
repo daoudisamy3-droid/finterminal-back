@@ -1,0 +1,367 @@
+"""Rapprocher les listes d'exclusion de notre univers, et servir le résultat.
+
+**Module PUR.** Il ne lit ni la base, ni le réseau, ni l'horloge : il prend un
+index d'univers et des lignes de liste, et rend des rapprochements. C'est ce qui
+permet de le tester sans Postgres, et c'est la même séparation que
+`portfolio_engine` / `portfolio_service`.
+
+TROIS MÉTHODES DÉTERMINISTES, et une quatrième qui n'est pas ici. `ticker_exact`,
+`name_exact` et `name_clean` se recalculent à l'identique à chaque exécution ;
+`approx_human` demande un humain et vit donc dans un script local, jamais dans
+un job. La raison est mesurée : `WRatio` rend 184 candidats de bruit contre 26
+pour `token_sort_ratio` sur 200 noms, et « Agrifood Marketing Ltd. » y est
+rapproché de « d m ».
+
+**LA GARDE QUE CE MODULE N'A PAS, ET POURQUOI.** On a mesuré l'éventail de
+chaque nom nettoyé sur les 127 143 lignes d'univers : 48 793 noms ne touchent
+qu'un symbole, 3 661 en touchent 6 à 25, et **20 dépassent 25**. Refuser
+au-dessus d'un seuil paraissait prudent — c'est faux : les quatre noms de liste
+réellement concernés sont **Alphabet (35), Berkshire Hathaway (26), Volkswagen
+(38) et POSCO (42)**, c'est-à-dire exactement les sociétés que le lot doit
+reconnaître, cotées sur des dizaines de places. Le seuil aurait écarté les bons
+rapprochements et gardé les mauvais. On sert donc `fan_out` à côté de chaque
+rapprochement : un nom qui résout 47 lignes se voit, et se conteste.
+
+Mesures : `docs/phase0/liste-exclusion-ethique.md`, `docs/phase0/equipe-fonds.md`
+§4. Décision : `docs/liste-exclusion-ethique.md`.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any, Iterable, Mapping, Sequence
+
+from app.services.exclusion_sources import BY_KEY, REFUSED_SOURCES, SOURCE_KEYS, clean_name
+
+FAMILY = "exclusions"
+
+METHOD_TICKER = "ticker_exact"
+METHOD_NAME = "name_exact"
+METHOD_CLEAN = "name_clean"
+METHOD_HUMAN = "approx_human"
+
+# Du plus fort au plus faible. Un symbole atteint par deux chemins garde le
+# plus fort : servir `name_clean` là où le ticker publié coïncide déjà ferait
+# passer une certitude pour une déduction.
+METHOD_RANK = {METHOD_TICKER: 0, METHOD_NAME: 1, METHOD_CLEAN: 2, METHOD_HUMAN: 3}
+
+
+@dataclass(frozen=True)
+class UniverseIndex:
+    """L'univers vu par le rapprochement : trois tables, aucune devinette."""
+
+    by_symbol: Mapping[str, str]
+    by_name: Mapping[str, tuple[str, ...]]
+    by_clean: Mapping[str, tuple[str, ...]]
+
+    @property
+    def rows(self) -> int:
+        return len(self.by_symbol)
+
+
+def index_universe(rows: Iterable[Mapping[str, Any]]) -> UniverseIndex:
+    """Construit l'index depuis des lignes `{symbol, name}`.
+
+    Les noms vides sont ignorés plutôt que rangés sous la clé vide : une clé
+    vide rapprocherait tout nom qui se nettoie en rien. Mesuré : **zéro** nom
+    de l'univers et **zéro** nom de liste se nettoient en chaîne vide, donc
+    cette garde ne retire rien aujourd'hui — elle empêche une régression le
+    jour où une source servira « Holdings Ltd ».
+    """
+    by_symbol: dict[str, str] = {}
+    by_name: dict[str, list[str]] = defaultdict(list)
+    by_clean: dict[str, list[str]] = defaultdict(list)
+    for row in rows:
+        symbol = (row.get("symbol") or "").strip()
+        if not symbol:
+            continue
+        name = (row.get("name") or "").strip()
+        by_symbol[symbol] = name
+        if not name:
+            continue
+        by_name[name.casefold()].append(symbol)
+        cleaned = clean_name(name)
+        if cleaned:
+            by_clean[cleaned].append(symbol)
+    return UniverseIndex(
+        by_symbol=by_symbol,
+        by_name={k: tuple(v) for k, v in by_name.items()},
+        by_clean={k: tuple(v) for k, v in by_clean.items()},
+    )
+
+
+@dataclass
+class DerivedMatch:
+    """Un rapprochement déterministe, avec de quoi le contester."""
+
+    source: str
+    name_clean: str
+    company_name: str
+    symbol: str
+    method: str
+    fan_out: int
+
+    def as_row(self) -> dict[str, Any]:
+        return {
+            "source": self.source,
+            "name_clean": self.name_clean,
+            "company_name": self.company_name,
+            "symbol": self.symbol,
+            "method": self.method,
+            "score": None,
+            "validated_at": None,
+            "notes": f"éventail {self.fan_out}" if self.fan_out > 1 else None,
+        }
+
+
+def derive_matches(
+    source: str,
+    entries: Sequence[Any],
+    index: UniverseIndex,
+) -> tuple[list[DerivedMatch], dict[str, int]]:
+    """Rapproche une liste de l'univers par les trois méthodes déterministes.
+
+    Rend les rapprochements et un relevé par méthode. Un nom sans
+    rapprochement n'est **pas** une erreur : la Phase 0 a mesuré que l'essentiel
+    des listes porte des sociétés non cotées (les 212 de l'OHCHR sont pour la
+    plupart israéliennes et non cotées), et un nom non rapproché reste servi
+    comme entrée de liste — c'est l'exclusion qui est la donnée, pas la
+    jointure.
+    """
+    found: dict[tuple[str, str], DerivedMatch] = {}
+    counts: dict[str, int] = {METHOD_TICKER: 0, METHOD_NAME: 0, METHOD_CLEAN: 0}
+    noms_sans_rapprochement = 0
+    # LA POLITIQUE EST PORTÉE PAR LA SOURCE, et elle est mesurée. `name_clean`
+    # est juste sur une liste de SOCIÉTÉS et faux sur une liste de SANCTIONS,
+    # où la forme juridique est ce qui distingue deux entités — « ENEL LLC »
+    # rapprochait Enel SpA sur 11 lignes. Une source inconnue du registre
+    # n'autorise rien : un parseur neuf ne doit pas écrire des rapprochements
+    # avant que sa politique ait été décidée.
+    autorisees = BY_KEY[source].allowed_methods if source in BY_KEY else ()
+    refusees: dict[str, int] = {}
+
+    for entry in entries:
+        company = (getattr(entry, "company_name", "") or "").strip()
+        if not company:
+            continue
+        # DEUX CLÉS, ET IL FAUT LES DEUX. `lookup` cherche dans l'univers avec
+        # la règle COURANTE ; `cleaned` est la clé de jointure, et c'est celle
+        # que l'entrée PORTE quand elle vient de la base.
+        #
+        # Les confondre casse la jointure à chaque changement de règle, et le
+        # cas a été rencontré : KLP publie « Boeing Co/The », stocké sous
+        # `boeing co the` ; après correction de `clean_name`, le rapprochement
+        # recalculé portait `boeing` et la route ne joignait plus rien — Boeing
+        # perdait sa ligne « Controversial weapons » en silence. Même famille
+        # que les versions de clé de cache du dépôt : une valeur DÉRIVÉE puis
+        # STOCKÉE doit rester la clé, sinon elle divergera de son code.
+        lookup = clean_name(company)
+        cleaned = (getattr(entry, "name_clean", None) or lookup).strip()
+        hits: list[tuple[str, str, int]] = []
+
+        ticker = (getattr(entry, "ticker", None) or "").strip()
+        if ticker and ticker in index.by_symbol:
+            hits.append((ticker, METHOD_TICKER, 1))
+
+        for symbol in index.by_name.get(company.casefold(), ()):
+            hits.append((symbol, METHOD_NAME, len(index.by_name[company.casefold()])))
+
+        if lookup:
+            symbols = index.by_clean.get(lookup, ())
+            for symbol in symbols:
+                hits.append((symbol, METHOD_CLEAN, len(symbols)))
+
+        retenus = [h for h in hits if h[1] in autorisees]
+        for _symbol, method, _fan in hits:
+            if method not in autorisees:
+                refusees[method] = refusees.get(method, 0) + 1
+
+        if not retenus:
+            noms_sans_rapprochement += 1
+            continue
+
+        for symbol, method, fan_out in retenus:
+            key = (cleaned or company.casefold(), symbol)
+            previous = found.get(key)
+            if previous is None or METHOD_RANK[method] < METHOD_RANK[previous.method]:
+                found[key] = DerivedMatch(
+                    source=source,
+                    name_clean=cleaned or company.casefold(),
+                    company_name=company,
+                    symbol=symbol,
+                    method=method,
+                    fan_out=fan_out,
+                )
+
+    for match in found.values():
+        counts[match.method] = counts.get(match.method, 0) + 1
+    counts["noms_sans_rapprochement"] = noms_sans_rapprochement
+    # Ce que la politique de la source a ÉCARTÉ, par méthode. Servi plutôt que
+    # tu : une source dont `name_clean` est refusé doit montrer ce que le refus
+    # coûte, sinon le refus se relit comme une absence de données.
+    for method, n in refusees.items():
+        counts[f"ecartes_par_la_politique_{method}"] = n
+    return sorted(found.values(), key=lambda m: (m.name_clean, m.symbol)), counts
+
+
+# ---------------------------------------------------------------------------
+# Payloads servis
+# ---------------------------------------------------------------------------
+
+
+def _source_label(key: str) -> str:
+    source = BY_KEY.get(key)
+    return source.label if source else key
+
+
+def build_check_payload(
+    symbols: Sequence[str],
+    memberships: Mapping[str, Sequence[Mapping[str, Any]]],
+    *,
+    as_of: date | None = None,
+    sources_ready: Sequence[str] = (),
+) -> dict[str, Any]:
+    """« Ces titres sont-ils sur une liste d'exclusion ? », et ce que vaut la réponse.
+
+    **`excluded: false` n'est jamais servi seul.** Il est accompagné de
+    `sources_checked` et de `sources_missing` : un « non » adossé à deux sources
+    sur sept n'est pas le même « non » qu'un « non » adossé aux sept, et un
+    agent qui ne verrait que le booléen traiterait un trou d'ingestion comme un
+    feu vert. C'est la même règle que le `available`/`required` du scorecard du
+    lot 1.
+    """
+    manquantes = [k for k in SOURCE_KEYS if k not in set(sources_ready)]
+    resultats = []
+    for symbol in symbols:
+        lignes = list(memberships.get(symbol, ()))
+        resultats.append(
+            {
+                "symbol": symbol,
+                "excluded": bool(lignes),
+                "memberships": lignes,
+                "sources_hit": sorted({str(line.get("source")) for line in lignes}),
+            }
+        )
+    return {
+        "as_of": as_of.isoformat() if as_of else None,
+        "symbols": resultats,
+        "coverage": {
+            "sources_total": len(SOURCE_KEYS),
+            "sources_checked": sorted(sources_ready),
+            "sources_missing": manquantes,
+            "verdict_is_complete": not manquantes,
+        },
+        "convention": {
+            "what_an_exclusion_is": (
+                "l'appartenance littérale d'un nom à une liste publiée, citée avec sa "
+                "date et son URL de preuve — jamais un jugement porté ici"
+            ),
+            "match_methods": list(METHOD_RANK),
+            "no_llm_judgement": True,
+            "halal_verdict": "hors de ce périmètre : vérifié à la main sur Musaffa",
+        },
+        "caveats": [
+            "un nom non rapproché reste une exclusion : l'essentiel des listes porte "
+            "des sociétés non cotées, donc l'absence de symbole n'est pas l'absence "
+            "d'exclusion",
+            "`name_clean` rapproche des noms, pas des entités juridiques : un éventail "
+            "élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+            "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % "
+            "de leurs entités : leur silence ne dit rien d'un titre",
+        ],
+        "family": FAMILY,
+    }
+
+
+def build_sources_payload(
+    states: Sequence[Mapping[str, Any]],
+    *,
+    counts: Mapping[str, int] | None = None,
+    today: date | None = None,
+) -> dict[str, Any]:
+    """L'état de chaque source : ce qu'elle a servi, quand, et ce qu'elle vaut.
+
+    Les deux régimes de date mesurés en Phase 0 sont servis côte à côte :
+    `list_date` (la date de la source, quand elle en publie une) et
+    `snapshot_date` (le jour de notre lecture). `list_age_days` n'est calculé
+    que sur la première — calculer un âge sur la seconde donnerait la fraîcheur
+    de notre job sous le nom de celle de la liste.
+    """
+    par_source = {str(s.get("source")): s for s in states}
+    lignes = []
+    for key in SOURCE_KEYS:
+        source = BY_KEY[key]
+        state = par_source.get(key, {})
+        list_date = state.get("last_list_date")
+        age = None
+        if list_date and today:
+            try:
+                age = (today - date.fromisoformat(str(list_date))).days
+            except ValueError:
+                age = None
+        lignes.append(
+            {
+                "source": key,
+                "label": source.label,
+                "kind": source.kind,
+                "url": state.get("url_used") or source.url or source.page,
+                "dates_its_file": source.dates_its_file,
+                "list_date": str(list_date) if list_date else None,
+                "list_age_days": age,
+                "snapshot_date": (
+                    str(state.get("last_written_snapshot_date"))
+                    if state.get("last_written_snapshot_date")
+                    else None
+                ),
+                "rows": (counts or {}).get(key, state.get("last_rows")),
+                "last_outcome": state.get("last_outcome"),
+                "last_error": state.get("last_error"),
+                "licence": source.licence,
+                "note": source.note,
+                "rows_measured_in_phase0": source.rows_measured,
+            }
+        )
+    return {
+        "sources": lignes,
+        "refused": [{"source": k, "reason": v} for k, v in sorted(REFUSED_SOURCES.items())],
+        "convention": {
+            "two_date_regimes": (
+                "`list_date` est la date que la SOURCE publie ; `snapshot_date` est le "
+                "jour de notre lecture. Quatre sources sur sept ne datent pas leur "
+                "fichier, donc confondre les deux ferait passer notre fraîcheur pour "
+                "la leur"
+            ),
+            "no_page_is_read_as_data": (
+                "le socle ne lit que des fichiers ; la seule page lue l'est pour "
+                "découvrir un lien (KLP), jamais pour en extraire des sociétés"
+            ),
+        },
+        "family": FAMILY,
+    }
+
+
+def build_entries_payload(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    limit: int,
+    rows_available: int | None = None,
+) -> dict[str, Any]:
+    """Les entrées de liste, fenêtrées, avec ce que la fenêtre cache.
+
+    Même contrat de fenêtre que `/analyst-actions` et le journal du lot 1 :
+    `truncated` et `rows_available` sont servis, parce qu'une liste tronquée en
+    silence se lit comme une liste complète.
+    """
+    served = list(rows[:limit])
+    return {
+        "entries": served,
+        "window": {
+            "limit": limit,
+            "rows_served": len(served),
+            "rows_available": rows_available if rows_available is not None else len(rows),
+            "truncated": (rows_available if rows_available is not None else len(rows)) > len(served),
+        },
+        "family": FAMILY,
+    }

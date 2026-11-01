@@ -115,6 +115,8 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `thirteenf` | `thirteenf_breadth` | `0 2 12 3,6,9,12 *` | il n'y a **rien à chercher** entre deux publications SEC | Railway |
 | `quarterly_bulk` | `financial_metrics` | **manuelle**, ~65 j après chaque clôture | la saison des 10-K et 10-Q | **poste** |
 | `b3_universe` | `universe_b3_listed` | `0 2 1 * *` | les nouvelles cotations brésiliennes se comptent par unités chaque mois ; 134 appels et ~63 s ne justifient pas plus rare, et un trimestre laisserait une introduction invisible 90 jours | Railway |
+| `fund_valuation` | `fund_valuation` | `30 23 * * 1-5` | la seule donnée du dépôt qu'on ne peut PAS reconstruire : la clôture servie demain pour aujourd'hui n'est plus celle qu'on aurait lue ce soir | Railway |
+| `exclusions` | `exclusions` | `0 4 * * 6` | sept listes publiées dont trois bougent par mois ; l'empreinte SHA-256 décide de l'écriture, donc la cadence ne coûte qu'un téléchargement | Railway |
 
 **`b3_universe` et `universe` écrivent dans la MÊME table, et c'est le piège de
 ce tableau.** Les deux jeux sont datés séparément — `universe` sur
@@ -378,6 +380,74 @@ introduction invisible jusqu'à 90 jours.
    sens, on paie un serveur FastAPI qui tourne en continu sans jamais exécuter
    le job. Et `railway api <mutation>` est refusé par le classificateur : c'est
    l'utilisateur qui la lance, avec le préfixe `!`.
+
+### c quater. Le service du soir du livre fictif — `cron-fund-valuation`, POSÉ le 01/11/2026
+
+Ajouté par `feat/portefeuille-fictif-note` (décision :
+`docs/portefeuille-fictif-note.md`).
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-fund-valuation` | `python -m scripts.scheduled_refresh --job fund_valuation` | `30 23 * * 1-5` |
+
+**23:30 UTC, trente minutes après `cron-discovery-market`** : à cette heure on
+est encore le même jour à New York (18:30 ou 19:30 ET), donc chaque exécution
+valorise la séance du jour, et les deux conteneurs ne peuvent pas se croiser.
+
+**Il a été posé par la CLI, et la séquence qui marche n'est pas celle de
+l'interface.** Pour mémoire, parce qu'elle est plus rapide et qu'elle laisse une
+trace lisible :
+
+```bash
+railway status                     # TOUJOURS d'abord : la session EXPIRE
+railway add -s cron-fund-valuation # refusé au modèle : à lancer par l'humain
+railway variable set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' \
+  --service cron-fund-valuation --skip-deploys
+railway api 'mutation { serviceInstanceUpdate(serviceId: "<id>", environmentId: "<env>", input: { startCommand: "python -m scripts.scheduled_refresh --job fund_valuation", cronSchedule: "30 23 * * 1-5", buildCommand: "" }) }'
+railway service source connect --repo <owner>/finterminal-back --branch main \
+  --service cron-fund-valuation
+```
+
+**TROIS choses apprises en le posant :**
+
+1. **un service cron neuf naît avec ses seules variables `RAILWAY_*`** — 9,
+   quand un cron qui marche en porte 14. `DATABASE_URL` est posée **en
+   référence** (`${{Postgres.DATABASE_URL}}`), ce qui évite de manipuler le
+   secret. `REDIS_URL` n'est volontairement **pas** posée : le job construit un
+   cache no-op, et un cache partagé avec le processus web pourrait lui servir
+   une bougie mise en cache pendant la séance ;
+2. **l'ordre compte** : commande de démarrage, cron et `buildCommand` vide
+   **AVANT** `source connect`. Dans l'autre sens on paie un serveur FastAPI qui
+   tourne en continu sans jamais exécuter le job ;
+3. **`railway service redeploy` ne LANCE PAS le job** sur un service cron : il
+   reconstruit, et l'exécution attend l'horaire. Le vérifier dans `/health`
+   (`fund_valuation.schedule.last_run`), pas dans l'interface — et l'état normal
+   d'un cron au repos est **`Online` + `replicas: 0/1 running`**, identique à
+   `cron-13f`.
+
+### c quinquies. Le service HEBDOMADAIRE des listes d'exclusion — `cron-exclusions`
+
+Ajouté par `feat/liste-exclusion-ethique` (décision :
+`docs/liste-exclusion-ethique.md`). **À créer après la fusion**, même procédure
+que **c quater** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-exclusions` | `python -m scripts.scheduled_refresh --job exclusions` | `0 4 * * 6` |
+
+**Samedi 04:00 UTC, et l'heure est libre** : aucune de ces sept sources ne
+dépend d'une séance, donc l'horaire ne sert qu'à ne croiser aucun autre job — et
+aucun ne tourne le samedi.
+
+**Hebdomadaire, et c'est l'empreinte qui rend la cadence tenable** : le job ne
+réécrit un instantané que si le SHA-256 du fichier a changé. Sans cette garde,
+sept sources quotidiennes feraient **5 040 lignes par jour**, soit 1,8 million
+par an, pour des listes dont trois bougent par mois.
+
+**Le seuil d'âge ne porte PAS sur la donnée servie** mais sur
+`exclusion_source_state.last_checked_on`, la date de vérification : le fichier
+public d'AFSC n'a pas bougé depuis 16 mois, donc un seuil sur l'instantané
+crierait sur une source en parfait état.
 
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 

@@ -851,6 +851,16 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # le dépôt ne reporte jamais la veille). L'âge monte donc légitimement à 2
     # ou 3 jours autour d'un férié, et c'est la marge du seuil qui l'absorbe.
     "fund_valuation": 4,
+    # Listes d'exclusion éthique : le seuil porte sur la date de VÉRIFICATION
+    # (`exclusion_source_state.last_checked_on`), pas sur l'instantané écrit.
+    # La raison est mesurée : on n'écrit un instantané que si le fichier a
+    # changé, et le fichier public d'AFSC n'a pas bougé depuis 16 mois — un
+    # seuil sur l'instantané crierait en permanence sur une source en parfait
+    # état. Ce qu'on surveille ici est donc « a-t-on regardé récemment », et
+    # l'âge de chaque LISTE est servi à part par `/api/v1/exclusions/sources`.
+    #
+    # Ordre invariant : `min_interval_days` 5 < cadence 7 (samedi) < 10.
+    "exclusions": 10,
 }
 
 if FMP_API_KEY is None:

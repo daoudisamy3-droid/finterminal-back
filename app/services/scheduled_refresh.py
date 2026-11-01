@@ -614,6 +614,46 @@ JOBS: dict[str, Job] = {
             "cron.",
         ),
     ),
+    "exclusions": Job(
+        name="exclusions",
+        dataset="exclusions",
+        steps=(("scripts.refresh_exclusions",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 4 * * 6",
+        lock_key=_LOCK_BASE + 10,
+        purpose=(
+            "Les sept listes d'exclusion éthique du lot 2 : AFSC, l'OHCHR, KLP, "
+            "OFAC NS-CMIC et les trois listes de sanctions. Elles décident si "
+            "une proposition, même fictive, peut porter sur un titre — donc "
+            "une liste périmée est pire qu'une liste absente : elle autorise."
+        ),
+        notes=(
+            "Samedi 04:00 UTC, et l'heure n'a aucune contrainte de marché : "
+            "aucune de ces sources ne dépend d'une séance. Elle ne croise donc "
+            "qu'un seul autre job de la grille, et aucun le samedi.",
+            "**Hebdomadaire, et c'est l'empreinte qui rend la cadence tenable** "
+            ": le job ne réécrit un instantané que si le SHA-256 du fichier a "
+            "changé. Sans cette garde, sept sources quotidiennes feraient "
+            "5 040 lignes par jour, soit 1,8 million par an, pour des listes "
+            "dont trois bougent par mois.",
+            "**Le seuil d'âge ne porte PAS sur l'instantané mais sur la date de "
+            "vérification** (`exclusion_source_state.last_checked_on`). "
+            "Mesuré : le fichier public d'AFSC n'a pas bougé depuis 16 mois, "
+            "donc un seuil sur `snapshot_date` crierait sur une source en "
+            "parfait état. L'âge de chaque liste est servi séparément par "
+            "`/api/v1/exclusions/sources`.",
+            "**Une source muette ne fait pas tomber les autres et n'efface pas "
+            "sa liste** : seul son état est écrit, avec son motif, et sa "
+            "dernière liste continue d'être servie. Le job sort en code 1 pour "
+            "qu'un échec reste visible, mais les six autres sources sont à "
+            "jour.",
+            "Le rapprochement APPROCHÉ n'est pas dans ce job : il demande un "
+            "arbitrage humain, donc il se propose par "
+            "`python -m scripts.propose_exclusion_matches` et n'entre en base "
+            "que validé. Le job n'écrit que les rapprochements déterministes.",
+        ),
+    ),
 }
 
 

@@ -560,4 +560,4 @@ def test_this_change_adds_no_MCP_tool():
     register_discovery(serveur_data)
     noms_data = {t.name for t in asyncio.run(serveur_data.list_tools())}
     assert len(noms_ticker) == 38
-    assert len(noms_data) == 45
+    assert len(noms_data) == 48

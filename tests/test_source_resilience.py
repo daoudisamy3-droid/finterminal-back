@@ -839,7 +839,12 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     # Le plus long de tous : c'est le seul jeu dont la source publie une fois
     # par an, et le seul job semestriel de la grille.
     assert t["cvm_financial_metrics"] == max(t.values())
-    assert len(set(t.values())) == 7
+    # Les listes d'exclusion apportent une HUITIÈME valeur distincte, 10 jours,
+    # et son invariant n'est pas celui des autres : il encadre une cadence
+    # hebdomadaire (`min_interval_days` 5 < 7 < 10) sur une colonne qui date la
+    # VÉRIFICATION, pas la donnée servie.
+    assert t["exclusions"] == 10
+    assert len(set(t.values())) == 8
 
 
 def test_no_rows_and_no_database_are_NOT_a_fresh_verdict():
@@ -914,6 +919,14 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # TEMPS que ses tables, et sur sa propre colonne
         # (`fund_valuation.session_date`), qu'aucun autre jeu ne partage.
         "fund_valuation",
+        # Listes d'exclusion éthique : le DIXIÈME jeu, et le premier dont la
+        # colonne d'âge ne porte pas la donnée servie mais la date de
+        # VÉRIFICATION (`exclusion_source_state.last_checked_on`). On n'écrit un
+        # instantané que si le fichier a changé, et le fichier public d'AFSC n'a
+        # pas bougé depuis 16 mois : un seuil sur `exclusion_entry.snapshot_date`
+        # crierait en permanence sur une source en parfait état. L'âge de chaque
+        # LISTE est servi à part, par `/api/v1/exclusions/sources`.
+        "exclusions",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

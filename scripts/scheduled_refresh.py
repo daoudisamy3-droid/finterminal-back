@@ -92,6 +92,7 @@ from app.db.models import (
     AnalystEstimatesCapture,
     CvmFinancialMetrics,
     DiscoveryMetrics,
+    ExclusionSourceState,
     FinancialMetrics,
     FundValuation,
     SchedulerRun,
@@ -124,6 +125,10 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # porterait un `recorded_at` du jour, et le planificateur croirait le
     # jeu frais — ce qui vieillit est la donnée, pas son écriture.
     "fund_valuation": FundValuation.session_date,
+    # Même raison que dans `/health` : ce qui vieillit ici est la DATE DE
+    # VÉRIFICATION, pas l'instantané — une liste inchangée depuis 16 mois
+    # (AFSC) n'écrit rien et ne doit pas pour autant paraître périmée.
+    "exclusions": ExclusionSourceState.last_checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

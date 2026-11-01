@@ -1562,3 +1562,279 @@ class FundValuation(Base):
             "pnl_eur": self.pnl_eur,
             "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
         }
+
+
+# ---------------------------------------------------------------------------
+# Lot 2 du bloc « équipe du fonds » — la liste d'exclusion éthique.
+#
+# TROIS TABLES, et la ligne de partage est celle de la PREUVE :
+#
+#   `exclusion_entry`        ce qu'une liste PUBLIÉE dit, mot pour mot ;
+#   `exclusion_match`        ce que NOUS en déduisons sur notre univers ;
+#   `exclusion_source_state` ce qu'on sait du dernier passage, par source.
+#
+# Les mélanger ferait disparaître la seule chose qui rend une exclusion
+# défendable : une exclusion n'est pas un jugement, c'est **l'appartenance
+# littérale d'un nom à une liste datée**, et le rapprochement de ce nom avec un
+# titre de notre univers est une opération SÉPARÉE, faillible, dont la méthode
+# doit rester lisible ligne par ligne.
+#
+# `exclusion_entry` est un jeu RECONSTRUIT (il se retélécharge), pas un
+# journal : il porte donc `snapshot_date` comme `universe` et
+# `discovery_metrics`, et c'est cette colonne que lit le bloc `freshness` de
+# `/api/v1/health`.
+#
+# Mesures qui ont dicté ces colonnes : `docs/phase0/liste-exclusion-ethique.md`
+# et `docs/phase0/equipe-fonds.md` §4.
+# ---------------------------------------------------------------------------
+
+
+class ExclusionEntry(Base):
+    """Une ligne d'une liste d'exclusion publiée, telle qu'elle est publiée.
+
+    Rien n'est normalisé ici SAUF `name_clean`, et il est stocké À CÔTÉ du nom
+    d'origine plutôt qu'à sa place : le nom publié est la preuve, la forme
+    nettoyée n'est qu'une clé de jointure. Les voir tous les deux est ce qui
+    permet de contester un rapprochement sans retélécharger la source.
+
+    **`list_date` et `snapshot_date` ne sont pas la même date, et c'est la
+    distinction la plus importante de cette table.** `list_date` est la date que
+    la SOURCE donne à sa liste ; `snapshot_date` est le jour où NOUS l'avons
+    lue. La Phase 0 a mesuré que **quatre sources sur huit ne datent pas leur
+    fichier** (AFSC figé au 31/07/2025, GLEIF, NBIM, KLP) : confondre les deux
+    ferait passer notre fraîcheur pour la leur, soit exactement le faux vert que
+    le dépôt démonte partout ailleurs. `list_date` est donc **nullable**, et son
+    absence est servie comme telle.
+
+    `UniqueConstraint(source, snapshot_date, name_clean)` porte l'idempotence de
+    l'ingestion : deux exécutions le même jour ne créent pas de doublon, et le
+    script n'a pas à savoir s'il a déjà tourné. Le prix est assumé et mesuré :
+    deux sociétés dont les noms se nettoient en la même chaîne dans la même
+    liste n'entreraient qu'une fois — sur KLP, **785 noms pour 785 noms
+    distincts**, donc aucune perte observée.
+    """
+
+    __tablename__ = "exclusion_entry"
+    __table_args__ = (
+        UniqueConstraint(
+            "source", "snapshot_date", "name_clean", name="uq_exclusion_entry_source_day_name"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+    # Clé de source, jamais un libellé d'affichage : `afsc`, `ohchr`, `klp`,
+    # `ofac_ns_cmic`, `un_sc`, `eu_fsf`, `uk_fcdo`. Le registre vit dans
+    # `app/services/exclusion_sources.py` et un test épingle que les deux
+    # ensembles coïncident.
+    source = Column(String, nullable=False, index=True)
+
+    # Le jour de NOTRE lecture. Colonne lue par `freshness` dans `/health`.
+    snapshot_date = Column(Date, nullable=False, index=True)
+    # La date que la source donne à SA liste. `None` quand elle n'en donne pas.
+    list_date = Column(Date, nullable=True)
+
+    # Le nom tel que publié, et la forme nettoyée qui sert de clé de jointure.
+    company_name = Column(String, nullable=False)
+    name_clean = Column(String, nullable=False, index=True)
+
+    # Identifiants quand la source en sert. L'ISIN est stocké même si
+    # `universe` n'a aucune colonne où le joindre (Phase 0 : rapprochement par
+    # ISIN nul par construction) : le jour où `refresh_universe` l'ingérera, la
+    # jointure devient possible sans retélécharger dix listes.
+    isin = Column(String, nullable=True, index=True)
+    lei = Column(String, nullable=True)
+    ticker = Column(String, nullable=True, index=True)
+    country = Column(String, nullable=True)
+
+    # Le motif PUBLIÉ par la source, mot pour mot — « Gambling »,
+    # « Controversial weapons », « Contribution », « CMIC-EO13959 ». Jamais un
+    # motif traduit ni regroupé : deux sources qui nomment différemment la même
+    # chose ne mesurent pas forcément la même chose.
+    reason = Column(Text, nullable=True)
+
+    # L'URL effectivement lue, pas l'adresse de la page d'accueil de la source.
+    # C'est la pièce qu'on produit quand on dit « cette société est exclue ».
+    evidence_url = Column(String, nullable=False)
+
+    fetched_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "id": self.id,
+            "source": self.source,
+            "snapshot_date": self.snapshot_date.isoformat() if self.snapshot_date else None,
+            "list_date": self.list_date.isoformat() if self.list_date else None,
+            "company_name": self.company_name,
+            "name_clean": self.name_clean,
+            "isin": self.isin,
+            "lei": self.lei,
+            "ticker": self.ticker,
+            "country": self.country,
+            "reason": self.reason,
+            "evidence_url": self.evidence_url,
+            "fetched_at": self.fetched_at.isoformat() if self.fetched_at else None,
+        }
+
+
+class ExclusionMatch(Base):
+    """Le rapprochement d'un NOM de liste avec un SYMBOLE de notre univers.
+
+    Séparée de `exclusion_entry` pour une raison de durée de vie : une entrée
+    appartient à un instantané, un rapprochement vaut pour toutes les reprises
+    suivantes de la même liste. Les fusionner obligerait à revalider à la main,
+    chaque semaine, les mêmes candidats approchés.
+
+    `method` dit COMMENT le lien a été établi, et les quatre valeurs ne se
+    valent pas :
+
+      `ticker_exact`  le ticker publié par la source existe dans l'univers
+                      (mesuré : 56,47 % sur AFSC) ;
+      `name_exact`    le nom publié est le nom de l'univers, à la casse près ;
+      `name_clean`    les deux noms nettoyés de leur forme juridique coïncident
+                      (mesuré sur KLP : 14,39 % → 53,25 %, soit ×3,7) ;
+      `approx_human`  `token_sort_ratio` a PROPOSÉ, un humain a CONFIRMÉ.
+
+    **Les trois premières sont dérivables, la quatrième est gravée.** Un
+    rapprochement `approx_human` porte `validated_at` non nul et ne doit jamais
+    être écrasé par un recalcul : c'est la seule information de cette table
+    qu'aucune exécution ne peut reproduire. La contrainte d'unicité porte sur
+    `(source, name_clean, symbol)` et non sur l'entrée, pour qu'elle survive à
+    l'instantané suivant.
+
+    **`approx_auto` n'existe pas, et c'est délibéré.** La Phase 0 a mesuré
+    `WRatio` à 184 candidats de bruit contre 26 pour `token_sort_ratio` sur un
+    échantillon de 200 noms, et « Agrifood Marketing Ltd. » rapproché de
+    « d m ». Un rapprochement approché non confirmé n'entre pas en base : il est
+    PROPOSÉ dans la sortie du script, et nulle part ailleurs.
+    """
+
+    __tablename__ = "exclusion_match"
+    __table_args__ = (
+        UniqueConstraint(
+            "source", "name_clean", "symbol", name="uq_exclusion_match_source_name_symbol"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+    source = Column(String, nullable=False, index=True)
+    # La clé de jointure côté liste : la forme nettoyée, pas l'identifiant d'une
+    # entrée, pour survivre au prochain instantané.
+    name_clean = Column(String, nullable=False, index=True)
+    # Le nom publié au moment du rapprochement, conservé pour qu'un lien gravé
+    # reste lisible même si la liste change de libellé.
+    company_name = Column(String, nullable=False)
+
+    # Le symbole de `universe`. Volontairement SANS clé étrangère : `universe`
+    # est régénérée par son `refresh_*`, et un symbole peut en disparaître sans
+    # que le rapprochement cesse d'être vrai.
+    symbol = Column(String, nullable=False, index=True)
+
+    method = Column(String, nullable=False)
+    # Le score du scoreur pour `approx_human`, `None` pour les trois méthodes
+    # déterministes — un score de 100 sur un nom exact serait un chiffre
+    # fabriqué.
+    score = Column(Float, nullable=True)
+
+    # Non nul UNIQUEMENT pour `approx_human`. C'est la marque qui interdit le
+    # recalcul.
+    validated_at = Column(DateTime(timezone=True), nullable=True)
+    notes = Column(Text, nullable=True)
+
+    created_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "id": self.id,
+            "source": self.source,
+            "name_clean": self.name_clean,
+            "company_name": self.company_name,
+            "symbol": self.symbol,
+            "method": self.method,
+            "score": self.score,
+            "validated_at": self.validated_at.isoformat() if self.validated_at else None,
+            "notes": self.notes,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class ExclusionSourceState(Base):
+    """Ce qu'on sait du dernier passage sur une source, qu'il ait écrit ou non.
+
+    Cette table existe pour une phrase du plan qui, sans elle, serait
+    impossible à tenir : **« une source muette garde sa dernière liste et le
+    dit, jamais une liste vide ».** `exclusion_entry` ne peut pas la tenir — une
+    source injoignable n'y écrit rien, et « rien » y est indiscernable de
+    « jamais ingérée ».
+
+    Une ligne par source, mise à jour EN PLACE. C'est la seule table du lot qui
+    ne soit pas en ajout seul, et la raison est qu'elle ne porte aucune preuve :
+    elle porte un état d'exploitation. L'historique des exécutions existe déjà
+    ailleurs, dans `scheduler_runs`.
+
+    `content_sha256` est ce qui évite de réécrire 5 400 lignes par jour pour des
+    listes qui n'ont pas bougé : l'ingestion compare l'empreinte du fichier
+    téléchargé à la dernière connue et n'écrit un instantané que si elle a
+    changé. `last_written_snapshot_date` dit alors de quand date la liste qu'on
+    sert réellement.
+    """
+
+    __tablename__ = "exclusion_source_state"
+
+    source = Column(String, primary_key=True)
+
+    # Le dernier téléchargement RÉUSSI, et ce qu'il portait.
+    last_fetch_at = Column(DateTime(timezone=True), nullable=True)
+    last_http_status = Column(Integer, nullable=True)
+    last_bytes = Column(Integer, nullable=True)
+    content_sha256 = Column(String, nullable=True)
+    # L'URL réellement lue : pour les trois sources dont l'adresse change à
+    # chaque version (KLP, GLEIF, UE), c'est la trace de celle qui a servi.
+    url_used = Column(String, nullable=True)
+
+    # La date publiée par la source, quand elle en publie une.
+    last_list_date = Column(Date, nullable=True)
+    # L'instantané réellement écrit, et son volume.
+    last_written_snapshot_date = Column(Date, nullable=True)
+    last_rows = Column(Integer, nullable=True)
+
+    # `written` | `unchanged` | `unreachable` | `refused`. Jamais un booléen :
+    # « rien écrit parce que rien n'a changé » et « rien écrit parce que la
+    # source est muette » sont deux faits opposés qu'un booléen confondrait.
+    last_outcome = Column(String, nullable=True)
+    last_error = Column(Text, nullable=True)
+
+    updated_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne (dates en ISO)."""
+        return {
+            "source": self.source,
+            "last_fetch_at": self.last_fetch_at.isoformat() if self.last_fetch_at else None,
+            "last_http_status": self.last_http_status,
+            "last_bytes": self.last_bytes,
+            "content_sha256": self.content_sha256,
+            "url_used": self.url_used,
+            "last_list_date": self.last_list_date.isoformat() if self.last_list_date else None,
+            "last_written_snapshot_date": (
+                self.last_written_snapshot_date.isoformat()
+                if self.last_written_snapshot_date
+                else None
+            ),
+            "last_rows": self.last_rows,
+            "last_outcome": self.last_outcome,
+            "last_error": self.last_error,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }

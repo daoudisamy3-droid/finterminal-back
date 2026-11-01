@@ -1799,6 +1799,16 @@ class ExclusionSourceState(Base):
     # chaque version (KLP, GLEIF, UE), c'est la trace de celle qui a servi.
     url_used = Column(String, nullable=True)
 
+    # LE JOUR OÙ ON A VÉRIFIÉ, et c'est la colonne que lit le bloc `freshness`
+    # de `/api/v1/health`. Elle ne peut PAS être `exclusion_entry.snapshot_date`
+    # : on n'écrit un instantané que si le fichier a changé, donc la liste AFSC
+    # — figée depuis 16 mois — garderait éternellement la date de sa première
+    # ingestion et ferait crier une alerte alors que rien n'est en panne. Deux
+    # questions, deux colonnes : « quand a-t-on regardé » vit ici, « de quand
+    # date la liste » vit dans `last_list_date`, et `/exclusions/sources` sert
+    # les deux côte à côte.
+    last_checked_on = Column(Date, nullable=True, index=True)
+
     # La date publiée par la source, quand elle en publie une.
     last_list_date = Column(Date, nullable=True)
     # L'instantané réellement écrit, et son volume.
@@ -1827,6 +1837,9 @@ class ExclusionSourceState(Base):
             "last_bytes": self.last_bytes,
             "content_sha256": self.content_sha256,
             "url_used": self.url_used,
+            "last_checked_on": (
+                self.last_checked_on.isoformat() if self.last_checked_on else None
+            ),
             "last_list_date": self.last_list_date.isoformat() if self.last_list_date else None,
             "last_written_snapshot_date": (
                 self.last_written_snapshot_date.isoformat()

@@ -1,0 +1,661 @@
+"""Le rapprochement, l'ingestion et les trois routes de lecture du lot 2.
+
+Les tests de base tournent sur un vrai moteur SQLite (`aiosqlite`), pas sur des
+doubles : le chemin d'écriture lit puis insère le complément, et un double
+n'aurait pas la contrainte d'unicité qui porte l'idempotence.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from datetime import date, datetime, timezone
+from typing import Any
+
+import pytest
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.db.database import Base
+from app.db.models import ExclusionEntry, ExclusionMatch, ExclusionSourceState, Universe
+from app.services import exclusion_sources as S
+from app.services import exclusions as X
+from app.services.exclusion_ingest import (
+    OUTCOME_REFUSED,
+    OUTCOME_UNCHANGED,
+    OUTCOME_UNREACHABLE,
+    OUTCOME_WRITTEN,
+    ExclusionIngestService,
+)
+
+pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
+
+
+# ---------------------------------------------------------------------------
+# Index et rapprochement — logique pure
+# ---------------------------------------------------------------------------
+
+_UNIVERSE = [
+    {"symbol": "ABNB", "name": "Airbnb, Inc."},
+    {"symbol": "ENEL.MI", "name": "Enel SpA"},
+    {"symbol": "ENL.DE", "name": "Enel SpA"},
+    {"symbol": "ADFJF", "name": "ADF Group Inc."},
+    {"symbol": "BA", "name": "Boeing Co"},
+    {"symbol": "PM", "name": "Philip Morris International Inc."},
+    {"symbol": "SVST.IL", "name": "PJSC Severstal"},
+    {"symbol": "6971.T", "name": "Kyocera Corp."},
+    {"symbol": "VIDE", "name": ""},
+]
+
+
+def _index() -> X.UniverseIndex:
+    return X.index_universe(_UNIVERSE)
+
+
+def _entry(nom: str, **kwargs: Any) -> S.ParsedEntry:
+    return S.ParsedEntry(company_name=nom, **kwargs)
+
+
+def test_un_nom_d_univers_vide_ne_devient_pas_une_cle_de_rapprochement():
+    index = _index()
+    assert "VIDE" in index.by_symbol
+    assert "" not in index.by_clean
+
+
+def test_le_ticker_publie_gagne_sur_le_nom_nettoye():
+    """Deux chemins vers le même symbole : on garde le plus fort."""
+    matches, counts = X.derive_matches(
+        "afsc", [_entry("Airbnb Inc.", ticker="ABNB")], _index()
+    )
+    assert [(m.symbol, m.method) for m in matches] == [("ABNB", X.METHOD_TICKER)]
+    assert counts[X.METHOD_TICKER] == 1
+
+
+def test_un_nom_nettoye_rapproche_TOUTES_les_lignes_de_la_societe():
+    """Une société multi-cotée a plusieurs lignes d'univers, et c'est correct."""
+    matches, _ = X.derive_matches("klp", [_entry("Enel S.p.A.")], _index())
+    assert sorted(m.symbol for m in matches) == ["ENEL.MI", "ENL.DE"]
+    assert all(m.fan_out == 2 for m in matches)
+    # L'éventail est SERVI plutôt que refusé : les quatre noms de liste qui
+    # dépassent 25 lignes d'univers sont Alphabet, Berkshire, Volkswagen et
+    # POSCO, c'est-à-dire de vraies sociétés multi-cotées.
+    assert all(m.as_row()["notes"] == "éventail 2" for m in matches)
+
+
+def test_ENEL_LLC_ne_rapproche_RIEN_sur_une_liste_de_sanctions():
+    """LE faux positif qui a imposé la politique par source.
+
+    « ENEL LLC » (russe, sanctionnée) se nettoie en « enel » et rapprochait
+    Enel SpA, l'électricien italien, sur 11 lignes de l'univers réel.
+    """
+    matches, counts = X.derive_matches("uk_fcdo", [_entry("ENEL LLC")], _index())
+    assert matches == []
+    assert counts["ecartes_par_la_politique_name_clean"] == 2
+    assert counts["noms_sans_rapprochement"] == 1
+
+
+def test_le_nom_EXACT_reste_autorise_sur_une_liste_de_sanctions():
+    """Mesuré bon : Severstal, Rosneft, VTB, Tatneft sont réellement cotés."""
+    matches, counts = X.derive_matches("uk_fcdo", [_entry("PJSC Severstal")], _index())
+    assert [(m.symbol, m.method) for m in matches] == [("SVST.IL", X.METHOD_NAME)]
+    assert counts[X.METHOD_NAME] == 1
+
+
+def test_une_source_hors_registre_n_ecrit_AUCUN_rapprochement():
+    """Un parseur neuf ne rapproche rien avant que sa politique soit décidée."""
+    matches, _ = X.derive_matches("source_inventee", [_entry("Boeing Co")], _index())
+    assert matches == []
+
+
+def test_un_nom_sans_rapprochement_n_est_pas_une_erreur():
+    """L'essentiel des listes porte des sociétés NON COTÉES."""
+    matches, counts = X.derive_matches(
+        "ohchr", [_entry("A. Barkan and Partners Ltd.")], _index()
+    )
+    assert matches == []
+    assert counts["noms_sans_rapprochement"] == 1
+
+
+# ---------------------------------------------------------------------------
+# Payloads
+# ---------------------------------------------------------------------------
+
+
+def test_un_verdict_non_exclu_dit_sur_combien_de_sources_il_s_appuie():
+    """`excluded: false` ne se lit jamais seul."""
+    payload = X.build_check_payload(
+        ["ABNB"], {}, as_of=date(2026, 11, 1), sources_ready=["afsc", "klp"]
+    )
+    assert payload["symbols"][0]["excluded"] is False
+    assert payload["coverage"]["sources_checked"] == ["afsc", "klp"]
+    assert payload["coverage"]["verdict_is_complete"] is False
+    assert len(payload["coverage"]["sources_missing"]) == 5
+
+
+def test_un_verdict_complet_le_dit_aussi():
+    payload = X.build_check_payload(["ABNB"], {}, sources_ready=list(S.SOURCE_KEYS))
+    assert payload["coverage"]["verdict_is_complete"] is True
+    assert payload["coverage"]["sources_missing"] == []
+
+
+def test_le_payload_dit_qu_aucun_verdict_charia_n_est_rendu_ici():
+    payload = X.build_check_payload(["ABNB"], {})
+    assert payload["convention"]["no_llm_judgement"] is True
+    assert "Musaffa" in payload["convention"]["halal_verdict"]
+
+
+def test_l_age_n_est_calcule_que_sur_la_date_de_la_LISTE():
+    """Quatre sources sur sept ne datent pas leur fichier : leur âge est `null`."""
+    payload = X.build_sources_payload(
+        [
+            {"source": "un_sc", "last_list_date": "2026-10-25", "last_outcome": "written"},
+            {"source": "afsc", "last_list_date": None, "last_outcome": "unchanged"},
+        ],
+        today=date(2026, 11, 1),
+    )
+    par_source = {s["source"]: s for s in payload["sources"]}
+    assert par_source["un_sc"]["list_age_days"] == 7
+    assert par_source["afsc"]["list_date"] is None
+    assert par_source["afsc"]["list_age_days"] is None
+    assert par_source["afsc"]["dates_its_file"] is True  # l'en-tête existe, la date est figée
+
+
+def test_les_sources_ecartees_sont_SERVIES_avec_leur_motif():
+    payload = X.build_sources_payload([])
+    refusees = {r["source"] for r in payload["refused"]}
+    assert {"dbio", "nbim", "nz_super_fund", "gleif_isin_lei"} <= refusees
+
+
+def test_la_fenetre_des_entrees_dit_ce_qu_elle_cache():
+    payload = X.build_entries_payload([{"company_name": f"S{i}"} for i in range(10)], limit=3)
+    assert payload["window"] == {
+        "limit": 3,
+        "rows_served": 3,
+        "rows_available": 10,
+        "truncated": True,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Ingestion — moteur SQLite réel et client HTTP double
+# ---------------------------------------------------------------------------
+
+
+class FakeResponse:
+    def __init__(self, content: bytes, *, status: int = 200, headers: dict | None = None):
+        self.content = content
+        self.status_code = status
+        self.headers = headers or {}
+        self.text = content.decode("utf-8", "replace")
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+class FakeClient:
+    """Sert des octets par URL, et compte les appels."""
+
+    def __init__(self, routes: dict[str, Any]):
+        self.routes = routes
+        self.calls: list[str] = []
+
+    async def get(self, url: str, **kwargs: Any) -> FakeResponse:
+        self.calls.append(url)
+        value = self.routes.get(url)
+        if value is None:
+            raise RuntimeError(f"URL non servie : {url}")
+        if isinstance(value, Exception):
+            raise value
+        return value
+
+
+def _engine():
+    engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+    return engine, async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+
+
+async def _seed_universe(factory: Any) -> None:
+    async with factory() as session:
+        for row in _UNIVERSE:
+            session.add(
+                Universe(
+                    symbol=row["symbol"],
+                    name=row["name"],
+                    snapshot_date=date(2026, 10, 11),
+                    snapshot_date_source="test",
+                )
+            )
+        await session.commit()
+
+
+def _un_sc_xml(nom: str = "AL RASHID TRUST", jour: str = "2026-10-31") -> bytes:
+    return (
+        f'<CONSOLIDATED_LIST dateGenerated="{jour}T23:00:00.000Z">'
+        "<INDIVIDUALS/>"
+        f"<ENTITIES><ENTITY><FIRST_NAME>{nom}</FIRST_NAME>"
+        "<UN_LIST_TYPE>Al-Qaida</UN_LIST_TYPE></ENTITY></ENTITIES>"
+        "</CONSOLIDATED_LIST>"
+    ).encode()
+
+
+def _service(routes: dict[str, Any], factory: Any) -> tuple[ExclusionIngestService, FakeClient]:
+    client = FakeClient(routes)
+    return ExclusionIngestService(factory, client), client
+
+
+async def _ingest(factory: Any, routes: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+    service, _ = _service(routes, factory)
+    return await service.refresh(["un_sc"], **kwargs)
+
+
+def test_une_liste_est_ecrite_avec_sa_date_son_instantane_et_son_URL_de_preuve():
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        rapport = await _ingest(
+            factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1)
+        )
+        assert rapport["sources"]["un_sc"]["outcome"] == OUTCOME_WRITTEN
+        async with factory() as session:
+            rows = (await session.execute(__import__("sqlalchemy").select(ExclusionEntry))).scalars().all()
+            assert len(rows) == 1
+            entry = rows[0]
+            assert entry.snapshot_date == date(2026, 11, 1)
+            assert entry.list_date == date(2026, 10, 31)
+            assert entry.evidence_url == url
+            assert entry.name_clean == "al rashid trust"
+            state = (
+                await session.execute(__import__("sqlalchemy").select(ExclusionSourceState))
+            ).scalars().all()[0]
+            assert state.last_outcome == OUTCOME_WRITTEN
+            assert state.last_checked_on == date(2026, 11, 1)
+            assert state.last_rows == 1
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_un_fichier_INCHANGE_n_ecrit_aucun_instantane_mais_met_l_etat_a_jour():
+    """L'empreinte remplace une décision d'âge : 1,8 million de lignes par an."""
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        routes = {url: FakeResponse(_un_sc_xml())}
+        await _ingest(factory, routes, today=date(2026, 11, 1))
+        rapport = await _ingest(factory, routes, today=date(2026, 11, 8))
+        assert rapport["sources"]["un_sc"]["outcome"] == OUTCOME_UNCHANGED
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            jours = (
+                await session.execute(sa.select(ExclusionEntry.snapshot_date).distinct())
+            ).scalars().all()
+            assert jours == [date(2026, 11, 1)]
+            state = (await session.execute(sa.select(ExclusionSourceState))).scalars().all()[0]
+            # On a REGARDÉ le 8, même si on n'a rien écrit : c'est cette date
+            # que lit le seuil d'âge de `/health`.
+            assert state.last_checked_on == date(2026, 11, 8)
+            assert state.last_written_snapshot_date == date(2026, 11, 1)
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_une_source_MUETTE_garde_sa_derniere_liste_et_le_dit():
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        await _ingest(factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1))
+        rapport = await _ingest(
+            factory, {url: RuntimeError("timeout")}, today=date(2026, 11, 8)
+        )
+        assert rapport["sources"]["un_sc"]["outcome"] == OUTCOME_UNREACHABLE
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionEntry))).scalars().all()
+            assert len(rows) == 1  # la liste précédente est INTACTE
+            state = (await session.execute(sa.select(ExclusionSourceState))).scalars().all()[0]
+            assert state.last_outcome == OUTCOME_UNREACHABLE
+            assert "timeout" in (state.last_error or "")
+            # On n'a PAS pu regarder : la date de vérification ne bouge pas,
+            # donc le seuil d'âge finira par crier. C'est le but.
+            assert state.last_checked_on == date(2026, 11, 1)
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_un_fichier_qui_a_change_de_FORME_est_refuse_et_ne_vide_rien():
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        await _ingest(factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1))
+        rapport = await _ingest(
+            factory,
+            {url: FakeResponse(b"<CONSOLIDATED_LIST><ENTITIES/></CONSOLIDATED_LIST>")},
+            today=date(2026, 11, 8),
+        )
+        assert rapport["sources"]["un_sc"]["outcome"] == OUTCOME_REFUSED
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            assert len((await session.execute(sa.select(ExclusionEntry))).scalars().all()) == 1
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_une_relance_le_MEME_jour_ne_cree_pas_de_doublon():
+    """Idempotence portée par la contrainte d'unicité, pas par une décision."""
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        await _ingest(factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1))
+        # Fichier différent (donc empreinte différente) mais même société :
+        # la ligne existe déjà pour ce jour, elle n'est pas réécrite.
+        await _ingest(
+            factory,
+            {url: FakeResponse(_un_sc_xml(jour="2026-11-01"))},
+            today=date(2026, 11, 1),
+        )
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionEntry))).scalars().all()
+            assert len(rows) == 1
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_un_rapprochement_VALIDE_A_LA_MAIN_n_est_jamais_reecrit():
+    """La seule information de cette table qu'aucune exécution ne reproduit."""
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        valide = datetime(2026, 10, 1, tzinfo=timezone.utc)
+        async with factory() as session:
+            session.add(
+                ExclusionMatch(
+                    source="un_sc",
+                    name_clean="al rashid trust",
+                    company_name="AL RASHID TRUST",
+                    symbol="ABNB",
+                    method=X.METHOD_HUMAN,
+                    score=93.0,
+                    validated_at=valide,
+                    notes="validé par Daoudi",
+                )
+            )
+            await session.commit()
+        url = S.BY_KEY["un_sc"].url
+        await _ingest(factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1))
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionMatch))).scalars().all()
+            assert len(rows) == 1
+            assert rows[0].method == X.METHOD_HUMAN
+            assert rows[0].score == 93.0
+            assert rows[0].notes == "validé par Daoudi"
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_un_dry_run_n_ecrit_rien_du_tout():
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        rapport = await _ingest(
+            factory, {url: FakeResponse(_un_sc_xml())}, today=date(2026, 11, 1), dry_run=True
+        )
+        assert rapport["sources"]["un_sc"]["outcome"] == "dry_run"
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            assert (await session.execute(sa.select(ExclusionEntry))).scalars().all() == []
+            assert (await session.execute(sa.select(ExclusionSourceState))).scalars().all() == []
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_le_lien_KLP_est_DECOUVERT_dans_la_page_a_chaque_execution():
+    """Son URL porte une empreinte : la coder en dur gèlerait la liste."""
+    from tests.test_exclusion_sources import _xlsx
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        page = S.BY_KEY["klp"].page
+        fichier = (
+            "https://www.klp.no/_/attachment/inline/uuid:sha/"
+            "KLP%20List%20per%20October%202026.xlsx"
+        )
+        html = f'<a href="{fichier}">KLP-list</a>'.encode()
+        classeur = _xlsx(
+            [
+                [
+                    "Excluded companies",
+                    "Re-included companies",
+                    "Exclusion criteria",
+                    "Comments",
+                    "Excluded",
+                    "Exclusion revoked",
+                ],
+                ["Boeing Co", None, "Controversial weapons", "", "2015", None],
+            ]
+        )
+        service, client = _service(
+            {page: FakeResponse(html), fichier: FakeResponse(classeur)}, factory
+        )
+        rapport = await service.refresh(["klp"], today=date(2026, 11, 1))
+        assert client.calls == [page, fichier]
+        ligne = rapport["sources"]["klp"]
+        assert ligne["outcome"] == OUTCOME_WRITTEN
+        # La date de la liste vient du NOM du fichier, seule date publiée.
+        assert ligne["list_date"] == "2026-10-01"
+        import sqlalchemy as sa
+
+        async with factory() as session:
+            match = (await session.execute(sa.select(ExclusionMatch))).scalars().all()
+            assert [(m.symbol, m.method) for m in match] == [("BA", X.METHOD_NAME)]
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+# ---------------------------------------------------------------------------
+# Les routes, et l'ABSENCE d'écriture
+# ---------------------------------------------------------------------------
+
+
+def test_aucune_route_d_exclusion_n_accepte_autre_chose_qu_un_GET():
+    """C'est l'absence qui est la garantie, comme pour le lot 1."""
+    from app.routes.exclusions import router
+
+    for route in router.routes:
+        assert set(getattr(route, "methods", set())) <= {"GET", "HEAD"}, route.path
+
+
+def test_les_trois_outils_MCP_du_lot_sont_en_LECTURE_et_rien_d_autre():
+    import asyncio as aio
+
+    from app.mcp_server import build_server
+
+    noms = [t.name for t in aio.run(build_server().list_tools())]
+    exclusions = sorted(n for n in noms if n.startswith("exclusions"))
+    assert exclusions == ["exclusions_check", "exclusions_list", "exclusions_sources"]
+    interdits = ("write", "set_", "record", "delete", "update", "upsert", "validate")
+    assert not [n for n in noms if any(mot in n for mot in interdits)]
+
+
+def test_la_route_check_degrade_en_200_sans_base(monkeypatch):
+    """Un agent doit lire un refus explicite, jamais un silence."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from app.db import database as db_module
+    from app.routes.exclusions import router
+
+    monkeypatch.setattr(db_module, "AsyncSessionLocal", None)
+    app = FastAPI()
+    app.include_router(router)
+    with TestClient(app) as client:
+        response = client.get("/api/v1/exclusions/check", params={"symbols": "ABNB"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["source"] == "none"
+    assert body["data"]["unavailable_reason"] == "store_unreachable"
+    assert body["family"] == "exclusions"
+
+
+def _app_on(factory: Any, monkeypatch) -> Any:
+    """Une app minimale dont les routes lisent le moteur SQLite du test."""
+    from fastapi import FastAPI
+
+    from app.db import database as db_module
+    from app.routes.exclusions import router
+
+    monkeypatch.setattr(db_module, "AsyncSessionLocal", factory)
+    app = FastAPI()
+    app.include_router(router)
+    return app
+
+
+def _seeded(monkeypatch):
+    """Deux listes écrites, pour interroger les routes comme un agent le ferait."""
+    import sqlalchemy as sa
+
+    engine, factory = _engine()
+
+    async def prepare():
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_universe(factory)
+        url = S.BY_KEY["un_sc"].url
+        klp_page = S.BY_KEY["klp"].page
+        from tests.test_exclusion_sources import _xlsx
+
+        fichier = "https://www.klp.no/_/x/KLP%20List%20per%20October%202026.xlsx"
+        classeur = _xlsx(
+            [
+                [
+                    "Excluded companies",
+                    "Re-included companies",
+                    "Exclusion criteria",
+                    "Comments",
+                    "Excluded",
+                    "Exclusion revoked",
+                ],
+                ["Boeing Co", None, "Controversial weapons", "", "2015", None],
+                ["Philip Morris International Inc.", None, "Tobacco production", "", "2010", None],
+            ]
+        )
+        service, _ = _service(
+            {
+                url: FakeResponse(_un_sc_xml()),
+                klp_page: FakeResponse(f'<a href="{fichier}">x</a>'.encode()),
+                fichier: FakeResponse(classeur),
+            },
+            factory,
+        )
+        await service.refresh(["un_sc", "klp"], today=date(2026, 11, 1))
+
+    asyncio.run(prepare())
+    return engine, factory
+
+
+def test_la_route_check_sert_la_PREUVE_et_dit_sur_quoi_le_verdict_porte(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    engine, factory = _seeded(monkeypatch)
+    app = _app_on(factory, monkeypatch)
+    with TestClient(app) as client:
+        body = client.get(
+            "/api/v1/exclusions/check", params={"symbols": "BA,ABNB"}
+        ).json()
+    data = body["data"]
+    par_symbole = {s["symbol"]: s for s in data["symbols"]}
+
+    boeing = par_symbole["BA"]
+    assert boeing["excluded"] is True
+    assert boeing["sources_hit"] == ["klp"]
+    preuve = boeing["memberships"][0]
+    assert preuve["reason"] == "Controversial weapons"
+    assert preuve["match_method"] == X.METHOD_NAME
+    assert preuve["list_date"] == "2026-10-01"
+    assert preuve["evidence_url"].endswith(".xlsx")
+
+    # Airbnb n'est sur aucune des deux listes chargées, et le payload dit que
+    # le verdict ne porte que sur deux sources des sept.
+    assert par_symbole["ABNB"]["excluded"] is False
+    assert data["coverage"]["sources_checked"] == ["klp", "un_sc"]
+    assert data["coverage"]["verdict_is_complete"] is False
+    asyncio.run(engine.dispose())
+
+
+def test_la_route_sources_sert_les_deux_dates_et_les_sources_ecartees(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    engine, factory = _seeded(monkeypatch)
+    app = _app_on(factory, monkeypatch)
+    with TestClient(app) as client:
+        data = client.get("/api/v1/exclusions/sources").json()["data"]
+    par_source = {s["source"]: s for s in data["sources"]}
+    assert len(data["sources"]) == 7
+    assert par_source["klp"]["rows"] == 2
+    assert par_source["klp"]["list_date"] == "2026-10-01"
+    assert par_source["klp"]["snapshot_date"] == "2026-11-01"
+    assert par_source["klp"]["last_outcome"] == OUTCOME_WRITTEN
+    # Une source jamais ingérée n'invente rien.
+    assert par_source["afsc"]["last_outcome"] is None
+    assert par_source["afsc"]["rows"] is None
+    assert {r["source"] for r in data["refused"]} >= {"dbio", "nbim"}
+    asyncio.run(engine.dispose())
+
+
+def test_la_route_liste_fenetre_et_filtre_sur_l_instantane_courant(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    engine, factory = _seeded(monkeypatch)
+    app = _app_on(factory, monkeypatch)
+    with TestClient(app) as client:
+        tout = client.get("/api/v1/exclusions").json()["data"]
+        une = client.get("/api/v1/exclusions", params={"source": "klp", "limit": 1}).json()["data"]
+        cherche = client.get("/api/v1/exclusions", params={"q": "boeing"}).json()["data"]
+    assert tout["window"]["rows_available"] == 3  # 2 KLP + 1 ONU
+    assert une["window"] == {
+        "limit": 1,
+        "rows_served": 1,
+        "rows_available": 2,
+        "truncated": True,
+    }
+    assert [e["company_name"] for e in cherche["entries"]] == ["Boeing Co"]
+    asyncio.run(engine.dispose())

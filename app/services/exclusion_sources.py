@@ -48,6 +48,15 @@ class Source:
     dates_its_file: bool
     licence: str
     note: str
+    # LES MÉTHODES DE RAPPROCHEMENT QUE CETTE SOURCE AUTORISE, et ce n'est pas
+    # une préférence : c'est mesuré, source par source. `name_clean` retire la
+    # forme juridique, ce qui est JUSTE sur une liste de sociétés (« Airbnb
+    # Inc. » / « Airbnb, Inc. ») et FAUX sur une liste de sanctions, où la forme
+    # juridique est précisément ce qui distingue deux entités : « ENEL LLC »
+    # (russe, sanctionnée) se nettoie en « enel » et rapproche **Enel SpA**,
+    # l'électricien italien, sur 11 lignes. Mesuré aussi : « ADF » (groupe armé)
+    # → ADF Group Inc., « AVAX » → Avax S.A., « AMANA » → amana inc.
+    allowed_methods: tuple[str, ...] = ("ticker_exact", "name_exact", "name_clean")
     # Nombre de lignes mesuré en Phase 0, servi à côté du compte réel : un
     # écart massif est le signe le plus simple d'un parseur qui a dérivé.
     rows_measured: int | None = None
@@ -124,6 +133,8 @@ SOURCES: tuple[Source, ...] = (
             "seul programme retenu du fichier consolidé : CMIC-EO13959. 68 "
             "lignes, dont 53 portent un ISIN dans leur champ de remarques."
         ),
+        # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
+        allowed_methods=("ticker_exact", "name_exact"),
         rows_measured=68,
     ),
     Source(
@@ -135,6 +146,8 @@ SOURCES: tuple[Source, ...] = (
         dates_its_file=True,
         licence="document officiel ONU, citation libre",
         note="entités seulement ; 0,00 % de rapprochement exact mesuré.",
+        # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
+        allowed_methods=("ticker_exact", "name_exact"),
         rows_measured=274,
     ),
     Source(
@@ -152,6 +165,8 @@ SOURCES: tuple[Source, ...] = (
             "25,9 Mo pour 5 noms rapprochés exactement. Le jeton de l'URL n'est "
             "pas un secret (il décode `token-2017`) mais il peut être révoqué."
         ),
+        # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
+        allowed_methods=("ticker_exact", "name_exact"),
         rows_measured=1779,
     ),
     Source(
@@ -166,6 +181,8 @@ SOURCES: tuple[Source, ...] = (
             "22,1 Mo pour 9 noms rapprochés exactement. L'adresse stable du "
             "service FCDO, jamais la pièce jointe gov.uk, qui change d'URL."
         ),
+        # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
+        allowed_methods=("ticker_exact", "name_exact"),
         rows_measured=2350,
     ),
 )
@@ -201,8 +218,14 @@ REFUSED_SOURCES: dict[str, str] = {
         "peut pas servir le rapprochement par nom qu'on lui confiait, et "
         "`universe` n'a aucune colonne où poser l'ISIN qu'il résoudrait."
     ),
-    "opensanctions": "vitrine d'une licence payante.",
-    "ofsi_csv": "figé au 03/06/2026.",
+    "opensanctions": (
+        "vitrine commerciale d'une licence payante : le jeu librement accessible "
+        "n'est pas celui que la page annonce."
+    ),
+    "ofsi_csv": (
+        "l'ancien CSV du Trésor britannique est FIGÉ au 03/06/2026 ; la liste "
+        "vivante est le XML du FCDO, qui est ingéré."
+    ),
 }
 
 

@@ -48,7 +48,7 @@ from app.services.exclusion_sources import (
     discover_klp_file,
     klp_list_date,
 )
-from app.services.exclusions import derive_matches, index_universe
+from app.services.exclusions import METHOD_RANK, derive_matches, index_universe
 
 logger = logging.getLogger(__name__)
 
@@ -137,8 +137,12 @@ class ExclusionIngestService:
         return result.scalar_one_or_none()
 
     async def _universe_index(self, session: AsyncSession):
-        rows = await session.execute(select(Universe.symbol, Universe.name))
-        return index_universe({"symbol": r[0], "name": r[1]} for r in rows.all())
+        rows = await session.execute(
+            select(Universe.symbol, Universe.name, Universe.isin)
+        )
+        return index_universe(
+            {"symbol": r[0], "name": r[1], "isin": r[2]} for r in rows.all()
+        )
 
     # ------------------------------------------------------------------ write
 
@@ -199,26 +203,55 @@ class ExclusionIngestService:
     async def _write_matches(
         self, session: AsyncSession, key: str, matches: Sequence[Any]
     ) -> dict[str, int]:
-        """Insère les rapprochements manquants. Ne touche JAMAIS un lien validé.
+        """Insère les rapprochements manquants, SURCLASSE les plus faibles.
 
-        Un `validated_at` non nul marque un arbitrage humain : le recalculer ou
-        l'écraser ferait perdre la seule information de cette table qu'aucune
-        exécution ne peut reproduire.
+        Ne touche JAMAIS un lien validé : un `validated_at` non nul marque un
+        arbitrage humain, et le recalculer ferait perdre la seule information
+        de cette table qu'aucune exécution ne peut reproduire.
+
+        **LE SURCLASSEMENT EST LA MOITIÉ QUI MANQUAIT, et c'est le lot 2 bis
+        qui l'a montrée.** La version qui n'insérait que l'absent était juste
+        tant que les méthodes arrivaient toutes ensemble. Mesuré à l'arrivée
+        d'`isin_exact` sur la base locale : 228 couples neufs entraient bien,
+        mais **1 231 couples déjà écrits gardaient une méthode plus faible**
+        (1 122 un nom, 109 un ticker) alors que l'ISIN les résolvait — Ashot
+        Ashkelon se servait en « nom nettoyé » quand son ISIN désigne
+        l'instrument. `match_method` est documenté comme une HIÉRARCHIE et sert
+        à pondérer un rapprochement : le laisser sous-évalué fait écarter une
+        certitude, exactement le symétrique du faux rapprochement que la
+        politique par source refuse.
+
+        Un surclassement ne va que dans un sens, du plus faible vers le plus
+        fort (`METHOD_RANK`). Jamais l'inverse : une règle qui s'affaiblirait
+        ferait perdre une force déjà acquise sans que rien ne le dise.
         """
         existants = await session.execute(
-            select(ExclusionMatch.name_clean, ExclusionMatch.symbol).where(
-                ExclusionMatch.source == key
-            )
+            select(ExclusionMatch).where(ExclusionMatch.source == key)
         )
-        deja = {(row[0], row[1]) for row in existants.all()}
+        deja = {(row.name_clean, row.symbol): row for row in existants.scalars().all()}
         ecrits = 0
+        surclasses = 0
         for match in matches:
-            if (match.name_clean, match.symbol) in deja:
+            ancien = deja.get((match.name_clean, match.symbol))
+            if ancien is None:
+                session.add(ExclusionMatch(**match.as_row()))
+                ecrits += 1
+                continue
+            if ancien.validated_at is not None:
+                continue
+            rang_ancien = METHOD_RANK.get(ancien.method, len(METHOD_RANK))
+            if METHOD_RANK.get(match.method, len(METHOD_RANK)) >= rang_ancien:
                 continue
             row = match.as_row()
-            session.add(ExclusionMatch(**row))
-            ecrits += 1
-        return {"rapprochements_ecrits": ecrits, "rapprochements_deja_la": len(deja)}
+            ancien.method = row["method"]
+            ancien.score = row["score"]
+            ancien.notes = row["notes"]
+            surclasses += 1
+        return {
+            "rapprochements_ecrits": ecrits,
+            "rapprochements_surclasses": surclasses,
+            "rapprochements_deja_la": len(deja),
+        }
 
     async def _save_state(
         self, session: AsyncSession, key: str, values: Mapping[str, Any]

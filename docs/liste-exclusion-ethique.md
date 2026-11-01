@@ -136,6 +136,76 @@ La variante « article retiré après la boucle » a été écrite, mesurée à 
 jetée. La bonne version vaut **+8 noms rapprochés** (KLP 419 → 427), zéro
 nouvelle clé au-dessus de 25 lignes, zéro clé vide.
 
+## 3 ter. `isin_exact` — la quatrième méthode, et une colonne qui n'existait pas
+
+**La Phase 0 commune avait écrit « rapprochement par ISIN NUL par
+construction », et la moitié de sa phrase était fausse.** Vraie de la TABLE :
+`universe` ne portait aucun identifiant d'instrument. Fausse de la SOURCE : les
+88 CSV de FinanceDatabase que `scripts/refresh_universe.py` télécharge **déjà**
+portent `isin`, `cusip` et trois FIGI, que l'ingestion lisait et jetait. Le
+rapprochement par ISIN ne coûtait ni appel réseau ni fournisseur payant — il
+coûtait une colonne (`docs/phase0/universe-isin.md`, 2026-11-01).
+
+Ce qu'elle change, mesuré sur le pivot du lot et sur les listes réelles :
+
+| | mesure |
+|---|---:|
+| AFSC rapproché par **ticker** | 144 / 255 — **56,47 %** |
+| AFSC rapproché par **ISIN** | 248 / 255 — **97,25 %** |
+| sociétés que **seul l'ISIN** atteint | **108** |
+| couples de rapprochement neufs | **+228** (3 927 → 4 155) |
+| couples surclassés (1 122 un nom, 109 un ticker) | **1 231** |
+
+**`isin_exact` passe DEVANT `ticker_exact`, et c'est le seul rang qui ne se
+discute pas.** Un ticker est unique par place et réemployé d'une place à
+l'autre — « ADF » désigne un groupe armé sur une liste de sanctions et ADF
+Group Inc. à Toronto ; un ISIN désigne un instrument. C'est aussi pourquoi la
+méthode est **autorisée sur les sept sources, y compris les quatre où
+`name_clean` est refusé** (§3) : le défaut de `name_clean` est de rapprocher
+des NOMS, donc deux entités que leur forme juridique distingue, et un
+identifiant d'instrument ne peut pas faire cette erreur. OFAC NS-CMIC en est la
+démonstration : `name_clean` y est refusé, la source ne publie aucun ticker, et
+l'ISIN de ses remarques rapproche **20 sociétés qu'aucun nom n'atteignait**.
+
+**La garde : la clé de contrôle est vérifiée des deux côtés, et elle ne retire
+rien.** 95 192 ISIN amont et 307 ISIN de liste passent tous la forme ISO 6166
+et le Luhn. La garde existe pour le jour où une source servira « N/A » ou un
+code tronqué : partagée par les deux côtés, une valeur bidon deviendrait une
+clé de jointure et rapprocherait tout d'un coup. `app/utils/isin.py` est
+réutilisé, jamais recopié.
+
+**Le surclassement est la moitié qui manquait, et le lot 2 bis l'a trouvée en
+se vérifiant.** `_write_matches` n'insérait que les couples ABSENTS : les 228
+neufs entraient bien, mais 1 231 couples déjà écrits gardaient une méthode plus
+faible — 1 122 un nom, 109 un ticker — alors que l'ISIN les résolvait. `match_method` est
+servi comme une HIÉRARCHIE et sert à pondérer un rapprochement : une certitude
+servie en « nom nettoyé » se fait écarter aussi sûrement qu'un faux
+rapprochement. Le surclassement ne va donc que du faible vers le fort, ne
+touche **jamais** un `validated_at`, et un second recalcul rend 0 écrit, 0
+surclassé.
+
+**Le prix, nommé : deux `ALTER TABLE` à la main et un ordre à respecter.**
+`universe` est peuplée et le dépôt n'a pas Alembic, donc `create_all` n'ajoutera
+jamais la colonne. `scripts/refresh_universe.py` **refuse d'écrire** tant
+qu'elle manque et rend le DDL exact (code 2) ; la colonne est aussi exigée dans
+chaque CSV amont (`EXPECTED_COLUMNS`), parce qu'un amont qui cesserait de la
+servir ferait disparaître 1 459 rapprochements **sans aucune erreur**. En
+production, dans cet ordre :
+
+```sql
+ALTER TABLE universe ADD COLUMN isin varchar;   -- pas d'index : cf. la mesure
+```
+```bash
+python -m scripts.refresh_universe              # remplit 94 772 lignes sur 127 143
+python -m scripts.refresh_exclusions --rematch  # propage, sans rien télécharger
+```
+
+Tant que les trois n'ont pas tourné, `isin_exact` ne produit **rien** et les
+rapprochements par nom continuent de servir : la dégradation est honnête, elle
+ne fabrique aucun lien. La marge est connue — le cron `universe` est
+`0 1 1 1,4,7,10 *`, donc la prochaine exécution automatique est le
+**2027-01-01 01:00 UTC**.
+
 ## 4. Deux régimes de date, et un seuil d'âge qui ne porte pas sur la donnée
 
 `list_date` est la date que la **source** publie ; `snapshot_date` est le jour

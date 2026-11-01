@@ -5,12 +5,29 @@ index d'univers et des lignes de liste, et rend des rapprochements. C'est ce qui
 permet de le tester sans Postgres, et c'est la même séparation que
 `portfolio_engine` / `portfolio_service`.
 
-TROIS MÉTHODES DÉTERMINISTES, et une quatrième qui n'est pas ici. `ticker_exact`,
-`name_exact` et `name_clean` se recalculent à l'identique à chaque exécution ;
-`approx_human` demande un humain et vit donc dans un script local, jamais dans
-un job. La raison est mesurée : `WRatio` rend 184 candidats de bruit contre 26
-pour `token_sort_ratio` sur 200 noms, et « Agrifood Marketing Ltd. » y est
-rapproché de « d m ».
+QUATRE MÉTHODES DÉTERMINISTES, et une cinquième qui n'est pas ici.
+`isin_exact`, `ticker_exact`, `name_exact` et `name_clean` se recalculent à
+l'identique à chaque exécution ; `approx_human` demande un humain et vit donc
+dans un script local, jamais dans un job. La raison est mesurée : `WRatio` rend
+184 candidats de bruit contre 26 pour `token_sort_ratio` sur 200 noms, et
+« Agrifood Marketing Ltd. » y est rapproché de « d m ».
+
+**`isin_exact` est arrivée APRÈS les trois autres, et c'est une colonne qui
+l'a rendue possible.** La Phase 0 commune avait conclu « rapprochement par ISIN
+nul par construction » : vrai de la TABLE `universe`, qui ne portait aucun
+identifiant d'instrument, faux de la SOURCE — les 88 CSV que
+`scripts/refresh_universe.py` télécharge déjà portent un `isin` que l'ingestion
+jetait (`docs/phase0/universe-isin.md`, 2026-11-01). Mesuré sur le pivot du
+lot : AFSC se rapproche à **56,47 % par ticker contre 97,25 % par ISIN**, et
+**108 sociétés** ne sont atteintes que par lui — des cotations hors US dont
+AFSC publie le symbole local sans suffixe de place.
+
+**Elle est en tête du classement, et c'est le seul rang qui ne se discute
+pas.** Un ISIN désigne un instrument, pas un nom : il ne peut pas confondre
+deux sociétés qui se ressemblent, ce qui est exactement le défaut mesuré de
+`name_clean` sur les listes de sanctions (« ENEL LLC » → Enel SpA). C'est
+pourquoi `isin_exact` est autorisée sur **les sept** sources, y compris les
+quatre où `name_clean` est refusée.
 
 **LA GARDE QUE CE MODULE N'A PAS, ET POURQUOI.** On a mesuré l'éventail de
 chaque nom nettoyé sur les 127 143 lignes d'univers : 48 793 noms ne touchent
@@ -34,9 +51,11 @@ from datetime import date
 from typing import Any, Iterable, Mapping, Sequence
 
 from app.services.exclusion_sources import BY_KEY, REFUSED_SOURCES, SOURCE_KEYS, clean_name
+from app.utils.isin import is_valid_isin
 
 FAMILY = "exclusions"
 
+METHOD_ISIN = "isin_exact"
 METHOD_TICKER = "ticker_exact"
 METHOD_NAME = "name_exact"
 METHOD_CLEAN = "name_clean"
@@ -45,16 +64,56 @@ METHOD_HUMAN = "approx_human"
 # Du plus fort au plus faible. Un symbole atteint par deux chemins garde le
 # plus fort : servir `name_clean` là où le ticker publié coïncide déjà ferait
 # passer une certitude pour une déduction.
-METHOD_RANK = {METHOD_TICKER: 0, METHOD_NAME: 1, METHOD_CLEAN: 2, METHOD_HUMAN: 3}
+#
+# `isin_exact` passe DEVANT `ticker_exact`, et ce n'est pas un classement de
+# confort : un ticker est unique par place et réemployé d'une place à l'autre
+# (« ADF » désigne un groupe armé sur une liste de sanctions et ADF Group Inc.
+# à Toronto), un ISIN est unique par instrument. Mesuré sur l'instantané du
+# lot 2 : 1 231 couples sont surclassés — 1 122 qui reposaient sur un nom,
+# 109 sur un ticker — et le reclassement se VOIT dans `match_method` plutôt
+# que de se deviner.
+METHOD_RANK = {
+    METHOD_ISIN: 0,
+    METHOD_TICKER: 1,
+    METHOD_NAME: 2,
+    METHOD_CLEAN: 3,
+    METHOD_HUMAN: 4,
+}
+
+
+def normalise_isin(value: Any) -> str | None:
+    """Un ISIN prêt à servir de clé de jointure, ou `None`.
+
+    **La clé de contrôle est vérifiée des DEUX côtés, et le prix est mesuré à
+    zéro.** Sur les 95 192 ISIN servis par l'amont et les 307 portés par les
+    listes, **95 192 et 307** passent la forme ISO 6166 *et* le Luhn
+    (2026-11-01) : la garde ne retire rien aujourd'hui. Elle est là pour le
+    jour où une source servira « N/A », « - » ou un code tronqué — une valeur
+    bidon partagée par les deux côtés deviendrait sinon une clé de jointure,
+    et rapprocherait tout d'un coup.
+
+    `app/utils/isin.py` est réutilisé plutôt que recopié : deux vérifications
+    du même code divergeraient sur le sens de parcours du Luhn, piège que ce
+    module-là documente déjà.
+    """
+    code = str(value or "").strip().upper()
+    if not code or not is_valid_isin(code):
+        return None
+    return code
 
 
 @dataclass(frozen=True)
 class UniverseIndex:
-    """L'univers vu par le rapprochement : trois tables, aucune devinette."""
+    """L'univers vu par le rapprochement : quatre tables, aucune devinette."""
 
     by_symbol: Mapping[str, str]
     by_name: Mapping[str, tuple[str, ...]]
     by_clean: Mapping[str, tuple[str, ...]]
+    # UN ISIN ATTEINT PLUSIEURS SYMBOLES, et c'est correct : une société cotée
+    # sur six places a six lignes d'univers, toutes exclues si elle l'est.
+    # Mesuré : 52 534 ISIN distincts pour 94 772 lignes couvertes, et les
+    # 248 ISIN d'AFSC atteignent 1 418 lignes.
+    by_isin: Mapping[str, tuple[str, ...]]
 
     @property
     def rows(self) -> int:
@@ -73,12 +132,21 @@ def index_universe(rows: Iterable[Mapping[str, Any]]) -> UniverseIndex:
     by_symbol: dict[str, str] = {}
     by_name: dict[str, list[str]] = defaultdict(list)
     by_clean: dict[str, list[str]] = defaultdict(list)
+    by_isin: dict[str, list[str]] = defaultdict(list)
     for row in rows:
         symbol = (row.get("symbol") or "").strip()
         if not symbol:
             continue
         name = (row.get("name") or "").strip()
         by_symbol[symbol] = name
+        # L'ISIN est indexé AVANT la garde sur le nom : une ligne d'univers
+        # sans nom garde un ISIN parfaitement joignable, et la perdre serait
+        # exactement le trou que la garde ci-dessous cherche à éviter sur les
+        # noms. Mesuré : 25 % des lignes n'ont aucun ISIN en amont, elles ne
+        # sont simplement pas dans cette table.
+        code = normalise_isin(row.get("isin"))
+        if code:
+            by_isin[code].append(symbol)
         if not name:
             continue
         by_name[name.casefold()].append(symbol)
@@ -89,6 +157,7 @@ def index_universe(rows: Iterable[Mapping[str, Any]]) -> UniverseIndex:
         by_symbol=by_symbol,
         by_name={k: tuple(v) for k, v in by_name.items()},
         by_clean={k: tuple(v) for k, v in by_clean.items()},
+        by_isin={k: tuple(v) for k, v in by_isin.items()},
     )
 
 
@@ -121,7 +190,7 @@ def derive_matches(
     entries: Sequence[Any],
     index: UniverseIndex,
 ) -> tuple[list[DerivedMatch], dict[str, int]]:
-    """Rapproche une liste de l'univers par les trois méthodes déterministes.
+    """Rapproche une liste de l'univers par les quatre méthodes déterministes.
 
     Rend les rapprochements et un relevé par méthode. Un nom sans
     rapprochement n'est **pas** une erreur : la Phase 0 a mesuré que l'essentiel
@@ -131,7 +200,12 @@ def derive_matches(
     jointure.
     """
     found: dict[tuple[str, str], DerivedMatch] = {}
-    counts: dict[str, int] = {METHOD_TICKER: 0, METHOD_NAME: 0, METHOD_CLEAN: 0}
+    counts: dict[str, int] = {
+        METHOD_ISIN: 0,
+        METHOD_TICKER: 0,
+        METHOD_NAME: 0,
+        METHOD_CLEAN: 0,
+    }
     noms_sans_rapprochement = 0
     # LA POLITIQUE EST PORTÉE PAR LA SOURCE, et elle est mesurée. `name_clean`
     # est juste sur une liste de SOCIÉTÉS et faux sur une liste de SANCTIONS,
@@ -160,6 +234,18 @@ def derive_matches(
         lookup = clean_name(company)
         cleaned = (getattr(entry, "name_clean", None) or lookup).strip()
         hits: list[tuple[str, str, int]] = []
+
+        # L'ISIN D'ABORD, parce que c'est le seul identifiant d'INSTRUMENT des
+        # quatre. Deux sources sur sept en publient un : AFSC sur 100 % de ses
+        # lignes, OFAC NS-CMIC dans ses remarques sur 52 de ses 67. Les cinq
+        # autres n'en portent aucun — leur absence ici n'est pas un refus de
+        # politique, c'est l'absence de la donnée, et `derive_matches` ne
+        # compte donc rien pour elles.
+        code = normalise_isin(getattr(entry, "isin", None))
+        if code:
+            symbols_isin = index.by_isin.get(code, ())
+            for symbol in symbols_isin:
+                hits.append((symbol, METHOD_ISIN, len(symbols_isin)))
 
         ticker = (getattr(entry, "ticker", None) or "").strip()
         if ticker and ticker in index.by_symbol:
@@ -268,6 +354,9 @@ def build_check_payload(
             "d'exclusion",
             "`name_clean` rapproche des noms, pas des entités juridiques : un éventail "
             "élevé est servi dans `notes` pour qu'un rapprochement douteux se voie",
+            "`isin_exact` est la seule méthode qui désigne un instrument et non un nom, "
+            "mais deux sources sur sept publient un ISIN : ailleurs, la méthode la plus "
+            "forte disponible reste un nom",
             "les listes de sanctions (ONU, UE, Royaume-Uni) rapprochent moins de 0,4 % "
             "de leurs entités : leur silence ne dit rien d'un titre",
         ],

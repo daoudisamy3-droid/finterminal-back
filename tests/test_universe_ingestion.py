@@ -93,6 +93,68 @@ def test_valeurs_manquantes_deviennent_null_jamais_vide_ni_zero(frame):
             assert value != "", f"{row['symbol']}.{key} vaut la chaîne vide"
 
 
+def test_l_ISIN_de_l_amont_est_INGERE_et_c_est_tout_le_lot_2_bis(frame):
+    """La Phase 0 commune disait « un appel `/profile` par titre, FMP seul le sert ».
+
+    Mesuré le 2026-11-01 : l'ISIN est dans les CSV que ce script télécharge
+    déjà, sur 95 192 des 121 559 lignes amont. Il ne coûte ni appel réseau ni
+    fournisseur — il coûtait une colonne.
+    """
+    rows = {r["symbol"]: r for r in rows_of(frame)}
+    assert rows["EOG"]["isin"] == "US26875P1012"
+    # Une ligne sans ISIN reste à `null`, jamais à la chaîne vide : un quart de
+    # l'univers est dans ce cas, et `""` deviendrait une clé de jointure
+    # partagée par 32 371 symboles.
+    for row in rows.values():
+        assert row["isin"] != ""
+
+
+def test_une_colonne_isin_DISPARUE_fait_echouer_l_ingestion(frame):
+    """Et c'est le seul comportement acceptable, parce que l'inverse est muet.
+
+    Si l'amont cessait de servir `isin` sans que la colonne soit exigée,
+    `build_rows` écrirait `null` sur les 127 143 lignes et le recalcul des
+    rapprochements ferait disparaître 1 459 liens d'exclusion **sans aucune
+    erreur** : un titre exclu redeviendrait proposable en silence.
+    """
+    ampute = frame.drop(columns=["isin"])
+    with pytest.raises(SchemaError) as exc:
+        validate_columns(ampute, "NYQ.csv")
+    assert "isin" in str(exc.value)
+    assert "aucune ligne n'a été insérée" in str(exc.value)
+
+
+def test_le_DDL_rendu_dans_le_refus_porte_les_DEUX_colonnes_manuelles():
+    """`create_all` n'ajoute jamais une colonne à une table qui existe.
+
+    `isin` n'a PAS d'index là où `upstream_confirmed_at` en a un, et
+    l'asymétrie est mesurée : le seul lecteur de l'ISIN balaie la table entière
+    pour bâtir un index en mémoire, et aucune route ne filtre par ISIN.
+    """
+    from scripts.refresh_universe import REQUIRED_COLUMNS, REQUIRED_DDL
+
+    assert set(REQUIRED_COLUMNS) == {"upstream_confirmed_at", "isin"}
+    assert set(REQUIRED_COLUMNS) <= {c.name for c in Universe.__table__.columns}
+    for colonne in REQUIRED_COLUMNS:
+        assert colonne in REQUIRED_DDL, colonne
+    assert "ADD COLUMN isin varchar;" in REQUIRED_DDL
+    assert REQUIRED_DDL.count("CREATE INDEX") == 1
+    assert "ix_universe_isin" not in REQUIRED_DDL
+
+
+def test_l_upsert_NOMME_isin_sinon_il_ecraserait_un_ISIN_deja_ecrit(frame):
+    """Troisième fois la même raison : une clé absente du lot sort du `set_`.
+
+    `build_upsert` construit son `set_` depuis TOUTES les colonnes de la table.
+    Une ligne dont le lot ne porterait pas `isin` recevrait
+    `excluded.isin`, c'est-à-dire le défaut de la colonne — `null` par-dessus
+    un ISIN déjà écrit.
+    """
+    rows = rows_of(frame)
+    assert all("isin" in row for row in rows)
+    assert "isin" in {c.name for c in Universe.__table__.columns}
+
+
 def test_delisted_est_un_booleen(frame):
     rows = {r["symbol"]: r for r in rows_of(frame)}
     assert rows["BCEI"]["delisted"] is True

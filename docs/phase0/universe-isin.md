@@ -89,12 +89,64 @@ pas Alembic. Ajouter la colonne est un **`ALTER TABLE` à la main**, comme
 
 ```sql
 ALTER TABLE universe ADD COLUMN isin varchar;
-CREATE INDEX ix_universe_isin ON universe (isin);
 ```
+
+**PAS D'INDEX, et cette ligne corrige la première version de ce document**, qui
+en annonçait un par symétrie avec `upstream_confirmed_at`. L'unique lecteur de
+la colonne (`ExclusionIngestService._universe_index`) balaie la table entière
+pour bâtir son index en mémoire, et **aucune route ne filtre par ISIN** : un
+index coûterait 94 772 entrées à chaque upsert trimestriel pour zéro requête.
+Le jour où une route filtrera par ISIN, il se créera à la main — exactement le
+sort de l'index trigram que le `name` du screener attend depuis la PR #99.
 
 Et il faut le faire **avant** que l'ingestion ne l'écrive, sinon le job sort en
 code 2 tous les trimestres avec le DDL dans ses logs — le précédent exact de
-`b3_universe`.
+`b3_universe`. Marge réelle : le cron `universe` est `0 1 1 1,4,7,10 *`, donc
+**la prochaine exécution est le 2027-01-01 01:00 UTC**.
+
+## 4 bis. Ce que le lot 2 bis a mesuré EN L'ÉCRIVANT
+
+Trois mesures qui n'existaient pas quand les sections ci-dessus ont été
+écrites, toutes faites sur le vrai univers de 127 143 lignes et les sept listes
+réellement ingérées (base SQLite locale, `rematch` réel).
+
+**L'hygiène des ISIN des DEUX côtés de la jointure**, parce qu'une valeur bidon
+partagée (« N/A », un code tronqué) deviendrait une clé de jointure et
+rapprocherait tout d'un coup :
+
+| | amont FinanceDatabase | entrées de liste |
+|---|---:|---:|
+| ISIN non vides | 95 192 | 307 |
+| forme ISO 6166 valide | **95 192** | **307** |
+| clé de contrôle (Luhn) valide | **95 192** | **307** |
+
+La garde ne retire donc **rien** aujourd'hui, et c'est précisément ce qui
+autorise à l'exiger : `app/utils/isin.py` est réutilisé tel quel, et une source
+qui servira un jour un trou déguisé en valeur sera écartée sans discussion.
+
+**L'effet réel sur les rapprochements**, avant et après, par méthode :
+
+| | avant | après |
+|---|---:|---:|
+| `isin_exact` | — | **1 459** |
+| `ticker_exact` | 144 | 35 |
+| `name_exact` | 1 063 | 792 |
+| `name_clean` | 2 720 | 1 869 |
+| **total des couples** | **3 927** | **4 155** |
+
+Donc **+228 couples neufs** (90 sociétés : 70 chez AFSC, **20 chez OFAC**) et
+**1 231 couples surclassés** — 1 122 reposaient sur un nom, 109 sur un ticker,
+soit un tiers de la table qui cesse de dépendre d'un nom nettoyé. Les 20 d'OFAC sont le résultat le plus parlant : `name_clean` y est
+REFUSÉ et la source ne publie aucun ticker, donc l'ISIN est la **seule** méthode
+forte qui existe sur une liste de sanctions.
+
+**Un défaut trouvé en se vérifiant.** `_write_matches` n'insérait que les
+couples absents : les 228 neufs entraient, mais 1 231 déjà écrits gardaient une
+méthode plus faible. `match_method` étant servi comme une hiérarchie, Ashot-Ashkelon se
+présentait en « nom nettoyé » quand son ISIN désigne l'instrument — une
+certitude sous-évaluée se fait écarter aussi sûrement qu'un faux rapprochement.
+Le surclassement ne va que dans un sens, ne touche jamais un `validated_at`, et
+un second recalcul rend **0 écrit, 0 surclassé**.
 
 ## 5. Ce que cette mesure n'a PAS mesuré
 
@@ -107,3 +159,18 @@ code 2 tous les trimestres avec le DDL dans ses logs — le précédent exact de
   transaction) ;
 - **l'effet sur les six autres sources** du lot 2 : seul AFSC publie un ISIN par
   ligne, et OFAC le porte dans un champ de remarques déjà extrait.
+
+## 6. Rejouer cette mesure — et le piège de son propre script
+
+```bash
+python -m scripts.measure_universe_isin            # les deux sous-mesures
+python -m scripts.measure_universe_isin couverture # une seule
+```
+
+`PHASE0_DL_DIR` déplace le dossier de téléchargement ; par défaut
+`~/.cache/finterminal-phase0/fdb`. **La première version de `_cache()` écrivait
+dans le répertoire courant** et a déversé les 88 CSV et le classeur AFSC —
+109 Mo, 89 fichiers non suivis — à la racine du dépôt : `Path("")` vaut
+`Path(".")`, qui est **vrai**, donc `Path(os.environ.get(..., "")) or defaut` ne
+rend jamais le défaut. Corrigé en testant la chaîne avant de construire le
+`Path`. `scripts/measure_exclusion_sources.py` ne portait pas le défaut.

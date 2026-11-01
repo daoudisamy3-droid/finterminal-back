@@ -79,6 +79,11 @@ def _report(rapport: dict[str, Any]) -> None:
             details.append(f"{ligne['ecrits']} écrites")
         if ligne.get("rapprochements_ecrits") is not None:
             details.append(f"{ligne['rapprochements_ecrits']} rapprochements neufs")
+        # Un surclassement ne change aucun COUPLE, seulement la force servie
+        # dans `match_method` : il est journalisé à part pour qu'il ne se lise
+        # pas comme un rapprochement de plus.
+        if ligne.get("rapprochements_surclasses"):
+            details.append(f"{ligne['rapprochements_surclasses']} surclassés")
         if ligne.get("matches") is not None:
             details.append(f"{ligne['matches']} rapprochements au total")
         if ligne.get("list_date"):
@@ -118,6 +123,9 @@ async def _run(
                         f"{ligne['parsed_rows']} entrées" if ligne.get("parsed_rows") else "",
                         f"{ligne['rapprochements_ecrits']} rapprochements neufs"
                         if ligne.get("rapprochements_ecrits") is not None
+                        else "",
+                        f"{ligne['rapprochements_surclasses']} surclassés"
+                        if ligne.get("rapprochements_surclasses")
                         else "",
                         f"{ligne['matches']} au total" if ligne.get("matches") is not None else "",
                     )

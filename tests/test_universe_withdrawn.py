@@ -285,7 +285,11 @@ def test_le_script_REFUSE_d_ecrire_sans_la_colonne_et_REND_le_DDL():
     """
     from scripts.refresh_universe import REQUIRED_COLUMNS, REQUIRED_DDL
 
-    assert REQUIRED_COLUMNS == ("upstream_confirmed_at",)
+    # **Pas d'épingle de la LISTE ici.** Elle vit dans
+    # `test_universe_ingestion.py`, le fichier du script, et la tenir aux deux
+    # endroits est exactement le défaut que les huit compteurs d'outils MCP ont
+    # payé quatre fois. Ce test-ci vérifie le REFUS, pas l'inventaire.
+    assert "upstream_confirmed_at" in REQUIRED_COLUMNS
     assert "ALTER TABLE universe" in REQUIRED_DDL
     assert "upstream_confirmed_at date" in REQUIRED_DDL
     # NULLABLE, et le DDL ne doit surtout pas porter de défaut : il daterait

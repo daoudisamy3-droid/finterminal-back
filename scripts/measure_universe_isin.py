@@ -52,9 +52,16 @@ def _write(text: str) -> None:
 
 
 def _cache() -> Path:
-    base = Path(os.environ.get("PHASE0_DL_DIR", "")) or (
-        Path.home() / ".cache" / "finterminal-phase0" / "fdb"
-    )
+    """Le dossier de telechargement, jamais le repertoire courant.
+
+    **`Path("") or defaut` ne rend PAS le defaut** : `Path("")` vaut
+    `Path(".")`, qui est VRAI. La variable etant absente, la premiere version
+    de cette fonction a donc deverse les 88 CSV et le classeur AFSC — 109 Mo —
+    a la RACINE DU DEPOT, ou `git status` les a trouves en 89 fichiers non
+    suivis. Le test porte sur la chaine, jamais sur le `Path` construit.
+    """
+    override = os.environ.get("PHASE0_DL_DIR", "").strip()
+    base = Path(override) if override else Path.home() / ".cache" / "finterminal-phase0" / "fdb"
     base.mkdir(parents=True, exist_ok=True)
     return base
 

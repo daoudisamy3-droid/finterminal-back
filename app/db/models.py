@@ -183,6 +183,40 @@ class Universe(Base):
     # (`withdrawn_from_upstream_clause`), jamais stocké : une ligne peut
     # REVENIR — mesuré, `BTS`, `OEM` et `OQX` après 126 jours de silence.
     upstream_confirmed_at = Column(Date, nullable=True, index=True)
+    # L'ISIN PUBLIÉ PAR L'AMONT, et c'est l'AUTRE CÔTÉ d'une jointure qui
+    # n'existait pas.
+    #
+    # **La Phase 0 commune avait tranché « rapprochement par ISIN nul par
+    # construction », et la moitié de sa phrase était fausse.** Elle écrivait
+    # qu'ingérer l'ISIN demanderait « un appel `/profile` par titre, et FMP
+    # seul le sert ». Mesuré le 2026-11-01 (`docs/phase0/universe-isin.md`) :
+    # les 88 CSV que `scripts/refresh_universe.py` télécharge DÉJÀ portent
+    # cinq identifiants d'instrument — `isin`, `cusip`, `figi`,
+    # `composite_figi`, `shareclass_figi` — que l'ingestion lisait et jetait.
+    # Le coût n'était ni un fournisseur payant ni un appel réseau : une
+    # colonne.
+    #
+    # Ce qu'elle change, mesuré sur le pivot du lot 2 : AFSC Investigate se
+    # rapproche à **56,47 % par ticker contre 97,25 % par ISIN**, et
+    # **108 sociétés** ne sont atteintes QUE par lui — des cotations hors US
+    # dont AFSC publie le symbole local sans suffixe de place (« ASHO » pour
+    # `ASHO.TA`). Elle rend aussi `isin_exact` possible sur les quatre sources
+    # de sanctions où `name_clean` est REFUSÉ, OFAC portant un ISIN dans ses
+    # remarques sur 52 de ses 67 lignes.
+    #
+    # **NULLABLE, sans défaut, comme `upstream_confirmed_at` et à l'inverse de
+    # `provenance`** : 25 % des lignes n'ont aucun ISIN en amont (74,54 % de
+    # couverture mesurée), et `null` est la seule réponse honnête — jamais la
+    # chaîne vide, qui deviendrait une clé de jointure partagée par un quart de
+    # l'univers.
+    #
+    # **PAS INDEXÉE, et c'est délibéré.** Son unique lecteur
+    # (`ExclusionIngestService._universe_index`) balaie la table entière pour
+    # bâtir son index en mémoire : un index Postgres ne lui servirait à rien et
+    # coûterait 94 772 entrées à chaque upsert trimestriel. Aucune route ne
+    # filtre par ISIN. Le jour où l'une le fera, l'index se créera à la main,
+    # exactement comme l'index trigram de `name` que le screener attend.
+    isin = Column(String, nullable=True)
 
     def to_dict(self) -> dict:
         """Sérialise la ligne (dates en ISO) pour l'API."""

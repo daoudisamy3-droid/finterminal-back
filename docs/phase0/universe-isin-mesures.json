@@ -1,0 +1,106 @@
+{
+  "couverture": {
+    "amont": {
+      "fichiers": 88,
+      "lignes": 121559,
+      "avec_isin": 95192,
+      "octets": 109571625,
+      "fichiers_amont": 88
+    },
+    "isin_distincts_en_amont": 52555,
+    "univers_lignes": 127143,
+    "univers_vivantes": 105794,
+    "univers_avec_isin": 94772,
+    "univers_vivantes_avec_isin": 82899,
+    "taux_pct": 74.54,
+    "taux_vivantes_pct": 78.36
+  },
+  "afsc": {
+    "afsc_lignes": 255,
+    "rapproches_par_ticker": 144,
+    "taux_ticker_pct": 56.47,
+    "rapproches_par_isin": 248,
+    "taux_isin_pct": 97.25,
+    "societes_que_SEUL_l_isin_rapproche": 108,
+    "lignes_univers_atteintes_par_isin": 1418,
+    "exemples_gagnes": [
+      {
+        "nom": "A. P. Moller Maersk A/S",
+        "isin": "DK0010244425",
+        "ticker_afsc": "MAERSK B",
+        "symboles_univers": [
+          "MAERSK-A.CO",
+          "DP4A.DU",
+          "DP4A.F",
+          "DP4A.MU",
+          "AMKAF",
+          "DP4A.SG"
+        ]
+      },
+      {
+        "nom": "ABB Ltd",
+        "isin": "CH0012221716",
+        "ticker_afsc": "ABBN",
+        "symboles_univers": [
+          "ABJA.BE",
+          "ABBN.SW",
+          "ABBNE.SW",
+          "ABJA.F",
+          "ABBN.MX",
+          "ABJA.MU"
+        ]
+      },
+      {
+        "nom": "Adama Ltd",
+        "isin": "CNE000000Q52",
+        "ticker_afsc": "553",
+        "symboles_univers": [
+          "200553.SZ"
+        ]
+      },
+      {
+        "nom": "Afcon Holdings Ltd",
+        "isin": "IL0005780130",
+        "ticker_afsc": "AFHL",
+        "symboles_univers": [
+          "AFHL.TA"
+        ]
+      },
+      {
+        "nom": "Alony-Hetz Properties & Investments Ltd",
+        "isin": "IL0003900136",
+        "ticker_afsc": "ALHE",
+        "symboles_univers": [
+          "ALHE.TA"
+        ]
+      },
+      {
+        "nom": "Ashot- Ashkelon Industries Ltd",
+        "isin": "IL0003120172",
+        "ticker_afsc": "ASHO",
+        "symboles_univers": [
+          "ASHO.TA"
+        ]
+      },
+      {
+        "nom": "Ashtrom Group Ltd",
+        "isin": "IL0011323156",
+        "ticker_afsc": "ASHG",
+        "symboles_univers": [
+          "ASHG.TA"
+        ]
+      },
+      {
+        "nom": "Atlas Copco AB",
+        "isin": "SE0017486889",
+        "ticker_afsc": "ATCO A",
+        "symboles_univers": [
+          "ACOFN.MX",
+          "ATLPF",
+          "ATCO-A.ST"
+        ]
+      }
+    ],
+    "isin_distincts_en_amont": 52555
+  }
+}

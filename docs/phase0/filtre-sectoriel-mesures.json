@@ -1,0 +1,560 @@
+{
+  "taxonomies": {
+    "amont": {
+      "fichiers": 88,
+      "octets": 109571625,
+      "lignes": 121559
+    },
+    "financedatabase": {
+      "secteurs_distincts": 11,
+      "industries_distinctes": 75,
+      "lignes_sans_industrie": 6624,
+      "couverture_pct": 94.55,
+      "industries_servies_par_le_screener": 0,
+      "secteurs_servis_par_le_screener": 0
+    },
+    "yahoo_mondial": {
+      "industries_utilisables": 0,
+      "industries_declarees_mais_vides": 0,
+      "secteurs": 0
+    },
+    "sic_sec": {
+      "divisions_presentes": 0,
+      "emetteurs_avec_une_division": 0,
+      "detail": {}
+    },
+    "recouvrement_des_vocabulaires": {
+      "communs_fdb_et_yahoo_utilisables": [],
+      "communs_fdb_et_yahoo_vides": [],
+      "intersection_utilisables_et_vides": []
+    }
+  },
+  "ecran": {
+    "financedatabase": {
+      "libelles_dans_la_table": 19,
+      "libelles_absents_de_l_amont": [
+        "Thrifts & Mortgage Finance",
+        "Consumer Finance",
+        "Mortgage Real Estate Investment Trusts (REITs)",
+        "Diversified Financial Services",
+        "Hotels, Restaurants & Leisure",
+        "Interactive Media & Services",
+        "Food & Staples Retailing",
+        "Industrial Conglomerates"
+      ],
+      "lignes_interdite": 6072,
+      "lignes_a_verifier": 19142,
+      "lignes_totales": 114935,
+      "part_interdite_pct": 5.28,
+      "detail": [
+        {
+          "industrie": "Aerospace & Defense",
+          "niveau": "a_verifier",
+          "categorie": "armement",
+          "lignes": 1001
+        },
+        {
+          "industrie": "Banks",
+          "niveau": "interdite",
+          "categorie": "finance_a_interet",
+          "lignes": 4216
+        },
+        {
+          "industrie": "Beverages",
+          "niveau": "a_verifier",
+          "categorie": "alcool",
+          "lignes": 1015
+        },
+        {
+          "industrie": "Capital Markets",
+          "niveau": "a_verifier",
+          "categorie": "finance_a_interet",
+          "lignes": 7380
+        },
+        {
+          "industrie": "Consumer Finance",
+          "niveau": "interdite",
+          "categorie": "finance_a_interet",
+          "lignes": 0
+        },
+        {
+          "industrie": "Diversified Financial Services",
+          "niveau": "a_verifier",
+          "categorie": "finance_a_interet",
+          "lignes": 0
+        },
+        {
+          "industrie": "Entertainment",
+          "niveau": "a_verifier",
+          "categorie": "divertissement",
+          "lignes": 1556
+        },
+        {
+          "industrie": "Food & Staples Retailing",
+          "niveau": "a_verifier",
+          "categorie": "viande_non_licite",
+          "lignes": 0
+        },
+        {
+          "industrie": "Food Products",
+          "niveau": "a_verifier",
+          "categorie": "viande_non_licite",
+          "lignes": 3051
+        },
+        {
+          "industrie": "Hotels, Restaurants & Leisure",
+          "niveau": "a_verifier",
+          "categorie": "jeux_argent_et_hotellerie",
+          "lignes": 0
+        },
+        {
+          "industrie": "Industrial Conglomerates",
+          "niveau": "a_verifier",
+          "categorie": "conglomerat",
+          "lignes": 0
+        },
+        {
+          "industrie": "Insurance",
+          "niveau": "interdite",
+          "categorie": "assurance_conventionnelle",
+          "lignes": 1680
+        },
+        {
+          "industrie": "Interactive Media & Services",
+          "niveau": "a_verifier",
+          "categorie": "divertissement",
+          "lignes": 0
+        },
+        {
+          "industrie": "Leisure Products",
+          "niveau": "a_verifier",
+          "categorie": "jeux_argent_et_hotellerie",
+          "lignes": 318
+        },
+        {
+          "industrie": "Media",
+          "niveau": "a_verifier",
+          "categorie": "divertissement",
+          "lignes": 1439
+        },
+        {
+          "industrie": "Mortgage Real Estate Investment Trusts (REITs)",
+          "niveau": "interdite",
+          "categorie": "finance_a_interet",
+          "lignes": 0
+        },
+        {
+          "industrie": "Pharmaceuticals",
+          "niveau": "a_verifier",
+          "categorie": "substances",
+          "lignes": 3382
+        },
+        {
+          "industrie": "Thrifts & Mortgage Finance",
+          "niveau": "interdite",
+          "categorie": "finance_a_interet",
+          "lignes": 0
+        },
+        {
+          "industrie": "Tobacco",
+          "niveau": "interdite",
+          "categorie": "tabac",
+          "lignes": 176
+        }
+      ]
+    },
+    "yahoo_mondial": {
+      "libelles_dans_la_table": 22,
+      "etat_de_chaque_libelle": {
+        "Credit Services": "absente",
+        "Mortgage Finance": "absente",
+        "Insurance Brokers": "absente",
+        "Tobacco": "absente",
+        "Gambling": "absente",
+        "Resorts & Casinos": "absente",
+        "Asset Management": "absente",
+        "Capital Markets": "absente",
+        "Financial Conglomerates": "absente",
+        "Lodging": "absente",
+        "Leisure": "absente",
+        "Restaurants": "absente",
+        "Entertainment": "absente",
+        "Electronic Gaming & Multimedia": "absente",
+        "Broadcasting": "absente",
+        "Publishing": "absente",
+        "Confectioners": "absente",
+        "Packaged Foods": "absente",
+        "Farm Products": "absente",
+        "Grocery Stores": "absente",
+        "Food Distribution": "absente",
+        "Conglomerates": "absente"
+      },
+      "filtrables": [],
+      "non_filtrables": [
+        "Asset Management",
+        "Broadcasting",
+        "Capital Markets",
+        "Confectioners",
+        "Conglomerates",
+        "Credit Services",
+        "Electronic Gaming & Multimedia",
+        "Entertainment",
+        "Farm Products",
+        "Financial Conglomerates",
+        "Food Distribution",
+        "Gambling",
+        "Grocery Stores",
+        "Insurance Brokers",
+        "Leisure",
+        "Lodging",
+        "Mortgage Finance",
+        "Packaged Foods",
+        "Publishing",
+        "Resorts & Casinos",
+        "Restaurants",
+        "Tobacco"
+      ]
+    },
+    "sic_sec": {
+      "codes_dans_la_table": 43,
+      "interdite": [
+        2082,
+        2084,
+        2085,
+        2100,
+        2111,
+        5182,
+        5813,
+        6020,
+        6021,
+        6022,
+        6035,
+        6036,
+        6141,
+        6153,
+        6159,
+        6162,
+        6311,
+        6321,
+        6324,
+        6331,
+        6351,
+        6361,
+        6399,
+        6411,
+        7993
+      ],
+      "a_verifier": [
+        2011,
+        2013,
+        2080,
+        3480,
+        3484,
+        3489,
+        3760,
+        3795,
+        5810,
+        5812,
+        6099,
+        6189,
+        6199,
+        7011,
+        7948,
+        7990,
+        7999
+      ],
+      "temoin_non_concerne": [
+        2086
+      ]
+    }
+  },
+  "pieges": {
+    "finance_islamique": {
+      "lignes_dont_le_nom_la_nomme": 28,
+      "ecartees_par_un_libelle_interdite": 20,
+      "par_industrie": {
+        "Banks": 13,
+        "Insurance": 7,
+        "(vide)": 6,
+        "Real Estate Development & Services": 1,
+        "Capital Markets": 1
+      },
+      "exemples_ecartes": [
+        {
+          "symbol": "EGS60111C019.CA",
+          "name": "ABU DHABI ISLAMIC BANK/EGYPT",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "EGS60321C014.CA",
+          "name": "FAISAL ISLAMIC BANK OF EGYPT",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "EGS60322C012.CA",
+          "name": "FAISAL ISLAMIC BK EGYPT -$US",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "DIB.AE",
+          "name": "Dubai Islamic Bank P.J.S.C.",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "AKHI.QA",
+          "name": "Al Khaleej Takaful Insurance Company Q.P.S.C.",
+          "industry": "Insurance"
+        },
+        {
+          "symbol": "QIBK.QA",
+          "name": "Qatar Islamic Bank (Q.P.S.C.)",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "QIBK@S.QA",
+          "name": "Qatar Islamic Bank QPSC",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "QIIK.QA",
+          "name": "Qatar International Islamic Bank (Q.P.S.C)",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "QIIK@S.QA",
+          "name": "Qatar International Islamic Ban",
+          "industry": "Banks"
+        },
+        {
+          "symbol": "QISI.QA",
+          "name": "Qatar Islamic Insurance Group Q.P.S.C.",
+          "industry": "Insurance"
+        }
+      ]
+    },
+    "libelles_qui_melangent": {
+      "Capital Markets": 7380,
+      "Pharmaceuticals": 3382,
+      "Food Products": 3051,
+      "Entertainment": 1556,
+      "Media": 1439,
+      "Beverages": 1015,
+      "Aerospace & Defense": 1001,
+      "Leisure Products": 318,
+      "Diversified Financial Services": 0,
+      "Hotels, Restaurants & Leisure": 0,
+      "Interactive Media & Services": 0,
+      "Food & Staples Retailing": 0,
+      "Industrial Conglomerates": 0
+    },
+    "sans_industrie": {
+      "lignes": 6624,
+      "part_pct": 5.45,
+      "par_pays": {
+        "(vide)": 2190,
+        "United States": 957,
+        "South Korea": 634,
+        "India": 409,
+        "Canada": 284,
+        "Germany": 236,
+        "United Kingdom": 197,
+        "Sweden": 151
+      }
+    }
+  },
+  "portefeuille": {
+    "univers": [
+      {
+        "symbole": "RIO",
+        "present_en_amont": true,
+        "industrie": "Mining & Metals",
+        "niveau": null
+      },
+      {
+        "symbole": "AIXA",
+        "present_en_amont": false,
+        "industrie": null,
+        "niveau": null
+      },
+      {
+        "symbole": "EOG",
+        "present_en_amont": true,
+        "industrie": "Oil, Gas & Fuels",
+        "niveau": null
+      },
+      {
+        "symbole": "VOXR",
+        "present_en_amont": true,
+        "industrie": "Mining & Metals",
+        "niveau": null
+      },
+      {
+        "symbole": "CRWD",
+        "present_en_amont": true,
+        "industrie": "Software",
+        "niveau": null
+      },
+      {
+        "symbole": "NVO",
+        "present_en_amont": true,
+        "industrie": "Pharmaceuticals",
+        "niveau": "a_verifier"
+      }
+    ],
+    "fiches": {}
+  },
+  "derive": {
+    "origine_de_la_liste_servie": "temoin_date_2026_11_01",
+    "industries_servies": 69,
+    "industries_en_amont": 75,
+    "industries_disparues_de_l_amont": [
+      "Air Freight & Logistics",
+      "Auto Components",
+      "Commercial Services & Supplies",
+      "Communications Equipment",
+      "Construction Materials",
+      "Consumer Finance",
+      "Containers & Packaging",
+      "Distributors",
+      "Diversified Consumer Services",
+      "Diversified Financial Services",
+      "Diversified Telecommunication Services",
+      "Electronic Equipment, Instruments & Components",
+      "Energy Equipment & Services",
+      "Equity Real Estate Investment Trusts (REITs)",
+      "Food & Staples Retailing",
+      "Health Care Equipment & Supplies",
+      "Health Care Providers & Services",
+      "Hotels, Restaurants & Leisure",
+      "Independent Power and Renewable Electricity Producers",
+      "Industrial Conglomerates",
+      "Interactive Media & Services",
+      "Internet & Direct Marketing Retail",
+      "Life Sciences Tools & Services",
+      "Marine",
+      "Metals & Mining",
+      "Mortgage Real Estate Investment Trusts (REITs)",
+      "Multiline Retail",
+      "Oil, Gas & Consumable Fuels",
+      "Paper & Forest Products",
+      "Personal Products",
+      "Real Estate Management & Development",
+      "Road & Rail",
+      "Semiconductors & Semiconductor Equipment",
+      "Technology Hardware, Storage & Peripherals",
+      "Textiles, Apparel & Luxury Goods",
+      "Thrifts & Mortgage Finance",
+      "Trading Companies & Distributors",
+      "Transportation Infrastructure",
+      "Wireless Telecommunication Services"
+    ],
+    "industries_apparues_en_amont": [
+      "Apparel & Luxury Goods",
+      "Auto Parts",
+      "Building Materials",
+      "Commercial Services",
+      "Computers & Hardware",
+      "Conglomerates",
+      "Consumer Lending",
+      "Consumer Services",
+      "Diversified REITs",
+      "Electronic Components & Instruments",
+      "Fixed & Integrated Telecom",
+      "Freight & Logistics",
+      "General & Online Retail",
+      "Grocery & Drug Retail",
+      "Health Care Providers",
+      "Health Care REITs",
+      "Hospitality & Leisure",
+      "Hotel REITs",
+      "Industrial Distribution & Rental",
+      "Industrial REITs",
+      "Internet Media & Services",
+      "Life Science Tools",
+      "Medical Devices & Supplies",
+      "Mining & Metals",
+      "Mortgage Finance",
+      "Mortgage REITs",
+      "Networking & Communications Equipment",
+      "Office REITs",
+      "Oil, Gas & Fuels",
+      "Oilfield Services & Equipment",
+      "Packaging",
+      "Paper & Wood Products",
+      "Payments & Specialty Finance",
+      "Personal Care",
+      "Power Producers & Renewables",
+      "Rail & Road Transport",
+      "Real Estate Development & Services",
+      "Residential REITs",
+      "Retail REITs",
+      "Semiconductors & Chip Equipment",
+      "Shipping",
+      "Specialty REITs",
+      "Transport Infrastructure",
+      "Wholesale Distributors",
+      "Wireless Telecom"
+    ],
+    "lignes_portees_par_les_apparues": {
+      "Apparel & Luxury Goods": 2380,
+      "Auto Parts": 1660,
+      "Building Materials": 771,
+      "Commercial Services": 1195,
+      "Computers & Hardware": 795,
+      "Conglomerates": 730,
+      "Consumer Lending": 1062,
+      "Consumer Services": 586,
+      "Diversified REITs": 504,
+      "Electronic Components & Instruments": 2619,
+      "Fixed & Integrated Telecom": 1749,
+      "Freight & Logistics": 684,
+      "General & Online Retail": 1025,
+      "Grocery & Drug Retail": 972,
+      "Health Care Providers": 1309,
+      "Health Care REITs": 105,
+      "Hospitality & Leisure": 2749,
+      "Hotel REITs": 143,
+      "Industrial Distribution & Rental": 640,
+      "Industrial REITs": 181,
+      "Internet Media & Services": 830,
+      "Life Science Tools": 262,
+      "Medical Devices & Supplies": 2199,
+      "Mining & Metals": 11228,
+      "Mortgage Finance": 226,
+      "Mortgage REITs": 249,
+      "Networking & Communications Equipment": 1133,
+      "Office REITs": 231,
+      "Oil, Gas & Fuels": 4142,
+      "Oilfield Services & Equipment": 909,
+      "Packaging": 665,
+      "Paper & Wood Products": 663,
+      "Payments & Specialty Finance": 1216,
+      "Personal Care": 318,
+      "Power Producers & Renewables": 936,
+      "Rail & Road Transport": 579,
+      "Real Estate Development & Services": 3742,
+      "Residential REITs": 207,
+      "Retail REITs": 356,
+      "Semiconductors & Chip Equipment": 1869,
+      "Shipping": 729,
+      "Specialty REITs": 196,
+      "Transport Infrastructure": 502,
+      "Wholesale Distributors": 41,
+      "Wireless Telecom": 21
+    },
+    "secteurs_servis": 11,
+    "secteurs_en_amont": 11,
+    "secteurs_identiques": true,
+    "libelles_de_la_table_d_ecran_devenus_MORTS": {
+      "Thrifts & Mortgage Finance": "finance_a_interet",
+      "Consumer Finance": "finance_a_interet",
+      "Mortgage Real Estate Investment Trusts (REITs)": "finance_a_interet",
+      "Diversified Financial Services": "finance_a_interet",
+      "Hotels, Restaurants & Leisure": "jeux_argent_et_hotellerie",
+      "Interactive Media & Services": "divertissement",
+      "Food & Staples Retailing": "viande_non_licite",
+      "Industrial Conglomerates": "conglomerat"
+    },
+    "part_de_la_table_devenue_morte_pct": 42.11
+  }
+}

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 (00h Paris) — lot 4, outil MCP multi-tickers (`feat/lot4-multi-tickers`)
+
+- PR `#186`. PAUSE absent, verrou libre puis posé. Aucun ticket `arbitrage`. Retenté la fusion de `#184` : **refusée** (« Merge Without Review »). `#181` toujours ouverte. Cette branche part de `#185` (qui contient `#184`).
+- Étape prise : **lot 4**. D1 pas encore due (`universe` 98 j sur 100, `stale: false` sur le MCP à 23:06Z), et le lot 3 est bloqué.
+- Livré : `tickers_batch(tool, symbols)`, avec un plafond par outil `min(204 800 // pire_cas, 10)`. 33 outils acceptés, dont 23 à dix titres. Refus nommés avant tout appel, jamais de troncature.
+- Vérification : trois descriptions documentent un pire cas plus lourd que le panel. `quality` est **refusé** (169 Ko), `shareholder_returns` passe à 3, `valuation_bands` à 5. Le piège est rangé dans la doctrine.
+- Suite : 3 912 tests verts. Le compteur MCP passe de 87 à 88.
+- Prochain réveil : fusionner `#184` → `#185` → `#186` si le garde-fou le permet, sinon partir de `#186`. Étape suivante : **D1** si `/health` dit `universe.stale: true`, sinon **lot 5**. Après déploiement, vérifier `tickers_batch` sur le MCP.
+
 ## 2026-11-08 (20:12 UTC) — lot 3, bloqué sur ses sources (`docs/lot3-sources-hors-reseau`)
 
 - PAUSE absent, verrou libre puis posé. Aucun ticket `arbitrage`. PR ouvertes : `#184` (docs, D2 → LIVRÉ, CI verte) et `#181` (doublon de `#182`).

@@ -70,6 +70,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `gh api "repos/$R/commits/<sha>/check-runs"` ; ouvrir :
   `gh api -X POST "repos/$R/pulls" -F body=@corps.md` ; fusionner :
   `gh api -X PUT "repos/$R/pulls/<n>/merge" -f merge_method=squash`.
+- **Fusionner peut être refusé par le garde-fou de la session** — mesuré le
+  2026-11-08 sur `#182` : `gh api -X PUT .../pulls/182/merge` sur CI verte et PR
+  `clean` est sorti en « Permission denied … [Merge Without Review] », alors
+  que `#180` avait fusionné le même jour. Ne pas contourner (ni outil MCP, ni
+  autre route) : laisser la PR ouverte, CI verte, l'écrire `EN COURS — à
+  fusionner par Daoudi` dans la file et l'état, et le notifier. Au réveil
+  suivant, retenter une fois avant de prendre une étape neuve.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont

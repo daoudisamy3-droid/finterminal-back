@@ -2296,11 +2296,17 @@ def register_discovery(server: FastMCP) -> None:
           porte des sociétés NON COTÉES — 212 des sociétés de l'OHCHR sont pour
           la plupart israéliennes et non cotées. L'absence de symbole rapproché
           n'est pas l'absence d'exclusion ;
-        - **`match_method` n'a pas la même force selon sa valeur.**
-          `ticker_exact` est un identifiant publié par la source ;
-          `name_clean` est un nom nettoyé de sa forme juridique, et il est
-          volontairement REFUSÉ sur les listes de sanctions, où « ENEL LLC »
-          rapprochait Enel SpA sur 11 lignes ;
+        - **`match_method` n'a pas la même force selon sa valeur**, et les
+          quatre valeurs sont rangées du plus fort au plus faible :
+          `isin_exact` est un identifiant d'INSTRUMENT, le seul qui ne puisse
+          pas confondre deux sociétés qui se ressemblent ; `ticker_exact` est
+          un identifiant publié par la source, mais un ticker est réemployé
+          d'une place à l'autre ; `name_clean` est un nom nettoyé de sa forme
+          juridique, et il est volontairement REFUSÉ sur les listes de
+          sanctions, où « ENEL LLC » rapprochait Enel SpA sur 11 lignes. Deux
+          sources sur sept publient un ISIN (AFSC sur 100 % de ses lignes,
+          OFAC sur 53 de ses 68) : ailleurs, la méthode la plus forte
+          disponible est un nom ;
         - **le silence des listes de sanctions ne dit rien.** ONU, UE et
           Royaume-Uni rapprochent moins de 0,4 % de leurs entités d'un univers
           d'actions : ne pas y figurer n'est pas une information.

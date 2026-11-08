@@ -56,7 +56,19 @@ class Source:
     # (russe, sanctionnée) se nettoie en « enel » et rapproche **Enel SpA**,
     # l'électricien italien, sur 11 lignes. Mesuré aussi : « ADF » (groupe armé)
     # → ADF Group Inc., « AVAX » → Avax S.A., « AMANA » → amana inc.
-    allowed_methods: tuple[str, ...] = ("ticker_exact", "name_exact", "name_clean")
+    #
+    # **`isin_exact` est autorisée sur LES SEPT, y compris les quatre où
+    # `name_clean` est refusée**, et c'est le raisonnement inverse du
+    # précédent : le défaut de `name_clean` est de rapprocher des NOMS, donc
+    # deux entités que leur forme juridique distingue ; un ISIN désigne un
+    # INSTRUMENT et ne peut pas les confondre. Une source qui n'en publie
+    # aucun — cinq sur sept — n'en tire simplement rien.
+    allowed_methods: tuple[str, ...] = (
+        "isin_exact",
+        "ticker_exact",
+        "name_exact",
+        "name_clean",
+    )
     # Nombre de lignes mesuré en Phase 0, servi à côté du compte réel : un
     # écart massif est le signe le plus simple d'un parseur qui a dérivé.
     rows_measured: int | None = None
@@ -131,10 +143,13 @@ SOURCES: tuple[Source, ...] = (
         licence="donnée publique du Trésor américain",
         note=(
             "seul programme retenu du fichier consolidé : CMIC-EO13959. 68 "
-            "lignes, dont 53 portent un ISIN dans leur champ de remarques."
+            "lignes, dont 53 portent un ISIN dans leur champ de remarques — "
+            "et c'est cet ISIN qui rapproche 20 sociétés qu'aucun nom "
+            "n'atteignait, `name_clean` étant refusée ici."
         ),
         # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
-        allowed_methods=("ticker_exact", "name_exact"),
+        # `isin_exact` autorisée : un ISIN désigne un instrument, pas un nom.
+        allowed_methods=("isin_exact", "ticker_exact", "name_exact"),
         rows_measured=68,
     ),
     Source(
@@ -147,7 +162,8 @@ SOURCES: tuple[Source, ...] = (
         licence="document officiel ONU, citation libre",
         note="entités seulement ; 0,00 % de rapprochement exact mesuré.",
         # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
-        allowed_methods=("ticker_exact", "name_exact"),
+        # `isin_exact` autorisée : un ISIN désigne un instrument, pas un nom.
+        allowed_methods=("isin_exact", "ticker_exact", "name_exact"),
         rows_measured=274,
     ),
     Source(
@@ -166,7 +182,8 @@ SOURCES: tuple[Source, ...] = (
             "pas un secret (il décode `token-2017`) mais il peut être révoqué."
         ),
         # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
-        allowed_methods=("ticker_exact", "name_exact"),
+        # `isin_exact` autorisée : un ISIN désigne un instrument, pas un nom.
+        allowed_methods=("isin_exact", "ticker_exact", "name_exact"),
         rows_measured=1779,
     ),
     Source(
@@ -182,7 +199,8 @@ SOURCES: tuple[Source, ...] = (
             "service FCDO, jamais la pièce jointe gov.uk, qui change d'URL."
         ),
         # `name_clean` REFUSÉ : mesuré faux sur cette famille de listes.
-        allowed_methods=("ticker_exact", "name_exact"),
+        # `isin_exact` autorisée : un ISIN désigne un instrument, pas un nom.
+        allowed_methods=("isin_exact", "ticker_exact", "name_exact"),
         rows_measured=2350,
     ),
 )

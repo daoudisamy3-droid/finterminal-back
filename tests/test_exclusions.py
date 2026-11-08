@@ -33,16 +33,23 @@ pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
 # Index et rapprochement — logique pure
 # ---------------------------------------------------------------------------
 
+# Les ISIN sont RÉELS et leur clé de contrôle est juste : un code inventé
+# serait écarté par `normalise_isin` et le test passerait pour une mauvaise
+# raison. ATCO-A.ST et ACOFN.MX partagent celui d'Atlas Copco — c'est le cas
+# mesuré qui fait l'intérêt de la méthode.
 _UNIVERSE = [
-    {"symbol": "ABNB", "name": "Airbnb, Inc."},
-    {"symbol": "ENEL.MI", "name": "Enel SpA"},
+    {"symbol": "ABNB", "name": "Airbnb, Inc.", "isin": "US0090661010"},
+    {"symbol": "ENEL.MI", "name": "Enel SpA", "isin": "IT0003128367"},
     {"symbol": "ENL.DE", "name": "Enel SpA"},
     {"symbol": "ADFJF", "name": "ADF Group Inc."},
-    {"symbol": "BA", "name": "Boeing Co"},
+    {"symbol": "BA", "name": "Boeing Co", "isin": "US0970231058"},
     {"symbol": "PM", "name": "Philip Morris International Inc."},
     {"symbol": "SVST.IL", "name": "PJSC Severstal"},
     {"symbol": "6971.T", "name": "Kyocera Corp."},
-    {"symbol": "VIDE", "name": ""},
+    {"symbol": "VIDE", "name": "", "isin": "SE0017486889"},
+    {"symbol": "ATCO-A.ST", "name": "Atlas Copco AB", "isin": "SE0017486889"},
+    {"symbol": "ACOFN.MX", "name": "Atlas Copco AB Class A", "isin": "SE0017486889"},
+    {"symbol": "BIDON", "name": "Bidon SA", "isin": "N/A"},
 ]
 
 
@@ -103,6 +110,104 @@ def test_une_source_hors_registre_n_ecrit_AUCUN_rapprochement():
     """Un parseur neuf ne rapproche rien avant que sa politique soit décidée."""
     matches, _ = X.derive_matches("source_inventee", [_entry("Boeing Co")], _index())
     assert matches == []
+
+
+def test_un_ISIN_atteint_TOUTES_les_cotations_du_meme_instrument():
+    """Atlas Copco, le cas qui a décidé du lot 2 bis.
+
+    AFSC publie « ATCO A » sans suffixe de place : le ticker n'atteignait
+    aucune des trois lignes d'univers, l'ISIN les atteint toutes les trois.
+    """
+    matches, counts = X.derive_matches(
+        "afsc",
+        [_entry("Atlas Copco AB", ticker="ATCO A", isin="SE0017486889")],
+        _index(),
+    )
+    assert sorted(m.symbol for m in matches) == ["ACOFN.MX", "ATCO-A.ST", "VIDE"]
+    assert {m.method for m in matches} == {X.METHOD_ISIN}
+    assert counts[X.METHOD_ISIN] == 3
+    # Le ticker publié par la source n'existe pas dans l'univers : il ne
+    # rapproche rien, et c'est tout l'écart mesuré (56,47 % contre 97,25 %).
+    assert counts[X.METHOD_TICKER] == 0
+
+
+def test_l_ISIN_gagne_sur_le_ticker_ET_sur_le_nom():
+    """Un symbole atteint par trois chemins garde le plus fort des trois."""
+    matches, _ = X.derive_matches(
+        "afsc",
+        [_entry("Boeing Co", ticker="BA", isin="US0970231058")],
+        _index(),
+    )
+    assert [(m.symbol, m.method) for m in matches] == [("BA", X.METHOD_ISIN)]
+
+
+def test_une_ligne_d_univers_SANS_NOM_garde_un_ISIN_joignable():
+    """`VIDE` n'a pas de nom : aucune méthode de nom ne l'atteint, l'ISIN si."""
+    index = _index()
+    assert "VIDE" in index.by_isin["SE0017486889"]
+    assert "" not in index.by_clean
+
+
+def test_un_ISIN_BIDON_n_est_JAMAIS_une_cle_de_jointure():
+    """Les deux côtés portent « N/A », et pourtant rien ne doit joindre.
+
+    C'est la garde qui n'a RIEN retiré le jour où elle a été écrite — 95 192
+    ISIN amont et 307 ISIN de liste passent tous la forme et le Luhn — et qui
+    existe pour le jour où une source servira un trou déguisé en valeur. Sans
+    elle, « N/A » rapprocherait toutes les lignes qui le portent.
+    """
+    index = _index()
+    assert "N/A" not in index.by_isin
+    assert index.by_isin.get("") is None
+    # Le nom de l'entrée ne ressemble à RIEN de l'univers : s'il joint, ce ne
+    # peut être que par le « N/A » que les deux côtés portent.
+    matches, counts = X.derive_matches(
+        "afsc", [_entry("Societe Introuvable SA", isin="N/A")], _index()
+    )
+    assert [m.symbol for m in matches] == []
+    assert counts[X.METHOD_ISIN] == 0
+    # Et un ISIN de forme juste mais de CLÉ fausse est écarté lui aussi : deux
+    # chiffres intervertis passent toutes les autres gardes.
+    assert X.normalise_isin("US0970231085") is None
+    assert X.normalise_isin(" us0970231058 ") == "US0970231058"
+
+
+def test_l_ISIN_rapproche_la_ou_name_clean_est_REFUSE():
+    """Sur une liste de sanctions, c'est la SEULE méthode forte disponible.
+
+    Mesuré sur l'instantané réel : OFAC NS-CMIC gagne 20 sociétés qu'aucun nom
+    n'atteignait, et 49 de ses 82 rapprochements reposent sur un ISIN.
+    """
+    politique = S.BY_KEY["ofac_ns_cmic"].allowed_methods
+    assert X.METHOD_ISIN in politique
+    assert X.METHOD_CLEAN not in politique
+    matches, counts = X.derive_matches(
+        "ofac_ns_cmic", [_entry("ENEL LLC", isin="IT0003128367")], _index()
+    )
+    # Le nom nettoyé aurait rapproché Enel SpA sur ses DEUX lignes et c'est
+    # refusé ; l'ISIN, lui, désigne l'instrument et n'atteint que la sienne.
+    assert [(m.symbol, m.method) for m in matches] == [("ENEL.MI", X.METHOD_ISIN)]
+    assert counts["ecartes_par_la_politique_name_clean"] == 2
+
+
+def test_les_quatre_methodes_sont_rangees_de_la_plus_forte_a_la_plus_faible():
+    """La hiérarchie est SERVIE dans le payload : elle fait partie du contrat."""
+    assert list(X.METHOD_RANK) == [
+        X.METHOD_ISIN,
+        X.METHOD_TICKER,
+        X.METHOD_NAME,
+        X.METHOD_CLEAN,
+        X.METHOD_HUMAN,
+    ]
+    assert X.METHOD_RANK[X.METHOD_ISIN] < X.METHOD_RANK[X.METHOD_TICKER]
+    payload = X.build_check_payload(["BA"], {}, sources_ready=S.SOURCE_KEYS)
+    assert payload["convention"]["match_methods"][0] == X.METHOD_ISIN
+
+
+def test_isin_exact_est_autorisee_sur_LES_SEPT_sources():
+    """Le refus de `name_clean` porte sur les NOMS, jamais sur un identifiant."""
+    for key in S.SOURCE_KEYS:
+        assert X.METHOD_ISIN in S.BY_KEY[key].allowed_methods, key
 
 
 def test_un_nom_sans_rapprochement_n_est_pas_une_erreur():
@@ -741,6 +846,169 @@ def test_rematch_ne_telecharge_rien_du_tout():
         rapport = await service.rematch(["klp"])
         # Aucun instantané : le recalcul le dit plutôt que d'inventer.
         assert rapport["sources"]["klp"]["outcome"] == "no_snapshot"
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+# ---------------------------------------------------------------------------
+# Lot 2 bis — le surclassement d'une méthode déjà écrite
+# ---------------------------------------------------------------------------
+
+
+def _seed_boeing_klp(factory: Any, *, isin: str | None) -> Any:
+    """Une entrée KLP sur Boeing, et l'univers qui porte (ou non) son ISIN."""
+
+    async def run():
+        async with factory() as session:
+            session.add(
+                Universe(
+                    symbol="BA",
+                    name="Boeing Co",
+                    isin=isin,
+                    snapshot_date=date(2026, 10, 11),
+                    snapshot_date_source="test",
+                )
+            )
+            session.add(
+                ExclusionEntry(
+                    source="klp",
+                    snapshot_date=date(2026, 11, 1),
+                    company_name="Boeing Co",
+                    name_clean="boeing",
+                    isin="US0970231058",
+                    reason="Controversial weapons",
+                    evidence_url="https://www.klp.no/x.xlsx",
+                )
+            )
+            await session.commit()
+
+    return run()
+
+
+def test_un_rapprochement_par_NOM_est_SURCLASSE_quand_l_ISIN_le_resout():
+    """Le défaut que le lot 2 bis a trouvé en se vérifiant lui-même.
+
+    `_write_matches` n'insérait que les couples ABSENTS. À l'arrivée
+    d'`isin_exact`, les 228 couples neufs entraient bien, mais **1 231 couples
+    déjà écrits gardaient une méthode plus faible** (1 122 un nom, 109 un
+    ticker) alors que l'ISIN les résolvait exactement. `match_method` étant une hiérarchie servie, un
+    rapprochement sous-évalué fait écarter une certitude.
+    """
+    import sqlalchemy as sa
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_boeing_klp(factory, isin="US0970231058")
+        async with factory() as session:
+            session.add(
+                ExclusionMatch(
+                    source="klp",
+                    name_clean="boeing",
+                    company_name="Boeing Co",
+                    symbol="BA",
+                    method=X.METHOD_CLEAN,
+                    notes="éventail 1",
+                )
+            )
+            await session.commit()
+
+        service = ExclusionIngestService(factory, None)
+        premier = await service.rematch(["klp"])
+        assert premier["sources"]["klp"]["rapprochements_ecrits"] == 0
+        assert premier["sources"]["klp"]["rapprochements_surclasses"] == 1
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionMatch))).scalars().all()
+            # AUCUN couple de plus : le surclassement change la force servie,
+            # pas la liste des symboles exclus.
+            assert len(rows) == 1
+            assert rows[0].method == X.METHOD_ISIN
+
+        # IDEMPOTENT : un second recalcul ne surclasse plus rien. Vérifié aussi
+        # sur la base réelle (4 155 rapprochements, 0 écrit, 0 surclassé).
+        second = await service.rematch(["klp"])
+        assert second["sources"]["klp"]["rapprochements_surclasses"] == 0
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_un_rapprochement_FORT_n_est_JAMAIS_retrograde():
+    """Le surclassement ne va que dans un sens.
+
+    L'univers ne porte plus l'ISIN (ligne écrite avant la colonne, ou amont
+    qui a cessé de le servir) : le recalcul ne rend plus qu'un `name_clean`.
+    La force déjà acquise reste — sinon une ingestion dégradée ferait perdre en
+    silence une certitude que personne n'a contestée.
+    """
+    import sqlalchemy as sa
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_boeing_klp(factory, isin=None)
+        async with factory() as session:
+            session.add(
+                ExclusionMatch(
+                    source="klp",
+                    name_clean="boeing",
+                    company_name="Boeing Co",
+                    symbol="BA",
+                    method=X.METHOD_ISIN,
+                )
+            )
+            await session.commit()
+        service = ExclusionIngestService(factory, None)
+        rapport = await service.rematch(["klp"])
+        assert rapport["sources"]["klp"]["rapprochements_surclasses"] == 0
+        async with factory() as session:
+            rows = (await session.execute(sa.select(ExclusionMatch))).scalars().all()
+            assert [r.method for r in rows] == [X.METHOD_ISIN]
+        await engine.dispose()
+
+    asyncio.run(run())
+
+
+def test_un_lien_VALIDE_A_LA_MAIN_n_est_pas_surclasse_non_plus():
+    """`approx_human` est le rang le plus faible, et pourtant il ne bouge pas.
+
+    Le surclassement lirait `METHOD_RANK` et remplacerait `approx_human` par
+    `isin_exact` sur le même couple : ce serait effacer un arbitrage humain
+    sous prétexte de le renforcer, et perdre `validated_at` avec lui.
+    """
+    import sqlalchemy as sa
+
+    async def run():
+        engine, factory = _engine()
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        await _seed_boeing_klp(factory, isin="US0970231058")
+        valide = datetime(2026, 10, 1, tzinfo=timezone.utc)
+        async with factory() as session:
+            session.add(
+                ExclusionMatch(
+                    source="klp",
+                    name_clean="boeing",
+                    company_name="Boeing Co",
+                    symbol="BA",
+                    method=X.METHOD_HUMAN,
+                    score=93.0,
+                    validated_at=valide,
+                    notes="validé par Daoudi",
+                )
+            )
+            await session.commit()
+        service = ExclusionIngestService(factory, None)
+        rapport = await service.rematch(["klp"])
+        assert rapport["sources"]["klp"]["rapprochements_surclasses"] == 0
+        async with factory() as session:
+            row = (await session.execute(sa.select(ExclusionMatch))).scalars().one()
+            assert row.method == X.METHOD_HUMAN
+            assert row.score == 93.0
+            assert row.notes == "validé par Daoudi"
         await engine.dispose()
 
     asyncio.run(run())

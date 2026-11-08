@@ -148,6 +148,19 @@ SCREENER_DEFAULT_LIMIT = 50
 SCREENER_MAX_LIMIT = 200
 
 # Colonnes exigées dans chaque CSV source. Toute absence = échec d'ingestion.
+#
+# **`isin` est exigée depuis le 2026-11-01, et l'exigence est le point.**
+# L'amont la publie sur 95 192 de ses 121 559 lignes, et c'est elle qui porte
+# `isin_exact`, la méthode de rapprochement la plus forte de la liste
+# d'exclusion. Si l'amont cessait de la servir, `build_rows` écrirait `null`
+# partout et le prochain recalcul ferait disparaître 1 459 rapprochements
+# **sans aucune erreur** — un titre exclu redeviendrait proposable en silence.
+# Exigée, elle fait échouer l'ingestion avant la première insertion, ce qui est
+# exactement ce que cette liste existe pour faire.
+#
+# Les quatre autres identifiants du même fichier (`cusip`, `figi`,
+# `composite_figi`, `shareclass_figi`) ne sont PAS exigés : personne ne les lit,
+# et exiger une colonne qu'on jette ferait échouer l'ingestion pour rien.
 EXPECTED_COLUMNS: tuple[str, ...] = (
     "symbol",
     "name",
@@ -158,6 +171,7 @@ EXPECTED_COLUMNS: tuple[str, ...] = (
     "mic",
     "country",
     "market_cap",
+    "isin",
     "delisted",
 )
 

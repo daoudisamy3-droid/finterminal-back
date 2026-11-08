@@ -362,7 +362,18 @@ def test_the_row_carries_exactly_the_columns_A6_decided():
     assert row["provenance"] == PROVENANCE_B3_LISTED
     # Et rien de plus : une colonne de `universe` oubliée ici sortirait à sa
     # valeur par défaut sans que personne l'ait décidé.
-    assert set(row) == {c.name for c in Universe.__table__.columns}
+    #
+    # **`isin` est le seul écart, et il est DÉCIDÉ.** La colonne est arrivée le
+    # 2026-11-01 pour la liste d'exclusion, remplie par l'amont
+    # FinanceDatabase ; l'API B3 ne sert aucun identifiant d'instrument dans
+    # les deux fiches que ce script lit. L'omettre est sans danger ici — et
+    # seulement ici — parce que cet upsert est un `ON CONFLICT DO NOTHING` :
+    # il ne peut écraser aucun ISIN déjà écrit, contrairement au `DO UPDATE` de
+    # `refresh_universe`, qui doit nommer la colonne explicitement. Les 128
+    # lignes `b3_listed` restent donc à `null`, comme leur
+    # `upstream_confirmed_at`, et c'est le trou nommé dans
+    # `docs/universe-withdrawn-upstream.md`.
+    assert set(row) == {c.name for c in Universe.__table__.columns} - {"isin"}
 
 
 def test_the_name_is_companyName_and_NOT_tradingName():

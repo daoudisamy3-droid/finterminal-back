@@ -97,7 +97,7 @@ UPSERT_BATCH = 1000
 # `ALTER TABLE` sur une table peuplée est une décision du product owner et pas
 # un effet de bord d'un script (`docs/no-nominal-ddl.md`). Même forme que
 # `scripts/refresh_b3_universe.py`, qui a déjà servi deux fois.
-REQUIRED_COLUMNS = ("upstream_confirmed_at",)
+REQUIRED_COLUMNS = ("upstream_confirmed_at", "isin")
 
 # Le DDL exact, rendu dans le refus.
 #
@@ -115,11 +115,25 @@ REQUIRED_COLUMNS = ("upstream_confirmed_at",)
 # endpoint que Railway interroge en boucle. Avec l'index, `max()` devient un
 # parcours ordonné et le filtre `< référence` sélectionne 4 229 lignes sur
 # 127 143, soit 3,3 % — sous le seuil où Postgres préfère un index.
+#
+# **`isin` n'a PAS d'index, et l'asymétrie avec la colonne au-dessus est
+# mesurée.** Son unique lecteur balaie la table entière pour bâtir un index
+# en mémoire (`ExclusionIngestService._universe_index`) et aucune route ne
+# filtre par ISIN : un index coûterait 94 772 entrées à chaque upsert pour
+# zéro requête. Le jour où une route filtrera par ISIN, il se créera à la
+# main, exactement comme l'index trigram de `name` que le screener attend.
+#
+# Le `varchar` est nu, sans contrainte de longueur : un ISIN fait douze
+# caractères, mais c'est `app/utils/isin.py` qui le vérifie au moment de la
+# jointure. Une contrainte en base ferait échouer une ingestion de 127 143
+# lignes sur une seule ligne amont malformée.
 REQUIRED_DDL = (
     "ALTER TABLE universe\n"
     "  ADD COLUMN upstream_confirmed_at date;\n"
     "CREATE INDEX ix_universe_upstream_confirmed_at\n"
-    "  ON universe (upstream_confirmed_at);"
+    "  ON universe (upstream_confirmed_at);\n"
+    "ALTER TABLE universe\n"
+    "  ADD COLUMN isin varchar;"
 )
 
 # Budget d'appels à l'API GitHub pour dater les 85 fichiers, un par run.
@@ -571,6 +585,19 @@ def build_rows(
                     # juste au-dessus : omise, elle sortirait du `set_` de
                     # l'upsert et écraserait une date déjà mesurée par `null`.
                     "upstream_confirmed_at": confirmed_at,
+                    # L'ISIN DE L'AMONT, lu dans le MÊME fichier que le
+                    # secteur et le pays — aucun appel de plus. Écrit
+                    # explicitement, et pour la TROISIÈME fois la même
+                    # raison : omis du lot, il sortirait du `set_` de
+                    # l'upsert et `excluded.isin` écraserait un ISIN déjà
+                    # écrit par `null`.
+                    #
+                    # Une ligne amont sans ISIN reste à `null` — 25 % de
+                    # l'univers est dans ce cas (74,54 % de couverture
+                    # mesurée) — et jamais à la chaîne vide, qui
+                    # deviendrait une clé de jointure partagée par un
+                    # quart des symboles. `_clean` le garantit déjà.
+                    "isin": _clean(record.get("isin")),
                 }
             )
     return rows, rejected

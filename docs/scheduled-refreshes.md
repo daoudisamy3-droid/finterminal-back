@@ -118,6 +118,15 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `fund_valuation` | `fund_valuation` | `30 23 * * 1-5` | la seule donnée du dépôt qu'on ne peut PAS reconstruire : la clôture servie demain pour aujourd'hui n'est plus celle qu'on aurait lue ce soir | Railway |
 | `exclusions` | `exclusions` | `0 4 * * 6` | sept listes publiées dont trois bougent par mois ; l'empreinte SHA-256 décide de l'écriture, donc la cadence ne coûte qu'un téléchargement | Railway |
 
+**`universe` REFUSE d'écrire tant que `universe.isin` n'existe pas en base**,
+depuis le lot 2 bis de la liste d'exclusion (2026-11-01). Le job sort en code 2
+avec le DDL dans ses logs — `ALTER TABLE universe ADD COLUMN isin varchar;` —
+et n'insère aucune ligne : `create_all` n'ajoute jamais une colonne à une table
+peuplée (`docs/no-nominal-ddl.md`), et c'est la troisième colonne de cette table
+dans ce cas après `provenance` et `upstream_confirmed_at`. Prochaine exécution
+automatique : **2027-01-01 01:00 UTC**, donc le DDL n'est pas urgent — mais sans
+lui `isin_exact` ne rapproche rien.
+
 **`b3_universe` et `universe` écrivent dans la MÊME table, et c'est le piège de
 ce tableau.** Les deux jeux sont datés séparément — `universe` sur
 `provenance='financedatabase'`, `universe_b3_listed` sur `'b3_listed'` — dans

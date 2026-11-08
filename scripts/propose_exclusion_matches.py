@@ -94,8 +94,16 @@ async def _propose(source: str | None) -> int:
         if not entrees:
             _write("aucune entrée en base : lancer `python -m scripts.refresh_exclusions` d'abord.")
             return 0
-        rows = await session.execute(select(Universe.symbol, Universe.name))
-        index = index_universe({"symbol": r[0], "name": r[1]} for r in rows.all())
+        # `isin` est lu ici AUSSI, alors que ce script ne propose que des
+        # noms approchés : un index dont `by_isin` serait vide se relirait
+        # comme un univers sans ISIN, et c'est exactement le genre de vide
+        # silencieux que le dépôt refuse ailleurs.
+        rows = await session.execute(
+            select(Universe.symbol, Universe.name, Universe.isin)
+        )
+        index = index_universe(
+            {"symbol": r[0], "name": r[1], "isin": r[2]} for r in rows.all()
+        )
         deja = await session.execute(select(ExclusionMatch.source, ExclusionMatch.name_clean))
         rapproches = {(s, n) for s, n in deja.all()}
 

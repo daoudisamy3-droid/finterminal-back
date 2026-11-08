@@ -226,3 +226,63 @@ def test_une_position_neuve_n_a_ni_entree_ni_sortie_et_c_est_son_etat_normal():
     """
     for nom in ("entry_date", "entry_price", "quantity", "exit_price"):
         assert FundPosition.__table__.c[nom].nullable is True
+
+
+# ---------------------------------------------------------------------------
+# Dette D2-b : `/health` sert ce qu'il y avait à valoriser
+# ---------------------------------------------------------------------------
+
+
+def _fund_freshness(positions: list[dict]) -> dict:
+    import app.routes.health as health_module
+
+    now = datetime(2026, 11, 8, 19, 0, tzinfo=timezone.utc)
+
+    async def scenario() -> dict:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            for i, extra in enumerate(positions, start=1):
+                await conn.execute(
+                    insert(FundProposal).values(
+                        id=i, recorded_at=now, symbol=f"S{i}", role="r", action="BUY",
+                        conviction=0.5, horizon_days=90, notional_eur=1000.0, thesis="t",
+                    )
+                )
+                await conn.execute(
+                    insert(FundPosition).values(
+                        proposal_id=i, symbol=f"S{i}", quote_symbol=f"S{i}", **extra
+                    )
+                )
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return (await health_module._freshness(now=now))["fund_valuation"]
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    return run(scenario())
+
+
+def test_an_empty_book_serves_zero_lines_to_value():
+    """L'état de production du 2026-11-08 : `no_rows` ET 0 attendu, donc légitime."""
+    entry = _fund_freshness([])
+    assert entry["unavailable_reason"] == "no_rows"
+    assert entry["rows_expected"]["count"] == 0
+    assert entry["rows_expected"]["criterion"], "le critère est servi, pas seulement appliqué"
+
+
+def test_an_entered_line_is_counted_sold_or_not():
+    """Une ligne entrée a au moins sa séance d'entrée à valoriser, soldée ou
+    non. Une ligne dont l'entrée n'est pas posée ne l'est pas : le job n'a pas
+    encore de prix à écrire."""
+    entry = _fund_freshness(
+        [
+            {"entry_date": date(2026, 11, 6), "entry_price": 10.0},
+            {"entry_date": date(2026, 11, 2), "entry_price": 5.0, "exit_date": date(2026, 11, 5)},
+            {"entry_price": None, "pending_reason": "no_close"},
+        ]
+    )
+    assert entry["unavailable_reason"] == "no_rows"
+    assert entry["rows_expected"]["count"] == 2

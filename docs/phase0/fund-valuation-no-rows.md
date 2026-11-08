@@ -61,3 +61,18 @@ seuil` : elle doit dire `aucune ligne` et pourquoi c'est acceptable.
 
 Aucune colonne neuve : le compte se lit sur `fund_position`, déjà créée par
 `create_all`. Pas de DDL manuel attendu.
+
+## 4. Ce que la correction a tranché (dette D2-b, 2026-11-08)
+
+- `/health` sert `freshness.fund_valuation.rows_expected = {count, criterion}`
+  quand le jeu est `no_rows`. Critère retenu : `fund_position.entry_price IS
+  NOT NULL`, **soldée ou non** — l'`exit_date IS NULL` du §3 est écarté : une
+  ligne soldée a elle aussi sa séance d'entrée à valoriser, écrite dans la même
+  passe que l'entrée.
+- `check_schedules._verdict` : `no_rows` + `count == 0` ⇒ sain, avec
+  « aucune ligne, et 0 attendue » ; `count > 0` ou jeu sans attendu, passage
+  constaté ⇒ alerte `JAMAIS ÉCRIT` ; compte illisible ou passage non
+  constatable ⇒ indécidable. `table_unreadable` ⇒ indécidable, plus jamais sain.
+- Rejoué (`watchdog`) : **0/10** `no_rows` classé sain, contre 10/10 avant.
+  Bloc servi en production le 2026-11-08T19:18Z passé dans le nouveau verdict :
+  aucune alerte — le livre vide reste légitime.

@@ -53,7 +53,7 @@ pourrait que renoncer.
 # et fait `issubclass(param.annotation, Context)`. Sur une chaîne, `TypeError`
 # à l'import — l'application ne démarre plus. Un test verrouille l'absence.
 
-from typing import Any
+from typing import Any, Awaitable, Callable
 
 from mcp.server.fastmcp import FastMCP
 
@@ -75,8 +75,14 @@ _EMPTY_ON_UNKNOWN = (
 )
 
 
-def register(server: FastMCP) -> None:
-    """Enregistre les 30 outils de la famille ticker."""
+def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any]]]]:
+    """Enregistre les outils de la famille ticker et les rend par leur nom.
+
+    Le dictionnaire rendu sert `tickers_batch` (`app/mcp_tools_batch.py`),
+    qui appelle ces fonctions directement : passer par `server.call_tool`
+    rendrait des blocs de contenu sérialisés, et le gestionnaire d'outils du
+    SDK est un attribut privé.
+    """
 
     # --- Identité et prix ---------------------------------------------------
 
@@ -1743,3 +1749,13 @@ def register(server: FastMCP) -> None:
             if v is not None
         }
         return await relay_get(f"/api/v1/ticker/{symbol}/dcf", params or None)
+
+    # Les fonctions décorées sont les fonctions d'origine (`server.tool()` les
+    # rend telles quelles) : les ramasser ici évite une liste recopiée à la
+    # main, qu'un outil ajouté oublierait. Un test confronte ce dictionnaire
+    # aux outils réellement enregistrés.
+    return {
+        name: fn
+        for name, fn in locals().items()
+        if name.startswith("ticker_") and callable(fn)
+    }

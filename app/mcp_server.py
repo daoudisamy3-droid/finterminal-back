@@ -333,9 +333,12 @@ def build_server() -> FastMCP:
     # boucle. Le coût est nul, `build_server()` n'est appelé qu'au démarrage.
     from app.mcp_tools_data import register as register_data_tools
     from app.mcp_tools_data import register_discovery as register_discovery_tools
+    from app.mcp_tools_batch import register as register_batch_tools
     from app.mcp_tools_ticker import register as register_ticker_tools
 
-    register_ticker_tools(server)
+    ticker_tools = register_ticker_tools(server)
+    # Lot 4 : un outil ticker sur plusieurs symboles, plafond par outil mesuré.
+    register_batch_tools(server, ticker_tools)
     register_data_tools(server)
     # Découverte par le haut : secteurs, industries, distributions sectorielles,
     # valorisation historique du marché, résolution de symbole, mouvements du

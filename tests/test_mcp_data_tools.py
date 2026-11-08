@@ -91,7 +91,7 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 87
+    assert len(names) == 88  # + `tickers_batch` (lot 4)
     # Unicite epinglee par COMPARAISON et non par un NOMBRE : ce test veut
     # l'absence de doublon, pas un total. Ecrit en dur, il se perime a chaque
     # outil ajoute et rougit pour une raison qui n'est pas la sienne — c'est

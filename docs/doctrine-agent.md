@@ -63,6 +63,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
 - **`from __future__ import annotations` est INTERDIT dans les trois modules
   MCP** (`app/mcp_server.py`, `app/mcp_tools_ticker.py`, `app/mcp_tools_data.py`)
   — l'application ne démarre plus du tout. Seule exception du dépôt.
+- **En session cloud, GitHub ne répond qu'en REST** — mesuré le 2026-11-08 :
+  `gh pr list`, `gh pr create`, `gh pr checks` et `gh pr merge` passent par
+  GraphQL, coupé dans ces sessions, et sortent en **HTTP 403**. Lister :
+  `gh api "repos/$R/pulls?state=open"` ; la CI :
+  `gh api "repos/$R/commits/<sha>/check-runs"` ; ouvrir :
+  `gh api -X POST "repos/$R/pulls" -F body=@corps.md` ; fusionner :
+  `gh api -X PUT "repos/$R/pulls/<n>/merge" -f merge_method=squash`.
 - **Un test épinglé qui casse est une décision à prendre, pas un compteur à
   mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
   garde qu'il portait.

@@ -1,10 +1,10 @@
 {
   "routine": [
     {
-      "statut": "EN COURS",
-      "chantier": "D2-b — watchdog : alerter « jamais écrit »",
-      "mis_a_jour": "2026-11-08 19:20 UTC",
-      "reveil_precedent": "2026-11-08 18:02 UTC — dette D2, PR #180 fusionnée",
+      "statut": "AU REPOS",
+      "chantier": "—",
+      "mis_a_jour": "2026-11-08 19:50 UTC",
+      "reveil_precedent": "2026-11-08 19:17 UTC — dette D2-b, PR #183 fusionnée",
       "reveil_prochain": "2026-11-09 02:00 UTC",
       "cadence": "lundi, mercredi et vendredi à 03:00 Paris"
     }
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 4 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -35,13 +35,19 @@
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "URGENT", "pr": "—", "note": "2 785 lignes du 2 août : /health dira stale le 10 novembre" },
-    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "PRÊT", "pr": "#180 fusionnée", "note": "cause tranchée : le livre est vide, le job est sain. Reste à corriger le watchdog, qui compte « jamais écrit » comme sain sur 10 jeux sur 10" },
+    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#183", "note": "le livre est vide, le job est sain ; le watchdog alerte désormais « jamais écrit » : 10/10 no_rows « sains » → 0/10" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
     { "ref": "D4", "type": "dette", "titre": "le watchdog crie à chaque nouveau cron", "etat": "OUVERTE", "pr": "—", "note": "le témoin de journalisation est global, donc la grâce ne protège que le premier cron du projet" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "OUVERTE", "pr": "—", "note": "les cellules des lots 2 et 2 bis portent encore « À faire »" },
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
+    {
+      "date": "2026-11-08",
+      "etape": "Dette D2-b — watchdog",
+      "resultat": "PR #183 : /health sert rows_expected pour fund_valuation, le watchdog alerte JAMAIS ÉCRIT. Mesuré : 10/10 jeux no_rows comptés sains → 0/10. Rejoué sur le payload servi par le MCP : 0 alerte ce soir, le livre est vide.",
+      "suite": "D1 si universe passe stale (attendu le 10 novembre), sinon D4"
+    },
     {
       "date": "2026-11-08",
       "etape": "Dette D2 — Phase 0",

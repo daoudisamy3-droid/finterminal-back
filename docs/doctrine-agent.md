@@ -1,0 +1,100 @@
+# Doctrine pour une session autonome — ce qui ne survit pas à un clone
+
+`CLAUDE.md` est **gitignoré** (`.gitignore:16`). Une session cloud qui clone ce
+dépôt démarre donc sans aucune doctrine : ni les règles non négociables, ni les
+pièges qui ont chacun coûté une mesure. Ce fichier est l'exemplaire **versionné**
+de ce qu'il faut savoir avant d'écrire une ligne. Il ne remplace pas `CLAUDE.md`
+sur le poste de Daoudi — il en porte le noyau, et il est tenu à jour avec lui.
+
+Il est court exprès : il est relu à chaque réveil de la routine, donc chaque
+ligne se paie en jetons trois fois par semaine. Le détail vit dans `docs/*.md`
+(une décision par chantier) et `docs/phase0/*.md` (les mesures qui les
+justifient). **Un document de branche ne connaît que sa propre base** : ses
+compteurs globaux (outils MCP, nombre de concepts) sont vrais à l'écriture et
+faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
+
+## Les règles non négociables
+
+1. **Zéro mock data.** Une valeur absente est `—` ou `null`, jamais une valeur
+   par défaut fabriquée, jamais un `except` silencieux. `null ≠ 0` : `0` est une
+   mesure, `null` est une absence.
+2. **Phase 0 mesurée avant toute ligne dans `app/`.** Les mesures vont dans
+   `docs/phase0/`, rejouables par un script `scripts/measure_*.py`.
+3. **Tout jeu reconstruit part avec sa planification, son seuil d'âge dans
+   `/health` ET le `cron-watchdog` qui le lit.** Les trois, ou rien.
+4. **La livraison se vérifie sur le payload servi par le MCP**, jamais sur le
+   journal Railway, jamais sur l'état du dépôt.
+5. **`FINTERMINAL_API_KEY` n'est PAS un secret** et ne doit jamais être
+   présentée comme telle : le front est un SPA statique, la clé part dans le
+   bundle servi au navigateur. Aucune route d'écriture ne se cache derrière.
+6. **Aucun outil MCP d'écriture, jamais.** C'est l'absence de l'outil qui est la
+   garantie — un modèle qui consulte son propre historique ne doit pas pouvoir
+   le récrire.
+7. **Aucun verdict charia maison, aucun jugement de modèle sur les liens d'une
+   société.** Une exclusion éthique est une ligne d'une liste publiée, citée
+   avec sa date et son URL. Un filtre sectoriel se transcrit depuis une
+   méthodologie publiée (AAOIFI, Dow Jones Islamic, S&P Shariah, MSCI Islamic),
+   page citée par ligne — ce n'est pas un avis, c'est une citation. Daoudi
+   vérifie lui-même le statut Musaffa au moment de décider.
+8. **Format FR, dark mode.** Ne jamais toucher `src/pages/LandingPage.jsx` ni
+   `src/components/ui/` côté front.
+9. **Jamais de mot de passe ni de clé en clair** dans une PR, un commit, un log
+   ou un message. Compter des lignes, nommer des variables — jamais les valeurs.
+
+## Les pièges qui ont coûté un run chacun
+
+- **Pas d'Alembic.** `init_db` fait `create_all` : une colonne ajoutée à une
+  table peuplée exige un `ALTER TABLE` **à la main** (`docs/no-nominal-ddl.md`).
+  Le script concerné doit **refuser d'écrire** et rendre le DDL exact
+  (`REQUIRED_COLUMNS` / `REQUIRED_DDL`), code de sortie 2.
+- **Le compteur d'outils MCP se lit par `list_tools()`**, jamais par un grep,
+  jamais de mémoire :
+  `python -c "import asyncio; from app.mcp_server import build_server; print(len(asyncio.run(build_server().list_tools())))"`.
+  Il est épinglé par **huit assertions dans sept fichiers de test**, dont une qui
+  porte sur un APPEL et qu'aucun motif de nom n'attrape. Les retrouver :
+  `grep -rln "list_tools()" tests/`, puis lire les assertions de chacun.
+- **Ne jamais exporter `FINTERMINAL_API_KEY` pendant `pytest`** : le contrôle
+  d'accès s'active et chaque appel de test sort en 401. `conftest.py` neutralise
+  `DATABASE_URL`, pas celle-là.
+  Lancer : `pytest -m "not network"`.
+- **La CI est l'autorité.** La suite complète a été tuée deux fois par la
+  mémoire du poste de Daoudi ; en cloud, lancer par tranches si nécessaire et
+  conclure sur la CI, jamais sur un run local partiel.
+- **`from __future__ import annotations` est INTERDIT dans les trois modules
+  MCP** (`app/mcp_server.py`, `app/mcp_tools_ticker.py`, `app/mcp_tools_data.py`)
+  — l'application ne démarre plus du tout. Seule exception du dépôt.
+- **Un test épinglé qui casse est une décision à prendre, pas un compteur à
+  mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
+  garde qu'il portait.
+- **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
+  défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
+  trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été
+  trouvé en relisant le résultat servi, titre par titre.
+
+## Ce que cette routine a le droit de faire
+
+Délégation donnée par Daoudi le **2026-11-08**, explicitement et deux fois :
+avancer la roadmap **sans demander de GO**, y compris **fusionner**.
+
+Autorisé : mesurer, coder, tester, ouvrir une PR, **fusionner une PR dont la CI
+est verte**, et laisser Railway déployer `main` tout seul. Rendre compte de
+chaque merge et de chaque action importante dans la discussion.
+
+**Interdit, et ce n'est pas de la prudence déplacée :**
+
+- toucher la table **`transactions`** — seule table non reconstructible du dépôt,
+  sans migration et sans sauvegarde automatique ;
+- toute opération de production : DDL, `refresh_*` sur la base de prod, mutation
+  Railway. Une session cloud **n'a ni `DATABASE_URL` ni jeton Railway**, donc
+  elle en est empêchée par construction ; ne pas chercher à les obtenir ;
+- décider du fond financier ou éthique : trancher et documenter, jamais
+  conseiller un achat, jamais rendre un verdict de conformité ;
+- fusionner une PR dont la CI est rouge, ou dont les tests ont été désactivés
+  pour la faire passer.
+
+## L'interrupteur
+
+Avant toute autre chose, à chaque réveil : si un fichier **`PAUSE`** existe à la
+racine du dépôt sur `main`, **s'arrêter immédiatement** sans rien lire d'autre,
+sans ouvrir de branche et sans écrire une ligne. C'est le frein d'urgence de
+Daoudi : il le pose d'un `touch PAUSE` et d'un commit, il le retire pareil.

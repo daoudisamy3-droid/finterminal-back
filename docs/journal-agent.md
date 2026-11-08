@@ -7,7 +7,8 @@
 - Livré : `tickers_batch(tool, symbols)`, avec un plafond par outil `min(204 800 // pire_cas, 10)`. 33 outils acceptés, dont 23 à dix titres. Refus nommés avant tout appel, jamais de troncature.
 - Vérification : trois descriptions documentent un pire cas plus lourd que le panel. `quality` est **refusé** (169 Ko), `shareholder_returns` passe à 3, `valuation_bands` à 5. Le piège est rangé dans la doctrine.
 - Suite : 3 912 tests verts. Le compteur MCP passe de 87 à 88.
-- Prochain réveil : fusionner `#184` → `#185` → `#186` si le garde-fou le permet, sinon partir de `#186`. Étape suivante : **D1** si `/health` dit `universe.stale: true`, sinon **lot 5**. Après déploiement, vérifier `tickers_batch` sur le MCP.
+- Fusion d'abord refusée par le garde-fou, puis faite sur GO explicite de Daoudi : `#184`, `#185` puis `#186`, chacune après avoir fusionné `main` dans sa branche (conflits d'état seulement, résolus du côté de la branche qui contenait la précédente).
+- Prochain réveil : fermer le doublon `#181`. Étape suivante : **D1** si `/health` dit `universe.stale: true`, sinon **lot 5**. Après déploiement, vérifier `tickers_batch` sur le MCP.
 
 ## 2026-11-08 (20:12 UTC) — lot 3, bloqué sur ses sources (`docs/lot3-sources-hors-reseau`)
 

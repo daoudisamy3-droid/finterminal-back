@@ -4,7 +4,7 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-08 23:40 UTC",
-      "reveil_precedent": "2026-11-08 23:05 UTC — lot 4, PR #186 ouverte (tickers_batch) ; fusion de #184 refusée à nouveau par le garde-fou",
+      "reveil_precedent": "2026-11-08 23:05 UTC — lot 4 livré (tickers_batch) ; #184, #185 et #186 fusionnées sur GO de Daoudi",
       "reveil_prochain": "2026-11-09 00:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,10 +12,10 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 4 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 5 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 4 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -23,7 +23,7 @@
     { "ref": "2", "type": "lot", "titre": "Listes d'exclusion éthique", "etat": "LIVRÉ", "pr": "#178", "note": "sept listes ; name_clean refusé sur les quatre listes de sanctions" },
     { "ref": "2 bis", "type": "lot", "titre": "universe.isin et isin_exact", "etat": "LIVRÉ", "pr": "#179", "note": "AFSC rapproché à 97,25 % contre 56,47 % par ticker" },
     { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "les méthodologies publiées (spglobal.com, msci.com) sont hors du réseau de la session ; autoriser ces domaines ou déposer les PDF dans le dépôt" },
-    { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "EN COURS", "pr": "#186 ouverte", "note": "tickers_batch : 33 outils, 23 à dix titres ; trois plafonds corrigés par le pire cas documenté (quality refusé à 169 Ko)" },
+    { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "LIVRÉ", "pr": "#186", "note": "tickers_batch : 33 outils, 23 à dix titres ; trois plafonds corrigés par le pire cas documenté (quality refusé à 169 Ko)" },
     { "ref": "5", "type": "lot", "titre": "Risque sur les poids actuels", "etat": "PRÊT", "pr": "—", "note": "VaR 95 % seulement : 456 observations contre 504 requises pour le 99 %" },
     { "ref": "6", "type": "lot", "titre": "Backtest", "etat": "PRÊT", "pr": "—", "note": "moteur bt et test SPA d'arch" },
     { "ref": "7", "type": "lot", "titre": "Initiés et détenteurs hors US", "etat": "PRÊT", "pr": "—", "note": "aucun code aujourd'hui" },
@@ -45,8 +45,8 @@
     {
       "date": "2026-11-09",
       "etape": "Lot 4 — outil MCP multi-tickers",
-      "resultat": "PR #186 ouverte, empilée sur #185. tickers_batch applique un outil ticker à plusieurs symboles, avec un plafond par outil dérivé du pire poids d'un titre : 33 outils, 23 à dix titres. La vérification a trouvé que le panel de la Phase 0 sous-estimait trois outils : quality est refusé (169 Ko au défaut), shareholder_returns passe à 3 titres, valuation_bands à 5. 3 912 tests verts. La fusion de #184 a de nouveau été refusée par le garde-fou.",
-      "suite": "fusionner #184, #185 puis #186 d'un clic ; ensuite D1 si universe passe stale le 10 novembre, sinon lot 5"
+      "resultat": "PR #186 fusionnée sur GO de Daoudi, après #184 et #185. tickers_batch applique un outil ticker à plusieurs symboles, avec un plafond par outil dérivé du pire poids d'un titre : 33 outils, 23 à dix titres. La vérification a trouvé que le panel de la Phase 0 sous-estimait trois outils : quality est refusé (169 Ko au défaut), shareholder_returns passe à 3 titres, valuation_bands à 5. 3 912 tests verts. La fusion de #184 a de nouveau été refusée par le garde-fou.",
+      "suite": "vérifier tickers_batch sur le MCP après déploiement ; fermer le doublon #181 ; puis D1 si universe passe stale le 10 novembre, sinon lot 5"
     },
     {
       "date": "2026-11-08",

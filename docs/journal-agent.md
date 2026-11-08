@@ -5,6 +5,7 @@
 - PR `#183`. PAUSE absent ; aucun ticket `arbitrage`, aucune PR ouverte. Étape prise : **D2-b**, D1 n'étant pas encore échue (`universe` à 98 j sur 100 au MCP).
 - `/health` sert `freshness.fund_valuation.rows_expected` (entrée posée, non soldée) et son critère ; le watchdog sort `JAMAIS ÉCRIT` si > 0, « aucune ligne, rien à écrire » si 0, indécidable si illisible. Les neuf autres jeux : `JAMAIS ÉCRIT` dès le passage observé.
 - Mesuré : `no_rows` comptés sains **10/10 → 0/10**. Rejoué sur le bloc servi par le MCP à 19:18 UTC : **0 alerte ce soir** (seul `fund_valuation` est `no_rows`, livre vide).
+- CI `pytest` verte, mais **la fusion a été refusée** par le garde-fou de permissions de la session (« Merge Without Review ») : #183 attend un merge à la main.
 - Suite locale : 3 899 passed. Aucun DDL. Obstacle neuf : `python3.13` sans dépendances dans ce conteneur → venv du scratchpad, écrit dans la doctrine.
 - Prochain réveil : vérifier `rows_expected: 0` sur le MCP après déploiement ; puis **D1** si `universe.stale: true` (→ BLOQUÉ, `refresh_universe` en prod), sinon **D4** (Phase 0).
 

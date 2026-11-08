@@ -70,6 +70,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `gh api "repos/$R/commits/<sha>/check-runs"` ; ouvrir :
   `gh api -X POST "repos/$R/pulls" -F body=@corps.md` ; fusionner :
   `gh api -X PUT "repos/$R/pulls/<n>/merge" -f merge_method=squash`.
+- **La fusion elle-même peut être refusée** — mesuré le 2026-11-08 au soir
+  sur `#183` : `gh api -X PUT …/pulls/183/merge` refusé par le classifieur de
+  permissions de la session (« Merge Without Review »), CI pourtant verte. Ne
+  pas contourner (outil MCP de merge, auto-merge) : laisser la PR ouverte, le
+  dire dans le journal et la notification, et ne pas empiler un second lot
+  par-dessus — au réveil suivant, retenter une fois, puis passer.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont

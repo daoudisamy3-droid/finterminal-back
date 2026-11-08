@@ -32,7 +32,7 @@ deux sorties pour que le lien ne se défasse pas en silence.
 | code | sens |
 |---|---|
 | **0** | rien à signaler, OU rien de décidable (`expected_run_observed` à `null`) |
-| **1** | au moins un passage attendu non constaté, ou au moins un jeu périmé |
+| **1** | au moins un passage attendu non constaté, un jeu périmé, un jeu jamais écrit ou une table illisible |
 | **3** | base indisponible — on ne peut même pas lire l'état |
 
 **Un `null` sort en 0, et ce n'est pas de la complaisance.** `null` veut dire
@@ -85,6 +85,10 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
 
     Les fondre ferait perdre la précocité du premier ; n'en garder qu'un
     laisserait passer l'autre moitié des pannes.
+
+    Et deux motifs qui n'ont pas d'âge, donc qu'aucun des deux premiers ne
+    voit : **jeu jamais écrit** (`_never_written`, dette D2) et **table
+    illisible**. Aucune ligne sans âge ne sort plus « saine » par défaut.
     """
     alerts: list[str] = []
     undecided: list[str] = []
@@ -97,6 +101,7 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
         stale = (entry or {}).get("stale")
         age = (entry or {}).get("age_days")
         cap = (entry or {}).get("max_age_days")
+        reason = (entry or {}).get("unavailable_reason")
 
         if observed is False:
             last = schedule.get("last_run") or {}
@@ -111,10 +116,57 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
                 f"{name} | INDÉCIDABLE | attendu {expected} | "
                 "journalisation commencée après cette heure"
             )
+        elif reason == "no_rows":
+            _never_written(name, entry, observed, alerts, undecided, healthy)
+        elif reason is not None:
+            # `table_unreadable` tombait ici dans « sain », avec un âge `None`.
+            # Une table que `/health` ne sait pas lire n'a pas de garant.
+            alerts.append(f"{name} | TABLE ILLISIBLE | {reason}")
         else:
             healthy.append(f"{name} | ok | âge {age} j < seuil {cap} j")
 
     return alerts, undecided, healthy
+
+
+def _never_written(
+    name: str,
+    entry: dict[str, Any],
+    observed: bool | None,
+    alerts: list[str],
+    undecided: list[str],
+    healthy: list[str],
+) -> None:
+    """Un jeu dont la table est VIDE. Sa branche à part, et c'est la dette D2.
+
+    Mesuré le 2026-11-08 : cette branche n'existait pas, et 10/10 jeux `no_rows`
+    sortaient sains avec « âge None j < seuil ». `stale` y reste `null` pour
+    toujours — il n'y a aucune date à vieillir —, donc un cron qui tourne sans
+    jamais écrire n'aurait JAMAIS alerté.
+
+    Le vide n'est légitime que là où `/health` sert `rows_due` et qu'il vaut
+    `0` (`fund_valuation` avec un livre vide). Partout ailleurs, une table vide
+    après un passage observé est une panne. Un compte illisible (`null`) ne
+    prouve rien et reste indécidable : `null ≠ 0`.
+    """
+    if "rows_due" in entry:
+        due = entry["rows_due"]
+        criterion = entry.get("rows_due_criterion") or "critère non servi"
+        if due is None:
+            undecided.append(
+                f"{name} | INDÉCIDABLE | aucune ligne | compte dû illisible ({criterion})"
+            )
+        elif due == 0:
+            healthy.append(f"{name} | ok | aucune ligne | rien à écrire : 0 ({criterion})")
+        else:
+            alerts.append(
+                f"{name} | JAMAIS ÉCRIT | aucune ligne | {due} dues ({criterion})"
+            )
+    elif observed is True:
+        alerts.append(f"{name} | JAMAIS ÉCRIT | aucune ligne | passage attendu constaté")
+    else:
+        # Mode manuel, ou pas de passage attendu : rien ne dit encore que le
+        # jeu aurait dû être écrit. Compté et affiché, pas crié.
+        undecided.append(f"{name} | INDÉCIDABLE | aucune ligne | aucun passage attendu constaté")
 
 
 def main(argv: list[str] | None = None) -> int:

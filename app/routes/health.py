@@ -160,6 +160,7 @@ from app.db.models import (
     DiscoveryMetrics,
     ExclusionSourceState,
     FinancialMetrics,
+    FundPosition,
     FundValuation,
     SchedulerRun,
     ThirteenFBreadth,
@@ -369,6 +370,27 @@ _SLICE_SCOPE_PROVENANCE: dict[str, str] = {
 # donc pas se fermer de l'extérieur sur la table entière, ce qui était tout son
 # intérêt. Un `count(*)` sur 128 lignes retrouvées par `ix_universe_provenance`.
 _FRESHNESS_SCOPE_ROWS: frozenset[str] = frozenset({"universe_b3_listed"})
+
+# Les jeux dont une table VIDE peut être légitime, et le compte qui le dit.
+#
+# Mesuré le 2026-11-08 (`docs/phase0/fund-valuation-no-rows.md`) : le
+# watchdog classait 10/10 jeux `no_rows` comme sains, donc un jeu jamais écrit
+# n'alertait jamais. Alerter sur tout `no_rows` aurait crié le soir même sur
+# `fund_valuation`, dont le vide était juste (0 proposition, 0 ligne au livre).
+# Le seul moyen de distinguer les deux est de SERVIR ce qu'il y avait à écrire.
+#
+# `entry_date IS NOT NULL`, et pas « ouverte » comme l'écrivait la Phase 0 :
+# c'est le prédicat même de `fund_scorecard.exposed_on`, et une ligne entrée
+# puis soldée a été exposée au moins une séance — une table vide est alors une
+# panne aussi. Les jeux absents de ce registre n'ont aucun vide légitime en
+# production.
+_FRESHNESS_ROWS_DUE: dict[str, tuple[Any, str]] = {
+    "fund_valuation": (
+        FundPosition.entry_date.isnot(None),
+        "fund_position rows with entry_date set: each was exposed at least one "
+        "session, so at least one valuation is due",
+    ),
+}
 
 # Les jeux pour lesquels on mesure ce que l'amont ne publie plus.
 #
@@ -837,6 +859,23 @@ async def _scope_rows(conn: Any, name: str) -> int | None:
         return None
 
 
+async def _rows_due(name: str) -> int | None:
+    """Ce que le jeu DEVAIT contenir au moins. `None` si illisible, jamais `0`.
+
+    Dans sa propre connexion, pour la même raison que `_withdrawn_slices` : sur
+    asyncpg, une requête qui échoue avorte la transaction implicite, et les
+    lignes suivantes de `freshness` tomberaient avec elle.
+    """
+    condition, _ = _FRESHNESS_ROWS_DUE[name]
+    query = select(func.count()).select_from(condition.left.table).where(condition)
+    try:
+        async with engine.connect() as conn:
+            return int((await conn.execute(query)).scalar_one())
+    except Exception as e:  # noqa: BLE001
+        logger.info("health rows_due %s illisible : %s", name, e)
+        return None
+
+
 def _unreadable(name: str, reason: str) -> dict[str, Any]:
     """Une ligne qu'on n'a pas pu lire. Jamais un `stale: false` de complaisance."""
     return {
@@ -1083,6 +1122,11 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                     rows_in_scope = await _scope_rows(conn, name)
                     if rows_in_scope is not None:
                         entry["rows"] = rows_in_scope
+                if name in _FRESHNESS_ROWS_DUE:
+                    # Servi même illisible, à `null` : c'est ce qui sépare
+                    # « rien à écrire » de « on ne sait pas » pour le watchdog.
+                    entry["rows_due"] = await _rows_due(name)
+                    entry["rows_due_criterion"] = _FRESHNESS_ROWS_DUE[name][1]
                 if name in _WITHDRAWN_UPSTREAM_TRACKED:
                     # HORS de cette connexion, délibérément : la colonne peut
                     # ne pas exister, et sur asyncpg une requête qui échoue

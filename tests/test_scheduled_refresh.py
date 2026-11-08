@@ -912,3 +912,162 @@ def test_the_watchdog_reads_the_SAME_function_that_health_serves():
     import scripts.check_schedules as watchdog
 
     assert watchdog._freshness is health_module._freshness
+
+
+# ---------------------------------------------------------------------------
+# Dette D2 : un jeu JAMAIS ÉCRIT n'est pas un jeu sain
+# ---------------------------------------------------------------------------
+#
+# Mesuré le 2026-11-08 (`docs/phase0/fund-valuation-no-rows.md`) : `_verdict`
+# classait 10/10 jeux `no_rows` comme sains, avec la ligne
+# « âge None j < seuil 4 j ». Un jeu dont la table reste vide alors que son
+# cron tourne n'alertait donc jamais — `stale` reste `null` pour toujours,
+# puisqu'il n'y a aucune date à vieillir.
+
+
+def _never_written(
+    *, observed: bool | None = True, mode: str = "scheduled", **extra: Any
+) -> dict[str, Any]:
+    entry = _entry(observed=observed, mode=mode, reason="no_rows")
+    entry.update({"age_days": None, "stale": None, **extra})
+    return entry
+
+
+def test_an_EMPTY_table_whose_cron_DID_run_wakes_the_watchdog():
+    """Le cas de D2 sur les neuf jeux sans critère : une table vide n'y est
+    jamais légitime en production, et le passage attendu a eu lieu."""
+    from scripts.check_schedules import _verdict
+
+    alerts, undecided, healthy = _verdict(
+        {"analyst_estimates_capture": _never_written()}
+    )
+    assert len(alerts) == 1 and "JAMAIS ÉCRIT" in alerts[0]
+    assert not healthy
+    assert _run_watchdog({"analyst_estimates_capture": _never_written()}) == 1
+
+
+def test_an_empty_table_is_UNDECIDABLE_before_the_first_expected_run():
+    """Avant le premier passage observé, le vide est l'état de mise en service :
+    crier là-dessus serait la dette D4, pas une alerte."""
+    from scripts.check_schedules import _verdict
+
+    alerts, undecided, healthy = _verdict(
+        {"fund_valuation": _never_written(observed=None)}
+    )
+    assert not alerts and not healthy and len(undecided) == 1
+
+
+def test_an_empty_book_is_a_LEGITIMATE_empty_valuation():
+    """`fund_valuation` le 2026-11-08 : zéro proposition, zéro ligne entrée.
+    Le job n'a rien à écrire, et le watchdog doit le dire — avec la raison,
+    pas avec un âge `None`."""
+    from scripts.check_schedules import _verdict
+
+    entry = _never_written(rows_due=0, rows_due_criterion="lignes entrées au livre")
+    alerts, undecided, healthy = _verdict({"fund_valuation": entry})
+    assert not alerts and not undecided
+    assert "aucune ligne" in healthy[0]
+    assert "lignes entrées au livre" in healthy[0]
+    assert _run_watchdog({"fund_valuation": entry}) == 0
+
+
+def test_an_entered_line_that_was_NEVER_valued_wakes_the_watchdog():
+    """La panne que la Phase 0 a nommée : une proposition enregistrée, une
+    entrée posée, et le job qui n'écrit toujours rien. Chaque soir ainsi est
+    un trou définitif dans la série qui porte l'alpha."""
+    from scripts.check_schedules import _verdict
+
+    entry = _never_written(rows_due=2, rows_due_criterion="lignes entrées au livre")
+    alerts, _, healthy = _verdict({"fund_valuation": entry})
+    assert len(alerts) == 1 and "JAMAIS ÉCRIT" in alerts[0] and "2" in alerts[0]
+    assert not healthy
+    assert _run_watchdog({"fund_valuation": entry}) == 1
+
+
+def test_an_UNREADABLE_due_count_is_undecidable_never_zero():
+    """`null ≠ 0` : un compte illisible ne prouve pas que le livre est vide."""
+    from scripts.check_schedules import _verdict
+
+    entry = _never_written(rows_due=None, rows_due_criterion="lignes entrées au livre")
+    alerts, undecided, healthy = _verdict({"fund_valuation": entry})
+    assert not alerts and not healthy and len(undecided) == 1
+
+
+def test_an_UNREADABLE_table_is_never_counted_healthy():
+    """`table_unreadable` tombait dans la même branche « sain » que `no_rows`,
+    avec le même âge `None`. Une table que `/health` ne sait pas lire n'est pas
+    une table dont on peut se porter garant."""
+    from scripts.check_schedules import _verdict
+
+    entry = _never_written(reason="table_unreadable")
+    entry["unavailable_reason"] = "table_unreadable"
+    alerts, _, healthy = _verdict({"exclusions": entry})
+    assert len(alerts) == 1 and "ILLISIBLE" in alerts[0]
+    assert not healthy
+
+
+def test_no_healthy_line_ever_prints_a_None_age():
+    """La phrase fausse de la Phase 0, sur tous les jeux du registre."""
+    from app.routes.health import _freshness_entry
+    from scripts.check_schedules import _verdict
+
+    today = date(2026, 11, 8)
+    for name in config.FRESHNESS_MAX_AGE_DAYS:
+        entry = {**_freshness_entry(name, None, today), "rows_due": 0}
+        entry["schedule"] = _entry()["schedule"]
+        _, _, healthy = _verdict({name: entry})
+        assert all("None" not in line for line in healthy), name
+
+
+def test_health_serves_the_due_count_of_fund_valuation_on_a_REAL_engine():
+    """Le compte se lit sur `fund_position.entry_date IS NOT NULL` — le prédicat
+    même d'`exposed_on`. Une ligne entrée puis soldée compte : elle a été
+    exposée au moins une séance, donc au moins une valorisation était due."""
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, FundPosition
+
+    async def scenario(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            for row in rows:
+                await conn.execute(insert(FundPosition).values(**row))
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    empty = run(scenario([]))
+    assert empty["fund_valuation"]["unavailable_reason"] == "no_rows"
+    assert empty["fund_valuation"]["rows_due"] == 0
+    assert empty["fund_valuation"]["rows_due_criterion"]
+    # Les neuf autres n'ont pas de critère : leur vide n'est jamais légitime.
+    assert all(
+        "rows_due" not in entry
+        for name, entry in empty.items()
+        if name != "fund_valuation"
+    )
+
+    base = {"symbol": "X", "quote_symbol": "X"}
+    booked = run(
+        scenario(
+            [
+                {**base, "proposal_id": 1},  # proposée, pas encore entrée
+                {**base, "proposal_id": 2, "entry_date": date(2026, 11, 2), "entry_price": 10.0},
+                {
+                    **base,
+                    "proposal_id": 3,
+                    "entry_date": date(2026, 11, 2),
+                    "entry_price": 10.0,
+                    "exit_date": date(2026, 11, 4),
+                },
+            ]
+        )
+    )
+    assert booked["fund_valuation"]["rows_due"] == 2

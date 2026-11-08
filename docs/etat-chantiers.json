@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-08 18:25 UTC",
+      "statut": "EN COURS",
+      "chantier": "D2-b — le watchdog alerte « jamais écrit »",
+      "mis_a_jour": "2026-11-08 19:18 UTC",
       "reveil_precedent": "2026-11-08 18:02 UTC — dette D2, PR #180 fusionnée",
       "reveil_prochain": "2026-11-09 02:00 UTC",
       "cadence": "lundi, mercredi et vendredi à 03:00 Paris"

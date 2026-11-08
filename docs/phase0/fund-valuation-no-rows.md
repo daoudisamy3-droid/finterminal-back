@@ -61,3 +61,27 @@ seuil` : elle doit dire `aucune ligne` et pourquoi c'est acceptable.
 
 Aucune colonne neuve : le compte se lit sur `fund_position`, déjà créée par
 `create_all`. Pas de DDL manuel attendu.
+
+## 4. Après la correction (D2-b) — même script, mêmes fonctions
+
+`python -m scripts.measure_fund_valuation_no_rows watchdog`, rejoué le
+2026-11-08 sur la branche `fix/watchdog-jamais-ecrit` :
+
+| cas | avant | après |
+|---|---|---|
+| `no_rows`, passage observé, aucun compte dû servi | 10/10 « sain » | **10/10 « alerte » `JAMAIS ÉCRIT`** |
+| témoin : écrit une fois, âge = seuil + 1 | 10/10 « alerte » | 10/10 « alerte » (inchangé) |
+
+`/health` sert désormais, sur `fund_valuation` seulement, `rows_due` (le nombre
+de `fund_position` dont `entry_date` est posée) et `rows_due_criterion`. Le
+critère s'écarte de la §3 sur un point : **les lignes soldées comptent aussi**.
+`fund_scorecard.exposed_on` lit `entry_date`, et une ligne entrée puis sortie a
+été exposée au moins une séance — une table vide est alors une panne aussi.
+
+Rejoué sur le payload de `/health` servi par le MCP le 2026-11-08T19:24Z, avec
+le `rows_due: 0` que servira le livre vide : **0 alerte**, `fund_valuation | ok
+| aucune ligne | rien à écrire : 0`. Aucun autre jeu n'est `no_rows` en
+production ce jour-là, donc le déploiement ne fait crier personne.
+
+Effet de bord voulu : `table_unreadable` sortait lui aussi « sain » avec un âge
+`None` ; il sort maintenant en alerte `TABLE ILLISIBLE`.

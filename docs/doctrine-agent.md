@@ -80,6 +80,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   lancer `pip install -r requirements-dev.txt` pour « réparer » : il tire des
   conflits d'épingles (`claude-agent-sdk` veut `mcp>=1.23`, le dépôt tient
   `mcp==1.12.4`) et ne change rien au problème. La CI utilise 3.13 elle aussi.
+  **Mesuré à nouveau le 2026-11-08 au soir : ça dépend du conteneur.** Dans
+  celui-là, AUCUN interpréteur n'avait `pytest` ni `sqlalchemy`. Ce qui marche
+  sans rien toucher au système : un venv dans le scratchpad,
+  `uv venv -p 3.13 $S/venv && VIRTUAL_ENV=$S/venv uv pip install -r requirements-dev.txt`
+  (une minute), puis `$S/venv/bin/python -m pytest -m "not network"` —
+  3 900 tests en 4 min 40, sans conflit d'épingles dans un venv neuf.
 - **Un test épinglé qui casse est une décision à prendre, pas un compteur à
   mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
   garde qu'il portait.

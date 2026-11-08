@@ -61,3 +61,11 @@ seuil` : elle doit dire `aucune ligne` et pourquoi c'est acceptable.
 
 Aucune colonne neuve : le compte se lit sur `fund_position`, déjà créée par
 `create_all`. Pas de DDL manuel attendu.
+
+## 4. Après la correction (D2-b)
+
+Rejoué le 2026-11-08 sur la branche de correction : `no_rows_counted_healthy`
+passe de **10/10 à 0/10**, `stale_counted_alert` reste 10/10. Rejoué aussi sur
+le bloc `freshness` servi par le MCP à 19:18 UTC, avec `rows_expected: 0` (le
+livre est vide) : **0 alerte**, 1 indécidable (`cvm_financial_metrics`, inchangé),
+et `fund_valuation | ok | aucune ligne | rien à écrire (0 ligne attendue)`.

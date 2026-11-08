@@ -912,3 +912,118 @@ def test_the_watchdog_reads_the_SAME_function_that_health_serves():
     import scripts.check_schedules as watchdog
 
     assert watchdog._freshness is health_module._freshness
+
+
+# ---------------------------------------------------------------------------
+# Dette D2 : un jeu JAMAIS ÉCRIT ne doit plus sortir « sain »
+# ---------------------------------------------------------------------------
+#
+# Mesuré le 2026-11-08 (`docs/phase0/fund-valuation-no-rows.md`) : `_verdict`
+# classait 10/10 jeux `no_rows` comme sains, ligne « âge None j < seuil ». Un
+# jeu qui n'a jamais rien écrit n'a pas de date à vieillir, donc `stale` reste
+# `null` pour toujours et le watchdog ne disait jamais rien.
+
+
+def _never_written(**overrides: Any) -> dict[str, Any]:
+    entry = _entry(observed=True, age=None, reason="no_rows", **overrides)
+    entry["stale"] = None
+    return entry
+
+
+def _lines(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
+    from scripts.check_schedules import _verdict
+
+    return _verdict(payload)
+
+
+def test_a_NEVER_WRITTEN_dataset_whose_cron_did_run_wakes_the_watchdog():
+    alerts, _, healthy = _lines({"universe": _never_written()})
+    assert len(alerts) == 1 and "JAMAIS ÉCRIT" in alerts[0]
+    assert healthy == []
+    assert _run_watchdog({"universe": _never_written()}) == 1
+
+
+def test_an_EMPTY_fund_book_is_a_LEGITIMATE_no_rows_and_says_so():
+    """Le cas de la prod le 2026-11-08 : 0 proposition, 0 ligne à valoriser.
+    Crier ce soir apprendrait à ignorer le watchdog (dette D4)."""
+    entry = {**_never_written(), "rows_expected": 0}
+    alerts, undecided, healthy = _lines({"fund_valuation": entry})
+    assert alerts == [] and undecided == []
+    assert "aucune ligne" in healthy[0] and "None" not in healthy[0]
+    assert _run_watchdog({"fund_valuation": entry}) == 0
+
+
+def test_an_OPEN_position_left_unvalued_wakes_the_watchdog():
+    entry = {**_never_written(), "rows_expected": 2}
+    alerts, _, _ = _lines({"fund_valuation": entry})
+    assert len(alerts) == 1 and "JAMAIS ÉCRIT" in alerts[0] and "2" in alerts[0]
+
+
+def test_an_UNREADABLE_count_of_rows_to_write_is_undecidable_never_healthy():
+    """`null` n'est pas `0` : on ne sait pas s'il y avait quelque chose à écrire."""
+    entry = {**_never_written(), "rows_expected": None}
+    alerts, undecided, healthy = _lines({"fund_valuation": entry})
+    assert alerts == [] and healthy == [] and len(undecided) == 1
+
+
+def test_a_never_written_MANUAL_dataset_is_undecidable_not_healthy():
+    """Pas de passage attendu à observer : on ne lui reproche rien, mais on ne
+    l'imprime pas non plus « âge None j < seuil »."""
+    entry = _never_written(mode="manual")
+    entry["schedule"]["expected_run_observed"] = None
+    alerts, undecided, healthy = _lines({"financial_metrics": entry})
+    assert alerts == [] and healthy == [] and len(undecided) == 1
+
+
+def test_a_single_UNREADABLE_table_is_undecidable_not_healthy():
+    entry = _entry(observed=True, age=None, reason="table_unreadable")
+    entry["stale"] = None
+    alerts, undecided, healthy = _lines({"universe": entry})
+    assert healthy == [] and len(undecided) == 1 and "table_unreadable" in undecided[0]
+
+
+def test_health_serves_the_rows_the_fund_valuation_job_HAD_to_write():
+    """Le compte est celui de `value_fund_book` : entrée posée, ligne non
+    soldée. Une entrée en attente n'a encore rien à valoriser."""
+    from sqlalchemy import insert
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    import app.routes.health as health_module
+    from app.db.models import Base, FundPosition
+
+    async def scenario(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            for row in rows:
+                await conn.execute(insert(FundPosition).values(**row))
+        original = health_module.engine
+        health_module.engine = engine
+        try:
+            return await health_module._freshness()
+        finally:
+            health_module.engine = original
+            await engine.dispose()
+
+    base = {"symbol": "AIXA", "quote_symbol": "AIXA.DE"}
+    empty = run(scenario([]))["fund_valuation"]
+    assert empty["unavailable_reason"] == "no_rows"
+    assert empty["rows_expected"] == 0
+    assert "exit_date" in empty["rows_expected_criterion"]
+
+    mixed = run(
+        scenario(
+            [
+                {**base, "proposal_id": 1, "entry_price": 10.0},
+                {**base, "proposal_id": 2, "entry_price": None},
+                {**base, "proposal_id": 3, "entry_price": 9.0, "exit_date": date(2026, 11, 1)},
+            ]
+        )
+    )["fund_valuation"]
+    assert mixed["rows_expected"] == 1
+    # Aucun autre jeu ne porte ce champ : il n'a de sens que pour le livre.
+    assert all(
+        "rows_expected" not in e
+        for n, e in run(scenario([])).items()
+        if n != "fund_valuation"
+    )

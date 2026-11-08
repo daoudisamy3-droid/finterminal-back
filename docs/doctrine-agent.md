@@ -80,6 +80,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   lancer `pip install -r requirements-dev.txt` pour « réparer » : il tire des
   conflits d'épingles (`claude-agent-sdk` veut `mcp>=1.23`, le dépôt tient
   `mcp==1.12.4`) et ne change rien au problème. La CI utilise 3.13 elle aussi.
+  **Mais pas toujours** — mesuré le 2026-11-08 au soir sur un autre conteneur :
+  `python3.13` n'y avait ni `fastapi` ni `pytest` (le `pytest` du `PATH` est un
+  outil `uv` isolé, sans les dépendances). Remède qui marche, sans toucher au
+  système : un venv dans le scratchpad,
+  `python3.13 -m venv $SCRATCH/venv && $SCRATCH/venv/bin/pip install -q -r requirements-dev.txt`
+  (≈ 1 min), puis `$SCRATCH/venv/bin/python -m pytest -m "not network"`
+  (≈ 5 min pour la suite entière).
 - **Un test épinglé qui casse est une décision à prendre, pas un compteur à
   mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
   garde qu'il portait.

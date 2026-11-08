@@ -32,7 +32,7 @@ deux sorties pour que le lien ne se défasse pas en silence.
 | code | sens |
 |---|---|
 | **0** | rien à signaler, OU rien de décidable (`expected_run_observed` à `null`) |
-| **1** | au moins un passage attendu non constaté, ou au moins un jeu périmé |
+| **1** | au moins un passage attendu non constaté, un jeu périmé, ou un jeu jamais écrit alors qu'il avait de quoi l'être |
 | **3** | base indisponible — on ne peut même pas lire l'état |
 
 **Un `null` sort en 0, et ce n'est pas de la complaisance.** `null` veut dire
@@ -110,6 +110,42 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
             undecided.append(
                 f"{name} | INDÉCIDABLE | attendu {expected} | "
                 "journalisation commencée après cette heure"
+            )
+        elif (entry or {}).get("unavailable_reason") == "no_rows":
+            # Jamais écrit : `stale` reste `null` pour toujours, faute de date à
+            # vieillir. Mesuré le 2026-11-08 : 10/10 jeux `no_rows` sortaient
+            # ici « sains », ligne « âge None j < seuil ».
+            if "rows_expected" in (entry or {}):
+                todo = entry["rows_expected"]
+                if todo is None:
+                    undecided.append(
+                        f"{name} | INDÉCIDABLE | aucune ligne | "
+                        "lignes à écrire illisibles"
+                    )
+                elif todo > 0:
+                    alerts.append(
+                        f"{name} | JAMAIS ÉCRIT | aucune ligne | "
+                        f"{todo} ligne(s) à écrire"
+                    )
+                else:
+                    healthy.append(
+                        f"{name} | ok | aucune ligne | rien à écrire (0 ligne attendue)"
+                    )
+            elif observed is True:
+                # Hors `fund_valuation`, une table vide n'est jamais légitime en
+                # production : le cron a tourné et n'a rien laissé.
+                alerts.append(
+                    f"{name} | JAMAIS ÉCRIT | aucune ligne | "
+                    f"passage du {expected} observé"
+                )
+            else:
+                undecided.append(
+                    f"{name} | INDÉCIDABLE | aucune ligne | "
+                    f"mode {schedule.get('mode')}, aucun passage à observer"
+                )
+        elif (entry or {}).get("unavailable_reason"):
+            undecided.append(
+                f"{name} | INDÉCIDABLE | {entry['unavailable_reason']}"
             )
         else:
             healthy.append(f"{name} | ok | âge {age} j < seuil {cap} j")

@@ -160,6 +160,7 @@ from app.db.models import (
     DiscoveryMetrics,
     ExclusionSourceState,
     FinancialMetrics,
+    FundPosition,
     FundValuation,
     SchedulerRun,
     ThirteenFBreadth,
@@ -837,6 +838,37 @@ async def _scope_rows(conn: Any, name: str) -> int | None:
         return None
 
 
+# Ce que `fund_valuation` AVAIT à écrire, servi à côté de son âge. Mesuré le
+# 2026-11-08 (`docs/phase0/fund-valuation-no-rows.md`) : sans lui, un `no_rows`
+# ne distingue pas un livre vide (0 proposition, état de la prod ce jour-là) d'un
+# job qui laisse des lignes ouvertes sans valorisation — et le watchdog classait
+# les deux « sains ». C'est le périmètre de `scripts/value_fund_book.py` :
+# entrée posée, ligne non soldée. Une entrée en attente n'a rien à valoriser.
+_FUND_ROWS_EXPECTED_CRITERION = (
+    "fund_position rows with entry_price IS NOT NULL AND exit_date IS NULL"
+)
+
+
+async def _fund_rows_expected() -> int | None:
+    """Le nombre de lignes du livre à valoriser. `None` si illisible.
+
+    Dans SA PROPRE connexion, comme `_withdrawn_slices` : sur asyncpg, une
+    requête qui échoue avorte la transaction de la boucle de `_freshness`.
+    """
+    query = (
+        select(func.count())
+        .select_from(FundPosition)
+        .where(FundPosition.entry_price.is_not(None))
+        .where(FundPosition.exit_date.is_(None))
+    )
+    try:
+        async with engine.connect() as conn:
+            return int((await conn.execute(query)).scalar_one())
+    except Exception as e:  # noqa: BLE001
+        logger.info("health fund_valuation rows_expected illisible : %s", e)
+        return None
+
+
 def _unreadable(name: str, reason: str) -> dict[str, Any]:
     """Une ligne qu'on n'a pas pu lire. Jamais un `stale: false` de complaisance."""
     return {
@@ -1083,6 +1115,13 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                     rows_in_scope = await _scope_rows(conn, name)
                     if rows_in_scope is not None:
                         entry["rows"] = rows_in_scope
+                if name == "fund_valuation":
+                    # `null` si illisible, jamais `0` : le watchdog en fait un
+                    # « indécidable », pas un « rien à écrire ».
+                    entry["rows_expected"] = await _fund_rows_expected()
+                    entry["rows_expected_criterion"] = (
+                        _FUND_ROWS_EXPECTED_CRITERION
+                    )
                 if name in _WITHDRAWN_UPSTREAM_TRACKED:
                     # HORS de cette connexion, délibérément : la colonne peut
                     # ne pas exister, et sur asyncpg une requête qui échoue

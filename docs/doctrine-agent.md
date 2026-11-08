@@ -125,9 +125,49 @@ chaque merge et de chaque action importante dans la discussion.
 - fusionner une PR dont la CI est rouge, ou dont les tests ont été désactivés
   pour la faire passer.
 
-## L'interrupteur
+## Les deux vérifications d'entrée — avant toute autre chose
 
-Avant toute autre chose, à chaque réveil : si un fichier **`PAUSE`** existe à la
-racine du dépôt sur `main`, **s'arrêter immédiatement** sans rien lire d'autre,
-sans ouvrir de branche et sans écrire une ligne. C'est le frein d'urgence de
-Daoudi : il le pose d'un `touch PAUSE` et d'un commit, il le retire pareil.
+### 1. `PAUSE` — le frein de Daoudi
+
+Si un fichier **`PAUSE`** existe à la racine du dépôt sur `main`, **s'arrêter
+immédiatement** sans rien lire d'autre, sans ouvrir de branche et sans écrire une
+ligne. Il le pose et le retire depuis son téléphone, en un commit.
+
+### 2. `.agent-en-cours` — le verrou, et il n'est pas optionnel
+
+Les réveils sont **horaires** pendant la fenêtre de nuit, et un chantier dure
+souvent plus d'une heure : sans verrou, deux exécutions prennent la même ligne de
+la file et produisent deux PR pour un seul travail. **C'est arrivé le
+2026-11-08 : trois réveils simultanés sur la dette D2-b, trois PR (#181, #182,
+#183) pour une correction, deux à fermer.** Le verrou existe pour ça.
+
+```bash
+git pull --rebase -q origin main
+if [ -f .agent-en-cours ]; then
+  DEBUT=$(head -1 .agent-en-cours)            # l'horodatage est DANS le fichier
+  AGE=$(( $(date -u +%s) - $(date -u -d "$DEBUT" +%s) ))
+  [ "$AGE" -lt 5400 ] && echo "verrou frais ($AGE s) : une autre exécution travaille" && exit 0
+  echo "verrou périmé ($AGE s) : l'exécution précédente est morte, je reprends"
+fi
+date -u +%Y-%m-%dT%H:%M:%SZ > .agent-en-cours
+git add .agent-en-cours && git commit -q -m "chore: verrou posé" && git push -q origin main
+```
+
+**L'âge se lit dans le CONTENU du fichier, jamais sur sa date de modification** :
+un clone neuf donne à chaque fichier la date du clone, donc `date -r` dirait
+toujours « il y a deux secondes » et le verrou ne protégerait rien.
+
+Au-delà de **90 minutes** le verrou est considéré comme périmé et on reprend : une
+exécution morte ne doit pas bloquer la file jusqu'au lendemain.
+
+**Le verrou se retire à la fin, quoi qu'il arrive** — y compris quand l'étape
+échoue, est abandonnée ou bloquée :
+
+```bash
+git pull --rebase -q origin main && git rm -q --cached .agent-en-cours 2>/dev/null
+rm -f .agent-en-cours
+git commit -q -m "chore: verrou retiré" && git push -q origin main
+```
+
+Oublier de le retirer coûte au plus une nuit de file bloquée, puis le délai de
+90 minutes le périme. L'oubli est donc rattrapable ; le chevauchement, non.

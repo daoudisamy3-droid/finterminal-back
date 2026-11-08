@@ -70,6 +70,10 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `gh api "repos/$R/commits/<sha>/check-runs"` ; ouvrir :
   `gh api -X POST "repos/$R/pulls" -F body=@corps.md` ; fusionner :
   `gh api -X PUT "repos/$R/pulls/<n>/merge" -f merge_method=squash`.
+- **Supprimer une branche distante est refusé** — en session cloud comme en
+  local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
+  ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont
+  inoffensives, et Daoudi les retire d'un clic dans GitHub.
 - **En session cloud, l'interpréteur est `python3.13`, pas `python`** — mesuré
   le 2026-11-08 : `python` est un 3.13 **sans les dépendances**
   (`ModuleNotFoundError: dotenv`), alors que `python3.13` les a toutes. Ne pas

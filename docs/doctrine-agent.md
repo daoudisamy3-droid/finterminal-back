@@ -74,6 +74,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont
   inoffensives, et Daoudi les retire d'un clic dans GitHub.
+- **La fusion peut être refusée par le garde-fou de la session** — mesuré le
+  2026-11-08 au soir sur `#181` : `gh api -X PUT …/pulls/<n>/merge` refusé
+  (« Merge Without Review »), alors que `#180` avait fusionné une heure plus
+  tôt. Ne pas contourner (ni par l'outil MCP GitHub, ni autrement) : laisser la
+  PR ouverte, CI verte, le dire dans le journal et notifier Daoudi. Le réveil
+  suivant la retrouve à l'étape 3 et retente la fusion.
 - **En session cloud, l'interpréteur est `python3.13`, pas `python`** — mesuré
   le 2026-11-08 : `python` est un 3.13 **sans les dépendances**
   (`ModuleNotFoundError: dotenv`), alors que `python3.13` les a toutes. Ne pas

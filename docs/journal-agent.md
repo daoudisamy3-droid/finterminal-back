@@ -6,7 +6,7 @@
 - Mesuré, même script que la Phase 0 : un jeu jamais écrit passe de **10/10 « sain » à 10/10 alerte `JAMAIS ÉCRIT`**. `/health` sert `rows_due` sur `fund_valuation` ; `table_unreadable` ne sort plus sain non plus.
 - Rejoué sur le `/health` servi par le MCP à 19:24Z avec `rows_due: 0` : **0 alerte** — seul `fund_valuation` est `no_rows` en prod, le déploiement ne fait crier personne.
 - `pytest -m "not network"` : 3 900 passés. Obstacle neuf rangé dans la doctrine : dans ce conteneur aucun interpréteur n'avait `pytest` → venv `uv` dans le scratchpad.
-- Rien de bloqué. Prochain réveil : vérifier sur le MCP `freshness.fund_valuation.rows_due == 0`, puis **D1** si `universe.stale: true` (→ BLOQUÉ avec la commande `refresh_universe`), sinon **lot 3**.
+- **Fusion refusée** par le garde-fou de la session (« Merge Without Review ») : `#181` reste ouverte, CI verte. Obstacle rangé dans la doctrine. Prochain réveil : retenter la fusion d'abord, puis vérifier sur le MCP `freshness.fund_valuation.rows_due == 0`, puis **D1** si `universe.stale: true` (→ BLOQUÉ avec la commande `refresh_universe`), sinon **lot 3**.
 
 ## 2026-11-08 — dette D2, Phase 0 (`measure/fund-valuation-no-rows`)
 

@@ -80,6 +80,15 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   lancer `pip install -r requirements-dev.txt` pour « réparer » : il tire des
   conflits d'épingles (`claude-agent-sdk` veut `mcp>=1.23`, le dépôt tient
   `mcp==1.12.4`) et ne change rien au problème. La CI utilise 3.13 elle aussi.
+  **Mesuré le 2026-11-08 au soir, sur un autre conteneur : `python3.13` n'avait
+  AUCUNE dépendance** (ni `pytest`, ni `sqlalchemy`, ni `fastapi`). L'état de
+  l'image varie d'une session à l'autre. Ce qui marche dans les deux cas : un
+  venv **isolé** dans le scratchpad —
+  `python3.13 -m venv $SCRATCH/venv && $SCRATCH/venv/bin/pip install -r requirements-dev.txt`
+  — environ une minute, aucun conflit (le conflit d'épingles ne vient que du
+  `claude-agent-sdk` installé au niveau système), puis
+  `env -u FINTERMINAL_API_KEY $SCRATCH/venv/bin/python -m pytest -m "not network"` :
+  3 900 tests en 4 min 45, sans tranche.
 - **Un test épinglé qui casse est une décision à prendre, pas un compteur à
   mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
   garde qu'il portait.

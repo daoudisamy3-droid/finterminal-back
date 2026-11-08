@@ -71,6 +71,45 @@ EXIT_ALERT = 1
 EXIT_NO_DATABASE = 3
 
 
+def _never_written(
+    name: str,
+    entry: dict[str, Any],
+    observed: bool | None,
+    schedule: dict[str, Any],
+    alerts: list[str],
+    undecided: list[str],
+    healthy: list[str],
+) -> None:
+    """Classe un jeu `no_rows`. Mesures : `docs/phase0/fund-valuation-no-rows.md`.
+
+    Un vide n'est légitime que si `/health` sert `rows_expected.count == 0` —
+    aujourd'hui seul `fund_valuation` le sert, et son livre est vide en
+    production. Pour les autres jeux, une table vide après un passage constaté
+    n'est jamais légitime. Alerter sur TOUT `no_rows` aurait crié dès le
+    premier soir sur le livre fictif, et un surveillant qui crie à tort apprend
+    à être ignoré (dette D4).
+    """
+    expected = entry.get("rows_expected")
+    count = expected.get("count") if isinstance(expected, dict) else None
+    criterion = expected.get("criterion") if isinstance(expected, dict) else None
+    last = schedule.get("last_run") or {}
+    seen = last.get("started_at") or "aucune exécution enregistrée"
+
+    if expected is not None and count == 0:
+        healthy.append(f"{name} | ok | aucune ligne, et 0 attendue ({criterion})")
+    elif expected is not None and count is None:
+        undecided.append(f"{name} | INDÉCIDABLE | aucune ligne, attendu illisible")
+    elif observed is True:
+        what = f"{count} ligne(s) attendue(s)" if expected is not None else "table vide"
+        alerts.append(
+            f"{name} | JAMAIS ÉCRIT | {what} | passage constaté {seen}"
+        )
+    else:
+        undecided.append(
+            f"{name} | INDÉCIDABLE | aucune ligne, passage attendu non constatable"
+        )
+
+
 def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
     """Trie les jeux en trois listes : à signaler, indécidables, sains.
 
@@ -97,6 +136,7 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
         stale = (entry or {}).get("stale")
         age = (entry or {}).get("age_days")
         cap = (entry or {}).get("max_age_days")
+        reason = (entry or {}).get("unavailable_reason")
 
         if observed is False:
             last = schedule.get("last_run") or {}
@@ -106,6 +146,16 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
             )
         elif stale is True:
             alerts.append(f"{name} | JEU PÉRIMÉ | âge {age} j >= seuil {cap} j")
+        elif reason == "no_rows":
+            # Un jeu jamais écrit sert `stale: null` pour toujours : aucune date
+            # à vieillir, donc la péremption ne prendra jamais le relais. Avant
+            # la dette D2-b il sortait SAIN, 10 jeux sur 10, avec la phrase
+            # « âge None j < seuil ».
+            _never_written(name, entry, observed, schedule, alerts, undecided, healthy)
+        elif reason is not None:
+            # `table_unreadable` : on n'a pas pu regarder. Pas un cron manqué,
+            # mais jamais « sain » non plus.
+            undecided.append(f"{name} | ILLISIBLE | {reason}")
         elif observed is None and schedule.get("mode") == "scheduled":
             undecided.append(
                 f"{name} | INDÉCIDABLE | attendu {expected} | "

@@ -160,6 +160,7 @@ from app.db.models import (
     DiscoveryMetrics,
     ExclusionSourceState,
     FinancialMetrics,
+    FundPosition,
     FundValuation,
     SchedulerRun,
     ThirteenFBreadth,
@@ -377,6 +378,32 @@ _FRESHNESS_SCOPE_ROWS: frozenset[str] = frozenset({"universe_b3_listed"})
 # INVENTAIRE amont complet à chaque run, donc le seul où « absent de l'amont »
 # se lit comme « pas upserté par le dernier run ».
 _WITHDRAWN_UPSTREAM_TRACKED: frozenset[str] = frozenset({"universe"})
+
+# Les jeux dont une table VIDE peut être légitime, et la condition qui dit
+# combien de lignes il y avait à écrire. Servi sous `rows_expected`, avec son
+# critère, pour que le surveillant distingue « rien à écrire » de « jamais
+# écrit ». Mesuré le 2026-11-08 (`docs/phase0/fund-valuation-no-rows.md`) :
+# sans ce compte, `check_schedules` classait SAINS 10 jeux `no_rows` sur 10.
+#
+# Les neuf autres n'y sont pas, et c'est voulu : en production, leur table vide
+# après un passage constaté n'est jamais légitime.
+#
+# `fund_valuation` : toute ligne ENTRÉE, soldée ou non. Le job écrit la
+# valorisation de la séance d'entrée dans la même passe qui pose l'entrée
+# (`FundBookService.run_evening`, étape 3), donc une ligne entrée et une table
+# vide ne se rencontrent que si le job a échoué à écrire. La Phase 0 proposait
+# `exit_date IS NULL` en plus : écarté, une ligne soldée a elle aussi sa séance
+# d'entrée à valoriser, et la filtrer masquerait un livre dont toutes les
+# lignes seraient sorties sans jamais avoir été valorisées.
+_FRESHNESS_EXPECTED_ROWS: dict[str, tuple[Any, str]] = {
+    "fund_valuation": (
+        select(func.count())
+        .select_from(FundPosition)
+        .where(FundPosition.entry_price.is_not(None)),
+        "fund_position rows with entry_price set (sold or not): "
+        "each has at least its entry session to value",
+    ),
+}
 
 # Le critère, SERVI à côté du verdict — comme `max_age_days` l'est à côté de
 # `age_days`, et comme `abandoned_slices.criterion`. Un lecteur qui ne partage
@@ -837,6 +864,23 @@ async def _scope_rows(conn: Any, name: str) -> int | None:
         return None
 
 
+async def _expected_rows(name: str) -> dict[str, Any]:
+    """Ce que le jeu `name` avait à écrire. `count: null` si illisible.
+
+    Dans SA PROPRE connexion, comme `_withdrawn_slices` : sur asyncpg, une
+    requête qui échoue avorte la transaction implicite, et la boucle de
+    `_freshness` perdrait les lignes suivantes à cause d'un compte annexe.
+    """
+    query, criterion = _FRESHNESS_EXPECTED_ROWS[name]
+    count: int | None = None
+    try:
+        async with engine.connect() as conn:
+            count = int((await conn.execute(query)).scalar_one())
+    except Exception as e:  # noqa: BLE001
+        logger.info("health expected_rows %s illisible : %s", name, e)
+    return {"count": count, "criterion": criterion}
+
+
 def _unreadable(name: str, reason: str) -> dict[str, Any]:
     """Une ligne qu'on n'a pas pu lire. Jamais un `stale: false` de complaisance."""
     return {
@@ -1083,6 +1127,11 @@ async def _freshness(*, now: datetime | None = None) -> dict[str, Any]:
                     rows_in_scope = await _scope_rows(conn, name)
                     if rows_in_scope is not None:
                         entry["rows"] = rows_in_scope
+                if (
+                    name in _FRESHNESS_EXPECTED_ROWS
+                    and entry["unavailable_reason"] == "no_rows"
+                ):
+                    entry["rows_expected"] = await _expected_rows(name)
                 if name in _WITHDRAWN_UPSTREAM_TRACKED:
                     # HORS de cette connexion, délibérément : la colonne peut
                     # ne pas exister, et sur asyncpg une requête qui échoue

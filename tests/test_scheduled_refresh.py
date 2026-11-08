@@ -912,3 +912,90 @@ def test_the_watchdog_reads_the_SAME_function_that_health_serves():
     import scripts.check_schedules as watchdog
 
     assert watchdog._freshness is health_module._freshness
+
+
+# ---------------------------------------------------------------------------
+# Dette D2-b : « jamais écrit » n'est pas « sain »
+#
+# Mesuré le 2026-11-08 (`docs/phase0/fund-valuation-no-rows.md`) : un jeu
+# `no_rows` dont le passage attendu est constaté sortait SAIN sur 10 jeux sur
+# 10, avec la ligne `âge None j < seuil`. `stale` reste `null` indéfiniment sur
+# un jeu jamais écrit : il n'y a aucune date à vieillir, donc aucune alerte de
+# péremption ne pouvait jamais venir prendre le relais.
+# ---------------------------------------------------------------------------
+
+
+def _never_written(*, observed: bool | None = True, expected: dict | None = None) -> dict:
+    entry = _entry(observed=observed, stale=False, reason="no_rows")
+    entry.update({"age_days": None, "stale": None})
+    if expected is not None:
+        entry["rows_expected"] = expected
+    return entry
+
+
+def test_a_dataset_NEVER_written_after_its_run_was_observed_wakes_the_watchdog():
+    """Les neuf jeux sans attendu servi : en production, une table vide après
+    un passage constaté n'est jamais légitime."""
+    code = _run_watchdog(_watchdog_payload(exclusions=_never_written()))
+    assert code == 1
+
+
+def test_an_EMPTY_fund_book_is_a_legitimate_no_rows_and_says_so():
+    """L'état de production du 2026-11-08 : 0 proposition, 0 ligne entrée.
+    Crier là-dessus apprendrait à ignorer le script — c'est déjà la dette D4."""
+    import scripts.check_schedules as watchdog
+
+    payload = {
+        "fund_valuation": _never_written(expected={"count": 0, "criterion": "c"})
+    }
+    assert _run_watchdog(payload) == 0
+    alerts, undecided, healthy = watchdog._verdict(payload)
+    assert (alerts, undecided) == ([], [])
+    # La phrase fausse du 2026-11-08 ne doit plus sortir.
+    assert "None" not in healthy[0]
+    assert "aucune ligne" in healthy[0]
+
+
+def test_an_ENTERED_line_never_valued_wakes_the_watchdog():
+    """Le trou que la Phase 0 nomme : une proposition enregistrée, le job tourne,
+    rien n'est écrit. Une séance non valorisée est un trou DÉFINITIF dans la
+    série qui porte l'alpha."""
+    payload = {
+        "fund_valuation": _never_written(expected={"count": 2, "criterion": "c"})
+    }
+    assert _run_watchdog(payload) == 1
+
+
+def test_an_UNREADABLE_expectation_is_undecided_never_healthy_nor_alarming():
+    """Compte illisible ⇒ on ne sait pas. Ni un `0` fabriqué, ni une alerte."""
+    import scripts.check_schedules as watchdog
+
+    payload = {
+        "fund_valuation": _never_written(expected={"count": None, "criterion": "c"})
+    }
+    assert _run_watchdog(payload) == 0
+    alerts, undecided, healthy = watchdog._verdict(payload)
+    assert (alerts, healthy) == ([], [])
+    assert len(undecided) == 1
+
+
+def test_a_never_written_dataset_whose_run_is_NOT_yet_observable_stays_undecided():
+    """Le premier jour de service : le job n'a peut-être pas encore tourné."""
+    import scripts.check_schedules as watchdog
+
+    payload = {"exclusions": _never_written(observed=None)}
+    assert _run_watchdog(payload) == 0
+    alerts, undecided, healthy = watchdog._verdict(payload)
+    assert (alerts, healthy) == ([], [])
+
+
+def test_an_unreadable_table_is_never_printed_healthy():
+    """`table_unreadable` sortait lui aussi dans la branche « sain », avec
+    `âge None j`. Ce n'est pas une alerte de cron, mais ce n'est pas sain."""
+    import scripts.check_schedules as watchdog
+
+    entry = _entry(reason="table_unreadable")
+    entry.update({"age_days": None, "stale": None})
+    alerts, undecided, healthy = watchdog._verdict({"universe": entry})
+    assert healthy == []
+    assert len(undecided) == 1

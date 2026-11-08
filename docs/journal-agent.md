@@ -8,6 +8,7 @@
 - Écart à la Phase 0 nommé : `exit_date IS NULL` écarté du critère — une ligne soldée a aussi sa séance d'entrée à valoriser.
 - Obstacle neuf, rangé dans la doctrine : `python3.13` n'avait **aucune** dépendance sur ce conteneur ; un venv isolé dans le scratchpad installe `requirements-dev.txt` sans conflit. Suite : 3 900 verts.
 - Fusion d'abord refusée par le garde-fou (« Merge Without Review »), sans contournement ; fusionnée en squash (`3b68a71`) sur le GO explicite de Daoudi, CI verte sur la dernière tête.
+- **Trois sessions de la routine ont démarré à 19:17 UTC** et livré chacune D2-b : `#181`, `#182`, `#183`. `#182` fusionnée, `#183` fermée par une autre session ; `#181` reste ouverte (fermeture refusée par le garde-fou) → à fermer par Daoudi.
 - Prochain réveil : **D1** si `/health` dit `universe.stale: true` (attendu le 2026-11-10) ; sinon **D4**, Phase 0.
 
 ## 2026-11-08 — dette D2, Phase 0 (`measure/fund-valuation-no-rows`)

@@ -4,7 +4,7 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-08 19:50 UTC",
-      "reveil_precedent": "2026-11-08 19:17 UTC — dette D2-b, PR #182 fusionnée sur GO de Daoudi",
+      "reveil_precedent": "2026-11-08 19:17 UTC — trois réveils simultanés sur D2-b ; #182 fusionnée sur GO de Daoudi, #183 fermée, #181 doublon à fermer",
       "reveil_prochain": "2026-11-09 02:00 UTC",
       "cadence": "lundi, mercredi et vendredi à 03:00 Paris"
     }
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 4 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -35,13 +35,19 @@
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "URGENT", "pr": "—", "note": "2 785 lignes du 2 août : /health dira stale le 10 novembre" },
-    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
+    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182 (doublons #181, #183)", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
     { "ref": "D4", "type": "dette", "titre": "le watchdog crie à chaque nouveau cron", "etat": "OUVERTE", "pr": "—", "note": "le témoin de journalisation est global, donc la grâce ne protège que le premier cron du projet" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "OUVERTE", "pr": "—", "note": "les cellules des lots 2 et 2 bis portent encore « À faire »" },
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
+    {
+      "date": "2026-11-08",
+      "etape": "Dette D2-b — trois réveils simultanés",
+      "resultat": "Trois sessions de la routine ont démarré à 19:17 UTC et livré chacune D2-b : #181, #182, #183. #182 fusionnée sur GO de Daoudi, #183 fermée en doublon ; #181 reste ouverte, sa fermeture a été refusée par le garde-fou de la session.",
+      "suite": "Daoudi ferme #181 ; vérifier pourquoi la routine a tiré trois fois"
+    },
     {
       "date": "2026-11-08",
       "etape": "Dette D2-b — correction",

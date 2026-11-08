@@ -78,6 +78,16 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   fusionner par Daoudi` dans la file et l'état, et le notifier. Au réveil
   suivant, retenter une fois avant de prendre une étape neuve. Un GO explicite
   de Daoudi dans la discussion a suffi à faire passer la même requête.
+- **La routine peut tirer plusieurs fois en même temps** — mesuré le
+  2026-11-08 à 19:17 UTC : trois sessions ont pris la même dette D2-b et ouvert
+  `#181`, `#182` et `#183`, toutes vertes, en double. Garde : juste après
+  l'interrupteur, lire `routine.statut` et `routine.mis_a_jour` dans
+  `docs/etat-chantiers.json` sur `main` **et** la liste des branches distantes
+  poussées depuis moins d'une heure (`gh api "repos/$R/branches"`) ; si le
+  statut est `EN COURS` depuis moins de 30 min, ou si une branche récente porte
+  déjà le chantier choisi, s'arrêter sans rien écrire. Fermer une PR en doublon
+  peut être refusé par le garde-fou (« External System Writes ») : la laisser
+  ouverte, la nommer dans le journal.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont

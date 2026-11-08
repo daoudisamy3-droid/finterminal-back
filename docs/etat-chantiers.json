@@ -3,10 +3,10 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-08 19:50 UTC",
-      "reveil_precedent": "2026-11-08 19:17 UTC — trois réveils simultanés sur D2-b ; #182 fusionnée sur GO de Daoudi, #183 fermée, #181 doublon à fermer",
-      "reveil_prochain": "2026-11-09 02:00 UTC",
-      "cadence": "lundi, mercredi et vendredi à 03:00 Paris"
+      "mis_a_jour": "2026-11-08 20:30 UTC",
+      "reveil_precedent": "2026-11-08 20:12 UTC — lot 3 bloqué : sources hors réseau ; fusion de #184 et fermeture de #181 refusées par le garde-fou",
+      "reveil_prochain": "2026-11-08 23:00 UTC",
+      "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
@@ -15,14 +15,14 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 4 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
     { "ref": "1", "type": "lot", "titre": "Portefeuille fictif noté", "etat": "LIVRÉ", "pr": "#177", "note": "noté par le moteur du portefeuille réel ; les deux bibliothèques du plan refusées" },
     { "ref": "2", "type": "lot", "titre": "Listes d'exclusion éthique", "etat": "LIVRÉ", "pr": "#178", "note": "sept listes ; name_clean refusé sur les quatre listes de sanctions" },
     { "ref": "2 bis", "type": "lot", "titre": "universe.isin et isin_exact", "etat": "LIVRÉ", "pr": "#179", "note": "AFSC rapproché à 97,25 % contre 56,47 % par ticker" },
-    { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "PRÊT", "pr": "—", "note": "Phase 0 rendue ; table transcrite des méthodologies publiées, page citée par ligne" },
+    { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "les méthodologies publiées (spglobal.com, msci.com) sont hors du réseau de la session ; autoriser ces domaines ou déposer les PDF dans le dépôt" },
     { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "PRÊT", "pr": "—", "note": "plafond de titres par outil : 23 sur 37 tiennent dix titres" },
     { "ref": "5", "type": "lot", "titre": "Risque sur les poids actuels", "etat": "PRÊT", "pr": "—", "note": "VaR 95 % seulement : 456 observations contre 504 requises pour le 99 %" },
     { "ref": "6", "type": "lot", "titre": "Backtest", "etat": "PRÊT", "pr": "—", "note": "moteur bt et test SPA d'arch" },
@@ -42,6 +42,12 @@
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
+    {
+      "date": "2026-11-08",
+      "etape": "Lot 3 — bloqué sur ses sources",
+      "resultat": "La table d'activités doit être transcrite des méthodologies S&P, Dow Jones Islamic et MSCI, page citée. Leurs sites sont refusés par le réseau de la session : rien n'a été écrit de mémoire. Fusion de #184 et fermeture du doublon #181 refusées par le garde-fou ; elles attendent un clic.",
+      "suite": "fusionner #184 et la PR de ce réveil ; puis lot 4, ou D1 si universe passe stale"
+    },
     {
       "date": "2026-11-08",
       "etape": "Dette D2-b — trois réveils simultanés",

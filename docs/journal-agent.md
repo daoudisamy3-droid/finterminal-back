@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-08 (20:12 UTC) — lot 3, bloqué sur ses sources (`docs/lot3-sources-hors-reseau`)
+
+- PAUSE absent, verrou libre puis posé. Aucun ticket `arbitrage`. PR ouvertes : `#184` (docs, D2 → LIVRÉ, CI verte) et `#181` (doublon de `#182`).
+- Fusion de `#184` **refusée** par le garde-fou (« Merge Without Review »), fermeture de `#181` **refusée** (« External System Writes »). Pas de contournement : les deux attendent un clic de Daoudi. Cette PR-ci part de `#184` et la contient.
+- Étape prise : **lot 3**, première ligne `PRÊT` (D1 tombe le 2026-11-10, pas encore). Premier morceau visé : la table d'activités transcrite des méthodologies S&P / DJIM / MSCI, page citée.
+- Mesuré : `www.spglobal.com` et `www.msci.com` refusés par le proxy de la session. Aucune ligne transcrite de mémoire → lot 3 **BLOQUÉ**, le domaine à autoriser est écrit dans la file.
+- Doctrine : le refus de fusion est la règle en réveil autonome, pas l'exception ; et le réseau sortant est filtré.
+- Prochain réveil : fusionner `#184` puis cette PR si le garde-fou le permet ; sinon partir de cette branche. Étape : **lot 4** (outil MCP multi-tickers), ou **D1** si `/health` dit `universe.stale: true`.
+
 ## 2026-11-08 (soir) — dette D2-b, correction (`fix/d2b-jamais-ecrit`)
 
 - PR `#182`. PAUSE absent ; aucun ticket `arbitrage`, aucune PR ouverte. Étape prise : **D2-b** (D1 tombe le 2026-11-10, pas encore).

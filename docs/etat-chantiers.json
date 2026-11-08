@@ -1,0 +1,54 @@
+{
+  "barre": [
+    { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
+    { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 4 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
+  ],
+  "chantiers": [
+    { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
+    { "ref": "1", "type": "lot", "titre": "Portefeuille fictif noté", "etat": "LIVRÉ", "pr": "#177", "note": "noté par le moteur du portefeuille réel ; les deux bibliothèques du plan refusées" },
+    { "ref": "2", "type": "lot", "titre": "Listes d'exclusion éthique", "etat": "LIVRÉ", "pr": "#178", "note": "sept listes ; name_clean refusé sur les quatre listes de sanctions" },
+    { "ref": "2 bis", "type": "lot", "titre": "universe.isin et isin_exact", "etat": "LIVRÉ", "pr": "#179", "note": "AFSC rapproché à 97,25 % contre 56,47 % par ticker" },
+    { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "PRÊT", "pr": "—", "note": "Phase 0 rendue ; table transcrite des méthodologies publiées, page citée par ligne" },
+    { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "PRÊT", "pr": "—", "note": "plafond de titres par outil : 23 sur 37 tiennent dix titres" },
+    { "ref": "5", "type": "lot", "titre": "Risque sur les poids actuels", "etat": "PRÊT", "pr": "—", "note": "VaR 95 % seulement : 456 observations contre 504 requises pour le 99 %" },
+    { "ref": "6", "type": "lot", "titre": "Backtest", "etat": "PRÊT", "pr": "—", "note": "moteur bt et test SPA d'arch" },
+    { "ref": "7", "type": "lot", "titre": "Initiés et détenteurs hors US", "etat": "PRÊT", "pr": "—", "note": "aucun code aujourd'hui" },
+    { "ref": "8", "type": "lot", "titre": "Fiche d'ordre et frais réels XTB", "etat": "PRÊT", "pr": "—", "note": "les frais font 52 % du gain total du portefeuille réel" },
+    { "ref": "9", "type": "lot", "titre": "Taille selon la volatilité", "etat": "PRÊT", "pr": "—", "note": "1/σ, plafonds 20 % par ligne et 40 % par secteur ; aucun optimiseur moyenne-variance" },
+    { "ref": "10", "type": "lot", "titre": "Régime macro calculé", "etat": "PRÊT", "pr": "—", "note": "probabilités filtrées, jamais lissées : les lissées voient le futur" },
+    { "ref": "11", "type": "lot", "titre": "Comité noté", "etat": "PRÊT", "pr": "—", "note": "chaque argument devient une affirmation falsifiable, résolue par le code" },
+    { "ref": "12", "type": "lot", "titre": "Actualités classées par règles", "etat": "PRÊT", "pr": "—", "note": "aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements" },
+    { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
+    { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
+    { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "URGENT", "pr": "—", "note": "2 785 lignes du 2 août : /health dira stale le 10 novembre" },
+    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "PRÊT", "pr": "#180 fusionnée", "note": "cause tranchée : le livre est vide, le job est sain. Reste à corriger le watchdog, qui compte « jamais écrit » comme sain sur 10 jeux sur 10" },
+    { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
+    { "ref": "D4", "type": "dette", "titre": "le watchdog crie à chaque nouveau cron", "etat": "OUVERTE", "pr": "—", "note": "le témoin de journalisation est global, donc la grâce ne protège que le premier cron du projet" },
+    { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "OUVERTE", "pr": "—", "note": "les cellules des lots 2 et 2 bis portent encore « À faire »" },
+    { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
+  ],
+  "journal": [
+    {
+      "date": "2026-11-08",
+      "etape": "Dette D2 — Phase 0",
+      "resultat": "PR #180 ouverte puis fusionnée seule à 18:13 UTC, CI verte. Le livre fictif est vide (0 proposition, 0 ligne), donc le job est sain : no_rows est la bonne réponse. En cherchant, trouvé que le watchdog classe « jamais écrit » comme sain sur 10 jeux sur 10, avec une phrase fausse.",
+      "suite": "D1 — universe passe stale le 10 novembre"
+    },
+    {
+      "date": "2026-11-08",
+      "etape": "Mise en place de la routine",
+      "resultat": "Doctrine et file d'attente versionnées : CLAUDE.md est gitignoré, donc une session cloud démarrait sans aucune règle. Deux obstacles d'environnement rangés : GitHub ne répond qu'en REST, l'interpréteur est python3.13.",
+      "suite": "premier réveil automatique lundi 03:00"
+    },
+    {
+      "date": "2026-11-08",
+      "etape": "Lot 2 bis — livré et déployé",
+      "resultat": "L'ISIN était dans la source depuis le début. AFSC rapproché à 97,25 % contre 56,47 % par ticker, 1 231 rapprochements surclassés, 108 sociétés que seul l'ISIN atteint.",
+      "suite": "cron-exclusions posé, première exécution samedi 04:00 UTC"
+    }
+  ]
+}

@@ -7,8 +7,8 @@
 - Mesuré : **0/10** `no_rows` classé sain (10/10 avant). Bloc servi en prod à 19:18Z rejoué : aucune alerte, le livre vide reste légitime.
 - Écart à la Phase 0 nommé : `exit_date IS NULL` écarté du critère — une ligne soldée a aussi sa séance d'entrée à valoriser.
 - Obstacle neuf, rangé dans la doctrine : `python3.13` n'avait **aucune** dépendance sur ce conteneur ; un venv isolé dans le scratchpad installe `requirements-dev.txt` sans conflit. Suite : 3 900 verts.
-- **Non fusionnée** : CI `pytest` verte, PR propre, mais le garde-fou de la session a refusé `PUT /pulls/182/merge` (« Merge Without Review »). Pas de contournement. À fusionner d'un clic par Daoudi.
-- Prochain réveil : fusionner `#182` si le garde-fou le permet, puis **D1** si `/health` dit `universe.stale: true` (attendu le 2026-11-10) ; sinon **D4**, Phase 0.
+- Fusion d'abord refusée par le garde-fou (« Merge Without Review »), sans contournement ; fusionnée en squash (`3b68a71`) sur le GO explicite de Daoudi, CI verte sur la dernière tête.
+- Prochain réveil : **D1** si `/health` dit `universe.stale: true` (attendu le 2026-11-10) ; sinon **D4**, Phase 0.
 
 ## 2026-11-08 — dette D2, Phase 0 (`measure/fund-valuation-no-rows`)
 

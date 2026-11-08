@@ -76,7 +76,8 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   que `#180` avait fusionné le même jour. Ne pas contourner (ni outil MCP, ni
   autre route) : laisser la PR ouverte, CI verte, l'écrire `EN COURS — à
   fusionner par Daoudi` dans la file et l'état, et le notifier. Au réveil
-  suivant, retenter une fois avant de prendre une étape neuve.
+  suivant, retenter une fois avant de prendre une étape neuve. Un GO explicite
+  de Daoudi dans la discussion a suffi à faire passer la même requête.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont

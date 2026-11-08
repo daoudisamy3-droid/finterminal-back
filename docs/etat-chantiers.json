@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-08 19:35 UTC",
-      "reveil_precedent": "2026-11-08 19:17 UTC — dette D2-b, PR #182 ouverte, CI verte, fusion refusée par le garde-fou",
+      "mis_a_jour": "2026-11-08 19:50 UTC",
+      "reveil_precedent": "2026-11-08 19:17 UTC — dette D2-b, PR #182 fusionnée sur GO de Daoudi",
       "reveil_prochain": "2026-11-09 02:00 UTC",
       "cadence": "lundi, mercredi et vendredi à 03:00 Paris"
     }
@@ -14,8 +14,8 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 4 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -35,7 +35,7 @@
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "URGENT", "pr": "—", "note": "2 785 lignes du 2 août : /health dira stale le 10 novembre" },
-    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "EN COURS", "pr": "#180 fusionnée, #182 ouverte", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
+    { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
     { "ref": "D4", "type": "dette", "titre": "le watchdog crie à chaque nouveau cron", "etat": "OUVERTE", "pr": "—", "note": "le témoin de journalisation est global, donc la grâce ne protège que le premier cron du projet" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "OUVERTE", "pr": "—", "note": "les cellules des lots 2 et 2 bis portent encore « À faire »" },
@@ -45,8 +45,8 @@
     {
       "date": "2026-11-08",
       "etape": "Dette D2-b — correction",
-      "resultat": "PR #182 ouverte, CI verte, mais la fusion a été refusée par le garde-fou de la session : elle attend un clic de Daoudi. /health sert le nombre de lignes du livre à valoriser ; le watchdog alerte JAMAIS ÉCRIT sur une table vide qui ne devait pas l'être. 0 jeu sur 10 classé sain à tort, contre 10 ; aucune fausse alarme sur la production de ce soir.",
-      "suite": "fusionner #182, puis D1 si universe passe stale le 10 novembre, sinon D4"
+      "resultat": "PR #182 fusionnée sur GO de Daoudi, après un refus du garde-fou de la session. /health sert le nombre de lignes du livre à valoriser ; le watchdog alerte JAMAIS ÉCRIT sur une table vide qui ne devait pas l'être. 0 jeu sur 10 classé sain à tort, contre 10 ; aucune fausse alarme sur la production de ce soir.",
+      "suite": "D1 si universe passe stale le 10 novembre, sinon D4"
     },
     {
       "date": "2026-11-08",

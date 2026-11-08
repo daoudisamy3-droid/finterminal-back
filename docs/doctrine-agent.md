@@ -70,6 +70,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `gh api "repos/$R/commits/<sha>/check-runs"` ; ouvrir :
   `gh api -X POST "repos/$R/pulls" -F body=@corps.md` ; fusionner :
   `gh api -X PUT "repos/$R/pulls/<n>/merge" -f merge_method=squash`.
+- **En session cloud, l'interpréteur est `python3.13`, pas `python`** — mesuré
+  le 2026-11-08 : `python` est un 3.13 **sans les dépendances**
+  (`ModuleNotFoundError: dotenv`), alors que `python3.13` les a toutes. Ne pas
+  lancer `pip install -r requirements-dev.txt` pour « réparer » : il tire des
+  conflits d'épingles (`claude-agent-sdk` veut `mcp>=1.23`, le dépôt tient
+  `mcp==1.12.4`) et ne change rien au problème. La CI utilise 3.13 elle aussi.
 - **Un test épinglé qui casse est une décision à prendre, pas un compteur à
   mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
   garde qu'il portait.

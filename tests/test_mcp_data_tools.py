@@ -52,6 +52,8 @@ def test_exactly_forty_tools_are_registered(tools: dict):
     les deux du screener MONDIAL** (`screener_global`,
     `screener_global_options`), **41 avec `portfolio_historical_stress`** —
     cf. `docs/global-screener.md` et `docs/portfolio-historical-stress.md`.
+    **49 avec `portfolio_order_ticket`** (lot 8b-1, la fiche d'ordre en
+    lecture seule).
 
     Le compteur est épinglé à la main, et c'est voulu : générer les outils
     depuis l'OpenAPI ferait qu'une route ajoutée devienne un outil sans que
@@ -59,7 +61,7 @@ def test_exactly_forty_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 48
+    assert len(tools) == 49  # + `portfolio_order_ticket` (lot 8b-1)
     assert "portfolio_performance" in tools
     assert "cftc_positioning" in tools
     assert "markets_sectors" in tools
@@ -91,7 +93,7 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 88  # + `tickers_batch` (lot 4)
+    assert len(names) == 89  # + `tickers_batch` (lot 4), `portfolio_order_ticket` (lot 8b-1)
     # Unicite epinglee par COMPARAISON et non par un NOMBRE : ce test veut
     # l'absence de doublon, pas un total. Ecrit en dur, il se perime a chaque
     # outil ajoute et rougit pour une raison qui n'est pas la sienne — c'est

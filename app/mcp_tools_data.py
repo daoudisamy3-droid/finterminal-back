@@ -475,6 +475,39 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dca")
 
     @server.tool()
+    async def portfolio_order_ticket(amount_eur: float | None = None) -> dict[str, Any]:
+        """Fiche d'ordre : le frais d'ordre OBSERVÉ, et à partir de quel montant il passe sous 1 %.
+
+        CONSTAT, jamais conseil. Ne dit pas s'il faut passer l'ordre.
+
+        LE FRAIS EST OBSERVÉ, PAS TARIFÉ : `order_fee.observed_fee_eur` est la
+        médiane de ce que le compte réel a payé par ordre, converti au taux du
+        jour de chaque ordre. Seuls les ordres RAPPROCHÉS au centime
+        (`quantité × prix ± frais = net_cash_flow`) sont lus ; les autres sont
+        nommés dans `orders_excluded`. La grille publiée du courtier n'est pas
+        lue.
+
+        `break_even_amount_eur` est le montant au-dessus duquel ce frais passe
+        sous `limit_ratio` (1 %). C'est lui qu'il faut lire quand le verdict
+        est `true`.
+
+        LES ORDRES À FRAIS NUL NE SONT PAS EXPLIQUÉS (`free_rule_known:
+        false`) : le ratio servi, `order_fee_ratio_if_paid`, est celui d'un
+        ordre payé.
+
+        LE VERDICT NE VAUT QUE `true` OU `null`, jamais `false`. Le frais
+        d'ordre est une borne BASSE du coût complet, dont la conversion de
+        change n'est dans aucune table (`missing_components`). Au-dessus de
+        1 %, le coût complet l'est aussi : `limit_exceeded: true`. En
+        dessous, il n'est pas connu : `null`, avec `limit_verdict_reason`.
+
+        `amount_eur` (facultatif, > 0) : le montant envisagé en euros. Sans
+        lui, seuls le frais observé et l'équilibre sont servis.
+        """
+        params = {"amount_eur": amount_eur} if amount_eur is not None else None
+        return await relay_get("/api/v1/portfolio/order-ticket", params=params)
+
+    @server.tool()
     async def portfolio_fx_eurusd() -> dict[str, Any]:
         """Taux EUR/USD courant utilisé pour la valorisation (spot yfinance)."""
         return await relay_get("/api/v1/portfolio/fx/eurusd")

@@ -40,8 +40,8 @@ from typing import Any, Sequence
 
 from app.services.portfolio_engine import _fx_for
 
-# v2 (lot 8b-2) : la séance de la place, sous `session`.
-ORDER_TICKET_SHAPE_VERSION = 2
+# v3 (lot 8b-3) : l'écart estimé, sous `spread`. v2 était la séance de la place.
+ORDER_TICKET_SHAPE_VERSION = 3
 
 # Le seuil de la cellule du lot 8 : « blocage frais > 1 % ».
 FEE_LIMIT_RATIO = 0.01
@@ -85,9 +85,19 @@ def compute_order_ticket(
     transactions: Sequence[dict[str, Any]],
     amount_eur: float | None,
     session: dict[str, Any] | None = None,
+    spread: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Frais d'ordre observé, montant d'équilibre, verdict sur `amount_eur`,
-    et la séance de la place telle que `market_session.compute_session` la rend."""
+    la séance de la place (`market_session.compute_session`) et l'écart estimé
+    (`spread_edge.estimate_spread`), chacun tel que son module le rend.
+
+    **L'écart n'entre PAS dans le verdict**, et c'est délibéré : `limit_ratio`
+    est le seuil de la cellule du lot sur le FRAIS D'ORDRE, et l'écart est une
+    ESTIMATION avec une bande de ±19 % à 0,50 %. L'additionner au frais ferait
+    franchir ou non le seuil selon le bruit de l'estimateur. Il est servi à
+    côté, avec sa bande ; `missing_components` continue de nommer ce que le
+    coût complet n'a pas.
+    """
     orders: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
     for tx in transactions:
@@ -147,4 +157,5 @@ def compute_order_ticket(
         "limit_verdict_reason": verdict_reason,
         "unavailable_reason": "no_paid_order" if observed is None else None,
         "session": session,
+        "spread": spread,
     }

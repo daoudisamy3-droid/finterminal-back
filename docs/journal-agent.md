@@ -8,8 +8,8 @@
 - Livré : `GET /portfolio/order-ticket` et l'outil MCP `portfolio_order_ticket` (88 → 89 outils, huit assertions dans sept fichiers). Frais observé **0,9971 €**, **équilibre à 99,71 €**. `limit_exceeded` vaut `true` ou `null`, jamais `false`.
 - Trouvé en relisant : l'équilibre de la Phase 0 (99,70 €) venait d'un arrondi des frais avant la médiane. Corrigé dans la Phase 0.
 - Suite : 3 945 tests verts sous 3.13, en venv isolé. Payload relu de bout en bout par `relay_get`.
-- **Daoudi a fusionné `#187` (12:44Z) et `#188` (12:50Z) pendant le réveil.** Le squash de `#188` a supprimé le verrou de `main`. `main` a ensuite été fusionnée dans cette branche, avec un conflit d'état levé du côté de la branche. 5a et 5b passent `LIVRÉ`.
-- Prochain réveil (lundi 23:00 UTC) : retenter `#190`, puis partir de `feat/lot8b-fiche-ordre`. **D1** si `universe.stale: true` (attendu le 2026-11-10), sinon **lot 8b-2**.
+- **Daoudi a fusionné `#187` (12:44Z) et `#188` (12:50Z) pendant le réveil, puis `#190`.** Le squash de `#188` a supprimé le verrou de `main`. `main` a ensuite été fusionnée dans cette branche, avec un conflit d'état levé du côté de la branche. 5a, 5b et 6a passent `LIVRÉ`.
+- Prochain réveil (lundi 23:00 UTC) : retenter `#191`, puis partir de `feat/lot8b-fiche-ordre`. **D1** si `universe.stale: true` (attendu le 2026-11-10), sinon **lot 8b-2**.
 
 ## 2026-11-09 (05h Paris) — lot 8a, Phase 0 de la fiche d'ordre (`feat/lot8-fiche-ordre`)
 

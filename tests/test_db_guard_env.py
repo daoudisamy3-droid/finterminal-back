@@ -47,9 +47,17 @@ PROBE_DB = "ft_guard_probe_prod"
 # Les deux modules qui portaient les deux trous, un test rapide dans chacun.
 # Des tests RÉELS, pas un fichier fabriqué pour l'occasion : c'est le chemin de
 # la vraie suite qu'il faut exercer.
+# **CES DEUX CIBLES SONT DES IDENTIFIANTS DE NŒUD, donc un couplage par NOM.**
+# Renommer l'un de ces tests fait sortir le `pytest` enfant en **code 4**
+# (cible introuvable), et le message ne nomme ni le fichier ni le nom : c'est
+# arrivé le 2026-11-09 au lot 7b, où le premier s'appelait encore
+# `test_holders_non_us_returns_404_out_of_coverage`.
+# `test_the_subprocess_targets_still_exist` ci-dessous transforme ce mystère en
+# panne nommée. Avant de renommer un test, chercher son nom :
+# `grep -rn "::<nom>" tests/`.
 SUBPROCESS_TARGETS = [
     # démarre le lifespan réel, donc `init_db` -> `create_all` (trou n°1)
-    "tests/test_holders.py::test_holders_non_us_returns_404_out_of_coverage",
+    "tests/test_holders.py::test_holders_serves_a_NON_US_ticker_and_NAMES_what_the_13F_cannot_say",
     # fait CREATE SCHEMA puis DROP SCHEMA ... CASCADE (trou n°2)
     "tests/test_oauth_provider.py::test_the_configured_client_is_found",
 ]
@@ -465,3 +473,26 @@ def test_a_local_database_url_is_kept_as_is():
 
     assert url == "postgresql://postgres:test@localhost:5433/postgres"
     assert "hôte local" in reason
+
+
+def test_the_subprocess_targets_still_exist():
+    """Le garde-fou du couplage par NOM, et il ne coûte aucune base.
+
+    Les cibles de `SUBPROCESS_TARGETS` sont des identifiants de nœud. Quand
+    l'une est renommée, le `pytest` enfant sort en code 4 et le test de la
+    propriété échoue sur `assert 4 == 0` — sans dire quel nom a bougé. Ici, la
+    collecte seule suffit à le dire, et elle tourne partout.
+    """
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", *SUBPROCESS_TARGETS],
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    assert result.returncode == 0, (
+        "cible de SUBPROCESS_TARGETS introuvable — un test a été renommé : "
+        + result.stdout[-1500:]
+    )

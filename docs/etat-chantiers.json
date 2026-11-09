@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-09 15:45 UTC",
-      "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
+      "mis_a_jour": "2026-11-09 19:15 UTC",
+      "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 fusionnée à 19:12 UTC ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
       "reveil_prochain": "2026-11-09 23:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 6 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -32,7 +32,7 @@
     { "ref": "7b", "type": "lot", "titre": "Initiés et détenteurs hors US — code", "etat": "attend 7a", "pr": "—", "note": "seulement pour les attributs servables à la mesure" },
     { "ref": "8a", "type": "lot", "titre": "Fiche d'ordre — Phase 0", "etat": "LIVRÉ", "pr": "#192 (7eb8b8e)", "note": "frais 1 € fixe observé ; 14 ordres payés sur 14 au-dessus de 1 %, équilibre à 99,71 € (99,70 € avant correction de l'arrondi) ; change illisible dans la table ; EDGE porté, juste de 0,5 à 2 % mais pas en dessous ; exchange_calendars : +4 paquets, rien de déplacé" },
     { "ref": "8b-1", "type": "lot", "titre": "Fiche d'ordre — frais observé et équilibre", "etat": "LIVRÉ", "pr": "#193", "note": "frais observé 0,9971 € (médiane des 14 ordres payés, rapprochés au centime) ; équilibre à 99,71 € ; limit_exceeded vaut true ou null, jamais false ; outil MCP portfolio_order_ticket (89 outils) — à fusionner par Daoudi" },
-    { "ref": "8b-2", "type": "lot", "titre": "Fiche d'ordre — séance de la place", "etat": "EN COURS — à fusionner par Daoudi", "pr": "#194", "note": "exchange et session_date sur la fiche, shape_version 2, 89 outils inchangés ; cinq places recoupées (XETR, XNYS, XNAS, XLON, XTSE), toute autre en 422 ; jour fermé → séance suivante ; hors bornes → null nommé, jamais « fermé »" },
+    { "ref": "8b-2", "type": "lot", "titre": "Fiche d'ordre — séance de la place", "etat": "LIVRÉ", "pr": "#194 (5c8e3cf)", "note": "exchange et session_date sur la fiche, shape_version 2, 89 outils inchangés ; cinq places recoupées (XETR, XNYS, XNAS, XLON, XTSE), toute autre en 422 ; jour fermé → séance suivante ; hors bornes → null nommé, jamais « fermé »" },
     { "ref": "8b-3", "type": "lot", "titre": "Fiche d'ordre — écart estimé EDGE", "etat": "PRÊT", "pr": "—", "note": "fenêtre, nombre de séances et bande de simulation servis ; seuil de saut N à fixer sur mesure" },
     { "ref": "8c", "type": "lot", "titre": "Fiche d'ordre — coût complet", "etat": "BLOQUÉ", "pr": "—", "note": "la grille tarifaire XTB est hors réseau (www.xtb.com refusé) ; autoriser le domaine ou déposer la grille datée dans docs/sources/" },
     { "ref": "9", "type": "lot", "titre": "Taille selon la volatilité", "etat": "PRÊT", "pr": "—", "note": "1/σ, plafonds 20 % par ligne et 40 % par secteur ; aucun optimiseur moyenne-variance" },

@@ -2,6 +2,7 @@
 
 Arborescence arrêtée le 2026-09-16 (base de comparaison : `finterminal-back@5264e39`, `finterminal-front@701f826`, `AUDIT_DATA.md` du 14/09).
 **Avancement relu le 2026-10-24** sur `finterminal-back@580ac52` et `finterminal-front@c331e78`.
+**Recalé le 2026-11-09 (dette D5), et ce que ce recalage NE fait pas est dit :** l’agent MCP porte **90 outils** et non 81 — relus par `list_tools()`, jamais recopiés — et la suite hors réseau collecte **4 182 tests**. Les trois listes de ce fichier n’ont PAS été régénérées : elles datent du 2026-10-24, donc elles ignorent les vingt PR du 8 et du 9 novembre. **Le bloc « équipe du fonds » (lots 0 à 14) n’a jamais vécu ici** : sa file d’exécution est `docs/chantiers.md`, son état machine `docs/etat-chantiers.json`, et sa vue l’artefact. Le re-dériver depuis la page est un chantier à part, et il est nommé plutôt que fait à moitié — une liste reconstruite de mémoire serait pire que celle qui porte sa date.
 **Ce fichier est la copie COMMITÉE d’une page vivante** : la vue à jour est l’artefact « Arborescence FinTerminal », et ses compteurs sont DÉRIVÉS de ses données — le statut d’un élément s’y lit en cherchant son libellé exact dans `DONE`, `PARTIEL` puis `REFUSE`. Les trois listes ci-dessous ont été reconstruites depuis cette source le 2026-10-17, après avoir dérivé d’un mois : elles annonçaient 63 livrés quand la page en comptait 77.
 Règles : rien de payant (clé gratuite sans carte acceptée), aucun doublon avec l’existant, remplacement seulement si meilleur, scraping gardé mais signalé.
 

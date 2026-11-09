@@ -1,5 +1,26 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — dette D5 : l'arborescence disait « À faire » sur huit lots livrés
+
+- **La vue de référence était fausse sur ce qui compte** : les cellules des lots
+  2 à 9 portaient encore « À faire » alors que huit lots sont livrés, et la
+  règle « PR oui, merge seulement avec l'accord de Daoudi » y était encore
+  écrite — levée depuis le 2026-11-08.
+- **Republiée en version 55** : les huit statuts, la règle de merge, un bandeau
+  daté du 9 novembre qui nomme les trois lots bloqués par le réseau et les trois
+  renversements mesurés de ces deux jours, le compteur d'outils MCP (84 → **90**,
+  relu par `list_tools()`) et celui des tests (**4 182** collectés hors réseau).
+- **Ce que je n'ai pas fait est écrit dans la page elle-même** : la liste des
+  livraisons s'arrête à back #177, et les vingt PR du 8 et du 9 novembre n'y
+  sont pas. Une liste reconstruite de mémoire serait pire que celle qui porte sa
+  date.
+- **Côté dépôt**, `docs/arborescence-sources.md` porte désormais sa date de
+  recalage, ses deux compteurs justes, et la phrase qui manquait : le bloc
+  « équipe du fonds » n'a jamais vécu dans ce fichier — sa file est
+  `docs/chantiers.md`.
+- **Prochain pas** : rederiver les trois listes depuis les données de la page,
+  et le lot 10 (régime macro).
+
 ## 2026-11-09 — lot 9b : la route, l'outil, et les huit compteurs
 
 - **`GET /portfolio/sizing?amount=` et `portfolio_sizing(amount)`** : 89 → **90

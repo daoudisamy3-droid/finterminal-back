@@ -475,7 +475,11 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dca")
 
     @server.tool()
-    async def portfolio_order_ticket(amount_eur: float | None = None) -> dict[str, Any]:
+    async def portfolio_order_ticket(
+        amount_eur: float | None = None,
+        exchange: str | None = None,
+        session_date: str | None = None,
+    ) -> dict[str, Any]:
         """Fiche d'ordre : le frais d'ordre OBSERVÉ, et à partir de quel montant il passe sous 1 %.
 
         CONSTAT, jamais conseil. Ne dit pas s'il faut passer l'ordre.
@@ -503,9 +507,29 @@ def register(server: FastMCP) -> None:
 
         `amount_eur` (facultatif, > 0) : le montant envisagé en euros. Sans
         lui, seuls le frais observé et l'équilibre sont servis.
+
+        LA SÉANCE (`session`) : `exchange` est le code MIC de la place, parmi
+        les cinq recoupées — XETR, XNYS, XNAS, XLON, XTSE ; toute autre est
+        refusée en 422, et la place n'est jamais déduite du symbole (un ticker
+        US sans suffixe cote sur XNYS ou XNAS). `session_date` (AAAA-MM-JJ,
+        aujourd'hui UTC par défaut) : si ce jour est fermé, `is_session` vaut
+        `false` et `session` décrit la séance SUIVANTE. Ouverture et clôture
+        en UTC et en heure locale, `early_close` pour une clôture anticipée.
+        Le calendrier ne couvre qu'environ un an devant : au-delà,
+        `session: null` avec `unavailable_reason: "outside_calendar_bounds"`,
+        jamais « fermé ». Sans `exchange` : `session.session: null`,
+        `unavailable_reason: "no_exchange"`.
         """
-        params = {"amount_eur": amount_eur} if amount_eur is not None else None
-        return await relay_get("/api/v1/portfolio/order-ticket", params=params)
+        params = {
+            k: v
+            for k, v in (
+                ("amount_eur", amount_eur),
+                ("exchange", exchange),
+                ("session_date", session_date),
+            )
+            if v is not None
+        }
+        return await relay_get("/api/v1/portfolio/order-ticket", params=params or None)
 
     @server.tool()
     async def portfolio_fx_eurusd() -> dict[str, Any]:

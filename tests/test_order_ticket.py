@@ -147,9 +147,53 @@ def test_route_sert_la_fiche_et_refuse_un_montant_nul():
     ok = client.get("/api/v1/portfolio/order-ticket", params={"amount_eur": 50})
     assert ok.status_code == 200
     body = ok.json()
-    assert body["shape_version"] == 1
+    assert body["shape_version"] == 2
+    assert body["session"] == {"exchange": None, "date": body["session"]["date"],
+                               "session": None, "unavailable_reason": "no_exchange"}
     assert body["limit_exceeded"] is True
     assert body["order_fee"]["orders_reconciled"] == 19
     for montant in (0, -5):
         bad = client.get("/api/v1/portfolio/order-ticket", params={"amount_eur": montant})
         assert bad.status_code == 422
+
+
+def test_route_sert_la_seance_de_la_place_demandee():
+    client = _route_client()
+    ok = client.get("/api/v1/portfolio/order-ticket",
+                    params={"exchange": "xnys", "session_date": "2026-11-26"})
+    assert ok.status_code == 200
+    session = ok.json()["session"]
+    assert session["exchange"] == "XNYS" and session["is_session"] is False
+    assert session["session"]["date"] == "2026-11-27"
+
+
+def test_route_refuse_une_place_non_recoupee():
+    """XPAR existe dans `exchange_calendars`, mais la Phase 0 ne l'a pas recoupée."""
+    bad = _route_client().get("/api/v1/portfolio/order-ticket", params={"exchange": "XPAR"})
+    assert bad.status_code == 422
+
+
+def test_l_outil_mcp_ne_transmet_que_les_parametres_donnes(monkeypatch):
+    """`None` n'est jamais transmis : il deviendrait la chaîne « None »."""
+    import asyncio
+
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+
+    calls: list[tuple] = []
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-order-ticket")
+    module.register(server)
+    asyncio.run(server.call_tool("portfolio_order_ticket", {}))
+    asyncio.run(server.call_tool("portfolio_order_ticket",
+                                 {"exchange": "XETR", "session_date": "2026-12-24"}))
+    assert calls == [
+        ("/api/v1/portfolio/order-ticket", None),
+        ("/api/v1/portfolio/order-ticket", {"exchange": "XETR", "session_date": "2026-12-24"}),
+    ]

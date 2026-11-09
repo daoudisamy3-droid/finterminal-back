@@ -32,6 +32,7 @@ from app.services import mirr
 from app.services.fx import FXService
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
+from app.services.market_session import SUPPORTED_EXCHANGES, compute_session
 from app.services.order_ticket import compute_order_ticket
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
@@ -814,22 +815,35 @@ async def get_dca(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
 @router.get("/order-ticket")
 async def get_order_ticket(
     amount_eur: float | None = Query(None, gt=0),
+    exchange: str | None = Query(None, description="code MIC : " + ", ".join(SUPPORTED_EXCHANGES)),
+    session_date: date | None = Query(None),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Fiche d'ordre : frais d'ordre OBSERVÉ, montant d'équilibre, verdict.
+    """Fiche d'ordre : frais d'ordre OBSERVÉ, montant d'équilibre, verdict, séance.
 
     Lecture seule de `transactions`. Le frais est la médiane de ce que le compte
     a réellement payé par ordre (Phase 0 du lot 8 : un euro fixe), jamais une
     grille tarifaire. `limit_exceeded` ne vaut que `true` ou `null` : le frais
     d'ordre seul est une borne basse du coût complet, dont la jambe de change
-    n'est dans aucune table. La séance et l'écart estimé viendront aux lots 8b-2
-    et 8b-3, sous `shape_version` incrémenté.
+    n'est dans aucune table.
+
+    `exchange` (lot 8b-2) : la séance de cette place le jour `session_date`
+    (aujourd'hui UTC par défaut), ou la suivante s'il est fermé. Seules les cinq
+    places recoupées en Phase 0 §4 sont acceptées ; la place n'est jamais
+    déduite du symbole. L'écart estimé viendra au lot 8b-3.
     """
+    exchange = exchange.upper() if exchange else None
+    if exchange is not None and exchange not in SUPPORTED_EXCHANGES:
+        raise HTTPException(
+            status_code=422,
+            detail=f"place non recoupée : {exchange} (acceptées : {', '.join(SUPPORTED_EXCHANGES)})",
+        )
+    session = compute_session(exchange, session_date or datetime.now(timezone.utc).date())
     result = await db.execute(
         select(Transaction).order_by(Transaction.date, Transaction.id)
     )
     transactions = [tx.to_dict() for tx in result.scalars().all()]
-    return compute_order_ticket(transactions, amount_eur)
+    return compute_order_ticket(transactions, amount_eur, session)
 
 
 @router.put("/dca/target")

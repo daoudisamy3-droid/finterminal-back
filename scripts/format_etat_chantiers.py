@@ -1,0 +1,168 @@
+"""Remet `docs/etat-chantiers.json` dans sa forme, et DÉRIVE ses compteurs.
+
+    python -m scripts.format_etat_chantiers            # écrit le fichier
+    python -m scripts.format_etat_chantiers --check     # échoue si ce n'est pas la forme
+
+Deux pièges se sont produits plusieurs fois le 2026-11-09, et ce script existe
+pour les fermer tous les deux.
+
+**1. Les compteurs écrits à la main.** `lots_total` a été écrit 24 puis 26 puis
+27 pour un contenu qui disait autre chose, `dettes_ouvertes` 7 pour 6, et une
+expression régulière a un jour mangé une ligne du tableau en laissant le fichier
+valide. Les quatre compteurs de la barre se DÉDUISENT du tableau : un chiffre
+écrit à la main est un chiffre qui se périme. Seul `pr_ouvertes` reste une
+saisie — il décrit GitHub, pas ce fichier.
+
+**2. Le reformatage involontaire.** Un `json.dumps(indent=2)` nu éclate chaque
+entrée sur sept lignes : le diff passe de trois lignes à cinq cents, et le
+fichier cesse d'être greppable par `"ref": "8c"`. La forme du dépôt est **une
+ligne par entrée** pour les tableaux, et les champs dépliés pour `routine`, dont
+les valeurs sont longues.
+
+Le script ne décide d'aucun état : il ne touche ni `etat`, ni `note`, ni l'ordre
+des lignes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+ETAT = ROOT / "docs" / "etat-chantiers.json"
+
+LIVRE = "LIVRÉ"
+# `pr_ouvertes` décrit l'état de GitHub, pas celui de ce fichier : il n'est pas
+# dérivable d'ici, donc il est laissé tel quel.
+DERIVED = ("lots_livres", "lots_total", "dettes_ouvertes")
+
+# **3. La ligne rangée dans le mauvais tableau.** Trouvé le 2026-11-09 : la
+# dette D7 avait été insérée dans `journal` au lieu de `chantiers`. Le fichier
+# restait un JSON valide, la page restait affichable, et la dette
+# **n'apparaissait dans aucun compteur** — elle n'était ni ouverte ni livrée,
+# elle n'existait pas. Chaque tableau a donc sa forme, et une ligne qui n'a pas
+# les clés de son tableau fait échouer la vérification.
+SHAPES = {
+    "chantiers": {"ref", "type", "titre", "etat", "pr", "note"},
+    "journal": {"date", "etape", "resultat", "suite"},
+    "barre": {"cle", "libelle", "valeur"},
+}
+
+
+def misplaced(data: dict[str, Any]) -> list[str]:
+    """Les lignes qui n'ont pas les clés de leur tableau."""
+    out = []
+    for key, keys in SHAPES.items():
+        for i, entry in enumerate(data.get(key, [])):
+            if set(entry) != keys:
+                extra = sorted(set(entry) - keys)
+                missing = sorted(keys - set(entry))
+                out.append(
+                    f"{key}[{i}] : clés en trop {extra or '—'}, "
+                    f"manquantes {missing or '—'}"
+                )
+    return out
+
+
+def derive(data: dict[str, Any]) -> dict[str, int]:
+    """Les trois compteurs que le tableau porte déjà."""
+    rows = data["chantiers"]
+    return {
+        "lots_livres": sum(
+            1 for r in rows if r["type"] == "lot" and r["etat"] == LIVRE
+        ),
+        "lots_total": sum(1 for r in rows if r["type"] == "lot"),
+        "dettes_ouvertes": sum(
+            1 for r in rows if r["type"] == "dette" and r["etat"] != LIVRE
+        ),
+    }
+
+
+def _one_line(entry: dict[str, Any]) -> str:
+    inner = ", ".join(
+        f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}"
+        for k, v in entry.items()
+    )
+    return "{ " + inner + " }"
+
+
+def render(data: dict[str, Any]) -> str:
+    """La forme du dépôt, reproduite à l'octet près."""
+    out = io.StringIO()
+    out.write("{\n")
+    keys = list(data.keys())
+    for n, key in enumerate(keys):
+        out.write(f'  {json.dumps(key, ensure_ascii=False)}: [\n')
+        rows = data[key]
+        for i, entry in enumerate(rows):
+            comma = "," if i < len(rows) - 1 else ""
+            if key == "routine":
+                # Champs dépliés : les valeurs de `routine` sont des phrases.
+                out.write("    {\n")
+                fields = list(entry.items())
+                for j, (k, v) in enumerate(fields):
+                    tail = "," if j < len(fields) - 1 else ""
+                    out.write(
+                        f"      {json.dumps(k, ensure_ascii=False)}: "
+                        f"{json.dumps(v, ensure_ascii=False)}{tail}\n"
+                    )
+                out.write(f"    }}{comma}\n")
+            else:
+                out.write(f"    {_one_line(entry)}{comma}\n")
+        out.write("  ]" + ("," if n < len(keys) - 1 else "") + "\n")
+    out.write("}\n")
+    return out.getvalue()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args(argv)
+
+    data = json.loads(ETAT.read_text(encoding="utf-8"))
+    wrong = misplaced(data)
+    if wrong:
+        for line in wrong:
+            sys.stderr.write(f"ligne dans le mauvais tableau — {line}\n")
+        # On ne reformate pas un fichier dont une ligne est égarée : le
+        # reformatage la rendrait plus difficile à retrouver, pas moins.
+        return 1
+    wanted = derive(data)
+    drift = []
+    for bar in data["barre"]:
+        if bar["cle"] in DERIVED and bar["valeur"] != wanted[bar["cle"]]:
+            drift.append((bar["cle"], bar["valeur"], wanted[bar["cle"]]))
+            bar["valeur"] = wanted[bar["cle"]]
+
+    text = render(data)
+    # La sortie doit rester le même document.
+    assert json.loads(text) == data, "le rendu a changé le contenu"
+
+    if args.check:
+        current = ETAT.read_text(encoding="utf-8")
+        if drift:
+            for cle, was, now in drift:
+                sys.stderr.write(f"compteur {cle} : {was} écrit, {now} dans le tableau\n")
+            return 1
+        if current.replace("\r\n", "\n") != text:
+            sys.stderr.write("docs/etat-chantiers.json n'est pas dans sa forme\n")
+            return 1
+        sys.stdout.write("forme et compteurs d'accord avec le tableau\n")
+        return 0
+
+    io.open(ETAT, "w", encoding="utf-8", newline="").write(text)
+    for cle, was, now in drift:
+        sys.stdout.write(f"compteur {cle} corrigé : {was} → {now}\n")
+    sys.stdout.write(
+        "lots %d/%d, dettes ouvertes %d\n"
+        % (wanted["lots_livres"], wanted["lots_total"], wanted["dettes_ouvertes"])
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -2,8 +2,8 @@
   "routine": [
     {
       "statut": "EN COURS",
-      "chantier": "10a-1 et Phase 0 de D4 (session locale)",
-      "mis_a_jour": "2026-11-09 22:35 UTC",
+      "chantier": "8c, Phase 0 du cout complet (session locale)",
+      "mis_a_jour": "2026-11-09 22:45 UTC",
       "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 fusionnée à 19:12 UTC ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
       "reveil_prochain": "2026-11-09 23:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -13,9 +13,9 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 17 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 27 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 28 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -34,10 +34,11 @@
     { "ref": "8b-1", "type": "lot", "titre": "Fiche d'ordre — frais observé et équilibre", "etat": "LIVRÉ", "pr": "#193", "note": "frais observé 0,9971 € (médiane des 14 ordres payés, rapprochés au centime) ; équilibre à 99,71 € ; limit_exceeded vaut true ou null, jamais false ; outil MCP portfolio_order_ticket (89 outils) — à fusionner par Daoudi" },
     { "ref": "8b-2", "type": "lot", "titre": "Fiche d'ordre — séance de la place", "etat": "LIVRÉ", "pr": "#194 (5c8e3cf)", "note": "exchange et session_date sur la fiche, shape_version 2, 89 outils inchangés ; cinq places recoupées (XETR, XNYS, XNAS, XLON, XTSE), toute autre en 422 ; jour fermé → séance suivante ; hors bornes → null nommé, jamais « fermé »" },
     { "ref": "8b-3", "type": "lot", "titre": "Fiche d'ordre — écart estimé EDGE", "etat": "LIVRÉ", "pr": "—", "note": "spread servi sur la fiche d'ordre et l'outil MCP, shape_version 3, 89 outils inchanges. Fenetre 252 seances, aucune seance ecartee (le retrait fabrique un ecart de nuit), saut nomme par max_abs_daily_return, quatre null nommes, aucun verdict de liquidite" },
-    { "ref": "8c", "type": "lot", "titre": "Fiche d'ordre — coût complet", "etat": "BLOQUÉ", "pr": "—", "note": "la grille tarifaire XTB est hors réseau (www.xtb.com refusé) ; autoriser le domaine ou déposer la grille datée dans docs/sources/" },
-        { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
+    { "ref": "8c-1", "type": "lot", "titre": "Fiche d'ordre — cout complet au bareme publie", "etat": "PRÊT", "pr": "—", "note": "Blocage LEVE : le bareme XTB du 29/05/2026 est depose dans docs/sources/ avec son empreinte. Le palier applicable a ce compte est 0 %, pas 0,20 % (zero mois au-dessus de 100 000 EUR). Conversion 0,5 % en semaine, 0,8 % le week-end : l'equilibre passe de 99,71 a 199,41 EUR. Devise de compte et place restent DECLAREES" },
+    { "ref": "8c-2", "type": "lot", "titre": "Fiche d'ordre — l'euro que le bareme n'explique pas", "etat": "BLOQUÉ", "pr": "—", "note": "Le bareme prevoit 0 EUR sur chaque ordre du compte ; 14 ordres sur 19 ont paye 0,99 a 1,01 EUR. Un bareme perime ne l'explique pas : 5 desaccords portent sur des ordres POSTERIEURS au 29/05/2026. Bloque sur un arbitrage de Daoudi (son releve ou XTB), plus sur un document" },
+    { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
-            { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
+    { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
     { "ref": "10a-2", "type": "lot", "titre": "Regime macro — servir l'axe stress", "etat": "PRÊT", "pr": "—", "note": "route, outil MCP, et le trio planification + seuil age + watchdog ; le service cron Railway reste a poser a la main" },
     { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
     { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation, liquidite, seuils", "etat": "BLOQUÉ", "pr": "—", "note": "un seuil de regime est un choix, pas une mesure : arbitrage a poser par ticket" },
@@ -48,14 +49,15 @@
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "EN COURS", "pr": "—", "note": "les 2 785 lignes du min sont toutes retirees de l'amont (46 places) ; sur les lignes confirmees le min est a 34 j. Surveillant corrige : ARRIERE AMONT en code 0. Reste l'arbitrage : cesser ou non de servir ces 4 225 lignes" },
     { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182 (doublons #181, #183)", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
-        { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "regle vraie par coincidence : le temoin global (2026-09-19) et les dates de declaration (2026-09-18 au plus tot) sont a un jour l'un de l'autre. Ajouter declared_on au Job et le lire dans la regle. NE CHANGE AUCUN VERDICT aujourd'hui : protege le prochain cron cree. Priorite basse" },
+    { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "regle vraie par coincidence : le temoin global (2026-09-19) et les dates de declaration (2026-09-18 au plus tot) sont a un jour l'un de l'autre. Ajouter declared_on au Job et le lire dans la regle. NE CHANGE AUCUN VERDICT aujourd'hui : protege le prochain cron cree. Priorite basse" },
     { "ref": "D4-b", "type": "dette", "titre": "le temoin de journalisation est global", "etat": "OUVERTE", "pr": "—", "note": "latent : mesure du 2026-11-09, un temoin par jeu changerait ZERO verdict sur neuf jeux, et seul il rendrait muet le cas de D4-a. A faire apres D4-a" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "EN COURS", "pr": "—", "note": "artefact republie en version 55 le 2026-11-09 : statuts des lots 2 a 9, regle de merge levee, compteurs d'outils (90) et de tests (4 182). Reste a rederiver les trois listes de docs/arborescence-sources.md et la liste LIVRE de la page" },
-    { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
+    { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" },
+    { "ref": "D7", "type": "dette", "titre": "le verrou redeploie onze services cron, deux fois par reveil", "etat": "LIVRÉ", "pr": "#207", "note": "mesure du 2026-11-09 : chaque commit sur main redeploie les onze services cron (13 commits = 13 deploiements, 10 pushes de branches de travail = 0). Le verrou coutait douze redeploiements par nuit. Corrige par #207 : le verrou vit sur la branche verrou-agent, pose et retire par la plomberie git. Le passage B3 de 21:30 manque, correlation forte avec deux redeploiements, cause non prouvee" }
   ],
   "journal": [
+    { "date": "2026-11-09", "etape": "Lot 8c — Phase 0 du cout complet, blocage leve", "resultat": "Le PDF etait deja sur le disque et pypdf est dans le venv : douze pages lisibles en une commande, la ou le lecteur web rendait FlateDecode. Et le bareme CONTREDIT le compte : il prevoit 0 % de commission (zero mois au-dessus de 100 000 EUR) quand 14 ordres sur 19 ont paye un euro, dont 5 POSTERIEURS a la date du bareme. La conversion, elle, est enfin chiffree : 0,5 %, ce qui porte l'equilibre de 99,71 a 199,41 EUR — une majoration proportionnelle mange la limite au lieu de s'ajouter au frais.", "suite": "8c-1 : servir le cout complet ; 8c-2 attend un arbitrage de Daoudi" },
     { "date": "2026-11-09", "etape": "Dette D4 — Phase 0 du temoin", "resultat": "La mesure renverse la dette. Un temoin par jeu changerait ZERO verdict sur les neuf jeux planifies : le defaut est latent, pas actif. Et il rendrait muet le vrai trou, qui est vivant — cvm_financial_metrics porte un cron declare, son passage etait attendu le 2026-06-01, il a 0 execution, et /health repond null depuis cinq mois. Rien dans les donnees ne distingue jamais tourne de pas encore journalise : il manque la date de DECLARATION.", "suite": "D4-a : la date de declaration dans config.py" },
-    { "ref": "D7", "type": "dette", "titre": "le verrou redeploie onze services cron, deux fois par reveil", "etat": "OUVERTE", "pr": "—", "note": "mesure du 2026-11-09 : 35 deploiements de cron-b3-market-cap ce jour-la, 20 la veille, 1 a 5 un jour calme, horodatages colles aux pushes sur main dont les commits de verrou. Piste : sortir le verrou de main. Le passage B3 de 21:30 manque, correlation forte mais cause non prouvee" },
     { "date": "2026-11-09", "etape": "Lot 10a-1 — la regle de l'axe stress", "resultat": "Module pur et teste. Probabilites FILTREES servies et nommees. Le regime agite est celui de la plus grande VARIANCE, lu et non suppose : l'optimiseur numerote dans l'ordre ou il trouve, donc une etiquette devinee changerait de sens sans qu'aucun test ne casse.", "suite": "10a-2 : la route, l'outil et le trio" },
     { "date": "2026-11-09", "etape": "Lot 10 — Phase 0 du regime macro", "resultat": "Le piege que la cellule annoncait est chiffre : lire les probabilites LISSEES plutot que les FILTREES reetiquette 68 dates sur 2 913 (2,33 %) sur NFCI et 88 sur 1 292 (6,81 %) sur INDPRO, avec des ecarts de probabilite jusqu a 0,87 — une date peut etre calme a 90 % en lisse et tendue en filtre, et les deux courbes se ressemblent. Et le nowcast de la cellule ne peut pas etre bati : il n y a AUCUNE serie de PIB trimestriel dans le registre, et deux des treize mensuelles sont des sorties (une probabilite lissee, une etiquette ex-post).", "suite": "10a (axe stress) ; 10b attend une serie de PIB, 10c un arbitrage de seuils" },
     { "date": "2026-11-09", "etape": "Lot 9b — la route et l'outil de taille", "resultat": "La route et l'outil, 90 outils MCP. Les huit compteurs epingles ont ete trouves en lancant les 27 fichiers qui lisent list_tools(), pas de memoire : sept dans sept fichiers plus le compteur PAR MODULE de test_mcp_data_tools, celui que le total global laisse passer. Les sigma viennent de get_risk par le meme appel, et le panier d'actions entieres reste un bloc separe, en USD, aux clotures de l'as_of du bloc risque.", "suite": "lot 10 (regime macro), ou 8c si la grille XTB est deposee" },
@@ -71,53 +73,13 @@
     { "date": "2026-11-09", "etape": "Lot 7a — Phase 0 des initiés hors US", "resultat": "PR #191, qui contient #190, #188 et #187. Sonde livrée, mesure impossible : la session cloud n'atteint ni Yahoo, ni la SEC, ni FMP, ni les régulateurs européens. Trouvé dans le code : insider_purchases est le module netSharePurchaseActivity, déjà écarté sur mesure le 24/10. Trouvé en relisant la trace : sans réseau, la sonde concluait refuse sur les six attributs ; corrigé, elle sort en 3 sans verdict. Fusion de #187 encore refusée par le garde-fou.", "suite": "fusionner #187, #188, #190 puis #191 ; lancer la sonde chez Daoudi ; D1 si universe passe stale le 10 novembre, sinon lot 8 (fiche d'ordre XTB)" },
     { "date": "2026-11-09", "etape": "Lot 6a — Phase 0 du backtest", "resultat": "PR #190, qui contient #188 et #187. bt refusé sur mesure : 16 paquets et 158 Mo, avec matplotlib et scikit-learn importés au chargement. Il tourne pourtant sous pandas 3. Le SPA d'arch est déjà en production. Un an d'ISDW.L à +17 % ne bat pas la trésorerie (p = 0,128) : il faudrait environ 604 séances. Rien à backtester aujourd'hui : le livre fictif a 0 proposition. Ticket #189 ouvert : quelle famille de stratégies comparer. Fusion de #187 encore refusée par le garde-fou.", "suite": "fusionner #187, #188 puis #190 ; D1 si universe passe stale le 10 novembre, sinon lot 7 ; lot 6b après le lot 10 sauf réponse à #189" },
     { "date": "2026-11-09", "etape": "Lot 5b — VaR et CVaR sur les poids actuels", "resultat": "PR #188, qui contient #187. Les poids actuels appliqués à l'historique commun des lignes : VaR et CVaR historiques et VaR paramétrique, chaque niveau avec son seuil. Sur le portefeuille réel, 456 rendements communs mesurés en Phase 0 : le 95 % est servi, le 99 % sort null (il manque 47 séances à TTAN). 3 926 tests verts. Fusion de #187 refusée par le garde-fou ; le verrou avait fui dans sa branche, retiré par #188.", "suite": "fusionner #187 puis #188 ; D1 si universe passe stale le 10 novembre (commande à écrire), sinon lot 6 (backtest)" },
-    {
-      "date": "2026-11-09",
-      "etape": "Lot 5a — concentration par ISIN",
-      "resultat": "Lot 5 découpé en deux. Premier morceau, PR #187 : la concentration est aussi servie par titre (by_isin), à côté du HHI de lignes inchangé. AIXA et AIXA.DE ont le même ISIN : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954 (9,5 % de concentration en plus). 3 920 tests verts. tickers_batch vérifié en production. CI verte, mais la fusion de #187 et la fermeture du doublon #181 ont été refusées par le garde-fou : les deux attendent un clic de Daoudi.",
-      "suite": "fusionner #187 (retenter une fois) ; puis D1 si universe passe stale le 10 novembre (commande à écrire), sinon lot 5b : VaR et CVaR 95 % sur l'historique long de chaque ligne"
-    },
-    {
-      "date": "2026-11-09",
-      "etape": "Lot 4 — outil MCP multi-tickers",
-      "resultat": "PR #186 fusionnée sur GO de Daoudi, après #184 et #185. tickers_batch applique un outil ticker à plusieurs symboles, avec un plafond par outil dérivé du pire poids d'un titre : 33 outils, 23 à dix titres. La vérification a trouvé que le panel de la Phase 0 sous-estimait trois outils : quality est refusé (169 Ko au défaut), shareholder_returns passe à 3 titres, valuation_bands à 5. 3 912 tests verts. La fusion de #184 a de nouveau été refusée par le garde-fou.",
-      "suite": "vérifier tickers_batch sur le MCP après déploiement ; fermer le doublon #181 ; puis D1 si universe passe stale le 10 novembre, sinon lot 5"
-    },
-    {
-      "date": "2026-11-08",
-      "etape": "Lot 3 — bloqué sur ses sources",
-      "resultat": "La table d'activités doit être transcrite des méthodologies S&P, Dow Jones Islamic et MSCI, page citée. Leurs sites sont refusés par le réseau de la session : rien n'a été écrit de mémoire. Fusion de #184 et fermeture du doublon #181 refusées par le garde-fou ; elles attendent un clic.",
-      "suite": "fusionner #184 et la PR de ce réveil ; puis lot 4, ou D1 si universe passe stale"
-    },
-    {
-      "date": "2026-11-08",
-      "etape": "Dette D2-b — trois réveils simultanés",
-      "resultat": "Trois sessions de la routine ont démarré à 19:17 UTC et livré chacune D2-b : #181, #182, #183. #182 fusionnée sur GO de Daoudi, #183 fermée en doublon ; #181 reste ouverte, sa fermeture a été refusée par le garde-fou de la session.",
-      "suite": "Daoudi ferme #181 ; vérifier pourquoi la routine a tiré trois fois"
-    },
-    {
-      "date": "2026-11-08",
-      "etape": "Dette D2-b — correction",
-      "resultat": "PR #182 fusionnée sur GO de Daoudi, après un refus du garde-fou de la session. /health sert le nombre de lignes du livre à valoriser ; le watchdog alerte JAMAIS ÉCRIT sur une table vide qui ne devait pas l'être. 0 jeu sur 10 classé sain à tort, contre 10 ; aucune fausse alarme sur la production de ce soir.",
-      "suite": "D1 si universe passe stale le 10 novembre, sinon D4"
-    },
-    {
-      "date": "2026-11-08",
-      "etape": "Dette D2 — Phase 0",
-      "resultat": "PR #180 ouverte puis fusionnée seule à 18:13 UTC, CI verte. Le livre fictif est vide (0 proposition, 0 ligne), donc le job est sain : no_rows est la bonne réponse. En cherchant, trouvé que le watchdog classe « jamais écrit » comme sain sur 10 jeux sur 10, avec une phrase fausse.",
-      "suite": "D1 — universe passe stale le 10 novembre"
-    },
-    {
-      "date": "2026-11-08",
-      "etape": "Mise en place de la routine",
-      "resultat": "Doctrine et file d'attente versionnées : CLAUDE.md est gitignoré, donc une session cloud démarrait sans aucune règle. Deux obstacles d'environnement rangés : GitHub ne répond qu'en REST, l'interpréteur est python3.13.",
-      "suite": "premier réveil automatique lundi 03:00"
-    },
-    {
-      "date": "2026-11-08",
-      "etape": "Lot 2 bis — livré et déployé",
-      "resultat": "L'ISIN était dans la source depuis le début. AFSC rapproché à 97,25 % contre 56,47 % par ticker, 1 231 rapprochements surclassés, 108 sociétés que seul l'ISIN atteint.",
-      "suite": "cron-exclusions posé, première exécution samedi 04:00 UTC"
-    }
+    { "date": "2026-11-09", "etape": "Lot 5a — concentration par ISIN", "resultat": "Lot 5 découpé en deux. Premier morceau, PR #187 : la concentration est aussi servie par titre (by_isin), à côté du HHI de lignes inchangé. AIXA et AIXA.DE ont le même ISIN : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954 (9,5 % de concentration en plus). 3 920 tests verts. tickers_batch vérifié en production. CI verte, mais la fusion de #187 et la fermeture du doublon #181 ont été refusées par le garde-fou : les deux attendent un clic de Daoudi.", "suite": "fusionner #187 (retenter une fois) ; puis D1 si universe passe stale le 10 novembre (commande à écrire), sinon lot 5b : VaR et CVaR 95 % sur l'historique long de chaque ligne" },
+    { "date": "2026-11-09", "etape": "Lot 4 — outil MCP multi-tickers", "resultat": "PR #186 fusionnée sur GO de Daoudi, après #184 et #185. tickers_batch applique un outil ticker à plusieurs symboles, avec un plafond par outil dérivé du pire poids d'un titre : 33 outils, 23 à dix titres. La vérification a trouvé que le panel de la Phase 0 sous-estimait trois outils : quality est refusé (169 Ko au défaut), shareholder_returns passe à 3 titres, valuation_bands à 5. 3 912 tests verts. La fusion de #184 a de nouveau été refusée par le garde-fou.", "suite": "vérifier tickers_batch sur le MCP après déploiement ; fermer le doublon #181 ; puis D1 si universe passe stale le 10 novembre, sinon lot 5" },
+    { "date": "2026-11-08", "etape": "Lot 3 — bloqué sur ses sources", "resultat": "La table d'activités doit être transcrite des méthodologies S&P, Dow Jones Islamic et MSCI, page citée. Leurs sites sont refusés par le réseau de la session : rien n'a été écrit de mémoire. Fusion de #184 et fermeture du doublon #181 refusées par le garde-fou ; elles attendent un clic.", "suite": "fusionner #184 et la PR de ce réveil ; puis lot 4, ou D1 si universe passe stale" },
+    { "date": "2026-11-08", "etape": "Dette D2-b — trois réveils simultanés", "resultat": "Trois sessions de la routine ont démarré à 19:17 UTC et livré chacune D2-b : #181, #182, #183. #182 fusionnée sur GO de Daoudi, #183 fermée en doublon ; #181 reste ouverte, sa fermeture a été refusée par le garde-fou de la session.", "suite": "Daoudi ferme #181 ; vérifier pourquoi la routine a tiré trois fois" },
+    { "date": "2026-11-08", "etape": "Dette D2-b — correction", "resultat": "PR #182 fusionnée sur GO de Daoudi, après un refus du garde-fou de la session. /health sert le nombre de lignes du livre à valoriser ; le watchdog alerte JAMAIS ÉCRIT sur une table vide qui ne devait pas l'être. 0 jeu sur 10 classé sain à tort, contre 10 ; aucune fausse alarme sur la production de ce soir.", "suite": "D1 si universe passe stale le 10 novembre, sinon D4" },
+    { "date": "2026-11-08", "etape": "Dette D2 — Phase 0", "resultat": "PR #180 ouverte puis fusionnée seule à 18:13 UTC, CI verte. Le livre fictif est vide (0 proposition, 0 ligne), donc le job est sain : no_rows est la bonne réponse. En cherchant, trouvé que le watchdog classe « jamais écrit » comme sain sur 10 jeux sur 10, avec une phrase fausse.", "suite": "D1 — universe passe stale le 10 novembre" },
+    { "date": "2026-11-08", "etape": "Mise en place de la routine", "resultat": "Doctrine et file d'attente versionnées : CLAUDE.md est gitignoré, donc une session cloud démarrait sans aucune règle. Deux obstacles d'environnement rangés : GitHub ne répond qu'en REST, l'interpréteur est python3.13.", "suite": "premier réveil automatique lundi 03:00" },
+    { "date": "2026-11-08", "etape": "Lot 2 bis — livré et déployé", "resultat": "L'ISIN était dans la source depuis le début. AFSC rapproché à 97,25 % contre 56,47 % par ticker, 1 231 rapprochements surclassés, 108 sociétés que seul l'ISIN atteint.", "suite": "cron-exclusions posé, première exécution samedi 04:00 UTC" }
   ]
 }

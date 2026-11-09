@@ -1,0 +1,1865 @@
+{
+  "date": "2026-11-09",
+  "requests": 61,
+  "source_reachable": true,
+  "strata": {
+    "hors_us": {
+      "major_holders": {
+        "n": 31,
+        "answered": 30,
+        "ok": 30,
+        "coverage": 1.0,
+        "median_age_days": null,
+        "statuses": {
+          "ok": 30,
+          "exception": 1
+        },
+        "verdict": "servable"
+      },
+      "institutional_holders": {
+        "n": 31,
+        "answered": 30,
+        "ok": 27,
+        "coverage": 0.9,
+        "median_age_days": 40,
+        "statuses": {
+          "ok": 27,
+          "exception": 1,
+          "empty": 3
+        },
+        "verdict": "servable"
+      },
+      "mutualfund_holders": {
+        "n": 31,
+        "answered": 30,
+        "ok": 27,
+        "coverage": 0.9,
+        "median_age_days": 40,
+        "statuses": {
+          "ok": 27,
+          "exception": 1,
+          "empty": 3
+        },
+        "verdict": "servable"
+      },
+      "insider_roster_holders": {
+        "n": 31,
+        "answered": 30,
+        "ok": 12,
+        "coverage": 0.4,
+        "median_age_days": 47.0,
+        "statuses": {
+          "ok": 12,
+          "empty": 18,
+          "exception": 1
+        },
+        "verdict": "partiel"
+      },
+      "insider_transactions": {
+        "n": 31,
+        "answered": 30,
+        "ok": 12,
+        "coverage": 0.4,
+        "median_age_days": 13.5,
+        "statuses": {
+          "ok": 12,
+          "empty": 18,
+          "exception": 1
+        },
+        "verdict": "partiel"
+      },
+      "insider_purchases": {
+        "n": 31,
+        "answered": 30,
+        "ok": 0,
+        "coverage": 0.0,
+        "median_age_days": null,
+        "statuses": {
+          "zeros": 30,
+          "exception": 1
+        },
+        "verdict": "refuse"
+      }
+    },
+    "adr": {
+      "major_holders": {
+        "n": 5,
+        "answered": 5,
+        "ok": 5,
+        "coverage": 1.0,
+        "median_age_days": null,
+        "statuses": {
+          "ok": 5
+        },
+        "verdict": "servable"
+      },
+      "institutional_holders": {
+        "n": 5,
+        "answered": 5,
+        "ok": 5,
+        "coverage": 1.0,
+        "median_age_days": 40,
+        "statuses": {
+          "ok": 5
+        },
+        "verdict": "servable"
+      },
+      "mutualfund_holders": {
+        "n": 5,
+        "answered": 5,
+        "ok": 5,
+        "coverage": 1.0,
+        "median_age_days": 40,
+        "statuses": {
+          "ok": 5
+        },
+        "verdict": "servable"
+      },
+      "insider_roster_holders": {
+        "n": 5,
+        "answered": 5,
+        "ok": 3,
+        "coverage": 0.6,
+        "median_age_days": 46,
+        "statuses": {
+          "empty": 2,
+          "ok": 3
+        },
+        "verdict": "servable"
+      },
+      "insider_transactions": {
+        "n": 5,
+        "answered": 5,
+        "ok": 3,
+        "coverage": 0.6,
+        "median_age_days": 46,
+        "statuses": {
+          "empty": 2,
+          "ok": 3
+        },
+        "verdict": "servable"
+      },
+      "insider_purchases": {
+        "n": 5,
+        "answered": 5,
+        "ok": 0,
+        "coverage": 0.0,
+        "median_age_days": null,
+        "statuses": {
+          "zeros": 5
+        },
+        "verdict": "refuse"
+      }
+    },
+    "us": {
+      "major_holders": {
+        "n": 7,
+        "answered": 7,
+        "ok": 7,
+        "coverage": 1.0,
+        "median_age_days": null,
+        "statuses": {
+          "ok": 7
+        },
+        "verdict": "servable"
+      },
+      "institutional_holders": {
+        "n": 7,
+        "answered": 7,
+        "ok": 7,
+        "coverage": 1.0,
+        "median_age_days": 40,
+        "statuses": {
+          "ok": 7
+        },
+        "verdict": "servable"
+      },
+      "mutualfund_holders": {
+        "n": 7,
+        "answered": 7,
+        "ok": 7,
+        "coverage": 1.0,
+        "median_age_days": 40,
+        "statuses": {
+          "ok": 7
+        },
+        "verdict": "servable"
+      },
+      "insider_roster_holders": {
+        "n": 7,
+        "answered": 7,
+        "ok": 7,
+        "coverage": 1.0,
+        "median_age_days": 10,
+        "statuses": {
+          "ok": 7
+        },
+        "verdict": "servable"
+      },
+      "insider_transactions": {
+        "n": 7,
+        "answered": 7,
+        "ok": 7,
+        "coverage": 1.0,
+        "median_age_days": 7,
+        "statuses": {
+          "ok": 7
+        },
+        "verdict": "servable"
+      },
+      "insider_purchases": {
+        "n": 7,
+        "answered": 7,
+        "ok": 7,
+        "coverage": 1.0,
+        "median_age_days": null,
+        "statuses": {
+          "ok": 7
+        },
+        "verdict": "servable"
+      }
+    }
+  },
+  "symbols": {
+    "RIO.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 5,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-02-05",
+        "age_days": 277
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-10-31",
+        "age_days": 9
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "SHEL.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 7,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-24",
+        "age_days": 46
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 125,
+        "latest": "2026-10-30",
+        "age_days": 10
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "TSCO.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 3,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-10-23",
+        "age_days": 17
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-10-23",
+        "age_days": 17
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "BARC.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-22",
+        "age_days": 48
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "GSK.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-10-31",
+        "age_days": 9
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-10-31",
+        "age_days": 9
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "DGE.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-10-31",
+        "age_days": 9
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-10-31",
+        "age_days": 9
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "AZN.L": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-06-30",
+        "age_days": 132
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-14",
+        "age_days": 56
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 56,
+        "latest": "2026-09-14",
+        "age_days": 56
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "AIXA.DE": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-06-30",
+        "age_days": 132
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "SAP.DE": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 8,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "SIE.DE": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 5,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "VOXR.DE": {
+      "major_holders": {
+        "status": "exception",
+        "rows": null,
+        "latest": null,
+        "age_days": null,
+        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
+      },
+      "institutional_holders": {
+        "status": "exception",
+        "rows": null,
+        "latest": null,
+        "age_days": null,
+        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
+      },
+      "mutualfund_holders": {
+        "status": "exception",
+        "rows": null,
+        "latest": null,
+        "age_days": null,
+        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
+      },
+      "insider_roster_holders": {
+        "status": "exception",
+        "rows": null,
+        "latest": null,
+        "age_days": null,
+        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
+      },
+      "insider_transactions": {
+        "status": "exception",
+        "rows": null,
+        "latest": null,
+        "age_days": null,
+        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
+      },
+      "insider_purchases": {
+        "status": "exception",
+        "rows": null,
+        "latest": null,
+        "age_days": null,
+        "error": "AttributeError: 'NoneType' object has no attribute 'text'"
+      }
+    },
+    "ASML.AS": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 5,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "MC.PA": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 6,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "TTE.PA": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 2,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 3,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "ENEL.MI": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "IBE.MC": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 6,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "NESN.SW": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 7,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "NOVO-B.CO": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "ERIC-B.ST": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2025-06-30",
+        "age_days": 497
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "7203.T": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 2,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2022-02-28",
+        "age_days": 1715
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2022-02-28",
+        "age_days": 1715
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "6758.T": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 3,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "2330.TW": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-03-31",
+        "age_days": 223
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-03-31",
+        "age_days": 223
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "005930.KS": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 6,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "RELIANCE.NS": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "mutualfund_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 5,
+        "latest": "2026-05-20",
+        "age_days": 173
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 6,
+        "latest": "2026-05-20",
+        "age_days": 173
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "BHP.AX": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 3,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-08-21",
+        "age_days": 80
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 4,
+        "latest": "2026-08-21",
+        "age_days": 80
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "CBA.AX": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-06-30",
+        "age_days": 132
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-29",
+        "age_days": 41
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 50,
+        "latest": "2026-09-29",
+        "age_days": 41
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "1398.HK": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2022-03-31",
+        "age_days": 1684
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "PETR4.SA": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "mutualfund_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "VALE3.SA": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "mutualfund_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "SOL.JO": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-06-30",
+        "age_days": 132
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "LUMI.TA": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 2,
+        "latest": "2026-06-30",
+        "age_days": 132
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "SAP": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "NVO": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-06-30",
+        "age_days": 132
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_transactions": {
+        "status": "empty",
+        "rows": 0,
+        "latest": null,
+        "age_days": null
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "RIO": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 7,
+        "latest": "2026-09-24",
+        "age_days": 46
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 20,
+        "latest": "2026-09-24",
+        "age_days": 46
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "TM": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-03-25",
+        "age_days": 229
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 1,
+        "latest": "2026-03-25",
+        "age_days": 229
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "SHEL": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 5,
+        "latest": "2026-09-24",
+        "age_days": 46
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-24",
+        "age_days": 46
+      },
+      "insider_purchases": {
+        "status": "zeros",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "AAPL": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-10-02",
+        "age_days": 38
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 86,
+        "latest": "2026-11-03",
+        "age_days": 6
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "EOG": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-10-30",
+        "age_days": 10
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-10-30",
+        "age_days": 10
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "MSFT": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-10-13",
+        "age_days": 27
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 90,
+        "latest": "2026-10-13",
+        "age_days": 27
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "KO": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 96,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "INTC": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 65,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "JPM": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-07-27",
+        "age_days": 105
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-09-10",
+        "age_days": 60
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    },
+    "WMT": {
+      "major_holders": {
+        "status": "ok",
+        "rows": 4,
+        "latest": null,
+        "age_days": null
+      },
+      "institutional_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "mutualfund_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-09-30",
+        "age_days": 40
+      },
+      "insider_roster_holders": {
+        "status": "ok",
+        "rows": 10,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_transactions": {
+        "status": "ok",
+        "rows": 150,
+        "latest": "2026-11-02",
+        "age_days": 7
+      },
+      "insider_purchases": {
+        "status": "ok",
+        "rows": 7,
+        "latest": null,
+        "age_days": null
+      }
+    }
+  }
+}

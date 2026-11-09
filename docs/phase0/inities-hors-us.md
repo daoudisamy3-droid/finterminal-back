@@ -4,9 +4,11 @@ Rédigé le 2026-11-09 à 03:20 UTC par le réveil de 04h (Paris) de la routine.
 Sonde : `scripts/measure_inities_hors_us.py`, tests hors ligne :
 `tests/test_measure_inities_hors_us.py`.
 
-**État : sonde livrée, mesure NON faite.** Ce document dit ce qui est tranché
-sans réseau, ce qui ne l'est pas, et la commande qui le tranchera. Aucun chiffre
-de couverture ci-dessous n'est supposé.
+**État : MESURE FAITE le 2026-11-09 à 20:30 UTC**, depuis le poste de Daoudi,
+61 requêtes. Les verdicts sont au §5 ; la trace est
+`docs/phase0/inities-hors-us-mesure.md` et son JSON. Les §1 à §4 sont le
+raisonnement d'avant la mesure et restent tels quels — la §3 dit pourquoi elle
+n'a pas pu être lancée depuis le cloud, et c'est toujours vrai.
 
 ## Ce que la feuille demande
 
@@ -94,3 +96,65 @@ hors réseau elles aussi. Si les modules Yahoo d'initiés sortent `refuse`, la
 question « faut-il une source réglementaire par pays ? » devient un arbitrage de
 périmètre : un parseur par régulateur, sans format commun. Elle se posera alors
 par un ticket, avec la mesure en main, et pas avant.
+
+## 5. Les verdicts, mesurés le 2026-11-09
+
+61 requêtes, 43 symboles : 31 cotations locales hors US, 5 ADR, 7 témoins US.
+`VOXR.DE` lève sur les six attributs (sa cotation ne répond pas à Yahoo), donc
+le dénominateur hors US est de 30 — une levée n'est pas une absence.
+
+| attribut | hors US | ADR | US | verdict hors US |
+|---|---|---|---|---|
+| `major_holders` | 30/30 | 5/5 | 7/7 | **servable** |
+| `institutional_holders` | 27/30, âge médian **40 j** | 5/5 | 7/7 | **servable** |
+| `mutualfund_holders` | 27/30, âge médian **40 j** | 5/5 | 7/7 | **servable** |
+| `insider_roster_holders` | 12/30, âge médian **47 j** | 3/5 | 7/7 | **partiel** |
+| `insider_transactions` | 12/30, âge médian **13,5 j** | 3/5 | 7/7 | **partiel** |
+| `insider_purchases` | **0/30, trente cadres de zéros** | **0/5** | 7/7 | **refuse** |
+
+### Ce que l'ADR prouve, et que la cotation locale seule ne prouvait pas
+
+`insider_purchases` sort **refuse sur les ADR aussi** — SAP, NVO, RIO, TM, SHEL,
+cotés aux États-Unis. Si le trou venait de la place de cotation, ces cinq-là
+répondraient. Ils ne répondent pas : **c'est l'ÉMETTEUR qui n'est pas soumis au
+Form 4**, pas le marché. Le refus du 24/10/2026 est donc confirmé sur 35
+cotations non US au lieu de 7, et sa cause est établie et non plus supposée.
+
+**Un zéro de ce cadre n'est PAS une mesure, et ce point est non négociable pour
+le lot 7b** : Yahoo rend « Purchases 0, Net 0 » là où il n'a aucune source. Le
+servir tel quel écrirait « aucun achat d'initié » sur un titre dont les achats
+d'initiés ne sont simplement pas déclarés — un `0` à la place d'un `null`, soit
+exactement ce que la doctrine interdit. Cet attribut ne doit pas être servi hors
+US ; s'il l'était un jour par héritage de code, sa valeur hors US est `null`.
+
+### Le défaut que la première trace portait, et comment il a été trouvé
+
+La sonde a d'abord rendu `insider_purchases` **servable à 29/30**. Faux, et
+aucun test ne le voyait : `_is_zero_frame` additionnait les sept lignes du cadre,
+dont **« Total Insider Shares Held »**, qui porte un STOCK d'actions détenues
+(1 824 245 sur AIXA.DE, 179 285 008 sur SAP.DE, 238 830 000 sur RIO.L). Un seul
+nombre non nul suffisait à faire passer le cadre pour une mesure d'activité.
+Trouvé en relisant les valeurs servies, pas la sortie de la sonde — le cadre
+affichait « Purchases 0 / Sales <NA> / Net 0 » juste au-dessus. Corrigé
+(`HOLDING_ROW`), verrouillé par `test_le_stock_detenu_nest_pas_une_activite`, et
+la mesure a été relancée : 30 cadres de zéros, verdict `refuse`.
+
+C'est la deuxième fois que cette sonde se trompe dans le sens « conclure sans
+voir » — la première comptait 258 levées comme 258 absences. Les deux fois, la
+correction consiste à **retirer du dénominateur, ou du numérateur, ce qui n'est
+pas une mesure.**
+
+### Ce que le lot 7b peut écrire, et ce qu'il ne peut pas
+
+- **Servable** : `major_holders`, `institutional_holders`, `mutualfund_holders`.
+  Un seul `quoteSummary` par titre les porte tous les trois.
+- **Partiel, donc servi avec sa couverture dans le payload** :
+  `insider_roster_holders` et `insider_transactions`. 12 cotations locales sur 30
+  répondent — Royaume-Uni, France, Australie, Japon, Inde, Brésil pour partie —
+  et les 18 autres rendent un cadre **vide**, jamais des zéros. Un vide se sert
+  en liste vide avec sa raison, pas en `null` muet.
+- **Refusé** : `insider_purchases`.
+- **Hors lot**, et toujours : les sources réglementaires MAR art. 19 (BaFin, AMF
+  BDIF, FCA NSM). Le §4 reste valable — c'est un arbitrage de périmètre, un
+  parseur par régulateur, et il se posera par un ticket si la couverture
+  `partiel` ne suffit pas à l'usage.

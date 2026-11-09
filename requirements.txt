@@ -81,6 +81,16 @@ scipy==1.18.0
 statsmodels==0.14.6
 patsy==1.0.2
 
+# Fiche d'ordre, lot 8b-2 — la séance de la place (ouverture, clôture,
+# clôture anticipée). Mesuré en Phase 0 du lot 8 (`docs/phase0/fiche-ordre.md`
+# §4) : +4 paquets, AUCUNE épingle déplacée (numpy, pandas, tzdata inchangés),
+# 3,0 Mo. Les trois dépendances sont épinglées aux versions résolues, comme
+# celles d'arch. `pyluach` ne déclare pas sa licence dans ses métadonnées.
+exchange_calendars==4.13.2
+korean_lunar_calendar==0.4.0
+pyluach==2.3.0
+toolz==1.2.0
+
 # Serveur MCP (GET/POST /mcp) — SDK officiel Model Context Protocol.
 #
 # `mcp.server.fastmcp.FastMCP` EST FastMCP : même API, dans le SDK officiel.

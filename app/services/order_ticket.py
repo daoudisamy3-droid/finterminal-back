@@ -40,7 +40,8 @@ from typing import Any, Sequence
 
 from app.services.portfolio_engine import _fx_for
 
-ORDER_TICKET_SHAPE_VERSION = 1
+# v2 (lot 8b-2) : la séance de la place, sous `session`.
+ORDER_TICKET_SHAPE_VERSION = 2
 
 # Le seuil de la cellule du lot 8 : « blocage frais > 1 % ».
 FEE_LIMIT_RATIO = 0.01
@@ -81,9 +82,12 @@ def _reconcile(tx: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
 
 
 def compute_order_ticket(
-    transactions: Sequence[dict[str, Any]], amount_eur: float | None
+    transactions: Sequence[dict[str, Any]],
+    amount_eur: float | None,
+    session: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Frais d'ordre observé, montant d'équilibre, et verdict sur `amount_eur`."""
+    """Frais d'ordre observé, montant d'équilibre, verdict sur `amount_eur`,
+    et la séance de la place telle que `market_session.compute_session` la rend."""
     orders: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
     for tx in transactions:
@@ -142,4 +146,5 @@ def compute_order_ticket(
         "limit_exceeded": exceeded,
         "limit_verdict_reason": verdict_reason,
         "unavailable_reason": "no_paid_order" if observed is None else None,
+        "session": session,
     }

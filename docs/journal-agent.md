@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 (05h Paris) — lot 8a, Phase 0 de la fiche d'ordre (`feat/lot8-fiche-ordre`)
+
+- PR `#192`, partie de `#191` qu'elle contient (donc de `#190`, `#188` et `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (verte) retentée : **refusée** (« Merge Without Review »).
+- D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 04:05Z. Étape prise : **lot 8**, découpé en 8a (Phase 0), 8b (fiche) et 8c (coût complet).
+- Mesuré sur les transactions figées depuis le MCP : **1 € fixe par ordre**, 14 ordres payés sur 19, et **les 14 dépassent 1 %** (médiane 3,61 %). Le seuil ne passe qu'à partir de 99,70 €, et aucun ordre du compte n'a dépassé 87 €.
+- La conversion euro-dollar n'est dans aucun champ. Les jambes de trésorerie se lisent à −68 % et −45 % : ce sont des virements de saisie, pas des conversions. Verdict : **illisible**.
+- EDGE porté (MIT), jugé par simulation parce que lancer le code téléchargé est refusé : juste de 0,5 à 2 %, mais pas en dessous sur un mois. AIXA.DE 0,96 %, TTAN 3,01 %. Aucun bid/ask servi pour recouper. `exchange_calendars` : +4 paquets, rien de déplacé.
+- **8c BLOQUÉ** : `www.xtb.com` hors réseau. Deux pièges neufs dans la doctrine (code téléchargé, API de prod injoignable).
+- Sur GO écrit de Daoudi : `#187`, `#188`, `#190`, `#191` puis `#192` fusionnées en squash dans l'ordre. Avant chaque fusion, `main` a été fusionnée dans la branche ; les conflits ne portaient que sur les fichiers d'état et ont été résolus du côté de la branche. CI verte à chaque fois. `#181` (doublon) reste à fermer.
+- Prochain réveil (lundi 23:00 UTC) : partir de `main`. **D1** si `universe.stale: true`, sinon **lot 8b**.
+
 ## 2026-11-09 (04h Paris) — lot 7a, Phase 0 des initiés hors US (`feat/lot7-inities-hors-us`)
 
 - PR `#191`, partie de `#190` qu'elle contient (donc de `#188` et `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (verte) retentée : **refusée** (« Merge Without Review »).

@@ -1,0 +1,427 @@
+{
+ "fees": {
+  "orders": [
+   {
+    "id": 1,
+    "date": "2026-03-03",
+    "type": "BUY",
+    "ticker": "CRWD",
+    "currency": "USD",
+    "gross": 25.0,
+    "fees": 0.0,
+    "fees_eur": 0.0,
+    "gross_eur": 21.3725,
+    "fee_ratio": 0.0,
+    "reconciliation_gap": -0.0
+   },
+   {
+    "id": 2,
+    "date": "2026-03-03",
+    "type": "BUY",
+    "ticker": "NVO",
+    "currency": "USD",
+    "gross": 57.76,
+    "fees": 1.16,
+    "fees_eur": 0.9917,
+    "gross_eur": 49.379,
+    "fee_ratio": 0.020083,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 3,
+    "date": "2026-03-05",
+    "type": "SELL",
+    "ticker": "CRWD",
+    "currency": "USD",
+    "gross": 27.1501,
+    "fees": 1.17,
+    "fees_eur": 1.0055,
+    "gross_eur": 23.3336,
+    "fee_ratio": 0.043094,
+    "reconciliation_gap": 0.0001
+   },
+   {
+    "id": 4,
+    "date": "2026-03-05",
+    "type": "BUY",
+    "ticker": "NVO",
+    "currency": "USD",
+    "gross": 39.88,
+    "fees": 1.16,
+    "fees_eur": 0.9969,
+    "gross_eur": 34.2741,
+    "fee_ratio": 0.029087,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 5,
+    "date": "2026-03-05",
+    "type": "BUY",
+    "ticker": "RIO",
+    "currency": "USD",
+    "gross": 24.82,
+    "fees": 1.16,
+    "fees_eur": 0.9969,
+    "gross_eur": 21.3311,
+    "fee_ratio": 0.046737,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 6,
+    "date": "2026-03-06",
+    "type": "BUY",
+    "ticker": "RIO",
+    "currency": "USD",
+    "gross": 25.0,
+    "fees": 0.0,
+    "fees_eur": 0.0,
+    "gross_eur": 21.5367,
+    "fee_ratio": 0.0,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 7,
+    "date": "2026-03-10",
+    "type": "BUY",
+    "ticker": "AIXA",
+    "currency": "EUR",
+    "gross": 16.0,
+    "fees": 1.0,
+    "fees_eur": 1.0,
+    "gross_eur": 16.0,
+    "fee_ratio": 0.0625,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 8,
+    "date": "2026-03-12",
+    "type": "BUY",
+    "ticker": "AIXA",
+    "currency": "EUR",
+    "gross": 10.99,
+    "fees": 1.0,
+    "fees_eur": 1.0,
+    "gross_eur": 10.99,
+    "fee_ratio": 0.090992,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 9,
+    "date": "2026-03-12",
+    "type": "BUY",
+    "ticker": "AIXA",
+    "currency": "EUR",
+    "gross": 4.5,
+    "fees": 1.0,
+    "fees_eur": 1.0,
+    "gross_eur": 4.5,
+    "fee_ratio": 0.222222,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 10,
+    "date": "2026-03-16",
+    "type": "SELL",
+    "ticker": "NVO",
+    "currency": "USD",
+    "gross": 99.2435,
+    "fees": 1.16,
+    "fees_eur": 1.0144,
+    "gross_eur": 86.7884,
+    "fee_ratio": 0.011688,
+    "reconciliation_gap": 0.0035
+   },
+   {
+    "id": 12,
+    "date": "2026-04-20",
+    "type": "BUY",
+    "ticker": "EOG",
+    "currency": "USD",
+    "gross": 25.0,
+    "fees": 0.0,
+    "fees_eur": 0.0,
+    "gross_eur": 21.2925,
+    "fee_ratio": 0.0,
+    "reconciliation_gap": -0.0
+   },
+   {
+    "id": 13,
+    "date": "2026-04-20",
+    "type": "BUY",
+    "ticker": "EOG",
+    "currency": "USD",
+    "gross": 23.81,
+    "fees": 1.17,
+    "fees_eur": 0.9965,
+    "gross_eur": 20.279,
+    "fee_ratio": 0.049139,
+    "reconciliation_gap": -0.0
+   },
+   {
+    "id": 14,
+    "date": "2026-05-06",
+    "type": "BUY",
+    "ticker": "VOXR",
+    "currency": "USD",
+    "gross": 30.0,
+    "fees": 0.0,
+    "fees_eur": 0.0,
+    "gross_eur": 25.6065,
+    "fee_ratio": 0.0,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 18,
+    "date": "2026-06-08",
+    "type": "BUY",
+    "ticker": "VOXR",
+    "currency": "USD",
+    "gross": 20.0,
+    "fees": 0.0,
+    "fees_eur": 0.0,
+    "gross_eur": 17.3572,
+    "fee_ratio": 0.0,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 16,
+    "date": "2026-08-05",
+    "type": "BUY",
+    "ticker": "TMDX",
+    "currency": "USD",
+    "gross": 73.83,
+    "fees": 1.15,
+    "fees_eur": 0.9972,
+    "gross_eur": 64.0195,
+    "fee_ratio": 0.015576,
+    "reconciliation_gap": -0.0
+   },
+   {
+    "id": 21,
+    "date": "2026-08-06",
+    "type": "SELL",
+    "ticker": "VOXR",
+    "currency": "USD",
+    "gross": 44.9078,
+    "fees": 1.15,
+    "fees_eur": 0.995,
+    "gross_eur": 38.8565,
+    "fee_ratio": 0.025608,
+    "reconciliation_gap": 0.0078
+   },
+   {
+    "id": 22,
+    "date": "2026-08-06",
+    "type": "SELL",
+    "ticker": "VOXR",
+    "currency": "USD",
+    "gross": 0.03,
+    "fees": 1.15,
+    "fees_eur": 0.995,
+    "gross_eur": 0.026,
+    "fee_ratio": 38.295038,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 30,
+    "date": "2026-09-01",
+    "type": "BUY",
+    "ticker": "AIXA.DE",
+    "currency": "EUR",
+    "gross": 35.6,
+    "fees": 1.0,
+    "fees_eur": 1.0,
+    "gross_eur": 35.6,
+    "fee_ratio": 0.02809,
+    "reconciliation_gap": 0.0
+   },
+   {
+    "id": 31,
+    "date": "2026-09-09",
+    "type": "BUY",
+    "ticker": "TTAN",
+    "currency": "USD",
+    "gross": 65.0,
+    "fees": 1.16,
+    "fees_eur": 0.9966,
+    "gross_eur": 55.8415,
+    "fee_ratio": 0.017846,
+    "reconciliation_gap": 0.0
+   }
+  ],
+  "rejected": [],
+  "n_orders": 19,
+  "n_paid": 14,
+  "n_free": 5,
+  "fees_eur_total": 13.99,
+  "gross_eur_total": 568.38,
+  "fees_eur_when_paid": [
+   0.99,
+   1.0,
+   1.01
+  ],
+  "n_over_limit": 14,
+  "over_limit_ids": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   13,
+   16,
+   21,
+   22,
+   30,
+   31
+  ],
+  "fee_ratio_when_paid": {
+   "min": 0.011688,
+   "median": 0.0360905,
+   "max": 38.295038
+  },
+  "break_even_gross_eur": 99.7
+ },
+ "fx": {
+  "pairs": [
+   {
+    "date": "2026-03-03",
+    "eur": -22.74,
+    "usd": 83.93,
+    "implied_eur_per_usd": 0.27094,
+    "fx_rate_to_eur": 0.8549,
+    "cost_vs_reference": -0.683074,
+    "reads_as_conversion": false
+   },
+   {
+    "date": "2026-03-12",
+    "eur": 17.49,
+    "usd": -13.9,
+    "implied_eur_per_usd": 1.258273,
+    "fx_rate_to_eur": 0.86631,
+    "cost_vs_reference": -0.452452,
+    "reads_as_conversion": false
+   }
+  ],
+  "n_days_with_cash_legs": 12,
+  "n_readable_conversions": 0,
+  "verdict": "illisible : la table ne porte pas la jambe de change"
+ },
+ "edge": {
+  "simulation": [
+   {
+    "true_spread": 0.001,
+    "median_21d": 0.002212,
+    "p10_21d": 0.000876,
+    "p90_21d": 0.003637,
+    "estimate_2520d": 0.00119
+   },
+   {
+    "true_spread": 0.005,
+    "median_21d": 0.005117,
+    "p10_21d": 0.002372,
+    "p90_21d": 0.007467,
+    "estimate_2520d": 0.005281
+   },
+   {
+    "true_spread": 0.01,
+    "median_21d": 0.009404,
+    "p10_21d": 0.005476,
+    "p90_21d": 0.012198,
+    "estimate_2520d": 0.010243
+   },
+   {
+    "true_spread": 0.02,
+    "median_21d": 0.019194,
+    "p10_21d": 0.015327,
+    "p90_21d": 0.022743,
+    "estimate_2520d": 0.020285
+   }
+  ],
+  "by_symbol": {
+   "AIXA.DE": {
+    "n": 67,
+    "first": "2026-08-06",
+    "last": "2026-11-06",
+    "edge_whole": 0.009581,
+    "edge_21d": [
+     0.006986,
+     0.009381,
+     0.008317
+    ]
+   },
+   "TTAN": {
+    "n": 65,
+    "first": "2026-08-07",
+    "last": "2026-11-06",
+    "edge_whole": 0.030089,
+    "edge_21d": [
+     0.010332,
+     0.049967,
+     0.013196
+    ]
+   }
+  }
+ },
+ "calendars": {
+  "deps": [],
+  "coverage": {
+   "XETR": {
+    "tz": "Europe/Berlin",
+    "last_session": "2027-11-09",
+    "2026-11-26_open": true,
+    "2026-12-24_open": false,
+    "2026-11-27_close_utc": "2026-11-27 16:30:00+00:00",
+    "early_closes_2026": [
+     "2026-12-30"
+    ]
+   },
+   "XNYS": {
+    "tz": "America/New_York",
+    "last_session": "2027-11-09",
+    "2026-11-26_open": false,
+    "2026-12-24_open": true,
+    "2026-11-27_close_utc": "2026-11-27 18:00:00+00:00",
+    "early_closes_2026": [
+     "2026-11-27",
+     "2026-12-24"
+    ]
+   },
+   "XNAS": {
+    "tz": "America/New_York",
+    "last_session": "2027-11-09",
+    "2026-11-26_open": false,
+    "2026-12-24_open": true,
+    "2026-11-27_close_utc": "2026-11-27 18:00:00+00:00",
+    "early_closes_2026": [
+     "2026-11-27",
+     "2026-12-24"
+    ]
+   },
+   "XLON": {
+    "tz": "Europe/London",
+    "last_session": "2027-11-09",
+    "2026-11-26_open": true,
+    "2026-12-24_open": true,
+    "2026-11-27_close_utc": "2026-11-27 16:30:00+00:00",
+    "early_closes_2026": [
+     "2026-12-24",
+     "2026-12-31"
+    ]
+   },
+   "XTSE": {
+    "tz": "America/Toronto",
+    "last_session": "2027-11-09",
+    "2026-11-26_open": true,
+    "2026-12-24_open": true,
+    "2026-11-27_close_utc": "2026-11-27 21:00:00+00:00",
+    "early_closes_2026": [
+     "2026-12-24"
+    ]
+   }
+  },
+  "version": "4.13.2"
+ }
+}

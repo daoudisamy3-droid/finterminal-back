@@ -1,5 +1,38 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 8c : le barème publié contredit ce que le compte a payé
+
+- **Le blocage n'en était pas un.** `www.xtb.com` refuse la connexion depuis le
+  poste comme depuis le cloud, et le lecteur web ne décode pas le PDF du barème
+  (`FlateDecode`). Mais **le fichier était déjà sur le disque** et `pypdf` est
+  dans le venv du dépôt : douze pages lisibles en une commande. Un lecteur web
+  qui refuse un PDF ne dit rien de la lisibilité du fichier.
+- **Le barème est déposé**, pas résumé : `docs/sources/` avec son empreinte
+  SHA-256, sa date de validité (29/05/2026, qui n'est pas celle de son fichier)
+  et une transcription **page par page** des seuls passages utilisés.
+- **Le palier qui s'applique à ce compte est 0 %, pas 0,20 %** — ce que tout
+  résumé du barème annonce en premier. Zéro mois au-dessus des 100 000 EUR de
+  chiffre d'affaires, le plus chargé à **0,29 %** du seuil.
+- **Et c'est là que ça se contredit** : le barème prévoit **0 EUR** de
+  commission, quand **14 ordres sur 19 ont payé 0,99 à 1,01 EUR**. Les 5 ordres
+  gratuits sont exactement ce que le barème prévoit. L'explication facile — « le
+  barème est plus récent que les ordres » — est **fausse et mesurée** : 5 des 14
+  désaccords portent sur des ordres POSTÉRIEURS au 29/05/2026.
+- **La conversion est enfin chiffrée** : 0,5 % en semaine, 0,8 % le week-end et
+  les jours fériés. Elle porte le montant d'équilibre de **99,71 à 199,41 EUR**,
+  parce qu'une majoration proportionnelle **mange la limite** au lieu de
+  s'ajouter au frais — il reste 0,5 % pour absorber un euro fixe, pas 1 %. Un
+  test verrouille cette arithmétique.
+- **Mais la donnée ne dit pas si un ordre a été converti** : les deux hypothèses
+  de devise de compte sont calculées, aucune n'est départageable. La devise du
+  compte devient donc une donnée **déclarée**, comme la place au lot 8b-2.
+- **Deux places sur cinq n'ont aucune ligne au barème** (XETR, XTSE), ce qui
+  n'est pas « taxe nulle ». Et trois TTF dépendent d'une **liste nominative
+  publiée par l'administration**, pas d'une capitalisation calculée : `null`
+  nommé, jamais un taux appliqué sur notre propre estimation.
+- **Découpé** : 8c-1 (servir le coût complet, prêt), 8c-2 (l'euro inexpliqué,
+  bloqué sur un arbitrage de Daoudi et plus sur un document).
+
 ## 2026-11-09 — dette D7 livrée : le verrou quitte `main`
 
 - **La mesure que la dette réclamait est faite, et elle est commit par commit** :

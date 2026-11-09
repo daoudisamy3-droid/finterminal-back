@@ -2,13 +2,13 @@
 
 ## 2026-11-09 (16h Paris, réveil hors fenêtre) — lot 8b-2, séance de la place (`feat/lot8b2-seance`)
 
-- PR `#194`, partie de la branche de `#193`. PAUSE absent, verrou libre puis posé, page `AU REPOS` (13:20Z). Ticket `#189` sans réponse. Fusion de `#193` (CI verte, `clean`) tentée : **refusée** (« Merge Without Review »).
+- PR `#194`, partie de la branche de `#193`, qui était encore ouverte. PAUSE absent, verrou libre puis posé, page `AU REPOS` (13:20Z). Ticket `#189` sans réponse. Fusion de `#193` (CI verte, `clean`) tentée : **refusée** (« Merge Without Review ») ; **Daoudi l'a fusionnée lui-même à 15:16:58Z**, une minute après. `main` fusionnée ensuite dans la branche, conflits levés de son côté (`main` identique à la tête de `#193`) ; 8b-1 passe `LIVRÉ`.
 - D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 15:15Z. Étape prise : **lot 8b-2**.
 - Livré : `exchange` (MIC) et `session_date` sur `GET /portfolio/order-ticket` et l'outil `portfolio_order_ticket`, `shape_version` 2. Pas d'outil neuf (89). Seules les cinq places de la Phase 0 §4 sont acceptées, toute autre en 422 ; la place n'est jamais déduite du symbole.
 - Jour fermé → `is_session: false` et la séance suivante. Hors bornes (un an devant) → `session: null`, `outside_calendar_bounds`, jamais « fermé ».
 - Recoupé sur les témoins de la Phase 0 : XNYS fermée le 26/11 et close à 18:00 UTC le 27/11 ; XETR fermée le 24/12, anticipée le 30/12 ; XLON le 31/12, XTSE le 24/12.
 - `exchange_calendars` 4.13.2 et ses trois dépendances épinglés ; numpy, pandas, tzdata inchangés. Suite : 3 961 tests verts sous 3.13, en venv isolé.
-- Prochain réveil (lundi 23:00 UTC) : retenter `#193`. Partir de `main` si `#193` et `#194` sont fusionnées, sinon de `feat/lot8b2-seance`. **D1** si `universe.stale: true`, sinon **lot 8b-3** (EDGE).
+- Prochain réveil (lundi 23:00 UTC) : retenter `#194` si elle est verte et ouverte. Partir de `main` si elle est fusionnée, sinon de `feat/lot8b2-seance`. **D1** si `universe.stale: true`, sinon **lot 8b-3** (EDGE).
 
 ## 2026-11-09 (13h Paris, réveil hors fenêtre) — lot 8b-1, frais observé et équilibre (`feat/lot8b-fiche-ordre`)
 

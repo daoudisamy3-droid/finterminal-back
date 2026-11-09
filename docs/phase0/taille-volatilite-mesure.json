@@ -1,0 +1,291 @@
+{
+  "as_of": "2026-11-09",
+  "lines": 6,
+  "names": [
+    "RIO",
+    "AIXA",
+    "EOG",
+    "TMDX",
+    "AIXA.DE",
+    "TTAN"
+  ],
+  "sigma": {
+    "propre": {
+      "RIO": 29.041357594841465,
+      "AIXA": 53.35817834643346,
+      "EOG": 32.343919825570204,
+      "TMDX": 72.47381231779416,
+      "AIXA.DE": 53.35817687524773,
+      "TTAN": 57.027900103725514
+    },
+    "intersectee": {
+      "RIO": 28.241772633171006,
+      "AIXA": 64.79537577493991,
+      "EOG": 29.974132292146923,
+      "TMDX": 62.62845901690244,
+      "AIXA.DE": 64.79537577493991,
+      "TTAN": 57.48524612364399
+    }
+  },
+  "sectors": {
+    "RIO": "Materials",
+    "AIXA": "Information Technology",
+    "EOG": "Energy",
+    "TMDX": "Health Care",
+    "AIXA.DE": "Information Technology",
+    "TTAN": "Information Technology"
+  },
+  "sectors_by_line": {
+    "RIO": "Materials",
+    "AIXA": null,
+    "EOG": "Energy",
+    "TMDX": "Health Care",
+    "AIXA.DE": "Information Technology",
+    "TTAN": "Information Technology"
+  },
+  "shared_quote_tickers": {
+    "AIXA.DE": [
+      "AIXA",
+      "AIXA.DE"
+    ]
+  },
+  "runs": {
+    "σ propre — plafonds par ligne": {
+      "weights": {
+        "RIO": 0.2,
+        "AIXA": 0.16340353,
+        "EOG": 0.2,
+        "TMDX": 0.12030435,
+        "AIXA.DE": 0.16340354,
+        "TTAN": 0.15288858
+      },
+      "passes": 3,
+      "binding": [
+        "line:RIO",
+        "line:EOG"
+      ],
+      "sum": 1.0,
+      "by_sector": {
+        "Materials": 0.2,
+        "Energy": 0.2,
+        "Health Care": 0.12030435,
+        "Information Technology": 0.31629212
+      },
+      "by_underlying": {
+        "RIO": 0.2,
+        "EOG": 0.2,
+        "AIXA": 0.16340353,
+        "TMDX": 0.12030435,
+        "AIXA.DE": 0.16340354,
+        "TTAN": 0.15288858
+      },
+      "lines_without_sector": [
+        "AIXA"
+      ],
+      "raw": {
+        "RIO": 0.2566471882302542,
+        "AIXA": 0.13968585510385204,
+        "EOG": 0.23044154231463815,
+        "TMDX": 0.1028424272263018,
+        "AIXA.DE": 0.13968585895525495,
+        "TTAN": 0.13069712816969892
+      }
+    },
+    "σ propre — plafonds par sous-jacent": {
+      "weights": {
+        "RIO": 0.2,
+        "AIXA": 0.1,
+        "EOG": 0.2,
+        "TMDX": 0.2,
+        "AIXA.DE": 0.1,
+        "TTAN": 0.2
+      },
+      "passes": 5,
+      "binding": [
+        "line:RIO",
+        "line:AIXA.DE",
+        "line:EOG",
+        "line:TTAN"
+      ],
+      "sum": 1.0,
+      "by_sector": {
+        "Materials": 0.2,
+        "Information Technology": 0.4,
+        "Energy": 0.2,
+        "Health Care": 0.2
+      },
+      "by_underlying": {
+        "RIO": 0.2,
+        "AIXA.DE": 0.2,
+        "EOG": 0.2,
+        "TTAN": 0.2,
+        "TMDX": 0.2
+      },
+      "lines_without_sector": [],
+      "raw": {
+        "RIO": 0.2566471882302542,
+        "AIXA": 0.13968585510385204,
+        "EOG": 0.23044154231463815,
+        "TMDX": 0.1028424272263018,
+        "AIXA.DE": 0.13968585895525495,
+        "TTAN": 0.13069712816969892
+      }
+    },
+    "σ intersectee — plafonds par ligne": {
+      "weights": {
+        "RIO": 0.2,
+        "AIXA": 0.14416961,
+        "EOG": 0.2,
+        "TMDX": 0.14915781,
+        "AIXA.DE": 0.14416961,
+        "TTAN": 0.16250298
+      },
+      "passes": 3,
+      "binding": [
+        "line:RIO",
+        "line:EOG"
+      ],
+      "sum": 1.00000001,
+      "by_sector": {
+        "Materials": 0.2,
+        "Energy": 0.2,
+        "Health Care": 0.14915781,
+        "Information Technology": 0.30667258
+      },
+      "by_underlying": {
+        "RIO": 0.2,
+        "EOG": 0.2,
+        "AIXA": 0.14416961,
+        "TMDX": 0.14915781,
+        "AIXA.DE": 0.14416961,
+        "TTAN": 0.16250298
+      },
+      "lines_without_sector": [
+        "AIXA"
+      ],
+      "raw": {
+        "RIO": 0.2662296563971616,
+        "AIXA": 0.11603910517151178,
+        "EOG": 0.2508428718100296,
+        "TMDX": 0.12005400647246763,
+        "AIXA.DE": 0.11603910517151178,
+        "TTAN": 0.13079525497731767
+      }
+    },
+    "σ intersectee — plafonds par sous-jacent": {
+      "weights": {
+        "RIO": 0.2,
+        "AIXA": 0.1,
+        "EOG": 0.2,
+        "TMDX": 0.2,
+        "AIXA.DE": 0.1,
+        "TTAN": 0.2
+      },
+      "passes": 5,
+      "binding": [
+        "line:RIO",
+        "line:AIXA.DE",
+        "line:EOG",
+        "line:TTAN"
+      ],
+      "sum": 1.0,
+      "by_sector": {
+        "Materials": 0.2,
+        "Information Technology": 0.4,
+        "Energy": 0.2,
+        "Health Care": 0.2
+      },
+      "by_underlying": {
+        "RIO": 0.2,
+        "AIXA.DE": 0.2,
+        "EOG": 0.2,
+        "TTAN": 0.2,
+        "TMDX": 0.2
+      },
+      "lines_without_sector": [],
+      "raw": {
+        "RIO": 0.2662296563971616,
+        "AIXA": 0.11603910517151178,
+        "EOG": 0.2508428718100296,
+        "TMDX": 0.12005400647246763,
+        "AIXA.DE": 0.11603910517151178,
+        "TTAN": 0.13079525497731767
+      }
+    }
+  },
+  "rounding": {
+    "amount_eur": 500.0,
+    "invested_eur": 326.16999435424805,
+    "uninvested_eur": 173.83000564575195,
+    "lines": [
+      {
+        "line": "RIO",
+        "target_pct": 0.2,
+        "target_eur": 100.0,
+        "price_eur": 86.37999725341797,
+        "shares": 1,
+        "spent_eur": 86.37999725341797,
+        "weight_after_pct": 0.26483121914519836
+      },
+      {
+        "line": "AIXA",
+        "target_pct": 0.1,
+        "target_eur": 50.0,
+        "price_eur": 31.739999771118164,
+        "shares": 1,
+        "spent_eur": 31.739999771118164,
+        "weight_after_pct": 0.09731121905911999
+      },
+      {
+        "line": "EOG",
+        "target_pct": 0.2,
+        "target_eur": 100.0,
+        "price_eur": 148.38999938964844,
+        "shares": 0,
+        "spent_eur": 0.0,
+        "weight_after_pct": 0.0
+      },
+      {
+        "line": "TMDX",
+        "target_pct": 0.2,
+        "target_eur": 100.0,
+        "price_eur": 93.79000091552734,
+        "shares": 1,
+        "spent_eur": 93.79000091552734,
+        "weight_after_pct": 0.2875494451941018
+      },
+      {
+        "line": "AIXA.DE",
+        "target_pct": 0.1,
+        "target_eur": 50.0,
+        "price_eur": 31.739999771118164,
+        "shares": 1,
+        "spent_eur": 31.739999771118164,
+        "weight_after_pct": 0.09731121905911999
+      },
+      {
+        "line": "TTAN",
+        "target_pct": 0.2,
+        "target_eur": 100.0,
+        "price_eur": 82.5199966430664,
+        "shares": 1,
+        "spent_eur": 82.5199966430664,
+        "weight_after_pct": 0.25299689754245985
+      }
+    ],
+    "min_amount_per_line_eur": {
+      "RIO": 431.89998626708984,
+      "AIXA": 317.39999771118164,
+      "EOG": 741.9499969482422,
+      "TMDX": 468.9500045776367,
+      "AIXA.DE": 317.39999771118164,
+      "TTAN": 412.59998321533203
+    },
+    "min_amount_eur": 741.9499969482422,
+    "zero_share_lines": [
+      "EOG"
+    ],
+    "max_weight_drift_pct": 0.2
+  },
+  "summary_served": true
+}

@@ -1,5 +1,55 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 9a : la règle de taille, et un portefeuille qui ne choisit rien
+
+- **Deux décisions, mesurées** : le σ **propre** à chaque ligne (la fenêtre
+  intersectée est fixée par la ligne la plus courte — 466 séances à cause de
+  `TTAN` contre 1 254 pour `RIO`), et les **deux** plafonds lus par
+  **sous-jacent**. Lus par ligne, une seule société atteignait **32,68 %** et le
+  secteur Information Technology **47,97 %**, sans que rien ne le signale.
+- **Le résultat le plus parlant** : six lignes, cinq sous-jacents, un plafond de
+  20 % — donc 5 × 20 % = 100 %, et **le 1/σ ne choisit plus rien** sur ce
+  portefeuille. `TMDX`, la ligne la plus volatile (72,55 %), est poussée de
+  10,28 % à son plafond de 20 %. C'est servi, pas corrigé : les plafonds qui
+  mordent, les passes et les totaux par secteur et par sous-jacent sont dans le
+  payload.
+- **Le plancher** : 742 € pour que la cible soit exprimable en actions entières,
+  contre **87 €** au plus gros ordre que le compte réel ait passé. Le décompte
+  d'actions reste donc un bloc séparé, qui nomme la ligne à zéro action et le
+  non-investi.
+- **Mon script de mesure s'était trompé le premier**, et c'est le service qui l'a
+  rattrapé : il portait sa propre copie de la règle et plafonnait par ligne. Il
+  appelle désormais `allocate` — jamais deux avis sur la même règle, même pour
+  une mesure.
+- **Découpé** : 9a est la règle, 9b sera la route et l'outil MCP, parce qu'un
+  outil de plus touche les huit compteurs épinglés dans sept fichiers.
+
+## 2026-11-09 — lot 9, Phase 0 : trois arbitrages, et un plancher à 736 €
+
+Mesuré sur les payloads que l'application sert elle-même — le script monte l'app
+et appelle ses propres routes, donc aucun second calcul de volatilité.
+
+- **Quel σ ?** Le propre à chaque ligne, pas l'intersectée. La fenêtre commune
+  est fixée par la ligne la plus **courte** : 466 séances à cause de `TTAN`,
+  quand `RIO` en porte 1 254. Et une taille qui se déplace parce qu'on a ajouté
+  une ligne étrangère est inusable. Les deux σ s'écartent de **+11,44 points**
+  sur AIXA et **−10,02** sur TMDX, soit près de 3 points de poids cible.
+- **Plafonds par ligne ou par sous-jacent ?** Par sous-jacent : lus par ligne,
+  le secteur Information Technology atteint **47,98 %** sans que rien ne le
+  signale, parce que `AIXA` est absente d'`universe` et n'a donc aucun secteur
+  par son ticker de portefeuille.
+- **Les deux plafonds retournent le 1/σ contre son intention.** Une fois `RIO`,
+  `EOG` et le secteur IT figés, le résidu n'a qu'une destination : `TMDX`, **la
+  ligne la plus volatile** (72,55 %), passe de 10,28 % à 20,00 %. À servir avec
+  les plafonds qui mordent, pas à corriger en douce.
+- **Le plancher change le livrable.** À 500 €, l'allocation n'existe pas en
+  actions entières : **3 lignes sur 6 reçoivent zéro action**, 205 € investis
+  sur 500, dérive de poids 20,77 %. Le plancher est **736 €** — 8,5 fois le plus
+  gros ordre que le compte réel ait passé (87 €, lot 8a). Donc le lot servira des
+  **poids cibles + le plancher**, et les actions entières en bloc séparé qui
+  nomme les lignes à zéro.
+- **Prochain pas** : coder le lot 9.
+
 ## 2026-11-09 — lot 8b-3 : l'écart estimé, servi avec sa bande
 
 Phase 0 et code dans la même étape, parce que c'est une seule étape de la file.

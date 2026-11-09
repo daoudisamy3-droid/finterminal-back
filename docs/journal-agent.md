@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 (03h Paris) — lot 6a, Phase 0 du backtest (`feat/lot6-backtest`)
+
+- PR `#190`, partie de `#188` qu'elle contient (donc de `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Aucun ticket `arbitrage` ouvert à l'entrée. Fusion de `#187` (verte) retentée : **refusée** (« Merge Without Review »), malgré la délégation écrite dans le prompt de la routine.
+- D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 02:05Z. Étape prise : **lot 6**, découpé en 6a (Phase 0) et 6b (code). Seul 6a est fait, aucune ligne dans `app/`.
+- Mesuré : **`bt` refusé**. Il ajoute 16 paquets et 158 Mo, et importe matplotlib et scikit-learn au chargement, comme `alphalens` au lot 1. Il tourne pourtant sous pandas 3 : 17,0569 % contre 17,0577 % en calcul direct, l'écart venant des actions entières. Le SPA d'`arch` est déjà en prod : zéro dépendance.
+- Mesuré : un an d'ISDW.L à +17 % **ne bat pas** la trésorerie au SPA (t = 1,06, p = 0,128). Il faudrait environ 604 séances.
+- Bloqué : la famille de stratégies à comparer n'est définie nulle part, et le journal du livre fictif est vide. Ticket **`#189`** ouvert. Par défaut : les variantes des lots 9 et 10, donc 6b passe après le lot 10.
+- Prochain réveil : retenter `#187`, puis partir de `feat/lot6-backtest`. **D1** dès que `universe.stale: true` (attendu le 2026-11-10), sinon **lot 7**.
+
 ## 2026-11-09 (02h Paris) — lot 5b, VaR et CVaR sur les poids actuels (`feat/lot5b-var-cvar`)
 
 - PR `#188`, partie de `#187` qu'elle contient. PAUSE absent, verrou libre puis posé, page `AU REPOS`. Aucun ticket `arbitrage`. Fusion de `#187` (verte, `clean`) retentée : **refusée** (« Merge Without Review »).

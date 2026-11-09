@@ -24,6 +24,11 @@ vérifications d'entrée », et rien ne se fait avant elles : le fichier **`PAUS
 (on s'arrête), puis le verrou **`.agent-en-cours`** (on s'arrête si un autre
 réveil travaille, on reprend s'il est périmé, on le pose sinon).
 
+**Le verrou vit sur la branche `verrou-agent`, et surtout PAS sur `main`** :
+mesuré le 2026-11-09, un commit sur `main` redéploie les onze services cron, un
+commit sur une autre branche n'en redéploie aucun. Les commandes exactes — par
+la plomberie git, sans toucher l'arbre de travail — sont dans la doctrine.
+
 ## 1. Lire la doctrine
 
 En entier, dans cet ordre : `docs/doctrine-agent.md`, `docs/chantiers.md`,

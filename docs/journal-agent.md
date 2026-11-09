@@ -33,6 +33,24 @@
 - **Découpé** : 8c-1 (servir le coût complet, prêt), 8c-2 (l'euro inexpliqué,
   bloqué sur un arbitrage de Daoudi et plus sur un document).
 
+## 2026-11-09 — dette D7 livrée : le verrou quitte `main`
+
+- **La mesure que la dette réclamait est faite, et elle est commit par commit** :
+  les **13** commits poussés sur `main` ce soir ont produit **13** déploiements
+  de `cron-b3-market-cap`, aux **mêmes minutes** ; les **10** pushes de branches
+  de travail de la même session en ont produit **zéro**. Sur la journée, 35
+  déploiements contre 1 à 5 un jour calme.
+- **Donc le verrou vit sur la branche `verrou-agent`**, posé et retiré par la
+  plomberie git — `hash-object`, `mktree`, `commit-tree`, puis
+  `push <sha>:refs/heads/verrou-agent` — sans toucher `main`, ni l'arbre de
+  travail, ni l'index. **Douze redéploiements par nuit supprimés.**
+- Le retrait pousse un **arbre vide** : `git show origin/verrou-agent:.agent-en-cours`
+  échoue alors, et c'est exactement le signal « pas de verrou » que la lecture
+  attend.
+- **Une session qui dure plus de 90 minutes doit rafraîchir son verrou** — la
+  doctrine le dit maintenant, parce que je l'avais oublié ce soir et que le
+  réveil de 23:00 l'aurait cru mort.
+
 ## 2026-11-09 — dette D7 : mon propre verrou redéploie onze services cron
 
 Trouvé en cherchant pourquoi le cron B3 avait manqué son passage de 21:30 UTC.

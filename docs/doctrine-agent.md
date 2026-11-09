@@ -204,7 +204,8 @@ l'arbre de travail, ni l'index : tout passe par la plomberie git.
 ```bash
 # LIRE le verrou. `git show <rev>:<chemin>` marche sur Linux mais PAS dans Git
 # Bash sous Windows, qui convertit le « : » en « ; » — mesuré le 2026-11-09 :
-# « fatal: ambiguous argument 'originerrou-agent;.agent-en-cours' ». La forme
+# il rend alors « fatal: ambiguous argument » sur un chemin où le « / » est
+# devenu un antislash et le « : » un point-virgule. La forme
 # ci-dessous n'a pas de « : » du tout, donc elle marche des deux côtés.
 git fetch -q origin verrou-agent 2>/dev/null
 SHA=$(git ls-tree origin/verrou-agent .agent-en-cours 2>/dev/null | awk '{print $3}')

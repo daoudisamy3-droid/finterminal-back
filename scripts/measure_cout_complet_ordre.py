@@ -19,10 +19,14 @@ rejouable à l'identique, hors ligne, et `transactions` n'est pas touchée.
 4. **ce que les taxes locales ajouteraient par place**, la place restant une
    donnée DÉCLARÉE (lot 8b-2) et jamais déduite d'un symbole.
 
-## Les taux viennent du document déposé, jamais de mémoire
+## Les taux viennent du document déposé, et d'UN SEUL endroit
 
-Chaque constante porte la page du PDF d'où elle est recopiée. Un taux sans page
-citée n'a rien à faire ici.
+Depuis le lot 8c-1, ils vivent dans `app/services/fee_schedule.py`, qui porte la
+page du PDF pour chacun — et **la sonde les importe au lieu de les recopier**.
+C'est la leçon du lot 9 : la sonde y plafonnait par ligne quand la décision
+plafonnait par sous-jacent, et les deux chiffres ont divergé sans qu'aucun test
+ne casse. Les noms restent exposés ici pour que la trace et les tests de la
+sonde se lisent sans détour.
 """
 
 from __future__ import annotations
@@ -44,31 +48,17 @@ SOURCE = "docs/sources/xtb-table-frais-commissions-2026-05-29.md"
 # chose : savoir si un désaccord peut s'expliquer par l'âge du barème.
 GRID_EFFECTIVE_DATE = "2026-05-29"
 
-# --- Barème XTB du 29/05/2026, recopié avec sa page ---------------------------
-# Page 4, « Commissions pour les transactions sur les instruments des marchés
-# organisés (Actions, ETF) ».
-TURNOVER_THRESHOLD_EUR = 100_000.0
-COMMISSION_UNDER = 0.0  # « 0%, minimum 0 EUR »
-COMMISSION_OVER = 0.002  # « 0.2%, minimum 10 EUR »
-COMMISSION_OVER_MIN_EUR = 10.0
-# Page 4, note 2 : majoration de 0,5 % en plus du taux de change.
-FX_MARKUP = 0.005
-# Page 3, note 5 : 0,8 % le week-end et les jours fériés.
-FX_MARKUP_WEEKEND = 0.008
-# Page 5, « Frais et taxes imposés par les autorités locales ». La valeur est le
-# taux à l'ACHAT ; `None` veut dire « aucune ligne pour ce marché dans le
-# barème », ce qui n'est pas « zéro mesuré » — c'est une absence de ligne.
-LOCAL_TAX_ON_BUY = {
-    "XETR": None,  # l'Allemagne n'a pas de ligne dans la table
-    "XNYS": 0.0,  # « Sec Fee : 0% de la valeur des titres vendus »
-    "XNAS": 0.0,
-    "XLON": 0.005,  # SDRT, siège hors Irlande ; 1 % si siège en Irlande
-    "XTSE": None,  # le Canada n'a pas de ligne dans la table
-}
-# Page 5, notes 2, 3 et 5 : trois taux dépendent d'une LISTE publiée par
-# l'administration, pas d'une capitalisation calculée.
-TAX_NEEDS_OFFICIAL_LIST = {"France": 1_000_000_000, "Espagne": 1_000_000_000,
-                           "Italie": 500_000_000}
+# --- Barème XTB du 29/05/2026 : importé, jamais recopié ----------------------
+from app.services import fee_schedule as fs  # noqa: E402
+
+TURNOVER_THRESHOLD_EUR = fs.TURNOVER_THRESHOLD_EUR
+COMMISSION_UNDER = fs.COMMISSION_UNDER
+COMMISSION_OVER = fs.COMMISSION_OVER
+COMMISSION_OVER_MIN_EUR = fs.COMMISSION_OVER_MIN_EUR
+FX_MARKUP = fs.FX_MARKUP
+FX_MARKUP_WEEKEND = fs.FX_MARKUP_WEEKEND
+LOCAL_TAX_ON_BUY = fs.LOCAL_TAX_ON_BUY
+TAX_NEEDS_OFFICIAL_LIST = fs.TAX_NEEDS_OFFICIAL_LIST
 
 # Le seuil de la cellule du lot, inchangé depuis le lot 8a.
 FEE_LIMIT = 0.01
@@ -211,15 +201,19 @@ def measure_conversion(orders: list[dict[str, Any]]) -> dict[str, Any]:
         "markup_weekend": FX_MARKUP_WEEKEND,
         "orders_by_currency": dict(by_currency),
         "median_order_fee_eur": round(median_paid, 6),
-        # Un frais fixe seul passe sous 1 % à partir de frais/1 % ; avec une
-        # majoration proportionnelle, le seuil est frais/(1 % − majoration).
-        "break_even_fee_only_eur": round(median_paid / FEE_LIMIT, 2),
+        # L'arithmétique du seuil vit dans le module servi : une majoration
+        # proportionnelle mange la limite au lieu de s'ajouter au frais, et une
+        # majoration qui l'atteint ne se rachète par aucun montant.
+        "break_even_fee_only_eur": round(
+            fs.break_even_eur(median_paid, FEE_LIMIT, 0.0), 2
+        ),
         "break_even_with_conversion_eur": round(
-            median_paid / (FEE_LIMIT - FX_MARKUP), 2
+            fs.break_even_eur(median_paid, FEE_LIMIT, FX_MARKUP), 2
         ),
         "break_even_with_weekend_conversion_eur": (
-            round(median_paid / (FEE_LIMIT - FX_MARKUP_WEEKEND), 2)
-            if FX_MARKUP_WEEKEND < FEE_LIMIT
+            round(be, 2)
+            if (be := fs.break_even_eur(median_paid, FEE_LIMIT, FX_MARKUP_WEEKEND))
+            is not None
             else None
         ),
         "largest_order_eur": round(max(o["gross_eur"] for o in orders), 2),

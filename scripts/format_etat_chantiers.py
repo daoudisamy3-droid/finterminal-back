@@ -127,7 +127,9 @@ def main(argv: list[str] | None = None) -> int:
     wrong = misplaced(data)
     if wrong:
         for line in wrong:
-            sys.stderr.write(f"ligne dans le mauvais tableau — {line}\n")
+            # Sortie en ASCII pur : c'est le chemin d'ERREUR, donc le pire
+            # endroit pour lever un `UnicodeEncodeError` de console cp1252.
+            sys.stderr.write(f"ligne dans le mauvais tableau - {line}\n")
         # On ne reformate pas un fichier dont une ligne est égarée : le
         # reformatage la rendrait plus difficile à retrouver, pas moins.
         return 1
@@ -146,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
         current = ETAT.read_text(encoding="utf-8")
         if drift:
             for cle, was, now in drift:
-                sys.stderr.write(f"compteur {cle} : {was} écrit, {now} dans le tableau\n")
+                sys.stderr.write(f"compteur {cle} : {was} ecrit, {now} dans le tableau\n")
             return 1
         if current.replace("\r\n", "\n") != text:
             sys.stderr.write("docs/etat-chantiers.json n'est pas dans sa forme\n")
@@ -156,7 +158,11 @@ def main(argv: list[str] | None = None) -> int:
 
     io.open(ETAT, "w", encoding="utf-8", newline="").write(text)
     for cle, was, now in drift:
-        sys.stdout.write(f"compteur {cle} corrigé : {was} → {now}\n")
+        # Pas de flèche ni d'accent dans ce qui part sur la sortie standard : la
+        # console Windows du poste est en cp1252 et lève `UnicodeEncodeError`
+        # sur « → », APRÈS avoir écrit le fichier — donc un succès qui se lit
+        # comme un échec. Mesuré sur ce script même, le 2026-11-09.
+        sys.stdout.write(f"compteur {cle} corrige : {was} -> {now}\n")
     sys.stdout.write(
         "lots %d/%d, dettes ouvertes %d\n"
         % (wanted["lots_livres"], wanted["lots_total"], wanted["dettes_ouvertes"])

@@ -2,8 +2,8 @@
   "routine": [
     {
       "statut": "EN COURS",
-      "chantier": "8c, Phase 0 du cout complet (session locale)",
-      "mis_a_jour": "2026-11-09 22:45 UTC",
+      "chantier": "8c-1 livre, cout complet au bareme (session locale)",
+      "mis_a_jour": "2026-11-09 22:35 UTC",
       "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 fusionnée à 19:12 UTC ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
       "reveil_prochain": "2026-11-09 23:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 17 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 18 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 28 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -34,7 +34,7 @@
     { "ref": "8b-1", "type": "lot", "titre": "Fiche d'ordre — frais observé et équilibre", "etat": "LIVRÉ", "pr": "#193", "note": "frais observé 0,9971 € (médiane des 14 ordres payés, rapprochés au centime) ; équilibre à 99,71 € ; limit_exceeded vaut true ou null, jamais false ; outil MCP portfolio_order_ticket (89 outils) — à fusionner par Daoudi" },
     { "ref": "8b-2", "type": "lot", "titre": "Fiche d'ordre — séance de la place", "etat": "LIVRÉ", "pr": "#194 (5c8e3cf)", "note": "exchange et session_date sur la fiche, shape_version 2, 89 outils inchangés ; cinq places recoupées (XETR, XNYS, XNAS, XLON, XTSE), toute autre en 422 ; jour fermé → séance suivante ; hors bornes → null nommé, jamais « fermé »" },
     { "ref": "8b-3", "type": "lot", "titre": "Fiche d'ordre — écart estimé EDGE", "etat": "LIVRÉ", "pr": "—", "note": "spread servi sur la fiche d'ordre et l'outil MCP, shape_version 3, 89 outils inchanges. Fenetre 252 seances, aucune seance ecartee (le retrait fabrique un ecart de nuit), saut nomme par max_abs_daily_return, quatre null nommes, aucun verdict de liquidite" },
-    { "ref": "8c-1", "type": "lot", "titre": "Fiche d'ordre — cout complet au bareme publie", "etat": "PRÊT", "pr": "—", "note": "Blocage LEVE : le bareme XTB du 29/05/2026 est depose dans docs/sources/ avec son empreinte. Le palier applicable a ce compte est 0 %, pas 0,20 % (zero mois au-dessus de 100 000 EUR). Conversion 0,5 % en semaine, 0,8 % le week-end : l'equilibre passe de 99,71 a 199,41 EUR. Devise de compte et place restent DECLAREES" },
+    { "ref": "8c-1", "type": "lot", "titre": "Fiche d'ordre — cout complet au bareme publie", "etat": "LIVRÉ", "pr": "—", "note": "published_schedule sur la fiche et l'outil MCP, shape_version 4, 90 outils inchanges. Les taux vivent dans app/services/fee_schedule.py et la sonde les IMPORTE (lecon du lot 9). Commission par palier du mois calendaire : 0 % sur ce compte, et contradicts_observed_fee le dit. Conversion 0,5 % sur deux devises DECLAREES. Deux equilibres : 99,71 EUR nu, 199,41 EUR avec conversion" },
     { "ref": "8c-2", "type": "lot", "titre": "Fiche d'ordre — l'euro que le bareme n'explique pas", "etat": "BLOQUÉ", "pr": "—", "note": "Le bareme prevoit 0 EUR sur chaque ordre du compte ; 14 ordres sur 19 ont paye 0,99 a 1,01 EUR. Un bareme perime ne l'explique pas : 5 desaccords portent sur des ordres POSTERIEURS au 29/05/2026. Bloque sur un arbitrage de Daoudi (son releve ou XTB), plus sur un document" },
     { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
@@ -56,6 +56,7 @@
     { "ref": "D7", "type": "dette", "titre": "le verrou redeployait onze services cron", "etat": "LIVRÉ", "pr": "—", "note": "mesure commit par commit : 13 commits sur main = 13 deploiements aux memes minutes, 10 pushes de branches de travail = 0. Le verrou vit desormais sur la branche verrou-agent, par la plomberie git : douze redeploiements par nuit supprimes" }
   ],
   "journal": [
+    { "date": "2026-11-09", "etape": "Lot 8c-1 — servir le cout complet au bareme publie", "resultat": "published_schedule sur la fiche d'ordre et l'outil MCP, shape_version 4, 90 outils inchanges. Le bareme est servi A COTE du frais observe, jamais a sa place, et le payload NOMME la contradiction. Les deux devises sont declarees comme la place l'est depuis 8b-2 : la donnee ne dit pas si un ordre a ete converti. Et limit_verdict_reason devient complete_cost_is_a_lower_bound, ce qui est vrai, la ou complete_cost_unknown pretendait ne rien savoir.", "suite": "8c-2 attend l'arbitrage #209 ; 10a-2 ensuite" },
     { "date": "2026-11-09", "etape": "Lot 8c — Phase 0 du cout complet, blocage leve", "resultat": "Le PDF etait deja sur le disque et pypdf est dans le venv : douze pages lisibles en une commande, la ou le lecteur web rendait FlateDecode. Et le bareme CONTREDIT le compte : il prevoit 0 % de commission (zero mois au-dessus de 100 000 EUR) quand 14 ordres sur 19 ont paye un euro, dont 5 POSTERIEURS a la date du bareme. La conversion, elle, est enfin chiffree : 0,5 %, ce qui porte l'equilibre de 99,71 a 199,41 EUR — une majoration proportionnelle mange la limite au lieu de s'ajouter au frais.", "suite": "8c-1 : servir le cout complet ; 8c-2 attend un arbitrage de Daoudi" },
     { "date": "2026-11-09", "etape": "Dette D7 — le verrou quitte main", "resultat": "La mesure que la dette demandait est faite, et commit par commit : les 13 commits pousses sur main ce soir ont produit 13 deploiements du service cron aux memes minutes, et les 10 pushes de branches de travail en ont produit ZERO. Le verrou vit donc sur la branche verrou-agent, pose et retire par la plomberie git sans toucher main, l'arbre de travail ni l'index. Douze redeploiements par nuit supprimes.", "suite": "10a-2 (servir l'axe stress) ou D4-a" },
     { "date": "2026-11-09", "etape": "Dette D4 — Phase 0 du temoin", "resultat": "La mesure renverse la dette. Un temoin par jeu changerait ZERO verdict sur les neuf jeux planifies : le defaut est latent, pas actif. Et il rendrait muet le vrai trou, qui est vivant — cvm_financial_metrics porte un cron declare, son passage etait attendu le 2026-06-01, il a 0 execution, et /health repond null depuis cinq mois. Rien dans les donnees ne distingue jamais tourne de pas encore journalise : il manque la date de DECLARATION.", "suite": "D4-a : la date de declaration dans config.py" },

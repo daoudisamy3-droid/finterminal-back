@@ -38,10 +38,12 @@ from __future__ import annotations
 from statistics import median
 from typing import Any, Sequence
 
+from app.services import fee_schedule
 from app.services.portfolio_engine import _fx_for
 
-# v3 (lot 8b-3) : l'écart estimé, sous `spread`. v2 était la séance de la place.
-ORDER_TICKET_SHAPE_VERSION = 3
+# v4 (lot 8c-1) : le barème publié, sous `published_schedule`, et le montant
+# d'équilibre corrigé de la conversion. v3 était l'écart estimé, v2 la séance.
+ORDER_TICKET_SHAPE_VERSION = 4
 
 # Le seuil de la cellule du lot 8 : « blocage frais > 1 % ».
 FEE_LIMIT_RATIO = 0.01
@@ -53,8 +55,24 @@ FEE_LIMIT_RATIO = 0.01
 # maximal 0,0078 USD sur les 19 ordres réels, aucun écarté.
 RECONCILIATION_TOLERANCE = 0.011
 
-# Ce que le coût complet devrait contenir et que la fiche ne sait pas servir.
-MISSING_COMPONENTS = ["fx_conversion", "published_fee_schedule"]
+# Ce que le coût complet devrait contenir et que la fiche ne sait TOUJOURS pas
+# servir. Le lot 8c-1 en retire `published_fee_schedule` (le barème est déposé
+# et transcrit) et `fx_conversion` (son taux est publié), et nomme à leur place
+# les trois manques que le barème lui-même laisse ouverts — chacun mesuré dans
+# `docs/phase0/cout-complet-ordre.md`.
+MISSING_COMPONENTS = [
+    # Les 0,5 % de majoration s'ajoutent à un bid/ask que le barème ne publie
+    # nulle part : le coût de change reste une borne basse.
+    "fx_bid_ask_spread",
+    # Le barème prévoit 0 EUR de commission sur ce compte, 14 ordres sur 19 ont
+    # payé un euro, et 5 de ces désaccords sont POSTÉRIEURS à sa date. Ticket
+    # d'arbitrage #209.
+    "order_fee_line_unexplained",
+    # Les trois TTF ne mordent qu'au-delà d'un seuil de capitalisation renvoyant
+    # à une liste nominative publiée par l'administration, et leur assiette est
+    # l'acquisition NETTE du jour, qu'un ordre isolé ne peut pas calculer.
+    "net_acquisition_basis_for_financial_transaction_taxes",
+]
 
 
 def _reconcile(tx: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
@@ -81,11 +99,114 @@ def _reconcile(tx: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
     }, None
 
 
+def _published_schedule(
+    orders: Sequence[dict[str, Any]],
+    amount_eur: float | None,
+    month: str,
+    exchange: str | None,
+    account_currency: str | None,
+    order_currency: str | None,
+) -> dict[str, Any]:
+    """Le coût qu'annonce le barème publié — à CÔTÉ du frais observé.
+
+    Trois composantes, trois régimes de `null` distincts, et aucun n'est zéro :
+
+    - **la commission** se calcule toujours : le chiffre d'affaires du mois
+      calendaire se lit dans `transactions`, et le palier en découle. Sur ce
+      compte il rend 0 EUR, ce que le relevé contredit (`#209`) ;
+    - **la conversion** exige DEUX devises déclarées. La donnée ne dit pas si un
+      ordre a été converti — les versements du compte sont en euros ET en
+      dollars — donc la devise du compte est déclarée, comme la place l'est
+      depuis le lot 8b-2. Non déclarée ⇒ `null` nommé, jamais zéro ;
+    - **la taxe locale** exige une place déclarée dont le barème porte une
+      ligne. « Aucune ligne » et « taux nul » sortent différemment.
+    """
+    turnover = fee_schedule.monthly_turnover_eur(orders, month)
+    tier = fee_schedule.commission_tier(turnover)
+    commission = (
+        fee_schedule.commission_eur(amount_eur, turnover)
+        if amount_eur is not None
+        else None
+    )
+
+    converts: bool | None
+    if account_currency is None or order_currency is None:
+        converts, fx_reason = None, "account_or_order_currency_not_declared"
+    else:
+        converts = account_currency != order_currency
+        fx_reason = None if converts else "same_currency_no_conversion"
+    fx_fee = (
+        amount_eur * fee_schedule.FX_MARKUP
+        if converts and amount_eur is not None
+        else None
+    )
+    tax, tax_reason = (
+        fee_schedule.local_tax_eur(exchange, amount_eur)
+        if amount_eur is not None
+        else (None, "no_amount")
+    )
+
+    known = [c for c in (commission, fx_fee, tax) if c is not None]
+    return {
+        "source": fee_schedule.SOURCE,
+        "commission": {
+            "turnover_month": month,
+            "turnover_eur": round(turnover, 2),
+            "threshold_eur": fee_schedule.TURNOVER_THRESHOLD_EUR,
+            "tier": tier,
+            "rate": (
+                fee_schedule.COMMISSION_UNDER
+                if tier == "under"
+                else fee_schedule.COMMISSION_OVER
+            ),
+            "minimum_eur": (
+                0.0 if tier == "under" else fee_schedule.COMMISSION_OVER_MIN_EUR
+            ),
+            "fee_eur": round(commission, 4) if commission is not None else None,
+            # Le barème dit 0 EUR là où le compte a payé un euro : on le nomme
+            # dans le payload plutôt que de laisser croire à un accord.
+            "contradicts_observed_fee": tier == "under",
+        },
+        "fx_conversion": {
+            "markup": fee_schedule.FX_MARKUP,
+            "markup_weekend_and_holidays": fee_schedule.FX_MARKUP_WEEKEND,
+            "account_currency": account_currency,
+            "order_currency": order_currency,
+            "applies": converts,
+            "fee_eur": round(fx_fee, 4) if fx_fee is not None else None,
+            "unavailable_reason": fx_reason,
+            # La majoration s'ajoute à un bid/ask non publié : borne basse.
+            "is_lower_bound": True,
+            "bid_ask_published": False,
+            # Le barème applique le taux majoré hors heures de cotation des
+            # devises ; nous n'avons pas le calendrier de change, donc la règle
+            # est servie sans être évaluée plutôt que devinée.
+            "weekend_rule_evaluated": False,
+        },
+        "local_tax": {
+            "exchange": exchange,
+            "rate_on_buy": (
+                fee_schedule.LOCAL_TAX_ON_BUY.get(exchange)
+                if exchange is not None
+                else None
+            ),
+            "fee_eur": round(tax, 4) if tax is not None else None,
+            "unavailable_reason": tax_reason,
+            "rates_needing_an_official_list": fee_schedule.TAX_NEEDS_OFFICIAL_LIST,
+        },
+        "total_eur": round(sum(known), 4) if known else None,
+    }
+
+
 def compute_order_ticket(
     transactions: Sequence[dict[str, Any]],
     amount_eur: float | None,
     session: dict[str, Any] | None = None,
     spread: dict[str, Any] | None = None,
+    month: str | None = None,
+    exchange: str | None = None,
+    account_currency: str | None = None,
+    order_currency: str | None = None,
 ) -> dict[str, Any]:
     """Frais d'ordre observé, montant d'équilibre, verdict sur `amount_eur`,
     la séance de la place (`market_session.compute_session`) et l'écart estimé
@@ -130,6 +251,32 @@ def compute_order_ticket(
         "break_even_amount_eur": (
             round(observed / FEE_LIMIT_RATIO, 2) if observed is not None else None
         ),
+        # Lot 8c-1 : une majoration PROPORTIONNELLE mange la limite au lieu de
+        # s'ajouter au frais. À 0,5 % il ne reste que 0,5 % pour absorber l'euro
+        # fixe, donc le seuil DOUBLE ; il quintuple à 0,8 %. Servir le seul
+        # équilibre « frais nu » annoncerait un ordre sous la limite alors qu'il
+        # la franchit.
+        "break_even_amount_eur_with_conversion": (
+            round(
+                fee_schedule.break_even_eur(
+                    observed, FEE_LIMIT_RATIO, fee_schedule.FX_MARKUP
+                ),
+                2,
+            )
+            if observed is not None
+            else None
+        ),
+        "break_even_amount_eur_with_weekend_conversion": (
+            round(be, 2)
+            if observed is not None
+            and (
+                be := fee_schedule.break_even_eur(
+                    observed, FEE_LIMIT_RATIO, fee_schedule.FX_MARKUP_WEEKEND
+                )
+            )
+            is not None
+            else None
+        ),
     }
 
     ratio = (
@@ -137,20 +284,42 @@ def compute_order_ticket(
         if observed is not None and amount_eur is not None
         else None
     )
-    exceeded = True if ratio is not None and ratio > FEE_LIMIT_RATIO else None
+    schedule = _published_schedule(
+        orders,
+        amount_eur,
+        month or (dates[-1][:7] if dates else "—"),
+        exchange,
+        account_currency,
+        order_currency,
+    )
+    # La BORNE BASSE du coût complet : le frais observé, plus ce que le barème
+    # chiffre. Elle ne peut que monter — le bid/ask de change et les TTF à liste
+    # officielle s'y ajouteraient. Donc `true` se conclut, `false` jamais.
+    floor_eur = (observed or 0.0) + (schedule["total_eur"] or 0.0)
+    floor_ratio = (
+        floor_eur / amount_eur if amount_eur is not None and observed is not None else None
+    )
+    exceeded = True if floor_ratio is not None and floor_ratio > FEE_LIMIT_RATIO else None
     if exceeded:
         verdict_reason = None
-    elif ratio is None:
+    elif floor_ratio is None:
         verdict_reason = "no_amount" if observed is not None else "no_paid_order"
     else:
-        verdict_reason = "complete_cost_unknown"
+        verdict_reason = "complete_cost_is_a_lower_bound"
     return {
         "shape_version": ORDER_TICKET_SHAPE_VERSION,
         "limit_ratio": FEE_LIMIT_RATIO,
         "amount_eur": amount_eur,
         "order_fee": fee_block,
         "order_fee_ratio_if_paid": round(ratio, 6) if ratio is not None else None,
-        "cost_scope": "order_fee_only",
+        "cost_scope": "observed_order_fee_plus_published_schedule",
+        "published_schedule": schedule,
+        "complete_cost_lower_bound_eur": (
+            round(floor_eur, 4) if observed is not None else None
+        ),
+        "complete_cost_lower_bound_ratio": (
+            round(floor_ratio, 6) if floor_ratio is not None else None
+        ),
         "missing_components": MISSING_COMPONENTS,
         # Borne basse : `true` se conclut, `false` ne se conclut jamais.
         "limit_exceeded": exceeded,

@@ -6,8 +6,9 @@
 - Vérifié en production : `tickers_batch` (lot 4) répond, 2/2 en 200. D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 00:05Z.
 - Étape prise : **lot 5**, découpé en 5a (concentration) et 5b (VaR/CVaR 95 %). Seul 5a est fait.
 - Livré : `totals.concentration.by_isin`, servi à côté du HHI de lignes, qui ne change pas. Mesuré sur le payload servi : 4,67 positions effectives contre 5,12 lignes, HHI 0,2140 contre 0,1954. Une ligne sans ISIN n'est jamais rapprochée. `/summary` passe en v12.
-- Suite : 3 920 tests verts. Aucun outil MCP ajouté (le compteur reste à 88).
-- Prochain réveil : **D1** si `universe.stale: true` (attendu le 2026-11-10, commande à écrire dans la file) ; sinon **lot 5b**. Après déploiement, vérifier `by_isin.effective_positions` ≈ 4,67 sur le MCP.
+- Suite : 3 920 tests verts, CI verte. Aucun outil MCP ajouté (le compteur reste à 88).
+- Fusion de `#187` **refusée** par le garde-fou (« Merge Without Review »). Pas de contournement : elle attend un clic de Daoudi.
+- Prochain réveil : retenter une fois la fusion de `#187`, sinon partir de sa branche. Puis **D1** si `universe.stale: true` (attendu le 2026-11-10, commande à écrire dans la file) ; sinon **lot 5b**. Après déploiement, vérifier `by_isin.effective_positions` ≈ 4,67 sur le MCP.
 
 ## 2026-11-09 (00h Paris) — lot 4, outil MCP multi-tickers (`feat/lot4-multi-tickers`)
 

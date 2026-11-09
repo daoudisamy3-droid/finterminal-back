@@ -47,7 +47,7 @@
       "date": "2026-11-09",
       "etape": "Lot 5a — concentration par ISIN",
       "resultat": "Lot 5 découpé en deux. Premier morceau, PR #187 : la concentration est aussi servie par titre (by_isin), à côté du HHI de lignes inchangé. AIXA et AIXA.DE ont le même ISIN : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954 (9,5 % de concentration en plus). 3 920 tests verts. tickers_batch vérifié en production. CI verte, mais la fusion de #187 et la fermeture du doublon #181 ont été refusées par le garde-fou : les deux attendent un clic de Daoudi.",
-      "suite": "D1 si universe passe stale le 10 novembre (commande à écrire), sinon lot 5b : VaR et CVaR 95 % sur l'historique long de chaque ligne"
+      "suite": "fusionner #187 (retenter une fois) ; puis D1 si universe passe stale le 10 novembre (commande à écrire), sinon lot 5b : VaR et CVaR 95 % sur l'historique long de chaque ligne"
     },
     {
       "date": "2026-11-09",

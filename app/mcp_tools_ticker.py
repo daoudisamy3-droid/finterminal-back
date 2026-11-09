@@ -828,7 +828,16 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Breadth pré-calculée hors ligne : aucun appel SEC à la requête. Un
         trimestre non ingéré rend un verdict `null` et une source honnête.
 
-        US uniquement -> 404 `out_of_coverage`. Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
+        SERT AUSSI L'ÉTRANGER, et le verdict de breadth n'y existe pas. Un
+        13F est déposé par un gérant américain : un émetteur étranger n'y est
+        jamais compté, donc `signal.verdict` est `null` et
+        `data.breadth_unavailable_reason` vaut `out_of_us_coverage` — un fait
+        définitif, à ne pas confondre avec `no_breadth_row`, qui est un
+        trimestre non ingéré et se répare. Les détenteurs, eux, sont servis :
+        mesuré sur 30 cotations locales hors US, `institutional_holders` et
+        `mutualfund_holders` répondent 27 fois sur 30, à 40 jours d'âge médian.
+
+        Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
         `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
         """

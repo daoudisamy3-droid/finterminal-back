@@ -1064,7 +1064,7 @@ async def get_holders(
 ) -> dict[str, Any]:
     """Holders v2 : breadth institutionnelle 13F pré-calculée depuis les jeux
     structurés SEC (`source: sec_bulk`) + top détenteurs et % institutionnel
-    yfinance. Gate US-only (couverture SEC 13F). Cache Redis 7j.
+    yfinance. Cache Redis 7j.
     Format ExpandableCalc-friendly : source par champ dans `aggregate.sources`.
 
     Aucun appel SEC à la requête — la breadth vient de la table
@@ -1072,9 +1072,21 @@ async def get_holders(
     Base absente ou trimestre non ingéré → verdict null et source honnête,
     jamais une erreur.
 
-    Non-US → 404 `out_of_coverage`.
+    **SERT L'ÉTRANGER depuis le lot 7b, et la grille est tombée sur une
+    MESURE.** Les trois jambes yfinance de cet endpoint répondent hors US —
+    `institutional_holders` et `mutualfund_holders` 27 fois sur 30 à 40 jours
+    d'âge médian, `heldPercentInstitutions` 7 fois sur 7
+    (`docs/phase0/inities-hors-us.md` §5). C'est le précédent de
+    `/fundamentals/long` et `/quality` : la fermeture se justifie par la
+    donnée, pas par la provenance du payload.
+
+    Ce que la breadth ne peut pas dire est NOMMÉ plutôt que laissé en `null` :
+    `data.breadth_unavailable_reason` vaut `out_of_us_coverage` hors US — un
+    13F est déposé par un gérant américain, donc l'émetteur étranger n'y est
+    jamais compté, et c'est définitif — contre `no_breadth_row` pour un
+    émetteur US dont le trimestre n'est pas ingéré, qui se répare par
+    `refresh_13f`.
     """
-    _require_us_coverage(symbol, "Signal holders (13F)")
     _, _, yfsvc = services
     cache = request.app.state.cache
     # Lu sur le module à la requête, pas importé par valeur : `AsyncSessionLocal`

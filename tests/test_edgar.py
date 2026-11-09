@@ -348,15 +348,34 @@ def client():
 
 # `/fundamentals/long` a QUITTÉ cette liste le 2026-09-18 : sa source n'est
 # plus la SEC seule (états normalisés de Yahoo hors US, mesurés sur 31
-# cotations locales). Les quatre qui restent LISENT la SEC — l'index
-# `submissions`, la recherche plein texte `efts`, les jeux 13F, les Form 4 —
-# et aucune source de repli n'existe pour elles.
+# cotations locales). **`/holders` l'a quittée le 2026-11-09**, au lot 7b, pour
+# la même raison et sur la même forme de mesure : ses trois jambes yfinance
+# répondent hors US (`institutional_holders` et `mutualfund_holders` 27 fois
+# sur 30 à 40 jours d'âge médian, `heldPercentInstitutions` 7 sur 7 —
+# `docs/phase0/inities-hors-us.md` §5). Seule sa breadth 13F reste américaine,
+# et son absence est NOMMÉE dans le payload au lieu de fermer l'endpoint.
+#
+# Les trois qui restent LISENT la SEC et rien d'autre — l'index `submissions`,
+# la recherche plein texte `efts`, les Form 4 — et aucune source de repli
+# n'existe pour elles. `/insiders` en particulier : le cadre d'initiés de Yahoo
+# ne répond que 12 fois sur 30 hors US, et son verdict de flux est bâti sur les
+# codes P/S du Form 4, absents hors US.
 NON_US_EDGAR_ENDPOINTS = [
     "/api/v1/ticker/AIXA.DE/filings",
     "/api/v1/ticker/AIXA.DE/filings/search?q=risk",
-    "/api/v1/ticker/AIXA.DE/holders",
     "/api/v1/ticker/AIXA.DE/insiders",
 ]
+
+
+def test_holders_is_the_one_that_LEFT_the_non_us_gate(client):
+    """Le pendant du test ci-dessus : `/holders` doit répondre 200 hors US, et
+    nommer ce que la breadth ne peut pas dire. Sans ce test, un retour de la
+    grille passerait pour une correction."""
+    response = client.get("/api/v1/ticker/AIXA.DE/holders")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["data"]["breadth_unavailable_reason"] == "out_of_us_coverage"
+    assert body["data"]["signal"]["verdict"] is None
 
 
 @pytest.mark.parametrize("url", NON_US_EDGAR_ENDPOINTS)

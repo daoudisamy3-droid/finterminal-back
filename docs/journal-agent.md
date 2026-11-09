@@ -1,5 +1,30 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — dette D4 : la mesure renverse la dette, et trouve un cron muet depuis cinq mois
+
+- **Le défaut annoncé est LATENT, pas actif.** Mesuré sur les neuf jeux
+  planifiés : un témoin **par jeu** changerait **zéro** verdict. La fenêtre où
+  la grâce mord va de la création d'un cron à son premier passage, et aucun jeu
+  n'y est — `exclusions`, créé hier, en est sorti le jour même.
+- **Et un témoin par jeu ne serait pas la correction** : seul, il rendrait muet
+  pour toujours le cas qu'il faut justement attraper.
+- **Le vrai trou est vivant** : `cvm_financial_metrics` porte un cron déclaré
+  (`0 3 1 6,12 *`), son passage était attendu le **2026-06-01**, il a **0
+  exécution**, et `/health` répond `null` — donc le surveillant le classe
+  INDÉCIDABLE et personne n'a été réveillé depuis **cinq mois**. L'alerte de
+  péremption ne prendra pas le relais : le jeu a 51 jours pour un seuil de 200.
+- **Ce qui manque n'est pas observable, il doit être DÉCLARÉ** : la date à
+  laquelle la planification a été posée, écrite à côté du cron dans `config.py`,
+  avec le test qui l'exige — comme un test exige déjà
+  `min_interval_days < cadence < max_age_days`. Les deux autres candidats sont
+  écartés avec leur raison (la première exécution est circulaire ; la date du
+  commit n'est pas disponible à la requête et un squash la déplace).
+- **Mesuré en passant, et ce n'est PAS D4** : `discovery_metrics_market_bvmf`
+  sert `false` ce soir — passage attendu à 21:30 UTC, dernière exécution le
+  2026-11-06. Un passage manqué réel, à regarder dans Railway.
+- **Découpé** : D4-a (la date de déclaration, prêt), D4-b (le témoin par jeu,
+  après D4-a et jamais avant).
+
 ## 2026-11-09 — lot 10, Phase 0 : le lissage réétiquette l'histoire, et le registre n'a pas de PIB
 
 - **Le piège annoncé par la cellule est maintenant CHIFFRÉ.** Lire les

@@ -779,9 +779,9 @@ def test_a_fully_closed_portfolio_still_has_a_rate():
 
 
 def test_the_shape_version_keeps_moving_with_the_shape():
-    # Le nom dit le contrat : ce test SUIT le numéro. v11 depuis que `totals`
-    # porte `sector_exposure` à côté de `currency_exposure`.
-    assert _summary()["shape_version"] == "v11"
+    # Le nom dit le contrat : ce test SUIT le numéro. v12 depuis que
+    # `concentration` porte `by_isin` à côté du HHI de lignes.
+    assert _summary()["shape_version"] == "v12"
 
 
 # --- §8 : le XIRR se date des PRIX, jamais du calendrier ---------------------

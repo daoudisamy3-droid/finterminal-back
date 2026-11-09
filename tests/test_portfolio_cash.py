@@ -373,8 +373,8 @@ def test_the_cash_never_enters_the_portfolio_totals():
 
 
 def test_the_shape_version_moves_with_the_shape():
-    # Le numéro sort du NOM du test : il a bougé trois fois depuis (v9 au §8,
+    # Le numéro sort du NOM du test : il a bougé quatre fois depuis (v9 au §8,
     # v10 quand `cash_eur` est passé de toujours-`null` à servi, v11 quand
-    # `totals` a gagné `sector_exposure`), et un nom qui porte une version
-    # oblige à renommer à chaque bump.
-    assert _summary()["shape_version"] == "v11"
+    # `totals` a gagné `sector_exposure`, v12 avec `concentration.by_isin`), et
+    # un nom qui porte une version oblige à renommer à chaque bump.
+    assert _summary()["shape_version"] == "v12"

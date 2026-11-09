@@ -165,8 +165,11 @@ def register(server: FastMCP) -> None:
         approximée par la communauté et datée : elle n'entre dans aucun signal,
         aucun calcul de risque, aucune décision. Un secteur à 43,90 % est un
         constat, jamais un « portefeuille trop exposé ». Et aucun HHI sectoriel
-        n'est servi — le seul HHI du payload est celui des LIGNES, qui compte
-        deux cotations du même émetteur comme deux positions.
+        n'est servi. `concentration` porte deux HHI côte à côte : celui des
+        LIGNES, qui compte deux cotations du même titre comme deux positions,
+        et `concentration.by_isin`, qui les regroupe par ISIN (`merged` dit
+        lesquelles ; `lines_without_isin` nomme celles qu'aucun ISIN ne permet
+        de rapprocher). Mesuré : 5,12 lignes effectives, 4,67 titres effectifs.
         """
         return await relay_get("/api/v1/portfolio/summary")
 

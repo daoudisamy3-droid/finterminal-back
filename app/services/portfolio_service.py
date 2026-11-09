@@ -131,7 +131,10 @@ logger = logging.getLogger(__name__)
 # règle — mais la forme du payload change, et deux formes différentes ne
 # portent pas le même numéro. Bump documentaire, comme les précédents : ce
 # numéro n'entre dans aucune clé de cache.
-SUMMARY_SHAPE_VERSION = "v11"
+# v12 : `concentration.by_isin`, la même concentration comptée par titre et non
+# par ligne. Ajout pur : `hhi`, `lines` et `effective_lines` ne changent ni de
+# type ni de règle. Bump documentaire, comme les précédents.
+SUMMARY_SHAPE_VERSION = "v12"
 
 # Ordre délibéré : `regularMarketPrice` d'abord, car c'est LUI que date
 # `regularMarketTime`. `currentPrice` (module financialData) porte la même
@@ -433,12 +436,18 @@ def compute_concentration(lines: list[dict[str, Any]]) -> dict[str, Any]:
     `None` partout quand rien n'est valorisé : un HHI sur zéro ligne vaudrait
     `0`, c'est-à-dire « parfaitement diversifié », soit exactement l'inverse de
     ce qu'un portefeuille vide signifie.
+
+    `by_isin` recompte la même chose par TITRE : deux lignes au même ISIN sont
+    une seule position. Mesuré le 2026-11-09 sur le portefeuille réel, `AIXA`
+    et `AIXA.DE` (`DE000A0WMPJ6`) font passer le HHI de 0,1954 à 0,2140 et les
+    positions effectives de 5,12 à 4,67 : le HHI de lignes annonce un
+    portefeuille plus diversifié qu'il n'est, de 9,5 % (Phase 0 :
+    `docs/phase0/equipe-fonds.md` §3). Le HHI de lignes reste servi à côté,
+    inchangé. Une ligne sans ISIN n'est jamais rapprochée d'une autre — par le
+    nom ou le ticker, ce serait deviner — et `lines_without_isin` la nomme.
     """
-    values = [
-        line["current_value_eur"]
-        for line in lines
-        if line.get("current_value_eur") is not None
-    ]
+    priced = [line for line in lines if line.get("current_value_eur") is not None]
+    values = [line["current_value_eur"] for line in priced]
     total = sum(values)
     if not values or total <= 0:
         return {
@@ -448,6 +457,16 @@ def compute_concentration(lines: list[dict[str, Any]]) -> dict[str, Any]:
             "equal_weight_hhi": None,
             "effective_lines": None,
             "max_weight": None,
+            "by_isin": {
+                "basis": "isin",
+                "positions": 0,
+                "hhi": None,
+                "equal_weight_hhi": None,
+                "effective_positions": None,
+                "max_weight": None,
+                "merged": [],
+                "lines_without_isin": [],
+            },
         }
     weights = [v / total for v in values]
     hhi = sum(w * w for w in weights)
@@ -458,6 +477,49 @@ def compute_concentration(lines: list[dict[str, Any]]) -> dict[str, Any]:
         "equal_weight_hhi": 1.0 / len(values),
         "effective_lines": (1.0 / hhi) if hhi > 0 else None,
         "max_weight": max(weights),
+        "by_isin": _concentration_by_isin(priced, total),
+    }
+
+
+def _concentration_by_isin(
+    priced: list[dict[str, Any]], total: float
+) -> dict[str, Any]:
+    """Le HHI de `compute_concentration`, une position par ISIN.
+
+    Même dénominateur que le HHI de lignes : seuls les numérateurs se
+    regroupent, donc les deux HHI se comparent sans conversion.
+    """
+    # Clé : l'ISIN, ou le ticker pour une ligne qui n'en a pas — préfixé pour
+    # qu'aucun ticker ne puisse jamais tomber sur un ISIN réel.
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for line in priced:
+        isin = line.get("isin")
+        key = isin if isin else f"ticker:{line['ticker']}"
+        groups.setdefault(key, []).append(line)
+    weights = {
+        key: sum(line["current_value_eur"] for line in members) / total
+        for key, members in groups.items()
+    }
+    hhi = sum(w * w for w in weights.values())
+    return {
+        "basis": "isin",
+        "positions": len(groups),
+        "hhi": hhi,
+        "equal_weight_hhi": 1.0 / len(groups),
+        "effective_positions": (1.0 / hhi) if hhi > 0 else None,
+        "max_weight": max(weights.values()),
+        "merged": [
+            {
+                "isin": key,
+                "tickers": [line["ticker"] for line in members],
+                "weight": weights[key],
+            }
+            for key, members in groups.items()
+            if len(members) > 1
+        ],
+        "lines_without_isin": [
+            line["ticker"] for line in priced if not line.get("isin")
+        ],
     }
 
 
@@ -1636,8 +1698,8 @@ class PortfolioService:
         # « pratiquement équipondéré » — quand le sectoriel montre 43,90 % dans
         # un seul secteur contre 23,96 % pour la plus grosse ligne. Le HHI de
         # lignes ne peut pas le dire : il ignore que trois de ses six lignes
-        # partagent un secteur, et il compte `AIXA` et `AIXA.DE` — le même
-        # ÉMETTEUR — comme deux positions.
+        # partagent un secteur. Le doublon `AIXA` / `AIXA.DE`, lui, est compté
+        # par `concentration.by_isin` (v12).
         totals["sector_exposure"] = compute_sector_exposure(
             open_positions,
             await load_sector_map(db, [line["ticker"] for line in open_positions]),

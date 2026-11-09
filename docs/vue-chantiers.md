@@ -24,6 +24,16 @@ source distincte du même fichier :
 `statut` vaut `EN COURS` ou `AU REPOS`, en capitales — la page ne fait battre son
 point que sur `EN COURS`, comparé à cette valeur exacte.
 
+**Et `etat` se compare à la chaîne EXACTE `LIVRÉ`, avec son accent.** La page le
+teste en cinq endroits (`etat === "LIVRÉ"` et `etat !== "LIVRÉ"`) : une ligne
+écrite **`LIVRE`** s'affiche donc comme NON livrée, elle sort du compteur de la
+barre et elle reste dans la carte « Reste ». Mesuré le 2026-11-09 : quatre lots
+livrés — 7b, 8b-3, 9a, 9b — étaient invisibles pour cette raison, écrits sans
+accent par un script. Les trois autres valeurs ont le même piège : `PRÊT`,
+`BLOQUÉ`. Un script qui écrit ce fichier doit donc écrire les accents, et la
+vérification tient en une ligne :
+`grep -c '"etat": "LIVRE"' docs/etat-chantiers.json` doit rendre **0**.
+
 **`mis_a_jour` est le champ qui compte.** Un statut servi sans son heure ne
 permet pas de distinguer « au repos » d'un réveil mort en cours de route. C'est
 la même règle que `data_age_days` sur le short interest FINRA et que

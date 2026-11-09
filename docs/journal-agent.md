@@ -1,5 +1,31 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 10, Phase 0 : le lissage réétiquette l'histoire, et le registre n'a pas de PIB
+
+- **Le piège annoncé par la cellule est maintenant CHIFFRÉ.** Lire les
+  probabilités **lissées** au lieu des **filtrées** réétiquette **68 dates sur
+  2 913 (2,33 %)** sur `NFCI` et **88 sur 1 292 (6,81 %)** sur `INDPRO`, avec des
+  écarts de probabilité jusqu'à **0,87** : une même date peut être « calme à
+  90 % » en lissé et tendue en filtré. Les deux courbes se ressemblent — seules
+  68 à 88 dates basculent, et ça ne se voit sur aucun graphique.
+- **Le nowcast de la cellule ne peut pas être bâti tel quel** : il n'y a
+  **aucune série de PIB trimestriel** dans `EXTENDED_SERIES` (60 séries ; les
+  quatre trimestrielles sont le SLOOS et les profits). Au passage, j'ai failli
+  confondre deux registres : `EXTENDED_SERIES` en porte 60, `FredClient.SERIES`
+  en porte **74** (60 + 14 de `CORE_SERIES`), et la doctrine locale en annonce
+  72 — périmée de deux. Relu dans le code avant de l'écrire.
+- **Deux des treize mensuelles sont des SORTIES, pas des entrées** :
+  `RECPROUSM156N` est une probabilité **lissée** (donc le piège lui-même, par la
+  porte des données) et `USREC` une étiquette ex-post du NBER. Témoins, jamais
+  entrées. Restent huit entrées défendables.
+- **Aucune dépendance nouvelle** : `statsmodels 0.14.6` est en prod via `arch`,
+  et les deux classes s'importent. L'ajustement coûte 0,33 à 0,62 s — assez
+  rapide, mais le résultat ne change qu'à la publication amont, donc l'axe se
+  calcule au **rafraîchissement**, avec sa planification et son watchdog.
+- **Découpé en trois** : 10a (axe stress, prêt), 10b (croissance, bloqué par la
+  série de PIB et son `Literal`), 10c (inflation, liquidité et les seuils —
+  un seuil de régime est un choix, pas une mesure : arbitrage à poser).
+
 ## 2026-11-09 — dette D5 : l'arborescence disait « À faire » sur huit lots livrés
 
 - **La vue de référence était fausse sur ce qui compte** : les cellules des lots

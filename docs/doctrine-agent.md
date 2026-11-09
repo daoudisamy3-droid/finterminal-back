@@ -113,20 +113,23 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   qu'avant le verrou, ou faire `git rm -q --cached .agent-en-cours` dans la
   branche avant le premier commit ; `git ls-tree HEAD --name-only | grep agent`
   doit rester vide.
-- **CHAQUE push sur `main` REDÉPLOIE les onze services cron, et le verrou en
-  est la moitié** — mesuré le 2026-11-09 sur `cron-b3-market-cap` :
-  **35 déploiements ce jour-là**, 20 la veille, contre **1 à 5** un jour calme,
-  et leurs horodatages collent à la minute aux pushes (merges, `chore: verrou
-  posé`, `chore: verrou retiré`). Un réveil pousse donc **deux** commits de
-  verrou, donc deux redéploiements de onze services, pour poser et retirer un
-  fichier d'une ligne. Aucun déploiement n'existe jamais à l'heure d'un cron
-  (0 sur 70 à 21:30), ce qui prouve que ces déploiements sont des pushes et pas
-  des exécutions. **Corrélation forte, cause non prouvée** : le passage de
-  21:30 UTC du 2026-11-09 n'a laissé aucune ligne dans `scheduler_runs`, et deux
-  redéploiements l'encadrent (21:24 et 21:34) — les journaux du service à cette
-  minute trancheraient, et `railway logs` ne les rend pas en non-interactif. Le
-  coût, lui, est mesuré quoi qu'il en soit. **Dette D7** : sortir le verrou de
-  `main`.
+- **CHAQUE push sur `main` REDÉPLOIE les onze services cron, et une branche de
+  travail n'en redéploie AUCUN** — mesuré le 2026-11-09 sur
+  `cron-b3-market-cap`, **commit par commit** : les **treize** commits poussés
+  sur `main` ce soir-là ont produit **treize** déploiements, aux **mêmes
+  minutes** (19:08, 19:09, 19:28, 19:48, 19:58, 20:14, 20:50 ×2, 21:05, 21:16,
+  21:24, 21:34, 21:40, 21:42 UTC), tandis que les **dix** pushes de branches de
+  travail de la même session en ont produit **zéro**. Sur la journée :
+  **35 déploiements**, contre **1 à 5** un jour calme. Et aucun déploiement
+  n'existe jamais à l'heure d'un cron (0 sur 70 à 21:30), ce qui prouve que ces
+  déploiements sont des pushes et pas des exécutions.
+  **C'est pour ça que le verrou ne vit plus sur `main`** (cf. la section du
+  verrou) : y poser puis retirer un fichier d'une ligne coûtait deux
+  redéploiements de onze services par réveil, douze par nuit de six réveils.
+  Le passage de 21:30 UTC du 2026-11-09 n'a d'ailleurs laissé aucune ligne dans
+  `scheduler_runs`, encadré par deux redéploiements (21:24 et 21:34) —
+  **corrélation forte, cause non prouvée**, les journaux du service à cette
+  minute trancheraient et `railway logs` ne les rend pas en non-interactif.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont
@@ -191,17 +194,45 @@ la file et produisent deux PR pour un seul travail. **C'est arrivé le
 2026-11-08 : trois réveils simultanés sur la dette D2-b, trois PR (#181, #182,
 #183) pour une correction, deux à fermer.** Le verrou existe pour ça.
 
+**Le verrou vit sur la branche `verrou-agent`, JAMAIS sur `main`** — mesuré le
+2026-11-09 : un commit sur `main` redéploie les onze services cron, un commit
+sur une autre branche n'en redéploie aucun (treize pour treize d'un côté, zéro
+sur dix de l'autre). Poser et retirer le verrou sur `main` coûtait donc douze
+redéploiements par nuit pour un fichier d'une ligne. Il ne touche ni `main`, ni
+l'arbre de travail, ni l'index : tout passe par la plomberie git.
+
 ```bash
-git pull --rebase -q origin main
-if [ -f .agent-en-cours ]; then
-  DEBUT=$(head -1 .agent-en-cours)            # l'horodatage est DANS le fichier
+# LIRE le verrou. `git show <rev>:<chemin>` marche sur Linux mais PAS dans Git
+# Bash sous Windows, qui convertit le « : » en « ; » — mesuré le 2026-11-09 :
+# il rend alors « fatal: ambiguous argument » sur un chemin où le « / » est
+# devenu un antislash et le « : » un point-virgule. La forme
+# ci-dessous n'a pas de « : » du tout, donc elle marche des deux côtés.
+git fetch -q origin verrou-agent 2>/dev/null
+SHA=$(git ls-tree origin/verrou-agent .agent-en-cours 2>/dev/null | awk '{print $3}')
+DEBUT=$([ -n "$SHA" ] && git cat-file blob "$SHA" | head -1)
+if [ -n "$DEBUT" ]; then
   AGE=$(( $(date -u +%s) - $(date -u -d "$DEBUT" +%s) ))
   [ "$AGE" -lt 5400 ] && echo "verrou frais ($AGE s) : une autre exécution travaille" && exit 0
   echo "verrou périmé ($AGE s) : l'exécution précédente est morte, je reprends"
 fi
-date -u +%Y-%m-%dT%H:%M:%SZ > .agent-en-cours
-git add .agent-en-cours && git commit -q -m "chore: verrou posé" && git push -q origin main
+
+# POSER le verrou — aucun checkout, aucun fichier dans l'arbre de travail
+D=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+BLOB=$(printf '%s\n' "$D" | git hash-object -w --stdin)
+TREE=$(printf '100644 blob %s\t.agent-en-cours\n' "$BLOB" | git mktree)
+PARENT=$(git rev-parse --verify -q origin/verrou-agent || true)
+if [ -n "$PARENT" ]; then
+  COMMIT=$(git commit-tree "$TREE" -p "$PARENT" -m "verrou posé $D")
+else
+  COMMIT=$(git commit-tree "$TREE" -m "verrou posé $D")
+fi
+git push -q origin "$COMMIT:refs/heads/verrou-agent"
 ```
+
+**Un verrou qui dure plus de 90 minutes se rafraîchit**, sinon le réveil suivant
+le croit mort et travaille en parallèle : reposer le verrou avec la même
+commande suffit, et c'est ce qu'une session longue doit faire avant chaque heure
+ronde.
 
 **L'âge se lit dans le CONTENU du fichier, jamais sur sa date de modification** :
 un clone neuf donne à chaque fichier la date du clone, donc `date -r` dirait
@@ -214,10 +245,22 @@ exécution morte ne doit pas bloquer la file jusqu'au lendemain.
 échoue, est abandonnée ou bloquée :
 
 ```bash
-git pull --rebase -q origin main && git rm -q --cached .agent-en-cours 2>/dev/null
-rm -f .agent-en-cours
-git commit -q -m "chore: verrou retiré" && git push -q origin main
+# RETIRER le verrou : un arbre VIDE sur la même branche, toujours hors de `main`
+TREE=$(git mktree </dev/null)
+PARENT=$(git rev-parse --verify -q origin/verrou-agent || true)
+COMMIT=$(git commit-tree "$TREE" -p "$PARENT" -m "verrou retiré")
+git push -q origin "$COMMIT:refs/heads/verrou-agent"
 ```
+
+**`git ls-tree` ne rend alors plus rien**, et c'est exactement le signal « pas
+de verrou » que la lecture ci-dessus attend : `$SHA` est vide, donc `$DEBUT`
+est vide, donc le réveil passe.
+
+**Tout ceci a été exécuté avant d'être écrit, le 2026-11-09 à 21:56 et 21:58 UTC**
+— pose, relecture, retrait — et le service `cron-b3-market-cap` n'a enregistré
+**aucun** déploiement après ces deux pushes (son dernier reste celui de 21:42,
+déclenché par le dernier commit sur `main`). C'est la mesure que la dette D7
+réclamait, faite sur le correctif lui-même.
 
 Oublier de le retirer coûte au plus une nuit de file bloquée, puis le délai de
 90 minutes le périme. L'oubli est donc rattrapable ; le chevauchement, non.

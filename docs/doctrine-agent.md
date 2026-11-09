@@ -98,6 +98,16 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   défaut. Avant de dériver une borne d'une mesure de panel, chercher dans les
   descriptions d'outils (`grep -n "Ko" app/mcp_tools_*.py`) un chiffre plus
   lourd, et retenir le plus lourd.
+- **Le clone peut arriver en HEAD détaché** — mesuré le 2026-11-09 à 01:04 UTC :
+  `git pull --rebase origin main` ne fait rien d'utile, et `git push origin main`
+  pousse alors une `main` locale périmée, refusée en non-fast-forward. Avant le
+  verrou : `git checkout -q -B main origin/main` après un `git fetch origin main`.
+- **Le verrou fuit dans la branche de travail si on la tire de `main` après
+  l'avoir posé** — mesuré le 2026-11-09 : `#187` portait `.agent-en-cours`, et
+  la fusionner aurait replanté un verrou sur `main`. Partir de `origin/main` tel
+  qu'avant le verrou, ou faire `git rm -q --cached .agent-en-cours` dans la
+  branche avant le premier commit ; `git ls-tree HEAD --name-only | grep agent`
+  doit rester vide.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont

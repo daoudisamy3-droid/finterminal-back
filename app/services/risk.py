@@ -72,6 +72,7 @@ import json
 import logging
 import math
 from datetime import date, datetime, time, timedelta, timezone
+from statistics import NormalDist
 from typing import Any, Mapping, Sequence
 from zoneinfo import ZoneInfo
 
@@ -88,7 +89,10 @@ from app.services import option_chain
 from app.services.risk_metrics import LOOKBACK_PERIOD as METRICS_LOOKBACK_PERIOD
 from app.services.risk_metrics import (
     REASON_BENCHMARK_UNAVAILABLE,
+    VAR_LEVELS,
+    VAR_METHOD,
     build_risk_metrics_cache_key,
+    historical_var,
     normalize_currency,
     parse_dividends,
     select_benchmark,
@@ -143,7 +147,9 @@ logger = logging.getLogger(__name__)
 # portefeuille déjà chaud servirait un payload SANS le nouveau bloc jusqu'à
 # expiration, et le front le lirait comme une absence de mesure. C'est
 # exactement le défaut des PR #18/#19.
-PORTFOLIO_SHAPE_VERSION = "v8"
+# **v9** : `value_at_risk` dans `portfolio` et `portfolio_eur` (lot 5b). Même
+# raison que v7 : la forme change, et le payload est caché 7 jours.
+PORTFOLIO_SHAPE_VERSION = "v9"
 # v1 → v2 : même correctif que le portefeuille — une ligne en pence avait une
 # volatilité bâtie sur un `Adj Close` faux d'un facteur 100 sur ses coupons —
 # plus `params.dividend_adjustment`. Une version par payload, chacune bumpée
@@ -705,6 +711,7 @@ def covariance_block(
             "daily_pct": daily * 100,
             "annualized_pct": daily * math.sqrt(ANNUALIZATION_FACTOR) * 100,
         },
+        "value_at_risk": _value_at_risk_block(weights @ matrix, daily),
         # Calculé depuis `covariance` et `weights`, PAS depuis les champs
         # servis juste en dessous. L'aller-retour `ρ_ij × σ_i × σ_j` retombe
         # bien sur Σ (écart max mesuré 2,2e-19), mais il est INDÉFINI dès
@@ -735,6 +742,45 @@ def covariance_block(
     }
 
 
+def _value_at_risk_block(portfolio_returns: np.ndarray, daily: float) -> dict[str, Any]:
+    """VaR et CVaR 1 séance des POIDS ACTUELS appliqués à l'historique commun.
+
+    Ce n'est pas la VaR de `portfolio_performance`, qui lit la courbe du
+    portefeuille tel qu'il a été tenu : mesuré le 2026-11-09, 168 séances
+    là-bas contre 456 rendements communs ici (Phase 0 `equipe-fonds.md` §3).
+
+    Le seuil de chaque niveau est celui du dépôt (`historical_var`) : sous
+    504 observations le 99 % sort `null` avec sa cause, la paramétrique
+    comprise — elle n'est pas plus fiable en queue parce qu'elle a une
+    formule. Mesuré sur le portefeuille réel : 456 obs., donc 95 % seulement,
+    la contrainte portée par TTAN, la ligne la plus lourde.
+
+    La paramétrique réutilise `daily`, le σ déjà servi par
+    `volatility.daily_pct` : une seconde estimation divergerait sans crier.
+    Pas de Monte Carlo : tirée d'une normale sur la même Σ, elle ne dit rien
+    que la paramétrique ne dise déjà, et y ajoute un bruit de tirage
+    (Phase 0 : 2,7636 % contre 2,8596 % en paramétrique, sur 10⁵ tirages).
+    """
+    series = [float(r) for r in portfolio_returns]
+    by_level: dict[str, dict[str, Any]] = {}
+    for level in VAR_LEVELS:
+        row = historical_var(series, level)
+        row["parametric_var_pct"] = (
+            NormalDist().inv_cdf(level) * daily * 100
+            if row["unavailable_reason"] is None
+            else None
+        )
+        by_level[f"{round(level * 100)}"] = row
+    return {
+        "horizon": "H+1",
+        "weights": "current",
+        "method": VAR_METHOD,
+        "parametric": "normal_zero_mean",
+        "levels_served": [k for k, v in by_level.items() if v["unavailable_reason"] is None],
+        "by_level": by_level,
+    }
+
+
 def _empty_portfolio_block(
     reason: str,
     pairwise: dict[str, int],
@@ -744,6 +790,7 @@ def _empty_portfolio_block(
     """Bloc portefeuille entièrement `null`, cause nommée."""
     return {
         "volatility": {"daily_pct": None, "annualized_pct": None},
+        "value_at_risk": None,
         "risk_contribution": _empty_risk_contribution(
             reason, tickers, quote_by_ticker
         ),

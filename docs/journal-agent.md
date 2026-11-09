@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 (02h Paris) — lot 5b, VaR et CVaR sur les poids actuels (`feat/lot5b-var-cvar`)
+
+- PR `#188`, partie de `#187` qu'elle contient. PAUSE absent, verrou libre puis posé, page `AU REPOS`. Aucun ticket `arbitrage`. Fusion de `#187` (verte, `clean`) retentée : **refusée** (« Merge Without Review »).
+- D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 01:05Z. Étape prise : **lot 5b**.
+- Livré : `value_at_risk` dans `portfolio` et `portfolio_eur` de `/risk` — VaR et CVaR historiques, VaR paramétrique sur le σ déjà servi, seuil par niveau (189 / 504), `levels_served`. `/risk` passe en v9. Pas de Monte Carlo.
+- Attendu sur le portefeuille réel (Phase 0 §3) : 456 rendements communs, donc 95 % servi et 99 % `null` (`insufficient_history`). À confirmer sur le payload `portfolio_risk` après déploiement.
+- Suite : 3 926 tests verts. Aucun outil MCP ajouté (88).
+- Trouvé : **le verrou avait fui dans la branche de `#187`** (`.agent-en-cours` versionné dedans) ; `#188` le retire. Cause et garde rangées dans la doctrine, avec le clone livré en HEAD détaché.
+- Prochain réveil : fusionner `#187` puis `#188` si le garde-fou le permet, sinon partir de `feat/lot5b-var-cvar`. Puis **D1** si `universe.stale: true` (dès le 2026-11-10), sinon **lot 6** (backtest).
+
 ## 2026-11-09 (01h Paris) — lot 5a, concentration par ISIN (`feat/lot5-risque-poids`)
 
 - PR `#187`. PAUSE absent, verrou libre puis posé, page `AU REPOS`, aucune branche de moins d'une heure. Aucun ticket `arbitrage`. Fermeture du doublon `#181` retentée : **refusée** (« External System Writes »), à fermer par Daoudi.

@@ -1,0 +1,155 @@
+"""Lot 8b-1 — fiche d'ordre : frais observé, équilibre, verdict à sens unique.
+
+Les nombres attendus sont ceux de la Phase 0 (`docs/phase0/fiche-ordre.md`
+§1), relus sur les transactions FIGÉES le 2026-11-09 depuis le MCP — le même
+fichier que le script de mesure, donc la même vérité.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from fastapi import FastAPI
+from starlette.testclient import TestClient
+
+from app.db.database import get_db
+from app.routes import portfolio as portfolio_routes
+
+from app.services.order_ticket import FEE_LIMIT_RATIO, compute_order_ticket
+
+FROZEN = Path(__file__).resolve().parents[1] / "docs" / "phase0" / "fiche-ordre-transactions.json"
+
+
+def _frozen() -> list[dict]:
+    raw = json.loads(FROZEN.read_text(encoding="utf-8"))
+    return [dict(zip(raw["columns"], row)) for row in raw["rows"]]
+
+
+def _order(id_, type_="BUY", qty=1.0, price=50.0, fees=1.0, currency="EUR",
+           fx=1.0, net="auto", date="2026-10-01"):
+    gross = qty * price
+    if net == "auto":
+        net = (-gross if type_ == "BUY" else gross) - fees
+    return {"id": id_, "date": date, "transaction_type": type_, "ticker": "X",
+            "currency": currency, "quantity": qty, "unit_price": price,
+            "fees": fees, "net_cash_flow": net, "fx_rate_to_eur": fx}
+
+
+def test_compte_reel_phase0():
+    out = compute_order_ticket(_frozen(), None)
+    fee = out["order_fee"]
+    assert fee["orders_reconciled"] == 19
+    assert fee["orders_excluded"] == []
+    assert fee["orders_paid"] == 14 and fee["orders_free"] == 5
+    assert fee["paid_orders_over_limit"] == 14
+    assert fee["observed_fee_eur_values"] == [0.99, 1.0, 1.01]
+    # Phase 0 §1 annonçait 99,70 € : la médiane y était prise sur des frais
+    # ARRONDIS à quatre décimales (0,99705). Sur les frais exacts, elle vaut
+    # 0,997063 €, d'où 99,71 €. Aucun ordre du compte n'a dépassé 87 €.
+    assert fee["break_even_amount_eur"] == 99.71
+    assert fee["basis"] == "observed" and fee["free_rule_known"] is False
+    assert out["limit_exceeded"] is None
+    assert out["limit_verdict_reason"] == "no_amount"
+    assert out["unavailable_reason"] is None
+
+
+def test_au_dessus_du_seuil_le_verdict_se_conclut():
+    out = compute_order_ticket(_frozen(), 50.0)
+    assert out["order_fee_ratio_if_paid"] == pytest.approx(0.997 / 50, abs=1e-4)
+    assert out["limit_exceeded"] is True
+    assert out["limit_verdict_reason"] is None
+
+
+def test_sous_le_seuil_le_verdict_reste_null_jamais_false():
+    """Le frais d'ordre est une borne BASSE : sous 1 %, le coût complet n'est pas connu."""
+    out = compute_order_ticket(_frozen(), 500.0)
+    assert out["order_fee_ratio_if_paid"] < FEE_LIMIT_RATIO
+    assert out["limit_exceeded"] is None
+    assert out["limit_verdict_reason"] == "complete_cost_unknown"
+    assert out["missing_components"] == ["fx_conversion", "published_fee_schedule"]
+
+
+def test_un_ordre_qui_ne_se_recoupe_pas_est_ecarte_et_nomme():
+    txs = [_order(1), _order(2, net=-60.0), _order(3, net=None)]
+    fee = compute_order_ticket(txs, None)["order_fee"]
+    assert fee["orders_reconciled"] == 1
+    assert [e["id"] for e in fee["orders_excluded"]] == [2, 3]
+    assert "écart de rapprochement" in fee["orders_excluded"][0]["reason"]
+    assert "net_cash_flow absent" in fee["orders_excluded"][1]["reason"]
+
+
+def test_un_ordre_sans_taux_n_est_pas_converti_par_defaut():
+    fee = compute_order_ticket([_order(1, currency="USD", fx=None)], None)["order_fee"]
+    assert fee["orders_reconciled"] == 0
+    assert "fx_rate_to_eur absent" in fee["orders_excluded"][0]["reason"]
+
+
+def test_frais_converti_au_taux_de_son_ordre():
+    fee = compute_order_ticket([_order(1, currency="USD", fees=1.15, fx=0.87)], None)["order_fee"]
+    assert fee["observed_fee_eur"] == pytest.approx(1.0005, abs=1e-4)
+
+
+def test_aucun_ordre_paye_rend_null_jamais_zero():
+    out = compute_order_ticket([_order(1, fees=0.0)], 100.0)
+    assert out["order_fee"]["observed_fee_eur"] is None
+    assert out["order_fee"]["break_even_amount_eur"] is None
+    assert out["order_fee_ratio_if_paid"] is None
+    assert out["limit_exceeded"] is None
+    assert out["unavailable_reason"] == "no_paid_order"
+    assert out["limit_verdict_reason"] == "no_paid_order"
+
+
+def test_les_mouvements_de_tresorerie_et_dividendes_ne_sont_pas_des_ordres():
+    txs = [_order(1), {"id": 2, "transaction_type": "DEPOSIT", "currency": "EUR",
+                       "fees": 0.0, "net_cash_flow": 50.0, "fx_rate_to_eur": 1.0}]
+    assert compute_order_ticket(txs, None)["order_fee"]["orders_reconciled"] == 1
+
+
+class _Tx:
+    def __init__(self, row: dict) -> None:
+        self._row = row
+
+    def to_dict(self) -> dict:
+        return self._row
+
+
+class _Session:
+    """Lecture seule : rend les transactions figées, ne sait rien écrire."""
+
+    async def execute(self, _stmt):
+        rows = [_Tx(r) for r in _frozen()]
+
+        class _Result:
+            def scalars(self):
+                return self
+
+            def all(self):
+                return rows
+
+        return _Result()
+
+
+def _route_client() -> TestClient:
+    app = FastAPI()
+    app.include_router(portfolio_routes.router)
+
+    async def _db():
+        yield _Session()
+
+    app.dependency_overrides[get_db] = _db
+    return TestClient(app)
+
+
+def test_route_sert_la_fiche_et_refuse_un_montant_nul():
+    client = _route_client()
+    ok = client.get("/api/v1/portfolio/order-ticket", params={"amount_eur": 50})
+    assert ok.status_code == 200
+    body = ok.json()
+    assert body["shape_version"] == 1
+    assert body["limit_exceeded"] is True
+    assert body["order_fee"]["orders_reconciled"] == 19
+    for montant in (0, -5):
+        bad = client.get("/api/v1/portfolio/order-ticket", params={"amount_eur": montant})
+        assert bad.status_code == 422

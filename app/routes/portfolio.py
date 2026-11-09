@@ -32,6 +32,7 @@ from app.services import mirr
 from app.services.fx import FXService
 from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
+from app.services.order_ticket import compute_order_ticket
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
 from app.services.portfolio_stress import PortfolioStressService
@@ -808,6 +809,27 @@ async def get_dca(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
     # statut, donc il doit être fixable par un test. Horloge UTC, comme le reste
     # des horodatages du dépôt.
     return compute_dca(transactions, target, datetime.now(timezone.utc).date())
+
+
+@router.get("/order-ticket")
+async def get_order_ticket(
+    amount_eur: float | None = Query(None, gt=0),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Fiche d'ordre : frais d'ordre OBSERVÉ, montant d'équilibre, verdict.
+
+    Lecture seule de `transactions`. Le frais est la médiane de ce que le compte
+    a réellement payé par ordre (Phase 0 du lot 8 : un euro fixe), jamais une
+    grille tarifaire. `limit_exceeded` ne vaut que `true` ou `null` : le frais
+    d'ordre seul est une borne basse du coût complet, dont la jambe de change
+    n'est dans aucune table. La séance et l'écart estimé viendront aux lots 8b-2
+    et 8b-3, sous `shape_version` incrémenté.
+    """
+    result = await db.execute(
+        select(Transaction).order_by(Transaction.date, Transaction.id)
+    )
+    transactions = [tx.to_dict() for tx in result.scalars().all()]
+    return compute_order_ticket(transactions, amount_eur)
 
 
 @router.put("/dca/target")

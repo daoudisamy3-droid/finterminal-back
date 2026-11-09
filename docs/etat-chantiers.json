@@ -2,7 +2,7 @@
   "routine": [
     {
       "statut": "EN COURS",
-      "chantier": "10 — Phase 0 du regime macro (session locale)",
+      "chantier": "10a-1 et Phase 0 de D4 (session locale)",
       "mis_a_jour": "2026-11-09 22:35 UTC",
       "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 fusionnée à 19:12 UTC ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
       "reveil_prochain": "2026-11-09 23:00 UTC",
@@ -12,9 +12,9 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 16 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 26 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 17 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 27 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -37,7 +37,8 @@
     { "ref": "8c", "type": "lot", "titre": "Fiche d'ordre — coût complet", "etat": "BLOQUÉ", "pr": "—", "note": "la grille tarifaire XTB est hors réseau (www.xtb.com refusé) ; autoriser le domaine ou déposer la grille datée dans docs/sources/" },
         { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
-        { "ref": "10a", "type": "lot", "titre": "Regime macro — axe stress", "etat": "PRÊT", "pr": "—", "note": "Phase 0 rendue : NFCI deja au registre, probabilites FILTREES. Le lissage reetiquette 2,33 % des dates sur NFCI et 6,81 % sur INDPRO, ecarts jusqu a 0,87. Calcul au rafraichissement" },
+            { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
+    { "ref": "10a-2", "type": "lot", "titre": "Regime macro — servir l'axe stress", "etat": "PRÊT", "pr": "—", "note": "route, outil MCP, et le trio planification + seuil age + watchdog ; le service cron Railway reste a poser a la main" },
     { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
     { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation, liquidite, seuils", "etat": "BLOQUÉ", "pr": "—", "note": "un seuil de regime est un choix, pas une mesure : arbitrage a poser par ticket" },
     { "ref": "11", "type": "lot", "titre": "Comité noté", "etat": "PRÊT", "pr": "—", "note": "chaque argument devient une affirmation falsifiable, résolue par le code" },
@@ -47,11 +48,15 @@
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "EN COURS", "pr": "—", "note": "les 2 785 lignes du min sont toutes retirees de l'amont (46 places) ; sur les lignes confirmees le min est a 34 j. Surveillant corrige : ARRIERE AMONT en code 0. Reste l'arbitrage : cesser ou non de servir ces 4 225 lignes" },
     { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182 (doublons #181, #183)", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
-    { "ref": "D4", "type": "dette", "titre": "le watchdog crie à chaque nouveau cron", "etat": "OUVERTE", "pr": "—", "note": "le témoin de journalisation est global, donc la grâce ne protège que le premier cron du projet" },
+        { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "regle vraie par coincidence : le temoin global (2026-09-19) et les dates de declaration (2026-09-18 au plus tot) sont a un jour l'un de l'autre. Ajouter declared_on au Job et le lire dans la regle. NE CHANGE AUCUN VERDICT aujourd'hui : protege le prochain cron cree. Priorite basse" },
+    { "ref": "D4-b", "type": "dette", "titre": "le temoin de journalisation est global", "etat": "OUVERTE", "pr": "—", "note": "latent : mesure du 2026-11-09, un temoin par jeu changerait ZERO verdict sur neuf jeux, et seul il rendrait muet le cas de D4-a. A faire apres D4-a" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "EN COURS", "pr": "—", "note": "artefact republie en version 55 le 2026-11-09 : statuts des lots 2 a 9, regle de merge levee, compteurs d'outils (90) et de tests (4 182). Reste a rederiver les trois listes de docs/arborescence-sources.md et la liste LIVRE de la page" },
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
+    { "date": "2026-11-09", "etape": "Dette D4 — Phase 0 du temoin", "resultat": "La mesure renverse la dette. Un temoin par jeu changerait ZERO verdict sur les neuf jeux planifies : le defaut est latent, pas actif. Et il rendrait muet le vrai trou, qui est vivant — cvm_financial_metrics porte un cron declare, son passage etait attendu le 2026-06-01, il a 0 execution, et /health repond null depuis cinq mois. Rien dans les donnees ne distingue jamais tourne de pas encore journalise : il manque la date de DECLARATION.", "suite": "D4-a : la date de declaration dans config.py" },
+    { "ref": "D7", "type": "dette", "titre": "le verrou redeploie onze services cron, deux fois par reveil", "etat": "OUVERTE", "pr": "—", "note": "mesure du 2026-11-09 : 35 deploiements de cron-b3-market-cap ce jour-la, 20 la veille, 1 a 5 un jour calme, horodatages colles aux pushes sur main dont les commits de verrou. Piste : sortir le verrou de main. Le passage B3 de 21:30 manque, correlation forte mais cause non prouvee" },
+    { "date": "2026-11-09", "etape": "Lot 10a-1 — la regle de l'axe stress", "resultat": "Module pur et teste. Probabilites FILTREES servies et nommees. Le regime agite est celui de la plus grande VARIANCE, lu et non suppose : l'optimiseur numerote dans l'ordre ou il trouve, donc une etiquette devinee changerait de sens sans qu'aucun test ne casse.", "suite": "10a-2 : la route, l'outil et le trio" },
     { "date": "2026-11-09", "etape": "Lot 10 — Phase 0 du regime macro", "resultat": "Le piege que la cellule annoncait est chiffre : lire les probabilites LISSEES plutot que les FILTREES reetiquette 68 dates sur 2 913 (2,33 %) sur NFCI et 88 sur 1 292 (6,81 %) sur INDPRO, avec des ecarts de probabilite jusqu a 0,87 — une date peut etre calme a 90 % en lisse et tendue en filtre, et les deux courbes se ressemblent. Et le nowcast de la cellule ne peut pas etre bati : il n y a AUCUNE serie de PIB trimestriel dans le registre, et deux des treize mensuelles sont des sorties (une probabilite lissee, une etiquette ex-post).", "suite": "10a (axe stress) ; 10b attend une serie de PIB, 10c un arbitrage de seuils" },
     { "date": "2026-11-09", "etape": "Lot 9b — la route et l'outil de taille", "resultat": "La route et l'outil, 90 outils MCP. Les huit compteurs epingles ont ete trouves en lancant les 27 fichiers qui lisent list_tools(), pas de memoire : sept dans sept fichiers plus le compteur PAR MODULE de test_mcp_data_tools, celui que le total global laisse passer. Les sigma viennent de get_risk par le meme appel, et le panier d'actions entieres reste un bloc separe, en USD, aux clotures de l'as_of du bloc risque.", "suite": "lot 10 (regime macro), ou 8c si la grille XTB est deposee" },
     { "date": "2026-11-09", "etape": "Lot 9a — la regle de taille 1/sigma", "resultat": "Le module pur est ecrit et teste sur les nombres mesures. Deux decisions : sigma propre a chaque ligne, et les DEUX plafonds lus par sous-jacent — lus par ligne, une seule societe atteignait 32,68 % et le secteur IT 47,97 %. Resultat mesure : sur ce portefeuille les plafonds determinent 100 % de l'allocation (5 sous-jacents, 20 % chacun) et TMDX, la plus volatile, est poussee de 10,28 % a 20 %. Le script de mesure s'etait trompe le premier : il portait sa propre copie de la regle, il appelle desormais le service.", "suite": "9b : la route et l'outil MCP" },

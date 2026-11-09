@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-09 00:42 UTC",
-      "reveil_precedent": "2026-11-09 00:05 UTC — lot 5a, concentration par ISIN : #187 verte, fusion refusée par le garde-fou",
-      "reveil_prochain": "2026-11-09 01:00 UTC",
+      "mis_a_jour": "2026-11-09 01:35 UTC",
+      "reveil_precedent": "2026-11-09 01:04 UTC — lot 5b, VaR et CVaR sur les poids actuels : #188, fusion de #187 refusée par le garde-fou",
+      "reveil_prochain": "2026-11-09 02:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 5 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -25,7 +25,7 @@
     { "ref": "3", "type": "lot", "titre": "Filtre sectoriel charia", "etat": "BLOQUÉ", "pr": "—", "note": "les méthodologies publiées (spglobal.com, msci.com) sont hors du réseau de la session ; autoriser ces domaines ou déposer les PDF dans le dépôt" },
     { "ref": "4", "type": "lot", "titre": "Outil MCP multi-tickers", "etat": "LIVRÉ", "pr": "#186", "note": "tickers_batch : 33 outils, 23 à dix titres ; trois plafonds corrigés par le pire cas documenté (quality refusé à 169 Ko)" },
     { "ref": "5a", "type": "lot", "titre": "Concentration par ISIN", "etat": "EN COURS — à fusionner par Daoudi", "pr": "#187", "note": "AIXA et AIXA.DE regroupées : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954" },
-    { "ref": "5b", "type": "lot", "titre": "VaR et CVaR sur les poids actuels", "etat": "PRÊT", "pr": "—", "note": "VaR 95 % seulement : 456 observations contre 504 requises pour le 99 %" },
+    { "ref": "5b", "type": "lot", "titre": "VaR et CVaR sur les poids actuels", "etat": "EN COURS — à fusionner par Daoudi", "pr": "#188", "note": "VaR et CVaR 95 % sur 456 rendements communs aux poids actuels ; le 99 % sort null tant qu'il manque 47 séances (TTAN)" },
     { "ref": "6", "type": "lot", "titre": "Backtest", "etat": "PRÊT", "pr": "—", "note": "moteur bt et test SPA d'arch" },
     { "ref": "7", "type": "lot", "titre": "Initiés et détenteurs hors US", "etat": "PRÊT", "pr": "—", "note": "aucun code aujourd'hui" },
     { "ref": "8", "type": "lot", "titre": "Fiche d'ordre et frais réels XTB", "etat": "PRÊT", "pr": "—", "note": "les frais font 52 % du gain total du portefeuille réel" },
@@ -43,6 +43,7 @@
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
+    { "date": "2026-11-09", "etape": "Lot 5b — VaR et CVaR sur les poids actuels", "resultat": "PR #188, qui contient #187. Les poids actuels appliqués à l'historique commun des lignes : VaR et CVaR historiques et VaR paramétrique, chaque niveau avec son seuil. Sur le portefeuille réel, 456 rendements communs mesurés en Phase 0 : le 95 % est servi, le 99 % sort null (il manque 47 séances à TTAN). 3 926 tests verts. Fusion de #187 refusée par le garde-fou ; le verrou avait fui dans sa branche, retiré par #188.", "suite": "fusionner #187 puis #188 ; D1 si universe passe stale le 10 novembre (commande à écrire), sinon lot 6 (backtest)" },
     {
       "date": "2026-11-09",
       "etape": "Lot 5a — concentration par ISIN",

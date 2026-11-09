@@ -830,6 +830,12 @@ async def get_order_ticket(
     exchange: str | None = Query(None, description="code MIC : " + ", ".join(SUPPORTED_EXCHANGES)),
     session_date: date | None = Query(None),
     symbol: str | None = Query(None, description="ticker du portefeuille, pour l'écart estimé"),
+    account_currency: str | None = Query(
+        None, description="devise du compte de courtage, DÉCLARÉE (jamais déduite)"
+    ),
+    order_currency: str | None = Query(
+        None, description="devise de cotation de l'instrument, DÉCLARÉE"
+    ),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Fiche d'ordre : frais d'ordre OBSERVÉ, montant d'équilibre, verdict, séance.
@@ -844,6 +850,16 @@ async def get_order_ticket(
     (aujourd'hui UTC par défaut), ou la suivante s'il est fermé. Seules les cinq
     places recoupées en Phase 0 §4 sont acceptées ; la place n'est jamais
     déduite du symbole.
+
+    `account_currency` et `order_currency` (lot 8c-1) : le barème publié de XTB,
+    déposé dans `docs/sources/` avec son empreinte, est servi sous
+    `published_schedule` — commission par palier de chiffre d'affaires du mois
+    calendaire (**0 %, minimum 0 EUR** sur ce compte, ce que le relevé contredit,
+    ticket `#209`), majoration de conversion de **0,5 %** quand les deux devises
+    déclarées diffèrent, et taxe locale de la place déclarée. Les deux devises
+    sont DÉCLARÉES et jamais déduites : la donnée ne dit pas si un ordre a été
+    converti. `limit_exceeded` garde son asymétrie, sur une borne basse qui
+    inclut désormais le barème.
 
     `symbol` (lot 8b-3) : l'écart acheteur-vendeur ESTIMÉ sur ce titre, par
     l'estimateur EDGE, sur les **252 dernières séances** — la seule fenêtre dont
@@ -866,7 +882,19 @@ async def get_order_ticket(
     )
     transactions = [tx.to_dict() for tx in result.scalars().all()]
     spread = await _order_ticket_spread(request, symbol)
-    return compute_order_ticket(transactions, amount_eur, session, spread)
+    today = datetime.now(timezone.utc).date()
+    return compute_order_ticket(
+        transactions,
+        amount_eur,
+        session,
+        spread,
+        # Le palier de commission se compte par MOIS CALENDAIRE : le mois est
+        # donc une entrée, fixable par un test, comme le `today` de `/dca`.
+        month=(session_date or today).strftime("%Y-%m"),
+        exchange=exchange,
+        account_currency=account_currency.upper() if account_currency else None,
+        order_currency=order_currency.upper() if order_currency else None,
+    )
 
 
 async def _order_ticket_spread(

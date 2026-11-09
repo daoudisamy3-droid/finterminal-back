@@ -189,10 +189,18 @@ Non servable, et les raisons sont nommées plutôt que contournées : l'euro
 inexpliqué (§2), l'écart `bid`/`ask` de change (§3), les trois TTF à liste
 officielle et l'assiette nette (§4).
 
-- **8c-1** — servir le coût complet sur `GET /portfolio/order-ticket` :
-  commission du barème par palier, conversion au taux publié sur une devise de
-  compte déclarée, taxe locale par place déclarée, montant d'équilibre corrigé,
-  et `limit_exceeded` qui reste `true` ou `null`. `shape_version` 4.
+- **8c-1** — **LIVRÉ dans la même PR que cette Phase 0.**
+  `GET /portfolio/order-ticket` et l'outil `portfolio_order_ticket` servent
+  `published_schedule` (`shape_version` 4, 90 outils inchangés) : commission du
+  barème par palier de chiffre d'affaires du mois calendaire, conversion au taux
+  publié sur deux devises **déclarées**, taxe locale par place **déclarée**, et
+  les deux montants d'équilibre côte à côte. `complete_cost_lower_bound_eur`
+  comprend désormais le barème, et `limit_exceeded` garde son asymétrie —
+  `limit_verdict_reason` devient `complete_cost_is_a_lower_bound`, qui dit la
+  vérité là où `complete_cost_unknown` prétendait ne rien savoir. Les taux
+  vivent dans `app/services/fee_schedule.py`, **et la sonde les importe** :
+  c'est la leçon du lot 9, où deux copies d'une même règle ont divergé sans
+  qu'aucun test ne casse.
 - **8c-2** — l'euro inexpliqué. **Bloqué sur un arbitrage de Daoudi**, pas sur un
   document : seul son relevé ou XTB peut dire ce qu'est cette ligne.
 

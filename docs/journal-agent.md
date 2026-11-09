@@ -1,5 +1,22 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 9b : la route, l'outil, et les huit compteurs
+
+- **`GET /portfolio/sizing?amount=` et `portfolio_sizing(amount)`** : 89 → **90
+  outils MCP**. Les σ viennent de `get_risk` par le même appel — aucun second
+  calcul de volatilité n'existe — et le secteur passe par `load_sector_map`, qui
+  résout déjà par le symbole de cotation.
+- **Les huit compteurs épinglés, trouvés en LANÇANT les 27 fichiers qui lisent
+  `list_tools()`**, pas de mémoire : sept assertions dans sept fichiers, plus le
+  compteur **par module** de `test_mcp_data_tools.py` — celui que le total
+  global laisse passer, exactement comme la doctrine le dit.
+- **Le panier d'actions entières est un bloc séparé, en USD**, aux clôtures de
+  l'`as_of` du bloc risque : jamais mélangé aux prix de marché de `/summary`,
+  dont l'écart est mesuré à 0,90 point. Sans `amount`, `whole_shares` vaut
+  `null` — jamais un bloc vide.
+- **Prochain pas** : lot 10 (régime macro calculé), ou 8c si la grille XTB est
+  déposée dans le dépôt.
+
 ## 2026-11-09 — lot 9a : la règle de taille, et un portefeuille qui ne choisit rien
 
 - **Deux décisions, mesurées** : le σ **propre** à chaque ligne (la fenêtre

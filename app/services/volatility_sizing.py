@@ -58,6 +58,11 @@ from typing import Any, Mapping
 
 #: Les plafonds de la cellule du lot. Ils ne sont pas réglables : les relever
 #: serait un arbitrage de fond, qui n'est pas du ressort de ce module.
+#: v1 — la forme de `/portfolio/sizing`. Version DOCUMENTAIRE : ce payload
+#: n'est pas caché, la constante n'entre dans aucune clé, et on la bumpe pour
+#: dater un changement de contrat (même convention que `SUMMARY_SHAPE_VERSION`).
+SIZING_SHAPE_VERSION = "v1"
+
 LINE_CAP = 0.20
 SECTOR_CAP = 0.40
 

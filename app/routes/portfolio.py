@@ -37,10 +37,19 @@ from app.services.order_ticket import compute_order_ticket
 from app.services.spread_edge import estimate_spread
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.portfolio_import import import_from_excel
-from app.services.portfolio_service import PortfolioService, load_split_map
+from app.services.portfolio_service import (
+    PortfolioService,
+    load_sector_map,
+    load_split_map,
+)
 from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
 from app.services.ticker_mapping import resolve_quote_ticker
+from app.services.volatility_sizing import (
+    SIZING_SHAPE_VERSION,
+    allocate,
+    whole_shares,
+)
 from app.utils.isin import is_valid_isin
 
 logger = logging.getLogger(__name__)
@@ -1264,6 +1273,79 @@ async def get_risk(
     except SourceUnavailableError as e:
         logger.warning("risk : sources indisponibles (%s)", e.reason)
         raise HTTPException(503, "Sources de prix indisponibles")
+
+
+@router.get("/sizing")
+async def get_sizing(
+    request: Request,
+    amount: float | None = Query(None, gt=0, description="montant envisagé, en USD"),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Taille selon la volatilité : poids cibles 1/σ, plafonds, montant plancher.
+
+    **ARITHMÉTIQUE, jamais un conseil.** Aucun optimiseur moyenne-variance,
+    aucune corrélation : le poids d'une ligne ne dépend que de SA volatilité et
+    des plafonds de la cellule du lot (20 % par sous-jacent, 40 % par secteur).
+    Décisions et mesures : `docs/phase0/taille-volatilite.md`.
+
+    **Les σ viennent de `/portfolio/risk`**, par le même appel : aucun second
+    calcul de volatilité n'existe ici. Ce sont les σ PROPRES à chaque ligne
+    (`positions[].volatility_annualized_pct`), pas ceux des séances
+    intersectées — la fenêtre commune est fixée par la ligne la plus courte (466
+    séances contre 1 254), et un σ qui dépend des autres lignes déplacerait la
+    cible de toutes dès qu'on en ajoute une. `sizing.sigma_source` le dit.
+
+    **Les plafonds se lisent par SOUS-JACENT**, et le secteur aussi : mesuré,
+    lus par ligne, une seule société atteint 32,68 % et un secteur 47,97 % sans
+    que rien ne le signale.
+
+    **Ce que la mesure a trouvé et que ce payload SERT** : sur le portefeuille
+    réel, cinq sous-jacents et un plafond de 20 % font 100 %, donc les plafonds
+    déterminent toute l'allocation et la ligne la plus volatile (72,55 %) est
+    poussée de 10,28 % à son plafond. `binding`, `passes` et les totaux par
+    secteur et par sous-jacent sont là pour que ça se voie, jamais corrigé.
+
+    `amount` (facultatif) ajoute le panier en actions ENTIÈRES, **en USD** et
+    aux clôtures de l'`as_of` du bloc risque — la même valorisation que les σ,
+    jamais un mélange avec les prix de marché de `/summary`, dont l'écart est
+    mesuré à 0,90 point. Il porte `min_amount`, le montant en dessous duquel la
+    cible n'est pas exprimable — même rôle que `break_even_amount_eur` de la
+    fiche d'ordre — et nomme les lignes à zéro action.
+    """
+    risk = await get_risk(request, db)
+    positions = risk.get("positions") or []
+    tickers = [p["ticker"] for p in positions]
+    sectors = await load_sector_map(db, tickers)
+    sigma_pct = {
+        p["ticker"]: (p.get("volatility_annualized_pct") or {}).get("native")
+        for p in positions
+    }
+    underlying = {t: resolve_quote_ticker(t) for t in tickers}
+    sizing = allocate(sigma_pct, sectors, underlying=underlying)
+
+    basket = None
+    if amount is not None:
+        prices = {
+            p["ticker"]: p.get("close_usd")
+            for p in positions
+            if isinstance(p.get("close_usd"), (int, float))
+        }
+        basket = whole_shares(sizing["weights"], prices, amount)
+    return {
+        "shape_version": SIZING_SHAPE_VERSION,
+        "as_of": risk.get("as_of"),
+        "base_currency": risk.get("base_currency"),
+        "lines": len(positions),
+        # L'axe par sous-jacent est servi parce qu'il PORTE les plafonds : deux
+        # lignes du même titre en partagent un, et ça doit se voir.
+        "lines_sharing_a_quote_ticker": risk.get("lines_sharing_a_quote_ticker"),
+        "sigma_annualized_pct": {
+            k: v for k, v in sigma_pct.items() if isinstance(v, (int, float))
+        },
+        "sectors": sectors,
+        "sizing": sizing,
+        "whole_shares": basket,
+    }
 
 
 @router.get("/stress/historical")

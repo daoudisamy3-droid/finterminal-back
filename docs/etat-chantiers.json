@@ -4,7 +4,7 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-09 13:25 UTC",
-      "reveil_precedent": "2026-11-09 12:41 UTC — lot 8b-1, frais observé et équilibre : #193 ; 0,9971 € par ordre, équilibre 99,71 €, verdict true ou null ; fusion de #187 refusée par le garde-fou, puis #187, #188 et #190 fusionnées par Daoudi pendant le réveil",
+      "reveil_precedent": "2026-11-09 12:41 UTC — lot 8b-1, frais observé et équilibre : #193 ; 0,9971 € par ordre, équilibre 99,71 €, verdict true ou null ; fusion de #187 refusée par le garde-fou, puis #187, #188, #190 et #191 fusionnées par Daoudi pendant le réveil",
       "reveil_prochain": "2026-11-09 23:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 6 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 16 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 4 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -49,7 +49,7 @@
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
-    { "date": "2026-11-09", "etape": "Lot 8b-1 — frais observé et montant d'équilibre", "resultat": "PR #193, qui contient #192 à #187. Le lot 8b est découpé en trois : frais (8b-1), séance (8b-2), EDGE (8b-3). La fiche sert le frais que le compte a réellement payé : 0,9971 € par ordre, sur 14 ordres payés rapprochés au centime, et un équilibre à 99,71 €. Le verdict « frais > 1 % » vaut true ou null, jamais false, parce que la conversion de change manque au coût complet. Nouvel outil MCP portfolio_order_ticket : 89 outils. 3 945 tests verts. Fusion de #187 refusée par le garde-fou ; Daoudi a fusionné #187 et #188 pendant le réveil.", "suite": "Fusion de #191 à #193 par Daoudi. Puis D1 si universe.stale (attendu le 2026-11-10), sinon lot 8b-2 (séance)." },
+    { "date": "2026-11-09", "etape": "Lot 8b-1 — frais observé et montant d'équilibre", "resultat": "PR #193, qui contient #192 à #187. Le lot 8b est découpé en trois : frais (8b-1), séance (8b-2), EDGE (8b-3). La fiche sert le frais que le compte a réellement payé : 0,9971 € par ordre, sur 14 ordres payés rapprochés au centime, et un équilibre à 99,71 €. Le verdict « frais > 1 % » vaut true ou null, jamais false, parce que la conversion de change manque au coût complet. Nouvel outil MCP portfolio_order_ticket : 89 outils. 3 945 tests verts. Fusion de #187 refusée par le garde-fou ; Daoudi a fusionné #187 et #188 pendant le réveil.", "suite": "Fusion de #192 puis #193 par Daoudi. Puis D1 si universe.stale (attendu le 2026-11-10), sinon lot 8b-2 (séance)." },
     { "date": "2026-11-09", "etape": "Lot 8a — Phase 0 de la fiche d'ordre", "resultat": "PR #192, qui contient #191, #190, #188 et #187. Le compte réel paie un euro fixe par ordre, sur 14 ordres sur 19 ; les 14 dépassent 1 % du montant (médiane 3,61 %), et il faudrait un ordre de 100 € pour passer sous le seuil. La conversion euro-dollar n'est dans aucune table. EDGE porté et contrôlé par simulation ; exchange_calendars ne déplace rien. Le coût complet est bloqué : la grille XTB est hors réseau.", "suite": "Fusion de #187 à #192 par Daoudi. Puis D1 si universe.stale (dès le 2026-11-10), sinon lot 8b." },
     { "date": "2026-11-09", "etape": "Lot 7a — Phase 0 des initiés hors US", "resultat": "PR #191, qui contient #190, #188 et #187. Sonde livrée, mesure impossible : la session cloud n'atteint ni Yahoo, ni la SEC, ni FMP, ni les régulateurs européens. Trouvé dans le code : insider_purchases est le module netSharePurchaseActivity, déjà écarté sur mesure le 24/10. Trouvé en relisant la trace : sans réseau, la sonde concluait refuse sur les six attributs ; corrigé, elle sort en 3 sans verdict. Fusion de #187 encore refusée par le garde-fou.", "suite": "fusionner #187, #188, #190 puis #191 ; lancer la sonde chez Daoudi ; D1 si universe passe stale le 10 novembre, sinon lot 8 (fiche d'ordre XTB)" },
     { "date": "2026-11-09", "etape": "Lot 6a — Phase 0 du backtest", "resultat": "PR #190, qui contient #188 et #187. bt refusé sur mesure : 16 paquets et 158 Mo, avec matplotlib et scikit-learn importés au chargement. Il tourne pourtant sous pandas 3. Le SPA d'arch est déjà en production. Un an d'ISDW.L à +17 % ne bat pas la trésorerie (p = 0,128) : il faudrait environ 604 séances. Rien à backtester aujourd'hui : le livre fictif a 0 proposition. Ticket #189 ouvert : quelle famille de stratégies comparer. Fusion de #187 encore refusée par le garde-fou.", "suite": "fusionner #187, #188 puis #190 ; D1 si universe passe stale le 10 novembre, sinon lot 7 ; lot 6b après le lot 10 sauf réponse à #189" },

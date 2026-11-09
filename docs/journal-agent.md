@@ -1,5 +1,27 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — dette D7 : mon propre verrou redéploie onze services cron
+
+Trouvé en cherchant pourquoi le cron B3 avait manqué son passage de 21:30 UTC.
+
+- **Mesuré sur `cron-b3-market-cap`** : **35 déploiements** le 2026-11-09,
+  **20** la veille, contre **1 à 5** un jour calme. Les horodatages collent à la
+  minute aux pushes sur `main` — merges compris, mais aussi
+  `chore: verrou posé` et `chore: verrou retiré`. **Aucun déploiement n'existe
+  jamais à l'heure d'un cron** (0 sur 70 à 21:30), ce qui prouve que ces
+  déploiements sont des pushes et pas des exécutions.
+- **Donc le dispositif que j'ai posé hier coûte deux redéploiements de onze
+  services par réveil**, pour écrire et effacer un fichier d'une ligne. Six
+  réveils par nuit : douze.
+- **Le passage de 21:30 de `discovery_metrics_market_bvmf` n'a laissé aucune
+  ligne**, et deux redéploiements l'encadrent (21:24 et 21:34). **Corrélation
+  forte, cause NON prouvée** : les journaux du service à cette minute
+  trancheraient, et `railway logs` ne les rend pas en non-interactif. Le coût
+  des redéploiements, lui, est mesuré quoi qu'il en soit.
+- **Piste, à mesurer avant de coder** : sortir le fichier de verrou de `main`,
+  sur une branche que Railway ne suit pas. Attendu : aucun redéploiement — mais
+  ça se vérifie, ça ne se suppose pas.
+
 ## 2026-11-09 — dette D4 : latente des deux côtés, et j'ai failli conclure l'inverse
 
 - **Le défaut annoncé est LATENT.** Mesuré sur les neuf jeux planifiés : un

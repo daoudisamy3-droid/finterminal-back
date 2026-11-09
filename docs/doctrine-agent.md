@@ -113,6 +113,20 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   qu'avant le verrou, ou faire `git rm -q --cached .agent-en-cours` dans la
   branche avant le premier commit ; `git ls-tree HEAD --name-only | grep agent`
   doit rester vide.
+- **CHAQUE push sur `main` REDÉPLOIE les onze services cron, et le verrou en
+  est la moitié** — mesuré le 2026-11-09 sur `cron-b3-market-cap` :
+  **35 déploiements ce jour-là**, 20 la veille, contre **1 à 5** un jour calme,
+  et leurs horodatages collent à la minute aux pushes (merges, `chore: verrou
+  posé`, `chore: verrou retiré`). Un réveil pousse donc **deux** commits de
+  verrou, donc deux redéploiements de onze services, pour poser et retirer un
+  fichier d'une ligne. Aucun déploiement n'existe jamais à l'heure d'un cron
+  (0 sur 70 à 21:30), ce qui prouve que ces déploiements sont des pushes et pas
+  des exécutions. **Corrélation forte, cause non prouvée** : le passage de
+  21:30 UTC du 2026-11-09 n'a laissé aucune ligne dans `scheduler_runs`, et deux
+  redéploiements l'encadrent (21:24 et 21:34) — les journaux du service à cette
+  minute trancheraient, et `railway logs` ne les rend pas en non-interactif. Le
+  coût, lui, est mesuré quoi qu'il en soit. **Dette D7** : sortir le verrou de
+  `main`.
 - **Supprimer une branche distante est refusé** — en session cloud comme en
   local, le garde-fou classe l'opération comme destructive. Ne pas réessayer et
   ne pas le re-signaler : les branches fusionnées s'accumulent, elles sont

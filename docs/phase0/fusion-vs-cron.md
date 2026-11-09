@@ -63,6 +63,20 @@ La fenêtre à éviter est donc **les dix minutes qui PRÉCÈDENT une de ces
 minutes** — c'est le seul côté où le défaut a été observé. Fusionner juste après
 l'heure pleine est, lui, mesuré sans effet.
 
+**Et il y a un second côté, qui n'est pas le même défaut : la DURÉE du job.**
+« Juste après l'heure pleine » ne veut pas dire « une fois le travail fait ».
+`discovery_market` a tourné le 2026-11-06 de **23:04:35 à 23:12:09**, soit
+**7 min 34 s** : une fusion à 23:05 redéploierait le service **pendant** son
+exécution. Ce cas-là n'a pas été observé, donc on ne sait pas s'il interrompt le
+job ou s'il est sans effet — raison de plus pour ne pas le tenter. Les durées se
+lisent dans `/health`, chaque `last_run` portant son `started_at` et son
+`finished_at`.
+
+La fenêtre sûre est donc : **après la fin du dernier job lancé, et au moins dix
+minutes avant le suivant.** Appliquée telle quelle ce soir — cette mesure a été
+écrite à 22:42 et sa PR fusionnée après **23:13**, le job de 23:00 étant terminé
+et celui de 23:30 encore loin.
+
 **La parade n'est pas de renoncer à fusionner** : la délégation du 2026-11-08 est
 explicite, et une PR verte qui attend est un coût réel. C'est de **décaler de
 quelques minutes**, ce qui ne coûte rien, et de le dire dans le journal quand

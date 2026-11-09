@@ -159,8 +159,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   22:00:51 n'a **pas** empêché le passage de 22:00:00. Le défaut n'apparaît que
   quand le redéploiement commence AVANT le déclenchement. Les minutes se lisent
   dans `/health`, par jeu, jamais de mémoire (21:30, 22:00, 23:00, 23:30 UTC en
-  semaine au 2026-11-09). Décaler de quelques minutes ne coûte rien ; le dire
-  dans le journal. `docs/phase0/fusion-vs-cron.md`.
+  semaine au 2026-11-09). **Et pas pendant un job non plus** : `discovery_market`
+  tourne 7 min 34 s, donc « juste après l'heure pleine » n'est pas « le travail
+  est fait » — les durées sont dans `/health`, chaque `last_run` portant son
+  `started_at` et son `finished_at`. Fenêtre sûre : **après la fin du dernier job
+  lancé, et au moins dix minutes avant le suivant.** Décaler de quelques minutes
+  ne coûte rien ; le dire dans le journal. `docs/phase0/fusion-vs-cron.md`.
 - **Une source tierce « hors réseau » ne l'est pas forcément : regarder le
   DISQUE.** Mesuré sur le barème XTB du lot 8c. `www.xtb.com` sort en
   `CONNECT 403` depuis le cloud **et** depuis le poste, et le lecteur web rend

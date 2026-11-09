@@ -2,7 +2,7 @@
   "routine": [
     {
       "statut": "EN COURS",
-      "chantier": "9b — la route et l'outil de taille (session locale)",
+      "chantier": "10 — Phase 0 du regime macro (session locale)",
       "mis_a_jour": "2026-11-09 22:35 UTC",
       "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 fusionnée à 19:12 UTC ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
       "reveil_prochain": "2026-11-09 23:00 UTC",
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 16 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 24 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 26 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -37,7 +37,9 @@
     { "ref": "8c", "type": "lot", "titre": "Fiche d'ordre — coût complet", "etat": "BLOQUÉ", "pr": "—", "note": "la grille tarifaire XTB est hors réseau (www.xtb.com refusé) ; autoriser le domaine ou déposer la grille datée dans docs/sources/" },
         { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
-    { "ref": "10", "type": "lot", "titre": "Régime macro calculé", "etat": "PRÊT", "pr": "—", "note": "probabilités filtrées, jamais lissées : les lissées voient le futur" },
+        { "ref": "10a", "type": "lot", "titre": "Regime macro — axe stress", "etat": "PRÊT", "pr": "—", "note": "Phase 0 rendue : NFCI deja au registre, probabilites FILTREES. Le lissage reetiquette 2,33 % des dates sur NFCI et 6,81 % sur INDPRO, ecarts jusqu a 0,87. Calcul au rafraichissement" },
+    { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
+    { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation, liquidite, seuils", "etat": "BLOQUÉ", "pr": "—", "note": "un seuil de regime est un choix, pas une mesure : arbitrage a poser par ticket" },
     { "ref": "11", "type": "lot", "titre": "Comité noté", "etat": "PRÊT", "pr": "—", "note": "chaque argument devient une affirmation falsifiable, résolue par le code" },
     { "ref": "12", "type": "lot", "titre": "Actualités classées par règles", "etat": "PRÊT", "pr": "—", "note": "aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements" },
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
@@ -50,6 +52,7 @@
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
   ],
   "journal": [
+    { "date": "2026-11-09", "etape": "Lot 10 — Phase 0 du regime macro", "resultat": "Le piege que la cellule annoncait est chiffre : lire les probabilites LISSEES plutot que les FILTREES reetiquette 68 dates sur 2 913 (2,33 %) sur NFCI et 88 sur 1 292 (6,81 %) sur INDPRO, avec des ecarts de probabilite jusqu a 0,87 — une date peut etre calme a 90 % en lisse et tendue en filtre, et les deux courbes se ressemblent. Et le nowcast de la cellule ne peut pas etre bati : il n y a AUCUNE serie de PIB trimestriel dans le registre, et deux des treize mensuelles sont des sorties (une probabilite lissee, une etiquette ex-post).", "suite": "10a (axe stress) ; 10b attend une serie de PIB, 10c un arbitrage de seuils" },
     { "date": "2026-11-09", "etape": "Lot 9b — la route et l'outil de taille", "resultat": "La route et l'outil, 90 outils MCP. Les huit compteurs epingles ont ete trouves en lancant les 27 fichiers qui lisent list_tools(), pas de memoire : sept dans sept fichiers plus le compteur PAR MODULE de test_mcp_data_tools, celui que le total global laisse passer. Les sigma viennent de get_risk par le meme appel, et le panier d'actions entieres reste un bloc separe, en USD, aux clotures de l'as_of du bloc risque.", "suite": "lot 10 (regime macro), ou 8c si la grille XTB est deposee" },
     { "date": "2026-11-09", "etape": "Lot 9a — la regle de taille 1/sigma", "resultat": "Le module pur est ecrit et teste sur les nombres mesures. Deux decisions : sigma propre a chaque ligne, et les DEUX plafonds lus par sous-jacent — lus par ligne, une seule societe atteignait 32,68 % et le secteur IT 47,97 %. Resultat mesure : sur ce portefeuille les plafonds determinent 100 % de l'allocation (5 sous-jacents, 20 % chacun) et TMDX, la plus volatile, est poussee de 10,28 % a 20 %. Le script de mesure s'etait trompe le premier : il portait sa propre copie de la regle, il appelle desormais le service.", "suite": "9b : la route et l'outil MCP" },
     { "date": "2026-11-09", "etape": "Lot 9 — Phase 0 de la taille 1/sigma", "resultat": "Trois arbitrages tranches par la mesure, sur les payloads servis par l'app elle-meme. Le sigma propre plutot que l'intersectee (fenetre commune fixee par la ligne la plus courte : 466 seances contre 1 254). Plafonds par sous-jacent : lus par ligne, le secteur IT atteint 47,98 % sans que rien ne le voie. Et le plancher : a 500 EUR, 3 lignes sur 6 recoivent ZERO action, 205 EUR investis sur 500 — le plancher est a 736 EUR, soit 8,5 fois le plus gros ordre du compte reel. Donc servir des poids cibles et le plancher, jamais un panier d'actions entieres qui pretend realiser la cible.", "suite": "coder le lot 9 : poids cibles, plafonds par sous-jacent, plancher" },

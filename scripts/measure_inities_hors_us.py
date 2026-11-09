@@ -80,16 +80,32 @@ PARTIAL_COVERAGE = 0.20
 MAX_MEDIAN_AGE_DAYS = 400
 
 
+#: La ligne de `netSharePurchaseActivity` qui porte un STOCK et non une
+#: activité. Mesuré le 2026-11-09 : hors US, les trois lignes d'activité sont à
+#: zéro ou absentes et celle-ci porte un vrai nombre (1 824 245 sur AIXA.DE,
+#: 179 285 008 sur SAP.DE, 238 830 000 sur RIO.L). La compter rendait `ok` sur
+#: 29 cotations locales sur 30, donc `servable` sur un attribut qui ne mesure
+#: aucun achat hors US — le verdict s'appuyait sur le nombre d'actions détenues.
+HOLDING_ROW = "total insider shares held"
+
+
 def _is_zero_frame(attr: str, frame: Any) -> bool:
     """Un cadre qui RÉPOND mais ne porte que des zéros ou des absences.
 
     `insider_purchases` rend toujours ses sept lignes d'intitulés : seul le
-    contenu des colonnes `Shares` et `Trans` dit s'il y a une mesure.
+    contenu des colonnes `Shares` et `Trans` dit s'il y a une mesure, et
+    seulement sur les lignes d'ACTIVITÉ (cf. `HOLDING_ROW`).
     `major_holders` rend des pourcentages : tous nuls ou absents = rien.
     """
     if attr == "insider_purchases":
         cols = [c for c in ("Shares", "Trans") if c in frame.columns]
-        values = [v for c in cols for v in frame[c].tolist()]
+        labels = frame[frame.columns[0]].tolist() if len(frame.columns) else []
+        activity = [
+            i
+            for i, lab in enumerate(labels)
+            if not (isinstance(lab, str) and lab.strip().lower() == HOLDING_ROW)
+        ]
+        values = [frame[c].tolist()[i] for c in cols for i in activity]
     elif attr == "major_holders":
         values = frame["Value"].tolist() if "Value" in frame.columns else []
     else:

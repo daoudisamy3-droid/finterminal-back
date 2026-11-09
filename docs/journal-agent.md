@@ -1,5 +1,24 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 7a, la mesure faite depuis le poste de Daoudi
+
+Session locale, verrou posé à 19:27 UTC jusqu'à 00:00 UTC : les réveils de nuit
+se tiennent à l'écart.
+
+- **Étape prise** : la mesure du lot 7a, que la routine ne pouvait pas lancer
+  (Yahoo refusé par le proxy cloud). 61 requêtes, 43 symboles, moins d'une minute.
+- **Mesuré** : `insider_purchases` sort **refuse — 0/30 hors US et 0/5 sur les
+  ADR**, contre 7/7 aux US. L'ADR tranche la cause : c'est l'émetteur qui n'est
+  pas soumis au Form 4, pas la place de cotation. `major_holders` 30/30,
+  `institutional_holders` et `mutualfund_holders` 27/30 à 40 jours d'âge médian,
+  les deux cadres d'initiés partiels à 12/30.
+- **Défaut trouvé dans mon propre résultat** : la sonde rendait d'abord
+  `servable` à 29/30 sur `insider_purchases`. Elle comptait « Total Insider
+  Shares Held », un STOCK d'actions détenues, comme une activité. Aucun test ne
+  le voyait. Corrigé (`HOLDING_ROW`), test ajouté, mesure relancée.
+- **Prochain pas** : D1 — `universe` passe `stale` le 2026-11-10 — puis le lot 7b
+  sur les trois attributs servables.
+
 ## 2026-11-09 (16h Paris, réveil hors fenêtre) — lot 8b-2, séance de la place (`feat/lot8b2-seance`)
 
 - PR `#194`, partie de la branche de `#193`, qui était encore ouverte. PAUSE absent, verrou libre puis posé, page `AU REPOS` (13:20Z). Ticket `#189` sans réponse. Fusion de `#193` (CI verte, `clean`) tentée : **refusée** (« Merge Without Review ») ; **Daoudi l'a fusionnée lui-même à 15:16:58Z**, une minute après. `main` fusionnée ensuite dans la branche, conflits levés de son côté (`main` identique à la tête de `#193`) ; 8b-1 passe `LIVRÉ`.

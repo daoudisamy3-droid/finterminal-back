@@ -341,6 +341,19 @@ def register(server: FastMCP) -> None:
         définie à rang incomplet, mais toute variante qui inverserait ne le
         serait pas. Mesures : docs/phase0/portfolio-risk-contribution.md.
 
+        VaR ET CVaR SUR LES POIDS ACTUELS : `value_at_risk`, dans chacun des
+        deux blocs de covariance, applique les poids de `as_of` aux séances
+        intersectées — 456 rendements communs mesurés le 2026-11-09, contre
+        168 séances pour la VaR de `portfolio_performance`, qui lit la courbe
+        du portefeuille tel qu'il a été tenu. Deux questions, ne pas
+        réconcilier. Horizon 1 séance, en % de perte. `by_level["95"]` et
+        `by_level["99"]` portent chacun leur seuil d'observations (189 et
+        504) : sous le seuil, le niveau sort `null` avec
+        `unavailable_reason`, et `levels_served` dit lesquels le sont.
+        `parametric_var_pct` suppose une loi normale de moyenne nulle et
+        réutilise `volatility.daily_pct`. Pas de Monte Carlo. `null` quand le
+        bloc entier est dégradé.
+
         Change au FIXING ECB, pas au spot — cf. `portfolio_summary`.
         """
         return await relay_get("/api/v1/portfolio/risk")

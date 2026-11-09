@@ -66,7 +66,8 @@ La formule est en note 2 de la page 4, recopiée telle quelle :
 > Income defined as Total Earnings **including Sales and Interest Income**).
 > Interest income includes both operating and non-operating income.
 
-**Les onze catégories**, avec le périmètre que le document leur donne :
+**Les DIX catégories** — quatre à la page 4, six à la page 5 — avec le périmètre que le
+document leur donne :
 
 | activité | périmètre recopié |
 |---|---|

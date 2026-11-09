@@ -31,6 +31,7 @@ from sqlalchemy import select
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.db.models import ThirteenFBreadth
+from app.routing import is_us_ticker
 from app.services.thirteenf import (
     SOURCE_SEC_BULK,
     compute_breadth_signal,
@@ -50,7 +51,10 @@ TOP_MUTUALFUND_LIMIT = 10
 # payload change (nouveaux champs de signal, `sources` par champ), donc la clé
 # doit changer — sinon les tickers déjà chauds serviraient l'ancienne forme
 # pendant 7 jours (cf. PR #19).
-_CACHE_KEY_VERSION = "v3"
+# v4 : `data.breadth_unavailable_reason` entre dans la forme (ouverture de
+# l'endpoint hors US, lot 7b). Sans bump, tout ticker déjà chaud servirait
+# l'ancienne forme pendant les 7 jours du TTL — le cas de la PR #18.
+_CACHE_KEY_VERSION = "v4"
 
 
 # ---------------------------------------------------------------------------
@@ -198,10 +202,28 @@ def _normalize_yf_holders(rows: Any, limit: int) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+#: Les deux raisons d'une breadth absente, et elles ne se réparent pas pareil.
+#: « Hors couverture US » est DÉFINITIF — un 13F est déposé par un gérant
+#: américain, donc un émetteur étranger n'y est jamais compté. « Pas de ligne »
+#: se répare par `python -m scripts.refresh_13f`. Les fondre en un `null` muet
+#: enverrait chercher la panne au mauvais endroit.
+BREADTH_OUT_OF_US_COVERAGE = "out_of_us_coverage"
+BREADTH_NO_ROW = "no_breadth_row"
+
+
 def build_payload(
-    symbol: str, breadth: dict[str, Any] | None, yf_block: dict[str, Any]
+    symbol: str,
+    breadth: dict[str, Any] | None,
+    yf_block: dict[str, Any],
+    us_covered: bool = True,
 ) -> dict[str, Any]:
-    """Assemble l'enveloppe holders. Fonction pure, testable sans I/O."""
+    """Assemble l'enveloppe holders. Fonction pure, testable sans I/O.
+
+    `us_covered` dit si l'émetteur entre dans la couverture du 13F. Il ne
+    change RIEN aux jambes yfinance — elles répondent hors US, mesuré sur 30
+    cotations locales (`docs/phase0/inities-hors-us.md` §5) — il nomme
+    seulement ce que la breadth ne peut pas dire.
+    """
     investors_holding = breadth.get("investors_holding") if breadth else None
     previous_holding = breadth.get("previous_investors_holding") if breadth else None
     change_qoq = (
@@ -244,6 +266,16 @@ def build_payload(
         "family": "holders",
         "cached": False,
         "data": {
+            # NOMMÉE, jamais déduite par l'appelant : sans ce champ, un titre
+            # étranger ressemble trait pour trait à un titre US dont le
+            # trimestre n'est pas ingéré.
+            "breadth_unavailable_reason": (
+                None
+                if breadth
+                else BREADTH_NO_ROW
+                if us_covered
+                else BREADTH_OUT_OF_US_COVERAGE
+            ),
             "as_of_quarter": (
                 period_to_label(date.fromisoformat(breadth["period"]))
                 if breadth and breadth.get("period")
@@ -288,7 +320,12 @@ async def get_holders(
         _fetch_yfinance_block(symbol, yfinance),
     )
 
-    payload = build_payload(symbol, breadth, yf_block)
+    # La couverture se décide ICI, par la même regex que la grille des sept
+    # endpoints EDGAR (`app.routing.is_us_ticker`), et pas par la présence
+    # d'une ligne : « pas de ligne » et « hors couverture » sont deux faits.
+    payload = build_payload(
+        symbol, breadth, yf_block, us_covered=is_us_ticker(symbol)
+    )
 
     await cache.set(cache_key, payload, CACHE_TTL["holders"])
     logger.info(

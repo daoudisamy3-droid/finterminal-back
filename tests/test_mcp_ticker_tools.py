@@ -51,7 +51,15 @@ EMPTY_ON_UNKNOWN_TOOLS = {
 # profondeur manque pour cinq — et `docs/non-us-coverage.md` tient le tableau.
 US_ONLY_TOOLS = {
     "ticker_insiders",
-    "ticker_holders",
+    # `ticker_holders` EST SORTI DE CETTE LISTE au lot 7b, sur une mesure du
+    # 2026-11-09 (`docs/phase0/inities-hors-us.md` §5) : ses trois jambes
+    # yfinance répondent hors US — `institutional_holders` et
+    # `mutualfund_holders` 27 fois sur 30 à 40 jours d'âge médian,
+    # `heldPercentInstitutions` 7 fois sur 7. Seule la breadth 13F reste
+    # américaine, et son absence est désormais NOMMÉE
+    # (`breadth_unavailable_reason`) au lieu d'un 404 sur tout l'endpoint.
+    # Troisième fois que cette liste maigrit sur une mesure, après
+    # `fundamentals/long` et `quality`.
     "ticker_ownership_filings",
     "ticker_governance",
     "ticker_short_interest",

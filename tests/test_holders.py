@@ -216,13 +216,42 @@ def client_with_mocks(monkeypatch):
         yield client
 
 
-def test_holders_non_us_returns_404_out_of_coverage(client_with_mocks):
+def test_holders_serves_a_NON_US_ticker_and_NAMES_what_the_13F_cannot_say(
+    client_with_mocks,
+):
+    """La grille US tombe sur une MESURE, pas par confort.
+
+    Mesuré le 2026-11-09 sur 30 cotations locales hors US
+    (`docs/phase0/inities-hors-us.md` §5) : `institutional_holders` et
+    `mutualfund_holders` répondent 27 fois sur 30, à 40 jours d'âge médian, et
+    `heldPercentInstitutions` est servi 7 fois sur 7 des titres sondés. Les trois
+    jambes yfinance de cet endpoint servent donc l'étranger — c'est le précédent
+    de `/fundamentals/long` et `/quality`, dont la fermeture a sauté quand une
+    jambe mesurée a répondu.
+
+    Ce que la breadth 13F ne peut pas dire hors US est NOMMÉ, jamais laissé en
+    `null` muet : un 13F est déposé par un gérant américain, donc un émetteur
+    étranger n'y est pas compté, et c'est un fait définitif, pas un trou
+    d'ingestion.
+    """
     response = client_with_mocks.get("/api/v1/ticker/AIXA.DE/holders")
-    assert response.status_code == 404
+    assert response.status_code == 200
     body = response.json()
-    assert body["error"] == "out_of_coverage"
     assert body["symbol"] == "AIXA.DE"
-    assert "13F" in body["detail"]
+    assert body["source"] == SOURCE_YFINANCE
+    data = body["data"]
+    assert data["breadth_unavailable_reason"] == "out_of_us_coverage"
+    assert data["signal"]["verdict"] is None
+    # Les détenteurs, eux, sont servis : c'est tout l'intérêt de l'ouverture.
+    assert data["top_holders"] and data["top_mutual_funds"]
+
+
+def test_a_US_ticker_without_a_breadth_row_says_so_DIFFERENTLY(client_with_mocks):
+    """Deux absences, deux raisons. « Le 13F ne couvre pas cet émetteur » est
+    définitif ; « le trimestre n'est pas ingéré » se répare par un refresh.
+    Les fondre enverrait chercher la panne au mauvais endroit."""
+    body = client_with_mocks.get("/api/v1/ticker/EOG/holders").json()
+    assert body["data"]["breadth_unavailable_reason"] == "no_breadth_row"
 
 
 def test_holders_without_database_degrades_to_yfinance(client_with_mocks):
@@ -251,6 +280,10 @@ def test_holders_endpoint_never_reports_sec_bulk_without_data(client_with_mocks)
 def test_holders_payload_shape_is_stable(client_with_mocks):
     data = client_with_mocks.get("/api/v1/ticker/EOG/holders").json()["data"]
     assert set(data) == {
+        # Entrée au lot 7b, avec le bump `_CACHE_KEY_VERSION` v3 → v4 qu'un
+        # changement de forme exige : sans lui, tout ticker déjà chaud aurait
+        # servi l'ancienne forme pendant les 7 jours du TTL.
+        "breadth_unavailable_reason",
         "as_of_quarter",
         "as_of_source_dataset",
         "snapshot_date",
@@ -297,3 +330,25 @@ def test_holders_cache_flips_to_true_on_second_call(client_with_mocks):
     second = client_with_mocks.get("/api/v1/ticker/EOG/holders").json()
     assert first["cached"] is False
     assert second["cached"] is True
+
+
+def test_the_reason_for_an_absent_breadth_is_in_the_PURE_payload():
+    """La raison est décidée là où la forme est décidée, pas dans la route."""
+    non_us = build_payload("AIXA.DE", None, YF_BLOCK, us_covered=False)["data"]
+    assert non_us["breadth_unavailable_reason"] == "out_of_us_coverage"
+    us = build_payload("EOG", None, YF_BLOCK, us_covered=True)["data"]
+    assert us["breadth_unavailable_reason"] == "no_breadth_row"
+    # Une breadth présente n'a aucune raison d'absence à donner.
+    assert build_payload("EOG", BREADTH_EOG, YF_BLOCK)["data"][
+        "breadth_unavailable_reason"
+    ] is None
+
+
+def test_a_NON_US_ticker_never_carries_a_sec_bulk_source():
+    """Le pire défaut possible ici : annoncer une source qui n'a rien fourni."""
+    payload = build_payload("AIXA.DE", None, YF_BLOCK, us_covered=False)
+    assert payload["source"] == SOURCE_YFINANCE
+    sources = payload["data"]["aggregate"]["sources"]
+    assert sources["investors_holding"] is None
+    assert sources["previous_investors_holding"] is None
+    assert sources["investors_holding_change_qoq"] is None

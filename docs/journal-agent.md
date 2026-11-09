@@ -1,5 +1,26 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 7b : `/holders` sert l'étranger
+
+- **La grille est tombée sur la mesure du lot 7a**, pas sur un confort : les
+  trois jambes de cet endpoint étaient **déjà** yfinance et répondent hors US
+  (`institutional_holders` 27/30, `mutualfund_holders` 27/30 à 40 j d'âge
+  médian, `heldPercentInstitutions` 7/7 relu directement). Seule la breadth 13F
+  est américaine — un 13F est déposé par un gérant américain.
+- **L'absence est nommée** : `breadth_unavailable_reason` vaut
+  `out_of_us_coverage` (définitif) ou `no_breadth_row` (réparable par
+  `refresh_13f`). Sans ce champ, un titre étranger ressemblait trait pour trait
+  à un titre US dont le trimestre n'est pas ingéré.
+- **Prix payés** : `_CACHE_KEY_VERSION` v3 → v4 (la forme change, donc la clé),
+  `US_ONLY_TOOLS` 13 → 12, et le test qui épinglait le 404 hors US a été
+  **retourné** en son contraire, avec la mesure en commentaire — pour qu'un
+  retour de la grille ne passe pas pour une correction.
+- **Ce que je n'ai pas fait** : `/insiders` reste fermé hors US. Le cadre
+  d'initiés de Yahoo ne répond que 12 fois sur 30, et le verdict de flux est
+  bâti sur les codes P/S du Form 4, absents hors US : y brancher une source
+  couverte à 40 % fabriquerait un `ACCUMULATION` sur du vide.
+- **Prochain pas** : lot 8b-3 (EDGE) ou lot 9 (taille 1/σ).
+
 ## 2026-11-09 — dette D1 : le `min` qu'aucun refresh ne rajeunit
 
 - **Mesuré en production**, lecture seule, `python -m scripts.measure_universe_min_tranche` :

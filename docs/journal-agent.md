@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 (04h Paris) — lot 7a, Phase 0 des initiés hors US (`feat/lot7-inities-hors-us`)
+
+- PR `#191`, partie de `#190` qu'elle contient (donc de `#188` et `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (verte) retentée : **refusée** (« Merge Without Review »).
+- D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 03:05Z. Étape prise : **lot 7**, découpé en 7a (Phase 0) et 7b (code).
+- **Mesure impossible** : la session n'atteint ni Yahoo, ni `sec.gov`, ni FMP, ni BaFin, AMF ou FCA (`CONNECT 403`). `ticker_holders` et `ticker_insiders` refusent `AIXA.DE` en 404. Lot 7a **BLOQUÉ**, la commande à lancer chez Daoudi est dans la file.
+- Tranché dans le code : `insider_purchases` **est** `netSharePurchaseActivity`, le module déjà écarté le 24/10. Les six attributs tiennent en un seul `quoteSummary` par titre.
+- Trouvé en relisant la trace : sans réseau, la sonde concluait `refuse` sur les six attributs. Corrigé, elle sort en `3` sans verdict. 7 tests hors ligne verts.
+- Doctrine : le filtre réseau ferme presque tout ; une Phase 0 se mesure par le MCP ou ne se mesure pas.
+- Prochain réveil : retenter `#187`, puis partir de `feat/lot7-inities-hors-us`. **D1** si `universe.stale: true`, sinon **lot 8**. Avant de le prendre, vérifier qu'un outil MCP sert ce qu'il faut mesurer (`portfolio_transactions`, `ticker_ohlcv`).
+
 ## 2026-11-09 (03h Paris) — lot 6a, Phase 0 du backtest (`feat/lot6-backtest`)
 
 - PR `#190`, partie de `#188` qu'elle contient (donc de `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Aucun ticket `arbitrage` ouvert à l'entrée. Fusion de `#187` (verte) retentée : **refusée** (« Merge Without Review »), malgré la délégation écrite dans le prompt de la routine.

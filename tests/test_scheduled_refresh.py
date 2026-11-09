@@ -949,7 +949,7 @@ def test_an_EMPTY_fund_book_is_a_legitimate_no_rows_and_says_so():
         "fund_valuation": _never_written(expected={"count": 0, "criterion": "c"})
     }
     assert _run_watchdog(payload) == 0
-    alerts, undecided, healthy = watchdog._verdict(payload)
+    alerts, undecided, healthy, _ = watchdog._verdict(payload)
     assert (alerts, undecided) == ([], [])
     # La phrase fausse du 2026-11-08 ne doit plus sortir.
     assert "None" not in healthy[0]
@@ -974,7 +974,7 @@ def test_an_UNREADABLE_expectation_is_undecided_never_healthy_nor_alarming():
         "fund_valuation": _never_written(expected={"count": None, "criterion": "c"})
     }
     assert _run_watchdog(payload) == 0
-    alerts, undecided, healthy = watchdog._verdict(payload)
+    alerts, undecided, healthy, _ = watchdog._verdict(payload)
     assert (alerts, healthy) == ([], [])
     assert len(undecided) == 1
 
@@ -985,7 +985,7 @@ def test_a_never_written_dataset_whose_run_is_NOT_yet_observable_stays_undecided
 
     payload = {"exclusions": _never_written(observed=None)}
     assert _run_watchdog(payload) == 0
-    alerts, undecided, healthy = watchdog._verdict(payload)
+    alerts, undecided, healthy, _ = watchdog._verdict(payload)
     assert (alerts, healthy) == ([], [])
 
 
@@ -996,6 +996,118 @@ def test_an_unreadable_table_is_never_printed_healthy():
 
     entry = _entry(reason="table_unreadable")
     entry.update({"age_days": None, "stale": None})
-    alerts, undecided, healthy = watchdog._verdict({"universe": entry})
+    alerts, undecided, healthy, _ = watchdog._verdict({"universe": entry})
     assert healthy == []
     assert len(undecided) == 1
+
+
+# ---------------------------------------------------------------------------
+# Dette D1 : un `min` que AUCUN rafraîchissement ne peut rajeunir
+#
+# Mesuré le 2026-11-09 en production (`docs/phase0/universe-min-tranche-retiree.md`) :
+# `universe` sert `age_days: 99` sur un seuil de 100, donc `stale` passe à `true`
+# le 2026-11-10. Les 2 785 lignes qui portent ce `min` sont dans 46 places et
+# **TOUTES** portent `upstream_confirmed_at IS NULL` : l'amont ne les publie
+# plus. Sur les seules lignes confirmées, le `min` serait au 2026-10-06, soit
+# 34 jours. Crier « JEU PÉRIMÉ » chaque jour sur un retard qu'aucun refresh ne
+# répare est l'alerte que la doctrine de `health.py` nomme elle-même comme
+# destructrice : « une alerte qu'on apprend à ignorer détruit celle qui marche ».
+# ---------------------------------------------------------------------------
+
+
+def _universe_stale(*, over: int, withdrawn_over: int) -> dict[str, Any]:
+    """`universe` périmé, avec le poids des lignes au-delà du seuil et la part
+    de ces lignes que l'amont ne publie plus."""
+    entry = _entry(stale=True, age=100, cap=100)
+    entry["slices"] = {
+        "provenance": "financedatabase",
+        "rows_total": 128297,
+        "oldest": {"snapshot_date": "2026-08-02", "age_days": 100, "rows": 2785},
+        "newest": {"snapshot_date": "2026-11-08", "age_days": 1, "rows": 86081},
+        "rows_over_threshold": over,
+    }
+    entry["withdrawn_slices"] = {
+        "subset_of": "slices",
+        "rows": 6697,
+        "rows_over_threshold": withdrawn_over,
+        "rows_never_confirmed": 5596,
+        "oldest_confirmed_snapshot_date": "2026-10-06",
+        "oldest_confirmed_lag_days": 33,
+        "reference_age_days": 1,
+        "max_age_days": 100,
+        "unavailable_reason": None,
+    }
+    return entry
+
+
+def test_a_min_held_by_WITHDRAWN_rows_is_not_a_late_refresh():
+    """L'état de production attendu le 2026-11-10 : les 2 785 lignes au-delà du
+    seuil sont exactement celles que l'amont ne publie plus."""
+    import scripts.check_schedules as watchdog
+
+    payload = {"universe": _universe_stale(over=2785, withdrawn_over=2785)}
+    alerts, undecided, healthy, arriere = watchdog._verdict(payload)
+    assert alerts == [] and undecided == [] and healthy == []
+    assert len(arriere) == 1
+    ligne = arriere[0]
+    assert "ARRIÉRÉ AMONT" in ligne
+    # Les deux nombres qui fondent le verdict sont DANS la ligne : le poids des
+    # lignes retirées, et l'âge de la plus vieille ligne encore publiée.
+    assert "2785" in ligne and "34" in ligne
+    # **Le service ne rougit pas** : un code non nul chaque jour sur un état
+    # que nul refresh n'éteint est l'alarme que la doctrine proscrit. La ligne
+    # sort quand même, en WARNING, et `/health` sert toujours `stale: true`.
+    assert _run_watchdog(payload) == 0
+
+
+def test_a_REAL_refresh_delay_still_cries_even_with_withdrawn_rows():
+    """Le garde-fou qui empêche cette branche de tout avaler : dès qu'UNE ligne
+    au-delà du seuil est encore publiée en amont, un refresh la répare, donc
+    l'alerte reste."""
+    payload = {"universe": _universe_stale(over=2786, withdrawn_over=2785)}
+    assert _run_watchdog(payload) == 1
+
+    import scripts.check_schedules as watchdog
+
+    alerts, _, _, arriere = watchdog._verdict(payload)
+    assert arriere == [] and len(alerts) == 1
+    assert "JEU PÉRIMÉ" in alerts[0]
+
+
+def test_a_dataset_without_slices_is_judged_exactly_as_before():
+    """Neuf jeux sur dix ne servent aucun bloc de tranches : leur verdict ne
+    doit pas bouger d'un mot."""
+    import scripts.check_schedules as watchdog
+
+    payload = {"exclusions": _entry(stale=True, age=11, cap=10)}
+    alerts, undecided, healthy, arriere = watchdog._verdict(payload)
+    assert arriere == [] and len(alerts) == 1
+    assert "JEU PÉRIMÉ" in alerts[0]
+    assert _run_watchdog(payload) == 1
+
+
+def test_a_missed_run_wins_over_the_upstream_backlog():
+    """Un cron mort se répare, un arriéré amont non : le signal réparable passe
+    devant, sinon il serait masqué par un état perpétuel."""
+    import scripts.check_schedules as watchdog
+
+    entry = _universe_stale(over=2785, withdrawn_over=2785)
+    entry["schedule"]["expected_run_observed"] = False
+    alerts, _, _, arriere = watchdog._verdict({"universe": entry})
+    assert arriere == [] and len(alerts) == 1
+    assert "PASSAGE MANQUÉ" in alerts[0]
+
+
+def test_the_backlog_stays_QUIET_only_while_the_published_rows_are_FRESH():
+    """Le garde-fou : le jour où l'ingestion s'arrête, les lignes encore
+    publiées vieillissent à leur tour et le verdict redevient une alerte. Sans
+    lui, un jeu réellement mort passerait pour un arriéré, muet."""
+    import scripts.check_schedules as watchdog
+
+    entry = _universe_stale(over=2785, withdrawn_over=2785)
+    # La plus vieille ligne encore publiée dépasse le seuil : 101 + 1 > 100.
+    entry["withdrawn_slices"]["oldest_confirmed_lag_days"] = 101
+    alerts, _, _, arriere = watchdog._verdict({"universe": entry})
+    assert arriere == [] and len(alerts) == 1
+    assert "JEU PÉRIMÉ" in alerts[0]
+    assert _run_watchdog({"universe": entry}) == 1

@@ -479,3 +479,57 @@ geste **délibéré** au lieu d'un accident.
 - **Les 128 lignes `b3_listed` n'auront jamais de confirmation amont** tant que
   FinanceDatabase ne les porte pas. Elles sont hors du périmètre du bloc, par
   filtre, et leur ligne de `freshness` les date avec son propre seuil.
+
+---
+
+## 9. Le rouge annoncé est arrivé, et il ne rougit pas le surveillant
+
+Le §4.1 refusait de relever `max_age_days` et assumait le rouge à venir : « ce
+bloc ne supprime donc pas le rouge à venir : il le rend VRAI, EXPLIQUÉ et
+ACTIONNABLE ». Il est arrivé. Mesuré le **2026-11-09**
+(`docs/phase0/universe-min-tranche-retiree.md`, rejouable par
+`python -m scripts.measure_universe_min_tranche`) :
+
+| | |
+|---|---|
+| tranche entretenue la plus vieille | **2026-08-02**, 99 jours, **2 785 lignes**, 46 places |
+| dont jamais confirmées par une ingestion | **2 785 sur 2 785** |
+| lignes jamais confirmées, toutes tranches | **4 225** sur 3 tranches (2026-08-02, 08-07, 09-13) |
+| `min` sur les seules lignes confirmées | **2026-10-06**, soit **34 jours** (121 600 lignes) |
+| `stale: true` à partir de | **2026-11-11** — `stale` est `age > seuil`, donc 101 j, pas 100 |
+
+**La file d'attente annonçait le 2026-11-10 : c'est un jour trop tôt**, la
+comparaison étant stricte (`app/routes/health.py`, `"stale": age > threshold`).
+
+### Ce que la mesure change, et ce qu'elle ne change pas
+
+Elle ne change **rien** au §4.1 : le seuil reste à 100, les lignes retirées
+restent dans le `min`, et `/health` continue de servir `stale: true` dès le
+2026-11-11. L'arbitrage de fond — cesser ou non de servir ces 4 225 lignes —
+reste ouvert, et c'est un choix de périmètre produit : le screener part
+d'`universe`, et une absence en amont n'est pas une disparition (§3).
+
+Ce qu'elle change est **le verdict du lecteur**. `scripts/check_schedules.py`
+distingue désormais trois états au lieu de deux, et le troisième — `ARRIÉRÉ
+AMONT` — sort en **code 0** : les lignes au-delà du seuil sont toutes des lignes
+que l'amont ne publie plus, donc aucun rafraîchissement ne les rajeunit, donc un
+service cron au rouge chaque jour n'apprendrait qu'une chose, à ignorer le
+surveillant. C'est le raisonnement du §4.1 appliqué à son consommateur, et non
+une exception de commodité : l'état reste servi, compté, et nommé en WARNING.
+
+**Deux garde-fous le tiennent, tous deux testés** :
+
+1. **une seule ligne encore publiée au-delà du seuil et l'alerte reste.** Le
+   critère compare `slices.rows_over_threshold` à
+   `withdrawn_slices.rows_over_threshold` — deux champs déjà servis, aucun
+   recalcul.
+2. **la plus vieille ligne encore publiée doit être SOUS le seuil.** Le jour où
+   l'ingestion s'arrête, les lignes confirmées vieillissent à leur tour, la
+   condition tombe, et le verdict redevient `JEU PÉRIMÉ`. Sans ce second
+   garde-fou, un `universe` réellement mort serait devenu muet.
+
+Vérifié sur le payload de production, pas seulement par les tests : au seuil
+réel de 100 le surveillant imprime `universe | ok | âge 99 j < seuil 100 j` ;
+au seuil abaissé à 90, il imprime `universe | ARRIÉRÉ AMONT | 3048 ligne(s)
+au-delà du seuil, toutes retirées de l'amont | la plus vieille ligne encore
+publiée a 34 j < seuil 90 j`.

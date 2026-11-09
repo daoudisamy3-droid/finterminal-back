@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 17 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 27 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -51,7 +51,8 @@
         { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "regle vraie par coincidence : le temoin global (2026-09-19) et les dates de declaration (2026-09-18 au plus tot) sont a un jour l'un de l'autre. Ajouter declared_on au Job et le lire dans la regle. NE CHANGE AUCUN VERDICT aujourd'hui : protege le prochain cron cree. Priorite basse" },
     { "ref": "D4-b", "type": "dette", "titre": "le temoin de journalisation est global", "etat": "OUVERTE", "pr": "—", "note": "latent : mesure du 2026-11-09, un temoin par jeu changerait ZERO verdict sur neuf jeux, et seul il rendrait muet le cas de D4-a. A faire apres D4-a" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "EN COURS", "pr": "—", "note": "artefact republie en version 55 le 2026-11-09 : statuts des lots 2 a 9, regle de merge levee, compteurs d'outils (90) et de tests (4 182). Reste a rederiver les trois listes de docs/arborescence-sources.md et la liste LIVRE de la page" },
-    { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" }
+    { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" },
+    { "ref": "D7", "type": "dette", "titre": "le verrou redeployait onze services cron", "etat": "LIVRÉ", "pr": "—", "note": "mesure commit par commit : 13 commits sur main = 13 deploiements aux memes minutes, 10 pushes de branches de travail = 0. Le verrou vit desormais sur la branche verrou-agent, par la plomberie git : douze redeploiements par nuit supprimes" }
   ],
   "journal": [
     { "date": "2026-11-09", "etape": "Dette D7 — le verrou quitte main", "resultat": "La mesure que la dette demandait est faite, et commit par commit : les 13 commits pousses sur main ce soir ont produit 13 deploiements du service cron aux memes minutes, et les 10 pushes de branches de travail en ont produit ZERO. Le verrou vit donc sur la branche verrou-agent, pose et retire par la plomberie git sans toucher main, l'arbre de travail ni l'index. Douze redeploiements par nuit supprimes.", "suite": "10a-2 (servir l'axe stress) ou D4-a" },

@@ -287,7 +287,11 @@ def compute_order_ticket(
     schedule = _published_schedule(
         orders,
         amount_eur,
-        month or (dates[-1][:7] if dates else "—"),
+        # `str(...)` et non une coupe directe : `transactions.date` arrive de la
+        # base en `datetime.date`, qui ne se tranche pas. La route passe
+        # toujours `month`, donc ce défaut n'aurait cassé qu'un appelant futur —
+        # et seulement celui qui ne le passe pas.
+        month or (str(dates[-1])[:7] if dates else "—"),
         exchange,
         account_currency,
         order_currency,

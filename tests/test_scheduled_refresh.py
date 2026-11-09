@@ -722,7 +722,18 @@ def test_a_run_AFTER_the_expected_hour_is_observed():
     payload = _freshness_with_runs(
         [
             _run_row(now - timedelta(days=40)),
-            _run_row(now - timedelta(minutes=5), outcome="failed"),
+            # `now` et PAS `now - 5 min`, et c'est une correction mesurée, pas un
+            # détail de style : `discovery_market` porte le cron `0 23 * * 1-5`,
+            # donc entre 23:00 et 23:05 UTC un jour ouvré, une ligne datée de
+            # cinq minutes plus tôt tombe AVANT l'heure attendue et le verdict
+            # juste devient `false`. La suite était alors rouge **cinq minutes
+            # par soir**, sans qu'aucune ligne de code ait bougé — constaté sur
+            # la CI du 2026-11-09 à 23:08 UTC, verte vingt minutes plus tôt sur
+            # le même commit. Une ligne datée de `now` est postérieure à l'heure
+            # attendue **par construction**, puisque celle-ci est la dernière
+            # occurrence passée : le test dit la même chose et ne dépend plus de
+            # la minute à laquelle il tourne.
+            _run_row(now, outcome="failed"),
         ]
     )
     schedule = payload["discovery_metrics_market"]["schedule"]

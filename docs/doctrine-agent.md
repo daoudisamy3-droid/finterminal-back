@@ -152,6 +152,47 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
 - **Un test épinglé qui casse est une décision à prendre, pas un compteur à
   mettre à jour.** Le mettre à jour sans écrire pourquoi, c'est supprimer la
   garde qu'il portait.
+- **Ne pas fusionner dans les dix minutes qui PRÉCÈDENT une minute de cron.**
+  Une fusion est un commit sur `main`, donc un redéploiement des onze services.
+  Mesuré le 2026-11-09 : `#201` fusionnée à 21:24:53, passage de
+  `b3_market_cap` attendu à 21:30:00, **manqué** — alors que `#206` fusionnée à
+  22:00:51 n'a **pas** empêché le passage de 22:00:00. Le défaut n'apparaît que
+  quand le redéploiement commence AVANT le déclenchement. Les minutes se lisent
+  dans `/health`, par jeu, jamais de mémoire (21:30, 22:00, 23:00, 23:30 UTC en
+  semaine au 2026-11-09). **Et pas pendant un job non plus** : `discovery_market`
+  tourne 7 min 34 s, donc « juste après l'heure pleine » n'est pas « le travail
+  est fait » — les durées sont dans `/health`, chaque `last_run` portant son
+  `started_at` et son `finished_at`. Fenêtre sûre : **après la fin du dernier job
+  lancé, et au moins dix minutes avant le suivant.** Décaler de quelques minutes
+  ne coûte rien ; le dire dans le journal. `docs/phase0/fusion-vs-cron.md`.
+- **Une source tierce « hors réseau » ne l'est pas forcément : regarder le
+  DISQUE.** Mesuré sur le barème XTB du lot 8c. `www.xtb.com` sort en
+  `CONNECT 403` depuis le cloud **et** depuis le poste, et le lecteur web rend
+  « flux `FlateDecode`, je ne peux pas lire » sur le PDF. Mais le fichier
+  téléchargé était là, et **`pypdf` est dans le venv du dépôt** : douze pages
+  lisibles en une commande,
+  `PdfReader(chemin).pages[i].extract_text()`. Un lecteur web qui refuse un PDF
+  ne dit rien de la lisibilité du fichier, et un lot « bloqué sur le réseau »
+  mérite cette vérification avant d'être reporté d'un réveil.
+- **Un chiffre de source tierce se cite avec sa PAGE, et le document se dépose
+  dans `docs/sources/`** — URL, empreinte SHA-256, date du téléchargement, la
+  date que le document se donne LUI-MÊME (celle de son fichier est différente),
+  et la transcription des seuls passages utilisés. Jamais un résumé de moteur de
+  recherche : sur ce même barème, un résumé annonçait « 0,20 % au-dessus de
+  100 k€ » — vrai comme taux, **faux pour ce compte**, dont le palier est 0 %. Et
+  c'est le « par ailleurs » du document qui a débloqué le lot.
+- **`docs/etat-chantiers.json` ne s'édite ni à la main ni à l'expression
+  régulière** : `python -m scripts.format_etat_chantiers` dérive ses compteurs du
+  tableau, rend la forme du dépôt, et **refuse** de reformater un fichier dont
+  une ligne est égarée ; `--check` le passe en CI. Les trois défauts qu'il ferme
+  sont survenus le 2026-11-09 **sans casser le fichier** : un compteur écrit à la
+  main et faux, un `json.dumps` nu qui gonfle un diff de trois lignes à cinq
+  cents, et une dette rangée dans le tableau `journal` — donc comptée **nulle
+  part**, ni ouverte ni livrée.
+- **Pas d'accent ni de flèche sur la sortie standard d'un script.** La console du
+  poste est en cp1252 : `sys.stdout.write("… → …")` lève
+  `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se
+  lit comme un échec. Le contenu des fichiers reste en UTF-8, lui.
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

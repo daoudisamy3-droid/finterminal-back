@@ -32,4 +32,17 @@ Chaque document déposé est accompagné d'un `.md` de même nom qui porte :
 
 | fichier | source | sert |
 |---|---|---|
-| `xtb-table-frais-commissions-2026-05-29.pdf` | XTB, barème officiel | lot 8c, le coût complet d'un ordre (`docs/sources/xtb-table-frais-commissions-2026-05-29.md`) |
+| `xtb-table-frais-commissions-2026-05-29.pdf` | XTB, barème officiel du 29/05/2026 | lot 8c, le coût complet d'un ordre (`xtb-table-frais-commissions-2026-05-29.md`) |
+| `msci-islamic-index-series-methodology-2016-05.pdf` | MSCI, méthodologie des indices islamiques, **mai 2016** | lot 3, le filtre sectoriel charia (`msci-islamic-index-series-methodology-2016-05.md`) — **matériau de Phase 0 seulement, son actualité n'est pas établie** |
+
+## Ce qui manque encore, et pourquoi
+
+`spglobal.com` répond **403** à `curl` comme au lecteur web, depuis le poste
+comme depuis la session cloud (mesuré les 2026-11-09 à 04:10 et à 22:38 UTC).
+La méthodologie S&P Shariah / Dow Jones Islamic Market — la seconde moitié du
+lot 3 — n'est donc pas ici. Des copies de 2014 traînent sur des hôtes tiers :
+elles ne seront **pas** déposées, parce qu'une copie périmée sur un hôte tiers
+n'est pas une méthodologie publiée. Le déblocage tient en une manipulation de
+navigateur, côté Daoudi : ouvrir
+`https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-shariah-indices-detail.pdf`,
+l'enregistrer ici, et la transcription suit.

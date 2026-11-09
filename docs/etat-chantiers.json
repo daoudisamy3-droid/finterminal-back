@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 17 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 27 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [

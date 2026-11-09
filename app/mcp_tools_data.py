@@ -479,6 +479,7 @@ def register(server: FastMCP) -> None:
         amount_eur: float | None = None,
         exchange: str | None = None,
         session_date: str | None = None,
+        symbol: str | None = None,
     ) -> dict[str, Any]:
         """Fiche d'ordre : le frais d'ordre OBSERVÉ, et à partir de quel montant il passe sous 1 %.
 
@@ -519,6 +520,25 @@ def register(server: FastMCP) -> None:
         `session: null` avec `unavailable_reason: "outside_calendar_bounds"`,
         jamais « fermé ». Sans `exchange` : `session.session: null`,
         `unavailable_reason: "no_exchange"`.
+
+        L'ÉCART ESTIMÉ (`spread`), avec `symbol` : l'écart acheteur-vendeur du
+        titre, ESTIMÉ par l'estimateur EDGE sur les **252 dernières séances**,
+        jamais coté — aucune source du dépôt ne sert de bid ni d'ask. Toujours
+        lire `simulation_band` à côté du nombre : à 0,50 % la bande p10-p90 de
+        l'estimateur fait ±19 % du nombre, à 1,00 % ±10 %.
+
+        **Aucune séance n'est écartée**, pas même celle d'un saut : EDGE ne lit
+        que des relations entre séances consécutives, donc retirer une séance
+        fabriquerait un écart de nuit (mesuré : un titre passe de 0,14 % à
+        1,01 % selon le seuil de saut choisi). Le saut est NOMMÉ à la place, par
+        `max_abs_daily_return`, le pire rendement quotidien de la fenêtre.
+
+        `spread_estimate` est `null` avec sa raison dans quatre cas :
+        `insufficient_sessions` (moins de 63 séances), `below_measurement_floor`
+        (sous 0,20 %, où l'estimation ne se distingue plus de son biais),
+        `estimator_undefined` et `source_unavailable` (série muette).
+        **AUCUN verdict de liquidité** n'est servi : ni « étroit », ni « large ».
+        L'écart n'entre pas dans `limit_exceeded`, qui porte sur le frais.
         """
         params = {
             k: v
@@ -526,6 +546,7 @@ def register(server: FastMCP) -> None:
                 ("amount_eur", amount_eur),
                 ("exchange", exchange),
                 ("session_date", session_date),
+                ("symbol", symbol),
             )
             if v is not None
         }

@@ -553,6 +553,53 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/order-ticket", params=params or None)
 
     @server.tool()
+    async def portfolio_sizing(amount: float | None = None) -> dict[str, Any]:
+        """Taille selon la volatilité : poids cibles 1/σ, plafonds, montant plancher.
+
+        ARITHMÉTIQUE, JAMAIS UN CONSEIL. Aucun optimiseur moyenne-variance,
+        aucune corrélation : le poids d'une ligne ne dépend que de SA
+        volatilité et des deux plafonds — 20 % par SOUS-JACENT, 40 % par
+        secteur. Aucun verdict, aucun classement de lignes.
+
+        LES σ VIENNENT DE `portfolio_risk`, par le même appel : il n'existe pas
+        de second calcul de volatilité. Ce sont les σ PROPRES à chaque ligne,
+        pas ceux des séances intersectées — la fenêtre commune est fixée par la
+        ligne la plus courte (466 séances contre 1 254), et un σ qui dépend des
+        autres lignes déplacerait la cible de toutes dès qu'on en ajoute une.
+        `sizing.sigma_source` le nomme. Ces σ ne sont donc PAS ceux de
+        `risk_contribution`, qui porte sur la fenêtre intersectée : les deux
+        s'écartent jusqu'à 12,07 points annualisés et ne se réconcilient pas.
+
+        LES PLAFONDS SE LISENT PAR SOUS-JACENT, et le secteur aussi. Mesuré :
+        lus par ligne, deux lignes du même titre laissent une seule société
+        atteindre 32,68 % et son secteur 47,97 %, sans que rien ne le signale.
+        Une ligne dont le secteur est inconnu n'entre dans AUCUN plafond de
+        secteur, et son poids est compté dans `uncapped_sector_weight`.
+
+        LIRE `binding` AVANT LES POIDS. Sur le portefeuille réel, cinq
+        sous-jacents et un plafond de 20 % font 100 % : les plafonds déterminent
+        toute l'allocation, et la ligne la PLUS volatile (72,55 %) est poussée
+        de 10,28 % à son plafond parce que le résidu n'a qu'une destination. Ce
+        n'est pas ce que le 1/σ voulait, c'est de l'arithmétique — et le payload
+        le dit plutôt que de le corriger.
+
+        `amount` (facultatif) ajoute le panier en actions ENTIÈRES, **en USD**,
+        aux clôtures de l'`as_of` du bloc risque : la même valorisation que les
+        σ, jamais un mélange avec les prix de marché de `portfolio_summary`.
+        Lire `min_amount` : le montant en dessous duquel la cible n'est pas
+        exprimable (mesuré à 742 € sur le portefeuille réel, contre 87 € au plus
+        gros ordre jamais passé), et `zero_share_lines`, les lignes qui
+        recevraient zéro action. Un panier qui laisse une ligne à zéro ne réalise
+        pas la cible.
+
+        Une ligne sans σ est REFUSÉE avec sa raison (`lines_refused`), jamais
+        pondérée à zéro ; une ligne sans prix est nommée et jamais comptée comme
+        achetée.
+        """
+        params = {"amount": amount} if amount is not None else None
+        return await relay_get("/api/v1/portfolio/sizing", params=params)
+
+    @server.tool()
     async def portfolio_fx_eurusd() -> dict[str, Any]:
         """Taux EUR/USD courant utilisé pour la valorisation (spot yfinance)."""
         return await relay_get("/api/v1/portfolio/fx/eurusd")

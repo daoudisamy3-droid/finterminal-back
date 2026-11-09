@@ -2,14 +2,14 @@
 
 ## 2026-11-09 (13h Paris, réveil hors fenêtre) — lot 8b-1, frais observé et équilibre (`feat/lot8b-fiche-ordre`)
 
-- PR `#193`, partie de `#192` qu'elle contient (donc de `#191` à `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (CI verte) retentée : **refusée** (« Merge Without Review »).
-- Une CI `pull_request` a démarré sur `#187` à 12:37:19Z sans nouveau commit et sans verrou sur `main`. Cause non identifiée. Aucun autre réveil n'a écrit ensuite.
+- PR `#193`, partie de la branche de `#192`. PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (CI verte) retentée : **refusée** (« Merge Without Review »).
+- La CI `pull_request` lancée sur `#187` à 12:37:19Z venait de cette autre session, qui préparait les fusions. Ce n'était pas un réveil concurrent.
 - D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 12:41Z. Étape prise : **lot 8b**, découpé en 8b-1 (frais), 8b-2 (séance) et 8b-3 (EDGE). Seul 8b-1 est fait.
 - Livré : `GET /portfolio/order-ticket` et l'outil MCP `portfolio_order_ticket` (88 → 89 outils, huit assertions dans sept fichiers). Frais observé **0,9971 €**, **équilibre à 99,71 €**. `limit_exceeded` vaut `true` ou `null`, jamais `false`.
 - Trouvé en relisant : l'équilibre de la Phase 0 (99,70 €) venait d'un arrondi des frais avant la médiane. Corrigé dans la Phase 0.
 - Suite : 3 945 tests verts sous 3.13, en venv isolé. Payload relu de bout en bout par `relay_get`.
-- **Daoudi a fusionné `#187` (12:44Z) et `#188` (12:50Z) pendant le réveil, puis `#190` et `#191`.** Le squash de `#188` a supprimé le verrou de `main`. `main` a ensuite été fusionnée dans cette branche, avec un conflit d'état levé du côté de la branche. 5a, 5b et 6a passent `LIVRÉ`.
-- Prochain réveil (lundi 23:00 UTC) : retenter `#192`, puis partir de `feat/lot8b-fiche-ordre`. **D1** si `universe.stale: true` (attendu le 2026-11-10), sinon **lot 8b-2**.
+- **Pendant le réveil, une autre session a fusionné `#187` (12:44Z), `#188` (12:50Z), `#190`, `#191` puis `#192` (13:12Z) sur GO de Daoudi.** Le squash de `#188` a supprimé mon verrou de `main` ; cette session l'a rétabli à 13:12Z, et je l'ai retiré en fin de réveil. `main` a ensuite été fusionnée dans cette branche, avec un conflit d'état levé du côté de la branche. 5a, 5b, 6a et 8a passent `LIVRÉ`.
+- Prochain réveil (lundi 23:00 UTC) : retenter `#193` ; si elle est fusionnée, partir de `main`, sinon de `feat/lot8b-fiche-ordre`. **D1** si `universe.stale: true` (attendu le 2026-11-10), sinon **lot 8b-2**.
 
 ## 2026-11-09 (05h Paris) — lot 8a, Phase 0 de la fiche d'ordre (`feat/lot8-fiche-ordre`)
 
@@ -19,7 +19,8 @@
 - La conversion euro-dollar n'est dans aucun champ. Les jambes de trésorerie se lisent à −68 % et −45 % : ce sont des virements de saisie, pas des conversions. Verdict : **illisible**.
 - EDGE porté (MIT), jugé par simulation parce que lancer le code téléchargé est refusé : juste de 0,5 à 2 %, mais pas en dessous sur un mois. AIXA.DE 0,96 %, TTAN 3,01 %. Aucun bid/ask servi pour recouper. `exchange_calendars` : +4 paquets, rien de déplacé.
 - **8c BLOQUÉ** : `www.xtb.com` hors réseau. Deux pièges neufs dans la doctrine (code téléchargé, API de prod injoignable).
-- Prochain réveil (lundi 23:00 UTC) : retenter `#187`, puis partir de `feat/lot8-fiche-ordre`. **D1** si `universe.stale: true`, sinon **lot 8b**.
+- Sur GO écrit de Daoudi : `#187`, `#188`, `#190`, `#191` puis `#192` fusionnées en squash dans l'ordre. Avant chaque fusion, `main` a été fusionnée dans la branche ; les conflits ne portaient que sur les fichiers d'état et ont été résolus du côté de la branche. CI verte à chaque fois. `#181` (doublon) reste à fermer.
+- Prochain réveil (lundi 23:00 UTC) : partir de `main`. **D1** si `universe.stale: true`, sinon **lot 8b**.
 
 ## 2026-11-09 (04h Paris) — lot 7a, Phase 0 des initiés hors US (`feat/lot7-inities-hors-us`)
 

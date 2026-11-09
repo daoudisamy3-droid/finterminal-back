@@ -37,7 +37,7 @@ net_cash_flow`, écart max 0,0078 USD). Aucun n'est écarté.
 | frais total | **13,99 €** pour 568,38 € échangés, soit **2,46 %** du volume |
 | frais / montant, ordres payés | min **1,17 %**, médiane **3,61 %**, max **3 830 %** |
 | ordres payés au-dessus de 1 % | **14 sur 14** |
-| montant au-dessus duquel 1 € passe sous 1 % | **99,70 €** — aucun ordre du compte n'a dépassé 87 € |
+| montant au-dessus duquel 1 € passe sous 1 % | **99,70 €** — aucun ordre du compte n'a dépassé 87 € ; **99,71 €** sur les frais exacts (corrigé au lot 8b-1 : le script arrondit chaque frais à quatre décimales avant la médiane, 0,99705 au lieu de 0,997063) |
 
 Le maximum est l'ordre `#22` : la vente de 0,007 VOXR pour 0,03 € de titres,
 qui a payé 0,995 € de frais pour solder un reliquat.

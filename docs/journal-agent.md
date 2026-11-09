@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 (13h Paris, réveil hors fenêtre) — lot 8b-1, frais observé et équilibre (`feat/lot8b-fiche-ordre`)
+
+- PR `#193`, partie de `#192` qu'elle contient (donc de `#191` à `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (CI verte) retentée : **refusée** (« Merge Without Review »).
+- Une CI `pull_request` a démarré sur `#187` à 12:37:19Z sans nouveau commit et sans verrou sur `main`. Cause non identifiée. Aucun autre réveil n'a écrit ensuite.
+- D1 pas encore due : `universe` à 99 j sur 100, `stale: false` à 12:41Z. Étape prise : **lot 8b**, découpé en 8b-1 (frais), 8b-2 (séance) et 8b-3 (EDGE). Seul 8b-1 est fait.
+- Livré : `GET /portfolio/order-ticket` et l'outil MCP `portfolio_order_ticket` (88 → 89 outils, huit assertions dans sept fichiers). Frais observé **0,9971 €**, **équilibre à 99,71 €**. `limit_exceeded` vaut `true` ou `null`, jamais `false`.
+- Trouvé en relisant : l'équilibre de la Phase 0 (99,70 €) venait d'un arrondi des frais avant la médiane. Corrigé dans la Phase 0.
+- Suite : 3 945 tests verts sous 3.13, en venv isolé. Payload relu de bout en bout par `relay_get`.
+- Prochain réveil (lundi 23:00 UTC) : retenter `#187`, puis partir de `feat/lot8b-fiche-ordre`. **D1** si `universe.stale: true` (attendu le 2026-11-10), sinon **lot 8b-2**.
+
 ## 2026-11-09 (05h Paris) — lot 8a, Phase 0 de la fiche d'ordre (`feat/lot8-fiche-ordre`)
 
 - PR `#192`, partie de `#191` qu'elle contient (donc de `#190`, `#188` et `#187`). PAUSE absent, verrou libre puis posé, page `AU REPOS`. Ticket `#189` sans réponse. Fusion de `#187` (verte) retentée : **refusée** (« Merge Without Review »).

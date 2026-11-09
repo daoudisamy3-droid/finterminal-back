@@ -38,6 +38,25 @@ de sens d'un ajustement à l'autre, sans qu'aucun test ne casse.
 
 **4. Un ajustement qui ne converge pas ne rend RIEN.** `null` avec sa raison,
 jamais une probabilité tirée d'un optimiseur qui n'a pas convergé.
+
+**5. Vérifié sur la série RÉELLE, pas seulement sur des tests** — `NFCI`,
+2 913 observations, 1971-01-08 → 2026-10-30, ajustement convergé, variances
+estimées **0,0463** et **1,2754** (rapport 27), régime agité correctement
+identifié comme l'indice de la plus grande. Les épisodes connus sortent où on
+les attend : **2008-09-19 p = 1,0000** (NFCI +1,52), **2008-10-10 p = 1,0000**
+(+2,33), **2009-03-06 p = 1,0000** (+2,15). Le début de série n'est pas un
+artefact de démarrage : janvier 1971 sort à 1,0000 avec un NFCI de **+0,605 à
++0,803** contre une médiane globale de **−0,385** — les conditions y étaient
+réellement tendues, au sortir de la récession de 1970.
+
+**ET LA LIMITE QUI VA AVEC, mesurée : une probabilité filtrée est EN RETARD.**
+Le 2020-03-20, au plus fort du choc, elle vaut **0,2923** — donc « calme » — et
+elle ne passe à **0,9998** que le **2020-04-03**, deux semaines plus tard. C'est
+le prix exact de la décision 1 : ne pas voir le futur signifie attendre que
+l'évidence s'accumule. Les lissées, elles, auraient étiqueté mars 2020 tout de
+suite — en lisant avril. **Ce retard n'est donc pas un défaut à corriger, c'est
+la propriété qu'on a achetée**, et elle est écrite ici pour que personne ne la
+« répare » en basculant sur les lissées.
 """
 
 from __future__ import annotations

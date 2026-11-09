@@ -147,7 +147,10 @@ def test_route_sert_la_fiche_et_refuse_un_montant_nul():
     ok = client.get("/api/v1/portfolio/order-ticket", params={"amount_eur": 50})
     assert ok.status_code == 200
     body = ok.json()
-    assert body["shape_version"] == 2
+    # v3 au lot 8b-3 : l'écart estimé entre dans la forme, sous `spread`.
+    assert body["shape_version"] == 3
+    # Sans `symbol`, aucun écart n'est demandé : `null`, pas un bloc vide.
+    assert body["spread"] is None
     assert body["session"] == {"exchange": None, "date": body["session"]["date"],
                                "session": None, "unavailable_reason": "no_exchange"}
     assert body["limit_exceeded"] is True
@@ -197,3 +200,92 @@ def test_l_outil_mcp_ne_transmet_que_les_parametres_donnes(monkeypatch):
         ("/api/v1/portfolio/order-ticket", None),
         ("/api/v1/portfolio/order-ticket", {"exchange": "XETR", "session_date": "2026-12-24"}),
     ]
+
+
+# ---------------------------------------------------------------------------
+# Lot 8b-3 — l'écart estimé sur la fiche
+# ---------------------------------------------------------------------------
+
+
+class _YfSeries:
+    """Une série OHLC quotidienne non ajustée, comme `get_history` la rend."""
+
+    def __init__(self, rows, boom=False):
+        self._rows = rows
+        self._boom = boom
+        self.calls = []
+
+    async def get_history(self, symbol, period="max", interval="1d", *, auto_adjust=True):
+        self.calls.append({"symbol": symbol, "period": period, "auto_adjust": auto_adjust})
+        if self._boom:
+            raise RuntimeError("série muette")
+        return self._rows
+
+
+def _simulated(days: int, spread: float = 0.01) -> list[dict]:
+    import numpy as np
+
+    rng = np.random.default_rng(20261109)
+    ticks = 390
+    steps = rng.normal(0.0, 0.02 / np.sqrt(ticks), size=days * ticks)
+    p = np.cumsum(steps)
+    side = rng.choice([-1.0, 1.0], size=p.size)
+    obs = np.exp(p + side * spread / 2.0).reshape(days, ticks)
+    return [
+        {
+            "Date": f"2026-01-{i % 28 + 1:02d}",
+            "Open": float(obs[i, 0]),
+            "High": float(obs[i].max()),
+            "Low": float(obs[i].min()),
+            "Close": float(obs[i, -1]),
+        }
+        for i in range(days)
+    ]
+
+
+def _client_with_series(series) -> TestClient:
+    client = _route_client()
+    client.app.state.yfinance = series
+    return client
+
+
+def test_la_fiche_sert_lecart_estime_quand_un_titre_est_demande():
+    series = _YfSeries(_simulated(300))
+    body = _client_with_series(series).get(
+        "/api/v1/portfolio/order-ticket", params={"symbol": "AIXA"}
+    ).json()
+    spread = body["spread"]
+    assert spread["unavailable_reason"] is None
+    assert spread["sessions"] == 252 and spread["sessions_dropped"] == 0
+    assert spread["spread_estimate"] is not None
+    assert spread["simulation_band"]["true_spread"] == 0.010
+    # Le ticker du portefeuille est RÉSOLU en symbole de cotation, et la série
+    # est demandée NON AJUSTÉE : les deux sont des décisions, donc des tests.
+    assert series.calls == [{"symbol": "AIXA.DE", "period": "2y", "auto_adjust": False}]
+    assert spread["symbol"] == "AIXA" and spread["quote_symbol"] == "AIXA.DE"
+
+
+def test_lecart_nentre_PAS_dans_le_verdict_de_frais():
+    """Le seuil de la cellule porte sur le FRAIS. Y ajouter une estimation à
+    bande de ±19 % ferait franchir le seuil au gré du bruit."""
+    sans = _route_client().get(
+        "/api/v1/portfolio/order-ticket", params={"amount_eur": 500}
+    ).json()
+    avec = _client_with_series(_YfSeries(_simulated(300))).get(
+        "/api/v1/portfolio/order-ticket", params={"amount_eur": 500, "symbol": "AIXA"}
+    ).json()
+    assert avec["spread"]["spread_estimate"] is not None
+    for champ in ("limit_exceeded", "limit_verdict_reason", "order_fee_ratio_if_paid",
+                  "cost_scope", "missing_components"):
+        assert avec[champ] == sans[champ]
+
+
+def test_une_serie_muette_ne_tue_pas_la_fiche():
+    """`VOXR.DE` lève chez yfinance — mesuré deux fois, lot 7a et lot 8b-3. La
+    fiche doit rester servie, avec la raison nommée."""
+    body = _client_with_series(_YfSeries([], boom=True)).get(
+        "/api/v1/portfolio/order-ticket", params={"symbol": "VOXR"}
+    ).json()
+    assert body["order_fee"]["orders_reconciled"] == 19
+    assert body["spread"]["spread_estimate"] is None
+    assert body["spread"]["unavailable_reason"] == "source_unavailable"

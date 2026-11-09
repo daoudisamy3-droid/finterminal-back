@@ -34,6 +34,8 @@ from app.services.portfolio_dca import compute_dca
 from app.services.portfolio_engine import compute_positions
 from app.services.market_session import SUPPORTED_EXCHANGES, compute_session
 from app.services.order_ticket import compute_order_ticket
+from app.services.spread_edge import estimate_spread
+from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.portfolio_import import import_from_excel
 from app.services.portfolio_service import PortfolioService, load_split_map
 from app.services.portfolio_stress import PortfolioStressService
@@ -814,9 +816,11 @@ async def get_dca(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
 
 @router.get("/order-ticket")
 async def get_order_ticket(
+    request: Request,
     amount_eur: float | None = Query(None, gt=0),
     exchange: str | None = Query(None, description="code MIC : " + ", ".join(SUPPORTED_EXCHANGES)),
     session_date: date | None = Query(None),
+    symbol: str | None = Query(None, description="ticker du portefeuille, pour l'écart estimé"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Fiche d'ordre : frais d'ordre OBSERVÉ, montant d'équilibre, verdict, séance.
@@ -830,7 +834,16 @@ async def get_order_ticket(
     `exchange` (lot 8b-2) : la séance de cette place le jour `session_date`
     (aujourd'hui UTC par défaut), ou la suivante s'il est fermé. Seules les cinq
     places recoupées en Phase 0 §4 sont acceptées ; la place n'est jamais
-    déduite du symbole. L'écart estimé viendra au lot 8b-3.
+    déduite du symbole.
+
+    `symbol` (lot 8b-3) : l'écart acheteur-vendeur ESTIMÉ sur ce titre, par
+    l'estimateur EDGE, sur les **252 dernières séances** — la seule fenêtre dont
+    la bande de l'estimateur tienne sous 25 % de l'écart vrai à 0,50 %
+    (`docs/phase0/edge-fenetre.md`). Servi avec sa bande de simulation, le
+    nombre de séances, les bornes de la fenêtre et le pire rendement quotidien
+    de la fenêtre — **aucune séance n'est écartée**, pas même celle d'un saut :
+    retirer une séance fabriquerait un écart de nuit. L'écart n'entre pas dans
+    le verdict de frais. Série NON ajustée des dividendes, comme l'Altman Z.
     """
     exchange = exchange.upper() if exchange else None
     if exchange is not None and exchange not in SUPPORTED_EXCHANGES:
@@ -843,7 +856,65 @@ async def get_order_ticket(
         select(Transaction).order_by(Transaction.date, Transaction.id)
     )
     transactions = [tx.to_dict() for tx in result.scalars().all()]
-    return compute_order_ticket(transactions, amount_eur, session)
+    spread = await _order_ticket_spread(request, symbol)
+    return compute_order_ticket(transactions, amount_eur, session, spread)
+
+
+async def _order_ticket_spread(
+    request: Request, symbol: str | None
+) -> dict[str, Any] | None:
+    """L'écart estimé du titre, ou `None` si aucun titre n'est demandé.
+
+    La série est lue NON AJUSTÉE des dividendes (`auto_adjust=False`) : une
+    série rebasée déplace les relations entre séances consécutives dont EDGE
+    est fait. Le ticker du portefeuille est résolu en symbole de cotation
+    (`AIXA` → `AIXA.DE`) par le mapping existant, jamais par une seconde
+    définition.
+
+    Une série muette ne tue pas la fiche : elle rend un bloc dont
+    `unavailable_reason` est nommé. Mesuré deux fois sur `VOXR.DE`, ligne du
+    portefeuille réel, qui lève chez yfinance.
+    """
+    if not symbol:
+        return None
+    quote_symbol = resolve_quote_ticker(symbol)
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return {
+            **estimate_spread([]),
+            "symbol": symbol,
+            "quote_symbol": quote_symbol,
+            "unavailable_reason": "source_unavailable",
+        }
+    try:
+        rows = await yfsvc.get_history(
+            quote_symbol, period="2y", interval="1d", auto_adjust=False
+        )
+    except Exception as exc:  # noqa: BLE001 — une série muette est un fait
+        logger.info("order-ticket écart %s indisponible : %s", quote_symbol, exc)
+        rows = None
+    if not rows:
+        return {
+            **estimate_spread([]),
+            "symbol": symbol,
+            "quote_symbol": quote_symbol,
+            "unavailable_reason": "source_unavailable",
+        }
+    normalised = [
+        {
+            "date": str(r.get("Date") or r.get("date") or "")[:10],
+            "open": r.get("Open", r.get("open")),
+            "high": r.get("High", r.get("high")),
+            "low": r.get("Low", r.get("low")),
+            "close": r.get("Close", r.get("close")),
+        }
+        for r in rows
+    ]
+    return {
+        **estimate_spread(normalised),
+        "symbol": symbol,
+        "quote_symbol": quote_symbol,
+    }
 
 
 @router.put("/dca/target")

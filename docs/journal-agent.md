@@ -1,5 +1,52 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — lot 8b-3 : l'écart estimé, servi avec sa bande
+
+Phase 0 et code dans la même étape, parce que c'est une seule étape de la file.
+
+- **La consigne du lot a été renversée par la mesure.** Elle demandait « un
+  seuil de saut N à fixer sur mesure » ; la mesure dit de n'en fixer aucun.
+  EDGE ne lit que des relations entre séances **consécutives**, donc retirer
+  une séance fabrique un écart de nuit : AIXA.DE allait de 0,14 % à 1,01 %
+  selon le seuil, un facteur 7, là où les titres sans séance écartée ne
+  bougeaient pas d'un point de base.
+- **La fenêtre règle ce que le seuil devait régler** : TTAN, témoin du
+  2026-09-09, passe de 5,00 % sur 21 séances à **1,61 % sur 252**. Fenêtre
+  retenue : 252, sur un critère écrit avant la mesure.
+- **Servi** : l'estimation, `sessions`, les bornes de fenêtre,
+  `max_abs_daily_return` (le saut est nommé, pas retiré), et la bande de
+  simulation au niveau le plus proche. Quatre `null` nommés. Aucun verdict de
+  liquidité, et l'écart n'entre **pas** dans `limit_exceeded` — y ajouter une
+  estimation à bande de ±19 % ferait franchir le seuil au gré du bruit.
+- **Un défaut trouvé en CI, pas par moi** : le renommage du lot 7b a cassé
+  `tests/test_db_guard_env.py`, qui référence deux tests **par identifiant de
+  nœud**. L'enfant sortait en code 4 et le message ne nommait rien. Corrigé, et
+  un test de collecte transforme désormais ce mystère en panne nommée.
+- **Prochain pas** : lot 9 (taille 1/σ), ou 8c si la grille XTB est déposée.
+
+## 2026-11-09 — lot 8b-3, Phase 0 : la mesure a renversé la consigne
+
+- **La cellule demandait « un seuil de saut N à fixer sur mesure ». La mesure
+  dit de n'en fixer aucun.** Retirer une séance du milieu de la série rend
+  adjacentes deux séances qui ne le sont pas et **fabrique un écart de nuit** :
+  l'arithmétique d'EDGE ne lit que des paires consécutives. AIXA.DE va de
+  0,14 % à 1,01 % selon le seuil retenu — un facteur 7 entre deux seuils
+  voisins. Un paramètre dont la sortie varie autant n'est pas un réglage, c'est
+  un choix de résultat.
+- **Ce qui absorbe le saut, c'est la longueur de la fenêtre.** TTAN, le témoin
+  du lot 8a, passe de **5,00 %** (fenêtre de 21 séances contenant le
+  2026-09-09) à **1,61 %** sur 252 séances ; l'écarter ne déplace alors le
+  nombre que de 1,61 % à 1,15 %, dans la bande de l'estimateur.
+- **Fenêtre retenue : 252 séances**, sur un critère écrit avant de regarder les
+  nombres — la plus courte dont la demi-bande p10-p90 tienne sous 25 % de
+  l'écart vrai à 0,50 %. Elle rend 19 % ; 63 séances rendent 40 %, 21 en
+  rendent 55 %. Le prix est nommé : c'est un écart moyen sur un an.
+- **Deux `null` nommés de plus** : sous 0,20 % (plancher de mesure, où le biais
+  et la bande se rejoignent) et sur une série muette — `VOXR.DE` lève chez
+  yfinance, et c'est la **deuxième** mesure indépendante à le constater après la
+  sonde du lot 7a.
+- **Prochain pas** : coder 8b-3, puis le lot 9.
+
 ## 2026-11-09 — lot 7b : `/holders` sert l'étranger
 
 - **La grille est tombée sur la mesure du lot 7a**, pas sur un confort : les

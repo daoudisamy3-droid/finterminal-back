@@ -188,3 +188,19 @@ def test_the_turnover_is_read_from_the_account_and_the_month_is_an_input():
     assert avril["commission"]["turnover_eur"] == 50.0
     vide = compute_order_ticket(orders, 10.0, month="2026-05")["published_schedule"]
     assert vide["commission"]["turnover_eur"] == 0.0
+
+
+def test_the_month_defaults_from_a_DATE_object_not_only_a_string():
+    """`transactions.date` arrive de la base en `datetime.date`.
+
+    La route passe toujours `month`, donc ce défaut n'aurait cassé qu'un
+    appelant futur qui l'omet — et il aurait cassé par `TypeError`, pas par un
+    chiffre faux. Trouvé en relisant le code, pas par un test rouge.
+    """
+    from datetime import date
+
+    tx = _order(1)
+    tx["date"] = date(2026, 3, 3)
+    out = compute_order_ticket([tx], 50.0)
+    assert out["published_schedule"]["commission"]["turnover_month"] == "2026-03"
+    assert out["published_schedule"]["commission"]["turnover_eur"] == 50.0

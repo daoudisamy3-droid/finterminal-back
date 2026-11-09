@@ -480,8 +480,10 @@ def register(server: FastMCP) -> None:
         exchange: str | None = None,
         session_date: str | None = None,
         symbol: str | None = None,
+        account_currency: str | None = None,
+        order_currency: str | None = None,
     ) -> dict[str, Any]:
-        """Fiche d'ordre : le frais d'ordre OBSERVÉ, et à partir de quel montant il passe sous 1 %.
+        """Fiche d'ordre : le frais d'ordre OBSERVÉ, le barème publié, et l'équilibre à 1 %.
 
         CONSTAT, jamais conseil. Ne dit pas s'il faut passer l'ordre.
 
@@ -500,11 +502,42 @@ def register(server: FastMCP) -> None:
         false`) : le ratio servi, `order_fee_ratio_if_paid`, est celui d'un
         ordre payé.
 
-        LE VERDICT NE VAUT QUE `true` OU `null`, jamais `false`. Le frais
-        d'ordre est une borne BASSE du coût complet, dont la conversion de
-        change n'est dans aucune table (`missing_components`). Au-dessus de
-        1 %, le coût complet l'est aussi : `limit_exceeded: true`. En
-        dessous, il n'est pas connu : `null`, avec `limit_verdict_reason`.
+        LE VERDICT NE VAUT QUE `true` OU `null`, jamais `false`.
+        `complete_cost_lower_bound_eur` est la borne BASSE du coût complet : le
+        frais observé plus ce que le barème chiffre. Au-dessus de 1 %, le coût
+        complet l'est aussi : `limit_exceeded: true`. En dessous, il n'est pas
+        CONNU, seulement borné : `null`, avec
+        `limit_verdict_reason: "complete_cost_is_a_lower_bound"`. Ce qui manque
+        encore est nommé dans `missing_components` — l'écart acheteur-vendeur de
+        change, l'euro de frais que le barème n'explique pas, et l'assiette
+        d'acquisition nette des trois taxes sur transactions financières.
+
+        LE BARÈME PUBLIÉ (`published_schedule`), déposé dans le dépôt avec son
+        empreinte et sa date du 29/05/2026 :
+
+        - `commission` — **0 %, minimum 0 EUR** jusqu'à 100 000 EUR de chiffre
+          d'affaires par MOIS CALENDAIRE, puis 0,2 % minimum 10 EUR sur la seule
+          fraction qui dépasse. Sur ce compte le palier haut est hors d'atteinte,
+          donc le barème prévoit **zéro** — et le compte a payé un euro sur 14
+          ordres de 19. `contradicts_observed_fee` le dit ; le frais servi reste
+          l'OBSERVÉ, jamais celui du barème ;
+        - `fx_conversion` — majoration de **0,5 %** (0,8 % le week-end et les
+          jours fériés, règle servie mais NON évaluée faute de calendrier de
+          change). Elle exige `account_currency` ET `order_currency`, toutes deux
+          DÉCLARÉES : la donnée ne dit pas si un ordre a été converti. Non
+          déclarées ⇒ `null` nommé, jamais zéro. Le taux s'ajoute à un
+          acheteur-vendeur non publié, donc `is_lower_bound: true` ;
+        - `local_tax` — par place déclarée. « Aucune ligne au barème » (XETR,
+          XTSE) et « taux nul » (XNYS, XNAS) sortent DIFFÉREMMENT. Les trois
+          taxes sur transactions financières ne mordent qu'au-delà d'un seuil de
+          capitalisation renvoyant à une liste nominative publiée par
+          l'administration : elles ne sont jamais appliquées d'office.
+
+        DEUX MONTANTS D'ÉQUILIBRE, et lire le bon : une majoration
+        proportionnelle **mange la limite** au lieu de s'ajouter au frais. Il
+        reste 0,5 % pour absorber un euro fixe, donc `break_even_amount_eur`
+        (99,71 EUR) devient `break_even_amount_eur_with_conversion` (199,41 EUR)
+        dès qu'il y a conversion, et 498,53 EUR le week-end.
 
         `amount_eur` (facultatif, > 0) : le montant envisagé en euros. Sans
         lui, seuls le frais observé et l'équilibre sont servis.
@@ -547,6 +580,8 @@ def register(server: FastMCP) -> None:
                 ("exchange", exchange),
                 ("session_date", session_date),
                 ("symbol", symbol),
+                ("account_currency", account_currency),
+                ("order_currency", order_currency),
             )
             if v is not None
         }

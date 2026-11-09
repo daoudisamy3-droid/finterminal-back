@@ -67,8 +67,16 @@ def test_sous_le_seuil_le_verdict_reste_null_jamais_false():
     out = compute_order_ticket(_frozen(), 500.0)
     assert out["order_fee_ratio_if_paid"] < FEE_LIMIT_RATIO
     assert out["limit_exceeded"] is None
-    assert out["limit_verdict_reason"] == "complete_cost_unknown"
-    assert out["missing_components"] == ["fx_conversion", "published_fee_schedule"]
+    # Lot 8c-1 : le barème est désormais connu, donc la borne basse comprend sa
+    # commission — mais elle reste une BORNE, le bid/ask de change et les TTF à
+    # liste officielle s'y ajouteraient. La raison le dit au lieu de prétendre
+    # que le coût complet est inconnu.
+    assert out["limit_verdict_reason"] == "complete_cost_is_a_lower_bound"
+    assert out["missing_components"] == [
+        "fx_bid_ask_spread",
+        "order_fee_line_unexplained",
+        "net_acquisition_basis_for_financial_transaction_taxes",
+    ]
 
 
 def test_un_ordre_qui_ne_se_recoupe_pas_est_ecarte_et_nomme():
@@ -147,8 +155,9 @@ def test_route_sert_la_fiche_et_refuse_un_montant_nul():
     ok = client.get("/api/v1/portfolio/order-ticket", params={"amount_eur": 50})
     assert ok.status_code == 200
     body = ok.json()
-    # v3 au lot 8b-3 : l'écart estimé entre dans la forme, sous `spread`.
-    assert body["shape_version"] == 3
+    # v4 au lot 8c-1 : le barème publié entre dans la forme, sous
+    # `published_schedule`. v3 était l'écart estimé, sous `spread`.
+    assert body["shape_version"] == 4
     # Sans `symbol`, aucun écart n'est demandé : `null`, pas un bloc vide.
     assert body["spread"] is None
     assert body["session"] == {"exchange": None, "date": body["session"]["date"],

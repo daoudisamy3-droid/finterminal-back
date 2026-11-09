@@ -35,6 +35,32 @@ deux sorties pour que le lien ne se défasse pas en silence.
 | **1** | au moins un passage attendu non constaté, ou au moins un jeu périmé |
 | **3** | base indisponible — on ne peut même pas lire l'état |
 
+## L'arriéré amont n'est pas un retard — troisième verdict, et il sort en 0
+
+Un jeu bâti de tranches amont peut être périmé pour une raison qu'aucun
+rafraîchissement ne répare : les lignes qui portent son `min` sont des lignes
+que l'amont **ne publie plus**. Mesuré en production le 2026-11-09
+(`docs/phase0/universe-min-tranche-retiree.md`) : les 2 785 lignes qui portent
+le `min` d'`universe` sont réparties sur 46 places et portent TOUTES
+`upstream_confirmed_at IS NULL` ; sur les seules lignes confirmées par la
+dernière ingestion, le `min` serait au 2026-10-06, soit **34 jours** sous un
+seuil de 100. `refresh_universe` upserte ce qu'il TROUVE en amont : il ne les
+touchera jamais.
+
+Ces jeux sortent donc en **`ARRIÉRÉ AMONT`**, en WARNING, **comptés et nommés,
+mais en code 0** — parce qu'un code non nul met le service cron au rouge chaque
+jour pour un état que personne ne peut éteindre, et que c'est précisément
+l'alarme que `health.py` décrit comme destructrice de toutes les autres. C'est
+aussi la raison pour laquelle les tranches abandonnées avaient déjà été sorties
+du `min`. Rien n'est masqué : `/health` continue de servir `stale: true` et
+`withdrawn_slices.rows_over_threshold`, et la décision de périmètre — cesser ou
+non de servir ces lignes — vit dans la file comme dette D1.
+
+**Deux garde-fous**, sans lesquels cette branche avalerait de vraies pannes :
+une seule ligne encore publiée au-delà du seuil et l'alerte reste ; et la plus
+vieille ligne encore publiée doit être SOUS le seuil, sinon le jeu est
+réellement périmé et le verdict redevient `JEU PÉRIMÉ`.
+
 **Un `null` sort en 0, et ce n'est pas de la complaisance.** `null` veut dire
 « la journalisation a commencé après l'heure attendue » : c'est l'état normal du
 premier jour de service, et crier dessus apprendrait à ignorer ce script. Il est
@@ -69,6 +95,7 @@ logger = logging.getLogger("check_schedules")
 EXIT_OK = 0
 EXIT_ALERT = 1
 EXIT_NO_DATABASE = 3
+
 
 
 def _never_written(
@@ -110,8 +137,58 @@ def _never_written(
         )
 
 
-def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
-    """Trie les jeux en trois listes : à signaler, indécidables, sains.
+def _upstream_backlog(entry: dict[str, Any]) -> tuple[int, int] | None:
+    """Le poids des lignes retirées de l'amont, quand elles portent TOUT le retard.
+
+    Rend `(lignes au-delà du seuil, âge de la plus vieille ligne encore
+    publiée)` sous DEUX conditions, et les deux sont nécessaires :
+
+    1. chaque ligne au-delà du seuil est une ligne que l'amont ne publie plus —
+       une seule ligne encore publiée au-delà du seuil et l'alerte reste, parce
+       que celle-là, un refresh la répare ;
+    2. **la plus vieille ligne encore publiée est, elle, SOUS le seuil.** C'est
+       le garde-fou qui empêche cette branche de rendre muet un jeu réellement
+       mort : le jour où l'ingestion s'arrête, les lignes confirmées vieillissent
+       à leur tour, la condition tombe et le verdict redevient `JEU PÉRIMÉ`.
+       Sans elle, un `universe` entièrement périmé passerait pour un arriéré.
+
+    **Mesuré en production le 2026-11-09** (`docs/phase0/universe-min-tranche-retiree.md`) :
+    les 2 785 lignes qui portent le `min` d'`universe` sont réparties sur 46
+    places et portent TOUTES `upstream_confirmed_at IS NULL`. Sur les seules
+    lignes confirmées par la dernière ingestion, le `min` serait au 2026-10-06,
+    soit 34 jours sous un seuil de 100.
+
+    Les deux nombres viennent du payload servi, jamais d'un calcul refait ici :
+    `slices.rows_over_threshold` et `withdrawn_slices.rows_over_threshold` sont
+    comparés tels quels. Un jeu qui ne sert pas ces blocs rend `None` et garde
+    son verdict d'avant, au mot près.
+    """
+    slices = entry.get("slices") or {}
+    withdrawn = entry.get("withdrawn_slices") or {}
+    over = slices.get("rows_over_threshold")
+    retirees = withdrawn.get("rows_over_threshold")
+    if not isinstance(over, int) or not isinstance(retirees, int):
+        return None
+    if over <= 0 or retirees != over:
+        return None
+    # L'âge de la plus vieille ligne ENCORE PUBLIÉE : les deux termes sont
+    # servis séparément (`health.py` les garde non dérivants), donc on les
+    # additionne ici au lieu de redater quoi que ce soit.
+    lag = withdrawn.get("oldest_confirmed_lag_days")
+    ref = withdrawn.get("reference_age_days")
+    if not isinstance(lag, int) or not isinstance(ref, int):
+        return None
+    confirmed_age = lag + ref
+    cap = entry.get("max_age_days")
+    if not isinstance(cap, int) or confirmed_age > cap:
+        return None
+    return over, confirmed_age
+
+
+def _verdict(
+    payload: dict[str, Any],
+) -> tuple[list[str], list[str], list[str], list[str]]:
+    """Trie les jeux en quatre listes : à signaler, indécidables, sains, arriéré.
 
     Deux motifs d'alerte, et ils ne disent pas la même chose :
 
@@ -124,10 +201,18 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
 
     Les fondre ferait perdre la précocité du premier ; n'en garder qu'un
     laisserait passer l'autre moitié des pannes.
+
+    Et un troisième état, qui n'est ni l'un ni l'autre : **l'arriéré amont**,
+    un jeu périmé dont tout le retard est porté par des lignes que l'amont ne
+    publie plus (cf. `_upstream_backlog`). Il est vrai, il est actionnable —
+    cesser de servir ces lignes — mais **aucun refresh ne le répare**, donc le
+    ranger avec les crons morts donnerait une alarme perpétuelle, celle que la
+    doctrine de `health.py` nomme comme destructrice de toutes les autres.
     """
     alerts: list[str] = []
     undecided: list[str] = []
     healthy: list[str] = []
+    arriere: list[str] = []
 
     for name, entry in sorted(payload.items()):
         schedule = (entry or {}).get("schedule") or {}
@@ -143,6 +228,14 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
             seen = last.get("started_at") or "aucune exécution enregistrée"
             alerts.append(
                 f"{name} | PASSAGE MANQUÉ | attendu {expected} | dernier {seen}"
+            )
+        elif stale is True and (backlog := _upstream_backlog(entry or {})):
+            rows, confirmed_age = backlog
+            arriere.append(
+                f"{name} | ARRIÉRÉ AMONT | {rows} ligne(s) au-delà du seuil, "
+                f"toutes retirées de l'amont | la plus vieille ligne encore "
+                f"publiée a {confirmed_age} j < seuil {cap} j | aucun refresh ne "
+                "les rajeunit"
             )
         elif stale is True:
             alerts.append(f"{name} | JEU PÉRIMÉ | âge {age} j >= seuil {cap} j")
@@ -164,7 +257,7 @@ def _verdict(payload: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
         else:
             healthy.append(f"{name} | ok | âge {age} j < seuil {cap} j")
 
-    return alerts, undecided, healthy
+    return alerts, undecided, healthy, arriere
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -196,21 +289,36 @@ def main(argv: list[str] | None = None) -> int:
     if args.as_json:
         print(json.dumps(payload, ensure_ascii=False, indent=2, default=str))
 
-    alerts, undecided, healthy = _verdict(payload)
+    alerts, undecided, healthy, arriere = _verdict(payload)
     for line in alerts:
         logger.error("SURVEILLANCE | %s", line)
+    for line in arriere:
+        logger.warning("SURVEILLANCE | %s", line)
     for line in undecided:
         logger.info("SURVEILLANCE | %s", line)
     for line in healthy:
         logger.info("SURVEILLANCE | %s", line)
 
     logger.info(
-        "SURVEILLANCE | %s | %d à signaler, %d indécidable(s), %d sain(s)",
-        "ALERTE" if alerts else "RIEN À SIGNALER",
+        "SURVEILLANCE | %s | %d à signaler, %d arriéré(s) amont, "
+        "%d indécidable(s), %d sain(s)",
+        "ALERTE" if alerts else "ARRIÉRÉ AMONT" if arriere else "RIEN À SIGNALER",
         len(alerts),
+        len(arriere),
         len(undecided),
         len(healthy),
     )
+    # **L'arriéré ne rougit PAS le service, et c'est le cœur de la décision.**
+    # Un code non nul met le cron Railway au rouge, chaque jour, pour un état
+    # que personne ne peut éteindre en relançant quoi que ce soit : c'est
+    # exactement l'alarme que `health.py` nomme destructrice de toutes les
+    # autres, et c'est déjà pour cette raison que les tranches abandonnées ont
+    # été sorties du `min`. Rien n'est masqué pour autant — la ligne sort en
+    # WARNING, elle est comptée dans le résumé, `/health` continue de servir
+    # `stale: true` et `withdrawn_slices.rows_over_threshold`, et la décision de
+    # périmètre vit dans la file (dette D1). Le garde-fou de
+    # `_upstream_backlog` garantit qu'un jeu dont les lignes ENCORE PUBLIÉES
+    # vieillissent repasse en alerte.
     return EXIT_ALERT if alerts else EXIT_OK
 
 

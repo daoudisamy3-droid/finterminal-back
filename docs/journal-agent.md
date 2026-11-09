@@ -1,5 +1,27 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-09 — dette D1 : le `min` qu'aucun refresh ne rajeunit
+
+- **Mesuré en production**, lecture seule, `python -m scripts.measure_universe_min_tranche` :
+  les **2 785 lignes** qui portent le `min` d'`universe` sont sur **46 places** et
+  portent **toutes** `upstream_confirmed_at IS NULL` — l'amont ne les publie
+  plus. Sur les seules lignes confirmées, le `min` est au 2026-10-06, soit
+  **34 jours** sous un seuil de 100. Au total **4 225 lignes** dans ce cas.
+- **Une date corrigée** : la file annonçait `stale` le 2026-11-10. C'est le
+  **2026-11-11** — la comparaison est stricte (`age > seuil`).
+- **Livré** : le surveillant distingue `ARRIÉRÉ AMONT` de `JEU PÉRIMÉ`, et sort
+  en **code 0** sur le premier. Un rouge quotidien que nul refresh n'éteint est
+  l'alarme que `health.py` nomme destructrice de toutes les autres. Deux
+  garde-fous testés : une seule ligne encore publiée au-delà du seuil et
+  l'alerte reste ; et la plus vieille ligne encore publiée doit être sous le
+  seuil, sinon le jeu est vraiment périmé.
+- **Vérifié sur le payload servi**, pas seulement par les tests : au seuil réel
+  `universe | ok | âge 99 j` ; au seuil abaissé à 90, `ARRIÉRÉ AMONT | 3048
+  ligne(s) ... la plus vieille ligne encore publiée a 34 j`.
+- **Reste ouvert, et c'est un arbitrage de périmètre** : cesser ou non de servir
+  ces 4 225 lignes, que le screener sert aujourd'hui. Pas une mesure, un choix.
+- **Prochain pas** : lot 7b, les trois attributs servables.
+
 ## 2026-11-09 — lot 7a, la mesure faite depuis le poste de Daoudi
 
 Session locale, verrou posé à 19:27 UTC jusqu'à 00:00 UTC : les réveils de nuit

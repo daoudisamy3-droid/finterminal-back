@@ -458,6 +458,36 @@ par an, pour des listes dont trois bougent par mois.
 public d'AFSC n'a pas bougé depuis 16 mois, donc un seuil sur l'instantané
 crierait sur une source en parfait état.
 
+### c sexies. Le service HEBDOMADAIRE du régime macro — `cron-regime`
+
+Ajouté par `feat/10a-2-regime-stress-jeu` (lot 10a-2 ; décision :
+`docs/phase0/regime-macro.md`). **À créer après la fusion**, même procédure
+que **c quater**, avec **une variable de plus** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-regime` | `python -m scripts.scheduled_refresh --job macro_regime_stress` | `0 5 * * 5` |
+
+**Variables du service** : `DATABASE_URL` comme les autres crons, **et
+`FRED_API_KEY`** (référence à la variable de `finterminal-back`) — sans elle,
+`FredClient` refuse d'appeler et le job sort en 1. Aucun `ALTER TABLE` : la
+table `macro_regime_stress` est neuve, elle naît au `create_all` du démarrage
+de l'application.
+
+**Vendredi 05:00 UTC, et pas jeudi** : la Fed de Chicago annonce `NFCI` le
+mercredi, mais FRED date sa livraison du **jeudi** — mesuré le 2026-11-10,
+l'observation du 2026-10-30 porte `realtime_start` 2026-11-05, un jeudi. Un
+calcul le jeudi matin lirait la semaine précédente.
+
+**Le seuil d'âge (10 jours) porte sur `computed_on`, le jour du calcul**, et
+pas sur la dernière observation, qui a 7 à 13 jours quand tout va bien.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+vendredi 05:00 UTC passé sans exécution, `/health` sert
+`expected_run_observed: false` sur `macro_regime_stress` et `cron-watchdog`
+sort en 1. C'est le comportement voulu — un cron déclaré qui ne tourne pas —,
+pas un faux positif.
+
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 
 **1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →

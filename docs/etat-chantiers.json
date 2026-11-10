@@ -2,9 +2,9 @@
   "routine": [
     {
       "statut": "EN COURS",
-      "chantier": "8c-1 livre, sources du lot 3, doctrine et dette D8",
-      "mis_a_jour": "2026-11-09 23:15 UTC",
-      "reveil_precedent": "2026-11-09 15:15 UTC — lot 8b-2, séance de la place : #194 fusionnée à 19:12 UTC ; cinq places recoupées, jour fermé → séance suivante, hors bornes → null nommé ; #193 fusionnée par Daoudi à 15:16Z",
+      "chantier": "10a-2 — servir l'axe stress du régime macro (jeu reconstruit, planification, seuil d'âge, watchdog)",
+      "mis_a_jour": "2026-11-10 00:15 UTC",
+      "reveil_precedent": "2026-11-09 23:15 UTC — 8c-1 livré (#210), sources du lot 3 et dette D8 mesurée (#211)",
       "reveil_prochain": "2026-11-09 23:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -13,9 +13,9 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 18 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 28 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 29 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -38,8 +38,9 @@
     { "ref": "8c-2", "type": "lot", "titre": "Fiche d'ordre — l'euro que le bareme n'explique pas", "etat": "BLOQUÉ", "pr": "—", "note": "Le bareme prevoit 0 EUR sur chaque ordre du compte ; 14 ordres sur 19 ont paye 0,99 a 1,01 EUR. Un bareme perime ne l'explique pas : 5 desaccords portent sur des ordres POSTERIEURS au 29/05/2026. Bloque sur un arbitrage de Daoudi (son releve ou XTB), plus sur un document" },
     { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
-    { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
-    { "ref": "10a-2", "type": "lot", "titre": "Regime macro — servir l'axe stress", "etat": "PRÊT", "pr": "—", "note": "route, outil MCP, et le trio planification + seuil age + watchdog ; le service cron Railway reste a poser a la main" },
+    { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "#206", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
+    { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "EN COURS", "pr": "—", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Reste à Daoudi : créer cron-regime avec DATABASE_URL et FRED_API_KEY" },
+    { "ref": "10a-3", "type": "lot", "titre": "Régime macro — servir l'axe stress", "etat": "PRÊT", "pr": "—", "note": "route et outil MCP qui lisent macro_regime_stress ; last_observation servi à côté de computed_on" },
     { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
     { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation, liquidite, seuils", "etat": "BLOQUÉ", "pr": "—", "note": "un seuil de regime est un choix, pas une mesure : arbitrage a poser par ticket" },
     { "ref": "11", "type": "lot", "titre": "Comité noté", "etat": "PRÊT", "pr": "—", "note": "chaque argument devient une affirmation falsifiable, résolue par le code" },

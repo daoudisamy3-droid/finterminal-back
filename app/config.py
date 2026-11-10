@@ -861,6 +861,13 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     #
     # Ordre invariant : `min_interval_days` 5 < cadence 7 (samedi) < 10.
     "exclusions": 10,
+    # Régime macro, axe stress (lot 10a-2) : job HEBDOMADAIRE (`0 5 * * 5`),
+    # calé sur la livraison de `NFCI` par FRED, datée du jeudi. Le seuil porte sur le JOUR
+    # DU CALCUL (`macro_regime_stress.computed_on`), pas sur la dernière
+    # observation, qui a 7 jours le jour du calcul et jusqu'à 13 ensuite — même
+    # décision que pour les listes d'exclusion, et même invariant :
+    # `min_interval_days` 5 < cadence 7 < 10.
+    "macro_regime_stress": 10,
 }
 
 if FMP_API_KEY is None:

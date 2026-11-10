@@ -1895,3 +1895,55 @@ class ExclusionSourceState(Base):
             "last_error": self.last_error,
             "updated_at": self.updated_at.isoformat() if self.updated_at else None,
         }
+
+
+class MacroRegimeStress(Base):
+    """L'axe stress du régime macro, recalculé au rafraîchissement (lot 10a-2).
+
+    La règle vit dans `app/services/macro_regime.py` (lot 10a-1) ; cette table
+    en garde le RÉSULTAT, parce que la Phase 0 a mesuré qu'il ne change qu'à
+    chaque publication de `NFCI` — une par semaine — et qu'un ajustement à la
+    requête paierait 0,62 s par appel pour un résultat identique toute la
+    semaine (`docs/phase0/regime-macro.md` §5).
+
+    Une ligne par série et par JOUR DE CALCUL, réécrite en place si le job est
+    relancé le même jour. Un ajustement qui ne converge pas s'écrit AUSSI, avec
+    `stress_probability` à `null` et sa raison : « on a regardé et l'estimateur
+    a renoncé » n'est pas « on n'a pas regardé », et seule une ligne écrite les
+    distingue.
+    """
+
+    __tablename__ = "macro_regime_stress"
+    __table_args__ = (
+        UniqueConstraint(
+            "series_id", "computed_on", name="uq_macro_regime_stress_series_day"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    series_id = Column(String, nullable=False)
+    # LE JOUR DU CALCUL, et c'est la colonne que lit le bloc `freshness` de
+    # `/api/v1/health` — pas `last_observation`. `NFCI` est livrée par FRED le
+    # jeudi pour la semaine close le vendredi d'avant : la dernière observation
+    # a donc 7 à 13 jours quand tout va bien, et un seuil posé sur elle
+    # mesurerait le calendrier de la Fed de Chicago, pas notre cron. Même
+    # décision que `exclusion_source_state.last_checked_on`. L'âge de la DONNÉE
+    # reste servi, par `last_observation`.
+    computed_on = Column(Date, nullable=False, index=True)
+    computed_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    last_observation = Column(Date, nullable=True)
+    first_observation = Column(Date, nullable=True)
+    observations = Column(Integer, nullable=False)
+    probability_basis = Column(String, nullable=False)
+    threshold = Column(Float, nullable=False)
+    stress_probability = Column(Float, nullable=True)
+    regime = Column(String, nullable=True)
+    stressed_regime_index = Column(Integer, nullable=True)
+    # JSON sérialisé en texte : `[var0, var1]` et la série filtrée entière
+    # (2 913 points en Phase 0, ~151 Ko mesurés). Texte plutôt qu'un type JSON pour que la même
+    # table vive sous Postgres et sous le SQLite des tests.
+    variances = Column(Text, nullable=True)
+    converged = Column(Boolean, nullable=True)
+    unavailable_reason = Column(String, nullable=True)
+    fit_error = Column(Text, nullable=True)
+    series = Column(Text, nullable=False, default="[]")

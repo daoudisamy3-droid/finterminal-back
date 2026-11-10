@@ -95,6 +95,7 @@ from app.db.models import (
     ExclusionSourceState,
     FinancialMetrics,
     FundValuation,
+    MacroRegimeStress,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -129,6 +130,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     # VÉRIFICATION, pas l'instantané — une liste inchangée depuis 16 mois
     # (AFSC) n'écrit rien et ne doit pas pour autant paraître périmée.
     "exclusions": ExclusionSourceState.last_checked_on,
+    "macro_regime_stress": MacroRegimeStress.computed_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

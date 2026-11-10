@@ -162,6 +162,7 @@ from app.db.models import (
     FinancialMetrics,
     FundPosition,
     FundValuation,
+    MacroRegimeStress,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -243,6 +244,12 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # `snapshot_date` crierait sur une source en parfait état. L'âge de
     # chaque liste est servi à part par `/api/v1/exclusions/sources`.
     "exclusions": ExclusionSourceState.last_checked_on,
+    # Régime macro, axe stress : le JOUR DU CALCUL, jamais la dernière
+    # observation de `NFCI`, livrée par FRED chaque jeudi pour la semaine close
+    # le vendredi d'avant — elle a 7 à 13 jours quand tout va bien, et un seuil
+    # sur elle mesurerait le calendrier de la Fed de Chicago, pas notre cron.
+    # Entré EN MÊME TEMPS que la table, comme le veut la règle du dépôt.
+    "macro_regime_stress": MacroRegimeStress.computed_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

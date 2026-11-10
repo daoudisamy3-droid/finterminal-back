@@ -844,6 +844,10 @@ def test_each_table_carries_its_OWN_threshold_and_they_differ():
     # hebdomadaire (`min_interval_days` 5 < 7 < 10) sur une colonne qui date la
     # VÉRIFICATION, pas la donnée servie.
     assert t["exclusions"] == 10
+    # Le régime macro reprend les 10 jours des exclusions, et c'est la même
+    # raison : un job hebdomadaire daté par le jour du CALCUL, pas par la
+    # donnée. Aucune valeur distincte de plus, donc le compte ne bouge pas.
+    assert t["macro_regime_stress"] == 10
     assert len(set(t.values())) == 8
 
 
@@ -927,6 +931,13 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # crierait en permanence sur une source en parfait état. L'âge de chaque
         # LISTE est servi à part, par `/api/v1/exclusions/sources`.
         "exclusions",
+        # Régime macro, axe stress (lot 10a-2) : le ONZIÈME, entré EN MÊME
+        # TEMPS que sa table et son job. Daté par le JOUR DU CALCUL
+        # (`macro_regime_stress.computed_on`) et non par la dernière
+        # observation de `NFCI`, qui a 7 à 13 jours quand tout va bien : un
+        # seuil sur elle mesurerait le calendrier de publication de la Fed de
+        # Chicago, pas notre cron. Colonne qu'aucun autre jeu ne partage.
+        "macro_regime_stress",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

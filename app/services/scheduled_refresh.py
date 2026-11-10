@@ -654,6 +654,40 @@ JOBS: dict[str, Job] = {
             "que validé. Le job n'écrit que les rapprochements déterministes.",
         ),
     ),
+    # --- Hebdomadaire, le régime macro -------------------------------------
+    "macro_regime_stress": Job(
+        name="macro_regime_stress",
+        dataset="macro_regime_stress",
+        steps=(("scripts.refresh_macro_regime",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 5",
+        lock_key=_LOCK_BASE + 11,
+        purpose=(
+            "L'axe stress du régime macro (lot 10a) : un Markov à deux régimes "
+            "sur `NFCI`, en probabilités FILTRÉES, recalculé à chaque "
+            "publication de la série plutôt qu'à chaque requête. Mesuré en "
+            "Phase 0 : 0,62 s d'ajustement pour un résultat qui ne change "
+            "qu'une fois par semaine."
+        ),
+        notes=(
+            "**Vendredi** 05:00 UTC, et pas jeudi : la Fed de Chicago annonce "
+            "`NFCI` le mercredi, mais FRED date sa livraison du JEUDI — mesuré "
+            "le 2026-11-10 par le MCP, l'observation du 2026-10-30 porte "
+            "`realtime_start` 2026-11-05, un jeudi. Un calcul le jeudi à 05:00 "
+            "lirait donc la semaine d'avant. Aucun autre job de la grille ne "
+            "tourne le vendredi à cette heure.",
+            "**Le seuil d'âge porte sur le JOUR DU CALCUL**, pas sur la "
+            "dernière observation de la série, qui a 7 jours le jour du calcul "
+            "et jusqu'à 13 avant la livraison suivante : même décision que `exclusions`, même invariant "
+            "`min_interval_days` 5 < cadence 7 < `max_age_days` 10.",
+            "**Un ajustement qui renonce s'écrit quand même**, probabilité "
+            "`null` et raison nommée, et le job sort en 1. Une source muette "
+            "n'écrit rien : l'âge monte, et c'est le signal voulu.",
+            "Le service Railway exige `FRED_API_KEY` dans ses variables : "
+            "sans elle, `FredClient` refuse d'appeler et le job sort en 1.",
+        ),
+    ),
 }
 
 

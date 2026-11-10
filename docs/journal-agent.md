@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 02:05 UTC — lot 11a : une affirmation de cours ne se relit pas en niveau
+
+- **D'abord `#212`** : CI verte, fenêtre sûre (aucun cron avant 21:30 UTC),
+  fusion retentée une fois à 02:07 UTC — **refusée** (« Merge Without Review »).
+- **Pris** : lot 11 découpé en 11a à 11d ; fait 11a, la Phase 0. **`#214`**,
+  empilée sur `#213` : à fusionner après `#212` puis `#213`.
+- **Mesuré** (MCP, figé) : un NIVEAU de cours relu plus tard dérive à chaque
+  dividende — RIO décembre 2024 servi 52,73 $ pour 58,90 $ brut, **10,47 %** —
+  un rendement TOTAL jamais. **23 fenêtres sur 192** basculent entre prix et
+  total, dont le « −15 % » de RIO juillet → octobre 2026 (−13,59 / −15,37 %).
+- **Suivant** : retenter `#212` une fois, puis 11b (le registre).
+
 ## 2026-11-10 01:06 UTC — lot 10a-3 : l'axe stress est servi
 
 - **D'abord `#212`** : CI verte, fenêtre sûre (aucun cron avant 21:30 UTC),

@@ -103,6 +103,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   rend Starlette — de part et d'autre du plafond MCP de 200 Ko. Mesurer avec
   `separators=(",", ":")` et les arrondis réellement écrits, sinon on conclut au
   refus d'une réponse qui passe.
+- **Une PR empilée s'ouvre avec `base=main`, jamais sur la branche du dessous**
+  — mesuré le 2026-11-10 sur `#216` : la CI ne se déclenche que sur
+  `pull_request` vers `main` (`.github/workflows/`), donc une PR basée sur
+  `feat/11b-…` n'aurait jamais eu de check-run. Rebasculer la base
+  (`PATCH .../pulls/<n> -f base=main`) ne déclenche rien non plus : il faut un
+  push après. Le diff affiché contre `main` porte alors toute la pile, et
+  l'ordre de fusion se dit dans le corps de la PR.
 - **Le pire cas d'un panel n'est pas le pire cas du dépôt** — mesuré le
   2026-11-09 au lot 4 : le panel de dix titres de la Phase 0 voyait
   `ticker_quality` à 74 Ko, sa propre description en documente 169 Ko au

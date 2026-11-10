@@ -1,5 +1,34 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 08:25 UTC — la pile #212 → #216 fusionnée, sur GO de Daoudi
+
+- **GO écrit de Daoudi** dans la discussion : la fusion est passée là où cinq
+  réveils autonomes avaient été refusés. Fenêtre sûre (prochain cron 21:30 UTC).
+- **Ordre tenu** : `#212`, `#213`, `#214`, `#215`, `#216`. Chaque squash rendait
+  la marche suivante `dirty` sur les fichiers d'état : `main` fusionnée dans la
+  branche, côté branche gardé (il contenait déjà tout), arbre identique à la
+  tête vérifié, CI relancée et verte avant chaque fusion.
+- **Reste à Daoudi** : créer `cron-regime` (`python -m scripts.scheduled_refresh
+  --job macro_regime_stress`, cron `0 5 * * 5`, `DATABASE_URL` + `FRED_API_KEY`) —
+  une session cloud n'a pas de jeton Railway. Sans lui, le surveillant rougit
+  vendredi 05:00 UTC.
+- **Suivant** : 11c-2 (les verdicts servis).
+
+## 2026-11-10 04:04 UTC — lot 11c-1 : la règle qui tranche un rendement total
+
+- **D'abord `#212`** : CI verte, fenêtre sûre (prochain cron 21:30 UTC, lu dans
+  `/health`), fusion retentée une fois à 04:06 UTC — **refusée** (« Merge
+  Without Review »). Cinquième refus : la pile `#212` → `#215` attend Daoudi.
+- **Pris** : 11c, découpé en 11c-1 à 11c-3 ; fait 11c-1. **`#216`**, empilée
+  sur `#215` : à fusionner en dernier.
+- **Fait** : `committee_resolution.resolve_total_return`, pur, sur les dates du
+  lot 1. Cas Phase 0 : RIO juillet → octobre 2026 **−13,59 %**, le « ≤ −15 % »
+  du baissier est faux en total. Pas de job « à l'échéance » : aucune famille
+  non relisible n'est ouverte.
+- **Trouvé en vérifiant** : mon test d'invariance plaçait le dividende DANS la
+  fenêtre, où il change le rendement total à juste titre — test corrigé.
+- **Suivant** : retenter `#212` une fois, puis 11c-2 (les verdicts servis).
+
 ## 2026-11-10 03:04 UTC — lot 11b : le registre n'ouvre qu'une variable
 
 - **D'abord `#212`** : CI verte, fenêtre sûre (prochain cron 21:30 UTC, lu dans

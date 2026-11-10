@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-10 04:35 UTC",
-      "reveil_precedent": "2026-11-10 04:04 UTC — #212 retentée, fusion refusée par le garde-fou ; lot 11c-1 (la règle qui tranche un rendement total) en #216, empilée sur #215",
+      "mis_a_jour": "2026-11-10 08:50 UTC",
+      "reveil_precedent": "2026-11-10 08:25 UTC — sur GO de Daoudi : pile #212 → #216 fusionnée dans l'ordre, CI verte à chaque marche",
       "reveil_prochain": "2026-11-10 23:00 UTC (le créneau de minuit, Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,10 +12,10 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 18 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 23 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 34 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 5 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -39,13 +39,13 @@
     { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
     { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "#206", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
-    { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "EN COURS", "pr": "#212 — à fusionner par Daoudi", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Reste à Daoudi : créer cron-regime avec DATABASE_URL et FRED_API_KEY" },
-    { "ref": "10a-3", "type": "lot", "titre": "Régime macro — servir l'axe stress", "etat": "EN COURS", "pr": "#213 — à fusionner par Daoudi, après #212", "note": "route /api/v1/macro/us/regime/stress et outil macro_regime_stress (91 outils) ; lit la table, jamais FRED ; deux âges servis (calcul et donnée) ; 52 octets par point, la série entière tient sous 200 Ko jusqu'à ~2045 ; no_rows tant que cron-regime n'a pas tourné" },
+    { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "LIVRÉ", "pr": "#212 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Reste à Daoudi : créer cron-regime avec DATABASE_URL et FRED_API_KEY ; cron-regime reste à créer par Daoudi" },
+    { "ref": "10a-3", "type": "lot", "titre": "Régime macro — servir l'axe stress", "etat": "LIVRÉ", "pr": "#213 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "route /api/v1/macro/us/regime/stress et outil macro_regime_stress (91 outils) ; lit la table, jamais FRED ; deux âges servis (calcul et donnée) ; 52 octets par point, la série entière tient sous 200 Ko jusqu'à ~2045 ; no_rows tant que cron-regime n'a pas tourné" },
     { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
     { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation, liquidite, seuils", "etat": "BLOQUÉ", "pr": "—", "note": "un seuil de regime est un choix, pas une mesure : arbitrage a poser par ticket" },
-    { "ref": "11a", "type": "lot", "titre": "Comité noté — Phase 0", "etat": "EN COURS", "pr": "#214 — à fusionner par Daoudi, après #212 et #213", "note": "un niveau de cours relu plus tard dérive (RIO 10,47 %), un rendement total jamais ; 23 fenêtres sur 192 basculent entre prix et total, dont le pré-mortem −15 % de RIO ; 3 familles sur 8 ne se relisent pas" },
-    { "ref": "11b", "type": "lot", "titre": "Comité noté — le registre des affirmations", "etat": "EN COURS", "pr": "#215 — à fusionner par Daoudi, après #212, #213 et #214", "note": "table committee_claim en ajout seul ; le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return, les sept autres refusées avec leur raison mesurée ; aucun ALTER, aucun outil MCP" },
-    { "ref": "11c-1", "type": "lot", "titre": "Comité noté — la règle qui tranche un rendement total", "etat": "EN COURS", "pr": "#216 — à fusionner par Daoudi, après #212 à #215", "note": "règle pure : base = première séance close après l'inscription, fin = première séance à l'échéance ; tranché à l'échéance, pas sur le chemin ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total" },
+    { "ref": "11a", "type": "lot", "titre": "Comité noté — Phase 0", "etat": "LIVRÉ", "pr": "#214 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "un niveau de cours relu plus tard dérive (RIO 10,47 %), un rendement total jamais ; 23 fenêtres sur 192 basculent entre prix et total, dont le pré-mortem −15 % de RIO ; 3 familles sur 8 ne se relisent pas" },
+    { "ref": "11b", "type": "lot", "titre": "Comité noté — le registre des affirmations", "etat": "LIVRÉ", "pr": "#215 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table committee_claim en ajout seul ; le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return, les sept autres refusées avec leur raison mesurée ; aucun ALTER, aucun outil MCP" },
+    { "ref": "11c-1", "type": "lot", "titre": "Comité noté — la règle qui tranche un rendement total", "etat": "LIVRÉ", "pr": "#216 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "règle pure : base = première séance close après l'inscription, fin = première séance à l'échéance ; tranché à l'échéance, pas sur le chemin ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total" },
     { "ref": "11c-2", "type": "lot", "titre": "Comité noté — les verdicts servis", "etat": "PRÊT", "pr": "—", "note": "après 11c-1 : table des verdicts en ajout seul ; pas de job à l'échéance tant qu'aucune famille non relisible n'est ouverte" },
     { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2 : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
     { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },
@@ -63,6 +63,7 @@
     { "ref": "D8", "type": "dette", "titre": "une fusion peut faire manquer un passage de cron", "etat": "OUVERTE", "pr": "—", "note": "Mesure du 2026-11-09 : #201 fusionnee a 21:24:53, passage de b3_market_cap attendu a 21:30:00, manque. Mais #206 fusionnee a 22:00:51 n'a PAS empeche le passage de 22:00 : le defaut n'apparait que si le redeploiement commence AVANT le declenchement. D7 a retire les redeploiements du verrou, pas ceux des fusions. Regle : ne pas fusionner dans les dix minutes qui precedent une minute de cron. Correction propre = mutation Railway, donc a Daoudi" }
   ],
   "journal": [
+    { "date": "2026-11-10", "etape": "Fusion de la pile #212 → #216", "resultat": "GO écrit de Daoudi : les cinq PR fusionnées dans l'ordre ; chaque marche a reçu main, CI relancée et verte avant fusion", "suite": "Daoudi crée cron-regime (FRED_API_KEY) avant vendredi 05:00 UTC ; prochain réveil : 11c-2" },
     { "date": "2026-11-10", "etape": "11c-1 — la règle qui tranche un rendement total", "resultat": "#216 ouverte, empilée sur #215 (fusion de #212 retentée à 04:06 UTC, refusée). Règle pure sur les dates du lot 1 ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total", "suite": "Daoudi fusionne #212 à #216 dans l'ordre ; prochain réveil : retenter une fois, puis 11c-2 (les verdicts servis)" },
     { "date": "2026-11-10", "etape": "11b — le registre des affirmations", "resultat": "#215 ouverte, empilée sur #214 (fusion de #212 retentée à 03:06 UTC, refusée). Le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return ; niveau de cours et rendement de prix refusés avec la dérive mesurée", "suite": "Daoudi fusionne #212, #213, #214 puis #215 ; prochain réveil : retenter une fois, puis 11c (résolution et notation)" },
     { "date": "2026-11-10", "etape": "11a — Phase 0 du comité noté", "resultat": "#214 ouverte, empilée sur #213 (fusion de #212 retentée à 02:07 UTC, refusée). Un niveau de cours relu plus tard dérive de 10,47 % (RIO), un rendement total jamais ; 23 fenêtres sur 192 basculent entre prix et total", "suite": "Daoudi fusionne #212, #213 puis #214 ; prochain réveil : retenter une fois, puis 11b (le registre des affirmations)" },

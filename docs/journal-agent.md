@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 08:25 UTC — la pile #212 → #216 fusionnée, sur GO de Daoudi
+
+- **GO écrit de Daoudi** dans la discussion : la fusion est passée là où cinq
+  réveils autonomes avaient été refusés. Fenêtre sûre (prochain cron 21:30 UTC).
+- **Ordre tenu** : `#212`, `#213`, `#214`, `#215`, `#216`. Chaque squash rendait
+  la marche suivante `dirty` sur les fichiers d'état : `main` fusionnée dans la
+  branche, côté branche gardé (il contenait déjà tout), arbre identique à la
+  tête vérifié, CI relancée et verte avant chaque fusion.
+- **Reste à Daoudi** : créer `cron-regime` (`python -m scripts.scheduled_refresh
+  --job macro_regime_stress`, cron `0 5 * * 5`, `DATABASE_URL` + `FRED_API_KEY`) —
+  une session cloud n'a pas de jeton Railway. Sans lui, le surveillant rougit
+  vendredi 05:00 UTC.
+- **Suivant** : 11c-2 (les verdicts servis).
+
 ## 2026-11-10 04:04 UTC — lot 11c-1 : la règle qui tranche un rendement total
 
 - **D'abord `#212`** : CI verte, fenêtre sûre (prochain cron 21:30 UTC, lu dans

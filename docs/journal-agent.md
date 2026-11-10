@@ -1,5 +1,20 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 04:04 UTC — lot 11c-1 : la règle qui tranche un rendement total
+
+- **D'abord `#212`** : CI verte, fenêtre sûre (prochain cron 21:30 UTC, lu dans
+  `/health`), fusion retentée une fois à 04:06 UTC — **refusée** (« Merge
+  Without Review »). Cinquième refus : la pile `#212` → `#215` attend Daoudi.
+- **Pris** : 11c, découpé en 11c-1 à 11c-3 ; fait 11c-1. **`#216`**, empilée
+  sur `#215` : à fusionner en dernier.
+- **Fait** : `committee_resolution.resolve_total_return`, pur, sur les dates du
+  lot 1. Cas Phase 0 : RIO juillet → octobre 2026 **−13,59 %**, le « ≤ −15 % »
+  du baissier est faux en total. Pas de job « à l'échéance » : aucune famille
+  non relisible n'est ouverte.
+- **Trouvé en vérifiant** : mon test d'invariance plaçait le dividende DANS la
+  fenêtre, où il change le rendement total à juste titre — test corrigé.
+- **Suivant** : retenter `#212` une fois, puis 11c-2 (les verdicts servis).
+
 ## 2026-11-10 03:04 UTC — lot 11b : le registre n'ouvre qu'une variable
 
 - **D'abord `#212`** : CI verte, fenêtre sûre (prochain cron 21:30 UTC, lu dans

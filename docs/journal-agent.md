@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 01:06 UTC — lot 10a-3 : l'axe stress est servi
+
+- **D'abord `#212`** : CI verte, fenêtre sûre (aucun cron avant 21:30 UTC),
+  fusion retentée une fois à 01:08 UTC — **refusée** (« Merge Without Review »).
+- **Pris** : 10a-3, depuis la branche de `#212`. **`#213`**, empilée : à
+  fusionner APRÈS `#212`.
+- **Fait** : `GET /api/v1/macro/us/regime/stress?weeks=` et l'outil
+  `macro_regime_stress` (91 outils, huit compteurs relevés). Lit la table,
+  jamais FRED ; `computed_age_days` ET `last_observation_age_days` servis.
+- **Mesuré** : 52 octets par point en JSON compact. La série entière (151 Ko)
+  tient sous le plafond MCP de 200 Ko jusqu'à ~3 900 points, **vers 2045** —
+  pas « un siècle » comme mon premier commentaire le disait ; le test l'a vu.
+- **Suivant** : retenter `#212` puis `#213` une fois, puis le lot 11.
+
 ## 2026-11-10 00:05 UTC — lot 10a-2 : l'axe stress devient un jeu reconstruit
 
 - **Pris** : 10a-2, première ligne `PRÊT` (10a-1, la règle, était déjà livrée

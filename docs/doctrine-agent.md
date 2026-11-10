@@ -97,6 +97,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
 - **Lancer du code téléchargé est refusé par le garde-fou** (« Code from External ») — mesuré le 2026-11-09 au lot 8a : un `edge.py` de référence lu sur `raw.githubusercontent.com` (joignable) n'a pas pu être chargé pour comparer un portage. Ne pas contourner : juger le portage par une simulation à valeur connue, graine fixe, et l'écrire. Installer un paquet PyPI dans un dossier à part (`pip install --no-deps --target`) est passé, lui.
 - **L'API de production n'est pas joignable depuis un script** — `finterminal-back-production.up.railway.app` sort en `CONNECT 403` (mesuré le 2026-11-09). Une Phase 0 qui doit lire des données servies les lit par les outils MCP et les **fige** dans `docs/phase0/*.json`, que le script relit.
 - **Daoudi peut fusionner la pile pendant le réveil** — mesuré le 2026-11-09 entre 12:44 et 13:04 UTC : `#187`, `#188`, `#190` puis `#191` fusionnées une à une pendant que `#193` était ouverte. Chaque fusion rend la PR de tête `dirty` sur les fichiers d'état, et aussi sur `doctrine-agent.md` quand la pile y a écrit. Garde : lever les conflits avec la liste rendue par `git diff --name-only --diff-filter=U`, jamais avec une liste de fichiers tapée de mémoire (un marqueur `<<<<<<<` est parti ainsi dans un commit), puis vérifier `grep -rn '^<<<<<<<' docs app tests` vide avant de committer.
+- **Une taille de payload se mesure au format SERVI** — mesuré le 2026-11-10 au
+  lot 10a-3 : la même série de 3 433 points pesait **228 Ko** en `json.dumps`
+  par défaut (espaces après `:` et `,`) et **178 Ko** en JSON compact, celui que
+  rend Starlette — de part et d'autre du plafond MCP de 200 Ko. Mesurer avec
+  `separators=(",", ":")` et les arrondis réellement écrits, sinon on conclut au
+  refus d'une réponse qui passe.
 - **Le pire cas d'un panel n'est pas le pire cas du dépôt** — mesuré le
   2026-11-09 au lot 4 : le panel de dix titres de la Phase 0 voyait
   `ticker_quality` à 74 Ko, sa propre description en documente 169 Ko au

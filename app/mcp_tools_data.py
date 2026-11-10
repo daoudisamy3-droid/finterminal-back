@@ -1155,6 +1155,42 @@ def register(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def macro_regime_stress(weeks: int | None = None) -> dict[str, Any]:
+        """Axe stress du régime macro : probabilité d'être dans le régime agité
+        de `NFCI` (Chicago Fed), Markov à deux régimes.
+
+        LECTURE SEULE d'un calcul HEBDOMADAIRE (vendredi 05:00 UTC), jamais
+        recalculé à l'appel. MESURE, pas un verdict : aucun conseil, aucune
+        tendance tirée de deux dates.
+
+        **Probabilités FILTRÉES** (`probability_basis: "filtered"`) : chaque
+        date ne voit que son passé. Le prix est un RETARD, mesuré : le
+        2020-03-20 la probabilité vaut 0,29 et ne passe à 1,00 que le
+        2020-04-03. Les lissées auraient vu mars tout de suite — en lisant
+        avril. `regime` vaut `stressed` au-dessus de `threshold` (0,5, la
+        convention de l'estimateur), `calm` sinon ; le régime agité est celui
+        de plus grande variance (`variances`, `stressed_regime_index`).
+
+        **DEUX âges, à ne pas confondre** : `computed_age_days` (le job
+        tourne-t-il ?) et `last_observation_age_days` (de quand date la
+        donnée : 7 à 13 jours en temps normal).
+
+        `stress_probability` peut être `null` avec `unavailable_reason`
+        (`fit_did_not_converge`, `fit_failed`, `insufficient_observations`) :
+        l'estimateur a renoncé, aucune valeur n'est inventée. Sans aucun calcul
+        écrit : `source: "none"`, `unavailable_reason: "no_rows"`.
+
+        `weeks` : semaines de la série filtrée servies (défaut 52, au plus
+        5 000 ; la série entière, ~2 900 points, pèse ~151 Ko).
+        """
+        params = {"weeks": weeks} if weeks is not None else None
+        return await relay_get(
+            "/api/v1/macro/us/regime/stress",
+            params,
+            narrow_with="un `weeks` plus petit",
+        )
+
+    @server.tool()
     async def macro_calendar(days: int | None = None) -> dict[str, Any]:
         """Prochaines publications macro US (CPI, PPI, emploi, PIB, PCE, ventes
         de détail, JOLTS, inscriptions au chômage, production industrielle,

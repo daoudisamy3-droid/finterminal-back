@@ -560,4 +560,4 @@ def test_this_change_adds_no_MCP_tool():
     register_discovery(serveur_data)
     noms_data = {t.name for t in asyncio.run(serveur_data.list_tools())}
     assert len(noms_ticker) == 38
-    assert len(noms_data) == 50  # + `portfolio_sizing` (lot 9b), décidé, pas glissé
+    assert len(noms_data) == 51  # + `macro_regime_stress` (lot 10a-3), décidé, pas glissé

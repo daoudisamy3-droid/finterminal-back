@@ -5,7 +5,7 @@
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, quatre tickets
   `arbitrage` sans réponse (`#189`, `#203`, `#204`, `#209`) — rien ne change.
 - **Pris** : 11c-2, découpé en 2a (table + garde), 2b (le passage qui écrit),
-  2c (la lecture) ; fait 2a. PR `PR_A_VENIR`.
+  2c (la lecture) ; fait 2a. PR `#217`.
 - **Fait** : table `committee_verdict` (`claim_id` UNIQUE, horloge de la base),
   garde `committee_verdicts.verdict_row`. Seul `resolved` se fige ;
   `unresolved` reste calculé, le figer interdirait de trancher si la série revient.

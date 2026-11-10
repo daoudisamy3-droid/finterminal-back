@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 03:04 UTC — lot 11b : le registre n'ouvre qu'une variable
+
+- **D'abord `#212`** : CI verte, fenêtre sûre (prochain cron 21:30 UTC, lu dans
+  `/health`), fusion retentée une fois à 03:06 UTC — **refusée** (« Merge
+  Without Review »). Quatrième refus sur la même PR : la pile attend Daoudi.
+- **Pris** : 11b. **`#215`**, empilée sur `#214` : à fusionner en dernier.
+- **Fait** : table `committee_claim` (ajout seul, table neuve, aucun `ALTER`),
+  garde `committee_claims.validate_claim`, `python -m scripts.record_claim`.
+  Le catalogue porte les huit familles de la Phase 0 §3 et **n'ouvre que
+  `total_return`** ; les sept autres sont refusées avec leur raison mesurée.
+- **Trouvé en vérifiant** : un `−` (U+2212) dans un message de refus aurait
+  planté sur la console cp1252 du poste — corrigé, verrouillé par un test.
+- **Suivant** : retenter `#212` une fois, puis 11c (résolution et notation).
+
 ## 2026-11-10 02:05 UTC — lot 11a : une affirmation de cours ne se relit pas en niveau
 
 - **D'abord `#212`** : CI verte, fenêtre sûre (aucun cron avant 21:30 UTC),

@@ -1623,6 +1623,72 @@ class FundValuation(Base):
 # ---------------------------------------------------------------------------
 
 
+class CommitteeClaim(Base):
+    """Une affirmation du comité noté (lot 11b) : falsifiable, horodatée, immuable.
+
+    Le haussier et le baissier écrivent chaque argument sous une forme que le
+    code tranchera à l'échéance — variable, comparateur, seuil, horizon, et
+    l'outil qui la résoudra. Une ligne = une affirmation, en **ajout seul** :
+    ni `updated_at`, ni colonne d'état. La résolution (lot 11c) écrira dans une
+    table à elle, jamais ici — une affirmation dont on pourrait réécrire le
+    verdict sur la même ligne n'est plus opposable à qui l'a écrite.
+
+    Les colonnes sont celles que `committee_claims.validate_claim` rend, et
+    rien d'autre : la garde vit dans le module pur, testée sans base.
+    """
+
+    __tablename__ = "committee_claim"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+    # L'HORLOGE DE LA BASE, comme `fund_proposal.recorded_at` : le point de
+    # départ du rendement est la première clôture POSTÉRIEURE à cet instant,
+    # donc un processus qui le choisirait choisirait son verdict.
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+
+    symbol = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    agent = Column(String, nullable=False, index=True)  # texte libre, comme `role`
+    side = Column(String, nullable=False, index=True)  # BULL ou BEAR
+    variable = Column(String, nullable=False, index=True)  # clé du CATALOGUE
+    comparator = Column(String, nullable=False)  # ">=" ou "<="
+    # En POINTS DE POURCENTAGE : -15.0 veut dire -15 %.
+    threshold = Column(Float, nullable=False)
+    unit = Column(String, nullable=False)
+    # NOT NULL : 23 fenêtres sur 192 changent de côté d'un seuil selon prix ou
+    # total (Phase 0 §2). La base de rendement s'écrit dans la ligne.
+    return_basis = Column(String, nullable=False)
+    horizon_days = Column(Integer, nullable=False)
+    # Posé par le CATALOGUE à l'inscription, jamais par l'agent. Écrit par
+    # ligne : ouvrir une variable ou changer d'outil ne réécrit pas le passé.
+    resolution_tool = Column(String, nullable=False)
+
+    # L'argument, verbatim. Une affirmation sans son argument se note sans
+    # qu'on sache ce qu'elle soutenait.
+    argument = Column(Text, nullable=False)
+    notes = Column(Text, nullable=True)
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. `recorded_at` en ISO, jamais en epoch."""
+        return {
+            "id": self.id,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
+            "symbol": self.symbol,
+            "agent": self.agent,
+            "side": self.side,
+            "variable": self.variable,
+            "comparator": self.comparator,
+            "threshold": self.threshold,
+            "unit": self.unit,
+            "return_basis": self.return_basis,
+            "horizon_days": self.horizon_days,
+            "resolution_tool": self.resolution_tool,
+            "argument": self.argument,
+            "notes": self.notes,
+        }
+
+
 class ExclusionEntry(Base):
     """Une ligne d'une liste d'exclusion publiée, telle qu'elle est publiée.
 

@@ -15,7 +15,7 @@ planifié, son seuil `/health` et son watchdog (« les trois, ou rien ») pour u
 table qui n'aura rien à figer serait du code sans objet. D'où :
 
 - **11c-1** — la règle, pure (ce lot) ;
-- **11c-2** — les verdicts servis : table en ajout seul, lecture seule ;
+- **11c-2** — les verdicts servis : table en ajout seul, lecture seule (découpé en 2a, 2b, 2c : `docs/comite-verdicts.md`) ;
 - **11c-3** — la notation par agent et par côté, poids nul avant 25 soldes.
 
 Le job « à l'échéance » viendra avec la première famille non relisible ouverte,

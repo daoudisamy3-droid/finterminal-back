@@ -1689,6 +1689,73 @@ class CommitteeClaim(Base):
         }
 
 
+class CommitteeVerdict(Base):
+    """Le verdict FIGÉ d'une affirmation du comité noté (lot 11c-2a).
+
+    Une ligne par affirmation tranchée, en **ajout seul** : `claim_id` est
+    UNIQUE, donc une affirmation tranchée ne se re-tranche pas, et c'est le
+    schéma qui le garantit plutôt que le code qui écrit. Ni `updated_at`, ni
+    colonne d'état : seul un verdict `resolved` entre ici
+    (`committee_verdicts.verdict_row`) ; `pending` et `unresolved` restent
+    calculés à la lecture.
+
+    Les deux séances et les deux clôtures sont écrites avec le rendement : le
+    verdict se refait à la main sans relire la source, et une source qui
+    réviserait sa série plus tard ne déplace pas ce qui a été compté à
+    l'agent. La source et la règle d'ajustement de la série sont écrites par
+    ligne pour la même raison.
+
+    Les colonnes sont celles que `committee_verdicts.verdict_row` rend, et rien
+    d'autre : la garde vit dans le module pur, testée sans base.
+    """
+
+    __tablename__ = "committee_verdict"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    claim_id = Column(
+        Integer, ForeignKey("committee_claim.id"), nullable=False, unique=True, index=True
+    )
+    # L'HORLOGE DE LA BASE, comme `committee_claim.recorded_at`.
+    frozen_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+
+    rule = Column(String, nullable=False)  # `committee_verdicts.RULE`
+    evaluated_at = Column(String, nullable=False)  # "maturity_session"
+    base_session = Column(Date, nullable=False)
+    base_close = Column(Float, nullable=False)
+    maturity_date = Column(Date, nullable=False)
+    end_session = Column(Date, nullable=False)
+    end_close = Column(Float, nullable=False)
+    # En POINTS DE POURCENTAGE, arrondi à six décimales comme la règle le
+    # compare (`committee_resolution._DECIMALS`).
+    total_return_pct = Column(Float, nullable=False)
+    # Le verdict de l'AFFIRMATION, pas du côté : la notation lit `side` sur
+    # la ligne de l'affirmation.
+    claim_holds = Column(Boolean, nullable=False)
+    series_source = Column(String, nullable=False)  # yfinance seule, cf. la garde
+    adjustment_rule = Column(String, nullable=False)  # source_adj_close
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. Dates et instants en ISO, jamais en epoch."""
+        return {
+            "id": self.id,
+            "claim_id": self.claim_id,
+            "frozen_at": self.frozen_at.isoformat() if self.frozen_at else None,
+            "rule": self.rule,
+            "evaluated_at": self.evaluated_at,
+            "base_session": self.base_session.isoformat() if self.base_session else None,
+            "base_close": self.base_close,
+            "maturity_date": self.maturity_date.isoformat() if self.maturity_date else None,
+            "end_session": self.end_session.isoformat() if self.end_session else None,
+            "end_close": self.end_close,
+            "total_return_pct": self.total_return_pct,
+            "claim_holds": self.claim_holds,
+            "series_source": self.series_source,
+            "adjustment_rule": self.adjustment_rule,
+        }
+
+
 class ExclusionEntry(Base):
     """Une ligne d'une liste d'exclusion publiée, telle qu'elle est publiée.
 

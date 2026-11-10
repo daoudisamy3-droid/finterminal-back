@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 00:05 UTC — lot 10a-2 : l'axe stress devient un jeu reconstruit
+
+- **Pris** : 10a-2, première ligne `PRÊT` (10a-1, la règle, était déjà livrée
+  par `#206` sans que la file le dise — corrigé, comme 8b-2 resté `EN COURS`
+  alors que `#194` avait fusionné).
+- **Fait** : table `macro_regime_stress`, `scripts.refresh_macro_regime`, job
+  `macro_regime_stress`, seuil `/health` de 10 jours sur le JOUR DU CALCUL ;
+  le surveillant suit sans code neuf. 10a-3 (route + outil MCP) découpé.
+- **Mesuré** : FRED date la livraison de `NFCI` du **jeudi**
+  (`realtime_start` 2026-11-05), pas du mercredi — d'où un cron le **vendredi**.
+- **Attend Daoudi** : créer `cron-regime` avec `FRED_API_KEY` (§c sexies de
+  `docs/scheduled-refreshes.md`), sinon le surveillant rougit vendredi 05:00 UTC.
+- **Suivant** : 10a-3.
+
 ## 2026-11-09 — lot 8c : le barème publié contredit ce que le compte a payé
 
 - **Le blocage n'en était pas un.** `www.xtb.com` refuse la connexion depuis le

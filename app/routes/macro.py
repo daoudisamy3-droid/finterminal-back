@@ -19,19 +19,27 @@ en 200, jamais 500 ; paramètre invalide en 422 avant tout appel.
 (EIA). Les deux répondent **sans aucune clé** ; `EIA_API_KEY` n'ouvre que le
 bloc `seasonal` du pétrole, dont la raison d'indisponibilité nomme la variable
 à poser plutôt qu'une panne.
+
+Régime (`docs/phase0/regime-macro.md`) : `/us/regime/stress` LIT la table
+`macro_regime_stress` écrite par le job hebdomadaire (lot 10a-2) — elle ne
+calcule rien, et ne va jamais chez FRED.
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from sqlalchemy import select
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.db import database as db_module
+from app.db.models import MacroRegimeStress
 from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
 from app.services import euro_curve
@@ -841,3 +849,96 @@ async def energy_gas_storage(request: Request) -> dict[str, Any]:
             ),
         },
     }
+
+
+# Lot 10a-3. Défaut : un an de semaines. Plafond de la ROUTE : 5 000, au-dessus
+# des 2 913 observations de `NFCI` au 2026-10-30. Le plafond du TRANSPORT MCP
+# (200 Ko) mord avant : 52 octets par point en JSON compact, mesuré, donc la
+# série entière (151 Ko) passe, et passera jusqu'à ~3 900 points — vers 2045 à
+# 52 par an. Au-delà, le relais refuse en nommant `weeks` : c'est un refus
+# explicite, pas une troncature. Un agent PEUT demander la série entière, il ne
+# la reçoit pas par défaut.
+REGIME_DEFAULT_WEEKS = 52
+REGIME_MAX_WEEKS = 5_000
+REGIME_STRESS_SERIES_ID = "NFCI"
+
+
+def _stress_payload(row: MacroRegimeStress, *, today: date, weeks: int) -> dict[str, Any]:
+    """La ligne du dernier calcul, telle qu'écrite, plus ses DEUX âges.
+
+    `computed_age_days` dit si le JOB tourne ; `last_observation_age_days` dit
+    de quand date la DONNÉE — 7 à 13 jours quand tout va bien, puisque FRED
+    livre `NFCI` le jeudi pour la semaine close le vendredi d'avant. Servir le
+    premier seul ferait passer une probabilité d'il y a deux semaines pour celle
+    du jour.
+    """
+    series = json.loads(row.series or "[]")
+    tail = series[-weeks:] if series else []
+    return {
+        "series_id": row.series_id,
+        "probability_basis": row.probability_basis,
+        "threshold": row.threshold,
+        "stress_probability": row.stress_probability,
+        "regime": row.regime,
+        "stressed_regime_index": row.stressed_regime_index,
+        "variances": json.loads(row.variances) if row.variances else None,
+        "converged": row.converged,
+        "unavailable_reason": row.unavailable_reason,
+        "fit_error": row.fit_error,
+        "computed_on": row.computed_on.isoformat(),
+        "computed_at": row.computed_at.isoformat() if row.computed_at else None,
+        "computed_age_days": (today - row.computed_on).days,
+        "first_observation": (
+            row.first_observation.isoformat() if row.first_observation else None
+        ),
+        "last_observation": (
+            row.last_observation.isoformat() if row.last_observation else None
+        ),
+        "last_observation_age_days": (
+            (today - row.last_observation).days if row.last_observation else None
+        ),
+        "observations": row.observations,
+        "series_points_total": len(series),
+        "series_points_served": len(tail),
+        "series": tail,
+    }
+
+
+@router.get("/us/regime/stress")
+async def macro_regime_stress(
+    weeks: int = Query(
+        REGIME_DEFAULT_WEEKS,
+        ge=1,
+        le=REGIME_MAX_WEEKS,
+        description=(
+            "Nombre de semaines de la série filtrée servies, les plus récentes. "
+            f"Défaut {REGIME_DEFAULT_WEEKS}, au plus {REGIME_MAX_WEEKS}."
+        ),
+    ),
+) -> dict[str, Any]:
+    """L'axe stress du régime macro : le dernier calcul écrit, jamais un calcul à la requête.
+
+    Aucune ligne → `no_rows` (le job n'a jamais écrit : service `cron-regime`
+    absent, ou pas encore passé). Base injoignable → `store_unreachable`. Les
+    deux en 200 : une absence nommée, jamais une probabilité par défaut.
+    """
+    factory = db_module.AsyncSessionLocal
+    if factory is None:
+        return {"source": "none", "data": None, "unavailable_reason": "store_unreachable"}
+    try:
+        async with factory() as session:
+            row = (
+                await session.execute(
+                    select(MacroRegimeStress)
+                    .where(MacroRegimeStress.series_id == REGIME_STRESS_SERIES_ID)
+                    .order_by(MacroRegimeStress.computed_on.desc())
+                    .limit(1)
+                )
+            ).scalar_one_or_none()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("macro/us/regime/stress indisponible : %s", type(exc).__name__)
+        return {"source": "none", "data": None, "unavailable_reason": "store_unreachable"}
+    if row is None:
+        return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
+    today = datetime.now(timezone.utc).date()
+    return {"source": "database", "data": _stress_payload(row, today=today, weeks=weeks)}

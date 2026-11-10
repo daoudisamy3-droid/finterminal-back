@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-10 00:40 UTC",
-      "reveil_precedent": "2026-11-10 00:05 UTC — lot 10a-2 : l'axe stress devient un jeu reconstruit (#212), cron le vendredi car FRED livre NFCI le jeudi ; reste à Daoudi le service cron-regime avec FRED_API_KEY",
+      "mis_a_jour": "2026-11-10 00:26 UTC",
+      "reveil_precedent": "2026-11-10 00:05 UTC — lot 10a-2 (#212, CI verte, fusion refusée par le garde-fou : à fusionner par Daoudi) ; cron le vendredi car FRED livre NFCI le jeudi ; reste le service cron-regime avec FRED_API_KEY",
       "reveil_prochain": "2026-11-10 01:00 UTC",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,10 +12,10 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 19 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 18 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 29 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -39,7 +39,7 @@
     { "ref": "9a", "type": "lot", "titre": "Taille selon la volatilite — la regle", "etat": "LIVRÉ", "pr": "—", "note": "module pur et teste : sigma propre, les DEUX plafonds par sous-jacent, plafonds qui mordent servis. Sur ce portefeuille les plafonds determinent tout (5 sous-jacents x 20 %) et TMDX, la plus volatile, est poussee a son plafond. Plancher 742 EUR contre 87 EUR au plus gros ordre reel" },
     { "ref": "9b", "type": "lot", "titre": "Taille selon la volatilite — l'exposition", "etat": "LIVRÉ", "pr": "—", "note": "route /portfolio/sizing et outil portfolio_sizing : 90 outils MCP, huit compteurs releves dans sept fichiers. Les sigma viennent de get_risk par le meme appel. Panier d'actions entieres en bloc separe, en USD, aux clotures de l'as_of du bloc risque" },
     { "ref": "10a-1", "type": "lot", "titre": "Regime macro — la regle de l'axe stress", "etat": "LIVRÉ", "pr": "#206", "note": "module pur et teste : probabilites FILTREES nommees, regime agite lu sur la plus grande variance, non convergence rendue en null avec sa raison, aucun mot de verdict" },
-    { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "LIVRÉ", "pr": "#212", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Reste à Daoudi : créer cron-regime avec DATABASE_URL et FRED_API_KEY" },
+    { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "EN COURS", "pr": "#212 — à fusionner par Daoudi", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Reste à Daoudi : créer cron-regime avec DATABASE_URL et FRED_API_KEY" },
     { "ref": "10a-3", "type": "lot", "titre": "Régime macro — servir l'axe stress", "etat": "PRÊT", "pr": "—", "note": "route et outil MCP qui lisent macro_regime_stress ; last_observation servi à côté de computed_on" },
     { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
     { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation, liquidite, seuils", "etat": "BLOQUÉ", "pr": "—", "note": "un seuil de regime est un choix, pas une mesure : arbitrage a poser par ticket" },
@@ -58,7 +58,7 @@
     { "ref": "D8", "type": "dette", "titre": "une fusion peut faire manquer un passage de cron", "etat": "OUVERTE", "pr": "—", "note": "Mesure du 2026-11-09 : #201 fusionnee a 21:24:53, passage de b3_market_cap attendu a 21:30:00, manque. Mais #206 fusionnee a 22:00:51 n'a PAS empeche le passage de 22:00 : le defaut n'apparait que si le redeploiement commence AVANT le declenchement. D7 a retire les redeploiements du verrou, pas ceux des fusions. Regle : ne pas fusionner dans les dix minutes qui precedent une minute de cron. Correction propre = mutation Railway, donc a Daoudi" }
   ],
   "journal": [
-    { "date": "2026-11-10", "etape": "10a-2 — jeu reconstruit de l'axe stress", "resultat": "#212 : table macro_regime_stress, job vendredi 05:00 UTC (FRED livre NFCI le jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé ; 4 042 tests verts", "suite": "Daoudi crée cron-regime (DATABASE_URL + FRED_API_KEY) ; prochain réveil : 10a-3, route et outil MCP" },
+    { "date": "2026-11-10", "etape": "10a-2 — jeu reconstruit de l'axe stress", "resultat": "#212 CI verte, fusion refusée par le garde-fou — à fusionner par Daoudi. Table macro_regime_stress, job vendredi 05:00 UTC (FRED livre NFCI le jeudi, mesuré), seuil /health 10 j sur le jour du calcul ; 4 042 tests verts", "suite": "Daoudi crée cron-regime (DATABASE_URL + FRED_API_KEY) ; prochain réveil : 10a-3, route et outil MCP" },
     { "date": "2026-11-09", "etape": "La suite etait rouge cinq minutes par soir, et personne ne le savait", "resultat": "Trouve en fusionnant : CI rouge sur un commit de DOCUMENTATION, verte vingt minutes plus tot sur le meme code. test_a_run_AFTER_the_expected_hour_is_observed datait sa ligne de now - 5 min, or discovery_market porte le cron 0 23 * * 1-5 : entre 23:00 et 23:05 UTC un jour ouvre, cette ligne tombe AVANT l'heure attendue et le verdict juste devient false. La suite etait donc rouge cinq minutes par soir, sans qu'aucune ligne de code ait bouge. Corrige par une ligne datee de now, posterieure a l'heure attendue par construction.", "suite": "aucune : le defaut etait dans le test, pas dans la regle servie" },
     { "date": "2026-11-09", "etape": "Dette D8 — une fusion peut faire manquer un passage de cron", "resultat": "Trouve en verifiant la production apres les fusions de la nuit. #201 fusionnee a 21:24:53, passage de b3_market_cap attendu a 21:30:00 : manque. Et l'asymetrie est le resultat : #206 fusionnee a 22:00:51 n'a PAS empeche le passage de 22:00:00, demarre a 22:02 en ok. Le defaut n'apparait que quand le redeploiement commence AVANT le declenchement. D7 avait retire les douze redeploiements du verrou ; elle n'a rien change a ceux des fusions. La duree d'un redeploiement n'est pas mesuree, donc la cause reste une hypothese coherente avec deux observations.", "suite": "regle appliquee des ce soir : la derniere fusion a attendu la fin de la fenetre de 23:00" },
     { "date": "2026-11-09", "etape": "Lot 3 — la moitie MSCI de ses sources est levee", "resultat": "La meme methode que pour le bareme XTB : msci.com est joignable depuis le poste, le lecteur web ne decode pas le PDF, et pypdf rend les quinze pages. Transcrite avec ses pages. Trois pieges que la liste courte laisse tomber : l'hotellerie et la musique sont dans les activites prohibees, les detaillants autant que les producteurs, et l'information manquante vaut EXCLUSION chez MSCI. Et deux seuils par ratio, l'entree plus basse que le maintien. Le document se date de MAI 2016 : materiau de Phase 0, pas source d'une regle servie. S&P reste en 403, y compris depuis le poste.", "suite": "Daoudi : enregistrer le PDF S&P dans docs/sources/, confirmer la version MSCI" },

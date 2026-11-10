@@ -12,7 +12,9 @@
   (`realtime_start` 2026-11-05), pas du mercredi — d'où un cron le **vendredi**.
 - **Attend Daoudi** : créer `cron-regime` avec `FRED_API_KEY` (§c sexies de
   `docs/scheduled-refreshes.md`), sinon le surveillant rougit vendredi 05:00 UTC.
-- **Suivant** : 10a-3.
+- **Non fusionnée** : `#212`, CI verte, fusion refusée par le garde-fou
+  (« Merge Without Review ») à 00:24 UTC — à fusionner par Daoudi.
+- **Suivant** : retenter `#212` une fois, puis 10a-3 depuis sa branche.
 
 ## 2026-11-09 — lot 8c : le barème publié contredit ce que le compte a payé
 

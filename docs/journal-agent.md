@@ -11,7 +11,8 @@
 - **Pris** : 11c-2b ; **`#218`**, empilée sur `#217`. Mesuré par le MCP sur RIO.L :
   niveaux identiques au bit près entre `6mo` et `1y`, coupon en pence (7 525 p
   impliqués) — la règle reconstruite s'ouvre. Devise absente = aucun verdict.
-- **Suivant** : retenter `#217`/`#218`, puis 11c-2b2 depuis la branche de `#218`.
+- **Fusionnées le 2026-11-11 vers 10:45 UTC** sur GO écrit de Daoudi : `#217`, puis `#218`.
+- **Suivant** : 11c-2b2, brancher le passage sur le job du soir.
 
 ## 2026-11-10 23:00 UTC — lot 11c-2a : les verdicts se figent, en ajout seul
 

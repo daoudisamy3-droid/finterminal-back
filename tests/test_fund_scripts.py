@@ -219,7 +219,10 @@ def test_le_job_du_soir_est_dans_la_grille_avec_sa_cadence_et_son_seuil():
     from app.services.scheduled_refresh import JOBS
 
     job = JOBS["fund_valuation"]
-    assert job.steps == (("scripts.value_fund_book",),)
+    # La valorisation PUIS le passage du comité (lot 11c-2b2) : `run_steps`
+    # s'arrête au premier échec, donc cet ordre est ce qui garantit qu'un
+    # passage en échec n'empêche jamais la séance du livre d'être écrite.
+    assert job.steps == (("scripts.value_fund_book",), ("scripts.resolve_claims",))
     assert job.scheduled is True
     assert job.dataset in config.FRESHNESS_MAX_AGE_DAYS
     assert job.dataset in _FRESHNESS_SOURCES

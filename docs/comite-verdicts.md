@@ -81,9 +81,14 @@ choses, et la deuxième exige une mesure qu'aucun lot n'a encore faite :
 - une source muette n'écrit rien (`series_unavailable`) et nomme le symbole ;
 - `pending` et `unresolved` sont comptés par raison, jamais écrits.
 
-**Pas encore planifié, et c'est une décision.** Le brancher en fin du job du
-soir `fund_valuation` (23:30 UTC, même service Railway, aucune mutation de
-service) est l'étape 11c-2b2 de la file : un passage de plus dans un job qui
-tourne déjà, pas un jeu reconstruit, donc ni seuil `/health` ni surveillant
-neuf (règle 3 de la doctrine). Il se fait dans sa propre PR pour que la
-fusion du passage et son déclenchement automatique restent deux décisions.
+**Planifié en deuxième étape du job du soir** (lot 11c-2b2) : `fund_valuation`
+enchaîne `scripts.value_fund_book` puis `scripts.resolve_claims`, 23:30 UTC du
+lundi au vendredi, même service Railway, aucune mutation de service. Pas un jeu
+reconstruit, donc ni seuil `/health` ni surveillant neuf (règle 3 de la
+doctrine). **L'ordre est la garantie** : `run_steps` s'arrête au premier échec,
+donc un passage en échec ne peut pas empêcher la séance du livre d'être écrite
+— l'ordre inverse le pourrait. Marge mesurée sur un an de soirs : 1 h 20 au
+plus juste avant le cron suivant. Ce que le branchement ne couvre pas : le
+surveillant classe sain un job en `failed` (dette **D9**) ; un passage en échec
+se voit dans `/health` (`last_run.outcome`) et dans Railway (code de sortie
+relayé), pas dans l'alerte. Mesures : `docs/phase0/comite-job-soir.md`.

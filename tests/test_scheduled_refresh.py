@@ -1122,3 +1122,105 @@ def test_the_backlog_stays_QUIET_only_while_the_published_rows_are_FRESH():
     assert arriere == [] and len(alerts) == 1
     assert "JEU PÉRIMÉ" in alerts[0]
     assert _run_watchdog({"universe": entry}) == 1
+
+
+# ---------------------------------------------------------------------------
+# Dette D9 : un passage CONSTATÉ peut être un passage RATÉ
+#
+# Mesuré le 2026-11-11 au lot 11c-2b2 (`docs/phase0/comite-job-soir.md` §3) :
+# servi un `fund_valuation` dont `last_run.outcome` vaut `failed`, le
+# surveillant rendait 0 alerte et le classait sain. Il lisait l'âge et le
+# passage constaté, jamais l'issue — pour toute la grille. Le même jour, en
+# production, aucun des onze jeux ne servait de `failed` : la règle n'ajoute
+# aucune alerte à l'état présent.
+# ---------------------------------------------------------------------------
+
+
+def _failed(entry: dict[str, Any], *, code: int = 1) -> dict[str, Any]:
+    entry["schedule"]["last_run"] = {
+        "started_at": "2026-09-19T00:00:00+00:00",
+        "outcome": "failed",
+        "exit_code": code,
+        "reason": "périmé ; étape 2/2 en échec (code 1) : scripts.resolve_claims",
+    }
+    return entry
+
+
+def test_a_FAILED_run_wakes_the_watchdog_even_when_the_data_is_still_FRESH():
+    import scripts.check_schedules as watchdog
+
+    payload = {"exclusions": _failed(_entry(stale=False, age=1, cap=10))}
+    alerts, undecided, healthy, arriere = watchdog._verdict(payload)
+    assert healthy == [] and undecided == [] and arriere == []
+    assert len(alerts) == 1
+    ligne = alerts[0]
+    assert "PASSAGE EN ÉCHEC" in ligne
+    # Le code relayé et l'étape nommée sont DANS la ligne : c'est ce qui dit où
+    # chercher, sans ouvrir Railway.
+    assert "code 1" in ligne and "scripts.resolve_claims" in ligne
+    assert _run_watchdog(payload) == 1
+
+
+def test_the_D9_case_an_empty_fund_book_with_a_failed_pass_is_no_longer_healthy():
+    """Le cas exact de la Phase 0 : livre vide (`rows_expected.count == 0`,
+    donc un vide légitime) mais passage du comité en échec."""
+    import scripts.check_schedules as watchdog
+
+    entry = _failed(_entry(reason="no_rows"))
+    entry["stale"] = None
+    entry["rows_expected"] = {"count": 0, "criterion": "c"}
+    alerts, _, healthy, _ = watchdog._verdict({"fund_valuation": entry})
+    assert healthy == [] and len(alerts) == 1
+    assert "PASSAGE EN ÉCHEC" in alerts[0]
+
+
+def test_a_failed_run_wins_over_the_upstream_backlog():
+    """Un arriéré amont sort en 0 ; un échec, lui, se répare en relançant. Le
+    signal réparable passe devant, comme pour le passage manqué."""
+    import scripts.check_schedules as watchdog
+
+    entry = _failed(_universe_stale(over=2785, withdrawn_over=2785))
+    alerts, _, _, arriere = watchdog._verdict({"universe": entry})
+    assert arriere == [] and len(alerts) == 1
+    assert "PASSAGE EN ÉCHEC" in alerts[0]
+    assert _run_watchdog({"universe": entry}) == 1
+
+
+def test_the_relayed_exit_code_is_printed_as_is_never_flattened():
+    import scripts.check_schedules as watchdog
+
+    payload = {"exclusions": _failed(_entry(), code=3)}
+    alerts, _, _, _ = watchdog._verdict(payload)
+    assert "code 3" in alerts[0]
+
+
+def test_ok_skipped_and_locked_runs_are_judged_exactly_as_before():
+    import scripts.check_schedules as watchdog
+
+    for outcome in ("ok", "skipped", "locked"):
+        entry = _entry()
+        entry["schedule"]["last_run"]["outcome"] = outcome
+        alerts, _, healthy, _ = watchdog._verdict({"exclusions": entry})
+        assert alerts == [] and len(healthy) == 1, outcome
+
+
+def test_a_missed_run_is_said_once_even_if_the_older_run_failed():
+    """`expected_run_observed: false` : le `last_run` est ANTÉRIEUR à l'heure
+    attendue. Son échec est de l'histoire ; le manque est le fait du jour."""
+    import scripts.check_schedules as watchdog
+
+    entry = _failed(_entry(observed=False))
+    alerts, _, _, _ = watchdog._verdict({"exclusions": entry})
+    assert len(alerts) == 1 and "PASSAGE MANQUÉ" in alerts[0]
+
+
+def test_a_failed_MANUAL_run_is_not_read_and_that_is_the_named_limit():
+    """Un job manuel n'a pas d'heure attendue (`expected_run_observed: null`) :
+    son échec a été vu par l'humain qui l'a lancé, et l'alerter tous les jours
+    jusqu'à la relance serait l'alarme perpétuelle que `health.py` proscrit.
+    Limite écrite dans le module ; ce test la rend visible si elle change."""
+    import scripts.check_schedules as watchdog
+
+    entry = _failed(_entry(observed=None, mode="manual"))
+    alerts, _, healthy, _ = watchdog._verdict({"financial_metrics": entry})
+    assert alerts == [] and len(healthy) == 1

@@ -35,9 +35,11 @@ def test_only_the_retained_order_protects_the_valuation():
     assert JOBS["fund_valuation"].steps == (m.VALUE, m.PASS)
 
 
-def test_the_watchdog_does_not_read_a_failed_outcome_yet():
-    # Dette D9, mesurée ici : quand le surveillant lira `outcome`, ce test
-    # tombe, et c'est le signal de fermer la dette — pas de le mettre à jour.
+def test_the_watchdog_now_reads_a_failed_outcome():
+    # Dette D9, mesurée ici le 2026-11-11 : le surveillant classait SAIN ce
+    # passage en échec. Ce test l'épinglait tel quel avec la consigne « quand il
+    # tombe, fermer la dette » ; il est tombé avec la correction, et il porte
+    # désormais le verdict attendu sur le même instantané.
     snap = json.loads(m.SNAPSHOT.read_text(encoding="utf-8"))
     last = dict(snap["fund_valuation"]["last_run"], outcome="failed", exit_code=1)
     entry = {
@@ -52,4 +54,5 @@ def test_the_watchdog_does_not_read_a_failed_outcome_yet():
         },
     }
     alerts, _, healthy, _ = m._verdict({"fund_valuation": entry})
-    assert alerts == [] and len(healthy) == 1
+    assert healthy == [] and len(alerts) == 1
+    assert "PASSAGE EN ÉCHEC" in alerts[0] and "code 1" in alerts[0]

@@ -42,6 +42,12 @@ Railway (`scheduled_refresh` relaie le code de sortie), pas dans l'alerte.
 Ouvert en dette **D9**, hors de ce lot : c'est un changement du surveillant,
 pour toute la grille.
 
+**Fermé le 2026-11-11** (dette D9) : `check_schedules._failed_run` alerte
+`PASSAGE EN ÉCHEC`, avec le code relayé et l'étape nommée, sur tout
+`last_run.outcome == "failed"` d'un passage constaté. Le même jour, en
+production, aucun des onze jeux de `/health` ne servait de `failed` : la règle
+n'ajoute aucune alerte à l'état présent.
+
 ## Ce qui reste vrai sans être mesuré ici
 
 - Le service cron n'appelle pas `init_db` : `committee_verdict` (lot 11c-2a)

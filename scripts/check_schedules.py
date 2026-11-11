@@ -32,7 +32,7 @@ deux sorties pour que le lien ne se défasse pas en silence.
 | code | sens |
 |---|---|
 | **0** | rien à signaler, OU rien de décidable (`expected_run_observed` à `null`) |
-| **1** | au moins un passage attendu non constaté, ou au moins un jeu périmé |
+| **1** | au moins un passage attendu non constaté ou en échec, ou au moins un jeu périmé |
 | **3** | base indisponible — on ne peut même pas lire l'état |
 
 ## L'arriéré amont n'est pas un retard — troisième verdict, et il sort en 0
@@ -185,6 +185,35 @@ def _upstream_backlog(entry: dict[str, Any]) -> tuple[int, int] | None:
     return over, confirmed_age
 
 
+def _failed_run(schedule: dict[str, Any]) -> str | None:
+    """Le passage constaté a-t-il ÉCHOUÉ ? Rend la ligne qui le dit, sinon `None`.
+
+    **Dette D9, mesurée le 2026-11-11** (`docs/phase0/comite-job-soir.md` §3) :
+    servi un `fund_valuation` dont `last_run.outcome` valait `failed`, ce
+    surveillant rendait 0 alerte et le classait sain. Il lisait l'âge et le
+    passage constaté, jamais l'issue — pour toute la grille. Le service cron
+    rougissait (`scheduled_refresh` relaie le code), mais pas l'alerte, alors
+    qu'un passage du comité en échec laisse un jeu `no_rows` légitime et frais.
+
+    Lu seulement quand `expected_run_observed` vaut `true` : le `last_run` est
+    alors le passage attendu lui-même. À `false`, le manque est le fait du
+    jour et il est déjà dit ; à `null` (job manuel, journalisation tardive),
+    il n'y a pas d'heure attendue, et l'humain qui a lancé le job a vu son
+    échec — l'alerter chaque jour jusqu'à la relance serait l'alarme
+    perpétuelle que `health.py` proscrit. C'est la limite nommée.
+
+    Le code est relayé tel quel (2 refus de configuration, 3 source muette) et
+    `reason` nomme l'étape : la ligne dit où chercher sans ouvrir Railway.
+    """
+    last = schedule.get("last_run") or {}
+    if last.get("outcome") != "failed":
+        return None
+    return (
+        f"commencé {last.get('started_at')} | code {last.get('exit_code')} | "
+        f"{last.get('reason') or 'raison non servie'}"
+    )
+
+
 def _verdict(
     payload: dict[str, Any],
 ) -> tuple[list[str], list[str], list[str], list[str]]:
@@ -201,6 +230,10 @@ def _verdict(
 
     Les fondre ferait perdre la précocité du premier ; n'en garder qu'un
     laisserait passer l'autre moitié des pannes.
+
+    Un troisième motif, lu avant la péremption : **passage en échec** — le cron
+    a tourné à l'heure, et il a raté (cf. `_failed_run`). Ni l'âge ni le
+    passage constaté ne le voient.
 
     Et un troisième état, qui n'est ni l'un ni l'autre : **l'arriéré amont**,
     un jeu périmé dont tout le retard est porté par des lignes que l'amont ne
@@ -229,6 +262,8 @@ def _verdict(
             alerts.append(
                 f"{name} | PASSAGE MANQUÉ | attendu {expected} | dernier {seen}"
             )
+        elif observed is True and (failed := _failed_run(schedule)):
+            alerts.append(f"{name} | PASSAGE EN ÉCHEC | {failed}")
         elif stale is True and (backlog := _upstream_backlog(entry or {})):
             rows, confirmed_age = backlog
             arriere.append(

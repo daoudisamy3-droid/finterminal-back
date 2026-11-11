@@ -13,7 +13,8 @@
   `unresolved` reste calculé, le figer interdirait de trancher si la série revient.
 - **Trouvé en vérifiant** : `ticker_ohlcv` `1day` a trois jambes, et seule
   yfinance sert un rendement total mesuré — la garde refuse FMP et TwelveData.
-- **Suivant** : retenter `#217` une fois, puis 11c-2b depuis sa branche.
+- **Fusionnée le 2026-11-11 à 10:35 UTC** sur GO écrit de Daoudi.
+- **Suivant** : 11c-2b, mesurer d'abord par le MCP la reconstruction pence.
 
 ## 2026-11-10 08:25 UTC — la pile #212 → #216 fusionnée, sur GO de Daoudi
 

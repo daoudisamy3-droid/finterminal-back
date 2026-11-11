@@ -579,7 +579,7 @@ JOBS: dict[str, Job] = {
     "fund_valuation": Job(
         name="fund_valuation",
         dataset="fund_valuation",
-        steps=(("scripts.value_fund_book",),),
+        steps=(("scripts.value_fund_book",), ("scripts.resolve_claims",)),
         min_interval_days=1,
         where="railway",
         cron="30 23 * * 1-5",
@@ -612,6 +612,19 @@ JOBS: dict[str, Job] = {
             "Un soir sans aucune ligne n'est PAS un échec : le livre peut être "
             "vide, et sortir en code non nul apprendrait à ignorer l'alerte du "
             "cron.",
+            "**Deuxième étape : le passage du comité noté** "
+            "(`scripts.resolve_claims`, lot 11c-2b2), qui tranche et fige les "
+            "affirmations échues. APRÈS la valorisation et jamais avant : "
+            "`run_steps` s'arrête à la première étape en échec, donc dans cet "
+            "ordre un passage en échec ne peut pas empêcher la séance du livre "
+            "d'être écrite, et l'ordre inverse le pourrait (mesuré, "
+            "`docs/phase0/comite-job-soir.md`). Un passage en échec sort le job "
+            "en `failed` avec l'étape nommée ; le verdict d'une affirmation ne "
+            "dépend pas du soir où on le calcule (il se lit à la séance "
+            "d'échéance), donc un soir manqué se rattrape au suivant.",
+            "Pas un jeu reconstruit : ni seuil `/health` ni surveillant neuf. "
+            "Marge mesurée sur un an de soirs, valorisation plus dix minutes : "
+            "1 h 20 au plus juste (le 31 décembre, avant `universe`).",
         ),
     ),
     "exclusions": Job(

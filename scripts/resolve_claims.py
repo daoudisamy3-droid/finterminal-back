@@ -11,8 +11,9 @@ IDEMPOTENT PAR LE SCHÉMA : `claim_id` est UNIQUE, et seules les affirmations
 sans verdict sont lues. Une relance ne change rien ; `pending` et `unresolved`
 ne s'écrivent pas et se recalculent au passage suivant.
 
-Pas encore planifié : le brancher sur le job du soir est une décision écrite
-dans `docs/comite-verdicts.md`, pas un effet de bord de ce script.
+Planifié comme DEUXIÈME étape du job `fund_valuation` (23:30 UTC, lundi à
+vendredi), après la valorisation du livre — lot 11c-2b2,
+`docs/phase0/comite-job-soir.md`. Reste lançable à la main.
 
 Codes de sortie : 0 succès (zéro verdict compris), 3 base indisponible, 1 le reste.
 """

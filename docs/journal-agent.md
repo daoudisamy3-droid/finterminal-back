@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-11 01:04 UTC — lot 11c-2b2 : le passage branché après la valorisation
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#217` et `#218` vertes et `clean` ;
+  quatre tickets `arbitrage` sans réponse — rien ne change.
+- **`#217` retentée une fois** à 01:06 UTC (prochain cron 21:30) — **refusée**
+  (« Merge Without Review »). La pile `#217` → `#218` → `#219` attend Daoudi.
+- **Pris** : 11c-2b2 ; **`#219`**, empilée sur `#218`. `fund_valuation` enchaîne
+  la valorisation PUIS `resolve_claims`. Mesuré : l'ordre inverse perdrait la
+  séance du livre sur un passage en échec ; marge minimale 1 h 20 sur un an.
+- **Trouvé en vérifiant** : le surveillant classe SAIN un job `failed` — il ne
+  lit pas `outcome`, pour toute la grille. Ouvert en dette **D9**, épinglé.
+- **Fusionnée le 2026-11-11** sur GO écrit de Daoudi, après `#217` et `#218`.
+- **Suivant** : 11c-2c (la lecture), depuis `main`.
+
 ## 2026-11-11 00:05 UTC — lot 11c-2b : le passage qui fige, pence mesuré d'abord
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#217` verte et `clean` ; quatre

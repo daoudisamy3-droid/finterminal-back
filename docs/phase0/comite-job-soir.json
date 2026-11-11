@@ -1,0 +1,22 @@
+{
+  "source": "outil MCP FinTerminal `health`, lu le 2026-11-11 a 01:05:03 UTC (champ `timestamp` du payload)",
+  "fund_valuation": {
+    "cron": "30 23 * * 1-5",
+    "unavailable_reason": "no_rows",
+    "rows_expected": {"count": 0},
+    "last_run": {
+      "outcome": "ok",
+      "reason": "jeu absent ou table vide ; 1 étape(s) exécutée(s)",
+      "started_at": "2026-11-10T23:30:34.157075+00:00",
+      "finished_at": "2026-11-10T23:30:36.400988+00:00",
+      "exit_code": 0
+    }
+  },
+  "discovery_market": {
+    "cron": "0 23 * * 1-5",
+    "last_run": {
+      "started_at": "2026-11-10T23:01:51.275356+00:00",
+      "finished_at": "2026-11-10T23:04:52.828807+00:00"
+    }
+  }
+}

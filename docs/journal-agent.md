@@ -3,28 +3,29 @@
 ## 2026-11-11 03:04 UTC — dette D4-a : la règle lit la date de déclaration
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#217` → `#220` vertes et `clean` ;
-  quatre tickets `arbitrage` sans réponse. `#217` retentée une fois à 03:06 UTC
-  (prochain cron 21:30) — **refusée** (« Merge Without Review »).
-- **Pris** : D4-a, symptôme daté du jour ; **`#221`**, empilée sur `#220`.
+  `#217` retentée une fois à 03:06 UTC — **refusée** (« Merge Without Review »).
+- **Pris** : D4-a, symptôme daté du jour ; **`#221`**.
 - **Fait** : `Job.declared_on` (dates lues dans git, épinglées par un test),
   servi dans `schedule` ; un passage attendu le jour de la déclaration ou avant
   est `null`. Rejoué sur `/health` de 03:14 : **1 verdict sur 11 change**,
   `macro_regime_stress` `false` → `null`.
+- **Fusionnée le 2026-11-11** sur GO de Daoudi, après `#220`.
 - **Reste à Daoudi** : `cron-regime` avant vendredi 05:00 UTC, sinon vrai `false`.
-- **Suivant** : retenter `#217`, puis 11c-2c depuis la branche de `#221`.
+- **Suivant** : 11c-2c (la lecture des verdicts), depuis `main`.
 
 ## 2026-11-11 02:04 UTC — dette D9 : le surveillant lit l'issue d'un passage
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#217`/`#218`/`#219` vertes et
   `clean` ; quatre tickets `arbitrage` sans réponse. `#217` retentée une fois à
   02:06 UTC (prochain cron 21:30) — **refusée** (« Merge Without Review »).
-- **Pris** : D9 avant 11c-2c, symptôme daté du jour ; **`#220`**, empilée sur `#219`.
+- **Pris** : D9 avant 11c-2c, symptôme daté du jour ; **`#220`**.
 - **Fait** : `check_schedules` alerte `PASSAGE EN ÉCHEC` (code relayé, étape
   nommée) sur un `failed` d'un passage constaté ; 5 tests rouges avant, verts
   après. Mesuré sur `/health` à 02:06 : 0 `failed` sur 11 jeux, 0 alerte ajoutée.
 - **Trouvé en vérifiant** : `macro_regime_stress` est DÉJÀ en `PASSAGE MANQUÉ`
   (attendu le 06/11, avant que le job existe) : symptôme de D4-a, pas vendredi.
-- **Suivant** : retenter `#217`, puis D4-a depuis la branche de `#220`.
+- **Fusionnée le 2026-11-11** sur GO de Daoudi, après `#217`, `#218`, `#219`.
+- **Suivant** : D4-a (symptôme constaté), depuis `main`.
 
 ## 2026-11-11 01:04 UTC — lot 11c-2b2 : le passage branché après la valorisation
 
@@ -37,7 +38,8 @@
   séance du livre sur un passage en échec ; marge minimale 1 h 20 sur un an.
 - **Trouvé en vérifiant** : le surveillant classe SAIN un job `failed` — il ne
   lit pas `outcome`, pour toute la grille. Ouvert en dette **D9**, épinglé.
-- **Suivant** : retenter `#217`, puis 11c-2c (la lecture) depuis la branche de `#219`.
+- **Fusionnée le 2026-11-11** sur GO écrit de Daoudi, après `#217` et `#218`.
+- **Suivant** : 11c-2c (la lecture), depuis `main`.
 
 ## 2026-11-11 00:05 UTC — lot 11c-2b : le passage qui fige, pence mesuré d'abord
 
@@ -50,7 +52,8 @@
 - **Pris** : 11c-2b ; **`#218`**, empilée sur `#217`. Mesuré par le MCP sur RIO.L :
   niveaux identiques au bit près entre `6mo` et `1y`, coupon en pence (7 525 p
   impliqués) — la règle reconstruite s'ouvre. Devise absente = aucun verdict.
-- **Suivant** : retenter `#217`/`#218`, puis 11c-2b2 depuis la branche de `#218`.
+- **Fusionnées le 2026-11-11 vers 10:45 UTC** sur GO écrit de Daoudi : `#217`, puis `#218`.
+- **Suivant** : 11c-2b2, brancher le passage sur le job du soir.
 
 ## 2026-11-10 23:00 UTC — lot 11c-2a : les verdicts se figent, en ajout seul
 

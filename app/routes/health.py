@@ -1001,10 +1001,18 @@ def _expected_run_observed(
 
     - `true` — une exécution a démarré à l'heure attendue ou après ;
     - `false` — la journalisation couvrait cette heure et n'a rien enregistré ;
-    - `null` — rien ne peut être dit : jeu sans cron, ou journalisation
-      commencée APRÈS l'heure attendue. Un `false` dans ce dernier cas serait un
-      faux positif à chaque mise en service, et une alerte qui crie le jour de
-      son installation est une alerte qu'on apprend à ignorer.
+    - `null` — rien ne peut être dit : jeu sans cron, passage attendu le jour
+      de la déclaration du job (`declared_on`) ou avant, ou journalisation
+      commencée APRÈS l'heure attendue. Un `false` dans ces cas serait un faux
+      positif à chaque mise en service, et une alerte qui crie le jour de son
+      installation est une alerte qu'on apprend à ignorer.
+
+    **La date de déclaration rend la règle vraie par construction** (dette
+    D4-a, `docs/phase0/watchdog-temoin.md`) : le témoin seul est global, donc
+    il ne protégeait que le premier cron du projet. Mesuré le 2026-11-11 :
+    `macro_regime_stress`, déclaré le 2026-11-10, servi `false` pour le
+    vendredi 2026-11-06. Le jour même de la déclaration est `null` : la date
+    n'a pas d'heure, et rien ne dit si le passage précède l'arrivée sur `main`.
     """
     expected = _as_utc(schedule.get("last_expected_run_at"))
     if expected is None:
@@ -1012,6 +1020,9 @@ def _expected_run_observed(
     started = _as_utc((last_run or {}).get("started_at"))
     if started is not None and started >= expected:
         return True
+    declared = schedule.get("declared_on")
+    if declared is not None and expected.date() <= date.fromisoformat(declared):
+        return None
     if recording_since is None or recording_since > expected:
         return None
     return False

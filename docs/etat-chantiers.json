@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-11 11:05 UTC",
-      "reveil_precedent": "2026-11-11 11:05 UTC — sur GO de Daoudi : #217, #218, #219 puis #220 (dette D9, le surveillant alerte PASSAGE EN ÉCHEC) fusionnées",
+      "mis_a_jour": "2026-11-11 11:20 UTC",
+      "reveil_precedent": "2026-11-11 11:20 UTC — sur GO de Daoudi : #217 à #220 puis #221 (dette D4-a, le surveillant ne juge plus un passage antérieur à la déclaration du job) fusionnées",
       "reveil_prochain": "2026-11-11 23:00 UTC (le créneau de minuit, Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 26 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 37 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -58,7 +58,7 @@
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "EN COURS", "pr": "—", "note": "les 2 785 lignes du min sont toutes retirees de l'amont (46 places) ; sur les lignes confirmees le min est a 34 j. Surveillant corrige : ARRIERE AMONT en code 0. Reste l'arbitrage : cesser ou non de servir ces 4 225 lignes" },
     { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182 (doublons #181, #183)", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
-    { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "Symptôme constaté le 2026-11-11 : /health sert déjà macro_regime_stress en expected_run_observed false (attendu le 06/11, avant la déclaration du job), le surveillant crie PASSAGE MANQUÉ aujourd'hui. Prochaine étape de la file" },
+    { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "LIVRÉ", "pr": "#221 — fusionnée sur GO de Daoudi le 2026-11-11, après #220", "note": "Job.declared_on (mesuré dans git) servi dans schedule ; un passage attendu le jour de la déclaration ou avant est null. Rejoué sur /health du 11/11 : 1 verdict sur 11 change, macro_regime_stress false -> null ; redevient false vendredi 13/11 si cron-regime manque" },
     { "ref": "D4-b", "type": "dette", "titre": "le temoin de journalisation est global", "etat": "OUVERTE", "pr": "—", "note": "latent : mesure du 2026-11-09, un temoin par jeu changerait ZERO verdict sur neuf jeux, et seul il rendrait muet le cas de D4-a. A faire apres D4-a" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "EN COURS", "pr": "—", "note": "artefact republie en version 55 le 2026-11-09 : statuts des lots 2 a 9, regle de merge levee, compteurs d'outils (90) et de tests (4 182). Reste a rederiver les trois listes de docs/arborescence-sources.md et la liste LIVRE de la page" },
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" },
@@ -67,6 +67,7 @@
     { "ref": "D9", "type": "dette", "titre": "le surveillant ne lit pas l'issue d'un passage", "etat": "LIVRÉ", "pr": "#220 — fusionnée sur GO de Daoudi le 2026-11-11, après #219", "note": "check_schedules alerte PASSAGE EN ÉCHEC (code relayé, étape nommée) sur un last_run failed d'un passage constaté ; manqué et manuel inchangés ; 0 alerte ajoutée à la production du 2026-11-11" }
   ],
   "journal": [
+    { "date": "2026-11-11", "etape": "Dette D4-a — la date de déclaration dans la règle du surveillant", "resultat": "Job.declared_on mesuré dans git pour les 10 jobs planifiés ; rejoué sur /health de 03:14 : 1 verdict sur 11 change, macro_regime_stress false -> null ; #221 fusionnée sur GO de Daoudi après #220", "suite": "prochain réveil : 11c-2c (la lecture des verdicts) ; Daoudi crée cron-regime avant vendredi 05:00 UTC" },
     { "date": "2026-11-11", "etape": "Dette D9 — le surveillant lit l'issue d'un passage", "resultat": "PASSAGE EN ÉCHEC alerté sur un passage constaté mais raté, 5 tests rouges avant le correctif ; 0 failed sur les 11 jeux servis, donc 0 alerte ajoutée ; #220 fusionnée sur GO de Daoudi après #219 ; trouvé : macro_regime_stress déjà en PASSAGE MANQUÉ (D4-a)", "suite": "prochain réveil : D4-a (symptôme constaté) avant 11c-2c ; Daoudi crée cron-regime" },
     { "date": "2026-11-11", "etape": "Lot 11c-2b — le passage qui tranche et fige", "resultat": "#217 retentée à 00:06 UTC, refusée (garde-fou) ; Phase 0 pence par le MCP : RIO.L identique au bit près entre 6mo et 1y, coupon en pence — règle reconstruite ouverte ; passage + script dans #218, 4 155 tests locaux ; #218 fusionnée le 2026-11-11 sur GO de Daoudi, après #217", "suite": "prochain réveil : 11c-2b2, brancher le passage sur le job du soir fund_valuation" },
     { "date": "2026-11-10", "etape": "Lot 11c-2a — la table des verdicts", "resultat": "11c-2 découpé en 2a/2b/2c ; 2a dans #217 (CI verte, 4 143 tests locaux) : committee_verdict en ajout seul, seul resolved se fige, jambe yfinance seule ; fusion refusée par le garde-fou", "suite": "Daoudi fusionne #217 ; réveil suivant : retenter #217 une fois, puis 11c-2b en partant de sa branche" },

@@ -130,3 +130,30 @@ fonctionnait. **À regarder dans Railway**, et c'est le surveillant qui a raison
   règle de `_expected_run_observed` réécrite pour la lire. **Ne change aucun
   verdict aujourd'hui** : elle protège le prochain cron créé.
 - **D4-b** — le témoin par jeu, **après** D4-a et jamais avant.
+
+## 8. D4-a livré — et le « ne change aucun verdict » était déjà faux (2026-11-11)
+
+Le §7 a été écrit le 2026-11-09. Le 2026-11-10, `macro_regime_stress` est
+arrivé sur `main` avec le cron `0 5 * * 5` : son passage précédent (vendredi
+**2026-11-06 05:00**) précède de quatre jours sa déclaration, le témoin global
+(2026-09-19) couvre l'heure, donc `/health` le servait **`false`** et le
+surveillant criait `PASSAGE MANQUÉ` — exactement le cas que le §5 annonçait
+« pour le prochain cron créé ».
+
+Rejoué sur le payload MCP `health` du **2026-11-11 à 03:14 UTC**, la règle qui
+lit `declared_on` change **un verdict sur onze** :
+
+| jeu | déclaré le | servi | avec `declared_on` |
+|---|---|---|---|
+| `macro_regime_stress` | 2026-11-10 | **false** | **null** |
+| les neuf autres jeux planifiés | 2026-09-18 → 2026-11-01 | inchangé | inchangé |
+
+`cvm_financial_metrics` reste `null`, mais **par construction** désormais
+(attendu le 2026-06-01, déclaré le 2026-09-19), plus par la coïncidence du
+témoin. Les dates sont celles du §2, plus `macro_regime_stress`, mesurées par
+`git log --reverse -S '"<nom>": Job(' -- app/services/scheduled_refresh.py`.
+
+**Le jour même de la déclaration est `null`** : la date n'a pas d'heure, rien
+ne dit si le passage précède l'arrivée sur `main`. **Vendredi 2026-11-13 05:00**,
+si `cron-regime` n'existe toujours pas dans Railway, le verdict redevient
+`false` — et c'est un vrai passage manqué.

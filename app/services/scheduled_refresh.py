@@ -305,6 +305,13 @@ class Job:
     purpose: str
     publication_rule: str | None = None
     notes: tuple[str, ...] = field(default_factory=tuple)
+    # Le jour où ce `Job` est arrivé sur `main` (dette D4-a). Le surveillant ne
+    # juge aucun passage attendu ce jour-là ou avant : mesuré le 2026-11-11,
+    # `macro_regime_stress` était servi `false` pour un vendredi 2026-11-06
+    # antérieur de quatre jours à sa déclaration, parce que le témoin de
+    # journalisation (global, 2026-09-19) couvrait l'heure. Écrit à la main, à
+    # côté du cron qu'il date ; un test exige qu'un job planifié le porte.
+    declared_on: date | None = None
 
     @property
     def scheduled(self) -> bool:
@@ -329,6 +336,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=1,
         where="railway",
         cron="0 22 * * *",
+        declared_on=date(2026, 9, 18),
         lock_key=_LOCK_BASE + 1,
         purpose=(
             "Consensus d'analystes : la série porte un point par jour, "
@@ -349,6 +357,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=1,
         where="railway",
         cron="0 23 * * 1-5",
+        declared_on=date(2026, 9, 18),
         lock_key=_LOCK_BASE + 2,
         purpose=(
             "Cours, capitalisations et rendements du dividende : le jeu le plus "
@@ -374,6 +383,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=1,
         where="railway",
         cron="30 21 * * 1-5",
+        declared_on=date(2026, 9, 23),
         lock_key=_LOCK_BASE + 7,
         purpose=(
             "Capitalisation des lignes d'action de la place BVMF : cours B3 de "
@@ -413,6 +423,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=60,
         where="railway",
         cron="0 1 1 1,4,7,10 *",
+        declared_on=date(2026, 9, 18),
         lock_key=_LOCK_BASE + 3,
         purpose=(
             "Univers FinanceDatabase : la liste des cotées bouge lentement, "
@@ -432,6 +443,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=60,
         where="railway",
         cron="0 2 12 3,6,9,12 *",
+        declared_on=date(2026, 9, 18),
         lock_key=_LOCK_BASE + 4,
         purpose=(
             "Breadth institutionnelle 13F : un jeu structuré par trimestre, "
@@ -497,6 +509,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=150,
         where="railway",
         cron="0 3 1 6,12 *",
+        declared_on=date(2026, 9, 19),
         lock_key=_LOCK_BASE + 6,
         purpose=(
             "Ratios financiers des émetteurs brésiliens, depuis les CSV DFP "
@@ -543,6 +556,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=25,
         where="railway",
         cron="0 2 1 * *",
+        declared_on=date(2026, 10, 3),
         lock_key=_LOCK_BASE + 8,
         purpose=(
             "Les lignes brésiliennes porteuses de ratios CVM que "
@@ -583,6 +597,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=1,
         where="railway",
         cron="30 23 * * 1-5",
+        declared_on=date(2026, 10, 31),
         lock_key=_LOCK_BASE + 9,
         purpose=(
             "Le portefeuille FICTIF de l'équipe du fonds : poser les prix "
@@ -634,6 +649,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=5,
         where="railway",
         cron="0 4 * * 6",
+        declared_on=date(2026, 11, 1),
         lock_key=_LOCK_BASE + 10,
         purpose=(
             "Les sept listes d'exclusion éthique du lot 2 : AFSC, l'OHCHR, KLP, "
@@ -675,6 +691,7 @@ JOBS: dict[str, Job] = {
         min_interval_days=5,
         where="railway",
         cron="0 5 * * 5",
+        declared_on=date(2026, 11, 10),
         lock_key=_LOCK_BASE + 11,
         purpose=(
             "L'axe stress du régime macro (lot 10a) : un Markov à deux régimes "
@@ -858,6 +875,7 @@ def schedule_view(dataset: str, now: datetime) -> dict[str, object]:
         "timezone": "UTC",
         "next_run_at": upcoming.isoformat() if upcoming else None,
         "last_expected_run_at": previous.isoformat() if previous else None,
+        "declared_on": job.declared_on.isoformat() if job.declared_on else None,
     }
 
 

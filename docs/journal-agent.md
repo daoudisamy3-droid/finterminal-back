@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-11 03:04 UTC — dette D4-a : la règle lit la date de déclaration
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#217` → `#220` vertes et `clean` ;
+  `#217` retentée une fois à 03:06 UTC — **refusée** (« Merge Without Review »).
+- **Pris** : D4-a, symptôme daté du jour ; **`#221`**.
+- **Fait** : `Job.declared_on` (dates lues dans git, épinglées par un test),
+  servi dans `schedule` ; un passage attendu le jour de la déclaration ou avant
+  est `null`. Rejoué sur `/health` de 03:14 : **1 verdict sur 11 change**,
+  `macro_regime_stress` `false` → `null`.
+- **Fusionnée le 2026-11-11** sur GO de Daoudi, après `#220`.
+- **Reste à Daoudi** : `cron-regime` avant vendredi 05:00 UTC, sinon vrai `false`.
+- **Suivant** : 11c-2c (la lecture des verdicts), depuis `main`.
+
 ## 2026-11-11 02:04 UTC — dette D9 : le surveillant lit l'issue d'un passage
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#217`/`#218`/`#219` vertes et

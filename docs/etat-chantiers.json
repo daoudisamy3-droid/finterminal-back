@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-11 03:25 UTC",
-      "reveil_precedent": "2026-11-11 03:00 UTC — #217 retentée, refusée par le garde-fou ; dette D4-a corrigée dans #221 (macro_regime_stress n'est plus accusé d'un passage antérieur à sa déclaration)",
-      "reveil_prochain": "2026-11-11 04:00 UTC (05h Paris, routine de nuit)",
+      "mis_a_jour": "2026-11-11 04:36 UTC",
+      "reveil_precedent": "2026-11-11 04:00 UTC — #217 retentée, refusée par le garde-fou ; lot 11c-2c-1 dans #222 (la route de lecture du comité : seul un verdict figé est servi, limit 100 au plus mesuré)",
+      "reveil_prochain": "2026-11-11 23:00 UTC (00h Paris, routine de minuit)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,9 +13,9 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 23 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 37 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 38 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 5 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 6 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -49,8 +49,9 @@
     { "ref": "11c-2a", "type": "lot", "titre": "Comité noté — la table des verdicts et la garde qui les fige", "etat": "EN COURS", "pr": "#217 — CI verte, à fusionner par Daoudi (garde-fou, 2026-11-10 23:35 UTC)", "note": "committee_verdict en ajout seul, claim_id unique : une affirmation tranchée ne se re-tranche pas ; seul resolved se fige, unresolved reste calculé ; jambe yfinance et source_adj_close seules (TwelveData sans dividendes, FMP et pence non mesurés) ; aucun ALTER, aucun outil" },
     { "ref": "11c-2b", "type": "lot", "titre": "Comité noté — le passage qui tranche et fige", "etat": "EN COURS", "pr": "#218 — empilée sur #217, à fusionner après elle", "note": "mesuré d'abord par le MCP : RIO.L identique au bit près entre 6mo et 1y, rapport insensible à un coupon postérieur, coupon appliqué en pence — la règle reconstruite s'ouvre ; passage committee_pass.run_pass + scripts.resolve_claims, devise absente = aucun verdict, pending/unresolved jamais écrits" },
     { "ref": "11c-2b2", "type": "lot", "titre": "Comité noté — brancher le passage sur le job du soir", "etat": "EN COURS", "pr": "#219 — empilée sur #218, à fusionner après elle", "note": "fund_valuation enchaîne value_fund_book PUIS resolve_claims : run_steps s'arrête au premier échec, donc un passage en échec laisse la séance du livre écrite (mesuré) ; marge minimale 1 h 20 sur 365 soirs ; le surveillant classe sain un job failed : dette D9" },
-    { "ref": "11c-2c", "type": "lot", "titre": "Comité noté — la lecture des verdicts", "etat": "PRÊT", "pr": "—", "note": "après 11c-2b : route et outil MCP en lecture seule, verdict figé ou attente nommée" },
-    { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2c : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
+    { "ref": "11c-2c-1", "type": "lot", "titre": "Comité noté — la route de lecture", "etat": "EN COURS", "pr": "#222 — empilée sur #221, à fusionner après elle", "note": "GET /api/v1/fund/committee : cinq états, seul frozen porte un verdict ; awaiting_pass ne sert ni rendement ni claim_holds ; ne pas pouvoir regarder = unknown, jamais pending ; Phase 0 : 1 047 o par ligne figée hors argument, 200 lignes débordent le plafond MCP même vides, d'où limit 50, 100 au plus ; aucun outil (91)" },
+    { "ref": "11c-2c-2", "type": "lot", "titre": "Comité noté — l'outil MCP de lecture", "etat": "PRÊT", "pr": "—", "note": "après 11c-2c-1 : fund_committee relaie la route, 92 outils, huit compteurs dans sept fichiers" },
+    { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2c-2 : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
     { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },
     { "ref": "12", "type": "lot", "titre": "Actualités classées par règles", "etat": "PRÊT", "pr": "—", "note": "aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements" },
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
@@ -67,6 +68,7 @@
     { "ref": "D9", "type": "dette", "titre": "le surveillant ne lit pas l'issue d'un passage", "etat": "EN COURS", "pr": "#220", "note": "À fusionner par Daoudi, après #219. check_schedules alerte PASSAGE EN ÉCHEC (code relayé, étape nommée) sur un last_run failed d'un passage constaté ; 0 alerte ajoutée à la production du 2026-11-11" }
   ],
   "journal": [
+    { "date": "2026-11-11", "etape": "Lot 11c-2c-1 — la route de lecture du comité", "resultat": "#217 retentée à 04:06 UTC, refusée (garde-fou) ; GET /api/v1/fund/committee, cinq états dont seul frozen porte un verdict ; Phase 0 : 200 lignes figées débordent le plafond MCP même vides, limit 50 / 100 ; #222, 4 198 tests locaux", "suite": "Daoudi fusionne #217 à #222 dans l'ordre et crée cron-regime avant vendredi 05:00 UTC ; réveil suivant : retenter une fois, puis 11c-2c-2 (l'outil MCP) depuis la branche de #222" },
     { "date": "2026-11-11", "etape": "Dette D4-a — la date de déclaration dans la règle du surveillant", "resultat": "#217 retentée à 03:06 UTC, refusée (garde-fou) ; Job.declared_on mesuré dans git pour les 10 jobs planifiés ; rejoué sur /health de 03:14 : 1 verdict sur 11 change, macro_regime_stress false -> null ; #221, 4 183 tests locaux", "suite": "Daoudi fusionne #217 à #221 dans l'ordre et crée cron-regime avant vendredi 05:00 UTC ; réveil suivant : retenter une fois, puis 11c-2c depuis la branche de #221" },
     { "date": "2026-11-11", "etape": "Dette D9 — le surveillant lit l'issue d'un passage", "resultat": "#217 retentée à 02:06 UTC, refusée (garde-fou) ; D9 prise avant 11c-2c (symptôme daté du jour) ; PASSAGE EN ÉCHEC alerté, 5 tests rouges avant le correctif ; 0 failed sur les 11 jeux servis, donc 0 alerte ajoutée ; trouvé : macro_regime_stress déjà en PASSAGE MANQUÉ (D4-a)", "suite": "Daoudi fusionne #217, #218, #219 puis #220 ; réveil suivant : retenter une fois, puis D4-a (symptôme constaté) avant 11c-2c" },
     { "date": "2026-11-11", "etape": "Lot 11c-2b2 — brancher le passage sur le job du soir", "resultat": "#217 retentée à 01:06 UTC, refusée (garde-fou) ; mesuré : passage APRÈS la valorisation, seul ordre où un échec ne perd pas la séance du livre ; marge 1 h 20 au plus juste ; #219, 4 159 tests locaux ; dette D9 ouverte (le surveillant classe sain un job failed)", "suite": "Daoudi fusionne #217, #218 puis #219 ; réveil suivant : retenter une fois, puis 11c-2c (la lecture) depuis la branche de #219" },

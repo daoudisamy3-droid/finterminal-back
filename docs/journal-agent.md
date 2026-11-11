@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-11 00:05 UTC — lot 11c-2b : le passage qui fige, pence mesuré d'abord
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#217` verte et `clean` ; quatre
+  tickets `arbitrage` sans réponse — rien ne change.
+- **`#217` retentée une fois** à 00:06 UTC (prochain cron 21:30) — **refusée**
+  (« Merge Without Review »). Attend Daoudi.
+- **D1** : `universe` est `stale` ce matin (101 j > 100), comme la file l'avait
+  daté ; son reste attend le ticket `#203`, rien à faire de plus.
+- **Pris** : 11c-2b ; **`#218`**, empilée sur `#217`. Mesuré par le MCP sur RIO.L :
+  niveaux identiques au bit près entre `6mo` et `1y`, coupon en pence (7 525 p
+  impliqués) — la règle reconstruite s'ouvre. Devise absente = aucun verdict.
+- **Suivant** : retenter `#217`/`#218`, puis 11c-2b2 depuis la branche de `#218`.
+
 ## 2026-11-10 23:00 UTC — lot 11c-2a : les verdicts se figent, en ajout seul
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, quatre tickets

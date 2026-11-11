@@ -1734,7 +1734,7 @@ class CommitteeVerdict(Base):
     # la ligne de l'affirmation.
     claim_holds = Column(Boolean, nullable=False)
     series_source = Column(String, nullable=False)  # yfinance seule, cf. la garde
-    adjustment_rule = Column(String, nullable=False)  # source_adj_close
+    adjustment_rule = Column(String, nullable=False)  # source_adj_close ou rebuilt_from_close_and_dividends
 
     def to_dict(self) -> dict:
         """Sérialise la ligne. Dates et instants en ISO, jamais en epoch."""

@@ -44,11 +44,11 @@ choses, et la deuxième exige une mesure qu'aucun lot n'a encore faite :
 5. **La série est nommée dans chaque ligne** : `series_source` et
    `adjustment_rule`. **Seule la jambe `yfinance` est acceptée**, la seule
    dont l'ajustement soit mesuré (`adjustment_rule_block` rend `applied: None`
-   ailleurs), **et seule `source_adj_close`.** La
-   reconstruction des sous-unités (`rebuilt_from_close_and_dividends`) n'est
-   pas mesurée sur le comité, et `dividend_unadjusted_close` (intraday)
-   n'ajuste aucun dividende, donc n'est pas un rendement total. Ouvrir la
-   première est une mesure de 11c-2b, pas un nom à ajouter à une liste.
+   ailleurs), **avec deux règles** : `source_adj_close` et, depuis la mesure de
+   11c-2b (`docs/phase0/comite-pence.md`), `rebuilt_from_close_and_dividends`
+   — mêmes niveaux au bit près entre fenêtres, rapport insensible à un coupon
+   postérieur, coupon appliqué en pence. `dividend_unadjusted_close`
+   (intraday) n'ajuste aucun dividende, donc n'est pas un rendement total.
 6. **`rule` est écrite par ligne** (`committee_resolution.resolve_total_return`) :
    une règle changée plus tard ne réécrit pas le passé.
 
@@ -65,3 +65,25 @@ choses, et la deuxième exige une mesure qu'aucun lot n'a encore faite :
 - il n'écrit aucun verdict : la table reste vide jusqu'à 11c-2b ;
 - il ne sert rien : 11c-2c ;
 - aucune notation, aucun Elo : 11c-3.
+
+## Le passage (11c-2b)
+
+`app/services/committee_pass.run_pass`, lancé par `python -m scripts.resolve_claims`
+(codes 0/3/1). Tests : `tests/test_committee_pass.py`.
+
+- lit les affirmations SANS verdict, la série `get_history(period="max",
+  interval="1d")` ajustée — la même fonction et le même cache que la route —,
+  bornée à la dernière séance close de la place ;
+- **la règle d'ajustement se lit sur la devise de `get_info`**, et une devise
+  absente n'écrit rien (`currency_unknown`) : la règle par défaut nommerait
+  `source_adj_close` une série reconstruite, dans une ligne qui ne se corrige
+  plus ;
+- une source muette n'écrit rien (`series_unavailable`) et nomme le symbole ;
+- `pending` et `unresolved` sont comptés par raison, jamais écrits.
+
+**Pas encore planifié, et c'est une décision.** Le brancher en fin du job du
+soir `fund_valuation` (23:30 UTC, même service Railway, aucune mutation de
+service) est l'étape 11c-2b2 de la file : un passage de plus dans un job qui
+tourne déjà, pas un jeu reconstruit, donc ni seuil `/health` ni surveillant
+neuf (règle 3 de la doctrine). Il se fait dans sa propre PR pour que la
+fusion du passage et son déclenchement automatique restent deux décisions.

@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-11 00:05 UTC — lot 11c-2b : le passage qui fige, pence mesuré d'abord
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#217` verte et `clean` ; quatre
+  tickets `arbitrage` sans réponse — rien ne change.
+- **`#217` retentée une fois** à 00:06 UTC (prochain cron 21:30) — **refusée**
+  (« Merge Without Review »). Attend Daoudi.
+- **D1** : `universe` est `stale` ce matin (101 j > 100), comme la file l'avait
+  daté ; son reste attend le ticket `#203`, rien à faire de plus.
+- **Pris** : 11c-2b ; **`#218`**, empilée sur `#217`. Mesuré par le MCP sur RIO.L :
+  niveaux identiques au bit près entre `6mo` et `1y`, coupon en pence (7 525 p
+  impliqués) — la règle reconstruite s'ouvre. Devise absente = aucun verdict.
+- **Fusionnées le 2026-11-11 vers 10:45 UTC** sur GO écrit de Daoudi : `#217`, puis `#218`.
+- **Suivant** : 11c-2b2, brancher le passage sur le job du soir.
+
 ## 2026-11-10 23:00 UTC — lot 11c-2a : les verdicts se figent, en ajout seul
 
 - **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, quatre tickets
@@ -13,8 +27,7 @@
   `unresolved` reste calculé, le figer interdirait de trancher si la série revient.
 - **Trouvé en vérifiant** : `ticker_ohlcv` `1day` a trois jambes, et seule
   yfinance sert un rendement total mesuré — la garde refuse FMP et TwelveData.
-- **Fusionnée le 2026-11-11 à 10:35 UTC** sur GO écrit de Daoudi.
-- **Suivant** : 11c-2b, mesurer d'abord par le MCP la reconstruction pence.
+- **Suivant** : retenter `#217` une fois, puis 11c-2b depuis sa branche.
 
 ## 2026-11-10 08:25 UTC — la pile #212 → #216 fusionnée, sur GO de Daoudi
 

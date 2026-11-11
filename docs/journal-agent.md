@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-11 02:04 UTC — dette D9 : le surveillant lit l'issue d'un passage
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#217`/`#218`/`#219` vertes et
+  `clean` ; quatre tickets `arbitrage` sans réponse. `#217` retentée une fois à
+  02:06 UTC (prochain cron 21:30) — **refusée** (« Merge Without Review »).
+- **Pris** : D9 avant 11c-2c, symptôme daté du jour ; **`#220`**.
+- **Fait** : `check_schedules` alerte `PASSAGE EN ÉCHEC` (code relayé, étape
+  nommée) sur un `failed` d'un passage constaté ; 5 tests rouges avant, verts
+  après. Mesuré sur `/health` à 02:06 : 0 `failed` sur 11 jeux, 0 alerte ajoutée.
+- **Trouvé en vérifiant** : `macro_regime_stress` est DÉJÀ en `PASSAGE MANQUÉ`
+  (attendu le 06/11, avant que le job existe) : symptôme de D4-a, pas vendredi.
+- **Fusionnée le 2026-11-11** sur GO de Daoudi, après `#217`, `#218`, `#219`.
+- **Suivant** : D4-a (symptôme constaté), depuis `main`.
+
 ## 2026-11-11 01:04 UTC — lot 11c-2b2 : le passage branché après la valorisation
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#217` et `#218` vertes et `clean` ;

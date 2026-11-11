@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-11 10:55 UTC",
-      "reveil_precedent": "2026-11-11 10:55 UTC — sur GO de Daoudi : #217, #218 puis #219 (lot 11c-2b2) fusionnées",
+      "mis_a_jour": "2026-11-11 11:05 UTC",
+      "reveil_precedent": "2026-11-11 11:05 UTC — sur GO de Daoudi : #217, #218, #219 puis #220 (dette D9, le surveillant alerte PASSAGE EN ÉCHEC) fusionnées",
       "reveil_prochain": "2026-11-11 23:00 UTC (le créneau de minuit, Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -14,7 +14,7 @@
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 26 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 37 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
@@ -58,15 +58,16 @@
     { "ref": "D1", "type": "dette", "titre": "universe vieillit par sa tranche la plus ancienne", "etat": "EN COURS", "pr": "—", "note": "les 2 785 lignes du min sont toutes retirees de l'amont (46 places) ; sur les lignes confirmees le min est a 34 j. Surveillant corrige : ARRIERE AMONT en code 0. Reste l'arbitrage : cesser ou non de servir ces 4 225 lignes" },
     { "ref": "D2", "type": "dette", "titre": "fund_valuation reste no_rows", "etat": "LIVRÉ", "pr": "#180, #182 (doublons #181, #183)", "note": "livre vide, job sain ; le watchdog alerte désormais JAMAIS ÉCRIT : 0 jeu sur 10 classé sain à tort, contre 10 avant" },
     { "ref": "D3", "type": "dette", "titre": "eu_fsf injoignable", "etat": "OUVERTE", "pr": "—", "note": "HTTP 500 côté UE ; le verdict porte sources_missing et verdict_is_complete à false" },
-    { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "regle vraie par coincidence : le temoin global (2026-09-19) et les dates de declaration (2026-09-18 au plus tot) sont a un jour l'un de l'autre. Ajouter declared_on au Job et le lire dans la regle. NE CHANGE AUCUN VERDICT aujourd'hui : protege le prochain cron cree. Priorite basse" },
+    { "ref": "D4-a", "type": "dette", "titre": "la regle est vraie par coincidence, pas par construction", "etat": "PRÊT", "pr": "—", "note": "Symptôme constaté le 2026-11-11 : /health sert déjà macro_regime_stress en expected_run_observed false (attendu le 06/11, avant la déclaration du job), le surveillant crie PASSAGE MANQUÉ aujourd'hui. Prochaine étape de la file" },
     { "ref": "D4-b", "type": "dette", "titre": "le temoin de journalisation est global", "etat": "OUVERTE", "pr": "—", "note": "latent : mesure du 2026-11-09, un temoin par jeu changerait ZERO verdict sur neuf jeux, et seul il rendrait muet le cas de D4-a. A faire apres D4-a" },
     { "ref": "D5", "type": "dette", "titre": "l'arborescence est en retard sur le dépôt", "etat": "EN COURS", "pr": "—", "note": "artefact republie en version 55 le 2026-11-09 : statuts des lots 2 a 9, regle de merge levee, compteurs d'outils (90) et de tests (4 182). Reste a rederiver les trois listes de docs/arborescence-sources.md et la liste LIVRE de la page" },
     { "ref": "D6", "type": "dette", "titre": "branche distante morte", "etat": "OUVERTE", "pr": "—", "note": "measure/universe-isin, redondante depuis #179" },
     { "ref": "D7", "type": "dette", "titre": "le verrou redeployait onze services cron", "etat": "LIVRÉ", "pr": "—", "note": "mesure commit par commit : 13 commits sur main = 13 deploiements aux memes minutes, 10 pushes de branches de travail = 0. Le verrou vit desormais sur la branche verrou-agent, par la plomberie git : douze redeploiements par nuit supprimes" },
     { "ref": "D8", "type": "dette", "titre": "une fusion peut faire manquer un passage de cron", "etat": "OUVERTE", "pr": "—", "note": "Mesure du 2026-11-09 : #201 fusionnee a 21:24:53, passage de b3_market_cap attendu a 21:30:00, manque. Mais #206 fusionnee a 22:00:51 n'a PAS empeche le passage de 22:00 : le defaut n'apparait que si le redeploiement commence AVANT le declenchement. D7 a retire les redeploiements du verrou, pas ceux des fusions. Regle : ne pas fusionner dans les dix minutes qui precedent une minute de cron. Correction propre = mutation Railway, donc a Daoudi" },
-    { "ref": "D9", "type": "dette", "titre": "le surveillant ne lit pas l'issue d'un passage", "etat": "OUVERTE", "pr": "—", "note": "Mesure du 2026-11-11 (lot 11c-2b2) : un fund_valuation en last_run.outcome failed est classé SAIN, 0 alerte. Vrai pour toute la grille : check_schedules ne lit ni outcome ni exit_code. Phase 0 rendue : docs/phase0/comite-job-soir.md §3" }
+    { "ref": "D9", "type": "dette", "titre": "le surveillant ne lit pas l'issue d'un passage", "etat": "LIVRÉ", "pr": "#220 — fusionnée sur GO de Daoudi le 2026-11-11, après #219", "note": "check_schedules alerte PASSAGE EN ÉCHEC (code relayé, étape nommée) sur un last_run failed d'un passage constaté ; manqué et manuel inchangés ; 0 alerte ajoutée à la production du 2026-11-11" }
   ],
   "journal": [
+    { "date": "2026-11-11", "etape": "Dette D9 — le surveillant lit l'issue d'un passage", "resultat": "PASSAGE EN ÉCHEC alerté sur un passage constaté mais raté, 5 tests rouges avant le correctif ; 0 failed sur les 11 jeux servis, donc 0 alerte ajoutée ; #220 fusionnée sur GO de Daoudi après #219 ; trouvé : macro_regime_stress déjà en PASSAGE MANQUÉ (D4-a)", "suite": "prochain réveil : D4-a (symptôme constaté) avant 11c-2c ; Daoudi crée cron-regime" },
     { "date": "2026-11-11", "etape": "Lot 11c-2b — le passage qui tranche et fige", "resultat": "#217 retentée à 00:06 UTC, refusée (garde-fou) ; Phase 0 pence par le MCP : RIO.L identique au bit près entre 6mo et 1y, coupon en pence — règle reconstruite ouverte ; passage + script dans #218, 4 155 tests locaux ; #218 fusionnée le 2026-11-11 sur GO de Daoudi, après #217", "suite": "prochain réveil : 11c-2b2, brancher le passage sur le job du soir fund_valuation" },
     { "date": "2026-11-10", "etape": "Lot 11c-2a — la table des verdicts", "resultat": "11c-2 découpé en 2a/2b/2c ; 2a dans #217 (CI verte, 4 143 tests locaux) : committee_verdict en ajout seul, seul resolved se fige, jambe yfinance seule ; fusion refusée par le garde-fou", "suite": "Daoudi fusionne #217 ; réveil suivant : retenter #217 une fois, puis 11c-2b en partant de sa branche" },
     { "date": "2026-11-10", "etape": "Fusion de la pile #212 → #216", "resultat": "GO écrit de Daoudi : les cinq PR fusionnées dans l'ordre ; chaque marche a reçu main, CI relancée et verte avant fusion", "suite": "Daoudi crée cron-regime (FRED_API_KEY) avant vendredi 05:00 UTC ; prochain réveil : 11c-2" },

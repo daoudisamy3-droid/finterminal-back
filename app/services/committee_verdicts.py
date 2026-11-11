@@ -33,12 +33,16 @@ seuil, un verdict incohérent avec le rendement qu'il porte. Et la série doit
 seule la jambe yfinance de `ticker_ohlcv` est acceptée : c'est la seule dont
 l'ajustement soit mesuré (`total_return.adjustment_rule_block`).
 
-**Une seule règle d'ajustement est acceptée : `source_adj_close`.** La
-reconstruction des lignes cotées en sous-unité (`rebuilt_from_close_and_dividends`,
-pence) n'a pas été mesurée sur le comité — `docs/comite-resolution.md`, « ce
-que ce lot ne fait pas » — et l'intraday (`dividend_unadjusted_close`)
-n'ajuste aucun dividende, donc n'est pas un rendement total. L'ouvrir est une
-mesure à faire, pas un nom à ajouter.
+**Deux règles d'ajustement sont acceptées, et pas trois.** `source_adj_close`
+(la série de la source) et `rebuilt_from_close_and_dividends` (les lignes
+cotées en sous-unité, pence). La seconde a été MESURÉE au lot 11c-2b
+(`docs/phase0/comite-pence.md`) sur RIO.L : mêmes niveaux au bit près entre
+les fenêtres `6mo` et `1y` — un coupon antérieur ne touche aucune des deux
+séances —, rapport inchangé sous un coupon fictif postérieur à la fin, et
+coupon appliqué en pence (clôture brute impliquée 7 525,0000 p la veille du
+détachement, là où le défaut de la source donnerait 7 369,8725). L'intraday
+(`dividend_unadjusted_close`) n'ajuste aucun dividende, donc n'est pas un
+rendement total : il reste refusé.
 """
 
 from __future__ import annotations
@@ -47,7 +51,7 @@ import math
 from typing import Any, Mapping
 
 from app.services.committee_resolution import RESOLVABLE_VARIABLES
-from app.services.total_return import SOURCE_ADJUSTED_RULE
+from app.services.total_return import SOURCE_ADJUSTED_RULE, TOTAL_RETURN_RULE
 
 __all__ = [
     "ACCEPTED_ADJUSTMENT_RULES",
@@ -67,7 +71,7 @@ class CommitteeVerdictError(ValueError):
 RULE = "committee_resolution.resolve_total_return"
 
 #: Les séries dont un verdict peut se figer. Cf. la docstring du module.
-ACCEPTED_ADJUSTMENT_RULES: tuple[str, ...] = (SOURCE_ADJUSTED_RULE,)
+ACCEPTED_ADJUSTMENT_RULES: tuple[str, ...] = (SOURCE_ADJUSTED_RULE, TOTAL_RETURN_RULE)
 
 #: Les sources dont la série `1day` est un rendement total MESURÉ. La route
 #: `ticker_ohlcv` a trois jambes (yfinance, FMP, TwelveData) et elles ne servent
@@ -135,10 +139,9 @@ def verdict_row(
 
     if adjustment_rule not in ACCEPTED_ADJUSTMENT_RULES:
         raise CommitteeVerdictError(
-            f"adjustment_rule {adjustment_rule!r} : seule "
-            f"{', '.join(ACCEPTED_ADJUSTMENT_RULES)} est acceptée. La "
-            "reconstruction des sous-unités (pence) n'est pas mesurée sur le "
-            "comité, et l'intraday n'ajuste aucun dividende."
+            f"adjustment_rule {adjustment_rule!r} : seules "
+            f"{', '.join(ACCEPTED_ADJUSTMENT_RULES)} sont acceptées. L'intraday "
+            "n'ajuste aucun dividende, et une règle inconnue n'est pas mesurée."
         )
     if series_source not in ACCEPTED_SERIES_SOURCES:
         raise CommitteeVerdictError(

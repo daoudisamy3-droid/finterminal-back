@@ -137,11 +137,13 @@ def test_une_affirmation_sans_identifiant_est_refusee():
 
 
 def test_seule_la_serie_ajustee_par_yfinance_est_acceptee():
-    assert ACCEPTED_ADJUSTMENT_RULES == (SOURCE_ADJUSTED_RULE,)
+    # La reconstruction pence est ouverte par la mesure du lot 11c-2b
+    # (`docs/phase0/comite-pence.md`), pas par un nom ajouté à une liste.
+    assert ACCEPTED_ADJUSTMENT_RULES == (SOURCE_ADJUSTED_RULE, TOTAL_RETURN_RULE)
     assert ACCEPTED_SERIES_SOURCES == ("yfinance",)
 
 
-@pytest.mark.parametrize("rule", [TOTAL_RETURN_RULE, UNADJUSTED_RULE, None, "autre"])
+@pytest.mark.parametrize("rule", [UNADJUSTED_RULE, None, "autre"])
 def test_une_autre_regle_d_ajustement_est_refusee_avec_sa_raison(rule):
     with pytest.raises(CommitteeVerdictError) as exc:
         verdict_row(CLAIM, _resolution(), series_source="yfinance", adjustment_rule=rule)
@@ -157,6 +159,13 @@ def test_une_serie_servie_par_une_jambe_de_repli_est_refusee(source):
         verdict_row(
             CLAIM, _resolution(), series_source=source, adjustment_rule=SOURCE_ADJUSTED_RULE
         )
+
+
+def test_une_ligne_cotee_en_pence_se_fige_sous_la_regle_reconstruite():
+    row = verdict_row(
+        CLAIM, _resolution(), series_source="yfinance", adjustment_rule=TOTAL_RETURN_RULE
+    )
+    assert row is not None and row["adjustment_rule"] == TOTAL_RETURN_RULE
 
 
 # --- Le schéma -----------------------------------------------------------------

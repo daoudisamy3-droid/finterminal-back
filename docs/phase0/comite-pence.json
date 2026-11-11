@@ -1,0 +1,39 @@
+{
+  "mesure": "lot 11c-2b, Phase 0 : la reconstruction pence se simplifie-t-elle dans le rapport de deux clotures ?",
+  "lu_le": "2026-11-11T00:10Z",
+  "outil": "MCP FinTerminal ticker_ohlcv, timeframe 1day",
+  "symbole": "RIO.L",
+  "source_servie": "yfinance",
+  "adjustment_rule_servi": {"default": "source_adj_close", "minor_unit_rule": "rebuilt_from_close_and_dividends", "minor_unit_applies": true, "applied": "absent du payload 1day"},
+  "fenetres": {
+    "6mo": {
+      "premiere_seance": "2026-05-11",
+      "lignes": 130,
+      "dividendes": {"2026-08-13": 156.6618},
+      "clotures": {
+        "2026-05-11": 7761.969024770764,
+        "2026-06-01": 7883.38748813289,
+        "2026-07-15": 6724.0369992558135,
+        "2026-08-12": 7368.3382,
+        "2026-08-13": 7166,
+        "2026-10-15": 6776,
+        "2026-11-09": 6416
+      }
+    },
+    "1y": {
+      "premiere_seance": "2025-11-10",
+      "lignes": 255,
+      "dividendes": {"2026-03-05": 191.77051, "2026-08-13": 156.6618},
+      "clotures": {
+        "2026-05-11": 7761.969024770764,
+        "2026-06-01": 7883.38748813289,
+        "2026-07-15": 6724.0369992558135,
+        "2026-08-12": 7368.3382,
+        "2026-08-13": 7166,
+        "2026-10-15": 6776,
+        "2026-11-09": 6416
+      }
+    }
+  },
+  "derniere_ligne": {"date": "2026-11-10", "Close": null, "note": "bougie du jour sans cloture, ecartee par parse_closes"}
+}

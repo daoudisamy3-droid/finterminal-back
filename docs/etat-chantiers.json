@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-10 23:40 UTC",
+      "statut": "EN COURS",
+      "chantier": "11c-2b — le passage qui tranche et fige",
+      "mis_a_jour": "2026-11-11 00:08 UTC",
       "reveil_precedent": "2026-11-10 23:00 UTC — lot 11c-2a livré dans #217, CI verte ; fusion refusée par le garde-fou, attend Daoudi",
       "reveil_prochain": "2026-11-11 00:00 UTC (01h Paris, routine de nuit)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 23 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 36 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 37 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -47,7 +47,8 @@
     { "ref": "11b", "type": "lot", "titre": "Comité noté — le registre des affirmations", "etat": "LIVRÉ", "pr": "#215 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table committee_claim en ajout seul ; le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return, les sept autres refusées avec leur raison mesurée ; aucun ALTER, aucun outil MCP" },
     { "ref": "11c-1", "type": "lot", "titre": "Comité noté — la règle qui tranche un rendement total", "etat": "LIVRÉ", "pr": "#216 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "règle pure : base = première séance close après l'inscription, fin = première séance à l'échéance ; tranché à l'échéance, pas sur le chemin ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total" },
     { "ref": "11c-2a", "type": "lot", "titre": "Comité noté — la table des verdicts et la garde qui les fige", "etat": "EN COURS", "pr": "#217 — CI verte, à fusionner par Daoudi (garde-fou, 2026-11-10 23:35 UTC)", "note": "committee_verdict en ajout seul, claim_id unique : une affirmation tranchée ne se re-tranche pas ; seul resolved se fige, unresolved reste calculé ; jambe yfinance et source_adj_close seules (TwelveData sans dividendes, FMP et pence non mesurés) ; aucun ALTER, aucun outil" },
-    { "ref": "11c-2b", "type": "lot", "titre": "Comité noté — le passage qui tranche et fige", "etat": "PRÊT", "pr": "—", "note": "après 11c-2a : lit la jambe yfinance 1day, resolve_total_return puis verdict_row, ajout seul ; mesurer d'abord par le MCP la reconstruction pence" },
+    { "ref": "11c-2b", "type": "lot", "titre": "Comité noté — le passage qui tranche et fige", "etat": "EN COURS", "pr": "#PR — empilée sur #217, à fusionner après elle", "note": "mesuré d'abord par le MCP : RIO.L identique au bit près entre 6mo et 1y, rapport insensible à un coupon postérieur, coupon appliqué en pence — la règle reconstruite s'ouvre ; passage committee_pass.run_pass + scripts.resolve_claims, devise absente = aucun verdict, pending/unresolved jamais écrits" },
+    { "ref": "11c-2b2", "type": "lot", "titre": "Comité noté — brancher le passage sur le job du soir", "etat": "PRÊT", "pr": "—", "note": "après 11c-2b : run_pass en fin du job fund_valuation (23:30 UTC, même service) ; ni seuil /health ni surveillant neuf ; une erreur du passage ne fait pas échouer la valorisation" },
     { "ref": "11c-2c", "type": "lot", "titre": "Comité noté — la lecture des verdicts", "etat": "PRÊT", "pr": "—", "note": "après 11c-2b : route et outil MCP en lecture seule, verdict figé ou attente nommée" },
     { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2c : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
     { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },

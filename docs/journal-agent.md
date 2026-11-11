@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-11 23:02 UTC — lot 11c-2c-1 : `#222` remise sur `main` et fusionnée
+## 2026-11-11 23:02 UTC — lot 11c-2c-1 : `#222` remise sur `main`, attend Daoudi
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; quatre tickets `arbitrage` sans
   réponse. Une PR ouverte : `#222`, verte mais **`dirty`** — sa pile `#217` →
@@ -9,8 +9,11 @@
   les seuls fichiers d'état) ; le force-push est **refusé** par le garde-fou
   (« Git Destructive »), donc `main` fusionnée dans la branche, arbre identique.
 - **Vérifié** : CI verte, 4 198 tests locaux, `mergeable_state` `clean`.
-- **Fusionnée** après la fin de `fund_valuation` (cron 23:30 UTC).
-- **Suivant** : 11c-2c-2, l'outil MCP `fund_committee` (92 outils), depuis `main`.
+- **Fusion tentée** à 23:40 UTC, après la fin de `fund_valuation` (23:33:05,
+  **2 étapes** : premier passage du comité en production, sorti à 0) —
+  **refusée** (« Merge Without Review »). Attend un clic de Daoudi.
+- **Suivant** : retenter `#222`, puis 11c-2c-2 (`fund_committee`, 92 outils)
+  depuis la branche de `#222`.
 
 ## 2026-11-11 04:05 UTC — lot 11c-2c-1 : la route de lecture du comité
 

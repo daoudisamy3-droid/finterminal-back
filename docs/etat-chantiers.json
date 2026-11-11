@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-11 01:35 UTC",
-      "reveil_precedent": "2026-11-11 01:00 UTC — #217 retentée, refusée par le garde-fou ; lot 11c-2b2 dans #219 (passage branché après la valorisation, dette D9 ouverte)",
-      "reveil_prochain": "2026-11-11 02:00 UTC (03h Paris, routine de nuit)",
+      "mis_a_jour": "2026-11-11 10:55 UTC",
+      "reveil_precedent": "2026-11-11 10:55 UTC — sur GO de Daoudi : #217, #218 puis #219 (lot 11c-2b2) fusionnées",
+      "reveil_prochain": "2026-11-11 23:00 UTC (le créneau de minuit, Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 23 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 26 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 37 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 8 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -46,9 +46,9 @@
     { "ref": "11a", "type": "lot", "titre": "Comité noté — Phase 0", "etat": "LIVRÉ", "pr": "#214 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "un niveau de cours relu plus tard dérive (RIO 10,47 %), un rendement total jamais ; 23 fenêtres sur 192 basculent entre prix et total, dont le pré-mortem −15 % de RIO ; 3 familles sur 8 ne se relisent pas" },
     { "ref": "11b", "type": "lot", "titre": "Comité noté — le registre des affirmations", "etat": "LIVRÉ", "pr": "#215 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table committee_claim en ajout seul ; le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return, les sept autres refusées avec leur raison mesurée ; aucun ALTER, aucun outil MCP" },
     { "ref": "11c-1", "type": "lot", "titre": "Comité noté — la règle qui tranche un rendement total", "etat": "LIVRÉ", "pr": "#216 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "règle pure : base = première séance close après l'inscription, fin = première séance à l'échéance ; tranché à l'échéance, pas sur le chemin ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total" },
-    { "ref": "11c-2a", "type": "lot", "titre": "Comité noté — la table des verdicts et la garde qui les fige", "etat": "EN COURS", "pr": "#217 — CI verte, à fusionner par Daoudi (garde-fou, 2026-11-10 23:35 UTC)", "note": "committee_verdict en ajout seul, claim_id unique : une affirmation tranchée ne se re-tranche pas ; seul resolved se fige, unresolved reste calculé ; jambe yfinance et source_adj_close seules (TwelveData sans dividendes, FMP et pence non mesurés) ; aucun ALTER, aucun outil" },
-    { "ref": "11c-2b", "type": "lot", "titre": "Comité noté — le passage qui tranche et fige", "etat": "EN COURS", "pr": "#218 — empilée sur #217, à fusionner après elle", "note": "mesuré d'abord par le MCP : RIO.L identique au bit près entre 6mo et 1y, rapport insensible à un coupon postérieur, coupon appliqué en pence — la règle reconstruite s'ouvre ; passage committee_pass.run_pass + scripts.resolve_claims, devise absente = aucun verdict, pending/unresolved jamais écrits" },
-    { "ref": "11c-2b2", "type": "lot", "titre": "Comité noté — brancher le passage sur le job du soir", "etat": "EN COURS", "pr": "#219 — empilée sur #218, à fusionner après elle", "note": "fund_valuation enchaîne value_fund_book PUIS resolve_claims : run_steps s'arrête au premier échec, donc un passage en échec laisse la séance du livre écrite (mesuré) ; marge minimale 1 h 20 sur 365 soirs ; le surveillant classe sain un job failed : dette D9" },
+    { "ref": "11c-2a", "type": "lot", "titre": "Comité noté — la table des verdicts et la garde qui les fige", "etat": "LIVRÉ", "pr": "#217 — fusionnée sur GO de Daoudi le 2026-11-11", "note": "committee_verdict en ajout seul, claim_id unique : une affirmation tranchée ne se re-tranche pas ; seul resolved se fige, unresolved reste calculé ; jambe yfinance et source_adj_close seules (TwelveData sans dividendes, FMP et pence non mesurés) ; aucun ALTER, aucun outil" },
+    { "ref": "11c-2b", "type": "lot", "titre": "Comité noté — le passage qui tranche et fige", "etat": "LIVRÉ", "pr": "#218 — fusionnée sur GO de Daoudi le 2026-11-11, après #217", "note": "mesuré d'abord par le MCP : RIO.L identique au bit près entre 6mo et 1y, rapport insensible à un coupon postérieur, coupon appliqué en pence — la règle reconstruite s'ouvre ; passage committee_pass.run_pass + scripts.resolve_claims, devise absente = aucun verdict, pending/unresolved jamais écrits" },
+    { "ref": "11c-2b2", "type": "lot", "titre": "Comité noté — brancher le passage sur le job du soir", "etat": "LIVRÉ", "pr": "#219 — fusionnée sur GO de Daoudi le 2026-11-11, après #218", "note": "fund_valuation enchaîne value_fund_book PUIS resolve_claims : run_steps s'arrête au premier échec, donc un passage en échec laisse la séance du livre écrite (mesuré) ; marge minimale 1 h 20 sur 365 soirs ; le surveillant classe sain un job failed : dette D9" },
     { "ref": "11c-2c", "type": "lot", "titre": "Comité noté — la lecture des verdicts", "etat": "PRÊT", "pr": "—", "note": "après 11c-2b : route et outil MCP en lecture seule, verdict figé ou attente nommée" },
     { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2c : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
     { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },
@@ -67,8 +67,7 @@
     { "ref": "D9", "type": "dette", "titre": "le surveillant ne lit pas l'issue d'un passage", "etat": "OUVERTE", "pr": "—", "note": "Mesure du 2026-11-11 (lot 11c-2b2) : un fund_valuation en last_run.outcome failed est classé SAIN, 0 alerte. Vrai pour toute la grille : check_schedules ne lit ni outcome ni exit_code. Phase 0 rendue : docs/phase0/comite-job-soir.md §3" }
   ],
   "journal": [
-    { "date": "2026-11-11", "etape": "Lot 11c-2b2 — brancher le passage sur le job du soir", "resultat": "#217 retentée à 01:06 UTC, refusée (garde-fou) ; mesuré : passage APRÈS la valorisation, seul ordre où un échec ne perd pas la séance du livre ; marge 1 h 20 au plus juste ; #219, 4 159 tests locaux ; dette D9 ouverte (le surveillant classe sain un job failed)", "suite": "Daoudi fusionne #217, #218 puis #219 ; réveil suivant : retenter une fois, puis 11c-2c (la lecture) depuis la branche de #219" },
-    { "date": "2026-11-11", "etape": "Lot 11c-2b — le passage qui tranche et fige", "resultat": "#217 retentée à 00:06 UTC, refusée (garde-fou) ; Phase 0 pence par le MCP : RIO.L identique au bit près entre 6mo et 1y, coupon en pence — règle reconstruite ouverte ; passage + script dans #218, 4 155 tests locaux", "suite": "Daoudi fusionne #217 puis #218 ; réveil suivant : retenter une fois, puis 11c-2b2 (brancher sur le job du soir) depuis la branche de #218" },
+    { "date": "2026-11-11", "etape": "Lot 11c-2b — le passage qui tranche et fige", "resultat": "#217 retentée à 00:06 UTC, refusée (garde-fou) ; Phase 0 pence par le MCP : RIO.L identique au bit près entre 6mo et 1y, coupon en pence — règle reconstruite ouverte ; passage + script dans #218, 4 155 tests locaux ; #218 fusionnée le 2026-11-11 sur GO de Daoudi, après #217", "suite": "prochain réveil : 11c-2b2, brancher le passage sur le job du soir fund_valuation" },
     { "date": "2026-11-10", "etape": "Lot 11c-2a — la table des verdicts", "resultat": "11c-2 découpé en 2a/2b/2c ; 2a dans #217 (CI verte, 4 143 tests locaux) : committee_verdict en ajout seul, seul resolved se fige, jambe yfinance seule ; fusion refusée par le garde-fou", "suite": "Daoudi fusionne #217 ; réveil suivant : retenter #217 une fois, puis 11c-2b en partant de sa branche" },
     { "date": "2026-11-10", "etape": "Fusion de la pile #212 → #216", "resultat": "GO écrit de Daoudi : les cinq PR fusionnées dans l'ordre ; chaque marche a reçu main, CI relancée et verte avant fusion", "suite": "Daoudi crée cron-regime (FRED_API_KEY) avant vendredi 05:00 UTC ; prochain réveil : 11c-2" },
     { "date": "2026-11-10", "etape": "11c-1 — la règle qui tranche un rendement total", "resultat": "#216 ouverte, empilée sur #215 (fusion de #212 retentée à 04:06 UTC, refusée). Règle pure sur les dates du lot 1 ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total", "suite": "Daoudi fusionne #212 à #216 dans l'ordre ; prochain réveil : retenter une fois, puis 11c-2 (les verdicts servis)" },

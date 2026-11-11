@@ -755,6 +755,106 @@ def test_a_MISSED_run_is_named_false_when_the_log_covered_that_hour():
     assert schedule["last_run"] is not None
 
 
+# --- D4-a : la date de déclaration, troisième entrée de la règle -----------
+# Mesures : `docs/phase0/watchdog-temoin.md`. Le 2026-11-11, `/health` servait
+# `macro_regime_stress` en `false` pour un passage attendu le 2026-11-06,
+# QUATRE jours avant que le job existe (déclaré le 2026-11-10) : le témoin
+# global (2026-09-19) couvrait l'heure, la règle n'avait aucun moyen de savoir
+# que le cron n'existait pas encore.
+
+# La date du commit qui ajoute chaque `Job` à `main`, lue dans l'historique git
+# (`git log --reverse -S '"<nom>": Job(' -- app/services/scheduled_refresh.py`).
+# Épinglée ici pour qu'une date déplacée à la main se voie.
+_DECLARED_ON_MEASURED = {
+    "estimates": date(2026, 9, 18),
+    "discovery_market": date(2026, 9, 18),
+    "universe": date(2026, 9, 18),
+    "thirteenf": date(2026, 9, 18),
+    "cvm_bresil": date(2026, 9, 19),
+    "b3_market_cap": date(2026, 9, 23),
+    "b3_universe": date(2026, 10, 3),
+    "fund_valuation": date(2026, 10, 31),
+    "exclusions": date(2026, 11, 1),
+    "macro_regime_stress": date(2026, 11, 10),
+}
+
+
+@pytest.mark.parametrize("name", [n for n, j in JOBS.items() if j.scheduled])
+def test_every_scheduled_job_DECLARES_the_day_its_cron_was_declared(name):
+    """Une déclaration humaine peut être oubliée : c'est le prix nommé en Phase
+    0, et ce test en est la parade, comme celui qui exige
+    `min_interval_days < cadence < max_age_days`. Un cron ajouté sans sa date
+    fait rougir la suite, pas la production — où il crierait `PASSAGE MANQUÉ`
+    le jour de sa mise en service."""
+    job = JOBS[name]
+    assert job.declared_on is not None, (
+        f"{name} : un job planifié doit porter `declared_on` (le jour où son "
+        f"`Job` arrive sur `main`), sinon le surveillant juge des passages "
+        f"antérieurs à son existence"
+    )
+    assert job.declared_on <= date.today(), name
+
+
+def test_the_declared_dates_are_the_ones_MEASURED_in_git():
+    declared = {n: j.declared_on for n, j in JOBS.items() if j.scheduled}
+    assert declared == _DECLARED_ON_MEASURED
+
+
+def test_health_SERVES_the_declared_date_next_to_the_cron():
+    """Le §2 de la Phase 0 : sans la date de déclaration, un lecteur humain
+    tire la même conclusion fausse qu'une machine (« un cron muet depuis cinq
+    mois »). Elle est donc servie, pas seulement lue."""
+    view = schedule_view("macro_regime_stress", datetime(2026, 11, 11, 3, tzinfo=UTC))
+    assert view["declared_on"] == "2026-11-10"
+    assert schedule_view("financial_metrics", datetime(2026, 11, 11, tzinfo=UTC)).get(
+        "declared_on"
+    ) is None
+
+
+def _observed(expected: str, declared_on: str | None, started: str | None):
+    from app.routes.health import _expected_run_observed
+
+    return _expected_run_observed(
+        {"last_expected_run_at": expected, "declared_on": declared_on},
+        {"started_at": started} if started else None,
+        datetime(2026, 9, 19, 0, 27, 10, tzinfo=UTC),  # le témoin servi
+    )
+
+
+def test_a_run_expected_BEFORE_the_declaration_is_NULL_not_false():
+    """Le symptôme du 2026-11-11, rejoué avec les valeurs servies : vendredi
+    2026-11-06 05:00, job déclaré le 2026-11-10, aucune exécution, témoin du
+    2026-09-19. Servi `false` avant ce correctif."""
+    assert _observed("2026-11-06T05:00:00+00:00", "2026-11-10", None) is None
+
+
+def test_a_run_expected_ON_the_declaration_day_is_NULL():
+    """La date n'a pas d'heure : le jour même, rien ne dit si le passage
+    précède ou suit l'arrivée du `Job` sur `main`. Indécidable, donc `null` —
+    et le lendemain la règle redevient tranchante."""
+    assert _observed("2026-11-10T05:00:00+00:00", "2026-11-10", None) is None
+    assert _observed("2026-11-11T05:00:00+00:00", "2026-11-10", None) is False
+
+
+def test_a_run_expected_AFTER_the_declaration_and_missing_is_still_FALSE():
+    """Le cas qu'il ne faut pas éteindre : vendredi 2026-11-13, `cron-regime`
+    n'existe toujours pas dans Railway, et le surveillant doit le dire."""
+    assert _observed("2026-11-13T05:00:00+00:00", "2026-11-10", None) is False
+
+
+def test_the_declaration_does_not_hide_an_OBSERVED_run():
+    assert (
+        _observed("2026-11-13T05:00:00+00:00", "2026-11-10", "2026-11-13T05:00:02+00:00")
+        is True
+    )
+
+
+def test_without_a_declared_date_the_rule_is_unchanged():
+    """Un appelant qui ne sert pas encore la date (un instantané figé dans
+    `docs/phase0/`) garde l'ancienne règle, témoin seul."""
+    assert _observed("2026-11-06T05:00:00+00:00", None, None) is False
+
+
 def test_a_LOG_started_after_the_expected_hour_says_NULL_and_not_false():
     """Le faux positif a ne pas livrer. Le premier jour, la table ne contient
     que des lignes posterieures a l'heure attendue : `false` accuserait un cron

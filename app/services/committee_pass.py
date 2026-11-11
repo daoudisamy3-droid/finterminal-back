@@ -59,7 +59,7 @@ from app.services.risk import last_closed_session_date, parse_closes
 from app.services.ticker_mapping import resolve_quote_ticker
 from app.services.total_return import adjustment_rule
 
-__all__ = ["CURRENCY_UNKNOWN", "SERIES_SOURCE", "SERIES_UNAVAILABLE", "run_pass"]
+__all__ = ["CURRENCY_UNKNOWN", "SERIES_SOURCE", "SERIES_UNAVAILABLE", "read_series", "run_pass"]
 
 logger = logging.getLogger(__name__)
 
@@ -96,10 +96,14 @@ async def _open_claims(session_factory: Any) -> list[dict[str, Any]]:
     return out
 
 
-async def _series(
+async def read_series(
     yfinance: Any, quote: str, now: datetime
 ) -> tuple[dict[date, float], date, str | None, str | None]:
-    """Clôtures closes, dernière séance close, devise et fuseau de la place."""
+    """Clôtures closes, dernière séance close, devise et fuseau de la place.
+
+    Publique parce que la lecture (11c-2c) doit lire LA MÊME série que le
+    passage : un état calculé sur une autre série annoncerait un autre verdict.
+    """
     info = await yfinance.get_info(quote) or {}
     currency = info.get("currency")
     tz_name = info.get("exchangeTimezoneName")
@@ -145,7 +149,7 @@ async def run_pass(
         quote = resolve_quote_ticker(claim["symbol"])
         if quote not in cache:
             try:
-                cache[quote] = await _series(yfinance, quote, moment)
+                cache[quote] = await read_series(yfinance, quote, moment)
             except Exception as e:  # noqa: BLE001 — une ligne tombe, les autres vivent
                 logger.warning("comite : serie %s indisponible (%s)", quote, e)
                 cache[quote] = None

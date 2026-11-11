@@ -92,3 +92,26 @@ plus juste avant le cron suivant. Ce que le branchement ne couvre pas : le
 surveillant classe sain un job en `failed` (dette **D9**) ; un passage en échec
 se voit dans `/health` (`last_run.outcome`) et dans Railway (code de sortie
 relayé), pas dans l'alerte. Mesures : `docs/phase0/comite-job-soir.md`.
+
+## La lecture (11c-2c)
+
+`GET /api/v1/fund/committee?symbol=&agent=&side=&limit=` (route
+`app/routes/fund.py`, logique `app/services/committee_reading.py`). Tests :
+`tests/test_committee_reading.py`. **Découpé** : 11c-2c-1 la route (ce lot),
+11c-2c-2 l'outil MCP qui la relaie et les huit compteurs.
+
+- une ligne par affirmation, la plus récente d'abord, avec **cinq états** :
+  `frozen` (le seul qui porte un verdict, celui que 11c-3 comptera),
+  `pending`, `unresolved`, `awaiting_pass`, `unknown` — chacun avec sa raison ;
+- **`awaiting_pass` ne sert ni rendement ni `claim_holds`** : la règle
+  trancherait, mais seul le passage du soir fige, et un verdict lu à 15 h sur
+  une série encore révisable n'est pas celui qui sera compté ;
+- **ne pas pouvoir regarder n'est jamais attendre** : série muette, devise
+  absente, règle qui refuse → `unknown` nommé, jamais `pending` ;
+- l'état calculé suit le passage à la lettre : même `read_series` (rendue
+  publique pour ça), même règle, même refus d'une devise absente ; une série
+  par symbole et par requête, et aucune pour une ligne figée ;
+- `limit` 50 par défaut, **100 au plus** : 200 lignes figées débordent le
+  plafond MCP même sans argument (`docs/phase0/comite-lecture.md`) ;
+- aucune route d'écriture : `write_path` le dit dans le payload, et un test
+  vérifie que le routeur `fund` ne porte que des `GET`.

@@ -1,4 +1,4 @@
-"""Portefeuille fictif de l'équipe du fonds — TROIS ROUTES, toutes en LECTURE.
+"""Portefeuille fictif de l'équipe du fonds — QUATRE ROUTES, toutes en LECTURE.
 
 **Aucun POST, aucun PUT, aucun PATCH, aucun DELETE ici, et il ne faut pas en
 ajouter.** L'écriture passe par deux scripts locaux :
@@ -31,6 +31,7 @@ from fastapi import APIRouter, Query, Request
 
 from app.config_portfolio import PORTFOLIO_BENCHMARK
 from app.db import database as db_module
+from app.services.committee_reading import read_committee
 from app.services.fund_book import (
     FAMILY,
     benchmark_price_returns,
@@ -169,3 +170,46 @@ async def get_fund_scorecard(request: Request) -> dict[str, Any]:
     )
     data["benchmark_available"] = bool(benchmark_returns)
     return {"source": "fund_scorecard", "data": data, "family": FAMILY}
+
+
+#: Plafond de la lecture du comité. L'argument est un texte libre que la garde
+#: de 11b ne borne pas, et c'est lui seul qui fait varier une ligne. Mesuré en
+#: Phase 0 (`docs/phase0/comite-lecture.md`), au format servi : 1 047 octets
+#: par ligne figée HORS argument, 512 d'enveloppe. À 50 lignes, chaque
+#: argument dispose de ~3 000 caractères sous les 200 Ko du plafond MCP ; à
+#: 100, de ~1 000 ; à 200, de MOINS QUE RIEN — 200 lignes figées débordent
+#: même vides. D'où 100 au plus. Au-delà du budget, le relais refuse en le
+#: disant plutôt que de couper.
+_COMMITTEE_DEFAULT_LIMIT = 50
+_COMMITTEE_MAX_LIMIT = 100
+
+
+@router.get("/committee")
+async def get_fund_committee(
+    request: Request,
+    symbol: str | None = Query(None, description="Filtre sur le symbole (forme portefeuille)"),
+    agent: str | None = Query(None, description="Filtre sur l'agent qui a écrit"),
+    side: str | None = Query(None, pattern="^(BULL|BEAR)$", description="BULL ou BEAR"),
+    limit: int = Query(_COMMITTEE_DEFAULT_LIMIT, ge=1, le=_COMMITTEE_MAX_LIMIT),
+) -> dict[str, Any]:
+    """Le COMITÉ NOTÉ : chaque affirmation, et son verdict FIGÉ s'il existe.
+
+    Lecture seule, comme les trois autres : une affirmation s'inscrit par
+    `python -m scripts.record_claim`, un verdict se fige par le passage du soir
+    (`scripts.resolve_claims`). **Seul `state: "frozen"` porte un verdict** ;
+    `pending`, `unresolved`, `awaiting_pass` et `unknown` sont calculés à la
+    lecture, avec leur raison, et `awaiting_pass` ne sert ni rendement ni
+    `claim_holds` (`app/services/committee_reading.py` dit pourquoi).
+
+    Base muette → `store_unreachable`, 200 : comme `/proposals`.
+    """
+    yfinance = getattr(request.app.state, "yfinance", None)
+    try:
+        data = await read_committee(
+            db_module.AsyncSessionLocal, yfinance,
+            symbol=symbol, agent=agent, side=side, limit=limit,
+        )
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/committee : lecture impossible : %s", e)
+        return _unavailable()
+    return {"source": "committee_claim", "data": data, "family": FAMILY}

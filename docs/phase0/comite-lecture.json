@@ -1,0 +1,30 @@
+{
+  "payload_limit_bytes": 204800,
+  "envelope_bytes": 512,
+  "entry_bytes_without_argument": {
+    "frozen": 1047,
+    "pending": 686
+  },
+  "utf8_bytes_per_char_fr_sample": 1.0097,
+  "argument_budget_by_limit": {
+    "50": {
+      "argument_bytes_per_entry": 3037,
+      "argument_chars_per_entry_fr": 3008
+    },
+    "100": {
+      "argument_bytes_per_entry": 994,
+      "argument_chars_per_entry_fr": 985
+    },
+    "200": {
+      "argument_bytes_per_entry": -27,
+      "argument_chars_per_entry_fr": -26
+    },
+    "500": {
+      "argument_bytes_per_entry": -640,
+      "argument_chars_per_entry_fr": -633
+    }
+  },
+  "check_100_at_budget_bytes": 204713,
+  "check_100_over_budget_bytes": 204813,
+  "check_holds": true
+}

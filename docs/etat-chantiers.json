@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-10 08:50 UTC",
-      "reveil_precedent": "2026-11-10 08:25 UTC — sur GO de Daoudi : pile #212 → #216 fusionnée dans l'ordre, CI verte à chaque marche",
-      "reveil_prochain": "2026-11-10 23:00 UTC (le créneau de minuit, Paris)",
+      "mis_a_jour": "2026-11-11 10:35 UTC",
+      "reveil_precedent": "2026-11-11 10:35 UTC — sur GO de Daoudi : #217 (lot 11c-2a) fusionnée",
+      "reveil_prochain": "2026-11-11 23:00 UTC (le créneau de minuit, Paris)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 23 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 34 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 24 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 36 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 7 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -46,8 +46,10 @@
     { "ref": "11a", "type": "lot", "titre": "Comité noté — Phase 0", "etat": "LIVRÉ", "pr": "#214 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "un niveau de cours relu plus tard dérive (RIO 10,47 %), un rendement total jamais ; 23 fenêtres sur 192 basculent entre prix et total, dont le pré-mortem −15 % de RIO ; 3 familles sur 8 ne se relisent pas" },
     { "ref": "11b", "type": "lot", "titre": "Comité noté — le registre des affirmations", "etat": "LIVRÉ", "pr": "#215 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table committee_claim en ajout seul ; le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return, les sept autres refusées avec leur raison mesurée ; aucun ALTER, aucun outil MCP" },
     { "ref": "11c-1", "type": "lot", "titre": "Comité noté — la règle qui tranche un rendement total", "etat": "LIVRÉ", "pr": "#216 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "règle pure : base = première séance close après l'inscription, fin = première séance à l'échéance ; tranché à l'échéance, pas sur le chemin ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total" },
-    { "ref": "11c-2", "type": "lot", "titre": "Comité noté — les verdicts servis", "etat": "PRÊT", "pr": "—", "note": "après 11c-1 : table des verdicts en ajout seul ; pas de job à l'échéance tant qu'aucune famille non relisible n'est ouverte" },
-    { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2 : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
+    { "ref": "11c-2a", "type": "lot", "titre": "Comité noté — la table des verdicts et la garde qui les fige", "etat": "LIVRÉ", "pr": "#217 — fusionnée sur GO de Daoudi le 2026-11-11", "note": "committee_verdict en ajout seul, claim_id unique : une affirmation tranchée ne se re-tranche pas ; seul resolved se fige, unresolved reste calculé ; jambe yfinance et source_adj_close seules (TwelveData sans dividendes, FMP et pence non mesurés) ; aucun ALTER, aucun outil" },
+    { "ref": "11c-2b", "type": "lot", "titre": "Comité noté — le passage qui tranche et fige", "etat": "PRÊT", "pr": "—", "note": "après 11c-2a : lit la jambe yfinance 1day, resolve_total_return puis verdict_row, ajout seul ; mesurer d'abord par le MCP la reconstruction pence" },
+    { "ref": "11c-2c", "type": "lot", "titre": "Comité noté — la lecture des verdicts", "etat": "PRÊT", "pr": "—", "note": "après 11c-2b : route et outil MCP en lecture seule, verdict figé ou attente nommée" },
+    { "ref": "11c-3", "type": "lot", "titre": "Comité noté — la notation par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-2c : taux de réussite et Elo par agent, poids nul avant 25 soldes, inversion des rôles" },
     { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },
     { "ref": "12", "type": "lot", "titre": "Actualités classées par règles", "etat": "PRÊT", "pr": "—", "note": "aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements" },
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
@@ -63,6 +65,7 @@
     { "ref": "D8", "type": "dette", "titre": "une fusion peut faire manquer un passage de cron", "etat": "OUVERTE", "pr": "—", "note": "Mesure du 2026-11-09 : #201 fusionnee a 21:24:53, passage de b3_market_cap attendu a 21:30:00, manque. Mais #206 fusionnee a 22:00:51 n'a PAS empeche le passage de 22:00 : le defaut n'apparait que si le redeploiement commence AVANT le declenchement. D7 a retire les redeploiements du verrou, pas ceux des fusions. Regle : ne pas fusionner dans les dix minutes qui precedent une minute de cron. Correction propre = mutation Railway, donc a Daoudi" }
   ],
   "journal": [
+    { "date": "2026-11-10", "etape": "Lot 11c-2a — la table des verdicts", "resultat": "11c-2 découpé en 2a/2b/2c ; 2a dans #217 (CI verte, 4 143 tests locaux) : committee_verdict en ajout seul, seul resolved se fige, jambe yfinance seule ; fusionnée le 2026-11-11 sur GO de Daoudi", "suite": "prochain réveil : 11c-2b, mesurer d'abord par le MCP la reconstruction pence" },
     { "date": "2026-11-10", "etape": "Fusion de la pile #212 → #216", "resultat": "GO écrit de Daoudi : les cinq PR fusionnées dans l'ordre ; chaque marche a reçu main, CI relancée et verte avant fusion", "suite": "Daoudi crée cron-regime (FRED_API_KEY) avant vendredi 05:00 UTC ; prochain réveil : 11c-2" },
     { "date": "2026-11-10", "etape": "11c-1 — la règle qui tranche un rendement total", "resultat": "#216 ouverte, empilée sur #215 (fusion de #212 retentée à 04:06 UTC, refusée). Règle pure sur les dates du lot 1 ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total", "suite": "Daoudi fusionne #212 à #216 dans l'ordre ; prochain réveil : retenter une fois, puis 11c-2 (les verdicts servis)" },
     { "date": "2026-11-10", "etape": "11b — le registre des affirmations", "resultat": "#215 ouverte, empilée sur #214 (fusion de #212 retentée à 03:06 UTC, refusée). Le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return ; niveau de cours et rendement de prix refusés avec la dérive mesurée", "suite": "Daoudi fusionne #212, #213, #214 puis #215 ; prochain réveil : retenter une fois, puis 11c (résolution et notation)" },

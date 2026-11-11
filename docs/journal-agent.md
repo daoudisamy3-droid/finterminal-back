@@ -1,5 +1,21 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-10 23:00 UTC — lot 11c-2a : les verdicts se figent, en ajout seul
+
+- **Entrée** : pas de `PAUSE`, verrou libre, aucune PR ouverte, quatre tickets
+  `arbitrage` sans réponse (`#189`, `#203`, `#204`, `#209`) — rien ne change.
+- **Pris** : 11c-2, découpé en 2a (table + garde), 2b (le passage qui écrit),
+  2c (la lecture) ; fait 2a. **`#217`**, CI verte, 4 143 tests locaux verts.
+- **Fusion refusée** à 23:35 UTC (« Merge Without Review »), après la fin de
+  `fund_valuation` (23:30:36) — fenêtre sûre jusqu'à 21:30 demain.
+- **Fait** : table `committee_verdict` (`claim_id` UNIQUE, horloge de la base),
+  garde `committee_verdicts.verdict_row`. Seul `resolved` se fige ;
+  `unresolved` reste calculé, le figer interdirait de trancher si la série revient.
+- **Trouvé en vérifiant** : `ticker_ohlcv` `1day` a trois jambes, et seule
+  yfinance sert un rendement total mesuré — la garde refuse FMP et TwelveData.
+- **Fusionnée le 2026-11-11 à 10:35 UTC** sur GO écrit de Daoudi.
+- **Suivant** : 11c-2b, mesurer d'abord par le MCP la reconstruction pence.
+
 ## 2026-11-10 08:25 UTC — la pile #212 → #216 fusionnée, sur GO de Daoudi
 
 - **GO écrit de Daoudi** dans la discussion : la fusion est passée là où cinq

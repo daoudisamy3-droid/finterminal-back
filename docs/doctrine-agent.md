@@ -103,6 +103,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   rend Starlette — de part et d'autre du plafond MCP de 200 Ko. Mesurer avec
   `separators=(",", ":")` et les arrondis réellement écrits, sinon on conclut au
   refus d'une réponse qui passe.
+- **Une PR empilée devient `dirty` quand sa pile fusionne en squash, et le
+  force-push est refusé** — mesuré le 2026-11-11 à 23:08 UTC sur `#222` :
+  `git push --force-with-lease` sort en « Git Destructive ». Ce qui passe :
+  `git merge origin/main` dans la branche existante, en reprenant pour les
+  fichiers en conflit le contenu d'un cherry-pick des seuls commits propres sur
+  `main` ; vérifier `git diff --quiet <cherry-pick> HEAD` avant de pousser.
 - **Une PR empilée s'ouvre avec `base=main`, jamais sur la branche du dessous**
   — mesuré le 2026-11-10 sur `#216` : la CI ne se déclenche que sur
   `pull_request` vers `main` (`.github/workflows/`), donc une PR basée sur

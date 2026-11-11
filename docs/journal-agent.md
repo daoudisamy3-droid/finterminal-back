@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-11 23:02 UTC — lot 11c-2c-1 : `#222` remise sur `main` et fusionnée
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; quatre tickets `arbitrage` sans
+  réponse. Une PR ouverte : `#222`, verte mais **`dirty`** — sa pile `#217` →
+  `#221` a été fusionnée en squash dans la journée.
+- **Fait** : branche rebâtie par cherry-pick sur `main` (2 commits, conflits sur
+  les seuls fichiers d'état) ; le force-push est **refusé** par le garde-fou
+  (« Git Destructive »), donc `main` fusionnée dans la branche, arbre identique.
+- **Vérifié** : CI verte, 4 198 tests locaux, `mergeable_state` `clean`.
+- **Fusionnée** après la fin de `fund_valuation` (cron 23:30 UTC).
+- **Suivant** : 11c-2c-2, l'outil MCP `fund_committee` (92 outils), depuis `main`.
+
 ## 2026-11-11 04:05 UTC — lot 11c-2c-1 : la route de lecture du comité
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#217` → `#221` vertes et `clean` ;

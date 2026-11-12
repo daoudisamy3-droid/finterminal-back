@@ -164,3 +164,71 @@ def test_la_borne_de_la_route_est_celle_que_la_phase_0_mesure():
     assert budget["100"]["argument_bytes_per_entry"] > 0
     assert budget["200"]["argument_bytes_per_entry"] < 0
     assert fund_routes._COMMITTEE_DEFAULT_LIMIT == 50
+
+
+# --- 11c-2c-2 : l'outil MCP qui relaie la route ------------------------------
+
+
+def _committee_tool(monkeypatch):
+    """L'outil enregistré, et la liste des appels qu'il fait au relais."""
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+
+    calls: list[tuple] = []
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params, narrow_with))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-comite")
+    module.register_discovery(server)
+    return server, calls
+
+
+def test_l_outil_relaie_la_route_sans_transmettre_un_filtre_absent(monkeypatch):
+    """`None` partirait en chaîne « None » et filtrerait sur un agent fantôme."""
+    server, calls = _committee_tool(monkeypatch)
+
+    asyncio.run(server.call_tool("fund_committee", {}))
+    asyncio.run(server.call_tool(
+        "fund_committee", {"symbol": "ASML.AS", "agent": "bear-1", "side": "BEAR", "limit": 10},
+    ))
+
+    assert calls[0][:2] == ("/api/v1/fund/committee", {"limit": 50})
+    assert calls[1][:2] == (
+        "/api/v1/fund/committee",
+        {"limit": 10, "symbol": "ASML.AS", "agent": "bear-1", "side": "BEAR"},
+    )
+    # Le plafond MCP se dépasse par l'argument libre : le refus doit dire quoi réduire.
+    assert all(narrow == "un `limit` plus petit" for _, _, narrow in calls)
+
+
+def test_l_outil_a_le_defaut_de_la_route():
+    """Deux défauts différents serviraient deux fenêtres pour la même question."""
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+
+    server = FastMCP("test-comite-schema")
+    module.register_discovery(server)
+    tool = {t.name: t for t in asyncio.run(server.list_tools())}["fund_committee"]
+    props = tool.inputSchema["properties"]
+    assert props["limit"]["default"] == fund_routes._COMMITTEE_DEFAULT_LIMIT
+    assert tool.inputSchema.get("required", []) == []
+
+
+def test_la_description_dit_que_seul_frozen_est_un_verdict():
+    """C'est la phrase qu'un modèle doit lire AVANT de compter un succès."""
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+
+    server = FastMCP("test-comite-desc")
+    module.register_discovery(server)
+    text = {t.name: t for t in asyncio.run(server.list_tools())}["fund_committee"].description
+    for needle in ("LECTURE SEULE", "SEUL", "`frozen`", "`awaiting_pass`", "`unknown`",
+                   "`pending`", "`unresolved`", "`claim_holds`", "record_claim",
+                   "100", "truncated"):
+        assert needle in text, needle

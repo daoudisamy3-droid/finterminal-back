@@ -1446,7 +1446,7 @@ def test_the_MCP_tool_exists_and_is_counted_PER_MODULE():
     register_discovery(server)
     names = {t.name for t in asyncio.run(server.list_tools())}
     assert "portfolio_historical_stress" in names
-    assert len(names) == 51  # + `macro_regime_stress` (lot 10a-3)
+    assert len(names) == 52  # + `fund_committee` (lot 11c-2c-2)
     # L'outil est en LECTURE SEULE, comme tout le périmètre MCP.
     assert not any(
         v in "portfolio_historical_stress"

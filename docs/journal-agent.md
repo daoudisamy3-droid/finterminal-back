@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-12 03:04 UTC — lot 11c-3c-0 : qu'est-ce qu'une « partie » ?
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; `#222` → `#225` vertes et `clean` ;
+  quatre tickets `arbitrage` sans réponse. `#222` retentée une fois à 03:06 UTC
+  (dernier job fini 23:33, prochain 21:30) — **refusée** (« Merge Without Review »).
+- **Pris** : Phase 0 de 11c-3c ; **`#226`**, empilée sur `#225`, base `main`.
+- **Mesuré** : contre le marché, l'Elo s'étale sur 258 points à 100 soldes pour un
+  taux identique (rejeté) ; haussier contre baissier sur la même fenêtre, 62,5 %
+  de parties décisives, mais le côté haussier en gagne 72 % (3 mois) à 98 % (12 mois).
+- **Tranché** : partie = même `symbol`/`base_session`/`end_session`, Bradley-Terry
+  sans ordre ; **11c-3c-1 attend 11c-3d**. TrueSkill : exécution refusée (« Code from External »).
+- **Suivant** : Daoudi fusionne `#222` → `#226` ; 11c-3d depuis la branche de `#226`.
+
 ## 2026-11-12 02:04 UTC — lot 11c-3b : servir les taux du comité
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; `#222`, `#223`, `#224` vertes et

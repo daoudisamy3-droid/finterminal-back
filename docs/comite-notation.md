@@ -10,7 +10,7 @@ La cellule demande trois choses distinctes, découpées en trois étapes :
 | étape | ce qu'elle livre | ce qui la conditionne |
 |---|---|---|
 | **11c-3a** | le taux de réussite par agent et par côté, le service pur et sa lecture en base | rien — livré ici |
-| **11c-3b** | la route et l'outil MCP qui servent ces taux | 11c-3a |
+| **11c-3b** | la route et l'outil MCP qui servent ces taux — **fait**, voir § ci-dessous | 11c-3a |
 | **11c-3c** | le classement Elo (ou TrueSkill) par agent | une Phase 0 : qu'est-ce qu'une « partie » ? |
 | **11c-3d** | l'inversion des rôles sur un tirage, pour mesurer le biais de position | un tirage inscrit AVANT l'argument, donc une colonne du registre |
 
@@ -52,6 +52,21 @@ Code : `app/services/committee_scoring.py`. Tests : `tests/test_committee_scorin
   se tranchent sur une seule série. L'erreur-type à 25 soldes est donc un
   plancher, pas une garantie. Le dire dans le payload de 11c-3b ;
 - aucun Elo, aucune inversion des rôles.
+
+## 11c-3b — servir les taux
+
+`GET /api/v1/fund/committee/scores?agent=&limit=` et l'outil
+`fund_committee_scores` (93 outils). `serve_hit_rates` (pur) ne coupe que
+`by_agent` : `overall` et `by_side` restent ceux de tous les verdicts figés.
+`agent` est une égalité exacte (la clé est `as_recorded`). La coupe garde
+d'abord les agents les plus soldés. `limit` 100 par défaut, 200 au plus, mesuré
+en Phase 0 (`docs/phase0/comite-taux.md`) : ~423 octets par agent au nom de 40
+caractères, 482 agents sous le plafond MCP, 1 000 le débordent.
+
+**La dépendance est dite dans le payload**, pas corrigée : `independence`
+porte `assumed: false` et sa raison. Corriger exigerait de décider ce qu'est
+une observation indépendante (un titre ? un titre et une échéance ?), et c'est
+la même question que la « partie » de 11c-3c : elle se tranche là.
 
 ## 11c-3c — la question que l'Elo pose avant d'être codé
 

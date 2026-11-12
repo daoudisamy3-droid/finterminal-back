@@ -145,3 +145,145 @@ def test_en_base_le_taux_lit_le_verdict_fige():
 def test_sans_base_on_leve():
     with pytest.raises(RuntimeError):
         asyncio.run(read_hit_rates(None))
+
+
+# --- 11c-3b : la fenêtre servie, la route et l'outil -------------------------
+
+
+def _three_agents() -> dict[str, Any]:
+    return hit_rates(
+        _settled("a-peu", "BULL", True, 3)
+        + _settled("b-beaucoup", "BEAR", False, 30)
+        + _settled("c-moyen", "BULL", True, 10)
+    )
+
+
+def test_la_fenetre_sert_d_abord_l_agent_le_plus_solde():
+    """Couper par ordre alphabétique cacherait l'agent qui a le plus de soldes."""
+    from app.services.committee_scoring import serve_hit_rates
+
+    data = serve_hit_rates(_three_agents(), agent=None, limit=2)
+    assert [a["agent"] for a in data["by_agent"]] == ["b-beaucoup", "c-moyen"]
+    assert data["window"] == {"limit": 2, "agents_returned": 2, "agents_available": 3,
+                              "truncated": True}
+
+
+def test_la_fenetre_ne_touche_ni_l_ensemble_ni_les_cotes():
+    """Le filtre et la coupe ne portent que sur la liste des agents."""
+    from app.services.committee_scoring import serve_hit_rates
+
+    full = _three_agents()
+    data = serve_hit_rates(full, agent="a-peu", limit=100)
+    assert data["overall"] == full["overall"] and data["by_side"] == full["by_side"]
+    assert [a["agent"] for a in data["by_agent"]] == ["a-peu"]
+    assert data["filters"] == {"agent": "a-peu"}
+    assert data["window"]["truncated"] is False
+
+
+def test_un_agent_inconnu_rend_une_liste_vide_pas_un_zero():
+    from app.services.committee_scoring import serve_hit_rates
+
+    data = serve_hit_rates(_three_agents(), agent="personne", limit=100)
+    assert data["by_agent"] == [] and data["window"]["agents_available"] == 0
+
+
+def test_le_payload_dit_que_les_soldes_ne_sont_pas_independants():
+    """C'est la limite écrite au lot 11c-3a : 25 soldes sur une série n'en valent pas 25."""
+    from app.services.committee_scoring import serve_hit_rates
+
+    data = serve_hit_rates(hit_rates([]), agent=None, limit=100)
+    assert data["independence"]["assumed"] is False
+    assert "même" in data["independence"]["note"]
+    assert data["convention"]["counted_state"] == "frozen"
+
+
+def test_la_borne_de_la_route_est_celle_que_la_phase_0_mesure():
+    """482 agents de 40 caractères tiennent sous le plafond MCP ; 200 laissent de la marge."""
+    import json
+    from pathlib import Path
+
+    from app.routes import fund as fund_routes
+
+    mesure = json.loads(Path("docs/phase0/comite-taux.json").read_text(encoding="utf-8"))
+    assert mesure["criterion_holds"] is False
+    per_agent = mesure["mean_bytes_per_agent_name40"]
+    envelope = mesure["envelope_bytes_no_agent"]
+    assert envelope + fund_routes._SCORES_MAX_LIMIT * per_agent < mesure["payload_limit_bytes"] / 2
+    assert mesure["agents_that_fit_name40"] > fund_routes._SCORES_MAX_LIMIT
+    assert fund_routes._SCORES_DEFAULT_LIMIT == 100 and fund_routes._SCORES_MAX_LIMIT == 200
+
+
+def test_la_route_des_taux_sert_store_unreachable_sans_base(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    from app.routes import fund as fund_routes
+
+    monkeypatch.setattr(fund_routes.db_module, "AsyncSessionLocal", None)
+    with TestClient(app) as client:
+        r = client.get("/api/v1/fund/committee/scores")
+        assert r.status_code == 200
+        assert r.json()["data"] == {"unavailable_reason": "store_unreachable"}
+        assert client.get("/api/v1/fund/committee/scores?limit=201").status_code == 422
+        assert client.get("/api/v1/fund/committee/scores?limit=0").status_code == 422
+
+
+def test_la_route_des_taux_lit_les_verdicts_figes(monkeypatch):
+    """Bout à bout : passage du soir, puis la route — seul le figé est compté."""
+    from app.routes import fund as fund_routes
+
+    async def go() -> dict[str, Any]:
+        _, factory = await _db()
+        await _claim(factory, agent="baissier")
+        await _claim(factory, agent="baissier", horizon_days=4000)  # non échue
+        await run_pass(factory, FakeYF(), now=NOW)
+        monkeypatch.setattr(fund_routes.db_module, "AsyncSessionLocal", factory)
+        return await fund_routes.get_fund_committee_scores(agent=None, limit=100)
+
+    body = asyncio.run(go())
+    assert body["source"] == "committee_verdict"
+    data = body["data"]
+    assert data["overall"]["observations"] == 1 and data["overall"]["value"] is None
+    assert [a["agent"] for a in data["by_agent"]] == ["baissier"]
+
+
+def _scores_tool(monkeypatch):
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+
+    calls: list[tuple] = []
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params, narrow_with))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-taux")
+    module.register_discovery(server)
+    return server, calls
+
+
+def test_l_outil_des_taux_relaie_la_route_sans_filtre_absent(monkeypatch):
+    server, calls = _scores_tool(monkeypatch)
+    asyncio.run(server.call_tool("fund_committee_scores", {}))
+    asyncio.run(server.call_tool("fund_committee_scores", {"agent": "baissier", "limit": 5}))
+    assert calls[0][:2] == ("/api/v1/fund/committee/scores", {"limit": 100})
+    assert calls[1][:2] == ("/api/v1/fund/committee/scores", {"limit": 5, "agent": "baissier"})
+    assert all(n == "un `limit` plus petit ou le filtre `agent`" for _, _, n in calls)
+
+
+def test_l_outil_des_taux_a_le_defaut_de_la_route_et_dit_ses_limites():
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+    from app.routes import fund as fund_routes
+
+    server = FastMCP("test-taux-schema")
+    module.register_discovery(server)
+    tool = {t.name: t for t in asyncio.run(server.list_tools())}["fund_committee_scores"]
+    assert tool.inputSchema["properties"]["limit"]["default"] == fund_routes._SCORES_DEFAULT_LIMIT
+    assert tool.inputSchema.get("required", []) == []
+    for needle in ("LECTURE SEULE", "`frozen`", "`unresolved`", "25", "`claim_holds`",
+                   "indépendant", "truncated", "200"):
+        assert needle in tool.description, needle

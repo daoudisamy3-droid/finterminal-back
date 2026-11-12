@@ -1,4 +1,4 @@
-"""Portefeuille fictif de l'équipe du fonds — QUATRE ROUTES, toutes en LECTURE.
+"""Portefeuille fictif de l'équipe du fonds — CINQ ROUTES, toutes en LECTURE.
 
 **Aucun POST, aucun PUT, aucun PATCH, aucun DELETE ici, et il ne faut pas en
 ajouter.** L'écriture passe par deux scripts locaux :
@@ -32,6 +32,7 @@ from fastapi import APIRouter, Query, Request
 from app.config_portfolio import PORTFOLIO_BENCHMARK
 from app.db import database as db_module
 from app.services.committee_reading import read_committee
+from app.services.committee_scoring import read_hit_rates, serve_hit_rates
 from app.services.fund_book import (
     FAMILY,
     benchmark_price_returns,
@@ -213,3 +214,35 @@ async def get_fund_committee(
         logger.warning("fund/committee : lecture impossible : %s", e)
         return _unavailable()
     return {"source": "committee_claim", "data": data, "family": FAMILY}
+
+
+#: Plafond de la liste des agents. L'agent est un texte libre et leur nombre
+#: n'est pas borné. Mesuré en Phase 0 (`docs/phase0/comite-taux.md`), au format
+#: servi : ~423 octets par agent au nom de 40 caractères, 548 d'enveloppe, donc
+#: 482 agents sous le plafond MCP — et 1 000 le débordent. 200 tient sous la
+#: MOITIÉ du plafond à 40 caractères, et encore à 200 caractères (~150 Ko).
+_SCORES_DEFAULT_LIMIT = 100
+_SCORES_MAX_LIMIT = 200
+
+
+@router.get("/committee/scores")
+async def get_fund_committee_scores(
+    agent: str | None = Query(None, description="Un seul agent, nom exact tel qu'inscrit"),
+    limit: int = Query(_SCORES_DEFAULT_LIMIT, ge=1, le=_SCORES_MAX_LIMIT),
+) -> dict[str, Any]:
+    """Le taux de réussite du COMITÉ NOTÉ : ensemble, par côté, par agent.
+
+    Lecture seule. **Seul un verdict figé est un solde** (`committee_scoring`
+    dit pourquoi) : rien ici ne relit une source de cours, donc pas de
+    `yfinance`. `overall` et `by_side` portent sur TOUS les verdicts figés ;
+    `agent` et `limit` ne coupent que `by_agent`.
+
+    Base muette → `store_unreachable`, 200 : comme `/committee`.
+    """
+    try:
+        rates = await read_hit_rates(db_module.AsyncSessionLocal)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/committee/scores : lecture impossible : %s", e)
+        return _unavailable()
+    data = serve_hit_rates(rates, agent=agent, limit=limit)
+    return {"source": "committee_verdict", "data": data, "family": FAMILY}

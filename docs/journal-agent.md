@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-12 01:04 UTC — lot 11c-3a : le taux de réussite par agent et par côté
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; `#222` et `#223` vertes et
+  `clean` ; quatre tickets `arbitrage` sans réponse. `#222` retentée une fois à
+  01:06 UTC (dernier job fini 23:33, prochain 21:30) — **refusée** (« Merge
+  Without Review »).
+- **Pris** : 11c-3, découpé en a (taux), b (route et outil), c (Elo — Phase 0 :
+  le registre n'a pas de « partie »), d (inversion des rôles). Fait 3a : **`#224`**,
+  empilée sur `#223`, base `main`.
+- **Fait** : `committee_scoring` — seul un verdict figé est un solde, réussite =
+  `claim_holds` quel que soit le côté, 25 soldes à chaque niveau ; 16 tests.
+- **Suivant** : Daoudi fusionne `#222` → `#223` → `#224` ; 11c-3b depuis `#224`.
+
 ## 2026-11-12 00:04 UTC — lot 11c-2c-2 : l'outil MCP `fund_committee`
 
 - **Entrée** : pas de `PAUSE`, verrou libre, `#222` verte et `clean` ; quatre

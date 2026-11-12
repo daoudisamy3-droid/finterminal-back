@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-12 01:35 UTC",
-      "reveil_precedent": "2026-11-12 01:04 UTC — #222 retentée une fois, refusée (garde-fou) ; 11c-3 découpé en a/b/c/d, lot 11c-3a livré en #224 (taux de réussite par agent et par côté), empilée sur #223",
-      "reveil_prochain": "2026-11-12 02:00 UTC (03h Paris, routine de nuit)",
+      "mis_a_jour": "2026-11-12 02:40 UTC",
+      "reveil_precedent": "2026-11-12 02:04 UTC — #222 retentée une fois, refusée (garde-fou) ; lot 11c-3b livré en #225 (route et outil des taux du comité, 93 outils), empilée sur #224",
+      "reveil_prochain": "2026-11-12 03:00 UTC (04h Paris, routine de nuit)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 26 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 41 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 6 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 4 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -52,7 +52,7 @@
     { "ref": "11c-2c-1", "type": "lot", "titre": "Comité noté — la route de lecture", "etat": "EN COURS", "pr": "#222 — CI verte et clean, à fusionner par Daoudi (garde-fou, refusée encore le 2026-11-12 à 01:06 UTC)", "note": "GET /api/v1/fund/committee : cinq états, seul frozen porte un verdict ; awaiting_pass ne sert ni rendement ni claim_holds ; ne pas pouvoir regarder = unknown, jamais pending ; Phase 0 : 1 047 o par ligne figée hors argument, 200 lignes débordent le plafond MCP même vides, d'où limit 50, 100 au plus ; aucun outil (91)" },
     { "ref": "11c-2c-2", "type": "lot", "titre": "Comité noté — l'outil MCP de lecture", "etat": "EN COURS", "pr": "#223 — CI verte et clean, à fusionner par Daoudi après #222", "note": "fund_committee relaie la route de lecture (92 outils) ; seul frozen est un verdict ; à fusionner par Daoudi après #222" },
     { "ref": "11c-3a", "type": "lot", "titre": "Comité noté — le taux de réussite par agent et par côté", "etat": "EN COURS", "pr": "#224 — à fusionner par Daoudi après #222 puis #223", "note": "seul un verdict figé est un solde (unresolved ne compte ni pour ni contre) ; réussite = claim_holds quel que soit le côté ; 25 soldes importés du lot 1, comptés à chaque niveau ; agent = chaîne inscrite ; aucune route, aucun outil (92), aucune table" },
-    { "ref": "11c-3b", "type": "lot", "titre": "Comité noté — servir les taux (route et outil MCP)", "etat": "PRÊT", "pr": "—", "note": "après 11c-3a : route et outil fund_* (93 outils) ; dire que des affirmations sur une même série ne sont pas indépendantes" },
+    { "ref": "11c-3b", "type": "lot", "titre": "Comité noté — servir les taux (route et outil MCP)", "etat": "EN COURS", "pr": "#225 — à fusionner par Daoudi après #222, #223 puis #224", "note": "route /fund/committee/scores et outil fund_committee_scores (93 outils) ; Phase 0 : ~423 o par agent, 482 agents sous le plafond MCP, 1 000 le débordent — limit 100, 200 au plus, sur by_agent seul ; overall et by_side sur tous les verdicts figés ; independence.assumed false dans le payload" },
     { "ref": "11c-3c", "type": "lot", "titre": "Comité noté — le classement Elo par agent", "etat": "PRÊT", "pr": "—", "note": "après 11c-3a, Phase 0 d'abord : le registre n'a pas de « partie » ; TrueSkill cité, dépendance à mesurer" },
     { "ref": "11c-3d", "type": "lot", "titre": "Comité noté — l'inversion des rôles sur un tirage", "etat": "PRÊT", "pr": "—", "note": "après 11c-3a : tirage inscrit avant l'argument, colonne du registre (ALTER à la main si peuplée)" },
     { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },
@@ -71,6 +71,7 @@
     { "ref": "D9", "type": "dette", "titre": "le surveillant ne lit pas l'issue d'un passage", "etat": "LIVRÉ", "pr": "#220 — fusionnée sur GO de Daoudi le 2026-11-11, après #219", "note": "check_schedules alerte PASSAGE EN ÉCHEC (code relayé, étape nommée) sur un last_run failed d'un passage constaté ; manqué et manuel inchangés ; 0 alerte ajoutée à la production du 2026-11-11" }
   ],
   "journal": [
+    { "date": "2026-11-12 02:04 UTC", "etape": "11c-3b — servir les taux du comité (route et outil MCP)", "resultat": "#225 ouverte, empilée sur #224 ; #222 refusée une fois de plus par le garde-fou ; Phase 0 : 482 agents de 40 caractères sous le plafond MCP, d’où limit 100/200 ; 93 outils", "suite": "Daoudi fusionne #222, #223, #224, #225 dans l’ordre ; ensuite 11c-3c (Phase 0 : qu’est-ce qu’une « partie » ?) depuis la branche de #225" },
     { "date": "2026-11-12 01:04 UTC", "etape": "11c-3a — taux de réussite par agent et par côté", "resultat": "#224 ouverte, empilée sur #223 ; #222 refusée une fois de plus par le garde-fou ; 16 tests neufs ; seul un verdict figé compte, 25 soldes à chaque niveau", "suite": "Daoudi fusionne #222, #223, #224 dans l’ordre ; ensuite 11c-3b (route et outil) depuis la branche de #224" },
     { "date": "2026-11-12", "etape": "Lot 11c-2c-2 — l'outil MCP fund_committee", "resultat": "#222 retentée à 00:06 UTC (fenêtre sûre : dernier job fini 23:33, prochain 21:30) — refusée par le garde-fou. #223 empilée sur #222 : fund_committee relaie /fund/committee, 92 outils, 3 tests neufs rouges puis verts, compteurs relevés ; refus 422 au-delà de 100 vérifié en relais réel", "suite": "Daoudi fusionne #222 puis #223 ; vérifier ensuite fund_committee sur le MCP ; réveil suivant : 11c-3 (notation par agent) depuis la branche de #223" },
     { "date": "2026-11-11", "etape": "Lot 11c-2c-1 — remettre #222 sur main", "resultat": "#222 dirty et sans CI : sa pile avait été fusionnée en squash ; force-push refusé par le garde-fou, main fusionnée dans la branche (arbre identique au cherry-pick sur main) ; CI verte, 4 198 tests locaux ; fusion tentée à 23:40 UTC après la fin de fund_valuation (2 étapes, premier passage du comité en production) — refusée (garde-fou)", "suite": "Daoudi fusionne #222 ; réveil suivant : retenter une fois, puis 11c-2c-2 (l'outil MCP fund_committee) depuis la branche de #222" },

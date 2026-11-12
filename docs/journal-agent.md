@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-12 04:05 UTC — lot 11c-3d-0 : quel tirage pour inverser les rôles ?
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; `#222` → `#226` vertes et `clean` ;
+  quatre tickets `arbitrage` sans réponse. `#222` retentée une fois à 04:06 UTC
+  (dernier job fini 23:33, prochain 21:30) — **refusée** (« Merge Without Review »).
+- **Pris** : Phase 0 de 11c-3d ; **`#227`**, empilée sur `#226`, base `main`.
+- **Mesuré** : tirage par paire = une partie à chaque tirage (49,8 % par agent) ;
+  rôles fixes non identifiables, le haussier marque 63,8 % des points à forces
+  égales ; p = ½ le plus précis ; signe juste 4 fois sur 5 dès 50 tirages.
+- **Trouvé** : le nul compté ½ aplatit l'écart (0,22 pour 0,40) — pour 11c-3c-1.
+- **Suivant** : Daoudi fusionne `#222` → `#227` ; 11c-3d-1 (tables, sans `ALTER`).
+
 ## 2026-11-12 03:04 UTC — lot 11c-3c-0 : qu'est-ce qu'une « partie » ?
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; `#222` → `#225` vertes et `clean` ;

@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-15 19:20 UTC",
+      "statut": "EN COURS",
+      "chantier": "10c — Phase 0 : inflation et liquidité, base du percentile",
+      "mis_a_jour": "2026-11-15 19:15 UTC",
       "reveil_precedent": "2026-11-15 18:45 UTC (pilote local) — 6b-2 livré en #238 : backtest non démontré, p 0,896 sur 6 758 séances, K = 3, trois IR négatifs ; le lot 6b se clôt sans route ; 10c PRÊT",
       "reveil_prochain": "2026-11-15 23:00 UTC (00h Paris, nuit de dimanche à lundi)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -44,7 +44,7 @@
     { "ref": "10a-2", "type": "lot", "titre": "Régime macro — le jeu reconstruit de l'axe stress", "etat": "LIVRÉ", "pr": "#212 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table macro_regime_stress, job macro_regime_stress (vendredi 05:00 UTC : FRED date la livraison de NFCI du jeudi, mesuré), seuil /health 10 j sur le jour du calcul, surveillé par cron-watchdog. Service `cron-regime` CRÉÉ le 2026-11-15 (commande, cron `0 5 * * 5`, `DATABASE_URL` et `FRED_API_KEY` posées EN RÉFÉRENCE, source connectée après la commande). Il n'a pas encore tourné : un cron ne s'exécute qu'à son horaire, donc premier passage vendredi 2026-11-20 05:00 UTC ; cron-regime reste à créer par Daoudi" },
     { "ref": "10a-3", "type": "lot", "titre": "Régime macro — servir l'axe stress", "etat": "LIVRÉ", "pr": "#213 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "route /api/v1/macro/us/regime/stress et outil macro_regime_stress (91 outils) ; lit la table, jamais FRED ; deux âges servis (calcul et donnée) ; 52 octets par point, la série entière tient sous 200 Ko jusqu'à ~2045 ; no_rows tant que cron-regime n'a pas tourné" },
     { "ref": "10b", "type": "lot", "titre": "Regime macro — axe croissance", "etat": "BLOQUÉ", "pr": "—", "note": "aucune serie de PIB trimestriel dans le registre (60 series) ; l ajouter exige la cle ET son Literal. Deux mensuelles sont des sorties, pas des entrees" },
-    { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation et liquidite, sans seuil", "etat": "PRÊT", "pr": "—", "note": "Arbitré le 2026-11-15 (#204) : option A, aucun seuil ni régime étiqueté. Chaque axe sert sa grandeur, son percentile historique et sa date. Phase 0 d'abord : séries du registre par axe, profondeur d'historique, base du percentile écrite avant de lire les positions" },
+    { "ref": "10c", "type": "lot", "titre": "Regime macro — inflation et liquidite, sans seuil", "etat": "EN COURS", "pr": "—", "note": "Arbitré le 2026-11-15 (#204) : option A, aucun seuil ni régime étiqueté. Chaque axe sert sa grandeur, son percentile historique et sa date. Phase 0 d'abord : séries du registre par axe, profondeur d'historique, base du percentile écrite avant de lire les positions" },
     { "ref": "11a", "type": "lot", "titre": "Comité noté — Phase 0", "etat": "LIVRÉ", "pr": "#214 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "un niveau de cours relu plus tard dérive (RIO 10,47 %), un rendement total jamais ; 23 fenêtres sur 192 basculent entre prix et total, dont le pré-mortem −15 % de RIO ; 3 familles sur 8 ne se relisent pas" },
     { "ref": "11b", "type": "lot", "titre": "Comité noté — le registre des affirmations", "etat": "LIVRÉ", "pr": "#215 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "table committee_claim en ajout seul ; le catalogue porte les huit familles de la Phase 0 et n'ouvre que total_return, les sept autres refusées avec leur raison mesurée ; aucun ALTER, aucun outil MCP" },
     { "ref": "11c-1", "type": "lot", "titre": "Comité noté — la règle qui tranche un rendement total", "etat": "LIVRÉ", "pr": "#216 — fusionnée sur GO de Daoudi le 2026-11-10", "note": "règle pure : base = première séance close après l'inscription, fin = première séance à l'échéance ; tranché à l'échéance, pas sur le chemin ; RIO juillet → octobre 2026 −13,59 %, le « ≤ −15 % » du baissier est faux en total" },

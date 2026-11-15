@@ -1,0 +1,1977 @@
+{
+ "read_at": "2026-11-15",
+ "tool": "ticker_filings",
+ "window": [
+  "2024-11-15",
+  "2026-11-15"
+ ],
+ "symbols": {
+  "RIO": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1002,
+   "oldest_filing_date": "2008-02-06",
+   "rows": [
+    {
+     "form": "6-K",
+     "filingDate": "2026-11-02",
+     "reportDate": "2026-10-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000043",
+     "size": 37408257
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-10-14",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0000863064-26-000041",
+     "size": 7237734
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-10-01",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0000863064-26-000039",
+     "size": 39586756
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-09-01",
+     "reportDate": "2026-08-31",
+     "items": "",
+     "accessionNumber": "0001628280-26-059733",
+     "size": 833485
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-08-03",
+     "reportDate": "2026-07-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000037",
+     "size": 51710850
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-07-29",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0001628280-26-050377",
+     "size": 10154827
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-07-15",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0000863064-26-000035",
+     "size": 7715647
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-07-01",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0000863064-26-000033",
+     "size": 22701099
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-06-01",
+     "reportDate": "2026-05-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000031",
+     "size": 23906127
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-05-14",
+     "reportDate": "2026-05-14",
+     "items": "",
+     "accessionNumber": "0000863064-26-000029",
+     "size": 294084
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-05-06",
+     "reportDate": "2026-05-06",
+     "items": "",
+     "accessionNumber": "0000863064-26-000026",
+     "size": 2264444
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-05-01",
+     "reportDate": "2026-04-30",
+     "items": "",
+     "accessionNumber": "0000863064-26-000024",
+     "size": 17496122
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-04-21",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000022",
+     "size": 7159373
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-04-01",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000019",
+     "size": 15733083
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-03-20",
+     "reportDate": "2026-03-20",
+     "items": "",
+     "accessionNumber": "0000863064-26-000017",
+     "size": 11682085
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-03-02",
+     "reportDate": "2026-02-28",
+     "items": "",
+     "accessionNumber": "0000863064-26-000015",
+     "size": 71455362
+    },
+    {
+     "form": "20-F",
+     "filingDate": "2026-02-19",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0001628280-26-009531",
+     "size": 197362539
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-02-19",
+     "reportDate": "2025-02-19",
+     "items": "",
+     "accessionNumber": "0001628280-26-009503",
+     "size": 75865581
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-02-12",
+     "reportDate": "2026-02-12",
+     "items": "",
+     "accessionNumber": "0000863064-26-000012",
+     "size": 290086
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-02-05",
+     "reportDate": "2026-02-05",
+     "items": "",
+     "accessionNumber": "0000863064-26-000010",
+     "size": 81365
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-02-02",
+     "reportDate": "2026-01-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000008",
+     "size": 81690998
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-01-21",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000006",
+     "size": 7634112
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-01-08",
+     "reportDate": "2026-01-08",
+     "items": "",
+     "accessionNumber": "0000863064-26-000004",
+     "size": 1116263
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2026-01-05",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0000863064-26-000002",
+     "size": 68103335
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-12-04",
+     "reportDate": "2025-12-04",
+     "items": "",
+     "accessionNumber": "0000863064-25-000026",
+     "size": 12776132
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-12-01",
+     "reportDate": "2025-11-30",
+     "items": "",
+     "accessionNumber": "0000863064-25-000023",
+     "size": 440482
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-11-03",
+     "reportDate": "2025-10-31",
+     "items": "",
+     "accessionNumber": "0000863064-25-000020",
+     "size": 57161544
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-10-14",
+     "reportDate": "2025-10-14",
+     "items": "",
+     "accessionNumber": "0000863064-25-000018",
+     "size": 6958818
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-10-01",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0000863064-25-000016",
+     "size": 2881219
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-09-02",
+     "reportDate": "2025-08-31",
+     "items": "",
+     "accessionNumber": "0000863064-25-000010",
+     "size": 1434419
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-08-27",
+     "reportDate": "2025-08-27",
+     "items": "",
+     "accessionNumber": "0000863064-25-000008",
+     "size": 1095567
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-08-01",
+     "reportDate": "2025-07-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-037177",
+     "size": 24073657
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-07-30",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0001628280-25-036552",
+     "size": 8392062
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-07-16",
+     "reportDate": "2025-07-16",
+     "items": "",
+     "accessionNumber": "0001628280-25-035010",
+     "size": 7333899
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-07-15",
+     "reportDate": "2025-07-15",
+     "items": "",
+     "accessionNumber": "0001628280-25-034922",
+     "size": 786622
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-07-01",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0001628280-25-033686",
+     "size": 1674514
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-06-02",
+     "reportDate": "2025-05-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-028805",
+     "size": 5648357
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-05-22",
+     "reportDate": "2025-05-22",
+     "items": "",
+     "accessionNumber": "0001628280-25-027194",
+     "size": 394273
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-04-30",
+     "items": "",
+     "accessionNumber": "0001628280-25-021425",
+     "size": 27558094
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-05-01",
+     "items": "",
+     "accessionNumber": "0001628280-25-021424",
+     "size": 5007190
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-04-16",
+     "reportDate": "2025-04-16",
+     "items": "",
+     "accessionNumber": "0001628280-25-017942",
+     "size": 3811450
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-04-03",
+     "reportDate": "2025-04-03",
+     "items": "",
+     "accessionNumber": "0001628280-25-016413",
+     "size": 762471
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-04-02",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-016021",
+     "size": 24434560
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-03-19",
+     "reportDate": "2025-03-19",
+     "items": "",
+     "accessionNumber": "0001628280-25-013737",
+     "size": 1462469
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-03-14",
+     "reportDate": "2025-03-14",
+     "items": "",
+     "accessionNumber": "0001104659-25-023811",
+     "size": 145355
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-03-12",
+     "reportDate": "2025-03-12",
+     "items": "",
+     "accessionNumber": "0001628280-25-012170",
+     "size": 505817
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-03-04",
+     "reportDate": "2025-03-04",
+     "items": "",
+     "accessionNumber": "0001628280-25-009718",
+     "size": 12205311
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-03-03",
+     "reportDate": "2025-02-28",
+     "items": "",
+     "accessionNumber": "0001628280-25-009379",
+     "size": 37335359
+    },
+    {
+     "form": "20-F",
+     "filingDate": "2025-02-20",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-006642",
+     "size": 163109883
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-02-19",
+     "reportDate": "2025-02-19",
+     "items": "",
+     "accessionNumber": "0001628280-25-006422",
+     "size": 91514257
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-02-03",
+     "reportDate": "2025-01-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-003435",
+     "size": 31373986
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-01-16",
+     "reportDate": "2025-01-16",
+     "items": "",
+     "accessionNumber": "0001628280-25-001683",
+     "size": 7806485
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2025-01-02",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-000036",
+     "size": 29123587
+    },
+    {
+     "form": "6-K",
+     "filingDate": "2024-12-02",
+     "reportDate": "2024-11-30",
+     "items": "",
+     "accessionNumber": "0001628280-24-049577",
+     "size": 1842194
+    }
+   ]
+  },
+  "AIXA": {
+   "http_status": 404,
+   "error": null,
+   "detail": "Ticker AIXA introuvable"
+  },
+  "AIXA.DE": {
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US."
+  },
+  "EOG": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1001,
+   "oldest_filing_date": "2020-04-14",
+   "rows": [
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-05",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0000821189-26-000227",
+     "size": 8180435
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-11-05",
+     "reportDate": "2026-11-05",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-26-000226",
+     "size": 6118326
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-10-08",
+     "reportDate": "2026-10-08",
+     "items": "2.02",
+     "accessionNumber": "0000821189-26-000202",
+     "size": 148165
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-09-24",
+     "reportDate": "2026-09-22",
+     "items": "5.02,9.01",
+     "accessionNumber": "0001193125-26-400333",
+     "size": 166124
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-04",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0000821189-26-000149",
+     "size": 7722337
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-08-04",
+     "reportDate": "2026-08-04",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-26-000147",
+     "size": 6599888
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-07-09",
+     "reportDate": "2026-07-09",
+     "items": "2.02",
+     "accessionNumber": "0000821189-26-000140",
+     "size": 147381
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-05-21",
+     "reportDate": "2026-05-21",
+     "items": "5.07,8.01",
+     "accessionNumber": "0000821189-26-000107",
+     "size": 172276
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-05",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0000821189-26-000104",
+     "size": 6772942
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-05-05",
+     "reportDate": "2026-05-05",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-26-000102",
+     "size": 6374018
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-04-09",
+     "reportDate": "2026-04-09",
+     "items": "2.02",
+     "accessionNumber": "0000821189-26-000078",
+     "size": 149739
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-24",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0000821189-26-000054",
+     "size": 14315012
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-24",
+     "reportDate": "2026-02-24",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-26-000052",
+     "size": 7559168
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-01-12",
+     "reportDate": "2026-01-12",
+     "items": "2.02",
+     "accessionNumber": "0000821189-26-000012",
+     "size": 169651
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-12-11",
+     "reportDate": "2025-12-10",
+     "items": "5.02,9.01",
+     "accessionNumber": "0001193125-25-315185",
+     "size": 156233
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-12-08",
+     "reportDate": "2025-12-03",
+     "items": "1.01,1.02,2.03,9.01",
+     "accessionNumber": "0001193125-25-311346",
+     "size": 1135494
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-11-24",
+     "reportDate": "2025-11-19",
+     "items": "1.01,8.01,9.01",
+     "accessionNumber": "0001193125-25-293868",
+     "size": 496640
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-11-06",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0000821189-25-000131",
+     "size": 7924904
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-11-06",
+     "reportDate": "2025-11-06",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-25-000129",
+     "size": 10531095
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-08",
+     "reportDate": "2025-10-08",
+     "items": "2.02",
+     "accessionNumber": "0000821189-25-000101",
+     "size": 170280
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-07",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0000821189-25-000070",
+     "size": 8277519
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-08-07",
+     "reportDate": "2025-08-07",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-25-000069",
+     "size": 10617722
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-08-01",
+     "reportDate": "2025-08-01",
+     "items": "2.01",
+     "accessionNumber": "0000821189-25-000041",
+     "size": 145156
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-09",
+     "reportDate": "2025-07-09",
+     "items": "2.02",
+     "accessionNumber": "0000821189-25-000036",
+     "size": 168389
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-01",
+     "reportDate": "2025-07-01",
+     "items": "1.01,8.01,9.01",
+     "accessionNumber": "0001193125-25-154088",
+     "size": 325016
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-06-20",
+     "reportDate": "2025-06-16",
+     "items": "1.01,9.01",
+     "accessionNumber": "0001193125-25-143645",
+     "size": 347824
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-06-05",
+     "reportDate": "2025-06-05",
+     "items": "1.01",
+     "accessionNumber": "0000821189-25-000032",
+     "size": 153977
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-30",
+     "reportDate": "2025-05-30",
+     "items": "7.01,9.01",
+     "accessionNumber": "0001193125-25-131514",
+     "size": 5524974
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-27",
+     "reportDate": "2025-05-27",
+     "items": "5.07",
+     "accessionNumber": "0000821189-25-000027",
+     "size": 166870
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-16",
+     "reportDate": "2025-05-16",
+     "items": "7.01,9.01",
+     "accessionNumber": "0001193125-25-121321",
+     "size": 162337
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0000821189-25-000022",
+     "size": 5561017
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-05-01",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-25-000019",
+     "size": 10310513
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-04-10",
+     "reportDate": "2025-04-10",
+     "items": "2.02",
+     "accessionNumber": "0000821189-25-000015",
+     "size": 177147
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-27",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0000821189-25-000011",
+     "size": 13332612
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-27",
+     "reportDate": "2025-02-27",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0000821189-25-000010",
+     "size": 12802689
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-11",
+     "reportDate": "2025-02-07",
+     "items": "5.02,9.01",
+     "accessionNumber": "0001193125-25-024039",
+     "size": 165473
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-01-13",
+     "reportDate": "2025-01-13",
+     "items": "7.01",
+     "accessionNumber": "0000821189-25-000003",
+     "size": 182036
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-11-21",
+     "reportDate": "2024-11-18",
+     "items": "1.01,8.01,9.01",
+     "accessionNumber": "0001193125-24-263438",
+     "size": 412591
+    }
+   ]
+  },
+  "TMDX": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 632,
+   "oldest_filing_date": "2018-10-19",
+   "rows": [
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-05",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0001193125-26-449827",
+     "size": 12796431
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-11-05",
+     "reportDate": "2026-11-05",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-449729",
+     "size": 490600
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-09-10",
+     "reportDate": "2026-09-10",
+     "items": "5.02,7.01,9.01",
+     "accessionNumber": "0001193125-26-387960",
+     "size": 181334
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-04",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0001193125-26-332843",
+     "size": 10865957
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-08-04",
+     "reportDate": "2026-08-04",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-332767",
+     "size": 793202
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-05-21",
+     "reportDate": "2026-05-20",
+     "items": "5.07,9.01",
+     "accessionNumber": "0001193125-26-234440",
+     "size": 186601
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-05",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0001193125-26-206453",
+     "size": 9415034
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-05-05",
+     "reportDate": "2026-05-05",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-206347",
+     "size": 558226
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-27",
+     "reportDate": "2026-02-27",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-079392",
+     "size": 173011
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-24",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0001193125-26-067032",
+     "size": 19671364
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-24",
+     "reportDate": "2026-02-24",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-066953",
+     "size": 498543
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-04",
+     "reportDate": "2026-02-01",
+     "items": "5.02",
+     "accessionNumber": "0001193125-26-037615",
+     "size": 135435
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-01-12",
+     "reportDate": "2026-01-08",
+     "items": "1.01,8.01,9.01",
+     "accessionNumber": "0001193125-26-009816",
+     "size": 774081
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-10-29",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0001193125-25-256377",
+     "size": 10288593
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-29",
+     "reportDate": "2025-10-29",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-25-256326",
+     "size": 498453
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-06",
+     "reportDate": "2025-10-03",
+     "items": "2.01",
+     "accessionNumber": "0001193125-25-231900",
+     "size": 135128
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-07-30",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0000950170-25-100314",
+     "size": 9855095
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-30",
+     "reportDate": "2025-07-30",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-100228",
+     "size": 531000
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-23",
+     "reportDate": "2025-05-22",
+     "items": "5.07",
+     "accessionNumber": "0001193125-25-125855",
+     "size": 151302
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-08",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-067004",
+     "size": 7823710
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-08",
+     "reportDate": "2025-05-08",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-066916",
+     "size": 462310
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-27",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-029104",
+     "size": 20979472
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-27",
+     "reportDate": "2025-02-27",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-029071",
+     "size": 513038
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-21",
+     "reportDate": "2025-02-20",
+     "items": "2.01",
+     "accessionNumber": "0001193125-25-031982",
+     "size": 142781
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-01-14",
+     "reportDate": "2025-01-08",
+     "items": "2.01",
+     "accessionNumber": "0001193125-25-006129",
+     "size": 142499
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-12-09",
+     "reportDate": "2024-12-05",
+     "items": "2.01",
+     "accessionNumber": "0001193125-24-273403",
+     "size": 142738
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-12-02",
+     "reportDate": "2024-11-26",
+     "items": "5.02,7.01,9.01",
+     "accessionNumber": "0001193125-24-268922",
+     "size": 185135
+    }
+   ]
+  },
+  "TTAN": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 344,
+   "oldest_filing_date": "2015-06-16",
+   "rows": [
+    {
+     "form": "10-Q/A",
+     "filingDate": "2026-09-08",
+     "reportDate": "2026-04-30",
+     "items": "",
+     "accessionNumber": "0001638826-26-000096",
+     "size": 328745
+    },
+    {
+     "form": "10-K/A",
+     "filingDate": "2026-09-08",
+     "reportDate": "2026-01-31",
+     "items": "",
+     "accessionNumber": "0001638826-26-000095",
+     "size": 2540132
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-09-08",
+     "reportDate": "2026-07-31",
+     "items": "",
+     "accessionNumber": "0001638826-26-000094",
+     "size": 12746569
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-09-08",
+     "reportDate": "2026-09-08",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001638826-26-000093",
+     "size": 1609865
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-06-18",
+     "reportDate": "2026-06-17",
+     "items": "5.07",
+     "accessionNumber": "0001638826-26-000067",
+     "size": 161956
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-06-05",
+     "reportDate": "2026-04-30",
+     "items": "",
+     "accessionNumber": "0001638826-26-000047",
+     "size": 11005973
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-06-04",
+     "reportDate": "2026-06-04",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001638826-26-000044",
+     "size": 1058714
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-03-25",
+     "reportDate": "2026-01-31",
+     "items": "",
+     "accessionNumber": "0001638826-26-000028",
+     "size": 24231605
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-03-12",
+     "reportDate": "2026-03-12",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001638826-26-000009",
+     "size": 1722299
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-03",
+     "reportDate": "2026-01-30",
+     "items": "1.01,2.03",
+     "accessionNumber": "0001193125-26-035548",
+     "size": 160561
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-12-09",
+     "reportDate": "2025-10-31",
+     "items": "",
+     "accessionNumber": "0001193125-25-312847",
+     "size": 13794615
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-12-04",
+     "reportDate": "2025-12-04",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-25-308075",
+     "size": 1628744
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-09-10",
+     "reportDate": "2025-07-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-114005",
+     "size": 13362010
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-09-04",
+     "reportDate": "2025-09-04",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-113024",
+     "size": 1636846
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-06-23",
+     "reportDate": "2025-06-18",
+     "items": "5.07",
+     "accessionNumber": "0000950170-25-088964",
+     "size": 165286
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-06-12",
+     "reportDate": "2025-04-30",
+     "items": "",
+     "accessionNumber": "0000950170-25-085509",
+     "size": 11482191
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-06-05",
+     "reportDate": "2025-06-05",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-082315",
+     "size": 1116308
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-04-02",
+     "reportDate": "2025-01-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-048834",
+     "size": 21775203
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-03-13",
+     "reportDate": "2025-03-13",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-038719",
+     "size": 1589634
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-01-14",
+     "reportDate": "2024-10-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-005456",
+     "size": 14216321
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-01-13",
+     "reportDate": "2025-01-13",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-004818",
+     "size": 1485823
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-12-17",
+     "reportDate": "2024-12-17",
+     "items": "8.01",
+     "accessionNumber": "0001193125-24-280502",
+     "size": 17034
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-12-13",
+     "reportDate": "2024-12-13",
+     "items": "5.03,8.01,9.01",
+     "accessionNumber": "0001193125-24-278469",
+     "size": 303548
+    }
+   ]
+  },
+  "6525.T": {
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. 6525.T n'est pas un ticker US."
+  },
+  "RS": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1000,
+   "oldest_filing_date": "2011-08-04",
+   "rows": [
+    {
+     "form": "10-Q",
+     "filingDate": "2026-10-27",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0001104659-26-119157",
+     "size": 6415113
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-10-21",
+     "reportDate": "2026-10-21",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-26-006744",
+     "size": 815935
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-07-28",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0001104659-26-087528",
+     "size": 6262345
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-07-22",
+     "reportDate": "2026-07-22",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-26-004833",
+     "size": 794333
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-05-21",
+     "reportDate": "2026-05-20",
+     "items": "5.07",
+     "accessionNumber": "0001104659-26-065031",
+     "size": 203789
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-04-29",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0001104659-26-051524",
+     "size": 5287131
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-04-22",
+     "reportDate": "2026-04-22",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-26-002647",
+     "size": 656212
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-26",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0001104659-26-020651",
+     "size": 15124343
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-18",
+     "reportDate": "2026-02-18",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-26-000886",
+     "size": 810543
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-10-28",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0001104659-25-103175",
+     "size": 7402865
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-22",
+     "reportDate": "2025-10-21",
+     "items": "2.02,5.02,9.01",
+     "accessionNumber": "0001171843-25-006597",
+     "size": 859917
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-02",
+     "reportDate": "2025-10-01",
+     "items": "5.02,7.01,9.01",
+     "accessionNumber": "0001104659-25-096045",
+     "size": 219122
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-08-15",
+     "reportDate": "2025-08-14",
+     "items": "1.01,2.03,9.01",
+     "accessionNumber": "0001104659-25-079220",
+     "size": 1206670
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-07-30",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0001558370-25-009796",
+     "size": 7064762
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-23",
+     "reportDate": "2025-07-23",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-25-004643",
+     "size": 687740
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-27",
+     "reportDate": "2025-05-21",
+     "items": "5.07",
+     "accessionNumber": "0001104659-25-053019",
+     "size": 206167
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0001558370-25-006104",
+     "size": 6154670
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-04-23",
+     "reportDate": "2025-04-23",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-25-002417",
+     "size": 592972
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-27",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0001558370-25-001806",
+     "size": 14881590
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-19",
+     "reportDate": "2025-02-19",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001171843-25-000921",
+     "size": 678116
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-12-17",
+     "reportDate": "2024-12-17",
+     "items": "5.02",
+     "accessionNumber": "0001104659-24-129369",
+     "size": 198176
+    }
+   ]
+  },
+  "MPWR": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1002,
+   "oldest_filing_date": "2019-12-17",
+   "rows": [
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-03",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0001628280-26-069440",
+     "size": 5984221
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-10-29",
+     "reportDate": "2026-10-27",
+     "items": "2.02,5.02,9.01",
+     "accessionNumber": "0001628280-26-068202",
+     "size": 564594
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-09-10",
+     "reportDate": "2026-09-10",
+     "items": "8.01,9.01",
+     "accessionNumber": "0001628280-26-061318",
+     "size": 164160
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-05",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0001628280-26-053275",
+     "size": 5935673
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-07-30",
+     "reportDate": "2026-07-30",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001628280-26-051029",
+     "size": 530930
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-06-12",
+     "reportDate": "2026-06-11",
+     "items": "5.07,8.01,9.01",
+     "accessionNumber": "0001628280-26-042820",
+     "size": 181247
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-04",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0001437749-26-014647",
+     "size": 5437004
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-04-30",
+     "reportDate": "2026-04-30",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001437749-26-014182",
+     "size": 580270
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-27",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0001437749-26-006113",
+     "size": 14840490
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-27",
+     "reportDate": "2026-02-26",
+     "items": "4.02",
+     "accessionNumber": "0001437749-26-006112",
+     "size": 387763
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-05",
+     "reportDate": "2026-02-03",
+     "items": "2.02,5.02,8.01,9.01",
+     "accessionNumber": "0001437749-26-003191",
+     "size": 1031956
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-12-12",
+     "reportDate": "2025-12-12",
+     "items": "8.01,9.01",
+     "accessionNumber": "0001437749-25-037726",
+     "size": 184241
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-11-21",
+     "reportDate": "2025-11-19",
+     "items": "5.03,9.01",
+     "accessionNumber": "0001437749-25-035995",
+     "size": 492425
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-11-05",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0001437749-25-033332",
+     "size": 7838264
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-30",
+     "reportDate": "2025-10-30",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001437749-25-032411",
+     "size": 965069
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-09-11",
+     "reportDate": "2025-09-11",
+     "items": "8.01,9.01",
+     "accessionNumber": "0001437749-25-028841",
+     "size": 170034
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-04",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0001437749-25-024602",
+     "size": 7849378
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-31",
+     "reportDate": "2025-07-31",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001437749-25-024185",
+     "size": 938569
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-06-16",
+     "reportDate": "2025-06-12",
+     "items": "5.03,5.07,8.01,9.01",
+     "accessionNumber": "0001437749-25-020473",
+     "size": 574255
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-05",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0001437749-25-014522",
+     "size": 7091790
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-05-01",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001437749-25-014082",
+     "size": 741517
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-03-26",
+     "reportDate": "2025-03-26",
+     "items": "5.03,9.01",
+     "accessionNumber": "0001437749-25-009324",
+     "size": 474806
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-03-20",
+     "reportDate": "2025-03-20",
+     "items": "7.01,9.01",
+     "accessionNumber": "0001437749-25-008519",
+     "size": 6129510
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-03-03",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0001437749-25-005903",
+     "size": 11356526
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-06",
+     "reportDate": "2025-02-06",
+     "items": "2.02,8.01,9.01",
+     "accessionNumber": "0001437749-25-003024",
+     "size": 1065212
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-12-13",
+     "reportDate": "2024-12-13",
+     "items": "8.01,9.01",
+     "accessionNumber": "0001437749-24-037471",
+     "size": 174040
+    }
+   ]
+  },
+  "KEX": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1002,
+   "oldest_filing_date": "2015-05-06",
+   "rows": [
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-06",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0001193125-26-451723",
+     "size": 12250729
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-10-28",
+     "reportDate": "2026-10-28",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-436155",
+     "size": 1003778
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-10-08",
+     "reportDate": "2026-10-06",
+     "items": "5.02",
+     "accessionNumber": "0001193125-26-417702",
+     "size": 150302
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-05",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0001193125-26-334946",
+     "size": 11755165
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-07-29",
+     "reportDate": "2026-07-29",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-323594",
+     "size": 1014798
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-08",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0001193125-26-214839",
+     "size": 8654625
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-04-30",
+     "reportDate": "2026-04-27",
+     "items": "2.02,5.02,5.07,9.01",
+     "accessionNumber": "0001193125-26-196337",
+     "size": 1076495
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-03-30",
+     "reportDate": "2026-03-26",
+     "items": "1.01,2.03,9.01",
+     "accessionNumber": "0001193125-26-131714",
+     "size": 2001898
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-20",
+     "reportDate": "2026-02-16",
+     "items": "5.02,9.01",
+     "accessionNumber": "0001193125-26-060772",
+     "size": 189317
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-17",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0001193125-26-054016",
+     "size": 22352947
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-01-29",
+     "reportDate": "2026-01-29",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-26-028839",
+     "size": 1101982
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-11-10",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0001193125-25-273962",
+     "size": 11545449
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-29",
+     "reportDate": "2025-10-29",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001193125-25-255469",
+     "size": 1006200
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-09-08",
+     "reportDate": "2025-09-08",
+     "items": "8.01,9.01",
+     "accessionNumber": "0000950170-25-113520",
+     "size": 191915
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-11",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0000950170-25-106370",
+     "size": 11401479
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-31",
+     "reportDate": "2025-07-31",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-100695",
+     "size": 1000802
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-12",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-068858",
+     "size": 8458431
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-04-29",
+     "items": "2.02,5.07,9.01",
+     "accessionNumber": "0000950170-25-061643",
+     "size": 819349
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-18",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0000950170-25-022012",
+     "size": 21969050
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-01-30",
+     "reportDate": "2025-01-30",
+     "items": "2.02,9.01",
+     "accessionNumber": "0000950170-25-010957",
+     "size": 1130669
+    }
+   ]
+  },
+  "ARDX": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1006,
+   "oldest_filing_date": "2016-01-14",
+   "rows": [
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-03",
+     "reportDate": "2026-09-30",
+     "items": "",
+     "accessionNumber": "0001437402-26-000059",
+     "size": 8661130
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-11-03",
+     "reportDate": "2026-11-03",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0001437402-26-000058",
+     "size": 2635660
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-08-17",
+     "reportDate": "2026-08-11",
+     "items": "8.01",
+     "accessionNumber": "0001193125-26-354026",
+     "size": 142569
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-06",
+     "reportDate": "2026-06-30",
+     "items": "",
+     "accessionNumber": "0001437402-26-000044",
+     "size": 8510058
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-08-06",
+     "reportDate": "2026-08-06",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0001437402-26-000043",
+     "size": 2604806
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-07-02",
+     "reportDate": "2026-06-29",
+     "items": "2.03,9.01",
+     "accessionNumber": "0001437402-26-000033",
+     "size": 151913
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-06-17",
+     "reportDate": "2026-06-16",
+     "items": "5.02,5.07",
+     "accessionNumber": "0001437402-26-000029",
+     "size": 190330
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-04-30",
+     "reportDate": "2026-03-31",
+     "items": "",
+     "accessionNumber": "0001437402-26-000022",
+     "size": 8719727
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-04-30",
+     "reportDate": "2026-04-30",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0001437402-26-000021",
+     "size": 3089809
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-19",
+     "reportDate": "2025-12-31",
+     "items": "",
+     "accessionNumber": "0001437402-26-000013",
+     "size": 14242738
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-02-19",
+     "reportDate": "2026-02-19",
+     "items": "2.02,7.01,9.01",
+     "accessionNumber": "0001437402-26-000012",
+     "size": 3880387
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2026-01-08",
+     "reportDate": "2026-01-08",
+     "items": "2.02,8.01,9.01",
+     "accessionNumber": "0001437402-26-000003",
+     "size": 152403
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-12-17",
+     "reportDate": "2025-12-17",
+     "items": "5.02,8.01,9.01",
+     "accessionNumber": "0001437402-25-000021",
+     "size": 154898
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-10-30",
+     "reportDate": "2025-09-30",
+     "items": "",
+     "accessionNumber": "0001437402-25-000018",
+     "size": 8445832
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-30",
+     "reportDate": "2025-10-30",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001437402-25-000016",
+     "size": 481261
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-10-14",
+     "reportDate": "2025-10-13",
+     "items": "5.02",
+     "accessionNumber": "0001437402-25-000008",
+     "size": 155412
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-04",
+     "reportDate": "2025-06-30",
+     "items": "",
+     "accessionNumber": "0001628280-25-037464",
+     "size": 8286233
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-08-04",
+     "reportDate": "2025-08-01",
+     "items": "2.02,5.02,5.03,9.01",
+     "accessionNumber": "0001628280-25-037441",
+     "size": 759448
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-07-03",
+     "reportDate": "2025-06-30",
+     "items": "1.01,9.01",
+     "accessionNumber": "0001628280-25-034132",
+     "size": 793744
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-06-18",
+     "reportDate": "2025-06-18",
+     "items": "5.02,5.07",
+     "accessionNumber": "0001628280-25-032172",
+     "size": 185066
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-03-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-021516",
+     "size": 7583726
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-05-01",
+     "reportDate": "2025-05-01",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001628280-25-021514",
+     "size": 463395
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-04-29",
+     "reportDate": "2025-04-28",
+     "items": "5.02,9.01",
+     "accessionNumber": "0001628280-25-020477",
+     "size": 335187
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-20",
+     "reportDate": "2024-12-31",
+     "items": "",
+     "accessionNumber": "0001628280-25-006653",
+     "size": 11596316
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-02-20",
+     "reportDate": "2025-02-20",
+     "items": "2.02,9.01",
+     "accessionNumber": "0001628280-25-006564",
+     "size": 310598
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2025-01-13",
+     "reportDate": "2025-01-13",
+     "items": "2.02,8.01,9.01",
+     "accessionNumber": "0001628280-25-001246",
+     "size": 161262
+    },
+    {
+     "form": "8-K",
+     "filingDate": "2024-11-18",
+     "reportDate": "2024-11-15",
+     "items": "5.02,9.01",
+     "accessionNumber": "0001628280-24-048258",
+     "size": 160070
+    }
+   ]
+  }
+ }
+}

@@ -1689,6 +1689,87 @@ class CommitteeClaim(Base):
         }
 
 
+class CommitteeDraw(Base):
+    """Un tirage du comité noté (lot 11c-3d-1) : qui est haussier, désigné par une pièce.
+
+    Une ligne par tirage, en **ajout seul**, inscrite AVANT l'argument : un
+    agent qui connaîtrait son côté avant le tirage pourrait choisir le titre
+    (Phase 0 `docs/phase0/comite-tirage.md` §3). Ni `updated_at`, ni colonne
+    d'état ; aucune unicité sur la paire et le titre — 50 tirages par paire
+    sont l'ordre de grandeur que le classement demande.
+
+    Le prix assumé de l'ajout seul : un opérateur qui relancerait le script
+    jusqu'à obtenir le côté voulu laisse ses tirages précédents dans la table.
+    C'est la seule trace possible, et elle est complète.
+
+    Les colonnes sont celles que `committee_draws.draw_row` rend, et rien
+    d'autre : la garde vit dans le module pur, testée sans base.
+    """
+
+    __tablename__ = "committee_draw"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE, comme `committee_claim.recorded_at`.
+    drawn_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+
+    symbol = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    # La paire RANGÉE : `agent_a` < `agent_b`, la même dans les deux sens.
+    agent_a = Column(String, nullable=False, index=True)
+    agent_b = Column(String, nullable=False, index=True)
+    bull_agent = Column(String, nullable=False)  # l'un des deux, désigné par la pièce
+    horizon_days = Column(Integer, nullable=False)
+    method = Column(String, nullable=False)  # `committee_draws.METHOD`
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. `drawn_at` en ISO, jamais en epoch."""
+        return {
+            "id": self.id,
+            "drawn_at": self.drawn_at.isoformat() if self.drawn_at else None,
+            "symbol": self.symbol,
+            "agent_a": self.agent_a,
+            "agent_b": self.agent_b,
+            "bull_agent": self.bull_agent,
+            "horizon_days": self.horizon_days,
+            "method": self.method,
+        }
+
+
+class CommitteeClaimDraw(Base):
+    """Le lien d'une affirmation au tirage qu'elle joue (lot 11c-3d).
+
+    Une table de liaison plutôt qu'une colonne sur `committee_claim` : une
+    colonne sur une table peuplée exige un `ALTER TABLE` à la main
+    (`docs/no-nominal-ddl.md`), une table neuve naît de `create_all`.
+
+    Les DEUX unicités sont la garantie, pas le code qui écrit : `claim_id`
+    UNIQUE (une affirmation ne joue qu'un tirage), et (`draw_id`, `side`)
+    UNIQUE (un tirage n'a qu'un haussier et qu'un baissier). Écrite par
+    `record_claim --draw-id` (11c-3d-2), dans la transaction de l'affirmation.
+    """
+
+    __tablename__ = "committee_claim_draw"
+    __table_args__ = (
+        UniqueConstraint("draw_id", "side", name="uq_committee_claim_draw_draw_side"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    claim_id = Column(
+        Integer, ForeignKey("committee_claim.id"), nullable=False, unique=True, index=True
+    )
+    draw_id = Column(Integer, ForeignKey("committee_draw.id"), nullable=False, index=True)
+    side = Column(String, nullable=False)  # BULL ou BEAR, celui de l'affirmation
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "claim_id": self.claim_id,
+            "draw_id": self.draw_id,
+            "side": self.side,
+        }
+
+
 class CommitteeVerdict(Base):
     """Le verdict FIGÉ d'une affirmation du comité noté (lot 11c-2a).
 

@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 16:42 UTC — pilote local : 11c-3d-1, le tirage inscrit
+
+- **Entrée** : pas de `PAUSE`, verrou libre, 0 PR ouverte ; tickets `#189`,
+  `#203`, `#204`, `#209` toujours sans réponse. Première ligne `PRÊT` : 11c-3d-1.
+- **Livré en `#232`** (non fusionnée : c'est le pilote qui fusionne) : tables
+  `committee_draw` et `committee_claim_draw`, nées de `create_all`, **aucun
+  `ALTER`** ; module pur `committee_draws` ; `python -m scripts.record_draw`.
+- **Décidé en codant** : paire RANGÉE (la même dans les deux sens), agents
+  distincts, haussier/pièce/méthode refusés en entrée, bornes d'horizon
+  importées de l'affirmation. **La pièce n'est lancée qu'au moment d'écrire** :
+  ni sur un refus, ni en `--dry-run`, ni sans base — sinon on relance à blanc
+  jusqu'au bon côté. Les deux unicités de la liaison sont vérifiées sur SQLite.
+- **Suivant** : 11c-3d-2, `record_claim --draw-id`.
+
 ## 2026-11-15 14:10 UTC — session LOCALE : la pile de six fusionnée, `cron-regime` posé, D3, D6, D8 et D10 fermées
 
 - **Entrée** : six PR vertes et `clean` empilées (`#222` → `#227`), que le

@@ -126,5 +126,39 @@ Phase 0 : `docs/phase0/comite-tirage.md` (2026-11-12),
 | morceau | ce qu'il livre |
 |---|---|
 | **11c-3d-0** | la Phase 0 et ce découpage — **fait** |
-| **11c-3d-1** | `committee_draw` et `committee_claim_draw` (modèles), le module pur du tirage, `scripts/record_draw.py` (ajout seul, même construction que `record_claim`) |
+| **11c-3d-1** | `committee_draw` et `committee_claim_draw` (modèles), le module pur du tirage, `scripts/record_draw.py` (ajout seul, même construction que `record_claim`) — **fait** |
 | **11c-3d-2** | `record_claim --draw-id` : la vérification de correspondance et la liaison dans la même transaction |
+
+## 11c-3d-1 — ce qui est décidé en codant
+
+Code : `app/services/committee_draws.py`, `scripts/record_draw.py`, modèles
+`CommitteeDraw` et `CommitteeClaimDraw`. Tests : `tests/test_committee_draws.py`.
+
+1. **La paire est RANGÉE** : `agent_a` est le plus petit des deux noms. La même
+   paire saisie dans les deux sens donne la même ligne, et 11c-3c-1 la
+   regroupera sans normaliser. La pièce désigne `agent_a` sur 0, `agent_b`
+   sur 1 : ranger ne change rien à p = ½.
+2. **L'agent est la chaîne inscrite** (11c-3a §5) : seuls les espaces de bord
+   sont retirés, la casse n'est pas repliée. Deux agents identiques sont
+   refusés : un agent contre lui-même n'est pas une partie.
+3. **La pièce n'est lancée qu'au moment d'écrire** : jamais sur une saisie
+   refusée, jamais en `--dry-run`, jamais sans base. Une pièce lancée à blanc
+   montrerait un côté qu'on pourrait refuser en relançant. Les tests le
+   verrouillent en faisant échouer `secrets.randbelow` sur ces trois chemins.
+4. **Le haussier, la méthode et la pièce sont refusés en entrée**, nommément,
+   comme l'horodatage et l'identifiant.
+5. **Les bornes d'horizon sont celles de l'affirmation**
+   (`fund_journal.MIN/MAX_HORIZON_DAYS`, importées) : un tirage que
+   `validate_claim` refuserait ne pourrait jamais être joué.
+6. **Aucune unicité sur (paire, titre)** : le classement demande ~50 tirages
+   par paire. Le prix de l'ajout seul : un opérateur qui relancerait le script
+   jusqu'à voir tomber le côté voulu laisse tous ses tirages dans la table.
+   C'est la trace, et 11c-3c-1 dira s'il compte un tirage sans affirmation.
+
+## Ce que 11c-3d-1 ne fait pas
+
+- aucune liaison écrite : `committee_claim_draw` existe, vide, jusqu'à
+  `record_claim --draw-id` (11c-3d-2) ;
+- aucune route, aucun outil (93, inchangé), aucun job ;
+- aucune colonne sur `committee_claim`, aucun `ALTER` : les deux tables
+  naissent de `create_all` au prochain démarrage.

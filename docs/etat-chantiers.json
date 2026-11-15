@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-15 21:30 UTC",
-      "reveil_precedent": "2026-11-15 20:45 UTC (pilote local) — 11c-3c-1c en #244 : servir le classement, 7,0 s à 100 agents ramenées à 0,028 s, 200 agents au plus",
+      "mis_a_jour": "2026-11-15 21:15 UTC",
+      "reveil_precedent": "2026-11-15 21:07 UTC (pilote local) — 11d-0 en #245 : Phase 0 des risques figés, gel au tirage (0 inscription informée sur 8 ordres), comparateur NFKC + casefold + espaces (48/48 retapes, 0 paire fusionnée)",
       "reveil_prochain": "2026-11-15 23:00 UTC (00h Paris, nuit de dimanche à lundi)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 45 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 51 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 46 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 53 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -65,7 +65,9 @@
     { "ref": "11c-3c-1a", "type": "lot", "titre": "Comité noté — Phase 0 : le nul dans le classement", "etat": "LIVRÉ", "pr": "#234", "note": "nul compté ½ rejeté (biais −0,18 logit pour 0,40) ; Bradley-Terry sur les seules décisives, nuls servis à part (biais +0,009 dans les deux mondes) ; Davidson écarté ; 100 tirages par paire et non 50" },
     { "ref": "11c-3c-1b", "type": "lot", "titre": "Comité noté — le module du classement (Bradley-Terry à K agents)", "etat": "LIVRÉ", "pr": "#243", "note": "partie = tirage figé des deux côtés sur la même fenêtre (window_mismatch et one_side_frozen comptés, jamais joués) ; décisives seules, terme de côté, somme nulle, graphe connexe ; 100 parties par agent ; à deux agents, l'écart de la Phase 0 à 1e-8" },
     { "ref": "11c-3c-1c", "type": "lot", "titre": "Comité noté — servir le classement (route et outil MCP)", "etat": "LIVRÉ", "pr": "#244", "note": "GET /fund/committee/ranking et fund_committee_ranking (95 outils) ; Phase 0 : 7,0 s à 100 agents ramenées à 0,028 s à estimateur identique (1,4e-15 sur 15 mondes) ; ~316 o par agent, 1 000 débordent, d'où limit 100 / 200 ; payload MCP à vérifier après déploiement" },
-    { "ref": "11d", "type": "lot", "titre": "Comité noté — liste figée de risques", "etat": "PRÊT", "pr": "—", "note": "après 11b : la liste du dossier, inscrite avant le baissier, appartenance littérale" },
+    { "ref": "11d-0", "type": "lot", "titre": "Comité noté — Phase 0 : la liste figée des risques", "etat": "LIVRÉ", "pr": "#245", "note": "gel au TIRAGE (seul à n'admettre aucune inscription faite en connaissant le baissier, 0 sur 8 ordres contre 2 et 3) ; comparateur NFKC + casefold + espaces : 48 retapes sur 48, 0 paire minimale fusionnée (sans accents : 6) ; aucun code dans app/" },
+    { "ref": "11d-1", "type": "lot", "titre": "Comité noté — le dossier des risques", "etat": "PRÊT", "pr": "—", "note": "table committee_risk en ajout seul, module pur committee_risks, scripts/record_risk ; aucun ALTER, aucun outil" },
+    { "ref": "11d-2", "type": "lot", "titre": "Comité noté — la règle du baissier", "etat": "PRÊT", "pr": "—", "note": "après 11d-1 : record_claim --new-risk, refusé si la clé est dans la liste figée au tirage ; liaison committee_claim_risk" },
     { "ref": "12", "type": "lot", "titre": "Actualités classées par règles", "etat": "PRÊT", "pr": "—", "note": "aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements" },
     { "ref": "13", "type": "lot", "titre": "Documents de résultats et flux propres", "etat": "PRÊT", "pr": "—", "note": "8-K Item 2.02 et MD&A ; aucune source libre pour les transcripts" },
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
@@ -82,6 +84,7 @@
     { "ref": "D10", "type": "dette", "titre": "une source muette rougissait le job pour toujours", "etat": "LIVRÉ", "pr": "#228 — fusionnée le 2026-11-15", "note": "Le passage `exclusions` du 2026-11-14 04:04 est sorti en 1 pour un 403 de l'OHCHR, alors que trois listes avaient été réécrites le même jour et que l'OHCHR servait toujours la sienne — l'état que la décision du lot appelle NORMAL. Désormais `refused` sort en 1, `unreachable` en 0 avec un WARNING tant que la liste SERVIE reste sous les 10 jours du jeu, et en 1 au-delà. Le 403 n'est ni une URL morte (PDF récupéré entier, 550 Ko, depuis un autre réseau) ni un User-Agent manquant (envoyé depuis l'origine) : il porte sur le réseau de sortie. Conséquence à trancher par Daoudi (§9 bis) : le 2026-11-18 la liste de l'OHCHR passera les 10 jours et le service redeviendra rouge, à juste titre." }
   ],
   "journal": [
+    { "date": "2026-11-15 21:15 UTC", "etape": "Pilote local : lot 11d-0, Phase 0 de la liste figée des risques", "resultat": "PR #245 : protocole poussé avant la sonde (ed13b88). Gel au tirage : 0 inscription informée sur 8 ordres (2 au premier argument, 3 à l'argument baissier). Comparateur nfkc_casefold_espaces : 48/48 retapes reconnues, 0 paire minimale fusionnée ; exact 3/48, sans accents fusionne 6 paires. Lot 11d découpé en 11d-0, 11d-1, 11d-2.", "suite": "11d-1 : la table committee_risk, le module pur et record_risk." },
     { "date": "2026-11-15 21:30 UTC", "etape": "Pilote local : lot 11c-3c-1c, servir le classement", "resultat": "PR #244 : GET /fund/committee/ranking et fund_committee_ranking (95 outils). Phase 0, protocole poussé avant la mesure : la boucle de #243 prenait 7,0 s à 100 agents, réécrite à estimateur identique en 0,028 s (2,3 s à 500 ; sorties identiques à 1,4e-15 sur 15 mondes) ; ~316 o par agent, 646 sous le plafond, d'où limit 100 / 200. Payload de #242 vérifié au MCP : 10 séries sur 10.", "suite": "Après fusion : payload de fund_committee_ranking (too_few_agents attendu). Puis 11d, la liste figée de risques." },
     { "date": "2026-11-15 20:45 UTC", "etape": "Pilote local : lot 11c-3c-1b, le module du classement", "resultat": "PR #243 : app/services/committee_ranking.py. Partie = tirage figé des deux côtés sur la même fenêtre ; Bradley-Terry sur les décisives, terme de côté, somme nulle, graphe connexe ; nuls à part ; null nommé (séparation, graphe non connexe, agent d'un seul côté) ; 100 parties par agent. 16 tests : à deux agents, l'écart de la Phase 0 à 1e-8 ; θ (+0,4 ; 0 ; −0,4) retrouvés à 0,374 / −0,002 / −0,372. Aucune route, aucun outil (94).", "suite": "11c-3c-1c : Phase 0 de taille, route et outil fund_*. Le payload de macro_regime_inflation_liquidity (#242) reste à vérifier : l'outil n'était pas encore dans la liste MCP de cette session." },
     { "date": "2026-11-15 20:12 UTC", "etape": "Pilote local : lot 10c-1c, la route et l'outil inflation et liquidité", "resultat": "PR #242 : GET /macro/us/regime/inflation-liquidity et macro_regime_inflation_liquidity (94 outils, neuf compteurs relevés dans huit fichiers, le neuvième après une CI rouge ; doctrine corrigée). Douze lectures du §3.1 au TTL de leur fréquence, série muette en null nommé. Vraies séries à travers le vrai FredClient : 10/10 identiques à la Phase 0, 3 619 octets.", "suite": "Après fusion : vérifier le payload MCP. Puis 11c-3c-1b, le module du classement Bradley-Terry." },

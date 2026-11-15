@@ -1,0 +1,104 @@
+{
+  "freeze": {
+    "rules": {
+      "gel_au_tirage": {
+        "orders": 8,
+        "listed": 2,
+        "informed_listed": 0
+      },
+      "gel_au_premier_argument": {
+        "orders": 8,
+        "listed": 4,
+        "informed_listed": 2
+      },
+      "gel_a_l_argument_baissier": {
+        "orders": 8,
+        "listed": 5,
+        "informed_listed": 3
+      }
+    },
+    "chosen": "gel_au_tirage"
+  },
+  "compare": {
+    "comparators": {
+      "exact": {
+        "variants": 48,
+        "caught": 3,
+        "missed_by_kind": {
+          "casse_initiale": 8,
+          "capitales": 8,
+          "espace_de_bord": 8,
+          "espace_double": 8,
+          "insecable": 8,
+          "nfd": 5
+        },
+        "minimal_pairs_merged": 0,
+        "merged": []
+      },
+      "strip": {
+        "variants": 48,
+        "caught": 11,
+        "missed_by_kind": {
+          "casse_initiale": 8,
+          "capitales": 8,
+          "espace_double": 8,
+          "insecable": 8,
+          "nfd": 5
+        },
+        "minimal_pairs_merged": 0,
+        "merged": []
+      },
+      "casefold": {
+        "variants": 48,
+        "caught": 27,
+        "missed_by_kind": {
+          "espace_double": 8,
+          "insecable": 8,
+          "nfd": 5
+        },
+        "minimal_pairs_merged": 0,
+        "merged": []
+      },
+      "nfkc_casefold_espaces": {
+        "variants": 48,
+        "caught": 48,
+        "missed_by_kind": {},
+        "minimal_pairs_merged": 0,
+        "merged": []
+      },
+      "sans_accents": {
+        "variants": 48,
+        "caught": 48,
+        "missed_by_kind": {},
+        "minimal_pairs_merged": 6,
+        "merged": [
+          [
+            "marché",
+            "marche"
+          ],
+          [
+            "côte",
+            "cote"
+          ],
+          [
+            "pêche",
+            "péché"
+          ],
+          [
+            "retraité",
+            "retraite"
+          ],
+          [
+            "traité",
+            "traite"
+          ],
+          [
+            "dû",
+            "du"
+          ]
+        ]
+      }
+    },
+    "chosen": "nfkc_casefold_espaces"
+  }
+}

@@ -230,6 +230,14 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   dépassé à 60 s) : le lire par `curl_cffi` (`impersonate="chrome124"`), déjà
   dans le venv. Recouper au MCP `macro_us_series` avant de s'y fier (`NFCI` :
   2 000 points identiques, écart 0). ALFRED (millésimes) exige la clé.
+- **Le pilote local n'écrit que dans le dépôt, et `www.sec.gov` y refuse un
+  client anonyme** — mesuré le 2026-11-15 au lot 12-0 : écrire ou créer un
+  dossier hors du dépôt, et éditer `.git/info/exclude`, demandent une
+  approbation qu'un réveil n'a pas. Brouillons et corps de PR vont dans
+  `mesures/` (déjà gitignoré). `curl` sur `https://www.sec.gov/files/form8-k.pdf`
+  sort en 403 sans contact déclaré dans l'en-tête : ne pas en inventer un, ne
+  pas y mettre l'adresse de Daoudi sans son accord — le document se dépose
+  depuis son navigateur.
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

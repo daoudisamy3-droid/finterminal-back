@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 22:55 UTC — pilote local : 12-0, ce que le fil d'actualités sert
+
+- **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
+  aucune PR ni ticket ouvert.
+- **Livré en `#248`** : Phase 0 seule, protocole poussé avant la lecture
+  (`ec387a4`). Lot 12 découpé en 12-0, 12-1, puis module et route.
+- **Mesuré** sur le fil de `ticker_news` figé par le MCP (11 titres) : 8
+  alimentés sur 11, seuil écrit 6 — on continue sur ce fil. 115 articles sur
+  216 nomment l'émetteur. Hors US : aucun article (AIXA, 19,6 % du portefeuille).
+- **Coince** : la liste d'événements doit venir d'un texte publié ; le
+  formulaire 8-K est refusé en 403 par `sec.gov`. Suite : 12-1.
+
 ## 2026-11-15 22:20 UTC — pilote local : 11d-2, la règle du baissier
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 21:39:14 ;

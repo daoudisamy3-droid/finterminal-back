@@ -4,7 +4,7 @@
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 22:19:51 ;
   aucune PR ouverte ; `#249` sans réponse, donc 12-1 passe `BLOQUÉ`.
-- **Livré en `#PR`** : Phase 0 seule, protocole poussé avant la lecture
+- **Livré en `#250`** : Phase 0 seule, protocole poussé avant la lecture
   (`94876f5`). Lot 13 découpé en 13-0 (index), 13-1 (texte), puis code.
 - **Mesuré** sur l'index de `ticker_filings` figé par le MCP : 56 rapports
   périodiques sur 56 précédés de leur 8-K 2.02 ; écart médian 4 jours, nul

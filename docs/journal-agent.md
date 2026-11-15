@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 21:45 UTC — pilote local : 11d-0, la liste figée des risques
+
+- **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
+  `#244` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#245`** : Phase 0 seule, protocole poussé avant la sonde
+  (`ed13b88`). Lot 11d découpé en 11d-0, 11d-1, 11d-2.
+- **Mesuré** : gel au TIRAGE, seul à n'admettre aucune inscription informée
+  (0 sur 8 ordres, contre 2 et 3) ; comparateur NFKC + casefold + espaces,
+  48/48 retapes, 0 paire fusionnée (sans accents : 6). Limite : `’` ≠ `'`.
+- **Non fait** : payload de `fund_committee_ranking` (`#244`), outil absent de
+  la liste MCP de cette session. Suite : 11d-1.
+
 ## 2026-11-15 21:30 UTC — pilote local : 11c-3c-1c, servir le classement
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 20:45:08 ;

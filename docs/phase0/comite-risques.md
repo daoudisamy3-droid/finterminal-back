@@ -102,4 +102,66 @@ NOMMÉE dans ce document comme limite, pas corrigée par une règle ad hoc.
 
 ## 4. Résultats
 
-*(rempli par la sonde, après le commit de ce protocole)*
+Mesuré le 2026-11-15 après le commit du protocole (`ed13b88`). Test :
+`tests/test_measure_comite_risques.py` verrouille chaque nombre ci-dessous.
+
+### 4.1 L'instant de gel
+
+Huit ordres de `{D, H, B, R}` respectent les contraintes.
+
+| candidat | ordres où `R` entre dans la liste | dont inscription informée |
+|---|---:|---:|
+| `gel_au_tirage` | 2 | **0** |
+| `gel_au_premier_argument` | 4 | 2 |
+| `gel_a_l_argument_baissier` | 5 | 3 |
+
+**Retenu : `gel_au_tirage`**, seul à n'admettre aucune inscription informée.
+Les deux autres laissent une inscription faite en connaissant le baissier — par
+l'opérateur, ou après l'argument du haussier — refuser son risque neuf. Le prix,
+nommé : une inscription faite entre le tirage et l'argument du baissier ne
+compte pas pour ce tirage ; elle compte pour les suivants.
+
+### 4.2 Le comparateur
+
+48 variantes (8 étiquettes × 6), 6 paires minimales.
+
+| comparateur | variantes reconnues | paires fusionnées |
+|---|---:|---:|
+| `exact` | 3 / 48 | 0 |
+| `strip` | 11 / 48 | 0 |
+| `casefold` | 27 / 48 | 0 |
+| `nfkc_casefold_espaces` | **48 / 48** | **0** |
+| `sans_accents` | 48 / 48 | **6** |
+
+**Retenu : `nfkc_casefold_espaces`** (NFKC, `casefold`, espaces internes réduits
+à un). `exact` ne reconnaît que les trois variantes NFD d'étiquettes sans accent
+— 45 retapes sur 48 auraient passé pour un risque neuf. Retirer les accents
+fusionne les six paires : `marché`/`marche` deviendraient le même risque.
+**Limite nommée, hors des familles mesurées** : l'apostrophe typographique
+(`’`, U+2019) n'est pas l'apostrophe droite pour NFKC, donc
+`rupture d’approvisionnement` reste distincte de `rupture d'approvisionnement`.
+
+## 5. Ce que le lot 11d reçoit, et son découpage
+
+1. **Le dossier est celui du TITRE** (`symbol`, forme portefeuille), en ajout
+   seul, horodaté par la base.
+2. **La liste qui juge un baissier est celle des inscriptions strictement
+   antérieures au `drawn_at` de son tirage** — deux horloges de la même base.
+3. **La clé de comparaison est `nfkc_casefold_espaces`**, écrite par ligne à
+   côté de l'étiquette verbatim : changer de comparateur plus tard ne réécrit
+   pas le passé.
+4. **Un dossier vide n'est pas une erreur** : tout risque y est neuf, et le
+   payload le dira (liste de longueur 0, pas `null`).
+
+Découpage :
+
+- **11d-0** — cette Phase 0 ;
+- **11d-1** — la table `committee_risk` (ajout seul, `UNIQUE(symbol,
+  label_key)`), le module pur `committee_risks` (clé, garde de saisie, liste
+  figée à un instant, règle du baissier) et `scripts/record_risk` ; table
+  neuve, aucun `ALTER`, aucun outil ;
+- **11d-2** — `record_claim --draw-id … --new-risk "<étiquette>"` : une
+  affirmation BAISSIÈRE d'un tirage porte son risque neuf, refusé s'il est dans
+  la liste figée au tirage ; la liaison dans une table neuve
+  (`committee_claim_risk`, `claim_id` UNIQUE), dans la transaction de
+  l'affirmation.

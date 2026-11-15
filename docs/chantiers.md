@@ -26,7 +26,7 @@ qu'il reprend gardent leur place dans l'arbre.
 ## Bloc « équipe du fonds » — priorité absolue
 
 Aucune autre feuille de l'arborescence n'est ouverte tant que les lots 1 à 14 ne
-sont pas clos. Décidé le 2026-10-25.
+sont pas clos. Décidé le 2026-10-25. **Amendé le 2026-11-16 par Daoudi** : le bloc « Front » ci-dessous avance en **alternance** avec ce bloc (une ligne back, puis une ligne `F…`), il ne l'attend plus.
 
 | N° | Lot | État | Ce qu'il reste |
 |---|---|---|---|
@@ -86,22 +86,28 @@ sont pas clos. Décidé le 2026-10-25.
 | 13-1 | Documents de résultats — Phase 0 : le texte du communiqué et du MD&A | **BLOQUÉ** — sonde et protocole livrés en `#252`, lecture SEC à lancer sur le poste de Daoudi | Protocole poussé avant toute lecture (`docs/phase0/resultats-texte.md`) : **66 8-K 2.02 et 56 rapports périodiques** des 7 titres domestiques, CIK figés par le MCP ; pièce de communiqué au sens d'`edgartools` (`EX-99.1`, `EX-99`, `EX-99.01` ou « RELEASE »), appariement rejoué au plus tardif **avec pièce** (le cas TMDX), taille au format servi contre **204 800 octets**, MD&A extrait si ≥ 2 000 caractères. La sonde sort en **3** sans rien écrire si la SEC ne répond pas ou si le contact manque. **Débloquer** — depuis la racine du dépôt, sur le poste où `.env` porte `SEC_EDGAR_USER_AGENT` : `.venv/Scripts/python -m scripts.measure_resultats_texte --fetch`, puis committer `docs/phase0/resultats-texte-brut.json` et `docs/phase0/resultats-texte.json` ; le réveil suivant remplit le §5 |
 | 14 | *(à lire dans l'artefact)* | **À LIRE** | le contenu de ce lot n'a pas encore été relevé ; le lire dans l'artefact avant de l'ordonnancer plutôt que de le deviner |
 
-## Bloc « Front » — après le bloc équipe
+## Bloc « Front » — en alternance avec le bloc équipe
 
 Ajouté le 2026-11-15 : l'artefact Arborescence porte désormais une branche
 **« Front »** de 34 feuilles, reliée au dossier **Pile front FinTerminal**
 (<https://claude.ai/artifact/1duREh6Z5MAfBTyjxyYE3G>). Ce bloc en est la file d'exécution, une ligne par PR.
 
-**Ordre.** La règle du 2026-10-25 tient : rien de ce bloc ne s'ouvre tant que le
-bloc équipe n'est pas clos. C'est pourquoi toutes les lignes sont `BLOQUÉ` et non
-`PRÊT` — une routine prend la première ligne `PRÊT`, et ce bloc ne doit pas
-doubler le lot 12-1.
+**Ordre — décidé par Daoudi le 2026-11-16 (option « A »).** Le front n'attend plus la
+clôture du bloc équipe : le pilote local **alterne** une ligne back et une ligne `F…`.
+On commence par les écrans des routes du back **affichées nulle part** (F6 à F10,
+plus le correctif F20), codés dans le vrai front ; le portage de la refonte du labo
+(F1 à F5) vient ensuite, comme un chantier à part. Ces lignes-là restent `BLOQUÉ`.
 
 **Trois règles propres au front, décidées le 2026-11-15.**
 
-1. **Sur `finterminal-front`, la routine ouvre la PR et NE FUSIONNE PAS** : Daoudi
-   fusionne. La délégation de fusion du 2026-11-08 ne couvre que
-   `finterminal-back`. Une PR front porte des captures avant/après **prises sur
+1. **Fusion du front : déléguée au pilote le 2026-11-16** (la règle du 2026-11-15,
+   « Daoudi fusionne », est levée par Daoudi lui-même). Trois contrôles la remplacent :
+   la CI du front (`npm run build`, chaque `check:*`, et `npm run smoke` — un vrai
+   navigateur ouvre chaque page, front `#74`) doit être verte ; après la fusion, le
+   pilote attend le déploiement Railway et rejoue le test navigateur **sur la
+   production** ; si une page casse en ligne, Daoudi reçoit un 🛑 et la correction
+   passe avant toute autre ligne. Les routines cloud, elles, ne fusionnent toujours
+   rien sur le front. Une PR front porte des captures avant/après **prises sur
    des données d'exemple**, jamais sur le vrai portefeuille.
 2. **Le cloud ne voit pas le front** : les deux déclencheurs ne clonent que
    `daoudisamy3-droid/finterminal-back`. Pour qu'un réveil cloud prenne une ligne
@@ -126,11 +132,11 @@ le vrai front en production ; codée au labo seulement, elle compte « en partie
 | F3 | Front — porter le lot 3, vague 1 (thème, panneaux, bascule, bandeau, rail) | **BLOQUÉ** — après le bloc équipe ; **session locale** (le labo n'existe que sur le poste) | Après F1. |
 | F4 | Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle) | **BLOQUÉ** — après le bloc équipe ; **session locale** (le labo n'existe que sur le poste) | Après F3. La mention TradingView reste visible (licence). |
 | F5 | Front — plancher d'accessibilité (revue apple-design du 2026-11-15) | **BLOQUÉ** — attend Daoudi | Codé au labo sur `lab/apple-design` (`913fb04`) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. **Daoudi a refusé la fusion dans `lab/refonte` le 2026-11-15** sans en donner le motif : validation visuelle attendue. |
-| F6 | Front — afficher le bloc fonds (livre, propositions, comité, classement, notes, tableau de bord) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | 6 routes `/fund/*` servies, affichées nulle part. **Aucune proposition affichée comme un conseil d'achat.** |
-| F7 | Front — afficher les exclusions (liste, vérification, sources) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | 3 routes `/exclusions*`. |
-| F8 | Front — afficher les régimes macro (stress, inflation-liquidité) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | 2 routes `/macro/us/regime/*`. L'axe stress reste à `no_rows` avant le premier passage de `cron-regime` (vendredi 2026-11-20 05:00 UTC). |
-| F9 | Front — afficher le dimensionnement et la fiche d'ordre | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | `/portfolio/sizing` et `/portfolio/order-ticket` : des calculs, à afficher **sans verdict ni consigne**. |
-| F10 | Front — afficher la courbe des taux euro | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Livrée au back par `#174`, déjà une feuille de l'arborescence (Macro). Le modèle Svensson reste NOMMÉ à l'écran (`method.quoted_points: false`). |
+| F6 | Front — afficher le bloc fonds (livre, propositions, comité, classement, notes, tableau de bord) | PRÊT | 6 routes `/fund/*` servies, affichées nulle part. **Aucune proposition affichée comme un conseil d'achat.** |
+| F7 | Front — afficher les exclusions (liste, vérification, sources) | PRÊT | 3 routes `/exclusions*`. |
+| F8 | Front — afficher les régimes macro (stress, inflation-liquidité) | PRÊT | 2 routes `/macro/us/regime/*`. L'axe stress reste à `no_rows` avant le premier passage de `cron-regime` (vendredi 2026-11-20 05:00 UTC). |
+| F9 | Front — afficher le dimensionnement et la fiche d'ordre | PRÊT | `/portfolio/sizing` et `/portfolio/order-ticket` : des calculs, à afficher **sans verdict ni consigne**. |
+| F10 | Front — afficher la courbe des taux euro | PRÊT | Livrée au back par `#174`, déjà une feuille de l'arborescence (Macro). Le modèle Svensson reste NOMMÉ à l'écran (`method.quoted_points: false`). |
 | F11 | Back — route « séances des places » (ouvert, fermé, prochaine ouverture) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Préalable des horloges (F13). Feuille existante : « État des séances par région ». Candidat `exchange_calendars`, à passer au crible Gitingest + GitDiagram + licence avant toute adoption. |
 | F12 | Back — route des performances sectorielles (11 ETF SPDR : jour, semaine, mois, 1 an) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Préalable de la carte des secteurs (F14). Les ETF suivent GICS, les poids servis la taxonomie Yahoo : le rapprochement se mesure avant de colorer quoi que ce soit. |
 | F13 | Front — horloges des places | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Après F11. |
@@ -140,6 +146,91 @@ le vrai front en production ; codée au labo seulement, elle compte « en partie
 | F17 | Front — corrections d'affichage (positions à 1 440 px, légende de la matrice) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Relevées à la fin de la vague 2. |
 | F18 | Front — projection à 3 ans et frontière efficiente | **BLOQUÉ** — attend Daoudi | À arbitrer : la doctrine garde la projection Monte Carlo du DCA en arbitrage. Ticket `arbitrage` à ouvrir quand le bloc arrivera en tête. |
 | F19 | Front — logo définitif | **BLOQUÉ** — attend Daoudi | Logo provisoire (piste A) en place ; Daoudi a « une autre idée ». |
+| F20 | Front — correctif : l'en-tête de la fiche affiche « P/E TTM — » | PRÊT | Mesuré en production le 2026-11-16 sur AAPL : l'en-tête sert « — » quand la carte Synthèse de la même page sert **39,7**. Trouver pourquoi les deux ne lisent pas la même valeur ; une seule source pour les deux. |
+
+## Bloc « Reste à faire » — les feuilles de l'Arborescence hors bloc équipe et hors front
+
+Ajouté le 2026-11-16 après un défaut du pilote : quand plus aucune ligne n'était
+`PRÊT`, il a annoncé à Daoudi « l'Arborescence est terminée », alors que la page
+en était à **79 feuilles livrées sur 177 (45 %)**. Cette file ne portait que le
+bloc équipe, le front et les dettes ; les **64 feuilles** restantes de l'onglet
+« Reste à faire » (98 au total, dont 34 de front déjà en `F…`) n'y étaient pas.
+Relevé fait en rejouant les données de l'artefact avec la règle de la page
+(`REFUSE` → écarté, `DONE` → livré, `PARTIEL` → en partie, `arb` → à arbitrer).
+
+**Ordre** : P1, puis P2, puis P3, dans l'ordre de l'arbre ; en alternance avec le
+front comme le reste du back. **Avant de coder une ligne R**, relire sa feuille
+dans l'artefact (copie : `docs/arborescence-sources.md`) et mesurer d'abord :
+plusieurs notes de feuilles ont déjà été mesurées fausses. Une ligne « en partie
+faite » ne reprend que ce qui manque. Quand une ligne R est `LIVRÉ`, la feuille
+correspondante de l'artefact passe livrée à la publication suivante.
+
+| N° | Lot | État | Ce qu'il reste |
+|---|---|---|---|
+| R1 | Passer yfinance en 1.x, ou corriger la compatibilité pandas 3 | **BLOQUÉ** — conditions non remplies | Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans `docs/yfinance-1x-arbitrage.md` sont remplies. |
+| R2 | Trimestriel et TTM américains (faits 10-Q + TTMCalculator) | **BLOQUÉ** — à arbitrer | Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket `arbitrage` quand la ligne arrive en tête, jamais de code avant la réponse. |
+| R3 | ROIC, dette/EBITDA, couverture des intérêts calculés depuis le XBRL | PRÊT | P1 · Fiche ticker › Valorisation. Source : SEC + interne. En partie fait : ['back #103', 'MESURÉE LE 05/10, ET MOINS AVANCÉE QUE CE LIBELLÉ NE DISAIT : les TROIS lignes sont vides dans l’onglet Valorisation sur 14 cotations sur 14, ROIC compris — soit 0… |
+| R4 | Dates ex-dividende et de paiement ; 3e source pour les dates de résultats | PRÊT | P1 · Fiche ticker › Résultats & Calendrier. Source : yfinance calendar. En partie fait : ['back #143', 'Les deux dates sont servies. Le 3e TÉMOIN, lui, est refusé sur mesure : le calendrier Yahoo est identique à la lecture yfinance déjà servie (26 comparaisons sur 26)… |
+| R5 | Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW | PRÊT | P1 · Portefeuille › Portefeuille. Source : séries /benchmark + FRED. En partie fait : ['back #102 + front #56', 'REMESURÉ LE 10/10, et la question « peut-on les débloquer » est tranchée PAR LA MESURE. Les compteurs servis : 158 rendements TWR, 151 observations de s… |
+| R6 | VaR et CVaR du portefeuille | PRÊT | P1 · Portefeuille › Portefeuille. Source : corrélations + volatilités de /risk. En partie fait : ['back #102 + front #56', 'REMESURÉ LE 10/10 : 151 observations pour un seuil de 189 à 95 % et de 504 à 99 %. Une série synthétique en débloquerait 2 sur 4 — les 95 % seulement, l… |
+| R7 | Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places | PRÊT | P2 · Fiche ticker › Vue d’ensemble. Source : SEC submissions. |
+| R8 | Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter) | PRÊT | P2 · Fiche ticker › Fondamentaux. Source : edgartools. |
+| R9 | Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant | PRÊT | P2 · Fiche ticker › Valorisation. Source : yfinance. |
+| R10 | Croissance durable g = ROE × taux de rétention | PRÊT | P2 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : méthode AnalystPrep. |
+| R11 | Taux sans risque euro pour les lignes européennes | PRÊT | P2 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : BCE courbe YC. En partie fait : ['back #102', '€STR utilisé pour la performance du portefeuille ; pas encore comme taux d’actualisation sur la fiche titre.'] |
+| R12 | Auditeur et attestation du contrôle interne | PRÊT | P2 · Fiche ticker › Qualité. Source : edgartools AuditorInfo. |
+| R13 | Dilution à venir : programme ATM, enregistrement S-3 | PRÊT | P2 · Fiche ticker › Qualité. Source : edgartools Prospectus424B. |
+| R14 | Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana) | PRÊT | P2 · Fiche ticker › Halal. Source : SEC N-PORT. |
+| R15 | Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders | PRÊT | P2 · Fiche ticker › Smart Money. Source : yfinance. |
+| R16 | Accumulation d’un bloc 13D/G (comparaison au dépôt précédent) | PRÊT | P2 · Fiche ticker › Smart Money. Source : edgartools. |
+| R17 | Historique propre des surprises, profondeur 10 ans | PRÊT | P2 · Fiche ticker › Résultats & Calendrier. Source : yfinance earnings_history, get_earnings_dates(40). |
+| R18 | Guidance et réconciliation non-GAAP du communiqué de résultats | PRÊT | P2 · Fiche ticker › Résultats & Calendrier. Source : edgartools EightK → EarningsRelease. |
+| R19 | Recherche filtrée par formulaire, item et dates | PRÊT | P2 · Fiche ticker › News & Filings. Source : SEC EFTS. |
+| R20 | Change officiel H.10 en repli du spot yfinance | **BLOQUÉ** — à arbitrer | Portefeuille › Portefeuille. Contredit une décision documentée : un ticket `arbitrage` quand la ligne arrive en tête, jamais de code avant la réponse. |
+| R21 | Prochains résultats, BPA forward et état de séance en un appel | PRÊT | P2 · Portefeuille › Watchlist. Source : Yahoo /v7/finance/quote. |
+| R22 | Alertes de nouveaux dépôts SEC | PRÊT | P2 · Portefeuille › Watchlist. Source : SEC flux Atom / RSS XBRL. |
+| R23 | Structure par terme des futures VIX, SKEW, instantané des indices | PRÊT | P2 · Marchés › Volatilité. Source : Cboe (JSON du CDN). |
+| R24 | Estimation du PIB en temps réel | PRÊT | P2 · Macro › Cycle & récession. Source : FRED GDPNOW. |
+| R25 | Rapport hebdomadaire pétrole, perspectives à court terme | PRÊT | P2 · Macro › Énergie & commerce mondial. Source : EIA (clé gratuite). En partie fait : ['back #107 + front #58', 'Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA… |
+| R26 | Consensus, réel et précédent, tous pays | PRÊT | P2 · Macro › Calendrier macro. Source : Yahoo visualization. |
+| R27 | Recherche libre de séries FRED | PRÊT | P2 · Macro › Exploration. Source : FRED series/search. |
+| R28 | Flux CNBC : Top News, Economy, Earnings, Market Insider | PRÊT | P2 · Actualités. Source : CNBC RSS. |
+| R29 | Outil multi-tickers (comparaison, watchlist) | **BLOQUÉ** — doublon | Agent MCP. **probablement déjà livré** par le lot 4 (`#186`, `tickers_batch`) : le vérifier, puis passer la feuille `LIVRÉ` dans l'artefact. |
+| R30 | Place de cotation officielle (company_tickers_exchange) | PRÊT | P3 · Recherche globale. Source : SEC. |
+| R31 | Fiche synthèse d’une page (profil, valorisation, qualité, risques) | PRÊT | P3 · Fiche ticker › Vue d’ensemble. Source : méthode Forage. |
+| R32 | Indicateurs techniques servis par l’API (aujourd’hui calculés dans le front) | PRÊT | P3 · Fiche ticker › Prix & Graphique. Source : interne. |
+| R33 | Métadonnées : première cotation, place, fuseau (history_metadata) | PRÊT | P3 · Fiche ticker › Prix & Graphique. Source : yfinance. |
+| R34 | États comparables sur plusieurs périodes (XBRLS) | **BLOQUÉ** — à arbitrer | Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket `arbitrage` quand la ligne arrive en tête, jamais de code avant la réponse. |
+| R35 | Chiffre d’affaires par segment et par zone | PRÊT | P3 · Fiche ticker › Fondamentaux. Source : SEC Financial Statement and Notes · by_dimension. |
+| R36 | DDM (Gordon, 2 étapes) et residual income | PRÊT | P3 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : méthode AnalystPrep. |
+| R37 | Pairs alternatifs « les gens regardent aussi » | PRÊT | P3 · Fiche ticker › Valorisation › Valorisation relative. Source : Yahoo recommendationsbysymbol. |
+| R38 | Multiples justifiés (P/E, P/B) | PRÊT | P3 · Fiche ticker › Valorisation › Valorisation relative. Source : méthode AnalystPrep. |
+| R39 | Lettres de commentaires de la SEC (CORRESP) | PRÊT | P3 · Fiche ticker › Qualité. Source : SEC. |
+| R40 | Défauts de livraison (fails-to-deliver) | PRÊT | P3 · Fiche ticker › Smart Money. Source : SEC. |
+| R41 | Volumes échangés hors bourse (ATS, hebdomadaire) | PRÊT | P3 · Fiche ticker › Smart Money. Source : FINRA OTC. |
+| R42 | Politique de trading des initiés, attributions proches d’une info privilégiée, TSR des pairs, courses aux procurations | PRÊT | P3 · Fiche ticker › Gouvernance. Source : edgartools DEF 14A. |
+| R43 | Résultats de vote en assemblée (8-K 5.07) | PRÊT | P3 · Fiche ticker › Gouvernance. Source : SEC. |
+| R44 | Estimations forward pluriannuelles (fourchette, nombre d’analystes) | PRÊT | P3 · Fiche ticker › Analystes. Source : Seeking Alpha. |
+| R45 | Communiqués des émetteurs étrangers (6-K) | PRÊT | P3 · Fiche ticker › Résultats & Calendrier. Source : edgartools SixK. |
+| R46 | Actualités hors US en repli | PRÊT | P3 · Fiche ticker › News & Filings. Source : yfinance get_news. |
+| R47 | Sections du 10-K : activité, facteurs de risque, MD&A | **BLOQUÉ** — à arbitrer | Fiche ticker › News & Filings. Contredit une décision documentée : un ticket `arbitrage` quand la ligne arrive en tête, jamais de code avant la réponse. |
+| R48 | Profil de volatilité intrajournalier (saisonnalité horaire) | PRÊT | P3 · Fiche ticker › Risque. Source : /ohlcv 1hour (back #167) · Andersen & Bollerslev 1997. |
+| R49 | Régression Fama-French 5 facteurs + momentum | **BLOQUÉ** — à arbitrer | Portefeuille › Portefeuille. Contredit une décision documentée : un ticket `arbitrage` quand la ligne arrive en tête, jamais de code avant la réponse. |
+| R50 | Projection Monte Carlo des versements DCA | **BLOQUÉ** — à arbitrer | Portefeuille › Portefeuille. Contredit une décision documentée : un ticket `arbitrage` quand la ligne arrive en tête, jamais de code avant la réponse. |
+| R51 | Attribution de performance (Brinson) | PRÊT | P3 · Portefeuille › Benchmark. Source : méthode AnalystPrep L3. |
+| R52 | Frais et performances des ETF halal US | PRÊT | P3 · Portefeuille › Benchmark. Source : SEC N-CSR, 497K. |
+| R53 | État des séances par région | **BLOQUÉ** — doublon | Marchés › Indices · Forex · Matières. même travail que **F11** (route « séances des places ») : se clôt avec F11. |
+| R54 | Performance et valorisation par secteur et industrie | **BLOQUÉ** — doublon | Marchés › Secteurs. même travail que **F12** (performances sectorielles) : se clôt avec F12. |
+| R55 | Positions des primary dealers | PRÊT | P3 · Marchés › Positionnement. Source : NY Fed. |
+| R56 | Hausses, baisses, plus actifs, plus shortés | PRÊT | P3 · Marchés › Mouvements du jour. Source : Yahoo écrans prédéfinis. |
+| R57 | Splits à venir, monde | PRÊT | P3 · Marchés › IPO & splits. Source : Yahoo visualization. |
+| R58 | Prime de terme | PRÊT | P3 · Macro › Courbe & taux réels. Source : FRED THREEFYTP10. |
+| R59 | Portefeuille de titres de la Fed (SOMA) | PRÊT | P3 · Macro › Liquidité. Source : NY Fed. |
+| R60 | Trafic des détroits et des ports | PRÊT | P3 · Macro › Énergie & commerce mondial. Source : FMI PortWatch. |
+| R61 | Valeurs telles que publiées à l’époque, ampleur des révisions | PRÊT | P3 · Macro › Exploration. Source : ALFRED. |
+| R62 | Classement SIC et Fama-French | PRÊT | P3 · Screener. Source : SEC submissions, edgartools. En partie fait : ['back #113', 'La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.'] |
+| R63 | Documents du FOMC | PRÊT | P3 · Actualités. Source : Federal Reserve. |
+| R64 | Simulateur d’objectif : valeur future, mensualité, durée | PRÊT | P3 · Outils. Source : méthode Exceljet FV, PMT, NPER. |
 
 ## Dettes — à traiter dans l'ordre d'apparition d'un symptôme
 

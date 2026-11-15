@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 20:45 UTC — pilote local : 11c-3c-1b, le classement Bradley-Terry
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 20:28:59 ;
+  `#242` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#243`** : `committee_ranking.py`. Partie = tirage figé des deux
+  côtés sur la même fenêtre (`window_mismatch` compté, jamais joué) ;
+  décisives seules, terme de côté, somme nulle, graphe connexe, 100 parties
+  par agent ; `null` nommé sur séparation ou agent d'un seul côté.
+- **Vérifié** : à deux agents, l'écart de la Phase 0 à 1e-8 ; θ (+0,4 ; 0 ;
+  −0,4) retrouvés à 0,374 / −0,002 / −0,372 ; 6 000 parties en 0,07 s.
+- **Non fait** : payload de `macro_regime_inflation_liquidity` (`#242`), outil
+  absent de la liste MCP de cette session. Suite : 11c-3c-1c.
+
 ## 2026-11-15 20:12 UTC — pilote local : 10c-1c, la route et l'outil inflation et liquidité
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;

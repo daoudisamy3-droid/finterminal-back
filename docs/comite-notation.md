@@ -207,5 +207,33 @@ Phase 0 du nul : `docs/phase0/comite-nul.md` (2026-11-15),
 | morceau | ce qu'il livre |
 |---|---|
 | **11c-3c-1a** | la Phase 0 du nul et ce découpage — **fait** |
-| **11c-3c-1b** | le module pur : parties dérivées des verdicts figés liés à un même tirage, Bradley-Terry à K agents (référence somme nulle, graphe connexe exigé), seuil par agent, `null` nommé ; la lecture en base |
+| **11c-3c-1b** | le module pur : parties dérivées des verdicts figés liés à un même tirage, Bradley-Terry à K agents (référence somme nulle, graphe connexe exigé), seuil par agent, `null` nommé ; la lecture en base — **fait** (`#243`) |
 | **11c-3c-1c** | la route et l'outil MCP qui servent le classement, Phase 0 de taille comprise |
+
+## 11c-3c-1b — ce qui est décidé en codant
+
+Code : `app/services/committee_ranking.py` (`games_from_links`,
+`fit_bradley_terry`, `rank`, `read_ranking`). Tests :
+`tests/test_committee_ranking.py`.
+
+1. **La fenêtre se vérifie, le tirage ne la garantit pas.** Le tirage fixe le
+   titre et l'horizon ; deux affirmations inscrites à deux jours d'écart ont
+   deux séances de base, et le marché qui les départage n'est plus le même.
+   Un tel tirage est compté `window_mismatch` et ne joue pas. Un tirage figé
+   d'un seul côté est compté `one_side_frozen`.
+2. **Le seuil est par agent et vaut 100 parties, décisives ou non** : à deux
+   agents chacun joue toutes les parties de la paire, donc c'est exactement le
+   seuil mesuré. Sous le seuil, l'agent reste dans l'ajustement (il sert
+   l'échelle des autres) mais sa force n'est pas servie.
+3. **Une erreur-type accompagne chaque force servie** (inverse de
+   l'information de Fisher, transportée sur l'agent de référence par la
+   contrainte de somme nulle) : une force sans elle ne se lit pas.
+4. **Non identifiable = tout le classement `null`**, jamais un agent retiré
+   pour faire converger les autres : séparation complète, côté qui gagne tout,
+   agent qui n'a joué qu'un côté (confondu avec `s`, §11c-3c point 4), ou
+   graphe des décisives non connexe. Un agent sans décisive est seul à être
+   `null` (`no_decisive_game`) : il n'apporte rien à l'ajustement.
+5. **Même vraisemblance que la Phase 0** : à deux agents, θ_A − θ_B égale le
+   δ̂ de `scripts/measure_comite_nul._fit_logistic` à 1e-8 près, épinglé.
+
+Ne fait pas : aucune route, aucun outil (94), aucune table, aucun `ALTER`.

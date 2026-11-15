@@ -162,3 +162,25 @@ Code : `app/services/committee_draws.py`, `scripts/record_draw.py`, modèles
 - aucune route, aucun outil (93, inchangé), aucun job ;
 - aucune colonne sur `committee_claim`, aucun `ALTER` : les deux tables
   naissent de `create_all` au prochain démarrage.
+
+## 11c-3d-2 — `record_claim --draw-id`
+
+Code : `check_claim_against_draw` (pur, `app/services/committee_draws.py`) et
+`scripts/record_claim.py`. Tests : `tests/test_committee_claim_draw.py`.
+
+1. **Quatre correspondances, aucune tolérée à peu près** : même titre, même
+   horizon, agent dans la paire (chaîne inscrite, casse comprise), et le côté
+   que la pièce lui a donné — `BULL` s'il est `bull_agent`, `BEAR` sinon. Un
+   refus rend le code 2 et n'écrit rien.
+2. **Une transaction** : l'affirmation et sa liaison `committee_claim_draw`
+   se valident ensemble. Si `(draw_id, side)` est déjà pris, l'`IntegrityError`
+   annule aussi l'affirmation (code 2) : c'est le schéma qui garde, pas une
+   lecture préalable.
+3. **Le côté est calculé, jamais saisi** : la liaison porte le côté attendu,
+   et `--side` ne peut que le confirmer.
+4. **`--dry-run` ne lit pas le tirage** (il n'ouvre aucune base) et le dit :
+   « correspondance non verifiee ».
+5. Une affirmation sans `--draw-id` reste permise et ne compte pas au
+   classement (11c-3c-1).
+
+Ne fait pas : aucune route, aucun outil (93), aucune table neuve, aucun `ALTER`.

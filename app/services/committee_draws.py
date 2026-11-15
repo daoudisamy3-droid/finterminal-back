@@ -47,6 +47,7 @@ __all__ = [
     "SIDE_BEAR",
     "SIDE_BULL",
     "CommitteeDrawError",
+    "check_claim_against_draw",
     "draw_row",
     "toss",
     "validate_draw",
@@ -153,3 +154,41 @@ def draw_row(pair: Mapping[str, Any], coin: int) -> dict[str, Any]:
         "bull_agent": pair["agent_a"] if coin == 0 else pair["agent_b"],
         "method": METHOD,
     }
+
+
+def check_claim_against_draw(claim: Mapping[str, Any], draw: Mapping[str, Any]) -> str:
+    """Le côté que le tirage impose à cette affirmation, ou `CommitteeDrawError`.
+
+    `claim` est la sortie de `validate_claim`, `draw` une ligne de
+    `committee_draw`. Pur : aucune base. Correspondances exigées (lot 11c-3d-2),
+    aucune tolérée à peu près :
+
+    - même titre et même horizon que le tirage — sinon la partie ne se joue pas
+      sur la fenêtre que la pièce a désignée ;
+    - l'agent est l'un des DEUX de la paire, chaîne inscrite, casse comprise ;
+    - le côté est CELUI que la pièce donne à cet agent : `BULL` s'il est
+      `bull_agent`, `BEAR` sinon. Une affirmation du mauvais côté serait le
+      choix de l'opérateur, pas celui de la pièce.
+
+    Rend le côté attendu, pour que l'appelant écrive la liaison avec lui.
+    """
+    if claim["symbol"] != draw["symbol"]:
+        raise CommitteeDrawError(
+            f"symbol {claim['symbol']!r} : le tirage porte {draw['symbol']!r}"
+        )
+    if claim["horizon_days"] != draw["horizon_days"]:
+        raise CommitteeDrawError(
+            f"horizon_days {claim['horizon_days']} : le tirage porte {draw['horizon_days']}"
+        )
+    agent = claim["agent"]
+    if agent not in (draw["agent_a"], draw["agent_b"]):
+        raise CommitteeDrawError(
+            f"agent {agent!r} : n'est pas dans la paire du tirage "
+            f"({draw['agent_a']!r}, {draw['agent_b']!r})"
+        )
+    expected = SIDE_BULL if agent == draw["bull_agent"] else SIDE_BEAR
+    if claim["side"] != expected:
+        raise CommitteeDrawError(
+            f"side {claim['side']} : la pièce a fait de {agent!r} le {expected}"
+        )
+    return expected

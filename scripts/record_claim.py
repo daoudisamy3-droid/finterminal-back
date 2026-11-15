@@ -22,7 +22,12 @@ Garanties :
   (`committee_claims.CATALOGUE`), jamais de la ligne de commande ;
 - une variable hors catalogue, ou fermée (un NIVEAU de cours, un rendement de
   PRIX), est refusée avec sa raison mesurée ;
-- `--dry-run` valide et affiche sans ouvrir de transaction.
+- `--dry-run` valide et affiche sans ouvrir de transaction ;
+- `--draw-id N` (lot 11c-3d-2) joue un tirage de `scripts.record_draw` : même
+  titre, même horizon, un agent de la paire, et le côté que la PIÈCE lui a
+  donné — sinon refus (code 2), rien d'écrit. La liaison
+  (`committee_claim_draw`) s'écrit dans la MÊME transaction que l'affirmation.
+  Une affirmation sans `--draw-id` reste permise et ne compte pas au classement.
 
 Codes de sortie : 0 succès, 2 saisie refusée, 3 base indisponible, 1 le reste.
 """
@@ -35,12 +40,13 @@ import logging
 import sys
 from typing import Any, Iterable
 
-from sqlalchemy import insert
+from sqlalchemy import insert, select
+from sqlalchemy.exc import IntegrityError
 
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import CommitteeClaim
+from app.db.models import CommitteeClaim, CommitteeClaimDraw, CommitteeDraw
 from app.services.committee_claims import (
     CATALOGUE,
     COMPARATORS,
@@ -48,6 +54,7 @@ from app.services.committee_claims import (
     CommitteeClaimError,
     validate_claim,
 )
+from app.services.committee_draws import CommitteeDrawError, check_claim_against_draw
 
 logger = logging.getLogger("record_claim")
 
@@ -78,7 +85,7 @@ def _render(fields: dict[str, Any]) -> None:
     print("  recorded_at     : pose par la BASE a l'insertion (jamais ici)")
 
 
-async def _write(fields: dict[str, Any]) -> int:
+async def _write(fields: dict[str, Any], draw_id: int | None = None) -> int:
     session_factory = db_module.AsyncSessionLocal
     if session_factory is None:
         logger.error(
@@ -87,10 +94,40 @@ async def _write(fields: dict[str, Any]) -> int:
         )
         return 3
     async with session_factory() as session:
-        result = await session.execute(insert(CommitteeClaim).values(**fields))
-        claim_id = result.inserted_primary_key[0]
-        await session.commit()
+        side = None
+        if draw_id is not None:
+            draw = (
+                await session.execute(select(CommitteeDraw).where(CommitteeDraw.id == draw_id))
+            ).scalar_one_or_none()
+            if draw is None:
+                logger.error("saisie refusee : tirage #%s introuvable", draw_id)
+                return 2
+            try:
+                side = check_claim_against_draw(fields, draw.to_dict())
+            except CommitteeDrawError as exc:
+                logger.error("saisie refusee : %s (tirage #%s)", exc, draw_id)
+                return 2
+        try:
+            result = await session.execute(insert(CommitteeClaim).values(**fields))
+            claim_id = result.inserted_primary_key[0]
+            if draw_id is not None:
+                await session.execute(
+                    insert(CommitteeClaimDraw).values(
+                        claim_id=claim_id, draw_id=draw_id, side=side
+                    )
+                )
+            await session.commit()
+        except IntegrityError:
+            # (draw_id, side) UNIQUE : ce tirage a deja son haussier ou son
+            # baissier. Rien n'est ecrit, l'affirmation non plus.
+            await session.rollback()
+            logger.error(
+                "saisie refusee : le tirage #%s a deja une affirmation %s", draw_id, side
+            )
+            return 2
     print(f"\nInscrite : affirmation #{claim_id}.")
+    if draw_id is not None:
+        print(f"  liee au tirage #{draw_id} ({side}).")
     return 0
 
 
@@ -119,6 +156,12 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--return-basis", required=True, help="seul 'total' est accepte")
     parser.add_argument("--argument", required=True, help="l'argument, verbatim")
     parser.add_argument("--notes", default=None)
+    parser.add_argument(
+        "--draw-id",
+        type=int,
+        default=None,
+        help="le tirage (scripts.record_draw) que cette affirmation joue",
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
@@ -144,8 +187,10 @@ def main(argv: Iterable[str] | None = None) -> int:
     _render(fields)
     if args.dry_run:
         print("\n--dry-run : rien n'a ete ecrit.")
+        if args.draw_id is not None:
+            print(f"  le tirage #{args.draw_id} n'a PAS ete lu : correspondance non verifiee.")
         return 0
-    return asyncio.run(_write(fields))
+    return asyncio.run(_write(fields, args.draw_id))
 
 
 if __name__ == "__main__":  # pragma: no cover

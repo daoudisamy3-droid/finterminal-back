@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 17:30 UTC — pilote local : 11c-3d-2, `record_claim --draw-id`
+
+- **Entrée** : pas de `PAUSE`, verrou libre (posé sur `verrou-agent`), 0 PR
+  ouverte ; tickets `#189`, `#203`, `#204`, `#209` sans réponse.
+- **Livré en `#233`** (non fusionnée : le pilote fusionne) :
+  `check_claim_against_draw` (pur) et `--draw-id`. Titre, horizon, agent dans la
+  paire et côté donné par la pièce, sinon code 2 sans rien écrire.
+- **Une transaction** : affirmation et liaison ensemble ; `(draw_id, side)` déjà
+  pris annule aussi l'affirmation (testé sur base réelle).
+- **Aucune route, aucun outil (93), aucune table.** Suite : 120 tests verts sur
+  les trois fichiers du comité touchés ; la CI tranche pour le reste.
+- **Suite** : 11c-3c-1 (Bradley-Terry, modèle du nul à trancher) — lot de
+  conception, à prendre en Opus.
+
 ## 2026-11-15 16:42 UTC — pilote local : 11c-3d-1, le tirage inscrit
 
 - **Entrée** : pas de `PAUSE`, verrou libre, 0 PR ouverte ; tickets `#189`,

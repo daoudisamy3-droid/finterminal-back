@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-15 19:40 UTC — pilote local : 10c-0, inflation et liquidité sans seuil
+## 2026-11-15 19:16 UTC — pilote local : 10c-0, inflation et liquidité sans seuil
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 19:07 ; aucune
   PR ni ticket ouvert (`#238` fusionnée).

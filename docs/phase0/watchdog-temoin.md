@@ -157,3 +157,65 @@ témoin. Les dates sont celles du §2, plus `macro_regime_stress`, mesurées par
 ne dit si le passage précède l'arrivée sur `main`. **Vendredi 2026-11-13 05:00**,
 si `cron-regime` n'existe toujours pas dans Railway, le verdict redevient
 `false` — et c'est un vrai passage manqué.
+
+## 9. D4-b close sans code : après D4-a, un témoin par jeu ne peut que se taire (2026-11-16)
+
+**Le raisonnement, sur la règle servie** (`_expected_run_observed`, après
+D4-a). Un `false` exige trois choses : aucune exécution depuis l'heure
+attendue, une heure attendue postérieure au jour de déclaration, et une
+journalisation qui couvre cette heure. Remplacer le témoin global par un
+témoin **par jeu** ne touche qu'à la troisième, et seulement dans un sens :
+le témoin par jeu est toujours **plus tardif** que le global (c'est un `min`
+sur un sous-ensemble), donc il ne peut changer qu'un `false` en `null`,
+jamais l'inverse, et il ne touche ni à un `true` ni à un `null`. Et il ne
+change un `false` que pour un jeu **sans aucune exécution avant l'heure
+attendue** — un cron déclaré qui n'a jamais tourné. C'est le trou du
+2026-09-18 (service mort avant que Python démarre), exactement ce que le
+surveillant existe pour dire. La grâce de mise en service, elle, est déjà
+portée par `declared_on`.
+
+**Mesuré sur le payload MCP `health` du 2026-11-15 à 22:59 UTC** : onze jeux,
+**un seul `false`** — `macro_regime_stress`, déclaré le 2026-11-10, passage
+attendu le vendredi 2026-11-13 05:00, `last_run: null`, table `no_rows` : le
+service `cron-regime` n'a jamais été créé. **C'est une vraie alarme, et c'est
+la seule qu'un témoin par jeu changerait : il la passerait à `null`, pour
+toujours.** Les dix autres verdicts (huit `true`, `cvm_financial_metrics` et
+le manuel `financial_metrics` à `null`) sont inchangés par construction.
+
+**Décision : D4-b n'est pas faite.** Le cas est déjà épinglé par
+`test_a_run_expected_AFTER_the_declaration_and_missing_is_still_FALSE`
+(`tests/test_scheduled_refresh.py`) : le jour où quelqu'un rouvrirait le
+témoin par jeu, ce test tomberait — et la décision à prendre est écrite ici.
+
+## 10. Trouvé en relisant : le `last_run` d'un jeu rare sort de la fenêtre de 200 lignes (dette D11)
+
+`_last_scheduler_runs` ne lit que les **200 dernières** lignes de
+`scheduler_runs`, toutes jeux confondus, et en déduit le dernier passage de
+chacun. Un jeu absent de ces 200 lignes sort `last_run: null` — **et la règle
+le lit comme « aucune exécution »** : heure attendue après la déclaration,
+témoin global ancien, donc `false`. Un cron qui a tourné à l'heure serait
+accusé d'avoir manqué son passage, et le surveillant crierait `PASSAGE MANQUÉ`.
+
+Ce qui le rend daté et pas théorique, au payload du 2026-11-15 :
+
+- `universe` (trimestriel) vit sur une ligne du **2026-10-11** ; prochain
+  passage le **2027-01-01**. `thirteenf` sur une ligne du **2026-09-19**.
+  Le témoin global est lui-même du 2026-09-19, et ces deux lignes sont encore
+  servies : **la table compte aujourd'hui moins de 200 lignes**, rien n'est
+  encore tombé.
+- Les crons servis écrivent environ **23 lignes par semaine** (`estimates` 7,
+  `discovery_market` 5, `b3_market_cap` 5, `fund_valuation` 5, `exclusions` 1),
+  plus les passages forcés. **Estimation, pas mesure** : le nombre de lignes
+  n'est pas servi, et 131 lignes étaient comptées le 2026-11-09. À ce rythme,
+  la ligne d'`universe` sort de la fenêtre **vers la mi-décembre 2026**, et
+  `universe` est servi `false` jusqu'au 2027-01-01 ; `thirteenf`, après son
+  passage du 2026-12-12, sortirait vers février et resterait `false` jusqu'au
+  2027-03-12. Une fenêtre de 200 lignes couvre environ huit semaines ;
+  tout cron trimestriel la dépasse à chaque trimestre.
+
+Correction à faire (D11, une PR) : lire le dernier passage **par jeu** —
+`max(started_at)` groupé par `dataset`, puis la ligne correspondante — au
+lieu de replier les 200 dernières lignes. Portable SQLite et Postgres, borné
+par le nombre de jeux et non par l'historique. Le test : un jeu dont la
+dernière ligne est précédée de plus de 200 lignes d'autres jeux doit garder
+son `last_run`.

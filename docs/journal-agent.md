@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 00:10 UTC — pilote local : D4-b, le témoin par jeu
+
+- **Entrée** : pas de `PAUSE` ; aucune PR ouverte ; `#249` fermé (option A,
+  le formulaire 8-K n'est pas encore déposé : 12-1 reste `BLOQUÉ`). Pose du
+  verrou refusée ici (approbation) : le pilote encadre le réveil.
+- **Livré en `#253`**, documentation seule : D4-b close sans code. Après D4-a,
+  un témoin par jeu ne fait que taire un cron déclaré qui n'a jamais tourné.
+  Sur `health` du 2026-11-15 22:59 UTC : 1 `false` sur 11, `macro_regime_stress`
+  (`cron-regime` jamais créé) — la seule vraie alarme.
+- **Trouvé** : D11, `last_run` lu sur les 200 dernières lignes ; `universe`
+  sera accusé à tort vers la mi-décembre (estimation). Suite : D11.
+
 ## 2026-11-15 22:50 UTC — pilote local : 13-1, la sonde du texte des résultats
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 22:38:13 ;

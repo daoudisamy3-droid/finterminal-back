@@ -904,9 +904,14 @@ async def _last_scheduler_runs(
 ) -> tuple[dict[str, dict[str, Any]], datetime | None]:
     """Dernière exécution du planificateur par jeu, lue dans `scheduler_runs`.
 
-    **Une seule requête bornée**, pas une par jeu : on lit les 200 dernières
-    lignes et on replie côté Python. Un `DISTINCT ON` serait plus élégant et
-    ne marcherait que sur Postgres, alors que les tests tournent sur SQLite.
+    **Une seule requête, bornée par le nombre de jeux et non par
+    l'historique** : la ligne de `max(started_at)` de chaque jeu, par jointure
+    sur un `GROUP BY` — portable SQLite et Postgres, là où un `DISTINCT ON` ne
+    marcherait que sur Postgres. Elle repliait avant les 200 dernières lignes
+    tous jeux confondus (dette D11, `docs/phase0/watchdog-temoin.md` §10) : à
+    ~23 lignes par semaine, la fenêtre couvre environ huit semaines, et un cron
+    trimestriel en sortait à chaque trimestre — servi `last_run: null`, donc
+    `false` et `PASSAGE MANQUÉ` sur un cron qui avait tourné.
 
     Table absente ⇒ dictionnaire vide, et le bloc `last_run` sort à `null` avec
     sa raison. C'est l'état normal tant que ce chantier n'est pas déployé : une
@@ -928,6 +933,14 @@ async def _last_scheduler_runs(
     except Exception as e:  # noqa: BLE001
         logger.info("health schedule : `scheduler_runs` illisible (%s)", e)
         return {}, None
+    newest = (
+        select(
+            SchedulerRun.dataset.label("dataset"),
+            func.max(SchedulerRun.started_at).label("started_at"),
+        )
+        .group_by(SchedulerRun.dataset)
+        .subquery()
+    )
     try:
         rows = (
             await conn.execute(
@@ -940,8 +953,14 @@ async def _last_scheduler_runs(
                     SchedulerRun.finished_at,
                     SchedulerRun.exit_code,
                 )
-                .order_by(SchedulerRun.started_at.desc())
-                .limit(200)
+                .join(
+                    newest,
+                    (SchedulerRun.dataset == newest.c.dataset)
+                    & (SchedulerRun.started_at == newest.c.started_at),
+                )
+                # Deux lignes d'un jeu au même instant : le repli garde la
+                # première, donc la dernière écrite.
+                .order_by(SchedulerRun.id.desc())
             )
         ).all()
     except Exception as e:  # noqa: BLE001

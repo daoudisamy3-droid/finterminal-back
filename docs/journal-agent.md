@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 20:05 UTC — pilote local : 10c-1b, le coût de lecture
+
+- **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
+  `#240` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#241`** : **à la requête**. Règle poussée avant le script
+  (`6ad7a04`) : froid ≤ 10 s, chaud ≤ 0,3 s, entrée de cache ≤ 1 Mo.
+- **Mesuré** : froid ≤ 2,7 s en production (MCP, clé de cache inédite, borne
+  haute), chaud 120 ms, plus grosse entrée 641 Ko. Aucun cron à créer.
+- **Écart dit** : les deux sondes MCP ont précédé le commit du protocole.
+- Suite : 10c-1c, la route et l'outil MCP.
+
 ## 2026-11-15 19:50 UTC — pilote local : 10c-1a, le module pur inflation et liquidité
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;

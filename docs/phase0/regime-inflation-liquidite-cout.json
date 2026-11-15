@@ -1,0 +1,119 @@
+{
+ "measured_at": "2026-11-15T19:42:23Z",
+ "protocol_commit": "6ad7a04",
+ "rule": {
+  "max_cold_s": 10.0,
+  "max_warm_s": 0.3,
+  "max_entry_bytes": 1000000
+ },
+ "cold_sequential": {
+  "total_seconds": 1.478,
+  "series": {
+   "CPIAUCSL": {
+    "seconds": 0.076,
+    "csv_bytes": 17782
+   },
+   "CPILFESL": {
+    "seconds": 0.117,
+    "csv_bytes": 15622
+   },
+   "PCEPI": {
+    "seconds": 0.116,
+    "csv_bytes": 14767
+   },
+   "T5YIE": {
+    "seconds": 0.151,
+    "csv_bytes": 98688
+   },
+   "T10YIE": {
+    "seconds": 0.055,
+    "csv_bytes": 98632
+   },
+   "T5YIFR": {
+    "seconds": 0.165,
+    "csv_bytes": 98632
+   },
+   "WALCL": {
+    "seconds": 0.044,
+    "csv_bytes": 23434
+   },
+   "WRESBAL": {
+    "seconds": 0.044,
+    "csv_bytes": 22936
+   },
+   "M2SL": {
+    "seconds": 0.177,
+    "csv_bytes": 14626
+   },
+   "WDTGAL": {
+    "seconds": 0.358,
+    "csv_bytes": 21633
+   },
+   "RRPONTSYD": {
+    "seconds": 0.05,
+    "csv_bytes": 95857
+   }
+  }
+ },
+ "cold_parallel_total_seconds": 0.114,
+ "cold_mcp_upper_bound_seconds": 2.691,
+ "cache_entries": {
+  "CPIAUCSL": {
+   "observations": 958,
+   "cache_entry_bytes": 101403
+  },
+  "CPILFESL": {
+   "observations": 838,
+   "cache_entry_bytes": 88803
+  },
+  "PCEPI": {
+   "observations": 813,
+   "cache_entry_bytes": 85776
+  },
+  "T5YIE": {
+   "observations": 6227,
+   "cache_entry_bytes": 640716
+  },
+  "T10YIE": {
+   "observations": 6227,
+   "cache_entry_bytes": 640659
+  },
+  "T5YIFR": {
+   "observations": 6227,
+   "cache_entry_bytes": 640659
+  },
+  "WALCL": {
+   "observations": 1248,
+   "cache_entry_bytes": 132289
+  },
+  "WRESBAL": {
+   "observations": 1248,
+   "cache_entry_bytes": 131789
+  },
+  "M2SL": {
+   "observations": 813,
+   "cache_entry_bytes": 85636
+  },
+  "WDTGAL": {
+   "observations": 1248,
+   "cache_entry_bytes": 130487
+  },
+  "RRPONTSYD": {
+   "observations": 6201,
+   "cache_entry_bytes": 635619
+  }
+ },
+ "largest_cache_entry_bytes": 640716,
+ "cache_entries_total_bytes": 3313836,
+ "warm_seconds": {
+  "median": 0.1204,
+  "max": 0.1618,
+  "repeats": 20
+ },
+ "checks": {
+  "cold_le_10s": true,
+  "warm_le_0_3s": true,
+  "entry_le_1mb": true
+ },
+ "verdict": "request_time"
+}

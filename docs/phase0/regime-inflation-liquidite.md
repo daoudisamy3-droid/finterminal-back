@@ -218,3 +218,91 @@ signal. C'est une coordonnée.
 
 **Réserve ouverte, comme au lot 6b-2** : les séries sont lues au dernier
 millésime. Le CPI désaisonnalisé est révisé chaque année ; ALFRED exige la clé.
+
+---
+
+## 3. Lot 10c-1b — le coût de lecture : protocole, écrit et commité AVANT la mesure
+
+Question : `describe_axes` se calcule-t-il **à la requête** (les séries lues par
+`FredClient`, cachées dans Redis) ou **au rafraîchissement** (un jeu reconstruit,
+donc planification, seuil `/health` et `cron-watchdog`, les trois ou rien) ?
+
+### 3.1 Ce qu'une requête lirait
+
+Les lectures du chemin du dépôt, sans rien ajouter au client :
+`get_series_history(<id>, last_n=FRED_MAX_LIMIT)` pour `CPIAUCSL`, `CPILFESL`,
+`PCEPI`, `T5YIE`, `T10YIE`, `T5YIFR`, `WALCL`, `WRESBAL`, `M2SL` (toute
+l'histoire), et `get_net_liquidity(NET_LIQUIDITY_MIN_START)` pour la liquidité
+nette (trois lectures, `WALCL` y compris sous une autre clé de cache). **Douze
+appels FRED à froid**, sous la rafale de 20 de `FRED_LIMITER` : aucun n'attend
+le limiteur.
+
+### 3.2 Ce qui se mesure, et d'où
+
+Le poste n'a pas `FRED_API_KEY` : le temps de `FredClient` lui-même ne se mesure
+pas ici. Trois grandeurs le bornent, chacune nommée pour ce qu'elle est :
+
+1. **à froid, en production, par le MCP** : deux lectures longues dont la clé de
+   cache n'a jamais été demandée (une date de début inédite), bornées par
+   l'horloge du poste avant et après l'appel — une **borne haute**, qui compte
+   aussi le transport MCP et le délai de l'agent ;
+2. **à froid, depuis le poste** : les onze séries complètes par `fredgraph.csv`
+   (la même base, §1.1), en série puis en parallèle — le temps de service de
+   FRED pour une histoire entière ;
+3. **à chaud, sur le poste** : la taille de l'entrée de cache au format de
+   `series/observations` (reconstruit depuis le CSV : `realtime_start`,
+   `realtime_end`, `date`, `value`), son `json.loads` comme le fait `Cache.get`,
+   puis `describe_axes` sur les séries réelles — médiane de 20 passages.
+
+### 3.3 La règle, fixée avant de lire un chiffre
+
+**À la requête** si les trois tiennent :
+
+- à froid (borne MCP comme parallèle du poste) **≤ 10 s**, le tiers du délai
+  interne du MCP (`_INTERNAL_TIMEOUT_SECONDS = 30`) ;
+- à chaud (onze `json.loads` + `describe_axes`) **≤ 0,3 s**, sous la seconde
+  qui a fait passer l'axe stress au rafraîchissement (§5 de `regime-macro.md`) ;
+- aucune entrée de cache au-dessus de **1 Mo** (une valeur Redis de cette taille
+  se relit à chaque requête).
+
+Sinon, **au rafraîchissement**, avec sa planification, son seuil `/health` et
+le `cron-watchdog`.
+
+## 4. Mesures du 2026-11-15 — `python -m scripts.measure_regime_inflation_liquidite_cout`
+
+Trace : `docs/phase0/regime-inflation-liquidite-cout.json` ; bornes MCP figées
+dans `docs/phase0/regime-inflation-liquidite-cout-mcp.json`.
+
+**Un écart d'ordre à dire** : les deux sondes MCP (§3.2, point 1) ont été
+faites **avant** le commit du protocole (`6ad7a04`), en explorant ce qui était
+mesurable. Les seuils du §3.3 ne sont pas tirés d'elles — la borne de 10 s est
+le tiers d'un délai du dépôt, et elle passe avec un facteur 3,7 — mais l'ordre
+écrit au §3 n'a pas été tenu pour elles.
+
+| grandeur | mesure | règle | |
+|---|---:|---:|---|
+| à froid, production (MCP), `macro_us_net_liquidity` depuis le 2014-01-03 — 3 lectures, 661 points | **≤ 2,59 s** | ≤ 10 s | tient |
+| à froid, production (MCP), `FORWARD_INFLATION_5Y5Y` depuis le 2003-01-03 — 6 227 lignes, réponse de 590 845 o | **≤ 2,69 s** | ≤ 10 s | tient |
+| à froid, poste, 11 CSV complets en parallèle | 0,11 s (1,48 s en série) | ≤ 10 s | tient |
+| à chaud, 11 `json.loads` + parse + liquidité nette + `describe_axes` | **120 ms** médiane, 162 ms au pire, 20 passages | ≤ 0,3 s | tient |
+| plus grosse entrée de cache (`T5YIE`, 6 227 lignes) | **641 Ko** | ≤ 1 Mo | tient |
+
+Les onze entrées pèsent **3,3 Mo** ensemble dans Redis, dont 2,6 Mo pour les
+quatre quotidiennes. `health(deep=true)` mesurait FRED à 304 ms le même soir
+pour un appel court.
+
+**Ce que la mesure du poste ne dit pas** : 0,11 s pour onze histoires
+complètes, c'est un export servi depuis un cache de FRED, pas le temps de
+`series/observations`. C'est la borne MCP, mesurée sur le chemin du dépôt en
+production, qui lie la décision — et elle compte le délai de l'agent, donc le
+vrai temps est plus court.
+
+**Verdict de la règle : à la requête.** Aucun jeu reconstruit, donc ni
+planification, ni seuil `/health`, ni `cron-watchdog` — et aucun cron à créer à
+la main sur Railway (celui de l'axe stress, `cron-regime`, attend toujours :
+`macro_regime_stress` est à `no_rows` dans `/health` ce soir).
+
+**Ce que ça impose à 10c-1c** : les lectures sont exactement celles du §3.1,
+au TTL de leur fréquence (`ttl_key_for` pour les clés du registre), pour que le passage à froid ne se paie
+qu'une fois par TTL ; une série muette est servie `null` avec sa raison par
+`describe_axes`, jamais la requête entière en erreur.

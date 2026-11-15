@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 19:50 UTC — pilote local : 10c-1a, le module pur inflation et liquidité
+
+- **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
+  `#239` fusionnée, aucune PR ni ticket ouvert.
+- **Découpé** : 10c-1 en trois — module (`#240`), coût de lecture, route et outil.
+- **Livré en `#240`** : `describe_axes`, pur, 15 tests. Base figée par axe, non
+  rejouée à la requête (un épisode de plus la ferait basculer de 30 points).
+- **Vérifié sur les séries réelles** : 10/10 identiques à la Phase 0 ; octobre
+  2026 du CPI nommé `year_ago_observation_missing`. 3,6 Ko servis.
+- Suite : 10c-1b, le coût des lectures FRED — le poste n'a pas la clé.
+
 ## 2026-11-15 19:16 UTC — pilote local : 10c-0, inflation et liquidité sans seuil
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 19:07 ; aucune

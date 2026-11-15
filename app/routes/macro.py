@@ -22,11 +22,13 @@ bloc `seasonal` du pétrole, dont la raison d'indisponibilité nomme la variable
 
 Régime (`docs/phase0/regime-macro.md`) : `/us/regime/stress` LIT la table
 `macro_regime_stress` écrite par le job hebdomadaire (lot 10a-2) — elle ne
-calcule rien, et ne va jamais chez FRED.
+calcule rien, et ne va jamais chez FRED. `/us/regime/inflation-liquidity`,
+elle, calcule à la requête (`docs/phase0/regime-inflation-liquidite.md` §4).
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import time
@@ -46,6 +48,7 @@ from app.services import euro_curve
 from app.services import eia_energy
 from app.services import fred as fred_module
 from app.services import macro_extended as mx
+from app.services import macro_inflation_liquidity as mil
 from app.services.cftc import CftcClient
 from app.services.euro_curve_service import fetch_euro_curve
 from app.services.ecb import EcbClient
@@ -942,3 +945,70 @@ async def macro_regime_stress(
         return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
     today = datetime.now(timezone.utc).date()
     return {"source": "database", "data": _stress_payload(row, today=today, weeks=weeks)}
+
+
+async def _read_inflation_liquidity(
+    fred: FredClient,
+) -> tuple[dict[str, list[tuple[date, float]]], list[str]]:
+    """Les douze lectures du §3.1 de la Phase 0, et elles seules.
+
+    Neuf histoires entières au TTL de leur fréquence, plus les trois
+    composantes de la liquidité nette depuis 2014. Mesuré le 2026-11-15 : à
+    froid ≤ 2,7 s en production, à chaud 120 ms — d'où le calcul à la requête,
+    sans jeu reconstruit. Une lecture vide ou en panne rend la clé dans
+    `not_read` : `describe_axes` sert alors la série à `null` avec sa raison.
+    """
+    keys = [k for k in mil.SERIES if k != "NET_LIQUIDITY"]
+    results = await asyncio.gather(
+        *(
+            fred.get_series_history(
+                mil.SERIES[k][1],
+                last_n=FRED_MAX_LIMIT,
+                ttl_key=mx.FREQUENCY_TTL_KEY[mil.SERIES[k][2]],
+            )
+            for k in keys
+        ),
+        fred.get_net_liquidity(mx.NET_LIQUIDITY_MIN_START),
+        return_exceptions=True,
+    )
+    raw: dict[str, list[tuple[date, float]]] = {}
+    for key, res in zip([*keys, "NET_LIQUIDITY"], results):
+        if isinstance(res, BaseException):
+            logger.warning(
+                "regime/inflation-liquidity %s : %s", key, type(res).__name__
+            )
+            continue
+        if key == "NET_LIQUIDITY":
+            res = [
+                (date.fromisoformat(p["date"]), p["value"])
+                for p in (res or {}).get("points", [])
+            ]
+        if res:
+            raw[key] = res
+    return raw, [k for k in mil.SERIES if k not in raw]
+
+
+@router.get("/us/regime/inflation-liquidity")
+async def macro_regime_inflation_liquidity(request: Request) -> dict[str, Any]:
+    """Inflation et liquidité : valeur, date et percentile historique par série.
+
+    Arbitrage `#204`, option A : aucun seuil, aucun régime étiqueté. Calculé à
+    la requête sur les séries FRED cachées (lot 10c-1b). Clé FRED absente →
+    `fred_key_missing`, sans aucun appel ; aucune série lue → `source: "none"`.
+    """
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {
+            "source": "none",
+            "data": None,
+            "unavailable_reason": "fred_key_missing",
+        }
+    started = time.monotonic()
+    raw, not_read = await _read_inflation_liquidity(fred)  # type: ignore[arg-type]
+    logger.info(
+        "macro/us/regime/inflation-liquidity en %.0fms, %d séries muettes",
+        (time.monotonic() - started) * 1000,
+        len(not_read),
+    )
+    data = {**mil.describe_axes(raw), "series_not_read": not_read}
+    return {"source": "fred" if raw else "none", "data": data}

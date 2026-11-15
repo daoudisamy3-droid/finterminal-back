@@ -71,14 +71,31 @@ la même question que la « partie » de 11c-3c : elle se tranche là.
 ## 11c-3c — la question que l'Elo pose avant d'être codé
 
 Un Elo met à jour deux joueurs sur une partie. Le registre n'a pas de partie :
-une affirmation se tranche seule contre le marché. Trois lectures, à trancher
-en Phase 0, pas ici :
+une affirmation se tranche seule contre le marché. Trois lectures étaient
+ouvertes ; la Phase 0 (`docs/phase0/comite-partie.md`, 2026-11-12) les a
+tranchées :
 
-- **haussier contre baissier sur le même titre et la même échéance** — la plus
-  proche de `ucl-dark/llm_debate`, mais rien dans le registre ne lie deux
-  affirmations (`docs/comite-registre.md` : le rattachement à un dossier se
-  décide en 11d) ;
-- **chaque agent contre le marché** (un joueur fixe) — c'est alors un taux
-  pondéré, pas un classement, et il n'apporte rien sur 11c-3a ;
-- **TrueSkill**, que la cellule cite, et qui ajoute une incertitude par agent :
-  une dépendance à mesurer contre les épingles du dépôt.
+- **chaque agent contre le marché** — **rejetée** : mêmes issues, 1 000 ordres,
+  l'Elo s'étale sur 258 points à 100 soldes pour un taux identique. Il
+  n'ajoute au taux de 11c-3a que l'ordre du passage du soir ;
+- **TrueSkill** — **écartée** : 0.4.5 publiée en 2018, séquentielle comme
+  l'Elo, et ne dit pas ce qu'est une partie ; l'exécuter a été refusé en
+  session (« Code from External ») ;
+- **haussier contre baissier sur la même fenêtre** — **retenue**, critère tenu
+  (62,5 % de parties décisives à ±10 % sur 3 mois). Mais sur la même fenêtre
+  c'est le marché qui désigne le vainqueur : le côté haussier gagne 72 % des
+  parties décisives à 3 mois, 98 % à 12 mois, sur les titres mesurés.
+
+## 11c-3c — ce qui est décidé
+
+1. **Une partie** : un verdict haussier et un verdict baissier figés sur le
+   même `symbol`, la même `base_session` et la même `end_session`. Le lien se
+   dérive de `committee_verdict` : aucune colonne, aucun `ALTER`.
+2. **Victoire** si exactement une affirmation tient ; **nul** si les deux ou
+   aucune. Le nul se compte : sa part va de 0 à 81 % selon le seuil choisi.
+3. **Bradley-Terry ajusté sur toutes les parties**, sans ordre, avec un terme
+   d'avantage de côté ; pas d'Elo séquentiel, aucune dépendance.
+4. **Après 11c-3d** : un agent qui ne joue qu'un côté est confondu avec le
+   terme de côté, sa force n'est pas identifiable. Servir un classement avant
+   l'inversion des rôles, ce serait servir la direction du marché sous le nom
+   d'un agent.

@@ -1,0 +1,221 @@
+{
+  "source": "docs/phase0/comite-note-mesures.json",
+  "as_of": "2026-11-10",
+  "titres": [
+    "AIXA.DE",
+    "EOG",
+    "MPWR",
+    "RIO"
+  ],
+  "seed": 20261112,
+  "elo": {
+    "k": 32.0,
+    "start": 1500.0,
+    "orders": 1000
+  },
+  "order_dependence_vs_market": {
+    "15/25": {
+      "hit_rate": 0.6,
+      "elo_min": 1503.3,
+      "elo_max": 1599.9,
+      "elo_stdev": 15.9
+    },
+    "30/50": {
+      "hit_rate": 0.6,
+      "elo_min": 1470.0,
+      "elo_max": 1643.9,
+      "elo_stdev": 28.8
+    },
+    "60/100": {
+      "hit_rate": 0.6,
+      "elo_min": 1429.6,
+      "elo_max": 1687.9,
+      "elo_stdev": 39.8
+    }
+  },
+  "bull_vs_bear_same_window": {
+    "1m_pm0": {
+      "windows": 88,
+      "bull_only": 51,
+      "bear_only": 37,
+      "both": 0,
+      "neither": 0,
+      "decisive_share": 1.0,
+      "bull_share_of_decisive": 0.58
+    },
+    "1m_pm5": {
+      "windows": 88,
+      "bull_only": 34,
+      "bear_only": 18,
+      "both": 0,
+      "neither": 36,
+      "decisive_share": 0.591,
+      "bull_share_of_decisive": 0.654
+    },
+    "1m_pm10": {
+      "windows": 88,
+      "bull_only": 22,
+      "bear_only": 12,
+      "both": 0,
+      "neither": 54,
+      "decisive_share": 0.386,
+      "bull_share_of_decisive": 0.647
+    },
+    "1m_pm15": {
+      "windows": 88,
+      "bull_only": 14,
+      "bear_only": 3,
+      "both": 0,
+      "neither": 71,
+      "decisive_share": 0.193,
+      "bull_share_of_decisive": 0.824
+    },
+    "1m_overlap5": {
+      "windows": 88,
+      "bull_only": 34,
+      "bear_only": 18,
+      "both": 36,
+      "neither": 0,
+      "decisive_share": 0.591,
+      "bull_share_of_decisive": 0.654
+    },
+    "3m_pm0": {
+      "windows": 80,
+      "bull_only": 53,
+      "bear_only": 27,
+      "both": 0,
+      "neither": 0,
+      "decisive_share": 1.0,
+      "bull_share_of_decisive": 0.662
+    },
+    "3m_pm5": {
+      "windows": 80,
+      "bull_only": 46,
+      "bear_only": 21,
+      "both": 0,
+      "neither": 13,
+      "decisive_share": 0.838,
+      "bull_share_of_decisive": 0.687
+    },
+    "3m_pm10": {
+      "windows": 80,
+      "bull_only": 36,
+      "bear_only": 14,
+      "both": 0,
+      "neither": 30,
+      "decisive_share": 0.625,
+      "bull_share_of_decisive": 0.72
+    },
+    "3m_pm15": {
+      "windows": 80,
+      "bull_only": 30,
+      "bear_only": 5,
+      "both": 0,
+      "neither": 45,
+      "decisive_share": 0.438,
+      "bull_share_of_decisive": 0.857
+    },
+    "3m_overlap5": {
+      "windows": 80,
+      "bull_only": 46,
+      "bear_only": 21,
+      "both": 13,
+      "neither": 0,
+      "decisive_share": 0.838,
+      "bull_share_of_decisive": 0.687
+    },
+    "6m_pm0": {
+      "windows": 68,
+      "bull_only": 58,
+      "bear_only": 10,
+      "both": 0,
+      "neither": 0,
+      "decisive_share": 1.0,
+      "bull_share_of_decisive": 0.853
+    },
+    "6m_pm5": {
+      "windows": 68,
+      "bull_only": 50,
+      "bear_only": 5,
+      "both": 0,
+      "neither": 13,
+      "decisive_share": 0.809,
+      "bull_share_of_decisive": 0.909
+    },
+    "6m_pm10": {
+      "windows": 68,
+      "bull_only": 47,
+      "bear_only": 5,
+      "both": 0,
+      "neither": 16,
+      "decisive_share": 0.765,
+      "bull_share_of_decisive": 0.904
+    },
+    "6m_pm15": {
+      "windows": 68,
+      "bull_only": 42,
+      "bear_only": 3,
+      "both": 0,
+      "neither": 23,
+      "decisive_share": 0.662,
+      "bull_share_of_decisive": 0.933
+    },
+    "6m_overlap5": {
+      "windows": 68,
+      "bull_only": 50,
+      "bear_only": 5,
+      "both": 13,
+      "neither": 0,
+      "decisive_share": 0.809,
+      "bull_share_of_decisive": 0.909
+    },
+    "12m_pm0": {
+      "windows": 44,
+      "bull_only": 42,
+      "bear_only": 2,
+      "both": 0,
+      "neither": 0,
+      "decisive_share": 1.0,
+      "bull_share_of_decisive": 0.955
+    },
+    "12m_pm5": {
+      "windows": 44,
+      "bull_only": 41,
+      "bear_only": 2,
+      "both": 0,
+      "neither": 1,
+      "decisive_share": 0.977,
+      "bull_share_of_decisive": 0.953
+    },
+    "12m_pm10": {
+      "windows": 44,
+      "bull_only": 41,
+      "bear_only": 1,
+      "both": 0,
+      "neither": 2,
+      "decisive_share": 0.955,
+      "bull_share_of_decisive": 0.976
+    },
+    "12m_pm15": {
+      "windows": 44,
+      "bull_only": 40,
+      "bear_only": 0,
+      "both": 0,
+      "neither": 4,
+      "decisive_share": 0.909,
+      "bull_share_of_decisive": 1.0
+    },
+    "12m_overlap5": {
+      "windows": 44,
+      "bull_only": 41,
+      "bear_only": 2,
+      "both": 1,
+      "neither": 0,
+      "decisive_share": 0.977,
+      "bull_share_of_decisive": 0.953
+    }
+  },
+  "criterion": "part decisive >= 0.5 a +-10 % sur 3 mois",
+  "criterion_value": 0.625,
+  "criterion_holds": true
+}

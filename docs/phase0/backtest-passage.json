@@ -1,0 +1,271 @@
+{
+ "measured_at": "2026-11-15T18:56:01Z",
+ "inputs": {
+  "closes": {
+   "router": "YFinanceService.get_history(symbol, 'max', '1d')",
+   "adjustment": "auto_adjust (dividendes reinvestis)",
+   "funds": {
+    "XLB": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLE": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLF": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLI": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLK": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLP": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLU": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLV": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    },
+    "XLY": {
+     "first_session": "1998-12-22",
+     "last_session": "2026-11-13",
+     "sessions": 7017,
+     "rows_without_close": 0
+    }
+   }
+  },
+  "cash": {
+   "series": "DGS3MO",
+   "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO",
+   "source_sha256": "89bb7be934f8149c3910ac1ecff58122724e1c2f37239469719461f31ef83a70",
+   "observations": 11299,
+   "first_observation": "1981-09-01",
+   "last_observation": "2026-11-12"
+  },
+  "signal": {
+   "measured_at": "2026-11-15T18:55:29Z",
+   "series": "NFCI",
+   "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+   "source_sha256": "e117166068b36141cf624cf4ae1d3982b03fa54e460c39eedbc974b4de64006b",
+   "observations": 2914,
+   "first_observation": "1971-01-08",
+   "last_observation": "2026-11-06",
+   "publication_lag_days": 6,
+   "publication_source": "docs/sources/chicagofed-nfci-calendrier-2026-11-15.md",
+   "decisions": 1459,
+   "stressed": 127,
+   "calm": 1332,
+   "null": 0,
+   "workers": 8,
+   "elapsed_seconds": 326.0
+  }
+ },
+ "engine_seconds": 4.6,
+ "returns_sha256": "50dc39d4988a4df710301dfd7e9b1938c7a52fe8ca51bbf8aedf707d86d145c4",
+ "evaluated_sessions": 6758,
+ "symbols": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "sessions_common": 7017,
+ "sessions_dropped": 0,
+ "first_session": "1998-12-22",
+ "evaluation_start": "2000-01-03",
+ "last_session": "2026-11-13",
+ "observations": 6758,
+ "benchmark": "equal/none/none",
+ "members": [
+  "equal/none/none",
+  "equal/none/stress_cash",
+  "equal/line_20/none",
+  "equal/line_20/stress_cash",
+  "inverse_vol/none/none",
+  "inverse_vol/none/stress_cash",
+  "inverse_vol/line_20/none",
+  "inverse_vol/line_20/stress_cash"
+ ],
+ "duplicates": {
+  "equal/none/none": [
+   "equal/none/none",
+   "equal/line_20/none"
+  ],
+  "equal/none/stress_cash": [
+   "equal/none/stress_cash",
+   "equal/line_20/stress_cash"
+  ],
+  "inverse_vol/none/none": [
+   "inverse_vol/none/none",
+   "inverse_vol/line_20/none"
+  ],
+  "inverse_vol/none/stress_cash": [
+   "inverse_vol/none/stress_cash",
+   "inverse_vol/line_20/stress_cash"
+  ]
+ },
+ "candidates_distinct": [
+  "equal/none/stress_cash",
+  "inverse_vol/none/none",
+  "inverse_vol/none/stress_cash"
+ ],
+ "signal_missing_dates": 0,
+ "strategies": {
+  "equal/none/none": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.0,
+   "turnover_annual": 0.153426,
+   "observations": 6758,
+   "annualized_return": 0.08968288,
+   "annualized_volatility": 0.18061211
+  },
+  "equal/none/stress_cash": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.090855,
+   "turnover_annual": 0.284373,
+   "observations": 6758,
+   "annualized_return": 0.09005838,
+   "annualized_volatility": 0.15240709,
+   "active": {
+    "tracking_error": 0.09693985,
+    "information_ratio": -0.044929
+   }
+  },
+  "equal/line_20/none": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.0,
+   "turnover_annual": 0.153426,
+   "observations": 6758,
+   "annualized_return": 0.08968288,
+   "annualized_volatility": 0.18061211,
+   "active": {
+    "tracking_error": 0.0,
+    "information_ratio": null
+   }
+  },
+  "equal/line_20/stress_cash": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.090855,
+   "turnover_annual": 0.284373,
+   "observations": 6758,
+   "annualized_return": 0.09005838,
+   "annualized_volatility": 0.15240709,
+   "active": {
+    "tracking_error": 0.09693985,
+    "information_ratio": -0.044929
+   }
+  },
+  "inverse_vol/none/none": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.0,
+   "turnover_annual": 0.171461,
+   "observations": 6758,
+   "annualized_return": 0.08867675,
+   "annualized_volatility": 0.17035773,
+   "active": {
+    "tracking_error": 0.01786466,
+    "information_ratio": -0.152851
+   }
+  },
+  "inverse_vol/none/stress_cash": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.090855,
+   "turnover_annual": 0.299921,
+   "observations": 6758,
+   "annualized_return": 0.08793202,
+   "annualized_volatility": 0.14593467,
+   "active": {
+    "tracking_error": 0.09788213,
+    "information_ratio": -0.07435
+   }
+  },
+  "inverse_vol/line_20/none": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.0,
+   "turnover_annual": 0.171461,
+   "observations": 6758,
+   "annualized_return": 0.08867675,
+   "annualized_volatility": 0.17035773,
+   "active": {
+    "tracking_error": 0.01786466,
+    "information_ratio": -0.152851
+   }
+  },
+  "inverse_vol/line_20/stress_cash": {
+   "rebalances": 323,
+   "cap_binding_rebalances": 0,
+   "stressed_share": 0.090855,
+   "turnover_annual": 0.299921,
+   "observations": 6758,
+   "annualized_return": 0.08793202,
+   "annualized_volatility": 0.14593467,
+   "active": {
+    "tracking_error": 0.09788213,
+    "information_ratio": -0.07435
+   }
+  }
+ },
+ "spa": {
+  "test": "hansen_spa",
+  "bootstrap": "stationary",
+  "block_size": 82,
+  "reps": 1000,
+  "seed": 20261115,
+  "alpha": 0.05,
+  "pvalue_type": "consistent",
+  "pvalues": {
+   "lower": 0.666,
+   "consistent": 0.896,
+   "upper": 0.896
+  },
+  "observations": 6758,
+  "k": 3,
+  "candidates_tested": [
+   "equal/none/stress_cash",
+   "inverse_vol/none/none",
+   "inverse_vol/none/stress_cash"
+  ],
+  "rejected": false,
+  "conclusion": "not_demonstrated",
+  "min_detectable_ir_80_single_candidate": 0.480148
+ }
+}

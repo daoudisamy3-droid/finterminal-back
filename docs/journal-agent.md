@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 19:20 UTC — pilote local : 6b-2, le passage unique du backtest
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 18:45 ; `#237`
+  fusionnée, aucune PR ni ticket ouvert.
+- **Délai de `NFCI` cité** (`docs/sources/chicagofed-nfci-calendrier-2026-11-15.md`) :
+  mercredi 8:30 ET, jeudi après un férié → 6 jours. 1 459 vendredis rejoués en
+  **326 s** sur 8 processus (et non 38 min), signal figé.
+- **Livré en `#238`** : **non démontré**, p `consistent` 0,896 sur 6 758 séances,
+  K = 3 (le plafond ne mord jamais, même en 1/σ), trois IR négatifs. Ni route ni
+  outil : le lot 6b se clôt.
+- **Obstacle** : pas de `FRED_API_KEY` sur le poste → `fredgraph.csv`, recoupé au
+  MCP sur 2 000 points (écart 0) ; `macro_regime_stress` toujours `no_rows`.
+- Suite : 10c, Phase 0 de l'inflation et de la liquidité.
+
 ## 2026-11-15 18:45 UTC — pilote local : 6b-1, le moteur pur du backtest
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;

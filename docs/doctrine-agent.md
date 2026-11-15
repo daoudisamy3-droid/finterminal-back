@@ -218,6 +218,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   poste est en cp1252 : `sys.stdout.write("… → …")` lève
   `UnicodeEncodeError` **après** que le fichier a été écrit, donc un succès se
   lit comme un échec. Le contenu des fichiers reste en UTF-8, lui.
+- **Le pilote local n'a pas `FRED_API_KEY`** (ni `.env`, qu'il ne lit pas) —
+  mesuré le 2026-11-15 au lot 6b-2 : `FredClient` y est inutilisable. L'export
+  public `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<SÉRIE>` sert la
+  même base sans clé, mais **pas à `urllib`** (poignée de main pendante, délai
+  dépassé à 60 s) : le lire par `curl_cffi` (`impersonate="chrome124"`), déjà
+  dans le venv. Recouper au MCP `macro_us_series` avant de s'y fier (`NFCI` :
+  2 000 points identiques, écart 0). ALFRED (millésimes) exige la clé.
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

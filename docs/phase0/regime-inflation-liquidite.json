@@ -1,0 +1,500 @@
+{
+ "measured_at": "2026-11-15T19:10:36Z",
+ "protocol_commit": "e43640b",
+ "min_episodes": 10,
+ "provenance": {
+  "CPIAUCSL": {
+   "sha256": "c9be2d4909ffd28d91f07df5d113151b0fe7ba602144ee6fd453d3bc8426efde",
+   "first": "1947-01-01",
+   "last": "2026-10-01",
+   "n": 957
+  },
+  "CPILFESL": {
+   "sha256": "b9f2504703e841cc721242ffab7c638f2e26a97baec9783502c8b606e352f58c",
+   "first": "1957-01-01",
+   "last": "2026-10-01",
+   "n": 837
+  },
+  "PCEPI": {
+   "sha256": "beca75e07e79a0c3293dd068703c966f5fe1adb181d0989fad36877e012f11a2",
+   "first": "1959-01-01",
+   "last": "2026-09-01",
+   "n": 813
+  },
+  "T5YIE": {
+   "sha256": "2d539fb00efa7cc510d11ecf7aa1a1e4455b2e5c8e65a9fecad42daaec52369f",
+   "first": "2003-01-02",
+   "last": "2026-11-13",
+   "n": 5971
+  },
+  "T10YIE": {
+   "sha256": "e16ac7c90d611868c16c8fce29f7085e81a9a85fe44f468a127e38577b5c754f",
+   "first": "2003-01-02",
+   "last": "2026-11-13",
+   "n": 5971
+  },
+  "T5YIFR": {
+   "sha256": "93c899af1a424454d1d0d2b1671be1dfa3110fb02989d2380f1f59c61a9d113f",
+   "first": "2003-01-02",
+   "last": "2026-11-13",
+   "n": 5971
+  },
+  "WALCL": {
+   "sha256": "9c9ae53f712d5e2f7ec4aa10d30450630e44b4440f307176756d64ffffac7b55",
+   "first": "2002-12-18",
+   "last": "2026-11-11",
+   "n": 1248
+  },
+  "WDTGAL": {
+   "sha256": "6ca89135d093ca30b3b9db1fe787a4e0f65e14493cf6d34490535f6478f13dc7",
+   "first": "2002-12-18",
+   "last": "2026-11-11",
+   "n": 1248
+  },
+  "RRPONTSYD": {
+   "sha256": "7f41f31a0eaf7054d7a79b8985449524c34d72d7b60eb1d501894f9489395f6a",
+   "first": "2003-02-07",
+   "last": "2026-11-13",
+   "n": 3367
+  },
+  "NET_LIQUIDITY": {
+   "skipped_wednesdays": 11
+  },
+  "WRESBAL": {
+   "sha256": "dec5e87724f6a9df75d328825b3c768e11962bec818f97bdbb350297dbc31f4b",
+   "first": "2002-12-18",
+   "last": "2026-11-11",
+   "n": 1248
+  },
+  "M2SL": {
+   "sha256": "626dcc3e6eb180613a0e7ac648de289c10fa2a73a42f674e98296a58430d5a84",
+   "first": "1959-01-01",
+   "last": "2026-09-01",
+   "n": 813
+  }
+ },
+ "depth": {
+  "CPI": {
+   "axis": "inflation",
+   "fred_id": "CPIAUCSL",
+   "frequency": "monthly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "1947-01-01",
+   "raw_n": 957,
+   "first": "1948-01-01",
+   "last": "2026-09-01",
+   "n": 944,
+   "years": 78.67
+  },
+  "CORE_CPI": {
+   "axis": "inflation",
+   "fred_id": "CPILFESL",
+   "frequency": "monthly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "1957-01-01",
+   "raw_n": 837,
+   "first": "1958-01-01",
+   "last": "2026-09-01",
+   "n": 824,
+   "years": 68.67
+  },
+  "PCE": {
+   "axis": "inflation",
+   "fred_id": "PCEPI",
+   "frequency": "monthly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "1959-01-01",
+   "raw_n": 813,
+   "first": "1960-01-01",
+   "last": "2026-09-01",
+   "n": 801,
+   "years": 66.67
+  },
+  "BREAKEVEN_5Y": {
+   "axis": "inflation",
+   "fred_id": "T5YIE",
+   "frequency": "daily",
+   "rate_like": true,
+   "quantity": "level",
+   "raw_first": "2003-01-02",
+   "raw_n": 5971,
+   "first": "2003-01-02",
+   "last": "2026-11-13",
+   "n": 5971,
+   "years": 23.86
+  },
+  "BREAKEVEN_10Y": {
+   "axis": "inflation",
+   "fred_id": "T10YIE",
+   "frequency": "daily",
+   "rate_like": true,
+   "quantity": "level",
+   "raw_first": "2003-01-02",
+   "raw_n": 5971,
+   "first": "2003-01-02",
+   "last": "2026-11-13",
+   "n": 5971,
+   "years": 23.86
+  },
+  "FORWARD_INFLATION_5Y5Y": {
+   "axis": "inflation",
+   "fred_id": "T5YIFR",
+   "frequency": "daily",
+   "rate_like": true,
+   "quantity": "level",
+   "raw_first": "2003-01-02",
+   "raw_n": 5971,
+   "first": "2003-01-02",
+   "last": "2026-11-13",
+   "n": 5971,
+   "years": 23.86
+  },
+  "NET_LIQUIDITY": {
+   "axis": "liquidity",
+   "fred_id": "WALCL-WDTGAL-RRPONTSYD",
+   "frequency": "weekly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "2014-01-08",
+   "raw_n": 661,
+   "first": "2015-01-07",
+   "last": "2026-11-04",
+   "n": 600,
+   "years": 11.82
+  },
+  "FED_BALANCE_SHEET": {
+   "axis": "liquidity",
+   "fred_id": "WALCL",
+   "frequency": "weekly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "2002-12-18",
+   "raw_n": 1248,
+   "first": "2003-12-17",
+   "last": "2026-11-11",
+   "n": 1196,
+   "years": 22.9
+  },
+  "RESERVES": {
+   "axis": "liquidity",
+   "fred_id": "WRESBAL",
+   "frequency": "weekly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "2002-12-18",
+   "raw_n": 1248,
+   "first": "2003-12-17",
+   "last": "2026-11-11",
+   "n": 1196,
+   "years": 22.9
+  },
+  "M2": {
+   "axis": "liquidity",
+   "fred_id": "M2SL",
+   "frequency": "monthly",
+   "rate_like": false,
+   "quantity": "annual_change_pct",
+   "raw_first": "1959-01-01",
+   "raw_n": 813,
+   "first": "1960-01-01",
+   "last": "2026-09-01",
+   "n": 801,
+   "years": 66.67
+  }
+ },
+ "common_window_start": {
+  "inflation": "2003-01-02",
+  "liquidity": "2015-01-07"
+ },
+ "episodes": {
+  "CPI": {
+   "H": {
+    "n": 944,
+    "median": 2.8679,
+    "episodes": 28
+   },
+   "C": {
+    "n": 283,
+    "median": 2.3413,
+    "episodes": 13
+   }
+  },
+  "CORE_CPI": {
+   "H": {
+    "n": 824,
+    "median": 2.7741,
+    "episodes": 10
+   },
+   "C": {
+    "n": 283,
+    "median": 2.1264,
+    "episodes": 10
+   }
+  },
+  "PCE": {
+   "H": {
+    "n": 801,
+    "median": 2.5909,
+    "episodes": 21
+   },
+   "C": {
+    "n": 284,
+    "median": 2.129,
+    "episodes": 11
+   }
+  },
+  "BREAKEVEN_5Y": {
+   "H": {
+    "n": 5971,
+    "median": 2.02,
+    "episodes": 48
+   },
+   "C": {
+    "n": 5971,
+    "median": 2.02,
+    "episodes": 48
+   }
+  },
+  "BREAKEVEN_10Y": {
+   "H": {
+    "n": 5971,
+    "median": 2.23,
+    "episodes": 58
+   },
+   "C": {
+    "n": 5971,
+    "median": 2.23,
+    "episodes": 58
+   }
+  },
+  "FORWARD_INFLATION_5Y5Y": {
+   "H": {
+    "n": 5971,
+    "median": 2.28,
+    "episodes": 101
+   },
+   "C": {
+    "n": 5971,
+    "median": 2.28,
+    "episodes": 101
+   }
+  },
+  "NET_LIQUIDITY": {
+   "H": {
+    "n": 600,
+    "median": -0.8528,
+    "episodes": 20
+   },
+   "C": {
+    "n": 600,
+    "median": -0.8528,
+    "episodes": 20
+   }
+  },
+  "FED_BALANCE_SHEET": {
+   "H": {
+    "n": 1196,
+    "median": 3.5137,
+    "episodes": 27
+   },
+   "C": {
+    "n": 619,
+    "median": -0.4147,
+    "episodes": 10
+   }
+  },
+  "RESERVES": {
+   "H": {
+    "n": 1196,
+    "median": 0.1763,
+    "episodes": 66
+   },
+   "C": {
+    "n": 619,
+    "median": -4.0677,
+    "episodes": 14
+   }
+  },
+  "M2": {
+   "H": {
+    "n": 801,
+    "median": 6.5677,
+    "episodes": 19
+   },
+   "C": {
+    "n": 140,
+    "median": 5.2979,
+    "episodes": 2
+   }
+  }
+ },
+ "decision": {
+  "inflation": {
+   "base": "C",
+   "min_episodes_on_C": 10,
+   "shared_base": true,
+   "few_episodes": []
+  },
+  "liquidity": {
+   "base": "H",
+   "min_episodes_on_C": 2,
+   "shared_base": false,
+   "few_episodes": []
+  }
+ },
+ "positions": {
+  "CPI": {
+   "date": "2026-09-01",
+   "value": 3.7173,
+   "H": {
+    "percentile": 66.95,
+    "n": 944,
+    "first_date": "1948-01-01"
+   },
+   "C": {
+    "percentile": 82.33,
+    "n": 283,
+    "first_date": "2003-02-01"
+   },
+   "retained_base": "C"
+  },
+  "CORE_CPI": {
+   "date": "2026-09-01",
+   "value": 2.5658,
+   "H": {
+    "percentile": 45.39,
+    "n": 824,
+    "first_date": "1958-01-01"
+   },
+   "C": {
+    "percentile": 75.97,
+    "n": 283,
+    "first_date": "2003-02-01"
+   },
+   "retained_base": "C"
+  },
+  "PCE": {
+   "date": "2026-09-01",
+   "value": 3.6489,
+   "H": {
+    "percentile": 67.92,
+    "n": 801,
+    "first_date": "1960-01-01"
+   },
+   "C": {
+    "percentile": 89.08,
+    "n": 284,
+    "first_date": "2003-02-01"
+   },
+   "retained_base": "C"
+  },
+  "BREAKEVEN_5Y": {
+   "date": "2026-11-13",
+   "value": 2.3,
+   "H": {
+    "percentile": 69.54,
+    "n": 5971,
+    "first_date": "2003-01-02"
+   },
+   "C": {
+    "percentile": 69.54,
+    "n": 5971,
+    "first_date": "2003-01-02"
+   },
+   "retained_base": "C"
+  },
+  "BREAKEVEN_10Y": {
+   "date": "2026-11-13",
+   "value": 2.24,
+   "H": {
+    "percentile": 52.35,
+    "n": 5971,
+    "first_date": "2003-01-02"
+   },
+   "C": {
+    "percentile": 52.35,
+    "n": 5971,
+    "first_date": "2003-01-02"
+   },
+   "retained_base": "C"
+  },
+  "FORWARD_INFLATION_5Y5Y": {
+   "date": "2026-11-13",
+   "value": 2.18,
+   "H": {
+    "percentile": 34.7,
+    "n": 5971,
+    "first_date": "2003-01-02"
+   },
+   "C": {
+    "percentile": 34.7,
+    "n": 5971,
+    "first_date": "2003-01-02"
+   },
+   "retained_base": "C"
+  },
+  "NET_LIQUIDITY": {
+   "date": "2026-11-04",
+   "value": 3.4617,
+   "H": {
+    "percentile": 74.33,
+    "n": 600,
+    "first_date": "2015-01-07"
+   },
+   "C": {
+    "percentile": 74.33,
+    "n": 600,
+    "first_date": "2015-01-07"
+   },
+   "retained_base": "H"
+  },
+  "FED_BALANCE_SHEET": {
+   "date": "2026-11-11",
+   "value": 2.7111,
+   "H": {
+    "percentile": 43.9,
+    "n": 1196,
+    "first_date": "2003-12-17"
+   },
+   "C": {
+    "percentile": 72.7,
+    "n": 619,
+    "first_date": "2015-01-07"
+   },
+   "retained_base": "H"
+  },
+  "RESERVES": {
+   "date": "2026-11-11",
+   "value": 3.6978,
+   "H": {
+    "percentile": 55.85,
+    "n": 1196,
+    "first_date": "2003-12-17"
+   },
+   "C": {
+    "percentile": 71.89,
+    "n": 619,
+    "first_date": "2015-01-07"
+   },
+   "retained_base": "H"
+  },
+  "M2": {
+   "date": "2026-09-01",
+   "value": 5.7099,
+   "H": {
+    "percentile": 36.95,
+    "n": 801,
+    "first_date": "1960-01-01"
+   },
+   "C": {
+    "percentile": 61.43,
+    "n": 140,
+    "first_date": "2015-02-01"
+   },
+   "retained_base": "H"
+  }
+ }
+}

@@ -755,6 +755,48 @@ def test_a_MISSED_run_is_named_false_when_the_log_covered_that_hour():
     assert schedule["last_run"] is not None
 
 
+def test_a_RARE_job_keeps_its_last_run_behind_hundreds_of_lines_of_others():
+    """Dette D11 (`docs/phase0/watchdog-temoin.md` §10). La lecture repliait les
+    200 dernières lignes de la table, tous jeux confondus : un cron trimestriel
+    dont la ligne en était sortie était servi `last_run: null`, lu comme « aucune
+    exécution », donc `false` et `PASSAGE MANQUÉ` sur un cron qui avait tourné.
+    À ~23 lignes par semaine, la ligne d'`universe` du 2026-10-11 en sortait vers
+    la mi-décembre 2026. Ici, 250 lignes d'un jeu quotidien la recouvrent."""
+    now = datetime.now(UTC)
+    universe_run = now - timedelta(days=60)
+    rows = [
+        {
+            **_run_row(universe_run),
+            "job": "universe",
+            "dataset": "universe",
+            "reason": "trimestriel",
+        }
+    ]
+    rows += [_run_row(now - timedelta(hours=h)) for h in range(250)]
+    payload = _freshness_with_runs(rows)
+    last = payload["universe"]["schedule"]["last_run"]
+    assert last is not None
+    assert last["job"] == "universe"
+    assert last["reason"] == "trimestriel"
+    assert last["started_at"].startswith(universe_run.isoformat()[:19])
+    # Le jeu bavard garde sa plus récente, pas une des 250.
+    recent = payload["discovery_metrics_market"]["schedule"]["last_run"]
+    assert recent["started_at"].startswith(now.isoformat()[:19])
+
+
+def test_two_runs_at_the_SAME_instant_serve_ONE_last_run_the_latest_written():
+    """La lecture par jeu joint sur `max(started_at)` : deux lignes du même jeu
+    au même instant (un passage forcé collé au cron) rendraient deux candidats.
+    On en sert un, le dernier écrit (l'`id` le plus haut), et pas au hasard de
+    l'ordre que la base rend pour deux clés de tri égales."""
+    now = datetime.now(UTC)
+    payload = _freshness_with_runs(
+        [_run_row(now, outcome="ok"), _run_row(now, outcome="failed")]
+    )
+    last = payload["discovery_metrics_market"]["schedule"]["last_run"]
+    assert last["outcome"] == "failed"
+
+
 # --- D4-a : la date de déclaration, troisième entrée de la règle -----------
 # Mesures : `docs/phase0/watchdog-temoin.md`. Le 2026-11-11, `/health` servait
 # `macro_regime_stress` en `false` pour un passage attendu le 2026-11-06,

@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 23:20 UTC — créneau de minuit : #253 fusionnée, puis D11
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 23:02:39 ;
+  `#253` (D4-b, pilote) ouverte, CI en cours ; aucun ticket ouvert.
+- **Fusionné `#253`** sur CI verte, à 23:08 UTC : aucun cron avant lundi
+  21:30 UTC (lu dans `/health`).
+- **Livré en `#255`** : D11, `_last_scheduler_runs` lit la ligne de
+  `max(started_at)` de chaque jeu au lieu des 200 dernières lignes. Le test
+  d'`universe` derrière 250 lignes est rouge sur l'ancien code ; 4 501 verts.
+- **Croisé** : le pilote a ouvert `#254` (file du front) pendant le réveil.
+- Suite : plus de ligne back `PRÊT` ; les `F…` dépendent de `#254`.
+
 ## 2026-11-16 00:10 UTC — pilote local : D4-b, le témoin par jeu
 
 - **Entrée** : pas de `PAUSE` ; aucune PR ouverte ; `#249` fermé (option A,

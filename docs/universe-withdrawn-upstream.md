@@ -533,3 +533,24 @@ réel de 100 le surveillant imprime `universe | ok | âge 99 j < seuil 100 j` ;
 au seuil abaissé à 90, il imprime `universe | ARRIÉRÉ AMONT | 3048 ligne(s)
 au-delà du seuil, toutes retirées de l'amont | la plus vieille ligne encore
 publiée a 34 j < seuil 90 j`.
+
+## 9 bis. L'arbitrage de périmètre : on garde les lignes (2026-11-15)
+
+Posé par le ticket `#203`, tranché par délégation de Daoudi le 2026-11-15
+(« je te laisse arbitrer et prendre la meilleure des décisions ») : **option A,
+les 4 225 lignes que l'amont ne publie plus restent servies, rien ne change
+dans le code.**
+
+- **B (cesser de les servir) n'est pas refusée, elle est prématurée.** Une
+  absence en amont n'est pas une disparition : `BTS`, `OEM` et `OQX` ont été
+  silencieuses 126 jours puis sont revenues le 2026-10-06 (§3). Ce qui
+  autoriserait B est une mesure que le dépôt n'a pas encore : depuis combien
+  d'**ingestions** chaque ligne manque, lisible par `upstream_confirmed_at`
+  (en production depuis le 2026-10-11). Un filtre à la lecture resterait
+  réversible en une ligne le jour où elle tranchera.
+- **C (supprimer en base) est refusée** : irréversible, et la mesure dit que
+  ce serait prématuré.
+- **Le prix assumé** : `/health` sert `stale: true` sur `universe` tant que ces
+  lignes portent le `min` (§4.1), et le surveillant le classe `ARRIÉRÉ AMONT`
+  en code 0 (§9). Rien n'est masqué : `withdrawn_slices` compte ces lignes dans
+  le payload.

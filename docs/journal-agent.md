@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 17:40 UTC — pilote local : les quatre arbitrages délégués
+
+- **Entrée** : pas de `PAUSE` ; verrou refusé en mode pilote (le pilote le
+  tient). `#234` en CI. **Daoudi a répondu aux quatre tickets** : « arbitre ».
+- **Appliqué l'option par défaut de chaque ticket**, tickets commentés et fermés :
+  `#189` → 6b PRÊT (variantes des lots 9 et 10a, univers fixé d'avance, et il
+  n'attend plus le lot 10) ; `#204` → 10c PRÊT (percentile, aucun seuil) ;
+  `#209` → 8c-2 clos, le frais observé reste servi ; `#203` → D1 close, les
+  4 225 lignes restent (§9 bis).
+- **Aucun code.** Suite : 6b, Phase 0 — la famille écrite avant tout résultat.
+
 ## 2026-11-15 17:15 UTC — pilote local : 11c-3c-1a, le nul dans le classement
 
 - **Entrée** : pas de `PAUSE` ; verrou non posé — la commande a été refusée en

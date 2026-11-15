@@ -739,7 +739,20 @@ surveillant n'existe pas et la régression est infinie. Le seul garde-fou réel 
 qu'il porte le même cron, la même journalisation et le même écran que les quatre
 autres services : son silence se lit au même endroit que le leur.
 
-## 9 bis. Les motifs de surveillance — POSITIFS, et le premier essai ne marchait pas
+## 9 bis. Les motifs de surveillance — POSÉS, RELUS, et pourtant SANS EFFET
+
+> **Avertissement, 2026-11-15 : la dette D8 est toujours OUVERTE.** Les deux
+> configurations décrites ci-dessous ont été posées sur les onze crons, écrites
+> puis **relues** par l'API, et toutes deux mesurées **sans effet** — un commit
+> ne touchant aucun chemin surveillé a redéployé les onze à chaque fois
+> (`#229` à 14:07:14, `#230` à 14:18:05). Railway ne les honore pas sur ces
+> services. Hypothèse **non vérifiée** : le champ lu par la plateforme n'est pas
+> celui que `serviceInstanceUpdate` écrit. **Prochain pas** : poser les Watch
+> Paths à la main depuis l'écran Railway d'UN seul service, puis relire
+> `watchPatterns` par l'API — si la valeur diffère ou arrive ailleurs, on saura
+> quoi écrire. En attendant, **la règle de fenêtre est la seule protection
+> réelle**. Le reste de cette section décrit ce qui a été posé et pourquoi, pour
+> que la prochaine tentative ne reprenne pas les deux formes déjà écartées.
 
 Posés le 2026-11-15 pour fermer la dette **D8** : chaque commit sur `main`
 redéployait les **onze** services cron, et un redéploiement commencé avant une

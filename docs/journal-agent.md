@@ -5,7 +5,9 @@
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
   `#241` fusionnée, aucune PR ni ticket ouvert.
 - **Livré en `#242`** : `GET /macro/us/regime/inflation-liquidity` et l'outil
-  `macro_regime_inflation_liquidity`, 94 outils, huit compteurs relevés.
+  `macro_regime_inflation_liquidity`, 94 outils, neuf compteurs relevés —
+  le neuvième (`test_portfolio_stress.py`) après une CI rouge ; doctrine
+  corrigée (« huit dans sept » était faux, la liste avait été coupée).
 - **Douze lectures du §3.1 et elles seules**, épinglées par un test ; série
   muette en `null` nommé dans `series_not_read`.
 - **Vérifié sur les vraies séries** à travers le vrai `FredClient` : 10/10

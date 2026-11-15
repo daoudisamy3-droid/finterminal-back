@@ -110,8 +110,9 @@ chercher.
    tranché, jamais une paraphrase du code.
 4. `pytest -m "not network"` avec **`python3.13`**. Ne jamais exporter
    `FINTERMINAL_API_KEY` pendant les tests.
-5. Un outil MCP ajouté : le compteur est épinglé par **huit assertions dans sept
+5. Un outil MCP ajouté : le compteur est épinglé par **neuf assertions dans huit
    fichiers**, que `grep -rln --include=*.py "list_tools()" tests/` trouve
+   (la liste entière, jamais coupée)
    (plus la liste de famille de `test_fund_book.py` pour un outil `fund_*`).
 6. **Vérifier son propre résultat**, pas seulement ses tests. Le défaut le plus
    coûteux du dépôt n'a cassé aucun test. Chercher ce qui serait faux sans être

@@ -1,5 +1,58 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 14:10 UTC — session LOCALE : la pile de six fusionnée, `cron-regime` posé, D3, D6, D8 et D10 fermées
+
+- **Entrée** : six PR vertes et `clean` empilées (`#222` → `#227`), que le
+  garde-fou de la routine cloud avait refusé de fusionner cinq nuits de suite.
+  `main` à `be36271`, verrou libre, dimanche — aucune minute de cron avant 22:00.
+- **Fusionné dans l'ordre**, et la leçon est le coût : **chaque squash cassait la
+  base de la suivante** (`CONFLICTING/DIRTY` dès `#222` fusionnée). Chaque
+  branche a donc été **reconstruite sur `main` par cherry-pick de ses seuls
+  commits**, poussée en force, et sa CI relancée avant la fusion — six CI de
+  7 minutes. `main` à `f73a014`, **93 outils MCP**, **0 PR ouverte**.
+- **`cron-regime` POSÉ** : commande `--job macro_regime_stress`, cron
+  `0 5 * * 5`, `DATABASE_URL` et `FRED_API_KEY` **en référence** (aucun secret
+  manipulé), source connectée **après** la commande comme §c quater l'exige.
+  **Il n'a pas tourné** : un service cron ne s'exécute qu'à son horaire, et le
+  paragraphe qui promettait « la première ligne apparaît tout de suite » décrit
+  un service créé **avant** que son cron ne soit posé. Premier passage réel :
+  vendredi 2026-11-20 05:00 UTC. Un créneau forcé à 13:09 a été manqué parce
+  qu'un redéploiement de fusion était en cours — **D8 observée une seconde
+  fois**, et l'horaire hebdomadaire a été remis aussitôt.
+- **D8 fermée à la racine** : `watchPatterns: ["**", "!docs/**", "!**/*.md"]` sur
+  les **onze** crons. Vérifié AVANT de poser les motifs qu'aucun code exécuté par
+  un cron ne **lit** un fichier de `docs/` — les occurrences sont des citations
+  dans des payloads, jamais un `open()`. Preuve dans les deux sens : `#228`
+  (du code) a redéployé les onze à **13:55:24** ; ce commit-ci, qui ne touche que
+  `docs/`, n'en redéploie **aucun**.
+- **D6 fermée** : `measure/universe-isin` supprimée. SHA **`cdcb633`** conservé
+  ici pour récupération. Vérifié avant : 23 005 lignes **derrière** `main`.
+- **D3 fermée sans écrire une ligne** : `eu_fsf` répond à nouveau — `written`,
+  liste du 2026-10-23, instantané du 2026-11-14, lu sur le payload **servi**.
+  C'était une panne de source, pas un défaut.
+- **D10 trouvée et fermée (`#228`)** : le passage `exclusions` du 2026-11-14
+  sortait en 1 pour un **403** de l'OHCHR, c'est-à-dire pour l'état que la
+  décision du lot appelle normal. `refused` sort désormais en 1, `unreachable`
+  en 0 avec un WARNING tant que la liste **servie** reste sous les 10 jours.
+- **Trois hypothèses tuées sur le 403**, pour qu'on ne les reprenne pas : ni URL
+  morte (PDF A/HRC/63/20 récupéré **entier**, 550 Ko, depuis un autre réseau), ni
+  `User-Agent` manquant (envoyé depuis l'origine, il nomme le projet), ni second
+  hôte officiel disponible. Le refus porte sur le **réseau de sortie**.
+- **Corrigé de ma propre liste** : j'avais annoncé un `refresh_universe` pour
+  sortir `universe` du périmé. **Faux** — la dernière ingestion a écrit 86 081
+  lignes le 2026-11-08 et les 2 785 lignes périmées sont **toutes retirées de
+  l'amont**. Il n'y a rien à rafraîchir, seulement un périmètre à trancher (D1,
+  ticket `#203`).
+- **Non contourné, et c'est délibéré** : `spglobal.com` répond 403 à chaque
+  chemin essayé, y compris aux outils de lecture web. C'est un contrôle d'accès,
+  pas un filtre anti-robot incident comme celui de l'ONU : le PDF S&P reste à
+  enregistrer **par Daoudi depuis son navigateur**.
+- **Suivant** : à Daoudi seul — `#189`, `#203`, `#204`, `#209`, le PDF S&P, la
+  version MSCI en vigueur, et l'arbitrage §9 bis sur l'OHCHR (le 2026-11-18 sa
+  liste passe les 10 jours et `cron-exclusions` redevient rouge, à juste titre).
+  Reste ouvert côté routine : **D4-b** (témoin de journalisation global, latent,
+  zéro verdict changé sur neuf jeux) et **D5**. Prochain réveil : 23:00 UTC.
+
 ## 2026-11-12 04:05 UTC — lot 11c-3d-0 : quel tirage pour inverser les rôles ?
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; `#222` → `#226` vertes et `clean` ;

@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 21:50 UTC — pilote local : 11d-1, le dossier des risques
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 21:25:47 ;
+  `#245` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#246`** : table `committee_risk` (ajout seul,
+  `UNIQUE(symbol, label_key)`), module pur `committee_risks`, `record_risk`.
+- **Vérifié** : la clé rejoue la Phase 0 par le module de l'application
+  (48/48, 0 paire fusionnée) ; l'unicité tient sur une base, pas seulement
+  dans le script. Payload de `fund_committee_ranking` (`#244`) au MCP :
+  `source: committee_verdict`, `too_few_agents` — conforme.
+- Suite : 11d-2, la liaison porte l'étiquette et sa clé (§11d-1).
+
 ## 2026-11-15 21:15 UTC — pilote local : 11d-0, la liste figée des risques
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;

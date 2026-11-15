@@ -263,3 +263,33 @@ mesure (`cd6a0fc`).
 Ne fait pas : aucune table, aucun `ALTER`, aucun job. L'ajustement bloque la
 boucle de l'application le temps du calcul (2,3 s à 500 agents) ; le registre
 compte aujourd'hui zéro tirage figé.
+
+## 11d-1 — le dossier des risques
+
+Phase 0 : `docs/phase0/comite-risques.md` (2026-11-15), §5.
+
+1. **Table `committee_risk`** en ajout seul, horloge de la base, créée par
+   `create_all` (aucun `ALTER`) : étiquette saisie (espaces de bord retirés),
+   sa clé `label_key` et le nom du comparateur côte à côte.
+   **`UNIQUE(symbol, label_key)`** : une retape n'entre pas deux fois au
+   dossier du titre, et c'est le schéma qui le tient (vérifié sur une base).
+2. **Module pur `app/services/committee_risks.py`** : `label_key`
+   (`nfkc_casefold_espaces`), `validate_risk`, `frozen_risks` (lignes du titre
+   STRICTEMENT antérieures au `drawn_at`, `[]` sur un dossier vide, horloges
+   naïve et datée refusées plutôt que comparées), `check_new_risk` (refuse une
+   clé déjà dans la liste figée et nomme la ligne ; refuse une ligne écrite par
+   un autre comparateur plutôt que de la comparer).
+3. **La clé rejoue la Phase 0 à travers le module de l'application** : 48
+   retapes sur 48, 0 paire minimale fusionnée, et la limite `’` ≠ `'` épinglée
+   par un test — s'il tombe, la limite écrite est devenue fausse.
+4. **`python -m scripts.record_risk --symbol RIO --label "…"`** : 0, 2 (saisie
+   refusée, ou déjà au dossier — la ligne est nommée), 3 sans base ;
+   `--dry-run` sans base ; aucun drapeau de réécriture.
+
+Ne fait pas : aucune route, aucun outil (95), aucun lien à une affirmation.
+
+**À trancher en 11d-2** : le risque neuf d'un baissier entre-t-il aussi au
+dossier ? Si oui, `UNIQUE(symbol, label_key)` le refuserait quand la même clé a
+été inscrite APRÈS le tirage — exactement ce que la liste figée laisse passer.
+La liaison `committee_claim_risk` doit donc porter elle-même l'étiquette et sa
+clé, pas seulement un `risk_id`.

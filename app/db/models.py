@@ -1837,6 +1837,54 @@ class CommitteeVerdict(Base):
         }
 
 
+class CommitteeRisk(Base):
+    """Une inscription au dossier des risques d'un titre (lot 11d-1).
+
+    Une ligne par risque, en **ajout seul** : ni `updated_at`, ni colonne
+    d'état, ni retrait. La liste qui juge le baissier d'un tirage est celle des
+    lignes du titre STRICTEMENT antérieures à son `drawn_at`
+    (`committee_risks.frozen_risks`, Phase 0 `docs/phase0/comite-risques.md`
+    §4.1) : une ligne qu'on pourrait retirer après coup changerait un verdict
+    déjà rendu.
+
+    L'étiquette telle que saisie et sa clé côte à côte, avec le nom du
+    comparateur : changer de comparateur plus tard ne réécrit pas le passé.
+    `UNIQUE(symbol, label_key)` est la garantie qu'une retape n'entre pas deux
+    fois au dossier — le schéma, pas le code qui écrit.
+
+    Les colonnes sont celles que `committee_risks.validate_risk` rend, et rien
+    d'autre : la garde vit dans le module pur, testée sans base.
+    """
+
+    __tablename__ = "committee_risk"
+    __table_args__ = (
+        UniqueConstraint("symbol", "label_key", name="uq_committee_risk_symbol_label_key"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # L'HORLOGE DE LA BASE, la même que `committee_draw.drawn_at` : la liste
+    # figée compare ces deux instants.
+    recorded_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+
+    symbol = Column(String, nullable=False, index=True)  # forme PORTEFEUILLE
+    label = Column(Text, nullable=False)  # telle que saisie, espaces de bord retirés
+    label_key = Column(Text, nullable=False)  # `committee_risks.label_key(label)`
+    comparator = Column(String, nullable=False)  # `committee_risks.COMPARATOR`
+
+    def to_dict(self) -> dict:
+        """Sérialise la ligne. `recorded_at` en ISO, jamais en epoch."""
+        return {
+            "id": self.id,
+            "recorded_at": self.recorded_at.isoformat() if self.recorded_at else None,
+            "symbol": self.symbol,
+            "label": self.label,
+            "label_key": self.label_key,
+            "comparator": self.comparator,
+        }
+
+
 class ExclusionEntry(Base):
     """Une ligne d'une liste d'exclusion publiée, telle qu'elle est publiée.
 

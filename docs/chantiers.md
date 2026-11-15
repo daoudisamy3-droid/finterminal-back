@@ -26,7 +26,7 @@ qu'il reprend gardent leur place dans l'arbre.
 ## Bloc « équipe du fonds » — priorité absolue
 
 Aucune autre feuille de l'arborescence n'est ouverte tant que les lots 1 à 14 ne
-sont pas clos. Décidé le 2026-10-25.
+sont pas clos. Décidé le 2026-10-25. **Amendé le 2026-11-16 par Daoudi** : le bloc « Front » ci-dessous avance en **alternance** avec ce bloc (une ligne back, puis une ligne `F…`), il ne l'attend plus.
 
 | N° | Lot | État | Ce qu'il reste |
 |---|---|---|---|
@@ -86,22 +86,28 @@ sont pas clos. Décidé le 2026-10-25.
 | 13-1 | Documents de résultats — Phase 0 : le texte du communiqué et du MD&A | **BLOQUÉ** — sonde et protocole livrés en `#252`, lecture SEC à lancer sur le poste de Daoudi | Protocole poussé avant toute lecture (`docs/phase0/resultats-texte.md`) : **66 8-K 2.02 et 56 rapports périodiques** des 7 titres domestiques, CIK figés par le MCP ; pièce de communiqué au sens d'`edgartools` (`EX-99.1`, `EX-99`, `EX-99.01` ou « RELEASE »), appariement rejoué au plus tardif **avec pièce** (le cas TMDX), taille au format servi contre **204 800 octets**, MD&A extrait si ≥ 2 000 caractères. La sonde sort en **3** sans rien écrire si la SEC ne répond pas ou si le contact manque. **Débloquer** — depuis la racine du dépôt, sur le poste où `.env` porte `SEC_EDGAR_USER_AGENT` : `.venv/Scripts/python -m scripts.measure_resultats_texte --fetch`, puis committer `docs/phase0/resultats-texte-brut.json` et `docs/phase0/resultats-texte.json` ; le réveil suivant remplit le §5 |
 | 14 | *(à lire dans l'artefact)* | **À LIRE** | le contenu de ce lot n'a pas encore été relevé ; le lire dans l'artefact avant de l'ordonnancer plutôt que de le deviner |
 
-## Bloc « Front » — après le bloc équipe
+## Bloc « Front » — en alternance avec le bloc équipe
 
 Ajouté le 2026-11-15 : l'artefact Arborescence porte désormais une branche
 **« Front »** de 34 feuilles, reliée au dossier **Pile front FinTerminal**
 (<https://claude.ai/artifact/1duREh6Z5MAfBTyjxyYE3G>). Ce bloc en est la file d'exécution, une ligne par PR.
 
-**Ordre.** La règle du 2026-10-25 tient : rien de ce bloc ne s'ouvre tant que le
-bloc équipe n'est pas clos. C'est pourquoi toutes les lignes sont `BLOQUÉ` et non
-`PRÊT` — une routine prend la première ligne `PRÊT`, et ce bloc ne doit pas
-doubler le lot 12-1.
+**Ordre — décidé par Daoudi le 2026-11-16 (option « A »).** Le front n'attend plus la
+clôture du bloc équipe : le pilote local **alterne** une ligne back et une ligne `F…`.
+On commence par les écrans des routes du back **affichées nulle part** (F6 à F10,
+plus le correctif F20), codés dans le vrai front ; le portage de la refonte du labo
+(F1 à F5) vient ensuite, comme un chantier à part. Ces lignes-là restent `BLOQUÉ`.
 
 **Trois règles propres au front, décidées le 2026-11-15.**
 
-1. **Sur `finterminal-front`, la routine ouvre la PR et NE FUSIONNE PAS** : Daoudi
-   fusionne. La délégation de fusion du 2026-11-08 ne couvre que
-   `finterminal-back`. Une PR front porte des captures avant/après **prises sur
+1. **Fusion du front : déléguée au pilote le 2026-11-16** (la règle du 2026-11-15,
+   « Daoudi fusionne », est levée par Daoudi lui-même). Trois contrôles la remplacent :
+   la CI du front (`npm run build`, chaque `check:*`, et `npm run smoke` — un vrai
+   navigateur ouvre chaque page, front `#74`) doit être verte ; après la fusion, le
+   pilote attend le déploiement Railway et rejoue le test navigateur **sur la
+   production** ; si une page casse en ligne, Daoudi reçoit un 🛑 et la correction
+   passe avant toute autre ligne. Les routines cloud, elles, ne fusionnent toujours
+   rien sur le front. Une PR front porte des captures avant/après **prises sur
    des données d'exemple**, jamais sur le vrai portefeuille.
 2. **Le cloud ne voit pas le front** : les deux déclencheurs ne clonent que
    `daoudisamy3-droid/finterminal-back`. Pour qu'un réveil cloud prenne une ligne
@@ -126,11 +132,11 @@ le vrai front en production ; codée au labo seulement, elle compte « en partie
 | F3 | Front — porter le lot 3, vague 1 (thème, panneaux, bascule, bandeau, rail) | **BLOQUÉ** — après le bloc équipe ; **session locale** (le labo n'existe que sur le poste) | Après F1. |
 | F4 | Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle) | **BLOQUÉ** — après le bloc équipe ; **session locale** (le labo n'existe que sur le poste) | Après F3. La mention TradingView reste visible (licence). |
 | F5 | Front — plancher d'accessibilité (revue apple-design du 2026-11-15) | **BLOQUÉ** — attend Daoudi | Codé au labo sur `lab/apple-design` (`913fb04`) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. **Daoudi a refusé la fusion dans `lab/refonte` le 2026-11-15** sans en donner le motif : validation visuelle attendue. |
-| F6 | Front — afficher le bloc fonds (livre, propositions, comité, classement, notes, tableau de bord) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | 6 routes `/fund/*` servies, affichées nulle part. **Aucune proposition affichée comme un conseil d'achat.** |
-| F7 | Front — afficher les exclusions (liste, vérification, sources) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | 3 routes `/exclusions*`. |
-| F8 | Front — afficher les régimes macro (stress, inflation-liquidité) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | 2 routes `/macro/us/regime/*`. L'axe stress reste à `no_rows` avant le premier passage de `cron-regime` (vendredi 2026-11-20 05:00 UTC). |
-| F9 | Front — afficher le dimensionnement et la fiche d'ordre | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | `/portfolio/sizing` et `/portfolio/order-ticket` : des calculs, à afficher **sans verdict ni consigne**. |
-| F10 | Front — afficher la courbe des taux euro | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Livrée au back par `#174`, déjà une feuille de l'arborescence (Macro). Le modèle Svensson reste NOMMÉ à l'écran (`method.quoted_points: false`). |
+| F6 | Front — afficher le bloc fonds (livre, propositions, comité, classement, notes, tableau de bord) | PRÊT | 6 routes `/fund/*` servies, affichées nulle part. **Aucune proposition affichée comme un conseil d'achat.** |
+| F7 | Front — afficher les exclusions (liste, vérification, sources) | PRÊT | 3 routes `/exclusions*`. |
+| F8 | Front — afficher les régimes macro (stress, inflation-liquidité) | PRÊT | 2 routes `/macro/us/regime/*`. L'axe stress reste à `no_rows` avant le premier passage de `cron-regime` (vendredi 2026-11-20 05:00 UTC). |
+| F9 | Front — afficher le dimensionnement et la fiche d'ordre | PRÊT | `/portfolio/sizing` et `/portfolio/order-ticket` : des calculs, à afficher **sans verdict ni consigne**. |
+| F10 | Front — afficher la courbe des taux euro | PRÊT | Livrée au back par `#174`, déjà une feuille de l'arborescence (Macro). Le modèle Svensson reste NOMMÉ à l'écran (`method.quoted_points: false`). |
 | F11 | Back — route « séances des places » (ouvert, fermé, prochaine ouverture) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Préalable des horloges (F13). Feuille existante : « État des séances par région ». Candidat `exchange_calendars`, à passer au crible Gitingest + GitDiagram + licence avant toute adoption. |
 | F12 | Back — route des performances sectorielles (11 ETF SPDR : jour, semaine, mois, 1 an) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Préalable de la carte des secteurs (F14). Les ETF suivent GICS, les poids servis la taxonomie Yahoo : le rapprochement se mesure avant de colorer quoi que ce soit. |
 | F13 | Front — horloges des places | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Après F11. |
@@ -140,6 +146,7 @@ le vrai front en production ; codée au labo seulement, elle compte « en partie
 | F17 | Front — corrections d'affichage (positions à 1 440 px, légende de la matrice) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Relevées à la fin de la vague 2. |
 | F18 | Front — projection à 3 ans et frontière efficiente | **BLOQUÉ** — attend Daoudi | À arbitrer : la doctrine garde la projection Monte Carlo du DCA en arbitrage. Ticket `arbitrage` à ouvrir quand le bloc arrivera en tête. |
 | F19 | Front — logo définitif | **BLOQUÉ** — attend Daoudi | Logo provisoire (piste A) en place ; Daoudi a « une autre idée ». |
+| F20 | Front — correctif : l'en-tête de la fiche affiche « P/E TTM — » | PRÊT | Mesuré en production le 2026-11-16 sur AAPL : l'en-tête sert « — » quand la carte Synthèse de la même page sert **39,7**. Trouver pourquoi les deux ne lisent pas la même valeur ; une seule source pour les deux. |
 
 ## Dettes — à traiter dans l'ordre d'apparition d'un symptôme
 

@@ -12,7 +12,7 @@ La cellule demande trois choses distinctes, découpées en trois étapes :
 | **11c-3a** | le taux de réussite par agent et par côté, le service pur et sa lecture en base | rien — livré ici |
 | **11c-3b** | la route et l'outil MCP qui servent ces taux — **fait**, voir § ci-dessous | 11c-3a |
 | **11c-3c** | le classement Elo (ou TrueSkill) par agent | une Phase 0 : qu'est-ce qu'une « partie » ? |
-| **11c-3d** | l'inversion des rôles sur un tirage, pour mesurer le biais de position | un tirage inscrit AVANT l'argument, donc une colonne du registre |
+| **11c-3d** | l'inversion des rôles sur un tirage, pour mesurer le biais de position | un tirage inscrit AVANT l'argument — Phase 0 faite (`docs/phase0/comite-tirage.md`), découpage au § 11c-3d |
 
 ## 11c-3a — ce qui est décidé
 
@@ -99,3 +99,32 @@ tranchées :
    terme de côté, sa force n'est pas identifiable. Servir un classement avant
    l'inversion des rôles, ce serait servir la direction du marché sous le nom
    d'un agent.
+
+## 11c-3d — ce qui est décidé
+
+Phase 0 : `docs/phase0/comite-tirage.md` (2026-11-12),
+`python -m scripts.measure_comite_tirage`.
+
+1. **Un tirage par paire d'agents et par titre**, p = ½ : une pièce désigne le
+   haussier, l'autre est baissier. Deux tirages indépendants ne forment une
+   partie qu'une fois sur deux (49,8 %) ; le tirage équilibré est le plus
+   précis à chaque taille mesurée.
+2. **Inscrit avant l'argument, à l'horloge de la base, en ajout seul**, dans
+   une table `committee_draw` : `drawn_at`, `symbol`, les deux agents, le
+   haussier désigné, `horizon_days`, la méthode (`secrets.randbelow(2)`).
+3. **Aucun `ALTER`** : une table de liaison `committee_claim_draw`
+   (`claim_id` UNIQUE, `draw_id`, UNIQUE sur `draw_id` et `side`) écrite dans
+   la même transaction que l'affirmation. `create_all` crée les deux tables ;
+   aucune colonne neuve sur `committee_claim`.
+4. **L'inscription vérifie la correspondance** : même titre, même agent, le
+   côté que le tirage a désigné, le même horizon. Une affirmation sans tirage
+   reste permise (le registre existe avant 11c-3d) ; elle ne comptera pas dans
+   le classement de 11c-3c-1.
+5. **Trouvé en mesurant, pour 11c-3c-1** : le nul compté ½ aplatit l'écart
+   (δ̂ ≈ 0,22 pour 0,40) sans changer l'ordre. Le modèle du nul se tranche là.
+
+| morceau | ce qu'il livre |
+|---|---|
+| **11c-3d-0** | la Phase 0 et ce découpage — **fait** |
+| **11c-3d-1** | `committee_draw` et `committee_claim_draw` (modèles), le module pur du tirage, `scripts/record_draw.py` (ajout seul, même construction que `record_claim`) |
+| **11c-3d-2** | `record_claim --draw-id` : la vérification de correspondance et la liaison dans la même transaction |

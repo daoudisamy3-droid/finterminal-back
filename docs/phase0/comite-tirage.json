@@ -1,0 +1,318 @@
+{
+  "source": "docs/phase0/comite-partie.json",
+  "cell": "3m_pm10",
+  "side_advantage_logit": 0.944,
+  "bull_share_of_decisive": 0.72,
+  "draw_share": 0.375,
+  "seed": 20261112,
+  "pairing": {
+    "draws": 100000,
+    "independent_per_agent": 0.4977,
+    "per_pair": 1.0
+  },
+  "identifiability": {
+    "d0_p1_n25": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.636,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0_p1_n50": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.637,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0_p1_n100": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.638,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0_p1_n200": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.638,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0_p1_n400": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.638,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0_p0.9_n25": {
+      "runs": 2000,
+      "not_identified": 547,
+      "naive_a_points_share": 0.613,
+      "delta_mean": 0.077,
+      "delta_stdev": 0.429
+    },
+    "d0_p0.9_n50": {
+      "runs": 2000,
+      "not_identified": 141,
+      "naive_a_points_share": 0.613,
+      "delta_mean": 0.026,
+      "delta_stdev": 0.407
+    },
+    "d0_p0.9_n100": {
+      "runs": 2000,
+      "not_identified": 12,
+      "naive_a_points_share": 0.611,
+      "delta_mean": -0.013,
+      "delta_stdev": 0.303
+    },
+    "d0_p0.9_n200": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.61,
+      "delta_mean": -0.017,
+      "delta_stdev": 0.213
+    },
+    "d0_p0.9_n400": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.61,
+      "delta_mean": -0.003,
+      "delta_stdev": 0.139
+    },
+    "d0_p0.75_n25": {
+      "runs": 2000,
+      "not_identified": 51,
+      "naive_a_points_share": 0.567,
+      "delta_mean": -0.009,
+      "delta_stdev": 0.421
+    },
+    "d0_p0.75_n50": {
+      "runs": 2000,
+      "not_identified": 1,
+      "naive_a_points_share": 0.568,
+      "delta_mean": -0.018,
+      "delta_stdev": 0.294
+    },
+    "d0_p0.75_n100": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.568,
+      "delta_mean": -0.008,
+      "delta_stdev": 0.194
+    },
+    "d0_p0.75_n200": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.569,
+      "delta_mean": 0.002,
+      "delta_stdev": 0.134
+    },
+    "d0_p0.75_n400": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.569,
+      "delta_mean": 0.001,
+      "delta_stdev": 0.095
+    },
+    "d0_p0.5_n25": {
+      "runs": 2000,
+      "not_identified": 1,
+      "naive_a_points_share": 0.501,
+      "delta_mean": 0.008,
+      "delta_stdev": 0.348
+    },
+    "d0_p0.5_n50": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.5,
+      "delta_mean": 0.005,
+      "delta_stdev": 0.242
+    },
+    "d0_p0.5_n100": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.501,
+      "delta_mean": 0.003,
+      "delta_stdev": 0.165
+    },
+    "d0_p0.5_n200": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.5,
+      "delta_mean": 0.003,
+      "delta_stdev": 0.115
+    },
+    "d0_p0.5_n400": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.5,
+      "delta_mean": 0.001,
+      "delta_stdev": 0.083
+    },
+    "d0.4_p1_n25": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.682,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0.4_p1_n50": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.684,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0.4_p1_n100": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.682,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0.4_p1_n200": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.683,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0.4_p1_n400": {
+      "runs": 2000,
+      "not_identified": 2000,
+      "naive_a_points_share": 0.684,
+      "delta_mean": null,
+      "delta_stdev": null
+    },
+    "d0.4_p0.9_n25": {
+      "runs": 2000,
+      "not_identified": 527,
+      "naive_a_points_share": 0.658,
+      "delta_mean": 0.263,
+      "delta_stdev": 0.44,
+      "sign_correct": 0.52
+    },
+    "d0.4_p0.9_n50": {
+      "runs": 2000,
+      "not_identified": 122,
+      "naive_a_points_share": 0.658,
+      "delta_mean": 0.225,
+      "delta_stdev": 0.402,
+      "sign_correct": 0.676
+    },
+    "d0.4_p0.9_n100": {
+      "runs": 2000,
+      "not_identified": 5,
+      "naive_a_points_share": 0.656,
+      "delta_mean": 0.208,
+      "delta_stdev": 0.304,
+      "sign_correct": 0.767
+    },
+    "d0.4_p0.9_n200": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.657,
+      "delta_mean": 0.22,
+      "delta_stdev": 0.203,
+      "sign_correct": 0.87
+    },
+    "d0.4_p0.9_n400": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.656,
+      "delta_mean": 0.216,
+      "delta_stdev": 0.134,
+      "sign_correct": 0.942
+    },
+    "d0.4_p0.75_n25": {
+      "runs": 2000,
+      "not_identified": 40,
+      "naive_a_points_share": 0.615,
+      "delta_mean": 0.212,
+      "delta_stdev": 0.396,
+      "sign_correct": 0.699
+    },
+    "d0.4_p0.75_n50": {
+      "runs": 2000,
+      "not_identified": 1,
+      "naive_a_points_share": 0.617,
+      "delta_mean": 0.209,
+      "delta_stdev": 0.285,
+      "sign_correct": 0.782
+    },
+    "d0.4_p0.75_n100": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.617,
+      "delta_mean": 0.214,
+      "delta_stdev": 0.195,
+      "sign_correct": 0.867
+    },
+    "d0.4_p0.75_n200": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.617,
+      "delta_mean": 0.217,
+      "delta_stdev": 0.131,
+      "sign_correct": 0.952
+    },
+    "d0.4_p0.75_n400": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.617,
+      "delta_mean": 0.219,
+      "delta_stdev": 0.094,
+      "sign_correct": 0.988
+    },
+    "d0.4_p0.5_n25": {
+      "runs": 2000,
+      "not_identified": 1,
+      "naive_a_points_share": 0.551,
+      "delta_mean": 0.231,
+      "delta_stdev": 0.346,
+      "sign_correct": 0.747
+    },
+    "d0.4_p0.5_n50": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.549,
+      "delta_mean": 0.214,
+      "delta_stdev": 0.237,
+      "sign_correct": 0.819
+    },
+    "d0.4_p0.5_n100": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.55,
+      "delta_mean": 0.223,
+      "delta_stdev": 0.166,
+      "sign_correct": 0.915
+    },
+    "d0.4_p0.5_n200": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.55,
+      "delta_mean": 0.219,
+      "delta_stdev": 0.116,
+      "sign_correct": 0.968
+    },
+    "d0.4_p0.5_n400": {
+      "runs": 2000,
+      "not_identified": 0,
+      "naive_a_points_share": 0.55,
+      "delta_mean": 0.217,
+      "delta_stdev": 0.081,
+      "sign_correct": 0.996
+    }
+  },
+  "draws_for_sign_floor": {
+    "delta": 0.4,
+    "floor": 0.8,
+    "p": 0.5,
+    "n": 50
+  },
+  "criterion": "partie a chaque tirage ET dispersion de delta minimale a p=1/2",
+  "criterion_holds": true
+}

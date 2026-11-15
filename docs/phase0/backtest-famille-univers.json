@@ -1,0 +1,83 @@
+{
+  "read_on": "2026-11-15",
+  "tool": "ticker_ohlcv",
+  "arguments": {
+    "period": "max",
+    "timeframe": "1month"
+  },
+  "note": "profondeur seule ; aucun rendement lu avant que la famille soit ecrite",
+  "rows": [
+    {
+      "symbol": "XLB",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLE",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLF",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLI",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLK",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLP",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLU",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLV",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    },
+    {
+      "symbol": "XLY",
+      "source": "yfinance",
+      "monthly_candles": 336,
+      "first_month": "1998-12-01",
+      "last_month": "2026-11-01",
+      "null_closes": 0
+    }
+  ]
+}

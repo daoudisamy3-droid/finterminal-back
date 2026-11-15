@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 22:50 UTC — pilote local : 13-1, la sonde du texte des résultats
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 22:38:13 ;
+  aucune PR ni ticket ouvert.
+- **Livré en `#252`** : protocole poussé avant toute lecture, puis la sonde
+  `measure_resultats_texte` et ses tests. 66 communiqués (8-K 2.02) et 56
+  rapports des 7 titres domestiques ; CIK figés par le MCP.
+- **Non mesuré** : `sec.gov` exige un contact déclaré, le pilote n'en a pas.
+  13-1 passe `BLOQUÉ` ; commande dans la file.
+- Suite : D4-b (seule ligne `PRÊT`), puis le lot 14 à lire dans l'artefact.
+
 ## 2026-11-15 22:40 UTC — pilote local : 13-0, quel dépôt porte les résultats
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 22:19:51 ;

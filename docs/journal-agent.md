@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 20:12 UTC — pilote local : 10c-1c, la route et l'outil inflation et liquidité
+
+- **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
+  `#241` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#242`** : `GET /macro/us/regime/inflation-liquidity` et l'outil
+  `macro_regime_inflation_liquidity`, 94 outils, huit compteurs relevés.
+- **Douze lectures du §3.1 et elles seules**, épinglées par un test ; série
+  muette en `null` nommé dans `series_not_read`.
+- **Vérifié sur les vraies séries** à travers le vrai `FredClient` : 10/10
+  identiques à la Phase 0, 12 appels, 3 619 octets.
+- Suite : payload MCP après fusion, puis 11c-3c-1b (Bradley-Terry).
+
 ## 2026-11-15 19:45 UTC — pilote local : 10c-1b, le coût de lecture
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;

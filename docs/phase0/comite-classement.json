@@ -1,0 +1,85 @@
+{
+  "seed": 20261115,
+  "payload_limit_bytes": 204800,
+  "timing": {
+    "2": {
+      "games": 100,
+      "decisive": 68,
+      "seconds_median": 0.0006,
+      "fit_reason": null,
+      "side_advantage": 0.378
+    },
+    "10": {
+      "games": 500,
+      "decisive": 316,
+      "seconds_median": 0.002,
+      "fit_reason": null,
+      "side_advantage": 0.408
+    },
+    "25": {
+      "games": 1250,
+      "decisive": 819,
+      "seconds_median": 0.0045,
+      "fit_reason": null,
+      "side_advantage": 0.374
+    },
+    "50": {
+      "games": 2500,
+      "decisive": 1682,
+      "seconds_median": 0.0114,
+      "fit_reason": null,
+      "side_advantage": 0.383
+    },
+    "100": {
+      "games": 5000,
+      "decisive": 3374,
+      "seconds_median": 0.0275,
+      "fit_reason": null,
+      "side_advantage": 0.409
+    },
+    "200": {
+      "games": 10000,
+      "decisive": 6726,
+      "seconds_median": 0.1588,
+      "fit_reason": null,
+      "side_advantage": 0.374
+    },
+    "500": {
+      "games": 25000,
+      "decisive": 16660,
+      "seconds_median": 2.3154,
+      "fit_reason": null,
+      "side_advantage": 0.419
+    }
+  },
+  "sizes_by_name_length": {
+    "10": {
+      "served_bytes_10_agents": 3138,
+      "served_bytes_20_agents": 5696,
+      "bytes_per_agent": 255.8,
+      "envelope_bytes": 580.0,
+      "bytes_1000_agents": 256380,
+      "agents_that_fit": 798
+    },
+    "40": {
+      "served_bytes_10_agents": 3738,
+      "served_bytes_20_agents": 6896,
+      "bytes_per_agent": 315.8,
+      "envelope_bytes": 580.0,
+      "bytes_1000_agents": 316380,
+      "agents_that_fit": 646
+    },
+    "200": {
+      "served_bytes_10_agents": 6938,
+      "served_bytes_20_agents": 13296,
+      "bytes_per_agent": 635.8,
+      "envelope_bytes": 580.0,
+      "bytes_1000_agents": 636380,
+      "agents_that_fit": 321
+    }
+  },
+  "size_criterion": "1000 agents de 40 car. <= plafond",
+  "size_criterion_holds": false,
+  "time_criterion": "rank() a K = 100 <= 1.0 s",
+  "time_criterion_holds": true
+}

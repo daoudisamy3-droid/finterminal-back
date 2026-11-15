@@ -275,3 +275,203 @@ def test_en_base_seuls_les_tirages_figes_des_deux_cotes_jouent():
 def test_sans_base_on_leve():
     with pytest.raises(RuntimeError):
         asyncio.run(read_ranking(None))
+
+
+# --- 11c-3c-1c : l'ajustement accéléré, la forme servie, la route, l'outil ----
+
+
+def _reference_fit(decisive: list[tuple[str, str, bool]], agents: list[str]) -> dict[str, Any]:
+    """L'ajustement de 11c-3c-1b tel quel, boucle par partie : la référence de l'accélération."""
+    import numpy as np
+
+    k, index = len(agents), {a: i for i, a in enumerate(agents)}
+
+    def row(bull: str, bear: str) -> list[float]:
+        x = [1.0] + [0.0] * (k - 1)
+        for agent, sign in ((bull, 1.0), (bear, -1.0)):
+            i = index[agent]
+            if i < k - 1:
+                x[1 + i] += sign
+            else:
+                for j in range(1, k):
+                    x[j] -= sign
+        return x
+
+    design = [(row(b, a), 1.0 if won else 0.0) for b, a, won in decisive]
+    beta = [0.0] * k
+    for _ in range(50):
+        grad, info = [0.0] * k, [[0.0] * k for _ in range(k)]
+        for x, y in design:
+            prob = 1.0 / (1.0 + math.exp(-sum(xi * bi for xi, bi in zip(x, beta))))
+            for i in range(k):
+                grad[i] += (y - prob) * x[i]
+                for j in range(k):
+                    info[i][j] += prob * (1.0 - prob) * x[i] * x[j]
+        step = [float(v) for v in np.linalg.solve(info, grad)]
+        beta = [b + d for b, d in zip(beta, step)]
+        if sum(abs(d) for d in step) < 1e-10:
+            break
+    return {"side_advantage": beta[0],
+            "strength": dict(zip(agents, beta[1:] + [-sum(beta[1:])]))}
+
+
+def test_l_ajustement_accelere_est_celui_de_la_boucle_par_partie():
+    """Même estimateur, même paramétrisation : la boucle de 11c-3c-1b prenait 7,0 s à K = 100."""
+    theta = {"A": 0.4, "B": 0.1, "C": 0.0, "D": -0.2, "E": -0.3}
+    names = sorted(theta)
+    pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1:]]
+    games = _simulate(theta, pairs, 40, seed=7)
+    decisive = [(g["bull"], g["bear"], g["winner"] == "BULL") for g in games if g["winner"]]
+    fast, ref = fit_bradley_terry(decisive, names), _reference_fit(decisive, names)
+    assert fast["side_advantage"] == pytest.approx(ref["side_advantage"], abs=1e-10)
+    for name in names:
+        assert fast["strength"][name] == pytest.approx(ref["strength"][name], abs=1e-10)
+        assert type(fast["strength"][name]) is float
+
+
+def test_cent_agents_s_ajustent_sous_la_seconde():
+    """Le critère de la Phase 0 (`docs/phase0/comite-classement.md`) : 0,028 s mesurées."""
+    import time
+
+    from scripts.measure_comite_classement import _games
+
+    games = _games(100, 12)
+    t0 = time.perf_counter()
+    result = rank(games)
+    assert time.perf_counter() - t0 < 1.0
+    assert result["fit"]["unavailable_reason"] is None and result["fit"]["agents_fitted"] == 100
+
+
+def _ranked() -> dict[str, Any]:
+    games = (
+        [{"bull": "a-peu", "bear": "b-beaucoup", "winner": "BULL"}] * 2
+        + [{"bull": "b-beaucoup", "bear": "c-moyen", "winner": w} for w in ("BULL", "BEAR") * 5]
+        + [{"bull": "c-moyen", "bear": "b-beaucoup", "winner": "BEAR"}] * 3
+    )
+    return rank(games, {"one_side_frozen": 4, "window_mismatch": 1})
+
+
+def test_la_fenetre_sert_d_abord_l_agent_qui_a_le_plus_joue():
+    from app.services.committee_ranking import serve_ranking
+
+    data = serve_ranking(_ranked(), agent=None, limit=2)
+    assert [a["agent"] for a in data["by_agent"]] == ["b-beaucoup", "c-moyen"]
+    assert data["window"] == {"limit": 2, "agents_returned": 2, "agents_available": 3,
+                              "truncated": True}
+
+
+def test_la_fenetre_ne_touche_ni_l_ajustement_ni_les_parties():
+    from app.services.committee_ranking import serve_ranking
+
+    full = _ranked()
+    data = serve_ranking(full, agent="a-peu", limit=100)
+    assert data["fit"] == full["fit"] and data["games"] == full["games"]
+    assert data["games"]["not_played"] == {"one_side_frozen": 4, "window_mismatch": 1}
+    assert [a["agent"] for a in data["by_agent"]] == ["a-peu"]
+    assert data["filters"] == {"agent": "a-peu"} and data["window"]["truncated"] is False
+    assert serve_ranking(full, agent="personne", limit=100)["by_agent"] == []
+
+
+def test_le_payload_dit_que_l_erreur_type_suppose_l_independance():
+    from app.services.committee_ranking import serve_ranking
+
+    data = serve_ranking(rank([]), agent=None, limit=100)
+    assert data["independence"]["assumed"] is True
+    assert "optimiste" in data["independence"]["note"]
+    assert data["fit"]["unavailable_reason"] == TOO_FEW_AGENTS
+
+
+def test_la_borne_de_la_route_est_celle_que_la_phase_0_mesure():
+    """646 agents de 40 caractères tiennent sous le plafond ; 200 sous sa moitié."""
+    import json
+    from pathlib import Path
+
+    from app.routes import fund as fund_routes
+
+    mesure = json.loads(Path("docs/phase0/comite-classement.json").read_text(encoding="utf-8"))
+    assert mesure["size_criterion_holds"] is False and mesure["time_criterion_holds"] is True
+    size = mesure["sizes_by_name_length"]
+    cap = mesure["payload_limit_bytes"]
+    top = fund_routes._RANKING_MAX_LIMIT
+    assert size["40"]["envelope_bytes"] + top * size["40"]["bytes_per_agent"] < cap / 2
+    assert size["200"]["envelope_bytes"] + top * size["200"]["bytes_per_agent"] < cap
+    assert fund_routes._RANKING_DEFAULT_LIMIT == 100 and top == 200
+
+
+def test_la_route_du_classement_sert_store_unreachable_sans_base(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    from app.routes import fund as fund_routes
+
+    monkeypatch.setattr(fund_routes.db_module, "AsyncSessionLocal", None)
+    with TestClient(app) as client:
+        r = client.get("/api/v1/fund/committee/ranking")
+        assert r.status_code == 200
+        assert r.json()["data"] == {"unavailable_reason": "store_unreachable"}
+        assert client.get("/api/v1/fund/committee/ranking?limit=201").status_code == 422
+        assert client.get("/api/v1/fund/committee/ranking?limit=0").status_code == 422
+
+
+def test_la_route_du_classement_lit_les_tirages_figes(monkeypatch):
+    from app.routes import fund as fund_routes
+
+    async def go() -> dict[str, Any]:
+        engine, factory = await _db()
+        try:
+            d1 = await _draw(factory, "A", "B")
+            await _play(factory, d1, "BULL", "A", True)
+            await _play(factory, d1, "BEAR", "B", False)
+            monkeypatch.setattr(fund_routes.db_module, "AsyncSessionLocal", factory)
+            return await fund_routes.get_fund_committee_ranking(agent=None, limit=100)
+        finally:
+            await engine.dispose()
+
+    body = asyncio.run(go())
+    assert body["source"] == "committee_verdict"
+    data = body["data"]
+    assert data["games"]["played"] == 1
+    assert {a["agent"] for a in data["by_agent"]} == {"A", "B"}
+    assert data["fit"]["unavailable_reason"] == NOT_IDENTIFIED
+
+
+def _ranking_tool(monkeypatch):
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+
+    calls: list[tuple] = []
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params, narrow_with))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(module, "relay_get", fake_relay)
+    server = FastMCP("test-classement")
+    module.register_discovery(server)
+    return server, calls
+
+
+def test_l_outil_du_classement_relaie_la_route_sans_filtre_absent(monkeypatch):
+    server, calls = _ranking_tool(monkeypatch)
+    asyncio.run(server.call_tool("fund_committee_ranking", {}))
+    asyncio.run(server.call_tool("fund_committee_ranking", {"agent": "A", "limit": 5}))
+    assert calls[0][:2] == ("/api/v1/fund/committee/ranking", {"limit": 100})
+    assert calls[1][:2] == ("/api/v1/fund/committee/ranking", {"limit": 5, "agent": "A"})
+    assert all(n == "un `limit` plus petit ou le filtre `agent`" for _, _, n in calls)
+
+
+def test_l_outil_du_classement_a_le_defaut_de_la_route_et_dit_ses_limites():
+    from mcp.server.fastmcp import FastMCP
+
+    import app.mcp_tools_data as module
+    from app.routes import fund as fund_routes
+
+    server = FastMCP("test-classement-schema")
+    module.register_discovery(server)
+    tool = {t.name: t for t in asyncio.run(server.list_tools())}["fund_committee_ranking"]
+    assert tool.inputSchema["properties"]["limit"]["default"] == fund_routes._RANKING_DEFAULT_LIMIT
+    assert tool.inputSchema.get("required", []) == []
+    for needle in ("LECTURE SEULE", "DÉCISIVES", "side_advantage", "Somme nulle", "100 parties",
+                   "not_identified", "optimiste", "truncated", "200"):
+        assert needle in tool.description, needle

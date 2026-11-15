@@ -1,4 +1,4 @@
-"""Portefeuille fictif de l'équipe du fonds — CINQ ROUTES, toutes en LECTURE.
+"""Portefeuille fictif de l'équipe du fonds — SIX ROUTES, toutes en LECTURE.
 
 **Aucun POST, aucun PUT, aucun PATCH, aucun DELETE ici, et il ne faut pas en
 ajouter.** L'écriture passe par deux scripts locaux :
@@ -31,6 +31,7 @@ from fastapi import APIRouter, Query, Request
 
 from app.config_portfolio import PORTFOLIO_BENCHMARK
 from app.db import database as db_module
+from app.services.committee_ranking import read_ranking, serve_ranking
 from app.services.committee_reading import read_committee
 from app.services.committee_scoring import read_hit_rates, serve_hit_rates
 from app.services.fund_book import (
@@ -245,4 +246,37 @@ async def get_fund_committee_scores(
         logger.warning("fund/committee/scores : lecture impossible : %s", e)
         return _unavailable()
     data = serve_hit_rates(rates, agent=agent, limit=limit)
+    return {"source": "committee_verdict", "data": data, "family": FAMILY}
+
+
+#: Plafond de la liste du classement. Mesuré en Phase 0
+#: (`docs/phase0/comite-classement.md`), au format servi : ~316 octets par agent
+#: au nom de 40 caractères, 580 d'enveloppe, donc 646 agents sous le plafond MCP
+#: — et 1 000 le débordent (316 Ko). 200 tient sous la MOITIÉ du plafond à 40
+#: caractères (~64 Ko), et sous le plafond à 200 caractères (~128 Ko). La coupe
+#: ne touche pas l'ajustement : 11 ms à 50 agents, 28 ms à 100, 2,3 s à 500.
+_RANKING_DEFAULT_LIMIT = 100
+_RANKING_MAX_LIMIT = 200
+
+
+@router.get("/committee/ranking")
+async def get_fund_committee_ranking(
+    agent: str | None = Query(None, description="Un seul agent, nom exact tel qu'inscrit"),
+    limit: int = Query(_RANKING_DEFAULT_LIMIT, ge=1, le=_RANKING_MAX_LIMIT),
+) -> dict[str, Any]:
+    """Le CLASSEMENT du comité noté : Bradley-Terry sur les parties tirées au sort.
+
+    Lecture seule. Une partie est un tirage figé des deux côtés sur la même
+    fenêtre (`committee_ranking` dit pourquoi) ; aucune source de cours n'est
+    relue. `fit` et `games` portent sur TOUT le classement ; `agent` et
+    `limit` ne coupent que `by_agent`.
+
+    Base muette → `store_unreachable`, 200 : comme `/committee`.
+    """
+    try:
+        ranking = await read_ranking(db_module.AsyncSessionLocal)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("fund/committee/ranking : lecture impossible : %s", e)
+        return _unavailable()
+    data = serve_ranking(ranking, agent=agent, limit=limit)
     return {"source": "committee_verdict", "data": data, "family": FAMILY}

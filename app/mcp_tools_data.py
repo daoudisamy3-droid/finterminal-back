@@ -2623,6 +2623,53 @@ def register_discovery(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def fund_committee_ranking(
+        agent: str | None = None,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Le CLASSEMENT du comité noté : la force de chaque agent, Bradley-Terry.
+
+        LECTURE SEULE, comme `fund_committee_scores`. **Une partie** est un
+        tirage au sort (une pièce désigne le haussier d'une paire d'agents)
+        dont les DEUX affirmations sont figées sur la même fenêtre ; gagne
+        l'agent dont seule l'affirmation tient, nul sinon. Une affirmation sans
+        tirage ne joue pas ; un tirage figé d'un seul côté ou sur deux fenêtres
+        est compté dans `games.not_played`, jamais joué.
+
+        La force se lit sur les seules parties DÉCISIVES (les nuls sont comptés
+        à part, par agent), avec un terme de côté `fit.side_advantage` qui
+        absorbe la direction du marché : un agent n'est pas plus fort pour
+        avoir tiré plus souvent le côté haussier. **Somme nulle** : une force
+        se lit contre la moyenne des agents classés, jamais dans l'absolu.
+
+        `strength` a la forme `{value, unavailable_reason, observations,
+        observations_required, standard_error}` : sous **100 parties** par
+        agent, `value` est `null` avec les deux comptes — jamais un zéro. Tout
+        le classement est `null` avec sa raison (`fit.unavailable_reason`)
+        quand il n'est pas identifiable : `too_few_agents`,
+        `graph_not_connected`, `not_identified` (un agent ou un côté qui gagne
+        tout, un agent qui n'a joué qu'un côté).
+
+        `independence` le dit dans le payload : l'erreur-type suppose les
+        parties indépendantes, et plusieurs tirages sur le même titre et la
+        même fenêtre se départagent sur une seule série — elle est optimiste.
+
+        `fit` et `games` portent sur TOUT le classement ; `agent` (nom exact,
+        tel qu'inscrit) et `limit` ne coupent que `by_agent`, servi de l'agent
+        qui a le plus joué au moins. `limit` vaut 100 par défaut et **200 au
+        plus** ; `window.truncated` dit si la liste est coupée.
+
+        Base injoignable → `unavailable_reason: "store_unreachable"`.
+        """
+        params: dict[str, Any] = {"limit": limit}
+        if agent is not None:
+            params["agent"] = agent
+        return await relay_get(
+            "/api/v1/fund/committee/ranking", params,
+            narrow_with="un `limit` plus petit ou le filtre `agent`",
+        )
+
+    @server.tool()
     async def exclusions_check(symbols: str) -> dict[str, Any]:
         """Ces titres sont-ils sur une liste d'exclusion PUBLIÉE ? — 1 à 50 symboles.
 

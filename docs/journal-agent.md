@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 21:30 UTC — pilote local : 11c-3c-1c, servir le classement
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 20:45:08 ;
+  `#243` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#244`** : `GET /fund/committee/ranking` et
+  `fund_committee_ranking`, 95 outils, huit compteurs et la liste de famille.
+- **Mesuré** (protocole poussé avant) : la boucle de `#243` prenait **7,0 s à
+  100 agents** ; réécrite à estimateur identique, **0,028 s** (sorties à
+  1,4e-15 sur 15 mondes). ~316 o par agent : `limit` 100, 200 au plus.
+- **Vérifié** : payload de `#242` au MCP, 10 séries sur 10 servies.
+- Suite : payload de `fund_committee_ranking` après fusion, puis 11d.
+
 ## 2026-11-15 20:45 UTC — pilote local : 11c-3c-1b, le classement Bradley-Terry
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 20:28:59 ;

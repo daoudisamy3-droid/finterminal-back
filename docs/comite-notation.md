@@ -208,7 +208,7 @@ Phase 0 du nul : `docs/phase0/comite-nul.md` (2026-11-15),
 |---|---|
 | **11c-3c-1a** | la Phase 0 du nul et ce découpage — **fait** |
 | **11c-3c-1b** | le module pur : parties dérivées des verdicts figés liés à un même tirage, Bradley-Terry à K agents (référence somme nulle, graphe connexe exigé), seuil par agent, `null` nommé ; la lecture en base — **fait** (`#243`) |
-| **11c-3c-1c** | la route et l'outil MCP qui servent le classement, Phase 0 de taille comprise |
+| **11c-3c-1c** | la route et l'outil MCP qui servent le classement, Phase 0 de taille comprise — **fait** |
 
 ## 11c-3c-1b — ce qui est décidé en codant
 
@@ -237,3 +237,29 @@ Code : `app/services/committee_ranking.py` (`games_from_links`,
    δ̂ de `scripts/measure_comite_nul._fit_logistic` à 1e-8 près, épinglé.
 
 Ne fait pas : aucune route, aucun outil (94), aucune table, aucun `ALTER`.
+
+## 11c-3c-1c — servir le classement
+
+Phase 0 : `docs/phase0/comite-classement.md` (2026-11-15),
+`python -m scripts.measure_comite_classement`, protocole poussé avant la
+mesure (`cd6a0fc`).
+
+1. **L'ajustement d'abord** : la boucle par partie de 11c-3c-1b prenait
+   **7,0 s à 100 agents**. Réécrite à estimateur identique (laplacien pondéré,
+   une élimination pour la covariance) : **0,028 s**, 2,3 s à 500 agents.
+   Sorties identiques à 1,4·10⁻¹⁵ sur 15 mondes ; un test épingle la boucle
+   d'origine.
+2. **`GET /api/v1/fund/committee/ranking?agent=&limit=`** et l'outil
+   **`fund_committee_ranking`** (95 outils). `serve_ranking` (pur) ne coupe
+   que `by_agent`, servi de l'agent qui a le plus joué au moins ; `fit` et
+   `games` portent sur tout le classement. `limit` 100 par défaut, 200 au
+   plus : ~316 octets par agent au nom de 40 caractères, 646 agents sous le
+   plafond MCP, 1 000 le débordent.
+3. **`independence.assumed: true`, et sa limite écrite** : l'erreur-type
+   suppose les parties indépendantes, alors que plusieurs tirages sur le même
+   titre et la même fenêtre se départagent sur une seule série — elle est
+   optimiste. Corriger (erreur-type groupée par fenêtre) est une étape à part.
+
+Ne fait pas : aucune table, aucun `ALTER`, aucun job. L'ajustement bloque la
+boucle de l'application le temps du calcul (2,3 s à 500 agents) ; le registre
+compte aujourd'hui zéro tirage figé.

@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 22:20 UTC — pilote local : 11d-2, la règle du baissier
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 21:39:14 ;
+  `#246` fusionnée, aucune PR ni ticket ouvert.
+- **Livré en `#247`** : `record_claim --new-risk`, exigé du baissier d'un
+  tirage, refusé du haussier et sans tirage ; table `committee_claim_risk`
+  qui porte étiquette et clé, sans unicité sur la clé.
+- **Tranché** (§11d-1 le laissait ouvert) : le risque entre AUSSI au dossier,
+  sinon il resservirait au tirage suivant — vérifié, refusé au tirage #2.
+  Une clé inscrite après le tirage laisse le baissier en règle, vérifié.
+- Le lot 11d se clôt. Suite : lot 12, actualités classées par règles.
+
 ## 2026-11-15 21:50 UTC — pilote local : 11d-1, le dossier des risques
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 21:25:47 ;

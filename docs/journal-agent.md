@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 19:16 UTC — pilote local : 10c-0, inflation et liquidité sans seuil
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 19:07 ; aucune
+  PR ni ticket ouvert (`#238` fusionnée).
+- **Protocole commité et poussé avant toute lecture** (`e43640b`) : dix séries
+  des registres, transformation lue dans `rate_like`, règle de base à 10 épisodes.
+- **Livré en `#239`** : inflation sur la fenêtre commune depuis 2003 (`CORE_CPI`
+  à 10 épisodes tout juste) ; liquidité sur toute l'histoire, sans base partagée
+  (`M2` : 2 épisodes depuis 2015). La base déplace un même chiffre de 30 points.
+- **Trouvé** : octobre 2025 absent du CPI chez FRED, donc pas de variation
+  annuelle d'octobre 2026. Recoupé au MCP : 27/27, écart 5·10⁻⁶.
+- Suite : 10c-1, en mesurant d'abord le coût des dix appels FRED.
+
 ## 2026-11-15 19:20 UTC — pilote local : 6b-2, le passage unique du backtest
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 18:45 ; `#237`

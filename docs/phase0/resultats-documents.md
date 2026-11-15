@@ -93,4 +93,77 @@ postérieure au 2024-11-15, la fenêtre est **tronquée** par l'index et c'est
 
 ## 5. Résultats
 
-*À remplir après la lecture, sans toucher aux §1 à §4.*
+Lecture faite le 2026-11-15 vers 22:25 UTC, **après** le commit du protocole
+(`94876f5`). Le client MCP a enregistré chaque réponse entière sur disque (55
+à 167 Ko) ; `--freeze` en a tiré les **236 lignes** du §2 dans
+`resultats-index.json`. `python -m scripts.measure_resultats_documents` rejoue
+tout ; `tests/test_measure_resultats_documents.py` épingle les nombres
+ci-dessous.
+
+**Un écart au §1, écrit ici** : AIXA ne rend pas `out_of_coverage` mais
+**404 « Ticker AIXA introuvable »**, sans étiquette `error`. Compté
+`hors_couverture` comme prévu, mais la route ne nomme pas la cause — deux
+symboles d'un même émetteur sortent par deux portes différentes. Aucun index
+n'est tronqué : la plus ancienne ligne de `recent` précède le 2024-11-15 pour
+les huit titres servis.
+
+### 5.1 Verdict : les trois critères tranchent
+
+| symbole | profil | 8-K 2.02 | 10-Q | 10-K | appariés | écart 10-Q (méd. ; min-max) | écart 10-K | 2.02 non appariés |
+|---|---|---:|---:|---:|---:|---|---|---:|
+| RIO | étranger (52 6-K, 2 20-F) | 0 | 0 | 0 | — | — | — | — |
+| AIXA, AIXA.DE, 6525.T | hors couverture | — | — | — | — | — | — | — |
+| EOG | domestique | 15 | 6 | 2 | 8/8 | 0 ; 0-0 | 0 ; 0-0 | **7** |
+| TMDX | domestique | 9 | 6 | 2 | 8/8 | 0 ; 0-0 | 0 ; 0-0 | 1 |
+| TTAN | domestique | 8 | 7 (1 /A) | 3 (1 /A) | 8/8 | 3 ; 0-7 | 16,5 ; 13-20 | 0 |
+| RS | domestique | 8 | 6 | 2 | 8/8 | 6,5 ; 6-8 | 8 ; 8-8 | 0 |
+| MPWR | domestique | 8 | 6 | 2 | 8/8 | 4,5 ; 4-6 | 23,5 ; 22-25 | 0 |
+| KEX | domestique | 8 | 6 | 2 | 8/8 | 10 ; 7-12 | 19 ; 19-19 | 0 |
+| ARDX | domestique | 10 | 6 | 2 | 8/8 | 0 ; 0-0 | 0 ; 0-0 | 2 |
+
+- **C1 tenu : 56 rapports périodiques sur 56 appariés**, 7 titres domestiques
+  sur 7 à 100 %. Le 8-K 2.02 de l'index est la clé du communiqué, sans un appel
+  de plus que ce que `/filings` fait déjà.
+- **C2 tenu : médiane panel 4 jours** (10-Q : 2,5 j, 0 à 12 ; 10-K : 8 j, 0 à
+  25). Communiqué et MD&A se servent comme **deux documents datés chacun** —
+  et pour **EOG, TMDX et ARDX** les deux dates coïncident à chaque trimestre :
+  deux documents, le même jour.
+- **C3 : RIO n'a aucun communiqué identifiable dans l'index** — 52 6-K, aucun
+  ne porte de rubrique (0 sur 52). Servi `null`,
+  `results_document_not_identifiable_in_index`. Avec AIXA, AIXA.DE et 6525.T,
+  **4 symboles sur 11 du panel** n'ont pas de document de résultats par cette
+  voie.
+
+### 5.2 Ce que le verdict cache
+
+- **Un 8-K 2.02 n'est pas toujours un communiqué.** EOG en dépose deux par
+  trimestre : le communiqué (`2.02,7.01,9.01`, 6 à 13 Mo, le jour du 10-Q) et,
+  vers le 10 du premier mois, un **2.02 seul, sans pièce jointe** (`9.01`
+  absent, 147 à 177 Ko) — 7 sur 7 des non appariés. ARDX en a deux en janvier
+  (`2.02,8.01,9.01`, ~155 Ko), au moment de la conférence santé de début
+  d'année. Le module de 13-2 ne peut donc pas prendre « le dernier 2.02 » ni
+  « tout 2.02 » sans regarder ses rubriques voisines.
+- **La règle « le plus tardif » a mal apparié un rapport sur 56** : le 10-K
+  de TMDX, déposé le 2026-02-27, est apparié au 8-K 2.02 du **même jour**
+  (173 Ko) et non au communiqué du **2026-02-24** (498 Ko). Les deux portent
+  `2.02,9.01` : la rubrique `9.01` ne les sépare pas. L'écart vrai du 10-K de
+  TMDX est donc probablement de 3 jours, pas 0 ; ni C1 ni C2 ne bougent (un
+  appariement existe dans les deux cas, et la médiane panel resterait ≥ 1).
+  Ce que porte ce second 8-K ne se lit pas dans l'index — c'est le travail de
+  13-1. La règle du protocole n'est pas corrigée après coup.
+- **Le poids d'un dépôt entier ne dit rien du texte** (M5) : 8-K 2.02 de
+  147 Ko à 12,8 Mo (médiane EOG 6,1 Mo, contre 0,5 à 1,6 Mo ailleurs) ; 10-Q et
+  10-K de 5,3 à 24,2 Mo, XBRL et pièces compris. Aucun ne passerait le plafond
+  MCP de 200 Ko tel quel : 13-1 mesure ce que pèse le texte seul.
+
+### 5.3 Ce que 13-1 reçoit
+
+- La clé : le 8-K dont `items` contient `2.02`, apparié au rapport périodique
+  par la fenêtre `[reportDate, filingDate du rapport]` ; deux documents datés.
+- À trancher sur le TEXTE, liste écrite ici avant la sonde : (a) la pièce
+  `EX-99.1` existe-t-elle pour chaque 8-K 2.02 apparié, et que porte un 2.02
+  sans `9.01` (EOG) ; (b) le second 2.02 de TMDX du 2026-02-27 ; (c) la taille
+  du communiqué et du MD&A en texte, au format servi ; (d) l'extraction du
+  MD&A par `edgartools` 5.49.0 (Item 2 du 10-Q, Item 7 du 10-K).
+- `www.sec.gov` refuse le poste sans contact déclaré : la sonde de 13-1 se
+  lance là où `SEC_EDGAR_USER_AGENT` existe, ou par une route servie.

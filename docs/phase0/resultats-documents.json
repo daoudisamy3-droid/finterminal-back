@@ -1,0 +1,818 @@
+{
+ "window": [
+  "2024-11-15",
+  "2026-11-15"
+ ],
+ "symbols": {
+  "RIO": {
+   "profile": "étranger",
+   "truncated": false,
+   "forms": {
+    "8-K": 0,
+    "8-K_2.02": 0,
+    "6-K": 52,
+    "10-Q": 0,
+    "10-K": 0,
+    "20-F/40-F": 2
+   },
+   "six_k_with_items": 0,
+   "six_k_with_items_share": 0.0
+  },
+  "AIXA": {
+   "profile": "hors_couverture",
+   "http_status": 404,
+   "error": null,
+   "detail": "Ticker AIXA introuvable"
+  },
+  "AIXA.DE": {
+   "profile": "hors_couverture",
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US."
+  },
+  "EOG": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 30,
+    "8-K_2.02": 15,
+    "6-K": 0,
+    "10-Q": 6,
+    "10-K": 2,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [
+    "2025-04-10",
+    "2025-07-09",
+    "2025-10-08",
+    "2026-01-12",
+    "2026-04-09",
+    "2026-07-09",
+    "2026-10-08"
+   ],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "10-K": {
+     "n": 2,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-K",
+     "reportDate": "2024-12-31",
+     "filingDate": "2025-02-27",
+     "release_filing_date": "2025-02-27",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-03-31",
+     "filingDate": "2025-05-01",
+     "release_filing_date": "2025-05-01",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-06-30",
+     "filingDate": "2025-08-07",
+     "release_filing_date": "2025-08-07",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-09-30",
+     "filingDate": "2025-11-06",
+     "release_filing_date": "2025-11-06",
+     "gap_days": 0
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-12-31",
+     "filingDate": "2026-02-24",
+     "release_filing_date": "2026-02-24",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-03-31",
+     "filingDate": "2026-05-05",
+     "release_filing_date": "2026-05-05",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-06-30",
+     "filingDate": "2026-08-04",
+     "release_filing_date": "2026-08-04",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-09-30",
+     "filingDate": "2026-11-05",
+     "release_filing_date": "2026-11-05",
+     "gap_days": 0
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 15,
+     "median": 6118326,
+     "min": 147381,
+     "max": 12802689
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 8052669.5,
+     "min": 5561017,
+     "max": 14315012
+    }
+   }
+  },
+  "TMDX": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 19,
+    "8-K_2.02": 9,
+    "6-K": 0,
+    "10-Q": 6,
+    "10-K": 2,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [
+    "2026-02-27"
+   ],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "10-K": {
+     "n": 2,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-K",
+     "reportDate": "2024-12-31",
+     "filingDate": "2025-02-27",
+     "release_filing_date": "2025-02-27",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-03-31",
+     "filingDate": "2025-05-08",
+     "release_filing_date": "2025-05-08",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-06-30",
+     "filingDate": "2025-07-30",
+     "release_filing_date": "2025-07-30",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-09-30",
+     "filingDate": "2025-10-29",
+     "release_filing_date": "2025-10-29",
+     "gap_days": 0
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-12-31",
+     "filingDate": "2026-02-24",
+     "release_filing_date": "2026-02-24",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-03-31",
+     "filingDate": "2026-05-05",
+     "release_filing_date": "2026-05-05",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-06-30",
+     "filingDate": "2026-08-04",
+     "release_filing_date": "2026-08-04",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-09-30",
+     "filingDate": "2026-11-05",
+     "release_filing_date": "2026-11-05",
+     "gap_days": 0
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 9,
+     "median": 498543,
+     "min": 173011,
+     "max": 793202
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 10577275.0,
+     "min": 7823710,
+     "max": 20979472
+    }
+   }
+  },
+  "TTAN": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 13,
+    "8-K_2.02": 8,
+    "6-K": 0,
+    "10-Q": 7,
+    "10-K": 3,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 3.0,
+     "min": 0,
+     "max": 7
+    },
+    "10-K": {
+     "n": 2,
+     "median": 16.5,
+     "min": 13,
+     "max": 20
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-Q",
+     "reportDate": "2024-10-31",
+     "filingDate": "2025-01-14",
+     "release_filing_date": "2025-01-13",
+     "gap_days": 1
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-01-31",
+     "filingDate": "2025-04-02",
+     "release_filing_date": "2025-03-13",
+     "gap_days": 20
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-04-30",
+     "filingDate": "2025-06-12",
+     "release_filing_date": "2025-06-05",
+     "gap_days": 7
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-07-31",
+     "filingDate": "2025-09-10",
+     "release_filing_date": "2025-09-04",
+     "gap_days": 6
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-10-31",
+     "filingDate": "2025-12-09",
+     "release_filing_date": "2025-12-04",
+     "gap_days": 5
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2026-01-31",
+     "filingDate": "2026-03-25",
+     "release_filing_date": "2026-03-12",
+     "gap_days": 13
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-04-30",
+     "filingDate": "2026-06-05",
+     "release_filing_date": "2026-06-04",
+     "gap_days": 1
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-07-31",
+     "filingDate": "2026-09-08",
+     "release_filing_date": "2026-09-08",
+     "gap_days": 0
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 8,
+     "median": 1599749.5,
+     "min": 1058714,
+     "max": 1722299
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 13578312.5,
+     "min": 11005973,
+     "max": 24231605
+    }
+   }
+  },
+  "6525.T": {
+   "profile": "hors_couverture",
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. 6525.T n'est pas un ticker US."
+  },
+  "RS": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 13,
+    "8-K_2.02": 8,
+    "6-K": 0,
+    "10-Q": 6,
+    "10-K": 2,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 6.5,
+     "min": 6,
+     "max": 8
+    },
+    "10-K": {
+     "n": 2,
+     "median": 8.0,
+     "min": 8,
+     "max": 8
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-K",
+     "reportDate": "2024-12-31",
+     "filingDate": "2025-02-27",
+     "release_filing_date": "2025-02-19",
+     "gap_days": 8
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-03-31",
+     "filingDate": "2025-05-01",
+     "release_filing_date": "2025-04-23",
+     "gap_days": 8
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-06-30",
+     "filingDate": "2025-07-30",
+     "release_filing_date": "2025-07-23",
+     "gap_days": 7
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-09-30",
+     "filingDate": "2025-10-28",
+     "release_filing_date": "2025-10-22",
+     "gap_days": 6
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-12-31",
+     "filingDate": "2026-02-26",
+     "release_filing_date": "2026-02-18",
+     "gap_days": 8
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-03-31",
+     "filingDate": "2026-04-29",
+     "release_filing_date": "2026-04-22",
+     "gap_days": 7
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-06-30",
+     "filingDate": "2026-07-28",
+     "release_filing_date": "2026-07-22",
+     "gap_days": 6
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-09-30",
+     "filingDate": "2026-10-27",
+     "release_filing_date": "2026-10-21",
+     "gap_days": 6
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 8,
+     "median": 741036.5,
+     "min": 592972,
+     "max": 859917
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 6739937.5,
+     "min": 5287131,
+     "max": 15124343
+    }
+   }
+  },
+  "MPWR": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 18,
+    "8-K_2.02": 8,
+    "6-K": 0,
+    "10-Q": 6,
+    "10-K": 2,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 4.5,
+     "min": 4,
+     "max": 6
+    },
+    "10-K": {
+     "n": 2,
+     "median": 23.5,
+     "min": 22,
+     "max": 25
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-K",
+     "reportDate": "2024-12-31",
+     "filingDate": "2025-03-03",
+     "release_filing_date": "2025-02-06",
+     "gap_days": 25
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-03-31",
+     "filingDate": "2025-05-05",
+     "release_filing_date": "2025-05-01",
+     "gap_days": 4
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-06-30",
+     "filingDate": "2025-08-04",
+     "release_filing_date": "2025-07-31",
+     "gap_days": 4
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-09-30",
+     "filingDate": "2025-11-05",
+     "release_filing_date": "2025-10-30",
+     "gap_days": 6
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-12-31",
+     "filingDate": "2026-02-27",
+     "release_filing_date": "2026-02-05",
+     "gap_days": 22
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-03-31",
+     "filingDate": "2026-05-04",
+     "release_filing_date": "2026-04-30",
+     "gap_days": 4
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-06-30",
+     "filingDate": "2026-08-05",
+     "release_filing_date": "2026-07-30",
+     "gap_days": 6
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-09-30",
+     "filingDate": "2026-11-03",
+     "release_filing_date": "2026-10-29",
+     "gap_days": 5
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 8,
+     "median": 840043.0,
+     "min": 530930,
+     "max": 1065212
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 7465027.0,
+     "min": 5437004,
+     "max": 14840490
+    }
+   }
+  },
+  "KEX": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 12,
+    "8-K_2.02": 8,
+    "6-K": 0,
+    "10-Q": 6,
+    "10-K": 2,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 10.0,
+     "min": 7,
+     "max": 12
+    },
+    "10-K": {
+     "n": 2,
+     "median": 19.0,
+     "min": 19,
+     "max": 19
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-K",
+     "reportDate": "2024-12-31",
+     "filingDate": "2025-02-18",
+     "release_filing_date": "2025-01-30",
+     "gap_days": 19
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-03-31",
+     "filingDate": "2025-05-12",
+     "release_filing_date": "2025-05-01",
+     "gap_days": 11
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-06-30",
+     "filingDate": "2025-08-11",
+     "release_filing_date": "2025-07-31",
+     "gap_days": 11
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-09-30",
+     "filingDate": "2025-11-10",
+     "release_filing_date": "2025-10-29",
+     "gap_days": 12
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-12-31",
+     "filingDate": "2026-02-17",
+     "release_filing_date": "2026-01-29",
+     "gap_days": 19
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-03-31",
+     "filingDate": "2026-05-08",
+     "release_filing_date": "2026-04-30",
+     "gap_days": 8
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-06-30",
+     "filingDate": "2026-08-05",
+     "release_filing_date": "2026-07-29",
+     "gap_days": 7
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-09-30",
+     "filingDate": "2026-11-06",
+     "release_filing_date": "2026-10-28",
+     "gap_days": 9
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 8,
+     "median": 1010499.0,
+     "min": 819349,
+     "max": 1130669
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 11650307.0,
+     "min": 8458431,
+     "max": 22352947
+    }
+   }
+  },
+  "ARDX": {
+   "profile": "domestique",
+   "truncated": false,
+   "forms": {
+    "8-K": 19,
+    "8-K_2.02": 10,
+    "6-K": 0,
+    "10-Q": 6,
+    "10-K": 2,
+    "20-F/40-F": 0
+   },
+   "reports": 8,
+   "matched": 8,
+   "matched_share": 1.0,
+   "orphans": [],
+   "unmatched_releases": [
+    "2025-01-13",
+    "2026-01-08"
+   ],
+   "gap_days": {
+    "10-Q": {
+     "n": 6,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    },
+    "10-K": {
+     "n": 2,
+     "median": 0.0,
+     "min": 0,
+     "max": 0
+    }
+   },
+   "pairs": [
+    {
+     "form": "10-K",
+     "reportDate": "2024-12-31",
+     "filingDate": "2025-02-20",
+     "release_filing_date": "2025-02-20",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-03-31",
+     "filingDate": "2025-05-01",
+     "release_filing_date": "2025-05-01",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-06-30",
+     "filingDate": "2025-08-04",
+     "release_filing_date": "2025-08-04",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2025-09-30",
+     "filingDate": "2025-10-30",
+     "release_filing_date": "2025-10-30",
+     "gap_days": 0
+    },
+    {
+     "form": "10-K",
+     "reportDate": "2025-12-31",
+     "filingDate": "2026-02-19",
+     "release_filing_date": "2026-02-19",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-03-31",
+     "filingDate": "2026-04-30",
+     "release_filing_date": "2026-04-30",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-06-30",
+     "filingDate": "2026-08-06",
+     "release_filing_date": "2026-08-06",
+     "gap_days": 0
+    },
+    {
+     "form": "10-Q",
+     "reportDate": "2026-09-30",
+     "filingDate": "2026-11-03",
+     "release_filing_date": "2026-11-03",
+     "gap_days": 0
+    }
+   ],
+   "size_bytes": {
+    "8-K_2.02": {
+     "n": 10,
+     "median": 620354.5,
+     "min": 152403,
+     "max": 3880387
+    },
+    "10-Q/10-K": {
+     "n": 8,
+     "median": 8585594.0,
+     "min": 7583726,
+     "max": 14242738
+    }
+   }
+  }
+ },
+ "panel": {
+  "domestic": [
+   "EOG",
+   "TMDX",
+   "TTAN",
+   "RS",
+   "MPWR",
+   "KEX",
+   "ARDX"
+  ],
+  "foreign": [
+   "RIO"
+  ],
+  "out_of_coverage": [
+   "AIXA",
+   "AIXA.DE",
+   "6525.T"
+  ],
+  "reports": 56,
+  "matched": 56,
+  "gap_days": {
+   "10-Q": {
+    "n": 42,
+    "median": 2.5,
+    "min": 0,
+    "max": 12
+   },
+   "10-K": {
+    "n": 14,
+    "median": 8.0,
+    "min": 0,
+    "max": 25
+   }
+  },
+  "gap_days_all_median": 4.0
+ },
+ "verdict": {
+  "C1_release_key_is_8k_202": true,
+  "C1_failing": [],
+  "C2_two_documents": true,
+  "C3_not_identifiable": [
+   "RIO"
+  ]
+ }
+}

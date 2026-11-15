@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 22:40 UTC — pilote local : 13-0, quel dépôt porte les résultats
+
+- **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 22:19:51 ;
+  aucune PR ouverte ; `#249` sans réponse, donc 12-1 passe `BLOQUÉ`.
+- **Livré en `#PR`** : Phase 0 seule, protocole poussé avant la lecture
+  (`94876f5`). Lot 13 découpé en 13-0 (index), 13-1 (texte), puis code.
+- **Mesuré** sur l'index de `ticker_filings` figé par le MCP : 56 rapports
+  périodiques sur 56 précédés de leur 8-K 2.02 ; écart médian 4 jours, nul
+  chez EOG, TMDX, ARDX. RIO : 52 6-K sans rubrique, pas de communiqué lisible.
+- **Coince** : le texte des documents est sur `sec.gov`, refusé au poste.
+  Suite : 13-1, la sonde du texte, à lancer avec `SEC_EDGAR_USER_AGENT`.
+
 ## 2026-11-15 22:55 UTC — pilote local : 12-0, ce que le fil d'actualités sert
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;

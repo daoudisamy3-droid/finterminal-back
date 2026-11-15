@@ -38,6 +38,7 @@ __all__ = [
     "REQUIRED_FIELDS",
     "CommitteeRiskError",
     "check_new_risk",
+    "claim_risk",
     "frozen_risks",
     "label_key",
     "validate_risk",
@@ -150,3 +151,32 @@ def check_new_risk(label: Any, frozen: Iterable[Mapping[str, Any]]) -> dict[str,
                 f"le tirage (risque #{row.get('id')}, {row['label']!r})"
             )
     return candidate
+
+
+def claim_risk(
+    side: str, label: Any, frozen: Iterable[Mapping[str, Any]]
+) -> dict[str, str] | None:
+    """La règle du baissier d'un tirage (lot 11d-2) : les colonnes de sa liaison
+    `committee_claim_risk`, `None` pour le haussier, ou `CommitteeRiskError`.
+
+    `side` est celui que la PIÈCE a donné (`check_claim_against_draw`), `frozen`
+    la sortie de `frozen_risks` au `drawn_at` du tirage. Le baissier APPORTE un
+    risque — la cellule du lot 11 l'exige, un baissier sans risque jouerait la
+    partie sans la règle ; le haussier n'en apporte pas, un risque de sa part
+    serait compté à un côté qui n'en a pas la charge.
+    """
+    if side == "BULL":
+        if label is not None:
+            raise CommitteeRiskError(
+                "new-risk : seul le baissier d'un tirage apporte un risque, "
+                "la pièce a fait de cet agent le haussier"
+            )
+        return None
+    if side != "BEAR":
+        raise CommitteeRiskError(f"side {side!r} : BULL ou BEAR attendu")
+    if label is None:
+        raise CommitteeRiskError(
+            "new-risk : le baissier d'un tirage apporte un risque absent du "
+            "dossier du titre, et ici aucun n'est donné"
+        )
+    return check_new_risk(label, frozen)

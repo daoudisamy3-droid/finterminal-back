@@ -146,7 +146,11 @@ def test_les_deux_cotes_d_un_tirage_se_jouent_puis_un_troisieme_est_refuse(monke
     with _Engine() as db:
         _tirage(monkeypatch, 1)
         assert record_claim.main([*_claim_args(SATURNE, "BULL"), "--draw-id", "1"]) == 0
-        assert record_claim.main([*_claim_args(JUPITER, "BEAR"), "--draw-id", "1"]) == 0
+        # Lot 11d-2 : le baissier d'un tirage APPORTE un risque neuf, sinon
+        # refus (`test_committee_claim_risk.py`). Ce test porte sur l'unicité
+        # du côté, donc le baissier vient en règle.
+        bear = [*_claim_args(JUPITER, "BEAR"), "--draw-id", "1", "--new-risk", "risque de change"]
+        assert record_claim.main(bear) == 0
         # Le haussier est déjà pris : refus, et l'affirmation n'est PAS écrite.
         assert record_claim.main([*_claim_args(SATURNE, "BULL"), "--draw-id", "1"]) == 2
         assert db.count(CommitteeClaim) == 2

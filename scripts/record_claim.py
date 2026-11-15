@@ -28,6 +28,13 @@ Garanties :
   donné — sinon refus (code 2), rien d'écrit. La liaison
   (`committee_claim_draw`) s'écrit dans la MÊME transaction que l'affirmation.
   Une affirmation sans `--draw-id` reste permise et ne compte pas au classement.
+- `--new-risk "<étiquette>"` (lot 11d-2) : le baissier d'un tirage APPORTE un
+  risque, refusé si sa clé est dans le dossier du titre STRICTEMENT avant le
+  `drawn_at` (`committee_risks.claim_risk`). Exigé du baissier d'un tirage,
+  refusé du haussier et sans `--draw-id`. La liaison `committee_claim_risk`
+  porte l'étiquette et sa clé ; le risque entre au dossier (`committee_risk`)
+  sauf si sa clé y est déjà, inscrite après le tirage — le tout dans la MÊME
+  transaction que l'affirmation.
 
 Codes de sortie : 0 succès, 2 saisie refusée, 3 base indisponible, 1 le reste.
 """
@@ -46,7 +53,13 @@ from sqlalchemy.exc import IntegrityError
 # Charge .env avant l'import de app.db.database, qui lit DATABASE_URL à l'import.
 from app import config  # noqa: F401
 from app.db import database as db_module
-from app.db.models import CommitteeClaim, CommitteeClaimDraw, CommitteeDraw
+from app.db.models import (
+    CommitteeClaim,
+    CommitteeClaimDraw,
+    CommitteeClaimRisk,
+    CommitteeDraw,
+    CommitteeRisk,
+)
 from app.services.committee_claims import (
     CATALOGUE,
     COMPARATORS,
@@ -55,6 +68,12 @@ from app.services.committee_claims import (
     validate_claim,
 )
 from app.services.committee_draws import CommitteeDrawError, check_claim_against_draw
+from app.services.committee_risks import (
+    CommitteeRiskError,
+    claim_risk,
+    frozen_risks,
+    validate_risk,
+)
 
 logger = logging.getLogger("record_claim")
 
@@ -85,7 +104,9 @@ def _render(fields: dict[str, Any]) -> None:
     print("  recorded_at     : pose par la BASE a l'insertion (jamais ici)")
 
 
-async def _write(fields: dict[str, Any], draw_id: int | None = None) -> int:
+async def _write(
+    fields: dict[str, Any], draw_id: int | None = None, new_risk: str | None = None
+) -> int:
     session_factory = db_module.AsyncSessionLocal
     if session_factory is None:
         logger.error(
@@ -95,6 +116,8 @@ async def _write(fields: dict[str, Any], draw_id: int | None = None) -> int:
         return 3
     async with session_factory() as session:
         side = None
+        risk = None
+        to_dossier = None
         if draw_id is not None:
             draw = (
                 await session.execute(select(CommitteeDraw).where(CommitteeDraw.id == draw_id))
@@ -107,6 +130,24 @@ async def _write(fields: dict[str, Any], draw_id: int | None = None) -> int:
             except CommitteeDrawError as exc:
                 logger.error("saisie refusee : %s (tirage #%s)", exc, draw_id)
                 return 2
+            dossier = (
+                await session.execute(
+                    select(CommitteeRisk).where(CommitteeRisk.symbol == draw.symbol)
+                )
+            ).scalars().all()
+            rows = [row.to_dict() | {"recorded_at": row.recorded_at} for row in dossier]
+            try:
+                risk = claim_risk(
+                    side, new_risk, frozen_risks(rows, symbol=draw.symbol, drawn_at=draw.drawn_at)
+                )
+            except CommitteeRiskError as exc:
+                logger.error("saisie refusee : %s (tirage #%s)", ascii(str(exc)), draw_id)
+                return 2
+            # Au dossier aussi, sinon le meme risque "neuf" resservirait a chaque
+            # tirage suivant du titre ; sauf si sa cle y est deja, inscrite APRES
+            # le tirage — le dossier la porte, la liaison porte la sienne.
+            if risk is not None and not any(r["label_key"] == risk["label_key"] for r in rows):
+                to_dossier = validate_risk({"symbol": draw.symbol, "label": risk["label"]})
         try:
             result = await session.execute(insert(CommitteeClaim).values(**fields))
             claim_id = result.inserted_primary_key[0]
@@ -116,18 +157,32 @@ async def _write(fields: dict[str, Any], draw_id: int | None = None) -> int:
                         claim_id=claim_id, draw_id=draw_id, side=side
                     )
                 )
+            if risk is not None:
+                await session.execute(
+                    insert(CommitteeClaimRisk).values(claim_id=claim_id, **risk)
+                )
+            if to_dossier is not None:
+                await session.execute(insert(CommitteeRisk).values(**to_dossier))
             await session.commit()
         except IntegrityError:
             # (draw_id, side) UNIQUE : ce tirage a deja son haussier ou son
-            # baissier. Rien n'est ecrit, l'affirmation non plus.
+            # baissier ; ou le meme risque vient d'entrer au dossier par une
+            # ecriture croisee. Rien n'est ecrit, l'affirmation non plus.
             await session.rollback()
             logger.error(
-                "saisie refusee : le tirage #%s a deja une affirmation %s", draw_id, side
+                "saisie refusee : le tirage #%s a deja une affirmation %s, ou "
+                "le risque vient d'entrer au dossier par une autre ecriture "
+                "(relancer pour le savoir)",
+                draw_id, side,
             )
             return 2
     print(f"\nInscrite : affirmation #{claim_id}.")
     if draw_id is not None:
         print(f"  liee au tirage #{draw_id} ({side}).")
+    if risk is not None:
+        print(f"  risque neuf : {ascii(risk['label'])}.")
+        if to_dossier is None:
+            print("  deja au dossier, inscrit APRES le tirage : pas de seconde ligne.")
     return 0
 
 
@@ -162,6 +217,11 @@ def main(argv: Iterable[str] | None = None) -> int:
         default=None,
         help="le tirage (scripts.record_draw) que cette affirmation joue",
     )
+    parser.add_argument(
+        "--new-risk",
+        default=None,
+        help="le risque neuf du BAISSIER d'un tirage, verbatim (exige --draw-id)",
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
@@ -184,13 +244,30 @@ def main(argv: Iterable[str] | None = None) -> int:
         logger.error("saisie refusee : %s", exc)
         return 2
 
+    # Ce qui se juge sans base, avant toute lecture : sans tirage aucun
+    # `drawn_at`, donc aucune liste figee ne jugerait le risque ; avec un
+    # tirage, le cote inscrit doit de toute facon etre celui de la piece.
+    if args.new_risk is not None and args.draw_id is None:
+        logger.error("saisie refusee : new-risk exige --draw-id (aucun tirage, aucune liste figee)")
+        return 2
+    if args.draw_id is not None:
+        try:
+            claim_risk(fields["side"], args.new_risk, [])
+        except CommitteeRiskError as exc:
+            logger.error("saisie refusee : %s", ascii(str(exc)))
+            return 2
+
     _render(fields)
+    if args.new_risk is not None:
+        print(f"  new_risk        : {ascii(args.new_risk.strip())}")
     if args.dry_run:
         print("\n--dry-run : rien n'a ete ecrit.")
         if args.draw_id is not None:
             print(f"  le tirage #{args.draw_id} n'a PAS ete lu : correspondance non verifiee.")
+        if args.new_risk is not None:
+            print("  le dossier du titre n'a PAS ete lu : nouveaute du risque non verifiee.")
         return 0
-    return asyncio.run(_write(fields, args.draw_id))
+    return asyncio.run(_write(fields, args.draw_id, args.new_risk))
 
 
 if __name__ == "__main__":  # pragma: no cover

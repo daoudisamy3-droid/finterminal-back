@@ -292,4 +292,39 @@ Ne fait pas : aucune route, aucun outil (95), aucun lien à une affirmation.
 dossier ? Si oui, `UNIQUE(symbol, label_key)` le refuserait quand la même clé a
 été inscrite APRÈS le tirage — exactement ce que la liste figée laisse passer.
 La liaison `committee_claim_risk` doit donc porter elle-même l'étiquette et sa
-clé, pas seulement un `risk_id`.
+clé, pas seulement un `risk_id`. — **Tranché en 11d-2, ci-dessous.**
+
+## 11d-2 — `record_claim --new-risk`, la règle du baissier
+
+Code : `committee_risks.claim_risk` (pur), table `committee_claim_risk`,
+`scripts/record_claim.py`. Tests : `tests/test_committee_claim_risk.py`.
+
+1. **Le baissier d'un tirage APPORTE un risque, c'est exigé** : sans
+   `--new-risk`, refus (code 2). La cellule du lot 11 en fait la règle du
+   baissier ; optionnelle, elle ne serait vérifiée que pour qui choisit de s'y
+   soumettre. **Le haussier n'en apporte pas** (refus), et **sans `--draw-id`
+   le drapeau est refusé** : aucun tirage, aucun `drawn_at`, aucune liste
+   figée. Une affirmation sans tirage reste permise sans risque, comme avant.
+   Seule assertion existante touchée : le baissier de
+   `test_committee_claim_draw.py`, qui vient maintenant avec son risque.
+2. **Refusé si sa clé est dans la liste figée** — inscriptions du titre
+   STRICTEMENT antérieures au `drawn_at` (`frozen_risks`, Phase 0 §4.1) ; la
+   ligne qui la porte est nommée. Une inscription à l'instant même du tirage,
+   ou après, ne compte pas.
+3. **La liaison porte l'étiquette, sa clé et le comparateur**, `claim_id`
+   UNIQUE et **aucune** unicité sur la clé : une clé inscrite après le tirage
+   laisse le baissier en règle, et rien dans la liaison ne le refuse.
+4. **Le risque entre aussi au dossier**, sinon le même risque « neuf »
+   resservirait à chaque tirage suivant du titre — sauf si sa clé y est déjà
+   (inscrite après le tirage) : pas de seconde ligne, le dossier garde la
+   sienne, la liaison la sienne.
+5. **Une seule transaction** : affirmation, liaison au tirage, liaison au
+   risque, entrée au dossier. Un refus de n'importe laquelle (côté déjà pris,
+   inscription croisée) n'écrit rien, l'entrée au dossier comprise.
+6. **`--dry-run` ne lit pas le dossier** et le dit : « nouveauté du risque non
+   vérifiée ». Ce qui se juge sans base (risque manquant, risque du haussier,
+   risque sans tirage) est refusé avant toute lecture, dry-run compris.
+
+Ne fait pas : aucune route, aucun outil (95), aucun `ALTER` (table neuve). La
+reformulation reste hors d'atteinte du code (Phase 0 §3), et le payload du
+comité ne sert pas encore le risque d'un baissier — à ouvrir avec la lecture.

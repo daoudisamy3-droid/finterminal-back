@@ -2349,7 +2349,7 @@ def register_discovery(server: FastMCP) -> None:
 
     # --- Portefeuille FICTIF de l'équipe du fonds ---------------------------
     #
-    # TROIS OUTILS, TOUS EN LECTURE, et l'absence d'un quatrième est la
+    # QUATRE OUTILS, TOUS EN LECTURE, et l'absence d'un outil d'écriture est la
     # garantie du lot. Il n'existe aucun outil MCP qui enregistre une
     # proposition : un modèle qui consulte ce livre ne peut pas récrire son
     # propre historique, et c'est l'ABSENCE d'outil — pas un contrôle d'accès —
@@ -2483,6 +2483,68 @@ def register_discovery(server: FastMCP) -> None:
         ne dit pas qu'il l'aurait été.
         """
         return await relay_get("/api/v1/fund/scorecard")
+
+    @server.tool()
+    async def fund_committee(
+        symbol: str | None = None,
+        agent: str | None = None,
+        side: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        """Le COMITÉ NOTÉ : chaque affirmation des agents, et son verdict FIGÉ s'il existe.
+
+        LECTURE SEULE, et il n'existe AUCUN outil pour inscrire une
+        affirmation ou figer un verdict. Une affirmation s'inscrit par un
+        script local (`python -m scripts.record_claim`), un verdict se fige
+        par le passage du soir (`scripts.resolve_claims`, job
+        `fund_valuation`, 23:30 UTC). Un agent qui se relit ne peut pas
+        récrire ce qu'il a affirmé.
+
+        Une ligne par affirmation, de la plus récente à la plus ancienne, dans
+        l'un de CINQ états — et **SEUL `frozen` porte un verdict** :
+
+        - `frozen` — le passage du soir a figé le verdict (`verdict`, avec
+          `claim_holds` et le rendement). C'est le seul que la notation par
+          agent comptera ;
+        - `pending` — la règle attend (pas encore de séance après
+          l'inscription, ou échéance non atteinte) ; `schedule` donne les
+          dates connues ;
+        - `unresolved` — l'échéance est passée et la série n'a plus de
+          séance : rien ne viendra, et ce n'est PAS un échec de
+          l'affirmation ;
+        - `awaiting_pass` — la règle trancherait déjà, mais le passage du soir
+          n'a pas encore figé. **Ni rendement ni `claim_holds` ne sont
+          servis** : la source peut encore réviser la série avant 23:30, et
+          un verdict lu dans la journée ne serait pas celui qui sera compté ;
+        - `unknown` — la lecture n'a pas pu calculer, `state_reason` dit
+          pourquoi (série muette, devise absente, règle qui refuse).
+          « Je n'ai pas pu regarder » n'est jamais « ça attend ».
+
+        Ne jamais compter un succès ou un échec hors de `frozen`, ni lire un
+        `unresolved` comme une affirmation fausse.
+
+        Filtres facultatifs : `symbol` (forme portefeuille), `agent`, `side`
+        (`BULL` ou `BEAR`). `limit` vaut 50 par défaut et **100 au plus** :
+        l'argument de chaque affirmation est un texte libre, et 200 lignes
+        figées dépassent le plafond de transport même avec des arguments vides
+        (mesuré, `docs/phase0/comite-lecture.md`). Une réponse trop lourde est
+        refusée en le disant — réduire alors `limit`.
+
+        `counts` compte les états de la page servie, `window.truncated` dit si
+        la liste est coupée, avec `rows_available` à côté.
+
+        Base injoignable → `unavailable_reason: "store_unreachable"`.
+        """
+        params: dict[str, Any] = {"limit": limit}
+        if symbol is not None:
+            params["symbol"] = symbol
+        if agent is not None:
+            params["agent"] = agent
+        if side is not None:
+            params["side"] = side
+        return await relay_get(
+            "/api/v1/fund/committee", params, narrow_with="un `limit` plus petit"
+        )
 
     @server.tool()
     async def exclusions_check(symbols: str) -> dict[str, Any]:

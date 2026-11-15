@@ -53,6 +53,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   Il est épinglé par **huit assertions dans sept fichiers de test**, dont une qui
   porte sur un APPEL et qu'aucun motif de nom n'attrape. Les retrouver :
   `grep -rln "list_tools()" tests/`, puis lire les assertions de chacun.
+  **Le grep nu ramasse aussi les `.pyc`** de `tests/__pycache__/` dès qu'un
+  test a tourné, et `pytest` sort alors « no match » — mesuré le 2026-11-12 :
+  ajouter `--include=*.py`. Un outil `fund_*` casse en plus une NEUVIÈME
+  assertion, la liste de famille de `test_fund_book.py`, qui n'est pas un
+  compteur mais une décision : la mettre à jour en écrivant pourquoi l'outil
+  est en lecture.
 - **Ne jamais exporter `FINTERMINAL_API_KEY` pendant `pytest`** : le contrôle
   d'accès s'active et chaque appel de test sort en 401. `conftest.py` neutralise
   `DATABASE_URL`, pas celle-là.

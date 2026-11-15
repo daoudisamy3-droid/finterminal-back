@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-12 00:04 UTC — lot 11c-2c-2 : l'outil MCP `fund_committee`
+
+- **Entrée** : pas de `PAUSE`, verrou libre, `#222` verte et `clean` ; quatre
+  tickets `arbitrage` sans réponse. `#222` retentée une fois à 00:06 UTC
+  (dernier job fini 23:33, prochain 21:30) — **refusée** (« Merge Without Review »).
+- **Pris** : 11c-2c-2 ; **`#223`**, empilée sur `#222`, base `main`.
+- **Fait** : `fund_committee` relaie `/fund/committee` (92 outils) ; 3 tests
+  rouges puis verts ; refus 422 au-delà de 100 vérifié en relais réel.
+- **Trouvé** : `grep -rln` ramasse les `.pyc` ; doctrine corrigée (`--include`).
+- **Suivant** : Daoudi fusionne `#222` puis `#223` ; 11c-3 depuis la branche de `#223`.
+
 ## 2026-11-11 23:02 UTC — lot 11c-2c-1 : `#222` remise sur `main`, attend Daoudi
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; quatre tickets `arbitrage` sans

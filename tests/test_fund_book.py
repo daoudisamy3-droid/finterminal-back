@@ -617,17 +617,23 @@ def test_AUCUNE_route_d_ecriture_n_existe_sous_le_prefixe_du_fonds():
 
 
 def test_AUCUN_outil_MCP_du_fonds_n_evoque_une_ecriture():
-    """Et le verrou côté MCP : trois outils, tous en lecture.
+    """Et le verrou côté MCP : quatre outils, tous en lecture.
 
     C'est l'ABSENCE d'outil, et non un contrôle d'accès, qui empêche un modèle
-    de récrire son propre historique. Un quatrième outil nommé `record_*`,
-    `set_*` ou `add_*` casserait ce test — c'est le but.
+    de récrire son propre historique. Un outil nommé `record_*`, `set_*` ou
+    `add_*` casserait ce test — c'est le but.
+
+    Le quatrième, `fund_committee` (lot 11c-2c-2), a été ajouté à la liste
+    PARCE QU'il relaie une route GET et rien d'autre : le comité s'inscrit
+    par `scripts.record_claim` et se fige par `scripts.resolve_claims`, deux
+    scripts locaux, et aucune route d'écriture n'existe pour lui
+    (`test_aucune_route_d_ecriture_sur_le_comite`).
     """
     from app.mcp_server import build_server
 
     tools = run(build_server().list_tools())
     fund = [t.name for t in tools if t.name.startswith("fund")]
-    assert fund == ["fund_proposals", "fund_book", "fund_scorecard"]
+    assert fund == ["fund_proposals", "fund_book", "fund_scorecard", "fund_committee"]
     interdits = ("record", "set_", "add_", "create", "write", "delete", "update")
     for name in fund:
         assert not any(mot in name for mot in interdits), name

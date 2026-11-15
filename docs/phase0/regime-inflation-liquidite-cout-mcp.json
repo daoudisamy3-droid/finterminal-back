@@ -1,0 +1,25 @@
+{
+ "note": "Bornes hautes a froid lues par le MCP FinTerminal (production) le 2026-11-15, horloge du poste (date -u +%s.%N) avant l'appel et a l'arrivee du resultat. Comptent le transport MCP et le delai de l'agent. Cle de cache jamais demandee : date de debut inedite.",
+ "probes": [
+  {
+   "tool": "macro_us_net_liquidity",
+   "args": {"observation_start": "2014-01-03"},
+   "fred_reads": ["WALCL", "WDTGAL", "RRPONTSYD"],
+   "result": "http 200, source fred, 661 points, 10 mercredis ecartes, dernier 2026-11-04",
+   "clock_before": 1794771665.515,
+   "clock_after": 1794771668.109,
+   "upper_bound_seconds": 2.594
+  },
+  {
+   "tool": "macro_us_series",
+   "args": {"series_key": "FORWARD_INFLATION_5Y5Y", "observation_start": "2003-01-03"},
+   "fred_reads": ["T5YIFR"],
+   "result": "API http 200 avec 590 845 octets, refuse au transport (payload_too_large, plafond 204 800)",
+   "clock_before": 1794771675.497,
+   "clock_after": 1794771678.188,
+   "upper_bound_seconds": 2.691
+  }
+ ],
+ "health_deep_fred_latency_ms": 304.2,
+ "health_deep_at": "2026-11-15T19:40:22Z"
+}

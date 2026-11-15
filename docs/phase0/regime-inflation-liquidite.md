@@ -267,3 +267,42 @@ pas ici. Trois grandeurs le bornent, chacune nommée pour ce qu'elle est :
 
 Sinon, **au rafraîchissement**, avec sa planification, son seuil `/health` et
 le `cron-watchdog`.
+
+## 4. Mesures du 2026-11-15 — `python -m scripts.measure_regime_inflation_liquidite_cout`
+
+Trace : `docs/phase0/regime-inflation-liquidite-cout.json` ; bornes MCP figées
+dans `docs/phase0/regime-inflation-liquidite-cout-mcp.json`.
+
+**Un écart d'ordre à dire** : les deux sondes MCP (§3.2, point 1) ont été
+faites **avant** le commit du protocole (`6ad7a04`), en explorant ce qui était
+mesurable. Les seuils du §3.3 ne sont pas tirés d'elles — la borne de 10 s est
+le tiers d'un délai du dépôt, et elle passe avec un facteur 3,7 — mais l'ordre
+écrit au §3 n'a pas été tenu pour elles.
+
+| grandeur | mesure | règle | |
+|---|---:|---:|---|
+| à froid, production (MCP), `macro_us_net_liquidity` depuis le 2014-01-03 — 3 lectures, 661 points | **≤ 2,59 s** | ≤ 10 s | tient |
+| à froid, production (MCP), `FORWARD_INFLATION_5Y5Y` depuis le 2003-01-03 — 6 227 lignes, réponse de 590 845 o | **≤ 2,69 s** | ≤ 10 s | tient |
+| à froid, poste, 11 CSV complets en parallèle | 0,11 s (1,48 s en série) | ≤ 10 s | tient |
+| à chaud, 11 `json.loads` + parse + liquidité nette + `describe_axes` | **120 ms** médiane, 162 ms au pire, 20 passages | ≤ 0,3 s | tient |
+| plus grosse entrée de cache (`T5YIE`, 6 227 lignes) | **641 Ko** | ≤ 1 Mo | tient |
+
+Les onze entrées pèsent **3,3 Mo** ensemble dans Redis, dont 2,6 Mo pour les
+quatre quotidiennes. `health(deep=true)` mesurait FRED à 304 ms le même soir
+pour un appel court.
+
+**Ce que la mesure du poste ne dit pas** : 0,11 s pour onze histoires
+complètes, c'est un export servi depuis un cache de FRED, pas le temps de
+`series/observations`. C'est la borne MCP, mesurée sur le chemin du dépôt en
+production, qui lie la décision — et elle compte le délai de l'agent, donc le
+vrai temps est plus court.
+
+**Verdict de la règle : à la requête.** Aucun jeu reconstruit, donc ni
+planification, ni seuil `/health`, ni `cron-watchdog` — et aucun cron à créer à
+la main sur Railway (celui de l'axe stress, `cron-regime`, attend toujours :
+`macro_regime_stress` est à `no_rows` dans `/health` ce soir).
+
+**Ce que ça impose à 10c-1c** : les lectures sont exactement celles du §3.1,
+au TTL de leur fréquence (`ttl_key_for` pour les clés du registre), pour que le passage à froid ne se paie
+qu'une fois par TTL ; une série muette est servie `null` avec sa raison par
+`describe_axes`, jamais la requête entière en erreur.

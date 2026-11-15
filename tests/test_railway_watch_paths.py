@@ -1,14 +1,22 @@
 """Les motifs de surveillance Railway sont POSITIFS, et cette liste les garde.
 
-**Pourquoi ce fichier existe.** La dette D8 — une fusion peut faire manquer un
-passage de cron, parce que chaque commit sur `main` redéploie les onze services
-cron — a d'abord été « corrigée » le 2026-11-15 avec
-`watchPatterns: ["**", "!docs/**", "!**/*.md"]`. **Mesuré : ça ne marche pas.**
-Un commit ne touchant QUE `docs/` a redéployé les onze crons à 14:07:14, exactement
-comme avant. La négation n'a pas vétoé le `**`.
+**Attention, et c'est le plus important de ce fichier : au 2026-11-15 les motifs
+ne sont PAS honorés par Railway, et la dette D8 est toujours OUVERTE.** Deux
+configurations ont été posées sur les onze crons, écrites puis **relues** par
+l'API, et toutes deux mesurées sans effet :
 
-La forme qui tient est donc **positive seulement** : on énumère ce qui influe sur
-l'artefact déployé, et rien d'autre ne déclenche.
+| essai | motifs | ce qu'on a mesuré |
+|---|---|---|
+| 1 | `["**", "!docs/**", "!**/*.md"]` | `#229`, qui ne touchait QUE `docs/`, a redéployé les onze à **14:07:14** |
+| 2 | positifs seulement (la liste ci-dessous) | `#230`, qui ne touchait QUE `docs/` et `tests/`, a redéployé les onze à **14:18:05** |
+
+L'hypothèse non vérifiée est que le champ lu par la plateforme n'est pas celui
+que `serviceInstanceUpdate` écrit. Le prochain pas demande l'interface : poser
+les Watch Paths à la main sur un seul service, puis relire par l'API.
+
+**Ce fichier garde donc une liste qui ne mord pas encore**, et il la garde quand
+même — parce que le jour où elle mordra, le risque qu'elle crée sera pire que le
+défaut qu'elle répare, et il sera trop tard pour s'en souvenir.
 
 **Le risque que ce choix crée, et c'est tout l'objet du test.** Une liste
 positive se périme par le haut : le jour où une entrée de premier niveau

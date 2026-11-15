@@ -50,12 +50,17 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
 - **Le compteur d'outils MCP se lit par `list_tools()`**, jamais par un grep,
   jamais de mémoire :
   `python -c "import asyncio; from app.mcp_server import build_server; print(len(asyncio.run(build_server().list_tools())))"`.
-  Il est épinglé par **huit assertions dans sept fichiers de test**, dont une qui
+  Il est épinglé par **neuf assertions dans huit fichiers de test** (compté le
+  2026-11-15 au lot 10c-1c : `test_portfolio_stress.py` porte un compteur du
+  module data que « huit dans sept » avait perdu, et la CI de `#242` est sortie
+  rouge dessus), dont une qui
   porte sur un APPEL et qu'aucun motif de nom n'attrape. Les retrouver :
-  `grep -rln "list_tools()" tests/`, puis lire les assertions de chacun.
+  `grep -rln "list_tools()" tests/`, puis lire les assertions de chacun —
+  **la liste ENTIÈRE, jamais coupée par `head`** (c'est ainsi que le neuvième a
+  été manqué), et recouper par `grep -rnE "len\(.*\) == <ancien total>" tests/`.
   **Le grep nu ramasse aussi les `.pyc`** de `tests/__pycache__/` dès qu'un
   test a tourné, et `pytest` sort alors « no match » — mesuré le 2026-11-12 :
-  ajouter `--include=*.py`. Un outil `fund_*` casse en plus une NEUVIÈME
+  ajouter `--include=*.py`. Un outil `fund_*` casse en plus une DIXIÈME
   assertion, la liste de famille de `test_fund_book.py`, qui n'est pas un
   compteur mais une décision : la mettre à jour en écrivant pourquoi l'outil
   est en lecture.

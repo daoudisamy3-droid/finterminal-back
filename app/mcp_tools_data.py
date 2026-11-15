@@ -1191,6 +1191,40 @@ def register(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def macro_regime_inflation_liquidity() -> dict[str, Any]:
+        """Axes inflation et liquidité du régime macro : par série, valeur,
+        date et PERCENTILE historique. Aucun seuil, aucun régime étiqueté :
+        un percentile de 89 n'est ni « inflation élevée » ni un signal, c'est
+        une coordonnée. MESURE, jamais un verdict ni un conseil.
+
+        `inflation` : CPI, CORE_CPI, PCE (variation sur 12 mois, %), points
+        morts 5 et 10 ans et 5y5y (niveau, %). `liquidity` : liquidité nette
+        (bilan − TGA − ON RRP), bilan de la Fed, réserves (variation sur 52
+        semaines, %) et M2 (variation sur 12 mois, %). La grandeur est dite
+        par `quantity`.
+
+        **Un percentile ne se lit qu'avec sa BASE** (`base`, `first_date`,
+        `n`) : mesuré, la base déplace le même chiffre de 30 points
+        (sous-jacente de septembre 2026 : 76ᵉ depuis 2003, 45ᵉ depuis 1958).
+        Inflation : fenêtre commune depuis le 2003-01-02, partagée
+        (`shared_base: true`). Liquidité : toute l'histoire de chaque série,
+        NON partagée (`shared_base: false`) — ses quatre percentiles ne
+        parlent pas du même passé. `episodes` compte les franchissements
+        montants de la médiane ; `few_episodes` dit quand il y en a moins de
+        10 (percentile vrai, mais faible).
+
+        Variation annuelle absente (octobre 2025 n'existe pas dans le CPI chez
+        FRED) : la position servie est la dernière qui existe, avec SA date,
+        et `latest_unavailable_reason` le dit. Série que FRED n'a pas rendue :
+        `null` avec `unavailable_reason`, nommée dans `series_not_read`.
+        Séries au dernier millésime (révisions non suivies).
+
+        Calculé à l'appel sur les séries FRED cachées (~4 Ko). Clé FRED
+        absente : `source: "none"`, `unavailable_reason: "fred_key_missing"`.
+        """
+        return await relay_get("/api/v1/macro/us/regime/inflation-liquidity")
+
+    @server.tool()
     async def macro_calendar(days: int | None = None) -> dict[str, Any]:
         """Prochaines publications macro US (CPI, PPI, emploi, PIB, PCE, ventes
         de détail, JOLTS, inscriptions au chômage, production industrielle,

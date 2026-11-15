@@ -184,3 +184,28 @@ Code : `check_claim_against_draw` (pur, `app/services/committee_draws.py`) et
    classement (11c-3c-1).
 
 Ne fait pas : aucune route, aucun outil (93), aucune table neuve, aucun `ALTER`.
+
+## 11c-3c-1 — le classement, découpé
+
+Phase 0 du nul : `docs/phase0/comite-nul.md` (2026-11-15),
+`python -m scripts.measure_comite_nul`.
+
+1. **Le nul ne compte pas dans la force** : Bradley-Terry sur les seules
+   parties décisives, avec le terme de côté. Compté ½, le nul biaise l'écart de
+   −0,16 à −0,18 logit (pour 0,40) quelle que soit la taille ; sur les
+   décisives seules le biais s'éteint (+0,009 à 200 tirages) dans les deux
+   mondes simulés. **Les nuls sont comptés et servis à part**, par agent.
+   Ceci remplace le « nul compté ½ » de §11c-3c, point 2.
+2. **Pas de Davidson** : 1,8 % de RMSE gagnée, un paramètre de plus, et un
+   biais qui reste à −0,033 à 400 tirages si le nul ne dépend pas de la force.
+3. **Non identifiable → `null` nommé** (22 % des cas à 25 tirages, 4,2 % à 50).
+4. **100 tirages par paire**, pas 50 : sur les décisives, le signe est juste
+   79,0 % du temps à 50 tirages dans le monde du nul indépendant, 91,4 % à 100.
+5. **Seuls comptent les tirages liés** (`committee_claim_draw`) et figés des
+   deux côtés — une affirmation sans tirage ne joue pas (§11c-3d-2, point 5).
+
+| morceau | ce qu'il livre |
+|---|---|
+| **11c-3c-1a** | la Phase 0 du nul et ce découpage — **fait** |
+| **11c-3c-1b** | le module pur : parties dérivées des verdicts figés liés à un même tirage, Bradley-Terry à K agents (référence somme nulle, graphe connexe exigé), seuil par agent, `null` nommé ; la lecture en base |
+| **11c-3c-1c** | la route et l'outil MCP qui servent le classement, Phase 0 de taille comprise |

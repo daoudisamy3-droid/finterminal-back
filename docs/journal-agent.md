@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 18:25 UTC — pilote local : 6b-0, la famille du backtest
+
+- **Entrée** : pas de `PAUSE`, verrou posé sur `verrou-agent` ; `#234` **verte**,
+  prête ; aucun ticket ouvert.
+- **Famille commitée AVANT toute mesure** (`dcd7258`) : 8 membres, 5 candidats
+  distincts (à 9 lignes le plafond ne mord jamais en taille égale), référence
+  = taille égale nue ; univers = 9 Select Sector SPDR de 1998-12 (MCP, 336 mois).
+- **Mesuré** (simulation, 200 cas par case) : test à sa taille (4,0 %) ;
+  **81,5 % de puissance à IR 0,6** sur 6 783 séances, 23,5 % à IR 0,3.
+- **Décidé** : option C non déclenchée ; 6b-1 moteur pur, 6b-2 passage unique
+  écrit dans `docs/`, route et outil seulement si le SPA rejette.
+- **Livré en `#236`** (empilée sur `#234`). Suite : 6b-1.
+
 ## 2026-11-15 17:40 UTC — pilote local : les quatre arbitrages délégués
 
 - **Entrée** : pas de `PAUSE` ; verrou refusé en mode pilote (le pilote le

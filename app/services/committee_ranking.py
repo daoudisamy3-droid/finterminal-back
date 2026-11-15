@@ -59,6 +59,7 @@ import math
 from collections.abc import Iterable, Mapping
 from typing import Any
 
+import numpy as np
 from sqlalchemy import select
 
 from app.db.models import CommitteeClaim, CommitteeClaimDraw, CommitteeVerdict
@@ -75,7 +76,19 @@ __all__ = [
     "games_from_links",
     "rank",
     "read_ranking",
+    "serve_ranking",
 ]
+
+#: La limite que le modèle ne lève pas, servie avec le classement (11c-3c-1c).
+INDEPENDENCE = {
+    "assumed": True,
+    "note": (
+        "L'ajustement et ses erreurs-types supposent les parties indépendantes. "
+        "Elles ne le sont pas toutes : plusieurs tirages sur le même titre et la "
+        "même fenêtre sont départagés par une seule série, donc l'erreur-type "
+        "servie est optimiste."
+    ),
+}
 
 #: Parties par agent avant toute force servie (`docs/phase0/comite-nul.md` §3).
 MIN_GAMES_PER_AGENT = 100
@@ -146,24 +159,33 @@ def games_from_links(links: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     }
 
 
-def _solve(m: list[list[float]], v: list[float]) -> list[float] | None:
-    """Gauss avec pivot partiel ; None si la matrice est singulière."""
-    n = len(v)
-    a = [row[:] + [v[i]] for i, row in enumerate(m)]
-    scale = max((abs(x) for row in m for x in row), default=0.0) or 1.0
+def _solve(m: np.ndarray, v: np.ndarray) -> np.ndarray | None:
+    """Gauss avec pivot partiel, second membre vecteur ou matrice ; None si singulière.
+
+    Le seuil de pivot (1e-10 × le plus grand coefficient) est celui qui déclare
+    un ajustement non identifiable : `numpy.linalg.solve` ne lève que sur une
+    matrice EXACTEMENT singulière, et rendrait une force absurde sur une
+    matrice qui l'est à l'arrondi près.
+    """
+    a = np.array(m, dtype=float)
+    rhs = np.array(v, dtype=float).reshape(len(a), -1)
+    n = len(a)
+    scale = float(np.abs(a).max()) if n else 0.0
+    scale = scale or 1.0
     for c in range(n):
-        p = max(range(c, n), key=lambda r: abs(a[r][c]))
-        if abs(a[p][c]) <= 1e-10 * scale:
+        p = c + int(np.argmax(np.abs(a[c:, c])))
+        if abs(a[p, c]) <= 1e-10 * scale:
             return None
-        a[c], a[p] = a[p], a[c]
-        for r in range(c + 1, n):
-            f = a[r][c] / a[c][c]
-            for k in range(c, n + 1):
-                a[r][k] -= f * a[c][k]
-    out = [0.0] * n
+        if p != c:
+            a[[c, p]] = a[[p, c]]
+            rhs[[c, p]] = rhs[[p, c]]
+        f = a[c + 1:, c] / a[c, c]
+        a[c + 1:, c:] -= np.outer(f, a[c, c:])
+        rhs[c + 1:] -= np.outer(f, rhs[c])
+    out = np.zeros_like(rhs)
     for r in range(n - 1, -1, -1):
-        out[r] = (a[r][n] - sum(a[r][k] * out[k] for k in range(r + 1, n))) / a[r][r]
-    return out
+        out[r] = (rhs[r] - a[r, r + 1:] @ out[r + 1:]) / a[r, r]
+    return out.reshape(np.shape(v))
 
 
 def _components(agents: list[str], pairs: Iterable[tuple[str, str]]) -> int:
@@ -192,66 +214,58 @@ def fit_bradley_terry(
     """
     k = len(agents)
     index = {a: i for i, a in enumerate(agents)}
-    p = k  # s, puis θ_1 … θ_{K−1}
+    bull = np.array([index[b] for b, _, _ in decisive], dtype=np.intp)
+    bear = np.array([index[a] for _, a, _ in decisive], dtype=np.intp)
+    y = np.array([1.0 if won else 0.0 for _, _, won in decisive])
+    # θ = T·β_θ : T = [I_{K−1} ; −1ᵀ] porte la somme nulle (θ_K = −Σ θ_i).
+    # Le plan d'expérience n'est jamais construit : la ligne d'une partie vaut
+    # (1, (e_haussier − e_baissier)·T), donc l'information se lit sur le
+    # laplacien pondéré des parties — mesuré au lot 11c-3c-1c, la boucle par
+    # partie prenait 7,0 s à K = 100 (`docs/phase0/comite-classement.md`).
+    t = np.vstack([np.eye(k - 1), -np.ones((1, k - 1))])
+    flat_bb, flat_ab = bull * k + bear, bear * k + bull
 
-    def row(bull: str, bear: str) -> list[float]:
-        x = [0.0] * p
-        x[0] = 1.0
-        for agent, sign in ((bull, 1.0), (bear, -1.0)):
-            i = index[agent]
-            if i < k - 1:
-                x[1 + i] += sign
-            else:  # θ_K = −Σ θ_i
-                for j in range(1, p):
-                    x[j] -= sign
-        return x
+    def per_agent(values: np.ndarray) -> np.ndarray:
+        return np.bincount(bull, values, k) - np.bincount(bear, values, k)
 
-    design = [(row(b, a), 1.0 if won else 0.0) for b, a, won in decisive]
-    beta = [0.0] * p
-    info: list[list[float]] = []
+    beta = np.zeros(k)  # s, puis θ_1 … θ_{K−1}
+    info = np.zeros((k, k))
     converged = False
     for _ in range(_MAX_ITER):
-        grad = [0.0] * p
-        info = [[0.0] * p for _ in range(p)]
-        for x, y in design:
-            eta = sum(xi * bi for xi, bi in zip(x, beta))
-            prob = 1.0 / (1.0 + math.exp(-eta))
-            w = prob * (1.0 - prob)
-            for i in range(p):
-                if x[i]:
-                    grad[i] += (y - prob) * x[i]
-                    for j in range(p):
-                        if x[j]:
-                            info[i][j] += w * x[i] * x[j]
+        theta = t @ beta[1:]
+        prob = 1.0 / (1.0 + np.exp(-(beta[0] + theta[bull] - theta[bear])))
+        w = prob * (1.0 - prob)
+        lap = np.diag(np.bincount(bull, w, k) + np.bincount(bear, w, k))
+        lap -= (np.bincount(flat_bb, w, k * k) + np.bincount(flat_ab, w, k * k)).reshape(k, k)
+        info = np.empty((k, k))
+        info[0, 0] = w.sum()
+        info[0, 1:] = info[1:, 0] = t.T @ per_agent(w)
+        info[1:, 1:] = t.T @ lap @ t
+        grad = np.concatenate(([(y - prob).sum()], t.T @ per_agent(y - prob)))
         step = _solve(info, grad)
         if step is None:
             return None
-        beta = [b + d for b, d in zip(beta, step)]
-        if max(abs(b) for b in beta) > _MAX_ABS:
+        beta = beta + step
+        if np.abs(beta).max() > _MAX_ABS:
             return None
-        if sum(abs(d) for d in step) < _TOL:
+        if np.abs(step).sum() < _TOL:
             converged = True
             break
     if not converged:
         return None
 
-    # Covariance : colonnes de l'inverse de l'information, une résolution chacune.
-    cov_cols = []
-    for j in range(p):
-        e = [0.0] * p
-        e[j] = 1.0
-        col = _solve(info, e)
-        if col is None:
-            return None
-        cov_cols.append(col)
-    theta = beta[1:] + [-sum(beta[1:])]
-    var = [cov_cols[1 + i][1 + i] for i in range(k - 1)]
-    var.append(sum(cov_cols[1 + i][1 + j] for i in range(k - 1) for j in range(k - 1)))
+    # Covariance : l'inverse de l'information, une seule élimination.
+    cov = _solve(info, np.eye(k))
+    if cov is None:
+        return None
+    theta = list(beta[1:]) + [-float(beta[1:].sum())]
+    var = [cov[1 + i, 1 + i] for i in range(k - 1)]
+    var.append(cov[1:, 1:].sum())
     return {
-        "side_advantage": beta[0],
-        "side_advantage_se": math.sqrt(cov_cols[0][0]),
-        "strength": dict(zip(agents, theta)),
-        "strength_se": {a: math.sqrt(max(v, 0.0)) for a, v in zip(agents, var)},
+        "side_advantage": float(beta[0]),
+        "side_advantage_se": math.sqrt(cov[0, 0]),
+        "strength": {a: float(v) for a, v in zip(agents, theta)},
+        "strength_se": {a: math.sqrt(max(float(v), 0.0)) for a, v in zip(agents, var)},
     }
 
 
@@ -376,3 +390,39 @@ async def read_ranking(session_factory: Any) -> dict[str, Any]:
         for draw_id, side, agent, holds, base, end in rows
     )
     return rank(played["games"], played["not_played"])
+
+
+def serve_ranking(
+    ranking: Mapping[str, Any], *, agent: str | None, limit: int
+) -> dict[str, Any]:
+    """La forme servie par la route : `by_agent` filtré puis coupé, le reste intact. Pur.
+
+    `fit` et `games` restent ceux de TOUT le classement : l'échelle commune
+    exige tous les agents, et une coupe ne change ni l'ajustement ni les
+    forces (somme nulle sur les agents ajustés, pas sur les agents servis).
+    Le filtre `agent` est une égalité exacte (`agent_key: as_recorded`).
+
+    La coupe garde d'abord les agents qui ont le PLUS joué (puis l'ordre du
+    nom), comme `committee_scoring.serve_hit_rates` : trier par force mettrait
+    en tête des agents à `null`, et couper par ordre alphabétique cacherait
+    celui sur lequel il y a le plus à dire. Mesuré en Phase 0
+    (`docs/phase0/comite-classement.md`) : ~316 octets par agent au nom de 40
+    caractères, 646 agents sous le plafond MCP, 1 000 le débordent.
+    """
+    agents = [a for a in ranking["by_agent"] if agent is None or a["agent"] == agent]
+    agents.sort(key=lambda a: (-a["games"], a["agent"]))
+    served = agents[:limit]
+    return {
+        "fit": ranking["fit"],
+        "games": ranking["games"],
+        "by_agent": served,
+        "convention": ranking["convention"],
+        "independence": INDEPENDENCE,
+        "filters": {"agent": agent},
+        "window": {
+            "limit": limit,
+            "agents_returned": len(served),
+            "agents_available": len(agents),
+            "truncated": len(agents) > len(served),
+        },
+    }

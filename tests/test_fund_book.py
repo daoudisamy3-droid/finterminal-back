@@ -628,13 +628,17 @@ def test_AUCUN_outil_MCP_du_fonds_n_evoque_une_ecriture():
     par `scripts.record_claim` et se fige par `scripts.resolve_claims`, deux
     scripts locaux, et aucune route d'écriture n'existe pour lui
     (`test_aucune_route_d_ecriture_sur_le_comite`).
+
+    Le sixième, `fund_committee_ranking` (lot 11c-3c-1c), pour la même raison :
+    il relaie `GET /committee/ranking`, qui ne fait que LIRE les verdicts figés
+    et les tirages ; un tirage s'inscrit par `scripts.record_draw`, en local.
     """
     from app.mcp_server import build_server
 
     tools = run(build_server().list_tools())
     fund = [t.name for t in tools if t.name.startswith("fund")]
     assert fund == ["fund_proposals", "fund_book", "fund_scorecard", "fund_committee",
-                    "fund_committee_scores"]
+                    "fund_committee_scores", "fund_committee_ranking"]
     interdits = ("record", "set_", "add_", "create", "write", "delete", "update")
     for name in fund:
         assert not any(mot in name for mot in interdits), name

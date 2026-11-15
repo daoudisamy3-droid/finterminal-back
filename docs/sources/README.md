@@ -33,6 +33,7 @@ Chaque document déposé est accompagné d'un `.md` de même nom qui porte :
 | fichier | source | sert |
 |---|---|---|
 | `xtb-table-frais-commissions-2026-05-29.pdf` | XTB, barème officiel du 29/05/2026 | lot 8c, le coût complet d'un ordre (`xtb-table-frais-commissions-2026-05-29.md`) |
+| `chicagofed-nfci-calendrier-2026-11-15.md` (page web, HTML non déposé, empreinte citée) | Chicago Fed, calendrier de publication du NFCI | lot 6b-2, le délai de publication que rejoue le backtest |
 | `msci-islamic-index-series-methodology-2016-05.pdf` | MSCI, méthodologie des indices islamiques, **mai 2016** | lot 3, le filtre sectoriel charia (`msci-islamic-index-series-methodology-2016-05.md`) — **matériau de Phase 0 seulement, son actualité n'est pas établie** |
 
 ## Ce qui manque encore, et pourquoi

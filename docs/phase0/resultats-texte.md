@@ -130,5 +130,18 @@ qu'une section est bien la bonne (et pas l'entrée de la table des matières).
 
 ## 5. Résultats
 
-*(à remplir par le premier passage de `--fetch`, après le commit de ce
-protocole.)*
+**Pas encore de lecture** (2026-11-15, 22:50 UTC). Le protocole est poussé
+(commit `Lot 13-1 : protocole…`), la sonde et ses tests le suivent dans la même
+PR. Aucun document n'a été ouvert : le pilote local n'a pas de contact déclaré
+pour la SEC, et n'en fabrique pas.
+
+La commande, depuis la racine du dépôt, sur le poste où `.env` porte
+`SEC_EDGAR_USER_AGENT` :
+
+```
+.venv/Scripts/python -m scripts.measure_resultats_texte --fetch
+```
+
+Elle écrit `resultats-texte-brut.json` puis `resultats-texte.json`, à
+committer tels quels. Code 3 : rien n'est écrit, la cause est imprimée.
+122 documents, plusieurs requêtes chacun : la durée n'est pas mesurée.

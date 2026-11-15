@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-15 21:45 UTC — pilote local : 11d-0, la liste figée des risques
+## 2026-11-15 21:15 UTC — pilote local : 11d-0, la liste figée des risques
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
   `#244` fusionnée, aucune PR ni ticket ouvert.

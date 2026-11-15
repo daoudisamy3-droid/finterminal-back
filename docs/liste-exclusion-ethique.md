@@ -315,3 +315,79 @@ python -m scripts.measure_exclusion_sources            # les mesures de Phase 0
 
 Licences : usage personnel, citation, **aucune redistribution**. Chaque entrée
 porte l'URL qui la prouve.
+
+## 9. Une source MUETTE et une source REFUSÉE ne sortent pas du même code
+
+Ajouté le 2026-11-15, sur un défaut mesuré en production.
+
+**Ce qui s'est passé.** Le passage du 2026-11-14 à 04:04 UTC est sorti en **1**
+et `cron-exclusions` est resté **rouge**. Pourtant trois listes avaient été
+réécrites le même jour (ONU CS, UE, FCDO), trois étaient inchangées, et la
+septième — l'OHCHR — servait toujours sa liste du 2026-11-08. Le seul fait
+nouveau était un **403** de `www.ohchr.org`, c'est-à-dire exactement l'état que
+la section 5 appelle normal : *une source muette garde sa dernière liste et le
+dit, jamais une liste vide*.
+
+Le code sortait en 1 dès qu'une source sur sept portait `unreachable` **ou**
+`refused`. Un code non nul permanent est l'alarme que
+`scripts/check_schedules.py` nomme, dans son propre commentaire, destructrice de
+toutes les autres : c'est déjà pour cette raison que l'arriéré amont y sort en
+code 0.
+
+**La règle posée.** `refused` — le fichier a changé de forme et on refuse de le
+deviner — sort en **1** : plus personne ne sait ce qu'on sert, et cela ne se
+tolère jamais. `unreachable` sort en **0** avec un WARNING **tant que la liste
+encore servie reste sous le seuil d'âge du jeu** (`FRESHNESS_MAX_AGE_DAYS`,
+10 jours), et repasse en **1** au-delà. Le seuil porte sur l'âge de la liste
+**SERVIE** et non sur la durée du silence : trois jours de silence sur une liste
+écrite hier ne rendent aucun verdict faux, alors qu'une liste périmée
+**autorise** ce que la source devrait exclure — ce que le but du job appelle
+déjà « pire qu'une liste absente ».
+
+C'est le garde-fou `_upstream_backlog` du surveillant, appliqué à une autre
+famille : l'arriéré ne rougit pas, un arriéré qui **vieillit**, si. La décision
+vit dans `verdict()` de `scripts/refresh_exclusions.py`, une fonction **pure**,
+et `tests/test_exclusions_source_muette.py` la verrouille dans les deux sens —
+sans la seconde moitié, on aurait remplacé une alarme toujours allumée par une
+alarme jamais allumée.
+
+**Le cas `None` n'est pas le cas tolérant.** `served_age_days` nul signifie
+qu'aucun instantané n'a **jamais** été écrit pour cette source : on ne sert rien
+du tout. Il part donc dans les périmées, pas dans les fraîches.
+
+## 9 bis. Ce que le 403 de l'OHCHR n'est PAS, et ce qu'il reste à trancher
+
+Trois hypothèses ont été écartées par la mesure, pour qu'une relecture future ne
+les reprenne pas :
+
+| hypothèse | ce que la mesure dit |
+|---|---|
+| URL morte | **non** : le PDF A/HRC/63/20 du 25/09/2026 a été récupéré entier, **550 Ko**, depuis un autre réseau le 2026-11-15 |
+| `User-Agent` manquant | **non** : `USER_AGENT` est envoyé sur chaque appel depuis l'origine du lot, et il nomme le projet |
+| second hôte officiel disponible | **aucun trouvé** : ni UNISPAL ni `documents.un.org` ne publient ce symbole à une adresse stable que nous puissions lire |
+
+Le refus porte donc sur le **réseau de sortie**, et aucune ligne de ce dépôt ne
+le lèvera. **À ne pas « corriger » en déguisant le client en navigateur** : ce
+serait contourner un contrôle d'accès, et le dépôt n'a aucune raison de le faire
+pour un document que l'ONU publie en citation libre.
+
+**Conséquence, et c'est un arbitrage du product owner.** Tant que le 403 tient,
+la liste de l'OHCHR vieillit : le **2026-11-18** elle passera le seuil de
+10 jours et `cron-exclusions` redeviendra rouge, à juste titre. Deux issues, et
+la seconde n'est pas gratuite :
+
+1. **ne rien faire** : le service reste rouge, le verdict porte
+   `sources_missing`, et l'OHCHR — qui est avec l'AFSC l'une des deux seules
+   sources à porter le signal — vieillit sans borne ;
+2. **déposer le PDF dans `docs/sources/`** avec son empreinte et sa date, comme
+   le barème XTB et la méthodologie MSCI, et laisser le job le lire **en repli**
+   quand le téléchargement échoue. Cela ferait entrer un fichier **rafraîchi à
+   la main** dans une chaîne automatisée : la contrepartie est qu'un dépôt
+   oublié servirait une liste périmée en croyant servir un repli, et il faudrait
+   donc surveiller l'âge du fichier déposé comme celui d'une source.
+
+**À relever aussi, et non corrigé d'office** : la page de l'OHCHR annonce
+**214** sociétés pour la mise à jour 2026 quand nous en servons **212**. L'écart
+de deux lignes n'est pas expliqué. Le corriger en silence — en forçant un compte
+attendu — serait fabriquer un accord ; il est donc nommé ici et dans la `note` de
+la source, servie par `exclusions_sources`.

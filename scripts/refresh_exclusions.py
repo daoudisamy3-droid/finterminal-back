@@ -28,8 +28,31 @@ rapprochements déterministes (ticker publié, nom exact, nom nettoyé de sa for
 juridique) ; les candidats approchés demandent un humain et se proposent par
 `python -m scripts.propose_exclusion_matches`.
 
-Codes de sortie : 0 succès — y compris « rien n'a changé » —, 1 au moins une
-source en échec ou refusée, 2 usage invalide, 3 base indisponible.
+**Une source MUETTE et une source REFUSÉE ne sortent plus du même code**, et la
+mesure qui l'impose est du 2026-11-14 : l'OHCHR a répondu **403** depuis
+Railway, le job est sorti en 1, et `cron-exclusions` est resté **rouge** alors
+que trois listes avaient été réécrites le même jour et que l'OHCHR servait
+toujours la sienne — le comportement que la conception appelle normal. Un code
+non nul permanent est l'alarme que `scripts/check_schedules.py` nomme
+destructrice de toutes les autres.
+
+Donc : `refused` (le format a changé, on refuse de deviner) sort en **1**, un
+humain doit regarder. `unreachable` sort en **0** avec un WARNING **tant que la
+liste qu'on sert encore reste sous le seuil d'âge du jeu**, et repasse en 1
+au-delà — une liste périmée autorise ce qu'elle devrait exclure, ce que le but
+du job appelle « pire qu'une liste absente ». C'est le garde-fou
+`_upstream_backlog` du surveillant, appliqué à une autre famille.
+
+**Ce que le 403 n'est PAS** : ni une URL morte — le document A/HRC/63/20 du
+25/09/2026 a été récupéré entier (550 Ko) depuis un autre réseau le
+2026-11-15 —, ni un `User-Agent` manquant : `USER_AGENT` est envoyé sur chaque
+appel depuis l'origine et il nomme le projet. Le refus porte donc sur le réseau
+de sortie, et aucune ligne de ce dépôt ne le lèvera. À NE PAS « corriger » en
+déguisant le client en navigateur : ce serait contourner un contrôle d'accès.
+
+Codes de sortie : 0 succès — y compris « rien n'a changé » et une source muette
+dont la liste servie est encore fraîche —, 1 au moins une source refusée ou
+muette au-delà du seuil, 2 usage invalide, 3 base indisponible.
 """
 
 from __future__ import annotations
@@ -65,6 +88,38 @@ def _write(text: str) -> None:
     out.write(text + "\n")
     out.flush()
     out.detach()
+
+
+def verdict(
+    sources: dict[str, dict[str, Any]], seuil_jours: int
+) -> tuple[list[str], list[str], list[str]]:
+    """Range les sources en (refusées, muettes périmées, muettes fraîches).
+
+    Fonction PURE : elle ne lit ni base ni réseau, et c'est ce qui rend la règle
+    de rougissement testable sans fixture. Les trois listes sont disjointes, et
+    l'ordre du couple de retour est celui de la gravité.
+
+    **Une source muette n'est pas une source refusée.** Muette = l'hôte n'a pas
+    répondu, et sa dernière liste continue d'être servie. Refusée = le fichier a
+    changé de forme et on refuse de le deviner, donc plus personne ne sait ce
+    qu'on sert : ça ne se tolère jamais.
+
+    Le seuil porte sur `served_age_days`, l'âge de la liste **encore servie**, et
+    pas sur la durée du silence : trois jours de silence sur une liste écrite
+    hier ne rendent aucun verdict faux.
+    """
+    refusees = [k for k, v in sources.items() if v.get("outcome") == OUTCOME_REFUSED]
+    muettes = [k for k, v in sources.items() if v.get("outcome") == OUTCOME_UNREACHABLE]
+    # `served_age_days` nul = aucun instantané n'a JAMAIS été écrit, donc on ne
+    # sert rien. C'est le cas le plus grave, pas le plus tolérable : il part
+    # dans les périmées, jamais dans les fraîches.
+    perimees = [
+        k
+        for k in muettes
+        if (age := sources[k].get("served_age_days")) is None or age > seuil_jours
+    ]
+    fraiches = [k for k in muettes if k not in perimees]
+    return refusees, perimees, fraiches
 
 
 def _report(rapport: dict[str, Any]) -> None:
@@ -148,15 +203,25 @@ async def _run(
             return 3
 
     _report(rapport)
-    en_echec = [
-        k
-        for k, v in rapport["sources"].items()
-        if v.get("outcome") in (OUTCOME_UNREACHABLE, OUTCOME_REFUSED)
-    ]
-    if en_echec:
-        logger.error("source(s) en échec : %s", ", ".join(en_echec))
-        return 1
-    return 0
+    seuil = config.FRESHNESS_MAX_AGE_DAYS["exclusions"]
+    refusees, muettes_perimees, muettes_fraiches = verdict(rapport["sources"], seuil)
+
+    for k in muettes_fraiches:
+        logger.warning(
+            "source muette, sa dernière liste reste servie : %s (%s j, seuil %s j)",
+            k,
+            rapport["sources"][k].get("served_age_days"),
+            seuil,
+        )
+    if refusees:
+        logger.error("source(s) REFUSÉE(S) — le format a changé : %s", ", ".join(refusees))
+    if muettes_perimees:
+        logger.error(
+            "source(s) muette(s) dont la liste servie dépasse %s j : %s",
+            seuil,
+            ", ".join(muettes_perimees),
+        )
+    return 1 if (refusees or muettes_perimees) else 0
 
 
 def main(argv: list[str] | None = None) -> int:

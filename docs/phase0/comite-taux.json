@@ -1,0 +1,20 @@
+{
+  "payload_limit_bytes": 204800,
+  "envelope_bytes_no_agent": 548,
+  "first_agent_bytes_name40": 416,
+  "mean_bytes_per_agent_name40": 423.0,
+  "agents_that_fit_name40": 482,
+  "served_bytes": {
+    "10x10": 4174,
+    "10x40": 4774,
+    "10x200": 7974,
+    "100x10": 36847,
+    "100x40": 42847,
+    "100x200": 74847,
+    "1000x10": 363550,
+    "1000x40": 423550,
+    "1000x200": 743550
+  },
+  "criterion": "1000 agents de 40 car. <= plafond",
+  "criterion_holds": false
+}

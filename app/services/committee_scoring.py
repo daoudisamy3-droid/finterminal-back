@@ -42,11 +42,22 @@ __all__ = [
     "hit_rate",
     "hit_rates",
     "read_hit_rates",
+    "serve_hit_rates",
 ]
 
 #: Le seul état qui entre dans un taux. Servi dans le payload : un lecteur doit
 #: savoir que les lignes `unresolved` n'ont été comptées ni pour ni contre.
 COUNTED_STATE = "frozen"
+
+#: La limite que la convention ne lève pas, servie avec chaque taux (11c-3b).
+INDEPENDENCE = {
+    "assumed": False,
+    "note": (
+        "Les soldes ne sont pas indépendants : plusieurs affirmations du même "
+        "agent sur le même titre et la même échéance se tranchent sur une seule "
+        "série. Le seuil de 25 soldes est un plancher, pas une garantie."
+    ),
+}
 
 
 def hit_rate(holds: Iterable[bool]) -> dict[str, Any]:
@@ -122,3 +133,38 @@ async def read_hit_rates(session_factory: Any) -> dict[str, Any]:
     return hit_rates(
         {"agent": agent, "side": side, "claim_holds": holds} for agent, side, holds in rows
     )
+
+
+def serve_hit_rates(
+    rates: Mapping[str, Any], *, agent: str | None, limit: int
+) -> dict[str, Any]:
+    """La forme servie par la route : `by_agent` filtré puis coupé, le reste intact. Pur.
+
+    `overall` et `by_side` restent ceux de TOUS les verdicts figés : ce sont la
+    base de comparaison d'un agent, et un filtre qui les changerait servirait
+    deux « ensembles » différents sous le même nom. Le filtre `agent` est une
+    égalité exacte, comme la clé (`agent_key: as_recorded`).
+
+    La coupe garde d'abord les agents les PLUS soldés (puis l'ordre du nom) :
+    couper dans l'ordre alphabétique cacherait l'agent sur lequel il y a le
+    plus à dire. Le nombre d'agents n'est pas borné, d'où la coupe — mesuré en
+    Phase 0 (`docs/phase0/comite-taux.md`) : ~423 octets par agent au nom de
+    40 caractères, 482 agents sous le plafond MCP.
+    """
+    agents = [a for a in rates["by_agent"] if agent is None or a["agent"] == agent]
+    agents.sort(key=lambda a: (-a["all"]["observations"], a["agent"]))
+    served = agents[:limit]
+    return {
+        "overall": rates["overall"],
+        "by_side": rates["by_side"],
+        "by_agent": served,
+        "convention": rates["convention"],
+        "independence": INDEPENDENCE,
+        "filters": {"agent": agent},
+        "window": {
+            "limit": limit,
+            "agents_returned": len(served),
+            "agents_available": len(agents),
+            "truncated": len(agents) > len(served),
+        },
+    }

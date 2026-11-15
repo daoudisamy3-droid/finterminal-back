@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-12 02:04 UTC — lot 11c-3b : servir les taux du comité
+
+- **Entrée** : pas de `PAUSE`, verrou libre ; `#222`, `#223`, `#224` vertes et
+  `clean` ; quatre tickets `arbitrage` sans réponse. `#222` retentée une fois à
+  02:06 UTC (dernier job fini 23:33, prochain 21:30) — **refusée** (« Merge
+  Without Review »).
+- **Pris** : 11c-3b ; **`#225`**, empilée sur `#224`, base `main`.
+- **Mesuré** : ~423 o par agent (nom de 40 car.), 482 agents sous le plafond
+  MCP, 1 000 le débordent — `limit` 100 par défaut, 200 au plus, `by_agent` seul.
+- **Fait** : `/fund/committee/scores` + `fund_committee_scores` (93 outils, neuf
+  assertions) ; `independence.assumed: false` servi ; 4 223 tests verts en local.
+- **Suivant** : Daoudi fusionne `#222` → `#225` ; 11c-3c (Phase 0 « partie »).
+
 ## 2026-11-12 01:04 UTC — lot 11c-3a : le taux de réussite par agent et par côté
 
 - **Entrée** : pas de `PAUSE`, verrou libre ; `#222` et `#223` vertes et

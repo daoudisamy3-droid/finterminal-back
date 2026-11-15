@@ -633,7 +633,8 @@ def test_AUCUN_outil_MCP_du_fonds_n_evoque_une_ecriture():
 
     tools = run(build_server().list_tools())
     fund = [t.name for t in tools if t.name.startswith("fund")]
-    assert fund == ["fund_proposals", "fund_book", "fund_scorecard", "fund_committee"]
+    assert fund == ["fund_proposals", "fund_book", "fund_scorecard", "fund_committee",
+                    "fund_committee_scores"]
     interdits = ("record", "set_", "add_", "create", "write", "delete", "update")
     for name in fund:
         assert not any(mot in name for mot in interdits), name

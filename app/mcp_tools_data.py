@@ -2547,6 +2547,48 @@ def register_discovery(server: FastMCP) -> None:
         )
 
     @server.tool()
+    async def fund_committee_scores(
+        agent: str | None = None,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Le TAUX DE RÉUSSITE du comité noté : ensemble, par côté, par agent.
+
+        LECTURE SEULE, comme `fund_committee`, et aucun outil n'écrit un
+        verdict. **Seul un verdict figé (`frozen`) est un solde** : `pending`,
+        `awaiting_pass` et `unknown` n'en ont pas, et `unresolved` (série
+        coupée après l'échéance) ne compte ni pour ni contre l'agent — ce
+        serait le noter sur la santé de la source.
+
+        Une réussite est `claim_holds`, QUEL QUE SOIT LE CÔTÉ : le « ≤ −15 % »
+        d'un baissier qui se vérifie est une réussite du baissier. Chaque taux a
+        la forme `{value, unavailable_reason, observations,
+        observations_required}` : sous **25 soldes**, `value` est `null` avec
+        les deux comptes — jamais un zéro.
+
+        `independence` le dit dans le payload : les soldes ne sont PAS
+        indépendants. Dix affirmations du même agent sur le même titre et la
+        même échéance se tranchent sur une seule série ; 25 soldes sont un
+        plancher, pas une garantie. Ne pas présenter un taux comme un
+        palmarès significatif sans regarder sur combien de titres il porte
+        (`fund_committee` filtré par agent).
+
+        `overall` et `by_side` portent sur TOUS les verdicts figés ; `agent`
+        (nom exact, tel qu'inscrit, sans regroupement de casse) et `limit` ne
+        coupent que `by_agent`, servi du plus soldé au moins soldé. `limit`
+        vaut 100 par défaut et **200 au plus** ; `window.truncated` dit si la
+        liste est coupée, avec `agents_available`.
+
+        Base injoignable → `unavailable_reason: "store_unreachable"`.
+        """
+        params: dict[str, Any] = {"limit": limit}
+        if agent is not None:
+            params["agent"] = agent
+        return await relay_get(
+            "/api/v1/fund/committee/scores", params,
+            narrow_with="un `limit` plus petit ou le filtre `agent`",
+        )
+
+    @server.tool()
     async def exclusions_check(symbols: str) -> dict[str, Any]:
         """Ces titres sont-ils sur une liste d'exclusion PUBLIÉE ? — 1 à 50 symboles.
 

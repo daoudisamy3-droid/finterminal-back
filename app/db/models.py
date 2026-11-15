@@ -1885,6 +1885,42 @@ class CommitteeRisk(Base):
         }
 
 
+class CommitteeClaimRisk(Base):
+    """Le risque neuf qu'une affirmation BAISSIÈRE d'un tirage apporte (lot 11d-2).
+
+    Une table de liaison plutôt qu'une colonne sur `committee_claim`, pour la
+    raison de `committee_claim_draw` : une table neuve naît de `create_all`.
+    `claim_id` UNIQUE : une affirmation n'apporte qu'un risque.
+
+    **La liaison porte elle-même l'étiquette, sa clé et le comparateur**, pas
+    un `risk_id` vers le dossier : une clé inscrite au dossier APRÈS le tirage
+    n'est pas dans la liste figée, donc le baissier qui l'apporte est en règle
+    — mais `UNIQUE(symbol, label_key)` du dossier refuserait une seconde ligne
+    pour lui (`docs/comite-notation.md` §11d-1). Aucune unicité sur la clé ici,
+    pour la même raison. Écrite par `record_claim --new-risk`, dans la
+    transaction de l'affirmation.
+    """
+
+    __tablename__ = "committee_claim_risk"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    claim_id = Column(
+        Integer, ForeignKey("committee_claim.id"), nullable=False, unique=True, index=True
+    )
+    label = Column(Text, nullable=False)  # telle que saisie, espaces de bord retirés
+    label_key = Column(Text, nullable=False)  # `committee_risks.label_key(label)`
+    comparator = Column(String, nullable=False)  # `committee_risks.COMPARATOR`
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "claim_id": self.claim_id,
+            "label": self.label,
+            "label_key": self.label_key,
+            "comparator": self.comparator,
+        }
+
+
 class ExclusionEntry(Base):
     """Une ligne d'une liste d'exclusion publiée, telle qu'elle est publiée.
 

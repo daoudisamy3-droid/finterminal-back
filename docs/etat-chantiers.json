@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-15 17:40 UTC",
-      "reveil_precedent": "2026-11-15 17:40 UTC (pilote local) — les quatre arbitrages délégués par Daoudi appliqués : 6b et 10c PRÊT, 8c-2 et D1 clos",
+      "mis_a_jour": "2026-11-15 18:25 UTC",
+      "reveil_precedent": "2026-11-15 18:25 UTC (pilote local) — 6b-0 livré en #236 : famille et univers écrits avant toute mesure, SPA à 81,5 % de puissance à IR 0,6 sur 28 ans ; 6b découpé en 6b-1 et 6b-2",
       "reveil_prochain": "2026-11-15 23:00 UTC (00h Paris, nuit de dimanche à lundi)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 143 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 36 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 46 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 37 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 48 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -27,7 +27,9 @@
     { "ref": "5a", "type": "lot", "titre": "Concentration par ISIN", "etat": "LIVRÉ", "pr": "#187 (b3a0a50)", "note": "AIXA et AIXA.DE regroupées : 4,67 positions effectives au lieu de 5,12 lignes, HHI 0,2140 au lieu de 0,1954" },
     { "ref": "5b", "type": "lot", "titre": "VaR et CVaR sur les poids actuels", "etat": "LIVRÉ", "pr": "#188 (7053176)", "note": "VaR et CVaR 95 % sur 456 rendements communs aux poids actuels ; le 99 % sort null tant qu'il manque 47 séances (TTAN)" },
     { "ref": "6a", "type": "lot", "titre": "Backtest — Phase 0", "etat": "LIVRÉ", "pr": "#190 (ae8ab30)", "note": "bt refusé sur mesure (16 paquets, 158 Mo, matplotlib et scikit-learn) ; SPA d'arch déjà en prod ; un an d'ISDW.L à +17 % ne bat pas la trésorerie (p = 0,128)" },
-    { "ref": "6b", "type": "lot", "titre": "Backtest — moteur maison + SPA", "etat": "PRÊT", "pr": "—", "note": "Arbitré le 2026-11-15 (#189) : option A. Famille = variantes des règles livrées (taille égale ou 1/σ, plafond par sous-jacent ou aucun, filtre de régime stress 10a ou aucun). N'attend plus le lot 10 : 10c ne servira aucun régime étiqueté. Phase 0 d'abord : famille et univers écrits AVANT tout résultat, jamais les lignes du portefeuille réel ; puissance du SPA mesurée, option C (fermer) si elle est inatteignable" },
+    { "ref": "6b-0", "type": "lot", "titre": "Backtest — Phase 0 : la famille, l'univers, la puissance", "etat": "LIVRÉ", "pr": "#236", "note": "famille écrite avant toute mesure : taille égale ou 1/σ × plafond 20 % ou aucun × trésorerie si stress > 0,5 ; référence = taille égale nue ; 5 candidats distincts. Univers : 9 Select Sector SPDR de 1998-12, ≈ 6 783 séances. Puissance du SPA : 81,5 % à IR 0,6, 23,5 % à IR 0,3 sur 28 ans — option C non déclenchée" },
+    { "ref": "6b-1", "type": "lot", "titre": "Backtest — le moteur pur", "etat": "PRÊT", "pr": "—", "note": "poids des 5 candidats et de la référence (σ glissant 252, rééquilibrage mensuel, filtre qui rejoue le cron), rendements bruts, rotation, SPA avec IR minimal détectable ; aucune route" },
+    { "ref": "6b-2", "type": "lot", "titre": "Backtest — le passage unique", "etat": "PRÊT", "pr": "—", "note": "après 6b-1 : rejoue la famille sur les 9 fonds et NFCI, résultat écrit dans docs/phase0/ ; route et outil seulement si le SPA rejette" },
     { "ref": "7a", "type": "lot", "titre": "Initiés et détenteurs hors US — Phase 0", "etat": "LIVRÉ", "pr": "#191", "note": "mesure faite le 2026-11-09 depuis le poste de Daoudi, 61 requêtes : insider_purchases refuse (0/30 hors US et 0/5 ADR, 7/7 aux US), major_holders servable 30/30, les deux cadres d'initiés partiels à 12/30" },
     { "ref": "7b", "type": "lot", "titre": "Initiés et détenteurs hors US — code", "etat": "LIVRÉ", "pr": "—", "note": "/holders sert l'etranger : trois jambes yfinance mesurees servables, breadth 13F absente mais NOMMEE (out_of_us_coverage vs no_breadth_row). Cache v3 vers v4, US_ONLY_TOOLS 13 vers 12. /insiders reste ferme sur mesure" },
     { "ref": "8a", "type": "lot", "titre": "Fiche d'ordre — Phase 0", "etat": "LIVRÉ", "pr": "#192 (7eb8b8e)", "note": "frais 1 € fixe observé ; 14 ordres payés sur 14 au-dessus de 1 %, équilibre à 99,71 € (99,70 € avant correction de l'arrondi) ; change illisible dans la table ; EDGE porté, juste de 0,5 à 2 % mais pas en dessous ; exchange_calendars : +4 paquets, rien de déplacé" },
@@ -77,6 +79,7 @@
     { "ref": "D10", "type": "dette", "titre": "une source muette rougissait le job pour toujours", "etat": "LIVRÉ", "pr": "#228 — fusionnée le 2026-11-15", "note": "Le passage `exclusions` du 2026-11-14 04:04 est sorti en 1 pour un 403 de l'OHCHR, alors que trois listes avaient été réécrites le même jour et que l'OHCHR servait toujours la sienne — l'état que la décision du lot appelle NORMAL. Désormais `refused` sort en 1, `unreachable` en 0 avec un WARNING tant que la liste SERVIE reste sous les 10 jours du jeu, et en 1 au-delà. Le 403 n'est ni une URL morte (PDF récupéré entier, 550 Ko, depuis un autre réseau) ni un User-Agent manquant (envoyé depuis l'origine) : il porte sur le réseau de sortie. Conséquence à trancher par Daoudi (§9 bis) : le 2026-11-18 la liste de l'OHCHR passera les 10 jours et le service redeviendra rouge, à juste titre." }
   ],
   "journal": [
+    { "date": "2026-11-15 18:25 UTC", "etape": "Pilote local : lot 6b-0, Phase 0 du backtest", "resultat": "PR #236 : famille écrite et commitée avant toute mesure (5 candidats distincts contre la taille égale nue, univers des 9 Select Sector SPDR de 1998). Puissance du SPA simulée : test à sa taille (4,0 %), 81,5 % à IR 0,6 et 23,5 % à IR 0,3 sur 6 783 séances. Option C non déclenchée ; route et outil seulement si le SPA rejette. #234 verte, prête.", "suite": "6b-1 : le moteur pur du backtest." },
     { "date": "2026-11-15 17:40 UTC", "etape": "Pilote local : les quatre arbitrages délégués (#189, #203, #204, #209)", "resultat": "Daoudi a délégué les quatre décisions. Appliqué l'option par défaut de chaque ticket : 6b PRÊT (famille = variantes des lots 9 et 10a, univers fixé d'avance), 10c PRÊT (percentile sans seuil), 8c-2 clos (le frais observé reste servi), D1 close (les 4 225 lignes restent). Aucun code. #234 en CI.", "suite": "6b, Phase 0 : écrire la famille et l'univers avant tout résultat, puis mesurer la puissance du SPA." },
     { "date": "2026-11-15 17:15 UTC", "etape": "Pilote local : lot 11c-3c-1a, Phase 0 du nul dans le classement", "resultat": "PR #234 : 11c-3c-1 découpé en trois. Le nul compté ½ est rejeté (biais −0,18 logit pour 0,40, insensible à la taille) ; retenu Bradley-Terry sur les seules décisives, nuls servis à part (biais +0,009 à 200 tirages dans les deux mondes) ; Davidson écarté. Prix : 100 tirages par paire au lieu de 50. #233 verte, prête.", "suite": "11c-3c-1b : le module pur du classement à K agents. Tickets #189, #203, #204, #209 toujours sans réponse." },
     { "date": "2026-11-15 17:30 UTC", "etape": "Pilote local : lot 11c-3d-2, record_claim --draw-id", "resultat": "PR #233 : check_claim_against_draw (pur) vérifie titre, horizon, agent de la paire et côté donné par la pièce ; l'affirmation et sa liaison s'écrivent dans la même transaction, tout refus sort en 2 sans rien écrire, (draw_id, side) déjà pris annule l'affirmation. Aucune route, aucun outil (93), aucune table.", "suite": "11c-3c-1 : le classement par agent (Bradley-Terry), où le modèle du nul se tranche ; c'est un lot de conception. Tickets #189, #203, #204, #209 toujours sans réponse." },

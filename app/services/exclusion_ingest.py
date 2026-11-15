@@ -353,8 +353,20 @@ class ExclusionIngestService:
                 # elle n'efface pas sa dernière liste : on n'écrit QUE l'état.
                 ligne["outcome"] = OUTCOME_UNREACHABLE
                 ligne["error"] = f"{type(exc).__name__}: {exc}"
-                if not dry_run:
-                    async with self.session_factory() as session:
+                async with self.session_factory() as session:
+                    # L'ÂGE DE CE QU'ON SERT ENCORE est la seule grandeur qui
+                    # dise si le silence est tolérable. Une source muette dont
+                    # la dernière liste est fraîche ne rend aucun verdict faux ;
+                    # une dont la liste a vieilli **autorise** ce qu'elle devrait
+                    # exclure, et c'est exactement ce que le but du job appelle
+                    # « pire qu'une liste absente ». `None` veut dire qu'aucun
+                    # instantané n'a JAMAIS été écrit : le silence est alors
+                    # total, jamais « récent ».
+                    state = await self._state(session, key)
+                    servie = state.last_written_snapshot_date if state else None
+                    ligne["served_snapshot_date"] = servie.isoformat() if servie else None
+                    ligne["served_age_days"] = (jour - servie).days if servie else None
+                    if not dry_run:
                         await self._save_state(
                             session,
                             key,

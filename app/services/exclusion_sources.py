@@ -106,7 +106,14 @@ SOURCES: tuple[Source, ...] = (
         licence="document officiel ONU, citation libre",
         note=(
             "la seule liste de la famille qui ne porte QUE des sociétés, et la "
-            "seule sans format structuré : annexe I d'un rapport PDF."
+            "seule sans format structuré : annexe I d'un rapport PDF. "
+            "Depuis le 2026-11-14 l'hôte répond 403 à notre réseau de sortie : "
+            "ni URL morte (le PDF du 25/09/2026 a été récupéré entier, 550 Ko, "
+            "depuis un autre réseau le 2026-11-15) ni User-Agent manquant (il "
+            "est envoyé depuis l'origine). La dernière liste continue d'être "
+            "servie. À relever aussi : la page de l'OHCHR annonce 214 sociétés "
+            "pour la mise à jour 2026, nous en servons 212 — écart NON expliqué, "
+            "et non corrigé d'office."
         ),
         rows_measured=212,
     ),

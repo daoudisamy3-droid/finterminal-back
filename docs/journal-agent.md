@@ -1,5 +1,29 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 17:40 UTC — pilote local : les quatre arbitrages délégués
+
+- **Entrée** : pas de `PAUSE` ; verrou refusé en mode pilote (le pilote le
+  tient). `#234` en CI. **Daoudi a répondu aux quatre tickets** : « arbitre ».
+- **Appliqué l'option par défaut de chaque ticket**, tickets commentés et fermés :
+  `#189` → 6b PRÊT (variantes des lots 9 et 10a, univers fixé d'avance, et il
+  n'attend plus le lot 10) ; `#204` → 10c PRÊT (percentile, aucun seuil) ;
+  `#209` → 8c-2 clos, le frais observé reste servi ; `#203` → D1 close, les
+  4 225 lignes restent (§9 bis).
+- **Aucun code.** Suite : 6b, Phase 0 — la famille écrite avant tout résultat.
+
+## 2026-11-15 17:15 UTC — pilote local : 11c-3c-1a, le nul dans le classement
+
+- **Entrée** : pas de `PAUSE` ; verrou non posé — la commande a été refusée en
+  mode pilote, c'est le pilote qui le tient. `#233` ouverte, CI **verte** ;
+  tickets `#189`, `#203`, `#204`, `#209` sans réponse.
+- **11c-3c-1 découpé** (1a Phase 0, 1b module, 1c route et outil) ; seul 1a fait.
+- **Mesuré** (`scripts/measure_comite_nul.py`, 2 000 simulations, deux mondes
+  de nul) : compté ½, le nul biaise l'écart de −0,18 logit pour 0,40, à toute
+  taille. **Retenu : Bradley-Terry sur les décisives seules**, nuls à part.
+  Davidson écarté (+1,8 % de précision, biais −0,033 dans le mauvais monde).
+- **Prix** : 100 tirages par paire et non 50 (signe juste 79,0 % à 50).
+- **Livré en `#234`** (non fusionnée). Suite : 11c-3c-1b, le module pur.
+
 ## 2026-11-15 17:30 UTC — pilote local : 11c-3d-2, `record_claim --draw-id`
 
 - **Entrée** : pas de `PAUSE`, verrou libre (posé sur `verrou-agent`), 0 PR

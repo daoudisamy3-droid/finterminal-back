@@ -1,0 +1,608 @@
+{
+  "source": "docs\\phase0\\comite-partie.json",
+  "cell": "3m_pm10",
+  "side_advantage_logit": 0.944,
+  "draw_share": 0.375,
+  "davidson_nu": 1.3363,
+  "seed": 20261115,
+  "runs": 2000,
+  "worlds": {
+    "independent": {
+      "half_d0_n25": {
+        "runs": 2000,
+        "not_identified": 1,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.006,
+        "bias": 0.006,
+        "delta_stdev": 0.359,
+        "rmse": 0.359
+      },
+      "decisive_d0_n25": {
+        "runs": 2000,
+        "not_identified": 403,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.008,
+        "bias": 0.008,
+        "delta_stdev": 0.52,
+        "rmse": 0.52
+      },
+      "davidson_d0_n25": {
+        "runs": 2000,
+        "not_identified": 14,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.011,
+        "bias": 0.011,
+        "delta_stdev": 0.666,
+        "rmse": 0.666
+      },
+      "half_d0_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.004,
+        "bias": 0.004,
+        "delta_stdev": 0.236,
+        "rmse": 0.236
+      },
+      "decisive_d0_n50": {
+        "runs": 2000,
+        "not_identified": 42,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.011,
+        "bias": 0.011,
+        "delta_stdev": 0.436,
+        "rmse": 0.436
+      },
+      "davidson_d0_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.008,
+        "bias": 0.008,
+        "delta_stdev": 0.414,
+        "rmse": 0.414
+      },
+      "half_d0_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.008,
+        "bias": 0.008,
+        "delta_stdev": 0.165,
+        "rmse": 0.165
+      },
+      "decisive_d0_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.009,
+        "bias": 0.009,
+        "delta_stdev": 0.306,
+        "rmse": 0.306
+      },
+      "davidson_d0_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.013,
+        "bias": 0.013,
+        "delta_stdev": 0.284,
+        "rmse": 0.284
+      },
+      "half_d0_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.002,
+        "bias": 0.002,
+        "delta_stdev": 0.113,
+        "rmse": 0.113
+      },
+      "decisive_d0_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.003,
+        "bias": 0.003,
+        "delta_stdev": 0.201,
+        "rmse": 0.201
+      },
+      "davidson_d0_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.004,
+        "bias": 0.004,
+        "delta_stdev": 0.191,
+        "rmse": 0.191
+      },
+      "half_d0_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": -0.0,
+        "bias": -0.0,
+        "delta_stdev": 0.081,
+        "rmse": 0.081
+      },
+      "decisive_d0_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.0,
+        "bias": 0.0,
+        "delta_stdev": 0.143,
+        "rmse": 0.143
+      },
+      "davidson_d0_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": -0.0,
+        "bias": -0.0,
+        "delta_stdev": 0.136,
+        "rmse": 0.136
+      },
+      "half_d0.4_n25": {
+        "runs": 2000,
+        "not_identified": 5,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.226,
+        "bias": -0.174,
+        "delta_stdev": 0.351,
+        "rmse": 0.392,
+        "sign_correct": 0.745
+      },
+      "decisive_d0.4_n25": {
+        "runs": 2000,
+        "not_identified": 447,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.329,
+        "bias": -0.071,
+        "delta_stdev": 0.513,
+        "rmse": 0.518,
+        "sign_correct": 0.569
+      },
+      "davidson_d0.4_n25": {
+        "runs": 2000,
+        "not_identified": 20,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.409,
+        "bias": 0.009,
+        "delta_stdev": 0.647,
+        "rmse": 0.648,
+        "sign_correct": 0.741
+      },
+      "half_d0.4_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.377,
+        "delta_mean": 0.225,
+        "bias": -0.175,
+        "delta_stdev": 0.241,
+        "rmse": 0.298,
+        "sign_correct": 0.827
+      },
+      "decisive_d0.4_n50": {
+        "runs": 2000,
+        "not_identified": 84,
+        "draw_share_observed": 0.377,
+        "delta_mean": 0.417,
+        "bias": 0.017,
+        "delta_stdev": 0.441,
+        "rmse": 0.441,
+        "sign_correct": 0.79
+      },
+      "davidson_d0.4_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.377,
+        "delta_mean": 0.396,
+        "bias": -0.004,
+        "delta_stdev": 0.433,
+        "rmse": 0.433,
+        "sign_correct": 0.826
+      },
+      "half_d0.4_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.224,
+        "bias": -0.176,
+        "delta_stdev": 0.166,
+        "rmse": 0.242,
+        "sign_correct": 0.906
+      },
+      "decisive_d0.4_n100": {
+        "runs": 2000,
+        "not_identified": 3,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.433,
+        "bias": 0.033,
+        "delta_stdev": 0.325,
+        "rmse": 0.327,
+        "sign_correct": 0.914
+      },
+      "davidson_d0.4_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.383,
+        "bias": -0.017,
+        "delta_stdev": 0.287,
+        "rmse": 0.287,
+        "sign_correct": 0.906
+      },
+      "half_d0.4_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.218,
+        "bias": -0.182,
+        "delta_stdev": 0.115,
+        "rmse": 0.215,
+        "sign_correct": 0.973
+      },
+      "decisive_d0.4_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.409,
+        "bias": 0.009,
+        "delta_stdev": 0.211,
+        "rmse": 0.211,
+        "sign_correct": 0.974
+      },
+      "davidson_d0.4_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.37,
+        "bias": -0.03,
+        "delta_stdev": 0.196,
+        "rmse": 0.199,
+        "sign_correct": 0.973
+      },
+      "half_d0.4_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.216,
+        "bias": -0.184,
+        "delta_stdev": 0.082,
+        "rmse": 0.201,
+        "sign_correct": 0.996
+      },
+      "decisive_d0.4_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.404,
+        "bias": 0.004,
+        "delta_stdev": 0.15,
+        "rmse": 0.15,
+        "sign_correct": 0.999
+      },
+      "davidson_d0.4_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.376,
+        "delta_mean": 0.367,
+        "bias": -0.033,
+        "delta_stdev": 0.14,
+        "rmse": 0.144,
+        "sign_correct": 0.996
+      }
+    },
+    "davidson": {
+      "half_d0_n25": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.379,
+        "delta_mean": -0.005,
+        "bias": -0.005,
+        "delta_stdev": 0.356,
+        "rmse": 0.356
+      },
+      "decisive_d0_n25": {
+        "runs": 2000,
+        "not_identified": 410,
+        "draw_share_observed": 0.379,
+        "delta_mean": -0.016,
+        "bias": -0.016,
+        "delta_stdev": 0.529,
+        "rmse": 0.529
+      },
+      "davidson_d0_n25": {
+        "runs": 2000,
+        "not_identified": 20,
+        "draw_share_observed": 0.379,
+        "delta_mean": -0.009,
+        "bias": -0.009,
+        "delta_stdev": 0.664,
+        "rmse": 0.664
+      },
+      "half_d0_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.373,
+        "delta_mean": 0.002,
+        "bias": 0.002,
+        "delta_stdev": 0.235,
+        "rmse": 0.235
+      },
+      "decisive_d0_n50": {
+        "runs": 2000,
+        "not_identified": 41,
+        "draw_share_observed": 0.373,
+        "delta_mean": 0.004,
+        "bias": 0.004,
+        "delta_stdev": 0.438,
+        "rmse": 0.438
+      },
+      "davidson_d0_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.373,
+        "delta_mean": 0.006,
+        "bias": 0.006,
+        "delta_stdev": 0.41,
+        "rmse": 0.411
+      },
+      "half_d0_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.003,
+        "bias": 0.003,
+        "delta_stdev": 0.162,
+        "rmse": 0.162
+      },
+      "decisive_d0_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.006,
+        "bias": 0.006,
+        "delta_stdev": 0.301,
+        "rmse": 0.301
+      },
+      "davidson_d0_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.374,
+        "delta_mean": 0.006,
+        "bias": 0.006,
+        "delta_stdev": 0.279,
+        "rmse": 0.28
+      },
+      "half_d0_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": -0.003,
+        "bias": -0.003,
+        "delta_stdev": 0.113,
+        "rmse": 0.113
+      },
+      "decisive_d0_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": -0.005,
+        "bias": -0.005,
+        "delta_stdev": 0.204,
+        "rmse": 0.204
+      },
+      "davidson_d0_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": -0.006,
+        "bias": -0.006,
+        "delta_stdev": 0.192,
+        "rmse": 0.192
+      },
+      "half_d0_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.0,
+        "bias": 0.0,
+        "delta_stdev": 0.08,
+        "rmse": 0.08
+      },
+      "decisive_d0_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.001,
+        "bias": 0.001,
+        "delta_stdev": 0.142,
+        "rmse": 0.142
+      },
+      "davidson_d0_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.375,
+        "delta_mean": 0.0,
+        "bias": 0.0,
+        "delta_stdev": 0.135,
+        "rmse": 0.135
+      },
+      "half_d0.4_n25": {
+        "runs": 2000,
+        "not_identified": 1,
+        "draw_share_observed": 0.37,
+        "delta_mean": 0.253,
+        "bias": -0.147,
+        "delta_stdev": 0.354,
+        "rmse": 0.383,
+        "sign_correct": 0.756
+      },
+      "decisive_d0.4_n25": {
+        "runs": 2000,
+        "not_identified": 429,
+        "draw_share_observed": 0.37,
+        "delta_mean": 0.346,
+        "bias": -0.054,
+        "delta_stdev": 0.521,
+        "rmse": 0.523,
+        "sign_correct": 0.582
+      },
+      "davidson_d0.4_n25": {
+        "runs": 2000,
+        "not_identified": 18,
+        "draw_share_observed": 0.37,
+        "delta_mean": 0.463,
+        "bias": 0.063,
+        "delta_stdev": 0.667,
+        "rmse": 0.67,
+        "sign_correct": 0.75
+      },
+      "half_d0.4_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.371,
+        "delta_mean": 0.245,
+        "bias": -0.155,
+        "delta_stdev": 0.239,
+        "rmse": 0.285,
+        "sign_correct": 0.858
+      },
+      "decisive_d0.4_n50": {
+        "runs": 2000,
+        "not_identified": 66,
+        "draw_share_observed": 0.371,
+        "delta_mean": 0.418,
+        "bias": 0.018,
+        "delta_stdev": 0.43,
+        "rmse": 0.43,
+        "sign_correct": 0.815
+      },
+      "davidson_d0.4_n50": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.371,
+        "delta_mean": 0.428,
+        "bias": 0.028,
+        "delta_stdev": 0.424,
+        "rmse": 0.425,
+        "sign_correct": 0.857
+      },
+      "half_d0.4_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.371,
+        "delta_mean": 0.239,
+        "bias": -0.161,
+        "delta_stdev": 0.164,
+        "rmse": 0.23,
+        "sign_correct": 0.924
+      },
+      "decisive_d0.4_n100": {
+        "runs": 2000,
+        "not_identified": 1,
+        "draw_share_observed": 0.371,
+        "delta_mean": 0.419,
+        "bias": 0.019,
+        "delta_stdev": 0.314,
+        "rmse": 0.315,
+        "sign_correct": 0.921
+      },
+      "davidson_d0.4_n100": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.371,
+        "delta_mean": 0.409,
+        "bias": 0.009,
+        "delta_stdev": 0.286,
+        "rmse": 0.286,
+        "sign_correct": 0.923
+      },
+      "half_d0.4_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.372,
+        "delta_mean": 0.24,
+        "bias": -0.16,
+        "delta_stdev": 0.116,
+        "rmse": 0.197,
+        "sign_correct": 0.984
+      },
+      "decisive_d0.4_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.372,
+        "delta_mean": 0.409,
+        "bias": 0.009,
+        "delta_stdev": 0.212,
+        "rmse": 0.213,
+        "sign_correct": 0.977
+      },
+      "davidson_d0.4_n200": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.372,
+        "delta_mean": 0.407,
+        "bias": 0.007,
+        "delta_stdev": 0.198,
+        "rmse": 0.198,
+        "sign_correct": 0.984
+      },
+      "half_d0.4_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.372,
+        "delta_mean": 0.237,
+        "bias": -0.163,
+        "delta_stdev": 0.079,
+        "rmse": 0.181,
+        "sign_correct": 1.0
+      },
+      "decisive_d0.4_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.372,
+        "delta_mean": 0.402,
+        "bias": 0.002,
+        "delta_stdev": 0.143,
+        "rmse": 0.143,
+        "sign_correct": 1.0
+      },
+      "davidson_d0.4_n400": {
+        "runs": 2000,
+        "not_identified": 0,
+        "draw_share_observed": 0.372,
+        "delta_mean": 0.401,
+        "bias": 0.001,
+        "delta_stdev": 0.135,
+        "rmse": 0.135,
+        "sign_correct": 1.0
+      }
+    }
+  },
+  "draws_for_sign_floor": {
+    "delta": 0.4,
+    "floor": 0.8,
+    "by_world": {
+      "independent": {
+        "half": 50,
+        "decisive": 100,
+        "davidson": 50
+      },
+      "davidson": {
+        "half": 50,
+        "decisive": 50,
+        "davidson": 50
+      }
+    }
+  },
+  "unbiased": [
+    "decisive",
+    "davidson"
+  ],
+  "criterion": "|biais| <= 0.04 a 200 tirages, delta 0.4, dans les deux mondes ; puis RMSE minimale a 50, a 5% pres le plus simple",
+  "chosen": "decisive",
+  "criterion_holds": true
+}

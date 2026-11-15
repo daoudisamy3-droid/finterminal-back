@@ -19,12 +19,24 @@
   vendredi 2026-11-20 05:00 UTC. Un créneau forcé à 13:09 a été manqué parce
   qu'un redéploiement de fusion était en cours — **D8 observée une seconde
   fois**, et l'horaire hebdomadaire a été remis aussitôt.
-- **D8 fermée à la racine** : `watchPatterns: ["**", "!docs/**", "!**/*.md"]` sur
-  les **onze** crons. Vérifié AVANT de poser les motifs qu'aucun code exécuté par
-  un cron ne **lit** un fichier de `docs/` — les occurrences sont des citations
-  dans des payloads, jamais un `open()`. Preuve dans les deux sens : `#228`
-  (du code) a redéployé les onze à **13:55:24** ; ce commit-ci, qui ne touche que
-  `docs/`, n'en redéploie **aucun**.
+- **D8 fermée à la racine, en DEUX essais — et le premier est la mesure.**
+  Essai 1 : `watchPatterns: ["**", "!docs/**", "!**/*.md"]` sur les onze crons.
+  **Ne marche pas** : `#229`, qui ne touche QUE `docs/`, a redéployé les onze à
+  **14:07:14**, exactement comme avant — la négation n'a pas vétoé le `**`, et
+  j'avais annoncé la correction avant de la mesurer. Essai 2, qui tient : motifs
+  **positifs seulement** — `app/**`, `scripts/**`, `Procfile`,
+  `requirements.txt`, `requirements-dev.txt`, `.python-version`, l'inventaire de
+  ce qui influe sur l'artefact déployé. Vérifié avant de poser quoi que ce soit
+  qu'aucun code exécuté par un cron ne **lit** un fichier de `docs/` — les
+  occurrences sont des citations dans des payloads, jamais un `open()`.
+- **Le risque que la liste positive crée est PIRE que le défaut réparé** : une
+  entrée de premier niveau qui apparaîtrait (un `Dockerfile`, un
+  `pyproject.toml`) ne serait dans aucun motif, donc un changement de code **ne
+  serait pas déployé**, sans rien dire. Un redéploiement de trop coûte une
+  minute ; de l'ancien code servi pour toujours ne se voit pas. D'où
+  `tests/test_railway_watch_paths.py`, qui épingle l'inventaire du premier niveau
+  suivi par git : une entrée neuve fait échouer la CI et force la décision à ce
+  moment-là.
 - **D6 fermée** : `measure/universe-isin` supprimée. SHA **`cdcb633`** conservé
   ici pour récupération. Vérifié avant : 23 005 lignes **derrière** `main`.
 - **D3 fermée sans écrire une ligne** : `eu_fsf` répond à nouveau — `written`,

@@ -87,4 +87,74 @@ pas à nous). Par symbole : `source` et `http_status`.
 
 ## 5. Résultats
 
-*(rempli après la lecture, dans un commit postérieur)*
+Lecture faite le 2026-11-15 vers 22:30 UTC, **après** le commit du protocole
+(`ec387a4`). `python -m scripts.measure_actualites_regles` rejoue tout depuis
+`actualites-fil.json` ; `tests/test_measure_actualites_regles.py` épingle les
+nombres ci-dessous.
+
+**Deux écarts au §2, écrits ici et non corrigés en douce** : ni l'`url` (un
+identifiant Finnhub opaque, qu'aucune mesure ne lit) ni la longueur de `text`
+n'ont été figés — cette longueur ne se compte pas sans relire le fil hors du
+MCP, et aucune mesure du §3 ne s'en sert.
+
+### 5.1 Verdict : le critère est tenu, 8 symboles sur 11
+
+| symbole | source | articles | fenêtre réelle | R_nom | R_symbole | rattachés | par 30 j |
+|---|---|---:|---:|---:|---:|---:|---:|
+| RIO | finnhub | 30 (tronqué) | 20,4 j | 12 | 2 | 12 | 17,7 |
+| AIXA | **none** | 0 | — | — | — | — | `null` |
+| AIXA.DE | **none** | 0 | — | — | — | — | `null` |
+| EOG | finnhub | 30 (tronqué) | 9,3 j | 11 | 3 | 11 | 35,6 |
+| TMDX | finnhub | 30 (tronqué) | 11,2 j | 26 | 10 | 26 | 69,7 |
+| TTAN | finnhub | 11 | 30 j | 4 | 1 | 4 | **4,0** |
+| 6525.T | **none** | 0 | — | — | — | — | `null` |
+| RS | finnhub | 30 (tronqué) | 10,3 j | **0** | 2 | 2 | 5,8 |
+| MPWR | finnhub | 30 (tronqué) | 9,9 j | 7 | 7 | 12 | 36,3 |
+| KEX | finnhub | 30 (tronqué) | 23,3 j | 24 | 10 | 24 | 30,9 |
+| ARDX | finnhub | 25 | 30 j | 24 | 9 | 24 | 24,0 |
+
+**8 symboles alimentés sur 11, seuil 6 : le lot 12 continue sur ce fil.**
+Panel : 216 articles, **115 rattachés (53,2 %)**, médiane par symbole 40 %.
+Aucun doublon de titre au sein d'un symbole. Sites : Yahoo 152, Benzinga 37,
+SeekingAlpha 19, ChartMill 7, Fintel 1.
+
+### 5.2 Ce que le verdict cache
+
+- **Les trois titres hors US n'ont AUCUN article** (`source: none`), dont
+  AIXA et AIXA.DE, **19,6 % du portefeuille**. La route saute Finnhub hors US
+  et FMP ne rend rien. Une liste d'événements tirée de ce fil sera donc
+  **américaine** ; elle doit le dire, et une ligne vide hors US est une
+  absence de couverture, pas une absence d'événement.
+- **TTAN tient le seuil tout juste** : 4 articles rattachés en 30 jours non
+  tronqués, sur 11 servis. Un article de moins et le verdict passait à 7 sur 11
+  — toujours au-dessus de 6, mais c'est la marge.
+- **Près d'un article sur deux ne parle pas de l'émetteur par son nom** : 101
+  sur 216. Pour RIO, 18 sur 30 (palmarès de valeurs de dividende, marché
+  londonien, communiqués d'autres minières). La liste d'événements de 12-1 ne
+  peut donc PAS prendre le fil entier : sans le rattachement, elle classerait
+  la nomination d'un directeur chez Energy Fuels comme un événement de RIO.
+- **La forme juridique du nom ne protège pas d'un homonyme, et un nom trop
+  court en fabrique** : sur RS, le nom court `reliance steel & aluminum`
+  n'apparaît dans **aucun** titre (les titres disent « Reliance ») — seul le
+  symbole rattache 2 articles. Raccourcir le nom à « Reliance » rattacherait
+  aussi « Reliance Global Group Schedules… » (un autre émetteur, Nasdaq : XGPU
+  selon son propre communiqué) et « Reliance plans $4.6bn investment in Andhra
+  Pradesh… ». Le nom court reste donc celui du protocole, et RS est servi avec
+  son débit réel, faible.
+- **Un titre qui cite plusieurs sociétés est rattaché à chacune** : « Moderna,
+  JFrog, TransMedics, Ubiquiti And Other Big Stocks Moving Higher On Friday »
+  compte pour TMDX. Le rattachement dit « le titre nomme l'émetteur », jamais
+  « l'article porte sur lui » — limite nommée pour 12-1.
+- **R_symbole seule rattache 7 articles** (5 sur MPWR, 2 sur RS) que le nom
+  manque : les deux règles se complètent, aucune ne suffit.
+
+### 5.3 Ce que 12-1 reçoit
+
+- Le fil Finnhub par titre, US seulement, rattaché par **R_nom OU R_symbole**
+  telles qu'écrites au §3 ; hors US, `null` nommé.
+- La liste fermée d'événements reste à fixer, **transcrite d'une source
+  publiée**. Candidate : les rubriques du formulaire 8-K — que le dépôt utilise
+  déjà pour les alertes de dépôts (`docs/filing-alerts.md` §2) sans avoir
+  déposé le texte officiel. `www.sec.gov` refuse en 403 un client qui ne
+  déclare pas de contact, et on ne déguise pas le client : le formulaire se
+  dépose depuis un navigateur.

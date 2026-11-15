@@ -9,7 +9,8 @@
 - **Livré en `#255`** : D11, `_last_scheduler_runs` lit la ligne de
   `max(started_at)` de chaque jeu au lieu des 200 dernières lignes. Le test
   d'`universe` derrière 250 lignes est rouge sur l'ancien code ; 4 501 verts.
-- **Croisé** : le pilote a ouvert `#254` (file du front) pendant le réveil.
+- **Croisé** : le pilote a ouvert `#254` (file du front) pendant le réveil ;
+  CI verte, mais sa fusion est refusée ici par le garde-fou : laissée au pilote.
 - Suite : plus de ligne back `PRÊT` ; les `F…` dépendent de `#254`.
 
 ## 2026-11-16 00:10 UTC — pilote local : D4-b, le témoin par jeu

@@ -739,3 +739,61 @@ surveillant n'existe pas et la régression est infinie. Le seul garde-fou réel 
 qu'il porte le même cron, la même journalisation et le même écran que les quatre
 autres services : son silence se lit au même endroit que le leur.
 
+## 9 bis. Les motifs de surveillance — POSITIFS, et le premier essai ne marchait pas
+
+Posés le 2026-11-15 pour fermer la dette **D8** : chaque commit sur `main`
+redéployait les **onze** services cron, et un redéploiement commencé avant une
+minute de cron fait manquer le passage (mesuré le 2026-11-09 sur
+`b3_market_cap`, cf. `docs/phase0/fusion-vs-cron.md`).
+
+**Essai 1, et c'est la mesure à retenir** : `watchPatterns: ["**", "!docs/**",
+"!**/*.md"]`. La forme est séduisante — le défaut reste de redéployer, les
+négations retirent la documentation — et **elle ne marche pas**. Le commit
+`#229`, qui ne touchait QUE `docs/`, a redéployé les onze crons à **14:07:14**,
+à la seconde près comme avant. La négation n'a pas vétoé le `**`.
+
+**Essai 2, qui tient** : des motifs **positifs seulement**, l'inventaire de ce
+qui influe sur l'artefact déployé.
+
+```
+app/**  scripts/**  Procfile  requirements.txt  requirements-dev.txt  .python-version
+```
+
+Vérifié **avant** de poser quoi que ce soit : aucun code exécuté par un cron ne
+**lit** un fichier de `docs/`. Les occurrences de `docs/` dans `app/` et dans les
+scripts de refresh sont des **citations dans des payloads** (le document de
+décision d'une famille, l'empreinte du barème XTB) ou des commentaires, jamais un
+`open()`. Le contrôle tient en une commande :
+
+```bash
+grep -rnE "(open|read_text|read_bytes|load)\([^)]*docs/" app/ scripts/
+```
+
+**Le risque que ce choix crée est PIRE que le défaut qu'il répare, et c'est
+pourquoi il est gardé par un test.** Une liste positive se périme par le haut :
+le jour où une entrée de premier niveau apparaît — un `Dockerfile`, un
+`pyproject.toml`, un `nixpacks.toml` — elle ne sera dans aucun motif, donc un
+changement de code **ne sera pas déployé**. Un redéploiement de trop coûte une
+minute ; de l'ancien code servi pour toujours ne se voit pas.
+`tests/test_railway_watch_paths.py` épingle donc l'inventaire du premier niveau
+**suivi par git** : une entrée neuve fait échouer la CI, et la décision
+« surveillée ou non » se prend à ce moment-là.
+
+**Les deux services applicatifs n'en portent pas**, délibérément :
+`finterminal-back` et `finterminal-front` ne sont pas des crons, leur
+redéploiement ne fait manquer aucun passage, et la panne qu'une liste incomplète
+y causerait serait une API figée sur une version ancienne.
+
+Les motifs se posent par la même mutation que la commande et le cron, et ils se
+relisent :
+
+```bash
+railway api 'mutation { serviceInstanceUpdate(serviceId: "<id>", environmentId: "<env>", input: { watchPatterns: ["app/**", "scripts/**", "Procfile", "requirements.txt", "requirements-dev.txt", ".python-version"] }) }'
+railway api 'query { project(id: "<projet>") { services { edges { node { name serviceInstances { edges { node { watchPatterns } } } } } } } }'
+```
+
+**La règle de fenêtre de fusion reste en place.** Les motifs retirent les
+redéploiements inutiles, pas ceux d'un commit de code : une fusion qui touche
+`app/` ou `scripts/` redéploie toujours les onze, donc on continue de ne pas
+fusionner dans les dix minutes qui **précèdent** une minute de cron.
+

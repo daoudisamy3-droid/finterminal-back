@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-15 20:05 UTC — pilote local : 10c-1b, le coût de lecture
+## 2026-11-15 19:45 UTC — pilote local : 10c-1b, le coût de lecture
 
 - **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
   `#240` fusionnée, aucune PR ni ticket ouvert.

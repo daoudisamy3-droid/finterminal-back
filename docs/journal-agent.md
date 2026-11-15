@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-15 18:45 UTC — pilote local : 6b-1, le moteur pur du backtest
+
+- **Entrée** : pas de `PAUSE` ; verrou tenu par le pilote (pose refusée ici) ;
+  `#234` et `#236` fusionnées, aucune PR ni ticket ouvert.
+- **Livré en `#237`** : `app/services/backtest_family.py`, pur, 22 tests
+  synthétiques. Décision à la clôture de la veille, trésorerie au DGS3MO de la
+  veille (muet > 7 j = refus), SPA sur les seuls candidats distincts.
+- **Fixé avant tout passage réel** : vendredi sans signal = état précédent,
+  compté ; doublons constatés sur les rendements (K de 5 à 3 si le plafond ne
+  mord pas). **Mesuré** : 5,3 s / 6 774 séances ; Markov 1,56 s par vendredi.
+- Suite : 6b-2, en citant d'abord le délai de publication de `NFCI`.
+
 ## 2026-11-15 18:25 UTC — pilote local : 6b-0, la famille du backtest
 
 - **Entrée** : pas de `PAUSE`, verrou posé sur `verrou-agent` ; `#234` **verte**,

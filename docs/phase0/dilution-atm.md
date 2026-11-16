@@ -1,0 +1,71 @@
+# Phase 0 de R13-1b — le signe d'ATM au plein texte borné
+
+Protocole écrit et commité **avant** toute lecture de `efts.sec.gov` et avant le
+script. Il prolonge `docs/phase0/dilution.md` §5.4 (points 2 et 3), qui laisse
+deux questions ouvertes pour R13-1b : la règle de lecture d'un signe d'ATM, et
+une requête bornée qui rende **tous** les suppléments d'un émetteur actif.
+
+`efts.sec.gov` répond 403 au poste sans contact déclaré (2026-11-16) : la
+lecture réseau se lance sur le poste de Daoudi, où `.env` porte
+`SEC_EDGAR_USER_AGENT`. La sonde sort en **3** sans rien écrire si le contact
+manque ou si la SEC ne répond pas en 200.
+
+## 1. Ce qu'on mesure, fixé avant lecture
+
+**Témoin de complétude : MSTR** (CIK `0001050446`, celui des dépôts du gel de
+R13-0). Son index porte **31** `424B5` dans la fenêtre du 2023-11-16 au
+2026-11-16 (`dilution.md` §5.3). Toutes les requêtes ci-dessous portent
+`ciks=0001050446`, `forms=424B5`, `dateRange=custom`, `startdt=2023-11-16`,
+`enddt=2026-11-16`, pages de 100 par `from` (0, 100, 200…), au plus 10 pages.
+
+- **Q0 — sans phrase** : aucune requête texte. Rend tous les `424B5` du
+  témoin dans la fenêtre. Sert à savoir si la borne est complète.
+- **Q1 — `"at-the-market"`** et **Q2 — `"at the market offering"`** (mêmes
+  guillemets que R13-0) : les `424B5` de la fenêtre qui contiennent
+  l'expression.
+
+Par requête, figés : `hits.total.value`, `hits.total.relation`, nombre de
+résultats rendus (toutes pages), nombre de pages lues, et pour chaque résultat
+`adsh`, `form`, `root_forms`, `file_date`. Union par `adsh`.
+
+## 2. Les critères, fixés avant lecture
+
+- **B1 — la borne est complète** : passe si Q0 rend `relation` = `eq`, que le
+  nombre de résultats rendus égale `total`, et que **l'ensemble des `adsh`
+  de Q0 contient les 31 `424B5` de l'index de MSTR** dans la fenêtre (0
+  manquant). Tombe sinon : R13-1b ne peut pas servir un compteur de
+  suppléments et ne sert que « un signe existe », jamais « combien ».
+- **B2 — la phrase se lit sur la même borne** : passe si Q1 ∪ Q2 rendent chacune
+  `relation` = `eq` avec rendus = total, et si leur union contient au moins un
+  des neuf `424B5` de MSTR que R13-0 avait trouvés au plein texte (le gel :
+  `docs/phase0/dilution-brut.json`, symbole MSTR). Tombe sinon : la borne
+  change ce que la phrase trouve, ce que R13-0 n'avait pas mesuré.
+- **B3 — pas de chevauchement de pages** : passe si aucune `adsh` n'est rendue
+  deux fois par les pages d'une même requête **hors pièces** (un résultat par
+  pièce est normal, `dilution.md` §5) — on compte les couples (`adsh`, pièce),
+  qui doivent être uniques.
+
+## 3. La règle de signe, testée hors réseau sur le gel de R13-0
+
+Règle à tester (`dilution.md` §5.4.2), fixée avant lecture : un document qui
+contient l'expression est un **signe de programme** si sa forme racine est
+`424B5` ou une des formes d'enregistrement `S-3`, `S-3ASR`, `F-3`, `F-3ASR`.
+Les `10-K`, `10-Q`, `8-K` restent « mentionné dans ». Tout autre (`424B7`,
+`SC 13D`, `DEF 14A`) n'est ni l'un ni l'autre.
+
+Résultat attendu à la lecture du gel, écrit avant de le lancer : **RIOT 2**
+(les deux `424B5` de 2024-02-26 et 2025-12-31), **ARDX 1** (la `S-3ASR` du
+2025-11-03), **MSTR au moins 1** ; les deux `424B7` de RIOT et le `SC 13D/A`
+de RIO sortent. Si un seul de ces cinq faits est faux, la règle n'est pas
+adoptée et la ligne le dit.
+
+## 4. Ce que cette étape ne fait pas
+
+Aucun code dans `app/`. Aucun verdict de dilution. Le résultat décide si
+R13-1b (le bloc servi) est un module sur une requête bornée, ou si le signe
+d'ATM reste une mention du texte.
+
+## 5. Rejouer
+
+    python -m scripts.measure_dilution_atm --fetch   # réseau SEC, fige
+    python -m scripts.measure_dilution_atm           # relit le figé

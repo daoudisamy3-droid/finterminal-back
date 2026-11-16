@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 00:10 UTC — pilote local : R24 et R25 mises en arbitrage (`#309`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:59 ; `#308` (état de R23-2) et `front#93` (R23-2) en CI à l'entrée, laissées au pilote ; aucun ticket `arbitrage` ouvert.
+- **Choix** : dernière ligne livrée = R23-1 (back), R23-2 (front) déjà en PR → ligne back suivante, R24 (`GDPNOW`).
+- **Trouvé avant tout code** : `GDPNOW` est l'estimation d'un modèle pour un trimestre non publié, donc une prévision, **écartée deux fois** par la doctrine (`docs/macro-extended.md`, `docs/eia-energy.md`). R25 (perspectives pétrolières de l'EIA) pose la même question.
+- **Fait** : un seul ticket `#309` (A : ne pas servir, par défaut ; B : servir étiqueté « estimation de modèle ») ; R24 et R25 en `BLOQUÉ`. Aucun code.
+- **Suivant** : `#308` fusionnée puis `front#93` → clore R23-2 dans la file ; ensuite R26 (consensus macro), ou R24/R25 si Daoudi répond.
+
 ## 2026-11-17 00:10 UTC — pilote local : R23-2, l'onglet Volatilité de Marchés (front)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:47 ; aucun ticket `arbitrage`, aucune PR back ouverte ; `front#92` (R22-2) déjà fusionnée à 23:08.

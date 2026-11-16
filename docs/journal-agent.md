@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 03:10 UTC — pilote local : R5 était déjà livré par `#102`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:49 ; ticket `#249`
+  répondu (option A), 12-1 reste bloqué sur le dépôt du formulaire 8-K ; `#261`
+  en attente de CI.
+- **R5 mesuré avant de coder** : `portfolio_performance` (`as_of` 2026-11-13) sert
+  les huit mesures (`portfolio`, `relative`) avec seuil et comptes, toutes `null`
+  + `insufficient_history` : 174 à 178 observations pour 189, 378 ou 756. Il
+  manque du temps, pas du code. Ligne `LIVRÉ` (`#102`), poussée sur la branche de
+  `#261`. Lots 57/144.
+- Suite : F6c (front, alternance) ; R7 ensuite côté back.
+
 ## 2026-11-16 03:00 UTC — pilote local : R6 était déjà livré par `#188`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:50 ; aucun ticket

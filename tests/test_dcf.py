@@ -23,6 +23,7 @@ import asyncio
 import json
 import math
 import re
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -36,6 +37,7 @@ from app.main import out_of_coverage_handler
 from app.exceptions import OutOfCoverageError
 from app.routes.ticker import router
 from app.services import dcf, total_return, valuation, xbrl_facts
+from app.services.bundesbank import BUND_10Y_FLOW, BUND_9_10Y_YIELD_KEY
 from app.services import quality_scores as qs_module
 from app.services.quality_scores import (
     NOT_APPLICABLE,
@@ -286,9 +288,19 @@ def test_the_premium_constant_is_a_plausible_annual_premium():
 
 def test_the_risk_free_rate_follows_the_presentation_currency():
     """USD → Trésor US, EUR → Bund. Mesuré sur le panel : AAPL prend DGS10,
-    SAP prend la série allemande, et aucun des deux n'emprunte à l'autre."""
+    SAP prend la série allemande, et aucun des deux n'emprunte à l'autre.
+
+    La série EUR a changé en R11-1b : `IRLTLT01DEM156N` (moyenne mensuelle
+    OCDE, 76 jours d'âge le 2026-11-16) cède la place à la série quotidienne
+    dont elle EST la moyenne (441 mois, écart médian 0,00 pb). Même émetteur,
+    même maturité, même nature : la règle « souverain 10 ans de la devise des
+    comptes » ne bouge pas, seule la fraîcheur change."""
     assert cost_block("AAPL")["risk_free_rate"]["series_id"] == "DGS10"
-    assert cost_block("SAP")["risk_free_rate"]["series_id"] == "IRLTLT01DEM156N"
+    assert cost_block("SAP")["risk_free_rate"]["series_id"] == (
+        f"{BUND_10Y_FLOW}/{BUND_9_10Y_YIELD_KEY}"
+    )
+    assert cost_block("SAP")["risk_free_rate"]["source"] == "bundesbank"
+    assert cost_block("SAP")["risk_free_rate"]["frequency"] == "daily"
     assert cost_block("SAP")["risk_free_rate"]["currency"] == "EUR"
     assert cost_block("AAPL")["risk_free_rate"]["value"] == pytest.approx(
         rates()["DGS10"]["value"] / 100.0, rel=REL
@@ -1918,6 +1930,75 @@ def test_fred_without_a_key_yields_no_rate_rather_than_a_wrong_one():
 
     assert run(valuation.load_rates("USD", _NoKey())) == {}
     assert run(valuation.load_rates("USD", None)) == {}
+
+
+# --- R11-1b : le taux EUR, quotidien, à la Bundesbank -----------------------
+
+_EUR_ID = f"{BUND_10Y_FLOW}/{BUND_9_10Y_YIELD_KEY}"
+
+
+class _Bund:
+    """Faux client Bundesbank : rend `history`, retient les bornes demandées."""
+
+    def __init__(self, history=None, error: Exception | None = None):
+        self.history = history
+        self.error = error
+        self.calls: list[tuple[date, date]] = []
+
+    async def get_bund_9_10y_yield_history(self, start, end):
+        self.calls.append((start, end))
+        if self.error is not None:
+            raise self.error
+        return self.history
+
+
+def test_the_eur_rate_is_the_last_session_of_a_seven_day_window():
+    """La dernière séance de la fenêtre, avec SA date ; bornes par dates
+    (piège 3 du client), J − 7 → J. Mesuré : 6 jours au plus entre deux
+    séances depuis 2000, toujours à Noël (Phase 0 §9)."""
+    bund = _Bund([(date(2026, 11, 13), 3.36), (date(2026, 11, 16), 3.38)])
+    out = run(valuation.load_rates("EUR", None, bund, today=date(2026, 11, 16)))
+    assert bund.calls == [(date(2026, 11, 9), date(2026, 11, 16))]
+    assert out == {_EUR_ID: {"date": "2026-11-16", "value": 3.38}}
+    served = dcf.risk_free_block("EUR", out)
+    assert served["value"] == pytest.approx(0.0338)
+    assert served["observation_date"] == "2026-11-16"
+    assert served["frequency"] == "daily"
+
+
+def test_the_eur_rate_does_not_need_a_fred_key():
+    """La Bundesbank ne demande pas de clé : FRED absent n'éteint que les
+    séries FRED (Moody's), pas le taux sans risque euro."""
+
+    class _NoKey:
+        api_key = None
+
+    bund = _Bund([(date(2026, 11, 16), 3.38)])
+    out = run(valuation.load_rates("EUR", _NoKey(), bund, today=date(2026, 11, 16)))
+    assert list(out) == [_EUR_ID]
+
+
+@pytest.mark.parametrize(
+    "bund",
+    [_Bund([]), _Bund(None), _Bund(error=RuntimeError("hôte muet")), None],
+    ids=["fenetre_vide", "source_muette", "exception", "non_cablee"],
+)
+def test_a_silent_bundesbank_gives_null_never_the_monthly_average(bund):
+    """Repli tranché en Phase 0 §8.1 : la moyenne mensuelle s'écarte de la
+    séance du jour de 53 pb au p95, donc elle n'est PAS un repli. `null` et
+    `rate_source_unavailable`, la règle du dollar quand FRED ne répond pas."""
+    out = run(valuation.load_rates("EUR", None, bund, today=date(2026, 11, 16)))
+    assert out == {}
+    served = dcf.risk_free_block("EUR", out)
+    assert served["value"] is None
+    assert served["reason"] == "rate_source_unavailable"
+    assert served["series_id"] == _EUR_ID
+
+
+def test_a_usd_issuer_never_reads_the_bundesbank():
+    bund = _Bund([(date(2026, 11, 16), 3.38)])
+    run(valuation.load_rates("USD", None, bund, today=date(2026, 11, 16)))
+    assert bund.calls == []
 
 
 def test_the_session_date_needs_no_network_call():

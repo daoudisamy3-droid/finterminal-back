@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 17:05 UTC — pilote local : R11-1b, le taux sans risque euro devient quotidien
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:24 ; aucun ticket
+  `arbitrage` ouvert ; aucune PR ouverte (back ni front).
+- **Étape** (tour du back) : R11-1b. Protocole §8 poussé avant lecture (`d01f6bd`).
+- **Mesuré** : plus long trou entre deux séances depuis 2000 = **6 jours**, à
+  Noël → fenêtre de lecture de 7 jours. Repli tranché par M3c : la moyenne
+  mensuelle s'écarte de 53 pb au p95, donc `null` nommé, jamais elle.
+- **Livré** (`#286`) : la série EUR passe à la Bundesbank, quotidienne, sans clé
+  FRED ; rejouée sur la vraie source, 3,38 % au 16/11 au lieu de 3,4695 %.
+- **Suite** : vérifier `ticker_cost_of_capital("ASML")` au MCP après
+  déploiement ; R8-2 ou R9-2 côté front.
+
 ## 2026-11-16 16:15 UTC — pilote local : R7-2 passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:12 ; aucun ticket

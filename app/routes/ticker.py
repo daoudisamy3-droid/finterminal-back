@@ -2485,7 +2485,8 @@ async def get_cost_of_capital(
 
     Coût des fonds propres par le MEDAF : taux sans risque NOMMÉ et daté (le
     souverain 10 ans de la devise des COMPTES — Trésor US en USD, Bund
-    allemand en EUR, parce que la zone euro n'a pas d'émetteur unique et que
+    allemand en EUR (rendement quotidien des titres fédéraux cotés à 9-10 ans,
+    Bundesbank), parce que la zone euro n'a pas d'émetteur unique et que
     son agrégat de taux longs est une moyenne d'émetteurs de crédits
     différents), bêta CALCULÉ par régression (`/risk-metrics`, ajusté de
     Blume), prime de risque SOURCÉE.
@@ -2533,6 +2534,7 @@ async def get_cost_of_capital(
             s, edgar, yfsvc, risk, fred,
             equity_risk_premium=equity_risk_premium,
             cost_of_debt=cost_of_debt,
+            bundesbank=getattr(request.app.state, "bundesbank", None),
         ),
     )
 
@@ -2658,6 +2660,7 @@ async def get_discounted_cash_flow(
             capex_pct_of_revenue=capex_pct_of_revenue,
             working_capital_pct_of_revenue=working_capital_pct_of_revenue,
             include_working_capital=include_working_capital,
+            bundesbank=getattr(request.app.state, "bundesbank", None),
         ),
     )
 

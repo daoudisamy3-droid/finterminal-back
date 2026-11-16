@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 16:15 UTC",
-      "reveil_precedent": "2026-11-16 16:15 UTC (pilote local) — R7-2 passe LIVRÉ (front#86, identité déclarée à la SEC dans la Vue d'ensemble, fusionnée à 16:07)",
-      "reveil_prochain": "prochain réveil : R11-1b au tour du back, puis R8-2 ou R9-2 côté front",
+      "mis_a_jour": "2026-11-16 17:05 UTC",
+      "reveil_precedent": "2026-11-16 17:05 UTC (pilote local) — R11-1b : le taux sans risque euro devient quotidien (Bundesbank, titres fédéraux à 9-10 ans), PR #286",
+      "reveil_prochain": "prochain réveil : R8-2 ou R9-2 côté front (tour du front), après fusion de #286",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 76 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 77 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 155 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -119,7 +119,7 @@
     { "ref": "R10-1", "type": "lot", "titre": "Croissance durable — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "C1 de R10-0. Débloquer par mesure : (1) le tag du dividende de RS après 2014 ; (2) établir sur le 10-K (rubrique 5) si une absence de tag peut se servir comme un zéro cité — dépend de www.sec.gov, refusé au poste" },
     { "ref": "R11-0", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : fraîcheur et instrument", "etat": "LIVRÉ", "pr": "#282", "note": "Point servi : septembre, 76 jours. C1 tombe : le Bund quotidien (zéro-coupon) s'écarte de 10,97 pb en médiane, 28,96 au p95, +12,85 signé. Le retard coûte 16,95 pb en médiane, 59,05 au p95. Aucun WACC sur les cinq émetteurs EUR ; AIXA.DE hors couverture" },
     { "ref": "R11-0b", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : le rendement quotidien de même nature", "etat": "LIVRÉ", "pr": "#284", "note": "C passe : sur 441 mois la série servie (OCDE) est la moyenne mensuelle du rendement quotidien des titres fédéraux à 9-10 ans (écart médian 0,00 pb, pire 0,46). C est du jour (3,38 % le 16/11 contre 3,4695 % servi pour septembre). Retard racheté : 16,91 pb en médiane, 53,42 au p95. Aucun ticket ; R11-1a absorbée par R11-1b" },
-    { "ref": "R11-1b", "type": "lot", "titre": "Taux sans risque euro — servir le rendement quotidien des titres fédéraux à 9-10 ans", "etat": "PRÊT", "pr": "—", "note": "Changer la série EUR de RISK_FREE_BY_CURRENCY pour la série quotidienne Bundesbank (UMU R0910), date de séance et nature servies ; rend vrai le libellé « du jour » (ex-R11-1a) ; repli si Bundesbank muette décidé en Phase 0, jamais en silence" },
+    { "ref": "R11-1b", "type": "lot", "titre": "Taux sans risque euro — servir le rendement quotidien des titres fédéraux à 9-10 ans", "etat": "LIVRÉ", "pr": "#286", "note": "Le taux sans risque des comptes en EUR devient quotidien : rendement des titres fédéraux cotés à 9-10 ans (Bundesbank), lu sur 7 jours (plus long trou depuis 2000 : 6 jours, à Noël). Bundesbank muette : null nommé, jamais la moyenne mensuelle (53 pb au p95). Ne dépend plus de la clé FRED. 3,38 % au 16/11 contre 3,4695 % de septembre. Payload MCP à vérifier après déploiement" },
     { "ref": "R12", "type": "lot", "titre": "Auditeur et attestation du contrôle interne", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools AuditorInfo." },
     { "ref": "R13", "type": "lot", "titre": "Dilution à venir : programme ATM, enregistrement S-3", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools Prospectus424B." },
     { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
@@ -191,6 +191,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 17:05 UTC", "etape": "Pilote local : R11-1b, le taux sans risque euro devient quotidien (#286)", "resultat": "Protocole poussé avant lecture (d01f6bd) : plus long trou entre deux séances depuis 2000 = 6 jours (Noël), fenêtre de lecture 7 jours. Bundesbank muette : null nommé, jamais la moyenne mensuelle (53 pb au p95). Rejoué sur la vraie source : 3,38 % au 16/11 au lieu de 3,4695 % (septembre).", "suite": "Fusion de #286 par le pilote, puis vérifier ticker_cost_of_capital(ASML) au MCP ; R8-2 ou R9-2 côté front." },
     { "date": "2026-11-16 16:15 UTC", "etape": "Pilote local : R7-2 passe LIVRÉ (front#86)", "resultat": "front#86 (bloc Identité déclarée à la SEC, Vue d'ensemble) a fusionné à 16:07 UTC ; R7-1 relu au MCP avant (TTAN : fin d'exercice 0131). Aucun code : la file suit.", "suite": "R11-1b au tour du back ; R8-2, R9-2 côté front." },
     { "date": "2026-11-16 16:10 UTC", "etape": "Pilote local : R11-0b, le rendement quotidien de même nature (#284)", "resultat": "Protocole poussé avant lecture (9fa91a8). La série euro servie (OCDE, mensuelle) est exactement la moyenne mensuelle du rendement quotidien Bundesbank des titres fédéraux à 9-10 ans : 441 mois, écart médian 0,00 pb. Cette série est du jour (3,38 % le 16/11). Aucun ticket arbitrage : la mesure tranche. R11-1a absorbée par R11-1b.", "suite": "Une ligne front (R7-2, R8-2, R9-2), puis R11-1b (changer la source)." },
     { "date": "2026-11-16 15:50 UTC", "etape": "Pilote local : R3-2 passe LIVRÉ (front#85)", "resultat": "La facturation GitHub est rétablie : front#85 (solidité financière, onglet Valorisation) a passé sa CI et fusionné à 15:37 UTC, #281 (F10) à 15:26. Aucun code : la file suit.", "suite": "R11-0b ou R11-1a au tour du back ; R7-2, R8-2, R9-2 côté front." },

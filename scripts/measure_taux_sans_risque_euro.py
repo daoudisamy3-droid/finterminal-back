@@ -37,14 +37,14 @@ if str(ROOT) not in sys.path:
 
 from app.cache import Cache  # noqa: E402
 from app.services.bundesbank import BundesbankClient  # noqa: E402
-from app.services.dcf import RISK_FREE_BY_CURRENCY  # noqa: E402
 
 RAW_FILE = ROOT / "docs" / "phase0" / "taux-sans-risque-euro-brut.json"
 RESULT_FILE = ROOT / "docs" / "phase0" / "taux-sans-risque-euro.json"
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}"
 
-#: §1 — la série servie se lit dans le module, jamais recopiée.
-SERIES_A = RISK_FREE_BY_CURRENCY["EUR"]["series_id"]
+#: §1 — la série servie AU MOMENT DE LA MESURE (2026-11-16). Lue dans le module
+#: jusqu'à R11-1b, qui l'a remplacée : figée ici pour que la sonde rejoue A.
+SERIES_A = "IRLTLT01DEM156N"
 #: §1 — la candidate depuis sa première séance.
 B_START = date(1997, 8, 1)
 #: §2 M3 — fenêtre et décalage, écrits avant la lecture.

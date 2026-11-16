@@ -321,3 +321,21 @@ que par sa date.
   trous plus longs sont nommés.
 - La séance servie porte sa date (`observation_date`) : l'âge se lit, il n'est
   pas caché dans `W`.
+
+## 9. R11-1b — résultats
+
+Lu le 2026-11-16 vers 16:45 UTC, depuis le poste, par
+`.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro_fenetre --today 2026-11-16`
+→ `docs/phase0/taux-sans-risque-euro-fenetre.json`. C : **6 828 séances**
+(2000-01-03 → 2026-11-16), dernière à **3,38 %**.
+
+- **M7** : le plus long trou entre deux séances est de **6 jours civils**, et il
+  n'a qu'une forme — **Noël** (2001-12-21 → 12-27, 2003-12-23 → 12-29,
+  2007, 2008, 2012 ; 2018-12-21 → 12-27 depuis 2015). Aucun trou de panne
+  dans la série publiée.
+- **Critère du §8.2** : la plus petite candidate strictement au-dessus de 6 est
+  **`W` = 7 jours**. La route lit C du jour J − 7 au jour J ; une fenêtre vide
+  rend `null` + `rate_source_unavailable` (§8.1), jamais A.
+- Limite nommée : M7 mesure les trous de la série PUBLIÉE, pas l'heure à
+  laquelle la séance du jour paraît. Une lecture faite avant publication sert
+  la séance précédente, avec sa date.

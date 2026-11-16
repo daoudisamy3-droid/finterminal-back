@@ -256,6 +256,15 @@ ERP_MAX = 0.20
 #      s'arrête à 2026-01, la série allemande va jusqu'à 2026-08. La série
 #      doctrinalement juste est aussi la plus fraîche.
 #
+#   Série : le rendement moyen non pondéré des titres fédéraux cotés à 9-10 ans
+#   de la Bundesbank, QUOTIDIEN. Mesuré le 2026-11-16 (R11-0b) : la série
+#   mensuelle OCDE servie jusque-là (`IRLTLT01DEM156N`) en est la moyenne
+#   mensuelle au centième de point de base près sur 441 mois, publiée avec
+#   ~47 jours de retard — et ce retard coûtait 53 pb au p95 du coût des fonds
+#   propres. Lue sur les `RISK_FREE_EUR_WINDOW_DAYS` derniers jours ; fenêtre
+#   vide -> `null`, JAMAIS la moyenne mensuelle en repli (R11-1b, §8-9 de
+#   `docs/phase0/taux-sans-risque-euro.md`).
+#
 # Le €STR n'est PAS candidat, et c'est une question de maturité, pas de
 # qualité : `/portfolio/performance` s'en sert pour un excès de rendement
 # QUOTIDIEN, où un taux au jour le jour est exactement le bon instrument. Un
@@ -273,15 +282,21 @@ RISK_FREE_BY_CURRENCY: dict[str, dict[str, str]] = {
         "frequency": "daily",
     },
     "EUR": {
-        "series_id": "IRLTLT01DEM156N",
+        "series_id": "BBSIS/D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A",
         "label": (
-            "Rendement souverain allemand à 10 ans (Bund, taux long terme OCDE, "
-            "moyenne mensuelle)"
+            "Rendement souverain allemand à 10 ans (moyenne non pondérée des "
+            "titres fédéraux cotés de durée résiduelle de plus de 9 à 10 ans, "
+            "Bundesbank)"
         ),
-        "provider": "fred",
-        "frequency": "monthly",
+        "provider": "bundesbank",
+        "frequency": "daily",
     },
 }
+
+# Fenêtre de lecture de la série EUR, en jours civils. Mesuré le 2026-11-16
+# (M7) : le plus long trou entre deux séances depuis 2000 est de 6 jours, et
+# c'est toujours Noël ; 7 est la plus petite candidate au-dessus.
+RISK_FREE_EUR_WINDOW_DAYS = 7
 
 # Références de marché du coût de la dette, servies À CÔTÉ du taux effectif —
 # jamais à sa place. Ce sont des rendements d'indices d'obligations notées, pas
@@ -1681,7 +1696,8 @@ def risk_free_block(currency: str | None, rates: dict[str, Any] | None) -> dict[
     spec = RISK_FREE_BY_CURRENCY.get((currency or "").upper())
     rule = (
         "souverain 10 ans de la devise de présentation des comptes ; "
-        "USD : Trésor US, EUR : Bund allemand (la zone euro n'a pas d'émetteur unique)"
+        "USD : Trésor US, EUR : Bund allemand, titres fédéraux cotés à 9-10 ans "
+        "(la zone euro n'a pas d'émetteur unique)"
     )
     if spec is None:
         return term(None, reason=REASON_NO_RISK_FREE, currency=currency,
@@ -1698,7 +1714,8 @@ def risk_free_block(currency: str | None, rates: dict[str, Any] | None) -> dict[
     }
     if observed is None or observed.get("value") is None:
         return term(None, reason="rate_source_unavailable", observation_date=None, **extra)
-    # FRED sert les taux en POURCENTS ; tout ce module travaille en fractions.
+    # FRED et la Bundesbank servent les taux en POURCENTS ; tout ce module
+    # travaille en fractions.
     return term(
         float(observed["value"]) / 100.0,
         observation_date=observed.get("date"),

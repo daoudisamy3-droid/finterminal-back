@@ -132,8 +132,18 @@ connaît pas l'appel qui l'a produite.
 | devise de présentation | série | libellé | fréquence |
 |---|---|---|---|
 | **USD** | `DGS10` | Trésor US 10 ans, maturité constante | quotidienne |
-| **EUR** | `IRLTLT01DEM156N` | **Bund** allemand 10 ans (taux long OCDE) | mensuelle |
+| **EUR** | `BBSIS/D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A` | **Bund** allemand : rendement moyen non pondéré des titres fédéraux cotés à 9-10 ans (Bundesbank) | quotidienne |
 | toute autre | — | `null` + `risk_free_rate_unavailable_for_currency` | — |
+
+**Depuis R11-1b (2026-11-16), la série EUR est quotidienne.** Elle était
+`IRLTLT01DEM156N` (taux long OCDE, mensuel), servie à 76 jours d'âge le
+2026-11-16 ; mesuré, cette série **est** la moyenne mensuelle de la série
+quotidienne (441 mois, écart médian 0,00 pb), et son retard coûtait 53 pb au
+p95. Lue sur les 7 derniers jours (le plus long trou depuis 2000 : 6 jours, à
+Noël) ; fenêtre vide → `null` + `rate_source_unavailable`, jamais la moyenne
+mensuelle en repli. Ne dépend pas de la clé FRED. Mesures :
+`docs/phase0/taux-sans-risque-euro.md` §5 à §9. Les chiffres « 3,18 % » ci-dessous
+datent du 2026-09-18 et de l'ancienne série.
 
 **La devise des flux, pas celle de la place.** Actualiser des euros à un taux
 américain ferait porter au modèle un écart de taux d'intérêt qui n'a rien à

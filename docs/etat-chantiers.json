@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 23:00 UTC",
-      "reveil_precedent": "2026-11-16 23:00 UTC (pilote local) — R23-0 : Phase 0 des futures VIX, du SKEW et des indices Cboe ; front#92 (R22-2) verte, en attente de fusion",
-      "reveil_prochain": "prochain réveil : clore R22-2 dans la file si front#92 est fusionnée, sinon R23-1 (route et outil MCP)",
+      "mis_a_jour": "2026-11-16 23:35 UTC",
+      "reveil_precedent": "2026-11-16 23:03 UTC (créneau de minuit) — #306 (R23-0) fusionnée ; R23-1 : route /markets/volatility et outil markets_volatility, #307",
+      "reveil_prochain": "prochain réveil (00:00 UTC) : vérifier markets_volatility au MCP après déploiement de #307, puis R23-2 (front) ou la ligne back PRÊT suivante (R24)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 94 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 95 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 171 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -146,8 +146,8 @@
     { "ref": "R22-1", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — la route", "etat": "LIVRÉ", "pr": "#305", "note": "GET /portfolio/watchlist/filings et l'outil watchlist_filings (96 outils). Index submissions relu sous 15 min (clé à part), fenêtre et tri sur l'heure d'acceptation UTC, famille initiés/autres en liste fermée, chaque titre nommé avec son état (6525.T hors couverture). Rejoué sur la Phase 0 : 21 dépôts à 30 jours, identique titre par titre. Payload MCP à vérifier après déploiement." },
     { "ref": "R22-2", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — l'affichage", "etat": "PRÊT", "pr": "—", "note": "Dès #305 fusionnée. Front, Portefeuille › Watchlist : panneau à la demande, fixture de la vraie route sur les index figés de la Phase 0, initiés repliables, 6525.T dit hors couverture." },
     { "ref": "R23-0", "type": "lot", "titre": "Futures VIX, SKEW, indices Cboe — Phase 0", "etat": "LIVRÉ", "pr": "#306", "note": "L'adresse term_structure du CDN n'existe pas (403 S3). Courbe = fichier de règlement Cboe Futures : 9 mensuelles, écart 0,0 sur 9/9 contre l'historique par contrat. C6 tombe : 5 hebdomadaires sur 5 recopient une mensuelle, mensuelles seules. Le fichier ne porte pas sa date (le lendemain non réglé rend la veille) : date = dernière séance XCBF close. Sept cotations, VIX = témoin MCP à 0,00. 1 251 o compacts." },
-    { "ref": "R23-1", "type": "lot", "titre": "Futures VIX, SKEW, indices Cboe — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "Suivre docs/phase0/vix-structure.md §5.8 : mensuelles à la dernière séance XCBF close, sept cotations (heure de New York convertie en UTC), SKEW sur un an avec history_last_date. Source muette = null nommé. Joignabilité de Cboe depuis Railway à vérifier au premier appel servi." },
-    { "ref": "R23-2", "type": "lot", "titre": "Futures VIX, SKEW, indices Cboe — l'affichage dans Marchés › Volatilité", "etat": "BLOQUÉ", "pr": "—", "note": "Après R23-1. Front : fixture produite par la vraie route ; aucune pente qualifiée." },
+    { "ref": "R23-1", "type": "lot", "titre": "Futures VIX, SKEW, indices Cboe — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#307", "note": "GET /api/v1/markets/volatility et markets_volatility (97 outils). Courbe des mensuelles à la dernière séance XCBF close ; fichier précédent relu, contenus identiques = settlement_pending et séance précédente servie. Hebdomadaires écartées avec leur raison. Sept cotations, heure de New York convertie en UTC. Un an de SKEW avec history_last_date. Rejoué sur le gel de Phase 0 : 9 mensuelles, VIX 22,91, SKEW 146,33, 12 339 o. Payload MCP à vérifier après déploiement (joignabilité de Cboe depuis Railway)." },
+    { "ref": "R23-2", "type": "lot", "titre": "Futures VIX, SKEW, indices Cboe — l'affichage dans Marchés › Volatilité", "etat": "PRÊT", "pr": "—", "note": "Dès #307 fusionnée et vérifiée au MCP. Front : fixture produite par la vraie route sur le gel de Phase 0 ; aucune pente qualifiée ; settlement_pending et history_last_date affichés." },
     { "ref": "R24", "type": "lot", "titre": "Estimation du PIB en temps réel", "etat": "PRÊT", "pr": "—", "note": "P2 · Macro › Cycle & récession. Source : FRED GDPNOW." },
     { "ref": "R25", "type": "lot", "titre": "Rapport hebdomadaire pétrole, perspectives à court terme", "etat": "PRÊT", "pr": "—", "note": "P2 · Macro › Énergie & commerce mondial. Source : EIA (clé gratuite). En partie fait : ['back #107 + front #58', 'Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend EIA_API_KEY ; celui du gaz est déjà là, publié par l’EIA…" },
     { "ref": "R26", "type": "lot", "titre": "Consensus, réel et précédent, tous pays", "etat": "PRÊT", "pr": "—", "note": "P2 · Macro › Calendrier macro. Source : Yahoo visualization." },
@@ -209,6 +209,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 23:35 UTC", "etape": "Créneau de minuit : #306 fusionnée, puis R23-1, la route des futures VIX, du SKEW et des indices Cboe", "resultat": "#306 (Phase 0 R23-0) verte, fusionnée à 23:08 UTC, après la fin de discovery_market (23:04) et avant fund_valuation (23:30). R23-1 : GET /markets/volatility et markets_volatility (97 outils), trois blocs avec leur statut, rejoués sur le gel de Phase 0 (9 mensuelles, VIX 22,91, SKEW 146,33, 12 339 o).", "suite": "Vérifier markets_volatility au MCP (Cboe joignable depuis Railway ?), puis R23-2 (front)." },
     { "date": "2026-11-16 23:00 UTC", "etape": "Pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe", "resultat": "L'adresse annoncée n'existe pas ; la courbe se lit au fichier de règlement de Cboe (9 mensuelles, identiques à l'historique par contrat). Les hebdomadaires recopient une mensuelle : écartées. Le fichier ne porte pas sa date : elle viendra du calendrier XCBF. VIX Cboe = témoin à 0,00. R22-1 vérifié au MCP ; front#92 (R22-2) verte.", "suite": "Clore R22-2 après fusion de front#92, puis R23-1 (route et outil MCP)." },
     { "date": "2026-11-16 22:45 UTC", "etape": "Pilote local : R22-1, la route des nouveaux dépôts SEC de la watchlist", "resultat": "Route et outil watchlist_filings (96 outils) : index SEC relu sous 15 min au lieu de 24 h, heure d'acceptation UTC, initiés repliables. Rejoué sur la Phase 0 : 21 dépôts à 30 jours, identique titre par titre. #303 fermée en doublon de #304.", "suite": "R22-2 (affichage) une fois R22-1 vérifiée au MCP, ou une ligne front PRÊT." },
     { "date": "2026-11-16 22:15 UTC", "etape": "Pilote local : R22-0, ce que l'index SEC dit des nouveaux dépôts de la watchlist", "resultat": "Heure d'acceptation sur 62 lignes sur 62 ; 21 dépôts à 30 jours, dont 74 % d'initiés ; 5,3 Ko servis. La SEC publie l'index à jour en moins d'une seconde : le retard vient de notre cache de 24 h, R22-1 lira sous 15 min. Flux Atom écarté.", "suite": "R22-1 (back), ou une ligne front PRÊT." },

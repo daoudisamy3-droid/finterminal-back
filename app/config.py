@@ -194,6 +194,27 @@ MULTPL_BASE_URL: str = "https://www.multpl.com"
 MULTPL_RATE_LIMIT_PER_SEC: float = 0.5
 MULTPL_RATE_BURST: int = 2
 
+# Cboe — courbe des futures VIX, SKEW et indices de volatilité (R23-1).
+#
+# AUCUNE clé, aucune API documentée : l'adresse `term_structure` que la feuille
+# annonçait n'existe plus (403 S3, `docs/phase0/vix-structure.md` §0). Trois
+# fichiers publics, lus en Phase 0 par une session `curl_cffi` (Chrome 124) :
+# le règlement du jour sur `www.cboe.com`, les cotations différées et
+# l'historique du SKEW sur `cdn.cboe.com`. Une réponse complète coûte 10
+# requêtes à froid (2 règlements, 7 cotations, 1 historique).
+#
+# Budget PROPRE, `CBOE_LIMITER` (dans `app/services/cboe.py`), aucun plafond
+# publié : même raisonnement que `MULTPL_LIMITER`.
+CBOE_SETTLEMENT_URL: str = (
+    "https://www.cboe.com/us/futures/market_statistics/settlement/csv?dt={d}"
+)
+CBOE_QUOTE_URL: str = "https://cdn.cboe.com/api/global/delayed_quotes/quotes/_{s}.json"
+CBOE_SKEW_HISTORY_URL: str = (
+    "https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv"
+)
+CBOE_RATE_LIMIT_PER_SEC: float = 2.0
+CBOE_RATE_BURST: int = 10
+
 # Bundesbank — rendement quotidien du Bund 10 ans (`BBSIS`), sans clé.
 #
 # Second objet de la feuille « Courbe des taux zone euro, Bund 10 ans » : le
@@ -436,6 +457,14 @@ CACHE_TTL: dict[str, int] = {
     # cette table, et deux payloads de formes différentes ne partagent pas un
     # TTL par commodité.
     "eia_seasonal": 21600,
+    # Cboe (R23-1). Cotations différées de 15 min par Cboe : 300 s, comme
+    # `markets`. Un règlement de séance ne bouge plus une fois publié, mais
+    # le fichier du jour rend la VEILLE tant qu'il n'est pas réglé (§5.4) :
+    # 30 min, pour qu'une courbe `settlement_pending` se corrige dans la
+    # soirée. L'historique du SKEW gagne une ligne par nuit : 6 h.
+    "cboe_quotes": 300,
+    "cboe_settlement": 1800,
+    "cboe_skew_history": 21600,
     "markets": 300,
     "ipo_calendar": 3600,
     "earnings_calendar": 3600,

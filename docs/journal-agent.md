@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 12:45 UTC — pilote local : F21 passe LIVRÉ, sonde de la dette D14
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:16 ; aucun ticket
+  `arbitrage` ouvert, aucune PR back ouverte ; `front#84` (F10) verte, laissée au pilote.
+- **Ordre inversé constaté** : `#278` a fusionné à 11:56, `front#83` (F21) à 12:12.
+  Le panier a pu manquer en production entre les deux déploiements. Payload v2
+  relu au MCP à 12:20 (EOG `price` 158,32). `#279` passe F21 `LIVRÉ`.
+- **`#280`** (partie de la branche de `#279`) : D14, protocole poussé avant lecture
+  (`3177c07`), sonde `measure_dividende_rs` testée (12 tests). La lecture des
+  companyfacts exige le contact SEC du poste : D14 `BLOQUÉE`, commande dans la file.
+- Suite : F10 `LIVRÉ` après la fusion de `front#84`, puis R11.
+
 ## 2026-11-16 12:10 UTC — pilote local : D15, le panier de la taille sans suffixe `_eur`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:43 ; aucun ticket

@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 62 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 63 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 148 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -82,7 +82,7 @@
     { "ref": "F6a", "type": "lot", "titre": "Front — page Fonds : le livre fictif et son tableau de bord", "etat": "LIVRÉ", "pr": "front#75", "note": "Découpé le 2026-11-16 en F6a, F6b, F6c. /fund/book et /fund/scorecard sur /fonds, bandeau « aucun ordre », quatre états, mesures à seuil dites avec leur compte." },
     { "ref": "F6b", "type": "lot", "titre": "Front — page Fonds : le journal des propositions", "etat": "LIVRÉ", "pr": "front#76", "note": "/fund/proposals dans l'ordre servi, acte jamais lu comme un ordre, heure servie sans conversion, coupe dite. Production : journal vide." },
     { "ref": "F6c", "type": "lot", "titre": "Front — page Fonds : le comité noté (affirmations, taux, classement)", "etat": "LIVRÉ", "pr": "front#78", "note": "Bloc « Comité noté » sur /fonds : affirmations, taux, classement, un hook par route. Seul frozen affiche un verdict ; taux sous le seuil dit avec son compte ; too_few_agents → « Classement non servi ». Fixture des vraies routes, bloc production recoupé au MCP. check:fund-committee 92 vérifications. La ligne F6 se clôt." },
-    { "ref": "F7", "type": "lot", "titre": "Front — afficher les exclusions (liste, vérification, sources)", "etat": "PRÊT", "pr": "—", "note": "3 routes /exclusions*." },
+    { "ref": "F7", "type": "lot", "titre": "Front — afficher les exclusions (liste, vérification, sources)", "etat": "LIVRÉ", "pr": "front#79", "note": "Page /exclusions : vérification de titres, sources, entrées. Un « non » dit toujours sur combien de listes il s'appuie ; motif publié verbatim ; coupe à 50 symboles dite. Fixtures des vraies routes. check:exclusions 96 vérifications." },
     { "ref": "F8", "type": "lot", "titre": "Front — afficher les régimes macro (stress, inflation-liquidité)", "etat": "PRÊT", "pr": "—", "note": "2 routes /macro/us/regime/*. L'axe stress reste à no_rows avant le premier passage de cron-regime (vendredi 2026-11-20 05:00 UTC)." },
     { "ref": "F9", "type": "lot", "titre": "Front — afficher le dimensionnement et la fiche d'ordre", "etat": "PRÊT", "pr": "—", "note": "/portfolio/sizing et /portfolio/order-ticket : des calculs, à afficher sans verdict ni consigne." },
     { "ref": "F10", "type": "lot", "titre": "Front — afficher la courbe des taux euro", "etat": "PRÊT", "pr": "—", "note": "Livrée au back par #174, déjà une feuille de l'arborescence (Macro). Le modèle Svensson reste NOMMÉ à l'écran (method.quoted_points: false)." },

@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 08:55 UTC — pilote local : F7 livrée (exclusions)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:42 ; aucune PR back
+  ouverte ; seul le ticket `#266` reste ouvert, sans réponse.
+- Alternance : la dernière ligne livrée était R9-0 (back), donc une ligne
+  `F…` : F7. `front#79` avait déjà été codée et **fusionnée à 08:36 UTC** par
+  le réveil précédent ; il ne restait que la file à tenir.
+- F7 passe `LIVRÉ` (page `/exclusions`, `check:exclusions` 96 vérifications,
+  smoke 21/21). Lots 63/148. Rien codé dans `app/`.
+- Suite : la dette **D13** (ratios fondés sur l'EV qui mêlent deux devises),
+  puis F8 au tour du front.
+
 ## 2026-11-16 08:45 UTC — pilote local : R9-0, et la dette D13
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:21 ; aucune PR back

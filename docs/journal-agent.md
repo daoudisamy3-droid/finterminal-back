@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 — pilote local : R4 était déjà livré, la file le dit
+
+- **Entrée** : pas de `PAUSE` ; verrou libre ; aucun ticket `arbitrage` ouvert.
+  `#258` (périmée, `dirty`, doublon de `#260`) fermée avec commentaire.
+- **R4 mesuré avant de coder** : `ticker_calendar_dates('EOG')` sert détachement
+  (2027-01-15) et paiement (2027-01-29) avec `is_upcoming`/`days_until`, et le
+  3e témoin est déjà refusé sur mesure (26 sur 26 identiques). Rien à coder :
+  la ligne passe `LIVRÉ` (`#143`). Lots 55/144.
+- Suite : F6c (front, alternance) ; R5 et R6 sont sans doute dans le même cas
+  (R6 = `#188`) : les revérifier avant tout code.
+
 ## 2026-11-16 02:35 UTC — pilote local : la file passe F6b à `LIVRÉ`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:31 ; aucun ticket

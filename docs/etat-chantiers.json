@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 55 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 56 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 144 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -103,7 +103,7 @@
     { "ref": "R3-2", "type": "lot", "titre": "ROIC, dette/EBITDA, couverture — la carte Solidité du front", "etat": "PRÊT", "pr": "—", "note": "après la fusion et le déploiement de #259 (fixture de la vraie route) : la carte Solidité de l'onglet Valorisation lit le bloc solvency, la case ROIC lit le ROIC de /quality" },
     { "ref": "R4", "type": "lot", "titre": "Dates ex-dividende et de paiement ; 3e source pour les dates de résultats", "etat": "LIVRÉ", "pr": "#143", "note": "Clos sans code le 2026-11-16 : les deux dates sont servies (vérifié sur le payload MCP), le 3e témoin est refusé sur mesure." },
     { "ref": "R5", "type": "lot", "titre": "Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW", "etat": "PRÊT", "pr": "—", "note": "P1 · Portefeuille › Portefeuille. Source : séries /benchmark + FRED. En partie fait : ['back #102 + front #56', 'REMESURÉ LE 10/10, et la question « peut-on les débloquer » est tranchée PAR LA MESURE. Les compteurs servis : 158 rendements TWR, 151 observations de s…" },
-    { "ref": "R6", "type": "lot", "titre": "VaR et CVaR du portefeuille", "etat": "PRÊT", "pr": "—", "note": "P1 · Portefeuille › Portefeuille. Source : corrélations + volatilités de /risk. En partie fait : ['back #102 + front #56', 'REMESURÉ LE 10/10 : 151 observations pour un seuil de 189 à 95 % et de 504 à 99 %. Une série synthétique en débloquerait 2 sur 4 — les 95 % seulement, l…" },
+    { "ref": "R6", "type": "lot", "titre": "VaR et CVaR du portefeuille", "etat": "LIVRÉ", "pr": "#188", "note": "Clos sans code le 2026-11-16 : VaR et CVaR servies (95 % : 2,553 % et 3,801 %, vérifié sur le payload MCP), le 99 % reste null faute de 504 observations." },
     { "ref": "R7", "type": "lot", "titre": "Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Vue d’ensemble. Source : SEC submissions." },
     { "ref": "R8", "type": "lot", "titre": "Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Fondamentaux. Source : edgartools." },
     { "ref": "R9", "type": "lot", "titre": "Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Valorisation. Source : yfinance." },

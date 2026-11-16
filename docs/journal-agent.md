@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 03:00 UTC — pilote local : R6 était déjà livré par `#188`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:50 ; aucun ticket
+  `arbitrage` ouvert ; `#261` (R4) en attente de CI.
+- **R6 mesuré avant de coder** : `portfolio_risk` (`as_of` 2026-11-13) sert
+  `value_at_risk` dans les deux blocs, 95 % : VaR 2,553 %, CVaR 3,801 %
+  (471 observations pour 189 requises) ; le 99 % reste `null`
+  (`insufficient_history`, 471 pour 504). Rien à coder : ligne `LIVRÉ` (`#188`),
+  poussée sur la branche de `#261` (deux clôtures sans code, mêmes fichiers).
+  Lots 56/144.
+- Suite : F6c (front, alternance). R5 reste `PRÊT` : volontairement vide faute
+  de 756 observations, à remesurer.
+
 ## 2026-11-16 — pilote local : R4 était déjà livré, la file le dit
 
 - **Entrée** : pas de `PAUSE` ; verrou libre ; aucun ticket `arbitrage` ouvert.

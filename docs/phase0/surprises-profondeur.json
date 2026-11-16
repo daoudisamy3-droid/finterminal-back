@@ -1,0 +1,92 @@
+{
+  "EOG": {
+    "limit_12": {
+      "lignes": 25,
+      "du": "2021-02-25",
+      "au": "2027-02-23",
+      "publiees": 24
+    },
+    "limit_40": {
+      "lignes": 50,
+      "du": "2014-11-04",
+      "au": "2027-02-23",
+      "publiees": 49
+    },
+    "earnings_history_lignes": 4
+  },
+  "RIO": {
+    "limit_12": {
+      "lignes": 12,
+      "du": "2002-01-31",
+      "au": "2027-02-18",
+      "publiees": 11
+    },
+    "limit_40": {
+      "lignes": 12,
+      "du": "2002-01-31",
+      "au": "2027-02-18",
+      "publiees": 11
+    },
+    "earnings_history_lignes": 0
+  },
+  "NVO": {
+    "limit_12": {
+      "lignes": 25,
+      "du": "2021-02-02",
+      "au": "2027-02-03",
+      "publiees": 24
+    },
+    "limit_40": {
+      "lignes": 50,
+      "du": "2009-01-29",
+      "au": "2027-02-03",
+      "publiees": 49
+    },
+    "earnings_history_lignes": 4
+  },
+  "CRWD": {
+    "limit_12": {
+      "lignes": 25,
+      "du": "2020-12-02",
+      "au": "2026-12-01",
+      "publiees": 24
+    },
+    "limit_40": {
+      "lignes": 31,
+      "du": "2019-07-18",
+      "au": "2026-12-01",
+      "publiees": 29
+    },
+    "earnings_history_lignes": 4
+  },
+  "AIXA.DE": {
+    "limit_12": {
+      "lignes": 25,
+      "du": "2021-02-25",
+      "au": "2027-03-04",
+      "publiees": 24
+    },
+    "limit_40": {
+      "lignes": 50,
+      "du": "2014-10-28",
+      "au": "2027-03-04",
+      "publiees": 49
+    },
+    "earnings_history_lignes": 4
+  },
+  "AAPL": {
+    "limit_12": {
+      "lignes": 25,
+      "du": "2021-01-27",
+      "au": "2027-01-28",
+      "publiees": 24
+    },
+    "limit_40": {
+      "lignes": 50,
+      "du": "2014-10-20",
+      "au": "2027-01-28",
+      "publiees": 49
+    },
+    "earnings_history_lignes": 4
+  }
+}

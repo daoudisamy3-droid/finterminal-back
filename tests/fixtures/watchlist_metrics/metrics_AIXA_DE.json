@@ -5,12 +5,16 @@
  "info_fields": [
   "trailingPE",
   "dividendYield",
-  "currency"
+  "currency",
+  "marketState",
+  "regularMarketTime"
  ],
  "quote": {
   "trailingPE": 72.192314,
   "dividendYield": 0.4,
-  "currency": "EUR"
+  "currency": "EUR",
+  "marketState": "POSTPOST",
+  "regularMarketTime": 1794846952
  },
  "quote_error": null,
  "volatility": {
@@ -54,5 +58,6 @@
    "sessions_used": 1273
   }
  },
- "volatility_error": null
+ "volatility_error": null,
+ "session_extracted_at": "2026-11-16T21:09:31+00:00"
 }

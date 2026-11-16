@@ -5,14 +5,19 @@
  "info_fields": [
   "trailingPE",
   "dividendYield",
-  "currency"
+  "currency",
+  "marketState",
+  "regularMarketTime"
  ],
  "quote": {
   "trailingPE": null,
   "dividendYield": null,
-  "currency": null
+  "currency": null,
+  "marketState": null,
+  "regularMarketTime": null
  },
  "quote_error": null,
  "volatility": null,
- "volatility_error": "TickerNotFoundError"
+ "volatility_error": "TickerNotFoundError",
+ "session_extracted_at": "2026-11-16T21:09:32+00:00"
 }

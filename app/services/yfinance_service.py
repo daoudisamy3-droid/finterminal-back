@@ -59,6 +59,10 @@ _INTRADAY_BUCKET_STAMP = "%Y-%m-%dT%H"
 #: pas le TTL qui protège la justesse ici, c'est la clé (#163 transposé).
 _INTRADAY_TTL_KEY = "ohlcv_intraday_bucket"
 
+# Profondeur de `get_earnings_dates` : 40 trimestres demandes (10 ans), mesure
+# docs/phase0/surprises-profondeur.md.
+EARNINGS_DATES_LIMIT = 40
+
 _HISTORY_TTL_KEY: dict[str, str] = {
     interval: _INTRADAY_TTL_KEY for interval in INTRADAY_BUCKET_MINUTES
 }
@@ -1171,7 +1175,12 @@ class YFinanceService:
         déploiement.
         """
         def _fetch() -> Any:
-            df = yf.Ticker(symbol, session=self.session).earnings_dates
+            # `limit=40` : la propriete `earnings_dates` n'en demande que 12
+            # (EOG : 25 lignes, depuis 2021-02). 40 en rend 50, depuis
+            # 2014-11, soit ~12 ans (docs/phase0/surprises-profondeur.md).
+            df = yf.Ticker(symbol, session=self.session).get_earnings_dates(
+                limit=EARNINGS_DATES_LIMIT
+            )
             if df is None:
                 return []
             return _df_to_records(df)

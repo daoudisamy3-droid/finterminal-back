@@ -1,0 +1,432 @@
+{
+  "read_at": "2026-11-16T21:03:11+00:00",
+  "info": {
+    "RIO": {
+      "earningsTimestamp": null,
+      "earningsTimestampStart": 1785268800,
+      "earningsTimestampEnd": 1785268800,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1785286800,
+      "epsForward": 8.40428,
+      "forwardEps": 8.40428,
+      "forwardPE": 9.526098,
+      "epsCurrentYear": 8.31548,
+      "priceEpsCurrentYear": 9.627826,
+      "marketState": "POST",
+      "regularMarketTime": 1794862799,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 80.06,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "AIXA.DE": {
+      "earningsTimestamp": 1793291400,
+      "earningsTimestampStart": 1793291400,
+      "earningsTimestampEnd": 1793291400,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1793282400,
+      "epsForward": 1.54008,
+      "forwardEps": 1.54008,
+      "forwardPE": 20.278168,
+      "epsCurrentYear": 0.7049,
+      "priceEpsCurrentYear": 44.304153,
+      "marketState": "POSTPOST",
+      "regularMarketTime": 1794846952,
+      "exchangeTimezoneName": "Europe/Berlin",
+      "fullExchangeName": "XETRA",
+      "currency": "EUR",
+      "financialCurrency": "EUR",
+      "regularMarketPrice": 31.23,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "EOG": {
+      "earningsTimestamp": 1793912400,
+      "earningsTimestampStart": 1793912400,
+      "earningsTimestampEnd": 1793912400,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1793977200,
+      "epsForward": 16.93459,
+      "forwardEps": 16.93459,
+      "forwardPE": 9.185933,
+      "epsCurrentYear": 18.71541,
+      "priceEpsCurrentYear": 8.311867,
+      "marketState": "POST",
+      "regularMarketTime": 1794862799,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 155.56,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "TMDX": {
+      "earningsTimestamp": 1793912400,
+      "earningsTimestampStart": 1793912400,
+      "earningsTimestampEnd": 1793912400,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1793914200,
+      "epsForward": 2.48584,
+      "forwardEps": 2.48584,
+      "forwardPE": 37.0941,
+      "epsCurrentYear": 1.66991,
+      "priceEpsCurrentYear": 55.218544,
+      "marketState": "POST",
+      "regularMarketTime": 1794862800,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGM",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 92.21,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "TTAN": {
+      "earningsTimestamp": 1796331600,
+      "earningsTimestampStart": 1796331600,
+      "earningsTimestampEnd": 1796331600,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1796335200,
+      "epsForward": 1.64388,
+      "forwardEps": 1.64388,
+      "forwardPE": 50.265224,
+      "epsCurrentYear": 1.35951,
+      "priceEpsCurrentYear": 60.77925,
+      "marketState": "POST",
+      "regularMarketTime": 1794862800,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGS",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 82.63,
+      "lastFiscalYearEnd": 1769817600,
+      "quoteType": "EQUITY"
+    },
+    "RS": {
+      "earningsTimestamp": 1792612800,
+      "earningsTimestampStart": 1792612800,
+      "earningsTimestampEnd": 1792612800,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1792681200,
+      "epsForward": 26.32386,
+      "forwardEps": 26.32386,
+      "forwardPE": 16.000692,
+      "epsCurrentYear": 27.03378,
+      "priceEpsCurrentYear": 15.580508,
+      "marketState": "POST",
+      "regularMarketTime": 1794862796,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 421.2,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "MPWR": {
+      "earningsTimestamp": 1793304000,
+      "earningsTimestampStart": 1793304000,
+      "earningsTimestampEnd": 1793304000,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1793307600,
+      "epsForward": 46.64835,
+      "forwardEps": 46.64835,
+      "forwardPE": 28.1682,
+      "epsCurrentYear": 29.23958,
+      "priceEpsCurrentYear": 44.939087,
+      "marketState": "POST",
+      "regularMarketTime": 1794862801,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGS",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 1314.0,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "KEX": {
+      "earningsTimestamp": 1793190600,
+      "earningsTimestampStart": 1801143000,
+      "earningsTimestampEnd": 1801143000,
+      "isEarningsDateEstimate": true,
+      "earningsCallTimestampStart": 1793190600,
+      "epsForward": 8.56395,
+      "forwardEps": 8.56395,
+      "forwardPE": 14.934698,
+      "epsCurrentYear": 7.22864,
+      "priceEpsCurrentYear": 17.693508,
+      "marketState": "POST",
+      "regularMarketTime": 1794862789,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 127.9,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "ARDX": {
+      "earningsTimestamp": 1793739600,
+      "earningsTimestampStart": 1793739600,
+      "earningsTimestampEnd": 1793739600,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1793741400,
+      "epsForward": 0.15801,
+      "forwardEps": 0.15801,
+      "forwardPE": 19.42915,
+      "epsCurrentYear": -0.19747,
+      "priceEpsCurrentYear": -15.546665,
+      "marketState": "POST",
+      "regularMarketTime": 1794862801,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGM",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 3.07,
+      "lastFiscalYearEnd": 1767139200,
+      "quoteType": "EQUITY"
+    },
+    "6525.T": {
+      "earningsTimestamp": 1794205800,
+      "earningsTimestampStart": 1794205800,
+      "earningsTimestampEnd": 1794205800,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1747133940,
+      "epsForward": 191.26,
+      "forwardEps": 191.26,
+      "forwardPE": 28.411587,
+      "epsCurrentYear": null,
+      "priceEpsCurrentYear": null,
+      "marketState": "PREPRE",
+      "regularMarketTime": 1794810600,
+      "exchangeTimezoneName": "Asia/Tokyo",
+      "fullExchangeName": "Tokyo",
+      "currency": "JPY",
+      "financialCurrency": "JPY",
+      "regularMarketPrice": 5434.0,
+      "lastFiscalYearEnd": 1774915200,
+      "quoteType": "EQUITY"
+    },
+    "NVDA": {
+      "earningsTimestamp": 1794949200,
+      "earningsTimestampStart": 1794949200,
+      "earningsTimestampEnd": 1794949200,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1794952800,
+      "epsForward": 15.84302,
+      "forwardEps": 15.84302,
+      "forwardPE": 9.855444,
+      "epsCurrentYear": 9.32689,
+      "priceEpsCurrentYear": 16.740843,
+      "marketState": "POST",
+      "regularMarketTime": 1794862801,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGS",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 156.14,
+      "lastFiscalYearEnd": 1769299200,
+      "quoteType": "EQUITY"
+    },
+    "WMT": {
+      "earningsTimestamp": 1795095000,
+      "earningsTimestampStart": 1795095000,
+      "earningsTimestampEnd": 1795095000,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1795093200,
+      "epsForward": 3.22659,
+      "forwardEps": 3.22659,
+      "forwardPE": 39.797436,
+      "epsCurrentYear": 2.88543,
+      "priceEpsCurrentYear": 44.5029,
+      "marketState": "POST",
+      "regularMarketTime": 1794862800,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGS",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 128.41,
+      "lastFiscalYearEnd": 1769817600,
+      "quoteType": "EQUITY"
+    },
+    "HD": {
+      "earningsTimestamp": 1794922200,
+      "earningsTimestampStart": 1794922200,
+      "earningsTimestampEnd": 1794922200,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1763474400,
+      "epsForward": 15.90191,
+      "forwardEps": 15.90191,
+      "forwardPE": 21.867186,
+      "epsCurrentYear": 15.01192,
+      "priceEpsCurrentYear": 23.163593,
+      "marketState": "POST",
+      "regularMarketTime": 1794862799,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 347.73,
+      "lastFiscalYearEnd": 1769904000,
+      "quoteType": "EQUITY"
+    },
+    "CRM": {
+      "earningsTimestamp": 1796245200,
+      "earningsTimestampStart": 1796245200,
+      "earningsTimestampEnd": 1796245200,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1796248800,
+      "epsForward": 16.01523,
+      "forwardEps": 16.01523,
+      "forwardPE": 13.416604,
+      "epsCurrentYear": 16.75484,
+      "priceEpsCurrentYear": 12.824353,
+      "marketState": "POST",
+      "regularMarketTime": 1794862801,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 214.87,
+      "lastFiscalYearEnd": 1769817600,
+      "quoteType": "EQUITY"
+    },
+    "AVGO": {
+      "earningsTimestamp": 1796850000,
+      "earningsTimestampStart": 1796850000,
+      "earningsTimestampEnd": 1796850000,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1796853600,
+      "epsForward": 19.46507,
+      "forwardEps": 19.46507,
+      "forwardPE": 17.128117,
+      "epsCurrentYear": 11.66441,
+      "priceEpsCurrentYear": 28.582672,
+      "marketState": "POST",
+      "regularMarketTime": 1794862801,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NasdaqGS",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 333.4,
+      "lastFiscalYearEnd": 1762041600,
+      "quoteType": "EQUITY"
+    },
+    "ORCL": {
+      "earningsTimestamp": 1797282000,
+      "earningsTimestampStart": 1797282000,
+      "earningsTimestampEnd": 1797282000,
+      "isEarningsDateEstimate": false,
+      "earningsCallTimestampStart": 1789074000,
+      "epsForward": 11.05881,
+      "forwardEps": 11.05881,
+      "forwardPE": 10.765173,
+      "epsCurrentYear": 8.15047,
+      "priceEpsCurrentYear": 14.606521,
+      "marketState": "POST",
+      "regularMarketTime": 1794862800,
+      "exchangeTimezoneName": "America/New_York",
+      "fullExchangeName": "NYSE",
+      "currency": "USD",
+      "financialCurrency": "USD",
+      "regularMarketPrice": 119.05,
+      "lastFiscalYearEnd": 1780185600,
+      "quoteType": "EQUITY"
+    }
+  },
+  "mcp": {
+    "_transcrit": "MCP le 2026-11-16 vers 21:05 UTC : watchlist_calendar (six titres de la watchlist) et tickers_batch(ticker_analyst_estimates) sur le panel A, source yfinance pour les dix",
+    "RIO": {
+      "consensus": {
+        "current_year": 8.31548,
+        "next_year": 8.40428
+      }
+    },
+    "AIXA.DE": {
+      "consensus": {
+        "current_year": 0.7049,
+        "next_year": 1.54008
+      }
+    },
+    "EOG": {
+      "consensus": {
+        "current_year": 18.71541,
+        "next_year": 16.80597
+      }
+    },
+    "TMDX": {
+      "consensus": {
+        "current_year": 1.66991,
+        "next_year": 2.48584
+      }
+    },
+    "TTAN": {
+      "consensus": {
+        "current_year": 1.35951,
+        "next_year": 1.66088
+      },
+      "calendar_status": "confirmed",
+      "calendar_dates": {
+        "earnings_calendar": "2026-12-03",
+        "earnings_surprises": "2026-12-03"
+      }
+    },
+    "RS": {
+      "consensus": {
+        "current_year": 27.03378,
+        "next_year": 26.32386
+      },
+      "calendar_status": "estimated",
+      "calendar_dates": {
+        "earnings_calendar": "2027-02-16",
+        "earnings_surprises": "2027-02-17"
+      }
+    },
+    "MPWR": {
+      "consensus": {
+        "current_year": 29.23958,
+        "next_year": 46.64835
+      },
+      "calendar_status": "estimated",
+      "calendar_dates": {
+        "earnings_calendar": "2027-02-03",
+        "earnings_surprises": "2027-02-04"
+      }
+    },
+    "KEX": {
+      "consensus": {
+        "current_year": 7.22864,
+        "next_year": 8.56395
+      },
+      "calendar_status": "estimated",
+      "calendar_dates": {
+        "earnings_calendar": "2027-01-27",
+        "earnings_surprises": "2027-01-28"
+      }
+    },
+    "ARDX": {
+      "consensus": {
+        "current_year": -0.19747,
+        "next_year": 0.15801
+      },
+      "calendar_status": "single_source",
+      "calendar_dates": {
+        "earnings_surprises": "2027-02-18"
+      }
+    },
+    "6525.T": {
+      "consensus": {
+        "current_year": 255.44623,
+        "next_year": 399.35358
+      },
+      "calendar_status": "single_source",
+      "calendar_dates": {
+        "earnings_surprises": "2027-02-12"
+      }
+    }
+  }
+}

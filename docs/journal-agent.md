@@ -1,5 +1,31 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 21:30 UTC — pilote local : R21-1, l'état de séance dans `watchlist_metrics`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`, posé à 21:09 avec le parent `4b69f27`) ; aucun ticket `arbitrage` ; `#300` et `#301` en CI à l'entrée. Aucune ligne `F…` `PRÊT` : étape back, R21-1 (la dernière livrée, R21-0, est back, mais la file front est vide d'étapes prêtes).
+- **Fait** : `market_state` (valeur brute) et `market_state_at` (ISO UTC) dans chaque ligne, lus dans le blob de cotation déjà caché 60 s ; chacun avec sa raison de `null`. Tests avant le code (rouges, puis verts) : six cas dont `0`, négatif, booléen, chaîne vide. `shape_version` v2.
+- **Mesuré** : +149 o par ligne en JSON compact, 3,7 Ko à 25 titres. Fixtures complétées à la source (EOG `POST`, AIXA.DE `POSTPOST`, SBBP sans le champ : `not_published`).
+- **Décision à relire** : `test_watchlist_partial_candle.py` comptait trois VALEURS de `shape_version` distinctes ; `watchlist_metrics` v2 retrouve celle du graphe, donc le test compte maintenant trois modules. Une coïncidence de numéros ne dit rien.
+- **À vérifier** : payload MCP `watchlist_metrics` après déploiement (`shape_version` v2, `market_state` sur chaque ligne). Pas de chiffre MCP possible avant : prod sert encore v1.
+- **Suivant** : R21-2 (front) une fois R21-1 déployée ; sinon R22.
+
+## 2026-11-16 21:10 UTC — pilote local : R21-0, ce que le relevé de cotation Yahoo ajoute à la watchlist
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:59 ; aucun ticket `arbitrage` ; `#299` verte, `#300` en CI. Les deux se contredisaient sur la file : `#299` fusionnée dans `#300` (R16-2 et R17 livrés, deux entrées de journal gardées), poussée.
+- **Choix** : dernière livrée = R17 (back), aucune ligne `F…` `PRÊT` → back. R18 et R19 passent `BLOQUÉ` (la SEC refuse le poste, comme 13-1 et R13-1b, commandes écrites). R21 prise.
+- **Mesuré** (16 titres, protocole `486ede4` poussé avant) : la date de résultats du relevé est la DERNIÈRE publication sur 8 titres sur 9 ; `isEarningsDateEstimate` existe mais qualifie cette date passée ; `epsForward` = consensus `+1y` déjà servi (8/10, 6525.T inexpliqué) ; `marketState` 16/16 dans le `.info` déjà lu.
+- **Livré** : `#301` (Phase 0 seule, aucune ligne dans `app/`). R21-1 `PRÊT` : `market_state` dans `watchlist_metrics`.
+- **Vu en passant** : `dividend_yield_pct: 0` sans raison sur KEX, ARDX, TTAN, contre la description de l'outil (`null` promis).
+- **Suivant** : ligne front `PRÊT` s'il y en a, sinon R21-1. Ordre de fusion : `#299`, `#300`, `#301`.
+
+## 2026-11-16 21:10 UTC — pilote local : R17, l'historique des surprises passe à 40 trimestres
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:54 ; aucun ticket `arbitrage` ; PR `#299` (R16-2 livré) ouverte, CI encore en cours à la rédaction. Dernière ligne livrée = front (`front#90`) : étape back.
+- **Mesuré** : la propriété yfinance `earnings_dates` ne demande que 12 trimestres ; `get_earnings_dates(limit=40)` rend EOG 25 -> 50 lignes (depuis 2014-11), NVO, AIXA.DE, AAPL idem, CRWD 31, RIO 12 (limite de la source). `earnings_history` : 4 lignes, déjà contenu, écarté.
+- **Fait** : `EARNINGS_DATES_LIMIT = 40`, un test, la sonde `scripts/measure_surprises_profondeur.py`. Forme du payload inchangée.
+- **À vérifier** : payload MCP `ticker_earnings_surprises` après déploiement (50 lignes pour EOG).
+- **Suivant** : ligne front `PRÊT` s'il y en a, sinon R18.
+
 ## 2026-11-16 20:55 UTC — pilote local : R16-2 clos côté file (le front était déjà fusionné)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:51 ; aucun ticket `arbitrage` ; aucune PR ouverte, back comme front.

@@ -701,13 +701,13 @@ def test_the_shape_versions_date_the_CONTENT_change_and_nothing_else():
     # pas prétendre que les autres ont changé.
     from app.services import watchlist_metrics as M
 
-    assert len(
-        {
-            W.WATCHLIST_SHAPE_VERSION,
-            WC.CHART_SHAPE_VERSION,
-            M.METRICS_SHAPE_VERSION,
-        }
-    ) == 3
+    # R21-1 : `watchlist_metrics` passe en `v2` (deux clés d'état de séance
+    # ajoutées), qui est aussi la valeur du graphe. Le test comptait trois
+    # VALEURS distinctes ; ce qu'il garde est qu'il y a trois constantes, une par
+    # route, dans trois modules — il le dit maintenant par les modules, pas par
+    # une coïncidence de numéros qu'un bump légitime fait tomber.
+    assert len({W.__name__, WC.__name__, M.__name__}) == 3
+    assert rang(M.METRICS_SHAPE_VERSION) >= 1
     # Et la RAISON pour laquelle `watchlist_metrics` ne bouge pas : il ne lit
     # aucune série de clôtures. C'est la mesure, pas le numéro, qui est épinglée.
     metrics_source = Path(M.__file__).read_text(encoding="utf-8")

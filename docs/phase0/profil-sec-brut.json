@@ -1,0 +1,313 @@
+{
+ "read_on": "2026-11-16",
+ "tool": "ticker_filings",
+ "rows": {
+  "RIO": {
+   "http_status": 200,
+   "served_bytes": 162540,
+   "entity": {
+    "cik": "0000863064",
+    "name": "RIO TINTO PLC",
+    "entityType": "other",
+    "sic": "1000",
+    "sicDescription": "Metal Mining",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "NYSE",
+     "OTC"
+    ],
+    "tickers": [
+     "RIO",
+     "RTPPF"
+    ],
+    "stateOfIncorporation": "X0",
+    "ownerOrg": "01 Energy & Transportation"
+   },
+   "cik_source": {
+    "cik": "0000863064",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "AIXA.DE": {
+   "http_status": 404,
+   "error": "out_of_coverage"
+  },
+  "EOG": {
+   "http_status": 200,
+   "served_bytes": 156870,
+   "entity": {
+    "cik": "0000821189",
+    "name": "EOG RESOURCES INC",
+    "entityType": "operating",
+    "sic": "1311",
+    "sicDescription": "Crude Petroleum & Natural Gas",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "NYSE"
+    ],
+    "tickers": [
+     "EOG"
+    ],
+    "stateOfIncorporation": "DE",
+    "ownerOrg": "01 Energy & Transportation"
+   },
+   "cik_source": {
+    "cik": "0000821189",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "TMDX": {
+   "http_status": 200,
+   "served_bytes": 98747,
+   "entity": {
+    "cik": "0001756262",
+    "name": "TransMedics Group, Inc.",
+    "entityType": "operating",
+    "sic": "3845",
+    "sicDescription": "Electromedical & Electrotherapeutic Apparatus",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "Nasdaq"
+    ],
+    "tickers": [
+     "TMDX"
+    ],
+    "stateOfIncorporation": "MA",
+    "ownerOrg": "08 Industrial Applications and Services"
+   },
+   "cik_source": {
+    "cik": "0001756262",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "TTAN": {
+   "http_status": 200,
+   "served_bytes": 54420,
+   "entity": {
+    "cik": "0001638826",
+    "name": "ServiceTitan, Inc.",
+    "entityType": "operating",
+    "sic": "7372",
+    "sicDescription": "Services-Prepackaged Software",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "0131",
+    "exchanges": [
+     "Nasdaq"
+    ],
+    "tickers": [
+     "TTAN"
+    ],
+    "stateOfIncorporation": "DE",
+    "ownerOrg": "06 Technology"
+   },
+   "cik_source": {
+    "cik": "0001638826",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "RS": {
+   "http_status": 200,
+   "served_bytes": 166835,
+   "entity": {
+    "cik": "0000861884",
+    "name": "RELIANCE, INC.",
+    "entityType": "operating",
+    "sic": "5051",
+    "sicDescription": "Wholesale-Metals Service Centers & of fices",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "NYSE"
+    ],
+    "tickers": [
+     "RS"
+    ],
+    "stateOfIncorporation": "DE",
+    "ownerOrg": "07 Trade & Services"
+   },
+   "cik_source": {
+    "cik": "0000861884",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "MPWR": {
+   "http_status": 200,
+   "served_bytes": 163978,
+   "entity": {
+    "cik": "0001280452",
+    "name": "MONOLITHIC POWER SYSTEMS, INC.",
+    "entityType": "operating",
+    "sic": "3674",
+    "sicDescription": "Semiconductors & Related Devices",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "Nasdaq"
+    ],
+    "tickers": [
+     "MPWR"
+    ],
+    "stateOfIncorporation": "DE",
+    "ownerOrg": "04 Manufacturing"
+   },
+   "cik_source": {
+    "cik": "0001280452",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "KEX": {
+   "http_status": 200,
+   "served_bytes": 152394,
+   "entity": {
+    "cik": "0000056047",
+    "name": "KIRBY CORP",
+    "entityType": "operating",
+    "sic": "4400",
+    "sicDescription": "Water Transportation",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "NYSE"
+    ],
+    "tickers": [
+     "KEX"
+    ],
+    "stateOfIncorporation": "NV",
+    "ownerOrg": "01 Energy & Transportation"
+   },
+   "cik_source": {
+    "cik": "0000056047",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "ARDX": {
+   "http_status": 200,
+   "served_bytes": 156998,
+   "entity": {
+    "cik": "0001437402",
+    "name": "ARDELYX, INC.",
+    "entityType": "operating",
+    "sic": "2834",
+    "sicDescription": "Pharmaceutical Preparations",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "Nasdaq"
+    ],
+    "tickers": [
+     "ARDX"
+    ],
+    "stateOfIncorporation": "DE",
+    "ownerOrg": "03 Life Sciences"
+   },
+   "cik_source": {
+    "cik": "0001437402",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "6525.T": {
+   "http_status": 404,
+   "error": "out_of_coverage"
+  },
+  "XOM": {
+   "http_status": 200,
+   "served_bytes": 184265,
+   "entity": {
+    "cik": "0002115436",
+    "name": "ExxonMobil Holdings Corp",
+    "entityType": "operating",
+    "sic": "2911",
+    "sicDescription": "Petroleum Refining",
+    "category": "Large accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "NYSE"
+    ],
+    "tickers": [
+     "XOM"
+    ],
+    "stateOfIncorporation": "TX",
+    "ownerOrg": "01 Energy & Transportation"
+   },
+   "cik_source": {
+    "cik": "0002115436",
+    "merged": true,
+    "reporting_cik": "0000034088",
+    "reporting_entity_name": "Exxon Mobil Corporation"
+   }
+  },
+  "CLBK": {
+   "http_status": 200,
+   "served_bytes": null,
+   "entity": {
+    "cik": "0002115119",
+    "name": "Columbia Financial, Inc./MD/",
+    "entityType": "operating",
+    "sic": "6035",
+    "sicDescription": "Savings Institution, Federally Chartered",
+    "category": "Accelerated filer",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "Nasdaq"
+    ],
+    "tickers": [
+     "CLBK"
+    ],
+    "stateOfIncorporation": "MD",
+    "ownerOrg": "02 Finance"
+   },
+   "cik_source": {
+    "cik": "0002115119",
+    "merged": false,
+    "reporting_cik": null,
+    "reporting_entity_name": null
+   }
+  },
+  "DMRC": {
+   "http_status": 200,
+   "served_bytes": 180738,
+   "entity": {
+    "cik": "0002119322",
+    "name": "Digimarc Corp",
+    "entityType": "operating",
+    "sic": "7373",
+    "sicDescription": "Services-Computer Integrated Systems Design",
+    "category": "Non-accelerated filer<br>Smaller reporting company",
+    "fiscalYearEnd": "1231",
+    "exchanges": [
+     "Nasdaq"
+    ],
+    "tickers": [
+     "DMRC"
+    ],
+    "stateOfIncorporation": "OR",
+    "ownerOrg": "06 Technology"
+   },
+   "cik_source": {
+    "cik": "0002119322",
+    "merged": true,
+    "reporting_cik": "0001438231",
+    "reporting_entity_name": "Digimarc CORP"
+   }
+  }
+ }
+}

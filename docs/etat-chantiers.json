@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 02:20 UTC",
-      "reveil_precedent": "2026-11-16 01:57 UTC (pilote local) — R3-1 : le bloc solvency de /quality (#259)",
-      "reveil_prochain": "prochain réveil du pilote — alternance : F6c (front), puis R4 ; R3-2 après déploiement de #259",
+      "mis_a_jour": "2026-11-16 03:40 UTC",
+      "reveil_precedent": "2026-11-16 03:04 UTC (routine cloud) — R7-0 : Phase 0 du profil enrichi SEC (#262)",
+      "reveil_prochain": "prochain réveil : R7-1 (back, le bloc sec_entity) ; F6c côté pilote local (alternance)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 57 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 144 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 58 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 146 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -104,7 +104,9 @@
     { "ref": "R4", "type": "lot", "titre": "Dates ex-dividende et de paiement ; 3e source pour les dates de résultats", "etat": "LIVRÉ", "pr": "#143", "note": "Clos sans code le 2026-11-16 : les deux dates sont servies (vérifié sur le payload MCP), le 3e témoin est refusé sur mesure." },
     { "ref": "R5", "type": "lot", "titre": "Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW", "etat": "LIVRÉ", "pr": "#102", "note": "Clos sans code le 2026-11-16 : les huit mesures sont servies (vérifié sur le payload MCP), toutes null faute d'historique (176 observations pour 189 à 756 requises)." },
     { "ref": "R6", "type": "lot", "titre": "VaR et CVaR du portefeuille", "etat": "LIVRÉ", "pr": "#188", "note": "Clos sans code le 2026-11-16 : VaR et CVaR servies (95 % : 2,553 % et 3,801 %, vérifié sur le payload MCP), le 99 % reste null faute de 504 observations." },
-    { "ref": "R7", "type": "lot", "titre": "Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Vue d’ensemble. Source : SEC submissions." },
+    { "ref": "R7-0", "type": "lot", "titre": "Profil enrichi SEC — Phase 0", "etat": "LIVRÉ", "pr": "#262", "note": "C1 passe : 11 sur 11 titres couverts par la SEC portent SIC, catégorie, fin d'exercice et places. Seules les places divergent entre les deux CIK (vides côté déclarant) : le relais lit le CIK de la table. category porte <br> (DMRC), TTAN clôt au 31 janvier. Bloc ≤ 339 o contre 54 à 184 Ko pour l'index." },
+    { "ref": "R7-1", "type": "lot", "titre": "Profil enrichi SEC — le bloc sec_entity", "etat": "PRÊT", "pr": "—", "note": "Back, d'après la Phase 0 §5 : sic, catégorie en liste, fin d'exercice MMDD, paires ticker/place, État d'incorporation ; hors SEC → null + out_of_coverage." },
+    { "ref": "R7-2", "type": "lot", "titre": "Profil enrichi SEC — l'affichage dans la Vue d'ensemble", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R7-1 (fixture de la vraie route)." },
     { "ref": "R8", "type": "lot", "titre": "Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Fondamentaux. Source : edgartools." },
     { "ref": "R9", "type": "lot", "titre": "Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Valorisation. Source : yfinance." },
     { "ref": "R10", "type": "lot", "titre": "Croissance durable g = ROE × taux de rétention", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : méthode AnalystPrep." },
@@ -176,6 +178,7 @@
     { "ref": "D11", "type": "dette", "titre": "le last_run d'un jeu rare sort de la fenêtre de 200 lignes", "etat": "LIVRÉ", "pr": "#255", "note": "_last_scheduler_runs lit la ligne de max(started_at) de chaque jeu (jointure sur un GROUP BY, portable SQLite/Postgres) au lieu des 200 dernières lignes. Test : universe précédé de 250 lignes d'un jeu quotidien garde son last_run, rouge sur l'ancien code. Payload health relu après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-16 03:40 UTC", "etape": "Routine cloud : R7-0, Phase 0 du profil enrichi SEC", "resultat": "R7 découpé en trois. Protocole commité avant la lecture, 13 titres lus par ticker_filings : C1 passe 11 sur 11 (2 hors couverture SEC), seules les places divergent entre les deux CIK, bloc ≤ 339 o. Aucune ligne dans app/.", "suite": "R7-1 : le bloc sec_entity (back) ; F6c reste au pilote local." },
     { "date": "2026-11-16 02:20 UTC", "etape": "Pilote local : R3-1, le bloc solvency de /quality", "resultat": "#258 et front#76 laissées au pilote. Couverture des intérêts, dette nette et brute / EBITDA servies par exercice dans /quality ; le module rejoue les dix titres de la Phase 0 à l'identique (8 sur 10 par ratio). Bilan non classé : not_applicable. Cache v3. ~600 o par exercice, pire cas estimé ~191 Ko sous le plafond.", "suite": "F6c (front, alternance) ; R3-2 après déploiement." },
     { "date": "2026-11-16 02:40 UTC", "etape": "Pilote local : F6b, le journal des propositions (front)", "resultat": "front#75 (F6a) trouvée fusionnée à 01:18 : F6 découpé en F6a/F6b/F6c. F6b en front#76 : /fund/proposals sur /fonds, ordre servi, acte jamais lu comme un ordre, heure servie sans conversion, coupe dite ; fixture de la vraie route, production vide. Build, 28 check:* et smoke à 0 ; rendu à 400 px sans débordement. #257 (R3-0) verte.", "suite": "R3-1 (back), puis F6c." },
     { "date": "2026-11-16 01:00 UTC", "etape": "Pilote local : R3-0, dette/EBITDA et couverture des intérêts", "resultat": "Protocole poussé avant la lecture (29d44e2). Dix titres lus par ticker_fundamentals_long : 8 sur 10 servables pour chacun des trois ratios (seuil 6). Non servables nommés : RIO (charge d'intérêts écartée), MPWR (sans dette publiée : null), TMDX (trou de chaîne sur la dette LT). R3 découpé en R3-0, R3-1, R3-2. Front #75 (F6a) verte, laissée au pilote.", "suite": "Une ligne F (alternance), puis R3-1 : le bloc solvency dans /quality." },

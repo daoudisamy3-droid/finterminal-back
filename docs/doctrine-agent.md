@@ -127,6 +127,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   (`PATCH .../pulls/<n> -f base=main`) ne déclenche rien non plus : il faut un
   push après. Le diff affiché contre `main` porte alors toute la pile, et
   l'ordre de fusion se dit dans le corps de la PR.
+- **Une réponse MCP n'est enregistrée sur disque que si elle dépasse le plafond
+  du client** — mesuré le 2026-11-16 à R7-0 : dix réponses `ticker_filings` de
+  54 à 184 Ko sont arrivées en fichier, celle de CLBK (plus petite) est arrivée
+  EN LIGNE, sans fichier, donc sans taille relevable. Un script `--freeze` doit
+  prévoir un `--extra` transcrit (champs recopiés, taille `null` avec sa raison)
+  au lieu de supposer un fichier par titre.
 - **Le pire cas d'un panel n'est pas le pire cas du dépôt** — mesuré le
   2026-11-09 au lot 4 : le panel de dix titres de la Phase 0 voyait
   `ticker_quality` à 74 Ko, sa propre description en documente 169 Ko au

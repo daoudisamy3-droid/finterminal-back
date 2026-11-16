@@ -1,0 +1,180 @@
+{
+ "protocol": "docs/phase0/profil-sec.md",
+ "panel": [
+  "RIO",
+  "AIXA.DE",
+  "EOG",
+  "TMDX",
+  "TTAN",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX",
+  "6525.T",
+  "XOM",
+  "CLBK",
+  "DMRC"
+ ],
+ "out_of_coverage": [
+  "6525.T",
+  "AIXA.DE"
+ ],
+ "C1": {
+  "by_field": {
+   "sic": {
+    "present": 11,
+    "served": 11,
+    "share": 1.0,
+    "missing": []
+   },
+   "category": {
+    "present": 11,
+    "served": 11,
+    "share": 1.0,
+    "missing": []
+   },
+   "fiscalYearEnd": {
+    "present": 11,
+    "served": 11,
+    "share": 1.0,
+    "missing": []
+   },
+   "exchanges": {
+    "present": 11,
+    "served": 11,
+    "share": 1.0,
+    "missing": []
+   }
+  },
+  "threshold": 0.8,
+  "pass": true
+ },
+ "C2": {
+  "by_issuer": {
+   "XOM": {
+    "merged_now": true,
+    "served_entity_is": "table",
+    "diverging_fields": {
+     "name": {
+      "table": "ExxonMobil Holdings Corp",
+      "reporting": "EXXON MOBIL CORP"
+     },
+     "exchanges": {
+      "table": [
+       "NYSE"
+      ],
+      "reporting": []
+     },
+     "tickers": {
+      "table": [
+       "XOM"
+      ],
+      "reporting": []
+     },
+     "stateOfIncorporation": {
+      "table": "TX",
+      "reporting": "NJ"
+     }
+    }
+   },
+   "CLBK": {
+    "merged_now": false,
+    "served_entity_is": "table",
+    "diverging_fields": {
+     "name": {
+      "table": "Columbia Financial, Inc./MD/",
+      "reporting": "Columbia Financial, Inc."
+     },
+     "stateOfIncorporation": {
+      "table": "MD",
+      "reporting": "DE"
+     }
+    }
+   },
+   "DMRC": {
+    "merged_now": true,
+    "served_entity_is": "table",
+    "diverging_fields": {
+     "name": {
+      "table": "Digimarc Corp",
+      "reporting": "Old Digimarc CORP"
+     },
+     "exchanges": {
+      "table": [
+       "Nasdaq"
+      ],
+      "reporting": []
+     },
+     "tickers": {
+      "table": [
+       "DMRC"
+      ],
+      "reporting": []
+     }
+    }
+   }
+  },
+  "fields_diverging_somewhere": [
+   "exchanges",
+   "name",
+   "stateOfIncorporation",
+   "tickers"
+  ],
+  "leaf_fields_diverging": [
+   "exchanges"
+  ]
+ },
+ "C3": {
+  "category_separator": "<br>",
+  "category_with_separator": [
+   "DMRC"
+  ],
+  "fiscal_year_end_all_mmdd": true,
+  "fiscal_year_end_not_december": {
+   "TTAN": "0131"
+  },
+  "several_listings": {
+   "RIO": {
+    "tickers": [
+     "RIO",
+     "RTPPF"
+    ],
+    "exchanges": [
+     "NYSE",
+     "OTC"
+    ]
+   }
+  }
+ },
+ "C4": {
+  "block_bytes_by_symbol": {
+   "RIO": 290,
+   "EOG": 301,
+   "TMDX": 339,
+   "TTAN": 292,
+   "RS": 304,
+   "MPWR": 310,
+   "KEX": 285,
+   "ARDX": 288,
+   "XOM": 297,
+   "CLBK": 304,
+   "DMRC": 328
+  },
+  "block_bytes_max": 339,
+  "threshold": 1024,
+  "pass": true,
+  "index_bytes_by_symbol": {
+   "RIO": 162540,
+   "EOG": 156870,
+   "TMDX": 98747,
+   "TTAN": 54420,
+   "RS": 166835,
+   "MPWR": 163978,
+   "KEX": 152394,
+   "ARDX": 156998,
+   "XOM": 184265,
+   "CLBK": null,
+   "DMRC": 180738
+  }
+ }
+}

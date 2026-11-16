@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 19:20 UTC — pilote local : R13-1b, la sonde du signe d'ATM
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:59 ; aucun ticket
+  `arbitrage` ; `#292` (R13-2 LIVRÉ) ouverte, CI en cours — la branche part d'elle.
+- **Étape** (tour du back) : R13-1b. Protocole commité avant le script (`a3b370a`),
+  puis `scripts/measure_dilution_atm.py` : `--fetch` lit `efts.sec.gov` (MSTR,
+  `424B5`, bornes de dates, pages par `from`) et sort en 3 sans contact SEC.
+- **Mesuré hors réseau** : la règle `424B5` ou enregistrement **échoue sur un fait
+  écrit d'avance** — RIOT 3 signes au lieu de 2 (sa `S-3ASR` du 2024-08-09). Non
+  corrigé après coup. ARDX 1, MSTR 9, `424B7` et `SC 13D` écartés.
+- **Bloqué** : la complétude de la borne (31 `424B5` de MSTR) exige la SEC :
+  `.venv/Scripts/python -m scripts.measure_dilution_atm --fetch` sur le poste.
+- **Suivant** : tour du front, puis R14 (back).
+
 ## 2026-11-16 18:58 UTC — pilote local : R13-2 passe LIVRÉ (front#89)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé ; aucun ticket `arbitrage` ;

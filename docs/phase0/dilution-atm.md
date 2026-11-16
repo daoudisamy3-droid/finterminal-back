@@ -69,3 +69,23 @@ d'ATM reste une mention du texte.
 
     python -m scripts.measure_dilution_atm --fetch   # réseau SEC, fige
     python -m scripts.measure_dilution_atm           # relit le figé
+
+## 6. Résultat de la règle sur le gel (rejouée le 2026-11-16, hors réseau)
+
+`python -m scripts.measure_dilution_atm` → `regle False | borne non mesuree`.
+La règle du §3 **échoue sur un fait écrit d'avance** : RIOT sort **3** signes et
+non 2 — la `S-3ASR` du 2024-08-09 contient l'expression (c'est son propre
+enregistrement automatique, même cas qu'ARDX). ARDX 1 comme prévu ; MSTR 9
+(dont quatre `424B5` le même jour, 2026-11-02, une par pièce) ; les deux
+`424B7` de RIOT, son `SC 13D` et le `SC 13D/A` de RIO sont écartés. Le
+protocole disait « si un seul des cinq faits est faux, la règle n'est pas
+adoptée » : **elle ne l'est pas**, et ce n'est pas corrigé après coup. La
+question restante est de fond (un enregistrement de l'émetteur qui contient
+l'expression est-il un signe de programme ?) ; la réponse ne se mesure pas ici
+et sera posée à Daoudi seulement si la borne passe (B1 à B3), sinon elle est
+sans objet.
+
+**Borne (B1 à B3) : non mesurée**, `efts.sec.gov` refuse le poste. À lancer sur
+le poste où `.env` porte `SEC_EDGAR_USER_AGENT`, depuis la racine du dépôt :
+`.venv/Scripts/python -m scripts.measure_dilution_atm --fetch`, puis committer
+`docs/phase0/dilution-atm-brut.json` et `docs/phase0/dilution-atm.json`.

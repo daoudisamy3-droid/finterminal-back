@@ -1,5 +1,21 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 13:55 UTC — pilote local : la CI ne démarre plus (facturation GitHub)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:43 ; aucun ticket
+  `arbitrage` ouvert. `#280` fermée en doublon : son contenu (D14) est déjà sur
+  `main` par le squash de `#282`.
+- **Constat** : `pytest` de `#281` et `verifier` de `front#85` (R3-2) sortent en
+  **échec après 3 secondes**. L'annotation du job dit : « The job was not started
+  because recent account payments have failed or your spending limit needs to be
+  increased ». Ce n'est pas le code : aucun test ne tourne. Relance de `#281`
+  tentée, même issue. Les tests de l'état passent en local (60 sur 60).
+- **Aucune étape de code prise** : rien ne peut être déclaré vert, donc rien ne se
+  fusionne. R3-2 est déjà codée (`front#85`, 36 `check:*` à 0 annoncés), elle
+  attend seulement une CI qui démarre.
+- **À faire par Daoudi** : GitHub › Settings › Billing & plans, régler le paiement
+  ou relever le plafond de dépense Actions. Ensuite relancer les deux CI.
+
 ## 2026-11-16 12:40 UTC — pilote local : R11-0, le taux sans risque euro mesuré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:31 ; aucun ticket

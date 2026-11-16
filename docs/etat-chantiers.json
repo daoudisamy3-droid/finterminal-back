@@ -4,7 +4,7 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-16 12:40 UTC",
-      "reveil_precedent": "2026-11-16 12:40 UTC (pilote local) — R11-0 mesurée (#282) : taux euro servi à 76 jours, Bund quotidien refusé par C1 ; #280 et #281 remises à jour sur main",
+      "reveil_precedent": "2026-11-16 13:55 UTC (pilote local) — aucune étape : la CI de GitHub ne démarre plus (facturation) ; #280 fermée en doublon ; front#85 (R3-2) prête, en attente d'une CI",
       "reveil_prochain": "prochain réveil : une ligne front (R3-2, R7-2, R8-2 ou R9-2), puis R11-0b ou R11-1a au tour du back",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 73 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 155 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },

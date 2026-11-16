@@ -1,0 +1,423 @@
+{
+ "protocol": "docs/phase0/ratios-solidite.md",
+ "rows": {
+  "RIO": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "long_term_debt",
+    "operating_income",
+    "short_term_borrowings"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalents",
+    "depreciation_amortization": "AdjustmentsForDepreciationAndAmortisationExpense",
+    "long_term_debt": "LongtermBorrowings",
+    "operating_income": "ProfitLossFromOperatingActivities",
+    "short_term_borrowings": "ShorttermBorrowings"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 21513000000.0,
+   "interest_coverage": {
+    "value": null,
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "interest_expense"
+    ]
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.607,
+    "status": "computed",
+    "current_debt_basis": "short_term_borrowings_only"
+   },
+   "gross_debt_to_ebitda": {
+    "value": 1.0194,
+    "status": "computed",
+    "current_debt_basis": "short_term_borrowings_only"
+   }
+  },
+  "AIXA.DE": {
+   "source": "yfinance",
+   "currency": "EUR",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "Cash And Cash Equivalents",
+    "depreciation_amortization": "Depreciation And Amortization",
+    "interest_expense": "Interest Expense",
+    "long_term_debt": "Long Term Debt And Capital Lease Obligation",
+    "operating_income": "Operating Income"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 123406000.0,
+   "interest_coverage": {
+    "value": 133.5144,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.8531,
+    "status": "computed",
+    "current_debt_basis": "current_debt_not_reported"
+   },
+   "gross_debt_to_ebitda": {
+    "value": 0.0232,
+    "status": "computed",
+    "current_debt_basis": "current_debt_not_reported"
+   }
+  },
+  "EOG": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "long_term_debt_current",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalentsAtCarryingValue",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "interest_expense": "InterestExpense",
+    "long_term_debt": "LongTermDebtNoncurrent",
+    "long_term_debt_current": "LongTermDebtCurrent",
+    "operating_income": "OperatingIncomeLoss"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 10846000000.0,
+   "interest_coverage": {
+    "value": 27.1702,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.4186,
+    "status": "computed",
+    "current_debt_basis": "long_term_debt_current_only"
+   },
+   "gross_debt_to_ebitda": {
+    "value": 0.7317,
+    "status": "computed",
+    "current_debt_basis": "long_term_debt_current_only"
+   }
+  },
+  "TMDX": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt_current",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "interest_expense": "InterestExpenseNonoperating",
+    "long_term_debt_current": "LongTermDebtCurrent",
+    "operating_income": "OperatingIncomeLoss"
+   },
+   "long_term_debt_last_year_served": 2022,
+   "ebitda": 135768000.0,
+   "interest_coverage": {
+    "value": 7.8786,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": null,
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "long_term_debt"
+    ],
+    "current_debt_basis": "long_term_debt_current_only"
+   },
+   "gross_debt_to_ebitda": {
+    "value": null,
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "long_term_debt"
+    ],
+    "current_debt_basis": "long_term_debt_current_only"
+   }
+  },
+  "TTAN": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2026,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "operating_income",
+    "short_term_borrowings"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalentsAtCarryingValue",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "interest_expense": "InterestExpenseNonoperating",
+    "long_term_debt": "LongTermDebt",
+    "operating_income": "OperatingIncomeLoss",
+    "short_term_borrowings": "ShortTermBorrowings"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": -86010000.0,
+   "interest_coverage": {
+    "value": -23.4129,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": null,
+    "status": "undefined",
+    "reason": "non_positive_ebitda",
+    "current_debt_basis": "short_term_borrowings_only"
+   },
+   "gross_debt_to_ebitda": {
+    "value": null,
+    "status": "undefined",
+    "reason": "non_positive_ebitda",
+    "current_debt_basis": "short_term_borrowings_only"
+   }
+  },
+  "RS": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "long_term_debt_current",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalentsAtCarryingValue",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "interest_expense": "InterestExpenseNonoperating",
+    "long_term_debt": "LongTermDebtNoncurrent",
+    "long_term_debt_current": "LongTermDebtCurrent",
+    "operating_income": "OperatingIncomeLoss"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 1290900000.0,
+   "interest_coverage": {
+    "value": 18.1813,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": 0.9329,
+    "status": "computed",
+    "current_debt_basis": "long_term_debt_current_only"
+   },
+   "gross_debt_to_ebitda": {
+    "value": 1.1007,
+    "status": "computed",
+    "current_debt_basis": "long_term_debt_current_only"
+   }
+  },
+  "MPWR": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalentsAtCarryingValue",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "operating_income": "OperatingIncomeLoss"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 781149000.0,
+   "interest_coverage": {
+    "value": null,
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "interest_expense"
+    ]
+   },
+   "net_debt_to_ebitda": {
+    "value": null,
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "long_term_debt"
+    ],
+    "current_debt_basis": "current_debt_not_reported"
+   },
+   "gross_debt_to_ebitda": {
+    "value": null,
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "long_term_debt"
+    ],
+    "current_debt_basis": "current_debt_not_reported"
+   }
+  },
+  "KEX": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalentsAtCarryingValue",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "interest_expense": "InterestExpense",
+    "long_term_debt": "LongTermDebtNoncurrent",
+    "operating_income": "OperatingIncomeLoss"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 760410000.0,
+   "interest_coverage": {
+    "value": 10.7126,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": 1.0957,
+    "status": "computed",
+    "current_debt_basis": "current_debt_not_reported"
+   },
+   "gross_debt_to_ebitda": {
+    "value": 1.1993,
+    "status": "computed",
+    "current_debt_basis": "current_debt_not_reported"
+   }
+  },
+  "ARDX": {
+   "source": "edgar",
+   "currency": "USD",
+   "reference_year": 2025,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "CashAndCashEquivalentsAtCarryingValue",
+    "depreciation_amortization": "DepreciationDepletionAndAmortization",
+    "interest_expense": "InterestExpenseNonoperating",
+    "long_term_debt": "LongTermDebt",
+    "operating_income": "OperatingIncomeLoss"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": -37918000.0,
+   "interest_coverage": {
+    "value": -2.0385,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": null,
+    "status": "undefined",
+    "reason": "non_positive_ebitda",
+    "current_debt_basis": "current_debt_not_reported"
+   },
+   "gross_debt_to_ebitda": {
+    "value": null,
+    "status": "undefined",
+    "reason": "non_positive_ebitda",
+    "current_debt_basis": "current_debt_not_reported"
+   }
+  },
+  "6525.T": {
+   "source": "yfinance",
+   "currency": "JPY",
+   "reference_year": 2026,
+   "inputs_present": [
+    "cash_and_equivalents",
+    "debt_current",
+    "depreciation_amortization",
+    "interest_expense",
+    "long_term_debt",
+    "operating_income"
+   ],
+   "tags": {
+    "cash_and_equivalents": "Cash And Cash Equivalents",
+    "debt_current": "Current Debt",
+    "depreciation_amortization": "Depreciation And Amortization",
+    "interest_expense": "Interest Expense",
+    "long_term_debt": "Long Term Debt",
+    "operating_income": "Operating Income"
+   },
+   "long_term_debt_last_year_served": null,
+   "ebitda": 56115000000.0,
+   "interest_coverage": {
+    "value": 28.8524,
+    "status": "computed"
+   },
+   "net_debt_to_ebitda": {
+    "value": -0.1733,
+    "status": "computed",
+    "current_debt_basis": "debt_current"
+   },
+   "gross_debt_to_ebitda": {
+    "value": 0.8344,
+    "status": "computed",
+    "current_debt_basis": "debt_current"
+   }
+  }
+ },
+ "decision": {
+  "interest_coverage": {
+   "servable": 8,
+   "of": 10,
+   "c1_passes": true,
+   "not_servable": [
+    "MPWR",
+    "RIO"
+   ]
+  },
+  "net_debt_to_ebitda": {
+   "servable": 8,
+   "of": 10,
+   "c1_passes": true,
+   "not_servable": [
+    "MPWR",
+    "TMDX"
+   ]
+  },
+  "gross_debt_to_ebitda": {
+   "servable": 8,
+   "of": 10,
+   "c1_passes": true,
+   "not_servable": [
+    "MPWR",
+    "TMDX"
+   ]
+  },
+  "c2_current_debt_not_reported": {
+   "among_net_computed": 2,
+   "of": 6,
+   "symbols": [
+    "AIXA.DE",
+    "KEX"
+   ],
+   "gross_only_with_basis": false
+  },
+  "c3_chain_holes": [
+   "TMDX"
+  ],
+  "bytes_per_year_max": 396
+ }
+}

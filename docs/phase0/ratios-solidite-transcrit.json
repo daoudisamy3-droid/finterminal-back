@@ -1,0 +1,59 @@
+{
+  "note": "Cinq réponses de ticker_fundamentals_long rendues EN LIGNE par le client MCP le 2026-11-16 (sous son plafond de taille, donc non enregistrées en fichier) : les points de l'exercice de référence sont recopiés ici à la main, valeur et tag tels que servis. Un poste absent de la réponse à cet exercice n'est pas listé.",
+  "read_at": "2026-11-16",
+  "symbols": {
+    "RIO": {
+      "source": "edgar", "taxonomy": "ifrs-full", "currency": "USD", "reference_year": 2025,
+      "points": {
+        "operating_income": [14936000000, "ProfitLossFromOperatingActivities"],
+        "depreciation_amortization": [6577000000, "AdjustmentsForDepreciationAndAmortisationExpense"],
+        "long_term_debt": [21198000000, "LongtermBorrowings"],
+        "short_term_borrowings": [733000000, "ShorttermBorrowings"],
+        "cash_and_equivalents": [8872000000, "CashAndCashEquivalents"]
+      }
+    },
+    "AIXA.DE": {
+      "source": "yfinance", "taxonomy": "yfinance-normalised", "currency": "EUR", "reference_year": 2025,
+      "points": {
+        "operating_income": [106678000, "Operating Income"],
+        "depreciation_amortization": [16728000, "Depreciation And Amortization"],
+        "interest_expense": [799000, "Interest Expense"],
+        "long_term_debt": [2866000, "Long Term Debt And Capital Lease Obligation"],
+        "cash_and_equivalents": [108141000, "Cash And Cash Equivalents"]
+      }
+    },
+    "TMDX": {
+      "source": "edgar", "taxonomy": "us-gaap", "currency": "USD", "reference_year": 2025,
+      "points": {
+        "operating_income": [108583000, "OperatingIncomeLoss"],
+        "depreciation_amortization": [27185000, "DepreciationDepletionAndAmortization"],
+        "interest_expense": [13782000, "InterestExpenseNonoperating"],
+        "long_term_debt_current": [10000000, "LongTermDebtCurrent"],
+        "cash_and_equivalents": [488866000, "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]
+      },
+      "long_term_debt_last_year_served": 2022
+    },
+    "TTAN": {
+      "source": "edgar", "taxonomy": "us-gaap", "currency": "USD", "reference_year": 2026,
+      "points": {
+        "operating_income": [-169205000, "OperatingIncomeLoss"],
+        "depreciation_amortization": [83195000, "DepreciationDepletionAndAmortization"],
+        "interest_expense": [7227000, "InterestExpenseNonoperating"],
+        "long_term_debt": [0, "LongTermDebt"],
+        "short_term_borrowings": [0, "ShortTermBorrowings"],
+        "cash_and_equivalents": [428769000, "CashAndCashEquivalentsAtCarryingValue"]
+      }
+    },
+    "6525.T": {
+      "source": "yfinance", "taxonomy": "yfinance-normalised", "currency": "JPY", "reference_year": 2026,
+      "points": {
+        "operating_income": [41836000000, "Operating Income"],
+        "depreciation_amortization": [14279000000, "Depreciation And Amortization"],
+        "interest_expense": [1450000000, "Interest Expense"],
+        "long_term_debt": [35306000000, "Long Term Debt"],
+        "debt_current": [11514000000, "Current Debt"],
+        "cash_and_equivalents": [56543000000, "Cash And Cash Equivalents"]
+      }
+    }
+  }
+}

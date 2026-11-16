@@ -1,0 +1,307 @@
+{
+ "read_at": "2026-11-16",
+ "tool": "ticker_fundamentals_long",
+ "origin": {
+  "EOG": "mcp_response_file",
+  "RS": "mcp_response_file",
+  "MPWR": "mcp_response_file",
+  "KEX": "mcp_response_file",
+  "ARDX": "mcp_response_file",
+  "RIO": "transcribed_inline_response",
+  "AIXA.DE": "transcribed_inline_response",
+  "TMDX": "transcribed_inline_response",
+  "TTAN": "transcribed_inline_response",
+  "6525.T": "transcribed_inline_response"
+ },
+ "symbols": {
+  "RIO": {
+   "source": "edgar",
+   "taxonomy": "ifrs-full",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     14936000000,
+     "ProfitLossFromOperatingActivities"
+    ],
+    "depreciation_amortization": [
+     6577000000,
+     "AdjustmentsForDepreciationAndAmortisationExpense"
+    ],
+    "long_term_debt": [
+     21198000000,
+     "LongtermBorrowings"
+    ],
+    "short_term_borrowings": [
+     733000000,
+     "ShorttermBorrowings"
+    ],
+    "cash_and_equivalents": [
+     8872000000,
+     "CashAndCashEquivalents"
+    ]
+   }
+  },
+  "AIXA.DE": {
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "currency": "EUR",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     106678000,
+     "Operating Income"
+    ],
+    "depreciation_amortization": [
+     16728000,
+     "Depreciation And Amortization"
+    ],
+    "interest_expense": [
+     799000,
+     "Interest Expense"
+    ],
+    "long_term_debt": [
+     2866000,
+     "Long Term Debt And Capital Lease Obligation"
+    ],
+    "cash_and_equivalents": [
+     108141000,
+     "Cash And Cash Equivalents"
+    ]
+   }
+  },
+  "EOG": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     6385000000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     4461000000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "interest_expense": [
+     235000000,
+     "InterestExpense"
+    ],
+    "long_term_debt": [
+     7909000000,
+     "LongTermDebtNoncurrent"
+    ],
+    "long_term_debt_current": [
+     27000000,
+     "LongTermDebtCurrent"
+    ],
+    "cash_and_equivalents": [
+     3396000000,
+     "CashAndCashEquivalentsAtCarryingValue"
+    ]
+   }
+  },
+  "TMDX": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     108583000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     27185000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "interest_expense": [
+     13782000,
+     "InterestExpenseNonoperating"
+    ],
+    "long_term_debt_current": [
+     10000000,
+     "LongTermDebtCurrent"
+    ],
+    "cash_and_equivalents": [
+     488866000,
+     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+    ]
+   },
+   "long_term_debt_last_year_served": 2022
+  },
+  "TTAN": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2026,
+   "points": {
+    "operating_income": [
+     -169205000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     83195000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "interest_expense": [
+     7227000,
+     "InterestExpenseNonoperating"
+    ],
+    "long_term_debt": [
+     0,
+     "LongTermDebt"
+    ],
+    "short_term_borrowings": [
+     0,
+     "ShortTermBorrowings"
+    ],
+    "cash_and_equivalents": [
+     428769000,
+     "CashAndCashEquivalentsAtCarryingValue"
+    ]
+   }
+  },
+  "RS": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     1012700000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     278200000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "interest_expense": [
+     55700000,
+     "InterestExpenseNonoperating"
+    ],
+    "long_term_debt": [
+     1420200000,
+     "LongTermDebtNoncurrent"
+    ],
+    "long_term_debt_current": [
+     700000,
+     "LongTermDebtCurrent"
+    ],
+    "cash_and_equivalents": [
+     216600000,
+     "CashAndCashEquivalentsAtCarryingValue"
+    ]
+   }
+  },
+  "MPWR": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     728636000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     52513000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "cash_and_equivalents": [
+     637354000,
+     "CashAndCashEquivalentsAtCarryingValue"
+    ]
+   }
+  },
+  "KEX": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     496284000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     264126000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "interest_expense": [
+     46327000,
+     "InterestExpense"
+    ],
+    "long_term_debt": [
+     911924000,
+     "LongTermDebtNoncurrent"
+    ],
+    "cash_and_equivalents": [
+     78775000,
+     "CashAndCashEquivalentsAtCarryingValue"
+    ]
+   }
+  },
+  "ARDX": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "reference_year": 2025,
+   "points": {
+    "operating_income": [
+     -40977000,
+     "OperatingIncomeLoss"
+    ],
+    "depreciation_amortization": [
+     3059000,
+     "DepreciationDepletionAndAmortization"
+    ],
+    "interest_expense": [
+     20102000,
+     "InterestExpenseNonoperating"
+    ],
+    "long_term_debt": [
+     202834000,
+     "LongTermDebt"
+    ],
+    "cash_and_equivalents": [
+     67999000,
+     "CashAndCashEquivalentsAtCarryingValue"
+    ]
+   }
+  },
+  "6525.T": {
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "currency": "JPY",
+   "reference_year": 2026,
+   "points": {
+    "operating_income": [
+     41836000000,
+     "Operating Income"
+    ],
+    "depreciation_amortization": [
+     14279000000,
+     "Depreciation And Amortization"
+    ],
+    "interest_expense": [
+     1450000000,
+     "Interest Expense"
+    ],
+    "long_term_debt": [
+     35306000000,
+     "Long Term Debt"
+    ],
+    "debt_current": [
+     11514000000,
+     "Current Debt"
+    ],
+    "cash_and_equivalents": [
+     56543000000,
+     "Cash And Cash Equivalents"
+    ]
+   }
+  }
+ }
+}

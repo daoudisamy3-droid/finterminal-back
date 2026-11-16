@@ -91,4 +91,71 @@ Statuts, vocabulaire de `quality_scores` :
 
 ## 5. Résultats
 
-*(rempli après la lecture)*
+Lu le 2026-11-16 par `ticker_fundamentals_long`, après le commit du
+protocole (`29d44e2`). Rejouer : `python -m scripts.measure_ratios_solidite`
+(relit `ratios-solidite-brut.json`, écrit `ratios-solidite.json`).
+
+**Deux écarts au §1, écrits ici.** (1) Le gel ne garde que l'**exercice de
+référence**, pas trois : les règles C1 à C3 ne lisent que lui. (2) Cinq des
+dix réponses (RIO, AIXA.DE, TMDX, TTAN, 6525.T) sont passées sous le plafond
+du client MCP et sont arrivées en ligne, sans fichier : leurs points sont
+**recopiés à la main** dans `ratios-solidite-transcrit.json`, valeur et tag
+tels que servis ; `origin` le dit titre par titre. Les cinq autres sont
+figées par `--freeze` depuis les fichiers de réponse.
+
+### 5.1 Par titre, exercice de référence
+
+| Titre | Ex. | Couverture des intérêts | Dette nette / EBITDA | Dette brute / EBITDA | Base de la dette courante |
+|---|---|---|---|---|---|
+| RIO | 2025 | `missing_inputs` (intérêts) | 0,607 | 1,019 | emprunts courts seuls |
+| AIXA.DE | 2025 | 133,5 | −0,853 | 0,023 | non publiée |
+| EOG | 2025 | 27,2 | 0,419 | 0,732 | échéances du LT seules |
+| TMDX | 2025 | 7,88 | `missing_inputs` (dette LT) | idem | échéances du LT seules |
+| TTAN | FY2026 | −23,4 | `undefined` (EBITDA ≤ 0) | idem | emprunts courts seuls |
+| RS | 2025 | 18,2 | 0,933 | 1,101 | échéances du LT seules |
+| MPWR | 2025 | `missing_inputs` (intérêts) | `missing_inputs` (dette LT) | idem | non publiée |
+| KEX | 2025 | 10,7 | 1,096 | 1,199 | non publiée |
+| ARDX | 2025 | −2,04 | `undefined` (EBITDA ≤ 0) | idem | non publiée |
+| 6525.T | FY2026 | 28,9 | −0,173 | 0,834 | total publié |
+
+### 5.2 Décision
+
+- **C1 passe pour les trois ratios : 8 titres sur 10** servables chacun
+  (seuil 6). Le lot passe au code.
+- **C2 : la dette brute est servie seule, avec sa base.** La dette courante
+  n'est « non publiée » que chez 2 des 6 titres à dette nette calculée
+  (AIXA.DE, KEX) — sous la moitié. La base reste servie à côté de chaque
+  ratio de dette.
+- **C3 : un trou de chaîne, TMDX.** Charge d'intérêts publiée (13,8 M$),
+  échéance courante du LT publiée (10 M$), mais `long_term_debt` s'arrête à
+  2022 : la dette existe, sous un tag que la chaîne ne porte pas (lequel :
+  non lu ici). Nommé, pas comblé dans ce lot ; c'est une ligne de chaîne
+  `xbrl_facts` à mesurer à part.
+- **Poids** : 396 octets par exercice au plus, au format servi (JSON
+  compact). Sur ~20 exercices US, ~8 Ko de plus dans `/quality` — sous le
+  plafond MCP même au pire cas documenté de l'outil (169 Ko).
+
+### 5.3 Ce que la mesure a trouvé et qu'on ne corrige pas ici
+
+- **Une société sans dette sort à `null`, pas à 0 — MPWR.** Ni dette ni charge
+  d'intérêts publiées : la règle « absent n'est pas zéro » l'emporte, et c'est
+  voulu. Le prix est nommé : la case reste `—` chez un émetteur réellement
+  désendetté, avec `missing_inputs` qui dit pourquoi.
+- **RIO n'a pas de couverture des intérêts** : sa seule ligne est
+  `FinanceCosts`, écartée par `xbrl_facts` parce que plus large (SAP 2025 :
+  1 377 M€ contre 492 M€). Choix existant, inchangé.
+- **Une couverture négative est une mesure** : TTAN −23,4 et ARDX −2,04 sont
+  des pertes opérationnelles rapportées à la charge d'intérêts, servies telles
+  quelles, sans verdict.
+- **La dette brute d'AIXA.DE inclut les loyers** (`Long Term Debt And
+  Capital Lease Obligation`, le seul libellé Yahoo retenu) : le tag est servi,
+  `tag_used` le dit.
+
+### 5.4 La suite, découpée
+
+- **R3-1** (back) : un bloc `solvency` par exercice dans `/quality`
+  (`quality_scores`), les trois ratios ci-dessus avec ces statuts et la base
+  de la dette courante, tests sur les nombres de ce tableau.
+- **R3-2** (front) : la carte « Solidité » de l'onglet Valorisation lit ce
+  bloc au lieu des noms FMP absents, et la case ROIC lit le ROIC déjà servi
+  par `/quality`.

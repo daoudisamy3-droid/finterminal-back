@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 01:45 UTC — pilote local : R3-0, dette/EBITDA et couverture des intérêts
+
+- **Entrée** : pas de `PAUSE` ; verrou de 00:01 périmé (93 min), repris à 01:35 ;
+  aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Repris** la mesure R3-0 laissée non commitée par le réveil de 01:00 :
+  protocole poussé avant la lecture (`29d44e2`), dix titres lus par
+  `ticker_fundamentals_long`, script rejoué à l'identique.
+- **Mesuré** : 8 titres sur 10 servables pour chacun des trois ratios (seuil 6).
+  Non servables nommés : RIO (charge d'intérêts écartée), MPWR (ni dette ni
+  intérêts publiés : `null`), TMDX (trou de chaîne `long_term_debt`).
+- **Découpé** : R3 devient R3-0 (livré), R3-1 (back, `solvency` dans `/quality`),
+  R3-2 (front, après R3-1).
+- Suite : une ligne `F…` (alternance), puis R3-1.
+
 ## 2026-11-15 23:20 UTC — créneau de minuit : #253 fusionnée, puis D11
 
 - **Entrée** : pas de `PAUSE` ; verrou posé sur `verrou-agent` à 23:02:39 ;

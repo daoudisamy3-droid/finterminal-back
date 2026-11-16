@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 17:30 UTC — pilote local : R8-2 passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:17 ; aucun ticket
+  `arbitrage` ouvert ; aucune PR ouverte (back ni front).
+- **Constat** : `front#87` (équivalent en euro sous chaque montant de l'historique
+  long, onglet Fondamentaux) a fusionné à 17:12 UTC, avant ce réveil.
+- **Étape** : la ligne R8-2 passe `LIVRÉ` (`front#87`). Aucun code, rien dans `app/`.
+- **Suite** : première ligne back `PRÊT` (R12), puis R9-2 côté front.
+
 ## 2026-11-16 16:40 UTC — pilote local : R11-1b, le taux sans risque euro devient quotidien
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:24 ; aucun ticket

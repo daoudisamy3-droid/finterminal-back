@@ -1,0 +1,373 @@
+{
+ "protocol": "docs/phase0/info-normalisees.md",
+ "read_at": "2026-11-16T08:24:34Z",
+ "library": "yfinance 0.2.66",
+ "rows": {
+  "RIO": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 7e-06,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.041691,
+   "t6_float_over_shares_outstanding": 1.1416,
+   "t6_float_over_implied_shares": 0.8806
+  },
+  "AIXA.DE": {
+   "currency": "EUR",
+   "financialCurrency": "EUR",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash"
+   ],
+   "t3_ev_over_ebitda_vs_served": 3e-06,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.035341,
+   "t6_float_over_shares_outstanding": null,
+   "t6_float_over_implied_shares": null
+  },
+  "EOG": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": -9.4e-05,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": -0.0,
+   "t6_float_over_shares_outstanding": 0.9965,
+   "t6_float_over_implied_shares": 0.9965
+  },
+  "TMDX": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 5e-06,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": -0.0,
+   "t6_float_over_shares_outstanding": 0.968,
+   "t6_float_over_implied_shares": 0.968
+  },
+  "TTAN": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 4e-06,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": -0.0,
+   "t6_float_over_shares_outstanding": 0.7906,
+   "t6_float_over_implied_shares": 0.6891
+  },
+  "RS": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 2.8e-05,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.000413,
+   "t6_float_over_shares_outstanding": 0.995,
+   "t6_float_over_implied_shares": 0.995
+  },
+  "MPWR": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 2e-06,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.0,
+   "t6_float_over_shares_outstanding": 0.964,
+   "t6_float_over_implied_shares": 0.964
+  },
+  "KEX": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 2e-05,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.000323,
+   "t6_float_over_shares_outstanding": 0.993,
+   "t6_float_over_implied_shares": 0.993
+  },
+  "ARDX": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": -1.4e-05,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.0,
+   "t6_float_over_shares_outstanding": 0.8467,
+   "t6_float_over_implied_shares": 0.8467
+  },
+  "6525.T": {
+   "currency": "JPY",
+   "financialCurrency": "JPY",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 8e-06,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": 0.10327,
+   "t6_float_over_shares_outstanding": 0.941,
+   "t6_float_over_implied_shares": 0.941
+  },
+  "RIO.L": {
+   "currency": "GBp",
+   "financialCurrency": "USD",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": -8.9e-05,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": null,
+   "t6_float_over_shares_outstanding": 1.1416,
+   "t6_float_over_implied_shares": 0.8806
+  },
+  "NVO": {
+   "currency": "USD",
+   "financialCurrency": "DKK",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": 0.000289,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": null,
+   "t6_float_over_shares_outstanding": 0.9467,
+   "t6_float_over_implied_shares": 0.7158
+  },
+  "NOVO-B.CO": {
+   "currency": "DKK",
+   "financialCurrency": "DKK",
+   "present": [
+    "enterpriseValue",
+    "ebitda",
+    "freeCashflow",
+    "totalDebt",
+    "totalCash",
+    "floatShares"
+   ],
+   "t3_ev_over_ebitda_vs_served": -2.2e-05,
+   "t4_market_cap_over_price_x_shares": 1.0,
+   "t4_shares_basis": "impliedSharesOutstanding",
+   "t5_ev_vs_mc_plus_debt_minus_cash": -0.021452,
+   "t6_float_over_shares_outstanding": 0.9467,
+   "t6_float_over_implied_shares": 0.7158
+  }
+ },
+ "t2_pairs": {
+  "RIO.L/RIO": {
+   "enterpriseValue": -0.21043,
+   "ebitda": 0.0,
+   "freeCashflow": 0.0,
+   "totalDebt": 0.0,
+   "totalCash": 0.0,
+   "marketCap": -0.254611
+  },
+  "NOVO-B.CO/NVO": {
+   "enterpriseValue": 3.843414,
+   "ebitda": 0.0,
+   "freeCashflow": 0.0,
+   "totalDebt": 0.0,
+   "totalCash": 0.0,
+   "marketCap": 5.847225
+  }
+ },
+ "decision": {
+  "c1": {
+   "enterpriseValue": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   },
+   "ebitda": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   },
+   "freeCashflow": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   },
+   "totalDebt": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   },
+   "totalCash": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   },
+   "floatShares": {
+    "served": 9,
+    "of": 10,
+    "passes": true
+   },
+   "mostRecentQuarter": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   },
+   "lastFiscalYearEnd": {
+    "served": 10,
+    "of": 10,
+    "passes": true
+   }
+  },
+  "c2": {
+   "enterpriseValue": {
+    "pair_gaps": [
+     -0.21043,
+     3.843414
+    ],
+    "financial_currency_on_both_pairs": false
+   },
+   "ebitda": {
+    "pair_gaps": [
+     0.0,
+     0.0
+    ],
+    "financial_currency_on_both_pairs": true
+   },
+   "freeCashflow": {
+    "pair_gaps": [
+     0.0,
+     0.0
+    ],
+    "financial_currency_on_both_pairs": true
+   },
+   "totalDebt": {
+    "pair_gaps": [
+     0.0,
+     0.0
+    ],
+    "financial_currency_on_both_pairs": true
+   },
+   "totalCash": {
+    "pair_gaps": [
+     0.0,
+     0.0
+    ],
+    "financial_currency_on_both_pairs": true
+   },
+   "marketCap": {
+    "pair_gaps": [
+     -0.254611,
+     5.847225
+    ],
+    "financial_currency_on_both_pairs": false
+   }
+  },
+  "c3": {
+   "measured_on": 10,
+   "over_5pct": [
+    "6525.T"
+   ],
+   "ev_not_sum_of_components": false
+  },
+  "c4": {
+   "float_exceeds_shares": [
+    "RIO",
+    "RIO.L"
+   ],
+   "no_float_share_served": true
+  },
+  "t7_bytes_max": 274,
+  "t7_bytes": {
+   "RIO": 272,
+   "AIXA.DE": 258,
+   "EOG": 269,
+   "TMDX": 261,
+   "TTAN": 261,
+   "RS": 265,
+   "MPWR": 264,
+   "KEX": 262,
+   "ARDX": 261,
+   "6525.T": 274
+  }
+ }
+}

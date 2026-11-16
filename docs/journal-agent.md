@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 08:45 UTC — pilote local : R9-0, et la dette D13
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:21 ; aucune PR back
+  ouverte ; `#266` sans réponse ; **`front#79` (F7, exclusions) déjà ouverte et
+  verte** à 08:19 — laissée au pilote, la file passera `LIVRÉ` après sa fusion.
+- Alternance : ligne back, **R9** (EV, EBITDA, FCF, dette, trésorerie,
+  flottant), découpée en R9-0 / R9-1 / R9-2. Protocole poussé (`9715570`)
+  avant de lire 13 cotations par yfinance depuis le poste.
+- **Mesuré** : six clés servies (flottant 9/10) ; quatre montants en devise
+  des comptes ; **l'EV mêle deux devises** quand cotation et comptes diffèrent.
+- **D13** : `ticker_ratios("NVO")` sert EV/EBITDA 1,496 pour 7,248. Suite : D13.
+
 ## 2026-11-16 08:00 UTC — pilote local : F6c livrée, R8 relu, dette D12
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:29 ; aucune PR ni

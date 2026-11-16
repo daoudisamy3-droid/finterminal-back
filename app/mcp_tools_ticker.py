@@ -96,6 +96,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `sector`, `marketCap`…). Aucun normalizer sur ce chemin : lire
         `source` avant de lire `data`.
 
+        À CÔTÉ de `data`, `sec_entity` porte l'identité déclarée à la SEC,
+        lue sur le CIK de `company_tickers.json` : `sic`, `sic_description`,
+        `filer_category` (liste), `fiscal_year_end` (`MMDD`, ex. `0131` pour
+        une clôture au 31 janvier) et `fiscal_year_end_iso`, `listings`
+        (paires symbole/place), `state_of_incorporation`. `null` avec
+        `sec_entity_unavailable_reason` hors couverture SEC
+        (`out_of_coverage`) ou SEC muette — le profil reste servi.
+
         Rend un 404 franc sur un symbole inexistant — c'est, avec
         `ticker_peers`, le moyen de vérifier qu'un ticker existe.
         """

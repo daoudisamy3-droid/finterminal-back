@@ -4,7 +4,7 @@ Feuille : *Auditeur et attestation du contrôle interne* (P2 · Fiche ticker ›
 Qualité · source « edgartools AuditorInfo », note « Tiré du XBRL du dépôt »).
 
 **Protocole écrit et commité AVANT toute lecture d'un dépôt** (2026-11-16,
-pilote local, 17:40 UTC). Découpage : R12-0 (cette mesure), R12-1 (back),
+pilote local, 17:22 UTC). Découpage : R12-0 (cette mesure), R12-1 (back),
 R12-2 (front).
 
 La sonde : `python -m scripts.measure_auditeur`. Deux temps, comme 13-1 :
@@ -131,7 +131,7 @@ jamais avalée. Un rapport sans XBRL est `xbrl: null`, compté à part.
 
 ## 5. Résultats
 
-**Pas encore de lecture** (2026-11-16, 17:40 UTC). Aucun dépôt n'a été ouvert :
+**Pas encore de lecture** (2026-11-16, 17:22 UTC). Aucun dépôt n'a été ouvert :
 le pilote local n'a pas de contact déclaré pour la SEC, et n'en fabrique pas.
 
 La commande, depuis la racine du dépôt, sur le poste où `.env` porte

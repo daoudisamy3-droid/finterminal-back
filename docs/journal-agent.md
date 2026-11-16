@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-16 17:55 UTC — pilote local : R12-0, Phase 0 de l'auditeur
+## 2026-11-16 17:28 UTC — pilote local : R12-0, Phase 0 de l'auditeur
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:19 ; aucun ticket
   `arbitrage` ouvert ; `#287` (R8-2 → `LIVRÉ`) ouverte, CI en cours : branche

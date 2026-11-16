@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 20:00 UTC — pilote local : R16-1a, le CIK du détenteur d'un bloc structuré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:48 ; aucun ticket `arbitrage` ; aucune PR ouverte (`#296` fusionnée). Aucune ligne `F…` n'est `PRÊT` : étape back.
+- **Fait** : sur un dépôt structuré dont `reporting_persons[0]` n'a pas de CIK, `holder_cik` est lu dans les `filers` de l'en-tête par `pick_holder` (émetteur écarté). Le nom et les chiffres restent ceux du déclarant ; un en-tête illisible laisse `null` sans perdre la ligne. Cache ownership v3 → v4. 3 tests neufs, 57 verts sur les deux fichiers ownership.
+- **Limite nommée** : la règle prend le premier filer non émetteur, qui n'est pas forcément le même être que `reporting_persons[0]` (nom et CIK peuvent diverger sur un dépôt à plusieurs déclarants). À relire sur le payload MCP après déploiement : CVI, TTAN, ARDX.
+- **Suivant** : R16-1b, après cette vérification.
+
 ## 2026-11-16 20:10 UTC — pilote local : R16-0, la comparaison d'un bloc 13D/G
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:30 ; aucun ticket `arbitrage`. `#294` (R14-0) était `dirty` : après levée des conflits, **diff vide avec `main`** — `#295` l'avait emportée en squash. Fermée en doublon, commentaire `[agent]`.

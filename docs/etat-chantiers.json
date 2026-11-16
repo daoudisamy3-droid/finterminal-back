@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 20:10 UTC",
-      "reveil_precedent": "2026-11-16 20:10 UTC (pilote local) — R16-0, la comparaison d'un bloc 13D/G au dépôt précédent : mesurée, ne se sert pas encore (CIK du détenteur absent)",
-      "reveil_prochain": "prochain réveil : R16-1a (aucune ligne F… n'est PRÊT)",
+      "mis_a_jour": "2026-11-16 20:00 UTC",
+      "reveil_precedent": "2026-11-16 20:00 UTC (pilote local) — R16-1a, le CIK du détenteur lu dans l'en-tête des dépôts 13D/G structurés (PR #297)",
+      "reveil_prochain": "prochain réveil : R16-1b (aucune ligne F… n'est PRÊT)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 84 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 85 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 165 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -132,8 +132,8 @@
     { "ref": "R14-2", "type": "lot", "titre": "Présence dans les fonds islamiques US — l'affichage dans l'onglet Halal", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-1. Front : fixture produite par la vraie route ; jamais un verdict." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "LIVRÉ", "pr": "lot 7b", "note": "Clos sans code le 2026-11-16 : déjà servi par /holders (lot 7b), revérifié au MCP sur AIXA.DE (62,71 %, 10 fonds). insider_purchases refusé hors US (0/30), /insiders reste fermé." },
     { "ref": "R16-0", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — Phase 0 : la comparaison au dépôt précédent", "etat": "LIVRÉ", "pr": "#296", "note": "Les trois critères tombent : 2 lignes lisibles sur 64 portent un CIK de détenteur ; le pourcentage bouge sans qu'une action change (CVI 70,8 -> 64,1 %). docs/phase0/blocs-13dg.md" },
-    { "ref": "R16-1a", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — le CIK du détenteur sur les dépôts structurés", "etat": "PRÊT", "pr": "—", "note": "CIK pris dans les filers de l'en-tête (pick_holder) quand reporting_persons[0] n'en a pas ; vérifier au MCP sur CVI, TTAN, ARDX." },
-    { "ref": "R16-1b", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — la comparaison au précédent du même CIK", "etat": "BLOQUÉ", "pr": "—", "note": "Après R16-1a. Δ actions et Δ % côte à côte, jamais un repli sur le nom." },
+    { "ref": "R16-1a", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — le CIK du détenteur sur les dépôts structurés", "etat": "LIVRÉ", "pr": "#297", "note": "CIK lu dans les filers de l'en-tête (pick_holder, émetteur écarté) quand reporting_persons[0] n'en a pas ; cache ownership v4 ; à vérifier au MCP sur CVI, TTAN, ARDX." },
+    { "ref": "R16-1b", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — la comparaison au précédent du même CIK", "etat": "PRÊT", "pr": "—", "note": "Après vérification de R16-1a au MCP. Δ actions et Δ % côte à côte, jamais un repli sur le nom." },
     { "ref": "R16-2", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — l'affichage dans Smart Money", "etat": "BLOQUÉ", "pr": "—", "note": "Après R16-1b. Front : fixture produite par la vraie route." },
     { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : yfinance earnings_history, get_earnings_dates(40)." },
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : edgartools EightK → EarningsRelease." },

@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 23:10 UTC",
-      "reveil_precedent": "2026-11-16 23:10 UTC (pilote local) — R23-0 : Phase 0 des futures VIX, du SKEW et des indices Cboe ; front#92 (R22-2) verte, en attente de fusion",
+      "mis_a_jour": "2026-11-16 23:00 UTC",
+      "reveil_precedent": "2026-11-16 23:00 UTC (pilote local) — R23-0 : Phase 0 des futures VIX, du SKEW et des indices Cboe ; front#92 (R22-2) verte, en attente de fusion",
       "reveil_prochain": "prochain réveil : clore R22-2 dans la file si front#92 est fusionnée, sinon R23-1 (route et outil MCP)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -209,7 +209,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
-    { "date": "2026-11-16 23:10 UTC", "etape": "Pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe", "resultat": "L'adresse annoncée n'existe pas ; la courbe se lit au fichier de règlement de Cboe (9 mensuelles, identiques à l'historique par contrat). Les hebdomadaires recopient une mensuelle : écartées. Le fichier ne porte pas sa date : elle viendra du calendrier XCBF. VIX Cboe = témoin à 0,00. R22-1 vérifié au MCP ; front#92 (R22-2) verte.", "suite": "Clore R22-2 après fusion de front#92, puis R23-1 (route et outil MCP)." },
+    { "date": "2026-11-16 23:00 UTC", "etape": "Pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe", "resultat": "L'adresse annoncée n'existe pas ; la courbe se lit au fichier de règlement de Cboe (9 mensuelles, identiques à l'historique par contrat). Les hebdomadaires recopient une mensuelle : écartées. Le fichier ne porte pas sa date : elle viendra du calendrier XCBF. VIX Cboe = témoin à 0,00. R22-1 vérifié au MCP ; front#92 (R22-2) verte.", "suite": "Clore R22-2 après fusion de front#92, puis R23-1 (route et outil MCP)." },
     { "date": "2026-11-16 22:45 UTC", "etape": "Pilote local : R22-1, la route des nouveaux dépôts SEC de la watchlist", "resultat": "Route et outil watchlist_filings (96 outils) : index SEC relu sous 15 min au lieu de 24 h, heure d'acceptation UTC, initiés repliables. Rejoué sur la Phase 0 : 21 dépôts à 30 jours, identique titre par titre. #303 fermée en doublon de #304.", "suite": "R22-2 (affichage) une fois R22-1 vérifiée au MCP, ou une ligne front PRÊT." },
     { "date": "2026-11-16 22:15 UTC", "etape": "Pilote local : R22-0, ce que l'index SEC dit des nouveaux dépôts de la watchlist", "resultat": "Heure d'acceptation sur 62 lignes sur 62 ; 21 dépôts à 30 jours, dont 74 % d'initiés ; 5,3 Ko servis. La SEC publie l'index à jour en moins d'une seconde : le retard vient de notre cache de 24 h, R22-1 lira sous 15 min. Flux Atom écarté.", "suite": "R22-1 (back), ou une ligne front PRÊT." },
     { "date": "2026-11-16 22:00 UTC", "etape": "Pilote local : R21-2, clos côté file", "resultat": "front#91 (colonne État de séance de la Watchlist) était fusionné à 21:43 UTC ; la ligne restait BLOQUÉE. R21-1 vérifié au MCP : v2, market_state sur 6 lignes sur 6.", "suite": "R22 (back)." },

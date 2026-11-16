@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-16 23:10 UTC — pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe
+## 2026-11-16 23:00 UTC — pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:53 ; aucun ticket `arbitrage` ni PR back ouverte ; `front#92` (R22-2, ouverte par le réveil précédent) **verte**, laissée au pilote.
 - **Vérifié** : R22-1 au MCP — `watchlist_filings` v1, 23 dépôts à 30 jours, six titres, `6525.T` `out_of_coverage`.

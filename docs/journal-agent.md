@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-16 17:05 UTC — pilote local : R11-1b, le taux sans risque euro devient quotidien
+## 2026-11-16 16:40 UTC — pilote local : R11-1b, le taux sans risque euro devient quotidien
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:24 ; aucun ticket
   `arbitrage` ouvert ; aucune PR ouverte (back ni front).

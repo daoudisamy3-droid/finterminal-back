@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 03:40 UTC — routine cloud : R7-0, Phase 0 du profil enrichi SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 03:02), posé à 03:04 ;
+  aucune PR ni ticket `arbitrage` ouvert ; page au repos depuis 23:40.
+- **R7 découpé** : R7-0 (mesure), R7-1 (back), R7-2 (front). Protocole commité
+  (`3f13345`) avant de lire 13 titres par `ticker_filings`.
+- **Mesuré** : C1 passe 11 sur 11 (`AIXA.DE`, `6525.T` hors SEC) ; seules les
+  places divergent entre les deux CIK, vides côté déclarant (XOM, DMRC) → le
+  relais lit le CIK de la table ; `<br>` dans la catégorie de DMRC ; TTAN clôt
+  au `0131` ; bloc ≤ 339 o contre 54-184 Ko d'index. Rien dans `app/`.
+- Suite : R7-1 (le bloc `sec_entity`) ; F6c reste au pilote local.
+
 ## 2026-11-16 03:10 UTC — pilote local : R5 était déjà livré par `#102`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:49 ; ticket `#249`

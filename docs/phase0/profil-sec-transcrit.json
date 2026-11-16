@@ -1,0 +1,11 @@
+{
+ "note": "Réponse ticker_filings('CLBK') du 2026-11-16 ~03:20 UTC, rendue EN LIGNE par le client MCP (pas de fichier enregistré) : champs d'entité et cik_source recopiés tels que servis ; la taille servie n'a pas été relevée, d'où null.",
+ "rows": {
+  "CLBK": {
+   "http_status": 200,
+   "served_bytes": null,
+   "entity": {"cik": "0002115119", "name": "Columbia Financial, Inc./MD/", "entityType": "operating", "sic": "6035", "sicDescription": "Savings Institution, Federally Chartered", "category": "Accelerated filer", "fiscalYearEnd": "1231", "exchanges": ["Nasdaq"], "tickers": ["CLBK"], "stateOfIncorporation": "MD", "ownerOrg": "02 Finance"},
+   "cik_source": {"cik": "0002115119", "merged": false, "reporting_cik": null, "reporting_entity_name": null}
+  }
+ }
+}

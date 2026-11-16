@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 17:28 UTC — pilote local : R12-0, Phase 0 de l'auditeur
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:19 ; aucun ticket
+  `arbitrage` ouvert ; `#287` (R8-2 → `LIVRÉ`) ouverte, CI en cours : branche
+  tirée de la sienne.
+- **Étape** (tour du back) : R12, découpée en R12-0 / R12-1 / R12-2. Protocole
+  poussé avant toute lecture (`f24b5b9`).
+- **Trouvé** en relisant edgartools 5.49.0 : `AuditorInfo` sert `False`
+  (« pas d'attestation ») quand le fait n'est pas déposé, `0` et `""` pour
+  l'identifiant et le lieu, et ne garde que le premier auditeur. La sonde lit
+  les faits bruts ; 12 tests, dont un contre le vrai code d'edgartools.
+- **Bloqué** : `data.sec.gov` remesuré à 403 sans contact ; commande dans la file.
+- **Suite** : R9-2 côté front ; R12-1 après `--fetch` sur le poste.
+
 ## 2026-11-16 17:30 UTC — pilote local : R8-2 passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:17 ; aucun ticket

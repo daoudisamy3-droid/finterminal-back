@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 17:30 UTC",
-      "reveil_precedent": "2026-11-16 17:30 UTC (pilote local) — R8-2 passe LIVRÉ (front#87, équivalent en euro dans l'historique long)",
-      "reveil_prochain": "prochain réveil : une ligne back PRÊT (R12), puis R9-2 côté front",
+      "mis_a_jour": "2026-11-16 17:28 UTC",
+      "reveil_precedent": "2026-11-16 17:28 UTC (pilote local) — R12-0 : sonde de l'auditeur livrée, lecture SEC à lancer sur le poste",
+      "reveil_prochain": "prochain réveil : R9-2 côté front, puis la ligne back PRÊT suivante (R13)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 78 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 155 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 157 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -120,7 +120,9 @@
     { "ref": "R11-0", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : fraîcheur et instrument", "etat": "LIVRÉ", "pr": "#282", "note": "Point servi : septembre, 76 jours. C1 tombe : le Bund quotidien (zéro-coupon) s'écarte de 10,97 pb en médiane, 28,96 au p95, +12,85 signé. Le retard coûte 16,95 pb en médiane, 59,05 au p95. Aucun WACC sur les cinq émetteurs EUR ; AIXA.DE hors couverture" },
     { "ref": "R11-0b", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : le rendement quotidien de même nature", "etat": "LIVRÉ", "pr": "#284", "note": "C passe : sur 441 mois la série servie (OCDE) est la moyenne mensuelle du rendement quotidien des titres fédéraux à 9-10 ans (écart médian 0,00 pb, pire 0,46). C est du jour (3,38 % le 16/11 contre 3,4695 % servi pour septembre). Retard racheté : 16,91 pb en médiane, 53,42 au p95. Aucun ticket ; R11-1a absorbée par R11-1b" },
     { "ref": "R11-1b", "type": "lot", "titre": "Taux sans risque euro — servir le rendement quotidien des titres fédéraux à 9-10 ans", "etat": "LIVRÉ", "pr": "#286", "note": "Le taux sans risque des comptes en EUR devient quotidien : rendement des titres fédéraux cotés à 9-10 ans (Bundesbank), lu sur 7 jours (plus long trou depuis 2000 : 6 jours, à Noël). Bundesbank muette : null nommé, jamais la moyenne mensuelle (53 pb au p95). Ne dépend plus de la clé FRED. 3,38 % au 16/11 contre 3,4695 % de septembre. Payload MCP à vérifier après déploiement" },
-    { "ref": "R12", "type": "lot", "titre": "Auditeur et attestation du contrôle interne", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools AuditorInfo." },
+    { "ref": "R12-0", "type": "lot", "titre": "Auditeur et attestation du contrôle interne — Phase 0", "etat": "BLOQUÉ", "pr": "#288", "note": "Sonde et protocole livrés (protocole poussé avant lecture, f24b5b9) ; la lecture SEC se lance sur le poste de Daoudi. Trouvé dans edgartools : AuditorInfo change trois absences en valeurs (attestation non déposée → False, identifiant → 0, lieu → vide) et ne garde que le premier fait ; la sonde lit les faits bruts. Débloquer : .venv/Scripts/python -m scripts.measure_auditeur --fetch, puis committer auditeur-brut.json et auditeur.json" },
+    { "ref": "R12-1", "type": "lot", "titre": "Auditeur et attestation — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "Après R12-0. Faits dei lus tels que déposés, jamais AuditorInfo." },
+    { "ref": "R12-2", "type": "lot", "titre": "Auditeur et attestation — l'affichage dans l'onglet Qualité", "etat": "BLOQUÉ", "pr": "—", "note": "Après R12-1. Front : fixture produite par la vraie route." },
     { "ref": "R13", "type": "lot", "titre": "Dilution à venir : programme ATM, enregistrement S-3", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools Prospectus424B." },
     { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : yfinance." },
@@ -191,6 +193,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 17:28 UTC", "etape": "Pilote local : R12-0, Phase 0 de l'auditeur (#288)", "resultat": "Protocole poussé avant lecture (f24b5b9). En relisant edgartools : AuditorInfo sert « pas d'attestation » quand le fait n'est pas déposé, 0 pour un identifiant absent, et ne garde que le premier auditeur. Sonde à faits bruts livrée, 12 tests (dont un contre le vrai code d'edgartools). La SEC répond 403 sans contact : R12-0 BLOQUÉ avec sa commande.", "suite": "R9-2 côté front ; R12-1 après la lecture SEC sur le poste de Daoudi." },
     { "date": "2026-11-16 17:30 UTC", "etape": "Pilote local : R8-2 passe LIVRÉ (front#87)", "resultat": "front#87 (équivalent en euro sous chaque montant de l'historique long) a fusionné à 17:12 UTC, CI verte ; aucune PR ouverte. Aucun code : la file suit.", "suite": "Une ligne back PRÊT (R12) au prochain tour, puis R9-2 côté front." },
     { "date": "2026-11-16 16:40 UTC", "etape": "Pilote local : R11-1b, le taux sans risque euro devient quotidien (#286)", "resultat": "Protocole poussé avant lecture (d01f6bd) : plus long trou entre deux séances depuis 2000 = 6 jours (Noël), fenêtre de lecture 7 jours. Bundesbank muette : null nommé, jamais la moyenne mensuelle (53 pb au p95). Rejoué sur la vraie source : 3,38 % au 16/11 au lieu de 3,4695 % (septembre).", "suite": "Fusion de #286 par le pilote, puis vérifier ticker_cost_of_capital(ASML) au MCP ; R8-2 ou R9-2 côté front." },
     { "date": "2026-11-16 16:15 UTC", "etape": "Pilote local : R7-2 passe LIVRÉ (front#86)", "resultat": "front#86 (bloc Identité déclarée à la SEC, Vue d'ensemble) a fusionné à 16:07 UTC ; R7-1 relu au MCP avant (TTAN : fin d'exercice 0131). Aucun code : la file suit.", "suite": "R11-1b au tour du back ; R8-2, R9-2 côté front." },

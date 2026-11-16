@@ -1,0 +1,390 @@
+{
+ "read_at": "2026-11-16T09:29:52Z",
+ "library": "yfinance 0.2.66",
+ "symbols": {
+  "RIO": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "AIXA.DE": {
+   "currency": "EUR",
+   "financialCurrency": "EUR",
+   "error": null
+  },
+  "EOG": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "TMDX": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "TTAN": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "CRWD": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "NVO": {
+   "currency": "USD",
+   "financialCurrency": "DKK",
+   "error": null
+  },
+  "VOXR": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "6525.T": {
+   "currency": "JPY",
+   "financialCurrency": "JPY",
+   "error": null
+  },
+  "RS": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "MPWR": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "KEX": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "ARDX": {
+   "currency": "USD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "7203.T": {
+   "currency": "JPY",
+   "financialCurrency": "JPY",
+   "error": null
+  },
+  "005930.KS": {
+   "currency": "KRW",
+   "financialCurrency": "KRW",
+   "error": null
+  },
+  "2330.TW": {
+   "currency": "TWD",
+   "financialCurrency": "TWD",
+   "error": null
+  },
+  "0700.HK": {
+   "currency": "HKD",
+   "financialCurrency": "CNY",
+   "error": null
+  },
+  "600519.SS": {
+   "currency": "CNY",
+   "financialCurrency": "CNY",
+   "error": null
+  },
+  "RELIANCE.NS": {
+   "currency": "INR",
+   "financialCurrency": "INR",
+   "error": null
+  },
+  "2222.SR": {
+   "currency": "SAR",
+   "financialCurrency": "SAR",
+   "error": null
+  },
+  "BHP.AX": {
+   "currency": "AUD",
+   "financialCurrency": "USD",
+   "error": null
+  },
+  "D05.SI": {
+   "currency": "SGD",
+   "financialCurrency": "SGD",
+   "error": null
+  },
+  "NESN.SW": {
+   "currency": "CHF",
+   "financialCurrency": "CHF",
+   "error": null
+  },
+  "VOLV-B.ST": {
+   "currency": "SEK",
+   "financialCurrency": "SEK",
+   "error": null
+  },
+  "NOVO-B.CO": {
+   "currency": "DKK",
+   "financialCurrency": "DKK",
+   "error": null
+  },
+  "ULVR.L": {
+   "currency": "GBp",
+   "financialCurrency": "EUR",
+   "error": null
+  }
+ },
+ "rates": {
+  "AUD": {
+   "Y1": {
+    "price": 0.613,
+    "time": 1794821267,
+    "error": null
+   },
+   "Y2": {
+    "price": 1.63084,
+    "time": 1794821354,
+    "error": null
+   },
+   "E": {
+    "value": 1.6288,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "CHF": {
+   "Y1": {
+    "price": 1.0803,
+    "time": 1794821267,
+    "error": null
+   },
+   "Y2": {
+    "price": 0.92511,
+    "time": 1794821357,
+    "error": null
+   },
+   "E": {
+    "value": 0.9266,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "CNY": {
+   "Y1": {
+    "price": 0.13611,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 7.3183,
+    "time": 1794821318,
+    "error": null
+   },
+   "E": {
+    "value": 7.3738,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "DKK": {
+   "Y1": {
+    "price": 0.13364,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 7.4756,
+    "time": 1794821355,
+    "error": null
+   },
+   "E": {
+    "value": 7.4756,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "GBP": {
+   "Y1": {
+    "price": 1.1978,
+    "time": 1794821267,
+    "error": null
+   },
+   "Y2": {
+    "price": 0.83455,
+    "time": 1794821363,
+    "error": null
+   },
+   "E": {
+    "value": 0.83559,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "HKD": {
+   "Y1": {
+    "price": 0.11562,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 8.6419,
+    "time": 1794821365,
+    "error": null
+   },
+   "E": {
+    "value": 8.6714,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "INR": {
+   "Y1": {
+    "price": 0.009657,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 103.4666,
+    "time": 1794821365,
+    "error": null
+   },
+   "E": {
+    "value": 104.1575,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "JPY": {
+   "Y1": {
+    "price": 0.0056911,
+    "time": 1794821267,
+    "error": null
+   },
+   "Y2": {
+    "price": 175.653,
+    "time": 1794821369,
+    "error": null
+   },
+   "E": {
+    "value": 176.83,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "KRW": {
+   "Y1": {
+    "price": 0.0006796,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 1469.1,
+    "time": 1794821207,
+    "error": null
+   },
+   "E": {
+    "value": 1477.8,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "SAR": {
+   "Y1": {
+    "price": 0.2393,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 4.1361,
+    "time": 1794821376,
+    "error": null
+   },
+   "E": {
+    "value": null,
+    "date": null,
+    "http": 404,
+    "error": null
+   }
+  },
+  "SEK": {
+   "Y1": {
+    "price": 0.08965,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 11.09241,
+    "time": 1794821381,
+    "error": null
+   },
+   "E": {
+    "value": 11.1075,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "SGD": {
+   "Y1": {
+    "price": 0.70415,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 1.41912,
+    "time": 1794821383,
+    "error": null
+   },
+   "E": {
+    "value": 1.4236,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  },
+  "TWD": {
+   "Y1": {
+    "price": 0.027524,
+    "time": 1794821207,
+    "error": null
+   },
+   "Y2": {
+    "price": 36.313,
+    "time": 1794821207,
+    "error": null
+   },
+   "E": {
+    "value": 33.4243,
+    "date": "2020-10-30",
+    "http": 200,
+    "error": null
+   }
+  },
+  "USD": {
+   "Y1": {
+    "price": 0.9076,
+    "time": 1794821387,
+    "error": null
+   },
+   "Y2": {
+    "price": 1.101807,
+    "time": 1794821387,
+    "error": null
+   },
+   "E": {
+    "value": 1.1052,
+    "date": "2026-11-13",
+    "http": 200,
+    "error": null
+   }
+  }
+ }
+}

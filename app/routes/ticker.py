@@ -63,6 +63,7 @@ from app.services.edgar import EDGARService
 from app.services.finra import FinraService
 from app.services.fmp import FMPService
 from app.services.holders import get_holders as fetch_holders
+from app.services.ratio_currency import withhold_mixed_currency_ratios
 from app.services.yfinance_service import YFinanceService
 from app.utils.ticker_classifier import is_us_ticker as is_us_listed
 
@@ -758,7 +759,9 @@ async def get_ratios(
             "payoutRatio",
             "beta",
         ]
-        return {k: info.get(k) for k in keys if k in info}
+        # D13 : sur une cotation dont la devise diffère de celle des comptes,
+        # Yahoo mêle les deux (NVO : EV/EBITDA 1,496 pour 7,248 à Copenhague).
+        return withhold_mixed_currency_ratios(info, {k: info.get(k) for k in keys if k in info})
 
     return await _route(
         symbol,

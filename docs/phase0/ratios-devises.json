@@ -1,0 +1,556 @@
+{
+ "protocol": "docs/phase0/ratios-devises.md",
+ "read_at": "2026-11-16T08:48:35Z",
+ "library": "yfinance 0.2.66",
+ "pairs": {
+  "RIO.L/RIO": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "GBp",
+     "USD"
+    ],
+    "reference": [
+     "USD",
+     "USD"
+    ]
+   },
+   "gaps": {
+    "trailingPE": 0.006809,
+    "forwardPE": 0.040981,
+    "priceToBook": 0.005009,
+    "priceToSalesTrailing12Months": -0.249668,
+    "pegRatio": -0.010545,
+    "enterpriseToRevenue": -0.210484,
+    "enterpriseToEbitda": -0.210355,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": -0.01426,
+    "payoutRatio": 0.001285,
+    "beta": 0.0
+   }
+  },
+  "NVO/NOVO-B.CO": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "USD",
+     "DKK"
+    ],
+    "reference": [
+     "DKK",
+     "DKK"
+    ]
+   },
+   "gaps": {
+    "trailingPE": -0.064525,
+    "forwardPE": -0.039125,
+    "priceToBook": -0.032914,
+    "priceToSalesTrailing12Months": -0.854669,
+    "pegRatio": 0.007009,
+    "enterpriseToRevenue": -0.793611,
+    "enterpriseToEbitda": -0.793598,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": 0.028571,
+    "payoutRatio": -0.011765,
+    "beta": 0.0
+   }
+  },
+  "ASML/ASML.AS": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "USD",
+     "EUR"
+    ],
+    "reference": [
+     "EUR",
+     "EUR"
+    ]
+   },
+   "gaps": {
+    "trailingPE": -0.028735,
+    "forwardPE": 0.004453,
+    "priceToBook": 54.802944,
+    "priceToSalesTrailing12Months": 0.128423,
+    "pegRatio": 0.012821,
+    "enterpriseToRevenue": 62.355975,
+    "enterpriseToEbitda": 62.3527,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": 0.107143,
+    "payoutRatio": 0.000449,
+    "beta": 0.0
+   }
+  },
+  "SAP/SAP.DE": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "USD",
+     "EUR"
+    ],
+    "reference": [
+     "EUR",
+     "EUR"
+    ]
+   },
+   "gaps": {
+    "trailingPE": -0.056097,
+    "forwardPE": -0.02326,
+    "priceToBook": 12.751954,
+    "priceToSalesTrailing12Months": 0.096895,
+    "pegRatio": -0.010811,
+    "enterpriseToRevenue": 14.493344,
+    "enterpriseToEbitda": 14.493812,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": 0.068376,
+    "payoutRatio": 0.007463,
+    "beta": 0.0
+   }
+  },
+  "SONY/6758.T": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "USD",
+     "JPY"
+    ],
+    "reference": [
+     "JPY",
+     "JPY"
+    ]
+   },
+   "gaps": {
+    "trailingPE": -0.013073,
+    "forwardPE": -0.035321,
+    "priceToBook": -0.008982,
+    "priceToSalesTrailing12Months": -0.993734,
+    "pegRatio": -0.005495,
+    "enterpriseToRevenue": -0.97342,
+    "enterpriseToEbitda": -0.973498,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": -0.2625,
+    "payoutRatio": -0.601689,
+    "beta": 0.0
+   }
+  },
+  "UL/UNA.AS": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "USD",
+     "EUR"
+    ],
+    "reference": [
+     "EUR",
+     "EUR"
+    ]
+   },
+   "gaps": {
+    "trailingPE": -0.06104,
+    "forwardPE": -0.013978,
+    "priceToBook": -0.024237,
+    "priceToSalesTrailing12Months": 0.096192,
+    "pegRatio": -0.004237,
+    "enterpriseToRevenue": 0.086257,
+    "enterpriseToEbitda": 0.086226,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": 0.012862,
+    "payoutRatio": 0.00869,
+    "beta": 0.0
+   }
+  },
+  "ULVR.L/UNA.AS": {
+   "reference_redesignated": false,
+   "currencies": {
+    "tested": [
+     "GBp",
+     "EUR"
+    ],
+    "reference": [
+     "EUR",
+     "EUR"
+    ]
+   },
+   "gaps": {
+    "trailingPE": -0.045184,
+    "forwardPE": -0.013202,
+    "priceToBook": -0.009271,
+    "priceToSalesTrailing12Months": -0.16904,
+    "pegRatio": -0.002825,
+    "enterpriseToRevenue": -0.137432,
+    "enterpriseToEbitda": -0.137395,
+    "profitMargins": 0.0,
+    "operatingMargins": 0.0,
+    "grossMargins": 0.0,
+    "returnOnAssets": 0.0,
+    "returnOnEquity": 0.0,
+    "debtToEquity": 0.0,
+    "currentRatio": 0.0,
+    "quickRatio": 0.0,
+    "dividendYield": 0.006431,
+    "payoutRatio": 0.003041,
+    "beta": 0.0
+   }
+  }
+ },
+ "unmeasured_groups": [],
+ "mechanism": {
+  "RIO.L": {
+   "ps_served_vs_mc_over_revenue": -0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": 8.9e-05,
+   "pb_served_vs_price_over_book": -0.99
+  },
+  "NVO": {
+   "ps_served_vs_mc_over_revenue": -0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": -0.000289,
+   "pb_served_vs_price_over_book": 0.0
+  },
+  "ASML": {
+   "ps_served_vs_mc_over_revenue": 0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": -0.0,
+   "pb_served_vs_price_over_book": 0.0
+  },
+  "SAP": {
+   "ps_served_vs_mc_over_revenue": 0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": -1e-06,
+   "pb_served_vs_price_over_book": -0.0
+  },
+  "SONY": {
+   "ps_served_vs_mc_over_revenue": 0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": -0.001444,
+   "pb_served_vs_price_over_book": -0.0
+  },
+  "UL": {
+   "ps_served_vs_mc_over_revenue": -0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": 6e-06,
+   "pb_served_vs_price_over_book": 0.0
+  },
+  "ULVR.L": {
+   "ps_served_vs_mc_over_revenue": -0.0,
+   "ev_ebitda_served_vs_ev_over_ebitda": 1.7e-05,
+   "pb_served_vs_price_over_book": -0.99
+  }
+ },
+ "decision": {
+  "touched": [
+   "priceToBook",
+   "priceToSalesTrailing12Months",
+   "enterpriseToRevenue",
+   "enterpriseToEbitda",
+   "dividendYield",
+   "payoutRatio"
+  ],
+  "undetermined": [
+   "trailingPE",
+   "forwardPE"
+  ],
+  "sane": [
+   "pegRatio",
+   "profitMargins",
+   "operatingMargins",
+   "grossMargins",
+   "returnOnAssets",
+   "returnOnEquity",
+   "debtToEquity",
+   "currentRatio",
+   "quickRatio",
+   "beta"
+  ],
+  "per_key": {
+   "trailingPE": {
+    "verdict": "undetermined",
+    "measured_on": 7,
+    "worst_abs_gap": 0.064525,
+    "gaps": {
+     "RIO.L/RIO": 0.006809,
+     "NVO/NOVO-B.CO": -0.064525,
+     "ASML/ASML.AS": -0.028735,
+     "SAP/SAP.DE": -0.056097,
+     "SONY/6758.T": -0.013073,
+     "UL/UNA.AS": -0.06104,
+     "ULVR.L/UNA.AS": -0.045184
+    }
+   },
+   "forwardPE": {
+    "verdict": "undetermined",
+    "measured_on": 7,
+    "worst_abs_gap": 0.040981,
+    "gaps": {
+     "RIO.L/RIO": 0.040981,
+     "NVO/NOVO-B.CO": -0.039125,
+     "ASML/ASML.AS": 0.004453,
+     "SAP/SAP.DE": -0.02326,
+     "SONY/6758.T": -0.035321,
+     "UL/UNA.AS": -0.013978,
+     "ULVR.L/UNA.AS": -0.013202
+    }
+   },
+   "priceToBook": {
+    "verdict": "touched",
+    "measured_on": 7,
+    "worst_abs_gap": 54.802944,
+    "gaps": {
+     "RIO.L/RIO": 0.005009,
+     "NVO/NOVO-B.CO": -0.032914,
+     "ASML/ASML.AS": 54.802944,
+     "SAP/SAP.DE": 12.751954,
+     "SONY/6758.T": -0.008982,
+     "UL/UNA.AS": -0.024237,
+     "ULVR.L/UNA.AS": -0.009271
+    }
+   },
+   "priceToSalesTrailing12Months": {
+    "verdict": "touched",
+    "measured_on": 7,
+    "worst_abs_gap": 0.993734,
+    "gaps": {
+     "RIO.L/RIO": -0.249668,
+     "NVO/NOVO-B.CO": -0.854669,
+     "ASML/ASML.AS": 0.128423,
+     "SAP/SAP.DE": 0.096895,
+     "SONY/6758.T": -0.993734,
+     "UL/UNA.AS": 0.096192,
+     "ULVR.L/UNA.AS": -0.16904
+    }
+   },
+   "pegRatio": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.012821,
+    "gaps": {
+     "RIO.L/RIO": -0.010545,
+     "NVO/NOVO-B.CO": 0.007009,
+     "ASML/ASML.AS": 0.012821,
+     "SAP/SAP.DE": -0.010811,
+     "SONY/6758.T": -0.005495,
+     "UL/UNA.AS": -0.004237,
+     "ULVR.L/UNA.AS": -0.002825
+    }
+   },
+   "enterpriseToRevenue": {
+    "verdict": "touched",
+    "measured_on": 7,
+    "worst_abs_gap": 62.355975,
+    "gaps": {
+     "RIO.L/RIO": -0.210484,
+     "NVO/NOVO-B.CO": -0.793611,
+     "ASML/ASML.AS": 62.355975,
+     "SAP/SAP.DE": 14.493344,
+     "SONY/6758.T": -0.97342,
+     "UL/UNA.AS": 0.086257,
+     "ULVR.L/UNA.AS": -0.137432
+    }
+   },
+   "enterpriseToEbitda": {
+    "verdict": "touched",
+    "measured_on": 7,
+    "worst_abs_gap": 62.3527,
+    "gaps": {
+     "RIO.L/RIO": -0.210355,
+     "NVO/NOVO-B.CO": -0.793598,
+     "ASML/ASML.AS": 62.3527,
+     "SAP/SAP.DE": 14.493812,
+     "SONY/6758.T": -0.973498,
+     "UL/UNA.AS": 0.086226,
+     "ULVR.L/UNA.AS": -0.137395
+    }
+   },
+   "profitMargins": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "operatingMargins": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "grossMargins": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "returnOnAssets": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "returnOnEquity": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "debtToEquity": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "currentRatio": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "quickRatio": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   },
+   "dividendYield": {
+    "verdict": "touched",
+    "measured_on": 7,
+    "worst_abs_gap": 0.2625,
+    "gaps": {
+     "RIO.L/RIO": -0.01426,
+     "NVO/NOVO-B.CO": 0.028571,
+     "ASML/ASML.AS": 0.107143,
+     "SAP/SAP.DE": 0.068376,
+     "SONY/6758.T": -0.2625,
+     "UL/UNA.AS": 0.012862,
+     "ULVR.L/UNA.AS": 0.006431
+    }
+   },
+   "payoutRatio": {
+    "verdict": "touched",
+    "measured_on": 7,
+    "worst_abs_gap": 0.601689,
+    "gaps": {
+     "RIO.L/RIO": 0.001285,
+     "NVO/NOVO-B.CO": -0.011765,
+     "ASML/ASML.AS": 0.000449,
+     "SAP/SAP.DE": 0.007463,
+     "SONY/6758.T": -0.601689,
+     "UL/UNA.AS": 0.00869,
+     "ULVR.L/UNA.AS": 0.003041
+    }
+   },
+   "beta": {
+    "verdict": "sane",
+    "measured_on": 7,
+    "worst_abs_gap": 0.0,
+    "gaps": {
+     "RIO.L/RIO": 0.0,
+     "NVO/NOVO-B.CO": 0.0,
+     "ASML/ASML.AS": 0.0,
+     "SAP/SAP.DE": 0.0,
+     "SONY/6758.T": 0.0,
+     "UL/UNA.AS": 0.0,
+     "ULVR.L/UNA.AS": 0.0
+    }
+   }
+  }
+ }
+}

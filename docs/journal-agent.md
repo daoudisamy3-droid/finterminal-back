@@ -8,6 +8,13 @@
 - **À vérifier** : payload MCP `ticker_earnings_surprises` après déploiement (50 lignes pour EOG).
 - **Suivant** : ligne front `PRÊT` s'il y en a, sinon R18.
 
+## 2026-11-16 20:55 UTC — pilote local : R16-2 clos côté file (le front était déjà fusionné)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:51 ; aucun ticket `arbitrage` ; aucune PR ouverte, back comme front.
+- **Constat** : la ligne R16-2 était encore `PRÊT`, mais `front#90` (branche `feat/r16-2-blocs-precedent`, commit `bfa62e2`) avait été fusionnée à 20:45 UTC par le pilote. Rien à recoder : la PR front porte sa section « Pour Daoudi » et sa ligne `Page :`.
+- **Fait** : la file et l'état passent R16-2 à `LIVRÉ` (`front#90`), compteurs recalculés par le formateur.
+- **Suivant** : R17, l'historique des surprises sur dix ans (ligne back, alternance).
+
 ## 2026-11-16 20:40 UTC — pilote local : R16-1b, chaque bloc 13D/G face au dépôt précédent
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:07 ; aucun ticket `arbitrage` ; aucune PR ouverte (`#297` fusionnée). Aucune ligne `F…` n'est `PRÊT` : étape back.

@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 19:35 UTC — pilote local : R14-0, la sonde des fonds islamiques US
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:07 ; aucun ticket
+  `arbitrage` ; `#293` (R13-1b) ouverte, CI en cours — branche de ce réveil
+  partie d'elle, puisqu'elle touche les mêmes fichiers d'état.
+- **Étape** (back : aucune ligne `F…` n'est `PRÊT`) : R14, découpée en R14-0/1/2.
+- **Mesuré** : le MCP ne résout pas `SPUS` ni `HLAL` (« Ticker introuvable ») ;
+  protocole poussé avant le script (`90e910b`), sonde N-PORT livrée, sortie 3
+  sans gel. Lecture SEC à lancer sur le poste.
+- **Suivant** : R15 (probablement déjà servi par le lot 7b : à vérifier au MCP).
+
 ## 2026-11-16 19:20 UTC — pilote local : R13-1b, la sonde du signe d'ATM
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:59 ; aucun ticket

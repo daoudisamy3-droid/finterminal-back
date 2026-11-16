@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 19:20 UTC",
-      "reveil_precedent": "2026-11-16 19:20 UTC (pilote local) — R13-1b, la sonde du signe d'ATM (lecture SEC à lancer sur le poste)",
-      "reveil_prochain": "prochain réveil : tour du front, puis la première ligne back PRÊT (R14)",
+      "mis_a_jour": "2026-11-16 19:35 UTC",
+      "reveil_precedent": "2026-11-16 19:35 UTC (pilote local) — R14-0, la sonde de la présence dans les fonds islamiques US (lecture SEC à lancer sur le poste)",
+      "reveil_prochain": "prochain réveil : R15 (aucune ligne F… n'est PRÊT)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 82 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 160 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 162 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -127,7 +127,9 @@
     { "ref": "R13-1a", "type": "lot", "titre": "Dilution à venir — l'étagère dans /quality", "etat": "LIVRÉ", "pr": "#291", "note": "shelf_registration à côté de data : étagères dont la limite de trois ans (Rule 415(a)(5)) n'est pas passée, lues sur l'index. Effet au dépôt si automatique, sinon premier EFFECT du dossier (mesuré sur DMRC). Capacité d'émettre, jamais dilution. Payload MCP à vérifier après déploiement." },
     { "ref": "R13-1b", "type": "lot", "titre": "Dilution à venir — le signe d'ATM au plein texte", "etat": "BLOQUÉ", "pr": "—", "note": "Sonde et protocole livrés (docs/phase0/dilution-atm.md), lecture SEC à lancer sur le poste de Daoudi : .venv/Scripts/python -m scripts.measure_dilution_atm --fetch, puis committer dilution-atm-brut.json et dilution-atm.json. La règle 424B5 ou enregistrement échoue déjà hors réseau sur le gel : RIOT 3 signes au lieu de 2 (sa S-3ASR du 2024-08-09)." },
     { "ref": "R13-2", "type": "lot", "titre": "Dilution à venir — l'affichage dans l'onglet Qualité", "etat": "LIVRÉ", "pr": "front#89", "note": "Front, l'étagère seule (#291) ; l'ATM après R13-1b. Fixture produite par la vraie route." },
-    { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
+    { "ref": "R14-0", "type": "lot", "titre": "Présence dans les fonds islamiques US — Phase 0", "etat": "BLOQUÉ", "pr": "—", "note": "Sonde et protocole livrés (docs/phase0/fonds-islamiques.md) ; le MCP ne résout pas SPUS ni HLAL. Lecture SEC à lancer sur le poste de Daoudi : .venv/Scripts/python -m scripts.measure_fonds_islamiques --fetch, puis committer fonds-islamiques-brut.json et fonds-islamiques.json. Critères C1 à C5 fixés d'avance ; rapprochement par ISIN puis CUSIP, jamais par le nom." },
+    { "ref": "R14-1", "type": "lot", "titre": "Présence dans les fonds islamiques US — le bloc servi", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-0 : forme et clé tranchées par C3 et C5." },
+    { "ref": "R14-2", "type": "lot", "titre": "Présence dans les fonds islamiques US — l'affichage dans l'onglet Halal", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-1. Front : fixture produite par la vraie route ; jamais un verdict." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : yfinance." },
     { "ref": "R16", "type": "lot", "titre": "Accumulation d’un bloc 13D/G (comparaison au dépôt précédent)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : edgartools." },
     { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : yfinance earnings_history, get_earnings_dates(40)." },
@@ -196,6 +198,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 19:35 UTC", "etape": "Pilote local : R14-0, la sonde de la présence dans les fonds islamiques US", "resultat": "Le MCP ne résout pas SPUS ni HLAL (Ticker introuvable) et www.sec.gov refuse le poste sans contact : protocole poussé avant le script (90e910b), sonde N-PORT livrée avec ses critères C1 à C5, sortie 3 sans gel. Rapprochement par ISIN puis CUSIP, jamais par le nom.", "suite": "R15 ; R14-0 se débloque par la commande --fetch sur le poste." },
     { "date": "2026-11-16 19:20 UTC", "etape": "Pilote local : R13-1b, la sonde du signe d'ATM", "resultat": "Protocole commité avant le script ; la règle 424B5 ou enregistrement échoue hors réseau sur un fait écrit d'avance (RIOT 3 signes au lieu de 2). La borne (31 424B5 de MSTR) exige la SEC : lecture à lancer sur le poste.", "suite": "Tour du front, puis R14." },
     { "date": "2026-11-16 18:55 UTC", "etape": "Pilote local : R13-1a, l'étagère d'émission dans /quality (#291)", "resultat": "R13-1 découpée : efts.sec.gov répond 403 au poste sur la requête bornée exigée par R13-0, donc le signe d'ATM (R13-1b) attend sa sonde. L'étagère part seule : limite de trois ans datée sur l'index (effet au dépôt si automatique, premier EFFECT du dossier sinon, mesuré sur DMRC). Gel de R13-0 rejoué, 250 à 843 octets, 41 tests.", "suite": "R13-2 (front) après fusion de #291 ; puis R13-1b (sonde)." },
     { "date": "2026-11-16 18:20 UTC", "etape": "Pilote local : R9-2 passe LIVRÉ (front#88)", "resultat": "front#88 (bloc Montants des comptes, onglet Valorisation) a fusionné à 17:59 UTC, aucune PR ouverte, aucun ticket. Aucun code : la file suit. Reste ouvert, hors lot : les cases du haut restent « — » sur une cotation à deux devises (D13).", "suite": "R13-1 (back) au prochain tour ; le front n'a plus de ligne PRÊT." },

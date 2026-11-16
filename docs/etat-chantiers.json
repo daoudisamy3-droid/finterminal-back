@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 82 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 83 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 162 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -130,7 +130,7 @@
     { "ref": "R14-0", "type": "lot", "titre": "Présence dans les fonds islamiques US — Phase 0", "etat": "BLOQUÉ", "pr": "—", "note": "Sonde et protocole livrés (docs/phase0/fonds-islamiques.md) ; le MCP ne résout pas SPUS ni HLAL. Lecture SEC à lancer sur le poste de Daoudi : .venv/Scripts/python -m scripts.measure_fonds_islamiques --fetch, puis committer fonds-islamiques-brut.json et fonds-islamiques.json. Critères C1 à C5 fixés d'avance ; rapprochement par ISIN puis CUSIP, jamais par le nom." },
     { "ref": "R14-1", "type": "lot", "titre": "Présence dans les fonds islamiques US — le bloc servi", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-0 : forme et clé tranchées par C3 et C5." },
     { "ref": "R14-2", "type": "lot", "titre": "Présence dans les fonds islamiques US — l'affichage dans l'onglet Halal", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-1. Front : fixture produite par la vraie route ; jamais un verdict." },
-    { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : yfinance." },
+    { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "LIVRÉ", "pr": "lot 7b", "note": "Clos sans code le 2026-11-16 : déjà servi par /holders (lot 7b), revérifié au MCP sur AIXA.DE (62,71 %, 10 fonds). insider_purchases refusé hors US (0/30), /insiders reste fermé." },
     { "ref": "R16", "type": "lot", "titre": "Accumulation d’un bloc 13D/G (comparaison au dépôt précédent)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : edgartools." },
     { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : yfinance earnings_history, get_earnings_dates(40)." },
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : edgartools EightK → EarningsRelease." },

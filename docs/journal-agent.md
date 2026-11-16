@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 19:50 UTC — pilote local : R15 clos sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:14 ; aucun ticket `arbitrage` ; `#294` (R14-0) ouverte, CI en cours (non fusionnée ici).
+- **Étape** : R15, supposée déjà servie par le lot 7b. Vérifiée au MCP : `ticker_holders` AIXA.DE rend 62,71 % et 10 fonds, `out_of_us_coverage`. `insider_purchases` 0/30 hors US (refusé) et `/insiders` reste fermé : rien à coder.
+- **Suivant** : R16 (13D/G, edgartools : probablement une sonde, `www.sec.gov` refuse le poste sans contact).
+
 ## 2026-11-16 19:35 UTC — pilote local : R14-0, la sonde des fonds islamiques US
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:07 ; aucun ticket

@@ -75,4 +75,46 @@ restent servies. Aucune conversion.
 
 ## 6. Résultats
 
-*(rempli après la lecture)*
+Lu le **2026-11-16 à 08:48 UTC** depuis le poste, `yfinance 0.2.66`, treize
+cotations, figées dans `ratios-devises-brut.json` ; `ratios-devises.json` est
+la sortie de la sonde. Les six références attendues se sont désignées d'elles-
+mêmes (aucune redésignée, aucune paire hors mesure). Chaque clé est servie sur
+les **sept** cotations testées.
+
+### 6.1 Le verdict par clé
+
+| clé | verdict | pire écart | où |
+|---|---|---|---|
+| `priceToBook` | **touchée** | ×55,8 | ASML (et SAP ×13,8) : `bookValue` de l'ADR à 1,16 pour 57,59 € |
+| `priceToSalesTrailing12Months` | **touchée** | −99,4 % | SONY : capitalisation en USD sur un CA en JPY |
+| `enterpriseToRevenue` | **touchée** | ×63,4 | ASML (EV de l'ADR à 31 800 G) ; SONY −97 %, NVO −79 % |
+| `enterpriseToEbitda` | **touchée** | ×63,4 | idem ; NVO 1,496 pour 7,248 |
+| `dividendYield` | **touchée** | −26,3 % | SONY (0,59 contre 0,80) ; ASML +10,7 % |
+| `payoutRatio` | **touchée** | −60,2 % | SONY seul (0,057 contre 0,142) |
+| `trailingPE` | indéterminée | −6,5 % | NVO ; UL −6,1 %, SAP −5,6 % |
+| `forwardPE` | indéterminée | +4,1 % | RIO.L |
+| marges (3), ROA, ROE, dette/fonds propres, liquidité (2), PEG, bêta | saines | ≤ 1,3 % | — |
+
+### 6.2 Contrôle du mécanisme
+
+Sur les sept cotations testées, `priceToSalesTrailing12Months` vaut
+`marketCap / totalRevenue` **à l'arrondi près** (écart 0) et
+`enterpriseToEbitda` vaut `enterpriseValue / ebitda` (écart ≤ 0,15 %) : Yahoo
+divise une capitalisation en devise de cotation par un montant en devise des
+comptes. `priceToBook` n'a pas ce mécanisme : `bookValue` est convertie sur
+cinq cotations sur sept, et fausse sur ASML et SAP (la colonne « P/B recalculé »
+de RIO.L et ULVR.L sort à −99 % parce que la sonde ne ramène pas les pence :
+artefact du contrôle, pas du ratio). `payoutRatio` et `dividendYield` sur SONY
+viennent d'une autre donnée de dividende pour l'ADR, pas d'un mélange
+démontré : la règle R1 les retire quand même, un seul cas suffit.
+
+### 6.3 La décision appliquée
+
+Huit clés (six touchées, deux indéterminées) sortent à `null` sur toute
+cotation dont la devise de cotation, pence ramenés, diffère de
+`financialCurrency`, ou dont l'une des deux manque. Prix nommé : **le PER de
+NVO, RIO.L ou UL disparaît** alors qu'il n'est faux que de 0,7 à 6,5 % —
+c'est la règle R3, écrite avant la lecture. `financialCurrency` est servie sur
+les 13 cotations de cette mesure et les 13 de la Phase 0 de R9 :
+`currency_unknown` reste un cas d'école. Le chemin FMP (repli, muet depuis le
+2026-09-14) n'est pas touché.

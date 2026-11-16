@@ -128,6 +128,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         """Ratios de valorisation et de rentabilité (PER, P/B, ROE, marges).
 
         Instantané, pas de série. Pour l'historique, `ticker_fundamentals_long`.
+
+        Sur une cotation dont la devise diffère de celle des comptes (NVO,
+        RIO.L), PER, P/B, P/S, ratios d'EV, rendement et taux de distribution
+        sortent `null` : la source y mêle deux devises. `currency_check` nomme
+        les clés retirées et la raison ; aucune conversion.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/ratios")
 

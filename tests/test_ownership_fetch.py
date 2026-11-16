@@ -397,7 +397,12 @@ def test_endpoint_wraps_payload_in_the_standard_envelope(client):
     body = response.json()
     assert body["source"] == "edgar"
     assert body["family"] == "ownership_filings"
-    assert set(body["data"]) == {"blocks", "planned_sales", "counts", "disclaimer"}
+    # `block_changes` ajouté par R16-1b, à côté des blocs (voir test_ownership).
+    assert set(body["data"]) == {
+        "blocks", "block_changes", "planned_sales", "counts", "disclaimer",
+    }
+    # Le déclarant de la fixture n'a pas de CIK : rien n'est apparié par le nom.
+    assert body["data"]["block_changes"]["rows"][0]["status"] == "no_holder_cik"
     assert body["data"]["blocks"][0]["intent"] == INTENT_ACTIVE
     assert body["data"]["planned_sales"][0]["seller"] == "CHARLES CRISP"
     # Pas de double enveloppe : `data.data` n'existe pas.

@@ -388,6 +388,114 @@ def build_planned_sale_row(
     return row
 
 
+# ---------------------------------------------------------------------------
+# Comparaison au dépôt précédent du même détenteur (R16-1b)
+# ---------------------------------------------------------------------------
+
+# La clé est le CIK, jamais le nom : sur le panel de la Phase 0
+# (`docs/phase0/blocs-13dg.md` §5.1), le nom aurait apparié `BlackRock, Inc.`
+# et `BlackRock Inc.` (deux CIK) et deux entités Vanguard. Une ligne sans CIK
+# n'est donc comparée à rien, et le dit.
+CHANGES_BASIS = "holder_cik"
+
+
+def _is_readable(row: dict[str, Any]) -> bool:
+    # Les deux chiffres ou aucun : sur CVI, 71 201 875 actions les deux fois et
+    # 70,8 % → 64,1 % (§5.2). Un Δ seul, de l'un ou de l'autre, ment.
+    return row.get("percent_of_class") is not None and row.get("aggregate_shares") is not None
+
+
+def _empty_change(accession: Any, status: str) -> dict[str, Any]:
+    return {
+        "accession_number": accession,
+        "status": status,
+        "previous_accession_number": None,
+        "previous_filed_date": None,
+        "previous_degraded_reason": None,
+        "schedule_before": None,
+        "schedule_after": None,
+        "shares_before": None,
+        "shares_after": None,
+        "delta_shares": None,
+        "percent_before": None,
+        "percent_after": None,
+        "delta_percent_points": None,
+    }
+
+
+def compare_blocks(blocks: list[dict[str, Any]]) -> dict[str, Any]:
+    """Chaque bloc face au dépôt précédent du MÊME CIK, dans l'ordre servi.
+
+    Le précédent est la ligne du même `holder_cik` (zéros de tête ignorés) dont
+    `filed_date` est la plus récente STRICTEMENT antérieure ; deux candidates ce
+    jour-là → `previous_ambiguous`, sans choisir. Un précédent ou une ligne
+    sans les deux chiffres → statut nommé et Δ `null`, jamais un Δ contre 0.
+
+    Le précédent n'est cherché que dans les lignes servies : `window.full` dit
+    si la liste a été coupée à `MAX_BLOCKS`, auquel cas un
+    `no_previous_in_window` peut avoir un précédent plus ancien. Aucun mot de
+    jugement : un écart daté entre deux dépôts, rien de plus.
+    """
+    by_cik: dict[str, list[dict[str, Any]]] = {}
+    for row in blocks:
+        key = str(row.get("holder_cik") or "").lstrip("0")
+        if key and row.get("filed_date"):
+            by_cik.setdefault(key, []).append(row)
+
+    rows: list[dict[str, Any]] = []
+    for row in blocks:
+        accession = row.get("accession_number")
+        key = str(row.get("holder_cik") or "").lstrip("0")
+        filed = row.get("filed_date")
+        if not key:
+            rows.append(_empty_change(accession, "no_holder_cik"))
+            continue
+        if not filed:
+            rows.append(_empty_change(accession, "no_filed_date"))
+            continue
+        earlier = [r for r in by_cik.get(key, ()) if r["filed_date"] < filed]
+        if not earlier:
+            rows.append(_empty_change(accession, "no_previous_in_window"))
+            continue
+        last = max(r["filed_date"] for r in earlier)
+        candidates = [r for r in earlier if r["filed_date"] == last]
+        if len(candidates) > 1:
+            change = _empty_change(accession, "previous_ambiguous")
+            change["previous_filed_date"] = last
+            rows.append(change)
+            continue
+        previous = candidates[0]
+        change = _empty_change(accession, "compared")
+        change["previous_accession_number"] = previous.get("accession_number")
+        change["previous_filed_date"] = last
+        change["schedule_before"] = previous.get("schedule")
+        change["schedule_after"] = row.get("schedule")
+        if _is_readable(row):
+            change["shares_after"] = row["aggregate_shares"]
+            change["percent_after"] = row["percent_of_class"]
+        if not _is_readable(row):
+            change["status"] = "row_unreadable"
+        elif not _is_readable(previous):
+            change["status"] = "previous_unreadable"
+            change["previous_degraded_reason"] = previous.get("degraded_reason")
+        else:
+            change["shares_before"] = previous["aggregate_shares"]
+            change["percent_before"] = previous["percent_of_class"]
+            change["delta_shares"] = row["aggregate_shares"] - previous["aggregate_shares"]
+            # Arrondi à 4 décimales : 64,1 − 70,8 vaut −6,700000000000003 en
+            # flottant ; les dépôts déclarent au plus deux décimales.
+            change["delta_percent_points"] = round(
+                row["percent_of_class"] - previous["percent_of_class"], 4
+            )
+        rows.append(change)
+
+    return {
+        "basis": CHANGES_BASIS,
+        "window": {"rows": len(blocks), "full": len(blocks) >= MAX_BLOCKS},
+        "rows": rows,
+    }
+
+
 def build_payload(
     blocks: list[dict[str, Any]],
     planned_sales: list[dict[str, Any]],
@@ -398,9 +506,13 @@ def build_payload(
     Ne construit PAS l'enveloppe `{source, data, symbol, family}` : elle est
     posée par `_route`, comme pour les autres endpoints EDGAR (`/filings`,
     `/fundamentals/long`). La doubler ici imbriquerait `data.data`.
+
+    `block_changes` est À CÔTÉ de `blocks`, pas dedans : les lignes restent
+    les dépôts tels que déposés, la comparaison se joint par `accession_number`.
     """
     return {
         "blocks": blocks,
+        "block_changes": compare_blocks(blocks),
         "planned_sales": planned_sales,
         "counts": counts,
         "disclaimer": {"planned_sales": PLANNED_SALES_DISCLAIMER},

@@ -822,7 +822,9 @@ class EDGARService:
     # v2 : préavis parsés avant les blocs.
     # v3 : blocs structurés parsés avant les blocs legacy.
     # v4 : `holder_cik` des blocs structurés lu dans l'en-tête (R16-1a).
-    _OWNERSHIP_CACHE_VERSION = "v4"
+    # v5 : `block_changes` à côté des blocs (R16-1b) ; sans ce saut, une réponse
+    # v4 en cache servirait 24 h sans la comparaison.
+    _OWNERSHIP_CACHE_VERSION = "v5"
 
     async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
         """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.

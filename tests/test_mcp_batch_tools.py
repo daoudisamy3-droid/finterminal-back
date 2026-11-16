@@ -79,7 +79,10 @@ def test_the_caps_are_the_heaviest_known_case():
     """§2 de `docs/phase0/equipe-fonds.md`, corrigé des trois pires cas que
     le dépôt documente au-delà du panel."""
     assert len(BATCHABLE) == 33
-    assert sum(1 for cap in BATCHABLE.values() if cap == 10) == 23
+    # 23 → 22 : `block_changes` (R16-1b) porte le pire cas de
+    # `ticker_ownership_filings` à 26 Ko, donc 7 titres et non plus 10.
+    assert sum(1 for cap in BATCHABLE.values() if cap == 10) == 22
+    assert BATCHABLE["ticker_ownership_filings"] == 7
     assert BATCHABLE["ticker_fundamentals_long"] == 2
     assert BATCHABLE["ticker_implied_volatility"] == 3
     assert BATCHABLE["ticker_shareholder_returns"] == 3  # 6 au seul panel
@@ -219,7 +222,7 @@ def test_the_tool_is_served_with_its_description():
     tools = {t.name: t for t in run(build_server().list_tools())}
     batch = tools["tickers_batch"]
     assert set(batch.inputSchema["required"]) == {"tool", "symbols"}
-    for phrase in ("INCHANGÉE", "PARAMÈTRES PAR DÉFAUT", "10 pour 23 outils",
+    for phrase in ("INCHANGÉE", "PARAMÈTRES PAR DÉFAUT", "10 pour 22 outils",
                    "too_many_symbols", "tool_not_batchable", "L'UN APRÈS L'AUTRE"):
         assert phrase in batch.description, phrase
     # Chaque plafond annoncé dans la description est le plafond du code.

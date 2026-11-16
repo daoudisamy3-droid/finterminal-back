@@ -416,7 +416,11 @@ def test_planned_sale_tolerates_missing_attributes():
 
 def test_payload_shape_and_disclaimer():
     payload = build_payload([], [], {"parse_failed": 0})
-    assert set(payload) == {"blocks", "planned_sales", "counts", "disclaimer"}
+    # `block_changes` ajouté par R16-1b : la comparaison au dépôt précédent est
+    # servie À CÔTÉ des blocs, pour que chaque ligne reste le dépôt tel quel.
+    assert set(payload) == {
+        "blocks", "block_changes", "planned_sales", "counts", "disclaimer",
+    }
     assert "PRÉAVIS" in payload["disclaimer"]["planned_sales"]
     assert "Form 4" in payload["disclaimer"]["planned_sales"]
 

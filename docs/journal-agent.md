@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 20:40 UTC — pilote local : R16-1b, chaque bloc 13D/G face au dépôt précédent
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:07 ; aucun ticket `arbitrage` ; aucune PR ouverte (`#297` fusionnée). Aucune ligne `F…` n'est `PRÊT` : étape back.
+- **Vérifié avant de coder** : R16-1a est en ligne, `holder_cik` non nul sur 60 lignes sur 60 (CVI, TTAN, ARDX, MCP à 20:10 UTC).
+- **Fait** : `block_changes` à côté de `blocks` — précédent du même CIK, date strictement antérieure ; Δ actions et Δ % toujours ensemble ; chaque absence a son `status`, jamais de repli sur le nom. Cache v5. 22 tests neufs.
+- **Rejoué sur les payloads servis** : CVI 5 comparées (Icahn : 0 action, −6,7 points le 06/11), ARDX 10 ; le CIK apparie les deux graphies de State Street que le nom séparait.
+- **Prix nommé** : borne haute du poids 25 870 octets (+8 581) ; `tickers_batch` passe de 10 à 7 titres pour cet outil.
+- **Suivant** : R16-2, l'affichage dans Smart Money (tour du front), après le déploiement.
+
 ## 2026-11-16 20:00 UTC — pilote local : R16-1a, le CIK du détenteur d'un bloc structuré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:48 ; aucun ticket `arbitrage` ; aucune PR ouverte (`#296` fusionnée). Aucune ligne `F…` n'est `PRÊT` : étape back.

@@ -315,10 +315,12 @@ def test_fundamentals_long_cache_version_was_bumped():
     v8 = `cik_source` (le CIK servi peut ne plus être celui de la table SEC) —
     sans lui, `XOM` aurait servi son ancien refus pendant 7 jours, et les
     payloads déjà chauds n'auraient nommé aucune provenance.
+    v9 = dette D12 : un BPA déposé en cents sous `USD/shares` sort de la série
+    (RIO 2015-2017) — sans lui, 486,919 « $ » de BPA pendant 7 jours.
     """
     from app.services.edgar import EDGARService
 
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v8"
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v9"
 
 
 def test_current_assets_concepts_have_no_fallback_chain():

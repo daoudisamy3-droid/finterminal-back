@@ -344,6 +344,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         ADR. Les faits dans une autre devise sont écartés et comptés dans
         `coverage.currency_mismatched`.
 
+        UN BPA DÉPOSÉ EN CENTS SOUS `USD/shares` SORT DE LA SÉRIE. Rio Tinto
+        a déposé 2015-2017 à 100 fois leur valeur (486,919 pour 4,87 $) et ne
+        les a jamais redéposés. Un exercice dont le BPA vaut 95 à 105 fois
+        résultat net / actions diluées est retiré, jamais divisé, et nommé
+        dans `coverage.per_share_scale_check.rejected` avec la valeur déposée
+        et le BPA implicite ; `unchecked_years` liste ceux qu'on n'a pas pu
+        contrôler.
+
         LA DEVISE DE COTATION N'EST PAS CELLE DES COMPTES, ET LE CHEMIN
         YFINANCE LE DIT. `currency_basis.relation` vaut `same`, `minor_unit`
         (MÊME devise dans une autre unité — GBp face à GBP : facteur 100, pas

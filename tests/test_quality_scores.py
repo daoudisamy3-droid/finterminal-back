@@ -674,6 +674,15 @@ def test_v5_leaves_the_thirty_v4_series_unchanged():
             if name in NEW_CONCEPTS:
                 continue
             alone, _ = xbrl_facts.build_concept(facts, concept, currency, order)
+            # Dette D12 : la garde d'échelle retire du BPA les exercices
+            # déposés en cents (RIO 2015-2017) et les NOMME. Seuls ceux-là
+            # peuvent manquer, et un BPA retiré sans être nommé ferait rougir.
+            rejected = {
+                r["year"]
+                for r in full["coverage"]["per_share_scale_check"]["rejected"]
+                if r["concept"] == name
+            }
+            alone = [row for row in alone if row["year"] not in rejected]
             assert full["concepts"][name]["series"] == alone, (path, name)
 
 

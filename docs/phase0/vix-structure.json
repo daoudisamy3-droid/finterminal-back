@@ -1,0 +1,239 @@
+{
+ "read_at": "2026-11-16T22:56:47Z",
+ "S1": {
+  "monthly": 9,
+  "weekly": 5,
+  "furthest": "2027-07-21",
+  "other_products_rows": 41
+ },
+ "S2": {
+  "contracts": [
+   {
+    "expiry": "2026-11-18",
+    "comparable": true,
+    "settlement_csv": 19.1079,
+    "cdn_settle": 19.1079,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 185
+   },
+   {
+    "expiry": "2026-12-16",
+    "comparable": true,
+    "settlement_csv": 19.4379,
+    "cdn_settle": 19.4379,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 165
+   },
+   {
+    "expiry": "2027-01-20",
+    "comparable": true,
+    "settlement_csv": 20.1892,
+    "cdn_settle": 20.1892,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 146
+   },
+   {
+    "expiry": "2027-02-17",
+    "comparable": true,
+    "settlement_csv": 20.5558,
+    "cdn_settle": 20.5558,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 121
+   },
+   {
+    "expiry": "2027-03-17",
+    "comparable": true,
+    "settlement_csv": 20.7984,
+    "cdn_settle": 20.7984,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 103
+   },
+   {
+    "expiry": "2027-04-21",
+    "comparable": true,
+    "settlement_csv": 21.1861,
+    "cdn_settle": 21.1861,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 79
+   },
+   {
+    "expiry": "2027-05-18",
+    "comparable": true,
+    "settlement_csv": 21.3,
+    "cdn_settle": 21.3,
+    "abs_diff": 0.0,
+    "cdn_decimals": 2,
+    "cdn_rows": 59
+   },
+   {
+    "expiry": "2027-06-16",
+    "comparable": true,
+    "settlement_csv": 21.2753,
+    "cdn_settle": 21.2753,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 40
+   },
+   {
+    "expiry": "2027-07-21",
+    "comparable": true,
+    "settlement_csv": 21.4999,
+    "cdn_settle": 21.4999,
+    "abs_diff": 0.0,
+    "cdn_decimals": 4,
+    "cdn_rows": 15
+   }
+  ],
+  "comparable": 9,
+  "max_abs_diff": 0.0
+ },
+ "S3": {
+  "weekly": 5,
+  "copies": 5,
+  "share": 1.0,
+  "copied": [
+   "VX47/X6",
+   "VX48/Z6",
+   "VX49/Z6",
+   "VX51/Z6",
+   "VX52/Z6"
+  ]
+ },
+ "S4": {
+  "sunday": {
+   "date": "2026-11-15",
+   "http_status": 200,
+   "bytes": 38,
+   "vx_rows": 0,
+   "other_rows": 0,
+   "same_as": [],
+   "head": "Product,Symbol,Expiration Date,Price\r\n"
+  },
+  "holiday": {
+   "date": "2026-09-07",
+   "http_status": 200,
+   "bytes": 38,
+   "vx_rows": 0,
+   "other_rows": 0,
+   "same_as": [],
+   "head": "Product,Symbol,Expiration Date,Price\r\n"
+  },
+  "next_day": {
+   "date": "2026-11-17",
+   "http_status": 200,
+   "bytes": 1734,
+   "vx_rows": 14,
+   "other_rows": 41,
+   "same_as": [
+    "last"
+   ],
+   "head": null
+  }
+ },
+ "S5": {
+  "_VIX": {
+   "timestamp": "2026-11-16 22:56:43",
+   "last_trade_time": "2026-11-16T16:15:01",
+   "close": 22.91,
+   "current_price": 22.91,
+   "prev_day_close": 19.3,
+   "change": 3.61
+  },
+  "_VIX9D": {
+   "timestamp": "2026-11-16 22:56:43",
+   "last_trade_time": "2026-11-16T16:15:02",
+   "close": 23.15,
+   "current_price": 23.15,
+   "prev_day_close": 17.82,
+   "change": 5.33
+  },
+  "_VIX3M": {
+   "timestamp": "2026-11-16 22:56:43",
+   "last_trade_time": "2026-11-16T16:15:01",
+   "close": 23.02,
+   "current_price": 23.02,
+   "prev_day_close": 20.62,
+   "change": 2.4
+  },
+  "_VIX6M": {
+   "timestamp": "2026-11-16 22:56:43",
+   "last_trade_time": "2026-11-16T16:15:01",
+   "close": 23.79,
+   "current_price": 23.79,
+   "prev_day_close": 22.03,
+   "change": 1.76
+  },
+  "_VVIX": {
+   "timestamp": "2026-11-16 22:55:43",
+   "last_trade_time": "2026-11-16T16:15:01",
+   "close": 114.23,
+   "current_price": 114.23,
+   "prev_day_close": 101.53,
+   "change": 12.7
+  },
+  "_SKEW": {
+   "timestamp": "2026-11-16 22:56:43",
+   "last_trade_time": "2026-11-16T17:00:21",
+   "close": 146.33,
+   "current_price": 146.33,
+   "prev_day_close": 147.14,
+   "change": -0.81
+  },
+  "_VIX1D": {
+   "timestamp": "2026-11-16 22:56:43",
+   "last_trade_time": "2026-11-16T16:15:02",
+   "close": 19.78,
+   "current_price": 19.78,
+   "prev_day_close": 18.63,
+   "change": 1.15
+  }
+ },
+ "S6": {
+  "VIX": {
+   "comparable": true,
+   "history_last_date": "2026-11-13",
+   "history_last_value": 19.3,
+   "quote_date": "2026-11-16",
+   "compared_to": "prev_day_close",
+   "abs_diff": 0.0,
+   "history_rows": 9316,
+   "history_first": "01/02/1990,17.240000,17.240000,17.240000,17.240000"
+  },
+  "SKEW": {
+   "comparable": true,
+   "history_last_date": "2026-11-13",
+   "history_last_value": 147.14,
+   "quote_date": "2026-11-16",
+   "compared_to": "prev_day_close",
+   "abs_diff": 0.0,
+   "history_rows": 9270,
+   "history_first": "01/02/1990,126.090000"
+  }
+ },
+ "S7": {
+  "curve_and_snapshot_bytes": 1251,
+  "skew_1y_bytes": 9295,
+  "skew_1y_points": 252
+ },
+ "temoin": {
+  "value": 22.91,
+  "source": "yfinance",
+  "read_at": "2026-11-16T22:56Z",
+  "cboe": 22.91,
+  "abs_diff": 0.0
+ },
+ "criteres": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true,
+  "C6": false
+ }
+}

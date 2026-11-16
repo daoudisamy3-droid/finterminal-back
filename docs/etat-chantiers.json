@@ -4,16 +4,16 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-16 12:40 UTC",
-      "reveil_precedent": "2026-11-16 12:40 UTC (pilote local) — F10 LIVRÉ (front#84) ; #279 et #280 en attente de fusion",
-      "reveil_prochain": "prochain réveil : R11 (taux sans risque euro, à prendre en Opus), puis R7-2, R8-2 et R9-2 au tour du front",
+      "reveil_precedent": "2026-11-16 12:58 UTC (pilote local) — #281 remise à jour sur main (F10 LIVRÉ, front#84) ; R11-0 mesurée (#282)",
+      "reveil_prochain": "prochain réveil : une ligne front (R3-2, R7-2, R8-2 ou R9-2), puis R11-0b ou R11-1a au tour du back",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 72 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 153 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 73 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 155 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -117,7 +117,9 @@
     { "ref": "R9-2", "type": "lot", "titre": "Clés .info normalisées — l'affichage dans l'onglet Valorisation", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R9-1 ; fixture produite par la vraie route" },
     { "ref": "R10-0", "type": "lot", "titre": "Croissance durable — Phase 0", "etat": "LIVRÉ", "pr": "#276", "note": "C1 tombe : 5 titres sur 10 (RIO 6,44 %, AIXA.DE 8,06 %, EOG 9,60 %, MPWR 11,41 %, 6525.T 10,95 %). Les cinq autres n'ont aucun dividende servi : TMDX, TTAN, KEX, ARDX aucun point (absence ≠ zéro), RS s'arrête en 2014 (trou de chaîne). Base d'ouverture, médiane 5 ans à servir, bloc dans /quality" },
     { "ref": "R10-1", "type": "lot", "titre": "Croissance durable — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "C1 de R10-0. Débloquer par mesure : (1) le tag du dividende de RS après 2014 ; (2) établir sur le 10-K (rubrique 5) si une absence de tag peut se servir comme un zéro cité — dépend de www.sec.gov, refusé au poste" },
-    { "ref": "R11", "type": "lot", "titre": "Taux sans risque euro pour les lignes européennes", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : BCE courbe YC. En partie fait : ['back #102', '€STR utilisé pour la performance du portefeuille ; pas encore comme taux d’actualisation sur la fiche titre.']" },
+    { "ref": "R11-0", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : fraîcheur et instrument", "etat": "LIVRÉ", "pr": "#282", "note": "Point servi : septembre, 76 jours. C1 tombe : le Bund quotidien (zéro-coupon) s'écarte de 10,97 pb en médiane, 28,96 au p95, +12,85 signé. Le retard coûte 16,95 pb en médiane, 59,05 au p95. Aucun WACC sur les cinq émetteurs EUR ; AIXA.DE hors couverture" },
+    { "ref": "R11-0b", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : le rendement quotidien de même nature", "etat": "PRÊT", "pr": "—", "note": "Rendement quotidien des titres fédéraux cotés ~10 ans (Bundesbank), même C1 que R11-0 ; passe → R11-1b change la source, tombe → un ticket arbitrage" },
+    { "ref": "R11-1a", "type": "lot", "titre": "Taux sans risque euro — le libellé « du jour » faux pour l'euro", "etat": "PRÊT", "pr": "—", "note": "spot_inputs dit sovereign_10y_of_the_day sur un point mensuel de 76 jours : dire la nature réelle pour l'euro, sans changer de série" },
     { "ref": "R12", "type": "lot", "titre": "Auditeur et attestation du contrôle interne", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools AuditorInfo." },
     { "ref": "R13", "type": "lot", "titre": "Dilution à venir : programme ATM, enregistrement S-3", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools Prospectus424B." },
     { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
@@ -189,6 +191,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 12:40 UTC", "etape": "Pilote local : R11-0, Phase 0 du taux sans risque euro (#282)", "resultat": "Le taux euro servi (Bund 10 ans, moyenne mensuelle OCDE) a 76 jours. Le Bund quotidien Bundesbank refusé par C1 : 10,97 pb de médiane, 28,96 au p95, +12,85 signé (zéro-coupon). Le retard coûte 16,95 pb en médiane, 59,05 au p95. #280 et #281, devenues en conflit après le squash de #279, remises à jour par fusion de main.", "suite": "Une ligne front ; puis R11-0b (rendement quotidien de même nature) ou R11-1a (libellé)." },
     { "date": "2026-11-16 12:45 UTC", "etape": "Pilote local : F21 passe LIVRÉ (front#83), sonde de D14", "resultat": "front#83 fusionnée à 12:12, seize minutes après #278 (ordre prévu inversé) ; payload v2 de portfolio_sizing vérifié au MCP. D14 : protocole poussé avant lecture, sonde de RS livrée et testée (12 tests) ; la lecture SEC exige le contact du poste, D14 BLOQUÉE avec sa commande. front#84 (F10) verte, laissée au pilote.", "suite": "Après la fusion de front#84 : F10 LIVRÉ dans une PR back. Puis R11 (back), R7-2 / R8-2 / R9-2 au tour du front." },
     { "date": "2026-11-16 12:10 UTC", "etape": "Pilote local : D15 livrée en #278", "resultat": "Champs du panier de /portfolio/sizing renommés sans suffixe _eur, shape_version v2, description corrigée ; aucun calcul ne change. Le front lit encore v1 : ligne F21 ouverte, à fusionner avant #278.", "suite": "F21 (front, le panier lit v2 et v1), puis fusion de #278, puis R11." },
     { "date": "2026-11-16 11:50 UTC", "etape": "Pilote local : F9b passe LIVRÉ (front#82)", "resultat": "front#82 (taille selon la volatilité) fusionnée à 11:34 UTC. Dette D15 ouverte, vérifiée au MCP : base_currency USD mais price_eur d'EOG 158,32 (dollars), tous les montants du panier suffixés _eur. Rien dans app/.", "suite": "Une ligne back : D15 (renommer les champs, v2)." },

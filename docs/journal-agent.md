@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 12:40 UTC — pilote local : R11-0, le taux sans risque euro mesuré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:31 ; aucun ticket
+  `arbitrage` ouvert. `#280` et `#281` étaient `dirty` après le squash de `#279`
+  (contenu identique) : `main` fusionnée dans les deux branches, poussées, CI relancée.
+- **`#282`** (partie de la branche de `#281`) : protocole poussé avant lecture
+  (`b0aed0b`). Le taux euro servi a **76 jours** (septembre). Le Bund quotidien
+  est refusé par C1 (médiane 10,97 pb, p95 28,96, +12,85 signé : un zéro-coupon),
+  mais le retard coûte plus (16,95 pb en médiane, 59,05 au p95). Rien dans `app/`.
+- Écart au protocole écrit : pas de ticket tant qu'un candidat de même nature
+  n'est pas mesuré (R11-0b). Suite : une ligne front, puis R11-0b ou R11-1a.
+
 ## 2026-11-16 12:40 UTC — pilote local : F10 passe LIVRÉ (courbe des taux euro)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:28 ; aucun ticket

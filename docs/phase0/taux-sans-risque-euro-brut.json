@@ -1,0 +1,31 @@
+{
+  "read_at": "2026-11-16T12:32:45Z",
+  "tool": "ticker_cost_of_capital",
+  "note": "Transcrit des reponses MCP du 2026-11-16 (12:32 a 12:34 UTC), champs du protocole §1 seuls : statut HTTP, devise des comptes, bloc risk_free_rate, et la raison du WACC absent.",
+  "panel": [
+    {"symbol": "ASML", "http_status": 200, "currency": "EUR", "computed_at": "2026-11-16T12:32:45Z",
+     "risk_free_rate": {"value_percent": 3.46952380952381, "observation_date": "2026-09-01", "series_id": "IRLTLT01DEM156N", "frequency": "monthly", "source": "fred"},
+     "cost_of_equity_status": "computed", "wacc_status": "missing_inputs", "wacc_missing": ["market_value_of_equity"],
+     "market_value_of_equity_reason": "quote_currency_differs_from_presentation_currency"},
+    {"symbol": "SAP", "http_status": 200, "currency": "EUR", "computed_at": "2026-11-16T12:34:16Z",
+     "risk_free_rate": {"value_percent": 3.46952380952381, "observation_date": "2026-09-01", "series_id": "IRLTLT01DEM156N", "frequency": "monthly", "source": "fred"},
+     "cost_of_equity_status": "computed", "wacc_status": "missing_inputs", "wacc_missing": ["market_value_of_equity"],
+     "market_value_of_equity_reason": "quote_currency_differs_from_presentation_currency"},
+    {"symbol": "SNY", "http_status": 200, "currency": "EUR", "computed_at": "2026-11-16T12:34:17Z",
+     "risk_free_rate": {"value_percent": 3.46952380952381, "observation_date": "2026-09-01", "series_id": "IRLTLT01DEM156N", "frequency": "monthly", "source": "fred"},
+     "cost_of_equity_status": "computed", "wacc_status": "missing_inputs", "wacc_missing": ["market_value_of_equity"],
+     "market_value_of_equity_reason": "quote_currency_differs_from_presentation_currency"},
+    {"symbol": "STLA", "http_status": 200, "currency": "EUR", "computed_at": "2026-11-16T12:34:18Z",
+     "risk_free_rate": {"value_percent": 3.46952380952381, "observation_date": "2026-09-01", "series_id": "IRLTLT01DEM156N", "frequency": "monthly", "source": "fred"},
+     "cost_of_equity_status": "computed", "wacc_status": "missing_inputs", "wacc_missing": ["market_value_of_equity"],
+     "market_value_of_equity_reason": "quote_currency_differs_from_presentation_currency"},
+    {"symbol": "PHG", "http_status": 200, "currency": "EUR", "computed_at": "2026-11-16T12:34:20Z",
+     "risk_free_rate": {"value_percent": 3.46952380952381, "observation_date": "2026-09-01", "series_id": "IRLTLT01DEM156N", "frequency": "monthly", "source": "fred"},
+     "cost_of_equity_status": "computed", "wacc_status": "missing_inputs", "wacc_missing": ["market_value_of_equity"],
+     "market_value_of_equity_reason": "quote_currency_differs_from_presentation_currency"},
+    {"symbol": "AIXA.DE", "http_status": 404, "error": "out_of_coverage", "currency": null, "computed_at": null,
+     "risk_free_rate": null, "cost_of_equity_status": null, "wacc_status": null, "wacc_missing": null,
+     "market_value_of_equity_reason": null}
+  ],
+  "bund_10y_from_macro_eu_curve": {"value": 3.43, "date": "2026-11-13", "source_last_date": "2026-11-16", "read_at": "2026-11-16T12:33Z"}
+}

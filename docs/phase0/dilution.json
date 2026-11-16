@@ -1,0 +1,386 @@
+{
+ "window": [
+  "2023-11-16",
+  "2026-11-16"
+ ],
+ "queries": [
+  "\"at-the-market\"",
+  "\"at the market offering\""
+ ],
+ "symbols": {
+  "RIO": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {
+    "EFFECT": 1,
+    "F-3ASR": 1
+   },
+   "M1_latest_registration": {
+    "form": "F-3ASR",
+    "filingDate": "2026-05-07",
+    "fileNumber": "333-295627"
+   },
+   "M1_has_s3asr": false,
+   "M2_prospectus_forms": {
+    "424B2": 1,
+    "424B5": 1
+   },
+   "M3_documents": 1,
+   "M3_by_root_form": {
+    "SC 13D": 1
+   },
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [
+    "SC 13D"
+   ],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "AIXA": {
+   "covered": false,
+   "http_status": 404,
+   "error": null,
+   "detail": "Ticker AIXA introuvable"
+  },
+  "AIXA.DE": {
+   "covered": false,
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. AIXA.DE n'est pas un ticker US."
+  },
+  "EOG": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {
+    "S-3ASR": 1
+   },
+   "M1_latest_registration": {
+    "form": "S-3ASR",
+    "filingDate": "2024-12-20",
+    "fileNumber": "333-283988"
+   },
+   "M1_has_s3asr": true,
+   "M2_prospectus_forms": {
+    "424B2": 3,
+    "424B5": 4
+   },
+   "M3_documents": 0,
+   "M3_by_root_form": {},
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "TMDX": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {},
+   "M1_latest_registration": null,
+   "M1_has_s3asr": false,
+   "M2_prospectus_forms": {},
+   "M3_documents": 0,
+   "M3_by_root_form": {},
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "TTAN": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {
+    "EFFECT": 1
+   },
+   "M1_latest_registration": null,
+   "M1_has_s3asr": false,
+   "M2_prospectus_forms": {
+    "424B4": 1
+   },
+   "M3_documents": 0,
+   "M3_by_root_form": {},
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "6525.T": {
+   "covered": false,
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "Filings SEC — couverture SEC limitée aux émetteurs US. 6525.T n'est pas un ticker US."
+  },
+  "RS": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {},
+   "M1_latest_registration": null,
+   "M1_has_s3asr": false,
+   "M2_prospectus_forms": {},
+   "M3_documents": 0,
+   "M3_by_root_form": {},
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "MPWR": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {},
+   "M1_latest_registration": null,
+   "M1_has_s3asr": false,
+   "M2_prospectus_forms": {},
+   "M3_documents": 0,
+   "M3_by_root_form": {},
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "KEX": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {},
+   "M1_latest_registration": null,
+   "M1_has_s3asr": false,
+   "M2_prospectus_forms": {},
+   "M3_documents": 0,
+   "M3_by_root_form": {},
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "ARDX": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {
+    "S-3ASR": 1
+   },
+   "M1_latest_registration": {
+    "form": "S-3ASR",
+    "filingDate": "2025-11-03",
+    "fileNumber": "333-291230"
+   },
+   "M1_has_s3asr": true,
+   "M2_prospectus_forms": {},
+   "M3_documents": 14,
+   "M3_by_root_form": {
+    "10-K": 3,
+    "10-Q": 9,
+    "DEF 14A": 1,
+    "S-3ASR": 1
+   },
+   "M3_prospectus_documents": [],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [
+    "10-K",
+    "10-Q",
+    "DEF 14A",
+    "S-3ASR"
+   ],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  },
+  "MSTR": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {
+    "S-3ASR": 2
+   },
+   "M1_latest_registration": {
+    "form": "S-3ASR",
+    "filingDate": "2025-01-27",
+    "fileNumber": "333-284510"
+   },
+   "M1_has_s3asr": true,
+   "M2_prospectus_forms": {
+    "424B2": 2,
+    "424B3": 2,
+    "424B5": 31
+   },
+   "M3_documents": 121,
+   "M3_by_root_form": {
+    "10-K": 1,
+    "10-Q": 6,
+    "424B5": 9,
+    "8-K": 102,
+    "ARS": 1,
+    "DEF 14A": 1,
+    "FWP": 1
+   },
+   "M3_prospectus_documents": [
+    {
+     "file_date": "2025-03-10",
+     "adsh": "0001193125-25-050408"
+    },
+    {
+     "file_date": "2025-07-07",
+     "adsh": "0001193125-25-155878"
+    },
+    {
+     "file_date": "2025-11-04",
+     "adsh": "0001193125-25-263731"
+    },
+    {
+     "file_date": "2026-03-23",
+     "adsh": "0001193125-26-118806"
+    },
+    {
+     "file_date": "2026-06-23",
+     "adsh": "0001193125-26-279602"
+    },
+    {
+     "file_date": "2026-11-02",
+     "adsh": "0001193125-26-442820"
+    },
+    {
+     "file_date": "2026-11-02",
+     "adsh": "0001193125-26-442826"
+    },
+    {
+     "file_date": "2026-11-02",
+     "adsh": "0001193125-26-442832"
+    },
+    {
+     "file_date": "2026-11-02",
+     "adsh": "0001193125-26-442833"
+    }
+   ],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": false,
+    "\"at the market offering\"": false
+   }
+  },
+  "RIOT": {
+   "covered": true,
+   "truncated": false,
+   "M1_shelf_forms": {
+    "S-3ASR": 1
+   },
+   "M1_latest_registration": {
+    "form": "S-3ASR",
+    "filingDate": "2024-08-09",
+    "fileNumber": "333-281454"
+   },
+   "M1_has_s3asr": true,
+   "M2_prospectus_forms": {
+    "424B5": 2,
+    "424B7": 2
+   },
+   "M3_documents": 28,
+   "M3_by_root_form": {
+    "10-K": 3,
+    "10-Q": 9,
+    "424B5": 2,
+    "424B7": 2,
+    "8-K": 6,
+    "ARS": 2,
+    "DEF 14A": 1,
+    "PRE 14A": 1,
+    "S-3ASR": 1,
+    "SC 13D": 1
+   },
+   "M3_prospectus_documents": [
+    {
+     "file_date": "2024-02-26",
+     "adsh": "0001558370-24-001713"
+    },
+    {
+     "file_date": "2024-12-20",
+     "adsh": "0001558370-24-016436"
+    },
+    {
+     "file_date": "2025-04-24",
+     "adsh": "0001558370-25-005436"
+    },
+    {
+     "file_date": "2025-12-31",
+     "adsh": "0001104659-25-125315"
+    }
+   ],
+   "M3_prospectus_missing_from_index": [],
+   "M4_mention_without_prospectus": false,
+   "M4_roots_without_prospectus": [],
+   "C3_complete": {
+    "\"at-the-market\"": true,
+    "\"at the market offering\"": true
+   }
+  }
+ },
+ "panel": {
+  "covered": [
+   "RIO",
+   "EOG",
+   "TMDX",
+   "TTAN",
+   "RS",
+   "MPWR",
+   "KEX",
+   "ARDX"
+  ],
+  "out_of_coverage": [
+   "AIXA",
+   "AIXA.DE",
+   "6525.T"
+  ],
+  "with_registration": [
+   "ARDX",
+   "EOG",
+   "RIO"
+  ],
+  "with_prospectus_hit": [],
+  "with_any_hit": [
+   "ARDX",
+   "RIO"
+  ],
+  "M4_mention_without_prospectus": [
+   "ARDX",
+   "RIO"
+  ]
+ },
+ "verdict": {
+  "C1_shelf_readable_from_index": true,
+  "C1_failing": [],
+  "C2_atm_found_by_full_text": true,
+  "C2_failing": [],
+  "C3_search_complete": false,
+  "C3_failing": [
+   "MSTR"
+  ]
+ }
+}

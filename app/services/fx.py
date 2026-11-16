@@ -167,6 +167,37 @@ class FXService:
         await self.cache.set(cache_key, snapshot, _TTL_CURRENT)
         return snapshot
 
+    async def get_eur_cross_quote(self, currency: str) -> dict[str, Any] | None:
+        """Cotation brute `EUR<C>=X` : `{price, time}` (devise pour 1 EUR, epoch).
+
+        R8-1. Rendue BRUTE : c'est `eur_equivalent.build_eur_equivalent` qui
+        juge l'âge et inverse le taux, pour que la règle se teste sans réseau.
+        Le sens `EUR<C>=X` est le seul lu — mesuré le 2026-11-16 sur 14
+        devises (`docs/phase0/equivalent-euro.md` §6.2). `None` si la source
+        est muette ; la raison part au log, jamais un taux par défaut.
+        """
+        code = currency.strip().upper()
+        cache_key = Cache.build_key("fx", "eur_cross", "v1", code)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        def _fetch() -> dict[str, Any] | None:
+            info = yf.Ticker(f"EUR{code}=X", session=self.session).info or {}
+            price = info.get("regularMarketPrice")
+            if not price:
+                return None
+            return {"price": float(price), "time": info.get("regularMarketTime")}
+
+        try:
+            quote = await asyncio.to_thread(_fetch)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("EUR%s=X indisponible : %s", code, e)
+            return None
+        if quote is not None:
+            await self.cache.set(cache_key, quote, _TTL_CURRENT)
+        return quote
+
     async def get_eurusd_daily_series(self, period: str) -> dict[str, float]:
         """Série quotidienne EUR/USD `{"AAAA-MM-JJ": taux}` sur `period`.
 

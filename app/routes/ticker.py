@@ -43,6 +43,7 @@ from app.services import (
     analysts,
     calendar_dates,
     dcf,
+    eur_equivalent,
     filing_alerts,
     normalize,
     peer_selection,
@@ -655,6 +656,7 @@ async def get_fundamentals(
 @router.get("/{symbol}/fundamentals/long")
 async def get_fundamentals_long(
     symbol: str,
+    request: Request,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Séries annuelles de fondamentaux, 37 concepts, dans la devise de publication.
@@ -671,9 +673,15 @@ async def get_fundamentals_long(
     de publication. **Aucune conversion, jamais** : voir
     `app/services/yf_fundamentals.py` pour la mesure et les pièges (le signe
     des sorties de trésorerie, le zéro ambigu des rachats).
+
+    `eur_equivalent` est servi À CÔTÉ de `data` (R8-1, arbitrage `#266`) : un
+    taux daté, euro pour une unité de `data.currency`, indicatif. Il ne
+    remplace aucun montant ; `null` avec `eur_equivalent_unavailable_reason`
+    (`amount_in_eur`, `amount_currency_unknown`, `fx_unavailable`) sinon, et
+    les comptes restent servis. Décision : `docs/phase0/equivalent-euro.md` §6.4.
     """
     fmp, edgar, yfsvc = services
-    return await _route(
+    payload = await _route(
         symbol,
         "fundamentals_long",
         fmp_func=lambda s: fmp.get_income_statement(s, limit=20),
@@ -682,6 +690,17 @@ async def get_fundamentals_long(
             (lambda s: yfsvc.get_fundamentals_long(s)) if yfsvc is not None else None
         ),
     )
+    data = payload.get("data")
+    # Le repli FMP sert une liste sans devise de payload : pas de taux deviné.
+    amount_currency = data.get("currency") if isinstance(data, dict) else None
+    block, reason = await eur_equivalent.read_eur_equivalent(
+        amount_currency,
+        getattr(request.app.state, "fx", None),
+        getattr(request.app.state, "ecb", None),
+    )
+    payload["eur_equivalent"] = block
+    payload["eur_equivalent_unavailable_reason"] = reason
+    return payload
 
 
 @router.get("/{symbol}/quality")

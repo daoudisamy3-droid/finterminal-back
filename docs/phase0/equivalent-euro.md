@@ -166,3 +166,35 @@ du même montant ne donnent pas le même euro, et c'est voulu (« au cours
 actuel ») ; l'heure servie le dit. Ce que la mesure ne dit pas : la tenue du
 spot un jour de marché agité, ou pour une devise hors de ces quatorze — R8-1
 sert `null` nommé plutôt que de supposer.
+
+## 7. Ce que R8-1 sert (2026-11-16)
+
+`GET /api/v1/ticker/{s}/fundamentals/long` et `ticker_fundamentals_long` portent
+`eur_equivalent` **à côté** de `data`, jamais dedans, et
+`eur_equivalent_unavailable_reason`. Module : `app/services/eur_equivalent.py`
+(pur, testé sur les relevés figés de §6) ; lecture : `FXService.get_eur_cross_quote`
+(`EUR<C>=X`, cache 1 h) puis `EcbClient.get_reference_rates` seulement si le spot
+manque ou a plus de 4 jours.
+
+**Un taux, pas une colonne d'équivalents.** Tout le payload est dans UNE devise
+(`data.currency` ; un fait d'une autre devise est écarté et compté dans
+`coverage.currency_mismatched`), donc un seul taux convertit chaque montant :
+`équivalent = valeur × rate`, sur les unités que nomme `applies_to_units`
+(`<C>` et `<C>/shares`, jamais un nombre d'actions). Doubler chacun des ~200 à
+~700 points d'un `value_eur` aurait recopié la même multiplication à chaque
+ligne et alourdi le pire cas mesuré de l'outil (81 Ko) d'une quinzaine de pour
+cent ; le bloc pèse moins de 512 octets.
+
+**Rejoué sur les vraies sources le 2026-11-16 à 10:01 UTC**, depuis le poste
+(`FXService` et `EcbClient` réels, sans cache) : USD 0,908200, DKK 0,133777,
+JPY 0,005693, CNY 0,136240, SAR 0,242084, TWD 0,027550 — tous `yahoo_spot`,
+horodatés de la minute ; `GBp` ramené à la livre / 100 (0,011979). Spot coupé à
+dessein : la DKK sort au fixing BCE du 13/11 (7,4756 ; `spot_unavailable`) et le
+TWD en `fx_unavailable` — la BCE ne le publie plus, aucun croisement par le
+dollar. Exemple : le chiffre d'affaires 2025 de Novo Nordisk, 309 064 M DKK,
+vaut ≈ 41 345 M€ à ce taux.
+
+Ce que R8-1 ne fait pas : le bloc des six montants de `.info` (R9-1) n'existe
+pas encore ; il prendra ce même module quand il sera écrit. `/fundamentals/ttm`
+et le repli FMP (une liste sans devise de payload → `amount_currency_unknown`)
+ne portent pas de taux.

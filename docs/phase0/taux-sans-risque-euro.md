@@ -175,3 +175,65 @@ que le **coût des fonds propres** de ces titres, jamais leur WACC ni leur DCF.
    nature de A). D'où **R11-0b** : son protocole écrit avant lecture, même C1,
    même sonde. Le ticket ne s'ouvre que si C tombe aussi, avec les deux
    écarts chiffrés ici (nature +12,85 pb contre retard 16,95 / 59,05 pb).
+
+## 6. R11-0b — protocole du candidat C, écrit avant la lecture
+
+**Cette section est commitée et poussée AVANT toute lecture des valeurs de C.**
+Le §7 reçoit les résultats. Les §0 à §5 ne bougent pas.
+
+### 6.1 La série, repérée sans lire ses valeurs
+
+Repérage le 2026-11-16 vers 15:55 UTC par une requête sur un seul jour
+(2000-01-03) avec le joker sur l'article et la maturité
+(`BBSIS/D.I..RD.EUR.S1311.B.A604..R.A.A._Z._Z.A`) : seuls les noms de séries et
+leurs titres (`BBK_TITLE`) ont été affichés, pas les observations. Six séries
+quotidiennes de rendement des titres fédéraux cotés existent :
+
+| clé | titre Bundesbank |
+|---|---|
+| `D.I.UMR.RD.EUR.S1311.B.A604.A.R.A.A._Z._Z.A` | Umlaufsrenditen … Börsennotierte Bundeswertpapiere / Tageswerte |
+| `… .UMR. … .R0305. …` | … RLZ von über 3 bis 5 Jahren |
+| `… .UMR. … .R0508. …` | … RLZ von über 5 bis 8 Jahren |
+| `… .UMR. … .R0815. …` | … RLZ von über 8 bis 15 Jahren |
+| `… .UMR. … .R1530. …` | … RLZ über 15 bis 30 Jahren |
+| **`D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A`** | **ungewogene Umlaufsrenditen … RLZ von über 9 bis 10 Jahren / Tageswerte** |
+
+**C = la dernière** : rendement moyen NON PONDÉRÉ des titres fédéraux cotés de
+durée résiduelle de plus de 9 à 10 ans, quotidien. C'est la seule à la maturité
+de A ; `R0815` (8 à 15 ans) n'est pas candidate, sa maturité moyenne n'est pas
+10 ans. C est un **rendement d'obligations à coupon**, comme A, et non un
+zéro-coupon ajusté comme B.
+
+### 6.2 Mesures
+
+- **M2c — même instrument ?** Exactement M2 du §2 avec C à la place de B :
+  moyenne arithmétique des séances de C dans le mois civil, moins A, en pb, sur
+  les mois communs. Mêmes statistiques servies, plus le nombre minimal de
+  séances par mois.
+- **M5 — fraîcheur de C** : jours entre la date de la mesure et la dernière
+  séance servie par C.
+- **M3c — prix du retard, contre C** : M3 du §2 avec C(d) à la place de B(d)
+  (A du mois civil deux mois avant, depuis le 2000-01-01). Ne décide rien.
+- **M6 — C contre B, séance par séance** : B(d) − C(d) sur les séances
+  communes, écart moyen signé et médiane de |écart|. Ne décide rien : il dit
+  si l'écart de nature mesuré au §5.2 est bien entre B et le reste.
+
+C est lue par le même chemin que B dans le vrai client (`Accept:
+application/json`, déballage `_unwrap`, parseur `EcbClient._parse_history`),
+bornée par dates du **1990-01-01** au jour de la mesure, jamais par compte
+(piège 3 du module).
+
+### 6.3 Critère
+
+**C passe** si, sur les mois communs : **médiane |M2c| ≤ 5 pb ET p95 |M2c|
+≤ 15 pb** (le C1 du §3, inchangé), **ET** M5 ≤ 7 jours (C n'a de raison d'être
+que sa fraîcheur).
+
+- C passe → **R11-1b** change la source du taux sans risque euro pour C :
+  série quotidienne, date de la séance servie, `frequency: daily`, nature
+  « rendement moyen non pondéré, 9 à 10 ans de durée résiduelle ». La règle
+  « souverain 10 ans de la devise des comptes » ne bouge pas.
+- C tombe → **un** ticket `arbitrage` avec les écarts chiffrés au §5 et au §7.
+
+Dans les deux cas **R11-1a** (le libellé « du jour ») reste à faire tant que A
+est servie. Aucun code dans `app/` dans cette PR.

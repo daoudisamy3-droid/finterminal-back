@@ -175,3 +175,112 @@ que le **coût des fonds propres** de ces titres, jamais leur WACC ni leur DCF.
    nature de A). D'où **R11-0b** : son protocole écrit avant lecture, même C1,
    même sonde. Le ticket ne s'ouvre que si C tombe aussi, avec les deux
    écarts chiffrés ici (nature +12,85 pb contre retard 16,95 / 59,05 pb).
+
+## 6. R11-0b — protocole du candidat C, écrit avant la lecture
+
+**Cette section est commitée et poussée AVANT toute lecture des valeurs de C.**
+Le §7 reçoit les résultats. Les §0 à §5 ne bougent pas.
+
+### 6.1 La série, repérée sans lire ses valeurs
+
+Repérage le 2026-11-16 vers 15:55 UTC par une requête sur un seul jour
+(2000-01-03) avec le joker sur l'article et la maturité
+(`BBSIS/D.I..RD.EUR.S1311.B.A604..R.A.A._Z._Z.A`) : seuls les noms de séries et
+leurs titres (`BBK_TITLE`) ont été affichés, pas les observations. Six séries
+quotidiennes de rendement des titres fédéraux cotés existent :
+
+| clé | titre Bundesbank |
+|---|---|
+| `D.I.UMR.RD.EUR.S1311.B.A604.A.R.A.A._Z._Z.A` | Umlaufsrenditen … Börsennotierte Bundeswertpapiere / Tageswerte |
+| `… .UMR. … .R0305. …` | … RLZ von über 3 bis 5 Jahren |
+| `… .UMR. … .R0508. …` | … RLZ von über 5 bis 8 Jahren |
+| `… .UMR. … .R0815. …` | … RLZ von über 8 bis 15 Jahren |
+| `… .UMR. … .R1530. …` | … RLZ über 15 bis 30 Jahren |
+| **`D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A`** | **ungewogene Umlaufsrenditen … RLZ von über 9 bis 10 Jahren / Tageswerte** |
+
+**C = la dernière** : rendement moyen NON PONDÉRÉ des titres fédéraux cotés de
+durée résiduelle de plus de 9 à 10 ans, quotidien. C'est la seule à la maturité
+de A ; `R0815` (8 à 15 ans) n'est pas candidate, sa maturité moyenne n'est pas
+10 ans. C est un **rendement d'obligations à coupon**, comme A, et non un
+zéro-coupon ajusté comme B.
+
+### 6.2 Mesures
+
+- **M2c — même instrument ?** Exactement M2 du §2 avec C à la place de B :
+  moyenne arithmétique des séances de C dans le mois civil, moins A, en pb, sur
+  les mois communs. Mêmes statistiques servies, plus le nombre minimal de
+  séances par mois.
+- **M5 — fraîcheur de C** : jours entre la date de la mesure et la dernière
+  séance servie par C.
+- **M3c — prix du retard, contre C** : M3 du §2 avec C(d) à la place de B(d)
+  (A du mois civil deux mois avant, depuis le 2000-01-01). Ne décide rien.
+- **M6 — C contre B, séance par séance** : B(d) − C(d) sur les séances
+  communes, écart moyen signé et médiane de |écart|. Ne décide rien : il dit
+  si l'écart de nature mesuré au §5.2 est bien entre B et le reste.
+
+C est lue par le même chemin que B dans le vrai client (`Accept:
+application/json`, déballage `_unwrap`, parseur `EcbClient._parse_history`),
+bornée par dates du **1990-01-01** au jour de la mesure, jamais par compte
+(piège 3 du module).
+
+### 6.3 Critère
+
+**C passe** si, sur les mois communs : **médiane |M2c| ≤ 5 pb ET p95 |M2c|
+≤ 15 pb** (le C1 du §3, inchangé), **ET** M5 ≤ 7 jours (C n'a de raison d'être
+que sa fraîcheur).
+
+- C passe → **R11-1b** change la source du taux sans risque euro pour C :
+  série quotidienne, date de la séance servie, `frequency: daily`, nature
+  « rendement moyen non pondéré, 9 à 10 ans de durée résiduelle ». La règle
+  « souverain 10 ans de la devise des comptes » ne bouge pas.
+- C tombe → **un** ticket `arbitrage` avec les écarts chiffrés au §5 et au §7.
+
+Dans les deux cas **R11-1a** (le libellé « du jour ») reste à faire tant que A
+est servie. Aucun code dans `app/` dans cette PR.
+
+## 7. R11-0b — résultats
+
+Lu le 2026-11-16 vers 16:00 UTC, depuis le poste, par
+`.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro_c --today 2026-11-16`
+→ `docs/phase0/taux-sans-risque-euro-c.json`. A : 845 observations, **même CSV
+qu'au §5** (`82ffb573…`). C : **8 465 séances** (1990-01-05 → 2026-11-16).
+
+### 7.1 M2c — A est la moyenne mensuelle de C
+
+Sur **441 mois communs** (1990-01 → 2026-09) : écart moyen signé **0,00 pb**,
+médiane de |écart| **0,00 pb**, p95 **0,00 pb**, pire **0,46 pb** (2026-09).
+**C1 passe**, et pas de justesse : la série servie par FRED/OCDE **est** la
+moyenne arithmétique des séances de C. Le point de septembre servi,
+3,4695238… %, est une moyenne de 21 valeurs à deux décimales ; C porte 22
+séances en septembre, d'où les 0,46 pb (une séance que l'OCDE n'a pas
+comptée, ou une valeur révisée depuis — non tranché, sans effet sur C1).
+
+### 7.2 M5 — C est du jour
+
+Dernière séance de C : **2026-11-16, 3,38 %**, âge **0 jour** (≤ 7). Le même
+jour, A sert 3,4695 % (septembre) : **9 pb** d'écart aujourd'hui. La valeur du
+jour a été lue vers 16:00 UTC ; qu'elle soit définitive ou provisoire à cette
+heure n'est pas établi ici. **C passe le §6.3.**
+
+### 7.3 M3c et M6 — ce que le changement de source rachète
+
+- **M3c**, prix du retard contre C, sur 6 828 séances depuis 2000 : médiane
+  **16,91 pb**, p95 **53,42 pb**, pire **141,57 pb** (2022-10-21), **31,2 %**
+  des séances au-delà de 25 pb. C'est ce que R11-1b supprime.
+- **M6**, B − C séance par séance sur 7 432 séances : **+12,80 pb** en
+  moyenne signée, 11,00 en médiane de |écart|, +7,0 pb le 2026-11-16. L'écart
+  de nature du §5.2 (+12,85 pb) est **tout entier entre B et les deux autres** :
+  le zéro-coupon de Svensson n'est pas le rendement des titres cotés.
+
+### 7.4 Ce que la mesure tranche
+
+1. **C remplace A** pour le taux sans risque des comptes en euros, dans
+   **R11-1b** : même émetteur, même maturité, même nature — A n'en est que la
+   moyenne mensuelle publiée avec ~47 jours de retard. Aucun ticket
+   `arbitrage` : la question est tranchée par la mesure.
+2. **R11-1a est absorbée par R11-1b** : servir C rend le libellé
+   `sovereign_10y_of_the_day` vrai pour l'euro. Le corriger à part sur A
+   aurait été défait par la PR suivante.
+3. Hors lot, nommé : B (la courbe de la page Macro) reste le zéro-coupon, à
+   juste titre pour une courbe ; c'est le taux d'actualisation qui change de
+   série, pas la courbe.

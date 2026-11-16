@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 16:10 UTC — pilote local : R11-0b, le taux euro servi a une source quotidienne
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:45 ; aucun ticket
+  `arbitrage` ouvert. `#283` (R3-2 LIVRÉ) en CI : cette branche part d'elle.
+- **Étape** (tour du back) : R11-0b. Série repérée par ses seuls titres
+  Bundesbank (`UMU` `R0910`, titres fédéraux cotés à 9-10 ans, quotidien),
+  protocole poussé avant lecture (`9fa91a8`).
+- **Mesuré** : la série servie (OCDE, mensuelle) **est** sa moyenne mensuelle,
+  441 mois, écart médian 0,00 pb. Elle est du jour (3,38 % le 16/11). Aucun
+  ticket : la mesure tranche. R11-1a absorbée par R11-1b. Rien dans `app/`.
+- **Suite** : une ligne front (R7-2, R8-2, R9-2), puis R11-1b.
+
 ## 2026-11-16 15:50 UTC — pilote local : R3-2 passe LIVRÉ, la CI a redémarré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:43 ; aucun ticket `arbitrage`

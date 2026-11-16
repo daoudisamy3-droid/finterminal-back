@@ -1,0 +1,184 @@
+{
+  "measured_on": "2026-11-16",
+  "protocol": "docs/phase0/taux-sans-risque-euro.md#6",
+  "protocol_commit": "9fa91a8",
+  "series_a": {
+    "id": "IRLTLT01DEM156N",
+    "observations": 845,
+    "csv_sha256": "82ffb5732399839871c66fcbf4a37acb18c50d17d53f7be54307eeefdfee30bf",
+    "first": "1956-05-01",
+    "last": "2026-09-01",
+    "last_value_percent": 3.46952380952381
+  },
+  "series_c": {
+    "flow": "BBSIS",
+    "key": "D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A",
+    "sessions": 8465,
+    "first": "1990-01-05",
+    "last": "2026-11-16",
+    "last_value_percent": 3.38
+  },
+  "m5_c_age_days": 0,
+  "m2c_same_instrument": {
+    "months": 441,
+    "first_month": "1990-01",
+    "last_month": "2026-09",
+    "mean_signed_bp": 0.0,
+    "median_abs_bp": 0.0,
+    "p95_abs_bp": 0.0,
+    "max_abs_bp": 0.46,
+    "max_abs_month": "2026-09",
+    "last_24_months": [
+      {
+        "month": "2024-10",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 23
+      },
+      {
+        "month": "2024-11",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2024-12",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 18
+      },
+      {
+        "month": "2025-01",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 22
+      },
+      {
+        "month": "2025-02",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 20
+      },
+      {
+        "month": "2025-03",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-04",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 20
+      },
+      {
+        "month": "2025-05",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-06",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-07",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 23
+      },
+      {
+        "month": "2025-08",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-09",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 22
+      },
+      {
+        "month": "2025-10",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 23
+      },
+      {
+        "month": "2025-11",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 20
+      },
+      {
+        "month": "2025-12",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 19
+      },
+      {
+        "month": "2026-01",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2026-02",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 20
+      },
+      {
+        "month": "2026-03",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 22
+      },
+      {
+        "month": "2026-04",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 20
+      },
+      {
+        "month": "2026-05",
+        "b_minus_a_bp": 0.0,
+        "b_sessions": 20
+      },
+      {
+        "month": "2026-06",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 22
+      },
+      {
+        "month": "2026-07",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 23
+      },
+      {
+        "month": "2026-08",
+        "b_minus_a_bp": -0.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2026-09",
+        "b_minus_a_bp": 0.46,
+        "b_sessions": 22
+      }
+    ],
+    "min_c_sessions_per_month": 4
+  },
+  "m3c_staleness_cost": {
+    "lag_months": 2,
+    "sessions": 6828,
+    "sessions_without_served_month": 0,
+    "first_session": "2000-01-03",
+    "last_session": "2026-11-16",
+    "median_abs_bp": 16.91,
+    "p95_abs_bp": 53.42,
+    "max_abs_bp": 141.57,
+    "max_abs_session": "2022-10-21",
+    "share_above_bp": 25.0,
+    "share_above": 0.3118
+  },
+  "m6_b_minus_c": {
+    "common_sessions": 7432,
+    "mean_signed_bp": 12.8,
+    "median_abs_bp": 11.0,
+    "last_session": "2026-11-16",
+    "last_b_minus_c_bp": 7.0
+  },
+  "verdict": {
+    "c1_median_abs_bp_max": 5.0,
+    "c1_p95_abs_bp_max": 15.0,
+    "c1_passes": true,
+    "max_age_days": 7,
+    "fresh": true,
+    "c_passes": true,
+    "decision": "c_replaces_a_in_r11_1b"
+  }
+}

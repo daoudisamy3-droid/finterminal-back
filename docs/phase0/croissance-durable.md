@@ -118,7 +118,7 @@ Ce lot n'écrit rien dans `app/`, aucune route, aucun outil.
 
 ## 5. Résultats
 
-Lu le 2026-11-16 vers 11:15 UTC, protocole poussé avant (`f014a46`). Six
+Lu le 2026-11-16 vers 11:08 UTC, protocole poussé avant (`f014a46`). Six
 réponses arrivées en fichier (RIO, EOG, RS, MPWR, KEX, ARDX), quatre EN LIGNE
 (AIXA.DE, TMDX, TTAN, 6525.T), recopiées poste par poste dans
 `croissance-durable-transcrit.json`. Rejouer :

@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 11:12 UTC — pilote local : R10-0, la croissance durable mesurée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:05 ; aucun ticket
+  `arbitrage` ouvert ; `#275` (F9a en file) CI en cours, laissée au pilote.
+  Alternance : la dernière livrée était F9a (front), donc une ligne back, R10.
+- **`#276`** (partie de la branche de `#275`) : protocole poussé avant la
+  lecture (`f014a46`), 10 titres figés par `ticker_fundamentals_long`.
+- **C1 tombe : 5 sur 10.** Aucun dividende servi sur TMDX, TTAN, KEX, ARDX
+  (aucun point, absence ≠ zéro) ni sur RS (série arrêtée en 2014 : trou de
+  chaîne qui touche aussi `/shareholder-returns`). R10-1 `BLOQUÉ`.
+- Rien dans `app/`. Suite : F9b (front), puis R11.
+
 ## 2026-11-16 11:20 UTC — pilote local : F9a passe LIVRÉ (fiche d'ordre)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:05 (premier essai refusé :

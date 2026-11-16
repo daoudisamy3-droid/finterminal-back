@@ -133,6 +133,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         RIO.L), PER, P/B, P/S, ratios d'EV, rendement et taux de distribution
         sortent `null` : la source y mêle deux devises. `currency_check` nomme
         les clés retirées et la raison ; aucune conversion.
+
+        `amounts` (source yfinance seulement) : EBITDA, flux libre, dette et
+        trésorerie dans la devise des COMPTES (`amounts.currency`) ; l'EV
+        tel que Yahoo le sert, `null` quand cotation et comptes diffèrent
+        (il additionne alors les deux devises) ; `floatShares` en nombre
+        brut d'actions, aucune part flottante ; `mostRecentQuarter` et
+        `lastFiscalYearEnd` en dates.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/ratios")
 

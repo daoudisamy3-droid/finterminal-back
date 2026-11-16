@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-16 10:20 UTC — pilote local : R8-1, le taux de l'équivalent en euro
+## 2026-11-16 10:05 UTC — pilote local : R8-1, le taux de l'équivalent en euro
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:57 ; aucun ticket
   `arbitrage` ouvert ; `#272` (F8 en file) CI en cours, laissée au pilote.

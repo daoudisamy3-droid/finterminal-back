@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 22:45 UTC — pilote local : R22-1, la route des nouveaux dépôts SEC de la watchlist
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:07 ; aucun ticket `arbitrage` ; `#303` verte mais `dirty` : `#304` partait d'elle et l'a fusionnée en squash, donc **fermée en doublon** (commentaire `[agent]`).
+- **Choix** : dernière livrée = R22-0 (back) → aucune ligne `F…` `PRÊT` → première ligne back `PRÊT`, R22-1.
+- **Livré** : `GET /portfolio/watchlist/filings` et `watchlist_filings` (96 outils, neuf compteurs dans huit fichiers + le test « outils watchlist » passé à quatre, raison écrite). Index relu sous `submissions_fresh` 15 min ; `/filings` garde 24 h.
+- **Vérifié** sur les index figés de la Phase 0 : 62 lignes, 46 d'initiés, 9 du soir, 21 à 30 jours identiques titre par titre ; panneau < 12 Ko.
+- **Reste** : payload MCP après déploiement (`shape_version` v1, six titres, `6525.T` `out_of_coverage`).
+- **Suivant** : ligne `F…` `PRÊT` s'il y en a, sinon R22-2 (affichage), passée `PRÊT`.
+
 ## 2026-11-16 22:15 UTC — pilote local : R22-0, les nouveaux dépôts SEC de la watchlist
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 21:51 ; aucun ticket `arbitrage` ; `#303` (R21-2 clos) en CI, cette branche en part.

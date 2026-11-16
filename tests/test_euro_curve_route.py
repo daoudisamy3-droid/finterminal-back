@@ -260,4 +260,4 @@ def test_the_tool_counter_moved_by_exactly_one():
     # épingle un compteur GLOBAL dans un fichier de chantier, ce que la
     # doctrine du dépôt déconseille précisément parce que chaque branche le
     # périme.
-    assert len(_tools()) == 95  # + `fund_committee_ranking` (lot 11c-3c-1c, lecture)
+    assert len(_tools()) == 96  # + `watchlist_filings` (R22-1, lecture)

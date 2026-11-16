@@ -61,7 +61,7 @@ def test_exactly_forty_tools_are_registered(tools: dict):
     les trois compteurs GLOBAUX étaient à jour, celui de ce module ne l'était
     pas — un total juste peut cacher une répartition fausse.
     """
-    assert len(tools) == 55  # + `fund_committee_ranking` (lot 11c-3c-1c, lecture)
+    assert len(tools) == 56  # + `watchlist_filings` (R22-1, lecture)
     assert "portfolio_performance" in tools
     assert "cftc_positioning" in tools
     assert "markets_sectors" in tools
@@ -93,7 +93,7 @@ def test_the_v1_scope_is_complete_at_forty_six_tools():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 95  # + `fund_committee_ranking` (lot 11c-3c-1c, lecture)
+    assert len(names) == 96  # + `watchlist_filings` (R22-1, lecture)
     # Unicite epinglee par COMPARAISON et non par un NOMBRE : ce test veut
     # l'absence de doublon, pas un total. Ecrit en dur, il se perime a chaque
     # outil ajoute et rougit pour une raison qui n'est pas la sienne — c'est

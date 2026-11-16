@@ -106,12 +106,18 @@ def test_they_are_three_and_never_fused(tools):
     trois, par la même règle : une troisième garantie — un statut de
     recoupement — ne se fond dans aucune des deux autres
     (`docs/watchlist-calendar.md` §5).
+
+    `watchlist_filings` le fait passer à QUATRE (R22-1), par la même règle :
+    sa garantie — l'heure d'acceptation SEC, relue sous 15 minutes, et la
+    famille de formulaire — ne se fond dans aucune des trois autres, et sa
+    source (l'index `submissions`) n'est celle d'aucune.
     """
     watchlist_tools = [n for n in tools if n.startswith("watchlist")]
 
     assert sorted(watchlist_tools) == [
         "watchlist",
         "watchlist_calendar",
+        "watchlist_filings",
         "watchlist_metrics",
     ]
 

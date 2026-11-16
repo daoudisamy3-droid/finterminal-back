@@ -897,6 +897,53 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get("/api/v1/portfolio/watchlist/calendar")
 
+    @server.tool()
+    async def watchlist_filings(
+        days: int | None = None, limit: int | None = None
+    ) -> dict[str, Any]:
+        """Dépôts SEC des titres suivis acceptés dans les `days` derniers jours.
+
+        Objet métier nu, sans enveloppe. LECTURE SEULE, comme ses voisins.
+
+        Source : l'index `submissions` de chaque émetteur (la SEC le publie à
+        jour en temps réel, délai typique inférieur à une seconde), relu sous
+        un cache de 15 MINUTES — `freshness.index_cache_seconds` le dit. Pas
+        le cache de 24 h de `ticker_filings`.
+
+        `accepted_at` est l'HEURE D'ACCEPTATION, en UTC, et c'est elle qui
+        fixe la fenêtre et l'ordre (plus récent d'abord). Ne pas lire
+        `filing_date` comme « arrivé ce jour-là » : un dépôt accepté le soir à
+        New York porte la date de la veille (9 lignes sur 62 mesurées).
+
+        `family` vaut `insider` (formes 3, 4, 5, 144 et leurs amendements,
+        liste dans `families`) ou `other`. C'est une FAMILLE DE FORMULAIRE,
+        pas une importance : aucun dépôt n'est qualifié, aucune alerte n'est
+        émise. Les événements qualifiés d'un titre sont dans
+        `ticker_filing_alerts`. `items` liste les rubriques d'un 8-K, `null`
+        ailleurs. `url` est la page d'index EDGAR du dépôt.
+
+        Chaque titre suivi est dans `symbols` avec son `status` : `read`,
+        `out_of_coverage` (hors SEC, structurel — rappeler ne changera rien),
+        `not_in_sec_tickers`, `source_unavailable` (la seule qui vaille une
+        nouvelle tentative). Un titre sans ligne n'est pas un titre muet :
+        lire `in_window` et `latest_accepted_at`.
+
+        `days` 30 par défaut, de 1 à 90. `limit` 200 par défaut, 500 au plus,
+        sur les lignes : `total` contre `count` et `truncated` disent la coupe.
+
+        200 avec `items: []` quand la watchlist est vide — jamais 404.
+        """
+        params: dict[str, Any] = {}
+        if days is not None:
+            params["days"] = days
+        if limit is not None:
+            params["limit"] = limit
+        return await relay_get(
+            "/api/v1/portfolio/watchlist/filings",
+            params,
+            narrow_with="un `days` ou un `limit` plus petit",
+        )
+
     # --- Macro --------------------------------------------------------------
 
     @server.tool()

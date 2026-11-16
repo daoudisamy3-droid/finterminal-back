@@ -35,10 +35,10 @@ pour la même raison — un agent ne décide pas de ce que l'utilisateur suit.
 from __future__ import annotations
 
 import logging
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -60,6 +60,7 @@ from app.services.watchlist_calendar import build_payload as build_calendar_payl
 from app.services.watchlist_calendar import empty_item as empty_calendar_item
 from app.services.watchlist_calendar import load_calendar
 from app.services.watchlist_chart import BENCHMARK_KEY, MAX_SERIES, build_chart
+from app.services import watchlist_filings as filings_service
 
 logger = logging.getLogger(__name__)
 
@@ -373,6 +374,50 @@ async def watchlist_calendar(
     )
     rows = [calendar.get(symbol) or empty_calendar_item(symbol, today) for symbol in symbols]
     return build_calendar_payload(rows, as_of=today, total=len(items))
+
+
+@router.get("/filings")
+async def watchlist_filings(
+    request: Request,
+    days: int = Query(
+        filings_service.DAYS_DEFAULT,
+        ge=filings_service.DAYS_MIN,
+        le=filings_service.DAYS_MAX,
+    ),
+    limit: int = Query(
+        filings_service.LIMIT_DEFAULT, ge=1, le=filings_service.LIMIT_MAX
+    ),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Les dépôts SEC des titres suivis acceptés dans les `days` derniers jours.
+
+    Un PANNEAU à la demande, comme `/calendar` : rien ici ne s'exécute quand
+    le tableau se charge. Source : l'index `submissions` de chaque émetteur,
+    relu sous 15 minutes (la SEC le publie à jour en moins d'une seconde) —
+    décisions et mesures dans `docs/phase0/depots-watchlist.md` §5.
+
+    Trié par `accepted_at` décroissant, l'heure d'acceptation UTC : neuf
+    dépôts sur 62 sont acceptés le soir à New York et portent la date de la
+    veille. `family` (`insider` / `other`) vient d'une liste fermée de formes,
+    pour replier les initiés (74,2 % des lignes mesurées) ; aucune n'est
+    qualifiée d'importante.
+
+    Chaque titre est NOMMÉ dans `symbols` avec son état — `6525.T` en
+    `out_of_coverage` —, jamais retiré en silence. `limit` coupe les lignes et
+    le payload le dit (`total` contre `count`, `truncated`).
+
+    **200 avec `items: []` quand la watchlist est vide**, jamais 404.
+    """
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    items = await _read_items(db)
+    kept = items[:WATCHLIST_MAX_SYMBOLS]
+    symbols = [item["symbol"] for item in kept]
+    rows, entries = await filings_service.load_filings(
+        getattr(request.app.state, "edgar", None), symbols, now=now, days=days
+    )
+    return filings_service.build_payload(
+        rows, entries, now=now, days=days, limit=limit, total_symbols=len(items)
+    )
 
 
 def _benchmark_symbol(request: Request) -> str:

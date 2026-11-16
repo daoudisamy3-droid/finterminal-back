@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 10:00 UTC — pilote local : F8 livrée (régimes macro)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:53 ; aucun ticket
+  `arbitrage` ouvert ; `#271` (R8-0) et `front#80` (F8) fusionnées à 09:43.
+- **`#270` fermée en doublon** : `#271` était tirée de sa branche, donc le
+  squash de `#271` a porté D13 sur `main` (`git diff` vide entre les deux).
+  La file nomme désormais `#271` pour D13.
+- F8 passe `LIVRÉ` (page Macro, `check:macro-regime` 101 vérifications,
+  smoke 21/21). Rien codé dans `app/`.
+- Suite : R8-1 (back, le taux de l'équivalent en euro), puis F9.
+
 ## 2026-11-16 09:45 UTC — pilote local : R8-0, l'équivalent en euro
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:26 ; `#270` (D13,

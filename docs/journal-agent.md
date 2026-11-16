@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 18:55 UTC — pilote local : R13-1a, l'étagère d'émission (#291)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:20 ; aucun ticket
+  `arbitrage` ; aucune PR back ni front ouverte.
+- **Étape** (tour du back) : R13-1, découpée. `efts.sec.gov` répond **403** au
+  poste sur la requête bornée qu'exige R13-0 §5.4.3 : le signe d'ATM (R13-1b)
+  attend sa sonde. L'étagère, lisible sur l'index (C1), part seule en `#291`.
+- **Mesuré** : la limite de trois ans d'une étagère non automatique part du
+  premier `EFFECT` du dossier (DMRC : dépôt 2023-06-23, effet 2023-07-19, second
+  avis 2026-05-21 sans effet). Gel de R13-0 rejoué ; 250 à 843 octets.
+- **Suivant** : R13-2 (front) après fusion de `#291`, puis R13-1b (sonde).
+
 ## 2026-11-16 18:20 UTC — pilote local : R9-2 passe LIVRÉ (front#88)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:08 (la branche

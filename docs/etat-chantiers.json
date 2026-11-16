@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 18:20 UTC",
-      "reveil_precedent": "2026-11-16 18:20 UTC (pilote local) — R9-2 passe LIVRÉ après la fusion de front#88",
-      "reveil_prochain": "prochain réveil : R13-1 (back, étagère et ATM de la dilution)",
+      "mis_a_jour": "2026-11-16 18:55 UTC",
+      "reveil_precedent": "2026-11-16 18:55 UTC (pilote local) — R13-1a, l'étagère d'émission dans /quality (#291)",
+      "reveil_prochain": "prochain réveil : R13-2 (front, l'étagère dans l'onglet Qualité), après fusion de #291",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 80 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 159 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 81 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 160 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -124,8 +124,9 @@
     { "ref": "R12-1", "type": "lot", "titre": "Auditeur et attestation — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "Après R12-0. Faits dei lus tels que déposés, jamais AuditorInfo." },
     { "ref": "R12-2", "type": "lot", "titre": "Auditeur et attestation — l'affichage dans l'onglet Qualité", "etat": "BLOQUÉ", "pr": "—", "note": "Après R12-1. Front : fixture produite par la vraie route." },
     { "ref": "R13-0", "type": "lot", "titre": "Dilution à venir — Phase 0 : étagère et ATM sans lire un document", "etat": "LIVRÉ", "pr": "#289", "note": "C1 passe (étagère lisible sur l'index, 10/10), C2 passe (témoins RIOT et MSTR trouvés), C3 tombe (MSTR coupé à 100 : 9 suppléments sur 31). La règle « seul un 424B » manque l'ATM d'ARDX logé dans sa S-3ASR. docs/phase0/dilution.md." },
-    { "ref": "R13-1", "type": "lot", "titre": "Dilution à venir — le bloc dans /quality", "etat": "PRÊT", "pr": "—", "note": "Étagère depuis l'index ; règle ATM (424B5 ou enregistrement) à tester sur le gel de R13-0 ; mesurer d'abord une requête bornée qui rende les 31 424B5 de MSTR." },
-    { "ref": "R13-2", "type": "lot", "titre": "Dilution à venir — l'affichage dans l'onglet Qualité", "etat": "BLOQUÉ", "pr": "—", "note": "Après R13-1. Front : fixture produite par la vraie route." },
+    { "ref": "R13-1a", "type": "lot", "titre": "Dilution à venir — l'étagère dans /quality", "etat": "LIVRÉ", "pr": "#291", "note": "shelf_registration à côté de data : étagères dont la limite de trois ans (Rule 415(a)(5)) n'est pas passée, lues sur l'index. Effet au dépôt si automatique, sinon premier EFFECT du dossier (mesuré sur DMRC). Capacité d'émettre, jamais dilution. Payload MCP à vérifier après déploiement." },
+    { "ref": "R13-1b", "type": "lot", "titre": "Dilution à venir — le signe d'ATM au plein texte", "etat": "PRÊT", "pr": "—", "note": "D'abord la sonde --fetch : efts.sec.gov refuse le poste (403). Mesurer une requête bornée ou paginée qui rende les 31 424B5 de MSTR, tester la règle 424B5 ou enregistrement sur le gel de R13-0." },
+    { "ref": "R13-2", "type": "lot", "titre": "Dilution à venir — l'affichage dans l'onglet Qualité", "etat": "PRÊT", "pr": "—", "note": "Front, l'étagère seule (#291) ; l'ATM après R13-1b. Fixture produite par la vraie route." },
     { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : yfinance." },
     { "ref": "R16", "type": "lot", "titre": "Accumulation d’un bloc 13D/G (comparaison au dépôt précédent)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : edgartools." },
@@ -195,6 +196,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 18:55 UTC", "etape": "Pilote local : R13-1a, l'étagère d'émission dans /quality (#291)", "resultat": "R13-1 découpée : efts.sec.gov répond 403 au poste sur la requête bornée exigée par R13-0, donc le signe d'ATM (R13-1b) attend sa sonde. L'étagère part seule : limite de trois ans datée sur l'index (effet au dépôt si automatique, premier EFFECT du dossier sinon, mesuré sur DMRC). Gel de R13-0 rejoué, 250 à 843 octets, 41 tests.", "suite": "R13-2 (front) après fusion de #291 ; puis R13-1b (sonde)." },
     { "date": "2026-11-16 18:20 UTC", "etape": "Pilote local : R9-2 passe LIVRÉ (front#88)", "resultat": "front#88 (bloc Montants des comptes, onglet Valorisation) a fusionné à 17:59 UTC, aucune PR ouverte, aucun ticket. Aucun code : la file suit. Reste ouvert, hors lot : les cases du haut restent « — » sur une cotation à deux devises (D13).", "suite": "R13-1 (back) au prochain tour ; le front n'a plus de ligne PRÊT." },
     { "date": "2026-11-16 18:05 UTC", "etape": "Pilote local : R13-0, Phase 0 de la dilution à venir (#289)", "resultat": "Protocole poussé avant lecture (f7e97cd), index et plein texte lus par le MCP. L'étagère se lit sur l'index (C1) ; les témoins RIOT et MSTR sont trouvés au plein texte (C2) ; la recherche coupe MSTR à 100 résultats (C3 tombe). Trouvé : l'ATM d'ARDX est logé dans sa S-3ASR, sans 424B ; une étagère n'est pas une dilution (EOG).", "suite": "R9-2 passe LIVRÉ après fusion de front#88 ; puis R13-1." },
     { "date": "2026-11-16 17:28 UTC", "etape": "Pilote local : R12-0, Phase 0 de l'auditeur (#288)", "resultat": "Protocole poussé avant lecture (f24b5b9). En relisant edgartools : AuditorInfo sert « pas d'attestation » quand le fait n'est pas déposé, 0 pour un identifiant absent, et ne garde que le premier auditeur. Sonde à faits bruts livrée, 12 tests (dont un contre le vrai code d'edgartools). La SEC répond 403 sans contact : R12-0 BLOQUÉ avec sa commande.", "suite": "R9-2 côté front ; R12-1 après la lecture SEC sur le poste de Daoudi." },

@@ -728,6 +728,10 @@ class _Edgar:
             raise self.submissions
         return self.submissions
 
+    async def get_submissions_resolved(self, symbol):
+        # R13-1a : la route lit aussi l'index résolu pour `shelf_registration`
+        return await self.get_submissions(symbol), {"merged": False}
+
 
 class _Yf:
     def __init__(self, symbol="AAPL", fail=False):
@@ -857,6 +861,9 @@ def test_route_serves_the_edgar_envelope():
     body = r.json()
     assert (body["source"], body["family"], body["symbol"]) == ("edgar", "quality", "AAPL")
     assert [y["fiscal_year"] for y in body["data"]["years"]] == [2025, 2024, 2023]
+    # index sans aucun dépôt : liste vide servie, jamais une raison d'absence
+    assert body["shelf_registration"]["registrations"] == []
+    assert body["shelf_registration_unavailable_reason"] is None
 
 
 def test_route_serves_a_non_us_listing_from_yfinance_without_touching_edgar():

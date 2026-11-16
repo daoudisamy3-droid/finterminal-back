@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 00:10 UTC — pilote local : R23-2, l'onglet Volatilité de Marchés (front)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:47 ; aucun ticket `arbitrage`, aucune PR back ouverte ; `front#92` (R22-2) déjà fusionnée à 23:08.
+- **Vérifié au MCP** : R23-1 — `markets_volatility` rend `source: cboe`, les trois blocs `ok` (9 mensuelles séance du 16/11, 7 indices, 251 points de SKEW) : **Cboe répond depuis Railway**, la crainte du journal précédent tombe. R22-1 — `watchlist_filings` v1, 23 dépôts, six titres, `6525.T` hors couverture.
+- **Choix** : dernière livrée = R23-1 (back) → première ligne `F…` prête, R23-2.
+- **Livré** : `front#93` — sous-onglet « Volatilité » : courbe (axe en jours réels) + tableau, sept indices avec heure de New York telle qu'écrite et UTC, un an de SKEW. Un bloc muet ne retire pas les autres ; `settlement_pending` à trois états ; aucune pente qualifiée. Fixture produite par la vraie route (7 cas dont 5 dérivés).
+- **Vérifié** : build, 44 `check:*` un par un (code de sortie), `check:markets-volatility` 50 vérifications, smoke 21/21. Pas de capture : le smoke n'a pas de back.
+- **Reste** : l'onglet est un état local, donc la capture de `/markets` après fusion montrera Indices, pas Volatilité.
+- **Suivant** : clore R23-2 dans la file une fois `front#93` fusionnée, puis R24.
+
 ## 2026-11-16 23:35 UTC — créneau de minuit : `#306` fusionnée, puis R23-1, la route des futures VIX, du SKEW et des indices Cboe
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré par le pilote à 23:00), posé à 23:02 ; aucun ticket `arbitrage` ; `#306` (R23-0) en CI à l'entrée.

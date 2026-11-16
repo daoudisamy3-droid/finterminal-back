@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 21:30 UTC",
-      "reveil_precedent": "2026-11-16 21:30 UTC (pilote local) — R21-1, l'état de séance dans watchlist_metrics (PR #302)",
-      "reveil_prochain": "prochain réveil : R21-2 si R21-1 est déployée, sinon une ligne PRÊT (R22)",
+      "mis_a_jour": "2026-11-16 22:00 UTC",
+      "reveil_precedent": "2026-11-16 22:00 UTC (pilote local) — R21-2 clos côté file : front#91 déjà fusionné",
+      "reveil_prochain": "prochain réveil : première ligne PRÊT du back (R22)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 90 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 91 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 167 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -141,7 +141,7 @@
     { "ref": "R20", "type": "lot", "titre": "Change officiel H.10 en repli du spot yfinance", "etat": "BLOQUÉ", "pr": "—", "note": "Portefeuille › Portefeuille. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R21-0", "type": "lot", "titre": "Prochains résultats, BPA forward et état de séance — Phase 0", "etat": "LIVRÉ", "pr": "#301", "note": "La date du relevé de cotation est la dernière publication (8 titres sur 9) : refusée. epsForward = consensus +1y déjà servi (8/10) : hors lot. marketState 16/16, même .info : retenu. docs/phase0/cotation-watchlist.md" },
     { "ref": "R21-1", "type": "lot", "titre": "État de séance dans la watchlist — market_state dans watchlist_metrics", "etat": "LIVRÉ", "pr": "#302", "note": "market_state brut et market_state_at (ISO UTC) dans chaque ligne de watchlist_metrics, même relevé caché 60 s, aucun appel de plus ; absence nommée ; aucune traduction ouvert/fermé ; shape_version v2, +149 o par ligne. Payload MCP à vérifier après déploiement." },
-    { "ref": "R21-2", "type": "lot", "titre": "État de séance dans la watchlist — l'affichage", "etat": "BLOQUÉ", "pr": "—", "note": "Après R21-1. Front : fixture de la vraie route, valeur brute et heure." },
+    { "ref": "R21-2", "type": "lot", "titre": "État de séance dans la watchlist — l'affichage", "etat": "LIVRÉ", "pr": "front#91", "note": "Colonne État de séance de la Watchlist : valeur brute et heure UTC, sans traduction ni couleur. R21-1 vérifié au MCP (v2, 6 lignes sur 6). check:watchlist-session 36 vérifications." },
     { "ref": "R22", "type": "lot", "titre": "Alertes de nouveaux dépôts SEC", "etat": "PRÊT", "pr": "—", "note": "P2 · Portefeuille › Watchlist. Source : SEC flux Atom / RSS XBRL." },
     { "ref": "R23", "type": "lot", "titre": "Structure par terme des futures VIX, SKEW, instantané des indices", "etat": "PRÊT", "pr": "—", "note": "P2 · Marchés › Volatilité. Source : Cboe (JSON du CDN)." },
     { "ref": "R24", "type": "lot", "titre": "Estimation du PIB en temps réel", "etat": "PRÊT", "pr": "—", "note": "P2 · Macro › Cycle & récession. Source : FRED GDPNOW." },
@@ -205,6 +205,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 22:00 UTC", "etape": "Pilote local : R21-2, clos côté file", "resultat": "front#91 (colonne État de séance de la Watchlist) était fusionné à 21:43 UTC ; la ligne restait BLOQUÉE. R21-1 vérifié au MCP : v2, market_state sur 6 lignes sur 6.", "suite": "R22 (back)." },
     { "date": "2026-11-16 21:30 UTC", "etape": "Pilote local : R21-1, l'état de séance dans watchlist_metrics", "resultat": "market_state brut et market_state_at (ISO UTC) servis dans chaque ligne, lus dans le relevé de cotation déjà caché 60 s (aucun appel de plus), absence nommée, aucune traduction ouvert/fermé. shape_version v2, +149 o par ligne (3,7 Ko à 25 titres). Fixtures de six titres complétées à la source.", "suite": "R21-2 (front) attend une PR back fusionnée et déployée ; sinon prochaine ligne PRÊT." },
     { "date": "2026-11-16 21:10 UTC", "etape": "Pilote local : R21-0, ce que le relevé de cotation Yahoo ajoute à la watchlist", "resultat": "Sur 16 titres : la date de résultats du relevé est la dernière publication (8 sur 9), le BPA prévisionnel est le consensus +1y déjà servi (8 sur 10), seul l'état de séance est retenu (16 sur 16, aucun appel de plus). R18 et R19 BLOQUÉ (la SEC refuse le poste). #300 contient désormais #299.", "suite": "R21-1 : market_state dans watchlist_metrics." },
     { "date": "2026-11-16 21:10 UTC", "etape": "Pilote local : R17, la profondeur de l'historique des surprises", "resultat": "get_earnings_dates demande 40 trimestres au lieu de 12 : EOG 25 -> 50 lignes (depuis 2014-11), NVO, AIXA.DE, AAPL idem, CRWD 31, RIO reste à 12 (limite de Yahoo). earnings_history écarté (4 lignes, déjà contenu).", "suite": "Vérifier le payload MCP après déploiement ; prochaine ligne back : R18." },

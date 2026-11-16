@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 22:00 UTC — pilote local : R21-2, clos côté file
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:50 ; aucun ticket `arbitrage` ni PR back ouverte.
+- **Constat** : `front#91` (colonne « État de séance » de la Watchlist) était déjà fusionné à 21:43 UTC ; la ligne R21-2 restait `BLOQUÉ`.
+- **Vérifié** : `watchlist_metrics` au MCP après déploiement de `#302` : `shape_version` v2, `market_state` sur 6 lignes sur 6 (`POST` à 21:00 UTC pour RS, MPWR, KEX, ARDX, TTAN ; `PREPRE` à 06:30 UTC pour 6525.T).
+- **Livré** : file et état passent à `LIVRÉ`, rien à recoder.
+- **Suivant** : R22 (back).
+
 ## 2026-11-16 21:30 UTC — pilote local : R21-1, l'état de séance dans `watchlist_metrics`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`, posé à 21:09 avec le parent `4b69f27`) ; aucun ticket `arbitrage` ; `#300` et `#301` en CI à l'entrée. Aucune ligne `F…` `PRÊT` : étape back, R21-1 (la dernière livrée, R21-0, est back, mais la file front est vide d'étapes prêtes).

@@ -622,8 +622,9 @@ def register(server: FastMCP) -> None:
         aux clôtures de l'`as_of` du bloc risque : la même valorisation que les
         σ, jamais un mélange avec les prix de marché de `portfolio_summary`.
         Lire `min_amount` : le montant en dessous duquel la cible n'est pas
-        exprimable (mesuré à 742 € sur le portefeuille réel, contre 87 € au plus
-        gros ordre jamais passé), et `zero_share_lines`, les lignes qui
+        exprimable (mesuré à 742 USD sur le portefeuille réel — `base_currency` le
+        dit, aucun champ du panier ne porte de suffixe de devise — contre
+        87 € au plus gros ordre jamais passé), et `zero_share_lines`, les lignes qui
         recevraient zéro action. Un panier qui laisse une ligne à zéro ne réalise
         pas la cible.
 

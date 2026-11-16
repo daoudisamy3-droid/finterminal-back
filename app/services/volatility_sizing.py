@@ -58,10 +58,13 @@ from typing import Any, Mapping
 
 #: Les plafonds de la cellule du lot. Ils ne sont pas réglables : les relever
 #: serait un arbitrage de fond, qui n'est pas du ressort de ce module.
-#: v1 — la forme de `/portfolio/sizing`. Version DOCUMENTAIRE : ce payload
+#: v2 — la forme de `/portfolio/sizing`. v1 nommait en `_eur` des montants en
+#: dollars (`price_eur` d'EOG = 158,32, son cours en USD, dette D15) : les
+#: champs du panier n'ont plus de suffixe de devise, `base_currency` la porte.
+#: Version DOCUMENTAIRE : ce payload
 #: n'est pas caché, la constante n'entre dans aucune clé, et on la bumpe pour
 #: dater un changement de contrat (même convention que `SUMMARY_SHAPE_VERSION`).
-SIZING_SHAPE_VERSION = "v1"
+SIZING_SHAPE_VERSION = "v2"
 
 LINE_CAP = 0.20
 SECTOR_CAP = 0.40
@@ -234,17 +237,17 @@ def whole_shares(
             {
                 "line": name,
                 "target_weight": round(target, 8),
-                "target_amount_eur": round(wanted, 2),
-                "price_eur": round(float(price), 4),
+                "target_amount": round(wanted, 2),
+                "price": round(float(price), 4),
                 "shares": shares,
-                "spent_eur": round(spent, 2),
+                "spent": round(spent, 2),
                 "weight_after": None,
             }
         )
     for row in lines:
-        if row.get("spent_eur") is not None:
+        if row.get("spent") is not None:
             row["weight_after"] = (
-                round(row["spent_eur"] / invested, 8) if invested > 0 else None
+                round(row["spent"] / invested, 8) if invested > 0 else None
             )
     drifts = [
         abs(r["weight_after"] - r["target_weight"])
@@ -252,14 +255,14 @@ def whole_shares(
         if r.get("weight_after") is not None
     ]
     return {
-        "amount_eur": amount,
-        "invested_eur": round(invested, 2),
-        "uninvested_eur": round(amount - invested, 2),
+        "amount": amount,
+        "invested": round(invested, 2),
+        "uninvested": round(amount - invested, 2),
         "zero_share_lines": [r["line"] for r in lines if r.get("shares") == 0],
         "max_weight_drift": round(max(drifts), 8) if drifts else None,
         # Le pendant de `break_even_amount_eur` de la fiche d'ordre : dire à
         # partir de combien la cible devient exprimable.
-        "min_amount_eur": round(max(floors.values()), 2) if floors else None,
-        "min_amount_per_line_eur": {k: round(v, 2) for k, v in floors.items()},
+        "min_amount": round(max(floors.values()), 2) if floors else None,
+        "min_amount_per_line": {k: round(v, 2) for k, v in floors.items()},
         "lines": lines,
     }

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 12:45 UTC",
-      "reveil_precedent": "2026-11-16 12:45 UTC (pilote local) — F21 LIVRÉ (front#83) en #279, sonde de D14 en #280 (lecture SEC à lancer sur le poste)",
-      "reveil_prochain": "prochain réveil : F10 LIVRÉ après la fusion de front#84, puis R11 ; R7-2, R8-2 et R9-2 au tour du front",
+      "mis_a_jour": "2026-11-16 12:40 UTC",
+      "reveil_precedent": "2026-11-16 12:40 UTC (pilote local) — F10 LIVRÉ (front#84) ; #279 et #280 en attente de fusion",
+      "reveil_prochain": "prochain réveil : R11 (taux sans risque euro, à prendre en Opus), puis R7-2, R8-2 et R9-2 au tour du front",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 71 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 72 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 153 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -86,7 +86,7 @@
     { "ref": "F8", "type": "lot", "titre": "Front — afficher les régimes macro (stress, inflation-liquidité)", "etat": "LIVRÉ", "pr": "front#80", "note": "Page Macro, deux sections sous « Stress financier » : probabilité du régime agité (seuil, date du calcul et de la dernière semaine côte à côte ; no_rows nommé tant que cron-regime n'a pas tourné) et positions de dix séries d'inflation et de liquidité (percentile, base, aucun seuil). Fixtures des vraies routes. check:macro-regime 101 vérifications." },
     { "ref": "F9a", "type": "lot", "titre": "Front — afficher la fiche d'ordre", "etat": "LIVRÉ", "pr": "front#81", "note": "Sous-onglet « Fiche d'ordre » de Portefeuille, sur /portfolio/order-ticket : limit_exceeded true ou null jamais false, trois montants d'équilibre côte à côte, frais observé à quatre décimales, un null du barème jamais zéro, le 422 d'une place refusée est une réponse. Fixtures de la vraie route. check:order-ticket 91 vérifications." },
     { "ref": "F9b", "type": "lot", "titre": "Front — afficher le dimensionnement selon la volatilité", "etat": "LIVRÉ", "pr": "front#82", "note": "Cinquième sous-onglet « Taille selon la volatilité » de Portefeuille, sur /portfolio/sizing (v1) : plafonds (binding, passes) lus avant les poids, ligne sans σ jamais à 0 %, sans montant pas de panier, portefeuille vide = une valeur. Devise du panier lue dans base_currency, jamais dans le suffixe _eur des champs (dette D15). Fixture de la vraie route sur titres publics. check:sizing 81 vérifications, 34 check:* à 0, smoke 21/21." },
-    { "ref": "F10", "type": "lot", "titre": "Front — afficher la courbe des taux euro", "etat": "PRÊT", "pr": "—", "note": "Livrée au back par #174, déjà une feuille de l'arborescence (Macro). Le modèle Svensson reste NOMMÉ à l'écran (method.quoted_points: false)." },
+    { "ref": "F10", "type": "lot", "titre": "Front — afficher la courbe des taux euro", "etat": "LIVRÉ", "pr": "front#84", "note": "Fusionnée le 2026-11-16 à 12:24 UTC. Section « Courbe des taux zone euro » de la page Macro, sur /macro/eu/curve : modèle nommé avant les chiffres (courbe ajustée, pas des points cotés), deux variantes AAA et toutes notations côte à côte sans défaut, Bund 10 ans à part. Au 13/11 : 3,41 % contre 4,00 % au 10 ans. check:macro-eu-curve 82 vérifications, 35 check:* à 0, smoke 21/21." },
     { "ref": "F11", "type": "lot", "titre": "Back — route « séances des places » (ouvert, fermé, prochaine ouverture)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Préalable des horloges (F13). Feuille existante : « État des séances par région ». Candidat exchange_calendars, à passer au crible Gitingest + GitDiagram + licence avant toute adoption." },
     { "ref": "F12", "type": "lot", "titre": "Back — route des performances sectorielles (11 ETF SPDR : jour, semaine, mois, 1 an)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Préalable de la carte des secteurs (F14). Les ETF suivent GICS, les poids servis la taxonomie Yahoo : le rapprochement se mesure avant de colorer quoi que ce soit." },
     { "ref": "F13", "type": "lot", "titre": "Front — horloges des places", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Après F11." },

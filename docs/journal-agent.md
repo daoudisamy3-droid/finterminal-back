@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 12:40 UTC — pilote local : F10 passe LIVRÉ (courbe des taux euro)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:28 ; aucun ticket
+  `arbitrage` ouvert ; `#279` verte, `#280` (D14) CI en cours : laissées au pilote.
+- **`front#84`** fusionnée à 12:24 UTC : F10 `LIVRÉ`, la page Macro porte la courbe
+  des taux euro (3,41 % AAA contre 4,00 % au 10 ans le 13/11).
+- Rien dans `app/`. Suite : R11 (taux sans risque euro), Phase 0 et plusieurs
+  modules, à prendre en Opus ; puis R7-2, R8-2, R9-2 au tour du front.
+
 ## 2026-11-16 12:45 UTC — pilote local : F21 passe LIVRÉ, sonde de la dette D14
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:16 ; aucun ticket

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 16:15 UTC — pilote local : R7-2 passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:12 ; aucun ticket
+  `arbitrage` ouvert ; aucune PR ouverte (back ni front).
+- **Constat** : R7-1 servi en production (`ticker_profile("TTAN")` →
+  `fiscal_year_end` `0131`, relu au MCP) ; `front#86` (R7-2, bloc « Identité
+  déclarée à la SEC ») a fusionné à 16:07 UTC.
+- **Étape** : la ligne R7-2 passe `LIVRÉ` (`front#86`). Aucun code, rien dans `app/`.
+- **Suite** : R11-1b au tour du back, puis R8-2 ou R9-2 côté front.
+
 ## 2026-11-16 16:10 UTC — pilote local : R11-0b, le taux euro servi a une source quotidienne
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:45 ; aucun ticket

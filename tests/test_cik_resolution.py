@@ -587,5 +587,8 @@ async def _with_core(builder, core):
 
 def test_the_cache_version_was_bumped_for_this_change():
     """Le payload change de FORME (`cik_source`) et de CONTENU (`XOM` passait
-    d'un 404 à vingt exercices). Sans bump, sept jours d'ancien refus."""
-    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v8"
+    d'un 404 à vingt exercices). Sans bump, sept jours d'ancien refus.
+
+    Passée à v9 par la dette D12 (BPA en cents retiré, `bpa-echelle.md`) : un
+    bump plus récent contient celui-ci, la garde tient toujours."""
+    assert EDGARService._FUNDAMENTALS_LONG_CACHE_VERSION == "v9"

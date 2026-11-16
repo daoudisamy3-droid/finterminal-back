@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 08:00 UTC — pilote local : F6c livrée, R8 relu, dette D12
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:29 ; aucune PR ni
+  ticket `arbitrage` ouvert.
+- `front#78` (comité noté de la page Fonds) a fusionné à 07:24 : F6c passe
+  `LIVRÉ` (`#265`), la ligne F6 est close. Lots 61/146.
+- **R8 relu sur le payload MCP** : le 20-F annuel est déjà servi (RIO, 11
+  exercices `ifrs-full`) ; le 6-K rejoint R45 ; la conversion contredit
+  « rien n'est jamais converti » → arbitrage `#266`, option A par défaut.
+- **Trouvé en relisant : D12.** BPA de RIO 2015-2017 servi à 100 fois sa
+  valeur (486,919 « $ » pour 4,87 $), déposé en cents par Rio. Retiré et
+  nommé, jamais divisé (`#267`, cache v9). 4 583 tests passent.
+- Suite : une ligne front par l'alternance (R3-2, R7-2 ou F7).
+
 ## 2026-11-16 03:35 UTC — pilote local : F20 passe LIVRÉ (front#77)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:25 ; aucune PR ni

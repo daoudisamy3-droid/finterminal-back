@@ -423,7 +423,14 @@ class EDGARService:
     # déjà chaud aurait servi pendant 7 jours un payload sans provenance — un
     # chiffre qui ne dit pas de quelle entité il vient. Règle et mesures :
     # `app/services/cik_resolution.py` et `docs/cik-entite-vide.md`.
-    _FUNDAMENTALS_LONG_CACHE_VERSION = "v8"
+    #
+    # v9 : dette D12. Un BPA déposé en CENTS sous l'unité `USD/shares` sort de
+    # la série et est nommé dans `coverage.per_share_scale_check` (RIO
+    # 2015-2017 servis à 486,919 « $ » pour 4,87 $). Le contenu change pour
+    # RIO, la forme pour tous (un bloc de couverture de plus). Sans bump, un
+    # titre déjà chaud aurait servi les cents pendant 7 jours.
+    # `docs/phase0/bpa-echelle.md`.
+    _FUNDAMENTALS_LONG_CACHE_VERSION = "v9"
 
     async def get_fundamentals_long(self, symbol: str) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, ~20 ans, depuis les companyfacts.

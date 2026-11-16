@@ -914,6 +914,65 @@ def build_concept(
     return ordered, skipped
 
 
+# Rapport BPA servi / (résultat net / actions diluées) qui signe un BPA déposé
+# en CENTS sous une unité en dollars. Mesuré sur 14 companyfacts figés
+# (`docs/phase0/bpa-echelle.md`) : 74 exercices sains de 0,20 à 1,02, et RIO
+# 2015-2017 de 100,00 à 100,08 — rien entre les deux. Le facteur 5 de TM 2020
+# (fractionnement 1:5 de 2021) est un autre défaut et reste hors de la bande.
+PER_SHARE_SCALE_BAND = (95.0, 105.0)
+
+
+def _check_per_share_scale(concepts: dict[str, Any]) -> dict[str, Any]:
+    """Retire de `eps_diluted` les exercices déposés à 100 fois leur valeur.
+
+    Le point est RETIRÉ et nommé, jamais divisé : aucun dépôt ne porte la
+    bonne valeur (RIO n'a redéposé en dollars que 2018), et une valeur
+    reconstruite ressemblerait trait pour trait à une valeur déposée. Le BPA
+    implicite est servi à côté comme preuve. Un exercice sans résultat net ou
+    sans actions diluées n'est pas contrôlé : il reste servi et son année est
+    listée dans `unchecked_years`.
+    """
+    def by_year(name: str) -> dict[int, dict[str, Any]]:
+        return {row["year"]: row for row in concepts[name]["series"]}
+
+    eps = concepts["eps_diluted"]
+    net_income = by_year("net_income")
+    shares = by_year("shares_outstanding_diluted")
+    low, high = PER_SHARE_SCALE_BAND
+    kept: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    unchecked: list[int] = []
+    for row in eps["series"]:
+        year = row["year"]
+        ni = net_income.get(year)
+        sh = shares.get(year)
+        implied = ni["value"] / sh["value"] if ni and sh and sh["value"] else None
+        if not implied:
+            unchecked.append(year)
+            kept.append(row)
+            continue
+        ratio = row["value"] / implied
+        if low <= ratio <= high:
+            rejected.append({
+                "concept": "eps_diluted",
+                "year": year,
+                "value_filed": row["value"],
+                "implied": round(implied, 6),
+                "ratio": round(ratio, 4),
+                "form": row["form"],
+                "filed": row["filed"],
+            })
+        else:
+            kept.append(row)
+    eps["series"] = kept
+    return {
+        "rule": "eps_over_net_income_per_diluted_share",
+        "rejected_band": list(PER_SHARE_SCALE_BAND),
+        "rejected": rejected,
+        "unchecked_years": sorted(unchecked, reverse=True),
+    }
+
+
 def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
     """Corps de la réponse `/fundamentals/long`, depuis un payload companyfacts.
 
@@ -937,6 +996,11 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "period_type": concept.period_type,
             "series": series,
         }
+    # Avant le décompte : un BPA retiré ne doit compter ni dans les années
+    # couvertes ni dans `concepts_with_data`.
+    scale_check = _check_per_share_scale(concepts)
+    for name, block in concepts.items():
+        series = block["series"]
         if series:
             years.extend(row["year"] for row in series)
             used.update(row["taxonomy"] for row in series)
@@ -960,5 +1024,6 @@ def extract_fundamentals(facts: dict[str, Any] | None) -> dict[str, Any]:
             "unit_mismatched": skipped_total.unit,
             "currency_mismatched": skipped_total.currency,
             "other_currencies": sorted(skipped_total.currencies or ()),
+            "per_share_scale_check": scale_check,
         },
     }

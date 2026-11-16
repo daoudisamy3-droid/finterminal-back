@@ -103,4 +103,106 @@ transcrits dans le même gel sous `mcp`.
 
 ## 5. Résultats
 
-*(rempli après la lecture)*
+Lu le 2026-11-16 à 21:15 UTC (`read_at` du gel) par
+`python -m scripts.measure_cotation_watchlist --fetch`, Yahoo a répondu sur
+16 titres sur 16. MCP transcrit vers 21:20 UTC. Gel :
+`docs/phase0/cotation-watchlist-brut.json` ; tables :
+`docs/phase0/cotation-watchlist.json`.
+
+### 5.1 T1 — présence (panel A, sur 10)
+
+Toutes les clés du §2 sont servies non nulles sur **9 ou 10 titres sur 10**
+(B : 6 sur 6). Absents : `earningsTimestamp` de RIO (seule la fourchette
+Start/End est servie), `epsCurrentYear` et `priceEpsCurrentYear` de 6525.T.
+**C1 passe pour chaque clé — et ne suffit pas**, comme T2 et T4 le montrent.
+
+### 5.2 T2 — la « prochaine » date de résultats n'est pas la prochaine
+
+| titre | `earningsTimestamp` | Start = End | jours au 16/11 | drapeau | dates de `watchlist_calendar` |
+|---|---|---|---|---|---|
+| RIO | — | 2026-07-28 | — | false | (hors watchlist) |
+| AIXA.DE | 2026-10-29 | 2026-10-29 | −18 | false | (hors watchlist) |
+| EOG | 2026-11-05 | 2026-11-05 | −11 | false | (hors watchlist) |
+| TMDX | 2026-11-05 | 2026-11-05 | −11 | false | (hors watchlist) |
+| TTAN | 2026-12-03 | 2026-12-03 | +17 | false | 2026-12-03 `confirmed` |
+| RS | 2026-10-21 | 2026-10-21 | −26 | false | 2027-02-16 / 2027-02-17 `estimated` |
+| MPWR | 2026-10-29 | 2026-10-29 | −18 | false | 2027-02-03 / 2027-02-04 `estimated` |
+| KEX | 2026-10-28 | **2027-01-28** | −19 | **true** | 2027-01-27 / 2027-01-28 `estimated` |
+| ARDX | 2026-11-03 | 2026-11-03 | −13 | false | 2027-02-18 `single_source` |
+| 6525.T | 2026-11-09 | 2026-11-09 | −7 | false | 2027-02-12 `single_source` |
+
+**`earningsTimestamp` porte la DERNIÈRE publication, déjà passée, sur 8 titres
+sur 9** qui le servent ; seule celle de TTAN est à venir, et elle est égale aux
+deux routes du calendrier. La fourchette Start/End ne bascule vers la suivante
+que chez KEX (2027-01-28, égale à la route `earnings-surprises`). Le panel B,
+lu à 1 à 28 jours de sa publication, a ses six dates à venir.
+
+**La date du relevé de cotation est refusée** : servie sous « prochains
+résultats », elle afficherait une date passée pour 8 titres sur 10.
+`watchlist_calendar` reste la seule source de la prochaine date ; il la lit
+déjà dans `get_earnings_dates` (yfinance), qui avait les dates de 2027 que le
+relevé de cotation n'a pas.
+
+### 5.3 T3 — le drapeau `isEarningsDateEstimate`
+
+(a) booléen sur **10 sur 10** ; (b) `false` sur **6 témoins sur 6** ;
+(c) **non fait** : aucun communiqué d'émetteur n'a été lu pour les témoins.
+Les deux premières conditions de C2 passent. **Mais T2 change ce que le drapeau
+veut dire** : il qualifie la date que porte le relevé, et sur le panel A ce
+`false` porte 9 fois sur 10 sur une date PASSÉE — une publication qui a eu
+lieu, pas une date annoncée. Il ne dit quelque chose de la prochaine date que
+sur 2 titres sur 10 (TTAN `false`, KEX `true`).
+
+Ce qui n'était pas écrit au §4 et que la mesure impose, dit comme tel : **le
+drapeau ne peut qualifier qu'une date à venir ET égale à une date du
+calendrier**. Aujourd'hui, une seule ligne du panel A (TTAN). Il n'entre donc
+pas dans la ligne de la watchlist ; s'il entre un jour, ce sera dans
+`watchlist_calendar`, à côté de la date qu'il qualifie, et après la condition
+(c). La phrase du dépôt « aucune source ne porte de drapeau » est donc
+inexacte à la lettre (Yahoo en porte un) et juste en pratique (il porte sur la
+dernière publication jusqu'à ce que Yahoo bascule).
+
+### 5.4 T4 — le BPA prévisionnel n'est pas une donnée nouvelle
+
+`epsForward` = `forwardEps` sur 16 titres sur 16 (écart 0). Comparé à la
+moyenne de l'exercice SUIVANT (`+1y`) de `ticker_analyst_estimates` (source
+yfinance pour les dix) : **égal sur 7 titres** (écart 0), **EOG 0,77 %**
+(16,93 contre 16,81 — deux lectures à quelques minutes, le consensus du MCP est
+caché), **TTAN 1,02 %**, et **6525.T 52 % : 191,26 contre 399,35 (`+1y`) et
+255,45 (`0y`)** — ni l'un ni l'autre, et le relevé ne dit pas d'exercice.
+Contre l'exercice EN COURS : 0 sur 10.
+
+**C3 passe tout juste (8 sur 10 à 1 % près)**, et ce que T4 établit est
+ailleurs : `epsForward` **est le consensus `+1y` déjà servi** par
+`ticker_analyst_estimates`, sans sa date de fin d'exercice ni son nombre
+d'analystes. Le recopier dans la watchlist serait un déplacement, et sur un
+titre (6525.T) un chiffre dont on ne sait pas l'exercice. Le servir avec son
+exercice exige la route des estimations, donc un appel de plus par titre :
+**C4 tombe pour ce champ**, qui repasserait en Phase 0 de coût. Il n'entre pas
+dans R21-1.
+
+### 5.5 T5 — l'état de séance
+
+`marketState` servi sur **16 titres sur 16** ; lu à 21:15 UTC : `POST` (14,
+places US), `POSTPOST` (AIXA.DE, XETR), `PREPRE` (6525.T, Tokyo).
+`regularMarketTime` servi sur 16 sur 16. **C5 passe**, et C4 aussi : la clé
+est dans le `.info` que `watchlist_metrics` lit déjà.
+
+### 5.6 Conclusion
+
+| élément de la feuille | décision | raison mesurée |
+|---|---|---|
+| prochains résultats | **refusé** depuis le relevé de cotation | date passée sur 8 titres sur 10 ; `watchlist_calendar` sert déjà la bonne |
+| drapeau « date estimée » | **hors de R21-1** | ne qualifie la prochaine date que sur 2 titres sur 10 ; condition (c) non faite |
+| BPA prévisionnel | **hors de R21-1** | = consensus `+1y` déjà servi, sans exercice ; 6525.T inexpliqué |
+| état de séance | **retenu** pour R21-1 | 16 sur 16, aucun appel de plus |
+
+**R21-1** : `market_state` (valeur brute) et `market_state_at`
+(`regularMarketTime`, horodaté) dans chaque ligne de `watchlist_metrics`,
+lus dans le relevé déjà caché 60 s, absence nommée comme les trois autres
+colonnes ; aucune traduction « ouvert / fermé ». **R21-2** : l'affichage.
+
+Au passage (hors de cette ligne) : `watchlist_metrics` sert
+`dividend_yield_pct: 0` avec une raison `null` sur KEX, ARDX et TTAN, alors
+que la description de l'outil promet `null` pour un émetteur qui ne distribue
+rien. À mesurer comme une dette, pas corrigé ici.

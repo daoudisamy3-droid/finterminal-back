@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 09:20 UTC — pilote local : D13, les ratios à deux devises
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:46 ; `#269` (F7 en
+  file) ouverte, CI en cours, laissée au pilote ; `#266` sans réponse.
+- Alternance : la dernière ligne livrée était F7 (front), donc une ligne
+  back : la dette **D13**, branche tirée de celle de `#269`.
+- **Mesuré** (protocole `525dbcb` poussé avant la lecture) : six sociétés à
+  deux cotations. Six clés touchées (SONY P/S −99 %, ASML EV/CA ×63), les deux
+  PER indéterminés (NVO −6,5 %), dix saines (≤ 1,3 %).
+- **Livré** `#270` : les huit sortent à `null` sur une cotation à deux
+  devises, `currency_check` dit pourquoi. 4 593 tests passent.
+- Suite : F8 (front) par l'alternance, puis R9-1.
+
 ## 2026-11-16 08:55 UTC — pilote local : F7 livrée (exclusions)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:42 ; aucune PR back

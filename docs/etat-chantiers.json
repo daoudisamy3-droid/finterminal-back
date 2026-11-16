@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 53 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 54 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 144 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -80,7 +80,7 @@
     { "ref": "F4", "type": "lot", "titre": "Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F3. La mention TradingView reste visible (licence)." },
     { "ref": "F5", "type": "lot", "titre": "Front — plancher d'accessibilité (revue apple-design du 2026-11-15)", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Codé au labo sur lab/apple-design (913fb04) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. Daoudi a refusé la fusion dans lab/refonte le 2026-11-15 sans en donner le motif : validation visuelle attendue." },
     { "ref": "F6a", "type": "lot", "titre": "Front — page Fonds : le livre fictif et son tableau de bord", "etat": "LIVRÉ", "pr": "front#75", "note": "Découpé le 2026-11-16 en F6a, F6b, F6c. /fund/book et /fund/scorecard sur /fonds, bandeau « aucun ordre », quatre états, mesures à seuil dites avec leur compte." },
-    { "ref": "F6b", "type": "lot", "titre": "Front — page Fonds : le journal des propositions", "etat": "EN COURS", "pr": "front#76", "note": "/fund/proposals dans l'ordre servi, acte jamais lu comme un ordre, heure servie sans conversion, coupe dite. Production : journal vide." },
+    { "ref": "F6b", "type": "lot", "titre": "Front — page Fonds : le journal des propositions", "etat": "LIVRÉ", "pr": "front#76", "note": "/fund/proposals dans l'ordre servi, acte jamais lu comme un ordre, heure servie sans conversion, coupe dite. Production : journal vide." },
     { "ref": "F6c", "type": "lot", "titre": "Front — page Fonds : le comité noté (affirmations, taux, classement)", "etat": "PRÊT", "pr": "—", "note": "/fund/committee, /scores, /ranking. Seul frozen porte un verdict ; too_few_agents attendu en production." },
     { "ref": "F7", "type": "lot", "titre": "Front — afficher les exclusions (liste, vérification, sources)", "etat": "PRÊT", "pr": "—", "note": "3 routes /exclusions*." },
     { "ref": "F8", "type": "lot", "titre": "Front — afficher les régimes macro (stress, inflation-liquidité)", "etat": "PRÊT", "pr": "—", "note": "2 routes /macro/us/regime/*. L'axe stress reste à no_rows avant le premier passage de cron-regime (vendredi 2026-11-20 05:00 UTC)." },

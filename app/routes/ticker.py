@@ -50,6 +50,7 @@ from app.services import (
     quality,
     relative_value,
     sec_entity,
+    shelf_registration,
     short_interest,
     valuation,
 )
@@ -726,9 +727,15 @@ async def get_quality_scores(
     seul l'Altman Z d'ORIGINE sort `null`, avec la raison
     `altman_z_requires_a_sec_sic_code` — sa population d'estimation de 1968 est
     définie par un code SIC, qui est une classification de la SEC.
+
+    `shelf_registration` est servi À CÔTÉ de `data`, comme `sec_entity` sur
+    `/profile` : les étagères d'émission en vigueur, lues sur l'index des
+    dépôts (`docs/phase0/dilution.md` §5.4). `null` avec
+    `shelf_registration_unavailable_reason` hors couverture ou index muet —
+    les scores, eux, restent servis.
     """
     _, edgar, yfsvc = services
-    return await _route(
+    payload = await _route(
         symbol,
         "quality",
         fmp_func=None,
@@ -741,6 +748,10 @@ async def get_quality_scores(
             else None
         ),
     )
+    block, reason = await shelf_registration.read_shelf_registration(symbol.upper(), edgar)
+    payload["shelf_registration"] = block
+    payload["shelf_registration_unavailable_reason"] = reason
+    return payload
 
 
 @router.get("/{symbol}/ratios")

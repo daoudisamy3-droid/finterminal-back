@@ -187,3 +187,38 @@ ne le dise.
    « aucune étagère ».
 
 Aucun verdict de dilution, aucune note de risque.
+
+## 6. R13-1a — l'étagère servie, et sa limite de trois ans (2026-11-16)
+
+R13-1 est découpé : **R13-1a** (l'étagère, depuis l'index — C1), **R13-1b**
+(le signe d'ATM au plein texte borné — C3 à lever d'abord). `efts.sec.gov`
+répond **403** au poste sans contact déclaré (remesuré le 2026-11-16 à 18:30
+UTC, requête bornée `forms=424B5` + dates sur MSTR) : la mesure que §5.4.3
+exige ne se fait pas ici, R13-1b attend sa sonde.
+
+**La limite de trois ans court depuis la date d'effet** (17 CFR
+230.415(a)(5)), que l'index porte de deux façons :
+
+- étagère **automatique** (`S-3ASR`, `F-3ASR`) : effective au dépôt — c'est le
+  cas des **sept** enregistrements de la fenêtre au §5.1, tous automatiques ;
+- **non automatique** (`S-3`, `F-3`) : un avis `EFFECT` du même numéro de
+  dossier. Aucun cas au panel ; **mesuré sur les index entiers de
+  `tests/fixtures/cik_cinq_familles/`** : DMRC dépose une `S-3` le 2023-06-23
+  (333-272903), effective le **2023-07-19**, et le même dossier reçoit un
+  second `EFFECT` le **2026-05-21** (amendement après effet). La limite part
+  du PREMIER avis daté du dépôt ou après : **2026-07-19**. DMRC dépose sa
+  `S-3` suivante le 2026-07-07, effective le 2026-07-13 — six jours avant la
+  limite de l'ancienne, ce qui recoupe la règle. Sans avis dans l'index : limite
+  `null` + `no_effect_notice_in_index`.
+
+Une étagère dont la limite est passée sort du bloc : EOG `S-3ASR` du
+2021-12-16 (fin le 2024-12-16), XOM `S-3ASR` du 2023-03-10 (fin le
+2026-03-10). **Complétude** : une page de `files` dont `filingTo` atteint la
+fenêtre (ou sans `filingTo`) rend `index_complete_for_window: false` — vrai
+sur aucun index réel lu, construit sur celui de CLBK reculé au 2025-01-01. Taille
+au format compact : **250 o** sans étagère (TMDX), 546 o pour une (ARDX),
+**843 o** pour deux (MSTR) — contre 49 à 169 Ko pour `/quality` lui-même. Non lus, nommés : un retrait (`RW`) ou un
+remplacement avant la limite — la limite reste une borne haute.
+
+Tout est rejoué par `tests/test_shelf_registration.py` (gel du §5 et index
+entiers).

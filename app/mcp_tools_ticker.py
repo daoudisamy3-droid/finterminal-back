@@ -527,6 +527,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `years` borne le nombre d'exercices servis, les plus récents (défaut :
         tous — médiane 49 Ko, jusqu'à 169 Ko sur les plus longs historiques).
 
+        `shelf_registration`, À CÔTÉ de `data` : les étagères d'émission
+        (`S-3`, `S-3ASR`, `F-3`, `F-3ASR`) dont la limite de trois ans
+        (Rule 415(a)(5)) n'est pas passée, lues sur l'index des dépôts. UNE
+        ÉTAGÈRE EST UNE CAPACITÉ D'ÉMETTRE, PAS UNE ÉMISSION (`meaning`) :
+        EOG en a une et aucun programme ATM. `three_year_limit` est `null`
+        avec sa raison quand l'avis d'effet manque ; `index_complete_for_window`
+        à `false` = une liste vide n'établit pas l'absence. Hors couverture
+        SEC : `null` + `shelf_registration_unavailable_reason`.
+
         Un émetteur qui ne dépose dans AUCUNE taxonomie XBRL reconnue (fonds,
         SPAC) sort en 404 sur le chemin SEC, avec sa propre raison.
         """

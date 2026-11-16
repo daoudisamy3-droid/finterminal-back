@@ -1,0 +1,177 @@
+# Phase 0 — R11 : le taux sans risque euro des comptes en euros
+
+Ligne **R11** de `docs/chantiers.md` (feuille « Taux sans risque euro pour les
+lignes européennes », P2, Fiche ticker › Valorisation › Valeur intrinsèque ;
+source annoncée par la feuille : « BCE courbe YC »).
+
+**Ce protocole est commité et poussé AVANT toute lecture des séries.** Les
+sections 0 à 4 ne bougent plus après ce commit ; la section 5 reçoit les
+résultats.
+
+## 0. D'où part la ligne
+
+La note de la feuille dit « €STR utilisé pour la performance du portefeuille ;
+pas encore comme taux d'actualisation sur la fiche titre ». **Elle est fausse
+dans sa seconde moitié** : `app/services/dcf.py` (`RISK_FREE_BY_CURRENCY`)
+sert déjà un taux euro aux comptes publiés en EUR — le 10 ans **allemand**
+`IRLTLT01DEM156N` (taux long terme OCDE, relayé par FRED), et le commentaire du
+module écarte à raison le €STR (maturité d'un jour) et l'agrégat zone euro
+(moyenne d'émetteurs de signatures différentes).
+
+Ce qui est relevé avant ce protocole, au MCP, le 2026-11-16 vers 12:35 UTC :
+
+- `ticker_cost_of_capital("ASML")` (comptes en EUR) sert
+  `risk_free_rate.value_percent` **3,4695** avec `observation_date`
+  **2026-09-01** et `frequency: monthly` — une MOYENNE MENSUELLE de septembre,
+  servie le 16 novembre ;
+- le même payload écrit `spot_inputs: ["sovereign_10y_of_the_day", …]` dans
+  `value_creation_spread.bases.wacc` : **c'est faux pour l'euro** ;
+- `macro_eu_curve()` sert le Bund 10 ans de la **Bundesbank, quotidien**, à
+  **3,43** au 2026-11-13 (`source_last_date` 2026-11-16) — le client
+  `app/services/bundesbank.py` existe déjà (back `#174`) ;
+- `ticker_cost_of_capital("AIXA.DE")` sort en **404 `out_of_coverage`** : le
+  coût du capital exige dix exercices datés de leur dépôt SEC. **AIXA n'est
+  donc pas atteinte par R11**, quelle que soit la série retenue : la feuille
+  promet une chose que ce lot ne peut pas tenir, et c'est écrit ici.
+
+La question de R11 n'est donc pas « ajouter un taux euro » mais : **le taux
+servi est-il assez frais, et la série quotidienne du même émetteur est-elle le
+même instrument ?**
+
+## 1. Séries et panel
+
+- **A — servie aujourd'hui** : `IRLTLT01DEM156N`, mensuelle, lue sur
+  `fredgraph.csv` (le poste n'a pas `FRED_API_KEY`), datée au 1er du mois.
+- **B — candidate** : Bund 10 ans Bundesbank, `BBSIS`
+  `D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A`, quotidienne, lue par le
+  VRAI `BundesbankClient` de l'application (bornée par dates, piège 3 de son
+  module), de 1997-08-01 au jour de la mesure.
+- **Le composite AAA de la BCE (la source que nomme la feuille) n'est pas
+  candidat** : c'est un mélange d'émetteurs, le motif même pour lequel le
+  module écarte l'agrégat zone euro. Son écart au Bund est déjà mesuré
+  (`docs/phase0/euro-yield-curve.md` §6 : +3,71 pb en moyenne sur 38 séances,
+  −3,52 à +9,25) et n'est pas remesuré.
+- **Panel de couverture** : les émetteurs à comptes en EUR déposant à la SEC,
+  lus par `ticker_cost_of_capital` au MCP et figés dans
+  `docs/phase0/taux-sans-risque-euro-brut.json` : `ASML`, `SAP`, `SNY`,
+  `STLA`, `PHG`, plus `AIXA.DE` (le titre de la feuille). Seul le bloc
+  `risk_free_rate`, `currency` et le statut HTTP sont gardés.
+
+## 2. Mesures, définies avant la lecture
+
+- **M1 — âge du point servi** : jours entre la date de la mesure et (a) la
+  `observation_date` de A, (b) le dernier jour du mois qu'elle moyenne.
+- **M2 — même instrument ?** Pour chaque mois commun à A et B : moyenne
+  arithmétique des séances de B dans le mois civil, moins A, en points de base.
+  Servi : nombre de mois, écart moyen signé, médiane et p95 de |écart|, max
+  |écart| avec son mois.
+- **M3 — prix du retard** : pour chaque séance d de B depuis 2000-01-01, la
+  valeur que la règle actuelle servirait = A du mois civil **deux mois avant**
+  celui de d (le décalage observé au §0 : le 16 novembre sert septembre), moins
+  B(d), en pb. Servi : médiane et p95 de |écart|, max avec sa date, part des
+  séances au-delà de 25 pb. Le décalage de deux mois est une approximation du
+  calendrier de publication, nommée comme telle (ALFRED exige la clé).
+- **M4 — base de taux** : B est un taux **zéro-coupon** (ajustement de
+  Svensson), A une moyenne de **rendements** d'obligations, et `DGS10` (USD)
+  un rendement **au pair**. Non remesuré : la BCE publie un écart comptant/pair
+  de 2,81 pb à 10 ans (`docs/phase0/euro-yield-curve.md`). Cité, et la nature
+  du taux sera servie dans le bloc si B est retenue.
+
+## 3. Critère, écrit avant la lecture
+
+**C1 — B remplace A** si, sur les mois communs : **médiane |M2| ≤ 5 pb ET p95
+|M2| ≤ 15 pb**. Alors B est le même émetteur et la même maturité, à la
+fréquence près, et R11-1 change la source du bloc (série quotidienne, date de
+la séance servie, `frequency: daily`, nature `zero_coupon_spot`), sans toucher
+à la règle « souverain 10 ans de la devise des comptes ».
+
+Si C1 tombe : A reste servie, **le libellé « du jour » est corrigé** pour
+l'euro (c'est un défaut quel que soit le verdict), et le choix d'instrument
+passe en ticket `arbitrage` avec les deux écarts chiffrés.
+
+M3 ne décide rien : c'est le prix du statu quo, servi à côté.
+
+## 4. Ce que ce lot ne fait pas
+
+- il ne fait pas entrer AIXA.DE ni aucun titre hors SEC dans le coût du
+  capital (porte des dix exercices, décision ailleurs) ;
+- il ne touche pas l'USD (`DGS10`) ;
+- il n'ajoute aucune devise (GBP, DKK, JPY… restent `null` + raison) ;
+- aucun code dans `app/` dans cette PR.
+
+## 5. Résultats
+
+Lu le 2026-11-16 vers 12:35 UTC, depuis le poste, par
+`.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro --today 2026-11-16`
+→ `docs/phase0/taux-sans-risque-euro.json`. A : 845 observations
+(1956-05 → 2026-09, CSV `82ffb573…`). B : 7 432 séances
+(1997-08-07 → 2026-11-16) par le vrai `BundesbankClient`.
+
+### 5.1 M1 — le point servi a 76 jours
+
+Dernier point de A : **2026-09-01, 3,4695 %**, la moyenne de septembre.
+**76 jours** après sa date, **47 jours** après la fin du mois qu'il moyenne.
+Le même jour, B sert **3,45 %** à la séance du 2026-11-16.
+
+### 5.2 M2 — B n'est pas le même instrument : C1 tombe
+
+Sur **350 mois communs** (1997-08 → 2026-09), moyenne mensuelle de B moins A :
+
+| mesure | valeur | seuil C1 |
+|---|---|---|
+| écart moyen signé | **+12,85 pb** | — |
+| médiane de \|écart\| | **10,97 pb** | ≤ 5 pb |
+| p95 de \|écart\| | **28,96 pb** | ≤ 15 pb |
+| max \|écart\| | 48,23 pb (2009-03) | — |
+
+**C1 tombe sur ses deux branches.** L'écart n'est pas un bruit : il est
+**signé**, B au-dessus de A presque partout (+6 à +12 pb sur les 24 derniers
+mois, +6,27 pb en septembre 2026). C'est la signature d'un écart de NATURE :
+B est un taux **zéro-coupon** ajusté (Svensson), A une moyenne de
+**rendements** d'obligations à coupon, et sur une courbe montante le
+zéro-coupon passe au-dessus du rendement. Le §2 M4 l'annonçait ; la mesure le
+chiffre à ~13 pb, cinq fois les 2,81 pb que la BCE publie pour sa propre
+courbe AAA — ce n'est donc pas le seul effet comptant/pair, et la cause exacte
+n'est pas établie ici.
+
+### 5.3 M3 — le prix du retard est plus lourd que l'écart de nature
+
+Sur **6 828 séances** depuis le 2000-01-03, la valeur que la règle actuelle
+servirait (A du mois civil deux mois avant) contre B du jour :
+
+- médiane de |écart| **16,95 pb**, p95 **59,05 pb** ;
+- pire **147,57 pb**, le **2022-10-21** (remontée des taux de 2022) ;
+- **33,6 %** des séances au-delà de 25 pb.
+
+Aujourd'hui l'écart est petit (**+1,95 pb**, 3,4695 contre 3,45) : c'est un
+hasard du moment, pas une propriété de la règle. Dans le MEDAF, le taux sans
+risque entre **sans coefficient** dans le coût des fonds propres : 59 pb au
+p95, ce sont 59 pb de coût des fonds propres.
+
+### 5.4 Couverture — cinq émetteurs, aucun WACC
+
+Les cinq émetteurs à comptes en EUR du panel (`ASML`, `SAP`, `SNY`, `STLA`,
+`PHG`) servent le même bloc A (3,4695 %, 2026-09-01). **Aucun ne sert de
+WACC** : la valeur de marché des fonds propres est `null`
+(`quote_currency_differs_from_presentation_currency`, cotation en USD,
+ratio d'ADR inconnu). Le taux sans risque euro n'atteint donc aujourd'hui
+que le **coût des fonds propres** de ces titres, jamais leur WACC ni leur DCF.
+`AIXA.DE` : 404 `out_of_coverage`, comme annoncé au §0.
+
+### 5.5 Ce que la mesure tranche, et ce qu'elle ne tranche pas
+
+1. **B ne remplace pas A** (C1). Rien ne change de source dans `app/` sur
+   cette mesure.
+2. **Le libellé « du jour » est faux pour l'euro**, quel que soit le verdict
+   (`value_creation_spread.bases.wacc.spot_inputs` : `sovereign_10y_of_the_day`
+   sur un point de 76 jours). Correction à part : **R11-1a**, sans changer de
+   série — dire `monthly_average` et l'âge du point pour l'euro.
+3. **Écart au §3, écrit ici et non caché** : le §3 envoyait le choix
+   d'instrument en ticket `arbitrage`. La doctrine interdit un ticket pour une
+   question qu'une mesure peut trancher, et il en reste une : un candidat C de
+   même NATURE que A — rendement quotidien des titres fédéraux cotés à
+   ~10 ans de durée résiduelle, publié par la même Bundesbank — n'a pas été
+   mesuré. S'il passe C1 contre A, il supprime l'arbitrage (fraîcheur de B,
+   nature de A). D'où **R11-0b** : son protocole écrit avant lecture, même C1,
+   même sonde. Le ticket ne s'ouvre que si C tombe aussi, avec les deux
+   écarts chiffrés ici (nature +12,85 pb contre retard 16,95 / 59,05 pb).

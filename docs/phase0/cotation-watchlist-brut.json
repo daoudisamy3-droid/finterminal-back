@@ -339,7 +339,7 @@
     }
   },
   "mcp": {
-    "_transcrit": "MCP le 2026-11-16 vers 21:20 UTC : watchlist_calendar (six titres de la watchlist) et tickers_batch(ticker_analyst_estimates) sur le panel A, source yfinance pour les dix",
+    "_transcrit": "MCP le 2026-11-16 vers 21:05 UTC : watchlist_calendar (six titres de la watchlist) et tickers_batch(ticker_analyst_estimates) sur le panel A, source yfinance pour les dix",
     "RIO": {
       "consensus": {
         "current_year": 8.31548,

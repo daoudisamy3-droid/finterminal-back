@@ -103,9 +103,9 @@ transcrits dans le même gel sous `mcp`.
 
 ## 5. Résultats
 
-Lu le 2026-11-16 à 21:15 UTC (`read_at` du gel) par
+Lu le 2026-11-16 à 21:03 UTC (`read_at` du gel) par
 `python -m scripts.measure_cotation_watchlist --fetch`, Yahoo a répondu sur
-16 titres sur 16. MCP transcrit vers 21:20 UTC. Gel :
+16 titres sur 16. MCP transcrit vers 21:05 UTC. Gel :
 `docs/phase0/cotation-watchlist-brut.json` ; tables :
 `docs/phase0/cotation-watchlist.json`.
 
@@ -183,7 +183,7 @@ dans R21-1.
 
 ### 5.5 T5 — l'état de séance
 
-`marketState` servi sur **16 titres sur 16** ; lu à 21:15 UTC : `POST` (14,
+`marketState` servi sur **16 titres sur 16** ; lu à 21:03 UTC : `POST` (14,
 places US), `POSTPOST` (AIXA.DE, XETR), `PREPRE` (6525.T, Tokyo).
 `regularMarketTime` servi sur 16 sur 16. **C5 passe**, et C4 aussi : la clé
 est dans le `.info` que `watchlist_metrics` lit déjà.

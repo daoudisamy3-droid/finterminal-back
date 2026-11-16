@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 21:10 UTC — pilote local : R21-0, ce que le relevé de cotation Yahoo ajoute à la watchlist
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:59 ; aucun ticket `arbitrage` ; `#299` verte, `#300` en CI. Les deux se contredisaient sur la file : `#299` fusionnée dans `#300` (R16-2 et R17 livrés, deux entrées de journal gardées), poussée.
+- **Choix** : dernière livrée = R17 (back), aucune ligne `F…` `PRÊT` → back. R18 et R19 passent `BLOQUÉ` (la SEC refuse le poste, comme 13-1 et R13-1b, commandes écrites). R21 prise.
+- **Mesuré** (16 titres, protocole `486ede4` poussé avant) : la date de résultats du relevé est la DERNIÈRE publication sur 8 titres sur 9 ; `isEarningsDateEstimate` existe mais qualifie cette date passée ; `epsForward` = consensus `+1y` déjà servi (8/10, 6525.T inexpliqué) ; `marketState` 16/16 dans le `.info` déjà lu.
+- **Livré** : `#301` (Phase 0 seule, aucune ligne dans `app/`). R21-1 `PRÊT` : `market_state` dans `watchlist_metrics`.
+- **Vu en passant** : `dividend_yield_pct: 0` sans raison sur KEX, ARDX, TTAN, contre la description de l'outil (`null` promis).
+- **Suivant** : ligne front `PRÊT` s'il y en a, sinon R21-1. Ordre de fusion : `#299`, `#300`, `#301`.
+
 ## 2026-11-16 21:10 UTC — pilote local : R17, l'historique des surprises passe à 40 trimestres
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:54 ; aucun ticket `arbitrage` ; PR `#299` (R16-2 livré) ouverte, CI encore en cours à la rédaction. Dernière ligne livrée = front (`front#90`) : étape back.

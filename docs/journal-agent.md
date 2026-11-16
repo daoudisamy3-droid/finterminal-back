@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 22:15 UTC — pilote local : R22-0, les nouveaux dépôts SEC de la watchlist
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 21:51 ; aucun ticket `arbitrage` ; `#303` (R21-2 clos) en CI, cette branche en part.
+- **Choix** : dernière livrée = R21-2 (front) → première ligne back `PRÊT`, R22. Découpée R22-0 / R22-1 / R22-2.
+- **Mesuré** (protocole `d4d6527` poussé avant l'analyse ; 5 titres US lus par `ticker_filings`) : heure d'acceptation 62/62, en UTC, 9 lignes acceptées le soir à New York portent le `filingDate` de la veille ; 21 dépôts à 30 jours, 74,2 % d'initiés ; 5,3 Ko servis, 50,6 Ko à 25 titres.
+- **Tranché** : la SEC publie l'index à jour en moins d'une seconde (page des API EDGAR) ; le retard vient de notre cache de 24 h. R22-1 lira sous 15 min, à la demande. Flux Atom écarté.
+- **Livré** : `#304` (Phase 0 seule, aucune ligne dans `app/`).
+- **Suivant** : ligne `F…` `PRÊT` s'il y en a, sinon R22-1.
+
 ## 2026-11-16 22:00 UTC — pilote local : R21-2, clos côté file
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:50 ; aucun ticket `arbitrage` ni PR back ouverte.

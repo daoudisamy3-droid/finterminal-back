@@ -1,0 +1,640 @@
+{
+ "read_at": "2026-11-16T21:55Z/22:00Z",
+ "read_by": "MCP ticker_filings",
+ "ref_day": "2026-11-16",
+ "tickers": {
+  "ARDX": {
+   "mcp_response_bytes": 156998,
+   "cik": "0001437402",
+   "cik_source": {
+    "cik": "0001437402",
+    "entity_name": "ARDELYX, INC.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "recent_rows": 1006,
+   "rows_90d": [
+    {
+     "accessionNumber": "0001437402-26-000059",
+     "filingDate": "2026-11-03",
+     "acceptanceDateTime": "2026-11-03T21:05:48.000Z",
+     "form": "10-Q",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "ardx-20260930.htm"
+    },
+    {
+     "accessionNumber": "0001437402-26-000058",
+     "filingDate": "2026-11-03",
+     "acceptanceDateTime": "2026-11-03T21:03:50.000Z",
+     "form": "8-K",
+     "items": "2.02,7.01,9.01",
+     "core_type": "XBRL",
+     "primaryDocument": "ardx-20261103.htm"
+    },
+    {
+     "accessionNumber": "0002093095-26-000007",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:19:38.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699976.xml"
+    },
+    {
+     "accessionNumber": "0002044416-26-000008",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:17:54.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699872.xml"
+    },
+    {
+     "accessionNumber": "0001308911-26-000007",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:16:41.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699798.xml"
+    },
+    {
+     "accessionNumber": "0002088887-26-000007",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:15:17.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699714.xml"
+    },
+    {
+     "accessionNumber": "0002034148-26-000007",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:13:16.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699594.xml"
+    },
+    {
+     "accessionNumber": "0001987188-26-000009",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:11:30.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699487.xml"
+    },
+    {
+     "accessionNumber": "0001869194-26-000011",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:09:24.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699362.xml"
+    },
+    {
+     "accessionNumber": "0001321402-26-000019",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:07:17.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/wk-form4_1787699234.xml"
+    },
+    {
+     "accessionNumber": "0002093095-26-000005",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-22T00:40:13.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001987188-26-000007",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-22T00:25:48.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001321402-26-000017",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-22T00:10:50.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001869194-26-000009",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-21T23:38:02.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0002044416-26-000006",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-21T23:13:20.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001308911-26-000005",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-21T22:57:17.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0002088887-26-000005",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-21T22:46:06.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0002034148-26-000005",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-21T22:28:54.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "RS": {
+   "mcp_response_bytes": 166835,
+   "cik": "0000861884",
+   "cik_source": {
+    "cik": "0000861884",
+    "entity_name": "RELIANCE, INC.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "recent_rows": 1000,
+   "rows_90d": [
+    {
+     "accessionNumber": "0001123292-26-001445",
+     "filingDate": "2026-10-28",
+     "acceptanceDateTime": "2026-10-28T20:31:53.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001921094-26-001120",
+     "filingDate": "2026-10-27",
+     "acceptanceDateTime": "2026-10-27T20:18:34.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001104659-26-119157",
+     "filingDate": "2026-10-27",
+     "acceptanceDateTime": "2026-10-27T20:10:39.000Z",
+     "form": "10-Q",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "rs-20260930x10q.htm"
+    },
+    {
+     "accessionNumber": "0001171843-26-006744",
+     "filingDate": "2026-10-21",
+     "acceptanceDateTime": "2026-10-21T20:20:17.000Z",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "core_type": "XBRL",
+     "primaryDocument": "f8k_102126.htm"
+    },
+    {
+     "accessionNumber": "0001123292-26-001180",
+     "filingDate": "2026-08-27",
+     "acceptanceDateTime": "2026-08-27T20:05:05.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001959173-26-006347",
+     "filingDate": "2026-08-21",
+     "acceptanceDateTime": "2026-08-21T20:31:26.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "MPWR": {
+   "mcp_response_bytes": 163978,
+   "cik": "0001280452",
+   "cik_source": {
+    "cik": "0001280452",
+    "entity_name": "MONOLITHIC POWER SYSTEMS, INC.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "recent_rows": 1002,
+   "rows_90d": [
+    {
+     "accessionNumber": "0001280452-26-000021",
+     "filingDate": "2026-11-13",
+     "acceptanceDateTime": "2026-11-13T23:39:26.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001214659-26-014159",
+     "filingDate": "2026-11-13",
+     "acceptanceDateTime": "2026-11-13T22:09:34.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-74288.xml"
+    },
+    {
+     "accessionNumber": "0000914208-26-000440",
+     "filingDate": "2026-11-10",
+     "acceptanceDateTime": "2026-11-10T21:47:54.000Z",
+     "form": "SCHEDULE 13G/A",
+     "items": "",
+     "core_type": "SCHEDULE 13G/A",
+     "primaryDocument": "xslSCHEDULE_13G_X02/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001214659-26-013798",
+     "filingDate": "2026-11-05",
+     "acceptanceDateTime": "2026-11-05T23:47:28.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-74235.xml"
+    },
+    {
+     "accessionNumber": "0000315066-26-002809",
+     "filingDate": "2026-11-05",
+     "acceptanceDateTime": "2026-11-05T18:22:28.000Z",
+     "form": "SCHEDULE 13G/A",
+     "items": "",
+     "core_type": "SCHEDULE 13G/A",
+     "primaryDocument": "xslSCHEDULE_13G_X02/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001628280-26-069440",
+     "filingDate": "2026-11-03",
+     "acceptanceDateTime": "2026-11-03T21:01:46.000Z",
+     "form": "10-Q",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "mpwr-20260930.htm"
+    },
+    {
+     "accessionNumber": "0001214659-26-013445",
+     "filingDate": "2026-10-29",
+     "acceptanceDateTime": "2026-10-29T22:06:27.000Z",
+     "form": "3",
+     "items": "",
+     "core_type": "3",
+     "primaryDocument": "xslF345X06/marketforms-74124.xml"
+    },
+    {
+     "accessionNumber": "0001628280-26-068202",
+     "filingDate": "2026-10-29",
+     "acceptanceDateTime": "2026-10-29T20:01:11.000Z",
+     "form": "8-K",
+     "items": "2.02,5.02,9.01",
+     "core_type": "XBRL",
+     "primaryDocument": "mpwr-20261027.htm"
+    },
+    {
+     "accessionNumber": "0001214659-26-012375",
+     "filingDate": "2026-09-30",
+     "acceptanceDateTime": "2026-09-30T21:21:16.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-74049.xml"
+    },
+    {
+     "accessionNumber": "0001950047-26-009850",
+     "filingDate": "2026-09-28",
+     "acceptanceDateTime": "2026-09-28T21:50:17.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001628280-26-061318",
+     "filingDate": "2026-09-10",
+     "acceptanceDateTime": "2026-09-10T20:01:44.000Z",
+     "form": "8-K",
+     "items": "8.01,9.01",
+     "core_type": "XBRL",
+     "primaryDocument": "mpwr-20260910.htm"
+    },
+    {
+     "accessionNumber": "0001214659-26-011363",
+     "filingDate": "2026-09-02",
+     "acceptanceDateTime": "2026-09-02T21:26:23.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-73915.xml"
+    },
+    {
+     "accessionNumber": "0001214659-26-010932",
+     "filingDate": "2026-08-26",
+     "acceptanceDateTime": "2026-08-26T23:22:23.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-73892.xml"
+    },
+    {
+     "accessionNumber": "0001214659-26-010853",
+     "filingDate": "2026-08-25",
+     "acceptanceDateTime": "2026-08-25T23:13:50.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-73899.xml"
+    },
+    {
+     "accessionNumber": "0001280452-26-000017",
+     "filingDate": "2026-08-24",
+     "acceptanceDateTime": "2026-08-25T00:17:21.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001214659-26-010630",
+     "filingDate": "2026-08-19",
+     "acceptanceDateTime": "2026-08-20T00:44:57.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/marketforms-73781.xml"
+    }
+   ]
+  },
+  "KEX": {
+   "mcp_response_bytes": 152394,
+   "cik": "0000056047",
+   "cik_source": {
+    "cik": "0000056047",
+    "entity_name": "KIRBY CORP",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "recent_rows": 1002,
+   "rows_90d": [
+    {
+     "accessionNumber": "0001193125-26-451723",
+     "filingDate": "2026-11-06",
+     "acceptanceDateTime": "2026-11-06T20:38:25.000Z",
+     "form": "10-Q",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "kex-20260930.htm"
+    },
+    {
+     "accessionNumber": "0001193125-26-446564",
+     "filingDate": "2026-11-04",
+     "acceptanceDateTime": "2026-11-04T16:22:51.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/ownership.xml"
+    },
+    {
+     "accessionNumber": "0001628280-26-068928",
+     "filingDate": "2026-11-02",
+     "acceptanceDateTime": "2026-11-02T21:48:49.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001193125-26-436155",
+     "filingDate": "2026-10-28",
+     "acceptanceDateTime": "2026-10-28T20:11:19.000Z",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "core_type": "XBRL",
+     "primaryDocument": "kex-20261028.htm"
+    },
+    {
+     "accessionNumber": "0001193125-26-417702",
+     "filingDate": "2026-10-08",
+     "acceptanceDateTime": "2026-10-08T16:28:04.000Z",
+     "form": "8-K",
+     "items": "5.02",
+     "core_type": "XBRL",
+     "primaryDocument": "kex-20261006.htm"
+    },
+    {
+     "accessionNumber": "0001193125-26-358881",
+     "filingDate": "2026-08-20",
+     "acceptanceDateTime": "2026-08-20T17:19:21.000Z",
+     "form": "3",
+     "items": "",
+     "core_type": "3",
+     "primaryDocument": "xslF345X06/ownership.xml"
+    }
+   ]
+  },
+  "TTAN": {
+   "mcp_response_bytes": 54420,
+   "cik": "0001638826",
+   "cik_source": {
+    "cik": "0001638826",
+    "entity_name": "ServiceTitan, Inc.",
+    "origin": "company_tickers_json",
+    "substituted": false,
+    "merged": false,
+    "decision_doc": "docs/cik-cinq-familles.md"
+   },
+   "recent_rows": 344,
+   "rows_90d": [
+    {
+     "accessionNumber": "0001638826-26-000114",
+     "filingDate": "2026-11-05",
+     "acceptanceDateTime": "2026-11-06T01:33:10.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001958244-26-000695",
+     "filingDate": "2026-11-04",
+     "acceptanceDateTime": "2026-11-04T23:28:20.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000112",
+     "filingDate": "2026-10-19",
+     "acceptanceDateTime": "2026-10-19T20:26:52.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001958244-26-000660",
+     "filingDate": "2026-10-15",
+     "acceptanceDateTime": "2026-10-15T22:02:37.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000110",
+     "filingDate": "2026-09-23",
+     "acceptanceDateTime": "2026-09-23T22:27:30.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000108",
+     "filingDate": "2026-09-21",
+     "acceptanceDateTime": "2026-09-21T23:11:24.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000106",
+     "filingDate": "2026-09-21",
+     "acceptanceDateTime": "2026-09-21T23:07:34.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000104",
+     "filingDate": "2026-09-21",
+     "acceptanceDateTime": "2026-09-21T23:04:24.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000102",
+     "filingDate": "2026-09-21",
+     "acceptanceDateTime": "2026-09-21T23:01:25.000Z",
+     "form": "4",
+     "items": "",
+     "core_type": "4",
+     "primaryDocument": "xslF345X06/form4.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000100",
+     "filingDate": "2026-09-17",
+     "acceptanceDateTime": "2026-09-18T01:19:04.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000098",
+     "filingDate": "2026-09-17",
+     "acceptanceDateTime": "2026-09-18T01:15:01.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000097",
+     "filingDate": "2026-09-17",
+     "acceptanceDateTime": "2026-09-18T01:13:41.000Z",
+     "form": "144",
+     "items": "",
+     "core_type": "144",
+     "primaryDocument": "xsl144X01/primary_doc.xml"
+    },
+    {
+     "accessionNumber": "0001638826-26-000096",
+     "filingDate": "2026-09-08",
+     "acceptanceDateTime": "2026-09-08T20:11:31.000Z",
+     "form": "10-Q/A",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "ttan-20260430.htm"
+    },
+    {
+     "accessionNumber": "0001638826-26-000095",
+     "filingDate": "2026-09-08",
+     "acceptanceDateTime": "2026-09-08T20:10:06.000Z",
+     "form": "10-K/A",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "ttan-20260131.htm"
+    },
+    {
+     "accessionNumber": "0001638826-26-000094",
+     "filingDate": "2026-09-08",
+     "acceptanceDateTime": "2026-09-08T20:08:23.000Z",
+     "form": "10-Q",
+     "items": "",
+     "core_type": "XBRL",
+     "primaryDocument": "ttan-20260731.htm"
+    },
+    {
+     "accessionNumber": "0001638826-26-000093",
+     "filingDate": "2026-09-08",
+     "acceptanceDateTime": "2026-09-08T20:06:37.000Z",
+     "form": "8-K",
+     "items": "2.02,9.01",
+     "core_type": "XBRL",
+     "primaryDocument": "ttan-20260908.htm"
+    }
+   ]
+  }
+ }
+}

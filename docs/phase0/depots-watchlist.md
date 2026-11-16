@@ -89,4 +89,65 @@ MCP, le nombre de lignes de `filings.recent`, `cik_source`, et les lignes dont
 
 ## 5. Résultats
 
-(rempli après l'analyse)
+Rejouer : `.venv/Scripts/python -m scripts.measure_depots_watchlist` (relit
+`depots-watchlist-brut.json`, réécrit `depots-watchlist.json`).
+
+| titre | 1 j | 7 j | 30 j | 90 j | dernier dépôt accepté (UTC) | index (réponse MCP) |
+|---|---|---|---|---|---|---|
+| RS | 0 | 0 | 4 | 6 | 2026-10-28 20:31 | 166 835 o |
+| MPWR | 0 | 3 | 8 | 16 | 2026-11-13 23:39 | 163 978 o |
+| KEX | 0 | 0 | 4 | 6 | 2026-11-06 20:38 | 152 394 o |
+| ARDX | 0 | 0 | 2 | 18 | 2026-11-03 21:05 | 156 998 o |
+| TTAN | 0 | 0 | 3 | 16 | 2026-11-06 01:33 | 54 420 o |
+| **watchlist** | **0** | **3** | **21** | **62** | | |
+
+- **D1 / C1 tenu** : `acceptanceDateTime` présent et lisible sur **62 lignes
+  sur 62**. **Neuf** d'entre elles sont acceptées un jour UTC plus tard que
+  leur `filingDate` (toutes entre 00:10 et 01:33 UTC, soit le soir à New York :
+  sept `144` et deux `4`). Le « Z » de la colonne est donc bien de l'UTC
+  (un `10-Q` d'ARDX accepté à 21:05 Z porte la date du jour ; lu en heure de
+  New York, il serait passé au lendemain). **« Nouveau depuis » se lit sur
+  `acceptanceDateTime`, jamais sur `filingDate`.**
+- **D2 / C2 tenu** : **21 dépôts à 30 jours** sur la watchlist (≤ 200), le
+  plus chargé MPWR avec 8. Une liste sans pagination ; une borne reste servie
+  en défense, avec son compte caché.
+- **D3 / C3 franchi** : **46 lignes sur 62 (74,2 %)** sont des formes
+  d'initiés (`4`, `144`, `3`). Elles noient les 16 autres (`10-Q`, `8-K`,
+  `10-K/A`, `10-Q/A`, `SCHEDULE 13G/A`). R22-1 sert donc la **famille** de
+  chaque ligne, tirée d'une liste FERMÉE de formes écrite dans le code (pas de
+  `core_type` : il répète la forme, sauf sur les 14 dépôts porteurs de XBRL
+  — `8-K`, `10-Q`, `10-K/A`, `10-Q/A` — où il vaut `XBRL`, ce qui dit le
+  format et pas la famille), pour que l'écran puisse
+  replier les initiés. Aucun tri de « dépôt important » : c'est une famille
+  de forme, pas une appréciation.
+- **D4 / C4 tenu** : une ligne servie pèse **247 à 264 o** (moyenne 253,2) en
+  JSON compact ; le flux à 30 jours pèse **5 340 o** ; à 25 titres chargés
+  comme MPWR, **50 640 o**, sous la borne de 100 Ko.
+- **D5** : relire l'index coûte au plus **54 à 167 Ko** par titre (réponse MCP,
+  enveloppe comprise, borne haute), soit **≤ 0,7 Mo pour la watchlist** à
+  chaque relecture.
+
+### Décisions pour R22-1 (back)
+
+1. **Source : l'index `submissions`, pas le flux Atom.** La SEC le publie à
+   jour « en temps réel », délai typique « inférieur à une seconde » (§0), il
+   porte l'heure d'acceptation à la seconde (C1) et le dépôt le lit déjà. Le
+   flux Atom vit sur un hôte refusé au poste et n'est documenté nulle part
+   comme plus frais. Écart à la feuille de l'Arborescence (« flux Atom / RSS
+   XBRL ») : la source est la même base, par la route que le dépôt sait lire.
+2. **Le retard vient de notre cache, et il se corrige là.** `filings` est
+   caché 24 h : un dépôt de lundi matin pourrait n'apparaître que mardi. R22-1
+   lit l'index sous une **clé dédiée de 15 minutes**, à la demande (pas de
+   cron, donc pas de jeu reconstruit ni de seuil `/health`) : au pire
+   0,7 Mo et 5 requêtes par quart d'heure d'ouverture de la page, loin des
+   10 requêtes par seconde que `SEC_LIMITER` tient déjà. Le cache de 24 h de
+   `/filings` ne bouge pas.
+3. **Forme servie** : par ligne `symbol`, `form`, `family` (initiés / autres,
+   liste fermée), `items` (`null` hors 8-K), `filing_date`, `accepted_at`
+   (ISO UTC), `accession`, `url` (page d'index EDGAR, la forme de
+   `/filing-alerts`, jamais le document primaire) ; triées par `accepted_at`
+   décroissant ; fenêtre de 30 jours par défaut. Chaque titre non couvert est
+   NOMMÉ (`6525.T` : hors couverture SEC), un titre dont l'index ne répond pas
+   aussi, avec sa raison — jamais retiré en silence.
+4. **Aucun verdict** : pas de « dépôt important », pas de couleur d'alerte.
+   Les événements qualifiés restent dans `/filing-alerts`.

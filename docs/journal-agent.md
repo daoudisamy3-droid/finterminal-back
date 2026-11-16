@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 02:35 UTC — pilote local : la file passe F6b à `LIVRÉ`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:31 ; aucun ticket
+  `arbitrage` ouvert. `#259` (R3-1) et `front#76` (F6b) fusionnées à 02:16.
+- **Fait** : F6b `LIVRÉ` (`front#76`) dans la file et l'état, comme la règle
+  du front l'exige après la fusion. Lots 54/144.
+- **`#258` est périmée** : son contenu est déjà dans `main` via `#259`, elle
+  est `dirty` et ferait régresser R3-1 — à fermer, pas à fusionner.
+- Suite : R4 (dates ex-dividende, Phase 0 puis code) ; F6c ensuite.
+
 ## 2026-11-16 02:20 UTC — pilote local : R3-1, le bloc `solvency` de `/quality`
 
 - **Entrée** : pas de `PAUSE` ; verrou absent, posé à 01:57 ; `#258` (CI en

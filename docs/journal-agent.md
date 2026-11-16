@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 18:05 UTC — pilote local : R13-0, Phase 0 de la dilution à venir
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:43 ; aucun ticket
+  `arbitrage` ; aucune PR back ouverte ; `front#88` (R9-2) verte, à fusionner.
+- **Étape** (tour du back) : R13, découpée en R13-0 / R13-1 / R13-2. Protocole
+  poussé avant toute lecture (`f7e97cd`) ; tout lu par le MCP, rien sur `sec.gov`.
+- **Mesuré** : l'étagère se lit sur l'index (C1) ; les témoins RIOT et MSTR sont
+  trouvés au plein texte (C2) ; la recherche servie coupe MSTR à 100 résultats,
+  9 suppléments sur 31 (C3 tombe). Trouvé : l'ATM d'ARDX vit dans sa `S-3ASR`,
+  sans 424B ; EOG a une étagère et aucun ATM.
+- **Suite** : R9-2 passe `LIVRÉ` après fusion de `front#88` ; puis R13-1.
+
 ## 2026-11-16 17:28 UTC — pilote local : R12-0, Phase 0 de l'auditeur
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:19 ; aucun ticket

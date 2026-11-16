@@ -1,0 +1,49 @@
+{
+ "note": "Reponses ticker_fundamentals_long rendues EN LIGNE par le client MCP le 2026-11-16 (sous son plafond, donc sans fichier ni taille relevable) : seuls les postes du protocole 2 sont recopies, valeur et tag_used, tels que servis. Un poste absent est un poste dont la serie servie est vide.",
+ "symbols": {
+  "AIXA.DE": {
+   "source": "yfinance", "taxonomy": "yfinance-normalised", "currency": "EUR",
+   "concepts": {
+    "revenues": {"2025": [556552000, "Total Revenue"], "2024": [633159000, "Total Revenue"], "2023": [629879000, "Total Revenue"], "2022": [463167000, "Total Revenue"]},
+    "net_income": {"2025": [85227000, "Net Income Common Stockholders"], "2024": [106283000, "Net Income Common Stockholders"], "2023": [145185000, "Net Income Common Stockholders"], "2022": [100437000, "Net Income Common Stockholders"]},
+    "stockholders_equity": {"2025": [910226000, "Stockholders Equity"], "2024": [847865000, "Stockholders Equity"], "2023": [777368000, "Stockholders Equity"], "2022": [663112000, "Stockholders Equity"]},
+    "dividends_paid": {"2025": [16916000, "Cash Dividends Paid"], "2024": [45033000, "Cash Dividends Paid"], "2023": [34839000, "Cash Dividends Paid"], "2022": [33662000, "Cash Dividends Paid"]},
+    "share_repurchases": {},
+    "share_issuance_proceeds": {"2025": [0, "Issuance Of Capital Stock"], "2024": [593000, "Issuance Of Capital Stock"], "2023": [827000, "Issuance Of Capital Stock"], "2022": [741000, "Issuance Of Capital Stock"]}
+   }
+  },
+  "TMDX": {
+   "source": "edgar", "taxonomy": "us-gaap", "currency": "USD",
+   "concepts": {
+    "revenues": {"2025": [605494000, "Revenues"], "2024": [441540000, "Revenues"], "2023": [241623000, "Revenues"], "2022": [93459000, "Revenues"], "2021": [30262000, "Revenues"], "2020": [25639000, "Revenues"], "2019": [23604000, "Revenues"], "2018": [13017000, "Revenues"]},
+    "net_income": {"2025": [190291000, "NetIncomeLoss"], "2024": [35464000, "NetIncomeLoss"], "2023": [-25028000, "NetIncomeLoss"], "2022": [-36231000, "NetIncomeLoss"], "2021": [-44215000, "NetIncomeLoss"], "2020": [-28748000, "NetIncomeLoss"], "2019": [-33547000, "NetIncomeLoss"], "2018": [-23756000, "NetIncomeLoss"]},
+    "stockholders_equity": {"2025": [473100000, "StockholdersEquity"], "2024": [228603000, "StockholdersEquity"], "2023": [137202000, "StockholdersEquity"], "2022": [187375000, "StockholdersEquity"], "2021": [67854000, "StockholdersEquity"], "2020": [103891000, "StockholdersEquity"], "2019": [54649000, "StockholdersEquity"], "2018": [-192242000, "StockholdersEquity"], "2017": [-168724000, "StockholdersEquity"]},
+    "dividends_paid": {},
+    "share_repurchases": {},
+    "share_issuance_proceeds": {}
+   }
+  },
+  "TTAN": {
+   "source": "edgar", "taxonomy": "us-gaap", "currency": "USD",
+   "concepts": {
+    "revenues": {"2026": [960965000, "RevenueFromContractWithCustomerExcludingAssessedTax"], "2025": [771878000, "RevenueFromContractWithCustomerExcludingAssessedTax"], "2024": [614341000, "RevenueFromContractWithCustomerExcludingAssessedTax"], "2023": [467734000, "RevenueFromContractWithCustomerExcludingAssessedTax"]},
+    "net_income": {"2026": [-159853000, "NetIncomeLoss"], "2025": [-239094000, "NetIncomeLoss"], "2024": [-195145000, "NetIncomeLoss"], "2023": [-269523000, "NetIncomeLoss"]},
+    "stockholders_equity": {"2026": [1525234000, "StockholdersEquity"], "2025": [1454584000, "StockholdersEquity"], "2024": [-477863000, "StockholdersEquity"], "2023": [-335151000, "StockholdersEquity"], "2022": [-245613000, "StockholdersEquity"]},
+    "dividends_paid": {},
+    "share_repurchases": {},
+    "share_issuance_proceeds": {}
+   }
+  },
+  "6525.T": {
+   "source": "yfinance", "taxonomy": "yfinance-normalised", "currency": "JPY",
+   "concepts": {
+    "revenues": {"2026": [235079000000, "Total Revenue"], "2025": [238933000000, "Total Revenue"], "2024": [180838000000, "Total Revenue"], "2023": [245721000000, "Total Revenue"]},
+    "net_income": {"2026": [30099000000, "Net Income Common Stockholders"], "2025": [36004000000, "Net Income Common Stockholders"], "2024": [22374000000, "Net Income Common Stockholders"], "2023": [40305000000, "Net Income Common Stockholders"]},
+    "stockholders_equity": {"2026": [219270000000, "Stockholders Equity"], "2025": [196168000000, "Stockholders Equity"], "2024": [187388000000, "Stockholders Equity"], "2023": [160881000000, "Stockholders Equity"]},
+    "dividends_paid": {"2026": [8617000000, "Cash Dividends Paid"], "2025": [6711000000, "Cash Dividends Paid"]},
+    "share_repurchases": {"2026": [0, "Repurchase Of Capital Stock"], "2025": [18518000000, "Repurchase Of Capital Stock"], "2024": [0, "Repurchase Of Capital Stock"]},
+    "share_issuance_proceeds": {}
+   }
+  }
+ }
+}

@@ -1,0 +1,2194 @@
+{
+ "read_at": "2026-11-16",
+ "tool": "ticker_fundamentals_long",
+ "origin": {
+  "RIO": "mcp_response_file",
+  "EOG": "mcp_response_file",
+  "RS": "mcp_response_file",
+  "MPWR": "mcp_response_file",
+  "KEX": "mcp_response_file",
+  "ARDX": "mcp_response_file",
+  "AIXA.DE": "transcribed_inline_response",
+  "TMDX": "transcribed_inline_response",
+  "TTAN": "transcribed_inline_response",
+  "6525.T": "transcribed_inline_response"
+ },
+ "symbols": {
+  "RIO": {
+   "source": "edgar",
+   "taxonomy": "ifrs-full",
+   "currency": "USD",
+   "concepts": {
+    "net_income": {
+     "2025": [
+      9966000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2024": [
+      11552000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2023": [
+      10058000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2022": [
+      12392000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2021": [
+      21115000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2020": [
+      9769000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2019": [
+      8010000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2018": [
+      13638000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2017": [
+      8762000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2016": [
+      4617000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ],
+     "2015": [
+      -866000000,
+      "ProfitLossAttributableToOwnersOfParent"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      62203000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2024": [
+      55246000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2023": [
+      54586000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2022": [
+      50634000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2021": [
+      51432000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2020": [
+      47570000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2019": [
+      40532000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2018": [
+      43686000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2017": [
+      44711000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2016": [
+      39290000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2015": [
+      37349000000,
+      "EquityAttributableToOwnersOfParent"
+     ],
+     "2014": [
+      54594000000,
+      "Equity"
+     ]
+    },
+    "dividends_paid": {
+     "2025": [
+      6410000000,
+      "DividendsPaid"
+     ],
+     "2024": [
+      7553000000,
+      "DividendsPaid"
+     ],
+     "2023": [
+      6928000000,
+      "DividendsPaid"
+     ],
+     "2022": [
+      12137000000,
+      "DividendsPaid"
+     ],
+     "2021": [
+      16475000000,
+      "DividendsPaid"
+     ],
+     "2020": [
+      6821000000,
+      "DividendsPaid"
+     ],
+     "2019": [
+      10710000000,
+      "DividendsPaid"
+     ],
+     "2018": [
+      5771000000,
+      "DividendsPaid"
+     ],
+     "2017": [
+      4653000000,
+      "DividendsPaid"
+     ],
+     "2016": [
+      3077000000,
+      "DividendsPaid"
+     ],
+     "2015": [
+      4391000000,
+      "DividendsPaid"
+     ]
+    },
+    "share_repurchases": {
+     "2022": [
+      0,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ],
+     "2021": [
+      0,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ],
+     "2020": [
+      208000000,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ],
+     "2019": [
+      1552000000,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ],
+     "2018": [
+      5386000000,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ],
+     "2017": [
+      2083000000,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ],
+     "2015": [
+      2028000000,
+      "PaymentsToAcquireOrRedeemEntitysShares"
+     ]
+    },
+    "share_issuance_proceeds": {},
+    "revenues": {
+     "2025": [
+      57638000000,
+      "Revenue"
+     ],
+     "2024": [
+      53658000000,
+      "Revenue"
+     ],
+     "2023": [
+      54041000000,
+      "Revenue"
+     ],
+     "2022": [
+      55554000000,
+      "Revenue"
+     ],
+     "2021": [
+      63495000000,
+      "Revenue"
+     ],
+     "2020": [
+      44611000000,
+      "Revenue"
+     ],
+     "2019": [
+      43165000000,
+      "Revenue"
+     ],
+     "2018": [
+      40522000000,
+      "Revenue"
+     ],
+     "2017": [
+      40030000000,
+      "Revenue"
+     ],
+     "2016": [
+      33781000000,
+      "Revenue"
+     ],
+     "2015": [
+      34829000000,
+      "Revenue"
+     ]
+    }
+   }
+  },
+  "AIXA.DE": {
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "currency": "EUR",
+   "concepts": {
+    "revenues": {
+     "2025": [
+      556552000,
+      "Total Revenue"
+     ],
+     "2024": [
+      633159000,
+      "Total Revenue"
+     ],
+     "2023": [
+      629879000,
+      "Total Revenue"
+     ],
+     "2022": [
+      463167000,
+      "Total Revenue"
+     ]
+    },
+    "net_income": {
+     "2025": [
+      85227000,
+      "Net Income Common Stockholders"
+     ],
+     "2024": [
+      106283000,
+      "Net Income Common Stockholders"
+     ],
+     "2023": [
+      145185000,
+      "Net Income Common Stockholders"
+     ],
+     "2022": [
+      100437000,
+      "Net Income Common Stockholders"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      910226000,
+      "Stockholders Equity"
+     ],
+     "2024": [
+      847865000,
+      "Stockholders Equity"
+     ],
+     "2023": [
+      777368000,
+      "Stockholders Equity"
+     ],
+     "2022": [
+      663112000,
+      "Stockholders Equity"
+     ]
+    },
+    "dividends_paid": {
+     "2025": [
+      16916000,
+      "Cash Dividends Paid"
+     ],
+     "2024": [
+      45033000,
+      "Cash Dividends Paid"
+     ],
+     "2023": [
+      34839000,
+      "Cash Dividends Paid"
+     ],
+     "2022": [
+      33662000,
+      "Cash Dividends Paid"
+     ]
+    },
+    "share_repurchases": {},
+    "share_issuance_proceeds": {
+     "2025": [
+      0,
+      "Issuance Of Capital Stock"
+     ],
+     "2024": [
+      593000,
+      "Issuance Of Capital Stock"
+     ],
+     "2023": [
+      827000,
+      "Issuance Of Capital Stock"
+     ],
+     "2022": [
+      741000,
+      "Issuance Of Capital Stock"
+     ]
+    }
+   }
+  },
+  "EOG": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "net_income": {
+     "2025": [
+      4980000000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      6403000000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      7594000000,
+      "NetIncomeLoss"
+     ],
+     "2022": [
+      7759000000,
+      "NetIncomeLoss"
+     ],
+     "2021": [
+      4664000000,
+      "NetIncomeLoss"
+     ],
+     "2020": [
+      -605000000,
+      "NetIncomeLoss"
+     ],
+     "2019": [
+      2735000000,
+      "NetIncomeLoss"
+     ],
+     "2018": [
+      3419040000,
+      "NetIncomeLoss"
+     ],
+     "2017": [
+      2582579000,
+      "NetIncomeLoss"
+     ],
+     "2016": [
+      -1096686000,
+      "NetIncomeLoss"
+     ],
+     "2015": [
+      -4524515000,
+      "NetIncomeLoss"
+     ],
+     "2014": [
+      2915487000,
+      "NetIncomeLoss"
+     ],
+     "2013": [
+      2197109000,
+      "NetIncomeLoss"
+     ],
+     "2012": [
+      570279000,
+      "NetIncomeLoss"
+     ],
+     "2011": [
+      1091123000,
+      "NetIncomeLoss"
+     ],
+     "2010": [
+      160654000,
+      "NetIncomeLoss"
+     ],
+     "2009": [
+      546627000,
+      "NetIncomeLoss"
+     ],
+     "2008": [
+      2436919000,
+      "NetIncomeLoss"
+     ],
+     "2007": [
+      1089918000,
+      "NetIncomeLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      29833000000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      29351000000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      28090000000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      24779000000,
+      "StockholdersEquity"
+     ],
+     "2021": [
+      22180000000,
+      "StockholdersEquity"
+     ],
+     "2020": [
+      20302000000,
+      "StockholdersEquity"
+     ],
+     "2019": [
+      21640000000,
+      "StockholdersEquity"
+     ],
+     "2018": [
+      19364000000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2017": [
+      16283273000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2016": [
+      13981581000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2015": [
+      12943035000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2014": [
+      17712582000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2013": [
+      15418459000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2012": [
+      13284764000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2011": [
+      12640904000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2010": [
+      10231632000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2009": [
+      9998042000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2008": [
+      9014497000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2007": [
+      6990094000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2006": [
+      5599671000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ]
+    },
+    "dividends_paid": {
+     "2025": [
+      2161000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2024": [
+      2087000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2023": [
+      3386000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2022": [
+      5148000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2021": [
+      2684000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2020": [
+      821000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2019": [
+      588000000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2018": [
+      438045000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2017": [
+      386531000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2016": [
+      372845000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2015": [
+      367005000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2014": [
+      279695000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2013": [
+      199178000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2012": [
+      181080000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2011": [
+      167169000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2010": [
+      153240000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2009": [
+      142260000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2008": [
+      115204000,
+      "PaymentsOfOrdinaryDividends"
+     ],
+     "2007": [
+      84020000,
+      "PaymentsOfOrdinaryDividends"
+     ]
+    },
+    "share_repurchases": {
+     "2025": [
+      2564000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2024": [
+      3246000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2023": [
+      1038000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2022": [
+      118000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2021": [
+      41000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2020": [
+      16000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2019": [
+      25000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2018": [
+      63456000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2017": [
+      63408000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2016": [
+      82125000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2015": [
+      48791000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2014": [
+      127424000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2013": [
+      63784000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2012": [
+      58592000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2011": [
+      23922000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2010": [
+      11295000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2009": [
+      10986000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2008": [
+      17834000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2007": [
+      7638000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    "share_issuance_proceeds": {},
+    "revenues": {
+     "2025": [
+      22632000000,
+      "Revenues"
+     ],
+     "2024": [
+      23698000000,
+      "Revenues"
+     ],
+     "2023": [
+      24186000000,
+      "Revenues"
+     ],
+     "2022": [
+      25702000000,
+      "Revenues"
+     ],
+     "2021": [
+      18642000000,
+      "Revenues"
+     ],
+     "2020": [
+      11032000000,
+      "Revenues"
+     ],
+     "2019": [
+      17380000000,
+      "Revenues"
+     ],
+     "2018": [
+      17275399000,
+      "Revenues"
+     ],
+     "2017": [
+      11208320000,
+      "Revenues"
+     ],
+     "2016": [
+      7650632000,
+      "Revenues"
+     ],
+     "2015": [
+      8757428000,
+      "Revenues"
+     ],
+     "2014": [
+      18035340000,
+      "Revenues"
+     ],
+     "2013": [
+      14487118000,
+      "Revenues"
+     ],
+     "2012": [
+      11682636000,
+      "Revenues"
+     ],
+     "2011": [
+      10126115000,
+      "Revenues"
+     ],
+     "2010": [
+      6099896000,
+      "Revenues"
+     ],
+     "2009": [
+      4786959000,
+      "Revenues"
+     ],
+     "2008": [
+      7127143000,
+      "Revenues"
+     ],
+     "2007": [
+      4239303000,
+      "Revenues"
+     ]
+    }
+   }
+  },
+  "TMDX": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "revenues": {
+     "2025": [
+      605494000,
+      "Revenues"
+     ],
+     "2024": [
+      441540000,
+      "Revenues"
+     ],
+     "2023": [
+      241623000,
+      "Revenues"
+     ],
+     "2022": [
+      93459000,
+      "Revenues"
+     ],
+     "2021": [
+      30262000,
+      "Revenues"
+     ],
+     "2020": [
+      25639000,
+      "Revenues"
+     ],
+     "2019": [
+      23604000,
+      "Revenues"
+     ],
+     "2018": [
+      13017000,
+      "Revenues"
+     ]
+    },
+    "net_income": {
+     "2025": [
+      190291000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      35464000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      -25028000,
+      "NetIncomeLoss"
+     ],
+     "2022": [
+      -36231000,
+      "NetIncomeLoss"
+     ],
+     "2021": [
+      -44215000,
+      "NetIncomeLoss"
+     ],
+     "2020": [
+      -28748000,
+      "NetIncomeLoss"
+     ],
+     "2019": [
+      -33547000,
+      "NetIncomeLoss"
+     ],
+     "2018": [
+      -23756000,
+      "NetIncomeLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      473100000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      228603000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      137202000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      187375000,
+      "StockholdersEquity"
+     ],
+     "2021": [
+      67854000,
+      "StockholdersEquity"
+     ],
+     "2020": [
+      103891000,
+      "StockholdersEquity"
+     ],
+     "2019": [
+      54649000,
+      "StockholdersEquity"
+     ],
+     "2018": [
+      -192242000,
+      "StockholdersEquity"
+     ],
+     "2017": [
+      -168724000,
+      "StockholdersEquity"
+     ]
+    },
+    "dividends_paid": {},
+    "share_repurchases": {},
+    "share_issuance_proceeds": {}
+   }
+  },
+  "TTAN": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "revenues": {
+     "2026": [
+      960965000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2025": [
+      771878000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2024": [
+      614341000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2023": [
+      467734000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ]
+    },
+    "net_income": {
+     "2026": [
+      -159853000,
+      "NetIncomeLoss"
+     ],
+     "2025": [
+      -239094000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      -195145000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      -269523000,
+      "NetIncomeLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2026": [
+      1525234000,
+      "StockholdersEquity"
+     ],
+     "2025": [
+      1454584000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      -477863000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      -335151000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      -245613000,
+      "StockholdersEquity"
+     ]
+    },
+    "dividends_paid": {},
+    "share_repurchases": {},
+    "share_issuance_proceeds": {}
+   }
+  },
+  "RS": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "net_income": {
+     "2025": [
+      739400000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      875200000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      1335900000,
+      "NetIncomeLoss"
+     ],
+     "2022": [
+      1844200000,
+      "ProfitLoss"
+     ],
+     "2021": [
+      1417400000,
+      "ProfitLoss"
+     ],
+     "2020": [
+      372400000,
+      "ProfitLoss"
+     ],
+     "2019": [
+      706100000,
+      "ProfitLoss"
+     ],
+     "2018": [
+      641800000,
+      "ProfitLoss"
+     ],
+     "2017": [
+      621000000,
+      "ProfitLoss"
+     ],
+     "2016": [
+      309100000,
+      "ProfitLoss"
+     ],
+     "2015": [
+      316200000,
+      "ProfitLoss"
+     ],
+     "2014": [
+      376300000,
+      "ProfitLoss"
+     ],
+     "2013": [
+      324700000,
+      "ProfitLoss"
+     ],
+     "2012": [
+      408300000,
+      "ProfitLoss"
+     ],
+     "2011": [
+      349200000,
+      "ProfitLoss"
+     ],
+     "2010": [
+      194353000,
+      "NetIncomeLoss"
+     ],
+     "2009": [
+      148158000,
+      "NetIncomeLoss"
+     ],
+     "2008": [
+      482777000,
+      "NetIncomeLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      7170100000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      7219600000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      7722300000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      7087400000,
+      "StockholdersEquity"
+     ],
+     "2021": [
+      6086500000,
+      "StockholdersEquity"
+     ],
+     "2020": [
+      5115400000,
+      "StockholdersEquity"
+     ],
+     "2019": [
+      5206600000,
+      "StockholdersEquity"
+     ],
+     "2018": [
+      4671600000,
+      "StockholdersEquity"
+     ],
+     "2017": [
+      4667100000,
+      "StockholdersEquity"
+     ],
+     "2016": [
+      4148800000,
+      "StockholdersEquity"
+     ],
+     "2015": [
+      3914100000,
+      "StockholdersEquity"
+     ],
+     "2014": [
+      4099000000,
+      "StockholdersEquity"
+     ],
+     "2013": [
+      3874600000,
+      "StockholdersEquity"
+     ],
+     "2012": [
+      3558400000,
+      "StockholdersEquity"
+     ],
+     "2011": [
+      3143900000,
+      "StockholdersEquity"
+     ],
+     "2010": [
+      2823700000,
+      "StockholdersEquity"
+     ],
+     "2009": [
+      2606432000,
+      "StockholdersEquity"
+     ],
+     "2008": [
+      2435100000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ],
+     "2007": [
+      2107948000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ]
+    },
+    "dividends_paid": {
+     "2014": [
+      108700000,
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "2013": [
+      96900000,
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "2012": [
+      60200000,
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "2011": [
+      35900000,
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "2010": [
+      29700000,
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "2009": [
+      29400000,
+      "PaymentsOfDividendsCommonStock"
+     ],
+     "2008": [
+      29229000,
+      "PaymentsOfDividendsCommonStock"
+     ]
+    },
+    "share_repurchases": {
+     "2025": [
+      594100000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2024": [
+      1093700000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2023": [
+      479500000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2022": [
+      630300000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2021": [
+      323500000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2020": [
+      337300000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2019": [
+      50000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2018": [
+      484900000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2017": [
+      25000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2015": [
+      355500000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2014": [
+      50000000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2008": [
+      114774000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    "share_issuance_proceeds": {},
+    "revenues": {
+     "2025": [
+      14294300000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2024": [
+      13835000000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2023": [
+      14805900000,
+      "Revenues"
+     ],
+     "2022": [
+      17025000000,
+      "Revenues"
+     ],
+     "2021": [
+      14093300000,
+      "Revenues"
+     ],
+     "2020": [
+      8811900000,
+      "Revenues"
+     ],
+     "2019": [
+      10973800000,
+      "Revenues"
+     ],
+     "2018": [
+      11534500000,
+      "Revenues"
+     ],
+     "2017": [
+      9721000000,
+      "Revenues"
+     ],
+     "2016": [
+      8613400000,
+      "Revenues"
+     ],
+     "2015": [
+      9350500000,
+      "SalesRevenueNet"
+     ],
+     "2014": [
+      10451600000,
+      "SalesRevenueNet"
+     ],
+     "2013": [
+      9223800000,
+      "SalesRevenueNet"
+     ],
+     "2012": [
+      8442300000,
+      "SalesRevenueNet"
+     ],
+     "2011": [
+      8134700000,
+      "SalesRevenueNet"
+     ],
+     "2010": [
+      6312800000,
+      "SalesRevenueNet"
+     ],
+     "2009": [
+      5318100000,
+      "SalesRevenueNet"
+     ],
+     "2008": [
+      8718844000,
+      "SalesRevenueNet"
+     ]
+    }
+   }
+  },
+  "MPWR": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "net_income": {
+     "2025": [
+      621483000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      1592058000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      427374000,
+      "NetIncomeLoss"
+     ],
+     "2022": [
+      437672000,
+      "NetIncomeLoss"
+     ],
+     "2021": [
+      242023000,
+      "NetIncomeLoss"
+     ],
+     "2020": [
+      164375000,
+      "NetIncomeLoss"
+     ],
+     "2019": [
+      108839000,
+      "NetIncomeLoss"
+     ],
+     "2018": [
+      105268000,
+      "NetIncomeLoss"
+     ],
+     "2017": [
+      65203000,
+      "NetIncomeLoss"
+     ],
+     "2016": [
+      52720000,
+      "NetIncomeLoss"
+     ],
+     "2015": [
+      35172000,
+      "NetIncomeLoss"
+     ],
+     "2014": [
+      35495000,
+      "NetIncomeLoss"
+     ],
+     "2013": [
+      22898000,
+      "NetIncomeLoss"
+     ],
+     "2012": [
+      15756000,
+      "NetIncomeLoss"
+     ],
+     "2011": [
+      13301000,
+      "NetIncomeLoss"
+     ],
+     "2010": [
+      29563000,
+      "NetIncomeLoss"
+     ],
+     "2009": [
+      19674000,
+      "ProfitLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      3073629000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      2951125000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      2049939000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      1668602000,
+      "StockholdersEquity"
+     ],
+     "2021": [
+      1243985000,
+      "StockholdersEquity"
+     ],
+     "2020": [
+      966587000,
+      "StockholdersEquity"
+     ],
+     "2019": [
+      773491000,
+      "StockholdersEquity"
+     ],
+     "2018": [
+      640093000,
+      "StockholdersEquity"
+     ],
+     "2017": [
+      522007000,
+      "StockholdersEquity"
+     ],
+     "2016": [
+      431116000,
+      "StockholdersEquity"
+     ],
+     "2015": [
+      368516000,
+      "StockholdersEquity"
+     ],
+     "2014": [
+      346425000,
+      "StockholdersEquity"
+     ],
+     "2013": [
+      323399000,
+      "StockholdersEquity"
+     ],
+     "2012": [
+      258294000,
+      "StockholdersEquity"
+     ],
+     "2011": [
+      242877000,
+      "StockholdersEquity"
+     ],
+     "2010": [
+      246895000,
+      "StockholdersEquity"
+     ],
+     "2009": [
+      212957000,
+      "StockholdersEquity"
+     ],
+     "2008": [
+      164645000,
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     ]
+    },
+    "dividends_paid": {
+     "2025": [
+      284797000,
+      "PaymentsOfDividends"
+     ],
+     "2024": [
+      240623000,
+      "PaymentsOfDividends"
+     ],
+     "2023": [
+      185844000,
+      "PaymentsOfDividends"
+     ],
+     "2022": [
+      137965000,
+      "PaymentsOfDividends"
+     ],
+     "2021": [
+      109364000,
+      "PaymentsOfDividends"
+     ],
+     "2020": [
+      88786000,
+      "PaymentsOfDividends"
+     ],
+     "2019": [
+      67294000,
+      "PaymentsOfDividends"
+     ],
+     "2018": [
+      47475000,
+      "PaymentsOfDividends"
+     ],
+     "2017": [
+      33926000,
+      "PaymentsOfDividends"
+     ],
+     "2012": [
+      35664000,
+      "PaymentsOfDividends"
+     ]
+    },
+    "share_repurchases": {
+     "2025": [
+      6600000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2024": [
+      636200000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2023": [
+      3700000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2022": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2021": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2015": [
+      32286000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2014": [
+      41198000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2013": [
+      20615000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2011": [
+      38472000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2010": [
+      31527000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    "share_issuance_proceeds": {
+     "2013": [
+      37877000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2012": [
+      13390000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2011": [
+      4697000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2010": [
+      14339000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2009": [
+      11181000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ]
+    },
+    "revenues": {
+     "2025": [
+      2790459000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2024": [
+      2207100000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2023": [
+      1821072000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2022": [
+      1794148000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2021": [
+      1207798000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2020": [
+      844452000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2019": [
+      627921000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2018": [
+      582382000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2017": [
+      470929000,
+      "SalesRevenueNet"
+     ],
+     "2016": [
+      388665000,
+      "SalesRevenueNet"
+     ],
+     "2015": [
+      333067000,
+      "Revenues"
+     ],
+     "2014": [
+      282535000,
+      "Revenues"
+     ],
+     "2013": [
+      238091000,
+      "Revenues"
+     ],
+     "2012": [
+      213813000,
+      "Revenues"
+     ],
+     "2011": [
+      196519000,
+      "Revenues"
+     ],
+     "2010": [
+      218840000,
+      "Revenues"
+     ],
+     "2009": [
+      165008000,
+      "Revenues"
+     ]
+    }
+   }
+  },
+  "KEX": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "net_income": {
+     "2025": [
+      354569000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      286707000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      222935000,
+      "NetIncomeLoss"
+     ],
+     "2022": [
+      122291000,
+      "NetIncomeLoss"
+     ],
+     "2021": [
+      -246954000,
+      "NetIncomeLoss"
+     ],
+     "2020": [
+      -272546000,
+      "NetIncomeLoss"
+     ],
+     "2019": [
+      142347000,
+      "NetIncomeLoss"
+     ],
+     "2018": [
+      78452000,
+      "NetIncomeLoss"
+     ],
+     "2017": [
+      313187000,
+      "NetIncomeLoss"
+     ],
+     "2016": [
+      141406000,
+      "NetIncomeLoss"
+     ],
+     "2015": [
+      226684000,
+      "NetIncomeLoss"
+     ],
+     "2014": [
+      282006000,
+      "NetIncomeLoss"
+     ],
+     "2013": [
+      253061000,
+      "NetIncomeLoss"
+     ],
+     "2012": [
+      209438000,
+      "NetIncomeLoss"
+     ],
+     "2011": [
+      183026000,
+      "NetIncomeLoss"
+     ],
+     "2010": [
+      116249000,
+      "NetIncomeLoss"
+     ],
+     "2009": [
+      125941000,
+      "NetIncomeLoss"
+     ],
+     "2008": [
+      157168000,
+      "NetIncomeLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      3380512000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      3351813000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      3185431000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      3042877000,
+      "StockholdersEquity"
+     ],
+     "2021": [
+      2886324000,
+      "StockholdersEquity"
+     ],
+     "2020": [
+      3084306000,
+      "StockholdersEquity"
+     ],
+     "2019": [
+      3368623000,
+      "StockholdersEquity"
+     ],
+     "2018": [
+      3213187000,
+      "StockholdersEquity"
+     ],
+     "2017": [
+      3110820000,
+      "StockholdersEquity"
+     ],
+     "2016": [
+      2409318000,
+      "StockholdersEquity"
+     ],
+     "2015": [
+      2268811000,
+      "StockholdersEquity"
+     ],
+     "2014": [
+      2254036000,
+      "StockholdersEquity"
+     ],
+     "2013": [
+      2010686000,
+      "StockholdersEquity"
+     ],
+     "2012": [
+      1694968000,
+      "StockholdersEquity"
+     ],
+     "2011": [
+      1442525000,
+      "StockholdersEquity"
+     ],
+     "2010": [
+      1156099000,
+      "StockholdersEquity"
+     ],
+     "2009": [
+      1052463000,
+      "StockholdersEquity"
+     ]
+    },
+    "dividends_paid": {},
+    "share_repurchases": {
+     "2025": [
+      354199000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2024": [
+      174574000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2023": [
+      112803000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2022": [
+      22901000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2021": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2020": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2019": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2018": [
+      776000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2017": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2016": [
+      1827000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2015": [
+      241105000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2014": [
+      15321000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2013": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2012": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2011": [
+      0,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2010": [
+      23793000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2009": [
+      657000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2008": [
+      33377000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    "share_issuance_proceeds": {},
+    "revenues": {
+     "2025": [
+      3364050000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2024": [
+      3265876000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2023": [
+      3091640000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2022": [
+      2784754000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2021": [
+      2246660000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2020": [
+      2171408000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2019": [
+      2838399000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2018": [
+      2970697000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2017": [
+      2214418000,
+      "Revenues"
+     ],
+     "2016": [
+      1770673000,
+      "Revenues"
+     ],
+     "2015": [
+      2147532000,
+      "Revenues"
+     ],
+     "2014": [
+      2566318000,
+      "Revenues"
+     ],
+     "2013": [
+      2242195000,
+      "Revenues"
+     ],
+     "2012": [
+      2112658000,
+      "Revenues"
+     ],
+     "2011": [
+      1850417000,
+      "Revenues"
+     ],
+     "2010": [
+      1109557000,
+      "Revenues"
+     ],
+     "2009": [
+      1082158000,
+      "Revenues"
+     ],
+     "2008": [
+      1360154000,
+      "Revenues"
+     ]
+    }
+   }
+  },
+  "ARDX": {
+   "source": "edgar",
+   "taxonomy": "us-gaap",
+   "currency": "USD",
+   "concepts": {
+    "net_income": {
+     "2025": [
+      -61599000,
+      "NetIncomeLoss"
+     ],
+     "2024": [
+      -39136000,
+      "NetIncomeLoss"
+     ],
+     "2023": [
+      -66067000,
+      "NetIncomeLoss"
+     ],
+     "2022": [
+      -67207000,
+      "NetIncomeLoss"
+     ],
+     "2021": [
+      -158165000,
+      "NetIncomeLoss"
+     ],
+     "2020": [
+      -94313000,
+      "NetIncomeLoss"
+     ],
+     "2019": [
+      -94940000,
+      "NetIncomeLoss"
+     ],
+     "2018": [
+      -91298000,
+      "NetIncomeLoss"
+     ],
+     "2017": [
+      -64339000,
+      "NetIncomeLoss"
+     ],
+     "2016": [
+      -112387000,
+      "NetIncomeLoss"
+     ],
+     "2015": [
+      -29621000,
+      "NetIncomeLoss"
+     ],
+     "2014": [
+      -3214000,
+      "NetIncomeLoss"
+     ],
+     "2013": [
+      -6564000,
+      "NetIncomeLoss"
+     ],
+     "2012": [
+      -9785000,
+      "NetIncomeLoss"
+     ]
+    },
+    "stockholders_equity": {
+     "2025": [
+      166949000,
+      "StockholdersEquity"
+     ],
+     "2024": [
+      173289000,
+      "StockholdersEquity"
+     ],
+     "2023": [
+      166816000,
+      "StockholdersEquity"
+     ],
+     "2022": [
+      98329000,
+      "StockholdersEquity"
+     ],
+     "2021": [
+      82617000,
+      "StockholdersEquity"
+     ],
+     "2020": [
+      126112000,
+      "StockholdersEquity"
+     ],
+     "2019": [
+      186655000,
+      "StockholdersEquity"
+     ],
+     "2018": [
+      115813000,
+      "StockholdersEquity"
+     ],
+     "2017": [
+      139312000,
+      "StockholdersEquity"
+     ],
+     "2016": [
+      193151000,
+      "StockholdersEquity"
+     ],
+     "2015": [
+      108901000,
+      "StockholdersEquity"
+     ],
+     "2014": [
+      60682000,
+      "StockholdersEquity"
+     ],
+     "2013": [
+      -63479000,
+      "StockholdersEquity"
+     ],
+     "2012": [
+      -57392000,
+      "StockholdersEquity"
+     ],
+     "2011": [
+      -48255000,
+      "StockholdersEquity"
+     ]
+    },
+    "dividends_paid": {},
+    "share_repurchases": {
+     "2014": [
+      2000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2013": [
+      2000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ],
+     "2012": [
+      20000,
+      "PaymentsForRepurchaseOfCommonStock"
+     ]
+    },
+    "share_issuance_proceeds": {
+     "2025": [
+      0,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2024": [
+      0,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2023": [
+      119236000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2022": [
+      71625000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2021": [
+      101146000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2020": [
+      21047000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2019": [
+      0,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2016": [
+      190573000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2015": [
+      74323000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ],
+     "2014": [
+      61241000,
+      "ProceedsFromIssuanceOfCommonStock"
+     ]
+    },
+    "revenues": {
+     "2025": [
+      407320000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2024": [
+      333615000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2023": [
+      124456000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2022": [
+      52158000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2021": [
+      10097000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2020": [
+      7571000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2019": [
+      5281000,
+      "RevenueFromContractWithCustomerExcludingAssessedTax"
+     ],
+     "2018": [
+      2607000,
+      "Revenues"
+     ],
+     "2017": [
+      42000000,
+      "Revenues"
+     ],
+     "2015": [
+      24026000,
+      "Revenues"
+     ],
+     "2014": [
+      31623000,
+      "Revenues"
+     ],
+     "2013": [
+      28928000,
+      "Revenues"
+     ],
+     "2012": [
+      5410000,
+      "Revenues"
+     ]
+    }
+   }
+  },
+  "6525.T": {
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "currency": "JPY",
+   "concepts": {
+    "revenues": {
+     "2026": [
+      235079000000,
+      "Total Revenue"
+     ],
+     "2025": [
+      238933000000,
+      "Total Revenue"
+     ],
+     "2024": [
+      180838000000,
+      "Total Revenue"
+     ],
+     "2023": [
+      245721000000,
+      "Total Revenue"
+     ]
+    },
+    "net_income": {
+     "2026": [
+      30099000000,
+      "Net Income Common Stockholders"
+     ],
+     "2025": [
+      36004000000,
+      "Net Income Common Stockholders"
+     ],
+     "2024": [
+      22374000000,
+      "Net Income Common Stockholders"
+     ],
+     "2023": [
+      40305000000,
+      "Net Income Common Stockholders"
+     ]
+    },
+    "stockholders_equity": {
+     "2026": [
+      219270000000,
+      "Stockholders Equity"
+     ],
+     "2025": [
+      196168000000,
+      "Stockholders Equity"
+     ],
+     "2024": [
+      187388000000,
+      "Stockholders Equity"
+     ],
+     "2023": [
+      160881000000,
+      "Stockholders Equity"
+     ]
+    },
+    "dividends_paid": {
+     "2026": [
+      8617000000,
+      "Cash Dividends Paid"
+     ],
+     "2025": [
+      6711000000,
+      "Cash Dividends Paid"
+     ]
+    },
+    "share_repurchases": {
+     "2026": [
+      0,
+      "Repurchase Of Capital Stock"
+     ],
+     "2025": [
+      18518000000,
+      "Repurchase Of Capital Stock"
+     ],
+     "2024": [
+      0,
+      "Repurchase Of Capital Stock"
+     ]
+    },
+    "share_issuance_proceeds": {}
+   }
+  }
+ }
+}

@@ -118,4 +118,93 @@ Ce lot n'écrit rien dans `app/`, aucune route, aucun outil.
 
 ## 5. Résultats
 
-*(rempli après la lecture)*
+Lu le 2026-11-16 vers 11:15 UTC, protocole poussé avant (`f014a46`). Six
+réponses arrivées en fichier (RIO, EOG, RS, MPWR, KEX, ARDX), quatre EN LIGNE
+(AIXA.DE, TMDX, TTAN, 6525.T), recopiées poste par poste dans
+`croissance-durable-transcrit.json`. Rejouer :
+`python -m scripts.measure_croissance_durable` → `croissance-durable.json`.
+
+### 5.1 Par titre, à l'exercice de référence
+
+| Titre | Source | Ex. | ROE ouv. | ROE clôt. | Distrib. | g ouv. | g clôt. | Statut |
+|---|---|---|---|---|---|---|---|---|
+| RIO | edgar | 2025 | 18,04 % | 16,02 % | 64,3 % | **6,44 %** | 5,72 % | `computed` |
+| AIXA.DE | yfinance | 2025 | 10,05 % | 9,36 % | 19,8 % | **8,06 %** | 7,50 % | `computed` |
+| EOG | edgar | 2025 | 16,97 % | 16,69 % | 43,4 % | **9,60 %** | 9,45 % | `computed` |
+| MPWR | edgar | 2025 | 21,06 % | 20,22 % | 45,8 % | **11,41 %** | 10,95 % | `computed` |
+| 6525.T | yfinance | 2026 | 15,34 % | 13,73 % | 28,6 % | **10,95 %** | 9,80 % | `computed` |
+| RS | edgar | 2025 | 10,24 % | 10,31 % | — | — | — | `missing_inputs` `dividends_paid[2025]` |
+| KEX | edgar | 2025 | 10,58 % | 10,49 % | — | — | — | `missing_inputs` `dividends_paid[2025]` |
+| TMDX | edgar | 2025 | 83,24 % | 40,22 % | — | — | — | `missing_inputs` `dividends_paid[2025]` |
+| TTAN | edgar | 2026 | −10,99 % | −10,48 % | — | — | — | `missing_inputs` `dividends_paid[2026]` |
+| ARDX | edgar | 2025 | −35,55 % | −36,90 % | — | — | — | `missing_inputs` `dividends_paid[2025]` |
+
+### 5.2 Les critères
+
+- **C1 — TOMBE : 5 titres sur 10** (il en fallait 6). Les cinq non servables
+  le sont tous pour la MÊME raison : aucun dividende servi à l'exercice. Deux
+  causes distinctes derrière :
+  - **quatre émetteurs sans AUCUN point `dividends_paid`** sur toute leur
+    série (TMDX, TTAN, KEX, ARDX). Ce sont, à l'évidence de leurs comptes, des
+    sociétés qui ne versent rien — mais l'absence d'une ligne n'est pas un
+    zéro publié (règle 1 de la doctrine), et c'est précisément le cas où la
+    formule vaut g = ROE ;
+  - **un trou de chaîne : RS** (Reliance) porte `dividends_paid` jusqu'en
+    **2014** seulement, alors qu'il publie résultat, fonds propres et rachats
+    jusqu'en 2025. Hypothèse, non vérifiée : l'émetteur a changé de tag vers
+    un concept que la liste de `xbrl_facts` ne porte pas. Le même trou rend
+    déjà `payout_ratio` `missing_inputs` dans `/shareholder-returns` sur RS
+    depuis 2015 — un défaut existant, trouvé ici, et non créé.
+  - Précédence écrite et appliquée : la donnée absente passe devant la perte
+    (convention de `/shareholder-returns` et de `/dcf`). TTAN et ARDX sont en
+    perte : sous la précédence inverse ils seraient `undefined` et C1
+    passerait à 7 sur 10. **Ce n'est pas la règle écrite, et la changer après
+    lecture serait ajuster le critère au résultat** : c'est noté, pas appliqué.
+- **C2 — ne déclenche pas** : écart médian |g ouv. − g clôt.| **0,55 point**
+  (5 titres). L'ouverture reste la base servie (§0), nommée `equity_basis`.
+  Écart le plus fort : RIO 0,72 point, 6525.T 1,15 point. TMDX montre ce que
+  la base change quand les fonds propres doublent dans l'année : ROE 83 %
+  à l'ouverture, 40 % à la clôture.
+- **C3 — déclenche** : étendue médiane du g sur les 5 derniers exercices
+  calculés **8,07 points** (6 titres). MPWR va de 11,4 % à **65,9 %** (54,5
+  points sur un seul exercice, non expliqué ici), RIO de 0,5 % à 9,8 %, AIXA.DE
+  de 7,9 % à 16,6 %. Un g d'un seul exercice est un événement : la médiane
+  des 5 derniers se servira à côté, avec son nombre.
+- **C4 — ne déclenche pas à la lettre** : 4 titres sur 10 sans aucun point de
+  dividende (seuil : la moitié). Mais c'est la cause de l'échec de C1, donc la
+  question « un dividende jamais déclaré vaut-il zéro ? » devient bien
+  l'étape suivante.
+- **C5** : deux titres `yfinance` calculés (AIXA.DE, 6525.T) → le bloc vivra
+  dans `/quality`, par exercice, à côté de `solvency` — pas dans `/dcf`, qui
+  est US seulement.
+- **b < 0** : aucun titre du panel.
+- **Poids** : **192 octets** par exercice au plus, JSON compact.
+
+### 5.3 Ce que la mesure apprend en plus
+
+- **L'identité ne tient nulle part, et c'est attendu** (C6) : la croissance
+  réelle des fonds propres s'écarte du g de **−8,0 points** (EOG, rachats) à
+  **+6,2 points** (RIO). Aucun écart n'est décomposable ici :
+  `share_issuance_proceeds` manque sur tous les titres SEC à l'exercice, donc
+  les rachats NETS ne sont servis nulle part. Un g ne se lira jamais comme
+  « la croissance des fonds propres ».
+- **Le DCF à côté** : g − CAGR du chiffre d'affaires sur 5 ans va de
+  **−15,6 points** (MPWR, CAGR 27,0 %) à **+12,4 points** (6525.T, CAGR −1,5 %
+  sur 3 ans). Sur EOG, la règle du DCF, rejouée sur les séries figées,
+  part d'un CAGR de 15,5 % quand le g est à 9,6 %. Descriptif seulement : la croissance du chiffre d'affaires et celle
+  des fonds propres ne sont pas la même grandeur.
+
+### 5.4 Décision
+
+**R10 ne passe pas au code.** La ligne R10-1 (le bloc dans `/quality`) est
+`BLOQUÉE` par C1, postes manquants nommés. Deux étapes la débloquent, à
+mesurer, pas à arbitrer :
+
+1. **le trou de RS** : lire dans les companyfacts quel tag porte le dividende
+   de Reliance après 2014, et s'il entre dans la liste de `xbrl_facts`
+   (correction qui profite aussi à `/shareholder-returns`) ;
+2. **le dividende jamais déclaré** : établir, sur une source publiée (la
+   phrase « n'a jamais versé de dividende » du 10-K, rubrique 5), si une
+   absence de tag peut se servir comme un zéro CITÉ — sans quoi g reste
+   `null` sur les non-distributeurs, et ce sont eux que la feuille vise.
+   `www.sec.gov` refuse le poste (12-1, 13-1) : l'étape dépend du même accès.

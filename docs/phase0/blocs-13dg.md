@@ -105,3 +105,107 @@ part en M6). Deux clés de détenteur, mesurées côte à côte :
 3. Aucun mot « activiste », « accumulation » ni « signal » dans le payload :
    un `13D` est déjà nommé `intent: active` par la route ; R16-1 sert un écart
    daté entre deux dépôts, pas un jugement.
+
+## 5. Résultats (lecture du 2026-11-16, après le protocole `97e2e52`)
+
+Gel : `docs/phase0/blocs-13dg-brut.json`, 200 lignes. Les treize réponses sont
+**toutes arrivées en ligne**, aucune en fichier : elles sont transcrites champ
+par champ (`transcribed_inline`), et `schedule`, `is_amendment`, `era` sont
+rendus par `ownership.classify_form`, la fonction même de la route.
+`python -m scripts.measure_blocs_13dg` rejoue tout ce qui suit.
+
+**Couverture** : AIXA (404 « introuvable »), AIXA.DE et 6525.T (404
+`out_of_coverage`). Huit titres couverts, **160 lignes servies, 64 lisibles**.
+
+| | lisibles | avec `holder_cik` | paires K1 comparables | paires K2 comparables |
+|---|---|---|---|---|
+| RIO | 3 | 2 | 1 | 1 |
+| EOG | **0** | 0 | 0 | 0 |
+| TMDX | 5 | 0 | 0 | 1 (+2 précédent illisible) |
+| TTAN | 18 | 0 | 0 | 7 |
+| RS | 4 | 0 | 0 | 0 |
+| MPWR | 10 | 0 | 0 | 4 (+1) |
+| KEX | 8 | 0 | 0 | 2 (+2) |
+| ARDX | 16 | 0 | 0 | 10 (+1) |
+| *CVI (témoin)* | 7 | 6 | **5** | 5 (+2) |
+| *AAPL (témoin)* | 2 | 0 | **0** | 0 |
+
+### 5.1 Les critères
+
+- **C1 tombe sur AAPL.** CVI trouve 5 paires par K1 (Icahn : 67,2 → 68,7 →
+  69,8 → 70,8 → 70,8 → 64,1 %). AAPL n'en trouve aucune, par aucune clé : ses
+  deux lignes lisibles sont `Vanguard Capital Management` (2026-04-29) et
+  `The Vanguard Group` (2025-07-29), deux entités, et le `13G/A` de
+  `The Vanguard Group` du 2026-03-26 est servi **sans aucun chiffre**.
+- **C2 tombe, et pour une raison que le protocole n'avait pas prévue : K1
+  n'existe presque pas.** Sur 64 lignes lisibles du panel, **2 seulement**
+  portent un `holder_cik` — et ce sont les deux lignes où RIO se déclare
+  lui-même (§5.3). **Toutes les autres lignes structurées sortent
+  `holder_cik: null`**, alors que les lignes legacy du même détenteur, lues par
+  l'en-tête, en ont un (`FMR LLC` 0000315066, `VANGUARD GROUP INC`
+  0000102909…). Cause, lue dans le code : une ligne structurée prend le CIK de
+  `reporting_persons[0]` (`edgar.py`, `_parse_block`), que `edgartools` rend
+  vide ; seule une ligne legacy passe par `pick_holder`, qui lit les `filers`
+  de l'en-tête. Comptes : K1 seule **0**, K2 seule **31**, les deux **7**, et
+  sur ces 7 le précédent est **le même 7 fois sur 7**.
+- **C3 tombe sur RIO seul**, et sur une ligne qui ne devrait pas être servie
+  (§5.3). Aucun autre titre n'a de ligne lisible sans précédent sur une liste
+  pleine : la profondeur de 20 ne coupe aucune paire du panel.
+
+### 5.2 Le dénominateur bouge (M5) : la règle 1 s'applique
+
+Deux paires sur les 30 comparables (panel et témoins, K2) ont un pourcentage
+qui bouge **sans qu'une seule action change** :
+
+- **CVI**, Icahn, 2026-11-03 → 2026-11-06 : 71 201 875 actions les deux fois,
+  **70,8 % → 64,1 %** (−6,7 points) ;
+- **RIO**, 2025-06-18 → 2026-04-01 : 19 004 925 actions, **9,5 % → 8,42 %**.
+
+Un « Δ du pourcentage » seul aurait dit qu'Icahn vendait. La règle décidée
+avant lecture tient donc : **Δ des actions servi à côté de Δ du pourcentage,
+jamais l'un sans l'autre.**
+
+### 5.3 Trois constats hors protocole, nommés comme tels
+
+1. **Sur RIO, deux « blocs » sont des participations DE Rio Tinto dans une autre
+   société**, pas des détenteurs de RIO : `holder` `Rio Tinto plc`,
+   `holder_cik` 0000863064, le CIK même de l'émetteur (lu dans le chemin de
+   `edgar_url`), `13D/A`, 19 004 925 actions. `Company(symbol).get_filings`
+   rend les dépôts où la société est déclarante autant que ceux où elle est
+   visée, et `pick_holder` n'écarte l'émetteur que sur le chemin legacy. La
+   société visée ne se lit pas dans le payload. Dette **D16**.
+2. **EOG sort 20 lignes sur 20 sans chiffres** (`parse_budget_exhausted`,
+   `parse_skipped_budget` 20) : les préavis passent d'abord et le budget de
+   10 s est épuisé avant le premier bloc. Un titre du portefeuille n'a donc
+   aucun bloc lisible ce jour-là. Dette **D17**.
+3. **Le `13G/A` de `The Vanguard Group` de fin mars 2026 sort sans chiffres sur
+   six titres sur sept** (AAPL, TMDX, RS, MPWR, KEX, ARDX ;
+   `partial_disclosure`), juste avant les premiers `13G` de
+   `Vanguard Capital Management` et `Vanguard Portfolio Management`.
+   Hypothèse **non vérifiée** (aucune lecture SEC ici) : un dépôt de sortie à
+   0 %, que `coerce_disclosed` change en `null` parce qu'un zéro y est lu comme
+   une absence — vrai pour l'ère legacy, peut-être faux pour l'ère
+   structurée. À trancher en lisant un de ces dépôts sur le poste.
+
+## 6. Ce que la mesure tranche pour R16-1
+
+**La comparaison ne se sert pas sur les lignes telles qu'elles sont servies
+aujourd'hui** : par K1, la clé retenue par règle, elle trouverait **1 paire sur
+64 lignes** du panel, et cette paire est une ligne fausse (§5.3.1). K2 en
+trouverait 25, mais sur un nom (`BlackRock, Inc.` / `BlackRock Inc.`, deux
+entités Vanguard), et le protocole interdit d'en faire un repli silencieux.
+
+Découpage qui en sort :
+
+- **R16-1a** — le CIK du détenteur sur une ligne structurée, pris dans les
+  `filers` de l'en-tête comme sur le chemin legacy (même `pick_holder`, qui
+  écarte l'émetteur) quand `reporting_persons[0]` n'en a pas ; la règle se
+  vérifie sur le payload MCP après déploiement : `holder_cik` non nul sur les
+  lignes structurées de CVI, TTAN, ARDX ;
+- **R16-1b** — le module pur de comparaison sur K1 : précédent du même CIK,
+  Δ des actions et Δ du pourcentage côte à côte, précédent illisible = `null`
+  nommé, aucun mot « activiste » ;
+- **R16-2** — l'affichage dans Smart Money.
+
+D16 et D17 sont des défauts de la route existante, indépendants de R16 :
+ils passent par la file des dettes.

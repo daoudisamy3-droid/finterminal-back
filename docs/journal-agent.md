@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 15:50 UTC — pilote local : R3-2 passe LIVRÉ, la CI a redémarré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:43 ; aucun ticket `arbitrage`
+  ouvert ; aucune PR ouverte (back ni front).
+- **Constat** : la facturation GitHub est rétablie. `#281` (F10 LIVRÉ) a fusionné à
+  15:26 et `front#85` (R3-2, bloc « Solidité financière ») à 15:37, CI verte.
+- **Étape** : la ligne R3-2 passe `LIVRÉ` (`front#85`), compteur des lots 73 → 74.
+  Aucun code, rien dans `app/`.
+- **Suite** : un tour du back (R11-0b ou R11-1a), puis R7-2, R8-2 ou R9-2 si leur
+  back est déployé.
+
 ## 2026-11-16 13:55 UTC — pilote local : la CI ne démarre plus (facturation GitHub)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:43 ; aucun ticket

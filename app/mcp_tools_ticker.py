@@ -366,6 +366,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         ou `unknown`. RIEN N'EST JAMAIS CONVERTI : un montant converti
         ressemble trait pour trait à un montant publié.
 
+        L'ÉQUIVALENT EN EURO EST UN TAUX À CÔTÉ, PAS UN MONTANT CONVERTI.
+        `eur_equivalent` (hors de `data`) : `rate` = euros pour UNE unité de
+        `data.currency`, au spot `EUR<C>=X` inversé (`source: "yahoo_spot"`,
+        `as_of` horodaté) ou, à défaut, au fixing BCE de moins de 5 jours
+        (`ecb_reference_rate`, `spot_unavailable_reason` dit pourquoi).
+        Équivalent = valeur × `rate`, sur les seules unités de
+        `applies_to_units` (jamais un nombre d'actions). Indicatif : il change
+        d'une heure à l'autre. `null` avec `eur_equivalent_unavailable_reason`
+        (`amount_in_eur`, `amount_currency_unknown`, `fx_unavailable` —
+        jamais un taux croisé par le dollar).
+
         Chaque point porte `tag_used` et `taxonomy` : le chaînage reste
         auditable, on voit à quelle année l'émetteur a changé de tag ou de
         référentiel. Sur le chemin yfinance, `tag_used` est le libellé de

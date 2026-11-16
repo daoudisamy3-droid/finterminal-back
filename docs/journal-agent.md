@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 10:05 UTC — pilote local : R8-1, le taux de l'équivalent en euro
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:57 ; aucun ticket
+  `arbitrage` ouvert ; `#272` (F8 en file) CI en cours, laissée au pilote.
+- **`#273`** : `eur_equivalent` à côté de `data` dans `/fundamentals/long` —
+  spot `EUR<C>=X` inversé et horodaté, repli fixing BCE < 5 j nommé, sinon
+  `fx_unavailable`, jamais un croisement par le dollar. Un taux par payload.
+- **Mesuré** sur les vraies sources à 10:01 UTC : USD 0,908200, DKK 0,133777
+  (fixing du 13/11 : 0,133769), TWD sans spot → `fx_unavailable`.
+- Suite : F9 (front) ; R8-2 après déploiement de `#273`.
+
 ## 2026-11-16 10:00 UTC — pilote local : F8 livrée (régimes macro)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:53 ; aucun ticket

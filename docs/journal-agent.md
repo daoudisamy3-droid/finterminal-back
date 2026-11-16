@@ -8,6 +8,10 @@
   R7-0 : la dernière ligne livrée est donc front, et sa mise à jour de file
   manquait. F20 passe `LIVRÉ` ici. Lots 59/146.
 - Suite, par l'alternance : R7-1 (back, le bloc `sec_entity`), puis F6c.
+- **R7-1 pris dans le même réveil** (`#264`, branche tirée de `#263`) :
+  `sec_entity` à côté de `data` dans `/profile`, rejoué sur les 13 titres
+  de la Phase 0 (11 servis, < 1 Ko ; DMRC, TTAN `0131`, RIO deux places).
+  Payload MCP à vérifier après déploiement. Suite : F6c.
 
 ## 2026-11-16 03:40 UTC — routine cloud : R7-0, Phase 0 du profil enrichi SEC
 

@@ -48,6 +48,7 @@ from app.services import (
     peer_selection,
     quality,
     relative_value,
+    sec_entity,
     short_interest,
     valuation,
 )
@@ -257,15 +258,26 @@ async def get_profile(
     symbol: str,
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Fiche d'identité de l'entreprise."""
-    fmp, _, yfsvc = services
-    return await _route(
+    """Fiche d'identité de l'entreprise.
+
+    `sec_entity` est servi À CÔTÉ de `data`, jamais dedans : `data` a la forme
+    de sa source (FMP ou `.info`), le bloc a celle de la SEC, et mélanger deux
+    sources dans un objet ferait lire l'une pour l'autre. Il est `null` avec
+    `sec_entity_unavailable_reason` hors couverture ou SEC muette — le profil,
+    lui, reste servi. Décision : `docs/phase0/profil-sec.md` §5.
+    """
+    fmp, edgar, yfsvc = services
+    payload = await _route(
         symbol,
         "profile",
         fmp_func=lambda s: fmp.get_profile(s),
         edgar_func=None,
         yf_func=lambda s: yfsvc.get_info(s),
     )
+    block, reason = await sec_entity.read_sec_entity(symbol.upper(), edgar)
+    payload["sec_entity"] = block
+    payload["sec_entity_unavailable_reason"] = reason
+    return payload
 
 
 @router.get("/{symbol}/quote")

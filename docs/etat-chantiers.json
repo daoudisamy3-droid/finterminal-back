@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 03:40 UTC",
-      "reveil_precedent": "2026-11-16 03:04 UTC (routine cloud) — R7-0 : Phase 0 du profil enrichi SEC (#262)",
-      "reveil_prochain": "prochain réveil : R7-1 (back, le bloc sec_entity) ; F6c côté pilote local (alternance)",
+      "mis_a_jour": "2026-11-16 03:35 UTC",
+      "reveil_precedent": "2026-11-16 03:25 UTC (pilote local) — F20 passe LIVRÉ après la fusion de front#77",
+      "reveil_prochain": "prochain réveil : R7-1 (back, le bloc sec_entity), puis F6c (front, alternance)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 58 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 59 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 146 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -95,7 +95,7 @@
     { "ref": "F17", "type": "lot", "titre": "Front — corrections d'affichage (positions à 1 440 px, légende de la matrice)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Relevées à la fin de la vague 2." },
     { "ref": "F18", "type": "lot", "titre": "Front — projection à 3 ans et frontière efficiente", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. À arbitrer : la doctrine garde la projection Monte Carlo du DCA en arbitrage. Ticket arbitrage à ouvrir quand le bloc arrivera en tête." },
     { "ref": "F19", "type": "lot", "titre": "Front — logo définitif", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Logo provisoire (piste A) en place ; Daoudi a « une autre idée »." },
-    { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "PRÊT", "pr": "—", "note": "Mesuré en production le 2026-11-16 sur AAPL : l'en-tête sert « — » quand la carte Synthèse sert 39,7." },
+    { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "LIVRÉ", "pr": "front#77", "note": "L'en-tête lisait le P/E dans /quote, qui n'en porte aucun ; il lit maintenant /ratios comme la carte Synthèse (AAPL 39,7, EOG 10,2). check:header-pe 20 vérifications." },
     { "ref": "R1", "type": "lot", "titre": "Passer yfinance en 1.x, ou corriger la compatibilité pandas 3", "etat": "BLOQUÉ", "pr": "—", "note": "Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans docs/yfinance-1x-arbitrage.md sont remplies." },
     { "ref": "R2", "type": "lot", "titre": "Trimestriel et TTM américains (faits 10-Q + TTMCalculator)", "etat": "BLOQUÉ", "pr": "—", "note": "Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R3-0", "type": "lot", "titre": "ROIC, dette/EBITDA, couverture des intérêts — Phase 0", "etat": "LIVRÉ", "pr": "#257", "note": "C1 passe : 8 titres sur 10 pour la couverture des intérêts, la dette nette et la dette brute rapportées à l'EBITDA. Les cases sont vides parce que le front lit des noms FMP que yfinance ne sert pas ; le ROIC est déjà servi par /quality. Non servables nommés : RIO (FinanceCosts écartée), MPWR (ni dette ni intérêts publiés : null, jamais 0), TMDX (long_term_debt s'arrête à 2022 : trou de chaîne)" },

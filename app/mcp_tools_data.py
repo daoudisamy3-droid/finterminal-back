@@ -1421,6 +1421,39 @@ def register(server: FastMCP) -> None:
     # --- Marchés ------------------------------------------------------------
 
     @server.tool()
+    async def markets_volatility() -> dict[str, Any]:
+        """Courbe des futures VIX, sept indices de volatilité Cboe, un an de SKEW.
+
+        Aucun paramètre. Trois blocs, chacun avec son `status` — lire `status`
+        AVANT les valeurs ; une panne d'un bloc ne retire pas les deux autres.
+
+        - `curve` : contrats VX MENSUELS au règlement de `session_date`, la
+          dernière séance du calendrier `XCBF` (Cboe Futures) dont la clôture
+          est passée. `settlement`, `expiry`, `days_to_expiry` par contrat. Les
+          hebdomadaires sont écartées (`weekly_excluded`,
+          `weekly_excluded_reason`) : mesurées, elles recopient le prix d'une
+          mensuelle. Le fichier de Cboe ne porte pas sa date ; si celui de la
+          séance demandée est identique à la précédente, elle n'est pas encore
+          réglée : `settlement_pending: true` et c'est la précédente qui est
+          servie (`requested_session_date` dit laquelle était visée).
+        - `indices` : VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW, VIX1D en cotation
+          différée Cboe — `value`, `change`, `change_pct`, `prev_close`.
+          `last_trade_time_new_york` est l'heure telle que Cboe l'écrit, SANS
+          fuseau ; `last_trade_time_utc` est sa conversion depuis
+          `America/New_York`.
+        - `skew_history` : un an de SKEW quotidien (environ 250 points),
+          finissant à `history_last_date`. Le fichier n'a pas la séance du
+          jour avant la nuit : cette date peut précéder la cotation.
+
+        AUCUN SIGNAL. Aucune pente n'est qualifiée (contango, backwardation) :
+        la courbe se sert, elle ne se juge pas. Source non documentée par
+        Cboe : une adresse muette sort `unavailable` avec sa raison.
+
+        Enveloppe `{source, data}` ; `source: "cboe"`.
+        """
+        return await relay_get("/api/v1/markets/volatility")
+
+    @server.tool()
     async def markets_indices() -> dict[str, Any]:
         """Instantané des principaux indices mondiaux.
 

@@ -115,6 +115,26 @@ async def commodities(request: Request) -> dict[str, Any]:
     )
 
 
+@router.get("/volatility")
+async def volatility(request: Request) -> dict[str, Any]:
+    """Courbe des futures VIX, sept indices Cboe et un an de SKEW (R23-1).
+
+    Trois blocs, chacun avec son `status` : une panne de l'un ne retire pas les
+    autres. `source: "cboe"` dès qu'un bloc est servi, `"none"` sinon.
+    Décisions et mesures : `docs/phase0/vix-structure.md` §5.
+    """
+    client = getattr(request.app.state, "cboe", None)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data = await client.get_volatility()
+    served = (
+        data["curve"]["status"] == "ok"
+        or data["skew_history"]["status"] == "ok"
+        or any(i["status"] == "ok" for i in data["indices"])
+    )
+    return {"source": "cboe" if served else "none", "data": data}
+
+
 @router.get("/ipo-calendar")
 async def ipo_calendar(request: Request) -> dict[str, Any]:
     """Calendrier des IPO à venir (30 prochains jours, Finnhub)."""

@@ -44,6 +44,7 @@ from app.routes.screener_global import router as screener_global_router
 from app.routes.ticker import SOURCES_UNAVAILABLE_DETAIL
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
+from app.services.cboe import CboeClient
 from app.services.cftc import CftcClient
 from app.services.eia import EiaClient
 from app.services.bundesbank import BundesbankClient
@@ -105,6 +106,9 @@ async def lifespan(app: FastAPI):
     # clé ; `EIA_API_KEY` n'ouvre que l'API v2, donc l'historique, donc la
     # moyenne 5 ans côté pétrole. Absente, le client est construit quand même.
     app.state.eia = EiaClient(cache=cache)
+    # Cboe : courbe des futures VIX, indices de volatilité, SKEW. Aucune clé,
+    # session `curl_cffi` paresseuse (`app/services/cboe.py`).
+    app.state.cboe = CboeClient(cache=cache)
 
     # Découverte par le haut (secteurs, industries, recherche, écrans Yahoo).
     # Aucune clé : l'API interne de Yahoo n'en demande pas. Sa session
@@ -217,6 +221,7 @@ async def lifespan(app: FastAPI):
     await app.state.finra.close()
     await app.state.cftc.close()
     await app.state.eia.close()
+    await app.state.cboe.close()
     await app.state.yahoo_discovery.close()
     await app.state.yahoo_global_screener.close()
     await app.state.multpl.close()

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 23:35 UTC — créneau de minuit : `#306` fusionnée, puis R23-1, la route des futures VIX, du SKEW et des indices Cboe
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré par le pilote à 23:00), posé à 23:02 ; aucun ticket `arbitrage` ; `#306` (R23-0) en CI à l'entrée.
+- **Fusionné** : `#306` verte à 23:07:58, fusionnée à 23:08:29 UTC, après la fin de `discovery_market` (23:04:22 dans `/health`) et avant `fund_valuation` (23:30).
+- **Choix** : R22-2 est front (`front#92` déjà verte, au pilote) → ligne back suivante, R23-1.
+- **Livré** : `GET /api/v1/markets/volatility` et `markets_volatility` (97 outils, neuf compteurs dans huit fichiers). Séance = dernière `XCBF` close ; règlement précédent relu, contenus identiques = `settlement_pending` et séance précédente servie ; hebdomadaires écartées avec leur raison ; `last_trade_time` converti depuis New York.
+- **Vérifié** sur le gel de Phase 0 : 9 mensuelles, VIX 22,91, SKEW 146,33, 251 points de SKEW, 12 339 o compacts ; 10 requêtes à froid, 0 au second appel.
+- **Reste** : le payload MCP après déploiement — Cboe n'a jamais été lu depuis Railway ; trois blocs `source_unavailable` voudraient dire un refus, à passer en dette.
+- **Suivant** : vérifier `markets_volatility` au MCP, puis R23-2 (front) ou R24.
+
 ## 2026-11-16 23:00 UTC — pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:53 ; aucun ticket `arbitrage` ni PR back ouverte ; `front#92` (R22-2, ouverte par le réveil précédent) **verte**, laissée au pilote.

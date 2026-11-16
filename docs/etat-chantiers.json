@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 81 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 82 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 160 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -126,7 +126,7 @@
     { "ref": "R13-0", "type": "lot", "titre": "Dilution à venir — Phase 0 : étagère et ATM sans lire un document", "etat": "LIVRÉ", "pr": "#289", "note": "C1 passe (étagère lisible sur l'index, 10/10), C2 passe (témoins RIOT et MSTR trouvés), C3 tombe (MSTR coupé à 100 : 9 suppléments sur 31). La règle « seul un 424B » manque l'ATM d'ARDX logé dans sa S-3ASR. docs/phase0/dilution.md." },
     { "ref": "R13-1a", "type": "lot", "titre": "Dilution à venir — l'étagère dans /quality", "etat": "LIVRÉ", "pr": "#291", "note": "shelf_registration à côté de data : étagères dont la limite de trois ans (Rule 415(a)(5)) n'est pas passée, lues sur l'index. Effet au dépôt si automatique, sinon premier EFFECT du dossier (mesuré sur DMRC). Capacité d'émettre, jamais dilution. Payload MCP à vérifier après déploiement." },
     { "ref": "R13-1b", "type": "lot", "titre": "Dilution à venir — le signe d'ATM au plein texte", "etat": "PRÊT", "pr": "—", "note": "D'abord la sonde --fetch : efts.sec.gov refuse le poste (403). Mesurer une requête bornée ou paginée qui rende les 31 424B5 de MSTR, tester la règle 424B5 ou enregistrement sur le gel de R13-0." },
-    { "ref": "R13-2", "type": "lot", "titre": "Dilution à venir — l'affichage dans l'onglet Qualité", "etat": "PRÊT", "pr": "—", "note": "Front, l'étagère seule (#291) ; l'ATM après R13-1b. Fixture produite par la vraie route." },
+    { "ref": "R13-2", "type": "lot", "titre": "Dilution à venir — l'affichage dans l'onglet Qualité", "etat": "LIVRÉ", "pr": "front#89", "note": "Front, l'étagère seule (#291) ; l'ATM après R13-1b. Fixture produite par la vraie route." },
     { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : yfinance." },
     { "ref": "R16", "type": "lot", "titre": "Accumulation d’un bloc 13D/G (comparaison au dépôt précédent)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : edgartools." },

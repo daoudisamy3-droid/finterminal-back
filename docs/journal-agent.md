@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 18:58 UTC — pilote local : R13-2 passe LIVRÉ (front#89)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé ; aucun ticket `arbitrage` ;
+  aucune PR back ni front ouverte.
+- **Constat** : `front#89` (étagères d'émission dans l'onglet Qualité) était déjà
+  fusionnée à 18:52 UTC. Le tour du front est donc fait ; ce réveil ne fait que
+  la tenue de la file, dans une PR back ouverte après la fusion front.
+- **Suivant** : R13-1b (sonde du signe d'ATM, à lancer sur le poste de Daoudi).
+
 ## 2026-11-16 18:55 UTC — pilote local : R13-1a, l'étagère d'émission (#291)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:20 ; aucun ticket

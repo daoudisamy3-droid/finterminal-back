@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 20:10 UTC — pilote local : R16-0, la comparaison d'un bloc 13D/G
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:30 ; aucun ticket `arbitrage`. `#294` (R14-0) était `dirty` : après levée des conflits, **diff vide avec `main`** — `#295` l'avait emportée en squash. Fermée en doublon, commentaire `[agent]`.
+- **Alternance** : la dernière ligne livrée (R15) est back, mais aucune ligne `F…` n'est `PRÊT` ; D8 attend Railway. Étape : R16, découpée en R16-0, R16-1a, R16-1b, R16-2.
+- **Mesuré** (13 lectures `ticker_ownership_filings`, protocole `97e2e52` poussé avant) : les trois critères tombent. **2 lignes lisibles sur 64 portent un CIK de détenteur** — les lignes structurées prennent celui de `reporting_persons[0]`, vide. Le pourcentage bouge sans qu'une action change (CVI 70,8 → 64,1 %). Deux dettes : D16 (RIO sert ses propres participations comme détenteurs), D17 (EOG : 20 blocs sur 20 sans chiffres, budget épuisé).
+- **Suivant** : R16-1a, le CIK lu dans l'en-tête des dépôts structurés.
+
 ## 2026-11-16 19:50 UTC — pilote local : R15 clos sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:14 ; aucun ticket `arbitrage` ; `#294` (R14-0) ouverte, CI en cours (non fusionnée ici).

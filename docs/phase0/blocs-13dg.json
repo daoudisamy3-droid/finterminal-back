@@ -1,0 +1,813 @@
+{
+ "symbols": {
+  "RIO": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 3,
+     "legacy": 17
+    },
+    "by_schedule": {
+     "13D": 16,
+     "13G": 4
+    },
+    "readable": 3,
+    "readable_with_holder_cik": 2,
+    "oldest_filed_date": "2021-04-09",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 2,
+    "with_previous": 1,
+    "comparable": 1,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 3,
+    "with_previous": 1,
+    "comparable": 1,
+    "previous_unreadable": 0
+   },
+   "M3_K1_no_previous": {
+    "list_full": 1,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 1,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [],
+    "both": 1,
+    "both_same_previous": 1
+   },
+   "M5_K1": {
+    "pairs_with_both": 1,
+    "sign_disagree": [
+     {
+      "holder": "Rio Tinto plc",
+      "filed": "2026-04-01",
+      "previous": "2025-06-18",
+      "percent": [
+       9.5,
+       8.42
+      ],
+      "shares": [
+       19004925,
+       19004925
+      ]
+     }
+    ]
+   },
+   "M5_K2": {
+    "pairs_with_both": 1,
+    "sign_disagree": [
+     {
+      "holder": "Rio Tinto plc",
+      "filed": "2026-04-01",
+      "previous": "2025-06-18",
+      "percent": [
+       9.5,
+       8.42
+      ],
+      "shares": [
+       19004925,
+       19004925
+      ]
+     }
+    ]
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 2,
+   "observed_structured_without_numbers": 0,
+   "_pairs": {
+    "K1": {
+     "0001193125-26-138080": "0000950170-25-088057"
+    },
+    "K2": {
+     "0001193125-26-138080": "0000950170-25-088057"
+    }
+   }
+  },
+  "AIXA": {
+   "covered": false,
+   "http_status": 404,
+   "error": null,
+   "detail": "Ticker AIXA introuvable"
+  },
+  "AIXA.DE": {
+   "covered": false,
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "AIXA.DE n'est pas un ticker US."
+  },
+  "EOG": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 20,
+    "by_era": {
+     "structured": 10,
+     "legacy": 10
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 0,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2023-02-06",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 0,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 10,
+   "_pairs": {
+    "K1": {},
+    "K2": {}
+   }
+  },
+  "TMDX": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 6,
+     "legacy": 14
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 5,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2022-02-14",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 5,
+    "with_previous": 3,
+    "comparable": 1,
+    "previous_unreadable": 2
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 5,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [
+     "0000315066-24-002984",
+     "0000315066-25-001585",
+     "0002052113-25-003305"
+    ],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 1,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 1,
+   "_pairs": {
+    "K1": {},
+    "K2": {
+     "0000315066-25-001585": "0000315066-24-002984"
+    }
+   }
+  },
+  "TTAN": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 20,
+     "legacy": 0
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 18,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2025-02-13",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 18,
+    "with_previous": 7,
+    "comparable": 7,
+    "previous_unreadable": 0
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 18,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [
+     "0000950170-25-108437",
+     "0001104659-26-085473",
+     "0001193125-25-282841",
+     "0001193125-26-054859",
+     "0001398344-26-014366",
+     "0001665603-25-000005",
+     "0001665603-26-000004"
+    ],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 7,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 2,
+   "_pairs": {
+    "K1": {},
+    "K2": {
+     "0001398344-26-014366": "0001398344-26-009182",
+     "0001104659-26-085473": "0001104659-26-066396",
+     "0001665603-26-000004": "0001665603-25-000005",
+     "0001193125-26-054859": "0000950170-25-021436",
+     "0001665603-25-000005": "0001415889-25-004188",
+     "0001193125-25-282841": "0000950170-25-108437",
+     "0000950170-25-108437": "0000950170-25-021023"
+    }
+   }
+  },
+  "6525.T": {
+   "covered": false,
+   "http_status": 404,
+   "error": "out_of_coverage",
+   "detail": "6525.T n'est pas un ticker US."
+  },
+  "RS": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 5,
+     "legacy": 15
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 4,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2020-01-10",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 4,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 4,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 1,
+   "_pairs": {
+    "K1": {},
+    "K2": {}
+   }
+  },
+  "MPWR": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 11,
+     "legacy": 9
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 10,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2023-01-20",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 10,
+    "with_previous": 5,
+    "comparable": 4,
+    "previous_unreadable": 1
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 10,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [
+     "0000315066-26-000496",
+     "0000315066-26-001456",
+     "0000315066-26-002809",
+     "0000914208-26-000440",
+     "0002012383-26-000053"
+    ],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 4,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 1,
+   "_pairs": {
+    "K1": {},
+    "K2": {
+     "0000914208-26-000440": "0000914208-26-000222",
+     "0000315066-26-002809": "0000315066-26-001456",
+     "0000315066-26-001456": "0000315066-26-000496",
+     "0002012383-26-000053": "0001576419-25-000860"
+    }
+   }
+  },
+  "KEX": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 9,
+     "legacy": 11
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 8,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2023-01-25",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 8,
+    "with_previous": 4,
+    "comparable": 2,
+    "previous_unreadable": 2
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 8,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [
+     "0000895421-25-000346",
+     "0000895421-26-000044",
+     "0001229262-26-000026",
+     "0001415889-25-007150"
+    ],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 2,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 1,
+   "_pairs": {
+    "K1": {},
+    "K2": {
+     "0001229262-26-000026": "0001229262-26-000008",
+     "0000895421-26-000044": "0000895421-25-000346"
+    }
+   }
+  },
+  "ARDX": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 17,
+     "legacy": 3
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 16,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2024-02-13",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 16,
+    "with_previous": 11,
+    "comparable": 10,
+    "previous_unreadable": 1
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 16,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [
+     "0000093751-26-000208",
+     "0000102909-26-000117",
+     "0001104659-25-103189",
+     "0001104659-26-049426",
+     "0001104659-26-094212",
+     "0001274173-24-000276",
+     "0001274173-25-000099",
+     "0001274173-25-000137",
+     "0001274173-25-000237",
+     "0001274173-25-000311",
+     "0001274173-26-000121"
+    ],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 10,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 1,
+   "_pairs": {
+    "K1": {},
+    "K2": {
+     "0001104659-26-094212": "0001104659-26-049426",
+     "0001274173-26-000121": "0001274173-25-000311",
+     "0000093751-26-000208": "0000093751-25-000083",
+     "0001104659-26-049426": "0001104659-26-002892",
+     "0000102909-26-000117": "0000932471-25-000813",
+     "0001274173-25-000311": "0001274173-25-000237",
+     "0001104659-25-103189": "0001104659-25-062560",
+     "0001274173-25-000237": "0001274173-25-000137",
+     "0001274173-25-000137": "0001274173-25-000099",
+     "0001274173-25-000099": "0001274173-24-000276"
+    }
+   }
+  },
+  "CVI": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 0,
+    "by_era": {
+     "structured": 7,
+     "legacy": 13
+    },
+    "by_schedule": {
+     "13D": 15,
+     "13G": 5
+    },
+    "readable": 7,
+    "readable_with_holder_cik": 6,
+    "oldest_filed_date": "2019-01-17",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 6,
+    "with_previous": 6,
+    "comparable": 5,
+    "previous_unreadable": 1
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 7,
+    "with_previous": 7,
+    "comparable": 5,
+    "previous_unreadable": 2
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 1,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [
+     "0002052113-25-002490"
+    ],
+    "both": 6,
+    "both_same_previous": 6
+   },
+   "M5_K1": {
+    "pairs_with_both": 5,
+    "sign_disagree": [
+     {
+      "holder": "ICAHN ENTERPRISES HOLDINGS L.P.",
+      "filed": "2026-11-06",
+      "previous": "2026-11-03",
+      "percent": [
+       70.8,
+       64.1
+      ],
+      "shares": [
+       71201875,
+       71201875
+      ]
+     }
+    ]
+   },
+   "M5_K2": {
+    "pairs_with_both": 5,
+    "sign_disagree": [
+     {
+      "holder": "ICAHN ENTERPRISES HOLDINGS L.P.",
+      "filed": "2026-11-06",
+      "previous": "2026-11-03",
+      "percent": [
+       70.8,
+       64.1
+      ],
+      "shares": [
+       71201875,
+       71201875
+      ]
+     }
+    ]
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 0,
+   "_pairs": {
+    "K1": {
+     "0001193125-26-451979": "0001193125-26-445965",
+     "0001193125-26-445965": "0001193125-26-067602",
+     "0001193125-26-067602": "0001104659-25-035216",
+     "0001104659-25-035216": "0001104659-25-032748",
+     "0001104659-25-032748": "0001104659-25-016227"
+    },
+    "K2": {
+     "0001193125-26-451979": "0001193125-26-445965",
+     "0001193125-26-445965": "0001193125-26-067602",
+     "0001193125-26-067602": "0001104659-25-035216",
+     "0001104659-25-035216": "0001104659-25-032748",
+     "0001104659-25-032748": "0001104659-25-016227"
+    }
+   }
+  },
+  "AAPL": {
+   "covered": true,
+   "M1": {
+    "served": 20,
+    "blocks_available": 20,
+    "parse_skipped_budget": 3,
+    "by_era": {
+     "structured": 3,
+     "legacy": 17
+    },
+    "by_schedule": {
+     "13D": 0,
+     "13G": 20
+    },
+    "readable": 2,
+    "readable_with_holder_cik": 0,
+    "oldest_filed_date": "2019-02-04",
+    "list_full": true
+   },
+   "M2_K1": {
+    "readable_rows_with_key": 0,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M2_K2": {
+    "readable_rows_with_key": 2,
+    "with_previous": 0,
+    "comparable": 0,
+    "previous_unreadable": 0
+   },
+   "M3_K1_no_previous": {
+    "list_full": 0,
+    "list_not_full": 0
+   },
+   "M3_K1_readable_without_key": 2,
+   "M4": {
+    "K1_only": [],
+    "K2_only": [],
+    "both": 0,
+    "both_same_previous": 0
+   },
+   "M5_K1": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M5_K2": {
+    "pairs_with_both": 0,
+    "sign_disagree": []
+   },
+   "M6": {
+    "schedule_switch_K1": [],
+    "same_day_K1": []
+   },
+   "observed_holder_is_issuer": 0,
+   "observed_structured_without_numbers": 1,
+   "_pairs": {
+    "K1": {},
+    "K2": {}
+   }
+  }
+ },
+ "panel": {
+  "covered": [
+   "RIO",
+   "EOG",
+   "TMDX",
+   "TTAN",
+   "RS",
+   "MPWR",
+   "KEX",
+   "ARDX"
+  ],
+  "out_of_coverage": [
+   "AIXA",
+   "AIXA.DE",
+   "6525.T"
+  ],
+  "rows_served": 160,
+  "rows_readable": 64,
+  "rows_readable_with_holder_cik": 2,
+  "K1_comparable": 1,
+  "K2_comparable": 25,
+  "K2_with_previous": 31,
+  "K2_previous_unreadable": 6,
+  "K2_sign_disagree": 1,
+  "K2_pairs_with_both": 25
+ },
+ "verdict": {
+  "C1_witnesses_find_a_pair": false,
+  "C1_failing": [
+   "AAPL"
+  ],
+  "C2_keys_agree": false,
+  "C2_counts": {
+   "K1_only": 0,
+   "K2_only": 31,
+   "both": 7,
+   "both_same_previous": 7
+  },
+  "C3_depth_never_cuts": false,
+  "C3_failing": [
+   "RIO"
+  ]
+ }
+}

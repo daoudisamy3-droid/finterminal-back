@@ -3,18 +3,18 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 19:35 UTC",
-      "reveil_precedent": "2026-11-16 19:35 UTC (pilote local) — R14-0, la sonde de la présence dans les fonds islamiques US (lecture SEC à lancer sur le poste)",
-      "reveil_prochain": "prochain réveil : R15 (aucune ligne F… n'est PRÊT)",
+      "mis_a_jour": "2026-11-16 20:10 UTC",
+      "reveil_precedent": "2026-11-16 20:10 UTC (pilote local) — R16-0, la comparaison d'un bloc 13D/G au dépôt précédent : mesurée, ne se sert pas encore (CIK du détenteur absent)",
+      "reveil_prochain": "prochain réveil : R16-1a (aucune ligne F… n'est PRÊT)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 83 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 162 },
-    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 84 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 165 },
+    { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
@@ -131,7 +131,10 @@
     { "ref": "R14-1", "type": "lot", "titre": "Présence dans les fonds islamiques US — le bloc servi", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-0 : forme et clé tranchées par C3 et C5." },
     { "ref": "R14-2", "type": "lot", "titre": "Présence dans les fonds islamiques US — l'affichage dans l'onglet Halal", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-1. Front : fixture produite par la vraie route ; jamais un verdict." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "LIVRÉ", "pr": "lot 7b", "note": "Clos sans code le 2026-11-16 : déjà servi par /holders (lot 7b), revérifié au MCP sur AIXA.DE (62,71 %, 10 fonds). insider_purchases refusé hors US (0/30), /insiders reste fermé." },
-    { "ref": "R16", "type": "lot", "titre": "Accumulation d’un bloc 13D/G (comparaison au dépôt précédent)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Smart Money. Source : edgartools." },
+    { "ref": "R16-0", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — Phase 0 : la comparaison au dépôt précédent", "etat": "LIVRÉ", "pr": "#296", "note": "Les trois critères tombent : 2 lignes lisibles sur 64 portent un CIK de détenteur ; le pourcentage bouge sans qu'une action change (CVI 70,8 -> 64,1 %). docs/phase0/blocs-13dg.md" },
+    { "ref": "R16-1a", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — le CIK du détenteur sur les dépôts structurés", "etat": "PRÊT", "pr": "—", "note": "CIK pris dans les filers de l'en-tête (pick_holder) quand reporting_persons[0] n'en a pas ; vérifier au MCP sur CVI, TTAN, ARDX." },
+    { "ref": "R16-1b", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — la comparaison au précédent du même CIK", "etat": "BLOQUÉ", "pr": "—", "note": "Après R16-1a. Δ actions et Δ % côte à côte, jamais un repli sur le nom." },
+    { "ref": "R16-2", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — l'affichage dans Smart Money", "etat": "BLOQUÉ", "pr": "—", "note": "Après R16-1b. Front : fixture produite par la vraie route." },
     { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : yfinance earnings_history, get_earnings_dates(40)." },
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : edgartools EightK → EarningsRelease." },
     { "ref": "R19", "type": "lot", "titre": "Recherche filtrée par formulaire, item et dates", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › News & Filings. Source : SEC EFTS." },
@@ -194,6 +197,8 @@
     { "ref": "D11", "type": "dette", "titre": "le last_run d'un jeu rare sort de la fenêtre de 200 lignes", "etat": "LIVRÉ", "pr": "#255", "note": "_last_scheduler_runs lit la ligne de max(started_at) de chaque jeu (jointure sur un GROUP BY, portable SQLite/Postgres) au lieu des 200 dernières lignes. Test : universe précédé de 250 lignes d'un jeu quotidien garde son last_run, rouge sur l'ancien code. Payload health relu après déploiement." },
     { "ref": "D12", "type": "dette", "titre": "un BPA déposé en cents sous l'unité USD/shares", "etat": "LIVRÉ", "pr": "#267", "note": "RIO 2015-2017 servis à 100 fois leur valeur (486,919 « $ » pour 4,87 $) : Rio a déposé en cents de 2018 à 2020 et n'a redéposé que 2018. extract_fundamentals retire un exercice dont le BPA vaut 95 à 105 fois résultat net / actions diluées, jamais divisé, nommé dans coverage.per_share_scale_check. Phase 0 sur 14 companyfacts : 74 sains de 0,20 à 1,02, 3 hors bande. Cache v9. Payload MCP à vérifier après déploiement." },
     { "ref": "D15", "type": "dette", "titre": "le panier de /portfolio/sizing porte des dollars sous des noms en _eur", "etat": "LIVRÉ", "pr": "#278", "note": "Payload vérifié au MCP le 2026-11-16 à 12:20 UTC : portfolio_sizing(1000) rend shape_version v2, price 158,32 pour EOG, min_amount 791,6, base_currency USD, aucun suffixe _eur. Le front lit v2 depuis front#83 (F21). Mesuré le 2026-11-16 au MCP (portfolio_sizing(1000)) : base_currency USD, mais price_eur d'EOG vaut 158,32, son cours en dollars ; amount_eur, invested_eur, min_amount_eur, spent_eur de même. La description de l'outil dit « mesuré à 742 € » pour un plancher en dollars. Le front (front#82) lit base_currency et n'est pas trompé ; un lecteur du MCP l'est. Corriger : renommer les champs sans devise (shape_version v2) et la description, aucun calcul ne change. Aucun test rouge" },
+    { "ref": "D16", "type": "dette", "titre": "/ownership-filings sert les participations DE l'émetteur comme détenteurs", "etat": "OUVERTE", "pr": "—", "note": "RIO : deux 13D/A de Rio Tinto plc (CIK de l'émetteur), sa participation dans une autre société. Mesuré le 2026-11-16 (R16-0)." },
+    { "ref": "D17", "type": "dette", "titre": "sur EOG, aucun bloc 13D/G n'a de chiffres", "etat": "OUVERTE", "pr": "—", "note": "20 blocs sur 20 en parse_budget_exhausted : les préavis épuisent le budget de 10 s. Mesuré le 2026-11-16 (R16-0)." },
     { "ref": "D14", "type": "dette", "titre": "le dividende de RS n'est plus lu après 2014", "etat": "BLOQUÉ", "pr": "#280", "note": "Sonde et protocole livrés (protocole 3177c07, docs/phase0/dividende-rs.md) : six verdicts fixés avant la lecture, un tag Payments* n'entre que s'il couvre 9 exercices sur 11 et se chaîne à 0,5 % ; un dividende déclaré n'est jamais substitué. Débloquer sur le poste où .env porte SEC_EDGAR_USER_AGENT : .venv/Scripts/python -m scripts.measure_dividende_rs --fetch, puis committer docs/phase0/dividende-rs-brut.json et dividende-rs.json. Mesuré le 2026-11-16 en Phase 0 de R10 : dividends_paid de RS s'arrête en 2014 alors que résultat, fonds propres et rachats vont jusqu'en 2025. payout_ratio de /shareholder-returns est donc missing_inputs depuis 2015, et la croissance durable aussi. Hypothèse non vérifiée : changement de tag vers un concept hors de la liste de xbrl_facts. Aucun test rouge" },
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],

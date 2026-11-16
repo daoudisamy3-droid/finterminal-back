@@ -244,6 +244,14 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   sort en 403 sans contact déclaré dans l'en-tête : ne pas en inventer un, ne
   pas y mettre l'adresse de Daoudi sans son accord — le document se dépose
   depuis son navigateur.
+- **Un check-run « failure » de 3 secondes n'est pas un test rouge** — mesuré le
+  2026-11-16 à 13:30 UTC sur `#281` et `front#85` : GitHub n'a pas démarré le job
+  (« recent account payments have failed or your spending limit needs to be
+  increased », lu dans `gh api repos/<R>/check-runs/<id>/annotations`). Avant de
+  « réparer » une CI rouge, lire `started_at` et `completed_at` puis les
+  annotations ; si la facturation est en cause, ne rien coder de plus, nommer
+  l'obstacle à Daoudi (Settings › Billing & plans) et rendre la main. Les journaux
+  du job rendent alors 404 (`BlobNotFound`).
 - **Vérifier son propre travail trouve ce que les tests ne voient pas.** Le
   défaut le plus coûteux du lot 2 bis — 1 231 rapprochements gardant une méthode
   trop faible — n'a cassé aucun test et n'a produit aucune erreur. Il a été

@@ -1,0 +1,188 @@
+{
+  "measured_on": "2026-11-16",
+  "protocol": "docs/phase0/taux-sans-risque-euro.md",
+  "protocol_commit": "b0aed0b",
+  "series_a": {
+    "id": "IRLTLT01DEM156N",
+    "observations": 845,
+    "csv_sha256": "82ffb5732399839871c66fcbf4a37acb18c50d17d53f7be54307eeefdfee30bf",
+    "first": "1956-05-01",
+    "last": "2026-09-01"
+  },
+  "series_b": {
+    "flow": "BBSIS",
+    "sessions": 7432,
+    "first": "1997-08-07",
+    "last": "2026-11-16",
+    "last_value_percent": 3.45
+  },
+  "m1_age": {
+    "last_observation_date": "2026-09-01",
+    "last_value_percent": 3.46952380952381,
+    "age_days_from_observation_date": 76,
+    "age_days_from_month_end": 47
+  },
+  "m2_same_instrument": {
+    "months": 350,
+    "first_month": "1997-08",
+    "last_month": "2026-09",
+    "mean_signed_bp": 12.85,
+    "median_abs_bp": 10.97,
+    "p95_abs_bp": 28.96,
+    "max_abs_bp": 48.23,
+    "max_abs_month": "2009-03",
+    "last_24_months": [
+      {
+        "month": "2024-10",
+        "b_minus_a_bp": 6.39,
+        "b_sessions": 23
+      },
+      {
+        "month": "2024-11",
+        "b_minus_a_bp": 5.43,
+        "b_sessions": 21
+      },
+      {
+        "month": "2024-12",
+        "b_minus_a_bp": 5.94,
+        "b_sessions": 18
+      },
+      {
+        "month": "2025-01",
+        "b_minus_a_bp": 7.41,
+        "b_sessions": 22
+      },
+      {
+        "month": "2025-02",
+        "b_minus_a_bp": 7.1,
+        "b_sessions": 20
+      },
+      {
+        "month": "2025-03",
+        "b_minus_a_bp": 7.86,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-04",
+        "b_minus_a_bp": 8.65,
+        "b_sessions": 20
+      },
+      {
+        "month": "2025-05",
+        "b_minus_a_bp": 8.48,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-06",
+        "b_minus_a_bp": 8.19,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-07",
+        "b_minus_a_bp": 8.3,
+        "b_sessions": 23
+      },
+      {
+        "month": "2025-08",
+        "b_minus_a_bp": 8.33,
+        "b_sessions": 21
+      },
+      {
+        "month": "2025-09",
+        "b_minus_a_bp": 8.45,
+        "b_sessions": 22
+      },
+      {
+        "month": "2025-10",
+        "b_minus_a_bp": 8.74,
+        "b_sessions": 23
+      },
+      {
+        "month": "2025-11",
+        "b_minus_a_bp": 9.8,
+        "b_sessions": 20
+      },
+      {
+        "month": "2025-12",
+        "b_minus_a_bp": 10.47,
+        "b_sessions": 19
+      },
+      {
+        "month": "2026-01",
+        "b_minus_a_bp": 12.0,
+        "b_sessions": 21
+      },
+      {
+        "month": "2026-02",
+        "b_minus_a_bp": 10.95,
+        "b_sessions": 20
+      },
+      {
+        "month": "2026-03",
+        "b_minus_a_bp": 8.32,
+        "b_sessions": 22
+      },
+      {
+        "month": "2026-04",
+        "b_minus_a_bp": 9.75,
+        "b_sessions": 20
+      },
+      {
+        "month": "2026-05",
+        "b_minus_a_bp": 8.15,
+        "b_sessions": 20
+      },
+      {
+        "month": "2026-06",
+        "b_minus_a_bp": 8.14,
+        "b_sessions": 22
+      },
+      {
+        "month": "2026-07",
+        "b_minus_a_bp": 8.39,
+        "b_sessions": 23
+      },
+      {
+        "month": "2026-08",
+        "b_minus_a_bp": 6.62,
+        "b_sessions": 21
+      },
+      {
+        "month": "2026-09",
+        "b_minus_a_bp": 6.27,
+        "b_sessions": 22
+      }
+    ]
+  },
+  "m3_staleness_cost": {
+    "lag_months": 2,
+    "sessions": 6828,
+    "sessions_without_served_month": 0,
+    "first_session": "2000-01-03",
+    "last_session": "2026-11-16",
+    "median_abs_bp": 16.95,
+    "p95_abs_bp": 59.05,
+    "max_abs_bp": 147.57,
+    "max_abs_session": "2022-10-21",
+    "share_above_bp": 25.0,
+    "share_above": 0.3357
+  },
+  "today_gap": {
+    "served_percent": 3.46952380952381,
+    "bund_last_percent": 3.45,
+    "served_minus_bund_bp": 1.95
+  },
+  "panel": {
+    "eur_filers_served": 5,
+    "eur_filers_with_wacc": 0,
+    "out_of_coverage": [
+      "AIXA.DE"
+    ]
+  },
+  "verdict": {
+    "c1_median_abs_bp_max": 5.0,
+    "c1_p95_abs_bp_max": 15.0,
+    "c1_passes": false,
+    "decision": "keep_a_fix_label_and_open_arbitrage"
+  }
+}

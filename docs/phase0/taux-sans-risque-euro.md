@@ -101,4 +101,77 @@ M3 ne décide rien : c'est le prix du statu quo, servi à côté.
 
 ## 5. Résultats
 
-*(rempli après la lecture, par `python -m scripts.measure_taux_sans_risque_euro`)*
+Lu le 2026-11-16 vers 12:50 UTC, depuis le poste, par
+`.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro --today 2026-11-16`
+→ `docs/phase0/taux-sans-risque-euro.json`. A : 845 observations
+(1956-05 → 2026-09, CSV `82ffb573…`). B : 7 432 séances
+(1997-08-07 → 2026-11-16) par le vrai `BundesbankClient`.
+
+### 5.1 M1 — le point servi a 76 jours
+
+Dernier point de A : **2026-09-01, 3,4695 %**, la moyenne de septembre.
+**76 jours** après sa date, **47 jours** après la fin du mois qu'il moyenne.
+Le même jour, B sert **3,45 %** à la séance du 2026-11-16.
+
+### 5.2 M2 — B n'est pas le même instrument : C1 tombe
+
+Sur **350 mois communs** (1997-08 → 2026-09), moyenne mensuelle de B moins A :
+
+| mesure | valeur | seuil C1 |
+|---|---|---|
+| écart moyen signé | **+12,85 pb** | — |
+| médiane de \|écart\| | **10,97 pb** | ≤ 5 pb |
+| p95 de \|écart\| | **28,96 pb** | ≤ 15 pb |
+| max \|écart\| | 48,23 pb (2009-03) | — |
+
+**C1 tombe sur ses deux branches.** L'écart n'est pas un bruit : il est
+**signé**, B au-dessus de A presque partout (+6 à +12 pb sur les 24 derniers
+mois, +6,27 pb en septembre 2026). C'est la signature d'un écart de NATURE :
+B est un taux **zéro-coupon** ajusté (Svensson), A une moyenne de
+**rendements** d'obligations à coupon, et sur une courbe montante le
+zéro-coupon passe au-dessus du rendement. Le §2 M4 l'annonçait ; la mesure le
+chiffre à ~13 pb, cinq fois les 2,81 pb que la BCE publie pour sa propre
+courbe AAA — ce n'est donc pas le seul effet comptant/pair, et la cause exacte
+n'est pas établie ici.
+
+### 5.3 M3 — le prix du retard est plus lourd que l'écart de nature
+
+Sur **6 828 séances** depuis le 2000-01-03, la valeur que la règle actuelle
+servirait (A du mois civil deux mois avant) contre B du jour :
+
+- médiane de |écart| **16,95 pb**, p95 **59,05 pb** ;
+- pire **147,57 pb**, le **2022-10-21** (remontée des taux de 2022) ;
+- **33,6 %** des séances au-delà de 25 pb.
+
+Aujourd'hui l'écart est petit (**+1,95 pb**, 3,4695 contre 3,45) : c'est un
+hasard du moment, pas une propriété de la règle. Dans le MEDAF, le taux sans
+risque entre **sans coefficient** dans le coût des fonds propres : 59 pb au
+p95, ce sont 59 pb de coût des fonds propres.
+
+### 5.4 Couverture — cinq émetteurs, aucun WACC
+
+Les cinq émetteurs à comptes en EUR du panel (`ASML`, `SAP`, `SNY`, `STLA`,
+`PHG`) servent le même bloc A (3,4695 %, 2026-09-01). **Aucun ne sert de
+WACC** : la valeur de marché des fonds propres est `null`
+(`quote_currency_differs_from_presentation_currency`, cotation en USD,
+ratio d'ADR inconnu). Le taux sans risque euro n'atteint donc aujourd'hui
+que le **coût des fonds propres** de ces titres, jamais leur WACC ni leur DCF.
+`AIXA.DE` : 404 `out_of_coverage`, comme annoncé au §0.
+
+### 5.5 Ce que la mesure tranche, et ce qu'elle ne tranche pas
+
+1. **B ne remplace pas A** (C1). Rien ne change de source dans `app/` sur
+   cette mesure.
+2. **Le libellé « du jour » est faux pour l'euro**, quel que soit le verdict
+   (`value_creation_spread.bases.wacc.spot_inputs` : `sovereign_10y_of_the_day`
+   sur un point de 76 jours). Correction à part : **R11-1a**, sans changer de
+   série — dire `monthly_average` et l'âge du point pour l'euro.
+3. **Écart au §3, écrit ici et non caché** : le §3 envoyait le choix
+   d'instrument en ticket `arbitrage`. La doctrine interdit un ticket pour une
+   question qu'une mesure peut trancher, et il en reste une : un candidat C de
+   même NATURE que A — rendement quotidien des titres fédéraux cotés à
+   ~10 ans de durée résiduelle, publié par la même Bundesbank — n'a pas été
+   mesuré. S'il passe C1 contre A, il supprime l'arbitrage (fraîcheur de B,
+   nature de A). D'où **R11-0b** : son protocole écrit avant lecture, même C1,
+   même sonde. Le ticket ne s'ouvre que si C tombe aussi, avec les deux
+   écarts chiffrés ici (nature +12,85 pb contre retard 16,95 / 59,05 pb).

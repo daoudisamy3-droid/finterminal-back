@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-16 19:35 UTC",
+      "statut": "EN COURS",
+      "chantier": "R16-0 — accumulation d'un bloc 13D/G : la comparaison au dépôt précédent (Phase 0)",
+      "mis_a_jour": "2026-11-16 19:45 UTC",
       "reveil_precedent": "2026-11-16 19:35 UTC (pilote local) — R14-0, la sonde de la présence dans les fonds islamiques US (lecture SEC à lancer sur le poste)",
       "reveil_prochain": "prochain réveil : R15 (aucune ligne F… n'est PRÊT)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"

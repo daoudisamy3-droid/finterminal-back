@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 15:50 UTC",
-      "reveil_precedent": "2026-11-16 15:50 UTC (pilote local) — R3-2 passe LIVRÉ (front#85 fusionnée à 15:37, la CI redémarre)",
-      "reveil_prochain": "prochain réveil : R11-0b ou R11-1a au tour du back, puis R7-2, R8-2 ou R9-2 si leur back est déployé",
+      "mis_a_jour": "2026-11-16 16:10 UTC",
+      "reveil_precedent": "2026-11-16 16:10 UTC (pilote local) — R11-0b : le taux euro servi est la moyenne mensuelle d'une série quotidienne Bundesbank, qui le remplacera (R11-1b)",
+      "reveil_prochain": "prochain réveil : une ligne front (R7-2, R8-2 ou R9-2 si leur back est déployé), puis R11-1b au tour du back",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 74 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 75 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 155 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -118,8 +118,8 @@
     { "ref": "R10-0", "type": "lot", "titre": "Croissance durable — Phase 0", "etat": "LIVRÉ", "pr": "#276", "note": "C1 tombe : 5 titres sur 10 (RIO 6,44 %, AIXA.DE 8,06 %, EOG 9,60 %, MPWR 11,41 %, 6525.T 10,95 %). Les cinq autres n'ont aucun dividende servi : TMDX, TTAN, KEX, ARDX aucun point (absence ≠ zéro), RS s'arrête en 2014 (trou de chaîne). Base d'ouverture, médiane 5 ans à servir, bloc dans /quality" },
     { "ref": "R10-1", "type": "lot", "titre": "Croissance durable — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "C1 de R10-0. Débloquer par mesure : (1) le tag du dividende de RS après 2014 ; (2) établir sur le 10-K (rubrique 5) si une absence de tag peut se servir comme un zéro cité — dépend de www.sec.gov, refusé au poste" },
     { "ref": "R11-0", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : fraîcheur et instrument", "etat": "LIVRÉ", "pr": "#282", "note": "Point servi : septembre, 76 jours. C1 tombe : le Bund quotidien (zéro-coupon) s'écarte de 10,97 pb en médiane, 28,96 au p95, +12,85 signé. Le retard coûte 16,95 pb en médiane, 59,05 au p95. Aucun WACC sur les cinq émetteurs EUR ; AIXA.DE hors couverture" },
-    { "ref": "R11-0b", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : le rendement quotidien de même nature", "etat": "PRÊT", "pr": "—", "note": "Rendement quotidien des titres fédéraux cotés ~10 ans (Bundesbank), même C1 que R11-0 ; passe → R11-1b change la source, tombe → un ticket arbitrage" },
-    { "ref": "R11-1a", "type": "lot", "titre": "Taux sans risque euro — le libellé « du jour » faux pour l'euro", "etat": "PRÊT", "pr": "—", "note": "spot_inputs dit sovereign_10y_of_the_day sur un point mensuel de 76 jours : dire la nature réelle pour l'euro, sans changer de série" },
+    { "ref": "R11-0b", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : le rendement quotidien de même nature", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "C passe : sur 441 mois la série servie (OCDE) est la moyenne mensuelle du rendement quotidien des titres fédéraux à 9-10 ans (écart médian 0,00 pb, pire 0,46). C est du jour (3,38 % le 16/11 contre 3,4695 % servi pour septembre). Retard racheté : 16,91 pb en médiane, 53,42 au p95. Aucun ticket ; R11-1a absorbée par R11-1b" },
+    { "ref": "R11-1b", "type": "lot", "titre": "Taux sans risque euro — servir le rendement quotidien des titres fédéraux à 9-10 ans", "etat": "PRÊT", "pr": "—", "note": "Changer la série EUR de RISK_FREE_BY_CURRENCY pour la série quotidienne Bundesbank (UMU R0910), date de séance et nature servies ; rend vrai le libellé « du jour » (ex-R11-1a) ; repli si Bundesbank muette décidé en Phase 0, jamais en silence" },
     { "ref": "R12", "type": "lot", "titre": "Auditeur et attestation du contrôle interne", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools AuditorInfo." },
     { "ref": "R13", "type": "lot", "titre": "Dilution à venir : programme ATM, enregistrement S-3", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Qualité. Source : edgartools Prospectus424B." },
     { "ref": "R14", "type": "lot", "titre": "Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana)", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Halal. Source : SEC N-PORT." },
@@ -191,6 +191,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 16:10 UTC", "etape": "Pilote local : R11-0b, le rendement quotidien de même nature (#PRNUM)", "resultat": "Protocole poussé avant lecture (9fa91a8). La série euro servie (OCDE, mensuelle) est exactement la moyenne mensuelle du rendement quotidien Bundesbank des titres fédéraux à 9-10 ans : 441 mois, écart médian 0,00 pb. Cette série est du jour (3,38 % le 16/11). Aucun ticket arbitrage : la mesure tranche. R11-1a absorbée par R11-1b.", "suite": "Une ligne front (R7-2, R8-2, R9-2), puis R11-1b (changer la source)." },
     { "date": "2026-11-16 15:50 UTC", "etape": "Pilote local : R3-2 passe LIVRÉ (front#85)", "resultat": "La facturation GitHub est rétablie : front#85 (solidité financière, onglet Valorisation) a passé sa CI et fusionné à 15:37 UTC, #281 (F10) à 15:26. Aucun code : la file suit.", "suite": "R11-0b ou R11-1a au tour du back ; R7-2, R8-2, R9-2 côté front." },
     { "date": "2026-11-16 12:40 UTC", "etape": "Pilote local : R11-0, Phase 0 du taux sans risque euro (#282)", "resultat": "Le taux euro servi (Bund 10 ans, moyenne mensuelle OCDE) a 76 jours. Le Bund quotidien Bundesbank refusé par C1 : 10,97 pb de médiane, 28,96 au p95, +12,85 signé (zéro-coupon). Le retard coûte 16,95 pb en médiane, 59,05 au p95. #280 et #281, devenues en conflit après le squash de #279, remises à jour par fusion de main.", "suite": "Une ligne front ; puis R11-0b (rendement quotidien de même nature) ou R11-1a (libellé)." },
     { "date": "2026-11-16 12:45 UTC", "etape": "Pilote local : F21 passe LIVRÉ (front#83), sonde de D14", "resultat": "front#83 fusionnée à 12:12, seize minutes après #278 (ordre prévu inversé) ; payload v2 de portfolio_sizing vérifié au MCP. D14 : protocole poussé avant lecture, sonde de RS livrée et testée (12 tests) ; la lecture SEC exige le contact du poste, D14 BLOQUÉE avec sa commande. front#84 (F10) verte, laissée au pilote.", "suite": "Après la fusion de front#84 : F10 LIVRÉ dans une PR back. Puis R11 (back), R7-2 / R8-2 / R9-2 au tour du front." },

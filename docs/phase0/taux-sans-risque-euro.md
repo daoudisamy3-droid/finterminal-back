@@ -237,3 +237,50 @@ que sa fraîcheur).
 
 Dans les deux cas **R11-1a** (le libellé « du jour ») reste à faire tant que A
 est servie. Aucun code dans `app/` dans cette PR.
+
+## 7. R11-0b — résultats
+
+Lu le 2026-11-16 vers 16:00 UTC, depuis le poste, par
+`.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro_c --today 2026-11-16`
+→ `docs/phase0/taux-sans-risque-euro-c.json`. A : 845 observations, **même CSV
+qu'au §5** (`82ffb573…`). C : **8 465 séances** (1990-01-05 → 2026-11-16).
+
+### 7.1 M2c — A est la moyenne mensuelle de C
+
+Sur **441 mois communs** (1990-01 → 2026-09) : écart moyen signé **0,00 pb**,
+médiane de |écart| **0,00 pb**, p95 **0,00 pb**, pire **0,46 pb** (2026-09).
+**C1 passe**, et pas de justesse : la série servie par FRED/OCDE **est** la
+moyenne arithmétique des séances de C. Le point de septembre servi,
+3,4695238… %, est une moyenne de 21 valeurs à deux décimales ; C porte 22
+séances en septembre, d'où les 0,46 pb (une séance que l'OCDE n'a pas
+comptée, ou une valeur révisée depuis — non tranché, sans effet sur C1).
+
+### 7.2 M5 — C est du jour
+
+Dernière séance de C : **2026-11-16, 3,38 %**, âge **0 jour** (≤ 7). Le même
+jour, A sert 3,4695 % (septembre) : **9 pb** d'écart aujourd'hui. La valeur du
+jour a été lue vers 16:00 UTC ; qu'elle soit définitive ou provisoire à cette
+heure n'est pas établi ici. **C passe le §6.3.**
+
+### 7.3 M3c et M6 — ce que le changement de source rachète
+
+- **M3c**, prix du retard contre C, sur 6 828 séances depuis 2000 : médiane
+  **16,91 pb**, p95 **53,42 pb**, pire **141,57 pb** (2022-10-21), **31,2 %**
+  des séances au-delà de 25 pb. C'est ce que R11-1b supprime.
+- **M6**, B − C séance par séance sur 7 432 séances : **+12,80 pb** en
+  moyenne signée, 11,00 en médiane de |écart|, +7,0 pb le 2026-11-16. L'écart
+  de nature du §5.2 (+12,85 pb) est **tout entier entre B et les deux autres** :
+  le zéro-coupon de Svensson n'est pas le rendement des titres cotés.
+
+### 7.4 Ce que la mesure tranche
+
+1. **C remplace A** pour le taux sans risque des comptes en euros, dans
+   **R11-1b** : même émetteur, même maturité, même nature — A n'en est que la
+   moyenne mensuelle publiée avec ~47 jours de retard. Aucun ticket
+   `arbitrage` : la question est tranchée par la mesure.
+2. **R11-1a est absorbée par R11-1b** : servir C rend le libellé
+   `sovereign_10y_of_the_day` vrai pour l'euro. Le corriger à part sur A
+   aurait été défait par la PR suivante.
+3. Hors lot, nommé : B (la courbe de la page Macro) reste le zéro-coupon, à
+   juste titre pour une courbe ; c'est le taux d'actualisation qui change de
+   série, pas la courbe.

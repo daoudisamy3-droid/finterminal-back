@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 11:20 UTC — pilote local : F9a passe LIVRÉ (fiche d'ordre)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:05 (premier essai refusé :
+  la branche `verrou-agent` existe, le commit doit avoir son parent) ; aucun
+  ticket `arbitrage` ouvert, aucune PR back ouverte.
+- **`front#81`** (fiche d'ordre) fusionnée à 10:55 UTC : la ligne F9 se découpe
+  en **F9a `LIVRÉ`** et **F9b `PRÊT`** (dimensionnement).
+- **F9b non commencée** : route neuve, fixture à produire par la vraie route, même
+  taille que F9a (onze fichiers) — écrit « à prendre en Opus » dans la ligne.
+- Rien dans `app/`. Suite : une ligne back (R10…), puis F9b.
+
 ## 2026-11-16 11:05 UTC — pilote local : R9-1, les six montants de `.info`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:42 ; aucun ticket

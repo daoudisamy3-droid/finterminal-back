@@ -40,7 +40,8 @@ dans la description d'où il vient.
 
 ## Plafonds servis
 
-10 pour 23 outils ; 9 `short_interest` ; 7 `risk_metrics` ; 5
+10 pour 22 outils ; 9 `short_interest` ; 7 `risk_metrics`,
+`ownership_filings` (26 Ko depuis `block_changes`, R16-1b) ; 5
 `valuation_bands`, `fundamentals`, `dcf`, `estimate_revisions`,
 `analyst_actions` ; 3 `shareholder_returns`, `implied_volatility` ; 2
 `fundamentals_long`. Refusés : `ohlcv`, `filings`, `insiders`, `quality`,

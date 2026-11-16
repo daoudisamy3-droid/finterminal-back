@@ -907,8 +907,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (`partial_disclosure`) d'un `null` par arbitrage de budget de temps
         (`parse_budget_exhausted`).
 
+        `block_changes` compare chaque bloc au dépôt précédent du MÊME
+        `holder_cik` (jamais du même nom), joint par `accession_number` :
+        Δ des actions et Δ du pourcentage TOUJOURS ensemble — sur CVI, Icahn
+        garde 71 201 875 actions et passe de 70,8 % à 64,1 % : le capital a
+        changé, pas sa ligne. `status` nomme chaque absence de Δ
+        (`no_holder_cik`, `no_previous_in_window`, `previous_unreadable`,
+        `row_unreadable`, `previous_ambiguous`) ; `window.full` dit si la
+        liste a été coupée à 20 dépôts, un précédent pouvant être au-delà.
+
         US uniquement -> 404. Endpoint LENT : jusqu'à 5,9 s mesuré, plafond
-        dur à 18 s au-delà duquel il rend 503.
+        dur à 18 s au-delà duquel il rend 503. Poids : jusqu'à 26 Ko.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/ownership-filings")
 

@@ -101,7 +101,7 @@ M3 ne décide rien : c'est le prix du statu quo, servi à côté.
 
 ## 5. Résultats
 
-Lu le 2026-11-16 vers 12:50 UTC, depuis le poste, par
+Lu le 2026-11-16 vers 12:35 UTC, depuis le poste, par
 `.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro --today 2026-11-16`
 → `docs/phase0/taux-sans-risque-euro.json`. A : 845 observations
 (1956-05 → 2026-09, CSV `82ffb573…`). B : 7 432 séances

@@ -148,7 +148,7 @@ le vrai front en production ; codée au labo seulement, elle compte « en partie
 | F17 | Front — corrections d'affichage (positions à 1 440 px, légende de la matrice) | **BLOQUÉ** — après le bloc équipe (règle du 2026-10-25) | Relevées à la fin de la vague 2. |
 | F18 | Front — projection à 3 ans et frontière efficiente | **BLOQUÉ** — attend Daoudi | À arbitrer : la doctrine garde la projection Monte Carlo du DCA en arbitrage. Ticket `arbitrage` à ouvrir quand le bloc arrivera en tête. |
 | F19 | Front — logo définitif | **BLOQUÉ** — attend Daoudi | Logo provisoire (piste A) en place ; Daoudi a « une autre idée ». |
-| F20 | Front — correctif : l'en-tête de la fiche affiche « P/E TTM — » | PRÊT | Mesuré en production le 2026-11-16 sur AAPL : l'en-tête sert « — » quand la carte Synthèse de la même page sert **39,7**. Trouver pourquoi les deux ne lisent pas la même valeur ; une seule source pour les deux. |
+| F20 | Front — correctif : l'en-tête de la fiche affiche « P/E TTM — » | **LIVRÉ** `front#77` (fusionnée le 2026-11-16 à 03:20 UTC) | Cause : l'en-tête lisait le P/E dans `/quote`, qui n'en porte aucun (corps AAPL et EOG) ; la carte Synthèse le lisait dans `/ratios` (`trailingPE`). Une seule source : l'en-tête appelle `useTickerRatios`, même clé de requête que la carte, quatre états. `check:header-pe` 20 vérifications (AAPL 39,7, EOG 10,2, RIVN sans P/E historique → « — », jamais le prévisionnel) |
 
 ## Bloc « Reste à faire » — les feuilles de l'Arborescence hors bloc équipe et hors front
 

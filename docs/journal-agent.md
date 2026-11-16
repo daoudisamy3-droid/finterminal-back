@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 03:35 UTC — pilote local : F20 passe LIVRÉ (front#77)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:25 ; aucune PR ni
+  ticket `arbitrage` ouvert.
+- `front#77` (P/E de l'en-tête de la fiche) a fusionné à 03:20, **après**
+  R7-0 : la dernière ligne livrée est donc front, et sa mise à jour de file
+  manquait. F20 passe `LIVRÉ` ici. Lots 59/146.
+- Suite, par l'alternance : R7-1 (back, le bloc `sec_entity`), puis F6c.
+
 ## 2026-11-16 03:40 UTC — routine cloud : R7-0, Phase 0 du profil enrichi SEC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 03:02), posé à 03:04 ;

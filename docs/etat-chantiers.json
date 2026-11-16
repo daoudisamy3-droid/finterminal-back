@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 16:10 UTC",
-      "reveil_precedent": "2026-11-16 16:10 UTC (pilote local) — R11-0b : le taux euro servi est la moyenne mensuelle d'une série quotidienne Bundesbank, qui le remplacera (R11-1b)",
-      "reveil_prochain": "prochain réveil : une ligne front (R7-2, R8-2 ou R9-2 si leur back est déployé), puis R11-1b au tour du back",
+      "mis_a_jour": "2026-11-16 16:15 UTC",
+      "reveil_precedent": "2026-11-16 16:15 UTC (pilote local) — R7-2 passe LIVRÉ (front#86, identité déclarée à la SEC dans la Vue d'ensemble, fusionnée à 16:07)",
+      "reveil_prochain": "prochain réveil : R11-1b au tour du back, puis R8-2 ou R9-2 côté front",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 75 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 76 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 155 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -108,7 +108,7 @@
     { "ref": "R6", "type": "lot", "titre": "VaR et CVaR du portefeuille", "etat": "LIVRÉ", "pr": "#188", "note": "Clos sans code le 2026-11-16 : VaR et CVaR servies (95 % : 2,553 % et 3,801 %, vérifié sur le payload MCP), le 99 % reste null faute de 504 observations." },
     { "ref": "R7-0", "type": "lot", "titre": "Profil enrichi SEC — Phase 0", "etat": "LIVRÉ", "pr": "#262", "note": "C1 passe : 11 sur 11 titres couverts par la SEC portent SIC, catégorie, fin d'exercice et places. Seules les places divergent entre les deux CIK (vides côté déclarant) : le relais lit le CIK de la table. category porte <br> (DMRC), TTAN clôt au 31 janvier. Bloc ≤ 339 o contre 54 à 184 Ko pour l'index." },
     { "ref": "R7-1", "type": "lot", "titre": "Profil enrichi SEC — le bloc sec_entity", "etat": "LIVRÉ", "pr": "#264", "note": "sec_entity à côté de data dans /profile et ticker_profile, CIK de la table : sic, catégorie en liste, fin d'exercice MMDD et --MM-DD, paires ticker/place, État d'incorporation. Rejoué sur les 13 titres de la Phase 0 (11 servis, < 1 Ko). Quatre raisons d'absence, profil toujours servi. Payload MCP à vérifier après déploiement (TTAN : 0131)." },
-    { "ref": "R7-2", "type": "lot", "titre": "Profil enrichi SEC — l'affichage dans la Vue d'ensemble", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R7-1 (fixture de la vraie route)." },
+    { "ref": "R7-2", "type": "lot", "titre": "Profil enrichi SEC — l'affichage dans la Vue d'ensemble", "etat": "LIVRÉ", "pr": "front#86", "note": "bloc Identité déclarée à la SEC en bas de la Vue d'ensemble, sur l'enveloppe de /profile (aucune requête de plus) ; fin d'exercice lue, jamais supposée en décembre (TTAN 31 janvier) ; null = non déclaré à la SEC ; fixture de la vraie route, 37 check:* à 0" },
     { "ref": "R8-0", "type": "lot", "titre": "Équivalent en euro au cours du jour — Phase 0 (source et devises)", "etat": "LIVRÉ", "pr": "#271", "note": "Arbitrage #266 tranché par Daoudi : montant dans la devise publiée, équivalent en euro au cours actuel entre parenthèses. Protocole poussé avant la lecture (802cfbf), 26 cotations, 14 devises (Daoudi : USD, DKK, JPY). D1 passe : spot Yahoo EUR<C>=X inversé, daté, à 0,76 % au pire du fixing BCE. <C>EUR=X écarté (quatre chiffres, faux de 1 % sur le SAR). La BCE ne publie ni SAR ni TWD." },
     { "ref": "R8-1", "type": "lot", "titre": "Équivalent en euro — le taux servi à côté des montants", "etat": "LIVRÉ", "pr": "#273", "note": "eur_equivalent à côté de data dans /fundamentals/long et ticker_fundamentals_long : euros pour une unité de data.currency, spot EUR<C>=X inversé et horodaté, repli fixing BCE < 5 j nommé, sinon null + fx_unavailable, jamais un croisement par le dollar. Un taux par payload (une seule devise). Rejoué sur les vraies sources : DKK 0,133777. Payload MCP à vérifier après déploiement" },
     { "ref": "R8-2", "type": "lot", "titre": "Équivalent en euro — l'affichage « (≈ x € au cours du jour) »", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R8-1 : fixture produite par la vraie route ; taux, source et heure visibles" },
@@ -191,6 +191,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 16:15 UTC", "etape": "Pilote local : R7-2 passe LIVRÉ (front#86)", "resultat": "front#86 (bloc Identité déclarée à la SEC, Vue d'ensemble) a fusionné à 16:07 UTC ; R7-1 relu au MCP avant (TTAN : fin d'exercice 0131). Aucun code : la file suit.", "suite": "R11-1b au tour du back ; R8-2, R9-2 côté front." },
     { "date": "2026-11-16 16:10 UTC", "etape": "Pilote local : R11-0b, le rendement quotidien de même nature (#284)", "resultat": "Protocole poussé avant lecture (9fa91a8). La série euro servie (OCDE, mensuelle) est exactement la moyenne mensuelle du rendement quotidien Bundesbank des titres fédéraux à 9-10 ans : 441 mois, écart médian 0,00 pb. Cette série est du jour (3,38 % le 16/11). Aucun ticket arbitrage : la mesure tranche. R11-1a absorbée par R11-1b.", "suite": "Une ligne front (R7-2, R8-2, R9-2), puis R11-1b (changer la source)." },
     { "date": "2026-11-16 15:50 UTC", "etape": "Pilote local : R3-2 passe LIVRÉ (front#85)", "resultat": "La facturation GitHub est rétablie : front#85 (solidité financière, onglet Valorisation) a passé sa CI et fusionné à 15:37 UTC, #281 (F10) à 15:26. Aucun code : la file suit.", "suite": "R11-0b ou R11-1a au tour du back ; R7-2, R8-2, R9-2 côté front." },
     { "date": "2026-11-16 12:40 UTC", "etape": "Pilote local : R11-0, Phase 0 du taux sans risque euro (#282)", "resultat": "Le taux euro servi (Bund 10 ans, moyenne mensuelle OCDE) a 76 jours. Le Bund quotidien Bundesbank refusé par C1 : 10,97 pb de médiane, 28,96 au p95, +12,85 signé (zéro-coupon). Le retard coûte 16,95 pb en médiane, 59,05 au p95. #280 et #281, devenues en conflit après le squash de #279, remises à jour par fusion de main.", "suite": "Une ligne front ; puis R11-0b (rendement quotidien de même nature) ou R11-1a (libellé)." },

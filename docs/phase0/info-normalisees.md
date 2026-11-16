@@ -93,4 +93,79 @@ Et pour les contrôler : `currency`, `financialCurrency`, `marketCap`,
 
 ## 5. Résultats
 
-*(à remplir après la lecture)*
+Lu le 2026-11-16 à 08:24:34 UTC par `yfinance` 0.2.66 depuis le poste, 36 s
+après le commit du protocole (`9715570`, 08:23:58 UTC) ; seule lecture
+antérieure, celle de `RIO.L` déclarée au §0. Rejouer :
+`python -m scripts.measure_info_normalisees` (relit
+`info-normalisees-brut.json`, écrit `info-normalisees.json`). Aucun écart au
+protocole dans la lecture.
+
+### 5.1 Présence (T1, C1)
+
+| Clé | Panel A | C1 |
+|---|---|---|
+| `enterpriseValue`, `ebitda`, `freeCashflow`, `totalDebt`, `totalCash` | 10 / 10 | passe |
+| `floatShares` | 9 / 10 (AIXA.DE muet) | passe |
+| `mostRecentQuarter`, `lastFiscalYearEnd` | 10 / 10 | passent : servis à côté (C5) |
+
+### 5.2 Devise (T2, T4, C2) — l'EV n'est dans AUCUNE devise
+
+| Montant | `RIO.L` / `RIO` | `NOVO-B.CO` / `NVO` | C2 |
+|---|---|---|---|
+| `ebitda`, `freeCashflow`, `totalDebt`, `totalCash` | écart 0 | écart 0 | devise des comptes, servi partout |
+| `marketCap` | −25,5 % | +484,7 % | devise de cotation (T4 = 1,000 sur 13 titres sur 13) |
+| `enterpriseValue` | −21,0 % | +384,3 % | **échoue** |
+
+T2 attendait l'EV dans une devise ou dans l'autre ; la mesure montre qu'il est
+**la capitalisation en devise de COTATION plus la dette et moins la trésorerie
+en devise des COMPTES, additionnées sans conversion**. NVO : 183,52 G (USD) +
+134,48 G (DKK) − 46,35 G (DKK) = 271,65 G, servi 271,68 G. Le ratio qui en
+sort est faux d'autant : `enterpriseToEbitda` vaut **1,496** sur NVO contre
+**7,248** sur NOVO-B.CO pour la même société et le même EBITDA ;
+`enterpriseToRevenue` **0,814** contre **3,944**. Même mélange sur RIO.L
+(GBP et USD).
+
+Décision C2 appliquée : `ebitda`, `freeCashflow`, `totalDebt`, `totalCash`
+servis avec `financialCurrency` ; `enterpriseValue` servi seulement quand
+`currency` (pence ramenés en livres) égale `financialCurrency`, `null`
+sinon. **Seul écart au protocole, écrit ici** : la raison sera nommée
+`quote_and_financial_currency_differ` et non `currency_basis_unmeasured`,
+puisque la base EST mesurée — et elle est mélangée.
+
+### 5.3 Identité de l'EV (T5, C3)
+
+Mesurée sur les 10 titres du panel A (tous cotés dans la devise de leurs
+comptes). Sous 5 % sur 9 : 0 à 0,04 % sur les sept US hors RIO, 3,5 % sur
+AIXA.DE, 4,2 % sur RIO. **6525.T à 10,3 %** (EV 1 371 G¥ contre 1 243 G¥ de
+composantes) : cause non lue ici. Un titre sur trois requis : **C3 ne se
+déclenche pas**, l'EV est servi tel que Yahoo le sert, jamais recalculé, et
+l'écart de 6525.T reste nommé dans ce document.
+
+### 5.4 Flottant (T6, C4)
+
+**RIO : `floatShares` 1 432 M pour `sharesOutstanding` 1 255 M (114 %)**,
+88 % des `impliedSharesOutstanding` (1 626 M) : le nombre d'actions de Yahoo
+ne compte que Rio Tinto plc, le flottant compte le groupe à double cotation.
+C4 s'applique : **aucune part flottante servie**, le nombre brut seul. Ailleurs
+de 69 % (TTAN, sur les actions implicites) à 99,7 % (EOG).
+
+### 5.5 Poids (T7)
+
+274 octets au plus par titre au format servi (JSON compact), sur 6525.T.
+
+### 5.6 Trouvé en mesurant : la dette D13
+
+Les ratios servis aujourd'hui par `/ratios` et `ticker_ratios` sur une
+cotation dont la devise diffère de celle des comptes **héritent du mélange** :
+vérifié sur le payload MCP du 2026-11-16, `ticker_ratios("NVO")` sert
+`enterpriseToEbitda` 1,496 et `enterpriseToRevenue` 0,814 (et
+`priceToSalesTrailing12Months` 0,550, non mesuré ici). Aucun test rouge.
+Ouvert en dette **D13** dans `docs/chantiers.md`, à traiter avant R9-1.
+
+### 5.7 La suite, découpée
+
+- **D13** (back) : les ratios de `/ratios` qui mêlent les deux devises.
+- **R9-1** (back) : un bloc des six clés à côté des ratios, montants en devise
+  des comptes nommée, EV `null` nommé quand les devises diffèrent, flottant
+  brut seul, `mostRecentQuarter` et `lastFiscalYearEnd` à côté.
+- **R9-2** (front) : l'affichage dans l'onglet Valorisation.

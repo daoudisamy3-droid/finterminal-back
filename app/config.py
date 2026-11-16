@@ -334,6 +334,11 @@ CACHE_TTL: dict[str, int] = {
     # mesuré — jusqu'à expiration. 7 jours, c'était une semaine de faux.
     "splits": 86400,
     "filings": 86400,
+    # Index `submissions` relu pour les NOUVEAUX dépôts de la watchlist (R22-1).
+    # La SEC le publie à jour en moins d'une seconde ; 15 min coûtent au pire
+    # 0,7 Mo et une requête par titre par quart d'heure d'ouverture du panneau
+    # (`docs/phase0/depots-watchlist.md` §5). Clé distincte de `filings`.
+    "filings_fresh": 900,
     # Profil : identité, devise, place, fuseau. Stable d'une semaine à l'autre,
     # d'où 7 jours. Ce TTL ne couvre QUE ces champs-là : `/portfolio/summary` a
     # lu son prix sous cette clé et servi les clôtures du 14/08 jusqu'au 20/08

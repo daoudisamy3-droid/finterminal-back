@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 22:15 UTC",
-      "reveil_precedent": "2026-11-16 22:15 UTC (pilote local) — R22-0 : Phase 0 des nouveaux dépôts SEC de la watchlist",
-      "reveil_prochain": "prochain réveil : ligne front PRÊT s'il y en a, sinon R22-1",
+      "mis_a_jour": "2026-11-16 22:45 UTC",
+      "reveil_precedent": "2026-11-16 22:45 UTC (pilote local) — R22-1 : la route et l'outil des nouveaux dépôts SEC de la watchlist",
+      "reveil_prochain": "prochain réveil : ligne front PRÊT s'il y en a, sinon R22-2 (affichage) après vérification de R22-1 au MCP",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 92 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 93 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 169 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -143,8 +143,8 @@
     { "ref": "R21-1", "type": "lot", "titre": "État de séance dans la watchlist — market_state dans watchlist_metrics", "etat": "LIVRÉ", "pr": "#302", "note": "market_state brut et market_state_at (ISO UTC) dans chaque ligne de watchlist_metrics, même relevé caché 60 s, aucun appel de plus ; absence nommée ; aucune traduction ouvert/fermé ; shape_version v2, +149 o par ligne. Payload MCP à vérifier après déploiement." },
     { "ref": "R21-2", "type": "lot", "titre": "État de séance dans la watchlist — l'affichage", "etat": "LIVRÉ", "pr": "front#91", "note": "Colonne État de séance de la Watchlist : valeur brute et heure UTC, sans traduction ni couleur. R21-1 vérifié au MCP (v2, 6 lignes sur 6). check:watchlist-session 36 vérifications." },
     { "ref": "R22-0", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — Phase 0", "etat": "LIVRÉ", "pr": "#304", "note": "Index submissions déjà lu : heure d'acceptation 62/62 (le jour UTC diffère de filingDate 9 fois) ; 21 dépôts à 30 jours sur la watchlist, 74 % de formes d'initiés ; 5,3 Ko à 30 jours, 50,6 Ko à 25 titres. La SEC publie l'index à jour en moins d'une seconde : le retard vient du cache de 24 h. Flux Atom écarté. docs/phase0/depots-watchlist.md" },
-    { "ref": "R22-1", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — la route", "etat": "PRÊT", "pr": "—", "note": "Index submissions sous une clé dédiée de 15 min, à la demande ; par ligne forme, famille (initiés / autres, liste fermée), items, accepted_at UTC, lien d'index EDGAR ; tri par accepted_at ; 30 jours ; 6525.T nommé hors couverture. Aucun verdict." },
-    { "ref": "R22-2", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — l'affichage", "etat": "BLOQUÉ", "pr": "—", "note": "Après R22-1. Front : fixture produite par la vraie route, initiés repliables." },
+    { "ref": "R22-1", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — la route", "etat": "LIVRÉ", "pr": "#305", "note": "GET /portfolio/watchlist/filings et l'outil watchlist_filings (96 outils). Index submissions relu sous 15 min (clé à part), fenêtre et tri sur l'heure d'acceptation UTC, famille initiés/autres en liste fermée, chaque titre nommé avec son état (6525.T hors couverture). Rejoué sur la Phase 0 : 21 dépôts à 30 jours, identique titre par titre. Payload MCP à vérifier après déploiement." },
+    { "ref": "R22-2", "type": "lot", "titre": "Nouveaux dépôts SEC des titres suivis — l'affichage", "etat": "PRÊT", "pr": "—", "note": "Dès #305 fusionnée. Front, Portefeuille › Watchlist : panneau à la demande, fixture de la vraie route sur les index figés de la Phase 0, initiés repliables, 6525.T dit hors couverture." },
     { "ref": "R23", "type": "lot", "titre": "Structure par terme des futures VIX, SKEW, instantané des indices", "etat": "PRÊT", "pr": "—", "note": "P2 · Marchés › Volatilité. Source : Cboe (JSON du CDN)." },
     { "ref": "R24", "type": "lot", "titre": "Estimation du PIB en temps réel", "etat": "PRÊT", "pr": "—", "note": "P2 · Macro › Cycle & récession. Source : FRED GDPNOW." },
     { "ref": "R25", "type": "lot", "titre": "Rapport hebdomadaire pétrole, perspectives à court terme", "etat": "PRÊT", "pr": "—", "note": "P2 · Macro › Énergie & commerce mondial. Source : EIA (clé gratuite). En partie fait : ['back #107 + front #58', 'Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend EIA_API_KEY ; celui du gaz est déjà là, publié par l’EIA…" },
@@ -207,6 +207,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 22:45 UTC", "etape": "Pilote local : R22-1, la route des nouveaux dépôts SEC de la watchlist", "resultat": "Route et outil watchlist_filings (96 outils) : index SEC relu sous 15 min au lieu de 24 h, heure d'acceptation UTC, initiés repliables. Rejoué sur la Phase 0 : 21 dépôts à 30 jours, identique titre par titre. #303 fermée en doublon de #304.", "suite": "R22-2 (affichage) une fois R22-1 vérifiée au MCP, ou une ligne front PRÊT." },
     { "date": "2026-11-16 22:15 UTC", "etape": "Pilote local : R22-0, ce que l'index SEC dit des nouveaux dépôts de la watchlist", "resultat": "Heure d'acceptation sur 62 lignes sur 62 ; 21 dépôts à 30 jours, dont 74 % d'initiés ; 5,3 Ko servis. La SEC publie l'index à jour en moins d'une seconde : le retard vient de notre cache de 24 h, R22-1 lira sous 15 min. Flux Atom écarté.", "suite": "R22-1 (back), ou une ligne front PRÊT." },
     { "date": "2026-11-16 22:00 UTC", "etape": "Pilote local : R21-2, clos côté file", "resultat": "front#91 (colonne État de séance de la Watchlist) était fusionné à 21:43 UTC ; la ligne restait BLOQUÉE. R21-1 vérifié au MCP : v2, market_state sur 6 lignes sur 6.", "suite": "R22 (back)." },
     { "date": "2026-11-16 21:30 UTC", "etape": "Pilote local : R21-1, l'état de séance dans watchlist_metrics", "resultat": "market_state brut et market_state_at (ISO UTC) servis dans chaque ligne, lus dans le relevé de cotation déjà caché 60 s (aucun appel de plus), absence nommée, aucune traduction ouvert/fermé. shape_version v2, +149 o par ligne (3,7 Ko à 25 titres). Fixtures de six titres complétées à la source.", "suite": "R21-2 (front) attend une PR back fusionnée et déployée ; sinon prochaine ligne PRÊT." },

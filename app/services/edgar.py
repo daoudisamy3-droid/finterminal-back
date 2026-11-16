@@ -552,6 +552,19 @@ class EDGARService:
         url = f"{SEC_EDGAR_DATA_URL}/submissions/CIK{cik}.json"
         return await self._get(url, "submissions", symbol, "filings")
 
+    async def get_submissions_fresh(self, symbol: str) -> Any:
+        """Le même index brut, sous une clé à lui de 15 minutes (`filings_fresh`).
+
+        Pour la seule question « qu'est-ce qui vient d'arriver » : la SEC publie
+        l'index à jour en moins d'une seconde, et le cache de 24 h de
+        `get_submissions` faisait apparaître un dépôt du matin le lendemain
+        (`docs/phase0/depots-watchlist.md` §5). Cette clé n'écrit pas dans
+        celle de `/filings`, dont la durée ne bouge pas.
+        """
+        cik = await self.get_cik(symbol)
+        url = f"{SEC_EDGAR_DATA_URL}/submissions/CIK{cik}.json"
+        return await self._get(url, "submissions_fresh", symbol, "filings_fresh")
+
     async def get_submissions_by_cik(self, cik: str) -> Any:
         """Index `submissions` d'un CIK qu'aucun ticker ne désigne dans la table.
 

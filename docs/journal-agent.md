@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 11:05 UTC — pilote local : R9-1, les six montants de `.info`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:42 ; aucun ticket
+  `arbitrage` ouvert ; `front#81` (F9a, fiche d'ordre) ouverte à 10:40, CI en
+  cours, laissée au pilote. Alternance : une ligne back, R9-1.
+- **`#274`** : `data.amounts` dans `/ratios`, lu dans le même `.info` —
+  EBITDA, flux libre, dette, trésorerie en devise des comptes ; EV tel que
+  servi, `null` nommé quand cotation et comptes diffèrent ; flottant brut.
+- **Rejoué sur Yahoo** : NVO EBITDA 181,6 G DKK, EV `null` ; NOVO-B.CO EV
+  1 315,9 G DKK ; RIO.L montants identiques à RIO. Hors lot : `/all`.
+- Suite : F9a `LIVRÉ` après fusion de `front#81`, puis F9b ; R8-2, R9-2.
+
 ## 2026-11-16 10:05 UTC — pilote local : R8-1, le taux de l'équivalent en euro
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:57 ; aucun ticket

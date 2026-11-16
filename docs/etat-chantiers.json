@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 10:05 UTC",
-      "reveil_precedent": "2026-11-16 09:57 UTC (pilote local) — R8-1 : le taux devise vers euro du jour, servi à côté des comptes annuels (#273)",
-      "reveil_prochain": "prochain réveil : F9 (front, dimensionnement et fiche d'ordre), puis R8-2 ou R9-1",
+      "mis_a_jour": "2026-11-16 11:05 UTC",
+      "reveil_precedent": "2026-11-16 10:42 UTC (pilote local) — R9-1 : EBITDA, flux libre, dette et trésorerie dans la devise des comptes, à côté des ratios (#274)",
+      "reveil_prochain": "prochain réveil : F9a passe LIVRÉ après fusion de front#81, puis F9b (front, dimensionnement) ; R8-2 et R9-2 après déploiement",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 66 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 67 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 150 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -111,7 +111,7 @@
     { "ref": "R8-1", "type": "lot", "titre": "Équivalent en euro — le taux servi à côté des montants", "etat": "LIVRÉ", "pr": "#273", "note": "eur_equivalent à côté de data dans /fundamentals/long et ticker_fundamentals_long : euros pour une unité de data.currency, spot EUR<C>=X inversé et horodaté, repli fixing BCE < 5 j nommé, sinon null + fx_unavailable, jamais un croisement par le dollar. Un taux par payload (une seule devise). Rejoué sur les vraies sources : DKK 0,133777. Payload MCP à vérifier après déploiement" },
     { "ref": "R8-2", "type": "lot", "titre": "Équivalent en euro — l'affichage « (≈ x € au cours du jour) »", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R8-1 : fixture produite par la vraie route ; taux, source et heure visibles" },
     { "ref": "R9-0", "type": "lot", "titre": "Clés .info normalisées — Phase 0", "etat": "LIVRÉ", "pr": "#268", "note": "Protocole poussé avant la lecture (9715570), 13 cotations lues par yfinance depuis le poste. C1 passe : 10/10, flottant 9/10. EBITDA, FCF, dette, trésorerie en devise des COMPTES (écart 0 entre les deux cotations de RIO et de Novo). L'EV n'est dans aucune devise : capitalisation en devise de cotation + dette − trésorerie en devise des comptes, sans conversion → null nommé quand les devises diffèrent. Flottant de RIO à 114 % des actions : aucune part flottante servie. Trouvé : la dette D13" },
-    { "ref": "R9-1", "type": "lot", "titre": "Clés .info normalisées — le bloc des six montants", "etat": "PRÊT", "pr": "—", "note": "D13 livrée (sur main par #271). Montants en devise des comptes nommée, EV null + quote_and_financial_currency_differ, flottant brut seul, mostRecentQuarter et lastFiscalYearEnd à côté" },
+    { "ref": "R9-1", "type": "lot", "titre": "Clés .info normalisées — le bloc des six montants", "etat": "LIVRÉ", "pr": "#274", "note": "data.amounts dans /ratios (voie yfinance) : EBITDA, FCF, dette, trésorerie en devise des comptes ; EV tel que servi, null + quote_and_financial_currency_differ si cotation et comptes diffèrent ; flottant brut ; deux dates à côté. Rejoué sur Yahoo : NVO EBITDA 181,6 G DKK, EV null ; NOVO-B.CO EV 1 315,9 G DKK. Payload MCP à vérifier après déploiement" },
     { "ref": "R9-2", "type": "lot", "titre": "Clés .info normalisées — l'affichage dans l'onglet Valorisation", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R9-1 ; fixture produite par la vraie route" },
     { "ref": "R10", "type": "lot", "titre": "Croissance durable g = ROE × taux de rétention", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : méthode AnalystPrep." },
     { "ref": "R11", "type": "lot", "titre": "Taux sans risque euro pour les lignes européennes", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : BCE courbe YC. En partie fait : ['back #102', '€STR utilisé pour la performance du portefeuille ; pas encore comme taux d’actualisation sur la fiche titre.']" },
@@ -184,6 +184,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 11:05 UTC", "etape": "Pilote local : R9-1, les six montants de .info", "resultat": "front#81 (F9a, fiche d'ordre) trouvée ouverte, CI en cours, laissée au pilote. #274 : data.amounts dans /ratios — EBITDA, FCF, dette, trésorerie en devise des comptes ; EV seulement si une seule devise le compose, jamais recalculé ; flottant brut. Rejoué sur Yahoo : NVO EBITDA 181,6 G DKK et EV null, NOVO-B.CO EV 1 315,9 G DKK.", "suite": "F9a LIVRÉ après fusion de front#81 ; puis F9b ; R8-2 et R9-2 après déploiement." },
     { "date": "2026-11-16 10:05 UTC", "etape": "Pilote local : R8-1, le taux de l'équivalent en euro", "resultat": "#273 : eur_equivalent à côté des comptes annuels (spot EUR<C>=X inversé, repli BCE nommé, fx_unavailable sinon). 49 tests sur les relevés figés de la Phase 0, rejoué sur les vraies sources (USD 0,9082, DKK 0,1338, TWD sans spot → fx_unavailable). #272 (F8 en file) laissée au pilote.", "suite": "F9 (front) au tour suivant ; R8-2 après déploiement de #273." },
     { "date": "2026-11-16 10:00 UTC", "etape": "Pilote local : F8 passe LIVRÉ (front#80)", "resultat": "front#80 (régimes macro) fusionnée à 09:43 UTC par le pilote : la file suit. #270 (D13) fermée en doublon : tout son contenu est arrivé sur main par le squash de #271, tirée de sa branche (diff vide). Rien dans app/.", "suite": "R8-1 (back, équivalent en euro), puis F9 au tour du front." },
     { "date": "2026-11-16 09:45 UTC", "etape": "Pilote local : R8-0, Phase 0 de l'équivalent en euro", "resultat": "Daoudi a tranché #266 : devise publiée + équivalent en euro au cours du jour. R8 découpé en trois, protocole poussé avant la lecture, 26 cotations et 14 devises lues. Spot Yahoo EUR<C>=X retenu : couvre les 14, à 0,76 % au pire du fixing BCE ; l'autre sens est arrondi à quatre chiffres et faux de 1 % sur le SAR. #270 (D13) et front#80 (F8) laissées au pilote. Rien dans app/.", "suite": "R8-1 (back) ou R9-1 après fusion de #270 ; F8 LIVRÉ après fusion de front#80." },

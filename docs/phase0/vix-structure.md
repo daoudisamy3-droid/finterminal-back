@@ -127,4 +127,89 @@ raison, et le script sort en **3** au lieu de conclure.
 
 ## 5. Résultats
 
-*(rempli après la passe)*
+Passe unique le 2026-11-16 à 22:56:47 UTC (`--fetch`), depuis le poste ;
+gel `docs/phase0/vix-structure-brut.json` (29 Ko), résultats
+`docs/phase0/vix-structure.json`. Toutes les adresses ont répondu 200, les
+sept cotations comprises. **Cinq critères sur six passent ; C6 tombe.**
+
+**Correction du §0** : le fichier du 2026-11-16 porte **9 mensuelles et 5
+hebdomadaires**, pas 7 et 7 (compte fait à l'œil avant le protocole ; le
+script compte les symboles `VX/<mois><an>`).
+
+### 5.1 La courbe (S1, C1 passe)
+
+**9 contrats mensuels** de novembre 2026 (échéance le 18/11) à juillet 2027,
+prix à quatre décimales, plus 41 lignes d'autres produits Cboe (VXM, VA,
+crédit, crypto) à écarter. Au 2026-11-16 : 22,5309 (novembre), 21,1059
+(décembre), puis 21,28 à 21,88 — courbe inversée sur le premier mois, le
+jour où le VIX au comptant a pris 3,61 points.
+
+### 5.2 Deux documents, mêmes chiffres (S2, C2 passe)
+
+Séance du 2026-11-13 : **9 contrats comparables sur 9, écart maximal 0,0**
+entre le fichier de règlement et la colonne `Settle` de l'historique par
+contrat. Un seul contrat (mai 2027) écrit `21.30` à deux décimales dans
+l'historique, pour `21.3` dans le fichier : même nombre. **Le fichier de
+règlement est la source de la courbe** (une requête pour toute la courbe, au
+lieu de neuf).
+
+### 5.3 Les hebdomadaires recopient une mensuelle (S3, C6 tombe)
+
+**5 hebdomadaires sur 5** portent exactement le prix d'une mensuelle :
+VX47, VX48 et VX49 celui de novembre (22,5309), VX51 et VX52 celui de
+décembre (21,1059). Ce n'est donc pas un règlement propre à chaque contrat,
+et le servir comme tel fabriquerait cinq points de courbe. **R23-1 ne sert
+que les mensuelles**, et le payload le dit (`weekly_excluded_reason`).
+
+### 5.4 Le fichier ne porte pas sa date (S4, C4 passe sous condition)
+
+- Dimanche 2026-11-15 et Labor Day 2026-09-07 : **200, en-tête seul** (38
+  octets, aucune ligne) — distinguable.
+- **Lendemain 2026-11-17, pas encore réglé : 200 et les 14 lignes VX du
+  2026-11-16, identiques à la virgule.** Le fichier n'a aucune colonne de
+  date : demandé pour un jour non réglé, il rend la veille **sans le dire**.
+
+C4 passe parce que ce cas se détecte, mais **seulement de l'extérieur** :
+`exchange_calendars` (épinglé au lot 8b-2) porte le calendrier `XCBF` (Cboe
+Futures) — 2026-09-07 et 2026-11-15 hors séance, 2026-11-26 fermé, clôture du
+2026-11-16 à **21:15 UTC**. Règle pour R23-1 : la date servie est la dernière
+séance `XCBF` **dont la clôture est passée**, et c'est elle qu'on demande au
+fichier ; jamais la date du jour, jamais une date déduite du contenu.
+
+### 5.5 Fuseaux (S5)
+
+- `last_trade_time` est l'**heure de New York sans fuseau** : `16:15:01`
+  pour VIX, VIX3M, VIX6M, VVIX (clôture `XCBF` 21:15 UTC), `17:00:21` pour
+  SKEW, qui se publie après la séance.
+- `timestamp` est l'**UTC de la réponse** (`22:56:43` pour une lecture à
+  22:56:47), pas l'heure de la donnée. R23-1 sert `last_trade_time` converti
+  en UTC depuis `America/New_York`, et nomme la conversion.
+
+### 5.6 Indices et témoin (S6, C3 passe)
+
+Sept cotations servies : VIX 22,91 ; VIX9D 23,15 ; VIX3M 23,02 ; VIX6M 23,79 ;
+VVIX 114,23 ; SKEW 146,33 ; VIX1D 19,78. **Témoin** : `^VIX` du MCP
+`markets_indices` (yfinance, 22:56 UTC) = 22,91, **écart 0,00**. Les
+historiques CSV s'arrêtent au **2026-11-13** à la lecture (la séance du jour
+n'y est pas encore) ; leur dernière ligne égale `prev_day_close` de la
+cotation, **écart 0,0** pour VIX (19,30) et SKEW (147,14). Profondeur : VIX
+9 316 lignes, SKEW 9 270, tous deux depuis le **1990-01-02**.
+
+### 5.7 Taille (S7, C5 passe)
+
+Courbe de 9 mensuelles + instantané de 7 indices : **1 251 octets** en JSON
+compact. Un an de SKEW (252 points) : **9 295 octets**. Loin des deux
+plafonds.
+
+### 5.8 Ce qui en découle pour R23-1 (route back)
+
+1. Courbe = fichier de règlement de la dernière séance `XCBF` close, lignes
+   `VX/<mois><an>` seules ; `days` jusqu'à l'échéance servi, aucune pente
+   qualifiée.
+2. Instantané = les sept cotations, `last_trade_time` converti en UTC.
+3. SKEW sur un an depuis `SKEW_History.csv` ; la séance du jour n'y est pas
+   avant la nuit, donc `history_last_date` est servi à côté de la cotation.
+4. Prix nommé : ces adresses ne sont **documentées nulle part** par Cboe
+   (l'adresse `term_structure` de la feuille n'existe déjà plus) ; une
+   réponse vide ou un 403 se sert `null` avec sa raison, jamais un défaut.
+   La joignabilité depuis Railway reste à vérifier au premier appel servi.

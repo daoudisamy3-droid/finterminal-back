@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 11:50 UTC — pilote local : F9b passe LIVRÉ (taille selon la volatilité)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:40 ; aucun ticket
+  `arbitrage` ouvert, aucune PR ouverte (back ni front).
+- **`front#82`** fusionnée à 11:34 UTC : F9b `LIVRÉ`, la ligne F9 se clôt.
+- **Dette D15 ouverte**, recoupée au MCP (`portfolio_sizing(1000)`) :
+  `base_currency` USD, mais `price_eur` d'EOG = 158,32 (dollars) ; tout le
+  panier est suffixé `_eur`, et la description de l'outil dit « 742 € ».
+- Rien dans `app/`. Suite : une ligne back — D15 (symptôme daté d'aujourd'hui,
+  passe devant R11) ; puis R7-2, R8-2 ou R9-2 au tour du front.
+
 ## 2026-11-16 11:12 UTC — pilote local : R10-0, la croissance durable mesurée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:05 ; aucun ticket

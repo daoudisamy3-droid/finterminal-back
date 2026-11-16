@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 21:10 UTC — pilote local : R17, l'historique des surprises passe à 40 trimestres
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:54 ; aucun ticket `arbitrage` ; PR `#299` (R16-2 livré) ouverte, CI encore en cours à la rédaction. Dernière ligne livrée = front (`front#90`) : étape back.
+- **Mesuré** : la propriété yfinance `earnings_dates` ne demande que 12 trimestres ; `get_earnings_dates(limit=40)` rend EOG 25 -> 50 lignes (depuis 2014-11), NVO, AIXA.DE, AAPL idem, CRWD 31, RIO 12 (limite de la source). `earnings_history` : 4 lignes, déjà contenu, écarté.
+- **Fait** : `EARNINGS_DATES_LIMIT = 40`, un test, la sonde `scripts/measure_surprises_profondeur.py`. Forme du payload inchangée.
+- **À vérifier** : payload MCP `ticker_earnings_surprises` après déploiement (50 lignes pour EOG).
+- **Suivant** : ligne front `PRÊT` s'il y en a, sinon R18.
+
 ## 2026-11-16 20:40 UTC — pilote local : R16-1b, chaque bloc 13D/G face au dépôt précédent
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:07 ; aucun ticket `arbitrage` ; aucune PR ouverte (`#297` fusionnée). Aucune ligne `F…` n'est `PRÊT` : étape back.

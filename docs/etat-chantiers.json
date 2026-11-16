@@ -4,15 +4,15 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-16 20:40 UTC",
-      "reveil_precedent": "2026-11-16 20:40 UTC (pilote local) — R16-1b, chaque bloc 13D/G comparé au dépôt précédent du même détenteur (PR #298)",
-      "reveil_prochain": "prochain réveil : R16-2, l'affichage dans Smart Money (tour du front)",
+      "reveil_precedent": "2026-11-16 21:10 UTC (pilote local) — R17, historique des surprises sur 40 trimestres (PR #300)",
+      "reveil_prochain": "prochain réveil : une ligne front PRÊT, sinon R18",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 86 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 87 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 165 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 5 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -135,7 +135,7 @@
     { "ref": "R16-1a", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — le CIK du détenteur sur les dépôts structurés", "etat": "LIVRÉ", "pr": "#297", "note": "CIK lu dans les filers de l'en-tête (pick_holder, émetteur écarté) quand reporting_persons[0] n'en a pas ; cache ownership v4 ; à vérifier au MCP sur CVI, TTAN, ARDX." },
     { "ref": "R16-1b", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — la comparaison au précédent du même CIK", "etat": "LIVRÉ", "pr": "#298", "note": "block_changes à côté des blocs : précédent du même CIK, Δ actions et Δ % ensemble, chaque absence nommée. Rejoué : CVI 5 comparées, ARDX 10. Plafond tickers_batch 10 -> 7 titres (26 Ko)." },
     { "ref": "R16-2", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — l'affichage dans Smart Money", "etat": "PRÊT", "pr": "—", "note": "Après le déploiement de #298. Front : fixture produite par la vraie route ; Δ actions et Δ % côte à côte, aucun mot activiste." },
-    { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : yfinance earnings_history, get_earnings_dates(40)." },
+    { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "LIVRÉ", "pr": "#300", "note": "get_earnings_dates demande 40 trimestres au lieu de 12 : EOG 25 -> 50 lignes (depuis 2014-11). earnings_history écarté. Payload MCP à vérifier après déploiement." },
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › Résultats & Calendrier. Source : edgartools EightK → EarningsRelease." },
     { "ref": "R19", "type": "lot", "titre": "Recherche filtrée par formulaire, item et dates", "etat": "PRÊT", "pr": "—", "note": "P2 · Fiche ticker › News & Filings. Source : SEC EFTS." },
     { "ref": "R20", "type": "lot", "titre": "Change officiel H.10 en repli du spot yfinance", "etat": "BLOQUÉ", "pr": "—", "note": "Portefeuille › Portefeuille. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
@@ -203,6 +203,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 21:10 UTC", "etape": "Pilote local : R17, la profondeur de l'historique des surprises", "resultat": "get_earnings_dates demande 40 trimestres au lieu de 12 : EOG 25 -> 50 lignes (depuis 2014-11), NVO, AIXA.DE, AAPL idem, CRWD 31, RIO reste à 12 (limite de Yahoo). earnings_history écarté (4 lignes, déjà contenu).", "suite": "Vérifier le payload MCP après déploiement ; prochaine ligne back : R18." },
     { "date": "2026-11-16 20:40 UTC", "etape": "Pilote local : R16-1b, la comparaison d'un bloc 13D/G au dépôt précédent du même CIK", "resultat": "R16-1a vérifié au MCP (holder_cik sur 60 lignes sur 60). block_changes servi à côté des blocs : Δ actions et Δ % ensemble, chaque absence nommée, jamais de repli sur le nom. Rejoué sur CVI (5 comparées) et ARDX (10). Plafond tickers_batch de ownership_filings 10 -> 7 titres.", "suite": "R16-2 (front) après le déploiement." },
     { "date": "2026-11-16 19:35 UTC", "etape": "Pilote local : R14-0, la sonde de la présence dans les fonds islamiques US", "resultat": "Le MCP ne résout pas SPUS ni HLAL (Ticker introuvable) et www.sec.gov refuse le poste sans contact : protocole poussé avant le script (90e910b), sonde N-PORT livrée avec ses critères C1 à C5, sortie 3 sans gel. Rapprochement par ISIN puis CUSIP, jamais par le nom.", "suite": "R15 ; R14-0 se débloque par la commande --fetch sur le poste." },
     { "date": "2026-11-16 19:20 UTC", "etape": "Pilote local : R13-1b, la sonde du signe d'ATM", "resultat": "Protocole commité avant le script ; la règle 424B5 ou enregistrement échoue hors réseau sur un fait écrit d'avance (RIOT 3 signes au lieu de 2). La borne (31 424B5 de MSTR) exige la SEC : lecture à lancer sur le poste.", "suite": "Tour du front, puis R14." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 21:30 UTC — pilote local : R21-1, l'état de séance dans `watchlist_metrics`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide sur `verrou-agent`, posé à 21:09 avec le parent `4b69f27`) ; aucun ticket `arbitrage` ; `#300` et `#301` en CI à l'entrée. Aucune ligne `F…` `PRÊT` : étape back, R21-1 (la dernière livrée, R21-0, est back, mais la file front est vide d'étapes prêtes).
+- **Fait** : `market_state` (valeur brute) et `market_state_at` (ISO UTC) dans chaque ligne, lus dans le blob de cotation déjà caché 60 s ; chacun avec sa raison de `null`. Tests avant le code (rouges, puis verts) : six cas dont `0`, négatif, booléen, chaîne vide. `shape_version` v2.
+- **Mesuré** : +149 o par ligne en JSON compact, 3,7 Ko à 25 titres. Fixtures complétées à la source (EOG `POST`, AIXA.DE `POSTPOST`, SBBP sans le champ : `not_published`).
+- **Décision à relire** : `test_watchlist_partial_candle.py` comptait trois VALEURS de `shape_version` distinctes ; `watchlist_metrics` v2 retrouve celle du graphe, donc le test compte maintenant trois modules. Une coïncidence de numéros ne dit rien.
+- **À vérifier** : payload MCP `watchlist_metrics` après déploiement (`shape_version` v2, `market_state` sur chaque ligne). Pas de chiffre MCP possible avant : prod sert encore v1.
+- **Suivant** : R21-2 (front) une fois R21-1 déployée ; sinon R22.
+
 ## 2026-11-16 21:10 UTC — pilote local : R21-0, ce que le relevé de cotation Yahoo ajoute à la watchlist
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:59 ; aucun ticket `arbitrage` ; `#299` verte, `#300` en CI. Les deux se contredisaient sur la file : `#299` fusionnée dans `#300` (R16-2 et R17 livrés, deux entrées de journal gardées), poussée.

@@ -785,6 +785,17 @@ def register(server: FastMCP) -> None:
         `watchlist` : c'est elle qui rend les clôtures de l'autre outil
         lisibles.
 
+        `market_state` EST LA VALEUR BRUTE de `marketState` de la source
+        (`POST`, `POSTPOST`, `PREPRE`... — mesuré sur 16 titres : une place US
+        après la clôture, XETR, Tokyo avant l'ouverture), et `market_state_at`
+        l'instant UTC de la dernière cotation (`regularMarketTime`). Rien n'est
+        traduit en « ouvert » ou « fermé » : la valeur est celle de la source,
+        à lire avec son heure. Une absence porte sa raison
+        (`market_state_unavailable_reason`, `market_state_at_unavailable_reason`) :
+        `not_published` ou `source_unavailable`, jamais une chaîne par défaut.
+        Même relevé de cotation que le PER, caché 60 s : l'état peut avoir
+        jusqu'à une minute de retard sur la place.
+
         200 avec `items: []` quand la watchlist est vide — jamais 404.
         """
         return await relay_get("/api/v1/portfolio/watchlist/metrics")

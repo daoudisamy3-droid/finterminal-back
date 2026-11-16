@@ -77,11 +77,14 @@ from typing import Any, Mapping, Sequence
 from app.config_routing import ROUTING_POLICY
 from app.exceptions import OutOfCoverageError
 from app.routing import try_sources_chain
+from app.services.normalize import _epoch_to_iso
 from app.services.watchlist import SERIES_CONCURRENCY, WATCHLIST_MAX_SYMBOLS
 
 logger = logging.getLogger(__name__)
 
-METRICS_SHAPE_VERSION = "v1"
+# v2 (R21-1) : `market_state` et `market_state_at`, avec leurs raisons. Clés
+# AJOUTÉES, aucune retirée ni renommée : un front d'avant lit la même chose.
+METRICS_SHAPE_VERSION = "v2"
 
 FAMILY = "watchlist_metrics"
 
@@ -110,6 +113,10 @@ def empty_metrics() -> dict[str, Any]:
         "dividend_yield_pct": None,
         "dividend_yield_unavailable_reason": None,
         "quote_source": "none",
+        "market_state": None,
+        "market_state_unavailable_reason": None,
+        "market_state_at": None,
+        "market_state_at_unavailable_reason": None,
         "volatility_annualized_pct": None,
         "volatility_daily_pct": None,
         "volatility_as_of": None,
@@ -146,6 +153,8 @@ def build_quote_metrics(info: Mapping[str, Any] | None, source: str) -> dict[str
     if not info:
         metrics["pe_ratio_unavailable_reason"] = REASON_SOURCE_SILENT
         metrics["dividend_yield_unavailable_reason"] = REASON_SOURCE_SILENT
+        metrics["market_state_unavailable_reason"] = REASON_SOURCE_SILENT
+        metrics["market_state_at_unavailable_reason"] = REASON_SOURCE_SILENT
         return metrics
 
     metrics["quote_source"] = source
@@ -164,6 +173,22 @@ def build_quote_metrics(info: Mapping[str, Any] | None, source: str) -> dict[str
     metrics["dividend_yield_unavailable_reason"] = (
         None if yield_pct is not None else REASON_NOT_PUBLISHED
     )
+
+    # R21-1 : l'état de séance sort du MEME blob, donc aucun appel de plus
+    # (16 titres sur 16, `docs/phase0/cotation-watchlist.md` §5.5). La valeur
+    # est servie BRUTE : `POST`, `POSTPOST`, `PREPRE`... Le code ne la traduit
+    # pas en « ouvert / fermé », parce que ces valeurs ne disent pas la même
+    # chose d'une place à l'autre et qu'une traduction serait un verdict.
+    state = info.get("marketState")
+    state = state if isinstance(state, str) and state else None
+    metrics["market_state"] = state
+    metrics["market_state_unavailable_reason"] = None if state else REASON_NOT_PUBLISHED
+    # L'instant de la dernière cotation. `_epoch_to_iso` écarte 0, un négatif et
+    # un booléen : 1970-01-01 servi comme heure de séance serait un chiffre faux
+    # dans le champ dont le propos est de dater.
+    moment = _epoch_to_iso(info.get("regularMarketTime"))
+    metrics["market_state_at"] = moment
+    metrics["market_state_at_unavailable_reason"] = None if moment else REASON_NOT_PUBLISHED
     return metrics
 
 
@@ -342,7 +367,11 @@ def build_payload(
             "`/portfolio/watchlist`, qui n'attendent jamais celles-ci. "
             "PER et rendement sortent d'un même relevé de cotation, caché "
             "60 s ; la volatilité est un GARCH(1,1) sur 5 ans, caché par "
-            "séance close. `dividend_yield_pct` est DÉJÀ en pourcentage. Une "
+            "séance close. `market_state` est la valeur BRUTE de `marketState` "
+            "(`POST`, `POSTPOST`, `PREPRE`...) lue dans ce même relevé, et "
+            "`market_state_at` l'instant UTC de la dernière cotation : aucune "
+            "traduction en ouvert ou fermé. `dividend_yield_pct` est DÉJÀ en "
+            "pourcentage. Une "
             "colonne à `null` porte sa raison : `not_published` pour un champ "
             "que la source ne publie pas, `insufficient_history` pour un "
             "historique trop court, `source_unavailable` pour une source "

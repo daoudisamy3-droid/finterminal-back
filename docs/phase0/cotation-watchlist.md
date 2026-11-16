@@ -206,3 +206,11 @@ Au passage (hors de cette ligne) : `watchlist_metrics` sert
 `dividend_yield_pct: 0` avec une raison `null` sur KEX, ARDX et TTAN, alors
 que la description de l'outil promet `null` pour un émetteur qui ne distribue
 rien. À mesurer comme une dette, pas corrigé ici.
+
+## 6. R21-1 livré (`#302`)
+
+`market_state` et `market_state_at` servis dans `watchlist_metrics` (v2), lus dans
+le blob de cotation déjà caché 60 s : aucun appel de plus, +149 o par ligne
+(3,7 Ko à 25 titres, JSON compact). Valeur brute, aucune traduction. Fixtures :
+`python -m scripts.extract_watchlist_metrics_fixtures --session-only` (EOG `POST`,
+AIXA.DE `POSTPOST`, SBBP sans le champ, lus le 2026-11-16).

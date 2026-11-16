@@ -5,12 +5,16 @@
  "info_fields": [
   "trailingPE",
   "dividendYield",
-  "currency"
+  "currency",
+  "marketState",
+  "regularMarketTime"
  ],
  "quote": {
   "trailingPE": 11.467704,
   "dividendYield": 2.77,
-  "currency": "USD"
+  "currency": "USD",
+  "marketState": "POST",
+  "regularMarketTime": 1794862799
  },
  "quote_error": null,
  "volatility": {
@@ -54,5 +58,6 @@
    "sessions_used": 1254
   }
  },
- "volatility_error": null
+ "volatility_error": null,
+ "session_extracted_at": "2026-11-16T21:09:31+00:00"
 }

@@ -205,6 +205,77 @@ def test_a_boolean_never_becomes_a_number():
 
 
 # ---------------------------------------------------------------------------
+# R21-1 : l'état de séance, lu dans le MEME relevé de cotation
+# ---------------------------------------------------------------------------
+
+
+def test_the_session_state_is_served_raw_with_its_instant():
+    """EOG et AIXA.DE : la valeur brute de `marketState`, jamais traduite.
+
+    Les fixtures portent ce que Yahoo a servi (`POST` sur une place US,
+    `POSTPOST` sur XETR) : `docs/phase0/cotation-watchlist.md` §5.5 en a relevé
+    quatre sortes sur 16 titres, dont `PREPRE`. Aucun « ouvert / fermé » : le
+    code ne sait pas ce que veut dire `POSTPOST`, et le dire serait inventer.
+    """
+    eog = row_of("EOG")
+    assert eog["market_state"] == "POST"
+    assert row_of("AIXA.DE")["market_state"] == "POSTPOST"
+    assert eog["market_state_unavailable_reason"] is None
+    assert eog["market_state_at_unavailable_reason"] is None
+    # L'instant est `regularMarketTime`, un epoch UTC, servi en ISO-8601 UTC.
+    assert eog["market_state_at"] == "2026-11-16T20:59:59+00:00"
+    assert row_of("AIXA.DE")["market_state_at"] == "2026-11-16T16:35:52+00:00"
+
+
+def test_a_source_answering_without_the_state_names_the_absence():
+    """SBBP : le relevé a répondu, sans `marketState` ni `regularMarketTime`.
+
+    `not_published`, comme le PER et le rendement voisins — et pas
+    `source_unavailable`, qui voudrait dire « réessayer ». La valeur reste
+    `null`, jamais une chaîne par défaut.
+    """
+    row = row_of("SBBP")
+    assert row["market_state"] is None
+    assert row["market_state_at"] is None
+    assert row["market_state_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+    assert row["market_state_at_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+
+
+def test_a_silent_quote_source_says_so_for_the_state_too():
+    metrics = M.build_quote_metrics(None, "none")
+    assert metrics["market_state"] is None
+    assert metrics["market_state_at"] is None
+    assert metrics["market_state_unavailable_reason"] == M.REASON_SOURCE_SILENT
+    assert metrics["market_state_at_unavailable_reason"] == M.REASON_SOURCE_SILENT
+
+
+def test_a_state_without_its_instant_keeps_the_state_and_names_the_gap():
+    """Un état sans heure ne se jette pas : il se sert, avec la raison de l'heure."""
+    metrics = M.build_quote_metrics({"marketState": "REGULAR"}, "yfinance")
+    assert metrics["market_state"] == "REGULAR"
+    assert metrics["market_state_unavailable_reason"] is None
+    assert metrics["market_state_at"] is None
+    assert metrics["market_state_at_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+
+
+@pytest.mark.parametrize("bad", [0, -5, True, "", "abc", float("nan")])
+def test_an_unreadable_instant_is_null_and_never_1970(bad):
+    """`0` vaut 1970-01-01 : un instant illisible est une absence, pas une date."""
+    metrics = M.build_quote_metrics(
+        {"marketState": "POST", "regularMarketTime": bad}, "yfinance"
+    )
+    assert metrics["market_state_at"] is None
+    assert metrics["market_state_at_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+
+
+@pytest.mark.parametrize("bad", ["", None, 3, True])
+def test_a_state_that_is_not_a_string_is_an_absence(bad):
+    metrics = M.build_quote_metrics({"marketState": bad}, "yfinance")
+    assert metrics["market_state"] is None
+    assert metrics["market_state_unavailable_reason"] == M.REASON_NOT_PUBLISHED
+
+
+# ---------------------------------------------------------------------------
 # Historique trop court — le cas TTAN
 # ---------------------------------------------------------------------------
 

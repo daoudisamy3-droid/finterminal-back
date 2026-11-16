@@ -5,14 +5,19 @@
  "info_fields": [
   "trailingPE",
   "dividendYield",
-  "currency"
+  "currency",
+  "marketState",
+  "regularMarketTime"
  ],
  "quote": {
   "trailingPE": null,
   "dividendYield": null,
-  "currency": "USD"
+  "currency": "USD",
+  "marketState": "POST",
+  "regularMarketTime": 1794862800
  },
  "quote_error": null,
  "volatility": null,
- "volatility_error": "OutOfCoverageError"
+ "volatility_error": "OutOfCoverageError",
+ "session_extracted_at": "2026-11-16T21:09:31+00:00"
 }

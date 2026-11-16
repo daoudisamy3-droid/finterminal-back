@@ -58,6 +58,12 @@ SYMBOLS: tuple[str, ...] = ("EOG", "AIXA.DE", "TTAN", "CRWD", "BCTXL", "SBBP")
 # entier ferait une fixture de 40 Ko dont 39 ne serviraient à rien.
 INFO_FIELDS = ("trailingPE", "dividendYield", "currency")
 
+# R21-1 : l'état de séance, lu dans le MEME `.info` (aucun appel de plus en
+# service). `--session-only` n'ajoute que ces deux champs aux fixtures déjà
+# figées, sans toucher ni PER, ni rendement, ni volatilité : ré-extraire tout
+# ferait bouger les nombres attendus de vingt tests pour rien.
+SESSION_FIELDS = ("marketState", "regularMarketTime")
+
 
 def fixture_name(symbol: str) -> str:
     """`AIXA.DE` -> `metrics_AIXA_DE.json`. Même convention que les autres jeux."""
@@ -117,9 +123,45 @@ async def extract() -> None:
         await service.close()
 
 
+async def extract_session() -> None:
+    """Ajoute `SESSION_FIELDS` au bloc `quote` de chaque fixture existante."""
+    service = YFinanceService(cache=Cache())
+    try:
+        for symbol in SYMBOLS:
+            path = FIXTURES_DIR / fixture_name(symbol)
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if payload["quote"] is None:
+                print(f"{symbol}: cotation muette a l'extraction, rien a ajouter")
+                continue
+            try:
+                info = await service.get_quote_snapshot(symbol)
+            except Exception as e:  # noqa: BLE001
+                print(f"{symbol}: {type(e).__name__}, fixture laissee telle quelle")
+                continue
+            for field in SESSION_FIELDS:
+                payload["quote"][field] = info.get(field)
+            payload["info_fields"] = [*INFO_FIELDS, *SESSION_FIELDS]
+            payload["session_extracted_at"] = datetime.now(tz=timezone.utc).isoformat(
+                timespec="seconds"
+            )
+            path.write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
+            print(
+                f"{symbol}: marketState={info.get('marketState')} "
+                f"regularMarketTime={info.get('regularMarketTime')} -> {path.name}"
+            )
+    finally:
+        await service.close()
+
+
 def main() -> None:
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    asyncio.run(extract())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--session-only",
+        action="store_true",
+        help="n'ajoute que marketState et regularMarketTime aux fixtures existantes",
+    )
+    args = parser.parse_args()
+    asyncio.run(extract_session() if args.session_only else extract())
 
 
 if __name__ == "__main__":

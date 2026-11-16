@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 23:10 UTC — pilote local : R23-0, où lire la courbe des futures VIX, le SKEW et les indices Cboe
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:53 ; aucun ticket `arbitrage` ni PR back ouverte ; `front#92` (R22-2, ouverte par le réveil précédent) **verte**, laissée au pilote.
+- **Vérifié** : R22-1 au MCP — `watchlist_filings` v1, 23 dépôts à 30 jours, six titres, `6525.T` `out_of_coverage`.
+- **Choix** : R22-2 (front) déjà en PR → ligne back suivante, R23, découpée R23-0 / R23-1 / R23-2.
+- **Mesuré** (protocole `40dbdc2` poussé avant ; passe à 22:56 UTC depuis le poste) : l'adresse `term_structure` du CDN est absente (403 S3) ; courbe = fichier de règlement, 9 mensuelles, écart 0,0 sur 9/9 contre l'historique par contrat ; **5 hebdomadaires sur 5 recopient une mensuelle** (C6 tombe) ; le lendemain non réglé rend la veille sans date → date par `XCBF` ; VIX Cboe = témoin à 0,00 ; 1 251 o.
+- **Livré** : `#306` (Phase 0 seule).
+- **Suivant** : clore R22-2 dans la file une fois `front#92` fusionnée, puis R23-1.
+
 ## 2026-11-16 22:45 UTC — pilote local : R22-1, la route des nouveaux dépôts SEC de la watchlist
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:07 ; aucun ticket `arbitrage` ; `#303` verte mais `dirty` : `#304` partait d'elle et l'a fusionnée en squash, donc **fermée en doublon** (commentaire `[agent]`).

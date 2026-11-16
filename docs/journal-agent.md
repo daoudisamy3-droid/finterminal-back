@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 02:40 UTC — pilote local : F6b, le journal des propositions
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:43 ; `#257` (R3-0)
+  verte et `clean` ; aucun ticket `arbitrage` ouvert.
+- **Trouvé** : `front#75` (livre + tableau de bord) fusionnée à 01:18 sans
+  que la file le dise. F6 découpé : F6a `LIVRÉ`, F6b, F6c.
+- **Livré en `front#76`** : le journal `/fund/proposals` sur `/fonds`, ordre
+  servi, acte jamais lu comme un ordre, heure servie sans conversion. Fixture
+  de la vraie route ; production vide. Build, 28 `check:*`, smoke : 0.
+- Suite : R3-1 (back), puis F6c.
+
 ## 2026-11-16 01:45 UTC — pilote local : R3-0, dette/EBITDA et couverture des intérêts
 
 - **Entrée** : pas de `PAUSE` ; verrou de 00:01 périmé (93 min), repris à 01:35 ;

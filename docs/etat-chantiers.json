@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 01:00 UTC",
-      "reveil_precedent": "2026-11-16 00:00 UTC (pilote local) — R3-0 : la mesure de la dette rapportée à l'EBITDA et de la couverture des intérêts, 8 titres sur 10 servables",
-      "reveil_prochain": "prochain réveil du pilote — alternance : une ligne F (front), puis R3-1",
+      "mis_a_jour": "2026-11-16 02:40 UTC",
+      "reveil_precedent": "2026-11-16 01:43 UTC (pilote local) — F6b : le journal des propositions sur la page Fonds (front#76) ; F6 découpé, F6a livré (front#75)",
+      "reveil_prochain": "prochain réveil du pilote — alternance : R3-1 (back), puis F6c",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 51 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 142 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 52 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 144 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -79,7 +79,9 @@
     { "ref": "F3", "type": "lot", "titre": "Front — porter le lot 3, vague 1 (thème, panneaux, bascule, bandeau, rail)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F1." },
     { "ref": "F4", "type": "lot", "titre": "Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F3. La mention TradingView reste visible (licence)." },
     { "ref": "F5", "type": "lot", "titre": "Front — plancher d'accessibilité (revue apple-design du 2026-11-15)", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Codé au labo sur lab/apple-design (913fb04) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. Daoudi a refusé la fusion dans lab/refonte le 2026-11-15 sans en donner le motif : validation visuelle attendue." },
-    { "ref": "F6", "type": "lot", "titre": "Front — afficher le bloc fonds (livre, propositions, comité, classement, notes, tableau de bord)", "etat": "PRÊT", "pr": "—", "note": "6 routes /fund/* servies, affichées nulle part. Aucune proposition affichée comme un conseil d'achat." },
+    { "ref": "F6a", "type": "lot", "titre": "Front — page Fonds : le livre fictif et son tableau de bord", "etat": "LIVRÉ", "pr": "front#75", "note": "Découpé le 2026-11-16 en F6a, F6b, F6c. /fund/book et /fund/scorecard sur /fonds, bandeau « aucun ordre », quatre états, mesures à seuil dites avec leur compte." },
+    { "ref": "F6b", "type": "lot", "titre": "Front — page Fonds : le journal des propositions", "etat": "EN COURS", "pr": "front#76", "note": "/fund/proposals dans l'ordre servi, acte jamais lu comme un ordre, heure servie sans conversion, coupe dite. Production : journal vide." },
+    { "ref": "F6c", "type": "lot", "titre": "Front — page Fonds : le comité noté (affirmations, taux, classement)", "etat": "PRÊT", "pr": "—", "note": "/fund/committee, /scores, /ranking. Seul frozen porte un verdict ; too_few_agents attendu en production." },
     { "ref": "F7", "type": "lot", "titre": "Front — afficher les exclusions (liste, vérification, sources)", "etat": "PRÊT", "pr": "—", "note": "3 routes /exclusions*." },
     { "ref": "F8", "type": "lot", "titre": "Front — afficher les régimes macro (stress, inflation-liquidité)", "etat": "PRÊT", "pr": "—", "note": "2 routes /macro/us/regime/*. L'axe stress reste à no_rows avant le premier passage de cron-regime (vendredi 2026-11-20 05:00 UTC)." },
     { "ref": "F9", "type": "lot", "titre": "Front — afficher le dimensionnement et la fiche d'ordre", "etat": "PRÊT", "pr": "—", "note": "/portfolio/sizing et /portfolio/order-ticket : des calculs, à afficher sans verdict ni consigne." },
@@ -174,6 +176,7 @@
     { "ref": "D11", "type": "dette", "titre": "le last_run d'un jeu rare sort de la fenêtre de 200 lignes", "etat": "LIVRÉ", "pr": "#255", "note": "_last_scheduler_runs lit la ligne de max(started_at) de chaque jeu (jointure sur un GROUP BY, portable SQLite/Postgres) au lieu des 200 dernières lignes. Test : universe précédé de 250 lignes d'un jeu quotidien garde son last_run, rouge sur l'ancien code. Payload health relu après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-16 02:40 UTC", "etape": "Pilote local : F6b, le journal des propositions (front)", "resultat": "front#75 (F6a) trouvée fusionnée à 01:18 : F6 découpé en F6a/F6b/F6c. F6b en front#76 : /fund/proposals sur /fonds, ordre servi, acte jamais lu comme un ordre, heure servie sans conversion, coupe dite ; fixture de la vraie route, production vide. Build, 28 check:* et smoke à 0 ; rendu à 400 px sans débordement. #257 (R3-0) verte.", "suite": "R3-1 (back), puis F6c." },
     { "date": "2026-11-16 01:00 UTC", "etape": "Pilote local : R3-0, dette/EBITDA et couverture des intérêts", "resultat": "Protocole poussé avant la lecture (29d44e2). Dix titres lus par ticker_fundamentals_long : 8 sur 10 servables pour chacun des trois ratios (seuil 6). Non servables nommés : RIO (charge d'intérêts écartée), MPWR (sans dette publiée : null), TMDX (trou de chaîne sur la dette LT). R3 découpé en R3-0, R3-1, R3-2. Front #75 (F6a) verte, laissée au pilote.", "suite": "Une ligne F (alternance), puis R3-1 : le bloc solvency dans /quality." },
     { "date": "2026-11-15 23:40 UTC", "etape": "Créneau de minuit : #253 fusionnée, puis dette D11", "resultat": "#253 (D4-b close sans code) fusionnée sur CI verte. D11 en #255 : le last_run se lit par jeu (max(started_at) groupé par dataset) ; test d'universe derrière 250 lignes rouge sur l'ancien code, vert sur le nouveau ; 4 501 tests verts. #254 et #256 (file) fusionnées par le pilote pendant le réveil.", "suite": "R3, première ligne back PRÊT (le cloud ne voit pas le front)." },
     { "date": "2026-11-16 00:10 UTC", "etape": "Pilote local : dette D4-b, le témoin par jeu", "resultat": "PR #253, documentation seule : D4-b close sans code. Après D4-a, un témoin par jeu ne change qu'un false en null, pour un cron déclaré qui n'a jamais tourné. Sur health du 2026-11-15 : 1 false sur 11, macro_regime_stress (cron-regime jamais créé), la seule vraie alarme. Trouvé en relisant : D11, la fenêtre de 200 lignes fera crier universe à tort vers la mi-décembre.", "suite": "D11 : lire le dernier passage par jeu, avant la mi-décembre." },

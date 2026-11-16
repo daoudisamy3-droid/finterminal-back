@@ -77,6 +77,16 @@ BUNDESBANK_LIMITER = RateLimiter(
 BUND_10Y_FLOW = "BBSIS"
 BUND_10Y_KEY = "D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A"
 
+# Rendement MOYEN NON PONDÉRÉ des titres fédéraux cotés de durée résiduelle de
+# plus de 9 à 10 ans, quotidien (« ungewogene Umlaufsrenditen … RLZ von über 9
+# bis 10 Jahren / Tageswerte »). C'est le taux sans risque des comptes en EUR
+# (R11-1b) : mesuré le 2026-11-16, la série mensuelle OCDE servie jusque-là
+# (`IRLTLT01DEM156N`) EST sa moyenne mensuelle — 441 mois, écart médian 0,00 pb
+# — publiée avec ~47 jours de retard. Ce n'est PAS le Bund ci-dessus : le
+# zéro-coupon de Svensson s'en écarte de +12,8 pb en moyenne
+# (`docs/phase0/taux-sans-risque-euro.md` §7).
+BUND_9_10Y_YIELD_KEY = "D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A"
+
 # Version de forme de ce qui est caché ici : une liste `[[date ISO, valeur]]`.
 _BUND_CACHE_VERSION = "v1"
 
@@ -119,11 +129,25 @@ class BundesbankClient:
         **Bornée par dates et jamais par compte** (piège 3). `None` si la série
         est injoignable ou illisible : l'appelant décide quoi en faire.
         """
+        return await self._history("bund10y", BUND_10Y_KEY, start, end)
+
+    async def get_bund_9_10y_yield_history(
+        self, start: date, end: date
+    ) -> list[tuple[date, float]] | None:
+        """Rendement des titres fédéraux cotés à 9-10 ans entre deux dates, trié ASC.
+
+        Même chemin que le Bund (en-tête, déballage, parseur, bornes par dates).
+        """
+        return await self._history("bund9_10y_yield", BUND_9_10Y_YIELD_KEY, start, end)
+
+    async def _history(
+        self, name: str, key: str, start: date, end: date
+    ) -> list[tuple[date, float]] | None:
         cache_key = Cache.build_key(
             "bundesbank",
-            "bund10y",
+            name,
             _BUND_CACHE_VERSION,
-            BUND_10Y_KEY,
+            key,
             start.isoformat(),
             end.isoformat(),
         )
@@ -134,7 +158,7 @@ class BundesbankClient:
             except (TypeError, ValueError):
                 pass
 
-        url = f"{BUNDESBANK_BASE_URL}/{BUND_10Y_FLOW}/{BUND_10Y_KEY}"
+        url = f"{BUNDESBANK_BASE_URL}/{BUND_10Y_FLOW}/{key}"
         params: dict[str, Any] = {
             "startPeriod": start.isoformat(),
             "endPeriod": end.isoformat(),
@@ -143,23 +167,24 @@ class BundesbankClient:
         try:
             resp = await self.client.get(url, params=params)
         except httpx.TimeoutException as e:
-            logger.warning("bundesbank bund10y timeout : %s: %s", type(e).__name__, e)
+            logger.warning("bundesbank %s timeout : %s: %s", name, type(e).__name__, e)
             return None
         except httpx.RequestError as e:
             logger.warning(
-                "bundesbank bund10y erreur réseau : %s: %s",
+                "bundesbank %s erreur réseau : %s: %s",
+                name,
                 type(e).__name__,
                 e or repr(e),
             )
             return None
 
         if resp.status_code >= 400:
-            logger.warning("bundesbank bund10y HTTP %s", resp.status_code)
+            logger.warning("bundesbank %s HTTP %s", name, resp.status_code)
             return None
         try:
             payload = resp.json()
         except Exception:
-            logger.warning("bundesbank bund10y réponse non JSON")
+            logger.warning("bundesbank %s réponse non JSON", name)
             return None
 
         history = EcbClient._parse_history(self._unwrap(payload))

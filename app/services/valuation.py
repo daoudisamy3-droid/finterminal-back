@@ -20,9 +20,10 @@ qu'on y touche.
    dont le TTL de 7 jours a déjà figé quatre lignes de portefeuille pendant
    une semaine) et le plan de splits, pour ramener le nombre d'actions XBRL
    dans la base d'aujourd'hui.
-4. **FRED** — le taux sans risque de la devise des comptes et les deux
-   rendements Moody's du recoupement. Trois séries au plus par appel, toutes
-   déjà cachées 6 h par le client macro et partagées avec `/macro/us/*`.
+4. **FRED** — le taux sans risque des comptes en USD et les deux rendements
+   Moody's du recoupement, déjà cachés 6 h par le client macro et partagés
+   avec `/macro/us/*`. **Bundesbank** pour les comptes en EUR : le rendement
+   quotidien des titres fédéraux à 9-10 ans, sans clé (R11-1b).
 
 Aucune de ces quatre entrées ne fait tomber la réponse : une panne rend son
 terme `null` avec sa raison, et le reste du payload vit. C'est la règle
@@ -50,7 +51,7 @@ serviraient l'une pour l'autre ; c'est la leçon de `benchmark` dans la clé de
 from __future__ import annotations
 
 import logging
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from app.cache import Cache
@@ -67,22 +68,29 @@ BETA_SOURCE = "finterminal:ticker/risk-metrics"
 RATES_SOURCE = "fred"
 
 
-async def load_rates(currency: str | None, fred: Any) -> dict[str, Any]:
+async def load_rates(
+    currency: str | None, fred: Any, bundesbank: Any = None, *, today: date | None = None
+) -> dict[str, Any]:
     """Les taux servis : sans risque de la devise des comptes + Moody's Baa/Aaa.
 
     Ne lève jamais. Une clé FRED absente ou une panne rend un dictionnaire
     vide, donc un taux `null` avec sa raison — jamais un taux inventé, et
-    surtout jamais le taux d'une autre devise.
+    surtout jamais le taux d'une autre devise. Le taux EUR vient de la
+    Bundesbank, sans clé : il ne dépend donc pas de FRED.
     """
     wanted: list[str] = []
+    out: dict[str, Any] = {}
     spec = dcf.RISK_FREE_BY_CURRENCY.get((currency or "").upper())
-    if spec is not None:
+    if spec is not None and spec["provider"] == "bundesbank":
+        observed = await _load_bundesbank_latest(bundesbank, today or date.today())
+        if observed is not None:
+            out[spec["series_id"]] = observed
+    elif spec is not None:
         wanted.append(spec["series_id"])
     wanted.extend(ref["series_id"] for ref in dcf.COST_OF_DEBT_REFERENCES.values())
     if fred is None or getattr(fred, "api_key", None) in (None, ""):
-        logger.info("valuation : FRED non configuré, taux servis à null")
-        return {}
-    out: dict[str, Any] = {}
+        logger.info("valuation : FRED non configuré, taux FRED servis à null")
+        return out
     for series_id in wanted:
         try:
             observed = await fred.get_series_latest(series_id)
@@ -92,6 +100,29 @@ async def load_rates(currency: str | None, fred: Any) -> dict[str, Any]:
         if observed and observed.get("value") is not None:
             out[series_id] = observed
     return out
+
+
+async def _load_bundesbank_latest(bundesbank: Any, today: date) -> dict[str, Any] | None:
+    """Dernière séance des titres fédéraux à 9-10 ans dans la fenêtre, ou `None`.
+
+    Fenêtre de `RISK_FREE_EUR_WINDOW_DAYS` jours civils, bornée par dates
+    (jamais par compte : piège 3 de `bundesbank.py`). Vide -> `None`, donc
+    `rate_source_unavailable` : la moyenne mensuelle OCDE n'est PAS un repli,
+    elle s'écarte de la séance du jour de 53 pb au p95 (Phase 0 §8.1).
+    """
+    if bundesbank is None:
+        logger.info("valuation : Bundesbank non câblée, taux EUR servi à null")
+        return None
+    start = today - timedelta(days=dcf.RISK_FREE_EUR_WINDOW_DAYS)
+    try:
+        history = await bundesbank.get_bund_9_10y_yield_history(start, today)
+    except Exception as e:  # noqa: BLE001
+        logger.info("valuation : Bundesbank indisponible (%s)", e)
+        return None
+    if not history:
+        return None
+    day, value = history[-1]
+    return {"date": day.isoformat(), "value": value}
 
 
 async def load_market(symbol: str, yfsvc: Any) -> dict[str, Any]:
@@ -239,7 +270,7 @@ def current_session() -> date:
 
 
 async def _inputs(
-    symbol: str, edgar: Any, yfsvc: Any, risk: Any, fred: Any
+    symbol: str, edgar: Any, yfsvc: Any, risk: Any, fred: Any, bundesbank: Any = None
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Les quatre entrées. `get_fundamentals_long` est la seule à pouvoir lever.
 
@@ -250,7 +281,7 @@ async def _inputs(
     fundamentals = await edgar.get_fundamentals_long(symbol)
     market = await load_market(symbol.upper(), yfsvc)
     beta = await load_beta(symbol.upper(), risk)
-    rates = await load_rates((fundamentals or {}).get("currency"), fred)
+    rates = await load_rates((fundamentals or {}).get("currency"), fred, bundesbank)
     return fundamentals, market, beta, rates
 
 
@@ -263,6 +294,7 @@ async def get_cost_of_capital(
     *,
     equity_risk_premium: float | None = None,
     cost_of_debt: float | None = None,
+    bundesbank: Any = None,
 ) -> dict[str, Any]:
     """Payload `/cost-of-capital`, caché `valuation` (15 min, clé à la séance)."""
     cache: Cache = edgar.cache
@@ -274,7 +306,9 @@ async def get_cost_of_capital(
     cached = await cache.get(key)
     if cached is not None:
         return cached
-    fundamentals, market, beta, rates = await _inputs(symbol, edgar, yfsvc, risk, fred)
+    fundamentals, market, beta, rates = await _inputs(
+        symbol, edgar, yfsvc, risk, fred, bundesbank
+    )
     payload = dcf.build_cost_of_capital(
         symbol, fundamentals, market, rates, beta,
         equity_risk_premium=equity_risk_premium,
@@ -302,6 +336,7 @@ async def get_dcf(
     capex_pct_of_revenue: float | None = None,
     working_capital_pct_of_revenue: float | None = None,
     include_working_capital: bool = False,
+    bundesbank: Any = None,
 ) -> dict[str, Any]:
     """Payload `/dcf` : DCF inversé d'abord, DCF direct FCFF ensuite.
 
@@ -321,7 +356,9 @@ async def get_dcf(
     cached = await cache.get(key)
     if cached is not None:
         return cached
-    fundamentals, market, beta, rates = await _inputs(symbol, edgar, yfsvc, risk, fred)
+    fundamentals, market, beta, rates = await _inputs(
+        symbol, edgar, yfsvc, risk, fred, bundesbank
+    )
     cost_block = dcf.build_cost_of_capital(
         symbol, fundamentals, market, rates, beta,
         equity_risk_premium=equity_risk_premium,

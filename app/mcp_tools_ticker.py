@@ -1628,8 +1628,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         LE TAUX SANS RISQUE SUIT LA DEVISE DES COMPTES, pas la place de
         cotation : Trésor US 10 ans pour des comptes en USD, Bund allemand
         10 ans pour des comptes en EUR (la zone euro n'a pas d'émetteur
-        souverain unique). Toute autre devise -> `null` + raison, jamais un
-        taux emprunté à une autre devise.
+        souverain unique). Les deux sont QUOTIDIENS : en EUR, rendement des
+        titres fédéraux cotés à 9-10 ans (Bundesbank), `observation_date` dit
+        la séance. Toute autre devise -> `null` + raison, jamais un taux
+        emprunté à une autre devise.
 
         LE COÛT DE LA DETTE EST MESURÉ (charges d'intérêts / dette moyenne) et
         servi À CÔTÉ des rendements Moody's Baa/Aaa, qui le RECOUPENT et ne le

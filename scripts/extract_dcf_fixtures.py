@@ -24,7 +24,7 @@ Chaque émetteur du panel protège une décision nommée
 | AAPL | le cas complet : us-gaap, USD, 10-K domestique, WACC et DCF servis de bout en bout |
 | EOG  | second cas complet, capex lourd — le scénario bas doit rester calculable |
 | RIO  | DEUX refus distincts chez un même émetteur : pas de charge d'intérêts (IFRS `FinanceCosts` écarté à la source) et un nombre d'actions d'ADR 20-F |
-| SAP  | la branche EURO du taux sans risque (Bund) ET la devise de cotation ≠ devise de présentation |
+| SAP  | la branche EURO du taux sans risque (Bund, Bundesbank quotidien depuis R11-1b) ET la devise de cotation ≠ devise de présentation |
 | JPM  | bilan non classé : `not_applicable`, jamais un chiffre |
 
 Le taux FRED passe par l'EXPORT PUBLIC
@@ -51,7 +51,8 @@ import httpx
 
 from app.cache import Cache
 from app.config import SEC_EDGAR_USER_AGENT
-from app.services import dcf
+from app.services import dcf, valuation
+from app.services.bundesbank import BundesbankClient
 from app.services.edgar import EDGARService
 from app.services.risk import RiskService
 from app.services.yfinance_service import YFinanceService
@@ -99,13 +100,22 @@ async def collect() -> dict[str, Any]:
         "symbols": {},
     }
 
-    series_ids = [spec["series_id"] for spec in dcf.RISK_FREE_BY_CURRENCY.values()]
+    series_ids = [spec["series_id"] for spec in dcf.RISK_FREE_BY_CURRENCY.values()
+                  if spec["provider"] == "fred"]
     series_ids += [ref["series_id"] for ref in dcf.COST_OF_DEBT_REFERENCES.values()]
     for series_id in series_ids:
         observed = fred_latest(series_id)
         logger.info("FRED %s -> %s", series_id, observed)
         if observed:
             out["rates"][series_id] = observed
+    # R11-1b : la série EUR vient de la Bundesbank, par le chemin de la route.
+    bundesbank = BundesbankClient(cache)
+    try:
+        eur = await valuation.load_rates("EUR", None, bundesbank)
+    finally:
+        await bundesbank.close()
+    logger.info("Bundesbank EUR -> %s", eur)
+    out["rates"].update(eur)
 
     for symbol in PANEL:
         entry: dict[str, Any] = {}

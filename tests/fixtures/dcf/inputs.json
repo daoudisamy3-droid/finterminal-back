@@ -3,16 +3,17 @@
     "source": "yfinance + export public FRED",
     "extracted_at": "2026-09-18T08:27:13+00:00",
     "script": "python -m scripts.extract_dcf_fixtures",
-    "companyfacts": "réutilisés depuis tests/fixtures/{xbrl,quality}/"
+    "companyfacts": "réutilisés depuis tests/fixtures/{xbrl,quality}/",
+    "eur_risk_free": "R11-1b : la série EUR passe de IRLTLT01DEM156N (3,18 au 2026-08-01) au rendement quotidien Bundesbank à 9-10 ans, relu par le vrai BundesbankClient le 2026-11-16 à la séance des autres taux du gel (2026-09-16)"
   },
   "rates": {
     "DGS10": {
       "value": 5.01,
       "date": "2026-09-16"
     },
-    "IRLTLT01DEM156N": {
-      "value": 3.18,
-      "date": "2026-08-01"
+    "BBSIS/D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A": {
+      "value": 3.55,
+      "date": "2026-09-16"
     },
     "DBAA": {
       "value": 6.44,

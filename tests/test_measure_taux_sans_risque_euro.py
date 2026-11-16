@@ -9,7 +9,9 @@ def _monthly(values: dict[str, float]) -> list[tuple[date, float]]:
     return [(date.fromisoformat(k + "-01"), v) for k, v in sorted(values.items())]
 
 
-def test_series_a_is_read_from_the_module_not_retyped():
+def test_series_a_stays_the_series_measured_on_2026_11_16():
+    """Lue dans le module jusqu'à R11-1b, qui l'a remplacée par C : figée
+    depuis, sinon la sonde rejouerait C contre elle-même."""
     assert m.SERIES_A == "IRLTLT01DEM156N"
 
 

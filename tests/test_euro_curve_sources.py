@@ -124,6 +124,25 @@ def test_the_client_never_sends_the_ecb_format_parameter():
     assert "format" not in handler.seen[0].url.params  # type: ignore[attr-defined]
 
 
+def test_the_9_10y_yield_reads_its_own_key_bounded_by_dates_and_cached_apart():
+    """R11-1b : même chemin que le Bund, autre série — le rendement des titres
+    fédéraux à 9-10 ans (`UMU` `R0910`), pas le zéro-coupon (`ZST` `R10XX`),
+    qui s'en écarte de +12,8 pb en moyenne. Deux séries sous une même clé de
+    cache se serviraient l'une pour l'autre."""
+    cache = FakeCache()
+    client = BundesbankClient(cache)
+    handler = _responder(_fixture("bundesbank_bund_10y.json"))
+    attach_mock(client, handler)
+    run(client.get_bund_9_10y_yield_history(date(2026, 11, 9), date(2026, 11, 16)))
+    run(client.get_bund_10y_history(date(2026, 11, 9), date(2026, 11, 16)))
+    first, second = handler.seen  # type: ignore[attr-defined]
+    assert first.url.path.endswith("/BBSIS/D.I.UMU.RD.EUR.S1311.B.A604.R0910.R.A.A._Z._Z.A")
+    assert second.url.path.endswith("/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A")
+    assert first.url.params["startPeriod"] == "2026-11-09"
+    assert first.url.params["endPeriod"] == "2026-11-16"
+    assert "lastNObservations" not in first.url.params
+
+
 # --- Le client ne lève jamais ------------------------------------------------
 
 

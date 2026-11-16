@@ -284,3 +284,58 @@ heure n'est pas établi ici. **C passe le §6.3.**
 3. Hors lot, nommé : B (la courbe de la page Macro) reste le zéro-coupon, à
    juste titre pour une courbe ; c'est le taux d'actualisation qui change de
    série, pas la courbe.
+
+## 8. R11-1b — protocole : la fenêtre de lecture et le repli, écrit avant la lecture
+
+**Cette section est commitée et poussée AVANT toute lecture des valeurs de C
+pour ce lot.** Le §9 reçoit les résultats. Les §0 à §7 ne bougent pas.
+
+Le lot sert C à la requête : la route lit les dernières séances de C, bornées
+par dates (piège 3 du module), et sert la dernière avec sa date. Deux choses
+restent à fixer, et la ligne de la file les renvoie à cette Phase 0.
+
+### 8.1 Le repli si la Bundesbank est muette — tranché par une mesure déjà faite
+
+Deux options : servir A (la moyenne mensuelle OCDE) en la nommant, ou servir
+`null` avec sa raison. **A est écartée sans nouvelle mesure** : servir A à la
+place de C, c'est exactement la règle dont M3c (§7.3) a chiffré le prix —
+**53,42 pb au p95, 31,2 % des séances au-delà de 25 pb** — soit 3,6 fois le
+p95 de 15 pb que C1 tolère entre deux séries tenues pour le même instrument. Un
+repli qui ne passerait pas le critère qui a fait choisir C serait un second
+chiffre sous le même nom. Repli retenu : **`null` + `rate_source_unavailable`**,
+la règle déjà servie pour le dollar quand FRED ne répond pas.
+
+### 8.2 M7 — la fenêtre : le plus long trou entre deux séances de C
+
+La route lit C sur les `W` derniers jours civils et sert la dernière séance de
+la fenêtre ; une fenêtre vide rend le `null` du §8.1. `W` trop court rend
+`null` un jour férié ; `W` trop long sert un taux mort sans le dire autrement
+que par sa date.
+
+- **M7** : sur C lue du 2000-01-01 au jour de la mesure (même chemin que §6.2),
+  l'écart en jours civils entre deux séances consécutives ; servis : le max
+  avec sa date, les cinq plus grands, et le max sur les seules séances depuis
+  2015.
+- **Critère** : `W` = la plus petite valeur de **{7, 10, 14, 21}** strictement
+  supérieure au max de M7 depuis 2000. Si aucune ne l'est, `W` = 21 et les
+  trous plus longs sont nommés.
+- La séance servie porte sa date (`observation_date`) : l'âge se lit, il n'est
+  pas caché dans `W`.
+
+## 9. R11-1b — résultats
+
+Lu le 2026-11-16 vers 16:45 UTC, depuis le poste, par
+`.venv/Scripts/python -m scripts.measure_taux_sans_risque_euro_fenetre --today 2026-11-16`
+→ `docs/phase0/taux-sans-risque-euro-fenetre.json`. C : **6 828 séances**
+(2000-01-03 → 2026-11-16), dernière à **3,38 %**.
+
+- **M7** : le plus long trou entre deux séances est de **6 jours civils**, et il
+  n'a qu'une forme — **Noël** (2001-12-21 → 12-27, 2003-12-23 → 12-29,
+  2007, 2008, 2012 ; 2018-12-21 → 12-27 depuis 2015). Aucun trou de panne
+  dans la série publiée.
+- **Critère du §8.2** : la plus petite candidate strictement au-dessus de 6 est
+  **`W` = 7 jours**. La route lit C du jour J − 7 au jour J ; une fenêtre vide
+  rend `null` + `rate_source_unavailable` (§8.1), jamais A.
+- Limite nommée : M7 mesure les trous de la série PUBLIÉE, pas l'heure à
+  laquelle la séance du jour paraît. Une lecture faite avant publication sert
+  la séance précédente, avec sa date.

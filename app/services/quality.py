@@ -40,7 +40,8 @@ logger = logging.getLogger(__name__)
 # celui de `company_tickers.json` (cf. `app/services/cik_resolution.py`), et un
 # score qui ne nomme pas son entité est inutilisable. La forme change pour tous
 # les émetteurs, le contenu pour les trois tickers substitués.
-QUALITY_CACHE_VERSION = "v2"
+# v3 : le bloc `solvency` entre dans chaque exercice (R3-1).
+QUALITY_CACHE_VERSION = "v3"
 
 PRICE_SOURCE = "yfinance"
 PRICE_SERIES = "close_split_adjusted_only"
@@ -151,7 +152,8 @@ async def load_issuer(symbol: str, edgar: Any) -> dict[str, Any]:
 #: le payload n'est pas le même (pas de SIC, pas de Z d'origine, 4-5 exercices),
 #: et deux sources sous une même clé feraient servir l'un pour l'autre selon
 #: qui a chauffé l'entrée le premier.
-QUALITY_YF_CACHE_VERSION = "v1"
+#: v2 : le bloc `solvency` entre dans chaque exercice (R3-1).
+QUALITY_YF_CACHE_VERSION = "v2"
 
 
 def market_block_without_sec(fundamentals: dict[str, Any]) -> dict[str, Any]:

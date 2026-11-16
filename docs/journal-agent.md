@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 02:20 UTC — pilote local : R3-1, le bloc `solvency` de `/quality`
+
+- **Entrée** : pas de `PAUSE` ; verrou absent, posé à 01:57 ; `#258` (CI en
+  cours) et `front#76` (verte) laissées au pilote ; aucun ticket ouvert.
+- **Livré en `#PRNUM`** : couverture des intérêts, dette nette et brute / EBITDA
+  par exercice dans `/quality`. Le module rejoue les dix titres de la Phase 0
+  à l'identique : 8 sur 10 par ratio, mêmes exclus (RIO, MPWR, TMDX).
+- **Choisi ici** : bilan non classé → `not_applicable`, comme le ROIC.
+- **Prix** : ~600 o par exercice ; MNKD estimé ~191 Ko, sous 200 Ko, non mesuré.
+- Suite : F6c (front, alternance) ; R3-2 après le déploiement de `#PRNUM`.
+
 ## 2026-11-16 02:40 UTC — pilote local : F6b, le journal des propositions
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:43 ; `#257` (R3-0)

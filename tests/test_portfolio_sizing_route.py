@@ -120,8 +120,8 @@ def test_WITH_an_amount_the_basket_is_a_SEPARATE_block_that_names_its_holes(clie
     basket = body["whole_shares"]
     # `EOG` coûte 147,13 $ pour une cible de 100 $ : zéro action, et c'est dit.
     assert basket["zero_share_lines"] == ["EOG"]
-    assert basket["min_amount_eur"] == pytest.approx(735.65, abs=1.0)
-    assert basket["uninvested_eur"] > 0
+    assert basket["min_amount"] == pytest.approx(735.65, abs=1.0)
+    assert basket["uninvested"] > 0
     # Les poids cibles ne bougent pas d'un bit parce qu'on a demandé un panier.
     sans = client.get("/api/v1/portfolio/sizing").json()["sizing"]["weights"]
     assert body["sizing"]["weights"] == sans
@@ -146,6 +146,21 @@ def test_a_line_whose_sector_is_unknown_is_NAMED_by_the_route(client, monkeypatc
     sizing = client.get("/api/v1/portfolio/sizing").json()["sizing"]
     assert sizing["lines_without_sector"] == ["AIXA"]
     assert sizing["uncapped_sector_weight"] == pytest.approx(sizing["weights"]["AIXA"])
+
+
+def test_the_basket_has_NO_currency_suffix_the_currency_is_base_currency(client):
+    """D15 : v1 servait `price_eur` = 158,32 pour EOG, son cours en DOLLARS. Un
+    nom en `_eur` sur un montant en USD trompe un lecteur du MCP ; la devise est
+    `base_currency`, une seule fois, et aucun champ du panier ne la répète."""
+    body = client.get("/api/v1/portfolio/sizing", params={"amount": 500}).json()
+    assert body["shape_version"] == "v2"
+    basket = body["whole_shares"]
+    assert not [k for k in basket if k.endswith("_eur")]
+    assert not [k for line in basket["lines"] for k in line if k.endswith("_eur")]
+    assert not [k for k in basket["min_amount_per_line"] if k.endswith("_eur")]
+    assert {"amount", "invested", "uninvested", "min_amount"} <= set(basket)
+    priced = [line for line in basket["lines"] if line.get("shares") is not None]
+    assert priced and {"price", "target_amount", "spent"} <= set(priced[0])
 
 
 def test_the_payload_shape_is_stable(client):

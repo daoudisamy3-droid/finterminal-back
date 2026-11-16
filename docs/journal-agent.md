@@ -1,5 +1,17 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 12:10 UTC — pilote local : D15, le panier de la taille sans suffixe `_eur`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:43 ; aucun ticket
+  `arbitrage` ouvert ; `#277` (F9b en file) CI en cours, laissée au pilote.
+- **`#278`** (partie de la branche de `#277`) : huit champs du panier renommés
+  (`price`, `spent`, `target_amount`, `amount`, `invested`, `uninvested`,
+  `min_amount`, `min_amount_per_line`), `shape_version` v2, description « 742 USD ».
+  Aucun calcul ne change ; un test verrouille l'absence de tout `_eur` dans le panier.
+- **Piège** : le front lit les noms v1. Fusionner `#278` seule ferait perdre le panier
+  en production. Ligne **F21** ajoutée (le front lit v2 ET v1), à fusionner avant.
+- Suite : F21 (front), puis `#278`, puis R11.
+
 ## 2026-11-16 11:50 UTC — pilote local : F9b passe LIVRÉ (taille selon la volatilité)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:40 ; aucun ticket

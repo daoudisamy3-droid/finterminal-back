@@ -154,8 +154,8 @@ def test_whole_shares_at_500_EUR_do_NOT_express_the_target():
     out = whole_shares(cible, PRICES, 500.0)
     # `EOG` coûte 147,13 € l'action pour une cible de 100 € : zéro action.
     assert out["zero_share_lines"] == ["EOG"]
-    assert out["invested_eur"] == pytest.approx(314.56, abs=0.02)
-    assert out["uninvested_eur"] == pytest.approx(185.44, abs=0.02)
+    assert out["invested"] == pytest.approx(314.56, abs=0.02)
+    assert out["uninvested"] == pytest.approx(185.44, abs=0.02)
     # Un cinquième du portefeuille visé, obtenu à près de 28 % : la dérive est
     # du même ordre que le poids cible lui-même.
     assert out["max_weight_drift"] > 0.07
@@ -166,10 +166,10 @@ def test_the_FLOOR_says_from_how_much_the_target_becomes_expressible():
     seulement que ce n'est pas possible."""
     cible = allocate(SIGMA, SECTORS, UNDERLYING)["weights"]
     out = whole_shares(cible, PRICES, 500.0)
-    assert out["min_amount_eur"] == pytest.approx(735.7, abs=1.0)
-    assert out["min_amount_per_line_eur"]["EOG"] == pytest.approx(735.7, abs=1.0)
+    assert out["min_amount"] == pytest.approx(735.7, abs=1.0)
+    assert out["min_amount_per_line"]["EOG"] == pytest.approx(735.7, abs=1.0)
     # Et au plancher, plus aucune ligne n'est à zéro action.
-    au_plancher = whole_shares(cible, PRICES, out["min_amount_eur"])
+    au_plancher = whole_shares(cible, PRICES, out["min_amount"])
     assert au_plancher["zero_share_lines"] == []
 
 
@@ -177,7 +177,7 @@ def test_a_line_without_price_is_named_and_never_counted_as_bought():
     out = whole_shares({"A": 0.5, "B": 0.5}, {"A": 10.0}, 100.0)
     b = next(r for r in out["lines"] if r["line"] == "B")
     assert b["shares"] is None and b["unavailable_reason"] == "no_price"
-    assert out["invested_eur"] == pytest.approx(50.0)
+    assert out["invested"] == pytest.approx(50.0)
 
 
 def test_nothing_in_the_payload_recommends_anything():

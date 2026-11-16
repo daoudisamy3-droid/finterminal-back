@@ -5,7 +5,8 @@ Logique PURE : aucun réseau, aucune base. Reçoit la sortie de
 quand il existe, un bloc de marché préparé par `app/services/quality.py`.
 
 Six familles, par exercice : DuPont 3 et 5 facteurs, ROIC, Piotroski F-score,
-Altman Z (d'origine) et Z″, Beneish M-score, accruals de Sloan (bilan et flux).
+Altman Z (d'origine) et Z″, Beneish M-score, accruals de Sloan (bilan et flux)
+— plus le bloc `solvency` (couverture des intérêts, dette / EBITDA, R3-1).
 Formules, choix et références : `docs/quality-scores.md`. Mesures :
 `docs/phase0/quality-scores.md`.
 
@@ -131,7 +132,12 @@ REFERENCES = {
     "altman_z2": "Altman (1995) ; Altman & Hotchkiss (2006)",
     "beneish": "Beneish (1999), Financial Analysts Journal 55(5)",
     "sloan": "Sloan (1996), The Accounting Review 71(3)",
+    "solvency": "CFA Institute, Financial Analysis Techniques (EBIT / intérêts) et "
+                "Fundamentals of Credit Analysis (dette / EBITDA)",
 }
+
+# Les trois ratios de solidité, servis dans le bloc `solvency` de chaque exercice.
+SOLVENCY_RATIOS = ("interest_coverage", "net_debt_to_ebitda", "gross_debt_to_ebitda")
 
 # Entrées de chaque score, `t` = exercice servi. Servies une fois pour toutes
 # dans `definitions` : les répéter par exercice triplait le payload.
@@ -197,12 +203,28 @@ DEFINITIONS: dict[str, dict[str, Any]] = {
                    "income_taxes_payable[t, t-1]", "depreciation_amortization[t]",
                    "assets[t, t-1]"],
     },
+    "interest_coverage": {
+        "formula": "EBIT / charge d'intérêts",
+        "inputs": ["operating_income[t]", "interest_expense[t]"],
+    },
+    "net_debt_to_ebitda": {
+        "formula": "(dette LT + dette courante − trésorerie) / (EBIT + D&A)",
+        "inputs": ["operating_income[t]", "depreciation_amortization[t]", "long_term_debt[t]",
+                   "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]",
+                   "cash_and_equivalents[t]"],
+    },
+    "gross_debt_to_ebitda": {
+        "formula": "(dette LT + dette courante) / (EBIT + D&A)",
+        "inputs": ["operating_income[t]", "depreciation_amortization[t]", "long_term_debt[t]",
+                   "debt_current[t] | long_term_debt_current[t] | short_term_borrowings[t]"],
+    },
 }
 for _name, _definition in DEFINITIONS.items():
     _definition["doc"] = f"{FORMULA_DOC}#{_name.replace('_', '-')}"
     _definition["reference"] = REFERENCES[
         "dupont" if _name.startswith("dupont") else
-        "sloan" if _name.startswith("sloan") else _name
+        "sloan" if _name.startswith("sloan") else
+        "solvency" if _name in SOLVENCY_RATIOS else _name
     ]
 
 # Chaque concept utilisé, pour la table des tags servie à part.
@@ -213,7 +235,7 @@ _USED_CONCEPTS = (
     "operating_cash_flow", "assets_current", "liabilities_current",
     "shares_outstanding_end", "gross_profit", "retained_earnings", "liabilities",
     "accounts_receivable", "ppe_net", "depreciation_amortization", "sga",
-    "income_taxes_payable",
+    "income_taxes_payable", "interest_expense",
 )
 
 
@@ -480,6 +502,70 @@ def roic(series: _Series, year: int, classified: bool) -> dict[str, Any]:
     if invested <= 0:
         return _block(None, inputs, "roic", reason="non_positive_invested_capital", **extra)
     return _block(nopat / invested, inputs, "roic", **extra)
+
+
+# ---------------------------------------------------------------------------
+# Solidité : couverture des intérêts, dette / EBITDA
+# ---------------------------------------------------------------------------
+
+
+def solvency(series: _Series, year: int, classified: bool) -> dict[str, Any]:
+    """Couverture des intérêts, dette nette et brute / EBITDA (R3-1).
+
+    Définitions fixées avant la lecture : `docs/phase0/ratios-solidite.md` §2.
+    EBITDA = EBIT + D&A, la forme de l'EV/EBITDA servi : un titre n'a pas deux
+    EBITDA. La dette courante non publiée compte 0 ET se nomme
+    (`current_debt_reason`), règle de l'EV/EBITDA ; elle n'était absente que
+    chez 2 des 6 titres à dette nette calculée du panel (Phase 0 §5.2, C2).
+    Dette LT absente → `null`, jamais 0 (MPWR). Une couverture négative et une
+    dette nette négative sont des mesures, servies.
+    """
+    empty = dict(ebitda=None, gross_debt=None, net_debt=None,
+                 current_debt_basis=None, current_debt_reason=None)
+    if not classified:
+        # Banque, assureur : la charge d'intérêts est leur coût de production.
+        return {**{name: _not_applicable(name) for name in SOLVENCY_RATIOS}, **empty}
+
+    cover_in = _Inputs(series, year)
+    ebit = cover_in("operating_income")
+    interest = cover_in("interest_expense")
+    if cover_in.missing:
+        cover = _block(None, cover_in, "interest_coverage")
+    elif interest <= 0:
+        cover = _block(None, cover_in, "interest_coverage", reason="non_positive_interest_expense")
+    else:
+        cover = _block(ebit / interest, cover_in, "interest_coverage")
+
+    gross_in = _Inputs(series, year)
+    ebit = gross_in("operating_income")
+    da = gross_in("depreciation_amortization")
+    ltd = gross_in("long_term_debt")
+    net_in = _Inputs(series, year)
+    net_in.missing = list(gross_in.missing)
+    cash = net_in("cash_and_equivalents")
+    current_debt, basis, debt_reason = resolve_current_debt(series, year)
+
+    ebitda = ebit + da if ebit is not None and da is not None else None
+    gross_debt = ltd + (current_debt or Decimal(0)) if ltd is not None else None
+    net_debt = gross_debt - cash if gross_debt is not None and cash is not None else None
+
+    def leverage(debt: Decimal | None, inputs: _Inputs, name: str) -> dict[str, Any]:
+        if inputs.missing:
+            return _block(None, inputs, name)
+        if ebitda <= 0:
+            return _block(None, inputs, name, reason="non_positive_ebitda")
+        return _block(debt / ebitda, inputs, name)
+
+    return {
+        "interest_coverage": cover,
+        "net_debt_to_ebitda": leverage(net_debt, net_in, "net_debt_to_ebitda"),
+        "gross_debt_to_ebitda": leverage(gross_debt, gross_in, "gross_debt_to_ebitda"),
+        "ebitda": _f(ebitda),
+        "gross_debt": _f(gross_debt),
+        "net_debt": _f(net_debt),
+        "current_debt_basis": basis,
+        "current_debt_reason": debt_reason,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1109,6 +1195,7 @@ def compute_quality(
             "altman": altman(series, year, classified, period_end, market, currency, sic),
             "beneish": beneish(series, year, classified),
             "sloan": sloan(series, year, classified),
+            "solvency": solvency(series, year, classified),
         }
         for key, block in (
             ("dupont_3", row["dupont"]["three_factor"]),
@@ -1121,6 +1208,7 @@ def compute_quality(
             ("beneish", row["beneish"]),
             ("sloan_cash_flow", row["sloan"]["cash_flow"]),
             ("sloan_balance_sheet", row["sloan"]["balance_sheet"]),
+            *((name, row["solvency"][name]) for name in SOLVENCY_RATIOS),
         ):
             counts.setdefault(key, 0)
             if block.get("value") is not None:

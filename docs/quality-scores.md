@@ -309,6 +309,42 @@ bilan : [(ΔCA − ΔCash) − (ΔCL − ΔSTD − ΔTP) − Dep] / actif moyen
   couverture (21 % des us-gaap classés) fait de la version bilan la moins
   couverte du lot ; la version flux est servie à 82,5 %.
 
+<a id="interest-coverage"></a>
+<a id="net-debt-to-ebitda"></a>
+<a id="gross-debt-to-ebitda"></a>
+## 10 bis. Solidité : couverture des intérêts, dette / EBITDA (R3-1)
+
+```
+EBITDA                  = EBIT + D&A          (la forme de l'EV/EBITDA servi)
+couverture des intérêts = EBIT / interest_expense
+dette brute / EBITDA    = (dette LT + dette courante) / EBITDA
+dette nette / EBITDA    = (dette LT + dette courante − trésorerie) / EBITDA
+```
+
+Servis dans `years[].solvency`, à côté de `ebitda`, `gross_debt`, `net_debt`,
+`current_debt_basis` et `current_debt_reason`. Définitions et règle fixées
+**avant** la lecture : `docs/phase0/ratios-solidite.md` ; le panel de dix titres
+y est rejoué titre par titre par `tests/test_quality_solvency.py`.
+
+- **Dette courante** : la règle du §5 (`resolve_current_debt`). Non publiée ou
+  deux composantes sans total : comptée **0 et nommée** dans
+  `current_debt_reason` — la règle de l'EV/EBITDA. Mesuré : absente chez 2 des
+  6 titres à dette nette calculée (critère C2, sous la moitié).
+- **Dette LT absente → `null`**, jamais 0 : MPWR ne publie ni dette ni charge
+  d'intérêts, ses trois cases restent `missing_inputs`. TMDX publie des
+  intérêts mais sa chaîne `long_term_debt` s'arrête en 2022 : trou nommé, non
+  comblé ici.
+- **Gardes** : EBITDA ≤ 0 → `non_positive_ebitda` ; charge d'intérêts ≤ 0 →
+  `non_positive_interest_expense`. Une **couverture négative** (perte
+  opérationnelle : TTAN −23,4, ARDX −2,04) et une **dette nette négative**
+  (trésorerie nette : AIXA.DE −0,85) sont des mesures, servies sans verdict.
+- **Bilan non classé** : `not_applicable`, comme le ROIC — chez une banque la
+  charge d'intérêts est le coût de production, pas un levier.
+- RIO n'a pas de couverture : sa seule ligne est `FinanceCosts`, écartée par
+  `xbrl_facts` (plus large que la charge d'intérêts).
+- Poids : ≤ 396 octets par exercice en Phase 0, mesuré ici sur le payload
+  complet (cf. PR R3-1). Cache `/quality` v2 → **v3**, chemin yfinance v1 → **v2**.
+
 ## 11. Cinq postes de plus dans `xbrl_facts` — cache v5
 
 Mesurés sur le bulk (Phase 0 §1), un tag par chaîne, aucun repli :

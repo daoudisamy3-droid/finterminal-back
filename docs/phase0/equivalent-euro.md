@@ -93,4 +93,76 @@ Rien d'autre. L'heure de lecture est figée avec les relevés.
 
 ## 6. Résultats
 
-*(rempli après la lecture)*
+Lu le **2026-11-16 à 09:29 UTC** depuis le poste, `yfinance 0.2.66`, 26
+cotations lues sans erreur et 14 devises, figées dans
+`equivalent-euro-brut.json` ; `equivalent-euro.json` est la sortie de la sonde.
+
+### 6.1 Les devises à couvrir
+
+- **Panel A (Daoudi) : USD, DKK, JPY** — l'USD de dix cotations, la DKK des
+  comptes de `NVO` (cotée en USD), le JPY de `6525.T`.
+- Panel B : AUD, CHF, CNY, GBP, HKD, INR, KRW, SAR, SEK, SGD, TWD en plus.
+  Trois cotations portent des comptes dans une **autre** devise que leur
+  cotation : `0700.HK` (HKD / CNY), `BHP.AX` (AUD / USD), `ULVR.L` (GBp / EUR).
+  L'équivalent se calcule donc sur la devise **du montant**, jamais sur celle
+  de la cotation.
+
+### 6.2 Le sens de la paire Yahoo (T2) — `EUR<C>=X`, sur les 14
+
+`<C>EUR=X` est servi à **quatre chiffres significatifs** (`AUDEUR=X` 0,613,
+`KRWEUR=X` 0,0006796) : jusqu'à **0,16 %** de pas d'arrondi (AUD), contre
+1 × 10⁻⁵ à 7 × 10⁻⁵ pour `EUR<C>=X` (1,63084 ; 1469,1). Le sens `EUR<C>=X`,
+inversé, est retenu sur **les 14 devises** — c'est déjà celui de
+`app/services/fx.py` (`EURUSD=X`). Produit `Y1 × Y2` à moins de 0,4 % de 1 sur
+douze devises ; nommé au-delà de 0,5 % sur deux :
+
+- **SAR : 1,02 %**. Le riyal est arrimé au dollar à 3,75 : `EURUSD=X` 1,101807
+  × 3,75 = 4,1318, contre `EURSAR=X` **4,1361** (0,10 %) et 1 / `SAREUR=X` =
+  4,179 (1,1 %). C'est `SAREUR=X` qui est faux ; le sens retenu ne l'est pas.
+- SEK : 0,56 %, l'arrondi de `SEKEUR=X` (0,08965, pas de 0,011 %) n'en
+  explique qu'une partie ; le sens retenu est à 0,14 % du fixing BCE.
+
+### 6.3 Justesse contre la BCE (T3) — 12 devises sur 12, toutes ≤ 0,76 %
+
+| devise | EUR pour 1 unité (spot) | fixing BCE du 13/11 | écart |
+|---|---|---|---|
+| USD | 0,907600 | 0,904814 | +0,31 % |
+| DKK | 0,133769 | 0,133769 | 0,00 % |
+| JPY | 0,0056930 | 0,0056551 | +0,67 % |
+| CNY | 0,136644 | 0,135615 | +0,76 % (le pire) |
+| INR | 0,0096650 | 0,0096008 | +0,67 % |
+| KRW | 0,00068069 | 0,00067668 | +0,59 % |
+| AUD, CHF, GBP, HKD, SEK, SGD | — | — | de −0,13 % à +0,34 % |
+
+Le fixing date du vendredi 13/11, le spot du lundi 16/11 au matin : l'écart est
+le mouvement du week-end, du même ordre que l'1,01 % mesuré sur l'USD le 20/08.
+La DKK à 0,00 % n'est pas une copie : `EURDKK=X` est horodaté 09:29 UTC le
+16/11, et la couronne est tenue à ±2,25 % autour de 7,46038 (MCE II) — elle
+bouge à la quatrième décimale.
+
+**La BCE ne couvre pas deux devises** : SAR (aucune série) et **TWD**, dont la
+dernière observation date du **30/10/2020** (série arrêtée). Pour une valeur
+taïwanaise, le spot Yahoo est la seule source ; sans lui, l'équivalent sort
+`null`.
+
+### 6.4 La décision appliquée
+
+**D1 passe** : le spot Yahoo couvre les trois devises du panel A et les onze du
+panel B, toutes datées de moins de quatre minutes, et passe T3 partout où la
+BCE publie. Donc, pour R8-1 :
+
+- taux = **1 / `EUR<C>=X`** (`regularMarketPrice`), daté par
+  `regularMarketTime` ; servi `{rate, source: "yahoo_spot", as_of}` ;
+- `<C>EUR=X` **jamais** (quatre chiffres, et faux de 1 % sur le SAR) ;
+- repli sur le fixing BCE (`ecb_reference_rate`, avec sa date) si le spot ne
+  répond pas, sur les devises qu'elle publie ; `null` + `fx_unavailable`
+  sinon (TWD, SAR) — jamais un taux croisé par le dollar ;
+- sous-unités ramenées avant conversion (pence, cents sud-africains,
+  agorot) ; la devise est celle **du montant** (`financialCurrency` pour les
+  comptes), jamais celle de la cotation.
+
+Prix nommé : un équivalent au spot change d'une heure à l'autre — deux lectures
+du même montant ne donnent pas le même euro, et c'est voulu (« au cours
+actuel ») ; l'heure servie le dit. Ce que la mesure ne dit pas : la tenue du
+spot un jour de marché agité, ou pour une devise hors de ces quatorze — R8-1
+sert `null` nommé plutôt que de supposer.

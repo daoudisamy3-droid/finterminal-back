@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 09:45 UTC — pilote local : R8-0, l'équivalent en euro
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:26 ; `#270` (D13,
+  CI en cours) et `front#80` (F8, verte) laissées au pilote.
+- **`#266` tranché par Daoudi** à 09:20 : montant dans la devise publiée,
+  équivalent en euro au cours du jour entre parenthèses. R8 redevient la
+  priorité, découpé en R8-0 / R8-1 / R8-2, branche tirée de celle de `#270`.
+- **Mesuré** (protocole `802cfbf` avant la lecture) : 26 cotations, 14
+  devises. Spot Yahoo `EUR<C>=X` inversé : les 14 couvertes, ≤ 0,76 % du
+  fixing BCE. `<C>EUR=X` écarté (quatre chiffres, SAR faux de 1 %). BCE : ni
+  SAR ni TWD. Rien dans `app/`.
+- Suite : R8-1 ou R9-1 (back) ; F8 `LIVRÉ` après fusion de `front#80`.
+
 ## 2026-11-16 09:20 UTC — pilote local : D13, les ratios à deux devises
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:46 ; `#269` (F7 en

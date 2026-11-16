@@ -821,7 +821,8 @@ class EDGARService:
     #
     # v2 : préavis parsés avant les blocs.
     # v3 : blocs structurés parsés avant les blocs legacy.
-    _OWNERSHIP_CACHE_VERSION = "v3"
+    # v4 : `holder_cik` des blocs structurés lu dans l'en-tête (R16-1a).
+    _OWNERSHIP_CACHE_VERSION = "v4"
 
     async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
         """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.
@@ -1359,7 +1360,23 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
                 parsed = filing.obj()
                 persons = getattr(parsed, "reporting_persons", None) or []
                 if persons:
-                    return ownership.build_block_row(**common, person=persons[0])
+                    header_cik = None
+                    if not ownership.coerce_text(getattr(persons[0], "cik", None)):
+                        # Mesuré (docs/phase0/blocs-13dg.md §5.1) : 2 lignes sur
+                        # 64 portaient un CIK, parce qu'edgartools le rend vide
+                        # sur le déclarant d'un dépôt structuré. L'en-tête le
+                        # porte, comme sur le chemin legacy. Un en-tête illisible
+                        # laisse `null` : la ligne chiffrée n'est pas perdue.
+                        try:
+                            limiter.acquire_sync()
+                            _, header_cik = ownership.pick_holder(
+                                getattr(filing.header, "filers", None), issuer_cik
+                            )
+                        except Exception:  # noqa: BLE001
+                            header_cik = None
+                    return ownership.build_block_row(
+                        **common, person=persons[0], holder_cik=header_cik
+                    )
                 # Structuré mais sans personne déclarante : on retombe sur
                 # l'en-tête plutôt que de perdre la ligne.
             limiter.acquire_sync()

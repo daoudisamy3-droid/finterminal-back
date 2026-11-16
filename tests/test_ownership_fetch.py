@@ -31,6 +31,7 @@ from app.services.rate_limiter import RateLimiter
 from tests.test_ownership import (
     BERKSHIRE_LEGACY,
     CAPITAL_WORLD,
+    _Person,
     COMMON,
     SALE_COMMON,
     _Filer,
@@ -257,6 +258,62 @@ def test_structured_without_reporting_person_falls_back_to_header(monkeypatch):
     assert out["blocks"][0]["degraded"] is True
 
 
+def test_structured_row_takes_holder_cik_from_header_not_issuer(monkeypatch):
+    """R16-1a : edgartools rend le CIK du déclarant vide (2 lignes sur 64)."""
+    filing = _FakeFiling(
+        "SCHEDULE 13D/A",
+        date(2026, 11, 6),
+        filers=[
+            _Filer("Corvus Issuer Inc", "0000000777"),
+            _Filer("ICAHN CARL C", "0000921669"),
+        ],
+        obj=_Parsed([CAPITAL_WORLD]),
+    )
+    _install_company(monkeypatch, [filing], [], cik=777)
+
+    row = _fetch_ownership_sync("CVI", _limiter())["blocks"][0]
+
+    assert row["holder_cik"] == "0000921669"  # jamais celui de l'émetteur
+    assert row["holder"] == "Capital World Investors"  # le nom reste celui du déclarant
+    assert row["percent_of_class"] == 9.7  # les chiffres ne bougent pas
+
+
+def test_structured_row_keeps_person_cik_when_edgartools_gives_one(monkeypatch):
+    person = _Person(**{**CAPITAL_WORLD.__dict__, "cik": "0000111222"})
+    filing = _FakeFiling(
+        "SCHEDULE 13G",
+        date(2026, 11, 6),
+        filers=[_Filer("AUTRE", "0000999999")],
+        obj=_Parsed([person]),
+    )
+    _install_company(monkeypatch, [filing], [])
+
+    assert _fetch_ownership_sync("ALKT", _limiter())["blocks"][0]["holder_cik"] == "0000111222"
+
+
+def test_structured_row_with_unreadable_header_stays_served_with_null_cik(monkeypatch):
+    class _BrokenFiling(_FakeFiling):
+        @property
+        def header(self):
+            raise RuntimeError("en-tête illisible")
+
+        @header.setter
+        def header(self, _):
+            pass
+
+    filing = _BrokenFiling(
+        "SCHEDULE 13D", date(2026, 6, 29), obj=_Parsed([CAPITAL_WORLD])
+    )
+    _install_company(monkeypatch, [filing], [])
+
+    out = _fetch_ownership_sync("ALKT", _limiter())
+
+    row = out["blocks"][0]
+    assert row["holder_cik"] is None
+    assert row["percent_of_class"] == 9.7, "la ligne chiffrée n'est pas perdue"
+    assert row["degraded_reason"] is None
+
+
 def test_counts_and_form_144_nominal_path(monkeypatch):
     _install_company(
         monkeypatch,
@@ -461,7 +518,7 @@ def test_ownership_cache_version_is_bumped():
 
     version = EDGARService._OWNERSHIP_CACHE_VERSION
     assert version.startswith("v")
-    assert version not in ("v1", "v2"), "chaque révision d'ordre change le contenu servi"
+    assert version not in ("v1", "v2", "v3"),"chaque révision d'ordre change le contenu servi"
 
 
 def test_three_tier_parse_order(monkeypatch):

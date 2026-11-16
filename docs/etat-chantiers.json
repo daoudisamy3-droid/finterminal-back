@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-16 18:05 UTC",
-      "reveil_precedent": "2026-11-16 18:05 UTC (pilote local) — R13-0 : Phase 0 de la dilution à venir, mesurée par le MCP",
-      "reveil_prochain": "prochain réveil : R9-2 passe LIVRÉ après fusion de front#88, puis R13-1 (back)",
+      "mis_a_jour": "2026-11-16 18:20 UTC",
+      "reveil_precedent": "2026-11-16 18:20 UTC (pilote local) — R9-2 passe LIVRÉ après la fusion de front#88",
+      "reveil_prochain": "prochain réveil : R13-1 (back, étagère et ATM de la dilution)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 79 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 80 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 159 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -114,7 +114,7 @@
     { "ref": "R8-2", "type": "lot", "titre": "Équivalent en euro — l'affichage « (≈ x € au cours du jour) »", "etat": "LIVRÉ", "pr": "front#87", "note": "Fondamentaux › Historique long : sous chaque montant publié « (≈ 41,35 Md €) » et une note qui donne le taux, sa source, sa paire et son heure ; un taux, pas un montant converti, jamais sur un nombre d'actions ; taux des comptes (RIO.L : USD) ; trois refus, trois phrases ; fixture de la vraie route (le TWD avait un spot, contraire au relevé de R8-1) ; 38 check:* à 0" },
     { "ref": "R9-0", "type": "lot", "titre": "Clés .info normalisées — Phase 0", "etat": "LIVRÉ", "pr": "#268", "note": "Protocole poussé avant la lecture (9715570), 13 cotations lues par yfinance depuis le poste. C1 passe : 10/10, flottant 9/10. EBITDA, FCF, dette, trésorerie en devise des COMPTES (écart 0 entre les deux cotations de RIO et de Novo). L'EV n'est dans aucune devise : capitalisation en devise de cotation + dette − trésorerie en devise des comptes, sans conversion → null nommé quand les devises diffèrent. Flottant de RIO à 114 % des actions : aucune part flottante servie. Trouvé : la dette D13" },
     { "ref": "R9-1", "type": "lot", "titre": "Clés .info normalisées — le bloc des six montants", "etat": "LIVRÉ", "pr": "#274", "note": "data.amounts dans /ratios (voie yfinance) : EBITDA, FCF, dette, trésorerie en devise des comptes ; EV tel que servi, null + quote_and_financial_currency_differ si cotation et comptes diffèrent ; flottant brut ; deux dates à côté. Rejoué sur Yahoo : NVO EBITDA 181,6 G DKK, EV null ; NOVO-B.CO EV 1 315,9 G DKK. Payload MCP à vérifier après déploiement" },
-    { "ref": "R9-2", "type": "lot", "titre": "Clés .info normalisées — l'affichage dans l'onglet Valorisation", "etat": "PRÊT", "pr": "—", "note": "Front, après la fusion et le déploiement de R9-1 ; fixture produite par la vraie route" },
+    { "ref": "R9-2", "type": "lot", "titre": "Clés .info normalisées — l'affichage dans l'onglet Valorisation", "etat": "LIVRÉ", "pr": "front#88", "note": "bloc Montants des comptes sous les quatre cartes de Valorisation, devise des comptes sans conversion, EV retenue nommée ; cases du haut encore « — » sur deux devises (D13)" },
     { "ref": "R10-0", "type": "lot", "titre": "Croissance durable — Phase 0", "etat": "LIVRÉ", "pr": "#276", "note": "C1 tombe : 5 titres sur 10 (RIO 6,44 %, AIXA.DE 8,06 %, EOG 9,60 %, MPWR 11,41 %, 6525.T 10,95 %). Les cinq autres n'ont aucun dividende servi : TMDX, TTAN, KEX, ARDX aucun point (absence ≠ zéro), RS s'arrête en 2014 (trou de chaîne). Base d'ouverture, médiane 5 ans à servir, bloc dans /quality" },
     { "ref": "R10-1", "type": "lot", "titre": "Croissance durable — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "C1 de R10-0. Débloquer par mesure : (1) le tag du dividende de RS après 2014 ; (2) établir sur le 10-K (rubrique 5) si une absence de tag peut se servir comme un zéro cité — dépend de www.sec.gov, refusé au poste" },
     { "ref": "R11-0", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : fraîcheur et instrument", "etat": "LIVRÉ", "pr": "#282", "note": "Point servi : septembre, 76 jours. C1 tombe : le Bund quotidien (zéro-coupon) s'écarte de 10,97 pb en médiane, 28,96 au p95, +12,85 signé. Le retard coûte 16,95 pb en médiane, 59,05 au p95. Aucun WACC sur les cinq émetteurs EUR ; AIXA.DE hors couverture" },
@@ -195,6 +195,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-16 18:20 UTC", "etape": "Pilote local : R9-2 passe LIVRÉ (front#88)", "resultat": "front#88 (bloc Montants des comptes, onglet Valorisation) a fusionné à 17:59 UTC, aucune PR ouverte, aucun ticket. Aucun code : la file suit. Reste ouvert, hors lot : les cases du haut restent « — » sur une cotation à deux devises (D13).", "suite": "R13-1 (back) au prochain tour ; le front n'a plus de ligne PRÊT." },
     { "date": "2026-11-16 18:05 UTC", "etape": "Pilote local : R13-0, Phase 0 de la dilution à venir (#289)", "resultat": "Protocole poussé avant lecture (f7e97cd), index et plein texte lus par le MCP. L'étagère se lit sur l'index (C1) ; les témoins RIOT et MSTR sont trouvés au plein texte (C2) ; la recherche coupe MSTR à 100 résultats (C3 tombe). Trouvé : l'ATM d'ARDX est logé dans sa S-3ASR, sans 424B ; une étagère n'est pas une dilution (EOG).", "suite": "R9-2 passe LIVRÉ après fusion de front#88 ; puis R13-1." },
     { "date": "2026-11-16 17:28 UTC", "etape": "Pilote local : R12-0, Phase 0 de l'auditeur (#288)", "resultat": "Protocole poussé avant lecture (f24b5b9). En relisant edgartools : AuditorInfo sert « pas d'attestation » quand le fait n'est pas déposé, 0 pour un identifiant absent, et ne garde que le premier auditeur. Sonde à faits bruts livrée, 12 tests (dont un contre le vrai code d'edgartools). La SEC répond 403 sans contact : R12-0 BLOQUÉ avec sa commande.", "suite": "R9-2 côté front ; R12-1 après la lecture SEC sur le poste de Daoudi." },
     { "date": "2026-11-16 17:30 UTC", "etape": "Pilote local : R8-2 passe LIVRÉ (front#87)", "resultat": "front#87 (équivalent en euro sous chaque montant de l'historique long) a fusionné à 17:12 UTC, CI verte ; aucune PR ouverte. Aucun code : la file suit.", "suite": "Une ligne back PRÊT (R12) au prochain tour, puis R9-2 côté front." },

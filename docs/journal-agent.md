@@ -1,5 +1,18 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-16 18:20 UTC — pilote local : R9-2 passe LIVRÉ (front#88)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:08 (la branche
+  `verrou-agent` existait déjà : le premier push a été refusé, repris avec elle
+  pour parent) ; aucun ticket `arbitrage` ; aucune PR back ni front ouverte.
+- **Étape** (tour du front) : aucune ligne `F…` n'est `PRÊT` ; la seule ligne
+  front prête était R9-2, déjà fusionnée (`front#88`, 17:59 UTC) — la file ne
+  le disait pas. Aucun code : la ligne passe `LIVRÉ`, avec ce que la PR front a
+  mesuré (devise des comptes sans conversion, EV retenue nommée, 39 `check:*`).
+- **Reste ouvert, hors lot** : les cases P/E, P/B, EV/EBITDA du haut de l'onglet
+  restent « — » sans raison sur une cotation à deux devises (`currency_check`, D13).
+- **Suivant** : R13-1 (back).
+
 ## 2026-11-16 18:05 UTC — pilote local : R13-0, Phase 0 de la dilution à venir
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:43 ; aucun ticket

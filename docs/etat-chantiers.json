@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 17:52 UTC",
-      "reveil_precedent": "2026-11-17 17:52 UTC (pilote local, Opus) — R48-1 : le profil de volatilité horaire servi par une route et un outil MCP (#361, après #360)",
-      "reveil_prochain": "prochain réveil : R48-2 (l'affichage, front) dès la fusion de #360 puis #361 ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339",
+      "mis_a_jour": "2026-11-17 18:40 UTC",
+      "reveil_precedent": "2026-11-17 18:40 UTC (pilote local, Sonnet) — R48-2 noté livré (front#102), payload vérifié au MCP : le lot R48 se clôt",
+      "reveil_prochain": "prochain réveil : première ligne PRÊT de la file (P3) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 131 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 132 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 201 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -202,7 +202,7 @@
     { "ref": "R47", "type": "lot", "titre": "Sections du 10-K : activité, facteurs de risque, MD&A", "etat": "BLOQUÉ", "pr": "—", "note": "Fiche ticker › News & Filings. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R48-0", "type": "lot", "titre": "Profil de volatilité intrajournalier — Phase 0", "etat": "LIVRÉ", "pr": "#360", "note": "mesuré sur 10 cotations et 5 places (5 mois de barres horaires) : le profil de volatilité par heure de séance se retrouve d'une moitié de la période à l'autre sur 10 cotations sur 10 (Spearman médian 0,845), il n'est pas plat (10/10), il pèse 562 octets au plus. La direction ne tient pas (médiane 0,018) : aucune moyenne signée servie. L'ouverture est la case la plus agitée partout ; AIXA.DE et RIO.L remontent à l'ouverture de New York. Case en heure locale, saut de nuit à part." },
     { "ref": "R48-1", "type": "lot", "titre": "Profil de volatilité intrajournalier — le bloc servi", "etat": "LIVRÉ", "pr": "#361", "note": "route /ticker/{s}/intraday-volatility et outil ticker_intraday_volatility (105 outils) : par heure locale de séance, l'amplitude moyenne d'une heure ; saut de nuit à part, dernière case nommée, première séance coupée par la fenêtre écartée et comptée, aucune moyenne signée. Le module rejoue le gel de R48-0 à 1e-4. Payload MCP à vérifier après déploiement : ticker_intraday_volatility(\"EOG\") → ouverture 09:30, dernière case 15:30." },
-    { "ref": "R48-2", "type": "lot", "titre": "Profil de volatilité intrajournalier — l'affichage dans Risque", "etat": "PRÊT", "pr": "—", "note": "Front, après R48-1 : fixture produite par la vraie route ; amplitude seulement, jamais « meilleure heure » ni sens." },
+    { "ref": "R48-2", "type": "lot", "titre": "Profil de volatilité intrajournalier — l'affichage dans Risque", "etat": "LIVRÉ", "pr": "front#102", "note": "Carte « Amplitude moyenne par heure de séance » dans Risque, entre le cône et la volatilité implicite. Fixture sortie de la vraie route (EOG, RIO.L, AIXA.DE, 6525.T, symbole inconnu), pannes simulées nommées. Heure de la place telle que servie, aucune amplitude triée ni signée. check:intraday-volatility 65 vérifications, smoke 21/21. Payload vérifié au MCP le 2026-11-17 : EOG 7 cases, 0,8247 % à 09:30, 0,2435 % à 15:30, saut 1,0125 %, identique à la fixture. Le lot R48 se clôt." },
     { "ref": "R49", "type": "lot", "titre": "Régression Fama-French 5 facteurs + momentum", "etat": "BLOQUÉ", "pr": "—", "note": "Portefeuille › Portefeuille. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R50", "type": "lot", "titre": "Projection Monte Carlo des versements DCA", "etat": "BLOQUÉ", "pr": "—", "note": "Portefeuille › Portefeuille. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R51", "type": "lot", "titre": "Attribution de performance (Brinson)", "etat": "PRÊT", "pr": "—", "note": "P3 · Portefeuille › Benchmark. Source : méthode AnalystPrep L3." },
@@ -242,6 +242,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 18:40 UTC", "etape": "Pilote local (Sonnet) : R48-2, profil de volatilité horaire — l'affichage", "resultat": "Page d'une action, onglet Risque : un bloc montre de combien le cours bouge en moyenne à chaque heure de séance, sans sens. Sur EOG, 0,82 % à l'ouverture contre 0,24 % à la dernière heure. Front#102 fusionnée, chiffres recoupés au MCP.", "suite": "prochaine ligne PRÊT de la file (P3) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339." },
     { "date": "2026-11-17 17:52 UTC", "etape": "Pilote local (Opus) : R48-1, profil de volatilité horaire — le bloc servi", "resultat": "FinTerminal calcule maintenant, pour chaque action, de combien elle bouge en moyenne à chaque heure de sa séance, heure locale de sa bourse, sans jamais dire dans quel sens. Sur EOG, la première heure bouge de 0,82 % contre 0,26 % en milieu de journée. Rien à l'écran encore. PR #361, à fusionner après #360.", "suite": "R48-2 (l'affichage dans l'onglet Risque) dès la fusion ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339." },
     { "date": "2026-11-17 17:45 UTC", "etape": "Pilote local (Opus) : R48-0, profil de volatilité horaire — Phase 0", "resultat": "Mesuré sur 10 actions et 5 bourses : les heures où un titre bouge le plus se retrouvent d'un trimestre à l'autre (10 sur 10), l'ouverture en tête partout ; l'heure où il monte ou baisse, non (aucune). FinTerminal servira donc l'amplitude par heure, jamais un sens. PR #360.", "suite": "R48-1 (le bloc servi) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339." },
     { "date": "2026-11-17 16:45 UTC", "etape": "Pilote local (Opus) : R46-1, actualités hors US en repli — la route", "resultat": "Pour une action cotée hors des États-Unis, FinTerminal cherche maintenant les actualités par le nom de la société et dit pour chaque article s'il porte l'étiquette du titre ou son nom dans le titre. AIXTRON passe de 0 à 20 articles ; LVMH reste sans rien (nom trop long). PR #358.", "suite": "R46-2 (l'affichage) dès la fusion ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339." },

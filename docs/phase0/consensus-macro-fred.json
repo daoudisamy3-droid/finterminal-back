@@ -1,0 +1,29 @@
+{
+ "read_at": "2026-11-17T01:14:00Z",
+ "read_by": "MCP FinTerminal macro_calendar(days=30), routine cloud ; transcrit champ par champ, rien d'autre",
+ "source": "fred",
+ "window": {"start": "2026-11-17", "end": "2026-12-17", "days": 30},
+ "fred_rows_read": 897,
+ "truncated": false,
+ "releases": [
+  {"date": "2026-11-17", "release_id": 9, "key": "RETAIL_SALES"},
+  {"date": "2026-11-17", "release_id": 13, "key": "INDUSTRIAL_PRODUCTION"},
+  {"date": "2026-11-18", "release_id": 27, "key": "HOUSING_STARTS"},
+  {"date": "2026-11-19", "release_id": 180, "key": "JOBLESS_CLAIMS"},
+  {"date": "2026-11-20", "release_id": 91, "key": "CONSUMER_SENTIMENT"},
+  {"date": "2026-11-25", "release_id": 27, "key": "HOUSING_STARTS"},
+  {"date": "2026-11-25", "release_id": 53, "key": "GDP"},
+  {"date": "2026-11-25", "release_id": 54, "key": "PCE"},
+  {"date": "2026-11-25", "release_id": 180, "key": "JOBLESS_CLAIMS"},
+  {"date": "2026-12-01", "release_id": 192, "key": "JOLTS"},
+  {"date": "2026-12-03", "release_id": 180, "key": "JOBLESS_CLAIMS"},
+  {"date": "2026-12-04", "release_id": 50, "key": "EMPLOYMENT"},
+  {"date": "2026-12-10", "release_id": 10, "key": "CPI"},
+  {"date": "2026-12-10", "release_id": 180, "key": "JOBLESS_CLAIMS"},
+  {"date": "2026-12-15", "release_id": 46, "key": "PPI"},
+  {"date": "2026-12-16", "release_id": 9, "key": "RETAIL_SALES"},
+  {"date": "2026-12-16", "release_id": 13, "key": "INDUSTRIAL_PRODUCTION"},
+  {"date": "2026-12-17", "release_id": 27, "key": "HOUSING_STARTS"},
+  {"date": "2026-12-17", "release_id": 180, "key": "JOBLESS_CLAIMS"}
+ ]
+}

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 01:40 UTC — routine cloud : GDPNow vérifié au MCP, puis R26-0, Phase 0 du consensus macro
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré par le pilote), posé à 01:04 ; aucune PR ouverte ; `#313` sans réponse.
+- **Vérifié au MCP** : `macro_us_gdpnow` rend `source: fred`, `current` `ok` (3,481 pour 2026T4, estimation du 9/11, 52 jours avant la fin du trimestre, erreur attendue 1,311 pt), `workbook` `ok` : **`atlantafed.org` répond depuis Railway**, la dette crainte n'existe pas.
+- **Choix** : R24-2 est front, que le cloud ne clone pas → laissée au pilote ; première ligne back `PRÊT` : R26, découpée R26-0 / R26-1 / R26-2.
+- **Obstacle** : Yahoo, `fred.stlouisfed.org` et `api.stlouisfed.org` refusés par le proxy ; aucun outil MCP ne sert ces chiffres. Livré la sonde (`scripts/measure_consensus_macro.py`, sortie 3 sans gel), protocole poussé avant (`6b45662`), témoin FRED figé par le MCP (19 publications), 12 tests ; suite entière verte (4 927).
+- **Trouvé avant le code** : le consensus est une prévision, et l'exception GDPNow ne s'étend à aucune autre. Arbitrage `#316` (A par défaut : réel et précédent seuls).
+- **Suivant** : pilote local — `--fetch` de R26-0, et R24-2 ; cloud — R27 (recherche de séries FRED).
+
 ## 2026-11-17 01:05 UTC — pilote local (Opus) : R24-1b, la route et l'outil GDPNow
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:37 ; ticket `#313` sans réponse ; `#314` fusionnée à 00:36 (elle portait `#312`, fermée sans fusion) ; aucune PR back ouverte.

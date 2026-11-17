@@ -124,4 +124,83 @@ semaine ; palier de chaque titre.
 
 ## 5. Résultats
 
-*(à remplir après la lecture)*
+Lecture du 2026-11-17 à 14:20 UTC depuis le poste (`--fetch`, 14 requêtes,
+toutes en 200, sans clé), dénominateur figé au MCP le même jour, relu par
+`python -m scripts.measure_volumes_hors_bourse` ;
+`docs/phase0/volumes-hors-bourse.json`.
+
+**Le gel a été allégé après la lecture, sans relecture du réseau** : brut, il
+pesait 9 Mo (13 538 lignes, dont 12 838 par participant). On garde les
+**700 lignes totales** avec leurs champs utiles, et le détail par participant
+réduit à sa **somme et son compte par semaine** (ce que C3 relit) ; la taille
+brute de chaque réponse et celle de ses lignes totales entières sont notées au
+moment du gel (C7). Le gel tombe à 338 Ko ; la mesure rejouée sur les deux
+formes rend les mêmes nombres.
+
+| | mesuré | seuil | |
+|---|---|---|---|
+| C1 | 14 sur 14 en 200, sans clé ni jeton, aucun 429 ; `record-total` 659 à 1 531 | les 14 | passe |
+| C2 | **7 sur 14** ont une ligne pour la semaine du **2026-10-26** ; les 7 autres s'arrêtent au **2026-10-12** | ≥ 12 | **tombe tel qu'écrit** — voir plus bas |
+| C3 | **350 semaines-titres sur 350** : total ATS = somme des participants à 0,5 % près | ≥ 95 % | passe |
+| C4 | **322 sur 322** semaines-titres : ATS + hors ATS ≤ volume consolidé | 100 % | passe — mais voir le fractionnement |
+| C5 | délai Tier 1 : **17 j** après le vendredi (7 titres) ; Tier 2 : **31 j** (7 titres) | ≤ 21 / ≤ 35 | passe |
+| C6 | **29 lignes totales sur 700** (4,1 %) mises à jour après leur publication | relevé | > 0 |
+| C7 | latence médiane **0,594 s** ; lignes totales sur 26 semaines **27 597 o** au pire (CRWD) ; réponse brute 797 Ko (AAPL, avec les participants) | ≤ 2 s, ≤ 20 000 o | **tombe** (taille) |
+| C8 | `ZZQXJWV` : **HTTP 204, corps vide** — exactement la réponse d'un titre connu sans ligne | relevé | **non distinguable** |
+
+**C2 : le critère confondait couverture et palier, et c'est la mesure qui le
+montre.** Les sept titres « manquants » sont exactement les sept titres
+**Tier 2** (`TMDX, TTAN, RIO, NVO, VOXR, NAVN, ARDX`), que FINRA publie deux
+semaines plus tard que le Tier 1 — c'est ce que C5 mesure (17 j contre 31 j).
+Rapportée à la dernière semaine publiée **de son palier**, la couverture est de
+**14 sur 14**, et chaque titre a une ligne ATS sur **chaque** semaine publiée
+de la fenêtre (26 sur 26 en Tier 1, 24 sur 24 en Tier 2). Aucun titre du panel
+n'est absent de FINRA. **Écart au protocole, écrit et non caché** : la règle du
+§4 « C2 échoue → R41 se clôt » n'est pas appliquée, parce que l'échec ne dit
+rien de la couverture et que le critère qui mesure le délai (C5) passe. Le
+seuil de 12 sur 14 n'est pas déplacé : il est rapporté au bon palier.
+
+**Le fractionnement : ce que C4 ne voyait pas.** FINRA publie les volumes **tels
+que négociés**, sans ajustement ; Yahoo ajuste les volumes passés d'un
+fractionnement. Sur CRWD (4 pour 1 servi la semaine du 2026-06-29), la part ATS
+vaut **4,4 à 6,4 %** les six semaines d'avant et **21 à 23 %** après : un
+facteur 4 qui n'a rien à voir avec le marché. C4 passe quand même, parce que
+l'erreur fait BAISSER la part. Sur EOG, sans fractionnement, la part reste dans
+16 à 29 % sur la même période.
+
+**Ce que la mesure dit** (relevé, sans critère) :
+
+- part médiane du volume consolidé traitée **sur ATS : 22,2 %** au panel (12,2 %
+  VOXR à 29,9 % TTAN), **hors ATS : 17,6 %** (10,4 % KEX à 29,3 % VOXR) ;
+  environ **40 %** du volume se négocie donc hors des bourses ;
+- exemple, EOG semaine du 2026-10-26 : 2 801 290 actions sur ATS et 1 885 720
+  hors ATS pour 11 234 300 au total, soit **24,9 % et 16,8 %** ;
+- le détail hors ATS par participant se somme lui aussi au total (rapport 1,0000
+  partout) : les petits participants y sont regroupés en une ligne ;
+- 24 à 31 plateformes ATS par titre et par semaine (médianes) ;
+- quantités hors ATS **fractionnaires** (actions fractionnées des courtiers de
+  détail), jamais arrondies dans le gel.
+
+**Décision (§4, appliquée avec l'écart écrit sur C2)** :
+
+- **C1 et C2 (rapportée au palier)** → **R41-1 `PRÊT`** : `GET
+  /api/v1/ticker/{symbol}/off-exchange` et `ticker_off_exchange_volume`, sur
+  `FinraService`, par semaine `week_start`, volumes ATS et hors ATS (actions,
+  transactions, montant), `published_on`, `updated_on`, et le **palier** servi
+  avec son délai (17 j / 31 j mesurés), pour qu'une dernière semaine « vieille »
+  se lise comme un palier et non comme une panne ;
+- **C3 passe** → le détail par plateforme peut venir sous un paramètre ; par
+  défaut, les totaux publiés seuls, jamais recalculés ;
+- **C4 passe** → la part du volume consolidé se sert avec numérateur,
+  dénominateur et leurs deux sources nommées, **sauf sur une semaine antérieure
+  à un fractionnement dans la fenêtre** : `null` nommé (`split_in_window`), la
+  règle de R41-1 ;
+- **C6 > 0** → cache ≤ 24 h, `updated_on` servi ;
+- **C7 tombe** → fenêtre par défaut abaissée : à ~1 062 o par semaine de lignes
+  totales brutes, **18 semaines** tiennent 20 000 o ; R41-1 mesure la taille de
+  SA forme servie. La requête doit en outre ne demander que les deux lignes
+  totales (filtre sur `summaryTypeCode`, non mesuré ici) : avec les
+  participants, la réponse brute atteint 797 Ko ;
+- **C8 non distinguable** → un 204 sur une cotation US connue se sert
+  `no_rows` (« aucune ligne déclarée sur la fenêtre »), jamais zéro ; le 404
+  vient du routage ou de `universe`.

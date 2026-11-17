@@ -443,6 +443,37 @@ def test_the_us_adr_outranks_the_primary_listing_and_grouping_reveals_it():
     assert by_symbol["RIO.L"]["is_us_listing"] is False
 
 
+def test_crypto_tokens_are_never_us_listings():
+    """D18, mesuré le 2026-11-17 : `XOM-USD` (CRYPTOCURRENCY, place CCC)
+    sortait `is_us_listing: true`. Le tiret ne décide pas : `BRK-B` reste US."""
+    quotes = [
+        {"symbol": "XOM-USD", "shortname": "XOM token", "quoteType": "CRYPTOCURRENCY",
+         "exchange": "CCC"},
+        {"symbol": "BRK-B", "longname": "Berkshire Hathaway Inc.",
+         "quoteType": "EQUITY", "exchange": "NYQ"},
+        {"symbol": "XOM", "longname": "Exxon Mobil Corporation",
+         "quoteType": "EQUITY", "exchange": "NYQ"},
+    ]
+    out = yahoo_discovery.shape_search_quotes(quotes)
+    by_symbol = {l["symbol"]: l for m in out["matches"] for l in m["listings"]}
+    assert by_symbol["XOM-USD"]["is_us_listing"] is False
+    assert by_symbol["BRK-B"]["is_us_listing"] is True
+    assert by_symbol["XOM"]["is_us_listing"] is True
+
+
+def test_lookup_applies_the_same_crypto_rule():
+    df = frame(
+        [
+            {"symbol": "XOM-USD", "shortName": "XOM token", "quoteType": "CRYPTOCURRENCY"},
+            {"symbol": "XOM", "shortName": "Exxon", "quoteType": "EQUITY"},
+        ],
+        "symbol",
+    )
+    out = {r["symbol"]: r for r in yahoo_discovery.shape_lookup(df)}
+    assert out["XOM-USD"]["is_us_listing"] is False
+    assert out["XOM"]["is_us_listing"] is True
+
+
 def test_sanofi_also_shows_the_adr_first():
     """Second cas du même biais : `SNY` (Nasdaq) avant `SAN.PA` (Paris)."""
     out = yahoo_discovery.shape_search_quotes(load("search_sanofi.json")["quotes"])

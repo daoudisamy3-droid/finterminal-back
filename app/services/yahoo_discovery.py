@@ -426,6 +426,19 @@ def shape_funds(raw: dict[str, Any] | None, kind: str) -> list[dict[str, Any]]:
     return [{"symbol": k, "name": _s(v), "kind": kind} for k, v in raw.items() if k]
 
 
+def _is_us_listing(symbol: str, quote_type: str | None) -> bool:
+    """Une cotation US : ni suffixe de place (`.`), ni paire (`=`), ni jeton.
+
+    Mesuré le 2026-11-17 (R30-0, D18) : `XOM-USD`, `BRKB-USD` et `BRKBB-USD`
+    sortaient `is_us_listing: true` alors que Yahoo les type `CRYPTOCURRENCY`
+    (place `CCC`). Le tiret ne se teste PAS : `BRK-B` est une vraie action
+    NYSE. C'est le type de la source qui désigne le jeton.
+    """
+    if "." in symbol or "=" in symbol:
+        return False
+    return (quote_type or "").upper() != "CRYPTOCURRENCY"
+
+
 def shape_ranked_companies(df: Any, kind: str) -> list[dict[str, Any]]:
     """`top_performing_companies` / `top_growth_companies` d'une industrie.
 
@@ -499,7 +512,7 @@ def shape_search_quotes(quotes: list[dict[str, Any]]) -> dict[str, Any]:
                 # `is_us_listing` est une PROPRIÉTÉ de la ligne, pas un
                 # conseil : c'est ce qui permet à l'appelant de choisir sa
                 # place au lieu de prendre le premier rang de Yahoo.
-                "is_us_listing": "." not in symbol and "=" not in symbol,
+                "is_us_listing": _is_us_listing(symbol, quote_type),
                 # L'ISIN n'est jamais servi : mesuré faux hors US.
                 "isin": None,
                 "isin_unavailable_reason": "yfinance_isin_is_unreliable",
@@ -545,7 +558,9 @@ def shape_lookup(df: Any) -> list[dict[str, Any]]:
                 "exchange_code": _s(_col(row, "exchange")),
                 "quote_type": _s(_col(row, "quoteType")),
                 "sector_name": _s(_col(row, "industryName")),
-                "is_us_listing": "." not in symbol and "=" not in symbol,
+                "is_us_listing": _is_us_listing(
+                    symbol, _s(_col(row, "quoteType"))
+                ),
                 "isin": None,
                 "isin_unavailable_reason": "yfinance_isin_is_unreliable",
             }

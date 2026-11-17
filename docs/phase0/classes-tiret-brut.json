@@ -1,0 +1,499 @@
+{
+ "_provenance": {
+  "read_at": "2026-11-17T03:34Z",
+  "via": "MCP FinTerminal (production)",
+  "profiles": "tickers_batch(ticker_profile), trois lots de 10, champs gardes recopies tels que servis",
+  "fundamentals_long": "tickers_batch(ticker_fundamentals_long, \"BRK-A,BRK-B\"), series recopiees",
+  "protocol_commit": "48aca13"
+ },
+ "profiles": [
+  {
+   "symbol": "AGM-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Federal Agricultural Mortgage Corporation",
+   "shortName": "Federal Agricultural Mortgage C",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "AKO-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Embotelladora Andina S.A.",
+   "shortName": "Embotelladora Andina S.A.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "AKO-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Embotelladora Andina S.A.",
+   "shortName": "Embotelladora Andina S.A.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "AXIA-P",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": null,
+   "shortName": null,
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "BF-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Brown-Forman Corporation",
+   "shortName": "Brown Forman Inc",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "BF-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Brown-Forman Corporation",
+   "shortName": "Brown Forman Inc",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "BH-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Biglari Holdings Inc.",
+   "shortName": "Biglari Holdings Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "BIO-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Bio-Rad Laboratories, Inc.",
+   "shortName": "Bio-Rad Laboratories, Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "BRK-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Berkshire Hathaway Inc.",
+   "shortName": "Berkshire Hathaway Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "BRK-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Berkshire Hathaway Inc.",
+   "shortName": "Berkshire Hathaway Inc. New",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "CIG-C",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Companhia Energética de Minas Gerais - CEMIG",
+   "shortName": "Comp En De Mn Cemig",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "CRD-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Crawford & Company",
+   "shortName": "Crawford & Company",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "CRD-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Crawford & Company",
+   "shortName": "Crawford & Company",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "DCOM-P",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Dime Commercial Bancshares, Inc.",
+   "shortName": "Dime Commercial Bancshares, Inc",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "ETI-P",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Entergy Texas, Inc.",
+   "shortName": "Entergy Texas Inc 5.375% Series",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "GEF-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Greif, Inc.",
+   "shortName": "Greif, Inc. Corporation",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "GTN-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Gray Media, Inc.",
+   "shortName": "Gray Media, Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "HEI-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "HEICO Corporation",
+   "shortName": "Heico Corporation",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "HVT-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Haverty Furniture Companies, Inc.",
+   "shortName": "Haverty Furniture Companies, In",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "LEN-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Lennar Corporation",
+   "shortName": "Lennar Corporation",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "MKC-V",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "McCormick & Company, Incorporated",
+   "shortName": "McCormick & Company, Incorporat",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "MOG-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Moog Inc.",
+   "shortName": "Moog Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "MOG-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Moog Inc.",
+   "shortName": "Moog Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "PBR-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Petróleo Brasileiro S.A. - Petrobras",
+   "shortName": "Petroleo Brasileiro S.A. Petrob",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "PHXE-P",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Phoenix Energy One, LLC",
+   "shortName": "Phoenix Energy One, LLC Series ",
+   "exchange": "ASE",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "TAP-A",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Molson Coors Beverage Company",
+   "shortName": "Molson Coors Beverage Company",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "TFIN-P",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Triumph Financial, Inc.",
+   "shortName": "Triumph Financial, Inc. Deposit",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "TY-P",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Tri-Continental Corporation PFD $2.50",
+   "shortName": "Tri Continental Corporation Pre",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "UHAL-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "U-Haul Holding Company",
+   "shortName": "U-Haul Holding Company Series N",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  },
+  {
+   "symbol": "WSO-B",
+   "http_status": 200,
+   "source": "yfinance",
+   "quoteType": "EQUITY",
+   "longName": "Watsco, Inc.",
+   "shortName": "Watsco, Inc.",
+   "exchange": "NYQ",
+   "sec_entity": null,
+   "sec_entity_unavailable_reason": "out_of_coverage"
+  }
+ ],
+ "fundamentals_long": {
+  "BRK-A": {
+   "http_status": 200,
+   "source": "yfinance",
+   "cik": null,
+   "coverage_depth": 4,
+   "eps_diluted": [
+    {
+     "year": 2025,
+     "value": 46563
+    },
+    {
+     "year": 2024,
+     "value": 61900
+    },
+    {
+     "year": 2023,
+     "value": 66412
+    },
+    {
+     "year": 2022,
+     "value": -15494
+    }
+   ],
+   "shares_outstanding_diluted": [
+    {
+     "year": 2025,
+     "value": 1438223
+    },
+    {
+     "year": 2024,
+     "value": 1437720
+    },
+    {
+     "year": 2023,
+     "value": 1448880
+    },
+    {
+     "year": 2022,
+     "value": 1468876
+    }
+   ],
+   "shares_outstanding_end": [
+    {
+     "year": 2025,
+     "value": 1438223
+    },
+    {
+     "year": 2024,
+     "value": 1438223
+    },
+    {
+     "year": 2023,
+     "value": 1441483
+    },
+    {
+     "year": 2022,
+     "value": 1459733
+    }
+   ],
+   "net_income": [
+    {
+     "year": 2025,
+     "value": 66968000000
+    },
+    {
+     "year": 2024,
+     "value": 88995000000
+    },
+    {
+     "year": 2023,
+     "value": 96223000000
+    },
+    {
+     "year": 2022,
+     "value": -22759000000
+    }
+   ]
+  },
+  "BRK-B": {
+   "http_status": 200,
+   "source": "yfinance",
+   "cik": null,
+   "coverage_depth": 4,
+   "eps_diluted": [
+    {
+     "year": 2025,
+     "value": 31.042016
+    },
+    {
+     "year": 2024,
+     "value": 41.266687
+    },
+    {
+     "year": 2023,
+     "value": 44.274689
+    },
+    {
+     "year": 2022,
+     "value": -10.329338
+    }
+   ],
+   "shares_outstanding_diluted": [
+    {
+     "year": 2025,
+     "value": 2157333421
+    },
+    {
+     "year": 2024,
+     "value": 2156578922
+    },
+    {
+     "year": 2023,
+     "value": 2173318913
+    },
+    {
+     "year": 2022,
+     "value": 2203312898
+    }
+   ],
+   "shares_outstanding_end": [
+    {
+     "year": 2025,
+     "value": 1438223
+    },
+    {
+     "year": 2024,
+     "value": 1438223
+    },
+    {
+     "year": 2023,
+     "value": 1441483
+    },
+    {
+     "year": 2022,
+     "value": 1459733
+    }
+   ],
+   "net_income": [
+    {
+     "year": 2025,
+     "value": 66968000000
+    },
+    {
+     "year": 2024,
+     "value": 88995000000
+    },
+    {
+     "year": 2023,
+     "value": 96223000000
+    },
+    {
+     "year": 2022,
+     "value": -22759000000
+    }
+   ]
+  }
+ }
+}

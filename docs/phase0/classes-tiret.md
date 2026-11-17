@@ -101,3 +101,62 @@ entièrement hors des données SEC.
   sources de `get_data_sources` **ne bougent pas** tant que C4 n'est pas mesuré
   sur les companyfacts de Berkshire, là où la SEC répond.
 - `snapshot_estimates` ne bouge pas (coût du job non mesuré).
+
+## 5. Résultats (lus au MCP le 2026-11-17 à 03:34 UTC, après le commit `48aca13`)
+
+`python -m scripts.measure_classes_tiret` (sortie 0) relit l'instantané et
+`docs/phase0/classes-tiret-brut.json` ; résultat dans
+`docs/phase0/classes-tiret.json`.
+
+- **C1 — existence : 30 sur 30** servis en 200, tous par `yfinance`, tous
+  `quoteType: EQUITY`. L'instantané sans date ne porte donc aucun symbole
+  disparu du panel.
+- **C2 — classe ou préférentielle : la règle de lettre n'est PAS tenue.** La
+  règle écrite d'avance reconnaît **3 des 6 `-P`** comme préférentielles
+  (`ETI-P` « 5.375% Series », `PHXE-P` « Series », `TY-P` « PFD $2.50 ») ;
+  `AXIA-P` n'a aucun nom servi, `DCOM-P` porte le nom de l'émetteur seul,
+  `TFIN-P` « Deposit… » (coupé, ne contient pas `depositary`). Et elle prend
+  **1 des 24 autres** pour une préférentielle : `UHAL-B`, « Series N », qui est
+  l'action ordinaire sans droit de vote d'U-Haul. Ni la lettre `P` ni le nom
+  servi par Yahoo ne séparent une classe ordinaire d'une préférentielle.
+- **C3 — ce qui manque : 30 sur 30** sortent `sec_entity_unavailable_reason:
+  out_of_coverage`, la SEC jamais interrogée. **Sept émetteurs** n'ont aucun
+  symbole sans tiret dans la table (Berkshire, Brown-Forman, Moog, Crawford,
+  Andina, Entergy Texas, Phoenix Energy One) : ils sont entièrement hors des
+  données SEC. Les 23 autres symboles ont un voisin sans tiret (`HEI`, `LEN`,
+  `GEF`…) par lequel l'émetteur est déjà lisible.
+- **C4 — BPA par classe :** sur le chemin Yahoo, BPA de `BRK-A` / BPA de
+  `BRK-B` = **1 499,999** sur les quatre exercices (46 563 contre 31,04 en
+  2025) : chaque cotation porte bien le BPA de SA classe. Le BPA des
+  companyfacts de Berkshire, lui, n'a pas de dimension de classe et n'est pas
+  lisible d'ici : **non mesuré**, donc la bascule de `fundamentals_long` et de
+  `quality` vers EDGAR n'est pas admise.
+
+**Trouvé hors protocole (dette D20).** Sous `BRK-B`, le même payload Yahoo de
+`ticker_fundamentals_long` sert `shares_outstanding_diluted` dans la base de la
+classe B (2 157 333 421 en 2025) et `shares_outstanding_end` dans la base de la
+classe A (**1 438 223**, « Ordinary Shares Number ») : rapport **1 500,0** en
+2025, 1 499,5 à 1 509,4 les autres années. Tout calcul qui multiplie un cours
+de `BRK-B` par `shares_outstanding_end` est faux d'un facteur 1 500. Onze
+modules lisent ce concept (`grep -rl shares_outstanding_end app`) ; lesquels
+atteignent `BRK-B` par le chemin Yahoo n'est pas encore relevé.
+
+## 6. Ce que la mesure décide (règle du §4 appliquée)
+
+1. **D19-1 — les familles qui ne lisent que le CIK s'ouvrent** au symbole à
+   tiret **exact présent dans la table SEC** : `sec_entity`, `filings`,
+   `filings/search`, `filing_alerts`, `ownership_filings`, `governance`,
+   étagères, dépôts de la watchlist. C2 n'étant pas tenu, **aucune exclusion
+   par la lettre** : une préférentielle de la table (`TY-P`) recevrait l'index
+   de son émetteur — ce qui est exact, ses dépôts SONT ceux de l'émetteur. La
+   porte est la table, pas une regex élargie : un symbole à tiret absent de la
+   table garde `out_of_coverage`, jamais un appel par une forme devinée.
+2. **Ne bougent pas** : `get_data_sources` (plan FMP/Yahoo/EDGAR de toutes les
+   familles), `fundamentals_long` et `quality` (C4 non mesuré côté SEC), la
+   capitalisation de la découverte (une préférentielle y rencontrerait le
+   nombre d'actions ordinaires, le défaut `BAC-PL` de 8 741 Md$), et le job
+   `analyst_estimates_capture`. `routing.is_us_ticker` reste `^[A-Z]{1,5}$` ;
+   D19-1 ajoute une porte à part, nommée, pour les seules familles du point 1.
+3. **D20** entre dans la file : relever les lecteurs de `shares_outstanding_end`
+   atteints par une cotation à tiret, puis décider (refus nommé ou base de
+   classe) sur mesure.

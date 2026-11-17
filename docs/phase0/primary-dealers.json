@@ -1,0 +1,367 @@
+{
+ "read_at": "2026-11-17T18:53:59Z",
+ "series_break": "SBN2024",
+ "per_series": {
+  "PDPOSGST-TOT": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.026,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGS-B": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.052,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-L2": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.024,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-G2L3": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.044,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-G3L6": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.025,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-G6L7": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.025,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-G7L11": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.029,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-G11L21": {
+   "observations": 123,
+   "outside_break": 130,
+   "first_outside_break": "2022-01-05",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.078,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGSC-G21": {
+   "observations": 123,
+   "outside_break": 130,
+   "first_outside_break": "2022-01-05",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.032,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSGS-BFRN": {
+   "observations": 123,
+   "outside_break": 495,
+   "first_outside_break": "2015-01-07",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.04,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSTIPS-L2": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.026,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSTIPS-G2": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.023,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSTIPS-G6L11": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.087,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSTIPS-G11": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.036,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSFGS-TOT": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.029,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSMBS-TOT": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.042,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSCS-TOT": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.038,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSSMGO-TOT": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.026,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  },
+  "PDPOSABS-TOT": {
+   "observations": 123,
+   "outside_break": 587,
+   "first_outside_break": "2013-04-03",
+   "first": "2024-07-03",
+   "last": "2026-11-04",
+   "regular_share": 1.0,
+   "gaps_not_7": [],
+   "non_numeric": 0,
+   "latency_median_s": 0.035,
+   "http_status": [
+    200,
+    200,
+    200
+   ]
+  }
+ },
+ "identity_treasury": {
+  "Ha_bills_coupons": {
+   "weeks": 123,
+   "share_within_tol": 0.0,
+   "max_abs_diff_m": 53035.0,
+   "median_diff_m": 35678.0
+  },
+  "Hb_bills_coupons_frn": {
+   "weeks": 123,
+   "share_within_tol": 0.0,
+   "max_abs_diff_m": 41145.0,
+   "median_diff_m": 26930.0
+  }
+ },
+ "identity_retained": null,
+ "identity_off_protocol": {
+  "Hc_bills_coupons_frn_tips": {
+   "weeks": 123,
+   "exact_weeks": 123,
+   "max_abs_diff_m": 0.0
+  }
+ },
+ "latency_worst_median_s": 0.087,
+ "freshness_days": 13,
+ "non_numeric": {
+  "count": 0,
+  "observations": 2337
+ },
+ "block_bytes_compact": 4735,
+ "descriptive": {
+  "weekdays": [
+   "Wednesday"
+  ],
+  "treasury_total_last": [
+   "2026-11-04",
+   467271.0
+  ],
+  "treasury_total_max": [
+   "2026-03-25",
+   557087.0
+  ],
+  "treasury_total_min": [
+   "2024-10-23",
+   253768.0
+  ],
+  "treasury_total_last_percentile": 75.6
+ },
+ "criteria": {
+  "C1_on_request": true,
+  "C2_depth": true,
+  "C3_regular": true,
+  "C4_fresh": true,
+  "C5_identity": false,
+  "C6_values": true,
+  "C7_size": true
+ },
+ "decision": "R55-1_on_request_route"
+}

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 19:15 UTC — pilote local (Opus) : R55-0, positions des primary dealers — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:51 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R51-0 (back), aucune ligne `F…` `PRÊT` → première ligne back. R52 (ETF halal, rapports SEC) passe `BLOQUÉ`, même cause que `#339` ; R55 pris, découpé R55-0 / R55-1 / R55-2.
+- **Mesuré** (protocole poussé avant, `cff327f`, seules la liste des séries et les dates de rupture lues avant) : API NY Fed sans clé, 19 séries nettes, 123 semaines depuis la rupture de 2024-07, latence ≤ 0,087 s, 0 valeur manquante, bloc de 4 735 o, âge 13 jours. C1-C4, C6, C7 tiennent → route à la requête, comme CFTC. PR `#364`.
+- **Trouvé** : C5 tombe parce que le total « hors TIPS » de la NY Fed **contient** les TIPS (123/123 à 0 M$). Servi sous le libellé mesuré, identité revérifiée à chaque réponse. L'API rend aussi l'avant-rupture (depuis 2013), non raboutée. Gel ramené de 1,2 Mo à 70 Ko.
+- **Suivant** : alternance → une ligne `F…` `PRÊT`, sinon R55-1 ; les lignes SEC (dont R52) dès l'adresse de `#339`.
+
 ## 2026-11-17 18:55 UTC — pilote local (Opus) : R51-0, attribution Brinson — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:32 ; `#339` attend toujours l'adresse (pas de relance) ; `#362` (R48-2 noté livré) ouverte, CI en cours.

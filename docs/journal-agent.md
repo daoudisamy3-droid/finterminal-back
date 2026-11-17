@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 16:45 UTC — pilote local (Opus) : R46-1, actualités hors US en repli — la route
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:03 ; `#339` attend toujours l'adresse (pas de relance) ; `#357` ouverte (CI en cours), branche tirée d'elle.
+- **Choix** : dernière livrée = R46-0b (back), aucune ligne `F…` `PRÊT` → R46-1, première ligne back `PRÊT`.
+- **Livré** (`#358`) : hors US, `/ticker/{s}/news` cherche sur Yahoo par le nom long réduit ; chaque article dit `listing_tag` / `name_in_title`, les autres sont comptés ; un 200 vide est `empty_read`, jamais caché. Le module rejoue le gel de R46-0b sur 11 cotations.
+- **Vérifié sur Yahoo réel** : AIXA.DE 20 rattachés, RIO.L 25 sur 49, 7203.T 6 sur 50, MC.PA lecture vide (le prix nommé).
+- **Suivant** : R46-2 (front) dès la fusion de `#358` et son payload vérifié au MCP ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de `#339`.
+
 ## 2026-11-17 16:05 UTC — pilote local (Opus) : R46-0b, actualités hors US — le nom long
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:55 ; `#339` attend toujours l'adresse (pas de relance) ; `#356` ouverte (CI en cours), branche tirée d'elle puisqu'elle touche les mêmes fichiers d'état.

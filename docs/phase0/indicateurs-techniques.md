@@ -109,3 +109,100 @@ l'autre est un écart significatif.
 - **C** — C2 tombe : 3 ans dépendent encore de leur profondeur. R32-1 mesure
   d'abord la profondeur à lire (au-delà de 3 ans, seul le back la voit, le MCP
   non) avant toute route.
+
+## 5. Résultats — lus le 2026-11-17 à 06:46 UTC
+
+Six appels `ticker_ohlcv(period="3y")`, tous `200`, `source: yfinance`,
+`adjustment_rule.default: source_adj_close` ; 87 509 à 142 203 caractères
+(arrivés en fichier). Six appels `ticker_dividends_splits`, recopiés dans
+`DIVIDENDS_TOOL` : **les dividendes de la fenêtre sont identiques, titre par
+titre, à la colonne `Dividends` des lignes servies.** Gel :
+`docs/phase0/indicateurs-techniques-gel.json` ; résultats complets :
+`docs/phase0/indicateurs-techniques.json`.
+
+- **Bougie en cours** : `partial_candles.last` nul sur les six (lecture à
+  06:46 UTC, toutes les places fermées), rien de retiré.
+- **AIXA.DE : la ligne du 2026-11-16 arrive avec OHLC `null` et un volume
+  (462 651)**. Retirée, comme le front le fait (filtre `close` non nul) ; la
+  dernière séance d'AIXA.DE est donc le 13/11. R32-1 doit faire le même retrait,
+  et le dire.
+- **TTAN** : 483 séances seulement (cotée depuis le 2024-12-12).
+
+### C1 — la fenêtre change ce que le front affiche : **défaut constaté, 6 titres sur 6**
+
+| Fenêtre | Séances | Ce qui manque | Ce qui est faux (front sur la fenêtre contre front sur 3 ans) |
+|---|---|---|---|
+| 1M | 21 à 23 | SMA 50, SMA 200, MACD entier — sur les six | RSI de **−4,0 à +7,0 points** sur 5 titres (CRWD 47,46 contre 40,46 ; NVO 62,88 contre 57,89 ; EOG 49,30 contre 53,29) ; ATR de **+2,4 à +5,3 %** sur 5 titres |
+| 3M | 64 à 65 | SMA 200 — sur les six | signal MACD de TTAN : 2,379 contre 2,467 (0,11 % de la clôture) |
+| 1A | 251 à 254 | rien | rien |
+
+Sur 1M, l'écran « RSI 14 » affiche donc un autre chiffre que sur 1A pour la
+**même séance** : sept points sur CRWD, de quoi passer d'une lecture à l'autre.
+Le front ne le dit nulle part. 5A et MAX contiennent la fenêtre 1A ; ils n'ont
+pas été rejoués, rien ne les en distingue.
+
+### C2 — 3 ans suffisent : **passe**
+
+Référence sur 2 ans (483 à 507 séances) contre référence sur 3 ans : **0 écart
+sur les 54 valeurs**, à la quatrième décimale de l'unité du critère. Le back
+peut calculer sur la série `1day` qu'il lit déjà ; aucune profondeur à
+mesurer en plus.
+
+### C3 — formules du front contre définitions publiées
+
+- **Sur le panel, à la dernière séance et sur 3 ans : 0 écart**, aucun
+  indicateur. L'amorce du MACD sur le premier cours s'efface en trois ans,
+  comme ChartSchool le dit (« the more data points you use… »).
+- **RSI à perte moyenne nulle** (série synthétique, 29 hausses) : front
+  **99,0099**, référence **100**. Le défaut est réel mais ne se voit que sur
+  une série sans aucune baisse sur la fenêtre de lissage.
+- L'amorce du MACD compte, elle, **sur une fenêtre courte** : c'est une part de
+  l'écart du signal de TTAN sur 3M (C1).
+
+### C4 — rendement total contre prix : **la base doit être nommée (3 titres)**
+
+Prix reconstruit des dividendes servis ; le premier cours de la fenêtre est
+**19,5 %** au-dessus de sa valeur servie sur RIO, 11,3 % sur EOG, 9,1 % sur
+NVO, 3,2 % sur AIXA.DE (CRWD et TTAN : aucun dividende, séries identiques).
+
+| Titre | SMA 200 servie | SMA 200 sur le prix | Écart |
+|---|---|---|---|
+| RIO | 94,3608 | 96,0575 | **−1,77 %** |
+| NVO | 42,4346 | 43,0936 | **−1,53 %** |
+| EOG | 137,8418 | 139,4665 | **−1,16 %** (SMA 50 : −0,36 %) |
+| AIXA.DE | 39,2575 | 39,2915 | −0,09 % |
+
+Bollinger identiques : aucun détachement dans les 20 dernières séances. **Aucun
+titre ne change de côté** par rapport à sa SMA 200 (RIO, AIXA.DE et NVO
+dessous, EOG, CRWD et TTAN dessus) ; l'écart reste de la taille d'un cours qui
+la frôle. Limite : la reconstruction n'est recoupée que par sa plausibilité
+(RIO 68,19 $ reconstruit au 2023-11-17), pas par une clôture brute servie — le
+quotidien n'en sert aucune.
+
+### C5 — poids : **passe**
+
+Neuf dernières valeurs : **160 à 166 octets**. Neuf séries sur 252 séances, en
+lignes (la forme la plus lourde) : **45 907 à 47 007 octets**, sous le seuil de
+102 400.
+
+## 6. Décision : **A**
+
+C1 constate le défaut (6 titres sur 6) et C2 passe. Pour R32-1 :
+
+1. route `GET /ticker/{s}/technicals` et outil `ticker_technicals`, calculés
+   par le back sur la série `1day` qu'il lit déjà, aux définitions du §2 (EMA
+   amorcée par une moyenne simple, RSI = 100 à perte nulle) ;
+2. `null` nommé quand l'historique manque (moins de 200 séances pour la
+   SMA 200, de 34 pour le signal MACD) ; une ligne à clôture `null` retirée et
+   comptée, comme celle d'AIXA.DE ;
+3. **`close_basis` servi** (C4 sur 3 titres) : la série est un rendement total,
+   la SMA 200 y est 1,2 à 1,8 % plus basse que sur le prix chez les payeurs de
+   dividendes — écrit dans la description de l'outil ;
+4. forme par C5 : les dernières valeurs, et les séries d'un an (47 Ko au pire)
+   sous un paramètre, jamais par défaut ;
+5. la bougie nommée en cours par `partial_candles` est exclue du calcul, ou
+   servie à part ; une valeur calculée sur une barre qui bouge ne se présente
+   pas comme close.
+
+R32-2 fait lire ces valeurs au front : l'indicateur d'une séance ne dépendra
+plus de la fenêtre affichée.

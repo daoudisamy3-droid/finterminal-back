@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 10:55 UTC — pilote local (Opus) : R35-0, chiffre d'affaires par segment — protocole et sonde
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:18 ; aucun ticket `arbitrage` ouvert ; `#338` ouverte, CI en cours (à fusionner par le pilote).
+- **Choix** : dernière livrée = R33-2 (front), aucune ligne `F…` `PRÊT` → R35, première ligne back `PRÊT`. Découpée R35-0 / R35-1 / R35-2.
+- **Mesuré dans le code** : rien ne sert de découpage ; `companyfacts` n'a aucun fait dimensionnel, il faut l'instance du dépôt annuel (edgartools).
+- **Livré** (`#340`) : protocole poussé avant la sonde (`c96695f`), huit critères fixés d'avance sur 13 titres ; sonde testée hors réseau (10 tests), sortie 3 sur le poste.
+- **Bloqué** : la SEC refuse le poste sans contact déclaré. Arbitrage `#339` ouvert (A : ton adresse, B : une adresse dédiée, C par défaut : rien ne change) ; il touche aussi 11 autres lignes SEC de la file.
+- **Suivant** : ligne `F…` `PRÊT` s'il y en a, sinon R36 (DDM, residual income) ; R35-0 se lance dès la réponse à `#339`.
+
 ## 2026-11-17 10:40 UTC — pilote local (Sonnet) : R33-2 noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (branche vide, reposé avec son parent) ; aucun ticket `arbitrage` ouvert, aucune PR ouverte, back ou front.

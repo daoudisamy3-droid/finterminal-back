@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 16:00 UTC — pilote local (Sonnet) : R44 clos en partie, arbitrage `#354`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:53 ; `#339` sans nouvelle réponse (pas de relance).
+- **Décision de Daoudi** (`#354`) : « présente-moi les prix, je te laisse arbitrer ». Prix FMP recoupés sur deux pages tierces (page officielle en 403) : entrée ~20-30 $/mois, milieu ~50-70 $, haut ~100-140 $ ; l'offre qui ouvre les prévisions longues n'est pas confirmée.
+- **Arbitré A** : deux exercices servis suffisent (EOG 2027 : 10,11 à 22,05 $, 29 analystes). R44 clos en partie, 0 €, ticket fermé avec la réponse.
+- **Suivant** : R46-0b (première ligne `PRÊT`).
+
 ## 2026-11-17 15:50 UTC — pilote local (Opus) : R46-0, actualités hors US en repli — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:28 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

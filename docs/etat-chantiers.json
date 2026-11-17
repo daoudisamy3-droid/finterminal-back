@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 22:45 UTC",
-      "reveil_precedent": "2026-11-17 22:25 UTC (pilote local, Opus) — R57-1 : route et outil des splits à venir (#369), gel rejoué au chiffre, lu en réel depuis le poste ; R56-2 noté livré (front#104)",
-      "reveil_prochain": "prochain réveil : après la fusion de #369, vérifier le payload MCP de production (markets_splits_calendar), puis R57-2 (front, Marchés › IPO & splits) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45, R52 dès l'adresse de #339",
+      "mis_a_jour": "2026-11-17 23:30 UTC",
+      "reveil_precedent": "2026-11-17 23:02 UTC (routine cloud, créneau de minuit) — R58-0 : protocole et sonde de la prime de terme livrés (#370) ; FRED fermé depuis le cloud, lecture à faire sur le poste",
+      "reveil_prochain": "prochain réveil : 2026-11-18 00:00 UTC (routine 01h-05h Paris) — R59 (SOMA, NY Fed) si l'hôte répond ; sur le poste : python -m scripts.measure_prime_de_terme --fetch ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -13,7 +13,7 @@
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 141 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 207 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 210 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -218,7 +218,10 @@
     { "ref": "R57-0", "type": "lot", "titre": "Splits à venir, monde — Phase 0", "etat": "LIVRÉ", "pr": "#368", "note": "Lu sur le poste le 2026-11-17 à 22:04 UTC (458 + 266 lignes, complet). Sept critères tenus : 53 places, 10 recoupés sur 12 témoins parlants, rapport lisible 98,3 %, horizon au 17/12, 18 616 o pour un mois. Réserve : témoin MCP en yfinance sur tout le panel, donc accord avec l'historique de Yahoo, pas une source indépendante. 12 rapports à 0, 24 à 1 pour 1 : null nommé." },
     { "ref": "R57-1", "type": "lot", "titre": "Splits à venir, monde — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#369", "note": "Route et outil markets_splits_calendar (107). Gel rejoué au chiffre ; lu en réel depuis le poste : 266 lignes, 37 places, 0,45 s. À vérifier sur le payload MCP de production. À la requête, un mois au plus ; source non officielle, heure de lecture et réserve du témoin servies ; rapport 0 ou 1 pour 1 → null nommé ; sens servi ; une ligne par cotation ; accès à vérifier depuis Railway." },
     { "ref": "R57-2", "type": "lot", "titre": "Splits à venir, monde — l'affichage dans Marchés › IPO & splits", "etat": "PRÊT", "pr": "—", "note": "Front, après R57-1 : fixture de la vraie route ; source non officielle et réserve dites à l'écran ; aucun verdict." },
-    { "ref": "R58", "type": "lot", "titre": "Prime de terme", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Courbe & taux réels. Source : FRED THREEFYTP10." },
+    { "ref": "R58", "type": "lot", "titre": "Prime de terme", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-17 en R58-0 / R58-1 / R58-2. Source FRED THREEFYTP10 (modèle Kim-Wright) : estimation de modèle, pas une prévision." },
+    { "ref": "R58-0", "type": "lot", "titre": "Prime de terme — Phase 0", "etat": "BLOQUÉ", "pr": "#370", "note": "Sonde et critères livrés ; FRED fermé depuis le cloud, aucun outil MCP ne sert la série. Commande sur le poste : .venv/Scripts/python -m scripts.measure_prime_de_terme --fetch" },
+    { "ref": "R58-1", "type": "lot", "titre": "Prime de terme — la clé au registre étendu", "etat": "BLOQUÉ", "pr": "—", "note": "Après R58-0, sur verdict « servir » : clé TERM_PREMIUM_10Y, aucun outil neuf." },
+    { "ref": "R58-2", "type": "lot", "titre": "Prime de terme — l'affichage dans Macro › Courbe & taux réels", "etat": "BLOQUÉ", "pr": "—", "note": "Front, après R58-1." },
     { "ref": "R59", "type": "lot", "titre": "Portefeuille de titres de la Fed (SOMA)", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Liquidité. Source : NY Fed." },
     { "ref": "R60", "type": "lot", "titre": "Trafic des détroits et des ports", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Énergie & commerce mondial. Source : FMI PortWatch." },
     { "ref": "R61", "type": "lot", "titre": "Valeurs telles que publiées à l’époque, ampleur des révisions", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Exploration. Source : ALFRED." },
@@ -248,6 +251,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 23:30 UTC", "etape": "Routine cloud (créneau de minuit) : R58-0, prime de terme — la sonde", "resultat": "La prime de terme à 10 ans (modèle Kim-Wright de la Fed) n'est pas encore servie, et le site de la FRED est fermé depuis le cloud : le protocole et la sonde sont prêts, avec leurs six critères fixés avant toute lecture. Il reste à lancer la lecture depuis le poste.", "suite": "Sur le poste : python -m scripts.measure_prime_de_terme --fetch. En cloud : R59, le portefeuille de titres de la Fed." },
     { "date": "2026-11-17 22:45 UTC", "etape": "Pilote local (Opus) : R57-1, splits à venir — la route et l'outil", "resultat": "FinTerminal sert maintenant la liste des divisions et regroupements d'actions du mois à venir, sur 37 bourses : 266 annonces, dont 174 regroupements. Les rapports absurdes (0, ou 1 pour 1) sont montrés comme inconnus, et la mise en garde sur la source est servie avec chaque réponse. Le mouvement du jour (R56-2) est noté livré.", "suite": "Vérifier la réponse en production après la fusion, puis l'affichage dans Marchés › IPO & splits (R57-2)." },
     { "date": "2026-11-17 22:10 UTC", "etape": "Pilote local (Opus) : R57-0, splits à venir — la mesure", "resultat": "Yahoo publie la liste mondiale des divisions et regroupements d'actions du mois à venir : 266 annonces sur 37 places d'ici au 17 décembre. Sur 12 cas passés contrôlés, 10 concordent — mais le contrôle passe par l'historique de cours de Yahoo lui-même, ce que la future page dira. Deux défauts à neutraliser : des rapports à 0 et des « 1 pour 1 » qui n'en sont pas.", "suite": "R57-1 (la route), puis R57-2 (l'affichage) ; noter R56-2 livré après la fusion de front#104" },
     { "date": "2026-11-17 21:50 UTC", "etape": "Pilote local (Opus) : R26-0, calendrier macro de Yahoo — la mesure", "resultat": "La lecture bloquée depuis la nuit dernière a pu se faire depuis le poste. Yahoo publie bien un calendrier de 71 pays, mais il ne voit les publications américaines que trois semaines à l'avance (8 sur 19 retrouvées), ne donne aucun consensus et écrit ses chiffres en texte. Le lot est clos sans code : les dates officielles restent celles de FRED.", "suite": "R56-2 (affichage des mouvements du jour), puis R57" },

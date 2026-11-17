@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 23:30 UTC — routine cloud (créneau de minuit) : R58-0, prime de terme — la sonde, sans lecture
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:02 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte.
+- **Choix** : R57-2 est front (le cloud ne clone pas le front), D8 exige l'écran Railway → première ligne back `PRÊT`, R58. Découpée R58-0 / R58-1 / R58-2.
+- **Trouvé** : `THREEFYTP10` n'est dans aucune des 72 clés de `macro_us_series`, et `fred.stlouisfed.org` sort en `CONNECT 403` depuis le cloud : la mesure ne peut pas se faire ici. Ajouté à la doctrine.
+- **Livré** (`#370`) : protocole `docs/phase0/prime-de-terme.md` (six critères fixés avant toute lecture), sonde `scripts/measure_prime_de_terme.py`, dix tests hors réseau (sortie 3 sans brut). R58-0 `BLOQUÉ` avec sa commande.
+- **Écrit** : la prime de Kim-Wright est une estimation de modèle, pas une prévision — famille de `RECESSION_PROBABILITY` ; si Daoudi le lit autrement, R58-1 s'arrête là.
+- **Suivant** : sur le poste, `python -m scripts.measure_prime_de_terme --fetch` ; en cloud, R59 (SOMA, NY Fed — à vérifier joignable avant de la prendre).
+
 ## 2026-11-17 22:45 UTC — pilote local (Opus) : R57-1, splits à venir — la route et l'outil
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:25 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#104` (R56-2) fusionnée à 22:20 → notée `LIVRÉ` ici.

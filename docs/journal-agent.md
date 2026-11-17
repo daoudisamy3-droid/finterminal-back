@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-17 13:45 UTC — pilote local (Opus) : R38-1, multiples justifiés — le bloc dans `/equity-valuation`
+## 2026-11-17 13:25 UTC — pilote local (Opus) : R38-1, multiples justifiés — le bloc dans `/equity-valuation`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:02 ; `#339` attend toujours l'adresse (pas de relance) ; `#347` (R38-0) ouverte, CI en cours : cette branche en part.
 - **Choix** : aucune ligne `F…` `PRÊT` → R38-1, première ligne back `PRÊT`.

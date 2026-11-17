@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 13:00 UTC",
-      "reveil_precedent": "2026-11-17 13:00 UTC (pilote local, Sonnet) — R37-2 : « consultés aussi » affiché dans Valorisation (front#99, fusionnée 12:44), ligne passée LIVRÉ",
-      "reveil_prochain": "prochain réveil : première ligne PRÊT (R38) ; R35-0 et R36-2 dès que Daoudi donne l'adresse à déclarer (#339)",
+      "mis_a_jour": "2026-11-17 13:15 UTC",
+      "reveil_precedent": "2026-11-17 13:15 UTC (pilote local, Opus) — R38-0 : multiples justifiés, Phase 0 (#347) ; P/B et P/E servables, aucune croissance par défaut",
+      "reveil_prochain": "prochain réveil : R38-1 (le bloc dans /equity-valuation) ; R35-0, R36-2 et R38-2 dès que Daoudi donne l'adresse à déclarer (#339)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 117 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 190 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 118 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 192 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -181,7 +181,9 @@
     { "ref": "R37-0", "type": "lot", "titre": "Pairs « consultés aussi » — Phase 0", "etat": "LIVRÉ", "pr": "#344", "note": "Découpé le 2026-11-17 : R37-0 (mesure), R37-1 (back), R37-2 (front). Protocole poussé avant la lecture (fcfc135), 18 titres lus sur Yahoo depuis le poste, témoin /peers figé au MCP. Les sept critères passent : 18 sur 18 reçoivent exactement 5 recommandations, 90 symboles tous des actions (NDX1.DE est Nordex, pas un fonds), 90 % en médiane absents de /peers, 275 octets au plus, 0,136 s. Ce ne sont pas des pairs d'industrie (XOM → JNJ, WMT, PG) : libellé « consultés aussi » imposé." },
     { "ref": "R37-1", "type": "lot", "titre": "Pairs « consultés aussi » — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#345", "note": "Payload MCP à vérifier après déploiement : ticker_also_viewed('EOG') → DVN, APA, FANG, SLB, COP au rang, sans score ; ticker_also_viewed('ZZQXJWV.XX') → 404. GET /ticker/{symbol}/also-viewed et ticker_also_viewed (102 outils) : à la requête, cache d'une heure, read_at servi, chaque symbole rapproché de universe (in_universe: false sinon). Lu sur Yahoo depuis le poste par le code servi : mêmes listes que le gel." },
     { "ref": "R37-2", "type": "lot", "titre": "Pairs « consultés aussi » — l'affichage dans Valorisation › Valorisation relative", "etat": "LIVRÉ", "pr": "front#99", "note": "Bloc à part sous « Comparaison aux pairs », jamais mêlé aux pairs ; rang servi sans score, read_at visible, hors base nommé, 404 / liste vide / 503 en trois états. Fixture sortie de la vraie route, cinq titres identiques à la production. check:also-viewed 65 vérifications, smoke 21/21. Le lot R37 se clôt." },
-    { "ref": "R38", "type": "lot", "titre": "Multiples justifiés (P/E, P/B)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Valorisation › Valorisation relative. Source : méthode AnalystPrep." },
+    { "ref": "R38-0", "type": "lot", "titre": "Multiples justifiés (P/E, P/B) — Phase 0", "etat": "LIVRÉ", "pr": "#347", "note": "Découpé le 2026-11-17 : R38-0 (mesure), R38-1 (back), R38-2 (front). Protocole poussé avant la lecture (7475d51), 13 titres au MCP. P/B justifié servable sur 10, P/E sur 6 distributeurs sur 9. Sensibilité médiane P/E 34,6 %, P/B 17,9 % : croissances implicites d'abord. La croissance durable dépasse r sur 6 sur 6 : aucune croissance par défaut. Identités à 4,3e-6 : un bloc de /equity-valuation. g_PB négative sur EOG (-6,3 %) et XOM (-1,1 %)." },
+    { "ref": "R38-1", "type": "lot", "titre": "Multiples justifiés — le bloc dans /equity-valuation", "etat": "PRÊT", "pr": "—", "note": "Forme v2, aucun outil neuf. g_PB et renvoi à g* d'abord, grilles P/B (0-3 %) et P/E en avant (1-3 %) avec sensibilité, multiples observés sur la même base, croissance durable en constat (above_cost_of_equity), aucune croissance par défaut, valeur négative avec son signe." },
+    { "ref": "R38-2", "type": "lot", "titre": "Multiples justifiés — l'affichage dans Valorisation › Valorisation relative", "etat": "BLOQUÉ", "pr": "—", "note": "Après R38-1, et même cause que R36-2 : fixture par la route SEC, attend l'adresse de #339." },
     { "ref": "R39", "type": "lot", "titre": "Lettres de commentaires de la SEC (CORRESP)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Qualité. Source : SEC." },
     { "ref": "R40", "type": "lot", "titre": "Défauts de livraison (fails-to-deliver)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Smart Money. Source : SEC." },
     { "ref": "R41", "type": "lot", "titre": "Volumes échangés hors bourse (ATS, hebdomadaire)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Smart Money. Source : FINRA OTC." },
@@ -231,6 +233,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 13:15 UTC", "etape": "Pilote local (Opus) : R38-0, multiples justifiés — Phase 0", "resultat": "Protocole poussé avant la lecture, 13 titres au MCP. P/B justifié servable sur 10, P/E sur 6 distributeurs sur 9. La croissance durable dépasse le coût des fonds propres sur les six : pas de croissance par défaut, grille 0-3 % seulement. Les deux multiples se déduisent de /equity-valuation au millionième : R38-1 en sera un bloc. PR #347.", "suite": "R38-1 : le bloc justified_multiples dans /equity-valuation (forme v2)." },
     { "date": "2026-11-17 11:50 UTC", "etape": "Pilote local (Opus) : R37-1, pairs « consultés aussi » — la route et l'outil", "resultat": "GET /also-viewed et ticker_also_viewed (102 outils) : rang sans score, nature lue dans universe seulement, symbole inconnu en 404, cache d'une heure. Le code servi a relu Yahoo depuis le poste (EOG, NVO, AIXA.DE, 6525.T : mêmes listes que le gel). Quatorze compteurs dans onze fichiers. R37-2 (front) passe PRÊT.", "suite": "R37-2 : l'affichage dans Valorisation › Valorisation relative, après le déploiement de #345." },
     { "date": "2026-11-17 11:30 UTC", "etape": "Pilote local (Opus) : R37-0, pairs « consultés aussi » — Phase 0", "resultat": "Protocole poussé avant la lecture, 18 titres lus sur Yahoo depuis le poste. Sept critères sur sept : 5 recommandations pour chaque titre, toutes des actions, 90 % en médiane absentes des pairs d'industrie, 275 octets, 0,14 s. Ce ne sont pas des concurrents (XOM → JNJ, WMT, PG) : la route dira « consultés aussi ». PR #344.", "suite": "R37-1 : la route et l'outil, rang sans score, symboles rapprochés de universe." },
     { "date": "2026-11-17 11:20 UTC", "etape": "Pilote local (Opus) : R36-1, DDM et residual income — la route et l'outil", "resultat": "GET /equity-valuation et ticker_equity_valuation (101 outils). Le module rejoue la Phase 0 au millième sur les 13 titres figés. Une banque (JPM) a désormais un coût des fonds propres. Le rendement servi par Yahoo se compare au dernier versement annualisé : écart ≤ 0,2 % sur cinq titres. PR #342 ; #340 fermée en doublon de #341.", "suite": "R36-2 : l'affichage dans Valorisation › Valeur intrinsèque, après le déploiement de #342." },

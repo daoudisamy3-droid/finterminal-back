@@ -46,8 +46,32 @@ en dérive `SERIES`, `LABELS` et `NOTES` : une seule source de vérité.
 | série | raison (mesurée) |
 |---|---|
 | `USSLIND` | arrêtée : dernier point 2020-02, fiche figée au 2020-04-14. Remplacée par `USALOLITOAASTSAM` (OCDE), vivant au 2026-08. |
-| `GDPNOW` | vivante, mais c'est l'**estimation d'un modèle** pour un trimestre non publié, donc une prévision. La doctrine (`debrief_roadmap.md`, cat. 10) écarte les prévisions. Point ouvert si le produit tranche autrement : une ligne dans `EXTENDED_SERIES`. |
+| `GDPNOW` | vivante, mais c'est l'**estimation d'un modèle** pour un trimestre non publié, donc une prévision. La doctrine (`debrief_roadmap.md`, cat. 10) écarte les prévisions. **Exception prise le 2026-11-17, voir ci-dessous** — et toujours hors de `EXTENDED_SERIES`. |
 | `DFF` | doublon d'`EFFR` avec week-ends remplis par report. `EFFR` (NY Fed) est sur les mêmes jours ouvrés que `SOFR`. |
+
+### GDPNow : l'exception du 2026-11-17
+
+**Décision de Daoudi** (`#309`, 2026-11-17 00:00 UTC) : servir l'estimation en
+temps réel « même si ça vient de prévisions de modèle », **si une
+revérification conclut que c'est une bonne idée**. Elle l'a conclu
+(`docs/phase0/gdpnow.md`, critères fixés avant la mesure) : hors 2020, erreur
+absolue moyenne **0,61 point** sur 57 trimestres contre **1,51** pour « comme
+le trimestre d'avant », signe juste **96,5 %** du temps.
+
+Les bornes de l'exception, qui ne s'étend à aucune autre prévision (les
+perspectives de l'EIA, R25, restent à poser à Daoudi) :
+
+1. **Étiquetée** : `kind: "model_estimate"` dans le payload, une route ou un
+   bloc à part, **jamais une ligne de `EXTENDED_SERIES`** ni d'un groupe de
+   séries publiées.
+2. **Datée** : la date de l'estimation (`last_updated` de FRED, ou la date
+   du classeur de l'Atlanta Fed), jamais l'heure de lecture.
+3. **Avec son erreur** : l'erreur mesurée **au délai de l'estimation
+   affichée** — à plus de 60 jours de la publication elle est de 1,30 point,
+   à moins de 30 jours de 0,67 (§5.4 de la Phase 0) — et la cible dite : la
+   première estimation du BEA, elle-même révisée de 0,95 point en moyenne.
+4. **Aucun seuil, aucun régime, aucune « récession annoncée »** tirés de
+   l'estimation ; elle n'entre pas dans `app/services/macro_regime.py`.
 
 ### La licence ICE, dite partout où elle mord
 
@@ -312,7 +336,8 @@ changent pas de forme.
 - **Préchauffage** : rien ne chauffe les groupes ; le premier visiteur après
   expiration paie. Une tâche de fond qui relit un groupe par minute serait la
   vraie réponse — hors périmètre.
-- **`GDPNOW`** écarté par doctrine (prévision) ; à trancher par le produit.
+- **`GDPNOW`** : tranché le 2026-11-17 (exception étiquetée, §1 « GDPNow :
+  l'exception du 2026-11-17 ») ; servi par R24-1.
 - **`/health`** ne liste pas la CFTC (ni FINRA) dans `sources`.
 - **Réunions du FOMC** : aucune source mesurée ici ; le calendrier FRED ne les
   porte pas proprement.

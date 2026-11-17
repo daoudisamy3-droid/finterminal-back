@@ -139,4 +139,117 @@ Un critère que la passe ne peut pas lire (source muette, onglet absent) sort
 
 ## 5. Résultats
 
-*(à remplir par la passe)*
+Passe unique le 2026-11-17 à 00:09:38 UTC (`--fetch`), depuis le poste ;
+gel `docs/phase0/gdpnow-brut.json` (194 Ko, dont 1 909 estimations archivées),
+résultats `docs/phase0/gdpnow.json`. Toutes les adresses ont répondu 200.
+Classeur : 10 987 247 octets, SHA-256 `891ed121…ccc8990`, 2,8 s de
+téléchargement, 0,85 s de lecture des trois onglets. **Les six critères
+passent.** Deux mesures marquées « hors protocole » ont été ajoutées APRÈS
+lecture des premiers résultats (S3d, S9) ; elles ne changent aucun critère,
+elles changent ce que R24-1 doit servir.
+
+### 5.1 La question de Daoudi (C1, C2 passent)
+
+| hors 2020 (57 trimestres, 2011T3–2026T3) | modèle | prévision naïve |
+|---|---|---|
+| erreur absolue moyenne | **0,611 pt** | 1,512 pt (56 trim.) |
+| racine de l'erreur quadratique | 0,835 pt | — |
+| biais moyen (BEA − modèle) | +0,023 pt | — |
+| trimestres à moins de 1 point | 82,5 % | — |
+| signe (croissance ou contraction) juste | **96,5 %** | — |
+
+- **C1** : 0,611 ≤ 1,0 et 96,5 % ≥ 90 % → passe.
+- **C2** : sur les 56 mêmes trimestres, 0,608 contre 1,512, soit **59,8 %
+  de mieux** (seuil 25 %) → passe.
+- Avec 2020 (61 trimestres) : EAM 0,762, racine 1,145 — exactement les deux
+  chiffres que l'Atlanta Fed imprime sous son palmarès, ce qui recoupe le
+  calcul. Les trois pires écarts sont de 2020 (−3,89 ; −3,81 ; −3,15) ; hors
+  2020, 2025T1 (+2,46) et 2011T4 (−2,42).
+
+### 5.2 Datable et frais (C3, C4 passent)
+
+- FRED sert **3,4810 pour 2026T4**, fiche « Updated: Nov 9, 2026 11:02 AM
+  CST » ; l'estimation du classeur égale au 1e-3 est celle du **2026-11-09**
+  (« Wholesale trade », 3,48096), qui est aussi la **dernière** du classeur.
+  Écart de date : 0 jour ; retard de FRED : 0 jour.
+- Une seule observation : ce que vaut le retard de FRED d'habitude n'est pas
+  mesuré (il faudrait ALFRED). R24-1 servira `last_updated` de l'API, jamais
+  la date du jour.
+
+### 5.3 L'historique FRED (C5 passe, avec deux trimestres nommés)
+
+59 trimestres sur 61 d'accord au 1e-3 (96,7 %). Les deux autres, datés par
+S3d :
+
+| trimestre | FRED | palmarès | FRED égale l'estimation du |
+|---|---|---|---|
+| 2025T4 | 4,2373 | 2,9990 | **2026-01-29** — la date prévue de l'estimation avancée ; le BEA l'a publiée le 2026-02-20 (calendrier décalé), et le modèle a encore tourné jusqu'au 2026-02-19 |
+| 2017T3 | 2,7182 | 2,5201 | **2017-10-25**, deux jours avant la publication du 2017-10-27 |
+
+**FRED fige donc parfois une estimation antérieure à la finale.** Le palmarès
+servi vient du classeur, jamais de FRED.
+
+Et le palmarès lui-même porte **deux dates de publication fausses** (S3b) :
+2026T3 et 2024T3 y sont datés du dernier jour du trimestre (2026-09-30,
+2024-09-30), là où les archives du même classeur portent 2026-10-29 et
+2024-10-30. R24-1 prend la date des archives.
+
+### 5.4 Ce que le palmarès ne dit pas (S6, S9 — hors protocole)
+
+Le palmarès juge la **dernière** estimation, faite la veille de la
+publication. Or l'estimation bouge beaucoup dans le trimestre (S6) :
+
+| trimestre | estimations | première | dernière | plus basse – plus haute |
+|---|---|---|---|---|
+| 2025T4 | 23 | 2,97 (23/12) | 3,00 (19/02) | 2,68 – 5,45 |
+| 2026T1 | 30 | 3,13 (20/02) | 1,24 (29/04) | 0,95 – 3,21 |
+| 2026T2 | 40 | 3,70 (30/04) | 1,54 (28/07) | 1,14 – 4,30 |
+| 2026T3 | 38 | 4,95 (30/07) | 3,27 (28/10) | 3,27 – 6,18 |
+| 2026T4 (en cours) | 6 | 3,22 (29/10) | 3,48 (09/11) | 3,22 – 3,74 |
+
+Erreur selon le délai restant avant l'estimation avancée (S9), hors 2020,
+1 753 estimations archivées de 2014T2 à 2026T3 :
+
+| délai avant la publication | estimations | EAM | à moins de 1 point |
+|---|---|---|---|
+| plus de 60 jours | 574 | **1,295 pt** | 46,9 % |
+| 30 à 60 jours | 589 | 0,969 pt | 62,1 % |
+| moins de 30 jours | 590 | 0,674 pt | 78,0 % |
+
+**À plus de 60 jours, le modèle ne fait que 14 % de mieux que la prévision
+naïve** (1,295 contre 1,512). C'est le cas aujourd'hui : l'estimation du 9
+novembre porte sur un trimestre publié fin janvier. Ce n'est pas un motif de
+refus — les critères fixés d'avance passent — mais **R24-1 doit servir
+l'erreur qui correspond au délai de l'estimation affichée**, pas l'EAM du
+palmarès seul, sinon le chiffre paraîtrait deux fois plus sûr qu'il ne l'est.
+
+### 5.5 Contre quoi le modèle est jugé (S7)
+
+L'estimation avancée du BEA est elle-même révisée : **0,953 point** d'écart
+absolu moyen entre elle et le millésime courant de `A191RL1Q225SBEA`, sur les
+61 trimestres. Le modèle vise la première publication, pas la valeur
+définitive ; le payload le dira.
+
+### 5.6 Taille (C6 passe)
+
+Valeur, date, six estimations du trimestre, 61 lignes de palmarès et la
+précision : **5 309 octets** en JSON compact.
+
+## 6. Ce que R24-1 en retient
+
+1. **L'exception à la doctrine est prise** (`docs/macro-extended.md`, « GDPNow :
+   l'exception du 2026-11-17 ») : C1 et C2 répondent oui à la question de
+   Daoudi.
+2. **Valeur courante : FRED `GDPNOW` par l'API** (clé présente en
+   production), `last_updated` de la série comme date d'estimation, jamais
+   l'heure de lecture.
+3. **Palmarès, évolution du trimestre et erreur par délai : le classeur de
+   l'Atlanta Fed** — ni FRED (§5.3), ni un chiffre figé dans le code (il change
+   chaque trimestre). 11 Mo et ~3,6 s à froid : lu à la requête derrière un
+   cache de 24 h, ou jeu reconstruit avec ses trois pièces (règle 3) ; à
+   trancher par R24-1 selon que `atlantafed.org` répond depuis Railway, ce que
+   cette Phase 0 ne sait pas. Classeur muet : la valeur FRED reste servie,
+   les blocs du classeur sortent `null` avec leur raison.
+4. **Étiquette** : `kind: "model_estimate"`, une route ou un bloc à part,
+   jamais une ligne de `EXTENDED_SERIES` (elle se mêlerait aux séries
+   publiées du groupe `cycle`), aucun seuil, aucun régime.

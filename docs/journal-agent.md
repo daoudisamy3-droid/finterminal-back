@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 08:10 UTC — pilote local (Sonnet) : R32-1, les indicateurs techniques servis
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:01 ; `#313` et `#316` sans réponse ; aucune PR ouverte, aucune ligne `F…` `PRÊT`.
+- **Choix** : dernière livrée = R32-0 (back), aucune ligne front prête → R32-1, première ligne back `PRÊT`.
+- **Livré** (`#334`) : `GET /ticker/{s}/technicals` et `ticker_technicals` (100 outils). Module pur `technicals.py`, calculé sur la série `1day` entière, jamais sur une fenêtre ; yfinance seul (FMP rend des minuscules dans l'ordre inverse).
+- **Mesuré** : le module rejoue les 54 valeurs (6 titres × 9) de la Phase 0 à 1,5·10⁻⁴ près ; RSI à 100 sur 29 hausses (le front : 99,0099) ; séries de 504 séances sous 102 400 octets.
+- **Prix nommé** : la série est un rendement total, `close_basis` le dit ; ligne à clôture `null` retirée et comptée, bougie en cours exclue et nommée.
+- **Suivant** : vérifier `ticker_technicals("RIO")` après déploiement ; R32-2 (front) devient `PRÊT`.
+
 ## 2026-11-17 07:10 UTC — pilote local (Opus) : R32-0, les indicateurs techniques mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:42 ; `#313` et `#316` sans réponse ; aucune PR ouverte, back ou front.

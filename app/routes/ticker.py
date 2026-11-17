@@ -61,6 +61,7 @@ from app.services import (
     shelf_registration,
     short_interest,
     tear_sheet,
+    technicals,
     valuation,
 )
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
@@ -2000,6 +2001,58 @@ async def get_all(
         if err:
             payload["errors"].append({"family": label, "reason": err})
     return payload
+
+
+@router.get("/{symbol}/technicals")
+async def get_technicals(
+    symbol: str,
+    series: bool = Query(
+        False,
+        description=(
+            "Sert aussi les neuf séries alignées sur les dernières séances "
+            "(`series.columns` / `series.rows`). 47 Ko au pire pour 252 "
+            "séances, mesuré en Phase 0 R32-0 (seuil 102 400)."
+        ),
+    ),
+    sessions: int = Query(252, ge=1, le=504, description="Séances de `series`."),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Indicateurs techniques calculés sur la série `1day` ENTIÈRE (R32-1).
+
+    SMA 50 et 200, Bollinger (20, 2), RSI 14, MACD (12, 26, 9) et ATR 14, aux
+    définitions de ChartSchool (`app/services/technicals.py`). **Jamais sur une
+    fenêtre d'affichage** : le front les calculait sur 1M, 3M ou 1A et la même
+    séance changeait de RSI (Phase 0 R32-0, six titres sur six). yfinance seul,
+    sans repli : FMP rend des lignes en minuscules et dans l'ordre inverse, et
+    sa règle d'ajustement n'a jamais été mesurée — un `close_basis` affirmé sur
+    ce chemin serait faux. La série est lue en `max`, la même que celle de
+    `/ohlcv` (cache du service).
+    """
+    _, _, yfsvc = services
+    symbol_u = symbol.upper()
+    try:
+        data = await yfsvc.get_history(symbol_u, period="max")
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol_u} introuvable")
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning("yfinance 1d indisponible pour %s : %s", symbol_u, e)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    partial = partial_candles(data, "1d", window_start=None)
+    rule = adjustment_rule_block("1d", "yfinance")
+    return {
+        "source": "yfinance",
+        "data": technicals.build(
+            symbol_u,
+            data,
+            partial.get("last"),
+            (rule or {}).get("default"),
+            with_series=series,
+            sessions=sessions,
+        ),
+        "symbol": symbol_u,
+        "family": "technicals",
+        "partial_candles": partial,
+    }
 
 
 @router.get("/{symbol}/tear-sheet")

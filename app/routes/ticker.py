@@ -48,6 +48,7 @@ from app.routing import (
     try_sources_chain,
 )
 from app.services import (
+    also_viewed,
     analysts,
     calendar_dates,
     dcf,
@@ -65,6 +66,7 @@ from app.services import (
     tear_sheet,
     technicals,
     valuation,
+    yahoo_discovery,
 )
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
 from app.services.ohlcv_intervals import (
@@ -2269,6 +2271,79 @@ async def get_peers(
         snapshot_date_source=snapshot_source,
         selection=selection,
     )
+
+
+@router.get(
+    "/{symbol}/also-viewed",
+    responses={404: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+)
+async def get_also_viewed(
+    symbol: str,
+    request: Request,
+    session: AsyncSession = Depends(get_db),
+) -> Any:
+    """Titres « consultés aussi par les lecteurs de Yahoo » — PAS des pairs.
+
+    Lecture à la requête de l'API interne `recommendationsbysymbol`, cache
+    d'une heure, `read_at` servi. Le RANG est relayé, jamais le score (non
+    documenté). Chaque symbole est rapproché de `universe` (nom, secteur,
+    industrie, pays) ; hors de `universe` : champs `null`, `in_universe: false`.
+    Mesures : `docs/phase0/pairs-alternatifs.md` §5, décision §4.
+
+    Symbole inconnu de Yahoo (`result: []`) -> 404, jamais une liste vide.
+    Titre connu sans recommandation -> 200, `data: []`,
+    `reason: "no_recommendation"` (jamais observé sur le panel de 18).
+    Yahoo muet ou forme inattendue -> 503.
+    """
+    symbol_u = symbol.upper()
+    svc = getattr(request.app.state, "yahoo_discovery", None)
+    read = await svc.also_viewed(symbol_u) if svc is not None else None
+    if read is None:
+        return JSONResponse(
+            status_code=503,
+            content=ErrorResponse(
+                error="source_unavailable",
+                detail="Yahoo (recommendationsbysymbol) n'a pas répondu ou a changé de forme",
+                symbol=symbol_u,
+            ).model_dump(),
+        )
+    if read["kind"] == also_viewed.KIND_UNKNOWN:
+        return JSONResponse(
+            status_code=404,
+            content=ErrorResponse(
+                error="data_unavailable",
+                detail=f"Symbole {symbol_u} inconnu de Yahoo (recommendationsbysymbol)",
+                symbol=symbol_u,
+            ).model_dump(),
+        )
+
+    symbols = read["symbols"]
+    found: dict[str, dict[str, Any]] = {}
+    if symbols:
+        rows = (
+            await session.execute(
+                select(
+                    Universe.symbol, Universe.name, Universe.sector,
+                    Universe.industry, Universe.country,
+                ).where(Universe.symbol.in_(symbols))
+            )
+        ).mappings().all()
+        found = {r["symbol"]: dict(r) for r in rows}
+    snapshot_date, snapshot_source = await read_snapshot(session)
+
+    return {
+        "symbol": symbol_u,
+        "source": "yahoo",
+        "source_kind": yahoo_discovery.SOURCE_KIND,
+        "label": also_viewed.LABEL,
+        "read_at": read["read_at"],
+        "ranking": "yahoo_order_rank_only",
+        "data": also_viewed.shape(symbols, found),
+        "reason": None if symbols else "no_recommendation",
+        "universe_source": UNIVERSE_SOURCE,
+        "universe_snapshot_date": snapshot_date,
+        "universe_snapshot_date_source": snapshot_source,
+    }
 
 
 # ---------------------------------------------------------------------------

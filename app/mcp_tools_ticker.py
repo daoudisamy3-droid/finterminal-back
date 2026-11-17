@@ -1494,6 +1494,33 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/peers")
 
     @server.tool()
+    async def ticker_also_viewed(symbol: str) -> dict[str, Any]:
+        """Titres « consultés aussi par les lecteurs de Yahoo » — PAS des pairs.
+
+        UN COMPORTEMENT DE LECTEURS, PAS UNE CLASSIFICATION : `XOM` -> `CVX,
+        JNJ, WMT, PG, PFE`, `TMDX` -> assurance santé, boisson, paiement. Ne
+        jamais les présenter comme des concurrents ni des pairs de même
+        industrie : c'est `ticker_peers`, et les deux listes ne se mêlent pas
+        (90 % en médiane des recommandations absentes de `ticker_peers`,
+        mesuré sur 18 titres, docs/phase0/pairs-alternatifs.md).
+
+        `data` : une ligne par symbole, `rank` dans l'ordre servi par Yahoo
+        (le score n'est PAS relayé, sa signification n'est pas documentée),
+        rapprochée de la table `universe` (`name`, `sector`, `industry`,
+        `country`) ; hors de `universe`, ces champs sont `null` et
+        `in_universe` vaut `false` — aucune nature devinée. Cinq lignes sur
+        chacun des 18 titres mesurés, cotations hors US comprises (`AIXA.DE`,
+        `6525.T`, `NOVO-B.CO`) ; utile là où `ticker_peers` est vide (`NVO`).
+
+        API interne non documentée de Yahoo, lue à la requête, cache d'une
+        heure : `read_at` dit quand. Symbole inconnu de Yahoo -> 404
+        `data_unavailable` ; titre connu sans recommandation -> `data: []` et
+        `reason: "no_recommendation"` ; Yahoo muet -> 503 `source_unavailable`.
+        Moins de 2 Ko.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/also-viewed")
+
+    @server.tool()
     async def ticker_halal_status(symbol: str) -> dict[str, Any]:
         """Statut de conformité halal — SAISIE MANUELLE, PAS une source de marché.
 

@@ -672,6 +672,11 @@ CACHE_TTL: dict[str, int] = {
     # court serait inutile (ces classements ne se relisent pas à la seconde),
     # plus long servirait un classement du matin comme celui de l'instant.
     "yahoo_movers": 900,
+    # « Consultés aussi par les lecteurs de Yahoo » (R37-1). Une heure : même
+    # ensemble aux deux lectures sur 18 titres sur 18 (Phase 0, C6), mais la
+    # stabilité n'a été mesurée que sur la durée d'une passe — l'heure de
+    # lecture (`read_at`) est servie pour que l'âge se voie.
+    "yahoo_also_viewed": 3600,
     # Valorisation historique du marché (multpl : CAPE, P/E, rendements).
     # 24 h, et le point de mesure le justifie seul : les séries sont
     # MENSUELLES depuis 1871. La seule chose qui bouge d'un jour à l'autre est

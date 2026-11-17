@@ -1005,7 +1005,7 @@ def test_the_tool_count_is_pinned_PER_MODULE_not_globally():
     ce chantier bouge, et il est lisible sans rien savoir des branches voisines.
     """
     names = _ticker_tool_names()
-    assert len(names) == 41  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien)
+    assert len(names) == 42  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
     # Unicite epinglee par COMPARAISON et non par un NOMBRE : ce test veut
     # l'absence de doublon, pas un total.
     assert len(set(names)) == len(names), "deux outils portent le même nom"

@@ -181,10 +181,12 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
+from datetime import datetime, timezone
 from typing import Any
 
 from app.cache import Cache
 from app.config import CACHE_TTL
+from app.services import also_viewed
 
 logger = logging.getLogger(__name__)
 
@@ -844,6 +846,44 @@ class YahooDiscoveryService:
         }
         await self.cache.set(cache_key, payload, CACHE_TTL["symbol_search"])
         return payload
+
+    # --- Consultés aussi (R37-1) ---------------------------------------------
+
+    def _also_viewed_sync(self, symbol: str) -> tuple[int, Any]:
+        resp = self._get_session().get(also_viewed.URL.format(symbol), timeout=20)
+        try:
+            body = resp.json()
+        except ValueError:
+            body = None
+        return resp.status_code, body
+
+    async def also_viewed(self, symbol: str) -> dict[str, Any] | None:
+        """`{"kind", "symbols", "read_at"}` ; `None` sur panne ou forme inattendue.
+
+        Lecture directe, sans cookie ni `crumb` : 18 lectures sur 18 en 200
+        ainsi (Phase 0, C1). Un symbole inconnu est caché lui aussi, une heure :
+        c'est une réponse de Yahoo, pas une panne.
+        """
+        symbol = symbol.upper()
+        cache_key = Cache.build_key("yahoo_also_viewed", DISCOVERY_CACHE_VERSION, symbol)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+        try:
+            status, body = await asyncio.to_thread(self._also_viewed_sync, symbol)
+        except Exception as e:  # noqa: BLE001 — ne lève jamais
+            logger.warning("recommendationsbysymbol(%s) indisponible : %s", symbol, e)
+            return None
+        if status != 200:
+            logger.warning("recommendationsbysymbol(%s) HTTP %s", symbol, status)
+            return None
+        parsed = also_viewed.parse(symbol, body)
+        if parsed is None:
+            logger.warning("recommendationsbysymbol(%s) forme inattendue", symbol)
+            return None
+        parsed["read_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        await self.cache.set(cache_key, parsed, CACHE_TTL["yahoo_also_viewed"])
+        return parsed
 
     # --- Mouvements du jour -------------------------------------------------
 

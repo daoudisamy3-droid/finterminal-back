@@ -239,6 +239,56 @@ def pick_holder(
 
 
 # ---------------------------------------------------------------------------
+# Un dépôt listé sous l'émetteur n'est pas toujours un dépôt SUR l'émetteur (D16)
+# ---------------------------------------------------------------------------
+
+# `Company(symbol).get_filings` rend les dépôts où la société est VISÉE autant
+# que ceux où elle DÉCLARE. Mesuré au MCP le 2026-11-17 sur RIO : deux
+# `SCHEDULE 13D/A` servis avec `holder` `Rio Tinto plc` et le CIK même de
+# l'émetteur (19 004 925 actions, 9,5 puis 8,42 %) — une participation de Rio
+# Tinto dans une autre société, comparée à elle-même par `block_changes`.
+# L'émetteur visé est écrit dans le dépôt (`issuerCIK` du XML, `SUBJECT
+# COMPANY` de l'en-tête) : on le lit, on ne juge rien.
+EXCLUDED_SUBJECT_IS_OTHER = "subject_is_other_company"
+EXCLUDED_ISSUER_IS_DECLARANT = "issuer_is_declarant"
+
+
+def exclusion_reason(
+    subject_ciks: Iterable[Any], holder_cik: Any, issuer_cik: Any
+) -> str | None:
+    """Raison d'écarter un bloc qui ne porte pas sur l'émetteur, ou None.
+
+    - une société visée LISIBLE et aucune n'est l'émetteur → l'émetteur est le
+      déclarant d'un dépôt sur une autre société ;
+    - sinon, un déclarant dont le CIK est celui de l'émetteur : une société ne
+      dépose pas de 13D/G sur ses propres actions.
+
+    Une société visée illisible et un déclarant inconnu ne décident rien : la
+    ligne reste servie, comme toute ligne dégradée. Un émetteur sans CIK non
+    plus : sans lui, toute société visée serait « une autre ».
+    """
+    if not str(issuer_cik or "").lstrip("0"):
+        return None
+    readable = [c for c in subject_ciks or () if str(c or "").lstrip("0")]
+    if readable and not any(_same_cik(c, issuer_cik) for c in readable):
+        return EXCLUDED_SUBJECT_IS_OTHER
+    if _same_cik(holder_cik, issuer_cik):
+        return EXCLUDED_ISSUER_IS_DECLARANT
+    return None
+
+
+def subject_ciks_from_header(header: Any) -> list[str]:
+    """CIK des sociétés visées (`SUBJECT COMPANY`) de l'en-tête SGML."""
+    ciks: list[str] = []
+    for subject in getattr(header, "subject_companies", None) or ():
+        info = getattr(subject, "company_information", None)
+        cik = coerce_text(getattr(info, "cik", None)) if info is not None else None
+        if cik:
+            ciks.append(cik)
+    return ciks
+
+
+# ---------------------------------------------------------------------------
 # Assemblage des lignes
 # ---------------------------------------------------------------------------
 
@@ -423,7 +473,9 @@ def _empty_change(accession: Any, status: str) -> dict[str, Any]:
     }
 
 
-def compare_blocks(blocks: list[dict[str, Any]]) -> dict[str, Any]:
+def compare_blocks(
+    blocks: list[dict[str, Any]], listed: int | None = None
+) -> dict[str, Any]:
     """Chaque bloc face au dépôt précédent du MÊME CIK, dans l'ordre servi.
 
     Le précédent est la ligne du même `holder_cik` (zéros de tête ignorés) dont
@@ -435,6 +487,10 @@ def compare_blocks(blocks: list[dict[str, Any]]) -> dict[str, Any]:
     si la liste a été coupée à `MAX_BLOCKS`, auquel cas un
     `no_previous_in_window` peut avoir un précédent plus ancien. Aucun mot de
     jugement : un écart daté entre deux dépôts, rien de plus.
+
+    `listed` est le nombre de dépôts LISTÉS à la SEC, avant l'écart des blocs
+    qui ne portent pas sur l'émetteur (D16) : sur RIO, 20 listés et quelques
+    lignes servies, la liste a bien été coupée.
     """
     by_cik: dict[str, list[dict[str, Any]]] = {}
     for row in blocks:
@@ -491,7 +547,10 @@ def compare_blocks(blocks: list[dict[str, Any]]) -> dict[str, Any]:
 
     return {
         "basis": CHANGES_BASIS,
-        "window": {"rows": len(blocks), "full": len(blocks) >= MAX_BLOCKS},
+        "window": {
+            "rows": len(blocks),
+            "full": (len(blocks) if listed is None else listed) >= MAX_BLOCKS,
+        },
         "rows": rows,
     }
 
@@ -512,7 +571,7 @@ def build_payload(
     """
     return {
         "blocks": blocks,
-        "block_changes": compare_blocks(blocks),
+        "block_changes": compare_blocks(blocks, counts.get("blocks_available")),
         "planned_sales": planned_sales,
         "counts": counts,
         "disclaimer": {"planned_sales": PLANNED_SALES_DISCLAIMER},

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 02:25 UTC — routine cloud : `#318` fusionnée, puis la dette D16
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 01:58), posé à 02:04 ; `#313` et `#316` sans réponse ; `#318` (clôture R24-2) verte et `clean`.
+- **Fusionné** : `#318` en squash à 02:05 UTC, hors fenêtre de cron (prochain : 21:30 UTC, lu dans `/health`).
+- **Choix** : dette avant lot neuf — D16 est ouverte, son symptôme daté du 16, et R16-1a qu'elle attendait est livrée. R27 passe après.
+- **Remesuré au MCP** : RIO sert ses deux `13D/A` sur une autre société **et les compare entre eux** (Δ −1,08 pt) ; et 14 `SC 13D/A` legacy de 2021-2023 sortent sans détenteur — l'émetteur seul déclarant.
+- **Livré** : `#319` — la société VISÉE est lue dans le dépôt (`issuerCIK`, `SUBJECT COMPANY`) ; une ligne sur une autre société sort de `blocks` et se compte. `window.full` lit les dépôts listés. Un test a attrapé un défaut avant le code servi : sans CIK d'émetteur, tout aurait été écarté. Suite entière verte (4 940).
+- **Suivant** : vérifier `ticker_ownership_filings('RIO')` après déploiement, puis D17 (EOG, relecture à chaud au MCP), puis R27.
+
 ## 2026-11-17 02:10 UTC — pilote local (Opus) : R24-2 close, GDPNow à l'écran
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:55 ; `#313` et `#316` sans réponse ; aucune PR back ni front ouverte.

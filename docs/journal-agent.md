@@ -1,10 +1,10 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-17 21:25 UTC — pilote local (Opus) : R56, mouvements du jour — constat, rien à coder
+## 2026-11-17 21:16 UTC — pilote local (Opus) : R56, mouvements du jour — constat, rien à coder
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:13 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#103` (R55-2) ouverte, CI verte, à fusionner par le pilote.
 - **Choix** : R55-2 (front) déjà en PR → première ligne back `PRÊT`, R56.
-- **Trouvé** : R56 est servi depuis `#114` (`/markets/movers`, outil `markets_movers`, quatre écrans, filtre servi). Revérifié au MCP à 21:20 UTC : `day_gainers`, 38 lignes, SLS +156,36 %. Aucun appel dans le front : découpé en R56-2.
+- **Trouvé** : R56 est servi depuis `#114` (`/markets/movers`, outil `markets_movers`, quatre écrans, filtre servi). Revérifié au MCP à 21:14 UTC : `day_gainers`, 38 lignes, SLS +156,36 %. Aucun appel dans le front : découpé en R56-2.
 - **Corrigé** : dans l'état, R55-1 restait `PRÊT` et R55-2 `BLOQUÉ` alors que la file les donnait `LIVRÉ` `#365` et `PRÊT`.
 - **Suivant** : R55-2 noté livré dès la fusion de `front#103` ; puis R56-2 (front) ou R57 (back) selon l'alternance ; les lignes SEC dès l'adresse de `#339`.
 

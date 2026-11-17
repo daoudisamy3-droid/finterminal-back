@@ -1373,6 +1373,39 @@ def register(server: FastMCP) -> None:
         params = {"contracts": ",".join(contracts)} if contracts else None
         return await relay_get("/api/v1/macro/cftc/positioning", params)
 
+    @server.tool()
+    async def macro_primary_dealers() -> dict[str, Any]:
+        """Positions nettes hebdomadaires des primary dealers (NY Fed, FR 2004), sans verdict.
+
+        Aucun paramètre. 19 lignes dans `lines`, en MILLIONS DE DOLLARS, net =
+        long − short : Trésor (total, bills, 7 tranches de coupons, taux
+        variable, 4 tranches de TIPS), agences hors MBS, MBS d'agence,
+        obligations d'entreprise, municipales, ABS.
+
+        Par ligne (lire `status` avant `net_musd`) : `net_musd`,
+        `change_1w_musd` (null si la semaine d'avant manque),
+        `percentile_in_break` = part des semaines de la fenêtre dont le net
+        est inférieur ou égal au net servi (100 = plus haut). C'est une
+        mesure, pas un signal.
+
+        FENÊTRE : rupture `SBN2024` seule (depuis le 2024-07-03, ~120
+        semaines, `window`). La NY Fed coupe ses séries à chaque révision du
+        formulaire : l'historique antérieur n'est pas raccordé.
+
+        TOTAL TRÉSOR « Y COMPRIS TIPS » : la NY Fed le libelle « hors TIPS »,
+        mais il est égal à la somme des quinze composantes TIPS comprises
+        (mesuré 123 semaines sur 123). `treasury_total.identity` le revérifie
+        sur la semaine servie : `decomposes_total: false` si l'égalité casse
+        ou ne peut pas se vérifier. `treasury_total.history` = le total sur
+        toute la fenêtre.
+
+        FRAÎCHEUR : données du MERCREDI (`as_of`), publiées le jeudi suivant ;
+        `data_age_days` peut atteindre 13 jours.
+
+        Enveloppe `{source, data}` ; `source: "nyfed"`.
+        """
+        return await relay_get("/api/v1/macro/primary-dealers/positions")
+
     # --- Énergie (EIA) ------------------------------------------------------
 
     @server.tool()

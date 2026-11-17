@@ -58,6 +58,7 @@ from app.services.fred import FredClient
 from app.services.fx import FXService
 from app.services.macro_prewarm import prewarm_loop, should_prewarm
 from app.services.multpl import MultplClient
+from app.services.nyfed import NyFedClient
 from app.services.portfolio_service import PortfolioService
 from app.services.portfolio_stress import PortfolioStressService
 from app.services.risk import RiskService
@@ -103,6 +104,8 @@ async def lifespan(app: FastAPI):
     app.state.finra = FinraService(cache=cache)
     # CFTC : sans clé, jeton d'application optionnel (`CFTC_APP_TOKEN`).
     app.state.cftc = CftcClient(cache=cache)
+    # NY Fed : positions des primary dealers, sans clé (R55-0).
+    app.state.nyfed = NyFedClient(cache=cache)
     # EIA : les rapports hebdomadaires de `ir.eia.gov` ne demandent aucune
     # clé ; `EIA_API_KEY` n'ouvre que l'API v2, donc l'historique, donc la
     # moyenne 5 ans côté pétrole. Absente, le client est construit quand même.
@@ -224,6 +227,7 @@ async def lifespan(app: FastAPI):
     await app.state.bundesbank.close()
     await app.state.finra.close()
     await app.state.cftc.close()
+    await app.state.nyfed.close()
     await app.state.eia.close()
     await app.state.cboe.close()
     await app.state.atlantafed.close()

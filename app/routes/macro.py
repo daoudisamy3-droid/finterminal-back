@@ -15,6 +15,9 @@ Macro étendue (`docs/macro-extended.md`) : groupes `/us/extended`, courbe
 (FRED) et positionnement `/cftc/positioning` (CFTC). Même règle : dégradation
 en 200, jamais 500 ; paramètre invalide en 422 avant tout appel.
 
+Primary dealers (`docs/phase0/primary-dealers.md`) : `/primary-dealers/positions`
+(NY Fed), à la requête comme la CFTC, sans paramètre.
+
 Énergie (`docs/eia-energy.md`) : `/energy/petroleum` et `/energy/gas-storage`
 (EIA). Les deux répondent **sans aucune clé** ; `EIA_API_KEY` n'ouvre que le
 bloc `seasonal` du pétrole, dont la raison d'indisponibilité nomme la variable
@@ -59,6 +62,7 @@ from app.services.euro_curve_service import fetch_euro_curve
 from app.services.ecb import EcbClient
 from app.services.eia import EiaClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
+from app.services.nyfed import NyFedClient
 
 logger = logging.getLogger(__name__)
 
@@ -90,7 +94,7 @@ def today_local() -> date:
     d'hier à un aujourd'hui qui a changé, la date cesse d'être future, le 422
     devient 200 — et l'appel sortant que le test interdit PART réellement.
 
-    Les CINQ lectures d'horloge du module passent par ici, pas seulement les
+    Les SIX lectures d'horloge du module passent par ici, pas seulement les
     deux de `_reject_future`. Figer une horloge en laissant les autres lire le
     temps réel est exactement l'asymétrie qui avait rendu invisible le défaut
     de `/analyst-actions` : les deux chemins affichaient le même nombre, et
@@ -701,6 +705,32 @@ async def cftc_positioning(
             "unavailable_reason": "cftc_unreachable",
         }
     return {"source": "cftc", "data": data}
+
+
+# --- Primary dealers (NY Fed) ----------------------------------------------
+
+
+def _nyfed(request: Request) -> NyFedClient | None:
+    return getattr(request.app.state, "nyfed", None)
+
+
+@router.get("/primary-dealers/positions")
+async def primary_dealers_positions(request: Request) -> dict[str, Any]:
+    """Positions nettes hebdomadaires des primary dealers (NY Fed, FR 2004).
+
+    19 lignes en millions de dollars : net, variation d'une semaine, percentile
+    sur la rupture `SBN2024` seule (fenêtre servie avec lui). Le total Trésor
+    se sert « y compris TIPS » : R55-0 a mesuré que le total publié « hors
+    TIPS » les contient, 123 semaines sur 123 ; l'identité se revérifie sur la
+    semaine servie. Données du mercredi, publiées le jeudi suivant.
+    """
+    client = _nyfed(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data = await client.get_positions(today_local())
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": "nyfed_unreachable"}
+    return {"source": "nyfed", "data": data}
 
 
 # --- Énergie EIA ------------------------------------------------------------

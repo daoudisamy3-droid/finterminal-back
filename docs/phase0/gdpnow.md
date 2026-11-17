@@ -295,3 +295,29 @@ qu'en S9 (archives hors 2020, trimestres du palmarès), mêmes erreurs
 
 Si C7 et C8 passent, R24-1b sert, à côté de la valeur, l'EAM de la classe de
 son estimation, la classe nommée, et les trois classes.
+
+### 7.4 Résultats
+
+Passe du 2026-11-17, sans réseau, sur le gel du 2026-11-17 à 00:09:38 UTC :
+`.venv/Scripts/python -m scripts.measure_gdpnow_horizon --workbook mesures/gdpnow.xlsx`
+(code 0), résultats `docs/phase0/gdpnow-horizon.json`. **C7 et C8 passent.**
+
+| position de l'estimation (hors 2020) | estimations | EAM | à moins de 1 point |
+|---|---|---|---|
+| plus de 30 jours avant la fin du trimestre | 574 | **1,311 pt** | 46,0 % |
+| 0 à 30 jours avant la fin du trimestre | 588 | 0,921 pt | 63,8 % |
+| après la fin du trimestre | 591 | 0,707 pt | 77,2 % |
+
+- Les mêmes 1 753 estimations qu'en S9, et presque les mêmes chiffres (1,295 /
+  0,969 / 0,674) : **S11** le dit, la publication tombe **28 jours** après la
+  fin du trimestre en médiane (25 au moins ; 84 au plus, 2025T3, l'année du
+  calendrier décalé). La fin du trimestre est donc un repère équivalent, et
+  connu d'avance.
+- L'estimation du 2026-11-09 (2026T4) est à **52 jours** de la fin du
+  trimestre : classe « plus de 30 jours », **1,31 pt** d'erreur moyenne — deux
+  fois l'EAM du palmarès (0,611).
+- **Le module servi relit le classeur comme la sonde de la Phase 0** :
+  `parse_workbook` de `app/services/gdpnow.py`, rejoué sur le classeur
+  téléchargé le 2026-11-17 (même `Last-Modified` que le gel, 2026-11-09 15:51
+  GMT, 10 987 247 octets), rend 61 lignes de palmarès, 6 estimations du
+  trimestre et 1 909 archives, **identiques au gel**.

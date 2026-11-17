@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 01:20 UTC — pilote local (Opus) : R24-1a, l'erreur de GDPNow selon la position dans le trimestre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:16 ; ticket `#313` sans réponse ; `#312` en CI ; `#308` et `#310` **fermées en doublon** : `main` (`#311`) a l'arbre exact de leur dernier commit (`f4aed7a`, diff vide).
+- **Choix** : dernière livrée = R24-0 (back), mais aucune ligne `F…` n'est `PRÊT` → première ligne back, R24-1 (Opus), empilée sur `#312`.
+- **Obstacle trouvé** : l'erreur « selon le délai avant publication » de R24-0 ne peut pas se servir, car la date de publication du trimestre en cours n'est connue ni du classeur, ni du calendrier FRED (`macro_calendar` s'arrête au 31/12). R24-1 découpée en R24-1a / R24-1b.
+- **Mesuré** (protocole poussé avant, `43864f8`) : classes sur les jours avant la **fin du trimestre** — **1,311 / 0,921 / 0,707 pt** (574 / 588 / 591 estimations), C7 et C8 passent ; publication à 28 j de la fin en médiane. L'estimation du 9/11 est dans la classe la moins sûre.
+- **Livré** : `#314`, module pur `app/services/gdpnow.py` (relit le classeur réel à l'identique du gel), 19 tests. Aucune route, aucun outil.
+- **Suivant** : R24-1b (clients, route, outil MCP, en Opus) après `#312` et `#314`.
+
 ## 2026-11-17 00:45 UTC — pilote local (Opus) : R24-0, est-ce une bonne idée de servir GDPNow ?
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:05 ; aucun ticket `arbitrage` ouvert ; `#308` verte, `#310` et `#311` en CI, laissées au pilote.

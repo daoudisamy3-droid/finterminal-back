@@ -1552,6 +1552,32 @@ def register(server: FastMCP) -> None:
         """Introductions en bourse des 30 prochains jours (Finnhub)."""
         return await relay_get("/api/v1/markets/ipo-calendar")
 
+    @server.tool()
+    async def markets_splits_calendar(days: int = 31) -> dict[str, Any]:
+        """Splits et regroupements d'actions À VENIR, toutes places, sans verdict.
+
+        `days` : de 7 à 31, aujourd'hui (New York) compris. Une ligne par
+        COTATION (`symbol`, `name`, `place` = suffixe du symbole, `US` sans
+        suffixe) : une société cotée sur sept places a sept lignes, jamais
+        fusionnées. `payable_on` = date « Payable On » de Yahoo, pas la date
+        d'annonce.
+
+        Rapport : `new_shares` pour `old_shares`, `ratio` = new / old ;
+        `direction` = `split` (division) ou `reverse_split` (regroupement, la
+        majorité des lignes). `ratio: null` avec `ratio_unavailable_reason`
+        (`zero_value`, `one_for_one`, `not_a_number`) : un rapport nul ou de 1
+        n'est pas un split, jamais servi comme tel.
+
+        SOURCE NON OFFICIELLE (`source_status`) : calendrier interne de Yahoo,
+        non documenté. `witness_caveat` : recoupé à la mise en place contre
+        l'historique de cours de Yahoo lui-même, pas une source indépendante.
+        `complete: false` si les lignes lues sont moins que les déclarées.
+
+        Enveloppe `{source, data}` ; `source: "yahoo_visualization"`, ou
+        `source: "none"` avec `unavailable_reason` — jamais une liste vide.
+        """
+        return await relay_get("/api/v1/markets/splits-calendar", params={"days": days})
+
     # --- Screener -----------------------------------------------------------
 
     @server.tool()

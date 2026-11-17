@@ -65,6 +65,7 @@ from app.services.risk import RiskService
 from app.services.twelvedata import TwelveDataClient
 from app.log_redaction import install_secret_redaction
 from app.services.yahoo_discovery import YahooDiscoveryService
+from app.services.yahoo_splits import YahooSplitsClient
 from app.services.yahoo_global_screener import YahooGlobalScreener
 from app.services.yfinance_service import YFinanceService
 
@@ -129,6 +130,9 @@ async def lifespan(app: FastAPI):
     # titres US, celui-ci part d'une place hors US et arrive à une
     # présélection (cf. `docs/global-screener.md`).
     app.state.yahoo_global_screener = YahooGlobalScreener(cache=cache)
+    # Splits à venir (R57-1) : calendrier interne de Yahoo, cookie + `crumb`,
+    # session `curl_cffi` paresseuse, ne lève jamais.
+    app.state.yahoo_splits = YahooSplitsClient(cache=cache)
     # multpl : HTML scrapé, aucune clé, budget de débit propre.
     app.state.multpl = MultplClient(cache=cache)
 
@@ -233,6 +237,7 @@ async def lifespan(app: FastAPI):
     await app.state.atlantafed.close()
     await app.state.yahoo_discovery.close()
     await app.state.yahoo_global_screener.close()
+    await app.state.yahoo_splits.close()
     await app.state.multpl.close()
     await app.state.fx.close()
     await close_db()

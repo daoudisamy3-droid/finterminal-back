@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 02:40 UTC",
-      "reveil_precedent": "2026-11-17 02:32 UTC (pilote local) — R27-0 : sonde de la recherche FRED livrée, lecture bloquée sur la clé",
-      "reveil_prochain": "prochain réveil : R28 (flux CNBC), Phase 0 d'abord",
+      "mis_a_jour": "2026-11-17 03:05 UTC",
+      "reveil_precedent": "2026-11-17 02:38 UTC (pilote local) — R28-0 : flux CNBC mesurés, ligne close sans code (conditions publiées)",
+      "reveil_prochain": "prochain réveil : R30 (place de cotation officielle, SEC), Phase 0 d'abord",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 101 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 102 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 177 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 4 }
@@ -158,7 +158,7 @@
     { "ref": "R26-2", "type": "lot", "titre": "Consensus, réel et précédent — l'affichage dans Macro › Calendrier", "etat": "BLOQUÉ", "pr": "—", "note": "Après R26-1. Front, pilote local." },
     { "ref": "R27-0", "type": "lot", "titre": "Recherche libre de séries FRED — Phase 0", "etat": "BLOQUÉ", "pr": "—", "note": "Sonde et protocole livrés (3907870), lecture FRED à lancer sur le poste de Daoudi : series/search exige la clé (400 sans). Commande : .venv/Scripts/python -m scripts.measure_recherche_fred --fetch, puis committer docs/phase0/recherche-fred-brut.json et recherche-fred.json." },
     { "ref": "R27-1", "type": "lot", "titre": "Recherche libre de séries FRED — la route et l'outil MCP", "etat": "BLOQUÉ", "pr": "—", "note": "Après R27-0. Chaque ligne dit si l'identifiant est lisible par macro_us_series ; aucune observation servie." },
-    { "ref": "R28", "type": "lot", "titre": "Flux CNBC : Top News, Economy, Earnings, Market Insider", "etat": "PRÊT", "pr": "—", "note": "P2 · Actualités. Source : CNBC RSS." },
+    { "ref": "R28", "type": "lot", "titre": "Flux CNBC : Top News, Economy, Earnings, Market Insider", "etat": "LIVRÉ", "pr": "#322", "note": "Clos sans code le 2026-11-17, la feuille passe écartée et non livrée. La technique passe (quatre canaux conformes, 120 items, 35 808 o, 0,15 s ; Market Insider muet depuis 249 h). Mais la page RSS ne porte aucune condition et celles de Versant interdisent d'incorporer le contenu dans une autre application et de l'agréger, même sans profit (docs/sources/cnbc-rss-conditions-2026-11-17.md). Rouvrir sur autorisation publiée ou décision de Daoudi." },
     { "ref": "R29", "type": "lot", "titre": "Outil multi-tickers (comparaison, watchlist)", "etat": "BLOQUÉ", "pr": "—", "note": "Agent MCP. probablement déjà livré par le lot 4 (#186, tickers_batch) : le vérifier, puis passer la feuille LIVRÉ dans l'artefact." },
     { "ref": "R30", "type": "lot", "titre": "Place de cotation officielle (company_tickers_exchange)", "etat": "PRÊT", "pr": "—", "note": "P3 · Recherche globale. Source : SEC." },
     { "ref": "R31", "type": "lot", "titre": "Fiche synthèse d’une page (profil, valorisation, qualité, risques)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Vue d’ensemble. Source : méthode Forage." },
@@ -215,6 +215,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 03:05 UTC", "etape": "Pilote local (Opus) : R28-0, les flux RSS de CNBC", "resultat": "Protocole poussé avant le script (50ab6c4). Technique : C1, C2, C5, C6 passent ; C3 échoue (Market Insider muet depuis 249 h). C7 non : les conditions de Versant interdisent d'incorporer le contenu dans une autre application et de l'agréger. R28 close sans code (#322).", "suite": "R30 (place de cotation officielle, SEC), aucune ligne F… PRÊT." },
     { "date": "2026-11-17 02:40 UTC", "etape": "Pilote local : R27-0, la sonde de la recherche FRED", "resultat": "series/search sans clé rend 400 ; aucun outil MCP ne sert la recherche. Protocole poussé avant le script (3907870), sonde de 27 appels (la clé n'entre jamais dans le gel), 15 tests hors réseau. R27 découpée : R27-0 BLOQUÉ (clé), R27-1 après.", "suite": "Lecture sur le poste où .env porte FRED_API_KEY ; en attendant R28 (flux CNBC)." },
     { "date": "2026-11-17 02:45 UTC", "etape": "Pilote local : D16 vérifiée, D17 close", "resultat": "RIO au MCP : 4 blocs, 16 écartés (2 structurés + 14 legacy), window.full vrai. EOG relu : parse_skipped_budget 0, dix blocs structurés chiffrés — D17 n'était qu'un froid ; close sans code.", "suite": "R27 (recherche de séries FRED), Phase 0 d'abord." },
     { "date": "2026-11-17 02:25 UTC", "etape": "Routine cloud : #318 fusionnée, puis la dette D16", "resultat": "#318 (clôture R24-2) fusionnée sur CI verte. D16 remesurée au MCP : RIO sert ses propres 13D/A sur une autre société (comparés entre eux, Δ −1,08 pt) et 14 SC 13D/A legacy sans détenteur. Règle sur la société visée écrite dans le dépôt ; window.full corrigé ; 13 tests ; suite entière verte (4 940).", "suite": "Vérifier D16 au MCP après déploiement, puis D17 (EOG à chaud)." },

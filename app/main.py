@@ -44,6 +44,7 @@ from app.routes.screener_global import router as screener_global_router
 from app.routes.ticker import SOURCES_UNAVAILABLE_DETAIL
 from app.routes.ticker import router as ticker_router
 from app.routes.watchlist import router as watchlist_router
+from app.services.atlantafed import AtlantaFedClient
 from app.services.cboe import CboeClient
 from app.services.cftc import CftcClient
 from app.services.eia import EiaClient
@@ -109,6 +110,9 @@ async def lifespan(app: FastAPI):
     # Cboe : courbe des futures VIX, indices de volatilité, SKEW. Aucune clé,
     # session `curl_cffi` paresseuse (`app/services/cboe.py`).
     app.state.cboe = CboeClient(cache=cache)
+    # Atlanta Fed : classeur GDPNow (palmarès, évolution). Aucune clé, session
+    # `curl_cffi` paresseuse (`app/services/atlantafed.py`).
+    app.state.atlantafed = AtlantaFedClient(cache=cache)
 
     # Découverte par le haut (secteurs, industries, recherche, écrans Yahoo).
     # Aucune clé : l'API interne de Yahoo n'en demande pas. Sa session
@@ -222,6 +226,7 @@ async def lifespan(app: FastAPI):
     await app.state.cftc.close()
     await app.state.eia.close()
     await app.state.cboe.close()
+    await app.state.atlantafed.close()
     await app.state.yahoo_discovery.close()
     await app.state.yahoo_global_screener.close()
     await app.state.multpl.close()

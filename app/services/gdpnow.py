@@ -234,3 +234,149 @@ def summarize(parsed: dict[str, Any]) -> dict[str, Any]:
         "accuracy": accuracy(parsed),
         "error_by_horizon": error_by_horizon(parsed),
     }
+
+
+# --- Assemblage servi (R24-1b) -------------------------------------------------
+
+SERIES_ID = "GDPNOW"
+KIND = "model_estimate"
+MODEL = "GDPNow — Federal Reserve Bank of Atlanta"
+LABEL = "Estimation de modèle de la croissance du PIB réel US du trimestre (taux annualisé, %)"
+#: Le modèle vise l'estimation AVANCÉE du BEA, elle-même révisée de 0,953 pt en
+#: moyenne ensuite (§5.5) : le payload le dit.
+JUDGED_AGAINST = "bea_advance_estimate"
+ESTIMATE_DATE_BASIS = "fred_last_updated"
+#: Tolérance d'accord entre la valeur FRED et une estimation du classeur (§2, S1).
+MATCH_TOL = 1e-3
+
+
+def estimate_date_of(last_updated: Any) -> str | None:
+    """`2026-11-09 11:02:10-06` → `2026-11-09` : le jour tel que FRED l'écrit.
+
+    Jamais l'heure de lecture : sans `last_updated` lisible, la date est `None`.
+    """
+    if not isinstance(last_updated, str) or len(last_updated) < 10:
+        return None
+    try:
+        return date.fromisoformat(last_updated[:10]).isoformat()
+    except ValueError:
+        return None
+
+
+def latest_observation(observations: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Dernière observation FRED à valeur numérique : `{quarter, value}` ou `None`."""
+    if not isinstance(observations, dict):
+        return None
+    rows = [o for o in observations.get("observations") or [] if isinstance(o, dict)]
+    for obs in sorted(rows, key=lambda o: str(o.get("date")), reverse=True):
+        raw = str(obs.get("value", "")).strip()
+        try:
+            value = float(raw)
+            quarter = date.fromisoformat(str(obs.get("date"))).isoformat()
+        except ValueError:
+            continue
+        return {"quarter": quarter, "value": value}
+    return None
+
+
+def _unavailable_current(reason: str) -> dict[str, Any]:
+    return {"status": "unavailable", "unavailable_reason": reason, "series_id": SERIES_ID}
+
+
+def build_current(
+    observations: dict[str, Any] | None,
+    series_info: dict[str, Any] | None,
+    summary: dict[str, Any] | None,
+    *,
+    reason: str = "source_unavailable",
+) -> dict[str, Any]:
+    """La valeur FRED, datée par `last_updated`, et l'erreur de sa classe de position.
+
+    `reason` nomme la cause quand FRED n'a rien rendu (clé absente, panne).
+    La classe se calcule sur la fin du trimestre FRED (§7.2) ; son erreur vient
+    du classeur, donc `null` avec sa raison quand le classeur est muet.
+    """
+    obs = latest_observation(observations)
+    if obs is None:
+        return _unavailable_current(reason)
+    quarter_end = quarter_end_of(obs["quarter"])
+    last_updated = series_info.get("last_updated") if isinstance(series_info, dict) else None
+    estimate_date = estimate_date_of(last_updated)
+
+    out: dict[str, Any] = {
+        "status": "ok",
+        "series_id": SERIES_ID,
+        "quarter": obs["quarter"],
+        "quarter_end": quarter_end,
+        "value": round(obs["value"], 4),
+        "estimate_date": estimate_date,
+        "estimate_date_basis": ESTIMATE_DATE_BASIS if estimate_date else None,
+        "fred_last_updated": last_updated if isinstance(last_updated, str) else None,
+        "days_before_quarter_end": None,
+        "horizon_class": None,
+        "expected_error": None,
+        "expected_error_unavailable_reason": None,
+        "workbook_estimate_date": None,
+    }
+    if estimate_date is None:
+        out["expected_error_unavailable_reason"] = "estimate_date_unknown"
+    else:
+        cls = horizon_class(estimate_date, quarter_end)
+        out["days_before_quarter_end"] = (
+            date.fromisoformat(quarter_end) - date.fromisoformat(estimate_date)
+        ).days
+        out["horizon_class"] = cls
+        if summary is None:
+            out["expected_error_unavailable_reason"] = "workbook_unavailable"
+        else:
+            out["expected_error"] = {
+                **summary["error_by_horizon"][cls],
+                "horizon_class": cls,
+                "excludes": [EXCLUDED_YEAR],
+                "judged_against": JUDGED_AGAINST,
+            }
+    if summary is not None:
+        # S1 de la Phase 0, rejoué à chaque lecture : l'estimation du classeur
+        # égale à la valeur FRED. Absente, FRED et le classeur ne parlent pas
+        # (encore) de la même estimation, et rien n'est inventé.
+        for point in reversed(summary["evolution"]):
+            if abs(point["value"] - obs["value"]) <= MATCH_TOL:
+                out["workbook_estimate_date"] = point["date"]
+                break
+    return out
+
+
+def build_workbook_block(
+    summary: dict[str, Any] | None, *, reason: str = "source_unavailable"
+) -> dict[str, Any]:
+    """Les blocs du classeur, ou `unavailable` : la valeur FRED reste servie sans eux."""
+    if summary is None:
+        return {
+            "status": "unavailable",
+            "unavailable_reason": reason,
+            "evolution": None,
+            "track_record": None,
+            "accuracy": None,
+            "error_by_horizon": None,
+        }
+    return {
+        "status": "ok",
+        "last_modified": summary.get("last_modified"),
+        "read_at": summary.get("read_at"),
+        "evolution": summary["evolution"],
+        "track_record": summary["track_record"],
+        "accuracy": summary["accuracy"],
+        "error_by_horizon": summary["error_by_horizon"],
+    }
+
+
+def build_payload(current: dict[str, Any], workbook: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "shape_version": SHAPE_VERSION,
+        "kind": KIND,
+        "model": MODEL,
+        "label": LABEL,
+        "judged_against": JUDGED_AGAINST,
+        "current": current,
+        "workbook": workbook,
+    }

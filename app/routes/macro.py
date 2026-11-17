@@ -24,6 +24,10 @@ Régime (`docs/phase0/regime-macro.md`) : `/us/regime/stress` LIT la table
 `macro_regime_stress` écrite par le job hebdomadaire (lot 10a-2) — elle ne
 calcule rien, et ne va jamais chez FRED. `/us/regime/inflation-liquidity`,
 elle, calcule à la requête (`docs/phase0/regime-inflation-liquidite.md` §4).
+
+GDPNow (`docs/phase0/gdpnow.md`) : `/us/gdpnow` sert une ESTIMATION DE MODÈLE,
+seule exception à la règle « séries publiées » (`docs/macro-extended.md`), à
+part de `EXTENDED_SERIES`, sans seuil ni régime.
 """
 
 from __future__ import annotations
@@ -47,6 +51,7 @@ from app.services import ecb as ecb_module
 from app.services import euro_curve
 from app.services import eia_energy
 from app.services import fred as fred_module
+from app.services import gdpnow as gdp
 from app.services import macro_extended as mx
 from app.services import macro_inflation_liquidity as mil
 from app.services.cftc import CftcClient
@@ -618,6 +623,50 @@ async def macro_calendar(
             "truncated": raw["truncated"],
         },
     }
+
+
+# --- GDPNow : estimation de modèle (exception du 2026-11-17) ------------------
+
+
+@router.get("/us/gdpnow")
+async def macro_gdpnow(request: Request) -> dict[str, Any]:
+    """Estimation GDPNow du PIB réel US du trimestre, ÉTIQUETÉE estimation de modèle.
+
+    Deux blocs, chacun avec son `status` (`docs/phase0/gdpnow.md` §6, §7) :
+    `current`, la valeur FRED datée par `last_updated` et l'erreur moyenne de
+    sa classe de position ; `workbook`, le palmarès, l'évolution du trimestre
+    et la précision, lus dans le classeur de l'Atlanta Fed. Classeur muet : la
+    valeur reste servie. `source` nomme ce qui a donné la valeur : `fred`,
+    sinon `atlantafed` si seul le classeur a répondu, sinon `none`.
+    """
+    fred = _fred(request)
+    atl = getattr(request.app.state, "atlantafed", None)
+
+    async def _none() -> None:
+        return None
+
+    fred_ok = _fred_usable(fred)
+    observations, info, summary = await asyncio.gather(
+        fred.get_series_observations(gdp.SERIES_ID, limit=5, ttl_key="gdpnow_fred")  # type: ignore[union-attr]
+        if fred_ok else _none(),
+        fred.get_series_info(gdp.SERIES_ID, ttl_key="gdpnow_fred")  # type: ignore[union-attr]
+        if fred_ok else _none(),
+        atl.gdpnow_summary() if atl is not None else _none(),
+    )
+    current = gdp.build_current(
+        observations, info, summary,
+        reason="source_unavailable" if fred_ok else "fred_key_missing",
+    )
+    workbook = gdp.build_workbook_block(
+        summary, reason="source_unavailable" if atl is not None else "client_missing"
+    )
+    if current["status"] == "ok":
+        source = "fred"
+    elif workbook["status"] == "ok":
+        source = "atlantafed"
+    else:
+        source = "none"
+    return {"source": source, "data": gdp.build_payload(current, workbook)}
 
 
 # --- Positionnement CFTC ----------------------------------------------------

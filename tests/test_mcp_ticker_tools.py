@@ -192,7 +192,7 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 97  # + `markets_volatility` (R23-1, lecture), côté data
+    assert len(names) == 98  # + `macro_us_gdpnow` (R24-1b, lecture), côté data
     assert "health" in names
     assert len([n for n in names if n.startswith("ticker_")]) == 38
 

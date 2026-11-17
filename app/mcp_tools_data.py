@@ -1139,6 +1139,42 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/us/curve", params)
 
     @server.tool()
+    async def macro_us_gdpnow() -> dict[str, Any]:
+        """GDPNow : ESTIMATION DE MODÈLE de la croissance du PIB réel US du trimestre en cours.
+
+        Ce n'est PAS une statistique publiée : c'est la prévision du modèle de
+        l'Atlanta Fed avant la publication du BEA (`kind: "model_estimate"`).
+        Toujours la citer comme telle, avec sa date et son erreur.
+
+        Deux blocs, chacun avec son `status` — lire `status` AVANT les valeurs.
+
+        - `current` : `value` (% annualisé) pour `quarter` (date FRED du début
+          du trimestre), `estimate_date` = mise à jour de la série chez FRED
+          (`last_updated`), jamais l'heure de lecture. `horizon_class` situe
+          l'estimation : plus de 30 jours avant la fin du trimestre, 0 à 30,
+          ou après. `expected_error` = erreur absolue moyenne MESURÉE des
+          estimations faites à cette position (hors 2020) : mesurée à
+          1,31 pt plus de 30 jours avant, 0,92 de 0 à 30, 0,71 après — tôt
+          dans le trimestre, le chiffre se trompe deux fois plus que le
+          palmarès ne le dit. `workbook_estimate_date` : l'estimation du
+          classeur égale à la valeur FRED, `null` s'ils divergent.
+        - `workbook` : `evolution` (estimations du trimestre en cours, datées,
+          avec les statistiques publiées ce jour-là), `track_record` (dernière
+          estimation de chaque trimestre contre l'estimation avancée du BEA,
+          date de publication des archives : celle du palmarès est fausse
+          deux fois), `accuracy` (hors 2020 : 0,611 pt mesuré),
+          `error_by_horizon`. Classeur muet : `unavailable`, la valeur reste.
+
+        Le modèle vise l'estimation AVANCÉE du BEA (`judged_against`), elle-
+        même révisée ensuite. AUCUN SEUIL, AUCUN RÉGIME, aucune « récession
+        annoncée » : l'estimation se cite, elle ne se juge pas.
+
+        Enveloppe `{source, data}` ; `source` : `fred` (valeur servie),
+        `atlantafed` (classeur seul), `none`.
+        """
+        return await relay_get("/api/v1/macro/us/gdpnow")
+
+    @server.tool()
     async def macro_eu_curve(date: str | None = None) -> dict[str, Any]:
         """Courbe des taux zone euro (3 mois à 30 ans) et Bund 10 ans.
 

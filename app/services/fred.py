@@ -342,6 +342,32 @@ class FredClient:
             )
             return None
 
+    async def get_series_info(self, series_id: str, ttl_key: str = "macro") -> dict | None:
+        """Fiche de la série (`/series`) : `last_updated`, fréquence, unités.
+
+        Sert à dater une valeur par la mise à jour de FRED, jamais par l'heure
+        de lecture (GDPNow, `docs/phase0/gdpnow.md` §6). `None` sur panne.
+        """
+        try:
+            payload = await self._get(
+                "/series",
+                {"series_id": series_id},
+                "series_info",
+                f"v1:{series_id}",
+                ttl_key,
+            )
+        except (SourceUnavailableError, RateLimitError, FredParameterError) as e:
+            logger.warning("fred series %s failed: %s: %s", series_id, type(e).__name__, e)
+            return None
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "fred series %s unexpected: %s: %s", series_id, type(e).__name__, str(e) or repr(e)
+            )
+            return None
+        rows = payload.get("seriess") if isinstance(payload, dict) else None
+        first = rows[0] if isinstance(rows, list) and rows else None
+        return first if isinstance(first, dict) else None
+
     @staticmethod
     def _parse_value(raw: Any) -> float | None:
         """Convertit une valeur FRED en float, '.' -> None."""

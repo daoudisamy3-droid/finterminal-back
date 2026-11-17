@@ -1,0 +1,133 @@
+{
+ "band": [
+  0.9,
+  1.1
+ ],
+ "K1_false_positives": [],
+ "K2_replay_d20_0": {
+  "holds": true,
+  "withdrawn": [
+   "AKO-A",
+   "AKO-B",
+   "BF-A",
+   "BF-B",
+   "BH-A",
+   "BRK-B",
+   "GEF-B",
+   "PBR-A"
+  ],
+  "expected": [
+   "AKO-A",
+   "AKO-B",
+   "BF-A",
+   "BF-B",
+   "BH-A",
+   "BRK-B",
+   "GEF-B",
+   "PBR-A"
+  ],
+  "verdicts": {
+   "AKO-A": "defaut",
+   "AKO-B": "defaut",
+   "BF-A": "defaut",
+   "BF-B": "defaut",
+   "BH-A": "defaut",
+   "BRK-B": "defaut",
+   "GEF-B": "defaut",
+   "PBR-A": "defaut"
+  }
+ },
+ "K3_margin": {
+  "kept_max_abs_log_r": 0.0723,
+  "near_border": []
+ },
+ "panel": {
+  "served": 32,
+  "of": 33,
+  "not_served": [
+   "ROG.SW"
+  ],
+  "without_point": [],
+  "withdrawn": {
+   "BBD-B.TO": {
+    "verdict": "indetermine",
+    "points": [
+     {
+      "year": 2025,
+      "r": 0.5401,
+      "s": null,
+      "kind": "indetermine"
+     }
+    ]
+   },
+   "PRX.AS": {
+    "verdict": "defaut",
+    "points": [
+     {
+      "year": 2023,
+      "r": 0.6803,
+      "s": 0.6413,
+      "kind": "base"
+     }
+    ]
+   },
+   "005935.KS": {
+    "verdict": "defaut",
+    "points": [
+     {
+      "year": 2022,
+      "r": 1.1379,
+      "s": 1.1377,
+      "kind": "base"
+     },
+     {
+      "year": 2023,
+      "r": 1.1377,
+      "s": 1.1378,
+      "kind": "base"
+     },
+     {
+      "year": 2024,
+      "r": 1.1435,
+      "s": 1.1285,
+      "kind": "base"
+     }
+    ]
+   }
+  },
+  "kept_worst_r": {
+   "0700.HK": 1.0291,
+   "2330.TW": 0.9999,
+   "4063.T": 1.0121,
+   "6758.T": 1.0179,
+   "6857.T": 1.019,
+   "8035.T": 1.0097,
+   "9983.T": 1.0016,
+   "9988.HK": 1.0457,
+   "ATCO-A.ST": 1.0023,
+   "ATCO-B.ST": 1.0023,
+   "BHP.AX": 1.0017,
+   "CARL-B.CO": 1.0208,
+   "CBA.AX": 1.0749,
+   "CNQ.TO": 1.0422,
+   "GLEN.L": 1.0304,
+   "HLN.L": 1.0069,
+   "HM-B.ST": 1.0124,
+   "INVE-B.ST": 0.9999,
+   "LSEG.L": 1.0353,
+   "MAERSK-B.CO": 1.0557,
+   "MC.PA": 1.0032,
+   "RELIANCE.NS": 1.0001,
+   "SHEL.L": 1.0581,
+   "SHOP.TO": 0.9931,
+   "SIE.DE": 1.0181,
+   "STLAM.MI": 1.0362,
+   "TECK-B.TO": 1.0432,
+   "ULVR.L": 1.0134,
+   "VOW3.DE": 1.0
+  },
+  "kept_max_abs_log_r": 0.0723,
+  "near_border": []
+ },
+ "decision": "rule_open_for_d20_2"
+}

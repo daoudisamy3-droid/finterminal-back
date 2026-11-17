@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 11:50 UTC — pilote local (Opus) : R37-1, pairs « consultés aussi » — la route et l'outil
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:36 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R37-0 (back), aucune ligne `F…` `PRÊT` → R37-1, première ligne back `PRÊT`.
+- **Livré** (`#345`) : `GET /also-viewed` et `ticker_also_viewed` (102 outils) ; rang sans score, nature lue dans `universe` seulement, symbole inconnu en 404, cache d'une heure, `read_at` servi. Lecture par la session `curl_cffi` de `yahoo_discovery`, aucun client neuf.
+- **Vérifié** : le code servi a relu Yahoo depuis le poste — EOG, NVO, AIXA.DE, 6525.T rendent les listes du gel, `ZZQXJWV.XX` sort inconnu ; les tests rejouent les 18 réponses figées ; quatorze compteurs dans onze fichiers.
+- **Non mesuré** : la joignabilité de cette adresse Yahoo depuis Railway — à lire au MCP après déploiement (`ticker_also_viewed("EOG")`).
+- **Suivant** : R37-2 (front) après le déploiement de `#345` ; R35-0 et R36-2 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 11:30 UTC — pilote local (Opus) : R37-0, pairs « consultés aussi » — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:20 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

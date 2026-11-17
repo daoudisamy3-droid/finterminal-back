@@ -56,3 +56,38 @@ Critères fixés d'avance :
 - **C3** — si la conversion en UTC donne un autre jour que la conversion locale
   sur au moins un titre, la date se convertit dans le fuseau de la place
   (et un test l'épingle).
+
+## R33-1 — mesure (2026-11-17, `metadonnees-cotation-us-brut.json`)
+
+Relire sans réseau : `python -m scripts.measure_metadonnees_cotation_us`.
+
+| titre | fuseau | première séance (locale) | en UTC | première bougie |
+|---|---|---|---|---|
+| RIO | America/New_York | 1990-06-28 | idem | 1990-06-28 |
+| EOG | America/New_York | 1989-10-04 | idem | 1989-10-04 |
+| NVO | America/New_York | 1981-04-30 | idem | 1981-04-30 |
+| CRWD | America/New_York | 2019-06-12 | idem | 2019-06-12 |
+| VOXR | America/New_York | 2020-08-04 | idem | 2020-08-04 |
+| TMDX | America/New_York | 2019-05-02 | idem | 2019-05-02 |
+| ARDX | America/New_York | 2014-06-19 | idem | 2014-06-19 |
+| RS | America/New_York | 1994-09-16 | idem | 1994-09-16 |
+| AAPL | America/New_York | 1980-12-12 | idem | 1980-12-12 |
+| BRK-B | America/New_York | 1996-05-09 | idem | 1996-05-09 |
+| AIXA.DE | Europe/Berlin | 1997-11-11 | idem | 1997-11-11 |
+| 6525.T | Asia/Tokyo | 2023-10-25 | idem | 2023-10-25 |
+| BHP.AX | Australia/Sydney | **1988-01-29** | **1988-01-28** | 1988-01-29 |
+
+- **C1 tenu : 10 titres US sur 10** portent fuseau et première séance dans `.info`.
+- **C2 tenu : 13 sur 13**, et `history_metadata` dit la même chose que `.info`
+  sur 13 sur 13 — la feuille parlait de `history_metadata`, `.info` suffit et
+  il est déjà caché 7 jours par le back.
+- **C3 déclenché sur BHP.AX** : lue en UTC, la date recule d'un jour. La date se
+  convertit dans le fuseau de la place, épinglé par un test.
+- `ipoDate` de FMP coïncide ici avec la première séance Yahoo sur RIO, EOG et
+  NVO (3 sur 3) : coïncidence d'échantillon, les deux restent nommées à part.
+  La première séance est celle de **l'historique Yahoo**, pas une date
+  d'introduction certifiée.
+
+**Décision** : bloc `listing` à côté de `data` dans `/profile` (comme
+`sec_entity`), quelle que soit la source ; sur la voie FMP il coûte un
+`get_info` (caché 7 jours, partagé). Aucun outil ajouté.

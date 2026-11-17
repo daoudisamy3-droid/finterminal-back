@@ -1,0 +1,213 @@
+{
+ "read_at": "2026-11-17T09:08:37+00:00",
+ "symbols": {
+  "RIO": {
+   "info": {
+    "exchange": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 646579800000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1990-06-28",
+   "history_metadata": {
+    "exchangeName": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 646579800
+   }
+  },
+  "EOG": {
+   "info": {
+    "exchange": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 623511000000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1989-10-04",
+   "history_metadata": {
+    "exchangeName": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 623511000
+   }
+  },
+  "NVO": {
+   "info": {
+    "exchange": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 357485400000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1981-04-30",
+   "history_metadata": {
+    "exchangeName": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 357485400
+   }
+  },
+  "CRWD": {
+   "info": {
+    "exchange": "NMS",
+    "fullExchangeName": "NasdaqGS",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 1560346200000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "2019-06-12",
+   "history_metadata": {
+    "exchangeName": "NMS",
+    "fullExchangeName": "NasdaqGS",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 1560346200
+   }
+  },
+  "VOXR": {
+   "info": {
+    "exchange": "NCM",
+    "fullExchangeName": "NasdaqCM",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 1596547800000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "2020-08-04",
+   "history_metadata": {
+    "exchangeName": "NCM",
+    "fullExchangeName": "NasdaqCM",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 1596547800
+   }
+  },
+  "TMDX": {
+   "info": {
+    "exchange": "NGM",
+    "fullExchangeName": "NasdaqGM",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 1556803800000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "2019-05-02",
+   "history_metadata": {
+    "exchangeName": "NGM",
+    "fullExchangeName": "NasdaqGM",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 1556803800
+   }
+  },
+  "ARDX": {
+   "info": {
+    "exchange": "NGM",
+    "fullExchangeName": "NasdaqGM",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 1403184600000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "2014-06-19",
+   "history_metadata": {
+    "exchangeName": "NGM",
+    "fullExchangeName": "NasdaqGM",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 1403184600
+   }
+  },
+  "RS": {
+   "info": {
+    "exchange": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 779722200000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1994-09-16",
+   "history_metadata": {
+    "exchangeName": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 779722200
+   }
+  },
+  "AAPL": {
+   "info": {
+    "exchange": "NMS",
+    "fullExchangeName": "NasdaqGS",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 345479400000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1980-12-12",
+   "history_metadata": {
+    "exchangeName": "NMS",
+    "fullExchangeName": "NasdaqGS",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 345479400
+   }
+  },
+  "BRK-B": {
+   "info": {
+    "exchange": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDateMilliseconds": 831648600000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1996-05-09",
+   "history_metadata": {
+    "exchangeName": "NYQ",
+    "fullExchangeName": "NYSE",
+    "exchangeTimezoneName": "America/New_York",
+    "firstTradeDate": 831648600
+   }
+  },
+  "AIXA.DE": {
+   "info": {
+    "exchange": "GER",
+    "fullExchangeName": "XETRA",
+    "exchangeTimezoneName": "Europe/Berlin",
+    "firstTradeDateMilliseconds": 879235200000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1997-11-11",
+   "history_metadata": {
+    "exchangeName": "GER",
+    "fullExchangeName": "XETRA",
+    "exchangeTimezoneName": "Europe/Berlin",
+    "firstTradeDate": 879235200
+   }
+  },
+  "6525.T": {
+   "info": {
+    "exchange": "JPX",
+    "fullExchangeName": "Tokyo",
+    "exchangeTimezoneName": "Asia/Tokyo",
+    "firstTradeDateMilliseconds": 1698192000000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "2023-10-25",
+   "history_metadata": {
+    "exchangeName": "JPX",
+    "fullExchangeName": "Tokyo",
+    "exchangeTimezoneName": "Asia/Tokyo",
+    "firstTradeDate": 1698192000
+   }
+  },
+  "BHP.AX": {
+   "info": {
+    "exchange": "ASX",
+    "fullExchangeName": "ASX",
+    "exchangeTimezoneName": "Australia/Sydney",
+    "firstTradeDateMilliseconds": 570409200000,
+    "quoteType": "EQUITY"
+   },
+   "first_bar": "1988-01-29",
+   "history_metadata": {
+    "exchangeName": "ASX",
+    "fullExchangeName": "ASX",
+    "exchangeTimezoneName": "Australia/Sydney",
+    "firstTradeDate": 570409200
+   }
+  }
+ }
+}

@@ -1,5 +1,31 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 00:25 UTC — pilote local : R23-2 close, Daoudi répond sur `#309`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:03 ; `#308` verte (laissée au pilote), `#310` en CI.
+- **Réponse de Daoudi sur `#309`** (00:00 UTC) : il veut l'estimation en temps réel, « même si ça vient de prévisions de modèle », et autorise l'exception **si la revérification conclut que c'est une bonne idée**. Appliqué comme une décision conditionnelle : R24 passe `PRÊT`, ticket fermé.
+- **Fait** : `front#93` fusionnée à 23:59 UTC, R23-2 passe `LIVRÉ`. R25 (EIA) reste `BLOQUÉ` : l'exception nomme GDPNOW, pas les perspectives de l'EIA, et ne s'étend pas sans lui.
+- **Pas commencé** : la Phase 0 de R24 (série et millésimes de `GDPNOW`, écart aux publications, exception écrite dans `docs/macro-extended.md`) est une ligne de conception : relancée en Opus. Aucun code.
+- **Suivant** : R24 en Opus ; si la mesure dit non, clôture sans code avec la raison chiffrée.
+
+## 2026-11-17 00:10 UTC — pilote local : R24 et R25 mises en arbitrage (`#309`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:59 ; `#308` (état de R23-2) et `front#93` (R23-2) en CI à l'entrée, laissées au pilote ; aucun ticket `arbitrage` ouvert.
+- **Choix** : dernière ligne livrée = R23-1 (back), R23-2 (front) déjà en PR → ligne back suivante, R24 (`GDPNOW`).
+- **Trouvé avant tout code** : `GDPNOW` est l'estimation d'un modèle pour un trimestre non publié, donc une prévision, **écartée deux fois** par la doctrine (`docs/macro-extended.md`, `docs/eia-energy.md`). R25 (perspectives pétrolières de l'EIA) pose la même question.
+- **Fait** : un seul ticket `#309` (A : ne pas servir, par défaut ; B : servir étiqueté « estimation de modèle ») ; R24 et R25 en `BLOQUÉ`. Aucun code.
+- **Suivant** : `#308` fusionnée puis `front#93` → clore R23-2 dans la file ; ensuite R26 (consensus macro), ou R24/R25 si Daoudi répond.
+
+## 2026-11-17 00:10 UTC — pilote local : R23-2, l'onglet Volatilité de Marchés (front)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:47 ; aucun ticket `arbitrage`, aucune PR back ouverte ; `front#92` (R22-2) déjà fusionnée à 23:08.
+- **Vérifié au MCP** : R23-1 — `markets_volatility` rend `source: cboe`, les trois blocs `ok` (9 mensuelles séance du 16/11, 7 indices, 251 points de SKEW) : **Cboe répond depuis Railway**, la crainte du journal précédent tombe. R22-1 — `watchlist_filings` v1, 23 dépôts, six titres, `6525.T` hors couverture.
+- **Choix** : dernière livrée = R23-1 (back) → première ligne `F…` prête, R23-2.
+- **Livré** : `front#93` — sous-onglet « Volatilité » : courbe (axe en jours réels) + tableau, sept indices avec heure de New York telle qu'écrite et UTC, un an de SKEW. Un bloc muet ne retire pas les autres ; `settlement_pending` à trois états ; aucune pente qualifiée. Fixture produite par la vraie route (7 cas dont 5 dérivés).
+- **Vérifié** : build, 44 `check:*` un par un (code de sortie), `check:markets-volatility` 50 vérifications, smoke 21/21. Pas de capture : le smoke n'a pas de back.
+- **Reste** : l'onglet est un état local, donc la capture de `/markets` après fusion montrera Indices, pas Volatilité.
+- **Suivant** : clore R23-2 dans la file une fois `front#93` fusionnée, puis R24.
+
 ## 2026-11-16 23:35 UTC — créneau de minuit : `#306` fusionnée, puis R23-1, la route des futures VIX, du SKEW et des indices Cboe
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré par le pilote à 23:00), posé à 23:02 ; aucun ticket `arbitrage` ; `#306` (R23-0) en CI à l'entrée.

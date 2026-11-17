@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 19:20 UTC — pilote local (Opus) : R55-1, positions des primary dealers — la route et l'outil
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:00 ; `#339` attend toujours l'adresse (pas de relance) ; `#364` (R55-0) ouverte, CI en cours — branche tirée d'elle.
+- **Choix** : dernière livrée = R55-0 (back), aucune ligne `F…` `PRÊT` → R55-1, première ligne back `PRÊT`.
+- **Livré** (`#365`) : `/macro/primary-dealers/positions` + outil `macro_primary_dealers` (106). 19 séries NY Fed, chacune cachée 6 h ; percentile sur la rupture 2024 seule ; total « y compris TIPS », identité revérifiée sur la semaine servie, écart nommé si elle casse.
+- **Vérifié** : le gel de R55-0 rejoue le §5.3 au chiffre ; lecture réelle depuis le poste : 2026-11-04, 467 271 M$, écart 0 M$, 8,8 Ko. L'appel groupé `latest/SBN2024` sort en 400 : écarté.
+- **Suivant** : R55-2 (front) dès `#364` puis `#365` fusionnées et le payload vérifié au MCP ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-17 19:15 UTC — pilote local (Opus) : R55-0, positions des primary dealers — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:51 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

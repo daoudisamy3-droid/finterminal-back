@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 05:21 UTC",
-      "reveil_precedent": "2026-11-17 05:21 UTC (pilote local) — R31-0 : la fiche synthèse d’une page passe sa Phase 0 (six rubriques sur six, 2,4 Ko par titre), PR #330",
-      "reveil_prochain": "prochain réveil : une ligne F… PRÊT s’il en existe, sinon R31-1 (route et outil de la fiche synthèse)",
+      "mis_a_jour": "2026-11-17 05:45 UTC",
+      "reveil_precedent": "2026-11-17 05:45 UTC (pilote local) — R31-1 : la fiche synthèse servie par une route et l’outil ticker_tear_sheet, sans recalcul, 7,5 s au pire à froid, PR #331",
+      "reveil_prochain": "prochain réveil : R31-2, la fiche dans la Vue d’ensemble (front), ou une ligne F… PRÊT",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 104 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 105 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 180 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 4 }
@@ -163,8 +163,8 @@
     { "ref": "R30-0", "type": "lot", "titre": "Place de cotation officielle — Phase 0 : la recherche contre la table de la SEC", "etat": "LIVRÉ", "pr": "#323", "note": "Protocole poussé avant la lecture (f7ad77c), 18 recherches et 32 profils lus au MCP. C1 : 23 accords sur 23, aucune place de Yahoo contredite. C2 : 4 lignes inconnues de la SEC (AIXXF, AIIXY, KOKSF, ETF ASMG), qui existent pourtant ; 5 jamais demandées (BRK-B, BRK-A : D19 ; trois jetons crypto servis US : D18). C3 : 5 lignes SEC absentes de Yahoo. C4 : jusqu'à 4 appels SEC par recherche." },
     { "ref": "R30-1", "type": "lot", "titre": "Place de cotation officielle — la place SEC sur chaque cotation US de /search", "etat": "BLOQUÉ", "pr": "—", "note": "Après D18 et D19. Poids de company_tickers_exchange.json à mesurer là où le contact SEC existe (le poste n'en a pas) : curl -sS -A \"<contact SEC>\" https://www.sec.gov/files/company_tickers_exchange.json -o mesures/company_tickers_exchange.json, puis octets, lignes et libellés exchange dans docs/phase0/place-cotation-sec.md §5." },
     { "ref": "R31-0", "type": "lot", "titre": "Fiche synthèse d’une page — Phase 0 : ce qui est servi, ce qu’elle pèse", "etat": "LIVRÉ", "pr": "#330", "note": "Six rubriques sur six servies sur ≥ 5 titres sur 6 ; 2,4 Ko par titre. Trois règles : cours sur ticker_quote seul, bêta de ticker_risk_metrics seul, volatilité nommée GARCH. Décision A." },
-    { "ref": "R31-1", "type": "lot", "titre": "Fiche synthèse — la route et l’outil MCP", "etat": "PRÊT", "pr": "—", "note": "Composer dans le processus les huit fonctions de R31-0 §5.1, sans recalcul, outil et chemin par concept, raisons des null relayées." },
-    { "ref": "R31-2", "type": "lot", "titre": "Fiche synthèse — l’affichage dans la Vue d’ensemble", "etat": "BLOQUÉ", "pr": "—", "note": "Après R31-1." },
+    { "ref": "R31-1", "type": "lot", "titre": "Fiche synthèse — la route et l’outil MCP", "etat": "LIVRÉ", "pr": "#331", "note": "Huit routes relues dans le processus, 26 champs choisis sans recalcul, raison relayée par concept. 7,47 s au pire à froid (critère 10 s). 99 outils MCP. Payload à vérifier après déploiement." },
+    { "ref": "R31-2", "type": "lot", "titre": "Fiche synthèse — l’affichage dans la Vue d’ensemble", "etat": "PRÊT", "pr": "—", "note": "Front, sur /tear-sheet (back #331) ; sans note globale ni couleur de jugement." },
     { "ref": "R32", "type": "lot", "titre": "Indicateurs techniques servis par l’API (aujourd’hui calculés dans le front)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Prix & Graphique. Source : interne." },
     { "ref": "R33", "type": "lot", "titre": "Métadonnées : première cotation, place, fuseau (history_metadata)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Prix & Graphique. Source : yfinance." },
     { "ref": "R34", "type": "lot", "titre": "États comparables sur plusieurs périodes (XBRLS)", "etat": "BLOQUÉ", "pr": "—", "note": "Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
@@ -221,6 +221,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 05:45 UTC", "etape": "Pilote local (Opus) : R31-1, la fiche synthèse servie", "resultat": "GET /tear-sheet et ticker_tear_sheet (99 outils) : huit routes relues dans le processus, 26 champs choisis sans recalcul, outil, source, chemin et raison par concept. Coût à froid 7,47 s au pire, 0,45 à 0,82 s ensuite (critère 10 s, protocole poussé avant, 04e7032). Un outil muet ne fait tomber que ses concepts, vérifié sur le réel.", "suite": "R31-2 : la fiche dans la Vue d’ensemble (front) ; vérifier le payload MCP après déploiement." },
     { "date": "2026-11-17 05:21 UTC", "etape": "Pilote local (Opus) : R31-0, Phase 0 de la fiche synthèse d’une page", "resultat": "Protocole poussé avant la lecture (954b724), six cotations lues au MCP. C1 et C2 passent : six rubriques sur six, 2,4 Ko par titre contre 10 à 26 Ko pour ticker_risk_metrics seul. Trois règles posées : cours sur ticker_quote seul, bêta de ticker_risk_metrics seul, volatilité nommée GARCH. Décision A.", "suite": "R31-1 : route et outil qui composent les huit fonctions, sans recalcul." },
     { "date": "2026-11-17 05:20 UTC", "etape": "Pilote local (Sonnet) : D20-2, retirer et nommer la série de fin d’exercice", "resultat": "Règle de D20-1 codée dans yf_fundamentals (un rapport moyenne diluée / fin d’exercice hors [0,9 ; 1,1] vide la série du symbole, bloc coverage.shares_end_check). Les deux gels réels rejoués en test : exactement les 8 symboles de D20-0 et les 3 de D20-1. Aucun outil ajouté, aucun cache à bumper.", "suite": "À vérifier après déploiement sur ticker_fundamentals_long(BRK-B)." },
     { "date": "2026-11-17 04:55 UTC", "etape": "Pilote local (Opus) : D20-1, la règle par émetteur sur un panel neuf", "resultat": "Protocole et script poussés avant la lecture (c13849d). 33 cotations neuves lues au MCP, 32 servies. La règle en retire 3 : Samsung préférentielle et Prosus (changement de base), Bombardier B 2025 (indéterminé). Aucune série saine retirée, fractionnements et fusions compris ; rejouée sur D20-0, exactement les 8 symboles attendus. Aucun code dans app/.", "suite": "Ligne F… PRÊT s’il en existe, sinon D20-2 (retirer et nommer dans /fundamentals/long)." },

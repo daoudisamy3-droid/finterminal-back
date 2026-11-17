@@ -178,3 +178,26 @@ panel du §1. **Critère fixé d'avance, celui du lot 10c-1b : froid ≤ 10 s pa
 titre.** Le poste n'a ni clé FMP ni contact SEC : la mesure borne
 l'enchaînement réel (huit routes rappelées par le transport ASGI, en
 parallèle), pas le coût des sources de production. Résultats au §8.
+
+## 8. R31-1 — résultats
+
+Passé le 2026-11-17 à 05:37 UTC, après le commit du protocole (`04e7032`) ;
+`docs/phase0/fiche-synthese-cout.json`.
+
+- **Critère tenu : 7,47 s au pire** (RIO, premier appel du processus : imports
+  et sessions à froid compris), puis **0,45 à 0,82 s** par titre. Les six
+  répondent 200.
+- **Un outil muet ne fait tomber que ses concepts, vérifié sur le réel** : sans
+  contact SEC, `/quality` échoue sur les cinq titres US (5 concepts nuls,
+  `tool_unavailable`, statut relayé dans `tools`) et TTAN perd en plus sa
+  volatilité (404 `out_of_coverage`, 482 séances) — le reste de la fiche est
+  servi. AIXA.DE, qui passe par le chemin yfinance de `/quality`, sert 25
+  concepts sur 26 (ROIC nul, `current_debt_not_reported`).
+- **Poids servi : 5,3 à 5,8 Ko** par fiche, contre 2,4 Ko pour la seule
+  sélection du §5.3 : l'enveloppe ajoute les règles, l'avertissement, le
+  statut des huit outils et, par concept, la source, la raison et l'unité. Sous
+  le plafond de 10 240 octets du protocole.
+- **Unité de `insiders_pct`** : la route sert `heldPercentInsiders` tel que
+  Yahoo le donne, en **fraction** (AIXA.DE 0,01598). Le gel du §5 l'avait
+  recopié multiplié par 100 (1,598) ; la fiche ne convertit rien et le dit
+  (`unit: fraction`).

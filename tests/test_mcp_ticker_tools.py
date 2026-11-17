@@ -138,7 +138,7 @@ def test_exactly_thirty_one_ticker_tools_are_registered(tools: dict):
     Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
     `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 38
+    assert len(tools) == 39  # + `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien)
     for name in (
         "ticker_filing_alerts",
         "ticker_estimate_revisions",
@@ -192,9 +192,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 98  # + `macro_us_gdpnow` (R24-1b, lecture), côté data
+    assert len(names) == 99  # + `ticker_tear_sheet` (R31-1, lecture)
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 38
+    assert len([n for n in names if n.startswith("ticker_")]) == 39
 
 
 # --- Les schémas d'entrée ----------------------------------------------------

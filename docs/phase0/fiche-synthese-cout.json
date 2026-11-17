@@ -1,0 +1,122 @@
+{
+  "measured_at": "2026-11-17T05:37:08Z",
+  "where": "poste local, TestClient, sans Redis ni FMP ni SEC",
+  "criterion_cold_max_seconds": 10.0,
+  "rows": {
+    "RIO": {
+      "status": 200,
+      "seconds": 7.47,
+      "served": 21,
+      "tools_unavailable": [
+        "ticker_quality"
+      ],
+      "sources": {
+        "ticker_profile": "yfinance",
+        "ticker_quote": "yfinance",
+        "ticker_ratios": "yfinance",
+        "ticker_quality": null,
+        "ticker_volatility": "yfinance",
+        "ticker_risk_metrics": "yfinance",
+        "ticker_price_target": "yfinance",
+        "ticker_holders": "yfinance"
+      },
+      "bytes": 5287
+    },
+    "AIXA.DE": {
+      "status": 200,
+      "seconds": 0.82,
+      "served": 25,
+      "tools_unavailable": [],
+      "sources": {
+        "ticker_profile": "yfinance",
+        "ticker_quote": "yfinance",
+        "ticker_ratios": "yfinance",
+        "ticker_quality": "yfinance",
+        "ticker_volatility": "yfinance",
+        "ticker_risk_metrics": "yfinance",
+        "ticker_price_target": "yfinance",
+        "ticker_holders": "yfinance"
+      },
+      "bytes": 5762
+    },
+    "EOG": {
+      "status": 200,
+      "seconds": 0.65,
+      "served": 21,
+      "tools_unavailable": [
+        "ticker_quality"
+      ],
+      "sources": {
+        "ticker_profile": "yfinance",
+        "ticker_quote": "yfinance",
+        "ticker_ratios": "yfinance",
+        "ticker_quality": null,
+        "ticker_volatility": "yfinance",
+        "ticker_risk_metrics": "yfinance",
+        "ticker_price_target": "yfinance",
+        "ticker_holders": "yfinance"
+      },
+      "bytes": 5279
+    },
+    "NVO": {
+      "status": 200,
+      "seconds": 0.72,
+      "served": 16,
+      "tools_unavailable": [
+        "ticker_quality"
+      ],
+      "sources": {
+        "ticker_profile": "yfinance",
+        "ticker_quote": "yfinance",
+        "ticker_ratios": "yfinance",
+        "ticker_quality": null,
+        "ticker_volatility": "yfinance",
+        "ticker_risk_metrics": "yfinance",
+        "ticker_price_target": "yfinance",
+        "ticker_holders": "yfinance"
+      },
+      "bytes": 5419
+    },
+    "CRWD": {
+      "status": 200,
+      "seconds": 0.7,
+      "served": 21,
+      "tools_unavailable": [
+        "ticker_quality"
+      ],
+      "sources": {
+        "ticker_profile": "yfinance",
+        "ticker_quote": "yfinance",
+        "ticker_ratios": "yfinance",
+        "ticker_quality": null,
+        "ticker_volatility": "yfinance",
+        "ticker_risk_metrics": "yfinance",
+        "ticker_price_target": "yfinance",
+        "ticker_holders": "yfinance"
+      },
+      "bytes": 5296
+    },
+    "TTAN": {
+      "status": 200,
+      "seconds": 0.45,
+      "served": 19,
+      "tools_unavailable": [
+        "ticker_quality",
+        "ticker_volatility"
+      ],
+      "sources": {
+        "ticker_profile": "yfinance",
+        "ticker_quote": "yfinance",
+        "ticker_ratios": "yfinance",
+        "ticker_quality": null,
+        "ticker_volatility": null,
+        "ticker_risk_metrics": "yfinance",
+        "ticker_price_target": "yfinance",
+        "ticker_holders": "yfinance"
+      },
+      "bytes": 5317
+    }
+  },
+  "worst_seconds": 7.47,
+  "passes": true
+}

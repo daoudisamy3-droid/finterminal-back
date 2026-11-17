@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-17 05:40 UTC — pilote local (Opus) : R31-0, la fiche synthèse d'une page
+## 2026-11-17 05:21 UTC — pilote local (Opus) : R31-0, la fiche synthèse d'une page
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:13 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#329` fusionnée).
 - **Choix** : dernière livrée = D20-2 (back), aucune ligne `F…` `PRÊT`, D8 relève de Railway → R31, première ligne back `PRÊT`. Découpée R31-0 / R31-1 / R31-2.

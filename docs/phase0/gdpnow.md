@@ -253,3 +253,45 @@ précision : **5 309 octets** en JSON compact.
 4. **Étiquette** : `kind: "model_estimate"`, une route ou un bloc à part,
    jamais une ligne de `EXTENDED_SERIES` (elle se mêlerait aux séries
    publiées du groupe `cycle`), aucun seuil, aucun régime.
+
+## 7. Complément R24-1a : l'erreur selon la position dans le trimestre
+
+**Protocole commité et poussé AVANT la mesure** (2026-11-17). R24-1 est
+découpée en R24-1a (cette mesure et le module pur) et R24-1b (clients, route,
+outil MCP).
+
+### 7.1 Pourquoi
+
+S9 classe chaque estimation par les jours qui la séparent de l'estimation
+avancée du BEA. **Pour l'estimation en cours, cette date n'est pas connue** :
+le classeur ne la porte pas (onglets `CurrentQtrEvolution`, `ChartCalculation`,
+`TrackingArchives` relus le 2026-11-17 : seules les dates passées y sont), et
+le calendrier FRED servi par `macro_calendar` (`release_id` 53) s'arrête au
+2026-12-31 le 2026-11-17 — la publication de 2026T4, fin janvier, n'y est pas.
+Et Phase 0 §5.3 a vu une date prévue décalée de trois semaines (2025T4).
+L'erreur au délai que R24-1 doit servir (§5.4) se mesure donc sur une date
+**connue au moment de l'estimation** : la **fin du trimestre estimé**.
+
+### 7.2 Ce qui est mesuré (S10, S11)
+
+Même gel (`docs/phase0/gdpnow-brut.json`), sans réseau, mêmes estimations
+qu'en S9 (archives hors 2020, trimestres du palmarès), mêmes erreurs
+(estimation avancée du BEA − estimation du jour).
+
+- **S10** : `d` = fin du trimestre − date de l'estimation, en jours
+  calendaires. Trois classes, fixées ici : **`d > 30`** (plus d'un mois avant
+  la fin du trimestre), **`0 ≤ d ≤ 30`**, **`d < 0`** (après la fin du
+  trimestre). Par classe : nombre d'estimations, EAM, part à moins de 1 point.
+- **S11** : délai entre la fin du trimestre et la date de publication des
+  archives (médiane, minimum, maximum), pour dire à quoi la classe S10
+  correspond en délai S9.
+
+### 7.3 Critères
+
+- **C7 ordonné** : l'EAM décroît strictement de `d > 30` à `0 ≤ d ≤ 30` puis
+  à `d < 0`. Sinon la classe ne dit rien de la confiance et R24-1b sert
+  l'erreur du palmarès seule, nommée « dernière estimation avant publication ».
+- **C8 assez d'estimations** : chaque classe ≥ 200 estimations.
+
+Si C7 et C8 passent, R24-1b sert, à côté de la valeur, l'EAM de la classe de
+son estimation, la classe nommée, et les trois classes.

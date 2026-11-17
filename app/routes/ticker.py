@@ -28,6 +28,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
+from app.mcp_server import relay_get
 from app.models.responses import ErrorResponse
 from app.models.universe import (
     LIST_COLUMNS,
@@ -59,6 +60,7 @@ from app.services import (
     sec_entity,
     shelf_registration,
     short_interest,
+    tear_sheet,
     valuation,
 )
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
@@ -1998,6 +2000,43 @@ async def get_all(
         if err:
             payload["errors"].append({"family": label, "reason": err})
     return payload
+
+
+@router.get("/{symbol}/tear-sheet")
+async def get_tear_sheet(request: Request, symbol: str) -> dict[str, Any]:
+    """Fiche synthèse d'une page : 26 chiffres déjà servis par huit routes.
+
+    **Aucun recalcul** (R31-0, décision A) : la route rappelle dans le
+    processus, par le transport ASGI de `relay_get`, les huit routes que les
+    outils MCP relaient, et `tear_sheet.compose` en choisit les champs. Chaque
+    valeur porte l'outil, la source et le chemin qui la servent. Rappeler les
+    routes plutôt que leurs services garde leurs chaînes de sources, leurs
+    gardes de devise et leurs caches — `/all` montre ce que coûte une copie.
+
+    Les huit lectures partent en parallèle. Un outil muet ne fait tomber que
+    ses concepts, nommés dans `tools_unavailable` avec le statut relayé.
+    Symbole introuvable (404 nu du profil) → 404.
+    """
+    symbol = symbol.upper()
+    names = list(tear_sheet.TOOLS)
+    results = await asyncio.gather(*(
+        relay_get(
+            f"/api/v1/ticker/{symbol}/{tear_sheet.TOOLS[name][0]}",
+            tear_sheet.TOOLS[name][1],
+            app=request.app,
+        )
+        for name in names
+    ))
+    relayed = dict(zip(names, results))
+    profile = relayed["ticker_profile"]
+    if profile.get("http_status") == 404 and not profile.get("error"):
+        raise HTTPException(404, f"Ticker {symbol} introuvable")
+    return {
+        "source": "composition",
+        "data": tear_sheet.compose(symbol, relayed),
+        "symbol": symbol,
+        "family": "tear_sheet",
+    }
 
 
 @router.get(

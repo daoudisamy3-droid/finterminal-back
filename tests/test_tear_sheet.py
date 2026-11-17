@@ -1,0 +1,305 @@
+"""R31-1 — la fiche synthèse : 26 chiffres choisis, jamais recalculés.
+
+Les corps ci-dessous ont la FORME des réponses relevées au MCP de production
+le 2026-11-17 (`ticker_quality('TTAN', years=1)`, `ticker_ratios('NVO')`,
+`ticker_volatility('TTAN')`) et les VALEURS du gel de la Phase 0
+(`docs/phase0/fiche-synthese-gel.json`). Aucun réseau.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.services import tear_sheet
+from app.services.tear_sheet import RUBRICS, compose
+
+GEL = json.loads(
+    (Path(__file__).resolve().parents[1] / "docs/phase0/fiche-synthese-gel.json")
+    .read_text(encoding="utf-8")
+)["rows"]
+
+
+def ok(body):
+    return {"http_status": 200, "body": body}
+
+
+def scored(value, status="computed", reason=None, missing=()):
+    return {"value": value, "status": status, "reason": reason,
+            "missing_inputs": list(missing)}
+
+
+def eog() -> dict:
+    """EOG : profil FMP (liste), ratios yfinance, régression quotidienne."""
+    return {
+        "ticker_profile": ok({"source": "fmp", "data": [{
+            "companyName": "EOG Resources, Inc.", "sector": "Energy",
+            "country": "US", "currency": "USD", "exchange": "NYSE",
+            "price": 158.32, "mktCap": 82086422344, "beta": 0.269,
+        }]}),
+        "ticker_quote": ok({"source": "yfinance", "data": [{
+            "price": 155.47, "marketCap": 80608739328, "yearHigh": 165.93,
+            "yearLow": 101.59, "priced_at": "2026-11-16T21:00:00Z",
+            "market_state": "CLOSED",
+        }]}),
+        "ticker_ratios": ok({"source": "yfinance", "data": {
+            "trailingPE": 10.221565, "forwardPE": 9.180618,
+            "priceToBook": 2.4420395, "enterpriseToEbitda": 5.176,
+            "dividendYield": 2.83, "beta": 0.269,
+        }}),
+        "ticker_quality": ok({"source": "edgar", "data": {
+            "currency": "USD",
+            "years": [{
+                "fiscal_year": 2025,
+                "roic": scored(0.14540493330226098),
+                "piotroski": {**scored(3, "partial"), "score": 3,
+                              "criteria_evaluated": 7, "criteria_total": 9},
+                "altman": {"z": scored(None, "not_applicable", "x"),
+                           "z_double_prime": scored(None, "missing_inputs", None,
+                                                    ["liabilities[2025]"])},
+                "solvency": {
+                    "interest_coverage": scored(27.170212765957448),
+                    "net_debt_to_ebitda": scored(0.41858749769500275),
+                },
+            }],
+        }}),
+        "ticker_volatility": ok({"source": "yfinance", "data": {
+            "currency": "USD",
+            "garch": {"volatility": {"annualized_pct": 32.32426668789421},
+                      "degraded_reason": None},
+        }}),
+        "ticker_risk_metrics": ok({"source": "yfinance", "data": {
+            "benchmark": {"symbol": "^GSPC", "close_time_mismatch": False},
+            "drawdown": {"max_drawdown_pct": -77.1317198791789,
+                         "unavailable_reason": None},
+            "regression": {
+                "daily": {"beta": {"value": 0.5270692029392497,
+                                   "unavailable_reason": None}},
+                "weekly": {"beta": {"value": 0.61, "unavailable_reason": None}},
+                "unavailable_reason": None,
+            },
+        }}),
+        "ticker_price_target": ok({"source": "yfinance", "data": [{
+            "targetConsensus": 168.17241, "numberOfAnalystOpinions": 29,
+        }]}),
+        "ticker_holders": ok({"source": "sec_bulk", "data": {
+            "aggregate": {"institutional_ownership_pct": 97.773004},
+        }}),
+    }
+
+
+def concept(sheet, name):
+    for rubric in sheet["rubrics"].values():
+        if name in rubric:
+            return rubric[name]
+    raise KeyError(name)
+
+
+def test_the_sheet_has_six_rubrics_and_the_26_concepts_of_the_protocol():
+    sheet = compose("EOG", eog())
+    assert list(sheet["rubrics"]) == list(RUBRICS)
+    assert sum(len(r) for r in sheet["rubrics"].values()) == 26
+    assert sheet["coverage"] == {"concepts": 26, "served": 24, "null": 2}
+
+
+def test_eog_values_are_the_frozen_phase0_values_with_their_paths():
+    """Rejoue le gel : même valeur, même outil, même chemin, concept par concept."""
+    sheet = compose("EOG", eog())
+    gel = GEL["EOG"]["concepts"]
+    renamed = {"volatility": "volatility_1y"}
+    for rubric in sheet["rubrics"].values():
+        for name, entry in rubric.items():
+            frozen = gel[renamed.get(name, name)]
+            assert entry["value"] == frozen["value"], name
+            assert entry["tool"] == frozen["tool"], name
+            if frozen["value"] is not None:
+                assert entry["path"] == frozen["path"], name
+
+
+def test_price_and_market_cap_come_from_the_quote_never_from_the_profile():
+    sheet = compose("EOG", eog())
+    price = concept(sheet, "price")
+    assert price["value"] == 155.47  # le profil FMP sert 158,32 (+1,83 %)
+    assert price["tool"] == "ticker_quote"
+    assert price["priced_at"] == "2026-11-16T21:00:00Z"
+    assert concept(sheet, "market_cap")["value"] == 80608739328
+
+
+def test_beta_comes_from_risk_metrics_with_its_index_never_from_ratios():
+    beta = concept(compose("EOG", eog()), "beta")
+    assert beta["value"] == 0.5270692029392497  # ratios et profil : 0,269
+    assert (beta["benchmark"], beta["frequency"]) == ("^GSPC", "daily")
+
+
+def test_beta_switches_to_weekly_when_closes_are_not_synchronous():
+    relayed = eog()
+    relayed["ticker_risk_metrics"]["body"]["data"]["benchmark"] = {
+        "symbol": "^FTSE", "close_time_mismatch": True,
+    }
+    beta = concept(compose("RIO", relayed), "beta")
+    assert beta["value"] == 0.61
+    assert beta["frequency"] == "weekly"
+    assert beta["path"] == "data.regression.weekly.beta.value"
+
+
+def test_the_volatility_says_it_is_a_garch_not_a_realised_year():
+    vol = concept(compose("EOG", eog()), "volatility")
+    assert vol["nature"] == "garch_1_1_one_day_annualized"
+    assert vol["value"] == pytest.approx(32.32426668789421)
+
+
+def test_a_null_quality_score_relays_the_reason_of_the_tool():
+    sheet = compose("EOG", eog())
+    z = concept(sheet, "altman_z")
+    assert z["value"] is None
+    assert z["unavailable_reason"] == "missing_inputs"
+    assert z["missing_inputs"] == ["liabilities[2025]"]
+    assert z["variant"] == "z_double_prime"
+    piotroski = concept(sheet, "piotroski")
+    assert (piotroski["value"], piotroski["criteria_evaluated"]) == (3, 7)
+
+
+def test_zero_is_a_value_not_an_absence():
+    relayed = eog()
+    relayed["ticker_ratios"]["body"]["data"]["dividendYield"] = 0  # TTAN
+    dy = concept(compose("TTAN", relayed), "dividend_yield")
+    assert dy["value"] == 0
+    assert dy["unavailable_reason"] is None
+
+
+def test_nvo_ratios_withheld_by_the_currency_guard_say_why():
+    relayed = eog()
+    relayed["ticker_ratios"] = ok({"source": "yfinance", "data": {
+        "trailingPE": None, "forwardPE": None, "priceToBook": None,
+        "enterpriseToEbitda": None, "dividendYield": None, "beta": 0.368,
+        "currency_check": {
+            "withheld": ["trailingPE", "forwardPE", "priceToBook",
+                         "enterpriseToEbitda", "dividendYield"],
+            "reason": "quote_and_financial_currency_differ",
+        },
+    }})
+    sheet = compose("NVO", relayed)
+    for name in RUBRICS["valuation"]:
+        entry = concept(sheet, name)
+        assert entry["value"] is None
+        assert entry["unavailable_reason"] == "quote_and_financial_currency_differ"
+
+
+def test_a_failing_tool_only_drops_its_own_concepts_and_is_named():
+    relayed = eog()
+    relayed["ticker_volatility"] = {
+        "http_status": 404, "error": "out_of_coverage",
+        "detail": "482 séances exploitables, 1000 requises", "symbol": "TTAN",
+    }
+    sheet = compose("TTAN", relayed)
+    vol = concept(sheet, "volatility")
+    assert vol["value"] is None
+    assert vol["unavailable_reason"] == "tool_unavailable"
+    assert sheet["tools_unavailable"] == ["ticker_volatility"]
+    assert sheet["tools"]["ticker_volatility"]["error"] == "out_of_coverage"
+    assert sheet["tools"]["ticker_volatility"]["http_status"] == 404
+    assert concept(sheet, "beta")["value"] is not None
+    assert sheet["coverage"]["served"] == 23
+
+
+def test_an_empty_200_is_no_source_answered_never_a_value():
+    relayed = eog()
+    relayed["ticker_price_target"] = ok({"source": "none", "data": []})
+    sheet = compose("EOG", relayed)
+    target = concept(sheet, "target_mean")
+    assert target["value"] is None
+    assert target["unavailable_reason"] == "no_source_answered"
+    assert sheet["tools_unavailable"] == []
+
+
+def test_yfinance_profile_reads_info_keys_and_insiders_as_a_fraction():
+    relayed = eog()
+    relayed["ticker_profile"] = ok({"source": "yfinance", "data": {
+        "longName": "AIXTRON SE", "sector": "Technology", "country": "Germany",
+        "currency": "EUR", "fullExchangeName": "XETRA",
+        "heldPercentInsiders": 0.01598,
+    }})
+    sheet = compose("AIXA.DE", relayed)
+    assert concept(sheet, "name")["path"] == "data.longName"
+    assert concept(sheet, "exchange")["value"] == "XETRA"
+    insiders = concept(sheet, "insiders_pct")
+    assert (insiders["value"], insiders["unit"]) == (0.01598, "fraction")
+
+
+def test_fmp_profile_does_not_serve_insiders_and_says_so():
+    insiders = concept(compose("EOG", eog()), "insiders_pct")
+    assert insiders["value"] is None
+    assert insiders["unavailable_reason"] == "not_served_by_source"
+
+
+def test_fmp_annual_ratios_are_not_read_as_current_ratios():
+    relayed = eog()
+    relayed["ticker_ratios"] = ok({"source": "fmp", "data": [
+        {"priceToEarningsRatio": 11.0},
+    ]})
+    pe = concept(compose("EOG", relayed), "pe_trailing")
+    assert pe["value"] is None
+    assert pe["unavailable_reason"] == "source_shape_not_mapped"
+
+
+def test_institutions_above_100_percent_are_served_as_is():
+    relayed = eog()
+    relayed["ticker_holders"]["body"]["data"]["aggregate"][
+        "institutional_ownership_pct"] = 106.598
+    assert concept(compose("TTAN", relayed), "institutions_pct")["value"] == 106.598
+
+
+def test_the_sheet_weighs_what_phase0_measured():
+    """C2 : la sélection pesait 2 424 à 2 470 octets ; plafond 10 240."""
+    size = len(json.dumps(compose("EOG", eog()), ensure_ascii=False,
+                          separators=(",", ":")).encode())
+    assert size <= 10_240
+
+
+# --- La route -----------------------------------------------------------------
+
+
+@pytest.fixture
+def client(monkeypatch):
+    from app.main import app
+    from app.routes import ticker as ticker_routes
+
+    calls: list[tuple[str, dict | None]] = []
+    by_route = {route: eog()[tool] for tool, (route, _) in tear_sheet.TOOLS.items()}
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        calls.append((path, params))
+        return by_route[path.rsplit("/", 1)[1]]
+
+    monkeypatch.setattr(ticker_routes, "relay_get", fake_relay)
+    with TestClient(app) as c:
+        c.calls = calls
+        c.by_route = by_route
+        yield c
+
+
+def test_the_route_reads_the_eight_routes_once_each(client):
+    r = client.get("/api/v1/ticker/eog/tear-sheet")
+    assert r.status_code == 200
+    body = r.json()
+    assert (body["source"], body["family"], body["symbol"]) == (
+        "composition", "tear_sheet", "EOG")
+    assert sorted(p for p, _ in client.calls) == sorted(
+        f"/api/v1/ticker/EOG/{route}" for route, _ in tear_sheet.TOOLS.values())
+    assert ("/api/v1/ticker/EOG/quality", {"years": 1}) in client.calls
+    assert body["data"]["coverage"]["served"] == 24
+
+
+def test_the_route_is_a_404_when_the_profile_does_not_know_the_symbol(client):
+    client.by_route["profile"] = {"http_status": 404, "detail": "Ticker ZZZZ introuvable"}
+    assert client.get("/api/v1/ticker/ZZZZ/tear-sheet").status_code == 404
+
+
+def test_a_profile_out_of_coverage_is_not_a_missing_symbol(client):
+    client.by_route["profile"] = {"http_status": 503, "error": "x", "detail": "y"}
+    r = client.get("/api/v1/ticker/EOG/tear-sheet")
+    assert r.status_code == 200
+    assert r.json()["data"]["tools_unavailable"] == ["ticker_profile"]

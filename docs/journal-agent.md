@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 05:45 UTC — pilote local (Opus) : R31-1, la fiche synthèse servie
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:29 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#330` fusionnée).
+- **Choix** : dernière livrée = R31-0 (back), aucune ligne `F…` `PRÊT` → R31-1, première ligne back `PRÊT`.
+- **Livré** (`#331`) : `GET /tear-sheet` et `ticker_tear_sheet` (99 outils) rappellent les huit ROUTES dans le processus et en choisissent 26 champs, sans recalcul ; raison relayée par concept, trois règles de R31-0.
+- **Mesuré** (protocole poussé avant, `04e7032`) : 7,47 s au pire à froid, 0,45 à 0,82 s ensuite (critère 10 s) ; sans SEC, `/quality` tombe seul. 5,3 à 5,8 Ko par fiche.
+- **Trouvé** : `insiders_pct` est servi en fraction ; le gel de R31-0 l'avait recopié ×100.
+- **Suivant** : vérifier `ticker_tear_sheet("AIXA.DE")` après déploiement ; R31-2 (front) ou une ligne `F…` `PRÊT`.
+
 ## 2026-11-17 05:21 UTC — pilote local (Opus) : R31-0, la fiche synthèse d'une page
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:13 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#329` fusionnée).

@@ -124,6 +124,39 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/quote")
 
     @server.tool()
+    async def ticker_tear_sheet(symbol: str) -> dict[str, Any]:
+        """Fiche synthèse d'une page : 26 chiffres en six rubriques (identité,
+        cours, valorisation, qualité, risque, consensus et actionnaires).
+
+        AUCUN RECALCUL : chaque chiffre est relu dans la réponse d'un des huit
+        outils `ticker_profile`, `ticker_quote`, `ticker_ratios`,
+        `ticker_quality(years=1)`, `ticker_volatility`, `ticker_risk_metrics`,
+        `ticker_price_target`, `ticker_holders`, et porte `tool`, `source` et
+        `path` pour y retourner. ~2,4 Ko par titre, contre 10 à 26 Ko pour
+        `ticker_risk_metrics` seul.
+
+        Trois règles mesurées : cours et capitalisation sur `ticker_quote`
+        seul (`priced_at` à côté) ; bêta de `ticker_risk_metrics` seul, avec
+        `benchmark` et `frequency` (hebdomadaire quand titre et indice ne
+        clôturent pas dans le même fuseau) ; `volatility` est un GARCH(1,1) à
+        un jour annualisé (`nature`), PAS une volatilité réalisée sur un an.
+
+        LIRE `unavailable_reason` AVANT `value` : `null` n'est jamais zéro. La
+        raison est celle de l'outil d'origine, relayée (`quote_and_financial_
+        currency_differ` sur NVO, `non_positive_ebitda`...), ou celle de la
+        fiche : `tool_unavailable` (l'outil a échoué, statut dans `tools` et
+        nom dans `tools_unavailable`), `no_source_answered`,
+        `not_served_by_source`, `source_shape_not_mapped`. Un outil muet ne
+        fait tomber que ses concepts. Unités telles que servies : `unit` les
+        dit là où elles ne vont pas de soi (`insiders_pct` en fraction,
+        `institutions_pct` en pourcentage, jamais borné à 100).
+
+        Pas de note globale, pas de jugement, pas d'avis d'achat. Symbole
+        introuvable -> 404.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/tear-sheet")
+
+    @server.tool()
     async def ticker_ratios(symbol: str) -> dict[str, Any]:
         """Ratios de valorisation et de rentabilité (PER, P/B, ROE, marges).
 

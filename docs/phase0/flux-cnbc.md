@@ -117,4 +117,44 @@ présents dans plusieurs rubriques (par `guid`) ; présence et longueur de
 
 ## 5. Résultats
 
-*À remplir après la lecture `--fetch`.*
+Lu le **2026-11-17 à 02:42 UTC** depuis le poste (`--fetch`, sortie 0, huit
+appels en 200). Gel : `docs/phase0/flux-cnbc-brut.json` (147 Ko, corps XML
+bruts) ; mesures : `docs/phase0/flux-cnbc.json`, rejouables sans réseau par
+`.venv/Scripts/python -m scripts.measure_flux_cnbc`.
+
+| | résultat | |
+|---|---|---|
+| C1 | les quatre canaux conformes (« US Top News and Analysis », « Economy », « Earnings », « Market Insider »), 30 items chacun, `title`/`link`/`guid`/`pubDate` partout | **passe** |
+| C2 | 120 dates sur 120 lisibles, toutes avec fuseau | **passe** |
+| C3 | âge de l'item le plus récent : Top News **0,9 h**, Economy **2,0 h**, Earnings **82,3 h**, Market Insider **249,1 h** (10 jours) — 2 rubriques sur 4 | **échoue** |
+| C4 | mêmes `guid` sous les deux adresses pour Economy et Earnings ; **Market Insider : 3 items sous `www.cnbc.com/id/…` contre 30** ; Top News diffère (le fil bouge entre deux lectures) | relevé |
+| C5 | 120 items servables, **35 808 o** compacts | **passe** |
+| C6 | médiane **0,152 s** | **passe** |
+| C7 | **non** — voir ci-dessous | **échoue** |
+
+Relevé sans critère : `ttl` déclaré **60 min** partout ; amplitude 13,6 h (Top
+News), 441,9 h (Economy), 215,5 h (Earnings), 340,6 h (Market Insider) ;
+`metadata:type` : 118 `cnbcnewsstory`, 2 `live_story` ; **aucun item
+`sponsored`** ; 1 `guid` dans deux rubriques ; `description` présente sur 119
+items, médiane 64 à 126 caractères.
+
+### C7 : les conditions publiées interdisent l'usage
+
+Transcription et empreintes : `docs/sources/cnbc-rss-conditions-2026-11-17.md`.
+La page RSS ne porte **aucune** condition — la note de la feuille, « RSS publié
+pour la syndication », n'y est écrite nulle part. Elle renvoie aux conditions
+de CNBC, qui incorporent celles de Versant (sa maison mère). La licence y est
+personnelle et non commerciale, mais bornée à l'usage « as part of the
+authorized Versant Services », et les « Prohibited Actions » interdisent
+d'**incorporer le contenu dans une autre application** (« No Repurposing of
+Content ») et de l'**agréger par un outil de collecte** (« No Data
+Extraction »), « whether for profit or for no profit ».
+
+### Décision (appliquée telle qu'écrite au §4)
+
+**C7 « non » → R28 close sans code.** Pas de R28-1, pas de R28-2. La feuille
+de l'Arborescence passe **écartée**, pas livrée. Les autres critères auraient
+permis la route (C3 aurait seulement exigé l'âge de chaque item et aucun « du
+jour ») : c'est le texte, pas la technique, qui ferme la ligne. Elle se
+rouvre si CNBC ou Versant publie une autorisation des flux, ou sur décision
+de Daoudi.

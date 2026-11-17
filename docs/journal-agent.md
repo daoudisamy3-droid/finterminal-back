@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 11:20 UTC — pilote local (Opus) : R36-1, DDM et residual income — la route et l'outil
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:46 ; `#339` attend toujours l'adresse (pas de relance) ; `#340` fermée en doublon : `#341` en portait déjà les trois commits.
+- **Choix** : dernière livrée = R36-0 (back), aucune ligne `F…` `PRÊT` → R36-1, première ligne back `PRÊT`.
+- **Livré** (`#342`) : `GET /equity-valuation` et `ticker_equity_valuation` (101 outils) ; Gordon inversé d'abord, grille 1-2-3 %, deux étapes, residual income signé ; le MEDAF est servi sur un bilan non classé (JPM).
+- **Vérifié** : le module rejoue le gel de la Phase 0 au millième sur les 13 titres ; 6 344 octets au plus ; quatorze compteurs d'outils dans onze fichiers.
+- **Trouvé** : comparé au dernier versement annualisé (ce que Yahoo sert), le rendement colle à ≤ 0,2 % sur cinq titres ; contre le TTM, 6525.T tombait pour une question de base.
+- **Suivant** : R36-2 (front) après le déploiement de `#342`, puis vérifier `ticker_equity_valuation("JPM")` au MCP ; R35-0 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 10:40 UTC — pilote local (Opus) : R36-0, DDM et residual income — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:27 ; `#339` a reçu le oui de Daoudi, la question de l'adresse lui a déjà été posée (pas de relance) ; `#340` ouverte, CI en cours.

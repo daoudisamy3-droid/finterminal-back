@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 15:50 UTC — pilote local (Opus) : R46-0, actualités hors US en repli — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:28 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R41-2 (front), aucune ligne `F…` `PRÊT` → back. **R42, R43, R45 bloqués** : leur texte est sur `www.sec.gov`, même cause que `#339`. **R44** déjà servi sur deux exercices ; au-delà, une source payante → arbitrage `#354` (A par défaut, 0 €). → R46, découpée R46-0 / R46-0b / R46-1 / R46-2.
+- **Mesuré** (`#355`, protocole poussé avant, `358f76b` ; des essais jetables l'ont précédé, écrits) : **3 cotations alimentées sur 10, seuil 6**. `yfinance .news` lève 11 fois sur 11, témoin US compris (adresse en 404) ; recherche par symbole hors US : 0 sur 10.
+- **Trouvé** : le `shortName` hors US est tronqué et complété (« AIXTRON SE␣…␣N ») — six recherches sur dix partent fausses ; ASML et Toyota étiquetés sous leur symbole américain.
+- **Suivant** : R46-0b (nom long, protocole neuf) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de `#339`.
+
 ## 2026-11-17 15:25 UTC — pilote local (Sonnet) : R41-2 clos côté back
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 15:17 (le premier push a été refusé : la branche `verrou-agent` existait, il faut son parent) ; `#339` attend toujours l'adresse que Daoudi doit désigner (pas de relance) ; aucune PR back ouverte.

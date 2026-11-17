@@ -84,4 +84,66 @@ Par cotation, dans cet ordre, session `curl_cffi` `impersonate="chrome124"`
 
 ## 5. Résultats
 
-*(rempli après la lecture)*
+Lecture faite le 2026-11-17 à 15:32 UTC, **après** le commit du protocole
+(`358f76b`). `python -m scripts.measure_actualites_hors_us` rejoue tout depuis
+`actualites-hors-us-brut.json` (78 Ko : titres, éditeurs, dates, étiquettes ;
+ni lien ni résumé) ; `tests/test_measure_actualites_hors_us.py` épingle les
+nombres ci-dessous.
+
+### 5.1 Verdict : critère non tenu, 3 cotations sur 10
+
+| cotation | nom envoyé (règle §2) | L2 | fenêtre | R_cote | R_nom | rattachés | par 30 j |
+|---|---|---:|---:|---:|---:|---:|---:|
+| AIXA.DE | `aixtron se n` | 0 | — | 0 | 0 | 0 | `null` |
+| 6525.T | `kokusai electric` | 6 | 51,9 j | 6 | 4 | 6 | 3,5 |
+| RIO.L | `rio tinto plc ord 10p` | 0 | — | 0 | 0 | 0 | `null` |
+| NOVO-B.CO | `novo nordisk b` | 0 | — | 0 | 0 | 0 | `null` |
+| ASML.AS | `asml` | 49 | 8,0 j | **0** | 20 | 20 | 74,6 |
+| SAP.DE | `sap se i` | 0 | — | 0 | 0 | 0 | `null` |
+| MC.PA | `lvmh` | 45 | 31,0 j | 45 | 10 | 45 | 43,5 |
+| NESN.SW | `nestle n` | 0 | — | 0 | 0 | 0 | `null` |
+| 7203.T | `toyota motor` | 50 | 12,0 j | **0** | 6 | 6 | 15,0 |
+| SHEL.L | `shell plc ord eur0.07` | 0 | — | 0 | 0 | 0 | `null` |
+| *EOG (témoin)* | `eog resources` | 50 | 14,1 j | 50 | 25 | 50 | 106,4 |
+
+**3 cotations alimentées sur 10, seuil 6 : R46 ne se code pas sur cette
+lecture.** C1 tenu (10 réponses 200), C3 tenu (439 o par article au plus,
+médiane 0,20 s), C4 tenu (l'inconnu rend 0 article en 200). Portefeuille :
+**AIXA.DE 0 article, 6525.T 3,5 par 30 jours** — sous le seuil tous les deux.
+
+### 5.2 Ce que le verdict cache : c'est le NOM qui tombe, pas la source
+
+- **La source nommée par la feuille est morte** : `yf.Ticker(s).news` lève sur
+  les onze lectures, **témoin US compris** (`RuntimeError` « Yahoo! Finance is
+  currently down » neuf fois, `IncompleteRead` deux fois). Rien à brancher sur
+  elle tant que yfinance n'a pas changé d'adresse.
+- **La recherche par symbole hors US rend 0 article sur 10.**
+- **Six recherches sur dix sont parties avec un nom faux.** Le `shortName` que
+  Yahoo sert pour une cotation hors US est un champ de longueur fixe, complété
+  d'espaces et coupé : « AIXTRON SE␣␣␣…␣N », « SAP SE␣␣␣…␣I », « NESTLE N »,
+  « RIO TINTO PLC ORD 10P », « SHELL PLC ORD EUR0.07 », « Novo Nordisk B A/S ».
+  La règle écrite au §2 ne le répare pas, et ces six cotations rendent 0
+  article. Avant le protocole, « Aixtron » seul en rendait 20. **Le verdict
+  porte donc sur la règle du nom, pas sur la recherche** : il n'est pas
+  retourné ici, il appelle une seconde mesure à protocole neuf (R46-0b).
+- **Un émetteur coté aussi aux États-Unis est étiqueté sous son symbole
+  américain** : 0 article sur 49 porte `ASML.AS` et 0 sur 50 porte `7203.T`
+  (Yahoo met `ASML` et `TM`). R_cote seule perd ces émetteurs ; R_nom les
+  rattrape (20 et 6). Les deux règles restent nécessaires.
+- **6525.T est rattaché par l'étiquette** (6 sur 6), et ses titres disent
+  « Kokusai Electric (TSE:6525) » ; mais six articles en 52 jours font 3,5 par
+  mois : une petite capitalisation japonaise reste peu couverte, même par
+  cette voie.
+- **Un article de marché cite le titre parmi d'autres** (« Asian Stock Markets
+  Rise… » porte `6525.T` dans ses étiquettes) : le rattachement dit
+  « l'article est étiqueté ou titré au nom de l'émetteur », jamais « il porte
+  sur lui » — la limite du lot 12 vaut ici aussi.
+
+### 5.3 Ce que la suite reçoit
+
+**R46-0b** — même panel, mêmes lectures L2, mêmes critères, une seule
+différence fixée d'avance : le nom envoyé est `longName` (et non
+`shortName`), réduit par la même règle. Protocole à
+pousser avant la lecture, comme ici. Si R46-0b passe C2, R46-1 branche la
+recherche par nom en repli de `/ticker/{s}/news` hors US, rattachement R_cote
+OU R_nom, `source` nommée ; sinon la feuille se clôt avec les deux mesures.

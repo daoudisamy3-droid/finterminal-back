@@ -1,0 +1,2870 @@
+{
+ "read_at": "2026-11-17T15:32:21Z",
+ "search_url": "https://query2.finance.yahoo.com/v1/finance/search",
+ "news_count": 50,
+ "panel": [
+  "AIXA.DE",
+  "6525.T",
+  "RIO.L",
+  "NOVO-B.CO",
+  "ASML.AS",
+  "SAP.DE",
+  "MC.PA",
+  "NESN.SW",
+  "7203.T",
+  "SHEL.L"
+ ],
+ "control": "EOG",
+ "reads": {
+  "AIXA.DE": {
+   "l0": {
+    "raised": "IncompleteRead",
+    "message": "Failed to perform, curl: (18) transfer closed with 665 bytes remaining to read. See https://curl.se/libcurl/c/libcurl-er"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "AIXTRON SE                    N",
+   "name_source": "shortName",
+   "name": "aixtron se n",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.188,
+    "count": 0,
+    "news": []
+   }
+  },
+  "6525.T": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "KOKUSAI ELECTRIC CORPORATION",
+   "name_source": "shortName",
+   "name": "kokusai electric",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.386,
+    "count": 6,
+    "news": [
+     {
+      "uuid": "81ded650-5152-36c4-9f5e-1e7cc8d993ef",
+      "providerPublishTime": 1794393436,
+      "publisher": "MT Newswires",
+      "title": "Asian Stock Markets Rise Amid CoreWeave Earnings-Trigged AI Optimism",
+      "type": "STORY",
+      "relatedTickers": [
+       "^N225",
+       "CL=F",
+       "6525.T",
+       "CRWV"
+      ]
+     },
+     {
+      "uuid": "fcbedc2c-ed07-3894-b633-c7f3a5ec3c4e",
+      "providerPublishTime": 1794334587,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric (TSE:6525) Stock Still Looks Rich Against Cash Flow Value",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "^N225",
+       "6525.TW"
+      ]
+     },
+     {
+      "uuid": "4b4d9dd4-e3a3-3e09-8c78-34bd1dc7224d",
+      "providerPublishTime": 1794307029,
+      "publisher": "MT Newswires",
+      "title": "Tech Rebound, Sinking Crude Boost Asian Stock Markets",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "^N225",
+       "5233.T",
+       "9984.T",
+       "6525.T"
+      ]
+     },
+     {
+      "uuid": "b49e0dca-417f-36d4-ab7a-aa9516f04aac",
+      "providerPublishTime": 1792400875,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric (TSE:6525) Stock Still Looks Expensive On Current Earnings",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "6525.TW"
+      ]
+     },
+     {
+      "uuid": "7db56d2b-52da-372b-9b12-daf7ff13f0f3",
+      "providerPublishTime": 1791673885,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric And 2 Top Grid Stocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "6525.TW",
+       "CENER.BR",
+       "6055"
+      ]
+     },
+     {
+      "uuid": "942c320c-5a75-3c10-8e84-375a67aa099f",
+      "providerPublishTime": 1790446209,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric Heads 3 Japanese Growth Stocks To Watch",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "6525.TW",
+       "6981",
+       "4062"
+      ]
+     }
+    ]
+   }
+  },
+  "RIO.L": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "RIO TINTO PLC ORD 10P",
+   "name_source": "shortName",
+   "name": "rio tinto plc ord 10p",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.199,
+    "count": 0,
+    "news": []
+   }
+  },
+  "NOVO-B.CO": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Novo Nordisk B A/S",
+   "name_source": "shortName",
+   "name": "novo nordisk b",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.171,
+    "count": 0,
+    "news": []
+   }
+  },
+  "ASML.AS": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "ASML HOLDING",
+   "name_source": "shortName",
+   "name": "asml",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.203,
+    "count": 49,
+    "news": [
+     {
+      "uuid": "461ed438-5f59-3bad-bf31-8d2d1770f248",
+      "providerPublishTime": 1794926911,
+      "publisher": "Insider Monkey",
+      "title": "5 Best Blue Chip Stocks to Buy and Hold for 3 Years",
+      "type": "STORY",
+      "relatedTickers": [
+       "UBS",
+       "ASML",
+       "SKHY",
+       "MU",
+       "ORCL",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "26803e02-07df-3596-9243-85f832e6c40b",
+      "providerPublishTime": 1794921900,
+      "publisher": "Zacks",
+      "title": "ASML vs. Lam Research: Which Chipmaking Stock is the Better Buy Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "LRCX",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "c723ddb4-1621-3ad2-8153-9dafb4bf6c73",
+      "providerPublishTime": 1794916389,
+      "publisher": "Investing.com",
+      "title": "European chip stocks fall after new U.S. curbs on AI chip access",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "BESI.AS",
+       "ATS.VI",
+       "WAF.DE",
+       "IFX.DE",
+       "AMS.SW",
+       "ASM.AS",
+       "STM",
+       "SOI.PA",
+       "ASML",
+       "ATSV"
+      ]
+     },
+     {
+      "uuid": "510d54cb-4fc5-3d30-a401-632227fb4c93",
+      "providerPublishTime": 1794911343,
+      "publisher": "Reuters",
+      "title": "European stocks slip as AI jitters pressure tech, Deutsche Bank slides",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GDAXI",
+       "ASML",
+       "IFX.DE",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "cbb2a952-eef0-3fd7-a50a-1c549ce39870",
+      "providerPublishTime": 1794904740,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Lower Amid Market-Wide Falls",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "^GDAXI",
+       "^IBEX",
+       "ASML",
+       "^FCHI"
+      ]
+     },
+     {
+      "uuid": "a7cec90b-b545-3dc9-a81d-7b5159e8066d",
+      "providerPublishTime": 1794870062,
+      "publisher": "Motley Fool",
+      "title": "4 Chip Stocks Down as Much as 36% From Their Highs to Buy and Hold for the Next Decade",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMD",
+       "MU",
+       "TSM",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "239474d9-3eb3-3337-bbf4-1164bce71e68",
+      "providerPublishTime": 1794851127,
+      "publisher": "24/7 Wall St.",
+      "title": "ASML Plunged 17% Lower Over 3 Months: This Wall Street Desk Expects 88% Gains Over the Next 12",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "LRCX",
+       "AMAT",
+       "ASML",
+       "KLAC",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "4185df3c-ed6e-38a8-8812-49ec156aeb0b",
+      "providerPublishTime": 1794850103,
+      "publisher": "Reuters",
+      "title": "European stocks ease as tech and miners drag",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "ENR.DE",
+       "TPRO.MI",
+       "AIXA.DE",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "ab050dd2-b6ed-38a5-a667-f3c61ffab3ea",
+      "providerPublishTime": 1794835804,
+      "publisher": "Zacks",
+      "title": "Is It Worth Investing in ASML (ASML) Based on Wall Street's Bullish Views?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "3c37447a-e0b0-3ab1-8e1a-7762a08f5c1e",
+      "providerPublishTime": 1794834000,
+      "publisher": "GlobeNewswire",
+      "title": "ASML reports transactions under its current share buyback program",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "31d21f49-e267-3926-988b-b189f0555312",
+      "providerPublishTime": 1794821522,
+      "publisher": "Motley Fool",
+      "title": "Prediction: Berkshire Hathaway Could Use Its $377.4 Billion of Cash to Buy This Monopoly Artificial Intelligence (AI) Stock Next",
+      "type": "STORY",
+      "relatedTickers": [
+       "BRK-B",
+       "NVDA",
+       "ASML",
+       "GOOGN"
+      ]
+     },
+     {
+      "uuid": "c06dc784-7b0a-389a-9f64-2d38338c55d7",
+      "providerPublishTime": 1794817620,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Mixed at Start of Crucial Week",
+      "type": "STORY",
+      "relatedTickers": [
+       "SIE.DE",
+       "6857.T",
+       "IFX.DE",
+       "^STOXX",
+       "^GDAXI",
+       "^IBEX",
+       "^N225",
+       "NVDA",
+       "ANTH.PVT",
+       "^FCHI",
+       "ASML",
+       "5802.T"
+      ]
+     },
+     {
+      "uuid": "42c6e460-df4b-3814-9feb-5417ae22c6e0",
+      "providerPublishTime": 1794694442,
+      "publisher": "Motley Fool",
+      "title": "ASML vs. NVIDIA: Which Technology Stock Is a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "c8bf95a9-6bcc-3a8a-ab8f-bd3e3714cc73",
+      "providerPublishTime": 1794676921,
+      "publisher": "Motley Fool",
+      "title": "Arm vs. ASML: Which Technology Stock Is a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "AAPL",
+       "QCOM",
+       "ARM"
+      ]
+     },
+     {
+      "uuid": "081875d4-2f2f-36aa-b760-c81bdab82f57",
+      "providerPublishTime": 1794657060,
+      "publisher": "Motley Fool",
+      "title": "Prediction: ASML Will Join the $800 Billion Club in 2029",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "e0ed552e-4347-3696-9e0d-9404af853ae2",
+      "providerPublishTime": 1794648395,
+      "publisher": "TIKR",
+      "title": "ASML Soars 10% in a Week as Chip Stocks Bounce and Musk’s Terafab Eyes a Million Wafers",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "AMAT",
+       "TSM",
+       "^NDX"
+      ]
+     },
+     {
+      "uuid": "230e765b-130d-3120-908e-916ae7b521c8",
+      "providerPublishTime": 1794608500,
+      "publisher": "Simply Wall St.",
+      "title": "ASML Holding (ENXTAM:ASML) Faces Sector Selling, Is The 25% Undervaluation Case Still Intact?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "18ef4035-07f5-392a-ae36-dc57aa774274",
+      "providerPublishTime": 1794608017,
+      "publisher": "Exec Edge",
+      "title": "Xanadu Breakthroughs & Partnerships Advance Roadmap – Quarterly Update Report",
+      "type": "STORY",
+      "relatedTickers": [
+       "XNDU",
+       "GFS",
+       "AMD",
+       "ASML",
+       "QUBT",
+       "QBTS",
+       "IONQ",
+       "XNDU",
+       "RGTI"
+      ]
+     },
+     {
+      "uuid": "48ad1294-079c-405a-ab92-d2b35a979ce5",
+      "providerPublishTime": 1794603854,
+      "publisher": "Yahoo Finance",
+      "title": "Nvidia stock slips as investors digest CEO exit, broader chip sell-off accelerates",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA",
+       "AMD",
+       "TSM",
+       "AVGO",
+       "SNDK",
+       "INTC"
+      ]
+     },
+     {
+      "uuid": "ebdd36d2-d681-3cd8-a10b-34ddc0395d9d",
+      "providerPublishTime": 1794584935,
+      "publisher": "TIKR",
+      "title": "Applied Materials Is 47% Off Its High. Summit Insights Downgraded It, and It’s Not About Demand",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMAT",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "b8816f84-9d99-3431-ab51-1d05c8e0d4c6",
+      "providerPublishTime": 1794580798,
+      "publisher": "Insider Monkey",
+      "title": "5 High P/E Stocks Under the 200-Day SMA",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "AVGO",
+       "UBER",
+       "ASML",
+       "INTC",
+       "AMAT"
+      ]
+     },
+     {
+      "uuid": "4ea9be8a-05c9-3aef-8a08-1377c69a1b70",
+      "providerPublishTime": 1794577557,
+      "publisher": "24/7 Wall St.",
+      "title": "Taiwan Semiconductor Just Became Even More of an AI Anchor On Nvidia’s -25% Plummet",
+      "type": "STORY",
+      "relatedTickers": [
+       "TSM",
+       "NVDA",
+       "ASML",
+       "ASML",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "67b7d314-d2a1-3bee-97d9-959dde269b1d",
+      "providerPublishTime": 1794577160,
+      "publisher": "Insider Monkey",
+      "title": "XNDU Stock Fell From $42 to $2.80. GlobalFoundries and ASML May Explain the Bounce Case",
+      "type": "STORY",
+      "relatedTickers": [
+       "GFS",
+       "XNDU",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "095609e5-8da7-3735-9640-21dcf7acc8e0",
+      "providerPublishTime": 1794570932,
+      "publisher": "GuruFocus.com",
+      "title": "ASML Stocks Fall as NVIDIA Shake-Up Spills Into Chip Equipment",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA",
+       "TSM",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "fe02d4ca-cacd-37dc-9049-44241effc33c",
+      "providerPublishTime": 1794570071,
+      "publisher": "GuruFocus.com",
+      "title": "Michael Burry Sends Stark Warning on Chip Stocks After Huang's exit",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "TSM",
+       "CRWV",
+       "^NDX",
+       "SMH",
+       "NBIS",
+       "ASML",
+       "AVGO",
+       "AMD"
+      ]
+     },
+     {
+      "uuid": "7fa80e63-e9a6-3537-a14c-fec8b90c132e",
+      "providerPublishTime": 1794567748,
+      "publisher": "GuruFocus.com",
+      "title": "ETFs Are Net Sellers of ASML (ASML) on Nov. 11",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "QQQ",
+       "TQQQ",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "2c613b68-9f7b-3117-8733-bdb4dd3306db",
+      "providerPublishTime": 1794522801,
+      "publisher": "Insider Monkey",
+      "title": "5 Unrivaled Stocks to Buy for the Next Decade",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "^IXIC",
+       "GOOG",
+       "AVGO",
+       "ASML",
+       "NVDA",
+       "MU"
+      ]
+     },
+     {
+      "uuid": "118d746d-6c23-3c2d-a483-47ec56a8bc6a",
+      "providerPublishTime": 1794517863,
+      "publisher": "The Wall Street Journal",
+      "title": "Chip Stocks Finish Lower as Industry Digests Jensen Huang Exit",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "^SOX",
+       "AMD",
+       "AMAT",
+       "AVGO",
+       "SOX",
+       "LSCC",
+       "ASML",
+       "MRVL"
+      ]
+     },
+     {
+      "uuid": "071c455c-9f3d-376f-a687-99d8d05a939a",
+      "providerPublishTime": 1794499313,
+      "publisher": "TIKR",
+      "title": "Applied Materials Sits 47% Below Its High. Here’s What the November 12 Report Has to Prove",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMAT",
+       "LRCX",
+       "ASML",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "ef771c51-ea1d-31bb-bf3d-e3b3f944a4f5",
+      "providerPublishTime": 1794492420,
+      "publisher": "Zacks",
+      "title": "Silicon Motion Vs. Qualcomm: Which Chipmaker Has More Potential?",
+      "type": "STORY",
+      "relatedTickers": [
+       "QCOM",
+       "SIMO",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "f9f7a14c-72df-3a58-9357-5917f8ec41a4",
+      "providerPublishTime": 1794491460,
+      "publisher": "Motley Fool",
+      "title": "Wall Street's Next Blockbuster Stock Split Could Come From This Chip Equipment Giant",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "005d1194-6354-38aa-bdfa-6c1d90216fe1",
+      "providerPublishTime": 1794488970,
+      "publisher": "Simply Wall St.",
+      "title": "Our Pick Of The Best AI Chip Stocks In November 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMAT",
+       "ASML",
+       "KLAC"
+      ]
+     },
+     {
+      "uuid": "12018198-831e-391e-bebe-25ef3290ec55",
+      "providerPublishTime": 1794481520,
+      "publisher": "GuruFocus.com",
+      "title": "iShares PHLX SOX Semiconductor (SOXX) Adds ASML and Analog Devices on Tuesday",
+      "type": "STORY",
+      "relatedTickers": [
+       "SOXX",
+       "ASML",
+       "ADI",
+       "AMD",
+       "TSM",
+       "MCHP"
+      ]
+     },
+     {
+      "uuid": "8716efc7-4b26-3bec-990b-88b30ddc971d",
+      "providerPublishTime": 1794481202,
+      "publisher": "The Wall Street Journal",
+      "title": "Nvidia Turmoil Hurts AI Stocks Worldwide",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "9984.T",
+       "ASML",
+       "BABA",
+       "SKHY",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "b7ced990-b348-317f-9e01-9eb544f1bd75",
+      "providerPublishTime": 1794478526,
+      "publisher": "Barrons.com",
+      "title": "Stoxx 600 at Record high as Europe Benefits from Anti-AI Trade",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "NVDA",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "4a640300-9952-3c3e-9a24-8cedc27ffe63",
+      "providerPublishTime": 1794471780,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Higher as Investors Rotate Away From AI",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "^GDAXI",
+       "^FCHI",
+       "MC.PA",
+       "SIE.DE",
+       "BRBY.L",
+       "^IBEX",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "210df817-2bb0-34b2-a302-5dfea9f886eb",
+      "providerPublishTime": 1794465511,
+      "publisher": "Investing.com",
+      "title": "U.S., Europe chip stocks dip as Nvidia board reportedly weighs ousting Huang",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "SKHY",
+       "INTC",
+       "LRCX",
+       "AVGO",
+       "MU",
+       "MRVL",
+       "AMD",
+       "ASML",
+       "SOI.PA",
+       "IFX.DE"
+      ]
+     },
+     {
+      "uuid": "8d2ac5ef-35d3-3554-b070-bb448c992e83",
+      "providerPublishTime": 1794434100,
+      "publisher": "The Wall Street Journal",
+      "title": "Tech, Media & Telecom Roundup: Market Talk",
+      "type": "STORY",
+      "relatedTickers": [
+       "SOI.PA",
+       "IFX.DE",
+       "SKHY",
+       "005930.KS",
+       "CRWV",
+       "^NDX",
+       "ASML",
+       "ASM.AS",
+       "TSM",
+       "OPAI.PVT",
+       "STM",
+       "ANTH.PVT"
+      ]
+     },
+     {
+      "uuid": "8198fffd-3ebf-35a4-98e4-e1910d156e09",
+      "providerPublishTime": 1794430835,
+      "publisher": "Investing.com",
+      "title": "Semiconductor equipment stocks: fundamentals, fair value, and the top pick",
+      "type": "STORY",
+      "relatedTickers": [
+       "LRCX",
+       "AMAT",
+       "KLAC",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "5f50917f-5a1f-3974-9055-d72307a2f402",
+      "providerPublishTime": 1794389100,
+      "publisher": "The Wall Street Journal",
+      "title": "European Chip Stocks Climb After CoreWeave Results Fuel AI Optimism",
+      "type": "STORY",
+      "relatedTickers": [
+       "CRWV",
+       "SKHY",
+       "005930.KS",
+       "^NDX",
+       "ASML",
+       "ASM.AS",
+       "SOI.PA",
+       "HOC.L",
+       "IFX.DE",
+       "STM"
+      ]
+     },
+     {
+      "uuid": "69ffad6c-ec57-3295-9c54-716b6b3b9b84",
+      "providerPublishTime": 1794318334,
+      "publisher": "24/7 Wall St.",
+      "title": "Intel Can Catch Taiwan Semiconductor on Physics, Not Economics",
+      "type": "STORY",
+      "relatedTickers": [
+       "INTC",
+       "TSM",
+       "ASML",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "50169c04-30ca-3db1-a7e8-cb20f7f9f555",
+      "providerPublishTime": 1794308624,
+      "publisher": "GuruFocus.com",
+      "title": "ETFs Are Net Sellers of ASML (ASML) on Nov. 6",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "SOXX",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "b80afb44-089e-34c6-84ec-2bbefce2a694",
+      "providerPublishTime": 1794292080,
+      "publisher": "Zacks",
+      "title": "The Zacks Analyst Blog Highlights ASML, Alibaba, Intuitive Surgical, Paul Mueller and Presurance",
+      "type": "STORY",
+      "relatedTickers": [
+       "BABA",
+       "ISRG",
+       "ASML",
+       "PRHI",
+       "MUEL",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "71a33198-6e87-3a07-a11e-0017d83273df",
+      "providerPublishTime": 1794273672,
+      "publisher": "Simply Wall St.",
+      "title": "ASML (ENXTAM:ASML) Stock May Be Priced For Perfection After 125% Run",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "0fbe77f0-9244-4c91-8afd-6bc74bc3d2d4",
+      "providerPublishTime": 1794258208,
+      "publisher": "Yahoo Finance",
+      "title": "Nvidia stock sinks 4% as chipmaker investigates CEO Jensen Huang's relationship with alleged Chinese spy",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "ASML",
+       "TSM",
+       "MU",
+       "SNDK",
+       "GOOGL",
+       "AMD"
+      ]
+     },
+     {
+      "uuid": "783da84d-cbf1-320a-8a58-25d0d236ffdc",
+      "providerPublishTime": 1794256380,
+      "publisher": "Zacks",
+      "title": "Top Research Reports for ASML, Alibaba & Intuitive Surgical",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "BABA",
+       "ISRG",
+       "MUEL",
+       "PRHI",
+       "ASML",
+       "CTAS",
+       "CNQ",
+       "ANET"
+      ]
+     },
+     {
+      "uuid": "89916071-c89d-39c3-886e-6b2918754370",
+      "providerPublishTime": 1794252603,
+      "publisher": "Motley Fool",
+      "title": "Why ASML Bounced Back Today",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "3226658a-f840-3991-9d71-d7a4c26502e2",
+      "providerPublishTime": 1794235440,
+      "publisher": "Zacks",
+      "title": "ASML Raises 2026 Guidance as AI Demand Accelerates Capacity Expansion",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML",
+       "INTC",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "c334b633-ffcd-310a-8cec-2c75446a54a8",
+      "providerPublishTime": 1794234780,
+      "publisher": "Zacks",
+      "title": "ASML Falls 20% in the Past Month as AI Growth Meets Execution Risk",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML",
+       "INTC",
+       "TSM"
+      ]
+     }
+    ]
+   }
+  },
+  "SAP.DE": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "SAP SE                        I",
+   "name_source": "shortName",
+   "name": "sap se i",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.232,
+    "count": 0,
+    "news": []
+   }
+  },
+  "MC.PA": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "LVMH",
+   "name_source": "shortName",
+   "name": "lvmh",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.547,
+    "count": 45,
+    "news": [
+     {
+      "uuid": "e3e5495e-7a4a-35d8-8781-033a9d71ae0b",
+      "providerPublishTime": 1794916800,
+      "publisher": "Business Wire",
+      "title": "Signet Jewelers Appoints Retail Leader Winnie Park to Its Board of Directors",
+      "type": "STORY",
+      "relatedTickers": [
+       "SIG",
+       "FIVE",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "dd7f46ce-d5ce-35be-be99-d8c064cd8a1f",
+      "providerPublishTime": 1794838680,
+      "publisher": "The Wall Street Journal",
+      "title": "Verizon Trades Network Claims for Pop-Culture Buzz",
+      "type": "STORY",
+      "relatedTickers": [
+       "VZ",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "861338ee-2596-3922-ad42-ecf8f116d9b4",
+      "providerPublishTime": 1794738600,
+      "publisher": "The Wall Street Journal",
+      "title": "Gucci Is Cutting Prices. Louis Vuitton Is Reluctant to Follow the Trend.",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "cb50dec6-6508-35f7-ac04-191a498c7cd0",
+      "providerPublishTime": 1794719540,
+      "publisher": "Simply Wall St.",
+      "title": "23% Undervalued? LVMH Moët Hennessy Louis Vuitton Société Européenne (ENXTPA:MC) As Tequila Expansion Continues",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "67b5b1e1-d577-387b-883a-d0965ba4bd10",
+      "providerPublishTime": 1794716241,
+      "publisher": "Simply Wall St.",
+      "title": "LVMH (ENXTPA:MC) Stock Could Be 11% Undervalued On Cash Flow Strength",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "38e5e029-8869-34cd-9d8a-c24c0aeb4c37",
+      "providerPublishTime": 1794596777,
+      "publisher": "Sourcing Journal",
+      "title": "Shuffle Board: Capri Names Justin Boxford CEO",
+      "type": "STORY",
+      "relatedTickers": [
+       "EL",
+       "MC.PA",
+       "CPRI",
+       "LEVI",
+       "UL",
+       "OR.PA"
+      ]
+     },
+     {
+      "uuid": "7c68b94e-be0f-3669-9ca2-60d43b947cd0",
+      "providerPublishTime": 1794578797,
+      "publisher": "Just Drinks",
+      "title": "“Premiumisation is happening and will continue” – Volcan de mi Tierra talks Tequila craft opportunity",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "b94481e5-907e-3f77-b56e-c758105536dc",
+      "providerPublishTime": 1794573848,
+      "publisher": "The Wall Street Journal",
+      "title": "Cartier Owner’s Stock Slides on Slowing Demand for Jewelry",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "KER.PA",
+       "CFR.SW"
+      ]
+     },
+     {
+      "uuid": "b9aa43ad-51d9-31d6-846f-2894a12f6517",
+      "providerPublishTime": 1794506220,
+      "publisher": "Barrons.com",
+      "title": "How to Play the Luxury Slump: Bet on the Ultra-Rich",
+      "type": "STORY",
+      "relatedTickers": [
+       "CFR.SW",
+       "MC.PA",
+       "LUXE",
+       "PPRUF",
+       "ZGN"
+      ]
+     },
+     {
+      "uuid": "36fe5e03-7793-3736-8042-a42710900f1b",
+      "providerPublishTime": 1794492120,
+      "publisher": "TMX Newsfile",
+      "title": "LANDMARK Presents 'Destination CENTRAL': A District-Wide Celebration Inviting Global Travellers to Explore the Dynamism, Luxury, and Soul of Central",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "H78-SI.SI"
+      ]
+     },
+     {
+      "uuid": "72f97c43-3bd2-348b-88c5-417648da9e0d",
+      "providerPublishTime": 1794485769,
+      "publisher": "Simply Wall St.",
+      "title": "Capri Holdings (CPRI) Names Justin Boxford CEO In 2027 Leadership Handover",
+      "type": "STORY",
+      "relatedTickers": [
+       "CPRI",
+       "EL",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "aafafb2f-b952-3773-8c89-4e8c5df134f8",
+      "providerPublishTime": 1794478842,
+      "publisher": "The Wall Street Journal",
+      "title": "Stocks to Watch: Nvidia, Broadcom, Micron",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "AVGO",
+       "MU",
+       "CRWV",
+       "ORCL",
+       "AMD",
+       "SNDK",
+       "BRBY.L",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "45ebaaa5-2bf7-3387-a480-76340da249f6",
+      "providerPublishTime": 1794474193,
+      "publisher": "Retail Insight Network",
+      "title": "Capri names Estée Lauder executive Justin Boxford as CEO",
+      "type": "STORY",
+      "relatedTickers": [
+       "CPRI",
+       "EL",
+       "UL",
+       "OR.PA",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "4a640300-9952-3c3e-9a24-8cedc27ffe63",
+      "providerPublishTime": 1794471780,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Higher as Investors Rotate Away From AI",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "^GDAXI",
+       "^FCHI",
+       "MC.PA",
+       "SIE.DE",
+       "BRBY.L",
+       "^IBEX",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "deb6bb18-5fd5-3821-b50f-92cd23514abc",
+      "providerPublishTime": 1794407400,
+      "publisher": "Sourcing Journal",
+      "title": "eBay Sees Archival Fashion Listings, Prices Climb",
+      "type": "STORY",
+      "relatedTickers": [
+       "EBAY",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "c8499086-7fab-3d2f-a778-57ba35477f25",
+      "providerPublishTime": 1794401184,
+      "publisher": "decrypt",
+      "title": "Kraken Parent Payward Brings 200 UK and EU Stocks Onchain as xStocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "KRAK.PVT",
+       "SHEL",
+       "MC.PA",
+       "AIR.PA"
+      ]
+     },
+     {
+      "uuid": "833da7a2-2542-38b5-9df4-453dd19db201",
+      "providerPublishTime": 1794398940,
+      "publisher": "PR Newswire",
+      "title": "5W Names Santos Goni Chief Financial Officer as It Approaches its 25th Anniversary and Emerges as the Leading Firm at Getting Clients Into the Chatbox",
+      "type": "STORY",
+      "relatedTickers": [
+       "WPP",
+       "WTW",
+       "KMB",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "9ec1a96f-80d5-3eef-a5ba-9ab844e69e95",
+      "providerPublishTime": 1794398220,
+      "publisher": "The Wall Street Journal",
+      "title": "Nasdaq-Backed Payward Launches Tokenized Versions of European Stocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "KRAK.PVT",
+       "MC.PA",
+       "^GDAXI"
+      ]
+     },
+     {
+      "uuid": "d6a541db-f498-3418-9aa9-1ddf94266ef4",
+      "providerPublishTime": 1794329160,
+      "publisher": "GlobeNewswire",
+      "title": "LVMH: Share transactions disclosure",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "CDI.PA"
+      ]
+     },
+     {
+      "uuid": "a7402d63-c4a9-3035-babd-7823503e478d",
+      "providerPublishTime": 1794213060,
+      "publisher": "The Wall Street Journal",
+      "title": "European Indexes Steady to Start Week",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "MC.PA",
+       "IAG.L",
+       "^FCHI",
+       "ASML",
+       "^GDAXI",
+       "CBK.DE",
+       "UCG.MI",
+       "GC=F",
+       "^IBEX"
+      ]
+     },
+     {
+      "uuid": "4fdca702-e478-3ea4-bdfb-dc2d378b4007",
+      "providerPublishTime": 1793976087,
+      "publisher": "Retail Insight Network",
+      "title": "Armani heirs favour IPO amid talks over initial 15% stake – report",
+      "type": "STORY",
+      "relatedTickers": [
+       "OR.PA",
+       "EL.PA",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "0bfc56c8-cd3b-38df-8c6c-9e780fbcdec2",
+      "providerPublishTime": 1793896860,
+      "publisher": "WWD",
+      "title": "LVMH Deepens China Engagement With ‘New Generations’ Pavilion at CIIE",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "d67d6c24-c325-3218-b9d2-2c39a4f74265",
+      "providerPublishTime": 1793724360,
+      "publisher": "GlobeNewswire",
+      "title": "LVMH: Share transactions disclosure",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "CDI.PA"
+      ]
+     },
+     {
+      "uuid": "76dca324-49e5-36b2-87d7-164948eb6e6d",
+      "providerPublishTime": 1793717700,
+      "publisher": "Barrons.com",
+      "title": "Ferrari Earnings Beat Can Help End Supercar Stock’s Skid",
+      "type": "STORY",
+      "relatedTickers": [
+       "RACE",
+       "KER.PA",
+       "MC.PA",
+       "RACE"
+      ]
+     },
+     {
+      "uuid": "d0ad3ef1-1bf5-335c-9e3d-130a279b5568",
+      "providerPublishTime": 1793656415,
+      "publisher": "WWD",
+      "title": "EXCLUSIVE: Bal Harbour Shops Completes Luxury Expansion at Long Last",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAAB-B.ST",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "a7ea7832-afed-34a3-8712-600808d25445",
+      "providerPublishTime": 1793377320,
+      "publisher": "Retail Dive",
+      "title": "Louis Vuitton exec to lead Bergdorf Goodman",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "99010f80-8da5-3db4-a1ba-a87bf1cb51e9",
+      "providerPublishTime": 1793283900,
+      "publisher": "WWD",
+      "title": "EXCLUSIVE: Bergdorf Goodman Names Lanessa Elrod President",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "7a9d7df0-433a-37d2-9b09-4034c300a08f",
+      "providerPublishTime": 1793119560,
+      "publisher": "GlobeNewswire",
+      "title": "LVMH: Share transactions disclosure",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "CDI.PA"
+      ]
+     },
+     {
+      "uuid": "c07a78b3-7ff4-32e5-9c54-5bfe9719cbed",
+      "providerPublishTime": 1793032454,
+      "publisher": "Insider Monkey",
+      "title": "What Drives Visa’s (V) Long-Term Compounding Potential?",
+      "type": "STORY",
+      "relatedTickers": [
+       "V",
+       "^GSPC",
+       "MA",
+       "CSU.TO",
+       "CPRT",
+       "FICO",
+       "CSGP",
+       "MSTR",
+       "BAM",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "a76ea987-567b-3f5b-a6c0-835d08e9e5ac",
+      "providerPublishTime": 1793031989,
+      "publisher": "Insider Monkey",
+      "title": "Mastercard (MA): Scaling Network Infrastructure for the Era of Agentic Commerce",
+      "type": "STORY",
+      "relatedTickers": [
+       "MA",
+       "^GSPC",
+       "V",
+       "MSTR",
+       "CSU.TO",
+       "BAM",
+       "MC.PA",
+       "CPRT",
+       "FICO",
+       "CSGP"
+      ]
+     },
+     {
+      "uuid": "f979fd5b-6e28-3590-9b4d-19afd3d9b1a6",
+      "providerPublishTime": 1793031711,
+      "publisher": "Insider Monkey",
+      "title": "Multiple Growth Engines Support Long-Term Compounding at KKR (KKR)",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "MA",
+       "MSTR",
+       "KKR",
+       "V",
+       "CSU.TO",
+       "BAM",
+       "MC.PA",
+       "CPRT",
+       "FICO",
+       "CSGP"
+      ]
+     },
+     {
+      "uuid": "ad68f027-7b8b-341b-8eee-3a173c681a20",
+      "providerPublishTime": 1793031505,
+      "publisher": "Insider Monkey",
+      "title": "Why Brookfield Corporation (BN) Continues to Gain Share in Private Markets?",
+      "type": "STORY",
+      "relatedTickers": [
+       "BN",
+       "^GSPC",
+       "MA",
+       "V",
+       "CSU.TO",
+       "MSTR",
+       "BAM",
+       "MC.PA",
+       "CPRT",
+       "FICO",
+       "CSGP"
+      ]
+     },
+     {
+      "uuid": "cd97b813-1189-3463-8007-7d305cb1fc7f",
+      "providerPublishTime": 1793031249,
+      "publisher": "Insider Monkey",
+      "title": "How Moody’s Corporation (MCO) Is Benefiting from the AI Infrastructure Boom?",
+      "type": "STORY",
+      "relatedTickers": [
+       "MCO",
+       "^GSPC",
+       "MA",
+       "MSTR",
+       "V",
+       "CSU.TO",
+       "BAM",
+       "MC.PA",
+       "CPRT",
+       "FICO",
+       "CSGP"
+      ]
+     },
+     {
+      "uuid": "252ca671-ce4c-305d-b62d-1f347d9c8253",
+      "providerPublishTime": 1792869720,
+      "publisher": "The Wall Street Journal",
+      "title": "Hundreds of Thousands Protest Across France as Clashes Erupt in Paris",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "NKE"
+      ]
+     },
+     {
+      "uuid": "2f62b531-e08a-36c1-830b-b3583eaf698a",
+      "providerPublishTime": 1792840360,
+      "publisher": "Simply Wall St.",
+      "title": "LVMH (ENXTPA:MC) Faces Fresh France Riot Risk To Tourism And Luxury Demand",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "167d2a11-4b0e-3bdd-b66e-538f09443a65",
+      "providerPublishTime": 1792833300,
+      "publisher": "Moneywise",
+      "title": "LVMH, Kering and Hermès shares fall as France riots damage 3,000 shops and bond yields surge to 2002 highs",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "RMS.PA",
+       "KER.PA",
+       "CDI.PA",
+       "MC",
+       "KER",
+       "RMS",
+       "CA",
+       "CS",
+       "SCR",
+       "G",
+       "UNI"
+      ]
+     },
+     {
+      "uuid": "48245a5a-52e0-3dae-a7a7-38620ac5a927",
+      "providerPublishTime": 1792798539,
+      "publisher": "Fortune",
+      "title": "Looters hit 3,000 French businesses. Within hours, the haul was trending on Vinted under the riot’s date",
+      "type": "STORY",
+      "relatedTickers": [
+       "RMS.PA",
+       "MC.PA",
+       "AMZN",
+       "EBAY",
+       "META"
+      ]
+     },
+     {
+      "uuid": "6a7504ce-e08a-3764-8fb8-94aecff1e850",
+      "providerPublishTime": 1792758180,
+      "publisher": "Barrons.com",
+      "title": "These French Companies Have Global Reach. The Stocks Are Bargains.",
+      "type": "STORY",
+      "relatedTickers": [
+       "SNY",
+       "MC.PA",
+       "MLN",
+       "BNP.PA",
+       "SNY",
+       "TTE"
+      ]
+     },
+     {
+      "uuid": "55290ce4-78ea-39b7-a9b4-96d31db88317",
+      "providerPublishTime": 1792753779,
+      "publisher": "Investing.com",
+      "title": "Berenberg turns cautious on Hermès as luxury growth advantage fades",
+      "type": "STORY",
+      "relatedTickers": [
+       "RMS.PA",
+       "MC.PA",
+       "HRMS"
+      ]
+     },
+     {
+      "uuid": "cef953a7-96b6-3809-955e-8a5ac355706e",
+      "providerPublishTime": 1792511100,
+      "publisher": "GlobeNewswire",
+      "title": "LVMH: Share transactions disclosure",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "CDI.PA"
+      ]
+     },
+     {
+      "uuid": "2f3aa001-1b49-3792-93e3-4f4357f9581d",
+      "providerPublishTime": 1792428147,
+      "publisher": "Sourcing Journal",
+      "title": "Looted Luxury Goods Surge on Vinted Following Widespread Riots in France",
+      "type": "STORY",
+      "relatedTickers": [
+       "BRBY.L",
+       "MC.PA"
+      ]
+     },
+     {
+      "uuid": "bf8f2a02-3988-3cec-b398-0ccef2e8417f",
+      "providerPublishTime": 1792424400,
+      "publisher": "MarketBeat",
+      "title": "Luxury's Middle Market Is Cracking—These 3 Stocks Could Win",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "RL",
+       "RMS.PA",
+       "SIG",
+       "TPR",
+       "LVMHF",
+       "PPRUF",
+       "HESAF"
+      ]
+     },
+     {
+      "uuid": "bfcbfb07-63f0-3c0f-8b5c-1d48bec454dd",
+      "providerPublishTime": 1792407600,
+      "publisher": "PR Newswire",
+      "title": "InstaMall Launches Same-Day Fashion Delivery Experience, Bringing 80+ Brands to Shoppers' Doors in Miami",
+      "type": "STORY",
+      "relatedTickers": [
+       "ATZ.TO",
+       "MC.PA",
+       "1913.HK"
+      ]
+     },
+     {
+      "uuid": "78131358-8756-3a8c-abdb-5fc46a33b034",
+      "providerPublishTime": 1792406563,
+      "publisher": "Euronews",
+      "title": "Can European luxury brands still count on China for growth?",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA",
+       "RMS.PA"
+      ]
+     },
+     {
+      "uuid": "c494c1a4-b8f9-361e-93aa-88e3a32cfb0f",
+      "providerPublishTime": 1792249788,
+      "publisher": "Simply Wall St.",
+      "title": "LVMH (ENXTPA:MC) Stock Fair Value Moves Lower As Analysts Turn More Cautious",
+      "type": "STORY",
+      "relatedTickers": [
+       "MC.PA"
+      ]
+     }
+    ]
+   }
+  },
+  "NESN.SW": {
+   "l0": {
+    "raised": "IncompleteRead",
+    "message": "Failed to perform, curl: (18) transfer closed with 665 bytes remaining to read. See https://curl.se/libcurl/c/libcurl-er"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "NESTLE N",
+   "name_source": "shortName",
+   "name": "nestle n",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.193,
+    "count": 0,
+    "news": []
+   }
+  },
+  "7203.T": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "TOYOTA MOTOR CORP",
+   "name_source": "shortName",
+   "name": "toyota motor",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.583,
+    "count": 50,
+    "news": [
+     {
+      "uuid": "b5b242d4-ee57-37c6-9414-1ab55ea70fcb",
+      "providerPublishTime": 1794922204,
+      "publisher": "Zacks",
+      "title": "Toyota Motor (TM) Is Considered a Good Investment by Brokers: Is That True?",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "9df4140a-dd2f-38b0-a899-61aad58504fd",
+      "providerPublishTime": 1794863760,
+      "publisher": "Business Wire",
+      "title": "Haig Partners Raises Multiples for Lexus, Mercedes-Benz, BMW and Toyota While Overall Blue Sky Values Fall 10.4%",
+      "type": "STORY",
+      "relatedTickers": [
+       "MBG.DE",
+       "BMW.DE",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "8c882647-3d55-3093-8c06-ded6a7f89de5",
+      "providerPublishTime": 1794841680,
+      "publisher": "GlobeNewswire",
+      "title": "2026 Embodied AI Robot Large Models and Vision-Language-Action (VLA) Research Report | World Models and OEM Investment Accelerate Commercialization and Mass Production",
+      "type": "STORY",
+      "relatedTickers": [
+       "9880.HK",
+       "688836.SS",
+       "BABA",
+       "NVDA",
+       "OPAI.PVT",
+       "MSFT",
+       "TSLA",
+       "TM",
+       "HMC",
+       "005380.KS",
+       "1810.HK",
+       "XPEV",
+       "601238.SS"
+      ]
+     },
+     {
+      "uuid": "996036ff-0b8b-3edd-b365-53697c0ee32a",
+      "providerPublishTime": 1794823325,
+      "publisher": "Just Auto",
+      "title": "Topre Corp to invest $140m to expand US parts production",
+      "type": "STORY",
+      "relatedTickers": [
+       "5975.T",
+       "TM",
+       "HMC",
+       "7201.T"
+      ]
+     },
+     {
+      "uuid": "28073b85-3326-354a-9f0d-6c2e1a5bad05",
+      "providerPublishTime": 1794820848,
+      "publisher": "MT Newswires",
+      "title": "Pony AI, Toyota Launch New Fully Driverless Robotaxi",
+      "type": "STORY",
+      "relatedTickers": [
+       "PONY",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "47a6d418-b4cd-39c1-a97b-82840429378f",
+      "providerPublishTime": 1794801600,
+      "publisher": "PR Newswire",
+      "title": "Pony.ai and Toyota Launch Fully Driverless Commercial Services with Gen-7 bZ4X Robotaxi",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "PONY",
+       "PONY"
+      ]
+     },
+     {
+      "uuid": "6f9d9517-0f42-3f6a-8b07-db26bd72c33f",
+      "providerPublishTime": 1794801600,
+      "publisher": "PR Newswire",
+      "title": "Pony.ai and Toyota Launch Fully Driverless Commercial Services with Gen-7 bZ4X Robotaxi",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "PONY",
+       "PONY"
+      ]
+     },
+     {
+      "uuid": "f65ece8c-08f5-3a52-97f0-a4e984a7a390",
+      "providerPublishTime": 1794798277,
+      "publisher": "Insider Monkey",
+      "title": "Sell Alert: 5 Stocks Analysts Downgraded on Thursday",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "^IXIC",
+       "TM",
+       "FANG",
+       "EVGO",
+       "DVN",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "44356097-f6ba-37dd-a2f1-3c5d937d378c",
+      "providerPublishTime": 1794773149,
+      "publisher": "Simply Wall St.",
+      "title": "Toyota Motor (TSE:7203) Plans 400,000 Robots Across Its Global Factories",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "7203"
+      ]
+     },
+     {
+      "uuid": "757216b9-8df7-367c-88b3-a155da845e9c",
+      "providerPublishTime": 1794707360,
+      "publisher": "AFP",
+      "title": "Hybrids make gains in US auto market amid high gasoline prices",
+      "type": "STORY",
+      "relatedTickers": [
+       "7201.T",
+       "HMC",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "230a8ff2-29f3-317b-b925-707137e7c545",
+      "providerPublishTime": 1794657900,
+      "publisher": "Moneywise",
+      "title": "Forget Elon Musk’s Tesla Roadster ‘Rocket’ — a Chinese rival has 7,000+ orders for its nearly $300K flying car, due 2027",
+      "type": "STORY",
+      "relatedTickers": [
+       "TSLA",
+       "XPEV",
+       "TM",
+       "DAL",
+       "UAL"
+      ]
+     },
+     {
+      "uuid": "c04bfb1b-74fb-32fb-8329-270012abd028",
+      "providerPublishTime": 1794583902,
+      "publisher": "Just Auto",
+      "title": "Toyota plans annual Y1tn spend to modernise production equipment",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "e9ed30d2-4fed-3730-a624-f1e87a43680f",
+      "providerPublishTime": 1794580380,
+      "publisher": "Zacks",
+      "title": "Can FCEL's Tri-gen Platform Expand Its Hydrogen Business?",
+      "type": "STORY",
+      "relatedTickers": [
+       "NG=F",
+       "TM",
+       "PLUG",
+       "LIN",
+       "FCEL"
+      ]
+     },
+     {
+      "uuid": "6f521db6-86ff-3b2c-bbab-088d4a5634f5",
+      "providerPublishTime": 1794576960,
+      "publisher": "Zacks",
+      "title": "Honda After H1'27 Earnings: Buy, Hold or Sell the Stock Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "HMC",
+       "HMC",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "0813ab5d-f51a-3127-899c-2d47004a5c7a",
+      "providerPublishTime": 1794571358,
+      "publisher": "Investor's Business Daily",
+      "title": "The Snag In Toyota's Little Plan To Bring Tiny Trucks To America",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIVN",
+       "STLA",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "28028da4-2c0b-36f4-b65b-448d72a67e90",
+      "providerPublishTime": 1794521734,
+      "publisher": "TipRanks",
+      "title": "Creative Realities signs exclusive five-year Toyota, Lexus Canada deal",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "CREX",
+       "4U70",
+       "TM",
+       "TOYTN",
+       "N6FD"
+      ]
+     },
+     {
+      "uuid": "2b948d51-c4a5-311d-962c-9467096b8428",
+      "providerPublishTime": 1794507582,
+      "publisher": "MT Newswires",
+      "title": "Toyota Recalls About 314,000 Vehicles in US Over Takata Airbag Inflators",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "0c47360c-f4c1-328e-9416-cb23ca089209",
+      "providerPublishTime": 1794492900,
+      "publisher": "GlobeNewswire",
+      "title": "Automated Guided Vehicle (AGV) Scheduling System Global Market Report 2026 | Capitalize on $39.61B by 2030 as Toyota, Daifuku, KUKA and Geekplus Accelerate Cloud Fleet Automation",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "6383.T"
+      ]
+     },
+     {
+      "uuid": "d20cffa9-a67e-3ec5-9650-e76dce4d4fac",
+      "providerPublishTime": 1794488826,
+      "publisher": "24/7 Wall St.",
+      "title": "Buy, Sell, or Hold? Thursday’s Top Upgrades and Downgrades: Advanced Micro Devices, Alibaba Group, Cleveland-Cliffs, Conoco Phillips, Diamondback Energy, General Mills, NVIDIA, Toyota, Wendy’s and More",
+      "type": "STORY",
+      "relatedTickers": [
+       "^IXIC",
+       "NVDA",
+       "CLF",
+       "COP",
+       "FANG",
+       "AMD",
+       "BABA",
+       "GIS",
+       "TM",
+       "WEN",
+       "CRWV",
+       "KE",
+       "RS"
+      ]
+     },
+     {
+      "uuid": "86c7e083-8b6a-31d6-b198-95997425f9a8",
+      "providerPublishTime": 1794486600,
+      "publisher": "GlobeNewswire",
+      "title": "Creative Realities Signs Exclusive Agreement with Toyota/Lexus Canada to Power the Dealership Digital Experience",
+      "type": "STORY",
+      "relatedTickers": [
+       "CREX",
+       "TM",
+       "CREXW"
+      ]
+     },
+     {
+      "uuid": "30d539ad-14eb-3236-8b63-76c572395826",
+      "providerPublishTime": 1794399387,
+      "publisher": "Simply Wall St.",
+      "title": "Toyota Motor (TSE:7203) Revives Scion With KEI 01 U.S. Truck Plan for 2027",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "7203"
+      ]
+     },
+     {
+      "uuid": "fc2c011a-4719-34f2-8c09-5c06b85c9683",
+      "providerPublishTime": 1794382774,
+      "publisher": "TIKR",
+      "title": "Musk Calls Model Y “the Best-Selling Car” on Earth. Inside China, Tesla Sales Hit a 4-Year Low",
+      "type": "STORY",
+      "relatedTickers": [
+       "TSLA",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "9255f73c-8a83-371f-900c-be0ac7ec4488",
+      "providerPublishTime": 1794345322,
+      "publisher": "24/7 Wall St.",
+      "title": "He Collects Toyota Dividends at 66 While Drawing Social Security. His Checks Won’t Shrink, Yet Up to 85% Could Become Taxable",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "8f80e91a-74d7-4fc5-beca-37f4b6e751ab",
+      "providerPublishTime": 1794341683,
+      "publisher": "Yahoo Finance",
+      "title": "Toyota resurrects Scion with Kei mini car, a Trump favorite",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "befafc3d-f8c3-3009-8e5e-759074217ae7",
+      "providerPublishTime": 1794332001,
+      "publisher": "MT Newswires",
+      "title": "Toyota Launches Scion, Unveils KEI-01 Truck",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "13eefd1e-2733-31b4-bbd5-a48fc6bb5dd9",
+      "providerPublishTime": 1794331980,
+      "publisher": "TheStreet",
+      "title": "Toyota's $89 billion plan could reward everyday investors",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "a9fccffe-32f5-32e7-9257-6019bd8fdfcf",
+      "providerPublishTime": 1794326400,
+      "publisher": "PR Newswire",
+      "title": "Toyota Says 'Okei' to America: Introducing the Scion by Toyota Brand and KEI-01",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "de9747e1-53f4-3bba-a852-0bdf32a471c1",
+      "providerPublishTime": 1794322800,
+      "publisher": "The Wall Street Journal",
+      "title": "Toyota’s Scion Brand Returns With Japan’s Forbidden-Fruit Minitrucks",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "2dd8d2d5-a658-32d0-b945-cdc69528f89f",
+      "providerPublishTime": 1794320940,
+      "publisher": "GlobeNewswire",
+      "title": "Last-Mile Delivery Vehicles Global Market Report 2026 | Capitalize on the $188.46B Industry by 2030 as Toyota, Volkswagen, Ford and Mercedes-Benz Accelerate Electric and Autonomous Fleets",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "VOW.DE",
+       "F",
+       "MBG.DE"
+      ]
+     },
+     {
+      "uuid": "dea22eb9-2961-3328-9f86-c42a470d2572",
+      "providerPublishTime": 1794315780,
+      "publisher": "GlobeNewswire",
+      "title": "Micware Co., Ltd. Announces First Half of Fiscal Year 2027 Financial Results",
+      "type": "STORY",
+      "relatedTickers": [
+       "MWC",
+       "HMC",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "755f2108-96f5-3cdf-9db4-dcdd737465cb",
+      "providerPublishTime": 1794313800,
+      "publisher": "Moneywise",
+      "title": "Here are 7 habits of the ‘quietly wealthy’ in America — how many are already second nature to you?",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "HMC"
+      ]
+     },
+     {
+      "uuid": "e4ab68aa-ba7b-31f8-9548-bbbd2fd37f50",
+      "providerPublishTime": 1794301506,
+      "publisher": "GuruFocus.com",
+      "title": "Rico Auto Industries Ltd (BOM:520008) (Q2 2027) Earnings Call Highlights: Air Freight Costs to ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "BMW.DE",
+       "ALI=F",
+       "520008"
+      ]
+     },
+     {
+      "uuid": "b8468eb6-365b-3df5-a022-ae898dfcc8ac",
+      "providerPublishTime": 1794277468,
+      "publisher": "Financial Times",
+      "title": "Honda pins growth hopes on hybrids with $3bn US investment",
+      "type": "STORY",
+      "relatedTickers": [
+       "HMC",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "0a123abe-bedf-3b56-b444-621f9888efc6",
+      "providerPublishTime": 1794246480,
+      "publisher": "Wards Auto",
+      "title": "Toyota’s operating profit surges 34% on brisk hybrid sales",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "d37fb13a-a83c-3edb-a4a0-f2b75628a20e",
+      "providerPublishTime": 1794232805,
+      "publisher": "Motley Fool",
+      "title": "Toyota: 3 Key Takeaways for Long-Term Investors",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "4c7a80d5-c72f-3bbe-b620-8f13b76796db",
+      "providerPublishTime": 1794140045,
+      "publisher": "MarketBeat",
+      "title": "What Toyota Motor (TM) Said on Its Q2 Earnings Call",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "IVZ",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "d7190bce-075c-3370-a422-f5f09347a9b9",
+      "providerPublishTime": 1794129813,
+      "publisher": "TIKR",
+      "title": "Trump Gives Automakers a Fuel-Economy Break, and GM Is Siding With Him",
+      "type": "STORY",
+      "relatedTickers": [
+       "F",
+       "TM",
+       "VOW.DE",
+       "GM"
+      ]
+     },
+     {
+      "uuid": "227d80e0-1413-4b14-8ee6-2ead03b16df9",
+      "providerPublishTime": 1793983000,
+      "publisher": "Yahoo Finance",
+      "title": "Earnings live updates: Moderna's COVID vaccine sales drive revenue growth, raised outlook",
+      "type": "STORY",
+      "relatedTickers": [
+       "ROKU",
+       "^GSPC",
+       "MRNA",
+       "AAPL",
+       "PLTR",
+       "AMD",
+       "ARM",
+       "MCD",
+       "QCOM",
+       "NVO",
+       "COP",
+       "UBER",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "1863fb0c-f194-3a7a-afe8-e27dbe3ca47c",
+      "providerPublishTime": 1793981280,
+      "publisher": "Wards Auto",
+      "title": "Toyota Motor North America names CEO",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "a3267a75-02d1-38aa-acd0-f8fb538583a2",
+      "providerPublishTime": 1793980320,
+      "publisher": "Zacks",
+      "title": "Toyota Surges Post Q2 Earnings: Is the Stock Worth Buying Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "7201.T",
+       "HMC",
+       "TM",
+       "HMC",
+       "NSANF"
+      ]
+     },
+     {
+      "uuid": "8a5428d5-51e7-3b41-9aae-d73150b46d8e",
+      "providerPublishTime": 1793978101,
+      "publisher": "The Wall Street Journal",
+      "title": "Toyota’s Gain Is Hedge Funds’ Loss",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "44534971-6b16-36ae-b49a-39cb1059e29e",
+      "providerPublishTime": 1793926800,
+      "publisher": "GlobeNewswire",
+      "title": "Geely’s i-HEV Intelligent Hybrid Technology Offers a New Direction for Gasoline-Powered Vehicles",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "0175.HK"
+      ]
+     },
+     {
+      "uuid": "37fbb69f-e766-3623-9393-f2b2ad1f5c41",
+      "providerPublishTime": 1793916681,
+      "publisher": "TipRanks",
+      "title": "Morning Movers: AppLovin surges following third quarter results",
+      "type": "STORY",
+      "relatedTickers": [
+       "APP",
+       "CL=F",
+       "^GSPC",
+       "^IXIC",
+       "CAI",
+       "Z",
+       "SABR",
+       "0A21",
+       "PTON",
+       "SHAK",
+       "COP",
+       "CMI",
+       "TAP",
+       "QCOM",
+       "0ZG2",
+       "SONY",
+       "SONYN",
+       "TM",
+       "TOYTN",
+       "N6FD",
+       "U",
+       "SEZL"
+      ]
+     },
+     {
+      "uuid": "2875d5b0-c0cf-3752-bdef-2925c2e820c0",
+      "providerPublishTime": 1793909340,
+      "publisher": "Business Wire",
+      "title": "ERI’s John Shegerian Describes the Current State of Rare Earth Mineral Recovery at World Remanufacturing Summit in Tokyo",
+      "type": "STORY",
+      "relatedTickers": [
+       "6752.T",
+       "TM",
+       "6448.T"
+      ]
+     },
+     {
+      "uuid": "4e1eee49-58f9-31ff-965c-bfd2097c9cdf",
+      "providerPublishTime": 1793906367,
+      "publisher": "Motley Fool",
+      "title": "Toyota Motor (TM) Q2 2027 Earnings Call Transcript",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM"
+      ]
+     },
+     {
+      "uuid": "41d237f3-3dbb-351c-9dfe-d4f5c82a782a",
+      "providerPublishTime": 1793901692,
+      "publisher": "TIKR",
+      "title": "Toyota Soars 10% on Raised Outlook and $89 Billion Shareholder Return Plan: “Wow”",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "GM",
+       "HMC"
+      ]
+     },
+     {
+      "uuid": "19df82c0-5689-33dc-9897-fb2dedab53e8",
+      "providerPublishTime": 1793897199,
+      "publisher": "24/7 Wall St.",
+      "title": "F-150 Lightning Sales Drop To Zero",
+      "type": "STORY",
+      "relatedTickers": [
+       "F",
+       "TM"
+      ]
+     },
+     {
+      "uuid": "d5538813-a576-4d1a-a794-7610e85fdc8e",
+      "providerPublishTime": 1793895726,
+      "publisher": "Yahoo Finance",
+      "title": "Toyota stock surges as hybrid sales, weaker yen boost profit forecast",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "JPY=X"
+      ]
+     },
+     {
+      "uuid": "7866ce0b-f6ea-3c24-a4c0-10daa5d3a597",
+      "providerPublishTime": 1793895540,
+      "publisher": "Barrons.com",
+      "title": "Why Toyota Stock Is Up 10%. (Hint: It Has Nothing to Do With EVs or Cars.)",
+      "type": "STORY",
+      "relatedTickers": [
+       "TM",
+       "GM",
+       "TM",
+       "^GSPC"
+      ]
+     },
+     {
+      "uuid": "7989fea1-13f2-31df-9a93-e476653656f9",
+      "providerPublishTime": 1793894220,
+      "publisher": "Business Wire",
+      "title": "CORRECTING and REPLACING Celanese Materials Innovation Powers Two SPE® Automotive Innovation Award Winners",
+      "type": "STORY",
+      "relatedTickers": [
+       "CE",
+       "7283.T",
+       "TM"
+      ]
+     }
+    ]
+   }
+  },
+  "SHEL.L": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "SHELL PLC ORD EUR0.07",
+   "name_source": "shortName",
+   "name": "shell plc ord eur0.07",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.183,
+    "count": 0,
+    "news": []
+   }
+  },
+  "EOG": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 50
+   },
+   "raw_name": "EOG Resources, Inc.",
+   "name_source": "shortName",
+   "name": "eog resources",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.171,
+    "count": 50,
+    "news": [
+     {
+      "uuid": "1b3d70f7-8d41-39f3-8190-2a564775c275",
+      "providerPublishTime": 1794924822,
+      "publisher": "Trefis",
+      "title": "What Occidental's Debt Cut Means For Its Stock",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "NVDA",
+       "^GSPC",
+       "COP",
+       "CVX",
+       "EOG",
+       "FANG",
+       "XOM"
+      ]
+     },
+     {
+      "uuid": "3e13c92a-635d-3703-a65b-699b42ac827c",
+      "providerPublishTime": 1794922803,
+      "publisher": "Zacks",
+      "title": "Are Investors Undervaluing EOG Resources (EOG) Right Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "d07ecd46-c967-3b84-9022-0f00f8301115",
+      "providerPublishTime": 1794862505,
+      "publisher": "Trefis",
+      "title": "Could Occidental Petroleum Be The Value Stock For Your Portfolio?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "CL=F",
+       "^GSPC",
+       "CVX",
+       "XOM",
+       "COP",
+       "EOG",
+       "FANG",
+       "SPGI"
+      ]
+     },
+     {
+      "uuid": "24e5bd78-50ab-3050-93c1-0e26ef1f1fcf",
+      "providerPublishTime": 1794845588,
+      "publisher": "Trefis",
+      "title": "What Is Devon Getting For All That Spending?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "EOG",
+       "OKE",
+       "APA",
+       "EPM",
+       "TPET"
+      ]
+     },
+     {
+      "uuid": "707d531d-9d4e-38fa-ae64-53a2e62a6139",
+      "providerPublishTime": 1794842220,
+      "publisher": "Zacks",
+      "title": "Will EOG's Janus Plant Expansion Strengthen Delaware Basin Margins?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F",
+       "DVN",
+       "MTDR"
+      ]
+     },
+     {
+      "uuid": "9a6cdd28-fc7c-361d-b614-bcf440eee565",
+      "providerPublishTime": 1794599328,
+      "publisher": "Trefis",
+      "title": "Why You Need To Pay Attention To Occidental Petroleum Stock?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "^GSPC",
+       "CVX",
+       "XOM",
+       "COP",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "3d832d61-4ebb-3ea0-a8a0-88e2e2ae08f1",
+      "providerPublishTime": 1794589860,
+      "publisher": "Zacks",
+      "title": "ConocoPhillips' Lower 48 and Willow Assets: Key to Long-Term Growth?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "COP",
+       "XOM",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "80e38365-cfc8-3b8d-a151-d1a9894d63ed",
+      "providerPublishTime": 1794576480,
+      "publisher": "Zacks",
+      "title": "Can CHRD's Four-Mile Laterals Unlock Cost Savings & Earnings Growth?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CHRD",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "801289be-1e1d-37da-a897-ec9a0fa50068",
+      "providerPublishTime": 1794574260,
+      "publisher": "Zacks",
+      "title": "Oil Staying Above $85: A Growth Catalyst for EOG Resources?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "XOM",
+       "NG=F",
+       "COP"
+      ]
+     },
+     {
+      "uuid": "531d1e69-b949-319e-980b-a3ea464044e6",
+      "providerPublishTime": 1794573780,
+      "publisher": "Zacks",
+      "title": "Oil Above $85, Chord Energy Up 58% in a Year: Is It Still a Buy?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "CHRD",
+       "EOG",
+       "COP"
+      ]
+     },
+     {
+      "uuid": "78e64504-eb3f-35a2-88a6-4e25c1d7c8c9",
+      "providerPublishTime": 1794490915,
+      "publisher": "Trefis",
+      "title": "Can Occidental Petroleum Stock Fall 30%?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "CVX",
+       "XOM",
+       "COP",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "cd002e64-8028-31c8-98d1-83e1b0912fc5",
+      "providerPublishTime": 1794490860,
+      "publisher": "Zacks",
+      "title": "Oil Still Above $85, EOG Up 41% in a Year: Is the Stock Still a Buy?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "XOM",
+       "CVX"
+      ]
+     },
+     {
+      "uuid": "792cc123-bf66-3848-9ffd-7bd7c8259dcc",
+      "providerPublishTime": 1794446820,
+      "publisher": "Trefis",
+      "title": "Should You Pick Occidental Stock Over Its Competitors?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "COP",
+       "NG=F",
+       "CVX",
+       "XOM",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "37b4693d-c69e-3ef6-8813-3cadd15895d0",
+      "providerPublishTime": 1794417443,
+      "publisher": "24/7 Wall St.",
+      "title": "EOG’s 8% Dividend Raise Is a Bet on Surviving Any Oil Cycle",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "a94b62a0-a274-3039-b72d-35b0cd6da58c",
+      "providerPublishTime": 1794322689,
+      "publisher": "TIKR",
+      "title": "EOG Resources Just Raised Its Dividend 7.8%. Does Its Free Cash Flow Cover the 2.8% Yield?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "602565f2-8313-35af-aff4-1ef95043d5f5",
+      "providerPublishTime": 1794314460,
+      "publisher": "Zacks",
+      "title": "Can ConocoPhillips Sustain Future Production Growth With Lower CapEx?",
+      "type": "STORY",
+      "relatedTickers": [
+       "COP",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "105e3668-e490-3d10-bbf2-5a927ac7d31c",
+      "providerPublishTime": 1794309026,
+      "publisher": "MT Newswires",
+      "title": "Susquehanna Adjusts Price Target on EOG Resources to $196 From $187",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "2d843ef2-860e-3fca-9092-f9402a76d85a",
+      "providerPublishTime": 1794243780,
+      "publisher": "Zacks",
+      "title": "ConocoPhillips Trades at a Premium: Is It the Right Time to Buy?",
+      "type": "STORY",
+      "relatedTickers": [
+       "COP",
+       "NG=F",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "2c3d6728-8d77-3332-bd71-1a601e3aa48c",
+      "providerPublishTime": 1794237891,
+      "publisher": "MT Newswires",
+      "title": "DA Davidson Adjusts Price Target on EOG Resources to $163 From $153, Keeps Buy Rating",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "8a3dccb9-7070-317d-97cc-81748d0e2b06",
+      "providerPublishTime": 1794235040,
+      "publisher": "24/7 Wall St.",
+      "title": "5 Oil Stocks Could Turn $500,000 Into $14,000 a Year in Dividend Income",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "CNQ",
+       "COP",
+       "EOG",
+       "FANG",
+       "OXY"
+      ]
+     },
+     {
+      "uuid": "6abeed51-3efd-3c4a-a33f-bdb6f4a462aa",
+      "providerPublishTime": 1794231710,
+      "publisher": "MT Newswires",
+      "title": "UBS Adjusts EOG Resources Price Target to $190 From $186, Maintains Buy Rating",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "fd74f68e-f068-3abc-9f86-ed6d3b0e221f",
+      "providerPublishTime": 1794223018,
+      "publisher": "MT Newswires",
+      "title": "JPMorgan Adjusts Price Target on EOG Resources to $170 From $164",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "00ac1570-2b8f-3642-a6d9-2c2654d13853",
+      "providerPublishTime": 1794221700,
+      "publisher": "Barrons.com",
+      "title": "The Oil Slump Has Gone Too Far. Where Prices Could Go Next.",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "FANG",
+       "EOG",
+       "COP",
+       "PR",
+       "SRE"
+      ]
+     },
+     {
+      "uuid": "5b7e579b-8cdb-3b08-89d2-848d899f4c2d",
+      "providerPublishTime": 1794220722,
+      "publisher": "MT Newswires",
+      "title": "JPMorgan Adjusts Price Target on EOG Resources to $170 From $164",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "752cfa69-0703-3a3b-91df-cf6116b824e5",
+      "providerPublishTime": 1794100346,
+      "publisher": "Simply Wall St.",
+      "title": "How Record Production Will Impact EOG Resources Stock Investors",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "763b3da5-fc12-378e-a22f-6b2dbc1f1cdc",
+      "providerPublishTime": 1794085939,
+      "publisher": "Simply Wall St.",
+      "title": "EOG Resources (EOG) Raised Its Regular Dividend By 8%",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F"
+      ]
+     },
+     {
+      "uuid": "b7a90a76-ab6f-317c-a5db-7486877c439b",
+      "providerPublishTime": 1794042807,
+      "publisher": "GuruFocus.com",
+      "title": "EOG Resources Inc (EOG) (Q3 2026) Earnings Call Highlights: Record Production, Dividend Hike ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "3e03273d-4cfc-3dfb-a89d-473011cabc21",
+      "providerPublishTime": 1794035848,
+      "publisher": "MarketBeat",
+      "title": "EOG Resources Q3 Earnings Call Highlights",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F",
+       "SM",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "fbf32397-77b1-30f4-a076-cc0ac8d7f031",
+      "providerPublishTime": 1793993561,
+      "publisher": "Motley Fool",
+      "title": "EOG Resources (EOG) Q3 2026 Earnings Call Transcript",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "196bc656-531e-3bda-830c-2a10e629cc78",
+      "providerPublishTime": 1793986440,
+      "publisher": "Zacks",
+      "title": "EOG Q3 Earnings Beat Estimates on Record Production, Strong Pricing",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "NG=F",
+       "PBF",
+       "GLPEF",
+       "DINO"
+      ]
+     },
+     {
+      "uuid": "492a8d3e-bc19-3b87-b4b0-185eb707bf66",
+      "providerPublishTime": 1793980200,
+      "publisher": "Zacks",
+      "title": "CRGY Stock After Q3 Earnings: Is More Upside on the Horizon?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CRGY",
+       "EOG",
+       "DVN",
+       "CHRD"
+      ]
+     },
+     {
+      "uuid": "7fdcef7f-7b9c-3784-8c48-e77b6e40e1d7",
+      "providerPublishTime": 1793971800,
+      "publisher": "Moby",
+      "title": "EOG Resources, Inc. Q3 2026 Earnings Call Summary",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "EOG",
+       "ENGI.PA",
+       "NG=F"
+      ]
+     },
+     {
+      "uuid": "574210c4-5bb3-32f8-a191-f1d86c2ee740",
+      "providerPublishTime": 1793936100,
+      "publisher": "Motley Fool",
+      "title": "Time to Cash Out? 4 Energy Stocks I'd Sell Before It's Too Late",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "FANG",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "30f98849-3df1-345a-a1d2-d6d03b1738fc",
+      "providerPublishTime": 1793932800,
+      "publisher": "Oilprice.com",
+      "title": "EOG Resources Lifts Dividend 8% as Q3 Profit Surges 89%",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "NG=F"
+      ]
+     },
+     {
+      "uuid": "3edf7d63-20a5-3b47-8d1e-672ac70fbf15",
+      "providerPublishTime": 1793916003,
+      "publisher": "Zacks",
+      "title": "Compared to Estimates, EOG Resources (EOG) Q3 Earnings: A Look at Key Metrics",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "e15fbd39-019f-3369-bdf8-e3bdcf5dd3e3",
+      "providerPublishTime": 1793915108,
+      "publisher": "Zacks",
+      "title": "EOG Resources (EOG) Surpasses Q3 Earnings and Revenue Estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "KGEI"
+      ]
+     },
+     {
+      "uuid": "2c948422-2c17-3693-8f1d-faebed33f5c7",
+      "providerPublishTime": 1793914486,
+      "publisher": "MT Newswires",
+      "title": "EOG Resources Q3 Adjusted Net Income, Revenue Rise",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "FDS"
+      ]
+     },
+     {
+      "uuid": "6942f989-b8ee-32ff-b2a6-7a296b74490b",
+      "providerPublishTime": 1793913679,
+      "publisher": "Associated Press",
+      "title": "EOG Resources: Q3 Earnings Snapshot",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "5bf1e4df-6dd1-32d4-bc7f-0281eeb5bd20",
+      "providerPublishTime": 1793886003,
+      "publisher": "Zacks",
+      "title": "Are Investors Undervaluing Devon Energy (DVN) Right Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "7b1626d6-71a6-329b-8144-2aa10b710a05",
+      "providerPublishTime": 1793880323,
+      "publisher": "Barchart",
+      "title": "EOG Resources Stock: Analyst Estimates & Ratings",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "^GSPC",
+       "NG=F",
+       "XLE",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "f1350102-773e-36e7-8739-500f7117cf8e",
+      "providerPublishTime": 1793835912,
+      "publisher": "Zacks",
+      "title": "Riley Exploration Permian, Inc. (REPX) Tops Q3 Earnings and Revenue Estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "REPX",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "4805e790-a84c-39f0-8617-854072d05a0b",
+      "providerPublishTime": 1793824658,
+      "publisher": "Trefis",
+      "title": "EOG Resources Earnings Ahead: What Past Reactions Say About The Stock",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "COP",
+       "FANG",
+       "DVN",
+       "OXY",
+       "APA"
+      ]
+     },
+     {
+      "uuid": "ecc932fc-4ebe-3cf8-a47f-1713e1af118d",
+      "providerPublishTime": 1793810702,
+      "publisher": "Zacks",
+      "title": "Looking for a Growth Stock? 3 Reasons Why EOG Resources (EOG) is a Solid Choice",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "67a6a83e-1217-3db0-bbc2-261c16d9e5ef",
+      "providerPublishTime": 1793793532,
+      "publisher": "TIKR",
+      "title": "6 Big Funds Bought Devon Energy. Is It a Buy Before Earnings?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "EOG",
+       "COP",
+       "CNQ"
+      ]
+     },
+     {
+      "uuid": "1d191b05-2267-3423-86c0-96dd680cf34b",
+      "providerPublishTime": 1793729355,
+      "publisher": "Trefis",
+      "title": "What Just Happened To Devon Energy Stock?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "CL=F",
+       "^GSPC",
+       "NG=F",
+       "EOG",
+       "OKE",
+       "APA",
+       "EPM",
+       "TPET",
+       "SPGI"
+      ]
+     },
+     {
+      "uuid": "7a8c9e87-a834-3efb-a88e-39b9df4a0f75",
+      "providerPublishTime": 1793723100,
+      "publisher": "Zacks",
+      "title": "Devon Energy to Report Q3 Earnings: Buy, Sell or Hold the Stock?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "NG=F",
+       "CL=F",
+       "OXY",
+       "EOG",
+       "EPM"
+      ]
+     },
+     {
+      "uuid": "c022562a-7afc-3a9f-8f52-426d7681bde7",
+      "providerPublishTime": 1793722763,
+      "publisher": "Simply Wall St.",
+      "title": "Is EOG Resources (EOG) Trading At A Discount To Its Cash Flow?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "292dc0e7-3001-374c-bd0b-28e019d99d7f",
+      "providerPublishTime": 1793721000,
+      "publisher": "Zacks",
+      "title": "4 Energy Stocks That Could Surpass Q3 Earnings Estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "TRGP",
+       "CLMT",
+       "COP"
+      ]
+     },
+     {
+      "uuid": "0db21c1c-77e0-3e1a-90fd-f62baaa86ee5",
+      "providerPublishTime": 1793718862,
+      "publisher": "Simply Wall St.",
+      "title": "Is EOG Resources (EOG) Cheap Following Its Recent Pullback?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "8b5be9c8-4b51-3834-9c29-7478ff8e119a",
+      "providerPublishTime": 1793711705,
+      "publisher": "Zacks",
+      "title": "Curious about EOG Resources (EOG) Q3 Performance? Explore Wall Street Estimates for Key Metrics",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "unknown": {
+  "status": 200,
+  "count": 0
+ }
+}

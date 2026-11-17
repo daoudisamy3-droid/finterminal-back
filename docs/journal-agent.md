@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 08:50 UTC — pilote local (Opus) : R32-2 noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:41 ; aucun ticket `arbitrage` ouvert (`#313` et `#316` fermés à 07:53 en option A) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R32-1 (back) → ligne front, R32-2. Trouvée **déjà fusionnée** : `front#96`, à 08:37 UTC (la branche était encore extraite dans `depot-front`).
+- **Fait** : R32-2 passe `LIVRÉ` `front#96`, le lot R32 se clôt. R25 et R26-1 disaient encore « arbitrage sans réponse » : réécrits avec l'option A appliquée.
+- **Vérifié** : `ticker_technicals("RIO")` en production → `source: yfinance`, 9 163 séances, séance du 16/11, neuf valeurs non nulles (RSI 33,15). R32-1 n'est plus « à vérifier ».
+- **Suivant** : R33, première cotation, place et fuseau (première ligne back `PRÊT`).
+
 ## 2026-11-17 08:10 UTC — pilote local (Sonnet) : R32-1, les indicateurs techniques servis
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:01 ; `#313` et `#316` sans réponse ; aucune PR ouverte, aucune ligne `F…` `PRÊT`.

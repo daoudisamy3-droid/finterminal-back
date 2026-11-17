@@ -1,5 +1,20 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 18:55 UTC — pilote local (Opus) : R51-0, attribution Brinson — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:32 ; `#339` attend toujours l'adresse (pas de relance) ; `#362` (R48-2 noté livré) ouverte, CI en cours.
+- **Choix** : dernière livrée = R48-2 (front) → première ligne back `PRÊT`, R51 ; branche tirée de celle de `#362` (fichiers d'état communs). Découpée R51-0 (mesure) / R51.
+- **Mesuré** (protocole poussé avant, `d1bd955` ; seuls le nombre de séances et les poids lus avant) : ISDW recomposé par ses poids figés × substituts sectoriels, 104 semaines. MSCI World secteur 6,78 % d'erreur de suivi, S&P 500 secteur 7,93 % (seuil 3 %) ; résidu sur un an +3,38 / −4,11 pt (seuil 2). **Aucun effet de Brinson servi.**
+- **Trouvé** : un faux cours Yahoo sur XDWE.L le 2025-10-24 (+35,6 % puis retour) ; la conclusion n'en dépend pas (4,82 % sans les cinq pires semaines).
+- **Suivant** : R51 bloqué sur la source (rendements sectoriels MSCI World Islamic) ; alternance → une ligne front `PRÊT`, sinon R52.
+
+## 2026-11-17 18:40 UTC — pilote local (Sonnet) : R48-2, profil de volatilité horaire — l'affichage
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:29 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte.
+- **Trouvé** : front#102 (R48-2) était déjà fusionnée à 18:25 UTC par le pilote ; il restait à l'inscrire.
+- **Vérifié** : `ticker_intraday_volatility("EOG")` au MCP : 7 cases, 0,8247 % à 09:30, 0,2435 % à 15:30, saut 1,0125 % — identique à la fixture.
+- **Suivant** : première ligne `PRÊT` de la file (P3) ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-17 17:52 UTC — pilote local (Opus) : R48-1, profil de volatilité horaire — le bloc servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:27 ; `#339` sans réponse nouvelle (pas de relance) ; `#360` ouverte, CI en cours.

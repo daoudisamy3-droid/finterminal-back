@@ -22,6 +22,29 @@ logger = logging.getLogger(__name__)
 
 _US_TICKER_RE = re.compile(r"^[A-Z]{1,5}$")
 
+# D19-1 — la porte SEC des actions de classe à tiret (`BRK-B`, `HEI-A`).
+#
+# Mesuré le 2026-11-17 (`docs/phase0/classes-tiret.md`) : la table
+# `company_tickers` de la SEC porte 30 symboles de cette forme, Yahoo les sert
+# 30 sur 30, et la règle `^[A-Z]{1,5}$` les tenait 30 sur 30 hors de toute
+# donnée SEC — sept émetteurs entiers (Berkshire, Brown-Forman, Moog…) n'ont
+# aucun autre symbole. Ni la lettre `P` ni le nom servi ne séparent une classe
+# ordinaire d'une préférentielle (3 des 6 `-P` reconnues, `UHAL-B` prise à
+# tort) : aucune lettre n'est exclue. La FORME ne fait qu'éviter une lecture de
+# la table sur `AIXA.DE` ; c'est la présence du symbole EXACT dans la table qui
+# ouvre. Les 505 formes à deux lettres ou plus (`BAC-PL`) n'ont pas été lues
+# au MCP et restent dehors.
+#
+# La porte ne vaut que pour les familles qui ne lisent QUE le CIK.
+# `is_us_ticker`, et donc `get_data_sources`, ne bougent pas : un nombre
+# d'actions ou un BPA des companyfacts n'a pas de dimension de classe, et C4
+# n'est pas mesuré côté SEC (`BRK-A`/`BRK-B` = 1 500 sur Yahoo).
+_SEC_CLASS_TICKER_RE = re.compile(r"^[A-Z]{1,5}-[A-Z]$")
+
+SEC_CIK_ONLY_FAMILIES = frozenset(
+    {"filings", "filing_alerts", "ownership_filings", "governance"}
+)
+
 # --- L'ORDRE DES CHAÎNES EST UNE MESURE, PAS UNE HABITUDE -------------------
 #
 # Mesure du 2026-09-18, en production, sur **sept symboles jamais consultés par
@@ -266,6 +289,31 @@ def is_us_ticker(symbol: str) -> bool:
     return bool(_US_TICKER_RE.match(symbol.upper()))
 
 
+def is_sec_class_ticker(symbol: str) -> bool:
+    """True si le symbole a la forme d'une classe à tiret (`BRK-B`).
+
+    La forme seule n'ouvre rien : elle autorise à CONSULTER la table SEC. Voir
+    `_SEC_CLASS_TICKER_RE`.
+    """
+    if not symbol:
+        return False
+    return bool(_SEC_CLASS_TICKER_RE.match(symbol.upper()))
+
+
+def may_have_sec_cik(symbol: str) -> bool:
+    """Symbole dont la table SEC mérite d'être consultée par une famille qui
+    ne lit que le CIK : ticker US classique ou classe à tiret."""
+    return is_us_ticker(symbol) or is_sec_class_ticker(symbol)
+
+
+def sec_cik_plan(data_family: str) -> list[str]:
+    """Plan d'une famille qui ne lit que le CIK, pour une classe à tiret
+    présente dans la table : celui d'un ticker US, rien d'autre."""
+    if data_family not in SEC_CIK_ONLY_FAMILIES:
+        raise ValueError(f"{data_family} ne lit pas que le CIK")
+    return list(_US_ROUTING[data_family])
+
+
 def get_data_sources(symbol: str) -> dict[str, list[str]]:
     """Retourne le plan de routing par famille de données pour ce ticker."""
     if is_us_ticker(symbol):
@@ -280,14 +328,19 @@ async def try_sources(
     symbol: str,
     data_family: str,
     fetch_funcs: dict[str, FetchFunc],
+    plan: list[str] | None = None,
 ) -> dict[str, Any]:
     """Essaie les sources dans l'ordre du routing pour cette famille.
 
     Retourne {"source", "data", "symbol", "family"} dès qu'une source répond.
     Lève TickerNotFoundError si au moins une source l'a remonté et que
     toutes ont échoué. Lève SourceUnavailableError sinon.
+
+    `plan` remplace celui de `get_data_sources` : seule la porte SEC des
+    classes à tiret s'en sert (`sec_cik_plan`).
     """
-    plan = get_data_sources(symbol).get(data_family, [])
+    if plan is None:
+        plan = get_data_sources(symbol).get(data_family, [])
     if not plan:
         raise SourceUnavailableError(
             "none", f"Aucune source disponible pour {data_family} sur ce ticker"

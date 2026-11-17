@@ -185,7 +185,10 @@ def test_the_routed_families_do_NOT_go_through_the_new_handler(
     """
     called: list[str] = []
 
-    async def fake_try_sources(symbol: str, family: str, funcs: Any) -> Any:
+    # `plan` : la porte SEC des classes à tiret (D19-1) le passe à `_route`.
+    async def fake_try_sources(
+        symbol: str, family: str, funcs: Any, plan: Any = None
+    ) -> Any:
         called.append(family)
         raise TickerNotFoundError()
 

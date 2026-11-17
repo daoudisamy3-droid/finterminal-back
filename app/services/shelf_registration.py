@@ -35,7 +35,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.routing import is_us_ticker
+from app.routing import may_have_sec_cik
 from app.services.sec_entity import (
     REASON_EMPTY,
     REASON_NOT_IN_TABLE,
@@ -157,7 +157,7 @@ async def read_shelf_registration(
 ) -> tuple[dict[str, Any] | None, str | None]:
     """`(bloc, None)` ou `(None, raison)`. Mêmes refus et mêmes raisons que
     `sec_entity` ; toute autre exception remonte."""
-    if not is_us_ticker(symbol):
+    if not may_have_sec_cik(symbol):
         return None, REASON_OUT_OF_COVERAGE
     try:
         index, _ = await edgar.get_submissions_resolved(symbol)

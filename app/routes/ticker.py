@@ -38,7 +38,14 @@ from app.models.universe import (
     PeersResponse,
     read_snapshot,
 )
-from app.routing import get_data_sources, is_us_ticker, try_sources, try_sources_chain
+from app.routing import (
+    get_data_sources,
+    is_sec_class_ticker,
+    is_us_ticker,
+    sec_cik_plan,
+    try_sources,
+    try_sources_chain,
+)
 from app.services import (
     analysts,
     calendar_dates,
@@ -147,6 +154,36 @@ def _require_us_coverage(symbol: str, what: str, reason: str | None = None) -> N
         raise OutOfCoverageError(symbol.upper(), f"{what} — {reason or default}")
 
 
+async def _require_sec_cik_coverage(
+    symbol: str, what: str, family: str, edgar: Any
+) -> list[str] | None:
+    """Gate des familles qui ne lisent QUE le CIK : la table SEC décide (D19-1).
+
+    Ticker US classique → `None`, le plan ordinaire. Classe à tiret (`BRK-B`)
+    dont le symbole EXACT est dans `company_tickers.json` → le plan US de la
+    famille. Toute autre forme, ou une classe à tiret absente de la table →
+    404 `out_of_coverage`, comme avant : on n'appelle jamais la SEC sur un
+    symbole deviné. Table illisible → 503, pas un « hors couverture » qu'on ne
+    sait pas.
+    """
+    if is_us_ticker(symbol):
+        return None
+    if not is_sec_class_ticker(symbol):
+        _require_us_coverage(symbol, what)
+    try:
+        await edgar.get_cik(symbol.upper())
+    except TickerNotFoundError:
+        raise OutOfCoverageError(
+            symbol.upper(),
+            f"{what} — {symbol.upper()} n'est pas dans la table "
+            f"company_tickers de la SEC.",
+        )
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning("table SEC illisible pour %s : %s", symbol, e)
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    return sec_cik_plan(family)
+
+
 async def _resolve_market_cap(
     symbol: str, fmp: FMPService, yfsvc: YFinanceService
 ) -> float | None:
@@ -195,8 +232,11 @@ async def _route(
     edgar_func: Callable[[str], Awaitable[Any]] | None,
     yf_func: Callable[[str], Awaitable[Any]] | None,
     extra_funcs: dict[str, Callable[[str], Awaitable[Any]] | None] | None = None,
+    plan: list[str] | None = None,
 ) -> dict[str, Any]:
     """Coordonne l'appel multi-source et traduit en HTTPException.
+
+    `plan` : celui que rend `_require_sec_cik_coverage`, `None` sinon.
 
     `extra_funcs` ouvre les trois sources historiques à une quatrième sans
     ajouter un paramètre nommé par fournisseur. `try_sources` accepte depuis
@@ -213,7 +253,7 @@ async def _route(
         **(extra_funcs or {}),
     }
     try:
-        return await try_sources(symbol, family, fetch_funcs)
+        return await try_sources(symbol, family, fetch_funcs, plan=plan)
     except TickerNotFoundError:
         raise HTTPException(404, f"Ticker {symbol} introuvable")
     except SourceUnavailableError as e:
@@ -1165,16 +1205,23 @@ async def get_ownership_filings(
     `planned_sales` liste des **préavis** de vente (Form 144), pas des
     transactions exécutées : ne pas confondre avec le signal insiders.
 
-    Non-US → 404 `out_of_coverage`.
+    Non-US → 404 `out_of_coverage` ; une classe à tiret de la table SEC
+    (`BRK-B`) est servie.
     """
-    _require_us_coverage(symbol, "Dépôts de propriété SEC (13D/13G, Form 144)")
     _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(
+        symbol,
+        "Dépôts de propriété SEC (13D/13G, Form 144)",
+        "ownership_filings",
+        edgar,
+    )
     return await _route(
         symbol,
         "ownership_filings",
         fmp_func=None,
         edgar_func=lambda s: edgar.get_ownership_filings(s),
         yf_func=None,
+        plan=plan,
     )
 
 
@@ -1201,16 +1248,20 @@ async def get_governance(
     répond **200** avec des blocs vides et `unavailable_reason`, pas une
     erreur : ne pas avoir déposé est un fait, pas une panne.
 
-    Non-US → 404 `out_of_coverage`.
+    Non-US → 404 `out_of_coverage` ; une classe à tiret de la table SEC
+    (`BRK-B`) est servie.
     """
-    _require_us_coverage(symbol, "Gouvernance (proxy annuel DEF 14A)")
     _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(
+        symbol, "Gouvernance (proxy annuel DEF 14A)", "governance", edgar
+    )
     return await _route(
         symbol,
         "governance",
         fmp_func=None,
         edgar_func=lambda s: edgar.get_governance(s),
         yf_func=None,
+        plan=plan,
     )
 
 
@@ -1802,14 +1853,15 @@ async def get_filings(
     apporté, et **d'où vient la preuve** — cette famille ne lit aucun fait XBRL
     et n'a donc rien recoupé elle-même. Décision : `docs/cik-cinq-familles.md`.
     """
-    _require_us_coverage(symbol, "Filings SEC")
     _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(symbol, "Filings SEC", "filings", edgar)
     return await _route(
         symbol,
         "filings",
         fmp_func=None,
         edgar_func=lambda s: edgar.get_filings_payload(s),
         yf_func=None,
+        plan=plan,
     )
 
 
@@ -1824,14 +1876,17 @@ async def search_filings(
     Interroge les DEUX CIK quand la table pointe une entité vide : `efts.sec.gov`
     accepte une liste de CIK, donc l'union tient dans le même appel qu'avant.
     """
-    _require_us_coverage(symbol, "Recherche plein-texte dans les filings SEC")
     _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(
+        symbol, "Recherche plein-texte dans les filings SEC", "filings", edgar
+    )
     return await _route(
         symbol,
         "filings",
         fmp_func=None,
         edgar_func=lambda s: edgar.search_filings(s, q),
         yf_func=None,
+        plan=plan,
     )
 
 
@@ -2358,8 +2413,10 @@ async def get_filing_alerts(
 
     Non-US → 404 `out_of_coverage`.
     """
-    _require_us_coverage(symbol, "Alertes de dépôt SEC")
     _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(
+        symbol, "Alertes de dépôt SEC", "filing_alerts", edgar
+    )
 
     async def _fetch(s: str) -> dict[str, Any]:
         extracted = await edgar.get_filing_alerts(s)
@@ -2383,6 +2440,7 @@ async def get_filing_alerts(
         fmp_func=None,
         edgar_func=_fetch,
         yf_func=None,
+        plan=plan,
     )
 
 # ---------------------------------------------------------------------------

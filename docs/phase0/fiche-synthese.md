@@ -168,3 +168,13 @@ indépendantes et peuvent partir en parallèle).
   tomber que ses concepts, nommés. Coût à froid relevé avant le merge.
 - **R31-2 (front)** : la fiche dans la Vue d'ensemble, sans note globale ni
   couleur de jugement.
+
+## 7. R31-1 — le coût à froid, protocole écrit avant le passage
+
+`python -m scripts.measure_fiche_synthese_cout` : l'application tourne dans le
+processus du script (`TestClient`), **sans Redis** — chaque lecture est froide
+par construction —, et `GET /tear-sheet` est appelé une fois par titre du
+panel du §1. **Critère fixé d'avance, celui du lot 10c-1b : froid ≤ 10 s par
+titre.** Le poste n'a ni clé FMP ni contact SEC : la mesure borne
+l'enchaînement réel (huit routes rappelées par le transport ASGI, en
+parallèle), pas le coût des sources de production. Résultats au §8.

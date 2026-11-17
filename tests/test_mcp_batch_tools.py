@@ -114,7 +114,7 @@ def test_register_returns_exactly_the_registered_ticker_tools():
     returned = register_ticker(server)
     registered = {t.name for t in run(server.list_tools())}
     assert set(returned) == registered
-    assert len(returned) == 39  # + `ticker_tear_sheet` (R31-1), hors lot : aucun pire cas mesuré sur dix titres
+    assert len(returned) == 40  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1), hors lot : aucun pire cas mesuré sur dix titres
 
 
 # --- Les refus, avant tout appel -------------------------------------------

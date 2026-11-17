@@ -157,6 +157,44 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/tear-sheet")
 
     @server.tool()
+    async def ticker_technicals(
+        symbol: str, series: bool = False, sessions: int = 252
+    ) -> dict[str, Any]:
+        """Indicateurs techniques : SMA 50 et 200, Bollinger (20, 2), RSI 14,
+        MACD (12, 26, 9), ATR 14 — à la dernière séance complète.
+
+        Calculés par le back sur la série `1day` ENTIÈRE, jamais sur une
+        fenêtre : la même séance porte le même RSI quelle que soit la fenêtre
+        d'un graphique (le front, lui, changeait de chiffre : CRWD 47,46 sur 1M
+        contre 40,46 sur 3 ans). Définitions StockCharts ChartSchool : EMA
+        amorcée par la moyenne simple, RSI = 100 à perte moyenne nulle,
+        Bollinger à écart-type de population, ATR de Wilder.
+
+        `data.latest.<nom>` = `{value, unavailable_reason}` : LIRE LA RAISON
+        AVANT LA VALEUR, `null` n'est jamais zéro. `insufficient_history` : la
+        série compte moins de séances que l'indicateur n'en exige
+        (`data.min_sessions` : 200 pour la SMA 200, 34 pour le signal MACD).
+        Une ligne à clôture `null` est retirée et comptée
+        (`dropped_null_close`) ; la bougie nommée en cours par
+        `partial_candles.last` est exclue (`excluded_partial`) : une valeur
+        sur une barre qui bouge ne se présente pas comme close.
+
+        `close_basis` : la série est un RENDEMENT TOTAL (`source_adj_close`) —
+        une moyenne mobile y est abaissée par les dividendes alors que la
+        clôture de prix ne l'est pas (SMA 200 de 1,2 à 1,8 % plus basse sur
+        RIO, NVO, EOG). yfinance seul, sans repli.
+
+        `series=true` ajoute les neuf séries alignées sur les `sessions`
+        dernières séances (252 par défaut, 504 au plus ; ~47 Ko pour 252) ;
+        par défaut seules les dernières valeurs sortent (~1 Ko). Pas de
+        signal d'achat ni de vente. Symbole introuvable -> 404.
+        """
+        params: dict[str, Any] = {}
+        if series:
+            params = {"series": "true", "sessions": sessions}
+        return await relay_get(f"/api/v1/ticker/{symbol}/technicals", params)
+
+    @server.tool()
     async def ticker_ratios(symbol: str) -> dict[str, Any]:
         """Ratios de valorisation et de rentabilité (PER, P/B, ROE, marges).
 

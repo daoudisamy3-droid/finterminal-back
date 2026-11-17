@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 07:10 UTC",
-      "reveil_precedent": "2026-11-17 07:10 UTC (pilote local) — R32-0, Phase 0 des indicateurs techniques (#333) : le front change de RSI selon la fenêtre affichée sur 6 titres sur 6, décision A",
-      "reveil_prochain": "prochain réveil : aucune ligne F… PRÊT, donc R32-1, la route et l’outil des indicateurs techniques",
+      "mis_a_jour": "2026-11-17 08:10 UTC",
+      "reveil_precedent": "2026-11-17 08:10 UTC (pilote local) — R32-1, la route et l’outil ticker_technicals (#334) : indicateurs calculés sur la série entière, 54 valeurs de la Phase 0 rejouées",
+      "reveil_prochain": "prochain réveil : R32-2 (front) une fois #334 déployé, sinon la première ligne back PRÊT",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 107 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 108 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 182 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -166,8 +166,8 @@
     { "ref": "R31-1", "type": "lot", "titre": "Fiche synthèse — la route et l’outil MCP", "etat": "LIVRÉ", "pr": "#331", "note": "Huit routes relues dans le processus, 26 champs choisis sans recalcul, raison relayée par concept. 7,47 s au pire à froid (critère 10 s). 99 outils MCP. Payload vérifié le 2026-11-17 à 06:30 UTC : AIXA.DE source composition, 25 concepts sur 26, ROIC null sur current_debt_not_reported." },
     { "ref": "R31-2", "type": "lot", "titre": "Fiche synthèse — l’affichage dans la Vue d’ensemble", "etat": "LIVRÉ", "pr": "front#95", "note": "Fusionnée le 2026-11-17 à 06:25 UTC, le lot R31 se clôt. Vue d’ensemble, bloc « Fiche synthèse » sous les KPI : 26 chiffres en six rubriques, unité servie lue (insiders_pct en fraction), volatilité libellée GARCH, raison de chaque null dite, aucune note globale. Fixture sortie de la vraie route sur cinq cotations et un symbole inconnu ; check:tear-sheet 77 vérifications, smoke 21/21." },
     { "ref": "R32-0", "type": "lot", "titre": "Indicateurs techniques servis par l’API — Phase 0", "etat": "LIVRÉ", "pr": "#333", "note": "Décision A. Le front calcule sur la fenêtre affichée : sur 1M, SMA 50/200 et MACD absents, RSI de la même séance à −4,0/+7,0 points (CRWD 47,46 contre 40,46), 6 titres sur 6. 2 ans contre 3 ans : 0 écart. Série en rendement total : SMA 200 plus basse que sur le prix de 1,2 à 1,8 % (RIO, NVO, EOG). 47 Ko au pire pour les séries d’un an." },
-    { "ref": "R32-1", "type": "lot", "titre": "Indicateurs techniques — la route et l’outil MCP", "etat": "PRÊT", "pr": "—", "note": "GET /ticker/{s}/technicals et ticker_technicals sur la série 1day déjà lue, définitions ChartSchool, null nommé sous 200 séances, close_basis servi, séries d’un an sous paramètre seulement." },
-    { "ref": "R32-2", "type": "lot", "titre": "Indicateurs techniques — le front lit la route", "etat": "BLOQUÉ", "pr": "—", "note": "Après R32-1 : PricesChart et TechnicalStats lisent les valeurs servies au lieu de les calculer sur la fenêtre." },
+    { "ref": "R32-1", "type": "lot", "titre": "Indicateurs techniques — la route et l’outil MCP", "etat": "LIVRÉ", "pr": "#334", "note": "ticker_technicals et GET /technicals (100 outils) : SMA 50/200, Bollinger, RSI, MACD, ATR sur la série entière, jamais sur une fenêtre ; les 54 valeurs de la Phase 0 rejouées. null nommé (insufficient_history), close_basis servi, séries sous paramètre. Payload MCP à vérifier après déploiement." },
+    { "ref": "R32-2", "type": "lot", "titre": "Indicateurs techniques — le front lit la route", "etat": "PRÊT", "pr": "—", "note": "Front, après le déploiement de #334 : PricesChart et TechnicalStats lisent les valeurs servies au lieu de les calculer sur la fenêtre." },
     { "ref": "R33", "type": "lot", "titre": "Métadonnées : première cotation, place, fuseau (history_metadata)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Prix & Graphique. Source : yfinance." },
     { "ref": "R34", "type": "lot", "titre": "États comparables sur plusieurs périodes (XBRLS)", "etat": "BLOQUÉ", "pr": "—", "note": "Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R35", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Fondamentaux. Source : SEC Financial Statement and Notes · by_dimension." },
@@ -223,6 +223,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 08:10 UTC", "etape": "Pilote local (Sonnet) : R32-1, la route et l’outil ticker_technicals", "resultat": "Indicateurs calculés sur la série 1day entière aux définitions ChartSchool, 54 valeurs de la Phase 0 rejouées à 1,5·10⁻⁴ près, 100 outils MCP. PR #334.", "suite": "R32-2 : le front lit la route, après le déploiement de #334." },
     { "date": "2026-11-17 07:10 UTC", "etape": "Pilote local (Opus) : R32-0, Phase 0 des indicateurs techniques", "resultat": "Protocole poussé avant la lecture (3549cdf), six cotations sur 3 ans au MCP. Décision A : le front calcule ses indicateurs sur la fenêtre affichée (RSI de CRWD 47,46 sur 1M contre 40,46 sur 3 ans), 2 ans suffisent, la SMA 200 en rendement total est 1,2 à 1,8 % sous celle du prix chez RIO, NVO, EOG. PR #333.", "suite": "R32-1 : la route et l’outil ticker_technicals (aucune ligne F… PRÊT)." },
     { "date": "2026-11-17 06:40 UTC", "etape": "Pilote local (Opus) : R31-2 noté livré", "resultat": "front#95 fusionnée à 06:25 UTC par le pilote, quatre minutes avant ce réveil : la fiche synthèse est dans la Vue d’ensemble. Payload de ticker_tear_sheet vérifié en production (AIXA.DE : source composition, 25/26, ROIC null avec sa raison). Le lot R31 se clôt.", "suite": "R32 : indicateurs techniques servis par l’API." },
     { "date": "2026-11-17 05:45 UTC", "etape": "Pilote local (Opus) : R31-1, la fiche synthèse servie", "resultat": "GET /tear-sheet et ticker_tear_sheet (99 outils) : huit routes relues dans le processus, 26 champs choisis sans recalcul, outil, source, chemin et raison par concept. Coût à froid 7,47 s au pire, 0,45 à 0,82 s ensuite (critère 10 s, protocole poussé avant, 04e7032). Un outil muet ne fait tomber que ses concepts, vérifié sur le réel.", "suite": "R31-2 : la fiche dans la Vue d’ensemble (front) ; vérifier le payload MCP après déploiement." },

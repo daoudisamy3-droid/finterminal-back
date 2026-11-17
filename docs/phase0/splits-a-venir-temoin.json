@@ -1,0 +1,29 @@
+{
+ "read_at": "2026-11-17T22:05Z",
+ "tool": "ticker_dividends_splits (MCP FinTerminal)",
+ "note": "Transcrit a la main depuis le payload MCP : seuls les splits sont recopies (date locale de la cle yfinance, rapport tel que servi). Les quinze symboles du panel ET les cinq US hors protocole sont servis en `source: yfinance` : le temoin est l'historique de cours de Yahoo, pas une source independante (voir splits-a-venir.md §5).",
+ "symbols": [
+  {"symbol": "023150.KS", "source": "yfinance", "splits": [{"date": "2005-11-28", "ratio": 10}, {"date": "2026-10-19", "ratio": 2}]},
+  {"symbol": "205100.KQ", "source": "yfinance", "splits": [{"date": "2023-10-10", "ratio": 2}, {"date": "2023-12-27", "ratio": 1.011258}, {"date": "2026-11-02", "ratio": 0.2}]},
+  {"symbol": "688610.SS", "source": "yfinance", "splits": [{"date": "2026-10-19", "ratio": 1.4}]},
+  {"symbol": "9AM0.DU", "source": "yfinance", "splits": [{"date": "2026-10-19", "ratio": 0.016666666666666666}]},
+  {"symbol": "9AM0.F", "source": "yfinance", "splits": [{"date": "2026-10-19", "ratio": 0.016666666666666666}]},
+  {"symbol": "9AM1.DU", "source": "yfinance", "splits": []},
+  {"symbol": "9AM1.F", "source": "yfinance", "splits": [{"date": "2022-11-22", "ratio": 0.5}, {"date": "2023-11-17", "ratio": 0.3333333333333333}, {"date": "2026-10-19", "ratio": 0.016666666666666666}]},
+  {"symbol": "9AM1.MU", "source": "yfinance", "splits": [{"date": "2022-11-22", "ratio": 0.5}, {"date": "2023-11-17", "ratio": 0.3333333333333333}, {"date": "2026-10-19", "ratio": 0.016666666666666666}]},
+  {"symbol": "9AM1.SG", "source": "yfinance", "splits": []},
+  {"symbol": "ADV.MI", "source": "yfinance", "splits": [{"date": "2026-10-19", "ratio": 8}]},
+  {"symbol": "COL.XPHS", "source": "yfinance", "splits": []},
+  {"symbol": "GRT.F", "source": "yfinance", "splits": [{"date": "2025-09-08", "ratio": 0.1}, {"date": "2026-10-19", "ratio": 0.2}]},
+  {"symbol": "GRT.SG", "source": "yfinance", "splits": [{"date": "2026-10-19", "ratio": 0.2}]},
+  {"symbol": "GRT0.F", "source": "yfinance", "splits": [{"date": "2026-10-19", "ratio": 0.2}]},
+  {"symbol": "GRT0.MU", "source": "yfinance", "splits": [{"date": "2020-08-28", "ratio": 0.14285714285714285}, {"date": "2025-09-08", "ratio": 0.1}, {"date": "2026-10-19", "ratio": 0.2}]}
+ ],
+ "outside_protocol_us": [
+  {"symbol": "AMTD", "source": "yfinance", "splits": [{"date": "2022-11-22", "ratio": 0.5}, {"date": "2023-11-17", "ratio": 0.3333333333333333}, {"date": "2026-10-19", "ratio": 0.016666666666666666}]},
+  {"symbol": "CAPS", "source": "yfinance", "splits": [{"date": "1996-06-26", "ratio": 2}, {"date": "2019-09-10", "ratio": 0.001}, {"date": "2026-10-19", "ratio": 0.03333333333333333}]},
+  {"symbol": "FRGT", "source": "yfinance", "splits": [{"date": "2022-02-15", "ratio": 0.454}, {"date": "2023-03-24", "ratio": 0.1}, {"date": "2024-02-05", "ratio": 0.1}, {"date": "2024-09-25", "ratio": 0.04}, {"date": "2025-05-27", "ratio": 0.25}, {"date": "2025-12-15", "ratio": 0.2}, {"date": "2026-05-18", "ratio": 0.2}, {"date": "2026-10-19", "ratio": 0.1}]},
+  {"symbol": "GP", "source": "yfinance", "splits": [{"date": "2025-09-08", "ratio": 0.1}, {"date": "2026-10-19", "ratio": 0.2}]},
+  {"symbol": "INNID", "source": "yfinance", "splits": []}
+ ]
+}

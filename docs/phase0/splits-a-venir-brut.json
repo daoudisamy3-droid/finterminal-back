@@ -1,0 +1,5886 @@
+{
+ "read_at": "2026-11-17T22:04:32Z",
+ "url": "https://query1.finance.yahoo.com/v1/finance/visualization",
+ "fields": [
+  "ticker",
+  "companyshortname",
+  "startdatetime",
+  "optionable",
+  "old_share_worth",
+  "share_worth"
+ ],
+ "windows": {
+  "past": {
+   "start": "2026-10-19",
+   "end": "2026-11-16",
+   "columns": [
+    {
+     "id": "ticker",
+     "label": "Symbol",
+     "type": "STRING"
+    },
+    {
+     "id": "companyshortname",
+     "label": "Company",
+     "type": "STRING"
+    },
+    {
+     "id": "startdatetime",
+     "label": "Payable On",
+     "type": "DATE"
+    },
+    {
+     "id": "optionable",
+     "label": "Optionable?",
+     "type": "BOOLEAN"
+    },
+    {
+     "id": "old_share_worth",
+     "label": "Old Share Worth",
+     "type": "NUMBER"
+    },
+    {
+     "id": "share_worth",
+     "label": "Share Worth",
+     "type": "NUMBER"
+    }
+   ],
+   "rows": [
+    [
+     "023150.KS",
+     "Mhethanol Co Ltd",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "205100.KQ",
+     "Exem Co Ltd",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "688610.SS",
+     "Hefei I-TEK OptoElectronics Co Ltd",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "9AM0.DU",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "9AM0.F",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "9AM1.DU",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "9AM1.F",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "9AM1.MU",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "9AM1.SG",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "ADV.MI",
+     "Adventure SpA",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "AMTD",
+     "AMTD IDEA Group",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "CAPS",
+     "Capstone Holding Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "COL.XPHS",
+     "COL Financial Group Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "FRGT",
+     "Freight Technologies Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "GP",
+     "GreenPower Motor Co Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "GRT.F",
+     "GreenPower Motor Co Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "GRT.SG",
+     "GreenPower Motor Co Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "GRT0.F",
+     "GreenPower Motor Co Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "GRT0.MU",
+     "GreenPower Motor Co Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "GRT0.SG",
+     "GreenPower Motor Co Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "INNID",
+     "Innovaro Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     200,
+     1
+    ],
+    [
+     "J7W.SG",
+     "Capstone Holding Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "J7W0.DU",
+     "Capstone Holding Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "J7W0.F",
+     "Capstone Holding Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "J7W0.SG",
+     "Capstone Holding Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "JATTAINDUS.BO",
+     "Jattashankar Industries Ltd",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "L1Q.HM",
+     "Adventure SpA",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "L1Q.MU",
+     "Adventure SpA",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "L1Q0.F",
+     "Adventure SpA",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "L1Q0.HM",
+     "Adventure SpA",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "L1Q0.MU",
+     "Adventure SpA",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "O0W.F",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "O0W.MU",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "O0W.SG",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "OBAI",
+     "Our Bond Inc",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "SNDY.TO",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "TLD.VN",
+     "Thang Long Urban Development and Construction Investment JSC",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     100,
+     105
+    ],
+    [
+     "WC7.F",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "WC7.SG",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "WLBMD",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "WM.TO",
+     "Sunday Lake Gold Corp",
+     "2026-10-19T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "009140.KS",
+     "KIE",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "057540.KQ",
+     "Omnisystem Co Ltd",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "093240.KQ",
+     "Hyungji Elite Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "093240.KS",
+     "Hyungji Elite Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "0K2H.IL",
+     "Moleculin Biotech Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "56U0.SG",
+     "Revelation Biosciences Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "CLOV.KA",
+     "Clover Pakistan Ltd",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     100,
+     115
+    ],
+    [
+     "HENI",
+     "Hinto Energy Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "HENID",
+     "Catali Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "MBRX",
+     "Moleculin Biotech Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "MOL0.MU",
+     "Moleculin Biotech Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "NGTFD",
+     "NightFood Holdings Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     150,
+     1
+    ],
+    [
+     "REVB",
+     "Revelation Biosciences Inc",
+     "2026-10-20T04:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "117670.KQ",
+     "Alphachips Inc",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "254120.KQ",
+     "Xavis Co Ltd",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "254120.KS",
+     "Xavis Co Ltd",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "EHGO",
+     "Eshallgo Inc",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "HWM.BA",
+     "Howmet Aerospace Inc",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     1,
+     52
+    ],
+    [
+     "NM1.SG",
+     "Satsuma Technology PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     200,
+     1
+    ],
+    [
+     "POM",
+     "Pomdoctor Ltd",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SCLP-GB.AQ",
+     "Scancell Holdings PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SCLP.L",
+     "Scancell Holdings PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SCNLD",
+     "Scancell Holdings PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SCNLF",
+     "Scancell Holdings PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SCP.F",
+     "Scancell Holdings PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SCP0.F",
+     "Scancell Holdings PLC",
+     "2026-10-21T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "368600.KS",
+     "ICH Co Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "AO7.F",
+     "Blue Star Helium Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "AXNX",
+     "Axonex AI Group Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     5,
+     2
+    ],
+    [
+     "BNL.AX",
+     "Blue Star Helium Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "BPV.CR",
+     "Banco Provincial SA",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "BSNLD",
+     "Blue Star Helium Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "BSNLF",
+     "Blue Star Helium Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "DKI",
+     "Darkiris Inc",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "DTPP.CA",
+     "Delta For Printing & Packaging",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "JSWDULUX.NS",
+     "JSW Dulux Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "PTN.CR",
+     "Protinal CA",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "SITIY",
+     "SITC International Holdings Co Ltd",
+     "2026-10-22T04:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "011810.KS",
+     "STX Corp",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "0VU2.DU",
+     "Lufax Holding Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "0VU2.F",
+     "Lufax Holding Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "0VU2.MU",
+     "Lufax Holding Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "0VU2.SG",
+     "Lufax Holding Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "6162.HK",
+     "China Tianrui Automotive Interiors Co Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "688809.SS",
+     "Maxone Semiconductor (Suzhou) Co Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "AZADIND.BO",
+     "Azad India Mobility Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "AZADIND.NS",
+     "Azad India Mobility Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "BLGV.CN",
+     "Belgravia Hartford Capital Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "BLGVD",
+     "Belgravia Hartford Capital Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "CTAMD",
+     "China Tianrui Automotive Interiors Co Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "ECA.DU",
+     "Belgravia Hartford Capital Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "ECA0.DU",
+     "Belgravia Hartford Capital Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "ECA0.F",
+     "Belgravia Hartford Capital Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "ECA0.SG",
+     "Belgravia Hartford Capital Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "HCAI",
+     "Huachen AI Parking Management Technology Holding Co Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "LU",
+     "Lufax Holding Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MIA-H.V",
+     "Mista Resources Inc",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "NIVF",
+     "NewGenIvf Group Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "PASW",
+     "Ping An Biomedical Co Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "TITANBIO.BO",
+     "Titan Biotech Ltd",
+     "2026-10-23T04:00:00.000Z",
+     false,
+     4,
+     5
+    ],
+    [
+     "2360.SR",
+     "Saudi Vitrified Clay Pipes Co",
+     "2026-10-25T04:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "290650.KQ",
+     "L&C BIO Co Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "2RY3.F",
+     "China SXT Pharmaceuticals Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "4MR0.SG",
+     "Healthcare Triangle Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "5MP3.F",
+     "Biodexa Pharmaceuticals PLC",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "5MP3.SG",
+     "Biodexa Pharmaceuticals PLC",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "AIFL.BO",
+     "Ashapura Intimates Fashion Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     43,
+     1
+    ],
+    [
+     "AMI.DE",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AMI.SG",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AMI0.DE",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AMI0.DU",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AMI0.F",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AMI0.MU",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AMI0.SG",
+     "Medondo Holding AG",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AZTR",
+     "Azitra Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "BDRX",
+     "Biodexa Pharmaceuticals PLC",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "BUUU",
+     "BUUU Group Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "CHOW",
+     "ChowChow Cloud International Holdings Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "COCH",
+     "Envoy Medical Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "GCTK",
+     "GlucoTrack Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "HCTI",
+     "Healthcare Triangle Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "HKPD",
+     "Cellyan Biotechnology Co Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "IPW",
+     "iPower Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     12,
+     1
+    ],
+    [
+     "LHSW",
+     "Lianhe Sowell International Group Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "MIDAAS.BO",
+     "Midaas Fashions Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "MTVFR.MI",
+     "Mondo TV France SA",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "PPCB",
+     "Propanc Biopharma Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SBFM",
+     "Sunshine Biopharma Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "SXTC",
+     "China SXT Pharmaceuticals Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "TALWALKARS.BO",
+     "Talwalkars Better Value Fitness Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     41,
+     1
+    ],
+    [
+     "TWG",
+     "Top Wealth Group Holding Ltd",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "WCCPD",
+     "War Labs Defense Technologies Inc",
+     "2026-10-26T04:00:00.000Z",
+     false,
+     200,
+     1
+    ],
+    [
+     "058820.KQ",
+     "CMG Pharmaceutical Co Ltd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "1BT.DU",
+     "Enlivex Ltd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     16,
+     1
+    ],
+    [
+     "1BT.F",
+     "Enlivex Ltd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     16,
+     1
+    ],
+    [
+     "1BT.SG",
+     "Enlivex Ltd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     16,
+     1
+    ],
+    [
+     "215790.KS",
+     "Inno Instrument Inc",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "22S1.SG",
+     "Nuwellis Inc",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "4270.SR",
+     "Saudi Printing & Packaging Co",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "7207.KL",
+     "Success Transformer Corp Bhd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     50,
+     51
+    ],
+    [
+     "AKN.L",
+     "Arkadian Strategic Metals PLC",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     1500,
+     1
+    ],
+    [
+     "ALBA-GB.AQ",
+     "Arkadian Strategic Metals PLC",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     1500,
+     1
+    ],
+    [
+     "ALBAF",
+     "Arkadian Strategic Metals PLC",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     1500,
+     1
+    ],
+    [
+     "ENLV",
+     "Enlivex Ltd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     16,
+     1
+    ],
+    [
+     "INB.AB",
+     "Invest Bank PSC",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     82,
+     1
+    ],
+    [
+     "LMS.SI",
+     "Lms Compliance Ltd",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     5,
+     6
+    ],
+    [
+     "NUWE",
+     "Nuwellis Inc",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "PARA",
+     "Parabolic Technologies Inc",
+     "2026-10-27T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "095910.KQ",
+     "S-Energy Co Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "1842.HK",
+     "Grown Up Group Investment Holdings Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "2063.TWO",
+     "Sheh Kai Precision Co Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     1000,
+     1099
+    ],
+    [
+     "4W1.F",
+     "White Cliff Minerals Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "DSH.VN",
+     "Dong Son Holdings JSC",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     100,
+     112
+    ],
+    [
+     "FXT.DE",
+     "Finexity AG",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "FXT.DU",
+     "Finexity AG",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "FXT.F",
+     "Finexity AG",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "FXT.MU",
+     "Finexity AG",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "HVNVY",
+     "Havas NV",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "ORM.AQ",
+     "Ormonde Mining PLC",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "ORQ.F",
+     "Ormonde Mining PLC",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "ORQ1.SG",
+     "Ormonde Mining PLC",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "WCMLD",
+     "White Cliff Minerals Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "WCMLF",
+     "White Cliff Minerals Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "WCNDE.AX",
+     "White Cliff Minerals Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "XTKGF",
+     "X3 Holdings Co Ltd",
+     "2026-10-28T04:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "052400.KQ",
+     "KONA I Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "0NV7.IL",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "1VID.MI",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "2382.SR",
+     "Ades Holding Co",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "362A.T",
+     "Exeo Holdings Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "4207.TWO",
+     "Taiw Fructose Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1000,
+     950
+    ],
+    [
+     "471.DU",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471.F",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471.HA",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471.HM",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471.MU",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471.SG",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471A.F",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471A.HA",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471A.HM",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "471A.MU",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "5355.TWO",
+     "Gia Tzoong Enterprise Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1000,
+     466
+    ],
+    [
+     "5AV.F",
+     "Gunsynd PLC",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     12,
+     1
+    ],
+    [
+     "5AV0.F",
+     "Gunsynd PLC",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     12,
+     1
+    ],
+    [
+     "5AV0.SG",
+     "Gunsynd PLC",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     12,
+     1
+    ],
+    [
+     "6036.N",
+     "KeePer Technical Laboratory Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "6036.T",
+     "KeePer Technical Laboratory Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "6574.T",
+     "Convano Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "6787.T",
+     "Meiko Electronics Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "8176.TWO",
+     "Z-Com Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1000,
+     834
+    ],
+    [
+     "ALAR.CN",
+     "Alaros Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "ATYR",
+     "aTyr Pharma Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "AXG",
+     "Solowin Holdings Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     200,
+     1
+    ],
+    [
+     "BLZDB.AX",
+     "Blaze Minerals Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "CHANDNIMACH.BO",
+     "Chandni Machines Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "ENHA",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "GUN.L",
+     "Gunsynd PLC",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     12,
+     1
+    ],
+    [
+     "K7J.F",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J.HA",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J.HM",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J.SG",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J0.F",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J0.HA",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J0.HM",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "K7J0.SG",
+     "Enhanced Group Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MEC.F",
+     "Meiko Electronics Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "MEC.HM",
+     "Meiko Electronics Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "MEC.SG",
+     "Meiko Electronics Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "MKOEF",
+     "Meiko Electronics Co Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "N59.F",
+     "Alaros Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "OMEX",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "OYM.DU",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "OYM.F",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "OYM.HA",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "OYM1.BE",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "OYM1.F",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "OYM1.HA",
+     "Odyssey Marine Exploration Inc",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "TCB.VN",
+     "Vietnam Technological and Commercial Joint Stock bank",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     100,
+     150
+    ],
+    [
+     "VDRFF",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VID.MC",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VID.VI",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VIDe.XC",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VIR.DU",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VIR.F",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VIR.HA",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VIR.HM",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "VIR.MU",
+     "Vidrala SA",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "WDAM.QA",
+     "Widam Food Co",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "Y5F0.DU",
+     "Solowin Holdings Ltd",
+     "2026-10-29T04:00:00.000Z",
+     false,
+     200,
+     1
+    ],
+    [
+     "043610.KQ",
+     "KT Genie Music Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "27G0.F",
+     "Clarity Metals Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "27G0.MU",
+     "Clarity Metals Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "27G0.SG",
+     "Clarity Metals Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "CCCU.CN",
+     "Critical Copper Mining Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "CLGCD",
+     "Critical Copper Mining Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "CLGCF",
+     "Clarity Metals Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "F54.F",
+     "Critical Copper Mining Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "F54.MU",
+     "Critical Copper Mining Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "F54.SG",
+     "Critical Copper Mining Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "GALAGEX.BO",
+     "Galaxy Agrico Exports Ltd",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "IVF",
+     "INVO Fertility Inc",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "MASK",
+     "3 E Network Technology Group Ltd",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "MEEIND.BO",
+     "Meenakshi India Ltd",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "NXXT",
+     "NextNRG Inc",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "PRIS.L",
+     "Pristine Capital PLC",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "RUBI",
+     "Rubico Inc",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "SCAG",
+     "Scage Future",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     15,
+     1
+    ],
+    [
+     "STRK.TA",
+     "Stark Power Ltd",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "VDS.VN",
+     "Viet Dragon Securities Corp",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "VIDN.MX",
+     "Vidrala SA",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     20,
+     21
+    ],
+    [
+     "WFF",
+     "WF Holding Ltd",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "WHLR",
+     "Wheeler Real Estate Investment Trust Inc",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "ZN41.F",
+     "Rubico Inc",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "ZONE",
+     "Zone Frontier Inc",
+     "2026-10-30T04:00:00.000Z",
+     false,
+     60,
+     1
+    ],
+    [
+     "1351.HK",
+     "Bright Future Technology Holdings Ltd",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "205100.KS",
+     "Exem Co Ltd",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "ANLON.NS",
+     "Anlon Technology Solutions Ltd",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     5,
+     7
+    ],
+    [
+     "H0T1.F",
+     "VCI Global Ltd",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     18,
+     1
+    ],
+    [
+     "MERCN.IS",
+     "Mercan Kimya Sanayi ve Ticaret AS",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     100,
+     300
+    ],
+    [
+     "RETO",
+     "ReTo Eco-Solutions Inc",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "VCIG",
+     "VCI Global Ltd",
+     "2026-11-02T05:00:00.000Z",
+     false,
+     18,
+     1
+    ],
+    [
+     "0L8B.IL",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "9553.SR",
+     "Molan Steel Co",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "BJDX",
+     "Bluejay Diagnostics Inc",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "PCU.DU",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "PCU.F",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "PCU.HA",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "PCU.HM",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "PCU.MU",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "PCU.SG",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "PPGL.JK",
+     "PT Prima Globalindo Logistik Tbk",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     6,
+     10
+    ],
+    [
+     "SCCO",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "SCCO.BA",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "SCCO.LM",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "SCCO.MX",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "SCCOCO.CL",
+     "Southern Copper Corp",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "SEQL3.SA",
+     "Sequoia Logistica E Transportes SA",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     150,
+     1
+    ],
+    [
+     "TCSA3.SA",
+     "Tecnisa SA",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "UFG",
+     "Uni-Fuels Holdings Ltd",
+     "2026-11-03T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "018000.KQ",
+     "Unison Co Ltd",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "050090.KQ",
+     "BK Holdings Co Ltd",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "290560.KS",
+     "Parataxis Ethereum Inc",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "418620.KS",
+     "E8 Co Ltd",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "CCC.VN",
+     "CDC Construction JSC",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     100,
+     104
+    ],
+    [
+     "CONCORDBIO.BO",
+     "Concord Biotech Ltd",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "CONCORDBIO.NS",
+     "Concord Biotech Ltd",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "PC1.VN",
+     "PC1 Group JSC",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     100,
+     115
+    ],
+    [
+     "WKOL.CA",
+     "SA de Wadi-Kom-Ombo",
+     "2026-11-04T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "072770.KQ",
+     "Memray Bt Co Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "22N.MU",
+     "22nd Century Group Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     58,
+     1
+    ],
+    [
+     "3714.TW",
+     "Ennostar Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     1000,
+     542
+    ],
+    [
+     "8YF0.F",
+     "Cizzle Brands Corp",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "AOTUF",
+     "Precinct Properties NZ Ltd & Precinct Properties Investments Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     17,
+     16
+    ],
+    [
+     "CZZL.NE",
+     "Cizzle Brands Corp",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "CZZLF",
+     "Cizzle Brands Corp",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "ECO.VN",
+     "Viet Nam ECO Plastic Technology JSC",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     50,
+     53
+    ],
+    [
+     "EZGO",
+     "EZGO Technologies Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     3,
+     1
+    ],
+    [
+     "GNRL.BO",
+     "Gujarat Natural Resources Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "GNRL.NS",
+     "Gujarat Natural Resources Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "INM",
+     "InMed Pharmaceuticals Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "LSEVL.KA",
+     "Lse Ventures Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     100,
+     105
+    ],
+    [
+     "MWG.DU",
+     "InMed Pharmaceuticals Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MWG.F",
+     "InMed Pharmaceuticals Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MWG.MU",
+     "InMed Pharmaceuticals Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MWG.SG",
+     "InMed Pharmaceuticals Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "PCT.NZ",
+     "Precinct Properties NZ Ltd & Precinct Properties Investments Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     17,
+     16
+    ],
+    [
+     "STARLITE.BO",
+     "Starlite Components Ltd",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     100,
+     0
+    ],
+    [
+     "UWHR",
+     "Uwharrie Capital Corp",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "XXII",
+     "22nd Century Group Inc",
+     "2026-11-05T05:00:00.000Z",
+     false,
+     58,
+     1
+    ],
+    [
+     "0187.KL",
+     "BCM Alliance Bhd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "037330.KQ",
+     "Inzi Display Co Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "043340.KQ",
+     "Essen Tech Co Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "4LF0.DU",
+     "Canamera Energy Metals Corp",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "4LF0.F",
+     "Canamera Energy Metals Corp",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "4LF0.HA",
+     "Canamera Energy Metals Corp",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "4LF0.MU",
+     "Canamera Energy Metals Corp",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "8TP0.F",
+     "HyTerra Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "AIIO",
+     "Robo.ai Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "CDT",
+     "CDT Equity Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "EMET.CN",
+     "Canamera Energy Metals Corp",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "EMETF",
+     "Canamera Energy Metals Corp",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     6,
+     1
+    ],
+    [
+     "HYT.AX",
+     "HyTerra Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "HYTDC.AX",
+     "HyTerra Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "HYTLF",
+     "HyTerra Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "J4T.DU",
+     "Onconetix Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "J4T.F",
+     "Onconetix Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "J4T.SG",
+     "Onconetix Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "JSPR",
+     "Jasper Therapeutics Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "K2I0.F",
+     "ReeXploration Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "K2I0.SG",
+     "ReeXploration Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "KMEW.BO",
+     "Knowledge Marine & Engineering Works Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KMEW.NS",
+     "Knowledge Marine & Engineering Works Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "NEXR",
+     "Nexera Technologies Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "NWGL",
+     "CL Workshop Group Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     80,
+     1
+    ],
+    [
+     "ONCO",
+     "Onconetix Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "OTCO.BO",
+     "OTCO International Ltd",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "PSSI.JK",
+     "PT IMC Pelita Logistik Tbk",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     30,
+     31
+    ],
+    [
+     "REE.V",
+     "ReeXploration Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "TOPS",
+     "TOP Ships Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "UER.SG",
+     "TOP Ships Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "UER0.F",
+     "TOP Ships Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "UER0.MU",
+     "TOP Ships Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "W9V0.DU",
+     "Robo.ai Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "W9V0.MU",
+     "Robo.ai Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "ZK71.F",
+     "CDT Equity Inc",
+     "2026-11-06T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "0H8I.IL",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "4534.TWO",
+     "Trinity Precision Technology Co Ltd",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     1000,
+     792
+    ],
+    [
+     "80W0.MU",
+     "Nexentis Technologies Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "80W0.SG",
+     "Nexentis Technologies Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "ADGM",
+     "Adagio Medical Holdings Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "ALPS",
+     "ALPS Group Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "ARAY",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "BVU3.F",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "BVU3.HA",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "BVU3.HM",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "BVU3.MU",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "BVU3.SG",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "C88.DU",
+     "Hydaway Digital Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "C88.F",
+     "Hydaway Digital Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "CISS",
+     "C3is Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "HIDDF",
+     "Hydaway Digital Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "HIDE.V",
+     "Hydaway Digital Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "LORD.CN",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "LRDJF",
+     "St. James Gold Corp",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "MMT",
+     "Aberdeen Multi-Market Income",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "NXTS",
+     "Nexentis Technologies Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "SMX",
+     "SMX (Security Matters) PLC",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "STKH",
+     "Steakholder Foods Ltd",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WCT",
+     "Wellchange Holdings Co Ltd",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "XEJ.DU",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "XEJ.F",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "XEJ.HA",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "XEJ.HM",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "XEJ.MU",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "XEJ.SG",
+     "Accuray Inc",
+     "2026-11-09T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "027830.KQ",
+     "Daesung Private Equity Inc",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "033050.KQ",
+     "Jeongmoon Information Co Ltd",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "1142.HK",
+     "E&P Global Holdings Ltd",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "26O.F",
+     "New Age Exploration Ltd",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "2ZT1.F",
+     "Acheter-Louer Fr SA",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "2ZT1.MU",
+     "Acheter-Louer Fr SA",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "2ZT1.SG",
+     "Acheter-Louer Fr SA",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "4LU.DU",
+     "GEE Group Inc",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "4LU.F",
+     "GEE Group Inc",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "4LU.MU",
+     "GEE Group Inc",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "603596.SS",
+     "Bethel Automotive Safety Systems Co Ltd",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "ALALO.PA",
+     "Acheter-Louer Fr SA",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "ALALOp.XC",
+     "Acheter-Louer Fr SA",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "JOB",
+     "GEE Group Inc",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "NAE.AX",
+     "New Age Exploration Ltd",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "NCI",
+     "Neo-Concept International Group Holdings Ltd",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "OFAL",
+     "OFA Group",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SLXN",
+     "Silexion Therapeutics Corp",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     24,
+     1
+    ],
+    [
+     "VPI.VN",
+     "Van Phu - Invest Investment JSC",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "WDL1.DE",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WDL1.DU",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WDL1.F",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WDL1.HA",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WDL1.HM",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WDL1.MU",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "WDL1.SG",
+     "Nakiki SE",
+     "2026-11-10T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "288980.KS",
+     "Moadata Co Ltd",
+     "2026-11-11T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "7523.T",
+     "Art Vivant Co Ltd",
+     "2026-11-11T05:00:00.000Z",
+     false,
+     618000,
+     1
+    ],
+    [
+     "BMI.VN",
+     "Bao minh Insurance Corp",
+     "2026-11-11T05:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "LBS-PA.TO",
+     "Life & Banc Split Corp",
+     "2026-11-11T05:00:00.000Z",
+     false,
+     100,
+     112
+    ],
+    [
+     "LBS.TO",
+     "Life & Banc Split Corp",
+     "2026-11-11T05:00:00.000Z",
+     false,
+     100,
+     112
+    ],
+    [
+     "SBC.TO",
+     "Brompton Split Banc Corp",
+     "2026-11-11T05:00:00.000Z",
+     false,
+     100,
+     110
+    ],
+    [
+     "1808.TW",
+     "Run Long Construction Co Ltd",
+     "2026-11-12T05:00:00.000Z",
+     false,
+     1000,
+     800
+    ],
+    [
+     "9577.SR",
+     "Dar Almarkabah For Renting Cars Co",
+     "2026-11-12T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "ARAI",
+     "Arrive AI Inc",
+     "2026-11-12T05:00:00.000Z",
+     false,
+     48,
+     1
+    ],
+    [
+     "CANA.CA",
+     "Suez Canal Bank",
+     "2026-11-12T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "LFBCF",
+     "Life & Banc Split Corp",
+     "2026-11-12T05:00:00.000Z",
+     false,
+     100,
+     112
+    ],
+    [
+     "0381.HK",
+     "AOM International Group Co Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "8179.HK",
+     "Palinda Group Holdings Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "COSM",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "DBT.VN",
+     "Ben Tre Pharmaceutical JSC",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     100,
+     107
+    ],
+    [
+     "DHARTI.BO",
+     "Dharti Proteins Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "EFY.MU",
+     "PharmaCyte Biotech Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     19,
+     1
+    ],
+    [
+     "HUBC",
+     "Hub Cyber Security Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "MACTER.KA",
+     "Macter International Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "PASHUPATI.BO",
+     "Pashupati Cotspin Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     2,
+     5
+    ],
+    [
+     "PASHUPATI.NS",
+     "Pashupati Cotspin Ltd",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     2,
+     5
+    ],
+    [
+     "PMCB",
+     "PharmaCyte Biotech Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     19,
+     1
+    ],
+    [
+     "V67A.DU",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "V67A.F",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "V67A.HA",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "V67A.HM",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "V67A.MU",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "V67A.SG",
+     "Cosmos Health Inc",
+     "2026-11-13T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "047400.KS",
+     "Union Materials Corp",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "0JQ2.IL",
+     "Kala Bio Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "27F.DU",
+     "Kala Bio Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "27F.HM",
+     "Kala Bio Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "27F.SG",
+     "Kala Bio Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "62U1.MU",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "62U1.SG",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "62U2.DU",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "62U2.HA",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "62U2.HM",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "8297.HK",
+     "Ocean Star Technology Group Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "8366.HK",
+     "Zhejiang United Investment Holdings Group Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "ALC.AX",
+     "Alcidion Group Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "BBLS.TA",
+     "Bubbles Intergroup Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "BNAGROCHEM.BO",
+     "BN Agrochem Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "BNAGROCHEM.NS",
+     "BN Agrochem Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     10
+    ],
+    [
+     "DFSC",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "DFSC.V",
+     "DEFSEC Technologies Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "EMBJ",
+     "Embraer SA",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "EMY.DU",
+     "Embraer SA",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "EMY.F",
+     "Embraer SA",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "EMY.HA",
+     "Embraer SA",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "EMY.HM",
+     "Embraer SA",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "KALA",
+     "Kala Bio Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "NCT",
+     "Intercont (Cayman) Ltd",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "SGRX",
+     "Sangrix Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     8,
+     1
+    ],
+    [
+     "TGL",
+     "Treasure Global Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     24,
+     1
+    ],
+    [
+     "YMT",
+     "Yimutian Inc",
+     "2026-11-16T05:00:00.000Z",
+     false,
+     10,
+     1
+    ]
+   ],
+   "total": 458,
+   "pages": 5
+  },
+  "future": {
+   "start": "2026-11-17",
+   "end": "2026-12-17",
+   "columns": [
+    {
+     "id": "ticker",
+     "label": "Symbol",
+     "type": "STRING"
+    },
+    {
+     "id": "companyshortname",
+     "label": "Company",
+     "type": "STRING"
+    },
+    {
+     "id": "startdatetime",
+     "label": "Payable On",
+     "type": "DATE"
+    },
+    {
+     "id": "optionable",
+     "label": "Optionable?",
+     "type": "BOOLEAN"
+    },
+    {
+     "id": "old_share_worth",
+     "label": "Old Share Worth",
+     "type": "NUMBER"
+    },
+    {
+     "id": "share_worth",
+     "label": "Share Worth",
+     "type": "NUMBER"
+    }
+   ],
+   "rows": [
+    [
+     "3008.SR",
+     "Al Kathiri Holding Co",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "4758.KL",
+     "Ancom Nylex Bhd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     101
+    ],
+    [
+     "6SJA.F",
+     "SelectQuote Inc",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "6SJA.MU",
+     "SelectQuote Inc",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "9008.KL",
+     "Tegra Bhd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "ALTOO.PA",
+     "Toosla SA",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     3334,
+     1
+    ],
+    [
+     "EDBL",
+     "Edible Garden AG Inc",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "FCDH",
+     "Forcendra Holding Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "LOBO",
+     "Lobo Technologies Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MOBX",
+     "Mobix Labs Inc",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "NTL.NZ",
+     "New Talisman Gold Mines Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "O1E.F",
+     "Otto Energy Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "O1E.HA",
+     "Otto Energy Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "O1E.HM",
+     "Otto Energy Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "O1E.MU",
+     "Otto Energy Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "OELDB.AX",
+     "Otto Energy Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "OTTEF",
+     "Otto Energy Ltd",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "RCT",
+     "RedCloud Holdings PLC",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "SENEA",
+     "Seneca Foods Corp",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "SENEB",
+     "Seneca Foods Corp",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "SLQT",
+     "SelectQuote Inc",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "W6Q.F",
+     "Toosla SA",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     3334,
+     1
+    ],
+    [
+     "W6Q.HA",
+     "Toosla SA",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     3334,
+     1
+    ],
+    [
+     "W6Q.HM",
+     "Toosla SA",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     3334,
+     1
+    ],
+    [
+     "W6Q.MU",
+     "Toosla SA",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     3334,
+     1
+    ],
+    [
+     "W6Q.SG",
+     "Toosla SA",
+     "2026-11-17T05:00:00.000Z",
+     false,
+     3334,
+     1
+    ],
+    [
+     "206400.KS",
+     "Beno TNR Inc",
+     "2026-11-18T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "MKDW",
+     "MKDWell Tech Inc",
+     "2026-11-18T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "SPWR",
+     "SunPower Inc",
+     "2026-11-18T05:00:00.000Z",
+     false,
+     35,
+     1
+    ],
+    [
+     "0659.HK",
+     "CTF Services Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "2F50.F",
+     "Scinai Immunotherapeutics Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "2F50.MU",
+     "Scinai Immunotherapeutics Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "2F50.SG",
+     "Scinai Immunotherapeutics Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "36G0.F",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "36G0.HA",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "36G0.HM",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "36G0.MU",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "36G0.SG",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "6861.T",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "8291.TWO",
+     "ShineMore Technology Materials Co Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1000,
+     490
+    ],
+    [
+     "C4Q.F",
+     "Cromwell Property Group",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "C4Q.HA",
+     "Cromwell Property Group",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "C4Q.HM",
+     "Cromwell Property Group",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "C4Q.MU",
+     "Cromwell Property Group",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "CMP.CN",
+     "CMP Mining Inc",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "CMW.AX",
+     "Cromwell Property Group",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "CMWCF",
+     "Cromwell Property Group",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "GBM.AX",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "GBMRF",
+     "GBM Resources Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "KEE.DU",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KEE.F",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KEE.HA",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KEE.HM",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KEE.MU",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KEE.SG",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KEYN.MX",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "KYCCF",
+     "Keyence Corp",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "LICN",
+     "Lichen International Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "META-F.BK",
+     "Meta Corp PCL",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     41,
+     1
+    ],
+    [
+     "META-R.BK",
+     "Meta Corp PCL",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     41,
+     1
+    ],
+    [
+     "META.BK",
+     "Meta Corp PCL",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     41,
+     1
+    ],
+    [
+     "NWS.DU",
+     "CTF Services Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "NWS.F",
+     "CTF Services Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "NWSZF",
+     "CTF Services Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     10,
+     11
+    ],
+    [
+     "SCNI",
+     "Scinai Immunotherapeutics Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "SOS",
+     "SOS Ltd",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "WELL-F.BK",
+     "Well Management Corporation PCL",
+     "2026-11-19T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "304840.KS",
+     "TimeX AI Inc",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "4GE.DU",
+     "Grupo Mexico SAB de CV",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     194,
+     195
+    ],
+    [
+     "4GE.F",
+     "Grupo Mexico SAB de CV",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     194,
+     195
+    ],
+    [
+     "4GE.MU",
+     "Grupo Mexico SAB de CV",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     194,
+     195
+    ],
+    [
+     "4GE.SG",
+     "Grupo Mexico SAB de CV",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     194,
+     195
+    ],
+    [
+     "71F.F",
+     "Virginia National Bankshares Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "7854.KL",
+     "Timberwell Bhd",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "AIR.V",
+     "Clean Air Metals Inc",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AIRI",
+     "Air Industries Group",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "BW9.DE",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "BW9.DU",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "BW9.F",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "BW9.SG",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "CKU.F",
+     "Clean Air Metals Inc",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "CKU.MU",
+     "Clean Air Metals Inc",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "CLRMF",
+     "Clean Air Metals Inc",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "GMBXF",
+     "Grupo Mexico SAB de CV",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     194,
+     195
+    ],
+    [
+     "GMEXICOB.MX",
+     "Grupo Mexico SAB de CV",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     194,
+     195
+    ],
+    [
+     "GNS",
+     "Genius Group Ltd",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "NTCL",
+     "Netclass Technology Inc",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "SNDK",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "SNDK.LM",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "SNDK.VI",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "SNDK1.MX",
+     "SanDisk Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     8
+    ],
+    [
+     "VABK",
+     "Virginia National Bankshares Corp",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "YH1.DU",
+     "Air Industries Group",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YH1.F",
+     "Air Industries Group",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YH1.SG",
+     "Air Industries Group",
+     "2026-11-20T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "1440.HK",
+     "Star Shine Holdings Group Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "33M0.F",
+     "Rallybio Corp",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "81E.F",
+     "AgroGeneration SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     110,
+     1
+    ],
+    [
+     "81E.HA",
+     "AgroGeneration SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     110,
+     1
+    ],
+    [
+     "81E.HM",
+     "AgroGeneration SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     110,
+     1
+    ],
+    [
+     "81E.MU",
+     "AgroGeneration SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     110,
+     1
+    ],
+    [
+     "81E.SG",
+     "AgroGeneration SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     110,
+     1
+    ],
+    [
+     "ALAGR.PA",
+     "AgroGeneration SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     110,
+     1
+    ],
+    [
+     "FASA3.SA",
+     "Fasa SA",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     37,
+     1
+    ],
+    [
+     "ITP",
+     "IT Tech Packaging Inc",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     40,
+     1
+    ],
+    [
+     "RLYB",
+     "Rallybio Corp",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "TOPP",
+     "Toppoint Holdings Inc",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YRRA.DU",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YRRA.F",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YRRA.HA",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YRRA.HM",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "YRRA.MU",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "ZIP.AX",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "ZIZTF",
+     "Zip Co Ltd",
+     "2026-11-23T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "038060.KQ",
+     "Lumens Bios Co Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "1TT.AX",
+     "Thrive Tribe Technologies Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "334970.KS",
+     "Prestige Biologics Co Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "347770.KS",
+     "PIMS Inc",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "3666.HK",
+     "Shanghai XNG Holdings Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "417180.KS",
+     "Finger Story Co Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "4I70.F",
+     "Granite Real Estate Investment Trust",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "4I70.MU",
+     "Granite Real Estate Investment Trust",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "ADN.AX",
+     "Andromeda Metals Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "ANDMF",
+     "Andromeda Metals Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "AZM.F",
+     "Andromeda Metals Ltd",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "BLDN.QA",
+     "Baladna QPSC",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     20,
+     23
+    ],
+    [
+     "GRT-UN.TO",
+     "Granite Real Estate Investment Trust",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "GRTUF",
+     "Granite Real Estate Investment Trust",
+     "2026-11-24T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "0MKW.IL",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "1VIS.MI",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "8401.HK",
+     "Hua Xia Water Group Ltd",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "AMOSF",
+     "Atomos Ltd",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "AMS.AX",
+     "Atomos Ltd",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "CUT.F",
+     "Enova Mining Ltd",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "ENV.AX",
+     "Enova Mining Ltd",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "M4M.AX",
+     "Macro Metals Ltd",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     9,
+     1
+    ],
+    [
+     "VIS.DU",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VIS.F",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VIS.HA",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VIS.HM",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VIS.MC",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VIS.MU",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VIS.VI",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VISCN.MX",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VISe.XC",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "VSCFF",
+     "Viscofan SA",
+     "2026-11-25T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "0W8R.IL",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "1EZ0.DU",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "1EZ0.F",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "1EZ0.HA",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "1EZ0.HM",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "1EZ0.MU",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "1EZ0.SG",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "4738.TWO",
+     "Tatung Fine Chemicals Co Ltd",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     1000,
+     224
+    ],
+    [
+     "8547.HK",
+     "Pacific Legend Group Ltd",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "ALEUP.PA",
+     "Europlasma SA",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     10000,
+     1
+    ],
+    [
+     "EDO.AX",
+     "El Dorado Goldfields Ltd",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "GDA.VN",
+     "Ton Dong A Corp",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     100,
+     110
+    ],
+    [
+     "LIB.AX",
+     "Liberty Metals Ltd",
+     "2026-11-26T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "0271.HK",
+     "Asiasec Properties Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "0810.HK",
+     "China Castson 81 Finance Co Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "138A.N",
+     "Hikari Food Service Co Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "138A.T",
+     "Hikari Food Service Co Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "3374.T",
+     "Naigai Tec Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     2
+    ],
+    [
+     "4616.N",
+     "Kawakami Paint Manufacturing Co Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "4616.T",
+     "Kawakami Paint Manufacturing Co Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "4IP.F",
+     "Parkway Corp Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "4IP.HA",
+     "Parkway Corp Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "4IP.HM",
+     "Parkway Corp Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "4IP.MU",
+     "Parkway Corp Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "4IP.SG",
+     "Parkway Corp Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "6474.T",
+     "Nachi-Fujikoshi Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "7921.T",
+     "Takara & Co Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "8976.T",
+     "Daiwa Office Investment Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     4
+    ],
+    [
+     "8UM.DU",
+     "Nachi-Fujikoshi Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "8UM.F",
+     "Nachi-Fujikoshi Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "8UM.HM",
+     "Nachi-Fujikoshi Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "8UM.SG",
+     "Nachi-Fujikoshi Corp",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "APYLF",
+     "Asiasec Properties Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "IG7.F",
+     "Memphasys Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "IG7.HA",
+     "Memphasys Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "IG7.HM",
+     "Memphasys Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "IG7.MU",
+     "Memphasys Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "IG7.SG",
+     "Memphasys Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "MEM.AX",
+     "Memphasys Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "PWN.AX",
+     "Parkway Corp Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "WSRLF",
+     "Wisr Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "WZR.AX",
+     "Wisr Ltd",
+     "2026-11-27T05:00:00.000Z",
+     false,
+     100,
+     1
+    ],
+    [
+     "080720.KS",
+     "Unionkorea Pharm Co Ltd",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "BEEYU.BO",
+     "Beeyu Overseas Ltd",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     100,
+     0
+    ],
+    [
+     "DDT.AX",
+     "DataDot Technology Ltd",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     30,
+     1
+    ],
+    [
+     "E48.F",
+     "Turnium Technology Group Inc",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "INTERARCH.BO",
+     "Interarch Building Solutions Ltd",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "INTERARCH.NS",
+     "Interarch Building Solutions Ltd",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "JZ",
+     "Jianzhi Education Technology Group Co Ltd",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     15,
+     1
+    ],
+    [
+     "TTGI.V",
+     "Turnium Technology Group Inc",
+     "2026-11-30T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "FHS.AX",
+     "Freehill Mining Ltd",
+     "2026-12-01T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "0858.HK",
+     "Extrawell Pharmaceutical Holdings Ltd",
+     "2026-12-02T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "LARK",
+     "Landmark Bancorp Inc",
+     "2026-12-02T05:00:00.000Z",
+     false,
+     1,
+     1
+    ],
+    [
+     "OMG.AX",
+     "OMG Group Ltd",
+     "2026-12-02T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "1150.HK",
+     "Milan Station Holdings Ltd",
+     "2026-12-03T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "217480.KS",
+     "SD Biotechnologies Co Ltd",
+     "2026-12-03T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "2431.TW",
+     "Lien Chang Electronic Enterprise Co Ltd",
+     "2026-12-03T05:00:00.000Z",
+     false,
+     1000,
+     727
+    ],
+    [
+     "3117.TWO",
+     "Tecstar Technology Co Ltd",
+     "2026-12-03T05:00:00.000Z",
+     false,
+     1000,
+     802
+    ],
+    [
+     "065570.KQ",
+     "Samyung ENC Co Ltd",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "35J.F",
+     "Canaan Inc",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "35J.HA",
+     "Canaan Inc",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "35J.HM",
+     "Canaan Inc",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "35J.SG",
+     "Canaan Inc",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "CAN",
+     "Canaan Inc",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "CAN.MX",
+     "Canaan Inc",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     25,
+     1
+    ],
+    [
+     "VHL.AX",
+     "Vitasora Health Ltd",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "VHLUF",
+     "Vitasora Health Ltd",
+     "2026-12-04T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "206560.KS",
+     "Dexter Studios Co Ltd",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "317240.KS",
+     "TS Trillion Co Ltd",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "3HS.DE",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "3HS.DU",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "3HS.F",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "3HS.HA",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "3HS.HM",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "3HS.MU",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "MYND",
+     "Mynd.ai Inc",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "SITM",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "SITM.MX",
+     "SiTime Corp",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     1,
+     3
+    ],
+    [
+     "WK6.DU",
+     "Mynd.ai Inc",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "WK6.F",
+     "Mynd.ai Inc",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "WK6.MU",
+     "Mynd.ai Inc",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "WK6.SG",
+     "Mynd.ai Inc",
+     "2026-12-07T05:00:00.000Z",
+     false,
+     7,
+     1
+    ],
+    [
+     "AFX.VN",
+     "An Giang Agriculture and Food Import - Export JSC",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     10,
+     13
+    ],
+    [
+     "DUB.AX",
+     "Dubber Corp Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "DUBRF",
+     "Dubber Corp Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "O5A.DU",
+     "Dubber Corp Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "O5A.F",
+     "Dubber Corp Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "O5A.SG",
+     "Dubber Corp Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     50,
+     1
+    ],
+    [
+     "T4Y.F",
+     "Terrain Minerals Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     14,
+     1
+    ],
+    [
+     "TMX.AX",
+     "Terrain Minerals Ltd",
+     "2026-12-09T05:00:00.000Z",
+     false,
+     14,
+     1
+    ],
+    [
+     "6108.TW",
+     "APCB Inc",
+     "2026-12-10T05:00:00.000Z",
+     false,
+     1000,
+     700
+    ],
+    [
+     "KN5.F",
+     "Orion Minerals Ltd",
+     "2026-12-10T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "ORN.AX",
+     "Orion Minerals Ltd",
+     "2026-12-10T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "SPAL.BO",
+     "S.P. Apparels Ltd",
+     "2026-12-10T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "SPAL.NS",
+     "S.P. Apparels Ltd",
+     "2026-12-10T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "101670.KQ",
+     "Hydro Lithium Inc",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "3676.T",
+     "Digital Hearts Holdings Co Ltd",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     2975211,
+     1
+    ],
+    [
+     "8019.HK",
+     "Hao Wen Holdings Ltd",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     4,
+     1
+    ],
+    [
+     "957.F",
+     "Digital Hearts Holdings Co Ltd",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     2975211,
+     1
+    ],
+    [
+     "957.MU",
+     "Digital Hearts Holdings Co Ltd",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     2975211,
+     1
+    ],
+    [
+     "957.SG",
+     "Digital Hearts Holdings Co Ltd",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     2975211,
+     1
+    ],
+    [
+     "ORN.JO",
+     "Orion Minerals Ltd",
+     "2026-12-11T05:00:00.000Z",
+     false,
+     20,
+     1
+    ],
+    [
+     "006490.KS",
+     "FREET",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     1,
+     0
+    ],
+    [
+     "065500.KQ",
+     "Orient Precision Industries Inc",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "HESAY",
+     "Hermes International SA",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "HMIA.DU",
+     "Hermes International SA",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "HMIA.F",
+     "Hermes International SA",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "HMIA.MU",
+     "Hermes International SA",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "HMIA.SG",
+     "Hermes International SA",
+     "2026-12-14T05:00:00.000Z",
+     false,
+     1,
+     5
+    ],
+    [
+     "8430.HK",
+     "C&N Holdings Ltd",
+     "2026-12-15T05:00:00.000Z",
+     false,
+     5,
+     1
+    ],
+    [
+     "MITTAL.NS",
+     "Mittal Life Style Ltd",
+     "2026-12-15T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "PKO.AX",
+     "Peako Ltd",
+     "2026-12-15T05:00:00.000Z",
+     false,
+     15,
+     1
+    ],
+    [
+     "RJS.F",
+     "Peako Ltd",
+     "2026-12-15T05:00:00.000Z",
+     false,
+     15,
+     1
+    ],
+    [
+     "2997.T",
+     "Storage-OH Co Ltd",
+     "2026-12-16T05:00:00.000Z",
+     false,
+     315200,
+     1
+    ],
+    [
+     "8392.HK",
+     "Satu Holdings Ltd",
+     "2026-12-16T05:00:00.000Z",
+     false,
+     10,
+     1
+    ],
+    [
+     "021040.KQ",
+     "dhSteel",
+     "2026-12-17T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "021045.KQ",
+     "dhSteel",
+     "2026-12-17T05:00:00.000Z",
+     false,
+     2,
+     1
+    ],
+    [
+     "6141.TW",
+     "Plotech Co Ltd",
+     "2026-12-17T05:00:00.000Z",
+     false,
+     1000,
+     793
+    ],
+    [
+     "6656.HK",
+     "Sigenergy Technology Co Ltd",
+     "2026-12-17T05:00:00.000Z",
+     false,
+     10,
+     30
+    ],
+    [
+     "8217.HK",
+     "Ju Fu Tang Biotech Holdings Co Ltd",
+     "2026-12-17T05:00:00.000Z",
+     false,
+     5,
+     1
+    ]
+   ],
+   "total": 266,
+   "pages": 3
+  }
+ }
+}

@@ -98,4 +98,78 @@ désaccord ni comme un accord.
 
 ## 5. Résultats
 
-(à remplir après la lecture)
+Lecture `--fetch` depuis le poste (pilote local), gel lu le **2026-11-17 à
+22:04:32 UTC** : `docs/phase0/splits-a-venir-brut.json` (458 lignes `past`, 266
+lignes `future`), témoin transcrit du MCP à 22:05 UTC dans
+`splits-a-venir-temoin.json`, mesure dans `splits-a-venir.json`. Rejouer sans
+réseau : `python -m scripts.measure_splits_a_venir`.
+
+### 5.0 Une correction de LECTURE du témoin, aucune des critères
+
+La requête du §1 est passée telle quelle au premier appel (aucun 400 : les six
+champs et `startdatetime` en minuscules sont admis, total porté par le
+résultat comme à R26-0). Le §1 supposait la forme FMP du témoin
+(`numerator`/`denominator`) ; **les quinze symboles du panel sont sortis en
+`source: yfinance`**, qui sert un rapport seul par date. Le témoin est
+transcrit en `ratio` et la sonde lit les deux formes ; tolérances inchangées.
+
+### 5.1 Les sept critères
+
+| | mesuré | seuil | |
+|---|---|---|---|
+| C1 | les six colonnes déclarées, lignes dans les deux fenêtres | oui | **tient** |
+| C2 | **53 places** distinctes (37 dans la seule fenêtre `future`) ; 156 lignes US sur 724 | ≥ 5 | **tient** |
+| C3 | **10 recoupées sur 12** témoins parlants (83,3 %) ; 3 muets sur 15 (20 %) | ≥ 80 %, muets ≤ 1/3 | **tient** |
+| C4 | rapport lisible sur **712 lignes sur 724** (98,3 %) | ≥ 95 % | **tient** |
+| C5 | dernière ligne `future` le **2026-12-17**, la borne de la fenêtre | après le 2026-12-01 | **tient** |
+| C6 | fenêtre `future` : **18 616 o** compacts | ≤ 204 800 o | **tient** |
+| C7 | 458 lus pour 458 déclarés, 266 pour 266 | oui | **tient** |
+
+Aucun doublon au sens du §1 (même symbole, même date).
+
+### 5.2 Ce que C3 mesure vraiment — la réserve à porter
+
+- **Le témoin n'est pas indépendant.** Les quinze symboles du panel, et les
+  cinq premiers symboles US lus hors protocole (AMTD, CAPS, FRGT, GP, INNID),
+  sont servis par le MCP en `source: yfinance` : c'est l'historique de cours
+  **de Yahoo**. C3 établit que le calendrier de Yahoo et les événements de son
+  historique de cours s'accordent, pas que Yahoo dit vrai. Aucun outil joignable
+  ne sert les splits de ces petites cotations par une autre source (FMP répond
+  sur NVDA, pas sur elles). Prix nommé, à servir dans la route.
+- **Les deux désaccords sont instructifs** : `205100.KQ` (Exem) daté du 19/10
+  au calendrier et du **02/11** dans l'historique, même rapport 1 pour 5 —
+  **quatorze jours d'écart** ; `688610.SS` servi **1 pour 1** au calendrier,
+  **1,4** dans l'historique.
+- **Muets** : `9AM1.DU`, `9AM1.SG` et `COL.XPHS` n'ont aucun split dans
+  l'historique servi ; ni accord ni désaccord.
+- Hors protocole, US : 4 recoupés sur 4 parlants (AMTD 1/60, CAPS 1/30, FRGT
+  1/10, GP 1/5), INNID muet.
+
+### 5.3 Ce que la forme servie impose à R57-1
+
+- **12 lignes à `share_worth` 0** (Corée, Arabie saoudite, Inde) : un rapport
+  nul n'existe pas, `null` nommé.
+- **24 lignes à 1 pour 1** (Southern Copper et ses cotations, `VABK`, `LARK`,
+  `688610.SS`…) : un split de rapport 1 ne change rien, ce sont vraisemblablement
+  des dividendes en actions arrondis — `688610.SS` est à 1,4 dans l'historique.
+  Hors protocole : les compter illisibles laisse C4 à **688 sur 724 (95,0 %)**,
+  toujours au seuil. R57-1 les sert `null` avec leur raison, jamais « 1 ».
+- **Les regroupements dominent** : **515 lignes sur 724** ont un rapport
+  inférieur à 1 (1 pour 60, 1 pour 100…). Le sens se sert, jamais déduit du mot
+  « split ».
+- **Une société, plusieurs lignes** : 346 noms pour 724 lignes (AMTD IDEA sur
+  sept places allemandes et à New York). La route sert par cotation et dit le
+  nom ; elle ne fusionne pas.
+- **`optionable` vaut `false` sur 724 lignes sur 724**, Southern Copper
+  comprise : champ constant, non servi.
+- Places allemandes secondaires (`.F`, `.SG`, `.MU`, `.DU`, `.HM`, `.HA`) :
+  **288 lignes sur 724**.
+
+### 5.4 Décision (celle du §4, appliquée)
+
+**C1, C3 et C4 tiennent → R57-1 `PRÊT`** : route à la requête et outil MCP,
+fenêtre d'un mois au plus (C6 : 18,6 Ko pour un mois, aucune borne plus serrée
+requise), source « non officielle » et heure de lecture servies, **et la
+réserve du §5.2 servie avec** (« recoupé sur l'historique de Yahoo lui-même,
+pas sur une source indépendante »). C2 et C5 tiennent : « monde » reste dans le
+titre. Puis R57-2 (front, Marchés › IPO & splits).

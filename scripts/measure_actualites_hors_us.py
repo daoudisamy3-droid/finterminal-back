@@ -5,6 +5,9 @@ Protocole : `docs/phase0/actualites-hors-us.md` (commité avant ce script). Deux
     python -m scripts.measure_actualites_hors_us --fetch   # réseau Yahoo, fige
     python -m scripts.measure_actualites_hors_us           # relit le figé
 
+R46-0b (`docs/phase0/actualites-hors-us-nom-long.md`) : la même sonde avec
+`--name-field longName`, gel et résultat à part.
+
 `--fetch` sort en 3 sans rien écrire si la recherche par nom ne répond pas en
 200 sur une cotation du panel : un refus réseau ne doit jamais se lire « aucun
 article ». Sans gel, la mesure sort en 3 aussi. Aucun texte n'est jugé : la
@@ -28,6 +31,11 @@ from scripts.measure_actualites_regles import SUFFIXES, matches_name
 DOCS = Path(__file__).resolve().parents[1] / "docs" / "phase0"
 FROZEN = DOCS / "actualites-hors-us-brut.json"
 OUT = DOCS / "actualites-hors-us.json"
+#: R46-0b (`docs/phase0/actualites-hors-us-nom-long.md`) : seule différence, le
+#: nom envoyé est `longName` ; son gel et son résultat vivent à part.
+FROZEN_LONG = DOCS / "actualites-hors-us-nom-long-brut.json"
+OUT_LONG = DOCS / "actualites-hors-us-nom-long.json"
+NAME_FIELDS = {"shortName": ("longName", FROZEN, OUT), "longName": ("shortName", FROZEN_LONG, OUT_LONG)}
 
 #: Protocole §1.
 PANEL = [
@@ -146,7 +154,15 @@ def _l0(ticker: Any) -> dict[str, Any]:
         return {"raised": type(exc).__name__, "message": str(exc)[:120]}
 
 
-def _read(session: Any, symbol: str) -> dict[str, Any] | None:
+def pick_name(info: dict[str, Any], field: str) -> tuple[str | None, str]:
+    """Le champ du protocole, l'autre s'il manque ; la source retenue est figée."""
+    fallback = NAME_FIELDS[field][0]
+    if info.get(field):
+        return info[field], field
+    return info.get(fallback), fallback
+
+
+def _read(session: Any, symbol: str, field: str) -> dict[str, Any] | None:
     import yfinance as yf
 
     t = yf.Ticker(symbol, session=session)
@@ -154,10 +170,7 @@ def _read(session: Any, symbol: str) -> dict[str, Any] | None:
     time.sleep(PAUSE_S)
     l1 = _search(session, symbol)
     time.sleep(PAUSE_S)
-    info = t.info or {}
-    raw, src = info.get("shortName"), "shortName"
-    if not raw:
-        raw, src = info.get("longName"), "longName"
+    raw, src = pick_name(t.info or {}, field)
     name = short_name(raw) if raw else None
     time.sleep(PAUSE_S)
     l2 = _search(session, name) if name else {"status": None, "elapsed_s": None, "count": None, "news": None}
@@ -169,14 +182,14 @@ def _read(session: Any, symbol: str) -> dict[str, Any] | None:
             "raw_name": raw, "name_source": src, "name": name, "l2": l2}
 
 
-def fetch() -> tuple[int, dict[str, Any] | None]:
+def fetch(field: str = "shortName") -> tuple[int, dict[str, Any] | None]:
     from curl_cffi import requests as curl_requests
 
     session = curl_requests.Session(impersonate="chrome124")
     reads: dict[str, Any] = {}
     try:
         for s in PANEL + [CONTROL]:
-            r = _read(session, s)
+            r = _read(session, s, field)
             if r is None:
                 return 3, None
             reads[s] = r
@@ -186,24 +199,28 @@ def fetch() -> tuple[int, dict[str, Any] | None]:
         return 3, None
     read_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return 0, {"read_at": read_at, "search_url": SEARCH, "news_count": NEWS_COUNT, "panel": PANEL,
-               "control": CONTROL, "reads": reads,
+               "control": CONTROL, "name_field": field, "reads": reads,
                "unknown": {"status": u["status"], "count": u["count"]}}
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true", help="lit Yahoo et fige")
-    ap.add_argument("--json", type=Path, default=OUT)
+    ap.add_argument("--name-field", choices=sorted(NAME_FIELDS), default="shortName",
+                    help="shortName : R46-0 ; longName : R46-0b")
+    ap.add_argument("--json", type=Path, default=None)
     args = ap.parse_args(argv)
+    _, frozen_path, out_path = NAME_FIELDS[args.name_field]
     if args.fetch:
-        code, frozen = fetch()
+        code, frozen = fetch(args.name_field)
         if code:
             return code
-        FROZEN.write_text(json.dumps(frozen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    if not FROZEN.exists():
+        frozen_path.write_text(json.dumps(frozen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if not frozen_path.exists():
         sys.stdout.write("pas de gel : lancer --fetch depuis le poste\n")
         return 3
-    result = measure(json.loads(FROZEN.read_text(encoding="utf-8")))
+    result = measure(json.loads(frozen_path.read_text(encoding="utf-8")))
+    args.json = args.json or out_path
     args.json.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     sys.stdout.write(" | ".join(f"{c} {result[c]}" for c in ("C1", "C2", "C3", "C4")) + f" | alimentees {result['fed_count']}\n")
     return 0

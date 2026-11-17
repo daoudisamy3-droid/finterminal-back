@@ -1986,7 +1986,22 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         (RIO) : `foreign_private_issuer_adr_ratio_unknown`. Prévision FMP sans
         devise : `currency_unverified`.
 
-        LIRE `status` AVANT `value`. Payload mesuré à 6 344 octets au plus
+        `justified_multiples` (docs/phase0/multiples-justifies.md) : LIRE
+        `implied_growth` EN PREMIER — `price_to_book` est la croissance que
+        le P/B observé suppose, `(r·PB − ROE1) / (PB − 1)`, servie avec son
+        signe ; `forward_pe` renvoie à `ddm.reverse_gordon`. Puis le P/B
+        justifié `(ROE1 − g) / (r − g)` à 0, 1, 2 et 3 % et le P/E justifié
+        EN AVANT à 1, 2 et 3 %, chacun avec sa sensibilité `swing`, JAMAIS
+        une colonne seule. Le multiple observé de comparaison est sur la
+        même base : P / B0 et P / BPA1 (le P/E courant de
+        `ticker_relative_valuation` vaut le double sur EOG et XOM, il se lit
+        à côté, jamais à sa place). AUCUNE CROISSANCE PAR DÉFAUT : la
+        croissance durable `ROE1 × (1 − D0/BPA1)` est un constat
+        (`above_cost_of_equity`), elle dépassait r sur 6 distributeurs sur 6.
+        Le bloc suit la garde du residual income (20-F, devise) ; P/E en
+        avant `undefined` pour un non-distributeur ou un BPA1 ≤ 0.
+
+        LIRE `status` AVANT `value`. Payload mesuré à 7 472 octets au plus
         (JSON compact) sur les entrées figées des 13 titres de la Phase 0. US
         uniquement -> 404 `out_of_coverage`.
         """

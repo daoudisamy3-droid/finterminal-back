@@ -39,7 +39,8 @@ from app.services.quality_scores import (
 )
 
 # Forme du payload, dans la clé de cache (`valuation.build_cache_key`).
-SHAPE_VERSION = "v1"
+# v2 (R38-1) : bloc `justified_multiples`.
+SHAPE_VERSION = "v2"
 
 PHASE0_DOC = "docs/phase0/ddm-residual-income.md"
 
@@ -97,7 +98,9 @@ NOTICE = (
     "dividende le cours suppose. Le Gordon direct ne se lit qu'avec sa grille "
     "(à ±1 point de croissance, la valeur bouge d'un tiers en médiane sur le "
     "panel de la Phase 0). Le residual income à croissance nulle suppose le "
-    "résultat résiduel du prochain exercice constant. Aucune conclusion "
+    "résultat résiduel du prochain exercice constant. Les multiples justifiés "
+    "se lisent après leur croissance implicite et toujours avec leur grille ; "
+    "aucune croissance n'est posée par défaut. Aucune conclusion "
     "d'investissement n'en est tirée ici."
 )
 
@@ -529,6 +532,113 @@ def residual_income_block(
 
 
 # ---------------------------------------------------------------------------
+# Multiples justifiés (R38-1)
+# ---------------------------------------------------------------------------
+
+JUSTIFIED_DOC = "docs/phase0/multiples-justifies.md"
+# P/B à g = 0 : c'est V_RI / B₀ du residual income servi (C4, écart 4,3e-6).
+PB_GRID: tuple[float, ...] = (0.0,) + GORDON_GRID
+REASON_EPS_NOT_POSITIVE = "eps_next_not_positive"
+REASON_PRICE_AT_BOOK = "price_equals_book"
+
+
+def _grid(fn: Any, rates: tuple[float, ...], r: float) -> tuple[dict[str, Any], Any]:
+    """Une grille de multiples, `null` à g ≥ r, et sa sensibilité S."""
+    values = {f"{g:.2f}": (None if g >= r else fn(g)) for g in rates}
+    lo, mid, hi = values["0.01"], values["0.02"], values["0.03"]
+    swing = None if None in (lo, mid, hi) or mid == 0 else (hi - lo) / mid
+    return {k: _round(v, 4) for k, v in values.items()}, _round(swing, 4)
+
+
+def justified_multiples_block(
+    price: float | None,
+    r: float | None,
+    b0: float | None,
+    eps1: float | None,
+    d0: float | None,
+    *,
+    book_reason: str | None,
+    book_status: str | None,
+    dividend_reason: str | None,
+    dividend_status: str | None,
+    g_star: float | None,
+) -> dict[str, Any]:
+    """P/B justifié et P/E justifié en avant, sur les termes déjà servis.
+
+    Règles de `docs/phase0/multiples-justifies.md` §5 (13 titres, 2026-11-17) :
+    les croissances implicites d'abord (C2 : S_PE médiane 34,6 %), aucune
+    croissance par défaut (C3 : la croissance durable dépassait r sur les six
+    distributeurs sur six, de 13,8 % à 33,8 %), multiples observés sur la base
+    MÊME du justifié (P / B₀, P / BPA₁ — le P/E courant valait le double du
+    P/E en avant sur EOG et XOM).
+    """
+    out: dict[str, Any] = {
+        "status": COMPUTED, "reason": None,
+        "growth_by_default": None,
+        "implied_growth": None, "price_to_book": None, "forward_pe": None,
+        "sustainable_growth": None,
+        "measurement_doc": JUSTIFIED_DOC,
+    }
+    # Le P/B justifié tient sur le residual income : même garde (20-F, devise,
+    # B₀ ≤ 0, prévision absente), et la raison est la sienne.
+    if book_reason is not None or book_status != COMPUTED or None in (price, r, b0, eps1):
+        return {**out, "status": book_status if book_status != COMPUTED else MISSING_INPUTS,
+                "reason": book_reason}
+    roe = eps1 / b0
+    pb_obs = price / b0
+    pb_grid, pb_swing = _grid(lambda g: (roe - g) / (r - g), PB_GRID, r)
+    g_pb = None if pb_obs == 1.0 else (r * pb_obs - roe) / (pb_obs - 1.0)
+
+    pe_status, pe_reason = COMPUTED, None
+    if dividend_reason is not None or dividend_status != COMPUTED or d0 is None:
+        pe_status, pe_reason = dividend_status or MISSING_INPUTS, dividend_reason
+    elif eps1 <= 0:
+        pe_status, pe_reason = UNDEFINED, REASON_EPS_NOT_POSITIVE
+    pe = sg = None
+    if pe_status == COMPUTED:
+        payout = d0 / eps1
+        pe_grid, pe_swing = _grid(lambda g: d0 * (1.0 + g) / eps1 / (r - g), GORDON_GRID, r)
+        pe = {"observed": _round(price / eps1, 4), "payout_forward": _round(payout, 4),
+              "grid": pe_grid, "swing": pe_swing}
+        g_s = roe * (1.0 - payout)
+        sg = {"value": _round(g_s), "status": COMPUTED, "reason": None,
+              "above_cost_of_equity": g_s >= r}
+    return {
+        **out,
+        # L'ordre des clés est l'ordre de lecture (C2) : les croissances
+        # implicites, puis les grilles.
+        "implied_growth": {
+            "price_to_book": {
+                "value": _round(g_pb),
+                "status": COMPUTED if g_pb is not None else UNDEFINED,
+                "reason": None if g_pb is not None else REASON_PRICE_AT_BOOK,
+                "formula": "(r·PB − ROE1) / (PB − 1)",
+            },
+            "forward_pe": {"value": g_star if pe_status == COMPUTED else None,
+                           "same_as": "ddm.reverse_gordon"},
+        },
+        "price_to_book": {
+            "observed": _round(pb_obs, 4), "observed_basis": "price / B0",
+            "roe_next": _round(roe), "formula": "(ROE1 − g) / (r − g)",
+            "grid": pb_grid, "swing": pb_swing,
+        },
+        "forward_pe": {
+            "status": pe_status, "reason": pe_reason,
+            "observed": None, "observed_basis": "price / EPS1",
+            "payout_forward": None, "payout_basis": "D0 / EPS1",
+            "formula": "D0(1+g) / EPS1 / (r − g)", "grid": None, "swing": None,
+            **(pe or {}),
+        },
+        "sustainable_growth": {
+            **(sg or {"value": None, "status": pe_status, "reason": pe_reason,
+                      "above_cost_of_equity": None}),
+            "formula": "ROE1 × (1 − D0 / EPS1)",
+            "role": "constat, jamais la croissance d'un multiple (C3)",
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
 # Le payload
 # ---------------------------------------------------------------------------
 
@@ -594,6 +704,19 @@ def build_equity_valuation(
         fundamentals, estimates, r, price, quote_ccy,
         qs._parse_splits(market.get("splits")) if loaded else [],
     )
+    # B₀ NON arrondi, recomposé des termes servis : `book_value_per_share`
+    # est arrondi à 1e-4, ce qui pèserait jusqu'à 7e-5 en relatif sur ARDX
+    # (0,68 $), au-delà de l'écart de 4,3e-6 que C4 a mesuré.
+    b0 = (
+        ri["stockholders_equity"] / (ri["shares"] * ri["split_factor_since_filing"])
+        if ri.get("status") == COMPUTED else None
+    )
+    justified = justified_multiples_block(
+        price, r, b0, ri.get("eps_next"), ddm.get("d0"),
+        book_reason=ri.get("reason"), book_status=ri.get("status"),
+        dividend_reason=ddm.get("reason"), dividend_status=ddm.get("status"),
+        g_star=(ddm.get("reverse_gordon") or {}).get("value"),
+    )
     limits = [
         "La prime de risque est une hypothèse datée ; `cost_of_equity."
         "equity_risk_premium.stale` dit si elle a dépassé 45 jours, et chaque "
@@ -636,6 +759,7 @@ def build_equity_valuation(
         "dividends": {**dividends, "yield_check": ylds},
         "ddm": ddm,
         "residual_income": ri,
+        "justified_multiples": justified,
         "limits": limits,
     }
 
@@ -648,6 +772,7 @@ __all__ = [
     "dividends_block",
     "gordon_grid",
     "implied_growth",
+    "justified_multiples_block",
     "parse_dividend_rows",
     "residual_income_block",
     "two_stage",

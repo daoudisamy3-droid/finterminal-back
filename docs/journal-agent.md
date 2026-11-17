@@ -1,5 +1,23 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 13:25 UTC — pilote local (Opus) : R38-1, multiples justifiés — le bloc dans `/equity-valuation`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:02 ; `#339` attend toujours l'adresse (pas de relance) ; `#347` (R38-0) ouverte, CI en cours : cette branche en part.
+- **Choix** : aucune ligne `F…` `PRÊT` → R38-1, première ligne back `PRÊT`.
+- **Fait** (`#348`) : bloc `justified_multiples`, forme v2, aucun outil neuf. Croissance implicite du P/B d'abord (avec son signe), renvoi au Gordon inversé, grilles P/B et P/E en avant avec leur sensibilité, observés sur la même base, croissance durable en constat, aucune croissance par défaut.
+- **Vérifié** : la Phase 0 rejouée à 10⁻⁴ sur le gel ; identités dans le payload à 10⁻⁴ ; bloc ≤ 967 octets, payload ≤ 7 472. B₀ recomposé non arrondi (l'arrondi servi pesait 7 × 10⁻⁵ sur ARDX).
+- **À vérifier après déploiement** : `ticker_equity_valuation("EOG")` en v2, g_PB ≈ −0,063.
+- **Suivant** : R39 ; R35-0, R36-2 et R38-2 dès l'adresse donnée dans `#339`.
+
+## 2026-11-17 13:15 UTC — pilote local (Opus) : R38-0, multiples justifiés — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:51 ; `#339` attend toujours l'adresse (pas de relance) ; `#346` (état R37-2) ouverte, CI en cours : cette branche en part.
+- **Choix** : dernière livrée = R37-2 ; aucune ligne `F…` `PRÊT` → R38, première ligne back `PRÊT`. Découpée R38-0 / R38-1 / R38-2.
+- **Mesuré** (`#347`, protocole poussé avant, `7475d51` ; 13 titres au MCP) : P/B justifié servable sur 10, P/E sur 6 distributeurs sur 9 ; sensibilité médiane P/E 34,6 %, P/B 17,9 %.
+- **Trouvé** : la croissance durable dépasse r sur les six distributeurs (13,8 à 33,8 %, fonds propres réduits par les rachats) : aucune croissance par défaut. Les deux multiples se déduisent de `/equity-valuation` à 4,3 × 10⁻⁶ : R38-1 en sera un bloc, sans outil neuf. g_PB négative sur EOG (−6,3 %) et XOM (−1,1 %).
+- **Noté** : `ticker_equity_valuation` est refusé par `tickers_batch` (pas de poids mesuré) ; lu titre par titre.
+- **Suivant** : R38-1 (back) ; R35-0, R36-2 et R38-2 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 13:00 UTC — pilote local (Sonnet) : R37-2 constatée livrée, ligne passée LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:50 ; `#339` sans réponse (pas de relance) ; aucune PR back ouverte.

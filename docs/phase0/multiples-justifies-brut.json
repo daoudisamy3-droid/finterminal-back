@@ -1,0 +1,35 @@
+{
+ "note": "Réponses MCP du 2026-11-17 entre 12:53 et 12:56 UTC (ticker_equity_valuation titre par titre, l'outil n'est pas accepté par tickers_batch ; ticker_relative_valuation par tickers_batch), toutes rendues EN LIGNE. Seuls les champs du protocole §2 sont recopiés. Un 404 est gardé tel quel, jamais rempli.",
+ "read_at": "2026-11-17",
+ "protocol_commit": "7475d51",
+ "equity_valuation": {
+  "RIO": {"http_status": 200, "price": 80.05, "r": 0.09100593350809291, "dividends_status": "payer", "d0_ttm": 4.65, "dps_growth_5y": -0.006828, "ddm_status": "computed", "g_star": 0.03111, "gordon_grid": {"0.01": 57.9772, "0.02": 66.7972, "0.03": 78.5088}, "b0": 37.975, "eps1": 8.31548, "eps1_period_end": "2026-12-31", "ri_value": null, "ri_status": "undefined", "ri_reason": "foreign_private_issuer_adr_ratio_unknown"},
+  "AIXA.DE": {"http_status": 404, "error": "out_of_coverage"},
+  "EOG": {"http_status": 200, "price": 155.47, "r": 0.07944027736814427, "dividends_status": "payer", "d0_ttm": 4.08, "dps_growth_5y": 0.227951, "ddm_status": "computed", "g_star": 0.051837, "gordon_grid": {"0.01": 59.3431, "0.02": 70.0131, "0.03": 84.9995}, "b0": 54.6392, "eps1": 18.72521, "eps1_period_end": "2026-12-31", "ri_value": 235.7143, "ri_status": "computed", "ri_reason": null},
+  "TMDX": {"http_status": 200, "price": 92.21, "r": 0.10846824570507473, "dividends_status": "no_dividend_rows", "d0_ttm": null, "dps_growth_5y": null, "ddm_status": "undefined", "g_star": null, "gordon_grid": null, "b0": 13.806, "eps1": 1.66991, "eps1_period_end": "2026-12-31", "ri_value": 15.3954, "ri_status": "computed", "ri_reason": null},
+  "TTAN": {"http_status": 200, "price": 82.63, "r": 0.08726662316300918, "dividends_status": "no_dividend_rows", "d0_ttm": null, "dps_growth_5y": null, "ddm_status": "undefined", "g_star": null, "gordon_grid": null, "b0": 16.5107, "eps1": 1.35951, "eps1_period_end": "2027-01-31", "ri_value": 15.5788, "ri_status": "computed", "ri_reason": null},
+  "RS": {"http_status": 200, "price": 421.07, "r": 0.08721061898963989, "dividends_status": "payer", "d0_ttm": 4.95, "dps_growth_5y": 0.139358, "ddm_status": "computed", "g_star": 0.074578, "gordon_grid": {"0.01": 64.7515, "0.02": 75.1221, "0.03": 89.1181}, "b0": 138.5928, "eps1": 27.03378, "eps1_period_end": "2026-12-31", "ri_value": 309.9827, "ri_status": "computed", "ri_reason": null},
+  "MPWR": {"http_status": 200, "price": 1314, "r": 0.12590853390215032, "dividends_status": "payer", "d0_ttm": 7.56, "dps_growth_5y": 0.255541, "ddm_status": "computed", "g_star": 0.119468, "gordon_grid": {"0.01": 65.8761, "0.02": 72.81, "0.03": 81.1899}, "b0": 64.1984, "eps1": 29.23958, "eps1_period_end": "2026-12-31", "ri_value": 232.2287, "ri_status": "computed", "ri_reason": null},
+  "KEX": {"http_status": 200, "price": 127.86, "r": 0.09127365433506353, "dividends_status": "no_payment_in_window", "d0_ttm": 0, "dps_growth_5y": null, "ddm_status": "undefined", "g_star": null, "gordon_grid": null, "b0": 60.3178, "eps1": 7.22864, "eps1_period_end": "2026-12-31", "ri_value": 79.1974, "ri_status": "computed", "ri_reason": null},
+  "ARDX": {"http_status": 200, "price": 3.07, "r": 0.09804907874596286, "dividends_status": "no_dividend_rows", "d0_ttm": null, "dps_growth_5y": null, "ddm_status": "undefined", "g_star": null, "gordon_grid": null, "b0": 0.6832, "eps1": -0.19747, "eps1_period_end": "2026-12-31", "ri_value": -2.014, "ri_status": "computed", "ri_reason": null},
+  "6525.T": {"http_status": 404, "error": "out_of_coverage"},
+  "KO": {"http_status": 200, "price": 99.48, "r": 0.07157083069297743, "dividends_status": "payer", "d0_ttm": 2.1, "dps_growth_5y": 0.044617, "ddm_status": "computed", "g_star": 0.049418, "gordon_grid": {"0.01": 34.4481, "0.02": 41.5351, "0.03": 52.0317}, "b0": 7.4586, "eps1": 3.33937, "eps1_period_end": "2026-12-31", "ri_value": 46.6583, "ri_status": "computed", "ri_reason": null},
+  "JPM": {"http_status": 200, "price": 338.21, "r": 0.0892326980088764, "dividends_status": "payer", "d0_ttm": 6.15, "dps_growth_5y": 0.090431, "ddm_status": "computed", "g_star": 0.06978, "gordon_grid": {"0.01": 78.3957, "0.02": 90.6075, "0.03": 106.9426}, "b0": 134.4255, "eps1": 24.69257, "eps1_period_end": "2026-12-31", "ri_value": 276.7211, "ri_status": "computed", "ri_reason": null},
+  "XOM": {"http_status": 200, "price": 166.87, "r": 0.07503733785330018, "dividends_status": "payer", "d0_ttm": 4.16, "dps_growth_5y": 0.028244, "ddm_status": "computed", "g_star": 0.048889, "gordon_grid": {"0.01": 64.6029, "0.02": 77.0968, "0.03": 95.1388}, "b0": 62.0689, "eps1": 13.69145, "eps1_period_end": "2026-12-31", "ri_value": 182.4618, "ri_status": "computed", "ri_reason": null}
+ },
+ "relative_valuation": {
+  "RIO": {"http_status": 200, "pe_observed": null, "pb_observed": null, "payout_sec": null, "payout_reason": "sector_frames_cover_us_gaap_only"},
+  "AIXA.DE": {"http_status": 404, "error": "out_of_coverage"},
+  "EOG": {"http_status": 200, "pe_observed": 17.04550615793251, "pb_observed": 2.845393378691513, "payout_sec": 0.43393574297188753},
+  "TMDX": {"http_status": 200, "pe_observed": 16.60527292960198, "pb_observed": 6.678998078729424, "payout_sec": null},
+  "TTAN": {"http_status": 200, "pe_observed": null, "pb_observed": 5.004642988973709, "payout_sec": null},
+  "RS": {"http_status": 200, "pe_observed": 29.461802581712817, "pb_observed": 3.0381803362461413, "payout_sec": null},
+  "MPWR": {"http_status": 200, "pe_observed": 101.22622501339538, "pb_observed": 20.467785149085984, "payout_sec": 0.45825388626881186},
+  "KEX": {"http_status": 200, "pe_observed": 20.210209392832294, "pb_observed": 2.1197717192564776, "payout_sec": null},
+  "ARDX": {"http_status": 200, "pe_observed": null, "pb_observed": 4.493342827796378, "payout_sec": null},
+  "6525.T": {"http_status": 404, "error": "out_of_coverage"},
+  "KO": {"http_status": 200, "pe_observed": 32.734970205115935, "pb_observed": 13.337600002438826, "payout_sec": 0.6697947661554894},
+  "JPM": {"http_status": 200, "pe_observed": 15.984465344292202, "pb_observed": 2.5159662589496175, "payout_sec": 0.2914212592904221},
+  "XOM": {"http_status": 200, "pe_observed": 24.17659511838603, "pb_observed": 2.688463176866626, "payout_sec": 0.5973859381500486}
+ }
+}

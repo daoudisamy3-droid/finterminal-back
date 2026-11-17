@@ -52,7 +52,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.routing import is_us_ticker
+from app.routing import may_have_sec_cik
 from app.services.filing_alerts import filing_url, parse_items
 
 logger = logging.getLogger(__name__)
@@ -227,7 +227,7 @@ def latest_acceptance(submissions: Any) -> str | None:
 
 async def _read_one(edgar: Any, symbol: str) -> tuple[str, Any, str | None]:
     """`(status, index, raison)` pour un titre ; ne lève jamais."""
-    if not is_us_ticker(symbol):
+    if not may_have_sec_cik(symbol):
         return (
             "out_of_coverage",
             None,

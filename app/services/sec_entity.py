@@ -26,7 +26,7 @@ from app.exceptions import (
     SourceUnavailableError,
     TickerNotFoundError,
 )
-from app.routing import is_us_ticker
+from app.routing import may_have_sec_cik
 
 logger = logging.getLogger(__name__)
 
@@ -129,10 +129,12 @@ async def read_sec_entity(
     """`(bloc, None)` ou `(None, raison)`. Ne lève pas sur les trois refus connus.
 
     Hors grille US, aucun appel : la SEC ne couvre pas l'émetteur (`AIXA.DE`,
-    `6525.T` sortent en `out_of_coverage` sur `/filings`, mesuré). Toute autre
-    exception remonte : un défaut inconnu ne se déguise pas en absence.
+    `6525.T` sortent en `out_of_coverage` sur `/filings`, mesuré). Une classe
+    à tiret (`BRK-B`) consulte la table : présente, elle est servie ; absente,
+    `not_in_sec_ticker_table` (D19-1). Toute autre exception remonte : un
+    défaut inconnu ne se déguise pas en absence.
     """
-    if not is_us_ticker(symbol):
+    if not may_have_sec_cik(symbol):
         return None, REASON_OUT_OF_COVERAGE
     try:
         submissions = await edgar.get_submissions(symbol)

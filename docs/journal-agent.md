@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 04:20 UTC — pilote local (Opus) : D19-1, la porte SEC des actions de classe à tiret
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:40 ; `#313` et `#316` sans réponse ; `#325` (D19-0) ouverte, CI verte à 03:46 — branche tirée d'elle, à fusionner après.
+- **Choix** : dernière livrée = D19-0 (back), aucune ligne `F…` `PRÊT` → ligne back ; D19-1, `PRÊT` dans la ligne D19, avant D20.
+- **Livré** : la forme `^[A-Z]{1,5}-[A-Z]$` autorise seulement à consulter la table SEC ; le symbole EXACT dans `company_tickers.json` ouvre `/filings`, `/filings/search`, `/filing-alerts`, `/ownership-filings`, `/governance`, `sec_entity`, les étagères et les dépôts de la watchlist. Absent de la table : `out_of_coverage` qui nomme la table ; table illisible : 503.
+- **Inchangé, épinglé** : `is_us_ticker`, `get_data_sources`, fondamentaux, qualité, initiés, 13F, capitalisation de la découverte ; `BAC-PL` dehors (forme jamais lue au MCP).
+- **Vérifié** : 94 tests neufs ; `edgartools` résout `BRK-B` hors réseau (1067983). Payload MCP à relire après déploiement (`ticker_filings("BRK-B")`).
+- **Suivant** : ligne `F…` `PRÊT` s'il en existe, sinon D20.
+
 ## 2026-11-17 04:10 UTC — pilote local (Opus) : D19-0, les actions de classe à tiret
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:31 ; `#313` et `#316` sans réponse ; aucune PR ouverte.

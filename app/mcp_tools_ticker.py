@@ -921,7 +921,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         l'émetteur : il sort de `blocks`, compté dans
         `counts.blocks_excluded_not_about_issuer`.
 
-        US uniquement -> 404. Endpoint LENT : jusqu'à 5,9 s mesuré, plafond
+        US uniquement -> 404 ; classe à tiret de la table SEC (`BRK-B`)
+        servie. Endpoint LENT : jusqu'à 5,9 s mesuré, plafond
         dur à 18 s au-delà duquel il rend 503. Poids : jusqu'à 26 Ko.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/ownership-filings")
@@ -956,7 +957,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         premier appel peut sortir en 503 au plafond de 18 s (mesuré 16,5 s sur
         `XOM`) ; la relance répond, et le payload est alors caché 7 jours.
 
-        US uniquement -> 404.
+        US uniquement -> 404 ; classe à tiret de la table SEC (`BRK-B`)
+        servie.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/governance")
 
@@ -1279,7 +1281,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         et interroge lui aussi les DEUX CIK. Ajouter `form` et `limit` côté API
         est une dette assumée de la v1, pas un oubli.
 
-        US uniquement -> 404 `out_of_coverage`.
+        US uniquement -> 404 `out_of_coverage` ; classe à tiret de la table
+        SEC (`BRK-B`) servie.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/filings",
@@ -1307,7 +1310,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `q=annual report` : `XOM` 79 documents sous le seul CIK de la table,
         **1 120** sur les deux.
 
-        US uniquement -> 404 `out_of_coverage`.
+        US uniquement -> 404 `out_of_coverage` ; classe à tiret de la table
+        SEC (`BRK-B`) servie.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/filings/search",
@@ -1363,7 +1367,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         appliqué APRÈS la fenêtre ; `window.alerts_hidden` dit ce qu'il cache.
         Pire cas mesuré : 50,1 Ko sur 120 mois (RIOT, 139 alertes).
 
-        US uniquement -> 404 `out_of_coverage`.
+        US uniquement -> 404 `out_of_coverage` ; classe à tiret de la table
+        SEC (`BRK-B`) servie.
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/filing-alerts",

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 16:05 UTC — pilote local (Opus) : R46-0b, actualités hors US — le nom long
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:55 ; `#339` attend toujours l'adresse (pas de relance) ; `#356` ouverte (CI en cours), branche tirée d'elle puisqu'elle touche les mêmes fichiers d'état.
+- **Choix** : dernière livrée = R46-0 (back), aucune ligne `F…` `PRÊT` → R46-0b, première ligne back `PRÊT`.
+- **Mesuré** (`#357`, protocole poussé avant, `42fa6a9`, aucun essai avant) : **7 cotations alimentées sur 10, seuil 6** — R46-1 se code. AIXA.DE de 0 à 9,3 par 30 jours ; 6525.T reste à 3,5.
+- **Trouvé** : sur le nom seul, 6 sur 10 et AIXA.DE à 3,3 (ses étiquettes ramassent des revues de marché) ; MC.PA perd tout (nom long trop long) ; **7203.T rend un 200 vide** pour la requête qui rendait 50, relue hors protocole : 50, 50, 50.
+- **Suivant** : R46-1 (le repli servi, un 200 vide jamais en cache long) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de `#339`.
+
 ## 2026-11-17 16:00 UTC — pilote local (Sonnet) : R44 clos en partie, arbitrage `#354`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:53 ; `#339` sans nouvelle réponse (pas de relance).

@@ -1,0 +1,4948 @@
+{
+ "read_at": "2026-11-17T15:58:08Z",
+ "search_url": "https://query2.finance.yahoo.com/v1/finance/search",
+ "news_count": 50,
+ "panel": [
+  "AIXA.DE",
+  "6525.T",
+  "RIO.L",
+  "NOVO-B.CO",
+  "ASML.AS",
+  "SAP.DE",
+  "MC.PA",
+  "NESN.SW",
+  "7203.T",
+  "SHEL.L"
+ ],
+ "control": "EOG",
+ "name_field": "longName",
+ "reads": {
+  "AIXA.DE": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "AIXTRON SE",
+   "name_source": "longName",
+   "name": "aixtron",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.391,
+    "count": 20,
+    "news": [
+     {
+      "uuid": "4185df3c-ed6e-38a8-8812-49ec156aeb0b",
+      "providerPublishTime": 1794850103,
+      "publisher": "Reuters",
+      "title": "European stocks ease as tech and miners drag",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "ENR.DE",
+       "TPRO.MI",
+       "AIXA.DE",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "bb0e0864-0803-38af-b52a-a434524e4b3e",
+      "providerPublishTime": 1794519000,
+      "publisher": "GlobeNewswire",
+      "title": "Aeluma Announces First Quarter Fiscal 2027 Financial Results",
+      "type": "STORY",
+      "relatedTickers": [
+       "ALMU",
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "1a3c4be1-09c0-3f40-9866-53d8d4f1097c",
+      "providerPublishTime": 1793899495,
+      "publisher": "Reuters",
+      "title": "Tech selloff, defence weakness weigh on European shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "WAF.DE",
+       "^STOXX",
+       "^IXIC",
+       "SOI.PA",
+       "IFX.DE",
+       "ASML",
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "f0ffc8b7-1310-3928-b25e-9ac1a195fb0f",
+      "providerPublishTime": 1793480795,
+      "publisher": "GuruFocus.com",
+      "title": "Aixtron SE (AIXXF) (Q3 2026) Earnings Call Highlights: Record Orders and Surging Margins Signal ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE",
+       "AIXXF"
+      ]
+     },
+     {
+      "uuid": "420e8c0e-b741-35c9-b47b-8db11dad707a",
+      "providerPublishTime": 1793394812,
+      "publisher": "Simply Wall St.",
+      "title": "AIXTRON (XTRA:AIXA) Q3 Earnings Highlight AI Led Margin Strength",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "4078e3fb-1975-34e9-b8f8-3dbaed15e3dd",
+      "providerPublishTime": 1793294085,
+      "publisher": "MarketBeat",
+      "title": "What Aixtron (AIXA) Said on Its Q3 Earnings Call",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE",
+       "AIXA"
+      ]
+     },
+     {
+      "uuid": "f6fab137-aaa1-359d-8f74-b1176f9234d5",
+      "providerPublishTime": 1793005734,
+      "publisher": "Simply Wall St.",
+      "title": "What AIXTRON Doubters Got Wrong Before A 114% Rally",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "dab4be0d-480a-3f0d-811a-00d177794f0e",
+      "providerPublishTime": 1792483519,
+      "publisher": "Investing.com",
+      "title": "Global chip stocks tumble on AI investment worries",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMD",
+       "ASM.AS",
+       "SKHY",
+       "MU",
+       "INTC",
+       "AMAT",
+       "MRVL",
+       "LRCX",
+       "^KS11",
+       "TPRO.MI",
+       "SOI.PA",
+       "005930.KS",
+       "ASML",
+       "STM",
+       "IFXGn",
+       "AIXA.DE",
+       "STM",
+       "IFX.DE"
+      ]
+     },
+     {
+      "uuid": "bb69ab65-b3f9-3a43-9bf7-d14422b66b45",
+      "providerPublishTime": 1792228532,
+      "publisher": "Simply Wall St.",
+      "title": "Is AIXTRON (XTRA:AIXA) Undervalued On Strong Preliminary Q3 Results?",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "1767d092-dc18-3f69-8d1f-e8adb4b27816",
+      "providerPublishTime": 1792168444,
+      "publisher": "Reuters",
+      "title": "European shares close out best week since June as earnings soften blow from tech selloff",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "ASML",
+       "AIXA.DE",
+       "ERIC"
+      ]
+     },
+     {
+      "uuid": "38a5ccf3-2d12-3164-9e68-af5edca66268",
+      "providerPublishTime": 1792151457,
+      "publisher": "MT Newswires",
+      "title": "Earnings Season, Steady Bond Yields Lift European Bourses Midday",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "CL=F",
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "9843ea6e-8312-334f-baa2-c7aa6f697f44",
+      "providerPublishTime": 1792137248,
+      "publisher": "Investing.com",
+      "title": "Aixtron shares rally as third-quarter orders top estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE",
+       "AIXGn"
+      ]
+     },
+     {
+      "uuid": "68c7afa6-0bac-369d-a2b9-12e82c155542",
+      "providerPublishTime": 1792098837,
+      "publisher": "NewMediaWire",
+      "title": "AIXTRON Q3 2026: Order Intake and Operating Profitability Significantly Exceed Market Expectations",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "7f615f65-f480-32bc-b7ab-39262158a193",
+      "providerPublishTime": 1792052562,
+      "publisher": "Investing.com",
+      "title": "Global chipmakers sink as inflation data fuels rate-hike fears, AI rout",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "INTC",
+       "SKHY",
+       "WDC",
+       "AMD",
+       "IFX.DE",
+       "MU",
+       "STX",
+       "AIXA.DE",
+       "SOI.PA",
+       "TPRO.MI",
+       "NOK",
+       "SU.PA",
+       "ASML",
+       "SKHY",
+       "STM",
+       "SMHN.DE",
+       "ELG.DE",
+       "AMS.SW",
+       "ASM.AS",
+       "WAF.DE"
+      ]
+     },
+     {
+      "uuid": "db320947-b0f8-3a09-b360-749a974406d8",
+      "providerPublishTime": 1791881817,
+      "publisher": "Investing.com",
+      "title": "Global chip selloff deepens as AI worries, China competition weigh",
+      "type": "STORY",
+      "relatedTickers": [
+       "WDC",
+       "AMD",
+       "MU",
+       "MRVL",
+       "STM",
+       "SOI.PA",
+       "TPRO.MI",
+       "SKHY",
+       "005930.KS",
+       "9984.T",
+       "AVGO",
+       "SNDK",
+       "ASML",
+       "9984",
+       "519929",
+       "WAF.DE",
+       "AIXA.DE",
+       "ASM.AS",
+       "IFX.DE"
+      ]
+     },
+     {
+      "uuid": "2b71f2b3-c895-375b-a6e6-1fe0cf2d8b28",
+      "providerPublishTime": 1790674858,
+      "publisher": "Investing.com",
+      "title": "Global chip stocks rise as Anthropic spending outlook lifts AI demand hopes",
+      "type": "STORY",
+      "relatedTickers": [
+       "AIXA.DE",
+       "WAF.DE",
+       "ASML",
+       "ASM.AS",
+       "BESI.AS",
+       "STM",
+       "SOI.PA",
+       "ATS.VI",
+       "AMS.SW",
+       "MELE.BR",
+       "TPRO.MI",
+       "IFX.DE",
+       "ANTP"
+      ]
+     },
+     {
+      "uuid": "1cbf50bc-379c-35ad-a3c6-1fcde96d78b2",
+      "providerPublishTime": 1790667462,
+      "publisher": "Investing.com",
+      "title": "European equities give up gains despite oil decline and Anthropic’s outlook",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "TPRO.MI",
+       "STM",
+       "^GDAXI",
+       "AMS.SW",
+       "IFX.DE",
+       "AIXA.DE",
+       "WAF.DE",
+       "ASML",
+       "ASM.AS",
+       "BESI.AS",
+       "ATS.VI",
+       "MELE.BR",
+       "DE40",
+       "FCHI",
+       "UK100"
+      ]
+     },
+     {
+      "uuid": "2242b6e5-ba49-3e12-85d4-1d2718acc628",
+      "providerPublishTime": 1789628435,
+      "publisher": "GuruFocus.com",
+      "title": "Aeluma Inc (ALMU) (Q4 2026) Earnings Call Highlights: Strategic Shift to AI Datacom and $30 ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "ALMU",
+       "AIXA.DE"
+      ]
+     },
+     {
+      "uuid": "82b362c8-7342-3edc-bebe-262a1810d88c",
+      "providerPublishTime": 1789419180,
+      "publisher": "The Wall Street Journal",
+      "title": "Tech, Media & Telecom Roundup: Market Talk",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASM.AS",
+       "BESI.AS",
+       "STM",
+       "SOI.PA",
+       "AIXA.DE",
+       "IFX.DE"
+      ]
+     },
+     {
+      "uuid": "500df232-08a1-343e-bfe7-e634a5e59858",
+      "providerPublishTime": 1789374611,
+      "publisher": "Barrons.com",
+      "title": "European Chip Stocks Follow Asia Lower Amid AI Worries",
+      "type": "STORY",
+      "relatedTickers": [
+       "IFX.DE",
+       "ASML",
+       "ASM.AS",
+       "BESI.AS",
+       "STM",
+       "SOI.PA",
+       "AIXA.DE"
+      ]
+     }
+    ]
+   }
+  },
+  "6525.T": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Kokusai Electric Corporation",
+   "name_source": "longName",
+   "name": "kokusai electric",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.335,
+    "count": 6,
+    "news": [
+     {
+      "uuid": "81ded650-5152-36c4-9f5e-1e7cc8d993ef",
+      "providerPublishTime": 1794393436,
+      "publisher": "MT Newswires",
+      "title": "Asian Stock Markets Rise Amid CoreWeave Earnings-Trigged AI Optimism",
+      "type": "STORY",
+      "relatedTickers": [
+       "^N225",
+       "CL=F",
+       "6525.T",
+       "CRWV"
+      ]
+     },
+     {
+      "uuid": "fcbedc2c-ed07-3894-b633-c7f3a5ec3c4e",
+      "providerPublishTime": 1794334587,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric (TSE:6525) Stock Still Looks Rich Against Cash Flow Value",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "^N225",
+       "6525.TW"
+      ]
+     },
+     {
+      "uuid": "4b4d9dd4-e3a3-3e09-8c78-34bd1dc7224d",
+      "providerPublishTime": 1794307029,
+      "publisher": "MT Newswires",
+      "title": "Tech Rebound, Sinking Crude Boost Asian Stock Markets",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "^N225",
+       "5233.T",
+       "9984.T",
+       "6525.T"
+      ]
+     },
+     {
+      "uuid": "b49e0dca-417f-36d4-ab7a-aa9516f04aac",
+      "providerPublishTime": 1792400875,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric (TSE:6525) Stock Still Looks Expensive On Current Earnings",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "6525.TW"
+      ]
+     },
+     {
+      "uuid": "7db56d2b-52da-372b-9b12-daf7ff13f0f3",
+      "providerPublishTime": 1791673885,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric And 2 Top Grid Stocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "6525.TW",
+       "CENER.BR",
+       "6055"
+      ]
+     },
+     {
+      "uuid": "942c320c-5a75-3c10-8e84-375a67aa099f",
+      "providerPublishTime": 1790446209,
+      "publisher": "Simply Wall St.",
+      "title": "Kokusai Electric Heads 3 Japanese Growth Stocks To Watch",
+      "type": "STORY",
+      "relatedTickers": [
+       "6525.T",
+       "6525.TW",
+       "6981",
+       "4062"
+      ]
+     }
+    ]
+   }
+  },
+  "RIO.L": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Rio Tinto Group",
+   "name_source": "longName",
+   "name": "rio tinto",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.59,
+    "count": 49,
+    "news": [
+     {
+      "uuid": "2304ab1f-12ba-344b-84ed-520913e80ab9",
+      "providerPublishTime": 1794923100,
+      "publisher": "Proactive",
+      "title": "Rio Tinto disposal plans could unlock more than US$5bn, UBS says",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "RIO",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "c1f845e2-0b6f-3b2a-af94-452822966498",
+      "providerPublishTime": 1794915096,
+      "publisher": "Mining Technology",
+      "title": "Rio Tinto to restart Tiwai Point Line 4 in New Zealand",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "CEN.NZ",
+       "ALI=F"
+      ]
+     },
+     {
+      "uuid": "9f8d2e2b-fcc1-3f9f-8219-65f58b0bdcf1",
+      "providerPublishTime": 1794913200,
+      "publisher": "ACCESS Newswire",
+      "title": "High Tide Resources Intersects 38.1% Fe over 87.0 Metres from Labrador West Iron Project",
+      "type": "STORY",
+      "relatedTickers": [
+       "HTRC.CN",
+       "HITI",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "3bf2517a-6ccd-3272-be35-2afbff6258fe",
+      "providerPublishTime": 1794860410,
+      "publisher": "MT Newswires",
+      "title": "Rio Tinto Signs 50 MW Power Deal to Restart New Zealand Smelter Line",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "CEN.NZ",
+       "ALI=F"
+      ]
+     },
+     {
+      "uuid": "a04472ca-d348-3218-bf2f-aed2d0a06c4d",
+      "providerPublishTime": 1794857400,
+      "publisher": "Business Wire",
+      "title": "Rio Tinto signs 50MW electricity contract to support Line 4 restart in New Zealand",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "ALI=F",
+       "CEN.NZ",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "c729f3d3-5cdd-3b76-a9ed-9aa7e0a48255",
+      "providerPublishTime": 1794818035,
+      "publisher": "MT Newswires",
+      "title": "Rio Tinto to Contribute $250 Million to Fund Addressing Panguna Mine Legacy Impacts",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "BOC.AX"
+      ]
+     },
+     {
+      "uuid": "8093c768-8d80-3718-a14a-648c27826354",
+      "providerPublishTime": 1794814140,
+      "publisher": "Business Wire",
+      "title": "Rio Tinto, BCL and ABG to establish fund to support Panguna mine legacy impact response",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "BOC.AX",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "c267d59a-2538-363f-9a93-54798c47d52a",
+      "providerPublishTime": 1794591050,
+      "publisher": "24/7 Wall St.",
+      "title": "A December Rate Hike Looks Likely: Buy These 3 Energy and Materials Dividend Stocks Before the Fed Moves",
+      "type": "STORY",
+      "relatedTickers": [
+       "COP",
+       "EPD",
+       "CL=F",
+       "RIO",
+       "HG=F",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "35e51261-70bc-3c51-9d6b-a526298884cc",
+      "providerPublishTime": 1794499937,
+      "publisher": "Simply Wall St.",
+      "title": "3 British Lithium Stocks With Revenue Growth Up To 64%",
+      "type": "STORY",
+      "relatedTickers": [
+       "KOD.L",
+       "GC=F",
+       "RIO",
+       "GMTL"
+      ]
+     },
+     {
+      "uuid": "c0fd02f9-ab13-3bdf-8979-9b642ed16a2c",
+      "providerPublishTime": 1794409200,
+      "publisher": "CNW Group",
+      "title": "Firm Steel Prices, Softer Aluminum and New Copper Spending Mark a Busy Stretch for Metals",
+      "type": "STORY",
+      "relatedTickers": [
+       "ALI=F",
+       "HG=F",
+       "RIO",
+       "MT",
+       "MT",
+       "RIO",
+       "STLD",
+       "RYZ",
+       "CSTM"
+      ]
+     },
+     {
+      "uuid": "370b521c-c6bb-3976-b3ec-962cb7cef60a",
+      "providerPublishTime": 1794337387,
+      "publisher": "24/7 Wall St.",
+      "title": "How Much Do You Need at 63 to Replace a $190,000 Salary With Dividends?",
+      "type": "STORY",
+      "relatedTickers": [
+       "GBDC",
+       "DIVO",
+       "O",
+       "PFF",
+       "RIO",
+       "SCHD"
+      ]
+     },
+     {
+      "uuid": "86b37e70-d5a9-3331-9d2f-c6b747fc137b",
+      "providerPublishTime": 1794327496,
+      "publisher": "Insider Monkey",
+      "title": "Rio Tinto Group (RIO) Rejoined an Investment Portfolio After a Copper Boost: Is the Stock Undervalued?",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "cd558c5c-342f-397c-842f-dc92611fd063",
+      "providerPublishTime": 1794253980,
+      "publisher": "CNW Group",
+      "title": "One-of-a-kind mining sector partnership renewed until 2033",
+      "type": "STORY",
+      "relatedTickers": [
+       "AEM",
+       "IAG",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "4fa5fbe0-2b9a-30df-9bee-0b88091ec6bd",
+      "providerPublishTime": 1794251615,
+      "publisher": "Insider Monkey",
+      "title": "Where Is Rio Tinto’s (RIO) Copper Growth Coming From?",
+      "type": "STORY",
+      "relatedTickers": [
+       "HG=F",
+       "RIO",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "c376c738-0858-3c63-8064-46c86b0b5e50",
+      "providerPublishTime": 1794225600,
+      "publisher": "GlobeNewswire",
+      "title": "Fredonia Mining Appoints Global Mining Executive Gustavo Gomes as COO to Advance El Dorado–Monserrat Development",
+      "type": "STORY",
+      "relatedTickers": [
+       "FRED.V",
+       "MT",
+       "GC=F",
+       "SI=F",
+       "VALE",
+       "FREDF",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "68235952-384d-3c2e-90b3-a861fe01fd5e",
+      "providerPublishTime": 1794214572,
+      "publisher": "Investing.com",
+      "title": "FTSE 100 today: Stocks rise as miners rally, oil slides on Iran deal hope",
+      "type": "STORY",
+      "relatedTickers": [
+       "GC=F",
+       "^FTSE",
+       "SI=F",
+       "CL=F",
+       "HG=F",
+       "GBP=X",
+       "^GDAXI",
+       "PL=F",
+       "ALI=F",
+       "EDV.TO",
+       "NVDA",
+       "ANTO.L",
+       "LCO",
+       "AAL.L",
+       "FRES.L",
+       "GLEN.L",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "2d3f2adb-0374-3509-b170-0744b0bde5ca",
+      "providerPublishTime": 1793955959,
+      "publisher": "Mining Technology",
+      "title": "Rio Tinto approves $144m for copper project in Arizona, US",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "BHP",
+       "HG=F"
+      ]
+     },
+     {
+      "uuid": "2488e322-8e99-397c-b6d2-1ab29a3ec709",
+      "providerPublishTime": 1793930400,
+      "publisher": "Oilprice.com",
+      "title": "America’s Rare Earth Reckoning Is Less Than 60 Days Away",
+      "type": "STORY",
+      "relatedTickers": [
+       "ALOY",
+       "GM",
+       "BA",
+       "GOOG",
+       "STLA",
+       "RIO",
+       "BHP",
+       "VALE",
+       "FCX"
+      ]
+     },
+     {
+      "uuid": "b2d22eb8-758e-3ada-8635-e68714223ab5",
+      "providerPublishTime": 1793894448,
+      "publisher": "MT Newswires",
+      "title": "Rio Tinto Says $144 Million Investment Approved for Arizona Copper Project",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "HG=F"
+      ]
+     },
+     {
+      "uuid": "3571b552-a8e8-391d-af23-d1a3e81ddab1",
+      "providerPublishTime": 1793892016,
+      "publisher": "Simply Wall St.",
+      "title": "Top 3 British Lithium Stocks To Watch In November 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "KOD.L",
+       "RIO",
+       "SAV.L"
+      ]
+     },
+     {
+      "uuid": "6207056d-1c28-3732-842d-d61c327f5fb5",
+      "providerPublishTime": 1793883600,
+      "publisher": "Business Wire",
+      "title": "Rio Tinto approves $144 million investment to advance Resolution Copper project",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "c4e54e7d-6652-3855-a039-28dca61fe617",
+      "providerPublishTime": 1793881500,
+      "publisher": "GlobeNewswire",
+      "title": "Domestic Metals Provides Update on Drill Program at Smart Creek Project, Montana",
+      "type": "STORY",
+      "relatedTickers": [
+       "DMCU.V",
+       "RIO",
+       "03E0.F",
+       "DMCUF"
+      ]
+     },
+     {
+      "uuid": "e9edac1e-060f-3c18-94cc-2072fc324c5b",
+      "providerPublishTime": 1793793600,
+      "publisher": "TMX Newsfile",
+      "title": "Arc Mineral Royalties Announces Board Changes",
+      "type": "STORY",
+      "relatedTickers": [
+       "ARO.V",
+       "FCX",
+       "RIO",
+       "LUN.TO",
+       "UP5.F",
+       "SRCAF"
+      ]
+     },
+     {
+      "uuid": "ecf11681-6423-37df-b4f4-3c2bc812bd93",
+      "providerPublishTime": 1793793600,
+      "publisher": "GlobeNewswire",
+      "title": "Brunswick Exploration Reports 1.73% Li2O Over 302 Meters Including 142 Meters at 1.97% Li2O at the Anatacau Main Project",
+      "type": "STORY",
+      "relatedTickers": [
+       "BRW.V",
+       "RIO",
+       "1XQ.F",
+       "BRWXF"
+      ]
+     },
+     {
+      "uuid": "2c92de90-7882-3025-b9b3-45e233e3d491",
+      "providerPublishTime": 1793790900,
+      "publisher": "CNW Group",
+      "title": "Energy Fuels Announces Appointment of Jeffrey Olsen to Board of Directors",
+      "type": "STORY",
+      "relatedTickers": [
+       "UUUU",
+       "RIO",
+       "UUUU"
+      ]
+     },
+     {
+      "uuid": "95f12165-4044-3cd9-8412-54bf49ea17fa",
+      "providerPublishTime": 1793790900,
+      "publisher": "PR Newswire",
+      "title": "Energy Fuels Announces Appointment of Jeffrey Olsen to Board of Directors",
+      "type": "STORY",
+      "relatedTickers": [
+       "UUUU",
+       "RIO",
+       "UUUU"
+      ]
+     },
+     {
+      "uuid": "d3f73c04-c920-34dc-98f0-324dd3ccd0db",
+      "providerPublishTime": 1793651700,
+      "publisher": "GlobeNewswire",
+      "title": "One Arizona Mine Could Supply a Quarter of America’s Copper. Washington Sat on It for Three Decades.",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "BHP"
+      ]
+     },
+     {
+      "uuid": "a0b2569e-e548-3a50-81be-c70700eef62a",
+      "providerPublishTime": 1793633880,
+      "publisher": "PR Newswire",
+      "title": "CYMAT ANNOUNCES INVESTOR WEBCAST TO FURTHER DISCUSS JV FOR SCANDIUM ALUMINUM MASTER ALLOY PRODUCTION",
+      "type": "STORY",
+      "relatedTickers": [
+       "CYM.V",
+       "RIO",
+       "CYMHF"
+      ]
+     },
+     {
+      "uuid": "a1595ae0-9d4d-35e9-87d7-dcea9840dc41",
+      "providerPublishTime": 1793633880,
+      "publisher": "CNW Group",
+      "title": "CYMAT ANNOUNCES INVESTOR WEBCAST TO FURTHER DISCUSS JV FOR SCANDIUM ALUMINUM MASTER ALLOY PRODUCTION",
+      "type": "STORY",
+      "relatedTickers": [
+       "CYM.V",
+       "RIO",
+       "CYMHF"
+      ]
+     },
+     {
+      "uuid": "47fa6caf-0f94-385e-a197-4df00295f83a",
+      "providerPublishTime": 1793625776,
+      "publisher": "MT Newswires",
+      "title": "RBC Cuts Price Target on Rio Tinto to GBP64 From GBP65, Keeps Sector Perform Rating",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "aa6aea50-7258-391f-8acf-9e98f44d1845",
+      "providerPublishTime": 1793385203,
+      "publisher": "MT Newswires",
+      "title": "Rio Tinto Restarts Oyu Tolgoi Underground Operations After Seismic Event",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "HG=F"
+      ]
+     },
+     {
+      "uuid": "2e474d32-8789-3cc1-8694-496de65e3590",
+      "providerPublishTime": 1793364927,
+      "publisher": "Mining Technology",
+      "title": "Rio Tinto inaugurates $985m Argentine lithium operations",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "37facc93-66ed-3b59-9e68-00077bfbd99b",
+      "providerPublishTime": 1793344903,
+      "publisher": "MT Newswires",
+      "title": "Rio Tinto Mine in Mongolia Struck by Earthquake, No Fatalities",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "0314089d-432f-3860-8161-68dc9bbdb76b",
+      "providerPublishTime": 1793298895,
+      "publisher": "MT Newswires",
+      "title": "Market Chatter: Rio Tinto Suspends Underground Operations of Oyu Tolgoi Copper Mine After Rockfall",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "HG=F"
+      ]
+     },
+     {
+      "uuid": "d1662b8a-66f8-30cd-9ed5-392d8d621199",
+      "providerPublishTime": 1793279647,
+      "publisher": "Simply Wall St.",
+      "title": "Kodal Minerals And 2 Other British Lithium Stocks To Watch",
+      "type": "STORY",
+      "relatedTickers": [
+       "KOD.L",
+       "CL=F",
+       "RIO",
+       "SAV.L"
+      ]
+     },
+     {
+      "uuid": "9ad4e972-b143-376d-a9a9-c5c1258e2278",
+      "providerPublishTime": 1793263191,
+      "publisher": "MT Newswires",
+      "title": "Rio Tinto Opens $1.4 Billion Lithium Projects in Argentina",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "87ccc2a3-08cf-34ef-8448-dc43a411bd40",
+      "providerPublishTime": 1793214420,
+      "publisher": "Business Wire",
+      "title": "Rio Tinto celebrates opening of $1.4 billion lithium projects in Argentina",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "5272a3b9-773c-30fc-b0cd-33a42e14325e",
+      "providerPublishTime": 1793176779,
+      "publisher": "MT Newswires",
+      "title": "Market Chatter: Rio Tinto Seeks 56% Boost in CEO Target Compensation",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "4084f975-e730-3518-a508-3d305f8c6ba7",
+      "providerPublishTime": 1793099478,
+      "publisher": "Simply Wall St.",
+      "title": "Ares Management (ARES) Stock Looks Fully Priced After Fresh Deal Activity",
+      "type": "STORY",
+      "relatedTickers": [
+       "ARES",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "b1148b2b-e87d-38b2-8dbb-533c61086a38",
+      "providerPublishTime": 1793095200,
+      "publisher": "ACCESS Newswire",
+      "title": "High Tide Resources Reports 99.8 Metres of 31.7% Fe from Labrador West Iron Project",
+      "type": "STORY",
+      "relatedTickers": [
+       "HTRC.CN",
+       "HITI",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "0f555d2f-581b-33be-8bba-3180d4bdb90a",
+      "providerPublishTime": 1793020822,
+      "publisher": "Mining Technology",
+      "title": "Rio Tinto, LCL agree farm-in on PNG’s Liamu copper-gold project",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "HG=F",
+       "LCL.AX",
+       "GC=F"
+      ]
+     },
+     {
+      "uuid": "9f435ee7-272b-3d0c-84d2-fc266dad30d6",
+      "providerPublishTime": 1793012400,
+      "publisher": "TMX Newsfile",
+      "title": "New Break Refines Targets as 2026 Drilling Resumes at Its Moray Gold Project",
+      "type": "STORY",
+      "relatedTickers": [
+       "NBRK.CN",
+       "GC=F",
+       "CAD=X",
+       "AGI",
+       "RIO",
+       "NEM",
+       "NBRKF",
+       "O91.F"
+      ]
+     },
+     {
+      "uuid": "8858a85d-205b-313d-95f3-db3ea4ffe627",
+      "providerPublishTime": 1792879747,
+      "publisher": "Simply Wall St.",
+      "title": "What Rio Tinto Group Holders Got Right",
+      "type": "STORY",
+      "relatedTickers": [
+       "HG=F",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "67321447-a1b4-3b47-b9eb-d3dd3af27a86",
+      "providerPublishTime": 1792822417,
+      "publisher": "Simply Wall St.",
+      "title": "What Does Rio Tinto Group (LSE:RIO) Court Ruling Mean For Investors?",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "HG=F",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "860cf2ab-7c2f-35ff-ad14-31564614f6d1",
+      "providerPublishTime": 1792804409,
+      "publisher": "Simply Wall St.",
+      "title": "Rio Tinto Group (LSE:RIO) Is Back In Focus But What Is Behind It?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ALI=F",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "08493a56-55be-300a-8089-f4ad0fc30746",
+      "providerPublishTime": 1792797315,
+      "publisher": "Simply Wall St.",
+      "title": "Rio Tinto (LSE:RIO) Stock May Be Fully Priced Despite Its 93% Run",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "e311c7bb-addb-3531-bce0-d8cd897208a5",
+      "providerPublishTime": 1792770480,
+      "publisher": "CNW Group",
+      "title": "Government of Canada invests over $190 million to advance Canada's critical minerals sector and strengthen aluminum processing",
+      "type": "STORY",
+      "relatedTickers": [
+       "ALI=F",
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "d8f643c0-c0dc-3e1e-bf56-88a0da339899",
+      "providerPublishTime": 1792762028,
+      "publisher": "Mining Technology",
+      "title": "Thiess secures two five-year mining contracts in Mongolia",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO"
+      ]
+     },
+     {
+      "uuid": "00fd9a20-758c-369a-bdbe-e26983988354",
+      "providerPublishTime": 1792753577,
+      "publisher": "Mining Technology",
+      "title": "Rio Tinto commits $1.9bn for Queensland’s Kangwinan bauxite project",
+      "type": "STORY",
+      "relatedTickers": [
+       "RIO",
+       "ALI=F"
+      ]
+     }
+    ]
+   }
+  },
+  "NOVO-B.CO": {
+   "l0": {
+    "raised": "IncompleteRead",
+    "message": "Failed to perform, curl: (18) transfer closed with 665 bytes remaining to read. See https://curl.se/libcurl/c/libcurl-er"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Novo Nordisk A/S",
+   "name_source": "longName",
+   "name": "novo nordisk",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.549,
+    "count": 50,
+    "news": [
+     {
+      "uuid": "b42c0773-4a1f-37c8-91a5-d757cb0e4fd4",
+      "providerPublishTime": 1794925135,
+      "publisher": "MT Newswires",
+      "title": "Teladoc Health Expands Weight Care Program With Employer-Supported GLP-1 Coverage",
+      "type": "STORY",
+      "relatedTickers": [
+       "TDOC",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "ec398b1e-a7af-380e-8087-f0e404d42160",
+      "providerPublishTime": 1794924907,
+      "publisher": "MT Newswires",
+      "title": "Sector Update: Healthcare Stocks Lean Lower Pre-Bell Tuesday",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "LLY",
+       "XLV",
+       "VHT",
+       "SLS"
+      ]
+     },
+     {
+      "uuid": "c660957b-828e-3bcc-96ac-38595fce728c",
+      "providerPublishTime": 1794922840,
+      "publisher": "MT Newswires",
+      "title": "Novo Nordisk Relaunches Novocare Membership Experience",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "SFIX"
+      ]
+     },
+     {
+      "uuid": "c4cbff92-3098-3eb1-ab63-fa8b0e68f4d1",
+      "providerPublishTime": 1794920400,
+      "publisher": "PR Newswire",
+      "title": "Novo launches the new Novocare®: Free support program connects people with Wegovy® in addition to home delivery, everyday support, wellness partners and rewards",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "c0ca86d3-5ba0-30cd-9ebd-b93e1cb985de",
+      "providerPublishTime": 1794915910,
+      "publisher": "Motley Fool",
+      "title": "Johnson & Johnson vs. Novo Nordisk: Steady Uptrend vs. Flat Revenue",
+      "type": "STORY",
+      "relatedTickers": [
+       "JNJ",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "9b94a9ee-5a29-3ae1-af61-ed4c7a3d6b42",
+      "providerPublishTime": 1794866400,
+      "publisher": "PR Newswire",
+      "title": "Novo presents preclinical and human data suggesting a role for amylin and calcitonin receptor activation in preserving bone during weight loss at ObesityWeek®",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "2651a40a-5631-37f8-910e-ac2897ab2103",
+      "providerPublishTime": 1794862391,
+      "publisher": "MT Newswires",
+      "title": "Sector Update: Healthcare Stocks Decline Late Afternoon",
+      "type": "STORY",
+      "relatedTickers": [
+       "JNJ",
+       "LLY",
+       "XLV",
+       "ZYME",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "825b68e2-97cf-3a02-9d48-23dd48611806",
+      "providerPublishTime": 1794854136,
+      "publisher": "MT Newswires",
+      "title": "Sector Update: Healthcare Stocks Mixed in Afternoon Trading",
+      "type": "STORY",
+      "relatedTickers": [
+       "JNJ",
+       "LLY",
+       "NVO",
+       "XLV"
+      ]
+     },
+     {
+      "uuid": "27b7e819-606d-3072-b222-afba1b84f9f0",
+      "providerPublishTime": 1794848211,
+      "publisher": "MT Newswires",
+      "title": "European Stocks Close Mostly Lower in Monday Trading; Investors Parse Earnings, Look Ahead to Trilateral Summit",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "^STOXX",
+       "^GDAXI",
+       "^FTSE"
+      ]
+     },
+     {
+      "uuid": "2d553751-2fe3-375a-bd12-3e3991af82e2",
+      "providerPublishTime": 1794846000,
+      "publisher": "Zacks",
+      "title": "NVO's Hemophilia A Treatment Gets EC Nod, Data Presented on CagriSema",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NVS",
+       "LLY"
+      ]
+     },
+     {
+      "uuid": "bd859ef2-9b55-3195-8ca1-f919cab58ded",
+      "providerPublishTime": 1794845191,
+      "publisher": "Barchart",
+      "title": "Novo Nordisk vs. Amgen: 1 Has the Blockbuster Weight-Loss Drugs, the Other Has a Promising Rival",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "AMGN",
+       "LLY"
+      ]
+     },
+     {
+      "uuid": "65b24c7c-6e29-3319-86fe-abee84d0fce5",
+      "providerPublishTime": 1794841868,
+      "publisher": "GuruFocus.com",
+      "title": "CVS Sees a Possible Break-Even Point for GLP-1s",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "NVO",
+       "CVS",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "7c0be8ba-8bf1-3f15-b70b-5d9fdc5323fd",
+      "providerPublishTime": 1794841549,
+      "publisher": "Healthcare Dive",
+      "title": "CVS white paper aims to pressure drugmakers to lower GLP-1 prices",
+      "type": "STORY",
+      "relatedTickers": [
+       "CVS",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "190d436d-2b40-377a-93f3-68173611377f",
+      "providerPublishTime": 1794841200,
+      "publisher": "PR Newswire",
+      "title": "Wegovy® resulted in a BMI reduction of 10% or more in almost 80% of children with obesity aged 6 to under 12, compared to 0% with placebo in STEP Young trial, published in The New England Journal of Medicine",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "9c67c69c-775d-35df-a3a8-fc5b5e5b3968",
+      "providerPublishTime": 1794841200,
+      "publisher": "GlobeNewswire",
+      "title": "Anti-Obesity Drugs Market Companies Analysis 2027: Eli Lilly and Novo Nordisk Lead as Pfizer, Roche and Amgen Invest Billions to Challenge Them in a Market Headed for USD 64.96 Billion by 2035",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "PFE",
+       "NVO",
+       "ROP.SW",
+       "AMGN"
+      ]
+     },
+     {
+      "uuid": "1e1540c6-ba1e-326e-85ec-c734e9b5a09c",
+      "providerPublishTime": 1794838611,
+      "publisher": "MT Newswires",
+      "title": "Sector Update: Healthcare Stocks Advance Premarket Monday",
+      "type": "STORY",
+      "relatedTickers": [
+       "JNJ",
+       "SMMT",
+       "XLV",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "18c9f7ae-7c9f-32d4-a3cd-7d8971d312f1",
+      "providerPublishTime": 1794835440,
+      "publisher": "GlobeNewswire",
+      "title": "Novo Nordisk A/S - share repurchase programme",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "308fac40-7c42-3a5d-b3b8-ff203fdafdd9",
+      "providerPublishTime": 1794834900,
+      "publisher": "The Wall Street Journal",
+      "title": "Novo Nordisk Shares Rise on Positive Weight-Loss Data, Hemophilia Drug Approval",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NOVO.B"
+      ]
+     },
+     {
+      "uuid": "84879e7e-aa2a-32f8-89f0-784ba6e395dc",
+      "providerPublishTime": 1794834669,
+      "publisher": "Simply Wall St.",
+      "title": "Novo Nordisk (CPSE:NOVO B) Scores Phase 3 Win And EU Approval Across New Therapies",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "e30537ef-f97e-30e3-b080-a09896b26295",
+      "providerPublishTime": 1794828387,
+      "publisher": "MT Newswires",
+      "title": "Novo Nordisk Says Investigational Weight Loss Drug Shows 25% Mean Weight Loss in Phase 3 Study Analyses",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "16b476a9-e8dc-30a9-bbe9-777bf161d1c4",
+      "providerPublishTime": 1794827593,
+      "publisher": "GuruFocus.com",
+      "title": "Novo Nordisk Stock in Focus as New Obesity Drug Shows Promise",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "1e045da3-a772-319c-a0d3-c2882f351d25",
+      "providerPublishTime": 1794827363,
+      "publisher": "InvestorsHub",
+      "title": "Novo Nordisk Shares Gain 2.4% Following Additional CagriSema Weight-Loss Trial Analyses",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "e52b6a8f-9083-3173-9c84-480be398b5d5",
+      "providerPublishTime": 1794827206,
+      "publisher": "GuruFocus.com",
+      "title": "Novo Nordisk Stock Rises on Obesity Drug Breakthrough",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "ec96f1cc-5334-39c2-ba4b-f840ac74496d",
+      "providerPublishTime": 1794786601,
+      "publisher": "Motley Fool",
+      "title": "Prediction: $10,000 Equally Split Between Eli Lilly and Novo Nordisk Will Be Worth This Much by the End of 2027",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "NVO",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "e3a65139-0498-3101-82d5-43ebe36e690e",
+      "providerPublishTime": 1794711964,
+      "publisher": "Motley Fool",
+      "title": "LifeMD: 3 Key Takeaways for Long-Term Investors",
+      "type": "STORY",
+      "relatedTickers": [
+       "LFMD",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "8207aafb-0f37-35d5-b19b-9c4e7ab2dcb6",
+      "providerPublishTime": 1794677521,
+      "publisher": "Motley Fool",
+      "title": "Novo Nordisk vs. Pfizer: Does a Weight Loss or Cancer Focused Pharma Stock Make a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "PFE"
+      ]
+     },
+     {
+      "uuid": "1fe4a88d-986b-373d-976e-01980b7e5cf5",
+      "providerPublishTime": 1794676500,
+      "publisher": "PR Newswire",
+      "title": "Novo's Wegovy® was associated with a reduction in food noise according to real-world studies at ObesityWeek® 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "3164266d-bedd-3f51-a995-0bceb427d0b4",
+      "providerPublishTime": 1794675600,
+      "publisher": "PR Newswire",
+      "title": "Novo's investigational CagriSema, a GLP-1 and amylin analog, demonstrated ~21% average weight loss with lower doses in the REDEFINE 9 trial, presented at ObesityWeek® 2026 and published in The Lancet Diabetes & Endocrinology",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "6b0b60f3-7943-314f-a750-ac199ce9291a",
+      "providerPublishTime": 1794654314,
+      "publisher": "Reuters",
+      "title": "CVS says GLP-1s save money when priced below $350 per month",
+      "type": "STORY",
+      "relatedTickers": [
+       "CVS",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "425dee63-bb91-3d01-a9af-7a71ba44b4f0",
+      "providerPublishTime": 1794588360,
+      "publisher": "GlobeNewswire",
+      "title": "FREHEMGO® (denecimig) approved in the EU for haemophilia A, with a choice of monthly, every-two-weeks or weekly dosing",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "af8b58d9-d65f-3d77-9ec1-e3935aa7bbd9",
+      "providerPublishTime": 1794577932,
+      "publisher": "InvestorsHub",
+      "title": "Novo Nordisk Submits Sickle Cell Disease Treatment Etavopivat for US and European Regulatory Approval",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "05b8805c-f66e-3112-98b0-b58a8f30521d",
+      "providerPublishTime": 1794576600,
+      "publisher": "Zacks",
+      "title": "Pfizer Stock Down 6% Post Q3 Earnings: Time to Buy, Hold or Exit?",
+      "type": "STORY",
+      "relatedTickers": [
+       "PFE",
+       "NVO",
+       "LLY"
+      ]
+     },
+     {
+      "uuid": "97fed9cd-6106-379f-8e26-08eee1347358",
+      "providerPublishTime": 1794575580,
+      "publisher": "Zacks",
+      "title": "4 Key Stocks to Watch Across Diabetes and Obesity This Awareness Day",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "NVO",
+       "GPCR",
+       "VKTX"
+      ]
+     },
+     {
+      "uuid": "219e16cf-f973-3484-96b7-15c87400a620",
+      "providerPublishTime": 1794574484,
+      "publisher": "Stocktwits",
+      "title": "Novo Nordisk Seeks FDA, EMA Approval For Sickle Cell Disease Treatment – Here Are The Key Takeaways",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "3dddaf88-5aad-3770-a1ad-41508541bf07",
+      "providerPublishTime": 1794572161,
+      "publisher": "Simply Wall St.",
+      "title": "Novo Nordisk (CPSE:NOVO B) Taps DJ Khaled As Oral Weight Loss Race Heats Up",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "a2b28a05-3f83-3f1b-8acc-931301ec5afd",
+      "providerPublishTime": 1794571024,
+      "publisher": "GuruFocus.com",
+      "title": "Eli Lilly Stocks Rise as China Approves Orforglipron Weight-Loss Pill",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "NVO",
+       "PFE",
+       "1801.HK"
+      ]
+     },
+     {
+      "uuid": "00dffa25-1331-3c8c-9fb2-ed8402df116b",
+      "providerPublishTime": 1794569957,
+      "publisher": "MT Newswires",
+      "title": "Novo Nordisk Seeks Approval of Sickle Cell Disease Drug",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "609b019e-395b-3e86-b19e-f16f1bb7645f",
+      "providerPublishTime": 1794567600,
+      "publisher": "PR Newswire",
+      "title": "Novo submits etavopivat, an investigational once-daily therapy for adolescents and adults living with sickle cell disease, to the FDA and EMA for approval",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "558cd4c2-e703-36da-92ce-6d961fc23801",
+      "providerPublishTime": 1794525267,
+      "publisher": "MarketBeat",
+      "title": "What LifeMD (LFMD) Said on Its Q3 Earnings Call",
+      "type": "STORY",
+      "relatedTickers": [
+       "LFMD",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "c014f1b3-7469-3330-942d-9297ecc3897d",
+      "providerPublishTime": 1794509084,
+      "publisher": "Investor's Business Daily",
+      "title": "The RFK Jr. Effect: Why GLP-1s Won't Be The Last 'Explosive' Story In Peptides. What Comes Next.",
+      "type": "STORY",
+      "relatedTickers": [
+       "HIMS",
+       "LLY",
+       "NVO",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "442b9325-f75c-3b5e-8782-3f599aef1416",
+      "providerPublishTime": 1794501750,
+      "publisher": "Pharmaceutical Technology",
+      "title": "Eli Lilly beats Novo to oral China GLP-1RA market on NMPA approval",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "NVO",
+       "1801.HK"
+      ]
+     },
+     {
+      "uuid": "43f686ca-e09a-38f0-9900-e8ee7523a425",
+      "providerPublishTime": 1794500433,
+      "publisher": "TIKR",
+      "title": "FDA Adds a Vision Warning to Zepbound Days After Lilly’s November 6 Hims & Hers Deal",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "HIMS",
+       "NVO",
+       "VSN37322-USD"
+      ]
+     },
+     {
+      "uuid": "0c274ca8-7779-3f79-a80a-00c399a0674a",
+      "providerPublishTime": 1794500100,
+      "publisher": "Proactive",
+      "title": "Eli Lilly secures first approval for weight-loss pill in China",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "LLY",
+       "PFE",
+       "1801.HK",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "31fdcb54-1097-3961-b8d5-75a666394d51",
+      "providerPublishTime": 1794498135,
+      "publisher": "24/7 Wall St.",
+      "title": "Blackstone Is Paying Up to $1.5 Billion for Pfizer’s Answer to Wegovy",
+      "type": "STORY",
+      "relatedTickers": [
+       "PFE",
+       "BX",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "c9315120-f1c7-3b0c-9a41-456e1e8e6655",
+      "providerPublishTime": 1794497700,
+      "publisher": "PR Newswire",
+      "title": "Novo and DJ Khaled team up to take fans behind the scenes of the iconic musician's real-life \"Walk, Golf, and Wegovy®\" diet and weight-loss routine",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVO",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "8e7e1d6c-ac6b-3b86-a826-5146ae9be445",
+      "providerPublishTime": 1794492679,
+      "publisher": "Pharmaceutical Technology",
+      "title": "Beyond GLP-1RA’s: Novel mechanisms and combos to shape future of obesity market",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "6f30c9a7-2d6d-3f6e-82f9-2721ec3c5b91",
+      "providerPublishTime": 1794489600,
+      "publisher": "MarketBeat",
+      "title": "Hims & Hers Bounced Back 9%, But Its Earnings Reveal a Costly Trade-Off",
+      "type": "STORY",
+      "relatedTickers": [
+       "HIMS",
+       "HIMS\nNASDAQ",
+       "chart",
+       "earnings",
+       "financials",
+       "NVO",
+       "LLY",
+       "META",
+       "SNAP"
+      ]
+     },
+     {
+      "uuid": "a28461e6-8165-374f-8f7b-16f100e29164",
+      "providerPublishTime": 1794488643,
+      "publisher": "TIKR",
+      "title": "Hims & Hers Lost 22% in a Week. Needham Still Sees 54% Upside From Here",
+      "type": "STORY",
+      "relatedTickers": [
+       "HIMS",
+       "LLY",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "a0d62407-b707-3557-9f46-0e6fc5fb2a62",
+      "providerPublishTime": 1794483000,
+      "publisher": "Zacks",
+      "title": "Can LLY's Expanding Obesity Pipeline Sustain Its GLP-1 Leadership?",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "PFE",
+       "NVO"
+      ]
+     },
+     {
+      "uuid": "56126888-4bb4-3465-98c1-d8fcbbacc4a5",
+      "providerPublishTime": 1794482674,
+      "publisher": "InvestorsHub",
+      "title": "Eli Lilly Shares Rise 2.8% After China Approves Orforglipron Weight-Loss Pill",
+      "type": "STORY",
+      "relatedTickers": [
+       "LLY",
+       "PFE",
+       "1801.HK",
+       "NVO"
+      ]
+     }
+    ]
+   }
+  },
+  "ASML.AS": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "ASML Holding N.V.",
+   "name_source": "longName",
+   "name": "asml",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.573,
+    "count": 49,
+    "news": [
+     {
+      "uuid": "461ed438-5f59-3bad-bf31-8d2d1770f248",
+      "providerPublishTime": 1794926911,
+      "publisher": "Insider Monkey",
+      "title": "5 Best Blue Chip Stocks to Buy and Hold for 3 Years",
+      "type": "STORY",
+      "relatedTickers": [
+       "UBS",
+       "ASML",
+       "SKHY",
+       "MU",
+       "ORCL",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "26803e02-07df-3596-9243-85f832e6c40b",
+      "providerPublishTime": 1794921900,
+      "publisher": "Zacks",
+      "title": "ASML vs. Lam Research: Which Chipmaking Stock is the Better Buy Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "LRCX",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "c723ddb4-1621-3ad2-8153-9dafb4bf6c73",
+      "providerPublishTime": 1794916389,
+      "publisher": "Investing.com",
+      "title": "European chip stocks fall after new U.S. curbs on AI chip access",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "BESI.AS",
+       "ATS.VI",
+       "WAF.DE",
+       "IFX.DE",
+       "AMS.SW",
+       "ASM.AS",
+       "STM",
+       "SOI.PA",
+       "ASML",
+       "ATSV"
+      ]
+     },
+     {
+      "uuid": "510d54cb-4fc5-3d30-a401-632227fb4c93",
+      "providerPublishTime": 1794911343,
+      "publisher": "Reuters",
+      "title": "European stocks slip as AI jitters pressure tech, Deutsche Bank slides",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GDAXI",
+       "ASML",
+       "IFX.DE",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "cbb2a952-eef0-3fd7-a50a-1c549ce39870",
+      "providerPublishTime": 1794904740,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Lower Amid Market-Wide Falls",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "^GDAXI",
+       "^IBEX",
+       "ASML",
+       "^FCHI"
+      ]
+     },
+     {
+      "uuid": "a7cec90b-b545-3dc9-a81d-7b5159e8066d",
+      "providerPublishTime": 1794870062,
+      "publisher": "Motley Fool",
+      "title": "4 Chip Stocks Down as Much as 36% From Their Highs to Buy and Hold for the Next Decade",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMD",
+       "MU",
+       "TSM",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "239474d9-3eb3-3337-bbf4-1164bce71e68",
+      "providerPublishTime": 1794851127,
+      "publisher": "24/7 Wall St.",
+      "title": "ASML Plunged 17% Lower Over 3 Months: This Wall Street Desk Expects 88% Gains Over the Next 12",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "LRCX",
+       "AMAT",
+       "ASML",
+       "KLAC",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "4185df3c-ed6e-38a8-8812-49ec156aeb0b",
+      "providerPublishTime": 1794850103,
+      "publisher": "Reuters",
+      "title": "European stocks ease as tech and miners drag",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "ENR.DE",
+       "TPRO.MI",
+       "AIXA.DE",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "ab050dd2-b6ed-38a5-a667-f3c61ffab3ea",
+      "providerPublishTime": 1794835804,
+      "publisher": "Zacks",
+      "title": "Is It Worth Investing in ASML (ASML) Based on Wall Street's Bullish Views?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "3c37447a-e0b0-3ab1-8e1a-7762a08f5c1e",
+      "providerPublishTime": 1794834000,
+      "publisher": "GlobeNewswire",
+      "title": "ASML reports transactions under its current share buyback program",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "31d21f49-e267-3926-988b-b189f0555312",
+      "providerPublishTime": 1794821522,
+      "publisher": "Motley Fool",
+      "title": "Prediction: Berkshire Hathaway Could Use Its $377.4 Billion of Cash to Buy This Monopoly Artificial Intelligence (AI) Stock Next",
+      "type": "STORY",
+      "relatedTickers": [
+       "BRK-B",
+       "NVDA",
+       "ASML",
+       "GOOGN"
+      ]
+     },
+     {
+      "uuid": "c06dc784-7b0a-389a-9f64-2d38338c55d7",
+      "providerPublishTime": 1794817620,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Mixed at Start of Crucial Week",
+      "type": "STORY",
+      "relatedTickers": [
+       "SIE.DE",
+       "6857.T",
+       "IFX.DE",
+       "^STOXX",
+       "^GDAXI",
+       "^IBEX",
+       "^N225",
+       "NVDA",
+       "ANTH.PVT",
+       "^FCHI",
+       "ASML",
+       "5802.T"
+      ]
+     },
+     {
+      "uuid": "42c6e460-df4b-3814-9feb-5417ae22c6e0",
+      "providerPublishTime": 1794694442,
+      "publisher": "Motley Fool",
+      "title": "ASML vs. NVIDIA: Which Technology Stock Is a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "c8bf95a9-6bcc-3a8a-ab8f-bd3e3714cc73",
+      "providerPublishTime": 1794676921,
+      "publisher": "Motley Fool",
+      "title": "Arm vs. ASML: Which Technology Stock Is a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "AAPL",
+       "QCOM",
+       "ARM"
+      ]
+     },
+     {
+      "uuid": "081875d4-2f2f-36aa-b760-c81bdab82f57",
+      "providerPublishTime": 1794657060,
+      "publisher": "Motley Fool",
+      "title": "Prediction: ASML Will Join the $800 Billion Club in 2029",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "e0ed552e-4347-3696-9e0d-9404af853ae2",
+      "providerPublishTime": 1794648395,
+      "publisher": "TIKR",
+      "title": "ASML Soars 10% in a Week as Chip Stocks Bounce and Musk’s Terafab Eyes a Million Wafers",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "AMAT",
+       "TSM",
+       "^NDX"
+      ]
+     },
+     {
+      "uuid": "230e765b-130d-3120-908e-916ae7b521c8",
+      "providerPublishTime": 1794608500,
+      "publisher": "Simply Wall St.",
+      "title": "ASML Holding (ENXTAM:ASML) Faces Sector Selling, Is The 25% Undervaluation Case Still Intact?",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "18ef4035-07f5-392a-ae36-dc57aa774274",
+      "providerPublishTime": 1794608017,
+      "publisher": "Exec Edge",
+      "title": "Xanadu Breakthroughs & Partnerships Advance Roadmap – Quarterly Update Report",
+      "type": "STORY",
+      "relatedTickers": [
+       "XNDU",
+       "GFS",
+       "AMD",
+       "ASML",
+       "QUBT",
+       "QBTS",
+       "IONQ",
+       "XNDU",
+       "RGTI"
+      ]
+     },
+     {
+      "uuid": "48ad1294-079c-405a-ab92-d2b35a979ce5",
+      "providerPublishTime": 1794603854,
+      "publisher": "Yahoo Finance",
+      "title": "Nvidia stock slips as investors digest CEO exit, broader chip sell-off accelerates",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA",
+       "AMD",
+       "TSM",
+       "AVGO",
+       "SNDK",
+       "INTC"
+      ]
+     },
+     {
+      "uuid": "ebdd36d2-d681-3cd8-a10b-34ddc0395d9d",
+      "providerPublishTime": 1794584935,
+      "publisher": "TIKR",
+      "title": "Applied Materials Is 47% Off Its High. Summit Insights Downgraded It, and It’s Not About Demand",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMAT",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "b8816f84-9d99-3431-ab51-1d05c8e0d4c6",
+      "providerPublishTime": 1794580798,
+      "publisher": "Insider Monkey",
+      "title": "5 High P/E Stocks Under the 200-Day SMA",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "AVGO",
+       "UBER",
+       "ASML",
+       "INTC",
+       "AMAT"
+      ]
+     },
+     {
+      "uuid": "4ea9be8a-05c9-3aef-8a08-1377c69a1b70",
+      "providerPublishTime": 1794577557,
+      "publisher": "24/7 Wall St.",
+      "title": "Taiwan Semiconductor Just Became Even More of an AI Anchor On Nvidia’s -25% Plummet",
+      "type": "STORY",
+      "relatedTickers": [
+       "TSM",
+       "NVDA",
+       "ASML",
+       "ASML",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "67b7d314-d2a1-3bee-97d9-959dde269b1d",
+      "providerPublishTime": 1794577160,
+      "publisher": "Insider Monkey",
+      "title": "XNDU Stock Fell From $42 to $2.80. GlobalFoundries and ASML May Explain the Bounce Case",
+      "type": "STORY",
+      "relatedTickers": [
+       "GFS",
+       "XNDU",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "095609e5-8da7-3735-9640-21dcf7acc8e0",
+      "providerPublishTime": 1794570932,
+      "publisher": "GuruFocus.com",
+      "title": "ASML Stocks Fall as NVIDIA Shake-Up Spills Into Chip Equipment",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA",
+       "TSM",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "fe02d4ca-cacd-37dc-9049-44241effc33c",
+      "providerPublishTime": 1794570071,
+      "publisher": "GuruFocus.com",
+      "title": "Michael Burry Sends Stark Warning on Chip Stocks After Huang's exit",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "TSM",
+       "CRWV",
+       "^NDX",
+       "SMH",
+       "NBIS",
+       "ASML",
+       "AVGO",
+       "AMD"
+      ]
+     },
+     {
+      "uuid": "7fa80e63-e9a6-3537-a14c-fec8b90c132e",
+      "providerPublishTime": 1794567748,
+      "publisher": "GuruFocus.com",
+      "title": "ETFs Are Net Sellers of ASML (ASML) on Nov. 11",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "QQQ",
+       "TQQQ",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "2c613b68-9f7b-3117-8733-bdb4dd3306db",
+      "providerPublishTime": 1794522801,
+      "publisher": "Insider Monkey",
+      "title": "5 Unrivaled Stocks to Buy for the Next Decade",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "^IXIC",
+       "GOOG",
+       "AVGO",
+       "ASML",
+       "NVDA",
+       "MU"
+      ]
+     },
+     {
+      "uuid": "118d746d-6c23-3c2d-a483-47ec56a8bc6a",
+      "providerPublishTime": 1794517863,
+      "publisher": "The Wall Street Journal",
+      "title": "Chip Stocks Finish Lower as Industry Digests Jensen Huang Exit",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "^SOX",
+       "AMD",
+       "AMAT",
+       "AVGO",
+       "SOX",
+       "LSCC",
+       "ASML",
+       "MRVL"
+      ]
+     },
+     {
+      "uuid": "071c455c-9f3d-376f-a687-99d8d05a939a",
+      "providerPublishTime": 1794499313,
+      "publisher": "TIKR",
+      "title": "Applied Materials Sits 47% Below Its High. Here’s What the November 12 Report Has to Prove",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMAT",
+       "LRCX",
+       "ASML",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "ef771c51-ea1d-31bb-bf3d-e3b3f944a4f5",
+      "providerPublishTime": 1794492420,
+      "publisher": "Zacks",
+      "title": "Silicon Motion Vs. Qualcomm: Which Chipmaker Has More Potential?",
+      "type": "STORY",
+      "relatedTickers": [
+       "QCOM",
+       "SIMO",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "f9f7a14c-72df-3a58-9357-5917f8ec41a4",
+      "providerPublishTime": 1794491460,
+      "publisher": "Motley Fool",
+      "title": "Wall Street's Next Blockbuster Stock Split Could Come From This Chip Equipment Giant",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "005d1194-6354-38aa-bdfa-6c1d90216fe1",
+      "providerPublishTime": 1794488970,
+      "publisher": "Simply Wall St.",
+      "title": "Our Pick Of The Best AI Chip Stocks In November 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "AMAT",
+       "ASML",
+       "KLAC"
+      ]
+     },
+     {
+      "uuid": "12018198-831e-391e-bebe-25ef3290ec55",
+      "providerPublishTime": 1794481520,
+      "publisher": "GuruFocus.com",
+      "title": "iShares PHLX SOX Semiconductor (SOXX) Adds ASML and Analog Devices on Tuesday",
+      "type": "STORY",
+      "relatedTickers": [
+       "SOXX",
+       "ASML",
+       "ADI",
+       "AMD",
+       "TSM",
+       "MCHP"
+      ]
+     },
+     {
+      "uuid": "8716efc7-4b26-3bec-990b-88b30ddc971d",
+      "providerPublishTime": 1794481202,
+      "publisher": "The Wall Street Journal",
+      "title": "Nvidia Turmoil Hurts AI Stocks Worldwide",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "9984.T",
+       "ASML",
+       "BABA",
+       "SKHY",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "b7ced990-b348-317f-9e01-9eb544f1bd75",
+      "providerPublishTime": 1794478526,
+      "publisher": "Barrons.com",
+      "title": "Stoxx 600 at Record high as Europe Benefits from Anti-AI Trade",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "NVDA",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "4a640300-9952-3c3e-9a24-8cedc27ffe63",
+      "providerPublishTime": 1794471780,
+      "publisher": "The Wall Street Journal",
+      "title": "European Stock Indexes Higher as Investors Rotate Away From AI",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX",
+       "^GDAXI",
+       "^FCHI",
+       "MC.PA",
+       "SIE.DE",
+       "BRBY.L",
+       "^IBEX",
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "210df817-2bb0-34b2-a302-5dfea9f886eb",
+      "providerPublishTime": 1794465511,
+      "publisher": "Investing.com",
+      "title": "U.S., Europe chip stocks dip as Nvidia board reportedly weighs ousting Huang",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "SKHY",
+       "INTC",
+       "LRCX",
+       "AVGO",
+       "MU",
+       "MRVL",
+       "AMD",
+       "ASML",
+       "SOI.PA",
+       "IFX.DE"
+      ]
+     },
+     {
+      "uuid": "8d2ac5ef-35d3-3554-b070-bb448c992e83",
+      "providerPublishTime": 1794434100,
+      "publisher": "The Wall Street Journal",
+      "title": "Tech, Media & Telecom Roundup: Market Talk",
+      "type": "STORY",
+      "relatedTickers": [
+       "SOI.PA",
+       "IFX.DE",
+       "SKHY",
+       "005930.KS",
+       "CRWV",
+       "^NDX",
+       "ASML",
+       "ASM.AS",
+       "TSM",
+       "OPAI.PVT",
+       "STM",
+       "ANTH.PVT"
+      ]
+     },
+     {
+      "uuid": "8198fffd-3ebf-35a4-98e4-e1910d156e09",
+      "providerPublishTime": 1794430835,
+      "publisher": "Investing.com",
+      "title": "Semiconductor equipment stocks: fundamentals, fair value, and the top pick",
+      "type": "STORY",
+      "relatedTickers": [
+       "LRCX",
+       "AMAT",
+       "KLAC",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "5f50917f-5a1f-3974-9055-d72307a2f402",
+      "providerPublishTime": 1794389100,
+      "publisher": "The Wall Street Journal",
+      "title": "European Chip Stocks Climb After CoreWeave Results Fuel AI Optimism",
+      "type": "STORY",
+      "relatedTickers": [
+       "CRWV",
+       "SKHY",
+       "005930.KS",
+       "^NDX",
+       "ASML",
+       "ASM.AS",
+       "SOI.PA",
+       "HOC.L",
+       "IFX.DE",
+       "STM"
+      ]
+     },
+     {
+      "uuid": "69ffad6c-ec57-3295-9c54-716b6b3b9b84",
+      "providerPublishTime": 1794318334,
+      "publisher": "24/7 Wall St.",
+      "title": "Intel Can Catch Taiwan Semiconductor on Physics, Not Economics",
+      "type": "STORY",
+      "relatedTickers": [
+       "INTC",
+       "TSM",
+       "ASML",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "50169c04-30ca-3db1-a7e8-cb20f7f9f555",
+      "providerPublishTime": 1794308624,
+      "publisher": "GuruFocus.com",
+      "title": "ETFs Are Net Sellers of ASML (ASML) on Nov. 6",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "SOXX",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "b80afb44-089e-34c6-84ec-2bbefce2a694",
+      "providerPublishTime": 1794292080,
+      "publisher": "Zacks",
+      "title": "The Zacks Analyst Blog Highlights ASML, Alibaba, Intuitive Surgical, Paul Mueller and Presurance",
+      "type": "STORY",
+      "relatedTickers": [
+       "BABA",
+       "ISRG",
+       "ASML",
+       "PRHI",
+       "MUEL",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "71a33198-6e87-3a07-a11e-0017d83273df",
+      "providerPublishTime": 1794273672,
+      "publisher": "Simply Wall St.",
+      "title": "ASML (ENXTAM:ASML) Stock May Be Priced For Perfection After 125% Run",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML"
+      ]
+     },
+     {
+      "uuid": "0fbe77f0-9244-4c91-8afd-6bc74bc3d2d4",
+      "providerPublishTime": 1794258208,
+      "publisher": "Yahoo Finance",
+      "title": "Nvidia stock sinks 4% as chipmaker investigates CEO Jensen Huang's relationship with alleged Chinese spy",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "ASML",
+       "TSM",
+       "MU",
+       "SNDK",
+       "GOOGL",
+       "AMD"
+      ]
+     },
+     {
+      "uuid": "783da84d-cbf1-320a-8a58-25d0d236ffdc",
+      "providerPublishTime": 1794256380,
+      "publisher": "Zacks",
+      "title": "Top Research Reports for ASML, Alibaba & Intuitive Surgical",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "BABA",
+       "ISRG",
+       "MUEL",
+       "PRHI",
+       "ASML",
+       "CTAS",
+       "CNQ",
+       "ANET"
+      ]
+     },
+     {
+      "uuid": "89916071-c89d-39c3-886e-6b2918754370",
+      "providerPublishTime": 1794252603,
+      "publisher": "Motley Fool",
+      "title": "Why ASML Bounced Back Today",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "3226658a-f840-3991-9d71-d7a4c26502e2",
+      "providerPublishTime": 1794235440,
+      "publisher": "Zacks",
+      "title": "ASML Raises 2026 Guidance as AI Demand Accelerates Capacity Expansion",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML",
+       "INTC",
+       "TSM"
+      ]
+     },
+     {
+      "uuid": "c334b633-ffcd-310a-8cec-2c75446a54a8",
+      "providerPublishTime": 1794234780,
+      "publisher": "Zacks",
+      "title": "ASML Falls 20% in the Past Month as AI Growth Meets Execution Risk",
+      "type": "STORY",
+      "relatedTickers": [
+       "ASML",
+       "ASML",
+       "INTC",
+       "TSM"
+      ]
+     }
+    ]
+   }
+  },
+  "SAP.DE": {
+   "l0": {
+    "raised": "IncompleteRead",
+    "message": "Failed to perform, curl: (18) transfer closed with 665 bytes remaining to read. See https://curl.se/libcurl/c/libcurl-er"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "SAP SE",
+   "name_source": "longName",
+   "name": "sap",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.611,
+    "count": 50,
+    "news": [
+     {
+      "uuid": "30084e87-011c-30cd-ae8d-467d076cb8bf",
+      "providerPublishTime": 1794925620,
+      "publisher": "GlobeNewswire",
+      "title": "Global Markdown Risk Scoring Market Report 2026: Forecast to 2030 | Capitalize on 15.3% CAGR as IBM, Oracle, SAP, FICO and Zest AI Accelerate AI, Cloud and Predictive Analytics",
+      "type": "STORY",
+      "relatedTickers": [
+       "IBM",
+       "ORCL",
+       "SAP",
+       "FICO"
+      ]
+     },
+     {
+      "uuid": "9d58c9ef-3c25-3f75-823c-9950321cb1aa",
+      "providerPublishTime": 1794925440,
+      "publisher": "GlobeNewswire",
+      "title": "Global Retail Technology Market Report 2026 | Capitalize on AI, Cloud and Omnichannel Demand as Microsoft, Oracle, Salesforce and SAP Drive the Market to $338.55B by 2030",
+      "type": "STORY",
+      "relatedTickers": [
+       "MSFT",
+       "ORCL",
+       "CRM",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "d37defbc-1c82-3c73-b645-3302801f150f",
+      "providerPublishTime": 1794902400,
+      "publisher": "PR Newswire",
+      "title": "Thomas Saueressig to Leave SAP Executive Board",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAPD.XD",
+       "SAPG.NE",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "72e44890-7026-3ed8-8996-212a99619354",
+      "providerPublishTime": 1794843065,
+      "publisher": "Insider Monkey",
+      "title": "SAP SE (SAP): Post-Earnings Rally Signals Growing Investor Confidence in Cloud Growth Runway",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "GVF.AX",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "66bcc2d2-fb63-333a-a8d4-1e7928535d12",
+      "providerPublishTime": 1794826800,
+      "publisher": "Bloomberg",
+      "title": "AI Startup Dreamteam Raises Capital to Challenge Salesforce, SAP",
+      "type": "STORY",
+      "relatedTickers": [
+       "CRM",
+       "SAP",
+       "HUBS"
+      ]
+     },
+     {
+      "uuid": "86d81ac5-40cb-3d5b-97c8-a638bc5b15b9",
+      "providerPublishTime": 1794675959,
+      "publisher": "Simply Wall St.",
+      "title": "Cellebrite DI (CLBT) Appoints Rogerio Rizzi As EVP For Corporate Strategy And Development",
+      "type": "STORY",
+      "relatedTickers": [
+       "CLBT",
+       "OKTA",
+       "SAP",
+       "HPE"
+      ]
+     },
+     {
+      "uuid": "16a00d53-17c6-31e2-ab78-6d00c72c97e1",
+      "providerPublishTime": 1794668975,
+      "publisher": "Simply Wall St.",
+      "title": "Should SAP AI Partnership Require Action From BlackLine Stock Investors?",
+      "type": "STORY",
+      "relatedTickers": [
+       "BL",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "f4f2cc6e-d665-363e-a54d-9e053f942ac9",
+      "providerPublishTime": 1794604456,
+      "publisher": "Simply Wall St.",
+      "title": "SAP (XTRA:SAP) Stock Could Be 34% Undervalued Despite Fresh AI Retail News",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "BL",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "f11f3daa-2f3c-3c8f-be4f-c295ebf016d3",
+      "providerPublishTime": 1794583680,
+      "publisher": "GlobeNewswire",
+      "title": "Indonesia ICT Market Size, Share, Trends and Growth Forecasts 2026-2031 | Market to Reach US$114.96 Billion as Cloud, Cybersecurity, and SME Demand Drive 14.78% CAGR",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "ORCL",
+       "ACN",
+       "ISAT.JK"
+      ]
+     },
+     {
+      "uuid": "4f6122a2-cd61-3db9-aab8-0963961e75e1",
+      "providerPublishTime": 1794492000,
+      "publisher": "Sourcing Journal",
+      "title": "New SAP Study Questions Whether CX Businesses May Be Overpromising On AI",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "061ffc49-3dd5-33dc-9d84-16258286c244",
+      "providerPublishTime": 1794477600,
+      "publisher": "PR Newswire",
+      "title": "SAP Executives to Participate in Upcoming Investor Events",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "e258cb14-99e3-319f-9d3c-22be8c352452",
+      "providerPublishTime": 1794405820,
+      "publisher": "MT Newswires",
+      "title": "SAP, VF Launch AI Retail Test Store",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "VFC"
+      ]
+     },
+     {
+      "uuid": "0f657a1e-cc25-3412-b1f3-ac1ad2262f62",
+      "providerPublishTime": 1794402000,
+      "publisher": "PR Newswire",
+      "title": "SAP and VFC Open Intelligent Fashion Store",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "VFC",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "d8288f1c-f9fa-3e65-a58b-9987877aba97",
+      "providerPublishTime": 1794349325,
+      "publisher": "Insider Monkey",
+      "title": "Why JPMorgan Says SAP (SAP) Is “No Longer Priced For AI Disruption”",
+      "type": "STORY",
+      "relatedTickers": [
+       "^IXIC",
+       "SAP",
+       "^GSPC",
+       "SAP",
+       "^DJI"
+      ]
+     },
+     {
+      "uuid": "9daa063d-ed09-367c-892d-ed91941008a8",
+      "providerPublishTime": 1794330135,
+      "publisher": "MT Newswires",
+      "title": "RESAAS Services is Integrating Its Real-Estate Data With Google Cloud",
+      "type": "STORY",
+      "relatedTickers": [
+       "RSS.V",
+       "GOOGM",
+       "SNOW",
+       "DATB.PVT",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "3a15b5e2-8e74-341c-8da8-b32f34768393",
+      "providerPublishTime": 1794322800,
+      "publisher": "GlobeNewswire",
+      "title": "Nakisa Named a Leader in the 2026 IDC MarketScape for Worldwide AI-Enabled Lease Administration Applications",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "079dc87b-e7c7-3e4b-84aa-fadef71cd694",
+      "providerPublishTime": 1794319200,
+      "publisher": "CNW Group",
+      "title": "Feedzai Appoints Joost van Mook as Chief Revenue Officer to Accelerate Global Expansion",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "f701b78f-c73d-3021-9d40-c0f1045c4fea",
+      "providerPublishTime": 1794247834,
+      "publisher": "GuruFocus.com",
+      "title": "SAP Stocks Rise 1.73% After JPMorgan Upgrade on AI Production Shift",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "7b8110fb-064c-367a-ba1f-0668440f1f1f",
+      "providerPublishTime": 1794232800,
+      "publisher": "GlobeNewswire",
+      "title": "BlackLine Announces AI Roadmap in Alignment with SAP Partnership to Deliver AI-Powered Gold Standard for Record-to-Report",
+      "type": "STORY",
+      "relatedTickers": [
+       "BL",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "b94d73c8-a157-3a09-8221-8681f65fc18b",
+      "providerPublishTime": 1794229840,
+      "publisher": "Simply Wall St.",
+      "title": "Descartes Systems Group (TSX:DSG) Has A Fresh Update, So What Is Drawing Attention Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DSGX",
+       "SAP",
+       "DSGX"
+      ]
+     },
+     {
+      "uuid": "df04511b-74fc-3b6e-9d29-7fafa44c4006",
+      "providerPublishTime": 1794226118,
+      "publisher": "Simply Wall St.",
+      "title": "Descartes Systems Group (TSX:DSG) Stock Could Be 20% Undervalued After Ocean Visibility Integration",
+      "type": "STORY",
+      "relatedTickers": [
+       "DSGX",
+       "SAP",
+       "DSGX"
+      ]
+     },
+     {
+      "uuid": "07ec6f4a-d961-33fd-9d30-2d1053b061fb",
+      "providerPublishTime": 1794225600,
+      "publisher": "Business Wire",
+      "title": "Prolific Banking Launches Bank-Branded Developer Portal and APIs to Help Banks Win the Era of Client-Built Software",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "ca54e053-1075-3cb3-acf9-55fda3aba1d1",
+      "providerPublishTime": 1794224169,
+      "publisher": "Investing.com",
+      "title": "Premarket movers: Nvidia slides on Huang probe, NVR extends rally",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "^DJI",
+       "^GSPC",
+       "^NDX",
+       "NVR",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "ea645a5b-072f-3aef-9dda-b768ce55deb1",
+      "providerPublishTime": 1794214599,
+      "publisher": "Investing.com",
+      "title": "SAP gains after JPMorgan upgrades stock as ’AI moves from pilot to production’",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAPG"
+      ]
+     },
+     {
+      "uuid": "a11e1fa9-be30-3081-b2aa-97b0fdc152dc",
+      "providerPublishTime": 1794067022,
+      "publisher": "Motley Fool",
+      "title": "Docusign vs. Monday.com: Absolute Scale vs. Faster Growth in Tech Revenues",
+      "type": "STORY",
+      "relatedTickers": [
+       "DOCU",
+       "MNDY",
+       "SAP",
+       "CRM"
+      ]
+     },
+     {
+      "uuid": "4d1618bb-0e08-35bf-8e1f-358a09dfe9f5",
+      "providerPublishTime": 1794021406,
+      "publisher": "Simply Wall St.",
+      "title": "Is DocuSign (DOCU) Fully Valued As SAP Branded Deal Expands Its Reach?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DOCU",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "9a31f5f8-daca-3cff-b499-ed832613e898",
+      "providerPublishTime": 1793971800,
+      "publisher": "Moby",
+      "title": "Dnow Inc. Q3 2026 Earnings Call Summary",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "DNOW",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "49ed5930-6860-3b0a-bd54-780c2d30cd52",
+      "providerPublishTime": 1793966442,
+      "publisher": "Investor's Business Daily",
+      "title": "How A Top-Performing Fund Wins With Foreign Value Stocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "HEINY"
+      ]
+     },
+     {
+      "uuid": "463a1143-ec77-3fb7-88a9-e15473a56396",
+      "providerPublishTime": 1793949398,
+      "publisher": "Simply Wall St.",
+      "title": "DocuSign (DOCU) Stock Trades At A Premium To Its Earnings Base",
+      "type": "STORY",
+      "relatedTickers": [
+       "DOCU",
+       "SAP",
+       "CRM"
+      ]
+     },
+     {
+      "uuid": "15e0f828-2fb2-37d3-afb2-d2e6ef0c51cc",
+      "providerPublishTime": 1793917982,
+      "publisher": "Motley Fool",
+      "title": "Docusign vs. Monday.com: Which Technology Stock Is a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DOCU",
+       "MNDY",
+       "MSFT",
+       "SAP",
+       "NOW",
+       "WDAY",
+       "GOOG",
+       "CRM"
+      ]
+     },
+     {
+      "uuid": "6dae9681-5039-3049-a234-f746b6c147cb",
+      "providerPublishTime": 1793883600,
+      "publisher": "GlobeNewswire",
+      "title": "AceUp Elevates Leadership Development Amid AI Transformation for NTT DATA Business Solutions with Ally 3.0",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "e64d822e-73f8-365c-872f-4a3e9196ad73",
+      "providerPublishTime": 1793878200,
+      "publisher": "PR Newswire",
+      "title": "NTT DATA earns recognition from SAP as client-adopted AI agents create real business impact",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "1edd232d-669c-3a27-a8cb-49145db191cc",
+      "providerPublishTime": 1793818785,
+      "publisher": "GuruFocus.com",
+      "title": "SAP Stocks Rise 4.1% as Sovereign AI Launch Faces Its First Commercial Test",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "ede5f8cf-954d-36e4-b47c-e37d696773b0",
+      "providerPublishTime": 1793804400,
+      "publisher": "PR Newswire",
+      "title": "Reply Included in The SAP Services Landscape, Q3 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "REY"
+      ]
+     },
+     {
+      "uuid": "cef67672-da0f-3bdf-b7d0-8a62968c229e",
+      "providerPublishTime": 1793800800,
+      "publisher": "Business Wire",
+      "title": "Rimini Street Awarded CANUT Third-Party Maintenance Framework Agreement",
+      "type": "STORY",
+      "relatedTickers": [
+       "RMNI",
+       "ORCL",
+       "SAP",
+       "IBM"
+      ]
+     },
+     {
+      "uuid": "5530d9a1-023d-3695-9324-6d84ce885fbd",
+      "providerPublishTime": 1793798701,
+      "publisher": "Motley Fool",
+      "title": "Docusign vs. Okta: Which Tech Stock Is a Better Buy for 2027?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DOCU",
+       "OKTA",
+       "CRM",
+       "MSFT",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "94a52eef-0c3b-342a-9bdf-781bd3ed13c7",
+      "providerPublishTime": 1793729936,
+      "publisher": "GuruFocus.com",
+      "title": "SAP Stocks Decline as Sovereign AI Faces a Margin Test",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "3a5100c1-a7d3-3979-bf53-a89e11e08eb6",
+      "providerPublishTime": 1793721600,
+      "publisher": "Business Wire",
+      "title": "LicenseFortress Raises Client Satisfaction Score to 88.6% as Client Base and Licensing Complexity Grow",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "ADBE",
+       "ORCL",
+       "MSFT",
+       "IBM"
+      ]
+     },
+     {
+      "uuid": "561cbb64-f028-3cd7-9e7b-ba9ad4806085",
+      "providerPublishTime": 1793697319,
+      "publisher": "Simply Wall St.",
+      "title": "SAP (XTRA:SAP) Gains Ground In European E Invoicing Compliance",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "af637ac8-d97d-36c8-94c4-07374eb7105b",
+      "providerPublishTime": 1793692800,
+      "publisher": "Business Wire",
+      "title": "SAP DRC emerges as a strategic enabler for e-invoicing and digital compliance",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "eb2f6d35-31da-33d4-9e67-05c253dbc7f2",
+      "providerPublishTime": 1793656560,
+      "publisher": "GlobeNewswire",
+      "title": "Qlik Named a Leader in the 2026 Gartner® Magic Quadrant™ for Data Integration Tools",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "6cfa2ae1-4bb6-3beb-8472-f0f04c9353c8",
+      "providerPublishTime": 1793650303,
+      "publisher": "Insider Monkey",
+      "title": "SAP SE (SAP) Could Benefit From AI Integration as Cloud Growth Accelerates, Janus Henderson Says",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "f93caa0a-c56b-33e2-89af-066b0a5112a9",
+      "providerPublishTime": 1793619900,
+      "publisher": "GlobeNewswire",
+      "title": "Descartes’ Advanced Ocean Visibility Solution Now Integrated with SAP Transportation Platforms",
+      "type": "STORY",
+      "relatedTickers": [
+       "DSGX",
+       "SAP",
+       "DSGX"
+      ]
+     },
+     {
+      "uuid": "37fc2a3f-dded-31c5-ac12-5a15eb3434aa",
+      "providerPublishTime": 1793392501,
+      "publisher": "Motley Fool",
+      "title": "IBM vs. ServiceNow: Which Technology Stock Is a Better Buy in 2026?",
+      "type": "STORY",
+      "relatedTickers": [
+       "IBM",
+       "NOW",
+       "ADBE",
+       "AMZN",
+       "MSFT",
+       "ORCL",
+       "PANW",
+       "005930.KS",
+       "CRM",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "840feca0-8b48-3306-b24e-fc7bbb4bc8e8",
+      "providerPublishTime": 1793375298,
+      "publisher": "Insider Monkey",
+      "title": "SAP SE (SAP) Combines Decades of Enterprise Data Security with New AI Automation Tools",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "fc9e200a-ef8c-31b8-904f-4f950a34e0ba",
+      "providerPublishTime": 1793363400,
+      "publisher": "Moby",
+      "title": "Rimini Street, Inc. Q3 2026 Earnings Call Summary",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "RMNI",
+       "SAP",
+       "NOW"
+      ]
+     },
+     {
+      "uuid": "6fdbac93-5d2a-3f72-9ea4-d9abe44e1c93",
+      "providerPublishTime": 1793358000,
+      "publisher": "Business Wire",
+      "title": "BearingPoint North America marks first anniversary and strengthens global transformation capabilities",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "6fe20d13-513a-3522-ad47-887a9d1b94d3",
+      "providerPublishTime": 1793304060,
+      "publisher": "Business Wire",
+      "title": "Rimini Street Announces Fiscal Third Quarter 2026 Financial and Operating Results",
+      "type": "STORY",
+      "relatedTickers": [
+       "RMNI",
+       "ORCL",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "6f933762-f10c-33f2-8761-3e695922ee6b",
+      "providerPublishTime": 1793293703,
+      "publisher": "Simply Wall St.",
+      "title": "What Is SAP (XTRA:SAP) Really Building With Its New AI Push?",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "DATB.PVT",
+       "HPE",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "6d7a99e1-ae26-3204-ae2d-83aabd82e0ce",
+      "providerPublishTime": 1793293200,
+      "publisher": "GlobeNewswire",
+      "title": "SAP Selects Addison for North Texas Regional Offices",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP"
+      ]
+     }
+    ]
+   }
+  },
+  "MC.PA": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+   "name_source": "longName",
+   "name": "lvmh moët hennessy - louis vuitton, société européenne",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.37,
+    "count": 0,
+    "news": []
+   }
+  },
+  "NESN.SW": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Nestlé S.A.",
+   "name_source": "longName",
+   "name": "nestlé",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.617,
+    "count": 47,
+    "news": [
+     {
+      "uuid": "4eb0383c-dc0f-370c-96ea-fa458ffc6efb",
+      "providerPublishTime": 1794923113,
+      "publisher": "Just Food",
+      "title": "Food, drinks majors sign regenerative agriculture initiative",
+      "type": "STORY",
+      "relatedTickers": [
+       "BN.PA",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "64c4fbd9-6468-3c3d-8298-e97f6d483db0",
+      "providerPublishTime": 1794923113,
+      "publisher": "Just Drinks",
+      "title": "Food, drinks majors sign regenerative agriculture initiative",
+      "type": "STORY",
+      "relatedTickers": [
+       "BN.PA",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "ab21a947-2fd9-33d6-a831-2aac7c5d0e5e",
+      "providerPublishTime": 1794837840,
+      "publisher": "PR Newswire",
+      "title": "Purina and Farm Journal Intelligence Release Insights from Future American Farm Leaders on Regenerative Agriculture Perceptions & Key Adoption Barriers",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "ZC=F",
+       "ZW=F",
+       "ZR=F"
+      ]
+     },
+     {
+      "uuid": "21e123c8-e78f-3be7-a712-2fb594455a2a",
+      "providerPublishTime": 1794344040,
+      "publisher": "Food Dive",
+      "title": "Ferrara to shutter Chicago plant, lay off more than 150 workers",
+      "type": "STORY",
+      "relatedTickers": [
+       "PEP",
+       "NESN.SW",
+       "DEO"
+      ]
+     },
+     {
+      "uuid": "1edce899-a5b8-38ba-9190-06eda4733231",
+      "providerPublishTime": 1794317400,
+      "publisher": "PR Newswire",
+      "title": "SPARETECH raises $20M Series B to help manufacturers cut industrial spare parts inventory by 60%",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "e43e63d3-5fe0-3436-9f55-2df0007d3eac",
+      "providerPublishTime": 1793968062,
+      "publisher": "Pitchbook",
+      "title": "Three deals carry French PE as deal count hits lowest since 2020",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "0ddc1725-7004-3e75-ac9e-171ff109b7e6",
+      "providerPublishTime": 1793958278,
+      "publisher": "Just Food",
+      "title": "General Mills ‘mulling future of Häagen-Dazs’",
+      "type": "STORY",
+      "relatedTickers": [
+       "GIS",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "ea9aa461-cd5f-3fb3-a117-6f86233c561f",
+      "providerPublishTime": 1793901852,
+      "publisher": "MT Newswires",
+      "title": "Market Chatter: General Mills Weighs Sale of Haagen-Dazs Business Outside North America",
+      "type": "STORY",
+      "relatedTickers": [
+       "GIS",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "89d7ce1e-9701-30ef-86d7-873353e73d39",
+      "providerPublishTime": 1793900280,
+      "publisher": "The Wall Street Journal",
+      "title": "General Mills Considering Separation of Haagen-Dazs Business Outside North America",
+      "type": "STORY",
+      "relatedTickers": [
+       "GIS",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "f6a5dc23-812c-35f4-a95d-ac76a38be2ec",
+      "providerPublishTime": 1793797833,
+      "publisher": "Just Food",
+      "title": "Nestlé sells UK meal-kit firm SimplyCook",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "107fbaf7-8136-3903-9047-b10de23389a4",
+      "providerPublishTime": 1793204640,
+      "publisher": "GlobeNewswire",
+      "title": "Europe Medical Foods Market Size, Share, Trends and Strategic Outlook, 2026-2033 Featuring Danone, Nestle, Abbott, Targeted Medical Pharma, Primus Pharma, Fresenius Kabi, Mead Johnson & Co.",
+      "type": "STORY",
+      "relatedTickers": [
+       "BN.PA",
+       "NESN.SW",
+       "ABT",
+       "TRGM"
+      ]
+     },
+     {
+      "uuid": "7e19fba2-a194-3411-b5d2-13d2a6683438",
+      "providerPublishTime": 1793177691,
+      "publisher": "Reuters",
+      "title": "Food and household brands warn of more price hikes as Iran war costs bite",
+      "type": "STORY",
+      "relatedTickers": [
+       "KO",
+       "PG",
+       "NESN.SW",
+       "RKT.L"
+      ]
+     },
+     {
+      "uuid": "086b0b97-1c63-3146-9e1b-3122098fdb8b",
+      "providerPublishTime": 1793031996,
+      "publisher": "ESG Dive",
+      "title": "Danone joins Nestlé, Coca-Cola in revising recycling labels after EU greenwashing probe",
+      "type": "STORY",
+      "relatedTickers": [
+       "BN.PA",
+       "NESN.SW",
+       "KO"
+      ]
+     },
+     {
+      "uuid": "52b4970e-aa84-3af1-b4f1-0f74e2ec481f",
+      "providerPublishTime": 1792834617,
+      "publisher": "BeInCrypto",
+      "title": "AI Bubble Fears Trigger a Surprising Shift to Swiss Stocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "^STOXX50E",
+       "NESN.SW",
+       "ROP.SW",
+       "NVS"
+      ]
+     },
+     {
+      "uuid": "8a06145c-e4d0-3425-b5a7-a857b3a4d23f",
+      "providerPublishTime": 1792831058,
+      "publisher": "Investing.com",
+      "title": "Swiss stocks outperform Europe as investors retreat from AI trade - Bloomberg",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVS",
+       "NESN.SW",
+       "ROP.SW",
+       "^STOXX50E",
+       "SWI20",
+       "NVS"
+      ]
+     },
+     {
+      "uuid": "e19b8245-cd84-31e3-b12e-6ed0f95a238e",
+      "providerPublishTime": 1792781880,
+      "publisher": "Food Dive",
+      "title": "Nestlé turnaround taking shape a year after new CEO",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "6dba1684-9f88-30f0-a5ed-a46361be920c",
+      "providerPublishTime": 1792771654,
+      "publisher": "Simply Wall St.",
+      "title": "Nestlé (SWX:NESN) Lost Control Of Its Russian Assets In Q3 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "NESN"
+      ]
+     },
+     {
+      "uuid": "a07e433d-2132-3977-8102-3662c64beb76",
+      "providerPublishTime": 1792759920,
+      "publisher": "PR Newswire",
+      "title": "From Starbucks to the CDC: Alliance to Stop Foodborne Illness Names 40 Food Safety Professionals Under 40, Class Of 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "SBUX",
+       "PEP"
+      ]
+     },
+     {
+      "uuid": "748caef1-8765-35de-9ce9-18368a9a7c38",
+      "providerPublishTime": 1792758537,
+      "publisher": "Just Drinks",
+      "title": "Danone joins Coca-Cola, Nestlé in agreeing to tweak recycling claims",
+      "type": "STORY",
+      "relatedTickers": [
+       "BN.PA",
+       "KO",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "32e7ac54-dd3c-38b3-898c-f8453c4e9329",
+      "providerPublishTime": 1792678361,
+      "publisher": "Just Food",
+      "title": "India regulator pulls up Nestlé, Abbott over infant-formula violations",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "ABT"
+      ]
+     },
+     {
+      "uuid": "1f536b71-fdc3-3cc8-b760-51b34e38366d",
+      "providerPublishTime": 1792674614,
+      "publisher": "MT Newswires",
+      "title": "Sector Update: Consumer Stocks Mixed Premarket Thursday",
+      "type": "STORY",
+      "relatedTickers": [
+       "PG",
+       "KO",
+       "XLP",
+       "XLY",
+       "NESN.SW",
+       "BN.PA"
+      ]
+     },
+     {
+      "uuid": "cb09665d-118a-3393-9727-5f2d9313b199",
+      "providerPublishTime": 1792674000,
+      "publisher": "ACCESS Newswire",
+      "title": "P&G, Nestlé, Mars, AstraZeneca, ITC and Bekaert win OMP Supply Chain Awards",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "PG",
+       "AZN"
+      ]
+     },
+     {
+      "uuid": "6536cd84-8bc7-350c-909a-65db3a3b2908",
+      "providerPublishTime": 1792665840,
+      "publisher": "The Wall Street Journal",
+      "title": "Nestle Sales Boosted By Hot Pockets and Frozen Pizza in U.S.",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "107fd2f9-b59d-3c45-89db-f7f7caae5dc8",
+      "providerPublishTime": 1792665139,
+      "publisher": "MT Newswires",
+      "title": "Coca-Cola, Nestle, Danone to Revise Plastic Bottle Recycling Claims in EU",
+      "type": "STORY",
+      "relatedTickers": [
+       "KO",
+       "NESN.SW",
+       "BN.PA"
+      ]
+     },
+     {
+      "uuid": "0fe4ed5e-df48-3ef6-842d-c7e32053ea54",
+      "providerPublishTime": 1792649554,
+      "publisher": "Investing.com",
+      "title": "Nestle Q3 sales growth picks up on volumes, 2026 guidance maintained",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "c14073fe-c428-3580-93ed-e44abd191629",
+      "providerPublishTime": 1792645200,
+      "publisher": "GlobeNewswire",
+      "title": "Third-quarter and nine-month 2026 sales",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "6b1acaf9-0960-34c4-81ca-437da01804d2",
+      "providerPublishTime": 1792508400,
+      "publisher": "Food Dive",
+      "title": "Nestlé to close Ohio factory by end of 2027",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "d06d75aa-5591-3288-a0e7-868d84e27297",
+      "providerPublishTime": 1792494804,
+      "publisher": "Just Food",
+      "title": "Nestlé to close US foodservice factory",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "9ff66794-1284-3be0-a8fb-0e613316e778",
+      "providerPublishTime": 1792422393,
+      "publisher": "Pitchbook",
+      "title": "Europe's endless chase for the perfect LME blocker",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "20d237fc-e846-30a4-bf42-c8b53de29be8",
+      "providerPublishTime": 1792416508,
+      "publisher": "Just Food",
+      "title": "India regulator accuses Nestlé, Unilever of misleading health claims",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "UL",
+       "HINDUNILVR.NS"
+      ]
+     },
+     {
+      "uuid": "3439c792-25ad-3d1c-be00-4d5001e29305",
+      "providerPublishTime": 1792416508,
+      "publisher": "Just Drinks",
+      "title": "India regulator accuses Nestlé, Unilever of misleading health claims",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "UL",
+       "HINDUNILVR.NS"
+      ]
+     },
+     {
+      "uuid": "f6879a2a-6d9b-3d25-9170-05306d8b8eb7",
+      "providerPublishTime": 1792311053,
+      "publisher": "Investing.com",
+      "title": "Nestle, Unilever face regulatory action in India over misleading health claims",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESTLEIND.NS",
+       "HINDUNILVR.NS",
+       "UL",
+       "NESN.SW",
+       "HLL",
+       "NEST"
+      ]
+     },
+     {
+      "uuid": "1d94b23f-5afa-366d-b552-afb94136b1ee",
+      "providerPublishTime": 1792207175,
+      "publisher": "Simply Wall St.",
+      "title": "Nestlé (SWX:NESN) Could Be 9% Undervalued On JPMorgan Upgrade",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "NESN"
+      ]
+     },
+     {
+      "uuid": "ba7cf81c-fc62-3c26-a9e8-ae90ae35127d",
+      "providerPublishTime": 1792146488,
+      "publisher": "Investing.com",
+      "title": "Nestle upgraded at JPMorgan as FY27 is shaping up as a ’vintage year’",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "2ceeb201-af2a-39ee-bc8c-f87d6a7632d4",
+      "providerPublishTime": 1792073599,
+      "publisher": "Just Food",
+      "title": "Nestlé sued in Texas over arsenic, lead in baby food",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "ZR=F"
+      ]
+     },
+     {
+      "uuid": "b051753c-b8f0-33e1-92d2-027f09aaeb84",
+      "providerPublishTime": 1792069200,
+      "publisher": "PR Newswire",
+      "title": "NESTLÉ USA UNVEILS 2027 FOOD AND BEVERAGE TREND FORECAST, FROM ZESTIER MOMENTS TO JUICIER COFFEES",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "20535756-1bc6-3834-b250-a23cadba986a",
+      "providerPublishTime": 1792029780,
+      "publisher": "TheStreet",
+      "title": "Justin Timberlake co-founds PRODA brand taking on Coca-Cola and Pepsi",
+      "type": "STORY",
+      "relatedTickers": [
+       "KO",
+       "PEP",
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "6e09951b-c290-340b-b8ca-d150b1435731",
+      "providerPublishTime": 1792008000,
+      "publisher": "Food Dive",
+      "title": "Nestlé doubles investment in Mexico to $2B",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "fa4e2fe2-d394-3a8f-bc23-d49d068525af",
+      "providerPublishTime": 1791901758,
+      "publisher": "Just Food",
+      "title": "Nestlé earmarks more cash for Mexico",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "f592074f-5b7e-39ef-8e1d-97973a5f44f8",
+      "providerPublishTime": 1791897965,
+      "publisher": "Just Drinks",
+      "title": "Nestlé earmarks more cash for Mexico",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "2d019af9-ba18-3f76-9779-ebd4c897a9a6",
+      "providerPublishTime": 1791881880,
+      "publisher": "GlobeNewswire",
+      "title": "Global Clinical Nutrition Market Size, Share, Trends, and Forecast, 2026-2033 | USD 51.47 Billion Opportunity Driven by Plant-Based Innovation and Cancer Care Demand",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "382f757c-b231-368a-a8d2-20101c92fd39",
+      "providerPublishTime": 1791482353,
+      "publisher": "Entrepreneur",
+      "title": "This Mother-Daughter Duo Started a Sparkling Side Hustle That Made $500,000 in Less Than a Year: ‘Born Out of a Simple Frustration’",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW"
+      ]
+     },
+     {
+      "uuid": "98bdea28-5ef0-3270-aa01-47281922d588",
+      "providerPublishTime": 1791472250,
+      "publisher": "MT Newswires",
+      "title": "Anheuser-Busch InBev Seeing Growth in Emerging Markets, Benefiting From Currency Tailwind, RBC Says",
+      "type": "STORY",
+      "relatedTickers": [
+       "HEIA.AS",
+       "CARL-B.CO",
+       "NESN.SW",
+       "PG"
+      ]
+     },
+     {
+      "uuid": "a89f8ff1-f802-332f-9340-237e280fbe40",
+      "providerPublishTime": 1791468000,
+      "publisher": "Business Wire",
+      "title": "FourKites Recognizes Kimberly-Clark, Arrow Electronics, Nestlé USA, Volvo Group and Church & Dwight for Outstanding Achievements in Supply Chain Transformation",
+      "type": "STORY",
+      "relatedTickers": [
+       "KMB",
+       "ARW",
+       "NESN.SW",
+       "CHD"
+      ]
+     },
+     {
+      "uuid": "e6203ddc-e979-34e9-8ea5-b39e2dbca689",
+      "providerPublishTime": 1791286200,
+      "publisher": "PR Newswire",
+      "title": "SAP Puts the Autonomous Enterprise to Work",
+      "type": "STORY",
+      "relatedTickers": [
+       "SAP",
+       "NVS",
+       "NESN.SW",
+       "SAP"
+      ]
+     },
+     {
+      "uuid": "3ca8344b-44ae-3dc8-9644-7aa5727f4a02",
+      "providerPublishTime": 1791201600,
+      "publisher": "FastCompany",
+      "title": "The $64 billion functional drink boom has found its next target: kids",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "OFRM"
+      ]
+     },
+     {
+      "uuid": "9450ca74-b6d3-395f-930e-401dc33c1081",
+      "providerPublishTime": 1790828345,
+      "publisher": "Simply Wall St.",
+      "title": "Is Nestlé (SWX:NESN) A Bargain After Russia's Temporary Seizure?",
+      "type": "STORY",
+      "relatedTickers": [
+       "NESN.SW",
+       "NESN"
+      ]
+     }
+    ]
+   }
+  },
+  "7203.T": {
+   "l0": {
+    "raised": "IncompleteRead",
+    "message": "Failed to perform, curl: (18) transfer closed with 665 bytes remaining to read. See https://curl.se/libcurl/c/libcurl-er"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Toyota Motor Corporation",
+   "name_source": "longName",
+   "name": "toyota motor",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.74,
+    "count": 0,
+    "news": []
+   }
+  },
+  "SHEL.L": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 0
+   },
+   "raw_name": "Shell plc",
+   "name_source": "longName",
+   "name": "shell",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.613,
+    "count": 50,
+    "news": [
+     {
+      "uuid": "fa280f98-1abb-3c50-8c75-fa509e0dee99",
+      "providerPublishTime": 1794924871,
+      "publisher": "C-Store Dive",
+      "title": "Shell names new CIO",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "3272ec1a-f6dd-354c-be9d-096f23994cdd",
+      "providerPublishTime": 1794922486,
+      "publisher": "Offshore Technology",
+      "title": "Shell begins gas production from Rosmari and Marjoram fields",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "6033.KL"
+      ]
+     },
+     {
+      "uuid": "20e2d7a3-6f49-35ff-81b5-dbdd5a38a6e7",
+      "providerPublishTime": 1794910560,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "bb52e4f6-21a0-3295-8c37-9b57483e9ee2",
+      "providerPublishTime": 1794907278,
+      "publisher": "MT Newswires",
+      "title": "Shell Unit Begins Production From Malaysian Gas Fields",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "6033.KL"
+      ]
+     },
+     {
+      "uuid": "c3c07309-830d-35b3-ae42-3eef76cb136a",
+      "providerPublishTime": 1794866100,
+      "publisher": "The Wall Street Journal",
+      "title": "Energy & Utilities Roundup: Market Talk",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "f4d7d28d-ab98-33b1-a88b-630a022adffd",
+      "providerPublishTime": 1794853051,
+      "publisher": "24/7 Wall St.",
+      "title": "Shell vs. BP: One Oil Giant Offers a Higher Yield, but the Other Has a Safer Dividend",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BP",
+       "BP",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "f7d15dcc-1bb7-3f74-8dd9-6438ebd9161f",
+      "providerPublishTime": 1794835260,
+      "publisher": "GlobeNewswire",
+      "title": "Director Declaration",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "PHG",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "8f92cc03-9a73-3c0a-b650-7408e19a2119",
+      "providerPublishTime": 1794833280,
+      "publisher": "Zacks",
+      "title": "Shell Starts Mina West Gas Production to Boost Egypt's Supply",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "NG=F",
+       "SHEL",
+       "CVX",
+       "DK",
+       "CNQ"
+      ]
+     },
+     {
+      "uuid": "e2679060-53d2-3b13-b9c8-9126e6cda651",
+      "providerPublishTime": 1794827711,
+      "publisher": "Simply Wall St.",
+      "title": "Did Gas Production Start Just Shift Shell's (LSE:SHEL) Investment Narrative?",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "cd55abf6-541b-3b92-9988-a3e2e567107e",
+      "providerPublishTime": 1794827700,
+      "publisher": "Oilprice.com",
+      "title": "New North Sea Gas Supply Comes Online Amid Growing Political Backlash",
+      "type": "STORY",
+      "relatedTickers": [
+       "NG=F",
+       "SHEL",
+       "EQNR"
+      ]
+     },
+     {
+      "uuid": "cc0318fd-fb38-3d5b-8dd0-6b37d1bb7f7d",
+      "providerPublishTime": 1794827100,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "897f1818-bc16-31b3-b8b5-47f39283d76d",
+      "providerPublishTime": 1794826500,
+      "publisher": "Barrons.com",
+      "title": "This Spanish Oil Stock Is Beating Exxon and Chevron. Wall Street Sees More Upside.",
+      "type": "STORY",
+      "relatedTickers": [
+       "XOM",
+       "CVX",
+       "NG=F",
+       "CL=F",
+       "BP",
+       "SHEL",
+       "REP.MC",
+       "BP",
+       "E",
+       "TTE",
+       "REPYF",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "254202b5-0348-3f30-b7d3-26eecf82525d",
+      "providerPublishTime": 1794823607,
+      "publisher": "Simply Wall St.",
+      "title": "Shell (LSE:SHEL) Stock Looks Undervalued Following Its 179% Five Year Run",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "871f6f02-4f2c-3a75-80a9-b2b1e944473e",
+      "providerPublishTime": 1794816335,
+      "publisher": "Offshore Technology",
+      "title": "Shell begins gas production at Mina West field in Mediterranean",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "4f36f4fe-6ca6-3934-8faa-be5e27140b9d",
+      "providerPublishTime": 1794625218,
+      "publisher": "TIKR",
+      "title": "Shell or Eversource: Only One Gets My Dividend Dollars for the Next 20 Years",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "ES"
+      ]
+     },
+     {
+      "uuid": "5fef9226-3cb9-3b45-a586-360f6a74b7d9",
+      "providerPublishTime": 1794601080,
+      "publisher": "Barrons.com",
+      "title": "LNG Prices Soar. These Exporters Could Benefit as Europe Faces a Tough Winter.",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "VG",
+       "WDS",
+       "LNG",
+       "NG=F",
+       "CVX",
+       "SHEL",
+       "WDS"
+      ]
+     },
+     {
+      "uuid": "ca5ef232-8061-35b7-86c7-41ace4bb689d",
+      "providerPublishTime": 1794584460,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "0d6d6856-e27c-383a-a9f0-912f62f6adfc",
+      "providerPublishTime": 1794580440,
+      "publisher": "GlobeNewswire",
+      "title": "Global Hydrogen Refueling Station Construction Market Report 2026 | Capitalize on 24.0% CAGR as Shell, Linde, Air Liquide and Nel accelerate fast, smart and on-site stations",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "LIN",
+       "AI.PA"
+      ]
+     },
+     {
+      "uuid": "3c050db7-3a34-398f-ae9f-711310cedd17",
+      "providerPublishTime": 1794570419,
+      "publisher": "TIKR",
+      "title": "Hornbeck Offshore Is 48% Below Its High. Its CEO Scrapped a Stock Sale, Then Bought $1.5 Million",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "a7b69ee1-c3c8-3bad-a5f5-3bfdfdc75fa3",
+      "providerPublishTime": 1794559693,
+      "publisher": "Investing.com",
+      "title": "FTSE 100 today: Stocks edge up as energy names track oil on U.S.-Iran tension",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "GC=F",
+       "^FTSE",
+       "^GDAXI",
+       "CNA.L",
+       "SHEL",
+       "BP",
+       "GBP=X",
+       "UK100",
+       "LCO"
+      ]
+     },
+     {
+      "uuid": "19b84c68-c667-3b00-8dfb-0d896570b650",
+      "providerPublishTime": 1794525620,
+      "publisher": "Simply Wall St.",
+      "title": "Seplat Energy And 2 British Energy Stocks To Watch",
+      "type": "STORY",
+      "relatedTickers": [
+       "SEPL.L",
+       "CL=F",
+       "SHEL",
+       "BP"
+      ]
+     },
+     {
+      "uuid": "5ef36192-b1fc-371e-9c1d-230ea37037de",
+      "providerPublishTime": 1794516983,
+      "publisher": "Insider Monkey",
+      "title": "5 Stocks Analysts Are Downgrading Right Now",
+      "type": "STORY",
+      "relatedTickers": [
+       "^GSPC",
+       "^IXIC",
+       "SHEL",
+       "AVPT",
+       "TREX",
+       "COST",
+       "ASO"
+      ]
+     },
+     {
+      "uuid": "d2710063-d5bd-3d00-a83c-d588372e926e",
+      "providerPublishTime": 1794486600,
+      "publisher": "Zacks",
+      "title": "Chevron Q3 Earnings Surge on Strong Refining: Is the Stock a Buy Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CVX",
+       "SHEL",
+       "XOM",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "91c7c007-84ca-3b87-8858-1f376ad7355f",
+      "providerPublishTime": 1794474120,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "1131968d-c54d-3dd9-b8c8-7c40fc79c1a2",
+      "providerPublishTime": 1794454500,
+      "publisher": "Motley Fool",
+      "title": "Exxon, Chevron, and Shell Just Reported. Here's What Each One Said About Where Oil Goes Next.",
+      "type": "STORY",
+      "relatedTickers": [
+       "XOM",
+       "CVX",
+       "SHEL",
+       "NVDA"
+      ]
+     },
+     {
+      "uuid": "ecd380d3-aab8-3681-a68a-f2d45fe12afb",
+      "providerPublishTime": 1794431538,
+      "publisher": "Simply Wall St.",
+      "title": "3 British Value Stocks To Watch In November 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "MGNS.L",
+       "SHEL",
+       "BA.L"
+      ]
+     },
+     {
+      "uuid": "c8499086-7fab-3d2f-a778-57ba35477f25",
+      "providerPublishTime": 1794401184,
+      "publisher": "decrypt",
+      "title": "Kraken Parent Payward Brings 200 UK and EU Stocks Onchain as xStocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "KRAK.PVT",
+       "SHEL",
+       "MC.PA",
+       "AIR.PA"
+      ]
+     },
+     {
+      "uuid": "e0aa1edc-5348-38b1-bba9-9eb2cf680077",
+      "providerPublishTime": 1794391740,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "c3a41090-e702-3004-870a-7a0656c145be",
+      "providerPublishTime": 1794386566,
+      "publisher": "Investing.com",
+      "title": "FTSE 100 today: Stocks gain as oil rebounds; Spirax tops gainers",
+      "type": "STORY",
+      "relatedTickers": [
+       "SPX.L",
+       "CL=F",
+       "HG=F",
+       "^FTSE",
+       "^GDAXI",
+       "SHEL",
+       "ALI=F",
+       "GBP=X",
+       "UK100",
+       "LCO",
+       "BP",
+       "PA=F",
+       "SI=F"
+      ]
+     },
+     {
+      "uuid": "a392658d-f73f-3f29-8bea-37d44fd7217d",
+      "providerPublishTime": 1794345118,
+      "publisher": "Simply Wall St.",
+      "title": "Did First Half Earnings Just Shift DCC Energy (LSE:DCC) Investment Narrative?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DCC.L",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "72c96548-6695-3f1f-a8de-515b683af097",
+      "providerPublishTime": 1794337824,
+      "publisher": "Simply Wall St.",
+      "title": "3 British Undervalued Stocks Trading Up To 46% Below Cash Flow Value",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "ANTH.PVT",
+       "SHEL",
+       "BA.L",
+       "SNN"
+      ]
+     },
+     {
+      "uuid": "d6c54fe7-922d-3f75-8667-de51d3b6ab12",
+      "providerPublishTime": 1794301848,
+      "publisher": "Investing.com",
+      "title": "FTSE 100 edges down as falling oil weigh on energy majors amid hot U.S. CPI",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "^FTSE",
+       "SHEL",
+       "UK100",
+       "BP",
+       "SHEL",
+       "BP"
+      ]
+     },
+     {
+      "uuid": "72720c9c-98fc-3a92-a29d-63304c4e60c6",
+      "providerPublishTime": 1794299580,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "af9845b7-c620-36cb-98a7-58a3324c7edb",
+      "providerPublishTime": 1794247894,
+      "publisher": "Simply Wall St.",
+      "title": "3 British Undervalued Stocks Trading Up To 45% Below Cash Flow Value",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "SHEL",
+       "BA.L",
+       "GNS.L"
+      ]
+     },
+     {
+      "uuid": "2cba5979-643c-3c81-aab3-4d20c4b1ae4c",
+      "providerPublishTime": 1794240180,
+      "publisher": "PR Newswire",
+      "title": "Skyways and Shell Receive First of its Kind FAA Authorization for Long-Range BVLOS Operations Over the High Seas",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "e263388a-2ad6-313b-b471-56c72d76c7c6",
+      "providerPublishTime": 1794231603,
+      "publisher": "Zacks",
+      "title": "Is Shell (SHEL) Stock Undervalued Right Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "SHEL",
+       "YPF"
+      ]
+     },
+     {
+      "uuid": "c45b2a1f-28eb-3c1a-b945-2fbc03913a72",
+      "providerPublishTime": 1794228900,
+      "publisher": "Zacks",
+      "title": "BP Completes $6B Castrol Stake Sale: A Boost to Its Balance Sheet?",
+      "type": "STORY",
+      "relatedTickers": [
+       "BP",
+       "BP",
+       "TTE",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "41d71a74-1681-373b-948a-f84e38c3811f",
+      "providerPublishTime": 1794222720,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "942b5404-1b13-36c4-8184-bd75b6e3e878",
+      "providerPublishTime": 1794218220,
+      "publisher": "Zacks",
+      "title": "The Zacks Analyst Blog Highlights Shell, Dell and Amphenol and Versus Systems",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "DELL",
+       "VS",
+       "APH",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "e1fefe0a-9b7b-3a12-bfb4-bdd7ca85c84b",
+      "providerPublishTime": 1794154233,
+      "publisher": "Simply Wall St.",
+      "title": "Top 3 British Value Stocks To Watch In November 2026",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "SHEL",
+       "BA.L",
+       "SNN"
+      ]
+     },
+     {
+      "uuid": "e37333cf-c101-39da-ba54-b2dca4b7b515",
+      "providerPublishTime": 1794032031,
+      "publisher": "Simply Wall St.",
+      "title": "Shell And 2 British Undervalued Stocks To Watch",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "SHEL",
+       "AUTO.L",
+       "BA.L"
+      ]
+     },
+     {
+      "uuid": "6e9f9406-115b-3c2f-9b98-94b3faec7717",
+      "providerPublishTime": 1794002005,
+      "publisher": "TIKR",
+      "title": "Better Dividend Stock: Chevron vs. Shell",
+      "type": "STORY",
+      "relatedTickers": [
+       "CVX",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "7d9382c9-7568-3396-9e73-d3c0c253c9bf",
+      "providerPublishTime": 1793995620,
+      "publisher": "Zacks",
+      "title": "Top Analyst Reports for Shell, Dell & Amphenol",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "DELL",
+       "APH",
+       "VS",
+       "SHEL",
+       "PNC",
+       "WTW",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "f949d09d-23e9-3a25-b459-43a09e843bec",
+      "providerPublishTime": 1793970049,
+      "publisher": "Investor's Business Daily",
+      "title": "Top Funds Feast On Shell, Microsoft, Palantir And 24 More Stocks",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "MSFT",
+       "PLTR",
+       "LLY",
+       "V",
+       "AAPL",
+       "MA",
+       "SNOW",
+       "SHOP",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "26797bce-15a1-382a-b51e-507e8431428f",
+      "providerPublishTime": 1793964660,
+      "publisher": "GlobeNewswire",
+      "title": "Transaction in Own Shares",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "BNP.PA",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "8ad034db-ec33-3e7e-b7cc-1a7b375cd23f",
+      "providerPublishTime": 1793952587,
+      "publisher": "Simply Wall St.",
+      "title": "What DCC Energy Buyers Were Betting On",
+      "type": "STORY",
+      "relatedTickers": [
+       "DCC.L",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "46b0a55c-fd2e-3818-9168-cb14bffb75af",
+      "providerPublishTime": 1793941965,
+      "publisher": "GuruFocus.com",
+      "title": "Teads Holding Co (TEAD) (Q3 2026) Earnings Call Highlights: CTV Surges 37% While Revenue Slides ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "TEAD",
+       "BMW.DE",
+       "0992.HK",
+       "SHEL"
+      ]
+     },
+     {
+      "uuid": "a3a74542-2d37-3b7b-a725-a7a42a86b558",
+      "providerPublishTime": 1793927448,
+      "publisher": "GuruFocus.com",
+      "title": "Hornbeck Offshore Services Inc (HOS) (Q3 2026) Earnings Call Highlights: Helix Merger Fuels $1. ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "SHEL",
+       "HOS"
+      ]
+     },
+     {
+      "uuid": "f8f0167e-238b-32fe-9641-7bcfa5a883d2",
+      "providerPublishTime": 1793916892,
+      "publisher": "Simply Wall St.",
+      "title": "Is ExxonMobil Holdings (XOM) Rethinking Its Portfolio With An Infineum Exit?",
+      "type": "STORY",
+      "relatedTickers": [
+       "XOM",
+       "SHEL",
+       "NG=F",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "77c52ef9-c44b-3467-9303-f68149d1cd0b",
+      "providerPublishTime": 1793913202,
+      "publisher": "Simply Wall St.",
+      "title": "3 British Energy Stocks With Earnings Growth Over 60%",
+      "type": "STORY",
+      "relatedTickers": [
+       "SEPL.L",
+       "CL=F",
+       "NG=F",
+       "BP",
+       "SHEL"
+      ]
+     }
+    ]
+   }
+  },
+  "EOG": {
+   "l0": {
+    "raised": "RuntimeError",
+    "message": "*** YAHOO! FINANCE IS CURRENTLY DOWN! ***\nOur engineers are working quickly to resolve the issue. Thank you for your pat"
+   },
+   "l1": {
+    "status": 200,
+    "count": 50
+   },
+   "raw_name": "EOG Resources, Inc.",
+   "name_source": "longName",
+   "name": "eog resources",
+   "l2": {
+    "status": 200,
+    "elapsed_s": 0.171,
+    "count": 50,
+    "news": [
+     {
+      "uuid": "e0d7737f-a43a-35d4-b84c-227d487b1166",
+      "providerPublishTime": 1794926100,
+      "publisher": "Zacks",
+      "title": "EOG vs. ConocoPhillips: The Better Bet as Oil Prices Stay Elevated",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "COP",
+       "NG=F",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "1b3d70f7-8d41-39f3-8190-2a564775c275",
+      "providerPublishTime": 1794924822,
+      "publisher": "Trefis",
+      "title": "What Occidental's Debt Cut Means For Its Stock",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "NVDA",
+       "^GSPC",
+       "COP",
+       "CVX",
+       "EOG",
+       "FANG",
+       "XOM"
+      ]
+     },
+     {
+      "uuid": "3e13c92a-635d-3703-a65b-699b42ac827c",
+      "providerPublishTime": 1794922803,
+      "publisher": "Zacks",
+      "title": "Are Investors Undervaluing EOG Resources (EOG) Right Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "d07ecd46-c967-3b84-9022-0f00f8301115",
+      "providerPublishTime": 1794862505,
+      "publisher": "Trefis",
+      "title": "Could Occidental Petroleum Be The Value Stock For Your Portfolio?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "CL=F",
+       "^GSPC",
+       "CVX",
+       "XOM",
+       "COP",
+       "EOG",
+       "FANG",
+       "SPGI"
+      ]
+     },
+     {
+      "uuid": "24e5bd78-50ab-3050-93c1-0e26ef1f1fcf",
+      "providerPublishTime": 1794845588,
+      "publisher": "Trefis",
+      "title": "What Is Devon Getting For All That Spending?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "EOG",
+       "OKE",
+       "APA",
+       "EPM",
+       "TPET"
+      ]
+     },
+     {
+      "uuid": "707d531d-9d4e-38fa-ae64-53a2e62a6139",
+      "providerPublishTime": 1794842220,
+      "publisher": "Zacks",
+      "title": "Will EOG's Janus Plant Expansion Strengthen Delaware Basin Margins?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F",
+       "DVN",
+       "MTDR"
+      ]
+     },
+     {
+      "uuid": "9a6cdd28-fc7c-361d-b614-bcf440eee565",
+      "providerPublishTime": 1794599328,
+      "publisher": "Trefis",
+      "title": "Why You Need To Pay Attention To Occidental Petroleum Stock?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "^GSPC",
+       "CVX",
+       "XOM",
+       "COP",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "3d832d61-4ebb-3ea0-a8a0-88e2e2ae08f1",
+      "providerPublishTime": 1794589860,
+      "publisher": "Zacks",
+      "title": "ConocoPhillips' Lower 48 and Willow Assets: Key to Long-Term Growth?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "COP",
+       "XOM",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "80e38365-cfc8-3b8d-a151-d1a9894d63ed",
+      "providerPublishTime": 1794576480,
+      "publisher": "Zacks",
+      "title": "Can CHRD's Four-Mile Laterals Unlock Cost Savings & Earnings Growth?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CHRD",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "801289be-1e1d-37da-a897-ec9a0fa50068",
+      "providerPublishTime": 1794574260,
+      "publisher": "Zacks",
+      "title": "Oil Staying Above $85: A Growth Catalyst for EOG Resources?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "XOM",
+       "NG=F",
+       "COP"
+      ]
+     },
+     {
+      "uuid": "531d1e69-b949-319e-980b-a3ea464044e6",
+      "providerPublishTime": 1794573780,
+      "publisher": "Zacks",
+      "title": "Oil Above $85, Chord Energy Up 58% in a Year: Is It Still a Buy?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "CHRD",
+       "EOG",
+       "COP"
+      ]
+     },
+     {
+      "uuid": "78e64504-eb3f-35a2-88a6-4e25c1d7c8c9",
+      "providerPublishTime": 1794490915,
+      "publisher": "Trefis",
+      "title": "Can Occidental Petroleum Stock Fall 30%?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "CVX",
+       "XOM",
+       "COP",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "cd002e64-8028-31c8-98d1-83e1b0912fc5",
+      "providerPublishTime": 1794490860,
+      "publisher": "Zacks",
+      "title": "Oil Still Above $85, EOG Up 41% in a Year: Is the Stock Still a Buy?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "XOM",
+       "CVX"
+      ]
+     },
+     {
+      "uuid": "792cc123-bf66-3848-9ffd-7bd7c8259dcc",
+      "providerPublishTime": 1794446820,
+      "publisher": "Trefis",
+      "title": "Should You Pick Occidental Stock Over Its Competitors?",
+      "type": "STORY",
+      "relatedTickers": [
+       "OXY",
+       "COP",
+       "NG=F",
+       "CVX",
+       "XOM",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "37b4693d-c69e-3ef6-8813-3cadd15895d0",
+      "providerPublishTime": 1794417443,
+      "publisher": "24/7 Wall St.",
+      "title": "EOG’s 8% Dividend Raise Is a Bet on Surviving Any Oil Cycle",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "a94b62a0-a274-3039-b72d-35b0cd6da58c",
+      "providerPublishTime": 1794322689,
+      "publisher": "TIKR",
+      "title": "EOG Resources Just Raised Its Dividend 7.8%. Does Its Free Cash Flow Cover the 2.8% Yield?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "602565f2-8313-35af-aff4-1ef95043d5f5",
+      "providerPublishTime": 1794314460,
+      "publisher": "Zacks",
+      "title": "Can ConocoPhillips Sustain Future Production Growth With Lower CapEx?",
+      "type": "STORY",
+      "relatedTickers": [
+       "COP",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "105e3668-e490-3d10-bbf2-5a927ac7d31c",
+      "providerPublishTime": 1794309026,
+      "publisher": "MT Newswires",
+      "title": "Susquehanna Adjusts Price Target on EOG Resources to $196 From $187",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "2d843ef2-860e-3fca-9092-f9402a76d85a",
+      "providerPublishTime": 1794243780,
+      "publisher": "Zacks",
+      "title": "ConocoPhillips Trades at a Premium: Is It the Right Time to Buy?",
+      "type": "STORY",
+      "relatedTickers": [
+       "COP",
+       "NG=F",
+       "EOG",
+       "FANG"
+      ]
+     },
+     {
+      "uuid": "2c3d6728-8d77-3332-bd71-1a601e3aa48c",
+      "providerPublishTime": 1794237891,
+      "publisher": "MT Newswires",
+      "title": "DA Davidson Adjusts Price Target on EOG Resources to $163 From $153, Keeps Buy Rating",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "8a3dccb9-7070-317d-97cc-81748d0e2b06",
+      "providerPublishTime": 1794235040,
+      "publisher": "24/7 Wall St.",
+      "title": "5 Oil Stocks Could Turn $500,000 Into $14,000 a Year in Dividend Income",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "CNQ",
+       "COP",
+       "EOG",
+       "FANG",
+       "OXY"
+      ]
+     },
+     {
+      "uuid": "6abeed51-3efd-3c4a-a33f-bdb6f4a462aa",
+      "providerPublishTime": 1794231710,
+      "publisher": "MT Newswires",
+      "title": "UBS Adjusts EOG Resources Price Target to $190 From $186, Maintains Buy Rating",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "fd74f68e-f068-3abc-9f86-ed6d3b0e221f",
+      "providerPublishTime": 1794223018,
+      "publisher": "MT Newswires",
+      "title": "JPMorgan Adjusts Price Target on EOG Resources to $170 From $164",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "00ac1570-2b8f-3642-a6d9-2c2654d13853",
+      "providerPublishTime": 1794221700,
+      "publisher": "Barrons.com",
+      "title": "The Oil Slump Has Gone Too Far. Where Prices Could Go Next.",
+      "type": "STORY",
+      "relatedTickers": [
+       "CL=F",
+       "FANG",
+       "EOG",
+       "COP",
+       "PR",
+       "SRE"
+      ]
+     },
+     {
+      "uuid": "5b7e579b-8cdb-3b08-89d2-848d899f4c2d",
+      "providerPublishTime": 1794220722,
+      "publisher": "MT Newswires",
+      "title": "JPMorgan Adjusts Price Target on EOG Resources to $170 From $164",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "752cfa69-0703-3a3b-91df-cf6116b824e5",
+      "providerPublishTime": 1794100346,
+      "publisher": "Simply Wall St.",
+      "title": "How Record Production Will Impact EOG Resources Stock Investors",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "763b3da5-fc12-378e-a22f-6b2dbc1f1cdc",
+      "providerPublishTime": 1794085939,
+      "publisher": "Simply Wall St.",
+      "title": "EOG Resources (EOG) Raised Its Regular Dividend By 8%",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F"
+      ]
+     },
+     {
+      "uuid": "b7a90a76-ab6f-317c-a5db-7486877c439b",
+      "providerPublishTime": 1794042807,
+      "publisher": "GuruFocus.com",
+      "title": "EOG Resources Inc (EOG) (Q3 2026) Earnings Call Highlights: Record Production, Dividend Hike ...",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "3e03273d-4cfc-3dfb-a89d-473011cabc21",
+      "providerPublishTime": 1794035848,
+      "publisher": "MarketBeat",
+      "title": "EOG Resources Q3 Earnings Call Highlights",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "NG=F",
+       "SM",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "fbf32397-77b1-30f4-a076-cc0ac8d7f031",
+      "providerPublishTime": 1793993561,
+      "publisher": "Motley Fool",
+      "title": "EOG Resources (EOG) Q3 2026 Earnings Call Transcript",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "196bc656-531e-3bda-830c-2a10e629cc78",
+      "providerPublishTime": 1793986440,
+      "publisher": "Zacks",
+      "title": "EOG Q3 Earnings Beat Estimates on Record Production, Strong Pricing",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "NG=F",
+       "PBF",
+       "GLPEF",
+       "DINO"
+      ]
+     },
+     {
+      "uuid": "492a8d3e-bc19-3b87-b4b0-185eb707bf66",
+      "providerPublishTime": 1793980200,
+      "publisher": "Zacks",
+      "title": "CRGY Stock After Q3 Earnings: Is More Upside on the Horizon?",
+      "type": "STORY",
+      "relatedTickers": [
+       "CRGY",
+       "EOG",
+       "DVN",
+       "CHRD"
+      ]
+     },
+     {
+      "uuid": "7fdcef7f-7b9c-3784-8c48-e77b6e40e1d7",
+      "providerPublishTime": 1793971800,
+      "publisher": "Moby",
+      "title": "EOG Resources, Inc. Q3 2026 Earnings Call Summary",
+      "type": "STORY",
+      "relatedTickers": [
+       "NVDA",
+       "EOG",
+       "ENGI.PA",
+       "NG=F"
+      ]
+     },
+     {
+      "uuid": "574210c4-5bb3-32f8-a191-f1d86c2ee740",
+      "providerPublishTime": 1793936100,
+      "publisher": "Motley Fool",
+      "title": "Time to Cash Out? 4 Energy Stocks I'd Sell Before It's Too Late",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "FANG",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "30f98849-3df1-345a-a1d2-d6d03b1738fc",
+      "providerPublishTime": 1793932800,
+      "publisher": "Oilprice.com",
+      "title": "EOG Resources Lifts Dividend 8% as Q3 Profit Surges 89%",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "CL=F",
+       "NG=F"
+      ]
+     },
+     {
+      "uuid": "3edf7d63-20a5-3b47-8d1e-672ac70fbf15",
+      "providerPublishTime": 1793916003,
+      "publisher": "Zacks",
+      "title": "Compared to Estimates, EOG Resources (EOG) Q3 Earnings: A Look at Key Metrics",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "e15fbd39-019f-3369-bdf8-e3bdcf5dd3e3",
+      "providerPublishTime": 1793915108,
+      "publisher": "Zacks",
+      "title": "EOG Resources (EOG) Surpasses Q3 Earnings and Revenue Estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "KGEI"
+      ]
+     },
+     {
+      "uuid": "2c948422-2c17-3693-8f1d-faebed33f5c7",
+      "providerPublishTime": 1793914486,
+      "publisher": "MT Newswires",
+      "title": "EOG Resources Q3 Adjusted Net Income, Revenue Rise",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "FDS"
+      ]
+     },
+     {
+      "uuid": "6942f989-b8ee-32ff-b2a6-7a296b74490b",
+      "providerPublishTime": 1793913679,
+      "publisher": "Associated Press",
+      "title": "EOG Resources: Q3 Earnings Snapshot",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "5bf1e4df-6dd1-32d4-bc7f-0281eeb5bd20",
+      "providerPublishTime": 1793886003,
+      "publisher": "Zacks",
+      "title": "Are Investors Undervaluing Devon Energy (DVN) Right Now?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "7b1626d6-71a6-329b-8144-2aa10b710a05",
+      "providerPublishTime": 1793880323,
+      "publisher": "Barchart",
+      "title": "EOG Resources Stock: Analyst Estimates & Ratings",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "^GSPC",
+       "NG=F",
+       "XLE",
+       "CL=F"
+      ]
+     },
+     {
+      "uuid": "f1350102-773e-36e7-8739-500f7117cf8e",
+      "providerPublishTime": 1793835912,
+      "publisher": "Zacks",
+      "title": "Riley Exploration Permian, Inc. (REPX) Tops Q3 Earnings and Revenue Estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "REPX",
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "4805e790-a84c-39f0-8617-854072d05a0b",
+      "providerPublishTime": 1793824658,
+      "publisher": "Trefis",
+      "title": "EOG Resources Earnings Ahead: What Past Reactions Say About The Stock",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "COP",
+       "FANG",
+       "DVN",
+       "OXY",
+       "APA"
+      ]
+     },
+     {
+      "uuid": "ecc932fc-4ebe-3cf8-a47f-1713e1af118d",
+      "providerPublishTime": 1793810702,
+      "publisher": "Zacks",
+      "title": "Looking for a Growth Stock? 3 Reasons Why EOG Resources (EOG) is a Solid Choice",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "67a6a83e-1217-3db0-bbc2-261c16d9e5ef",
+      "providerPublishTime": 1793793532,
+      "publisher": "TIKR",
+      "title": "6 Big Funds Bought Devon Energy. Is It a Buy Before Earnings?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "EOG",
+       "COP",
+       "CNQ"
+      ]
+     },
+     {
+      "uuid": "1d191b05-2267-3423-86c0-96dd680cf34b",
+      "providerPublishTime": 1793729355,
+      "publisher": "Trefis",
+      "title": "What Just Happened To Devon Energy Stock?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "CL=F",
+       "^GSPC",
+       "NG=F",
+       "EOG",
+       "OKE",
+       "APA",
+       "EPM",
+       "TPET",
+       "SPGI"
+      ]
+     },
+     {
+      "uuid": "7a8c9e87-a834-3efb-a88e-39b9df4a0f75",
+      "providerPublishTime": 1793723100,
+      "publisher": "Zacks",
+      "title": "Devon Energy to Report Q3 Earnings: Buy, Sell or Hold the Stock?",
+      "type": "STORY",
+      "relatedTickers": [
+       "DVN",
+       "NG=F",
+       "CL=F",
+       "OXY",
+       "EOG",
+       "EPM"
+      ]
+     },
+     {
+      "uuid": "c022562a-7afc-3a9f-8f52-426d7681bde7",
+      "providerPublishTime": 1793722763,
+      "publisher": "Simply Wall St.",
+      "title": "Is EOG Resources (EOG) Trading At A Discount To Its Cash Flow?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     },
+     {
+      "uuid": "292dc0e7-3001-374c-bd0b-28e019d99d7f",
+      "providerPublishTime": 1793721000,
+      "publisher": "Zacks",
+      "title": "4 Energy Stocks That Could Surpass Q3 Earnings Estimates",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG",
+       "TRGP",
+       "CLMT",
+       "COP"
+      ]
+     },
+     {
+      "uuid": "0db21c1c-77e0-3e1a-90fd-f62baaa86ee5",
+      "providerPublishTime": 1793718862,
+      "publisher": "Simply Wall St.",
+      "title": "Is EOG Resources (EOG) Cheap Following Its Recent Pullback?",
+      "type": "STORY",
+      "relatedTickers": [
+       "EOG"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "unknown": {
+  "status": 200,
+  "count": 0
+ }
+}

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 09:45 UTC",
-      "reveil_precedent": "2026-11-17 09:45 UTC (pilote local) — R33-1 : fuseau et première séance servis pour les titres US (#337, 10 sur 10)",
-      "reveil_prochain": "prochain réveil : R33-2 (front), place, fuseau et première séance dans Prix & Graphique",
+      "mis_a_jour": "2026-11-17 10:40 UTC",
+      "reveil_precedent": "2026-11-17 10:40 UTC (pilote local) — R33-2 noté livré (front#98), le lot R33 se clôt",
+      "reveil_prochain": "prochain réveil : première ligne back PRÊT, R35 (chiffre d'affaires par segment)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 111 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 112 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 184 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -170,7 +170,7 @@
     { "ref": "R32-2", "type": "lot", "titre": "Indicateurs techniques — le front lit la route", "etat": "LIVRÉ", "pr": "front#96", "note": "Fusionnée le 2026-11-17 à 08:37 UTC, le lot R32 se clôt. Prix & Graphique et Stats techniques lisent /technicals (une requête, 504 séances) au lieu de calculer sur la fenêtre : RSI de CRWD 40,46 sur toutes les fenêtres (47,46 sur 1M avant). Lignes vs MA retirées (deux bases), Bollinger sans médiane. Fixture sortie de la vraie route ; check:technicals 58 vérifications, smoke 21/21." },
     { "ref": "R33-0", "type": "lot", "titre": "Métadonnées de cotation — Phase 0 : ce que la fiche sert déjà", "etat": "LIVRÉ", "pr": "#336", "note": "Hors US 2 titres sur 2 portent place, fuseau et première séance ; US 0 sur 3 (fmp : place et ipoDate seulement)." },
     { "ref": "R33-1", "type": "lot", "titre": "Métadonnées de cotation — fuseau et première séance des titres US", "etat": "LIVRÉ", "pr": "#337", "note": "Bloc listing à côté de data dans /profile : fuseau et première séance lus dans .info. 10 titres US sur 10 servis, première séance = première bougie sur 13 sur 13, date dans le fuseau de la place (BHP.AX : le 29 à Sydney, le 28 en UTC). Payload MCP à vérifier après déploiement." },
-    { "ref": "R33-2", "type": "lot", "titre": "Métadonnées de cotation — place, fuseau et première séance dans Prix & Graphique", "etat": "PRÊT", "pr": "—", "note": "Front : lire listing de /profile, fixture produite par la vraie route." },
+    { "ref": "R33-2", "type": "lot", "titre": "Métadonnées de cotation — place, fuseau et première séance dans Prix & Graphique", "etat": "LIVRÉ", "pr": "front#98", "note": "Fusionnée le 2026-11-17 à 09:52 UTC, le lot R33 se clôt. Bloc Cotation sous le graphique : place, fuseau et première séance lus dans listing de /profile, sans requête de plus ; check:listing 65 vérifications." },
     { "ref": "R34", "type": "lot", "titre": "États comparables sur plusieurs périodes (XBRLS)", "etat": "BLOQUÉ", "pr": "—", "note": "Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R35", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Fondamentaux. Source : SEC Financial Statement and Notes · by_dimension." },
     { "ref": "R36", "type": "lot", "titre": "DDM (Gordon, 2 étapes) et residual income", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : méthode AnalystPrep." },

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 13:45 UTC — pilote local (Opus) : R38-1, multiples justifiés — le bloc dans `/equity-valuation`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:02 ; `#339` attend toujours l'adresse (pas de relance) ; `#347` (R38-0) ouverte, CI en cours : cette branche en part.
+- **Choix** : aucune ligne `F…` `PRÊT` → R38-1, première ligne back `PRÊT`.
+- **Fait** (`#348`) : bloc `justified_multiples`, forme v2, aucun outil neuf. Croissance implicite du P/B d'abord (avec son signe), renvoi au Gordon inversé, grilles P/B et P/E en avant avec leur sensibilité, observés sur la même base, croissance durable en constat, aucune croissance par défaut.
+- **Vérifié** : la Phase 0 rejouée à 10⁻⁴ sur le gel ; identités dans le payload à 10⁻⁴ ; bloc ≤ 967 octets, payload ≤ 7 472. B₀ recomposé non arrondi (l'arrondi servi pesait 7 × 10⁻⁵ sur ARDX).
+- **À vérifier après déploiement** : `ticker_equity_valuation("EOG")` en v2, g_PB ≈ −0,063.
+- **Suivant** : R39 ; R35-0, R36-2 et R38-2 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 13:15 UTC — pilote local (Opus) : R38-0, multiples justifiés — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:51 ; `#339` attend toujours l'adresse (pas de relance) ; `#346` (état R37-2) ouverte, CI en cours : cette branche en part.

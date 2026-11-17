@@ -132,7 +132,7 @@ titre, à la colonne `Dividends` des lignes servies.** Gel :
 
 | Fenêtre | Séances | Ce qui manque | Ce qui est faux (front sur la fenêtre contre front sur 3 ans) |
 |---|---|---|---|
-| 1M | 21 à 23 | SMA 50, SMA 200, MACD entier — sur les six | RSI de **−4,0 à +7,0 points** sur 5 titres (CRWD 47,46 contre 40,46 ; NVO 62,88 contre 57,89 ; EOG 49,30 contre 53,29) ; ATR de **+2,4 à +5,3 %** sur 5 titres |
+| 1M | 21 à 23 | SMA 50, SMA 200, MACD entier — sur les six | RSI de **−4,0 à +7,0 points** sur 5 titres (CRWD 47,46 contre 40,46 ; NVO 62,88 contre 57,89 ; EOG 49,30 contre 53,29) ; ATR de **−2,3 à +5,3 %** sur 5 titres (NVO −2,28 %, AIXA.DE +5,01 %, EOG +5,28 %) |
 | 3M | 64 à 65 | SMA 200 — sur les six | signal MACD de TTAN : 2,379 contre 2,467 (0,11 % de la clôture) |
 | 1A | 251 à 254 | rien | rien |
 

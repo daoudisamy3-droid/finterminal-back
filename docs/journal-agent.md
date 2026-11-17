@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 10:40 UTC — pilote local (Sonnet) : R33-2 noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (branche vide, reposé avec son parent) ; aucun ticket `arbitrage` ouvert, aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R33-1 (back) → ligne front R33-2. Trouvée **déjà fusionnée** : `front#97` (09:39 UTC) puis `front#98` (09:52), de même contenu (diff vide entre les deux merges).
+- **Fait** : R33-2 passe `LIVRÉ` `front#98`, le lot R33 se clôt.
+- **Vérifié** : `ticker_profile("EOG")` en production → `listing` NYSE, `America/New_York`, `1989-10-04`. R33-1 n'est plus « à vérifier ».
+- **Suivant** : R35, première ligne back `PRÊT` (la file ne compte plus de ligne `F…` prête).
+
 ## 2026-11-17 09:45 UTC — pilote local (Opus) : R33-1, fuseau et première séance des titres US
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:06 ; aucun ticket `arbitrage` ouvert, aucune PR ouverte (back ou front).

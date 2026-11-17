@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 05:40 UTC — pilote local (Opus) : R31-0, la fiche synthèse d'une page
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:13 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#329` fusionnée).
+- **Choix** : dernière livrée = D20-2 (back), aucune ligne `F…` `PRÊT`, D8 relève de Railway → R31, première ligne back `PRÊT`. Découpée R31-0 / R31-1 / R31-2.
+- **Mesuré** (protocole poussé avant la lecture, `954b724`) : six cotations au MCP, 8 outils. Six rubriques sur six servies ; 2,4 Ko par titre contre 10 à 26 Ko pour `ticker_risk_metrics` seul. Décision A.
+- **Trouvé** : le profil FMP sert un cours d'une autre séance (EOG +1,83 %, TTAN +3,36 %) ; trois bêtas qui ne mesurent pas la même chose (30 à 97 % d'écart) ; la seule volatilité servie est un GARCH. Trois règles écrites pour R31-1.
+- **Suivant** : ligne `F…` `PRÊT` s'il en existe, sinon R31-1 (route et outil).
+
 ## 2026-11-17 05:20 UTC — pilote local (Sonnet) : D20-2, la série de fin d'exercice retirée et nommée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:55 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#328` fusionnée).

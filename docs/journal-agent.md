@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 03:25 UTC — pilote local (Sonnet) : D18, les jetons crypto ne sont plus des cotations US
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:08 ; `#313` et `#316` sans réponse ; aucune PR ouverte.
+- **Choix** : dernière livrée = R30-0 (back), aucune ligne `F…` `PRÊT` → ligne back ; la dette D18, datée d'aujourd'hui, passe avant R31.
+- **Livré** : `_is_us_listing` dans `yahoo_discovery` : `.` ou `=` dans le symbole, ou `quote_type` `CRYPTOCURRENCY` → `is_us_listing: false`, pour `/search` et le lookup. Le tiret ne se teste pas : `BRK-B` est une vraie action NYSE.
+- **Vérifié** : 2 tests neufs, module `test_sectors_discovery` vert. Payload MCP à relire après déploiement (`symbol_search("Exxon Mobil")`, `XOM-USD` à `false`).
+- **Suivant** : D19 (relever la règle `is_us_ticker` dans le code et au MCP avant tout changement).
+
 ## 2026-11-17 03:35 UTC — pilote local (Opus) : R30-0, la place de cotation de la recherche contre la SEC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:50 ; `#313` et `#316` sans réponse ; `#320` et `#322` ouvertes, CI en cours — branche tirée de `#322`.

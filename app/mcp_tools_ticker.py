@@ -335,6 +335,31 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/volatility-cones")
 
     @server.tool()
+    async def ticker_intraday_volatility(symbol: str) -> dict[str, Any]:
+        """Profil de volatilité intrajournalier : l'amplitude moyenne d'une
+        heure de séance, case par case, en HEURE LOCALE de la place.
+
+        Sur les barres `1hour` de `ticker_ohlcv` (yfinance, 5 mois) : par case
+        `start` (heure locale de début), `n`, `mean_abs_return_pct` (moyenne de
+        |ln| en % par barre), `is_opening`, `is_session_last`.
+
+        UNE AMPLITUDE, JAMAIS UN SENS. Mesuré sur dix cotations (R48-0) : l'ordre
+        des cases tient hors échantillon (10/10, médiane 0,845), la direction
+        moyenne par case non (1/10, médiane 0,018). Aucune moyenne signée, et
+        rien ici ne désigne une heure pour acheter ou vendre. La case
+        d'ouverture est la plus agitée sur 10/10.
+
+        `overnight_gap` : le saut entre deux séances, à part, dans aucune case.
+        La dernière case (`session_last_bucket`) peut couvrir 30 min (New York
+        15:30) : nommée, jamais renormalisée. `excluded` compte la barre en
+        cours, la première séance coupée par la fenêtre, les barres sans prix.
+        Case sous 40 observations -> `buckets_dropped`. Prix horaires NON
+        ajustés des dividendes. ~2,3 Ko. Aucune case servable -> 404
+        `out_of_coverage`.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/intraday-volatility")
+
+    @server.tool()
     async def ticker_risk_metrics(symbol: str, benchmark: str | None = None) -> dict[str, Any]:
         """Drawdown, VaR/CVaR historiques, bêta et rendements glissants du titre.
 

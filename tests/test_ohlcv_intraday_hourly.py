@@ -1517,7 +1517,10 @@ def test_this_lot_adds_NO_MCP_tool():
     noms = {t.name for t in asyncio.run(serveur.list_tools())}
     assert "ticker_ohlcv" in noms
     intraday = sorted(n for n in noms if "hour" in n.lower() or "intraday" in n.lower())
-    assert intraday == [], intraday
+    # `ticker_intraday_volatility` (R48-1) ne sert AUCUNE barre : un profil
+    # d'une dizaine de cases calculé SUR la série que `ticker_ohlcv` sert déjà.
+    # La garde vise un second outil de SÉRIE horaire, et elle le vise toujours.
+    assert intraday == ["ticker_intraday_volatility"], intraday
 
 
 # --- 7. la BORNE DE 5 MOIS, revérifiée AVEC le bloc de CE lot ----------------

@@ -56,6 +56,7 @@ from app.services import (
     equity_models,
     eur_equivalent,
     filing_alerts,
+    intraday_volatility,
     listing_metadata,
     news_name_search,
     normalize,
@@ -1650,6 +1651,69 @@ async def get_volatility_cones(request: Request, symbol: str) -> dict[str, Any]:
         "data": data,
         "symbol": symbol.upper(),
         "family": "volatility_cones",
+    }
+
+
+@router.get("/{symbol}/intraday-volatility")
+async def get_intraday_volatility(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Profil de volatilité intrajournalier : l'amplitude moyenne d'une heure de
+    séance, case par case, en heure LOCALE de la place (R48-1).
+
+    Calculé sur la série `1hour` que `/ohlcv` sert déjà (yfinance, 5 mois) :
+    aucune source neuve, aucune table, aucun cache propre — la série l'est.
+    Par case : l'heure de début, `n`, la moyenne de |r| en % par barre.
+
+    **Une AMPLITUDE, jamais un sens.** La Phase 0 (`docs/phase0/volatilite-
+    horaire.md`, protocole poussé avant lecture) a mesuré sur dix cotations
+    que l'ordre des cases tient hors échantillon (corrélation de rang entre
+    moitiés ≥ 0,6 sur 10/10, médiane 0,845) et que la direction moyenne par
+    case ne tient pas (1/10, médiane 0,018) : aucune moyenne signée n'est
+    servie, et rien ici ne désigne une heure pour acheter ou vendre.
+
+    Le saut entre deux séances est servi à part (`overnight_gap`) ; la dernière
+    case de la séance est nommée sans être renormalisée ; la barre en cours
+    (règle de `partial_candles`) et la première séance coupée par la fenêtre
+    sont écartées et comptées ; une case sous 40 observations est retirée et
+    nommée. FMP n'est pas en repli : il est muet en intraday (mesuré, `/ohlcv`).
+
+    Aucune case servable → 404 `out_of_coverage`. Symbole introuvable → 404
+    nu. Source en panne → 503.
+    """
+    _, _, yfsvc = services
+    symbol_u = symbol.upper()
+    try:
+        rows = await yfsvc.get_history(
+            symbol_u,
+            period=intraday_volatility.PERIOD,
+            interval=intraday_volatility.INTERVAL,
+        )
+    except TickerNotFoundError:
+        raise HTTPException(404, f"Ticker {symbol_u} introuvable")
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning(
+            "intraday-volatility : yfinance indisponible pour %s : %s", symbol_u, e
+        )
+        raise HTTPException(503, SOURCES_UNAVAILABLE_DETAIL)
+    rows = rows or []
+    partial = partial_candles(rows, intraday_volatility.INTERVAL, window_start=None)
+    data = intraday_volatility.intraday_volatility_profile(
+        rows, last_in_progress=partial.get("last") is not None
+    )
+    if not data["buckets"]:
+        raise OutOfCoverageError(
+            symbol_u,
+            f"{len(rows)} barres horaires servies sur {data['window']['sessions']} "
+            f"séances : aucune case n'atteint {data['min_observations']} "
+            "observations",
+        )
+    return {
+        "source": "yfinance",
+        "data": data,
+        "symbol": symbol_u,
+        "family": "intraday_volatility",
     }
 
 

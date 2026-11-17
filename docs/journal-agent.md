@@ -6,6 +6,7 @@
 - **Choix** : R57-2 est front (le cloud ne clone pas le front), D8 exige l'écran Railway → première ligne back `PRÊT`, R58. Découpée R58-0 / R58-1 / R58-2.
 - **Trouvé** : `THREEFYTP10` n'est dans aucune des 72 clés de `macro_us_series`, et `fred.stlouisfed.org` sort en `CONNECT 403` depuis le cloud : la mesure ne peut pas se faire ici. Ajouté à la doctrine.
 - **Livré** (`#370`) : protocole `docs/phase0/prime-de-terme.md` (six critères fixés avant toute lecture), sonde `scripts/measure_prime_de_terme.py`, dix tests hors réseau (sortie 3 sans brut). R58-0 `BLOQUÉ` avec sa commande.
+- **Vérifié** : R57-1 (`#369`) sur le payload MCP de production à 23:14 UTC — Yahoo répond depuis Railway, `days=7` : 114 lignes sur 114, `complete`, 24 places, 4 rapports `null` nommés.
 - **Écrit** : la prime de Kim-Wright est une estimation de modèle, pas une prévision — famille de `RECESSION_PROBABILITY` ; si Daoudi le lit autrement, R58-1 s'arrête là.
 - **Suivant** : sur le poste, `python -m scripts.measure_prime_de_terme --fetch` ; en cloud, R59 (SOMA, NY Fed — à vérifier joignable avant de la prendre).
 

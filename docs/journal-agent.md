@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 05:20 UTC — pilote local (Sonnet) : D20-2, la série de fin d'exercice retirée et nommée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:55 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#328` fusionnée).
+- **Choix** : aucune ligne `F…` `PRÊT` → ligne back ; D20-2, la règle ouverte par D20-1.
+- **Fait** : `withhold_shares_end` dans `yf_fundamentals` ; un seul rapport moyenne diluée / fin d'exercice hors `[0,9 ; 1,1]` vide la série du symbole, `coverage.shares_end_check` porte statut, bande, valeurs et rapports. Rejeu des deux gels réels en test : 8 symboles sur 42, 3 sur 32, exactement.
+- **Prix** : Piotroski « pas d'émission » `null` sur ces titres ; `BBD-B.TO` 2025 peut être un faux positif. Aucun outil ajouté (compteur inchangé), aucun cache à bumper.
+- **Suivant** : vérifier `ticker_fundamentals_long('BRK-B')` après déploiement ; puis ligne `F…` `PRÊT` ou compléter la file depuis « Reste à faire ».
+
 ## 2026-11-17 04:55 UTC — pilote local (Opus) : D20-1, la règle par émetteur éprouvée sur un panel neuf
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:35 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#326` et `#327` fusionnées).

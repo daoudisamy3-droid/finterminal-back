@@ -1,0 +1,81 @@
+{
+ "window": {
+  "first_close": "2024-11-15",
+  "last_close": "2026-11-13",
+  "weekly_returns": 104
+ },
+ "weights_sum": 1.0000000031,
+ "families": {
+  "P1_msci_world_xtrackers": {
+   "coverage_min": 1.0,
+   "coverage": {
+    "XDWM.L": 1.0,
+    "XWTS.L": 1.0,
+    "XDWC.L": 1.0,
+    "XDWS.L": 1.0,
+    "XDWE.L": 1.0,
+    "XDWF.L": 1.0,
+    "XDWH.L": 1.0,
+    "XDWI.L": 1.0,
+    "IWDP.L": 1.0,
+    "XDWT.L": 1.0,
+    "XDWU.L": 1.0
+   },
+   "weeks_used": 104,
+   "weeks_dropped": 0,
+   "te_annualized_pct": 6.776,
+   "te_first_half_pct": 7.9,
+   "te_second_half_pct": 5.468,
+   "residual_sum_last52_pt": 3.38,
+   "isdw_return_last52_pct": 17.974,
+   "reconstructed_return_last52_pct": 14.225,
+   "residual_sum_portfolio_window_pt": -0.168,
+   "portfolio_window_weeks": 37,
+   "correlation": 0.8997,
+   "beta_isdw_on_reconstructed": 0.8373,
+   "criteria": {
+    "C1_coverage": true,
+    "C2_te_104w": false,
+    "C3_te_each_half": false,
+    "C4_drift_52w": false
+   },
+   "passes": false
+  },
+  "P2_sp500_select_sector": {
+   "coverage_min": 1.0,
+   "coverage": {
+    "XLB": 1.0,
+    "XLC": 1.0,
+    "XLY": 1.0,
+    "XLP": 1.0,
+    "XLE": 1.0,
+    "XLF": 1.0,
+    "XLV": 1.0,
+    "XLI": 1.0,
+    "XLRE": 1.0,
+    "XLK": 1.0,
+    "XLU": 1.0
+   },
+   "weeks_used": 104,
+   "weeks_dropped": 0,
+   "te_annualized_pct": 7.928,
+   "te_first_half_pct": 9.384,
+   "te_second_half_pct": 6.215,
+   "residual_sum_last52_pt": -4.111,
+   "isdw_return_last52_pct": 17.974,
+   "reconstructed_return_last52_pct": 23.177,
+   "residual_sum_portfolio_window_pt": -5.308,
+   "portfolio_window_weeks": 37,
+   "correlation": 0.8596,
+   "beta_isdw_on_reconstructed": 0.8083,
+   "criteria": {
+    "C1_coverage": true,
+    "C2_te_104w": false,
+    "C3_te_each_half": false,
+    "C4_drift_52w": false
+   },
+   "passes": false
+  }
+ },
+ "decision": "none_passes_no_brinson_effect_served"
+}

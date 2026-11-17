@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 22:20 UTC — pilote local (Opus) : R57-0, splits à venir — la mesure, faite depuis le poste
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:01 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#104` (R56-2) ouverte à 21:59, CI verte, à fusionner par le pilote.
+- **Choix** : R56-2 (front) déjà en PR → première ligne back `PRÊT`, R57. Découpée en R57-0, R57-1, R57-2.
+- **Fait** (`#368`) : protocole poussé avant la lecture (`9a55283`), puis lecture Yahoo depuis le poste à 22:04 : la requête de R26-0 adaptée à l'entité `splits` est passée telle quelle.
+- **Mesuré** : sept critères tenus — 458 + 266 lignes complètes, 53 places, 10 recoupés sur 12 (3 muets sur 15), rapport lisible 98,3 %, horizon au 17/12, 18,6 Ko par mois.
+- **Réserve** : le témoin `ticker_dividends_splits` est sorti en `yfinance` sur tout le panel (et sur cinq US hors protocole) : c'est l'historique de Yahoo, pas une source indépendante. R57-1 la sert avec les lignes. 12 rapports à 0 et 24 à 1 pour 1 → `null` nommé.
+- **Suivant** : noter R56-2 livré après la fusion de `front#104` ; puis R57-1 (route des splits) ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-17 21:50 UTC — pilote local (Opus) : R26-0, calendrier macro de Yahoo — la mesure, faite depuis le poste
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:25 ; `#339` attend toujours l'adresse (pas de relance) ; `#366` (R56) verte ; `front#103` fusionnée à 21:16.

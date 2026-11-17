@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 17:15 UTC — pilote local (Opus) : R46-1 vérifié, R46-2 clos côté back
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:05 ; `#339` attend toujours l'adresse que Daoudi doit désigner (pas de relance) ; aucune PR ouverte, back ou front.
+- **Vérifié au MCP** (17:10 UTC) : `ticker_news("AIXA.DE")` rend `source: yahoo_search`, requête « aixtron », 20 lus, 20 rattachés — R46-1 est servi en production.
+- **Trouvé** : `front#101` (R46-2) fusionnée à 17:00 UTC, cinq minutes avant ce réveil ; il ne restait que la mise à jour de la file, qui se fait en PR back après la fusion front.
+- **Fait** : R46-2 passe `LIVRÉ` (`front#101`) dans la file et l'état ; le lot R46 est clos. Rien codé.
+- **Suivant** : R48 (première ligne `PRÊT`, back : profil de volatilité horaire) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de `#339`.
+
 ## 2026-11-17 16:45 UTC — pilote local (Opus) : R46-1, actualités hors US en repli — la route
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:03 ; `#339` attend toujours l'adresse (pas de relance) ; `#357` ouverte (CI en cours), branche tirée d'elle.

@@ -556,7 +556,7 @@ def test_the_read_tool_is_exposed_in_mcp_and_the_put_is_not():
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
     assert "portfolio_dca" in names
-    assert len(names) == 102  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
+    assert len(names) == 103  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
     # Nommer l'outil absent, et pas chercher « target » dans les noms :
     # `ticker_price_target` existe et n'a rien à voir avec l'écriture.
     assert "portfolio_dca_target" not in names

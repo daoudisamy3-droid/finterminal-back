@@ -1464,6 +1464,36 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         )
 
     @server.tool()
+    async def ticker_comment_letters(symbol: str) -> dict[str, Any]:
+        """Lettres de commentaires de la SEC — des LIGNES DATÉES, aucun verdict.
+
+        Chaque `UPLOAD` (lettre des services de la SEC à l'émetteur) et chaque
+        `CORRESP` (courrier de l'émetteur à la SEC) de l'index `submissions`,
+        seul : forme, `filing_date`, `accession_number`, `size`, lien EDGAR.
+        Puis `counts`, `latest_filing_date`, `latest_age_days` et la FENÊTRE
+        LUE (`window.covers_from`, `covers_to`, `complete`).
+
+        NE PAS REGROUPER LES LIGNES EN ÉCHANGES, NE PAS LIRE UN `CORRESP` COMME
+        LA SUITE D'UNE LETTRE : mesuré sur 8 titres (98 lignes), 11
+        regroupements sur 19 seulement s'ouvrent et se ferment par une lettre
+        de la SEC, et un `CORRESP` est aussi la forme d'une demande d'effet
+        d'un enregistrement d'émission (ARDX). Le SUJET d'une lettre est dans
+        son texte, non servi. La SEC ne publie ces lettres qu'après la clôture
+        de sa revue : une revue en cours n'apparaît pas.
+
+        AUCUNE LIGNE NE VEUT PAS DIRE « JAMAIS » : l'index est une fenêtre.
+        MPWR n'a rien depuis le 2019-12-17, et `complete: false` dit que des
+        pages plus anciennes n'ont pas été lues. Le cas courant est un bloc
+        vide (rien depuis 708 jours sur tout le panel de la Phase 0).
+
+        Lu dans l'index déjà caché par `ticker_filings` : aucun appel SEC de
+        plus. Moins de 20 Ko sur le titre le plus chargé du panel (RIO, 38
+        lignes). US uniquement -> 404 `out_of_coverage` ; classe à tiret de la
+        table SEC (`BRK-B`) servie.
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/comment-letters")
+
+    @server.tool()
     async def ticker_peers(symbol: str) -> dict[str, Any]:
         """Comparables de même industrie, classés par PROXIMITÉ DE TAILLE.
 

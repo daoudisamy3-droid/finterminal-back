@@ -887,7 +887,7 @@ def test_the_MCP_tool_is_counted_by_MODULE_and_its_name_is_found_by_SWEEP():
     register(server)
     tools = run(server.list_tools())
     names = [t.name for t in tools]
-    assert len(tools) == 42, (  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
+    assert len(tools) == 43, (  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
         "compteur du MODULE `mcp_tools_ticker`, pas le total global"
     )
     assert len(set(names)) == len(names), "deux outils portent le même nom"

@@ -204,3 +204,23 @@ l'erreur fait BAISSER la part. Sur EOG, sans fractionnement, la part reste dans
 - **C8 non distinguable** → un 204 sur une cotation US connue se sert
   `no_rows` (« aucune ligne déclarée sur la fenêtre »), jamais zéro ; le 404
   vient du routage ou de `universe`.
+
+## 6. R41-1 — ce que la route a mesuré en plus (2026-11-17, ~14:45 UTC, depuis le poste)
+
+- **Le filtre des lignes totales existe** : `domainFilters` sur
+  `summaryTypeCode` (valeurs `ATS_W_SMBL`, `OTC_W_SMBL`) rend les deux seules
+  lignes totales — EOG du 2026-06-01 au 2026-11-17 : **44 lignes** (22 + 22),
+  22 Ko, 0,68 s, contre 303 lignes sans filtre. Un symbole inconnu filtré rend
+  toujours **204 vide** (C8 inchangé).
+- **Le détail par participant se lit pour UNE semaine** (même filtre sur les
+  codes `_FIRM` et `weekStartDate` égal) : AAPL semaine du 2026-10-26, **59
+  lignes** (33 ATS, 26 hors ATS dont la ligne « De Minimis Firms »), 31 Ko
+  bruts, 0,66 s. Sur 26 semaines il pesait 797 Ko : d'où la seule dernière
+  semaine sous `detail`.
+- **Forme servie, format compact, route rejouée sur FINRA et Yahoo réels** :
+  18 semaines **7 998 à 8 099 o** (EOG, CRWD, NVO, RIO), AAPL avec le détail
+  **12 708 o**, CRWD sur 26 semaines **11 281 o** — tous sous les 20 000 o de C7.
+- **Rejoué contre le §5** : EOG semaine du 2026-10-26 sert **24,94 % et
+  16,79 %** (§5 : 24,9 % et 16,8 %) ; CRWD sert `split_in_window` jusqu'à la
+  semaine du 2026-06-29 (le 4:1 est du jeudi 2026-07-02, semaine mêlée), puis
+  21,3 %, 23,2 %, 22,0 % ; NVO et RIO (Tier 2) s'arrêtent au 2026-10-12.

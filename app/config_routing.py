@@ -102,6 +102,9 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # source publique ne publie les positions courtes déclarées sous Rule 4560 ;
     # les agrégateurs commerciaux ne font que republier ce même dépôt.
     "short_interest": ["finra"],
+    # Volumes hors bourse (R41-1) : FINRA OTC Transparency, source unique —
+    # c'est le régulateur qui collecte ces déclarations (règles 4552 et 6110).
+    "off_exchange": ["finra"],
     # Familles analystes du chantier analysts-yfinance (2026-09-16).
     #
     # `analyst_actions` : historique DATÉ des notes de courtiers. yfinance

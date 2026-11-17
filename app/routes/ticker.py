@@ -58,6 +58,7 @@ from app.services import (
     filing_alerts,
     listing_metadata,
     normalize,
+    off_exchange,
     peer_selection,
     quality,
     relative_value,
@@ -1352,6 +1353,110 @@ async def get_short_interest(
             },
         },
     )
+
+
+@router.get("/{symbol}/off-exchange")
+async def get_off_exchange(
+    request: Request,
+    symbol: str,
+    weeks: int = Query(
+        off_exchange.DEFAULT_WEEKS,
+        ge=1,
+        le=off_exchange.MAX_WEEKS,
+        description="Nombre de semaines publiées servies (18 par défaut)",
+    ),
+    detail: bool = Query(
+        False,
+        description="Ajoute le détail par participant de la dernière semaine servie",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Volume échangé hors bourse, déclaré à FINRA, semaine par semaine.
+
+    Deux totaux publiés par FINRA (programme OTC Transparency) : le volume
+    traité sur les **ATS** (plateformes alternatives) et celui traité **de gré
+    à gré hors ATS**, chacun en actions, transactions et montant, avec sa date
+    de publication et de dernière mise à jour (4,1 % des lignes sont révisées).
+    **Ni achat ni vente** : FINRA ne publie pas le sens des échanges.
+
+    `tier` dit le palier du titre et son délai de publication mesuré (17 j
+    après le vendredi en Tier 1, 31 j en Tier 2) : la dernière semaine servie
+    a donc trois à cinq semaines, par calendrier.
+
+    `share_of_consolidated` rapporte chaque total au volume consolidé
+    hebdomadaire de yfinance — deux sources, nommées dans `sources`. Il sort
+    `null` avec sa raison : `split_in_window` (FINRA ne rétro-ajuste pas un
+    fractionnement, Yahoo si), `consolidated_missing_for_week`,
+    `consolidated_unavailable`, `splits_unavailable`, `exceeds_consolidated`.
+
+    Aucune ligne sur la fenêtre → 200, `status: "no_rows"`, jamais un zéro :
+    FINRA répond 204 aussi bien sur un symbole qu'il ne connaît pas que sur un
+    titre sans déclaration. FINRA muet → 200, `source: "none"`.
+
+    Non-US → 404 `out_of_coverage`. Mesures : `docs/phase0/volumes-hors-bourse.md`.
+    """
+    _require_us_coverage(
+        symbol,
+        "Volumes hors bourse FINRA",
+        reason=(
+            f"tickers US sans séparateur uniquement. {symbol.upper()} porte une "
+            "classe d'actions ou un suffixe de place, non résolu par cette version."
+        ),
+    )
+    finra: FinraService | None = getattr(request.app.state, "finra", None)
+    _, _, yfsvc = services
+    today = date.today()
+
+    async def _finra() -> dict[str, Any] | None:
+        raw = await finra.get_off_exchange_rows(
+            symbol, weeks=weeks, detail=detail, today=today
+        )
+        if raw is None:
+            return None
+        history, splits = await asyncio.gather(
+            yfsvc.get_history(symbol.upper(), period="1y", interval="1wk"),
+            yfsvc.get_splits(symbol.upper()),
+            return_exceptions=True,
+        )
+        # Yahoo muet ne retire pas les volumes FINRA : seule la part tombe,
+        # nommée. Jamais un dénominateur ni un « aucun fractionnement » deviné.
+        if isinstance(history, BaseException):
+            logger.warning("off-exchange : volume consolidé indisponible sur %s : %s", symbol, history)
+            consolidated = None
+        else:
+            consolidated = off_exchange.weekly_volumes(history)
+        if isinstance(splits, BaseException):
+            logger.warning("off-exchange : fractionnements indisponibles sur %s : %s", symbol, splits)
+            split_list = None
+        else:
+            split_list = off_exchange.split_dates(splits)
+        return off_exchange.build_off_exchange(
+            raw["rows"],
+            weeks=weeks,
+            window=raw["window"],
+            consolidated=consolidated,
+            splits=split_list,
+            participant_rows=raw["participants"],
+            today=today,
+        )
+
+    sources: list[tuple[str, Callable[[], Awaitable[Any]]]] = []
+    if finra is not None:
+        sources.append(("finra", _finra))
+    return await _route_chain(
+        symbol,
+        "off_exchange",
+        sources,
+        empty={
+            "label": off_exchange.LABEL,
+            "status": None,
+            "tier": None,
+            "latest": None,
+            "series": [],
+            "participants": None,
+        },
+    )
+
 
 @router.get("/{symbol}/volatility")
 async def get_volatility(request: Request, symbol: str) -> dict[str, Any]:

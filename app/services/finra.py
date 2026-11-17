@@ -60,6 +60,7 @@ from app.config import (
     FINRA_RATE_LIMIT_PER_SEC,
     FINRA_TOKEN_URL,
 )
+from app.services import off_exchange as oe
 from app.services import short_interest as si
 from app.services.rate_limiter import RateLimiter
 
@@ -77,6 +78,7 @@ FINRA_LIMITER = RateLimiter(FINRA_RATE_LIMIT_PER_SEC)
 
 _DATASET_GROUP = "otcMarket"
 _DATASET_SHORT_INTEREST = "consolidatedShortInterest"
+_DATASET_WEEKLY_SUMMARY = "weeklySummary"
 
 # Plafond de service, lu dans les headers de réponse (`record-max-limit: 5000`,
 # `response-payload-max-size: 3mb`). Une série mono-ticker n'en approche pas :
@@ -100,6 +102,7 @@ class FinraService:
     # entrées écrites après le déploiement, et tout ticker déjà chaud continue
     # de servir l'ancienne réponse jusqu'à expiration du TTL.
     _SHORT_INTEREST_CACHE_VERSION = "v1"
+    _OFF_EXCHANGE_CACHE_VERSION = "v1"
 
     def __init__(
         self,
@@ -282,4 +285,102 @@ class FinraService:
             rows, symbol=symbol, finra_symbol=finra_symbol, today=reference
         )
         await self.cache.set(cache_key, result, CACHE_TTL["short_interest"])
+        return result
+
+    async def get_off_exchange_rows(
+        self,
+        symbol: str,
+        weeks: int = oe.DEFAULT_WEEKS,
+        detail: bool = False,
+        today: date | None = None,
+    ) -> dict[str, Any] | None:
+        """Lignes hebdomadaires ATS / hors ATS d'un titre. `None` si FINRA a échoué.
+
+        Seules les deux lignes TOTALES sont demandées (`domainFilters` sur
+        `summaryTypeCode`) — mesuré le 2026-11-17 à R41-1 : EOG sur 22
+        semaines rend 44 lignes, 22 Ko, 0,68 s, contre 797 Ko pour AAPL avec
+        les participants (R41-0, C7). Le détail par participant (`detail`) se
+        lit pour la seule dernière semaine servie : 59 lignes, 31 Ko sur AAPL.
+
+        La fenêtre lue part de `weeks + 6` semaines en arrière : FINRA publie
+        avec 17 à 31 jours de retard selon le palier, et on garde ensuite les
+        `weeks` dernières semaines publiées. Un 204 rend `rows: []` — FINRA
+        répond pareil sur un symbole inconnu et sur un titre sans ligne (C8).
+        """
+        reference = today or date.today()
+        cache_key = Cache.build_key(
+            "finra",
+            "off_exchange",
+            self._OFF_EXCHANGE_CACHE_VERSION,
+            symbol.upper(),
+            str(weeks),
+            "detail" if detail else "totals",
+            reference.isoformat(),
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        start = reference - timedelta(weeks=weeks + 6)
+        end = reference + timedelta(days=1)
+        symbol_filter = {
+            "fieldName": "issueSymbolIdentifier",
+            "fieldValue": symbol.upper(),
+            "compareType": "equal",
+        }
+        rows = await self._query(
+            _DATASET_WEEKLY_SUMMARY,
+            {
+                "limit": _MAX_RECORDS,
+                "compareFilters": [symbol_filter],
+                "domainFilters": [
+                    {"fieldName": "summaryTypeCode", "values": list(oe.TOTAL_CODES)}
+                ],
+                "dateRangeFilters": [
+                    {
+                        "fieldName": "weekStartDate",
+                        "startDate": start.isoformat(),
+                        "endDate": end.isoformat(),
+                    }
+                ],
+            },
+        )
+        if rows is None:
+            return None
+
+        participants: list[dict[str, Any]] | None = None
+        if detail:
+            participants = []
+            if rows:
+                last_week = max(r["weekStartDate"] for r in rows)
+                firm_rows = await self._query(
+                    _DATASET_WEEKLY_SUMMARY,
+                    {
+                        "limit": _MAX_RECORDS,
+                        "compareFilters": [
+                            symbol_filter,
+                            {
+                                "fieldName": "weekStartDate",
+                                "fieldValue": last_week,
+                                "compareType": "equal",
+                            },
+                        ],
+                        "domainFilters": [
+                            {
+                                "fieldName": "summaryTypeCode",
+                                "values": list(oe.PARTICIPANT_CODES),
+                            }
+                        ],
+                    },
+                )
+                if firm_rows is None:
+                    return None
+                participants = oe.slim_rows(firm_rows)
+
+        result = {
+            "rows": oe.slim_rows(rows),
+            "participants": participants,
+            "window": {"from": start.isoformat(), "to": reference.isoformat()},
+        }
+        await self.cache.set(cache_key, result, CACHE_TTL["off_exchange"])
         return result

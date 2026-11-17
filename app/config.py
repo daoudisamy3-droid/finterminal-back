@@ -537,6 +537,10 @@ CACHE_TTL: dict[str, int] = {
     # Coût du choix : une requête de 0,9 s par ticker consulté et par jour.
     # Bénéfice : le retard maximal au-delà d'une publication est d'un jour.
     "short_interest": 86400,
+    # Volumes hors bourse FINRA (R41-1) : 24 h et pas « jusqu'au lundi », parce
+    # que FINRA RÉVISE — 29 lignes totales sur 700 (4,1 %) mises à jour après
+    # leur publication (R41-0, C6). `updated_on` est servi.
+    "off_exchange": 86400,
     # Taux de référence ECB : une publication par jour ouvré TARGET, jamais
     # révisée une fois publiée. 24 h.
     "fx_reference": 86400,

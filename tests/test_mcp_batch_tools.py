@@ -114,7 +114,7 @@ def test_register_returns_exactly_the_registered_ticker_tools():
     returned = register_ticker(server)
     registered = {t.name for t in run(server.list_tools())}
     assert set(returned) == registered
-    assert len(returned) == 43  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), hors lot : aucun pire cas mesuré sur dix titres, puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
+    assert len(returned) == 44  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), hors lot : aucun pire cas mesuré sur dix titres, puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
 
 
 # --- Les refus, avant tout appel -------------------------------------------

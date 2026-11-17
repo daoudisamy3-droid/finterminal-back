@@ -1085,6 +1085,45 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
             f"/api/v1/ticker/{symbol}/short-interest", {"years": years}
         )
 
+    @server.tool()
+    async def ticker_off_exchange_volume(
+        symbol: str, weeks: int = 18, detail: bool = False
+    ) -> dict[str, Any]:
+        """Volume échangé hors bourse, déclaré à FINRA, par semaine.
+
+        Deux totaux PUBLIÉS par FINRA (OTC Transparency), jamais recalculés :
+        `ats` (plateformes alternatives) et `otc` (gré à gré hors ATS), en
+        actions, transactions et montant en dollars, avec `published_on` et
+        `updated_on` (4,1 % des lignes révisées après publication). NI ACHAT
+        NI VENTE : FINRA ne publie pas le sens des échanges, et aucun verdict
+        n'est rendu.
+
+        LA DONNÉE A TROIS À CINQ SEMAINES, par calendrier : `tier` donne le
+        palier et son délai mesuré, 17 j après le vendredi en Tier 1, 31 j en
+        Tier 2. `latest.age_days` le chiffre.
+
+        `share_of_consolidated` divise chaque total par le volume consolidé
+        hebdomadaire de yfinance (deux sources, `sources`). `null` avec
+        `share_unavailable_reason` : `split_in_window` — FINRA ne rétro-ajuste
+        pas un fractionnement, Yahoo si (CRWD : 5 % avant son 4:1, 22 %
+        après) —, `consolidated_missing_for_week`, `consolidated_unavailable`,
+        `splits_unavailable`, `exceeds_consolidated`. Médiane mesurée sur 14
+        titres : ~22 % sur ATS, ~18 % hors ATS.
+
+        `weeks` : semaines publiées servies, 18 par défaut, 26 au plus.
+        `detail` : ajoute `participants`, les plateformes et courtiers de la
+        dernière semaine servie (« De Minimis Firms » regroupe les petits).
+
+        `status: "no_rows"` = aucune ligne publiée sur la fenêtre, jamais un
+        zéro ; FINRA rend la même réponse vide sur un symbole qu'il ne connaît
+        pas. US sans séparateur uniquement -> 404 `out_of_coverage`. FINRA
+        muet -> 200, `source: "none"`.
+        """
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/off-exchange",
+            {"weeks": weeks, "detail": detail},
+        )
+
     # --- Contexte -----------------------------------------------------------
 
     @server.tool()

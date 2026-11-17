@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 15:25 UTC — pilote local (Sonnet) : R41-2 clos côté back
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 15:17 (le premier push a été refusé : la branche `verrou-agent` existait, il faut son parent) ; `#339` attend toujours l'adresse que Daoudi doit désigner (pas de relance) ; aucune PR back ouverte.
+- **Trouvé** : `front#100` (R41-2) fusionnée à 15:13 UTC, quatre minutes avant ce réveil ; il ne restait que la mise à jour de la file, qui se fait en PR back après la fusion front.
+- **Fait** : R41-2 passe `LIVRÉ` (`front#100`) dans la file et l'état ; le lot R41 est clos. Rien codé.
+- **Suivant** : R42 (première ligne `PRÊT`, back) ; R35-0, R36-2, R38-2, R39-2 et R40 dès l'adresse de `#339`.
+
 ## 2026-11-17 14:45 UTC — pilote local (Opus) : R41-1, volumes échangés hors bourse — route et outil MCP
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:35 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

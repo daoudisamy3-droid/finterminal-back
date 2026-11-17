@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 01:05 UTC — pilote local (Opus) : R24-1b, la route et l'outil GDPNow
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:37 ; ticket `#313` sans réponse ; `#314` fusionnée à 00:36 (elle portait `#312`, fermée sans fusion) ; aucune PR back ouverte.
+- **Choix** : dernière livrée = R24-1a (back), mais aucune ligne `F…` n'est `PRÊT` → première ligne back, R24-1b (Opus).
+- **Livré** : `#315` — `GET /api/v1/macro/us/gdpnow` et `macro_us_gdpnow` (**98 outils**). Valeur FRED datée par `last_updated` (méthode `get_series_info`), classe de position et son erreur ; palmarès, évolution, précision lus dans le classeur de l'Atlanta Fed (`curl_cffi`, verrou, résumé caché 6 h, panne jamais cachée).
+- **Vérifié** : le client a relu le **vrai classeur** (3,8 s à froid) — 6 estimations (3,481 le 9/11), 61 lignes de palmarès, 0,611 hors 2020, 1,311 / 0,921 / 0,707, identiques à la Phase 0 ; 13 198 o. `last_updated` de FRED n'est pas lu au poste (pas de clé) : le payload servi le dira.
+- **Écart à la file** : résumé caché 6 h, pas 24 h — à 24 h l'évolution manquerait la dernière estimation jusqu'au lendemain.
+- **Suivant** : vérifier `macro_us_gdpnow` au MCP après déploiement (`workbook` `unavailable` = `atlantafed.org` refusé depuis Railway → dette), puis R24-2 (front).
+
 ## 2026-11-17 00:30 UTC — pilote local (Opus) : R24-1a, l'erreur de GDPNow selon la position dans le trimestre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:16 ; ticket `#313` sans réponse ; `#312` en CI ; `#308` et `#310` **fermées en doublon** : `main` (`#311`) a l'arbre exact de leur dernier commit (`f4aed7a`, diff vide).

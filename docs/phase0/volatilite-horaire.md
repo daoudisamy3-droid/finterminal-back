@@ -86,4 +86,79 @@ selon ce qui est tombé.
 
 ## 5. Résultats
 
-*À remplir après la lecture, par `python -m scripts.measure_volatilite_horaire`.*
+Lu le **2026-11-17 entre 17:25 et 17:30 UTC** (New York en séance, les autres
+places fermées), dix appels au MCP, tous `200`, `source: yfinance`, de 98 213
+(6525.T) à 184 531 octets (AIXA.DE). Réponses enregistrées par le client puis
+réduites dans `volatilite-horaire-brut.json` ; mesure rejouable hors réseau :
+`python -m scripts.measure_volatilite_horaire` → `volatilite-horaire.json`.
+
+### 5.1 Les critères
+
+| Critère | Seuil | Mesuré | Verdict |
+|---|---|---|---|
+| C1 profondeur | ≥ 60 séances, ≥ 5 cases, 8/10 | **10/10** : 101 à 110 séances, 7 à 9 cases, aucune case écartée | tenu |
+| C2 stabilité (A) | Spearman ≥ 0,6, 8/10 | **10/10**, de 0,679 (MPWR, NVO) à 0,964 (BHP.AX, CRWD), médiane **0,845** | tenu |
+| C3 non plat | Kruskal-Wallis p < 0,01, 8/10 | **10/10**, p de 6,3·10⁻⁹ (BHP.AX) à 1,1·10⁻²⁸ (CRWD) | tenu |
+| C4 direction | Spearman signé ≥ 0,6, 8/10 | **1/10** (AAPL 0,75), médiane **0,018**, cinq négatifs jusqu'à −0,75 | la direction ne tient pas : la feuille a raison |
+| C5 taille | ≤ 2 048 o | **562 o** au plus (RIO.L, AIXA.DE, neuf cases) | tenu |
+| C6 statistique | médiane des Spearman | A **0,845** contre B **0,742** | **A**, moyenne de \|r\| |
+
+**Décision (règle du §3) : C1, C2, C3 et C5 tenus — R48-1 code le profil.**
+Statistique servie : la moyenne de `|r|` par case. Aucune moyenne signée
+n'est servie (C4), et le texte servi ne parle que d'amplitude.
+
+### 5.2 Les profils (statistique A, en % par barre)
+
+| Cotation | case la plus agitée | rapport à la médiane | Spearman A | B | signé |
+|---|---|---|---|---|---|
+| MPWR | 09:30 (1,72) | 2,84 | 0,679 | 0,643 | −0,571 |
+| AAPL | 09:30 (0,85) | 3,24 | 0,821 | 0,821 | 0,750 |
+| RIO.L | 08:00 (1,44) | 4,48 | 0,917 | 0,733 | −0,517 |
+| BHP.AX | 10:00 (0,50) | 1,93 | 0,964 | 0,750 | −0,036 |
+| 6525.T | 09:00 (2,24) | 2,37 | 0,821 | 0,643 | 0,071 |
+| AIXA.DE | 09:00 (1,28) | 1,99 | 0,833 | 0,783 | 0,383 |
+| EOG | 09:30 (0,82) | 3,07 | 0,857 | 0,821 | 0,071 |
+| CRWD | 09:30 (2,20) | 4,28 | 0,964 | 0,893 | −0,750 |
+| NVO | 09:30 (0,78) | 2,56 | 0,679 | 0,536 | −0,536 |
+| TMDX | 09:30 (2,03) | 3,09 | 0,893 | 0,643 | 0,214 |
+
+**La case d'ouverture est la plus agitée sur les dix**, et la plus agitée de
+la première moitié est dans les deux plus agitées de la seconde sur 10/10. Le
+profil n'est pas qu'une ouverture : AIXA.DE remonte à 15:00 et 16:00 (0,98 et
+0,97, l'ouverture de New York à 15:30 heure de Francfort), RIO.L à 14:00 (0,44,
+même cause), 6525.T à 12:00 (1,08, la reprise après la pause de midi de Tokyo).
+C'est ce que décrit Andersen & Bollerslev (1997) : une forme en U, déformée par
+les ouvertures des autres places.
+
+### 5.3 Relevés hors critère (§4)
+
+- **Case tronquée de fin de séance** : New York 15:30 (30 minutes), Londres
+  16:00, Francfort 17:00 (30 minutes chacune) ne sont pas plus basses que le
+  milieu de séance (EOG 0,24 contre 0,27 à 13:30 ; AIXA.DE 0,55 contre 0,57 à
+  12:00). Une demi-heure de clôture pèse une heure de milieu de séance : à
+  **nommer** (`duration` de la case), jamais à renormaliser — la durée de la
+  case se lit sur le calendrier de la place, pas sur la ligne servie.
+- **Saut de nuit** : médiane du rapport saut de nuit / |r| de la première case
+  de **0,42** (TMDX) à **2,54** (BHP.AX), au-dessus de 1 sur 7 cotations sur 10.
+  Le mettre dans la première case la doublerait souvent : il reste à part.
+- **Heure locale contre UTC** : 7 cases locales contre **8 en UTC** à New
+  York, Sydney ; 9 contre **10** à Londres et Francfort ; 7 contre 7 à Tokyo
+  (pas de changement d'heure). Ranger en UTC créerait une case fantôme à chaque
+  changement d'heure : **la case se lit en heure locale**, sur le décalage servi.
+- **Barre en cours** : 1 barre écartée sur chacune des six cotations de New
+  York (en séance à la lecture), 0 ailleurs.
+- **Bord de fenêtre, non prévu au protocole** : la fenêtre de 5 mois s'ouvre
+  en cours de séance à New York (première barre 2026-06-17 11:30) et à Sydney
+  (2026-06-17 15:00) ; cette première barre est comptée dans sa case comme une
+  ouverture (`ln(close / open)`), 1 observation sur ~107. R48-1 doit écarter la première
+  séance quand elle ne commence pas à l'ouverture de la place.
+
+### 5.4 Ce que R48-1 doit porter
+
+Un bloc par cotation : la fenêtre (première et dernière séance, nombre de
+séances), par case l'heure locale de début, `n` et la moyenne de `|r|` ; le
+saut de nuit servi à part ; la case tronquée nommée ; la barre en cours et la
+première séance incomplète écartées et comptées ; une case sous 40
+observations retirée et nommée ; aucune moyenne signée, aucun mot « meilleure
+heure pour acheter ». Calcul sur la série `1hour` déjà servie (5 mois), aucune
+source neuve, aucune table.

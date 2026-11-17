@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 17:45 UTC — pilote local (Opus) : R48-0, profil de volatilité horaire — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:20 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R46-2 (front), aucune ligne `F…` `PRÊT` → R48, première ligne back `PRÊT`, découpée R48-0 / R48-1 / R48-2.
+- **Mesuré** (`#PRNUM`, protocole poussé avant, `f8b337f`, aucune lecture avant) : `ticker_ohlcv` `1hour` `5mo` sur 10 cotations, 5 places. C1, C2 (Spearman entre moitiés médian 0,845, 10/10), C3 (10/10), C5 (562 o) tenus ; moyenne de |r| retenue. **La direction ne tient pas** (0,018).
+- **Trouvé** : la case UTC crée une case fantôme au changement d'heure (8 contre 7) ; la fenêtre de 5 mois s'ouvre en pleine séance à New York et Sydney.
+- **Suivant** : R48-1 (le bloc servi) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de `#339`.
+
 ## 2026-11-17 17:15 UTC — pilote local (Opus) : R46-1 vérifié, R46-2 clos côté back
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:05 ; `#339` attend toujours l'adresse que Daoudi doit désigner (pas de relance) ; aucune PR ouverte, back ou front.

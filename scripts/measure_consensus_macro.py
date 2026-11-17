@@ -17,7 +17,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -33,7 +33,7 @@ COOKIE_URL = "https://fc.yahoo.com"
 CRUMB_URL = "https://query1.finance.yahoo.com/v1/test/getcrumb"
 WINDOWS = {"past": ("2026-11-02", "2026-11-16"), "future": ("2026-11-17", "2026-12-17")}
 FIELDS = (
-    "econ_release", "country_code", "startDateTime", "period",
+    "econ_release", "country_code", "startdatetime", "period",
     "after_release_actual", "consensus_estimate", "prior_release_actual",
     "originally_reported_actual",
 )
@@ -66,7 +66,7 @@ VALUES = ("after_release_actual", "consensus_estimate", "prior_release_actual")
 
 
 def ny_date(value: Any) -> str | None:
-    """Date de `startDateTime` à l'heure de New York ; `None` si illisible.
+    """Date de `startdatetime` à l'heure de New York ; `None` si illisible.
 
     Yahoo n'écrit pas la forme : millisecondes depuis l'époque, ou chaîne ISO.
     Une forme inconnue reste `None`, elle n'est jamais devinée."""
@@ -118,7 +118,7 @@ def measure(frozen: dict[str, Any], fred: dict[str, Any]) -> dict[str, Any]:
     us_by_date: dict[str, list[dict[str, Any]]] = {}
     for r in every:
         if r.get("country_code") == "US":
-            day = ny_date(r.get("startDateTime"))
+            day = ny_date(r.get("startdatetime"))
             if day:
                 us_by_date.setdefault(day, []).append(r)
     matched: list[dict[str, Any]] = []
@@ -174,19 +174,30 @@ def measure(frozen: dict[str, Any], fred: dict[str, Any]) -> dict[str, Any]:
 
 
 def body_for(start: str, end: str, offset: int) -> dict[str, Any]:
+    # Mesuré au premier `--fetch`, le 2026-11-17 à 21:35 UTC (§5.0) :
+    # `startDateTime` sort en 400 « sort field is not a field », seul
+    # `startdatetime` est admis. Et une date nue vaut MINUIT À NEW YORK :
+    # `lte 2026-11-16` arrête la fenêtre au début du 16 (260 lignes contre 299
+    # avec `lt 2026-11-17`). La fin des fenêtres du §1 est un jour inclus, donc
+    # `lt` le lendemain.
+    after_end = (date.fromisoformat(end) + timedelta(days=1)).isoformat()
     return {
-        "sortType": "ASC", "sortField": "startDateTime", "entityIdType": "economic_event",
+        "sortType": "ASC", "sortField": "startdatetime", "entityIdType": "economic_event",
         "includeFields": list(FIELDS), "size": PAGE, "offset": offset,
         "query": {"operator": "and", "operands": [
-            {"operator": "gte", "operands": ["startDateTime", start]},
-            {"operator": "lte", "operands": ["startDateTime", end]},
+            {"operator": "gte", "operands": ["startdatetime", start]},
+            {"operator": "lt", "operands": ["startdatetime", after_end]},
         ]},
     }
 
 
-def document(payload: dict[str, Any]) -> dict[str, Any] | None:
+def result_of(payload: dict[str, Any]) -> dict[str, Any] | None:
+    # Le total déclaré est porté par le résultat, à côté de `documents`, et non
+    # par le document (mesuré le 2026-11-17 : `total` 260, document sans total).
     try:
-        return payload["finance"]["result"][0]["documents"][0]
+        result = payload["finance"]["result"][0]
+        result["documents"][0]
+        return result
     except (KeyError, IndexError, TypeError):
         return None
 
@@ -217,14 +228,15 @@ def fetch() -> tuple[int, dict[str, Any] | None]:
             if resp.status_code != 200:
                 sys.stdout.write(f"Yahoo en {resp.status_code} : rien n'est ecrit\n")
                 return 3, None
-            doc = document(resp.json())
-            if doc is None:
+            result = result_of(resp.json())
+            if result is None:
                 sys.stdout.write("reponse Yahoo sans document : rien n'est ecrit\n")
                 return 3, None
+            doc = result["documents"][0]
             columns = columns or doc.get("columns") or []
             page = doc.get("rows") or []
             rows.extend(page)
-            total = doc.get("total", total)
+            total = result.get("total", total)
             if not page or len(page) < PAGE or (total is not None and len(rows) >= total):
                 break
         out[name] = {"start": start, "end": end, "columns": columns, "rows": rows, "total": total, "pages": n + 1}

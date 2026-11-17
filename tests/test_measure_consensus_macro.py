@@ -110,8 +110,19 @@ def test_request_body_bounds_the_window():
     b = m.body_for("2026-11-02", "2026-11-16", 200)
     assert b["entityIdType"] == "economic_event"
     assert b["offset"] == 200 and b["size"] == m.PAGE
-    assert b["query"]["operands"][0]["operands"] == ["startDateTime", "2026-11-02"]
+    # Yahoo n'admet que `startdatetime` (400 sur `startDateTime`), et une date
+    # nue y vaut minuit à New York : le dernier jour s'inclut par `lt` le lendemain.
+    assert b["sortField"] == "startdatetime"
+    assert b["query"]["operands"][0] == {"operator": "gte", "operands": ["startdatetime", "2026-11-02"]}
+    assert b["query"]["operands"][1] == {"operator": "lt", "operands": ["startdatetime", "2026-11-17"]}
     assert b["includeFields"] == list(m.FIELDS)
+
+
+def test_declared_total_is_read_beside_the_document():
+    payload = {"finance": {"result": [{"total": 260, "documents": [{"columns": [], "rows": []}]}]}}
+    assert m.result_of(payload)["total"] == 260
+    assert m.result_of({"finance": {"result": [{"total": 1, "documents": []}]}}) is None
+    assert m.result_of({"finance": {"result": None}}) is None
 
 
 def test_no_frozen_file_exits_3(tmp_path, monkeypatch):

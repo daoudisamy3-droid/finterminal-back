@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 21:50 UTC — pilote local (Opus) : R26-0, calendrier macro de Yahoo — la mesure, faite depuis le poste
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:25 ; `#339` attend toujours l'adresse (pas de relance) ; `#366` (R56) verte ; `front#103` fusionnée à 21:16.
+- **Fait d'abord** : R55-2 noté `LIVRÉ` `front#103` dans `#366`, payload revérifié au MCP (467 271 M$, identité à 0 M$).
+- **Choix** : dernière livrée = R55-2 (front) → une ligne back. R26-0 n'attendait qu'une lecture « sur le poste » : c'est ce poste-ci, donc levée avant R57.
+- **Trouvé** : la sonde sortait en 400 — Yahoo n'admet que `startdatetime` en minuscules ; une date nue vaut minuit à New York (le dernier jour sautait) ; le total est au niveau du résultat. Requête corrigée et épinglée, critères intacts.
+- **Mesuré** : C3 tombe (8 publications FRED sur 19 ; horizon US de Yahoo au 8 décembre, 8 sur 12 dedans), C5 tombe (réel 87,3 %, des répétitions sans réel), aucun consensus servi, valeurs en texte. R26 close sans code, R26-1 et R26-2 `BLOQUÉ` sur mesure.
+- **Suivant** : R56-2 (front, mouvements du jour), puis R57 (splits, même point d'accès Yahoo) ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-17 21:16 UTC — pilote local (Opus) : R56, mouvements du jour — constat, rien à coder
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:13 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#103` (R55-2) ouverte, CI verte, à fusionner par le pilote.

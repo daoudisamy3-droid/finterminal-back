@@ -85,6 +85,9 @@ US_ONLY_TOOLS = {
     # Les lettres de commentaires (R39-1) lisent le même index `submissions` :
     # même gate, définitive pour la même raison.
     "ticker_comment_letters",
+    # Les volumes hors bourse (R41-1) passent la gate de `/short-interest` :
+    # FINRA, symbole US sans séparateur.
+    "ticker_off_exchange_volume",
 }
 
 # Les seules à passer un `narrow_with` : elles concentrent 89 % des octets
@@ -141,7 +144,7 @@ def test_exactly_thirty_one_ticker_tools_are_registered(tools: dict):
     Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
     `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 43  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
+    assert len(tools) == 44  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
     for name in (
         "ticker_filing_alerts",
         "ticker_estimate_revisions",
@@ -195,9 +198,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 103  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
+    assert len(names) == 104  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 43  # + `ticker_equity_valuation` (R36-1, lecture), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
+    assert len([n for n in names if n.startswith("ticker_")]) == 44  # + `ticker_equity_valuation` (R36-1, lecture), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
 
 
 # --- Les schémas d'entrée ----------------------------------------------------
@@ -231,6 +234,8 @@ def test_only_the_full_text_search_takes_a_second_required_argument(tools: dict)
         ("ticker_fundamentals", "period", "annual"),
         ("ticker_insiders", "window_days", 180),
         ("ticker_short_interest", "years", 2),
+        ("ticker_off_exchange_volume", "weeks", 18),
+        ("ticker_off_exchange_volume", "detail", False),
         ("ticker_news", "limit", 20),
         ("ticker_estimate_revisions", "days", 30),
         ("ticker_analyst_actions", "months", 24),

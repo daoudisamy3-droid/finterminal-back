@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 14:45 UTC — pilote local (Opus) : R41-1, volumes échangés hors bourse — route et outil MCP
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:35 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R41-0 (back), aucune ligne `F…` `PRÊT` → R41-1, première ligne back `PRÊT`.
+- **Fait** (`#352`) : `GET /ticker/{symbol}/off-exchange` et `ticker_off_exchange_volume` (104 outils, quatorze assertions dans onze fichiers). Totaux FINRA publiés, part du consolidé yfinance `null` nommé avant un fractionnement, palier et délai servis, `no_rows` jamais zéro, détail par participant de la dernière semaine sous `detail`.
+- **Mesuré** : le filtre `domainFilters` sur `summaryTypeCode` existe (EOG 44 lignes au lieu de 303) ; rejoué réel, EOG 24,94 / 16,79 % (Phase 0 : 24,9 / 16,8), 7 998 à 12 708 o servis. Phase 0 §6.
+- **Environnement** : la plomberie du verrou passe par `printf … | git mktree` ; écrire un fichier hors du dépôt puis `git mktree <` est refusé (lecture hors des dossiers autorisés).
+- **À vérifier après déploiement** : `ticker_off_exchange_volume("EOG")` → `T1`, semaine du 2026-10-26 à 0,2494 / 0,1679.
+- **Suivant** : R41-2 (front) dès la fusion ; R35-0, R36-2, R38-2, R39-2 et R40 dès l'adresse de `#339`.
+
 ## 2026-11-17 14:30 UTC — pilote local (Opus) : R41-0, volumes échangés hors bourse — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:17 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

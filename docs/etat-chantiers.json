@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 14:30 UTC",
-      "reveil_precedent": "2026-11-17 14:30 UTC (pilote local, Opus) — R41-0 : volumes échangés hors bourse, Phase 0 (#351) ; R40 bloqué sur #339",
-      "reveil_prochain": "prochain réveil : R41-1 (route et outil des volumes hors bourse) ; R35-0, R36-2, R38-2, R39-2 et R40 dès que Daoudi donne l'adresse à déclarer (#339)",
+      "mis_a_jour": "2026-11-17 14:45 UTC",
+      "reveil_precedent": "2026-11-17 14:45 UTC (pilote local, Opus) — R41-1 : volumes échangés hors bourse, route et outil MCP (#352)",
+      "reveil_prochain": "prochain réveil : R41-2 (l'affichage dans Smart Money, front) dès la fusion de #352 ; R35-0, R36-2, R38-2, R39-2 et R40 dès que Daoudi donne l'adresse à déclarer (#339)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 122 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 123 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 196 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -189,8 +189,8 @@
     { "ref": "R39-2", "type": "lot", "titre": "Lettres de commentaires de la SEC — l'affichage dans Qualité", "etat": "BLOQUÉ", "pr": "—", "note": "Même cause que R36-2 et R38-2 : fixture par la vraie route, qui lit la SEC, attend l'adresse de #339. Un bloc vide est le cas courant : « rien dans la fenêtre depuis <date> », jamais « rien à signaler »." },
     { "ref": "R40", "type": "lot", "titre": "Défauts de livraison (fails-to-deliver)", "etat": "BLOQUÉ", "pr": "—", "note": "Même cause que #339 : www.sec.gov rend 403 au poste sans contact déclaré, sur la page et sur le fichier des défauts de livraison (mesuré le 2026-11-17 à 14:20 UTC). Débloquer : l'adresse de #339, puis Phase 0 sur les fichiers bimensuels." },
     { "ref": "R41-0", "type": "lot", "titre": "Volumes échangés hors bourse — Phase 0", "etat": "LIVRÉ", "pr": "#351", "note": "FINRA weeklySummary sans clé, 14 cotations US. C1, C3 (350/350), C4 (322/322), C5 (17 j Tier 1, 31 j Tier 2) passent ; C2 tombe tel qu'écrit (7/14, les sept Tier 2), 14/14 rapporté au palier, écart écrit ; C7 tombe : 18 semaines par défaut. FINRA n'ajuste pas les fractionnements (CRWD). ~40 % du volume hors des bourses." },
-    { "ref": "R41-1", "type": "lot", "titre": "Volumes échangés hors bourse — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "GET /ticker/{symbol}/off-exchange et ticker_off_exchange_volume sur FinraService : volumes ATS et hors ATS par semaine, publication, mise à jour, palier ; part du consolidé null nommé avant un fractionnement ; 204 = no_rows ; cache ≤ 24 h ; 18 semaines par défaut. Jamais « achat », « vente » ni « smart money »." },
-    { "ref": "R41-2", "type": "lot", "titre": "Volumes échangés hors bourse — l'affichage dans Smart Money", "etat": "BLOQUÉ", "pr": "—", "note": "Après R41-1. Front, pilote local : fixture par la vraie route ; dernière semaine lue avec son palier, jamais comme une panne." },
+    { "ref": "R41-1", "type": "lot", "titre": "Volumes échangés hors bourse — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#352", "note": "GET /ticker/{symbol}/off-exchange et ticker_off_exchange_volume (104 outils) : totaux ATS et hors ATS publiés par semaine, publication, mise à jour, palier et délai ; part du consolidé yfinance null nommé avant un fractionnement (CRWD jusqu'au 29/06) ; 204 = no_rows ; cache 24 h ; 18 semaines par défaut ; détail par participant de la dernière semaine sous detail=true. Rejoué réel : EOG 24,94 % / 16,79 %, 7 998 à 12 708 o servis. Payload MCP à vérifier après déploiement." },
+    { "ref": "R41-2", "type": "lot", "titre": "Volumes échangés hors bourse — l'affichage dans Smart Money", "etat": "PRÊT", "pr": "—", "note": "Dès la fusion de #352. Front, pilote local : fixture par la vraie route (FINRA et Yahoo répondent au poste) ; dernière semaine lue avec son palier, jamais comme une panne." },
     { "ref": "R42", "type": "lot", "titre": "Politique de trading des initiés, attributions proches d’une info privilégiée, TSR des pairs, courses aux procurations", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Gouvernance. Source : edgartools DEF 14A." },
     { "ref": "R43", "type": "lot", "titre": "Résultats de vote en assemblée (8-K 5.07)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Gouvernance. Source : SEC." },
     { "ref": "R44", "type": "lot", "titre": "Estimations forward pluriannuelles (fourchette, nombre d’analystes)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Analystes. Source : Seeking Alpha." },
@@ -237,6 +237,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 14:45 UTC", "etape": "Pilote local (Opus) : R41-1, volumes échangés hors bourse — route et outil MCP", "resultat": "FinTerminal sert, semaine par semaine, la part des échanges d'une action faite hors des bourses, avec ses deux sources et le délai de publication de FINRA. EOG : 24,9 % sur plateformes privées, 16,8 % chez les courtiers. Les semaines d'avant un fractionnement ne donnent pas de part, nommé. PR #352.", "suite": "R41-2 (front) dès la fusion ; R35-0, R36-2, R38-2, R39-2 et R40 dès l'adresse de #339." },
     { "date": "2026-11-17 14:30 UTC", "etape": "Pilote local (Opus) : R41-0, volumes échangés hors bourse — Phase 0", "resultat": "FINRA sert sans clé, chaque semaine, la part des échanges faite hors des bourses pour les 14 titres US du panel (~40 % en médiane). Publication 17 j après la semaine (Tier 1) ou 31 j (Tier 2). FINRA n'ajuste pas les fractionnements. R40 bloqué sur la SEC (#339). PR #351.", "suite": "R41-1 ; R35-0, R36-2, R38-2, R39-2 et R40 dès l'adresse de #339." },
     { "date": "2026-11-17 15:10 UTC", "etape": "Pilote local (Opus) : R39-1, lettres de commentaires de la SEC — le bloc servi", "resultat": "Route /comment-letters et outil ticker_comment_letters (103) : une ligne par lettre de la SEC ou courrier de l'émetteur, datée, sans regroupement, avec la fenêtre lue. Rejoué sur les huit index figés de la Phase 0, identique au §5. RIO 9 Ko. PR #350.", "suite": "R40 ; R35-0, R36-2, R38-2 et R39-2 dès l'adresse de #339." },
     { "date": "2026-11-17 13:50 UTC", "etape": "Pilote local (Opus) : R39-0, lettres de commentaires de la SEC — Phase 0", "resultat": "Protocole poussé avant la lecture, 8 index au MCP, 98 lignes. L'index suffit à dater et le bloc est léger (3,7 Ko au plus), mais les échanges ne se regroupent pas proprement en fils (11 sur 19) : un courrier de l'émetteur n'est pas toujours une réponse à une critique. R39-1 servira les lignes seules, datées. R38-1 vérifié au MCP (EOG v2, g_PB -0,063). PR #349.", "suite": "R39-1 (le bloc servi) ; R35-0, R36-2 et R38-2 dès l'adresse de #339." },

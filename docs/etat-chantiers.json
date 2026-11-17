@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 18:55 UTC",
-      "reveil_precedent": "2026-11-17 18:55 UTC (pilote local, Opus) — R51-0, Phase 0 de l'attribution Brinson : ISDW ne se recompose pas secteur par secteur (erreur de suivi 6,8 et 7,9 % pour 3 %), aucun effet servi, R51 bloqué sur la source",
-      "reveil_prochain": "prochain réveil : une ligne F… ou front PRÊT (alternance), sinon R52 ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339",
+      "mis_a_jour": "2026-11-17 19:15 UTC",
+      "reveil_precedent": "2026-11-17 19:15 UTC (pilote local, Opus) — R55-0, Phase 0 des positions des primary dealers : NY Fed lisible à la requête (123 semaines, < 0,1 s), le total « hors TIPS » contient les TIPS ; R52 bloqué sur la SEC (#339)",
+      "reveil_prochain": "prochain réveil : une ligne F… PRÊT (alternance), sinon R55-1 ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45, R52 dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 133 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 202 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 134 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 204 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -207,10 +207,12 @@
     { "ref": "R50", "type": "lot", "titre": "Projection Monte Carlo des versements DCA", "etat": "BLOQUÉ", "pr": "—", "note": "Portefeuille › Portefeuille. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R51-0", "type": "lot", "titre": "Attribution de performance (Brinson) — Phase 0 : recomposer ISDW secteur par secteur", "etat": "LIVRÉ", "pr": "#363", "note": "ISDW ne publie aucun rendement par secteur : ISDW recomposé (poids figés × substituts) contre ISDW réel sur 104 semaines. Aucune famille ne tient : erreur de suivi 6,78 % (MSCI World secteur) et 7,93 % (S&P 500 secteur) pour un seuil de 3 % ; résidu sur un an +3,38 et −4,11 pt pour 2 pt. Robuste sans les cinq pires semaines (4,82 % et 6,18 %). Aucun effet de Brinson servi" },
     { "ref": "R51", "type": "lot", "titre": "Attribution de performance (Brinson)", "etat": "BLOQUÉ", "pr": "—", "note": "P3 · Portefeuille › Benchmark. Non servable sur mesure (R51-0) : rendements sectoriels empruntés, bruit de 4 à 8 % l'an. Rouvrir seulement si une source joignable publie les rendements par secteur de l'indice MSCI World Islamic lui-même, puis rejouer R51-0 avec elle" },
-    { "ref": "R52", "type": "lot", "titre": "Frais et performances des ETF halal US", "etat": "PRÊT", "pr": "—", "note": "P3 · Portefeuille › Benchmark. Source : SEC N-CSR, 497K." },
+    { "ref": "R52", "type": "lot", "titre": "Frais et performances des ETF halal US", "etat": "BLOQUÉ", "pr": "—", "note": "P3 · Portefeuille › Benchmark. Source : SEC N-CSR, 497K. Même cause que #339 : le texte des rapports est sur www.sec.gov, qui refuse le poste sans contact déclaré ; se reprend dès l'adresse" },
     { "ref": "R53", "type": "lot", "titre": "État des séances par région", "etat": "BLOQUÉ", "pr": "—", "note": "Marchés › Indices · Forex · Matières. même travail que F11 (route « séances des places ») : se clôt avec F11." },
     { "ref": "R54", "type": "lot", "titre": "Performance et valorisation par secteur et industrie", "etat": "BLOQUÉ", "pr": "—", "note": "Marchés › Secteurs. même travail que F12 (performances sectorielles) : se clôt avec F12." },
-    { "ref": "R55", "type": "lot", "titre": "Positions des primary dealers", "etat": "PRÊT", "pr": "—", "note": "P3 · Marchés › Positionnement. Source : NY Fed." },
+    { "ref": "R55-0", "type": "lot", "titre": "Positions des primary dealers — Phase 0", "etat": "LIVRÉ", "pr": "#PR", "note": "API NY Fed sans clé, 19 séries nettes, rupture de 2024 : 123 semaines, latence < 0,1 s, 0 valeur manquante, 4,7 Ko par bloc, 13 jours d'âge. Le total « hors TIPS » contient en fait les TIPS (123/123 à 0 M$) : servi sous le libellé mesuré. Décision écrite d'avance : route à la requête" },
+    { "ref": "R55-1", "type": "lot", "titre": "Positions des primary dealers — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "Client NY Fed caché, route /macro/primary-dealers/positions, outil en lecture ; net, variation d'une semaine, percentile sur 123 semaines ; total « y compris TIPS », identité revérifiée sur la semaine servie" },
+    { "ref": "R55-2", "type": "lot", "titre": "Positions des primary dealers — l'affichage dans Marchés › Positionnement", "etat": "BLOQUÉ", "pr": "—", "note": "Après R55-1. Fixture produite par la vraie route ; des mesures, jamais un signal" },
     { "ref": "R56", "type": "lot", "titre": "Hausses, baisses, plus actifs, plus shortés", "etat": "PRÊT", "pr": "—", "note": "P3 · Marchés › Mouvements du jour. Source : Yahoo écrans prédéfinis." },
     { "ref": "R57", "type": "lot", "titre": "Splits à venir, monde", "etat": "PRÊT", "pr": "—", "note": "P3 · Marchés › IPO & splits. Source : Yahoo visualization." },
     { "ref": "R58", "type": "lot", "titre": "Prime de terme", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Courbe & taux réels. Source : FRED THREEFYTP10." },
@@ -243,6 +245,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 19:15 UTC", "etape": "Pilote local (Opus) : R55-0, positions des primary dealers — Phase 0", "resultat": "La Fed de New York publie chaque semaine ce que les grandes banques qui placent la dette américaine ont en stock, par type de titre et par durée. Lisible sans clé, en moins d'un dixième de seconde, sur 123 semaines. Piège trouvé : le total qu'elle dit « hors obligations indexées sur l'inflation » les contient en fait.", "suite": "R55-1 (la route et l'outil) ; R52 bloqué sur la SEC comme #339" },
     { "date": "2026-11-17 18:55 UTC", "etape": "Pilote local (Opus) : R51-0, attribution Brinson — Phase 0", "resultat": "Pour dire quelle part de l'écart avec ISDW vient du choix des secteurs et quelle part du choix des titres, il faut le rendement de chaque secteur de l'indice islamique, qu'aucune source ne publie. Les deux substituts essayés (secteurs MSCI World, secteurs S&P 500) ratent ISDW de 6,8 et 7,9 % par an : aucun effet servi.", "suite": "R51 bloqué jusqu'à une source des rendements sectoriels MSCI World Islamic ; prochaine étape : alternance front, sinon R52" },
     { "date": "2026-11-17 18:40 UTC", "etape": "Pilote local (Sonnet) : R48-2, profil de volatilité horaire — l'affichage", "resultat": "Page d'une action, onglet Risque : un bloc montre de combien le cours bouge en moyenne à chaque heure de séance, sans sens. Sur EOG, 0,82 % à l'ouverture contre 0,24 % à la dernière heure. Front#102 fusionnée, chiffres recoupés au MCP.", "suite": "prochaine ligne PRÊT de la file (P3) ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339." },
     { "date": "2026-11-17 17:52 UTC", "etape": "Pilote local (Opus) : R48-1, profil de volatilité horaire — le bloc servi", "resultat": "FinTerminal calcule maintenant, pour chaque action, de combien elle bouge en moyenne à chaque heure de sa séance, heure locale de sa bourse, sans jamais dire dans quel sens. Sur EOG, la première heure bouge de 0,82 % contre 0,26 % en milieu de journée. Rien à l'écran encore. PR #361, à fusionner après #360.", "suite": "R48-2 (l'affichage dans l'onglet Risque) dès la fusion ; R35-0, R36-2, R38-2, R39-2, R40, R42, R43, R45 dès l'adresse de #339." },

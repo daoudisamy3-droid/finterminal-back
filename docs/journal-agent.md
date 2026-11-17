@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 04:10 UTC — pilote local (Opus) : D19-0, les actions de classe à tiret
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:31 ; `#313` et `#316` sans réponse ; aucune PR ouverte.
+- **Choix** : dernière livrée = D18 (back), aucune ligne `F…` `PRÊT` → ligne back ; D19, datée d'aujourd'hui, avant R31. Découpée D19-0 / D19-1 : la règle `^[A-Z]{1,5}$` choisit aussi le plan de sources de chaque famille et écarte les préférentielles de la capitalisation de la découverte.
+- **Mesuré** (protocole poussé avant la lecture, `48aca13`) : table SEC lue dans l'instantané d'`edgartools` 5.49.0 (SHA-256 noté, sans date) ; 30 symboles à tiret, 30/30 servis et 30/30 hors couverture SEC au MCP ; 7 émetteurs entièrement hors des données SEC (Berkshire, Brown-Forman, Moog…). Ni la lettre `P` ni le nom Yahoo ne séparent une préférentielle.
+- **Décidé** : D19-1 ouvre par le symbole EXACT de la table les seules familles qui ne lisent que le CIK ; routage, fondamentaux, qualité, capitalisation inchangés (BPA des companyfacts par classe non mesurable d'ici).
+- **Trouvé** : **D20** — sous `BRK-B`, Yahoo sert les actions de fin d'exercice en base A (1 438 223) à côté de la moyenne diluée en base B : facteur 1 500.
+- **Suivant** : ligne `F…` `PRÊT` s'il en existe, sinon D19-1.
+
 ## 2026-11-17 03:25 UTC — pilote local (Sonnet) : D18, les jetons crypto ne sont plus des cotations US
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:08 ; `#313` et `#316` sans réponse ; aucune PR ouverte.

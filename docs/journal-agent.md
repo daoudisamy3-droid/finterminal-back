@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 13:00 UTC — pilote local (Sonnet) : R37-2 constatée livrée, ligne passée LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:50 ; `#339` sans réponse (pas de relance) ; aucune PR back ouverte.
+- **Choix** : dernière livrée = R37-1 (back) → première ligne `F…` `PRÊT` = R37-2 (front). `ticker_also_viewed("EOG")` relu au MCP : `#345` déployé (DVN, APA, FANG, SLB, COP).
+- **Constaté** : un réveil précédent avait déjà codé la branche front et `front#99` était fusionnée à 12:44 UTC (build, 49 `check:*`, smoke 21/21 déclarés dans sa description). Rien à recoder.
+- **Fait** : cette PR back seule met R37-2 à `LIVRÉ` (`front#99`) dans `chantiers.md` et `etat-chantiers.json`. Le lot R37 se clôt.
+- **Suivant** : R38 (multiples justifiés, back) ; R35-0 et R36-2 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 11:50 UTC — pilote local (Opus) : R37-1, pairs « consultés aussi » — la route et l'outil
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:36 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

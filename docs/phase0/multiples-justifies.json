@@ -1,0 +1,482 @@
+{
+ "protocol": "docs/phase0/multiples-justifies.md",
+ "read_at": "2026-11-17",
+ "rows": {
+  "RIO": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": false,
+   "pe_servable": false,
+   "not_servable": "foreign_private_issuer_adr_ratio_unknown"
+  },
+  "AIXA.DE": {
+   "http_status": 404,
+   "relative_http_status": 404,
+   "pb_servable": false,
+   "pe_servable": false,
+   "not_servable": "out_of_coverage"
+  },
+  "EOG": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": true,
+   "pe_servable": true,
+   "not_servable": null,
+   "roe1": 0.342707,
+   "pb_same_basis": 2.8454,
+   "pb_observed_relative": 2.8454,
+   "pb_basis_gap": -0.0,
+   "pb_grid": {
+    "0.00": 4.314,
+    "0.01": 4.7913,
+    "0.02": 5.4291,
+    "0.03": 6.3249
+   },
+   "pb_swing": 0.2825,
+   "g_pb": -0.063221,
+   "r": 0.07944,
+   "identity_pb0_vs_ri": 3e-08,
+   "payout_forward": 0.2179,
+   "payout_sec": 0.4339,
+   "sustainable_growth": 0.268035,
+   "sustainable_below_r": false,
+   "pe_forward_same_basis": 8.3027,
+   "pe_observed_relative": 17.0455,
+   "pe_grid": {
+    "0.01": 3.1692,
+    "0.02": 3.739,
+    "0.03": 4.5393
+   },
+   "pe_swing": 0.3665,
+   "pe_at_sustainable": null,
+   "pb_at_sustainable": null,
+   "g_pe": 0.051837,
+   "g_star_served": 0.051837,
+   "identity_g_pe_vs_g_star": -8e-08,
+   "identity_pe_vs_gordon": 4.6e-07,
+   "dps_growth_5y": 0.227951
+  },
+  "TMDX": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": false,
+   "pb_servable": true,
+   "pe_servable": false,
+   "not_servable": null,
+   "roe1": 0.120955,
+   "pb_same_basis": 6.679,
+   "pb_observed_relative": 6.679,
+   "pb_basis_gap": -0.0,
+   "pb_grid": {
+    "0.00": 1.1151,
+    "0.01": 1.1268,
+    "0.02": 1.1411,
+    "0.03": 1.1591
+   },
+   "pb_swing": 0.0283,
+   "g_pb": 0.106269,
+   "r": 0.108468,
+   "identity_pb0_vs_ri": -1.22e-06
+  },
+  "TTAN": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": false,
+   "pb_servable": true,
+   "pe_servable": false,
+   "not_servable": null,
+   "roe1": 0.082341,
+   "pb_same_basis": 5.0046,
+   "pb_observed_relative": 5.0046,
+   "pb_basis_gap": -0.0,
+   "pb_grid": {
+    "0.00": 0.9436,
+    "0.01": 0.9363,
+    "0.02": 0.9268,
+    "0.03": 0.914
+   },
+   "pb_swing": -0.024,
+   "g_pb": 0.088497,
+   "r": 0.087267,
+   "identity_pb0_vs_ri": 5.4e-07
+  },
+  "RS": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": true,
+   "pe_servable": true,
+   "not_servable": null,
+   "roe1": 0.195059,
+   "pb_same_basis": 3.0382,
+   "pb_observed_relative": 3.0382,
+   "pb_basis_gap": 0.0,
+   "pb_grid": {
+    "0.00": 2.2366,
+    "0.01": 2.3968,
+    "0.02": 2.6046,
+    "0.03": 2.8851
+   },
+   "pb_swing": 0.1875,
+   "g_pb": 0.034297,
+   "r": 0.087211,
+   "identity_pb0_vs_ri": -1.2e-07,
+   "payout_forward": 0.1831,
+   "payout_sec": null,
+   "sustainable_growth": 0.159343,
+   "sustainable_below_r": false,
+   "pe_forward_same_basis": 15.5757,
+   "pe_observed_relative": 29.4618,
+   "pe_grid": {
+    "0.01": 2.3952,
+    "0.02": 2.7788,
+    "0.03": 3.2965
+   },
+   "pe_swing": 0.3244,
+   "pe_at_sustainable": null,
+   "pb_at_sustainable": null,
+   "g_pe": 0.074578,
+   "g_star_served": 0.074578,
+   "identity_g_pe_vs_g_star": 1.3e-07,
+   "identity_pe_vs_gordon": 6.8e-07,
+   "dps_growth_5y": 0.139358
+  },
+  "MPWR": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": true,
+   "pe_servable": true,
+   "not_servable": null,
+   "roe1": 0.455457,
+   "pb_same_basis": 20.4678,
+   "pb_observed_relative": 20.4678,
+   "pb_basis_gap": 0.0,
+   "pb_grid": {
+    "0.00": 3.6174,
+    "0.01": 3.8432,
+    "0.02": 4.1116,
+    "0.03": 4.4361
+   },
+   "pb_swing": 0.1442,
+   "g_pb": 0.108981,
+   "r": 0.125909,
+   "identity_pb0_vs_ri": 1.7e-07,
+   "payout_forward": 0.2586,
+   "payout_sec": 0.4583,
+   "sustainable_growth": 0.337697,
+   "sustainable_below_r": false,
+   "pe_forward_same_basis": 44.9391,
+   "pe_observed_relative": 101.2262,
+   "pe_grid": {
+    "0.01": 2.253,
+    "0.02": 2.4901,
+    "0.03": 2.7767
+   },
+   "pe_swing": 0.2103,
+   "pe_at_sustainable": null,
+   "pb_at_sustainable": null,
+   "g_pe": 0.119468,
+   "g_star_served": 0.119468,
+   "identity_g_pe_vs_g_star": -2.4e-07,
+   "identity_pe_vs_gordon": 5.5e-07,
+   "dps_growth_5y": 0.255541
+  },
+  "KEX": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": false,
+   "pb_servable": true,
+   "pe_servable": false,
+   "not_servable": null,
+   "roe1": 0.119843,
+   "pb_same_basis": 2.1198,
+   "pb_observed_relative": 2.1198,
+   "pb_basis_gap": 0.0,
+   "pb_grid": {
+    "0.00": 1.313,
+    "0.01": 1.3515,
+    "0.02": 1.4008,
+    "0.03": 1.4663
+   },
+   "pb_swing": 0.0819,
+   "g_pb": 0.065761,
+   "r": 0.091274,
+   "identity_pb0_vs_ri": 5.4e-07
+  },
+  "ARDX": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": false,
+   "pb_servable": true,
+   "pe_servable": false,
+   "not_servable": null,
+   "roe1": -0.289037,
+   "pb_same_basis": 4.4936,
+   "pb_observed_relative": 4.4933,
+   "pb_basis_gap": 0.0,
+   "pb_grid": {
+    "0.00": -2.9479,
+    "0.01": -3.3963,
+    "0.02": -3.9595,
+    "0.03": -4.6883
+   },
+   "pb_swing": 0.3263,
+   "g_pb": 0.208849,
+   "r": 0.098049,
+   "identity_pb0_vs_ri": -4.28e-06
+  },
+  "6525.T": {
+   "http_status": 404,
+   "relative_http_status": 404,
+   "pb_servable": false,
+   "pe_servable": false,
+   "not_servable": "out_of_coverage"
+  },
+  "KO": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": true,
+   "pe_servable": true,
+   "not_servable": null,
+   "roe1": 0.447721,
+   "pb_same_basis": 13.3376,
+   "pb_observed_relative": 13.3376,
+   "pb_basis_gap": 0.0,
+   "pb_grid": {
+    "0.00": 6.2556,
+    "0.01": 7.1092,
+    "0.02": 8.2939,
+    "0.03": 10.0484
+   },
+   "pb_swing": 0.3544,
+   "g_pb": 0.041083,
+   "r": 0.071571,
+   "identity_pb0_vs_ri": -9.9e-07,
+   "payout_forward": 0.6289,
+   "payout_sec": 0.6698,
+   "sustainable_growth": 0.166167,
+   "sustainable_below_r": false,
+   "pe_forward_same_basis": 29.7901,
+   "pe_observed_relative": 32.735,
+   "pe_grid": {
+    "0.01": 10.3158,
+    "0.02": 12.438,
+    "0.03": 15.5813
+   },
+   "pe_swing": 0.4233,
+   "pe_at_sustainable": null,
+   "pb_at_sustainable": null,
+   "g_pe": 0.049418,
+   "g_star_served": 0.049418,
+   "identity_g_pe_vs_g_star": -1.4e-07,
+   "identity_pe_vs_gordon": 8.8e-07,
+   "dps_growth_5y": 0.044617
+  },
+  "JPM": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": true,
+   "pe_servable": true,
+   "not_servable": null,
+   "roe1": 0.18369,
+   "pb_same_basis": 2.516,
+   "pb_observed_relative": 2.516,
+   "pb_basis_gap": -0.0,
+   "pb_grid": {
+    "0.00": 2.0585,
+    "0.01": 2.1921,
+    "0.02": 2.3643,
+    "0.03": 2.5947
+   },
+   "pb_swing": 0.1703,
+   "g_pb": 0.026925,
+   "r": 0.089233,
+   "identity_pb0_vs_ri": -1e-08,
+   "payout_forward": 0.2491,
+   "payout_sec": 0.2914,
+   "sustainable_growth": 0.137939,
+   "sustainable_below_r": false,
+   "pe_forward_same_basis": 13.6968,
+   "pe_observed_relative": 15.9845,
+   "pe_grid": {
+    "0.01": 3.1749,
+    "0.02": 3.6694,
+    "0.03": 4.331
+   },
+   "pe_swing": 0.3151,
+   "pe_at_sustainable": null,
+   "pb_at_sustainable": null,
+   "g_pe": 0.06978,
+   "g_star_served": 0.06978,
+   "identity_g_pe_vs_g_star": -1.5e-07,
+   "identity_pe_vs_gordon": 4.5e-07,
+   "dps_growth_5y": 0.090431
+  },
+  "XOM": {
+   "http_status": 200,
+   "relative_http_status": 200,
+   "payer": true,
+   "pb_servable": true,
+   "pe_servable": true,
+   "not_servable": null,
+   "roe1": 0.220585,
+   "pb_same_basis": 2.6885,
+   "pb_observed_relative": 2.6885,
+   "pb_basis_gap": 0.0,
+   "pb_grid": {
+    "0.00": 2.9397,
+    "0.01": 3.2379,
+    "0.02": 3.6445,
+    "0.03": 4.2317
+   },
+   "pb_swing": 0.2727,
+   "g_pb": -0.011164,
+   "r": 0.075037,
+   "identity_pb0_vs_ri": 1.7e-07,
+   "payout_forward": 0.3038,
+   "payout_sec": 0.5974,
+   "sustainable_growth": 0.153562,
+   "sustainable_below_r": false,
+   "pe_forward_same_basis": 12.1879,
+   "pe_observed_relative": 24.1766,
+   "pe_grid": {
+    "0.01": 4.7185,
+    "0.02": 5.631,
+    "0.03": 6.9488
+   },
+   "pe_swing": 0.3961,
+   "pe_at_sustainable": null,
+   "pb_at_sustainable": null,
+   "g_pe": 0.048889,
+   "g_star_served": 0.048889,
+   "identity_g_pe_vs_g_star": -3e-08,
+   "identity_pe_vs_gordon": 6.2e-07,
+   "dps_growth_5y": 0.028244
+  }
+ },
+ "decision": {
+  "c1": {
+   "pb_servable": [
+    "EOG",
+    "TMDX",
+    "TTAN",
+    "RS",
+    "MPWR",
+    "KEX",
+    "ARDX",
+    "KO",
+    "JPM",
+    "XOM"
+   ],
+   "pb_n": 10,
+   "pb_passes": true,
+   "pe_servable": [
+    "EOG",
+    "RS",
+    "MPWR",
+    "KO",
+    "JPM",
+    "XOM"
+   ],
+   "pe_n": 6,
+   "payers": 9,
+   "pe_passes": true,
+   "not_servable": {
+    "RIO": "foreign_private_issuer_adr_ratio_unknown",
+    "AIXA.DE": "out_of_coverage",
+    "6525.T": "out_of_coverage"
+   },
+   "pe_not_servable_among_pb": {
+    "TMDX": "non_payer",
+    "TTAN": "non_payer",
+    "KEX": "non_payer",
+    "ARDX": "non_payer"
+   }
+  },
+  "c2": {
+   "median_pb_swing": 0.1789,
+   "median_pe_swing": 0.3455,
+   "implied_first": true
+  },
+  "c3": {
+   "sustainable_below_r": [],
+   "n": 0,
+   "of": 6,
+   "default": false,
+   "sustainable_growth": {
+    "EOG": 0.268035,
+    "RS": 0.159343,
+    "MPWR": 0.337697,
+    "KO": 0.166167,
+    "JPM": 0.137939,
+    "XOM": 0.153562
+   }
+  },
+  "c4": {
+   "max_relative_gap": 4.28e-06,
+   "by_symbol": {
+    "EOG": 4.6e-07,
+    "TMDX": 1.22e-06,
+    "TTAN": 5.4e-07,
+    "RS": 6.8e-07,
+    "MPWR": 5.5e-07,
+    "KEX": 5.4e-07,
+    "ARDX": 4.28e-06,
+    "KO": 9.9e-07,
+    "JPM": 4.5e-07,
+    "XOM": 6.2e-07
+   },
+   "inside_equity_valuation": true
+  },
+  "c5": {
+   "gaps": {
+    "EOG": -0.0,
+    "TMDX": -0.0,
+    "TTAN": -0.0,
+    "RS": 0.0,
+    "MPWR": 0.0,
+    "KEX": 0.0,
+    "ARDX": 0.0,
+    "KO": 0.0,
+    "JPM": -0.0,
+    "XOM": 0.0
+   },
+   "within": [
+    "EOG",
+    "TMDX",
+    "TTAN",
+    "RS",
+    "MPWR",
+    "KEX",
+    "ARDX",
+    "KO",
+    "JPM",
+    "XOM"
+   ],
+   "n": 10,
+   "of": 10,
+   "same_basis_only": true
+  },
+  "c6": {
+   "bytes_max": 468,
+   "bytes_by_symbol": {
+    "EOG": 462,
+    "TMDX": 409,
+    "TTAN": 409,
+    "RS": 464,
+    "MPWR": 464,
+    "KEX": 409,
+    "ARDX": 415,
+    "KO": 468,
+    "JPM": 460,
+    "XOM": 464
+   },
+   "split": false
+  }
+ }
+}

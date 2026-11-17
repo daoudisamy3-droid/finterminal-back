@@ -119,4 +119,95 @@ Ce lot n'écrit rien dans `app/`, aucune route, aucun outil.
 
 ## 5. Résultats
 
-À remplir après la lecture.
+Lu le 2026-11-17 entre 12:53 et 12:56 UTC, protocole poussé avant
+(`7475d51`). Toutes les réponses sont arrivées EN LIGNE, recopiées champ par
+champ dans `multiples-justifies-brut.json`. `ticker_equity_valuation` n'est
+pas accepté par `tickers_batch` (422 `tool_not_batchable`) : lu titre par
+titre. Rejouer : `python -m scripts.measure_multiples_justifies` →
+`multiples-justifies.json`.
+
+### 5.1 Par titre servable
+
+| Titre | r | ROE₁ | P/B₀ | P/B justifié 0 / 1 / 2 / 3 % | S_PB | g_PB | P/BPA₁ (P/E SEC) | P/E justifié 1 / 2 / 3 % | g\* | g_s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EOG | 7,94 % | 34,3 % | 2,85 | 4,31 / 4,79 / 5,43 / 6,32 | 28,3 % | **−6,3 %** | 8,3 (17,0) | 3,2 / 3,7 / 4,5 | 5,2 % | 26,8 % |
+| RS | 8,72 % | 19,5 % | 3,04 | 2,24 / 2,40 / 2,60 / 2,89 | 18,8 % | 3,4 % | 15,6 (29,5) | 2,4 / 2,8 / 3,3 | 7,5 % | 15,9 % |
+| MPWR | 12,59 % | 45,5 % | 20,47 | 3,62 / 3,84 / 4,11 / 4,44 | 14,4 % | 10,9 % | 44,9 (101,2) | 2,3 / 2,5 / 2,8 | 11,9 % | 33,8 % |
+| KO | 7,16 % | 44,8 % | 13,34 | 6,26 / 7,11 / 8,29 / 10,05 | 35,4 % | 4,1 % | 29,8 (32,7) | 10,3 / 12,4 / 15,6 | 4,9 % | 16,6 % |
+| JPM | 8,92 % | 18,4 % | 2,52 | 2,06 / 2,19 / 2,36 / 2,59 | 17,0 % | 2,7 % | 13,7 (16,0) | 3,2 / 3,7 / 4,3 | 7,0 % | 13,8 % |
+| XOM | 7,50 % | 22,1 % | 2,69 | 2,94 / 3,24 / 3,64 / 4,23 | 27,3 % | **−1,1 %** | 12,2 (24,2) | 4,7 / 5,6 / 6,9 | 4,9 % | 15,4 % |
+| TMDX | 10,85 % | 12,1 % | 6,68 | 1,12 / 1,13 / 1,14 / 1,16 | 2,8 % | 10,6 % | — non distributeur | — | — | — |
+| TTAN | 8,73 % | 8,2 % | 5,00 | 0,94 / 0,94 / 0,93 / 0,91 | −2,4 % | 8,8 % | — non distributeur | — | — | — |
+| KEX | 9,13 % | 12,0 % | 2,12 | 1,31 / 1,35 / 1,40 / 1,47 | 8,2 % | 6,6 % | — non distributeur | — | — | — |
+| ARDX | 9,80 % | −28,9 % | 4,49 | −2,95 / −3,40 / −3,96 / −4,69 | 32,6 % | 20,9 % | — non distributeur | — | — | — |
+
+Non servables : RIO (20-F, `foreign_private_issuer_adr_ratio_unknown`, la
+garde du residual income), AIXA.DE et 6525.T (404 `out_of_coverage` sur les
+deux outils).
+
+### 5.2 Les critères
+
+- **C1 — PASSE, les deux formes.** P/B justifié servable sur **10 titres sur
+  13** (seuil 9). P/E justifié sur **6 distributeurs sur 9** (deux tiers tout
+  juste, le même compte que le DDM de R36) : RIO tombe sur la garde 20-F,
+  AIXA.DE et 6525.T sur la couverture SEC.
+- **C2 — DÉCLENCHE par le P/E** : S_PE médiane **34,6 %** (par construction
+  celle du Gordon de R36 : le P/E justifié en avant EST la valeur de Gordon
+  divisée par BPA₁), S_PB médiane **17,9 %** seulement. Les croissances
+  implicites se servent en premier, les multiples justifiés avec leur grille,
+  jamais seuls.
+- **C3 — ÉCHOUE : aucune croissance par défaut.** La croissance durable
+  g_s = ROE₁ × (1 − p₁) dépasse r sur **les six distributeurs sur six**, de
+  13,8 % (JPM) à 33,8 % (MPWR). Les ROE prévus sont hauts parce que les
+  fonds propres sont réduits par les rachats (KO : ROE₁ 44,8 % sur un B₀ de
+  7,46 $) ; mise dans Gordon, g_s rend la formule non définie. Elle se sert
+  comme un constat (« au-dessus de r »), jamais comme l'hypothèse d'un
+  multiple. La grille 0-3 % reste la seule entrée.
+- **C4 — PASSE : écart maximal 4,3 × 10⁻⁶** (ARDX ; les autres sous
+  1,3 × 10⁻⁶, l'arrondi à quatre décimales des valeurs servies). PB(0) × B₀
+  rend V_RI, PE(g) × BPA₁ rend la grille de Gordon, et la croissance
+  implicite du P/E en avant rend g\* à 10⁻⁸. **R38-1 est un bloc de
+  `/equity-valuation`** : aucune lecture neuve, aucun outil MCP neuf.
+- **C5 — PASSE : 10 sur 10 à moins de 10⁻⁴.** Le P/B de
+  `/relative-valuation` est exactement P / B₀ (même capitalisation, mêmes
+  fonds propres, mêmes actions) : une seule base, nommée.
+- **C6 — 468 octets** au plus par titre : aucun découpage.
+
+### 5.3 Ce que la mesure apprend en plus
+
+- **g_PB est la seule croissance implicite neuve** ; celle du P/E en avant
+  est g\*, déjà servie. Elle est **négative** sur EOG (−6,3 %) et XOM
+  (−1,1 %) : leur P/B observé est SOUS le P/B justifié à croissance nulle
+  (2,85 contre 4,31 ; 2,69 contre 2,94). Le cours suppose alors un résultat
+  résiduel qui décroît. Descriptif : aucun des deux n'est « sous-évalué ».
+- **g\* et g_PB ne disent pas la même chose** : EOG 5,2 % contre −6,3 %,
+  RS 7,5 % contre 3,4 %, MPWR 11,9 % contre 10,9 %. La première lit le
+  dividende, la seconde le résultat ; un écart large nomme un taux de
+  distribution que le cours ne suppose pas constant.
+- **Le P/E en avant vaut la MOITIÉ du P/E courant sur EOG et XOM** (8,3
+  contre 17,0 ; 12,2 contre 24,2) : BPA₁ (18,73 $ et 13,69 $) est près du
+  double du résultat 2025 par action. Le multiple justifié se compare à
+  P/BPA₁, sa propre base ; le P/E courant se sert à côté, jamais à sa
+  place. La prévision FMP de XOM porte `currency_unverified` (R36).
+- **Un ROE prévu négatif rend un P/B justifié négatif** (ARDX : −2,95 à
+  g = 0), la même arithmétique que son V_RI de −2,01 $ : servi avec son
+  signe, jamais borné. TTAN (ROE₁ 8,2 % sous r à 8,7 %) a un P/B justifié
+  qui BAISSE avec g (S_PB −2,4 %) : la croissance détruit de la valeur quand
+  ROE < r, et c'est la formule qui le dit.
+- **Le taux de distribution en avant n'est pas celui de la SEC** :
+  EOG 21,8 % (D₀ / BPA₁) contre 43,4 % (dividendes versés / résultat 2025),
+  XOM 30,4 % contre 59,7 %. Même cause que le point précédent ; R38-1 sert
+  le taux en avant, celui de la formule, et nomme sa base.
+
+### 5.4 Décision
+
+**R38 passe au code**, découpé : **R38-1** (back) — un bloc
+`justified_multiples` dans `/equity-valuation` (forme v2) : g_PB et le
+renvoi à g\* d'abord, puis la grille du P/B justifié (0, 1, 2, 3 %) et celle
+du P/E justifié en avant (1, 2, 3 %) avec leur sensibilité, P / B₀ et
+P / BPA₁ sur la même base, le taux de distribution en avant, la croissance
+durable servie comme constat avec `above_cost_of_equity`, aucune croissance
+par défaut, chaque `null` nommé ; **R38-2** (front) — l'affichage dans
+Valorisation › Valorisation relative. Comme R36-2, sa fixture exige la
+route SEC : elle attend l'adresse de `#339`. Aucun chiffre n'est un prix à
+atteindre.

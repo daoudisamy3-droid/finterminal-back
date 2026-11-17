@@ -837,7 +837,8 @@ class EDGARService:
     # v4 : `holder_cik` des blocs structurés lu dans l'en-tête (R16-1a).
     # v5 : `block_changes` à côté des blocs (R16-1b) ; sans ce saut, une réponse
     # v4 en cache servirait 24 h sans la comparaison.
-    _OWNERSHIP_CACHE_VERSION = "v5"
+    # v6 : blocs qui ne portent pas sur l'émetteur écartés et comptés (D16).
+    _OWNERSHIP_CACHE_VERSION = "v6"
 
     async def get_ownership_filings(self, symbol: str) -> dict[str, Any]:
         """Blocs >5 % (13D/13G) et préavis de vente (Form 144) d'un émetteur.
@@ -1354,7 +1355,9 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
     # Les lignes sont réordonnées avant d'être servies : l'ordre de TRAITEMENT
     # est une optimisation interne, il ne doit pas transparaître dans le
     # payload, qui reste dans l'ordre de dépôt renvoyé par la SEC.
-    def _parse_block(filing: Any) -> dict[str, Any]:
+    # Chaque bloc sort avec les CIK des sociétés qu'il VISE, lus dans le dépôt
+    # (D16) : vides quand on ne les a pas lus, ce qui ne décide rien.
+    def _parse_block(filing: Any) -> tuple[dict[str, Any], list[str]]:
         nonlocal parse_failed, parse_skipped
         form = str(getattr(filing, "form", ""))
         meta = ownership.classify_form(form)
@@ -1368,12 +1371,15 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
             parse_skipped += 1
             return ownership.build_block_row(
                 **common, degraded_reason="parse_budget_exhausted"
-            )
+            ), []
         try:
             if meta["era"] == ownership.ERA_STRUCTURED:
                 limiter.acquire_sync()
                 parsed = filing.obj()
                 persons = getattr(parsed, "reporting_persons", None) or []
+                subject = ownership.coerce_text(
+                    getattr(getattr(parsed, "issuer_info", None), "cik", None)
+                )
                 if persons:
                     header_cik = None
                     if not ownership.coerce_text(getattr(persons[0], "cik", None)):
@@ -1391,14 +1397,17 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
                             header_cik = None
                     return ownership.build_block_row(
                         **common, person=persons[0], holder_cik=header_cik
-                    )
+                    ), [subject] if subject else []
                 # Structuré mais sans personne déclarante : on retombe sur
                 # l'en-tête plutôt que de perdre la ligne.
             limiter.acquire_sync()
+            header = filing.header
             name, cik = ownership.pick_holder(
-                getattr(filing.header, "filers", None), issuer_cik
+                getattr(header, "filers", None), issuer_cik
             )
-            return ownership.build_block_row(**common, holder=name, holder_cik=cik)
+            return ownership.build_block_row(
+                **common, holder=name, holder_cik=cik
+            ), ownership.subject_ciks_from_header(header)
         except Exception as e:  # noqa: BLE001
             parse_failed += 1
             logger.warning(
@@ -1408,7 +1417,9 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
                 type(e).__name__,
                 e,
             )
-            return ownership.build_block_row(**common, degraded_reason="parse_failed")
+            return ownership.build_block_row(
+                **common, degraded_reason="parse_failed"
+            ), []
 
     def _is_structured(filing: Any) -> bool:
         era = ownership.classify_form(str(getattr(filing, "form", "")))["era"]
@@ -1418,22 +1429,33 @@ def _fetch_ownership_sync(symbol: str, limiter: RateLimiter) -> dict[str, Any]:
         range(len(block_filings)),
         key=lambda i: 0 if _is_structured(block_filings[i]) else 1,
     )
-    by_index: dict[int, dict[str, Any]] = {
-        i: _parse_block(block_filings[i]) for i in structured_first
-    }
-    blocks: list[dict[str, Any]] = [by_index[i] for i in range(len(block_filings))]
+    by_index = {i: _parse_block(block_filings[i]) for i in structured_first}
+
+    # D16 : un bloc qui ne porte pas sur l'émetteur sort de `blocks` et se
+    # compte. Il n'est pas « dégradé » : il est d'une autre société.
+    blocks: list[dict[str, Any]] = []
+    excluded: list[str] = []
+    for i in range(len(block_filings)):
+        row, subjects = by_index[i]
+        if ownership.exclusion_reason(subjects, row.get("holder_cik"), issuer_cik):
+            excluded.append(str(row.get("accession_number")))
+            continue
+        blocks.append(row)
 
     counts = {
         "blocks_returned": len(blocks),
         "blocks_available": len(block_filings),
+        "blocks_excluded_not_about_issuer": len(excluded),
         "planned_sales_returned": len(planned_sales),
         "planned_sales_available": len(sale_filings),
         "parse_failed": parse_failed,
         "parse_skipped_budget": parse_skipped,
     }
     logger.info(
-        "edgar ownership %s : %d blocs, %d préavis, %d illisibles, %d hors budget",
+        "edgar ownership %s : %d blocs, %d préavis, %d illisibles, %d hors budget, "
+        "%d écartés (autre société visée) %s",
         symbol, len(blocks), len(planned_sales), parse_failed, parse_skipped,
+        len(excluded), excluded,
     )
     return ownership.build_payload(blocks, planned_sales, counts)
 

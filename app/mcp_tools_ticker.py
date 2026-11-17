@@ -916,6 +916,11 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `row_unreadable`, `previous_ambiguous`) ; `window.full` dit si la
         liste a été coupée à 20 dépôts, un précédent pouvant être au-delà.
 
+        Un dépôt où l'émetteur DÉCLARE une participation dans une autre
+        société (RIO sur une autre cible) n'est pas un détenteur de
+        l'émetteur : il sort de `blocks`, compté dans
+        `counts.blocks_excluded_not_about_issuer`.
+
         US uniquement -> 404. Endpoint LENT : jusqu'à 5,9 s mesuré, plafond
         dur à 18 s au-delà duquel il rend 503. Poids : jusqu'à 26 Ko.
         """

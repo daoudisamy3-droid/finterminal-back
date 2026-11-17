@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 02:10 UTC — pilote local (Opus) : R24-2 close, GDPNow à l'écran
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:55 ; `#313` et `#316` sans réponse ; aucune PR back ni front ouverte.
+- **Choix** : dernière livrée = R24-1b (back) → ligne front, R24-2. Trouvée **déjà livrée** : `front#94` fusionnée à 01:51 UTC (branche `feat/r24-2-gdpnow` du clone front, réveil précédent). Reste la clôture côté back, faite ici.
+- **Vérifié au MCP** : `macro_us_gdpnow` rend toujours 3,481 pour 2026T4 au 09/11, 52 jours avant la fin du trimestre, erreur attendue 1,311 pt (574 estimations), `workbook` `ok`.
+- **Suivant** : ligne back, R27 (recherche de séries FRED) — la recherche FRED exige la clé, absente du poste comme du cloud : la Phase 0 devra se mesurer autrement ou passer par une sonde à lancer avec la clé.
+
 ## 2026-11-17 01:40 UTC — routine cloud : GDPNow vérifié au MCP, puis R26-0, Phase 0 du consensus macro
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré par le pilote), posé à 01:04 ; aucune PR ouverte ; `#313` sans réponse.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 10:40 UTC — pilote local (Opus) : R36-0, DDM et residual income — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:27 ; `#339` a reçu le oui de Daoudi, la question de l'adresse lui a déjà été posée (pas de relance) ; `#340` ouverte, CI en cours.
+- **Choix** : aucune ligne `F…` `PRÊT` → R36, première ligne back `PRÊT`. Découpée R36-0 / R36-1 / R36-2. Branche partie de `#340` (mêmes fichiers d'état).
+- **Mesuré** (protocole poussé avant, `4e44401` ; 13 titres au MCP) : DDM servable sur 6 distributeurs sur 9, residual income sur 9 titres sur 13 ; ±1 point de croissance déplace Gordon de 35 % → l'inversé en premier.
+- **Trouvé** : la banque (JPM) n'a pas de coût des fonds propres servi ; `ticker_quote` ne sert pas la devise ; le rendement servi par Yahoo est le dernier versement annualisé.
+- **Livré** : `#341` (Phase 0 seule, aucun code dans `app/`).
+- **Suivant** : ligne `F…` `PRÊT` s'il y en a, sinon R36-1 ; R35-0 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 10:55 UTC — pilote local (Opus) : R35-0, chiffre d'affaires par segment — protocole et sonde
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:18 ; aucun ticket `arbitrage` ouvert ; `#338` ouverte, CI en cours (à fusionner par le pilote).

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 11:35 UTC — pilote local (Sonnet) : R36-2 constatée bloquée, aucun code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:07 (la branche `verrou-agent` existait : commit chaîné sur son parent). `#339` : Daoudi a répondu « oui », l'agent a demandé QUELLE adresse, sans réponse depuis — pas de relance.
+- **Choix** : dernière livrée = R36-1 (back) → première ligne `F…` `PRÊT` = R36-2 (front, `../depot-front`).
+- **Constaté** : `/equity-valuation` lit r et B₀ sur le chemin SEC ; ni `EDGAR_IDENTITY` ni `SEC_EDGAR_USER_AGENT` sur le poste, et le gel de la Phase 0 ne garde que les champs du §2. La fixture « sortie de la vraie route » est donc impossible, et le front interdit de l'écrire à la main. Le connecteur MCP de cette session n'expose pas non plus `ticker_equity_valuation` (déploiement de `#342` non relevé).
+- **Fait** : R36-2 passe `BLOQUÉ`, même cause que R35-0 : l'adresse de `#339` débloque les deux.
+- **Suivant** : R37 (back) au prochain réveil si `#339` reste sans réponse.
+
 ## 2026-11-17 11:20 UTC — pilote local (Opus) : R36-1, DDM et residual income — la route et l'outil
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:46 ; `#339` attend toujours l'adresse (pas de relance) ; `#340` fermée en doublon : `#341` en portait déjà les trois commits.

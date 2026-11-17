@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 03:05 UTC — pilote local (Opus) : R28-0, les flux RSS de CNBC, ligne close sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:38 ; `#313` et `#316` sans réponse ; `#320` et `#321` ouvertes, CI en cours — branche tirée de `#321`.
+- **Choix** : dernière livrée = D17 (back), aucune ligne `F…` `PRÊT` → première ligne back `PRÊT`, R28.
+- **Mesuré** (protocole poussé avant le script, `50ab6c4`) : quatre canaux conformes, 120 items, 35 808 o, 0,15 s ; Market Insider muet depuis 249 h, Earnings 82 h (C3 échoue) ; l'adresse `www.cnbc.com/id/…` ne rend que 3 items de Market Insider.
+- **C7 non** : la page RSS ne porte aucune condition (la note « publié pour la syndication » de la feuille est fausse) ; les conditions de Versant interdisent d'incorporer le contenu dans une autre application et de l'agréger, même sans profit. Transcrit dans `docs/sources/`.
+- **Livré** : `#322`, R28 close sans code ; la feuille passe **écartée**, pas livrée, à la prochaine publication de l'artefact.
+- **Suivant** : R30 (place de cotation officielle, SEC).
+
 ## 2026-11-17 02:45 UTC — pilote local (Sonnet) : D16 vérifiée au MCP, D17 close sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:30 ; `#313` et `#316` sans réponse ; aucune PR ouverte.

@@ -1,0 +1,106 @@
+{
+ "read_at": "2026-11-17T02:42:02Z",
+ "sections": {
+  "top_news": {
+   "C1": true,
+   "channel_title": "US Top News and Analysis",
+   "title_ok": true,
+   "items": 30,
+   "required_complete": true,
+   "ttl_min": 60,
+   "newest": "2026-11-17T01:47:49+00:00",
+   "oldest": "2026-11-16T12:13:47+00:00",
+   "newest_age_h": 0.9,
+   "span_h": 13.57,
+   "types": {
+    "cnbcnewsstory": 28,
+    "live_story": 2
+   },
+   "sponsored": 0,
+   "description_present": 29,
+   "description_median_chars": 124,
+   "self_items": 30
+  },
+  "economy": {
+   "C1": true,
+   "channel_title": "Economy",
+   "title_ok": true,
+   "items": 30,
+   "required_complete": true,
+   "ttl_min": 60,
+   "newest": "2026-11-17T00:42:33+00:00",
+   "oldest": "2026-10-29T14:48:01+00:00",
+   "newest_age_h": 1.99,
+   "span_h": 441.91,
+   "types": {
+    "cnbcnewsstory": 30
+   },
+   "sponsored": 0,
+   "description_present": 30,
+   "description_median_chars": 126.0,
+   "self_items": 30
+  },
+  "earnings": {
+   "C1": true,
+   "channel_title": "Earnings",
+   "title_ok": true,
+   "items": 30,
+   "required_complete": true,
+   "ttl_min": 60,
+   "newest": "2026-11-13T16:23:43+00:00",
+   "oldest": "2026-11-04T16:54:39+00:00",
+   "newest_age_h": 82.31,
+   "span_h": 215.48,
+   "types": {
+    "cnbcnewsstory": 30
+   },
+   "sponsored": 0,
+   "description_present": 30,
+   "description_median_chars": 119.5,
+   "self_items": 30
+  },
+  "market_insider": {
+   "C1": true,
+   "channel_title": "Market Insider",
+   "title_ok": true,
+   "items": 30,
+   "required_complete": true,
+   "ttl_min": 60,
+   "newest": "2026-11-06T17:35:33+00:00",
+   "oldest": "2026-10-23T12:59:19+00:00",
+   "newest_age_h": 249.11,
+   "span_h": 340.6,
+   "types": {
+    "cnbcnewsstory": 30
+   },
+   "sponsored": 0,
+   "description_present": 30,
+   "description_median_chars": 64.0,
+   "self_items": 3
+  }
+ },
+ "C1": true,
+ "C2_share": 1.0,
+ "C2": true,
+ "C3_fresh_sections": 2,
+ "C3": false,
+ "C4": {
+  "top_news": false,
+  "economy": true,
+  "earnings": true,
+  "market_insider": false
+ },
+ "C5_bytes": 35808,
+ "C5_items": 120,
+ "C5": true,
+ "C6_median_s": 0.152,
+ "C6": true,
+ "C7": "non",
+ "cross_section_guids": 1,
+ "terms": {
+  "url": "https://www.cnbc.com/rss-feeds/",
+  "status": 200,
+  "bytes": 643769,
+  "sha256": "cc2fe8d393723d3d41d3aadba8fe69166bb6dbafe2be2517249a57bc728c532d"
+ }
+}

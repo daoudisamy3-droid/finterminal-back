@@ -320,6 +320,15 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `filed` et `form` à `null`. Mesuré le 2026-09-18 sur 31 cotations
         locales : les trois états sur 31/31, 26 à 34 concepts servis.
 
+        SUR LE CHEMIN YAHOO, `shares_outstanding_end` PEUT ÊTRE RETIRÉ : si
+        un seul exercice a une moyenne diluée hors de [0,9 ; 1,1] fois ce
+        nombre, toute la série est vide et `coverage.shares_end_check` (status
+        `withheld`, valeurs et rapports par exercice) le dit — Yahoo y compte
+        parfois une autre classe (BRK-B ×1 500, Brown-Forman doublé). Rien
+        n'est redressé. Faux positif possible : une émission de plus de 10 %
+        tard dans l'exercice (BBD-B.TO 2025, sans exercice suivant pour
+        trancher). Le critère Piotroski « pas d'émission » devient `null`.
+
         QUATRE À CINQ EXERCICES INTERDISENT UN PERCENTILE. La profondeur est
         dans `coverage.depth` et `coverage.notes` le répète : de quoi calculer
         un ratio ou une croissance, pas une bande de multiples.

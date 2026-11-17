@@ -110,7 +110,7 @@ YF_TAXONOMY = "yfinance-normalised"
 #: sienne), donc il n'y a rien à invalider. On la bumpe pour dater un changement
 #: de contrat, comme `SUMMARY_SHAPE_VERSION` côté portefeuille — et pas pour
 #: faire semblant d'invalider quelque chose.
-SHAPE_VERSION = "v1"
+SHAPE_VERSION = "v2"  # v2 : `coverage.shares_end_check` et la série de fin d'exercice retirable (D20-2)
 
 #: Nature de la source, relayée dans le payload. Même franchise que
 #: `yahoo_discovery.SOURCE_KIND` : ces états viennent d'un fournisseur qui
@@ -350,6 +350,77 @@ def currency_basis(quote: str | None, reporting: str | None) -> dict[str, Any]:
     }
 
 
+#: Concept dont la BASE peut changer d'un nombre d'actions à l'autre chez Yahoo.
+SHARES_END = "shares_outstanding_end"
+SHARES_AVG = "shares_outstanding_diluted"
+
+#: Bande du rapport `moyenne diluée / fin d'exercice`, fixée AVANT la lecture du
+#: panel neuf (`docs/phase0/actions-fin-exercice-regle.md` §1) : 32 cotations
+#: neuves, 0 série saine retirée, gardées de 0,993 à 1,075 ; les défauts de base
+#: sont à 1,138 (Samsung préférentielle), 0,68 (Prosus), 0,54 (Bombardier B),
+#: 0,50 (Brown-Forman) et plus loin (Berkshire B : 1 / 1 500).
+SHARES_END_BAND = (0.9, 1.1)
+
+
+def withhold_shares_end(concepts: dict[str, Any]) -> dict[str, Any] | None:
+    """Retire la série de fin d'exercice dont la base n'est pas celle de la cotation.
+
+    Sur le chemin Yahoo, `Ordinary Shares Number` peut compter une AUTRE classe
+    que celle cotée (BRK-B : classe A, ×1 500 ; Brown-Forman : doublé trois ans
+    sur quatre ; Samsung préférentielle : ordinaires seules) tandis que la
+    moyenne diluée est dans la base de la cotation. Un cours multiplié par ce
+    nombre est faux sans qu'aucun test ne le voie. La règle, par SYMBOLE et non
+    par exercice (à 0,5 pile, Petrobras et Brown-Forman avaient des exercices
+    des deux côtés d'une borne) : **un seul rapport hors de la bande retire
+    toute la série**, jamais redressée, jamais remplacée par la moyenne.
+
+    Un exercice sans moyenne diluée n'est pas contrôlé et ne retire rien. Rend
+    `None` quand aucun exercice n'est comparable ; sinon le bloc
+    `coverage.shares_end_check`, qui porte toutes les valeurs servies par Yahoo
+    pour qu'on puisse le contester. Prix assumé : une émission de plus de 10 %
+    tard dans l'exercice serait retirée à tort l'année même (aucune sur 32
+    cotations) ; `BBD-B.TO` 2025 (0,54, sans exercice suivant pour trancher) est
+    retiré sans preuve que ce soit un changement de base.
+    """
+    end = {r["year"]: r for r in (concepts.get(SHARES_END) or {}).get("series") or []}
+    avg = {r["year"]: r for r in (concepts.get(SHARES_AVG) or {}).get("series") or []}
+    low, high = SHARES_END_BAND
+    rows: list[dict[str, Any]] = []
+    for year in sorted(end, reverse=True):
+        a, e = avg.get(year), end[year]
+        if a is None or not (a["value"] > 0 and e["value"] > 0):
+            continue
+        ratio = a["value"] / e["value"]
+        rows.append(
+            {
+                "year": year,
+                "end": e["end"],
+                "shares_outstanding_end": e["value"],
+                "shares_outstanding_diluted": a["value"],
+                "ratio": ratio,
+                "outside_band": not (low <= ratio <= high),
+            }
+        )
+    if not rows:
+        return None
+    withheld = any(r["outside_band"] for r in rows)
+    if withheld:
+        concepts[SHARES_END]["series"] = []
+    return {
+        "status": "withheld" if withheld else "served",
+        "band": [low, high],
+        "ratio_definition": "shares_outstanding_diluted / shares_outstanding_end",
+        "rows": rows,
+        "reason": (
+            "le nombre d'actions de fin d'exercice servi par Yahoo n'est pas "
+            "dans la base de la cotation : toute la série est retirée, jamais "
+            "redressée"
+            if withheld
+            else None
+        ),
+    }
+
+
 def build_fundamentals_long(
     income: dict[str, Any] | None,
     balance: dict[str, Any] | None,
@@ -391,6 +462,10 @@ def build_fundamentals_long(
             "period_type": concept.period_type,
             "series": series,
         }
+
+    shares_end_check = withhold_shares_end(concepts)
+    for name, block in concepts.items():
+        series = block["series"]
         if series:
             years.extend(row["year"] for row in series)
         else:
@@ -408,6 +483,13 @@ def build_fundamentals_long(
             "Aucun équivalent retenu chez Yahoo pour "
             + ", ".join(sorted(no_yahoo_equivalent))
             + " — composantes que le dépôt interdit de reconstruire par somme."
+        )
+    if shares_end_check and shares_end_check["status"] == "withheld":
+        notes.append(
+            "Le nombre d'actions de fin d'exercice (`shares_outstanding_end`) est "
+            "retiré : il ne rejoint pas la moyenne diluée de la cotation (voir "
+            "`shares_end_check`). Le critère Piotroski « n'a pas émis d'actions » "
+            "ne peut pas être évalué sur ce titre."
         )
     depth = (max(years) - min(years) + 1) if years else 0
     if depth and depth <= 6:
@@ -441,6 +523,7 @@ def build_fundamentals_long(
             "unit_mismatched": 0,
             "currency_mismatched": 0,
             "other_currencies": [],
+            "shares_end_check": shares_end_check,
             "notes": notes,
         },
     }

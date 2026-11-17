@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 15:10 UTC — pilote local (Opus) : R39-1, lettres de commentaires de la SEC — le bloc servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:50 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R39-0 (back), aucune ligne `F…` `PRÊT` → R39-1, première ligne back `PRÊT`.
+- **Fait** (`#350`) : `GET /ticker/{symbol}/comment-letters` et `ticker_comment_letters` (103 outils, quatorze assertions dans onze fichiers). Index résolu déjà caché par `/filings`, aucun appel de plus. Lignes seules, datées, fenêtre lue et `complete` ; ni fil, ni « réponse », ni alerte.
+- **Vérifié** : les huit index figés de la Phase 0 rejoués, identiques au §5 (47 / 51) ; RIO 9 008 o au format servi. Suite locale trop lente sur le poste : la CI fait foi.
+- **À vérifier après déploiement** : `ticker_comment_letters("EOG")` → 8 / 9 / 17, dernière ligne 2022-09-30.
+- **Suivant** : R40 ; R39-2 rejoint R35-0, R36-2 et R38-2, bloqués sur l'adresse de `#339`.
+
 ## 2026-11-17 13:50 UTC — pilote local (Opus) : R39-0, lettres de commentaires de la SEC — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:33 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

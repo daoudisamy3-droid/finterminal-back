@@ -678,7 +678,7 @@ def test_the_mcp_tool_count_is_unchanged():
     # quatre annoncés par `CLAUDE.md` — treize au 2026-10-10, retrouvés par
     # `grep -rn "len(noms) ==\|len(tools) ==\|len(names) ==\|len(set(names))"
     # tests/`, jamais de mémoire.
-    assert len(noms) == 42  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
+    assert len(noms) == 43  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
     assert "ticker_fundamentals_long" in noms
     assert not [n for n in noms if "ttm" in n.lower()]
 

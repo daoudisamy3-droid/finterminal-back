@@ -82,6 +82,9 @@ US_ONLY_TOOLS = {
     # y sort en 404 FRANC (`TickerNotFoundError` sur la résolution du CIK), pas
     # en 200 avec `data` vide.
     "ticker_filing_alerts",
+    # Les lettres de commentaires (R39-1) lisent le même index `submissions` :
+    # même gate, définitive pour la même raison.
+    "ticker_comment_letters",
 }
 
 # Les seules à passer un `narrow_with` : elles concentrent 89 % des octets
@@ -138,7 +141,7 @@ def test_exactly_thirty_one_ticker_tools_are_registered(tools: dict):
     Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
     `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 42  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
+    assert len(tools) == 43  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
     for name in (
         "ticker_filing_alerts",
         "ticker_estimate_revisions",
@@ -192,9 +195,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 102  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
+    assert len(names) == 103  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 42  # + `ticker_equity_valuation` (R36-1, lecture), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien)
+    assert len([n for n in names if n.startswith("ticker_")]) == 43  # + `ticker_equity_valuation` (R36-1, lecture), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien)
 
 
 # --- Les schémas d'entrée ----------------------------------------------------

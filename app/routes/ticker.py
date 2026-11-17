@@ -51,6 +51,7 @@ from app.services import (
     also_viewed,
     analysts,
     calendar_dates,
+    comment_letters,
     dcf,
     equity_models,
     eur_equivalent,
@@ -2613,6 +2614,49 @@ async def get_filing_alerts(
     return await _route(
         symbol,
         "filing_alerts",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
+        plan=plan,
+    )
+
+
+@router.get("/{symbol}/comment-letters")
+async def get_comment_letters(
+    symbol: str,
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Lettres de commentaires de la SEC : chaque `UPLOAD` et `CORRESP`, seul.
+
+    Lit l'index `submissions` RÉSOLU, déjà caché 24 h par `/filings` : aucun
+    appel sortant de plus, aucun cache par-dessus (le parcours est pur). Chaque
+    ligne porte sa forme, sa date, son numéro d'accession, sa taille et son
+    lien EDGAR ; `counts`, la date de la dernière ligne et son âge, puis la
+    **fenêtre lue** (`window.covers_from`, `complete`) — chez MPWR, aucune ligne
+    veut dire « aucune depuis le 2019-12-17 », pas « aucune depuis toujours ».
+
+    Pas de regroupement en échanges ni de qualification : la Phase 0 l'a
+    refusé sur mesure (`docs/phase0/lettres-commentaires.md`). Pas de `limit` :
+    RIO, le plus chargé du panel, tient sous 20 Ko.
+
+    Non-US → 404 `out_of_coverage` ; classe à tiret de la table SEC servie.
+    """
+    _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(
+        symbol, "Lettres de commentaires SEC", "comment_letters", edgar
+    )
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        index, cik_source = await edgar.get_submissions_resolved(s)
+        payload = comment_letters.build_payload(
+            index, today=datetime.now(timezone.utc).date()
+        )
+        payload["cik_source"] = cik_source
+        return payload
+
+    return await _route(
+        symbol,
+        "comment_letters",
         fmp_func=None,
         edgar_func=_fetch,
         yf_func=None,

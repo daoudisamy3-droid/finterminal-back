@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 00:45 UTC — pilote local (Opus) : R24-0, est-ce une bonne idée de servir GDPNow ?
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:05 ; aucun ticket `arbitrage` ouvert ; `#308` verte, `#310` et `#311` en CI, laissées au pilote.
+- **Choix** : dernière livrée = R23-2 (front) → première ligne back, R24, découpée en R24-0 / R24-1 / R24-2. Une branche locale `feat/r24-0-gdpnow` jamais poussée (ancien arbitrage) laissée de côté.
+- **Mesuré** (protocole poussé avant, `22a047c`) : les six critères passent. Hors 2020, **0,61 pt** d'erreur moyenne contre **1,51** pour « comme le trimestre d'avant », signe juste 96,5 % ; FRED daté et frais (3,4810 pour 2026T4, le 9 novembre).
+- **Trouvé en relisant, hors protocole** : l'erreur dépend du délai (**1,30 pt** à plus de 60 jours, 0,67 à moins de 30) ; FRED fige parfois une estimation antérieure (2025T4, 2017T3) ; le palmarès de l'Atlanta Fed porte deux dates fausses.
+- **Livré** : `#312` (mesure, source déposée, exception écrite dans `docs/macro-extended.md`). R25 reposée à Daoudi : `#313` (A par défaut : l'exception ne s'étend pas à l'EIA).
+- **Suivant** : R24-1 (route et outil MCP, en Opus) une fois `#312` fusionnée.
+
 ## 2026-11-17 00:25 UTC — pilote local : R23-2 close, Daoudi répond sur `#309`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:03 ; `#308` verte (laissée au pilote), `#310` en CI.

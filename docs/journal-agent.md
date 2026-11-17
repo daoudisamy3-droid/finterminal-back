@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 07:10 UTC — pilote local (Opus) : R32-0, les indicateurs techniques mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:42 ; `#313` et `#316` sans réponse ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R31-2 (front), aucune ligne `F…` `PRÊT` de toute façon → R32, première ligne back `PRÊT`. Découpée R32-0 / R32-1 / R32-2.
+- **Mesuré** (protocole poussé avant la lecture, `3549cdf` ; définitions ChartSchool déposées dans `docs/sources/`) : six cotations sur 3 ans au MCP. Décision A (`#333`).
+- **Trouvé** : le front calcule ses indicateurs sur la fenêtre affichée — sur 1M, SMA et MACD absents, RSI de CRWD 47,46 contre 40,46 sur la même séance ; la SMA 200 en rendement total est 1,2 à 1,8 % sous celle du prix (RIO, NVO, EOG) ; AIXA.DE sert la ligne du 16/11 en OHLC `null`.
+- **Suivant** : R32-1, la route et l'outil `ticker_technicals`.
+
 ## 2026-11-17 06:40 UTC — pilote local (Opus) : R31-2 noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:29 ; `#313` et `#316` sans réponse ; aucune PR ouverte, back ou front.

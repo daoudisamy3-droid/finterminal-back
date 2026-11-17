@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 22:45 UTC — pilote local (Opus) : R57-1, splits à venir — la route et l'outil
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:25 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#104` (R56-2) fusionnée à 22:20 → notée `LIVRÉ` ici.
+- **Choix** : dernière livrée = R56-2 (front) → première ligne back `PRÊT`, R57-1.
+- **Livré** (`#369`) : `/markets/splits-calendar` + outil `markets_splits_calendar` (107). Une ligne par cotation, sens servi, rapport 0 ou 1 pour 1 → `null` nommé ; source non officielle et réserve du témoin servies ; réponse vide ou colonne manquante jamais « aucun split ».
+- **Vérifié** : gel de R57-0 rejoué au chiffre (266, 81 divisions, 174 regroupements, 11 `null`, 37 places) ; lu en réel depuis le poste à 22:36 : mêmes comptes, 0,45 s, 55,8 Ko.
+- **Trouvé** : `test_governance_cache_key_carries_a_shape_version` rougit en local sur `main` aussi, vert en CI : lié au poste, sans rapport.
+- **Suivant** : après la fusion, vérifier le payload MCP de production (l'accès Yahoo depuis Railway) ; puis R57-2 (front) ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-17 22:10 UTC — pilote local (Opus) : R57-0, splits à venir — la mesure, faite depuis le poste
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:01 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#104` (R56-2) ouverte à 21:59, CI verte, à fusionner par le pilote.

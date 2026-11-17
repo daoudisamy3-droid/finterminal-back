@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 06:40 UTC — pilote local (Opus) : R31-2 noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:29 ; `#313` et `#316` sans réponse ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R31-1 (back) → ligne front, R31-2. Trouvée **déjà fusionnée** : `front#95`, à 06:25 UTC, quatre minutes avant ce réveil (la branche `feat/r31-2-fiche-synthese` était encore extraite dans `depot-front`).
+- **Fait** : R31-2 passe `LIVRÉ` `front#95` dans la file et l'état, le lot R31 se clôt. Compteur « PR ouvertes » ramené de 4 à 1.
+- **Vérifié** : `ticker_tear_sheet("AIXA.DE")` en production → `source: composition`, 25/26, ROIC `null` sur `current_debt_not_reported`, huit outils à 200. R31-1 n'est plus « à vérifier ».
+- **Suivant** : R32, indicateurs techniques servis par l'API (première ligne back `PRÊT`).
+
 ## 2026-11-17 05:45 UTC — pilote local (Opus) : R31-1, la fiche synthèse servie
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:29 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#330` fusionnée).

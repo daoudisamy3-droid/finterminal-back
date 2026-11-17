@@ -1,5 +1,23 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 00:30 UTC — pilote local (Opus) : R24-1a, l'erreur de GDPNow selon la position dans le trimestre
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:16 ; ticket `#313` sans réponse ; `#312` en CI ; `#308` et `#310` **fermées en doublon** : `main` (`#311`) a l'arbre exact de leur dernier commit (`f4aed7a`, diff vide).
+- **Choix** : dernière livrée = R24-0 (back), mais aucune ligne `F…` n'est `PRÊT` → première ligne back, R24-1 (Opus), empilée sur `#312`.
+- **Obstacle trouvé** : l'erreur « selon le délai avant publication » de R24-0 ne peut pas se servir, car la date de publication du trimestre en cours n'est connue ni du classeur, ni du calendrier FRED (`macro_calendar` s'arrête au 31/12). R24-1 découpée en R24-1a / R24-1b.
+- **Mesuré** (protocole poussé avant, `43864f8`) : classes sur les jours avant la **fin du trimestre** — **1,311 / 0,921 / 0,707 pt** (574 / 588 / 591 estimations), C7 et C8 passent ; publication à 28 j de la fin en médiane. L'estimation du 9/11 est dans la classe la moins sûre.
+- **Livré** : `#314`, module pur `app/services/gdpnow.py` (relit le classeur réel à l'identique du gel), 19 tests. Aucune route, aucun outil.
+- **Suivant** : R24-1b (clients, route, outil MCP, en Opus) après `#312` et `#314`.
+
+## 2026-11-17 00:45 UTC — pilote local (Opus) : R24-0, est-ce une bonne idée de servir GDPNow ?
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:05 ; aucun ticket `arbitrage` ouvert ; `#308` verte, `#310` et `#311` en CI, laissées au pilote.
+- **Choix** : dernière livrée = R23-2 (front) → première ligne back, R24, découpée en R24-0 / R24-1 / R24-2. Une branche locale `feat/r24-0-gdpnow` jamais poussée (ancien arbitrage) laissée de côté.
+- **Mesuré** (protocole poussé avant, `22a047c`) : les six critères passent. Hors 2020, **0,61 pt** d'erreur moyenne contre **1,51** pour « comme le trimestre d'avant », signe juste 96,5 % ; FRED daté et frais (3,4810 pour 2026T4, le 9 novembre).
+- **Trouvé en relisant, hors protocole** : l'erreur dépend du délai (**1,30 pt** à plus de 60 jours, 0,67 à moins de 30) ; FRED fige parfois une estimation antérieure (2025T4, 2017T3) ; le palmarès de l'Atlanta Fed porte deux dates fausses.
+- **Livré** : `#312` (mesure, source déposée, exception écrite dans `docs/macro-extended.md`). R25 reposée à Daoudi : `#313` (A par défaut : l'exception ne s'étend pas à l'EIA).
+- **Suivant** : R24-1 (route et outil MCP, en Opus) une fois `#312` fusionnée.
+
 ## 2026-11-17 00:25 UTC — pilote local : R23-2 close, Daoudi répond sur `#309`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:03 ; `#308` verte (laissée au pilote), `#310` en CI.

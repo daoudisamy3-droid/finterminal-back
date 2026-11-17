@@ -1,0 +1,274 @@
+{
+  "read_at": "2026-11-17T00:09:38+00:00",
+  "criteria": {
+    "C3_datable": {
+      "days": 0,
+      "pass": true
+    },
+    "C4_fresh": {
+      "days": 0,
+      "pass": true
+    },
+    "C5_history": {
+      "share_agree": 0.967,
+      "pass": true
+    },
+    "C1_useful": {
+      "mae": 0.611,
+      "share_sign_right": 0.965,
+      "pass": true
+    },
+    "C2_beats_naive": {
+      "gain": 0.598,
+      "pass": true
+    },
+    "C6_size": {
+      "bytes": 5309,
+      "pass": true
+    }
+  },
+  "S1_current": {
+    "fred_quarter_start": "2026-10-01",
+    "fred_value": 3.481,
+    "fred_updated": "2026-11-09",
+    "fred_next_release": "Nov 17, 2026",
+    "matched_estimate": {
+      "date": "2026-11-09",
+      "releases": "Wholesale trade",
+      "gdp": 3.480964553754662
+    },
+    "atlanta_last": {
+      "date": "2026-11-09",
+      "releases": "Wholesale trade",
+      "gdp": 3.480964553754662
+    },
+    "estimates_this_quarter": 6
+  },
+  "S2_fred_lag_days": 0,
+  "S3_history": {
+    "quarters": 61,
+    "fred_found": 61,
+    "disagree": [
+      {
+        "quarter_end": "2025-12-31",
+        "fred": 4.2373,
+        "atlanta": 2.999
+      },
+      {
+        "quarter_end": "2017-09-30",
+        "fred": 2.7182,
+        "atlanta": 2.5201
+      }
+    ],
+    "share_agree": 0.967
+  },
+  "S3b_release_dates": [
+    {
+      "quarter_end": "2026-09-30",
+      "track_record": "2026-09-30",
+      "archives": "2026-10-29"
+    },
+    {
+      "quarter_end": "2024-09-30",
+      "track_record": "2024-09-30",
+      "archives": "2024-10-30"
+    },
+    {
+      "quarter_end": "2020-09-30",
+      "track_record": "2020-10-30",
+      "archives": "2020-10-29"
+    }
+  ],
+  "S3c_archive_vs_track": [],
+  "S4_accuracy_all": {
+    "n": 61,
+    "mae": 0.762,
+    "rmse": 1.145,
+    "bias": -0.17,
+    "share_within_1pt": 0.787,
+    "share_sign_right": 0.967,
+    "worst": [
+      {
+        "quarter_end": "2020-09-30",
+        "error": -3.89
+      },
+      {
+        "quarter_end": "2020-03-31",
+        "error": -3.81
+      },
+      {
+        "quarter_end": "2020-12-31",
+        "error": -3.15
+      },
+      {
+        "quarter_end": "2025-03-31",
+        "error": 2.46
+      },
+      {
+        "quarter_end": "2011-12-31",
+        "error": -2.42
+      }
+    ]
+  },
+  "S4_accuracy_ex2020": {
+    "n": 57,
+    "mae": 0.611,
+    "rmse": 0.835,
+    "bias": 0.023,
+    "share_within_1pt": 0.825,
+    "share_sign_right": 0.965,
+    "worst": [
+      {
+        "quarter_end": "2025-03-31",
+        "error": 2.46
+      },
+      {
+        "quarter_end": "2011-12-31",
+        "error": -2.42
+      },
+      {
+        "quarter_end": "2021-09-30",
+        "error": 1.82
+      },
+      {
+        "quarter_end": "2022-03-31",
+        "error": -1.79
+      },
+      {
+        "quarter_end": "2025-12-31",
+        "error": -1.58
+      }
+    ]
+  },
+  "S5_naive_ex2020": {
+    "naive": {
+      "n": 56,
+      "mae": 1.512
+    },
+    "model_same_quarters": {
+      "n": 56,
+      "mae": 0.608
+    }
+  },
+  "S6_revisions": [
+    {
+      "quarter_end": "2025-12-31",
+      "n": 23,
+      "first": [
+        "2025-12-23",
+        2.97
+      ],
+      "last": [
+        "2026-02-19",
+        3.0
+      ],
+      "min": 2.68,
+      "max": 5.45
+    },
+    {
+      "quarter_end": "2026-03-31",
+      "n": 30,
+      "first": [
+        "2026-02-20",
+        3.13
+      ],
+      "last": [
+        "2026-04-29",
+        1.24
+      ],
+      "min": 0.95,
+      "max": 3.21
+    },
+    {
+      "quarter_end": "2026-06-30",
+      "n": 40,
+      "first": [
+        "2026-04-30",
+        3.7
+      ],
+      "last": [
+        "2026-07-28",
+        1.54
+      ],
+      "min": 1.14,
+      "max": 4.3
+    },
+    {
+      "quarter_end": "2026-09-30",
+      "n": 38,
+      "first": [
+        "2026-07-30",
+        4.95
+      ],
+      "last": [
+        "2026-10-28",
+        3.27
+      ],
+      "min": 3.27,
+      "max": 6.18
+    },
+    {
+      "quarter_end": "en cours",
+      "n": 6,
+      "first": [
+        "2026-10-29",
+        3.22
+      ],
+      "last": [
+        "2026-11-09",
+        3.48
+      ],
+      "min": 3.22,
+      "max": 3.74
+    }
+  ],
+  "S7_bea_revision": {
+    "n": 61,
+    "mae_advance_vs_current_vintage": 0.953
+  },
+  "S8_payload_bytes": 5309,
+  "S3d_disagree_dated": [
+    {
+      "quarter_end": "2025-12-31",
+      "fred": 4.2373,
+      "archive_dates_equal": [
+        "2026-01-29"
+      ]
+    },
+    {
+      "quarter_end": "2017-09-30",
+      "fred": 2.7182,
+      "archive_dates_equal": [
+        "2017-10-25"
+      ]
+    }
+  ],
+  "S9_error_by_horizon_ex2020": {
+    "plus_de_60_j": {
+      "n_estimates": 574,
+      "mae": 1.295,
+      "share_within_1pt": 0.469
+    },
+    "30_a_60_j": {
+      "n_estimates": 589,
+      "mae": 0.969,
+      "share_within_1pt": 0.621
+    },
+    "moins_de_30_j": {
+      "n_estimates": 590,
+      "mae": 0.674,
+      "share_within_1pt": 0.78
+    }
+  },
+  "S9_quarters_covered": [
+    "2014-06-30",
+    "…",
+    "2026-09-30"
+  ],
+  "atlanta_workbook": {
+    "bytes": 10987247,
+    "sha256": "891ed121f1d101d54727a023708b6fa01b64dbcae471c5c0e05611fe4ccc8990",
+    "download_seconds": 2.79,
+    "parse_seconds": 0.85
+  }
+}

@@ -144,7 +144,7 @@ def test_exactly_thirty_one_ticker_tools_are_registered(tools: dict):
     Puis 30 avec `ticker_filing_alerts` (alertes de dépôt, lues dans l'index
     `submissions` déjà caché — zéro appel réseau supplémentaire).
     """
-    assert len(tools) == 44  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
+    assert len(tools) == 45  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture : relit huit outils, n'écrit rien), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien), puis `ticker_intraday_volatility` (R48-1, lecture : calcule sur la série horaire déjà servie, n'écrit rien)
     for name in (
         "ticker_filing_alerts",
         "ticker_estimate_revisions",
@@ -198,9 +198,9 @@ def test_the_full_server_exposes_health_plus_the_ticker_family():
 
     names = [t.name for t in asyncio.run(build_server().list_tools())]
 
-    assert len(names) == 104  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
+    assert len(names) == 105  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien), puis `ticker_intraday_volatility` (R48-1, lecture : calcule sur la série horaire déjà servie, n'écrit rien)
     assert "health" in names
-    assert len([n for n in names if n.startswith("ticker_")]) == 44  # + `ticker_equity_valuation` (R36-1, lecture), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien)
+    assert len([n for n in names if n.startswith("ticker_")]) == 45  # + `ticker_equity_valuation` (R36-1, lecture), puis `ticker_also_viewed` (R37-1, lecture : relaie l'ordre de Yahoo, n'écrit rien), puis `ticker_comment_letters` (R39-1, lecture : relit l'index déjà caché, n'écrit rien), puis `ticker_off_exchange_volume` (R41-1, lecture : relaie FINRA, n'écrit rien), puis `ticker_intraday_volatility` (R48-1, lecture : calcule sur la série horaire déjà servie, n'écrit rien)
 
 
 # --- Les schémas d'entrée ----------------------------------------------------

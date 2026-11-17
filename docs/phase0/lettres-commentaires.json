@@ -1,0 +1,448 @@
+{
+ "read_at": "2026-11-17",
+ "symbols": {
+  "RIO": {
+   "recent_rows": 1002,
+   "window": [
+    "2008-02-06",
+    "2026-11-02"
+   ],
+   "years_covered": 18.78,
+   "complete": false,
+   "files_pages": 1,
+   "uploads": 18,
+   "corresps": 20,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 3750,
+   "last_letter": "2015-06-09",
+   "last_letter_age_days": 4179,
+   "threads": [
+    {
+     "start": "2008-08-01",
+     "end": "2008-10-24",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 3,
+     "corresps": 3,
+     "duration_days": 84,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2010-07-06",
+     "end": "2011-02-09",
+     "first_form": "CORRESP",
+     "last_form": "UPLOAD",
+     "uploads": 4,
+     "corresps": 6,
+     "duration_days": 218,
+     "opens_and_closes_with_upload": false
+    },
+    {
+     "start": "2011-09-23",
+     "end": "2011-12-19",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 3,
+     "corresps": 3,
+     "duration_days": 87,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2012-06-22",
+     "end": "2012-09-14",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 3,
+     "corresps": 4,
+     "duration_days": 84,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2013-04-24",
+     "end": "2013-10-18",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 3,
+     "corresps": 2,
+     "duration_days": 177,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2015-05-11",
+     "end": "2015-06-09",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 2,
+     "corresps": 2,
+     "duration_days": 29,
+     "opens_and_closes_with_upload": true
+    }
+   ],
+   "thread_counts": {
+    "90": 7,
+    "180": 6,
+    "365": 3
+   }
+  },
+  "EOG": {
+   "recent_rows": 1001,
+   "window": [
+    "2020-04-14",
+    "2026-11-13"
+   ],
+   "years_covered": 6.59,
+   "complete": false,
+   "files_pages": 2,
+   "uploads": 8,
+   "corresps": 9,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 1677,
+   "last_letter": "2022-09-30",
+   "last_letter_age_days": 1509,
+   "threads": [
+    {
+     "start": "2021-06-23",
+     "end": "2022-02-24",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 6,
+     "corresps": 7,
+     "duration_days": 246,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2022-09-02",
+     "end": "2022-09-30",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 2,
+     "corresps": 2,
+     "duration_days": 28,
+     "opens_and_closes_with_upload": true
+    }
+   ],
+   "thread_counts": {
+    "90": 2,
+    "180": 2,
+    "365": 1
+   }
+  },
+  "TMDX": {
+   "recent_rows": 632,
+   "window": [
+    "2018-10-19",
+    "2026-11-12"
+   ],
+   "years_covered": 8.08,
+   "complete": true,
+   "files_pages": 0,
+   "uploads": 3,
+   "corresps": 8,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 1085,
+   "last_letter": "2020-05-19",
+   "last_letter_age_days": 2373,
+   "threads": [
+    {
+     "start": "2018-11-16",
+     "end": "2019-04-29",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 2,
+     "corresps": 6,
+     "duration_days": 164,
+     "opens_and_closes_with_upload": false
+    },
+    {
+     "start": "2020-05-19",
+     "end": "2020-05-19",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 1,
+     "corresps": 2,
+     "duration_days": 0,
+     "opens_and_closes_with_upload": false
+    }
+   ],
+   "thread_counts": {
+    "90": 3,
+    "180": 2,
+    "365": 2
+   }
+  },
+  "TTAN": {
+   "recent_rows": 346,
+   "window": [
+    "2015-06-16",
+    "2026-11-16"
+   ],
+   "years_covered": 11.42,
+   "complete": true,
+   "files_pages": 0,
+   "uploads": 5,
+   "corresps": 4,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 885,
+   "last_letter": "2024-12-09",
+   "last_letter_age_days": 708,
+   "threads": [
+    {
+     "start": "2024-03-27",
+     "end": "2024-12-09",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 5,
+     "corresps": 4,
+     "duration_days": 257,
+     "opens_and_closes_with_upload": false
+    }
+   ],
+   "thread_counts": {
+    "90": 2,
+    "180": 1,
+    "365": 1
+   }
+  },
+  "RS": {
+   "recent_rows": 1000,
+   "window": [
+    "2011-08-04",
+    "2026-10-28"
+   ],
+   "years_covered": 15.29,
+   "complete": false,
+   "files_pages": 1,
+   "uploads": 2,
+   "corresps": 1,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 297,
+   "last_letter": "2013-06-10",
+   "last_letter_age_days": 4908,
+   "threads": [
+    {
+     "start": "2013-05-06",
+     "end": "2013-06-10",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 2,
+     "corresps": 1,
+     "duration_days": 35,
+     "opens_and_closes_with_upload": true
+    }
+   ],
+   "thread_counts": {
+    "90": 1,
+    "180": 1,
+    "365": 1
+   }
+  },
+  "MPWR": {
+   "recent_rows": 1005,
+   "window": [
+    "2019-12-17",
+    "2026-11-16"
+   ],
+   "years_covered": 6.92,
+   "complete": false,
+   "files_pages": 2,
+   "uploads": 0,
+   "corresps": 0,
+   "core_types": [],
+   "served_bytes": 2,
+   "last_letter": null,
+   "threads": [],
+   "thread_counts": {
+    "90": 0,
+    "180": 0,
+    "365": 0
+   }
+  },
+  "KEX": {
+   "recent_rows": 1002,
+   "window": [
+    "2015-05-06",
+    "2026-11-06"
+   ],
+   "years_covered": 11.53,
+   "complete": false,
+   "files_pages": 1,
+   "uploads": 7,
+   "corresps": 4,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 1084,
+   "last_letter": "2020-12-14",
+   "last_letter_age_days": 2164,
+   "threads": [
+    {
+     "start": "2017-12-19",
+     "end": "2018-01-19",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 2,
+     "corresps": 1,
+     "duration_days": 31,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2018-11-27",
+     "end": "2019-03-08",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 3,
+     "corresps": 2,
+     "duration_days": 101,
+     "opens_and_closes_with_upload": true
+    },
+    {
+     "start": "2020-12-02",
+     "end": "2020-12-14",
+     "first_form": "UPLOAD",
+     "last_form": "UPLOAD",
+     "uploads": 2,
+     "corresps": 1,
+     "duration_days": 12,
+     "opens_and_closes_with_upload": true
+    }
+   ],
+   "thread_counts": {
+    "90": 3,
+    "180": 3,
+    "365": 2
+   }
+  },
+  "ARDX": {
+   "recent_rows": 1006,
+   "window": [
+    "2016-01-14",
+    "2026-11-03"
+   ],
+   "years_covered": 10.84,
+   "complete": false,
+   "files_pages": 1,
+   "uploads": 4,
+   "corresps": 5,
+   "core_types": [
+    "CORRESP:CORRESP",
+    "UPLOAD:LETTER"
+   ],
+   "served_bytes": 887,
+   "last_letter": "2023-01-24",
+   "last_letter_age_days": 1393,
+   "threads": [
+    {
+     "start": "2016-08-19",
+     "end": "2016-08-22",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 1,
+     "corresps": 1,
+     "duration_days": 3,
+     "opens_and_closes_with_upload": false
+    },
+    {
+     "start": "2017-05-02",
+     "end": "2017-05-03",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 1,
+     "corresps": 1,
+     "duration_days": 1,
+     "opens_and_closes_with_upload": false
+    },
+    {
+     "start": "2020-07-14",
+     "end": "2020-07-31",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 1,
+     "corresps": 2,
+     "duration_days": 17,
+     "opens_and_closes_with_upload": false
+    },
+    {
+     "start": "2023-01-23",
+     "end": "2023-01-24",
+     "first_form": "UPLOAD",
+     "last_form": "CORRESP",
+     "uploads": 1,
+     "corresps": 1,
+     "duration_days": 1,
+     "opens_and_closes_with_upload": false
+    }
+   ],
+   "thread_counts": {
+    "90": 4,
+    "180": 4,
+    "365": 3
+   }
+  }
+ },
+ "panel": {
+  "read": [
+   "RIO",
+   "EOG",
+   "TMDX",
+   "TTAN",
+   "RS",
+   "MPWR",
+   "KEX",
+   "ARDX"
+  ],
+  "with_letters": [
+   "RIO",
+   "EOG",
+   "TMDX",
+   "TTAN",
+   "RS",
+   "KEX",
+   "ARDX"
+  ],
+  "without_letters_in_window": [
+   "MPWR"
+  ],
+  "threads": 19,
+  "threads_opening_and_closing_with_upload": 11,
+  "thread_duration_days": {
+   "median": 35,
+   "min": 0,
+   "max": 257
+  },
+  "heaviest": "RIO",
+  "heaviest_bytes": 3750
+ },
+ "verdict": {
+  "C1_index_dates_enough": true,
+  "C1_failing": [],
+  "C2_threads_readable": false,
+  "C2_share": 0.5789,
+  "C3_rule_stable": false,
+  "C3_share": 0.1429,
+  "C3_unstable": [
+   "RIO",
+   "EOG",
+   "TMDX",
+   "TTAN",
+   "KEX",
+   "ARDX"
+  ],
+  "C4_block_fits": true
+ }
+}

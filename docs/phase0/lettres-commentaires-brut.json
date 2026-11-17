@@ -1,0 +1,967 @@
+{
+ "read_at": "2026-11-17",
+ "tool": "ticker_filings",
+ "symbols": {
+  "RIO": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1002,
+   "oldest_filing_date": "2008-02-06",
+   "newest_filing_date": "2026-11-02",
+   "files_pages": 1,
+   "rows": [
+    {
+     "form": "UPLOAD",
+     "filingDate": "2015-06-09",
+     "acceptanceDateTime": "2015-06-09T19:33:12.000Z",
+     "accessionNumber": "0000000000-15-030699",
+     "size": 36973,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2015-06-05",
+     "acceptanceDateTime": "2015-06-05T15:59:09.000Z",
+     "accessionNumber": "0001003297-15-000247",
+     "size": 44344,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2015-05-13",
+     "acceptanceDateTime": "2015-05-13T20:10:15.000Z",
+     "accessionNumber": "0001003297-15-000220",
+     "size": 18042,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2015-05-11",
+     "acceptanceDateTime": "2015-05-11T19:23:25.000Z",
+     "accessionNumber": "0000000000-15-025587",
+     "size": 165643,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2013-10-18",
+     "acceptanceDateTime": "2013-10-18T21:56:24.000Z",
+     "accessionNumber": "0000000000-13-057515",
+     "size": 34856,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2013-07-31",
+     "acceptanceDateTime": "2013-07-31T20:05:28.000Z",
+     "accessionNumber": "0001003297-13-000354",
+     "size": 58291,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2013-06-19",
+     "acceptanceDateTime": "2013-06-19T20:35:26.000Z",
+     "accessionNumber": "0000000000-13-033547",
+     "size": 165952,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2013-05-22",
+     "acceptanceDateTime": "2013-05-22T19:23:05.000Z",
+     "accessionNumber": "0001003297-13-000231",
+     "size": 69960,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2013-04-24",
+     "acceptanceDateTime": "2013-04-24T21:44:36.000Z",
+     "accessionNumber": "0000000000-13-022252",
+     "size": 170396,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2012-09-14",
+     "acceptanceDateTime": "2012-09-14T14:34:30.000Z",
+     "accessionNumber": "0000000000-12-050259",
+     "size": 34960,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2012-09-06",
+     "acceptanceDateTime": "2012-09-06T18:59:04.000Z",
+     "accessionNumber": "0001003297-12-000396",
+     "size": 39377,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2012-08-15",
+     "acceptanceDateTime": "2012-08-15T21:33:05.000Z",
+     "accessionNumber": "0001003297-12-000370",
+     "size": 10242,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2012-08-10",
+     "acceptanceDateTime": "2012-08-10T18:11:45.000Z",
+     "accessionNumber": "0000000000-12-043377",
+     "size": 144914,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2012-07-20",
+     "acceptanceDateTime": "2012-07-20T17:33:47.000Z",
+     "accessionNumber": "0001003297-12-000311",
+     "size": 95596,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2012-06-28",
+     "acceptanceDateTime": "2012-06-28T15:27:52.000Z",
+     "accessionNumber": "0001003297-12-000275",
+     "size": 16388,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2012-06-22",
+     "acceptanceDateTime": "2012-06-22T20:46:35.000Z",
+     "accessionNumber": "0000000000-12-032926",
+     "size": 132844,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2011-12-19",
+     "acceptanceDateTime": "2011-12-19T23:42:07.000Z",
+     "accessionNumber": "0000000000-11-072559",
+     "size": 46144,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2011-12-01",
+     "acceptanceDateTime": "2011-12-01T22:12:11.000Z",
+     "accessionNumber": "0001193125-11-327636",
+     "size": 50857,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2011-11-17",
+     "acceptanceDateTime": "2011-11-17T17:26:24.000Z",
+     "accessionNumber": "0000000000-11-066759",
+     "size": 49980,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2011-10-25",
+     "acceptanceDateTime": "2011-10-25T20:47:26.000Z",
+     "accessionNumber": "0001193125-11-280369",
+     "size": 154966,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2011-09-30",
+     "acceptanceDateTime": "2011-09-30T16:02:27.000Z",
+     "accessionNumber": "0000891836-11-000145",
+     "size": 16414,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2011-09-23",
+     "acceptanceDateTime": "2011-09-23T16:13:54.000Z",
+     "accessionNumber": "0000000000-11-056760",
+     "size": 64082,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2011-02-09",
+     "acceptanceDateTime": "2011-02-09T18:33:49.000Z",
+     "accessionNumber": "0000000000-11-008629",
+     "size": 27074,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2010-11-09",
+     "acceptanceDateTime": "2010-11-09T18:05:02.000Z",
+     "accessionNumber": "0000950123-10-103071",
+     "size": 22637,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2010-10-26",
+     "acceptanceDateTime": "2010-10-26T15:18:09.000Z",
+     "accessionNumber": "0000891836-10-000188",
+     "size": 18714,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2010-10-22",
+     "acceptanceDateTime": "2010-10-22T18:12:56.000Z",
+     "accessionNumber": "0000000000-10-062558",
+     "size": 44314,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2010-09-27",
+     "acceptanceDateTime": "2010-09-27T18:03:52.000Z",
+     "accessionNumber": "0000950123-10-089139",
+     "size": 48391,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2010-09-08",
+     "acceptanceDateTime": "2010-09-08T13:58:09.000Z",
+     "accessionNumber": "0000891836-10-000161",
+     "size": 19853,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2010-08-31",
+     "acceptanceDateTime": "2010-08-31T19:17:36.000Z",
+     "accessionNumber": "0000000000-10-050576",
+     "size": 44938,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2010-08-03",
+     "acceptanceDateTime": "2010-08-03T20:29:42.000Z",
+     "accessionNumber": "0000950123-10-071817",
+     "size": 49838,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2010-07-28",
+     "acceptanceDateTime": "2010-07-28T15:54:11.000Z",
+     "accessionNumber": "0000000000-10-042681",
+     "size": 61630,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2010-07-06",
+     "acceptanceDateTime": "2010-07-06T18:06:23.000Z",
+     "accessionNumber": "0000891836-10-000121",
+     "size": 17882,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2008-10-24",
+     "acceptanceDateTime": "2008-10-24T15:33:52.000Z",
+     "accessionNumber": "0000000000-08-053219",
+     "size": 36067,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2008-10-14",
+     "acceptanceDateTime": "2008-10-14T15:36:34.000Z",
+     "accessionNumber": "0000891836-08-000213",
+     "size": 11314,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2008-10-08",
+     "acceptanceDateTime": "2008-10-08T15:27:26.000Z",
+     "accessionNumber": "0000000000-08-050688",
+     "size": 39695,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2008-09-16",
+     "acceptanceDateTime": "2008-09-16T19:52:53.000Z",
+     "accessionNumber": "0000891836-08-000186",
+     "size": 49116,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2008-08-06",
+     "acceptanceDateTime": "2008-08-06T19:19:53.000Z",
+     "accessionNumber": "0000891836-08-000147",
+     "size": 4802,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2008-08-01",
+     "acceptanceDateTime": "2008-08-01T12:06:54.000Z",
+     "accessionNumber": "0000000000-08-038416",
+     "size": 61353,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  },
+  "EOG": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1001,
+   "oldest_filing_date": "2020-04-14",
+   "newest_filing_date": "2026-11-13",
+   "files_pages": 2,
+   "rows": [
+    {
+     "form": "UPLOAD",
+     "filingDate": "2022-09-30",
+     "acceptanceDateTime": "2022-09-30T13:30:03.000Z",
+     "accessionNumber": "0000000000-22-010755",
+     "size": 39661,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2022-09-23",
+     "acceptanceDateTime": "2022-09-23T18:23:11.000Z",
+     "accessionNumber": "0000821189-22-000044",
+     "size": 116210,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2022-09-12",
+     "acceptanceDateTime": "2022-09-12T17:50:58.000Z",
+     "accessionNumber": "0001193125-22-242719",
+     "size": 13974,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2022-09-02",
+     "acceptanceDateTime": "2022-09-02T12:30:04.000Z",
+     "accessionNumber": "0000000000-22-009556",
+     "size": 53900,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2022-02-24",
+     "acceptanceDateTime": "2022-02-24T21:30:04.000Z",
+     "accessionNumber": "0000000000-22-002136",
+     "size": 39677,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2022-02-15",
+     "acceptanceDateTime": "2022-02-15T22:43:21.000Z",
+     "accessionNumber": "0000821189-22-000007",
+     "size": 43962,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2022-01-31",
+     "acceptanceDateTime": "2022-01-31T19:56:25.000Z",
+     "accessionNumber": "0000821189-22-000003",
+     "size": 15911,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2022-01-18",
+     "acceptanceDateTime": "2022-01-18T18:30:06.000Z",
+     "accessionNumber": "0000000000-22-000605",
+     "size": 46957,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2021-11-30",
+     "acceptanceDateTime": "2021-11-30T22:51:36.000Z",
+     "accessionNumber": "0000821189-21-000094",
+     "size": 78621,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2021-11-05",
+     "acceptanceDateTime": "2021-11-05T15:23:35.000Z",
+     "accessionNumber": "0000821189-21-000091",
+     "size": 15921,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2021-10-29",
+     "acceptanceDateTime": "2021-10-29T22:30:05.000Z",
+     "accessionNumber": "0000000000-21-013206",
+     "size": 47483,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2021-10-06",
+     "acceptanceDateTime": "2021-10-06T21:12:05.000Z",
+     "accessionNumber": "0000821189-21-000078",
+     "size": 47770,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2021-09-17",
+     "acceptanceDateTime": "2021-09-17T16:34:00.000Z",
+     "accessionNumber": "0001193125-21-275877",
+     "size": 13826,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2021-09-09",
+     "acceptanceDateTime": "2021-09-09T20:30:11.000Z",
+     "accessionNumber": "0000000000-21-010990",
+     "size": 46267,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2021-08-10",
+     "acceptanceDateTime": "2021-08-10T18:30:04.000Z",
+     "accessionNumber": "0000000000-21-009784",
+     "size": 39573,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2021-07-23",
+     "acceptanceDateTime": "2021-07-23T22:19:58.000Z",
+     "accessionNumber": "0001193125-21-223209",
+     "size": 28520,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2021-06-23",
+     "acceptanceDateTime": "2021-06-23T20:30:04.000Z",
+     "accessionNumber": "0000000000-21-007741",
+     "size": 46003,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  },
+  "TMDX": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 632,
+   "oldest_filing_date": "2018-10-19",
+   "newest_filing_date": "2026-11-12",
+   "files_pages": 0,
+   "rows": [
+    {
+     "form": "CORRESP",
+     "filingDate": "2020-05-19",
+     "acceptanceDateTime": "2020-05-19T20:41:56.000Z",
+     "accessionNumber": "0001193125-20-146202",
+     "size": 16510,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2020-05-19",
+     "acceptanceDateTime": "2020-05-19T20:27:56.000Z",
+     "accessionNumber": "0001193125-20-146178",
+     "size": 6823,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2020-05-19",
+     "acceptanceDateTime": "2020-05-19T19:37:16.000Z",
+     "accessionNumber": "0000000000-20-004452",
+     "size": 43490,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-04-29",
+     "acceptanceDateTime": "2019-04-30T01:28:55.000Z",
+     "accessionNumber": "0001193125-19-126470",
+     "size": 13921,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-04-29",
+     "acceptanceDateTime": "2019-04-29T19:17:03.000Z",
+     "accessionNumber": "0001193125-19-124961",
+     "size": 10084,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-04-29",
+     "acceptanceDateTime": "2019-04-29T19:14:57.000Z",
+     "accessionNumber": "0001193125-19-124949",
+     "size": 7742,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-04-22",
+     "acceptanceDateTime": "2019-04-22T10:13:02.000Z",
+     "accessionNumber": "0001193125-19-112724",
+     "size": 20873,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2019-04-18",
+     "acceptanceDateTime": "2019-04-18T21:23:56.000Z",
+     "accessionNumber": "0000000000-19-007326",
+     "size": 47966,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-04-16",
+     "acceptanceDateTime": "2019-04-16T20:24:56.000Z",
+     "accessionNumber": "0001193125-19-107860",
+     "size": 69000,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-04-10",
+     "acceptanceDateTime": "2019-04-10T20:42:03.000Z",
+     "accessionNumber": "0001193125-19-102875",
+     "size": 46237,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2018-11-16",
+     "acceptanceDateTime": "2018-11-16T13:42:01.000Z",
+     "accessionNumber": "0000000000-18-035520",
+     "size": 62046,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  },
+  "TTAN": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 346,
+   "oldest_filing_date": "2015-06-16",
+   "newest_filing_date": "2026-11-16",
+   "files_pages": 0,
+   "rows": [
+    {
+     "form": "CORRESP",
+     "filingDate": "2024-12-09",
+     "acceptanceDateTime": "2024-12-09T22:15:00.000Z",
+     "accessionNumber": "0001193125-24-273527",
+     "size": 9538,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2024-12-09",
+     "acceptanceDateTime": "2024-12-09T22:14:09.000Z",
+     "accessionNumber": "0001193125-24-273525",
+     "size": 9330,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2024-12-03",
+     "acceptanceDateTime": "2024-12-03T11:08:25.000Z",
+     "accessionNumber": "0001193125-24-269346",
+     "size": 30173,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2024-11-26",
+     "acceptanceDateTime": "2024-11-26T19:36:06.000Z",
+     "accessionNumber": "0000000000-24-013123",
+     "size": 44045,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2024-11-18",
+     "acceptanceDateTime": "2024-11-18T16:04:55.000Z",
+     "accessionNumber": "0001193125-24-260617",
+     "size": 31155,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2024-11-04",
+     "acceptanceDateTime": "2024-11-04T19:36:08.000Z",
+     "accessionNumber": "0000000000-24-012237",
+     "size": 45793,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2024-10-01",
+     "acceptanceDateTime": "2024-10-01T21:36:07.000Z",
+     "accessionNumber": "0000000000-24-011124",
+     "size": 43246,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2024-04-26",
+     "acceptanceDateTime": "2024-04-26T19:36:05.000Z",
+     "accessionNumber": "0000000000-24-004693",
+     "size": 43371,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2024-03-27",
+     "acceptanceDateTime": "2024-03-27T20:36:03.000Z",
+     "accessionNumber": "0000000000-24-003328",
+     "size": 57003,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  },
+  "RS": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1000,
+   "oldest_filing_date": "2011-08-04",
+   "newest_filing_date": "2026-10-28",
+   "files_pages": 1,
+   "rows": [
+    {
+     "form": "UPLOAD",
+     "filingDate": "2013-06-10",
+     "acceptanceDateTime": "2013-06-10T19:13:46.000Z",
+     "accessionNumber": "0000000000-13-031508",
+     "size": 36716,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2013-05-16",
+     "acceptanceDateTime": "2013-05-16T22:58:59.000Z",
+     "accessionNumber": "0001104659-13-042548",
+     "size": 56844,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2013-05-06",
+     "acceptanceDateTime": "2013-05-06T18:35:06.000Z",
+     "accessionNumber": "0000000000-13-024676",
+     "size": 157054,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  },
+  "MPWR": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1005,
+   "oldest_filing_date": "2019-12-17",
+   "newest_filing_date": "2026-11-16",
+   "files_pages": 2,
+   "rows": []
+  },
+  "KEX": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1002,
+   "oldest_filing_date": "2015-05-06",
+   "newest_filing_date": "2026-11-06",
+   "files_pages": 1,
+   "rows": [
+    {
+     "form": "UPLOAD",
+     "filingDate": "2020-12-14",
+     "acceptanceDateTime": "2020-12-14T15:30:04.000Z",
+     "accessionNumber": "0000000000-20-011921",
+     "size": 39595,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2020-12-11",
+     "acceptanceDateTime": "2020-12-11T13:52:22.000Z",
+     "accessionNumber": "0001140361-20-028107",
+     "size": 18593,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2020-12-02",
+     "acceptanceDateTime": "2020-12-02T22:17:12.000Z",
+     "accessionNumber": "0000000000-20-011556",
+     "size": 43381,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2019-03-08",
+     "acceptanceDateTime": "2019-03-08T20:29:14.000Z",
+     "accessionNumber": "0000000000-19-004305",
+     "size": 45518,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2019-03-04",
+     "acceptanceDateTime": "2019-03-04T21:45:52.000Z",
+     "accessionNumber": "0001140361-19-004337",
+     "size": 47314,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2019-02-19",
+     "acceptanceDateTime": "2019-02-19T16:29:26.000Z",
+     "accessionNumber": "0000000000-19-002615",
+     "size": 50627,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2018-12-11",
+     "acceptanceDateTime": "2018-12-11T19:32:59.000Z",
+     "accessionNumber": "0001140361-18-044919",
+     "size": 61470,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2018-11-27",
+     "acceptanceDateTime": "2018-11-27T17:34:27.000Z",
+     "accessionNumber": "0000000000-18-036331",
+     "size": 46014,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2018-01-19",
+     "acceptanceDateTime": "2018-01-19T17:48:17.000Z",
+     "accessionNumber": "0000000000-18-001996",
+     "size": 35569,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2018-01-02",
+     "acceptanceDateTime": "2018-01-02T23:10:10.000Z",
+     "accessionNumber": "0001140361-18-000250",
+     "size": 51452,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2017-12-19",
+     "acceptanceDateTime": "2017-12-19T20:04:29.000Z",
+     "accessionNumber": "0000000000-17-044212",
+     "size": 147565,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  },
+  "ARDX": {
+   "http_status": 200,
+   "source": "edgar",
+   "recent_rows": 1006,
+   "oldest_filing_date": "2016-01-14",
+   "newest_filing_date": "2026-11-03",
+   "files_pages": 1,
+   "rows": [
+    {
+     "form": "CORRESP",
+     "filingDate": "2023-01-24",
+     "acceptanceDateTime": "2023-01-24T22:22:53.000Z",
+     "accessionNumber": "0001193125-23-014332",
+     "size": 7106,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2023-01-23",
+     "acceptanceDateTime": "2023-01-23T21:30:10.000Z",
+     "accessionNumber": "0000000000-23-000732",
+     "size": 40187,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2020-07-31",
+     "acceptanceDateTime": "2020-07-31T12:35:38.000Z",
+     "accessionNumber": "0001104659-20-088661",
+     "size": 12475,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2020-07-23",
+     "acceptanceDateTime": "2020-07-23T22:32:32.000Z",
+     "accessionNumber": "0001558370-20-008360",
+     "size": 40159,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2020-07-14",
+     "acceptanceDateTime": "2020-07-14T20:54:12.000Z",
+     "accessionNumber": "0000000000-20-006382",
+     "size": 45215,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2017-05-03",
+     "acceptanceDateTime": "2017-05-03T10:08:04.000Z",
+     "accessionNumber": "0001193125-17-154889",
+     "size": 5864,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2017-05-02",
+     "acceptanceDateTime": "2017-05-02T20:12:58.000Z",
+     "accessionNumber": "0000000000-17-015316",
+     "size": 134368,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    },
+    {
+     "form": "CORRESP",
+     "filingDate": "2016-08-22",
+     "acceptanceDateTime": "2016-08-22T19:01:02.000Z",
+     "accessionNumber": "0001193125-16-687454",
+     "size": 7630,
+     "primaryDocument": "filename1.htm",
+     "core_type": "CORRESP"
+    },
+    {
+     "form": "UPLOAD",
+     "filingDate": "2016-08-19",
+     "acceptanceDateTime": "2016-08-19T18:55:28.000Z",
+     "accessionNumber": "0000000000-16-089357",
+     "size": 154041,
+     "primaryDocument": "filename1.pdf",
+     "core_type": "LETTER"
+    }
+   ]
+  }
+ }
+}

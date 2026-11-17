@@ -1133,6 +1133,13 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Rend 200 avec `data` vide quand aucune source ne répond, y compris sur
         un symbole inexistant : vérifier l'existence d'un ticker par
         `ticker_profile` ou `ticker_peers`, seuls à rendre un 404 franc.
+
+        Hors US, repli par recherche Yahoo sur le nom de l'émetteur
+        (`source: yahoo_search`) : `name_search` dit le nom envoyé et compte
+        articles lus, rattachés, écartés ; chaque article dit par
+        `attached_by` s'il est étiqueté à la cotation ou titré au nom — jamais
+        « il porte sur l'émetteur ». `status: empty_read` est une lecture vide
+        de Yahoo, pas une absence d'actualités.
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/news", {"limit": limit})
 

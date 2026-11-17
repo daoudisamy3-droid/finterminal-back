@@ -57,6 +57,7 @@ from app.services import (
     eur_equivalent,
     filing_alerts,
     listing_metadata,
+    news_name_search,
     normalize,
     off_exchange,
     peer_selection,
@@ -1926,9 +1927,19 @@ async def get_news(
     méthode interrogeait `/quote`, brûlait un crédit et rendait toujours `[]`.
     Une cotation non US sort donc maintenant en `source: "none"` plutôt qu'en
     `source: "twelvedata"` avec une liste vide.
+
+    **Hors US, quand rien n'a répondu : la recherche Yahoo par le nom** (R46-1,
+    `app/services/news_name_search.py`), `source: "yahoo_search"`. Le bloc
+    `name_search` est servi À CÔTÉ de `data` : nom envoyé, champ lu, articles
+    lus, rattachés, écartés, et `status` — `empty_read` quand Yahoo rend une
+    liste vide en 200, qu'on ne lit jamais comme « aucun article » (R46-0b
+    §5.2 : 0 puis 50, 50, 50 sur la même requête). Chaque article dit par
+    `attached_by` s'il est étiqueté à la cotation, titré au nom, ou les deux.
+    Repli non tenté (titre US, ou une source a répondu) ou impossible :
+    `name_search: null` et `name_search_unavailable_reason`.
     """
     symbol = symbol.upper()
-    fmp, _, _ = services
+    fmp, _, yfsvc = services
     finnhub = getattr(request.app.state, "finnhub", None)
 
     to_date = date.today()
@@ -1956,7 +1967,48 @@ async def get_news(
         for name in ROUTING_POLICY["news"]
         if name in builders and (name != "finnhub" or us_listed)
     ]
-    return await _route_chain(symbol, "news", sources)
+    payload = await _route_chain(symbol, "news", sources)
+    if us_listed or payload["source"] != "none":
+        payload["name_search"] = None
+        payload["name_search_unavailable_reason"] = "not_attempted"
+        return payload
+    return await _news_by_name(symbol, limit, yfsvc, payload)
+
+
+async def _news_by_name(
+    symbol: str, limit: int, yfsvc: YFinanceService, payload: dict[str, Any]
+) -> dict[str, Any]:
+    """Repli hors US de `/news` : recherche Yahoo par le nom (R46-1)."""
+    reason: str | None = None
+    try:
+        raw, field = news_name_search.pick_name(await yfsvc.get_info(symbol))
+        if raw is None:
+            reason = "name_unavailable"
+        else:
+            query = news_name_search.reduce_name(raw)
+            articles = await yfsvc.search_news(query)
+    except TickerNotFoundError:
+        reason = "not_found_by_source"
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.info("recherche d'actualites par nom %s indisponible : %s", symbol, e)
+        reason = "source_unavailable"
+    if reason is not None:
+        payload["name_search"] = None
+        payload["name_search_unavailable_reason"] = reason
+        return payload
+    kept, discarded = news_name_search.attach(symbol, query, articles)
+    payload["source"] = "yahoo_search"
+    payload["data"] = kept[:limit]
+    payload["name_search"] = {
+        "query": query,
+        "name_field": field,
+        "status": "read" if articles else "empty_read",
+        "read": len(articles),
+        "attached": len(kept),
+        "discarded": discarded,
+    }
+    payload["name_search_unavailable_reason"] = None
+    return payload
 
 
 @router.get("/{symbol}/filings")

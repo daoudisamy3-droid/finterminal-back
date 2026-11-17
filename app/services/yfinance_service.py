@@ -63,6 +63,13 @@ _INTRADAY_TTL_KEY = "ohlcv_intraday_bucket"
 # docs/phase0/surprises-profondeur.md.
 EARNINGS_DATES_LIMIT = 40
 
+# Recherche Yahoo des actualités hors US (R46-1) : l'adresse, le nombre et les
+# champs de la lecture mesurée en R46-0b (`docs/phase0/actualites-hors-us-nom-long.md`),
+# plus `link`, que la mesure ne figeait pas et que la route sert.
+NEWS_SEARCH_URL = "https://query2.finance.yahoo.com/v1/finance/search"
+NEWS_SEARCH_COUNT = 50
+NEWS_SEARCH_FIELDS = ("uuid", "providerPublishTime", "publisher", "title", "type", "relatedTickers", "link")
+
 _HISTORY_TTL_KEY: dict[str, str] = {
     interval: _INTRADAY_TTL_KEY for interval in INTRADAY_BUCKET_MINUTES
 }
@@ -1195,6 +1202,38 @@ class YFinanceService:
             return list(news)
 
         return await self._get_or_fetch(symbol, "news", "news", _fetch)
+
+    async def search_news(self, query: str) -> list[dict[str, Any]]:
+        """Articles de la recherche Yahoo pour `query` (R46-1), 50 au plus.
+
+        **Une liste VIDE n'est jamais mise en cache.** Mesuré le 2026-11-17 à
+        R46-0b §5.2 : `toyota motor` rendait 0 article en 200, puis 50, 50, 50
+        quarante secondes plus tard. Cacher ce vide une heure servirait une
+        absence qui n'en est pas une. Statut autre que 200 → `SourceUnavailableError`.
+        """
+        cache_key = Cache.build_key("yfinance", "news_search_v1", query)
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        def _fetch() -> list[dict[str, Any]]:
+            resp = self.session.get(
+                NEWS_SEARCH_URL,
+                params={"q": query, "newsCount": NEWS_SEARCH_COUNT, "quotesCount": 1},
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                raise SourceUnavailableError("yahoo_search", f"HTTP {resp.status_code}")
+            return [
+                {k: a.get(k) for k in NEWS_SEARCH_FIELDS}
+                for a in (resp.json().get("news") or [])
+                if isinstance(a, dict)
+            ]
+
+        articles = await self._safe_call(_fetch)
+        if articles:
+            await self.cache.set(cache_key, articles, CACHE_TTL["news"])
+        return articles
 
     async def get_price_target(self, symbol: str) -> dict[str, Any]:
         """Objectifs de cours : `analyst_price_targets` + compte d'analystes.

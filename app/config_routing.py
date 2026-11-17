@@ -23,6 +23,11 @@ ROUTING_POLICY: dict[str, list[str]] = {
     # câblé dans cette route, et l'écrire ici sans l'y brancher reproduirait
     # exactement le défaut qu'on referme : une politique que la route ne suit
     # pas (`AUDIT_DATA.md` §4.6).
+    #
+    # Hors US, quand cette chaîne n'a rien rendu, la route tente la recherche
+    # Yahoo par NOM (R46-1, `source: "yahoo_search"`). Elle n'est pas dans
+    # cette liste parce qu'elle n'est pas une source de plus pour un titre US :
+    # elle n'est tentée que hors US, et `yfinance .news` reste mort (R46-0).
     "news": ["finnhub", "fmp"],
     # Quote : **yfinance en tête depuis le 2026-09-18**. FMP a servi 0 des 7
     # symboles froids mesurés ce jour-là, et `health?deep` — qui pingue

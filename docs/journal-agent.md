@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 17:52 UTC — pilote local (Opus) : R48-1, profil de volatilité horaire — le bloc servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:27 ; `#339` sans réponse nouvelle (pas de relance) ; `#360` ouverte, CI en cours.
+- **Choix** : dernière livrée = R48-0 (back), aucune ligne `F…` `PRÊT` → R48-1, première ligne back `PRÊT` ; branche tirée de celle de `#360` (fichiers d'état communs).
+- **Livré** (`#361`) : route `/ticker/{s}/intraday-volatility` + outil `ticker_intraday_volatility` (105). Le module rejoue le gel de R48-0 à 1e-4 ; la première séance coupée par la fenêtre est écartée et nommée.
+- **Trouvé** : une garde du lot horaire interdisait tout outil au nom « intraday » — elle vise une seconde série ; ce profil y est exempté nommément. `test_governance.py` échoue (2) sur le poste avec ou sans ce lot : propre au poste, pas à cette PR.
+- **Suivant** : R48-2 (front) dès la fusion de `#360` puis `#361` ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-17 17:45 UTC — pilote local (Opus) : R48-0, profil de volatilité horaire — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:20 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

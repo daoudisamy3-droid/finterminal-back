@@ -215,6 +215,18 @@ CBOE_SKEW_HISTORY_URL: str = (
 CBOE_RATE_LIMIT_PER_SEC: float = 2.0
 CBOE_RATE_BURST: int = 10
 
+# Atlanta Fed — classeur du modèle GDPNow (R24-1b), sans clé.
+#
+# Palmarès, évolution du trimestre et erreur selon la position de l'estimation
+# (`docs/phase0/gdpnow.md` §6) : FRED ne les a pas, ou les a faux (§5.3).
+# 10 987 247 octets, 2,8 s de téléchargement et 0,85 s de lecture mesurés le
+# 2026-11-17 depuis le poste, par `curl_cffi` (Chrome 124) ; la joignabilité
+# depuis Railway n'est pas mesurée : un refus s'y lit en `unavailable_reason`.
+ATLANTAFED_GDPNOW_XLSX_URL: str = (
+    "https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/"
+    "research-and-data/data/gdpnow/GDPTrackingModelDataAndForecasts.xlsx"
+)
+
 # Bundesbank — rendement quotidien du Bund 10 ans (`BBSIS`), sans clé.
 #
 # Second objet de la feuille « Courbe des taux zone euro, Bund 10 ans » : le
@@ -465,6 +477,15 @@ CACHE_TTL: dict[str, int] = {
     "cboe_quotes": 300,
     "cboe_settlement": 1800,
     "cboe_skew_history": 21600,
+    # GDPNow (R24-1b). L'Atlanta Fed publie 6 à 8 estimations par mois, le
+    # jour même des statistiques qui les nourrissent (Phase 0 §5.4 : 6
+    # estimations du 29/10 au 09/11) : la valeur FRED à 1 h. Le classeur (11 Mo,
+    # ~3,6 s à froid) à 6 h et non aux 24 h de la file : à 24 h, son évolution
+    # manquerait la dernière estimation jusqu'au lendemain de chaque mise à
+    # jour, et `workbook_estimate_date` sortirait `null` ce jour-là ; quatre
+    # lectures par jour au plus.
+    "gdpnow_fred": 3600,
+    "gdpnow_workbook": 21600,
     "markets": 300,
     "ipo_calendar": 3600,
     "earnings_calendar": 3600,

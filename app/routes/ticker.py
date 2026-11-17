@@ -2954,6 +2954,12 @@ async def get_equity_valuation(
     de son exercice, valeur servie avec son signe. Déposant 20-F ou 40-F :
     `foreign_private_issuer_adr_ratio_unknown`, comme `/dcf`.
 
+    Multiples justifiés (`justified_multiples`, forme v2, R38-1) : mesures
+    dans `docs/phase0/multiples-justifies.md` §5. Croissances implicites
+    d'abord, puis les grilles du P/B (0 à 3 %) et du P/E en avant (1 à
+    3 %) ; aucune croissance par défaut (la croissance durable dépassait r
+    sur 6 distributeurs sur 6).
+
     US uniquement → 404 `out_of_coverage`. `stage_one_years` hors {5, 10} →
     422 avant tout appel.
     """

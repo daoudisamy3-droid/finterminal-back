@@ -1,0 +1,349 @@
+{
+ "rows_read": {
+  "past": 458,
+  "future": 266
+ },
+ "duplicates": {
+  "past": 0,
+  "future": 0
+ },
+ "rows": {
+  "past": 458,
+  "future": 266
+ },
+ "C1": true,
+ "places": {
+  "US": 156,
+  "F": 87,
+  "SG": 55,
+  "MU": 49,
+  "DU": 39,
+  "HM": 30,
+  "AX": 29,
+  "HA": 28,
+  "KQ": 23,
+  "KS": 22,
+  "HK": 22,
+  "BO": 20,
+  "T": 14,
+  "VN": 12,
+  "NS": 11,
+  "TWO": 8,
+  "MX": 8,
+  "IL": 7,
+  "TO": 6,
+  "CN": 6,
+  "V": 6,
+  "SR": 6,
+  "DE": 6,
+  "KL": 5,
+  "TW": 5,
+  "MI": 4,
+  "L": 4,
+  "PA": 4,
+  "BK": 4,
+  "SS": 3,
+  "KA": 3,
+  "AQ": 3,
+  "CA": 3,
+  "N": 3,
+  "VI": 3,
+  "XC": 3,
+  "SA": 3,
+  "BA": 2,
+  "CR": 2,
+  "MC": 2,
+  "QA": 2,
+  "TA": 2,
+  "JK": 2,
+  "LM": 2,
+  "NZ": 2,
+  "XPHS": 1,
+  "AB": 1,
+  "SI": 1,
+  "BE": 1,
+  "IS": 1,
+  "CL": 1,
+  "NE": 1,
+  "JO": 1
+ },
+ "C2": true,
+ "panel": [
+  {
+   "ticker": "023150.KS",
+   "place": "KS",
+   "date": "2026-10-19",
+   "ratio": 2.0,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     2.0
+    ]
+   ]
+  },
+  {
+   "ticker": "205100.KQ",
+   "place": "KQ",
+   "date": "2026-10-19",
+   "ratio": 0.2,
+   "verdict": "désaccord",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-11-02",
+     0.2
+    ]
+   ]
+  },
+  {
+   "ticker": "688610.SS",
+   "place": "SS",
+   "date": "2026-10-19",
+   "ratio": 1.0,
+   "verdict": "désaccord",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     1.4
+    ]
+   ]
+  },
+  {
+   "ticker": "9AM0.DU",
+   "place": "DU",
+   "date": "2026-10-19",
+   "ratio": 0.016666666666666666,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.016666666666666666
+    ]
+   ]
+  },
+  {
+   "ticker": "9AM0.F",
+   "place": "F",
+   "date": "2026-10-19",
+   "ratio": 0.016666666666666666,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.016666666666666666
+    ]
+   ]
+  },
+  {
+   "ticker": "9AM1.DU",
+   "place": "DU",
+   "date": "2026-10-19",
+   "ratio": 0.016666666666666666,
+   "verdict": "muet",
+   "witness_source": "yfinance",
+   "witness_near": []
+  },
+  {
+   "ticker": "9AM1.F",
+   "place": "F",
+   "date": "2026-10-19",
+   "ratio": 0.016666666666666666,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.016666666666666666
+    ]
+   ]
+  },
+  {
+   "ticker": "9AM1.MU",
+   "place": "MU",
+   "date": "2026-10-19",
+   "ratio": 0.016666666666666666,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.016666666666666666
+    ]
+   ]
+  },
+  {
+   "ticker": "9AM1.SG",
+   "place": "SG",
+   "date": "2026-10-19",
+   "ratio": 0.016666666666666666,
+   "verdict": "muet",
+   "witness_source": "yfinance",
+   "witness_near": []
+  },
+  {
+   "ticker": "ADV.MI",
+   "place": "MI",
+   "date": "2026-10-19",
+   "ratio": 8.0,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     8.0
+    ]
+   ]
+  },
+  {
+   "ticker": "COL.XPHS",
+   "place": "XPHS",
+   "date": "2026-10-19",
+   "ratio": 1.0,
+   "verdict": "muet",
+   "witness_source": "yfinance",
+   "witness_near": []
+  },
+  {
+   "ticker": "GRT.F",
+   "place": "F",
+   "date": "2026-10-19",
+   "ratio": 0.2,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.2
+    ]
+   ]
+  },
+  {
+   "ticker": "GRT.SG",
+   "place": "SG",
+   "date": "2026-10-19",
+   "ratio": 0.2,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.2
+    ]
+   ]
+  },
+  {
+   "ticker": "GRT0.F",
+   "place": "F",
+   "date": "2026-10-19",
+   "ratio": 0.2,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.2
+    ]
+   ]
+  },
+  {
+   "ticker": "GRT0.MU",
+   "place": "MU",
+   "date": "2026-10-19",
+   "ratio": 0.2,
+   "verdict": "recoupé",
+   "witness_source": "yfinance",
+   "witness_near": [
+    [
+     "2026-10-19",
+     0.2
+    ]
+   ]
+  }
+ ],
+ "panel_size": 15,
+ "agreed": 10,
+ "mute": 3,
+ "C3_share": 0.833,
+ "mute_share": 0.2,
+ "C3": true,
+ "C4_share": 0.983,
+ "unreadable_examples": [
+  {
+   "ticker": "011810.KS",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "2360.SR",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "4270.SR",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "9553.SR",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "STARLITE.BO",
+   "old_share_worth": 100,
+   "share_worth": 0
+  },
+  {
+   "ticker": "3008.SR",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "206400.KS",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "038060.KQ",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "080720.KS",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "BEEYU.BO",
+   "old_share_worth": 100,
+   "share_worth": 0
+  },
+  {
+   "ticker": "065570.KQ",
+   "old_share_worth": 1,
+   "share_worth": 0
+  },
+  {
+   "ticker": "006490.KS",
+   "old_share_worth": 1,
+   "share_worth": 0
+  }
+ ],
+ "C4": true,
+ "reverse_splits": 515,
+ "future_first": "2026-11-17",
+ "future_last": "2026-12-17",
+ "C5": true,
+ "future_bytes_compact": 18616,
+ "C6": true,
+ "complete": {
+  "past": true,
+  "future": true
+ },
+ "C7": true
+}

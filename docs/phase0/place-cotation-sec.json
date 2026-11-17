@@ -1,0 +1,130 @@
+{
+ "protocol": "docs/phase0/place-cotation-sec.md",
+ "queries": 18,
+ "us_listings": 32,
+ "C1": {
+  "agree": 23,
+  "disagree": [],
+  "unmapped": [],
+  "compared": 23
+ },
+ "C2": {
+  "sec_says_absent": [
+   {
+    "query": "AIXTRON",
+    "symbol": "AIXXF",
+    "reason": "not_in_sec_ticker_table",
+    "quote_type": "EQUITY"
+   },
+   {
+    "query": "AIXTRON",
+    "symbol": "AIIXY",
+    "reason": "not_in_sec_ticker_table",
+    "quote_type": "EQUITY"
+   },
+   {
+    "query": "Kokusai Electric",
+    "symbol": "KOKSF",
+    "reason": "not_in_sec_ticker_table",
+    "quote_type": "EQUITY"
+   },
+   {
+    "query": "ASML",
+    "symbol": "ASMG",
+    "reason": "not_in_sec_ticker_table",
+    "quote_type": "ETF"
+   }
+  ],
+  "sec_not_asked": [
+   {
+    "query": "Exxon Mobil",
+    "symbol": "XOM-USD",
+    "reason": "out_of_coverage",
+    "quote_type": "CRYPTOCURRENCY"
+   },
+   {
+    "query": "Berkshire Hathaway",
+    "symbol": "BRK-B",
+    "reason": "out_of_coverage",
+    "quote_type": "EQUITY"
+   },
+   {
+    "query": "Berkshire Hathaway",
+    "symbol": "BRK-A",
+    "reason": "out_of_coverage",
+    "quote_type": "EQUITY"
+   },
+   {
+    "query": "Berkshire Hathaway",
+    "symbol": "BRKBB-USD",
+    "reason": "out_of_coverage",
+    "quote_type": "CRYPTOCURRENCY"
+   },
+   {
+    "query": "Berkshire Hathaway",
+    "symbol": "BRKB-USD",
+    "reason": "out_of_coverage",
+    "quote_type": "CRYPTOCURRENCY"
+   }
+  ]
+ },
+ "C3": {
+  "sec_only": [
+   {
+    "query": "Rio Tinto",
+    "ticker": "RTPPF",
+    "exchange": "OTC"
+   },
+   {
+    "query": "Banco Santander",
+    "ticker": "BCDRF",
+    "exchange": "OTC"
+   },
+   {
+    "query": "Taiwan Semiconductor",
+    "ticker": "TSMWF",
+    "exchange": "OTC"
+   },
+   {
+    "query": "ASML",
+    "ticker": "ASMLF",
+    "exchange": "OTC"
+   },
+   {
+    "query": "Alphabet",
+    "ticker": "GOOGM",
+    "exchange": "Nasdaq"
+   }
+  ]
+ },
+ "C4": {
+  "submissions_calls_per_query": {
+   "Rio Tinto": 1,
+   "AIXTRON": 2,
+   "EOG Resources": 1,
+   "TransMedics": 1,
+   "Titan America": 1,
+   "Reliance": 3,
+   "Monolithic Power": 1,
+   "Kirby": 1,
+   "Ardelyx": 1,
+   "Kokusai Electric": 1,
+   "Toyota": 2,
+   "Sanofi": 2,
+   "Banco Santander": 3,
+   "Taiwan Semiconductor": 1,
+   "ASML": 2,
+   "Exxon Mobil": 2,
+   "Alphabet": 3,
+   "Berkshire Hathaway": 4
+  },
+  "max_calls_one_query": 4,
+  "total_calls": 32,
+  "distinct_ciks": 18
+ },
+ "decision": {
+  "c1_no_disagreement": true,
+  "c2_empty": false,
+  "close_without_code": false
+ }
+}

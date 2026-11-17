@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 00:25 UTC — pilote local : R23-2 close, Daoudi répond sur `#309`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:03 ; `#308` verte (laissée au pilote), `#310` en CI.
+- **Réponse de Daoudi sur `#309`** (00:00 UTC) : il veut l'estimation en temps réel, « même si ça vient de prévisions de modèle », et autorise l'exception **si la revérification conclut que c'est une bonne idée**. Appliqué comme une décision conditionnelle : R24 passe `PRÊT`, ticket fermé.
+- **Fait** : `front#93` fusionnée à 23:59 UTC, R23-2 passe `LIVRÉ`. R25 (EIA) reste `BLOQUÉ` : l'exception nomme GDPNOW, pas les perspectives de l'EIA, et ne s'étend pas sans lui.
+- **Pas commencé** : la Phase 0 de R24 (série et millésimes de `GDPNOW`, écart aux publications, exception écrite dans `docs/macro-extended.md`) est une ligne de conception : relancée en Opus. Aucun code.
+- **Suivant** : R24 en Opus ; si la mesure dit non, clôture sans code avec la raison chiffrée.
+
 ## 2026-11-17 00:10 UTC — pilote local : R24 et R25 mises en arbitrage (`#309`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:59 ; `#308` (état de R23-2) et `front#93` (R23-2) en CI à l'entrée, laissées au pilote ; aucun ticket `arbitrage` ouvert.

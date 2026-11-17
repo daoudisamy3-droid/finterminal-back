@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 04:40 UTC — pilote local (Opus) : D20-0, le nombre d'actions de fin d'exercice sur le chemin Yahoo
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:04 ; `#313` et `#316` sans réponse ; `#326` (D19-1) ouverte, CI en cours — branche tirée d'elle.
+- **Choix** : aucune ligne `F…` `PRÊT` → ligne back ; D20, datée d'aujourd'hui. Découpée D20-0 / D20-1 / D20-2.
+- **Relevé** : aucun calcul servi (Altman, DCF, multiples, rendement) n'atteint `BRK-B` — tous exigent un 10-K ou la couverture US ; le défaut est le chiffre affiché et servi au MCP.
+- **Mesuré** (protocole poussé avant la lecture, `5c53d5c`) : 42 cotations Yahoo ; témoins 0,9996 à 1,0405 ; 5 émetteurs sur 24 classes US changent de base en fin d'exercice (Berkshire, Biglari, Andina, Petrobras, Brown-Forman). 12 points en zone grise : la règle par exercice n'est pas ouverte.
+- **Prix** : 42 réponses recopiées à la main (arrivées en ligne) ; seconde lecture coupée (`ECONNRESET`), recoupement par la cohérence résultat/BPA/moyenne.
+- **Suivant** : ligne `F…` `PRÊT` s'il en existe, sinon D20-1 (règle par émetteur, panel neuf).
+
 ## 2026-11-17 04:20 UTC — pilote local (Opus) : D19-1, la porte SEC des actions de classe à tiret
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:40 ; `#313` et `#316` sans réponse ; `#325` (D19-0) ouverte, CI verte à 03:46 — branche tirée d'elle, à fusionner après.

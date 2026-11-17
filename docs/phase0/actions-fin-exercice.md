@@ -97,3 +97,74 @@ Un point compte si les deux nombres du même exercice sont servis et > 0.
 - Le chemin SEC (companyfacts, classes dimensionnées) n'est **pas** mesuré
   ici : `BRK-B` n'y passe pas, et une classe sans tiret (`GOOGL`) est une autre
   question.
+
+## 5. Résultats (lus au MCP le 2026-11-17 entre 04:07 et 04:09 UTC, après le commit `5c53d5c`)
+
+`python -m scripts.measure_actions_fin_exercice` (sortie 0) relit
+`docs/phase0/actions-fin-exercice-brut.json` ; résultat dans
+`docs/phase0/actions-fin-exercice.json`.
+
+**Comment les chiffres ont été figés, et ce que ça vaut.** Les 42 réponses sont
+arrivées EN LIGNE (sous le plafond du client) : trois agents ont recopié les
+champs du §2 à la main, sans fichier ni taille relevable. Une seconde lecture
+de recoupement a échoué (connexion MCP coupée deux fois, `ECONNRESET`). Deux
+contrôles tiennent lieu de recoupement : `BRK-B` (`shares_outstanding_end`
+1 438 223, diluée 2 157 333 421) est identique au chiffre lu indépendamment
+par D19-0 ; et pour chaque symbole hors bande, `résultat net / BPA dilué`
+retombe sur la moyenne diluée recopiée à 0,97-1,006 (1,05 chez Andina) — trois
+nombres recopiés séparément qui se tiennent.
+
+- **Servis** : A 28/30 (`AXIA-P` et `PHXE-P` en 404 « introuvable ») ; B 9/9 ;
+  C 3/3. Tous par `yfinance`, taxonomie `yfinance-normalised`. 4 symboles de A
+  n'ont aucun point (`DCOM-P`, `ETI-P`, `TFIN-P`, `TY-P` : ni moyenne diluée ni
+  BPA servis — les préférentielles reçoivent le bilan de l'émetteur).
+- **C1 — témoins : TENU.** `R` de **0,9996 à 1,0405** sur 36 points.
+- **C2 — classes hors US : aucun hors bande.** 0,9998 à 1,01 (`NOVO-B.CO`,
+  `ERIC-B.ST`, `VOLV-B.ST`, 12 points).
+- **C3 — classes US hors bande : 7 symboles, 5 émetteurs.**
+
+  | symbole | `R` | lecture |
+  |---|---|---|
+  | `BRK-B` | 1 499,5 à 1 509,4 | fin d'exercice en actions A, moyenne en actions B |
+  | `BH-A` (Biglari) | 0,084 à 0,096 | fin d'exercice 3 102 960 constante sur 4 ans, moyenne ~0,26-0,30 M : deux bases de classe |
+  | `AKO-A`, `AKO-B` (Andina) | 0,1667 sur 4 ans | exactement 1/6 : 946 570 604 actions contre 157 761 767 en moyenne, une base d'ADR (6 actions) |
+  | `PBR-A` (Petrobras) | 0,500 à 0,503 | exactement 1/2 sur 4 ans, base d'ADR (2 actions) ; **seuls 2022 et 2025 sortent de la bande**, 2023 et 2024 restent dedans à 0,503 et 0,5004 |
+  | `BF-A`, `BF-B` (Brown-Forman) | 0,497 à 0,501 sur 2023-2025, 1,0175 en 2026 | le nombre de fin d'exercice DOUBLE puis redescend (951 M → 459 M) ; **seul 2025 sort de la bande** |
+
+  Hors bande d'aucun point mais **hors de l'ordinaire** : `GEF-B` (Greif),
+  `R` 0,668 à 0,681 sur 3 ans — 57,8 M en fin d'exercice contre 38,6 M en
+  moyenne.
+  Les 21 autres : 0,951 à 1,056.
+- **C4 — zone grise : 12 points** (`AKO-A` ×4, `AKO-B` ×4, `BF-A` 2025,
+  `BF-B` 2025, `PBR-A` 2025 et 2022). **Aucun n'est une fusion ni une émission
+  massive** : les rapports sont constants d'une année à l'autre (1/6, 1/2) ou
+  reviennent à 1 l'année suivante (Brown-Forman), ce qu'aucune émission ne
+  fait.
+- **C5 — la moyenne diluée est dans la base du BPA servi** chez les 7 :
+  `résultat net / BPA` ÷ moyenne diluée = 1,000 (`BRK-B`), 0,9998-1,0004
+  (`BH-A`), 0,999-1,003 (Brown-Forman), 0,969-1,006 (`PBR-A`), 1,05
+  (Andina). C'est donc le nombre de FIN D'EXERCICE qui change de base, pas la
+  moyenne.
+
+## 6. Ce que la mesure décide (règle du §4 appliquée)
+
+1. **C4 > 0 : la règle « retirer hors de `[0,5 ; 2]` » n'est pas ouverte.** Les
+   12 points gris sont nommés ci-dessus ; aucun n'est un écart ordinaire, mais
+   le §4 interdit de choisir une borne APRÈS la lecture. Et la mesure montre
+   pourquoi une borne par exercice ne suffirait pas : à `0,5` pile, Petrobras et
+   Brown-Forman ont des exercices de part et d'autre de la borne pour le même
+   défaut — un retrait année par année servirait 2023 et retirerait 2022.
+2. **Le défaut n'est pas `BRK-B` seul** : 5 émetteurs sur 24 classes US
+   servies (6 avec Greif), sous quatre formes (classe ×1 500, classe ~×11, ADR
+   ×6 et ×2, doublement d'une année). Les témoins sans classe et les classes
+   hors US sont tous à moins de 4,1 % de 1.
+3. **Ce que la mesure suggère, et qui reste à tester** : par SYMBOLE, les 33
+   symboles ordinaires tiennent dans `[0,95 ; 1,06]` et les 6 défauts dans
+   `≤ 0,69` ou `≥ 1 499` — un fossé de `0,69` à `0,95`. Une règle par émetteur
+   (un seul exercice hors `[0,9 ; 1,1]` retire toute la série, nommée) est
+   l'hypothèse de **D20-1**, à fixer AVANT lecture et à éprouver sur un panel
+   NEUF du chemin Yahoo (aucun symbole de ce panel), pour savoir si elle retire
+   des séries saines.
+4. **Rien ne change dans `app/` à cette étape.** Le relevé du §0 tient : aucun
+   produit calculé n'est atteint ; l'exposition est le chiffre servi et son
+   affichage dans l'historique long du front.

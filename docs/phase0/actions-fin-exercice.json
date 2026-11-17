@@ -1,0 +1,235 @@
+{
+ "band": [
+  0.5,
+  2.0
+ ],
+ "grey_bounds": [
+  0.1,
+  10.0
+ ],
+ "C1_witnesses": {
+  "served": 9,
+  "of": 9,
+  "not_served": [],
+  "points": 36,
+  "r_min": 0.9996,
+  "r_max": 1.0405,
+  "symbols_outside_band": {},
+  "symbols_without_point": []
+ },
+ "C1_holds": true,
+ "C2_classes_abroad": {
+  "served": 3,
+  "of": 3,
+  "not_served": [],
+  "points": 12,
+  "r_min": 0.9998,
+  "r_max": 1.01,
+  "symbols_outside_band": {},
+  "symbols_without_point": []
+ },
+ "C3_us_dash_classes": {
+  "served": 28,
+  "of": 30,
+  "not_served": [
+   "AXIA-P",
+   "PHXE-P"
+  ],
+  "points": 95,
+  "r_min": 0.084,
+  "r_max": 1509.3945,
+  "symbols_outside_band": {
+   "AKO-A": {
+    "2025": 0.167,
+    "2024": 0.167,
+    "2023": 0.167,
+    "2022": 0.167
+   },
+   "AKO-B": {
+    "2025": 0.167,
+    "2024": 0.167,
+    "2023": 0.167,
+    "2022": 0.167
+   },
+   "BF-A": {
+    "2025": 0.497
+   },
+   "BF-B": {
+    "2025": 0.497
+   },
+   "BH-A": {
+    "2025": 0.084,
+    "2024": 0.09,
+    "2023": 0.093,
+    "2022": 0.096
+   },
+   "BRK-B": {
+    "2025": 1499.999,
+    "2024": 1499.475,
+    "2023": 1507.697,
+    "2022": 1509.394
+   },
+   "PBR-A": {
+    "2025": 0.5,
+    "2022": 0.5
+   }
+  },
+  "symbols_without_point": [
+   "DCOM-P",
+   "ETI-P",
+   "TFIN-P",
+   "TY-P"
+  ]
+ },
+ "C4_grey_points": [
+  {
+   "symbol": "AKO-A",
+   "year": 2025,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-A",
+   "year": 2024,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-A",
+   "year": 2023,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-A",
+   "year": 2022,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-B",
+   "year": 2025,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-B",
+   "year": 2024,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-B",
+   "year": 2023,
+   "r": 0.1667
+  },
+  {
+   "symbol": "AKO-B",
+   "year": 2022,
+   "r": 0.1667
+  },
+  {
+   "symbol": "BF-A",
+   "year": 2025,
+   "r": 0.4973
+  },
+  {
+   "symbol": "BF-B",
+   "year": 2025,
+   "r": 0.4973
+  },
+  {
+   "symbol": "PBR-A",
+   "year": 2025,
+   "r": 0.5
+  },
+  {
+   "symbol": "PBR-A",
+   "year": 2022,
+   "r": 0.5
+  }
+ ],
+ "C5_eps_basis_of_diluted": {
+  "AKO-A": {
+   "2025": 1.05,
+   "2024": 1.05,
+   "2023": 1.05,
+   "2022": 1.05
+  },
+  "AKO-B": {
+   "2025": 1.05,
+   "2024": 1.05,
+   "2023": 1.05,
+   "2022": 1.05
+  },
+  "BF-A": {
+   "2026": 1.0013,
+   "2025": 0.9986,
+   "2024": 1.0027,
+   "2023": 0.9998
+  },
+  "BF-B": {
+   "2026": 1.0013,
+   "2025": 0.9986,
+   "2024": 1.0027,
+   "2023": 0.9998
+  },
+  "BH-A": {
+   "2025": 1.0001,
+   "2024": 1.0004,
+   "2023": 0.9999,
+   "2022": 0.9998
+  },
+  "BRK-B": {
+   "2025": 1.0,
+   "2024": 1.0,
+   "2023": 1.0,
+   "2022": 1.0
+  },
+  "PBR-A": {
+   "2025": 1.0022,
+   "2024": 1.0062,
+   "2023": 0.9691,
+   "2022": 0.9991
+  }
+ },
+ "decision": "name_grey_points_first",
+ "sources": {
+  "AGM-A": "yfinance",
+  "AKO-A": "yfinance",
+  "AKO-B": "yfinance",
+  "AXIA-P": null,
+  "BF-A": "yfinance",
+  "BF-B": "yfinance",
+  "BH-A": "yfinance",
+  "BIO-B": "yfinance",
+  "BRK-A": "yfinance",
+  "BRK-B": "yfinance",
+  "CIG-C": "yfinance",
+  "CRD-A": "yfinance",
+  "CRD-B": "yfinance",
+  "DCOM-P": "yfinance",
+  "ETI-P": "yfinance",
+  "GEF-B": "yfinance",
+  "GTN-A": "yfinance",
+  "HEI-A": "yfinance",
+  "HVT-A": "yfinance",
+  "LEN-B": "yfinance",
+  "MKC-V": "yfinance",
+  "MOG-A": "yfinance",
+  "MOG-B": "yfinance",
+  "PBR-A": "yfinance",
+  "PHXE-P": null,
+  "TAP-A": "yfinance",
+  "TFIN-P": "yfinance",
+  "TY-P": "yfinance",
+  "UHAL-B": "yfinance",
+  "WSO-B": "yfinance",
+  "ASML.AS": "yfinance",
+  "7203.T": "yfinance",
+  "RIO.L": "yfinance",
+  "AIXA.DE": "yfinance",
+  "SAP.DE": "yfinance",
+  "NESN.SW": "yfinance",
+  "TSCO.L": "yfinance",
+  "6525.T": "yfinance",
+  "VALE3.SA": "yfinance",
+  "NOVO-B.CO": "yfinance",
+  "ERIC-B.ST": "yfinance",
+  "VOLV-B.ST": "yfinance"
+ }
+}

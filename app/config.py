@@ -141,6 +141,16 @@ CFTC_BASE_URL: str = "https://publicreporting.cftc.gov/resource"
 CFTC_RATE_LIMIT_PER_SEC: float = 1.0
 CFTC_RATE_BURST: int = 4
 
+# --- NY Fed (positions des primary dealers, FR 2004) ------------------------
+#
+# `markets.newyorkfed.org/api/pd/` répond sans clé (R55-0, 57 appels sur 57 en
+# 200, pire latence médiane 0,087 s). Budget PROPRE, `NYFED_LIMITER` : la NY
+# Fed ne publie pas de plafond, une réponse complète coûte 19 appels, cachés
+# 6 h. La rafale de 20 les couvre à froid sans attente, 4 req/s ensuite.
+NYFED_BASE_URL: str = "https://markets.newyorkfed.org/api"
+NYFED_RATE_LIMIT_PER_SEC: float = 4.0
+NYFED_RATE_BURST: int = 20
+
 # --- EIA (U.S. Energy Information Administration) ---------------------------
 #
 # DEUX SURFACES, ET UNE SEULE DEMANDE UNE CLÉ.
@@ -450,6 +460,10 @@ CACHE_TTL: dict[str, int] = {
     # hebdomadaire écrit le jeudi servirait la semaine périmée jusqu'au jeudi
     # suivant. Coût : 2 requêtes toutes les 6 h au plus.
     "cftc_cot": 21600,
+    # Primary dealers (NY Fed) : le mercredi est publié le jeudi suivant
+    # (R55-0 §5.4). 6 h pour la raison de `cftc_cot` ; 19 appels de moins de
+    # 0,1 s toutes les 6 h au plus.
+    "nyfed_pd": 21600,
     # Rapports hebdomadaires EIA. Le TTL se cale sur la fréquence de
     # CHANGEMENT, qui est ici celle de publication : le WPSR paraît le
     # mercredi 10:30 ET, le WNGSR le jeudi 10:30 ET, et entre deux

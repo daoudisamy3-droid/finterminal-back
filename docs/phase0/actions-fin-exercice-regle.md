@@ -93,6 +93,62 @@ Décision :
 - **K2 non tenu** → le script ou le gel de D20-0 est faux : on s'arrête et on
   le dit, aucune décision.
 
-## 5. Résultats
+## 5. Résultats (lus au MCP le 2026-11-17 entre 04:38:47 et 04:40:11 UTC, après le commit `c13849d`)
 
-*(rempli après la lecture)*
+`python -m scripts.measure_actions_fin_exercice_regle` (sortie 0) relit
+`docs/phase0/actions-fin-exercice-regle-brut.json` ; résultat dans
+`docs/phase0/actions-fin-exercice-regle.json`.
+
+**Comment les chiffres ont été figés.** Les 33 réponses sont arrivées EN LIGNE,
+sans réessai : trois agents ont recopié les champs du §2, chacun relisant son
+fichier contre la réponse reçue. Un exercice n'est gardé que si l'un des cinq
+champs y est servi (trois années écartées qui ne portaient que d'autres postes :
+`8035.T` 2022, `SHOP.TO` 2021, `ULVR.L` 2021, plus `LSEG.L` et `GLEN.L` 2021,
+`9988.HK` 2022). Recoupement interne : pour les trois symboles retirés,
+`(résultat net / BPA) / moyenne diluée` retombe à 0,996-1,013 — trois nombres
+recopiés séparément qui se tiennent.
+
+- **Servis** : 32/33, tous `yfinance`, `yfinance-normalised`. `ROG.SW` sort en
+  404 « Ticker ROG.SW introuvable ».
+- **Retirés par la règle : 3 symboles sur 32.**
+
+  | symbole | exercice hors bande | `R` | `S` | classement | lecture |
+  |---|---|---|---|---|---|
+  | `005935.KS` (Samsung, préférentielle) | 2022, 2023, 2024 (2025 à 1,011) | 1,138 à 1,144 | 1,129 à 1,138 | **base** | fin d'exercice ~5,94-5,97 Md (le nombre des ordinaires), moyenne ~6,79 Md (ordinaires + préférentielles) : le nombre de fin d'exercice n'est ni celui de la cotation ni celui de l'émetteur |
+  | `PRX.AS` (Prosus) | 2023 | 0,680 | 0,641 | **base** | 4 042 802 560 en fin d'exercice, 2 750 274 287 en moyenne, 2 592 606 455 l'année suivante : le nombre ne rejoint jamais la moyenne (année du dénouement des participations croisées avec Naspers — non jugé ici) |
+  | `BBD-B.TO` (Bombardier B) | 2025 | 0,540 | — | **indéterminé** | 186 068 555 en fin d'exercice contre 100 491 000 en moyenne, 98 646 873 un an plus tôt ; exercice 2026 pas encore servi |
+
+- **K1 — faux positifs : 0.** Aucun symbole retiré n'a d'exercice `événement`.
+  Les fractionnements (`8035.T`, `6857.T`, `6758.T`, `9983.T`, `4063.T`,
+  `SHOP.TO`, `CNQ.TO`, `RELIANCE.NS`), les unifications et grosses opérations
+  (`SHEL.L`, `ULVR.L`, `LSEG.L`, `BHP.AX`, `STLAM.MI`, `HLN.L`, `GLEN.L`) et
+  les classes hors US (`ATCO-A/B.ST`, `INVE-B.ST`, `HM-B.ST`, `CARL-B.CO`,
+  `MAERSK-B.CO`, `VOW3.DE`, `TECK-B.TO`) restent tous dans la bande : Yahoo
+  ajuste fin d'exercice et moyenne ensemble.
+- **K2 — rejeu sur D20-0 : tenu.** Les 8 symboles attendus, et eux seuls, tous
+  classés `base` (les derniers exercices de `BRK-B`, `BH-A`, Andina, `PBR-A`,
+  `GEF-B` `indéterminé`, faute d'exercice suivant).
+- **K3 — marge.** Symboles gardés : pire `R` de 0,9931 (`SHOP.TO`) à 1,0749
+  (`CBA.AX`), `max |ln R|` 0,072 ; **aucun** près de la borne. Le défaut le plus
+  proche de la borne est `005935.KS` à 1,138 : 3,8 points au-delà.
+
+## 6. Ce que la mesure décide (règle du §4 appliquée)
+
+1. **K1 = 0 et K2 tenu : la règle est ouverte pour D20-2**, telle qu'écrite au
+   §1 — un exercice hors `[0,9 ; 1,1]` retire toute la série
+   `shares_outstanding_end` du symbole sur le chemin Yahoo, nommée dans
+   `coverage` (valeurs servies, moyennes, rapports), jamais redressée, sans
+   liste de symboles.
+2. **Les indéterminés sont nommés** : `BBD-B.TO` 2025 (aucun exercice suivant
+   pour dire si c'est une émission) ; la règle le retire quand même, c'est le
+   prix — si 2026 rattrape 186 M, ce sera un faux positif, et la PR de D20-2
+   le dit.
+3. **Le défaut déborde les classes US** : 2 émetteurs hors US de plus
+   (Samsung préférentielle, Prosus), sur un panel qui ne visait pas à les
+   trouver. Sur les deux panels : 11 symboles de 9 émetteurs retirés sur 72
+   cotations servies (40 + 32), dont un indéterminé, aucune série saine
+   retirée.
+4. **Ce que la mesure ne dit pas** : un panel de 32 ne prouve pas l'absence de
+   faux positif ailleurs ; une émission de plus de 10 % tard dans l'exercice
+   serait retirée à tort l'année même — aucune n'est apparue ici, y compris sur
+   les opérations les plus lourdes choisies pour ça.

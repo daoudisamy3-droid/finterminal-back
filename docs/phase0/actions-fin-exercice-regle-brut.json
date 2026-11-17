@@ -1,0 +1,1458 @@
+{
+ "protocol": "docs/phase0/actions-fin-exercice-regle.md (commit c13849d, pousse avant la lecture)",
+ "tool": "ticker_fundamentals_long, parametres par defaut, un symbole par appel",
+ "read_at_utc": [
+  "2026-11-17T04:38:47Z",
+  "2026-11-17T04:38:55Z",
+  "2026-11-17T04:39:00Z",
+  "2026-11-17T04:39:49Z",
+  "2026-11-17T04:40:03Z",
+  "2026-11-17T04:40:11Z"
+ ],
+ "transcription": "reponses recopiees champ par champ par trois agents, chacun relisant son fichier contre la reponse recue",
+ "symbols": [
+  {
+   "symbol": "8035.T",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 2274248460,
+     "shares_outstanding_diluted": 2296199476,
+     "shares_outstanding_basic": 2289445786,
+     "eps_diluted": 250.176,
+     "net_income": 574454000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 2290552255,
+     "shares_outstanding_diluted": 2307447332,
+     "shares_outstanding_basic": 2300960000,
+     "eps_diluted": 235.816,
+     "net_income": 544133000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 2314847430,
+     "shares_outstanding_diluted": 2329512289,
+     "shares_outstanding_basic": 2321946840,
+     "eps_diluted": 156.24,
+     "net_income": 363963000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 2341813665,
+     "shares_outstanding_diluted": 2348853426,
+     "shares_outstanding_basic": 2339634025,
+     "eps_diluted": 200.772,
+     "net_income": 471584000000
+    }
+   ]
+  },
+  {
+   "symbol": "6857.T",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 725515776,
+     "shares_outstanding_diluted": 731254627,
+     "shares_outstanding_basic": 728628555,
+     "eps_diluted": 513.3,
+     "net_income": 375353000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 733719025,
+     "shares_outstanding_diluted": 739310123,
+     "shares_outstanding_basic": 737078703,
+     "eps_diluted": 218.01,
+     "net_income": 161177000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 738411581,
+     "shares_outstanding_diluted": 740137833,
+     "shares_outstanding_basic": 737596211,
+     "eps_diluted": 84.16,
+     "net_income": 62290000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 736856156,
+     "shares_outstanding_diluted": 750829528,
+     "shares_outstanding_basic": 747912124,
+     "eps_diluted": 173.68,
+     "net_income": 130400000000
+    }
+   ]
+  },
+  {
+   "symbol": "6758.T",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 5907667254,
+     "shares_outstanding_diluted": 6013190000,
+     "shares_outstanding_basic": 5975984000,
+     "eps_diluted": -54.7,
+     "net_income": -326865000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 6025003795,
+     "shares_outstanding_diluted": 6075064000,
+     "shares_outstanding_basic": 6049652000,
+     "eps_diluted": 187.92,
+     "net_income": 1141600000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 6107244430,
+     "shares_outstanding_diluted": 6176655000,
+     "shares_outstanding_basic": 6156210000,
+     "eps_diluted": 157.136,
+     "net_income": 970573000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 6172487800,
+     "shares_outstanding_diluted": 6206885000,
+     "shares_outstanding_basic": 6178505000,
+     "eps_diluted": 150.99,
+     "net_income": 1005277000000
+    }
+   ]
+  },
+  {
+   "symbol": "9983.T",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-08-31",
+     "shares_outstanding_end": 306819179,
+     "shares_outstanding_diluted": 307246757,
+     "shares_outstanding_basic": 306785269,
+     "eps_diluted": 1409.32,
+     "net_income": 433009000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-08-31",
+     "shares_outstanding_end": 306739187,
+     "shares_outstanding_diluted": 307231523,
+     "shares_outstanding_basic": 306707176,
+     "eps_diluted": 1210.81,
+     "net_income": 371999000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-08-31",
+     "shares_outstanding_end": 306668268,
+     "shares_outstanding_diluted": 307138562,
+     "shares_outstanding_basic": 306628124,
+     "eps_diluted": 964.48,
+     "net_income": 296229000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-08-31",
+     "shares_outstanding_end": 306569049,
+     "shares_outstanding_diluted": 306969666,
+     "shares_outstanding_basic": 306510285,
+     "eps_diluted": 890.43,
+     "net_income": 273335000000
+    }
+   ]
+  },
+  {
+   "symbol": "4063.T",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 1856712376,
+     "shares_outstanding_diluted": 1879119965,
+     "shares_outstanding_basic": 1877670000,
+     "eps_diluted": 252.49,
+     "net_income": 474459000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 1960126401,
+     "shares_outstanding_diluted": 1983143939,
+     "shares_outstanding_basic": 1981362000,
+     "eps_diluted": 269.28,
+     "net_income": 534021000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 1996054197,
+     "shares_outstanding_diluted": 2007255046,
+     "shares_outstanding_basic": 2005085000,
+     "eps_diluted": 259.13,
+     "net_income": 520140000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 2017546765,
+     "shares_outstanding_diluted": 2037450016,
+     "shares_outstanding_basic": 2036096654,
+     "eps_diluted": 347.61,
+     "net_income": 708238000000
+    }
+   ]
+  },
+  {
+   "symbol": "SHOP.TO",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 1303904300,
+     "shares_outstanding_diluted": 1303904300,
+     "shares_outstanding_basic": 1303904300,
+     "eps_diluted": 0.944088,
+     "net_income": 1231000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 1294580139,
+     "shares_outstanding_diluted": 1294580139,
+     "shares_outstanding_basic": 1294580139,
+     "eps_diluted": 1.559579,
+     "net_income": 2019000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 1286570293,
+     "shares_outstanding_diluted": 1295511385,
+     "shares_outstanding_basic": 1281554559,
+     "eps_diluted": 0.1,
+     "net_income": 132000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 1275128566,
+     "shares_outstanding_diluted": 1266268155,
+     "shares_outstanding_basic": 1266268155,
+     "eps_diluted": -2.73,
+     "net_income": -3460000000
+    }
+   ]
+  },
+  {
+   "symbol": "CNQ.TO",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 2081578000,
+     "shares_outstanding_diluted": 2097906000,
+     "shares_outstanding_basic": 2091134000,
+     "eps_diluted": 5.16,
+     "net_income": 10820000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 2102996000,
+     "shares_outstanding_diluted": 2140429000,
+     "shares_outstanding_basic": 2125804000,
+     "eps_diluted": 2.85,
+     "net_income": 6106000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 2144816000,
+     "shares_outstanding_diluted": 2204248000,
+     "shares_outstanding_basic": 2182624000,
+     "eps_diluted": 3.735,
+     "net_income": 8233000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 2205272000,
+     "shares_outstanding_diluted": 2298364000,
+     "shares_outstanding_basic": 2269920000,
+     "eps_diluted": 4.76,
+     "net_income": 10937000000
+    }
+   ]
+  },
+  {
+   "symbol": "BBD-B.TO",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 186068555,
+     "shares_outstanding_diluted": 100491000,
+     "shares_outstanding_basic": 98885000,
+     "eps_diluted": 8.95,
+     "net_income": 899000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 98646873,
+     "shares_outstanding_diluted": 99966000,
+     "shares_outstanding_basic": 98299000,
+     "eps_diluted": 3.4,
+     "net_income": 339000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 97656998,
+     "shares_outstanding_diluted": 97721000,
+     "shares_outstanding_basic": 95531000,
+     "eps_diluted": 4.24,
+     "net_income": 414000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 94574953,
+     "shares_outstanding_diluted": 94496000,
+     "shares_outstanding_basic": 94496000,
+     "eps_diluted": -1.88,
+     "net_income": -177000000
+    }
+   ]
+  },
+  {
+   "symbol": "RELIANCE.NS",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 13532472634,
+     "shares_outstanding_diluted": 13532736424,
+     "shares_outstanding_basic": 13532464713,
+     "eps_diluted": 59.69,
+     "net_income": 807750000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 13532871488,
+     "shares_outstanding_diluted": 13532410577,
+     "shares_outstanding_basic": 13532092187,
+     "eps_diluted": 51.47,
+     "net_income": 696480000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 13531383192,
+     "shares_outstanding_diluted": 13532481373,
+     "shares_outstanding_basic": 13531621632,
+     "eps_diluted": 51.45,
+     "net_income": 696210000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 13531182838,
+     "shares_outstanding_diluted": 13532311532,
+     "shares_outstanding_basic": 13531101934,
+     "eps_diluted": 49.295,
+     "net_income": 667020000000
+    }
+   ]
+  },
+  {
+   "symbol": "SHEL.L",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 5689891670,
+     "shares_outstanding_diluted": 5948600000,
+     "shares_outstanding_basic": 5890800000,
+     "eps_diluted": 3,
+     "net_income": 17837000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 6084231158,
+     "shares_outstanding_diluted": 6363700000,
+     "shares_outstanding_basic": 6299600000,
+     "eps_diluted": 2.53,
+     "net_income": 16094000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 6486309049,
+     "shares_outstanding_diluted": 6799800000,
+     "shares_outstanding_basic": 6733500000,
+     "eps_diluted": 2.85,
+     "net_income": 19359000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 7003503393,
+     "shares_outstanding_diluted": 7410500000,
+     "shares_outstanding_basic": 7347500000,
+     "eps_diluted": 5.71,
+     "net_income": 42309000000
+    }
+   ]
+  },
+  {
+   "symbol": "ULVR.L",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 2179482192,
+     "shares_outstanding_diluted": 2195300000,
+     "shares_outstanding_basic": 2184000000,
+     "eps_diluted": 4.32,
+     "net_income": 9469000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 2200552980,
+     "shares_outstanding_diluted": 2228533333,
+     "shares_outstanding_basic": 2215644444,
+     "eps_diluted": 2.57625,
+     "net_income": 5744000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 2221349183,
+     "shares_outstanding_diluted": 2251022222,
+     "shares_outstanding_basic": 2236355555,
+     "eps_diluted": 2.88,
+     "net_income": 6487000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 2247996108,
+     "shares_outstanding_diluted": 2275377777,
+     "shares_outstanding_basic": 2265066666,
+     "eps_diluted": 3.36375,
+     "net_income": 7642000000
+    }
+   ]
+  },
+  {
+   "symbol": "LSEG.L",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 509009651,
+     "shares_outstanding_diluted": 527000000,
+     "shares_outstanding_basic": 524000000,
+     "eps_diluted": 2.37,
+     "net_income": 1249000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 529846727,
+     "shares_outstanding_diluted": 535000000,
+     "shares_outstanding_basic": 532000000,
+     "eps_diluted": 1.28,
+     "net_income": 685000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 540030026,
+     "shares_outstanding_diluted": 551000000,
+     "shares_outstanding_basic": 548000000,
+     "eps_diluted": 1.381,
+     "net_income": 761000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 554446680,
+     "shares_outstanding_diluted": 560000000,
+     "shares_outstanding_basic": 557000000,
+     "eps_diluted": 2.325,
+     "net_income": 1303000000
+    }
+   ]
+  },
+  {
+   "symbol": "BHP.AX",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-06-30",
+     "shares_outstanding_end": 5080163098,
+     "shares_outstanding_diluted": 5089000000,
+     "shares_outstanding_basic": 5078000000,
+     "eps_diluted": 1.932,
+     "net_income": 9833000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-06-30",
+     "shares_outstanding_end": 5075290713,
+     "shares_outstanding_diluted": 5083000000,
+     "shares_outstanding_basic": 5073000000,
+     "eps_diluted": 1.774,
+     "net_income": 9019000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-06-30",
+     "shares_outstanding_end": 5070273143,
+     "shares_outstanding_diluted": 5077000000,
+     "shares_outstanding_basic": 5068000000,
+     "eps_diluted": 1.555,
+     "net_income": 7897000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-06-30",
+     "shares_outstanding_end": 5064408782,
+     "shares_outstanding_diluted": 5073000000,
+     "shares_outstanding_basic": 5064000000,
+     "eps_diluted": 2.547,
+     "net_income": 12921000000
+    }
+   ]
+  },
+  {
+   "symbol": "STLAM.MI",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 2897483196,
+     "shares_outstanding_diluted": 2886684000,
+     "shares_outstanding_basic": 2886684000,
+     "eps_diluted": -7.75,
+     "net_income": -22368000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 2880492279,
+     "shares_outstanding_diluted": 2975820000,
+     "shares_outstanding_basic": 2949652000,
+     "eps_diluted": 1.84,
+     "net_income": 5473000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 3023099039,
+     "shares_outstanding_diluted": 3132458000,
+     "shares_outstanding_basic": 3107725000,
+     "eps_diluted": 5.94,
+     "net_income": 18596000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 3132618655,
+     "shares_outstanding_diluted": 3163959000,
+     "shares_outstanding_basic": 3140089000,
+     "eps_diluted": 5.31,
+     "net_income": 16799000000
+    }
+   ]
+  },
+  {
+   "symbol": "PRX.AS",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 2138335355,
+     "shares_outstanding_diluted": null,
+     "shares_outstanding_basic": null,
+     "eps_diluted": null,
+     "net_income": 11638000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 2280205366,
+     "shares_outstanding_diluted": 2404912826,
+     "shares_outstanding_basic": 2404912826,
+     "eps_diluted": 5.11,
+     "net_income": 12367000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 2494180996,
+     "shares_outstanding_diluted": 2592606455,
+     "shares_outstanding_basic": 2592606455,
+     "eps_diluted": 2.53,
+     "net_income": 6606000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 4042802560,
+     "shares_outstanding_diluted": 2750274287,
+     "shares_outstanding_basic": 2750274287,
+     "eps_diluted": 3.63,
+     "net_income": 10112000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-03-31",
+     "shares_outstanding_end": null,
+     "shares_outstanding_diluted": 3284032419,
+     "shares_outstanding_basic": 3284032419,
+     "eps_diluted": 5.652413,
+     "net_income": null
+    }
+   ]
+  },
+  {
+   "symbol": "HLN.L",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 8905305590,
+     "shares_outstanding_diluted": null,
+     "shares_outstanding_basic": null,
+     "eps_diluted": null,
+     "net_income": 1667000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 9121901104,
+     "shares_outstanding_diluted": 9184713376,
+     "shares_outstanding_basic": 9126582278,
+     "eps_diluted": 0.157,
+     "net_income": 1442000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 9234573831,
+     "shares_outstanding_diluted": 9283185841,
+     "shares_outstanding_basic": 9201754386,
+     "eps_diluted": 0.113,
+     "net_income": 1049000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 9234573831,
+     "shares_outstanding_diluted": 9235000000,
+     "shares_outstanding_basic": 9235000000,
+     "eps_diluted": 0.115,
+     "net_income": 1060000000
+    },
+    {
+     "year": 2021,
+     "end": "2021-12-31",
+     "shares_outstanding_end": null,
+     "shares_outstanding_diluted": 9234573831,
+     "shares_outstanding_basic": 9234573831,
+     "eps_diluted": 0.150521,
+     "net_income": null
+    }
+   ]
+  },
+  {
+   "symbol": "GLEN.L",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 11705047064,
+     "shares_outstanding_diluted": 12061048000,
+     "shares_outstanding_basic": 11929671000,
+     "eps_diluted": 0.03,
+     "net_income": 363000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 12157254648,
+     "shares_outstanding_diluted": 12157254648,
+     "shares_outstanding_basic": 12157254648,
+     "eps_diluted": -0.134405,
+     "net_income": -1634000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 12173411708,
+     "shares_outstanding_diluted": 12537936000,
+     "shares_outstanding_basic": 12425821000,
+     "eps_diluted": 0.34,
+     "net_income": 4280000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 12820503000,
+     "shares_outstanding_diluted": 13140758000,
+     "shares_outstanding_basic": 13042304000,
+     "eps_diluted": 1.32,
+     "net_income": 17320000000
+    }
+   ]
+  },
+  {
+   "symbol": "ATCO-A.ST",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 4870587525,
+     "shares_outstanding_diluted": 4873011054,
+     "shares_outstanding_basic": 4868825033,
+     "eps_diluted": 5.42,
+     "net_income": 26420000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 4870613982,
+     "shares_outstanding_diluted": 4881653895,
+     "shares_outstanding_basic": 4873635218,
+     "eps_diluted": 6.1,
+     "net_income": 29782000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 4870559283,
+     "shares_outstanding_diluted": 4878850267,
+     "shares_outstanding_basic": 4871364070,
+     "eps_diluted": 5.75,
+     "net_income": 28040000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 4868356965,
+     "shares_outstanding_diluted": 4875927765,
+     "shares_outstanding_basic": 4868350241,
+     "eps_diluted": 4.81,
+     "net_income": 23477000000
+    }
+   ]
+  },
+  {
+   "symbol": "ATCO-B.ST",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 4870587525,
+     "shares_outstanding_diluted": 4873011054,
+     "shares_outstanding_basic": 4868825033,
+     "eps_diluted": 5.42,
+     "net_income": 26420000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 4870613982,
+     "shares_outstanding_diluted": 4881653895,
+     "shares_outstanding_basic": 4873635218,
+     "eps_diluted": 6.1,
+     "net_income": 29782000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 4870559283,
+     "shares_outstanding_diluted": 4878850267,
+     "shares_outstanding_basic": 4871364070,
+     "eps_diluted": 5.75,
+     "net_income": 28040000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 4868356965,
+     "shares_outstanding_diluted": 4875927765,
+     "shares_outstanding_basic": 4868350241,
+     "eps_diluted": 4.81,
+     "net_income": 23477000000
+    }
+   ]
+  },
+  {
+   "symbol": "INVE-B.ST",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 3063309055,
+     "shares_outstanding_diluted": 3063100000,
+     "shares_outstanding_basic": 3063100000,
+     "eps_diluted": 51.39,
+     "net_income": 157494000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 3063031333,
+     "shares_outstanding_diluted": 3063000000,
+     "shares_outstanding_basic": 3063000000,
+     "eps_diluted": 36.98,
+     "net_income": 113338000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 3062900305,
+     "shares_outstanding_diluted": 3062800000,
+     "shares_outstanding_basic": 3062800000,
+     "eps_diluted": 41.46,
+     "net_income": 127045000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 3063045776,
+     "shares_outstanding_diluted": 3063200000,
+     "shares_outstanding_basic": 3063200000,
+     "eps_diluted": -24.38,
+     "net_income": -74681000000
+    }
+   ]
+  },
+  {
+   "symbol": "HM-B.ST",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-11-30",
+     "shares_outstanding_end": 1602438375,
+     "shares_outstanding_diluted": 1604033000,
+     "shares_outstanding_basic": 1604033000,
+     "eps_diluted": 7.58,
+     "net_income": 12158000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-11-30",
+     "shares_outstanding_end": 1604491375,
+     "shares_outstanding_diluted": 1611695000,
+     "shares_outstanding_basic": 1611695000,
+     "eps_diluted": 7.21,
+     "net_income": 11621000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-11-30",
+     "shares_outstanding_end": 1622548047,
+     "shares_outstanding_diluted": 1629097000,
+     "shares_outstanding_basic": 1629097000,
+     "eps_diluted": 5.37,
+     "net_income": 8745000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-11-30",
+     "shares_outstanding_end": 1629686837,
+     "shares_outstanding_diluted": 1649847000,
+     "shares_outstanding_basic": 1649847000,
+     "eps_diluted": 2.161413,
+     "net_income": 3566000000
+    }
+   ]
+  },
+  {
+   "symbol": "CARL-B.CO",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 132172074,
+     "shares_outstanding_diluted": 132540000,
+     "shares_outstanding_basic": 132165000,
+     "eps_diluted": 44.9,
+     "net_income": 5955000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 132078587,
+     "shares_outstanding_diluted": 132922000,
+     "shares_outstanding_basic": 132626000,
+     "eps_diluted": 68.6,
+     "net_income": 9116000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 134114316,
+     "shares_outstanding_diluted": 136455000,
+     "shares_outstanding_basic": 136089000,
+     "eps_diluted": -299.7,
+     "net_income": -40788000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 137341421,
+     "shares_outstanding_diluted": 140203000,
+     "shares_outstanding_basic": 139835000,
+     "eps_diluted": -7.6,
+     "net_income": -1063000000
+    }
+   ]
+  },
+  {
+   "symbol": "MAERSK-B.CO",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 14667528,
+     "shares_outstanding_diluted": 15273114,
+     "shares_outstanding_basic": 15224309,
+     "eps_diluted": 178,
+     "net_income": 2725000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 15708635,
+     "shares_outstanding_diluted": 15797072,
+     "shares_outstanding_basic": 15769838,
+     "eps_diluted": 387,
+     "net_income": 6109000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 15983959,
+     "shares_outstanding_diluted": 16874042,
+     "shares_outstanding_basic": 16845180,
+     "eps_diluted": 227,
+     "net_income": 3822000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 17617887,
+     "shares_outstanding_diluted": 18307758,
+     "shares_outstanding_basic": 18250236,
+     "eps_diluted": 1595,
+     "net_income": 29198000000
+    }
+   ]
+  },
+  {
+   "symbol": "VOW3.DE",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 501295263,
+     "shares_outstanding_diluted": 501295263,
+     "shares_outstanding_basic": 501295263,
+     "eps_diluted": 13.29,
+     "net_income": 6673000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 501295263,
+     "shares_outstanding_diluted": 501295263,
+     "shares_outstanding_basic": 501295263,
+     "eps_diluted": 21.36,
+     "net_income": 10721000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 501295263,
+     "shares_outstanding_diluted": 501295263,
+     "shares_outstanding_basic": 501295263,
+     "eps_diluted": 31.79,
+     "net_income": 15947000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 501295263,
+     "shares_outstanding_diluted": 501295263,
+     "shares_outstanding_basic": 501295263,
+     "eps_diluted": 29.66,
+     "net_income": 14881000000
+    }
+   ]
+  },
+  {
+   "symbol": "ROG.SW",
+   "http_status": 404,
+   "source": null,
+   "taxonomy": null,
+   "detail": "Ticker ROG.SW introuvable",
+   "years": []
+  },
+  {
+   "symbol": "TECK-B.TO",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 488476203,
+     "shares_outstanding_diluted": 495400000,
+     "shares_outstanding_basic": 493800000,
+     "eps_diluted": 2.83,
+     "net_income": 1401000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 506342973,
+     "shares_outstanding_diluted": 520000000,
+     "shares_outstanding_basic": 516000000,
+     "eps_diluted": 0.78,
+     "net_income": 406000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 517322246,
+     "shares_outstanding_diluted": 525300000,
+     "shares_outstanding_basic": 517800000,
+     "eps_diluted": 4.59,
+     "net_income": 2409000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 513719103,
+     "shares_outstanding_diluted": 535900000,
+     "shares_outstanding_basic": 526700000,
+     "eps_diluted": 6.19,
+     "net_income": 3317000000
+    }
+   ]
+  },
+  {
+   "symbol": "005935.KS",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 6630180138,
+     "shares_outstanding_diluted": 6703158564,
+     "shares_outstanding_basic": 6701128842,
+     "eps_diluted": 6603,
+     "net_income": 44260956000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 5940082550,
+     "shares_outstanding_diluted": 6792194545,
+     "shares_outstanding_basic": 6792194545,
+     "eps_diluted": 4950,
+     "net_income": 33621363000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 5969782550,
+     "shares_outstanding_diluted": 6791835289,
+     "shares_outstanding_basic": 6791835289,
+     "eps_diluted": 2131,
+     "net_income": 14473401000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 5969782550,
+     "shares_outstanding_diluted": 6792853171,
+     "shares_outstanding_basic": 6792853171,
+     "eps_diluted": 8057,
+     "net_income": 54730018000000
+    }
+   ]
+  },
+  {
+   "symbol": "MC.PA",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 496391012,
+     "shares_outstanding_diluted": 497976118,
+     "shares_outstanding_basic": 497650238,
+     "eps_diluted": 21.85,
+     "net_income": 10878000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 499372818,
+     "shares_outstanding_diluted": 499681046,
+     "shares_outstanding_basic": 499412515,
+     "eps_diluted": 25.12,
+     "net_income": 12550000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 499513306,
+     "shares_outstanding_diluted": 500304316,
+     "shares_outstanding_basic": 500056586,
+     "eps_diluted": 30.33,
+     "net_income": 15174000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 501076940,
+     "shares_outstanding_diluted": 502480100,
+     "shares_outstanding_basic": 502120694,
+     "eps_diluted": 28.03,
+     "net_income": 14084000000
+    }
+   ]
+  },
+  {
+   "symbol": "2330.TW",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 25932524521,
+     "shares_outstanding_diluted": 25930600000,
+     "shares_outstanding_basic": 25928300000,
+     "eps_diluted": 65.47,
+     "net_income": 1697604000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 25932733242,
+     "shares_outstanding_diluted": 25929645000,
+     "shares_outstanding_basic": 25927556000,
+     "eps_diluted": 45.25,
+     "net_income": 1158380200000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 25932070992,
+     "shares_outstanding_diluted": 25929267000,
+     "shares_outstanding_basic": 25929223000,
+     "eps_diluted": 32.34,
+     "net_income": 851740000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 25930380458,
+     "shares_outstanding_diluted": 25929190000,
+     "shares_outstanding_basic": 25929190000,
+     "eps_diluted": 39.2,
+     "net_income": 992923400000
+    }
+   ]
+  },
+  {
+   "symbol": "0700.HK",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2025,
+     "end": "2025-12-31",
+     "shares_outstanding_end": 9032821385,
+     "shares_outstanding_diluted": 9244000000,
+     "shares_outstanding_basic": 9085000000,
+     "eps_diluted": 24.153,
+     "net_income": 224842000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-12-31",
+     "shares_outstanding_end": 9142175160,
+     "shares_outstanding_diluted": 9408000000,
+     "shares_outstanding_basic": 9269000000,
+     "eps_diluted": 20.486,
+     "net_income": 194073000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-12-31",
+     "shares_outstanding_end": 9391209351,
+     "shares_outstanding_diluted": 9610000000,
+     "shares_outstanding_basic": 9455000000,
+     "eps_diluted": 11.887,
+     "net_income": 115216000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-12-31",
+     "shares_outstanding_end": 9568738935,
+     "shares_outstanding_diluted": 9695000000,
+     "shares_outstanding_basic": 9528000000,
+     "eps_diluted": 19.341,
+     "net_income": 188243000000
+    }
+   ]
+  },
+  {
+   "symbol": "9988.HK",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-03-31",
+     "shares_outstanding_end": 18580374278,
+     "shares_outstanding_diluted": 19235000000,
+     "shares_outstanding_basic": 18568000000,
+     "eps_diluted": 5.5,
+     "net_income": 105904000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-03-31",
+     "shares_outstanding_end": 18997077324,
+     "shares_outstanding_diluted": 19318000000,
+     "shares_outstanding_basic": 18791000000,
+     "eps_diluted": 6.7,
+     "net_income": 129470000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-03-31",
+     "shares_outstanding_end": 19469126956,
+     "shares_outstanding_diluted": 20359000000,
+     "shares_outstanding_basic": 20182000000,
+     "eps_diluted": 3.91,
+     "net_income": 79741000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-03-31",
+     "shares_outstanding_end": 20526017712,
+     "shares_outstanding_diluted": 21114000000,
+     "shares_outstanding_basic": 20980000000,
+     "eps_diluted": 3.43,
+     "net_income": 72509000000
+    }
+   ]
+  },
+  {
+   "symbol": "CBA.AX",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-06-30",
+     "shares_outstanding_end": 1671830607,
+     "shares_outstanding_diluted": 1674000000,
+     "shares_outstanding_basic": 1672000000,
+     "eps_diluted": 6.49,
+     "net_income": 10866000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-06-30",
+     "shares_outstanding_end": 1671842146,
+     "shares_outstanding_diluted": 1675000000,
+     "shares_outstanding_basic": 1672000000,
+     "eps_diluted": 6.042,
+     "net_income": 10116000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-06-30",
+     "shares_outstanding_end": 1672070030,
+     "shares_outstanding_diluted": 1784000000,
+     "shares_outstanding_basic": 1673000000,
+     "eps_diluted": 5.578,
+     "net_income": 9394000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-06-30",
+     "shares_outstanding_end": 1674519391,
+     "shares_outstanding_diluted": 1800000000,
+     "shares_outstanding_basic": 1690000000,
+     "eps_diluted": 5.787,
+     "net_income": 9998000000
+    }
+   ]
+  },
+  {
+   "symbol": "SIE.DE",
+   "http_status": 200,
+   "source": "yfinance",
+   "taxonomy": "yfinance-normalised",
+   "years": [
+    {
+     "year": 2026,
+     "end": "2026-09-30",
+     "shares_outstanding_end": 764935450,
+     "shares_outstanding_diluted": null,
+     "shares_outstanding_basic": null,
+     "eps_diluted": null,
+     "net_income": 8488000000
+    },
+    {
+     "year": 2025,
+     "end": "2025-09-30",
+     "shares_outstanding_end": 780264198,
+     "shares_outstanding_diluted": 794384806,
+     "shares_outstanding_basic": 785093000,
+     "eps_diluted": 12.11,
+     "net_income": 9620000000
+    },
+    {
+     "year": 2024,
+     "end": "2024-09-30",
+     "shares_outstanding_end": 784869164,
+     "shares_outstanding_diluted": 798915000,
+     "shares_outstanding_basic": 788674000,
+     "eps_diluted": 10.38,
+     "net_income": 8301000000
+    },
+    {
+     "year": 2023,
+     "end": "2023-09-30",
+     "shares_outstanding_end": 789920082,
+     "shares_outstanding_diluted": 801342000,
+     "shares_outstanding_basic": 791538000,
+     "eps_diluted": 9.91,
+     "net_income": 7949000000
+    },
+    {
+     "year": 2022,
+     "end": "2022-09-30",
+     "shares_outstanding_end": null,
+     "shares_outstanding_diluted": 809680000,
+     "shares_outstanding_basic": 801338000,
+     "eps_diluted": 4.59,
+     "net_income": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 04:55 UTC — pilote local (Opus) : D20-1, la règle par émetteur éprouvée sur un panel neuf
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:35 ; `#313` et `#316` sans réponse ; aucune PR ouverte (`#326` et `#327` fusionnées).
+- **Choix** : dernière livrée = D20-0 (back), aucune ligne `F…` `PRÊT` → ligne back ; D20-1, datée d'aujourd'hui.
+- **Mesuré** (règle, critères et script poussés avant la lecture, `c13849d`) : 33 cotations neuves, 32 servies, lues par trois agents en 1 min 30. La règle retire Samsung préférentielle et Prosus (changement de base), Bombardier B 2025 (indéterminé) ; **aucune série saine**, fractionnements, fusions et classes hors US compris. Rejouée sur D20-0 : les 8 symboles attendus, rien d'autre.
+- **Décidé** : règle ouverte pour D20-2. Aucun code dans `app/`.
+- **Suivant** : ligne `F…` `PRÊT` s'il en existe, sinon D20-2.
+
 ## 2026-11-17 04:40 UTC — pilote local (Opus) : D20-0, le nombre d'actions de fin d'exercice sur le chemin Yahoo
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:04 ; `#313` et `#316` sans réponse ; `#326` (D19-1) ouverte, CI en cours — branche tirée d'elle.

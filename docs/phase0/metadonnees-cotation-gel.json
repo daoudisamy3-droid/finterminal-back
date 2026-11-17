@@ -1,0 +1,12 @@
+{
+  "read_at": "2026-11-17T09:00:00Z",
+  "tool": "ticker_profile",
+  "note": "Champs recopies des reponses en ligne du MCP FinTerminal (ticker_profile). Aucune valeur recalculee.",
+  "symbols": {
+    "RIO":     {"source": "fmp",      "exchange": "NYSE", "exchange_name": "New York Stock Exchange", "ipoDate": "1990-06-28", "exchangeTimezoneName": null, "firstTradeDateMilliseconds": null},
+    "EOG":     {"source": "fmp",      "exchange": "NYSE", "exchange_name": "New York Stock Exchange", "ipoDate": "1989-10-04", "exchangeTimezoneName": null, "firstTradeDateMilliseconds": null},
+    "NVO":     {"source": "fmp",      "exchange": "NYSE", "exchange_name": "New York Stock Exchange", "ipoDate": "1981-04-30", "exchangeTimezoneName": null, "firstTradeDateMilliseconds": null},
+    "AIXA.DE": {"source": "yfinance", "exchange": "GER",  "exchange_name": "XETRA",                   "ipoDate": null,         "exchangeTimezoneName": "Europe/Berlin", "firstTradeDateMilliseconds": 879235200000},
+    "6525.T":  {"source": "yfinance", "exchange": "JPX",  "exchange_name": "Tokyo",                   "ipoDate": null,         "exchangeTimezoneName": "Asia/Tokyo",    "firstTradeDateMilliseconds": 1698192000000}
+  }
+}

@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-17 01:20 UTC — pilote local (Opus) : R24-1a, l'erreur de GDPNow selon la position dans le trimestre
+## 2026-11-17 00:30 UTC — pilote local (Opus) : R24-1a, l'erreur de GDPNow selon la position dans le trimestre
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:16 ; ticket `#313` sans réponse ; `#312` en CI ; `#308` et `#310` **fermées en doublon** : `main` (`#311`) a l'arbre exact de leur dernier commit (`f4aed7a`, diff vide).
 - **Choix** : dernière livrée = R24-0 (back), mais aucune ligne `F…` n'est `PRÊT` → première ligne back, R24-1 (Opus), empilée sur `#312`.

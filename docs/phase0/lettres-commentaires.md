@@ -84,6 +84,60 @@ des deux tombe : R39-1 sert les lignes seules, datées, sans regroupement. C4
 tombé : une borne `limit` s'ajoute. C1 ne bloque rien, il impose de servir la
 fenêtre.
 
-## 5. Résultats
+## 5. Résultats (lus le 2026-11-17 entre 13:34 et 13:40 UTC)
 
-*(rempli après la lecture)*
+Huit index sur huit en 200 (TTAN a coupé la connexion au premier appel, rendu
+au second). **98 lignes** figées : 47 `UPLOAD`, 51 `CORRESP`, `core_type`
+toujours `LETTER` pour `UPLOAD` et `CORRESP` pour `CORRESP`.
+
+| titre | `recent` | depuis | ans | pages `files` | `UPLOAD` | `CORRESP` | dernière ligne | âge (j) | fils 90/180/365 |
+|---|---|---|---|---|---|---|---|---|---|
+| RIO | 1 002 | 2008-02-06 | 18,78 | 1 | 18 | 20 | 2015-06-09 | 4 179 | 7 / 6 / 3 |
+| EOG | 1 001 | 2020-04-14 | 6,59 | 2 | 8 | 9 | 2022-09-30 | 1 509 | 2 / 2 / 1 |
+| TMDX | 632 | 2018-10-19 | 8,08 | 0 | 3 | 8 | 2020-05-19 | 2 373 | 3 / 2 / 2 |
+| TTAN | 346 | 2015-06-16 | 11,42 | 0 | 5 | 4 | 2024-12-09 | 708 | 2 / 1 / 1 |
+| RS | 1 000 | 2011-08-04 | 15,29 | 1 | 2 | 1 | 2013-06-10 | 4 908 | 1 / 1 / 1 |
+| MPWR | 1 005 | 2019-12-17 | 6,92 | 2 | 0 | 0 | — | — | 0 / 0 / 0 |
+| KEX | 1 002 | 2015-05-06 | 11,53 | 1 | 7 | 4 | 2020-12-14 | 2 164 | 3 / 3 / 2 |
+| ARDX | 1 006 | 2016-01-14 | 10,84 | 1 | 4 | 5 | 2023-01-24 | 1 393 | 4 / 4 / 3 |
+
+### Les critères
+
+- **C1 tenu** : le plus court, EOG, remonte à 6,59 ans ; TMDX et TTAN sont
+  complets. Mais l'index est une **fenêtre** : chez MPWR, « aucune lettre »
+  veut dire « aucune depuis le 2019-12-17 », deux pages plus anciennes ne sont
+  pas lues. R39-1 sert donc la fenêtre, toujours.
+- **C2 tombé : 11 fils sur 19 (57,9 %)** s'ouvrent et se ferment par un
+  `UPLOAD`. Les huit autres finissent par un `CORRESP`, et la cause se lit dans
+  les dates : les quatre fils d'ARDX durent **1 à 17 jours** et finissent tous
+  par un `CORRESP` — le profil d'une demande d'effet d'un enregistrement
+  d'émission, qui se dépose aussi en `CORRESP`. TMDX 2018-2019 est la revue de
+  son introduction en bourse. **Un `CORRESP` n'est donc pas toujours une
+  réponse à une critique comptable**, et l'index ne dit pas lequel c'est : il
+  faut le texte.
+- **C3 tombé : 1 titre sur 7** garde le même nombre de fils à 90, 180 et 365
+  jours (RS, qui n'en a qu'un). RIO passe de 7 à 3 fils selon le seuil.
+- **C4 tenu** : RIO, le plus chargé, pèse **3 750 octets** pour 38 lignes en
+  JSON compact (≈ 99 o par ligne).
+
+### Ce qui est tranché pour R39-1
+
+**Règle de décision §4 : les lignes seules, datées, sans regroupement en fils.**
+R39-1 sert, depuis l'index déjà caché par `/filings` (aucun appel sortant de
+plus) : chaque `UPLOAD` (« lettre de la SEC ») et `CORRESP` (« courrier de
+l'émetteur ») avec sa date et son numéro, les deux comptes, la date de la
+dernière ligne, et la **fenêtre lue** avec `complete`. Aucun « fil », aucun
+« alerte » : le mot « réponse » n'est pas permis pour un `CORRESP`, qui peut
+être une demande d'effet. Pas de borne `limit` (C4).
+
+### Ce que l'index ne dit pas, écrit
+
+- **Le sujet** (quel rapport, quel poste) : dans le texte, sur `www.sec.gov`,
+  bloqué par `#339`.
+- **La date de publication** : la SEC ne rend ces lettres publiques qu'après la
+  clôture de la revue. La `filingDate` est celle de la lettre, pas celle de sa
+  mise en ligne ; le retard ne se mesure pas dans l'index.
+- **Le signal est rare sur ce panel** : la ligne la plus récente des huit
+  titres a **708 jours** (TTAN, 2024-12-09) ; quatre titres n'ont rien depuis
+  plus de cinq ans. Un bloc vide sera le cas courant, et il devra se lire
+  « rien dans la fenêtre », jamais « rien à signaler ».

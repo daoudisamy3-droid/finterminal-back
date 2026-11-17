@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 13:50 UTC — pilote local (Opus) : R39-0, lettres de commentaires de la SEC — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:33 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R38-1 (back), aucune ligne `F…` `PRÊT` → R39, première ligne back `PRÊT`. Découpée R39-0 / R39-1 / R39-2. R38-1 vérifié au MCP au passage (EOG `v2`, g_PB −0,063221).
+- **Mesuré** (`#349`, protocole poussé avant, `be2efee` ; une lecture d'EOG l'a précédé, écrit) : 8 index au MCP, 98 lignes. C1 et C4 tenus (RIO 3 750 o) ; C2 tombé (11 fils sur 19 ouverts et fermés par la SEC), C3 tombé (1 titre sur 7 stable).
+- **Trouvé** : une demande d'effet d'émission se dépose aussi en `CORRESP` (ARDX : fils de 1 à 17 jours) — l'index ne distingue pas une réponse comptable. Ligne la plus récente du panel : 708 jours.
+- **Suivant** : R39-1 (lignes seules, datées, fenêtre servie) ; R35-0, R36-2 et R38-2 dès l'adresse donnée dans `#339`.
+
 ## 2026-11-17 13:25 UTC — pilote local (Opus) : R38-1, multiples justifiés — le bloc dans `/equity-valuation`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:02 ; `#339` attend toujours l'adresse (pas de relance) ; `#347` (R38-0) ouverte, CI en cours : cette branche en part.

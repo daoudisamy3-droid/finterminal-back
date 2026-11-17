@@ -1,0 +1,1426 @@
+{
+ "read_at": "2026-11-17T11:25:17Z",
+ "url": "https://query2.finance.yahoo.com/v6/finance/recommendationsbysymbol/{}",
+ "panel": [
+  "EOG",
+  "TMDX",
+  "TTAN",
+  "RIO",
+  "AIXA.DE",
+  "NVO",
+  "CRWD",
+  "VOXR",
+  "NAVN",
+  "6525.T",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX",
+  "AAPL",
+  "XOM",
+  "ASML.AS",
+  "NOVO-B.CO"
+ ],
+ "first": {
+  "EOG": {
+   "status": 200,
+   "elapsed_s": 0.17,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "EOG",
+       "recommendedSymbols": [
+        {
+         "symbol": "DVN",
+         "score": 0.144994
+        },
+        {
+         "symbol": "APA",
+         "score": 0.138331
+        },
+        {
+         "symbol": "FANG",
+         "score": 0.112569
+        },
+        {
+         "symbol": "SLB",
+         "score": 0.10189
+        },
+        {
+         "symbol": "COP",
+         "score": 0.101577
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "TMDX": {
+   "status": 200,
+   "elapsed_s": 0.138,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "TMDX",
+       "recommendedSymbols": [
+        {
+         "symbol": "OSCR",
+         "score": 0.06279
+        },
+        {
+         "symbol": "CELH",
+         "score": 0.059721
+        },
+        {
+         "symbol": "FOUR",
+         "score": 0.056918
+        },
+        {
+         "symbol": "DLO",
+         "score": 0.055407
+        },
+        {
+         "symbol": "CLPT",
+         "score": 0.055157
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "TTAN": {
+   "status": 200,
+   "elapsed_s": 0.129,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "TTAN",
+       "recommendedSymbols": [
+        {
+         "symbol": "KLAR",
+         "score": 0.04532
+        },
+        {
+         "symbol": "RBRK",
+         "score": 0.043032
+        },
+        {
+         "symbol": "KVYO",
+         "score": 0.041693
+        },
+        {
+         "symbol": "IOT",
+         "score": 0.040276
+        },
+        {
+         "symbol": "TOST",
+         "score": 0.04011
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "RIO": {
+   "status": 200,
+   "elapsed_s": 0.13,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "RIO",
+       "recommendedSymbols": [
+        {
+         "symbol": "BHP",
+         "score": 0.191154
+        },
+        {
+         "symbol": "VALE",
+         "score": 0.116091
+        },
+        {
+         "symbol": "FCX",
+         "score": 0.099033
+        },
+        {
+         "symbol": "SCCO",
+         "score": 0.086031
+        },
+        {
+         "symbol": "NEM",
+         "score": 0.075781
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "AIXA.DE": {
+   "status": 200,
+   "elapsed_s": 0.128,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "AIXA.DE",
+       "recommendedSymbols": [
+        {
+         "symbol": "WAF.DE",
+         "score": 0.051478
+        },
+        {
+         "symbol": "EVT.DE",
+         "score": 0.045365
+        },
+        {
+         "symbol": "JEN.DE",
+         "score": 0.044541
+        },
+        {
+         "symbol": "NDX1.DE",
+         "score": 0.043962
+        },
+        {
+         "symbol": "IFX.DE",
+         "score": 0.042217
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "NVO": {
+   "status": 200,
+   "elapsed_s": 0.14,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "NVO",
+       "recommendedSymbols": [
+        {
+         "symbol": "LLY",
+         "score": 0.132097
+        },
+        {
+         "symbol": "UNH",
+         "score": 0.090457
+        },
+        {
+         "symbol": "ASML",
+         "score": 0.088916
+        },
+        {
+         "symbol": "SMCI",
+         "score": 0.086641
+        },
+        {
+         "symbol": "HIMS",
+         "score": 0.083517
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "CRWD": {
+   "status": 200,
+   "elapsed_s": 0.132,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "CRWD",
+       "recommendedSymbols": [
+        {
+         "symbol": "PANW",
+         "score": 0.210792
+        },
+        {
+         "symbol": "SNOW",
+         "score": 0.195461
+        },
+        {
+         "symbol": "ZS",
+         "score": 0.178296
+        },
+        {
+         "symbol": "NET",
+         "score": 0.169705
+        },
+        {
+         "symbol": "CRM",
+         "score": 0.155246
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "VOXR": {
+   "status": 200,
+   "elapsed_s": 0.138,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "VOXR",
+       "recommendedSymbols": [
+        {
+         "symbol": "TFPM",
+         "score": 0.046165
+        },
+        {
+         "symbol": "EMPYF",
+         "score": 0.036925
+        },
+        {
+         "symbol": "ITRG",
+         "score": 0.033539
+        },
+        {
+         "symbol": "IAUX",
+         "score": 0.032988
+        },
+        {
+         "symbol": "GROY",
+         "score": 0.031888
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "NAVN": {
+   "status": 200,
+   "elapsed_s": 0.136,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "NAVN",
+       "recommendedSymbols": [
+        {
+         "symbol": "PTRN",
+         "score": 0.040543
+        },
+        {
+         "symbol": "NTSK",
+         "score": 0.039367
+        },
+        {
+         "symbol": "YSS",
+         "score": 0.036548
+        },
+        {
+         "symbol": "STUB",
+         "score": 0.032152
+        },
+        {
+         "symbol": "TTAN",
+         "score": 0.030165
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "6525.T": {
+   "status": 200,
+   "elapsed_s": 0.143,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "6525.T",
+       "recommendedSymbols": [
+        {
+         "symbol": "7735.T",
+         "score": 0.037414
+        },
+        {
+         "symbol": "6146.T",
+         "score": 0.03615
+        },
+        {
+         "symbol": "6920.T",
+         "score": 0.03237
+        },
+        {
+         "symbol": "6857.T",
+         "score": 0.031813
+        },
+        {
+         "symbol": "4062.T",
+         "score": 0.026505
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "RS": {
+   "status": 200,
+   "elapsed_s": 0.132,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "RS",
+       "recommendedSymbols": [
+        {
+         "symbol": "STLD",
+         "score": 0.092673
+        },
+        {
+         "symbol": "CMC",
+         "score": 0.090315
+        },
+        {
+         "symbol": "WOR",
+         "score": 0.06391
+        },
+        {
+         "symbol": "CRS",
+         "score": 0.054741
+        },
+        {
+         "symbol": "PKX",
+         "score": 0.05204
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "MPWR": {
+   "status": 200,
+   "elapsed_s": 0.137,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "MPWR",
+       "recommendedSymbols": [
+        {
+         "symbol": "ON",
+         "score": 0.087829
+        },
+        {
+         "symbol": "MCHP",
+         "score": 0.086045
+        },
+        {
+         "symbol": "CDNS",
+         "score": 0.084044
+        },
+        {
+         "symbol": "KLAC",
+         "score": 0.080828
+        },
+        {
+         "symbol": "LSCC",
+         "score": 0.079207
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "KEX": {
+   "status": 200,
+   "elapsed_s": 0.142,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "KEX",
+       "recommendedSymbols": [
+        {
+         "symbol": "MATX",
+         "score": 0.070795
+        },
+        {
+         "symbol": "LSTR",
+         "score": 0.066894
+        },
+        {
+         "symbol": "KNX",
+         "score": 0.058305
+        },
+        {
+         "symbol": "HUBG",
+         "score": 0.050912
+        },
+        {
+         "symbol": "KMT",
+         "score": 0.050002
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "ARDX": {
+   "status": 200,
+   "elapsed_s": 0.143,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "ARDX",
+       "recommendedSymbols": [
+        {
+         "symbol": "AKBA",
+         "score": 0.075145
+        },
+        {
+         "symbol": "ALDX",
+         "score": 0.069562
+        },
+        {
+         "symbol": "CTMX",
+         "score": 0.06433
+        },
+        {
+         "symbol": "TGTX",
+         "score": 0.061669
+        },
+        {
+         "symbol": "KALA",
+         "score": 0.060532
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "AAPL": {
+   "status": 200,
+   "elapsed_s": 0.128,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "AAPL",
+       "recommendedSymbols": [
+        {
+         "symbol": "AMZN",
+         "score": 0.181105
+        },
+        {
+         "symbol": "TSLA",
+         "score": 0.170678
+        },
+        {
+         "symbol": "GOOG",
+         "score": 0.159756
+        },
+        {
+         "symbol": "META",
+         "score": 0.15276
+        },
+        {
+         "symbol": "MSFT",
+         "score": 0.141805
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "XOM": {
+   "status": 200,
+   "elapsed_s": 0.14,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "XOM",
+       "recommendedSymbols": [
+        {
+         "symbol": "CVX",
+         "score": 0.261444
+        },
+        {
+         "symbol": "JNJ",
+         "score": 0.17182
+        },
+        {
+         "symbol": "WMT",
+         "score": 0.152534
+        },
+        {
+         "symbol": "PG",
+         "score": 0.150472
+        },
+        {
+         "symbol": "PFE",
+         "score": 0.145421
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "ASML.AS": {
+   "status": 200,
+   "elapsed_s": 0.13,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "ASML.AS",
+       "recommendedSymbols": [
+        {
+         "symbol": "ADYEN.AS",
+         "score": 0.078058
+        },
+        {
+         "symbol": "MC.PA",
+         "score": 0.072365
+        },
+        {
+         "symbol": "BESI.AS",
+         "score": 0.06688
+        },
+        {
+         "symbol": "SAP.DE",
+         "score": 0.058014
+        },
+        {
+         "symbol": "ASM.AS",
+         "score": 0.05546
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "NOVO-B.CO": {
+   "status": 200,
+   "elapsed_s": 0.132,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "NOVO-B.CO",
+       "recommendedSymbols": [
+        {
+         "symbol": "VWS.CO",
+         "score": 0.076661
+        },
+        {
+         "symbol": "DANSKE.CO",
+         "score": 0.067594
+        },
+        {
+         "symbol": "DSV.CO",
+         "score": 0.061852
+        },
+        {
+         "symbol": "BAVA.CO",
+         "score": 0.055109
+        },
+        {
+         "symbol": "ORSTED.CO",
+         "score": 0.053842
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  }
+ },
+ "types": {
+  "4062.T": "EQUITY",
+  "6146.T": "EQUITY",
+  "6857.T": "EQUITY",
+  "6920.T": "EQUITY",
+  "7735.T": "EQUITY",
+  "ADYEN.AS": "EQUITY",
+  "AKBA": "EQUITY",
+  "ALDX": "EQUITY",
+  "AMZN": "EQUITY",
+  "APA": "EQUITY",
+  "ASM.AS": "EQUITY",
+  "ASML": "EQUITY",
+  "BAVA.CO": "EQUITY",
+  "BESI.AS": "EQUITY",
+  "BHP": "EQUITY",
+  "CDNS": "EQUITY",
+  "CELH": "EQUITY",
+  "CLPT": "EQUITY",
+  "CMC": "EQUITY",
+  "COP": "EQUITY",
+  "CRM": "EQUITY",
+  "CRS": "EQUITY",
+  "CTMX": "EQUITY",
+  "CVX": "EQUITY",
+  "DANSKE.CO": "EQUITY",
+  "DLO": "EQUITY",
+  "DSV.CO": "EQUITY",
+  "DVN": "EQUITY",
+  "EMPYF": "EQUITY",
+  "EVT.DE": "EQUITY",
+  "FANG": "EQUITY",
+  "FCX": "EQUITY",
+  "FOUR": "EQUITY",
+  "GOOG": "EQUITY",
+  "GROY": "EQUITY",
+  "HIMS": "EQUITY",
+  "HUBG": "EQUITY",
+  "IAUX": "EQUITY",
+  "IFX.DE": "EQUITY",
+  "IOT": "EQUITY",
+  "ITRG": "EQUITY",
+  "JEN.DE": "EQUITY",
+  "JNJ": "EQUITY",
+  "KALA": "EQUITY",
+  "KLAC": "EQUITY",
+  "KLAR": "EQUITY",
+  "KMT": "EQUITY",
+  "KNX": "EQUITY",
+  "KVYO": "EQUITY",
+  "LLY": "EQUITY",
+  "LSCC": "EQUITY",
+  "LSTR": "EQUITY",
+  "MATX": "EQUITY",
+  "MC.PA": "EQUITY",
+  "MCHP": "EQUITY",
+  "META": "EQUITY",
+  "MSFT": "EQUITY",
+  "NDX1.DE": "EQUITY",
+  "NEM": "EQUITY",
+  "NET": "EQUITY",
+  "NTSK": "EQUITY",
+  "ON": "EQUITY",
+  "ORSTED.CO": "EQUITY",
+  "OSCR": "EQUITY",
+  "PANW": "EQUITY",
+  "PFE": "EQUITY",
+  "PG": "EQUITY",
+  "PKX": "EQUITY",
+  "PTRN": "EQUITY",
+  "RBRK": "EQUITY",
+  "SAP.DE": "EQUITY",
+  "SCCO": "EQUITY",
+  "SLB": "EQUITY",
+  "SMCI": "EQUITY",
+  "SNOW": "EQUITY",
+  "STLD": "EQUITY",
+  "STUB": "EQUITY",
+  "TFPM": "EQUITY",
+  "TGTX": "EQUITY",
+  "TOST": "EQUITY",
+  "TSLA": "EQUITY",
+  "TTAN": "EQUITY",
+  "UNH": "EQUITY",
+  "VALE": "EQUITY",
+  "VWS.CO": "EQUITY",
+  "WAF.DE": "EQUITY",
+  "WMT": "EQUITY",
+  "WOR": "EQUITY",
+  "YSS": "EQUITY",
+  "ZS": "EQUITY"
+ },
+ "unknown": {
+  "status": 200,
+  "elapsed_s": 0.126,
+  "body": {
+   "finance": {
+    "result": [],
+    "error": null
+   }
+  }
+ },
+ "second": {
+  "EOG": {
+   "status": 200,
+   "elapsed_s": 0.138,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "EOG",
+       "recommendedSymbols": [
+        {
+         "symbol": "DVN",
+         "score": 0.144994
+        },
+        {
+         "symbol": "APA",
+         "score": 0.138331
+        },
+        {
+         "symbol": "FANG",
+         "score": 0.112569
+        },
+        {
+         "symbol": "SLB",
+         "score": 0.10189
+        },
+        {
+         "symbol": "COP",
+         "score": 0.101577
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "TMDX": {
+   "status": 200,
+   "elapsed_s": 0.152,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "TMDX",
+       "recommendedSymbols": [
+        {
+         "symbol": "OSCR",
+         "score": 0.06279
+        },
+        {
+         "symbol": "CELH",
+         "score": 0.059721
+        },
+        {
+         "symbol": "FOUR",
+         "score": 0.056918
+        },
+        {
+         "symbol": "DLO",
+         "score": 0.055407
+        },
+        {
+         "symbol": "CLPT",
+         "score": 0.055157
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "TTAN": {
+   "status": 200,
+   "elapsed_s": 0.135,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "TTAN",
+       "recommendedSymbols": [
+        {
+         "symbol": "KLAR",
+         "score": 0.04532
+        },
+        {
+         "symbol": "RBRK",
+         "score": 0.043032
+        },
+        {
+         "symbol": "KVYO",
+         "score": 0.041693
+        },
+        {
+         "symbol": "IOT",
+         "score": 0.040276
+        },
+        {
+         "symbol": "TOST",
+         "score": 0.04011
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "RIO": {
+   "status": 200,
+   "elapsed_s": 0.14,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "RIO",
+       "recommendedSymbols": [
+        {
+         "symbol": "BHP",
+         "score": 0.191154
+        },
+        {
+         "symbol": "VALE",
+         "score": 0.116091
+        },
+        {
+         "symbol": "FCX",
+         "score": 0.099033
+        },
+        {
+         "symbol": "SCCO",
+         "score": 0.086031
+        },
+        {
+         "symbol": "NEM",
+         "score": 0.075781
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "AIXA.DE": {
+   "status": 200,
+   "elapsed_s": 0.13,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "AIXA.DE",
+       "recommendedSymbols": [
+        {
+         "symbol": "WAF.DE",
+         "score": 0.051478
+        },
+        {
+         "symbol": "EVT.DE",
+         "score": 0.045365
+        },
+        {
+         "symbol": "JEN.DE",
+         "score": 0.044541
+        },
+        {
+         "symbol": "NDX1.DE",
+         "score": 0.043962
+        },
+        {
+         "symbol": "IFX.DE",
+         "score": 0.042217
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "NVO": {
+   "status": 200,
+   "elapsed_s": 0.127,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "NVO",
+       "recommendedSymbols": [
+        {
+         "symbol": "LLY",
+         "score": 0.132097
+        },
+        {
+         "symbol": "UNH",
+         "score": 0.090457
+        },
+        {
+         "symbol": "ASML",
+         "score": 0.088916
+        },
+        {
+         "symbol": "SMCI",
+         "score": 0.086641
+        },
+        {
+         "symbol": "HIMS",
+         "score": 0.083517
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "CRWD": {
+   "status": 200,
+   "elapsed_s": 0.139,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "CRWD",
+       "recommendedSymbols": [
+        {
+         "symbol": "PANW",
+         "score": 0.210792
+        },
+        {
+         "symbol": "SNOW",
+         "score": 0.195461
+        },
+        {
+         "symbol": "ZS",
+         "score": 0.178296
+        },
+        {
+         "symbol": "NET",
+         "score": 0.169705
+        },
+        {
+         "symbol": "CRM",
+         "score": 0.155246
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "VOXR": {
+   "status": 200,
+   "elapsed_s": 0.152,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "VOXR",
+       "recommendedSymbols": [
+        {
+         "symbol": "TFPM",
+         "score": 0.046165
+        },
+        {
+         "symbol": "EMPYF",
+         "score": 0.036925
+        },
+        {
+         "symbol": "ITRG",
+         "score": 0.033539
+        },
+        {
+         "symbol": "IAUX",
+         "score": 0.032988
+        },
+        {
+         "symbol": "GROY",
+         "score": 0.031888
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "NAVN": {
+   "status": 200,
+   "elapsed_s": 0.132,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "NAVN",
+       "recommendedSymbols": [
+        {
+         "symbol": "PTRN",
+         "score": 0.040543
+        },
+        {
+         "symbol": "NTSK",
+         "score": 0.039367
+        },
+        {
+         "symbol": "YSS",
+         "score": 0.036548
+        },
+        {
+         "symbol": "STUB",
+         "score": 0.032152
+        },
+        {
+         "symbol": "TTAN",
+         "score": 0.030165
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "6525.T": {
+   "status": 200,
+   "elapsed_s": 0.129,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "6525.T",
+       "recommendedSymbols": [
+        {
+         "symbol": "7735.T",
+         "score": 0.037414
+        },
+        {
+         "symbol": "6146.T",
+         "score": 0.03615
+        },
+        {
+         "symbol": "6920.T",
+         "score": 0.03237
+        },
+        {
+         "symbol": "6857.T",
+         "score": 0.031813
+        },
+        {
+         "symbol": "4062.T",
+         "score": 0.026505
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "RS": {
+   "status": 200,
+   "elapsed_s": 0.152,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "RS",
+       "recommendedSymbols": [
+        {
+         "symbol": "STLD",
+         "score": 0.092673
+        },
+        {
+         "symbol": "CMC",
+         "score": 0.090315
+        },
+        {
+         "symbol": "WOR",
+         "score": 0.06391
+        },
+        {
+         "symbol": "CRS",
+         "score": 0.054741
+        },
+        {
+         "symbol": "PKX",
+         "score": 0.05204
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "MPWR": {
+   "status": 200,
+   "elapsed_s": 0.151,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "MPWR",
+       "recommendedSymbols": [
+        {
+         "symbol": "ON",
+         "score": 0.087829
+        },
+        {
+         "symbol": "MCHP",
+         "score": 0.086045
+        },
+        {
+         "symbol": "CDNS",
+         "score": 0.084044
+        },
+        {
+         "symbol": "KLAC",
+         "score": 0.080828
+        },
+        {
+         "symbol": "LSCC",
+         "score": 0.079207
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "KEX": {
+   "status": 200,
+   "elapsed_s": 0.131,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "KEX",
+       "recommendedSymbols": [
+        {
+         "symbol": "MATX",
+         "score": 0.070795
+        },
+        {
+         "symbol": "LSTR",
+         "score": 0.066894
+        },
+        {
+         "symbol": "KNX",
+         "score": 0.058305
+        },
+        {
+         "symbol": "HUBG",
+         "score": 0.050912
+        },
+        {
+         "symbol": "KMT",
+         "score": 0.050002
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "ARDX": {
+   "status": 200,
+   "elapsed_s": 0.135,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "ARDX",
+       "recommendedSymbols": [
+        {
+         "symbol": "AKBA",
+         "score": 0.075145
+        },
+        {
+         "symbol": "ALDX",
+         "score": 0.069562
+        },
+        {
+         "symbol": "CTMX",
+         "score": 0.06433
+        },
+        {
+         "symbol": "TGTX",
+         "score": 0.061669
+        },
+        {
+         "symbol": "KALA",
+         "score": 0.060532
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "AAPL": {
+   "status": 200,
+   "elapsed_s": 0.144,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "AAPL",
+       "recommendedSymbols": [
+        {
+         "symbol": "AMZN",
+         "score": 0.181105
+        },
+        {
+         "symbol": "TSLA",
+         "score": 0.170678
+        },
+        {
+         "symbol": "GOOG",
+         "score": 0.159756
+        },
+        {
+         "symbol": "META",
+         "score": 0.15276
+        },
+        {
+         "symbol": "MSFT",
+         "score": 0.141805
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "XOM": {
+   "status": 200,
+   "elapsed_s": 0.135,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "XOM",
+       "recommendedSymbols": [
+        {
+         "symbol": "CVX",
+         "score": 0.261444
+        },
+        {
+         "symbol": "JNJ",
+         "score": 0.17182
+        },
+        {
+         "symbol": "WMT",
+         "score": 0.152534
+        },
+        {
+         "symbol": "PG",
+         "score": 0.150472
+        },
+        {
+         "symbol": "PFE",
+         "score": 0.145421
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "ASML.AS": {
+   "status": 200,
+   "elapsed_s": 0.136,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "ASML.AS",
+       "recommendedSymbols": [
+        {
+         "symbol": "ADYEN.AS",
+         "score": 0.078058
+        },
+        {
+         "symbol": "MC.PA",
+         "score": 0.072365
+        },
+        {
+         "symbol": "BESI.AS",
+         "score": 0.06688
+        },
+        {
+         "symbol": "SAP.DE",
+         "score": 0.058014
+        },
+        {
+         "symbol": "ASM.AS",
+         "score": 0.05546
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "NOVO-B.CO": {
+   "status": 200,
+   "elapsed_s": 0.134,
+   "body": {
+    "finance": {
+     "result": [
+      {
+       "symbol": "NOVO-B.CO",
+       "recommendedSymbols": [
+        {
+         "symbol": "VWS.CO",
+         "score": 0.076661
+        },
+        {
+         "symbol": "DANSKE.CO",
+         "score": 0.067594
+        },
+        {
+         "symbol": "DSV.CO",
+         "score": 0.061852
+        },
+        {
+         "symbol": "BAVA.CO",
+         "score": 0.055109
+        },
+        {
+         "symbol": "ORSTED.CO",
+         "score": 0.053842
+        }
+       ]
+      }
+     ],
+     "error": null
+    }
+   }
+  }
+ }
+}

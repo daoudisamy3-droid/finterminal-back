@@ -1,0 +1,24 @@
+{
+ "read_at": "2026-11-17T11:24Z (à la minute près : lu au MCP juste avant la lecture Yahoo de 11:25:17)",
+ "source": "MCP FinTerminal ticker_peers (production), symboles servis dans data, dans l'ordre",
+ "peers": {
+  "EOG": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": ["EPD", "WMB", "KMI", "PSX", "VLO", "TRGP", "LNG", "MPC", "OXY", "OKE"]},
+  "TMDX": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": ["AXGN", "IRTC", "PLSE", "ATRC", "NVST", "ITGR", "UFPT", "ICUI", "MMSI", "MMED"]},
+  "TTAN": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["ACIW", "AGYS", "ALRM", "AMPL", "APPF", "APPN", "ASAN", "AUR", "AVPT", "BILL"]},
+  "RIO": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["BGL", "GMTL", "GSM", "LZM"]},
+  "AIXA.DE": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["ELG.DE", "WAF.DE", "IFX.DE", "SMHN.DE"]},
+  "NVO": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": []},
+  "CRWD": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": ["PANW", "CRM", "ORCL", "UBER", "NOW", "SNOW", "ADBE", "INTU", "FTNT", "CDNS"]},
+  "VOXR": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["ASM", "ASTL", "AUXX", "BMM", "CNL", "ELE", "GAU", "GORO", "GROY", "HSLV"]},
+  "NAVN": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["ACIW", "AGYS", "ALRM", "AMPL", "APPF", "APPN", "ASAN", "AUR", "AVPT", "BILL"]},
+  "6525.T": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["285A.T", "6146.T", "6723.T", "6857.T", "6920.T", "6963.T", "7735.T", "8035.T", "2737.T", "280A.T"]},
+  "RS": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": ["RGLD", "ATI", "STLD", "CRS", "CDE", "AA", "HL", "NUE", "CLF", "CMC"]},
+  "MPWR": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["ADI", "ALAB", "CBRS", "CRDO", "ENTG", "FSLR", "GFS", "KLAC", "LSCC", "MCHP"]},
+  "KEX": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": ["MATX", "INSW", "GNK"]},
+  "ARDX": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": ["LXRX", "PRME", "ORIC", "GLUE", "AURA", "SNDX", "RIGL", "OABI", "MGTX", "FLGT"]},
+  "AAPL": {"http_status": 200, "criterion": "market_cap_proximity_within_band", "symbols": []},
+  "XOM": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["CVX", "AGIG", "AM", "AMPY", "ANNA", "APA", "APC", "AR", "BATL", "BKV"]},
+  "ASML.AS": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["ASM.AS", "BESI.AS"]},
+  "NOVO-B.CO": {"http_status": 200, "criterion": "alphabetical_subject_market_cap_unknown", "symbols": ["HLUN-A.CO", "STENO.CO"]}
+ }
+}

@@ -559,5 +559,5 @@ def test_this_change_adds_no_MCP_tool():
     register_data(serveur_data)
     register_discovery(serveur_data)
     noms_data = {t.name for t in asyncio.run(serveur_data.list_tools())}
-    assert len(noms_ticker) == 40  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), décidé, pas glissé
+    assert len(noms_ticker) == 41  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien), décidé, pas glissé
     assert len(noms_data) == 58  # + `macro_us_gdpnow` (R24-1b, lecture), décidé, pas glissé

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 14:30 UTC — pilote local (Opus) : R41-0, volumes échangés hors bourse — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:17 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R39-1 (back), aucune ligne `F…` `PRÊT` → R40, première ligne back. **R40 bloqué** : `www.sec.gov` rend 403 sur la page et le fichier des défauts de livraison, même cause que `#339`. → R41, découpée R41-0 / R41-1 / R41-2.
+- **Mesuré** (`#351`, protocole poussé avant, `3c9b7ba`) : FINRA sans clé, 14/14 ; C3 et C4 tenus, C5 17 j (Tier 1) / 31 j (Tier 2). C2 tombé tel qu'écrit (7/14) parce qu'il confondait couverture et palier : 14/14 rapporté au palier, écart écrit au §5. C7 tombé : 18 semaines par défaut.
+- **Trouvé** : FINRA n'ajuste pas les fractionnements (CRWD, facteur 4 avant son 4:1) ; ~40 % du volume hors des bourses. Gel allégé de 9 Mo à 338 Ko.
+- **Suivant** : R41-1 ; R35-0, R36-2, R38-2, R39-2 et R40 dès l'adresse de `#339`.
+
 ## 2026-11-17 15:10 UTC — pilote local (Opus) : R39-1, lettres de commentaires de la SEC — le bloc servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:50 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.

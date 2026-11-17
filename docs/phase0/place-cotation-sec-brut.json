@@ -1,0 +1,110 @@
+{
+ "read_on": "2026-11-17",
+ "read_between_utc": "02:58-03:20",
+ "tools": ["symbol_search", "ticker_profile"],
+ "transcription": "Toutes les réponses sont arrivées EN LIGNE (aucune au-dessus du plafond du client, donc aucun fichier) : champs recopiés à la main, seulement ceux que le protocole mesure. `searches` : les cotations `is_us_listing: true` de `by_name.matches`, dans l'ordre servi, avec le nom du groupe. `profiles` : `sec_entity.cik`, `sec_entity.listings` et `sec_entity_unavailable_reason` de `ticker_profile`.",
+ "searches": {
+  "Rio Tinto": [
+   {"symbol": "RIO", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Rio Tinto Group"}
+  ],
+  "AIXTRON": [
+   {"symbol": "AIXXF", "exchange_code": "PNK", "quote_type": "EQUITY", "match": "AIXTRON SE"},
+   {"symbol": "AIIXY", "exchange_code": "PNK", "quote_type": "EQUITY", "match": "AIXTRON SE"}
+  ],
+  "EOG Resources": [
+   {"symbol": "EOG", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "EOG Resources, Inc."}
+  ],
+  "TransMedics": [
+   {"symbol": "TMDX", "exchange_code": "NGM", "quote_type": "EQUITY", "match": "TransMedics Group, Inc."}
+  ],
+  "Titan America": [
+   {"symbol": "TTAM", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Titan America SA"}
+  ],
+  "Reliance": [
+   {"symbol": "RS", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Reliance, Inc."},
+   {"symbol": "XGPU", "exchange_code": "NCM", "quote_type": "EQUITY", "match": "Reliance Global Group, Inc."},
+   {"symbol": "EZRA", "exchange_code": "NCM", "quote_type": "EQUITY", "match": "Reliance Global Group, Inc."}
+  ],
+  "Monolithic Power": [
+   {"symbol": "MPWR", "exchange_code": "NMS", "quote_type": "EQUITY", "match": "Monolithic Power Systems, Inc."}
+  ],
+  "Kirby": [
+   {"symbol": "KEX", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Kirby Corporation"}
+  ],
+  "Ardelyx": [
+   {"symbol": "ARDX", "exchange_code": "NGM", "quote_type": "EQUITY", "match": "Ardelyx, Inc."}
+  ],
+  "Kokusai Electric": [
+   {"symbol": "KOKSF", "exchange_code": "PNK", "quote_type": "EQUITY", "match": "Kokusai Electric Corporation"}
+  ],
+  "Toyota": [
+   {"symbol": "TM", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Toyota Motor Corporation"},
+   {"symbol": "TOYOF", "exchange_code": "PNK", "quote_type": "EQUITY", "match": "Toyota Motor Corporation"}
+  ],
+  "Sanofi": [
+   {"symbol": "SNY", "exchange_code": "NMS", "quote_type": "EQUITY", "match": "Sanofi"},
+   {"symbol": "SNYNF", "exchange_code": "PNK", "quote_type": "EQUITY", "match": "Sanofi"}
+  ],
+  "Banco Santander": [
+   {"symbol": "SAN", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Banco Santander, S.A."},
+   {"symbol": "BSBR", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Banco Santander (Brasil) S.A."},
+   {"symbol": "BSAC", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Banco Santander-Chile"}
+  ],
+  "Taiwan Semiconductor": [
+   {"symbol": "TSM", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "Taiwan Semiconductor Manufacturing Company Limited"}
+  ],
+  "ASML": [
+   {"symbol": "ASML", "exchange_code": "NMS", "quote_type": "EQUITY", "match": "ASML Holding N.V."},
+   {"symbol": "ASMG", "exchange_code": "NGM", "quote_type": "ETF", "match": "Leverage Shares 2X Long ASML Daily ETF"}
+  ],
+  "Exxon Mobil": [
+   {"symbol": "XOM", "exchange_code": "NYQ", "quote_type": "EQUITY", "match": "ExxonMobil Holdings Corporation"},
+   {"symbol": "XOM-USD", "exchange_code": "CCC", "quote_type": "CRYPTOCURRENCY", "match": "Exxon Mobil Tokenized Stock (Robinhood) USD"}
+  ],
+  "Alphabet": [
+   {"symbol": "GOOG", "exchange_code": "NMS", "quote_type": "EQUITY", "match": "Alphabet Inc."},
+   {"symbol": "GOOGL", "exchange_code": "NMS", "quote_type": "EQUITY", "match": "Alphabet Inc."},
+   {"symbol": "GOOGN", "exchange_code": "NMS", "quote_type": "EQUITY", "match": "Alphabet Inc."}
+  ],
+  "Berkshire Hathaway": [
+   {"symbol": "BRK-B", "exchange_code": "NYSE", "quote_type": "EQUITY", "match": "Berkshire Hathaway Inc."},
+   {"symbol": "BRK-A", "exchange_code": "NYSE", "quote_type": "EQUITY", "match": "Berkshire Hathaway Inc."},
+   {"symbol": "BRKBB-USD", "exchange_code": "CCC", "quote_type": "CRYPTOCURRENCY", "match": "Berkshire Hathaway Tokenized bStocks USD"},
+   {"symbol": "BRKB-USD", "exchange_code": "CCC", "quote_type": "CRYPTOCURRENCY", "match": "Berkshire Hathaway Inc Class B (Derivatives) USD"}
+  ]
+ },
+ "profiles": {
+  "RIO": {"cik": "0000863064", "listings": [{"ticker": "RIO", "exchange": "NYSE"}, {"ticker": "RTPPF", "exchange": "OTC"}], "reason": null},
+  "AIXXF": {"cik": null, "listings": null, "reason": "not_in_sec_ticker_table"},
+  "AIIXY": {"cik": null, "listings": null, "reason": "not_in_sec_ticker_table"},
+  "EOG": {"cik": "0000821189", "listings": [{"ticker": "EOG", "exchange": "NYSE"}], "reason": null},
+  "TMDX": {"cik": "0001756262", "listings": [{"ticker": "TMDX", "exchange": "Nasdaq"}], "reason": null},
+  "TTAM": {"cik": "0002035304", "listings": [{"ticker": "TTAM", "exchange": "NYSE"}], "reason": null},
+  "RS": {"cik": "0000861884", "listings": [{"ticker": "RS", "exchange": "NYSE"}], "reason": null},
+  "XGPU": {"cik": "0001812727", "listings": [{"ticker": "XGPU", "exchange": "Nasdaq"}, {"ticker": "EZRA", "exchange": "Nasdaq"}], "reason": null},
+  "EZRA": {"cik": "0001812727", "listings": [{"ticker": "XGPU", "exchange": "Nasdaq"}, {"ticker": "EZRA", "exchange": "Nasdaq"}], "reason": null},
+  "MPWR": {"cik": "0001280452", "listings": [{"ticker": "MPWR", "exchange": "Nasdaq"}], "reason": null},
+  "KEX": {"cik": "0000056047", "listings": [{"ticker": "KEX", "exchange": "NYSE"}], "reason": null},
+  "ARDX": {"cik": "0001437402", "listings": [{"ticker": "ARDX", "exchange": "Nasdaq"}], "reason": null},
+  "KOKSF": {"cik": null, "listings": null, "reason": "not_in_sec_ticker_table"},
+  "TM": {"cik": "0001094517", "listings": [{"ticker": "TM", "exchange": "NYSE"}, {"ticker": "TOYOF", "exchange": "OTC"}], "reason": null},
+  "TOYOF": {"cik": "0001094517", "listings": [{"ticker": "TM", "exchange": "NYSE"}, {"ticker": "TOYOF", "exchange": "OTC"}], "reason": null},
+  "SNY": {"cik": "0001121404", "listings": [{"ticker": "SNY", "exchange": "Nasdaq"}, {"ticker": "SNYNF", "exchange": "OTC"}], "reason": null},
+  "SNYNF": {"cik": "0001121404", "listings": [{"ticker": "SNY", "exchange": "Nasdaq"}, {"ticker": "SNYNF", "exchange": "OTC"}], "reason": null},
+  "SAN": {"cik": "0000891478", "listings": [{"ticker": "SAN", "exchange": "NYSE"}, {"ticker": "BCDRF", "exchange": "OTC"}], "reason": null},
+  "BSBR": {"cik": "0001471055", "listings": [{"ticker": "BSBR", "exchange": "NYSE"}], "reason": null},
+  "BSAC": {"cik": "0001027552", "listings": [{"ticker": "BSAC", "exchange": "NYSE"}], "reason": null},
+  "TSM": {"cik": "0001046179", "listings": [{"ticker": "TSM", "exchange": "NYSE"}, {"ticker": "TSMWF", "exchange": "OTC"}], "reason": null},
+  "ASML": {"cik": "0000937966", "listings": [{"ticker": "ASML", "exchange": "Nasdaq"}, {"ticker": "ASMLF", "exchange": "OTC"}], "reason": null},
+  "ASMG": {"cik": null, "listings": null, "reason": "not_in_sec_ticker_table"},
+  "XOM": {"cik": "0002115436", "listings": [{"ticker": "XOM", "exchange": "NYSE"}], "reason": null},
+  "XOM-USD": {"cik": null, "listings": null, "reason": "out_of_coverage"},
+  "GOOG": {"cik": "0001652044", "listings": [{"ticker": "GOOGL", "exchange": "Nasdaq"}, {"ticker": "GOOG", "exchange": "Nasdaq"}, {"ticker": "GOOGM", "exchange": "Nasdaq"}, {"ticker": "GOOGN", "exchange": "Nasdaq"}], "reason": null},
+  "GOOGL": {"cik": "0001652044", "listings": [{"ticker": "GOOGL", "exchange": "Nasdaq"}, {"ticker": "GOOG", "exchange": "Nasdaq"}, {"ticker": "GOOGM", "exchange": "Nasdaq"}, {"ticker": "GOOGN", "exchange": "Nasdaq"}], "reason": null},
+  "GOOGN": {"cik": "0001652044", "listings": [{"ticker": "GOOGL", "exchange": "Nasdaq"}, {"ticker": "GOOG", "exchange": "Nasdaq"}, {"ticker": "GOOGM", "exchange": "Nasdaq"}, {"ticker": "GOOGN", "exchange": "Nasdaq"}], "reason": null},
+  "BRK-B": {"cik": null, "listings": null, "reason": "out_of_coverage"},
+  "BRK-A": {"cik": null, "listings": null, "reason": "out_of_coverage"},
+  "BRKBB-USD": {"cik": null, "listings": null, "reason": "out_of_coverage"},
+  "BRKB-USD": {"cik": null, "listings": null, "reason": "out_of_coverage"}
+ }
+}

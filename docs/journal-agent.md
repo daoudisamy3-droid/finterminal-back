@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 03:35 UTC — pilote local (Opus) : R30-0, la place de cotation de la recherche contre la SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:50 ; `#313` et `#316` sans réponse ; `#320` et `#322` ouvertes, CI en cours — branche tirée de `#322`.
+- **Choix** : dernière livrée = R28 (back), aucune ligne `F…` `PRÊT` → première ligne back `PRÊT`, R30, découpée R30-0 / R30-1.
+- **Mesuré** (protocole poussé avant la lecture, `f7ad77c`) : 18 recherches, 32 cotations US, 32 profils au MCP. Yahoo et la SEC donnent la même place 23 fois sur 23. 4 lignes inconnues de la SEC mais bien cotées (OTC étrangères, un ETF) : la table SEC n'est pas une autorité d'existence.
+- **Trouvé hors protocole** : `BRK-B` et `BRK-A` n'ont aucune donnée SEC (`is_us_ticker` refuse le tiret) → **D19** ; trois jetons crypto servis `is_us_listing: true` → **D18**.
+- **Bloqué** : R30-1 attend le poids de `company_tickers_exchange.json` (pas de contact SEC au poste, commande dans la file) et passe après D18 et D19.
+- **Suivant** : D18, puis D19 (dettes datées d'aujourd'hui), sauf ligne `F…` `PRÊT`.
+
 ## 2026-11-17 03:05 UTC — pilote local (Opus) : R28-0, les flux RSS de CNBC, ligne close sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:38 ; `#313` et `#316` sans réponse ; `#320` et `#321` ouvertes, CI en cours — branche tirée de `#321`.

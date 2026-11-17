@@ -87,6 +87,64 @@ SEC à chaque cotation US de `/search`, lue dans `company_tickers_exchange.json`
 (un fichier caché, pas un appel par titre) — **après** la mesure de son poids
 par une sonde lancée là où le contact SEC existe.
 
-## 4. Résultats
+## 4. Résultats — lus le 2026-11-17 entre 02:58 et 03:20 UTC, après le commit du protocole
 
-*(rempli après la lecture)*
+Dix-huit requêtes, **32 cotations US** dans `by_name`, 32 appels
+`ticker_profile`. Toutes les réponses sont arrivées en ligne : transcrites dans
+`docs/phase0/place-cotation-sec-brut.json`, rejouées par le script
+(`docs/phase0/place-cotation-sec.json`).
+
+### C1 — accord : 23 sur 23, aucun désaccord, aucun code hors table
+
+Partout où la SEC sert la ligne, la place de Yahoo (par la table du §2) est la
+sienne : `NYQ`→`NYSE` 11 fois, `NMS`/`NGM`/`NCM`→`Nasdaq` 10 fois,
+`PNK`→`OTC` 2 fois (`TOYOF`, `SNYNF`). **La recherche ne sert aucune place que
+la SEC contredise.**
+
+### C2 — existence : 4 lignes que la SEC ne connaît pas, 5 qu'on ne lui a jamais demandées
+
+| requête | symbole | ce que c'est | raison servie |
+|---|---|---|---|
+| AIXTRON | `AIXXF`, `AIIXY` | ligne OTC et ADR non parrainé d'un émetteur non enregistré | `not_in_sec_ticker_table` |
+| Kokusai Electric | `KOKSF` | ligne OTC d'un émetteur japonais non enregistré | `not_in_sec_ticker_table` |
+| ASML | `ASMG` | un ETF à levier (la table de la SEC ne porte pas les fonds) | `not_in_sec_ticker_table` |
+
+Ces quatre lignes existent (Yahoo et FMP les cotent) : **la table de la SEC
+n'est pas plus une autorité d'existence que `universe`**. Ce qu'elle dit, c'est
+« cet émetteur dépose à la SEC » — donc « des comptes SEC se liront, ou non ».
+
+Les cinq autres **ne sont pas des absences** et ne sont pas comptées comme
+telles : `ticker_profile` ne les a jamais demandées à la SEC
+(`out_of_coverage`), parce que `routing.is_us_ticker` n'admet que
+`^[A-Z]{1,5}$`.
+
+- `BRK-B` et `BRK-A` — **deux actions de Berkshire Hathaway cotées au NYSE,
+  sans aucune donnée SEC** sur `/profile`. Trouvé ici, hors du protocole : dette
+  **D19**.
+- `XOM-USD`, `BRKB-USD`, `BRKBB-USD` — des jetons crypto (`quote_type`
+  `CRYPTOCURRENCY`, place `CCC`) que `/search` sert **`is_us_listing: true`** :
+  sa règle (`"." not in symbol and "=" not in symbol`) laisse passer le tiret.
+  3 cotations « US » sur 32. Trouvé ici : dette **D18**.
+
+### C3 — complétude : 5 lignes que la SEC porte et que la recherche ne rend pas
+
+`RTPPF` (Rio Tinto, OTC), `BCDRF` (Banco Santander, OTC), `TSMWF` (TSMC, OTC),
+`ASMLF` (ASML, OTC), `GOOGM` (Alphabet, Nasdaq). Un complément, pas une erreur :
+`limit=5` coupe la liste de Yahoo, et la SEC liste toutes les lignes d'un CIK.
+
+### C4 — coût : jusqu'à 4 appels SEC par recherche par `submissions`
+
+32 appels pour 18 requêtes (18 CIK distincts), 4 au plus pour une seule
+(Berkshire Hathaway). Par `company_tickers_exchange.json`, ce serait **un**
+fichier caché pour toutes les recherches — dont le poids reste à mesurer.
+
+### Décision, par la règle écrite au §3
+
+C1 sans désaccord, **mais C2 non vide** : R30 ne se clôt pas sans code. R30-1
+ajoutera à chaque cotation US de `/search` la place lue dans
+`company_tickers_exchange.json`, et `null` avec `not_in_sec_ticker_table` pour
+une ligne que la SEC ne porte pas — sans jamais retirer la ligne (C2 : elle
+existe). **Préalable** : le poids du fichier, que le poste ne peut pas lire
+(pas de contact SEC). Et R30-1 vient **après D18 et D19** : ajouter une place
+SEC à `BRK-B` sans réparer la règle qui l'exclut, ou à un jeton crypto marqué
+US, servirait deux `null` faux.

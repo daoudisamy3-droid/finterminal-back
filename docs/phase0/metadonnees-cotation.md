@@ -35,3 +35,24 @@ première séance, seulement `ipoDate`.
 Sonde de `yf.Ticker(s).history_metadata` sur les titres US du panel, au MCP si un
 outil la sert, sinon `BLOQUÉ` avec la commande ; puis ajout au profil des trois
 champs, `null` nommé quand la source est muette. Aucun fuseau déduit du suffixe.
+
+## R33-1 — protocole (écrit avant la lecture du 2026-11-17)
+
+`python -m scripts.measure_metadonnees_cotation_us --fetch`, depuis le poste
+(Yahoo y répond ; aucun outil MCP ne sert `.info` d'un titre US, la route de
+profil prenant FMP en tête). Panel : 10 titres US (RIO, EOG, NVO, CRWD, VOXR,
+TMDX, ARDX, RS, AAPL, BRK-B) et 3 hors US (AIXA.DE, 6525.T, et BHP.AX, où
+minuit local tombe la veille en UTC). Par titre : `.info`, `history_metadata`,
+date de la première bougie quotidienne de `history(period="max")`.
+
+Critères fixés d'avance :
+
+- **C1** — `.info` porte `exchangeTimezoneName` ET `firstTradeDateMilliseconds`
+  sur au moins 9 titres US sur 10 : sinon on ne sert pas, on nomme le manque.
+- **C2** — la première séance convertie **dans le fuseau de la place** égale la
+  date de la première bougie servie sur au moins 12 titres sur 13 ; chaque écart
+  est nommé, et le champ se sert sous le nom de la source, jamais comme « la
+  première bougie ».
+- **C3** — si la conversion en UTC donne un autre jour que la conversion locale
+  sur au moins un titre, la date se convertit dans le fuseau de la place
+  (et un test l'épingle).

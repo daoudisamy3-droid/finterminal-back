@@ -56,7 +56,9 @@ from typing import Any
 
 from app.cache import Cache
 from app.config import CACHE_TTL
-from app.services import dcf
+from app.exceptions import DataIncompleteError, TickerNotFoundError
+from app.routing import get_data_sources
+from app.services import analysts, dcf, equity_models, normalize
 from app.services.quality_scores import MISSING_INPUTS
 from app.services.risk import last_closed_session_date
 from app.services.risk_metrics import MIN_SESSIONS_REGRESSION
@@ -385,6 +387,154 @@ async def get_dcf(
     return payload
 
 
+# ---------------------------------------------------------------------------
+# DDM et residual income (R36-1) — `app/services/equity_models.py`
+# ---------------------------------------------------------------------------
+
+
+async def load_dividends(symbol: str, fmp: Any, yfsvc: Any) -> dict[str, Any]:
+    """Versements, dans l'ordre du plan de `/dividends-splits`. Ne lève jamais.
+
+    Une source qui répond vide (`DataIncompleteError` chez FMP, `{}` chez
+    yfinance) A RÉPONDU : sans autre source, c'est `empty`, donc
+    `no_dividend_rows`. Une source en PANNE n'en dit rien : si aucune n'a
+    répondu, `unavailable` — jamais un « ne verse pas de dividende ».
+    """
+
+    fetchers = {
+        "fmp": (lambda: fmp.get_dividends_history(symbol)) if fmp is not None else None,
+        "yfinance": (lambda: yfsvc.get_dividends(symbol)) if yfsvc is not None else None,
+    }
+    answered: str | None = None
+    for name in get_data_sources(symbol).get("dividends_splits", []):
+        fetch = fetchers.get(name)
+        if fetch is None:
+            continue
+        try:
+            raw = await fetch()
+        except (TickerNotFoundError, DataIncompleteError):
+            answered = answered or name
+            continue
+        except Exception as e:  # noqa: BLE001
+            logger.info("equity-valuation : dividendes %s indisponibles (%s) : %s",
+                        name, symbol, e)
+            continue
+        rows = equity_models.parse_dividend_rows(name, raw)
+        if rows:
+            return {"status": "loaded", "source": name, "rows": rows}
+        answered = answered or name
+    if answered is not None:
+        return {"status": "empty", "source": answered, "rows": []}
+    return {"status": "unavailable", "source": None, "rows": []}
+
+
+async def load_estimates(symbol: str, fmp: Any, yfsvc: Any) -> dict[str, Any]:
+    """BPA prévus, dans l'ordre du plan de `/analyst-estimates`. Ne lève jamais.
+
+    Même lecture que la route : FMP tel quel, yfinance traduit par
+    `normalize.yfinance_estimates_to_fmp`, qui ajoute `reportedCurrency` —
+    FMP n'en porte pas (KO, JPM, XOM sur la Phase 0 : `currency_unverified`).
+    """
+
+    async def _fmp() -> Any:
+        return await fmp.get_analyst_estimates(symbol)
+
+    async def _yf() -> Any:
+        payload = await yfsvc.get_analyst_estimates(symbol)
+        return normalize.yfinance_estimates_to_fmp(payload, symbol, analysts.today_utc())
+
+    fetchers = {"fmp": _fmp if fmp is not None else None,
+                "yfinance": _yf if yfsvc is not None else None}
+    failed = False
+    for name in get_data_sources(symbol).get("analyst_estimates", []):
+        fetch = fetchers.get(name)
+        if fetch is None:
+            continue
+        try:
+            raw = await fetch()
+        except (TickerNotFoundError, DataIncompleteError):
+            continue
+        except Exception as e:  # noqa: BLE001
+            logger.info("equity-valuation : estimations %s indisponibles (%s) : %s",
+                        name, symbol, e)
+            failed = True
+            continue
+        rows = [
+            {"date": row.get("date"), "eps_avg": row.get("epsAvg"),
+             "currency": row.get("reportedCurrency"),
+             "analysts": row.get("numAnalystsEps")}
+            for row in (raw or []) if isinstance(row, dict)
+        ]
+        if rows:
+            return {"status": "loaded", "source": name, "rows": rows}
+    return {"status": "unavailable" if failed else "empty", "source": None, "rows": []}
+
+
+async def load_served_yield(symbol: str, yfsvc: Any) -> float | None:
+    """`dividendYield` de Yahoo, en POURCENTS, ou `None`. Ne lève jamais.
+
+    Même `.info` que le cours de `load_market`, sous le TTL `quote` de 60 s :
+    le second appel est servi par le cache.
+    """
+    if yfsvc is None:
+        return None
+    try:
+        quote = await yfsvc.get_quote_snapshot(symbol)
+    except Exception as e:  # noqa: BLE001
+        logger.info("equity-valuation : rendement servi indisponible (%s) : %s", symbol, e)
+        return None
+    return dcf._f((quote or {}).get("dividendYield"))
+
+
+async def get_equity_valuation(
+    symbol: str,
+    edgar: Any,
+    yfsvc: Any,
+    risk: Any,
+    fred: Any,
+    fmp: Any,
+    *,
+    d0_basis: str = equity_models.D0_TTM,
+    stage_one_growth: float | None = None,
+    stage_one_years: int = equity_models.STAGE_ONE_YEARS_DEFAULT,
+    terminal_growth: float | None = None,
+    equity_risk_premium: float | None = None,
+    bundesbank: Any = None,
+) -> dict[str, Any]:
+    """Payload `/equity-valuation`, caché `valuation` (15 min, clé à la séance)."""
+    cache: Cache = edgar.cache
+    session = current_session()
+    key = build_cache_key(f"equity_valuation_{equity_models.SHAPE_VERSION}", symbol, session, {
+        "b": d0_basis, "g1": stage_one_growth, "n": stage_one_years,
+        "g": terminal_growth, "erp": equity_risk_premium,
+    })
+    cached = await cache.get(key)
+    if cached is not None:
+        return cached
+    fundamentals, market, beta, rates = await _inputs(
+        symbol, edgar, yfsvc, risk, fred, bundesbank
+    )
+    upper = symbol.upper()
+    dividends = await load_dividends(upper, fmp, yfsvc)
+    estimates = await load_estimates(upper, fmp, yfsvc)
+    served_yield = await load_served_yield(upper, yfsvc)
+    payload = equity_models.build_equity_valuation(
+        symbol, fundamentals, market, rates, beta, dividends, estimates, served_yield,
+        today=date.today(),
+        d0_basis=d0_basis,
+        stage_one_growth=stage_one_growth,
+        stage_one_years=stage_one_years,
+        terminal_growth=terminal_growth,
+        equity_risk_premium=equity_risk_premium,
+    )
+    payload["dividends"]["source_status"] = dividends["status"]
+    payload["residual_income"]["estimates_status"] = estimates["status"]
+    payload["computed_at"] = _now()
+    payload["as_of_session"] = session.isoformat()
+    await cache.set(key, payload, CACHE_TTL["valuation"])
+    return payload
+
+
 def _now() -> str:
     return (
         datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -396,7 +546,10 @@ __all__ = [
     "build_cache_key",
     "get_cost_of_capital",
     "get_dcf",
+    "get_equity_valuation",
     "load_beta",
+    "load_dividends",
+    "load_estimates",
     "load_market",
     "load_rates",
 ]

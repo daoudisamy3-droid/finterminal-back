@@ -1916,6 +1916,68 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         }
         return await relay_get(f"/api/v1/ticker/{symbol}/dcf", params or None)
 
+    @server.tool()
+    async def ticker_equity_valuation(
+        symbol: str,
+        d0_basis: str | None = None,
+        stage_one_growth: float | None = None,
+        stage_one_years: int | None = None,
+        terminal_growth: float | None = None,
+        equity_risk_premium: float | None = None,
+    ) -> dict[str, Any]:
+        """Modèles de fonds propres : DDM (Gordon, deux étapes) et residual income.
+
+        MODÈLES SOUS HYPOTHÈSES SERVIES, JAMAIS UN PRIX À ATTEINDRE. Mesures et
+        règles : docs/phase0/ddm-residual-income.md.
+
+        LIRE `ddm.reverse_gordon` EN PREMIER : la croissance perpétuelle du
+        dividende que le cours suppose, `g* = (r·P − D₀) / (P + D₀)`, comparée
+        à la croissance du dividende sur 5 ans. Le Gordon direct
+        (`ddm.gordon_grid`) ne se cite JAMAIS sans ses trois colonnes 1, 2 et
+        3 % : ±1 point de croissance déplace la valeur de 34,6 % en médiane
+        sur le panel de la Phase 0 (`swing`). `ddm.two_stage` : étape 1 à la
+        croissance du dividende sur 5 ans par défaut (`stage_one_growth` la
+        surcharge, en fraction), 5 ou 10 ans, puis la croissance perpétuelle
+        plafonnée par le taux sans risque. Elle comprend les dividendes
+        extraordinaires que la source ne sépare pas.
+
+        D₀ SUR DEUX BASES, toujours servies dans `dividends` : `ttm` (versements
+        détachés sur un an, le défaut) et `regular` (dernier versement ×
+        fréquence) ; `d0_basis` choisit celle des modèles. Une histoire vide
+        est `no_dividend_rows`, jamais un dividende nul. `yield_check` compare
+        le rendement servi par Yahoo (dernier versement annualisé) à la base
+        `regular` : au-delà de 20 % d'écart, le DDM sort `undefined`.
+
+        LE COÛT DES FONDS PROPRES (MEDAF) EST SERVI AUSSI POUR UNE BANQUE, que
+        `ticker_cost_of_capital` refuse en bloc : seul le WACC exige un bilan
+        classé. Il hérite de l'âge de la prime de risque
+        (`cost_of_equity.equity_risk_premium.stale`).
+
+        `residual_income` : `B₀ + (BPA₁ − r·B₀) / r` à croissance nulle, BPA₁
+        daté (`eps_next_period_end`), poids du bilan servi ; une valeur
+        NÉGATIVE est servie avec son signe (`negative_value`). Déposant 20-F
+        (RIO) : `foreign_private_issuer_adr_ratio_unknown`. Prévision FMP sans
+        devise : `currency_unverified`.
+
+        LIRE `status` AVANT `value`. Payload mesuré à 6 344 octets au plus
+        (JSON compact) sur les entrées figées des 13 titres de la Phase 0. US
+        uniquement -> 404 `out_of_coverage`.
+        """
+        params = {
+            k: v
+            for k, v in (
+                ("d0_basis", d0_basis),
+                ("stage_one_growth", stage_one_growth),
+                ("stage_one_years", stage_one_years),
+                ("terminal_growth", terminal_growth),
+                ("equity_risk_premium", equity_risk_premium),
+            )
+            if v is not None
+        }
+        return await relay_get(
+            f"/api/v1/ticker/{symbol}/equity-valuation", params or None
+        )
+
     # Les fonctions décorées sont les fonctions d'origine (`server.tool()` les
     # rend telles quelles) : les ramasser ici évite une liste recopiée à la
     # main, qu'un outil ajouté oublierait. Un test confronte ce dictionnaire

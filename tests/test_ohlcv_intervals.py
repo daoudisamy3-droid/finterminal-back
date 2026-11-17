@@ -711,7 +711,7 @@ def test_no_new_mcp_tool_was_added_for_the_weekly_and_monthly_candles():
     # de compteur épinglé que `CLAUDE.md` n'annonce pas : le grep qui les
     # trouve TOUS est `grep -rn "len(noms) ==\|len(tools) ==\|len(names)
     # ==\|len(set(names))" tests/`, jamais la liste de la doctrine.
-    assert len(noms) == 40  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture)
+    assert len(noms) == 41  # + `ticker_technicals` (R32-1, lecture), puis `ticker_tear_sheet` (R31-1, lecture), puis `ticker_equity_valuation` (R36-1, lecture : calcule sur des données déjà servies, n'écrit rien)
     assert "ticker_ohlcv" in noms
     intervalles = sorted(
         n

@@ -51,6 +51,7 @@ from app.services import (
     analysts,
     calendar_dates,
     dcf,
+    equity_models,
     eur_equivalent,
     filing_alerts,
     listing_metadata,
@@ -2829,6 +2830,82 @@ async def get_discounted_cash_flow(
             capex_pct_of_revenue=capex_pct_of_revenue,
             working_capital_pct_of_revenue=working_capital_pct_of_revenue,
             include_working_capital=include_working_capital,
+            bundesbank=getattr(request.app.state, "bundesbank", None),
+        ),
+    )
+
+
+@router.get("/{symbol}/equity-valuation")
+async def get_equity_valuation(
+    request: Request,
+    symbol: str,
+    d0_basis: str = Query(
+        "ttm", pattern="^(ttm|regular)$",
+        description=(
+            "Base du dividende de référence D₀ : `ttm` (somme des versements "
+            "détachés sur un an) ou `regular` (dernier versement × fréquence). "
+            "Les deux valeurs sont toujours servies dans `dividends`."
+        ),
+    ),
+    stage_one_growth: float | None = Query(
+        None, ge=-0.5, le=1.0,
+        description=(
+            "Croissance du dividende de l'étape 1 du modèle à deux étapes, en "
+            "fraction. Défaut : la croissance du dividende sur 5 ans servie."
+        ),
+    ),
+    stage_one_years: int = Query(
+        5, description="Durée de l'étape 1 : 5 ou 10 ans."
+    ),
+    terminal_growth: float | None = Query(
+        None, ge=dcf.TERMINAL_GROWTH_MIN, le=dcf.ERP_MAX,
+        description="Croissance perpétuelle (étape 2), plafonnée par le taux sans risque.",
+    ),
+    equity_risk_premium: float | None = Query(
+        None, ge=dcf.ERP_MIN, le=dcf.ERP_MAX,
+        description="Prime de risque actions imposée, en fraction.",
+    ),
+) -> dict[str, Any]:
+    """DDM (Gordon inversé d'abord, Gordon, deux étapes) et residual income.
+
+    Mesures et règles : `docs/phase0/ddm-residual-income.md` §5. **Le Gordon
+    inversé passe devant** : ±1 point de croissance déplace la valeur de
+    Gordon de 34,6 % en médiane, donc la valeur directe n'est servie qu'avec
+    sa grille à 1, 2 et 3 %. **Le coût des fonds propres (MEDAF) est servi
+    aussi sur un bilan non classé** — banques, assureurs —, que
+    `/cost-of-capital` refuse en bloc parce que le WACC y est sans objet.
+
+    Residual income à croissance nulle : `B₀ + (BPA₁ − r·B₀) / r`, BPA₁ daté
+    de son exercice, valeur servie avec son signe. Déposant 20-F ou 40-F :
+    `foreign_private_issuer_adr_ratio_unknown`, comme `/dcf`.
+
+    US uniquement → 404 `out_of_coverage`. `stage_one_years` hors {5, 10} →
+    422 avant tout appel.
+    """
+    if stage_one_years not in equity_models.STAGE_ONE_YEARS_ALLOWED:
+        raise HTTPException(
+            422,
+            "stage_one_years doit valoir "
+            + " ou ".join(str(n) for n in equity_models.STAGE_ONE_YEARS_ALLOWED),
+        )
+    _require_us_coverage(
+        symbol, "DDM et residual income",
+        reason=(
+            "le coût des fonds propres et les fonds propres par action sont lus "
+            "sur le même chemin SEC que `/cost-of-capital`."
+        ),
+    )
+    edgar, yfsvc, risk, fred = _valuation_services(request)
+    return await _valuation_envelope(
+        symbol,
+        "equity_valuation",
+        lambda s: valuation.get_equity_valuation(
+            s, edgar, yfsvc, risk, fred, getattr(request.app.state, "fmp", None),
+            d0_basis=d0_basis,
+            stage_one_growth=stage_one_growth,
+            stage_one_years=stage_one_years,
+            terminal_growth=terminal_growth,
+            equity_risk_premium=equity_risk_premium,
             bundesbank=getattr(request.app.state, "bundesbank", None),
         ),
     )

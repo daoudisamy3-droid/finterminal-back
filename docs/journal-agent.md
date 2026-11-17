@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 09:10 UTC — pilote local (Sonnet) : R33-0, ce que la fiche sert déjà
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:53 (la branche existait vide : reposé avec son parent) ; aucun ticket `arbitrage`, aucune PR ouverte.
+- **Choix** : dernière livrée = R32-2 (front) → première ligne back `PRÊT`, R33. Découpée R33-0 / R33-1.
+- **Mesuré** (`ticker_profile` au MCP, 5 titres) : hors US, 2 sur 2 portent place, fuseau et première séance ; US, 0 sur 3 (FMP en tête : place et `ipoDate`, ni fuseau ni première séance).
+- **Suivant** : R33-1, sonder `history_metadata` sur les titres US puis les servir.
+
 ## 2026-11-17 08:50 UTC — pilote local (Opus) : R32-2 noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:41 ; aucun ticket `arbitrage` ouvert (`#313` et `#316` fermés à 07:53 en option A) ; aucune PR ouverte, back ou front.

@@ -18,6 +18,14 @@
 - **Livré** : `#322`, R28 close sans code ; la feuille passe **écartée**, pas livrée, à la prochaine publication de l'artefact.
 - **Suivant** : R30 (place de cotation officielle, SEC).
 
+## 2026-11-17 02:45 UTC — pilote local (Sonnet) : D16 vérifiée au MCP, D17 close sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:30 ; `#313` et `#316` sans réponse ; aucune PR ouverte.
+- **Choix** : dernière livrée = D16 (back), aucune ligne `F…` `PRÊT` → ligne back ; la dette D17, symptôme daté du 16, passe avant R27.
+- **D16** : `ticker_ownership_filings('RIO')` rend 4 blocs (BlackRock), `blocks_excluded_not_about_issuer` 16, `window.full` vrai, aucune ligne `Rio Tinto plc`.
+- **D17** : EOG relu à chaud — `parse_skipped_budget` 0, `parse_failed` 0, dix blocs structurés chiffrés, deux Δ calculés. Le budget n'avait manqué qu'à froid ; close sans code, à rouvrir si une lecture froide le refait.
+- **Suivant** : R27 (recherche libre de séries FRED) ; la clé FRED manque au poste, donc Phase 0 par sonde ou par MCP.
+
 ## 2026-11-17 02:40 UTC — pilote local (Sonnet) : R27-0, la sonde de la recherche FRED
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:32 ; `#313` et `#316` sans réponse ; `#320` (clôture D17) ouverte, CI en cours — branche tirée d'elle pour ne pas contredire les fichiers d'état.
@@ -26,14 +34,6 @@
 - **Livré** : protocole poussé avant le script (`3907870`), sonde `scripts/measure_recherche_fred.py` (27 appels, sort en 3 sans clé ou sans 200, la clé n'entre jamais dans le gel), 15 tests hors réseau. R27 découpée : R27-0 `BLOQUÉ` (clé), R27-1 après.
 - **Bloqué** : lecture à lancer là où `.env` porte `FRED_API_KEY` : `.venv/Scripts/python -m scripts.measure_recherche_fred --fetch`, puis committer les deux JSON.
 - **Suivant** : R28 (flux CNBC) si la file reste telle quelle.
-
-## 2026-11-17 02:45 UTC — pilote local (Sonnet) : D16 vérifiée au MCP, D17 close sans code
-
-- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:30 ; `#313` et `#316` sans réponse ; aucune PR ouverte.
-- **Choix** : dernière livrée = D16 (back), aucune ligne `F…` `PRÊT` → ligne back ; la dette D17, symptôme daté du 16, passe avant R27.
-- **D16** : `ticker_ownership_filings('RIO')` rend 4 blocs (BlackRock), `blocks_excluded_not_about_issuer` 16, `window.full` vrai, aucune ligne `Rio Tinto plc`.
-- **D17** : EOG relu à chaud — `parse_skipped_budget` 0, `parse_failed` 0, dix blocs structurés chiffrés, deux Δ calculés. Le budget n'avait manqué qu'à froid ; close sans code, à rouvrir si une lecture froide le refait.
-- **Suivant** : R27 (recherche libre de séries FRED) ; la clé FRED manque au poste, donc Phase 0 par sonde ou par MCP.
 
 ## 2026-11-17 02:25 UTC — routine cloud : `#318` fusionnée, puis la dette D16
 

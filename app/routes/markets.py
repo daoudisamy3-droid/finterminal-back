@@ -21,7 +21,7 @@ from app.config import CACHE_TTL
 from app.config_routing import ROUTING_POLICY
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.routing import try_sources_chain
-from app.services import market_news, normalize
+from app.services import market_news, normalize, yahoo_splits
 
 logger = logging.getLogger(__name__)
 
@@ -158,6 +158,32 @@ async def ipo_calendar(request: Request) -> dict[str, Any]:
     ipos = payload.get("ipoCalendar", []) if isinstance(payload, dict) else []
     await cache.set(cache_key, ipos, CACHE_TTL["ipo_calendar"])
     return {"source": "finnhub", "data": ipos, "cached": False}
+
+
+@router.get("/splits-calendar")
+async def splits_calendar(
+    request: Request,
+    days: int = Query(
+        yahoo_splits.MAX_DAYS,
+        ge=7,
+        le=yahoo_splits.MAX_DAYS,
+        description="Jours à venir, aujourd'hui (New York) compris : un mois au plus (R57-0 §5.4).",
+    ),
+) -> dict[str, Any]:
+    """Splits et regroupements à venir, toutes places (calendrier interne de Yahoo).
+
+    Une ligne par cotation, rapport `null` nommé quand il n'est pas un vrai
+    split (0, ou 1 pour 1). Source non officielle et réserve du témoin
+    servies avec les lignes ; une réponse vide n'est jamais « aucun split ».
+    """
+    client = getattr(request.app.state, "yahoo_splits", None)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    start = yahoo_splits.today_new_york()
+    data, reason = await client.get_splits(start, start + timedelta(days=days - 1))
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {"source": "yahoo_visualization", "data": data}
 
 
 @router.get("/news")

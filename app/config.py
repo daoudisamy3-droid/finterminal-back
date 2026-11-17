@@ -502,6 +502,8 @@ CACHE_TTL: dict[str, int] = {
     "gdpnow_workbook": 21600,
     "markets": 300,
     "ipo_calendar": 3600,
+    # Splits à venir (Yahoo, R57-1) : comme les IPO ; trois appels pour un mois.
+    "yahoo_splits": 3600,
     "earnings_calendar": 3600,
     # Dates de publication de `/earnings-surprises` (FMP `/stable/earnings`,
     # yfinance `earnings_dates`). 24 h, PAS les 7 jours de `fundamentals` sous

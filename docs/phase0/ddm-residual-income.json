@@ -1,0 +1,945 @@
+{
+ "protocol": "docs/phase0/ddm-residual-income.md",
+ "read_at": "2026-11-17",
+ "rows": {
+  "RIO": {
+   "price": 80.05,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.091006,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 2,
+    "frequency": 2,
+    "d0_ttm": 4.65,
+    "last_amount": 2.11,
+    "d0_regular": 4.22,
+    "ttm_over_regular_minus_1": 0.101896,
+    "calendar_sums": {
+     "2020": 3.86,
+     "2021": 9.63,
+     "2022": 7.46,
+     "2023": 4.02,
+     "2024": 4.35,
+     "2025": 3.73,
+     "2026": 4.65
+    },
+    "dps_cagr_5y": -0.006828,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.058089,
+    "served": 0.0581,
+    "relative_gap": -0.0002,
+    "check": "passes"
+   },
+   "ddm_status": "servable",
+   "ddm_missing": [],
+   "gordon": {
+    "g_implied": 0.03111,
+    "g_implied_minus_r_pp": -5.99,
+    "grid": {
+     "0.01": 57.9772,
+     "0.02": 66.7972,
+     "0.03": 78.5088
+    },
+    "grid_over_price": {
+     "0.01": 0.7243,
+     "0.02": 0.8344,
+     "0.03": 0.9807
+    },
+    "swing": 0.3074
+   },
+   "stage_one_candidates": {
+    "dps_cagr_5y": -0.006828,
+    "sustainable_growth_r10": 0.064367,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "not_served",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 62203000000,
+    "shares": 1638000000,
+    "shares_basis": "shares_outstanding_diluted",
+    "b0": 37.975,
+    "eps1": 8.31548,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "20-F",
+    "reason": "foreign_private_issuer_adr_ratio_unknown"
+   }
+  },
+  "AIXA.DE": {
+   "price": 30.78,
+   "quote_currency": "EUR",
+   "cost_of_equity": null,
+   "cost_of_equity_unavailable": "out_of_coverage",
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 1,
+    "frequency": 1,
+    "d0_ttm": 0.15,
+    "last_amount": 0.15,
+    "d0_regular": 0.15,
+    "ttm_over_regular_minus_1": 0.0,
+    "calendar_sums": {
+     "2021": 0.11,
+     "2022": 0.3,
+     "2023": 0.31,
+     "2024": 0.4,
+     "2025": 0.15,
+     "2026": 0.15
+    },
+    "dps_cagr_5y": null,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.004873,
+    "served": 0.004699999999999999,
+    "relative_gap": 0.0369,
+    "check": "passes"
+   },
+   "ddm_status": "missing_inputs",
+   "ddm_missing": [
+    "cost_of_equity"
+   ],
+   "stage_one_candidates": {
+    "dps_cagr_5y": null,
+    "sustainable_growth_r10": 0.080568,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "cost_of_equity"
+    ],
+    "fiscal_year": 2025,
+    "equity": 910226000,
+    "shares": 112785858,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 8.0704,
+    "eps1": 0.7049,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "EUR",
+     "estimate": "EUR",
+     "quote": "EUR"
+    },
+    "form": null
+   }
+  },
+  "EOG": {
+   "price": 155.47,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.07944,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 4,
+    "frequency": 4,
+    "d0_ttm": 4.08,
+    "last_amount": 1.02,
+    "d0_regular": 4.08,
+    "ttm_over_regular_minus_1": 0.0,
+    "calendar_sums": {
+     "2020": 1.413,
+     "2021": 4.614,
+     "2022": 8.8,
+     "2023": 5.8,
+     "2024": 3.64,
+     "2025": 3.945,
+     "2026": 4.08
+    },
+    "dps_cagr_5y": 0.227951,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.026243,
+    "served": 0.028300000000000002,
+    "relative_gap": -0.0727,
+    "check": "passes"
+   },
+   "ddm_status": "servable",
+   "ddm_missing": [],
+   "gordon": {
+    "g_implied": 0.051837,
+    "g_implied_minus_r_pp": -2.76,
+    "grid": {
+     "0.01": 59.3431,
+     "0.02": 70.0131,
+     "0.03": 84.9995
+    },
+    "grid_over_price": {
+     "0.01": 0.3817,
+     "0.02": 0.4503,
+     "0.03": 0.5467
+    },
+    "swing": 0.3665
+   },
+   "stage_one_candidates": {
+    "dps_cagr_5y": 0.227951,
+    "sustainable_growth_r10": 0.096044,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 29833000000,
+    "shares": 546000000,
+    "shares_basis": "shares_outstanding_diluted",
+    "b0": 54.6392,
+    "eps1": 18.72521,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": 235.7143,
+    "value_over_price": 1.5161,
+    "book_weight": 0.2318,
+    "roe1": 0.3427,
+    "roe1_minus_r_pp": 26.327
+   }
+  },
+  "TMDX": {
+   "price": 92.21,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.108468,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": true,
+    "future_rows_excluded": 0,
+    "status": "no_dividend_rows",
+    "d0_ttm": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 473100000,
+    "shares": 34267802,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 13.806,
+    "eps1": 1.66991,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": 15.3954,
+    "value_over_price": 0.167,
+    "book_weight": 0.8968,
+    "roe1": 0.121,
+    "roe1_minus_r_pp": 1.249
+   }
+  },
+  "TTAN": {
+   "price": 82.63,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.087267,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": true,
+    "future_rows_excluded": 0,
+    "status": "no_dividend_rows",
+    "d0_ttm": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2026,
+    "equity": 1525234000,
+    "shares": 92378699,
+    "shares_basis": "shares_outstanding_diluted",
+    "b0": 16.5107,
+    "eps1": 1.35951,
+    "eps1_period": "2027-01-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": 15.5788,
+    "value_over_price": 0.1885,
+    "book_weight": 1.0598,
+    "roe1": 0.0823,
+    "roe1_minus_r_pp": -0.493
+   }
+  },
+  "RS": {
+   "price": 421.07,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.087211,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 4,
+    "frequency": 4,
+    "d0_ttm": 4.95,
+    "last_amount": 1.25,
+    "d0_regular": 5.0,
+    "ttm_over_regular_minus_1": -0.01,
+    "calendar_sums": {
+     "2020": 2.5,
+     "2021": 2.752,
+     "2022": 3.5,
+     "2023": 4.0,
+     "2024": 4.4,
+     "2025": 4.8,
+     "2026": 3.75
+    },
+    "dps_cagr_5y": 0.139358,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.011756,
+    "served": 0.011899999999999999,
+    "relative_gap": -0.0121,
+    "check": "passes"
+   },
+   "ddm_status": "servable",
+   "ddm_missing": [],
+   "gordon": {
+    "g_implied": 0.074578,
+    "g_implied_minus_r_pp": -1.263,
+    "grid": {
+     "0.01": 64.7515,
+     "0.02": 75.1221,
+     "0.03": 89.1181
+    },
+    "grid_over_price": {
+     "0.01": 0.1538,
+     "0.02": 0.1784,
+     "0.03": 0.2116
+    },
+    "swing": 0.3244
+   },
+   "stage_one_candidates": {
+    "dps_cagr_5y": 0.139358,
+    "sustainable_growth_r10": null,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 7170100000,
+    "shares": 51735000,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 138.5928,
+    "eps1": 27.03378,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": 309.9827,
+    "value_over_price": 0.7362,
+    "book_weight": 0.4471,
+    "roe1": 0.1951,
+    "roe1_minus_r_pp": 10.785
+   }
+  },
+  "MPWR": {
+   "price": 1314,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.125909,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 4,
+    "frequency": 4,
+    "d0_ttm": 7.56,
+    "last_amount": 2.0,
+    "d0_regular": 8.0,
+    "ttm_over_regular_minus_1": -0.055,
+    "calendar_sums": {
+     "2020": 2.0,
+     "2021": 2.4,
+     "2022": 3.0,
+     "2023": 4.0,
+     "2024": 5.0,
+     "2025": 6.24,
+     "2026": 6.0
+    },
+    "dps_cagr_5y": 0.255541,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.005753,
+    "served": 0.0060999999999999995,
+    "relative_gap": -0.0568,
+    "check": "passes"
+   },
+   "ddm_status": "servable",
+   "ddm_missing": [],
+   "gordon": {
+    "g_implied": 0.119468,
+    "g_implied_minus_r_pp": -0.644,
+    "grid": {
+     "0.01": 65.8761,
+     "0.02": 72.81,
+     "0.03": 81.1899
+    },
+    "grid_over_price": {
+     "0.01": 0.0501,
+     "0.02": 0.0554,
+     "0.03": 0.0618
+    },
+    "swing": 0.2103
+   },
+   "stage_one_candidates": {
+    "dps_cagr_5y": 0.255541,
+    "sustainable_growth_r10": 0.114087,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 3073629000,
+    "shares": 47877000,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 64.1984,
+    "eps1": 29.23958,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": 232.2287,
+    "value_over_price": 0.1767,
+    "book_weight": 0.2764,
+    "roe1": 0.4555,
+    "roe1_minus_r_pp": 32.955
+   }
+  },
+  "KEX": {
+   "price": 127.86,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.091274,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 0,
+    "frequency": 0,
+    "d0_ttm": 0.0,
+    "last_amount": null,
+    "d0_regular": null,
+    "ttm_over_regular_minus_1": null,
+    "calendar_sums": {},
+    "dps_cagr_5y": null,
+    "status": "no_payment_in_window"
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 3380512000,
+    "shares": 56045000,
+    "shares_basis": "shares_outstanding_diluted",
+    "b0": 60.3178,
+    "eps1": 7.22864,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": 79.1974,
+    "value_over_price": 0.6194,
+    "book_weight": 0.7616,
+    "roe1": 0.1198,
+    "roe1_minus_r_pp": 2.857
+   }
+  },
+  "ARDX": {
+   "price": 3.07,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.098049,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": true,
+    "future_rows_excluded": 0,
+    "status": "no_dividend_rows",
+    "d0_ttm": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 166949000,
+    "shares": 244351501,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 0.6832,
+    "eps1": -0.19747,
+    "eps1_period": "2026-12-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": "USD",
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "value": -2.014,
+    "value_over_price": -0.656,
+    "book_weight": -0.3392,
+    "roe1": -0.289,
+    "roe1_minus_r_pp": -38.707
+   }
+  },
+  "6525.T": {
+   "price": 5294,
+   "quote_currency": "JPY",
+   "cost_of_equity": null,
+   "cost_of_equity_unavailable": "out_of_coverage",
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 2,
+    "frequency": 2,
+    "d0_ttm": 51.0,
+    "last_amount": 32.0,
+    "d0_regular": 64.0,
+    "ttm_over_regular_minus_1": -0.203125,
+    "calendar_sums": {
+     "2024": 29.0,
+     "2025": 37.0,
+     "2026": 51.0
+    },
+    "dps_cagr_5y": null,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.009634,
+    "served": 0.0121,
+    "relative_gap": -0.2038,
+    "check": "yield_check_failed"
+   },
+   "ddm_status": "missing_inputs",
+   "ddm_missing": [
+    "cost_of_equity"
+   ],
+   "stage_one_candidates": {
+    "dps_cagr_5y": null,
+    "sustainable_growth_r10": 0.109508,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "cost_of_equity"
+    ],
+    "fiscal_year": 2026,
+    "equity": 219270000000,
+    "shares": 233615456,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 938.5937,
+    "eps1": 255.44623,
+    "eps1_period": "2027-03-31",
+    "eps_source": "yfinance",
+    "currencies": {
+     "accounts": "JPY",
+     "estimate": "JPY",
+     "quote": "JPY"
+    },
+    "form": null
+   }
+  },
+  "KO": {
+   "price": 99.48,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.071571,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "fmp",
+    "history_empty": false,
+    "future_rows_excluded": 1,
+    "n_ttm": 4,
+    "frequency": 4,
+    "d0_ttm": 2.1,
+    "last_amount": 0.53,
+    "d0_regular": 2.12,
+    "ttm_over_regular_minus_1": -0.009434,
+    "calendar_sums": {
+     "2020": 1.64,
+     "2021": 1.68,
+     "2022": 1.76,
+     "2023": 1.84,
+     "2024": 1.94,
+     "2025": 2.04,
+     "2026": 1.59
+    },
+    "dps_cagr_5y": 0.044617,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.02111,
+    "served": 0.0213,
+    "relative_gap": -0.0089,
+    "check": "passes"
+   },
+   "ddm_status": "servable",
+   "ddm_missing": [],
+   "gordon": {
+    "g_implied": 0.049418,
+    "g_implied_minus_r_pp": -2.215,
+    "grid": {
+     "0.01": 34.4481,
+     "0.02": 41.5351,
+     "0.03": 52.0317
+    },
+    "grid_over_price": {
+     "0.01": 0.3463,
+     "0.02": 0.4175,
+     "0.03": 0.523
+    },
+    "swing": 0.4233
+   },
+   "stage_one_candidates": {
+    "dps_cagr_5y": 0.044617,
+    "sustainable_growth_r10": null,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 32169000000,
+    "shares": 4313000000,
+    "shares_basis": "shares_outstanding_diluted",
+    "b0": 7.4586,
+    "eps1": 3.33937,
+    "eps1_period": "2026-12-31",
+    "eps_source": "fmp",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": null,
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "currency_unverified": true,
+    "value": 46.6583,
+    "value_over_price": 0.469,
+    "book_weight": 0.1599,
+    "roe1": 0.4477,
+    "roe1_minus_r_pp": 37.615
+   }
+  },
+  "JPM": {
+   "price": 338.21,
+   "quote_currency": "USD",
+   "cost_of_equity": null,
+   "cost_of_equity_unavailable": "not_applicable_to_unclassified_balance_sheet",
+   "dividends": {
+    "source": "fmp",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 4,
+    "frequency": 4,
+    "d0_ttm": 6.15,
+    "last_amount": 1.65,
+    "d0_regular": 6.6,
+    "ttm_over_regular_minus_1": -0.068182,
+    "calendar_sums": {
+     "2020": 3.6,
+     "2021": 3.7,
+     "2022": 4.0,
+     "2023": 4.05,
+     "2024": 4.6,
+     "2025": 5.55,
+     "2026": 6.15
+    },
+    "dps_cagr_5y": 0.090431,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.018184,
+    "served": 0.0195,
+    "relative_gap": -0.0675,
+    "check": "passes"
+   },
+   "ddm_status": "missing_inputs",
+   "ddm_missing": [
+    "cost_of_equity"
+   ],
+   "stage_one_candidates": {
+    "dps_cagr_5y": 0.090431,
+    "sustainable_growth_r10": null,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "missing_inputs",
+    "missing_inputs": [
+     "cost_of_equity"
+    ],
+    "fiscal_year": 2025,
+    "equity": 362438000000,
+    "shares": 2696200000,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 134.4255,
+    "eps1": 24.69257,
+    "eps1_period": "2026-12-31",
+    "eps_source": "fmp",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": null,
+     "quote": "USD"
+    },
+    "form": "10-K"
+   }
+  },
+  "XOM": {
+   "price": 166.87,
+   "quote_currency": "USD",
+   "cost_of_equity": 0.075037,
+   "cost_of_equity_unavailable": null,
+   "dividends": {
+    "source": "fmp",
+    "history_empty": false,
+    "future_rows_excluded": 0,
+    "n_ttm": 4,
+    "frequency": 4,
+    "d0_ttm": 4.16,
+    "last_amount": 1.07,
+    "d0_regular": 4.28,
+    "ttm_over_regular_minus_1": -0.028037,
+    "calendar_sums": {
+     "2020": 3.48,
+     "2021": 3.49,
+     "2022": 3.55,
+     "2023": 3.68,
+     "2024": 3.84,
+     "2025": 4.0,
+     "2026": 4.16
+    },
+    "dps_cagr_5y": 0.028244,
+    "status": "payer"
+   },
+   "yield": {
+    "computed": 0.02493,
+    "served": 0.0256,
+    "relative_gap": -0.0262,
+    "check": "passes"
+   },
+   "ddm_status": "servable",
+   "ddm_missing": [],
+   "gordon": {
+    "g_implied": 0.048889,
+    "g_implied_minus_r_pp": -2.615,
+    "grid": {
+     "0.01": 64.6029,
+     "0.02": 77.0968,
+     "0.03": 95.1388
+    },
+    "grid_over_price": {
+     "0.01": 0.3871,
+     "0.02": 0.462,
+     "0.03": 0.5701
+    },
+    "swing": 0.3961
+   },
+   "stage_one_candidates": {
+    "dps_cagr_5y": 0.028244,
+    "sustainable_growth_r10": null,
+    "ltg_stock_trend": null
+   },
+   "residual_income": {
+    "status": "computed",
+    "missing_inputs": [],
+    "fiscal_year": 2025,
+    "equity": 259386000000,
+    "shares": 4179000000,
+    "shares_basis": "shares_outstanding_end",
+    "b0": 62.0689,
+    "eps1": 13.69145,
+    "eps1_period": "2026-12-31",
+    "eps_source": "fmp",
+    "currencies": {
+     "accounts": "USD",
+     "estimate": null,
+     "quote": "USD"
+    },
+    "form": "10-K",
+    "currency_unverified": true,
+    "value": 182.4618,
+    "value_over_price": 1.0934,
+    "book_weight": 0.3402,
+    "roe1": 0.2206,
+    "roe1_minus_r_pp": 14.555
+   }
+  }
+ },
+ "decision": {
+  "payers": [
+   "RIO",
+   "AIXA.DE",
+   "EOG",
+   "RS",
+   "MPWR",
+   "6525.T",
+   "KO",
+   "JPM",
+   "XOM"
+  ],
+  "non_payers": {
+   "TMDX": "no_dividend_rows",
+   "TTAN": "no_dividend_rows",
+   "KEX": "no_payment_in_window",
+   "ARDX": "no_dividend_rows"
+  },
+  "c1": {
+   "servable": [
+    "RIO",
+    "EOG",
+    "RS",
+    "MPWR",
+    "KO",
+    "XOM"
+   ],
+   "n": 6,
+   "of_payers": 9,
+   "passes": true,
+   "not_servable": {
+    "AIXA.DE": "missing_inputs",
+    "6525.T": "missing_inputs",
+    "JPM": "missing_inputs"
+   },
+   "missing": {
+    "AIXA.DE": [
+     "cost_of_equity"
+    ],
+    "6525.T": [
+     "cost_of_equity"
+    ],
+    "JPM": [
+     "cost_of_equity"
+    ]
+   },
+   "cost_of_equity_unavailable": {
+    "AIXA.DE": "out_of_coverage",
+    "6525.T": "out_of_coverage",
+    "JPM": "not_applicable_to_unclassified_balance_sheet"
+   }
+  },
+  "c2": {
+   "median_swing": 0.3455,
+   "n": 6,
+   "reverse_first": true
+  },
+  "c3": {
+   "ttm_over_regular_minus_1": {
+    "RIO": 0.101896,
+    "AIXA.DE": 0.0,
+    "EOG": 0.0,
+    "RS": -0.01,
+    "MPWR": -0.055,
+    "6525.T": -0.203125,
+    "KO": -0.009434,
+    "JPM": -0.068182,
+    "XOM": -0.028037
+   },
+   "over_threshold": [
+    "6525.T"
+   ],
+   "serve_both_bases": true
+  },
+  "c4": {
+   "availability_among_payers": {
+    "dps_cagr_5y": 7,
+    "sustainable_growth_r10": 5,
+    "ltg_stock_trend": 0
+   },
+   "best": "dps_cagr_5y",
+   "default_stage_one": "dps_cagr_5y"
+  },
+  "c5": {
+   "computed": [
+    "ARDX",
+    "EOG",
+    "KEX",
+    "KO",
+    "MPWR",
+    "RS",
+    "TMDX",
+    "TTAN",
+    "XOM"
+   ],
+   "n": 9,
+   "of": 13,
+   "passes": true,
+   "not_computed": {
+    "RIO": "foreign_private_issuer_adr_ratio_unknown",
+    "AIXA.DE": [
+     "cost_of_equity"
+    ],
+    "6525.T": [
+     "cost_of_equity"
+    ],
+    "JPM": [
+     "cost_of_equity"
+    ]
+   },
+   "median_book_weight": 0.3402
+  },
+  "c6": {
+   "bytes_max": 849,
+   "bytes_by_symbol": {
+    "RIO": 781,
+    "AIXA.DE": 566,
+    "EOG": 844,
+    "TMDX": 580,
+    "TTAN": 589,
+    "RS": 840,
+    "MPWR": 838,
+    "KEX": 585,
+    "ARDX": 586,
+    "6525.T": 573,
+    "KO": 847,
+    "JPM": 560,
+    "XOM": 849
+   },
+   "split": false
+  }
+ }
+}

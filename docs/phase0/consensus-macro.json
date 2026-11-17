@@ -1,0 +1,435 @@
+{
+ "rows": {
+  "past": 299,
+  "future": 1240
+ },
+ "C1": true,
+ "countries": [
+  "AE",
+  "AO",
+  "AR",
+  "AT",
+  "AU",
+  "BE",
+  "BH",
+  "BR",
+  "BW",
+  "CA",
+  "CH",
+  "CL",
+  "CN",
+  "CO",
+  "CZ",
+  "DE",
+  "DK",
+  "EE",
+  "EG",
+  "ES",
+  "EU",
+  "FI",
+  "FR",
+  "GB",
+  "GH",
+  "GR",
+  "HK",
+  "HU",
+  "ID",
+  "IE",
+  "IL",
+  "IN",
+  "IS",
+  "IT",
+  "JP",
+  "KR",
+  "KW",
+  "LT",
+  "LV",
+  "MU",
+  "MW",
+  "MX",
+  "MY",
+  "MZ",
+  "NA",
+  "NG",
+  "NL",
+  "NO",
+  "NZ",
+  "OM",
+  "PE",
+  "PH",
+  "PL",
+  "PT",
+  "QA",
+  "RO",
+  "RU",
+  "RW",
+  "SA",
+  "SE",
+  "SG",
+  "SK",
+  "TH",
+  "TR",
+  "TW",
+  "TZ",
+  "UA",
+  "UG",
+  "US",
+  "ZA",
+  "ZM"
+ ],
+ "C2": true,
+ "releases": [
+  {
+   "date": "2026-11-17",
+   "key": "RETAIL_SALES",
+   "matched": [
+    "Retail Sales Ex-Autos MM",
+    "Retail Sales MM"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-17",
+   "key": "INDUSTRIAL_PRODUCTION",
+   "matched": [
+    "Industrial Production MM*",
+    "Capacity Utilization SA*"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-18",
+   "key": "HOUSING_STARTS",
+   "matched": [
+    "Building Permits: Number",
+    "Housing Starts Number"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-19",
+   "key": "JOBLESS_CLAIMS",
+   "matched": [
+    "Initial Jobless Clm *",
+    "Cont Jobless Clm *",
+    "Jobless Clm 4Wk Avg *"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-20",
+   "key": "CONSUMER_SENTIMENT",
+   "matched": [
+    "U Mich 1Yr Inf Final*",
+    "U Mich Sentiment Final*",
+    "U Mich Conditions Final*",
+    "U Mich Expectations Final*",
+    "U Mich 5-Yr Inf Final*"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-25",
+   "key": "HOUSING_STARTS",
+   "matched": [],
+   "us_names_that_day": [
+    "Build Permits R Chg MM*",
+    "Build Permits R Numb*",
+    "Consumption, Adjusted MM*",
+    "Core PCE Price Index MM *",
+    "Core PCE Price Index YY*",
+    "Core PCE Prices Prelim",
+    "Corporate Profits Prelim*",
+    "Dallas Fed PCE*",
+    "Durable Goods *",
+    "Durables Ex-Defense MM *",
+    "Durables Ex-Transport *",
+    "GDP 2nd Estimate",
+    "GDP Cons Spending Prelim",
+    "GDP Deflator Prelim",
+    "GDP Sales Prelim",
+    "New Home Sales Chg MM",
+    "New Home Sales-Units",
+    "Nondefe Cap Ex-Air *",
+    "PCE Price Index MM*",
+    "PCE Price Index YY *",
+    "PCE Prices Prelim",
+    "Personal Consump Real MM*",
+    "Personal Income MM*"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "key": "GDP",
+   "matched": [
+    "GDP 2nd Estimate",
+    "GDP Cons Spending Prelim",
+    "GDP Deflator Prelim",
+    "GDP Sales Prelim"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-25",
+   "key": "PCE",
+   "matched": [
+    "Personal Income MM*",
+    "PCE Price Index YY *",
+    "PCE Prices Prelim",
+    "Core PCE Price Index YY*",
+    "Core PCE Price Index MM *",
+    "Core PCE Prices Prelim",
+    "PCE Price Index MM*",
+    "Dallas Fed PCE*"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-11-25",
+   "key": "JOBLESS_CLAIMS",
+   "matched": [],
+   "us_names_that_day": [
+    "Build Permits R Chg MM*",
+    "Build Permits R Numb*",
+    "Consumption, Adjusted MM*",
+    "Core PCE Price Index MM *",
+    "Core PCE Price Index YY*",
+    "Core PCE Prices Prelim",
+    "Corporate Profits Prelim*",
+    "Dallas Fed PCE*",
+    "Durable Goods *",
+    "Durables Ex-Defense MM *",
+    "Durables Ex-Transport *",
+    "GDP 2nd Estimate",
+    "GDP Cons Spending Prelim",
+    "GDP Deflator Prelim",
+    "GDP Sales Prelim",
+    "New Home Sales Chg MM",
+    "New Home Sales-Units",
+    "Nondefe Cap Ex-Air *",
+    "PCE Price Index MM*",
+    "PCE Price Index YY *",
+    "PCE Prices Prelim",
+    "Personal Consump Real MM*",
+    "Personal Income MM*"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "key": "JOLTS",
+   "matched": [],
+   "us_names_that_day": [
+    "Construction Spending MM",
+    "Dallas Fed Services Revenues*",
+    "ISM Manuf Employment Idx",
+    "ISM Manuf New Orders Idx",
+    "ISM Manufacturing PMI",
+    "ISM Mfg Prices Paid",
+    "Texas Serv Sect Outlook*"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "key": "JOBLESS_CLAIMS",
+   "matched": [],
+   "us_names_that_day": [
+    "Challenger Layoffs",
+    "Durable Goods, R MM",
+    "Durables Ex-Def, R MM",
+    "Durables Ex-Transpt R MM",
+    "Factory Ex-Transp MM",
+    "Factory Orders MM",
+    "ISM N-Mfg Bus Act",
+    "ISM N-Mfg Employment Idx",
+    "ISM N-Mfg New Orders Idx",
+    "ISM N-Mfg PMI",
+    "ISM N-Mfg Price Paid Idx",
+    "Nondef Cap Ex-Air R MM"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "key": "EMPLOYMENT",
+   "matched": [
+    "Unemployment Rate",
+    "Non-Farm Payrolls"
+   ],
+   "us_names_that_day": null
+  },
+  {
+   "date": "2026-12-10",
+   "key": "CPI",
+   "matched": [],
+   "us_names_that_day": []
+  },
+  {
+   "date": "2026-12-10",
+   "key": "JOBLESS_CLAIMS",
+   "matched": [],
+   "us_names_that_day": []
+  },
+  {
+   "date": "2026-12-15",
+   "key": "PPI",
+   "matched": [],
+   "us_names_that_day": []
+  },
+  {
+   "date": "2026-12-16",
+   "key": "RETAIL_SALES",
+   "matched": [],
+   "us_names_that_day": []
+  },
+  {
+   "date": "2026-12-16",
+   "key": "INDUSTRIAL_PRODUCTION",
+   "matched": [],
+   "us_names_that_day": []
+  },
+  {
+   "date": "2026-12-17",
+   "key": "HOUSING_STARTS",
+   "matched": [],
+   "us_names_that_day": []
+  },
+  {
+   "date": "2026-12-17",
+   "key": "JOBLESS_CLAIMS",
+   "matched": [],
+   "us_names_that_day": []
+  }
+ ],
+ "releases_matched": 8,
+ "releases_total": 19,
+ "C3_share": 0.421,
+ "C3": false,
+ "matched_rows": 28,
+ "consensus_filled": 0,
+ "C4_share": 0.0,
+ "C4": false,
+ "past_actual_share": 0.873,
+ "past_prior_share": 1.0,
+ "C5": false,
+ "value_types": {
+  "after_release_actual": {
+   "str": 292,
+   "null": 1247
+  },
+  "consensus_estimate": {
+   "null": 1539
+  },
+  "prior_release_actual": {
+   "str": 1539
+  }
+ },
+ "text_examples": [
+  {
+   "field": "after_release_actual",
+   "value": "24",
+   "release": "Business Expectations"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "12",
+   "release": "Business Expectations"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "5.7",
+   "release": "HLFS Unemployment Rate"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "5.6",
+   "release": "HLFS Unemployment Rate"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "70.4",
+   "release": "HLFS Participation Rate"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "70.7",
+   "release": "HLFS Participation Rate"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "0.4",
+   "release": "Labour Cost Index - QQ"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "0.7",
+   "release": "Labour Cost Index - QQ"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "2",
+   "release": "Labour Cost Index - YY"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "2.1",
+   "release": "Labour Cost Index - YY"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "-0.1",
+   "release": "HLFS Job Growth QQ"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "0.5",
+   "release": "HLFS Job Growth QQ"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "2",
+   "release": "Riksbank Rate"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "1.75",
+   "release": "Riksbank Rate"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "5.5",
+   "release": "Unemployment Rate Qtrly*"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "5.3",
+   "release": "Unemployment Rate Qtrly*"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "13.75",
+   "release": "Selic Interest Rate*"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "13.75",
+   "release": "Selic Interest Rate*"
+  },
+  {
+   "field": "after_release_actual",
+   "value": "1.59",
+   "release": "GDP QQ*"
+  },
+  {
+   "field": "prior_release_actual",
+   "value": "3.73",
+   "release": "GDP QQ*"
+  }
+ ],
+ "C6": false,
+ "future_bytes_compact": 101836,
+ "C7": true,
+ "complete": {
+  "past": true,
+  "future": true
+ },
+ "C8": true
+}

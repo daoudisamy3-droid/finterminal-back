@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-17 22:20 UTC — pilote local (Opus) : R57-0, splits à venir — la mesure, faite depuis le poste
+## 2026-11-17 22:10 UTC — pilote local (Opus) : R57-0, splits à venir — la mesure, faite depuis le poste
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:01 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte ; `front#104` (R56-2) ouverte à 21:59, CI verte, à fusionner par le pilote.
 - **Choix** : R56-2 (front) déjà en PR → première ligne back `PRÊT`, R57. Découpée en R57-0, R57-1, R57-2.

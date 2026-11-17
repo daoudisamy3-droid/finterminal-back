@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 11:50 UTC",
-      "reveil_precedent": "2026-11-17 11:50 UTC (pilote local, Opus) — R37-1 : « consultés aussi par les lecteurs de Yahoo » servis, route et outil ticker_also_viewed (#345)",
-      "reveil_prochain": "prochain réveil : R37-2 (l'affichage, front) après le déploiement de #345 ; R35-0 et R36-2 dès que Daoudi donne l'adresse à déclarer (#339)",
+      "mis_a_jour": "2026-11-17 13:00 UTC",
+      "reveil_precedent": "2026-11-17 13:00 UTC (pilote local, Sonnet) — R37-2 : « consultés aussi » affiché dans Valorisation (front#99, fusionnée 12:44), ligne passée LIVRÉ",
+      "reveil_prochain": "prochain réveil : première ligne PRÊT (R38) ; R35-0 et R36-2 dès que Daoudi donne l'adresse à déclarer (#339)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 116 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 117 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 190 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -180,7 +180,7 @@
     { "ref": "R36-2", "type": "lot", "titre": "DDM et residual income — l'affichage dans Valorisation › Valeur intrinsèque", "etat": "BLOQUÉ", "pr": "—", "note": "Fixture impossible sans contact SEC (même cause que R35-0, arbitrage #339) : le poste n'a pas d'adresse déclarée. Débloquer : Daoudi désigne l'adresse sur #339. Front, pilote local : fixture produite par la vraie route /equity-valuation. Gordon inversé, puis la grille, puis deux étapes ; residual income avec son poids du bilan et son signe ; chaque null avec sa raison." },
     { "ref": "R37-0", "type": "lot", "titre": "Pairs « consultés aussi » — Phase 0", "etat": "LIVRÉ", "pr": "#344", "note": "Découpé le 2026-11-17 : R37-0 (mesure), R37-1 (back), R37-2 (front). Protocole poussé avant la lecture (fcfc135), 18 titres lus sur Yahoo depuis le poste, témoin /peers figé au MCP. Les sept critères passent : 18 sur 18 reçoivent exactement 5 recommandations, 90 symboles tous des actions (NDX1.DE est Nordex, pas un fonds), 90 % en médiane absents de /peers, 275 octets au plus, 0,136 s. Ce ne sont pas des pairs d'industrie (XOM → JNJ, WMT, PG) : libellé « consultés aussi » imposé." },
     { "ref": "R37-1", "type": "lot", "titre": "Pairs « consultés aussi » — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#345", "note": "Payload MCP à vérifier après déploiement : ticker_also_viewed('EOG') → DVN, APA, FANG, SLB, COP au rang, sans score ; ticker_also_viewed('ZZQXJWV.XX') → 404. GET /ticker/{symbol}/also-viewed et ticker_also_viewed (102 outils) : à la requête, cache d'une heure, read_at servi, chaque symbole rapproché de universe (in_universe: false sinon). Lu sur Yahoo depuis le poste par le code servi : mêmes listes que le gel." },
-    { "ref": "R37-2", "type": "lot", "titre": "Pairs « consultés aussi » — l'affichage dans Valorisation › Valorisation relative", "etat": "PRÊT", "pr": "—", "note": "Front, pilote local : fixture produite par la vraie route /also-viewed après le déploiement de #345, à côté des pairs d'industrie et jamais mêlée à eux. Libellé « consultés aussi par les lecteurs de Yahoo », rang sans score, read_at visible." },
+    { "ref": "R37-2", "type": "lot", "titre": "Pairs « consultés aussi » — l'affichage dans Valorisation › Valorisation relative", "etat": "LIVRÉ", "pr": "front#99", "note": "Bloc à part sous « Comparaison aux pairs », jamais mêlé aux pairs ; rang servi sans score, read_at visible, hors base nommé, 404 / liste vide / 503 en trois états. Fixture sortie de la vraie route, cinq titres identiques à la production. check:also-viewed 65 vérifications, smoke 21/21. Le lot R37 se clôt." },
     { "ref": "R38", "type": "lot", "titre": "Multiples justifiés (P/E, P/B)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Valorisation › Valorisation relative. Source : méthode AnalystPrep." },
     { "ref": "R39", "type": "lot", "titre": "Lettres de commentaires de la SEC (CORRESP)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Qualité. Source : SEC." },
     { "ref": "R40", "type": "lot", "titre": "Défauts de livraison (fails-to-deliver)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Smart Money. Source : SEC." },

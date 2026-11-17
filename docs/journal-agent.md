@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 00:05 UTC — pilote local (Sonnet) : R57-2, splits à venir — l'affichage noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:49 UTC ; `#339` sans réponse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : la dernière ligne livrée était back (R57-1) → ligne front, R57-2. Constat : `front#105` était déjà fusionnée (2026-11-17 23:08 UTC) et décrite dans le CLAUDE.md du front ; seule la file du back la disait encore `PRÊT`. Rien à recoder côté front.
+- **Écrit** : R57-2 `LIVRÉ` (`front#105`) dans `chantiers.md` et `etat-chantiers.json` ; le lot R57 se clôt.
+- **Non fait** : le payload de production de `markets_splits_calendar` n'est pas relu ici (outil MCP non exposé à cette session) ; R57-1 l'avait déjà vérifié à 23:14 UTC.
+- **Suivant** : R59 (SOMA, NY Fed) côté back ; `python -m scripts.measure_prime_de_terme --fetch` sur le poste.
+
 ## 2026-11-17 23:30 UTC — routine cloud (créneau de minuit) : R58-0, prime de terme — la sonde, sans lecture
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:02 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR back ouverte.

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 11:30 UTC — pilote local (Opus) : R37-0, pairs « consultés aussi » — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:20 ; `#339` attend toujours l'adresse (pas de relance) ; aucune PR ouverte, back ou front.
+- **Choix** : dernière livrée = R36-1 (back), aucune ligne `F…` `PRÊT` (R36-2 bloquée) → R37, première ligne back `PRÊT`. Découpée R37-0 / R37-1 / R37-2.
+- **Mesuré** (protocole poussé avant, `fcfc135` ; Yahoo joint depuis le poste, 18 titres, témoin `/peers` figé au MCP) : sept critères sur sept — 5 recommandations par titre, 90 actions, 90 % en médiane absentes de `/peers`, 275 o, 0,136 s, listes stables.
+- **Trouvé** : `NDX1.DE` est Nordex, pas un fonds (le protocole se trompait) ; ce ne sont pas des pairs d'industrie (`XOM` → `JNJ, WMT, PG`) — d'où le libellé « consultés aussi ».
+- **Noté** : Yahoo répond au poste (`query2`, 200) ; R26-0 (`measure_consensus_macro --fetch`) pourrait donc se lancer depuis le pilote aussi — à tenter quand la ligne reviendra en tête.
+- **Suivant** : R37-1 (route et outil) au prochain réveil.
+
 ## 2026-11-17 11:35 UTC — pilote local (Sonnet) : R36-2 constatée bloquée, aucun code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:07 (la branche `verrou-agent` existait : commit chaîné sur son parent). `#339` : Daoudi a répondu « oui », l'agent a demandé QUELLE adresse, sans réponse depuis — pas de relance.

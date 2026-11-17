@@ -1,0 +1,455 @@
+{
+ "per_symbol": {
+  "EOG": {
+   "recommended": [
+    "DVN",
+    "APA",
+    "FANG",
+    "SLB",
+    "COP"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 247
+  },
+  "TMDX": {
+   "recommended": [
+    "OSCR",
+    "CELH",
+    "FOUR",
+    "DLO",
+    "CLPT"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 251
+  },
+  "TTAN": {
+   "recommended": [
+    "KLAR",
+    "RBRK",
+    "KVYO",
+    "IOT",
+    "TOST"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 250
+  },
+  "RIO": {
+   "recommended": [
+    "BHP",
+    "VALE",
+    "FCX",
+    "SCCO",
+    "NEM"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 4,
+   "equities": 5,
+   "bytes": 249
+  },
+  "AIXA.DE": {
+   "recommended": [
+    "WAF.DE",
+    "EVT.DE",
+    "JEN.DE",
+    "NDX1.DE",
+    "IFX.DE"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.6,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 4,
+   "equities": 5,
+   "bytes": 267
+  },
+  "NVO": {
+   "recommended": [
+    "LLY",
+    "UNH",
+    "ASML",
+    "SMCI",
+    "HIMS"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 0,
+   "equities": 5,
+   "bytes": 250
+  },
+  "CRWD": {
+   "recommended": [
+    "PANW",
+    "SNOW",
+    "ZS",
+    "NET",
+    "CRM"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.4,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 249
+  },
+  "VOXR": {
+   "recommended": [
+    "TFPM",
+    "EMPYF",
+    "ITRG",
+    "IAUX",
+    "GROY"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.8,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 254
+  },
+  "NAVN": {
+   "recommended": [
+    "PTRN",
+    "NTSK",
+    "YSS",
+    "STUB",
+    "TTAN"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 252
+  },
+  "6525.T": {
+   "recommended": [
+    "7735.T",
+    "6146.T",
+    "6920.T",
+    "6857.T",
+    "4062.T"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.2,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 263
+  },
+  "RS": {
+   "recommended": [
+    "STLD",
+    "CMC",
+    "WOR",
+    "CRS",
+    "PKX"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.4,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 245
+  },
+  "MPWR": {
+   "recommended": [
+    "ON",
+    "MCHP",
+    "CDNS",
+    "KLAC",
+    "LSCC"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.4,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 251
+  },
+  "KEX": {
+   "recommended": [
+    "MATX",
+    "LSTR",
+    "KNX",
+    "HUBG",
+    "KMT"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.8,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 3,
+   "equities": 5,
+   "bytes": 250
+  },
+  "ARDX": {
+   "recommended": [
+    "AKBA",
+    "ALDX",
+    "CTMX",
+    "TGTX",
+    "KALA"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 252
+  },
+  "AAPL": {
+   "recommended": [
+    "AMZN",
+    "TSLA",
+    "GOOG",
+    "META",
+    "MSFT"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 0,
+   "equities": 5,
+   "bytes": 252
+  },
+  "XOM": {
+   "recommended": [
+    "CVX",
+    "JNJ",
+    "WMT",
+    "PG",
+    "PFE"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.8,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 10,
+   "equities": 5,
+   "bytes": 245
+  },
+  "ASML.AS": {
+   "recommended": [
+    "ADYEN.AS",
+    "MC.PA",
+    "BESI.AS",
+    "SAP.DE",
+    "ASM.AS"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 0.6,
+   "same_set_second_read": true,
+   "other_place": 2,
+   "peers_count": 2,
+   "equities": 5,
+   "bytes": 266
+  },
+  "NOVO-B.CO": {
+   "recommended": [
+    "VWS.CO",
+    "DANSKE.CO",
+    "DSV.CO",
+    "BAVA.CO",
+    "ORSTED.CO"
+   ],
+   "types": [
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY",
+    "EQUITY"
+   ],
+   "well_formed": true,
+   "not_in_peers_share": 1.0,
+   "same_set_second_read": true,
+   "other_place": 0,
+   "peers_count": 2,
+   "equities": 5,
+   "bytes": 275
+  }
+ },
+ "C1": true,
+ "covered": 18,
+ "C2": true,
+ "distinct_recommended": 90,
+ "by_type": {
+  "EQUITY": 90
+ },
+ "non_equity": [],
+ "C3_share": 1.0,
+ "C3": true,
+ "C4_median": 0.9,
+ "C4": true,
+ "max_bytes_compact": 275,
+ "latency_median_s": 0.136,
+ "C5": true,
+ "stable": 18,
+ "C6": true,
+ "unknown": {
+  "status": 200,
+  "body": {
+   "finance": {
+    "result": [],
+    "error": null
+   }
+  }
+ },
+ "empty_known_examples": [],
+ "C7": true,
+ "count_min": 5,
+ "count_max": 5,
+ "other_place_total": 2,
+ "recommended_total": 90,
+ "non_us_gain": [
+  "ASML.AS",
+  "NOVO-B.CO",
+  "NVO"
+ ]
+}

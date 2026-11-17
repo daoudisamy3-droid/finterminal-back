@@ -110,4 +110,47 @@ titres hors US qui reçoivent au moins trois actions recommandées là où
 
 ## 5. Résultats
 
-*À remplir après la lecture `--fetch`.*
+Lecture du 2026-11-17 à 11:25:17 UTC depuis le poste (`--fetch`, code de sortie
+0), relue par `python -m scripts.measure_pairs_alternatifs` ;
+`docs/phase0/pairs-alternatifs.json`. **Les sept critères passent.**
+
+| | mesuré | seuil | |
+|---|---|---|---|
+| C1 | 18 réponses sur 18 en 200, `result[0].symbol` = symbole demandé, lignes `{symbol, score}`, sans cookie ni `crumb` | les 18 | passe |
+| C2 | **18 titres sur 18** reçoivent des recommandations, **toujours exactement 5** | ≥ 14 | passe |
+| C3 | **90 symboles distincts, 90 `EQUITY`** (100 %) | ≥ 90 % | passe |
+| C4 | part médiane absente de `/peers` : **90 %** | ≥ 40 % | passe |
+| C5 | réponse la plus lourde **275 o** ; latence médiane **0,136 s** (36 lectures, pire 0,17 s) | ≤ 2 000 o, ≤ 1,5 s | passe |
+| C6 | **18 sur 18** : même ensemble aux deux lectures | ≥ 15 | passe |
+| C7 | symbole inconnu : HTTP **200** avec `result: []` — un titre connu rend `result[0]` | distinguable | passe |
+
+**Ce que la mesure a corrigé dans le protocole.** Le §0 annonçait `NDX1.DE`
+comme « vraisemblablement un fonds indiciel » : c'est **faux**,
+`instrumentType` vaut `EQUITY` — c'est Nordex SE (éoliennes). Aucun fonds,
+indice ni ETF dans les 90 symboles du panel.
+
+**Ce que la liste est, et n'est pas** (relevé, sans critère) :
+
+- **ce ne sont pas des pairs d'industrie** : `TMDX` → `OSCR, CELH, FOUR, DLO,
+  CLPT` (assurance santé, boisson, paiement…), `XOM` → `CVX, JNJ, WMT, PG,
+  PFE`, `NOVO-B.CO` → `VWS.CO, DANSKE.CO, DSV.CO, BAVA.CO, ORSTED.CO` (les
+  grandes valeurs danoises). D'autres titres collent à l'industrie (`EOG` →
+  `DVN, APA, FANG, SLB, COP` ; `6525.T` → quatre équipementiers japonais). Le
+  libellé imposé au §4 (« consultés aussi », jamais « concurrents ») est donc
+  nécessaire, pas prudent ;
+- **apport là où `/peers` est vide ou court** : `NVO` (aucun pair servi) →
+  `LLY, UNH, ASML, SMCI, HIMS` ; `ASML.AS` (2 pairs) → 5 ; `NOVO-B.CO` (2) → 5
+  ; `AAPL` (aucun dans la bande) → `AMZN, TSLA, GOOG, META, MSFT` ;
+- **recouvrement le plus fort** : `6525.T` (1 sur 5 absent de `/peers`),
+  `CRWD`, `RS`, `MPWR` (2 sur 5) ;
+- **place** : 2 recommandations sur 90 hors de la place du titre (`ASML.AS` →
+  `MC.PA`, `SAP.DE`) ; les cotations US recommandent des cotations US ;
+- **non mesuré, et à ne pas promettre** : un titre CONNU sans aucune
+  recommandation — aucun cas dans le panel, sa forme reste inconnue. La route
+  le traitera comme une liste vide nommée, distincte du symbole inconnu
+  (`result: []`).
+
+**Décision (§4, appliquée)** : C1, C2 et C4 passent → **R37-1 `PRÊT`** ;
+C3 passe → la nature se lit dans `universe`, sans appel `chart` ; C5 et C6
+passent → lecture à la requête, cache court ; C7 passe → `result: []` se
+traduit en 404 « symbole inconnu de Yahoo », jamais en liste vide.

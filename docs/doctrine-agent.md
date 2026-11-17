@@ -60,7 +60,13 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   été manqué), et recouper par `grep -rnE "len\(.*\) == <ancien total>" tests/`.
   **Le grep nu ramasse aussi les `.pyc`** de `tests/__pycache__/` dès qu'un
   test a tourné, et `pytest` sort alors « no match » — mesuré le 2026-11-12 :
-  ajouter `--include=*.py`. Un outil `fund_*` casse en plus une DIXIÈME
+  ajouter `--include=*.py`. **Un outil `ticker_*` casse en plus les
+  compteurs DU MODULE** — mesuré le 2026-11-17 à R31-1 : **quatorze
+  assertions dans onze fichiers** (le total à 99 et le module ticker à 39 ;
+  `test_history_cache_session`, `test_option_chain`, `test_ohlcv_intervals`,
+  `test_volatility_cones` et `test_yf_ttm` n'y étaient pas), trouvées par
+  `grep -rn --include=*.py "len(noms) ==\|len(tools) ==\|len(names) ==\|len(returned) ==\|len(_tools()) ==" tests/`
+  et non par la liste de neuf. Un outil `fund_*` casse en plus une DIXIÈME
   assertion, la liste de famille de `test_fund_book.py`, qui n'est pas un
   compteur mais une décision : la mettre à jour en écrivant pourquoi l'outil
   est en lecture.

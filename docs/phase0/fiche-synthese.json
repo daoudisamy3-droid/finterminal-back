@@ -1,0 +1,363 @@
+{
+  "read_at": "2026-11-17T05:15Z/05:20Z",
+  "c1": {
+    "identite": {
+      "served_on": [
+        "RIO",
+        "AIXA.DE",
+        "EOG",
+        "NVO",
+        "CRWD",
+        "TTAN"
+      ],
+      "n": 6,
+      "verdict": "servie",
+      "null_concepts": {}
+    },
+    "cours": {
+      "served_on": [
+        "RIO",
+        "AIXA.DE",
+        "EOG",
+        "NVO",
+        "CRWD",
+        "TTAN"
+      ],
+      "n": 6,
+      "verdict": "servie",
+      "null_concepts": {}
+    },
+    "valorisation": {
+      "served_on": [
+        "RIO",
+        "AIXA.DE",
+        "EOG",
+        "CRWD",
+        "TTAN"
+      ],
+      "n": 5,
+      "verdict": "servie",
+      "null_concepts": {
+        "NVO": [
+          "pe_trailing",
+          "pe_forward",
+          "pb",
+          "ev_ebitda",
+          "dividend_yield"
+        ],
+        "TTAN": [
+          "pe_trailing"
+        ]
+      }
+    },
+    "qualite": {
+      "served_on": [
+        "RIO",
+        "AIXA.DE",
+        "EOG",
+        "NVO",
+        "CRWD",
+        "TTAN"
+      ],
+      "n": 6,
+      "verdict": "servie",
+      "null_concepts": {
+        "RIO": [
+          "interest_coverage"
+        ],
+        "AIXA.DE": [
+          "roic"
+        ],
+        "EOG": [
+          "altman_z"
+        ],
+        "NVO": [
+          "roic"
+        ],
+        "CRWD": [
+          "roic",
+          "net_debt_to_ebitda"
+        ],
+        "TTAN": [
+          "roic",
+          "net_debt_to_ebitda"
+        ]
+      }
+    },
+    "risque": {
+      "served_on": [
+        "RIO",
+        "AIXA.DE",
+        "EOG",
+        "NVO",
+        "CRWD",
+        "TTAN"
+      ],
+      "n": 6,
+      "verdict": "servie",
+      "null_concepts": {
+        "TTAN": [
+          "volatility_1y"
+        ]
+      }
+    },
+    "consensus_actionnaires": {
+      "served_on": [
+        "RIO",
+        "AIXA.DE",
+        "EOG",
+        "NVO",
+        "CRWD",
+        "TTAN"
+      ],
+      "n": 6,
+      "verdict": "servie",
+      "null_concepts": {
+        "RIO": [
+          "insiders_pct"
+        ],
+        "EOG": [
+          "insiders_pct"
+        ],
+        "NVO": [
+          "insiders_pct"
+        ],
+        "CRWD": [
+          "insiders_pct"
+        ],
+        "TTAN": [
+          "insiders_pct"
+        ]
+      }
+    }
+  },
+  "c1_pass": true,
+  "c2": {
+    "RIO": {
+      "sheet_bytes": 2466,
+      "full_bytes_known": 25708,
+      "full_bytes_tools": 1
+    },
+    "AIXA.DE": {
+      "sheet_bytes": 2470,
+      "full_bytes_known": 25248,
+      "full_bytes_tools": 1
+    },
+    "EOG": {
+      "sheet_bytes": 2462,
+      "full_bytes_known": 25344,
+      "full_bytes_tools": 1
+    },
+    "NVO": {
+      "sheet_bytes": 2440,
+      "full_bytes_known": 25251,
+      "full_bytes_tools": 1
+    },
+    "CRWD": {
+      "sheet_bytes": 2458,
+      "full_bytes_known": 20775,
+      "full_bytes_tools": 1
+    },
+    "TTAN": {
+      "sheet_bytes": 2424,
+      "full_bytes_known": 10729,
+      "full_bytes_tools": 1
+    }
+  },
+  "c2_pass": true,
+  "c3": {
+    "price": [
+      {
+        "symbol": "RIO",
+        "main": 80.05,
+        "alt": 80.72,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.00837,
+        "over": false
+      },
+      {
+        "symbol": "AIXA.DE",
+        "main": 31.23,
+        "alt": 31.23,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.0,
+        "over": false
+      },
+      {
+        "symbol": "EOG",
+        "main": 155.47,
+        "alt": 158.32,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.018332,
+        "over": true
+      },
+      {
+        "symbol": "NVO",
+        "main": 41.6,
+        "alt": 41.7491,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.003584,
+        "over": false
+      },
+      {
+        "symbol": "CRWD",
+        "main": 223.21,
+        "alt": 223.21,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.0,
+        "over": false
+      },
+      {
+        "symbol": "TTAN",
+        "main": 82.63,
+        "alt": 85.41,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.033644,
+        "over": true
+      }
+    ],
+    "market_cap": [
+      {
+        "symbol": "RIO",
+        "main": 130201108480,
+        "alt": 131290860490,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.00837,
+        "over": false
+      },
+      {
+        "symbol": "AIXA.DE",
+        "main": 3522302208,
+        "alt": 3522302208,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.0,
+        "over": false
+      },
+      {
+        "symbol": "EOG",
+        "main": 80608739328,
+        "alt": 82086422344,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.018332,
+        "over": true
+      },
+      {
+        "symbol": "NVO",
+        "main": 183387570176,
+        "alt": 184044873311,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.003584,
+        "over": false
+      },
+      {
+        "symbol": "CRWD",
+        "main": 228552507392,
+        "alt": 228552496083,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.0,
+        "over": false
+      },
+      {
+        "symbol": "TTAN",
+        "main": 7971142656,
+        "alt": 8239323254,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.033644,
+        "over": true
+      }
+    ],
+    "beta": [
+      {
+        "symbol": "RIO",
+        "main": 1.0736799171484277,
+        "alt": 0.709,
+        "alt_tool": "ticker_ratios",
+        "rel_gap": 0.339654,
+        "over": true
+      },
+      {
+        "symbol": "RIO",
+        "main": 1.0736799171484277,
+        "alt": 0.709,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.339654,
+        "over": true
+      },
+      {
+        "symbol": "AIXA.DE",
+        "main": 1.3181918248661504,
+        "alt": 0.787,
+        "alt_tool": "ticker_ratios",
+        "rel_gap": 0.40297,
+        "over": true
+      },
+      {
+        "symbol": "AIXA.DE",
+        "main": 1.3181918248661504,
+        "alt": 0.787,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.40297,
+        "over": true
+      },
+      {
+        "symbol": "EOG",
+        "main": 0.5270692029392497,
+        "alt": 0.269,
+        "alt_tool": "ticker_ratios",
+        "rel_gap": 0.489631,
+        "over": true
+      },
+      {
+        "symbol": "EOG",
+        "main": 0.5270692029392497,
+        "alt": 0.269,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.489631,
+        "over": true
+      },
+      {
+        "symbol": "NVO",
+        "main": 0.673502415029629,
+        "alt": 0.368,
+        "alt_tool": "ticker_ratios",
+        "rel_gap": 0.453603,
+        "over": true
+      },
+      {
+        "symbol": "NVO",
+        "main": 0.673502415029629,
+        "alt": 0.349,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.481813,
+        "over": true
+      },
+      {
+        "symbol": "CRWD",
+        "main": 1.6544836153153974,
+        "alt": 1.15,
+        "alt_tool": "ticker_ratios",
+        "rel_gap": 0.304919,
+        "over": true
+      },
+      {
+        "symbol": "CRWD",
+        "main": 1.6544836153153974,
+        "alt": 1.15,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.304919,
+        "over": true
+      },
+      {
+        "symbol": "TTAN",
+        "main": 0.8126709908772458,
+        "alt": 0.0245333,
+        "alt_tool": "ticker_profile",
+        "rel_gap": 0.969812,
+        "over": true
+      }
+    ]
+  },
+  "c4_tools": 8,
+  "c4_over": false,
+  "decision": "A"
+}

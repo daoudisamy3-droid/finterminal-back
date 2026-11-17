@@ -1,0 +1,990 @@
+{
+ "read_at": "2026-11-17T05:15Z/05:20Z",
+ "source": "MCP FinTerminal de production",
+ "rows": {
+  "RIO": {
+   "concepts": {
+    "name": {
+     "value": "Rio Tinto Group",
+     "tool": "ticker_profile",
+     "path": "data[0].companyName"
+    },
+    "sector": {
+     "value": "Basic Materials",
+     "tool": "ticker_profile",
+     "path": "data[0].sector"
+    },
+    "country": {
+     "value": "GB",
+     "tool": "ticker_profile",
+     "path": "data[0].country"
+    },
+    "currency": {
+     "value": "USD",
+     "tool": "ticker_profile",
+     "path": "data[0].currency"
+    },
+    "exchange": {
+     "value": "NYSE",
+     "tool": "ticker_profile",
+     "path": "data[0].exchange"
+    },
+    "price": {
+     "value": 80.05,
+     "tool": "ticker_quote",
+     "path": "data[0].price"
+    },
+    "market_cap": {
+     "value": 130201108480,
+     "tool": "ticker_quote",
+     "path": "data[0].marketCap"
+    },
+    "high_52w": {
+     "value": 112.58,
+     "tool": "ticker_quote",
+     "path": "data[0].yearHigh"
+    },
+    "low_52w": {
+     "value": 68.7,
+     "tool": "ticker_quote",
+     "path": "data[0].yearLow"
+    },
+    "pe_trailing": {
+     "value": 11.242978,
+     "tool": "ticker_ratios",
+     "path": "data.trailingPE"
+    },
+    "pe_forward": {
+     "value": 9.524909,
+     "tool": "ticker_ratios",
+     "path": "data.forwardPE"
+    },
+    "pb": {
+     "value": 1.9881284,
+     "tool": "ticker_ratios",
+     "path": "data.priceToBook"
+    },
+    "ev_ebitda": {
+     "value": 6.535,
+     "tool": "ticker_ratios",
+     "path": "data.enterpriseToEbitda"
+    },
+    "dividend_yield": {
+     "value": 5.61,
+     "tool": "ticker_ratios",
+     "path": "data.dividendYield"
+    },
+    "roic": {
+     "value": 0.1396175813487341,
+     "tool": "ticker_quality",
+     "path": "data.years[0].roic.value"
+    },
+    "interest_coverage": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.interest_coverage.value"
+    },
+    "net_debt_to_ebitda": {
+     "value": 0.6070283084646493,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.net_debt_to_ebitda.value"
+    },
+    "piotroski": {
+     "value": 4,
+     "tool": "ticker_quality",
+     "path": "data.years[0].piotroski.score",
+     "criteria_evaluated": 7
+    },
+    "altman_z": {
+     "value": 3.3782487063752273,
+     "tool": "ticker_quality",
+     "path": "data.years[0].altman.z_double_prime.value"
+    },
+    "volatility_1y": {
+     "value": 31.725850836100648,
+     "tool": "ticker_volatility",
+     "path": "data.garch.volatility.annualized_pct",
+     "nature": "garch_h1_annualisee"
+    },
+    "beta": {
+     "value": 1.0736799171484277,
+     "tool": "ticker_risk_metrics",
+     "path": "data.regression.weekly.beta.value",
+     "benchmark": "^FTSE"
+    },
+    "max_drawdown": {
+     "value": -37.47050457458395,
+     "tool": "ticker_risk_metrics",
+     "path": "data.drawdown.max_drawdown_pct"
+    },
+    "target_mean": {
+     "value": 105.29375,
+     "tool": "ticker_price_target",
+     "path": "data[0].targetConsensus"
+    },
+    "analyst_count": {
+     "value": 8,
+     "tool": "ticker_price_target",
+     "path": "data[0].numberOfAnalystOpinions"
+    },
+    "institutions_pct": {
+     "value": 10.5129994,
+     "tool": "ticker_holders",
+     "path": "data.aggregate.institutional_ownership_pct"
+    },
+    "insiders_pct": {
+     "value": null,
+     "tool": "ticker_profile",
+     "path": null
+    }
+   },
+   "full_bytes": {
+    "ticker_risk_metrics": 25708
+   },
+   "alternatives": {
+    "price": [
+     {
+      "value": 80.72,
+      "tool": "ticker_profile"
+     }
+    ],
+    "market_cap": [
+     {
+      "value": 131290860490,
+      "tool": "ticker_profile"
+     }
+    ],
+    "beta": [
+     {
+      "value": 0.709,
+      "tool": "ticker_ratios"
+     },
+     {
+      "value": 0.709,
+      "tool": "ticker_profile"
+     }
+    ]
+   }
+  },
+  "AIXA.DE": {
+   "concepts": {
+    "name": {
+     "value": "AIXTRON SE",
+     "tool": "ticker_profile",
+     "path": "data.longName"
+    },
+    "sector": {
+     "value": "Technology",
+     "tool": "ticker_profile",
+     "path": "data.sector"
+    },
+    "country": {
+     "value": "Germany",
+     "tool": "ticker_profile",
+     "path": "data.country"
+    },
+    "currency": {
+     "value": "EUR",
+     "tool": "ticker_profile",
+     "path": "data.currency"
+    },
+    "exchange": {
+     "value": "XETRA",
+     "tool": "ticker_profile",
+     "path": "data.fullExchangeName"
+    },
+    "price": {
+     "value": 31.23,
+     "tool": "ticker_quote",
+     "path": "data[0].price"
+    },
+    "market_cap": {
+     "value": 3522302208,
+     "tool": "ticker_quote",
+     "path": "data[0].marketCap"
+    },
+    "high_52w": {
+     "value": 62.66,
+     "tool": "ticker_quote",
+     "path": "data[0].yearHigh"
+    },
+    "low_52w": {
+     "value": 16.07,
+     "tool": "ticker_quote",
+     "path": "data[0].yearLow"
+    },
+    "pe_trailing": {
+     "value": 43.374996,
+     "tool": "ticker_ratios",
+     "path": "data.trailingPE"
+    },
+    "pe_forward": {
+     "value": 20.278168,
+     "tool": "ticker_ratios",
+     "path": "data.forwardPE"
+    },
+    "pb": {
+     "value": 3.4592378,
+     "tool": "ticker_ratios",
+     "path": "data.priceToBook"
+    },
+    "ev_ebitda": {
+     "value": 23.233,
+     "tool": "ticker_ratios",
+     "path": "data.enterpriseToEbitda"
+    },
+    "dividend_yield": {
+     "value": 0.47,
+     "tool": "ticker_ratios",
+     "path": "data.dividendYield"
+    },
+    "roic": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].roic.value"
+    },
+    "interest_coverage": {
+     "value": 133.51439299123905,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.interest_coverage.value"
+    },
+    "net_debt_to_ebitda": {
+     "value": -0.8530784564769947,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.net_debt_to_ebitda.value"
+    },
+    "piotroski": {
+     "value": 5,
+     "tool": "ticker_quality",
+     "path": "data.years[0].piotroski.score",
+     "criteria_evaluated": 9
+    },
+    "altman_z": {
+     "value": 12.861209697378039,
+     "tool": "ticker_quality",
+     "path": "data.years[0].altman.z_double_prime.value"
+    },
+    "volatility_1y": {
+     "value": 68.7745875311096,
+     "tool": "ticker_volatility",
+     "path": "data.garch.volatility.annualized_pct",
+     "nature": "garch_h1_annualisee"
+    },
+    "beta": {
+     "value": 1.3181918248661504,
+     "tool": "ticker_risk_metrics",
+     "path": "data.regression.daily.beta.value",
+     "benchmark": "^GDAXI"
+    },
+    "max_drawdown": {
+     "value": -75.9393238335291,
+     "tool": "ticker_risk_metrics",
+     "path": "data.drawdown.max_drawdown_pct"
+    },
+    "target_mean": {
+     "value": 48.18,
+     "tool": "ticker_price_target",
+     "path": "data[0].targetConsensus"
+    },
+    "analyst_count": {
+     "value": 15,
+     "tool": "ticker_price_target",
+     "path": "data[0].numberOfAnalystOpinions"
+    },
+    "institutions_pct": {
+     "value": 62.259,
+     "tool": "ticker_holders",
+     "path": "data.aggregate.institutional_ownership_pct"
+    },
+    "insiders_pct": {
+     "value": 1.598,
+     "tool": "ticker_profile",
+     "path": "data.heldPercentInsiders"
+    }
+   },
+   "full_bytes": {
+    "ticker_risk_metrics": 25248
+   },
+   "alternatives": {
+    "price": [
+     {
+      "value": 31.23,
+      "tool": "ticker_profile"
+     }
+    ],
+    "market_cap": [
+     {
+      "value": 3522302208,
+      "tool": "ticker_profile"
+     }
+    ],
+    "beta": [
+     {
+      "value": 0.787,
+      "tool": "ticker_ratios"
+     },
+     {
+      "value": 0.787,
+      "tool": "ticker_profile"
+     }
+    ]
+   }
+  },
+  "EOG": {
+   "concepts": {
+    "name": {
+     "value": "EOG Resources, Inc.",
+     "tool": "ticker_profile",
+     "path": "data[0].companyName"
+    },
+    "sector": {
+     "value": "Energy",
+     "tool": "ticker_profile",
+     "path": "data[0].sector"
+    },
+    "country": {
+     "value": "US",
+     "tool": "ticker_profile",
+     "path": "data[0].country"
+    },
+    "currency": {
+     "value": "USD",
+     "tool": "ticker_profile",
+     "path": "data[0].currency"
+    },
+    "exchange": {
+     "value": "NYSE",
+     "tool": "ticker_profile",
+     "path": "data[0].exchange"
+    },
+    "price": {
+     "value": 155.47,
+     "tool": "ticker_quote",
+     "path": "data[0].price"
+    },
+    "market_cap": {
+     "value": 80608739328,
+     "tool": "ticker_quote",
+     "path": "data[0].marketCap"
+    },
+    "high_52w": {
+     "value": 165.93,
+     "tool": "ticker_quote",
+     "path": "data[0].yearHigh"
+    },
+    "low_52w": {
+     "value": 101.59,
+     "tool": "ticker_quote",
+     "path": "data[0].yearLow"
+    },
+    "pe_trailing": {
+     "value": 10.221565,
+     "tool": "ticker_ratios",
+     "path": "data.trailingPE"
+    },
+    "pe_forward": {
+     "value": 9.180618,
+     "tool": "ticker_ratios",
+     "path": "data.forwardPE"
+    },
+    "pb": {
+     "value": 2.4420395,
+     "tool": "ticker_ratios",
+     "path": "data.priceToBook"
+    },
+    "ev_ebitda": {
+     "value": 5.176,
+     "tool": "ticker_ratios",
+     "path": "data.enterpriseToEbitda"
+    },
+    "dividend_yield": {
+     "value": 2.83,
+     "tool": "ticker_ratios",
+     "path": "data.dividendYield"
+    },
+    "roic": {
+     "value": 0.14540493330226098,
+     "tool": "ticker_quality",
+     "path": "data.years[0].roic.value"
+    },
+    "interest_coverage": {
+     "value": 27.170212765957448,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.interest_coverage.value"
+    },
+    "net_debt_to_ebitda": {
+     "value": 0.41858749769500275,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.net_debt_to_ebitda.value"
+    },
+    "piotroski": {
+     "value": 3,
+     "tool": "ticker_quality",
+     "path": "data.years[0].piotroski.score",
+     "criteria_evaluated": 7
+    },
+    "altman_z": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].altman.z_double_prime.value"
+    },
+    "volatility_1y": {
+     "value": 32.32426668789421,
+     "tool": "ticker_volatility",
+     "path": "data.garch.volatility.annualized_pct",
+     "nature": "garch_h1_annualisee"
+    },
+    "beta": {
+     "value": 0.5270692029392497,
+     "tool": "ticker_risk_metrics",
+     "path": "data.regression.daily.beta.value",
+     "benchmark": "^GSPC"
+    },
+    "max_drawdown": {
+     "value": -77.1317198791789,
+     "tool": "ticker_risk_metrics",
+     "path": "data.drawdown.max_drawdown_pct"
+    },
+    "target_mean": {
+     "value": 168.17241,
+     "tool": "ticker_price_target",
+     "path": "data[0].targetConsensus"
+    },
+    "analyst_count": {
+     "value": 29,
+     "tool": "ticker_price_target",
+     "path": "data[0].numberOfAnalystOpinions"
+    },
+    "institutions_pct": {
+     "value": 97.773004,
+     "tool": "ticker_holders",
+     "path": "data.aggregate.institutional_ownership_pct"
+    },
+    "insiders_pct": {
+     "value": null,
+     "tool": "ticker_profile",
+     "path": null
+    }
+   },
+   "full_bytes": {
+    "ticker_risk_metrics": 25344
+   },
+   "alternatives": {
+    "price": [
+     {
+      "value": 158.32,
+      "tool": "ticker_profile"
+     }
+    ],
+    "market_cap": [
+     {
+      "value": 82086422344,
+      "tool": "ticker_profile"
+     }
+    ],
+    "beta": [
+     {
+      "value": 0.269,
+      "tool": "ticker_ratios"
+     },
+     {
+      "value": 0.269,
+      "tool": "ticker_profile"
+     }
+    ]
+   }
+  },
+  "NVO": {
+   "concepts": {
+    "name": {
+     "value": "Novo Nordisk A/S",
+     "tool": "ticker_profile",
+     "path": "data[0].companyName"
+    },
+    "sector": {
+     "value": "Healthcare",
+     "tool": "ticker_profile",
+     "path": "data[0].sector"
+    },
+    "country": {
+     "value": "DK",
+     "tool": "ticker_profile",
+     "path": "data[0].country"
+    },
+    "currency": {
+     "value": "USD",
+     "tool": "ticker_profile",
+     "path": "data[0].currency"
+    },
+    "exchange": {
+     "value": "NYSE",
+     "tool": "ticker_profile",
+     "path": "data[0].exchange"
+    },
+    "price": {
+     "value": 41.6,
+     "tool": "ticker_quote",
+     "path": "data[0].price"
+    },
+    "market_cap": {
+     "value": 183387570176,
+     "tool": "ticker_quote",
+     "path": "data[0].marketCap"
+    },
+    "high_52w": {
+     "value": 64.16,
+     "tool": "ticker_quote",
+     "path": "data[0].yearHigh"
+    },
+    "low_52w": {
+     "value": 35.12,
+     "tool": "ticker_quote",
+     "path": "data[0].yearLow"
+    },
+    "pe_trailing": {
+     "value": null,
+     "tool": "ticker_ratios",
+     "path": "data.trailingPE"
+    },
+    "pe_forward": {
+     "value": null,
+     "tool": "ticker_ratios",
+     "path": "data.forwardPE"
+    },
+    "pb": {
+     "value": null,
+     "tool": "ticker_ratios",
+     "path": "data.priceToBook"
+    },
+    "ev_ebitda": {
+     "value": null,
+     "tool": "ticker_ratios",
+     "path": "data.enterpriseToEbitda"
+    },
+    "dividend_yield": {
+     "value": null,
+     "tool": "ticker_ratios",
+     "path": "data.dividendYield"
+    },
+    "roic": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].roic.value"
+    },
+    "interest_coverage": {
+     "value": 30.344188257665795,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.interest_coverage.value"
+    },
+    "net_debt_to_ebitda": {
+     "value": 0.6497639189455047,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.net_debt_to_ebitda.value"
+    },
+    "piotroski": {
+     "value": 4,
+     "tool": "ticker_quality",
+     "path": "data.years[0].piotroski.score",
+     "criteria_evaluated": 8
+    },
+    "altman_z": {
+     "value": 2.814820330375948,
+     "tool": "ticker_quality",
+     "path": "data.years[0].altman.z_double_prime.value"
+    },
+    "volatility_1y": {
+     "value": 34.296483724839895,
+     "tool": "ticker_volatility",
+     "path": "data.garch.volatility.annualized_pct",
+     "nature": "garch_h1_annualisee"
+    },
+    "beta": {
+     "value": 0.673502415029629,
+     "tool": "ticker_risk_metrics",
+     "path": "data.regression.daily.beta.value",
+     "benchmark": "^GSPC"
+    },
+    "max_drawdown": {
+     "value": -74.69741454541004,
+     "tool": "ticker_risk_metrics",
+     "path": "data.drawdown.max_drawdown_pct"
+    },
+    "target_mean": {
+     "value": 45.806213,
+     "tool": "ticker_price_target",
+     "path": "data[0].targetConsensus"
+    },
+    "analyst_count": {
+     "value": 12,
+     "tool": "ticker_price_target",
+     "path": "data[0].numberOfAnalystOpinions"
+    },
+    "institutions_pct": {
+     "value": 10.027,
+     "tool": "ticker_holders",
+     "path": "data.aggregate.institutional_ownership_pct"
+    },
+    "insiders_pct": {
+     "value": null,
+     "tool": "ticker_profile",
+     "path": null
+    }
+   },
+   "full_bytes": {
+    "ticker_risk_metrics": 25251
+   },
+   "alternatives": {
+    "price": [
+     {
+      "value": 41.7491,
+      "tool": "ticker_profile"
+     }
+    ],
+    "market_cap": [
+     {
+      "value": 184044873311,
+      "tool": "ticker_profile"
+     }
+    ],
+    "beta": [
+     {
+      "value": 0.368,
+      "tool": "ticker_ratios"
+     },
+     {
+      "value": 0.349,
+      "tool": "ticker_profile"
+     }
+    ]
+   }
+  },
+  "CRWD": {
+   "concepts": {
+    "name": {
+     "value": "CrowdStrike Holdings, Inc.",
+     "tool": "ticker_profile",
+     "path": "data[0].companyName"
+    },
+    "sector": {
+     "value": "Technology",
+     "tool": "ticker_profile",
+     "path": "data[0].sector"
+    },
+    "country": {
+     "value": "US",
+     "tool": "ticker_profile",
+     "path": "data[0].country"
+    },
+    "currency": {
+     "value": "USD",
+     "tool": "ticker_profile",
+     "path": "data[0].currency"
+    },
+    "exchange": {
+     "value": "NASDAQ",
+     "tool": "ticker_profile",
+     "path": "data[0].exchange"
+    },
+    "price": {
+     "value": 223.21,
+     "tool": "ticker_quote",
+     "path": "data[0].price"
+    },
+    "market_cap": {
+     "value": 228552507392,
+     "tool": "ticker_quote",
+     "path": "data[0].marketCap"
+    },
+    "high_52w": {
+     "value": 286.99,
+     "tool": "ticker_quote",
+     "path": "data[0].yearHigh"
+    },
+    "low_52w": {
+     "value": 85.68,
+     "tool": "ticker_quote",
+     "path": "data[0].yearLow"
+    },
+    "pe_trailing": {
+     "value": 4464.2,
+     "tool": "ticker_ratios",
+     "path": "data.trailingPE"
+    },
+    "pe_forward": {
+     "value": 138.59671,
+     "tool": "ticker_ratios",
+     "path": "data.forwardPE"
+    },
+    "pb": {
+     "value": 44.794304,
+     "tool": "ticker_ratios",
+     "path": "data.priceToBook"
+    },
+    "ev_ebitda": {
+     "value": 2099.893,
+     "tool": "ticker_ratios",
+     "path": "data.enterpriseToEbitda"
+    },
+    "dividend_yield": {
+     "value": 0,
+     "tool": "ticker_ratios",
+     "path": "data.dividendYield"
+    },
+    "roic": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].roic.value"
+    },
+    "interest_coverage": {
+     "value": -10.466864137611077,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.interest_coverage.value"
+    },
+    "net_debt_to_ebitda": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.net_debt_to_ebitda.value"
+    },
+    "piotroski": {
+     "value": 4,
+     "tool": "ticker_quality",
+     "path": "data.years[0].piotroski.score",
+     "criteria_evaluated": 8
+    },
+    "altman_z": {
+     "value": 2.062078118864937,
+     "tool": "ticker_quality",
+     "path": "data.years[0].altman.z_double_prime.value"
+    },
+    "volatility_1y": {
+     "value": 54.14729701887907,
+     "tool": "ticker_volatility",
+     "path": "data.garch.volatility.annualized_pct",
+     "nature": "garch_h1_annualisee"
+    },
+    "beta": {
+     "value": 1.6544836153153974,
+     "tool": "ticker_risk_metrics",
+     "path": "data.regression.daily.beta.value",
+     "benchmark": "^GSPC"
+    },
+    "max_drawdown": {
+     "value": -67.69220151886317,
+     "tool": "ticker_risk_metrics",
+     "path": "data.drawdown.max_drawdown_pct"
+    },
+    "target_mean": {
+     "value": 250.6834,
+     "tool": "ticker_price_target",
+     "path": "data[0].targetConsensus"
+    },
+    "analyst_count": {
+     "value": 50,
+     "tool": "ticker_price_target",
+     "path": "data[0].numberOfAnalystOpinions"
+    },
+    "institutions_pct": {
+     "value": 79.411006,
+     "tool": "ticker_holders",
+     "path": "data.aggregate.institutional_ownership_pct"
+    },
+    "insiders_pct": {
+     "value": null,
+     "tool": "ticker_profile",
+     "path": null
+    }
+   },
+   "full_bytes": {
+    "ticker_risk_metrics": 20775
+   },
+   "alternatives": {
+    "price": [
+     {
+      "value": 223.21,
+      "tool": "ticker_profile"
+     }
+    ],
+    "market_cap": [
+     {
+      "value": 228552496083,
+      "tool": "ticker_profile"
+     }
+    ],
+    "beta": [
+     {
+      "value": 1.15,
+      "tool": "ticker_ratios"
+     },
+     {
+      "value": 1.15,
+      "tool": "ticker_profile"
+     }
+    ]
+   }
+  },
+  "TTAN": {
+   "concepts": {
+    "name": {
+     "value": "ServiceTitan, Inc.",
+     "tool": "ticker_profile",
+     "path": "data[0].companyName"
+    },
+    "sector": {
+     "value": "Technology",
+     "tool": "ticker_profile",
+     "path": "data[0].sector"
+    },
+    "country": {
+     "value": "US",
+     "tool": "ticker_profile",
+     "path": "data[0].country"
+    },
+    "currency": {
+     "value": "USD",
+     "tool": "ticker_profile",
+     "path": "data[0].currency"
+    },
+    "exchange": {
+     "value": "NASDAQ",
+     "tool": "ticker_profile",
+     "path": "data[0].exchange"
+    },
+    "price": {
+     "value": 82.63,
+     "tool": "ticker_quote",
+     "path": "data[0].price"
+    },
+    "market_cap": {
+     "value": 7971142656,
+     "tool": "ticker_quote",
+     "path": "data[0].marketCap"
+    },
+    "high_52w": {
+     "value": 111.36,
+     "tool": "ticker_quote",
+     "path": "data[0].yearHigh"
+    },
+    "low_52w": {
+     "value": 53,
+     "tool": "ticker_quote",
+     "path": "data[0].yearLow"
+    },
+    "pe_trailing": {
+     "value": null,
+     "tool": "ticker_ratios",
+     "path": "data.trailingPE"
+    },
+    "pe_forward": {
+     "value": 50.265224,
+     "tool": "ticker_ratios",
+     "path": "data.forwardPE"
+    },
+    "pb": {
+     "value": 4.9639554,
+     "tool": "ticker_ratios",
+     "path": "data.priceToBook"
+    },
+    "ev_ebitda": {
+     "value": -101.74,
+     "tool": "ticker_ratios",
+     "path": "data.enterpriseToEbitda"
+    },
+    "dividend_yield": {
+     "value": 0,
+     "tool": "ticker_ratios",
+     "path": "data.dividendYield"
+    },
+    "roic": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].roic.value"
+    },
+    "interest_coverage": {
+     "value": -23.41289608412896,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.interest_coverage.value"
+    },
+    "net_debt_to_ebitda": {
+     "value": null,
+     "tool": "ticker_quality",
+     "path": "data.years[0].solvency.net_debt_to_ebitda.value"
+    },
+    "piotroski": {
+     "value": 6,
+     "tool": "ticker_quality",
+     "path": "data.years[0].piotroski.score",
+     "criteria_evaluated": 8
+    },
+    "altman_z": {
+     "value": 5.853666296016792,
+     "tool": "ticker_quality",
+     "path": "data.years[0].altman.z_double_prime.value"
+    },
+    "volatility_1y": {
+     "value": null,
+     "tool": "ticker_volatility",
+     "path": "data.garch.volatility.annualized_pct",
+     "nature": "garch_h1_annualisee"
+    },
+    "beta": {
+     "value": 0.8126709908772458,
+     "tool": "ticker_risk_metrics",
+     "path": "data.regression.daily.beta.value",
+     "benchmark": "^GSPC"
+    },
+    "max_drawdown": {
+     "value": -58.06601063031764,
+     "tool": "ticker_risk_metrics",
+     "path": "data.drawdown.max_drawdown_pct"
+    },
+    "target_mean": {
+     "value": 96.8125,
+     "tool": "ticker_price_target",
+     "path": "data[0].targetConsensus"
+    },
+    "analyst_count": {
+     "value": 16,
+     "tool": "ticker_price_target",
+     "path": "data[0].numberOfAnalystOpinions"
+    },
+    "institutions_pct": {
+     "value": 106.598,
+     "tool": "ticker_holders",
+     "path": "data.aggregate.institutional_ownership_pct"
+    },
+    "insiders_pct": {
+     "value": null,
+     "tool": "ticker_profile",
+     "path": null
+    }
+   },
+   "full_bytes": {
+    "ticker_risk_metrics": 10729
+   },
+   "alternatives": {
+    "price": [
+     {
+      "value": 85.41,
+      "tool": "ticker_profile"
+     }
+    ],
+    "market_cap": [
+     {
+      "value": 8239323254,
+      "tool": "ticker_profile"
+     }
+    ],
+    "beta": [
+     {
+      "value": null,
+      "tool": "ticker_ratios"
+     },
+     {
+      "value": 0.0245333,
+      "tool": "ticker_profile"
+     }
+    ]
+   }
+  }
+ }
+}

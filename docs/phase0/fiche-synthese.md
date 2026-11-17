@@ -83,8 +83,88 @@ rien en « bon » ou « mauvais », et ne dit rien d'un achat.
 
 ## 5. Résultats
 
-*(rempli après la lecture)*
+Lu le **2026-11-17 entre 05:15 et 05:20 UTC** par le MCP de production, après
+le commit du protocole (`954b724`). Valeurs figées dans
+`docs/phase0/fiche-synthese-gel.json` : `ticker_risk_metrics` relu dans la
+réponse enregistrée par le client, les sept autres outils recopiés des
+réponses arrivées en ligne (`mesures/gel_r31.py`, brouillon hors dépôt). Le
+script rend `docs/phase0/fiche-synthese.json`.
+
+### 5.1 Où vit chaque concept
+
+| Rubrique | Outil | Champs |
+|---|---|---|
+| identité | `ticker_profile` | `companyName` / `longName`, `sector`, `country`, `currency`, `exchange` / `fullExchangeName` — **la forme dépend de la source** (FMP sur 5 titres, `.info` sur AIXA.DE) |
+| cours | `ticker_quote` | `price`, `marketCap`, `yearHigh`, `yearLow` |
+| valorisation | `ticker_ratios` | `trailingPE`, `forwardPE`, `priceToBook`, `enterpriseToEbitda`, `dividendYield` |
+| qualité | `ticker_quality(years=1)` | `roic`, `solvency.interest_coverage`, `solvency.net_debt_to_ebitda`, `piotroski.score` (avec `criteria_evaluated`), `altman.z_double_prime` (le Z d'origine n'est servi sur aucun des six) |
+| risque | `ticker_volatility`, `ticker_risk_metrics` | `garch.volatility.annualized_pct` ; bêta `regression.daily` ou `weekly` (hebdomadaire quand `close_time_mismatch`, règle de l'outil) ; `drawdown.max_drawdown_pct` |
+| consensus et actionnaires | `ticker_price_target`, `ticker_holders`, `ticker_profile` | `targetConsensus`, `numberOfAnalystOpinions` ; `aggregate.institutional_ownership_pct` ; `heldPercentInsiders` (chemin `.info` seulement) |
+
+### 5.2 C1 — couverture : **passe**, six rubriques sur six
+
+| Rubrique | Servie sur | Concepts nuls |
+|---|---|---|
+| identité | 6/6 | aucun |
+| cours | 6/6 | aucun |
+| valorisation | **5/6** | NVO : les cinq, retenus par `currency_check` (cotation USD, comptes DKK — dette D13, voulu) ; TTAN : P/E historique absent (pertes) |
+| qualité | 6/6 | ROIC nul sur 4 titres (`current_debt_not_reported`, `current_debt_components_without_total`, `tax_rate_undefined…`) ; EOG : Z′′ nul (`liabilities[2025]` manquant) ; RIO : couverture des intérêts nulle |
+| risque | 6/6 | TTAN : volatilité GARCH en 404 (482 séances pour 1 000) |
+| consensus et actionnaires | 6/6 | **part des initiés nulle sur 5 titres sur 6** : seul le chemin `.info` (AIXA.DE, 1,6 %) la porte, le profil FMP ne la sert pas |
+
+Trois concepts ne sont nuls nulle part par hasard : ils ont chacun une raison
+servie par leur outil, que la fiche devra relayer, jamais remplacer.
+
+### 5.3 C2 — poids : **passe**
+
+La sélection pèse **2 424 à 2 470 octets** par titre, outil et chemin de
+chaque concept compris (plafond du protocole : 10 240). La seule réponse
+entière relevée au format servi, `ticker_risk_metrics`, pèse à elle seule
+**10 729 à 25 708 octets** — dix fois la fiche — pour trois concepts sur
+26. `ticker_quality(years=1)` est arrivée en ligne : taille non relevée
+(`definitions` et `input_tags` y sont servis entiers quel que soit `years`).
+
+### 5.4 C3 — une seule source par concept : **trois règles à poser**
+
+- **Cours et capitalisation** : le profil FMP sert un cours d'une autre
+  séance que `ticker_quote` — **EOG +1,83 %** (158,32 contre 155,47), **TTAN
+  +3,36 %** (85,41 contre 82,63) ; RIO 0,84 %. Règle : cours et
+  capitalisation se lisent sur `ticker_quote` seul, avec son `priced_at`.
+- **Bêta** : trois bêtas servis ne mesurent pas la même chose. Celui de
+  `ticker_risk_metrics` est régressé sur un indice NOMMÉ (^FTSE pour RIO en
+  hebdomadaire, ^GDAXI, ^GSPC) ; celui de `ticker_ratios` et du profil est
+  celui de Yahoo ou de FMP, indice et fenêtre non dits. Écarts de **30 à
+  49 %** sur cinq titres, **97 %** sur TTAN (FMP 0,025 contre 0,813). Règle :
+  seul le bêta de `ticker_risk_metrics`, avec son indice et sa fréquence.
+- **Volatilité** : le seul chiffre servi est une volatilité **GARCH à un
+  jour, annualisée** — pas une volatilité réalisée sur un an. La fiche la
+  sert sous ce nom (`nature`), jamais sous « volatilité 1 an ».
+
+### 5.5 C4 — nombre d'outils : **8**, au seuil
+
+`ticker_profile`, `ticker_quote`, `ticker_ratios`, `ticker_quality`,
+`ticker_volatility`, `ticker_risk_metrics`, `ticker_price_target`,
+`ticker_holders`. Pas au-dessus de 8 : le coût à froid n'est pas une
+condition préalable, mais R31-1 le relève (les huit lectures sont
+indépendantes et peuvent partir en parallèle).
+
+### 5.6 Trouvé au passage
+
+- **TTAN : 106,6 % d'institutions** (`institutional_ownership_pct`, Yahoo) —
+  au-dessus de 100 %, comme le flottant de RIO à 114 % au lot R9. Servi tel
+  quel, jamais borné ; la fiche le relaie avec sa source.
+- `ticker_quality(years=1)` sert `definitions` et `input_tags` entiers : un
+  exercice coûte presque autant qu'un historique court en en-tête.
 
 ## 6. Décision
 
-*(rempli après la lecture)*
+**A**, appliquée telle qu'écrite au §4 : C1 et C2 passent.
+
+- **R31-1 (back)** : `GET /api/v1/ticker/{symbol}/tear-sheet` et l'outil MCP
+  `ticker_tear_sheet`, qui **appellent dans le processus** les huit fonctions
+  de service déjà servies, sans aucun recalcul, et rendent par concept
+  `value`, `tool`, `path`, plus la raison servie quand la valeur est nulle.
+  Les trois règles du §5.4 s'y appliquent. Un outil indisponible ne fait
+  tomber que ses concepts, nommés. Coût à froid relevé avant le merge.
+- **R31-2 (front)** : la fiche dans la Vue d'ensemble, sans note globale ni
+  couleur de jugement.

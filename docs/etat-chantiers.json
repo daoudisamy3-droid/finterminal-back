@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 14:45 UTC",
-      "reveil_precedent": "2026-11-17 14:45 UTC (pilote local, Opus) — R41-1 : volumes échangés hors bourse, route et outil MCP (#352)",
-      "reveil_prochain": "prochain réveil : R41-2 (l'affichage dans Smart Money, front) dès la fusion de #352 ; R35-0, R36-2, R38-2, R39-2 et R40 dès que Daoudi donne l'adresse à déclarer (#339)",
+      "mis_a_jour": "2026-11-17 15:25 UTC",
+      "reveil_precedent": "2026-11-17 15:25 UTC (pilote local, Sonnet) — R41-2 : volumes hors bourse dans Smart Money, clos en back après front#100",
+      "reveil_prochain": "prochain réveil : R42 (première ligne PRÊT) ; R35-0, R36-2, R38-2, R39-2 et R40 dès que Daoudi donne l'adresse à déclarer (#339)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 123 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 124 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 196 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -190,7 +190,7 @@
     { "ref": "R40", "type": "lot", "titre": "Défauts de livraison (fails-to-deliver)", "etat": "BLOQUÉ", "pr": "—", "note": "Même cause que #339 : www.sec.gov rend 403 au poste sans contact déclaré, sur la page et sur le fichier des défauts de livraison (mesuré le 2026-11-17 à 14:20 UTC). Débloquer : l'adresse de #339, puis Phase 0 sur les fichiers bimensuels." },
     { "ref": "R41-0", "type": "lot", "titre": "Volumes échangés hors bourse — Phase 0", "etat": "LIVRÉ", "pr": "#351", "note": "FINRA weeklySummary sans clé, 14 cotations US. C1, C3 (350/350), C4 (322/322), C5 (17 j Tier 1, 31 j Tier 2) passent ; C2 tombe tel qu'écrit (7/14, les sept Tier 2), 14/14 rapporté au palier, écart écrit ; C7 tombe : 18 semaines par défaut. FINRA n'ajuste pas les fractionnements (CRWD). ~40 % du volume hors des bourses." },
     { "ref": "R41-1", "type": "lot", "titre": "Volumes échangés hors bourse — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#352", "note": "GET /ticker/{symbol}/off-exchange et ticker_off_exchange_volume (104 outils) : totaux ATS et hors ATS publiés par semaine, publication, mise à jour, palier et délai ; part du consolidé yfinance null nommé avant un fractionnement (CRWD jusqu'au 29/06) ; 204 = no_rows ; cache 24 h ; 18 semaines par défaut ; détail par participant de la dernière semaine sous detail=true. Rejoué réel : EOG 24,94 % / 16,79 %, 7 998 à 12 708 o servis. Payload MCP à vérifier après déploiement." },
-    { "ref": "R41-2", "type": "lot", "titre": "Volumes échangés hors bourse — l'affichage dans Smart Money", "etat": "PRÊT", "pr": "—", "note": "Dès la fusion de #352. Front, pilote local : fixture par la vraie route (FINRA et Yahoo répondent au poste) ; dernière semaine lue avec son palier, jamais comme une panne." },
+    { "ref": "R41-2", "type": "lot", "titre": "Volumes échangés hors bourse — l'affichage dans Smart Money", "etat": "LIVRÉ", "pr": "front#100", "note": "Rangée pleine largeur sous les positions courtes ; palier et délai dits avant le tableau, totaux et parts servis sans calcul, part absente nommée, trois états à part (hors US, FINRA muet, aucune ligne). Fixture sortie de la vraie route, EOG identique à la production. check:off-exchange 68 vérifications, smoke 21/21. Le lot R41 se clôt." },
     { "ref": "R42", "type": "lot", "titre": "Politique de trading des initiés, attributions proches d’une info privilégiée, TSR des pairs, courses aux procurations", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Gouvernance. Source : edgartools DEF 14A." },
     { "ref": "R43", "type": "lot", "titre": "Résultats de vote en assemblée (8-K 5.07)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Gouvernance. Source : SEC." },
     { "ref": "R44", "type": "lot", "titre": "Estimations forward pluriannuelles (fourchette, nombre d’analystes)", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Analystes. Source : Seeking Alpha." },

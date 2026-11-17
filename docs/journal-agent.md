@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 02:40 UTC — pilote local (Sonnet) : R27-0, la sonde de la recherche FRED
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:32 ; `#313` et `#316` sans réponse ; `#320` (clôture D17) ouverte, CI en cours — branche tirée d'elle pour ne pas contredire les fichiers d'état.
+- **Choix** : dernière livrée = D17 (back), aucune ligne `F…` `PRÊT` → première ligne back `PRÊT`, R27.
+- **Mesuré** : `series/search` sans clé rend 400 (`api_key` absente) ; la page HTML de recherche répond, mais c'est une autre source qui ne dirait rien de l'API. Aucun outil MCP ne sert la recherche.
+- **Livré** : protocole poussé avant le script (`3907870`), sonde `scripts/measure_recherche_fred.py` (27 appels, sort en 3 sans clé ou sans 200, la clé n'entre jamais dans le gel), 15 tests hors réseau. R27 découpée : R27-0 `BLOQUÉ` (clé), R27-1 après.
+- **Bloqué** : lecture à lancer là où `.env` porte `FRED_API_KEY` : `.venv/Scripts/python -m scripts.measure_recherche_fred --fetch`, puis committer les deux JSON.
+- **Suivant** : R28 (flux CNBC) si la file reste telle quelle.
+
 ## 2026-11-17 02:45 UTC — pilote local (Sonnet) : D16 vérifiée au MCP, D17 close sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:30 ; `#313` et `#316` sans réponse ; aucune PR ouverte.

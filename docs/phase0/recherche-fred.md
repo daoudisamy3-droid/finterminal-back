@@ -25,7 +25,7 @@ résultats.
   recherche qui trouve ce qu'on ne peut pas lire ensuite ne vaut que si la
   réponse le dit (voir R27-1).
 - **Pourquoi pas mesuré ici** : `series/search` exige `api_key`. Mesuré le
-  2026-11-17 à 02:45 UTC depuis le poste, sans clé : HTTP **400**,
+  2026-11-17 vers 02:34 UTC depuis le poste, sans clé : HTTP **400**,
   `Variable api_key is not set`. Le pilote local n'a pas `FRED_API_KEY`
   (`docs/doctrine-agent.md`), le cloud non plus, et **aucun outil MCP ne sert
   la recherche**. L'export public `fredgraph.csv` ne sert que des

@@ -53,6 +53,7 @@ from app.services import (
     dcf,
     eur_equivalent,
     filing_alerts,
+    listing_metadata,
     normalize,
     peer_selection,
     quality,
@@ -312,6 +313,10 @@ async def get_profile(
     sources dans un objet ferait lire l'une pour l'autre. Il est `null` avec
     `sec_entity_unavailable_reason` hors couverture ou SEC muette — le profil,
     lui, reste servi. Décision : `docs/phase0/profil-sec.md` §5.
+
+    `listing` (place, fuseau, première séance) est servi À CÔTÉ lui aussi, lu
+    dans `.info` : FMP n'en sert que `ipoDate`, qui n'est pas une première
+    séance. `docs/phase0/metadonnees-cotation.md` § R33-1.
     """
     fmp, edgar, yfsvc = services
     payload = await _route(
@@ -324,6 +329,9 @@ async def get_profile(
     block, reason = await sec_entity.read_sec_entity(symbol.upper(), edgar)
     payload["sec_entity"] = block
     payload["sec_entity_unavailable_reason"] = reason
+    listing, listing_reason = await listing_metadata.read_listing(symbol.upper(), payload, yfsvc)
+    payload["listing"] = listing
+    payload["listing_unavailable_reason"] = listing_reason
     return payload
 
 

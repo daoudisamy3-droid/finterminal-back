@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-17 09:45 UTC — pilote local (Opus) : R33-1, fuseau et première séance des titres US
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:06 ; aucun ticket `arbitrage` ouvert, aucune PR ouverte (back ou front).
+- **Choix** : dernière livrée = R33-0 (back), aucune ligne `F…` `PRÊT` → R33-1, première ligne back `PRÊT`.
+- **Mesuré** (protocole poussé avant la lecture, `542bd4d` ; Yahoo lu depuis le poste, 13 titres) : `.info` porte fuseau et première séance sur 10 titres US sur 10 ; première séance = première bougie servie sur 13 sur 13 ; BHP.AX recule d'un jour si on la lit en UTC.
+- **Livré** (`#337`, PR ouverte, à fusionner par le pilote) : bloc `listing` à côté de `data` dans `/profile`, date dans le fuseau de la place, aucun outil ajouté.
+- **Suivant** : vérifier `ticker_profile("EOG")` après déploiement ; R33-2 (front) ajoutée en `PRÊT`.
+
 ## 2026-11-17 09:10 UTC — pilote local (Sonnet) : R33-0, ce que la fiche sert déjà
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:53 (la branche existait vide : reposé avec son parent) ; aucun ticket `arbitrage`, aucune PR ouverte.

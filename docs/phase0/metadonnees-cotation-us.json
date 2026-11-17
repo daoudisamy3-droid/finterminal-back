@@ -1,0 +1,142 @@
+{
+ "read_at": "2026-11-17T09:08:37+00:00",
+ "rows": {
+  "RIO": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "1990-06-28",
+   "first_trade_utc": "1990-06-28",
+   "first_trade_meta_local": "1990-06-28",
+   "first_bar": "1990-06-28"
+  },
+  "EOG": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "1989-10-04",
+   "first_trade_utc": "1989-10-04",
+   "first_trade_meta_local": "1989-10-04",
+   "first_bar": "1989-10-04"
+  },
+  "NVO": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "1981-04-30",
+   "first_trade_utc": "1981-04-30",
+   "first_trade_meta_local": "1981-04-30",
+   "first_bar": "1981-04-30"
+  },
+  "CRWD": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "2019-06-12",
+   "first_trade_utc": "2019-06-12",
+   "first_trade_meta_local": "2019-06-12",
+   "first_bar": "2019-06-12"
+  },
+  "VOXR": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "2020-08-04",
+   "first_trade_utc": "2020-08-04",
+   "first_trade_meta_local": "2020-08-04",
+   "first_bar": "2020-08-04"
+  },
+  "TMDX": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "2019-05-02",
+   "first_trade_utc": "2019-05-02",
+   "first_trade_meta_local": "2019-05-02",
+   "first_bar": "2019-05-02"
+  },
+  "ARDX": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "2014-06-19",
+   "first_trade_utc": "2014-06-19",
+   "first_trade_meta_local": "2014-06-19",
+   "first_bar": "2014-06-19"
+  },
+  "RS": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "1994-09-16",
+   "first_trade_utc": "1994-09-16",
+   "first_trade_meta_local": "1994-09-16",
+   "first_bar": "1994-09-16"
+  },
+  "AAPL": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "1980-12-12",
+   "first_trade_utc": "1980-12-12",
+   "first_trade_meta_local": "1980-12-12",
+   "first_bar": "1980-12-12"
+  },
+  "BRK-B": {
+   "us": true,
+   "error": null,
+   "timezone": "America/New_York",
+   "timezone_meta": "America/New_York",
+   "first_trade_local": "1996-05-09",
+   "first_trade_utc": "1996-05-09",
+   "first_trade_meta_local": "1996-05-09",
+   "first_bar": "1996-05-09"
+  },
+  "AIXA.DE": {
+   "us": false,
+   "error": null,
+   "timezone": "Europe/Berlin",
+   "timezone_meta": "Europe/Berlin",
+   "first_trade_local": "1997-11-11",
+   "first_trade_utc": "1997-11-11",
+   "first_trade_meta_local": "1997-11-11",
+   "first_bar": "1997-11-11"
+  },
+  "6525.T": {
+   "us": false,
+   "error": null,
+   "timezone": "Asia/Tokyo",
+   "timezone_meta": "Asia/Tokyo",
+   "first_trade_local": "2023-10-25",
+   "first_trade_utc": "2023-10-25",
+   "first_trade_meta_local": "2023-10-25",
+   "first_bar": "2023-10-25"
+  },
+  "BHP.AX": {
+   "us": false,
+   "error": null,
+   "timezone": "Australia/Sydney",
+   "timezone_meta": "Australia/Sydney",
+   "first_trade_local": "1988-01-29",
+   "first_trade_utc": "1988-01-28",
+   "first_trade_meta_local": "1988-01-29",
+   "first_bar": "1988-01-29"
+  }
+ },
+ "C1_us_both_fields": "10/10",
+ "C2_local_equals_first_bar": "13/13",
+ "C2_mismatches": {},
+ "C3_utc_differs_from_local": [
+  "BHP.AX"
+ ],
+ "info_equals_history_metadata": "13/13"
+}

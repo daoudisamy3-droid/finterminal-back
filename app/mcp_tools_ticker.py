@@ -104,6 +104,14 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         `sec_entity_unavailable_reason` hors couverture SEC
         (`out_of_coverage`) ou SEC muette — le profil reste servi.
 
+        `listing`, à côté aussi et quelle que soit la source : `exchange`,
+        `exchange_timezone` (IANA) et `first_trade_date`, première séance
+        datée dans le fuseau de la place, lus dans `.info`. Ce n'est PAS
+        `ipoDate` de FMP (une introduction n'est pas une cotation). Sans
+        fuseau servi, pas de date, et sa raison dans
+        `first_trade_date_unavailable_reason` ; bloc `null` avec
+        `listing_unavailable_reason` si Yahoo est muet.
+
         Rend un 404 franc sur un symbole inexistant — c'est, avec
         `ticker_peers`, le moyen de vérifier qu'un ticker existe.
         """

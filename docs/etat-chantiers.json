@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-17 08:50 UTC",
-      "reveil_precedent": "2026-11-17 08:50 UTC (pilote local) — R32-2 noté livré (front#96) : les indicateurs du graphique ne changent plus avec la fenêtre ; #313 et #316 notés tranchés dans la file",
-      "reveil_prochain": "prochain réveil : R33, première cotation, place et fuseau (première ligne back PRÊT)",
+      "mis_a_jour": "2026-11-17 09:45 UTC",
+      "reveil_precedent": "2026-11-17 09:45 UTC (pilote local) — R33-1 : fuseau et première séance servis pour les titres US (#337, 10 sur 10)",
+      "reveil_prochain": "prochain réveil : R33-2 (front), place, fuseau et première séance dans Prix & Graphique",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 110 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 183 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 111 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 184 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -169,7 +169,8 @@
     { "ref": "R32-1", "type": "lot", "titre": "Indicateurs techniques — la route et l’outil MCP", "etat": "LIVRÉ", "pr": "#334", "note": "ticker_technicals et GET /technicals (100 outils) : SMA 50/200, Bollinger, RSI, MACD, ATR sur la série entière, jamais sur une fenêtre ; les 54 valeurs de la Phase 0 rejouées. null nommé (insufficient_history), close_basis servi, séries sous paramètre. Payload vérifié le 2026-11-17 à 08:45 UTC : RIO source yfinance, 9 163 séances, neuf valeurs non nulles (RSI 33,15)." },
     { "ref": "R32-2", "type": "lot", "titre": "Indicateurs techniques — le front lit la route", "etat": "LIVRÉ", "pr": "front#96", "note": "Fusionnée le 2026-11-17 à 08:37 UTC, le lot R32 se clôt. Prix & Graphique et Stats techniques lisent /technicals (une requête, 504 séances) au lieu de calculer sur la fenêtre : RSI de CRWD 40,46 sur toutes les fenêtres (47,46 sur 1M avant). Lignes vs MA retirées (deux bases), Bollinger sans médiane. Fixture sortie de la vraie route ; check:technicals 58 vérifications, smoke 21/21." },
     { "ref": "R33-0", "type": "lot", "titre": "Métadonnées de cotation — Phase 0 : ce que la fiche sert déjà", "etat": "LIVRÉ", "pr": "#336", "note": "Hors US 2 titres sur 2 portent place, fuseau et première séance ; US 0 sur 3 (fmp : place et ipoDate seulement)." },
-    { "ref": "R33-1", "type": "lot", "titre": "Métadonnées de cotation — fuseau et première séance des titres US", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Prix & Graphique. null nommé si muet, jamais un fuseau déduit du suffixe." },
+    { "ref": "R33-1", "type": "lot", "titre": "Métadonnées de cotation — fuseau et première séance des titres US", "etat": "LIVRÉ", "pr": "#337", "note": "Bloc listing à côté de data dans /profile : fuseau et première séance lus dans .info. 10 titres US sur 10 servis, première séance = première bougie sur 13 sur 13, date dans le fuseau de la place (BHP.AX : le 29 à Sydney, le 28 en UTC). Payload MCP à vérifier après déploiement." },
+    { "ref": "R33-2", "type": "lot", "titre": "Métadonnées de cotation — place, fuseau et première séance dans Prix & Graphique", "etat": "PRÊT", "pr": "—", "note": "Front : lire listing de /profile, fixture produite par la vraie route." },
     { "ref": "R34", "type": "lot", "titre": "États comparables sur plusieurs périodes (XBRLS)", "etat": "BLOQUÉ", "pr": "—", "note": "Fiche ticker › Fondamentaux. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
     { "ref": "R35", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Fondamentaux. Source : SEC Financial Statement and Notes · by_dimension." },
     { "ref": "R36", "type": "lot", "titre": "DDM (Gordon, 2 étapes) et residual income", "etat": "PRÊT", "pr": "—", "note": "P3 · Fiche ticker › Valorisation › Valeur intrinsèque. Source : méthode AnalystPrep." },
@@ -224,6 +225,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-17 09:45 UTC", "etape": "Pilote local (Opus) : R33-1, fuseau et première séance des titres US", "resultat": "Mesuré au poste sur 13 titres (protocole poussé avant) : .info sert fuseau et première séance sur 10 titres US sur 10, la première séance égale la première bougie sur 13 sur 13. Bloc listing ajouté au profil, date convertie dans le fuseau de la place (BHP.AX glisse d'un jour en UTC). #337 ouverte.", "suite": "R33-2 (front) ; vérifier ticker_profile(\"EOG\") après déploiement." },
     { "date": "2026-11-17 08:50 UTC", "etape": "Pilote local (Opus) : R32-2 noté livré", "resultat": "front#96 fusionnée à 08:37 UTC, quatre minutes avant ce réveil : le graphique et les Stats techniques lisent les indicateurs servis, le RSI de CRWD vaut 40,46 quelle que soit la fenêtre. Payload de ticker_technicals vérifié en production (RIO, neuf valeurs). Arbitrages #313 et #316, fermés en option A à 07:53, reportés dans R25 et R26-1. Le lot R32 se clôt.", "suite": "R33 : première cotation, place et fuseau." },
     { "date": "2026-11-17 08:10 UTC", "etape": "Pilote local (Sonnet) : R32-1, la route et l’outil ticker_technicals", "resultat": "Indicateurs calculés sur la série 1day entière aux définitions ChartSchool, 54 valeurs de la Phase 0 rejouées à 1,5·10⁻⁴ près, 100 outils MCP. PR #334.", "suite": "R32-2 : le front lit la route, après le déploiement de #334." },
     { "date": "2026-11-17 07:10 UTC", "etape": "Pilote local (Opus) : R32-0, Phase 0 des indicateurs techniques", "resultat": "Protocole poussé avant la lecture (3549cdf), six cotations sur 3 ans au MCP. Décision A : le front calcule ses indicateurs sur la fenêtre affichée (RSI de CRWD 47,46 sur 1M contre 40,46 sur 3 ans), 2 ans suffisent, la SMA 200 en rendement total est 1,2 à 1,8 % sous celle du prix chez RIO, NVO, EOG. PR #333.", "suite": "R32-1 : la route et l’outil ticker_technicals (aucune ligne F… PRÊT)." },

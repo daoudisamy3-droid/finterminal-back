@@ -1,0 +1,3704 @@
+{
+ "read_at": "2026-11-17",
+ "protocol_commit": "4e44401",
+ "symbols": {
+  "RIO": {
+   "quote": {
+    "price": 80.05,
+    "priced_at": "2026-11-16T21:00:02+00:00"
+   },
+   "ratios": {
+    "dividendYield": 5.81,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "missing_inputs",
+    "reason": null,
+    "value": 0.09100593350809291,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-03-06",
+      2.31
+     ],
+     [
+      "2020-08-06",
+      1.55
+     ],
+     [
+      "2021-03-04",
+      4.02
+     ],
+     [
+      "2021-08-12",
+      5.61
+     ],
+     [
+      "2022-03-10",
+      4.79
+     ],
+     [
+      "2022-08-11",
+      2.67
+     ],
+     [
+      "2023-03-09",
+      2.25
+     ],
+     [
+      "2023-08-10",
+      1.77
+     ],
+     [
+      "2024-03-07",
+      2.58
+     ],
+     [
+      "2024-08-16",
+      1.77
+     ],
+     [
+      "2025-03-07",
+      2.25
+     ],
+     [
+      "2025-08-15",
+      1.48
+     ],
+     [
+      "2026-03-06",
+      2.54
+     ],
+     [
+      "2026-08-14",
+      2.11
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "ifrs-full",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       62203000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2024": [
+       55246000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2023": [
+       54586000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2022": [
+       50634000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2021": [
+       51432000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F/A"
+      ],
+      "2020": [
+       47570000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2019": [
+       40532000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2018": [
+       43686000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2017": [
+       44711000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2016": [
+       39290000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F"
+      ],
+      "2015": [
+       37349000000,
+       "EquityAttributableToOwnersOfParent",
+       "20-F/A"
+      ],
+      "2014": [
+       54594000000,
+       "Equity",
+       "20-F/A"
+      ]
+     },
+     "shares_outstanding_end": {},
+     "shares_outstanding_diluted": {
+      "2025": [
+       1638000000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2024": [
+       1633400000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2023": [
+       1631500000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2022": [
+       1629600000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2021": [
+       1628900000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2020": [
+       1628600000,
+       "AdjustedWeightedAverageShares",
+       "20-F/A"
+      ],
+      "2019": [
+       1642100000,
+       "AdjustedWeightedAverageShares",
+       "20-F/A"
+      ],
+      "2018": [
+       1731700000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2017": [
+       1799500000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2016": [
+       1808600000,
+       "AdjustedWeightedAverageShares",
+       "20-F"
+      ],
+      "2015": [
+       1824700000,
+       "AdjustedWeightedAverageShares",
+       "20-F/A"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      8.31548,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      8.40428,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "AIXA.DE": {
+   "quote": {
+    "price": 30.78,
+    "priced_at": "2026-11-17T10:14:59+00:00"
+   },
+   "ratios": {
+    "dividendYield": 0.47,
+    "quote_currency": "EUR",
+    "financial_currency": "EUR"
+   },
+   "cost_of_equity": {
+    "http_status": 404,
+    "error": "out_of_coverage"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": [
+     [
+      "2021-05-20",
+      0.11
+     ],
+     [
+      "2022-05-26",
+      0.3
+     ],
+     [
+      "2023-05-18",
+      0.31
+     ],
+     [
+      "2024-05-16",
+      0.4
+     ],
+     [
+      "2025-05-16",
+      0.15
+     ],
+     [
+      "2026-05-14",
+      0.15
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "yfinance",
+    "taxonomy": "yfinance-normalised",
+    "currency": "EUR",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       910226000,
+       "Stockholders Equity",
+       null
+      ],
+      "2024": [
+       847865000,
+       "Stockholders Equity",
+       null
+      ],
+      "2023": [
+       777368000,
+       "Stockholders Equity",
+       null
+      ],
+      "2022": [
+       663112000,
+       "Stockholders Equity",
+       null
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       112785858,
+       "Ordinary Shares Number",
+       null
+      ],
+      "2024": [
+       112671861,
+       "Ordinary Shares Number",
+       null
+      ],
+      "2023": [
+       112534618,
+       "Ordinary Shares Number",
+       null
+      ],
+      "2022": [
+       112383196,
+       "Ordinary Shares Number",
+       null
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       112785858,
+       "Diluted Average Shares",
+       null
+      ],
+      "2024": [
+       112621622,
+       "Diluted Average Shares",
+       null
+      ],
+      "2023": [
+       112497842,
+       "Diluted Average Shares",
+       null
+      ],
+      "2022": [
+       112354397,
+       "Diluted Average Shares",
+       null
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      0.7049,
+      "EUR"
+     ],
+     [
+      "2027-12-31",
+      1.54008,
+      "EUR"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "EOG": {
+   "quote": {
+    "price": 155.47,
+    "priced_at": "2026-11-16T21:00:03+00:00"
+   },
+   "ratios": {
+    "dividendYield": 2.83,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.07944027736814427,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-01-16",
+      0.288
+     ],
+     [
+      "2020-04-15",
+      0.375
+     ],
+     [
+      "2020-07-16",
+      0.375
+     ],
+     [
+      "2020-10-15",
+      0.375
+     ],
+     [
+      "2021-01-14",
+      0.375
+     ],
+     [
+      "2021-04-15",
+      0.413
+     ],
+     [
+      "2021-07-15",
+      1.413
+     ],
+     [
+      "2021-10-14",
+      0.413
+     ],
+     [
+      "2021-12-14",
+      2
+     ],
+     [
+      "2022-01-13",
+      0.75
+     ],
+     [
+      "2022-03-14",
+      1
+     ],
+     [
+      "2022-04-13",
+      0.75
+     ],
+     [
+      "2022-06-14",
+      1.8
+     ],
+     [
+      "2022-07-14",
+      0.75
+     ],
+     [
+      "2022-09-14",
+      1.5
+     ],
+     [
+      "2022-10-14",
+      0.75
+     ],
+     [
+      "2022-12-14",
+      1.5
+     ],
+     [
+      "2023-01-13",
+      0.825
+     ],
+     [
+      "2023-03-15",
+      1
+     ],
+     [
+      "2023-04-13",
+      0.825
+     ],
+     [
+      "2023-07-14",
+      0.825
+     ],
+     [
+      "2023-10-16",
+      0.825
+     ],
+     [
+      "2023-12-14",
+      1.5
+     ],
+     [
+      "2024-01-16",
+      0.91
+     ],
+     [
+      "2024-04-15",
+      0.91
+     ],
+     [
+      "2024-07-17",
+      0.91
+     ],
+     [
+      "2024-10-17",
+      0.91
+     ],
+     [
+      "2025-01-17",
+      0.975
+     ],
+     [
+      "2025-04-16",
+      0.975
+     ],
+     [
+      "2025-07-17",
+      0.975
+     ],
+     [
+      "2025-10-17",
+      1.02
+     ],
+     [
+      "2026-01-16",
+      1.02
+     ],
+     [
+      "2026-04-16",
+      1.02
+     ],
+     [
+      "2026-07-17",
+      1.02
+     ],
+     [
+      "2026-10-16",
+      1.02
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       29833000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       29351000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       28090000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       24779000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       22180000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       20302000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       21640000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       19364000000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2017": [
+       16283273000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2016": [
+       13981581000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2015": [
+       12943035000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2014": [
+       17712582000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2013": [
+       15418459000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2012": [
+       13284764000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2011": [
+       12640904000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2010": [
+       10231632000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2009": [
+       9998042000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2008": [
+       9014497000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2007": [
+       6990094000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2006": [
+       5599671000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2012": [
+       271632000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       269019000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       254077000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       252509000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2008": [
+       249632000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2007": [
+       246525000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       546000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       569000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       584000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       587000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       584000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       579000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       581000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       580441000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       578693000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       553384000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       545697000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       548539000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       546227000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       541524000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       266268000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       254500000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       251884000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2008": [
+       250542000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2007": [
+       247637000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      18.72521,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      16.93459,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "TMDX": {
+   "quote": {
+    "price": 92.21,
+    "priced_at": "2026-11-16T21:00:00+00:00"
+   },
+   "ratios": {
+    "dividendYield": 0,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.10846824570507473,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": true,
+    "rows": []
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       473100000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       228603000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       137202000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       187375000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       67854000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       103891000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       54649000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       -192242000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       -168724000,
+       "StockholdersEquity",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       34267802,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       33617972,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       32670803,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       32141368,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       27791615,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       27175305,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       40540694,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       35216837,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       32517372,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       29556633,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       27616839,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       24702764,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       14204787,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2018": [
+       1358694,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      1.66991,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      2.48584,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "TTAN": {
+   "quote": {
+    "price": 82.63,
+    "priced_at": "2026-11-16T21:00:00+00:00"
+   },
+   "ratios": {
+    "dividendYield": 0,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.08726662316300918,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": true,
+    "rows": []
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2026": [
+       1525234000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2025": [
+       1454584000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       -477863000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       -335151000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       -245613000,
+       "StockholdersEquity",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {},
+     "shares_outstanding_diluted": {
+      "2026": [
+       92378699,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2025": [
+       42148552,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       33267131,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       30410373,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2027-01-31",
+      1.35951,
+      "USD"
+     ],
+     [
+      "2028-01-31",
+      1.66088,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "RS": {
+   "quote": {
+    "price": 421.07,
+    "priced_at": "2026-11-16T21:00:02+00:00"
+   },
+   "ratios": {
+    "dividendYield": 1.19,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.08721061898963989,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-03-12",
+      0.625
+     ],
+     [
+      "2020-05-28",
+      0.625
+     ],
+     [
+      "2020-08-13",
+      0.625
+     ],
+     [
+      "2020-11-19",
+      0.625
+     ],
+     [
+      "2021-03-11",
+      0.688
+     ],
+     [
+      "2021-05-27",
+      0.688
+     ],
+     [
+      "2021-08-12",
+      0.688
+     ],
+     [
+      "2021-11-18",
+      0.688
+     ],
+     [
+      "2022-03-10",
+      0.875
+     ],
+     [
+      "2022-05-26",
+      0.875
+     ],
+     [
+      "2022-08-18",
+      0.875
+     ],
+     [
+      "2022-11-17",
+      0.875
+     ],
+     [
+      "2023-03-09",
+      1
+     ],
+     [
+      "2023-05-25",
+      1
+     ],
+     [
+      "2023-08-17",
+      1
+     ],
+     [
+      "2023-11-16",
+      1
+     ],
+     [
+      "2024-03-07",
+      1.1
+     ],
+     [
+      "2024-05-23",
+      1.1
+     ],
+     [
+      "2024-08-16",
+      1.1
+     ],
+     [
+      "2024-11-22",
+      1.1
+     ],
+     [
+      "2025-03-07",
+      1.2
+     ],
+     [
+      "2025-05-23",
+      1.2
+     ],
+     [
+      "2025-08-15",
+      1.2
+     ],
+     [
+      "2025-11-21",
+      1.2
+     ],
+     [
+      "2026-03-06",
+      1.25
+     ],
+     [
+      "2026-05-22",
+      1.25
+     ],
+     [
+      "2026-08-14",
+      1.25
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       7170100000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       7219600000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       7722300000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       7087400000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       6086500000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       5115400000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       5206600000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       4671600000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       4667100000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       4148800000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       3914100000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       4099000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       3874600000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       3558400000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       3143900000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2010": [
+       2823700000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2009": [
+       2606432000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2008": [
+       2435100000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2007": [
+       2107948000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       51735000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       53715000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       57271000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       58787000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       61806000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       63600000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       66854000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       66882000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       72610000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       72682793,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       71739072,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       77337251,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       77492017,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       76042546,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       75007694,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       74639223,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       73750771,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       52875000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       56246000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       59015000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       61495000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       64327000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       65263000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       67855000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       72441000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       73539000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       73121000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       74902064,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       78615939,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       77646192,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       75694212,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       75041753,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       74472380,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       73701979,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2008": [
+       73597717,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      27.03378,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      26.32386,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "MPWR": {
+   "quote": {
+    "price": 1314,
+    "priced_at": "2026-11-16T21:00:01+00:00"
+   },
+   "ratios": {
+    "dividendYield": 0.61,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.12590853390215032,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-03-30",
+      0.5
+     ],
+     [
+      "2020-06-29",
+      0.5
+     ],
+     [
+      "2020-09-29",
+      0.5
+     ],
+     [
+      "2020-12-30",
+      0.5
+     ],
+     [
+      "2021-03-30",
+      0.6
+     ],
+     [
+      "2021-06-29",
+      0.6
+     ],
+     [
+      "2021-09-29",
+      0.6
+     ],
+     [
+      "2021-12-30",
+      0.6
+     ],
+     [
+      "2022-03-30",
+      0.75
+     ],
+     [
+      "2022-06-29",
+      0.75
+     ],
+     [
+      "2022-09-29",
+      0.75
+     ],
+     [
+      "2022-12-29",
+      0.75
+     ],
+     [
+      "2023-03-30",
+      1
+     ],
+     [
+      "2023-06-29",
+      1
+     ],
+     [
+      "2023-09-28",
+      1
+     ],
+     [
+      "2023-12-28",
+      1
+     ],
+     [
+      "2024-03-27",
+      1.25
+     ],
+     [
+      "2024-06-28",
+      1.25
+     ],
+     [
+      "2024-09-30",
+      1.25
+     ],
+     [
+      "2024-12-31",
+      1.25
+     ],
+     [
+      "2025-03-31",
+      1.56
+     ],
+     [
+      "2025-06-30",
+      1.56
+     ],
+     [
+      "2025-09-30",
+      1.56
+     ],
+     [
+      "2025-12-31",
+      1.56
+     ],
+     [
+      "2026-03-31",
+      2
+     ],
+     [
+      "2026-06-30",
+      2
+     ],
+     [
+      "2026-09-30",
+      2
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       3073629000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       2951125000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       2049939000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       1668602000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       1243985000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       966587000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       773491000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       640093000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       522007000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       431116000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       368516000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       346425000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       323399000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       258294000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       242877000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2010": [
+       246895000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2009": [
+       212957000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2008": [
+       164645000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       47877000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       47823000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       48028000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       47107000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       46256000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       45267000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       43616000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       42505000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       41614000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       40793000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       39689000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       38832000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       38291000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       35673,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       33826032,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       35063033,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       48309000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       48835000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       48771000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       48358000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       47889000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       47014000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       45763000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       44602000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       43578000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       41915000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       40869000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       39793000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       38620000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       36247000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       35160000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       37826,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       36634000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      29.23958,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      46.64835,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "KEX": {
+   "quote": {
+    "price": 127.86,
+    "priced_at": "2026-11-16T21:00:02+00:00"
+   },
+   "ratios": {
+    "dividendYield": 0,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.09127365433506353,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": []
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       3380512000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       3351813000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       3185431000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       3042877000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       2886324000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       3084306000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       3368623000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       3213187000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       3110820000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       2409318000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       2268811000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       2254036000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       2010686000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       1694968000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       1442525000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2010": [
+       1156099000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2009": [
+       1052463000,
+       "StockholdersEquity",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {},
+     "shares_outstanding_diluted": {
+      "2025": [
+       56045000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       58355000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       59857000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       60329000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       60053000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       59912000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       59909,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       59689000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       55361000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       53512000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       54826000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       56867000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       56552000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       55674000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       54413000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       53466000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       53313000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      7.22864,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      8.56395,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "ARDX": {
+   "quote": {
+    "price": 3.07,
+    "priced_at": "2026-11-16T21:00:01+00:00"
+   },
+   "ratios": {
+    "dividendYield": 0,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.09804907874596286,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": true,
+    "rows": []
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       166949000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       173289000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       166816000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       98329000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       82617000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       126112000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       186655000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       115813000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       139312000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       193151000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       108901000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       60682000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       -63479000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       -57392000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       -48255000,
+       "StockholdersEquity",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       244351501,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       238015825,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       232453190,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       198575016,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       130182535,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       93599975,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       88817741,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       62516627,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       47534979,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       47309422,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       25964886,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       18589245,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       1225481,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       241033750,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       235232927,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       219331253,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       158690083,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       104205645,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       89582138,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       64478066,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       56219919,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2017": [
+       47435331,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2016": [
+       40118522,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2015": [
+       22892640,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2014": [
+       10248337,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2013": [
+       1127948,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ],
+      "2012": [
+       864020,
+       "WeightedAverageNumberOfShareOutstandingBasicAndDiluted",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2026-12-31",
+      -0.19747,
+      "USD"
+     ],
+     [
+      "2027-12-31",
+      0.15801,
+      "USD"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "6525.T": {
+   "quote": {
+    "price": 5294,
+    "priced_at": "2026-11-17T06:30:00+00:00"
+   },
+   "ratios": {
+    "dividendYield": 1.21,
+    "quote_currency": "JPY",
+    "financial_currency": "JPY"
+   },
+   "cost_of_equity": {
+    "http_status": 404,
+    "error": "out_of_coverage"
+   },
+   "dividends": {
+    "source": "yfinance",
+    "history_empty": false,
+    "rows": [
+     [
+      "2024-03-28",
+      11
+     ],
+     [
+      "2024-09-27",
+      18
+     ],
+     [
+      "2025-03-28",
+      19
+     ],
+     [
+      "2025-09-29",
+      18
+     ],
+     [
+      "2026-03-30",
+      19
+     ],
+     [
+      "2026-09-29",
+      32
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "yfinance",
+    "taxonomy": "yfinance-normalised",
+    "currency": "JPY",
+    "concepts": {
+     "stockholders_equity": {
+      "2026": [
+       219270000000,
+       "Stockholders Equity",
+       null
+      ],
+      "2025": [
+       196168000000,
+       "Stockholders Equity",
+       null
+      ],
+      "2024": [
+       187388000000,
+       "Stockholders Equity",
+       null
+      ],
+      "2023": [
+       160881000000,
+       "Stockholders Equity",
+       null
+      ]
+     },
+     "shares_outstanding_end": {
+      "2026": [
+       233615456,
+       "Ordinary Shares Number",
+       null
+      ],
+      "2025": [
+       232944585,
+       "Ordinary Shares Number",
+       null
+      ],
+      "2024": [
+       232928202,
+       "Ordinary Shares Number",
+       null
+      ],
+      "2023": [
+       230404200,
+       "Ordinary Shares Number",
+       null
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2026": [
+       234178791,
+       "Diluted Average Shares",
+       null
+      ],
+      "2025": [
+       236032000,
+       "Diluted Average Shares",
+       null
+      ],
+      "2024": [
+       238783351,
+       "Diluted Average Shares",
+       null
+      ],
+      "2023": [
+       238722000,
+       "Diluted Average Shares",
+       null
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "yfinance",
+    "rows": [
+     [
+      "2027-03-31",
+      255.44623,
+      "JPY"
+     ],
+     [
+      "2028-03-31",
+      399.35358,
+      "JPY"
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "KO": {
+   "quote": {
+    "price": 99.48,
+    "priced_at": "2026-11-16T21:00:02+00:00"
+   },
+   "ratios": {
+    "dividendYield": 2.13,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "reason": null,
+    "value": 0.07157083069297743,
+    "ke_status": "computed"
+   },
+   "dividends": {
+    "source": "fmp",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-03-13",
+      0.41
+     ],
+     [
+      "2020-06-12",
+      0.41
+     ],
+     [
+      "2020-09-14",
+      0.41
+     ],
+     [
+      "2020-11-30",
+      0.41
+     ],
+     [
+      "2021-03-12",
+      0.42
+     ],
+     [
+      "2021-06-14",
+      0.42
+     ],
+     [
+      "2021-09-14",
+      0.42
+     ],
+     [
+      "2021-11-30",
+      0.42
+     ],
+     [
+      "2022-03-14",
+      0.44
+     ],
+     [
+      "2022-06-14",
+      0.44
+     ],
+     [
+      "2022-09-15",
+      0.44
+     ],
+     [
+      "2022-11-30",
+      0.44
+     ],
+     [
+      "2023-03-16",
+      0.46
+     ],
+     [
+      "2023-06-15",
+      0.46
+     ],
+     [
+      "2023-09-14",
+      0.46
+     ],
+     [
+      "2023-11-30",
+      0.46
+     ],
+     [
+      "2024-03-14",
+      0.485
+     ],
+     [
+      "2024-06-14",
+      0.485
+     ],
+     [
+      "2024-09-13",
+      0.485
+     ],
+     [
+      "2024-11-29",
+      0.485
+     ],
+     [
+      "2025-03-14",
+      0.51
+     ],
+     [
+      "2025-06-13",
+      0.51
+     ],
+     [
+      "2025-09-15",
+      0.51
+     ],
+     [
+      "2025-12-01",
+      0.51
+     ],
+     [
+      "2026-03-13",
+      0.53
+     ],
+     [
+      "2026-06-15",
+      0.53
+     ],
+     [
+      "2026-09-15",
+      0.53
+     ],
+     [
+      "2026-12-01",
+      0.53
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       32169000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       24856000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       25941000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       24105000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       22999000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       19299000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       18981000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       16981000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       17072000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       23062000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       25554000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       30320000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       33173000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       32790000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       31635000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2010": [
+       31003000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2009": [
+       24799000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2008": [
+       20472000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2007": [
+       0,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ],
+      "2006": [
+       0,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {},
+     "shares_outstanding_diluted": {
+      "2025": [
+       4313000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       4320000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       4339000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       4350000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       4340000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       4323000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       4314000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       4299000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       4324000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       4367000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       4405000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       4450000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       4509000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       4584000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       4646000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       4667000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       2329000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2008": [
+       2336000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2007": [
+       2331000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "fmp",
+    "rows": [
+     [
+      "2025-12-31",
+      2.99006,
+      null
+     ],
+     [
+      "2026-12-31",
+      3.33937,
+      null
+     ],
+     [
+      "2027-12-31",
+      3.52786,
+      null
+     ],
+     [
+      "2028-12-31",
+      3.77843,
+      null
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "JPM": {
+   "quote": {
+    "price": 338.21,
+    "priced_at": "2026-11-16T21:00:02+00:00"
+   },
+   "ratios": {
+    "dividendYield": 1.95,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "not_applicable",
+    "reason": "not_applicable_to_unclassified_balance_sheet",
+    "value": null,
+    "ke_status": null
+   },
+   "dividends": {
+    "source": "fmp",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-01-03",
+      0.9
+     ],
+     [
+      "2020-04-03",
+      0.9
+     ],
+     [
+      "2020-07-02",
+      0.9
+     ],
+     [
+      "2020-10-05",
+      0.9
+     ],
+     [
+      "2021-01-05",
+      0.9
+     ],
+     [
+      "2021-04-05",
+      0.9
+     ],
+     [
+      "2021-07-02",
+      0.9
+     ],
+     [
+      "2021-10-05",
+      1
+     ],
+     [
+      "2022-01-05",
+      1
+     ],
+     [
+      "2022-04-05",
+      1
+     ],
+     [
+      "2022-07-05",
+      1
+     ],
+     [
+      "2022-10-05",
+      1
+     ],
+     [
+      "2023-01-05",
+      1
+     ],
+     [
+      "2023-04-05",
+      1
+     ],
+     [
+      "2023-07-05",
+      1
+     ],
+     [
+      "2023-10-05",
+      1.05
+     ],
+     [
+      "2024-01-04",
+      1.05
+     ],
+     [
+      "2024-04-04",
+      1.15
+     ],
+     [
+      "2024-07-05",
+      1.15
+     ],
+     [
+      "2024-10-04",
+      1.25
+     ],
+     [
+      "2025-01-06",
+      1.25
+     ],
+     [
+      "2025-04-04",
+      1.4
+     ],
+     [
+      "2025-07-03",
+      1.4
+     ],
+     [
+      "2025-10-06",
+      1.5
+     ],
+     [
+      "2026-01-06",
+      1.5
+     ],
+     [
+      "2026-04-06",
+      1.5
+     ],
+     [
+      "2026-07-06",
+      1.5
+     ],
+     [
+      "2026-10-06",
+      1.65
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       362438000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       344758000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       327878000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       292332000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       294127000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       279354000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       261330000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       256515000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       255693000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       254190000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       247573000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       231727000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       211178000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       204069000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       183573000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2010": [
+       176106000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2009": [
+       160845000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2008": [
+       166884000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2007": [
+       123221000000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       2696200000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       2797600000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       2876600000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       2934200000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       2944100000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       3049400000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       3084000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       3275800000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       3425300000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       3561200000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       3663500000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       3714800000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       3756100000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       3804000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       3772700000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       3910300000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       3942000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2008": [
+       3732800000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2025": [
+       2781500000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       2879000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       2943100000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       2970000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       3026600000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       3087400000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       3230400000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       3414000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       3576800000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       3690000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       3773600000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       3797500000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       3814900000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       3822200000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       3920300000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2010": [
+       3976900000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2009": [
+       3879700000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2008": [
+       3521800000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2007": [
+       3445000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "fmp",
+    "rows": [
+     [
+      "2025-12-31",
+      20.19756,
+      null
+     ],
+     [
+      "2026-12-31",
+      24.69257,
+      null
+     ],
+     [
+      "2027-12-31",
+      25.59322,
+      null
+     ],
+     [
+      "2028-12-31",
+      27.43338,
+      null
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  },
+  "XOM": {
+   "quote": {
+    "price": 166.87,
+    "priced_at": "2026-11-16T21:03:03+00:00"
+   },
+   "ratios": {
+    "dividendYield": 2.56,
+    "quote_currency": "USD",
+    "financial_currency": "USD"
+   },
+   "cost_of_equity": {
+    "http_status": 200,
+    "status": "computed",
+    "value": 0.07503733785330018,
+    "reason": null
+   },
+   "dividends": {
+    "source": "fmp",
+    "history_empty": false,
+    "rows": [
+     [
+      "2020-02-10",
+      0.87
+     ],
+     [
+      "2020-05-12",
+      0.87
+     ],
+     [
+      "2020-08-12",
+      0.87
+     ],
+     [
+      "2020-11-10",
+      0.87
+     ],
+     [
+      "2021-02-09",
+      0.87
+     ],
+     [
+      "2021-05-12",
+      0.87
+     ],
+     [
+      "2021-08-12",
+      0.87
+     ],
+     [
+      "2021-11-10",
+      0.88
+     ],
+     [
+      "2022-02-09",
+      0.88
+     ],
+     [
+      "2022-05-12",
+      0.88
+     ],
+     [
+      "2022-08-11",
+      0.88
+     ],
+     [
+      "2022-11-14",
+      0.91
+     ],
+     [
+      "2023-02-13",
+      0.91
+     ],
+     [
+      "2023-05-15",
+      0.91
+     ],
+     [
+      "2023-08-15",
+      0.91
+     ],
+     [
+      "2023-11-14",
+      0.95
+     ],
+     [
+      "2024-02-13",
+      0.95
+     ],
+     [
+      "2024-05-14",
+      0.95
+     ],
+     [
+      "2024-08-15",
+      0.95
+     ],
+     [
+      "2024-11-14",
+      0.99
+     ],
+     [
+      "2025-02-12",
+      0.99
+     ],
+     [
+      "2025-05-15",
+      0.99
+     ],
+     [
+      "2025-08-15",
+      0.99
+     ],
+     [
+      "2025-11-14",
+      1.03
+     ],
+     [
+      "2026-02-12",
+      1.03
+     ],
+     [
+      "2026-05-15",
+      1.03
+     ],
+     [
+      "2026-08-17",
+      1.03
+     ],
+     [
+      "2026-11-16",
+      1.07
+     ]
+    ]
+   },
+   "fundamentals": {
+    "http_status": 200,
+    "source": "edgar",
+    "taxonomy": "us-gaap",
+    "currency": "USD",
+    "concepts": {
+     "stockholders_equity": {
+      "2025": [
+       259386000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2024": [
+       263705000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2023": [
+       204802000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2022": [
+       195049000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2021": [
+       168577000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2020": [
+       157150000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2019": [
+       191650000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2018": [
+       191794000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2017": [
+       187688000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2016": [
+       167325000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2015": [
+       170811000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2014": [
+       174399000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2013": [
+       174003000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2012": [
+       165863000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2011": [
+       154396000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2010": [
+       146839000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2009": [
+       110569000000,
+       "StockholdersEquity",
+       "10-K/A"
+      ],
+      "2008": [
+       112965000000,
+       "StockholdersEquity",
+       "10-K"
+      ],
+      "2007": [
+       126044000000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K/A"
+      ],
+      "2006": [
+       117648000000,
+       "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_end": {
+      "2025": [
+       4179000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2024": [
+       4353000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2023": [
+       3971000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2022": [
+       4082000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2021": [
+       4239000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2020": [
+       4233000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2019": [
+       4234000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2018": [
+       4237000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2017": [
+       4239000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2016": [
+       4148000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2015": [
+       4156000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2014": [
+       4201000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2013": [
+       4335000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       4502000000,
+       "CommonStockSharesOutstanding",
+       "10-K"
+      ]
+     },
+     "shares_outstanding_diluted": {
+      "2013": [
+       4419000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2012": [
+       4628000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ],
+      "2011": [
+       4875000000,
+       "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "10-K"
+      ]
+     }
+    }
+   },
+   "estimates": {
+    "source": "fmp",
+    "rows": [
+     [
+      "2025-12-31",
+      7.00241,
+      null
+     ],
+     [
+      "2026-12-31",
+      13.69145,
+      null
+     ],
+     [
+      "2027-12-31",
+      12.38829,
+      null
+     ],
+     [
+      "2028-12-31",
+      10.22808,
+      null
+     ]
+    ]
+   },
+   "ltg_stock_trend": null
+  }
+ }
+}

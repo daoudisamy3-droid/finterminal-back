@@ -1,0 +1,68 @@
+{
+ "note": "Réponses MCP rendues EN LIGNE le 2026-11-17 entre 10:30 et 10:45 UTC (aucun fichier côté client), recopiées champ par champ : seuls les champs du protocole §2. Dividendes : lignes détachées depuis le 2020-01-01 seulement (la mesure n'en lit pas d'autres) ; `history_empty` dit si l'histoire servie entière est vide.",
+ "read_at": "2026-11-17",
+ "quote": {
+  "RIO": [80.05, "2026-11-16T21:00:02+00:00"],
+  "AIXA.DE": [30.78, "2026-11-17T10:14:59+00:00"],
+  "EOG": [155.47, "2026-11-16T21:00:03+00:00"],
+  "TMDX": [92.21, "2026-11-16T21:00:00+00:00"],
+  "TTAN": [82.63, "2026-11-16T21:00:00+00:00"],
+  "RS": [421.07, "2026-11-16T21:00:02+00:00"],
+  "MPWR": [1314, "2026-11-16T21:00:01+00:00"],
+  "KEX": [127.86, "2026-11-16T21:00:02+00:00"],
+  "ARDX": [3.07, "2026-11-16T21:00:01+00:00"],
+  "6525.T": [5294, "2026-11-17T06:30:00+00:00"],
+  "KO": [99.48, "2026-11-16T21:00:02+00:00"],
+  "JPM": [338.21, "2026-11-16T21:00:02+00:00"],
+  "XOM": [166.87, "2026-11-16T21:03:03+00:00"]
+ },
+ "ratios": {
+  "RIO": {"dividendYield": 5.81, "quote_currency": "USD", "financial_currency": "USD"},
+  "AIXA.DE": {"dividendYield": 0.47, "quote_currency": "EUR", "financial_currency": "EUR"},
+  "EOG": {"dividendYield": 2.83, "quote_currency": "USD", "financial_currency": "USD"},
+  "RS": {"dividendYield": 1.19, "quote_currency": "USD", "financial_currency": "USD"},
+  "MPWR": {"dividendYield": 0.61, "quote_currency": "USD", "financial_currency": "USD"},
+  "6525.T": {"dividendYield": 1.21, "quote_currency": "JPY", "financial_currency": "JPY"},
+  "KO": {"dividendYield": 2.13, "quote_currency": "USD", "financial_currency": "USD"},
+  "JPM": {"dividendYield": 1.95, "quote_currency": "USD", "financial_currency": "USD"},
+  "XOM": {"dividendYield": 2.56, "quote_currency": "USD", "financial_currency": "USD"},
+  "KEX": {"dividendYield": 0, "quote_currency": "USD", "financial_currency": "USD"},
+  "TMDX": {"dividendYield": 0, "quote_currency": "USD", "financial_currency": "USD"},
+  "TTAN": {"dividendYield": 0, "quote_currency": "USD", "financial_currency": "USD"},
+  "ARDX": {"dividendYield": 0, "quote_currency": "USD", "financial_currency": "USD"}
+ },
+ "ratios_note": "TMDX, TTAN et ARDX lus après le premier passage de la mesure (vers 10:50 UTC) : `ticker_quote` ne sert pas la devise de cotation, et le premier gel n'avait les ratios que des distributeurs et de KEX — la devise y manquait, et le residual income sortait `currency_mismatch` à tort. Rien d'autre n'a changé.",
+ "dividends_yfinance": {
+  "RIO": {"history_empty": false, "rows": [["2020-03-06", 2.31], ["2020-08-06", 1.55], ["2021-03-04", 4.02], ["2021-08-12", 5.61], ["2022-03-10", 4.79], ["2022-08-11", 2.67], ["2023-03-09", 2.25], ["2023-08-10", 1.77], ["2024-03-07", 2.58], ["2024-08-16", 1.77], ["2025-03-07", 2.25], ["2025-08-15", 1.48], ["2026-03-06", 2.54], ["2026-08-14", 2.11]]},
+  "AIXA.DE": {"history_empty": false, "rows": [["2021-05-20", 0.11], ["2022-05-26", 0.3], ["2023-05-18", 0.31], ["2024-05-16", 0.4], ["2025-05-16", 0.15], ["2026-05-14", 0.15]]},
+  "EOG": {"history_empty": false, "rows": [["2020-01-16", 0.288], ["2020-04-15", 0.375], ["2020-07-16", 0.375], ["2020-10-15", 0.375], ["2021-01-14", 0.375], ["2021-04-15", 0.413], ["2021-07-15", 1.413], ["2021-10-14", 0.413], ["2021-12-14", 2], ["2022-01-13", 0.75], ["2022-03-14", 1], ["2022-04-13", 0.75], ["2022-06-14", 1.8], ["2022-07-14", 0.75], ["2022-09-14", 1.5], ["2022-10-14", 0.75], ["2022-12-14", 1.5], ["2023-01-13", 0.825], ["2023-03-15", 1], ["2023-04-13", 0.825], ["2023-07-14", 0.825], ["2023-10-16", 0.825], ["2023-12-14", 1.5], ["2024-01-16", 0.91], ["2024-04-15", 0.91], ["2024-07-17", 0.91], ["2024-10-17", 0.91], ["2025-01-17", 0.975], ["2025-04-16", 0.975], ["2025-07-17", 0.975], ["2025-10-17", 1.02], ["2026-01-16", 1.02], ["2026-04-16", 1.02], ["2026-07-17", 1.02], ["2026-10-16", 1.02]]},
+  "TMDX": {"history_empty": true, "rows": []},
+  "TTAN": {"history_empty": true, "rows": []},
+  "RS": {"history_empty": false, "rows": [["2020-03-12", 0.625], ["2020-05-28", 0.625], ["2020-08-13", 0.625], ["2020-11-19", 0.625], ["2021-03-11", 0.688], ["2021-05-27", 0.688], ["2021-08-12", 0.688], ["2021-11-18", 0.688], ["2022-03-10", 0.875], ["2022-05-26", 0.875], ["2022-08-18", 0.875], ["2022-11-17", 0.875], ["2023-03-09", 1], ["2023-05-25", 1], ["2023-08-17", 1], ["2023-11-16", 1], ["2024-03-07", 1.1], ["2024-05-23", 1.1], ["2024-08-16", 1.1], ["2024-11-22", 1.1], ["2025-03-07", 1.2], ["2025-05-23", 1.2], ["2025-08-15", 1.2], ["2025-11-21", 1.2], ["2026-03-06", 1.25], ["2026-05-22", 1.25], ["2026-08-14", 1.25]]},
+  "MPWR": {"history_empty": false, "rows": [["2020-03-30", 0.5], ["2020-06-29", 0.5], ["2020-09-29", 0.5], ["2020-12-30", 0.5], ["2021-03-30", 0.6], ["2021-06-29", 0.6], ["2021-09-29", 0.6], ["2021-12-30", 0.6], ["2022-03-30", 0.75], ["2022-06-29", 0.75], ["2022-09-29", 0.75], ["2022-12-29", 0.75], ["2023-03-30", 1], ["2023-06-29", 1], ["2023-09-28", 1], ["2023-12-28", 1], ["2024-03-27", 1.25], ["2024-06-28", 1.25], ["2024-09-30", 1.25], ["2024-12-31", 1.25], ["2025-03-31", 1.56], ["2025-06-30", 1.56], ["2025-09-30", 1.56], ["2025-12-31", 1.56], ["2026-03-31", 2], ["2026-06-30", 2], ["2026-09-30", 2]]},
+  "KEX": {"history_empty": false, "rows": []},
+  "ARDX": {"history_empty": true, "rows": []},
+  "6525.T": {"history_empty": false, "rows": [["2024-03-28", 11], ["2024-09-27", 18], ["2025-03-28", 19], ["2025-09-29", 18], ["2026-03-30", 19], ["2026-09-29", 32]]}
+ },
+ "cost_of_equity_inline": {
+  "XOM": {"http_status": 200, "status": "computed", "value": 0.07503733785330018, "reason": null},
+  "AIXA.DE": {"http_status": 404, "error": "out_of_coverage"},
+  "6525.T": {"http_status": 404, "error": "out_of_coverage"}
+ },
+ "growth_ltg_stock_trend": {"RIO": null, "AIXA.DE": null, "EOG": null, "RS": null, "MPWR": null, "6525.T": null, "KO": null, "JPM": null, "XOM": null},
+ "estimates": {
+  "RIO": {"source": "yfinance", "rows": [["2026-12-31", 8.31548, "USD"], ["2027-12-31", 8.40428, "USD"]]},
+  "AIXA.DE": {"source": "yfinance", "rows": [["2026-12-31", 0.7049, "EUR"], ["2027-12-31", 1.54008, "EUR"]]},
+  "EOG": {"source": "yfinance", "rows": [["2026-12-31", 18.72521, "USD"], ["2027-12-31", 16.93459, "USD"]]},
+  "TMDX": {"source": "yfinance", "rows": [["2026-12-31", 1.66991, "USD"], ["2027-12-31", 2.48584, "USD"]]},
+  "TTAN": {"source": "yfinance", "rows": [["2027-01-31", 1.35951, "USD"], ["2028-01-31", 1.66088, "USD"]]},
+  "RS": {"source": "yfinance", "rows": [["2026-12-31", 27.03378, "USD"], ["2027-12-31", 26.32386, "USD"]]},
+  "MPWR": {"source": "yfinance", "rows": [["2026-12-31", 29.23958, "USD"], ["2027-12-31", 46.64835, "USD"]]},
+  "KEX": {"source": "yfinance", "rows": [["2026-12-31", 7.22864, "USD"], ["2027-12-31", 8.56395, "USD"]]},
+  "ARDX": {"source": "yfinance", "rows": [["2026-12-31", -0.19747, "USD"], ["2027-12-31", 0.15801, "USD"]]},
+  "6525.T": {"source": "yfinance", "rows": [["2027-03-31", 255.44623, "JPY"], ["2028-03-31", 399.35358, "JPY"]]},
+  "KO": {"source": "fmp", "rows": [["2025-12-31", 2.99006, null], ["2026-12-31", 3.33937, null], ["2027-12-31", 3.52786, null], ["2028-12-31", 3.77843, null]]},
+  "JPM": {"source": "fmp", "rows": [["2025-12-31", 20.19756, null], ["2026-12-31", 24.69257, null], ["2027-12-31", 25.59322, null], ["2028-12-31", 27.43338, null]]},
+  "XOM": {"source": "fmp", "rows": [["2025-12-31", 7.00241, null], ["2026-12-31", 13.69145, null], ["2027-12-31", 12.38829, null], ["2028-12-31", 10.22808, null]]}
+ }
+}

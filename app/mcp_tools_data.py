@@ -1792,6 +1792,36 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get("/api/v1/markets/splits-calendar", params={"days": days})
 
+    @server.tool()
+    async def markets_sessions(at: str | None = None) -> dict[str, Any]:
+        """Séances des places : ouverte, en pause ou fermée, et le prochain changement.
+
+        CONSTAT D'UN CALENDRIER PUBLIÉ, pas une observation de la place :
+        calcul local (`exchange_calendars`), sans réseau. `at` : instant ISO
+        8601 AVEC fuseau (`2026-11-26T16:00:00Z`), maintenant par défaut ;
+        sans fuseau -> 422.
+
+        CINQ PLACES SEULEMENT, recoupées une à une contre la page de leur
+        opérateur (F11-0) : XNYS, XNAS, XTSE, XLON, XTKS. Les cinq autres
+        (Paris, Francfort, Sydney, Hong Kong, Séoul) sont dans `not_served`
+        avec `reason` et `reason_text`, JAMAIS avec un état.
+
+        Par place (`exchanges`) : `status` = `open`, `break` (pause de midi de
+        Tokyo, 11:30–12:30, un état à part) ou `closed` ; `closed_reason` =
+        `before_open`, `after_close`, `weekend` ou `holiday` ; `next_change`
+        = `{to, at: {utc, local}}` ; `session` = la séance en cours, sinon la
+        suivante (`open`, `close`, `break_start`/`break_end` ou `null`,
+        `early_close`, `late_open`). La minute d'ouverture est ouverte, celle
+        de clôture fermée. Au-delà des bornes du calendrier (un an après son
+        chargement) : `status: null` avec `outside_calendar_bounds`.
+
+        `unscheduled_closures` : une fermeture imprévue (intempérie, deuil)
+        n'est dans aucun calendrier. Enchères exclues (`scope`).
+
+        Enveloppe `{source, data}` ; `source: "computed"`. Environ 5 Ko.
+        """
+        return await relay_get("/api/v1/markets/sessions", params={"at": at} if at else None)
+
     # --- Screener -----------------------------------------------------------
 
     @server.tool()

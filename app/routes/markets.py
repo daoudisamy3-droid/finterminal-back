@@ -14,14 +14,15 @@ import time
 from datetime import date, timedelta
 from typing import Any
 
-from fastapi import APIRouter, Query, Request
+import pandas as pd
+from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.config_routing import ROUTING_POLICY
 from app.exceptions import RateLimitError, SourceUnavailableError
 from app.routing import try_sources_chain
-from app.services import market_news, normalize, yahoo_splits
+from app.services import exchange_sessions, market_news, normalize, yahoo_splits
 
 logger = logging.getLogger(__name__)
 
@@ -184,6 +185,37 @@ async def splits_calendar(
     if data is None:
         return {"source": "none", "data": None, "unavailable_reason": reason}
     return {"source": "yahoo_visualization", "data": data}
+
+
+@router.get("/sessions")
+async def sessions(
+    at: str | None = Query(
+        None,
+        description=(
+            "Instant ISO 8601 AVEC fuseau (`2026-11-26T16:00:00Z`) ; maintenant "
+            "par défaut. Sans fuseau -> 422 : une heure locale de quelle place ?"
+        ),
+    ),
+) -> dict[str, Any]:
+    """Ouverte, en pause ou fermée, et le prochain changement, sur cinq places (F11-1).
+
+    Calcul local sur `exchange_calendars`, sans réseau ni cache. Seules les
+    cinq places recoupées en F11-0 ont un état ; les cinq autres sont nommées
+    dans `not_served` avec leur cause. Une fermeture imprévue n'est dans aucun
+    calendrier, et la réponse le dit (`unscheduled_closures`).
+    """
+    if at is None:
+        now = pd.Timestamp.now(tz="UTC")
+    else:
+        try:
+            now = pd.Timestamp(at)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=f"instant illisible : {at}") from exc
+    try:
+        data = exchange_sessions.compute_sessions(now)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"source": "computed", "data": data}
 
 
 @router.get("/news")

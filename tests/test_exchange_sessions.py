@@ -1,0 +1,194 @@
+"""Séances des places (F11-1) : module, route, outil MCP.
+
+Les instants sont figés et les attendus viennent des pages des opérateurs
+gelées en F11-0 (`docs/phase0/seances-places-temoins.json`), jamais d'une
+relecture du calendrier par lui-même : Thanksgiving 2026-11-26 (NYSE fermé,
+Toronto ouvert), clôture à 13:00 le lendemain, pause de midi de Tokyo
+11:30–12:30, 22 septembre 2026 férié à Tokyo, Londres 08:00–16:30.
+"""
+
+from __future__ import annotations
+
+import asyncio
+
+import pandas as pd
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from app.routes.markets import router
+from app.services import exchange_sessions as es
+
+
+def _at(iso: str) -> dict:
+    return es.compute_sessions(pd.Timestamp(iso))
+
+
+def _place(data: dict, mic: str) -> dict:
+    return next(p for p in data["exchanges"] if p["exchange"] == mic)
+
+
+# --- Les places servies et celles qui ne le sont pas -------------------------------
+
+
+def test_only_the_five_places_verified_in_f11_0_are_served():
+    data = _at("2026-11-18T10:00:00Z")
+    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XTKS"]
+
+
+def test_the_five_places_left_out_are_named_with_their_reason():
+    left = {p["exchange"]: p["reason"] for p in _at("2026-11-18T10:00:00Z")["not_served"]}
+    assert left == {
+        "XPAR": "hours_not_published",
+        "XETR": "special_close_unverified",
+        "XASX": "randomised_open",
+        "XHKG": "holiday_list_unreadable",
+        "XKRX": "holiday_list_unreadable",
+    }
+    assert all(p["reason_text"] for p in _at("2026-11-18T10:00:00Z")["not_served"])
+
+
+def test_an_unscheduled_closure_is_said_to_be_outside_any_calendar():
+    data = _at("2026-11-18T10:00:00Z")
+    assert "imprévue" in data["unscheduled_closures"]
+    assert data["calendar"]["library"] == "exchange_calendars"
+    assert data["calendar"]["version"]
+
+
+# --- Ouvert, pause, fermé ------------------------------------------------------------
+
+
+def test_london_is_open_mid_morning_and_closes_at_16_30_local():
+    p = _place(_at("2026-11-18T10:00:00Z"), "XLON")
+    assert p["status"] == "open" and p["closed_reason"] is None
+    assert p["next_change"] == {"to": "closed", "at": {"utc": "2026-11-18T16:30:00+00:00", "local": "2026-11-18T16:30:00+00:00"}}
+
+
+def test_tokyo_at_noon_is_in_its_midday_break_and_reopens_at_12_30():
+    p = _place(_at("2026-11-18T03:00:00Z"), "XTKS")
+    assert p["status"] == "break"
+    assert p["next_change"]["to"] == "open"
+    assert p["next_change"]["at"]["local"] == "2026-11-18T12:30:00+09:00"
+    assert p["session"]["break_start"]["local"] == "2026-11-18T11:30:00+09:00"
+
+
+def test_tokyo_in_the_morning_goes_to_its_break_next():
+    p = _place(_at("2026-11-18T01:00:00Z"), "XTKS")
+    assert p["status"] == "open"
+    assert p["next_change"] == {"to": "break", "at": {"utc": "2026-11-18T02:30:00+00:00", "local": "2026-11-18T11:30:00+09:00"}}
+
+
+def test_a_place_without_a_break_serves_null_break_times():
+    p = _place(_at("2026-11-18T15:00:00Z"), "XNYS")
+    assert p["session"]["break_start"] is None and p["session"]["break_end"] is None
+
+
+def test_new_york_after_its_close_is_closed_and_names_the_next_open():
+    # 22:00 à New York le 17 : la séance du 17 est finie.
+    p = _place(_at("2026-11-18T03:00:00Z"), "XNYS")
+    assert p["status"] == "closed" and p["closed_reason"] == "after_close"
+    assert p["local_time"] == "2026-11-17T22:00:00-05:00"
+    assert p["next_change"] == {"to": "open", "at": {"utc": "2026-11-18T14:30:00+00:00", "local": "2026-11-18T09:30:00-05:00"}}
+    assert p["session"]["date"] == "2026-11-18"
+
+
+def test_before_the_open_the_session_is_today():
+    p = _place(_at("2026-11-18T13:00:00Z"), "XNYS")
+    assert p["status"] == "closed" and p["closed_reason"] == "before_open"
+    assert p["session"]["date"] == "2026-11-18"
+
+
+def test_the_open_minute_is_open_and_the_close_minute_is_closed():
+    assert _place(_at("2026-11-18T14:30:00Z"), "XNYS")["status"] == "open"
+    assert _place(_at("2026-11-18T14:29:59Z"), "XNYS")["status"] == "closed"
+    assert _place(_at("2026-11-18T21:00:00Z"), "XNYS")["status"] == "closed"
+    assert _place(_at("2026-11-18T20:59:59Z"), "XNYS")["status"] == "open"
+
+
+# --- Jours fériés, week-end, séances courtes ----------------------------------------
+
+
+def test_thanksgiving_closes_new_york_but_not_toronto():
+    data = _at("2026-11-26T16:00:00Z")
+    ny = _place(data, "XNYS")
+    assert ny["status"] == "closed" and ny["closed_reason"] == "holiday"
+    # Le lendemain : séance courte, clôture à 13:00 publiée par le NYSE.
+    assert ny["session"]["date"] == "2026-11-27"
+    assert ny["session"]["close"]["local"] == "2026-11-27T13:00:00-05:00"
+    assert ny["session"]["early_close"] is True
+    assert _place(data, "XTSE")["status"] == "open"
+
+
+def test_a_saturday_is_a_weekend_not_a_holiday():
+    p = _place(_at("2026-11-21T15:00:00Z"), "XLON")
+    assert p["status"] == "closed" and p["closed_reason"] == "weekend"
+    assert p["session"]["date"] == "2026-11-23"
+
+
+def test_the_sandwiched_day_of_september_22_2026_is_a_tokyo_holiday():
+    p = _place(_at("2026-09-22T01:00:00Z"), "XTKS")
+    assert p["status"] == "closed" and p["closed_reason"] == "holiday"
+
+
+def test_an_ordinary_session_is_neither_early_nor_late():
+    s = _place(_at("2026-11-18T15:00:00Z"), "XNYS")["session"]
+    assert s["early_close"] is False and s["late_open"] is False
+
+
+# --- Hors des bornes du calendrier ---------------------------------------------------
+
+
+def test_beyond_the_calendar_bounds_the_state_is_null_and_named():
+    p = _place(_at("2031-01-06T15:00:00Z"), "XNYS")
+    assert p["status"] is None and p["session"] is None and p["next_change"] is None
+    assert p["unavailable_reason"] == "outside_calendar_bounds"
+    assert p["calendar_bounds"]["last_session"] < "2031-01-06"
+
+
+def test_a_naive_instant_is_refused():
+    with pytest.raises(ValueError):
+        es.compute_sessions(pd.Timestamp("2026-11-18T10:00:00"))
+
+
+# --- Route et outil MCP --------------------------------------------------------------
+
+
+def _client() -> TestClient:
+    app = FastAPI()
+    app.include_router(router)
+    return TestClient(app)
+
+
+def test_the_route_serves_a_computed_envelope_at_a_given_instant():
+    body = _client().get("/api/v1/markets/sessions", params={"at": "2026-11-26T16:00:00Z"}).json()
+    assert body["source"] == "computed"
+    assert body["data"]["as_of"] == "2026-11-26T16:00:00+00:00"
+    assert _place(body["data"], "XNYS")["closed_reason"] == "holiday"
+
+
+def test_the_route_defaults_to_now():
+    body = _client().get("/api/v1/markets/sessions").json()
+    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 5
+
+
+def test_the_route_refuses_an_instant_without_a_timezone():
+    assert _client().get("/api/v1/markets/sessions", params={"at": "2026-11-18T10:00:00"}).status_code == 422
+    assert _client().get("/api/v1/markets/sessions", params={"at": "demain"}).status_code == 422
+
+
+def test_the_mcp_tool_relays_the_route(monkeypatch):
+    import app.mcp_tools_data as tools_mod
+    from app.mcp_server import build_server
+
+    seen: dict = {}
+
+    async def fake_relay(path, params=None, narrow_with=None, app=None):
+        seen.update(path=path, params=params)
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(tools_mod, "relay_get", fake_relay)
+    server = build_server()
+    asyncio.run(server.call_tool("markets_sessions", {}))
+    assert seen == {"path": "/api/v1/markets/sessions", "params": None}
+    asyncio.run(server.call_tool("markets_sessions", {"at": "2026-11-26T16:00:00Z"}))
+    assert seen["params"] == {"at": "2026-11-26T16:00:00Z"}

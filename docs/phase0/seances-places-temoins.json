@@ -1,0 +1,102 @@
+{
+  "lu_le": "2026-11-18T12:47:52Z",
+  "note": "Transcription des seuls passages utilisés des pages officielles gelées le 2026-11-18 (12:47 à 12:51 UTC). Jours de semaine seulement. Une liste absente est null : la page ne la porte pas, rien n'est déduit. Détail par page : docs/sources/places-calendriers-2026-11-18.md.",
+  "places": {
+    "XNYS": {
+      "source": "nyse",
+      "coverage": ["2026-01-01", "2028-12-31"],
+      "closed": ["2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+                 "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"],
+      "special": [{"date": "2026-11-27", "kind": "early_close", "time": "13:00"},
+                  {"date": "2026-12-24", "kind": "early_close", "time": "13:00"},
+                  {"date": "2027-11-26", "kind": "early_close", "time": "13:00"}],
+      "hours": {"source": "nyse", "open": "09:30", "close": "16:00", "break": null}
+    },
+    "XNAS": {
+      "source": "nasdaq",
+      "coverage": ["2026-01-01", "2026-12-31"],
+      "closed": ["2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25"],
+      "special": [{"date": "2026-11-27", "kind": "early_close", "time": "13:00"},
+                  {"date": "2026-12-24", "kind": "early_close", "time": "13:00"}],
+      "hours": {"source": "nasdaq", "open": "09:30", "close": "16:00", "break": null}
+    },
+    "XTSE": {
+      "source": "tsx",
+      "coverage": ["2026-01-01", "2027-12-31"],
+      "closed": ["2026-01-01", "2026-02-16", "2026-04-03", "2026-05-18", "2026-07-01", "2026-08-03", "2026-09-07", "2026-10-12", "2026-12-25", "2026-12-28",
+                 "2027-01-01", "2027-02-15", "2027-03-26", "2027-05-24", "2027-07-01", "2027-08-02", "2027-09-06", "2027-10-11", "2027-12-27", "2027-12-28"],
+      "special": [{"date": "2026-12-24", "kind": "early_close", "time": "13:00"},
+                  {"date": "2027-12-24", "kind": "early_close", "time": "13:00"}],
+      "hours": {"source": "tsxh", "open": "09:30", "close": "16:00", "break": null}
+    },
+    "XLON": {
+      "source": "lse",
+      "coverage": ["2026-08-31", "2028-12-31"],
+      "closed": ["2026-08-31", "2026-12-25", "2026-12-28",
+                 "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30", "2027-12-27", "2027-12-28"],
+      "special": [{"date": "2026-12-24", "kind": "early_close", "time": "12:30"},
+                  {"date": "2026-12-31", "kind": "early_close", "time": "12:30"},
+                  {"date": "2027-12-24", "kind": "early_close", "time": "12:30"},
+                  {"date": "2027-12-31", "kind": "early_close", "time": "12:30"}],
+      "hours": {"source": "lse-params.xlsx", "open": "08:00", "close": "16:30", "break": null}
+    },
+    "XPAR": {
+      "source": "euronext",
+      "coverage": ["2026-01-01", "2027-12-31"],
+      "closed": ["2026-01-01", "2026-04-03", "2026-04-06", "2026-05-01", "2026-12-25",
+                 "2027-01-01", "2027-03-26", "2027-03-29"],
+      "special": [{"date": "2026-12-24", "kind": "early_close", "time": null},
+                  {"date": "2026-12-31", "kind": "early_close", "time": null},
+                  {"date": "2027-12-24", "kind": "early_close", "time": null},
+                  {"date": "2027-12-31", "kind": "early_close", "time": null}],
+      "hours": null
+    },
+    "XETR": {
+      "source": "xetra",
+      "coverage": ["2026-01-01", "2032-12-31"],
+      "closed": ["2026-01-01", "2026-04-03", "2026-04-06", "2026-05-01", "2026-12-24", "2026-12-25", "2026-12-31",
+                 "2027-01-01", "2027-03-26", "2027-03-29", "2027-12-24", "2027-12-31"],
+      "special": [],
+      "special_note": "La page annonce que le 2026-12-30 « deviating trading hours may apply », fixées par une circulaire : aucune heure n'est portée par la page.",
+      "hours": {"source": "xetra", "open": "09:00", "close": "17:30", "break": null}
+    },
+    "XTKS": {
+      "source": "jpx",
+      "coverage": ["2026-01-01", "2027-12-31"],
+      "closed": ["2026-01-01", "2026-01-02", "2026-01-12", "2026-02-11", "2026-02-23", "2026-03-20", "2026-04-29", "2026-05-04", "2026-05-05", "2026-05-06",
+                 "2026-07-20", "2026-08-11", "2026-09-21", "2026-09-22", "2026-09-23", "2026-10-12", "2026-11-03", "2026-11-23", "2026-12-31",
+                 "2027-01-01", "2027-01-11", "2027-02-11", "2027-02-23", "2027-03-22", "2027-04-29", "2027-05-03", "2027-05-04", "2027-05-05",
+                 "2027-07-19", "2027-08-11", "2027-09-20", "2027-09-23", "2027-10-11", "2027-11-03", "2027-11-23", "2027-12-31"],
+      "special": [],
+      "hours": {"source": "jpxh", "open": "09:00", "close": "15:30", "break": ["11:30", "12:30"]}
+    },
+    "XHKG": {
+      "source": "hkex",
+      "coverage": null,
+      "closed": null,
+      "special": null,
+      "hours": {"source": "hkex", "open": "09:30", "close": "16:00", "break": ["12:00", "13:00"]},
+      "unreadable": "La page des horaires porte les séances, pas la liste des jours fériés ; les deux adresses de calendrier essayées rendent 404."
+    },
+    "XKRX": {
+      "source": "krx",
+      "coverage": null,
+      "closed": null,
+      "special": null,
+      "hours": null,
+      "unreadable": "La page « Market Closing(Holiday) » rend 200 mais charge son tableau en JavaScript : le HTML gelé ne porte aucune date."
+    },
+    "XASX": {
+      "source": "asx",
+      "coverage": ["2026-01-01", "2027-12-31"],
+      "closed": ["2026-01-01", "2026-01-26", "2026-04-03", "2026-04-06", "2026-06-08", "2026-12-25", "2026-12-28",
+                 "2027-01-01", "2027-01-26", "2027-03-26", "2027-03-29", "2027-06-14", "2027-12-27", "2027-12-28"],
+      "special": [{"date": "2026-12-24", "kind": "early_close", "time": "14:10"},
+                  {"date": "2026-12-31", "kind": "early_close", "time": "14:10"},
+                  {"date": "2027-12-24", "kind": "early_close", "time": "14:10"},
+                  {"date": "2027-12-31", "kind": "early_close", "time": "14:10"}],
+      "hours": {"source": "asxh", "open": "09:59:45", "close": "16:00", "break": null,
+                "note": "Ouverture de la négociation continue « 09:59:45* (randomised 15 seconds) »."}
+    }
+  }
+}

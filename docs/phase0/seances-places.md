@@ -98,4 +98,59 @@ du front) derrière F11-1.
 
 ## 5. Résultats
 
-À écrire après la lecture.
+Lu le 2026-11-18 entre 12:47 et 12:51 UTC depuis le poste de Daoudi (pilote
+local), après le commit du protocole (`4537cd7`). Pages et empreintes :
+`docs/sources/places-calendriers-2026-11-18.md` ; transcription :
+`docs/phase0/seances-places-temoins.json` ; sortie :
+`docs/phase0/seances-places.json` (`exchange_calendars` 4.13.2, fenêtre bornée au
+2027-11-18, `last_session` du jour de la lecture). Rejoué par
+`tests/test_measure_seances_places.py`.
+
+| place | fenêtre jugée | C1 fermetures (opérateur / calendrier) | C2 séances spéciales | C3 horaires | sert |
+|---|---|---|---|---|---|
+| XNYS | 2026-01-01 → 2027-11-18 | **18 / 18**, zéro écart | 2 / 2, 13:00 | 09:30–16:00 | **oui** |
+| XNAS | 2026 seulement (la page ne porte que 2026) | **10 / 10** | 2 / 2, 13:00 | 09:30–16:00 | **oui** |
+| XTSE | 2026-01-01 → 2027-11-18 | **18 / 18** | 1 / 1, 13:00 | 09:30–16:00 | **oui** |
+| XLON | **2026-08-31** → 2027-11-18 (la page a retiré les jours passés) | **9 / 9** | 2 / 2, 12:30 | 08:00–16:30 | **oui** |
+| XPAR | 2026-01-01 → 2027-11-18 | **8 / 8** | dates 2 / 2, **heure non publiée** (non jugé) | **non publiés** hors connexion client (non jugé) | non |
+| XETR | 2026-01-01 → 2027-11-18 | **10 / 10** | **tombe** : clôture à 14:00 le 2026-12-30 au calendrier, la page dit seulement « deviating trading hours may apply » et renvoie à une circulaire | 09:00–17:30 | non |
+| XTKS | 2026-01-01 → 2027-11-18 | **34 / 34** (dont le 22 septembre 2026, férié par la règle du jour encadré) | aucune | 09:00–15:30, pause 11:30–12:30 | **oui** |
+| XHKG | — | liste illisible (C4) | — | — | non |
+| XKRX | — | liste chargée en JavaScript (C4) | — | — | non |
+| XASX | 2026-01-01 → 2027-11-18 | **12 / 12** (ANZAC Day 2027 ouvert, des deux côtés) | 2 / 2, 14:10 | **tombe à la lettre** : ouverture « 09:59:45, randomised 15 seconds » contre 10:00 | non |
+
+**Aucun écart de jour, nulle part** : sur les huit places dont la liste est
+lisible, 119 fermetures publiées, 119 au calendrier, les mêmes. Les trois places
+écartées le sont sur une **heure**, jamais sur un jour.
+
+**Écarts au protocole, dits ici et non corrigés au §3** : la fenêtre de Londres
+part du 2026-08-31 (premier jour que la page porte encore) ; celle du Nasdaq
+s'arrête au 2026-12-31 ; les horaires de Toronto, Londres, Tokyo et Sydney sont
+lus sur une seconde page du même opérateur (pages `tsxh`, `lse-params.xlsx`,
+`jpxh`, `asxh`), parce que la page du calendrier ne les porte pas.
+
+**Décision** (`decision` : `F11-1_route_a_la_requete`) : une place au moins par
+région tient (Amériques : XNYS, XNAS, XTSE ; Europe : XLON ; Asie-Pacifique :
+XTKS). **F11-1** code une route à la requête sur ces **cinq places et elles
+seules**, calcul local par `exchange_calendars`, sans lecture réseau ni table
+(donc ni cron ni `/health`), et un outil MCP en lecture. La pause de midi de
+Tokyo se sert comme un état fermé nommé. Une fermeture imprévisible n'est dans
+aucun calendrier : la réponse le dit.
+
+**Ce que la mesure ne dit pas, et comment le lever** :
+
+- **Paris** : il manque les horaires et l'heure des demi-journées, publiés
+  seulement sur `connect2.euronext.com` (connexion client) ou dans l'annexe de
+  fin d'année des Instructions 4-01/4-03. Le calendrier dit 09:00–17:30 et
+  14:05 les 24 et 31 décembre 2026 ; ces chiffres ne sont pas recoupés.
+- **Francfort** : la circulaire « Final trading session 2026 » (049/2026 ou
+  050/2026, publiée le 30 octobre) fixe l'heure du 30 décembre ; la lire
+  tranche l'écart dans un sens ou dans l'autre.
+- **Sydney** : l'écart est de quinze secondes au plus, aléatoire par
+  construction ; c'est une règle à fixer (heure nominale ou fenêtre), pas une
+  erreur de jour.
+- **Hong Kong et Séoul** : trouver la page de jours fériés lisible sans
+  JavaScript (ou la pièce PDF de l'opérateur).
+
+Ces quatre lectures font une étape à part, **F11-0b**, qui n'empêche pas F11-1 :
+une place recoupée plus tard s'ajoute à la liste servie sans changer la forme.

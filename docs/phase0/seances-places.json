@@ -1,0 +1,442 @@
+{
+  "version_calendrier": "4.13.2",
+  "fenetre": [
+    "2026-01-01",
+    "2027-11-18"
+  ],
+  "places": {
+    "XNYS": {
+      "mic": "XNYS",
+      "timezone": "America/New_York",
+      "fenetre": [
+        "2026-01-01",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 18,
+        "fermes_calendrier": 18,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 2,
+        "speciales_calendrier": 2,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-11-27": {
+            "kind": "early_close",
+            "time": "13:00"
+          },
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "13:00"
+          }
+        }
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "nyse",
+          "open": "09:30",
+          "close": "16:00",
+          "break": null
+        },
+        "calendrier": {
+          "open": "09:30",
+          "close": "16:00",
+          "break": null
+        }
+      },
+      "C3": true,
+      "C4": true,
+      "sert": true
+    },
+    "XNAS": {
+      "mic": "XNAS",
+      "timezone": "America/New_York",
+      "fenetre": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 10,
+        "fermes_calendrier": 10,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 2,
+        "speciales_calendrier": 2,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-11-27": {
+            "kind": "early_close",
+            "time": "13:00"
+          },
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "13:00"
+          }
+        }
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "nasdaq",
+          "open": "09:30",
+          "close": "16:00",
+          "break": null
+        },
+        "calendrier": {
+          "open": "09:30",
+          "close": "16:00",
+          "break": null
+        }
+      },
+      "C3": true,
+      "C4": true,
+      "sert": true
+    },
+    "XTSE": {
+      "mic": "XTSE",
+      "timezone": "America/Toronto",
+      "fenetre": [
+        "2026-01-01",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 18,
+        "fermes_calendrier": 18,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 1,
+        "speciales_calendrier": 1,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "13:00"
+          }
+        }
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "tsxh",
+          "open": "09:30",
+          "close": "16:00",
+          "break": null
+        },
+        "calendrier": {
+          "open": "09:30",
+          "close": "16:00",
+          "break": null
+        }
+      },
+      "C3": true,
+      "C4": true,
+      "sert": true
+    },
+    "XLON": {
+      "mic": "XLON",
+      "timezone": "Europe/London",
+      "fenetre": [
+        "2026-08-31",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 9,
+        "fermes_calendrier": 9,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 2,
+        "speciales_calendrier": 2,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "12:30"
+          },
+          "2026-12-31": {
+            "kind": "early_close",
+            "time": "12:30"
+          }
+        }
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "lse-params.xlsx",
+          "open": "08:00",
+          "close": "16:30",
+          "break": null
+        },
+        "calendrier": {
+          "open": "08:00",
+          "close": "16:30",
+          "break": null
+        }
+      },
+      "C3": true,
+      "C4": true,
+      "sert": true
+    },
+    "XPAR": {
+      "mic": "XPAR",
+      "timezone": "Europe/Paris",
+      "fenetre": [
+        "2026-01-01",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 8,
+        "fermes_calendrier": 8,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 2,
+        "speciales_calendrier": 2,
+        "ecarts": [],
+        "heures_non_publiees": [
+          "2026-12-24",
+          "2026-12-31"
+        ],
+        "calendrier": {
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "14:05"
+          },
+          "2026-12-31": {
+            "kind": "early_close",
+            "time": "14:05"
+          }
+        }
+      },
+      "C2": null,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": null,
+        "calendrier": {
+          "open": "09:00",
+          "close": "17:30",
+          "break": null
+        }
+      },
+      "C3": null,
+      "C4": true,
+      "sert": false
+    },
+    "XETR": {
+      "mic": "XETR",
+      "timezone": "Europe/Berlin",
+      "fenetre": [
+        "2026-01-01",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 10,
+        "fermes_calendrier": 10,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 0,
+        "speciales_calendrier": 1,
+        "ecarts": [
+          {
+            "date": "2026-12-30",
+            "operateur": null,
+            "calendrier": {
+              "kind": "early_close",
+              "time": "14:00"
+            }
+          }
+        ],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-12-30": {
+            "kind": "early_close",
+            "time": "14:00"
+          }
+        }
+      },
+      "C2": false,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "xetra",
+          "open": "09:00",
+          "close": "17:30",
+          "break": null
+        },
+        "calendrier": {
+          "open": "09:00",
+          "close": "17:30",
+          "break": null
+        }
+      },
+      "C3": true,
+      "C4": true,
+      "sert": false
+    },
+    "XTKS": {
+      "mic": "XTKS",
+      "timezone": "Asia/Tokyo",
+      "fenetre": [
+        "2026-01-01",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 34,
+        "fermes_calendrier": 34,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 0,
+        "speciales_calendrier": 0,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {}
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "jpxh",
+          "open": "09:00",
+          "close": "15:30",
+          "break": [
+            "11:30",
+            "12:30"
+          ]
+        },
+        "calendrier": {
+          "open": "09:00",
+          "close": "15:30",
+          "break": [
+            "11:30",
+            "12:30"
+          ]
+        }
+      },
+      "C3": true,
+      "C4": true,
+      "sert": true
+    },
+    "XHKG": {
+      "mic": "XHKG",
+      "timezone": "Asia/Hong_Kong",
+      "C1": null,
+      "C2": null,
+      "C3": null,
+      "C4": false,
+      "raison": "La page des horaires porte les séances, pas la liste des jours fériés ; les deux adresses de calendrier essayées rendent 404.",
+      "sert": false,
+      "hours_witness": {
+        "source": "hkex",
+        "open": "09:30",
+        "close": "16:00",
+        "break": [
+          "12:00",
+          "13:00"
+        ]
+      }
+    },
+    "XKRX": {
+      "mic": "XKRX",
+      "timezone": "Asia/Seoul",
+      "C1": null,
+      "C2": null,
+      "C3": null,
+      "C4": false,
+      "raison": "La page « Market Closing(Holiday) » rend 200 mais charge son tableau en JavaScript : le HTML gelé ne porte aucune date.",
+      "sert": false,
+      "hours_witness": null
+    },
+    "XASX": {
+      "mic": "XASX",
+      "timezone": "Australia/Sydney",
+      "fenetre": [
+        "2026-01-01",
+        "2027-11-18"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 12,
+        "fermes_calendrier": 12,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 2,
+        "speciales_calendrier": 2,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "14:10"
+          },
+          "2026-12-31": {
+            "kind": "early_close",
+            "time": "14:10"
+          }
+        }
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "asxh",
+          "open": "09:59:45",
+          "close": "16:00",
+          "break": null,
+          "note": "Ouverture de la négociation continue « 09:59:45* (randomised 15 seconds) »."
+        },
+        "calendrier": {
+          "open": "10:00",
+          "close": "16:00",
+          "break": null
+        }
+      },
+      "C3": false,
+      "C4": true,
+      "sert": false
+    }
+  },
+  "servies_par_region": {
+    "Amériques": [
+      "XNYS",
+      "XNAS",
+      "XTSE"
+    ],
+    "Europe": [
+      "XLON"
+    ],
+    "Asie-Pacifique": [
+      "XTKS"
+    ]
+  },
+  "decision": "F11-1_route_a_la_requete"
+}

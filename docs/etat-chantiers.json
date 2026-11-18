@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-18 13:45 UTC",
-      "reveil_precedent": "2026-11-18 13:36 UTC (pilote local, Opus) — F15 notée livrée (front#113, profil de volume)",
-      "reveil_prochain": "prochain réveil : F11-1 (route des séances sur les cinq places vérifiées), puis une ligne front ; les lignes SEC dès l'adresse de #339",
+      "mis_a_jour": "2026-11-18 14:10 UTC",
+      "reveil_precedent": "2026-11-18 13:36 UTC (pilote local, Opus) — F15 notée livrée (#398), puis F11-1, route et outil des séances des places (#399)",
+      "reveil_prochain": "prochain réveil : F13 (front, horloges des places), puis F12 (back) ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 165 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 167 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 230 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -272,6 +272,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-18 14:10 UTC", "etape": "Pilote local (Opus) : F11-1, l'état des bourses", "resultat": "FinTerminal sait dire, pour cinq bourses (New York ×2, Toronto, Londres, Tokyo), si elles sont ouvertes, en pause de midi ou fermées, pourquoi, et quand elles changent d'état (#399). Les cinq autres bourses sont nommées avec la raison pour laquelle elles ne sont pas encore servies.", "suite": "Les horloges des bourses à l'écran (F13), puis la route des performances sectorielles (F12)." },
     { "date": "2026-11-18 13:45 UTC", "etape": "Pilote local (Opus) : F15, le profil de volume est en ligne", "resultat": "À côté des bougies de chaque fiche, des barres montrent à quels prix il s'est échangé le plus d'actions sur la période (front#113, fusionnée à 13:30 UTC). C'est une estimation, et l'écran le dit avant tout chiffre.", "suite": "La route des séances des bourses (F11-1), sur les cinq bourses vérifiées." },
     { "date": "2026-11-18 13:15 UTC", "etape": "Pilote local (Opus) : F11-0, les séances des bourses — la vérification", "resultat": "J'ai comparé, jour par jour, le calendrier des bourses de FinTerminal avec ce que publient dix bourses elles-mêmes : New York (NYSE et Nasdaq), Toronto, Londres et Tokyo concordent sans un seul écart (#397). Paris, Francfort et Sydney diffèrent sur une heure, Hong Kong et Séoul n'ont pas de liste lisible : elles attendent.", "suite": "Une ligne front (F15, profil de volume), puis la route des séances (F11-1) sur les cinq bourses vérifiées." },
     { "date": "2026-11-18 12:50 UTC", "etape": "Pilote local (Sonnet) : R64-2, le simulateur d'objectif — l'affichage noté livré", "resultat": "La page Outils existe : elle calcule, avec le taux que tu saisis, combien tu auras, combien verser par mois ou en combien de temps tu atteins un montant, et montre à côté le résultat de la méthode courante « taux divisé par 12 » (front#112). Le lot R64 est clos ; le calcul servi par FinTerminal a été revérifié en production.", "suite": "La file n'a plus de ligne prête : le prochain réveil la complète depuis la liste « Reste à faire »." },

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-18 09:30 UTC",
-      "reveil_precedent": "2026-11-18 08:33 UTC (pilote local) — R62-1 : classement Fama-French 48 dans le screener (#387) ; #385 tranché (on reprend la table), #383 fermée en doublon de #386",
-      "reveil_prochain": "prochain réveil : front : R59-2 (titres de la Fed) puis R62-2 après déploiement et vérification au MCP ; back : R63 ou R64 ; les lignes SEC dès l'adresse de #339",
+      "mis_a_jour": "2026-11-18 09:40 UTC",
+      "reveil_precedent": "2026-11-18 09:25 UTC (pilote local) — R59-2 notée livrée (front#109, fusionnée à 09:21 UTC), le lot R59 se clôt",
+      "reveil_prochain": "prochain réveil : back : R63 (documents du FOMC) ; front : R62-2 (filtre Fama-French) ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 155 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 156 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 222 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -225,7 +225,7 @@
     { "ref": "R59", "type": "lot", "titre": "Portefeuille de titres de la Fed (SOMA)", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-18 en R59-0 / R59-1 / R59-2. P3 · Macro › Liquidité. Source : NY Fed, sans clé." },
     { "ref": "R59-0", "type": "lot", "titre": "Portefeuille de titres de la Fed — Phase 0", "etat": "LIVRÉ", "pr": "#376", "note": "Lu sur le poste le 2026-11-18. Tout tient (9/9 en 200 à 0,05 s, 1 219 semaines depuis 2003, 8 jours, détail Trésor égal au dollar au résumé, 4 341 o) sauf C7 (7,43 % de vides) et C5 : bloqué sur la source comme le protocole l'écrit. Les 815 vides sont tous antérieurs à la première détention ; depuis le 2014-05-21, 0 vide et identité 652/652." },
     { "ref": "R59-1", "type": "lot", "titre": "Portefeuille de titres de la Fed — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#386", "note": "Route /macro/soma/holdings et outil macro_fed_holdings (111 outils), depuis le 2014-05-21 (fenêtre choisie après la mesure, #375). Deux appels NY Fed à froid, cachés 6 h. Total, sept postes, variations sur une semaine et un an, compensation d'inflation des TIPS hors du total, profil d'échéances du Trésor servi seulement s'il se rapproche du résumé. Gel de R59-0 rejoué au dollar près. Payload MCP à vérifier après déploiement." },
-    { "ref": "R59-2", "type": "lot", "titre": "Portefeuille de titres de la Fed — l'affichage dans Macro › Liquidité", "etat": "PRÊT", "pr": "—", "note": "Front, après le déploiement de R59-1 et la vérification de son payload au MCP." },
+    { "ref": "R59-2", "type": "lot", "titre": "Portefeuille de titres de la Fed — l'affichage dans Macro › Liquidité", "etat": "LIVRÉ", "pr": "front#109", "note": "Fusionnée le 2026-11-18 à 09:21 UTC, le lot R59 se clôt. Section « Titres détenus par la Fed (SOMA) » sous « Liquidité Fed » : total, sept postes rangés sous lui seulement si l'identité tient, compensation TIPS hors du total, profil d'échéances du Trésor. 59 check:* à 0, smoke 21/21." },
     { "ref": "R60", "type": "lot", "titre": "Trafic des détroits et des ports", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-18 en R60-0 / R60-1 / R60-2. P3 · Macro › Énergie & commerce mondial. Source : FMI PortWatch, sans clé." },
     { "ref": "R60-0", "type": "lot", "titre": "Trafic des détroits et des ports — Phase 0", "etat": "LIVRÉ", "pr": "#377", "note": "Lu sur le poste le 2026-11-18. Tout tient : les 28 détroits sur 400 jours en 0,26 s, depuis 2019, aucun jour manquant, données à 3 jours, 8 ports sur 8 lisibles seuls, 37 Ko pour les 28 détroits. Seuls les tonnages ne somment pas exactement (arrondis à la tonne) : servis chacun seul. Décision : route à la requête, détroits et port à la demande." },
     { "ref": "R60-1", "type": "lot", "titre": "Trafic des détroits et des ports — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#378", "note": "Deux routes et deux outils MCP (109), à la requête, cache 6 h. Nombres de navires en décomposition, tonnages estimés chacun seul, jour absent null. Gel rejoué au chiffre, lu en réel : Ormuz 16 passages contre 559. Payload MCP vérifié le 2026-11-18 à 02:20 UTC : source imf_portwatch, count 28, as_of 2026-11-15 ; port276 « Dampier », 24 escales contre 33." },
@@ -264,6 +264,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-18 09:40 UTC", "etape": "Pilote local (Opus) : R59-2, les titres de la Fed — l'affichage noté livré", "resultat": "La page Macro montre maintenant ce que la Fed détient comme titres, poste par poste, avec la variation sur une semaine et sur un an (front#109). Le lot R59 est clos.", "suite": "R63 (documents du FOMC) côté back, puis R62-2 (filtre Fama-French dans le Screener) côté front." },
     { "date": "2026-11-18 09:30 UTC", "etape": "Pilote local (Opus) : R62-1, classement Fama-French dans le screener", "resultat": "Le screener sait maintenant ranger chaque société américaine dans l'une des 48 industries Fama-French (pétrole et gaz, pharmacie, puces…) au lieu des dix grandes divisions du régulateur, et filtrer dessus. Tu avais dit oui à la reprise de la table (#385).", "suite": "Vérifier au MCP après déploiement, puis l'affichage dans la page Screener (R62-2)." },
     { "date": "2026-11-18 08:45 UTC", "etape": "Pilote local (Opus) : R59-1, titres détenus par la Fed — la route et l'outil", "resultat": "FinTerminal sert maintenant, chaque semaine, ce que la Fed détient comme titres : 6 365 milliards de dollars au 10 novembre, en sept postes, avec la variation sur une semaine et sur un an, et le calendrier d'échéance de ses bons du Trésor (23 % arrivent à échéance dans l'année). Depuis mai 2014, comme Daoudi l'a accepté (#375).", "suite": "Vérifier au MCP après déploiement, puis R59-2 : l'affichage dans Macro › Liquidité." },
     { "date": "2026-11-18 07:55 UTC", "etape": "Pilote local (Opus) : R61-2 notée livrée, R59-1 débloquée", "resultat": "La page Macro montre maintenant, pour six indicateurs américains, le chiffre annoncé le jour de sa publication à côté du chiffre d'aujourd'hui (front#108, fusionnée à 07:39 UTC). Vérifié au MCP : les emplois sont révisés de 88,7 milliers en moyenne depuis 2016. Daoudi a accepté de servir les titres de la Fed depuis mai 2014 (#375).", "suite": "R59-1 : la route et l'outil des titres détenus par la Fed, depuis le 2014-05-21." },

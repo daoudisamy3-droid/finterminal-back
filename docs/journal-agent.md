@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 09:40 UTC — pilote local (Opus) : R59-2 notée livrée, le lot R59 se clôt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:25 UTC. `#339` sans nouvelle réponse (pas de relance). `#388` ouverte, CI en cours.
+- **Constat** : `front#109` (R59-2, titres détenus par la Fed) est fusionnée depuis 09:21 UTC ; la ligne était encore `PRÊT`.
+- **Écrit** : R59-2 passe `LIVRÉ` `front#109`, dans `#388` (mêmes lignes d'état, une seule PR plutôt que deux qui se contredisent).
+- **Suite** : back, R63 (documents du FOMC) ; front, R62-2.
+
 ## 2026-11-18 09:30 UTC — pilote local (Sonnet) : R59-1 et R62-1 vérifiées au MCP, R59-2 et R62-2 débloquées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (branche `verrou-agent` déjà existante : le commit de pose a dû prendre son parent), posé à 09:19 UTC ; aucune PR ouverte. `#339` sans nouvelle réponse (pas de relance).

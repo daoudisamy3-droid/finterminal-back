@@ -92,6 +92,15 @@ ICE_LICENSE_NOTE = (
     "d'historique (licence ICE). Premier point mesuré : 2023-09-18."
 )
 
+# Prime de terme : une estimation de modèle, pas un prix observé (famille de
+# RECESSION_PROBABILITY). Mesuré en Phase 0 R58-0 : à 0,25 point de DGS10 sur
+# 79,11 % des jours depuis 2000 et 100 % depuis 2015 (prime-de-terme.md §5).
+TERM_PREMIUM_NOTE = (
+    "Estimation du modèle Kim-Wright, non observable sur le marché. Elle suit le "
+    "rendement du Trésor à 10 ans à 0,25 point près sur 79,11 % des jours "
+    "depuis 2000 et sur 100 % des jours depuis 2015."
+)
+
 EXTENDED_SERIES: dict[str, SeriesSpec] = {
     # --- Courbe nominale ---------------------------------------------------
     "TREASURY_1M": SeriesSpec("DGS1MO", "Rendement du Trésor US à 1 mois", "percent", "daily", "rates", True),
@@ -109,6 +118,7 @@ EXTENDED_SERIES: dict[str, SeriesSpec] = {
     "IORB": SeriesSpec("IORB", "Taux de rémunération des réserves (IORB)", "percent", "daily", "rates", True),
     "FED_TARGET_UPPER": SeriesSpec("DFEDTARU", "Fourchette cible des Fed funds : borne haute", "percent", "daily", "rates", True),
     "FED_TARGET_LOWER": SeriesSpec("DFEDTARL", "Fourchette cible des Fed funds : borne basse", "percent", "daily", "rates", True),
+    "TERM_PREMIUM_10Y": SeriesSpec("THREEFYTP10", "Prime de terme du Trésor US à 10 ans (modèle Kim-Wright)", "percent", "daily", "rates", True, TERM_PREMIUM_NOTE),
     # --- Taux réels et inflation anticipée -----------------------------------
     "TIPS_5Y": SeriesSpec("DFII5", "Taux réel 5 ans (TIPS)", "percent", "daily", "real_rates", True),
     "TIPS_10Y": SeriesSpec("DFII10", "Taux réel 10 ans (TIPS)", "percent", "daily", "real_rates", True),
@@ -217,6 +227,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
         "TREASURY_10Y", "TREASURY_20Y", "TREASURY_30Y",
         "SPREAD_10Y_2Y", "SPREAD_10Y_3M",
         "EFFR", "SOFR", "IORB", "FED_TARGET_UPPER", "FED_TARGET_LOWER",
+        "TERM_PREMIUM_10Y",
     ),
     "real_rates": (
         "TIPS_5Y", "TIPS_10Y", "TIPS_30Y",

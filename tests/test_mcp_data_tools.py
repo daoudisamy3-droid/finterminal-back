@@ -547,7 +547,7 @@ def test_the_extended_description_states_its_guarantees(tools: dict):
 
 def test_the_series_tool_warns_about_the_ice_history_limit(tools: dict):
     text = tools["macro_us_series"].description
-    assert "3 ANS" in text and "licence ICE" in text and "72 clés" in text
+    assert "3 ANS" in text and "licence ICE" in text and "75 clés" in text
 
 
 def test_the_curve_description_says_the_dates_are_aligned(tools: dict):

@@ -91,7 +91,7 @@ UsSeriesKey = Literal[
     "OECD_LEADING_INDICATOR", "PCE", "QUITS_RATE", "RECESSION_PROBABILITY",
     "RESERVES", "RETAIL_SALES", "RRP_ON", "SAHM_RULE", "SLOOS_CI_LARGE",
     "SLOOS_CI_SMALL", "SOFR", "SPREAD_10Y_2Y", "SPREAD_10Y_3M", "STLFSI",
-    "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "TIPS_10Y", "TIPS_30Y", "TIPS_5Y",
+    "TERM_PREMIUM_10Y", "TGA_WEDNESDAY", "TGA_WEEKLY_AVG", "TIPS_10Y", "TIPS_30Y", "TIPS_5Y",
     "TREASURY_10Y", "TREASURY_1M", "TREASURY_1Y", "TREASURY_20Y",
     "TREASURY_2Y", "TREASURY_30Y", "TREASURY_3M", "TREASURY_3Y",
     "TREASURY_5Y", "TREASURY_6M", "TREASURY_7Y", "UNEMPLOYMENT", "VIX",
@@ -981,7 +981,7 @@ def register(server: FastMCP) -> None:
         Un quotidien depuis 2000 (~7 000 points) est REFUSÉ, pas tronqué :
         demander `frequency="m"` ou un `limit`.
 
-        72 clés : les 14 historiques et le registre étendu (courbe complète,
+        75 clés : les 14 historiques et le registre étendu (courbe complète,
         taux réels, points morts, crédit, liquidité Fed, cycle, stress,
         matières). `unit`, `frequency` et `note` sont servis pour les clés
         étendues. Les séries ICE BofA (`*_OAS`, `HIGH_YIELD_SPREAD`) n'ont

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-18 10:05 UTC",
-      "reveil_precedent": "2026-11-18 09:41 UTC (pilote local) — R63-0, Phase 0 des documents du FOMC (#389)",
-      "reveil_prochain": "prochain réveil : front : R62-2 (filtre Fama-French) ; back ensuite : R63-1 (documents du FOMC, la route) ; les lignes SEC dès l'adresse de #339",
+      "mis_a_jour": "2026-11-18 10:30 UTC",
+      "reveil_precedent": "2026-11-18 10:22 UTC (pilote local) — R62-2 notée livrée (front#110), le lot R62 se clôt",
+      "reveil_prochain": "prochain réveil : back : R63-1 (documents du FOMC, la route) ; front ensuite : R63-2 après R63-1 ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 157 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 158 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 225 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -237,7 +237,7 @@
     { "ref": "R62", "type": "lot", "titre": "Classement SIC et Fama-French", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-18 en R62-0 / R62-1 / R62-2. Table Fama-French 48 reprise sur décision de Daoudi (#385)." },
     { "ref": "R62-0", "type": "lot", "titre": "Classement Fama-French — Phase 0", "etat": "LIVRÉ", "pr": "#384", "note": "FF48 range 99,56 % des lignes à code SIC (FF12 86,32 %), 29 industries dans le manufacturier, filtre sur la colonne indexée en 0,0216 s. Aucune condition d'utilisation publiée : arbitrage #385, tranché « on la reprend »." },
     { "ref": "R62-1", "type": "lot", "titre": "Classement Fama-French — le filtre et les étiquettes du screener", "etat": "LIVRÉ", "pr": "#387", "note": "Table de 48 industries et 598 plages générée depuis le gel et recomparée à lui ; chaque ligne porte ff48 et ff48_number (null hors plage et dans le fourre-tout) ; paramètre ff48 sur la route et l'outil screener ; /options sert ff48_industries et ff48_source. Aucune colonne, aucun outil. Payload MCP à vérifier après déploiement." },
-    { "ref": "R62-2", "type": "lot", "titre": "Classement Fama-French — le filtre dans la page Screener", "etat": "PRÊT", "pr": "—", "note": "Front, après le déploiement de R62-1 et la vérification de son payload au MCP." },
+    { "ref": "R62-2", "type": "lot", "titre": "Classement Fama-French — le filtre dans la page Screener", "etat": "LIVRÉ", "pr": "front#110", "note": "Menu « Industrie Fama-French (48) » dans les filtres de découverte (47 industries, « Other » jamais proposé), colonne lue par le code de la ligne et jamais par le secteur, source citée. Fixture sortie des vraies routes ; 43 vérifications ; build, 60 check:* et smoke à 0. Le lot R62 se clôt." },
     { "ref": "R63", "type": "lot", "titre": "Documents du FOMC", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-18 en R63-0 / R63-1 / R63-2. P3 · Actualités. Source : Federal Reserve (domaine public, citer le Board, pas d'encadrement)." },
     { "ref": "R63-0", "type": "lot", "titre": "Documents du FOMC — Phase 0", "etat": "LIVRÉ", "pr": "#389", "note": "La page du calendrier de la Fed porte 57 réunions (2021 à 2027) ; les 46 réunions tenues ont communiqué, minutes et date de publication ; tout en 200, 0,145 s par document ; plus grosses minutes à 89 932 octets. C4 tombe à la lettre sur des communiqués qui ne sont pas du FOMC (écart réel nul) : décision page et flux" },
     { "ref": "R63-1", "type": "lot", "titre": "Documents du FOMC — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "Route à la requête, aucune table : liste des réunions avec liens et dates, réunions à venir, texte du communiqué et des minutes d'une réunion, flux en témoin de fraîcheur, source citée. Aucune lecture du ton" },
@@ -267,6 +267,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-18 10:30 UTC", "etape": "Pilote local (Opus) : R62-2, le filtre Fama-French noté livré", "resultat": "Le Screener range maintenant les sociétés américaines en 48 industries précises et filtre dessus, avec la source citée (front#110). Le lot R62 est clos.", "suite": "R63-1 (la route des documents du FOMC) côté back, puis son affichage (R63-2) côté front." },
     { "date": "2026-11-18 10:05 UTC", "etape": "Pilote local (Opus) : R63-0, documents du FOMC — la mesure", "resultat": "Vérifié que la page de la Fed liste toutes ses réunions de taux depuis 2021 (57, dont 9 à venir), chacune avec son communiqué et son compte rendu, sans trou ni retard : 46 sur 46. Les comptes rendus sortent 19 à 21 jours après la réunion (#389).", "suite": "R62-2 (filtre Fama-French dans le Screener) côté front, puis R63-1 (la route des documents du FOMC) côté back." },
     { "date": "2026-11-18 09:40 UTC", "etape": "Pilote local (Opus) : R59-2, les titres de la Fed — l'affichage noté livré", "resultat": "La page Macro montre maintenant ce que la Fed détient comme titres, poste par poste, avec la variation sur une semaine et sur un an (front#109). Le lot R59 est clos.", "suite": "R63 (documents du FOMC) côté back, puis R62-2 (filtre Fama-French dans le Screener) côté front." },
     { "date": "2026-11-18 09:30 UTC", "etape": "Pilote local (Opus) : R62-1, classement Fama-French dans le screener", "resultat": "Le screener sait maintenant ranger chaque société américaine dans l'une des 48 industries Fama-French (pétrole et gaz, pharmacie, puces…) au lieu des dix grandes divisions du régulateur, et filtrer dessus. Tu avais dit oui à la reprise de la table (#385).", "suite": "Vérifier au MCP après déploiement, puis l'affichage dans la page Screener (R62-2)." },

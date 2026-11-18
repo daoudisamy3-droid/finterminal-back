@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 10:30 UTC — pilote local (Opus) : R62-2 notée livrée, le lot R62 se clôt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:21 UTC ; aucune PR ouverte (back ni front). `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R63-0 (back) → front, R62-2.
+- **Constat** : `front#110` (R62-2, industrie Fama-French dans le Screener) est fusionnée depuis 10:18 UTC ; la ligne était encore `PRÊT`.
+- **Écrit** : R62-2 passe `LIVRÉ` `front#110`, avec ce que la PR front a mesuré (47 industries, 43 vérifications, build, 60 `check:*` et smoke à 0).
+- **Suite** : back, R63-1 (route et outil des documents du FOMC) ; front, R63-2 après elle.
+
 ## 2026-11-18 10:05 UTC — pilote local (Opus) : R63-0, documents du FOMC — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:41 UTC ; aucune PR ouverte. `#339` sans nouvelle réponse (pas de relance).

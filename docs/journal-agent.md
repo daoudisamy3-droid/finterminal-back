@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 09:30 UTC — pilote local (Opus) : R62-1, classement Fama-French dans le screener
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:33 UTC. **`#385` a sa réponse** (Daoudi, 08:29 UTC : « Oui on la reprend (si gratuit) ») : table reprise, ticket fermé. `#339` sans nouvelle réponse (pas de relance).
+- **`#383` fermée en doublon** : `#386` partait de sa branche et a porté tout son contenu sur `main` ; la fusionner aurait remis R59-1 en `PRÊT`.
+- **Choix** : dernière ligne livrée = R61-2 (front) → back ; R62 débloquée par `#385`, prise en tête et découpée R62-0 (`#384`) / R62-1 / R62-2.
+- **Fait** : table FF48 (48 industries, 598 plages) générée depuis le gel de R62-0 et recomparée à lui par un test ; `ff48` et `ff48_number` sur chaque ligne du screener, filtre `ff48` (route et outil), `ff48_industries` et `ff48_source` dans `/options`. Le fourre-tout « Other » n'est jamais servi (forme écrite en Phase 0). Aucune colonne, aucun outil (111).
+- **Exemple lu au MCP** : EOG (SIC 1311) est l'une des 144 lignes « Industries extractives » du périmètre par défaut, avec mines de lithium et d'or ; FF48 la range dans « Oil ».
+- **Reste** : payload MCP après déploiement (`screener(ff48="Oil")`), puis R62-2 (front).
+
 ## 2026-11-18 08:45 UTC — pilote local (Opus) : R59-1, titres détenus par la Fed — servi
 
 - **Entrée** : même réveil que l'entrée suivante, branche tirée de `#383` (fichiers d'état communs).

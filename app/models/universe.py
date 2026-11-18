@@ -457,6 +457,11 @@ class UniverseItem(BaseModel):
     sic: int | None = None
     sic_description: str | None = None
     sic_division: str | None = None
+    # Industrie Fama-French à 48 dérivée de `sic` par la table publiée
+    # (`app/services/fama_french.py`) : code court et numéro, `null` si le code
+    # n'est rangé dans aucune industrie nommée. Le libellé est dans `/options`.
+    ff48: str | None = None
+    ff48_number: int | None = None
     insider_buyers: int | None = None
     insider_window_start: date | None = None
     insider_window_end: date | None = None
@@ -547,6 +552,12 @@ class ScreenerOptions(BaseModel):
     # filtre qui rend zéro ligne. Chaque entrée porte sa lettre, son libellé et
     # son compte — `{"letter": "D", "label": "…", "count": 1234}`.
     sic_divisions: list[dict[str, Any]] = []
+    # Industries Fama-French 48 RÉELLEMENT peuplées, dans l'ordre de la source :
+    # numéro, code court, libellé publié et compte de lignes. Le fourre-tout
+    # « Other » n'y est jamais. `ff48_source` porte l'URL et le copyright de la
+    # table (arbitrage #385).
+    ff48_industries: list[dict[str, Any]] = []
+    ff48_source: dict[str, str] | None = None
     source: str = UNIVERSE_SOURCE
     snapshot_date: date | None = None
     snapshot_date_source: str | None = None

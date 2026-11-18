@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 13:10 UTC — pilote local (Sonnet) : la file est complétée (F11, F12, F15 passent `PRÊT`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:05 UTC. `#395` (R64-2 notée livrée) ouverte, CI en cours, laissée au pilote. `#339` : Daoudi a répondu « oui », mais l'adresse à déclarer manque toujours (pas de relance).
+- **Constat** : aucune ligne `PRÊT`. Les 64 feuilles de « Reste à faire » sont toutes déjà en file (R1 à R64) : l'onglet n'est pas vide, mais rien n'y était prêt. Restent livrées ou `BLOQUÉ` sur Daoudi.
+- **Écrit** : F11 (séances des places), F12 (performances sectorielles) et F15 (profil de volume) passent `PRÊT` : leur seul frein, « après le bloc équipe », a été levé par l'amendement de Daoudi du 2026-11-16. F13 et F14 restent derrière F11 et F12.
+- **Suite** : F11 en premier (back), puis une ligne front ; R53/R54 se closent avec F11/F12.
+
 ## 2026-11-18 12:50 UTC — pilote local (Sonnet) : R64-2 notée livrée, le lot R64 se clôt
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:38 UTC (premier push refusé : la branche existait, parent oublié, repris avec `-p`). Aucune PR back ouverte. `#339` sans nouvelle réponse (pas de relance).

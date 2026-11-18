@@ -4,9 +4,10 @@
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:42 UTC ; `#339` sans réponse sur l'adresse (pas de relance) ; aucune PR ouverte, back ni front.
 - **Choix** : dernière livrée = R58-1 (back) → R58-2 (front). `#373` fusionnée à 00:40:57, schéma MCP encore à 72 clés : déploiement non vérifié.
-- **Trouvé en préparant R58-2** : la note servie disait que la PRIME « suit le rendement du Trésor à 10 ans à 0,25 point près » ; C4 de R58-0 mesure `THREEFY10` (le 10 ans ajusté du modèle) contre `DGS10`. Prime 0,9864 % au 2026-11-13, 10 ans ≈ 4 % : phrase fausse, qu'aucun test ne voyait et que le front aurait rendue telle quelle.
+- **Trouvé en préparant R58-2** : la note servie disait que la PRIME « suit le rendement du Trésor à 10 ans à 0,25 point près » ; C4 de R58-0 mesure `THREEFY10` (le 10 ans ajusté du modèle) contre `DGS10`. Prime 0,9864 % au 2026-11-13, 10 ans observé 5,15 % (payload de production), 10 ans ajusté 5,13 % : phrase fausse, qu'aucun test ne voyait et que le front aurait rendue telle quelle.
 - **Fait** (`#374`, dette D21) : la note nomme `THREEFY10` et dit que la prime ne se compare pas au rendement observé ; mêmes nombres. Test rouge d'abord, puis 89 verts (macro étendue + outils MCP data).
-- **Suivant** : R58-2 dès `#373` et `#374` déployées (payload `macro_us_extended(['rates'])`, ligne `term_premium_10y`) ; puis R59.
+- **Mesuré au MCP** (00:55 UTC) : `macro_us_extended(['rates'])` en `cached: true`, sans ligne `term_premium_10y` — le groupe est caché 6 h sous `EXTENDED_CACHE_VERSION` `v1`, non incrémentée ; la ligne arrivera à l'expiration, sans recalcul à froid des sept groupes.
+- **Suivant** : R58-2 dès `#373` et `#374` déployées et la ligne servie (payload `macro_us_extended(['rates'])`, ligne `term_premium_10y`) ; puis R59.
 
 ## 2026-11-18 00:40 UTC — pilote local (Sonnet) : R58-1, la prime de terme au registre étendu
 

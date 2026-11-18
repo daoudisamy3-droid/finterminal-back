@@ -96,7 +96,7 @@ ICE_LICENSE_NOTE = (
 # RECESSION_PROBABILITY). Mesuré en Phase 0 R58-0 (prime-de-terme.md §5, S4) :
 # c'est le 10 ans AJUSTÉ par le modèle (THREEFY10), et non la prime, qui est à
 # 0,25 point de DGS10 sur 79,11 % des jours depuis 2000 et 100 % depuis 2015 —
-# la prime valait 0,9864 % au 2026-11-13, le 10 ans observé environ 4 % (D21).
+# la prime valait 0,9864 % au 2026-11-13, le 10 ans observé 5,15 % (D21).
 TERM_PREMIUM_NOTE = (
     "Estimation du modèle Kim-Wright, non observable sur le marché. Le rendement "
     "à 10 ans ajusté par ce même modèle (série THREEFY10, dont la prime est une "

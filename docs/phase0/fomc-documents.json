@@ -1,0 +1,189 @@
+{
+ "read_at": "2026-11-18T09:45:17Z",
+ "latency_median_s": {
+  "E1": 0.052,
+  "E2": 0.034,
+  "E3": 0.145,
+  "E3_max": 0.187
+ },
+ "E1_bytes": 166065,
+ "E2_items": 15,
+ "E2_fomc_items": 13,
+ "E3_documents": {
+  "statement": 48,
+  "minutes": 46,
+  "not_200": []
+ },
+ "meetings": 57,
+ "meetings_by_year": {
+  "2021": 8,
+  "2022": 8,
+  "2023": 8,
+  "2024": 8,
+  "2025": 9,
+  "2026": 8,
+  "2027": 8
+ },
+ "unparsed_dates": [],
+ "due_meetings": 46,
+ "holes": [],
+ "statement_date_is_end_date": {
+  "n": 48,
+  "match": 48,
+  "share": 1.0,
+  "mismatches": []
+ },
+ "minutes_date_is_statement_date": {
+  "n": 46,
+  "match": 46,
+  "share": 1.0
+ },
+ "minutes_released_after_meeting": {
+  "n": 46,
+  "after": 46
+ },
+ "feed_missing_from_page": [
+  {
+   "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+   "path": "/newsevents/pressreleases/monetary20261112a.htm",
+   "pub_date": "Thu, 12 Nov 2026 17:45:00 GMT"
+  },
+  {
+   "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+   "path": "/newsevents/pressreleases/monetary20261013a.htm",
+   "pub_date": "Tue, 13 Oct 2026 18:00:00 GMT"
+  },
+  {
+   "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+   "path": "/newsevents/pressreleases/monetary20261007a.htm",
+   "pub_date": "Wed, 7 Oct 2026 18:00:00 GMT"
+  },
+  {
+   "title": "Minutes of the Board's discount rate meetings on July 20 and July 29, 2026",
+   "path": "/newsevents/pressreleases/monetary20260825a.htm",
+   "pub_date": "Tue, 25 Aug 2026 18:00:00 GMT"
+  },
+  {
+   "title": "Minutes of the Federal Open Market Committee, July 28–29, 2026",
+   "path": "/newsevents/pressreleases/monetary20260819a.htm",
+   "pub_date": "Wed, 19 Aug 2026 18:00:00 GMT"
+  },
+  {
+   "title": "Minutes of the Board's discount rate meetings on June 8 and June 17, 2026",
+   "path": "/newsevents/pressreleases/monetary20260714a.htm",
+   "pub_date": "Tue, 14 Jul 2026 18:00:00 GMT"
+  },
+  {
+   "title": "Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy",
+   "path": "/newsevents/pressreleases/monetary20260709a.htm",
+   "pub_date": "Thu, 9 Jul 2026 19:00:00 GMT"
+  },
+  {
+   "title": "Minutes of the Federal Open Market Committee, June 16-17, 2026",
+   "path": "/newsevents/pressreleases/monetary20260708a.htm",
+   "pub_date": "Wed, 8 Jul 2026 18:00:00 GMT"
+  },
+  {
+   "title": "Minutes of the Board's discount rate meeting on April 20 and 29, 2026",
+   "path": "/newsevents/pressreleases/monetary20260526a.htm",
+   "pub_date": "Tue, 26 May 2026 18:00:00 GMT"
+  }
+ ],
+ "empty_texts": [],
+ "list_block_bytes_compact": 25022,
+ "criteria": {
+  "C1_on_request": true,
+  "C2_complete": true,
+  "C3_dates": true,
+  "C4_up_to_date": false,
+  "C5_text_and_size": true
+ },
+ "decision": "R63-1_reads_page_and_feed",
+ "descriptive": {
+  "unscheduled": [
+   {
+    "year": 2025,
+    "month": "August",
+    "days": "22 (notation vote)"
+   }
+  ],
+  "projections_meetings": 24,
+  "minutes_lag_days": {
+   "n": 46,
+   "min": 19,
+   "median": 21.0,
+   "max": 21
+  },
+  "statement_chars": {
+   "n": 48,
+   "min": 1039,
+   "median": 2453.0,
+   "max": 4124
+  },
+  "minutes_chars": {
+   "n": 46,
+   "min": 35961,
+   "median": 50316.5,
+   "max": 89836
+  },
+  "minutes_text_json_bytes_max": 89932,
+  "minutes_over_mcp_ceiling": 0,
+  "upcoming": [
+   {
+    "end_date": "2026-12-09",
+    "month": "December",
+    "days": "8-9*",
+    "projections": true
+   },
+   {
+    "end_date": "2027-01-27",
+    "month": "January",
+    "days": "26-27",
+    "projections": false
+   },
+   {
+    "end_date": "2027-03-17",
+    "month": "March",
+    "days": "16-17",
+    "projections": false
+   },
+   {
+    "end_date": "2027-04-28",
+    "month": "April",
+    "days": "27-28",
+    "projections": false
+   },
+   {
+    "end_date": "2027-06-09",
+    "month": "June",
+    "days": "8-9",
+    "projections": false
+   },
+   {
+    "end_date": "2027-07-28",
+    "month": "July",
+    "days": "27-28",
+    "projections": false
+   },
+   {
+    "end_date": "2027-09-15",
+    "month": "September",
+    "days": "14-15",
+    "projections": false
+   },
+   {
+    "end_date": "2027-10-27",
+    "month": "October",
+    "days": "26-27",
+    "projections": false
+   },
+   {
+    "end_date": "2027-11-17",
+    "month": "November",
+    "days": "16-17",
+    "projections": false
+   }
+  ],
+  "latest_held": "2026-10-28"
+ }
+}

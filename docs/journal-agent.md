@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 01:20 UTC — pilote local (Opus) : R59-0, titres de la Fed — mesuré, bloqué par sa propre règle
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:57 UTC ; `#339` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : R58-2 pas encore faisable — `macro_us_series('TERM_PREMIUM_10Y')` sert la note corrigée de D21, mais `macro_us_extended(['rates'])` est toujours `cached: true` sans ligne `term_premium_10y` à 01:00 UTC. Aucune autre ligne `F…` `PRÊT` → R59, découpée en R59-0 / 1 / 2.
+- **Mesuré** (`#376`, protocole `dc17909` poussé avant la lecture) : API SOMA de la NY Fed, 9/9 en 200 à ≤ 0,054 s, 1 219 semaines depuis 2003, 8 jours d'âge, détail Trésor (434 lignes) égal au dollar au résumé, bloc 4 341 o.
+- **Tombe** : C7 (815 cases vides, 7,43 %) et C5 lu sur toutes les dates (53,49 %). Décision écrite : **bloqué**. Hors protocole : tous les vides précèdent la première détention (`frn` avant 2014-05-21, `agencies` 2003-2008) ; depuis le 2014-05-21, 0 vide, identité 652/652. Le défaut est dans mon §3, pas dans la source.
+- **Bloqué** : changer la règle après avoir vu les chiffres n'est pas à moi → arbitrage `#375`, option A par défaut (servir depuis le 2014-05-21, fenêtre écrite « choisie après la mesure »).
+- **Suivant** : R58-2 dès que la ligne est servie ; R59-1 dès la réponse à `#375` ; sinon R60.
+
 ## 2026-11-18 01:00 UTC — pilote local (Opus) : D21, la note de la prime de terme corrigée avant son affichage
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:42 UTC ; `#339` sans réponse sur l'adresse (pas de relance) ; aucune PR ouverte, back ni front.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 01:45 UTC — pilote local (Opus) : R60-1, trafic des détroits et des ports — servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:32 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : dernière livrée = R60-0 (back) → front, mais R58-2 attend encore : `macro_us_extended(['rates'])` reste `cached: true` sans ligne `term_premium_10y` à 01:34 UTC. Aucune autre ligne front `PRÊT` → R60-1.
+- **Fait** (`#378`) : `/macro/portwatch/chokepoints` et `/macro/portwatch/ports/{port_id}`, outils `macro_chokepoints` et `macro_port_traffic` (109), cache 6 h. Navires en décomposition, tonnages estimés chacun seul, jour absent `null`.
+- **Vérifié** : gel de R60-0 rejoué au chiffre (21 tests) ; lu en réel depuis le poste par le vrai client : Ormuz 16 contre 559, Malacca 1 609, Dampier 24 escales contre 33, 39,7 Ko, 3,3 s à froid.
+- **Suivant** : R60-2 (front) après le déploiement de `#378` ; R58-2 dès la ligne servie ; R59-1 dès la réponse à `#375`.
+
 ## 2026-11-18 01:25 UTC — pilote local (Opus) : R60-0, trafic des détroits et des ports — mesuré, servir
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:14 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.

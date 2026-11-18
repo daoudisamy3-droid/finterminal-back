@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-18 01:25 UTC",
-      "reveil_precedent": "2026-11-18 01:25 UTC (pilote local) — R60-0 : trafic des détroits et des ports mesuré, route à la requête décidée (PR #377)",
-      "reveil_prochain": "prochain réveil : routine 01h-05h Paris — R58-2 (front) dès que la ligne de la prime de terme est servie ; sinon R60-1 ; R59-1 dès la réponse à #375 ; les lignes SEC dès l'adresse de #339",
+      "mis_a_jour": "2026-11-18 01:45 UTC",
+      "reveil_precedent": "2026-11-18 01:45 UTC (pilote local) — R60-1 : trafic des détroits et des ports servi (route et outils MCP, PR #378)",
+      "reveil_prochain": "prochain réveil : routine 01h-05h Paris — front : R58-2 dès que la ligne de la prime de terme est servie, sinon R60-2 après le déploiement de #378 ; R59-1 dès la réponse à #375 ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 146 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 147 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 216 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -228,8 +228,8 @@
     { "ref": "R59-2", "type": "lot", "titre": "Portefeuille de titres de la Fed — l'affichage dans Macro › Liquidité", "etat": "BLOQUÉ", "pr": "—", "note": "Front, après R59-1." },
     { "ref": "R60", "type": "lot", "titre": "Trafic des détroits et des ports", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-18 en R60-0 / R60-1 / R60-2. P3 · Macro › Énergie & commerce mondial. Source : FMI PortWatch, sans clé." },
     { "ref": "R60-0", "type": "lot", "titre": "Trafic des détroits et des ports — Phase 0", "etat": "LIVRÉ", "pr": "#377", "note": "Lu sur le poste le 2026-11-18. Tout tient : les 28 détroits sur 400 jours en 0,26 s, depuis 2019, aucun jour manquant, données à 3 jours, 8 ports sur 8 lisibles seuls, 37 Ko pour les 28 détroits. Seuls les tonnages ne somment pas exactement (arrondis à la tonne) : servis chacun seul. Décision : route à la requête, détroits et port à la demande." },
-    { "ref": "R60-1", "type": "lot", "titre": "Trafic des détroits et des ports — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "À la requête, cache de quelques heures. 28 détroits et un port par identifiant : 7 jours contre les mêmes 7 jours un an plus tôt, 52 semaines. Tonnage étiqueté estimation, jamais additionné ; jour absent null." },
-    { "ref": "R60-2", "type": "lot", "titre": "Trafic des détroits et des ports — l'affichage dans Macro › Énergie & commerce mondial", "etat": "BLOQUÉ", "pr": "—", "note": "Front, après R60-1." },
+    { "ref": "R60-1", "type": "lot", "titre": "Trafic des détroits et des ports — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#378", "note": "Deux routes et deux outils MCP (109), à la requête, cache 6 h. Nombres de navires en décomposition, tonnages estimés chacun seul, jour absent null. Gel rejoué au chiffre, lu en réel : Ormuz 16 passages contre 559. Payload MCP à vérifier après déploiement." },
+    { "ref": "R60-2", "type": "lot", "titre": "Trafic des détroits et des ports — l'affichage dans Macro › Énergie & commerce mondial", "etat": "PRÊT", "pr": "—", "note": "Front, après le déploiement de R60-1 (#378) : fixture sur la vraie route." },
     { "ref": "R61", "type": "lot", "titre": "Valeurs telles que publiées à l’époque, ampleur des révisions", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Exploration. Source : ALFRED." },
     { "ref": "R62", "type": "lot", "titre": "Classement SIC et Fama-French", "etat": "PRÊT", "pr": "—", "note": "P3 · Screener. Source : SEC submissions, edgartools. En partie fait : ['back #113', 'La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.']" },
     { "ref": "R63", "type": "lot", "titre": "Documents du FOMC", "etat": "PRÊT", "pr": "—", "note": "P3 · Actualités. Source : Federal Reserve." },
@@ -258,6 +258,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-18 01:45 UTC", "etape": "Pilote local (Opus) : R60-1, trafic des détroits et des ports — servi", "resultat": "FinTerminal sert maintenant, à la demande, les passages de navires dans les 28 grands détroits et les escales de n'importe quel port, comparés à la même semaine un an plus tôt. Ormuz : 16 passages contre 559 ; Dampier (minerai de Rio Tinto) : 24 escales contre 33.", "suite": "R60-2 (l'affichage) après le déploiement de #378 ; R58-2 dès que la ligne de la prime de terme est servie ; R59-1 dès la réponse à #375." },
     { "date": "2026-11-18 01:25 UTC", "etape": "Pilote local (Opus) : R60-0, trafic des détroits et des ports — mesuré", "resultat": "Le trafic quotidien des 28 grands détroits et canaux (et de n'importe quel port) se lit à la demande, gratuitement, à 3 jours près, sans un jour manquant depuis 2019. Ormuz : 16 passages la semaine dernière contre 559 un an plus tôt.", "suite": "R60-1 (la route) au prochain réveil back ; R58-2 (front) dès que la ligne de la prime de terme est servie ; R59-1 dès la réponse à #375." },
     { "date": "2026-11-18 00:40 UTC", "etape": "Pilote local (Sonnet) : R58-1, la prime de terme au registre étendu", "resultat": "La prime de terme à 10 ans est lisible par macro_us_series (75 clés), servie avec sa note : estimation de modèle, à 0,25 point du taux à 10 ans sur 79,11 % des jours depuis 2000 et 100 % depuis 2015.", "suite": "R58-2 (affichage, front) une fois #373 déployée ; R59 ensuite." },
     { "date": "2026-11-18 00:20 UTC", "etape": "Pilote local (Opus) : R58-0, prime de terme — la lecture faite sur le poste", "resultat": "La prime de terme à 10 ans est lisible, à jour (5 jours) et complète : verdict servir. Le modèle colle au taux à 10 ans réel depuis 2015, moins bien avant.", "suite": "R58-1 (la série au registre) après une ligne front ; R59 ensuite." },

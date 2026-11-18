@@ -4,7 +4,7 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-18 01:20 UTC",
-      "reveil_precedent": "2026-11-18 01:20 UTC (pilote local) — R59-0 : titres de la Fed mesurés, bloqué par la règle écrite d'avance, arbitrage #375 (PR #PRNUM)",
+      "reveil_precedent": "2026-11-18 01:20 UTC (pilote local) — R59-0 : titres de la Fed mesurés, bloqué par la règle écrite d'avance, arbitrage #375 (PR #376)",
       "reveil_prochain": "prochain réveil : routine 01h-05h Paris — R58-2 (front) dès que la ligne de la prime de terme est servie ; R59-1 dès la réponse à #375 ; sinon R60 ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -223,7 +223,7 @@
     { "ref": "R58-1", "type": "lot", "titre": "Prime de terme — la clé au registre étendu", "etat": "LIVRÉ", "pr": "#373", "note": "Clé TERM_PREMIUM_10Y (THREEFYTP10), groupe rates, Percent, quotidienne, note Kim-Wright et écart C4 mesuré (écart du 10 ans ajusté THREEFY10, pas de la prime : phrase corrigée par D21) ; 75 clés, aucun outil neuf." },
     { "ref": "R58-2", "type": "lot", "titre": "Prime de terme — l'affichage dans Macro › Courbe & taux réels", "etat": "PRÊT", "pr": "—", "note": "Front, après le déploiement de R58-1 (#373) et de D21 (note corrigée, rendue telle quelle)." },
     { "ref": "R59", "type": "lot", "titre": "Portefeuille de titres de la Fed (SOMA)", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-18 en R59-0 / R59-1 / R59-2. P3 · Macro › Liquidité. Source : NY Fed, sans clé." },
-    { "ref": "R59-0", "type": "lot", "titre": "Portefeuille de titres de la Fed — Phase 0", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "Lu sur le poste le 2026-11-18. Tout tient (9/9 en 200 à 0,05 s, 1 219 semaines depuis 2003, 8 jours, détail Trésor égal au dollar au résumé, 4 341 o) sauf C7 (7,43 % de vides) et C5 : bloqué sur la source comme le protocole l'écrit. Les 815 vides sont tous antérieurs à la première détention ; depuis le 2014-05-21, 0 vide et identité 652/652." },
+    { "ref": "R59-0", "type": "lot", "titre": "Portefeuille de titres de la Fed — Phase 0", "etat": "LIVRÉ", "pr": "#376", "note": "Lu sur le poste le 2026-11-18. Tout tient (9/9 en 200 à 0,05 s, 1 219 semaines depuis 2003, 8 jours, détail Trésor égal au dollar au résumé, 4 341 o) sauf C7 (7,43 % de vides) et C5 : bloqué sur la source comme le protocole l'écrit. Les 815 vides sont tous antérieurs à la première détention ; depuis le 2014-05-21, 0 vide et identité 652/652." },
     { "ref": "R59-1", "type": "lot", "titre": "Portefeuille de titres de la Fed — la route et l'outil MCP", "etat": "BLOQUÉ", "pr": "—", "note": "Arbitrage #375 sans réponse : option A par défaut, servir depuis le 2014-05-21 avec la fenêtre écrite « choisie après la mesure »." },
     { "ref": "R59-2", "type": "lot", "titre": "Portefeuille de titres de la Fed — l'affichage dans Macro › Liquidité", "etat": "BLOQUÉ", "pr": "—", "note": "Front, après R59-1." },
     { "ref": "R60", "type": "lot", "titre": "Trafic des détroits et des ports", "etat": "PRÊT", "pr": "—", "note": "P3 · Macro › Énergie & commerce mondial. Source : FMI PortWatch." },

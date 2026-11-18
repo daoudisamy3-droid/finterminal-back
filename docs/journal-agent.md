@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 03:25 UTC — pilote local (Sonnet) : R60-2, l'affichage des détroits — noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:13 UTC ; `#339` (adresse de contact) et `#375` sans nouvelle réponse (pas de relance) ; aucune PR back ouverte.
+- **Choix** : dernière ligne livrée = R61-0 (back) → ligne front R60-2. Constat : `front#107` était déjà fusionnée à 03:10 UTC (section « Détroits et canaux » de la page Macro, 80 vérifications, 57 `check:*` à 0) ; seule la file du back la disait `PRÊT`. Rien à recoder.
+- **Écrit** : R60-2 `LIVRÉ` (`front#107`), le lot R60 se clôt ; la route d'un port reste non branchée (aucune liste de ports servie), dit dans la ligne.
+- **Suivant** : ligne back R61-1 (API avec clé, vérifiable au MCP après déploiement), puis R62 / R63 / R64 ; R59-1 dès la réponse à `#375`.
+
 ## 2026-11-18 02:50 UTC — pilote local (Opus) : R61-0, valeurs telles que publiées (ALFRED) — mesuré, servir
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:29 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.

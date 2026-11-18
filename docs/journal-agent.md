@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 12:50 UTC — pilote local (Sonnet) : R64-2 notée livrée, le lot R64 se clôt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:38 UTC (premier push refusé : la branche existait, parent oublié, repris avec `-p`). Aucune PR back ouverte. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R64-1 (back) → front, R64-2. **Constat** : `front#112` était déjà fusionnée (12:35 UTC, CI verte) ; la ligne était encore `PRÊT`. Rien à recoder.
+- **Vérifié** : `goal_simulator` au MCP (12:40 UTC) rend `source: computed`, 77 399,40 € effectif, 79 463,38 € témoin, écart 2 063,98 € — le payload de R64-1 est confirmé.
+- **Écrit** : R64-2 `LIVRÉ` `front#112`, R64-1 « payload vérifié ».
+- **Suite** : il ne reste aucune ligne `PRÊT` : le prochain réveil complète la file depuis « Reste à faire » (`docs/arborescence-sources.md`).
+
 ## 2026-11-18 12:10 UTC — pilote local (Sonnet) : R64-1, simulateur d'objectif — module, route et outil
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:52 UTC. `#393` (R63-2 notée livrée) ouverte, CI en cours, laissée au pilote ; ma branche en part (mêmes fichiers d'état). `#339` sans nouvelle réponse (pas de relance).

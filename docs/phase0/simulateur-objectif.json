@@ -1,0 +1,47 @@
+{
+  "frozen_at": "2026-11-18T11:40:00Z",
+  "protocol_commit": "67fa0d3",
+  "exceljet": {
+    "source_doc": "docs/sources/exceljet-fv-pmt-nper-2026-11-18.md",
+    "note": "Transcription des exemples chiffrés. `tol` = la moitié du dernier chiffre affiché par la page (0,005 pour un montant au centime).",
+    "examples": [
+      {"id": "E01", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.05/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 693.56, "tol": 0.005},
+      {"id": "E02", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.05", "nper": 5, "pv": 10000, "fv": -60000, "type": 0, "expected": 8548.74, "tol": 0.005},
+      {"id": "E03", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.05/12", "nper": 60, "pv": -10000, "fv": 60000, "type": 0, "expected": -693.56, "tol": 0.005},
+      {"id": "E04", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.05/12", "nper": 60, "pv": 0, "fv": -60000, "type": 0, "expected": 882.27, "tol": 0.005},
+      {"id": "E05", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 833.33, "tol": 0.005},
+      {"id": "E06", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.05/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 1, "expected": 690.68, "tol": 0.005},
+      {"id": "E07", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.02/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 776.39, "tol": 0.005},
+      {"id": "E08", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.04/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 720.83, "tol": 0.005},
+      {"id": "E09", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.06/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 666.64, "tol": 0.005},
+      {"id": "E10", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.08/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 613.82, "tol": 0.005},
+      {"id": "E11", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.10/12", "nper": 60, "pv": 10000, "fv": -60000, "type": 0, "expected": 562.35, "tol": 0.005},
+      {"id": "E12", "page": "monthly-savings-needed-to-reach-goal", "fn": "pmt", "rate": "0.07/12", "nper": 120, "pv": 10000, "fv": -60000, "type": 0, "expected": 230.54, "tol": 0.005},
+      {"id": "E13", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 500, "pv": 10000, "fv": -60000, "type": 0, "expected": 78.26, "tol": 0.005},
+      {"id": "E14", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 500, "pv": 0, "fv": -60000, "type": 0, "expected": 97.51, "tol": 0.005},
+      {"id": "E15", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0", "pmt": 500, "pv": 10000, "fv": -60000, "type": 0, "expected": 100, "tol": 0.005},
+      {"id": "E16", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 500, "pv": 10000, "fv": -60000, "type": 1, "expected": 78.01, "tol": 0.005},
+      {"id": "E17", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": -500, "pv": -10000, "fv": 60000, "type": 0, "expected": 78.26, "tol": 0.005},
+      {"id": "E18", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 250, "pv": 10000, "fv": -60000, "type": 0, "expected": 129.6, "tol": 0.05},
+      {"id": "E19", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 750, "pv": 10000, "fv": -60000, "type": 0, "expected": 56.2, "tol": 0.05},
+      {"id": "E20", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 1000, "pv": 10000, "fv": -60000, "type": 0, "expected": 43.8, "tol": 0.05},
+      {"id": "E21", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 1500, "pv": 10000, "fv": -60000, "type": 0, "expected": 30.5, "tol": 0.05},
+      {"id": "E22", "page": "time-needed-to-reach-savings-goal", "fn": "nper_years", "rate": "0.07/12", "pmt": 500, "pv": 10000, "fv": -60000, "type": 0, "expected": 6.0, "tol": 0.05},
+      {"id": "E23", "page": "time-needed-to-reach-savings-goal", "fn": "nper", "rate": "0.05/12", "pmt": 0, "pv": 0, "fv": -60000, "type": 0, "expected": "#NUM!", "tol": null},
+      {"id": "E24", "page": "calculate-compound-interest", "fn": "fv", "rate": "0.05/12", "nper": 120, "pmt": 0, "pv": -1000, "type": 0, "expected": 1647, "tol": 0.5},
+      {"id": "E25", "page": "future-value-of-annuity", "fn": "fv", "rate": "0.07", "nper": 25, "pmt": -5000, "pv": 0, "type": 0, "expected": 316245.19, "tol": 0.005},
+      {"id": "E26", "page": "future-value-of-annuity", "fn": "fv", "rate": "0.07", "nper": 25, "pmt": -5000, "pv": 0, "type": 1, "expected": 338382.35, "tol": 0.005},
+      {"id": "E27", "page": "monthly-savings-needed-to-reach-goal", "fn": "effect_monthly_pct", "rate": "0.05", "expected": 5.12, "tol": 0.005}
+    ]
+  },
+  "daoudi": {
+    "read_at": "2026-11-18T11:24:45Z",
+    "read_by": "MCP FinTerminal (portfolio_summary, portfolio_dca)",
+    "current_value_eur": 327.9180877728643,
+    "current_value_field": "portfolio_summary.totals.current_value_eur (positions seules ; la liquidité cash_eur 130,01 EUR n'y est pas)",
+    "monthly_payment_eur": 150,
+    "monthly_payment_field": "portfolio_dca.target.min_eur (cible déclarée le 2026-09-07, borne basse, max_eur null)",
+    "witness_monthly_deposits_eur": {"2026-02": 22.74, "2026-03": 225.08, "2026-04": 0, "2026-05": 33.81, "2026-06": 0, "2026-07": 18.72, "2026-08": 127.79, "2026-09": 256.84, "2026-10": 0},
+    "witness_note": "versements réels des mois révolus servis par portfolio_dca (2026-11 en cours, exclu)"
+  }
+}

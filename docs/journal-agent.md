@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 23:20 UTC — routine cloud (créneau de minuit) : F12-0, performances sectorielles — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:03 UTC. `#398` fermée en doublon : son contenu est entré sur `main` par le squash de `#399`. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : F13 est une ligne front (le cloud ne voit pas le front) ; F11-0b exige cinq sites d'opérateurs, tous refusés au `CONNECT` → `BLOQUÉ` (cloud), au pilote local. Pris : F12, découpé F12-0 / F12-1.
+- **Fait** (`#400`) : protocole poussé avant la lecture (`3648f6e`), onze séries `ticker_ohlcv(1y)` et onze `markets_sector` lues au MCP et gelées, sonde `scripts.measure_performances_sectorielles`, 6 tests.
+- **Mesuré** : C1 11/11 ; C4 bijection ETF SPDR / secteur Yahoo 11/11 par `top_etfs` ; C5 4 002 o. **C2 échoue 0/11** : le `1y` de Yahoo commence le 2025-11-19, 2 jours après la borne d'un an — F12-1 lira `2y`. Clôture ajustée (`source_adj_close`), split 2:1 du 2025-12-05 sans saut.
+- **Suite** : F12-1 (route et outil).
+
 ## 2026-11-18 13:45 UTC — pilote local (Opus) : F15 notée livrée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 13:35 UTC), posé à 13:36 UTC. Aucune PR back ouverte. `#339` sans nouvelle réponse (pas de relance).

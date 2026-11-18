@@ -324,6 +324,11 @@ def test_the_term_premium_is_served_as_a_model_estimate_with_its_measured_gap():
     assert tp["value"] is not None
     assert "non observable sur le marché" in tp["note"]
     assert "79,11 %" in tp["note"] and "100 %" in tp["note"]
+    # D21 : C4 de R58-0 compare le 10 ans AJUSTÉ par le modèle (`THREEFY10`) à
+    # `DGS10`, pas la prime (0,99 % contre 5,15 % au 2026-11-13). La note doit
+    # nommer la série mesurée et ne jamais rapprocher la prime du 10 ans observé.
+    assert "THREEFY10" in tp["note"]
+    assert "Elle suit le rendement" not in tp["note"]
     # Un taux : variation en points, jamais en pourcentage d'un pourcentage.
     assert tp["change_1y_pct"] is None and tp["change_1y_abs"] is not None
 

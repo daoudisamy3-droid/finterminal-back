@@ -1,0 +1,263 @@
+{
+ "protocole": "docs/phase0/sic-fama-french.md",
+ "mesure_le": "2026-11-18T07:53:25Z",
+ "definition_lue_le": "2026-11-18T07:51:59Z",
+ "seuils": {
+  "C2_lignes_ignorees": 0,
+  "C3_couverture_min_pct": 95.0,
+  "C4_industries_peuplees_division_D_min": 5,
+  "C5_duree_max_s": 0.3,
+  "C7_octets_par_ligne_max": 80,
+  "C7_facettes_max_octets": 4096
+ },
+ "decoupages": {
+  "ff12": {
+   "fichier": "Siccodes12.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes12.zip",
+   "sha256_zip": "d801141acf039f2e06e6d4d9ba2b3992e9747a1d82fabd53ef21da4a3af79fff",
+   "industries": 12,
+   "plages": 49,
+   "codes_sic_couverts": 5450,
+   "lignes_vides": 11,
+   "lignes_ignorees": 0,
+   "exemples_ignorees": [],
+   "fourre_tout": [
+    12
+   ]
+  },
+  "ff48": {
+   "fichier": "Siccodes48.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes48.zip",
+   "sha256_zip": "f37edffc024fe7b91b794dd933244430da2de212df2549dc448c0dfcca45d740",
+   "industries": 48,
+   "plages": 598,
+   "codes_sic_couverts": 5054,
+   "lignes_vides": 47,
+   "lignes_ignorees": 0,
+   "exemples_ignorees": [],
+   "fourre_tout": [
+    48
+   ]
+  }
+ },
+ "criteres": {
+  "C2": {
+   "mesure": 0,
+   "seuil": 0,
+   "verdict": "pass"
+  },
+  "C3": {
+   "mesure": 99.56,
+   "decoupage": "ff48",
+   "seuil": 95.0,
+   "verdict": "pass"
+  },
+  "C6": {
+   "mesure": {
+    "ff12": {
+     "industries_peuplees": 11,
+     "part_fourre_tout_pct": 0.0
+    },
+    "ff48": {
+     "industries_peuplees": 47,
+     "part_fourre_tout_pct": 0.27
+    }
+   },
+   "verdict": "mesure"
+  },
+  "C4": {
+   "mesure": 29,
+   "division": "D (SIC 2000-3999)",
+   "lignes_division": 2173,
+   "industries": {
+    "Drugs": 736,
+    "MedEq": 204,
+    "Chips": 192,
+    "Mach": 128,
+    "Autos": 88,
+    "Chems": 87,
+    "ElcEq": 79,
+    "LabEq": 75,
+    "Hshld": 67,
+    "Food": 60,
+    "BldMt": 59,
+    "Comps": 59,
+    "Steel": 45,
+    "Aero": 41,
+    "Clths": 40,
+    "Toys": 27,
+    "Beer": 26,
+    "Paper": 20,
+    "Oil": 18,
+    "Books": 15,
+    "Boxes": 13,
+    "Rubbr": 13,
+    "Guns": 13,
+    "Ships": 13,
+    "FabPr": 12,
+    "Soda": 11,
+    "Txtls": 9,
+    "Smoke": 8,
+    "BusSv": 5
+   },
+   "seuil": 5,
+   "verdict": "pass"
+  },
+  "C5": {
+   "industrie": "Whlsl",
+   "choisie_sur": "le plus de codes SIC presents dans l univers",
+   "codes_presents_par_industrie_top5": [
+    [
+     "Whlsl",
+     30
+    ],
+    [
+     "BusSv",
+     26
+    ],
+    [
+     "Rtail",
+     25
+    ],
+    [
+     "Mach",
+     19
+    ],
+    [
+     "BldMt",
+     16
+    ]
+   ],
+   "plages_dans_la_definition": 41,
+   "codes_presents_dans_l_univers": 30,
+   "requete": {
+    "requete": "SELECT COUNT(*) FROM discovery_metrics WHERE sic = ANY(:codes)",
+    "codes_dans_le_filtre": 30,
+    "lignes": 110,
+    "duree_s": 0.0216
+   },
+   "seuil_s": 0.3,
+   "verdict": "pass"
+  },
+  "C7": {
+   "mesure": 119,
+   "octets_par_ligne_code_seul_pire_cas": 47,
+   "octets_par_ligne_pire_cas": 119,
+   "octets_facettes_pire_cas": 2488,
+   "seuils": {
+    "par_ligne": 80,
+    "facettes": 4096
+   },
+   "verdict": "fail"
+  }
+ },
+ "univers": {
+  "lignes_total": 7537,
+  "lignes_sans_sic": 1184,
+  "codes_sic_distincts": 387,
+  "lignes_avec_sic": 6353
+ },
+ "couverture": {
+  "ff12": {
+   "lignes_industrie_nommee": 5484,
+   "lignes_fourre_tout": 0,
+   "lignes_non_classees": 869,
+   "couverture_nommee_pct": 86.32,
+   "industries_peuplees": 11,
+   "codes_non_classes": {
+    "1000": 41,
+    "1040": 61,
+    "1090": 13,
+    "1400": 24,
+    "1520": 7,
+    "1531": 17,
+    "1540": 2,
+    "1600": 11,
+    "1623": 6,
+    "1700": 22,
+    "1731": 6,
+    "2400": 4,
+    "2421": 2,
+    "2430": 2,
+    "2451": 3,
+    "4011": 6,
+    "4100": 1,
+    "4210": 8,
+    "4213": 13,
+    "4220": 1,
+    "4400": 32,
+    "4412": 49,
+    "4512": 16,
+    "4513": 3,
+    "4522": 7,
+    "4581": 4,
+    "4610": 8,
+    "4700": 16,
+    "4731": 15,
+    "4950": 2,
+    "4953": 11,
+    "4955": 3,
+    "4991": 1,
+    "7000": 3,
+    "7011": 29,
+    "7310": 15,
+    "7311": 11,
+    "7320": 4,
+    "7331": 1,
+    "7340": 6,
+    "7350": 5,
+    "7359": 14,
+    "7361": 5,
+    "7363": 20,
+    "7380": 9,
+    "7381": 6,
+    "7389": 112,
+    "7500": 8,
+    "7510": 9,
+    "7812": 11,
+    "7819": 2,
+    "7830": 5,
+    "7841": 3,
+    "7900": 24,
+    "7948": 2,
+    "7990": 26,
+    "7997": 4,
+    "8111": 1,
+    "8200": 44,
+    "8351": 2,
+    "8700": 3,
+    "8711": 9,
+    "8731": 15,
+    "8734": 3,
+    "8741": 5,
+    "8742": 33,
+    "8744": 3
+   }
+  },
+  "ff48": {
+   "lignes_industrie_nommee": 6325,
+   "lignes_fourre_tout": 17,
+   "lignes_non_classees": 11,
+   "couverture_nommee_pct": 99.56,
+   "industries_peuplees": 47,
+   "codes_non_classes": {
+    "900": 1,
+    "3990": 10
+   }
+  }
+ },
+ "poids": {
+  "ff12": {
+   "octets_par_ligne_pire_cas": 119,
+   "octets_par_ligne_code_seul": 46,
+   "libelle_le_plus_long": "Manufacturing -- Machinery, Trucks, Planes, Off Furn, Paper, Com Printing",
+   "octets_facettes": 918
+  },
+  "ff48": {
+   "octets_par_ligne_pire_cas": 86,
+   "octets_par_ligne_code_seul": 47,
+   "libelle_le_plus_long": "Non-Metallic and Industrial Metal Mining",
+   "octets_facettes": 2488
+  }
+ }
+}

@@ -1,12 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-18 11:50 UTC — pilote local (Opus) : R64-0, simulateur d'objectif — Phase 0
+## 2026-11-18 11:35 UTC — pilote local (Opus) : R64-0, simulateur d'objectif — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:21 UTC. Aucune PR back ouverte ; `front#111` (R63-2) ouverte, CI verte, laissée au pilote. `#339` sans nouvelle réponse (pas de relance).
 - **Choix** : dernière ligne livrée = R63-1 (back) → front, mais R63-2 a déjà sa PR → back, R64, découpée R64-0 / R64-1 / R64-2 (le front ne calcule rien, le calcul vit au back).
 - **Fait** (`#392`) : protocole poussé avant la lecture (`67fa0d3`), sept pages Exceljet déposées avec empreinte, sonde `scripts.measure_simulateur_objectif` hors réseau.
 - **Mesuré** : 27 exemples Exceljet sur 27 ; FV 540/540 et NPER 144/144 contre une simulation ; **C2 tombé à la lettre** sur 4 PMT réinjectés (objectif 0 € à 1 200 mois), mensualités à 2,2·10⁻¹⁶ du PMT exact en rationnels ; l'écriture d'Excel perd 92 % à un taux de 1e-16, `expm1` retenue ; `taux/12` gonfle la valeur future de Daoudi jusqu'à +9,66 % → taux annuel effectif saisi, Exceljet en témoin.
 - **Trouvé** : sous taux négatif, le signe d'Excel inverse « déjà atteint » et « inatteignable » (4 cellules au premier passage) ; corrigé dans la sonde, écrit au §5.
+- **Vérifié au MCP** (11:33 UTC) : R63-1 déployée, `macro_fomc_meetings()` rend `source: federal_reserve`, 57 réunions, flux `ok`.
 - **Suite** : front, noter R63-2 dès la fusion de `front#111` ; back, R64-1.
 
 ## 2026-11-18 10:55 UTC — pilote local (Opus) : R63-1, documents du FOMC — la route et les deux outils

@@ -1,7 +1,7 @@
 # Exceljet — FV, PMT, NPER et leurs exemples d'épargne (lu le 2026-11-18)
 
 Méthode de la feuille R64 (« Simulateur d'objectif »). Pages téléchargées le
-2026-11-18 vers 11:30 UTC par `curl` depuis le poste (HTTP 200), auteur Dave
+2026-11-18 entre 11:24 et 11:27 UTC par `curl` depuis le poste (HTTP 200), auteur Dave
 Bruns (Exceljet). Les pages ne portent pas de date de mise à jour lisible dans
 le texte ; leur pied de page dit « © 2012-2026 Exceljet ». Seuls les passages
 utilisés sont transcrits ; la méthode est publique, aucun code n'est repris.

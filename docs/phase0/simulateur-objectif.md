@@ -102,7 +102,7 @@ période = taux/12 pour la grille, la convention n'y joue pas) ; `n` ∈ {1, 12,
 
 ## 4. Mesures
 
-Lu le 2026-11-18 entre 11:24 et 11:40 UTC (Exceljet par `curl` depuis le
+Lu le 2026-11-18 entre 11:24 et 11:27 UTC (Exceljet par `curl` depuis le
 poste, cas réel par le MCP). Trace complète : `python -m
 scripts.measure_simulateur_objectif --out <f>`, code de sortie 0.
 

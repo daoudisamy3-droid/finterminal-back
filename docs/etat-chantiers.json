@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-18 12:50 UTC",
-      "reveil_precedent": "2026-11-18 12:50 UTC (pilote local, Sonnet) — R64-2 notée livrée (front#112), le lot R64 se clôt",
-      "reveil_prochain": "prochain réveil : la file n'a plus de ligne PRÊT : la compléter depuis « Reste à faire » (docs/arborescence-sources.md) ; les lignes SEC dès l'adresse de #339",
+      "mis_a_jour": "2026-11-18 13:15 UTC",
+      "reveil_precedent": "2026-11-18 12:44 UTC (pilote local, Opus) — F11-0, Phase 0 des séances des places (#397) : cinq places sur dix tiennent",
+      "reveil_prochain": "prochain réveil : une ligne front PRÊT (F15, profil de volume), puis F11-1 (route des séances) ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 163 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 228 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 164 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 230 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -87,7 +87,9 @@
     { "ref": "F9a", "type": "lot", "titre": "Front — afficher la fiche d'ordre", "etat": "LIVRÉ", "pr": "front#81", "note": "Sous-onglet « Fiche d'ordre » de Portefeuille, sur /portfolio/order-ticket : limit_exceeded true ou null jamais false, trois montants d'équilibre côte à côte, frais observé à quatre décimales, un null du barème jamais zéro, le 422 d'une place refusée est une réponse. Fixtures de la vraie route. check:order-ticket 91 vérifications." },
     { "ref": "F9b", "type": "lot", "titre": "Front — afficher le dimensionnement selon la volatilité", "etat": "LIVRÉ", "pr": "front#82", "note": "Cinquième sous-onglet « Taille selon la volatilité » de Portefeuille, sur /portfolio/sizing (v1) : plafonds (binding, passes) lus avant les poids, ligne sans σ jamais à 0 %, sans montant pas de panier, portefeuille vide = une valeur. Devise du panier lue dans base_currency, jamais dans le suffixe _eur des champs (dette D15). Fixture de la vraie route sur titres publics. check:sizing 81 vérifications, 34 check:* à 0, smoke 21/21." },
     { "ref": "F10", "type": "lot", "titre": "Front — afficher la courbe des taux euro", "etat": "LIVRÉ", "pr": "front#84", "note": "Fusionnée le 2026-11-16 à 12:24 UTC. Section « Courbe des taux zone euro » de la page Macro, sur /macro/eu/curve : modèle nommé avant les chiffres (courbe ajustée, pas des points cotés), deux variantes AAA et toutes notations côte à côte sans défaut, Bund 10 ans à part. Au 13/11 : 3,41 % contre 4,00 % au 10 ans. check:macro-eu-curve 82 vérifications, 35 check:* à 0, smoke 21/21." },
-    { "ref": "F11", "type": "lot", "titre": "Back — route « séances des places » (ouvert, fermé, prochaine ouverture)", "etat": "PRÊT", "pr": "—", "note": "file complétée le 2026-11-18 (amendement du 2026-11-16). Préalable des horloges (F13). Feuille existante : « État des séances par région ». Candidat exchange_calendars, à passer au crible Gitingest + GitDiagram + licence avant toute adoption." },
+    { "ref": "F11-0", "type": "lot", "titre": "Back — séances des places : Phase 0", "etat": "LIVRÉ", "pr": "#397", "note": "exchange_calendars au crible (Apache-2.0, actif, déjà épinglé). Aucun écart de jour : 119 fermetures publiées sur huit places, 119 au calendrier. Servies : XNYS, XNAS, XTSE, XLON, XTKS. Écartées sur une heure : Paris, Francfort, Sydney ; Hong Kong et Séoul illisibles. docs/phase0/seances-places.md" },
+    { "ref": "F11-1", "type": "lot", "titre": "Back — route « séances des places » et outil MCP", "etat": "PRÊT", "pr": "—", "note": "Sur les cinq places de F11-0 : ouverte, fermée ou en pause, prochaine ouverture et fermeture, calcul local sans réseau ni table. Préalable des horloges (F13). Clôt R53." },
+    { "ref": "F11-0b", "type": "lot", "titre": "Back — séances des places : Paris, Francfort, Sydney, Hong Kong, Séoul", "etat": "PRÊT", "pr": "—", "note": "Après F11-1. Circulaire de fin d'année de Deutsche Börse, règle de l'ouverture aléatoire de Sydney, listes HKEX et KRX lisibles ; Paris : horaires derrière la connexion client Euronext, peut demander Daoudi." },
     { "ref": "F12", "type": "lot", "titre": "Back — route des performances sectorielles (11 ETF SPDR : jour, semaine, mois, 1 an)", "etat": "PRÊT", "pr": "—", "note": "file complétée le 2026-11-18 (amendement du 2026-11-16). Préalable de la carte des secteurs (F14). Les ETF suivent GICS, les poids servis la taxonomie Yahoo : le rapprochement se mesure avant de colorer quoi que ce soit." },
     { "ref": "F13", "type": "lot", "titre": "Front — horloges des places", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Après F11." },
     { "ref": "F14", "type": "lot", "titre": "Front — carte des secteurs colorée selon la période", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Après F12." },
@@ -270,6 +272,7 @@
     { "ref": "D13", "type": "dette", "titre": "les ratios fondés sur l'EV et le prix mêlent deux devises", "etat": "LIVRÉ", "pr": "#271 (contenu de #270)", "note": "Phase 0 sur six sociétés à deux cotations : six clés touchées (P/B ASML x56, P/S SONY -99 %, ratios d'EV, rendement, taux de distribution), deux indéterminées (les PER, NVO -6,5 %), dix saines (≤ 1,3 %). Sur une cotation dont la devise diffère de celle des comptes, les huit sortent à null, currency_check nomme les clés et la raison, aucune conversion. Prix : le PER de NVO, RIO.L, UL disparaît. Payload MCP à vérifier après déploiement : ticker_ratios(\"NVO\") → enterpriseToEbitda null." }
   ],
   "journal": [
+    { "date": "2026-11-18 13:15 UTC", "etape": "Pilote local (Opus) : F11-0, les séances des bourses — la vérification", "resultat": "J'ai comparé, jour par jour, le calendrier des bourses de FinTerminal avec ce que publient dix bourses elles-mêmes : New York (NYSE et Nasdaq), Toronto, Londres et Tokyo concordent sans un seul écart (#397). Paris, Francfort et Sydney diffèrent sur une heure, Hong Kong et Séoul n'ont pas de liste lisible : elles attendent.", "suite": "Une ligne front (F15, profil de volume), puis la route des séances (F11-1) sur les cinq bourses vérifiées." },
     { "date": "2026-11-18 12:50 UTC", "etape": "Pilote local (Sonnet) : R64-2, le simulateur d'objectif — l'affichage noté livré", "resultat": "La page Outils existe : elle calcule, avec le taux que tu saisis, combien tu auras, combien verser par mois ou en combien de temps tu atteins un montant, et montre à côté le résultat de la méthode courante « taux divisé par 12 » (front#112). Le lot R64 est clos ; le calcul servi par FinTerminal a été revérifié en production.", "suite": "La file n'a plus de ligne prête : le prochain réveil la complète depuis la liste « Reste à faire »." },
     { "date": "2026-11-18 11:55 UTC", "etape": "Pilote local (Opus) : R63-2, les réunions de la Fed — l'affichage noté livré", "resultat": "La page Actualités montre maintenant toutes les réunions de taux de la Fed, passées et à venir, avec leur communiqué et leur compte rendu officiels lisibles d'un clic (front#111). Le lot R63 est clos.", "suite": "R64-1 (le calcul du simulateur d'objectif) côté back, puis son formulaire (R64-2) côté front." },
     { "date": "2026-11-18 11:35 UTC", "etape": "Pilote local (Opus) : R64-0, simulateur d'objectif — la mesure", "resultat": "Vérifié que les calculs « combien j'aurai / combien verser / en combien de temps » retrouvent au centime les 27 exemples publiés d'Exceljet. Trouvé : diviser le taux annuel par 12, comme Excel, gonfle le résultat (jusqu'à +9,66 % sur 30 ans à 10 %) ; le simulateur prendra un taux annuel effectif et montrera l'autre chiffre à côté.", "suite": "Back : R64-1, le calcul servi par l'API et le MCP ; puis le formulaire côté front (R64-2)." },

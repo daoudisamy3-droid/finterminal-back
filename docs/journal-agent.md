@@ -1,5 +1,22 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 12:10 UTC — pilote local (Sonnet) : R64-1, simulateur d'objectif — module, route et outil
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:52 UTC. `#393` (R63-2 notée livrée) ouverte, CI en cours, laissée au pilote ; ma branche en part (mêmes fichiers d'état). `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R63-2 (front) → back, R64-1, Phase 0 déjà rendue (R64-0).
+- **Fait** (`#394`) : `app/services/goal_simulator.py` (pur), `GET /api/v1/goal/simulate`, outil `goal_simulator` (114). Taux effectif saisi, témoin `taux/12` avec écart ; mois entiers arrondis au-dessus ; `null` nommé.
+- **Vérifié** : 258 tests dont les 27 exemples Exceljet, FV contre le solde mois par mois, PMT contre le PMT exact en rationnels, NPER atteint à ⌈x⌉ et pas avant. Sur le cas de Daoudi (327,92 € + 150 €/mois, 20 ans, 7 %) : 77 399,40 € effectif, 79 463,38 € au témoin.
+- **Trouvé** : un départ de 1 000 € à 15 % sur 100 ans atteint seul 1 M€ ; le drapeau du versement négatif est donc `start_alone_reaches_target` (départ grossi), pas « départ > objectif ».
+- **Suite** : payload MCP à vérifier après déploiement, puis R64-2 (front, formulaire).
+
+## 2026-11-18 11:55 UTC — pilote local (Opus) : R63-2 notée livrée, le lot R63 se clôt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:47 UTC ; aucune PR back ouverte. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R64-0 (back) → front, R63-2.
+- **Constat** : `front#111` (R63-2, réunions du FOMC dans Actualités) est fusionnée depuis 11:42 UTC ; la ligne était encore `BLOQUÉ`.
+- **Écrit** : R63-2 passe `LIVRÉ` `front#111`, avec ce que la PR front a mesuré (fixture des vraies routes identique à la production, `check:fomc` 101 vérifications, build, 61 `check:*` et smoke à 0).
+- **Suite** : back, R64-1 (module, route et outil du simulateur) ; front, R64-2 après elle.
+
 ## 2026-11-18 11:35 UTC — pilote local (Opus) : R64-0, simulateur d'objectif — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:21 UTC. Aucune PR back ouverte ; `front#111` (R63-2) ouverte, CI verte, laissée au pilote. `#339` sans nouvelle réponse (pas de relance).

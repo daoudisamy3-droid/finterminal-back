@@ -28,6 +28,7 @@ from app.routes.discovery import router as discovery_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
 from app.routes.exclusions import router as exclusions_router
 from app.routes.fund import router as fund_router
+from app.routes.goal import router as goal_router
 from app.routes.halal import router as halal_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
@@ -429,6 +430,7 @@ app.include_router(portfolio_router)
 # additionner les deux. Trois routes, toutes en lecture — l'écriture passe
 # par deux scripts locaux (`app/routes/fund.py` dit pourquoi).
 app.include_router(fund_router)
+app.include_router(goal_router)
 # Liste d'exclusion éthique. Préfixe propre (`/api/v1/exclusions`) et non un
 # sous-chemin de `/halal` : une exclusion est l'appartenance littérale d'un nom
 # à une liste publiée, là où le statut charia est un verdict que ce dépôt ne

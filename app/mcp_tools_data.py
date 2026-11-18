@@ -1406,6 +1406,53 @@ def register(server: FastMCP) -> None:
         """
         return await relay_get("/api/v1/macro/primary-dealers/positions")
 
+    @server.tool()
+    async def macro_chokepoints() -> dict[str, Any]:
+        """Passages des navires dans les 28 détroits et canaux (FMI PortWatch), sans verdict.
+
+        Aucun paramètre. Par détroit (`chokepoints`, triés par identifiant) :
+        `passages.total`, `.cargo`, `.tanker` — chacun `last_7d` (somme des
+        7 derniers jours publiés), `same_7d_year_ago` (les mêmes 7 jours,
+        364 jours plus tôt), `change_pct`. `total = cargo + tanker` (mesuré
+        sur 100 % des lignes). `weekly_passages` = 52 semaines de passages.
+        Ce sont des mesures, pas un signal.
+
+        TONNAGE : `capacity_estimated_t` est une ESTIMATION de PortWatch
+        (charge estimée × port en lourd), servie seule et jamais additionnée.
+
+        `null` = un jour manque dans la somme ; un `0` est un zéro publié
+        (`zero_passage_days` les compte : Ormuz en a eu).
+
+        FRAÎCHEUR : lots HEBDOMADAIRES ; `as_of` = dernière date publiée,
+        `data_age_days` peut dépasser une semaine.
+
+        Citation demandée par la source dans `citation`. Enveloppe
+        `{source, data}` ; `source: "imf_portwatch"`.
+        """
+        return await relay_get("/api/v1/macro/portwatch/chokepoints")
+
+    @server.tool()
+    async def macro_port_traffic(
+        port_id: Annotated[str, Field(pattern=r"^port\d{1,6}$")],
+    ) -> dict[str, Any]:
+        """Escales et échanges estimés d'UN port (FMI PortWatch), sans verdict.
+
+        `port_id` : identifiant PortWatch, forme `port<nombre>` — ex.
+        `port276` Dampier, `port264` Corpus Christi, `port481` Houston,
+        `port1114` Rotterdam, `port1188` Shanghai, `port1201` Singapour,
+        `port664` Los Angeles-Long Beach, `port1091` Ras Tanura. Autre forme :
+        422. Aucune ligne sur 400 jours : 404 `data_unavailable`.
+
+        `port.port_calls` (escales), `port.import_estimated_t` et
+        `port.export_estimated_t` (tonnages ESTIMÉS, chacun seul) :
+        `last_7d`, `same_7d_year_ago` (364 jours plus tôt), `change_pct`.
+        `weekly_port_calls` = 52 semaines. Données hebdomadaires (`as_of`).
+        Ce sont des mesures, pas un signal.
+
+        Enveloppe `{source, data}` ; `source: "imf_portwatch"`.
+        """
+        return await relay_get(f"/api/v1/macro/portwatch/ports/{port_id}")
+
     # --- Énergie (EIA) ------------------------------------------------------
 
     @server.tool()

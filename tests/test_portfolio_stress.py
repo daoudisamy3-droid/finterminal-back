@@ -1446,7 +1446,7 @@ def test_the_MCP_tool_exists_and_is_counted_PER_MODULE():
     register_discovery(server)
     names = {t.name for t in asyncio.run(server.list_tools())}
     assert "portfolio_historical_stress" in names
-    assert len(names) == 60  # + `macro_us_gdpnow` (R24-1b, lecture), puis `macro_primary_dealers` (R55-1, lecture : relaie la NY Fed, n'écrit rien), puis `markets_splits_calendar` (R57-1, lecture : relaie le calendrier de Yahoo, n'écrit rien)
+    assert len(names) == 62  # + `macro_us_gdpnow` (R24-1b, lecture), puis `macro_primary_dealers` (R55-1, lecture : relaie la NY Fed, n'écrit rien), puis `markets_splits_calendar` (R57-1, lecture : relaie le calendrier de Yahoo, n'écrit rien), puis `macro_chokepoints` et `macro_port_traffic` (R60-1, lecture : relaient le FMI PortWatch, n'écrivent rien)
     # L'outil est en LECTURE SEULE, comme tout le périmètre MCP.
     assert not any(
         v in "portfolio_historical_stress"

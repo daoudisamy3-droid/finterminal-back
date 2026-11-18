@@ -151,6 +151,16 @@ NYFED_BASE_URL: str = "https://markets.newyorkfed.org/api"
 NYFED_RATE_LIMIT_PER_SEC: float = 4.0
 NYFED_RATE_BURST: int = 20
 
+# --- FMI PortWatch (trafic des détroits et des ports) -----------------------
+#
+# Services ArcGIS publics, sans clé (R60-0 : 28 détroits sur 400 jours en
+# 0,257 s, 2 pages ; un port en moins de 0,05 s). Budget PROPRE,
+# `PORTWATCH_LIMITER` : ArcGIS ne publie pas de plafond pour ces services, une
+# réponse coûte 1 à 2 appels, cachés 6 h.
+PORTWATCH_BASE_URL: str = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
+PORTWATCH_RATE_LIMIT_PER_SEC: float = 4.0
+PORTWATCH_RATE_BURST: int = 10
+
 # --- EIA (U.S. Energy Information Administration) ---------------------------
 #
 # DEUX SURFACES, ET UNE SEULE DEMANDE UNE CLÉ.
@@ -464,6 +474,9 @@ CACHE_TTL: dict[str, int] = {
     # (R55-0 §5.4). 6 h pour la raison de `cftc_cot` ; 19 appels de moins de
     # 0,1 s toutes les 6 h au plus.
     "nyfed_pd": 21600,
+    # PortWatch : lots hebdomadaires (dernière édition déclarée des deux
+    # services le 2026-11-17, R60-0 §3 C4). 6 h pour la raison de `cftc_cot`.
+    "portwatch": 21600,
     # Rapports hebdomadaires EIA. Le TTL se cale sur la fréquence de
     # CHANGEMENT, qui est ici celle de publication : le WPSR paraît le
     # mercredi 10:30 ET, le WNGSR le jeudi 10:30 ET, et entre deux

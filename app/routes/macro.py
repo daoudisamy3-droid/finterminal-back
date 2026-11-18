@@ -18,6 +18,9 @@ en 200, jamais 500 ; paramètre invalide en 422 avant tout appel.
 Primary dealers (`docs/phase0/primary-dealers.md`) : `/primary-dealers/positions`
 (NY Fed), à la requête comme la CFTC, sans paramètre.
 
+Trafic maritime (`docs/phase0/portwatch.md`) : `/portwatch/chokepoints` et
+`/portwatch/ports/{port_id}` (FMI PortWatch), à la requête, cachés 6 h.
+
 Énergie (`docs/eia-energy.md`) : `/energy/petroleum` et `/energy/gas-storage`
 (EIA). Les deux répondent **sans aucune clé** ; `EIA_API_KEY` n'ouvre que le
 bloc `seasonal` du pétrole, dont la raison d'indisponibilité nomme la variable
@@ -43,12 +46,14 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy import select
 
 from app.cache import Cache
 from app.config import CACHE_TTL
 from app.db import database as db_module
 from app.db.models import MacroRegimeStress
+from app.models.responses import ErrorResponse
 from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
 from app.services import euro_curve
@@ -63,6 +68,7 @@ from app.services.ecb import EcbClient
 from app.services.eia import EiaClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
 from app.services.nyfed import NyFedClient
+from app.services.portwatch import PORT_ID_RE, PortWatchClient
 
 logger = logging.getLogger(__name__)
 
@@ -94,7 +100,7 @@ def today_local() -> date:
     d'hier à un aujourd'hui qui a changé, la date cesse d'être future, le 422
     devient 200 — et l'appel sortant que le test interdit PART réellement.
 
-    Les SIX lectures d'horloge du module passent par ici, pas seulement les
+    Les HUIT lectures d'horloge du module passent par ici, pas seulement les
     deux de `_reject_future`. Figer une horloge en laissant les autres lire le
     temps réel est exactement l'asymétrie qui avait rendu invisible le défaut
     de `/analyst-actions` : les deux chemins affichaient le même nombre, et
@@ -731,6 +737,59 @@ async def primary_dealers_positions(request: Request) -> dict[str, Any]:
     if data is None:
         return {"source": "none", "data": None, "unavailable_reason": "nyfed_unreachable"}
     return {"source": "nyfed", "data": data}
+
+
+# --- Trafic des détroits et des ports (FMI PortWatch) ---------------------
+
+
+def _portwatch(request: Request) -> PortWatchClient | None:
+    return getattr(request.app.state, "portwatch", None)
+
+
+@router.get("/portwatch/chokepoints")
+async def portwatch_chokepoints(request: Request) -> dict[str, Any]:
+    """Passages des 28 détroits et canaux suivis par PortWatch (FMI), sans verdict.
+
+    Par détroit : passages sur les 7 derniers jours publiés (total, cargo,
+    pétroliers — `total = cargo + pétroliers`, mesuré sur 100 % des lignes à
+    R60-0), les mêmes 7 jours 364 jours plus tôt, la variation, 52 semaines de
+    passages, et le tonnage ESTIMÉ servi seul. Données hebdomadaires :
+    `as_of` est la date des données, jamais « aujourd'hui ».
+    """
+    client = _portwatch(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data, reason = await client.get_chokepoints(today_local())
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {"source": "imf_portwatch", "data": data}
+
+
+@router.get("/portwatch/ports/{port_id}", response_model=None)
+async def portwatch_port(request: Request, port_id: str) -> dict[str, Any] | JSONResponse:
+    """Escales et échanges estimés d'un port, par son identifiant PortWatch (`port276`).
+
+    Identifiant mal formé → 422 avant tout appel (il entre dans une clause
+    `where`). Aucune ligne dans la fenêtre → 404 `data_unavailable` : la
+    source ne distingue pas un identifiant inconnu d'un port muet.
+    """
+    if not PORT_ID_RE.match(port_id):
+        raise HTTPException(status_code=422, detail="port_id attendu sous la forme PortWatch « port<nombre> », ex. port276")
+    client = _portwatch(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data, reason = await client.get_port(port_id, today_local())
+    if reason == "no_rows_in_window":
+        return JSONResponse(
+            status_code=404,
+            content=ErrorResponse(
+                error="data_unavailable",
+                detail=f"Aucune ligne PortWatch pour {port_id} sur les 400 derniers jours (identifiant inconnu ou port muet).",
+            ).model_dump(),
+        )
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {"source": "imf_portwatch", "data": data}
 
 
 # --- Énergie EIA ------------------------------------------------------------

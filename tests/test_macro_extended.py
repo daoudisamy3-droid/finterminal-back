@@ -131,14 +131,15 @@ def history(series_id: str) -> list[tuple[date, float]]:
 # --- Registre -----------------------------------------------------------------
 
 
-def test_the_registry_serves_74_keys_and_keeps_the_14_historical_ones():
+def test_the_registry_serves_75_keys_and_keeps_the_14_historical_ones():
+    # 74 -> 75 : `TERM_PREMIUM_10Y` (prime de terme Kim-Wright, R58-1).
     # 72 -> 74 : `CP` et `CPATAX` (profits des societes, BEA), ajoutees par le
     # chantier `sectors-and-discovery`. Elles sont le DENOMINATEUR du P/E du
     # marche servi par `/markets/valuation-history` : sans elles, un P/E qui
     # monte ne se distingue pas d'un benefice qui baisse.
     assert len(FredClient.CORE_SERIES) == 14
-    assert len(mx.EXTENDED_SERIES) == 60
-    assert len(FredClient.SERIES) == 74
+    assert len(mx.EXTENDED_SERIES) == 61
+    assert len(FredClient.SERIES) == 75
     for key, sid in FredClient.CORE_SERIES.items():
         assert FredClient.SERIES[key] == sid
     assert set(FredClient.LABELS) == set(FredClient.SERIES)
@@ -231,10 +232,10 @@ def test_every_group_is_served_ok_from_the_real_fixtures():
         assert payload["label"] == mx.GROUP_LABELS[group]
 
 
-def test_a_cold_full_load_costs_65_calls_and_a_warm_one_none():
-    """60 séries étendues + 5 historiques partagées avec le tableau de bord.
+def test_a_cold_full_load_costs_66_calls_and_a_warm_one_none():
+    """61 séries étendues + 5 historiques partagées avec le tableau de bord.
 
-    63 -> 65 avec le groupe `profits` (`CP`, `CPATAX`). Le chiffre monte
+    65 -> 66 avec `TERM_PREMIUM_10Y` (R58-1). 63 -> 65 avec le groupe `profits` (`CP`, `CPATAX`). Le chiffre monte
     volontairement : un groupe est l'unite de CHARGEMENT, et c'est justement
     parce qu'un chargement complet coute cher que le front charge groupe par
     groupe et que l'outil MCP exige 1 a 3 groupes.
@@ -243,12 +244,12 @@ def test_a_cold_full_load_costs_65_calls_and_a_warm_one_none():
     tc = make_app(replay)
     first = tc.get("/api/v1/macro/us/extended")
     assert first.status_code == 200
-    assert len(replay.requests) == 65
-    assert len(set(replay.series_requested())) == 65
+    assert len(replay.requests) == 66
+    assert len(set(replay.series_requested())) == 66
     assert first.json()["cached"] is False
 
     second = tc.get("/api/v1/macro/us/extended")
-    assert len(replay.requests) == 65
+    assert len(replay.requests) == 66
     assert second.json()["cached"] is True
     assert second.json()["data"] == first.json()["data"]
 
@@ -311,6 +312,20 @@ def test_indicators_carry_series_id_label_unit_frequency_and_note():
     assert hy["unit"] == "percent" and hy["frequency"] == "daily"
     assert "licence ICE" in hy["note"]
     assert "note" not in credit["moodys_baa"]
+
+
+def test_the_term_premium_is_served_as_a_model_estimate_with_its_measured_gap():
+    """R58-1 : une estimation de modèle, jamais présentée comme un prix observé."""
+    client = make_client(FredReplay())
+    rates = run(client.get_extended_group("rates"))["indicators"]
+    tp = rates["term_premium_10y"]
+    assert tp["series_id"] == "THREEFYTP10"
+    assert tp["unit"] == "percent" and tp["frequency"] == "daily"
+    assert tp["value"] is not None
+    assert "non observable sur le marché" in tp["note"]
+    assert "79,11 %" in tp["note"] and "100 %" in tp["note"]
+    # Un taux : variation en points, jamais en pourcentage d'un pourcentage.
+    assert tp["change_1y_pct"] is None and tp["change_1y_abs"] is not None
 
 
 def test_a_failing_series_degrades_the_group_to_partial():

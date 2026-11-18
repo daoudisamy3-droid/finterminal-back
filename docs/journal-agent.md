@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 00:40 UTC — pilote local (Sonnet) : R58-1, la prime de terme au registre étendu
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:16 UTC ; `#339` sans réponse (pas de relance) ; aucune PR ouverte.
+- **Choix** : dernière livrée = R58-0 (back), aucune ligne `F…` `PRÊT` → R58-1.
+- **Fait** (`#373`) : `TERM_PREMIUM_10Y` (`THREEFYTP10`) dans le groupe `rates`, avec la note du modèle et l'écart C4 mesuré (79,11 % / 100 % depuis 2015). 75 clés, aucun outil neuf, compteurs MCP intacts.
+- **Fixture réelle** : la série est ajoutée à la fixture FRED depuis le gel de R58-0 (275 observations, 2025-08-13 → 2026-09-17), sans ré-extraire les 74 autres (`scripts/extend_macro_fixture_term_premium.py`). Comptes épinglés relevés : 60→61, 74→75, 65→66 appels ; la description de l'outil disait déjà « 72 clés » à tort, elle dit 75.
+- **Vérifié** : 433 tests macro/MCP/FRED verts. Payload MCP de production à vérifier après déploiement.
+- **Suivant** : R58-2 (front) une fois `#373` déployée, sinon R59.
+
 ## 2026-11-18 00:20 UTC — pilote local (Opus) : R58-0, prime de terme — la lecture faite sur le poste
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:02 UTC ; `#339` sans réponse sur l'adresse (pas de relance) ; aucune PR ouverte, back ni front.

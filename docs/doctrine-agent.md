@@ -242,7 +242,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   même base sans clé, mais **pas à `urllib`** (poignée de main pendante, délai
   dépassé à 60 s) : le lire par `curl_cffi` (`impersonate="chrome124"`), déjà
   dans le venv. Recouper au MCP `macro_us_series` avant de s'y fier (`NFCI` :
-  2 000 points identiques, écart 0). ALFRED (millésimes) exige la clé.
+  2 000 points identiques, écart 0). **ALFRED (millésimes) n'exige la clé que
+  par l'API** — mesuré le 2026-11-18 à R61-0 : `alfred.stlouisfed.org/graph/alfredgraph.csv?id=S,S&vintage_date=J1,J2`
+  sert les millésimes sans clé, leur liste est dans le formulaire de
+  `alfred.stlouisfed.org/series/downloaddata?seid=S`. **Plafond de 12
+  colonnes par requête, rendu en 200 sans erreur** : 40 demandées, 12 rendues ;
+  vérifier que chaque réponse porte toutes les colonnes demandées.
 - **Le pilote local n'écrit que dans le dépôt, et `www.sec.gov` y refuse un
   client anonyme** — mesuré le 2026-11-15 au lot 12-0 : écrire ou créer un
   dossier hors du dépôt, et éditer `.git/info/exclude`, demandent une

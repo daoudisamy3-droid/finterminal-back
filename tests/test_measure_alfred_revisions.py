@@ -80,7 +80,8 @@ def _rec(series_id="PAYEMS", status=200, current_shift=0.0):
         "page": {"status": status, "seconds": 0.5, "bytes": 1000},
         "vintages_all": len(vint), "vintages_first": vint[0],
         "vintages_used": [v for v in vint if v >= m.VINTAGES_FROM],
-        "requests": [{"status": status, "seconds": 0.4, "bytes": 500, "columns": 40}],
+        "requests": [{"status": status, "seconds": 0.4, "bytes": 500, "columns": 10,
+                      "columns_returned": status == 200}],
         "history": hist,
         "current": {"status": 200, "seconds": 0.2, "rows": cols_cur},
     }
@@ -109,6 +110,15 @@ def test_latest_vintage_that_is_not_the_served_series_is_not_served():
 def test_unreadable_export_fails_c1():
     out = m.analyse_series(_rec(status=403), "diff", "2026-11-18")
     assert "C1" in out["failed"] and out["verdict"] == "ne_pas_servir"
+
+
+def test_a_200_that_returns_fewer_columns_than_asked_fails_c1():
+    # Le défaut du premier passage : 40 millésimes demandés, 12 rendus, en 200.
+    rec = _rec()
+    rec["requests"][0]["columns_returned"] = False
+    out = m.analyse_series(rec, "diff", "2026-11-18")
+    assert out["C1"]["requests_short"] == 1 and out["failed"] == ["C1"]
+    assert m.BATCH <= 12
 
 
 def test_too_young_observations_stay_out_of_the_window():

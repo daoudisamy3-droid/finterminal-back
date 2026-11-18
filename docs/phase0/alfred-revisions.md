@@ -119,3 +119,67 @@ et `series/observations` sur `realtime_start`/`realtime_end`, `FredClient`
 existant) et non l'export public : R61-1 rejoue ce gel au chiffre sur la
 fenêtre commune, et sa vérification est le payload MCP de production comparé à
 ce gel. Aucun « vrai chiffre » choisi, aucune prévision de révision.
+
+## 5. Résultats
+
+Lecture faite **sur le poste** le 2026-11-18 à 02:37 UTC
+(`.venv/Scripts/python -m scripts.measure_alfred_revisions --fetch`, code 0,
+2 min), brut figé dans `docs/phase0/alfred-revisions-brut.json` (249 Ko),
+synthèse dans `docs/phase0/alfred-revisions.json`.
+
+### 5.1 Un premier passage faux, jeté
+
+Le premier passage (02:34 UTC, paquets de 40) est sorti « servir » sur trois
+séries et C3 tombé sur trois autres. **Il était faux sur les six** :
+`alfredgraph.csv` ne rend que les **12 premières colonnes** demandées, en
+HTTP 200 et sans erreur (18 demandées, 12 rendues, relu à 02:37 UTC). 28
+millésimes sur 40 manquaient à chaque paquet ; C3 n'a vu le défaut que là où
+le dernier paquet comptait plus de 12 colonnes. La lecture du §1 a été corrigée
+— paquets de **10**, et une requête qui rend moins de colonnes que demandé fait
+tomber C1 (`requests_short`, épinglé par un test) — **sans toucher à un seuil
+ni au panel** ; le brut du premier passage n'est pas gardé.
+
+### 5.2 Les critères
+
+| série | millésimes (depuis 2016) | C1 | C2 | C3 | C4 | verdict |
+|---|---|---|---|---|---|---|
+| emplois (`PAYEMS`) | 861 (131) | 14/14, 0 tronquée | 127/127 | 130 dates, 0 écart | 12 210 o | servir |
+| PIB (`A191RL1Q225SBEA`) | 128 depuis 2014-09-26 (113) | 12/12 | 42/42 | 43, 0 | 4 059 o (42 points) | servir |
+| chômage (`UNRATE`) | 801 (131) | 14/14 | 126/126 | 129, 0 | 11 556 o | servir |
+| CPI (`CPIAUCSL`) | 671 (137) | 14/14 | 126/126 | 129, 0 | 13 335 o | servir |
+| ventes au détail (`RSAFS`) | 327 (138) | 14/14 | 127/127 | 130, 0 | 13 417 o | servir |
+| production industrielle (`INDPRO`) | 1 225 (139) | 14/14 | 127/127 | 130, 0 | 13 437 o | servir |
+
+**Verdict du lot : servir, les six séries.** R61-1 s'ouvre. Fenêtre : du
+2016-01 au 2026-07 (2026-04 pour le PIB), coupure à 90 jours au 2026-08-20.
+Coût sans clé (S6) : 14 à 16 requêtes et 15 à 31 s par série — une raison de
+plus pour que la production lise l'API.
+
+### 5.3 L'ampleur des révisions (S3, S4), dernière − première
+
+| série | n | moyenne abs. | médiane | 90ᵉ c. | max (date) | moy. signée | non nulles | signe changé | rapport à l'échelle |
+|---|---|---|---|---|---|---|---|---|---|
+| emplois, variation (milliers) | 127 | 88,7 | 63 | 186 | 697 (2020-03) | −11,7 | 100 % | 5 | 0,19 |
+| PIB, croissance annualisée (pt) | 42 | 0,92 | 0,6 | 2,0 | 4,9 (2020-T2) | +0,47 | 97,6 % | 2 | 0,21 |
+| chômage, taux (pt) | 126 | 0,042 | 0 | 0,1 | 0,1 | −0,002 | 42,1 % | — | 0,009 |
+| CPI, variation (pt de %) | 126 | 0,057 | 0,042 | 0,123 | 0,241 (2017-03) | +0,001 | 94,4 % | 8 | 0,19 |
+| ventes au détail, variation (pt de %) | 127 | 0,44 | 0,35 | 0,92 | 2,26 (2020-04) | +0,06 | 100 % | 24 | 0,36 |
+| production industrielle, variation (pt de %) | 127 | 0,34 | 0,23 | 0,77 | 1,94 (2020-04) | −0,11 | 100 % | 21 | 0,49 |
+
+Sans 2020 (S5) : emplois 82,2 de moyenne (max 448 en 2021-11), PIB 0,81
+(max 2,9 en 2019-T3), ventes 0,41, production 0,31 ; chômage et CPI
+inchangés. Ces nombres ne décident rien (§3) : le chômage, presque jamais
+révisé, se sert avec ce constat.
+
+### 5.4 Vérifications hors protocole
+
+- **Lecture indépendante** (un millésime, une colonne, `mesures/`) de trois
+  premières publications : emplois de 2026-07 publiés le 2026-08-07 à
+  **−23** milliers (158 858 − 158 881), **−10** aujourd'hui ; PIB 2026-T2
+  publié le 2026-07-30 à **1,5 %**, **2,2 %** aujourd'hui ; ventes de 2025-09
+  publiées le 2025-11-25 à +0,16 %, +0,03 % aujourd'hui. Chaque fois absente
+  du millésime précédent : c'est bien la première.
+- **Témoin MCP** (`macro_us_series('NONFARM_PAYROLLS')`, depuis 2016, lu vers
+  02:45 UTC) : 130 points servis, autant que les dates communes de C3 ; 8
+  valeurs sur 8 relevées (2016 à 2026, dont 2020-03 et 2020-04) identiques au
+  millésime 2026-11-06 figé.

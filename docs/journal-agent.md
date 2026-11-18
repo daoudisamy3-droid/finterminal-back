@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 02:50 UTC — pilote local (Opus) : R61-0, valeurs telles que publiées (ALFRED) — mesuré, servir
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:29 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : dernière ligne livrée = R58-2 (front) → back, R61 en tête. La doctrine disait « ALFRED exige la clé » : vrai de l'API, faux de l'export public (`alfredgraph.csv`), vérifié avant de prendre. R61 découpée en R61-0 / 1 / 2.
+- **Mesuré** (`#380`, protocole `8c5c9b8` poussé avant la lecture, gel lu à 02:37 UTC) : six séries sur six servables (emplois, PIB, chômage, CPI, ventes au détail, production industrielle), C3 à 0 écart partout. Révision moyenne depuis 2016 : emplois 88,7 milliers, PIB 0,92 pt, chômage 0,042 pt.
+- **Défaut attrapé** : l'export ne rend que 12 colonnes par requête, en 200 sans erreur ; le premier passage par 40 était faux sur les six séries, jeté, la sonde vérifie maintenant chaque requête. Écrit dans la doctrine.
+- **Vérifié** : trois premières publications relues une à une ; témoin MCP `macro_us_series('NONFARM_PAYROLLS')` 8/8.
+- **Suivant** : R60-2 (front) ; puis R61-1 (API avec clé, vérifiable seulement au MCP après déploiement).
+
 ## 2026-11-18 02:25 UTC — pilote local (Opus) : R58-2, prime de terme — l'affichage noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:16 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.

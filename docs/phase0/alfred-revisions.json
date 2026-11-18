@@ -1,0 +1,446 @@
+{
+ "read_at": "2026-11-18T02:37:00+00:00",
+ "series": {
+  "NONFARM_PAYROLLS": {
+   "series_id": "PAYEMS",
+   "S1": {
+    "vintages_all": 861,
+    "vintages_first": "1955-05-06",
+    "vintages_since_2016": 131,
+    "vintages_last": "2026-11-06"
+   },
+   "C1": {
+    "page_status": 200,
+    "requests": 14,
+    "requests_not_200": 0,
+    "requests_short": 0,
+    "ok": true
+   },
+   "S6": {
+    "requests": 16,
+    "seconds": 17.37,
+    "bytes": 176470
+   },
+   "C2": {
+    "window": 127,
+    "complete": 127,
+    "missing": [],
+    "share": 1.0,
+    "ok": true
+   },
+   "C3": {
+    "common": 130,
+    "differ": 0,
+    "first_differ": [],
+    "ok": true
+   },
+   "S3": {
+    "n": 127,
+    "mean_abs": 88.7165,
+    "median_abs": 63.0,
+    "p90_abs": 186.0,
+    "max_abs": 697.0,
+    "max_date": "2020-03-01",
+    "mean_signed": -11.7244,
+    "share_nonzero": 1.0,
+    "scale_mean_abs_latest": 478.9843,
+    "ratio_to_scale": 0.1852,
+    "sign_flips": 5
+   },
+   "S5_without_2020": {
+    "n": 115,
+    "mean_abs": 82.2174,
+    "median_abs": 63.0,
+    "p90_abs": 178.0,
+    "max_abs": 448.0,
+    "max_date": "2021-11-01",
+    "mean_signed": -9.5565,
+    "share_nonzero": 1.0,
+    "scale_mean_abs_latest": 225.8522,
+    "ratio_to_scale": 0.364,
+    "sign_flips": 5
+   },
+   "C4": {
+    "points": 120,
+    "bytes": 12210,
+    "ok": true
+   },
+   "window": {
+    "from": "2016-01-01",
+    "to": "2026-07-01",
+    "cutoff": "2026-08-20"
+   },
+   "failed": [],
+   "verdict": "servir"
+  },
+  "GDP": {
+   "series_id": "A191RL1Q225SBEA",
+   "S1": {
+    "vintages_all": 128,
+    "vintages_first": "2014-09-26",
+    "vintages_since_2016": 113,
+    "vintages_last": "2026-10-29"
+   },
+   "C1": {
+    "page_status": 200,
+    "requests": 12,
+    "requests_not_200": 0,
+    "requests_short": 0,
+    "ok": true
+   },
+   "S6": {
+    "requests": 14,
+    "seconds": 17.2,
+    "bytes": 59197
+   },
+   "C2": {
+    "window": 42,
+    "complete": 42,
+    "missing": [],
+    "share": 1.0,
+    "ok": true
+   },
+   "C3": {
+    "common": 43,
+    "differ": 0,
+    "first_differ": [],
+    "ok": true
+   },
+   "S3": {
+    "n": 42,
+    "mean_abs": 0.9167,
+    "median_abs": 0.6,
+    "p90_abs": 2.0,
+    "max_abs": 4.9,
+    "max_date": "2020-04-01",
+    "mean_signed": 0.4738,
+    "share_nonzero": 0.9762,
+    "scale_mean_abs_latest": 4.3571,
+    "ratio_to_scale": 0.2104,
+    "sign_flips": 2
+   },
+   "S5_without_2020": {
+    "n": 38,
+    "mean_abs": 0.8105,
+    "median_abs": 0.55,
+    "p90_abs": 2.0,
+    "max_abs": 2.9,
+    "max_date": "2019-07-01",
+    "mean_signed": 0.3421,
+    "share_nonzero": 0.9737,
+    "scale_mean_abs_latest": 2.9026,
+    "ratio_to_scale": 0.2792,
+    "sign_flips": 2
+   },
+   "C4": {
+    "points": 42,
+    "bytes": 4059,
+    "ok": true
+   },
+   "window": {
+    "from": "2016-01-01",
+    "to": "2026-04-01",
+    "cutoff": "2026-08-20"
+   },
+   "failed": [],
+   "verdict": "servir"
+  },
+  "UNEMPLOYMENT": {
+   "series_id": "UNRATE",
+   "S1": {
+    "vintages_all": 801,
+    "vintages_first": "1960-03-15",
+    "vintages_since_2016": 131,
+    "vintages_last": "2026-11-06"
+   },
+   "C1": {
+    "page_status": 200,
+    "requests": 14,
+    "requests_not_200": 0,
+    "requests_short": 0,
+    "ok": true
+   },
+   "S6": {
+    "requests": 16,
+    "seconds": 14.75,
+    "bytes": 145593
+   },
+   "C2": {
+    "window": 126,
+    "complete": 126,
+    "missing": [],
+    "share": 1.0,
+    "ok": true
+   },
+   "C3": {
+    "common": 129,
+    "differ": 0,
+    "first_differ": [],
+    "ok": true
+   },
+   "S3": {
+    "n": 126,
+    "mean_abs": 0.0421,
+    "median_abs": 0.0,
+    "p90_abs": 0.1,
+    "max_abs": 0.1,
+    "max_date": "2016-01-01",
+    "mean_signed": -0.0024,
+    "share_nonzero": 0.4206,
+    "scale_mean_abs_latest": 4.5667,
+    "ratio_to_scale": 0.0092,
+    "sign_flips": null
+   },
+   "S5_without_2020": {
+    "n": 114,
+    "mean_abs": 0.043,
+    "median_abs": 0.0,
+    "p90_abs": 0.1,
+    "max_abs": 0.1,
+    "max_date": "2016-01-01",
+    "mean_signed": -0.0009,
+    "share_nonzero": 0.4298,
+    "scale_mean_abs_latest": 4.1947,
+    "ratio_to_scale": 0.0102,
+    "sign_flips": null
+   },
+   "C4": {
+    "points": 120,
+    "bytes": 11556,
+    "ok": true
+   },
+   "window": {
+    "from": "2016-01-01",
+    "to": "2026-07-01",
+    "cutoff": "2026-08-20"
+   },
+   "failed": [],
+   "verdict": "servir"
+  },
+  "CPI": {
+   "series_id": "CPIAUCSL",
+   "S1": {
+    "vintages_all": 671,
+    "vintages_first": "1972-07-21",
+    "vintages_since_2016": 137,
+    "vintages_last": "2026-11-10"
+   },
+   "C1": {
+    "page_status": 200,
+    "requests": 14,
+    "requests_not_200": 0,
+    "requests_short": 0,
+    "ok": true
+   },
+   "S6": {
+    "requests": 16,
+    "seconds": 20.34,
+    "bytes": 173175
+   },
+   "C2": {
+    "window": 126,
+    "complete": 126,
+    "missing": [],
+    "share": 1.0,
+    "ok": true
+   },
+   "C3": {
+    "common": 129,
+    "differ": 0,
+    "first_differ": [],
+    "ok": true
+   },
+   "S3": {
+    "n": 126,
+    "mean_abs": 0.057,
+    "median_abs": 0.0415,
+    "p90_abs": 0.123,
+    "max_abs": 0.2413,
+    "max_date": "2017-03-01",
+    "mean_signed": 0.0008,
+    "share_nonzero": 0.9444,
+    "scale_mean_abs_latest": 0.305,
+    "ratio_to_scale": 0.1869,
+    "sign_flips": 8
+   },
+   "S5_without_2020": {
+    "n": 114,
+    "mean_abs": 0.0581,
+    "median_abs": 0.041,
+    "p90_abs": 0.125,
+    "max_abs": 0.2413,
+    "max_date": "2017-03-01",
+    "mean_signed": 0.0006,
+    "share_nonzero": 0.9386,
+    "scale_mean_abs_latest": 0.3021,
+    "ratio_to_scale": 0.1923,
+    "sign_flips": 8
+   },
+   "C4": {
+    "points": 120,
+    "bytes": 13335,
+    "ok": true
+   },
+   "window": {
+    "from": "2016-01-01",
+    "to": "2026-07-01",
+    "cutoff": "2026-08-20"
+   },
+   "failed": [],
+   "verdict": "servir"
+  },
+  "RETAIL_SALES": {
+   "series_id": "RSAFS",
+   "S1": {
+    "vintages_all": 327,
+    "vintages_first": "2001-06-13",
+    "vintages_since_2016": 138,
+    "vintages_last": "2026-11-17"
+   },
+   "C1": {
+    "page_status": 200,
+    "requests": 14,
+    "requests_not_200": 0,
+    "requests_short": 0,
+    "ok": true
+   },
+   "S6": {
+    "requests": 16,
+    "seconds": 31.01,
+    "bytes": 138774
+   },
+   "C2": {
+    "window": 127,
+    "complete": 127,
+    "missing": [],
+    "share": 1.0,
+    "ok": true
+   },
+   "C3": {
+    "common": 130,
+    "differ": 0,
+    "first_differ": [],
+    "ok": true
+   },
+   "S3": {
+    "n": 127,
+    "mean_abs": 0.4394,
+    "median_abs": 0.3513,
+    "p90_abs": 0.917,
+    "max_abs": 2.2647,
+    "max_date": "2020-04-01",
+    "mean_signed": 0.0563,
+    "share_nonzero": 1.0,
+    "scale_mean_abs_latest": 1.2102,
+    "ratio_to_scale": 0.3631,
+    "sign_flips": 24
+   },
+   "S5_without_2020": {
+    "n": 115,
+    "mean_abs": 0.4081,
+    "median_abs": 0.3341,
+    "p90_abs": 0.8679,
+    "max_abs": 1.758,
+    "max_date": "2022-01-01",
+    "mean_signed": 0.0097,
+    "share_nonzero": 1.0,
+    "scale_mean_abs_latest": 0.837,
+    "ratio_to_scale": 0.4875,
+    "sign_flips": 20
+   },
+   "C4": {
+    "points": 120,
+    "bytes": 13417,
+    "ok": true
+   },
+   "window": {
+    "from": "2016-01-01",
+    "to": "2026-07-01",
+    "cutoff": "2026-08-20"
+   },
+   "failed": [],
+   "verdict": "servir"
+  },
+  "INDUSTRIAL_PRODUCTION": {
+   "series_id": "INDPRO",
+   "S1": {
+    "vintages_all": 1225,
+    "vintages_first": "1927-01-26",
+    "vintages_since_2016": 139,
+    "vintages_last": "2026-11-17"
+   },
+   "C1": {
+    "page_status": 200,
+    "requests": 14,
+    "requests_not_200": 0,
+    "requests_short": 0,
+    "ok": true
+   },
+   "S6": {
+    "requests": 16,
+    "seconds": 17.0,
+    "bytes": 224209
+   },
+   "C2": {
+    "window": 127,
+    "complete": 127,
+    "missing": [],
+    "share": 1.0,
+    "ok": true
+   },
+   "C3": {
+    "common": 130,
+    "differ": 0,
+    "first_differ": [],
+    "ok": true
+   },
+   "S3": {
+    "n": 127,
+    "mean_abs": 0.3412,
+    "median_abs": 0.2342,
+    "p90_abs": 0.7742,
+    "max_abs": 1.9401,
+    "max_date": "2020-04-01",
+    "mean_signed": -0.1095,
+    "share_nonzero": 1.0,
+    "scale_mean_abs_latest": 0.6901,
+    "ratio_to_scale": 0.4944,
+    "sign_flips": 21
+   },
+   "S5_without_2020": {
+    "n": 115,
+    "mean_abs": 0.3078,
+    "median_abs": 0.2083,
+    "p90_abs": 0.7065,
+    "max_abs": 1.8005,
+    "max_date": "2022-01-01",
+    "mean_signed": -0.1366,
+    "share_nonzero": 1.0,
+    "scale_mean_abs_latest": 0.4706,
+    "ratio_to_scale": 0.6539,
+    "sign_flips": 20
+   },
+   "C4": {
+    "points": 120,
+    "bytes": 13437,
+    "ok": true
+   },
+   "window": {
+    "from": "2016-01-01",
+    "to": "2026-07-01",
+    "cutoff": "2026-08-20"
+   },
+   "failed": [],
+   "verdict": "servir"
+  }
+ },
+ "servable": [
+  "NONFARM_PAYROLLS",
+  "GDP",
+  "UNEMPLOYMENT",
+  "CPI",
+  "RETAIL_SALES",
+  "INDUSTRIAL_PRODUCTION"
+ ],
+ "verdict": "servir"
+}

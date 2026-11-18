@@ -50,7 +50,11 @@ VINTAGES_FROM = "2016-01-01"
 COLUMNS_FROM = "2015-10-01"
 WINDOW_FROM = "2016-01-01"
 MIN_AGE_DAYS = 90
-BATCH = 40
+#: Mesuré le 2026-11-18 à 02:37 UTC : `alfredgraph.csv` ne rend que les 12
+#: PREMIÈRES colonnes demandées (18 demandées, 12 rendues, HTTP 200, aucune
+#: erreur). Le premier passage, par 40, a ainsi perdu 28 millésimes sur 40 sans
+#: le voir ; chaque requête vérifie désormais ses colonnes (C1).
+BATCH = 10
 EPS_NONZERO = 1e-6
 C2_SHARE_MIN = 0.95
 C3_TOL = 1e-9
@@ -135,9 +139,10 @@ def fetch_series(sid: str) -> dict[str, Any]:
         url = (f"{ALFRED_CSV}?id={','.join([sid] * len(part))}"
                f"&vintage_date={','.join(part)}&cosd={','.join([COLUMNS_FROM] * len(part))}")
         st, b, s = _get(url)
-        rec["requests"].append({"status": st, "seconds": s, "bytes": len(b), "columns": len(part)})
-        if st == 200:
-            columns.update(parse_multi_csv(b.decode("utf-8")))
+        got = parse_multi_csv(b.decode("utf-8")) if st == 200 else {}
+        rec["requests"].append({"status": st, "seconds": s, "bytes": len(b), "columns": len(part),
+                                "columns_returned": sorted(got) == sorted(part)})
+        columns.update(got)
     rec["history"] = compress(columns)
     st, b, s = _get(FRED_CSV.format(sid=sid))
     rec["current"] = {"status": st, "seconds": s, "rows": parse_csv(b.decode("utf-8")) if st == 200 else None}
@@ -207,14 +212,19 @@ def _stats(revs: list[tuple[str, float, float, float]], signed: bool) -> dict[st
 
 def analyse_series(rec: dict[str, Any], kind: str, read_day: str) -> dict[str, Any]:
     reqs = rec.get("requests") or []
-    c1 = rec["page"]["status"] == 200 and rec["vintages_all"] > 0 and all(r["status"] == 200 for r in reqs)
+    # Une requête en 200 qui rend moins de colonnes que demandé est une lecture
+    # incomplète (plafond de 12, voir `BATCH`) : elle fait tomber C1.
+    short = sum(r["status"] == 200 and not r.get("columns_returned") for r in reqs)
+    c1 = (rec["page"]["status"] == 200 and rec["vintages_all"] > 0
+          and all(r["status"] == 200 for r in reqs) and not short)
     out: dict[str, Any] = {
         "series_id": rec["series_id"],
         "S1": {"vintages_all": rec["vintages_all"], "vintages_first": rec["vintages_first"],
                "vintages_since_2016": len(rec["vintages_used"]),
                "vintages_last": rec["vintages_used"][-1] if rec["vintages_used"] else None},
         "C1": {"page_status": rec["page"]["status"], "requests": len(reqs),
-               "requests_not_200": sum(r["status"] != 200 for r in reqs), "ok": c1},
+               "requests_not_200": sum(r["status"] != 200 for r in reqs),
+               "requests_short": short, "ok": c1},
         "S6": {"requests": len(reqs) + 2,
                "seconds": round(rec["page"]["seconds"] + sum(r["seconds"] for r in reqs) + (rec["current"].get("seconds") or 0), 2),
                "bytes": rec["page"]["bytes"] + sum(r["bytes"] for r in reqs)},

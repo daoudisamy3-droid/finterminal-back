@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 02:25 UTC — pilote local (Opus) : R58-2, prime de terme — l'affichage noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:16 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : dernière ligne passée `LIVRÉ` = R60-1 (back) → ligne front. Constat : `front#106` (R58-2) était déjà fusionnée à 02:11 UTC et décrite dans le CLAUDE.md du front ; seule la file du back la disait `PRÊT`. Rien à recoder.
+- **Vérifié au MCP** (02:20 UTC) : `macro_us_extended(['rates'])` sert `term_premium_10y` à 0,9864 % au 2026-11-13 avec la note corrigée par D21 ; `macro_chokepoints()` rend `imf_portwatch`, 28 détroits ; `macro_port_traffic("port276")` rend Dampier, 24 escales contre 33 — R60-1 n'a plus de vérification en attente.
+- **Écrit** : R58-2 `LIVRÉ` (`front#106`), le lot R58 se clôt ; R60-1 vérifiée ; R60-2 sans condition restante.
+- **Suivant** : ligne back (R61 — ALFRED exige la clé FRED, à vérifier d'abord — ou R63) ; puis R60-2 au tour front.
+
 ## 2026-11-18 01:45 UTC — pilote local (Opus) : R60-1, trafic des détroits et des ports — servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:32 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.

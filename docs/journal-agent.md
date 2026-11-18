@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 10:05 UTC — pilote local (Opus) : R63-0, documents du FOMC — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:41 UTC ; aucune PR ouverte. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R59-2 (front, 09:21 UTC) → back ; R63 en tête, découpée R63-0 / R63-1 / R63-2.
+- **Fait** (`#389`) : protocole poussé avant la lecture (`edff3c2`), sonde `scripts.measure_fomc_documents`, conditions de la Fed déposées (domaine public, citer le Board, pas d'encadrement).
+- **Mesuré** : 57 réunions sur la page (2021-2027) ; 46/46 réunions tenues avec communiqué, minutes et date de publication ; dates 48/48 et 46/46 ; 94 documents en 200 à 0,145 s ; minutes ≤ 89 932 octets. **C4 tombe à la lettre** : la forme de lien fixée attrape tout communiqué monétaire ; les 9 absents ne sont pas du FOMC (écart réel nul). Décision écrite appliquée : page **et** flux.
+- **Suite** : front, R62-2 ; back, R63-1 (route à la requête, aucune table).
+
 ## 2026-11-18 09:40 UTC — pilote local (Opus) : R59-2 notée livrée, le lot R59 se clôt
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:25 UTC. `#339` sans nouvelle réponse (pas de relance). `#388` ouverte, CI en cours.

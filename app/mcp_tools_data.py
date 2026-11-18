@@ -1404,6 +1404,60 @@ def register(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/macro/fomc/meetings/{meeting_date}")
 
     @server.tool()
+    async def goal_simulator(
+        solve: Literal["fv", "pmt", "nper"],
+        annual_rate_pct: float,
+        months: int | None = None,
+        present_value: float = 0.0,
+        monthly_contribution: float | None = None,
+        target_value: float | None = None,
+        timing: Literal["end", "begin"] = "end",
+    ) -> dict[str, Any]:
+        """Simulateur d'objectif : valeur future, versement mensuel ou durée.
+
+        ARITHMÉTIQUE, JAMAIS UNE PRÉVISION NI UN CONSEIL. Le rendement est une
+        hypothèse que TU SAISIS (`annual_rate_pct`, obligatoire, aucun taux par
+        défaut) ; ni impôt, ni frais, ni inflation (`not_included`).
+
+        `solve` choisit la grandeur cherchée, les autres sont à fournir :
+        `fv` → `monthly_contribution` + `months` (valeur future) ; `pmt` →
+        `target_value` + `months` (versement mensuel pour atteindre l'objectif) ;
+        `nper` → `monthly_contribution` + `target_value` (durée). Montants en
+        euros, `present_value` = départ (0 par défaut). `timing` : versement en
+        fin (`end`) ou début (`begin`) de mois. Bornes : 1 à 1 200 mois, taux
+        dans ]-99 ; 100] ; hors borne ou paramètre manquant : 422 qui le nomme.
+
+        CONVENTION DE TAUX : `annual_rate_pct` est un taux annuel EFFECTIF,
+        converti en taux mensuel équivalent `(1+a)^(1/12) − 1`. `witness` sert
+        la même résolution à la convention d'Exceljet (`taux/12`) avec son
+        écart (`gap_eur`, `gap_pct`, ou `gap_months`) : à 10 % sur 30 ans,
+        `taux/12` promet 9,66 % de plus.
+
+        `result` : `future_value_eur` (+ `total_paid_in_eur`, `growth_eur`), ou
+        `monthly_contribution_eur` (négatif = le départ seul, une fois grossi, atteint déjà
+        l'objectif, `start_alone_reaches_target`), ou `months_whole` (mois
+        entiers arrondis AU-DESSUS) et `months_exact`. Jamais une durée
+        négative : `null` avec `unavailable_reason` — `goal_already_reached`,
+        `goal_unreachable`, `beyond_max_months`.
+
+        Enveloppe `{source, data}` ; `source: "computed"`. Moins de 2 Ko.
+        """
+        params: dict[str, Any] = {
+            "solve": solve,
+            "annual_rate_pct": annual_rate_pct,
+            "present_value": present_value,
+            "timing": timing,
+        }
+        for key, value in (
+            ("months", months),
+            ("monthly_contribution", monthly_contribution),
+            ("target_value", target_value),
+        ):
+            if value is not None:
+                params[key] = value
+        return await relay_get("/api/v1/goal/simulate", params=params)
+
+    @server.tool()
     async def macro_calendar(days: int | None = None) -> dict[str, Any]:
         """Prochaines publications macro US (CPI, PPI, emploi, PIB, PCE, ventes
         de détail, JOLTS, inscriptions au chômage, production industrielle,

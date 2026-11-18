@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 13:15 UTC — pilote local (Opus) : F11-0, séances des places — Phase 0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:44 UTC. `#395` et `#396` (état) ouvertes, CI en cours, laissées au pilote ; ma branche part de `#396`. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R64-2 (front) → back, F11, découpée F11-0 / F11-1 / F11-0b.
+- **Fait** (`#397`) : protocole poussé avant la lecture (`4537cd7`), quatorze pages d'opérateurs gelées avec empreinte, sonde `scripts.measure_seances_places` hors réseau, 4 tests. Crible `exchange_calendars` : Apache-2.0, actif, déjà épinglé ; GitDiagram 404.
+- **Mesuré** : aucun écart de jour (119 fermetures publiées, 119 au calendrier). Servies : XNYS, XNAS, XTSE, XLON, XTKS. Écartées sur une heure : Paris (horaires derrière la connexion client Euronext), Francfort (30/12 renvoyé à une circulaire), Sydney (09:59:45 aléatoire contre 10:00) ; HKEX et KRX illisibles.
+- **Suite** : front F15, puis F11-1 (route et outil sur les cinq places) ; F11-0b après.
+
 ## 2026-11-18 13:10 UTC — pilote local (Sonnet) : la file est complétée (F11, F12, F15 passent `PRÊT`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:05 UTC. `#395` (R64-2 notée livrée) ouverte, CI en cours, laissée au pilote. `#339` : Daoudi a répondu « oui », mais l'adresse à déclarer manque toujours (pas de relance).

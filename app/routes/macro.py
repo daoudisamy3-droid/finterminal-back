@@ -21,6 +21,9 @@ Primary dealers (`docs/phase0/primary-dealers.md`) : `/primary-dealers/positions
 Trafic maritime (`docs/phase0/portwatch.md`) : `/portwatch/chokepoints` et
 `/portwatch/ports/{port_id}` (FMI PortWatch), à la requête, cachés 6 h.
 
+Valeurs telles que publiées (`docs/phase0/alfred-revisions.md`) :
+`/us/revisions/{series_key}`, millésimes FRED lus à la requête, un appel par clé.
+
 Énergie (`docs/eia-energy.md`) : `/energy/petroleum` et `/energy/gas-storage`
 (EIA). Les deux répondent **sans aucune clé** ; `EIA_API_KEY` n'ouvre que le
 bloc `seasonal` du pétrole, dont la raison d'indisponibilité nomme la variable
@@ -54,6 +57,7 @@ from app.config import CACHE_TTL
 from app.db import database as db_module
 from app.db.models import MacroRegimeStress
 from app.models.responses import ErrorResponse
+from app.services import alfred_revisions as alfred
 from app.services import cot_positioning as cot
 from app.services import ecb as ecb_module
 from app.services import euro_curve
@@ -100,7 +104,7 @@ def today_local() -> date:
     d'hier à un aujourd'hui qui a changé, la date cesse d'être future, le 422
     devient 200 — et l'appel sortant que le test interdit PART réellement.
 
-    Les HUIT lectures d'horloge du module passent par ici, pas seulement les
+    Les NEUF lectures d'horloge du module passent par ici, pas seulement les
     deux de `_reject_future`. Figer une horloge en laissant les autres lire le
     temps réel est exactement l'asymétrie qui avait rendu invisible le défaut
     de `/analyst-actions` : les deux chemins affichaient le même nombre, et
@@ -1150,3 +1154,37 @@ async def macro_regime_inflation_liquidity(request: Request) -> dict[str, Any]:
     )
     data = {**mil.describe_axes(raw), "series_not_read": not_read}
     return {"source": "fred" if raw else "none", "data": data}
+
+
+# --- Valeurs telles que publiées (millésimes FRED / ALFRED) ---------------
+
+
+@router.get("/us/revisions/{series_key}")
+async def macro_us_revisions(series_key: str, request: Request) -> dict[str, Any]:
+    """Première publication, dernière valeur et révision, par observation (R61-1).
+
+    Clés : le panel de R61-0, servable sur les six (`alfred.PANEL`). Fenêtre :
+    observations depuis 2016-01 dont la première publication a au moins
+    90 jours. Une grandeur de variation se calcule dans un même millésime.
+    Clé inconnue → 422 avant tout appel ; clé FRED absente →
+    `fred_key_missing`, sans appel.
+    """
+    key = series_key.upper()
+    if key not in alfred.PANEL:
+        raise HTTPException(
+            422, f"Série inconnue : {series_key}. Clés valides : {sorted(alfred.PANEL)}"
+        )
+    fred = _fred(request)
+    if not _fred_usable(fred):
+        return {"source": "none", "data": None, "unavailable_reason": "fred_key_missing"}
+    rows, reason = await fred.get_realtime_observations(  # type: ignore[union-attr]
+        alfred.PANEL[key].series_id,
+        realtime_start=alfred.REALTIME_FROM,
+        observation_start=alfred.OBSERVATIONS_FROM,
+    )
+    if rows is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    data = alfred.build_revisions(key, alfred.history_from_rows(rows), today_local())
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": "no_rows"}
+    return {"source": "fred", "data": data}

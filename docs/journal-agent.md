@@ -1,5 +1,20 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 03:50 UTC — pilote local (Opus) : R61-1, valeurs telles que publiées — servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:17 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; `#381` (R60-2 notée livrée, réveil précédent) ouverte, CI en cours — branche de travail tirée d'elle pour ne pas contredire les fichiers d'état.
+- **Choix** : dernière ligne livrée = R60-2 (front) → back, R61-1 en tête.
+- **Fait** (`#382`) : `/macro/us/revisions/{clé}` et l'outil `macro_us_revisions` (110), six clés. Un seul appel FRED par clé, en temps réel (`realtime_start` 2016-01-01) : `series/vintagedates` n'est pas lu, le dernier millésime vu suffit. Réponse tronquée refusée, jamais servie en partie.
+- **Vérifié** : le gel de R61-0, retraduit en lignes temps réel et passé par le vrai `FredClient`, rend S3, S5, la fenêtre, C2, le dernier millésime et le poids C4 au chiffre près sur les six séries ; les trois premières publications du §5.4 aussi. 5,1 à 15,3 Ko servis.
+- **Reste** : la réponse réelle de l'API avec clé ne se lit qu'après déploiement (le poste n'a pas la clé) — à vérifier au MCP, puis R61-2 (front).
+
+## 2026-11-18 03:25 UTC — pilote local (Sonnet) : R60-2, l'affichage des détroits — noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:13 UTC ; `#339` (adresse de contact) et `#375` sans nouvelle réponse (pas de relance) ; aucune PR back ouverte.
+- **Choix** : dernière ligne livrée = R61-0 (back) → ligne front R60-2. Constat : `front#107` était déjà fusionnée à 03:10 UTC (section « Détroits et canaux » de la page Macro, 80 vérifications, 57 `check:*` à 0) ; seule la file du back la disait `PRÊT`. Rien à recoder.
+- **Écrit** : R60-2 `LIVRÉ` (`front#107`), le lot R60 se clôt ; la route d'un port reste non branchée (aucune liste de ports servie), dit dans la ligne.
+- **Suivant** : ligne back R61-1 (API avec clé, vérifiable au MCP après déploiement), puis R62 / R63 / R64 ; R59-1 dès la réponse à `#375`.
+
 ## 2026-11-18 02:50 UTC — pilote local (Opus) : R61-0, valeurs telles que publiées (ALFRED) — mesuré, servir
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:29 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.

@@ -1,0 +1,1003 @@
+{
+ "read_at": "2026-11-18T01:18:18Z",
+ "window_since": "2025-10-14",
+ "latency_median_s": {
+  "E1": 0.257,
+  "E2": 0.013,
+  "ports": {
+   "port1114": 0.044,
+   "port1188": 0.03,
+   "port1201": 0.035,
+   "port664": 0.027,
+   "port276": 0.032,
+   "port264": 0.026,
+   "port481": 0.033,
+   "port1091": 0.018
+  }
+ },
+ "E1_pages_per_read": [
+  2,
+  2,
+  2
+ ],
+ "E1_bytes_raw": 4029554,
+ "E1_rows": 11144,
+ "chokepoints_in_E1": 28,
+ "chokepoints_in_E2": 28,
+ "first_date_global": "2019-01-01",
+ "first_date_by_chokepoint": {
+  "Bab el-Mandeb Strait": "2019-01-01",
+  "Balabac Strait": "2019-01-01",
+  "Bering Strait": "2019-01-01",
+  "Bohai Strait": "2019-01-01",
+  "Bosporus Strait": "2019-01-01",
+  "Cape of Good Hope": "2019-01-01",
+  "Dover Strait": "2019-01-01",
+  "Gibraltar Strait": "2019-01-01",
+  "Kerch Strait": "2019-01-01",
+  "Korea Strait": "2019-01-01",
+  "Lombok Strait": "2019-01-01",
+  "Luzon Strait": "2019-01-01",
+  "Magellan Strait": "2019-01-01",
+  "Makassar Strait": "2019-01-01",
+  "Malacca Strait": "2019-01-01",
+  "Mindoro Strait": "2019-01-01",
+  "Mona Passage": "2019-01-01",
+  "Ombai Strait": "2019-01-01",
+  "Oresund Strait": "2019-01-01",
+  "Panama Canal": "2019-01-01",
+  "Strait of Hormuz": "2019-01-01",
+  "Suez Canal": "2019-01-01",
+  "Sunda Strait": "2019-01-01",
+  "Taiwan Strait": "2019-01-01",
+  "Torres Strait": "2019-01-01",
+  "Tsugaru Strait": "2019-01-01",
+  "Windward Passage": "2019-01-01",
+  "Yucatan Channel": "2019-01-01"
+ },
+ "deep_by_2019": 28,
+ "presence": {
+  "chokepoint1": {
+   "name": "Suez Canal",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint10": {
+   "name": "Oresund Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint11": {
+   "name": "Taiwan Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint12": {
+   "name": "Korea Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint13": {
+   "name": "Tsugaru Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint14": {
+   "name": "Luzon Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint15": {
+   "name": "Lombok Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint16": {
+   "name": "Ombai Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint17": {
+   "name": "Bohai Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint18": {
+   "name": "Torres Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint19": {
+   "name": "Sunda Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint2": {
+   "name": "Panama Canal",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint20": {
+   "name": "Makassar Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint21": {
+   "name": "Magellan Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 8,
+   "missing_weekdays": []
+  },
+  "chokepoint22": {
+   "name": "Yucatan Channel",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint23": {
+   "name": "Windward Passage",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 1,
+   "missing_weekdays": []
+  },
+  "chokepoint24": {
+   "name": "Mona Passage",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint25": {
+   "name": "Balabac Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 1,
+   "missing_weekdays": []
+  },
+  "chokepoint26": {
+   "name": "Bering Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 227,
+   "missing_weekdays": []
+  },
+  "chokepoint27": {
+   "name": "Mindoro Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint28": {
+   "name": "Kerch Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 103,
+   "missing_weekdays": []
+  },
+  "chokepoint3": {
+   "name": "Bosporus Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint4": {
+   "name": "Bab el-Mandeb Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint5": {
+   "name": "Malacca Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint6": {
+   "name": "Strait of Hormuz",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 14,
+   "missing_weekdays": []
+  },
+  "chokepoint7": {
+   "name": "Cape of Good Hope",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint8": {
+   "name": "Gibraltar Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  },
+  "chokepoint9": {
+   "name": "Dover Strait",
+   "last_date": "2026-11-15",
+   "days": 398,
+   "present": 398,
+   "share": 1.0,
+   "zero_total_days": 0,
+   "missing_weekdays": []
+  }
+ },
+ "present_ok": 28,
+ "last_date": "2026-11-15",
+ "freshness_days": 3,
+ "identities_chokepoints": {
+  "I1": {
+   "rows": 11144,
+   "checked": 11144,
+   "held": 11144,
+   "share": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "I2": {
+   "rows": 11144,
+   "checked": 11144,
+   "held": 11144,
+   "share": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "I3": {
+   "rows": 11144,
+   "checked": 11144,
+   "held": 2949,
+   "share": 0.2646,
+   "max_abs_diff": 3.0
+  },
+  "I4": {
+   "rows": 11144,
+   "checked": 11144,
+   "held": 6161,
+   "share": 0.5529,
+   "max_abs_diff": 1.0
+  }
+ },
+ "identities_ports": {
+  "I5": {
+   "rows": 3168,
+   "checked": 3168,
+   "held": 3168,
+   "share": 1.0,
+   "max_abs_diff": 0.0
+  },
+  "I6": {
+   "rows": 3168,
+   "checked": 3168,
+   "held": 1411,
+   "share": 0.4454,
+   "max_abs_diff": 4.0
+  },
+  "I7": {
+   "rows": 3168,
+   "checked": 3168,
+   "held": 1279,
+   "share": 0.4037,
+   "max_abs_diff": 4.0
+  }
+ },
+ "non_numeric": {
+  "count": 0,
+  "values": 156016,
+  "by_field": {}
+ },
+ "ports": {
+  "port1114": {
+   "name": "Rotterdam",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.044,
+   "bytes_raw": 219352,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 0,
+   "block_bytes_compact": 1410,
+   "summary": {
+    "portcalls": {
+     "last_7d": 573.0,
+     "same_7d_year_ago": 599.0,
+     "change_pct": -4.34
+    },
+    "import": {
+     "last_7d": 4885982.0,
+     "same_7d_year_ago": 4637469.0,
+     "change_pct": 5.36
+    },
+    "export": {
+     "last_7d": 1632555.0,
+     "same_7d_year_ago": 2006450.0,
+     "change_pct": -18.63
+    }
+   }
+  },
+  "port1188": {
+   "name": "Shanghai",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.03,
+   "bytes_raw": 221531,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 3,
+   "block_bytes_compact": 1412,
+   "summary": {
+    "portcalls": {
+     "last_7d": 503.0,
+     "same_7d_year_ago": 851.0,
+     "change_pct": -40.89
+    },
+    "import": {
+     "last_7d": 5152980.0,
+     "same_7d_year_ago": 6877636.0,
+     "change_pct": -25.08
+    },
+    "export": {
+     "last_7d": 3209173.0,
+     "same_7d_year_ago": 5329039.0,
+     "change_pct": -39.78
+    }
+   }
+  },
+  "port1201": {
+   "name": "Singapore",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.035,
+   "bytes_raw": 220306,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 0,
+   "block_bytes_compact": 1409,
+   "summary": {
+    "portcalls": {
+     "last_7d": 847.0,
+     "same_7d_year_ago": 906.0,
+     "change_pct": -6.51
+    },
+    "import": {
+     "last_7d": 9578431.0,
+     "same_7d_year_ago": 9412435.0,
+     "change_pct": 1.76
+    },
+    "export": {
+     "last_7d": 7295370.0,
+     "same_7d_year_ago": 7326016.0,
+     "change_pct": -0.42
+    }
+   }
+  },
+  "port664": {
+   "name": "Los Angeles-Long Beach",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.027,
+   "bytes_raw": 214873,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 0,
+   "block_bytes_compact": 1364,
+   "summary": {
+    "portcalls": {
+     "last_7d": 74.0,
+     "same_7d_year_ago": 63.0,
+     "change_pct": 17.46
+    },
+    "import": {
+     "last_7d": 3416495.0,
+     "same_7d_year_ago": 3097585.0,
+     "change_pct": 10.3
+    },
+    "export": {
+     "last_7d": 798789.0,
+     "same_7d_year_ago": 748173.0,
+     "change_pct": 6.77
+    }
+   }
+  },
+  "port276": {
+   "name": "Dampier",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.032,
+   "bytes_raw": 202760,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 6,
+   "block_bytes_compact": 1351,
+   "summary": {
+    "portcalls": {
+     "last_7d": 24.0,
+     "same_7d_year_ago": 33.0,
+     "change_pct": -27.27
+    },
+    "import": {
+     "last_7d": 44863.0,
+     "same_7d_year_ago": 4896.0,
+     "change_pct": 816.32
+    },
+    "export": {
+     "last_7d": 2322113.0,
+     "same_7d_year_ago": 3722995.0,
+     "change_pct": -37.63
+    }
+   }
+  },
+  "port264": {
+   "name": "Corpus Christi",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.026,
+   "bytes_raw": 204684,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 4,
+   "block_bytes_compact": 1356,
+   "summary": {
+    "portcalls": {
+     "last_7d": 36.0,
+     "same_7d_year_ago": 28.0,
+     "change_pct": 28.57
+    },
+    "import": {
+     "last_7d": 212559.0,
+     "same_7d_year_ago": 140766.0,
+     "change_pct": 51.0
+    },
+    "export": {
+     "last_7d": 1110388.0,
+     "same_7d_year_ago": 833227.0,
+     "change_pct": 33.26
+    }
+   }
+  },
+  "port481": {
+   "name": "Houston (US-TX)",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.033,
+   "bytes_raw": 214492,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 1,
+   "block_bytes_compact": 1414,
+   "summary": {
+    "portcalls": {
+     "last_7d": 157.0,
+     "same_7d_year_ago": 142.0,
+     "change_pct": 10.56
+    },
+    "import": {
+     "last_7d": 735995.0,
+     "same_7d_year_ago": 1087327.0,
+     "change_pct": -32.31
+    },
+    "export": {
+     "last_7d": 3129400.0,
+     "same_7d_year_ago": 3447416.0,
+     "change_pct": -9.22
+    }
+   }
+  },
+  "port1091": {
+   "name": "Ras Tanura",
+   "rows": 396,
+   "http_ok": true,
+   "latency_median_s": 0.018,
+   "bytes_raw": 199105,
+   "last_date": "2026-11-13",
+   "age_days": 5,
+   "present_share": 1.0,
+   "zero_portcalls_days": 119,
+   "block_bytes_compact": 1309,
+   "summary": {
+    "portcalls": {
+     "last_7d": 2.0,
+     "same_7d_year_ago": 10.0,
+     "change_pct": -80.0
+    },
+    "import": {
+     "last_7d": 72243.0,
+     "same_7d_year_ago": 270027.0,
+     "change_pct": -73.25
+    },
+    "export": {
+     "last_7d": 0.0,
+     "same_7d_year_ago": 420283.0,
+     "change_pct": -100.0
+    }
+   }
+  }
+ },
+ "ports_ok": [
+  "port1091",
+  "port1114",
+  "port1188",
+  "port1201",
+  "port264",
+  "port276",
+  "port481",
+  "port664"
+ ],
+ "block_bytes_compact": {
+  "chokepoints": 37309,
+  "ports_max": 1414
+ },
+ "descriptive": {
+  "top5_last_7d": [
+   {
+    "name": "Malacca Strait",
+    "n_total_7d": 1609.0,
+    "change_pct_1y": -6.83
+   },
+   {
+    "name": "Taiwan Strait",
+    "n_total_7d": 1546.0,
+    "change_pct_1y": 2.25
+   },
+   {
+    "name": "Korea Strait",
+    "n_total_7d": 1415.0,
+    "change_pct_1y": -2.48
+   },
+   {
+    "name": "Dover Strait",
+    "n_total_7d": 1113.0,
+    "change_pct_1y": -9.88
+   },
+   {
+    "name": "Bohai Strait",
+    "n_total_7d": 1053.0,
+    "change_pct_1y": -10.23
+   }
+  ],
+  "chokepoints": {
+   "Suez Canal": {
+    "n_total": {
+     "last_7d": 323.0,
+     "same_7d_year_ago": 315.0,
+     "change_pct": 2.54
+    },
+    "capacity": {
+     "last_7d": 13393267.0,
+     "same_7d_year_ago": 11754263.0,
+     "change_pct": 13.94
+    }
+   },
+   "Oresund Strait": {
+    "n_total": {
+     "last_7d": 271.0,
+     "same_7d_year_ago": 325.0,
+     "change_pct": -16.62
+    },
+    "capacity": {
+     "last_7d": 723963.0,
+     "same_7d_year_ago": 784718.0,
+     "change_pct": -7.74
+    }
+   },
+   "Taiwan Strait": {
+    "n_total": {
+     "last_7d": 1546.0,
+     "same_7d_year_ago": 1512.0,
+     "change_pct": 2.25
+    },
+    "capacity": {
+     "last_7d": 38143655.0,
+     "same_7d_year_ago": 34449689.0,
+     "change_pct": 10.72
+    }
+   },
+   "Korea Strait": {
+    "n_total": {
+     "last_7d": 1415.0,
+     "same_7d_year_ago": 1451.0,
+     "change_pct": -2.48
+    },
+    "capacity": {
+     "last_7d": 19546296.0,
+     "same_7d_year_ago": 21502791.0,
+     "change_pct": -9.1
+    }
+   },
+   "Tsugaru Strait": {
+    "n_total": {
+     "last_7d": 293.0,
+     "same_7d_year_ago": 262.0,
+     "change_pct": 11.83
+    },
+    "capacity": {
+     "last_7d": 6642674.0,
+     "same_7d_year_ago": 4561402.0,
+     "change_pct": 45.63
+    }
+   },
+   "Luzon Strait": {
+    "n_total": {
+     "last_7d": 743.0,
+     "same_7d_year_ago": 399.0,
+     "change_pct": 86.22
+    },
+    "capacity": {
+     "last_7d": 47013532.0,
+     "same_7d_year_ago": 26698373.0,
+     "change_pct": 76.09
+    }
+   },
+   "Lombok Strait": {
+    "n_total": {
+     "last_7d": 259.0,
+     "same_7d_year_ago": 271.0,
+     "change_pct": -4.43
+    },
+    "capacity": {
+     "last_7d": 19943304.0,
+     "same_7d_year_ago": 24223198.0,
+     "change_pct": -17.67
+    }
+   },
+   "Ombai Strait": {
+    "n_total": {
+     "last_7d": 78.0,
+     "same_7d_year_ago": 74.0,
+     "change_pct": 5.41
+    },
+    "capacity": {
+     "last_7d": 5413032.0,
+     "same_7d_year_ago": 4356227.0,
+     "change_pct": 24.26
+    }
+   },
+   "Bohai Strait": {
+    "n_total": {
+     "last_7d": 1053.0,
+     "same_7d_year_ago": 1173.0,
+     "change_pct": -10.23
+    },
+    "capacity": {
+     "last_7d": 35962301.0,
+     "same_7d_year_ago": 42604219.0,
+     "change_pct": -15.59
+    }
+   },
+   "Torres Strait": {
+    "n_total": {
+     "last_7d": 77.0,
+     "same_7d_year_ago": 58.0,
+     "change_pct": 32.76
+    },
+    "capacity": {
+     "last_7d": 1985147.0,
+     "same_7d_year_ago": 958195.0,
+     "change_pct": 107.18
+    }
+   },
+   "Sunda Strait": {
+    "n_total": {
+     "last_7d": 208.0,
+     "same_7d_year_ago": 242.0,
+     "change_pct": -14.05
+    },
+    "capacity": {
+     "last_7d": 7655043.0,
+     "same_7d_year_ago": 10129871.0,
+     "change_pct": -24.43
+    }
+   },
+   "Panama Canal": {
+    "n_total": {
+     "last_7d": 197.0,
+     "same_7d_year_ago": 208.0,
+     "change_pct": -5.29
+    },
+    "capacity": {
+     "last_7d": 5269329.0,
+     "same_7d_year_ago": 6120560.0,
+     "change_pct": -13.91
+    }
+   },
+   "Makassar Strait": {
+    "n_total": {
+     "last_7d": 335.0,
+     "same_7d_year_ago": 325.0,
+     "change_pct": 3.08
+    },
+    "capacity": {
+     "last_7d": 18645263.0,
+     "same_7d_year_ago": 22345615.0,
+     "change_pct": -16.56
+    }
+   },
+   "Magellan Strait": {
+    "n_total": {
+     "last_7d": 39.0,
+     "same_7d_year_ago": 21.0,
+     "change_pct": 85.71
+    },
+    "capacity": {
+     "last_7d": 1770564.0,
+     "same_7d_year_ago": 655926.0,
+     "change_pct": 169.93
+    }
+   },
+   "Yucatan Channel": {
+    "n_total": {
+     "last_7d": 354.0,
+     "same_7d_year_ago": 327.0,
+     "change_pct": 8.26
+    },
+    "capacity": {
+     "last_7d": 7410280.0,
+     "same_7d_year_ago": 7801135.0,
+     "change_pct": -5.01
+    }
+   },
+   "Windward Passage": {
+    "n_total": {
+     "last_7d": 114.0,
+     "same_7d_year_ago": 101.0,
+     "change_pct": 12.87
+    },
+    "capacity": {
+     "last_7d": 2061450.0,
+     "same_7d_year_ago": 1723880.0,
+     "change_pct": 19.58
+    }
+   },
+   "Mona Passage": {
+    "n_total": {
+     "last_7d": 86.0,
+     "same_7d_year_ago": 88.0,
+     "change_pct": -2.27
+    },
+    "capacity": {
+     "last_7d": 2150031.0,
+     "same_7d_year_ago": 2491406.0,
+     "change_pct": -13.7
+    }
+   },
+   "Balabac Strait": {
+    "n_total": {
+     "last_7d": 68.0,
+     "same_7d_year_ago": 67.0,
+     "change_pct": 1.49
+    },
+    "capacity": {
+     "last_7d": 1761009.0,
+     "same_7d_year_ago": 1236185.0,
+     "change_pct": 42.46
+    }
+   },
+   "Bering Strait": {
+    "n_total": {
+     "last_7d": 12.0,
+     "same_7d_year_ago": 12.0,
+     "change_pct": 0.0
+    },
+    "capacity": {
+     "last_7d": 104413.0,
+     "same_7d_year_ago": 105097.0,
+     "change_pct": -0.65
+    }
+   },
+   "Mindoro Strait": {
+    "n_total": {
+     "last_7d": 336.0,
+     "same_7d_year_ago": 200.0,
+     "change_pct": 68.0
+    },
+    "capacity": {
+     "last_7d": 21084003.0,
+     "same_7d_year_ago": 14685556.0,
+     "change_pct": 43.57
+    }
+   },
+   "Kerch Strait": {
+    "n_total": {
+     "last_7d": 3.0,
+     "same_7d_year_ago": 89.0,
+     "change_pct": -96.63
+    },
+    "capacity": {
+     "last_7d": 478.0,
+     "same_7d_year_ago": 226378.0,
+     "change_pct": -99.79
+    }
+   },
+   "Bosporus Strait": {
+    "n_total": {
+     "last_7d": 340.0,
+     "same_7d_year_ago": 721.0,
+     "change_pct": -52.84
+    },
+    "capacity": {
+     "last_7d": 3830321.0,
+     "same_7d_year_ago": 7235562.0,
+     "change_pct": -47.06
+    }
+   },
+   "Bab el-Mandeb Strait": {
+    "n_total": {
+     "last_7d": 179.0,
+     "same_7d_year_ago": 237.0,
+     "change_pct": -24.47
+    },
+    "capacity": {
+     "last_7d": 6547296.0,
+     "same_7d_year_ago": 10009856.0,
+     "change_pct": -34.59
+    }
+   },
+   "Malacca Strait": {
+    "n_total": {
+     "last_7d": 1609.0,
+     "same_7d_year_ago": 1727.0,
+     "change_pct": -6.83
+    },
+    "capacity": {
+     "last_7d": 60988929.0,
+     "same_7d_year_ago": 70782791.0,
+     "change_pct": -13.84
+    }
+   },
+   "Strait of Hormuz": {
+    "n_total": {
+     "last_7d": 16.0,
+     "same_7d_year_ago": 559.0,
+     "change_pct": -97.14
+    },
+    "capacity": {
+     "last_7d": 219404.0,
+     "same_7d_year_ago": 22872071.0,
+     "change_pct": -99.04
+    }
+   },
+   "Cape of Good Hope": {
+    "n_total": {
+     "last_7d": 525.0,
+     "same_7d_year_ago": 570.0,
+     "change_pct": -7.89
+    },
+    "capacity": {
+     "last_7d": 33016034.0,
+     "same_7d_year_ago": 37558983.0,
+     "change_pct": -12.1
+    }
+   },
+   "Gibraltar Strait": {
+    "n_total": {
+     "last_7d": 866.0,
+     "same_7d_year_ago": 976.0,
+     "change_pct": -11.27
+    },
+    "capacity": {
+     "last_7d": 23726992.0,
+     "same_7d_year_ago": 27874309.0,
+     "change_pct": -14.88
+    }
+   },
+   "Dover Strait": {
+    "n_total": {
+     "last_7d": 1113.0,
+     "same_7d_year_ago": 1235.0,
+     "change_pct": -9.88
+    },
+    "capacity": {
+     "last_7d": 22873935.0,
+     "same_7d_year_ago": 24425771.0,
+     "change_pct": -6.35
+    }
+   }
+  }
+ },
+ "criteria": {
+  "C1_on_request": true,
+  "C2_coverage": true,
+  "C3_days_present": true,
+  "C4_fresh": true,
+  "C5_identities": {
+   "chokepoints": false,
+   "ports": false
+  },
+  "C6_values": true,
+  "C7_ports": true,
+  "C8_size": true
+ },
+ "decision": "R60-1_on_request_route_with_ports"
+}

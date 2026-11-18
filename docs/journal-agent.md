@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 01:40 UTC — pilote local (Opus) : R60-0, trafic des détroits et des ports — mesuré, servir
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:14 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : dernière livrée = R59-0 (back) → front, mais R58-2 attend toujours : `macro_us_series('TERM_PREMIUM_10Y')` sert la note de D21, `macro_us_extended(['rates'])` reste `cached: true` sans ligne `term_premium_10y` à 01:20 UTC. Aucune autre ligne front `PRÊT` → R60, découpée en R60-0 / 1 / 2.
+- **Mesuré** (`#377`, protocole `72ef971` poussé à 01:16:59, gel lu à 01:18:18 UTC) : PortWatch (ArcGIS public, sans clé), 28 détroits sur 400 jours en 0,26 s, 28/28 depuis 2019-01-01, 100 % des jours présents, 3 jours d'âge, 0 vide ; 8 ports sur 8 lisibles seuls en < 0,05 s ; 37 Ko pour les 28 détroits.
+- **Tombe sans bloquer** : C5 sur les tonnages (arrondis à la tonne, écart ≤ 4 t) → tonnages servis chacun seul ; les nombres de navires somment exactement.
+- **Décision écrite d'avance** : route à la requête, détroits et port à la demande. Descriptif : Ormuz 16 passages sur 7 jours contre 559 un an plus tôt.
+- **Suivant** : R58-2 dès la ligne servie ; sinon R60-1 ; R59-1 dès la réponse à `#375`.
+
 ## 2026-11-18 01:20 UTC — pilote local (Opus) : R59-0, titres de la Fed — mesuré, bloqué par sa propre règle
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:57 UTC ; `#339` sans nouvelle réponse (pas de relance) ; aucune PR ouverte, back ni front.

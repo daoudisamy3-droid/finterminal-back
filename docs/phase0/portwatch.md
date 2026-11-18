@@ -133,4 +133,71 @@ noms, au 2026-11-01, champs `portid`, `portname`, `country`, `ISO3` seulement).
 
 ## 5. Résultats
 
-À remplir après la lecture.
+Gel lu le 2026-11-18 à **01:18:18 UTC** depuis le poste, une minute après le
+commit du protocole (`72ef971`, 01:16:59 UTC) (`portwatch-gel.json` : 11 144
+lignes de détroits depuis le 2025-10-14, 28 détroits dans E2, 3 168 lignes de
+ports, trois essais par lecture). Sortie : `portwatch.json`. **Correction du
+§4** : les lectures de structure ont eu lieu entre 01:14 et 01:16 UTC, et non
+« entre 01:25 et 01:35 » (heure de Paris mal convertie) ; leur contenu est
+inchangé.
+
+| critère | mesuré | seuil | |
+|---|---|---|---|
+| C1 lecture à la requête | tout en 200 sans `error` ; E1 entière (2 pages, 4,0 Mo bruts) **0,257 s** en médiane, E2 0,013 s, chaque port 0,018 à 0,044 s | ≤ 4,0 s / ≤ 2,0 s | tient |
+| C2 couverture | 28 détroits sur 28 ; **28** commencent le 2019-01-01 | 28 et ≥ 26 | tient |
+| C3 jours présents | **28 sur 28** à 100 % des jours de la fenêtre | ≥ 26 à ≥ 98 % | tient |
+| C4 fraîcheur | dernière date **2026-11-15**, 3 jours | ≤ 14 j | tient |
+| C5 identités | comptages exacts (I1, I2, I5 : 100 %) ; tonnages **non** : I3 26,46 %, I4 55,29 %, I6 44,54 %, I7 40,37 % | ≥ 99 % | **tombe** (tonnages) |
+| C6 valeurs | **0** vide sur 156 016 | ≤ 1 % | tient |
+| C7 ports | **8 sur 8** : 396 lignes chacun, dernière date 2026-11-13 (5 jours), 100 % des jours | ≥ 7 | tient |
+| C8 taille | bloc des 28 détroits **37 309 o** ; bloc d'un port au plus **1 414 o** | ≤ 60 Ko / ≤ 10 Ko | tient |
+
+**Décision du §3, appliquée telle qu'écrite : R60-1 code une route à la
+requête pour les détroits ET un port à la demande** (C7 tient), client
+PortWatch caché, outil MCP en lecture. C5 ne décide que de la présentation : les
+**nombres de navires** se servent comme une décomposition de leur total ; les
+**tonnages estimés** se servent chacun seul, jamais additionnés en un total.
+
+### 5.1 Pourquoi les tonnages tombent : des arrondis (hors protocole)
+
+L'écart absolu entre un total de tonnage et la somme de ses catégories ne
+dépasse jamais **3 t** (I3), **1 t** (I4), **4 t** (I6, I7), sur des totaux de
+l'ordre du million de tonnes : chaque catégorie est arrondie à la tonne avant
+d'être publiée. Ce n'est pas un défaut de la source, mais l'égalité exacte
+écrite au §2 ne tient pas, et le §3 ne bouge pas : servir chaque tonnage seul
+ne coûte rien (le total est publié par la source).
+
+### 5.2 Les zéros sont des mesures, pas des trous
+
+Aucun jour ne manque ; des jours à zéro passage existent et se comptent :
+Bering 227 (glaces), Kerch 103, **Ormuz 14**, Magellan 8, Windward et Balabac
+1 chacun. Côté ports, Ras Tanura a 119 jours sans escale sur 396. Un zéro
+servi est un zéro publié, jamais un jour absent.
+
+### 5.3 Ce que montrent les 7 derniers jours (au 2026-11-15)
+
+Passages, et variation sur les mêmes 7 jours un an plus tôt (364 jours) :
+Malacca 1 609 (−6,83 %), Taïwan 1 546 (+2,25 %), Corée 1 415 (−2,48 %),
+Douvres 1 113 (−9,88 %), Bohai 1 053 (−10,23 %) ; Suez 323 (+2,54 %),
+Bab el-Mandeb 179 (−24,47 %), **Ormuz 16 contre 559 (−97,14 %)**, Panama 197
+(−5,29 %), cap de Bonne-Espérance 525 (−7,89 %). Ports au 2026-11-13 : Dampier
+24 escales (−27,27 %), exportations estimées −37,63 % ; Corpus Christi 36
+escales (+28,57 %), exportations estimées +33,26 %. Ce sont des mesures, pas des
+signaux, et les tonnages sont des estimations de la source.
+
+### 5.4 Prix et suite
+
+- **R60-1** : client PortWatch (ArcGIS, sans clé), route à la requête pour les
+  28 détroits (2 pages, ~0,3 s à froid) et pour un port par identifiant
+  PortWatch (1 page, < 0,1 s) ; cache de quelques heures (mise à jour
+  hebdomadaire) ; outil MCP en lecture. Servis : date des données, citation
+  demandée par la source, tonnage étiqueté « estimation », un jour absent
+  `null`. Le choix d'un port suppose une liste de ports à proposer — la
+  recherche par nom passe par la même source (lue ici en 0,2 s).
+- **R60-2** : l'affichage dans Macro › Énergie & commerce mondial, fixture
+  produite par la vraie route.
+- Le gel pèse 1,5 Mo (le plus lourd de `docs/phase0/`) : c'est le prix d'une
+  sonde rejouable sur 400 jours.
+
+Rejouable hors réseau : `tests/test_measure_portwatch.py` relit le gel et
+retrouve chaque nombre de ce paragraphe.

@@ -22,6 +22,9 @@ Primary dealers (`docs/phase0/primary-dealers.md`) : `/primary-dealers/positions
 Trafic maritime (`docs/phase0/portwatch.md`) : `/portwatch/chokepoints` et
 `/portwatch/ports/{port_id}` (FMI PortWatch), à la requête, cachés 6 h.
 
+Documents du FOMC (`docs/phase0/fomc-documents.md`) : `/fomc/meetings` et
+`/fomc/meetings/{meeting_date}` (site du Board), à la requête, sans table.
+
 Valeurs telles que publiées (`docs/phase0/alfred-revisions.md`) :
 `/us/revisions/{series_key}`, millésimes FRED lus à la requête, un appel par clé.
 
@@ -73,6 +76,8 @@ from app.services.ecb import EcbClient
 from app.services.eia import EiaClient
 from app.services.fred import FRED_MAX_LIMIT, FredClient, FredParameterError
 from app.services.nyfed import NyFedClient
+from app.services import fomc as fomc_module
+from app.services.fomc import FomcClient
 from app.services.portwatch import PORT_ID_RE, PortWatchClient
 
 logger = logging.getLogger(__name__)
@@ -105,7 +110,7 @@ def today_local() -> date:
     d'hier à un aujourd'hui qui a changé, la date cesse d'être future, le 422
     devient 200 — et l'appel sortant que le test interdit PART réellement.
 
-    Les NEUF lectures d'horloge du module passent par ici, pas seulement les
+    Les DOUZE lectures d'horloge du module passent par ici, pas seulement les
     deux de `_reject_future`. Figer une horloge en laissant les autres lire le
     temps réel est exactement l'asymétrie qui avait rendu invisible le défaut
     de `/analyst-actions` : les deux chemins affichaient le même nombre, et
@@ -815,6 +820,63 @@ async def portwatch_port(request: Request, port_id: str) -> dict[str, Any] | JSO
     if data is None:
         return {"source": "none", "data": None, "unavailable_reason": reason}
     return {"source": "imf_portwatch", "data": data}
+
+
+# --- Documents du FOMC (Federal Reserve Board) -----------------------------
+
+
+def _fomc(request: Request) -> FomcClient | None:
+    return getattr(request.app.state, "fomc", None)
+
+
+@router.get("/fomc/meetings")
+async def fomc_meetings(request: Request) -> dict[str, Any]:
+    """Réunions du FOMC de la page du calendrier de la Fed (2021 à l'an prochain), sans verdict.
+
+    Par réunion : dates, réunion à projections, programmée, tenue, liens du
+    communiqué, des minutes (et leur date de publication), de la conférence de
+    presse et des projections ; réunions à venir comprises. Le flux de la Fed
+    sert de témoin de fraîcheur : un communiqué du FOMC absent de la page (cache
+    de 3 h) se sert depuis le flux, marqué (R63-0 §5, C4).
+    """
+    client = _fomc(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data, reason = await client.get_meetings(today_local())
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {"source": "federal_reserve", "data": data}
+
+
+@router.get("/fomc/meetings/{meeting_date}", response_model=None)
+async def fomc_meeting_documents(request: Request, meeting_date: str) -> dict[str, Any] | JSONResponse:
+    """Texte du communiqué et des minutes d'UNE réunion, désignée par son dernier jour (AAAA-MM-JJ).
+
+    Date mal formée → 422 avant tout appel. Aucune réunion à cette date sur la
+    page → 404 `data_unavailable`. Un document sans lien (réunion à venir,
+    minutes pas encore publiées) sort `text: null` avec sa raison.
+    """
+    if not fomc_module.MEETING_DATE_RE.match(meeting_date):
+        raise HTTPException(status_code=422, detail="meeting_date attendu sous la forme AAAA-MM-JJ (dernier jour de la réunion)")
+    try:
+        date.fromisoformat(meeting_date)
+    except ValueError:
+        raise HTTPException(status_code=422, detail=f"meeting_date n'est pas une date : {meeting_date}") from None
+    client = _fomc(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data, reason = await client.get_documents(meeting_date, today_local())
+    if reason == "no_meeting_on_calendar":
+        return JSONResponse(
+            status_code=404,
+            content=ErrorResponse(
+                error="data_unavailable",
+                detail=f"Aucune réunion du FOMC ne finit le {meeting_date} sur la page du calendrier de la Fed (2021 et après).",
+            ).model_dump(),
+        )
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": reason}
+    return {"source": "federal_reserve", "data": data}
 
 
 # --- Énergie EIA ------------------------------------------------------------

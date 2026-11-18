@@ -1354,6 +1354,56 @@ def register(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/macro/us/revisions/{series_key}")
 
     @server.tool()
+    async def macro_fomc_meetings() -> dict[str, Any]:
+        """Réunions du FOMC (Federal Reserve), 2021 à l'an prochain, avec les
+        liens de leurs documents. Des documents datés : aucune lecture du ton.
+
+        Aucun paramètre. Par réunion (`meetings`, la plus récente d'abord) :
+        `meeting_date` (dernier jour, AAAA-MM-JJ — la clé de
+        `macro_fomc_documents`), `month`, `days` tels que publiés,
+        `projections` (réunion à projections), `scheduled`, `held` (dernier
+        jour avant aujourd'hui), `statement_url`, `minutes_url` et
+        `minutes_released` (date de publication, 19 à 21 jours après la
+        réunion), `press_conference_url`, `projections_url` ; `null` = pas de
+        lien sur la page, jamais deviné. Réunions à venir comprises
+        (`next_meeting`, `upcoming_count`).
+
+        FRAÎCHEUR : la page est cachée 3 h (`calendar_read_at`) ; le flux de la
+        Fed (15 min) sert de témoin — un communiqué du FOMC absent de la page
+        se sert depuis le flux, `statement_source: "feed"`, ou dans
+        `feed_only_statements` s'il ne se rattache à aucune réunion de la page.
+        Flux en panne : la liste reste servie, `feed.status` le dit.
+
+        Source : Board of Governors of the Federal Reserve System (domaine
+        public, `citation`). Enveloppe `{source, data}` ;
+        `source: "federal_reserve"`. ~30 Ko.
+        """
+        return await relay_get("/api/v1/macro/fomc/meetings")
+
+    @server.tool()
+    async def macro_fomc_documents(
+        meeting_date: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")],
+    ) -> dict[str, Any]:
+        """Texte du communiqué et des minutes d'UNE réunion du FOMC. Aucune
+        lecture du ton.
+
+        `meeting_date` : DERNIER jour de la réunion (AAAA-MM-JJ), celui que
+        sert `macro_fomc_meetings` (ex. `2026-10-28`). Mal formé : 422. Aucune
+        réunion à cette date sur la page de la Fed (2021 et après) : 404
+        `data_unavailable`.
+
+        `statement` et `minutes` : `url`, `text` (bloc de l'article de la
+        page, en-tête compris), `chars`, `unavailable_reason` quand `text` est
+        `null` — `meeting_not_held_yet`, `minutes_not_released_yet`,
+        `no_statement_link`, ou une panne nommée. `minutes.released` = date de
+        publication. `meeting` = la ligne de la liste.
+
+        Jusqu'à ~95 Ko (plus grosses minutes mesurées : 89 932 octets).
+        Enveloppe `{source, data}` ; `source: "federal_reserve"`.
+        """
+        return await relay_get(f"/api/v1/macro/fomc/meetings/{meeting_date}")
+
+    @server.tool()
     async def macro_calendar(days: int | None = None) -> dict[str, Any]:
         """Prochaines publications macro US (CPI, PPI, emploi, PIB, PCE, ventes
         de détail, JOLTS, inscriptions au chômage, production industrielle,

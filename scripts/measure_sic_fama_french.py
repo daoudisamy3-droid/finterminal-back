@@ -178,6 +178,10 @@ def compter_univers() -> dict[str, Any] | None:
 
         from sqlalchemy import text
 
+        # `load_dotenv()` vit dans `app.config` et `app.db.database` lit
+        # `os.getenv` AU CHARGEMENT : sans cet import d'abord, DATABASE_URL du
+        # `.env` n'est pas vue et l'engine reste `None`.
+        from app import config as _config  # noqa: F401
         from app.db.database import engine
     except Exception as erreur:  # pragma: no cover - dépend de l'environnement
         print(f"base : import impossible ({erreur})", file=sys.stderr)
@@ -198,6 +202,7 @@ def compter_univers() -> dict[str, Any] | None:
             total = (await connexion.execute(
                 text("SELECT COUNT(*) FROM discovery_metrics")
             )).scalar_one()
+        await engine.dispose()
         return {
             "par_code": {int(code): int(n) for code, n in lignes},
             "lignes_sans_sic": int(sans_sic),
@@ -218,6 +223,10 @@ def mesurer_requete(codes: list[int]) -> dict[str, Any] | None:
 
         from sqlalchemy import text
 
+        # `load_dotenv()` vit dans `app.config` et `app.db.database` lit
+        # `os.getenv` AU CHARGEMENT : sans cet import d'abord, DATABASE_URL du
+        # `.env` n'est pas vue et l'engine reste `None`.
+        from app import config as _config  # noqa: F401
         from app.db.database import engine
     except Exception:  # pragma: no cover
         return None
@@ -233,6 +242,7 @@ def mesurer_requete(codes: list[int]) -> dict[str, Any] | None:
                 text(requete), {"codes": codes}
             )).scalar_one()
             duree = time.perf_counter() - depart
+        await engine.dispose()
         return {
             "requete": requete,
             "codes_dans_le_filtre": len(codes),
@@ -362,13 +372,15 @@ def mesurer(gel: dict[str, Any]) -> dict[str, Any]:
 
     # C5 — filtrable sans colonne neuve : la plus grosse industrie FF48
     if plat48 and peuplees_d:
-        plus_grosse = max(
-            {i["code"] for i in analyses["ff48"]["analyse"]["industries"]
-             if i["code"] not in CATCHALL_CODES},
-            key=lambda court: sum(
-                fin - debut + 1 for debut, fin, c, *_ in plat48 if c == court
-            ),
-        )
+        # Le pire cas d'un filtre `IN` n'est pas l'industrie la plus large de la
+        # DÉFINITION, c'est celle qui porte le plus de codes RÉELLEMENT présents
+        # dans l'univers : c'est elle qui fabrique la plus longue liste.
+        presents_par_industrie: Counter = Counter()
+        for code in univers["par_code"]:
+            court = industrie_de(code, plat48)
+            if court is not None and court not in CATCHALL_CODES:
+                presents_par_industrie[court] += 1
+        plus_grosse = presents_par_industrie.most_common(1)[0][0]
         codes = sorted(
             code for code in univers["par_code"]
             if industrie_de(code, plat48) == plus_grosse
@@ -378,6 +390,8 @@ def mesurer(gel: dict[str, Any]) -> dict[str, Any]:
         duree = (requete or {}).get("duree_s")
         resultat["criteres"]["C5"] = {
             "industrie": plus_grosse,
+            "choisie_sur": "le plus de codes SIC presents dans l univers",
+            "codes_presents_par_industrie_top5": presents_par_industrie.most_common(5),
             "plages_dans_la_definition": len(plages),
             "codes_presents_dans_l_univers": len(codes),
             "requete": requete,
@@ -400,13 +414,23 @@ def mesurer(gel: dict[str, Any]) -> dict[str, Any]:
              "ff_industry_label": plus_long["libelle"] if plus_long else ""},
             ensure_ascii=False, separators=(",", ":"),
         )
+        code_seul = json.dumps(
+            {"ff_industry": plus_long["code"] if plus_long else "",
+             "ff_industry_number": plus_long["numero"] if plus_long else 0},
+            ensure_ascii=False, separators=(",", ":"),
+        )
         resultat.setdefault("poids", {})[cle] = {
             "octets_par_ligne_pire_cas": len(par_ligne.encode("utf-8")),
+            "octets_par_ligne_code_seul": len(code_seul.encode("utf-8")),
+            "libelle_le_plus_long": plus_long["libelle"] if plus_long else None,
             "octets_facettes": len(facettes.encode("utf-8")),
         }
     pire_ligne = max(v["octets_par_ligne_pire_cas"] for v in resultat["poids"].values())
     pire_facettes = max(v["octets_facettes"] for v in resultat["poids"].values())
+    pire_code_seul = max(v["octets_par_ligne_code_seul"] for v in resultat["poids"].values())
     resultat["criteres"]["C7"] = {
+        "mesure": pire_ligne,
+        "octets_par_ligne_code_seul_pire_cas": pire_code_seul,
         "octets_par_ligne_pire_cas": pire_ligne,
         "octets_facettes_pire_cas": pire_facettes,
         "seuils": {"par_ligne": SEUILS["C7_octets_par_ligne_max"],

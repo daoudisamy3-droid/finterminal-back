@@ -199,7 +199,9 @@ def test_the_screener_exposes_every_parameter_of_the_route(tools: dict):
     """
     props = tools["screener"].inputSchema["properties"]
 
-    assert len(props) == 35
+    # 36 depuis R62-1 : `ff48` (industrie Fama-French) ajouté à la route ET à
+    # l'outil — un filtre de la route absent de l'outil serait inatteignable.
+    assert len(props) == 36
     for expected in ("sector", "min_roe", "max_roe", "sort", "order", "limit", "offset"):
         assert expected in props
     # Les treize filtres de découverte, nommés un par un : un paramètre ajouté
@@ -211,7 +213,7 @@ def test_the_screener_exposes_every_parameter_of_the_route(tools: dict):
         "max_debt_to_market_cap",
         "min_piotroski", "min_altman_z2", "min_roic", "max_roic",
         "min_insider_buyers", "min_insider_buy_value",
-        "sic", "sic_division",
+        "sic", "sic_division", "ff48",
     ):
         assert expected in props, expected
 

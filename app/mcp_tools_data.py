@@ -1746,6 +1746,7 @@ def register(server: FastMCP) -> None:
         min_insider_buy_value: float | None = None,
         sic: int | None = None,
         sic_division: str | None = None,
+        ff48: str | None = None,
         sort: str | None = None,
         order: str = "desc",
         limit: int = 50,
@@ -1894,6 +1895,12 @@ def register(server: FastMCP) -> None:
         approximé de `sector` — voir `screener_options` pour les divisions
         réellement présentes.
 
+        `ff48` filtre sur l'industrie Fama-French à 48 (code court, ex.
+        `Drugs`), dérivée du code SIC par la table publiée de K. R. French ;
+        chaque ligne porte `ff48` et `ff48_number` (`null` si le code n'est
+        rangé dans aucune industrie nommée). Libellés et comptes dans
+        `screener_options` (`ff48_industries`).
+
         SIX DATES DE SNAPSHOT EN PLUS dans la réponse (`market_snapshot_date`,
         `quality_snapshot_date`, `classification_snapshot_date`,
         `insider_snapshot_date`, `cvm_snapshot_date`, `cvm_source_snapshot`) :
@@ -1941,6 +1948,7 @@ def register(server: FastMCP) -> None:
             "min_insider_buy_value": min_insider_buy_value,
             "sic": sic,
             "sic_division": sic_division,
+            "ff48": ff48,
             "sort": sort,
         }
         # `None` retiré plutôt que transmis : un `sector=None` en query string

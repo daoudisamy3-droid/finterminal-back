@@ -307,6 +307,56 @@ def test_an_unknown_sic_division_is_refused_with_the_list(client):
         assert letter in detail
 
 
+def test_the_ff48_filter_reads_the_indexed_sic_column_by_ranges():
+    """R62-1 : aucune colonne neuve, le filtre est un `BETWEEN` par plage.
+
+    Insensible à la casse (`drugs`), et `sic` reste la seule colonne lue :
+    une colonne `ff48` aurait exigé un `ALTER TABLE` à la main.
+    """
+    filters = route.build_filters(
+        sector=None, industry=None, country=None, exchange=None, mic="all",
+        market_cap=None, include_delisted=True, ff48="drugs",
+    )
+    rendered = " ".join(sql(f) for f in filters)
+    assert "discovery_metrics.sic BETWEEN 2834 AND 2834" in rendered
+    assert rendered.count("discovery_metrics.sic BETWEEN") == 6
+    assert "ff48" not in rendered
+
+
+def test_ff48_all_neutralises_the_filter():
+    filters = route.build_filters(
+        sector=None, industry=None, country=None, exchange=None, mic="all",
+        market_cap=None, include_delisted=True, ff48="all",
+    )
+    assert not any("discovery_metrics.sic" in sql(f) for f in filters)
+
+
+@pytest.mark.parametrize("value", ["Nope", "Other", "other"])
+def test_an_unknown_ff48_or_the_catchall_is_refused_before_any_work(client, value):
+    """Le fourre-tout « Other » de la source n'est pas une industrie filtrable."""
+    response = client.get("/api/v1/screener", params={"ff48": value})
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert "industrie Fama-French inconnue" in detail
+    assert "Drugs" in detail and "Whlsl" in detail
+    assert "Other" not in detail.split("Valeurs acceptées")[1]
+
+
+def test_a_known_ff48_is_accepted_whatever_the_case(client):
+    with pytest.raises(AssertionError, match="la session a été utilisée"):
+        client.get("/api/v1/screener", params={"ff48": "CHIPS"})
+
+
+def test_each_row_carries_its_ff48_code_and_number_never_the_label():
+    """Phase 0 C7 : 47 o par ligne avec code et numéro, 86 o avec le libellé."""
+    assert route._with_ff48({"symbol": "LLY", "sic": 2834}) == {
+        "symbol": "LLY", "sic": 2834, "ff48_number": 13, "ff48": "Drugs",
+    }
+    # Sans code SEC, ou dans le fourre-tout : `null`, jamais le voisin.
+    assert route._with_ff48({"symbol": "X", "sic": None})["ff48"] is None
+    assert route._with_ff48({"symbol": "Y", "sic": 4955})["ff48_number"] is None
+
+
 def test_an_unknown_sort_is_refused_with_the_new_keys_listed(client):
     response = client.get("/api/v1/screener", params={"sort": "capitalisation"})
     assert response.status_code == 422

@@ -87,6 +87,13 @@ from app.models.universe import (
     read_snapshot,
 )
 from app.services.discovery_metrics import SIC_DIVISIONS
+from app.services.fama_french import (
+    FF48_INDUSTRIES,
+    FF48_SOURCE,
+    ff48_facets,
+    ff48_industry,
+    ff48_ranges,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -320,6 +327,7 @@ def build_filters(
     include_delisted: bool,
     sic: int | None = None,
     sic_division: str | None = None,
+    ff48: str | None = None,
 ) -> list[ColumnElement[bool]]:
     """Traduit les paramètres catégoriels en clauses WHERE.
 
@@ -412,6 +420,15 @@ def build_filters(
         filters.append(DiscoveryMetrics.sic == sic)
     if sic_division and not _is_all(sic_division):
         filters.append(DiscoveryMetrics.sic_division == sic_division.strip().upper())
+    # L'industrie Fama-French n'a PAS de colonne : elle se lit sur `sic`, déjà
+    # indexée. Phase 0 C5 : pire cas Whlsl (41 plages), 0,0216 s — aucun
+    # `ALTER TABLE`. Un code inconnu est refusé en 422 par la route avant ici.
+    if ff48 and not _is_all(ff48):
+        ranges = ff48_ranges(ff48)
+        if ranges is not None:
+            filters.append(
+                or_(*(DiscoveryMetrics.sic.between(low, high) for low, high in ranges))
+            )
 
     return filters
 
@@ -1145,6 +1162,13 @@ async def screen(
             "pour celles réellement présentes."
         ),
     ),
+    ff48: str | None = Query(
+        None,
+        description=(
+            "Industrie Fama-French à 48 (code court, ex. `Drugs`, `Chips`) — voir "
+            "`ff48_industries` dans `/options`. Dérivée du code SIC de la SEC."
+        ),
+    ),
     sort: str | None = Query(
         None, description=f"Tri sur une métrique : {', '.join(sorted(ALL_SORTABLE))}"
     ),
@@ -1209,6 +1233,18 @@ async def screen(
                 ),
             )
 
+    if ff48 is not None and not _is_all(ff48) and ff48_ranges(ff48) is None:
+        # Le fourre-tout « Other » est refusé comme un code inconnu : il n'est
+        # jamais servi comme une industrie (Phase 0, forme écrite d'avance).
+        codes = [code for _number, code, _label in FF48_INDUSTRIES if ff48_ranges(code)]
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"industrie Fama-French inconnue : {ff48}. "
+                f"Valeurs acceptées : {', '.join(codes)}"
+            ),
+        )
+
     # LES DEUX DÉFAUTS IMPLICITES TOMBENT DÈS QU'IL Y A UNE RECHERCHE, et
     # c'est la ligne sans laquelle la fonctionnalité paraîtrait cassée.
     #
@@ -1242,6 +1278,7 @@ async def screen(
         include_delisted=include_delisted,
         sic=sic,
         sic_division=sic_division,
+        ff48=ff48,
     )
     metric_bounds = {
             "min_market_cap": min_market_cap,
@@ -1313,7 +1350,7 @@ async def screen(
     ) = await read_metrics_snapshot(session)
     discovery = await read_discovery_snapshots(session)
     return ScreenerResponse(
-        items=[dict(row) for row in rows],
+        items=[_with_ff48(row) for row in rows],
         total=total,
         limit=limit,
         offset=offset,
@@ -1329,6 +1366,17 @@ async def screen(
         ),
         **discovery,
     )
+
+
+def _with_ff48(row: Any) -> dict[str, Any]:
+    """La ligne, plus son industrie FF48 dérivée de `sic` (code court et numéro).
+
+    Le libellé ne voyage PAS par ligne (Phase 0 C7 : 86 o par ligne avec lui,
+    47 o sans) : il vit une fois dans `ff48_industries` de `/options`.
+    """
+    item = dict(row)
+    item["ff48_number"], item["ff48"] = ff48_industry(item.get("sic"))
+    return item
 
 
 async def read_metrics_snapshot(
@@ -1549,6 +1597,17 @@ async def options(
         {"letter": letter, "label": labels.get(letter), "count": count}
         for letter, count in sorted(division_counts)
     ]
+    # Les industries Fama-French RÉELLEMENT peuplées, dérivées des codes SIC
+    # présents (387 codes distincts mesurés en Phase 0) : une requête groupée
+    # sur la colonne indexée, le rangement en Python par la table publiée.
+    sic_counts = (
+        await session.execute(
+            select(DiscoveryMetrics.sic, func.count())
+            .where(DiscoveryMetrics.sic.is_not(None))
+            .group_by(DiscoveryMetrics.sic)
+        )
+    ).all()
+    ff48_industries = ff48_facets(dict(sic_counts))
 
     snapshot_date, snapshot_source = await read_snapshot(session)
     (
@@ -1568,6 +1627,8 @@ async def options(
         mic=await distinct(Universe.mic),
         metrics=metric_bounds,
         sic_divisions=sic_divisions,
+        ff48_industries=ff48_industries,
+        ff48_source=FF48_SOURCE,
         source=UNIVERSE_SOURCE,
         snapshot_date=snapshot_date,
         snapshot_date_source=snapshot_source,

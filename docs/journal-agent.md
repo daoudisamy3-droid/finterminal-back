@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 00:20 UTC — pilote local (Opus) : R58-0, prime de terme — la lecture faite sur le poste
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:02 UTC ; `#339` sans réponse sur l'adresse (pas de relance) ; aucune PR ouverte, back ni front.
+- **Choix** : dernière livrée = R57-2 (front) → ligne back. R58-0 précède R59 et n'attendait que sa lecture « sur le poste » : faite.
+- **Mesuré** (`#372`) : `--fetch` en code 0, **servir**. 9 203 points depuis 1990, dernier au 2026-11-13 (0,9864 %, 5 j), 4,14 % de jours vides, 0,19 s, 120 points en 4 427 o.
+- **C4 tombe sans bloquer** : 79,11 % des jours à ≤ 0,25 pt de `DGS10`, mais 100 % depuis 2015 (31,95 % sur 2000-2004). Cause non mesurée, nombres seuls dans la note.
+- **Vérifié** : `DGS10` de l'export recoupé à `TREASURY_10Y` du MCP, 1 917 jours, écart 0.
+- **Suivant** : alternance → une ligne front `PRÊT` s'il en existe, sinon R58-1 (`TERM_PREMIUM_10Y` au registre) ; R59 ensuite ; les lignes SEC dès l'adresse de `#339`.
+
 ## 2026-11-18 00:05 UTC — pilote local (Sonnet) : R57-2, splits à venir — l'affichage noté livré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:49 UTC ; `#339` sans réponse (pas de relance) ; aucune PR ouverte, back ni front.

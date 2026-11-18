@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 10:55 UTC — pilote local (Opus) : R63-1, documents du FOMC — la route et les deux outils
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:24 UTC. `#390` ouverte, CI verte (laissée au pilote). `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R62-2 (front) → back, R63-1. Branche tirée de celle de `#390` (mêmes fichiers d'état).
+- **Fait** (`#391`) : `/macro/fomc/meetings` et `/macro/fomc/meetings/{date}`, outils `macro_fomc_meetings` et `macro_fomc_documents` (113, huit compteurs dans sept fichiers). Page 3 h, flux 15 min en témoin (titre exact exigé), documents 24 h, aucune table.
+- **Mesuré en réel** (vrai client, 10:29 UTC) : 57 réunions, prochaine le 2026-12-09, minutes du 2026-10-28 pas encore publiées ; **9 textes sur 9 identiques aux empreintes du gel de R63-0** ; liste 27,8 Ko, réunion la plus lourde 89 Ko.
+- **Suite** : payload MCP à vérifier après déploiement, puis R63-2 (front) ; back : R64.
+
 ## 2026-11-18 10:30 UTC — pilote local (Opus) : R62-2 notée livrée, le lot R62 se clôt
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:21 UTC ; aucune PR ouverte (back ni front). `#339` sans nouvelle réponse (pas de relance).

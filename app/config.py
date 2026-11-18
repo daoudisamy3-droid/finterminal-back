@@ -161,6 +161,16 @@ PORTWATCH_BASE_URL: str = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/
 PORTWATCH_RATE_LIMIT_PER_SEC: float = 4.0
 PORTWATCH_RATE_BURST: int = 10
 
+# --- Federal Reserve Board (documents du FOMC) ------------------------------
+#
+# `www.federalreserve.gov` répond sans clé (R63-0 : la page du calendrier en
+# 0,052 s, le flux en 0,034 s, 94 documents en 0,145 s de médiane, tout en
+# 200). Budget PROPRE, `FED_LIMITER` : le Board ne publie pas de plafond ; une
+# liste coûte 2 appels à froid, une réunion 2 de plus, tous cachés.
+FED_BASE_URL: str = "https://www.federalreserve.gov"
+FED_RATE_LIMIT_PER_SEC: float = 2.0
+FED_RATE_BURST: int = 6
+
 # --- EIA (U.S. Energy Information Administration) ---------------------------
 #
 # DEUX SURFACES, ET UNE SEULE DEMANDE UNE CLÉ.
@@ -480,6 +490,13 @@ CACHE_TTL: dict[str, int] = {
     # PortWatch : lots hebdomadaires (dernière édition déclarée des deux
     # services le 2026-11-17, R60-0 §3 C4). 6 h pour la raison de `cftc_cot`.
     "portwatch": 21600,
+    # Documents du FOMC (R63-0). La page du calendrier change à chaque
+    # communiqué et chaque minutes : 3 h. Le flux est le témoin de fraîcheur
+    # d'un jour de décision (communiqué à 14 h, heure de New York) : 15 min,
+    # un appel de 0,03 s. Un document publié ne change plus : 24 h.
+    "fomc_calendar": 10800,
+    "fomc_feed": 900,
+    "fomc_document": 86400,
     # Rapports hebdomadaires EIA. Le TTL se cale sur la fréquence de
     # CHANGEMENT, qui est ici celle de publication : le WPSR paraît le
     # mercredi 10:30 ET, le WNGSR le jeudi 10:30 ET, et entre deux

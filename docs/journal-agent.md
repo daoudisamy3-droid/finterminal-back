@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 07:55 UTC — pilote local (Opus) : R61-2 notée livrée, R59-1 débloquée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:44 UTC ; aucune PR ouverte, back ni front. **`#375` a sa réponse** (Daoudi, 07:20 UTC : « Ok pour mai 2014 si ça te suffit ») ; `#339` sans nouvelle réponse (pas de relance).
+- **Vérifié au MCP** (07:50 UTC) : `macro_us_revisions('NONFARM_PAYROLLS')` rend `source: fred`, fenêtre 2016-01 → 2026-07, 127/127, `mean_abs` 88,7165, dernier millésime 2026-11-06 — R61-1 n'a plus de vérification en attente.
+- **Constat** : `front#108` (R61-2) fusionnée à 07:39 UTC, décrite dans le CLAUDE.md du front ; seule la file du back la disait `BLOQUÉ`. Rien à recoder.
+- **Écrit** : R61-2 `LIVRÉ` (`front#108`), le lot R61 se clôt ; R59-1 `PRÊT` (option A de `#375`, ticket fermé).
+- **Suivant** : R59-1 (back), dernière ligne livrée étant front.
+
 ## 2026-11-18 03:50 UTC — pilote local (Opus) : R61-1, valeurs telles que publiées — servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:17 UTC ; `#339` et `#375` sans nouvelle réponse (pas de relance) ; `#381` (R60-2 notée livrée, réveil précédent) ouverte, CI en cours — branche de travail tirée d'elle pour ne pas contredire les fichiers d'état.

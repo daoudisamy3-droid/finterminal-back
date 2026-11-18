@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 11:55 UTC — pilote local (Opus) : R63-2 notée livrée, le lot R63 se clôt
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:47 UTC ; aucune PR back ouverte. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = R64-0 (back) → front, R63-2.
+- **Constat** : `front#111` (R63-2, réunions du FOMC dans Actualités) est fusionnée depuis 11:42 UTC ; la ligne était encore `BLOQUÉ`.
+- **Écrit** : R63-2 passe `LIVRÉ` `front#111`, avec ce que la PR front a mesuré (fixture des vraies routes identique à la production, `check:fomc` 101 vérifications, build, 61 `check:*` et smoke à 0).
+- **Suite** : back, R64-1 (module, route et outil du simulateur) ; front, R64-2 après elle.
+
 ## 2026-11-18 11:35 UTC — pilote local (Opus) : R64-0, simulateur d'objectif — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:21 UTC. Aucune PR back ouverte ; `front#111` (R63-2) ouverte, CI verte, laissée au pilote. `#339` sans nouvelle réponse (pas de relance).

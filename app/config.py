@@ -474,6 +474,9 @@ CACHE_TTL: dict[str, int] = {
     # (R55-0 §5.4). 6 h pour la raison de `cftc_cot` ; 19 appels de moins de
     # 0,1 s toutes les 6 h au plus.
     "nyfed_pd": 21600,
+    # SOMA (R59-0) : résumé et détail Trésor publiés le jeudi pour le mercredi ;
+    # deux appels de moins de 0,06 s toutes les 6 h au plus.
+    "nyfed_soma": 21600,
     # PortWatch : lots hebdomadaires (dernière édition déclarée des deux
     # services le 2026-11-17, R60-0 §3 C4). 6 h pour la raison de `cftc_cot`.
     "portwatch": 21600,

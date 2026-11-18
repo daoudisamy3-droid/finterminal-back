@@ -1441,6 +1441,35 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/macro/primary-dealers/positions")
 
     @server.tool()
+    async def macro_fed_holdings() -> dict[str, Any]:
+        """Portefeuille de titres détenus par la Fed (SOMA, NY Fed), sans verdict.
+
+        Aucun paramètre. En DOLLARS US, à la dernière date publiée (`as_of`,
+        un mercredi, publié le jeudi) : `total` et sept `components` (bills,
+        notes et obligations, FRN, TIPS en nominal, agences, MBS, CMBS),
+        chacun avec `value_usd`, `change_1w_usd` (date d'avant, `previous_date`)
+        et `change_1y_usd` (`year_ago_date`) ; null si la date manque, jamais 0.
+
+        `identity` revérifie total = somme des sept sur la date servie
+        (`decomposes_total`). La compensation d'inflation des TIPS
+        (`tips_inflation_compensation`) est HORS du total publié : à ne jamais
+        additionner. `history_total` : deux ans du total.
+
+        `maturity_profile` : le Trésor seul (ni MBS ni agences), en nominal,
+        cinq tranches d'échéance tirées du détail ligne à ligne, servi
+        seulement si ce détail se rapproche du résumé à 0,01 % près
+        (`reconciliation`) ; sinon `status: unavailable` et sa raison. Ce sont
+        des mesures, pas un signal.
+
+        FENÊTRE : depuis le 2014-05-21, choisie APRÈS la mesure
+        (`window.chosen_after_measurement`) — avant, des postes sont vides
+        parce que la Fed ne détenait pas encore ces titres.
+
+        Enveloppe `{source, data}` ; `source: "nyfed"`. ~6 Ko.
+        """
+        return await relay_get("/api/v1/macro/soma/holdings")
+
+    @server.tool()
     async def macro_chokepoints() -> dict[str, Any]:
         """Passages des navires dans les 28 détroits et canaux (FMI PortWatch), sans verdict.
 

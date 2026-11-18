@@ -1,0 +1,213 @@
+{
+ "read_at": "2026-11-18T01:00:11Z",
+ "latest_as_of": "2026-11-10",
+ "summary_dates": 1219,
+ "first_date": "2003-07-09",
+ "last_date": "2026-11-10",
+ "missing_keys": [],
+ "latency_median_s": {
+  "E1": 0.05,
+  "E2": 0.033,
+  "E3": 0.054
+ },
+ "bytes_raw": {
+  "E1": 322049,
+  "E2": 38,
+  "E3": 136925
+ },
+ "regular_share": 1.0,
+ "gaps_outside_6_8": [],
+ "freshness_days": 8,
+ "non_numeric": {
+  "count": 815,
+  "values": 10971,
+  "by_field": {
+   "bills": 0,
+   "notesbonds": 0,
+   "frn": 567,
+   "tips": 0,
+   "tipsInflationCompensation": 0,
+   "agencies": 248,
+   "mbs": 0,
+   "cmbs": 0,
+   "total": 0
+  },
+  "first_numeric": {
+   "bills": "2003-07-09",
+   "notesbonds": "2003-07-09",
+   "frn": "2014-05-21",
+   "tips": "2003-07-09",
+   "tipsInflationCompensation": "2003-07-09",
+   "agencies": "2003-07-09",
+   "mbs": "2003-07-09",
+   "cmbs": "2003-07-09",
+   "total": "2003-07-09"
+  }
+ },
+ "identity_summary": {
+  "H1": {
+   "dates_checked": 652,
+   "dates_skipped_empty_field": 567,
+   "share_within_tol": 0.5349,
+   "share_within_tol_among_checked": 1.0,
+   "max_abs_rel_diff": 5.211688860135175e-13
+  },
+  "H2": {
+   "dates_checked": 652,
+   "dates_skipped_empty_field": 567,
+   "share_within_tol": 0.0,
+   "share_within_tol_among_checked": 0.0,
+   "max_abs_rel_diff": 0.018597796174537287
+  }
+ },
+ "identity_retained": null,
+ "identity_off_protocol": {
+  "H1_empty_read_as_no_holding": {
+   "dates": 1219,
+   "within_tol": 1219
+  },
+  "last_empty_by_field": {
+   "bills": null,
+   "notesbonds": null,
+   "frn": "2014-05-14",
+   "tips": null,
+   "tipsInflationCompensation": null,
+   "agencies": "2008-09-17",
+   "mbs": null,
+   "cmbs": null,
+   "total": null
+  },
+  "dates_after_last_empty": 652,
+  "first_date_after_last_empty": "2014-05-21",
+  "non_numeric_after_last_empty": 0
+ },
+ "detail_vs_summary": {
+  "Bills": {
+   "detail_sum": 580659926700.0,
+   "summary": 580659926700.0,
+   "rel_diff": 0.0
+  },
+  "NotesBonds": {
+   "detail_sum": 3597864734500.0,
+   "summary": 3597864734500.0,
+   "rel_diff": 0.0
+  },
+  "FRNs": {
+   "detail_sum": 22873047100.0,
+   "summary": 22873047100.0,
+   "rel_diff": 0.0
+  },
+  "TIPS": {
+   "detail_sum": 277655585900.0,
+   "summary": 277655585900.0,
+   "rel_diff": 0.0
+  }
+ },
+ "detail_rows": 434,
+ "detail_non_numeric": 0,
+ "detail_unknown_types": [],
+ "maturity_profile": {
+  "as_of": "2026-11-10",
+  "buckets": {
+   "le_1y": {
+    "par": 1021624504700.0,
+    "share": 0.2281
+   },
+   "1y_2y": {
+    "par": 491918868800.0,
+    "share": 0.1098
+   },
+   "2y_5y": {
+    "par": 898413581000.0,
+    "share": 0.2006
+   },
+   "5y_10y": {
+    "par": 483516826200.0,
+    "share": 0.108
+   },
+   "gt_10y": {
+    "par": 1583579513500.0,
+    "share": 0.3536
+   }
+  }
+ },
+ "block_bytes_compact": 4341,
+ "descriptive": {
+  "weekdays": {
+   "Wednesday": 1204,
+   "Tuesday": 13,
+   "Thursday": 2
+  },
+  "total_last": [
+   "2026-11-10",
+   6364922126861.2
+  ],
+  "total_max": [
+   "2022-04-13",
+   8423294825780.9
+  ],
+  "total_min": [
+   "2008-06-18",
+   473302960000.0
+  ],
+  "year_ago_date": "2025-11-05",
+  "holdings_last": {
+   "bills": {
+    "value": 580659926700.0,
+    "change_1w": 7305000000.0,
+    "change_1y": 385167000000.0
+   },
+   "notesbonds": {
+    "value": 3597864734500.0,
+    "change_1w": 0.0,
+    "change_1y": 37134589500.0
+   },
+   "frn": {
+    "value": 22873047100.0,
+    "change_1w": 0.0,
+    "change_1y": 8574682100.0
+   },
+   "tips": {
+    "value": 277655585900.0,
+    "change_1w": 0.0,
+    "change_1y": -32060567500.0
+   },
+   "tipsInflationCompensation": {
+    "value": 107553674104.0,
+    "change_1w": 525030590.4600067,
+    "change_1y": -4951501218.919998
+   },
+   "agencies": {
+    "value": 2347000000.0,
+    "change_1w": 0.0,
+    "change_1y": 0.0
+   },
+   "mbs": {
+    "value": 1876203782906.7,
+    "change_1w": 0.0,
+    "change_1y": -185889274508.0
+   },
+   "cmbs": {
+    "value": 7318049754.5,
+    "change_1w": 0.0,
+    "change_1y": -551738090.8000002
+   },
+   "total": {
+    "value": 6364922126861.2,
+    "change_1w": 7305000000.0,
+    "change_1y": 212374691501.2002
+   }
+  }
+ },
+ "criteria": {
+  "C1_on_request": true,
+  "C2_depth": true,
+  "C3_regular": true,
+  "C4_fresh": true,
+  "C5_identity": false,
+  "C6_detail": true,
+  "C7_values": false,
+  "C8_size": true
+ },
+ "decision": "R59_blocked_on_source"
+}

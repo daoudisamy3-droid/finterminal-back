@@ -110,6 +110,12 @@ EuSeriesKey = Literal[
     "ECB_MAIN_RATE", "ECB_MRR", "ESTR", "EURIBOR_3M", "GDP_EUR", "HICP",
     "UNEMPLOYMENT_EUR",
 ]
+# Panel de `/macro/us/revisions/{clé}` (R61-0, six séries servables) ; un
+# test le compare à `alfred_revisions.PANEL`.
+RevisionSeriesKey = Literal[
+    "NONFARM_PAYROLLS", "GDP", "UNEMPLOYMENT", "CPI", "RETAIL_SALES",
+    "INDUSTRIAL_PRODUCTION",
+]
 
 
 def register(server: FastMCP) -> None:
@@ -1318,6 +1324,34 @@ def register(server: FastMCP) -> None:
         absente : `source: "none"`, `unavailable_reason: "fred_key_missing"`.
         """
         return await relay_get("/api/v1/macro/us/regime/inflation-liquidity")
+
+    @server.tool()
+    async def macro_us_revisions(series_key: RevisionSeriesKey) -> dict[str, Any]:
+        """Valeurs TELLES QUE PUBLIÉES à l'époque et ampleur des révisions
+        (millésimes ALFRED, via FRED), pour six séries US. Des mesures : ni le
+        « vrai » chiffre, ni une prévision de révision.
+
+        Par observation (`observations`, les plus récentes d'abord) :
+        `first` (première publication) et `first_release_date` (son
+        millésime), `latest` (dernier millésime, `latest_vintage`),
+        `revision = latest − first`. La grandeur est dite par `quantity` :
+        variation d'un mois (emplois en milliers ; CPI, ventes, production en
+        %) calculée DANS un même millésime, ou valeur publiée (PIB annualisé,
+        chômage), unité dans `unit`.
+
+        Fenêtre : observations depuis 2016-01 dont la première publication a
+        au moins 90 jours (`window.first_release_cutoff`) ; plus jeune, elle
+        n'a pas eu le temps d'être révisée. `stats` : n, moyenne et médiane
+        des valeurs absolues, 90ᵉ centile, maximum et sa date, moyenne
+        signée, part non nulle, changements de signe (`null` pour le
+        chômage), rapport à l'échelle ; `stats_without_2020` à part. Mesuré
+        à R61-0 : emplois 88,7 milliers en moyenne, chômage presque jamais
+        révisé (42 % des mois).
+
+        Calculé à l'appel, un appel FRED par clé, ~15 Ko. Clé FRED absente :
+        `source: "none"`, `unavailable_reason: "fred_key_missing"`.
+        """
+        return await relay_get(f"/api/v1/macro/us/revisions/{series_key}")
 
     @server.tool()
     async def macro_calendar(days: int | None = None) -> dict[str, Any]:

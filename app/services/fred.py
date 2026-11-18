@@ -662,3 +662,62 @@ class FredClient:
                 break
         truncated = total is not None and len(rows) < total
         return {"rows": rows, "count": total, "truncated": truncated}
+
+    async def get_realtime_observations(
+        self,
+        series_id: str,
+        *,
+        realtime_start: date,
+        observation_start: date,
+    ) -> tuple[list[dict[str, Any]] | None, str | None]:
+        """Toutes les valeurs publiées d'une série depuis `realtime_start` (ALFRED).
+
+        `series/observations` avec `realtime_start`/`realtime_end=9999-12-31` :
+        une ligne par valeur et par intervalle de validité, le début de
+        l'intervalle étant le millésime qui l'a publiée (R61-1). Un seul appel,
+        `limit` au plafond FRED ; une réponse dont `count` dépasse les lignes
+        rendues est refusée (`truncated`), jamais servie en partie — la Phase 0
+        a perdu 28 millésimes sur 40 à un plafond muet de l'export CSV.
+
+        `(lignes, None)` ou `(None, raison)`.
+        """
+        params: dict[str, Any] = {
+            "series_id": series_id,
+            "realtime_start": realtime_start.isoformat(),
+            "realtime_end": "9999-12-31",
+            "observation_start": observation_start.isoformat(),
+            "sort_order": "asc",
+            "limit": FRED_MAX_LIMIT,
+        }
+        cache_id = ":".join(
+            [EXTENDED_CACHE_VERSION, series_id, realtime_start.isoformat(), observation_start.isoformat()]
+        )
+        try:
+            payload = await self._get(
+                "/series/observations", params, "realtime", cache_id, "macro"
+            )
+        except (SourceUnavailableError, RateLimitError, FredParameterError) as e:
+            logger.warning(
+                "fred realtime %s failed: %s: %s", series_id, type(e).__name__, e
+            )
+            return None, "fred_unavailable"
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "fred realtime %s unexpected: %s: %s",
+                series_id,
+                type(e).__name__,
+                str(e) or repr(e),
+            )
+            return None, "fred_unavailable"
+        if not isinstance(payload, dict):
+            return None, "fred_unavailable"
+        rows = [r for r in (payload.get("observations") or []) if isinstance(r, dict)]
+        try:
+            total = int(payload.get("count"))
+        except (TypeError, ValueError):
+            total = None
+        if total is not None and total > len(rows):
+            return None, "truncated"
+        if not rows:
+            return None, "no_rows"
+        return rows, None

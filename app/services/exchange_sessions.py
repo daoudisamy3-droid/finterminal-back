@@ -1,0 +1,156 @@
+"""Séances des places — ouverte, en pause ou fermée maintenant (F11-1).
+
+CONSTAT d'un calendrier publié, jamais une observation de la place : le calcul
+est local (`exchange_calendars`), sans réseau, sans table, donc ni cron ni
+`/health`.
+
+CE QUE LA MESURE A TRANCHÉ (`docs/phase0/seances-places.md` §5)
+---------------------------------------------------------------
+
+**1. Cinq places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
+fermetures publiées par leurs opérateurs, 119 au calendrier, séances courtes et
+horaires identiques à la minute. Les cinq autres candidates sont servies dans
+`not_served` avec la cause, jamais avec un état : Paris (horaires derrière la
+connexion client Euronext), Francfort (clôture du 30/12 renvoyée à une
+circulaire non lue), Sydney (ouverture « 09:59:45, randomised 15 seconds »
+contre 10:00), Hong Kong et Séoul (liste des jours fériés illisible).
+
+**2. La pause de midi est un état nommé** (`break`), pas « fermé » : Tokyo
+11:30–12:30. `next_open` de la bibliothèque saute la reprise de 12:30 et rend
+l'ouverture du lendemain ; la reprise se lit donc sur `session_break_end`.
+
+**3. Hors des bornes du calendrier, `null` nommé.** Le calendrier s'arrête un an
+après son chargement ; au-delà, « fermé » serait une affirmation sur un jour
+qu'il ne couvre pas.
+
+Sens des bornes (côté `left` de la bibliothèque) : la minute d'ouverture est
+ouverte, la minute de clôture est fermée.
+"""
+
+from __future__ import annotations
+
+from importlib.metadata import version
+from typing import Any
+
+import exchange_calendars as xcals
+import pandas as pd
+
+# Phase 0 §5 : les places dont C1 à C4 tiennent, dans l'ordre du tableau.
+SERVED: dict[str, str] = {
+    "XNYS": "New York (NYSE)",
+    "XNAS": "New York (Nasdaq)",
+    "XTSE": "Toronto",
+    "XLON": "Londres",
+    "XTKS": "Tokyo",
+}
+
+# Phase 0 §5 : l'écart qui les écarte, tel que mesuré ; F11-0b les relit.
+NOT_SERVED: tuple[tuple[str, str, str, str], ...] = (
+    ("XPAR", "Paris (Euronext)", "hours_not_published",
+     "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."),
+    ("XETR", "Francfort (Xetra)", "special_close_unverified",
+     "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."),
+    ("XASX", "Sydney", "randomised_open",
+     "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."),
+    ("XHKG", "Hong Kong", "holiday_list_unreadable",
+     "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."),
+    ("XKRX", "Séoul", "holiday_list_unreadable",
+     "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."),
+)
+
+UNSCHEDULED_CLOSURES = (
+    "Une fermeture imprévue (intempérie, deuil national, panne) n'est dans aucun "
+    "calendrier publié d'avance : l'état servi est celui du calendrier, pas une "
+    "observation de la place."
+)
+
+
+def _iso(ts: pd.Timestamp | None, tz: Any) -> dict[str, str] | None:
+    if ts is None or pd.isna(ts):
+        return None
+    return {"utc": ts.tz_convert("UTC").isoformat(), "local": ts.tz_convert(tz).isoformat()}
+
+
+def _session(cal: Any, day: pd.Timestamp) -> dict[str, Any]:
+    return {
+        "date": day.date().isoformat(),
+        "open": _iso(cal.session_open(day), cal.tz),
+        "close": _iso(cal.session_close(day), cal.tz),
+        "break_start": _iso(cal.session_break_start(day), cal.tz),
+        "break_end": _iso(cal.session_break_end(day), cal.tz),
+        "early_close": bool(day in cal.early_closes),
+        "late_open": bool(day in cal.late_opens),
+    }
+
+
+def _place(mic: str, name: str, now: pd.Timestamp) -> dict[str, Any]:
+    cal = xcals.get_calendar(mic)
+    local = now.tz_convert(cal.tz)
+    day = pd.Timestamp(local.date())
+    base: dict[str, Any] = {
+        "exchange": mic,
+        "name": name,
+        "timezone": str(cal.tz),
+        "local_time": local.isoformat(),
+        "calendar_bounds": {"first_session": cal.first_session.date().isoformat(),
+                            "last_session": cal.last_session.date().isoformat()},
+    }
+    # `last_session` est une séance : tout jour en deçà a sa séance suivante.
+    if not cal.first_session <= day <= cal.last_session:
+        return {**base, "status": None, "closed_reason": None, "next_change": None,
+                "session": None, "unavailable_reason": "outside_calendar_bounds"}
+
+    if cal.is_session(day):
+        open_, close = cal.session_open(day), cal.session_close(day)
+        bs, be = cal.session_break_start(day), cal.session_break_end(day)
+        if now < open_:
+            status, reason, target, nxt = "closed", "before_open", day, ("open", open_)
+        elif now >= close:
+            if day == cal.last_session:
+                return {**base, "status": "closed", "closed_reason": "after_close",
+                        "next_change": None, "session": None,
+                        "unavailable_reason": "outside_calendar_bounds"}
+            target = cal.next_session(day)
+            status, reason, nxt = "closed", "after_close", ("open", cal.session_open(target))
+        elif not pd.isna(bs) and bs <= now < be:
+            status, reason, target, nxt = "break", None, day, ("open", be)
+        elif not pd.isna(bs) and now < bs:
+            status, reason, target, nxt = "open", None, day, ("break", bs)
+        else:
+            status, reason, target, nxt = "open", None, day, ("closed", close)
+    else:
+        target = cal.date_to_session(day, direction="next")
+        status = "closed"
+        reason = "weekend" if day.dayofweek >= 5 else "holiday"
+        nxt = ("open", cal.session_open(target))
+
+    return {
+        **base,
+        "status": status,
+        "closed_reason": reason,
+        "next_change": {"to": nxt[0], "at": _iso(nxt[1], cal.tz)},
+        "session": _session(cal, target),
+        "unavailable_reason": None,
+    }
+
+
+def compute_sessions(now: pd.Timestamp) -> dict[str, Any]:
+    """L'état des cinq places servies à l'instant `now` (avec fuseau)."""
+    if now.tzinfo is None:
+        raise ValueError("instant sans fuseau : préciser Z ou un décalage")
+    now = now.tz_convert("UTC")
+    return {
+        "as_of": now.isoformat(),
+        "exchanges": [_place(mic, name, now) for mic, name in SERVED.items()],
+        "not_served": [
+            {"exchange": mic, "name": name, "reason": reason, "reason_text": text}
+            for mic, name, reason, text in NOT_SERVED
+        ],
+        "scope": "séance continue régulière ; enchères d'ouverture et de clôture exclues",
+        "unscheduled_closures": UNSCHEDULED_CLOSURES,
+        "calendar": {
+            "library": "exchange_calendars",
+            "version": version("exchange_calendars"),
+            "verified_in": "docs/phase0/seances-places.md",
+        },
+    }

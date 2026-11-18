@@ -1,5 +1,16 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 13:45 UTC — pilote local (Opus) : F15 notée livrée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 13:35 UTC), posé à 13:36 UTC. Aucune PR back ouverte. `#339` sans nouvelle réponse (pas de relance).
+- **Constat** : `front#113` (F15, profil de volume) fusionnée à 13:30 UTC ; la ligne était encore `PRÊT`.
+- **Écrit** : F15 `LIVRÉ` `front#113`, avec ce que la PR front a mesuré (volume 0 d'AIXA.DE le 23/06/2026 nommé, `check:volume-profile` 58, smoke 22/22).
+- **Suite** : F11-1 (back), route et outil des séances sur les cinq places de F11-0.
+- **Puis F11-1** (`#399`, branche partie de `#398`) : `GET /api/v1/markets/sessions` et outil `markets_sessions` (115). Cinq places, `open` / `break` / `closed` avec sa cause, prochain changement, séance en cours ou suivante ; les cinq autres dans `not_served` avec leur cause.
+- **Trouvé** : pendant la pause de Tokyo, `next_open` de la bibliothèque saute la reprise de 12:30 et rend le lendemain ; la reprise se lit sur `session_break_end`. Et la fiche d'ordre sert déjà Francfort, dont la clôture du 30/12 n'est pas recoupée : noté dans F11-0b.
+- **Vérifié** : 20 tests sur les attendus des pages d'opérateurs ; 526 tests des fichiers touchés verts ; la suite entière dépasse 20 minutes sur le poste (relancée en fond). F13 et R53 suivent : F13 `PRÊT`, R53 `LIVRÉ`.
+- **Suite** : F13 (front, horloges des places), puis F12 (back).
+
 ## 2026-11-18 14:40 UTC — pilote local (Opus) : F15, profil de volume à côté des bougies (front)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:00 UTC. `#395` fermée en doublon (son contenu est entré sur `main` par le squash de `#396`). `#397` rendue `dirty` par ce squash : `main` fusionnée dans sa branche, arbre inchangé (`git diff --quiet`), CI verte. `#339` sans nouvelle réponse (pas de relance).

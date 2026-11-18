@@ -79,3 +79,42 @@ Elle ne colore rien, ne classe rien, ne dit pas quel secteur « surperforme » :
 le front affiche des nombres et leurs dates. Elle ne mesure pas la composition
 des ETF ligne par ligne (aucun outil MCP ne sert les avoirs d'un ETF) : C4 lit
 le rattachement que Yahoo publie, pas la liste des titres.
+
+## §5. Résultats — lus le 2026-11-18 à 23:05 UTC, après la clôture de New York
+
+Gel : `docs/phase0/performances-sectorielles-gel.json` (onze séries de 251
+séances, clôture et distributions ; les `top_etfs` des onze secteurs, arrivés
+**en ligne** sans fichier, sont transcrits). Résultat :
+`docs/phase0/performances-sectorielles.json`. Tests :
+`tests/test_measure_performances_sectorielles.py` (6).
+
+| critère | verdict | ce qui l'a tranché |
+|---|---|---|
+| C1 série servie | **passe, 11 / 11** | 251 séances chacun, du 2025-11-19 au 2026-11-18, source `yfinance` |
+| C2 borne d'un an | **échoue, 0 / 11** | la fenêtre `1y` commence le **2025-11-19**, la borne est le 2025-11-17 : **2 jours manquent**, aux onze |
+| C3 ce que mesure la clôture | **rendement, distributions réinvesties** | `adjustment_rule.default = source_adj_close` sur les onze ; 4 distributions chacun dans la fenêtre ; le split 2:1 du **2025-12-05** (XLB, XLE, XLK, XLU, XLY) ne fait aucun saut (de −0,94 % à +0,73 % ce jour-là) |
+| C4 bijection GICS / Yahoo | **passe, 11 / 11** | chaque ETF dans les `top_etfs` d'un seul secteur, chaque secteur reçoit un seul ETF ; premier de sa liste sauf XLK (3ᵉ, derrière QQQ et VGT) et XLRE (4ᵉ, derrière VNQ, SCHH, DFAR) |
+| C5 taille | **passe, 4 002 o** | onze lignes, quatre horizons, dates `D` et `R`, poids Yahoo, sous 8 Ko |
+
+**Ce que F12-1 en retient, et c'est contraire à l'attendu.**
+
+1. **`period="2y"`, pas `1y`.** Le « un an » de Yahoo n'est pas un an
+   calendaire : demander `1y` le 2026-11-18 rend une première séance le
+   2025-11-19, donc la performance sur un an serait `null` partout, ou — pire —
+   calculée sur la première séance servie, soit **un an moins deux jours**, sans
+   que rien ne le dise. La requête `2y` coûte une lecture interne de plus, pas
+   un octet servi.
+2. **`D` est la dernière séance COMPLÈTE.** À 23:05 UTC, deux heures après la
+   cloche, la ligne du 2026-11-18 est encore nommée en cours par
+   `partial_candles.last` (règle de séance, minuit local) ; `D` vaut donc le
+   2026-11-17. La route sert `D` et la ligne écartée, comme le profil de volume
+   (F15).
+3. **Le libellé est « rendement, distributions réinvesties »**, servi par la
+   route : la clôture servie est ajustée, ce n'est pas une variation de prix.
+4. **Le poids Yahoo s'apparie par la liste `top_etfs`**, onze sur onze. Il
+   reste une part du marché US selon la taxonomie Yahoo, pas le poids GICS du
+   S&P 500 : la route le nomme ainsi.
+
+Contrôle de vraisemblance, pas un critère : sur la semaine close le
+2026-11-17, neuf ETF sur onze reculent, XLE (+1,85 %) et XLP (+0,47 %)
+montent ; sur le mois, XLK recule de 11,02 %. Rien n'est coloré ici.

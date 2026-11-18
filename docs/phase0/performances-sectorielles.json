@@ -1,0 +1,461 @@
+{
+ "read_at": "2026-11-18T23:05:00Z",
+ "etfs": {
+  "XLB": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.01224,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.038032,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": -0.001571,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLC": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.014604,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.0232,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": -0.045867,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLE": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.005181,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": 0.018486,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": -0.071512,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLF": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.019079,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.02093,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": 0.027918,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLI": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.005493,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.023588,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": -0.017942,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLK": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.009104,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.03345,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": -0.110154,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLP": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.012311,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": 0.004724,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": 0.043826,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLRE": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.014915,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.022207,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": 0.033918,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLU": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.015866,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.007089,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": 0.028666,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLV": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.014052,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.019271,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": 0.048271,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  },
+  "XLY": {
+   "served": true,
+   "sessions": 251,
+   "first": "2025-11-19",
+   "last": "2026-11-18",
+   "partial_last": "2026-11-18",
+   "d": "2026-11-17",
+   "age_days": 0,
+   "c1": true,
+   "c2": false,
+   "dividends": 4,
+   "perf": {
+    "day": {
+     "value": -0.008887,
+     "ref_date": "2026-11-16"
+    },
+    "week": {
+     "value": -0.032631,
+     "ref_date": "2026-11-10"
+    },
+    "month": {
+     "value": 0.041259,
+     "ref_date": "2026-10-16"
+    },
+    "year": {
+     "value": null,
+     "reason": "window_starts_after_bound",
+     "bound": "2025-11-17",
+     "missing_days": 2
+    }
+   }
+  }
+ },
+ "c1": {
+  "passing": 11,
+  "of": 11,
+  "verdict": "passe"
+ },
+ "c2": {
+  "passing": 0,
+  "of": 11,
+  "verdict": "echoue",
+  "missing_days": [
+   2
+  ]
+ },
+ "c3": {
+  "adjustment_rules": [
+   "source_adj_close"
+  ],
+  "etfs_with_dividends": 11,
+  "split_checks": [
+   {
+    "symbol": "XLB",
+    "date": "2025-12-05",
+    "factor": 2,
+    "close_before": 43.449821,
+    "close_on": 43.307396,
+    "move": -0.003278,
+    "adjusted": true
+   },
+   {
+    "symbol": "XLE",
+    "date": "2025-12-05",
+    "factor": 2,
+    "close_before": 44.831764,
+    "close_on": 44.647026,
+    "move": -0.004121,
+    "adjusted": true
+   },
+   {
+    "symbol": "XLK",
+    "date": "2025-12-05",
+    "factor": 2,
+    "close_before": 144.792313,
+    "close_on": 145.851868,
+    "move": 0.007318,
+    "adjusted": true
+   },
+   {
+    "symbol": "XLU",
+    "date": "2025-12-05",
+    "factor": 2,
+    "close_before": 42.497902,
+    "close_on": 42.09927,
+    "move": -0.00938,
+    "adjusted": true
+   },
+   {
+    "symbol": "XLY",
+    "date": "2025-12-05",
+    "factor": 2,
+    "close_before": 118.100288,
+    "close_on": 118.754921,
+    "move": 0.005543,
+    "adjusted": true
+   }
+  ],
+  "splits_adjusted": true,
+  "label": "rendement, distributions reinvesties"
+ },
+ "c4": {
+  "pairs": {
+   "XLB": "basic-materials",
+   "XLC": "communication-services",
+   "XLE": "energy",
+   "XLF": "financial-services",
+   "XLI": "industrials",
+   "XLK": "technology",
+   "XLP": "consumer-defensive",
+   "XLRE": "real-estate",
+   "XLU": "utilities",
+   "XLV": "healthcare",
+   "XLY": "consumer-cyclical"
+  },
+  "unmatched_etfs": [],
+  "unmatched_sectors": [],
+  "rank_in_top_etfs": {
+   "XLB": 1,
+   "XLC": 1,
+   "XLE": 1,
+   "XLF": 1,
+   "XLI": 1,
+   "XLK": 3,
+   "XLP": 1,
+   "XLRE": 4,
+   "XLU": 1,
+   "XLV": 1,
+   "XLY": 1
+  },
+  "verdict": "passe"
+ },
+ "c5": {
+  "bytes": 4002,
+  "max": 8192,
+  "verdict": "passe"
+ }
+}

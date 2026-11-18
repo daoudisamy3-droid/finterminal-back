@@ -1,0 +1,54 @@
+{
+ "read_at": "2026-11-18T00:03:37+00:00",
+ "page": {
+  "url": "https://fred.stlouisfed.org/series/THREEFYTP10",
+  "status": 200,
+  "seconds": 19.8,
+  "updated": "Nov 17, 2026 2:03 PM CST",
+  "units": "Percent"
+ },
+ "C1": {
+  "status": 200,
+  "points": 9203,
+  "first": "1990-01-02",
+  "ok": true
+ },
+ "C2": {
+  "last": [
+   "2026-11-13",
+   0.9864
+  ],
+  "age_days": 5,
+  "ok": true
+ },
+ "C3": {
+  "weekdays": 7010,
+  "missing": 290,
+  "share": 0.0414,
+  "ok": true
+ },
+ "C4": {
+  "days": 6720,
+  "share_within": 0.7911,
+  "max": 0.7,
+  "ok": false
+ },
+ "C5": {
+  "seconds": 0.19,
+  "ok": true
+ },
+ "C6": {
+  "bytes": 4427,
+  "points": 120,
+  "ok": true
+ },
+ "S_expected_path": {
+  "days": 9203,
+  "last": [
+   "2026-11-13",
+   4.1468
+  ]
+ },
+ "verdict": "servir",
+ "failed": []
+}

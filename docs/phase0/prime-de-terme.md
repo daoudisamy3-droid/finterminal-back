@@ -87,4 +87,32 @@ ligne ne le demande pas.
 
 ## 5. Résultats
 
-*(vide jusqu'à la lecture sur le poste)*
+Lecture faite **sur le poste** le 2026-11-18 à 00:03 UTC
+(`.venv/Scripts/python -m scripts.measure_prime_de_terme --fetch`, code 0),
+brut figé dans `docs/phase0/prime-de-terme-brut.json` (728 Ko), synthèse dans
+`docs/phase0/prime-de-terme.json`. Fiche : « Updated Nov 17, 2026 2:03 PM
+CST », unité « Percent ».
+
+| | mesure | seuil | tenu |
+|---|---|---|---|
+| C1 | HTTP 200, **9 203 points** depuis le 1990-01-02 | ≥ 1 000 | oui |
+| C2 | dernier point **2026-11-13 à 0,9864 %**, âge **5 jours** | ≤ 30 j | oui |
+| C3 | **290 jours ouvrés vides sur 7 010 (4,14 %)** depuis 2000, fériés compris | ≤ 5 % | oui |
+| C4 | **79,11 %** des 6 720 jours communs à ≤ 0,25 pt de `DGS10`, écart max **0,70 pt**, médiane 0,10 pt | ≥ 95 % | **non** — ne bloque pas |
+| C5 | export de la prime lu en **0,19 s** | ≤ 5 s | oui |
+| C6 | 120 points en **4 427 octets** compacts | ≤ 20 Ko | oui |
+| S7 | chemin anticipé au 2026-11-13 : 4,1468 % (9 203 jours), informatif, non servi | — | — |
+
+**Verdict : servir** (C1, C2, C3, C5, C6 tenus). R58-1 s'ouvre.
+
+**C4 en détail** (`mesures/`, relu sur le brut figé), part des jours à
+≤ 0,25 pt par période : 2000-2004 **31,95 %** (max 0,56), 2005-2009 67,09 %
+(max 0,70), 2010-2014 88,65 %, puis **100 %** sur 2015-2019, 2020-2024 et
+2025-2026 (max 0,13), et sur les 60 derniers jours (max 0,10). L'écart est
+donc ANCIEN : le modèle colle aux rendements observés depuis 2015. La cause
+n'est pas mesurée ici, et la note servie par R58-1 donne les nombres, pas une
+explication.
+
+**Recoupement** : `DGS10` figé par l'export public contre `TREASURY_10Y` servi
+par le MCP (`macro_us_series`, 2 000 points, série `DGS10`) — **1 917 jours
+communs du 2019-03-19 au 2026-11-16, écart 0**.

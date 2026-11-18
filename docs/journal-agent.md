@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 14:40 UTC — pilote local (Opus) : F15, profil de volume à côté des bougies (front)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:00 UTC. `#395` fermée en doublon (son contenu est entré sur `main` par le squash de `#396`). `#397` rendue `dirty` par ce squash : `main` fusionnée dans sa branche, arbre inchangé (`git diff --quiet`), CI verte. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière ligne livrée = F11-0 (back) → front, F15.
+- **Fait** (`front#113`) : profil estimé sur les bougies déjà chargées (même clé, aucune requête de plus), volume étalé entre plus bas et plus haut, 24 tranches ; méthode, ajustement des dividendes et exclusions dits avant tout chiffre. `check:volume-profile` 58 vérifications, build, 63 `check:*` et smoke 22/22 à 0.
+- **Mesuré** : la séance en cours est servie pleine (écartée) ; AIXA.DE sert un volume 0 le 23/06/2026 sur une séance qui a bougé (55,42 → 57,86), identique en production : nommé, jamais réécrit.
+- **Suite** : après fusion de `front#113`, PR back qui passe F15 `LIVRÉ` ; puis F11-1 (back).
+
 ## 2026-11-18 13:15 UTC — pilote local (Opus) : F11-0, séances des places — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:44 UTC. `#395` et `#396` (état) ouvertes, CI en cours, laissées au pilote ; ma branche part de `#396`. `#339` sans nouvelle réponse (pas de relance).

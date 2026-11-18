@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-18 08:45 UTC — pilote local (Opus) : R59-1, titres détenus par la Fed — servi
+
+- **Entrée** : même réveil que l'entrée suivante, branche tirée de `#383` (fichiers d'état communs).
+- **Choix** : dernière ligne livrée = R61-2 (front) → back ; R59-1 vient d'être débloquée par `#375`, prise en tête.
+- **Fait** (`#384`) : `/macro/soma/holdings` et l'outil `macro_fed_holdings` (111), depuis le 2014-05-21, fenêtre servie « choisie après la mesure ». Deux appels NY Fed à froid et non trois : la date du détail est la dernière du résumé, celle contre laquelle il se rapproche. Profil d'échéances servi seulement si le détail se rapproche à 0,01 %.
+- **Vérifié** : le gel de R59-0 rejoué par la route rend le §5.2 au dollar près, l'identité sur 652 dates sur 652, le profil 22,81 / 10,98 / 20,06 / 10,80 / 35,36 % ; 6 276 octets. Trouvé en relisant le payload : des écarts à 12 décimales de bruit (…501,2002 $), arrondis au cent.
+- **Reste** : payload MCP à vérifier après déploiement, puis R59-2 (front).
+
 ## 2026-11-18 07:55 UTC — pilote local (Opus) : R61-2 notée livrée, R59-1 débloquée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:44 UTC ; aucune PR ouverte, back ni front. **`#375` a sa réponse** (Daoudi, 07:20 UTC : « Ok pour mai 2014 si ça te suffit ») ; `#339` sans nouvelle réponse (pas de relance).

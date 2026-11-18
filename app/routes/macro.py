@@ -16,7 +16,8 @@ Macro étendue (`docs/macro-extended.md`) : groupes `/us/extended`, courbe
 en 200, jamais 500 ; paramètre invalide en 422 avant tout appel.
 
 Primary dealers (`docs/phase0/primary-dealers.md`) : `/primary-dealers/positions`
-(NY Fed), à la requête comme la CFTC, sans paramètre.
+(NY Fed), à la requête comme la CFTC, sans paramètre. Titres de la Fed
+(`docs/phase0/soma.md`) : `/soma/holdings`, même client, deux appels à froid.
 
 Trafic maritime (`docs/phase0/portwatch.md`) : `/portwatch/chokepoints` et
 `/portwatch/ports/{port_id}` (FMI PortWatch), à la requête, cachés 6 h.
@@ -738,6 +739,26 @@ async def primary_dealers_positions(request: Request) -> dict[str, Any]:
     if client is None:
         return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
     data = await client.get_positions(today_local())
+    if data is None:
+        return {"source": "none", "data": None, "unavailable_reason": "nyfed_unreachable"}
+    return {"source": "nyfed", "data": data}
+
+
+@router.get("/soma/holdings")
+async def soma_holdings(request: Request) -> dict[str, Any]:
+    """Portefeuille de titres détenus par la Fed (SOMA, NY Fed), sans verdict.
+
+    Dernière date publiée : total, sept postes avec leur variation sur une
+    semaine et sur un an, identité total = somme des sept revérifiée, la
+    compensation d'inflation des TIPS à part (hors du total), deux ans du
+    total, et le profil d'échéances du Trésor tiré du détail ligne à ligne
+    (servi seulement s'il se rapproche du résumé à 0,01 % près). Fenêtre
+    depuis le 2014-05-21, choisie après la mesure (`docs/phase0/soma.md`).
+    """
+    client = _nyfed(request)
+    if client is None:
+        return {"source": "none", "data": None, "unavailable_reason": "client_missing"}
+    data = await client.get_soma(today_local())
     if data is None:
         return {"source": "none", "data": None, "unavailable_reason": "nyfed_unreachable"}
     return {"source": "nyfed", "data": data}

@@ -44,6 +44,7 @@ CFTC et le short interest : on sert la coordonnée, l'appelant décide.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import date
 from typing import Any
@@ -52,7 +53,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.database import get_db
-from app.services import multpl, sector_distribution, yahoo_discovery
+from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
+from app.services import multpl, sector_distribution, sector_performance, yahoo_discovery
+from app.services.ohlcv_intervals import partial_candles
+from app.services.total_return import adjustment_rule_block
 from app.services.relative_value import _sector_distributions
 
 logger = logging.getLogger(__name__)
@@ -198,6 +202,67 @@ async def get_industry(key: str, request: Request) -> dict[str, Any]:
         "source_kind": yahoo_discovery.SOURCE_KIND,
         "universe": yahoo_discovery.UNIVERSE,
         "disclaimer": _YAHOO_DISCLAIMER,
+        "data": data,
+    }
+
+
+# --- Performances des onze secteurs (ETF SPDR) -------------------------------
+
+
+async def _etf_series(yfsvc: Any, symbol: str) -> dict[str, Any]:
+    """La série `2y` d'un ETF et sa bougie en cours, ou la raison de son absence."""
+    try:
+        bars = await yfsvc.get_history(symbol, period=sector_performance.HISTORY_PERIOD)
+    except TickerNotFoundError:
+        return {"unavailable_reason": "ticker_not_found"}
+    except RateLimitError:
+        return {"unavailable_reason": "yfinance_rate_limited"}
+    except SourceUnavailableError:
+        return {"unavailable_reason": "yfinance_unreachable"}
+    if not bars:
+        return {"unavailable_reason": "empty_series"}
+    last = (partial_candles(bars, "1d", window_start=None).get("last") or {})
+    return {"rows": bars, "partial_last": last.get("bucket_start")}
+
+
+@router.get("/markets/sector-performance")
+async def sector_performance_route(request: Request) -> dict[str, Any]:
+    """Performance des onze ETF sectoriels SPDR sur une seance, une semaine,
+    un mois et un an, avec le poids Yahoo du secteur apparie (F12-1).
+
+    Mesures : `docs/phase0/performances-sectorielles.md`. Serie lue en `2y`
+    (le `1y` de Yahoo s'arrete deux jours avant la borne d'un an), `D` = derniere
+    seance COMPLETE, horizons calendaires, `null` nomme sans seance de
+    reference. Le poids n'est servi que si les onze secteurs Yahoo repondent et
+    que la bijection `top_etfs` tient : jamais un appariement devine.
+
+    Toujours 200 : un ETF muet est une ligne `served: false` avec sa raison ;
+    aucun ETF servi -> `source: "none"`.
+    """
+    yfsvc = getattr(request.app.state, "yfinance", None)
+    if yfsvc is None:
+        return _unavailable("yfinance_not_configured")
+    symbols = list(sector_performance.PANEL)
+    series_list = await asyncio.gather(*(_etf_series(yfsvc, s) for s in symbols))
+    svc = _svc(request)
+    if svc is None:
+        sectors: dict[str, Any] = {k: None for k in yahoo_discovery.SECTOR_KEYS}
+    else:
+        got = await asyncio.gather(
+            *(svc.get_sector(k) for k in yahoo_discovery.SECTOR_KEYS)
+        )
+        sectors = dict(zip(yahoo_discovery.SECTOR_KEYS, got))
+    rule = adjustment_rule_block("1d", "yfinance")
+    data = sector_performance.build(
+        dict(zip(symbols, series_list)), sectors, (rule or {}).get("default")
+    )
+    if data["served"] == 0:
+        return _unavailable("no_etf_series_served", data=data)
+    return {
+        "source": "yfinance",
+        "weight_source": "yahoo",
+        "weight_disclaimer": _YAHOO_DISCLAIMER,
+        "adjustment_rule": rule,
         "data": data,
     }
 

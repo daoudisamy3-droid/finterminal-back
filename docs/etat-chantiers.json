@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-18 23:20 UTC",
+      "statut": "EN COURS",
+      "chantier": "F12-1 — route et outil des performances sectorielles",
+      "mis_a_jour": "2026-11-19 00:06 UTC",
       "reveil_precedent": "2026-11-18 23:03 UTC (routine cloud, créneau de minuit) — F12-0, Phase 0 des performances sectorielles (#400) ; #398 fermée en doublon de #399",
       "reveil_prochain": "prochain réveil : F12-1 (route et outil des performances sectorielles) ; F13 et F11-0b au pilote local",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -91,7 +91,7 @@
     { "ref": "F11-1", "type": "lot", "titre": "Back — route « séances des places » et outil MCP", "etat": "LIVRÉ", "pr": "#399", "note": "Route /api/v1/markets/sessions et outil markets_sessions (115). Cinq places : ouverte, en pause (Tokyo 11:30–12:30, un état à part) ou fermée avec sa cause (avant l'ouverture, après la clôture, week-end, férié), prochain changement, séance en cours ou suivante. Les cinq autres places nommées avec leur cause, jamais un état ; fermeture imprévue dite. 20 tests sur des attendus des pages d'opérateurs. Clôt R53." },
     { "ref": "F11-0b", "type": "lot", "titre": "Back — séances des places : Paris, Francfort, Sydney, Hong Kong, Séoul", "etat": "BLOQUÉ", "pr": "—", "note": "Cloud : réseau fermé aux sources (Deutsche Börse, ASX, HKEX, KRX, Euronext refusés au CONNECT le 2026-11-18) ; le pilote local peut la prendre. Trouvé en F11-1 : la fiche d'ordre sert déjà Francfort, donc la clôture de 14:00 du 30/12/2026 non recoupée ; la circulaire tranche aussi pour elle. Circulaire de fin d'année de Deutsche Börse, règle de l'ouverture aléatoire de Sydney, listes HKEX et KRX lisibles ; Paris : horaires derrière la connexion client Euronext, peut demander Daoudi." },
     { "ref": "F12-0", "type": "lot", "titre": "Back — performances sectorielles : Phase 0", "etat": "LIVRÉ", "pr": "#400", "note": "C1 11/11, C4 bijection ETF SPDR / secteur Yahoo 11/11, C5 4 002 o. C2 échoue 0/11 : la fenêtre 1y de Yahoo commence 2 jours après la borne d'un an, d'où period=2y. Clôture ajustée : rendement, distributions réinvesties." },
-    { "ref": "F12-1", "type": "lot", "titre": "Back — route et outil des performances sectorielles", "etat": "PRÊT", "pr": "—", "note": "period=2y, dernière séance complète, quatre horizons calendaires, null nommé sans référence, poids Yahoo apparié par top_etfs. Préalable de F14." },
+    { "ref": "F12-1", "type": "lot", "titre": "Back — route et outil des performances sectorielles", "etat": "EN COURS", "pr": "—", "note": "period=2y, dernière séance complète, quatre horizons calendaires, null nommé sans référence, poids Yahoo apparié par top_etfs. Préalable de F14." },
     { "ref": "F13", "type": "lot", "titre": "Front — horloges des places", "etat": "PRÊT", "pr": "—", "note": "F11-1 livrée (#399) : la route des séances sert les cinq places vérifiées ; le frein « après le bloc équipe » est levé par l'amendement du 2026-11-16. Les cinq places non servies s'affichent avec leur cause, jamais avec une heure." },
     { "ref": "F14", "type": "lot", "titre": "Front — carte des secteurs colorée selon la période", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe (règle du 2026-10-25). Après F12." },
     { "ref": "F15", "type": "lot", "titre": "Front — profil de volume à côté des bougies", "etat": "LIVRÉ", "pr": "front#113", "note": "fusionnée le 2026-11-18 à 13:30 UTC. Onglet Prix & Graphique, 24 tranches à droite des bougies, estimation dite avant tout chiffre (volume d'une séance étalé entre plus bas et plus haut). Séance en cours écartée ; AIXA.DE sert un volume 0 le 23/06/2026, nommé, jamais réécrit. check:volume-profile 58 vérifications, smoke 22/22" },

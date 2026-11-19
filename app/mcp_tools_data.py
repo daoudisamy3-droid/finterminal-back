@@ -2274,6 +2274,35 @@ def register_discovery(server: FastMCP) -> None:
         return await relay_get(f"/api/v1/markets/sectors/{key}")
 
     @server.tool()
+    async def markets_sector_performance() -> dict[str, Any]:
+        """Performance des onze ETF sectoriels SPDR : séance, semaine, mois, un an.
+
+        XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY — un par secteur
+        GICS. Clôture AJUSTÉE (`source_adj_close`) : c'est un **rendement,
+        distributions réinvesties** (`basis`), pas une variation de prix.
+        Valeurs en RATIO (`0.0185` = +1,85 %).
+
+        `D` (`d`, et `as_of` quand les onze la partagent) est la dernière
+        séance COMPLÈTE : la bougie du jour, nommée en cours jusqu'à minuit
+        heure de New York, est écartée et dite (`excluded_partial`). Horizons
+        CALENDAIRES : `R` = dernière séance au plus tard à D − 7 jours, D − 1
+        mois, D − 1 an ; chaque horizon porte sa `ref_date`. Pas de `R` ->
+        `value: null` et `unavailable_reason`, jamais la séance d'après. La
+        série est lue sur 2 ans parce que le « 1 an » de Yahoo s'arrête deux
+        jours avant la borne (mesuré en F12-0).
+
+        `yahoo_market_weight` : poids du secteur Yahoo apparié, une **part du
+        marché actions US selon la taxonomie Yahoo**, pas le poids GICS du
+        S&P 500. Appariement lu dans les `top_etfs` que Yahoo publie (11 / 11
+        en F12-0) ; s'il ne tient plus ou qu'un secteur ne répond pas, le
+        poids est `null` avec sa raison, jamais deviné.
+
+        AUCUN CLASSEMENT, AUCUN VERDICT : des nombres et leurs dates. Environ
+        8 Ko (8 247 o au gel de F12-0). Un ETF muet est une ligne `served: false` avec sa raison.
+        """
+        return await relay_get("/api/v1/markets/sector-performance")
+
+    @server.tool()
     async def markets_industry(
         key: Annotated[
             str,

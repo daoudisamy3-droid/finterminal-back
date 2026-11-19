@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-19 23:55 UTC — pilote local (Opus) : F13 notée livrée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:46 UTC. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse (pas de relance).
+- **Constat** : `front#114` (F13, séances des places) fusionnée à 23:41 UTC par le réveil précédent ; la ligne était encore `PRÊT`.
+- **Écrit** : F13 `LIVRÉ` `front#114`, avec ce que la PR front a mesuré (aucune heure convertie dans le front, six instants fixés dont Thanksgiving recoupé au MCP, `check:markets-sessions` 51, smoke 22/22).
+- **Suite** : la dernière livraison est front et plus aucune ligne back n'est `PRÊT` : compléter la file back depuis « Reste à faire », puis F14 (front, carte des secteurs).
+
 ## 2026-11-19 00:40 UTC — routine cloud : F12-1, performances sectorielles — route et outil
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:04 UTC. Aucune PR ouverte. `#339` sans nouvelle réponse (pas de relance).

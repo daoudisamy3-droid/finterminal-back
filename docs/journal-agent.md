@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-19 00:40 UTC — routine cloud : F12-1, performances sectorielles — route et outil
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:04 UTC. Aucune PR ouverte. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : F13 est une ligne front (le cloud ne voit pas le front) ; F12-1 est la première ligne `PRÊT` côté back, Phase 0 rendue (`#400`).
+- **Fait** (`#401`) : `app/services/sector_performance.py` (pur), `GET /api/v1/markets/sector-performance`, outil `markets_sector_performance` (116). Série `2y`, `D` = dernière séance complète, horizons calendaires, `null` nommé ; libellé « rendement » seulement sur `source_adj_close` ; poids Yahoo seulement si les onze secteurs répondent et que la bijection `top_etfs` tient.
+- **Vérifié** : 26 tests ; rejoué sur le gel de F12-0, les 33 horizons séance / semaine / mois identiques à la sonde ; 8 247 o. Payload MCP pas encore vérifiable (avant déploiement).
+- **Écrit** : F12-1 et R54 `LIVRÉ`, F14 `PRÊT`.
+- **Suite** : vérifier `markets_sector_performance` au MCP (un an non nul, `as_of` commun) ; puis F13 et F14 (front) au pilote local.
+
 ## 2026-11-18 23:20 UTC — routine cloud (créneau de minuit) : F12-0, performances sectorielles — Phase 0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:03 UTC. `#398` fermée en doublon : son contenu est entré sur `main` par le squash de `#399`. `#339` sans nouvelle réponse (pas de relance).

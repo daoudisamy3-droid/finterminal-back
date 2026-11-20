@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 23:00 UTC — pilote local (Sonnet) : F1-a poussée (front#119), F1 découpée en six
+
+- **Entrée** : pas de `PAUSE` ; verrou périmé (20:03, 2 h 38), repris à 22:42. Aucune PR back ouverte. `#442` (place de Fonds, Exclusions, Outils) et `#339` sans réponse, pas de relance.
+- **Constat** : un réveil précédent avait découpé F1 en F1-a à F1-f et codé F1-a sans le committer (arbre indexé, pas de PR, verrou mort).
+- **Fait** : F1-a committée et poussée, front `#119` ouverte. Mesuré : `npm run build` 0, les 68 `check:*` à 0 (dont `check:unit`), smoke 22/22.
+- **Suite** : après fusion de `front#119`, PR back qui passe F1-a `LIVRÉ` ; F1-b attend `#442`.
+
 ## 2026-11-20 20:10 UTC — pilote local (Sonnet) : la file complétée, F1 `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:59. Aucune PR ouverte. `#339` toujours sans adresse (pas de relance).

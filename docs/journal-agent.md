@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 23:15 UTC — pilote local (Sonnet) : F1-a LIVRÉ, la file n'a plus de ligne PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:09. Aucune PR back ni front ouverte. `#442` et `#339` sans nouvelle réponse, pas de relance.
+- **Fait** : `front#119` (F1-a) est fusionnée depuis 23:04 ; la ligne passe `LIVRÉ`, et l'état suit (F1 remplacée par F1-a à F1-f, compteurs 188/244).
+- **Constat** : F1-b à F1-f sont bloquées derrière `#442`, les lignes SEC derrière `#339` ; la copie de « Reste à faire » n'a aucune feuille à ajouter (relevé du 2026-11-20).
+- **Suite** : à la réponse à `#442`, F1-b ; sinon rien à prendre sans inventer.
+
 ## 2026-11-20 23:00 UTC — pilote local (Sonnet) : F1-a poussée (front#119), F1 découpée en six
 
 - **Entrée** : pas de `PAUSE` ; verrou périmé (20:03, 2 h 38), repris à 22:42. Aucune PR back ouverte. `#442` (place de Fonds, Exclusions, Outils) et `#339` sans réponse, pas de relance.

@@ -40,12 +40,13 @@ def test_lue_a_la_lettre_la_seance_extended_morning_ferait_tomber_c3():
     assert m.comparer("XHKG", t)["C3"] is False
 
 
-def test_seoul_tombe_sur_deux_jours_fermes_par_krx():
+def test_seoul_tombe_sur_un_jour_ferme_par_krx():
     # F11-0b-3 : KRX publie 17 jours fermés en 2026 ; exchange_calendars 4.13.2
-    # ouvre le 3 juin (élections locales) et le 17 juillet.
+    # ouvrait le 3 juin (élections locales) et le 17 juillet. F11-0b-5 : la 4.13.3
+    # ferme le 3 juin, il reste le 17 juillet (ticket amont #611).
     p = m.mesurer(_temoins())["places"]["XKRX"]
     assert p["C4"] is True and p["C1"] is False and p["sert"] is False
-    assert p["C1_detail"]["fermes_seulement_operateur"] == ["2026-06-03", "2026-07-17"]
+    assert p["C1_detail"]["fermes_seulement_operateur"] == ["2026-07-17"]
     assert p["C1_detail"]["fermes_seulement_calendrier"] == []
 
 

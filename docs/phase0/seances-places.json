@@ -1,5 +1,5 @@
 {
-  "version_calendrier": "4.13.2",
+  "version_calendrier": "4.13.3",
   "fenetre": [
     "2026-01-01",
     "2027-11-18"
@@ -415,9 +415,8 @@
       ],
       "C1_detail": {
         "fermes_operateur": 17,
-        "fermes_calendrier": 15,
+        "fermes_calendrier": 16,
         "fermes_seulement_operateur": [
-          "2026-06-03",
           "2026-07-17"
         ],
         "fermes_seulement_calendrier": []

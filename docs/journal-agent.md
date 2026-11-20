@@ -7,6 +7,7 @@
 - **Lu** (depuis le poste) : circulaires 049 et 050/2026 sans heure, renvoyant à l'annonce « Final trading session on 30 December 2026 » (PDF déposé, SHA-256) : « from 2.00 p.m. Closing auction call » (CET) = 14:00 du calendrier.
 - **Fait** : XETR C2 1/1 → `sert=True` ; `/markets/sessions` sert six places. Fiche d'ordre : rien à corriger. 3 tests neufs + 1 sur la Phase 0.
 - **Réserve** : 30/12/2027 (14:00 par règle de la bibliothèque) non recoupé, circulaire attendue fin octobre 2027.
+- **CI rouge, hors lot** : `test_route_serves_the_rate_beside_data…` (équivalent euro) rouge depuis le 2026-11-20 09:29 UTC sur `main` aussi — cours figé du 16/11 jugé à l'heure réelle, périmé après 4 jours. Corrigé dans `#431` (test seul), commit reporté sur `#430`.
 - **Suite** : une `F…` si l'une est `PRÊT` (aucune ce matin), sinon F11-0b-2 (Sydney, règle d'ouverture aléatoire).
 
 ## 2026-11-20 09:30 UTC — pilote local (Sonnet) : F18 inscrite `LIVRÉ` (`front#118`)

@@ -154,3 +154,43 @@ aucun calendrier : la réponse le dit.
 
 Ces quatre lectures font une étape à part, **F11-0b**, qui n'empêche pas F11-1 :
 une place recoupée plus tard s'ajoute à la liste servie sans changer la forme.
+
+## 6. F11-0b-1 — Francfort (XETR), relu le 2026-11-20
+
+Lu le 2026-11-20 vers 09:35 UTC depuis le poste de Daoudi (pilote local) ; les
+critères du §3 n'ont pas bougé. Pièces et empreintes :
+`docs/sources/deutsche-boerse-final-trading-session-2026.md` (PDF déposé à côté).
+
+Les circulaires **049/2026 et 050/2026** (« Oct 30, 2026 ») ne portent aucune
+heure : elles annoncent que la dernière séance, le mercredi 30 décembre 2026,
+« will close earlier than usual », et renvoient à une annonce officielle
+publiée sur la page du calendrier. Cette annonce (PDF d'une page) donne pour
+Xetra « from 2.00 p.m. Closing auction call » (CET), au lieu de 17:30 un jour
+ordinaire : **la séance continue s'arrête à 14:00, l'heure du calendrier**
+(`exchange_calendars` 4.13.2, clôture du 2026-12-30 à 13:00 UTC).
+
+| place | fenêtre jugée | C1 | C2 | C3 | sert |
+|---|---|---|---|---|---|
+| XETR | 2026-01-01 → 2027-11-18 | **10 / 10** (inchangé) | **1 / 1, 14:00** (tombait le 2026-11-18, témoin absent) | 09:00–17:30 (inchangé) | **oui** |
+
+Le témoin gelé (`seances-places-temoins.json`) garde la transcription du
+2026-11-18 et porte, pour XETR seulement, la séance spéciale et un champ
+`complement` qui date la lecture ; la sonde n'a pas changé. Rejoué :
+`python -m scripts.measure_seances_places`, sortie 0, XETR `sert=True`.
+
+**Conséquences.** XETR entre dans `/markets/sessions` (six places) et sort de
+`not_served`. **La fiche d'ordre (lot 8b-2) n'a rien à corriger** : elle sert
+XETR par le même calendrier, et sa clôture de 14:00 du 30/12, jamais recoupée
+jusqu'ici, est celle de l'opérateur.
+
+**Ce que la mesure ne dit pas.** L'annonce ne donne pas l'heure de début de la
+séance continue ce jour-là (l'appel d'ouverture part à 8:55 au lieu de 8:50) :
+9:00 reste l'heure de la page, recoupée au C3. L'enchère de midi (13:00) a lieu
+chaque jour et le calendrier ne la sert jamais, conformément au périmètre
+(« enchères exclues »). **Le 30/12/2027** (dernière séance de 2027, la page
+fermant le 24 et le 31) porte aussi une clôture à 14:00 dans la bibliothèque,
+par règle ; il tombe hors de la fenêtre jugée, mais la borne du calendrier
+(un an après son chargement, `last_session` 2027-11-19 aujourd'hui) l'atteindra
+fin décembre 2026. Ce jour-là sera servi sur la règle de la bibliothèque,
+recoupée une fois (2026) et non pour 2027 : la circulaire de 2027 paraîtra
+vers la fin octobre 2027, et sa lecture se fait alors comme celle-ci.

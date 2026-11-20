@@ -259,18 +259,9 @@
       },
       "C1": true,
       "C2_detail": {
-        "speciales_operateur": 0,
+        "speciales_operateur": 1,
         "speciales_calendrier": 1,
-        "ecarts": [
-          {
-            "date": "2026-12-30",
-            "operateur": null,
-            "calendrier": {
-              "kind": "early_close",
-              "time": "14:00"
-            }
-          }
-        ],
+        "ecarts": [],
         "heures_non_publiees": [],
         "calendrier": {
           "2026-12-30": {
@@ -279,7 +270,7 @@
           }
         }
       },
-      "C2": false,
+      "C2": true,
       "C3_detail": {
         "seance_reference": "2026-11-17",
         "operateur": {
@@ -296,7 +287,7 @@
       },
       "C3": true,
       "C4": true,
-      "sert": false
+      "sert": true
     },
     "XTKS": {
       "mic": "XTKS",
@@ -432,7 +423,8 @@
       "XTSE"
     ],
     "Europe": [
-      "XLON"
+      "XLON",
+      "XETR"
     ],
     "Asie-Pacifique": [
       "XTKS"

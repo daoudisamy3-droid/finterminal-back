@@ -7,13 +7,14 @@ est local (`exchange_calendars`), sans réseau, sans table, donc ni cron ni
 CE QUE LA MESURE A TRANCHÉ (`docs/phase0/seances-places.md` §5)
 ---------------------------------------------------------------
 
-**1. Cinq places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
+**1. Six places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
 fermetures publiées par leurs opérateurs, 119 au calendrier, séances courtes et
-horaires identiques à la minute. Les cinq autres candidates sont servies dans
+horaires identiques à la minute. XETR s'y ajoute en F11-0b-1 (§6) : l'annonce
+« Final trading session on 30 December 2026 » fixe l'appel de clôture à 14:00,
+l'heure du calendrier. Les quatre autres candidates sont servies dans
 `not_served` avec la cause, jamais avec un état : Paris (horaires derrière la
-connexion client Euronext), Francfort (clôture du 30/12 renvoyée à une
-circulaire non lue), Sydney (ouverture « 09:59:45, randomised 15 seconds »
-contre 10:00), Hong Kong et Séoul (liste des jours fériés illisible).
+connexion client Euronext), Sydney (ouverture « 09:59:45, randomised 15
+seconds » contre 10:00), Hong Kong et Séoul (liste des jours fériés illisible).
 
 **2. La pause de midi est un état nommé** (`break`), pas « fermé » : Tokyo
 11:30–12:30. `next_open` de la bibliothèque saute la reprise de 12:30 et rend
@@ -41,6 +42,7 @@ SERVED: dict[str, str] = {
     "XNAS": "New York (Nasdaq)",
     "XTSE": "Toronto",
     "XLON": "Londres",
+    "XETR": "Francfort (Xetra)",
     "XTKS": "Tokyo",
 }
 
@@ -48,8 +50,6 @@ SERVED: dict[str, str] = {
 NOT_SERVED: tuple[tuple[str, str, str, str], ...] = (
     ("XPAR", "Paris (Euronext)", "hours_not_published",
      "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."),
-    ("XETR", "Francfort (Xetra)", "special_close_unverified",
-     "Le calendrier ferme à 14:00 le 30 décembre 2026 ; la page de Deutsche Börse renvoie à une circulaire non lue."),
     ("XASX", "Sydney", "randomised_open",
      "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."),
     ("XHKG", "Hong Kong", "holiday_list_unreadable",
@@ -135,7 +135,7 @@ def _place(mic: str, name: str, now: pd.Timestamp) -> dict[str, Any]:
 
 
 def compute_sessions(now: pd.Timestamp) -> dict[str, Any]:
-    """L'état des cinq places servies à l'instant `now` (avec fuseau)."""
+    """L'état des places servies à l'instant `now` (avec fuseau)."""
     if now.tzinfo is None:
         raise ValueError("instant sans fuseau : préciser Z ou un décalage")
     now = now.tz_convert("UTC")

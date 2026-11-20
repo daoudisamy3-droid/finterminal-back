@@ -4,7 +4,8 @@ Les instants sont figés et les attendus viennent des pages des opérateurs
 gelées en F11-0 (`docs/phase0/seances-places-temoins.json`), jamais d'une
 relecture du calendrier par lui-même : Thanksgiving 2026-11-26 (NYSE fermé,
 Toronto ouvert), clôture à 13:00 le lendemain, pause de midi de Tokyo
-11:30–12:30, 22 septembre 2026 férié à Tokyo, Londres 08:00–16:30.
+11:30–12:30, 22 septembre 2026 férié à Tokyo, Londres 08:00–16:30 ; Francfort
+clôture à 14:00 le 30 décembre 2026 (annonce de Deutsche Börse, F11-0b-1).
 """
 
 from __future__ import annotations
@@ -31,16 +32,15 @@ def _place(data: dict, mic: str) -> dict:
 # --- Les places servies et celles qui ne le sont pas -------------------------------
 
 
-def test_only_the_five_places_verified_in_f11_0_are_served():
+def test_only_the_six_places_verified_against_their_operator_are_served():
     data = _at("2026-11-18T10:00:00Z")
-    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XTKS"]
+    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS"]
 
 
-def test_the_five_places_left_out_are_named_with_their_reason():
+def test_the_four_places_left_out_are_named_with_their_reason():
     left = {p["exchange"]: p["reason"] for p in _at("2026-11-18T10:00:00Z")["not_served"]}
     assert left == {
         "XPAR": "hours_not_published",
-        "XETR": "special_close_unverified",
         "XASX": "randomised_open",
         "XHKG": "holiday_list_unreadable",
         "XKRX": "holiday_list_unreadable",
@@ -130,6 +130,31 @@ def test_the_sandwiched_day_of_september_22_2026_is_a_tokyo_holiday():
     assert p["status"] == "closed" and p["closed_reason"] == "holiday"
 
 
+def test_frankfurt_closes_at_14_00_on_december_30_2026():
+    # Annonce « Final trading session on 30 December 2026 » (F11-0b-1) :
+    # « from 2.00 p.m. Closing auction call », heure de Francfort.
+    p = _place(_at("2026-12-30T12:59:00Z"), "XETR")
+    assert p["status"] == "open"
+    assert p["next_change"] == {"to": "closed", "at": {"utc": "2026-12-30T13:00:00+00:00", "local": "2026-12-30T14:00:00+01:00"}}
+    assert p["session"]["early_close"] is True
+
+
+def test_frankfurt_after_the_last_session_of_2026_reopens_on_january_4():
+    # 31/12/2026 et 01/01/2027 sans séance sur la page de Deutsche Börse.
+    p = _place(_at("2026-12-30T13:00:00Z"), "XETR")
+    assert p["status"] == "closed" and p["closed_reason"] == "after_close"
+    assert p["next_change"]["at"]["local"] == "2027-01-04T09:00:00+01:00"
+    assert _place(_at("2026-12-31T10:00:00Z"), "XETR")["closed_reason"] == "holiday"
+
+
+def test_frankfurt_on_an_ordinary_day_trades_9_00_to_17_30():
+    p = _place(_at("2026-11-18T10:00:00Z"), "XETR")
+    assert p["status"] == "open"
+    assert p["session"]["open"]["local"] == "2026-11-18T09:00:00+01:00"
+    assert p["session"]["close"]["local"] == "2026-11-18T17:30:00+01:00"
+    assert p["session"]["early_close"] is False
+
+
 def test_an_ordinary_session_is_neither_early_nor_late():
     s = _place(_at("2026-11-18T15:00:00Z"), "XNYS")["session"]
     assert s["early_close"] is False and s["late_open"] is False
@@ -168,7 +193,7 @@ def test_the_route_serves_a_computed_envelope_at_a_given_instant():
 
 def test_the_route_defaults_to_now():
     body = _client().get("/api/v1/markets/sessions").json()
-    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 5
+    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 6
 
 
 def test_the_route_refuses_an_instant_without_a_timezone():

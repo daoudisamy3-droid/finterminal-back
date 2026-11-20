@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 06:10 UTC — pilote local (Opus) : la file est complétée (F0 et F16 passent `PRÊT`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:05 UTC. Aucune PR ouverte (back ni front). `#408` à `#418` et `#339` sans réponse (pas de relance).
+- **Constat** : aucune ligne `PRÊT` ; dernière livraison back (D22) → une ligne `F…` serait due, aucune n'est prête. Mais **F0, F16 et F17 portaient encore le seul frein « après le bloc équipe »**, levé le 2026-11-16 ; la passe du 2026-11-18 n'avait relu que F11, F12 et F15.
+- **Mesuré** : vrai front `fc1408e`, build de F14 (01:17 UTC) : **un seul fichier JavaScript de 2 156,74 Ko** (586,73 Ko compressé), aucun `lazy(` ni `Suspense` dans `src/`, vingt-cinq routes de page.
+- **Écrit** : F0 et F16 `PRÊT`, à coder dans `../depot-front` ; F17 reste `BLOQUÉ`, derrière F4 (défauts relevés au labo, vague 2 non portée).
+- **Suite** : F0 (ligne front, alternance), puis F16.
+
 ## 2026-11-20 03:30 UTC — pilote local (Opus) : R50, mesure puis ticket d'arbitrage `#418`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:18 UTC. `#417` (ticket R49) CI en cours : cette branche en part. `#408` à `#416` et `#339` sans réponse (pas de relance).

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 09:15 UTC — pilote local (Opus) : R50-2, la fourchette des versements servie (`#427`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:28 UTC. Aucune PR ouverte (back ni front). `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = R50-1 (back) → une `F…` `PRÊT` ? aucune (F18 attendait justement R50-2) → R50-2.
+- **Fait** : `GET /api/v1/portfolio/dca/projection` et `portfolio_dca_projection` (117 outils, huit compteurs dans sept fichiers). `_assemble` coupé en `_series` + blocs ; séances, poids et matrice par une seule `weighted_matrix`, partagée avec `covariance_block`.
+- **Vérifié** (fixtures, hors réseau) : σ de la série projetée = `portfolio_eur.volatility.annualized_pct` à 1e-12 près, mêmes séances ; `/risk` inchangé. Reste à le revoir sur le payload MCP après déploiement.
+- **Écrit** : R50-2 et R50 `LIVRÉ`, F18 `PRÊT` (la projection seule ; frontière efficiente hors lot).
+- **Suite** : F18 (front), après déploiement de `#427`, fixture produite par la vraie route.
+
 ## 2026-11-20 08:45 UTC — pilote local (Opus) : R50-1, le module de la fourchette des versements (`#426`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:10 UTC. `#425` (R50-0) ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance).

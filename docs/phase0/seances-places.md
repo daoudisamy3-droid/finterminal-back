@@ -194,3 +194,34 @@ par règle ; il tombe hors de la fenêtre jugée, mais la borne du calendrier
 fin décembre 2026. Ce jour-là sera servi sur la règle de la bibliothèque,
 recoupée une fois (2026) et non pour 2027 : la circulaire de 2027 paraîtra
 vers la fin octobre 2027, et sa lecture se fait alors comme celle-ci.
+
+## 7. F11-0b-2 — Sydney (XASX) : la règle de l'ouverture tirée au sort
+
+**Règle écrite et poussée AVANT la relecture des pages de l'ASX du
+2026-11-20.** Le §3 ne bouge pas ; cette règle dit seulement comment C3 lit une
+heure d'ouverture que l'opérateur publie comme une **fenêtre tirée au sort**
+(« 09:59:45* … * randomised 15 seconds », transcrit le 2026-11-18) au lieu d'une
+minute.
+
+- **R1 — l'instant servi est la FIN de la fenêtre publiée.** Avant le début de
+  la fenêtre, la place est fermée ; après sa fin, elle est ouverte ; entre les
+  deux, l'opérateur lui-même ne le sait pas d'avance. Servir le début ferait dire
+  « ouverte » jusqu'à quinze secondes trop tôt ; servir la fin fait dire
+  « fermée » au plus quinze secondes de trop. On sert donc l'instant **à partir
+  duquel l'ouverture est certaine**. C3 tient pour l'ouverture si et seulement
+  si le calendrier ouvre à cette fin de fenêtre, à la seconde.
+- **R2 — la tolérance ne dépasse jamais la fenêtre publiée.** Un écart entre le
+  calendrier et une heure publiée hors de toute fenêtre de tirage reste un écart
+  (C3 tombe), quelle qu'en soit la taille.
+- **R3 — une ouverture par groupes de valeurs n'est pas une ouverture de la
+  place.** Si la page publie une ouverture échelonnée par groupes (par lettre du
+  code), la place est dite ouverte à la fin de la fenêtre du **premier** groupe :
+  c'est l'instant où la séance continue commence sur la place ; l'échelonnement
+  des groupes suivants est une affaire de valeur, et la réponse le **nomme** en
+  texte, jamais comme un état.
+- **R4 — la réponse dit la fenêtre.** Une place servie sous R1 porte, dans sa
+  réponse, le texte de la fenêtre publiée (début, durée du tirage) : l'heure
+  servie n'est pas présentée comme une minute exacte de l'opérateur.
+- **C1 et C2** se rejugent sur les pages relues le jour même, mêmes critères ;
+  un jour publié différent du 2026-11-18 se dit, et la transcription gelée
+  garde l'ancienne lecture avec un champ `complement` daté.

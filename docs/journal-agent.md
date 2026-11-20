@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 07:35 UTC — pilote local (Sonnet) : les réponses de Daoudi appliquées (`#408` à `#418`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:20 UTC. Aucune PR back ouverte ; `front#117` (F16) ouverte à 07:18 UTC, fusion laissée au pilote.
+- **Réponses lues** (07:12 à 07:18 UTC, sans marqueur `[agent]`) : `#408` « Dans le dépôt c'est très bien » → B ; `#410` « Je te laisse trancher » → A par défaut, R20 écartée ; `#412` → B ; `#414` → B ; `#416` → B ; `#418` « Oui » → B.
+- **Écrit** : R49 et R50 `PRÊT` (mesure d'abord, aucune clé) ; R2, R34, R47 `BLOQUÉ` derrière l'adresse SEC de `#339` (toujours sans adresse) ; F18 `BLOQUÉ` derrière R50 ; R20 `ÉCARTÉ`. Six tickets fermés.
+- **Suite** : R49-0 puis R50-0 (mesures délicates : réveil en Opus), puis la correction de F16 si le front la renvoie.
+
 ## 2026-11-20 07:15 UTC — pilote local (Sonnet) : F0 inscrite `LIVRÉ` (`front#116`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:00 UTC. Aucune PR back ouverte. `#408` à `#418` sans réponse ; `#339` : dernier commentaire de Daoudi (17/11) sans adresse, pas de relance.

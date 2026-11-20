@@ -8,6 +8,7 @@ module de l'application doit rendre les mêmes nombres, aux mêmes dates.
 
 from __future__ import annotations
 
+import asyncio
 import json
 from datetime import date
 from pathlib import Path
@@ -191,7 +192,9 @@ def client():
     from app.exceptions import SourceUnavailableError
     from app.routes import discovery as routes
 
-    state: dict[str, Any] = {"asked": [], "down": set()}
+    state: dict[str, Any] = {
+        "asked": [], "down": set(), "in_flight": 0, "max_in_flight": 0,
+    }
     sectors = _sectors()
 
     class _YF:
@@ -203,6 +206,10 @@ def client():
 
     class _Disc:
         async def get_sector(self, key: str):
+            state["in_flight"] += 1
+            state["max_in_flight"] = max(state["max_in_flight"], state["in_flight"])
+            await asyncio.sleep(0)  # cède la main : deux appels en parallèle se chevaucheraient
+            state["in_flight"] -= 1
             return sectors.get(key)
 
     app = FastAPI()
@@ -221,6 +228,13 @@ def test_the_route_reads_two_years_for_the_eleven_etfs(client) -> None:
     assert body["adjustment_rule"]["default"] == "source_adj_close"
     assert body["data"]["basis"] == S.BASIS
     assert body["data"]["served"] == 11
+
+
+def test_the_route_reads_the_yahoo_sectors_one_at_a_time(client) -> None:
+    # D22-0 : à froid, onze lectures simultanées rendent 1 à 9 secteurs sur 11
+    # (401), un par un 11 sur 11 cinq manches sur cinq.
+    client.get("/api/v1/markets/sector-performance")
+    assert client.state["max_in_flight"] == 1
 
 
 def test_the_route_does_not_collide_with_a_sector_key(client) -> None:

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 01:20 UTC — pilote local (Sonnet) : D22-1, les onze secteurs Yahoo lus un par un
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:04 UTC. `#404` (D22-0) fusionnée ; `#403` en doublon (son contenu est dans `#404`), fermée. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dette D22, seule ligne `PRÊT` ; la mesure D22-0 a tranché (à froid, `sequentiel` 11 sur 11 cinq manches sur cinq, `simultane` 1 à 11).
+- **Fait** : `sector_performance_route` lit les onze secteurs l'un après l'autre ; les séries d'ETF restent en `gather`. Test : jamais deux `get_sector` en vol. `tests/test_sector_performance.py` 27 verts.
+- **Prix** : ~1,7 s de plus à la première lecture du jour ; cache de 24 h et règle de `#401` inchangés.
+- **Suite** : vérifier `markets_sector_performance` au MCP après déploiement (`unreachable_sectors` vide, onze poids), puis compléter la file depuis « Reste à faire ».
+
 ## 2026-11-20 01:00 UTC — pilote local (Opus) : D22-0, les onze secteurs Yahoo lus ensemble ou un par un
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:40 UTC. `#403` (F14 notée livrée) ouverte, CI en cours : branche de travail tirée d'elle. `#339` sans nouvelle réponse (pas de relance).

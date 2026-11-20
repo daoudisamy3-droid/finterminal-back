@@ -7,6 +7,14 @@
 - **Pas de mesure neuve** : l'annexe d'Euronext n'est toujours pas parue, la décision est celle de Daoudi.
 - **Suite** : rouvrir à la parution de l'annexe ; F13 (affichage) peut lire `closing_note`.
 
+## 2026-11-20 16:15 UTC — pilote local (Sonnet) : R29 clos sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:05. Aucune PR ouverte. `#339` (adresse SEC) et `#435` sans réponse, pas de relance.
+- **Constat** : aucune ligne `PRÊT`, et « Reste à faire » n'a aucune feuille sans ligne (relevé de 15:50). Seule ligne bloquée sans accès SEC : R29, « probablement déjà livré ».
+- **Mesuré** (MCP) : `tickers_batch("ticker_quote", "NVO,EOG,RIO")` rend `count` 3, statuts 200 x3, plafond 10. Doublon du lot 4 (`#186`).
+- **Fait** : R29 `LIVRÉ` sans code, état à jour (186/239).
+- **Suite** : tout le reste attend `#339`, `#435` ou une lecture sur le poste.
+
 ## 2026-11-20 15:55 UTC — pilote local (Sonnet) : R65-0, Phase 0 des 20-F, clos sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:34. PR `#437` (ajout de R65-0) en CI. `#339` et `#435` sans réponse.

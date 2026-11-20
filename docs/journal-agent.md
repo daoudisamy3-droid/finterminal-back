@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 16:30 UTC — pilote local (Sonnet) : F11-0b-4, Paris servie avec mention
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:08. `#439` (R29) en CI, non fusionnée. `#435` répondu par Daoudi : B.
+- **Fait** : Paris (XPAR) entre dans `/markets/sessions` (neuf places) avec l'heure du calendrier et `closing_note` ; `not_served` ne garde que Séoul. Phase 0 §10, test de Paris au 24/12 (14:05 +01:00), compteur de places de 8 à 9.
+- **Pas de mesure neuve** : l'annexe d'Euronext n'est toujours pas parue, la décision est celle de Daoudi.
+- **Suite** : rouvrir à la parution de l'annexe ; F13 (affichage) peut lire `closing_note`.
+
 ## 2026-11-20 15:55 UTC — pilote local (Sonnet) : R65-0, Phase 0 des 20-F, clos sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:34. PR `#437` (ajout de R65-0) en CI. `#339` et `#435` sans réponse.

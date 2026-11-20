@@ -1840,11 +1840,13 @@ def register(server: FastMCP) -> None:
         8601 AVEC fuseau (`2026-11-26T16:00:00Z`), maintenant par défaut ;
         sans fuseau -> 422.
 
-        HUIT PLACES SEULEMENT, recoupées une à une contre la page de leur
-        opérateur (F11-0 ; Francfort, Sydney et Hong Kong en F11-0b) : XNYS,
-        XNAS, XTSE, XLON, XETR, XTKS, XASX, XHKG. Les deux autres (Paris,
-        Séoul) sont dans `not_served` avec `reason` et `reason_text`, JAMAIS
-        avec un état.
+        NEUF PLACES SEULEMENT, recoupées une à une contre la page de leur
+        opérateur (F11-0 ; Francfort, Sydney, Hong Kong et Paris en F11-0b) :
+        XNYS, XNAS, XTSE, XLON, XETR, XTKS, XASX, XHKG, XPAR. La dernière
+        (Séoul) est dans `not_served` avec `reason` et `reason_text`, JAMAIS
+        avec un état. Paris est servie avec `closing_note` : sa clôture des 24
+        et 31 décembre 2026 (14:05, calendrier) n'est pas recoupée, l'annexe
+        d'Euronext n'étant pas parue (`null` pour les autres places).
         Sydney ouvre par tirage au sort entre 09:59:45 et 10:00:00 : l'heure
         servie est la fin de la fenêtre, et `opening_note` le dit (`null`
         pour les autres places).

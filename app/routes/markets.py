@@ -197,10 +197,10 @@ async def sessions(
         ),
     ),
 ) -> dict[str, Any]:
-    """Ouverte, en pause ou fermée, et le prochain changement, sur six places (F11-1).
+    """Ouverte, en pause ou fermée, et le prochain changement, sur sept places (F11-1).
 
     Calcul local sur `exchange_calendars`, sans réseau ni cache. Seules les
-    six places recoupées en F11-0 et F11-0b ont un état ; les quatre autres sont nommées
+    sept places recoupées en F11-0 et F11-0b ont un état ; les trois autres sont nommées
     dans `not_served` avec leur cause. Une fermeture imprévue n'est dans aucun
     calendrier, et la réponse le dit (`unscheduled_closures`).
     """

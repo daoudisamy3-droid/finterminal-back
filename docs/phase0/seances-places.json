@@ -48,7 +48,8 @@
           "open": "09:30",
           "close": "16:00",
           "break": null
-        }
+        },
+        "ouverture_jugee": "09:30"
       },
       "C3": true,
       "C4": true,
@@ -97,7 +98,8 @@
           "open": "09:30",
           "close": "16:00",
           "break": null
-        }
+        },
+        "ouverture_jugee": "09:30"
       },
       "C3": true,
       "C4": true,
@@ -142,7 +144,8 @@
           "open": "09:30",
           "close": "16:00",
           "break": null
-        }
+        },
+        "ouverture_jugee": "09:30"
       },
       "C3": true,
       "C4": true,
@@ -191,7 +194,8 @@
           "open": "08:00",
           "close": "16:30",
           "break": null
-        }
+        },
+        "ouverture_jugee": "08:00"
       },
       "C3": true,
       "C4": true,
@@ -283,7 +287,8 @@
           "open": "09:00",
           "close": "17:30",
           "break": null
-        }
+        },
+        "ouverture_jugee": "09:00"
       },
       "C3": true,
       "C4": true,
@@ -329,7 +334,8 @@
             "11:30",
             "12:30"
           ]
-        }
+        },
+        "ouverture_jugee": "09:00"
       },
       "C3": true,
       "C4": true,
@@ -403,17 +409,24 @@
           "open": "09:59:45",
           "close": "16:00",
           "break": null,
-          "note": "Ouverture de la négociation continue « 09:59:45* (randomised 15 seconds) »."
+          "note": "Ouverture de la négociation continue « 09:59:45* (randomised 15 seconds) ».",
+          "open_window": {
+            "start": "09:59:45",
+            "end": "10:00:00",
+            "randomised_seconds": 15,
+            "texte": "« The transition from OSPA to continuous trading (Open) occurs at 09:59:45* (randomised 15 seconds) » ; « The earliest transition from OPSA to continuous trading (Open) will occur at 09:59:45 ». Aucune ouverture par groupes de valeurs sur la page."
+          }
         },
         "calendrier": {
           "open": "10:00",
           "close": "16:00",
           "break": null
-        }
+        },
+        "ouverture_jugee": "10:00"
       },
-      "C3": false,
+      "C3": true,
       "C4": true,
-      "sert": false
+      "sert": true
     }
   },
   "servies_par_region": {
@@ -427,7 +440,8 @@
       "XETR"
     ],
     "Asie-Pacifique": [
-      "XTKS"
+      "XTKS",
+      "XASX"
     ]
   },
   "decision": "F11-1_route_a_la_requete"

@@ -7,14 +7,17 @@ est local (`exchange_calendars`), sans réseau, sans table, donc ni cron ni
 CE QUE LA MESURE A TRANCHÉ (`docs/phase0/seances-places.md` §5)
 ---------------------------------------------------------------
 
-**1. Six places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
+**1. Sept places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
 fermetures publiées par leurs opérateurs, 119 au calendrier, séances courtes et
 horaires identiques à la minute. XETR s'y ajoute en F11-0b-1 (§6) : l'annonce
 « Final trading session on 30 December 2026 » fixe l'appel de clôture à 14:00,
-l'heure du calendrier. Les quatre autres candidates sont servies dans
-`not_served` avec la cause, jamais avec un état : Paris (horaires derrière la
-connexion client Euronext), Sydney (ouverture « 09:59:45, randomised 15
-seconds » contre 10:00), Hong Kong et Séoul (liste des jours fériés illisible).
+l'heure du calendrier. XASX en F11-0b-2 (§7) : l'ASX passe en séance continue
+entre 09:59:45 et 10:00:00 (tirage au sort), et la règle écrite avant la
+relecture sert la FIN de la fenêtre, 10:00:00, l'heure du calendrier ; la
+fenêtre est dite dans `opening_note`. Les trois autres candidates sont servies
+dans `not_served` avec la cause, jamais avec un état : Paris (horaires derrière
+la connexion client Euronext), Hong Kong et Séoul (liste des jours fériés
+illisible).
 
 **2. La pause de midi est un état nommé** (`break`), pas « fermé » : Tokyo
 11:30–12:30. `next_open` de la bibliothèque saute la reprise de 12:30 et rend
@@ -44,14 +47,21 @@ SERVED: dict[str, str] = {
     "XLON": "Londres",
     "XETR": "Francfort (Xetra)",
     "XTKS": "Tokyo",
+    "XASX": "Sydney",
+}
+
+# Phase 0 §7, règle R4 : une ouverture publiée comme fenêtre tirée au sort est
+# dite avec l'heure servie, qui n'est pas une minute exacte de l'opérateur.
+OPENING_NOTES: dict[str, str] = {
+    "XASX": ("L'ASX passe en séance continue à 09:59:45 plus un tirage au sort de "
+             "15 secondes : l'heure servie, 10:00:00, est la fin de cette fenêtre, "
+             "l'instant à partir duquel l'ouverture est certaine."),
 }
 
 # Phase 0 §5 : l'écart qui les écarte, tel que mesuré ; F11-0b les relit.
 NOT_SERVED: tuple[tuple[str, str, str, str], ...] = (
     ("XPAR", "Paris (Euronext)", "hours_not_published",
      "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."),
-    ("XASX", "Sydney", "randomised_open",
-     "L'ASX ouvre à 09:59:45 avec 15 secondes de tirage au sort, le calendrier à 10:00 : règle à fixer."),
     ("XHKG", "Hong Kong", "holiday_list_unreadable",
      "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."),
     ("XKRX", "Séoul", "holiday_list_unreadable",
@@ -92,6 +102,7 @@ def _place(mic: str, name: str, now: pd.Timestamp) -> dict[str, Any]:
         "name": name,
         "timezone": str(cal.tz),
         "local_time": local.isoformat(),
+        "opening_note": OPENING_NOTES.get(mic),
         "calendar_bounds": {"first_session": cal.first_session.date().isoformat(),
                             "last_session": cal.last_session.date().isoformat()},
     }

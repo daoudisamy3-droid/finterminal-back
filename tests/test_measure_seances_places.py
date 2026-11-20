@@ -18,8 +18,32 @@ def test_rejoue_la_decision_et_les_places_servies():
     assert res["servies_par_region"] == {
         "Amériques": ["XNYS", "XNAS", "XTSE"],
         "Europe": ["XLON", "XETR"],
-        "Asie-Pacifique": ["XTKS"],
+        "Asie-Pacifique": ["XTKS", "XASX"],
     }
+
+
+def test_sydney_tient_par_la_fin_de_la_fenetre_tiree_au_sort():
+    # F11-0b-2, règle R1 (§7, poussée avant la relecture) : l'ASX passe en
+    # séance continue entre 09:59:45 et 10:00:00 ; l'instant servi est la fin de
+    # la fenêtre, 10:00, l'heure du calendrier.
+    p = m.mesurer(_temoins())["places"]["XASX"]
+    assert p["C1"] is True and p["C2"] is True and p["C3"] is True and p["sert"] is True
+    assert p["C3_detail"]["ouverture_jugee"] == "10:00"
+    assert p["C3_detail"]["calendrier"]["open"] == "10:00"
+
+
+def test_sans_fenetre_l_ouverture_publiee_se_juge_a_la_lettre():
+    # Avant F11-0b-2, « 09:59:45 » contre 10:00 faisait tomber C3.
+    t = copy.deepcopy(_temoins()["places"]["XASX"])
+    del t["hours"]["open_window"]
+    assert m.comparer("XASX", t)["C3"] is False
+
+
+def test_la_tolerance_ne_depasse_pas_la_fenetre_publiee():
+    # R2 : une fenêtre qui finirait à 10:00:15 ne couvre pas un calendrier à 10:00.
+    t = copy.deepcopy(_temoins()["places"]["XASX"])
+    t["hours"]["open_window"]["end"] = "10:00:15"
+    assert m.comparer("XASX", t)["C3"] is False
 
 
 def test_francfort_tient_depuis_l_annonce_du_30_decembre():
@@ -35,8 +59,6 @@ def test_francfort_tient_depuis_l_annonce_du_30_decembre():
 
 def test_les_ecarts_mesures_restent_nommes():
     p = m.mesurer(_temoins())["places"]
-    # Sydney : ouverture « 09:59:45 randomised » contre 10:00.
-    assert p["XASX"]["C3"] is False
     # Paris : dates d'accord, heures non publiées sur la page.
     assert p["XPAR"]["C1"] is True and p["XPAR"]["C2"] is None and p["XPAR"]["C3"] is None
     # Hong Kong et Séoul : aucune liste lisible, ni servies ni dites fausses.

@@ -225,3 +225,33 @@ minute.
 - **C1 et C2** se rejugent sur les pages relues le jour même, mêmes critères ;
   un jour publié différent du 2026-11-18 se dit, et la transcription gelée
   garde l'ancienne lecture avec un champ `complement` daté.
+
+### Résultat — relu le 2026-11-20 vers 10:15 UTC, après `a577f51`
+
+Pièces et empreintes : `docs/sources/asx-ouverture-2026-11-20.md`. La page des
+horaires dit : « The transition from OSPA to continuous trading (Open) occurs
+at 09:59:45* (randomised 15 seconds) », et en note « The earliest transition
+[…] will occur at 09:59:45 ». La fenêtre est donc **[09:59:45 ; 10:00:00]** ;
+sa fin, **10:00:00**, est l'heure d'ouverture du calendrier (`exchange_calendars`
+4.13.2) à la seconde. **R3 ne s'applique pas** : la page ne publie aucune
+ouverture par groupes de valeurs. Les jours relus sont identiques au
+2026-11-18 (ANZAC Day 2027 « OPEN », 14:10 les 24 et 31 décembre).
+
+| place | fenêtre jugée | C1 | C2 | C3 | sert |
+|---|---|---|---|---|---|
+| XASX | 2026-01-01 → 2027-11-18 | **12 / 12** (inchangé) | **2 / 2, 14:10** (inchangé) | ouverture jugée **10:00** (fin de fenêtre, R1) – 16:00 | **oui** |
+
+Le témoin gelé porte pour XASX un `open_window` (début, fin, durée du tirage,
+texte) et un `complement` daté ; la sonde juge l'ouverture à la fin de la
+fenêtre quand le témoin en porte une, à la lettre sinon (rejoué :
+`python -m scripts.measure_seances_places`, sortie 0, XASX `sert=True`).
+
+**Conséquences.** XASX entre dans `/markets/sessions` (sept places), sort de
+`not_served`, et sa réponse porte `opening_note` (R4), `null` pour les autres
+places. **La fiche d'ordre ne sert pas Sydney** (cinq places du lot 8b-2) :
+rien à y changer.
+
+**Ce que la mesure ne dit pas.** Entre 09:59:45 et 10:00:00, la place peut être
+ouverte alors que la réponse la dit fermée : quinze secondes au plus, chaque
+jour, dites dans `opening_note`. L'enchère de clôture (16:10, tirage de 30
+secondes) reste hors périmètre (`scope`).

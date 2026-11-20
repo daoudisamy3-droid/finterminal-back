@@ -5,7 +5,9 @@ gelées en F11-0 (`docs/phase0/seances-places-temoins.json`), jamais d'une
 relecture du calendrier par lui-même : Thanksgiving 2026-11-26 (NYSE fermé,
 Toronto ouvert), clôture à 13:00 le lendemain, pause de midi de Tokyo
 11:30–12:30, 22 septembre 2026 férié à Tokyo, Londres 08:00–16:30 ; Francfort
-clôture à 14:00 le 30 décembre 2026 (annonce de Deutsche Börse, F11-0b-1).
+clôture à 14:00 le 30 décembre 2026 (annonce de Deutsche Börse, F11-0b-1) ;
+Sydney ouverte à la fin de sa fenêtre tirée au sort, 10:00:00, clôture à 14:10
+les 24 et 31 décembre, ANZAC Day 2027 ouvert (pages de l'ASX, F11-0b-2).
 """
 
 from __future__ import annotations
@@ -32,16 +34,15 @@ def _place(data: dict, mic: str) -> dict:
 # --- Les places servies et celles qui ne le sont pas -------------------------------
 
 
-def test_only_the_six_places_verified_against_their_operator_are_served():
+def test_only_the_seven_places_verified_against_their_operator_are_served():
     data = _at("2026-11-18T10:00:00Z")
-    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS"]
+    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS", "XASX"]
 
 
-def test_the_four_places_left_out_are_named_with_their_reason():
+def test_the_three_places_left_out_are_named_with_their_reason():
     left = {p["exchange"]: p["reason"] for p in _at("2026-11-18T10:00:00Z")["not_served"]}
     assert left == {
         "XPAR": "hours_not_published",
-        "XASX": "randomised_open",
         "XHKG": "holiday_list_unreadable",
         "XKRX": "holiday_list_unreadable",
     }
@@ -155,6 +156,38 @@ def test_frankfurt_on_an_ordinary_day_trades_9_00_to_17_30():
     assert p["session"]["early_close"] is False
 
 
+def test_sydney_opens_at_the_end_of_its_randomised_window():
+    # Page de l'ASX relue le 2026-11-20 (F11-0b-2) : passage en séance
+    # continue « 09:59:45* (randomised 15 seconds) », au plus tôt à 09:59:45.
+    # Règle R1 : l'instant servi est la fin de la fenêtre, 10:00:00.
+    p = _place(_at("2026-11-17T22:59:50Z"), "XASX")
+    assert p["status"] == "closed" and p["closed_reason"] == "before_open"
+    assert p["next_change"] == {"to": "open", "at": {"utc": "2026-11-17T23:00:00+00:00", "local": "2026-11-18T10:00:00+11:00"}}
+    assert _place(_at("2026-11-17T23:00:00Z"), "XASX")["status"] == "open"
+    assert p["session"]["close"]["local"] == "2026-11-18T16:00:00+11:00"
+
+
+def test_sydney_says_its_opening_is_a_window_and_the_others_say_nothing():
+    data = _at("2026-11-18T01:00:00Z")
+    note = _place(data, "XASX")["opening_note"]
+    assert "09:59:45" in note and "15 secondes" in note and "10:00:00" in note
+    assert all(p["opening_note"] is None for p in data["exchanges"] if p["exchange"] != "XASX")
+
+
+def test_sydney_closes_at_14_10_on_december_24_2026():
+    # « CLOSE EARLY » : « Normal trading ceases at 14:10 (Sydney time) ».
+    p = _place(_at("2026-12-24T03:09:00Z"), "XASX")
+    assert p["status"] == "open" and p["session"]["early_close"] is True
+    assert p["next_change"]["at"]["local"] == "2026-12-24T14:10:00+11:00"
+
+
+def test_sydney_trades_on_anzac_day_2027_as_its_calendar_publishes():
+    # 2027 : ANZAC Day tombe un dimanche, le lundi 26 avril est « OPEN ».
+    p = _place(_at("2027-04-26T01:00:00Z"), "XASX")
+    assert p["status"] == "open"
+    assert _place(_at("2027-03-29T01:00:00Z"), "XASX")["closed_reason"] == "holiday"
+
+
 def test_an_ordinary_session_is_neither_early_nor_late():
     s = _place(_at("2026-11-18T15:00:00Z"), "XNYS")["session"]
     assert s["early_close"] is False and s["late_open"] is False
@@ -193,7 +226,7 @@ def test_the_route_serves_a_computed_envelope_at_a_given_instant():
 
 def test_the_route_defaults_to_now():
     body = _client().get("/api/v1/markets/sessions").json()
-    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 6
+    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 7
 
 
 def test_the_route_refuses_an_instant_without_a_timezone():

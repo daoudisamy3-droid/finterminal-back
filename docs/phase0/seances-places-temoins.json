@@ -97,7 +97,11 @@
                   {"date": "2027-12-24", "kind": "early_close", "time": "14:10"},
                   {"date": "2027-12-31", "kind": "early_close", "time": "14:10"}],
       "hours": {"source": "asxh", "open": "09:59:45", "close": "16:00", "break": null,
-                "note": "Ouverture de la négociation continue « 09:59:45* (randomised 15 seconds) »."}
+                "note": "Ouverture de la négociation continue « 09:59:45* (randomised 15 seconds) ».",
+                "open_window": {"start": "09:59:45", "end": "10:00:00", "randomised_seconds": 15,
+                                "texte": "« The transition from OSPA to continuous trading (Open) occurs at 09:59:45* (randomised 15 seconds) » ; « The earliest transition from OPSA to continuous trading (Open) will occur at 09:59:45 ». Aucune ouverture par groupes de valeurs sur la page."}},
+      "complement": {"lu_le": "2026-11-20T10:20:00Z", "etape": "F11-0b-2", "source": "docs/sources/asx-ouverture-2026-11-20.md",
+                     "note": "Pages relues le 2026-11-20 : jours fermés et clôtures anticipées identiques au 2026-11-18 ; seule la fenêtre d'ouverture est ajoutée (règle R1, §7)."}
     }
   }
 }

@@ -221,7 +221,11 @@ def client() -> Any:
 
 
 def test_route_serves_the_rate_beside_data_and_keeps_the_amount(client: Any):
-    client.app.state.fx = _Fx(_spot("DKK"))
+    # La route juge la fraîcheur à l'heure réelle : le relevé figé du
+    # 2026-11-16 09:29 UTC a passé SPOT_MAX_AGE (4 jours) le 2026-11-20 et la
+    # CI de `#430` est sortie rouge. Même cotation, horodatée à l'appel.
+    fresh = {"price": RATES["DKK"]["Y2"]["price"], "time": int(datetime.now(timezone.utc).timestamp())}
+    client.app.state.fx = _Fx(fresh)
     client.app.state.ecb = _Ecb(None)
     client.app.dependency_overrides[get_services] = lambda: (None, _Edgar("DKK"), None)
     body = client.get("/api/v1/ticker/NVO/fundamentals/long").json()

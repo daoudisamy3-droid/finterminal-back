@@ -82,6 +82,91 @@ S2 n'a pas de critère : les poids changeront avec chaque versement, et c'est ce
 que la route doit DIRE (« volatilité de la composition du jour »), pas
 corriger.
 
-## Résultats
+## Résultats — 2026-11-20, sous ce protocole
 
-*(écrits après le calcul, sous ce protocole)*
+Sortie complète : `docs/phase0/projection-versements.json`. Les clôtures figées
+pèsent 6 séries (753, 486, 753, 753, 761 et 780 séances).
+
+### C0 — passe
+
+474 rendements, du 2024-12-13 au 2026-11-18 : exactement la fenêtre et le compte
+de `portfolio_risk`. σ reconstruite **29,89 %** contre **29,58 %** servie, écart
+**+0,32 point** (borne 1 point) : le spot EURUSD=X à la place du fixing BCE.
+
+### C1 — les deux lois ne sont PAS équivalentes : le rejeu est retenu
+
+| taux saisi | simulateur actuel | loi | 1 cas sur 10 sous | médiane | 1 cas sur 10 au-dessus | sous le versé |
+|---|---|---|---|---|---|---|
+| 0 % | 5 719 € | normale | 3 759 € | 5 419 € | 8 038 € | 57,3 % |
+| | | rejeu | 3 985 € (+6,0 %) | 5 471 € (+1,0 %) | 7 769 € (−3,4 %) | 56,7 % (−0,6 pt) |
+| 7 % | 6 361 € | normale | 4 126 € | 6 014 € | 9 010 € | 43,5 % |
+| | | rejeu | 4 382 € (+6,2 %) | 6 074 € (+1,0 %) | 8 703 € (−3,4 %) | 41,1 % (−2,4 pt) |
+| 20 % | 7 684 € | normale | 4 872 € | 7 231 € | 11 024 € | 22,7 % |
+| | | rejeu | 5 191 € (+6,6 %) | 7 314 € (+1,1 %) | 10 640 € (−3,5 %) | 18,3 % (**−4,3 pt**) |
+
+Le 10ᵉ centile sort de la borne de 5 % aux trois taux, et la probabilité de
+finir sous le versé de la borne de 3 points à 20 %. **Règle du protocole : le
+rejeu est retenu.**
+
+**Ce qui fait l'écart n'est PAS la queue épaisse.** Les séances en ont une
+(kurtosis en excès **2,84**, asymétrie 0,09), mais à l'échelle du mois c'est la
+**largeur** qui diffère : l'écart-type du logarithme d'un bloc de 21 séances vaut
+**7,59 %**, quand la normale prend σ/√12 = **8,63 %**. Les séances d'un même
+mois se compensent un peu (dépendance négative), et la normale, qui suppose des
+séances indépendantes, l'ignore. D'où une fourchette du rejeu plus ÉTROITE des
+deux côtés, et un 10ᵉ centile plus haut.
+
+**Réserve, écrite et non tranchée ici** : les 454 blocs glissants ne contiennent
+qu'environ **22 mois indépendants**. L'erreur-type d'un écart-type estimé sur
+22 observations est de l'ordre de 15 % ; l'écart mesuré (−12 %) est donc dans
+le bruit de sa propre estimation. Le protocole ne prévoyait pas de test du
+rapport de variance, et il n'en est pas ajouté après coup. Conséquence pour le
+code : **le rejeu est la fourchette servie, la normale est servie à côté comme
+TÉMOIN**, avec son écart — l'idiome de `goal_simulator` et de son témoin Exceljet.
+Le rejeu ne coûte presque rien : `portfolio_risk` construit déjà cette série
+(poids du jour, séances intersectées, euros) pour sa VaR historique.
+
+### C2 — σ n'est PAS stable dans le temps
+
+Sur 349 fenêtres glissantes de 126 séances : de **23,21 %** (fenêtre finissant le
+2025-11-11) à **33,87 %** (finissant le 2025-06-27), la dernière à 28,95 %. Le
+bas sort de la borne : **−22,4 %** contre ±20 %. Les deux moitiés de la fenêtre,
+elles, se ressemblent (30,09 % et 29,76 %). Témoin sur 3 ans sans TTAN
+(738 séances depuis le 2023-11-21) : σ 31,40 %, glissante de 25,51 % à 36,46 %.
+
+**Règle du protocole : la fourchette se sert avec sa sensibilité.** Ce qu'elle
+coûte (S3, normale à 7 %) :
+
+| σ | 1 cas sur 10 sous | médiane | 1 cas sur 10 au-dessus | sous le versé |
+|---|---|---|---|---|
+| 23,21 % (la plus basse) | 4 566 € | 6 149 € | 8 413 € | 38,1 % |
+| 29,89 % (la fenêtre) | 4 126 € | 6 014 € | 9 010 € | 43,5 % |
+| 33,87 % (la plus haute) | 3 881 € | 5 919 € | 9 363 € | 46,1 % |
+
+Le 10ᵉ centile bouge de −6 % à +11 %, la probabilité de finir sous le versé de
+38 % à 46 %. C'est du même ordre que l'écart entre les deux lois : ni l'un ni
+l'autre ne se cache.
+
+### S2 — la composition pèse plus que le temps
+
+Même fenêtre, poids différents : poids égaux **26,14 %** ; sans TMDX 28,29 %,
+sans RIO 32,92 %, sans AIXA.DE 32,81 %, sans TTAN 32,16 %, **sans EOG 34,82 %** ;
+10 000 poids tirés au hasard : **22,38 %** (5ᵉ centile), 30,05 % (médiane),
+**43,05 %** (95ᵉ). σ de chaque ligne seule : RIO 28,84 %, EOG 30,95 %, TTAN
+58,04 %, TMDX 63,59 %, AIXA.DE 64,45 %.
+
+Chaque versement déplace les poids : la fourchette est celle de **la composition
+du jour**, et doit le dire. Elle ne prévoit pas ce que deviendra le portefeuille.
+
+## Ce que R50-1 en reprend
+
+1. **La fourchette se calcule par rejeu** des blocs de 21 séances de la série
+   que `portfolio_risk` construit déjà (poids du jour, séances intersectées,
+   euros), recentrés sur le taux SAISI : le rendement passé n'entre jamais.
+2. **La normale à la σ servie est le témoin**, avec l'écart au rejeu.
+3. **La sensibilité est servie** : la fourchette aux σ glissantes (126 séances)
+   la plus basse et la plus haute, avec les dates de leurs fenêtres.
+4. **Les libellés disent** : composition du jour, fenêtre de séances datée,
+   hypothèse de rendement saisie — jamais une prévision.
+5. Le versement reste une saisie (cible ou rythme réel), le départ la valeur du
+   portefeuille ; 10ᵉ centile, médiane, 90ᵉ, probabilité de finir sous le versé.

@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-20 03:00 UTC",
-      "reveil_precedent": "2026-11-20 02:36 UTC (pilote local, Opus) — R2 : mesure des trimestres et TTM US servis par Yahoo, ticket d'arbitrage #408",
-      "reveil_prochain": "prochain réveil : R20 (change officiel H.10), mesure puis ticket d'arbitrage ; les lignes SEC dès l'adresse de #339",
+      "mis_a_jour": "2026-11-20 03:05 UTC",
+      "reveil_precedent": "2026-11-20 02:43 UTC (pilote local, Opus) — R20 : retard du change H.10 mesuré (7 jours contre 1 pour la BCE), ticket d'arbitrage #410",
+      "reveil_prochain": "prochain réveil : R34 (états comparables XBRLS), mesure puis ticket d'arbitrage ; les lignes SEC dès l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -141,7 +141,7 @@
     { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "LIVRÉ", "pr": "#300", "note": "get_earnings_dates demande 40 trimestres au lieu de 12 : EOG 25 -> 50 lignes (depuis 2014-11). earnings_history écarté. Payload MCP à vérifier après déploiement." },
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "BLOQUÉ", "pr": "—", "note": "Même cause que 13-1 : le texte du communiqué se lit sur www.sec.gov, qui refuse le poste sans contact. Débloquer 13-1 (measure_resultats_texte --fetch sur le poste), puis Phase 0 de R18 sur son gel." },
     { "ref": "R19", "type": "lot", "titre": "Recherche filtrée par formulaire, item et dates", "etat": "BLOQUÉ", "pr": "—", "note": "efts.sec.gov refuse le poste (403, 2026-11-16). La sonde de R13-1b (measure_dilution_atm --fetch) mesure déjà une requête EFTS bornée : la lancer sur le poste, puis Phase 0 de R19." },
-    { "ref": "R20", "type": "lot", "titre": "Change officiel H.10 en repli du spot yfinance", "etat": "BLOQUÉ", "pr": "—", "note": "Portefeuille › Portefeuille. Contredit une décision documentée : un ticket arbitrage quand la ligne arrive en tête, jamais de code avant la réponse." },
+    { "ref": "R20", "type": "lot", "titre": "Change officiel H.10 en repli du spot yfinance", "etat": "BLOQUÉ", "pr": "—", "note": "Arbitrage #410 ouvert le 2026-11-20, sans réponse. Mesuré à 02:45 UTC : spot Yahoo 1,0973 (MCP) ; BCE 1,0992 au 19/11 (1 jour) ; H.10 (FRED DEXUSEU) 1,1034 au 13/11 (7 jours, publié le lundi pour la semaine d'avant, trou le 11/11). Options : A rien ajouter (défaut, R20 écartée), B secours par la BCE déjà présente, C H.10 (troisième source, la moins fraîche). Jamais de code avant la réponse." },
     { "ref": "R21-0", "type": "lot", "titre": "Prochains résultats, BPA forward et état de séance — Phase 0", "etat": "LIVRÉ", "pr": "#301", "note": "La date du relevé de cotation est la dernière publication (8 titres sur 9) : refusée. epsForward = consensus +1y déjà servi (8/10) : hors lot. marketState 16/16, même .info : retenu. docs/phase0/cotation-watchlist.md" },
     { "ref": "R21-1", "type": "lot", "titre": "État de séance dans la watchlist — market_state dans watchlist_metrics", "etat": "LIVRÉ", "pr": "#302", "note": "market_state brut et market_state_at (ISO UTC) dans chaque ligne de watchlist_metrics, même relevé caché 60 s, aucun appel de plus ; absence nommée ; aucune traduction ouvert/fermé ; shape_version v2, +149 o par ligne. Payload MCP à vérifier après déploiement." },
     { "ref": "R21-2", "type": "lot", "titre": "État de séance dans la watchlist — l'affichage", "etat": "LIVRÉ", "pr": "front#91", "note": "Colonne État de séance de la Watchlist : valeur brute et heure UTC, sans traduction ni couleur. R21-1 vérifié au MCP (v2, 6 lignes sur 6). check:watchlist-session 36 vérifications." },

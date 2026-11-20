@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:05 UTC — pilote local (Opus) : R20, mesure puis ticket d'arbitrage `#410`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:43 UTC. `#409` (ticket R2) ouverte, CI en cours : cette branche en part. `#408` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, dernière livraison back mais aucune ligne `F…` prête ; levier 2 du relevé : R20.
+- **Mesuré** : spot Yahoo 1,0973 (MCP) ; BCE 1,0992 au 19/11 ; H.10 `DEXUSEU` 1,1034 au 13/11 — 7 jours de retard, publié le lundi pour la semaine d'avant. En secours, H.10 serait la moins fraîche des trois.
+- **Ouvert** : `#410` — A rien ajouter (défaut, feuille écartée), B secours par la BCE déjà présente, C H.10.
+- **Suite** : R34 (états comparables XBRLS), même méthode : mesure, puis ticket.
+
 ## 2026-11-20 03:00 UTC — pilote local (Opus) : R2, mesure puis ticket d'arbitrage `#408`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:36 UTC. Aucune PR ouverte (back ni front). `#339` : toujours pas d'adresse (pas de relance).

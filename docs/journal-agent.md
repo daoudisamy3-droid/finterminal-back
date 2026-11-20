@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 01:45 UTC — pilote local (Sonnet) : relevé de la file, plus rien à y ajouter
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:29 UTC. Aucune PR ouverte. `#339` : toujours sans adresse de contact (pas de relance).
+- **Constat** : plus aucune ligne `PRÊT`. J'ai comparé chaque feuille P1 à P3 de `docs/arborescence-sources.md` à la file : toutes ont une ligne R, livrée ou `BLOQUÉ`. Rien à ajouter sans inventer ; `file_vide` reste faux (l'onglet n'est pas vide).
+- **Écrit** : le relevé et les trois leviers dans `docs/chantiers.md` (§ « Reste à faire »), pour que le réveil suivant ne le refasse pas.
+- **Leviers** : l'adresse pour la SEC (`#339`) débloque le plus ; six feuilles « à arbitrer » sans ticket (R2, R20, R34, R47, R49, R50) ; l'artefact a peut-être de nouvelles feuilles que la copie commitée ignore.
+- **Suite** : ouvrir un ticket par feuille « à arbitrer » avec une mesure d'abord (R2 puis R20), ou reprendre dès qu'une ligne passe `PRÊT`.
+
 ## 2026-11-20 01:20 UTC — pilote local (Sonnet) : D22-1, les onze secteurs Yahoo lus un par un
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:04 UTC. `#404` (D22-0) fusionnée ; `#403` en doublon (son contenu est dans `#404`), fermée. `#339` sans nouvelle réponse (pas de relance).

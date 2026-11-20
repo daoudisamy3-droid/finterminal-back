@@ -172,6 +172,8 @@ plusieurs notes de feuilles ont déjà été mesurées fausses. Une ligne « en 
 faite » ne reprend que ce qui manque. Quand une ligne R est `LIVRÉ`, la feuille
 correspondante de l'artefact passe livrée à la publication suivante.
 
+**Relevé du 2026-11-20 : la copie commitée n'a plus aucune feuille à ajouter.** Toutes les feuilles P1 à P3 de `docs/arborescence-sources.md` (§ « À faire ») ont toutes une ligne R ci-dessous, livrée ou `BLOQUÉ` ; il n'y a plus de ligne `PRÊT` et rien à y ajouter sans inventer. Ce qui débloque, par ordre de gain : (1) une adresse de contact pour la SEC (`#339`, réponse de Daoudi « oui » le 2026-11-17, adresse non donnée) — R35, R36-2, R38-2, R39-2, R40, R42, R43, R45, R52, R12 à R14, R18, D14 en dépendent ; (2) les six feuilles « à arbitrer » (R2, R20, R34, R47, R49, R50), dont aucune n'a encore de ticket : un ticket par feuille, avec une mesure d'abord ; (3) une version à jour de l'onglet « Reste à faire » dans l'artefact, si Daoudi y a ajouté des feuilles depuis le 2026-11-16 (la copie commitée n'en voit pas).
+
 | N° | Lot | État | Ce qu'il reste |
 |---|---|---|---|
 | R1 | Passer yfinance en 1.x, ou corriger la compatibilité pandas 3 | **BLOQUÉ** — conditions non remplies | Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans `docs/yfinance-1x-arbitrage.md` sont remplies. |

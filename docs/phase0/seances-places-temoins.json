@@ -72,20 +72,30 @@
       "hours": {"source": "jpxh", "open": "09:00", "close": "15:30", "break": ["11:30", "12:30"]}
     },
     "XHKG": {
-      "source": "hkex",
-      "coverage": null,
-      "closed": null,
-      "special": null,
-      "hours": {"source": "hkex", "open": "09:30", "close": "16:00", "break": ["12:00", "13:00"]},
-      "unreadable": "La page des horaires porte les séances, pas la liste des jours fériés ; les deux adresses de calendrier essayées rendent 404."
+      "source": "hkexcal",
+      "coverage": ["2026-01-01", "2027-10-08"],
+      "closed": ["2026-01-01", "2026-02-17", "2026-02-18", "2026-02-19", "2026-04-03", "2026-04-06", "2026-04-07", "2026-05-01", "2026-05-25",
+                 "2026-06-19", "2026-07-01", "2026-10-01", "2026-10-19", "2026-12-25",
+                 "2027-01-01", "2027-02-08", "2027-02-09", "2027-03-26", "2027-03-29", "2027-04-05", "2027-05-13", "2027-06-09", "2027-07-01",
+                 "2027-09-16", "2027-10-01", "2027-10-08"],
+      "special": [{"date": "2026-02-16", "kind": "early_close", "time": "12:00"},
+                  {"date": "2026-12-24", "kind": "early_close", "time": "12:00"},
+                  {"date": "2026-12-31", "kind": "early_close", "time": "12:00"},
+                  {"date": "2027-02-05", "kind": "early_close", "time": "12:00"}],
+      "hours": {"source": "sehk-rules", "open": "09:30", "close": "16:00", "break": ["12:00", "13:00"],
+                "note": "Règle 501(1) : « Morning Session shall commence at 9:30 a.m. and end at 12:00 noon » ; « Afternoon Session shall commence at 1:00 p.m. and end at 4:00 p.m. » ; « no Afternoon Session on the eves of Christmas, New Year and Lunar New Year ». Règle 501A : l'« Extended Morning Session » (12:00-13:00 sur la page des horaires) ne vaut que pour les « Extended Trading Securities »."},
+      "complement": {"lu_le": "2026-11-20T10:22:00Z", "etape": "F11-0b-3", "source": "docs/sources/hkex-krx-2026-11-20.md",
+                     "note": "Jours fermés : entrées « Hong Kong Market is closed » (holidayIcon HongKongPublicHolidays) du bloc calendarDataSource de la page HKEX Calendar, jours de semaine seulement ; les entrées MainlandPublicHolidays (Stock Connect) ne ferment pas la place. Demi-journées : entrées « Half-Day Trading Day - Afternoon Session is Closed ». Données de la page du 2025-10-27 au 2027-10-08, d'où la fin de couverture."}
     },
     "XKRX": {
-      "source": "krx",
-      "coverage": null,
-      "closed": null,
-      "special": null,
+      "source": "krxjson",
+      "coverage": ["2026-01-01", "2026-12-31"],
+      "closed": ["2026-01-01", "2026-02-16", "2026-02-17", "2026-02-18", "2026-03-02", "2026-05-01", "2026-05-05", "2026-05-25", "2026-06-03",
+                 "2026-07-17", "2026-08-17", "2026-09-24", "2026-09-25", "2026-10-05", "2026-10-09", "2026-12-25", "2026-12-31"],
+      "special": [],
       "hours": null,
-      "unreadable": "La page « Market Closing(Holiday) » rend 200 mais charge son tableau en JavaScript : le HTML gelé ne porte aucune date."
+      "complement": {"lu_le": "2026-11-20T10:18:00Z", "etape": "F11-0b-3", "source": "docs/sources/hkex-krx-2026-11-20.md",
+                     "note": "Le tableau de la page « Market Closing(Holiday) » se lit par la requête que la page envoie elle-même (GLB99000001.jspx, bld glb0501110000_01, année 2026, la dernière que le formulaire propose). Le second tableau (glb0501110000_02, séances modifiées) rend une liste vide pour 2026 : `special` vide transcrit tel quel. Horaires non lus : la place tombe sur C1."}
     },
     "XASX": {
       "source": "asx",

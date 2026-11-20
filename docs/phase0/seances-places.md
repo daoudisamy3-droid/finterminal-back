@@ -255,3 +255,61 @@ rien à y changer.
 ouverte alors que la réponse la dit fermée : quinze secondes au plus, chaque
 jour, dites dans `opening_note`. L'enchère de clôture (16:10, tirage de 30
 secondes) reste hors périmètre (`scope`).
+
+## 8. F11-0b-3 — Hong Kong (XHKG) et Séoul (XKRX), lus le 2026-11-20
+
+Lu le 2026-11-20 entre 10:16 et 10:26 UTC depuis le poste de Daoudi (pilote
+local) ; les critères du §3 n'ont pas bougé. Pièces et empreintes :
+`docs/sources/hkex-krx-2026-11-20.md`.
+
+**C4 se lève pour les deux places, sans exécuter de JavaScript.** HKEX : la
+page « HKEX Calendar » porte ses 1 473 entrées dans le HTML même ; une
+fermeture de la place est une entrée « Hong Kong Market is closed ». KRX : le
+tableau « Market Closing(Holiday) » se remplit par une requête que la page
+envoie elle-même, rejouée telle quelle (2026 seulement, la dernière année que
+le formulaire propose).
+
+| place | fenêtre jugée | C1 | C2 | C3 | sert |
+|---|---|---|---|---|---|
+| XHKG | 2026-01-01 → **2027-10-08** (dernière entrée de la page) | **26 / 26**, zéro écart | **4 / 4, 12:00** (veilles du Nouvel An lunaire 2026 et 2027, de Noël et du Nouvel An 2026) | 09:30–16:00, **pause 12:00–13:00** (règle 501) | **oui** |
+| XKRX | 2026 seulement | **tombe : 17 / 15** — KRX ferme le **2026-06-03** (« Temporary Holiday ») et le **2026-07-17** (libellé vide), le calendrier les ouvre | 0 / 0 (le tableau des séances modifiées est vide) | non lu (la place tombe déjà) | non |
+
+**La pause de Hong Kong ne se lit pas sur la page des horaires seule.** Elle
+porte, entre la séance du matin et celle de l'après-midi, une « Extended
+Morning Session 12:00 noon - 1:00 p.m. » ; lue à la lettre, la place serait
+ouverte de 9:30 à 16:00 sans pause, et C3 tomberait contre la pause 12:00–13:00
+du calendrier. Le règlement de la bourse en vigueur (Rules of the Exchange,
+modifié le 2026-10-29, règle 501) fixe la séance du matin à 9:30–12:00 et
+celle de l'après-midi à 13:00–16:00, et la règle 501A réserve la séance de
+12:00 à 13:00 aux seules « Extended Trading Securities ». **Le témoin d'horaires
+de Hong Kong est donc le règlement, pas la page** ; c'est un écart au §2 (une
+seconde pièce du même opérateur, comme pour Toronto, Londres, Tokyo et Sydney),
+dit ici et non corrigé au §3. Le contrefactuel est épinglé par un test : sans
+pause au témoin, C3 tombe.
+
+**Séoul tombe, et ne se corrige pas à la main** (§3, décision fixée d'avance).
+`exchange_calendars` 4.13.3, publiée le 2026-11-14, annonce l'ajout des jours
+d'élection locale en Corée (#574), ce qui couvrirait le 3 juin ; le 17 juillet
+fait l'objet d'un ticket ouvert en amont (#611, « 2026 Constitution Day is
+missing from XKRX »). Ni l'un ni l'autre n'est mesuré ici. Monter la
+bibliothèque est une étape à part : elle touche les huit places servies, et un
+ticket amont « XASX: open at 09:59 » (#609, fermé le 2026-09-27) est à relire
+contre la règle R1 du §7 avant toute montée.
+
+Rejoué : `python -m scripts.measure_seances_places`, sortie 0, XHKG
+`sert=True`, XKRX `C1=False`.
+
+**Conséquences.** XHKG entre dans `/markets/sessions` (huit places), avec sa
+pause de midi servie comme état `break`, comme Tokyo ; elle sort de
+`not_served`. XKRX y reste, sa cause devient `holiday_list_differs` avec les
+deux jours. **La fiche d'ordre ne sert ni Hong Kong ni Séoul** : rien à y
+changer.
+
+**Ce que la mesure ne dit pas.** Les fermetures pour typhon ou pluie noire
+(règle 571 de HKEX) ne sont dans aucun calendrier : `unscheduled_closures` le
+dit déjà. Les quelques titres admis à la séance de 12:00 à 13:00 sont dits
+« en pause » par la réponse pendant cette heure. La bibliothèque émet, à la
+construction du calendrier de Hong Kong, un avertissement NumPy (unité
+`generic` dépréciée, tickets amont #623 et #629) : sans effet aujourd'hui, il
+deviendra une erreur dans une version future de NumPy. Hong Kong est jugée
+jusqu'au 2027-10-08 seulement : la page n'a pas d'entrée au-delà.

@@ -7,7 +7,9 @@ Toronto ouvert), clôture à 13:00 le lendemain, pause de midi de Tokyo
 11:30–12:30, 22 septembre 2026 férié à Tokyo, Londres 08:00–16:30 ; Francfort
 clôture à 14:00 le 30 décembre 2026 (annonce de Deutsche Börse, F11-0b-1) ;
 Sydney ouverte à la fin de sa fenêtre tirée au sort, 10:00:00, clôture à 14:10
-les 24 et 31 décembre, ANZAC Day 2027 ouvert (pages de l'ASX, F11-0b-2).
+les 24 et 31 décembre, ANZAC Day 2027 ouvert (pages de l'ASX, F11-0b-2) ;
+Hong Kong en pause de 12:00 à 13:00 (règle 501 de HKEX), sans après-midi le
+24 décembre, fermée les jours publiés par HKEX (F11-0b-3).
 """
 
 from __future__ import annotations
@@ -34,19 +36,24 @@ def _place(data: dict, mic: str) -> dict:
 # --- Les places servies et celles qui ne le sont pas -------------------------------
 
 
-def test_only_the_seven_places_verified_against_their_operator_are_served():
+def test_only_the_eight_places_verified_against_their_operator_are_served():
     data = _at("2026-11-18T10:00:00Z")
-    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS", "XASX"]
+    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS", "XASX", "XHKG"]
 
 
-def test_the_three_places_left_out_are_named_with_their_reason():
+def test_the_two_places_left_out_are_named_with_their_reason():
     left = {p["exchange"]: p["reason"] for p in _at("2026-11-18T10:00:00Z")["not_served"]}
     assert left == {
         "XPAR": "hours_not_published",
-        "XHKG": "holiday_list_unreadable",
-        "XKRX": "holiday_list_unreadable",
+        "XKRX": "holiday_list_differs",
     }
     assert all(p["reason_text"] for p in _at("2026-11-18T10:00:00Z")["not_served"])
+
+
+def test_seoul_is_left_out_on_the_two_days_krx_closes_and_the_calendar_opens():
+    # F11-0b-3 : KRX publie 17 jours fermés en 2026, la bibliothèque 15.
+    text = next(p for p in _at("2026-11-18T10:00:00Z")["not_served"] if p["exchange"] == "XKRX")["reason_text"]
+    assert "3 juin" in text and "17 juillet" in text
 
 
 def test_an_unscheduled_closure_is_said_to_be_outside_any_calendar():
@@ -188,6 +195,34 @@ def test_sydney_trades_on_anzac_day_2027_as_its_calendar_publishes():
     assert _place(_at("2027-03-29T01:00:00Z"), "XASX")["closed_reason"] == "holiday"
 
 
+def test_hong_kong_breaks_from_12_00_to_13_00_under_rule_501():
+    # Règlement de la bourse, règle 501(1) : matin 9:30–12:00, après-midi
+    # 13:00–16:00 ; la séance « Extended Morning » ne vaut que pour quelques
+    # titres (règle 501A), elle n'ouvre pas la place.
+    p = _place(_at("2026-11-18T04:30:00Z"), "XHKG")
+    assert p["status"] == "break"
+    assert p["next_change"] == {"to": "open", "at": {"utc": "2026-11-18T05:00:00+00:00", "local": "2026-11-18T13:00:00+08:00"}}
+    q = _place(_at("2026-11-18T03:59:00Z"), "XHKG")
+    assert q["status"] == "open" and q["next_change"]["to"] == "break"
+    assert q["session"]["open"]["local"] == "2026-11-18T09:30:00+08:00"
+    assert q["session"]["close"]["local"] == "2026-11-18T16:00:00+08:00"
+
+
+def test_hong_kong_has_no_afternoon_on_christmas_eve_2026():
+    # HKEX : « Half-Day Trading Day - Afternoon Session is Closed on Christmas's Eve ».
+    p = _place(_at("2026-12-24T03:59:00Z"), "XHKG")
+    assert p["status"] == "open" and p["session"]["early_close"] is True
+    assert p["next_change"] == {"to": "closed", "at": {"utc": "2026-12-24T04:00:00+00:00", "local": "2026-12-24T12:00:00+08:00"}}
+    assert p["session"]["break_start"] is None
+
+
+def test_hong_kong_closes_on_the_days_hkex_publishes():
+    # « The day following Easter Monday » (2026-04-07) et « The day following
+    # Chung Yeung Festival » (2026-10-19) : « Hong Kong Market is closed ».
+    assert _place(_at("2026-04-07T03:00:00Z"), "XHKG")["closed_reason"] == "holiday"
+    assert _place(_at("2026-10-19T03:00:00Z"), "XHKG")["closed_reason"] == "holiday"
+
+
 def test_an_ordinary_session_is_neither_early_nor_late():
     s = _place(_at("2026-11-18T15:00:00Z"), "XNYS")["session"]
     assert s["early_close"] is False and s["late_open"] is False
@@ -226,7 +261,7 @@ def test_the_route_serves_a_computed_envelope_at_a_given_instant():
 
 def test_the_route_defaults_to_now():
     body = _client().get("/api/v1/markets/sessions").json()
-    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 7
+    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 8
 
 
 def test_the_route_refuses_an_instant_without_a_timezone():

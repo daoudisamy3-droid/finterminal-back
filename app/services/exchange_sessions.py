@@ -7,21 +7,25 @@ est local (`exchange_calendars`), sans réseau, sans table, donc ni cron ni
 CE QUE LA MESURE A TRANCHÉ (`docs/phase0/seances-places.md` §5)
 ---------------------------------------------------------------
 
-**1. Sept places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
+**1. Huit places, et aucune autre.** XNYS, XNAS, XTSE, XLON et XTKS : 119
 fermetures publiées par leurs opérateurs, 119 au calendrier, séances courtes et
 horaires identiques à la minute. XETR s'y ajoute en F11-0b-1 (§6) : l'annonce
 « Final trading session on 30 December 2026 » fixe l'appel de clôture à 14:00,
 l'heure du calendrier. XASX en F11-0b-2 (§7) : l'ASX passe en séance continue
 entre 09:59:45 et 10:00:00 (tirage au sort), et la règle écrite avant la
 relecture sert la FIN de la fenêtre, 10:00:00, l'heure du calendrier ; la
-fenêtre est dite dans `opening_note`. Les trois autres candidates sont servies
-dans `not_served` avec la cause, jamais avec un état : Paris (horaires derrière
-la connexion client Euronext), Hong Kong et Séoul (liste des jours fériés
-illisible).
+fenêtre est dite dans `opening_note`. XHKG en F11-0b-3 (§8) : 26 fermetures
+publiées par HKEX, 26 au calendrier, quatre demi-journées à 12:00, pause
+12:00–13:00 de la règle 501 (la séance « Extended Morning » de 12:00 à 13:00
+ne vaut que pour quelques titres, règle 501A). Les deux autres candidates sont
+servies dans `not_served` avec la cause, jamais avec un état : Paris (horaires
+derrière la connexion client Euronext) et Séoul (deux jours fermés par KRX que
+le calendrier ouvre).
 
 **2. La pause de midi est un état nommé** (`break`), pas « fermé » : Tokyo
-11:30–12:30. `next_open` de la bibliothèque saute la reprise de 12:30 et rend
-l'ouverture du lendemain ; la reprise se lit donc sur `session_break_end`.
+11:30–12:30, Hong Kong 12:00–13:00. `next_open` de la bibliothèque saute la
+reprise et rend l'ouverture du lendemain ; la reprise se lit donc sur
+`session_break_end`.
 
 **3. Hors des bornes du calendrier, `null` nommé.** Le calendrier s'arrête un an
 après son chargement ; au-delà, « fermé » serait une affirmation sur un jour
@@ -48,6 +52,7 @@ SERVED: dict[str, str] = {
     "XETR": "Francfort (Xetra)",
     "XTKS": "Tokyo",
     "XASX": "Sydney",
+    "XHKG": "Hong Kong",
 }
 
 # Phase 0 §7, règle R4 : une ouverture publiée comme fenêtre tirée au sort est
@@ -62,10 +67,9 @@ OPENING_NOTES: dict[str, str] = {
 NOT_SERVED: tuple[tuple[str, str, str, str], ...] = (
     ("XPAR", "Paris (Euronext)", "hours_not_published",
      "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."),
-    ("XHKG", "Hong Kong", "holiday_list_unreadable",
-     "Liste des jours fériés de HKEX illisible à la lecture : calendrier non recoupé."),
-    ("XKRX", "Séoul", "holiday_list_unreadable",
-     "Liste des jours fériés de KRX chargée en JavaScript, illisible à la lecture : calendrier non recoupé."),
+    ("XKRX", "Séoul", "holiday_list_differs",
+     "KRX ferme 17 jours en 2026, le calendrier 15 : il ouvre le 3 juin (élections locales) "
+     "et le 17 juillet (sans libellé sur la page), fermés par l'opérateur."),
 )
 
 UNSCHEDULED_CLOSURES = (

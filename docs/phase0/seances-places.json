@@ -344,32 +344,105 @@
     "XHKG": {
       "mic": "XHKG",
       "timezone": "Asia/Hong_Kong",
-      "C1": null,
-      "C2": null,
-      "C3": null,
-      "C4": false,
-      "raison": "La page des horaires porte les séances, pas la liste des jours fériés ; les deux adresses de calendrier essayées rendent 404.",
-      "sert": false,
-      "hours_witness": {
-        "source": "hkex",
-        "open": "09:30",
-        "close": "16:00",
-        "break": [
-          "12:00",
-          "13:00"
-        ]
-      }
+      "fenetre": [
+        "2026-01-01",
+        "2027-10-08"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 26,
+        "fermes_calendrier": 26,
+        "fermes_seulement_operateur": [],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": true,
+      "C2_detail": {
+        "speciales_operateur": 4,
+        "speciales_calendrier": 4,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {
+          "2026-02-16": {
+            "kind": "early_close",
+            "time": "12:00"
+          },
+          "2026-12-24": {
+            "kind": "early_close",
+            "time": "12:00"
+          },
+          "2026-12-31": {
+            "kind": "early_close",
+            "time": "12:00"
+          },
+          "2027-02-05": {
+            "kind": "early_close",
+            "time": "12:00"
+          }
+        }
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": {
+          "source": "sehk-rules",
+          "open": "09:30",
+          "close": "16:00",
+          "break": [
+            "12:00",
+            "13:00"
+          ],
+          "note": "Règle 501(1) : « Morning Session shall commence at 9:30 a.m. and end at 12:00 noon » ; « Afternoon Session shall commence at 1:00 p.m. and end at 4:00 p.m. » ; « no Afternoon Session on the eves of Christmas, New Year and Lunar New Year ». Règle 501A : l'« Extended Morning Session » (12:00-13:00 sur la page des horaires) ne vaut que pour les « Extended Trading Securities »."
+        },
+        "calendrier": {
+          "open": "09:30",
+          "close": "16:00",
+          "break": [
+            "12:00",
+            "13:00"
+          ]
+        },
+        "ouverture_jugee": "09:30"
+      },
+      "C3": true,
+      "C4": true,
+      "sert": true
     },
     "XKRX": {
       "mic": "XKRX",
       "timezone": "Asia/Seoul",
-      "C1": null,
-      "C2": null,
+      "fenetre": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "C1_detail": {
+        "fermes_operateur": 17,
+        "fermes_calendrier": 15,
+        "fermes_seulement_operateur": [
+          "2026-06-03",
+          "2026-07-17"
+        ],
+        "fermes_seulement_calendrier": []
+      },
+      "C1": false,
+      "C2_detail": {
+        "speciales_operateur": 0,
+        "speciales_calendrier": 0,
+        "ecarts": [],
+        "heures_non_publiees": [],
+        "calendrier": {}
+      },
+      "C2": true,
+      "C3_detail": {
+        "seance_reference": "2026-11-17",
+        "operateur": null,
+        "calendrier": {
+          "open": "09:00",
+          "close": "15:30",
+          "break": null
+        }
+      },
       "C3": null,
-      "C4": false,
-      "raison": "La page « Market Closing(Holiday) » rend 200 mais charge son tableau en JavaScript : le HTML gelé ne porte aucune date.",
-      "sert": false,
-      "hours_witness": null
+      "C4": true,
+      "sert": false
     },
     "XASX": {
       "mic": "XASX",
@@ -441,6 +514,7 @@
     ],
     "Asie-Pacifique": [
       "XTKS",
+      "XHKG",
       "XASX"
     ]
   },

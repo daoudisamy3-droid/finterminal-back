@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 02:25 UTC — pilote local (Sonnet) : D22 vérifiée en production
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:20 UTC. Aucune PR ouverte (back ni front). `#339` : toujours pas d'adresse (pas de relance).
+- **Constat** : aucune ligne `PRÊT`, et le relevé de 01:45 reste vrai : rien à ajouter à la file sans inventer. `file_vide` reste faux.
+- **Vérifié** : `markets_sector_performance` au MCP après le déploiement de `#405` : 11 secteurs sur 11, `unreachable_sectors` vide, onze poids Yahoo servis. Écrit dans la ligne D22.
+- **Pas pris** : les six feuilles « à arbitrer » (R2, R20, R34, R47, R49, R50) demandent une mesure puis un ticket chacune, étape de conception : à lancer en Opus ou quand Daoudi l'aura voulu.
+- **Suite** : l'adresse de contact SEC (`#339`) débloque le plus.
+
 ## 2026-11-20 01:45 UTC — pilote local (Sonnet) : relevé de la file, plus rien à y ajouter
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:29 UTC. Aucune PR ouverte. `#339` : toujours sans adresse de contact (pas de relance).

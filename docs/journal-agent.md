@@ -1,5 +1,21 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 08:45 UTC — pilote local (Opus) : R50-1, le module de la fourchette des versements (`#426`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:10 UTC. `#425` (R50-0) ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = R50-0 (back) → une `F…` `PRÊT` ? aucune (F17, F18, F19, F5 bloquées) → R50-1.
+- **Fait** : `app/services/dca_projection.py` — rejeu des blocs de 21 séances recentrés sur le taux saisi (servi), témoin normal, sensibilité aux σ glissantes min et max datées, chiffre de `goal_simulator`. **Retrouve la Phase 0 au centime** aux trois taux et sur S3 (19 tests sur `projection-versements.json`).
+- **Mesuré** : durée bornée à 120 mois — 36 mois 0,41 s, 120 mois 1,08 s, 360 mois 4,0 s, 1 200 mois 19,0 s (100 000 tirages). Tirer par paquets ne change aucun chiffre (même ordre du générateur, vérifié).
+- **Suite** : alternance → une `F…` si l'une est `PRÊT`, sinon R50-2 (route et outil, compteurs MCP épinglés).
+
+## 2026-11-20 08:20 UTC — pilote local (Opus) : R50-0, la fourchette des versements mesurée avant de coder (`#425`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:02 UTC. Aucune PR ouverte (back ni front). `#339` sans adresse (pas de relance) ; `#418` déjà fermé (option B).
+- **Choix** : dernière livraison = F16 (front) → ligne back : R50, seule `PRÊT`. Découpée en R50-0 (mesure), R50-1 (module), R50-2 (route et outil).
+- **Protocole poussé avant le calcul** (`77cfed8`) : C0 σ à ±1 pt de la servie ; C1 normale et rejeu équivalents si p10/p50/p90 à ±5 % et « sous le versé » à ±3 pts ; C2 σ glissante (126 séances) à ±20 %.
+- **Mesuré** (clôtures MCP figées, 474 séances) : C0 passe (29,89 % contre 29,58 %). **C1 tombe → rejeu retenu**, normale en témoin (p10 +6,0 à +6,6 %, −4,3 pts à 20 %) ; l'écart vient de la largeur mensuelle (7,59 % contre 8,63 %), réserve : 22 mois indépendants. **C2 tombe** (23,21 % à 33,87 %) → sensibilité servie.
+- **Suite** : alternance → une ligne `F…` si l'une est `PRÊT` (aucune aujourd'hui : F17, F18, F19, F5 bloquées), sinon R50-1.
+
 ## 2026-11-20 07:55 UTC — pilote local (Opus) : F16 inscrite `LIVRÉ` (`front#117`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:47 UTC. Aucune PR back ouverte. `#339` toujours sans adresse (pas de relance).

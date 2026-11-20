@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 15:55 UTC — pilote local (Sonnet) : R65-0, Phase 0 des 20-F, clos sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:34. PR `#437` (ajout de R65-0) en CI. `#339` et `#435` sans réponse.
+- **Mesuré** (MCP `ticker_fundamentals_long`, critères C1 à C4 écrits d'abord) : RIO 12 exercices, 212 `20-F` + 90 `20-F/A`, 30 concepts sur 37 ; NVO 8 exercices, 34 sur 37 ; taux euro servi pour les deux. Tout tient.
+- **Limite dite** : deux émetteurs sur six, les réponses pèsent ~50 Ko. SAP, ASML, AZN, SNY restent à lire.
+- **Vu en passant** : `ppe_net` de NVO s'arrête en 2023, le ratio d'ADR n'est servi nulle part.
+- **Fait** : `scripts/measure_rapports_20f_devise.py`, gel, protocole, 3 tests ; R65-0 `LIVRÉ` sans code. PR empilée sur `#437`.
+- **Suite** : file de nouveau sans `PRÊT` ; la compléter, ou attendre `#339`.
+
 ## 2026-11-20 15:50 UTC — pilote local (Sonnet) : la file complétée, R65-0
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:29. Aucune PR ouverte. `#339` toujours sans adresse, `#435` sans réponse (pas de relance).

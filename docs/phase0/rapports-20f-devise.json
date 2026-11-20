@@ -1,0 +1,38 @@
+{
+  "issuers": {
+    "RIO": {
+      "C1_forms_20f_only": true,
+      "C2_eur_rate_served": true,
+      "C3_depth": true,
+      "C4_concepts": true,
+      "years": 12,
+      "missing_concepts": [
+        "gross_profit",
+        "interest_expense",
+        "share_based_compensation",
+        "long_term_debt_current",
+        "share_issuance_proceeds",
+        "sga",
+        "shares_outstanding_end"
+      ],
+      "series_gaps": {}
+    },
+    "NVO": {
+      "C1_forms_20f_only": true,
+      "C2_eur_rate_served": true,
+      "C3_depth": true,
+      "C4_concepts": true,
+      "years": 8,
+      "missing_concepts": [
+        "debt_current",
+        "share_issuance_proceeds",
+        "sga"
+      ],
+      "series_gaps": {
+        "ppe_net": "derniere annee 2023 (2024 et 2025 absents)",
+        "goodwill": "seulement 2024 et 2025"
+      }
+    }
+  },
+  "verdict": "deja_livre_clore_sans_code"
+}

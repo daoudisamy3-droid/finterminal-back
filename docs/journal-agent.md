@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:10 UTC — pilote local (Opus) : R34, mesure puis ticket d'arbitrage `#412`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:48 UTC. `#409` et `#411` (tickets R2, R20) ouvertes, CI en cours : cette branche part de `#411`. `#408`, `#410` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R34.
+- **Mesuré au MCP** (`ticker_fundamentals_long`) : AAPL 2007-2026, 35 concepts sur 37, chiffre d'affaires continu sous trois tags, dont le changement de 2019 qui coupe la standardisation edgartools ; EOG 2007-2025, 28 sur 37.
+- **Ouvert** : `#412` — A garder les 37 séries (défaut), B états complets en bloc séparé (attend `#339`), C XBRLS à la place (écartée).
+- **Suite** : R47 (sections du 10-K), même méthode : mesure, puis ticket.
+
 ## 2026-11-20 03:05 UTC — pilote local (Opus) : R20, mesure puis ticket d'arbitrage `#410`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:43 UTC. `#409` (ticket R2) ouverte, CI en cours : cette branche en part. `#408` et `#339` sans réponse (pas de relance).

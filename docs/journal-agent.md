@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:15 UTC — pilote local (Opus) : R47, mesure puis ticket d'arbitrage `#414`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:54 UTC. `#411` (ticket R20) verte, `#413` (ticket R34) CI en cours : cette branche part de `#413`. `#408`, `#410`, `#412` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R47.
+- **Relu** : `docs/phase0/phase0_10k_text.md` (volet B) — découpage 19/19, intitulés de risques 7/19 (37 %), volume N contre N−1 10/10 ; Item 1A jusqu'à 298 634 caractères (PLTR).
+- **Mesuré au MCP** (`ticker_filings_search('EOG', 'risk factors')`) : les 10-K d'EOG 2021-2025 sont servis avec leur document ; le lien existe, le texte demande `www.sec.gov` (`#339`).
+- **Ouvert** : `#414` — A rien ajouter (défaut), B forme réduite volume + lien (attend `#339`), C texte ou intitulés complets (écartée).
+- **Suite** : R49 (Fama-French 5 facteurs + momentum), même méthode : mesure, puis ticket.
+
 ## 2026-11-20 03:10 UTC — pilote local (Opus) : R34, mesure puis ticket d'arbitrage `#412`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:48 UTC. `#409` et `#411` (tickets R2, R20) ouvertes, CI en cours : cette branche part de `#411`. `#408`, `#410` et `#339` sans réponse (pas de relance).

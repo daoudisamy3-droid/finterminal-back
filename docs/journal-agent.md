@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 07:55 UTC — pilote local (Opus) : F16 inscrite `LIVRÉ` (`front#117`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:47 UTC. Aucune PR back ouverte. `#339` toujours sans adresse (pas de relance).
+- **Choix** : dernière livraison = ligne back (R20, close par arbitrage dans `#423`) → première `F…` `PRÊT` : F16. Elle était déjà faite : `front#117` fusionnée à 07:41 UTC, six minutes avant ce réveil.
+- **Écrit** : F16 `LIVRÉ` dans la file et l'état, avec les mesures de la PR front (entrée 2 156,74 → 204,47 Ko, 586,73 → 66,34 Ko compressé, 89 fichiers, `check:lazy-routes` 65 vérifications).
+- **Suite** : R50-0 (normale contre rejeu des séances, stabilité de σ), en Opus.
+
 ## 2026-11-20 07:55 UTC — pilote local (Opus) : R49-0, les expositions Fama-French mesurées avant de coder
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:23 UTC. `#422` (réponses aux arbitrages) CI en cours : cette branche en part. `front#117` (F16) verte, laissée au pilote. `#339` sans adresse (pas de relance).

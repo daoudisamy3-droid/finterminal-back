@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:30 UTC — pilote local (Opus) : R50, mesure puis ticket d'arbitrage `#418`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:18 UTC. `#417` (ticket R49) CI en cours : cette branche en part. `#408` à `#416` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R50, la dernière des six feuilles « à arbitrer ».
+- **Mesuré au MCP** : `portfolio_dca` — 9 mois révolus, 685 € versés (76 €/mois, cible 150 € atteinte 2 mois sur 9) ; `portfolio_risk` bloc euro — σ 29,58 % sur 474 séances, valeur ≈ 319 €.
+- **Mesuré hors ligne** (100 000 tirages log-normaux, 36 mois, graine 20261120) : tendance historique à ±42 pts/an (IC 95 %), médiane de 3 825 € à 12 355 € — inutilisable. À 7 % saisi : `goal_simulator` 6 361 €, p10 4 155 €, p90 9 019 €, **43 % sous les 5 719 € versés**.
+- **Ouvert** : `#418` — A rien ajouter (défaut), B fourchette autour du simulateur à taux saisi (débloquerait F18), C tendance historique (écartée).
+- **Suite** : les six tickets sont posés ; plus rien à prendre sans réponse de Daoudi ou sans l'adresse SEC de `#339`.
+
 ## 2026-11-20 03:17 UTC — pilote local (Opus) : R49, mesure puis ticket d'arbitrage `#416`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:11 UTC. Aucune PR ouverte (back ni front). `#408`, `#410`, `#412`, `#414` et `#339` sans réponse (pas de relance).

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 15:50 UTC — pilote local (Sonnet) : la file complétée, R65-0
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:29. Aucune PR ouverte. `#339` toujours sans adresse, `#435` sans réponse (pas de relance).
+- **Constat** : aucune ligne `PRÊT`. Toutes les lignes ouvertes attendent soit l'adresse SEC de `#339` (R2, R34, R47, R30-1, R35 et suivantes), soit Daoudi (`#435`, F5, F19), soit une lecture sur le poste.
+- **« Reste à faire » relu** feuille par feuille contre la file : une seule sans ligne, « Rapports 20-F / 6-K et conversion de devise ». Les 20-F sont déjà lus, la conversion est livrée (R8, D13), le 6-K est R45.
+- **Fait** : R65-0 `PRÊT` (Phase 0 par le MCP seulement, critères écrits avant la mesure, clôture sans code si rien à ajouter). Aucun code.
+- **Suite** : R65-0 au réveil suivant. Ensuite, la file se vide de nouveau tant que `#339` n'a pas de réponse.
+
 ## 2026-11-20 14:30 UTC — pilote local (Sonnet) : F11-0b-4, Paris bloquée, ticket `#435`
 
 - **Entrée** : pas de `PAUSE` ; verrou périmé (10:43 UTC, 3 h 28), repris à 14:11. Aucune PR ouverte. `#339` toujours sans adresse (pas de relance).

@@ -1,5 +1,30 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:15 UTC — pilote local (Opus) : R47, mesure puis ticket d'arbitrage `#414`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:54 UTC. `#411` (ticket R20) verte, `#413` (ticket R34) CI en cours : cette branche part de `#413`. `#408`, `#410`, `#412` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R47.
+- **Relu** : `docs/phase0/phase0_10k_text.md` (volet B) — découpage 19/19, intitulés de risques 7/19 (37 %), volume N contre N−1 10/10 ; Item 1A jusqu'à 298 634 caractères (PLTR).
+- **Mesuré au MCP** (`ticker_filings_search('EOG', 'risk factors')`) : les 10-K d'EOG 2021-2025 sont servis avec leur document ; le lien existe, le texte demande `www.sec.gov` (`#339`).
+- **Ouvert** : `#414` — A rien ajouter (défaut), B forme réduite volume + lien (attend `#339`), C texte ou intitulés complets (écartée).
+- **Suite** : R49 (Fama-French 5 facteurs + momentum), même méthode : mesure, puis ticket.
+
+## 2026-11-20 03:10 UTC — pilote local (Opus) : R34, mesure puis ticket d'arbitrage `#412`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:48 UTC. `#409` et `#411` (tickets R2, R20) ouvertes, CI en cours : cette branche part de `#411`. `#408`, `#410` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R34.
+- **Mesuré au MCP** (`ticker_fundamentals_long`) : AAPL 2007-2026, 35 concepts sur 37, chiffre d'affaires continu sous trois tags, dont le changement de 2019 qui coupe la standardisation edgartools ; EOG 2007-2025, 28 sur 37.
+- **Ouvert** : `#412` — A garder les 37 séries (défaut), B états complets en bloc séparé (attend `#339`), C XBRLS à la place (écartée).
+- **Suite** : R47 (sections du 10-K), même méthode : mesure, puis ticket.
+
+## 2026-11-20 03:05 UTC — pilote local (Opus) : R20, mesure puis ticket d'arbitrage `#410`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:43 UTC. `#409` (ticket R2) ouverte, CI en cours : cette branche en part. `#408` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, dernière livraison back mais aucune ligne `F…` prête ; levier 2 du relevé : R20.
+- **Mesuré** : spot Yahoo 1,0973 (MCP) ; BCE 1,0992 au 19/11 ; H.10 `DEXUSEU` 1,1034 au 13/11 — 7 jours de retard, publié le lundi pour la semaine d'avant. En secours, H.10 serait la moins fraîche des trois.
+- **Ouvert** : `#410` — A rien ajouter (défaut, feuille écartée), B secours par la BCE déjà présente, C H.10.
+- **Suite** : R34 (états comparables XBRLS), même méthode : mesure, puis ticket.
+
 ## 2026-11-20 03:00 UTC — pilote local (Opus) : R2, mesure puis ticket d'arbitrage `#408`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:36 UTC. Aucune PR ouverte (back ni front). `#339` : toujours pas d'adresse (pas de relance).

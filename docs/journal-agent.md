@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 09:30 UTC — pilote local (Sonnet) : F18 inscrite `LIVRÉ` (`front#118`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:22 UTC. `front#118` fusionnée à 09:15 UTC ; `#428` (découpage de F11-0b) ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance).
+- **Écrit** : F18 `LIVRÉ` dans la file et l'état (projection seulement ; frontière efficiente hors lot, sans décision).
+- **Suite** : F11-0b-1 (Francfort), au pilote local, de préférence en Opus.
+
 ## 2026-11-20 09:25 UTC — pilote local (Opus) : la file complétée, F11-0b découpée et rendue au poste
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:10 UTC. Aucune PR back ouverte ; `front#118` (F18) ouverte par le réveil précédent, CI verte à 09:11 UTC, à fusionner par le pilote. `#339` sans adresse (pas de relance).

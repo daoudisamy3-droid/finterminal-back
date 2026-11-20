@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 10:00 UTC — pilote local (Opus) : F11-0b-1, Francfort recoupée (`#430`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:25 UTC. `#428` verte, `#429` en CI : cette branche part de `#429` (empilée, à fusionner après). `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = F18 (front) → ligne back : F11-0b-1, première `PRÊT`.
+- **Lu** (depuis le poste) : circulaires 049 et 050/2026 sans heure, renvoyant à l'annonce « Final trading session on 30 December 2026 » (PDF déposé, SHA-256) : « from 2.00 p.m. Closing auction call » (CET) = 14:00 du calendrier.
+- **Fait** : XETR C2 1/1 → `sert=True` ; `/markets/sessions` sert six places. Fiche d'ordre : rien à corriger. 3 tests neufs + 1 sur la Phase 0.
+- **Réserve** : 30/12/2027 (14:00 par règle de la bibliothèque) non recoupé, circulaire attendue fin octobre 2027.
+- **Suite** : une `F…` si l'une est `PRÊT` (aucune ce matin), sinon F11-0b-2 (Sydney, règle d'ouverture aléatoire).
+
 ## 2026-11-20 09:30 UTC — pilote local (Sonnet) : F18 inscrite `LIVRÉ` (`front#118`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:22 UTC. `front#118` fusionnée à 09:15 UTC ; `#428` (découpage de F11-0b) ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance).

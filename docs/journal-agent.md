@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 07:55 UTC — pilote local (Opus) : R49-0, les expositions Fama-French mesurées avant de coder
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:23 UTC. `#422` (réponses aux arbitrages) CI en cours : cette branche en part. `front#117` (F16) verte, laissée au pilote. `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = F0 (front) → ligne back : R49, première `PRÊT`.
+- **Protocole écrit avant lecture** (`docs/phase0/fama-french-expositions.md`) : fenêtres W126, W252, TOUT ; C1 demi-IC moyen ≤ 0,30, C2 ≤ 10 % d'écarts mensuels hors IC, C3 aucune bascule de signe ; la plus courte qui passe dans les DEUX familles.
+- **Mesuré** (439 séances, facteurs French au 2026-09-30, 51 jours de retard) : US/TOUT passe (0,234) ; Développés échoue partout (TOUT 0,353, W252 0,495). **Rien n'est servi**, R49 `BLOQUÉ` ; projection ~608 séances, vers l'été 2027.
+- **Corrigé en route** : un rendement qui enjambe un jour férié d'une seule place recevait le facteur d'un seul jour (8 cas US, 22 Développés, la mesure du ticket `#416` l'avait aussi) ; facteur désormais cumulé sur la même période, rien ne change de sens.
+- **Suite** : R50-0 (normale contre rejeu des séances, stabilité de σ).
+
 ## 2026-11-20 07:35 UTC — pilote local (Sonnet) : les réponses de Daoudi appliquées (`#408` à `#418`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:20 UTC. Aucune PR back ouverte ; `front#117` (F16) ouverte à 07:18 UTC, fusion laissée au pilote.

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 14:30 UTC — pilote local (Sonnet) : F11-0b-4, Paris bloquée, ticket `#435`
+
+- **Entrée** : pas de `PAUSE` ; verrou périmé (10:43 UTC, 3 h 28), repris à 14:11. Aucune PR ouverte. `#339` toujours sans adresse (pas de relance).
+- **Choix** : dernière livraison = F11-0b-5 (back), aucune ligne front `PRÊT` → F11-0b-4, seule `PRÊT`.
+- **Lu** : la page publique Euronext (200) dit que les heures de fin d'année seront « announced in an end of year appendix » : non publiée. Seul 14:05 CET date de 2021.
+- **Fait** : un ticket `arbitrage` `#435` (A attendre, B servir avec mention, C abandonner ; défaut A), ligne passée `BLOQUÉ`. Aucun code.
+- **Suite** : file sans ligne `PRÊT` → compléter depuis « Reste à faire » (`docs/arborescence-sources.md`) dans une PR à part.
+
 ## 2026-11-20 11:00 UTC — pilote local (Sonnet) : F11-0b-5, calendrier des places monté en 4.13.3 (`#434`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:43 UTC. `#432` (doublon de `#433`, qui l'a embarquée en squash, XASX déjà dans `main`) fermée avec commentaire. `#339` sans adresse (pas de relance).

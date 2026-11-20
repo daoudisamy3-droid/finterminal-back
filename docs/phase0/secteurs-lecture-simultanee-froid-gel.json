@@ -1,0 +1,900 @@
+{
+ "read_at": "2026-11-20T00:51:34+00:00",
+ "yfinance": "0.2.66",
+ "sector_keys": [
+  "basic-materials",
+  "communication-services",
+  "consumer-cyclical",
+  "consumer-defensive",
+  "energy",
+  "financial-services",
+  "healthcare",
+  "industrials",
+  "real-estate",
+  "technology",
+  "utilities"
+ ],
+ "cold": true,
+ "rounds": [
+  {
+   "cycle": 0,
+   "mode": "simultane",
+   "started_at": "2026-11-20T00:47:46+00:00",
+   "series_served": 11,
+   "series_s": 1.99,
+   "sectors_s": 0.55,
+   "log_401": 10,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "none"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "none"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "none"
+    },
+    "healthcare": {
+     "outcome": "none"
+    },
+    "industrials": {
+     "outcome": "none"
+    },
+    "real-estate": {
+     "outcome": "none"
+    },
+    "technology": {
+     "outcome": "none"
+    },
+    "utilities": {
+     "outcome": "none"
+    }
+   }
+  },
+  {
+   "cycle": 0,
+   "mode": "borne3",
+   "started_at": "2026-11-20T00:47:56+00:00",
+   "series_served": 11,
+   "series_s": 1.5,
+   "sectors_s": 1.16,
+   "log_401": 1,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "none"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 0,
+   "mode": "borne2",
+   "started_at": "2026-11-20T00:48:06+00:00",
+   "series_served": 11,
+   "series_s": 2.22,
+   "sectors_s": 1.5,
+   "log_401": 1,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "none"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 0,
+   "mode": "sequentiel",
+   "started_at": "2026-11-20T00:48:18+00:00",
+   "series_served": 11,
+   "series_s": 2.27,
+   "sectors_s": 2.36,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "mode": "borne3",
+   "started_at": "2026-11-20T00:48:31+00:00",
+   "series_served": 11,
+   "series_s": 1.59,
+   "sectors_s": 1.1,
+   "log_401": 2,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "none"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "mode": "borne2",
+   "started_at": "2026-11-20T00:48:42+00:00",
+   "series_served": 11,
+   "series_s": 1.95,
+   "sectors_s": 1.53,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "mode": "sequentiel",
+   "started_at": "2026-11-20T00:48:53+00:00",
+   "series_served": 11,
+   "series_s": 1.45,
+   "sectors_s": 2.32,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 1,
+   "mode": "simultane",
+   "started_at": "2026-11-20T00:49:05+00:00",
+   "series_served": 11,
+   "series_s": 2.03,
+   "sectors_s": 0.56,
+   "log_401": 5,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "none"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "none"
+    },
+    "utilities": {
+     "outcome": "none"
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "mode": "borne2",
+   "started_at": "2026-11-20T00:49:17+00:00",
+   "series_served": 11,
+   "series_s": 2.07,
+   "sectors_s": 1.62,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "mode": "sequentiel",
+   "started_at": "2026-11-20T00:49:29+00:00",
+   "series_served": 11,
+   "series_s": 1.93,
+   "sectors_s": 2.34,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "mode": "simultane",
+   "started_at": "2026-11-20T00:49:43+00:00",
+   "series_served": 11,
+   "series_s": 2.65,
+   "sectors_s": 0.84,
+   "log_401": 2,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 2,
+   "mode": "borne3",
+   "started_at": "2026-11-20T00:49:56+00:00",
+   "series_served": 11,
+   "series_s": 2.57,
+   "sectors_s": 2.15,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "mode": "sequentiel",
+   "started_at": "2026-11-20T00:50:11+00:00",
+   "series_served": 11,
+   "series_s": 2.01,
+   "sectors_s": 2.67,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "mode": "simultane",
+   "started_at": "2026-11-20T00:50:23+00:00",
+   "series_served": 11,
+   "series_s": 1.62,
+   "sectors_s": 0.59,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "mode": "borne3",
+   "started_at": "2026-11-20T00:50:32+00:00",
+   "series_served": 11,
+   "series_s": 1.69,
+   "sectors_s": 1.03,
+   "log_401": 2,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 3,
+   "mode": "borne2",
+   "started_at": "2026-11-20T00:50:42+00:00",
+   "series_served": 11,
+   "series_s": 2.19,
+   "sectors_s": 1.42,
+   "log_401": 1,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "mode": "simultane",
+   "started_at": "2026-11-20T00:50:54+00:00",
+   "series_served": 11,
+   "series_s": 2.17,
+   "sectors_s": 0.64,
+   "log_401": 5,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "none"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "none"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "none"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "mode": "borne3",
+   "started_at": "2026-11-20T00:51:05+00:00",
+   "series_served": 11,
+   "series_s": 2.09,
+   "sectors_s": 1.25,
+   "log_401": 2,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "none"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "mode": "borne2",
+   "started_at": "2026-11-20T00:51:16+00:00",
+   "series_served": 11,
+   "series_s": 1.81,
+   "sectors_s": 1.37,
+   "log_401": 1,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "none"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  },
+  {
+   "cycle": 4,
+   "mode": "sequentiel",
+   "started_at": "2026-11-20T00:51:26+00:00",
+   "series_served": 11,
+   "series_s": 1.78,
+   "sectors_s": 2.33,
+   "log_401": 0,
+   "sectors": {
+    "basic-materials": {
+     "outcome": "ok"
+    },
+    "communication-services": {
+     "outcome": "ok"
+    },
+    "consumer-cyclical": {
+     "outcome": "ok"
+    },
+    "consumer-defensive": {
+     "outcome": "ok"
+    },
+    "energy": {
+     "outcome": "ok"
+    },
+    "financial-services": {
+     "outcome": "ok"
+    },
+    "healthcare": {
+     "outcome": "ok"
+    },
+    "industrials": {
+     "outcome": "ok"
+    },
+    "real-estate": {
+     "outcome": "ok"
+    },
+    "technology": {
+     "outcome": "ok"
+    },
+    "utilities": {
+     "outcome": "ok"
+    }
+   }
+  }
+ ]
+}

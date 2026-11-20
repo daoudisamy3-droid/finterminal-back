@@ -103,8 +103,12 @@ amendement est commité avant la seconde lecture.
 
 ```
 .venv/Scripts/python -m scripts.measure_secteurs_simultanes --fetch
+.venv/Scripts/python -m scripts.measure_secteurs_simultanes --fetch-cold
 .venv/Scripts/python -m scripts.measure_secteurs_simultanes
 ```
+
+`--fetch-cold` (ajouté par §2 bis) joue chaque manche dans un processus neuf et
+écrit `docs/phase0/secteurs-lecture-simultanee-froid-gel.json`.
 
 `--fetch` lit Yahoo (poste seulement : le cloud est refusé au `CONNECT`) et
 écrit le gel `docs/phase0/secteurs-lecture-simultanee-gel.json` ; sans
@@ -132,4 +136,50 @@ d'où l'amendement §2 bis.
 
 ### 4.2 Seconde lecture — chaque manche dans un processus neuf (à froid)
 
-À remplir après la lecture.
+Lue sur le poste le 2026-11-20 de 00:47 à 00:52 UTC, vingt processus, aucun en
+échec. Médiane et pire sur la manche entière (séries + secteurs), import compris.
+
+| mode | secteurs lus par manche | médiane (s) | pire (s) | messages « 401 » | secteurs refusés |
+|---|---|---|---|---|---|
+| `simultane` | 1, 6, 9, 11, 6 | 2,59 | 3,49 | 22 | 22, sur 10 clés différentes |
+| `borne3` | 10, 9, 11, 9, 9 | 2,72 | 4,72 | 7 | 7 : `basic-materials`, `communication-services`, `consumer-cyclical` |
+| `borne2` | 10, 11, 11, 10, 10 | 3,61 | 3,72 | 3 | 3 : `basic-materials`, `communication-services` |
+| `sequentiel` | 11 ×5 | **4,27** | **4,68** | 0 | 0 |
+
+- Chaque refus est un aperçu **vide** (`none`), jamais une exception, et le
+  nombre de messages « 401 » égale le nombre de refus, mode par mode (22, 7,
+  3, 0) : ce sont bien les 401 de `front#115`.
+- En `borne3` et `borne2`, les refus tombent **sur les premières clés** de
+  `SECTOR_KEYS`, c'est-à-dire sur le premier lot parti en même temps : le défaut
+  touche les lectures simultanées d'un processus qui n'a pas encore son crumb,
+  et les suivantes passent. Cohérent avec l'hypothèse du §0, **sans la
+  prouver** : rien ici n'isole le crumb du cookie ni de la session.
+- À froid, `simultane` ne rend onze secteurs qu'une fois sur cinq : en
+  production, c'est la première lecture après chaque redéploiement, et un
+  redéploiement suit chaque fusion sur `main`.
+
+### 4.3 Verdicts
+
+| critère | verdict |
+|---|---|
+| C1 / C1 bis — le défaut se reproduit | **passe** / **passe** (2 refus à chaud, 22 à froid) |
+| C2 / C2 bis — la lecture un par un tient | **passe** / **passe** (11 sur 11, 10 manches sur 10) |
+| C3 — choix à chaud seul (remplacé) | `borne3` |
+| **C3 bis — choix** | **`sequentiel`** : `borne3` (4 manches à froid sur 5 incomplètes) et `borne2` (3 sur 5) tombent ; `sequentiel` tient 5 sur 5 à froid et à chaud, médiane 4,27 s, pire 4,68 s, sous 15 s et 20 s |
+
+## 5. Ce que D22-1 fera, et ce qu'elle ne fera pas
+
+- `/markets/sector-performance` lit les onze secteurs **l'un après l'autre**,
+  comme `/markets/sectors` le fait déjà ; les onze séries d'ETF restent lues en
+  même temps (aucun refus mesuré sur elles : 11 séries servies dans les 40
+  manches).
+- **Prix** : la première lecture du jour (cache vide) coûte environ **1,7 s** de
+  plus à froid (médiane 4,27 s contre 2,59 s) ; les 23 h 59 suivantes, les onze
+  secteurs sortent du cache et rien ne change.
+- **Ne bouge pas** : la règle de `#401` (un poids seulement si les onze
+  répondent et que la bijection tient), les performances, le cache de 24 h.
+- **Piste non mesurée, non retenue** : lire un premier secteur seul, puis les
+  dix autres ensemble. Les refus de `borne2` et `borne3` tombant sur le premier
+  lot la rendent plausible, mais elle gagnerait au plus 1,7 s une fois par jour,
+  et elle n'a pas été mesurée.
+

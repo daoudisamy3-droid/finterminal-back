@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 01:00 UTC — pilote local (Opus) : D22-0, les onze secteurs Yahoo lus ensemble ou un par un
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:40 UTC. `#403` (F14 notée livrée) ouverte, CI en cours : branche de travail tirée d'elle. `#339` sans nouvelle réponse (pas de relance).
+- **Choix** : dernière livraison front (F14) → première ligne back `PRÊT` : D22, découpée D22-0 (mesure) / D22-1 (code).
+- **Fait** : protocole poussé avant la lecture (`56dcad1`), sonde `scripts.measure_secteurs_simultanes` qui rejoue la route sans cache en quatre lectures (`simultane`, `borne3`, `borne2`, `sequentiel`), 5 manches chacune ; 6 tests hors réseau.
+- **Mesuré** : à chaud (un processus), seule la 1re manche refuse (2 sur 11). D'où l'amendement §2 bis, poussé avant la seconde lecture (`b4f1804`) : **à froid** (un processus neuf par manche), `simultane` lit 1, 6, 9, 11, 6 secteurs sur 11, `borne3` et `borne2` refusent encore sur leur premier lot, **`sequentiel` 11 sur 11 cinq fois**, 4,27 s en médiane contre 2,59 s. Un refus = un aperçu vide + un 401.
+- **Suite** : D22-1, lire les onze secteurs un par un dans `sector_performance_route`, puis vérifier `markets_sector_performance` au MCP après déploiement.
+
 ## 2026-11-20 00:45 UTC — pilote local (Opus) : F14 notée livrée, dette D22 ouverte
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:35 UTC. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse (pas de relance).

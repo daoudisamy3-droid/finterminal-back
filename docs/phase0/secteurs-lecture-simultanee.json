@@ -13,15 +13,13 @@
    ],
    "full_rounds": 4,
    "refused_total": 2,
+   "process_failed": 0,
    "log_401_total": 2,
-   "errors": [],
-   "sectors_s": [
-    0.77,
-    0.31,
-    0.43,
-    0.26,
-    0.46
+   "refused_keys": [
+    "healthcare",
+    "industrials"
    ],
+   "errors": [],
    "total_s_median": 1.71,
    "total_s_worst": 2.85
   },
@@ -36,15 +34,10 @@
    ],
    "full_rounds": 5,
    "refused_total": 0,
+   "process_failed": 0,
    "log_401_total": 0,
+   "refused_keys": [],
    "errors": [],
-   "sectors_s": [
-    0.71,
-    0.81,
-    0.76,
-    0.7,
-    1.42
-   ],
    "total_s_median": 2.09,
    "total_s_worst": 2.54
   },
@@ -59,15 +52,10 @@
    ],
    "full_rounds": 5,
    "refused_total": 0,
+   "process_failed": 0,
    "log_401_total": 0,
+   "refused_keys": [],
    "errors": [],
-   "sectors_s": [
-    1.01,
-    0.98,
-    0.95,
-    0.99,
-    0.96
-   ],
    "total_s_median": 2.16,
    "total_s_worst": 2.21
   },
@@ -82,15 +70,10 @@
    ],
    "full_rounds": 5,
    "refused_total": 0,
+   "process_failed": 0,
    "log_401_total": 0,
+   "refused_keys": [],
    "errors": [],
-   "sectors_s": [
-    1.78,
-    2.01,
-    1.77,
-    2.0,
-    2.02
-   ],
    "total_s_median": 3.29,
    "total_s_worst": 3.42
   }
@@ -103,6 +86,109 @@
  },
  "c3": {
   "chosen": "borne3",
+  "verdict": "passe"
+ },
+ "cold_read_at": "2026-11-20T00:51:34+00:00",
+ "cold_modes": {
+  "simultane": {
+   "rounds": 5,
+   "ok_per_round": [
+    1,
+    6,
+    9,
+    11,
+    6
+   ],
+   "full_rounds": 1,
+   "refused_total": 22,
+   "process_failed": 0,
+   "log_401_total": 22,
+   "refused_keys": [
+    "basic-materials",
+    "communication-services",
+    "consumer-cyclical",
+    "consumer-defensive",
+    "financial-services",
+    "healthcare",
+    "industrials",
+    "real-estate",
+    "technology",
+    "utilities"
+   ],
+   "errors": [],
+   "total_s_median": 2.59,
+   "total_s_worst": 3.49
+  },
+  "borne3": {
+   "rounds": 5,
+   "ok_per_round": [
+    10,
+    9,
+    11,
+    9,
+    9
+   ],
+   "full_rounds": 1,
+   "refused_total": 7,
+   "process_failed": 0,
+   "log_401_total": 7,
+   "refused_keys": [
+    "basic-materials",
+    "communication-services",
+    "consumer-cyclical"
+   ],
+   "errors": [],
+   "total_s_median": 2.72,
+   "total_s_worst": 4.72
+  },
+  "borne2": {
+   "rounds": 5,
+   "ok_per_round": [
+    10,
+    11,
+    11,
+    10,
+    10
+   ],
+   "full_rounds": 2,
+   "refused_total": 3,
+   "process_failed": 0,
+   "log_401_total": 3,
+   "refused_keys": [
+    "basic-materials",
+    "communication-services"
+   ],
+   "errors": [],
+   "total_s_median": 3.61,
+   "total_s_worst": 3.72
+  },
+  "sequentiel": {
+   "rounds": 5,
+   "ok_per_round": [
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "full_rounds": 5,
+   "refused_total": 0,
+   "process_failed": 0,
+   "log_401_total": 0,
+   "refused_keys": [],
+   "errors": [],
+   "total_s_median": 4.27,
+   "total_s_worst": 4.68
+  }
+ },
+ "c1_bis": {
+  "verdict": "passe"
+ },
+ "c2_bis": {
+  "verdict": "passe"
+ },
+ "c3_bis": {
+  "chosen": "sequentiel",
   "verdict": "passe"
  }
 }

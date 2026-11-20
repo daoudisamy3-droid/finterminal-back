@@ -50,10 +50,11 @@ def test_the_two_places_left_out_are_named_with_their_reason():
     assert all(p["reason_text"] for p in _at("2026-11-18T10:00:00Z")["not_served"])
 
 
-def test_seoul_is_left_out_on_the_two_days_krx_closes_and_the_calendar_opens():
-    # F11-0b-3 : KRX publie 17 jours fermés en 2026, la bibliothèque 15.
+def test_seoul_is_left_out_on_the_one_day_krx_closes_and_the_calendar_opens():
+    # F11-0b-3 : KRX publie 17 jours fermés en 2026, la bibliothèque 15 ; F11-0b-5 :
+    # la 4.13.3 ferme le 3 juin (élections locales), il reste le 17 juillet (#611).
     text = next(p for p in _at("2026-11-18T10:00:00Z")["not_served"] if p["exchange"] == "XKRX")["reason_text"]
-    assert "3 juin" in text and "17 juillet" in text
+    assert "17 juillet" in text and "3 juin" not in text
 
 
 def test_an_unscheduled_closure_is_said_to_be_outside_any_calendar():

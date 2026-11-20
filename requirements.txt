@@ -86,7 +86,7 @@ patsy==1.0.2
 # §4) : +4 paquets, AUCUNE épingle déplacée (numpy, pandas, tzdata inchangés),
 # 3,0 Mo. Les trois dépendances sont épinglées aux versions résolues, comme
 # celles d'arch. `pyluach` ne déclare pas sa licence dans ses métadonnées.
-exchange_calendars==4.13.2
+exchange_calendars==4.13.3
 korean_lunar_calendar==0.4.0
 pyluach==2.3.0
 toolz==1.2.0

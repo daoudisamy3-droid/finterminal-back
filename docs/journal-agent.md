@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 11:00 UTC — pilote local (Sonnet) : F11-0b-5, calendrier des places monté en 4.13.3 (`#434`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:43 UTC. `#432` (doublon de `#433`, qui l'a embarquée en squash, XASX déjà dans `main`) fermée avec commentaire. `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = F11-0b-3 (back), aucune ligne `F…` front `PRÊT` → F11-0b-5, première `PRÊT` de la file.
+- **Mesuré** : `exchange_calendars` 4.13.3, `pip check` propre ; sonde rejouée : les huit places servies tiennent C1 à C4. Séoul : 3 juin fermé (#574), 17 juillet encore ouvert (#611 ouvert) → C1 tombe, rien corrigé à la main.
+- **#609** (XASX 09:59) : PR fermée sans fusion le 2026-10-22, rien dans la 4.13.3 ; Sydney tient à 10:00, R1 intacte.
+- **Fait** : épingle, texte `not_served` de Séoul réduit au 17 juillet, 2 tests ajustés, §9 de la Phase 0. 115 + 171 tests verts.
+- **Suite** : une `F…` si l'une est `PRÊT`, sinon F11-0b-4 (Paris, connexion client Euronext : un ticket si seule elle sert l'annexe).
+
 ## 2026-11-20 10:30 UTC — pilote local (Opus) : F11-0b-3, Hong Kong servie, Séoul écartée (`#433`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:15 UTC. `#432` ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance). (L'heure « 10:40 » de l'entrée précédente était une estimation : l'horloge disait 10:15 à ce réveil.)

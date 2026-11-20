@@ -68,8 +68,8 @@ NOT_SERVED: tuple[tuple[str, str, str, str], ...] = (
     ("XPAR", "Paris (Euronext)", "hours_not_published",
      "Horaires et heure des demi-journées publiés seulement derrière la connexion client d'Euronext : non recoupés."),
     ("XKRX", "Séoul", "holiday_list_differs",
-     "KRX ferme 17 jours en 2026, le calendrier 15 : il ouvre le 3 juin (élections locales) "
-     "et le 17 juillet (sans libellé sur la page), fermés par l'opérateur."),
+     "KRX ferme 17 jours en 2026, le calendrier 16 : il ouvre le 17 juillet "
+     "(sans libellé sur la page), fermé par l'opérateur."),
 )
 
 UNSCHEDULED_CLOSURES = (

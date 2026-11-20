@@ -313,3 +313,29 @@ construction du calendrier de Hong Kong, un avertissement NumPy (unité
 `generic` dépréciée, tickets amont #623 et #629) : sans effet aujourd'hui, il
 deviendra une erreur dans une version future de NumPy. Hong Kong est jugée
 jusqu'au 2027-10-08 seulement : la page n'a pas d'entrée au-delà.
+
+## 9. F11-0b-5 — `exchange_calendars` 4.13.2 → 4.13.3, Séoul relue le 2026-11-20
+
+**Montée** : `requirements.txt`, `exchange_calendars==4.13.3` (publiée le
+2026-11-14), les trois autres épingles inchangées (`pip check` : aucune
+exigence rompue ; numpy, pandas, tzdata non déplacés).
+
+**Les huit places servies, rejouées** (`python -m scripts.measure_seances_places`,
+sortie 0) : XNYS, XNAS, XTSE, XLON, XETR, XTKS, XHKG, XASX, **C1 à C4 tous
+tenus, aucune ne tombe**. Seul changement du gel : `version_calendrier` et
+Séoul.
+
+**Séoul progresse d'un jour sur deux, et ne se sert toujours pas.** La 4.13.3
+ferme le **3 juin** (élections locales, #574) : 16 jours fermés au calendrier
+contre 17 publiés par KRX. Reste le **17 juillet**, que le calendrier ouvre ;
+le ticket amont #611 (« 2026 Constitution Day is missing from XKRX ») est
+toujours ouvert. C1 reste faux, **aucune correction à la main** (décision du §3) :
+XKRX reste dans `not_served`, cause `holiday_list_differs`, texte réduit au
+17 juillet. La ligne F11-0b-5 passe `LIVRÉ` pour la montée ; Séoul attend #611.
+
+**Le ticket amont #609 (« XASX: open at 09:59 ») est une PR fermée SANS fusion**
+(2026-10-22) : elle voulait ouvrir XASX à 09:59 au vu de la page de l'ASX
+(09:59:45 au plus tôt). Rien n'en est dans la 4.13.3, et C3 de Sydney tient à
+10:00 — la **fin** de la fenêtre, règle R1 du §7. Si une version future la
+fusionnait, C3 le dirait de lui-même (10:00 contre 09:59) et R1 serait à
+rejouer ; rien à faire d'ici là.

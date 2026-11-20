@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 08:45 UTC — pilote local (Opus) : R50-1, le module de la fourchette des versements (`#426`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:10 UTC. `#425` (R50-0) ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = R50-0 (back) → une `F…` `PRÊT` ? aucune (F17, F18, F19, F5 bloquées) → R50-1.
+- **Fait** : `app/services/dca_projection.py` — rejeu des blocs de 21 séances recentrés sur le taux saisi (servi), témoin normal, sensibilité aux σ glissantes min et max datées, chiffre de `goal_simulator`. **Retrouve la Phase 0 au centime** aux trois taux et sur S3 (19 tests sur `projection-versements.json`).
+- **Mesuré** : durée bornée à 120 mois — 36 mois 0,41 s, 120 mois 1,08 s, 360 mois 4,0 s, 1 200 mois 19,0 s (100 000 tirages). Tirer par paquets ne change aucun chiffre (même ordre du générateur, vérifié).
+- **Suite** : alternance → une `F…` si l'une est `PRÊT`, sinon R50-2 (route et outil, compteurs MCP épinglés).
+
 ## 2026-11-20 08:20 UTC — pilote local (Opus) : R50-0, la fourchette des versements mesurée avant de coder (`#425`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:02 UTC. Aucune PR ouverte (back ni front). `#339` sans adresse (pas de relance) ; `#418` déjà fermé (option B).

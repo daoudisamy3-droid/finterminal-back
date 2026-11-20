@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-20 03:40 UTC — pilote local (Opus) : R49, mesure puis ticket d'arbitrage `#416`
+## 2026-11-20 03:17 UTC — pilote local (Opus) : R49, mesure puis ticket d'arbitrage `#416`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:11 UTC. Aucune PR ouverte (back ni front). `#408`, `#410`, `#412`, `#414` et `#339` sans réponse (pas de relance).
 - **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R49.

@@ -1,0 +1,79 @@
+{
+  "RIO": {
+    "read_at": "2026-11-20T15:33Z",
+    "tool": "ticker_fundamentals_long",
+    "source": "edgar",
+    "taxonomy": "ifrs-full",
+    "currency": "USD",
+    "years_min": 2014,
+    "years_max": 2025,
+    "concepts_with_data": 30,
+    "concepts_requested": 37,
+    "missing_concepts": [
+      "gross_profit",
+      "interest_expense",
+      "share_based_compensation",
+      "long_term_debt_current",
+      "share_issuance_proceeds",
+      "sga",
+      "shares_outstanding_end"
+    ],
+    "forms": {
+      "20-F": 212,
+      "20-F/A": 90
+    },
+    "eps_scale_rejected_years": [
+      2017,
+      2016,
+      2015
+    ],
+    "eur_equivalent": {
+      "rate_currency": "USD",
+      "rate": 0.9098999756055816,
+      "source": "yahoo_spot",
+      "quoted_on": "EURUSD=X",
+      "as_of": "2026-11-20T15:33:47+00:00",
+      "applies_to_units": [
+        "USD",
+        "USD/shares"
+      ],
+      "indicative": true
+    }
+  },
+  "NVO": {
+    "read_at": "2026-11-20T15:34Z",
+    "tool": "ticker_fundamentals_long",
+    "source": "edgar",
+    "taxonomy": "ifrs-full",
+    "currency": "DKK",
+    "years_min": 2018,
+    "years_max": 2025,
+    "concepts_with_data": 34,
+    "concepts_requested": 37,
+    "missing_concepts": [
+      "debt_current",
+      "share_issuance_proceeds",
+      "sga"
+    ],
+    "forms": {
+      "20-F": "tous les points lus (transcrit de la reponse, pas compte)"
+    },
+    "eps_scale_rejected_years": [],
+    "eur_equivalent": {
+      "rate_currency": "DKK",
+      "rate": 0.13379179321140441,
+      "source": "yahoo_spot",
+      "quoted_on": "EURDKK=X",
+      "as_of": "2026-11-20T15:34:00+00:00",
+      "applies_to_units": [
+        "DKK",
+        "DKK/shares"
+      ],
+      "indicative": true
+    },
+    "series_gaps": {
+      "ppe_net": "derniere annee 2023 (2024 et 2025 absents)",
+      "goodwill": "seulement 2024 et 2025"
+    }
+  }
+}

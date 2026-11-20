@@ -36,17 +36,24 @@ def _place(data: dict, mic: str) -> dict:
 # --- Les places servies et celles qui ne le sont pas -------------------------------
 
 
-def test_only_the_eight_places_verified_against_their_operator_are_served():
+def test_only_the_nine_places_verified_against_their_operator_are_served():
     data = _at("2026-11-18T10:00:00Z")
-    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS", "XASX", "XHKG"]
+    assert [p["exchange"] for p in data["exchanges"]] == ["XNYS", "XNAS", "XTSE", "XLON", "XETR", "XTKS", "XASX", "XHKG", "XPAR"]
 
 
-def test_the_two_places_left_out_are_named_with_their_reason():
+def test_paris_is_served_with_the_mention_that_the_year_end_close_is_not_cross_checked():
+    # Arbitrage #435, option B : horaire du calendrier + mention, jamais l'un sans l'autre.
+    data = _at("2026-12-24T10:00:00Z")
+    p = _place(data, "XPAR")
+    assert p["status"] == "open" and p["session"]["early_close"] is True
+    assert p["next_change"]["at"]["local"] == "2026-12-24T14:05:00+01:00"
+    assert "14:05" in p["closing_note"] and "pas recoupée" in p["closing_note"] and "annexe" in p["closing_note"]
+    assert all(q["closing_note"] is None for q in data["exchanges"] if q["exchange"] != "XPAR")
+
+
+def test_the_one_place_left_out_is_named_with_its_reason():
     left = {p["exchange"]: p["reason"] for p in _at("2026-11-18T10:00:00Z")["not_served"]}
-    assert left == {
-        "XPAR": "hours_not_published",
-        "XKRX": "holiday_list_differs",
-    }
+    assert left == {"XKRX": "holiday_list_differs"}
     assert all(p["reason_text"] for p in _at("2026-11-18T10:00:00Z")["not_served"])
 
 
@@ -262,7 +269,7 @@ def test_the_route_serves_a_computed_envelope_at_a_given_instant():
 
 def test_the_route_defaults_to_now():
     body = _client().get("/api/v1/markets/sessions").json()
-    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 8
+    assert body["source"] == "computed" and len(body["data"]["exchanges"]) == 9
 
 
 def test_the_route_refuses_an_instant_without_a_timezone():

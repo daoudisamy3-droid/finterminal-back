@@ -17,16 +17,24 @@ def test_rejoue_la_decision_et_les_places_servies():
     assert res["decision"] == "F11-1_route_a_la_requete"
     assert res["servies_par_region"] == {
         "Amériques": ["XNYS", "XNAS", "XTSE"],
-        "Europe": ["XLON"],
+        "Europe": ["XLON", "XETR"],
         "Asie-Pacifique": ["XTKS"],
     }
 
 
+def test_francfort_tient_depuis_l_annonce_du_30_decembre():
+    # F11-0b-1 : l'annonce « Final trading session 2026 » fixe l'appel de
+    # clôture à 14:00 CET, l'heure du calendrier ; avant elle, C2 tombait.
+    p = m.mesurer(_temoins())["places"]["XETR"]
+    assert p["C1"] is True and p["C2"] is True and p["C3"] is True and p["sert"] is True
+    assert p["C2_detail"]["calendrier"] == {"2026-12-30": {"kind": "early_close", "time": "14:00"}}
+    t = copy.deepcopy(_temoins()["places"]["XETR"])
+    t["special"] = []
+    assert m.comparer("XETR", t)["C2"] is False
+
+
 def test_les_ecarts_mesures_restent_nommes():
     p = m.mesurer(_temoins())["places"]
-    # Francfort : clôture anticipée du 30/12 que la page n'a pas datée.
-    assert p["XETR"]["C2"] is False
-    assert p["XETR"]["C2_detail"]["ecarts"][0]["date"] == "2026-12-30"
     # Sydney : ouverture « 09:59:45 randomised » contre 10:00.
     assert p["XASX"]["C3"] is False
     # Paris : dates d'accord, heures non publiées sur la page.

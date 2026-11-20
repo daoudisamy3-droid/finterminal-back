@@ -1840,9 +1840,9 @@ def register(server: FastMCP) -> None:
         8601 AVEC fuseau (`2026-11-26T16:00:00Z`), maintenant par défaut ;
         sans fuseau -> 422.
 
-        CINQ PLACES SEULEMENT, recoupées une à une contre la page de leur
-        opérateur (F11-0) : XNYS, XNAS, XTSE, XLON, XTKS. Les cinq autres
-        (Paris, Francfort, Sydney, Hong Kong, Séoul) sont dans `not_served`
+        SIX PLACES SEULEMENT, recoupées une à une contre la page de leur
+        opérateur (F11-0, Francfort en F11-0b-1) : XNYS, XNAS, XTSE, XLON,
+        XETR, XTKS. Les quatre autres (Paris, Sydney, Hong Kong, Séoul) sont dans `not_served`
         avec `reason` et `reason_text`, JAMAIS avec un état.
 
         Par place (`exchanges`) : `status` = `open`, `break` (pause de midi de

@@ -3,7 +3,8 @@
     python -m scripts.measure_seances_places [--out <f>]
 
 Hors réseau : relit la transcription `docs/phase0/seances-places-temoins.json`
-(pages officielles gelées le 2026-11-18) et la compare au calendrier
+(pages officielles gelées le 2026-11-18, complétées place par place en F11-0b,
+champ `complement`) et la compare au calendrier
 `exchange_calendars` installé, selon les quatre critères du protocole
 `docs/phase0/seances-places.md` §3, fixés avant la lecture (`4537cd7`).
 Code de sortie : 0 si au moins une place par région tient, 1 sinon.

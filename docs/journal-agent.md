@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:00 UTC — pilote local (Opus) : R2, mesure puis ticket d'arbitrage `#408`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:36 UTC. Aucune PR ouverte (back ni front). `#339` : toujours pas d'adresse (pas de relance).
+- **Choix** : aucune ligne `PRÊT` ; levier 2 du relevé : les feuilles « à arbitrer », R2 d'abord (P1).
+- **Mesuré au MCP** : trimestres et TTM US déjà servis, par Yahoo. EOG : le trimestre au 2026-06-30 est vide chez Yahoo, 15 fenêtres TTM sur 17 invérifiables. CRWD : 4 concepts divergent de la somme des trimestres (résultat net −23 %).
+- **Ouvert** : `#408` — A rester sur Yahoo (défaut), B 10-Q strict en témoin (Phase 0 d'abord, attend `#339`), C écarter.
+- **Suite** : R20 (change officiel H.10), même méthode : mesure, puis ticket.
+
 ## 2026-11-20 02:25 UTC — pilote local (Sonnet) : D22 vérifiée en production
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:20 UTC. Aucune PR ouverte (back ni front). `#339` : toujours pas d'adresse (pas de relance).

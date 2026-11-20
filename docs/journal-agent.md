@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 03:40 UTC — pilote local (Opus) : R49, mesure puis ticket d'arbitrage `#416`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:11 UTC. Aucune PR ouverte (back ni front). `#408`, `#410`, `#412`, `#414` et `#339` sans réponse (pas de relance).
+- **Choix** : aucune ligne `PRÊT`, aucune ligne `F…` prête ; levier 2 du relevé : R49.
+- **Mesuré** : poids de `portfolio_risk` (MCP, `as_of` 2026-11-19, AIXA et AIXA.DE réunies), cours ajustés Yahoo (RIO 74,70 $ recoupé au MCP), facteurs quotidiens Kenneth R. French arrêtés au **2026-09-30** → 417 séances. FF5 US + Mom : marché 0,67, SMB +0,43, HML −0,45, Mom −0,21 significatifs (HC1), R² 0,33, alpha +18,7 pts/an [−17 ; +55]. Facteurs Développés : marché 0,93, HML −0,75, SMB non significatif. « 4 lignes seulement » ne tient qu'à moitié : l'alpha est illisible, les expositions non.
+- **Ouvert** : `#416` — A rien ajouter (défaut), B expositions seules sans alpha, deux familles côte à côte (Phase 0 d'abord), C régression complète avec alpha (écartée).
+- **Suite** : R50 (projection Monte Carlo du DCA), dernière feuille « à arbitrer » : mesure, puis ticket.
+
 ## 2026-11-20 03:15 UTC — pilote local (Opus) : R47, mesure puis ticket d'arbitrage `#414`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:54 UTC. `#411` (ticket R20) verte, `#413` (ticket R34) CI en cours : cette branche part de `#413`. `#408`, `#410`, `#412` et `#339` sans réponse (pas de relance).

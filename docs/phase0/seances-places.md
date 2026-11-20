@@ -339,3 +339,24 @@ XKRX reste dans `not_served`, cause `holiday_list_differs`, texte réduit au
 10:00 — la **fin** de la fenêtre, règle R1 du §7. Si une version future la
 fusionnait, C3 le dirait de lui-même (10:00 contre 09:59) et R1 serait à
 rejouer ; rien à faire d'ici là.
+
+## 10. F11-0b-4 — Paris (XPAR) servie avec mention, sur arbitrage de Daoudi
+
+**Décision** : ticket `#435`, réponse de Daoudi le 2026-11-20 (« sert Paris sans
+attendre Euronext »), soit l'option B. Ce n'est pas une mesure nouvelle : la
+lecture du 2026-11-20 (§5, §8) tient. Jours fermés de Paris recoupés **8 sur 8**
+avec la page publique d'Euronext ; les heures de fin d'année (24 et 31 décembre
+2026, « Half Trading Day ») seront publiées dans une annexe aux Instructions
+4-01 et 4-03, **pas parue à ce jour** ; les horaires ordinaires (09:00-17:30) ne
+sont lisibles que derrière la connexion client.
+
+**Règle** : Paris entre dans `exchanges` avec l'heure du calendrier (clôture
+14:05 les 24 et 31 décembre) **et** `closing_note`, qui dit ce qui n'est pas
+recoupé. L'heure n'est jamais servie sans sa mention ; les autres places ont
+`closing_note: null`. `not_served` ne garde que Séoul.
+
+**À rouvrir** quand l'annexe paraît (habituellement décembre) : comparer sa
+clôture au 14:05 du calendrier, puis retirer la mention ou corriger l'heure.
+`python -m scripts.measure_seances_places` garde son verdict de Phase 0 pour
+Paris (C2 et C3 « non jugés ») : il ne décide pas ce que le décret de Daoudi a
+tranché.

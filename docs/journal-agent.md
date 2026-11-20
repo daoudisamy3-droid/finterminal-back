@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 07:15 UTC — pilote local (Sonnet) : F0 inscrite `LIVRÉ` (`front#116`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:00 UTC. Aucune PR back ouverte. `#408` à `#418` sans réponse ; `#339` : dernier commentaire de Daoudi (17/11) sans adresse, pas de relance.
+- **Constat** : `front#116` (F0) avait déjà été codée et fusionnée à 06:36 UTC par un réveil précédent (130 routes du back, 114 atteintes par une page, 16 absentes rangées), mais la file back disait encore `PRÊT`.
+- **Fait** : ligne F0 → `LIVRÉ` dans `docs/chantiers.md` et `docs/etat-chantiers.json` (PR back ouverte après la fusion du front, comme prévu). Aucun code.
+- **Suite** : F16 (écrans chargés à la demande, front), puis le dos de file dès une réponse de Daoudi.
+
 ## 2026-11-20 06:10 UTC — pilote local (Opus) : la file est complétée (F0 et F16 passent `PRÊT`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:05 UTC. Aucune PR ouverte (back ni front). `#408` à `#418` et `#339` sans réponse (pas de relance).

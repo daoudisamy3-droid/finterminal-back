@@ -194,3 +194,122 @@ par règle ; il tombe hors de la fenêtre jugée, mais la borne du calendrier
 fin décembre 2026. Ce jour-là sera servi sur la règle de la bibliothèque,
 recoupée une fois (2026) et non pour 2027 : la circulaire de 2027 paraîtra
 vers la fin octobre 2027, et sa lecture se fait alors comme celle-ci.
+
+## 7. F11-0b-2 — Sydney (XASX) : la règle de l'ouverture tirée au sort
+
+**Règle écrite et poussée AVANT la relecture des pages de l'ASX du
+2026-11-20.** Le §3 ne bouge pas ; cette règle dit seulement comment C3 lit une
+heure d'ouverture que l'opérateur publie comme une **fenêtre tirée au sort**
+(« 09:59:45* … * randomised 15 seconds », transcrit le 2026-11-18) au lieu d'une
+minute.
+
+- **R1 — l'instant servi est la FIN de la fenêtre publiée.** Avant le début de
+  la fenêtre, la place est fermée ; après sa fin, elle est ouverte ; entre les
+  deux, l'opérateur lui-même ne le sait pas d'avance. Servir le début ferait dire
+  « ouverte » jusqu'à quinze secondes trop tôt ; servir la fin fait dire
+  « fermée » au plus quinze secondes de trop. On sert donc l'instant **à partir
+  duquel l'ouverture est certaine**. C3 tient pour l'ouverture si et seulement
+  si le calendrier ouvre à cette fin de fenêtre, à la seconde.
+- **R2 — la tolérance ne dépasse jamais la fenêtre publiée.** Un écart entre le
+  calendrier et une heure publiée hors de toute fenêtre de tirage reste un écart
+  (C3 tombe), quelle qu'en soit la taille.
+- **R3 — une ouverture par groupes de valeurs n'est pas une ouverture de la
+  place.** Si la page publie une ouverture échelonnée par groupes (par lettre du
+  code), la place est dite ouverte à la fin de la fenêtre du **premier** groupe :
+  c'est l'instant où la séance continue commence sur la place ; l'échelonnement
+  des groupes suivants est une affaire de valeur, et la réponse le **nomme** en
+  texte, jamais comme un état.
+- **R4 — la réponse dit la fenêtre.** Une place servie sous R1 porte, dans sa
+  réponse, le texte de la fenêtre publiée (début, durée du tirage) : l'heure
+  servie n'est pas présentée comme une minute exacte de l'opérateur.
+- **C1 et C2** se rejugent sur les pages relues le jour même, mêmes critères ;
+  un jour publié différent du 2026-11-18 se dit, et la transcription gelée
+  garde l'ancienne lecture avec un champ `complement` daté.
+
+### Résultat — relu le 2026-11-20 vers 10:15 UTC, après `a577f51`
+
+Pièces et empreintes : `docs/sources/asx-ouverture-2026-11-20.md`. La page des
+horaires dit : « The transition from OSPA to continuous trading (Open) occurs
+at 09:59:45* (randomised 15 seconds) », et en note « The earliest transition
+[…] will occur at 09:59:45 ». La fenêtre est donc **[09:59:45 ; 10:00:00]** ;
+sa fin, **10:00:00**, est l'heure d'ouverture du calendrier (`exchange_calendars`
+4.13.2) à la seconde. **R3 ne s'applique pas** : la page ne publie aucune
+ouverture par groupes de valeurs. Les jours relus sont identiques au
+2026-11-18 (ANZAC Day 2027 « OPEN », 14:10 les 24 et 31 décembre).
+
+| place | fenêtre jugée | C1 | C2 | C3 | sert |
+|---|---|---|---|---|---|
+| XASX | 2026-01-01 → 2027-11-18 | **12 / 12** (inchangé) | **2 / 2, 14:10** (inchangé) | ouverture jugée **10:00** (fin de fenêtre, R1) – 16:00 | **oui** |
+
+Le témoin gelé porte pour XASX un `open_window` (début, fin, durée du tirage,
+texte) et un `complement` daté ; la sonde juge l'ouverture à la fin de la
+fenêtre quand le témoin en porte une, à la lettre sinon (rejoué :
+`python -m scripts.measure_seances_places`, sortie 0, XASX `sert=True`).
+
+**Conséquences.** XASX entre dans `/markets/sessions` (sept places), sort de
+`not_served`, et sa réponse porte `opening_note` (R4), `null` pour les autres
+places. **La fiche d'ordre ne sert pas Sydney** (cinq places du lot 8b-2) :
+rien à y changer.
+
+**Ce que la mesure ne dit pas.** Entre 09:59:45 et 10:00:00, la place peut être
+ouverte alors que la réponse la dit fermée : quinze secondes au plus, chaque
+jour, dites dans `opening_note`. L'enchère de clôture (16:10, tirage de 30
+secondes) reste hors périmètre (`scope`).
+
+## 8. F11-0b-3 — Hong Kong (XHKG) et Séoul (XKRX), lus le 2026-11-20
+
+Lu le 2026-11-20 entre 10:16 et 10:26 UTC depuis le poste de Daoudi (pilote
+local) ; les critères du §3 n'ont pas bougé. Pièces et empreintes :
+`docs/sources/hkex-krx-2026-11-20.md`.
+
+**C4 se lève pour les deux places, sans exécuter de JavaScript.** HKEX : la
+page « HKEX Calendar » porte ses 1 473 entrées dans le HTML même ; une
+fermeture de la place est une entrée « Hong Kong Market is closed ». KRX : le
+tableau « Market Closing(Holiday) » se remplit par une requête que la page
+envoie elle-même, rejouée telle quelle (2026 seulement, la dernière année que
+le formulaire propose).
+
+| place | fenêtre jugée | C1 | C2 | C3 | sert |
+|---|---|---|---|---|---|
+| XHKG | 2026-01-01 → **2027-10-08** (dernière entrée de la page) | **26 / 26**, zéro écart | **4 / 4, 12:00** (veilles du Nouvel An lunaire 2026 et 2027, de Noël et du Nouvel An 2026) | 09:30–16:00, **pause 12:00–13:00** (règle 501) | **oui** |
+| XKRX | 2026 seulement | **tombe : 17 / 15** — KRX ferme le **2026-06-03** (« Temporary Holiday ») et le **2026-07-17** (libellé vide), le calendrier les ouvre | 0 / 0 (le tableau des séances modifiées est vide) | non lu (la place tombe déjà) | non |
+
+**La pause de Hong Kong ne se lit pas sur la page des horaires seule.** Elle
+porte, entre la séance du matin et celle de l'après-midi, une « Extended
+Morning Session 12:00 noon - 1:00 p.m. » ; lue à la lettre, la place serait
+ouverte de 9:30 à 16:00 sans pause, et C3 tomberait contre la pause 12:00–13:00
+du calendrier. Le règlement de la bourse en vigueur (Rules of the Exchange,
+modifié le 2026-10-29, règle 501) fixe la séance du matin à 9:30–12:00 et
+celle de l'après-midi à 13:00–16:00, et la règle 501A réserve la séance de
+12:00 à 13:00 aux seules « Extended Trading Securities ». **Le témoin d'horaires
+de Hong Kong est donc le règlement, pas la page** ; c'est un écart au §2 (une
+seconde pièce du même opérateur, comme pour Toronto, Londres, Tokyo et Sydney),
+dit ici et non corrigé au §3. Le contrefactuel est épinglé par un test : sans
+pause au témoin, C3 tombe.
+
+**Séoul tombe, et ne se corrige pas à la main** (§3, décision fixée d'avance).
+`exchange_calendars` 4.13.3, publiée le 2026-11-14, annonce l'ajout des jours
+d'élection locale en Corée (#574), ce qui couvrirait le 3 juin ; le 17 juillet
+fait l'objet d'un ticket ouvert en amont (#611, « 2026 Constitution Day is
+missing from XKRX »). Ni l'un ni l'autre n'est mesuré ici. Monter la
+bibliothèque est une étape à part : elle touche les huit places servies, et un
+ticket amont « XASX: open at 09:59 » (#609, fermé le 2026-09-27) est à relire
+contre la règle R1 du §7 avant toute montée.
+
+Rejoué : `python -m scripts.measure_seances_places`, sortie 0, XHKG
+`sert=True`, XKRX `C1=False`.
+
+**Conséquences.** XHKG entre dans `/markets/sessions` (huit places), avec sa
+pause de midi servie comme état `break`, comme Tokyo ; elle sort de
+`not_served`. XKRX y reste, sa cause devient `holiday_list_differs` avec les
+deux jours. **La fiche d'ordre ne sert ni Hong Kong ni Séoul** : rien à y
+changer.
+
+**Ce que la mesure ne dit pas.** Les fermetures pour typhon ou pluie noire
+(règle 571 de HKEX) ne sont dans aucun calendrier : `unscheduled_closures` le
+dit déjà. Les quelques titres admis à la séance de 12:00 à 13:00 sont dits
+« en pause » par la réponse pendant cette heure. La bibliothèque émet, à la
+construction du calendrier de Hong Kong, un avertissement NumPy (unité
+`generic` dépréciée, tickets amont #623 et #629) : sans effet aujourd'hui, il
+deviendra une erreur dans une version future de NumPy. Hong Kong est jugée
+jusqu'au 2027-10-08 seulement : la page n'a pas d'entrée au-delà.

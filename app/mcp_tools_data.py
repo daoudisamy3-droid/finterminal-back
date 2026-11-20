@@ -1840,13 +1840,17 @@ def register(server: FastMCP) -> None:
         8601 AVEC fuseau (`2026-11-26T16:00:00Z`), maintenant par défaut ;
         sans fuseau -> 422.
 
-        SIX PLACES SEULEMENT, recoupées une à une contre la page de leur
-        opérateur (F11-0, Francfort en F11-0b-1) : XNYS, XNAS, XTSE, XLON,
-        XETR, XTKS. Les quatre autres (Paris, Sydney, Hong Kong, Séoul) sont dans `not_served`
-        avec `reason` et `reason_text`, JAMAIS avec un état.
+        HUIT PLACES SEULEMENT, recoupées une à une contre la page de leur
+        opérateur (F11-0 ; Francfort, Sydney et Hong Kong en F11-0b) : XNYS,
+        XNAS, XTSE, XLON, XETR, XTKS, XASX, XHKG. Les deux autres (Paris,
+        Séoul) sont dans `not_served` avec `reason` et `reason_text`, JAMAIS
+        avec un état.
+        Sydney ouvre par tirage au sort entre 09:59:45 et 10:00:00 : l'heure
+        servie est la fin de la fenêtre, et `opening_note` le dit (`null`
+        pour les autres places).
 
-        Par place (`exchanges`) : `status` = `open`, `break` (pause de midi de
-        Tokyo, 11:30–12:30, un état à part) ou `closed` ; `closed_reason` =
+        Par place (`exchanges`) : `status` = `open`, `break` (pause de midi :
+        Tokyo 11:30–12:30, Hong Kong 12:00–13:00 ; un état à part) ou `closed` ; `closed_reason` =
         `before_open`, `after_close`, `weekend` ou `holiday` ; `next_change`
         = `{to, at: {utc, local}}` ; `session` = la séance en cours, sinon la
         suivante (`open`, `close`, `break_start`/`break_end` ou `null`,
@@ -1857,7 +1861,7 @@ def register(server: FastMCP) -> None:
         `unscheduled_closures` : une fermeture imprévue (intempérie, deuil)
         n'est dans aucun calendrier. Enchères exclues (`scope`).
 
-        Enveloppe `{source, data}` ; `source: "computed"`. Environ 5 Ko.
+        Enveloppe `{source, data}` ; `source: "computed"`. Environ 6 Ko.
         """
         return await relay_get("/api/v1/markets/sessions", params={"at": at} if at else None)
 

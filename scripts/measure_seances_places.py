@@ -133,7 +133,12 @@ def comparer(mic: str, temoin: dict[str, Any]) -> dict[str, Any]:
     if h is None:
         out["C3"] = None
     else:
-        out["C3"] = (h["open"] == cal_h["open"] and h["close"] == cal_h["close"]
+        # §7, règle R1 (F11-0b-2) : une ouverture publiée comme fenêtre tirée
+        # au sort se juge à la FIN de la fenêtre, l'instant où elle est certaine.
+        fenetre = h.get("open_window")
+        ouverture = _hhmm(pd.Timestamp(f"2026-01-01 {fenetre['end']}", tz="UTC"), "UTC") if fenetre else h["open"]
+        out["C3_detail"]["ouverture_jugee"] = ouverture
+        out["C3"] = (ouverture == cal_h["open"] and h["close"] == cal_h["close"]
                      and h["break"] == cal_h["break"])
 
     out["C4"] = True

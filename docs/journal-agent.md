@@ -1,5 +1,24 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 10:30 UTC — pilote local (Opus) : F11-0b-3, Hong Kong servie, Séoul écartée (`#433`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:15 UTC. `#432` ouverte, CI en cours : cette branche en part (empilée, à fusionner après). `#339` sans adresse (pas de relance). (L'heure « 10:40 » de l'entrée précédente était une estimation : l'horloge disait 10:15 à ce réveil.)
+- **Choix** : dernière livraison = F11-0b-2 (back) ; aucune ligne front `PRÊT` → F11-0b-3, première `PRÊT`.
+- **Lu** (poste, sans JavaScript) : HKEX Calendar porte ses données dans le HTML ; KRX se lit par la requête de sa propre page.
+- **Hong Kong** : C1 26/26, C2 4/4 (12:00), C3 tenu par la règle 501 du règlement — la page des horaires seule (« Extended Morning Session » 12:00–13:00) aurait fait croire à l'absence de pause ; la règle 501A la réserve à quelques titres. Servie, huit places.
+- **Séoul** : 17 jours fermés publiés, 15 au calendrier 4.13.2 (3 juin, 17 juillet). Écartée, `holiday_list_differs`. Ligne **F11-0b-5** ajoutée (monter la bibliothèque, 4.13.3 annonce #574 ; #611 ouvert en amont).
+- **Fait** : 6 tests neufs, 42 verts sur les deux fichiers ; Phase 0 rejouée, sortie 0.
+- **Suite** : une `F…` si l'une est `PRÊT`, sinon F11-0b-4 (Paris).
+
+## 2026-11-20 10:40 UTC — pilote local (Opus) : F11-0b-2, Sydney recoupée (`#432`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 10:02 UTC. Aucune PR ouverte (back ni front). `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = F11-0b-1 (ligne back) ; aucune ligne front `PRÊT` (F1-F5, F17, F19 bloquées) → F11-0b-2, première `PRÊT`.
+- **Règle d'abord** (`a577f51`, §7) : ouverture tirée au sort servie à la FIN de sa fenêtre ; tolérance bornée à la fenêtre ; groupes de valeurs dits en texte.
+- **Lu** (depuis le poste) : « Open occurs at 09:59:45* (randomised 15 seconds) », au plus tôt 09:59:45 → fin 10:00:00 = calendrier. C1 12/12, C2 2/2 relus, inchangés.
+- **Fait** : XASX servie (sept places), `opening_note` ; 6 tests neufs, 35 verts sur les deux fichiers.
+- **Suite** : une `F…` si l'une est `PRÊT`, sinon F11-0b-3 (Hong Kong et Séoul).
+
 ## 2026-11-20 10:00 UTC — pilote local (Opus) : F11-0b-1, Francfort recoupée (`#430`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:25 UTC. `#428` verte, `#429` en CI : cette branche part de `#429` (empilée, à fusionner après). `#339` sans adresse (pas de relance).

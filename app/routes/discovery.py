@@ -248,10 +248,11 @@ async def sector_performance_route(request: Request) -> dict[str, Any]:
     if svc is None:
         sectors: dict[str, Any] = {k: None for k in yahoo_discovery.SECTOR_KEYS}
     else:
-        got = await asyncio.gather(
-            *(svc.get_sector(k) for k in yahoo_discovery.SECTOR_KEYS)
-        )
-        sectors = dict(zip(yahoo_discovery.SECTOR_KEYS, got))
+        # Un par un, comme `get_all_sectors` : D22-0 a mesuré qu'à froid les onze
+        # lectures simultanées rendent 1 à 9 secteurs sur 11 (Yahoo répond 401),
+        # contre 11 sur 11 cinq manches sur cinq en séquence (+1,7 s à froid).
+        # Les séries d'ETF ci-dessus restent en `gather` : 11 servies sur 40.
+        sectors = {k: await svc.get_sector(k) for k in yahoo_discovery.SECTOR_KEYS}
     rule = adjustment_rule_block("1d", "yfinance")
     data = sector_performance.build(
         dict(zip(symbols, series_list)), sectors, (rule or {}).get("default")

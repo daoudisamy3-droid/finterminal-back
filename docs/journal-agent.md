@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 20:10 UTC — pilote local (Sonnet) : la file complétée, F1 `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:59. Aucune PR ouverte. `#339` toujours sans adresse (pas de relance).
+- **Constat** : aucune ligne `PRÊT` ; « Reste à faire » n'a aucune feuille sans ligne. Reste le portage du labo (F1 à F4), que la décision du 2026-11-16 place après F6 à F10 : celles-ci sont toutes `LIVRÉ`.
+- **Fait** : F1 `PRÊT`, marquée Opus (conception, plusieurs modules). Aucun code. F2 attend son tour, F3 après F1, F4 après F3.
+- **Suite** : F1 au réveil suivant, relancé en Opus.
+
 ## 2026-11-20 16:30 UTC — pilote local (Sonnet) : F11-0b-4, Paris servie avec mention
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:08. `#439` (R29) en CI, non fusionnée. `#435` répondu par Daoudi : B.

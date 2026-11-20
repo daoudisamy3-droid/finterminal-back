@@ -481,6 +481,45 @@ def register(server: FastMCP) -> None:
         return await relay_get("/api/v1/portfolio/dca")
 
     @server.tool()
+    async def portfolio_dca_projection(
+        annual_rate_pct: float,
+        monthly_contribution: float,
+        months: int,
+    ) -> dict[str, Any]:
+        """Fourchette de la valeur finale d'un plan de versements mensuels.
+
+        LE RENDEMENT EST UNE HYPOTHÈSE QUE TU SAISIS (`annual_rate_pct`, taux
+        annuel effectif, aucun défaut), le versement aussi (`monthly_contribution`,
+        en euros, fin de mois) ; seul l'ALÉA vient de l'historique. Jamais une
+        prévision, jamais un conseil. Durée de 1 à 120 mois ; hors borne : 422.
+        Départ = valeur du portefeuille en euros aux clôtures de `as_of`.
+
+        `replay` est la fourchette SERVIE (p10, médiane, p90, moyenne, et
+        `below_paid_in_pct`, la part des chemins qui finissent sous le versé) :
+        rejeu des blocs de 21 séances de la série du bloc `portfolio_eur` de
+        `portfolio_risk` (mêmes séances, mêmes poids), recentrés sur le taux
+        saisi. `witness_normal` est le TÉMOIN log-normal à la σ de la même
+        série — elle égale `portfolio_eur.volatility.annualized_pct` — avec ses
+        écarts. `sensitivity` recalcule le témoin aux σ glissantes (126
+        séances) la plus basse et la plus haute, fenêtres datées : σ n'est pas
+        stable (mesuré 23,21 % à 33,87 %). `goal_simulator_fv_eur` est le
+        chiffre sans aléa aux mêmes saisies.
+
+        La fourchette est celle de la COMPOSITION DU JOUR : chaque versement
+        déplace les poids. Ni impôt, ni frais, ni inflation (`not_included`).
+        Série trop courte : `replay` à `null` avec `unavailable_reason`.
+        100 000 tirages, graine fixe : même saisie, mêmes chiffres. ~3 Ko.
+        """
+        return await relay_get(
+            "/api/v1/portfolio/dca/projection",
+            params={
+                "annual_rate_pct": annual_rate_pct,
+                "monthly_contribution": monthly_contribution,
+                "months": months,
+            },
+        )
+
+    @server.tool()
     async def portfolio_order_ticket(
         amount_eur: float | None = None,
         exchange: str | None = None,

@@ -27,6 +27,7 @@ from app.config_portfolio import (
 from app.db.database import get_db
 from app.db.models import PortfolioSettings, Transaction
 from app.exceptions import ImportAbortedError, SourceUnavailableError
+from app.services import dca_projection
 from app.services import dividend_calendar
 from app.services import mirr
 from app.services.fx import FXService
@@ -1284,7 +1285,16 @@ async def get_risk(
     tombe dégrade sa ligne, pas la réponse.
     """
     service: RiskService = request.app.state.risk
+    positions = await _risk_positions(request, db)
 
+    try:
+        return await service.compute(positions)
+    except SourceUnavailableError as e:
+        logger.warning("risk : sources indisponibles (%s)", e.reason)
+        raise HTTPException(503, "Sources de prix indisponibles")
+
+
+async def _risk_positions(request: Request, db: AsyncSession) -> list[dict[str, Any]]:
     result = await db.execute(select(Transaction).order_by(Transaction.date))
     transactions = [tx.to_dict() for tx in result.scalars().all()]
     # Meme raison qu'au `/summary` : `close_native` vient d'un historique
@@ -1294,13 +1304,60 @@ async def get_risk(
     splits = await load_split_map(
         request.app.state.yfinance, (tx["ticker"] for tx in transactions)
     )
-    positions = compute_positions(transactions, splits=splits)["open_positions"]
+    return compute_positions(transactions, splits=splits)["open_positions"]
+
+
+@router.get("/dca/projection")
+async def get_dca_projection(
+    request: Request,
+    annual_rate_pct: float = Query(..., description="taux annuel EFFECTIF saisi, en %, dans ]-99 ; 100]"),
+    monthly_contribution: float = Query(..., ge=0, description="versement mensuel, en euros"),
+    months: int = Query(..., ge=dca_projection.MIN_MONTHS, le=dca_projection.MAX_MONTHS, description="durée en mois"),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Fourchette de la valeur finale d'un plan de versements (R50, arbitrage `#418`).
+
+    Le rendement et le versement sont SAISIS, jamais proposés ; seul l'aléa
+    vient de l'historique. La série est celle du bloc `portfolio_eur` de
+    `/portfolio/risk` (mêmes séances intersectées, mêmes poids, par
+    `weighted_matrix`), le départ la valeur du portefeuille en euros aux
+    clôtures de `as_of`. Décisions et mesures : `docs/phase0/projection-versements.md`
+    — rejeu des blocs de 21 séances servi, normale en témoin, sensibilité aux
+    σ glissantes. Calcul de 0,4 s à 36 mois, 1,1 s à 120 mois, d'où la borne.
+
+    404 portefeuille vide, 503 aucune ligne n'a d'historique, 422 saisie hors
+    borne. Une série trop courte n'est pas une erreur : `replay` sort `null`
+    avec `unavailable_reason`, le chiffre de `goal_simulator` reste servi.
+    """
+    service: RiskService = request.app.state.risk
+    positions = await _risk_positions(request, db)
+    try:
+        series = await service.compute_eur_series(positions)
+    except SourceUnavailableError as e:
+        logger.warning("dca/projection : sources indisponibles (%s)", e.reason)
+        raise HTTPException(503, "Sources de prix indisponibles")
 
     try:
-        return await service.compute(positions)
-    except SourceUnavailableError as e:
-        logger.warning("risk : sources indisponibles (%s)", e.reason)
-        raise HTTPException(503, "Sources de prix indisponibles")
+        projection = await asyncio.to_thread(
+            dca_projection.project,
+            series["returns"],
+            annual_rate_pct,
+            present_value=series["eur_market_value"],
+            monthly_contribution=monthly_contribution,
+            months=months,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if series["reason"] is not None:
+        # La garde du bloc euro est plus précise que « historique court ».
+        projection["unavailable_reason"] = series["reason"]
+    return {
+        "as_of": series["as_of"],
+        "account_currency": "EUR",
+        "lines": series["lines"],
+        "present_value_basis": "valeur du portefeuille en euros aux clôtures de as_of, celle des poids du bloc portfolio_eur",
+        **projection,
+    }
 
 
 @router.get("/sizing")

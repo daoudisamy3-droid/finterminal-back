@@ -640,6 +640,44 @@ def pairwise_session_counts(
 # --- Bloc 1 : covariance empirique -------------------------------------------
 
 
+def weighted_matrix(
+    returns_by_ticker: Mapping[str, Mapping[date, float]],
+    weights_by_ticker: Mapping[str, float],
+    tickers: Sequence[str],
+) -> dict[str, Any]:
+    """Séances intersectées, poids et matrice des rendements d'un bloc.
+
+    La seule construction de la série du portefeuille : `covariance_block` en
+    tire Σ, la projection des versements (R50-2) `weights @ matrix`. Les deux
+    ne peuvent donc pas lire deux fenêtres différentes. `reason` nomme la
+    garde qui refuse, `None` sinon.
+    """
+    usable = [t for t in tickers if returns_by_ticker.get(t)]
+    out: dict[str, Any] = {
+        "reason": None, "usable": usable, "sessions": [], "weights": None, "matrix": None,
+    }
+    if len(usable) < 2:
+        out["reason"] = "insufficient_positions"
+        return out
+
+    sessions = intersect_sessions(returns_by_ticker, usable)
+    out["sessions"] = sessions
+    if len(sessions) < MIN_SESSIONS_PORTFOLIO:
+        out["reason"] = "insufficient_intersection"
+        return out
+
+    weights = np.array([weights_by_ticker.get(t, 0.0) for t in usable], dtype=float)
+    if not np.isfinite(weights).all() or weights.sum() <= 0:
+        out["reason"] = "no_market_value"
+        return out
+
+    out["weights"] = weights
+    out["matrix"] = np.array(
+        [[returns_by_ticker[t][d] for d in sessions] for t in usable], dtype=float
+    )
+    return out
+
+
 def covariance_block(
     returns_by_ticker: Mapping[str, Mapping[date, float]],
     weights_by_ticker: Mapping[str, float],
@@ -659,27 +697,16 @@ def covariance_block(
     usable = [t for t in tickers if returns_by_ticker.get(t)]
     pairwise = pairwise_session_counts(returns_by_ticker, usable)
 
-    if len(usable) < 2:
-        return _empty_portfolio_block(
-            "insufficient_positions", pairwise, tickers, quote_by_ticker
-        )
-
-    sessions = intersect_sessions(returns_by_ticker, usable)
-    if len(sessions) < MIN_SESSIONS_PORTFOLIO:
+    weighted = weighted_matrix(returns_by_ticker, weights_by_ticker, tickers)
+    if weighted["reason"] is not None:
         block = _empty_portfolio_block(
-            "insufficient_intersection", pairwise, tickers, quote_by_ticker
+            weighted["reason"], pairwise, tickers, quote_by_ticker
         )
-        block["n_sessions"] = len(sessions)
+        if weighted["reason"] == "insufficient_intersection":
+            block["n_sessions"] = len(weighted["sessions"])
         return block
-
-    weights = np.array([weights_by_ticker.get(t, 0.0) for t in usable], dtype=float)
-    if not np.isfinite(weights).all() or weights.sum() <= 0:
-        return _empty_portfolio_block(
-            "no_market_value", pairwise, tickers, quote_by_ticker
-        )
-
-    matrix = np.array(
-        [[returns_by_ticker[t][d] for d in sessions] for t in usable], dtype=float
+    sessions, weights, matrix = (
+        weighted["sessions"], weighted["weights"], weighted["matrix"]
     )
     covariance = np.cov(matrix, ddof=1)
     variance = float(weights @ covariance @ weights)
@@ -1314,6 +1341,60 @@ class RiskService:
         if cached is not None:
             return cached
 
+        quote_tickers, histories, eurusd = await self._load_inputs(positions, cutoff)
+
+        # numpy + arch sont bloquants et purement CPU : même idiome que
+        # yfinance et edgartools ailleurs dans le back, la boucle reste libre.
+        payload = await asyncio.to_thread(
+            self._assemble, positions, quote_tickers, histories, eurusd, cutoff
+        )
+        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
+        return payload
+
+    async def compute_eur_series(
+        self, positions: Sequence[Mapping[str, Any]]
+    ) -> dict[str, Any]:
+        """La série quotidienne du bloc `portfolio_eur`, `weights @ matrix`.
+
+        Mêmes lectures que `compute` (mêmes historiques en cache, même change
+        ECB), mêmes séances intersectées et mêmes poids par `weighted_matrix` :
+        la σ de cette série EST `portfolio_eur.volatility.annualized_pct` (même
+        ddof, même √252). Ni GARCH, ni contributions, ni cache propre : la
+        projection qui la lit coûte déjà ses tirages.
+
+        `eur_market_value` : la valeur du portefeuille en euros aux clôtures de
+        `as_of`, la même valorisation que les poids — le départ de la
+        projection. `reason` nomme la garde du bloc qui refuse, et la série est
+        alors vide.
+        """
+        if not positions:
+            raise OutOfCoverageError(
+                "portfolio",
+                "aucune position ouverte : il n'y a rien à mesurer",
+            )
+        cutoff = last_closed_session_date()
+        quote_tickers, histories, eurusd = await self._load_inputs(positions, cutoff)
+        series = await asyncio.to_thread(
+            self._series, positions, quote_tickers, histories, eurusd
+        )
+        tickers = [row["ticker"] for row in series["rows"]]
+        weighted = weighted_matrix(series["eur_returns"], series["eur_weights"], tickers)
+        returns: dict[date, float] = {}
+        if weighted["reason"] is None:
+            values = weighted["weights"] @ weighted["matrix"]
+            returns = dict(zip(weighted["sessions"], (float(v) for v in values)))
+        as_of = series["as_of"]
+        return {
+            "returns": returns,
+            "reason": weighted["reason"],
+            "as_of": (as_of or cutoff).isoformat(),
+            "eur_market_value": series["eur_market_value"],
+            "lines": len(tickers),
+        }
+
+    async def _load_inputs(
+        self, positions: Sequence[Mapping[str, Any]], cutoff: date
+    ) -> tuple[list[str], list[dict[date, float] | None], Mapping[str, float] | None]:
         window_start = cutoff - timedelta(days=int(365.25 * 5) + 1)
         # LE CHANGE EST CHARGÉ SANS CONDITION, et ce n'est plus l'optimisation
         # d'avant. Tant que seule la vue USD existait, un portefeuille 100 % US
@@ -1333,14 +1414,7 @@ class RiskService:
         histories = await asyncio.gather(
             *(self._load_closes(q, cutoff) for q in quote_tickers)
         )
-
-        # numpy + arch sont bloquants et purement CPU : même idiome que
-        # yfinance et edgartools ailleurs dans le back, la boucle reste libre.
-        payload = await asyncio.to_thread(
-            self._assemble, positions, quote_tickers, histories, eurusd, cutoff
-        )
-        await self.cache.set(cache_key, payload, CACHE_TTL["risk"])
-        return payload
+        return quote_tickers, list(histories), eurusd
 
     async def compute_ticker_volatility(self, symbol: str) -> dict[str, Any]:
         """Volatilité GARCH(1,1) d'un ticker isolé, dans SA devise de cotation.
@@ -1706,14 +1780,19 @@ class RiskService:
             return {}
         return info if isinstance(info, dict) else {}
 
-    def _assemble(
+    def _series(
         self,
         positions: Sequence[Mapping[str, Any]],
         quote_tickers: Sequence[str],
         histories: Sequence[dict[date, float] | None],
         eurusd: Mapping[str, float] | None,
-        cutoff: date,
     ) -> dict[str, Any]:
+        """Lignes, rendements et poids des deux vues, avant tout bloc.
+
+        Séparé de `_assemble` pour que la projection des versements (R50-2)
+        lise la MÊME série que le bloc `portfolio_eur`, sans GARCH et sans
+        seconde construction qui divergerait un jour sans crier.
+        """
         usd_closes: dict[str, dict[date, float]] = {}
         returns: dict[str, dict[date, float]] = {}
         # Seconde série, en devise de COMPTE. Elle vit à côté de la première et
@@ -1840,6 +1919,30 @@ class RiskService:
         )
         for row in rows:
             row["weight_eur"] = eur_weights.get(row["ticker"])
+
+        return {
+            "rows": rows,
+            "returns": returns,
+            "weights": weights,
+            "eur_returns": eur_returns,
+            "eur_weights": eur_weights,
+            "eur_market_value": eur_total,
+            "as_of": as_of,
+        }
+
+    def _assemble(
+        self,
+        positions: Sequence[Mapping[str, Any]],
+        quote_tickers: Sequence[str],
+        histories: Sequence[dict[date, float] | None],
+        eurusd: Mapping[str, float] | None,
+        cutoff: date,
+    ) -> dict[str, Any]:
+        series = self._series(positions, quote_tickers, histories, eurusd)
+        rows = series["rows"]
+        returns, weights = series["returns"], series["weights"]
+        eur_returns, eur_weights = series["eur_returns"], series["eur_weights"]
+        as_of = series["as_of"]
 
         tickers = [row["ticker"] for row in rows]
         # LE SYMBOLE DE COTATION EST UNE DONNÉE, PAS UNE DÉDUCTION : c'est

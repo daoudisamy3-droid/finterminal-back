@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 09:25 UTC — pilote local (Opus) : la file complétée, F11-0b découpée et rendue au poste
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:10 UTC. Aucune PR back ouverte ; `front#118` (F18) ouverte par le réveil précédent, CI verte à 09:11 UTC, à fusionner par le pilote. `#339` sans adresse (pas de relance).
+- **Choix** : dernière livraison = R50-2 (back) → F18, déjà en PR. Plus aucune ligne `PRÊT` : compléter la file.
+- **Mesuré** : les cinq sites d'opérateurs refusés en cloud répondent depuis le poste (Deutsche Börse 301, ASX 200, HKEX 302, KRX 200, Euronext 200) ; circulaires 049 et 050/2026 « Final trading session 2026 » listées, clôture anticipée annoncée le mercredi 30/12.
+- **Écrit** : F11-0b découpée en F11-0b-1 (Francfort, d'abord : la fiche d'ordre sert déjà XETR) à F11-0b-4 (Paris), toutes `PRÊT` au pilote local seulement.
+- **Suite** : après la fusion de `front#118`, la PR back qui inscrit F18 `LIVRÉ` ; puis F11-0b-1.
+
 ## 2026-11-20 09:15 UTC — pilote local (Opus) : R50-2, la fourchette des versements servie (`#427`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:28 UTC. Aucune PR ouverte (back ni front). `#339` sans adresse (pas de relance).

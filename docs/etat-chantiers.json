@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-20 10:00 UTC",
-      "reveil_precedent": "2026-11-20 10:00 UTC (pilote local, Opus) — F11-0b-1 : Francfort recoupée, XETR servie dans les séances (#430)",
-      "reveil_prochain": "prochain réveil : une ligne F… si l'une est PRÊT, sinon F11-0b-2 (Sydney) ; les lignes SEC dès l adresse de #339",
+      "mis_a_jour": "2026-11-20 10:40 UTC",
+      "reveil_precedent": "2026-11-20 10:40 UTC (pilote local, Opus) — F11-0b-2 : Sydney recoupée, XASX servie dans les séances (#432)",
+      "reveil_prochain": "prochain réveil : une ligne F… si l'une est PRÊT, sinon F11-0b-3 (Hong Kong et Séoul) ; les lignes SEC dès l adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 181 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 182 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 237 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 3 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 3 }
@@ -90,7 +90,7 @@
     { "ref": "F11-0", "type": "lot", "titre": "Back — séances des places : Phase 0", "etat": "LIVRÉ", "pr": "#397", "note": "exchange_calendars au crible (Apache-2.0, actif, déjà épinglé). Aucun écart de jour : 119 fermetures publiées sur huit places, 119 au calendrier. Servies : XNYS, XNAS, XTSE, XLON, XTKS. Écartées sur une heure : Paris, Francfort, Sydney ; Hong Kong et Séoul illisibles. docs/phase0/seances-places.md" },
     { "ref": "F11-1", "type": "lot", "titre": "Back — route « séances des places » et outil MCP", "etat": "LIVRÉ", "pr": "#399", "note": "Route /api/v1/markets/sessions et outil markets_sessions (115). Cinq places : ouverte, en pause (Tokyo 11:30–12:30, un état à part) ou fermée avec sa cause (avant l'ouverture, après la clôture, week-end, férié), prochain changement, séance en cours ou suivante. Les cinq autres places nommées avec leur cause, jamais un état ; fermeture imprévue dite. 20 tests sur des attendus des pages d'opérateurs. Clôt R53." },
     { "ref": "F11-0b-1", "type": "lot", "titre": "Back — séances des places : Francfort (XETR)", "etat": "LIVRÉ", "pr": "#430", "note": "Annonce « Final trading session on 30 December 2026 » de Deutsche Börse (vers laquelle renvoient les circulaires 049 et 050/2026, sans heure) : appel de clôture à 14:00 CET, l'heure du calendrier. C1 10/10, C2 1/1, C3 09:00-17:30 : XETR entre dans /markets/sessions (six places). La fiche d'ordre n'a rien à corriger. Réserve : 30/12/2027 non recoupé (circulaire fin octobre 2027)." },
-    { "ref": "F11-0b-2", "type": "lot", "titre": "Back — séances des places : Sydney (XASX)", "etat": "PRÊT", "pr": "—", "note": "Pilote local seulement. Fixer d'avance la règle de l'ouverture aléatoire (09:59:45 au calendrier contre 10:00 publié), puis recouper les fermetures publiées." },
+    { "ref": "F11-0b-2", "type": "lot", "titre": "Back — séances des places : Sydney (XASX)", "etat": "LIVRÉ", "pr": "#432", "note": "Règle poussée avant la relecture : l'ouverture tirée au sort (09:59:45 + 15 s) se sert à la fin de sa fenêtre, 10:00:00, l'heure du calendrier. Fermetures et clôtures anticipées relues, inchangées. Sydney servie dans les séances (sept places), la fenêtre dite dans opening_note." },
     { "ref": "F11-0b-3", "type": "lot", "titre": "Back — séances des places : Hong Kong (XHKG) et Séoul (XKRX)", "etat": "PRÊT", "pr": "—", "note": "Pilote local seulement. Trouver une liste de jours fériés lisible chez HKEX et KRX, la déposer, recouper au calendrier ; introuvable → BLOQUÉ avec l'URL essayée." },
     { "ref": "F11-0b-4", "type": "lot", "titre": "Back — séances des places : Paris (XPAR)", "etat": "PRÊT", "pr": "—", "note": "Pilote local seulement, la dernière des quatre. Chercher l'annexe publique de fin d'année des Instructions 4-01/4-03 ; si seule la connexion client Euronext sert les horaires, un ticket arbitrage." },
     { "ref": "F12-0", "type": "lot", "titre": "Back — performances sectorielles : Phase 0", "etat": "LIVRÉ", "pr": "#400", "note": "C1 11/11, C4 bijection ETF SPDR / secteur Yahoo 11/11, C5 4 002 o. C2 échoue 0/11 : la fenêtre 1y de Yahoo commence 2 jours après la borne d'un an, d'où period=2y. Clôture ajustée : rendement, distributions réinvesties." },
@@ -280,6 +280,7 @@
     { "ref": "D22", "type": "dette", "titre": "les poids Yahoo des performances sectorielles disparaissent quand Yahoo refuse une partie des onze secteurs lus en même temps", "etat": "LIVRÉ", "pr": "#405", "note": "Découpée le 2026-11-20 : D22-0 (mesure), D22-1 (code). D22-0 LIVRÉE (#404) : rejouée sans cache, chaque manche dans un processus neuf (l'état d'après un redéploiement), la lecture simultanée des onze secteurs rend 1, 6, 9, 11 et 6 secteurs sur 11, bornée à 3 ou 2 elle refuse encore, un par un 11 sur 11 cinq fois (4,27 s en médiane contre 2,59 s). D22-1 LIVRÉE : la route lit les onze secteurs un par un, test : jamais deux lectures en parallèle ; ~1,7 s de plus à la première lecture du jour, règle de #401, performances et cache inchangés." }
   ],
   "journal": [
+    { "date": "2026-11-20 10:40 UTC", "etape": "Pilote local (Opus) : F11-0b-2, les horaires de Sydney vérifiés", "resultat": "La Bourse de Sydney ouvre par tirage au sort entre 9h59m45 et 10h00 : FinTerminal affiche 10h00, l'heure à partir de laquelle elle est sûrement ouverte, et le dit. Jours fériés et fermetures anticipées relus, identiques. Sydney apparaît dans l'onglet Séances de la page Marchés (PR #432).", "suite": "Une ligne front si l'une est prête, sinon Hong Kong et Séoul (F11-0b-3)." },
     { "date": "2026-11-20 10:00 UTC", "etape": "Pilote local (Opus) : F11-0b-1, les horaires de Francfort vérifiés", "resultat": "L'annonce officielle de la Bourse de Francfort confirme que le 30 décembre la séance s'arrête à 14h : c'est l'heure que FinTerminal avait déjà, il n'y a rien eu à corriger. Francfort apparaît maintenant dans l'onglet Séances de la page Marchés (PR #430).", "suite": "Une ligne front si l'une est prête, sinon Sydney (F11-0b-2)." },
     { "date": "2026-11-20 09:25 UTC", "etape": "Pilote local (Opus) : la file de travail complétée", "resultat": "Les horaires de Francfort, Sydney, Hong Kong, Séoul et Paris étaient bloqués parce que les serveurs de nuit n'atteignent pas les sites des bourses ; ton poste, lui, les atteint. Ces quatre étapes sont remises dans la file.", "suite": "Inscrire l'écran de la fourchette des versements comme livré, puis Francfort." },
     { "date": "2026-11-20 09:15 UTC", "etape": "Pilote local (Opus) : R50-2, la fourchette des versements branchée sur l'application", "resultat": "Le calcul de la fourchette est maintenant servi, sur exactement la même série de ton portefeuille que la page Risque (même volatilité, vérifiée au chiffre près). Rien à l'écran encore.", "suite": "F18 : l'écran de la projection à 3 ans, dans la page Portefeuille." },

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-20 00:45 UTC — pilote local (Opus) : F14 notée livrée, dette D22 ouverte
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 00:35 UTC. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse (pas de relance).
+- **Constat** : `front#115` (F14, carte des secteurs) fusionnée à 00:30 UTC ; la ligne était encore `PRÊT`. Aucune ligne back `PRÊT` : l'alternance tombe d'elle-même.
+- **Écrit** : F14 `LIVRÉ` `front#115`, avec ce que la PR front a mesuré (44 valeurs identiques à la production, `check:markets-sector-performance` 50, smoke 22/22).
+- **Dette D22** : `front#115` a mesuré que Yahoo refuse en 401 une partie des onze secteurs lus en même temps (7 sur 11 en production), ce qui retire les onze poids. **Intermittent** : relu au MCP à 00:40 UTC, onze poids servis. `PRÊT`, Phase 0 d'abord.
+- **Suite** : D22 (back) ; puis compléter la file depuis « Reste à faire ».
+
 ## 2026-11-19 23:55 UTC — pilote local (Opus) : F13 notée livrée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:46 UTC. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse (pas de relance).

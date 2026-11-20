@@ -75,6 +75,30 @@ la durée de l'étape des séries et celle de l'étape des secteurs, en secondes
   poids seulement si les onze répondent et que la bijection `top_etfs` tient),
   les performances (elles ne dépendent pas des poids), le cache de 24 h.
 
+## 2 bis. Amendement du 2026-11-20, après la première lecture et avant la seconde
+
+La première lecture (§4.1) n'a vu de refus que dans **la toute première
+manche du processus** — un `simultane`, tombé premier par la rotation. L'état
+que §1 ne faisait pas varier est donc l'état **à froid** : un processus neuf,
+sans cookie ni crumb, celui que la production retrouve après chaque
+redéploiement. `borne3`, `borne2` et `sequentiel` n'y ont jamais été exposés :
+choisir `borne3` sur cette seule lecture serait choisir sans preuve. Cet
+amendement est commité avant la seconde lecture.
+
+- **Manche à froid** : la même manche que §1 (séries puis secteurs), mais
+  chacune dans **un processus Python neuf**, qui construit ses services, joue
+  une manche et sort. Cinq manches à froid par mode, ordre tournant comme en
+  §1, trois secondes entre deux processus.
+- **C1 bis** : en `simultane`, au moins une manche à froid sur cinq a un
+  secteur refusé. Sinon `non_reproduit` à froid non plus.
+- **C2 bis** : `sequentiel` rend onze sur onze dans cinq manches à froid sur
+  cinq.
+- **C3 bis — remplace C3 pour le choix** : parmi `borne3`, `borne2`,
+  `sequentiel`, dans cet ordre, la première qui tient onze sur onze dans **cinq
+  manches à froid sur cinq ET cinq manches à chaud sur cinq** (§4.1), avec les
+  mêmes bornes de durée (médiane ≤ 15 s, pire < 20 s), mesurées sur les
+  manches à froid (elles portent le coût de l'import et de la poignée de main).
+
 ## 3. Rejouer
 
 ```
@@ -89,5 +113,23 @@ la durée de l'étape des séries et celle de l'étape des secteurs, en secondes
 d'écrit.
 
 ## 4. Résultat
+
+### 4.1 Première lecture — un seul processus (à chaud)
+
+Lue sur le poste le 2026-11-20 de 00:44 à 00:46 UTC, yfinance 0.2.66, vingt manches.
+
+| mode | secteurs lus par manche | médiane (s) | pire (s) | messages « 401 » |
+|---|---|---|---|---|
+| `simultane` | 9, 11, 11, 11, 11 | 1,71 | 2,85 | 2 |
+| `borne3` | 11 ×5 | 2,09 | 2,54 | 0 |
+| `borne2` | 11 ×5 | 2,16 | 2,21 | 0 |
+| `sequentiel` | 11 ×5 | 3,29 | 3,42 | 0 |
+
+Les deux refus (`healthcare`, `industrials`, aperçu vide) et les deux 401 sont
+**tous dans la manche 0**, la première du processus. C1 et C2 passent ; C3
+désignerait `borne3`, mais aucun mode autre que `simultane` n'a joué à froid :
+d'où l'amendement §2 bis.
+
+### 4.2 Seconde lecture — chaque manche dans un processus neuf (à froid)
 
 À remplir après la lecture.

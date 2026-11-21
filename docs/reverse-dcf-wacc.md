@@ -78,7 +78,8 @@ vérifie l'aller-retour exact.
 
 ## 2. La prime de risque — provenance exacte, et pourquoi une constante
 
-**Valeur servie : 4,09 %, au 2026-09-01**, prime **implicite** du S&P 500
+**Valeur servie : 3,79 %, au 2026-11-01** (relue le 2026-11-21, dette D23 ;
+4,09 % au 2026-09-01 à la livraison), prime **implicite** du S&P 500
 publiée mensuellement et gratuitement par **Aswath Damodaran (NYU Stern)** :
 taux d'actualisation qui égalise le niveau de l'indice et la valeur actuelle
 des flux attendus (dividendes et rachats), moins le rendement du Trésor US à

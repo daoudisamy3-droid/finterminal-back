@@ -111,6 +111,30 @@ def cost_block(symbol: str) -> dict[str, Any]:
     )
 
 
+# Les valeurs FIGÉES de ce fichier (WACC d'AAPL 9,49 %, croissance implicite
+# 18,5 %, grille 14,3-22,0 %) ont été mesurées le 2026-09-18 à la prime de ce
+# jour-là. La constante `dcf.EQUITY_RISK_PREMIUM` change chaque mois
+# (`scripts.measure_equity_risk_premium`) : épingler ces témoins sur elle les
+# ferait casser à chaque mise à jour (D23, 2026-11-21), et les réécrire chaque
+# mois retirerait la garde contre une dérive. Ils restent donc calculés à LEUR
+# prime, passée par la surcharge publique ; les recalculs à la main, eux,
+# suivent la constante.
+ANCHOR_PREMIUM = 0.0409
+
+
+@lru_cache(maxsize=None)
+def anchored_cost_block(symbol: str) -> dict[str, Any]:
+    return dcf.build_cost_of_capital(
+        symbol, fundamentals(symbol), market(symbol), rates(), beta(symbol),
+        equity_risk_premium=ANCHOR_PREMIUM,
+    )
+
+
+@lru_cache(maxsize=None)
+def anchored_dcf_block(symbol: str) -> dict[str, Any]:
+    return dcf.build_dcf(anchored_cost_block(symbol), fundamentals(symbol))
+
+
 @lru_cache(maxsize=None)
 def dcf_block(symbol: str, horizon: int = 10, include_wc: bool = False) -> dict[str, Any]:
     return dcf.build_dcf(
@@ -624,8 +648,9 @@ def test_the_wacc_of_apple_is_recomputed_by_hand():
     assert block["wacc"]["weight_equity"] == pytest.approx(weight_equity, rel=REL)
     assert block["wacc"]["value"] == pytest.approx(expected, rel=REL)
     # Valeur figée au 2026-09-18, pour qu'une dérive se voie sans relire la
-    # formule : 9,49 % sur un cours de 337 $ et un taux 10 ans de 5,01 %.
-    assert block["wacc"]["value"] == pytest.approx(0.0949, abs=5e-5)
+    # formule : 9,49 % sur un cours de 337 $ et un taux 10 ans de 5,01 %, à la
+    # prime de ce jour-là (`ANCHOR_PREMIUM`).
+    assert anchored_cost_block("AAPL")["wacc"]["value"] == pytest.approx(0.0949, abs=5e-5)
 
 
 def test_a_debt_free_issuer_gets_a_wacc_equal_to_its_cost_of_equity():
@@ -1385,8 +1410,9 @@ def test_the_implied_growth_of_apple_is_recomputed_by_hand():
         block["params"]["terminal_growth"]["value"],
     )
     assert replayed == pytest.approx(market_ev, rel=1e-9)
-    # Valeur figée au 2026-09-18 : 18,5 % par an sur dix ans.
-    assert growth == pytest.approx(0.1851, abs=5e-4)
+    # Valeur figée au 2026-09-18 : 18,5 % par an sur dix ans, à `ANCHOR_PREMIUM`.
+    anchored = anchored_dcf_block("AAPL")["reverse_dcf"]["implied_growth"]["value"]
+    assert anchored == pytest.approx(0.1851, abs=5e-4)
 
 
 def test_the_implied_growth_is_served_against_the_real_history():
@@ -1604,9 +1630,9 @@ def test_the_grid_moves_in_the_directions_a_reader_expects():
 def test_the_grid_spread_is_wide_enough_to_be_worth_reading():
     """La mesure qui justifie la règle 2 : sur AAPL au 2026-09-18, la
     croissance implicite va de 14,3 % à 22,0 % d'une cellule à l'autre. Un
-    chiffre unique y serait trompeur."""
+    chiffre unique y serait trompeur. Grille centrée sur `ANCHOR_PREMIUM`."""
     values = [c["implied_growth"]
-              for c in dcf_block("AAPL")["reverse_dcf"]["sensitivity"]["cells"]]
+              for c in anchored_dcf_block("AAPL")["reverse_dcf"]["sensitivity"]["cells"]]
     assert min(values) == pytest.approx(0.1425, abs=1e-3)
     assert max(values) == pytest.approx(0.2199, abs=1e-3)
 

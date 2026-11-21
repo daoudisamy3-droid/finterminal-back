@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 05:38 UTC — pilote local (Opus) : D23, la prime de risque remise au mois ; onze livraisons revérifiées
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:38. Aucune PR ouverte (back ni front). `#442` et `#339` sans nouvelle réponse, pas de relance.
+- **Constat** : aucune ligne `PRÊT`, et « Reste à faire » n'a plus de feuille sans ligne. Pris à la place : les 26 livraisons marquées « payload à vérifier après déploiement ».
+- **Vérifié au MCP** (les onze qui portent un attendu écrit) : R36-1, R37-1, R39-1, R41-1, R48-1, R50-2, R58-1, R59-1, R62-1, D18, D19 — **onze sur onze tiennent** (R50-2 : 29,273890 contre 29,273889, écart de 3·10⁻⁷ point).
+- **Trouvé** : la prime de risque actions servie (4,09 %, septembre) avait 81 jours, `stale: true` sur tous les modèles de valorisation → dette **D23**, livrée en `#445` : 3,79 % au 2026-11-01, source déposée.
+- **Suite** : passer ces onze lignes « vérifiées » dans la file, et ajouter la ligne front des mentions de Sydney et Paris (`opening_note`, `closing_note`) non affichées ; F1-b attend `#442`.
+
 ## 2026-11-20 23:15 UTC — pilote local (Sonnet) : F1-a LIVRÉ, la file n'a plus de ligne PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:09. Aucune PR back ni front ouverte. `#442` et `#339` sans nouvelle réponse, pas de relance.

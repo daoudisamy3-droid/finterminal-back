@@ -22,6 +22,7 @@ from fastapi.testclient import TestClient
 from app.exceptions import OutOfCoverageError
 from app.main import out_of_coverage_handler
 from app.routes.ticker import router
+from app.services import dcf
 from app.services import equity_models as em
 from tests.conftest import FakeCache
 
@@ -292,7 +293,11 @@ def test_a_bank_gets_a_cost_of_equity_and_a_ddm() -> None:
     """JPM : `/cost-of-capital` sort `not_applicable` ; le MEDAF, lui, est servi."""
     got = _payload("JPM")
     assert got["balance_sheet"] == "unclassified"
-    assert got["cost_of_equity"]["value"] == pytest.approx(0.04 + 0.0409)
+    # La prime est la constante MENSUELLE de `dcf` (mise à jour par
+    # `scripts.measure_equity_risk_premium`) : le test porte la formule du
+    # MEDAF, pas le mois de la prime — épinglée en dur, elle cassait à D23.
+    erp = dcf.EQUITY_RISK_PREMIUM["value"]
+    assert got["cost_of_equity"]["value"] == pytest.approx(0.04 + erp)
     assert got["cost_of_equity"]["balance_sheet_note"]
     assert got["ddm"]["status"] == "computed"
     assert any("préférence" in line for line in got["limits"])
@@ -410,7 +415,10 @@ def test_the_route_serves_a_bank_with_its_cost_of_equity(client: TestClient) -> 
     body = response.json()
     assert body["family"] == "equity_valuation" and body["symbol"] == "JPM"
     data = body["data"]
-    assert data["cost_of_equity"]["value"] == pytest.approx(0.0809)
+    # 4 % de taux sans risque + prime mensuelle de `dcf` à bêta 1 (cf. D23).
+    assert data["cost_of_equity"]["value"] == pytest.approx(
+        0.04 + dcf.EQUITY_RISK_PREMIUM["value"]
+    )
     assert data["dividends"]["source"] == "yfinance"
     assert data["ddm"]["reverse_gordon"]["value"] is not None
     # Aucune prévision servie : le residual income le dit, il ne s'invente pas.

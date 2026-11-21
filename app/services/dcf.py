@@ -204,8 +204,8 @@ FORMULA_DOC = "docs/reverse-dcf-wacc.md"
 # `age_days` servi dans le payload dépasse `ERP_STALE_AFTER_DAYS` — le payload
 # le dit lui-même (`stale: true`), personne n'a à s'en souvenir.
 EQUITY_RISK_PREMIUM: dict[str, Any] = {
-    "value": 0.0409,
-    "as_of": "2026-09-01",
+    "value": 0.0379,
+    "as_of": "2026-11-01",
     "author": "Aswath Damodaran (NYU Stern)",
     "method": (
         "prime de risque IMPLICITE du S&P 500 : taux d'actualisation qui égalise "
@@ -215,11 +215,13 @@ EQUITY_RISK_PREMIUM: dict[str, Any] = {
     ),
     "reference_url": "https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx",
     "reference_page": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
-    "measured_on": "2026-09-18",
+    "measured_on": "2026-11-21",
     "update_procedure": "python -m scripts.measure_equity_risk_premium",
     # Contexte de la mesure, servi pour que la prime soit relisible sans
     # rouvrir le fichier : indice et taux 10 ans du même mois.
-    "context": {"sp500_level": 7686.0, "us_treasury_10y": 0.0475},
+    # Relu le 2026-11-21 (dette D23) : la ligne de septembre du classeur est
+    # inchangée, seule la ligne du mois manquait — 81 jours d'âge servis.
+    "context": {"sp500_level": 7580.0, "us_treasury_10y": 0.0494},
 }
 
 # Au-delà, le payload sert `stale: true`. 45 jours : la publication est

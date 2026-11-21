@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 17:45 UTC — pilote local (Opus) : F1-f-2 passe LIVRÉ, F1-f-3 ouverte (front#128)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:21. Aucune PR ouverte, back ou front. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#127` (le Portefeuille en huit sous-onglets) fusionnée à 17:17 UTC : F1-f-2 `LIVRÉ`. Dernière ligne livrée = front, mais aucune ligne back `PRÊT` : prise de F1-f-3.
+- **Fait** : `front#128` — Macro, Actualités, Fonds et Outils lisent leur sous-onglet dans l'adresse, chacun ne lance que ses requêtes ; les tableaux de bord macro ne sont plus lus que par leurs quatre blocs, et leur panne ne masque plus toute la page. Build 0, 69 `check:*` à 0, Vitest 282/282, smoke 82/82.
+- **Suite** : passer F1-f-3 `LIVRÉ` après la fusion de `front#128`. Ensuite plus aucune ligne `PRÊT` : les lignes SEC attendent l'adresse de `#339`, les six feuilles à arbitrer ont leur ticket, F2 à F4 sont des portages du labo encore `BLOQUÉ`.
+
 ## 2026-11-21 16:40 UTC — pilote local (Sonnet) : F1-d2 et F1-f-1 passent LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:30. Aucune PR ouverte, back ou front. `#339` sans réponse nouvelle, pas de relance.

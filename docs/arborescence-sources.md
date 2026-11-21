@@ -2,7 +2,7 @@
 
 Arborescence arrêtée le 2026-09-16 (base de comparaison : `finterminal-back@5264e39`, `finterminal-front@701f826`, `AUDIT_DATA.md` du 14/09).
 **Avancement relu le 2026-10-24** sur `finterminal-back@580ac52` et `finterminal-front@c331e78`.
-**Recalé le 2026-11-09 (dette D5), et ce que ce recalage NE fait pas est dit :** l’agent MCP porte **90 outils** et non 81 — relus par `list_tools()`, jamais recopiés — et la suite hors réseau collecte **4 182 tests**. Les trois listes de ce fichier n’ont PAS été régénérées : elles datent du 2026-10-24, donc elles ignorent les vingt PR du 8 et du 9 novembre. **Le bloc « équipe du fonds » (lots 0 à 14) n’a jamais vécu ici** : sa file d’exécution est `docs/chantiers.md`, son état machine `docs/etat-chantiers.json`, et sa vue l’artefact. Le re-dériver depuis la page est un chantier à part, et il est nommé plutôt que fait à moitié — une liste reconstruite de mémoire serait pire que celle qui porte sa date.
+**Listes d’état redérivées le 2026-11-21 (dette D5), depuis la source mesurée de l’artefact « Arborescence FinTerminal » :** « Livrés », « Livrés en partie », les trois priorités de « À faire », « Décisions à prendre avant de coder » et « Tranché : refusé » ne datent plus du 2026-10-24. L’agent MCP porte **117 outils**, recomptés par `list_tools()` et jamais recopiés. **Règle de texte, dite plutôt que supposée** : pour les listes d’état, quand l’artefact porte une note de livraison ou de refus — datée et mesurée — c’est elle qui est écrite, parce qu’elle est plus récente que ce fichier ; sinon le texte déjà présent ici est reconduit tel quel. Pour la colonne « Pourquoi » de « À faire », qui porte le motif d’origine et non un état, **le plus riche des deux textes est gardé** — ce qui laisse remonter le verdict quand une feuille a été tranchée depuis. Aucun texte n’est résumé ni réécrit pour l’occasion. **Ce qui n’est PAS redérivé, et doit être lu avec sa date :** la table des PR de « Livré en production » (elle s’arrête au 19 septembre et la liste complète, 342 livraisons nommées une par une jusqu’à back #451, vit dans l’artefact), et « Détail par onglet », qui est le catalogue d’origine et ne porte aucune colonne d’état. **Le bloc « équipe du fonds » (lots 0 à 29) ne vit pas ici** : sa file est `docs/chantiers.md`, son état `docs/etat-chantiers.json`, sa vue l’artefact.
 **Ce fichier est la copie COMMITÉE d’une page vivante** : la vue à jour est l’artefact « Arborescence FinTerminal », et ses compteurs sont DÉRIVÉS de ses données — le statut d’un élément s’y lit en cherchant son libellé exact dans `DONE`, `PARTIEL` puis `REFUSE`. Les trois listes ci-dessous ont été reconstruites depuis cette source le 2026-10-17, après avoir dérivé d’un mois : elles annonçaient 63 livrés quand la page en comptait 77.
 Règles : rien de payant (clé gratuite sans carte acceptée), aucun doublon avec l’existant, remplacement seulement si meilleur, scraping gardé mais signalé.
 
@@ -54,7 +54,7 @@ Mergé en squash et vérifié sur la production du 16 au 19 septembre 2026 (37 l
 | back #127 | La suite de tests quitte le poste de travail | Cinq exécutions tuées par la mémoire (7,7 Go, 2 pris par les navigateurs). Vérifiée sur GitHub en 4 min — et son premier passage a trouvé `aiosqlite` installé en local et déclaré nulle part |
 | front #63 | Un compteur de doc qui avait dérivé | 286 assertions annoncées contre 287 comptées, et la raison pour laquelle une fixture reste datée d'avant #123 est désormais écrite |
 
-**État au 2026-10-24 : 78 livrés, 7 livrés en partie, 51 à faire, 6 décisions à prendre, 5 écartés sur mesure.**
+**État au 2026-11-21 : 119 livrés, 31 livrés en partie, 25 à faire, 0 décision à prendre, 7 écartés sur mesure** — soit 119 feuilles livrées sur 175 (68,0 %), les 7 écartées étant hors du total.
 Soit **55 % de l’arborescence livrée** (78 sur 142, les écartés étant hors total : une décision prise n’est pas un retard). 54,93 % exactement.
 **Et la barre a bougé de DEUX points pour UNE seule case cochée** — c’est arithmétique, pas une faveur : le lot 10b5-1 livre une feuille et en écarte **deux sur mesure**, et un élément écarté quitte le dénominateur. 77/144 = 53,47 % devient 78/142 = 54,93 %. Une décision prise n’est pas un retard, mais elle n’est pas non plus une livraison : ce qui a été ajouté au terminal, c’est **une** feuille.
 Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur le poste, qui n’y arrive plus), outils MCP 46 → **80** (relus par `list_tools()`, qui compte des outils enregistrés et non des décorateurs), onglets de la fiche 9 → 12, sections Macro 5 → 14, contrôles du front 9 → 18 scripts et 2 216 vérifications, refresh automatiques 1 non confirmé → 5 prouvés en exécution dont un surveillant.
@@ -65,95 +65,159 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 
 | Élément | Section | PR |
 |---|---|---|
-| Historique FRED complet (observation_start, units, frequency) | Socle technique | back #99 |
-| FMP sorti de la tête des chaînes, cache négatif sur les refus | Socle technique | back #111 |
-| Libellés corrigés : « DXY » → « Dollar large (Fed) », BCE MRR → DFR | Socle technique | back #99 + front #54 |
-| Repli prix quotidien TwelveData time_series | Socle technique | back #111 |
-| Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Socle technique | back #111 + #116 + #122 · 5 crons Railway |
-| Nettoyage : twelvedata.get_news, 9 méthodes mortes | Socle technique | back #111 |
-| Bandeau d’alertes de dépôt : NT 10-K/Q, 10-K/A, 8-K 4.02, 4.01, 5.02, 1.05 | Fiche ticker › Vue d’ensemble | back #108 |
+| Actualités générales du marché | Actualités | back #148 + front #68 |
+| Documents du FOMC | Actualités | back #389 + #391 · front #111 |
+| Indicateurs dérivés : drawdown, bêta, force relative, VaR | Agent MCP | back #102 |
+| OHLCV hebdomadaire et mensuel | Agent MCP | back #151 |
+| Outil multi-tickers (comparaison, watchlist) | Agent MCP | back #186 (lot 4) |
+| Un outil par nouvelle route, mêmes règles (lecture seule, 200 Ko) | Agent MCP | back #100 à #107 |
+| Croissance attendue du titre contre l’indice | Fiche ticker › Analystes | back #100 + front #55 |
+| Estimations CA et BPA (earnings_estimate, revenue_estimate) | Fiche ticker › Analystes | back #100 + front #55 |
+| Historique des révisions d’estimations | Fiche ticker › Analystes | back #100 + front #55 |
+| Objectif de cours médian | Fiche ticker › Analystes | back #100 + front #55 |
+| Relèvements et abaissements datés, par courtier | Fiche ticker › Analystes | back #100 + front #55 |
+| Comptes IFRS des émetteurs étrangers (ifrs-full) | Fiche ticker › Fondamentaux | back #101 + #117 + front #61 |
+| Historique du nombre d’actions (get_shares_full, dei) | Fiche ticker › Fondamentaux | back #109 |
+| Postes manquants : intérêts, impôt, D&A, SBC, dette CT, actions diluées, dividendes versés, rachats, R&D, goodwill, stocks, créances | Fiche ticker › Fondamentaux | back #101 |
+| TTM hors US (ttm_income_stmt, ttm_cashflow) | Fiche ticker › Fondamentaux | back #152 + front #70 |
+| Statut manuel : verdict, source, date, péremption | Fiche ticker › Halal | front #54 |
+| Actualités hors US en repli | Fiche ticker › News & Filings | back #355 + #357 + #358 · front #101 |
+| Liste des dépôts et recherche plein texte | Fiche ticker › News & Filings | front #54 |
 | Drawdown maximal, graphique « underwater », durée de récupération | Fiche ticker › Prix & Graphique | back #102 + front #56 |
 | Force relative contre l’indice, rendements glissants | Fiche ticker › Prix & Graphique | back #102 + front #56 |
-| Postes manquants : intérêts, impôt, D&A, SBC, dette CT, actions diluées, dividendes versés, rachats, R&D, goodwill, stocks, créances | Fiche ticker › Fondamentaux | back #101 |
-| Historique du nombre d’actions (get_shares_full, dei) | Fiche ticker › Fondamentaux | back #109 |
+| Indicateurs techniques servis par l’API (aujourd’hui calculés dans le front) | Fiche ticker › Prix & Graphique | back #333 + #334 · front #96 |
+| Métadonnées : première cotation, place, fuseau (history_metadata) | Fiche ticker › Prix & Graphique | back #336 + #337 · front #98 |
+| Altman Z et Z″ (non-industriels) | Fiche ticker › Qualité | back #103 + front #56 |
+| Beneish M-score et accruals de Sloan | Fiche ticker › Qualité | back #103 + front #56 |
+| DuPont à 3 et 5 facteurs | Fiche ticker › Qualité | back #103 + front #56 |
+| Piotroski F-score (9 critères) | Fiche ticker › Qualité | back #103 + front #56 |
+| ROIC contre WACC (écart de création de valeur) | Fiche ticker › Qualité | back #150 + front #69 |
+| Cônes de volatilité réalisée | Fiche ticker › Risque | back #157 + front #72 |
+| Profil de volatilité intrajournalier (saisonnalité horaire) | Fiche ticker › Risque | back #360 + #361 · front #102 |
+| VaR et CVaR historiques | Fiche ticker › Risque | back #102 + front #56 |
+| Volatilité GARCH (carte existante, déplacée ici) | Fiche ticker › Risque | front #56 |
+| Volatilité implicite et chaîne d’options | Fiche ticker › Risque | back #156 + front #72 |
+| Croissance du dividende, couverture par le FCF, rendement actionnaire (dividendes + rachats), dilution | Fiche ticker › Résultats & Calendrier | back #109 |
+| Historique propre des surprises, profondeur 10 ans | Fiche ticker › Résultats & Calendrier | back #300 |
+| Accumulation d’un bloc 13D/G (comparaison au dépôt précédent) | Fiche ticker › Smart Money | back #296 → #298 · front #90 |
+| Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | back #173 |
+| Volumes échangés hors bourse (ATS, hebdomadaire) | Fiche ticker › Smart Money | back #351 + #352 · front #100 |
+| Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant | Fiche ticker › Valorisation | back #268 + #274 · front #88 |
+| ROIC, dette/EBITDA, couverture des intérêts calculés depuis le XBRL | Fiche ticker › Valorisation | back #257 + #259 · front #85 |
 | Bêta calculé par régression (R², bêta ajusté de Blume) | Fiche ticker › Valorisation › Valeur intrinsèque | back #102 + front #56 |
 | Coût du capital (WACC) : taux 10 ans, coût de la dette, prime de risque affichée | Fiche ticker › Valorisation › Valeur intrinsèque | back #110 |
 | DCF FCFF 2 ou 3 étapes, scénarios bas / central / haut | Fiche ticker › Valorisation › Valeur intrinsèque | back #110 |
 | DCF inversé : croissance implicite dans le cours | Fiche ticker › Valorisation › Valeur intrinsèque | back #110 |
+| Taux sans risque euro pour les lignes européennes | Fiche ticker › Valorisation › Valeur intrinsèque | back #282 + #284 + #286 |
 | Bandes historiques de P/E, P/FCF, EV/EBITDA | Fiche ticker › Valorisation › Valorisation relative | back #109 |
 | Comparables des pairs : médiane, prime ou décote | Fiche ticker › Valorisation › Valorisation relative | back #109 |
+| Pairs alternatifs « les gens regardent aussi » | Fiche ticker › Valorisation › Valorisation relative | back #344 + #345 · front #99 |
 | Percentiles sectoriels d’un indicateur (API frames) | Fiche ticker › Valorisation › Valorisation relative | back #109 |
-| DuPont à 3 et 5 facteurs | Fiche ticker › Qualité | back #103 + front #56 |
-| Piotroski F-score (9 critères) | Fiche ticker › Qualité | back #103 + front #56 |
-| Altman Z et Z″ (non-industriels) | Fiche ticker › Qualité | back #103 + front #56 |
-| Beneish M-score et accruals de Sloan | Fiche ticker › Qualité | back #103 + front #56 |
-| Statut manuel : verdict, source, date, péremption | Fiche ticker › Halal | front #54 |
-| Estimations CA et BPA (earnings_estimate, revenue_estimate) | Fiche ticker › Analystes | back #100 + front #55 |
-| Historique des révisions d’estimations | Fiche ticker › Analystes | back #100 + front #55 |
-| Relèvements et abaissements datés, par courtier | Fiche ticker › Analystes | back #100 + front #55 |
-| Objectif de cours médian | Fiche ticker › Analystes | back #100 + front #55 |
-| Croissance attendue du titre contre l’indice | Fiche ticker › Analystes | back #100 + front #55 |
-| Croissance du dividende, couverture par le FCF, rendement actionnaire (dividendes + rachats), dilution | Fiche ticker › Résultats & Calendrier | back #109 |
-| Liste des dépôts et recherche plein texte | Fiche ticker › News & Filings | front #54 |
-| Volatilité GARCH (carte existante, déplacée ici) | Fiche ticker › Risque | front #56 |
-| VaR et CVaR historiques | Fiche ticker › Risque | back #102 + front #56 |
-| Drawdown maximal du portefeuille | Portefeuille › Portefeuille | back #102 + front #56 |
-| Panneau calendrier des résultats | Portefeuille › Watchlist | front #54 |
-| Prix spot officiels : WTI, Brent, gaz, cuivre, minerai de fer | Marchés › Indices · Forex · Matières | back #105 + front #57 |
-| VIX sur longue période | Marchés › Volatilité | back #105 + front #57 |
-| Positions des spéculateurs sur les futures : indices, taux, pétrole, métaux | Marchés › Positionnement | back #105 + front #57 |
-| Calendrier des introductions en bourse | Marchés › IPO & splits | front #54 |
+| Bandeau d’alertes de dépôt : NT 10-K/Q, 10-K/A, 8-K 4.02, 4.01, 5.02, 1.05 | Fiche ticker › Vue d’ensemble | back #108 |
+| Fiche synthèse d’une page (profil, valorisation, qualité, risques) | Fiche ticker › Vue d’ensemble | back #330 + #331 · front #95 |
+| Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places | Fiche ticker › Vue d’ensemble | back #262 + #264 · front #86 |
+| Navigation par adresse : manifeste unique, React Router 7, anciennes adresses redirigées | Front — l’interface du terminal › Refonte codée au labo, à porter | front #121, #122 |
+| Carte des secteurs colorée selon la période | Front — l’interface du terminal › Reste à faire au labo | front #115 |
+| Horloges des places, vertes si ouvertes, rouges si fermées | Front — l’interface du terminal › Reste à faire au labo | front #114 |
+| Profil de volume à côté des bougies | Front — l’interface du terminal › Reste à faire au labo | front #113 |
+| Écrans chargés à la demande | Front — l’interface du terminal › Reste à faire au labo | front #117 |
+| Dimensionnement et ticket d’ordre | Front — l’interface du terminal › Routes du back affichées nulle part | front #81 + #82 · correctif #83 |
+| Exclusions : liste, vérification d’un titre, sources | Front — l’interface du terminal › Routes du back affichées nulle part | front #79 |
+| Fonds : livre, propositions, comité, classement, notes, tableau de bord | Front — l’interface du terminal › Routes du back affichées nulle part | front #75 + #76 + #78 |
+| Régimes macro : stress et inflation-liquidité | Front — l’interface du terminal › Routes du back affichées nulle part | front #80 |
+| Dates de publication officielles (CPI, emploi, PIB…) | Macro › Calendrier macro | back #105 + front #57 |
 | Courbe complète 1 mois → 30 ans et écart 10 ans − 3 mois | Macro › Courbe & taux réels | back #105 + front #57 |
-| Taux réels et points morts d’inflation | Macro › Courbe & taux réels | back #105 + front #57 |
+| Courbe des taux zone euro, Bund 10 ans | Macro › Courbe & taux réels | back #174 · front #84 |
+| Prime de terme | Macro › Courbe & taux réels | back #370 + #372 + #373 · front #106 |
 | Taux directeurs quotidiens : EFFR, SOFR, IORB, fourchette Fed, DFR BCE | Macro › Courbe & taux réels | back #105 + front #57 |
-| Écarts de crédit IG, BBB, CCC, émergents, HY euro | Macro › Crédit | back #105 + front #57 |
-| Rendements Moody’s BAA / AAA et écarts au 10 ans | Macro › Crédit | back #105 + front #57 |
+| Taux réels et points morts d’inflation | Macro › Courbe & taux réels | back #105 + front #57 |
 | Durcissement du crédit bancaire et encours de crédit | Macro › Crédit | back #105 + front #57 |
-| Liquidité nette : bilan Fed − compte du Trésor − reverse repo, réserves | Macro › Liquidité | back #105 + front #57 |
-| Règle de Sahm, probabilité de récession, dates NBER | Macro › Cycle & récession | back #105 + front #57 |
+| Rendements Moody’s BAA / AAA et écarts au 10 ans | Macro › Crédit | back #105 + front #57 |
+| Écarts de crédit IG, BBB, CCC, émergents, HY euro | Macro › Crédit | back #105 + front #57 |
+| Estimation du PIB en temps réel | Macro › Cycle & récession | back #312 + #314 + #315 · front #94 |
+| Indicateurs avancés OCDE par pays | Macro › Cycle & récession | back #105 + front #57 |
 | Inscriptions au chômage, créations d’emplois, offres et démissions (JOLTS) | Macro › Cycle & récession | back #105 + front #57 |
 | Production industrielle, utilisation des capacités, commandes de biens d’équipement | Macro › Cycle & récession | back #105 + front #57 |
-| Indicateurs avancés OCDE par pays | Macro › Cycle & récession | back #105 + front #57 |
+| Règle de Sahm, probabilité de récession, dates NBER | Macro › Cycle & récession | back #105 + front #57 |
 | Sentiment des ménages | Macro › Cycle & récession | back #105 + front #57 |
+| Valeurs telles que publiées à l’époque, ampleur des révisions | Macro › Exploration | back #380 + #382 · front #108 |
+| Liquidité nette : bilan Fed − compte du Trésor − reverse repo, réserves | Macro › Liquidité | back #105 + front #57 |
+| Portefeuille de titres de la Fed (SOMA) | Macro › Liquidité | back #376 + #386 · front #109 |
 | Conditions financières et stress | Macro › Stress financier | back #105 + front #57 |
-| Dates de publication officielles (CPI, emploi, PIB…) | Macro › Calendrier macro | back #105 + front #57 |
-| Un outil par nouvelle route, mêmes règles (lecture seule, 200 Ko) | Agent MCP | back #100 à #107 |
-| Indicateurs dérivés : drawdown, bêta, force relative, VaR | Agent MCP | back #102 |
-| Comptes IFRS des émetteurs étrangers (ifrs-full) | Fiche ticker › Fondamentaux | back #101 + #117 + front #61 |
-| Capitalisation en montant et dette / capitalisation | Screener | back #113 + front #60 |
-| Scores Piotroski et Altman en filtre | Screener | back #113 + front #60 |
-| Achats groupés d’initiés sur tout le marché | Screener | back #113 + front #60 |
-| Poids, leaders, meilleures croissances et ETF par secteur et industrie | Marchés › Secteurs | back #114 + front #60 |
+| Trafic des détroits et des ports | Macro › Énergie & commerce mondial | back #377 + #378 · front #107 |
+| Calendrier des introductions en bourse | Marchés › IPO & splits | front #54 |
+| Splits à venir, monde | Marchés › IPO & splits | back #368 + #369 · front #105 |
+| Prix spot officiels : WTI, Brent, gaz, cuivre, minerai de fer | Marchés › Indices · Forex · Matières | back #105 + front #57 |
+| État des séances par région | Marchés › Indices · Forex · Matières | back #399 (F11) |
+| Hausses, baisses, plus actifs, plus shortés | Marchés › Mouvements du jour | back #114 · front #104 |
+| Positions des primary dealers | Marchés › Positionnement | back #364 + #365 · front #103 |
+| Positions des spéculateurs sur les futures : indices, taux, pétrole, métaux | Marchés › Positionnement | back #105 + front #57 |
 | Médianes sectorielles des fondamentaux | Marchés › Secteurs | back #114 + front #60 |
+| Performance et valorisation par secteur et industrie | Marchés › Secteurs | back #401 (F12) |
+| Poids, leaders, meilleures croissances et ETF par secteur et industrie | Marchés › Secteurs | back #114 + front #60 |
 | CAPE de Shiller, P/E et rendement du S&P depuis 1871 | Marchés › Valorisation du marché | back #114 + front #60 |
 | Profits des entreprises (NIPA) | Marchés › Valorisation du marché | back #114 + front #60 |
-| Résolution de symbole et choix de la place (yf.Search, yf.Lookup) | Recherche globale | back #114 + front #60 |
-| Calendrier des dividendes à venir | Portefeuille › Portefeuille | back #143 |
+| Structure par terme des futures VIX, SKEW, instantané des indices | Marchés › Volatilité | back #306 + #307 · front #93 |
+| VIX sur longue période | Marchés › Volatilité | back #105 + front #57 |
+| Simulateur d’objectif : valeur future, mensualité, durée | Outils | back #392 + #394 · front #112 |
 | Composition d’ISDW : principales positions, poids sectoriels, frais | Portefeuille › Benchmark | back #144 + front #66 |
 | Écarts sectoriels portefeuille contre ISDW | Portefeuille › Benchmark | back #144 + front #66 |
-| Actualités générales du marché | Actualités | back #148 + front #68 |
-| Deuxième source, monde : 85 critères gratuits en FILTRE (dette nette/EBITDA, ROE, marges, secteur, région) | Screener | back #149 + front #71 |
-| OHLCV hebdomadaire et mensuel | Agent MCP | back #151 |
-| TTM hors US (ttm_income_stmt, ttm_cashflow) | Fiche ticker › Fondamentaux | back #152 + front #70 |
-| ROIC contre WACC (écart de création de valeur) | Fiche ticker › Qualité | back #150 + front #69 |
+| Calendrier des dividendes à venir | Portefeuille › Portefeuille | back #143 |
 | Contribution de chaque ligne au risque | Portefeuille › Portefeuille | back #154 + front #73 |
-| Stress tests historiques (2008, 2020, 2022) | Portefeuille › Portefeuille | back #155 + front #73 |
+| Drawdown maximal du portefeuille | Portefeuille › Portefeuille | back #102 + front #56 |
+| Projection Monte Carlo des versements DCA | Portefeuille › Portefeuille | #427 |
 | Rendement pondéré par le temps (TWR) et MIRR, à côté du XIRR | Portefeuille › Portefeuille | back #153 + front #73 |
-| Cônes de volatilité réalisée | Fiche ticker › Risque | back #157 + front #72 |
-| Volatilité implicite et chaîne d’options | Fiche ticker › Risque | back #156 + front #72 |
+| Stress tests historiques (2008, 2020, 2022) | Portefeuille › Portefeuille | back #155 + front #73 |
+| Alertes de nouveaux dépôts SEC | Portefeuille › Watchlist | back #304 + #305 · front #92 |
+| Panneau calendrier des résultats | Portefeuille › Watchlist | front #54 |
+| Prochains résultats, BPA forward et état de séance en un appel | Portefeuille › Watchlist | back #301 + #302 · front #91 |
+| Résolution de symbole et choix de la place (yf.Search, yf.Lookup) | Recherche globale | back #114 + front #60 |
+| Achats groupés d’initiés sur tout le marché | Screener | back #113 + front #60 |
+| Capitalisation en montant et dette / capitalisation | Screener | back #113 + front #60 |
+| Classement SIC et Fama-French | Screener | back #384 + #387 · front #110 |
+| Deuxième source, monde : 85 critères gratuits en FILTRE (dette nette/EBITDA, ROE, marges, secteur, région) | Screener | back #149 + front #71 |
+| Scores Piotroski et Altman en filtre | Screener | back #113 + front #60 |
+| Alertes de péremption des mises à jour (univers, 13F, bulk, estimations) | Socle technique | back #111 + #116 + #122 · 5 crons Railway |
+| FMP sorti de la tête des chaînes, cache négatif sur les refus | Socle technique | back #111 |
+| Historique FRED complet (observation_start, units, frequency) | Socle technique | back #99 |
 | Intraday en yfinance 1h (730 j), hebdo et mensuel pour les longues périodes | Socle technique | back #151 + back #167 |
-| Plans de cession 10b5-1 et valeur nette par transaction | Fiche ticker › Smart Money | back #173 |
+| Libellés corrigés : « DXY » → « Dollar large (Fed) », BCE MRR → DFR | Socle technique | back #99 + front #54 |
+| Nettoyage : twelvedata.get_news, 9 méthodes mortes | Socle technique | back #111 |
+| Repli prix quotidien TwelveData time_series | Socle technique | back #111 |
 
 ### Livrés en partie
 
-- **ROIC, dette/EBITDA, couverture des intérêts calculés depuis le XBRL** (back #103, Fiche ticker › Valorisation) — Le ROIC est calculé et affiché dans l’onglet Qualité ; dette/EBITDA et couverture des intérêts restent vides dans l’onglet Valorisation.
-- **Taux sans risque euro pour les lignes européennes** (back #102, Fiche ticker › Valorisation › Valeur intrinsèque) — €STR utilisé pour la performance du portefeuille ; pas encore comme taux d’actualisation sur la fiche titre.
-- **Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW** (back #102 + front #56, Portefeuille › Portefeuille) — Calculés et affichés, mais volontairement vides : 134 observations sur les 756 requises. Le compteur est montré à la place du chiffre.
-- **VaR et CVaR du portefeuille** (back #102 + front #56, Portefeuille › Portefeuille) — Mêmes seuils d’observations : servis dès que l’historique suffit.
-- **Rapport hebdomadaire pétrole, perspectives à court terme** (back #107 + front #58, Macro › Énergie & commerce mondial) — Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA.
-- **Classement SIC et Fama-French** (back #113, Screener) — La division SIC est servie et filtrable dans le screener ; le classement Fama-French n’est pas fait.
-
+- **Estimations forward pluriannuelles (fourchette, nombre d’analystes)** (arbitrage #354, Fiche ticker › Analystes) — **CLOSE EN PARTIE PAR ARBITRAGE LE 17/11** (option A, 0 €) : deux exercices sont déjà servis avec leur fourchette et leur nombre d’analystes — EOG 2027, BPA de 10,11 à 22,05 $, 29 analystes. **Au-delà de deux ans, FMP refuse en 402** et Seeking Alpha n’a aucun accès officiel gratuit. Le « pluriannuel » du libellé s’arrête donc à deux ans, et le reste n’est pas payé.
+- **Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter)** (back #271 + #273 · front #87, Fiche ticker › Fondamentaux) — **DEUX TIERS DU LIBELLÉ, ET LE TIERS MANQUANT EST NOMMÉ.** L’arbitrage #266 a été tranché le 16/11 : **le montant reste dans la devise publiée**, l’équivalent en euro s’ajoute entre parenthèses, indicatif, avec son taux, sa source et son heure. Mesuré sur 26 cotations et **14 devises** : le spot Yahoo inversé (`EUR<C>=X`) les couvre toutes, à **0,76 % au pire** du fixing BCE ; `<C>EUR=X` est écarté, **faux de 1 % sur le riyal**. Servi dans `/fundamentals/long` (#273), affiché sous chaque montant avec le taux dans les deux sens (front #87). **Le 20-F annuel était déjà servi ; le 6-K ne l’est pas** — il a rejoint la feuille des communiqués d’émetteurs étrangers, qui attend l’adresse de contact SEC.
+- **Dilution à venir : programme ATM, enregistrement S-3** (back #289 + #291 · front #89, Fiche ticker › Qualité) — **L’ENREGISTREMENT EST LIVRÉ, L’ATM NON.** Phase 0 (#289) : l’étagère (`S-3`, `S-3ASR`, `F-3*`) se lit sur l’index, **10 symboles sur 10 sans troncature**, et **une étagère n’est pas une dilution** — EOG a sept 424B et zéro mention d’ATM. Servie dans `/quality` avec sa date d’effet lue sur le premier avis `EFFECT` du dossier et la limite des cinq ans (#291), puis affichée dans l’onglet Qualité (front #89). **Le signe d’ATM au plein texte reste bloqué** : `efts.sec.gov` refuse le poste (403), la sonde et le protocole sont poussés, la lecture attend l’adresse de contact du ticket #339.
 - **Dates ex-dividende et de paiement ; 3e source pour les dates de résultats** (back #143, Fiche ticker › Résultats & Calendrier) — Les deux dates sont servies. Le 3e TÉMOIN, lui, est refusé sur mesure : le calendrier Yahoo est identique à la lecture yfinance déjà servie (26 comparaisons sur 26), donc il ne départage rien et n’est pas compté. Le désaccord entre les deux routes reste ENTIER, confirmé à 54,5 %. La date de paiement manque sur 13 titres sur 21 et n’est jamais dérivée.
+- **Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders** (back lot 7b, Fiche ticker › Smart Money) — **UNE PROMESSE SUR TROIS EST SERVIE**, et la file du dépôt compte la ligne livrée (close sans code le 16/11). `major_holders` est servi par `/holders` depuis le lot 7b, revérifié au MCP sur AIXA.DE (62,71 %, 10 fonds). Mais `insider_purchases` est **refusé sur mesure hors US — 0 cadre non nul sur 30 cotations locales et 0 sur 5 ADR** — et `/insiders` reste fermé. Cette page la garde « en partie » parce que le libellé nomme trois choses et qu’une seule arrive.
+- **Bandeau défilant : indices, changes, matières premières** (labo lot 3 vague 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Bascule « Tout / un seul » sur les groupes de blocs** (labo lot 3 vague 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Cadre de panneau commun avec vue agrandie sur fond flouté** (labo lot 3 vague 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Catalogue Ladle des composants** (labo lot 3 vague 2, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Coquille : barre d’état, ligne de commande « / », palette Ctrl+K, onglets Alt+1 à Alt+6** (labo lot 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Fiche action en 8 sous-onglets avec vues** (labo lot 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Fiche en 4 blocs sous le graphique (1 → 2 → 4 colonnes)** (labo lot 3 vague 2, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Graphiques de prix en lightweight-charts v5** (labo lot 3 vague 2, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Matrice de corrélation en ECharts, chargée à la demande** (labo lot 3 vague 2, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Panneau latéral repliable : positions, récents, liste de suivi** (labo lot 3 vague 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Plancher d’accessibilité : contrastes à 4,5:1, focus clavier, mouvement réduit** (labo, branche lab/apple-design, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Tableaux TanStack Table v9 et longues listes virtualisées** (labo lot 3 vague 2, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Thème clair et sombre au choix, mémorisé** (labo lot 3 vague 1, Front — l’interface du terminal › Refonte codée au labo, à porter) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Projection à 3 ans et frontière efficiente sur le portefeuille réel** (front #118, Front — l’interface du terminal › Reste à faire au labo) — LA PROJECTION SEULEMENT, ET LA MOITIÉ QUI MANQUE T’ATTEND. Le bloc « Fourchette d’un plan de versements » est en ligne sur la page Outils depuis le 20/11 à 10:15 UTC, branché sur la route de R50 ; `check:dca-projection` 75 vérifications, smoke 22/22. La mesure qui rassure : la **médiane de la production passe sous le chiffre sans aléa** — **19 375 € contre 20 291 €**, donc le simulateur d’avant était optimiste. **La frontière efficiente reste hors lot** : elle n’était pas comprise dans ton « oui » au #418, et personne ne l’a tranchée depuis.
+- **Actualités › Mes titres et Dépôts** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Carte des dates clés (Synthèse et Calendrier)** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **DCA : objectif, versements, dividendes à venir** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Explorateur de séries FRED et BCE** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Movers : plus fortes hausses et baisses, et leur bandeau sur Aperçu** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Transactions : taux EUR/USD et import Excel** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Unités 1H et 4H dans Cours** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Voyant de fraîcheur des jeux dans la barre d’état** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Vues Valorisation, Risque et Analystes de la fiche** (labo lot 2, Front — l’interface du terminal › Routes du back branchées au labo, absentes du vrai front) — Codé et testé au labo `finterminal-lab`, branche `lab/refonte` ; pas encore porté sur le vrai front (front@c331e78), donc pas livré.
+- **Rapport hebdomadaire pétrole, perspectives à court terme** (back #107 + front #58, Macro › Énergie & commerce mondial) — Stocks, production et raffinage servis sans clé. L’écart à la moyenne 5 ans du pétrole attend `EIA_API_KEY` ; celui du gaz est déjà là, publié par l’EIA.
+- **Bêta, Sharpe, Sortino, Treynor, ratio d’information, tracking error, alpha, Calmar contre ISDW** (back #102 + front #56, Portefeuille › Portefeuille) — REMESURÉ LE 10/10, et la question « peut-on les débloquer » est tranchée PAR LA MESURE. Les compteurs servis : 158 rendements TWR, 151 observations de statistiques, 148 en relatif, pour des seuils de 189, 378, 504 et 756. Le 134 de ce texte datait du 16/09 et l’arithmétique le confirme — 17 séances depuis, 134 + 17 = 151 exactement. ON A MESURÉ LA PORTE DE SORTIE : appliquer les poids d’aujourd’hui aux séries des titres (une série SYNTHÉTIQUE) donnerait 446 observations, 440 contre le benchmark — assez pour le bêta (seuil 378, franchi de 62 seulement) et la tracking error, PAS pour les six autres. 2 ratios sur 8 : la case ne deviendrait pas complète, donc elle reste partielle AVANT même la question du nommage. Et l’argument décisif est ailleurs : la profondeur synthétique N’EST PAS MONOTONE — l’arrivée de TTAN a fait chuter l’intersection de 1 841 à 446, soit −76 %, quand le compteur réel ne fait que monter. Un seul achat d’une ligne récente effacerait les ratios fraîchement servis, et un ratio qui disparaît parce qu’on a acheté une action est pire qu’un ratio jamais servi. Le benchmark, lui, n’est PAS le facteur limitant : ISDW.L sert 4 742 clôtures depuis 2008, soit 31 fois ce qu’il faudrait. Les seuils ne sont pas négociables non plus : ils sont mesurés par bootstrap par blocs, et le 756 se déclare lui-même une convention.
+- **VaR et CVaR du portefeuille** (back #102 + front #56, Portefeuille › Portefeuille) — REMESURÉ LE 10/10 : 151 observations pour un seuil de 189 à 95 % et de 504 à 99 %. Une série synthétique en débloquerait 2 sur 4 — les 95 % seulement, les 99 % restant à 58 observations du seuil. Même verdict et même raison que la case voisine : la mesure refuse avant la doctrine. Sa source annonçait aussi « la covariance déjà calculée », qui n’existe pas — corrigé.
 
 ## À faire
 
@@ -161,75 +225,51 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
-| Passer yfinance en 1.x, ou corriger la compatibilité pandas 3 | Socle technique | Correctif | non officiel | repair=True plante avec pandas 3.0.5 (ValueError) ; la branche 0.2 n’est plus maintenue. Tester history, .info et earnings_dates avant. |
+| Trimestriel et TTM américains (faits 10-Q + TTMCalculator) | Fiche ticker › Fondamentaux | Ajout | officiel | TRANCHÉ LE 20/11 (#408) : option B, les 10-Q officiels en témoin de Yahoo, avec un filtre 10-Q strict. Reste derrière l’adresse de contact de #339. |
+| Passer yfinance en 1.x, ou corriger la compatibilité pandas 3 | Socle technique | Correctif | non officiel | MESURÉ le 04/10, et la case reste OUVERTE À DESSEIN. Le défaut est réel (repair=True : 10 échecs sur 10, ValueError output array is read-only) mais il ne sert AUCUNE donnée — repair n’est passé nulle part. La bascule le corrige (32 cas sur 32) et 34 entrées d’API sur 34 passent. Refusée quand même : en 1.7.0 un symbole inconnu NE LÈVE PLUS, donc _http_status ne voit plus de 404 et les routes rendraient 200 avec un payload creux. Le plafond <0.3 est désormais une garde qui porte sa raison. Conditions d’une bascule future écrites dans docs/yfinance-1x-arbitrage.md. |
 
 ### Priorité 2
 
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
-| Profil enrichi : code SIC, catégorie de déposant, fin d’exercice, places | Fiche ticker › Vue d’ensemble | Ajout | officiel | Champs présents dans la réponse actuelle mais non relayés. |
-| Rapports 20-F / 6-K et conversion de devise (TwentyF, SixK, CurrencyConverter) | Fiche ticker › Fondamentaux | Ajout | officiel | Couvre RIO et les émetteurs étrangers. |
-| Clés .info normalisées : EV, EBITDA, FCF, dette totale, trésorerie, flottant | Fiche ticker › Valorisation | Ajout | non officiel | Présentes dans /profile en brut, jamais exploitées. |
-| Croissance durable g = ROE × taux de rétention | Fiche ticker › Valorisation › Valeur intrinsèque | Ajout | calcul interne | Borne réaliste de la croissance saisie dans le DCF. |
-| Auditeur et attestation du contrôle interne | Fiche ticker › Qualité | Ajout | officiel | Tiré du XBRL du dépôt. |
-| Dilution à venir : programme ATM, enregistrement S-3 | Fiche ticker › Qualité | Ajout | officiel | Signal utile sur les petites capitalisations. |
 | Présence dans les fonds islamiques US (SPUS, HLAL, UMMA, Amana) | Fiche ticker › Halal | Ajout | officiel | Un signal « détenu par des fonds charia », jamais un verdict. |
-| Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders | Fiche ticker › Smart Money | Ajout | non officiel | Le Form 4 ne couvre que les US. **Fiche corrigée le 24/10/2026** : « get_major_holders est déjà écrit » se lisait comme « déjà dans le back ». Mesuré : **0 occurrence dans tout le dépôt**. La méthode existe côté yfinance, elle n’est branchée nulle part ici — la feuille coûte une implémentation entière, pas un branchement. |
-| Accumulation d’un bloc 13D/G (comparaison au dépôt précédent) | Fiche ticker › Smart Money | Ajout | officiel | Repère un activiste qui monte. |
-| Historique propre des surprises, profondeur 10 ans | Fiche ticker › Résultats & Calendrier | Remplace | scraping | Remplace les 12 lignes actuelles, dont la forme diffère de FMP. |
-| Guidance et réconciliation non-GAAP du communiqué de résultats | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Le vrai manque du module résultats, avant les transcripts. Parsing heuristique. |
 | Recherche filtrée par formulaire, item et dates | Fiche ticker › News & Filings | Remplace | officiel | La recherche actuelle envoie la requête brute, sans filtre. |
-| Prochains résultats, BPA forward et état de séance en un appel | Portefeuille › Watchlist | Ajout | non officiel | 81 clés par titre, en lot. |
-| Alertes de nouveaux dépôts SEC | Portefeuille › Watchlist | Ajout | officiel | Quasi temps réel sur les titres suivis. |
-| Structure par terme des futures VIX, SKEW, instantané des indices | Marchés › Volatilité | Ajout | non officiel | Absent du terminal ; stable dans les faits mais non documenté. |
-| Courbe des taux zone euro, Bund 10 ans | Macro › Courbe & taux réels | Ajout | officiel | **Back livré (#174)**, front à faire. La seule courbe euro publiée est un MODÈLE (Svensson, capitalisation continue), nommé dans le payload ; deux variantes de notation servies côte à côte (72 pb d’écart à 10 ans), 11 maturités de 3 mois à 30 ans, Bund 10 ans chez la Bundesbank. |
-| Estimation du PIB en temps réel | Macro › Cycle & récession | Ajout | officiel | Fed d’Atlanta. |
+| Auditeur et attestation du contrôle interne | Fiche ticker › Qualité | Ajout | officiel | Tiré du XBRL du dépôt. |
+| Guidance et réconciliation non-GAAP du communiqué de résultats | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Le vrai manque du module résultats, avant les transcripts. Parsing heuristique. |
+| Croissance durable g = ROE × taux de rétention | Fiche ticker › Valorisation › Valeur intrinsèque | Ajout | calcul interne | Borne réaliste de la croissance saisie dans le DCF. |
 | Consensus, réel et précédent, tous pays | Macro › Calendrier macro | Ajout | non officiel | 575 événements testés ; point d’accès interne, repli silencieux. |
 | Recherche libre de séries FRED | Macro › Exploration | Ajout | officiel | Surtout utile à l’agent MCP. |
-| Flux CNBC : Top News, Economy, Earnings, Market Insider | Actualités | Ajout | non officiel | RSS publié pour la syndication ; titres et liens seulement, cache 30-60 min. |
-| Outil multi-tickers (comparaison, watchlist) | Agent MCP | Ajout | calcul interne | Trou n°12 de l’audit. |
 
 ### Priorité 3
 
 | Élément | Section | Type | Fiabilité | Pourquoi |
 |---|---|---|---|---|
-| Place de cotation officielle (company_tickers_exchange) | Recherche globale | Ajout | officiel | Complète la table universe, qui n’est pas une autorité d’existence. |
-| Fiche synthèse d’une page (profil, valorisation, qualité, risques) | Fiche ticker › Vue d’ensemble | Ajout | calcul interne | Le format « tear sheet » des simulations JPMorgan, Citi et BofA. |
-| Indicateurs techniques servis par l’API (aujourd’hui calculés dans le front) | Fiche ticker › Prix & Graphique | Ajout | calcul interne | L’agent MCP ne voit ni RSI, ni MACD, ni moyennes mobiles. |
-| Métadonnées : première cotation, place, fuseau (history_metadata) | Fiche ticker › Prix & Graphique | Ajout | non officiel | Vient avec history, sans appel de plus. |
 | Chiffre d’affaires par segment et par zone | Fiche ticker › Fondamentaux | Ajout | officiel | Trou coûteux : les axes sont propres à chaque émetteur. |
-| DDM (Gordon, 2 étapes) et residual income | Fiche ticker › Valorisation › Valeur intrinsèque | Ajout | calcul interne | Utile pour les titres de rendement et les financières. |
-| Pairs alternatifs « les gens regardent aussi » | Fiche ticker › Valorisation › Valorisation relative | Ajout | non officiel | AIXA.DE → WAF.DE, EVT.DE, JEN.DE, IFX.DE : pairs hors US. |
-| Multiples justifiés (P/E, P/B) | Fiche ticker › Valorisation › Valorisation relative | Ajout | calcul interne | Multiple cohérent avec la croissance et le ROE. |
-| Lettres de commentaires de la SEC (CORRESP) | Fiche ticker › Qualité | Ajout | officiel | Alerte comptable précoce. |
-| Défauts de livraison (fails-to-deliver) | Fiche ticker › Smart Money | Ajout | officiel | Complète le short interest FINRA. |
-| Volumes échangés hors bourse (ATS, hebdomadaire) | Fiche ticker › Smart Money | Ajout | officiel | Publié avec 2 à 4 semaines de retard. |
+| États comparables sur plusieurs périodes (XBRLS) | Fiche ticker › Fondamentaux | Ajout | officiel | TRANCHÉ LE 20/11 (#412) : option B, les états « tels que présentés » en bloc SÉPARÉ — les 37 postes standardisés, qui tiennent de 2007 à 2026, gardent leur place. Mesure d’abord, puis #339. |
 | Politique de trading des initiés, attributions proches d’une info privilégiée, TSR des pairs, courses aux procurations | Fiche ticker › Gouvernance | Ajout | officiel | Champs non lus du même document. audit_fees et beneficial_ownership restent exclus (doctrine). |
 | Résultats de vote en assemblée (8-K 5.07) | Fiche ticker › Gouvernance | Ajout | officiel | Parsing de texte, effort moyen. |
-| Estimations forward pluriannuelles (fourchette, nombre d’analystes) | Fiche ticker › Analystes | Ajout | scraping | Anti-robot agressif : risque élevé depuis Railway. |
+| Sections du 10-K : activité, facteurs de risque, MD&A | Fiche ticker › News & Filings | Ajout | officiel | TRANCHÉ LE 20/11 (#414) : option B, la forme réduite seule — longueur par section, an dernier, écart, lien. Le texte intégral reste écarté, la mesure dit pourquoi. Derrière #339. |
+| Lettres de commentaires de la SEC (CORRESP) | Fiche ticker › Qualité | Ajout | officiel | Alerte comptable précoce. |
 | Communiqués des émetteurs étrangers (6-K) | Fiche ticker › Résultats & Calendrier | Ajout | officiel | Équivalent du 8-K pour RIO. |
-| Actualités hors US en repli | Fiche ticker › News & Filings | Ajout | scraping | Finnhub ne couvre que les US. |
+| Défauts de livraison (fails-to-deliver) | Fiche ticker › Smart Money | Ajout | officiel | Complète le short interest FINRA. |
+| DDM (Gordon, 2 étapes) et residual income | Fiche ticker › Valorisation › Valeur intrinsèque | Ajout | calcul interne | Utile pour les titres de rendement et les financières. |
+| Multiples justifiés (P/E, P/B) | Fiche ticker › Valorisation › Valorisation relative | Ajout | calcul interne | Multiple cohérent avec la croissance et le ROE. |
+| Corrections d’affichage : tableau des positions à 1 440 px, légende de la matrice | Front — l’interface du terminal › Reste à faire au labo | Correctif | calcul interne | Relevées à la fin de la vague 2. |
+| Logo et favicon définitifs | Front — l’interface du terminal › Reste à faire au labo | Ajout | calcul interne | Logo provisoire en place ; Daoudi a « une autre idée ». |
 | Attribution de performance (Brinson) | Portefeuille › Benchmark | Ajout | calcul interne | Poids de l’indice approximés. |
 | Frais et performances des ETF halal US | Portefeuille › Benchmark | Ajout | officiel | Comparaison entre véhicules charia. |
-| État des séances par région | Marchés › Indices · Forex · Matières | Ajout | non officiel | Ouvert ou fermé, sans table de jours fériés. |
-| Performance et valorisation par secteur et industrie | Marchés › Secteurs | Ajout | scraping | Exposé aux blocages et aux changements de HTML. |
-| Positions des primary dealers | Marchés › Positionnement | Ajout | officiel | Hebdomadaire, sans clé. |
-| Hausses, baisses, plus actifs, plus shortés | Marchés › Mouvements du jour | Ajout | non officiel | US seulement ; peu utile à 3-10 ans. |
-| Splits à venir, monde | Marchés › IPO & splits | Ajout | non officiel | Point d’accès interne : repli silencieux. |
-| Prime de terme | Macro › Courbe & taux réels | Ajout | officiel | Modèle Kim-Wright. |
-| Portefeuille de titres de la Fed (SOMA) | Macro › Liquidité | Ajout | officiel | Détail du bilan, hebdomadaire. |
-| Trafic des détroits et des ports | Macro › Énergie & commerce mondial | Ajout | officiel | Quotidien ; flux du commerce mondial. |
-| Valeurs telles que publiées à l’époque, ampleur des révisions | Macro › Exploration | Ajout | officiel | Évite les biais de relecture. |
-| Documents du FOMC | Actualités | Ajout | officiel | Communiqués et minutes. |
-| Simulateur d’objectif : valeur future, mensualité, durée | Outils | Ajout | calcul interne | Saisie libre, sans donnée externe. |
+| Régression Fama-French 5 facteurs + momentum | Portefeuille › Portefeuille | Ajout | officiel | MESURÉE LE 20/11 (#416) ET REFUSÉE PAR SA PROPRE MESURE : 0,353 d’incertitude pour un maximum de 0,30 sur les facteurs des pays développés. Rien n’est servi avant l’été 2027 environ. |
+| Place de cotation officielle (company_tickers_exchange) | Recherche globale | Ajout | officiel | Complète la table universe, qui n’est pas une autorité d’existence. |
 
 ### Tranché : refusé
 
+- **Flux CNBC : Top News, Economy, Earnings, Market Insider** (Écarté sur mesure, Actualités) — **LA TECHNIQUE PASSE, LE DROIT NON.** Les quatre canaux sont conformes — 120 items, 35,8 Ko, 0,15 s, Market Insider muet depuis 249 h. Mais la page RSS ne porte **aucune condition**, et celles de Versant **interdisent d’incorporer le contenu dans une autre application et de l’agréger, même sans profit** (`docs/sources/cnbc-rss-conditions-2026-11-17.md`). La feuille ne se rouvre que sur une autorisation publiée, ou sur une décision de Daoudi.
+- **Montant de purification des dividendes** (Écarté sur mesure, Fiche ticker › Halal) — Même décision, et aucune source gratuite ne donne la part de revenus non conformes.
+- **Ratios AAOIFI mesurés, sans verdict : dette / cap. moyenne 36 mois, trésorerie et placements / cap., créances / actif, revenus d’intérêts / CA** (Écarté sur mesure, Fiche ticker › Halal) — Un ratio calculé et affiché passerait pour un contrôle de conformité, même présenté comme une mesure. Le statut halal reste une saisie manuelle et sourcée.
+- **Achats nets des initiés sur 6 mois** (Écarté sur mesure, Fiche ticker › Smart Money) — La fiche annonçait « utile hors US » : **mesuré faux sur 7 tickers hors US sur 7**. <span class="mono">netSharePurchaseActivity</span> rend <span class="mono">Purchases 0 / 0 transaction</span> et <span class="mono">Sales &lt;NA&gt;</span> sur AIXA.DE, RIO.L, NVO, 6525.T, MC.PA et SAP.DE, et **lève** sur VOXR.DE. La cause est structurelle et ne se corrigera pas : Yahoo **dérive** cette synthèse des Form 4 de la SEC, qui n’existent pas hors US — et ces zéros sont des **absences** (<span class="mono">Trans = 0</span>, <span class="mono">Sales &lt;NA&gt;</span>), pas des mesures : les servir dirait « aucun initié n’a acheté » là où la vérité est « on ne sait pas ». **Sur US, c’est un DOUBLON** de <span class="mono">net_shares</span> / <span class="mono">net_value</span>, que <span class="mono">/insiders</span> sert déjà sur 180 jours par défaut — soit exactement 6 mois — **et un doublon qui compte autre chose** : sur EOG, Yahoo annonce **83 987 actions achetées en 36 transactions** quand la doctrine open-market en compte **0**, parce qu’il range les attributions et les exercices d’options dans ses « achats ». Les ventes, elles, concordent à l’action près (54 204 / 4) — c’est bien la même source en amont. Voir <span class="mono">docs/smart-money-10b5-1.md</span> §3.
+- **Drapeaux d’anomalie des Form 144, Forms 3 et 5** (Écarté sur mesure, Fiche ticker › Smart Money) — Mesuré sur 8 émetteurs et **730 jours**, la fenêtre MAXIMALE de l’endpoint — un Form 5 étant annuel, la mesurer sur 180 j aurait été injuste envers elle, et sur 180 j le compte est d’ailleurs **zéro**. Résultat : **2 Form 5** en tout, sur **un seul** émetteur et **un seul** initié, soit **0,13 %** des 1 563 Form 4 de la même fenêtre ; et **17 Form 3 portant 0 transaction**, puisque c’est un état de détention initial et non un flux. **Un drapeau qui ne se déclenche jamais n’est pas un drapeau.** edgartools 5.49 n’expose par ailleurs **aucun** des cinq champs d’anomalie du schéma (<span class="mono">form3HoldingsReported</span>, <span class="mono">form4TransactionsReported</span>, <span class="mono">notSubjectToSection16</span>, <span class="mono">deemedExecutionDate</span>, <span class="mono">dateOfOriginalSubmission</span> : 0 occurrence chacun). Quant au volet Form 144 « annoncé vs exécuté », c’est la jointure que le dépôt a **déjà refusée**, et elle reste réellement coûteuse — elle n’a pas disparu, elle s’est seulement révélée inutile pour le 10b5-1. **Un drapeau à portée a été nommé sans être livré**, parce que la feuille ne le nomme pas : le retard de déclaration du Form 4 (433 transactions, médiane 2 jours, 6,5 % au-delà de 4). Voir <span class="mono">docs/smart-money-10b5-1.md</span> §4.
+- **Change officiel H.10 en repli du spot yfinance** (Écarté sur mesure, Portefeuille › Portefeuille) — **CLOSE SANS UNE SEULE LIGNE DE CODE, ET C’EST TON ARBITRAGE QUI L’A CLOSE.** Le ticket #410 demandait s’il fallait un taux de change officiel — le H.10 de la Fed — en secours du taux au comptant de Yahoo. **L’option A est restée par défaut** : aucun secours de change, rien à coder, chantier `#410` fermé le 20/11. La ligne contredisait une décision déjà documentée du dépôt ; elle est **écartée avec sa raison et sa date**, pas effacée.
 - **Récupération groupée : yf.download et /v7/finance/quote en lot** (Écarté sur mesure, Socle technique) — yf.download n’est pas un appel groupé : la bibliothèque télécharge titre par titre dans des fils parallèles. Mesuré dans des processus neufs : aucun gain (1,01 s contre 1,02 s sur 25 titres). Le gain du premier essai était un artefact.
-- **Ratios AAOIFI mesurés, sans verdict : dette / cap. moyenne 36 mois, trésorerie et placements / cap., créances / actif, revenus d’intérêts / CA** (Refusé le 17/09/2026, Fiche ticker › Halal) — Un ratio calculé et affiché passerait pour un contrôle de conformité, même présenté comme une mesure. Le statut halal reste une saisie manuelle et sourcée.
-- **Montant de purification des dividendes** (Refusé le 17/09/2026, Fiche ticker › Halal) — Même décision, et aucune source gratuite ne donne la part de revenus non conformes.
-- **Achats nets des initiés sur 6 mois** (Refusé sur mesure le 24/10/2026, Fiche ticker › Smart Money) — La fiche annonçait « utile hors US » : **mesuré faux sur 7 tickers hors US sur 7**. `netSharePurchaseActivity` rend `Purchases 0 / 0 transaction` et `Sales <NA>` sur AIXA.DE, RIO.L, NVO, 6525.T, MC.PA et SAP.DE, et **lève** sur VOXR.DE. La cause est structurelle : Yahoo dérive cette synthèse des Form 4 de la SEC, qui n’existent pas hors US — et ces zéros sont des ABSENCES, pas des mesures. Sur US c’est un DOUBLON de `net_shares`/`net_value`, que `/insiders` sert déjà sur 180 jours par défaut, soit exactement 6 mois — **et un doublon qui compte autre chose** : sur EOG, Yahoo annonce **83 987 actions achetées en 36 transactions** quand la doctrine open-market en compte **0**, parce qu’il range les attributions et les exercices d’options dans ses « achats ». Les ventes, elles, concordent à l’action près (54 204 / 4). Voir `docs/smart-money-10b5-1.md` §3.
-- **Drapeaux d’anomalie des Form 144, Forms 3 et 5** (Refusé sur mesure le 24/10/2026, Fiche ticker › Smart Money) — Mesuré sur 8 émetteurs et **730 jours**, la fenêtre maximale de l’endpoint : **2 Form 5** en tout, sur un seul émetteur et un seul initié, soit **0,13 %** des 1 563 Form 4 de la même fenêtre ; et **17 Form 3 portant 0 transaction**, puisque c’est un état de détention initial. edgartools 5.49 n’expose **aucun** des champs d’anomalie du schéma (`form3HoldingsReported`, `form4TransactionsReported`, `notSubjectToSection16`, `deemedExecutionDate`, `dateOfOriginalSubmission` : 0 occurrence chacun). Quant au volet Form 144 « annoncé vs exécuté », c’est la jointure que le dépôt a déjà refusée, et elle reste réellement coûteuse. Un drapeau à portée a été **nommé sans être livré**, parce que la feuille ne le nomme pas : le retard de déclaration du Form 4 (433 transactions, médiane 2 jours, 6,5 % au-delà de 4). Voir `docs/smart-money-10b5-1.md` §4.
 
 ### Constaté pendant les livraisons, hors arborescence
 
@@ -254,14 +294,9 @@ Tests du back 1 501 → **3 779 collectés** (mesurés par la CI et non plus sur
 
 Ces éléments contredisent une décision documentée du dépôt.
 
-- **Trimestriel et TTM américains (faits 10-Q + TTMCalculator)** (P1, Fiche ticker › Fondamentaux) — La doctrine exclut les faits hors rapports annuels (erreurs ×1000 du DEF 14A). À rouvrir avec un filtre 10-Q strict.
-- **Ratios AAOIFI mesurés, sans verdict : dette / cap. moyenne 36 mois, trésorerie et placements / cap., créances / actif, revenus d’intérêts / CA** (P1, Fiche ticker › Halal) — La doctrine l’interdit aujourd’hui (« un chiffre calculé passerait pour mesuré ») ; l’audit propose la mesure sans verdict. À trancher.
-- **Change officiel H.10 en repli du spot yfinance** (P2, Portefeuille › Portefeuille) — La doctrine refuse une troisième source de change ; ici c’est un repli, pas un taux affiché.
-- **États comparables sur plusieurs périodes (XBRLS)** (P3, Fiche ticker › Fondamentaux) — La doctrine a écarté la standardisation edgartools, qui coupe la série d’Apple en 2019.
-- **Montant de purification des dividendes** (P3, Fiche ticker › Halal) — Interdit aussi par la doctrine, et aucune source gratuite ne donne la part de revenus non conformes.
-- **Sections du 10-K : activité, facteurs de risque, MD&A** (P3, Fiche ticker › News & Filings) — La doctrine n’accepte qu’une forme réduite (volume de l’Item 1A + lien).
-- **Régression Fama-French 5 facteurs + momentum** (P3, Portefeuille › Portefeuille) — Écartée par la doctrine (« 4 lignes seulement »).
-- **Projection Monte Carlo des versements DCA** (P3, Portefeuille › Portefeuille) — La doctrine refuse le backtest DCA (biais de survie).
+**Aucune, au 2026-11-21.** Les six dernières ont été tranchées par Daoudi dans la nuit du 20 novembre (#408, #410, #412, #414, #416, #418), puis deux autres le 21 (#435 les heures de fin d’année d’Euronext, #442 la barre à neuf onglets). Le seul ticket d’arbitrage encore ouvert est **#339**, et il ne tranche aucune feuille : il demande une adresse de contact à la SEC.
+
+Une décision attend pourtant Daoudi **sans ticket** : la frontière efficiente de F18. La projection à 3 ans est livrée (front #118), la frontière n’était pas comprise dans le « oui » du #418, et `docs/etat-chantiers.json` écrit « sans décision de Daoudi ».
 
 ## Vue d’ensemble
 

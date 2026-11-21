@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 12:55 UTC — pilote local (Opus) : F1-b LIVRÉ (front#121), F1-c `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:44. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse depuis le 17/11, pas de relance.
+- **Constat** : F1-b avait été codée et poussée par un réveil précédent (`72d3b43`), et `front#121` est fusionnée depuis 12:21 UTC ; la file la disait encore `PRÊT`.
+- **Fait** : PR back qui passe F1-b `LIVRÉ` (`front#121`) et F1-c `PRÊT` dans la file et l'état ; aucun code. Selon la PR front : build 0, 69 `check:*` à 0, smoke 22/22, 115 routes affichées / 9 exclues / 11 orphelines / 0 non placée.
+- **Suite** : aucune ligne back `PRÊT` ; F1-c (routeur déduit du manifeste) au réveil suivant, en Opus.
+
 ## 2026-11-21 07:50 UTC — pilote local (Sonnet) : `#442` tranché, F1-b repasse `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:43. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse, pas de relance.

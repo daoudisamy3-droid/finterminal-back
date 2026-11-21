@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-21 17:45 UTC",
-      "reveil_precedent": "2026-11-21 17:45 UTC (agent pilote local, Opus) — F1-f-2 passe LIVRÉ (front#127) ; F1-f-3 codée et ouverte en front#128 (Macro, Actualités, Fonds, Outils dans l'adresse), tous les contrôles au vert",
-      "reveil_prochain": "après la fusion de front#128, passer F1-f-3 LIVRÉ ; plus aucune ligne PRÊT ni back ni front : les lignes SEC attendent l'adresse de #339, les six feuilles à arbitrer ont leur ticket",
+      "mis_a_jour": "2026-11-21 18:10 UTC",
+      "reveil_precedent": "2026-11-21 18:10 UTC (agent pilote local, Sonnet) — F1-f-3 passe LIVRÉ (front#128, fusionnée à 17:57) ; le lot 1 du labo est entièrement porté",
+      "reveil_prochain": "file sans ligne PRÊT : compléter depuis docs/arborescence-sources.md (PR à part) ; les lignes SEC attendent l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 196 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 197 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 248 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -81,7 +81,7 @@
     { "ref": "F1-e", "type": "lot", "titre": "Front — lot 1 du labo : fiche en 8 sous-onglets et vues", "etat": "LIVRÉ", "pr": "front#124", "note": "Fusionnée le 2026-11-21 à 15:22 UTC. Une vue de la fiche = un panneau = ses seules requêtes : Détention (cinq vues, avant chacune lançait les quatre routes de l'onglet), Événements (actualités, alertes, dépôts SEC lus dans l'adresse), Financiers (états / historique long). TickerTabs supprimée, gardes migrées vers le manifeste : check:risk-quality 179 → 181, check:valuation 287 → 290, check:off-exchange 68 → 69. Entrée 370,14 → 370,16 Ko, aucune dépendance. Hors lot : Valorisation, Risque, Analystes d'une seule vue (F2). Build 0, 69 check:* à 0, Vitest 237/237, smoke 82/82." },
     { "ref": "F1-f-1", "type": "lot", "titre": "Front — lot 1 du labo : Marchés et Screener dans l'adresse", "etat": "LIVRÉ", "pr": "front#126", "note": "Fusionnée le 2026-11-21 à 16:22 UTC. Premier tiers de F1-f : Marchés et Screener lisent leur sous-onglet dans l'adresse." },
     { "ref": "F1-f-2", "type": "lot", "titre": "Front — lot 1 du labo : le Portefeuille en ses huit sous-onglets dans l'adresse", "etat": "LIVRÉ", "pr": "front#127", "note": "Fusionnée le 2026-11-21 à 17:17 UTC. PortfolioTabs supprimée, PANELS associe les huit clés du manifeste à un panneau ; chaque panneau ne lance que ses requêtes (seuls Synthèse, Transactions et DCA lisent /summary, avant sept routes à l'ouverture) ; une panne de /summary n'emporte plus la saisie ni le registre. /portfolio#nouvelle mène à /portefeuille/transactions. Entrée 375,49 → 375,56 Ko. Build 0, 69 check:* à 0, Vitest 270/270, smoke 82/82." },
-    { "ref": "F1-f-3", "type": "lot", "titre": "Front — lot 1 du labo : Macro, Actualités, Fonds, Outils dans l'adresse", "etat": "EN COURS", "pr": "front#128", "note": "Ouverte le 2026-11-21 à 17:40 UTC. Chaque page a ses PANELS, un sous-onglet ne monte que ses blocs. Macro : sections du sous-onglet seules, tableaux de bord lus par leurs quatre blocs seulement, leur panne ne retire plus qu'eux ; Actualités : le fil n'est plus lu sous FOMC ; Fonds : chaque sous-onglet ses routes (avant les six) ; Outils : un outil chacun. Build 0, 69 check:* à 0, Vitest 282/282, smoke 82/82. Le lot 1 du labo est alors entièrement porté." },
+    { "ref": "F1-f-3", "type": "lot", "titre": "Front — lot 1 du labo : Macro, Actualités, Fonds, Outils dans l'adresse", "etat": "LIVRÉ", "pr": "front#128", "note": "Fusionnée le 2026-11-21 à 17:57 UTC. Chaque page a ses PANELS, un sous-onglet ne monte que ses blocs. Macro : sections du sous-onglet seules, tableaux de bord lus par leurs quatre blocs seulement, leur panne ne retire plus qu'eux ; Actualités : le fil n'est plus lu sous FOMC ; Fonds : chaque sous-onglet ses routes (avant les six) ; Outils : un outil chacun. Build 0, 69 check:* à 0, Vitest 282/282, smoke 82/82. Le lot 1 du labo est alors entièrement porté." },
     { "ref": "F1-d2", "type": "lot", "titre": "Front — lot 1 du labo : palette Ctrl+K et rail redimensionnable", "etat": "LIVRÉ", "pr": "front#125", "note": "Fusionnée le 2026-11-21 à 16:24 UTC. Reste de F1-d (front#123). Palette Ctrl+K (cmdk, Radix Dialog) et largeur du rail réglable ; composants hors de src/components/ui/. Les touches F1 à F12 ne sont jamais prises." },
     { "ref": "F2", "type": "lot", "titre": "Front — porter le lot 2 du labo (les routes branchées au labo seulement)", "etat": "PRÊT", "pr": "—", "note": "File complétée le 2026-11-21 : plus aucune ligne PRÊT, le reste de « Reste à faire » est BLOQUÉ sur #339 ou sur une clé. Frein « après le bloc équipe » levé par l'amendement de Daoudi du 2026-11-16 ; session locale, le labo se lit sur le poste comme pour F1. Movers, DCA (3 routes), séries FRED et BCE, EUR/USD et import Excel, dates clés, voyant de fraîcheur, 1H/4H, Mes titres et Dépôts, vues de la fiche. L'import en remplacement efface l'historique : son envoi réel n'a jamais été testé." },
     { "ref": "F3", "type": "lot", "titre": "Front — porter le lot 3, vague 1 (thème, panneaux, bascule, bandeau, rail)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F1." },

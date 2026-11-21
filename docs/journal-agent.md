@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 18:10 UTC — pilote local (Sonnet) : F1-f-3 passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:00. Aucune PR ouverte côté back. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#128` (Macro, Actualités, Fonds, Outils dans l'adresse) fusionnée à 17:57 UTC : F1-f-3 `LIVRÉ`, le lot 1 du labo est entièrement porté.
+- **Suite** : plus aucune ligne `PRÊT` ; le réveil suivant complète la file depuis `docs/arborescence-sources.md`, dans une PR à part.
+
 ## 2026-11-21 17:45 UTC — pilote local (Opus) : F1-f-2 passe LIVRÉ, F1-f-3 ouverte (front#128)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:21. Aucune PR ouverte, back ou front. `#339` sans réponse nouvelle, pas de relance.

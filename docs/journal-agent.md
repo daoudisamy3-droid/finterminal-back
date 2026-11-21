@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 13:45 UTC — pilote local (Opus) : F1-c LIVRÉ (front#122), F1-d `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:35. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse depuis le 17/11, pas de relance.
+- **Constat** : la dernière ligne livrée était F1-b (front), mais aucune ligne back n'est `PRÊT` : seule F1-c l'était. Elle avait déjà été codée par un réveil précédent, et `front#122` est fusionnée depuis 13:31 UTC.
+- **Fait** : PR back qui passe F1-c `LIVRÉ` (`front#122`) et F1-d `PRÊT` dans la file et l'état ; aucun code. Selon la PR front : build 0, 69 `check:*` à 0, Vitest 204/204, smoke 82/82, entrée 204,47 → 229,64 Ko.
+- **Suite** : aucune ligne back `PRÊT` ; F1-d (coquille du terminal) au réveil suivant, en Opus.
+
 ## 2026-11-21 12:55 UTC — pilote local (Opus) : F1-b LIVRÉ (front#121), F1-c `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 12:44. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse depuis le 17/11, pas de relance.

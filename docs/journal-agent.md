@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 06:50 UTC — pilote local (Sonnet) : F22 LIVRÉ (front#120)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:44. Aucune PR ouverte (back ni front). `#442` et `#339` sans nouvelle réponse, pas de relance.
+- **Constat** : un réveil précédent avait codé F22 et `front#120` était fusionnée à 06:39 UTC, mais la file la disait encore `PRÊT`.
+- **Fait** : PR back qui passe F22 `LIVRÉ` (`front#120`) dans la file et l'état ; aucun code. Build 0, 68 `check:*` à 0, smoke 22/22 selon la PR front.
+- **Suite** : plus aucune ligne `PRÊT`, « Reste à faire » épuisée ; F1-b attend `#442`, les lignes SEC `#339`.
+
 ## 2026-11-21 05:38 UTC — pilote local (Opus) : D23, la prime de risque remise au mois ; onze livraisons revérifiées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:38. Aucune PR ouverte (back ni front). `#442` et `#339` sans nouvelle réponse, pas de relance.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-21 19:10 UTC",
-      "reveil_precedent": "2026-11-21 19:10 UTC (agent pilote local, Opus) — F2-a passe LIVRÉ (front#129, fusionnée à 18:53) ; F2 découpée en onze morceaux, F2-a à F2-k",
-      "reveil_prochain": "aucune ligne back PRÊT (les lignes SEC attendent l'adresse de #339) : F2-b, les movers",
+      "mis_a_jour": "2026-11-21 20:00 UTC",
+      "reveil_precedent": "2026-11-21 20:00 UTC (agent pilote local, Sonnet) — F2-b passe LIVRÉ (front#130, fusionnée à 19:50)",
+      "reveil_prochain": "aucune ligne back PRÊT (les lignes SEC attendent l'adresse de #339) : F2-c, le DCA",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 198 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 199 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 258 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -84,7 +84,7 @@
     { "ref": "F1-f-3", "type": "lot", "titre": "Front — lot 1 du labo : Macro, Actualités, Fonds, Outils dans l'adresse", "etat": "LIVRÉ", "pr": "front#128", "note": "Fusionnée le 2026-11-21 à 17:57 UTC. Chaque page a ses PANELS, un sous-onglet ne monte que ses blocs. Macro : sections du sous-onglet seules, tableaux de bord lus par leurs quatre blocs seulement, leur panne ne retire plus qu'eux ; Actualités : le fil n'est plus lu sous FOMC ; Fonds : chaque sous-onglet ses routes (avant les six) ; Outils : un outil chacun. Build 0, 69 check:* à 0, Vitest 282/282, smoke 82/82. Le lot 1 du labo est alors entièrement porté." },
     { "ref": "F1-d2", "type": "lot", "titre": "Front — lot 1 du labo : palette Ctrl+K et rail redimensionnable", "etat": "LIVRÉ", "pr": "front#125", "note": "Fusionnée le 2026-11-21 à 16:24 UTC. Reste de F1-d (front#123). Palette Ctrl+K (cmdk, Radix Dialog) et largeur du rail réglable ; composants hors de src/components/ui/. Les touches F1 à F12 ne sont jamais prises." },
     { "ref": "F2-a", "type": "lot", "titre": "Front — lot 2 du labo : Valorisation, Risque et Analystes en vues", "etat": "LIVRÉ", "pr": "front#129", "note": "Fusionnée le 2026-11-21 à 18:53 UTC. Découpé le 2026-11-21 : le lot 2 du labo (tâches 1 à 12 du plan ; la 13, captures du labo, ne se porte pas) se porte en onze morceaux, F2-a à F2-k, session locale. F2-a = tâche 1 : Valorisation en cinq vues, Risque en deux, Analystes en trois, chaque vue ne lance que ses requêtes (les bandes ne lisent plus que /valuation-bands). Prix : changer de vue remet à zéro les sélecteurs de la vue quittée. Build 0, 69 check:* à 0, Vitest 308/308, smoke 89/89." },
-    { "ref": "F2-b", "type": "lot", "titre": "Front — lot 2 du labo : Marchés › Movers et movers de l'Aperçu", "etat": "PRÊT", "pr": "—", "note": "Tâche 2 : /markets/movers, quatre classements dans l'adresse, bande de 5 hausses et 5 baisses dans l'Aperçu ; source none dit avec sa raison, disclaimer verbatim, aucune date affichée. Nouveau check:movers." },
+    { "ref": "F2-b", "type": "lot", "titre": "Front — lot 2 du labo : Marchés › Movers et movers de l'Aperçu", "etat": "LIVRÉ", "pr": "front#130", "note": "Fusionnée le 2026-11-21 à 19:50 UTC. Tâche 2 : /markets/movers, quatre classements dans l'adresse, bande de 5 hausses et 5 baisses dans l'Aperçu ; source none dit avec sa raison, disclaimer verbatim, aucune date affichée. Nouveau check:movers." },
     { "ref": "F2-c", "type": "lot", "titre": "Front — lot 2 du labo : Portefeuille › DCA, objectif contre versements et dividendes à venir", "etat": "PRÊT", "pr": "—", "note": "Tâches 3 et 4 : /portfolio/dca, PUT /portfolio/dca/target (validation identique au back), /portfolio/dividends/calendar ; fx_unknown dit « taux de change inconnu », jamais 0." },
     { "ref": "F2-d", "type": "lot", "titre": "Front — lot 2 du labo : dates clés d'une action", "etat": "PRÊT", "pr": "—", "note": "Tâche 5 : /ticker/{symbol}/calendar-dates en Synthèse et Événements › Calendrier, carte distincte ; une date passée n'est jamais dite « prochaine »." },
     { "ref": "F2-e", "type": "lot", "titre": "Front — lot 2 du labo : Macro › Séries (explorateur FRED et BCE)", "etat": "PRÊT", "pr": "—", "note": "Tâche 6 : /macro/us/series/{key} et /macro/eu/series/{key}, menu tiré des clés servies, sélection dans l'adresse ; « . » retiré, aucun 0 ajouté." },

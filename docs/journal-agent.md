@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 14:50 UTC — pilote local (Opus) : F1-d LIVRÉ (front#123), F1-e `PRÊT`, D5 close
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:36. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse depuis le 17/11, pas de relance.
+- **Constat** : aucune ligne back `PRÊT` ; F1-d avait déjà été codée par un réveil précédent et `front#123` est fusionnée depuis 14:32 UTC. `#452` (même minute) a redérivé les listes de l'arborescence et demandait qu'un réveil mette D5 à jour.
+- **Fait** : PR back d'état seule, aucun code : F1-d `LIVRÉ` (`front#123`), sa palette Ctrl+K et le rail redimensionnable en nouvelle ligne **F1-d2** `PRÊT` (la PR front les repoussait sans ligne), F1-e `PRÊT`, D5 `LIVRÉ` (`#452`). Selon la PR front : build 0, 69 `check:*` à 0, Vitest 221/221, smoke 82/82, entrée 229,64 → 370,14 Ko.
+- **Non relu** : la liste `LIVRE` de la page de l'arborescence (342 livraisons d'après `#452`) — le pilote local n'a pas l'outil qui la lit.
+- **Suite** : F1-e (la fiche en huit sous-onglets), en Opus ; toujours aucune ligne back `PRÊT`.
+
 ## 2026-11-21 13:45 UTC — pilote local (Opus) : F1-c LIVRÉ (front#122), F1-d `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:35. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse depuis le 17/11, pas de relance.

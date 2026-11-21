@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 19:10 UTC — pilote local (Opus) : F2-a passe LIVRÉ, F2 découpée en onze
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:57. Aucune PR ouverte, back ou front. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#129` (Valorisation, Risque et Analystes en vues, chacune ne lance que ses requêtes) fusionnée à 18:53 UTC, sans ligne dans la file : F2-a `LIVRÉ`.
+- **Fait** : F2 découpée sur le plan du labo, un morceau par tâche (DCA : tâches 3 et 4 ensemble ; la 13, captures du labo, ne se porte pas) : F2-b à F2-k `PRÊT`, F2-k (couverture stricte) en dernier. Aucun code.
+- **Suite** : aucune ligne back `PRÊT` (les lignes SEC attendent l'adresse de `#339`) : F2-b, les movers.
+
 ## 2026-11-21 18:10 UTC — pilote local (Sonnet) : F1-f-3 passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:00. Aucune PR ouverte côté back. `#339` sans réponse nouvelle, pas de relance.

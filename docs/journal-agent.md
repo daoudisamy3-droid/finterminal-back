@@ -1,5 +1,20 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 16:40 UTC — pilote local (Sonnet) : F1-d2 et F1-f-1 passent LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:30. Aucune PR ouverte, back ou front. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#125` (palette Ctrl+K, 16:24 UTC) et `front#126` (Marchés et Screener dans l'adresse, 16:22 UTC) sont fusionnées.
+- **Fait** : F1-d2 `LIVRÉ`, F1-f découpée en trois lignes : F1-f-1 `LIVRÉ`, F1-f-2 (le Portefeuille) et F1-f-3 (Macro, Actualités, Fonds, Outils) `PRÊT`. Aucun code.
+- **Suite** : F1-f-2 est une étape de conception sur huit sous-onglets : à prendre en Opus. Aucune ligne back `PRÊT` (les lignes SEC attendent `#339`).
+
+## 2026-11-16 21:10 UTC — pilote local : R17, l'historique des surprises passe à 40 trimestres
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:54 ; aucun ticket `arbitrage` ; PR `#299` (R16-2 livré) ouverte, CI encore en cours à la rédaction. Dernière ligne livrée = front (`front#90`) : étape back.
+- **Mesuré** : la propriété yfinance `earnings_dates` ne demande que 12 trimestres ; `get_earnings_dates(limit=40)` rend EOG 25 -> 50 lignes (depuis 2014-11), NVO, AIXA.DE, AAPL idem, CRWD 31, RIO 12 (limite de la source). `earnings_history` : 4 lignes, déjà contenu, écarté.
+- **Fait** : `EARNINGS_DATES_LIMIT = 40`, un test, la sonde `scripts/measure_surprises_profondeur.py`. Forme du payload inchangée.
+- **À vérifier** : payload MCP `ticker_earnings_surprises` après déploiement (50 lignes pour EOG).
+- **Suivant** : ligne front `PRÊT` s'il y en a, sinon R18.
+
 ## 2026-11-21 16:15 UTC — pilote local (Opus) : front#125 réparée, F1-f découpée (front#126)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:57. Aucune PR back ouverte. `#339` sans nouvelle réponse depuis le 17/11, pas de relance.

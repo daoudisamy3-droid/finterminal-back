@@ -5,7 +5,7 @@
       "chantier": "—",
       "mis_a_jour": "2026-11-21 06:50 UTC",
       "reveil_precedent": "2026-11-21 06:50 UTC (agent pilote local, Sonnet) — F22 passe LIVRÉ (front#120) : l'onglet Séances affiche les neuf places et leurs deux mentions",
-      "reveil_prochain": "rien à prendre sans inventer : F1-b attend la réponse à #442, les lignes SEC l'adresse de #339",
+      "reveil_prochain": "F1-b (navigation du front, neuf onglets) ; les lignes SEC attendent l'adresse de #339",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
@@ -75,7 +75,7 @@
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
     { "ref": "F0", "type": "lot", "titre": "Front — Phase 0 : la couverture exacte des routes du back", "etat": "LIVRÉ", "pr": "front#116", "note": "fusionnée le 2026-11-20 à 06:36 UTC. Relevé exact : back f45f841, 130 routes lues sur l'application (pas sur la doc), 116 outils MCP ; front fc1408e, 24 routes de page. 114 routes atteintes par une page, 16 absentes rangées par cause (2 écartées avec raison, 7 nommées dans F2, 7 sans écran ni décision). Script rejouable et résultat dans docs/phase0/ du front." },
     { "ref": "F1-a", "type": "lot", "titre": "Front — lot 1 du labo, socle : Vitest et palette en variables", "etat": "LIVRÉ", "pr": "front#119", "note": "Fusionnée le 2026-11-20 à 23:04 UTC. Vitest + jsdom + Testing Library par check:unit (donc la CI), src/theme/tokens.css lu par Tailwind, markets/colors.js aligné. Build 0, 68 check:* à 0, smoke 22/22. Le socle shadcn n'est pas porté (src/components/ui/ intouchable, il ira en F1-d)." },
-    { "ref": "F1-b", "type": "lot", "titre": "Front — lot 1 du labo : manifeste de navigation, redirections, contrôle de couverture", "etat": "BLOQUÉ", "pr": "—", "note": "arbitrage #442 (place de Fonds, Exclusions et Outils, que le labo ne connaissait pas) ; défaut annoncé : option A. Tâche 4 du labo, adaptée aux 24 routes d'aujourd'hui ; réutiliser le relevé de F0 (front#116)." },
+    { "ref": "F1-b", "type": "lot", "titre": "Front — lot 1 du labo : manifeste de navigation, redirections, contrôle de couverture", "etat": "PRÊT", "pr": "—", "note": "arbitrage #442 tranché par Daoudi le 2026-11-21 : neuf onglets, « 7 FONDS », « 8 EXCLUSIONS », « 9 OUTILS » (il a écrit « équipes » ; aucune page de ce nom, libellé à changer si besoin). Tâche 4 du labo, adaptée aux 24 routes d'aujourd'hui ; réutiliser le relevé de F0 (front#116)." },
     { "ref": "F1-c", "type": "lot", "titre": "Front — lot 1 du labo : React Router 7 et table de routes déduite du manifeste", "etat": "BLOQUÉ", "pr": "—", "note": "après F1-b. Garder le chargement à la demande de F16 ; chaque ancienne adresse redirige, smoke-pages.mjs suit." },
     { "ref": "F1-d", "type": "lot", "titre": "Front — lot 1 du labo : coquille terminal (barre d'état, ligne de commande, palette, rail)", "etat": "BLOQUÉ", "pr": "—", "note": "après F1-c. Supprime Sidebar/TopBar ; les composants shadcn vont hors de src/components/ui/." },
     { "ref": "F1-e", "type": "lot", "titre": "Front — lot 1 du labo : fiche en 8 sous-onglets et vues", "etat": "BLOQUÉ", "pr": "—", "note": "après F1-d. La fiche a aujourd'hui douze onglets : chacun retrouve une place." },

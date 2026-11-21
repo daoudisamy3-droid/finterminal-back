@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 07:50 UTC — pilote local (Sonnet) : `#442` tranché, F1-b repasse `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:43. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse, pas de relance.
+- **Réponse de Daoudi à `#442`** (07:35) : onglets 7 Fonds, 8 Exclusions, 9 « équipes ». Appliqué : neuf onglets ; la troisième page est Outils (aucune page « Équipes » n'existe), libellé à changer si c'était autre chose. Ticket fermé.
+- **Fait** : F1-b passe `PRÊT` dans la file et l'état ; aucun code.
+- **Suite** : F1-b est un morceau de conception (manifeste, redirections, contrôle de couverture) : relance en Opus demandée.
+
 ## 2026-11-21 07:20 UTC — pilote local (Sonnet) : `#447` réparée (conflit avec `#448`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (branche vide), posé à 07:00. Seule PR ouverte : `#447` (F22 LIVRÉ), `dirty` depuis la fusion de `#448` sur le journal. `#442` et `#339` sans nouvelle réponse, pas de relance.

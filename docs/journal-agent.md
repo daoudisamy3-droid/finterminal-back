@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 15:40 UTC — pilote local (Opus) : F1-e LIVRÉ (front#124), F1-f `PRÊT`, F1-d2 en cours (front#125)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:27. `#339` sans nouvelle réponse depuis le 17/11, pas de relance. Ouverte : `front#125` (F1-d2), CI `verifier` verte — au pilote de la fusionner.
+- **Constat** : aucune ligne back `PRÊT`, et chaque feuille de « Reste à faire » (P1 à P3) est déjà dans la file, en `BLOQUÉ` derrière `#339` ou une décision : rien à ajouter, la file n'est pas « vide ». F1-e avait été codée par le réveil précédent : `front#124` fusionnée à 15:22 UTC, sans PR back d'état.
+- **Fait** : PR back d'état seule, aucun code : F1-e `LIVRÉ` (`front#124`), F1-f `PRÊT`, F1-d2 `EN COURS` (`front#125`). Selon la PR front : build 0, 69 `check:*` à 0, Vitest 237/237, smoke 82/82, entrée 370,14 → 370,16 Ko.
+- **Suite** : F1-d2 à fusionner par le pilote, puis F1-f (en Opus) ; toujours aucune ligne back `PRÊT`.
+
 ## 2026-11-21 14:50 UTC — pilote local (Opus) : F1-d LIVRÉ (front#123), F1-e `PRÊT`, D5 close
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:36. Aucune PR ouverte (back ni front). `#339` sans nouvelle réponse depuis le 17/11, pas de relance.

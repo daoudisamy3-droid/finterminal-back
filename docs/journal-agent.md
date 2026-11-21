@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 07:20 UTC — pilote local (Sonnet) : `#447` réparée (conflit avec `#448`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (branche vide), posé à 07:00. Seule PR ouverte : `#447` (F22 LIVRÉ), `dirty` depuis la fusion de `#448` sur le journal. `#442` et `#339` sans nouvelle réponse, pas de relance.
+- **Fait** : `main` fusionné dans la branche, les deux entrées du journal gardées, aucun marqueur de conflit, `format_etat_chantiers --check` propre ; poussée pour relancer la CI.
+- **Constat** : toujours aucune ligne `PRÊT` et « Reste à faire » épuisée : pas de file à compléter.
+- **Suite** : fusion de `#447` par le pilote une fois la CI verte ; puis revérifier au MCP 10c-1c, 11c-3c-1c, R3-1, R8-1, R13-1a, R16-1a, R17, R33-1.
+
 ## 2026-11-21 06:50 UTC — pilote local (Sonnet) : F22 LIVRÉ (front#120)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:44. Aucune PR ouverte (back ni front). `#442` et `#339` sans nouvelle réponse, pas de relance.

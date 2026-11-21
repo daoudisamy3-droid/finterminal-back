@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 16:15 UTC — pilote local (Opus) : front#125 réparée, F1-f découpée (front#126)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:57. Aucune PR back ouverte. `#339` sans nouvelle réponse depuis le 17/11, pas de relance.
+- **Constat** : `front#125` (F1-d2) était `dirty` : ouverte à 15:22:02, 43 s avant la fusion de `front#124`. `front#126` (F1-f-1, Marchés et Screener) ouverte à 15:55 par le réveil précédent, sans PR back d'état ; sa CI tournait.
+- **Fait** : `main` fusionnée dans `feat/f1d2-palette-rail` ; seul conflit dans le `CLAUDE.md` du front (paragraphe de la coquille), gardé la version avec la palette. Rejoué : build 0 (entrée 375,49 Ko), 69 `check:*` à 0, Vitest 250/250, smoke 82/82. Dans le back : F1-f `EN COURS` (`front#126`) avec son découpage en trois, et la note de F1-d2.
+- **Suite** : `front#125` et `front#126` touchent toutes deux `CLAUDE.md` et `routes.jsx` : la seconde fusionnée sera à remettre à jour. Puis F1-f-2 (le Portefeuille), en Opus.
+
 ## 2026-11-21 15:40 UTC — pilote local (Opus) : F1-e LIVRÉ (front#124), F1-f `PRÊT`, F1-d2 en cours (front#125)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:27. `#339` sans nouvelle réponse depuis le 17/11, pas de relance. Ouverte : `front#125` (F1-d2), CI `verifier` verte — au pilote de la fusionner.

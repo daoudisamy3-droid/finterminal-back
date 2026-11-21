@@ -7,6 +7,13 @@
 - **Fait** : PR back qui passe F22 `LIVRÉ` (`front#120`) dans la file et l'état ; aucun code. Build 0, 68 `check:*` à 0, smoke 22/22 selon la PR front.
 - **Suite** : plus aucune ligne `PRÊT`, « Reste à faire » épuisée ; F1-b attend `#442`, les lignes SEC `#339`.
 
+## 2026-11-21 06:50 UTC — pilote local (Sonnet) : cinq livraisons de plus revérifiées au MCP
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:47. Seule PR ouverte : `#447` (F22 LIVRÉ), CI encore en cours à 06:50. `#442` et `#339` sans nouvelle réponse, pas de relance.
+- **Constat** : plus de ligne `PRÊT` après F22, et la copie de « Reste à faire » n'a aucune feuille sans ligne : pas de file à compléter.
+- **Vérifié au MCP, attendu écrit tenu** : R7-1 (`TTAN` : `fiscal_year_end` `0131`), R9-1 (`NVO` : `amounts.currency` `DKK`, EV `null`), R11-1b (`ASML` : Bundesbank, quotidien, 2026-11-20), D13 (`NVO` : `enterpriseToEbitda` `null`, raison nommée ; `NOVO-B.CO` non relu), D23 (`JPM` : 0,0379 au 2026-11-01, `stale: false`).
+- **Reste à revérifier** : 10c-1c, 11c-3c-1c, R3-1, R8-1, R13-1a, R16-1a, R17, R33-1.
+
 ## 2026-11-21 05:38 UTC — pilote local (Opus) : D23, la prime de risque remise au mois ; onze livraisons revérifiées
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:38. Aucune PR ouverte (back ni front). `#442` et `#339` sans nouvelle réponse, pas de relance.

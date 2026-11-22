@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-22 16:30 UTC",
-      "reveil_precedent": "2026-11-22 16:30 UTC (agent pilote local, Sonnet) — F2-g passe LIVRÉ (front#135)",
-      "reveil_prochain": "F2-h, cours en 1H et 4H (prochaine ligne front)",
+      "mis_a_jour": "2026-11-22 17:05 UTC",
+      "reveil_precedent": "2026-11-22 17:05 UTC (agent pilote local, Sonnet) — F2-h passe LIVRÉ (front#136)",
+      "reveil_prochain": "aucune ligne back PRÊT (#339) ; F2-i, Actualités › Mes titres et Dépôts",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 204 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 205 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 258 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -90,7 +90,7 @@
     { "ref": "F2-e", "type": "lot", "titre": "Front — lot 2 du labo : Macro › Séries (explorateur FRED et BCE)", "etat": "LIVRÉ", "pr": "front#133", "note": "Fusionnée le 2026-11-22 à 14:45 UTC. Tâche 6 : sous-onglet /macro/series, une série à la fois, FRED ou BCE, choisie dans l'adresse ; menu tiré du registre du back (75 clés FRED, 7 BCE), jamais tapé ; aucune transformation locale ; « . » retiré et compté, jamais 0 (IPC américain d'octobre 2025 jamais publié). Routes orphelines 6 → 4. Nouveau check:macro-series." },
     { "ref": "F2-f", "type": "lot", "titre": "Front — lot 2 du labo : taux EUR/USD du jour et contexte macro du portefeuille", "etat": "LIVRÉ", "pr": "front#134", "note": "Fusionnée le 2026-11-22 à 15:16 UTC. Tâche 7 : taux EUR/USD du jour en Portefeuille › Transactions (source et date non servies par le back, dites telles quelles), carte « Mes titres face aux indices et matières » en Portefeuille › Risque ; trois lignes sur six sans indice ni matière (mesuré au MCP), nommées sans cause. Routes orphelines 4 → 3. Nouveau check:fx-macro." },
     { "ref": "F2-g", "type": "lot", "titre": "Front — lot 2 du labo : import Excel des transactions", "etat": "LIVRÉ", "pr": "front#135", "note": "Fusionnée le 2026-11-22 à 15:49 UTC. Tâche 8 : bloc « Importer un fichier Excel » en Portefeuille › Transactions ; remplacer exige une seconde confirmation, lignes écrasées à télécharger ; aucun test n'appelle la route en écriture. Routes orphelines 3 → 2." },
-    { "ref": "F2-h", "type": "lot", "titre": "Front — lot 2 du labo : Actions › Cours en 1H et 4H", "etat": "PRÊT", "pr": "—", "note": "Tâche 9 : ohlcv 1hour / 4hour, indicateurs journaliers masqués en intraday avec la phrase qui le dit, barre en cours marquée." },
+    { "ref": "F2-h", "type": "lot", "titre": "Front — lot 2 du labo : Actions › Cours en 1H et 4H", "etat": "LIVRÉ", "pr": "front#136", "note": "Fusionnée le 2026-11-22 à 16:52 UTC. Tâche 9 : sélecteur Bougie 1J / 1H / 4H dans l'adresse ; bougies horaires brutes (dit à l'écran), heure de la place ; 66 barres sur 594 à volume 0 sur AIXA.DE gardées et comptées ; indicateurs quotidiens masqués ; barre en cours grisée. Défaut préexistant hors lot : panneau Volume non aligné sur l'axe." },
     { "ref": "F2-i", "type": "lot", "titre": "Front — lot 2 du labo : Actualités › Mes titres et Dépôts", "etat": "PRÊT", "pr": "—", "note": "Tâche 10 : fil par titre (positions puis liste de suivi), quatre requêtes à la fois au plus, un titre en panne n'emporte pas les autres." },
     { "ref": "F2-j", "type": "lot", "titre": "Front — lot 2 du labo : fraîcheur des jeux dans la barre d'état", "etat": "PRÊT", "pr": "—", "note": "Tâche 11 : JEUX n/n à côté de SVC, lu sur le /health déjà chargé ; libellés relus sur le /health d'aujourd'hui." },
     { "ref": "F2-k", "type": "lot", "titre": "Front — lot 2 du labo : couverture stricte, chaque route est vraiment appelée", "etat": "PRÊT", "pr": "—", "note": "Tâche 12 : check:route-coverage --strict et check:route-calls. En dernier : ne passe que lorsque F2-b à F2-j ont branché leurs routes." },
@@ -303,6 +303,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
+    { "date": "2026-11-22 17:05 UTC", "etape": "Pilote local (Sonnet) : F2-h passe LIVRÉ", "resultat": "front#136 (cours en 1H et 4H) fusionnée à 16:52, sans ligne dans la file : F2-h LIVRÉ.", "suite": "aucune ligne back PRÊT tant que #339 n'a pas son adresse ; F2-i (Actualités › Mes titres et Dépôts)." },
     { "date": "2026-11-22 16:30 UTC", "etape": "Pilote local (Sonnet) : F2-g passe LIVRÉ", "resultat": "front#135 (import Excel en Transactions) fusionnée à 15:49, sans ligne dans la file : F2-g LIVRÉ. #465 est un doublon (F2-f déjà LIVRÉ sur main) et reste ouverte.", "suite": "F2-h (cours en 1H et 4H), prochaine ligne front." },
     { "date": "2026-11-22 15:45 UTC", "etape": "Pilote local (Opus) : F2-g codée, front#135 ouverte ; dette D24 ouverte", "resultat": "Import Excel en Transactions : un 200 à zéro ligne n'est jamais un succès, remplacer exige deux gestes, lignes écrasées à télécharger ; en-tête multipart obligatoire (axios convertissait le fichier en JSON). Build 0, 75 check:* à 0, smoke 91/91. 8 retraits du portefeuille inconnus de l'import : D24.", "suite": "front#135 à fusionner par le pilote, puis F2-g LIVRÉ dans une PR back ; D24 en ligne back suivante." },
     { "date": "2026-11-22 15:40 UTC", "etape": "Pilote local : F2-f passe LIVRÉ", "resultat": "front#134 (taux EUR/USD en Transactions, contexte macro en Risque) fusionnée à 15:16, sans ligne dans la file : F2-f LIVRÉ.", "suite": "aucune ligne back PRÊT tant que #339 n'a pas son adresse ; F2-g (import Excel des transactions)." },

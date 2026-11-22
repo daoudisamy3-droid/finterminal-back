@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 16:30 UTC — pilote local (Sonnet) : F2-g passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:16. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#135` (import Excel des transactions) fusionnée à 15:49 UTC, `#467` (D24) fusionnée à 16:04 : F2-g `LIVRÉ`. `#465` (F2-f LIVRÉ) est devenue un doublon, `dirty` : `main` porte déjà F2-f `LIVRÉ` ; à fermer par Daoudi (la fermeture est refusée au réveil).
+- **Suite** : F2-h (cours en 1H et 4H), prochaine ligne front.
+
 ## 2026-11-22 16:05 UTC — pilote local (Sonnet) : D24, l'import Excel reconnaît les retraits (#467)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:55 (le premier push, sans parent, a été refusé : la branche existait déjà, parent `origin/verrou-agent` nécessaire). `#465` (F2-f LIVRÉ) toujours ouverte. `#339` sans réponse nouvelle, pas de relance.

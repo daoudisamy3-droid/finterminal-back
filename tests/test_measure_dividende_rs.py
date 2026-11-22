@@ -1,9 +1,8 @@
 """Sonde de la Phase 0 de la dette D14 (`docs/phase0/dividende-rs.md`).
 
-Le fichier figé n'existe pas encore : la lecture de la SEC se lance sur le
-poste de Daoudi. Ces tests épinglent les six verdicts sur des companyfacts
-synthétiques, la chaîne lue dans l'application, et le refus franc (code 3)
-quand la SEC ne peut pas être lue.
+Ces tests épinglent les six verdicts sur des companyfacts synthétiques, la
+chaîne lue dans l'application, la lecture des instances 10-K du §7, et le refus
+franc (code 3) quand la SEC ne peut pas être lue.
 """
 
 from scripts import measure_dividende_rs as m
@@ -105,6 +104,45 @@ def test_fetch_without_contact_exits_3_and_writes_nothing(monkeypatch, tmp_path)
 def test_replay_without_frozen_file_exits_3(monkeypatch, tmp_path):
     monkeypatch.setattr(m, "FROZEN", tmp_path / "absent.json")
     assert m.main(["--json", str(tmp_path / "out.json")]) == 3
+
+
+_INSTANCE = """<xbrl>
+<xbrli:context id="FY25"><xbrli:entity/><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="FY25_RE"><xbrli:entity><xbrli:segment><xbrldi:explicitMember>us-gaap:RetainedEarningsMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="Q4"><xbrli:entity/><xbrli:period><xbrli:startDate>2025-10-01</xbrli:startDate><xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period></xbrli:context>
+<rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents contextRef="FY25" unitRef="USD" decimals="-5">253700000</rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents>
+<rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents contextRef="Q4" unitRef="USD" decimals="-5">64000000</rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents>
+<us-gaap:DividendsCommonStockCash contextRef="FY25_RE" unitRef="USD" decimals="-5">254000000</us-gaap:DividendsCommonStockCash>
+<us-gaap:NetIncomeLoss contextRef="FY25" unitRef="USD">1</us-gaap:NetIncomeLoss>
+</xbrl>"""
+
+
+def test_instance_keeps_only_annual_undimensioned_dividend_facts():
+    tags = m.instance_dividends(_INSTANCE)
+    assert set(tags) == {"rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents",
+                         "us-gaap:DividendsCommonStockCash"}
+    ext = tags["rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents"]
+    assert ext == {"facts": 2, "annual": {"2025-12-31": 253_700_000.0}}
+    # Le déclaré n'existe qu'avec une dimension : compté, jamais servi comme annuel.
+    assert tags["us-gaap:DividendsCommonStockCash"] == {"facts": 1, "annual": {}}
+
+
+def test_fetch_10k_without_contact_exits_3_and_writes_nothing(monkeypatch, tmp_path):
+    monkeypatch.delenv("SEC_EDGAR_USER_AGENT", raising=False)
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: False)
+    monkeypatch.setattr(m, "FROZEN_10K", tmp_path / "10k.json")
+    assert m.main(["--fetch-10k"]) == 3
+    assert not (tmp_path / "10k.json").exists()
+
+
+def test_fetch_10k_refusal_exits_3(monkeypatch):
+    import httpx
+
+    class _Resp:
+        status_code = 403
+
+    monkeypatch.setattr(httpx, "get", lambda *a, **k: _Resp())
+    assert m.fetch_10k("contact") == (3, None)
 
 
 def test_sec_refusal_exits_3(monkeypatch):

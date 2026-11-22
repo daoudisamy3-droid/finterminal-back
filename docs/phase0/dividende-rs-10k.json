@@ -1,0 +1,479 @@
+{
+ "cik": "0000861884",
+ "filings": [
+  {
+   "accession": "0001104659-26-020651",
+   "filed": "2026-02-26",
+   "instance": "rs-20251231x10k_htm.xml",
+   "tags": {
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2025-12-31": 254700000.0,
+      "2024-12-31": 249700000.0,
+      "2023-12-31": 238100000.0
+     }
+    },
+    "us-gaap:DividendsCommonStockCash": {
+     "facts": 3,
+     "annual": {}
+    },
+    "rs:DividendEquivalentsCommonStockCash": {
+     "facts": 3,
+     "annual": {}
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2025-12-31": 4.8,
+      "2024-12-31": 4.4,
+      "2023-12-31": 4.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 2,
+     "annual": {
+      "2025-12-31": 66.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-25-001806",
+   "filed": "2025-02-27",
+   "instance": "rs-20241231x10k_htm.xml",
+   "tags": {
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2024-12-31": 249700000.0,
+      "2023-12-31": 238100000.0,
+      "2022-12-31": 217100000.0
+     }
+    },
+    "us-gaap:DividendsCommonStockCash": {
+     "facts": 3,
+     "annual": {}
+    },
+    "rs:DividendEquivalentsCommonStockCash": {
+     "facts": 3,
+     "annual": {}
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2024-12-31": 4.4,
+      "2023-12-31": 4.0,
+      "2022-12-31": 3.5
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 2,
+     "annual": {
+      "2024-12-31": 65.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-24-002166",
+   "filed": "2024-02-29",
+   "instance": "rs-20231231x10k_htm.xml",
+   "tags": {
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 3,
+     "annual": {}
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2023-12-31": 4.0,
+      "2022-12-31": 3.5,
+      "2021-12-31": 2.75
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2023-12-31": 238100000.0,
+      "2022-12-31": 217100000.0,
+      "2021-12-31": 177000000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2023-12-31": 64.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-23-002368",
+   "filed": "2023-02-28",
+   "instance": "rs-20221231x10k_htm.xml",
+   "tags": {
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2022-12-31": 3.5,
+      "2021-12-31": 2.75,
+      "2020-12-31": 2.5
+     }
+    },
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 3,
+     "annual": {}
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2022-12-31": 3.5,
+      "2021-12-31": 2.75,
+      "2020-12-31": 2.5
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2022-12-31": 217100000.0,
+      "2021-12-31": 177000000.0,
+      "2020-12-31": 164100000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2022-12-31": 63.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-22-001918",
+   "filed": "2022-02-24",
+   "instance": "rs-20211231x10k_htm.xml",
+   "tags": {
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2021-12-31": 2.75,
+      "2020-12-31": 2.5,
+      "2019-12-31": 2.2
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2019-12-31": 2.2,
+      "2020-12-31": 2.5,
+      "2021-12-31": 2.75
+     }
+    },
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 6,
+     "annual": {
+      "2019-12-31": 149900000.0,
+      "2020-12-31": 164100000.0,
+      "2021-12-31": 177000000.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2021-12-31": 177000000.0,
+      "2020-12-31": 164100000.0,
+      "2019-12-31": 151300000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2021-12-31": 62.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-21-001836",
+   "filed": "2021-02-25",
+   "instance": "rs-20201231x10k_htm.xml",
+   "tags": {
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2020-12-31": 2.5,
+      "2019-12-31": 2.2,
+      "2018-12-31": 2.0
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2018-12-31": 2.0,
+      "2019-12-31": 2.2,
+      "2020-12-31": 2.5
+     }
+    },
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 6,
+     "annual": {
+      "2018-12-31": 145400000.0,
+      "2019-12-31": 149900000.0,
+      "2020-12-31": 164100000.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2020-12-31": 164100000.0,
+      "2019-12-31": 151300000.0,
+      "2018-12-31": 145300000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2020-12-31": 61.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-20-001637",
+   "filed": "2020-02-27",
+   "instance": "rs-20191231x10kfac9e5_htm.xml",
+   "tags": {
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2019-12-31": 2.2,
+      "2018-12-31": 2.0,
+      "2017-12-31": 1.8
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2017-12-31": 1.8,
+      "2018-12-31": 2.0,
+      "2019-12-31": 2.2
+     }
+    },
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 6,
+     "annual": {
+      "2017-12-31": 132500000.0,
+      "2018-12-31": 145400000.0,
+      "2019-12-31": 149900000.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2019-12-31": 151300000.0,
+      "2018-12-31": 145300000.0,
+      "2017-12-31": 132000000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2019-12-31": 60.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-19-001202",
+   "filed": "2019-02-27",
+   "instance": "rs-20181231.xml",
+   "tags": {
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 6,
+     "annual": {
+      "2016-12-31": 120500000.0,
+      "2017-12-31": 132500000.0,
+      "2018-12-31": 145400000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2018-12-31": 59.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2016-12-31": 120400000.0,
+      "2017-12-31": 132000000.0,
+      "2018-12-31": 145300000.0
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2016-12-31": 1.65,
+      "2017-12-31": 1.8,
+      "2018-12-31": 2.0
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 8,
+     "annual": {
+      "2016-12-31": 1.65,
+      "2017-12-31": 1.8,
+      "2018-12-31": 2.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-18-001275",
+   "filed": "2018-02-28",
+   "instance": "rs-20171231.xml",
+   "tags": {
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 6,
+     "annual": {
+      "2015-12-31": 120100000.0,
+      "2016-12-31": 120500000.0,
+      "2017-12-31": 132500000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2017-12-31": 58.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2015-12-31": 120100000.0,
+      "2016-12-31": 120400000.0,
+      "2017-12-31": 132000000.0
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2015-12-31": 1.6,
+      "2016-12-31": 1.65,
+      "2017-12-31": 1.8
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 7,
+     "annual": {
+      "2015-12-31": 1.6,
+      "2016-12-31": 1.65,
+      "2017-12-31": 1.8
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-17-000994",
+   "filed": "2017-02-24",
+   "instance": "rs-20161231.xml",
+   "tags": {
+    "rs:CommonStockDividendsPerShareDeclaredBeforeIncrease": {
+     "facts": 1,
+     "annual": {}
+    },
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 4,
+     "annual": {
+      "2015-12-31": 120100000.0,
+      "2016-12-31": 120500000.0
+     }
+    },
+    "rs:NumberOfConsecutiveYearsOfRegularCommonStockQuarterlyDividends": {
+     "facts": 1,
+     "annual": {
+      "2016-12-31": 57.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 3,
+     "annual": {
+      "2014-12-31": 108700000.0,
+      "2015-12-31": 120100000.0,
+      "2016-12-31": 120400000.0
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2014-12-31": 1.4,
+      "2015-12-31": 1.6,
+      "2016-12-31": 1.65
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 7,
+     "annual": {
+      "2014-12-31": 1.4,
+      "2015-12-31": 1.6,
+      "2016-12-31": 1.65
+     }
+    },
+    "us-gaap:DividendsCommonStockCash": {
+     "facts": 2,
+     "annual": {
+      "2014-12-31": 108700000.0
+     }
+    }
+   }
+  },
+  {
+   "accession": "0001558370-16-003570",
+   "filed": "2016-02-26",
+   "instance": "rs-20151231.xml",
+   "tags": {
+    "rs:CommonStockDividendsPerShareDeclaredBeforeIncrease": {
+     "facts": 1,
+     "annual": {}
+    },
+    "rs:DividendsAndDividendEquivalentsCommonStockCash": {
+     "facts": 2,
+     "annual": {
+      "2015-12-31": 120100000.0
+     }
+    },
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "facts": 6,
+     "annual": {
+      "2013-12-31": 96900000.0,
+      "2014-12-31": 108700000.0,
+      "2015-12-31": 120100000.0
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareCashPaid": {
+     "facts": 3,
+     "annual": {
+      "2013-12-31": 1.26,
+      "2014-12-31": 1.4,
+      "2015-12-31": 1.6
+     }
+    },
+    "us-gaap:CommonStockDividendsPerShareDeclared": {
+     "facts": 6,
+     "annual": {
+      "2013-12-31": 1.26,
+      "2014-12-31": 1.4
+     }
+    },
+    "us-gaap:DividendsCommonStockCash": {
+     "facts": 4,
+     "annual": {
+      "2013-12-31": 96900000.0,
+      "2014-12-31": 108700000.0
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,5 +1,22 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 21:10 UTC — pilote local (Opus) : D14 close, la cause est un tag maison de RS
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:02. `#476` (F3-b `LIVRÉ`, 16 lignes repartent) ouverte à 20:59, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage` ouvert.
+- **Étape** : alternance → ligne back ; la dette **D14** (symptôme du 2026-11-16) passe devant 13-1.
+- **Mesuré** (`--fetch`, 21:02) : verdict `chain_rows_filtered_out` — 91 lignes 2015+ sur la chaîne, toutes en 10-Q, aucune annuelle ; le filtre est juste.
+- **Mesuré** (`--fetch-10k`, ajouté, 21:04) : les 11 rapports annuels depuis 2016 portent le dividende versé sous `rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents`, 11 exercices sur 11, écart **nul** sur 2013-2014 servis. Un tag propre à l'émetteur est absent des companyfacts par construction : `null` reste servi, à juste titre.
+- **Fait** : D14 `LIVRÉE` sans code ; **D14-b** `PRÊT` (servir un chiffre déposé sous tag maison, Phase 0 d'étendue d'abord).
+- **Suite** : à la prochaine ligne back, 13-1 ; la prochaine ligne front est F3-b2.
+
+## 2026-11-22 21:00 UTC — pilote local (Opus) : F3-b LIVRÉ, la file back repart sur l'adresse SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:56. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Constat 1** : `front#141` (les graphiques suivent le thème) fusionnée à 20:51 sans ligne dans la file, et découpée : F3-b `LIVRÉ`, F3-b2 (palette des marchés) ajoutée `PRÊT`.
+- **Constat 2** : `#339` est **fermé depuis 19:06** — Daoudi a posé le contact SEC lui-même dans l'environnement du poste. Le réveil de 20:25 l'a écrit « sans réponse nouvelle » : il lisait l'avant-dernier commentaire. Mesuré à 20:58 depuis le pilote : `data.sec.gov` 200, `efts.sec.gov` 200, `www.sec.gov` 200 ; les deux variables présentes, valeur jamais lue.
+- **Fait** : 16 lignes et la dette D14 passent `PRÊT` (13-1, R12-0, R13-1b, R14-0, R35-0, R2, R34, R47, R36-2, R38-2, R39-2, R40, R42, R43, R45, R52) ; R18 et R19 restent `BLOQUÉ`, mais derrière leur sonde (13-1, R13-1b) et plus derrière `#339`.
+- **Suite** : alternance → 13-1 (lecture SEC des communiqués et du MD&A), première ligne back `PRÊT`.
+
 ## 2026-11-22 20:25 UTC — pilote local (Opus) : F3 découpé, F3-a passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:16. `#474` (frontière efficiente écartée, F23 `PRÊT`), ouverte par Daoudi, verte : à fusionner. `#339` sans réponse nouvelle, pas de relance.

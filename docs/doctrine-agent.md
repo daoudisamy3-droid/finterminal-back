@@ -255,7 +255,16 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   `mesures/` (déjà gitignoré). `curl` sur `https://www.sec.gov/files/form8-k.pdf`
   sort en 403 sans contact déclaré dans l'en-tête : ne pas en inventer un, ne
   pas y mettre l'adresse de Daoudi sans son accord — le document se dépose
-  depuis son navigateur.
+  depuis son navigateur. **Levé le 2026-11-22 à 19:05 UTC (`#339`)** : Daoudi
+  a posé `SEC_EDGAR_USER_AGENT` et `EDGAR_IDENTITY` dans l'environnement du
+  poste (pas dans `.env`). Mesuré à 20:58 UTC depuis le pilote : `data.sec.gov`,
+  `efts.sec.gov` et `www.sec.gov` en 200. Une sonde `--fetch` SEC se lance donc
+  depuis le pilote. Tester la PRÉSENCE de la variable, jamais imprimer sa valeur.
+- **Un ticket fermé par l'agent porte souvent la décision dans son DERNIER
+  commentaire** — mesuré le 2026-11-22 : le réveil de 20:25 a écrit « `#339`
+  sans réponse nouvelle » en lisant l'avant-dernier, alors que le dernier
+  (19:06) disait « débloqué, ticket fermé ». Relire l'état ET le dernier
+  commentaire des tickets que la file cite, pas seulement les tickets ouverts.
 - **Un check-run « failure » de 3 secondes n'est pas un test rouge** — mesuré le
   2026-11-16 à 13:30 UTC sur `#281` et `front#85` : GitHub n'a pas démarré le job
   (« recent account payments have failed or your spending limit needs to be

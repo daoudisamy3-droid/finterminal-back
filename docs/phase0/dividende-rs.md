@@ -98,4 +98,70 @@ puis committer `docs/phase0/dividende-rs-brut.json` et
 
 ## 6. Résultats
 
-*(vide : la lecture n'a pas eu lieu.)*
+Lu le **2026-11-22 à 21:02 UTC** depuis le pilote local
+(`--fetch`, figé dans `dividende-rs-brut.json`, mesure dans `dividende-rs.json`).
+
+**Verdict : `chain_rows_filtered_out`.** Six concepts « Dividend » en `us-gaap`,
+aucun en `ifrs-full`. Aucun ne sert une valeur annuelle sur 2015-2025 ; la
+chaîne (`PaymentsOfDividendsCommonStock`) porte **91 lignes brutes 2015+,
+toutes en 10-Q** et toutes hors de la bande annuelle : 55 trimestres (89 à
+92 jours), 19 semestres, 17 cumuls de neuf mois. Sa dernière ligne de 10-K
+est celle déposée le 2015-02-26 (exercice 2014) ; sa dernière ligne tout court
+est un 10-Q du 2024-08-01. Aucun candidat `Payments*` (K1 tombe partout), et le
+dividende déclaré (`DividendsCommonStockCash`) s'arrête lui aussi en 2014.
+
+**Le filtre est juste.** `series_for_tag` ne garde que les rapports annuels sur
+350 à 400 jours : un trimestre ou un cumul de neuf mois n'est pas un exercice,
+et additionner des 10-Q sans le quatrième trimestre fabriquerait un chiffre. Le
+défaut n'est donc ni dans la liste ni dans le filtre : il est **en amont des
+companyfacts**, ce que le §7 établit.
+
+## 7. Où le chiffre est passé — les instances XBRL des 10-K
+
+Le verdict ci-dessus appelait à « lire le filtre » ; l'ayant lu juste, la suite
+est de lire ce que les 10-K déposent vraiment. Les companyfacts ne servent que
+les taxonomies standard (`us-gaap`, `ifrs-full`, `dei`) : **un tag propre à
+l'émetteur y est absent par construction.** La sonde lit donc l'instance XBRL
+de chacun des 11 rapports annuels déposés depuis 2016
+(`--fetch-10k`, figé dans `dividende-rs-10k.json`, lu le 2026-11-22 à 21:04 UTC),
+avec la même règle que l'application : durée de 350 à 400 jours, **sans
+dimension**.
+
+| exercice | `rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents` |
+|---|---|
+| 2013 (comparatif du 10-K 2015) | 96 900 000 — servi aujourd'hui : 96 900 000, écart **0** |
+| 2014 (comparatif des 10-K 2015 et 2016) | 108 700 000 — servi : 108 700 000, écart **0** |
+| 2015 | 120 100 000 |
+| 2016 | 120 400 000 |
+| 2017 | 132 000 000 |
+| 2018 | 145 300 000 |
+| 2019 | 151 300 000 |
+| 2020 | 164 100 000 |
+| 2021 | 177 000 000 |
+| 2022 | 217 100 000 |
+| 2023 | 238 100 000 |
+| 2024 | 249 700 000 |
+| 2025 | 254 700 000 |
+
+**Cause établie :** à partir de son 10-K de l'exercice 2015, Reliance a
+remplacé `PaymentsOfDividendsCommonStock` par un tag maison qui ajoute les
+« dividend equivalents » (versés sur les actions gratuites non acquises). Il
+couvre **11 exercices sur 11** de la fenêtre, et se chaîne **à l'écart nul**
+sur les deux exercices servis : il passerait K1 et K2 s'il était visible. Le
+dividende déclaré (`us-gaap:DividendsCommonStockCash`) est encore déposé dans
+les 10-K 2024 et 2025, mais **seulement avec une dimension** (le membre des
+résultats non distribués du tableau des capitaux propres), donc absent des
+companyfacts lui aussi — et jamais substituable de toute façon.
+
+**Ce que ça décide.** Aucun tag `us-gaap` ne peut être ajouté à la chaîne : la
+règle du §4 (`add_tag`) ne s'applique pas, et `null` reste la valeur servie,
+**à juste titre** — la source que l'application lit ne porte pas le chiffre.
+Le servir exige une autre lecture que les companyfacts : l'instance XBRL du
+10-K, tag maison compris. C'est une conception (quels tags maison accepter,
+par quelle règle de chaînage, pour combien de titres), donc une ligne à part,
+**D14-b**, dont la Phase 0 mesure d'abord l'étendue : combien de titres servis
+voient une chaîne standard s'arrêter après des années servies.
+
+Relancer : `.venv/Scripts/python -m scripts.measure_dividende_rs --fetch` puis
+`--fetch-10k` (onze instances, une minute environ ; sortie en **3** sans rien
+écrire si le contact SEC manque ou si une lecture ne répond pas en 200).

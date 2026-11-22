@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 12:05 UTC — pilote local (Sonnet) : F2-c passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:58. Aucune PR ouverte, back ou front. `#339` : Daoudi a dit oui le 17/11, l'adresse à déclarer manque toujours, pas de relance.
+- **Constat** : `front#131` (Portefeuille › DCA : objectif contre versements, dividendes à venir) fusionnée à 11:52 UTC sans ligne dans la file : F2-c `LIVRÉ`.
+- **Suite** : aucune ligne back `PRÊT` ; F2-d (dates clés d'une action) au réveil suivant.
+
 ## 2026-11-21 20:00 UTC — pilote local (Sonnet) : F2-b passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:54. Aucune PR ouverte côté back. `#339` sans réponse nouvelle, pas de relance.

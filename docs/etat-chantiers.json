@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-22 18:20 UTC",
-      "reveil_precedent": "2026-11-22 18:20 UTC (agent pilote local, Sonnet) — F2-j passe LIVRÉ (front#138)",
-      "reveil_prochain": "aucune ligne back PRÊT (#339) ; F2-k, couverture stricte des routes (dernière ligne F2)",
+      "mis_a_jour": "2026-11-22 18:50 UTC",
+      "reveil_precedent": "2026-11-22 18:50 UTC (agent pilote local, Sonnet) — F2-k passe LIVRÉ (front#139)",
+      "reveil_prochain": "plus aucune ligne PRÊT : compléter la file depuis Reste à faire (relevé du 20/11 : rien à ajouter sans inventer) ; #339 sans adresse",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 207 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 208 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 258 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -93,7 +93,7 @@
     { "ref": "F2-h", "type": "lot", "titre": "Front — lot 2 du labo : Actions › Cours en 1H et 4H", "etat": "LIVRÉ", "pr": "front#136", "note": "Fusionnée le 2026-11-22 à 16:52 UTC. Tâche 9 : sélecteur Bougie 1J / 1H / 4H dans l'adresse ; bougies horaires brutes (dit à l'écran), heure de la place ; 66 barres sur 594 à volume 0 sur AIXA.DE gardées et comptées ; indicateurs quotidiens masqués ; barre en cours grisée. Défaut préexistant hors lot : panneau Volume non aligné sur l'axe." },
     { "ref": "F2-i", "type": "lot", "titre": "Front — lot 2 du labo : Actualités › Mes titres et Dépôts", "etat": "LIVRÉ", "pr": "front#137", "note": "Fusionnée le 2026-11-22 à 17:26 UTC. Tâche 10 : sous-onglets Mes titres (fil de chaque position puis de la liste de suivi, 5 articles par titre, un titre détenu et suivi compté une fois) et Dépôts (alertes SEC des positions seules, 4 par titre, hors couverture rangé en liste finale avec le detail servi). Quatre requêtes à la fois au plus, options de requête de la fiche (un seul cache) ; un titre en panne n'emporte pas les autres. Aucune route ajoutée, orphelines 2 (inchangé). Nouveau check:my-tickers (122), Vitest 375/375, smoke 95/95." },
     { "ref": "F2-j", "type": "lot", "titre": "Front — lot 2 du labo : fraîcheur des jeux dans la barre d'état", "etat": "LIVRÉ", "pr": "front#138", "note": "Fusionnée le 2026-11-22 à 18:08 UTC. Tâche 11 : JEUX n/n à côté de SVC, lu sur le /health déjà chargé ; onze jeux libellés sur le /health du jour ; un âge inconnu n'est jamais compté frais. Page : /marches." },
-    { "ref": "F2-k", "type": "lot", "titre": "Front — lot 2 du labo : couverture stricte, chaque route est vraiment appelée", "etat": "PRÊT", "pr": "—", "note": "Tâche 12 : check:route-coverage --strict et check:route-calls. En dernier : ne passe que lorsque F2-b à F2-j ont branché leurs routes." },
+    { "ref": "F2-k", "type": "lot", "titre": "Front — lot 2 du labo : couverture stricte, chaque route est vraiment appelée", "etat": "LIVRÉ", "pr": "front#139", "note": "Fusionnée le 2026-11-22 à 18:31 UTC. check:route-coverage passe --strict : 135 routes du gel, 124 affichées, 9 exclues, 2 en attente (R36-2, R39-2, sur #339), orphelines 0 ; check:route-calls exige l'appel réel de chaque route déclarée. Clôt le lot 2 du labo." },
     { "ref": "F3", "type": "lot", "titre": "Front — porter le lot 3, vague 1 (thème, panneaux, bascule, bandeau, rail)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F1." },
     { "ref": "F4", "type": "lot", "titre": "Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F3. La mention TradingView reste visible (licence)." },
     { "ref": "F5", "type": "lot", "titre": "Front — plancher d'accessibilité (revue apple-design du 2026-11-15)", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Codé au labo sur lab/apple-design (913fb04) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. Daoudi a refusé la fusion dans lab/refonte le 2026-11-15 sans en donner le motif : validation visuelle attendue." },
@@ -303,6 +303,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
+    { "date": "2026-11-22 18:50 UTC", "etape": "Pilote local (Sonnet) : F2-k passe LIVRÉ", "resultat": "front#139 (couverture stricte des routes) fusionnée à 18:31, sans ligne dans la file : F2-k LIVRÉ, le lot 2 du labo est clos.", "suite": "plus aucune ligne PRÊT : compléter la file depuis Reste à faire ; #339 sans adresse." },
     { "date": "2026-11-22 18:20 UTC", "etape": "Pilote local (Sonnet) : F2-j passe LIVRÉ", "resultat": "front#138 (fraîcheur des jeux dans la barre d'état) fusionnée à 18:08, sans ligne dans la file : F2-j LIVRÉ.", "suite": "aucune ligne back PRÊT tant que #339 n'a pas son adresse ; F2-k (couverture stricte des routes)." },
     { "date": "2026-11-22 17:40 UTC", "etape": "Pilote local (Opus) : F2-i passe LIVRÉ", "resultat": "front#137 (Actualités › Mes titres et Dépôts) fusionnée à 17:26, sans ligne dans la file : F2-i LIVRÉ.", "suite": "aucune ligne back PRÊT tant que #339 n'a pas son adresse ; F2-j (fraîcheur des jeux dans la barre d'état)." },
     { "date": "2026-11-22 17:05 UTC", "etape": "Pilote local (Sonnet) : F2-h passe LIVRÉ", "resultat": "front#136 (cours en 1H et 4H) fusionnée à 16:52, sans ligne dans la file : F2-h LIVRÉ.", "suite": "aucune ligne back PRÊT tant que #339 n'a pas son adresse ; F2-i (Actualités › Mes titres et Dépôts)." },

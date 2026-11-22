@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 18:50 UTC — pilote local (Sonnet) : F2-k passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:41. Aucune PR ouverte ; `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#139` (couverture stricte des routes) fusionnée à 18:31 UTC, sans ligne dans la file : F2-k `LIVRÉ`, le lot 2 du labo est clos. Aucune ligne `PRÊT` ne reste.
+- **Suite** : compléter la file depuis « Reste à faire » (relevé du 20/11 : la copie commitée n'a rien à ajouter sans inventer).
+
 ## 2026-11-22 18:20 UTC — pilote local (Sonnet) : F2-j passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:12. Aucune PR ouverte ; `#339` sans réponse nouvelle, pas de relance.

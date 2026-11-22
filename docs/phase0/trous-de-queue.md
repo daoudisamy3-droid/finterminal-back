@@ -33,7 +33,9 @@ MCP** : au moins deux couples du résultat se relisent par
 
 ## 3. Le panel, fixé avant la lecture
 
-23 symboles au format US, donc servis par le chemin SEC :
+24 symboles au format US, donc servis par le chemin SEC (le commit du
+protocole écrivait « 23 » : faute de compte, la liste ci-dessous n'a pas
+bougé) :
 
 - **portefeuille** (`portfolio_summary` du 2026-11-22, lignes ouvertes et
   closes) : RIO, EOG, TMDX, TTAN, CRWD, NVO, VOXR — `AIXA` est au format US
@@ -44,7 +46,7 @@ MCP** : au moins deux couples du résultat se relisent par
   `docs/phase0/bpa-echelle.md`) : AAPL, ASML, BHP, DEO, EQNR, GE, JNJ, SAP, TM,
   WMT, XOM.
 
-AIXA compte dans les 23 ; `6525.T` et `AIXA.DE` sont sur le chemin Yahoo et
+AIXA compte dans les 24 ; `6525.T` et `AIXA.DE` sont sur le chemin Yahoo et
 hors de la question.
 
 ## 4. Les critères, fixés avant la lecture
@@ -98,4 +100,47 @@ figé.
 
 ## 6. Résultats
 
-À remplir après la lecture.
+Lu le **2026-11-22 vers 23:35 UTC** depuis le pilote local (`--fetch`, figé dans
+`trous-de-queue-brut.json`, mesure dans `trous-de-queue.json`). Le DNS du poste
+est tombé cinq fois pendant la lecture : les essais à 30 s l'ont absorbé, la
+lecture est complète (24 titres sur 24 traités).
+
+**Verdict : `spread`.** 22 titres mesurés, 2 `not_measured` nommés : `AIXA`
+(absente de `company_tickers.json` : c'est Aixtron, cotée à Francfort) et `XOM`
+(le CIK du fichier ne porte aucun fait annuel ; la route le substitue, la
+sonde non, comme écrit au §2). **35 arrêts de queue sur 18 titres sur 22** ;
+seuls ASML, DEO, NAVN et TTAN n'en ont aucun. Médiane : 5 exercices muets.
+Aucun `lag_one_year`.
+
+| trace | arrêts | titres |
+|---|---|---|
+| `interim_only` (le motif de RS) | 13 | CRWD, GE, JNJ, KEX, MPWR, RS, TMDX |
+| `silent` | 22 | AAPL, ARDX, BHP, EOG, EQNR, GE, NVO, RIO, SAP, TM, VOXR, WMT |
+| `annual_rows_filtered` | 0 | — |
+
+Concepts les plus touchés : `share_repurchases` et `ppe_net` (4 chacun),
+`shares_outstanding_end`, `share_issuance_proceeds`, `long_term_debt_current`
+et `interest_expense` (3 chacun). `dividends_paid` n'apparaît **qu'une fois** :
+RS, le cas de D14.
+
+**Ce que le compte ne dit pas.** Un arrêt n'est pas toujours un défaut : le
+poste peut avoir cessé d'exister (une émission d'actions arrêtée, un
+programme de rachat suspendu, un goodwill qui n'est plus présenté à part) ou
+avoir migré vers un autre tag standard que la chaîne ne porte pas. La sonde ne
+tranche pas, et c'est voulu : seule l'instance du rapport annuel le dira.
+Aucune classe `annual_rows_filtered` : le filtre annuel n'est en cause nulle
+part, comme pour RS.
+
+**Recoupé au MCP** (`ticker_fundamentals_long`, le 2026-11-22 vers 23:40 UTC) :
+KEX et GE, **37 concepts sur 37 identiques** chacun (années servies, CIK,
+dernier exercice), dont les arrêts `long_term_debt_current` de KEX
+(2009-2016) et les six de GE.
+
+**Ce que ça décide** (règle du §4) : D14-b-1 lit l'instance XBRL du dernier
+rapport annuel des **18 titres** qui ont un arrêt, et y cherche pour chaque
+arrêt un tag — maison ou standard hors chaîne — qui se chaîne aux années
+servies (écart ≤ 0,5 % sur les exercices communs, règle K2). Un tag maison
+n'est pas présent dans le dernier rapport s'il couvre un exercice commun :
+l'instance du rapport qui suit le dernier exercice servi porte ce
+comparatif, et c'est celle-là qu'il faut lire aussi. Le code (D14-b-2) ne
+s'écrit que sur les arrêts que D14-b-1 chaîne.

@@ -7,8 +7,9 @@ document). Deux temps :
     python -m scripts.measure_resultats_texte [--json <f>]  # relit le figé
 
 `--fetch` exige `SEC_EDGAR_USER_AGENT` (politique SEC) et sort en 3 sans rien
-écrire si la variable manque ou si le premier document ne se lit pas : un
-refus réseau ne doit jamais se lire « aucun communiqué ». La mesure, elle, ne
+écrire si la variable manque, si le premier document ne se lit pas, ou si un
+document reste en erreur réseau après cinq essais : un refus réseau ne doit
+jamais se lire « aucun communiqué ». La mesure, elle, ne
 touche ni réseau ni base et se rejoue au bit près sur le fichier figé.
 """
 
@@ -19,6 +20,7 @@ import json
 import os
 import statistics
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -47,6 +49,19 @@ MDNA_MIN_CHARS = 2000
 K1_MIN_SHARE = 0.90
 K3_MIN_SHARE = 0.95
 K4_MIN_SHARE = 0.90
+#: Une panne du POSTE n'est pas une réponse de la SEC. Mesuré le 2026-11-22 à
+#: 22:10 UTC : contrôle passé, puis DNS perdu — 119 `ConnectError` et un
+#: `ReadTimeout` figés comme 120 documents illisibles. Un document en erreur
+#: réseau est relu ; s'il le reste, rien n'est figé (code 3). Au relancement
+#: de 22:25 UTC, le DNS est retombé au 8e document puis revenu en moins d'une
+#: minute : 3 essais à 10 s ne suffisaient pas, 5 à 30 s couvrent 2 minutes.
+NETWORK_ERRORS = (
+    "ConnectError", "ConnectTimeout", "ReadTimeout", "WriteTimeout", "PoolTimeout",
+    "ReadError", "WriteError", "RemoteProtocolError", "NetworkError", "TimeoutException",
+    "ConnectionError", "TimeoutError", "OSError", "gaierror",
+)
+NETWORK_ATTEMPTS = 5
+RETRY_PAUSE_S = 30
 
 
 def served_bytes(text: str) -> int:
@@ -85,14 +100,23 @@ def _error(exc: BaseException) -> str:
     return f"{type(exc).__name__}: {exc}"[:500]
 
 
+_INDEX_FIELDS = ("symbol", "form", "filingDate", "reportDate", "items", "accessionNumber")
+
+
+def network_errors(rec: dict[str, Any]) -> list[str]:
+    """Les erreurs RÉSEAU d'un record, où que `read_one` les ait nommées."""
+    slots = [rec.get("error"), (rec.get("item_202") or {}).get("error")]
+    slots += [r.get("error") for r in rec.get("release_exhibits") or []]
+    return [e for e in slots if e and e.split(":", 1)[0] in NETWORK_ERRORS]
+
+
 def read_one(doc: dict[str, Any]) -> dict[str, Any]:
     """Lit un document sur la SEC (protocole §2). Toute exception est nommée."""
     from edgar import Filing
 
     filing = Filing(cik=CIKS[doc["symbol"]], company=doc["symbol"], form=doc["form"],
                     filing_date=doc["filingDate"], accession_no=doc["accessionNumber"])
-    rec: dict[str, Any] = {k: doc[k] for k in ("symbol", "form", "filingDate", "reportDate",
-                                                "items", "accessionNumber")}
+    rec: dict[str, Any] = {k: doc[k] for k in _INDEX_FIELDS}
     if doc["form"] in PERIODIC:
         try:
             obj = filing.obj()
@@ -148,11 +172,20 @@ def fetch(index: dict[str, Any], agent: str) -> tuple[int, dict[str, Any] | None
         return 3, None
     records = []
     for i, d in enumerate(docs, start=1):
-        try:
-            records.append(read_one(d))
-        except Exception as exc:  # noqa: BLE001
-            records.append({k: d[k] for k in ("symbol", "form", "filingDate", "accessionNumber")}
-                           | {"error": _error(exc)})
+        for attempt in range(1, NETWORK_ATTEMPTS + 1):
+            try:
+                rec = read_one(d)
+            except Exception as exc:  # noqa: BLE001
+                rec = {k: d.get(k) for k in _INDEX_FIELDS} | {"error": _error(exc)}
+            if not network_errors(rec):
+                break
+            if attempt < NETWORK_ATTEMPTS:
+                time.sleep(RETRY_PAUSE_S)
+        else:
+            sys.stdout.write(f"reseau perdu sur {d['symbol']} {d['form']} {d['filingDate']} "
+                             f"apres {NETWORK_ATTEMPTS} essais : {network_errors(rec)[0]}\n")
+            return 3, None
+        records.append(rec)
         sys.stdout.write(f"{i}/{len(docs)} {d['symbol']} {d['form']} {d['filingDate']}\n")
     from importlib.metadata import version
 

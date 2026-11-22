@@ -101,6 +101,93 @@ def test_fetch_without_agent_exits_3_and_writes_nothing(monkeypatch, tmp_path):
     assert not (tmp_path / "out.json").exists()
 
 
+def _fake_edgar(monkeypatch):
+    import edgar
+
+    class _Filing:
+        def __init__(self, **kw):
+            self.attachments = []
+
+    monkeypatch.setattr(edgar, "set_identity", lambda agent: None)
+    monkeypatch.setattr(edgar, "Filing", _Filing)
+    monkeypatch.setattr(m, "RETRY_PAUSE_S", 0)
+
+
+_INDEX = {"symbols": {s: {"rows": []} for s in m.PANEL}}
+_INDEX["symbols"]["EOG"]["rows"] = [
+    {"form": "8-K", "filingDate": "2026-11-05", "reportDate": "2026-11-05",
+     "items": "2.02,9.01", "accessionNumber": "a-1"},
+    {"form": "10-Q", "filingDate": "2026-11-05", "reportDate": "2026-09-30",
+     "items": "", "accessionNumber": "a-2"},
+]
+
+
+def test_network_error_that_persists_exits_3_and_freezes_nothing(monkeypatch):
+    # Mesuré le 2026-11-22 à 22:10 UTC : le contrôle est passé, puis le poste
+    # a perdu le DNS — 119 `ConnectError` et un `ReadTimeout` figés comme des
+    # documents illisibles. Une panne du poste n'est pas une mesure de la SEC.
+    _fake_edgar(monkeypatch)
+    calls = []
+
+    def read_one(doc):
+        calls.append(doc["accessionNumber"])
+        raise OSError("[Errno 11001] getaddrinfo failed")
+
+    monkeypatch.setattr(m, "read_one", read_one)
+    code, frozen = m.fetch(_INDEX, "agent")
+    assert (code, frozen) == (3, None)
+    assert calls == ["a-1"] * m.NETWORK_ATTEMPTS  # on s'arrête au premier document perdu
+
+
+def test_network_error_inside_a_record_counts_too(monkeypatch):
+    # `read_one` nomme l'erreur d'un 10-Q dans le record au lieu de lever.
+    _fake_edgar(monkeypatch)
+    monkeypatch.setattr(m, "read_one", lambda doc: {**doc, "error": "ConnectError: [Errno 11001]"})
+    assert m.fetch(_INDEX, "agent") == (3, None)
+
+
+def test_network_error_recovered_on_retry_is_frozen(monkeypatch):
+    _fake_edgar(monkeypatch)
+    seen = {}
+
+    def read_one(doc):
+        seen[doc["accessionNumber"]] = seen.get(doc["accessionNumber"], 0) + 1
+        if seen[doc["accessionNumber"]] == 1:
+            return {**doc, "item_202": {"error": "ReadTimeout: The read operation timed out"}}
+        return dict(doc)
+
+    monkeypatch.setattr(m, "read_one", read_one)
+    code, frozen = m.fetch(_INDEX, "agent")
+    assert code == 0
+    assert seen == {"a-1": 2, "a-2": 2}
+    assert not any(m.network_errors(r) for r in frozen["documents"])
+
+
+def test_document_error_is_frozen_with_its_index_fields(monkeypatch):
+    # Une erreur qui n'est pas réseau (document illisible) se fige, et la
+    # mesure la relit : le record garde `items` et `reportDate`.
+    _fake_edgar(monkeypatch)
+
+    def read_one(doc):
+        raise ValueError("pas de rubrique")
+
+    monkeypatch.setattr(m, "read_one", read_one)
+    code, frozen = m.fetch(_INDEX, "agent")
+    assert code == 0
+    rec = frozen["documents"][0]
+    assert rec["error"] == "ValueError: pas de rubrique"
+    assert rec["items"] == "2.02,9.01" and rec["reportDate"] == "2026-11-05"
+    frozen["documents"] += [{**rec, "symbol": s} for s in m.PANEL if s != "EOG"]
+    m.measure(frozen)  # ne lève pas
+
+
+def test_network_errors_reads_every_error_slot():
+    assert m.network_errors({"error": "ConnectTimeout: x"}) == ["ConnectTimeout: x"]
+    assert m.network_errors({"release_exhibits": [{"error": "RemoteProtocolError: y"}]})
+    assert m.network_errors({"error": "HTTPError: 403"}) == []
+    assert m.network_errors({"item_202": None}) == []
+
+
 def test_measure_without_frozen_file_exits_3(monkeypatch, tmp_path):
     monkeypatch.setattr(m, "FROZEN", tmp_path / "absent.json")
     assert m.main(["--json", str(tmp_path / "out.json")]) == 3

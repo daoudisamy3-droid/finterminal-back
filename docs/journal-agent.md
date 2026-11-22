@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 16:05 UTC — pilote local (Sonnet) : D24, l'import Excel reconnaît les retraits (#467)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:55 (le premier push, sans parent, a été refusé : la branche existait déjà, parent `origin/verrou-agent` nécessaire). `#465` (F2-f LIVRÉ) toujours ouverte. `#339` sans réponse nouvelle, pas de relance.
+- **Étape** : dernière ligne livrée = front, D24 était la seule ligne back `PRÊT` (dette datée d'aujourd'hui).
+- **Fait** : `retrait` et `withdrawal` dans `_SENS_MAP` ; un test verrouille que chaque type servi par la route a un libellé d'import, un autre importe une ligne de retrait. 25 tests verts (import + versements).
+- **Hors lot** : le montant d'un retrait n'est pas contrôlé à l'import (même comportement qu'un versement).
+- **Suite** : le pilote fusionne `#465` et `#467` ; ensuite F2-h (cours 1H et 4H), prochaine ligne front.
+
 ## 2026-11-22 15:45 UTC — pilote local (Opus) : F2-g codée (front#135), dette D24 ouverte
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:22. `#465` (F2-f LIVRÉ) ouverte, CI en cours. `#339` sans réponse nouvelle, pas de relance.

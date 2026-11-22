@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-21 20:00 UTC — pilote local (Sonnet) : F2-b passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 19:54. Aucune PR ouverte côté back. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#130` (Aperçu des marchés avec hausses et baisses, classement dans l'adresse) fusionnée à 19:50 UTC sans ligne dans la file : F2-b `LIVRÉ`.
+- **Suite** : aucune ligne back `PRÊT` ; F2-c (DCA et dividendes) au réveil suivant.
+
 ## 2026-11-21 19:10 UTC — pilote local (Opus) : F2-a passe LIVRÉ, F2 découpée en onze
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:57. Aucune PR ouverte, back ou front. `#339` sans réponse nouvelle, pas de relance.

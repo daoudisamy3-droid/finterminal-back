@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 14:15 UTC — pilote local (Sonnet) : F2-d passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:11. Aucune PR ouverte côté back. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#132` (dates clés d'une action en Synthèse et Calendrier) fusionnée à 14:07 UTC, quatre minutes avant ce réveil, sans ligne dans la file : F2-d `LIVRÉ`. Aucun code à écrire.
+- **Suite** : aucune ligne back `PRÊT` ; F2-e (Macro › Séries) au réveil suivant.
+
 ## 2026-11-22 12:05 UTC — pilote local (Sonnet) : F2-c passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:58. Aucune PR ouverte, back ou front. `#339` : Daoudi a dit oui le 17/11, l'adresse à déclarer manque toujours, pas de relance.

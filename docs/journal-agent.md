@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 21:10 UTC — pilote local (Opus) : D14 close, la cause est un tag maison de RS
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:02. `#476` (F3-b `LIVRÉ`, 16 lignes repartent) ouverte à 20:59, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage` ouvert.
+- **Étape** : alternance → ligne back ; la dette **D14** (symptôme du 2026-11-16) passe devant 13-1.
+- **Mesuré** (`--fetch`, 21:02) : verdict `chain_rows_filtered_out` — 91 lignes 2015+ sur la chaîne, toutes en 10-Q, aucune annuelle ; le filtre est juste.
+- **Mesuré** (`--fetch-10k`, ajouté, 21:04) : les 11 rapports annuels depuis 2016 portent le dividende versé sous `rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents`, 11 exercices sur 11, écart **nul** sur 2013-2014 servis. Un tag propre à l'émetteur est absent des companyfacts par construction : `null` reste servi, à juste titre.
+- **Fait** : D14 `LIVRÉE` sans code ; **D14-b** `PRÊT` (servir un chiffre déposé sous tag maison, Phase 0 d'étendue d'abord).
+- **Suite** : à la prochaine ligne back, 13-1 ; la prochaine ligne front est F3-b2.
+
 ## 2026-11-22 21:00 UTC — pilote local (Opus) : F3-b LIVRÉ, la file back repart sur l'adresse SEC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:56. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.

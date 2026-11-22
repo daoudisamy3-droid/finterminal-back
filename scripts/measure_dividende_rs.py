@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from collections import Counter
 from datetime import date
@@ -193,11 +194,108 @@ def fetch(agent: str) -> tuple[int, dict[str, Any] | None]:
     return 0, freeze(resp.json())
 
 
+# ------------------------------------------------- §7 : les rapports annuels
+#
+# Verdict du 2026-11-22 : `chain_rows_filtered_out`, 91 lignes 2015+ sur la
+# chaîne, toutes en 10-Q, aucune annuelle. Les companyfacts ne servent que les
+# taxonomies standard : un tag propre à l'émetteur y est absent par
+# construction. Cette lecture va donc dans l'instance XBRL de chaque 10-K.
+
+FROZEN_10K = DOCS / "dividende-rs-10k.json"
+ARCHIVES = "https://www.sec.gov/Archives/edgar/data/861884/"
+SUBMISSIONS = f"https://data.sec.gov/submissions/CIK{CIK}.json"
+_CONTEXT = re.compile(r"<(?:xbrli:)?context\b[^>]*\bid=\"([^\"]+)\"[^>]*>(.*?)</(?:xbrli:)?context>", re.S)
+_FACT = re.compile(r"<([\w-]+):(\w*Dividend\w*)\b([^>]*)>([^<]*)</\1:\2>", re.I)
+
+
+def _annual_contexts(xml: str) -> dict[str, tuple[str, str]]:
+    """Contextes d'une durée de 350 à 400 jours SANS dimension : la même règle
+    que `series_for_tag`, qui ne garde que l'annuel."""
+    out = {}
+    for cid, body in _CONTEXT.findall(xml):
+        if "segment" in body or "scenario" in body:
+            continue
+        s = re.search(r"startDate>([\d-]+)<", body)
+        e = re.search(r"endDate>([\d-]+)<", body)
+        if s and e and 350 <= (date.fromisoformat(e[1]) - date.fromisoformat(s[1])).days <= 400:
+            out[cid] = (s[1], e[1])
+    return out
+
+
+def instance_dividends(xml: str) -> dict[str, dict[str, Any]]:
+    """Tous les faits « Dividend » d'une instance : nombre, et valeurs annuelles
+    sans dimension par date de fin."""
+    ctx = _annual_contexts(xml)
+    out: dict[str, dict[str, Any]] = {}
+    for prefix, name, attrs, value in _FACT.findall(xml):
+        rec = out.setdefault(f"{prefix}:{name}", {"facts": 0, "annual": {}})
+        rec["facts"] += 1
+        ref = re.search(r"contextRef=\"([^\"]+)\"", attrs)
+        if ref and ref[1] in ctx and value.strip():
+            rec["annual"][ctx[ref[1]][1]] = float(value)
+    return out
+
+
+def fetch_10k(agent: str) -> tuple[int, dict[str, Any] | None]:
+    import httpx
+
+    h = {"User-Agent": agent}
+    try:
+        sub = httpx.get(SUBMISSIONS, headers=h, timeout=60)
+        if sub.status_code != 200:
+            sys.stdout.write(f"SEC en {sub.status_code} : rien n'est ecrit\n")
+            return 3, None
+        rec = sub.json()["filings"]["recent"]
+        filings = []
+        for i, form in enumerate(rec["form"]):
+            if form != "10-K" or rec["filingDate"][i] < "2016":
+                continue
+            acc = rec["accessionNumber"][i]
+            base = ARCHIVES + acc.replace("-", "") + "/"
+            idx = httpx.get(base + "index.json", headers=h, timeout=60)
+            if idx.status_code != 200:
+                sys.stdout.write(f"SEC en {idx.status_code} sur {acc} : rien n'est ecrit\n")
+                return 3, None
+            names = [it["name"] for it in idx.json()["directory"]["item"]]
+            inst = next((n for n in names if n.endswith("_htm.xml")), None) or next(
+                (n for n in names if n.endswith(".xml") and not re.search(
+                    r"_(cal|def|lab|pre)\.xml$|FilingSummary", n)), None)
+            entry: dict[str, Any] = {"accession": acc, "filed": rec["filingDate"][i],
+                                     "instance": inst, "tags": None}
+            if inst:
+                x = httpx.get(base + inst, headers=h, timeout=120)
+                if x.status_code != 200:
+                    sys.stdout.write(f"SEC en {x.status_code} sur {inst} : rien n'est ecrit\n")
+                    return 3, None
+                entry["tags"] = instance_dividends(x.text)
+            filings.append(entry)
+    except httpx.HTTPError as exc:
+        sys.stdout.write(f"SEC injoignable : {type(exc).__name__}\n")
+        return 3, None
+    return 0, {"cik": CIK, "filings": filings}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true", help="lit la SEC et fige (exige SEC_EDGAR_USER_AGENT)")
+    ap.add_argument("--fetch-10k", action="store_true",
+                    help="lit les instances XBRL des 10-K depuis 2016 et fige (§7)")
     ap.add_argument("--json", type=Path, default=OUT)
     args = ap.parse_args(argv)
+    if args.fetch_10k:
+        from dotenv import load_dotenv
+
+        load_dotenv()
+        agent = os.environ.get("SEC_EDGAR_USER_AGENT")
+        if not agent:
+            sys.stdout.write("SEC_EDGAR_USER_AGENT absent : la SEC refuse un client sans contact\n")
+            return 3
+        code, frozen = fetch_10k(agent)
+        if code:
+            return code
+        FROZEN_10K.write_text(json.dumps(frozen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        sys.stdout.write(f"fige : {len(frozen['filings'])} rapports annuels\n")
+        return 0
     if args.fetch:
         from dotenv import load_dotenv
 

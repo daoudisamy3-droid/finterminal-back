@@ -1,0 +1,253 @@
+{
+ "cik": "0000861884",
+ "entity_name": "RELIANCE, INC.",
+ "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000861884.json",
+ "chain": [
+  "PaymentsOfDividends",
+  "PaymentsOfDividendsCommonStock",
+  "PaymentsOfOrdinaryDividends"
+ ],
+ "concepts": [
+  {
+   "taxonomy": "us-gaap",
+   "tag": "CommonStockDividendsPerShareCashPaid",
+   "label": "Common Stock, Dividends, Per Share, Cash Paid",
+   "description": "Aggregate dividends paid during the period for each share of common stock outstanding.",
+   "units": [
+    "USD/shares"
+   ],
+   "series": {},
+   "skipped_unit": 39,
+   "skipped_currency": 0
+  },
+  {
+   "taxonomy": "us-gaap",
+   "tag": "CommonStockDividendsPerShareDeclared",
+   "label": "Common Stock, Dividends, Per Share, Declared",
+   "description": "Aggregate dividends declared during the period for each share of common stock outstanding.",
+   "units": [
+    "USD/shares"
+   ],
+   "series": {},
+   "skipped_unit": 110,
+   "skipped_currency": 0
+  },
+  {
+   "taxonomy": "us-gaap",
+   "tag": "DividendsCommonStockCash",
+   "label": "Dividends, Common Stock, Cash",
+   "description": "Amount of paid and unpaid common stock dividends declared with the form of settlement in cash.",
+   "units": [
+    "USD"
+   ],
+   "series": {
+    "2008": {
+     "value": 29229000.0,
+     "end": "2008-12-31",
+     "filed": "2011-02-25",
+     "form": "10-K"
+    },
+    "2009": {
+     "value": 29400000.0,
+     "end": "2009-12-31",
+     "filed": "2012-02-24",
+     "form": "10-K"
+    },
+    "2010": {
+     "value": 29700000.0,
+     "end": "2010-12-31",
+     "filed": "2013-02-27",
+     "form": "10-K"
+    },
+    "2011": {
+     "value": 35900000.0,
+     "end": "2011-12-31",
+     "filed": "2014-02-27",
+     "form": "10-K"
+    },
+    "2012": {
+     "value": 60200000.0,
+     "end": "2012-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    },
+    "2013": {
+     "value": 96900000.0,
+     "end": "2013-12-31",
+     "filed": "2016-02-26",
+     "form": "10-K"
+    },
+    "2014": {
+     "value": 108700000.0,
+     "end": "2014-12-31",
+     "filed": "2017-02-24",
+     "form": "10-K"
+    }
+   },
+   "skipped_unit": 0,
+   "skipped_currency": 0
+  },
+  {
+   "taxonomy": "us-gaap",
+   "tag": "EquityMethodInvestmentDividendsOrDistributions",
+   "label": "Proceeds from Equity Method Investment, Distribution",
+   "description": "Amount of distribution received from equity method investee for return on investment, classified as operating activities. Excludes distribution for return of investment, classified as investing activities.",
+   "units": [
+    "USD"
+   ],
+   "series": {
+    "2009": {
+     "value": 1100000.0,
+     "end": "2009-12-31",
+     "filed": "2012-02-24",
+     "form": "10-K"
+    },
+    "2010": {
+     "value": 300000.0,
+     "end": "2010-12-31",
+     "filed": "2013-02-27",
+     "form": "10-K"
+    },
+    "2011": {
+     "value": 3900000.0,
+     "end": "2011-12-31",
+     "filed": "2014-02-27",
+     "form": "10-K"
+    },
+    "2012": {
+     "value": 2900000.0,
+     "end": "2012-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    },
+    "2013": {
+     "value": 3900000.0,
+     "end": "2013-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    },
+    "2014": {
+     "value": 900000.0,
+     "end": "2014-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    }
+   },
+   "skipped_unit": 0,
+   "skipped_currency": 0
+  },
+  {
+   "taxonomy": "us-gaap",
+   "tag": "PaymentsOfDividendsCommonStock",
+   "label": "Payments of Ordinary Dividends, Common Stock",
+   "description": "Amount of cash outflow in the form of ordinary dividends to common shareholders of the parent entity.",
+   "units": [
+    "USD"
+   ],
+   "series": {
+    "2008": {
+     "value": 29229000.0,
+     "end": "2008-12-31",
+     "filed": "2011-02-25",
+     "form": "10-K"
+    },
+    "2009": {
+     "value": 29400000.0,
+     "end": "2009-12-31",
+     "filed": "2012-02-24",
+     "form": "10-K"
+    },
+    "2010": {
+     "value": 29700000.0,
+     "end": "2010-12-31",
+     "filed": "2013-02-27",
+     "form": "10-K"
+    },
+    "2011": {
+     "value": 35900000.0,
+     "end": "2011-12-31",
+     "filed": "2014-02-27",
+     "form": "10-K"
+    },
+    "2012": {
+     "value": 60200000.0,
+     "end": "2012-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    },
+    "2013": {
+     "value": 96900000.0,
+     "end": "2013-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    },
+    "2014": {
+     "value": 108700000.0,
+     "end": "2014-12-31",
+     "filed": "2015-02-26",
+     "form": "10-K"
+    }
+   },
+   "skipped_unit": 0,
+   "skipped_currency": 0,
+   "raw_after_2014": {
+    "rows": 91,
+    "by_form": {
+     "10-Q": 91
+    },
+    "by_span": {
+     "other": 91
+    }
+   }
+  },
+  {
+   "taxonomy": "us-gaap",
+   "tag": "PaymentsOfDividendsMinorityInterest",
+   "label": "Payments of Ordinary Dividends, Noncontrolling Interest",
+   "description": "Amount of cash outflow in the form of ordinary dividends provided by the non-wholly owned subsidiary to noncontrolling interests.",
+   "units": [
+    "USD"
+   ],
+   "series": {
+    "2008": {
+     "value": 1225000.0,
+     "end": "2008-12-31",
+     "filed": "2011-02-25",
+     "form": "10-K"
+    },
+    "2009": {
+     "value": 2100000.0,
+     "end": "2009-12-31",
+     "filed": "2012-02-24",
+     "form": "10-K"
+    },
+    "2010": {
+     "value": 1800000.0,
+     "end": "2010-12-31",
+     "filed": "2013-02-27",
+     "form": "10-K"
+    },
+    "2011": {
+     "value": 3700000.0,
+     "end": "2011-12-31",
+     "filed": "2014-02-27",
+     "form": "10-K"
+    },
+    "2012": {
+     "value": 3100000.0,
+     "end": "2012-12-31",
+     "filed": "2014-02-27",
+     "form": "10-K"
+    },
+    "2013": {
+     "value": 2300000.0,
+     "end": "2013-12-31",
+     "filed": "2014-02-27",
+     "form": "10-K"
+    }
+   },
+   "skipped_unit": 0,
+   "skipped_currency": 0
+  }
+ ]
+}

@@ -1,9 +1,10 @@
 """Sonde de la Phase 0 du lot 13-1 (`docs/phase0/resultats-texte.md`).
 
-Le fichier figé n'existe pas encore : la lecture de la SEC se lance sur le
-poste de Daoudi. Ces tests épinglent la mesure sur des documents
-synthétiques, le choix des documents sur l'index réel de 13-0, et le refus
-franc (code 3) quand la SEC ne peut pas être lue.
+Le fichier figé est celui de la lecture du 2026-11-22 (23:26 heure de Paris,
+`edgartools` 5.49.0). Ces tests épinglent la mesure sur des documents
+synthétiques, le choix des documents sur l'index réel de 13-0, le verdict du
+§5 sur le figé réel, et le refus franc (code 3) quand la SEC ne peut pas être
+lue.
 """
 
 import json
@@ -88,6 +89,24 @@ def test_verdict_names_the_failing_title_and_the_heavy_documents():
     assert "EOG" not in v["K1_failing"] and "TMDX" in v["K1_failing"]
     assert v["K3_release_whole"] is False  # 300 000 octets > 204 800
     assert v["K3_mdna_whole"] is True
+
+
+def test_the_frozen_reading_gives_the_verdict_of_section_5():
+    r = m.measure(json.loads(m.FROZEN.read_text(encoding="utf-8")))
+    v = r["verdict"]
+    assert v["K1_failing"] == []  # 56 rapports sur 56 ont un communiqué apparié
+    assert v["K2_rule_with_exhibit"] is False  # aucun appariement ne change
+    assert v["K3_release_whole"] is False and v["K3_mdna_whole"] is True
+    assert v["K4_failing"] == ["EOG", "TTAN", "MPWR"]
+    rel = r["panel"]["release_bytes"]
+    assert (rel["n"], rel["under_limit"], rel["max"]) == (56, 48, 370_014)
+    # Les 8 communiqués au-dessus du plafond sont les 8 d'EOG, et eux seuls.
+    assert r["symbols"]["EOG"]["release_bytes"]["under_limit"] == 0
+    assert r["panel"]["mdna_bytes"]["max"] == 76_056
+    assert {s: r["symbols"][s]["mdna_status"]["none"] for s in ("TTAN", "MPWR")} == {"TTAN": 6, "MPWR": 4}
+    # Le 2.02 de TMDX du 2026-02-27 suit le 10-K (déposé le 24) : hors fenêtre.
+    assert [t["filingDate"] for t in r["tmdx_2026_02"]] == ["2026-02-27", "2026-02-24"]
+    assert all(p["release_13_0"] == p["release_13_1"] for p in r["symbols"]["TMDX"]["pairs"])
 
 
 def test_fetch_without_agent_exits_3_and_writes_nothing(monkeypatch, tmp_path):

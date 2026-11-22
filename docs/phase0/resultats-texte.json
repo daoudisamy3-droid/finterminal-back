@@ -1,0 +1,954 @@
+{
+ "edgartools": "5.49.0",
+ "symbols": {
+  "EOG": {
+   "eight_k_202": 15,
+   "exhibit_cross": {
+    "9.01_with_release": 8,
+    "9.01_without_release": 0,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 7,
+    "error": 0
+   },
+   "without_release": [
+    {
+     "filingDate": "2026-10-08",
+     "items": "2.02",
+     "item_202_chars": 4348,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nI. Recent Developments\n\nOn October 8, 2026, EOG Resources, Inc. (EOG) updated its guidance regarding current tax expense for the third quarter 2026. In its prior guidance for the third quarter 2026 issued with second quarter 2026 results on August 4, 2026, EOG forecasted current tax expense for the third quarter 2026 of $545 million - $645 million.\n\nDue to the higher crude oil prices realized in the third quarter 2026 and anticipated for the full year as a result of the ongoing conflict in the Middle East (versus EOG's expectations at t",
+     "attachments": [
+      "8-K",
+      "HTML"
+     ]
+    },
+    {
+     "filingDate": "2026-07-09",
+     "items": "2.02",
+     "item_202_chars": 3477,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nI. Price Risk Management and Other\n\nWith the objective of enhancing the certainty of future revenues and cash flows, from time to time EOG enters into financial price swap, option, swaption, collar and basis swap contracts (collectively, Financial Commodity Derivative Contracts). EOG accounts for its Financial Commodity Derivative Contracts using the mark-to-market accounting method. In addition, EOG accounts for its 10-year natural gas sales agreement that is linked to Brent crude oil prices (Brent Linked Gas Sales Contract) using the ",
+     "attachments": [
+      "8-K",
+      "HTML"
+     ]
+    },
+    {
+     "filingDate": "2026-04-09",
+     "items": "2.02",
+     "item_202_chars": 4356,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nI. Recent Developments\n\nOn April 9, 2026, EOG Resources, Inc. (EOG) updated its guidance regarding current tax expense for the first quarter 2026. In its guidance for the first quarter and full year 2026 issued with fourth quarter 2025 results on February 24, 2026, EOG forecasted current tax expense for the first quarter 2026 of $230 million - $330 million.\n\nDue to the higher crude oil prices realized in the first quarter 2026 and anticipated for the full year as a result of the conflict in the Middle East (versus EOG's expectations at ",
+     "attachments": [
+      "8-K",
+      ""
+     ]
+    },
+    {
+     "filingDate": "2026-01-12",
+     "items": "2.02",
+     "item_202_chars": 12056,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nI. Price Risk Management and Other\n\nWith the objective of enhancing the certainty of future revenues and cash flows, from time to time EOG enters into financial price swap, option, swaption, collar and basis swap contracts (collectively, Financial Commodity Derivative Contracts). EOG accounts for its Financial Commodity Derivative Contracts using the mark-to-market accounting method.\n\nIn addition, EOG accounts for its 10-year natural gas sales agreement that is linked to Brent crude oil prices (Brent Linked Gas Sales Contract) using the",
+     "attachments": [
+      "8-K",
+      "HTML"
+     ]
+    },
+    {
+     "filingDate": "2025-10-08",
+     "items": "2.02",
+     "item_202_chars": 12062,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nI. Price Risk Management and Other\n\nWith the objective of enhancing the certainty of future revenues and cash flows, from time to time EOG enters into financial price swap, option, swaption, collar and basis swap contracts (collectively, Financial Commodity Derivative Contracts). EOG accounts for its Financial Commodity Derivative Contracts using the mark-to-market accounting method.\n\nIn addition, EOG accounts for its 10-year natural gas sales agreement that is linked to Brent crude oil prices (Brent Linked Gas Sales Contract) using the",
+     "attachments": [
+      "8-K",
+      "HTML"
+     ]
+    },
+    {
+     "filingDate": "2025-07-09",
+     "items": "2.02",
+     "item_202_chars": 11291,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nI. Price Risk Management and Other\n\nWith the objective of enhancing the certainty of future revenues and cash flows, from time to time EOG enters into financial price swap, option, swaption, collar and basis swap contracts (collectively, Financial Commodity Derivative Contracts). EOG accounts for its Financial Commodity Derivative Contracts using the mark-to-market accounting method.\n\nIn addition, EOG accounts for its 10-year natural gas sales agreement that is linked to Brent crude oil prices (Brent Linked Gas Sales Contract) using the",
+     "attachments": [
+      "8-K",
+      "HTML"
+     ]
+    },
+    {
+     "filingDate": "2025-04-10",
+     "items": "2.02",
+     "item_202_chars": 11291,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition\n\nI. Price Risk Management and Other\n\nWith the objective of enhancing the certainty of future revenues and cash flows, from time to time EOG enters into financial price swap, option, swaption, collar and basis swap contracts (collectively, Financial Commodity Derivative Contracts). EOG accounts for its Financial Commodity Derivative Contracts using the mark-to-market accounting method.\n\nIn addition, EOG accounts for its 10-year natural gas sales agreement that is linked to Brent crude oil prices (Brent Linked Gas Sales Contract) using the ",
+     "attachments": [
+      "8-K",
+      "HTML",
+      "EXCEL"
+     ]
+    }
+   ],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-27",
+     "release_13_0": "2025-02-27",
+     "release_13_1": "2025-02-27",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-01",
+     "release_13_0": "2025-05-01",
+     "release_13_1": "2025-05-01",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-07",
+     "release_13_0": "2025-08-07",
+     "release_13_1": "2025-08-07",
+     "mdna": "error"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-11-06",
+     "release_13_0": "2025-11-06",
+     "release_13_1": "2025-11-06",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-24",
+     "release_13_0": "2026-02-24",
+     "release_13_1": "2026-02-24",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-05",
+     "release_13_0": "2026-05-05",
+     "release_13_1": "2026-05-05",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-04",
+     "release_13_0": "2026-08-04",
+     "release_13_1": "2026-08-04",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-05",
+     "release_13_0": "2026-11-05",
+     "release_13_1": "2026-11-05",
+     "mdna": "extracted"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 259310.5,
+    "max": 370014,
+    "under_limit": 0,
+    "under_limit_share": 0.0
+   },
+   "release_bytes_values": [
+    303164,
+    210508,
+    250636,
+    254720,
+    370014,
+    258582,
+    260985,
+    260039
+   ],
+   "mdna_status": {
+    "extracted": 7,
+    "short": 0,
+    "none": 0,
+    "error": 1
+   },
+   "mdna_extracted_share": 0.875,
+   "mdna_bytes": {
+    "n": 7,
+    "median": 60429,
+    "max": 71189,
+    "under_limit": 7,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    65090,
+    47237,
+    66296,
+    71189,
+    46939,
+    60429,
+    60090
+   ]
+  },
+  "TMDX": {
+   "eight_k_202": 9,
+   "exhibit_cross": {
+    "9.01_with_release": 9,
+    "9.01_without_release": 0,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 0,
+    "error": 0
+   },
+   "without_release": [],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-27",
+     "release_13_0": "2025-02-27",
+     "release_13_1": "2025-02-27",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-08",
+     "release_13_0": "2025-05-08",
+     "release_13_1": "2025-05-08",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-07-30",
+     "release_13_0": "2025-07-30",
+     "release_13_1": "2025-07-30",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-10-29",
+     "release_13_0": "2025-10-29",
+     "release_13_1": "2025-10-29",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-24",
+     "release_13_0": "2026-02-24",
+     "release_13_1": "2026-02-24",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-05",
+     "release_13_0": "2026-05-05",
+     "release_13_1": "2026-05-05",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-04",
+     "release_13_0": "2026-08-04",
+     "release_13_1": "2026-08-04",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-05",
+     "release_13_0": "2026-11-05",
+     "release_13_1": "2026-11-05",
+     "mdna": "extracted"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 21551.5,
+    "max": 51529,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "release_bytes_values": [
+    20550,
+    17141,
+    18613,
+    19547,
+    22553,
+    27385,
+    35570,
+    51529
+   ],
+   "mdna_status": {
+    "extracted": 8,
+    "short": 0,
+    "none": 0,
+    "error": 0
+   },
+   "mdna_extracted_share": 1.0,
+   "mdna_bytes": {
+    "n": 8,
+    "median": 57840.5,
+    "max": 62337,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    62337,
+    44317,
+    56539,
+    57743,
+    61946,
+    46680,
+    57938,
+    59240
+   ]
+  },
+  "TTAN": {
+   "eight_k_202": 8,
+   "exhibit_cross": {
+    "9.01_with_release": 8,
+    "9.01_without_release": 0,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 0,
+    "error": 0
+   },
+   "without_release": [],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-Q",
+     "filingDate": "2025-01-14",
+     "release_13_0": "2025-01-13",
+     "release_13_1": "2025-01-13",
+     "mdna": "none"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2025-04-02",
+     "release_13_0": "2025-03-13",
+     "release_13_1": "2025-03-13",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-06-12",
+     "release_13_0": "2025-06-05",
+     "release_13_1": "2025-06-05",
+     "mdna": "none"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-09-10",
+     "release_13_0": "2025-09-04",
+     "release_13_1": "2025-09-04",
+     "mdna": "none"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-12-09",
+     "release_13_0": "2025-12-04",
+     "release_13_1": "2025-12-04",
+     "mdna": "none"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-03-25",
+     "release_13_0": "2026-03-12",
+     "release_13_1": "2026-03-12",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-06-05",
+     "release_13_0": "2026-06-04",
+     "release_13_1": "2026-06-04",
+     "mdna": "none"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-09-08",
+     "release_13_0": "2026-09-08",
+     "release_13_1": "2026-09-08",
+     "mdna": "none"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 63091.0,
+    "max": 67471,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "release_bytes_values": [
+    62068,
+    65798,
+    50134,
+    64079,
+    65488,
+    67471,
+    48607,
+    62103
+   ],
+   "mdna_status": {
+    "extracted": 2,
+    "short": 0,
+    "none": 6,
+    "error": 0
+   },
+   "mdna_extracted_share": 0.25,
+   "mdna_bytes": {
+    "n": 2,
+    "median": 71232.0,
+    "max": 76056,
+    "under_limit": 2,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    76056,
+    66408
+   ]
+  },
+  "RS": {
+   "eight_k_202": 8,
+   "exhibit_cross": {
+    "9.01_with_release": 8,
+    "9.01_without_release": 0,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 0,
+    "error": 0
+   },
+   "without_release": [],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-27",
+     "release_13_0": "2025-02-19",
+     "release_13_1": "2025-02-19",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-01",
+     "release_13_0": "2025-04-23",
+     "release_13_1": "2025-04-23",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-07-30",
+     "release_13_0": "2025-07-23",
+     "release_13_1": "2025-07-23",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-10-28",
+     "release_13_0": "2025-10-22",
+     "release_13_1": "2025-10-22",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-26",
+     "release_13_0": "2026-02-18",
+     "release_13_1": "2026-02-18",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-04-29",
+     "release_13_0": "2026-04-22",
+     "release_13_1": "2026-04-22",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-07-28",
+     "release_13_0": "2026-07-22",
+     "release_13_1": "2026-07-22",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-10-27",
+     "release_13_0": "2026-10-21",
+     "release_13_1": "2026-10-21",
+     "mdna": "extracted"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 85074.0,
+    "max": 96484,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "release_bytes_values": [
+    89848,
+    73454,
+    85408,
+    87066,
+    96484,
+    70204,
+    79936,
+    84740
+   ],
+   "mdna_status": {
+    "extracted": 8,
+    "short": 0,
+    "none": 0,
+    "error": 0
+   },
+   "mdna_extracted_share": 1.0,
+   "mdna_bytes": {
+    "n": 8,
+    "median": 35637.5,
+    "max": 39489,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    39489,
+    30789,
+    35913,
+    36874,
+    38684,
+    28950,
+    34234,
+    35362
+   ]
+  },
+  "MPWR": {
+   "eight_k_202": 8,
+   "exhibit_cross": {
+    "9.01_with_release": 8,
+    "9.01_without_release": 0,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 0,
+    "error": 0
+   },
+   "without_release": [],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-K",
+     "filingDate": "2025-03-03",
+     "release_13_0": "2025-02-06",
+     "release_13_1": "2025-02-06",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-05",
+     "release_13_0": "2025-05-01",
+     "release_13_1": "2025-05-01",
+     "mdna": "none"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-04",
+     "release_13_0": "2025-07-31",
+     "release_13_1": "2025-07-31",
+     "mdna": "none"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-11-05",
+     "release_13_0": "2025-10-30",
+     "release_13_1": "2025-10-30",
+     "mdna": "none"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-27",
+     "release_13_0": "2026-02-05",
+     "release_13_1": "2026-02-05",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-04",
+     "release_13_0": "2026-04-30",
+     "release_13_1": "2026-04-30",
+     "mdna": "none"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-05",
+     "release_13_0": "2026-07-30",
+     "release_13_1": "2026-07-30",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-03",
+     "release_13_0": "2026-10-29",
+     "release_13_1": "2026-10-29",
+     "mdna": "extracted"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 58377.0,
+    "max": 62540,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "release_bytes_values": [
+    62540,
+    45062,
+    59725,
+    60753,
+    62412,
+    49494,
+    54322,
+    57029
+   ],
+   "mdna_status": {
+    "extracted": 4,
+    "short": 0,
+    "none": 4,
+    "error": 0
+   },
+   "mdna_extracted_share": 0.5,
+   "mdna_bytes": {
+    "n": 4,
+    "median": 28259.5,
+    "max": 31418,
+    "under_limit": 4,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    31418,
+    28490,
+    28029,
+    27670
+   ]
+  },
+  "KEX": {
+   "eight_k_202": 8,
+   "exhibit_cross": {
+    "9.01_with_release": 8,
+    "9.01_without_release": 0,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 0,
+    "error": 0
+   },
+   "without_release": [],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-18",
+     "release_13_0": "2025-01-30",
+     "release_13_1": "2025-01-30",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-12",
+     "release_13_0": "2025-05-01",
+     "release_13_1": "2025-05-01",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-11",
+     "release_13_0": "2025-07-31",
+     "release_13_1": "2025-07-31",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-11-10",
+     "release_13_0": "2025-10-29",
+     "release_13_1": "2025-10-29",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-17",
+     "release_13_0": "2026-01-29",
+     "release_13_1": "2026-01-29",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-05-08",
+     "release_13_0": "2026-04-30",
+     "release_13_1": "2026-04-30",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-05",
+     "release_13_0": "2026-07-29",
+     "release_13_1": "2026-07-29",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-06",
+     "release_13_0": "2026-10-28",
+     "release_13_1": "2026-10-28",
+     "mdna": "extracted"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 35205.0,
+    "max": 41107,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "release_bytes_values": [
+    41107,
+    31683,
+    34717,
+    34919,
+    37653,
+    32147,
+    35541,
+    35491
+   ],
+   "mdna_status": {
+    "extracted": 8,
+    "short": 0,
+    "none": 0,
+    "error": 0
+   },
+   "mdna_extracted_share": 1.0,
+   "mdna_bytes": {
+    "n": 8,
+    "median": 69511.0,
+    "max": 73277,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    69333,
+    57997,
+    65750,
+    69689,
+    71804,
+    60967,
+    70418,
+    73277
+   ]
+  },
+  "ARDX": {
+   "eight_k_202": 10,
+   "exhibit_cross": {
+    "9.01_with_release": 8,
+    "9.01_without_release": 2,
+    "no_9.01_with_release": 0,
+    "no_9.01_without_release": 0,
+    "error": 0
+   },
+   "without_release": [
+    {
+     "filingDate": "2026-01-08",
+     "items": "2.02,8.01,9.01",
+     "item_202_chars": 1418,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nOn January 8, 2026, Ardelyx, Inc. (the “Company”) announced:\n\n• Unaudited U.S. net product sales revenue of IBSRELA® (tenapanor) of approximately $87 million for the fourth quarter ended December 31, 2025, and approximately $274 million for the full year ended December 31, 2025.\n\n• Unaudited U.S. net product sales revenue of XPHOZAH® (tenapanor) of approximately $28 million for the fourth quarter ended December 31, 2025, and approximately $104 million for the full year ended December 31, 2025.\n\nThe Company also announced that as of Dece",
+     "attachments": [
+      "8-K",
+      "HTML"
+     ]
+    },
+    {
+     "filingDate": "2025-01-13",
+     "items": "2.02,8.01,9.01",
+     "item_202_chars": 1419,
+     "item_202_head": "Item 2.02 Results of Operations and Financial Condition.\n\nOn January 13, 2025, Ardelyx, Inc. (the “Company”) announced:\n\n• Unaudited U.S. net product sales revenue of IBSRELA® (tenapanor) of approximately $54 million for the fourth quarter ended December 31, 2024, and approximately $158 million for the full year ended December 31, 2024.\n\n• Unaudited U.S. net product sales revenue of XPHOZAH® (tenapanor) of approximately $57 million for the fourth quarter ended December 31, 2024, and approximately $161 million for the full year ended December 31, 2024.\n\nThe Company also announced that as of Dec",
+     "attachments": [
+      "8-K",
+      "HTML",
+      "EXCEL"
+     ]
+    }
+   ],
+   "reports": 8,
+   "paired_with_release": 8,
+   "paired_share": 1.0,
+   "pairing_changed": 0,
+   "pairs": [
+    {
+     "form": "10-K",
+     "filingDate": "2025-02-20",
+     "release_13_0": "2025-02-20",
+     "release_13_1": "2025-02-20",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-05-01",
+     "release_13_0": "2025-05-01",
+     "release_13_1": "2025-05-01",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-08-04",
+     "release_13_0": "2025-08-04",
+     "release_13_1": "2025-08-04",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2025-10-30",
+     "release_13_0": "2025-10-30",
+     "release_13_1": "2025-10-30",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-K",
+     "filingDate": "2026-02-19",
+     "release_13_0": "2026-02-19",
+     "release_13_1": "2026-02-19",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-04-30",
+     "release_13_0": "2026-04-30",
+     "release_13_1": "2026-04-30",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-08-06",
+     "release_13_0": "2026-08-06",
+     "release_13_1": "2026-08-06",
+     "mdna": "extracted"
+    },
+    {
+     "form": "10-Q",
+     "filingDate": "2026-11-03",
+     "release_13_0": "2026-11-03",
+     "release_13_1": "2026-11-03",
+     "mdna": "extracted"
+    }
+   ],
+   "release_bytes": {
+    "n": 8,
+    "median": 21764.0,
+    "max": 25005,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "release_bytes_values": [
+    22057,
+    19983,
+    24332,
+    24959,
+    25005,
+    19791,
+    21471,
+    21450
+   ],
+   "mdna_status": {
+    "extracted": 8,
+    "short": 0,
+    "none": 0,
+    "error": 0
+   },
+   "mdna_extracted_share": 1.0,
+   "mdna_bytes": {
+    "n": 8,
+    "median": 23768.5,
+    "max": 41378,
+    "under_limit": 8,
+    "under_limit_share": 1.0
+   },
+   "mdna_bytes_values": [
+    37682,
+    18396,
+    22591,
+    23173,
+    41378,
+    21167,
+    24364,
+    25050
+   ]
+  }
+ },
+ "tmdx_2026_02": [
+  {
+   "filingDate": "2026-02-27",
+   "items": "2.02,9.01",
+   "release_exhibits": [
+    {
+     "chars": 11327,
+     "bytes": 11474,
+     "head": "EX-99.1\n\n  Exhibit 99.1 \n \n <img alt=\"LOGO\" src=\"g80286g0227085009015.jpg\"/>\nTransMedics Provides Additional Information on the Impact of the Release of the Valuation Allowance on Deferred Tax Assets on Previously Reported Fourth Quarter Financial Results \n Andover, Mass. – February 27, 2026 – Trans",
+     "document_type": "EX-99.1",
+     "document": "d80286dex991.htm"
+    }
+   ],
+   "item_202": {
+    "chars": 964,
+    "bytes": 988,
+    "head": "Item 2.02 Results of Operations and Financial Condition.\n\nOn February 27, 2026, TransMedics Group, Inc. (the “Company”) issued a press release announcing additional information on the impact of the release of the Company’s U.S. valuation allowance on deferred tax assets on the Company’s previously reported financial results for the quarter ended December 31, 2025. A copy of this press release is furnished as Exhibit 99.1 and is incorporated herein by reference.\n\nThe information in this Form 8-K (including Exhibit 99.1 attached hereto) is being furnished and shall not be deemed “filed” for purp"
+   },
+   "error": null
+  },
+  {
+   "filingDate": "2026-02-24",
+   "items": "2.02,9.01",
+   "release_exhibits": [
+    {
+     "chars": 22285,
+     "bytes": 22553,
+     "head": "EX-99.1\n\n Exhibit 99.1\n\n <img alt=\"img64729720_0.gif\" src=\"img64729720_0.gif\">TransMedics Reports Fourth Quarter and Full Year 2025 Financial Results\nAndover, Mass. – February 24, 2026 – TransMedics Group, Inc. (“TransMedics”) (Nasdaq: TMDX), a medical technology company that is transforming organ t",
+     "document_type": "EX-99.1",
+     "document": "tmdx-ex99_1.htm"
+    }
+   ],
+   "item_202": {
+    "chars": 833,
+    "bytes": 853,
+    "head": "Item 2.02 Results of Operations and Financial Condition.\n\nOn February 24, 2026, TransMedics Group, Inc. (the “Company”) issued a press release announcing the Company’s financial results for the quarter and year ended December 31, 2025. A copy of this press release is furnished as Exhibit 99.1 and is incorporated herein by reference.\n\nThe information in this Form 8-K (including Exhibit 99.1 attached hereto) is being furnished and shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or otherwise subject to the liabilities"
+   },
+   "error": null
+  }
+ ],
+ "panel": {
+  "release_bytes": {
+   "n": 56,
+   "median": 52925.5,
+   "max": 370014,
+   "under_limit": 48,
+   "under_limit_share": 0.8571
+  },
+  "mdna_bytes": {
+   "n": 45,
+   "median": 46939,
+   "max": 76056,
+   "under_limit": 45,
+   "under_limit_share": 1.0
+  },
+  "pairing_changed": 0
+ },
+ "verdict": {
+  "K1_failing": [],
+  "K2_rule_with_exhibit": false,
+  "K3_release_whole": false,
+  "K3_mdna_whole": true,
+  "K4_failing": [
+   "EOG",
+   "TTAN",
+   "MPWR"
+  ]
+ }
+}

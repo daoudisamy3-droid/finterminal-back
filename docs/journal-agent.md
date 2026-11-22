@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 18:20 UTC — pilote local (Sonnet) : F2-j passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:12. Aucune PR ouverte ; `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#138` (fraîcheur des jeux dans la barre d'état) fusionnée à 18:08 UTC, sans ligne dans la file : F2-j `LIVRÉ`. Aucune ligne back `PRÊT`.
+- **Suite** : F2-k (couverture stricte des routes), dernière ligne F2, prochaine ligne front.
+
 ## 2026-11-22 17:40 UTC — pilote local (Opus) : F2-i passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:30. Aucune PR ouverte côté back ni côté front. `#339` sans réponse nouvelle, pas de relance.

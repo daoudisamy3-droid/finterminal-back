@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 15:45 UTC — pilote local (Opus) : F2-g codée (front#135), dette D24 ouverte
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:22. `#465` (F2-f LIVRÉ) ouverte, CI en cours. `#339` sans réponse nouvelle, pas de relance.
+- **Étape** : dernière ligne livrée = front, aucune ligne back `PRÊT` → F2-g, import Excel en Transactions. Fixture sortie de la vraie route sur une base d'exemple en mémoire (neuf cas) ; aucun test n'appelle la route.
+- **Mesuré** : l'en-tête JSON par défaut du client faisait convertir le fichier en JSON par axios (fichier perdu) — l'appel déclare multipart. Build 0, 75 `check:*` à 0 (`check:import` 46), smoke 91/91, orphelines 3 → 2.
+- **Trouvé** : le portefeuille réel a 8 retraits que l'import ne reconnaît pas → **D24** `PRÊT` (cette PR, empilée sur `#465`).
+- **Suite** : le pilote fusionne `front#135`, puis F2-g `LIVRÉ` dans une PR back ; D24 comme prochaine ligne back.
+
 ## 2026-11-22 15:40 UTC — pilote local (Sonnet) : F2-f passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:19. Aucune PR ouverte côté back ni côté front. `#339` sans réponse nouvelle, pas de relance.

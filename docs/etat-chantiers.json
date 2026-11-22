@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-22 18:50 UTC",
-      "reveil_precedent": "2026-11-22 18:50 UTC (agent pilote local, Sonnet) — F2-k passe LIVRÉ (front#139)",
-      "reveil_prochain": "plus aucune ligne PRÊT : compléter la file depuis Reste à faire (relevé du 20/11 : rien à ajouter sans inventer) ; #339 sans adresse",
+      "mis_a_jour": "2026-11-22 20:25 UTC",
+      "reveil_precedent": "2026-11-22 20:16 UTC (agent pilote local, Opus) — F3 découpé en F3-a à F3-f ; F3-a passe LIVRÉ (front#140)",
+      "reveil_prochain": "aucune ligne back PRÊT : F3-b (les graphiques suivent le thème), prochaine ligne front ; #339 sans adresse",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 208 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 258 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 209 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 263 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -94,7 +94,12 @@
     { "ref": "F2-i", "type": "lot", "titre": "Front — lot 2 du labo : Actualités › Mes titres et Dépôts", "etat": "LIVRÉ", "pr": "front#137", "note": "Fusionnée le 2026-11-22 à 17:26 UTC. Tâche 10 : sous-onglets Mes titres (fil de chaque position puis de la liste de suivi, 5 articles par titre, un titre détenu et suivi compté une fois) et Dépôts (alertes SEC des positions seules, 4 par titre, hors couverture rangé en liste finale avec le detail servi). Quatre requêtes à la fois au plus, options de requête de la fiche (un seul cache) ; un titre en panne n'emporte pas les autres. Aucune route ajoutée, orphelines 2 (inchangé). Nouveau check:my-tickers (122), Vitest 375/375, smoke 95/95." },
     { "ref": "F2-j", "type": "lot", "titre": "Front — lot 2 du labo : fraîcheur des jeux dans la barre d'état", "etat": "LIVRÉ", "pr": "front#138", "note": "Fusionnée le 2026-11-22 à 18:08 UTC. Tâche 11 : JEUX n/n à côté de SVC, lu sur le /health déjà chargé ; onze jeux libellés sur le /health du jour ; un âge inconnu n'est jamais compté frais. Page : /marches." },
     { "ref": "F2-k", "type": "lot", "titre": "Front — lot 2 du labo : couverture stricte, chaque route est vraiment appelée", "etat": "LIVRÉ", "pr": "front#139", "note": "Fusionnée le 2026-11-22 à 18:31 UTC. check:route-coverage passe --strict : 135 routes du gel, 124 affichées, 9 exclues, 2 en attente (R36-2, R39-2, sur #339), orphelines 0 ; check:route-calls exige l'appel réel de chaque route déclarée. Clôt le lot 2 du labo." },
-    { "ref": "F3", "type": "lot", "titre": "Front — porter le lot 3, vague 1 (thème, panneaux, bascule, bandeau, rail)", "etat": "PRÊT", "pr": "—", "note": "plan : finterminal-lab/docs/superpowers/plans/2026-11-08-labo-lot3-vague1-ergonomie.md (présent sur le poste du pilote). F1 et F2 livrés ; le frein « bloc équipe » est levé depuis le 2026-11-16." },
+    { "ref": "F3-a", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : thème clair au choix", "etat": "LIVRÉ", "pr": "front#140", "note": "Fusionnée le 2026-11-22 à 20:12 UTC. F3 découpé en F3-a à F3-f, une ligne par tâche du plan (la 7, captures du labo, ne se porte pas). Deux blocs de jetons, sombre par défaut inchangé ; zustand 5.0.16, seul le thème persisté ; lecture ratée → sombre ; bouton soleil / lune dans la barre d'état. Les graphiques restent sombres jusqu'à F3-b (156 hex dans 26 fichiers)." },
+    { "ref": "F3-b", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : les graphiques suivent le thème", "etat": "PRÊT", "pr": "—", "note": "Tâche 2 : useThemeColors(), hex des graphiques branchés sur le thème, nouveau check:theme-colors avec liste blanche motivée." },
+    { "ref": "F3-c", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : cadre de panneau commun et vue agrandie", "etat": "PRÊT", "pr": "—", "note": "Tâche 3 : Panel avec vue agrandie sur fond flouté, hors de src/components/ui/ ; Synthèse (graphique de prix) et Portefeuille › Risque." },
+    { "ref": "F3-d", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bascule « Tout / un seul »", "etat": "PRÊT", "pr": "—", "note": "après F3-c. Tâche 4 : BlockGroup, bloc disparu → « Tout » ; Portefeuille › Risque." },
+    { "ref": "F3-e", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bandeau défilant", "etat": "PRÊT", "pr": "—", "note": "Tâche 5 : indices, changes, matières sur les routes déjà branchées ; une panne n'emporte pas les autres ; mouvement réduit respecté." },
+    { "ref": "F3-f", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : titres récents dans le rail", "etat": "PRÊT", "pr": "—", "note": "Tâche 6 réduite : repli et largeur existent depuis F1-d2 ; reste la section Récents (8 au plus, sans doublon)." },
     { "ref": "F4", "type": "lot", "titre": "Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F3. La mention TradingView reste visible (licence)." },
     { "ref": "F5", "type": "lot", "titre": "Front — plancher d'accessibilité (revue apple-design du 2026-11-15)", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Codé au labo sur lab/apple-design (913fb04) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. Daoudi a refusé la fusion dans lab/refonte le 2026-11-15 sans en donner le motif : validation visuelle attendue." },
     { "ref": "F6a", "type": "lot", "titre": "Front — page Fonds : le livre fictif et son tableau de bord", "etat": "LIVRÉ", "pr": "front#75", "note": "Découpé le 2026-11-16 en F6a, F6b, F6c. /fund/book et /fund/scorecard sur /fonds, bandeau « aucun ordre », quatre états, mesures à seuil dites avec leur compte." },

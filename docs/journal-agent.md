@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 20:25 UTC — pilote local (Opus) : F3 découpé, F3-a passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:16. `#474` (frontière efficiente écartée, F23 `PRÊT`), ouverte par Daoudi, verte : à fusionner. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#140` (thème clair, tâche 1 du lot 3 vague 1) fusionnée à 20:12 UTC sans ligne dans la file ; sa PR annonçait le découpage de F3.
+- **Fait** : F3 → F3-a (`LIVRÉ`) puis F3-b à F3-f (`PRÊT`), une ligne par tâche du plan du labo ; la tâche 7 (captures) ne se porte pas. F3-c et F3-d hors de `src/components/ui/` ; F3-f réduite aux Récents (repli et largeur du rail déjà livrés par F1-d2).
+- **Suite** : aucune ligne back `PRÊT` → F3-b (les graphiques suivent le thème), prochaine ligne front. F23 entrera dans la file à la fusion de `#474`.
+
 ## 2026-11-22 19:00 UTC — pilote local (Sonnet) : la file est complétée, F3 passe `PRÊT`
 
 - **Entrée** : pas de `PAUSE` ; verrou posé à 18:53. Aucune PR ouverte ; `#339` sans nouvelle réponse, pas de relance.

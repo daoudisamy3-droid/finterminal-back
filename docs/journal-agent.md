@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 17:40 UTC — pilote local (Opus) : F2-i passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 17:30. Aucune PR ouverte côté back ni côté front. `#339` sans réponse nouvelle, pas de relance.
+- **Constat** : `front#137` (Actualités › Mes titres et Dépôts) fusionnée à 17:26 UTC, sans ligne dans la file : F2-i `LIVRÉ`. Aucune ligne back `PRÊT`.
+- **Suite** : F2-j (fraîcheur des jeux dans la barre d'état), prochaine ligne front.
+
 ## 2026-11-22 17:05 UTC — pilote local (Sonnet) : F2-h passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 16:55. Aucune PR ouverte ; `#339` sans réponse nouvelle, pas de relance.

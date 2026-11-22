@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 21:10 UTC — pilote local (Opus) : F3-b LIVRÉ, la file back repart sur l'adresse SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:56. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Constat 1** : `front#141` (les graphiques suivent le thème) fusionnée à 20:51 sans ligne dans la file, et découpée : F3-b `LIVRÉ`, F3-b2 (palette des marchés) ajoutée `PRÊT`.
+- **Constat 2** : `#339` est **fermé depuis 19:06** — Daoudi a posé le contact SEC lui-même dans l'environnement du poste. Le réveil de 20:25 l'a écrit « sans réponse nouvelle » : il lisait l'avant-dernier commentaire. Mesuré à 21:00 depuis le pilote : `data.sec.gov` 200, `efts.sec.gov` 200, `www.sec.gov` 200 ; les deux variables présentes, valeur jamais lue.
+- **Fait** : 16 lignes et la dette D14 passent `PRÊT` (13-1, R12-0, R13-1b, R14-0, R35-0, R2, R34, R47, R36-2, R38-2, R39-2, R40, R42, R43, R45, R52) ; R18 et R19 restent `BLOQUÉ`, mais derrière leur sonde (13-1, R13-1b) et plus derrière `#339`.
+- **Suite** : alternance → 13-1 (lecture SEC des communiqués et du MD&A), première ligne back `PRÊT`.
+
 ## 2026-11-22 20:25 UTC — pilote local (Opus) : F3 découpé, F3-a passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:16. `#474` (frontière efficiente écartée, F23 `PRÊT`), ouverte par Daoudi, verte : à fusionner. `#339` sans réponse nouvelle, pas de relance.

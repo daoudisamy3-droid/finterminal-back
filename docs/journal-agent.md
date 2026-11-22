@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 19:00 UTC — pilote local (Sonnet) : la file est complétée, F3 passe `PRÊT`
+
+- **Entrée** : pas de `PAUSE` ; verrou posé à 18:53. Aucune PR ouverte ; `#339` sans nouvelle réponse, pas de relance.
+- **Constat** : plus aucune ligne `PRÊT`, et la copie commitée de « Reste à faire » n'a aucune feuille de plus (toutes ont une ligne R, livrée ou `BLOQUÉ`). Seule ligne dont le frein était tombé : F3 (lot 3 du labo, vague 1) — F1 et F2 livrés, plan présent sur le poste (`finterminal-lab/docs/superpowers/plans/2026-11-08-labo-lot3-vague1-ergonomie.md`).
+- **Fait** : F3 `BLOQUÉ` → `PRÊT` (chantiers.md et état, via `format_etat_chantiers`). Rien d'autre touché.
+- **Suite** : F3 est gros (plusieurs modules) : à découper en `F3-a…` comme F2, en Opus. Côté back, tout reste `BLOQUÉ` sur une adresse SEC (`#339`) ou une réponse de Daoudi.
+
 ## 2026-11-22 18:50 UTC — pilote local (Sonnet) : F2-k passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 18:41. Aucune PR ouverte ; `#339` sans réponse nouvelle, pas de relance.

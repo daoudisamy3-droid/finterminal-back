@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 14:55 UTC — pilote local (Sonnet) : F2-e passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:48. Aucune PR ouverte côté back ni côté front. `#339` : l'agent a déjà demandé l'adresse à déclarer, pas de réponse nouvelle, pas de relance.
+- **Constat** : `front#133` (Macro › Séries, explorateur FRED et BCE) fusionnée à 14:45 UTC, trois minutes avant ce réveil, sans ligne dans la file : F2-e `LIVRÉ`. Aucune ligne back `PRÊT` (toutes les restantes attendent `#339` ou une mesure refusée) et l'arborescence n'a pas de feuille non encore en file : rien à compléter.
+- **Suite** : F2-f (taux EUR/USD du jour et contexte macro du portefeuille) au réveil suivant.
+
 ## 2026-11-22 14:15 UTC — pilote local (Sonnet) : F2-d passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:11. Aucune PR ouverte côté back. `#339` sans réponse nouvelle, pas de relance.

@@ -50,11 +50,11 @@ K1_MIN_SHARE = 0.90
 K3_MIN_SHARE = 0.95
 K4_MIN_SHARE = 0.90
 #: Une panne du POSTE n'est pas une réponse de la SEC. Mesuré le 2026-11-22 à
-#: 22:10 UTC : contrôle passé, puis DNS perdu — 119 `ConnectError` et un
+#: 22:05 UTC : contrôle passé, puis DNS perdu — 119 `ConnectError` et un
 #: `ReadTimeout` figés comme 120 documents illisibles. Un document en erreur
 #: réseau est relu ; s'il le reste, rien n'est figé (code 3). Au relancement
-#: de 22:25 UTC, le DNS est retombé au 8e document puis revenu en moins d'une
-#: minute : 3 essais à 10 s ne suffisaient pas, 5 à 30 s couvrent 2 minutes.
+#: de 22:10 UTC, le DNS est retombé au 8e document : 3 essais à 10 s ne
+#: suffisaient pas ; à 5 essais de 30 s (2 minutes), 122 documents sur 122.
 NETWORK_ERRORS = (
     "ConnectError", "ConnectTimeout", "ReadTimeout", "WriteTimeout", "PoolTimeout",
     "ReadError", "WriteError", "RemoteProtocolError", "NetworkError", "TimeoutException",

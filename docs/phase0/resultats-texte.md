@@ -130,18 +130,99 @@ qu'une section est bien la bonne (et pas l'entrée de la table des matières).
 
 ## 5. Résultats
 
-**Pas encore de lecture** (2026-11-15, 22:50 UTC). Le protocole est poussé
-(commit `Lot 13-1 : protocole…`), la sonde et ses tests le suivent dans la même
-PR. Aucun document n'a été ouvert : le pilote local n'a pas de contact déclaré
-pour la SEC, et n'en fabrique pas.
+Lecture faite le **2026-11-22 de 22:13 à 22:26 UTC** (13 minutes pour 122
+documents), depuis le pilote local (contact SEC posé par Daoudi dans
+l'environnement du poste, `#339`). `edgartools` 5.49.0.
+`python -m scripts.measure_resultats_texte` rejoue tout hors réseau ;
+`tests/test_measure_resultats_texte.py` épingle les nombres ci-dessous.
 
-La commande, depuis la racine du dépôt, sur le poste où `.env` porte
-`SEC_EDGAR_USER_AGENT` :
+**Deux lectures avortées d'abord, écrites ici.** Vers 22:05 UTC, le contrôle est
+passé, puis le DNS du poste est tombé : **119 `ConnectError` et un
+`ReadTimeout` figés comme 120 documents illisibles** — la sonde ne testait le
+réseau que sur le premier document. Corrigé avant toute lecture du résultat
+(commit `1ab038d`) : un document en erreur réseau est relu (5 essais à 30 s),
+et s'il le reste la sonde sort en **3** sans rien écrire. La deuxième lecture
+(vers 22:10, alors à 3 essais de 10 s) est sortie ainsi en 3 au 8ᵉ document ;
+la troisième est la bonne. Le fichier faux de la première a été effacé sans
+être mesuré.
 
-```
-.venv/Scripts/python -m scripts.measure_resultats_texte --fetch
-```
+**Une erreur de document, une seule** : le 10-Q d'EOG du 2025-08-07,
+`AttributeError: 'NoneType' object has no attribute 'download'` dans
+`edgartools` — figée telle quelle, comptée `error` en T5.
 
-Elle écrit `resultats-texte-brut.json` puis `resultats-texte.json`, à
-committer tels quels. Code 3 : rien n'est écrit, la cause est imprimée.
-122 documents, plusieurs requêtes chacun : la durée n'est pas mesurée.
+### 5.1 Verdict
+
+| symbole | 8-K 2.02 | `9.01` + pièce | sans pièce | appariés (T3) | communiqué, octets (méd. ; max) | MD&A extraits | MD&A, octets (méd. ; max) |
+|---|---:|---:|---:|---:|---|---:|---|
+| EOG | 15 | 8 | 7 (sans `9.01`) | 8/8 | **259 311 ; 370 014** | 7/8 (1 `error`) | 60 429 ; 71 189 |
+| TMDX | 9 | 9 | 0 | 8/8 | 21 552 ; 51 529 | 8/8 | 57 841 ; 62 337 |
+| TTAN | 8 | 8 | 0 | 8/8 | 63 091 ; 67 471 | **2/8** (6 `none`) | 71 232 ; 76 056 |
+| RS | 8 | 8 | 0 | 8/8 | 85 074 ; 96 484 | 8/8 | 35 638 ; 39 489 |
+| MPWR | 8 | 8 | 0 | 8/8 | 58 377 ; 62 540 | **4/8** (4 `none`) | 28 260 ; 31 418 |
+| KEX | 8 | 8 | 0 | 8/8 | 35 205 ; 41 107 | 8/8 | 69 511 ; 73 277 |
+| ARDX | 10 | 8 | 2 (avec `9.01`) | 8/8 | 21 764 ; 25 005 | 8/8 | 23 769 ; 41 378 |
+| **panel** | **66** | **57** | **9** | **56/56** | 52 926 ; 370 014 | 45/56 | 46 939 ; 76 056 |
+
+- **K1 tenu, pour chaque titre : 56 rapports sur 56** ont un communiqué
+  apparié qui porte une pièce au sens d'`edgartools`. La pièce `EX-99.1` est
+  la source du texte du communiqué.
+- **K2 : la règle de 13-0 reste.** T3 ne change **aucun** appariement (0 sur
+  56). Le cas TMDX de 13-0 §5.2 n'en était pas un — voir 5.2.
+- **K3 communiqué non tenu : 48 sur 56 sous 204 800 octets (85,7 %)**, sous le
+  seuil de 95 %. **Les 8 au-dessus sont les 8 d'EOG, et eux seuls** (210 508
+  à 370 014 octets ; 0 sur 8 sous le plafond). Les six autres titres passent à
+  100 %, le plus lourd à 96 484 (RS). La coupe du communiqué est donc un choix
+  de 13-2, et c'est EOG qui le pose.
+- **K3 MD&A tenu : 45 sur 45 extraits sous le plafond** (max 76 056, TTAN).
+  Le MD&A extrait se sert entier.
+- **K4 non tenu pour trois titres : EOG (7/8), TTAN (2/8), MPWR (4/8).** Leur
+  MD&A est servi `null` avec sa raison en 13-2, jamais remplacé par le
+  document entier (§4).
+
+### 5.2 Ce que le verdict cache
+
+- **Le « mauvais appariement » de TMDX en 13-0 §5.2 était une erreur de
+  lecture.** Le 10-K de TMDX est déposé le **2026-02-24**, le jour de son
+  communiqué (`EX-99.1`, 22 553 octets, « Reports Fourth Quarter and Full Year
+  2025 Financial Results ») ; le 8-K 2.02 du **2026-02-27** vient **après** le
+  10-K, donc hors de sa fenêtre, et 13-0 ne l'apparie à rien. Ce qu'il porte se
+  lit maintenant : une pièce `EX-99.1` de 11 474 octets, « Provides Additional
+  Information on the Impact of the Release of the Valuation Allowance on
+  Deferred Tax Assets » — un **complément** au communiqué, déposé trois jours
+  plus tard. La conclusion de 13-0 (C1, C2) ne bouge pas : 56 appariés sur 56,
+  l'écart du 10-K de TMDX est bien 0.
+- **Un 2.02 sans pièce porte du texte, dans sa rubrique.** Les 7 d'EOG (vers le
+  10 du premier mois du trimestre) mettent à jour une prévision dans le corps du
+  8-K : 3 477 à 12 062 caractères, par exemple le 2026-10-08 « EOG … updated its
+  guidance regarding current tax expense for the third quarter 2026 ». Les 2
+  d'ARDX (janvier, `2.02,8.01,9.01`, 1 418 caractères) annoncent un chiffre
+  d'affaires **non audité** du trimestre (« approximately $87 million » pour
+  IBSRELA au T4 2025) avant le communiqué. Aucun n'est apparié à un rapport :
+  ce sont des documents datés de plus, pas le communiqué.
+- **Le communiqué d'EOG est lourd par ses tableaux**, pas par sa prose : 249 636
+  à 368 283 caractères, la rubrique 2.02 qui l'annonce en fait 735 à 741. Le
+  plus lourd est celui du 10-K (2026-02-24).
+- **Pourquoi TTAN et MPWR n'extraient pas.** Diagnostic hors protocole, sur
+  trois 10-Q relus à 22:30 UTC (`mesures/diag_mdna.py`, non versionné) : pour
+  TTAN 2026-09-08 et MPWR 2026-05-04, la liste des rubriques d'`edgartools`
+  **ne contient pas** `Part I, Item 2` alors que le titre « Management's
+  Discussion » est dans le texte ; `obj["Item 2"]` rend 766 et 1 043
+  caractères — **la rubrique 2 de la Partie II**, un autre sujet. MPWR
+  2026-11-03 la trouve (26 975 caractères). C'est le découpage en sections
+  d'`edgartools` qui manque le titre sur ces dépôts, pas le dépôt qui manque
+  de MD&A. Le protocole avait raison de demander la Partie I nommément : un
+  repli sur « Item 2 » aurait servi la mauvaise section.
+
+### 5.3 Ce que 13-2 reçoit
+
+- **Clé** : le 8-K 2.02 apparié par la règle de 13-0 (le plus tardif de
+  `[reportDate, filingDate du rapport]`), sa pièce de communiqué au sens
+  d'`edgartools`. Un 2.02 sans pièce n'est jamais présenté comme le
+  communiqué.
+- **Communiqué** : servi entier pour TMDX, TTAN, RS, MPWR, KEX, ARDX ; **pour
+  EOG, une coupe à choisir en 13-2** (le plus lourd fait 370 014 octets, 1,8
+  fois le plafond).
+- **MD&A** : servi entier (45 sur 45 sous le plafond) pour TMDX, RS, KEX,
+  ARDX ; **`null` avec sa raison pour EOG, TTAN et MPWR** (K4), sans repli sur
+  « Item 2 ».
+- RIO, AIXA, AIXA.DE et 6525.T restent hors de cette voie (13-0).

@@ -142,7 +142,7 @@ _INDEX["symbols"]["EOG"]["rows"] = [
 
 
 def test_network_error_that_persists_exits_3_and_freezes_nothing(monkeypatch):
-    # Mesuré le 2026-11-22 à 22:10 UTC : le contrôle est passé, puis le poste
+    # Mesuré le 2026-11-22 vers 22:05 UTC : le contrôle est passé, puis le poste
     # a perdu le DNS — 119 `ConnectError` et un `ReadTimeout` figés comme des
     # documents illisibles. Une panne du poste n'est pas une mesure de la SEC.
     _fake_edgar(monkeypatch)

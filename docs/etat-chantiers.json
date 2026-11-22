@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-22 21:10 UTC",
-      "reveil_precedent": "2026-11-22 21:02 UTC (agent pilote local, Opus) — D14 close sans code : le dividende de RS est déposé sous un tag maison depuis 2015 ; D14-b PRÊT",
-      "reveil_prochain": "alternance : F3-b2 (palette des marchés) côté front, puis 13-1 côté back",
+      "mis_a_jour": "2026-11-22 22:40 UTC",
+      "reveil_precedent": "2026-11-22 22:01 UTC (agent pilote local, Opus) — 13-1 LIVRÉ : texte du communiqué et du MD&A lu à la SEC, 122 documents ; 13-2 PRÊT",
+      "reveil_prochain": "F3-b2 LIVRÉ à la fusion de front#142, puis alternance : F3-c côté front, 13-2 côté back",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 210 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 264 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 211 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 265 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -71,7 +71,8 @@
     { "ref": "12-0", "type": "lot", "titre": "Actualités — Phase 0 : ce que le fil sert, à qui il parle", "etat": "LIVRÉ", "pr": "#248", "note": "Protocole poussé avant la lecture (ec387a4). 8 titres alimentés sur 11 (seuil écrit : 6) : le lot continue sur ce fil. 216 articles, 115 rattachés à l'émetteur (53,2 %) par nom court ou symbole. Hors US (AIXA, AIXA.DE, 6525.T) : aucun article. TTAN au seuil ; RS : « Reliance » seul rattacherait deux autres émetteurs" },
     { "ref": "12-1", "type": "lot", "titre": "Actualités — la liste fermée d'événements", "etat": "BLOQUÉ", "pr": "—", "note": "arbitrage #249 sans réponse (option A par défaut : Daoudi dépose le formulaire 8-K dans docs/sources/). aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements. Liste transcrite d'une source publiée (candidate : formulaire 8-K ; sec.gov en 403 sur le poste — Daoudi l'enregistre depuis son navigateur dans docs/sources/), appliquée aux seuls articles rattachés" },
     { "ref": "13-0", "type": "lot", "titre": "Documents de résultats — Phase 0 : quel dépôt porte les résultats, et quand", "etat": "LIVRÉ", "pr": "#250", "note": "Protocole poussé avant la lecture (94876f5), index de ticker_filings figé par le MCP. 56 rapports périodiques sur 56 précédés d'un 8-K 2.02 (7 titres domestiques) : le 2.02 est la clé du communiqué. Écart médian 4 jours (0 à 25) : communiqué et MD&A, deux documents datés, le même jour chez EOG, TMDX, ARDX. RIO : 52 6-K sans rubrique, null nommé. Un 2.02 n'est pas toujours un communiqué (EOG)" },
-    { "ref": "13-1", "type": "lot", "titre": "Documents de résultats — Phase 0 : le texte du communiqué et du MD&A", "etat": "PRÊT", "pr": "#252", "note": "contact SEC posé sur le poste le 2026-11-22 à 19:05 UTC (#339 fermé) ; joint le 2026-11-22 à 20:58 UTC depuis le pilote : data.sec.gov 200, efts.sec.gov 200, www.sec.gov 200. protocole et sonde livrés : 66 8-K 2.02 et 56 rapports, pièce de communiqué, appariement au plus tardif avec pièce, taille contre 204 800 octets, MD&A extrait si ≥ 2 000 caractères. Débloquer sur le poste de Daoudi : .venv/Scripts/python -m scripts.measure_resultats_texte --fetch, puis committer les deux JSON" },
+    { "ref": "13-1", "type": "lot", "titre": "Documents de résultats — Phase 0 : le texte du communiqué et du MD&A", "etat": "LIVRÉ", "pr": "#PR13", "note": "Lecture SEC le 2026-11-22 (22:13-22:26 UTC) depuis le pilote. K1 tenu : 56 rapports sur 56 ont un communiqué EX-99.1 apparié. K2 : la règle de 13-0 reste (le cas TMDX était une erreur de lecture). K3 : communiqué 48/56 sous 204 800 octets, les 8 d'EOG au-dessus (210 à 370 Ko) ; MD&A 45/45. K4 tombe sur EOG, TTAN, MPWR (edgartools ne trouve pas la Partie I rubrique 2). La sonde ne fige plus une panne DNS du poste" },
+    { "ref": "13-2", "type": "lot", "titre": "Documents de résultats — servir le communiqué et le MD&A", "etat": "PRÊT", "pr": null, "note": "Après 13-1. Communiqué EX-99.1 entier sauf EOG (coupe à mesurer) ; MD&A entier pour TMDX, RS, KEX, ARDX, null nommé pour EOG, TTAN, MPWR ; jamais de repli sur « Item 2 »" },
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
     { "ref": "F0", "type": "lot", "titre": "Front — Phase 0 : la couverture exacte des routes du back", "etat": "LIVRÉ", "pr": "front#116", "note": "fusionnée le 2026-11-20 à 06:36 UTC. Relevé exact : back f45f841, 130 routes lues sur l'application (pas sur la doc), 116 outils MCP ; front fc1408e, 24 routes de page. 114 routes atteintes par une page, 16 absentes rangées par cause (2 écartées avec raison, 7 nommées dans F2, 7 sans écran ni décision). Script rejouable et résultat dans docs/phase0/ du front." },
     { "ref": "F1-a", "type": "lot", "titre": "Front — lot 1 du labo, socle : Vitest et palette en variables", "etat": "LIVRÉ", "pr": "front#119", "note": "Fusionnée le 2026-11-20 à 23:04 UTC. Vitest + jsdom + Testing Library par check:unit (donc la CI), src/theme/tokens.css lu par Tailwind, markets/colors.js aligné. Build 0, 68 check:* à 0, smoke 22/22. Le socle shadcn n'est pas porté (src/components/ui/ intouchable, il ira en F1-d)." },
@@ -310,6 +311,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
+    { "date": "2026-11-22 22:40 UTC", "etape": "Pilote local (Opus) : 13-1 LIVRÉ, le texte des résultats est lu à la SEC", "resultat": "front#142 (F3-b2) verte, laissée au pilote. Lecture SEC de 122 documents depuis le poste : 56 rapports sur 56 ont leur communiqué ; communiqués sous le plafond sauf les 8 d'EOG ; MD&A extrait sauf EOG, TTAN, MPWR. La sonde figeait une panne DNS du poste : corrigé.", "suite": "13-2 PRÊT ; à la fusion de front#142, F3-b2 LIVRÉ dans une PR back, puis alternance → F3-c." },
     { "date": "2026-11-22 21:00 UTC", "etape": "Pilote local (Opus) : F3-b LIVRÉ, la file back repart sur l'adresse SEC", "resultat": "front#141 fusionnée à 20:51 sans ligne : F3-b LIVRÉ, F3-b2 (palette des marchés) ajoutée. #339 fermé à 19:06 (contact SEC posé par Daoudi), SEC jointe depuis le pilote : 16 lignes et D14 passent PRÊT, R18 et R19 suivent leur sonde.", "suite": "alternance : 13-1 (lecture SEC des communiqués), première ligne back PRÊT." },
     { "date": "2026-11-22 18:50 UTC", "etape": "Pilote local (Sonnet) : F2-k passe LIVRÉ", "resultat": "front#139 (couverture stricte des routes) fusionnée à 18:31, sans ligne dans la file : F2-k LIVRÉ, le lot 2 du labo est clos.", "suite": "plus aucune ligne PRÊT : compléter la file depuis Reste à faire ; #339 sans adresse." },
     { "date": "2026-11-22 18:20 UTC", "etape": "Pilote local (Sonnet) : F2-j passe LIVRÉ", "resultat": "front#138 (fraîcheur des jeux dans la barre d'état) fusionnée à 18:08, sans ligne dans la file : F2-j LIVRÉ.", "suite": "aucune ligne back PRÊT tant que #339 n'a pas son adresse ; F2-k (couverture stricte des routes)." },

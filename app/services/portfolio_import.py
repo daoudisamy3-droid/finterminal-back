@@ -64,6 +64,12 @@ _SENS_MAP = {
     "dépôt": "DEPOSIT",
     "versement": "DEPOSIT",
     "deposit": "DEPOSIT",
+    # Sortie d'espèces. Mesuré le 2026-11-22 au MCP : 8 des 46 transactions
+    # servies sont des `WITHDRAWAL`, et sans ce libellé un classeur qui
+    # réimporte l'historique les rendait « sens inconnu » — avec `replace=true`,
+    # purgées et non réécrites. Le montant reste POSITIF, comme sur la route.
+    "retrait": "WITHDRAWAL",
+    "withdrawal": "WITHDRAWAL",
 }
 
 # En-têtes français -> clé interne. Normalisés (lower, strip).

@@ -337,3 +337,43 @@ def test_the_error_list_is_capped_but_the_COUNT_never_is() -> None:
     assert error.unreadable_rows == 50
     assert len(error.errors) == _MAX_REPORTED_ERRORS + 1
     assert "50 au total" in error.errors[-1]
+
+
+# --- 3. D24 : les retraits du portefeuille réel ------------------------------
+
+
+def _withdrawal_frame(sens: str) -> pd.DataFrame:
+    """Un retrait tel que `GET /transactions` le sert : ticker `CASH`, montant
+    POSITIF (le sens est porté par le type, jamais par le signe)."""
+    return pd.DataFrame(
+        {
+            "Date": ["05/03/2026"],
+            "Sens": [sens],
+            "Ticker": ["CASH"],
+            "Devise": ["EUR"],
+            "Flux net": [18.83],
+        }
+    )
+
+
+def test_every_served_transaction_type_has_an_import_label() -> None:
+    """Mesuré le 2026-11-22 au MCP : 46 transactions servies dont 8
+    `WITHDRAWAL`, alors que `_SENS_MAP` ne connaissait que quatre types — un
+    aller-retour export puis import aurait perdu les 8 retraits."""
+    from app.routes.portfolio import TRANSACTION_TYPES
+    from app.services.portfolio_import import _SENS_MAP
+
+    assert set(TRANSACTION_TYPES) <= set(_SENS_MAP.values())
+
+
+@pytest.mark.parametrize("sens", ["Retrait", "retrait", "Withdrawal"])
+def test_a_withdrawal_row_is_imported_not_reported_unreadable(sens: str) -> None:
+    db = _FakeSession(existing=0)
+
+    report = run(import_from_excel(_xlsx(_withdrawal_frame(sens)), db, _FakeFX()))
+
+    assert report["imported"] == 1
+    assert report["unreadable_rows"] == 0
+    assert report["errors"] == []
+    assert db.added[0].transaction_type == "WITHDRAWAL"
+    assert db.added[0].net_cash_flow == 18.83

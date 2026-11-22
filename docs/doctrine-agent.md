@@ -257,7 +257,7 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   pas y mettre l'adresse de Daoudi sans son accord — le document se dépose
   depuis son navigateur. **Levé le 2026-11-22 à 19:05 UTC (`#339`)** : Daoudi
   a posé `SEC_EDGAR_USER_AGENT` et `EDGAR_IDENTITY` dans l'environnement du
-  poste (pas dans `.env`). Mesuré à 21:00 UTC depuis le pilote : `data.sec.gov`,
+  poste (pas dans `.env`). Mesuré à 20:58 UTC depuis le pilote : `data.sec.gov`,
   `efts.sec.gov` et `www.sec.gov` en 200. Une sonde `--fetch` SEC se lance donc
   depuis le pilote. Tester la PRÉSENCE de la variable, jamais imprimer sa valeur.
 - **Un ticket fermé par l'agent porte souvent la décision dans son DERNIER

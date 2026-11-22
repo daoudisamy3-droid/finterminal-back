@@ -260,6 +260,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   poste (pas dans `.env`). Mesuré à 20:58 UTC depuis le pilote : `data.sec.gov`,
   `efts.sec.gov` et `www.sec.gov` en 200. Une sonde `--fetch` SEC se lance donc
   depuis le pilote. Tester la PRÉSENCE de la variable, jamais imprimer sa valeur.
+  **Le DNS du poste tombe par moments** — mesuré le 2026-11-22 vers 22:05 et
+  22:10 UTC (`getaddrinfo failed` sur `www.sec.gov`, GitHub joignable) : une
+  sonde `--fetch` qui ne contrôle que son premier document fige alors une
+  panne du poste en « documents illisibles ». Relire chaque document en
+  erreur réseau, et sortir en 3 sans rien écrire s'il le reste
+  (`scripts/measure_resultats_texte.py`, `NETWORK_ERRORS`).
 - **Un ticket fermé par l'agent porte souvent la décision dans son DERNIER
   commentaire** — mesuré le 2026-11-22 : le réveil de 20:25 a écrit « `#339`
   sans réponse nouvelle » en lisant l'avant-dernier, alors que le dernier

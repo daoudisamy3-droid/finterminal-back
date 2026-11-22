@@ -143,6 +143,10 @@ les huit titres servis.
   (`2.02,8.01,9.01`, ~155 Ko), au moment de la conférence santé de début
   d'année. Le module de 13-2 ne peut donc pas prendre « le dernier 2.02 » ni
   « tout 2.02 » sans regarder ses rubriques voisines.
+- **Corrigé par 13-1 (`resultats-texte.md` §5.2), le paragraphe suivant est
+  faux** : le 10-K de TMDX est déposé le 2026-02-24, le jour de son
+  communiqué, et le 2.02 du 27 (un complément) vient après lui, hors fenêtre.
+  Aucun rapport n'est mal apparié. Texte d'origine gardé :
 - **La règle « le plus tardif » a mal apparié un rapport sur 56** : le 10-K
   de TMDX, déposé le 2026-02-27, est apparié au 8-K 2.02 du **même jour**
   (173 Ko) et non au communiqué du **2026-02-24** (498 Ko). Les deux portent

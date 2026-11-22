@@ -1,9 +1,10 @@
 """Sonde de la Phase 0 du lot 13-1 (`docs/phase0/resultats-texte.md`).
 
-Le fichier figé n'existe pas encore : la lecture de la SEC se lance sur le
-poste de Daoudi. Ces tests épinglent la mesure sur des documents
-synthétiques, le choix des documents sur l'index réel de 13-0, et le refus
-franc (code 3) quand la SEC ne peut pas être lue.
+Le fichier figé est celui de la lecture du 2026-11-22 (23:26 heure de Paris,
+`edgartools` 5.49.0). Ces tests épinglent la mesure sur des documents
+synthétiques, le choix des documents sur l'index réel de 13-0, le verdict du
+§5 sur le figé réel, et le refus franc (code 3) quand la SEC ne peut pas être
+lue.
 """
 
 import json
@@ -90,6 +91,24 @@ def test_verdict_names_the_failing_title_and_the_heavy_documents():
     assert v["K3_mdna_whole"] is True
 
 
+def test_the_frozen_reading_gives_the_verdict_of_section_5():
+    r = m.measure(json.loads(m.FROZEN.read_text(encoding="utf-8")))
+    v = r["verdict"]
+    assert v["K1_failing"] == []  # 56 rapports sur 56 ont un communiqué apparié
+    assert v["K2_rule_with_exhibit"] is False  # aucun appariement ne change
+    assert v["K3_release_whole"] is False and v["K3_mdna_whole"] is True
+    assert v["K4_failing"] == ["EOG", "TTAN", "MPWR"]
+    rel = r["panel"]["release_bytes"]
+    assert (rel["n"], rel["under_limit"], rel["max"]) == (56, 48, 370_014)
+    # Les 8 communiqués au-dessus du plafond sont les 8 d'EOG, et eux seuls.
+    assert r["symbols"]["EOG"]["release_bytes"]["under_limit"] == 0
+    assert r["panel"]["mdna_bytes"]["max"] == 76_056
+    assert {s: r["symbols"][s]["mdna_status"]["none"] for s in ("TTAN", "MPWR")} == {"TTAN": 6, "MPWR": 4}
+    # Le 2.02 de TMDX du 2026-02-27 suit le 10-K (déposé le 24) : hors fenêtre.
+    assert [t["filingDate"] for t in r["tmdx_2026_02"]] == ["2026-02-27", "2026-02-24"]
+    assert all(p["release_13_0"] == p["release_13_1"] for p in r["symbols"]["TMDX"]["pairs"])
+
+
 def test_fetch_without_agent_exits_3_and_writes_nothing(monkeypatch, tmp_path):
     import dotenv
 
@@ -99,6 +118,93 @@ def test_fetch_without_agent_exits_3_and_writes_nothing(monkeypatch, tmp_path):
     assert m.main(["--fetch", "--json", str(tmp_path / "out.json")]) == 3
     assert not (tmp_path / "brut.json").exists()
     assert not (tmp_path / "out.json").exists()
+
+
+def _fake_edgar(monkeypatch):
+    import edgar
+
+    class _Filing:
+        def __init__(self, **kw):
+            self.attachments = []
+
+    monkeypatch.setattr(edgar, "set_identity", lambda agent: None)
+    monkeypatch.setattr(edgar, "Filing", _Filing)
+    monkeypatch.setattr(m, "RETRY_PAUSE_S", 0)
+
+
+_INDEX = {"symbols": {s: {"rows": []} for s in m.PANEL}}
+_INDEX["symbols"]["EOG"]["rows"] = [
+    {"form": "8-K", "filingDate": "2026-11-05", "reportDate": "2026-11-05",
+     "items": "2.02,9.01", "accessionNumber": "a-1"},
+    {"form": "10-Q", "filingDate": "2026-11-05", "reportDate": "2026-09-30",
+     "items": "", "accessionNumber": "a-2"},
+]
+
+
+def test_network_error_that_persists_exits_3_and_freezes_nothing(monkeypatch):
+    # Mesuré le 2026-11-22 vers 22:05 UTC : le contrôle est passé, puis le poste
+    # a perdu le DNS — 119 `ConnectError` et un `ReadTimeout` figés comme des
+    # documents illisibles. Une panne du poste n'est pas une mesure de la SEC.
+    _fake_edgar(monkeypatch)
+    calls = []
+
+    def read_one(doc):
+        calls.append(doc["accessionNumber"])
+        raise OSError("[Errno 11001] getaddrinfo failed")
+
+    monkeypatch.setattr(m, "read_one", read_one)
+    code, frozen = m.fetch(_INDEX, "agent")
+    assert (code, frozen) == (3, None)
+    assert calls == ["a-1"] * m.NETWORK_ATTEMPTS  # on s'arrête au premier document perdu
+
+
+def test_network_error_inside_a_record_counts_too(monkeypatch):
+    # `read_one` nomme l'erreur d'un 10-Q dans le record au lieu de lever.
+    _fake_edgar(monkeypatch)
+    monkeypatch.setattr(m, "read_one", lambda doc: {**doc, "error": "ConnectError: [Errno 11001]"})
+    assert m.fetch(_INDEX, "agent") == (3, None)
+
+
+def test_network_error_recovered_on_retry_is_frozen(monkeypatch):
+    _fake_edgar(monkeypatch)
+    seen = {}
+
+    def read_one(doc):
+        seen[doc["accessionNumber"]] = seen.get(doc["accessionNumber"], 0) + 1
+        if seen[doc["accessionNumber"]] == 1:
+            return {**doc, "item_202": {"error": "ReadTimeout: The read operation timed out"}}
+        return dict(doc)
+
+    monkeypatch.setattr(m, "read_one", read_one)
+    code, frozen = m.fetch(_INDEX, "agent")
+    assert code == 0
+    assert seen == {"a-1": 2, "a-2": 2}
+    assert not any(m.network_errors(r) for r in frozen["documents"])
+
+
+def test_document_error_is_frozen_with_its_index_fields(monkeypatch):
+    # Une erreur qui n'est pas réseau (document illisible) se fige, et la
+    # mesure la relit : le record garde `items` et `reportDate`.
+    _fake_edgar(monkeypatch)
+
+    def read_one(doc):
+        raise ValueError("pas de rubrique")
+
+    monkeypatch.setattr(m, "read_one", read_one)
+    code, frozen = m.fetch(_INDEX, "agent")
+    assert code == 0
+    rec = frozen["documents"][0]
+    assert rec["error"] == "ValueError: pas de rubrique"
+    assert rec["items"] == "2.02,9.01" and rec["reportDate"] == "2026-11-05"
+    frozen["documents"] += [{**rec, "symbol": s} for s in m.PANEL if s != "EOG"]
+    m.measure(frozen)  # ne lève pas
+
+
+def test_network_errors_reads_every_error_slot():
+    assert m.network_errors({"error": "ConnectTimeout: x"}) == ["ConnectTimeout: x"]
+    assert m.network_errors({"release_exhibits": [{"error": "RemoteProtocolError: y"}]})
+    assert m.network_errors({"error": "HTTPError: 403"}) == []
+    assert m.network_errors({"item_202": None}) == []
 
 
 def test_measure_without_frozen_file_exits_3(monkeypatch, tmp_path):

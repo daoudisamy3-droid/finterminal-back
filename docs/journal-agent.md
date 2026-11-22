@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-22 22:40 UTC — pilote local (Opus) : 13-1 LIVRÉ, le texte des résultats est lu à la SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:01. Aucune PR back ouverte, aucun ticket `arbitrage`. `front#142` (F3-b2, ouverte à 21:58) : CI verte à 22:03, laissée au pilote ; sa ligne passera `LIVRÉ` dans une PR back après fusion.
+- **Étape** : F3-b2 est servi → ligne back suivante, **13-1** (lecture SEC du communiqué et du MD&A).
+- **Obstacle** : le DNS du poste est tombé deux fois ; la sonde a d'abord figé **120 documents « illisibles »** qui n'étaient qu'une panne du poste. Corrigé avant toute mesure (5 essais à 30 s, sinon code 3, rien d'écrit) ; troisième lecture complète, 122 documents en 13 min.
+- **Mesuré** : K1 tenu (56/56 communiqués appariés) ; K2, la règle de 13-0 reste (le cas TMDX de 13-0 était une erreur de lecture, corrigée) ; K3, communiqués sous le plafond sauf les **8 d'EOG** (210 à 370 Ko), MD&A 45/45 ; K4 tombe sur **EOG, TTAN, MPWR** (`edgartools` ne trouve pas la Partie I rubrique 2).
+- **Suite** : 13-2 `PRÊT` (servir communiqué et MD&A) ; à la fusion de `front#142`, F3-b2 `LIVRÉ`, puis F3-c.
+
 ## 2026-11-22 21:10 UTC — pilote local (Opus) : D14 close, la cause est un tag maison de RS
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 21:02. `#476` (F3-b `LIVRÉ`, 16 lignes repartent) ouverte à 20:59, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage` ouvert.

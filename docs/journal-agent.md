@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 00:05 UTC — pilote local (Sonnet) : F3-b2 LIVRÉ, la suite part en Opus
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:58 UTC (le `git fetch` a d'abord échoué sur le réseau du poste, réussi au second essai). Aucune PR back ouverte, aucun ticket `arbitrage`.
+- **Constat** : `front#142` (palette des Marchés et de la Macro suit le thème) fusionnée à 22:45 UTC, sans ligne passée `LIVRÉ`. 50 composants, build 0, 80 `check:*` à 0, smoke 95/95.
+- **Fait** : F3-b2 `LIVRÉ` dans cette PR, compteurs dérivés par `format_etat_chantiers`. Rien d'autre touché.
+- **Suite** : la dernière ligne `LIVRÉ` est front, donc alternance → **13-2** (servir communiqué et MD&A ; coupe des communiqués d'EOG à mesurer d'abord) : conception sur plusieurs modules, relancée en Opus.
+
 ## 2026-11-22 22:40 UTC — pilote local (Opus) : 13-1 LIVRÉ, le texte des résultats est lu à la SEC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:01. Aucune PR back ouverte, aucun ticket `arbitrage`. `front#142` (F3-b2, ouverte à 21:58) : CI verte à 22:03, laissée au pilote ; sa ligne passera `LIVRÉ` dans une PR back après fusion.

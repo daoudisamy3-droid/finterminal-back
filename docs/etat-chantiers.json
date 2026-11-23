@@ -5,14 +5,14 @@
       "chantier": "—",
       "mis_a_jour": "2026-11-22 22:40 UTC",
       "reveil_precedent": "2026-11-22 22:01 UTC (agent pilote local, Opus) — 13-1 LIVRÉ : texte du communiqué et du MD&A lu à la SEC, 122 documents ; 13-2 PRÊT",
-      "reveil_prochain": "F3-b2 LIVRÉ à la fusion de front#142, puis alternance : F3-c côté front, 13-2 côté back",
+      "reveil_prochain": "13-2 côté back (alternance après F3-b2 front), puis F3-c côté front",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 211 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 212 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 265 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -97,7 +97,7 @@
     { "ref": "F2-k", "type": "lot", "titre": "Front — lot 2 du labo : couverture stricte, chaque route est vraiment appelée", "etat": "LIVRÉ", "pr": "front#139", "note": "Fusionnée le 2026-11-22 à 18:31 UTC. check:route-coverage passe --strict : 135 routes du gel, 124 affichées, 9 exclues, 2 en attente (R36-2, R39-2, sur #339), orphelines 0 ; check:route-calls exige l'appel réel de chaque route déclarée. Clôt le lot 2 du labo." },
     { "ref": "F3-a", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : thème clair au choix", "etat": "LIVRÉ", "pr": "front#140", "note": "Fusionnée le 2026-11-22 à 20:12 UTC. F3 découpé en F3-a à F3-f, une ligne par tâche du plan (la 7, captures du labo, ne se porte pas). Deux blocs de jetons, sombre par défaut inchangé ; zustand 5.0.16, seul le thème persisté ; lecture ratée → sombre ; bouton soleil / lune dans la barre d'état. Les graphiques restent sombres jusqu'à F3-b (156 hex dans 26 fichiers)." },
     { "ref": "F3-b", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : les graphiques suivent le thème", "etat": "LIVRÉ", "pr": "front#141", "note": "Fusionnée le 2026-11-22 à 20:51 UTC, découpée : useThemeColors(), 30 composants recharts / SVG et lightweight-charts branchés, check:theme-colors couleur par couleur. 171 couleurs dans 33 fichiers relevées. La palette des marchés passe en F3-b2." },
-    { "ref": "F3-b2", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : la palette des marchés suit le thème", "etat": "PRÊT", "pr": "—", "note": "Reste de la tâche 2 (découpé par front#141) : markets/colors.js, une quarantaine de fichiers de Marchés et de Macro, passe sur useThemeColors()." },
+    { "ref": "F3-b2", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : la palette des marchés suit le thème", "etat": "LIVRÉ", "pr": "front#142", "note": "Fusionnée le 2026-11-22 à 22:45 UTC : SEMANTIC_COLORS supprimée, useMarketColors() dérive de useThemeColors() dans 50 composants de Marchés, Macro et Portefeuille ; PENDING de check:theme-colors vide. Prix : le vert fort #16A34A reste une teinte de donnée (3,3:1 sur blanc)." },
     { "ref": "F3-c", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : cadre de panneau commun et vue agrandie", "etat": "PRÊT", "pr": "—", "note": "Tâche 3 : Panel avec vue agrandie sur fond flouté, hors de src/components/ui/ ; Synthèse (graphique de prix) et Portefeuille › Risque." },
     { "ref": "F3-d", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bascule « Tout / un seul »", "etat": "PRÊT", "pr": "—", "note": "après F3-c. Tâche 4 : BlockGroup, bloc disparu → « Tout » ; Portefeuille › Risque." },
     { "ref": "F3-e", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bandeau défilant", "etat": "PRÊT", "pr": "—", "note": "Tâche 5 : indices, changes, matières sur les routes déjà branchées ; une panne n'emporte pas les autres ; mouvement réduit respecté." },
@@ -311,6 +311,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
+    { "date": "2026-11-23 00:05 UTC", "etape": "Pilote local (Sonnet) : F3-b2 LIVRÉ, la suite part en Opus", "resultat": "front#142 fusionnée à 22:45 UTC : la palette des Marchés et de la Macro suit le thème, 50 composants, build 0, 80 check:* à 0, smoke 95/95. Ligne passée LIVRÉ ici. Le réseau du poste a coupé trois fois pendant l'entrée (fetch, API GitHub) ; rien de figé.", "suite": "Dernière ligne LIVRÉ = front, donc alternance → 13-2 (servir communiqué et MD&A, coupe d'EOG à mesurer) : conception, Opus." },
     { "date": "2026-11-22 22:40 UTC", "etape": "Pilote local (Opus) : 13-1 LIVRÉ, le texte des résultats est lu à la SEC", "resultat": "front#142 (F3-b2) verte, laissée au pilote. Lecture SEC de 122 documents depuis le poste : 56 rapports sur 56 ont leur communiqué ; communiqués sous le plafond sauf les 8 d'EOG ; MD&A extrait sauf EOG, TTAN, MPWR. La sonde figeait une panne DNS du poste : corrigé.", "suite": "13-2 PRÊT ; à la fusion de front#142, F3-b2 LIVRÉ dans une PR back, puis alternance → F3-c." },
     { "date": "2026-11-22 21:00 UTC", "etape": "Pilote local (Opus) : F3-b LIVRÉ, la file back repart sur l'adresse SEC", "resultat": "front#141 fusionnée à 20:51 sans ligne : F3-b LIVRÉ, F3-b2 (palette des marchés) ajoutée. #339 fermé à 19:06 (contact SEC posé par Daoudi), SEC jointe depuis le pilote : 16 lignes et D14 passent PRÊT, R18 et R19 suivent leur sonde.", "suite": "alternance : 13-1 (lecture SEC des communiqués), première ligne back PRÊT." },
     { "date": "2026-11-22 18:50 UTC", "etape": "Pilote local (Sonnet) : F2-k passe LIVRÉ", "resultat": "front#139 (couverture stricte des routes) fusionnée à 18:31, sans ligne dans la file : F2-k LIVRÉ, le lot 2 du labo est clos.", "suite": "plus aucune ligne PRÊT : compléter la file depuis Reste à faire ; #339 sans adresse." },

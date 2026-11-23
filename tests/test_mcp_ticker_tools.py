@@ -216,17 +216,22 @@ def test_every_tool_requires_a_symbol(tools: dict):
         assert "symbol" in schema.get("required", []), name
 
 
-def test_only_the_full_text_search_takes_a_second_required_argument(tools: dict):
-    """`q` est le seul paramètre obligatoire hors `symbol` de toute la famille.
+def test_no_ticker_tool_requires_more_than_the_symbol(tools: dict):
+    """`q` était le seul paramètre obligatoire hors `symbol` ; R19-1 l'a rendu
+    facultatif dès qu'une borne (`forms`, ou `start` et `end`) est posée.
 
-    C'est aussi ce qui borne sa réponse : mesuré sur `q=risk`, 55 934 octets
-    sur AAPL et 64 343 sur JPM — confortablement sous le plafond, y compris
-    chez les déposants où `ticker_filings` est refusé.
+    La règle « une phrase ou une borne » est tenue par la route (422
+    `missing_query`, `tests/test_filings_search.py`), pas par le schéma : un
+    schéma JSON ne sait pas dire « l'un ou l'autre » de façon lisible par un
+    agent. La réponse reste bornée : 64 072 octets au plus pour une page de
+    100 8-K (MSTR, R19-0), sous le plafond.
     """
     multi = {n: t.inputSchema["required"] for n, t in tools.items()
              if len(t.inputSchema.get("required", [])) > 1}
 
-    assert multi == {"ticker_filings_search": ["symbol", "q"]}
+    assert multi == {}
+    props = tools["ticker_filings_search"].inputSchema["properties"]
+    assert {"q", "forms", "items", "start", "end", "offset"} <= set(props)
 
 
 @pytest.mark.parametrize(

@@ -1506,15 +1506,33 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         )
 
     @server.tool()
-    async def ticker_filings_search(symbol: str, q: str) -> dict[str, Any]:
-        """Recherche plein texte dans les dépôts SEC de l'émetteur.
+    async def ticker_filings_search(
+        symbol: str,
+        q: str | None = None,
+        forms: str | None = None,
+        items: str | None = None,
+        start: str | None = None,
+        end: str | None = None,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """Recherche dans les dépôts SEC de l'émetteur, plein texte et/ou bornée.
 
-        `q` est OBLIGATOIRE — c'est le seul des paramètres de la famille
-        ticker à l'être, et c'est aussi ce qui borne la réponse.
+        Il faut `q` (une phrase), OU une borne : `forms` (« 8-K,10-Q »), ou
+        la paire `start`/`end` (AAAA-MM-JJ). Sans rien de tout ça → 422
+        `missing_query`. Bornée, la recherche rend un compte complet même sans
+        phrase (284 8-K sur 284 de l'index, R19-0) ; pages de 100 par `offset`.
+
+        `items` (« 5.02,2.02 », items de 8-K) EXIGE `start` et `end`. La SEC
+        ignore ce filtre (mesuré, R19-0) : le serveur lit toutes les pages de
+        la fenêtre — 5 au plus, soit 500 résultats — et ne garde que les dépôts
+        qui portent au moins un des items. `filter.complete` faux et
+        `filter.incomplete_reason` disent quand le plafond a coupé : resserrer
+        les dates.
 
         Mesuré sur `q=risk` : 55 934 octets sur AAPL, 64 343 sur JPM, 67 437
-        sur RIO. Confortablement sous le plafond, y compris chez les déposants
-        où `ticker_filings` est refusé.
+        sur RIO ; une page de 100 8-K bornée pèse 64 072 octets au plus (MSTR).
+        Sous le plafond, y compris chez les déposants où `ticker_filings` est
+        refusé.
 
         Interroge les DEUX CIK quand `company_tickers.json` pointe une entité
         qui ne dépose aucun rapport annuel : `efts.sec.gov` accepte une liste de
@@ -1527,8 +1545,9 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         """
         return await relay_get(
             f"/api/v1/ticker/{symbol}/filings/search",
-            {"q": q},
-            narrow_with="une requête `q` plus étroite",
+            {k: v for k, v in {"q": q, "forms": forms, "items": items, "start": start,
+                               "end": end, "offset": offset or None}.items() if v is not None},
+            narrow_with="une requête `q` plus étroite, ou une fenêtre `start`/`end` plus courte",
         )
 
     @server.tool()

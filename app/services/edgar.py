@@ -833,7 +833,8 @@ class EDGARService:
         return ciks
 
     async def search_filings_bounded(
-        self, symbol: str, query: str, forms: str, start: str, end: str, offset: int = 0
+        self, symbol: str, query: str | None, forms: str | None, start: str | None,
+        end: str | None, offset: int = 0
     ) -> Any:
         """Une page du plein texte borné par formes et dates (R13-1b).
 
@@ -842,15 +843,26 @@ class EDGARService:
         l'index, `relation` = `eq`, là où le plein texte sans borne n'en voyait
         que 9 ; et un seul `forms` à cinq valeurs rend ce que rendaient les
         requêtes séparées. Pages de 100 par `offset`.
+
+        R19-1 : phrase, formes et dates deviennent facultatives — une valeur
+        absente n'est PAS envoyée (Q0 de `dilution-atm.md` §7 et R19-0 lisent
+        sans `q` : compte complet). Les clés de cache d'`atm_program`, qui passe
+        tout, ne changent pas.
         """
         ciks = await self._search_ciks(symbol)
+        params: dict[str, Any] = {"ciks": ciks, "from": offset}
+        if query:
+            params["q"] = query
+        if forms:
+            params["forms"] = forms
+        if start and end:
+            params.update({"dateRange": "custom", "startdt": start, "enddt": end})
         return await self._get(
             SEC_EDGAR_SEARCH_URL,
             "filings_search_bounded",
             f"{symbol}:{query}:{forms}:{start}:{end}:{offset}:{ciks}:v1",
             "filings",
-            params={"q": query, "ciks": ciks, "forms": forms, "dateRange": "custom",
-                    "startdt": start, "enddt": end, "from": offset},
+            params=params,
         )
 
     # ------------------------------------------------------------------

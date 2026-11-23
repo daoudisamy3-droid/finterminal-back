@@ -50,6 +50,7 @@ from app.routing import (
 from app.services import (
     also_viewed,
     analysts,
+    auditor,
     calendar_dates,
     comment_letters,
     dcf,
@@ -793,6 +794,14 @@ async def get_quality_scores(
     dépôts (`docs/phase0/dilution.md` §5.4). `null` avec
     `shelf_registration_unavailable_reason` hors couverture ou index muet —
     les scores, eux, restent servis.
+
+    `auditor` est servi à côté, de la même façon (R12-1) : le ou les
+    auditeurs (`name`, `firm_id` PCAOB, `location`) et l'attestation du
+    contrôle interne, lus dans les faits `dei` du dernier rapport annuel tels
+    que déposés — un fait non déposé sort `null` avec sa raison, jamais
+    `false` (`docs/phase0/auditeur.md`). `null` avec
+    `auditor_unavailable_reason` hors couverture, sans rapport annuel ou
+    XBRL illisible.
     """
     _, edgar, yfsvc = services
     payload = await _route(
@@ -808,9 +817,14 @@ async def get_quality_scores(
             else None
         ),
     )
-    block, reason = await shelf_registration.read_shelf_registration(symbol.upper(), edgar)
-    payload["shelf_registration"] = block
-    payload["shelf_registration_unavailable_reason"] = reason
+    (shelf, shelf_reason), (audit, audit_reason) = await asyncio.gather(
+        shelf_registration.read_shelf_registration(symbol.upper(), edgar),
+        auditor.read_auditor(symbol.upper(), edgar),
+    )
+    payload["shelf_registration"] = shelf
+    payload["shelf_registration_unavailable_reason"] = shelf_reason
+    payload["auditor"] = audit
+    payload["auditor_unavailable_reason"] = audit_reason
     return payload
 
 

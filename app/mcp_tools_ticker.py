@@ -680,6 +680,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         à `false` = une liste vide n'établit pas l'absence. Hors couverture
         SEC : `null` + `shelf_registration_unavailable_reason`.
 
+        `auditor`, À CÔTÉ de `data` : le ou les auditeurs du dernier rapport
+        annuel (`10-K`, `20-F`, `40-F`, `report` le date), chacun avec `name`,
+        `firm_id` (identifiant PCAOB : comparer les cabinets par lui, jamais
+        par le nom) et `location` (le bureau signataire, qui change sans que
+        le cabinet change). RIO en a DEUX (KPMG Londres et Perth).
+        `icfr_auditor_attestation` : l'auditeur atteste-t-il le contrôle
+        interne — `false` est une valeur DÉPOSÉE (les non-accélérés en sont
+        dispensés), `null` + raison `not_filed` une absence. Lu tel que déposé,
+        jamais complété. Hors couverture ou rapport illisible : `null` +
+        `auditor_unavailable_reason`.
+
         Un émetteur qui ne dépose dans AUCUNE taxonomie XBRL reconnue (fonds,
         SPAC) sort en 404 sur le chemin SEC, avec sa propre raison.
         """

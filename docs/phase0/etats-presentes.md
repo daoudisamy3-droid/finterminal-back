@@ -121,4 +121,70 @@ titre, ou si le gel manque.
 
 ## 5. Résultats
 
-À remplir après la lecture. Rien n'est écrit ici avant.
+Lu le 2026-11-23 vers 18:25 UTC depuis le pilote (`--fetch`, code 0,
+edgartools 5.49.0), 13 titres sur 13 lus, 62 dépôts, aucune erreur. Gel :
+`etats-presentes-brut.json` (3,3 Mo) ; analyse : `etats-presentes.json`.
+
+| critère | mesure | ce que ça décide |
+|---|---|---|
+| C1 couverture | **12 sur 13** (seuil 9) | **la route se fait** |
+| C2 profondeur | 11 sur 13 à 5 exercices ; TTAM 2 (deux 20-F seulement), VOXR 4 (quatre 40-F) | cinq dépôts par défaut, nombre d'exercices servi |
+| C3 lignes coupées | **10 titres sur 13** | jamais fusionnées ; le front le dit |
+| C4a assemblage | **11 titres sur 13** où `XBRLS` ne garde pas la valeur la plus récente | **la route assemble elle-même** |
+| C4b retraitements | **12 titres sur 13** | valeur retraitée marquée, dépôt d'origine nommé |
+| C5 taille | 41 213 octets au pire (CRWD), 24 à 41 Ko | les trois états en un appel |
+| C6 coût à froid | médiane 5,9 s ; **RIO 134,9 s**, NVO 107,1 s | **jamais à la demande** : jeu reconstruit + `/health` + watchdog |
+| C7 libellés | 1 273 lisibles sur 1 292 (98,5 %) | passe |
+| C8 étrangers | RIO, NVO (20-F) et VOXR (40-F) couverts, 15 à 44 lignes par état | passe |
+| C9 signe présenté | les 13 titres (13 à 46 lignes) | servir la valeur stockée **et** le signe présenté |
+
+**C4a, le fait qui change la conception.** L'assemblage d'edgartools garde la
+valeur du dépôt le plus **ancien** quand un exercice est repris par un dépôt
+plus récent, pas la valeur retraitée. Exemples relus dans le gel : CRWD,
+recherche et développement de l'exercice clos le 2024-01-31 — 768 497 000 $
+assemblés, 780 319 000 $ dans le 10-K de 2026 ; EOG, chiffre d'affaires 2021 —
+18 642 M$ assemblés (10-K de 2022), 19 669 M$ dans les 10-K de 2023 et 2024 ;
+AAPL, autres actifs non courants au 2025-09-27 — 83 727 M$ contre 72 634 M$
+dans le 10-K de 2026. Servir `XBRLS` tel quel, ce serait servir des chiffres que
+l'émetteur a lui-même corrigés.
+
+**C2, une colonne par dépôt.** Cinq 10-K donnent cinq exercices, pas sept :
+l'assemblage ne prend que l'exercice principal de chaque dépôt (les deux
+exercices comparatifs d'un 10-K ne servent qu'au contrôle C4). La route qui
+assemble elle-même lira la même colonne par dépôt, et les comparatifs pour
+dire quel chiffre a été retraité.
+
+**C3, ce qu'est une ligne coupée.** Des changements de concept réels, pas des
+homonymes : CRWD « Interest expense » passe de `InterestExpense` à
+`InterestExpenseNonoperating`, « Cash and cash equivalents » de
+`CashAndCashEquivalentsAtCarryingValue` à la trésorerie y compris liquidités
+soumises à restrictions ; EOG « Total Stockholders' Equity » change de
+périmètre (intérêts minoritaires inclus ou non). Fusionner sur le libellé
+cacherait un changement de définition : interdit.
+
+**C6, le coût vient des 20-F.** Un 10-K se lit en 0,7 à 2,7 s ; un 20-F IFRS
+de RIO en 16 à 40 s, de NVO en 5 à 42 s. Au pire titre, 135 s : aucune requête
+utilisateur ne peut attendre ça.
+
+**C9.** « Capitalized » (intérêts capitalisés) chez EOG est stocké positif et
+présenté en déduction : la valeur stockée seule mentirait sur le sens de la
+ligne.
+
+### Ce que R34-1 doit faire (forme tranchée par la mesure)
+
+- Un jeu reconstruit par planification (les trois : planification, seuil dans
+  `/health`, `cron-watchdog`), titres SEC suivis, cinq derniers dépôts annuels
+  du formulaire le plus récent.
+- Assemblage maison, par concept, colonne principale de chaque dépôt, **la
+  valeur du dépôt le plus récent qui porte l'exercice**, avec le dépôt
+  d'origine et un drapeau `restated` quand un dépôt plus ancien disait autre
+  chose (écart > 0,5 %).
+- Chaque ligne : concept, libellé du dépôt le plus récent, niveau, valeur
+  stockée, signe présenté ; deux concepts de même libellé restent deux lignes.
+- Les trois états en une réponse (≤ 41 Ko mesuré), nombre d'exercices servi.
+
+### Limites
+
+- Un seul passage, sans cache local d'edgartools vérifié : les temps sont des
+  ordres de grandeur, et c'est le pire titre (×20 sur un 10-K) qui décide.
+- TTAM n'est pas couvert faute d'historique (deux 20-F), pas faute de source.

@@ -1,0 +1,4325 @@
+{
+ "read_at": "2026-11-23T17:30:23+00:00",
+ "edgartools": "5.49.0",
+ "rows": {
+  "EOG": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 32,
+    "BalanceSheet": 32,
+    "CashFlowStatement": 37
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "IncomeStatement",
+     "label": "Interest Expense, Net",
+     "concepts": [
+      "us-gaap_InterestExpense",
+      "us-gaap_InterestExpenseNonoperating"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Assets from Price Risk Management Activities",
+     "concepts": [
+      "eog_AssetsFromPriceRiskManagementActivities",
+      "us-gaap_DerivativeAssetsCurrent"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Total Stockholders' Equity",
+     "concepts": [
+      "us-gaap_StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "us-gaap_StockholdersEquity"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Long-Term Debt Borrowings",
+     "concepts": [
+      "us-gaap_ProceedsFromIssuanceOfDebt",
+      "us-gaap_ProceedsFromIssuanceOfSeniorLongTermDebt"
+     ]
+    }
+   ],
+   "lines": 110,
+   "technical_labels": 1,
+   "negated_lines": 21,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0000821189-24-000011",
+       19669000000.0
+      ],
+      [
+       "0000821189-23-000015",
+       19669000000.0
+      ],
+      [
+       "0000821189-22-000017",
+       18642000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "period": "duration_2020-01-01_2020-12-31",
+     "values": [
+      [
+       "0000821189-23-000015",
+       9874000000.0
+      ],
+      [
+       "0000821189-22-000017",
+       11032000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0000821189-23-000015",
+       -24000000.0
+      ],
+      [
+       "0000821189-22-000017",
+       -12000000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_RevenueFromContractWithCustomerIncludingAssessedTax",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 18642000000.0,
+     "newest": 19669000000.0
+    }
+   ],
+   "bytes_three": 35901,
+   "bytes_by_statement": {
+    "IncomeStatement": 11717,
+    "BalanceSheet": 10442,
+    "CashFlowStatement": 13685
+   },
+   "seconds_total": 5.323,
+   "covered": true
+  },
+  "TMDX": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 18,
+    "BalanceSheet": 28,
+    "CashFlowStatement": 40
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "IncomeStatement",
+     "label": "Interest expense",
+     "concepts": [
+      "us-gaap_InterestExpense",
+      "us-gaap_InterestExpenseNonoperating"
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "label": "(Provision) benefit for income taxes",
+     "concepts": [
+      "us-gaap_IncomeTaxExpenseBenefit",
+      "us-gaap_CurrentIncomeTaxExpenseBenefit"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Purchase of business, net of cash acquired",
+     "concepts": [
+      "us-gaap_PaymentsForProceedsFromPreviousAcquisition",
+      "us-gaap_PaymentsToAcquireBusinessesGross"
+     ]
+    }
+   ],
+   "lines": 97,
+   "technical_labels": 2,
+   "negated_lines": 19,
+   "restated": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Goodwill",
+     "period": "instant_2023-08-16",
+     "values": [
+      [
+       "0000950170-25-029104",
+       11549000.0
+      ],
+      [
+       "0000950170-24-021155",
+       11990000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [],
+   "bytes_three": 29018,
+   "bytes_by_statement": {
+    "IncomeStatement": 6547,
+    "BalanceSheet": 8171,
+    "CashFlowStatement": 14243
+   },
+   "seconds_total": 7.32,
+   "covered": true
+  },
+  "TTAM": {
+   "form": "20-F",
+   "filings_read": 2,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 20,
+    "BalanceSheet": 47,
+    "CashFlowStatement": 52
+   },
+   "years": {
+    "IncomeStatement": 2,
+    "BalanceSheet": 2,
+    "CashFlowStatement": 2
+   },
+   "cut_lines": [],
+   "lines": 120,
+   "technical_labels": 2,
+   "negated_lines": 26,
+   "restated": [],
+   "stitch_not_newest": [],
+   "bytes_three": 25094,
+   "bytes_by_statement": {
+    "IncomeStatement": 4448,
+    "BalanceSheet": 8947,
+    "CashFlowStatement": 11642
+   },
+   "seconds_total": 7.085,
+   "covered": false
+  },
+  "RS": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 18,
+    "BalanceSheet": 33,
+    "CashFlowStatement": 32
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "IncomeStatement",
+     "label": "Interest expense",
+     "concepts": [
+      "us-gaap_InterestExpense",
+      "us-gaap_InterestExpenseNonoperating"
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "label": "Net income attributable to Reliance",
+     "concepts": [
+      "us-gaap_NetIncomeLoss",
+      "us-gaap_NetIncomeLossAvailableToCommonStockholdersBasic"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Long-term retirement benefits",
+     "concepts": [
+      "us-gaap_PensionAndOtherPostretirementDefinedBenefitPlansLiabilitiesNoncurrent",
+      "rs_PensionsAndOtherPostretirementAndPostemploymentBenefitPlansLiabilitiesNoncurrent"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Taxes paid related to net share settlement of restricted stock units",
+     "concepts": [
+      "us-gaap_PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+      "rs_PaymentsForTaxesRelatedToNetShareSettlements"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Effect of exchange rate changes on cash and cash equivalents",
+     "concepts": [
+      "us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations",
+      "us-gaap_EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+     ]
+    }
+   ],
+   "lines": 98,
+   "technical_labels": 3,
+   "negated_lines": 16,
+   "restated": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001558370-23-002368",
+       50200000.0
+      ],
+      [
+       "0001558370-22-001918",
+       7000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001104659-26-020651",
+       -10100000.0
+      ],
+      [
+       "0001558370-25-001806",
+       -4300000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0001104659-26-020651",
+       800000.0
+      ],
+      [
+       "0001558370-25-001806",
+       300000.0
+      ],
+      [
+       "0001558370-24-002166",
+       300000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001558370-25-001806",
+       -4800000.0
+      ],
+      [
+       "0001558370-24-002166",
+       -4800000.0
+      ],
+      [
+       "0001558370-23-002368",
+       -2500000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001558370-24-002166",
+       5000000.0
+      ],
+      [
+       "0001558370-23-002368",
+       5000000.0
+      ],
+      [
+       "0001558370-22-001918",
+       -3300000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsForOtherFinancingActivities",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001558370-24-002166",
+       -5700000.0
+      ],
+      [
+       "0001558370-23-002368",
+       -5700000.0
+      ],
+      [
+       "0001558370-22-001918",
+       -26900000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2020-01-01_2020-12-31",
+     "values": [
+      [
+       "0001558370-23-002368",
+       -6700000.0
+      ],
+      [
+       "0001558370-22-001918",
+       -13900000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsForOtherFinancingActivities",
+     "period": "duration_2020-01-01_2020-12-31",
+     "values": [
+      [
+       "0001558370-23-002368",
+       -2900000.0
+      ],
+      [
+       "0001558370-22-001918",
+       -26000000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "period": "instant_2021-12-31",
+     "stitched": 7000000.0,
+     "newest": 50200000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -4300000.0,
+     "newest": -10100000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 300000.0,
+     "newest": 800000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": -2500000.0,
+     "newest": -4800000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": -3300000.0,
+     "newest": 5000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsForOtherFinancingActivities",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": -26900000.0,
+     "newest": -5700000.0
+    }
+   ],
+   "bytes_three": 30994,
+   "bytes_by_statement": {
+    "IncomeStatement": 7250,
+    "BalanceSheet": 11423,
+    "CashFlowStatement": 12264
+   },
+   "seconds_total": 5.099,
+   "covered": true
+  },
+  "MPWR": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 15,
+    "BalanceSheet": 25,
+    "CashFlowStatement": 38
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "CashFlowStatement",
+     "label": "Purchases of intangible assets",
+     "concepts": [
+      "us-gaap_PaymentsToAcquireEquipmentOnLease",
+      "us-gaap_PaymentsToAcquireIntangibleAssets"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Repurchases of common stock",
+     "concepts": [
+      "mpwr_PaymentsForRepurchaseOfCommonStockIncludingExciseTax",
+      "us-gaap_PaymentsForRepurchaseOfCommonStock"
+     ]
+    }
+   ],
+   "lines": 79,
+   "technical_labels": 2,
+   "negated_lines": 18,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_IncomeTaxExpenseBenefit",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       -1019146000.0
+      ],
+      [
+       "0001437749-25-005903",
+       -1213788000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       1592058000.0
+      ],
+      [
+       "0001437749-25-005903",
+       1786700000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareBasic",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       32.76
+      ],
+      [
+       "0001437749-25-005903",
+       36.76
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareDiluted",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       32.6
+      ],
+      [
+       "0001437749-25-005903",
+       36.59
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_SellingGeneralAndAdministrativeExpense",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001437749-25-005903",
+       281596000.0
+      ],
+      [
+       "0001437749-24-006133",
+       281596000.0
+      ],
+      [
+       "0001437749-23-004540",
+       273595000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_SellingGeneralAndAdministrativeExpense",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001437749-24-006133",
+       232415000.0
+      ],
+      [
+       "0001437749-23-004540",
+       226190000.0
+      ],
+      [
+       "0001437749-22-004460",
+       226190000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_DeferredIncomeTaxAssetsNet",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       1225565000.0
+      ],
+      [
+       "0001437749-25-005903",
+       1326840000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Assets",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       3515822000.0
+      ],
+      [
+       "0001437749-25-005903",
+       3617097000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Liabilities",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       564697000.0
+      ],
+      [
+       "0001437749-25-005903",
+       471330000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       2292819000.0
+      ],
+      [
+       "0001437749-25-005903",
+       2487461000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_StockholdersEquity",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       2951125000.0
+      ],
+      [
+       "0001437749-25-005903",
+       3145767000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesAndStockholdersEquity",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       3515822000.0
+      ],
+      [
+       "0001437749-25-005903",
+       3617097000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       1592058000.0
+      ],
+      [
+       "0001437749-25-005903",
+       1786700000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_DeferredIncomeTaxExpenseBenefit",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       -1108269000.0
+      ],
+      [
+       "0001437749-25-005903",
+       -1302911000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       1447000.0
+      ],
+      [
+       "0001437749-25-005903",
+       23000.0
+      ],
+      [
+       "0001437749-24-006133",
+       23000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromStockPlans",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0001437749-26-006113",
+       8686000.0
+      ],
+      [
+       "0001437749-25-005903",
+       7568000.0
+      ],
+      [
+       "0001437749-24-006133",
+       7568000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsToAcquireShortTermInvestments",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001437749-25-005903",
+       65785000.0
+      ],
+      [
+       "0001437749-24-006133",
+       65785000.0
+      ],
+      [
+       "0001437749-23-004540",
+       63700000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromSaleOfShortTermInvestments",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001437749-25-005903",
+       128610000.0
+      ],
+      [
+       "0001437749-24-006133",
+       128610000.0
+      ],
+      [
+       "0001437749-23-004540",
+       127860000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_IncomeTaxExpenseBenefit",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -1213788000.0,
+     "newest": -1019146000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 1786700000.0,
+     "newest": 1592058000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareBasic",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 36.76,
+     "newest": 32.76
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareDiluted",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 36.59,
+     "newest": 32.6
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_SellingGeneralAndAdministrativeExpense",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 273595000.0,
+     "newest": 281596000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_SellingGeneralAndAdministrativeExpense",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 226190000.0,
+     "newest": 232415000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_DeferredIncomeTaxAssetsNet",
+     "period": "instant_2024-12-31",
+     "stitched": 1326840000.0,
+     "newest": 1225565000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Assets",
+     "period": "instant_2024-12-31",
+     "stitched": 3617097000.0,
+     "newest": 3515822000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Liabilities",
+     "period": "instant_2024-12-31",
+     "stitched": 471330000.0,
+     "newest": 564697000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "period": "instant_2024-12-31",
+     "stitched": 2487461000.0,
+     "newest": 2292819000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_StockholdersEquity",
+     "period": "instant_2024-12-31",
+     "stitched": 3145767000.0,
+     "newest": 2951125000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesAndStockholdersEquity",
+     "period": "instant_2024-12-31",
+     "stitched": 3617097000.0,
+     "newest": 3515822000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 1786700000.0,
+     "newest": 1592058000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_DeferredIncomeTaxExpenseBenefit",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -1302911000.0,
+     "newest": -1108269000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 23000.0,
+     "newest": 1447000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromStockPlans",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 7568000.0,
+     "newest": 8686000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsToAcquireShortTermInvestments",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 63700000.0,
+     "newest": 65785000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromSaleOfShortTermInvestments",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 127860000.0,
+     "newest": 128610000.0
+    }
+   ],
+   "bytes_three": 25819,
+   "bytes_by_statement": {
+    "IncomeStatement": 5470,
+    "BalanceSheet": 7041,
+    "CashFlowStatement": 13251
+   },
+   "seconds_total": 5.09,
+   "covered": true
+  },
+  "KEX": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 18,
+    "BalanceSheet": 39,
+    "CashFlowStatement": 37
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [],
+   "lines": 98,
+   "technical_labels": 2,
+   "negated_lines": 19,
+   "restated": [
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0000950170-24-016786",
+       9115000.0
+      ],
+      [
+       "0000950170-23-003306",
+       9115000.0
+      ],
+      [
+       "0000950170-22-001486",
+       -9115000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired",
+     "period": "duration_2020-01-01_2020-12-31",
+     "values": [
+      [
+       "0000950170-23-003306",
+       354972000.0
+      ],
+      [
+       "0000950170-22-001486",
+       -354972000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsToAcquireBusinessesNetOfCashAcquired",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": -9115000.0,
+     "newest": 9115000.0
+    }
+   ],
+   "bytes_three": 32083,
+   "bytes_by_statement": {
+    "IncomeStatement": 6385,
+    "BalanceSheet": 12352,
+    "CashFlowStatement": 13289
+   },
+   "seconds_total": 5.857,
+   "covered": true
+  },
+  "ARDX": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 19,
+    "BalanceSheet": 29,
+    "CashFlowStatement": 34
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "IncomeStatement",
+     "label": "Non-cash interest expense related to the sale of future royalties",
+     "concepts": [
+      "ardx_NonCashInterestExpenseRelatedToSaleOfRoyalties",
+      "us-gaap_AmortizationOfAdvanceRoyalty"
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "label": "Selling, general and administrative",
+     "concepts": [
+      "us-gaap_SellingGeneralAndAdministrativeExpense",
+      "us-gaap_GeneralAndAdministrativeExpense"
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "label": "Interest expense",
+     "concepts": [
+      "us-gaap_InterestExpense",
+      "us-gaap_InterestExpenseNonoperating"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Other, net",
+     "concepts": [
+      "us-gaap_OtherOperatingActivitiesCashFlowStatement",
+      "us-gaap_OtherNoncashIncomeExpense"
+     ]
+    }
+   ],
+   "lines": 103,
+   "technical_labels": 0,
+   "negated_lines": 19,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001437402-26-000013",
+       361565000.0
+      ],
+      [
+       "0001628280-25-006653",
+       311009000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0001437402-26-000013",
+       187732000.0
+      ],
+      [
+       "0001628280-25-006653",
+       169937000.0
+      ],
+      [
+       "0001628280-24-006393",
+       169937000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-006653",
+       111800000.0
+      ],
+      [
+       "0001628280-24-006393",
+       111800000.0
+      ],
+      [
+       "0001628280-23-006041",
+       115917000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-006393",
+       163443000.0
+      ],
+      [
+       "0001628280-23-006041",
+       164443000.0
+      ],
+      [
+       "0001628280-22-004226",
+       164443000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_PrepaidExpenseAndOtherAssetsCurrent",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-23-006041",
+       7052000.0
+      ],
+      [
+       "0001628280-22-004226",
+       16458000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-006393",
+       -502000.0
+      ],
+      [
+       "0001628280-23-006041",
+       -502000.0
+      ],
+      [
+       "0001628280-22-004226",
+       8904000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_RepaymentsOfSecuredDebt",
+     "period": "duration_2020-01-01_2020-12-31",
+     "values": [
+      [
+       "0001628280-23-006041",
+       125000.0
+      ],
+      [
+       "0001628280-22-004226",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 311009000.0,
+     "newest": 361565000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 169937000.0,
+     "newest": 187732000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 115917000.0,
+     "newest": 111800000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_CostsAndExpenses",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 164443000.0,
+     "newest": 163443000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_PrepaidExpenseAndOtherAssetsCurrent",
+     "period": "instant_2021-12-31",
+     "stitched": 16458000.0,
+     "newest": 7052000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 8904000.0,
+     "newest": -502000.0
+    }
+   ],
+   "bytes_three": 31135,
+   "bytes_by_statement": {
+    "IncomeStatement": 7010,
+    "BalanceSheet": 9188,
+    "CashFlowStatement": 14880
+   },
+   "seconds_total": 4.99,
+   "covered": true
+  },
+  "CRWD": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 20,
+    "BalanceSheet": 34,
+    "CashFlowStatement": 55
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "IncomeStatement",
+     "label": "Interest expense",
+     "concepts": [
+      "us-gaap_InterestExpense",
+      "us-gaap_InterestExpenseNonoperating"
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "label": "Interest income",
+     "concepts": [
+      "us-gaap_InvestmentIncomeInterest",
+      "us-gaap_InterestIncomeOperating"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Cash and cash equivalents",
+     "concepts": [
+      "us-gaap_CashAndCashEquivalentsAtCarryingValue",
+      "us-gaap_CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Operating lease liabilities",
+     "concepts": [
+      "us-gaap_IncreaseDecreaseInOperatingLeaseLiability",
+      "crwd_IncreaseDecreaseInOperatingLeaseLiabilities"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Purchases of strategic investments",
+     "concepts": [
+      "us-gaap_PaymentsToAcquireLongtermInvestments",
+      "us-gaap_PaymentsToAcquireEquityMethodInvestments"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Purchases of strategic investments",
+     "concepts": [
+      "us-gaap_PaymentsToAcquireLongtermInvestments",
+      "us-gaap_PaymentsToAcquireEquitySecuritiesFvNi"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Purchases of strategic investments",
+     "concepts": [
+      "us-gaap_PaymentsToAcquireEquityMethodInvestments",
+      "us-gaap_PaymentsToAcquireEquitySecuritiesFvNi"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Operating lease liabilities arising from obtaining operating right of-use assets",
+     "concepts": [
+      "crwd_OperatingLeaseLiabilitiesArisingFromObtainingOperatingRightOfUseAssets",
+      "us-gaap_RightOfUseAssetObtainedInExchangeForOperatingLeaseLiability"
+     ]
+    }
+   ],
+   "lines": 133,
+   "technical_labels": 1,
+   "negated_lines": 28,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_ResearchAndDevelopmentExpense",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       780319000.0
+      ],
+      [
+       "0001535527-25-000009",
+       768497000.0
+      ],
+      [
+       "0001535527-24-000007",
+       768497000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_GeneralAndAdministrativeExpense",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       395173000.0
+      ],
+      [
+       "0001535527-25-000009",
+       392764000.0
+      ],
+      [
+       "0001535527-24-000007",
+       392764000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OperatingExpenses",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       2315767000.0
+      ],
+      [
+       "0001535527-25-000009",
+       2301827000.0
+      ],
+      [
+       "0001535527-24-000007",
+       2301827000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OperatingIncomeLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -116400000.0
+      ],
+      [
+       "0001535527-25-000009",
+       -120430000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OperatingIncomeLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -19141000.0
+      ],
+      [
+       "0001535527-25-000009",
+       -1995000.0
+      ],
+      [
+       "0001535527-24-000007",
+       -1995000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       58564000.0
+      ],
+      [
+       "0001535527-25-000009",
+       54534000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       105671000.0
+      ],
+      [
+       "0001535527-25-000009",
+       122817000.0
+      ],
+      [
+       "0001535527-24-000007",
+       122817000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -12566000.0
+      ],
+      [
+       "0001535527-25-000009",
+       -16596000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       73439000.0
+      ],
+      [
+       "0001535527-25-000009",
+       90585000.0
+      ],
+      [
+       "0001535527-24-000007",
+       90585000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -15241000.0
+      ],
+      [
+       "0001535527-25-000009",
+       -19271000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       72181000.0
+      ],
+      [
+       "0001535527-25-000009",
+       89327000.0
+      ],
+      [
+       "0001535527-24-000007",
+       89327000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareBasic",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -0.06
+      ],
+      [
+       "0001535527-25-000009",
+       -0.08
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareBasic",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       0.3
+      ],
+      [
+       "0001535527-25-000009",
+       0.37
+      ],
+      [
+       "0001535527-24-000007",
+       0.37
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareDiluted",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -0.06
+      ],
+      [
+       "0001535527-25-000009",
+       -0.08
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareDiluted",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       0.3
+      ],
+      [
+       "0001535527-25-000009",
+       0.37
+      ],
+      [
+       "0001535527-24-000007",
+       0.37
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OtherNonoperatingIncomeExpense",
+     "period": "duration_2021-02-01_2022-01-31",
+     "values": [
+      [
+       "0001535527-24-000007",
+       3968000.0
+      ],
+      [
+       "0001535527-23-000008",
+       3968000.0
+      ],
+      [
+       "0001535527-22-000006",
+       7756000.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OtherNonoperatingIncomeExpense",
+     "period": "duration_2020-02-01_2021-01-31",
+     "values": [
+      [
+       "0001535527-23-000008",
+       1251000.0
+      ],
+      [
+       "0001535527-22-000006",
+       6219000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AdditionalPaidInCapital",
+     "period": "instant_2023-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       29300000.0
+      ],
+      [
+       "0001535527-24-000007",
+       2612705000.0
+      ],
+      [
+       "0001535527-23-000008",
+       2612705000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AdditionalPaidInCapital",
+     "period": "instant_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       4409503000.0
+      ],
+      [
+       "0001535527-25-000009",
+       4367070000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "period": "instant_2023-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -29300000.0
+      ],
+      [
+       "0001535527-24-000007",
+       -1148163000.0
+      ],
+      [
+       "0001535527-23-000008",
+       -1148163000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "period": "instant_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -1120540000.0
+      ],
+      [
+       "0001535527-25-000009",
+       -1078107000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       -12566000.0
+      ],
+      [
+       "0001535527-25-000009",
+       -16596000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       73439000.0
+      ],
+      [
+       "0001535527-25-000009",
+       90585000.0
+      ],
+      [
+       "0001535527-24-000007",
+       90585000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ShareBasedCompensation",
+     "period": "duration_2023-02-01_2024-01-31",
+     "values": [
+      [
+       "0001535527-26-000010",
+       648665000.0
+      ],
+      [
+       "0001535527-25-000009",
+       631519000.0
+      ],
+      [
+       "0001535527-24-000007",
+       631519000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_InterestPaidNet",
+     "period": "duration_2021-02-01_2022-01-31",
+     "values": [
+      [
+       "0001535527-24-000007",
+       13088000.0
+      ],
+      [
+       "0001535527-23-000008",
+       13088000.0
+      ],
+      [
+       "0001535527-22-000006",
+       275000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_ResearchAndDevelopmentExpense",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 768497000.0,
+     "newest": 780319000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_GeneralAndAdministrativeExpense",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 392764000.0,
+     "newest": 395173000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OperatingExpenses",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 2301827000.0,
+     "newest": 2315767000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OperatingIncomeLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": -120430000.0,
+     "newest": -116400000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OperatingIncomeLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": -1995000.0,
+     "newest": -19141000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": 54534000.0,
+     "newest": 58564000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 122817000.0,
+     "newest": 105671000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": -16596000.0,
+     "newest": -12566000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 90585000.0,
+     "newest": 73439000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": -19271000.0,
+     "newest": -15241000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_NetIncomeLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 89327000.0,
+     "newest": 72181000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareBasic",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": -0.08,
+     "newest": -0.06
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareBasic",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 0.37,
+     "newest": 0.3
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareDiluted",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": -0.08,
+     "newest": -0.06
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_EarningsPerShareDiluted",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 0.37,
+     "newest": 0.3
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "us-gaap_OtherNonoperatingIncomeExpense",
+     "period": "duration_2021-02-01_2022-01-31",
+     "stitched": 7756000.0,
+     "newest": 3968000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AdditionalPaidInCapital",
+     "period": "instant_2023-01-31",
+     "stitched": 2612705000.0,
+     "newest": 29300000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AdditionalPaidInCapital",
+     "period": "instant_2025-01-31",
+     "stitched": 4367070000.0,
+     "newest": 4409503000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "period": "instant_2023-01-31",
+     "stitched": -1148163000.0,
+     "newest": -29300000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_RetainedEarningsAccumulatedDeficit",
+     "period": "instant_2025-01-31",
+     "stitched": -1078107000.0,
+     "newest": -1120540000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2024-02-01_2025-01-31",
+     "stitched": -16596000.0,
+     "newest": -12566000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProfitLoss",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 90585000.0,
+     "newest": 73439000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ShareBasedCompensation",
+     "period": "duration_2023-02-01_2024-01-31",
+     "stitched": 631519000.0,
+     "newest": 648665000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_InterestPaidNet",
+     "period": "duration_2021-02-01_2022-01-31",
+     "stitched": 275000.0,
+     "newest": 13088000.0
+    }
+   ],
+   "bytes_three": 41213,
+   "bytes_by_statement": {
+    "IncomeStatement": 7465,
+    "BalanceSheet": 11174,
+    "CashFlowStatement": 22517
+   },
+   "seconds_total": 8.888,
+   "covered": true
+  },
+  "RIO": {
+   "form": "20-F",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 21,
+    "BalanceSheet": 44,
+    "CashFlowStatement": 29
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "IncomeStatement",
+     "label": "Net operating costs (excluding items disclosed separately)",
+     "concepts": [
+      "rio_NetOperatingExpenses",
+      "rio_NetOperatingExpensesExcludingItemsDisclosedSeparately"
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "label": "Amortisation of discount on provisions",
+     "concepts": [
+      "rio_ExpenseDueToUnwindingOfDiscountOnProvisionsAndReceivables",
+      "rio_ExpenseDueToUndwindingOfDiscountOnProvisionsAndReceivables"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Property, plant and equipment",
+     "concepts": [
+      "rio_PropertyPlantandEquipmentAndRightOfUseAssetsLease",
+      "ifrs-full_PropertyPlantAndEquipmentIncludingRightofuseAssets"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Provisions for post-retirement benefits and other employment costs",
+     "concepts": [
+      "rio_NonCurrentProvisionsForEmployeeBenefitsAndOtherEmploymentCosts",
+      "rio_NonCurrentProvisionsForEmployeeBenfitsAndOtherEmploymentCosts"
+     ]
+    }
+   ],
+   "lines": 109,
+   "technical_labels": 2,
+   "negated_lines": 46,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_ExpenseArisingFromExplorationForAndEvaluationOfMineralResources",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       719000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       719000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       726000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-26-009531",
+       11554000000.0
+      ],
+      [
+       "0001628280-25-006642",
+       19309000000.0
+      ],
+      [
+       "0001628280-24-006512",
+       7755000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       7805000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2023-12-31",
+     "values": [
+      [
+       "0001628280-26-009531",
+       19870000000.0
+      ],
+      [
+       "0001628280-25-006642",
+       8328000000.0
+      ],
+      [
+       "0001628280-24-006512",
+       8328000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Equity",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-26-009531",
+       52741000000.0
+      ],
+      [
+       "0001628280-25-006642",
+       52741000000.0
+      ],
+      [
+       "0001628280-24-006512",
+       52741000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       52274000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-25-006642",
+       11582000000.0
+      ],
+      [
+       "0001628280-24-006512",
+       21558000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       9998000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       9998000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Equity",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-25-006642",
+       57096000000.0
+      ],
+      [
+       "0001628280-24-006512",
+       57113000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       56590000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       56590000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxAssets",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       2796000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       2766000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxLiabilities",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       3164000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       3601000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_NoncurrentLiabilities",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       32430000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       32867000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Liabilities",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       44033000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       44470000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_NetAssetsLiabilities",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       52741000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       52274000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       11628000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       23588000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       11960000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_RetainedEarnings",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       35020000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       34511000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       50634000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       50175000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       52445000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       51432000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       51432000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       47570000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       47054000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Equity",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0001628280-24-006512",
+       52426000000.0
+      ],
+      [
+       "0001628280-23-004989",
+       51903000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       51903000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherCurrentFinancialLiabilities",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-23-004989",
+       245000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       1381000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherNoncurrentFinancialLiabilities",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-23-004989",
+       393000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       12788000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2019-12-31",
+     "values": [
+      [
+       "0001628280-23-004989",
+       11643000000.0
+      ],
+      [
+       "0001628280-22-003937",
+       20820000000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_ExpenseArisingFromExplorationForAndEvaluationOfMineralResources",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 726000000.0,
+     "newest": 719000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2022-12-31",
+     "stitched": 7805000000.0,
+     "newest": 11554000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2023-12-31",
+     "stitched": 8328000000.0,
+     "newest": 19870000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Equity",
+     "period": "instant_2022-12-31",
+     "stitched": 52274000000.0,
+     "newest": 52741000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherReserves",
+     "period": "instant_2021-12-31",
+     "stitched": 9998000000.0,
+     "newest": 11582000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Equity",
+     "period": "instant_2021-12-31",
+     "stitched": 56590000000.0,
+     "newest": 57096000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxAssets",
+     "period": "instant_2022-12-31",
+     "stitched": 2766000000.0,
+     "newest": 2796000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxLiabilities",
+     "period": "instant_2022-12-31",
+     "stitched": 3601000000.0,
+     "newest": 3164000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_NoncurrentLiabilities",
+     "period": "instant_2022-12-31",
+     "stitched": 32867000000.0,
+     "newest": 32430000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Liabilities",
+     "period": "instant_2022-12-31",
+     "stitched": 44470000000.0,
+     "newest": 44033000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_NetAssetsLiabilities",
+     "period": "instant_2022-12-31",
+     "stitched": 52274000000.0,
+     "newest": 52741000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_RetainedEarnings",
+     "period": "instant_2022-12-31",
+     "stitched": 34511000000.0,
+     "newest": 35020000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+     "period": "instant_2022-12-31",
+     "stitched": 50175000000.0,
+     "newest": 50634000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_EquityAttributableToOwnersOfParent",
+     "period": "instant_2021-12-31",
+     "stitched": 51432000000.0,
+     "newest": 52445000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherCurrentFinancialLiabilities",
+     "period": "instant_2021-12-31",
+     "stitched": 1381000000.0,
+     "newest": 245000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherNoncurrentFinancialLiabilities",
+     "period": "instant_2021-12-31",
+     "stitched": 12788000000.0,
+     "newest": 393000000.0
+    }
+   ],
+   "bytes_three": 34042,
+   "bytes_by_statement": {
+    "IncomeStatement": 9593,
+    "BalanceSheet": 13347,
+    "CashFlowStatement": 11045
+   },
+   "seconds_total": 134.866,
+   "covered": true
+  },
+  "NVO": {
+   "form": "20-F",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 15,
+    "BalanceSheet": 38,
+    "CashFlowStatement": 27
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "BalanceSheet",
+     "label": "Marketable securities",
+     "concepts": [
+      "ifrs-full_CurrentFinancialAssetsAtFairValueThroughProfitOrLoss",
+      "ifrs-full_FinancialAssetsAvailableforsale"
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "label": "Property, plant and equipment",
+     "concepts": [
+      "ifrs-full_PropertyPlantAndEquipment",
+      "ifrs-full_PropertyPlantAndEquipmentIncludingRightofuseAssets"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Purchase of marketable securities",
+     "concepts": [
+      "ifrs-full_PurchaseOfFinancialAssetsMeasuredAtFairValueThroughProfitOrLossClassifiedAsInvestingActivities",
+      "ifrs-full_PurchaseOfAvailableforsaleFinancialAssets"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Sale of marketable securities",
+     "concepts": [
+      "nvo_ProceedsFromDisposalOfMarketableSecuritiesClassifiedAsInvestingActivities",
+      "ifrs-full_ProceedsFromDisposalOrMaturityOfAvailableforsaleFinancialAssets"
+     ]
+    }
+   ],
+   "lines": 87,
+   "technical_labels": 2,
+   "negated_lines": 20,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_BasicEarningsLossPerShare",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-003920",
+       12.26
+      ],
+      [
+       "0001628280-24-002635",
+       12.26
+      ],
+      [
+       "0001628280-23-001868",
+       24.51
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_DilutedEarningsLossPerShare",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-003920",
+       12.22
+      ],
+      [
+       "0001628280-24-002635",
+       12.22
+      ],
+      [
+       "0001628280-23-001868",
+       24.44
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_BasicEarningsLossPerShare",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-002635",
+       10.4
+      ],
+      [
+       "0001628280-23-001868",
+       20.79
+      ],
+      [
+       "0001628280-22-001639",
+       20.79
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_DilutedEarningsLossPerShare",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-002635",
+       10.37
+      ],
+      [
+       "0001628280-23-001868",
+       20.74
+      ],
+      [
+       "0001628280-22-001639",
+       20.74
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "period": "instant_2023-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       55942000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       60406000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       60406000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       90804000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       111090000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2023-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       2514000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       31811000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       31811000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_CurrentPrepaymentsAndOtherCurrentAssets",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       13503000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       12612000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_CurrentAssets",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       161788000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       160897000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxLiabilities",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       5515000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       5426000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_NoncurrentProvisions",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       6982000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       8755000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_TradeAndOtherCurrentPayablesToTradeSuppliers",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       17140000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       28846000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherCurrentLiabilities",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       35372000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       37993000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_CurrentProvisions",
+     "period": "instant_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       289000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       120329000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-003920",
+       50939000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       50939000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       51416000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-003920",
+       1715000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       24388000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       24388000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxAssets",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001628280-24-002635",
+       13904000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       13427000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-002635",
+       2256000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       19621000000.0
+      ],
+      [
+       "0001628280-22-001639",
+       19621000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0001628280-23-001868",
+       2153000000.0
+      ],
+      [
+       "0001628280-22-001639",
+       18536000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       445000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       15029000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       424000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       33517000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       32382000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       -2589000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       11995000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0000353278-26-000012",
+       -19713000000.0
+      ],
+      [
+       "0001628280-25-003920",
+       13380000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       12245000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-003920",
+       22509000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       22310000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       22310000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001628280-25-003920",
+       5535000000.0
+      ],
+      [
+       "0001628280-24-002635",
+       5336000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       5336000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-002635",
+       13416000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       13009000000.0
+      ],
+      [
+       "0001628280-22-001639",
+       13009000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2021-01-01_2021-12-31",
+     "values": [
+      [
+       "0001628280-24-002635",
+       9063000000.0
+      ],
+      [
+       "0001628280-23-001868",
+       8656000000.0
+      ],
+      [
+       "0001628280-22-001639",
+       8656000000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_BasicEarningsLossPerShare",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 24.51,
+     "newest": 12.26
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_DilutedEarningsLossPerShare",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 24.44,
+     "newest": 12.22
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_BasicEarningsLossPerShare",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 20.79,
+     "newest": 10.4
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_DilutedEarningsLossPerShare",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 20.74,
+     "newest": 10.37
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "period": "instant_2023-12-31",
+     "stitched": 60406000000.0,
+     "newest": 55942000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "period": "instant_2024-12-31",
+     "stitched": 111090000000.0,
+     "newest": 90804000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2023-12-31",
+     "stitched": 31811000000.0,
+     "newest": 2514000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_CurrentPrepaymentsAndOtherCurrentAssets",
+     "period": "instant_2024-12-31",
+     "stitched": 12612000000.0,
+     "newest": 13503000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_CurrentAssets",
+     "period": "instant_2024-12-31",
+     "stitched": 160897000000.0,
+     "newest": 161788000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxLiabilities",
+     "period": "instant_2024-12-31",
+     "stitched": 5426000000.0,
+     "newest": 5515000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_NoncurrentProvisions",
+     "period": "instant_2024-12-31",
+     "stitched": 8755000000.0,
+     "newest": 6982000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_TradeAndOtherCurrentPayablesToTradeSuppliers",
+     "period": "instant_2024-12-31",
+     "stitched": 28846000000.0,
+     "newest": 17140000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_OtherCurrentLiabilities",
+     "period": "instant_2024-12-31",
+     "stitched": 37993000000.0,
+     "newest": 35372000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_CurrentProvisions",
+     "period": "instant_2024-12-31",
+     "stitched": 120329000000.0,
+     "newest": 289000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_IntangibleAssetsOtherThanGoodwill",
+     "period": "instant_2022-12-31",
+     "stitched": 51416000000.0,
+     "newest": 50939000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2022-12-31",
+     "stitched": 24388000000.0,
+     "newest": 1715000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_DeferredTaxAssets",
+     "period": "instant_2022-12-31",
+     "stitched": 13427000000.0,
+     "newest": 13904000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_Inventories",
+     "period": "instant_2021-12-31",
+     "stitched": 19621000000.0,
+     "newest": 2256000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 15029000000.0,
+     "newest": 445000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 32382000000.0,
+     "newest": 424000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 11995000000.0,
+     "newest": -2589000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 12245000000.0,
+     "newest": -19713000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 22310000000.0,
+     "newest": 22509000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 5336000000.0,
+     "newest": 5535000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_OtherAdjustmentsForNoncashItems",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 13009000000.0,
+     "newest": 13416000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_IncreaseDecreaseInWorkingCapital",
+     "period": "duration_2021-01-01_2021-12-31",
+     "stitched": 8656000000.0,
+     "newest": 9063000000.0
+    }
+   ],
+   "bytes_three": 26659,
+   "bytes_by_statement": {
+    "IncomeStatement": 5143,
+    "BalanceSheet": 10862,
+    "CashFlowStatement": 10597
+   },
+   "seconds_total": 107.099,
+   "covered": true
+  },
+  "VOXR": {
+   "form": "40-F",
+   "filings_read": 4,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 20,
+    "BalanceSheet": 21,
+    "CashFlowStatement": 32
+   },
+   "years": {
+    "IncomeStatement": 4,
+    "BalanceSheet": 4,
+    "CashFlowStatement": 4
+   },
+   "cut_lines": [
+    {
+     "statement": "BalanceSheet",
+     "label": "Other liabilities",
+     "concepts": [
+      "ifrs-full_OtherNoncurrentLiabilities",
+      "voxr_OtherNonCurrentLiabilities"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Restricted cash",
+     "concepts": [
+      "voxr_ProceedFromRestrictedCash",
+      "voxr_RestrictedCash"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Proceeds from Stock Issuance",
+     "concepts": [
+      "ifrs-full_ProceedsFromIssueOfOrdinaryShares",
+      "ifrs-full_ProceedsFromIssuingShares"
+     ]
+    }
+   ],
+   "lines": 96,
+   "technical_labels": 0,
+   "negated_lines": 16,
+   "restated": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       2140000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -2139900.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "voxr_ProjectEvaluationExpenses",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       163000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -163194.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_OperatingExpense",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       6821000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -6820676.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       2625000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -2625113.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0001654954-25-003357",
+       -2514058.0
+      ],
+      [
+       "0001654954-24-002828",
+       2514058.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -1054336.0
+      ],
+      [
+       "0001654954-23-002880",
+       1054336.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_OperatingExpense",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -6214749.0
+      ],
+      [
+       "0001654954-23-002880",
+       6214749.0
+      ]
+     ]
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -1467901.0
+      ],
+      [
+       "0001654954-23-002880",
+       1467901.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_RetainedEarnings",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -24909171.0
+      ],
+      [
+       "0001654954-23-002880",
+       24909171.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_WriteOffOfDeferredRoyaltyAcquisitions",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       19000.0
+      ],
+      [
+       "0001654954-25-003357",
+       19433.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AdjustmentsForDecreaseIncreaseInPrepaidExpenses",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       -25000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -24692.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AcquisitionsThroughBusinessCombinationsOtherProvisions",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       3693000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -3673928.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_PaymentsForShareIssueCosts",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       24000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -24003.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_TransactionCostsRelatedToCreditFacility",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       503000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -502884.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_PaymentsOfInterestOnCreditFacility",
+     "period": "duration_2024-01-01_2024-12-31",
+     "values": [
+      [
+       "0001654954-26-002978",
+       68000.0
+      ],
+      [
+       "0001654954-25-003357",
+       -67733.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_ForeignExchangeLoss",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -98185.0
+      ],
+      [
+       "0001654954-23-002880",
+       98185.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AdjustmentsForSharebasedPayments",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       1054336.0
+      ],
+      [
+       "0001654954-23-002880",
+       -1054336.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AdjustmentsForDecreaseIncreaseInPrepaidExpenses",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -218371.0
+      ],
+      [
+       "0001654954-23-002880",
+       218371.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_DividendsPaid",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       -445940.0
+      ],
+      [
+       "0001654954-23-002880",
+       445940.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_ShareRedemptionNormalCourseIssuerBid",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       454214.0
+      ],
+      [
+       "0001654954-23-002880",
+       -454214.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_EffectOfExchangeRateChangesOnCashAndCashEquivalents",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0001654954-24-002828",
+       98185.0
+      ],
+      [
+       "0001654954-23-002880",
+       -98185.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -2139900.0,
+     "newest": 2140000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "voxr_ProjectEvaluationExpenses",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -163194.0,
+     "newest": 163000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_OperatingExpense",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -6820676.0,
+     "newest": 6821000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -2625113.0,
+     "newest": 2625000.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": 2514058.0,
+     "newest": -2514058.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_KeyManagementPersonnelCompensationSharebasedPayment",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 1054336.0,
+     "newest": -1054336.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_OperatingExpense",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 6214749.0,
+     "newest": -6214749.0
+    },
+    {
+     "statement": "IncomeStatement",
+     "concept": "ifrs-full_IncomeTaxExpenseContinuingOperations",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 1467901.0,
+     "newest": -1467901.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "ifrs-full_RetainedEarnings",
+     "period": "instant_2022-12-31",
+     "stitched": 24909171.0,
+     "newest": -24909171.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_WriteOffOfDeferredRoyaltyAcquisitions",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": 19433.0,
+     "newest": 19000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AdjustmentsForDecreaseIncreaseInPrepaidExpenses",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -24692.0,
+     "newest": -25000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AcquisitionsThroughBusinessCombinationsOtherProvisions",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -3673928.0,
+     "newest": 3693000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_PaymentsForShareIssueCosts",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -24003.0,
+     "newest": 24000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_TransactionCostsRelatedToCreditFacility",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -502884.0,
+     "newest": 503000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_PaymentsOfInterestOnCreditFacility",
+     "period": "duration_2024-01-01_2024-12-31",
+     "stitched": -67733.0,
+     "newest": 68000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_ForeignExchangeLoss",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 98185.0,
+     "newest": -98185.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AdjustmentsForSharebasedPayments",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": -1054336.0,
+     "newest": 1054336.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_AdjustmentsForDecreaseIncreaseInPrepaidExpenses",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 218371.0,
+     "newest": -218371.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_DividendsPaid",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": 445940.0,
+     "newest": -445940.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "voxr_ShareRedemptionNormalCourseIssuerBid",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": -454214.0,
+     "newest": 454214.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "ifrs-full_EffectOfExchangeRateChangesOnCashAndCashEquivalents",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": -98185.0,
+     "newest": 98185.0
+    }
+   ],
+   "bytes_three": 24145,
+   "bytes_by_statement": {
+    "IncomeStatement": 7042,
+    "BalanceSheet": 6145,
+    "CashFlowStatement": 10901
+   },
+   "seconds_total": 4.822,
+   "covered": true
+  },
+  "AAPL": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 15,
+    "BalanceSheet": 28,
+    "CashFlowStatement": 28
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [],
+   "lines": 76,
+   "technical_labels": 1,
+   "negated_lines": 13,
+   "restated": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherAssetsNoncurrent",
+     "period": "instant_2025-09-27",
+     "values": [
+      [
+       "0000320193-26-000026",
+       72634000000.0
+      ],
+      [
+       "0000320193-25-000079",
+       83727000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2021-09-26_2022-09-24",
+     "values": [
+      [
+       "0000320193-24-000123",
+       -1006000000.0
+      ],
+      [
+       "0000320193-23-000106",
+       -1006000000.0
+      ],
+      [
+       "0000320193-22-000108",
+       -111000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_IncreaseDecreaseInOtherOperatingLiabilities",
+     "period": "duration_2021-09-26_2022-09-24",
+     "values": [
+      [
+       "0000320193-24-000123",
+       6110000000.0
+      ],
+      [
+       "0000320193-23-000106",
+       6110000000.0
+      ],
+      [
+       "0000320193-22-000108",
+       5632000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsForProceedsFromOtherInvestingActivities",
+     "period": "duration_2021-09-26_2022-09-24",
+     "values": [
+      [
+       "0000320193-24-000123",
+       2086000000.0
+      ],
+      [
+       "0000320193-23-000106",
+       2086000000.0
+      ],
+      [
+       "0000320193-22-000108",
+       1780000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2020-09-27_2021-09-25",
+     "values": [
+      [
+       "0000320193-23-000106",
+       4921000000.0
+      ],
+      [
+       "0000320193-22-000108",
+       147000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_IncreaseDecreaseInOtherOperatingLiabilities",
+     "period": "duration_2020-09-27_2021-09-25",
+     "values": [
+      [
+       "0000320193-23-000106",
+       7475000000.0
+      ],
+      [
+       "0000320193-22-000108",
+       5799000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsForProceedsFromOtherInvestingActivities",
+     "period": "duration_2020-09-27_2021-09-25",
+     "values": [
+      [
+       "0000320193-23-000106",
+       385000000.0
+      ],
+      [
+       "0000320193-22-000108",
+       352000000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherAssetsNoncurrent",
+     "period": "instant_2025-09-27",
+     "stitched": 83727000000.0,
+     "newest": 72634000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_OtherNoncashIncomeExpense",
+     "period": "duration_2021-09-26_2022-09-24",
+     "stitched": -111000000.0,
+     "newest": -1006000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_IncreaseDecreaseInOtherOperatingLiabilities",
+     "period": "duration_2021-09-26_2022-09-24",
+     "stitched": 5632000000.0,
+     "newest": 6110000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_PaymentsForProceedsFromOtherInvestingActivities",
+     "period": "duration_2021-09-26_2022-09-24",
+     "stitched": 1780000000.0,
+     "newest": 2086000000.0
+    }
+   ],
+   "bytes_three": 25988,
+   "bytes_by_statement": {
+    "IncomeStatement": 5438,
+    "BalanceSheet": 9135,
+    "CashFlowStatement": 11358
+   },
+   "seconds_total": 4.34,
+   "covered": true
+  },
+  "XOM": {
+   "form": "10-K",
+   "filings_read": 5,
+   "filings_failed": [],
+   "error": null,
+   "latest_rows": {
+    "IncomeStatement": 17,
+    "BalanceSheet": 28,
+    "CashFlowStatement": 35
+   },
+   "years": {
+    "IncomeStatement": 5,
+    "BalanceSheet": 5,
+    "CashFlowStatement": 5
+   },
+   "cut_lines": [
+    {
+     "statement": "CashFlowStatement",
+     "label": "All other items - net",
+     "concepts": [
+      "us-gaap_OtherOperatingActivitiesCashFlowStatement",
+      "us-gaap_IncreaseDecreaseInOtherOperatingCapitalNet"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Contingent consideration payments",
+     "concepts": [
+      "us-gaap_PaymentForContingentConsiderationLiabilityFinancingActivities",
+      "us-gaap_BusinessCombinationContingentConsiderationArrangementsChangeInAmountOfContingentConsiderationLiability1"
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "label": "Inflows from noncontrolling interests for major projects",
+     "concepts": [
+      "xom_ProceedsFromNoncontrollingInterestedForMajorProjects",
+      "xom_ProceedsFromNoncontrollingInterestsForMajorProjects"
+     ]
+    }
+   ],
+   "lines": 86,
+   "technical_labels": 1,
+   "negated_lines": 16,
+   "restated": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "period": "instant_2023-12-31",
+     "values": [
+      [
+       "0000034088-26-000045",
+       71794000000.0
+      ],
+      [
+       "0000034088-25-000010",
+       96609000000.0
+      ],
+      [
+       "0000034088-24-000018",
+       96609000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Assets",
+     "period": "instant_2023-12-31",
+     "values": [
+      [
+       "0000034088-26-000045",
+       262978000000.0
+      ],
+      [
+       "0000034088-25-000010",
+       376317000000.0
+      ],
+      [
+       "0000034088-24-000018",
+       376317000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "period": "instant_2023-12-31",
+     "values": [
+      [
+       "0000034088-26-000045",
+       40373000000.0
+      ],
+      [
+       "0000034088-25-000010",
+       65316000000.0
+      ],
+      [
+       "0000034088-24-000018",
+       65316000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0000034088-25-000010",
+       102451000000.0
+      ],
+      [
+       "0000034088-24-000018",
+       97631000000.0
+      ],
+      [
+       "0000034088-23-000020",
+       97631000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0000034088-24-000018",
+       60809000000.0
+      ],
+      [
+       "0000034088-23-000020",
+       59154000000.0
+      ],
+      [
+       "0000034088-22-000011",
+       59154000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "period": "instant_2021-12-31",
+     "values": [
+      [
+       "0000034088-24-000018",
+       37159000000.0
+      ],
+      [
+       "0000034088-23-000020",
+       56643000000.0
+      ],
+      [
+       "0000034088-22-000011",
+       56643000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "period": "instant_2022-12-31",
+     "values": [
+      [
+       "0000034088-24-000018",
+       24071000000.0
+      ],
+      [
+       "0000034088-23-000020",
+       21733000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_CashAndCashEquivalentsAtCarryingValue",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0000034088-23-000020",
+       45388000000.0
+      ],
+      [
+       "0000034088-22-000011",
+       4364000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "period": "instant_2020-12-31",
+     "values": [
+      [
+       "0000034088-23-000020",
+       24072000000.0
+      ],
+      [
+       "0000034088-22-000011",
+       56363000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsToMinorityShareholders",
+     "period": "duration_2023-01-01_2023-12-31",
+     "values": [
+      [
+       "0000034088-26-000045",
+       -894000000.0
+      ],
+      [
+       "0000034088-25-000010",
+       -894000000.0
+      ],
+      [
+       "0000034088-24-000018",
+       -770000000.0
+      ]
+     ]
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsToMinorityShareholders",
+     "period": "duration_2022-01-01_2022-12-31",
+     "values": [
+      [
+       "0000034088-25-000010",
+       -1493000000.0
+      ],
+      [
+       "0000034088-24-000018",
+       -1475000000.0
+      ],
+      [
+       "0000034088-23-000020",
+       -1475000000.0
+      ]
+     ]
+    }
+   ],
+   "stitch_not_newest": [
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "period": "instant_2023-12-31",
+     "stitched": 96609000000.0,
+     "newest": 71794000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_Assets",
+     "period": "instant_2023-12-31",
+     "stitched": 376317000000.0,
+     "newest": 262978000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "period": "instant_2023-12-31",
+     "stitched": 65316000000.0,
+     "newest": 40373000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "period": "instant_2022-12-31",
+     "stitched": 97631000000.0,
+     "newest": 102451000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_AssetsCurrent",
+     "period": "instant_2021-12-31",
+     "stitched": 59154000000.0,
+     "newest": 60809000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_LiabilitiesCurrent",
+     "period": "instant_2021-12-31",
+     "stitched": 56643000000.0,
+     "newest": 37159000000.0
+    },
+    {
+     "statement": "BalanceSheet",
+     "concept": "us-gaap_OtherLiabilitiesNoncurrent",
+     "period": "instant_2022-12-31",
+     "stitched": 21733000000.0,
+     "newest": 24071000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsToMinorityShareholders",
+     "period": "duration_2023-01-01_2023-12-31",
+     "stitched": -770000000.0,
+     "newest": -894000000.0
+    },
+    {
+     "statement": "CashFlowStatement",
+     "concept": "us-gaap_ProceedsFromPaymentsToMinorityShareholders",
+     "period": "duration_2022-01-01_2022-12-31",
+     "stitched": -1475000000.0,
+     "newest": -1493000000.0
+    }
+   ],
+   "bytes_three": 29323,
+   "bytes_by_statement": {
+    "IncomeStatement": 6674,
+    "BalanceSheet": 9324,
+    "CashFlowStatement": 13268
+   },
+   "seconds_total": 10.744,
+   "covered": true
+  }
+ },
+ "C1_covered": "12/13",
+ "C1_pass": true,
+ "C2_five_years": "11/13",
+ "C2_years_income": {
+  "EOG": 5,
+  "TMDX": 5,
+  "TTAM": 2,
+  "RS": 5,
+  "MPWR": 5,
+  "KEX": 5,
+  "ARDX": 5,
+  "CRWD": 5,
+  "RIO": 5,
+  "NVO": 5,
+  "VOXR": 4,
+  "AAPL": 5,
+  "XOM": 5
+ },
+ "C2_five_filings_default": true,
+ "C3_cut_titles": [
+  "ARDX",
+  "CRWD",
+  "EOG",
+  "MPWR",
+  "NVO",
+  "RIO",
+  "RS",
+  "TMDX",
+  "VOXR",
+  "XOM"
+ ],
+ "C3_front_notice": true,
+ "C4a_stitch_not_newest": {
+  "EOG": 1,
+  "RS": 6,
+  "MPWR": 18,
+  "KEX": 1,
+  "ARDX": 6,
+  "CRWD": 24,
+  "RIO": 16,
+  "NVO": 26,
+  "VOXR": 21,
+  "AAPL": 4,
+  "XOM": 9
+ },
+ "C4a_route_stitches_itself": true,
+ "C4b_restated_titles": [
+  "AAPL",
+  "ARDX",
+  "CRWD",
+  "EOG",
+  "KEX",
+  "MPWR",
+  "NVO",
+  "RIO",
+  "RS",
+  "TMDX",
+  "VOXR",
+  "XOM"
+ ],
+ "C4b_mark_restated": true,
+ "C5_worst": {
+  "symbol": "CRWD",
+  "bytes": 41213
+ },
+ "C5_one_call": true,
+ "C6_slowest": {
+  "symbol": "RIO",
+  "seconds": 134.866
+ },
+ "C6_median_seconds": 5.857,
+ "C6_on_demand": false,
+ "C7_readable": "1273/1292",
+ "C7_pass": true,
+ "C8_foreign": {
+  "RIO": {
+   "form": "20-F",
+   "covered": true,
+   "latest_rows": {
+    "IncomeStatement": 21,
+    "BalanceSheet": 44,
+    "CashFlowStatement": 29
+   },
+   "error": null
+  },
+  "NVO": {
+   "form": "20-F",
+   "covered": true,
+   "latest_rows": {
+    "IncomeStatement": 15,
+    "BalanceSheet": 38,
+    "CashFlowStatement": 27
+   },
+   "error": null
+  },
+  "VOXR": {
+   "form": "40-F",
+   "covered": true,
+   "latest_rows": {
+    "IncomeStatement": 20,
+    "BalanceSheet": 21,
+    "CashFlowStatement": 32
+   },
+   "error": null
+  }
+ },
+ "C9_negated": {
+  "EOG": 21,
+  "TMDX": 19,
+  "TTAM": 26,
+  "RS": 16,
+  "MPWR": 18,
+  "KEX": 19,
+  "ARDX": 19,
+  "CRWD": 28,
+  "RIO": 46,
+  "NVO": 20,
+  "VOXR": 16,
+  "AAPL": 13,
+  "XOM": 16
+ },
+ "C9_serve_sign": true
+}

@@ -1,0 +1,3961 @@
+{
+ "stops": [
+  {
+   "symbol": "AAPL",
+   "cik": "0000320193",
+   "concept": "interest_expense",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:InterestExpense",
+    "us-gaap:InterestAndDebtExpense",
+    "us-gaap:InterestExpense",
+    "us-gaap:InterestExpenseNonoperating"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2026,
+   "served": {
+    "2011": {
+     "value": 0.0,
+     "end": "2011-09-24"
+    },
+    "2012": {
+     "value": 0.0,
+     "end": "2012-09-29"
+    },
+    "2013": {
+     "value": 136000000.0,
+     "end": "2013-09-28"
+    },
+    "2014": {
+     "value": 384000000.0,
+     "end": "2014-09-27"
+    },
+    "2015": {
+     "value": 733000000.0,
+     "end": "2015-09-26"
+    },
+    "2016": {
+     "value": 1456000000.0,
+     "end": "2016-09-24"
+    },
+    "2017": {
+     "value": 2323000000.0,
+     "end": "2017-09-30"
+    },
+    "2018": {
+     "value": 3240000000.0,
+     "end": "2018-09-29"
+    },
+    "2019": {
+     "value": 3576000000.0,
+     "end": "2019-09-28"
+    },
+    "2020": {
+     "value": 2873000000.0,
+     "end": "2020-09-26"
+    },
+    "2021": {
+     "value": 2645000000.0,
+     "end": "2021-09-25"
+    },
+    "2022": {
+     "value": 2931000000.0,
+     "end": "2022-09-24"
+    },
+    "2023": {
+     "value": 3933000000.0,
+     "end": "2023-09-30"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000320193-24-000123",
+    "filed": "2024-11-01",
+    "report_date": "2024-09-28",
+    "instance": "aapl-20240928_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "report_date": "2026-09-26",
+    "instance": "aapl-20260926_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "aapl:RightofUseAssetsObtainedinExchangeforOperatingandFinanceLeaseLiabilities": {
+     "a": {
+      "2024": [
+       1000000000.0
+      ],
+      "2023": [
+       2100000000.0
+      ],
+      "2022": [
+       2800000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       2700000000.0
+      ],
+      "2025": [
+       2800000000.0
+      ],
+      "2024": [
+       1000000000.0
+      ]
+     }
+    },
+    "us-gaap:DeferredForeignIncomeTaxExpenseBenefit": {
+     "a": {
+      "2024": [
+       347000000.0
+      ],
+      "2023": [
+       669000000.0
+      ],
+      "2022": [
+       3076000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       163000000.0
+      ],
+      "2025": [
+       604000000.0
+      ],
+      "2024": [
+       347000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "cik": "0000320193",
+   "concept": "share_issuance_proceeds",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:ProceedsFromIssuingShares",
+    "us-gaap:ProceedsFromIssuanceOfCommonStock"
+   ],
+   "last_served_d14b0": 2021,
+   "last_served": 2021,
+   "entity_last": 2026,
+   "served": {
+    "2007": {
+     "value": 365000000.0,
+     "end": "2007-09-29"
+    },
+    "2008": {
+     "value": 483000000.0,
+     "end": "2008-09-27"
+    },
+    "2009": {
+     "value": 475000000.0,
+     "end": "2009-09-26"
+    },
+    "2010": {
+     "value": 912000000.0,
+     "end": "2010-09-25"
+    },
+    "2011": {
+     "value": 831000000.0,
+     "end": "2011-09-24"
+    },
+    "2012": {
+     "value": 665000000.0,
+     "end": "2012-09-29"
+    },
+    "2013": {
+     "value": 530000000.0,
+     "end": "2013-09-28"
+    },
+    "2014": {
+     "value": 730000000.0,
+     "end": "2014-09-27"
+    },
+    "2015": {
+     "value": 543000000.0,
+     "end": "2015-09-26"
+    },
+    "2016": {
+     "value": 495000000.0,
+     "end": "2016-09-24"
+    },
+    "2017": {
+     "value": 555000000.0,
+     "end": "2017-09-30"
+    },
+    "2018": {
+     "value": 669000000.0,
+     "end": "2018-09-29"
+    },
+    "2019": {
+     "value": 781000000.0,
+     "end": "2019-09-28"
+    },
+    "2020": {
+     "value": 880000000.0,
+     "end": "2020-09-26"
+    },
+    "2021": {
+     "value": 1105000000.0,
+     "end": "2021-09-25"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000320193-22-000108",
+    "filed": "2022-10-28",
+    "report_date": "2022-09-24",
+    "instance": "aapl-20220924_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "report_date": "2026-09-26",
+    "instance": "aapl-20260926_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:FederalIncomeTaxExpenseBenefitContinuingOperations": {
+     "a": {
+      "2022": [
+       5625000000.0
+      ],
+      "2021": [
+       1081000000.0
+      ],
+      "2020": [
+       2687000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       11901000000.0
+      ],
+      "2025": [
+       9683000000.0
+      ],
+      "2024": [
+       2491000000.0
+      ]
+     }
+    },
+    "us-gaap:IncomeTaxReconciliationStateAndLocalIncomeTaxes": {
+     "a": {
+      "2022": [
+       1518000000.0
+      ],
+      "2021": [
+       1151000000.0
+      ],
+      "2020": [
+       423000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:PaymentsForProceedsFromOtherInvestingActivities": {
+     "a": {
+      "2022": [
+       1780000000.0
+      ],
+      "2021": [
+       352000000.0
+      ],
+      "2020": [
+       909000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       2389000000.0
+      ],
+      "2025": [
+       1480000000.0
+      ],
+      "2024": [
+       1308000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "cik": "0000320193",
+   "concept": "goodwill",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:Goodwill",
+    "us-gaap:Goodwill"
+   ],
+   "last_served_d14b0": 2017,
+   "last_served": 2017,
+   "entity_last": 2026,
+   "served": {
+    "2008": {
+     "value": 207000000.0,
+     "end": "2008-09-27"
+    },
+    "2009": {
+     "value": 206000000.0,
+     "end": "2009-09-26"
+    },
+    "2010": {
+     "value": 741000000.0,
+     "end": "2010-09-25"
+    },
+    "2011": {
+     "value": 896000000.0,
+     "end": "2011-09-24"
+    },
+    "2012": {
+     "value": 1135000000.0,
+     "end": "2012-09-29"
+    },
+    "2013": {
+     "value": 1577000000.0,
+     "end": "2013-09-28"
+    },
+    "2014": {
+     "value": 4616000000.0,
+     "end": "2014-09-27"
+    },
+    "2015": {
+     "value": 5116000000.0,
+     "end": "2015-09-26"
+    },
+    "2016": {
+     "value": 5414000000.0,
+     "end": "2016-09-24"
+    },
+    "2017": {
+     "value": 5717000000.0,
+     "end": "2017-09-30"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000320193-18-000145",
+    "filed": "2018-11-05",
+    "report_date": "2018-09-29",
+    "instance": "aapl-20180929.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000320193-26-000026",
+    "filed": "2026-11-03",
+    "report_date": "2026-09-26",
+    "instance": "aapl-20260926_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "dei-all",
+    "dei-ent-all",
+    "dei-ent-std",
+    "dei-std",
+    "srt",
+    "srt-all",
+    "srt-roles",
+    "srt-std",
+    "srt-types",
+    "us-gaap",
+    "us-gaap-all",
+    "us-gaap-ent-std",
+    "us-gaap-entryPoint-all",
+    "us-gaap-std"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "ARDX",
+   "cik": "0001437402",
+   "concept": "gross_profit",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:GrossProfit",
+    "us-gaap:GrossProfit"
+   ],
+   "last_served_d14b0": 2019,
+   "last_served": 2019,
+   "entity_last": 2025,
+   "served": {
+    "2015": {
+     "value": 24026000.0,
+     "end": "2015-12-31"
+    },
+    "2017": {
+     "value": 33600000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 2141000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 4681000.0,
+     "end": "2019-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001558370-21-002500",
+    "filed": "2021-03-08",
+    "report_date": "2020-12-31",
+    "instance": "ardx-20201231x10k_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001437402-26-000013",
+    "filed": "2026-02-19",
+    "report_date": "2025-12-31",
+    "instance": "ardx-20251231_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:IncreaseDecreaseInDeferredRevenue": {
+     "a": {
+      "2020": [
+       -364000.0
+      ],
+      "2019": [
+       4541000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       -3013000.0
+      ],
+      "2024": [
+       2092000.0
+      ],
+      "2023": [
+       2590000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "ARDX",
+   "cik": "0001437402",
+   "concept": "share_repurchases",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:PaymentsToAcquireOrRedeemEntitysShares",
+    "ifrs-full:PurchaseOfTreasuryShares",
+    "us-gaap:PaymentsForRepurchaseOfCommonStock",
+    "us-gaap:PaymentsForRepurchaseOfEquity"
+   ],
+   "last_served_d14b0": 2014,
+   "last_served": 2014,
+   "entity_last": 2025,
+   "served": {
+    "2012": {
+     "value": 20000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 2000.0,
+     "end": "2013-12-31"
+    },
+    "2014": {
+     "value": 2000.0,
+     "end": "2014-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001193125-16-493375",
+    "filed": "2016-03-04",
+    "report_date": "2015-12-31",
+    "instance": "ardx-20151231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001437402-26-000013",
+    "filed": "2026-02-19",
+    "report_date": "2025-12-31",
+    "instance": "ardx-20251231_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "BHP",
+   "cik": "0000811809",
+   "concept": "interest_expense",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:InterestExpense",
+    "us-gaap:InterestAndDebtExpense",
+    "us-gaap:InterestExpense",
+    "us-gaap:InterestExpenseNonoperating"
+   ],
+   "last_served_d14b0": 2018,
+   "last_served": 2018,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 969000000.0,
+     "end": "2016-06-30"
+    },
+    "2017": {
+     "value": 1130000000.0,
+     "end": "2017-06-30"
+    },
+    "2018": {
+     "value": 1168000000.0,
+     "end": "2018-06-30"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001193125-19-245975",
+    "filed": "2019-09-17",
+    "report_date": "2019-06-30",
+    "instance": "bhp-20190630.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001193125-26-354647",
+    "filed": "2026-08-18",
+    "report_date": "2026-06-30",
+    "instance": "bhp-20260630_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt",
+    "srt-types"
+   ],
+   "near_tags": {
+    "ifrs-full:ComprehensiveIncomeAttributableToNoncontrollingInterests": {
+     "a": {
+      "2017": [
+       332000000.0
+      ],
+      "2018": [
+       1118000000.0
+      ],
+      "2019": [
+       878000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       3190000000.0
+      ],
+      "2025": [
+       2119000000.0
+      ],
+      "2024": [
+       1708000000.0
+      ]
+     }
+    },
+    "ifrs-full:InterestExpenseOnBankLoansAndOverdrafts": {
+     "a": {
+      "2017": [
+       1130000000.0
+      ],
+      "2018": [
+       1168000000.0
+      ],
+      "2019": [
+       1296000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       1400000000.0
+      ],
+      "2025": [
+       1325000000.0
+      ],
+      "2024": [
+       1467000000.0
+      ]
+     }
+    },
+    "ifrs-full:InterestPaidClassifiedAsOperatingActivities": {
+     "a": {
+      "2017": [
+       1148000000.0
+      ],
+      "2018": [
+       1177000000.0
+      ],
+      "2019": [
+       1346000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       1586000000.0
+      ],
+      "2025": [
+       1478000000.0
+      ],
+      "2024": [
+       1680000000.0
+      ]
+     }
+    },
+    "ifrs-full:ProfitLossAttributableToNoncontrollingInterests": {
+     "a": {
+      "2017": [
+       332000000.0
+      ],
+      "2018": [
+       1118000000.0
+      ],
+      "2019": [
+       879000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       3193000000.0
+      ],
+      "2025": [
+       2124000000.0
+      ],
+      "2024": [
+       1704000000.0
+      ]
+     }
+    },
+    "srt:StandardizedMeasureOfDiscountedFutureNetCashFlowRelatingToProvedOilAndGasReservesAccretionOfDiscount": {
+     "a": {
+      "2017": [
+       1147000000.0
+      ],
+      "2018": [
+       1016000000.0
+      ],
+      "2019": [
+       1178000000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "BHP",
+   "cik": "0000811809",
+   "concept": "share_repurchases",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:PaymentsToAcquireOrRedeemEntitysShares",
+    "ifrs-full:PurchaseOfTreasuryShares",
+    "us-gaap:PaymentsForRepurchaseOfCommonStock",
+    "us-gaap:PaymentsForRepurchaseOfEquity"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 106000000.0,
+     "end": "2016-06-30"
+    },
+    "2017": {
+     "value": 108000000.0,
+     "end": "2017-06-30"
+    },
+    "2018": {
+     "value": 171000000.0,
+     "end": "2018-06-30"
+    },
+    "2019": {
+     "value": 5220000000.0,
+     "end": "2019-06-30"
+    },
+    "2020": {
+     "value": 143000000.0,
+     "end": "2020-06-30"
+    },
+    "2021": {
+     "value": 234000000.0,
+     "end": "2021-06-30"
+    },
+    "2022": {
+     "value": 149000000.0,
+     "end": "2022-06-30"
+    },
+    "2023": {
+     "value": 88000000.0,
+     "end": "2023-06-30"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001193125-24-210297",
+    "filed": "2024-08-30",
+    "report_date": "2024-06-30",
+    "instance": "d812514d20f_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001193125-26-354647",
+    "filed": "2026-08-18",
+    "report_date": "2026-06-30",
+    "instance": "bhp-20260630_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "bhp:IncreaseDecreaseThroughAccruedEmployeeEntitlementForUnexercisedAwards": {
+     "a": {
+      "2024": [
+       129000000.0
+      ],
+      "2023": [
+       130000000.0
+      ],
+      "2022": [
+       143000000.0
+      ]
+     },
+     "b": {
+      "2026": [
+       188000000.0
+      ],
+      "2025": [
+       130000000.0
+      ],
+      "2024": [
+       129000000.0
+      ]
+     }
+    },
+    "bhp:Purchaseofsharesbyesoptrustsclassifiedasfinancingactivities": {
+     "a": {
+      "2023": [
+       88000000.0
+      ],
+      "2022": [
+       149000000.0
+      ]
+     },
+     "b": {}
+    },
+    "ifrs-full:PurchaseOfTreasuryShares": {
+     "a": {
+      "2023": [
+       88000000.0
+      ],
+      "2022": [
+       149000000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "CRWD",
+   "cik": "0001535527",
+   "concept": "share_repurchases",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:PaymentsToAcquireOrRedeemEntitysShares",
+    "ifrs-full:PurchaseOfTreasuryShares",
+    "us-gaap:PaymentsForRepurchaseOfCommonStock",
+    "us-gaap:PaymentsForRepurchaseOfEquity"
+   ],
+   "last_served_d14b0": 2021,
+   "last_served": 2021,
+   "entity_last": 2026,
+   "served": {
+    "2018": {
+     "value": 0.0,
+     "end": "2018-01-31"
+    },
+    "2019": {
+     "value": 2330000.0,
+     "end": "2019-01-31"
+    },
+    "2020": {
+     "value": 0.0,
+     "end": "2020-01-31"
+    },
+    "2021": {
+     "value": 0.0,
+     "end": "2021-01-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001535527-22-000006",
+    "filed": "2022-03-16",
+    "report_date": "2022-01-31",
+    "instance": "crwd-20220131_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001535527-26-000010",
+    "filed": "2026-03-05",
+    "report_date": "2026-01-31",
+    "instance": "crwd-20260131_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "EOG",
+   "cik": "0000821189",
+   "concept": "shares_outstanding_end",
+   "kind": "shares",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:NumberOfSharesOutstanding",
+    "us-gaap:CommonStockSharesOutstanding"
+   ],
+   "last_served_d14b0": 2012,
+   "last_served": 2012,
+   "entity_last": 2025,
+   "served": {
+    "2007": {
+     "value": 246525000.0,
+     "end": "2007-12-31"
+    },
+    "2008": {
+     "value": 249632000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 252509000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 254077000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 269019000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 271632000.0,
+     "end": "2012-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000821189-14-000007",
+    "filed": "2014-02-24",
+    "report_date": "2013-12-31",
+    "instance": "eog-20131231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000821189-26-000054",
+    "filed": "2026-02-24",
+    "report_date": "2025-12-31",
+    "instance": "eog-20251231_htm.xml"
+   },
+   "slot": "instant|xbrli:shares",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:CommonStockSharesIssued": {
+     "a": {
+      "2012": [
+       271958495.0
+      ],
+      "2013": [
+       273189220.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "EQNR",
+   "cik": "0001140625",
+   "concept": "assets_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentAssets",
+    "us-gaap:AssetsCurrent"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 24859000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 25820000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 26056000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 24778000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 30824000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 61826000000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 77152000000.0,
+     "end": "2022-12-31"
+    },
+    "2023": {
+     "value": 60990000000.0,
+     "end": "2023-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001140625-25-000062",
+    "filed": "2025-03-20",
+    "report_date": "2024-12-31",
+    "instance": "eqnr-20241231_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001140625-26-000013",
+    "filed": "2026-03-19",
+    "report_date": "2025-12-31",
+    "instance": "eqnr-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners": {
+     "a": {
+      "2024": [
+       45967000000.0
+      ],
+      "2023": [
+       60990000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       38034000000.0
+      ],
+      "2024": [
+       45967000000.0
+      ],
+      "2023": [
+       60990000000.0
+      ]
+     }
+    },
+    "ifrs-full:FinancialAssets": {
+     "a": {
+      "2024": [
+       49580000000.0
+      ],
+      "2023": [
+       62467000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       44636000000.0
+      ],
+      "2024": [
+       49580000000.0
+      ]
+     }
+    },
+    "ifrs-full:NoncurrentAssets": {
+     "a": {
+      "2024": [
+       77946000000.0
+      ],
+      "2023": [
+       81525000000.0
+      ],
+      "2022": [
+       79851000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       92787000000.0
+      ],
+      "2024": [
+       77946000000.0
+      ],
+      "2023": [
+       81525000000.0
+      ]
+     }
+    },
+    "ifrs-full:NoncurrentLiabilities": {
+     "a": {
+      "2024": [
+       52715000000.0
+      ],
+      "2023": [
+       58890000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       60450000000.0
+      ],
+      "2024": [
+       52715000000.0
+      ],
+      "2023": [
+       58890000000.0
+      ]
+     }
+    },
+    "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets": {
+     "a": {
+      "2024": [
+       55560000000.0
+      ],
+      "2023": [
+       58822000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       61241000000.0
+      ],
+      "2024": [
+       55560000000.0
+      ],
+      "2023": [
+       58822000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "EQNR",
+   "cik": "0001140625",
+   "concept": "liabilities_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentLiabilities",
+    "us-gaap:LiabilitiesCurrent"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 16744000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 19017000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 16605000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 19557000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 19502000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 39005000000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 43539000000.0,
+     "end": "2022-12-31"
+    },
+    "2023": {
+     "value": 35719000000.0,
+     "end": "2023-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001140625-25-000062",
+    "filed": "2025-03-20",
+    "report_date": "2024-12-31",
+    "instance": "eqnr-20241231_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001140625-26-000013",
+    "filed": "2026-03-19",
+    "report_date": "2025-12-31",
+    "instance": "eqnr-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale": {
+     "a": {
+      "2024": [
+       35023000000.0
+      ],
+      "2023": [
+       35719000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       30601000000.0
+      ],
+      "2024": [
+       35023000000.0
+      ],
+      "2023": [
+       35719000000.0
+      ]
+     }
+    },
+    "ifrs-full:Equity": {
+     "a": {
+      "2024": [
+       42380000000.0
+      ],
+      "2023": [
+       48500000000.0
+      ],
+      "2021": [
+       39024000000.0
+      ],
+      "2022": [
+       53989000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       40497000000.0
+      ],
+      "2024": [
+       42380000000.0
+      ],
+      "2023": [
+       48500000000.0
+      ],
+      "2022": [
+       53989000000.0
+      ]
+     }
+    },
+    "ifrs-full:GrossFinancialLiabilitiesSubjectToOffsettingEnforceableMasterNettingArrangementsOrSimilarAgreements": {
+     "a": {
+      "2024": [
+       26910000000.0
+      ],
+      "2023": [
+       35413000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       21325000000.0
+      ],
+      "2024": [
+       26910000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "EQNR",
+   "cik": "0001140625",
+   "concept": "ppe_net",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:PropertyPlantAndEquipment",
+    "us-gaap:PropertyPlantAndEquipmentNet"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 59556000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 63637000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 65262000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 71751000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 68508000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 62075000000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 56498000000.0,
+     "end": "2022-12-31"
+    },
+    "2023": {
+     "value": 58822000000.0,
+     "end": "2023-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001140625-25-000062",
+    "filed": "2025-03-20",
+    "report_date": "2024-12-31",
+    "instance": "eqnr-20241231_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001140625-26-000013",
+    "filed": "2026-03-19",
+    "report_date": "2025-12-31",
+    "instance": "eqnr-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners": {
+     "a": {
+      "2024": [
+       45967000000.0
+      ],
+      "2023": [
+       60990000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       38034000000.0
+      ],
+      "2024": [
+       45967000000.0
+      ],
+      "2023": [
+       60990000000.0
+      ]
+     }
+    },
+    "ifrs-full:Equity": {
+     "a": {
+      "2024": [
+       42380000000.0
+      ],
+      "2023": [
+       48500000000.0
+      ],
+      "2021": [
+       39024000000.0
+      ],
+      "2022": [
+       53989000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       40497000000.0
+      ],
+      "2024": [
+       42380000000.0
+      ],
+      "2023": [
+       48500000000.0
+      ],
+      "2022": [
+       53989000000.0
+      ]
+     }
+    },
+    "ifrs-full:NoncurrentLiabilities": {
+     "a": {
+      "2024": [
+       52715000000.0
+      ],
+      "2023": [
+       58890000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       60450000000.0
+      ],
+      "2024": [
+       52715000000.0
+      ],
+      "2023": [
+       58890000000.0
+      ]
+     }
+    },
+    "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets": {
+     "a": {
+      "2024": [
+       55560000000.0
+      ],
+      "2023": [
+       58822000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       61241000000.0
+      ],
+      "2024": [
+       55560000000.0
+      ],
+      "2023": [
+       58822000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "GE",
+   "cik": "0000040545",
+   "concept": "operating_income",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:ProfitLossFromOperatingActivities",
+    "us-gaap:OperatingIncomeLoss"
+   ],
+   "last_served_d14b0": 2012,
+   "last_served": 2012,
+   "entity_last": 2025,
+   "served": {
+    "2007": {
+     "value": 25614000000.0,
+     "end": "2007-12-31"
+    },
+    "2008": {
+     "value": 21850000000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 15605000000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 17250000000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 20652000000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 22887000000.0,
+     "end": "2012-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000040554-14-000023",
+    "filed": "2014-02-27",
+    "report_date": "2013-12-31",
+    "instance": "ge-20131231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000040545-26-000008",
+    "filed": "2026-01-29",
+    "report_date": "2025-12-31",
+    "instance": "ge-20251231_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "ge:CashProvidedByUsedInInvestingActivitiesPriorToEliminationOfIntercompanyTransactions1": {
+     "a": {
+      "2013": [
+       28182000000.0
+      ],
+      "2012": [
+       9262000000.0
+      ],
+      "2011": [
+       21540000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": {
+     "a": {
+      "2013": [
+       16151000000.0
+      ],
+      "2012": [
+       17381000000.0
+      ],
+      "2011": [
+       20159000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       10000000000.0
+      ],
+      "2024": [
+       7620000000.0
+      ],
+      "2023": [
+       10441000000.0
+      ]
+     }
+    },
+    "us-gaap:NetCashProvidedByUsedInInvestingActivities": {
+     "a": {
+      "2013": [
+       29117000000.0
+      ],
+      "2012": [
+       11302000000.0
+      ],
+      "2011": [
+       19882000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       -1153000000.0
+      ],
+      "2024": [
+       -1666000000.0
+      ],
+      "2023": [
+       3967000000.0
+      ]
+     }
+    },
+    "us-gaap:NetCashProvidedByUsedInInvestingActivitiesContinuingOperations": {
+     "a": {
+      "2013": [
+       28674000000.0
+      ],
+      "2012": [
+       11590000000.0
+      ],
+      "2011": [
+       21167000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       -776000000.0
+      ],
+      "2024": [
+       -556000000.0
+      ],
+      "2023": [
+       7693000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "GE",
+   "cik": "0000040545",
+   "concept": "interest_expense",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:InterestExpense",
+    "us-gaap:InterestAndDebtExpense",
+    "us-gaap:InterestExpense",
+    "us-gaap:InterestExpenseNonoperating"
+   ],
+   "last_served_d14b0": 2012,
+   "last_served": 2012,
+   "entity_last": 2025,
+   "served": {
+    "2008": {
+     "value": 25758000000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 17697000000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 15537000000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 14528000000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 12508000000.0,
+     "end": "2012-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000040554-14-000023",
+    "filed": "2014-02-27",
+    "report_date": "2013-12-31",
+    "instance": "ge-20131231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000040545-26-000008",
+    "filed": "2026-01-29",
+    "report_date": "2025-12-31",
+    "instance": "ge-20251231_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "ge:EarningsFromContinuingOperationsForPerShareCalculationBasic": {
+     "a": {
+      "2013": [
+       15157000000.0
+      ],
+      "2012": [
+       14603000000.0
+      ],
+      "2011": [
+       14101000000.0
+      ]
+     },
+     "b": {}
+    },
+    "ge:EarningsFromContinuingOperationsForPerShareCalculationDiluted": {
+     "a": {
+      "2013": [
+       15145000000.0
+      ],
+      "2012": [
+       14604000000.0
+      ],
+      "2011": [
+       14102000000.0
+      ]
+     },
+     "b": {}
+    },
+    "ge:InterestAndOtherFinancialCharges": {
+     "a": {
+      "2011": [
+       14422000000.0
+      ],
+      "2012": [
+       12407000000.0
+      ],
+      "2013": [
+       10116000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       843000000.0
+      ],
+      "2024": [
+       986000000.0
+      ],
+      "2023": [
+       1029000000.0
+      ]
+     }
+    },
+    "us-gaap:AvailableForSaleSecuritiesGrossRealizedGainsLossesSaleProceeds": {
+     "a": {
+      "2013": [
+       19276000000.0
+      ],
+      "2012": [
+       12745000000.0
+      ],
+      "2011": [
+       15606000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:IncomeLossFromContinuingOperations": {
+     "a": {
+      "2011": [
+       14122000000.0
+      ],
+      "2012": [
+       14624000000.0
+      ],
+      "2013": [
+       15177000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       8601000000.0
+      ],
+      "2024": [
+       6670000000.0
+      ],
+      "2023": [
+       9449000000.0
+      ]
+     }
+    },
+    "us-gaap:IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest": {
+     "a": {
+      "2011": [
+       14414000000.0
+      ],
+      "2012": [
+       14847000000.0
+      ],
+      "2013": [
+       15475000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       8595000000.0
+      ],
+      "2024": [
+       6657000000.0
+      ],
+      "2023": [
+       9448000000.0
+      ]
+     }
+    },
+    "us-gaap:InterestPaid": {
+     "a": {
+      "2013": [
+       8690000000.0
+      ],
+      "2012": [
+       12717000000.0
+      ],
+      "2011": [
+       15571000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:NetIncomeLoss": {
+     "a": {
+      "2011": [
+       14151000000.0
+      ],
+      "2012": [
+       13641000000.0
+      ],
+      "2013": [
+       13057000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       8704000000.0
+      ],
+      "2024": [
+       6556000000.0
+      ],
+      "2023": [
+       9482000000.0
+      ]
+     }
+    },
+    "us-gaap:ProfitLoss": {
+     "a": {
+      "2011": [
+       14443000000.0
+      ],
+      "2012": [
+       13864000000.0
+      ],
+      "2013": [
+       13355000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       8698000000.0
+      ],
+      "2024": [
+       6566000000.0
+      ],
+      "2023": [
+       9445000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "GE",
+   "cik": "0000040545",
+   "concept": "long_term_debt_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentPortionOfLongtermBorrowings",
+    "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "us-gaap:LongTermDebtCurrent"
+   ],
+   "last_served_d14b0": 2011,
+   "last_served": 2011,
+   "entity_last": 2025,
+   "served": {
+    "2009": {
+     "value": 5841000000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 18455000000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 35040000000.0,
+     "end": "2011-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000040545-13-000036",
+    "filed": "2013-02-26",
+    "report_date": "2012-12-31",
+    "instance": "ge-20121231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000040545-26-000008",
+    "filed": "2026-01-29",
+    "report_date": "2025-12-31",
+    "instance": "ge-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "ge:DirectFinancingLeasesDeferredIncome": {
+     "a": {
+      "2012": [
+       29235000000.0
+      ],
+      "2011": [
+       33588000000.0
+      ]
+     },
+     "b": {}
+    },
+    "ge:FinancingLeasesDirectFinancingLeasesNetReceivables": {
+     "a": {
+      "2012": [
+       29416000000.0
+      ],
+      "2011": [
+       33667000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:AdditionalPaidInCapital": {
+     "a": {
+      "2012": [
+       33070000000.0
+      ],
+      "2011": [
+       33693000000.0
+      ],
+      "2009": [
+       37729000000.0
+      ],
+      "2010": [
+       36890000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       23599000000.0
+      ],
+      "2024": [
+       24266000000.0
+      ]
+     }
+    },
+    "us-gaap:CapitalLeasesNetInvestmentInDirectFinancingLeasesMinimumPaymentsToBeReceived": {
+     "a": {
+      "2012": [
+       29416000000.0
+      ],
+      "2011": [
+       33667000000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "GE",
+   "cik": "0000040545",
+   "concept": "share_issuance_proceeds",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:ProceedsFromIssuingShares",
+    "us-gaap:ProceedsFromIssuanceOfCommonStock"
+   ],
+   "last_served_d14b0": 2009,
+   "last_served": 2009,
+   "entity_last": 2025,
+   "served": {
+    "2007": {
+     "value": 0.0,
+     "end": "2007-12-31"
+    },
+    "2008": {
+     "value": 12006000000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 0.0,
+     "end": "2009-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001193125-11-047479",
+    "filed": "2011-02-25",
+    "report_date": "2010-12-31",
+    "instance": "ge-20101231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000040545-26-000008",
+    "filed": "2026-01-29",
+    "report_date": "2025-12-31",
+    "instance": "ge-20251231_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [],
+   "near_tags": {
+    "us-gaap:Depreciation": {
+     "a": {
+      "2008": [
+       11481000000.0
+      ],
+      "2009": [
+       10619000000.0
+      ],
+      "2010": [
+       10013000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:DepreciationDepletionAndAmortization": {
+     "a": {
+      "2008": [
+       11481000000.0
+      ],
+      "2009": [
+       10619000000.0
+      ],
+      "2010": [
+       10013000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:PaymentsOfOrdinaryDividends": {
+     "a": {
+      "2008": [
+       12408000000.0
+      ],
+      "2009": [
+       8986000000.0
+      ],
+      "2010": [
+       4790000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       1452000000.0
+      ],
+      "2024": [
+       1008000000.0
+      ],
+      "2023": [
+       589000000.0
+      ]
+     }
+    },
+    "us-gaap:ProceedsFromIssuanceOfCommonStock": {
+     "a": {
+      "2008": [
+       12006000000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "GE",
+   "cik": "0000040545",
+   "concept": "accounts_receivable",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentTradeReceivables",
+    "ifrs-full:TradeReceivables",
+    "us-gaap:AccountsReceivableNetCurrent"
+   ],
+   "last_served_d14b0": 2020,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served": {
+    "2008": {
+     "value": 21411000000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 16458000000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 18621000000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 20478000000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 19902000000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 21388000000.0,
+     "end": "2013-12-31"
+    },
+    "2014": {
+     "value": 23237000000.0,
+     "end": "2014-12-31"
+    },
+    "2015": {
+     "value": 27022000000.0,
+     "end": "2015-12-31"
+    },
+    "2016": {
+     "value": 24076000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 24209000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 14645000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 16568000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 16691000000.0,
+     "end": "2020-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000040545-22-000008",
+    "filed": "2022-02-11",
+    "report_date": "2021-12-31",
+    "instance": "ge-20211231_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000040545-26-000008",
+    "filed": "2026-01-29",
+    "report_date": "2025-12-31",
+    "instance": "ge-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "ge:PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization": {
+     "a": {
+      "2021": [
+       15609000000.0
+      ],
+      "2020": [
+       16699000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       7987000000.0
+      ],
+      "2024": [
+       7277000000.0
+      ]
+     }
+    },
+    "us-gaap:AccountsPayableAndOtherAccruedLiabilitiesCurrent": {
+     "a": {
+      "2021": [
+       16243000000.0
+      ],
+      "2020": [
+       16458000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:DeferredTaxAssetsNet": {
+     "a": {
+      "2021": [
+       15376000000.0
+      ],
+      "2020": [
+       17492000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       10122000000.0
+      ],
+      "2024": [
+       9732000000.0
+      ]
+     }
+    },
+    "us-gaap:InventoryNet": {
+     "a": {
+      "2021": [
+       15847000000.0
+      ],
+      "2020": [
+       15890000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       11868000000.0
+      ],
+      "2024": [
+       9763000000.0
+      ]
+     }
+    },
+    "us-gaap:OtherAssetsNoncurrent": {
+     "a": {
+      "2021": [
+       19040000000.0
+      ],
+      "2020": [
+       16025000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       15277000000.0
+      ],
+      "2024": [
+       13910000000.0
+      ]
+     }
+    },
+    "us-gaap:ReceivablesNetCurrent": {
+     "a": {
+      "2021": [
+       15620000000.0
+      ],
+      "2020": [
+       16691000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       11773000000.0
+      ],
+      "2024": [
+       9327000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "GE",
+   "cik": "0000040545",
+   "concept": "ppe_net",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:PropertyPlantAndEquipment",
+    "us-gaap:PropertyPlantAndEquipmentNet"
+   ],
+   "last_served_d14b0": 2020,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served": {
+    "2008": {
+     "value": 78530000000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 68970000000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 66212000000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 65739000000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 68633000000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 68827000000.0,
+     "end": "2013-12-31"
+    },
+    "2014": {
+     "value": 48070000000.0,
+     "end": "2014-12-31"
+    },
+    "2015": {
+     "value": 54095000000.0,
+     "end": "2015-12-31"
+    },
+    "2016": {
+     "value": 50518000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 53874000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 43611000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 45879000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 44662000000.0,
+     "end": "2020-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000040545-22-000008",
+    "filed": "2022-02-11",
+    "report_date": "2021-12-31",
+    "instance": "ge-20211231_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000040545-26-000008",
+    "filed": "2026-01-29",
+    "report_date": "2025-12-31",
+    "instance": "ge-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:LongTermInvestments": {
+     "a": {
+      "2021": [
+       42209000000.0
+      ],
+      "2020": [
+       42549000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       38788000000.0
+      ],
+      "2024": [
+       37741000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "JNJ",
+   "cik": "0000200406",
+   "concept": "operating_income",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:ProfitLossFromOperatingActivities",
+    "us-gaap:OperatingIncomeLoss"
+   ],
+   "last_served_d14b0": 2014,
+   "last_served": 2014,
+   "entity_last": 2025,
+   "served": {
+    "2010": {
+     "value": 16582000000.0,
+     "end": "2010-01-03"
+    },
+    "2011": {
+     "value": 17700000000.0,
+     "end": "2011-01-02"
+    },
+    "2012": {
+     "value": 14955000000.0,
+     "end": "2012-12-30"
+    },
+    "2013": {
+     "value": 16412000000.0,
+     "end": "2013-12-29"
+    },
+    "2014": {
+     "value": 21590000000.0,
+     "end": "2014-12-28"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000200406-16-000071",
+    "filed": "2016-02-24",
+    "report_date": "2016-01-03",
+    "instance": "jnj-20160103.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000200406-26-000016",
+    "filed": "2026-02-11",
+    "report_date": "2025-12-28",
+    "instance": "jnj-20251228_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:ComprehensiveIncomeNetOfTaxIncludingPortionAttributableToNoncontrollingInterest": {
+     "a": {
+      "2013": [
+       16781000000.0
+      ],
+      "2014": [
+       8461000000.0
+      ],
+      "2016": [
+       12966000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       23615000000.0
+      ],
+      "2024": [
+       14852000000.0
+      ],
+      "2023": [
+       30412000000.0
+      ]
+     }
+    },
+    "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments": {
+     "a": {
+      "2013": [
+       15471000000.0
+      ],
+      "2014": [
+       20563000000.0
+      ],
+      "2016": [
+       19196000000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:SellingGeneralAndAdministrativeExpense": {
+     "a": {
+      "2013": [
+       21830000000.0
+      ],
+      "2014": [
+       21954000000.0
+      ],
+      "2016": [
+       21203000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       23676000000.0
+      ],
+      "2024": [
+       22869000000.0
+      ],
+      "2023": [
+       21512000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "KEX",
+   "cik": "0000056047",
+   "concept": "long_term_debt_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentPortionOfLongtermBorrowings",
+    "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "us-gaap:LongTermDebtCurrent"
+   ],
+   "last_served_d14b0": 2016,
+   "last_served": 2016,
+   "entity_last": 2025,
+   "served": {
+    "2009": {
+     "value": 35000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 128000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 39005000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 65000000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 0.0,
+     "end": "2013-12-31"
+    },
+    "2014": {
+     "value": 116700000.0,
+     "end": "2014-12-31"
+    },
+    "2015": {
+     "value": 0.0,
+     "end": "2015-12-31"
+    },
+    "2016": {
+     "value": 0.0,
+     "end": "2016-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001140361-18-010152",
+    "filed": "2018-02-26",
+    "report_date": "2017-12-31",
+    "instance": "kex-20171231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001193125-26-054016",
+    "filed": "2026-02-17",
+    "report_date": "2025-12-31",
+    "instance": "kex-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "MPWR",
+   "cik": "0001280452",
+   "concept": "share_issuance_proceeds",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:ProceedsFromIssuingShares",
+    "us-gaap:ProceedsFromIssuanceOfCommonStock"
+   ],
+   "last_served_d14b0": 2013,
+   "last_served": 2013,
+   "entity_last": 2025,
+   "served": {
+    "2009": {
+     "value": 11181000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 14339000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 4697000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 13390000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 37877000.0,
+     "end": "2013-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001437749-15-003820",
+    "filed": "2015-03-02",
+    "report_date": "2014-12-31",
+    "instance": "mpwr-20141231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001437749-26-006113",
+    "filed": "2026-02-27",
+    "report_date": "2025-12-31",
+    "instance": "mpwr20251231_10k_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:ProceedsFromStockOptionsExercised": {
+     "a": {
+      "2014": [
+       11941000.0
+      ],
+      "2013": [
+       37877000.0
+      ],
+      "2012": [
+       13390000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:StockIssuedDuringPeriodValueStockOptionsExercised": {
+     "a": {
+      "2012": [
+       14232000.0
+      ],
+      "2013": [
+       37877000.0
+      ],
+      "2014": [
+       11960000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "MPWR",
+   "cik": "0001280452",
+   "concept": "income_taxes_payable",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentTaxLiabilitiesCurrent",
+    "us-gaap:AccruedIncomeTaxesCurrent"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2015": {
+     "value": 465000.0,
+     "end": "2015-12-31"
+    },
+    "2016": {
+     "value": 1239000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 2861000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 7018000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 2435000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 3755000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 4921000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 15595000.0,
+     "end": "2022-12-31"
+    },
+    "2023": {
+     "value": 8063000.0,
+     "end": "2023-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001437749-25-005903",
+    "filed": "2025-03-03",
+    "report_date": "2024-12-31",
+    "instance": "mpwr20241231_10k_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001437749-26-006113",
+    "filed": "2026-02-27",
+    "report_date": "2025-12-31",
+    "instance": "mpwr20251231_10k_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "mpwr:OperatingLeaseRightofuseAssetAndRelatedAssets": {
+     "a": {
+      "2024": [
+       34198000.0
+      ],
+      "2023": [
+       8355000.0
+      ]
+     },
+     "b": {}
+    },
+    "us-gaap:DeferredTaxAssetsTaxDeferredExpenseOther": {
+     "a": {
+      "2024": [
+       9505000.0
+      ],
+      "2023": [
+       7755000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       11357000.0
+      ],
+      "2024": [
+       9505000.0
+      ]
+     }
+    },
+    "us-gaap:OperatingLeaseRightOfUseAsset": {
+     "a": {
+      "2024": [
+       16915000.0
+      ],
+      "2023": [
+       8355000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       24886000.0
+      ],
+      "2024": [
+       16915000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "NVO",
+   "cik": "0000353278",
+   "concept": "ppe_net",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "DKK",
+   "chain": [
+    "ifrs-full:PropertyPlantAndEquipment",
+    "us-gaap:PropertyPlantAndEquipmentNet"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2020": {
+     "value": 50269000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 55362000000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 66671000000.0,
+     "end": "2022-12-31"
+    },
+    "2023": {
+     "value": 90961000000.0,
+     "end": "2023-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001628280-25-003920",
+    "filed": "2025-02-05",
+    "report_date": "2024-12-31",
+    "instance": "nvo-20241231_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0000353278-26-000012",
+    "filed": "2026-02-04",
+    "report_date": "2025-12-31",
+    "instance": "nvo-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:DKK",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets": {
+     "a": {
+      "2024": [
+       162488000000.0
+      ],
+      "2023": [
+       90961000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       208378000000.0
+      ],
+      "2024": [
+       161680000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "RIO",
+   "cik": "0000863064",
+   "concept": "debt_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+    "us-gaap:DebtCurrent"
+   ],
+   "last_served_d14b0": 2021,
+   "last_served": 2021,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 922000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 904000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 1073000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 1372000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 607000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 1381000000.0,
+     "end": "2021-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001628280-23-004989",
+    "filed": "2023-02-24",
+    "report_date": "2022-12-31",
+    "instance": "rio-20221231_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001628280-26-009531",
+    "filed": "2026-02-19",
+    "report_date": "2025-12-31",
+    "instance": "rio-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:Cash": {
+     "a": {
+      "2022": [
+       1889000000.0
+      ],
+      "2021": [
+       1344000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       2546000000.0
+      ],
+      "2024": [
+       2330000000.0
+      ]
+     }
+    },
+    "ifrs-full:CurrentTaxLiabilitiesCurrent": {
+     "a": {
+      "2022": [
+       223000000.0
+      ],
+      "2021": [
+       1407000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       587000000.0
+      ],
+      "2024": [
+       585000000.0
+      ]
+     }
+    },
+    "ifrs-full:LeaseLiabilities": {
+     "a": {
+      "2022": [
+       1200000000.0
+      ],
+      "2021": [
+       1363000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       1586000000.0
+      ],
+      "2024": [
+       1413000000.0
+      ]
+     }
+    },
+    "ifrs-full:NotionalAmount": {
+     "a": {
+      "2022": [
+       1216000000.0
+      ],
+      "2021": [
+       1377000000.0
+      ]
+     },
+     "b": {}
+    },
+    "rio:DerivativesNotRelatedToNetDebtGrossOutflowsUndiscountedCashFlows": {
+     "a": {
+      "2022": [
+       71000000.0
+      ],
+      "2021": [
+       1340000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       137000000.0
+      ],
+      "2024": [
+       240000000.0
+      ]
+     }
+    },
+    "rio:DerivativesRelatedToNetDebtGrossInflowsUndiscountedCashFlows": {
+     "a": {
+      "2022": [
+       1241000000.0
+      ],
+      "2021": [
+       1398000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       782000000.0
+      ],
+      "2024": [
+       739000000.0
+      ]
+     }
+    },
+    "rio:Minimumfinanceleasepaymentspayableatpresentvalue": {
+     "a": {
+      "2022": [
+       1200000000.0
+      ],
+      "2021": [
+       1363000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       1586000000.0
+      ],
+      "2024": [
+       1413000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "RIO",
+   "cik": "0000863064",
+   "concept": "share_repurchases",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:PaymentsToAcquireOrRedeemEntitysShares",
+    "ifrs-full:PurchaseOfTreasuryShares",
+    "us-gaap:PaymentsForRepurchaseOfCommonStock",
+    "us-gaap:PaymentsForRepurchaseOfEquity"
+   ],
+   "last_served_d14b0": 2022,
+   "last_served": 2022,
+   "entity_last": 2025,
+   "served": {
+    "2015": {
+     "value": 2028000000.0,
+     "end": "2015-12-31"
+    },
+    "2017": {
+     "value": 2083000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 5386000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 1552000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 208000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 0.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 0.0,
+     "end": "2022-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001628280-24-006512",
+    "filed": "2024-02-23",
+    "report_date": "2023-12-31",
+    "instance": "rio-20231231_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001628280-26-009531",
+    "filed": "2026-02-19",
+    "report_date": "2025-12-31",
+    "instance": "rio-20251231_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "RS",
+   "cik": "0000861884",
+   "concept": "debt_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings",
+    "us-gaap:DebtCurrent"
+   ],
+   "last_served_d14b0": 2018,
+   "last_served": 2018,
+   "entity_last": 2025,
+   "served": {
+    "2009": {
+     "value": 86383000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 86200000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 12200000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 83600000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 36500000.0,
+     "end": "2013-12-31"
+    },
+    "2014": {
+     "value": 93900000.0,
+     "end": "2014-12-31"
+    },
+    "2015": {
+     "value": 500800000.0,
+     "end": "2015-12-31"
+    },
+    "2016": {
+     "value": 82500000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 92000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 65200000.0,
+     "end": "2018-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001558370-20-001637",
+    "filed": "2020-02-27",
+    "report_date": "2019-12-31",
+    "instance": "rs-20191231x10kfac9e5_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001104659-26-020651",
+    "filed": "2026-02-26",
+    "report_date": "2025-12-31",
+    "instance": "rs-20251231x10k_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "rs:LongTermDebtCurrentAndShortTermDebt": {
+     "a": {
+      "2019": [
+       64900000.0
+      ],
+      "2018": [
+       65200000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "RS",
+   "cik": "0000861884",
+   "concept": "dividends_paid",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:DividendsPaid",
+    "ifrs-full:DividendsPaidClassifiedAsFinancingActivities",
+    "ifrs-full:DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities",
+    "us-gaap:PaymentsOfDividends",
+    "us-gaap:PaymentsOfDividendsCommonStock",
+    "us-gaap:PaymentsOfOrdinaryDividends"
+   ],
+   "last_served_d14b0": 2014,
+   "last_served": 2014,
+   "entity_last": 2025,
+   "served": {
+    "2008": {
+     "value": 29229000.0,
+     "end": "2008-12-31"
+    },
+    "2009": {
+     "value": 29400000.0,
+     "end": "2009-12-31"
+    },
+    "2010": {
+     "value": 29700000.0,
+     "end": "2010-12-31"
+    },
+    "2011": {
+     "value": 35900000.0,
+     "end": "2011-12-31"
+    },
+    "2012": {
+     "value": 60200000.0,
+     "end": "2012-12-31"
+    },
+    "2013": {
+     "value": 96900000.0,
+     "end": "2013-12-31"
+    },
+    "2014": {
+     "value": 108700000.0,
+     "end": "2014-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001558370-16-003570",
+    "filed": "2016-02-26",
+    "report_date": "2015-12-31",
+    "instance": "rs-20151231.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001104659-26-020651",
+    "filed": "2026-02-26",
+    "report_date": "2025-12-31",
+    "instance": "rs-20251231x10k_htm.xml"
+   },
+   "slot": "duration|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents": {
+     "a": {
+      "2013": [
+       96900000.0
+      ],
+      "2014": [
+       108700000.0
+      ],
+      "2015": [
+       120100000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       254700000.0
+      ],
+      "2024": [
+       249700000.0
+      ],
+      "2023": [
+       238100000.0
+      ]
+     }
+    },
+    "us-gaap:DividendsCommonStockCash": {
+     "a": {
+      "2013": [
+       96900000.0
+      ],
+      "2014": [
+       108700000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "RS",
+   "cik": "0000861884",
+   "concept": "income_taxes_payable",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:CurrentTaxLiabilitiesCurrent",
+    "us-gaap:AccruedIncomeTaxesCurrent"
+   ],
+   "last_served_d14b0": 2021,
+   "last_served": 2021,
+   "entity_last": 2025,
+   "served": {
+    "2011": {
+     "value": 21900000.0,
+     "end": "2011-12-31"
+    },
+    "2014": {
+     "value": 9200000.0,
+     "end": "2014-12-31"
+    },
+    "2016": {
+     "value": 6200000.0,
+     "end": "2016-12-31"
+    },
+    "2021": {
+     "value": 64300000.0,
+     "end": "2021-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0001558370-23-002368",
+    "filed": "2023-02-28",
+    "report_date": "2022-12-31",
+    "instance": "rs-20221231x10k_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001104659-26-020651",
+    "filed": "2026-02-26",
+    "report_date": "2025-12-31",
+    "instance": "rs-20251231x10k_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:AccruedIncomeTaxesCurrent": {
+     "a": {
+      "2021": [
+       64300000.0
+      ]
+     },
+     "b": {}
+    }
+   }
+  },
+  {
+   "symbol": "SAP",
+   "cik": "0001000184",
+   "concept": "ppe_net",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "EUR",
+   "chain": [
+    "ifrs-full:PropertyPlantAndEquipment",
+    "us-gaap:PropertyPlantAndEquipmentNet"
+   ],
+   "last_served_d14b0": 2022,
+   "last_served": 2022,
+   "entity_last": 2025,
+   "served": {
+    "2016": {
+     "value": 2580000000.0,
+     "end": "2016-12-31"
+    },
+    "2017": {
+     "value": 2967000000.0,
+     "end": "2017-12-31"
+    },
+    "2018": {
+     "value": 3553000000.0,
+     "end": "2018-12-31"
+    },
+    "2019": {
+     "value": 5496000000.0,
+     "end": "2019-12-31"
+    },
+    "2020": {
+     "value": 5041000000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 4977000000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 4934000000.0,
+     "end": "2022-12-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001104659-24-029038",
+    "filed": "2024-02-29",
+    "report_date": "2023-12-31",
+    "instance": "sap-20231231x20f_htm.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001104659-26-020058",
+    "filed": "2026-02-26",
+    "report_date": "2025-12-31",
+    "instance": "sap-20251231x20f_htm.xml"
+   },
+   "slot": "instant|iso4217:EUR",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:CurrentFinancialLiabilities": {
+     "a": {
+      "2023": [
+       1735000000.0
+      ],
+      "2022": [
+       4808000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       2050000000.0
+      ],
+      "2024": [
+       4277000000.0
+      ]
+     }
+    },
+    "ifrs-full:OtherCurrentNonfinancialLiabilities": {
+     "a": {
+      "2023": [
+       5648000000.0
+      ],
+      "2022": [
+       4818000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       4849000000.0
+      ],
+      "2024": [
+       5537000000.0
+      ]
+     }
+    },
+    "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets": {
+     "a": {
+      "2023": [
+       4276000000.0
+      ],
+      "2022": [
+       4934000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       4497000000.0
+      ],
+      "2024": [
+       4493000000.0
+      ]
+     }
+    },
+    "sap:EquitySecurities": {
+     "a": {
+      "2023": [
+       4967000000.0
+      ],
+      "2022": [
+       5138000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       6574000000.0
+      ],
+      "2024": [
+       6401000000.0
+      ]
+     }
+    },
+    "sap:EquitySecuritiesNonCurrent": {
+     "a": {
+      "2023": [
+       4967000000.0
+      ],
+      "2022": [
+       5138000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       6574000000.0
+      ],
+      "2024": [
+       6401000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "TM",
+   "cik": "0001094517",
+   "concept": "capex",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "JPY",
+   "chain": [
+    "ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+    "ifrs-full:PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets",
+    "us-gaap:PaymentsToAcquireOilAndGasProperty",
+    "us-gaap:PaymentsToAcquireOilAndGasPropertyAndEquipment",
+    "us-gaap:PaymentsToAcquireProductiveAssets",
+    "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+   ],
+   "last_served_d14b0": 2020,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served": {
+    "2008": {
+     "value": 1480570000000.0,
+     "end": "2008-03-31"
+    },
+    "2009": {
+     "value": 1364582000000.0,
+     "end": "2009-03-31"
+    },
+    "2010": {
+     "value": 604536000000.0,
+     "end": "2010-03-31"
+    },
+    "2011": {
+     "value": 629326000000.0,
+     "end": "2011-03-31"
+    },
+    "2012": {
+     "value": 723537000000.0,
+     "end": "2012-03-31"
+    },
+    "2013": {
+     "value": 854561000000.0,
+     "end": "2013-03-31"
+    },
+    "2014": {
+     "value": 970021000000.0,
+     "end": "2014-03-31"
+    },
+    "2015": {
+     "value": 1146318000000.0,
+     "end": "2015-03-31"
+    },
+    "2016": {
+     "value": 1282545000000.0,
+     "end": "2016-03-31"
+    },
+    "2017": {
+     "value": 1223878000000.0,
+     "end": "2017-03-31"
+    },
+    "2018": {
+     "value": 1291117000000.0,
+     "end": "2018-03-31"
+    },
+    "2019": {
+     "value": 1452725000000.0,
+     "end": "2019-03-31"
+    },
+    "2020": {
+     "value": 1407832000000.0,
+     "end": "2020-03-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001193125-21-197902",
+    "filed": "2021-06-24",
+    "report_date": "2021-03-31",
+    "instance": "tm-20210331.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001193125-26-264811",
+    "filed": "2026-06-10",
+    "report_date": "2026-03-31",
+    "instance": "d101983d20f_htm.xml"
+   },
+   "slot": "duration|iso4217:JPY",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "tm:CostOfFinancialServices": {
+     "a": {
+      "2020": [
+       1381755000000.0
+      ]
+     },
+     "b": {}
+    },
+    "tm:ProceedsFromSalesOfEquipmentLeasedToOthersClassifiedAsInvestingActivities": {
+     "a": {
+      "2020": [
+       1391193000000.0
+      ],
+      "2021": [
+       1371699000000.0
+      ]
+     },
+     "b": {
+      "2024": [
+       2008634000000.0
+      ],
+      "2025": [
+       1707899000000.0
+      ],
+      "2026": [
+       1355605000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "TM",
+   "cik": "0001094517",
+   "concept": "share_based_compensation",
+   "kind": "monetary",
+   "period_type": "duration",
+   "currency": "JPY",
+   "chain": [
+    "ifrs-full:AdjustmentsForSharebasedPayments",
+    "ifrs-full:ExpenseFromSharebasedPaymentTransactionsWithEmployees",
+    "us-gaap:AllocatedShareBasedCompensationExpense",
+    "us-gaap:ShareBasedCompensation"
+   ],
+   "last_served_d14b0": 2020,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served": {
+    "2009": {
+     "value": 3015000000.0,
+     "end": "2009-03-31"
+    },
+    "2010": {
+     "value": 2446000000.0,
+     "end": "2010-03-31"
+    },
+    "2011": {
+     "value": 2522000000.0,
+     "end": "2011-03-31"
+    },
+    "2012": {
+     "value": 1539000000.0,
+     "end": "2012-03-31"
+    },
+    "2013": {
+     "value": 325000000.0,
+     "end": "2013-03-31"
+    },
+    "2014": {
+     "value": 23000000.0,
+     "end": "2014-03-31"
+    },
+    "2015": {
+     "value": 0.0,
+     "end": "2015-03-31"
+    },
+    "2016": {
+     "value": 0.0,
+     "end": "2016-03-31"
+    },
+    "2017": {
+     "value": 0.0,
+     "end": "2017-03-31"
+    },
+    "2018": {
+     "value": 0.0,
+     "end": "2018-03-31"
+    },
+    "2019": {
+     "value": 0.0,
+     "end": "2019-03-31"
+    },
+    "2020": {
+     "value": 0.0,
+     "end": "2020-03-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001193125-21-197902",
+    "filed": "2021-06-24",
+    "report_date": "2021-03-31",
+    "instance": "tm-20210331.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001193125-26-264811",
+    "filed": "2026-06-10",
+    "report_date": "2026-03-31",
+    "instance": "d101983d20f_htm.xml"
+   },
+   "slot": "duration|iso4217:JPY",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "TM",
+   "cik": "0001094517",
+   "concept": "long_term_debt_current",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "JPY",
+   "chain": [
+    "ifrs-full:CurrentPortionOfLongtermBorrowings",
+    "us-gaap:LongTermDebtAndCapitalLeaseObligationsCurrent",
+    "us-gaap:LongTermDebtCurrent"
+   ],
+   "last_served_d14b0": 2020,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served": {
+    "2009": {
+     "value": 2699512000000.0,
+     "end": "2009-03-31"
+    },
+    "2010": {
+     "value": 2218324000000.0,
+     "end": "2010-03-31"
+    },
+    "2011": {
+     "value": 2772827000000.0,
+     "end": "2011-03-31"
+    },
+    "2012": {
+     "value": 2512620000000.0,
+     "end": "2012-03-31"
+    },
+    "2013": {
+     "value": 2704428000000.0,
+     "end": "2013-03-31"
+    },
+    "2014": {
+     "value": 2949663000000.0,
+     "end": "2014-03-31"
+    },
+    "2015": {
+     "value": 3915304000000.0,
+     "end": "2015-03-31"
+    },
+    "2016": {
+     "value": 3822954000000.0,
+     "end": "2016-03-31"
+    },
+    "2017": {
+     "value": 4290449000000.0,
+     "end": "2017-03-31"
+    },
+    "2018": {
+     "value": 4186277000000.0,
+     "end": "2018-03-31"
+    },
+    "2019": {
+     "value": 4254260000000.0,
+     "end": "2019-03-31"
+    },
+    "2020": {
+     "value": 4574045000000.0,
+     "end": "2020-03-31"
+    }
+   },
+   "a": {
+    "form": "20-F",
+    "accession": "0001193125-21-197902",
+    "filed": "2021-06-24",
+    "report_date": "2021-03-31",
+    "instance": "tm-20210331.xml"
+   },
+   "b": {
+    "form": "20-F",
+    "accession": "0001193125-26-264811",
+    "filed": "2026-06-10",
+    "report_date": "2026-03-31",
+    "instance": "d101983d20f_htm.xml"
+   },
+   "slot": "instant|iso4217:JPY",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full",
+    "srt"
+   ],
+   "near_tags": {
+    "ifrs-full:Buildings": {
+     "a": {
+      "2019": [
+       4833278000000.0
+      ],
+      "2020": [
+       4741451000000.0
+      ],
+      "2021": [
+       4999206000000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       6170063000000.0
+      ],
+      "2026": [
+       6284907000000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "TMDX",
+   "cik": "0001756262",
+   "concept": "long_term_debt",
+   "kind": "monetary",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:LongtermBorrowings",
+    "ifrs-full:NoncurrentPortionOfNoncurrentBorrowings",
+    "us-gaap:LongTermBorrowings",
+    "us-gaap:LongTermDebt",
+    "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+    "us-gaap:LongTermDebtNoncurrent"
+   ],
+   "last_served_d14b0": 2022,
+   "last_served": 2022,
+   "entity_last": 2025,
+   "served": {
+    "2018": {
+     "value": 33670000.0,
+     "end": "2018-12-29"
+    },
+    "2019": {
+     "value": 34146000.0,
+     "end": "2019-12-28"
+    },
+    "2020": {
+     "value": 34657000.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 35197000.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 58696000.0,
+     "end": "2022-12-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000950170-24-021155",
+    "filed": "2024-02-27",
+    "report_date": "2023-12-31",
+    "instance": "tmdx-20231231_htm.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0001193125-26-067032",
+    "filed": "2026-02-24",
+    "report_date": "2025-12-31",
+    "instance": "tmdx-20251231_htm.xml"
+   },
+   "slot": "instant|iso4217:USD",
+   "standard_prefixes": [
+    "dei",
+    "srt",
+    "us-gaap"
+   ],
+   "near_tags": {
+    "us-gaap:OtherLongTermDebtNoncurrent": {
+     "a": {
+      "2023": [
+       59064000.0
+      ],
+      "2022": [
+       58696000.0
+      ]
+     },
+     "b": {
+      "2025": [
+       49587000.0
+      ],
+      "2024": [
+       59372000.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "symbol": "VOXR",
+   "cik": "0001907909",
+   "concept": "shares_outstanding_end",
+   "kind": "shares",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:NumberOfSharesOutstanding",
+    "us-gaap:CommonStockSharesOutstanding"
+   ],
+   "last_served_d14b0": 2023,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served": {
+    "2020": {
+     "value": 2289667.0,
+     "end": "2020-12-31"
+    },
+    "2021": {
+     "value": 5097550.0,
+     "end": "2021-12-31"
+    },
+    "2022": {
+     "value": 5097550.0,
+     "end": "2022-12-31"
+    },
+    "2023": {
+     "value": 2807883.0,
+     "end": "2023-12-31"
+    }
+   },
+   "a": {
+    "form": "40-F",
+    "accession": "0001654954-25-003357",
+    "filed": "2025-03-26",
+    "report_date": "2024-12-31",
+    "instance": "voxr_40f_htm.xml"
+   },
+   "b": {
+    "form": "40-F",
+    "accession": "0001654954-26-002978",
+    "filed": "2026-03-30",
+    "report_date": "2025-12-31",
+    "instance": "voxr_40f_htm.xml"
+   },
+   "slot": "instant|xbrli:shares",
+   "standard_prefixes": [
+    "dei",
+    "ifrs-full"
+   ],
+   "near_tags": {}
+  },
+  {
+   "symbol": "WMT",
+   "cik": "0000104169",
+   "concept": "shares_outstanding_end",
+   "kind": "shares",
+   "period_type": "instant",
+   "currency": "USD",
+   "chain": [
+    "ifrs-full:NumberOfSharesOutstanding",
+    "us-gaap:CommonStockSharesOutstanding"
+   ],
+   "last_served_d14b0": 2012,
+   "last_served": 2012,
+   "entity_last": 2026,
+   "served": {
+    "2009": {
+     "value": 3925000000.0,
+     "end": "2009-01-31"
+    },
+    "2010": {
+     "value": 3786000000.0,
+     "end": "2010-01-31"
+    },
+    "2011": {
+     "value": 3516000000.0,
+     "end": "2011-01-31"
+    },
+    "2012": {
+     "value": 3418000000.0,
+     "end": "2012-01-31"
+    }
+   },
+   "a": {
+    "form": "10-K",
+    "accession": "0000104169-13-000011",
+    "filed": "2013-03-26",
+    "report_date": "2013-01-31",
+    "instance": "wmt-20130131.xml"
+   },
+   "b": {
+    "form": "10-K",
+    "accession": "0000104169-26-000055",
+    "filed": "2026-03-13",
+    "report_date": "2026-01-31",
+    "instance": "wmt-20260131_htm.xml"
+   },
+   "slot": "instant|xbrli:shares",
+   "standard_prefixes": [
+    "dei",
+    "us-gaap"
+   ],
+   "near_tags": {}
+  }
+ ]
+}

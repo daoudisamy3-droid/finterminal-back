@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 02:20 UTC — pilote local (Opus) : D14-b-1, les arrêts lus dans les rapports annuels
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:45 UTC. `#481` (F3-c `LIVRÉ`) ouverte, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage`.
+- **Étape** : alternance → ligne back ; la dette **D14-b-1** passe devant 13-2.
+- **Mesuré** (protocole `353537a` poussé avant) : 47 rapports annuels de 18 titres lus à la SEC. Verdict `chain_found`, témoin RS tenu. Sur 11 chaînages mécaniques hors témoin, **4 sont des coïncidences** (0,05 à 0,29 %) ; tous les vrais sont exacts. Restent 10 arrêts sur 8 titres, **un seul tag maison** : le reste passe par un autre tag standard.
+- **Obstacle** : la sonde prenait `defnref.xml` pour l'instance du 10-K 2010 de GE ; corrigé (`pick_instance`) et relu avant de conclure, classes inchangées.
+- **Suite** : F3-d côté front, puis D14-b-2 (ajout de ces tags standard aux chaînes, mesuré sur le bulk d'abord).
+
 ## 2026-11-23 01:50 UTC — pilote local (Opus) : F3-c LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:40 UTC. Aucune PR back ou front ouverte, aucun ticket `arbitrage`.

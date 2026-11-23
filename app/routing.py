@@ -144,6 +144,10 @@ _US_ROUTING: dict[str, list[str]] = {
     # Scores de qualité : EDGAR seul. Le repli FMP de `fundamentals_long` sert
     # un compte de résultat à une autre forme, que les scores ne lisent pas.
     "quality": ["edgar"],
+    # Trimestres 10-Q (R2-2) : les mêmes companyfacts, les seuls 10-Q. EDGAR
+    # seul : le témoin se lit À CÔTÉ des trimestres Yahoo de `fundamentals`,
+    # jamais à leur place, donc pas de repli qui servirait Yahoo sous son nom.
+    "fundamentals_quarters_10q": ["edgar"],
     # FMP 0/7 à froid, et `/stable/ratios` « ne répond plus pour aucun titre,
     # AAPL compris » depuis le 2026-09-14. Reculé, pas retiré.
     "ratios": ["yfinance", "fmp"],
@@ -259,6 +263,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     # `docs/non-us-coverage.md` tient le tableau, famille par famille.
     "fundamentals_long": ["yfinance"],
     "quality": ["yfinance"],
+    "fundamentals_quarters_10q": [],
     "ratios": ["yfinance"],
     # yfinance seul hors US. Ce commentaire disait « yfinance n'en publie tout
     # simplement pas » : c'était vrai de l'accesseur alors branché

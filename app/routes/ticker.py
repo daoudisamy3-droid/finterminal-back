@@ -71,6 +71,7 @@ from app.services import (
     tear_sheet,
     technicals,
     valuation,
+    xbrl_quarters,
     yahoo_discovery,
 )
 from app.services.earnings_routes import calendar_route_sources, surprises_route_fetchers
@@ -3410,4 +3411,71 @@ async def get_fundamentals_ttm(
         yf_func=(
             (lambda s: yfsvc.get_fundamentals_ttm(s)) if yfsvc is not None else None
         ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Témoin trimestriel 10-Q (R2-2) — `docs/phase0/trimestriels-10q-apparies.md`.
+
+#: Profondeur : 12 fins de trimestre par défaut, 80 au plus. Mesuré sur les
+#: vingt émetteurs de R2-0 et R2-0b au format servi : 17 Ko à 12 au pire
+#: (MSFT), 100 Ko à 80, qui couvre l'historique entier de chacun (74 fins au
+#: plus) sous le plafond MCP de 200 Ko.
+#: `python -m scripts.measure_trimestriels_10q_taille`.
+QUARTERS_10Q_DEFAULT = 12
+QUARTERS_10Q_MAX = 80
+
+
+@router.get("/{symbol}/fundamentals/quarters")
+async def get_fundamentals_quarters(
+    symbol: str,
+    quarters: int = Query(
+        QUARTERS_10Q_DEFAULT, ge=1, le=QUARTERS_10Q_MAX,
+        description="Fins de trimestre servies par concept, les plus récentes.",
+    ),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Trimestres lus dans les 10-Q de la SEC : un TÉMOIN, servi à côté de Yahoo.
+
+    Cinq postes, ceux que R2-0b a appariés à une ligne Yahoo : chiffre
+    d'affaires, résultat net, résultat d'exploitation, résultat avant impôt,
+    flux de trésorerie d'exploitation. Chaque point porte sa fin, son tag
+    us-gaap, son formulaire, sa date de dépôt et son accession.
+
+    **Déclaré seulement.** Un trimestre 10-Q déposé est servi (`mode:
+    "reported"`), recoupé par son neuf-mois (`nine_month_check`). Trois cas
+    sont nommés à `null` avec leur raison, jamais comblés :
+    `fourth_quarter_not_computed` (aucun 10-Q ne porte le quatrième trimestre,
+    et « année − neuf mois » ne concorde qu'à 89,28 %), `derived_ytd_not_validated`
+    (différence de cumuls, non validée), `scale_refused` (triplet saisi en
+    milliers, la valeur déposée est servie dans `value_filed`). **Donc aucun
+    TTM ne se somme ici.**
+
+    Le chiffre d'affaires 10-Q d'une pétrolière, d'une banque ou d'un service
+    public n'est pas celui de Yahoo (autres revenus compris) : le tag le dit.
+
+    `cik_source` dit de quelle entité viennent les points. Un ticker dont le
+    CIK de la table ne porte aucun rapport annuel (`XOM` depuis sa holding) est
+    FUSIONNÉ avec l'entité qui dépose les comptes : chaque point porte alors
+    son `cik`, et `cik_source.overlap` compte les trimestres communs aux deux
+    (un seul en désaccord, et rien n'est fusionné).
+
+    `quarters` : 1 à 80 fins par concept, 12 par défaut ;
+    `quarter_ends_available` dit ce que la coupe laisse derrière. Un émetteur
+    hors us-gaap ou hors dollar : 200, `available: false`,
+    `reason: "not_us_gaap_usd"`. Non-US → 404 `out_of_coverage`.
+    """
+    _require_us_coverage(symbol, "Trimestres 10-Q")
+    _, edgar, _ = services
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        # La coupe s'applique APRÈS le cache : `quarters` n'entre pas dans la clé.
+        return xbrl_quarters.limit_depth(await edgar.get_quarters_10q(s), quarters)
+
+    return await _route(
+        symbol,
+        "fundamentals_quarters_10q",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
     )

@@ -144,6 +144,98 @@ def test_emetteur_sans_rapport_annuel_lit_sa_devise_sur_les_10q():
     assert out["concepts"]["revenues"]["counts"][xq.REPORTED] == 2
 
 
+def test_profondeur_coupe_les_plus_anciens_et_recompte():
+    """R2-2 : la coupe garde les N fins les plus récentes, recompte sur la
+    fenêtre servie, et dit combien il y en avait."""
+    full = xq.extract_quarters(_facts({"Revenues": [Q1, Q2, Q3, N9, FY24, FY]}))
+    rev = full["concepts"]["revenues"]
+    assert [p["end"] for p in rev["quarters"]] == [
+        "2025-12-31", "2025-09-30", "2025-06-30", "2025-03-31"]
+    cut = xq.limit_depth(full, 2)
+    served = cut["concepts"]["revenues"]
+    assert [p["end"] for p in served["quarters"]] == ["2025-12-31", "2025-09-30"]
+    assert served["counts"][xq.REPORTED] == 1
+    assert served["counts"][xq.FOURTH_QUARTER] == 1
+    assert served["quarter_ends_available"] == 4
+    assert cut["depth"] == 2
+    # L'original n'est pas touché : le jeu caché reste entier.
+    assert len(full["concepts"]["revenues"]["quarters"]) == 4
+    assert "quarter_ends_available" not in rev
+
+
+def test_profondeur_sur_un_emetteur_hors_temoin():
+    out = xq.limit_depth(xq.extract_quarters({"cik": 1, "facts": {}}), 4)
+    assert out["available"] is False
+    assert out["concepts"] == {}
+    assert out["depth"] == 4
+
+
+RESOLUTION = {"cik": "0000000002", "entity_name": "Old Corp", "evidence": {"passes": True}}
+
+# Réorganisation en holding, comme XOM (CIK 34088 -> 2115436) : la nouvelle
+# entité dépose les derniers 10-Q, comparatifs de l'an passé compris ;
+# l'ancienne porte l'historique et son dernier trimestre.
+NEW = _facts({"Revenues": [
+    _row("2026-04-01", "2026-06-30", 260, accn="n1"),
+    _row("2025-04-01", "2025-06-30", 200, accn="n1"),
+]}, entity="New Holdings", cik=1)
+OLD = _facts({"Revenues": [
+    _row("2026-01-01", "2026-03-31", 250, accn="o2"),
+    Q1, Q2, Q3, N9, FY,
+]}, entity="Old Corp", cik=2)
+
+
+def test_fusion_de_l_entite_qui_depose_les_comptes():
+    out = xq.merge_reporting_entity(
+        xq.extract_quarters(NEW), xq.extract_quarters(OLD), RESOLUTION)
+    rev = {p["end"]: p for p in out["concepts"]["revenues"]["quarters"]}
+    assert list(rev) == ["2026-06-30", "2026-03-31", "2025-12-31", "2025-09-30",
+                         "2025-06-30", "2025-03-31"]
+    assert rev["2026-06-30"]["cik"] == "0000000001"
+    assert rev["2026-03-31"]["cik"] == "0000000002"
+    # Trimestre commun : la table garde la main, l'accord est compté.
+    assert rev["2025-06-30"]["cik"] == "0000000001"
+    assert rev["2025-12-31"]["reason"] == xq.FOURTH_QUARTER
+    assert out["concepts"]["revenues"]["counts"][xq.REPORTED] == 5
+    src = out["cik_source"]
+    assert src["merged"] is True and src["substituted"] is False
+    assert src["cik"] == "0000000001"
+    assert src["reporting_cik"] == "0000000002"
+    assert src["overlap"] == {"quarters_compared": 1, "agreeing": 1, "contradicted": 0}
+    assert src["row_columns"] == ["cik"]
+
+
+def test_fusion_refusee_si_un_trimestre_commun_se_contredit():
+    old = _facts({"Revenues": [_row("2025-04-01", "2025-06-30", 999), Q1]}, cik=2)
+    out = xq.merge_reporting_entity(
+        xq.extract_quarters(NEW), xq.extract_quarters(old), RESOLUTION)
+    assert [p["end"] for p in out["concepts"]["revenues"]["quarters"]] == [
+        "2026-06-30", "2025-06-30"]
+    src = out["cik_source"]
+    assert src["merged"] is False
+    assert src["not_merged_reason"] == "overlap_contradicted"
+    assert src["overlap"]["contradicted"] == 1
+    assert "cik" not in out["concepts"]["revenues"]["quarters"][0]
+
+
+def test_table_sans_10q_lisible_sert_l_entite_qui_depose():
+    empty = xq.extract_quarters({"cik": 1, "entityName": "Shell", "facts": {}})
+    out = xq.merge_reporting_entity(empty, xq.extract_quarters(OLD), RESOLUTION)
+    assert out["available"] is True
+    assert out["currency"] == "USD"
+    assert "reason" not in out  # pas le `not_us_gaap_usd` de la table
+    assert out["entity_name"] == "Shell"
+    assert out["cik_source"]["merged"] is True
+    assert {p["cik"] for p in out["concepts"]["revenues"]["quarters"]} == {"0000000002"}
+
+
+def test_sans_resolution_la_provenance_dit_pas_de_fusion():
+    out = xq.not_merged(xq.extract_quarters(NEW))
+    assert out["cik_source"]["merged"] is False
+    assert out["cik_source"]["substituted"] is False
+    assert out["cik_source"]["cik"] == "0000000001"
+
+
 def test_capex_hors_du_temoin():
     assert "capex" not in xq.QUARTER_CONCEPTS
 

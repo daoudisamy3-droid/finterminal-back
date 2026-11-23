@@ -409,7 +409,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
     @server.tool()
     async def ticker_fundamentals_long(
-        symbol: str, period: str | None = None
+        symbol: str, period: str | None = None, quarters: int | None = None
     ) -> dict[str, Any]:
         """Séries annuelles de fondamentaux, 37 concepts, DEUX UNIVERS.
 
@@ -569,11 +569,42 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         REFUS : aucune valeur servie -> 404 « ticker introuvable », comme
         l'annuel. Cadre de flux vide alors que le résultat répond -> 200 avec
         les concepts de flux à `null` et la raison `ttm_cashflow_frame_empty`
-        (mesuré sur 2 cotations sur 31 hors US). `period` autre que `ttm` ->
-        refus nommé `unsupported_period`, jamais un repli silencieux sur
+        (mesuré sur 2 cotations sur 31 hors US). `period` autre que `ttm` ou
+        `quarters_10q` -> refus nommé `unsupported_period`, jamais un repli silencieux sur
         l'annuel. FIN DU BLOC TTM.
+
+        TRIMESTRES 10-Q : `period="quarters_10q"`, US seulement. Un TÉMOIN lu
+        dans les 10-Q de la SEC, à lire À CÔTÉ des trimestres Yahoo, jamais à
+        leur place. Cinq postes (`revenues`, `net_income`, `operating_income`,
+        `pretax_income`, `operating_cash_flow`), chaque point avec sa fin, son
+        tag us-gaap, son formulaire, son dépôt et son accession, le plus
+        récent d'abord. `quarters` : 1 à 80 fins par concept, 12 par défaut
+        (17 Ko au pire mesuré ; 80 couvre tout l'historique en 100 Ko) ;
+        `quarter_ends_available` dit ce que la coupe laisse.
+
+        DÉCLARÉ SEULEMENT, DONC AUCUN TTM À SOMMER. `mode: "reported"` : 139
+        trimestres concordants sur 142 avec Yahoo, postes appariés. À `null`
+        avec leur raison, jamais comblés : `fourth_quarter_not_computed` (aucun
+        10-Q ne le porte), `derived_ytd_not_validated` (différence de cumuls
+        non validée), `scale_refused` (triplet saisi en milliers ; valeur
+        déposée dans `value_filed`). `nine_month_check` recoupe chaque
+        trimestre par son neuf-mois (`concordant`, `divergent`, `scale`).
+
+        LE CHIFFRE D'AFFAIRES 10-Q N'EST PAS TOUJOURS CELUI DE YAHOO : chez les
+        pétrolières (EOG, XOM), les banques et les services publics, il
+        comprend d'autres revenus ; le `tag` le dit. LIRE `cik_source` : XOM
+        dépose depuis juin 2026 sous sa holding, son historique sous l'ancienne
+        entité ; les deux sont FUSIONNÉS, chaque point porte alors son `cik`,
+        et `overlap` compte les trimestres communs (un seul en désaccord, et
+        rien n'est fusionné). Hors us-gaap ou hors dollar : `available: false`.
         """
         if period is not None:
+            if period == "quarters_10q":
+                # httpx encode `None` en `quarters=` : la route le refuserait.
+                return await relay_get(
+                    f"/api/v1/ticker/{symbol}/fundamentals/quarters",
+                    {"quarters": quarters} if quarters is not None else None,
+                )
             if period != "ttm":
                 # Refus NOMMÉ plutôt qu'un repli muet : un appelant qui demande
                 # `quarter` et reçoit l'annuel ne saura jamais qu'il s'est
@@ -582,8 +613,8 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
                     "http_status": 422,
                     "error": "unsupported_period",
                     "detail": (
-                        "`period` n'accepte que `ttm`. Sans paramètre, la "
-                        "réponse porte les séries annuelles."
+                        "`period` n'accepte que `ttm` ou `quarters_10q`. Sans "
+                        "paramètre, la réponse porte les séries annuelles."
                     ),
                     "symbol": symbol,
                 }

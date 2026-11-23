@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 09:25 UTC — pilote local (Opus) : D25-0, le recoupement entre tags refusé sur mesure
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:56 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R2-3 (front) → ligne back ; la dette **D25**, datée d'aujourd'hui, passe devant R12-1.
+- **Mesuré** (`scripts/measure_trimestres_neuf_mois.py`, protocole poussé avant la lecture, `c7621e9`) : 15 896 émetteurs, 227 319 trimestres servis sans recoupement, 13 269 atteints par un neuf-mois d'un autre tag. K1 tient (BKTI sort `scale`), **K2 tombe** (84,3 % < 90 %), **K3 tombe** (14/15 < 95 %) : CIK 787253 aurait perdu un trimestre juste.
+- **Fait** : `#498`, mesure seule. Le correctif écrit pendant la lecture (tests verts) a été retiré : le protocole le refusait.
+- **Suite** : D25-1, le même trimestre déposé sous deux tags avec un pont (BKTI porte 18 231 000 sous l'autre tag) ; protocole neuf, gel de D25-0 réutilisable pour K1/K3.
+
 ## 2026-11-23 08:55 UTC — pilote local (Opus) : R2-3 noté livré, dette D25
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:42 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `front#147` (R2-3) fusionnée par le pilote à 08:26 UTC, `#496` (R12-0) aussi.

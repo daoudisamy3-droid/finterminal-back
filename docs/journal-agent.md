@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 12:40 UTC — pilote local (Sonnet) : R12-2 noté livré (front#149)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (branche `verrou-agent` vide), posé à 12:29 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`.
+- **Étape** : `front#149` (R12-2) fusionnée à 12:25 UTC, sa ligne restait `PRÊT` ; aucune ligne `F…` `PRÊT`, R12-2 était la première ligne front.
+- **Fait** : R12-2 `LIVRÉ` `front#149`, compteurs mis à jour par `format_etat_chantiers` ; rien dans `app/`.
+- **À savoir** : la PR front relève que RIO sort `source_unavailable` depuis le poste (plafond de 10 s sur l'auditeur) alors que la production sert le bloc ; côté back, à surveiller.
+- **Suite** : ligne back (alternance) : R19 ou R14-0 ; fronts restants R13-3, R38-2, R39-2.
+
 ## 2026-11-23 11:50 UTC — pilote local (Opus) : R13-1b, le programme ATM servi dans /quality
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:26 UTC. Aucune PR ouverte (back ni front). `#502` fermé à 11:26 par l'agent sur la réponse de Daoudi (11:17) : option C.

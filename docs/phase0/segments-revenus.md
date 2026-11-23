@@ -117,4 +117,72 @@ et rend C1 à C8 dans `docs/phase0/segments-revenus.json`.
 
 ## 5. Résultats
 
-À remplir après la lecture. Rien n'est écrit ici avant.
+Lu le **2026-11-23 à 22:10 UTC** depuis le pilote local (contact SEC posé sur
+le poste, `#339`), code 0, 13 titres sur 13 ont répondu. Gel :
+`docs/phase0/segments-revenus-brut.json` (513 Ko), analyse :
+`docs/phase0/segments-revenus.json`. Le contact déclaré n'apparaît ni dans le
+gel, ni dans l'analyse, ni dans la sortie de la sonde (0 « @ »).
+
+| titre | formulaire | dépôt | couvert | axes de l'exercice courant |
+|---|---|---|---|---|
+| EOG | 10-K | 2026-02-24 | oui | segment (3), produit |
+| TMDX | 10-K | 2026-02-24 | **non** | 1 segment ; zone seulement croisée |
+| TTAM | 20-F | 2026-03-24 | **non** | produit ; segments seulement croisés |
+| RS | 10-K | 2026-02-26 | **non** | 1 segment ; zone seulement croisée |
+| MPWR | 10-K | 2026-02-27 | oui | zone (8) |
+| KEX | 10-K | 2026-02-17 | oui | segment (2), propre |
+| ARDX | 10-K | 2026-02-19 | oui | zone (3), 1 segment, produit |
+| CRWD | 10-K | 2026-03-05 | oui | zone (4), produit |
+| RIO | 20-F | 2026-02-19 | oui | zone (10), 1 segment, produit, 3 propres |
+| NVO | 20-F | 2026-02-04 | oui | segment (2), zone (6, imbriquée) |
+| VOXR | 40-F | 2026-03-30 | **non** | aucun (2 faits, consolidés) |
+| AAPL | 10-K | 2026-11-03 | oui | zone (3), produit, propre |
+| XOM | 10-K | 2026-02-18 | **non** | propres ; segments seulement croisés |
+
+### 5.1 Un défaut de lecture trouvé et corrigé avant de conclure
+
+edgartools rend **un même fait une fois par tableau où il paraît**. La
+première analyse comptait ces doublons : **C1 sortait à 9/13 (« passe »)**,
+parce que RS — un seul segment, rendu deux fois — passait pour « deux
+membres », et C2 sortait KEX non additif à +100 % (ses deux segments rendus
+deux fois). L'analyse retire désormais le doublon (même concept, même
+période, mêmes dimensions, même valeur ; deux membres distincts de même
+valeur restent deux). Le gel, lui, garde tout. Test :
+`test_a_fact_repeated_by_the_instance_counts_once`.
+
+C4 était aussi mal calculé : il ne signalait un titre que s'il n'avait
+**aucun** fait à une dimension, si bien qu'XOM (faits à une dimension sur
+`ConsolidationItemsAxis` : total des segments, siège, éliminations) échappait.
+Recalculé selon le protocole : le seul découpage segment ou zone est croisé.
+
+### 5.2 Les critères
+
+- **C1 — 8/13 : ÉCHOUE** (seuil 9, fixé avant la lecture). Non couverts :
+  TMDX, RS (un seul segment, leur zone n'existe que croisée avec lui), TTAM,
+  XOM (segments publiés seulement croisés), VOXR (le 40-F ne porte que le
+  consolidé). **R35-1 et R35-2 ne se codent pas** sur ce protocole.
+- **C2 — 8/9 additifs (89 %)** : une somme pourrait être servie. Le seul non
+  additif est NVO par zone (+44 %) : ses zones sont **imbriquées**
+  (International = EUCAN + Emerging Markets + APAC + Chine, 135 898 M DKK),
+  donc une somme naïve compterait deux fois. Un écart ≤ 1 % ne prouve pas
+  l'absence de hiérarchie ailleurs : à vérifier si R35 rouvre.
+- **C3** — seul XOM n'a qu'un axe propre à une dimension ; 1 ≤ 2 : les axes
+  propres resteraient hors v1.
+- **C4 — 4 titres n'ont leur découpage que croisé** : RS, TMDX, TTAM, XOM.
+  Le protocole disait « hors v1 si aucun titre n'a son SEUL découpage là » :
+  la condition est fausse, quatre fois.
+- **C5 — 10/13** ont trois exercices découpés : un dépôt par titre suffirait.
+- **C6 — 6 774 octets au pire (RIO)** : un seul bloc.
+- **C7 — 133/133** membres libellés.
+- **C8** — RIO couvert (zone, 10 membres), NVO couvert (segment et zone).
+
+### 5.3 Ce que la mesure ne tranche pas
+
+Si l'on comptait aussi les découpages **croisés**, RS et TMDX seraient
+découpés par zone (RS : États-Unis 13 430 M$, hors États-Unis 865 M$),
+TTAM par segment (Floride 1 024 M$, Mid-Atlantic 640 M$), XOM par segment ×
+zone (quatre segments, deux zones, éliminations inter-segments à part) :
+**12/13**, VOXR seul resterait vide. Mais ce critère serait écrit **après**
+avoir vu les données, et les faits croisés d'XOM ne se somment pas sans ses
+éliminations. Rouvrir R35 sur cette base est un choix de produit, posé à
+Daoudi dans un ticket `arbitrage` ; par défaut, R35 reste fermé.

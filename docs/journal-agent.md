@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 22:45 UTC — pilote local (Opus) : R35-0, chiffre d'affaires par segment et par zone mesuré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:08 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R39-2 (front) → back : **R35-0**, sonde déjà livrée, lue depuis le pilote (`--fetch`, code 0, 13/13 répondu, 0 « @ » dans le gel et la sortie ; journal `edgar` coupé en INFO comme à R34-1a).
+- **Trouvé avant de conclure** : edgartools rend un fait une fois par tableau où il paraît. Compté en double, **C1 sortait à 9/13, « passe »** (RS, un seul segment, rendu deux fois). L'analyse dédoublonne ; C4 recalculé selon le protocole (XOM échappait).
+- **Mesuré** : **C1 8/13, échoue** (seuil 9). C2 8/9 additifs (NVO par zone : zones imbriquées), C4 RS, TMDX, TTAM, XOM découpés seulement croisés, C5 10/13, C6 6 774 octets, C7 133/133.
+- **Fait** : `#520` (gel, analyse, résultats, 2 tests neufs) ; R35-1 `BLOQUÉ` ; arbitrage **`#519`** : rouvrir en comptant les découpages croisés (12/13) ? Défaut : fermé.
+- **Suite** : front : aucune `F…` `PRÊT`, R34-2 attend le 2026-11-29 → back R40 ; R35 selon `#519`.
+
 ## 2026-11-23 22:05 UTC — pilote local (Opus) : R39-2 noté livré (front#154)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 21:56 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

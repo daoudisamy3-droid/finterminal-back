@@ -272,6 +272,11 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   panne du poste en « documents illisibles ». Relire chaque document en
   erreur réseau, et sortir en 3 sans rien écrire s'il le reste
   (`scripts/measure_resultats_texte.py`, `NETWORK_ERRORS`).
+- **`xbrl.facts.get_facts()` d'edgartools rend un fait une fois par TABLEAU
+  où il paraît** — mesuré le 2026-11-23 à R35-0 : compté en double, un seul
+  segment passait pour deux membres et C1 sortait « passe » à 9/13 au lieu de
+  8/13. Dédoublonner sur (concept, période, dimensions, valeur) avant de
+  compter ou de sommer ; deux membres distincts de même valeur restent deux.
 - **Un ticket fermé par l'agent porte souvent la décision dans son DERNIER
   commentaire** — mesuré le 2026-11-22 : le réveil de 20:25 a écrit « `#339`
   sans réponse nouvelle » en lisant l'avant-dernier, alors que le dernier

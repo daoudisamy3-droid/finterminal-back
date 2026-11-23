@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 17:25 UTC — pilote local (Opus) : R19-2 noté livré (front#152), R19-1 vérifié
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 17:17 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **R19-1 vérifié au MCP** (17:20 UTC) : `ticker_filings_search("EOG", forms="8-K", items="5.02", 2023-11-23 → 2026-11-23)` en 200, 5 dépôts sur 41 lus, 1 page, `complete` vrai — les comptes de `#512`.
+- **Étape** : dernière livrée = R19-1 (back), aucune ligne `F…` `PRÊT` → front R19-2. `front#152` déjà fusionnée à 17:13 UTC, sa ligne restait `PRÊT`.
+- **Fait** : R19-2 `LIVRÉ` `front#152`, état reformaté par `format_etat_chantiers` (lots 237 sur 276) ; rien dans `app/`.
+- **Suite** : back (alternance) : première ligne back `PRÊT` ; fronts restants R38-2, R39-2.
+
 ## 2026-11-23 16:50 UTC — pilote local (Opus) : R19-1, la recherche filtrée servie
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 16:03 UTC. PR ouverte : `#511` (R14-2 noté livré, CI verte) — cette branche part d'elle. Aucun ticket `arbitrage`.

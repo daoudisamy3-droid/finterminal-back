@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 16:50 UTC",
-      "reveil_precedent": "2026-11-23 16:50 UTC (pilote local, Opus) — R19-1, la recherche filtrée par type d'annonce (#512)",
-      "reveil_prochain": "Front (alternance) : R19-2, R38-2 ou R39-2",
+      "mis_a_jour": "2026-11-23 17:25 UTC",
+      "reveil_precedent": "2026-11-23 17:25 UTC (pilote local, Opus) — R19-2 noté livré (front#152), R19-1 vérifié au MCP",
+      "reveil_prochain": "Back (alternance) : première ligne back PRÊT (R34, R35-0…) ; fronts restants R38-2, R39-2",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 236 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 237 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 276 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -181,7 +181,7 @@
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "BLOQUÉ", "pr": "—", "note": "après 13-1 seulement (son gel) : l'adresse SEC de #339 est posée depuis le 2026-11-22. Même cause que 13-1 : le texte du communiqué se lit sur www.sec.gov, qui refuse le poste sans contact. Débloquer 13-1 (measure_resultats_texte --fetch sur le poste), puis Phase 0 de R18 sur son gel." },
     { "ref": "R19-0", "type": "lot", "titre": "Recherche filtrée par formulaire, item et dates — Phase 0", "etat": "LIVRÉ", "pr": "#509", "note": "Lu depuis le pilote le 2026-11-23 : C1, C2, C4 passent, C3 tombe (la SEC ignore items). 284 8-K sur 284, mêmes items ; page max 64 072 octets. recherche-filtree.md." },
     { "ref": "R19-1", "type": "lot", "titre": "Recherche filtrée — la route et l'outil", "etat": "LIVRÉ", "pr": "#512", "note": "forms, items, start, end, offset sur /filings/search et ticker_filings_search ; q facultatif dès qu'une borne est posée. La SEC ignore le filtre par item : la route lit toutes les pages de la fenêtre (plafond 5, nommé). Rejoué sur la vraie SEC : 8-K 5.02 sur trois ans, MSTR 7 sur 191, EOG 5 sur 41, JPM 12 sur 79 — les comptes de R19-0." },
-    { "ref": "R19-2", "type": "lot", "titre": "Recherche filtrée — l'affichage dans News & Filings", "etat": "PRÊT", "pr": "—", "note": "R19-1 livré (#512). Formulaire forme, item, dates ; fixture produite par la vraie route." },
+    { "ref": "R19-2", "type": "lot", "titre": "Recherche filtrée — l'affichage dans News & Filings", "etat": "LIVRÉ", "pr": "front#152", "note": "Fiche › Événements › Dépôts SEC : formulaire, rubrique de 8-K et dates sur la recherche ; ce qui a été lu est dit (EOG 5.02 : 5 sur 41 lus) ; zéro n'est une absence que sur lecture complète. Fixture de la vraie route, 86 check:* à 0, smoke 96/96. R19-1 vérifié au MCP le 2026-11-23." },
     { "ref": "R20", "type": "lot", "titre": "Change officiel H.10 en repli du spot yfinance", "etat": "LIVRÉ", "pr": "#410", "note": "clos sans code par arbitrage : Daoudi a laissé trancher à #410 le 2026-11-20, option A par défaut, aucun secours de change, rien à coder." },
     { "ref": "R21-0", "type": "lot", "titre": "Prochains résultats, BPA forward et état de séance — Phase 0", "etat": "LIVRÉ", "pr": "#301", "note": "La date du relevé de cotation est la dernière publication (8 titres sur 9) : refusée. epsForward = consensus +1y déjà servi (8/10) : hors lot. marketState 16/16, même .info : retenu. docs/phase0/cotation-watchlist.md" },
     { "ref": "R21-1", "type": "lot", "titre": "État de séance dans la watchlist — market_state dans watchlist_metrics", "etat": "LIVRÉ", "pr": "#302", "note": "market_state brut et market_state_at (ISO UTC) dans chaque ligne de watchlist_metrics, même relevé caché 60 s, aucun appel de plus ; absence nommée ; aucune traduction ouvert/fermé ; shape_version v2, +149 o par ligne. Payload MCP à vérifier après déploiement." },

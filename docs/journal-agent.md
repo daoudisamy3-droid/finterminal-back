@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 07:10 UTC — pilote local (Sonnet) : F3-f, les titres récents dans le rail
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:58 UTC. `#490` (F3-e noté livré) était `dirty` depuis la fusion de `#491` : `main` fusionné dans sa branche, conflits des deux fichiers d'état levés (compteurs rejoués par le formateur), poussé. Aucun ticket `arbitrage`, aucune PR front ouverte.
+- **Étape** : dernière ligne livrée = R2-0b (back) → ligne front **F3-f**.
+- **Fait** : `front#146` — section « RÉCENTS » du rail entre Positions et Liste de suivi ; liste pure (`pushRecent`, 8 au plus, majuscules, sans doublon), persistée sous `ft-ui`, enregistrée par la coquille même rail masqué ; aucune route lue. Build 0, 80 `check:*` à 0 sauf un `check:unit` à 1 une fois dans la boucle puis à 0 deux fois isolément (488 tests) — non reproduit ; smoke 95/95.
+- **Suite** : la file ne passe `LIVRÉ` qu'après la fusion de `front#146` (PR back à part) ; puis R2-1 côté back.
+
 ## 2026-11-23 05:50 UTC — pilote local (Opus) : R2-0b, l'accord 10-Q / Yahoo, postes appariés d'avance
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:33 UTC. `#490` (F3-e noté livré) ouverte, CI en cours : laissée au pilote ; branche tirée d'elle. Aucune PR front, aucun ticket `arbitrage`.

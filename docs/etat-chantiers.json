@@ -3,9 +3,9 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 05:50 UTC",
-      "reveil_precedent": "2026-11-23 05:50 UTC (pilote local, Opus) — R2-0b : l'accord 10-Q / Yahoo tient, postes appariés (97,89 %)",
-      "reveil_prochain": "alternance → F3-f côté front ; puis R2-1 côté back",
+      "mis_a_jour": "2026-11-23 07:10 UTC",
+      "reveil_precedent": "2026-11-23 07:10 UTC (pilote local, Sonnet) — F3-f codé, front#146 ouverte (titres récents dans le rail)",
+      "reveil_prochain": "après la fusion de front#146 : F3-f LIVRÉ dans une PR back ; puis R2-1 côté back",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],

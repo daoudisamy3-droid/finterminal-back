@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 04:55 UTC — pilote local (Opus) : 13-2c, les communiqués d'EOG servis en parties
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:04 UTC. `#487` (F3-d noté livré) ouverte, CI en cours : laissée au pilote ; branche de travail tirée d'elle. Aucun ticket `arbitrage`.
+- **Étape** : dernière ligne livrée = F3-d (front) → ligne back **13-2c**.
+- **Mesuré** (protocole poussé avant lecture, `da23bc2`) : 8 communiqués relus par le chemin de l'application. Coupe en parties retenue : sans perte 8/8, plus gros payload 193 214 octets pour 203 776, 2 parties (3 pour le 10-K du 2026-02-24), 9 coupes sur 9 à une ligne vide.
+- **Trouvé** : `edgartools` rend les tableaux en colonnes d'espaces, aucun trait de boîte — le détecteur de B ne trouvait rien ; sans les espaces de fin de ligne (20 %), 5 sur 8 restaient au-dessus. Prose seule rejetée sur mesure.
+- **Fait** : `#488` — `split_parts`, `part`/`parts` sur la route et l'outil (118, inchangé), lecture cachée v2 ; rejoué par l'application sur les 8 textes réels, mêmes coupes que la sonde.
+- **Suite** : F3-e côté front ; après déploiement, `ticker_earnings_documents` EOG doit rendre `parts: 2`.
+
 ## 2026-11-23 04:20 UTC — pilote local (Sonnet) : F3-d passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:03 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

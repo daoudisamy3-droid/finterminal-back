@@ -90,6 +90,70 @@ Le statut se vérifie chez Musaffa par Daoudi au moment de décider.
 
 ## 4. Résultats
 
-*(rempli après la lecture — `python -m scripts.measure_fonds_islamiques --fetch`
-sur le poste de Daoudi, puis `docs/phase0/fonds-islamiques-brut.json` et
-`docs/phase0/fonds-islamiques.json` committés.)*
+Lu le **2026-11-23 à 12:36 UTC** depuis le pilote local
+(`.venv/Scripts/python -m scripts.measure_fonds_islamiques --fetch`, code 0) ;
+gel `fonds-islamiques-brut.json` (277 Ko, toutes les positions), résultat
+`fonds-islamiques.json`, rejouable hors réseau par la même commande sans
+`--fetch`.
+
+**C1 passe · C2 passe · C3 passe · C4 passe · C5 lecture à la requête.**
+
+| famille | série | symboles | dépôt | rapport au | âge | délai | actions | ISIN | taille |
+|---|---|---|---|---|---|---|---|---|---|
+| SP Funds | S000067283 | SPUS | NPORT-P 2026-10-26 | 2026-08-31 | 84 j | 56 j | 219 | 99,5 % | 201 849 o |
+| Wahed | S000065986 | HLAL | NPORT-P 2026-10-21 | 2026-08-31 | 84 j | 51 j | 211 | 100 % | 197 778 o |
+| Wahed | S000074340 | UMMA | NPORT-P 2026-10-21 | 2026-08-31 | 84 j | 51 j | 94 | 100 % | 95 825 o |
+| Amana | S000022508 | AMAGX, AMIGX | NPORT-P 2026-10-23 | 2026-08-31 | 84 j | 53 j | 32 | 100 % | 35 641 o |
+| Amana | S000004772 | AMANX, AMINX | NPORT-P 2026-10-23 | 2026-08-31 | 84 j | 53 j | 31 | 100 % | 34 543 o |
+| Amana | S000026568 | AMDWX, AMIDX | NPORT-P 2026-10-23 | 2026-08-31 | 84 j | 53 j | 34 | 100 % | 37 929 o |
+| Amana | S000050991 | AMAPX, AMIPX | NPORT-P 2026-10-23 | 2026-08-31 | 84 j | 53 j | 0 (104 sukuk) | sans objet | 130 398 o |
+
+- **C1** : les quatre familles se résolvent par `company_tickers_mf.json`,
+  aucun symbole `unresolved` ; les huit symboles Amana tombent sur quatre
+  séries (parts investisseur et institutionnelles regroupées).
+- **C2** : les sept `genInfo/seriesId` égalent la série demandée.
+- **C3** : ISIN sur ≥ 99,5 % des actions de chacune des six séries qui en
+  portent ; **rapprochement par ISIN seul**. Amana Participation ne détient que
+  des sukuk (`DBT`) : sans action, C3 y est sans objet et la présence est
+  servie `null` (`no_equities`), jamais « non détenu ».
+- **C4** : les sept rapports sont au 2026-08-31, âge 84 j, délai de dépôt 51 à
+  56 j : tous sous 150 j.
+- **C5** : 733 963 octets et 1,77 s pour les sept documents (≤ 2 Mo, ≤ 10 s) :
+  **lecture à la requête, cache d'un jour**, pas de jeu reconstruit.
+
+**Présence du panel au rapport du 2026-08-31** (part de l'actif net du fonds) :
+
+| titre | SPUS | HLAL | UMMA | Amana Growth | Amana Income | Amana Dev. World |
+|---|---|---|---|---|---|---|
+| EOG | 0,20 % | 0,20 % | non détenu | non détenu | non détenu | non détenu |
+| CRWD | 0,61 % | non détenu | non détenu | non détenu | non détenu | non détenu |
+| RIO | non détenu | non détenu | non détenu | non détenu | non détenu | 3,69 % |
+| AIXA, TMDX, TTAN, NVO, VOXR | non détenu | non détenu | non détenu | non détenu | non détenu | non détenu |
+
+« Non détenu » se lit « non détenu au rapport du 2026-08-31 », jamais « non
+conforme » (§3).
+
+### Un défaut de lecture corrigé après la lecture, sans toucher aux seuils
+
+Le protocole (§1.3, C4, §3) datait le rapport par `genInfo/repPdEnd`. Le
+premier passage a rendu des âges **négatifs** (−189 j pour HLAL, UMMA et les
+quatre Amana, −7 j pour SPUS) et C4 « passe » : `repPdEnd` est la **fin
+d'exercice** du fonds (2027-05-31 pour Wahed et Amana, 2026-11-30 pour SPUS),
+et `repPdDate` la date du rapport (2026-08-31 partout). Un dépôt du 2026-10-21
+ne peut pas porter sur un trimestre clos en 2027. L'âge et le délai se lisent
+désormais sur `repPdDate` (les deux dates restent figées et servies,
+`fiscal_year_end` à côté) ; aucun seuil n'a bougé, et C4 passe aussi après
+correction (84 j). Le même passage avait rendu C3 « refuse » pour la seule
+série sans action ; le protocole juge C3 **par série**, et une série sans
+action n'a rien à rapprocher : elle est nommée dans `C3_out_of_scope`.
+Deux tests hors réseau épinglent les deux cas.
+
+### Ce que R14-1 en hérite
+
+Lecture à la requête des sept `primary_doc.xml` (cache d'un jour, le document
+ne change qu'au trimestre), rapprochement par ISIN, `repPdDate` comme date du
+rapport, âge servi, série sans action servie `null` avec sa raison. La table
+symbole → série se lit dans `company_tickers_mf.json`, pas dans la table
+symbole → CIK du back, qui ne porte pas les fonds. Un titre sans ISIN servi
+(le back n'en a que pour les positions du portefeuille) reste à trancher en
+R14-1 : la clé du rapprochement est l'ISIN, jamais le nom.

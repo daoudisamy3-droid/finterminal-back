@@ -175,6 +175,8 @@ def key_shares(positions: list[dict[str, Any]]) -> dict[str, Any]:
 def match_panel(positions: list[dict[str, Any]], key: str | None) -> dict[str, Any]:
     """§3 : présence par ISIN (puis CUSIP si C3 l'a ouvert). Jamais par le nom."""
     out: dict[str, Any] = {}
+    if not any(p["asset_cat"] == "EC" for p in positions):
+        return {sym: {"held": None, "reason": "no_equities"} for sym in PANEL}
     for sym, isin in PANEL.items():
         if key is None:
             out[sym] = {"held": None, "reason": "no_identifier_key"}
@@ -204,14 +206,16 @@ def measure(frozen: dict[str, Any], today: date) -> dict[str, Any]:
             c2_ok &= same
             total_bytes += doc["bytes"]
             total_s += doc["seconds"]
-            end = date.fromisoformat(parsed["rep_pd_end"]) if parsed["rep_pd_end"] else None
+            # L'âge se lit sur `repPdDate`, la date du rapport : `repPdEnd` est la fin d'EXERCICE
+            # du fonds — mesuré le 2026-11-23, HLAL au 2026-08-31 porte `repPdEnd` 2027-05-31 (-189 j).
+            end = date.fromisoformat(parsed["rep_pd_date"]) if parsed.get("rep_pd_date") else None
             age = (today - end).days if end else None
             lag = (date.fromisoformat(s["filing"]["filing_date"]) - end).days if end else None
             keys = key_shares(parsed["positions"])
             rows.append({
                 "series": ser, "symbols": s["symbols"], "read": True, "same_series": same,
                 "form": s["filing"]["form"], "filing_date": s["filing"]["filing_date"],
-                "rep_pd_end": parsed["rep_pd_end"], "age_days": age, "filing_lag_days": lag,
+                "rep_pd_date": parsed.get("rep_pd_date"), "fiscal_year_end": parsed["rep_pd_end"], "age_days": age, "filing_lag_days": lag,
                 "stale": age is None or age > MAX_AGE_DAYS, "positions": len(parsed["positions"]),
                 "keys": keys, "bytes": doc["bytes"], "seconds": doc["seconds"],
                 "panel": match_panel(parsed["positions"], keys["key"]) if same else None,
@@ -220,11 +224,14 @@ def measure(frozen: dict[str, Any], today: date) -> dict[str, Any]:
         fams[family] = {"series": rows, "unresolved": rec["unresolved"], "ok": bool(read)}
     n_ok = sum(f["ok"] for f in fams.values())
     all_rows = [r for f in fams.values() for r in f["series"] if r["read"]]
+    # C3 se juge série par série (protocole §2) ; une série sans action (sukuk seuls) n'a rien à rapprocher.
+    eq_rows = [r for r in all_rows if r["keys"]["equities"]]
     return {
         "measured_on": today.isoformat(), "families": fams,
         "C1": "passe" if n_ok == len(FAMILIES) else ("partiel" if n_ok >= 3 else "refuse"),
         "C2": "passe" if c2_ok and all_rows else "refuse",
-        "C3": "passe" if all_rows and all(r["keys"]["key"] for r in all_rows) else "refuse",
+        "C3": "passe" if eq_rows and all(r["keys"]["key"] for r in eq_rows) else "refuse",
+        "C3_out_of_scope": [r["series"] for r in all_rows if not r["keys"]["equities"]],
         "C4": "passe" if all_rows and not any(r["stale"] for r in all_rows) else "tombe",
         "C5": {"bytes": total_bytes, "seconds": round(total_s, 3),
                "decision": "request_time" if total_bytes <= MAX_BYTES and total_s <= MAX_SECONDS

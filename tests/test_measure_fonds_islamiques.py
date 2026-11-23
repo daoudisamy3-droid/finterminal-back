@@ -101,6 +101,36 @@ def test_an_old_report_is_named_stale():
     assert r["C4"] == "tombe" and r["families"]["Amana"]["series"][0]["stale"] is True
 
 
+def test_age_is_read_on_the_report_date_not_on_the_fiscal_year_end():
+    # Mesuré le 2026-11-23 : HLAL dépose le 2026-10-21 un rapport au 2026-08-31 (`repPdDate`)
+    # dont `repPdEnd` est la fin d'EXERCICE, 2027-05-31 ; lu sur `repPdEnd`, l'âge sortait à -189 j.
+    frozen = _frozen()
+    for rec in frozen["families"].values():
+        for s in rec["series"].values():
+            s["document"]["parsed"].update(rep_pd_end="2027-05-31", rep_pd_date="2026-08-31")
+            s["filing"]["filing_date"] = "2026-10-21"
+    r = m.measure(frozen, date(2026, 11, 23))
+    row = r["families"]["Wahed HLAL"]["series"][0]
+    assert row["rep_pd_date"] == "2026-08-31" and row["fiscal_year_end"] == "2027-05-31"
+    assert row["age_days"] == 84 and row["filing_lag_days"] == 51 and row["stale"] is False
+
+
+def test_a_series_without_equities_is_out_of_c3_scope_and_serves_no_presence():
+    # Mesuré le 2026-11-23 : Amana Participation (S000050991) ne porte que 104 sukuk (`DBT`).
+    frozen = _frozen()
+    sukuk = {"series_id": "S000002", "rep_pd_end": "2027-05-31", "rep_pd_date": "2026-09-30", "net_assets": 1.0,
+             "positions": [{"name": "EI SUKUK", "title": None, "cusip": None, "isin": "XS3030374030", "ticker": None,
+                            "balance": 1.0, "units": "PA", "cur": "USD", "val_usd": 1.0, "pct_val": 1.0,
+                            "asset_cat": "DBT"}]}
+    frozen["families"]["Amana"] = {"unresolved": [], "series": dict(frozen["families"]["Amana"]["series"], S000002={
+        "cik": 1, "symbols": ["AMAPX"], "filing": {"form": "NPORT-P", "filing_date": "2026-11-20"},
+        "document": {"bytes": 10, "seconds": 0.1, "parsed": sukuk}})}
+    r = m.measure(frozen, date(2026, 11, 21))
+    assert r["C3"] == "passe" and r["C3_out_of_scope"] == ["S000002"]
+    row = r["families"]["Amana"]["series"][1]
+    assert row["panel"]["EOG"] == {"held": None, "reason": "no_equities"}
+
+
 def test_without_agent_or_frozen_reading_the_probe_exits_3(monkeypatch, tmp_path):
     monkeypatch.delenv("SEC_EDGAR_USER_AGENT", raising=False)
     monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: False)

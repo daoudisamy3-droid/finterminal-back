@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 08:55 UTC — pilote local (Opus) : R2-3 noté livré, dette D25
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:42 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `front#147` (R2-3) fusionnée par le pilote à 08:26 UTC, `#496` (R12-0) aussi.
+- **Étape** : alternance → ligne front ; aucune `F…` `PRÊT`, et R2-3 était codée et fusionnée : il restait sa tenue de file, dans une PR back après la fusion, comme le veut la règle front.
+- **Vérifié au MCP** (`ticker_fundamentals_long("BKTI", period="quarters_10q", quarters=14)`) : le défaut relevé par `front#147` est réel — chiffre d'affaires T1 2024 servi `reported` à 18 231 $ (tag `Revenues`, aucun recoupement), T2 2024 à 20 254 000 $ ; le neuf-mois 2024 est sous un autre tag.
+- **Fait** : R2-3 `LIVRÉ` `front#147` (le lot R2 se clôt), dette **D25** ouverte `PRÊT`, compteurs 226/273, deux dettes ouvertes.
+- **Suite** : D25 côté back (symptôme daté d'aujourd'hui, passe devant R12-1) : Phase 0 sur `companyfacts.zip`, puis recoupement par concept coalescé.
+
 ## 2026-11-23 08:40 UTC — pilote local (Sonnet) : R12-0, l'auditeur lu à la SEC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (la branche `verrou-agent` existait déjà, vide : le verrou se pose avec elle pour parent), posé à 08:16 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`. `front#147` (R2-3) ouverte à 08:14 UTC par le réveil précédent, CI en cours : laissée au pilote.

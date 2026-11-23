@@ -42,7 +42,14 @@ _US_TICKER_RE = re.compile(r"^[A-Z]{1,5}$")
 _SEC_CLASS_TICKER_RE = re.compile(r"^[A-Z]{1,5}-[A-Z]$")
 
 SEC_CIK_ONLY_FAMILIES = frozenset(
-    {"filings", "filing_alerts", "ownership_filings", "governance", "comment_letters"}
+    {
+        "filings",
+        "filing_alerts",
+        "ownership_filings",
+        "governance",
+        "comment_letters",
+        "earnings_documents",
+    }
 )
 
 # --- L'ORDRE DES CHAÎNES EST UNE MESURE, PAS UNE HABITUDE -------------------
@@ -189,6 +196,10 @@ _US_ROUTING: dict[str, list[str]] = {
     # Lettres de commentaires (R39-1) : les lignes `UPLOAD`/`CORRESP` du même
     # index `submissions`. EDGAR seul, aucune autre source ne les publie.
     "comment_letters": ["edgar"],
+    # Documents de résultats (13-2b) : le même index, puis le 8-K et le
+    # rapport lus par edgartools. EDGAR seul : aucune autre source ne sert le
+    # texte d'un dépôt.
+    "earnings_documents": ["edgar"],
     "ownership_filings": ["edgar"],
     "governance": ["edgar"],
     # FMP 0/7 à froid, et le repli yfinance est le plus riche des deux depuis
@@ -264,6 +275,7 @@ _INTL_ROUTING: dict[str, list[str]] = {
     "filings": [],
     "filing_alerts": [],
     "comment_letters": [],
+    "earnings_documents": [],
     "ownership_filings": [],
     "governance": [],
     "price_target": ["yfinance"],

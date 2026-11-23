@@ -37,6 +37,7 @@ from app.services.edgar_smart_money import (
 )
 from app.services import (
     cik_resolution,
+    earnings_documents,
     filing_alerts,
     governance,
     ownership,
@@ -59,6 +60,15 @@ OWNERSHIP_HARD_TIMEOUT_SECONDS = 18.0
 # tient en 0,9 à 12,6 s (médiane 4,7 s) — 18 s laisse la marge sans jamais
 # dépasser le budget de 20 s du front.
 GOVERNANCE_HARD_TIMEOUT_SECONDS = 18.0
+
+# Même plafond pour un document de résultats (13-2b). Mesuré en 13-1 : 122
+# documents lus en 13 minutes depuis le poste, soit 6,4 s en moyenne par
+# document sous le débit SEC partagé. Au-delà : 503, rien de caché.
+EARNINGS_DOCUMENT_HARD_TIMEOUT_SECONDS = 18.0
+# Ce qui est une PANNE et non un document illisible : `httpx` (refus SEC,
+# délai) et `OSError` (DNS du poste, connexion coupée — mesuré en 13-1, où
+# `getaddrinfo failed` avait été figé en 120 documents illisibles).
+EARNINGS_NETWORK_ERRORS = (httpx.HTTPError, OSError)
 
 
 class EDGARService:
@@ -1011,6 +1021,71 @@ class EDGARService:
         await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
 
+    # Version de FORME du document de résultats caché. v1 = première version.
+    _EARNINGS_DOCUMENT_CACHE_VERSION = "v1"
+
+    async def get_earnings_document(
+        self,
+        symbol: str,
+        report: dict[str, Any],
+        document: str,
+        fallback_cik: Any,
+    ) -> dict[str, Any]:
+        """Le texte d'UN document de résultats d'un rapport apparié (13-2b).
+
+        `report` est une ligne de `earnings_documents.pair_reports`, déjà
+        choisie par la route sur l'index RÉSOLU : aucune recherche d'accession
+        ici. `document` vaut `release` (la pièce du 8-K apparié) ou `mdna`.
+
+        Cache 30 jours par accession et document : un dépôt EDGAR ne change
+        plus une fois publié. Seuls les résultats qui tiennent au document se
+        cachent (`CACHEABLE_REASONS`) ; une exception d'`edgartools` non.
+        """
+        if not os.environ.get("EDGAR_IDENTITY"):
+            raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
+
+        cache_key = Cache.build_key(
+            "edgar",
+            "earnings_document",
+            f"{report['accession_number']}:{document}",
+            self._EARNINGS_DOCUMENT_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        try:
+            read = await asyncio.wait_for(
+                self._run_metered(
+                    _fetch_earnings_document_sync,
+                    symbol.upper(),
+                    report,
+                    document,
+                    fallback_cik,
+                ),
+                timeout=EARNINGS_DOCUMENT_HARD_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            logger.warning(
+                "edgar earnings_document %s %s : plafond de %.0f s atteint",
+                symbol,
+                report["accession_number"],
+                EARNINGS_DOCUMENT_HARD_TIMEOUT_SECONDS,
+            )
+            raise SourceUnavailableError("edgar", "earnings_document timeout")
+        except EARNINGS_NETWORK_ERRORS as e:
+            # Panne réseau ou refus de la SEC : un 503, jamais un document
+            # « illisible » — c'est la leçon de la première lecture de 13-1,
+            # qui avait figé une panne DNS en 120 documents illisibles.
+            raise SourceUnavailableError(
+                "edgar", f"earnings_document failed: {type(e).__name__}"
+            )
+
+        result = earnings_documents.document_payload(report, document, **read)
+        if result["unavailable_reason"] in earnings_documents.CACHEABLE_REASONS:
+            await self.cache.set(cache_key, result, CACHE_TTL["earnings_document"])
+        return result
+
     # Version de FORME du jeu d'alertes caché. v1 = première version.
     #
     # À bumper dès qu'un TYPE entre ou sort de `filing_alerts.ALERT_TYPES`, ou
@@ -1077,6 +1152,105 @@ class EDGARService:
         appel réseau qu'il déclenche — même budget que le client httpx.
         """
         return await asyncio.to_thread(fn, *args, self.limiter)
+
+
+def _fetch_earnings_document_sync(
+    symbol: str,
+    report: dict[str, Any],
+    document: str,
+    fallback_cik: Any,
+    limiter: RateLimiter,
+) -> dict[str, Any]:
+    """Bloc synchrone : lit le communiqué ou le MD&A d'un rapport apparié.
+
+    Rend les arguments de `earnings_documents.document_payload` (hors
+    `report` et `document`) ; c'est elle qui décide de ce qui est servi.
+
+    Ce qui a été tranché par la Phase 0 de 13-1 (`resultats-texte.md`) :
+
+    - le communiqué est la pièce que retient **`edgartools` lui-même**
+      (`press_releases`) dans le 8-K apparié : 57 des 66 8-K 2.02 du panel en
+      portent une, **une seule chacun**. Un 2.02 sans pièce n'est jamais servi
+      comme communiqué ;
+    - le MD&A est `Part I, Item 2` d'un 10-Q — jamais « Item 2 », qui rend la
+      Partie II sur TTAN et MPWR — ou `management_discussion` d'un 10-K.
+
+    `Filing` est construit sur la ligne d'index, sans recherche d'accession
+    (même chemin que la gouvernance). Une exception d'`edgartools` sur le
+    document est NOMMÉE (`document_unreadable` et sa classe) ; une erreur
+    réseau (`EARNINGS_NETWORK_ERRORS`) remonte, pour finir en 503.
+    """
+    from edgar import Filing  # import local : pas d'edgartools au boot.
+
+    if document == "release":
+        source = report.get("release")
+        if source is None:
+            return {
+                "source_document": None,
+                "text": None,
+                "unavailable_reason": report.get("release_unavailable_reason")
+                or earnings_documents.REASON_NO_RELEASE_IN_WINDOW,
+            }
+    else:
+        source = report
+    cik = source.get("cik") or fallback_cik
+    source_document: dict[str, Any] = {
+        "form": source["form"],
+        "filing_date": source["filing_date"],
+        "accession_number": source["accession_number"],
+        "exhibit": None,
+        "document_type": None,
+        "edgar_url": governance.edgar_index_url(cik, source["accession_number"]),
+    }
+    try:
+        limiter.acquire_sync()
+        filing = Filing(
+            cik=int(str(cik)),
+            company=symbol,
+            form=source["form"],
+            filing_date=source["filing_date"],
+            accession_no=source["accession_number"],
+        )
+        limiter.acquire_sync()
+        obj = filing.obj()
+        if document == "mdna":
+            if source["form"] == "10-Q":
+                try:
+                    text = obj["Part I, Item 2"]
+                except KeyError:
+                    text = None
+            else:
+                text = obj.management_discussion
+            return {"source_document": source_document, "text": text}
+        releases = obj.press_releases
+        if releases is None or len(releases) == 0:
+            return {
+                "source_document": source_document,
+                "text": None,
+                "unavailable_reason": earnings_documents.REASON_NO_RELEASE_EXHIBIT,
+            }
+        exhibit = releases[0]
+        limiter.acquire_sync()
+        text = exhibit.text()
+        source_document["exhibit"] = exhibit.document
+        source_document["document_type"] = exhibit.attachment.document_type
+        return {"source_document": source_document, "text": text}
+    except EARNINGS_NETWORK_ERRORS:
+        raise
+    except Exception as e:  # noqa: BLE001 — nommée dans le payload, jamais avalée
+        logger.warning(
+            "edgar earnings_document %s %s illisible : %s: %s",
+            symbol,
+            source["accession_number"],
+            type(e).__name__,
+            e,
+        )
+        return {
+            "source_document": source_document,
+            "text": None,
+            "unavailable_reason": earnings_documents.REASON_DOCUMENT_UNREADABLE,
+            "error_class": type(e).__name__,
+        }
 
 
 def _is_company_not_found(exc: BaseException) -> bool:

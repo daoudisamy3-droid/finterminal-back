@@ -1,0 +1,402 @@
+"""13-2b : le texte d'un document de résultats, la route et l'outil MCP.
+
+Hors réseau. `edgartools` est remplacé par un faux module `edgar` : ce qui est
+épinglé, c'est CE QUE l'on demande à edgartools (la Partie I rubrique 2, jamais
+« Item 2 » ; la pièce `press_releases`) et ce qu'on sert de sa réponse. Les
+tailles des communiqués et MD&A de la Phase 0 13-1
+(`docs/phase0/resultats-texte-brut.json`) sont rejouées sur la règle du
+plafond.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+import types
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app.exceptions import SourceUnavailableError
+from app.services import earnings_documents as ed
+from app.services import governance
+from app.services.edgar import EDGARService, _fetch_earnings_document_sync
+from tests.conftest import FakeCache
+
+PHASE0 = Path(__file__).resolve().parents[1] / "docs" / "phase0"
+BRUT = json.loads((PHASE0 / "resultats-texte-brut.json").read_text(encoding="utf-8"))
+INDEX = json.loads((PHASE0 / "resultats-index.json").read_text(encoding="utf-8"))
+
+TENQ = {
+    "form": "10-Q", "report_date": "2026-09-30", "filing_date": "2026-11-05",
+    "accession_number": "0000821189-26-000227", "cik": None,
+    "release": {
+        "form": "8-K", "filing_date": "2026-11-05",
+        "accession_number": "0000821189-26-000226", "cik": None,
+        "items": ["2.02", "7.01", "9.01"], "has_item_901": True,
+    },
+    "release_unavailable_reason": None,
+}
+TENK = {**TENQ, "form": "10-K", "report_date": "2025-12-31"}
+
+
+# ---------------------------------------------------------------- module pur
+
+
+def test_the_payload_limit_is_the_mcp_relay_one():
+    from app.mcp_server import PAYLOAD_LIMIT_BYTES
+
+    assert ed.PAYLOAD_LIMIT_BYTES == PAYLOAD_LIMIT_BYTES
+
+
+def test_a_text_is_served_whole_with_its_size():
+    out = ed.document_payload(TENQ, "mdna", source_document={"form": "10-Q"}, text="é" * 5_000)
+    assert out["text"] == "é" * 5_000
+    assert out["chars"] == 5_000
+    assert out["unavailable_reason"] is None
+    # Mesuré avant d'écrire son propre nombre : quelques octets de moins.
+    assert 0 <= ed.served_bytes(out) - out["served_bytes"] <= 8
+    assert out["report"] == {k: TENQ[k] for k in ("form", "report_date", "filing_date", "accession_number")}
+
+
+def test_a_short_or_missing_mdna_is_a_named_null_never_the_text():
+    # K4 : 766 caractères, c'est la Partie II de TTAN, pas le MD&A.
+    short = ed.document_payload(TENQ, "mdna", source_document={}, text="x" * 766)
+    assert short["text"] is None
+    assert short["chars"] == 766
+    assert short["unavailable_reason"] == ed.REASON_MDNA_NOT_EXTRACTED
+    missing = ed.document_payload(TENQ, "mdna", source_document={}, text=None)
+    assert missing["chars"] is None
+    assert missing["unavailable_reason"] == ed.REASON_MDNA_NOT_EXTRACTED
+    assert ed.document_payload(TENQ, "mdna", source_document={}, text="x" * 2_000)["text"]
+
+
+def test_an_empty_release_is_no_exhibit():
+    out = ed.document_payload(TENQ, "release", source_document={}, text="")
+    assert out["text"] is None
+    assert out["unavailable_reason"] == ed.REASON_NO_RELEASE_EXHIBIT
+
+
+def test_a_reason_from_the_reader_wins_and_keeps_its_error_class():
+    out = ed.document_payload(
+        TENQ, "mdna", source_document={}, text=None,
+        unavailable_reason=ed.REASON_DOCUMENT_UNREADABLE, error_class="AttributeError",
+    )
+    assert out["unavailable_reason"] == ed.REASON_DOCUMENT_UNREADABLE
+    assert out["error_class"] == "AttributeError"
+    assert ed.REASON_DOCUMENT_UNREADABLE not in ed.CACHEABLE_REASONS
+
+
+def _brut_releases():
+    for doc in BRUT["documents"]:
+        for ex in doc.get("release_exhibits") or []:
+            if ex.get("bytes"):
+                yield doc["symbol"], ex["bytes"]
+
+
+def test_k3_replayed_every_eog_release_exceeds_every_other_passes():
+    """13-1 K3 : les 8 communiqués appariés d'EOG au-dessus du plafond, ceux
+    des six autres titres dessous (le plus lourd, RS, à 96 484 octets). Un
+    texte ASCII de `bytes - 2` caractères pèse exactement `bytes` au format
+    servi (les deux guillemets)."""
+    seen = {"over": set(), "under": set()}
+    for symbol, size in _brut_releases():
+        out = ed.document_payload(TENQ, "release", source_document={}, text="a" * (size - 2))
+        over = out["unavailable_reason"] == ed.REASON_EXCEEDS_PAYLOAD_LIMIT
+        seen["over" if over else "under"].add(symbol)
+        if over:
+            assert out["text"] is None and out["served_bytes"] > ed.PAYLOAD_LIMIT_BYTES - ed.ENVELOPE_RESERVE_BYTES
+    assert seen["over"] == {"EOG"}
+    assert seen["under"] == {"TMDX", "TTAN", "RS", "MPWR", "KEX", "ARDX"}
+
+
+def test_k3_replayed_every_extracted_mdna_is_served():
+    sizes = [d["mdna"]["bytes"] for d in BRUT["documents"] if (d.get("mdna") or {}).get("chars", 0) >= 2_000]
+    assert len(sizes) == 45
+    for size in sizes:
+        out = ed.document_payload(TENQ, "mdna", source_document={}, text="a" * (size - 2))
+        assert out["unavailable_reason"] is None
+
+
+def test_find_report_only_knows_served_reports():
+    rows = INDEX["symbols"]["KEX"]["rows"]
+    cols = ("form", "filingDate", "reportDate", "items", "accessionNumber")
+    pairs = ed.pair_reports({c: [r.get(c, "") for r in rows] for c in cols})
+    first = pairs["reports"][0]
+    assert ed.find_report(pairs, " " + first["accession_number"] + " ") is first
+    assert ed.find_report(pairs, first["release"]["accession_number"]) is None
+
+
+# ------------------------------------------------ la lecture (faux edgartools)
+
+
+class _Limiter:
+    def __init__(self):
+        self.calls = 0
+
+    def acquire_sync(self):
+        self.calls += 1
+
+
+class _Exhibit:
+    def __init__(self, text, document="ex99-1.htm", document_type="EX-99.1"):
+        self._text = text
+        self.document = document
+        self.attachment = types.SimpleNamespace(document_type=document_type)
+
+    def text(self):
+        return self._text
+
+
+class _Obj:
+    def __init__(self, sections=None, mdna=None, releases=None):
+        self.sections = sections or {}
+        self.management_discussion = mdna
+        self.press_releases = releases
+        self.asked: list[str] = []
+
+    def __getitem__(self, key):
+        self.asked.append(key)
+        return self.sections.get(key)
+
+
+@pytest.fixture
+def fake_edgar(monkeypatch):
+    state: dict[str, Any] = {"obj": None, "filings": [], "raise": None}
+
+    class Filing:
+        def __init__(self, **kwargs):
+            state["filings"].append(kwargs)
+
+        def obj(self):
+            if state["raise"] is not None:
+                raise state["raise"]
+            return state["obj"]
+
+    monkeypatch.setitem(sys.modules, "edgar", types.SimpleNamespace(Filing=Filing))
+    return state
+
+
+def test_a_10q_mdna_is_part_i_item_2_never_item_2(fake_edgar):
+    fake_edgar["obj"] = _Obj(sections={"Item 2": "partie II", "Part I, Item 2": None})
+    out = _fetch_earnings_document_sync("TTAN", TENQ, "mdna", "0001638826", _Limiter())
+    assert fake_edgar["obj"].asked == ["Part I, Item 2"]
+    assert out["text"] is None
+    assert fake_edgar["filings"][0]["accession_no"] == TENQ["accession_number"]
+    assert fake_edgar["filings"][0]["cik"] == 1638826  # repli sur le CIK de l'en-tête
+    assert out["source_document"]["edgar_url"] == governance.edgar_index_url(
+        "0001638826", TENQ["accession_number"]
+    )
+    assert out["source_document"]["edgar_url"]
+
+
+def test_a_10k_mdna_is_management_discussion(fake_edgar):
+    fake_edgar["obj"] = _Obj(mdna="m" * 3_000)
+    out = _fetch_earnings_document_sync("EOG", {**TENK, "cik": "0000821189"}, "mdna", None, _Limiter())
+    assert out["text"] == "m" * 3_000
+    assert fake_edgar["obj"].asked == []
+    assert out["source_document"]["form"] == "10-K"
+
+
+def test_the_release_is_the_first_press_release_of_the_paired_8k(fake_edgar):
+    fake_edgar["obj"] = _Obj(releases=[_Exhibit("EOG Reports Third Quarter 2026 Results")])
+    limiter = _Limiter()
+    out = _fetch_earnings_document_sync("EOG", TENQ, "release", "0000821189", limiter)
+    assert out["text"] == "EOG Reports Third Quarter 2026 Results"
+    assert out["source_document"]["accession_number"] == TENQ["release"]["accession_number"]
+    assert out["source_document"]["exhibit"] == "ex99-1.htm"
+    assert out["source_document"]["document_type"] == "EX-99.1"
+    assert fake_edgar["filings"][0]["form"] == "8-K"
+    assert limiter.calls == 3  # Filing, obj, pièce : chaque appel sous le budget SEC
+
+
+def test_an_8k_without_press_release_is_named(fake_edgar):
+    fake_edgar["obj"] = _Obj(releases=[])
+    out = _fetch_earnings_document_sync("EOG", TENQ, "release", "0000821189", _Limiter())
+    assert out["unavailable_reason"] == ed.REASON_NO_RELEASE_EXHIBIT
+
+
+def test_an_unpaired_report_reads_nothing(fake_edgar):
+    report = {**TENQ, "release": None, "release_unavailable_reason": ed.REASON_NO_RELEASE_IN_WINDOW}
+    out = _fetch_earnings_document_sync("EOG", report, "release", "0000821189", _Limiter())
+    assert out == {"source_document": None, "text": None, "unavailable_reason": ed.REASON_NO_RELEASE_IN_WINDOW}
+    assert fake_edgar["filings"] == []
+
+
+def test_an_edgartools_failure_is_named_a_network_failure_is_raised(fake_edgar):
+    # 13-1 : le 10-Q d'EOG du 2025-08-07 sort cette exception d'edgartools.
+    fake_edgar["raise"] = AttributeError("'NoneType' object has no attribute 'download'")
+    out = _fetch_earnings_document_sync("EOG", TENQ, "mdna", "0000821189", _Limiter())
+    assert out["unavailable_reason"] == ed.REASON_DOCUMENT_UNREADABLE
+    assert out["error_class"] == "AttributeError"
+    for exc in (httpx.ConnectError("getaddrinfo failed"), OSError("dns")):
+        fake_edgar["raise"] = exc
+        with pytest.raises(type(exc)):
+            _fetch_earnings_document_sync("EOG", TENQ, "mdna", "0000821189", _Limiter())
+
+
+# ------------------------------------------------------------- le service
+
+
+def _service(monkeypatch):
+    monkeypatch.setenv("EDGAR_IDENTITY", "test test@example.invalid")
+    return EDGARService("test-agent", FakeCache(), limiter=_Limiter())
+
+
+def test_a_document_result_is_cached_an_unreadable_one_is_not(monkeypatch):
+    service = _service(monkeypatch)
+    stored: dict[str, Any] = {}
+
+    async def fake_get(key):
+        return None
+
+    async def fake_set(key, value, ttl):
+        stored[key] = ttl
+
+    monkeypatch.setattr(service.cache, "get", fake_get)
+    monkeypatch.setattr(service.cache, "set", fake_set)
+    reads = iter([
+        {"source_document": {}, "text": "m" * 3_000},
+        {"source_document": {}, "text": None,
+         "unavailable_reason": ed.REASON_DOCUMENT_UNREADABLE, "error_class": "AttributeError"},
+    ])
+    monkeypatch.setattr("app.services.edgar._fetch_earnings_document_sync",
+                        lambda *a: next(reads))
+
+    ok = asyncio.run(service.get_earnings_document("EOG", TENQ, "mdna", "0000821189"))
+    assert ok["chars"] == 3_000
+    assert list(stored) == ["edgar:EARNINGS_DOCUMENT:0000821189-26-000227:MDNA:V1"]
+    assert stored[next(iter(stored))] == 2592000
+    bad = asyncio.run(service.get_earnings_document("EOG", TENQ, "mdna", "0000821189"))
+    assert bad["unavailable_reason"] == ed.REASON_DOCUMENT_UNREADABLE
+    assert len(stored) == 1
+
+
+def test_a_network_failure_is_a_503_not_a_document(monkeypatch):
+    service = _service(monkeypatch)
+
+    def boom(*a):
+        raise httpx.ConnectError("getaddrinfo failed")
+
+    monkeypatch.setattr("app.services.edgar._fetch_earnings_document_sync", boom)
+    with pytest.raises(SourceUnavailableError):
+        asyncio.run(service.get_earnings_document("EOG", TENQ, "mdna", "0000821189"))
+
+
+# ---------------------------------------------------------------- la route
+
+
+@pytest.fixture
+def client():
+    import app.main as main_module
+
+    with TestClient(main_module.app) as test_client:
+        yield test_client
+
+
+def _submissions(symbol):
+    rows = INDEX["symbols"][symbol]["rows"]
+    cols = ("form", "filingDate", "reportDate", "items", "accessionNumber")
+    return {"cik": "0000056047", "filings": {"recent": {c: [r.get(c, "") for r in rows] for c in cols}}}
+
+
+class _EdgarStub:
+    def __init__(self, symbol="KEX"):
+        self._index = _submissions(symbol)
+        self.read: list[tuple] = []
+
+    async def get_submissions_resolved(self, symbol):
+        return self._index, {"merged": False}
+
+    async def get_earnings_document(self, symbol, report, document, fallback_cik):
+        self.read.append((symbol, report["accession_number"], document, fallback_cik))
+        return ed.document_payload(report, document, source_document={}, text="m" * 3_000)
+
+    async def close(self):
+        pass
+
+
+def test_without_accession_the_route_serves_the_pairs_and_reads_nothing(client):
+    import app.main as main_module
+
+    stub = _EdgarStub()
+    main_module.app.state.edgar = stub
+    response = client.get("/api/v1/ticker/KEX/earnings-documents")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["source"] == "edgar" and body["family"] == "earnings_documents"
+    assert body["data"]["profile"] == "domestic"
+    assert len(body["data"]["reports"]) == 8
+    assert body["data"]["cik_source"] == {"merged": False}
+    assert stub.read == []
+
+
+def test_with_accession_the_route_reads_one_document(client):
+    import app.main as main_module
+
+    stub = _EdgarStub()
+    main_module.app.state.edgar = stub
+    acc = ed.pair_reports(_submissions("KEX")["filings"]["recent"])["reports"][0]["accession_number"]
+    response = client.get(f"/api/v1/ticker/KEX/earnings-documents?accession={acc}&document=mdna")
+    assert response.status_code == 200
+    assert response.json()["data"]["chars"] == 3_000
+    assert stub.read == [("KEX", acc, "mdna", "0000056047")]
+
+
+def test_an_accession_outside_the_served_reports_is_404(client):
+    import app.main as main_module
+
+    main_module.app.state.edgar = _EdgarStub()
+    response = client.get("/api/v1/ticker/KEX/earnings-documents?accession=0000000000-00-000000&document=release")
+    assert response.status_code == 404
+
+
+@pytest.mark.parametrize("query", ["accession=x", "document=mdna", "accession=x&document=pdf"])
+def test_half_a_document_request_is_422(client, query):
+    import app.main as main_module
+
+    main_module.app.state.edgar = _EdgarStub()
+    assert client.get(f"/api/v1/ticker/KEX/earnings-documents?{query}").status_code == 422
+
+
+def test_non_us_ticker_is_gated_404(client):
+    response = client.get("/api/v1/ticker/AIXA.DE/earnings-documents")
+    assert response.status_code == 404
+    assert response.json()["error"] == "out_of_coverage"
+
+
+def test_the_family_is_declared_in_both_routing_plans_and_reads_only_the_cik():
+    from app.routing import _INTL_ROUTING, _US_ROUTING, SEC_CIK_ONLY_FAMILIES
+
+    assert _US_ROUTING["earnings_documents"] == ["edgar"]
+    assert _INTL_ROUTING["earnings_documents"] == []
+    assert "earnings_documents" in SEC_CIK_ONLY_FAMILIES
+
+
+# ------------------------------------------------------------- l'outil MCP
+
+
+def test_the_tool_relays_only_the_parameters_given(monkeypatch):
+    from app import mcp_tools_ticker
+    from app.mcp_server import build_server
+
+    calls = []
+
+    async def fake_relay(path, params=None, **kw):
+        calls.append((path, params))
+        return {"http_status": 200, "body": {}}
+
+    monkeypatch.setattr(mcp_tools_ticker, "relay_get", fake_relay)
+    server = build_server()
+    asyncio.run(server.call_tool("ticker_earnings_documents", {"symbol": "KEX"}))
+    asyncio.run(server.call_tool(
+        "ticker_earnings_documents", {"symbol": "KEX", "accession": "a", "document": "mdna"}
+    ))
+    assert calls == [
+        ("/api/v1/ticker/KEX/earnings-documents", None),
+        ("/api/v1/ticker/KEX/earnings-documents", {"accession": "a", "document": "mdna"}),
+    ]

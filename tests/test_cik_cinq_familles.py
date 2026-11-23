@@ -515,6 +515,24 @@ def test_filings_search_queries_one_cik_when_nothing_is_merged():
     assert params["q"] == ["climate"]
 
 
+def test_bounded_search_never_sends_an_absent_value():
+    """R19-1 : une phrase ou une date absente ne part pas en paramètre vide.
+
+    R19-0 lisait sans `q` et sans le moindre `q=` : c'est ce qui a donné les
+    comptes complets (284 8-K sur 284). Un `q=` vide serait une autre requête.
+    """
+    seen: list[str] = []
+    svc = _service(_handler(seen))
+    _run(svc.search_filings_bounded("EOG", None, "8-K", None, None, 0))
+
+    search = [url for url in seen if "efts.sec.gov" in url]
+    assert len(search) == 1
+    params = parse_qs(urlparse(search[0]).query, keep_blank_values=True)
+    assert "q" not in params and "dateRange" not in params and "startdt" not in params
+    assert params["forms"] == ["8-K"] and params["from"] == ["0"]
+    assert params["ciks"] == ["0000821189"]
+
+
 def test_the_substituted_path_pays_exactly_the_measured_calls():
     """Chemin d'échec : companyfacts × 2, index full-text, `submissions` du candidat.
 

@@ -59,6 +59,7 @@ from app.services import (
     equity_models,
     eur_equivalent,
     filing_alerts,
+    filings_search,
     intraday_volatility,
     listing_metadata,
     news_name_search,
@@ -2131,14 +2132,30 @@ async def get_filings(
 @router.get("/{symbol}/filings/search")
 async def search_filings(
     symbol: str,
-    q: str = Query(..., min_length=1),
+    q: str | None = Query(None),
+    forms: str | None = Query(None, description="Formulaires, séparés par des virgules (8-K,10-Q)"),
+    items: str | None = Query(None, description="Items de 8-K, séparés par des virgules (5.02,2.02)"),
+    start: str | None = Query(None, description="Début de fenêtre, AAAA-MM-JJ"),
+    end: str | None = Query(None, description="Fin de fenêtre, AAAA-MM-JJ"),
+    offset: int = Query(0, ge=0, le=9900),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
-    """Recherche textuelle dans les filings SEC. Non-US → 404 `out_of_coverage`.
+    """Recherche dans les filings SEC. Non-US → 404 `out_of_coverage`.
 
     Interroge les DEUX CIK quand la table pointe une entité vide : `efts.sec.gov`
     accepte une liste de CIK, donc l'union tient dans le même appel qu'avant.
+
+    R19-1 : `q` devient facultatif dès qu'une borne est posée (`forms`, ou
+    `start` et `end`). `items` exige la fenêtre : la SEC ignore ce filtre
+    (`docs/phase0/recherche-filtree.md` §5), la route lit toutes les pages de
+    la fenêtre (plafond nommé dans `filter`) et ne garde que les dépôts qui
+    portent au moins un des items demandés. Paramètres illisibles → 422 avec
+    son étiquette, avant tout appel à la SEC.
     """
+    try:
+        bounds = filings_search.parse_bounds(q, forms, items, start, end)
+    except filings_search.InvalidSearch as e:
+        raise HTTPException(422, {"error": e.error, "detail": e.detail})
     _, edgar, _ = services
     plan = await _require_sec_cik_coverage(
         symbol, "Recherche plein-texte dans les filings SEC", "filings", edgar
@@ -2147,7 +2164,7 @@ async def search_filings(
         symbol,
         "filings",
         fmp_func=None,
-        edgar_func=lambda s: edgar.search_filings(s, q),
+        edgar_func=lambda s: filings_search.search(edgar, s, bounds, offset),
         yf_func=None,
         plan=plan,
     )

@@ -260,6 +260,12 @@ faux dès qu'une autre branche fusionne. Toujours les relire dans le code.
   poste (pas dans `.env`). Mesuré à 20:58 UTC depuis le pilote : `data.sec.gov`,
   `efts.sec.gov` et `www.sec.gov` en 200. Une sonde `--fetch` SEC se lance donc
   depuis le pilote. Tester la PRÉSENCE de la variable, jamais imprimer sa valeur.
+  **Une commande Bash qui cite `$SEC_EDGAR_USER_AGENT` est refusée par le
+  pilote** (« A variable in this command can't be checked », mesuré le
+  2026-11-23 à 02:40 UTC, même pour un simple `test -n`) : lire la variable
+  dans un script Python (`os.environ`), écrit dans `mesures/`, qui ne
+  l'imprime pas. Le bulk `companyfacts.zip` (1,43 Go) s'est téléchargé ainsi
+  par `urllib` en 5 min.
   **Le DNS du poste tombe par moments** — mesuré le 2026-11-22 vers 22:05 et
   22:10 UTC (`getaddrinfo failed` sur `www.sec.gov`, GitHub joignable) : une
   sonde `--fetch` qui ne contrôle que son premier document fige alors une

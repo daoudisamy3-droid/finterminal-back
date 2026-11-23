@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 12:40 UTC",
-      "reveil_precedent": "2026-11-23 12:40 UTC (pilote local, Sonnet) — R12-2 noté livré (front#149)",
-      "reveil_prochain": "Ligne back : R19 ou R14-0 ; front ensuite : R13-3, R38-2 ou R39-2",
+      "mis_a_jour": "2026-11-23 13:00 UTC",
+      "reveil_precedent": "2026-11-23 13:00 UTC (pilote local, Opus) — R14-0 mesuré, fonds islamiques US lus sur N-PORT (#506)",
+      "reveil_prochain": "Front (alternance) : R13-3, R38-2 ou R39-2 ; back ensuite : R14-1 ou R19",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 230 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 231 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 274 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -169,8 +169,8 @@
     { "ref": "R13-1b", "type": "lot", "titre": "Dilution à venir — le signe d'ATM au plein texte", "etat": "LIVRÉ", "pr": "#504", "note": "Arbitrage #502 tranché par Daoudi (option C) : atm_program à côté de data dans /quality, deux lignes jamais additionnées — 424B5 de trois ans qui portent l'expression, puis enregistrements qui la portent. B4 passe : une requête à cinq formes, deux appels par titre. Relu sur la SEC : MSTR 31 + 1, RIOT 2 + 1, ARDX 0 + 1, CRWD 0 + 1. Payload MCP à vérifier après déploiement." },
     { "ref": "R13-2", "type": "lot", "titre": "Dilution à venir — l'affichage dans l'onglet Qualité", "etat": "LIVRÉ", "pr": "front#89", "note": "Front, l'étagère seule (#291) ; l'ATM après R13-1b. Fixture produite par la vraie route." },
     { "ref": "R13-3", "type": "lot", "titre": "Dilution à venir — le programme ATM dans l'onglet Qualité", "etat": "PRÊT", "pr": "—", "note": "Front, pilote local : fixture produite par la vraie route (MSTR, CRWD, EOG). Deux lignes séparées (#502), chaque dépôt avec son lien ; une mention, jamais « dilution » ; count null = recherche incomplète, jamais 0." },
-    { "ref": "R14-0", "type": "lot", "titre": "Présence dans les fonds islamiques US — Phase 0", "etat": "PRÊT", "pr": "—", "note": "contact SEC posé sur le poste le 2026-11-22 à 19:05 UTC (#339 fermé) ; joint le 2026-11-22 à 20:58 UTC depuis le pilote : data.sec.gov 200, efts.sec.gov 200, www.sec.gov 200. Sonde et protocole livrés (docs/phase0/fonds-islamiques.md) ; le MCP ne résout pas SPUS ni HLAL. Lecture SEC à lancer sur le poste de Daoudi : .venv/Scripts/python -m scripts.measure_fonds_islamiques --fetch, puis committer fonds-islamiques-brut.json et fonds-islamiques.json. Critères C1 à C5 fixés d'avance ; rapprochement par ISIN puis CUSIP, jamais par le nom." },
-    { "ref": "R14-1", "type": "lot", "titre": "Présence dans les fonds islamiques US — le bloc servi", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-0 : forme et clé tranchées par C3 et C5." },
+    { "ref": "R14-0", "type": "lot", "titre": "Présence dans les fonds islamiques US — Phase 0", "etat": "LIVRÉ", "pr": "#506", "note": "Lu le 2026-11-23 à 12:36 UTC depuis le pilote : C1 à C4 passent, C5 lecture à la requête (7 documents, 734 Ko, 1,77 s), rapprochement par ISIN seul. Rapports au 2026-08-31 (84 j) : EOG dans SPUS et HLAL (0,20 %), CRWD dans SPUS (0,61 %), RIO dans Amana Developing World (3,69 %). La sonde lisait repPdEnd (fin d'exercice, âges de -189 j) : âge lu sur repPdDate." },
+    { "ref": "R14-1", "type": "lot", "titre": "Présence dans les fonds islamiques US — le bloc servi", "etat": "PRÊT", "pr": "—", "note": "R14-0 livré (#506) : lecture à la requête des sept rapports N-PORT, cache d'un jour, clé ISIN, date du rapport repPdDate, série sans action servie null (no_equities). Reste à trancher le titre sans ISIN connu du back." },
     { "ref": "R14-2", "type": "lot", "titre": "Présence dans les fonds islamiques US — l'affichage dans l'onglet Halal", "etat": "BLOQUÉ", "pr": "—", "note": "Après R14-1. Front : fixture produite par la vraie route ; jamais un verdict." },
     { "ref": "R15", "type": "lot", "titre": "Initiés et détenteurs hors US : major_holders, insider_purchases, insider_roster_holders", "etat": "LIVRÉ", "pr": "lot 7b", "note": "Clos sans code le 2026-11-16 : déjà servi par /holders (lot 7b), revérifié au MCP sur AIXA.DE (62,71 %, 10 fonds). insider_purchases refusé hors US (0/30), /insiders reste fermé." },
     { "ref": "R16-0", "type": "lot", "titre": "Accumulation d’un bloc 13D/G — Phase 0 : la comparaison au dépôt précédent", "etat": "LIVRÉ", "pr": "#296", "note": "Les trois critères tombent : 2 lignes lisibles sur 64 portent un CIK de détenteur ; le pourcentage bouge sans qu'une action change (CVI 70,8 -> 64,1 %). docs/phase0/blocs-13dg.md" },
@@ -321,6 +321,7 @@
     { "ref": "D25", "type": "dette", "titre": "un trimestre 10-Q saisi en milliers passe quand son neuf-mois est déposé sous un autre tag", "etat": "BLOQUÉ", "pr": "#499", "note": "Deux règles refusées sur mesure : aucune ne sait lequel des deux chiffres est saisi en milliers. Rouvrir seulement sous un protocole neuf au juge indépendant (le même trimestre redéposé en comparatif par le 10-Q suivant). D25-1 LIVRÉE #499 — règle du pont refusée : 25 refus sur 17 émetteurs, 8 confirmés seulement (K3 32 %, seuil 95 %) ; dans 14 cas sur 25 c'est l'autre tag qui est en milliers, quatorze chiffres justes auraient été retirés. BKTI T1 2024 reste servi à 18 231 $, marqué sans recoupement. D25-0 LIVRÉE #498 — règle du triplet coalescé refusée sur 15 896 émetteurs : BKTI attrapé (K1), mais 84,3 % de concordants entre tags (K2, seuil 90 %) et 14 refus confirmés sur 15 (K3, seuil 95 %) — CIK 787253 aurait perdu un trimestre juste. Rien dans app/." }
   ],
   "journal": [
+    { "date": "2026-11-23 13:00 UTC", "etape": "Pilote local (Opus) : R14-0, les fonds islamiques US lus sur N-PORT", "resultat": "Les rapports officiels de SPUS, HLAL, UMMA et Amana se lisent et se rapprochent de tes titres : au 31/08/2026, EOG est dans SPUS et HLAL, CRWD dans SPUS, RIO dans Amana Developing World. Rien à l'écran avant R14-2.", "suite": "Front (alternance) : R13-3, R38-2 ou R39-2 ; puis R14-1." },
     { "date": "2026-11-23 12:40 UTC", "etape": "Pilote local (Sonnet) : R12-2 noté livré (front#149)", "resultat": "Sur la fiche d'une action, Financiers › Qualité montre maintenant quel cabinet audite les comptes et si les contrôles internes sont attestés, tels que déposés. Page : /actions/RIO/financiers/qualite.", "suite": "Ligne back (alternance) : R19 ou R14-0." },
     { "date": "2026-11-23 11:50 UTC", "etape": "Pilote local (Opus) : R13-1b, le programme ATM servi dans /quality (#504)", "resultat": "Réponse de Daoudi à #502 appliquée : ventes déposées et programme annoncé sur deux lignes séparées. Une requête à cinq formes mesurée avant le code (B4 passe). Sur la vraie SEC : MSTR 31 ventes déposées + 1 enregistrement, CRWD 0 + 1.", "suite": "Front : R12-2 ou R13-3 (onglet Qualité) ; R19 passe PRÊT." },
     { "date": "2026-11-23 11:20 UTC", "etape": "Pilote local (Opus) : R13-1b, la borne du signe d'ATM mesurée", "resultat": "La lecture SEC retrouve les 31 suppléments de vente de MSTR sur trois ans (R13-0 en voyait 9). Une question de fond posée à Daoudi (#502) avant tout code.", "suite": "R12-2 (front, onglet Qualité) ; R13-1b après la réponse de #502." },

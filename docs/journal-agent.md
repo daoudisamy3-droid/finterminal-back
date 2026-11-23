@@ -4,7 +4,7 @@
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:40 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `#516` (R34-1a) fusionnée.
 - **Étape** : dernière livrée = R34-1a (back) ; aucune ligne `F…` `PRÊT` (la règle d'alternance du pilote ne nomme que les `F…`) → première ligne back `PRÊT` : **R34-1b**. Le réveil d'avant proposait R39-2 : elle reste la prochaine.
-- **Fait** : `GET /api/v1/ticker/{symbol}/presented-statements` et `ticker_presented_statements` (120 outils, 14 assertions dans 11 fichiers). Lit la seule table ; trois absences nommées (`out_of_coverage`, `not_in_dataset`, `store_unreachable`), jeu périmé servi `stale: true`. 15 tests sur un jeu écrit par le vrai job depuis le gel.
+- **Fait** : `#517` — `GET /api/v1/ticker/{symbol}/presented-statements` et `ticker_presented_statements` (120 outils, 14 assertions dans 11 fichiers). Lit la seule table ; trois absences nommées (`out_of_coverage`, `not_in_dataset`, `store_unreachable`), jeu périmé servi `stale: true`. 15 tests sur un jeu écrit par le vrai job depuis le gel.
 - **Trouvé** : le gel de R34-0 ne porte aucun `preferred_signs` (0 ligne à −1 sur 13 titres) ; le signe n'existe qu'en production depuis R34-1a.
 - **Vérification MCP** impossible avant le premier passage du job (dimanche 2026-11-29 04:00 UTC, service `cron-presented-statements` toujours à créer par Daoudi).
 - **Suite** : front : R39-2 ; R34-2 une fois le jeu écrit en production.

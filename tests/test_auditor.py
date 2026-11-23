@@ -396,6 +396,10 @@ class _RouteEdgar(_Edgar):
     async def get_fundamentals_long(self, symbol: str) -> Any:
         raise SourceUnavailableError("edgar", "scores hors sujet ici")
 
+    async def search_filings_bounded(self, *_: Any) -> Any:
+        # R13-1b : la route lit aussi le plein texte pour `atm_program`, hors sujet ici
+        raise SourceUnavailableError("edgar", "plein texte hors sujet ici")
+
 
 @pytest.fixture
 def client() -> TestClient:

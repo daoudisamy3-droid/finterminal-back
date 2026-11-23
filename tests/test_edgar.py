@@ -289,6 +289,20 @@ def test_search_filings_cannot_inject_extra_params():
     assert "forms" not in params
 
 
+def test_bounded_search_passes_its_bounds_as_params_never_in_the_url():
+    """R13-1b : formes, dates et page en `params`, la phrase reste UNE valeur."""
+    captured: list[httpx.Request] = []
+    svc = _service(_capture_search_handler(captured))
+    _run(svc.search_filings_bounded(
+        "EOG", '"at-the-market"&forms=10-K', "424B5,S-3", "2023-11-23", "2026-11-23", 100))
+
+    params = parse_qs(urlparse(str(captured[0].url)).query, keep_blank_values=True)
+    assert params == {
+        "q": ['"at-the-market"&forms=10-K'], "ciks": ["0000821189"], "forms": ["424B5,S-3"],
+        "dateRange": ["custom"], "startdt": ["2023-11-23"], "enddt": ["2026-11-23"], "from": ["100"],
+    }
+
+
 def test_search_filings_encodes_spaces():
     captured: list[httpx.Request] = []
     svc = _service(_capture_search_handler(captured))

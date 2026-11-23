@@ -793,16 +793,42 @@ class EDGARService:
         appel de plus sur un cache `submissions` froid, et zéro sinon** — c'est
         la même clé, le même TTL de 24 h et le même objet que `/filings`.
         """
-        index, source = await self.get_submissions_resolved(symbol)
-        ciks = str((index or {}).get("cik") or await self.get_cik(symbol)).zfill(10)
-        if source.get("merged") and source.get("reporting_cik"):
-            ciks = f"{ciks},{source['reporting_cik']}"
+        ciks = await self._search_ciks(symbol)
         return await self._get(
             SEC_EDGAR_SEARCH_URL,
             "filings_search",
             f"{symbol}:{query}:{ciks}:{self._FILINGS_SEARCH_CACHE_VERSION}",
             "filings",
             params={"q": query, "ciks": ciks},
+        )
+
+    async def _search_ciks(self, symbol: str) -> str:
+        """Le ou les CIK à passer à `efts.sec.gov` (le déclarant en plus si fusion)."""
+        index, source = await self.get_submissions_resolved(symbol)
+        ciks = str((index or {}).get("cik") or await self.get_cik(symbol)).zfill(10)
+        if source.get("merged") and source.get("reporting_cik"):
+            ciks = f"{ciks},{source['reporting_cik']}"
+        return ciks
+
+    async def search_filings_bounded(
+        self, symbol: str, query: str, forms: str, start: str, end: str, offset: int = 0
+    ) -> Any:
+        """Une page du plein texte borné par formes et dates (R13-1b).
+
+        Borne mesurée depuis le poste (`docs/phase0/dilution-atm.md` §7-§8) :
+        chez MSTR, `forms=424B5` sur trois ans rend 31 suppléments sur les 31 de
+        l'index, `relation` = `eq`, là où le plein texte sans borne n'en voyait
+        que 9 ; et un seul `forms` à cinq valeurs rend ce que rendaient les
+        requêtes séparées. Pages de 100 par `offset`.
+        """
+        ciks = await self._search_ciks(symbol)
+        return await self._get(
+            SEC_EDGAR_SEARCH_URL,
+            "filings_search_bounded",
+            f"{symbol}:{query}:{forms}:{start}:{end}:{offset}:{ciks}:v1",
+            "filings",
+            params={"q": query, "ciks": ciks, "forms": forms, "dateRange": "custom",
+                    "startdt": start, "enddt": end, "from": offset},
         )
 
     # ------------------------------------------------------------------

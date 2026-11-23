@@ -276,6 +276,10 @@ class _Edgar:
             raise self.error
         return self.result, {"merged": False}
 
+    async def search_filings_bounded(self, *_: Any) -> Any:
+        # R13-1b : la route lit aussi le plein texte pour `atm_program`, hors sujet ici
+        raise SourceUnavailableError("edgar", "plein texte hors sujet ici")
+
 
 def test_out_of_us_coverage_costs_no_call():
     edgar = _Edgar(result=_index_from_gel("EOG"))

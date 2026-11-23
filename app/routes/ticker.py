@@ -50,6 +50,7 @@ from app.routing import (
 from app.services import (
     also_viewed,
     analysts,
+    atm_program,
     auditor,
     calendar_dates,
     comment_letters,
@@ -802,6 +803,13 @@ async def get_quality_scores(
     `false` (`docs/phase0/auditeur.md`). `null` avec
     `auditor_unavailable_reason` hors couverture, sans rapport annuel ou
     XBRL illisible.
+
+    `atm_program` est servi à côté (R13-1b) : les mentions d'un programme de
+    vente au fil du marché au plein texte borné de la SEC, sur DEUX lignes
+    jamais additionnées (`#502`) — les suppléments `424B5` qui la portent,
+    puis les enregistrements qui la portent. Une mention, jamais une émission
+    ni un nombre d'actions. `count` est `null` avec sa raison si une requête
+    n'est pas complète (`docs/phase0/dilution-atm.md` §7-§8).
     """
     _, edgar, yfsvc = services
     payload = await _route(
@@ -817,14 +825,17 @@ async def get_quality_scores(
             else None
         ),
     )
-    (shelf, shelf_reason), (audit, audit_reason) = await asyncio.gather(
+    (shelf, shelf_reason), (audit, audit_reason), (atm, atm_reason) = await asyncio.gather(
         shelf_registration.read_shelf_registration(symbol.upper(), edgar),
         auditor.read_auditor(symbol.upper(), edgar),
+        atm_program.read_atm_program(symbol.upper(), edgar),
     )
     payload["shelf_registration"] = shelf
     payload["shelf_registration_unavailable_reason"] = shelf_reason
     payload["auditor"] = audit
     payload["auditor_unavailable_reason"] = audit_reason
+    payload["atm_program"] = atm
+    payload["atm_program_unavailable_reason"] = atm_reason
     return payload
 
 

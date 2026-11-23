@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 06:40 UTC",
-      "reveil_precedent": "2026-11-23 06:40 UTC (pilote local, Opus) — R2-1, le module du témoin trimestriel 10-Q (#493)",
-      "reveil_prochain": "F23 côté front (contribution de chaque ligne au risque), puis R2-2",
+      "mis_a_jour": "2026-11-23 07:05 UTC",
+      "reveil_precedent": "2026-11-23 07:05 UTC (pilote local, Opus) — F23 clos sans code : la contribution au risque est à l'écran depuis front#73",
+      "reveil_prochain": "R2-2 côté back (servir le témoin trimestriel 10-Q), puis la prochaine ligne front PRÊT",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 222 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 272 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 223 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 273 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 1 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
@@ -132,6 +132,7 @@
     { "ref": "F19", "type": "lot", "titre": "Front — logo définitif", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Logo provisoire (piste A) en place ; Daoudi a « une autre idée »." },
     { "ref": "F21", "type": "lot", "titre": "Front — correctif : le panier de la taille lit les noms v2 (D15)", "etat": "LIVRÉ", "pr": "front#83", "note": "Fusionnée le 2026-11-16 à 12:12 UTC : le panier lit les noms v2 et garde le repli v1. L'ordre prévu n'a pas été tenu : #278 a fusionné à 11:56, seize minutes avant, donc le panier a pu manquer en production entre les deux déploiements. Payload v2 relu au MCP à 12:20 UTC." },
     { "ref": "F22", "type": "lot", "titre": "Front — onglet Séances : les places ajoutées depuis F13 et leurs mentions", "etat": "LIVRÉ", "pr": "front#120", "note": "Fusionnée le 2026-11-21 à 06:39 UTC. Marchés › Séances affiche les neuf places servies (Francfort, Sydney, Hong Kong, Paris en plus des cinq de F13), pause de Hong Kong comprise ; « places sans état » ne garde que Séoul. opening_note (Sydney) et closing_note (Paris) rendues mot pour mot, null ailleurs. Fixture régénérée par la vraie route, recoupée au MCP ; build 0, 68 check:* à 0 (check:markets-sessions 51 → 67), smoke 22/22. Page : /markets." },
+    { "ref": "F23", "type": "lot", "titre": "Front — contribution de chaque ligne au risque (remplace la frontière efficiente)", "etat": "LIVRÉ", "pr": "front#73", "note": "Clos sans code le 2026-11-23 : la carte est à l'écran depuis le 2026-10-10 (Portefeuille › Risque). Payload portfolio_risk v9 relu au MCP, champs lus tous présents ; check:risk-contribution 0 (219 vérifications)." },
     { "ref": "F20", "type": "lot", "titre": "Front — correctif : l'en-tête de la fiche affiche « P/E TTM — »", "etat": "LIVRÉ", "pr": "front#77", "note": "L'en-tête lisait le P/E dans /quote, qui n'en porte aucun ; il lit maintenant /ratios comme la carte Synthèse (AAPL 39,7, EOG 10,2). check:header-pe 20 vérifications." },
     { "ref": "R1", "type": "lot", "titre": "Passer yfinance en 1.x, ou corriger la compatibilité pandas 3", "etat": "BLOQUÉ", "pr": "—", "note": "Socle technique. OUVERTE À DESSEIN dans l'artefact : bascule refusée sur mesure le 04/10 (en 1.7 un symbole inconnu ne lève plus, les routes rendraient 200 creux). Ne se rouvre que si les conditions écrites dans docs/yfinance-1x-arbitrage.md sont remplies." },
     { "ref": "R2", "type": "lot", "titre": "Trimestriel et TTM américains (faits 10-Q + TTMCalculator)", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-23 en R2-0 / R2-0b / R2-1 / R2-2 / R2-3. Option B tranchée par Daoudi sur #408 (10-Q officiels en témoin de Yahoo)." },
@@ -318,6 +319,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
+    { "date": "2026-11-23 07:05 UTC", "etape": "Pilote local (Opus) : F23, la contribution de chaque ligne au risque", "resultat": "Déjà à l'écran depuis le 10 octobre (Portefeuille › Risque). Relu sur les chiffres servis aujourd'hui : TMDX 25,51 % du capital pour 39,53 % du risque, AIXTRON (deux lignes) 19,41 % pour 20,50 %, RIO 11,82 % pour 2,94 %. Clos sans code.", "suite": "R2-2 côté back (servir le témoin trimestriel)." },
     { "date": "2026-11-23 06:40 UTC", "etape": "Pilote local (Opus) : R2-1, le module du témoin trimestriel 10-Q", "resultat": "FinTerminal lit les trimestres officiels déposés à la SEC, déclarés seulement, vérifiés par le cumul de neuf mois. Rejoués sur les douze titres de la mesure : mêmes 2 491 valeurs, 162 sur 168 recoupent Yahoo. EOG avril-juin 2026, vide chez Yahoo : 8 620 M$ de chiffre d'affaires, 2 724 M$ de bénéfice. #493.", "suite": "F23 côté front ; puis R2-2 (servir le témoin)." },
     { "date": "2026-11-23 05:50 UTC", "etape": "Pilote local (Opus) : R2-0b, l'accord 10-Q / Yahoo remesuré, postes appariés d'avance", "resultat": "Sur douze titres neufs, 139 trimestres officiels sur 142 recoupent Yahoo (97,89 %), 0 erreur d'échelle ; les 3 écarts sont le chiffre d'affaires d'Exxon, qui y compte ses autres revenus. Trouvé : la règle « un seul tag » laissait le chiffre d'affaires de MSFT, JNJ, HD, NUE, NEE et JPM sans valeur ; lu période par période, 162 sur 168.", "suite": "F3-f côté front ; puis R2-1 (le témoin trimestriel servi à côté de Yahoo)." },
     { "date": "2026-11-23 05:25 UTC", "etape": "Pilote local (Opus) : R2-0, les comptes trimestriels officiels américains mesurés", "resultat": "Sur près de 6 000 sociétés, les rapports trimestriels officiels sont presque toujours à la bonne échelle et cohérents ; ils comblent le trimestre d'avril-juin 2026 d'EOG que Yahoo n'a pas. Mais le quatrième trimestre ne se reconstitue pas de façon fiable, et l'accord avec Yahoo bute sur des lignes qui ne mesurent pas la même chose.", "suite": "F3-f côté front ; R2-0b (seconde mesure, lignes appariées d'avance)" },

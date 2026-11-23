@@ -944,6 +944,12 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # a jusqu'à douze mois quand tout va bien. Colonne qu'aucun autre jeu
         # ne partage.
         "presented_statements",
+        # Défauts de livraison (R40-1a) : le TREIZIÈME, entré EN MÊME TEMPS que
+        # ses tables et son job. Daté par le jour de la VÉRIFICATION
+        # (`fails_to_deliver_files.checked_on`) et non par la date de
+        # règlement, que la SEC publie deux fois par mois sans date garantie.
+        # Colonne qu'aucun autre jeu ne partage.
+        "fails_to_deliver",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

@@ -106,3 +106,35 @@ distincts : un nombre (défaut publié), `0` (date couverte, titre du champ, pas
 de ligne : la page le cite) et `out_of_coverage` (titre hors champ). Les deux
 phrases de la page accompagnent la réponse (« not a daily amount », « not
 evidence of [...] naked short selling »).
+
+## 6. Un an de fichiers, avant d'écrire le jeu (R40-1a)
+
+Lu le 2026-11-23 vers 22:55 UTC depuis le pilote, les 24 derniers fichiers
+listés par la page (`202511a` à `202610b`), tout le marché :
+
+    python -m scripts.refresh_fails_to_deliver --dry-run --symbols RIO,EOG,...   # contrôles, panel
+    python -m scripts.measure_fails_deliver_annee                                # ce qui casserait la clé
+
+- **Les deux contrôles de queue tiennent sur 24 fichiers sur 24** : le compte
+  de lignes ET la quantité totale (« Trailer total quantity of shares »)
+  égalent ce qui est lu. Le job refuse donc un fichier où l'un des deux manque
+  ou ne tient pas.
+- **Panel sur un an : 1 312 lignes** (AAPL 179, NVO 143, XOM 148, KEX 26),
+  0 pour AIXA.DE et 6525.T.
+- **XOM change de CUSIP dans l'année** : `30231G102` du 2025-11-06 au
+  2026-07-02 (94 lignes), `30233Q108` du 2026-07-06 au 2026-10-30 (54). Les
+  treize autres titres US du panel gardent un seul CUSIP.
+- **Quatre couples (symbole, date) portent deux lignes** sur tout le marché :
+  TTE le 2025-12-08, AZN le 2026-02-02, PSQH le 2026-07-13, HCWC le
+  2026-08-31. **La clé de la table porte donc le CUSIP** : sans lui, le jeu
+  entier aurait été refusé le jour où un titre suivi tombe dans ce cas. Que
+  faire de deux lignes un même jour (les servir côte à côte, jamais les
+  sommer) se décide à R40-1b.
+- 3 lignes sans symbole ; plus grande quantité 496 037 937 (sous 2³¹, gardée
+  en `BigInteger`).
+
+**Décisions de R40-1a** : périmètre = titres suivis (watchlist et positions
+ouvertes, comme R34-1a) ; fenêtre = 24 fichiers ; jeu remplacé entier en une
+transaction, ce qui garantit que toutes les dates couvertes ont été lues pour
+tous les symboles de `symbols` — la condition du zéro cité ; job hebdomadaire
+(mercredi 05:00 UTC), la SEC ne garantissant aucune date de publication.

@@ -117,6 +117,7 @@ publication ni sur une habitude. C'est la même règle que les TTL de cache.
 | `b3_universe` | `universe_b3_listed` | `0 2 1 * *` | les nouvelles cotations brésiliennes se comptent par unités chaque mois ; 134 appels et ~63 s ne justifient pas plus rare, et un trimestre laisserait une introduction invisible 90 jours | Railway |
 | `fund_valuation` | `fund_valuation` | `30 23 * * 1-5` | la seule donnée du dépôt qu'on ne peut PAS reconstruire : la clôture servie demain pour aujourd'hui n'est plus celle qu'on aurait lue ce soir | Railway |
 | `exclusions` | `exclusions` | `0 4 * * 6` | sept listes publiées dont trois bougent par mois ; l'empreinte SHA-256 décide de l'écriture, donc la cadence ne coûte qu'un téléchargement | Railway |
+| `fails_to_deliver` | `fails_to_deliver` | `0 5 * * 3` | deux fichiers SEC par mois, sans date garantie : une semaine de retard au plus ; rien de neuf = une page lue | Railway |
 
 **`universe` REFUSE d'écrire tant que `universe.isin` n'existe pas en base**,
 depuis le lot 2 bis de la liste d'exclusion (2026-11-01). Le job sort en code 2
@@ -517,6 +518,32 @@ seuil d'âge (10 jours) porte sur `checked_on`.
 dimanche 04:00 UTC passé sans exécution (le 2026-11-29), `/health` sert
 `expected_run_observed: false` sur `presented_statements` et `cron-watchdog`
 sort en 1. Comportement voulu, comme pour `cron-regime`.
+
+### c octies. Le service HEBDOMADAIRE des défauts de livraison — `cron-fails-to-deliver`
+
+Ajouté par `feat/r40-1a-defauts-livraison-jeu` (R40-1a ; décision :
+`docs/phase0/fails-to-deliver.md` §5 et §6). **À créer après la fusion**, même
+procédure que **c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-fails-to-deliver` | `python -m scripts.scheduled_refresh --job fails_to_deliver` | `0 5 * * 3` |
+
+**Variables du service** : `DATABASE_URL` comme les autres crons, **et
+`EDGAR_IDENTITY`** (référence à la variable de `finterminal-back`) — sans
+contact déclaré la SEC refuse, et le job sort en 2 sans rien lire. Aucun
+`ALTER TABLE` : `fails_to_deliver` et `fails_to_deliver_files` sont neuves.
+
+**Mercredi 05:00 UTC** : aucun autre job de la grille à cette minute sur deux
+ans (vérifié par un test). Chaque passage lit la page (~420 Ko) ; il ne
+télécharge les 24 fichiers (~34 Mo) que si la page en liste un neuf ou si les
+titres suivis ont changé, sinon seul `checked_on` avance. Seuil d'âge : 10
+jours sur `checked_on`.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+mercredi 05:00 UTC passé sans exécution (le 2026-11-25), `/health` sert
+`expected_run_observed: false` sur `fails_to_deliver` et `cron-watchdog` sort
+en 1.
 
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 

@@ -752,6 +752,42 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Hebdomadaire, les défauts de livraison ------------------------------
+    "fails_to_deliver": Job(
+        name="fails_to_deliver",
+        dataset="fails_to_deliver",
+        steps=(("scripts.refresh_fails_to_deliver",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 3",
+        declared_on=date(2026, 11, 23),
+        lock_key=_LOCK_BASE + 13,
+        purpose=(
+            "Un an de défauts de livraison publiés par la SEC (24 fichiers "
+            "bimensuels) pour les titres suivis, remplacé en une transaction "
+            "(R40-1a). Les adresses se lisent sur la page, chaque fichier est "
+            "contrôlé par sa queue."
+        ),
+        notes=(
+            "**Hebdomadaire, parce que la SEC ne garantit aucune date** : la "
+            "première quinzaine « at the end of the month », la seconde "
+            "« about the 15th of the next month ». Une semaine est le retard "
+            "maximal ; un passage où la page liste les mêmes fichiers et les "
+            "titres suivis sont les mêmes ne télécharge rien, seul "
+            "`checked_on` avance.",
+            "Mercredi 05:00 UTC : aucun autre job de la grille ne déclenche à "
+            "cette minute sur deux ans (vérifié par un test), et "
+            "`cron-watchdog` (06:00) passe après.",
+            "**Le jeu se remplace entier ou pas du tout** : un fichier refusé "
+            "(en-tête, compte ou quantité de la queue) ou injoignable laisse "
+            "l'ancien jeu, son âge monte et le job sort en 1. C'est la "
+            "condition du zéro cité : tous les fichiers lus pour les mêmes "
+            "symboles.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

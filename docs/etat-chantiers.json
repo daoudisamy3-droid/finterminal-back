@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 17:25 UTC",
-      "reveil_precedent": "2026-11-23 17:25 UTC (pilote local, Opus) — R19-2 noté livré (front#152), R19-1 vérifié au MCP",
-      "reveil_prochain": "Back (alternance) : première ligne back PRÊT (R34, R35-0…) ; fronts restants R38-2, R39-2",
+      "mis_a_jour": "2026-11-23 18:45 UTC",
+      "reveil_precedent": "2026-11-23 18:45 UTC (pilote local, Opus) — R34-0 : états tels que présentés mesurés (#514)",
+      "reveil_prochain": "Front (alternance) : R38-2, R39-2 ; back ensuite : R34-1, R35-0",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 237 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 276 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 238 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 278 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -215,7 +215,9 @@
     { "ref": "R33-0", "type": "lot", "titre": "Métadonnées de cotation — Phase 0 : ce que la fiche sert déjà", "etat": "LIVRÉ", "pr": "#336", "note": "Hors US 2 titres sur 2 portent place, fuseau et première séance ; US 0 sur 3 (fmp : place et ipoDate seulement)." },
     { "ref": "R33-1", "type": "lot", "titre": "Métadonnées de cotation — fuseau et première séance des titres US", "etat": "LIVRÉ", "pr": "#337", "note": "Bloc listing à côté de data dans /profile : fuseau et première séance lus dans .info. 10 titres US sur 10 servis, première séance = première bougie sur 13 sur 13, date dans le fuseau de la place (BHP.AX : le 29 à Sydney, le 28 en UTC). Payload MCP à vérifier après déploiement." },
     { "ref": "R33-2", "type": "lot", "titre": "Métadonnées de cotation — place, fuseau et première séance dans Prix & Graphique", "etat": "LIVRÉ", "pr": "front#98", "note": "Fusionnée le 2026-11-17 à 09:52 UTC, le lot R33 se clôt. Bloc Cotation sous le graphique : place, fuseau et première séance lus dans listing de /profile, sans requête de plus ; check:listing 65 vérifications." },
-    { "ref": "R34", "type": "lot", "titre": "États comparables sur plusieurs périodes (XBRLS)", "etat": "PRÊT", "pr": "—", "note": "contact SEC posé sur le poste le 2026-11-22 à 19:05 UTC (#339 fermé) ; joint le 2026-11-22 à 20:58 UTC depuis le pilote : data.sec.gov 200, efts.sec.gov 200, www.sec.gov 200. Daoudi a répondu à #412 le 2026-11-20 : option B (états complets « tels que présentés » en bloc séparé). Mesure d'abord, derrière l'adresse SEC de #339." },
+    { "ref": "R34-0", "type": "lot", "titre": "États tels que présentés — Phase 0", "etat": "LIVRÉ", "pr": "#514", "note": "Option B de #412. 13 titres × 5 dépôts annuels lus à la SEC : 12 sur 13 couverts, 5 exercices sur 11. Sur 11 titres, l'assemblage d'edgartools garde la valeur du dépôt le plus ancien au lieu du retraitement (EOG, chiffre d'affaires 2021 : 18 642 contre 19 669 M$) : la route assemblera elle-même. 135 s au pire (RIO, 20-F) : jeu reconstruit. 41 Ko au pire." },
+    { "ref": "R34-1", "type": "lot", "titre": "États tels que présentés — le jeu reconstruit, la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "Forme tranchée par R34-0 §5 : planification + seuil /health + cron-watchdog ; assemblage maison, valeur du dépôt le plus récent, retraitement marqué, signe présenté servi, lignes recodées jamais fusionnées." },
+    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "BLOQUÉ", "pr": "—", "note": "après R34-1 ; fixture produite par la vraie route." },
     { "ref": "R35-0", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — Phase 0", "etat": "PRÊT", "pr": "#340", "note": "contact SEC posé sur le poste le 2026-11-22 à 19:05 UTC (#339 fermé) ; joint le 2026-11-22 à 20:58 UTC depuis le pilote : data.sec.gov 200, efts.sec.gov 200, www.sec.gov 200. Découpé le 2026-11-17 : R35-0 (mesure), R35-1 (back), R35-2 (front). Protocole poussé avant la sonde (c96695f), docs/phase0/segments-revenus.md, huit critères fixés d'avance (couverture ≥ 9 titres sur 13, additivité, axes propres, faits croisés, profondeur, taille, libellés, IFRS). Sonde livrée, sortie 3 sans contact déclaré à la SEC. Débloquer : arbitrage #339, puis `.venv/Scripts/python -m scripts.measure_segments_revenus --fetch` avec EDGAR_IDENTITY posé." },
     { "ref": "R35-1", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — la route et l'outil MCP", "etat": "BLOQUÉ", "pr": "—", "note": "Après R35-0, et seulement si C1 passe ; forme tranchée par C2 à C8." },
     { "ref": "R35-2", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — l'affichage dans Fondamentaux", "etat": "BLOQUÉ", "pr": "—", "note": "Après R35-1. Front, pilote local : fixture produite par la vraie route." },
@@ -324,6 +326,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-23 18:45 UTC", "etape": "Pilote local (Opus) : R34-0, les comptes annuels tels que publiés, mesurés", "resultat": "On peut te montrer résultat, bilan et trésorerie ligne par ligne comme chaque entreprise les publie, sur cinq ans, pour 12 valeurs sur 13. Trouvé en mesurant : l'outil standard garde les anciens chiffres quand une entreprise les corrige (EOG, chiffre d'affaires 2021 : 18 642 au lieu de 19 669 millions de dollars) ; on assemblera nous-mêmes. Rien à l'écran encore.", "suite": "Front (alternance) : R38-2 ou R39-2 ; puis R34-1 (le calcul de nuit et la route)." },
     { "date": "2026-11-23 16:50 UTC", "etape": "Pilote local (Opus) : R19-1, la recherche filtrée", "resultat": "FinTerminal sait isoler, pour une action américaine, les annonces officielles d'un type donné sur une période : sur EOG, 5 changements de dirigeants parmi 41 annonces en trois ans. Rien à l'écran encore.", "suite": "Front : R19-2 (le formulaire dans News & Filings), R38-2, R39-2." },
     { "date": "2026-11-23 16:05 UTC", "etape": "Pilote local (Opus) : R14-2 noté livré (front#151)", "resultat": "La fiche d'une action dit maintenant quels fonds islamiques américains la détiennent et pour quelle part, d'après leur dernier rapport : RIO est dans Amana Developing World (3,69 %). La correction de la panne est vérifiée en production : EOG répond, six fonds sur six. Page : /actions/RIO/synthese.", "suite": "Back : R19-1 (recherche filtrée) ; fronts restants R38-2, R39-2." },
     { "date": "2026-11-23 15:00 UTC", "etape": "Pilote local (Opus) : D26, la présence dans les fonds islamiques ne répondait pas en production (#510)", "resultat": "En préparant l'affichage dans l'onglet Halal, la production répondait « indisponible » à chaque essai. Cause trouvée : une page de la SEC qui met jusqu'à 14 s et dépasse souvent la limite. FinTerminal passe par l'index rapide des dépôts : 2 s au lieu de 8 à 15, six lectures sur six réussies.", "suite": "Après déploiement : vérifier au MCP, puis R14-2 (l'affichage dans l'onglet Halal, fixture déjà produite par la vraie route corrigée)." },

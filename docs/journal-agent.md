@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 16:50 UTC — pilote local (Opus) : R19-1, la recherche filtrée servie
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 16:03 UTC. PR ouverte : `#511` (R14-2 noté livré, CI verte) — cette branche part d'elle. Aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R14-2 (front) → première ligne back `PRÊT` : **R19-1**.
+- **Fait** : `#512` — `/filings/search` et `ticker_filings_search` prennent `forms`, `items`, `start`, `end`, `offset` ; `q` facultatif dès qu'une borne est posée ; filtre par item dans la route (la SEC l'ignore), plafond de 5 pages nommé dans `filter`. 22 tests neufs ; le test qui épinglait `q` obligatoire est réécrit. Aucun outil ajouté (119).
+- **Rejoué sur la vraie SEC** depuis le pilote (8-K 5.02, 2023-11-23 → 2026-11-23) : MSTR 7 sur 191 en 2 pages (1,25 s), EOG 5 sur 41, JPM 12 sur 79 — les comptes de R19-0 §5.
+- **Suite** : après déploiement, `ticker_filings_search("EOG", forms="8-K", items="5.02", start=…, end=…)` au MCP ; puis front : R19-2 (formulaire dans News & Filings), R38-2, R39-2.
+
 ## 2026-11-23 16:05 UTC — pilote local (Opus) : R14-2 noté livré (front#151), D26 revérifié
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 15:59 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 16:05 UTC",
-      "reveil_precedent": "2026-11-23 16:05 UTC (pilote local, Opus) — R14-2 noté livré (front#151), D26 revérifié au MCP",
-      "reveil_prochain": "Back (alternance) : R19-1, la recherche filtrée ; fronts restants R38-2, R39-2",
+      "mis_a_jour": "2026-11-23 16:50 UTC",
+      "reveil_precedent": "2026-11-23 16:50 UTC (pilote local, Opus) — R19-1, la recherche filtrée par type d'annonce (#512)",
+      "reveil_prochain": "Front (alternance) : R19-2, R38-2 ou R39-2",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 235 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 236 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 276 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -180,8 +180,8 @@
     { "ref": "R17", "type": "lot", "titre": "Historique propre des surprises, profondeur 10 ans", "etat": "LIVRÉ", "pr": "#300", "note": "get_earnings_dates demande 40 trimestres au lieu de 12 : EOG 25 -> 50 lignes (depuis 2014-11). earnings_history écarté. Payload MCP à vérifier après déploiement." },
     { "ref": "R18", "type": "lot", "titre": "Guidance et réconciliation non-GAAP du communiqué de résultats", "etat": "BLOQUÉ", "pr": "—", "note": "après 13-1 seulement (son gel) : l'adresse SEC de #339 est posée depuis le 2026-11-22. Même cause que 13-1 : le texte du communiqué se lit sur www.sec.gov, qui refuse le poste sans contact. Débloquer 13-1 (measure_resultats_texte --fetch sur le poste), puis Phase 0 de R18 sur son gel." },
     { "ref": "R19-0", "type": "lot", "titre": "Recherche filtrée par formulaire, item et dates — Phase 0", "etat": "LIVRÉ", "pr": "#509", "note": "Lu depuis le pilote le 2026-11-23 : C1, C2, C4 passent, C3 tombe (la SEC ignore items). 284 8-K sur 284, mêmes items ; page max 64 072 octets. recherche-filtree.md." },
-    { "ref": "R19-1", "type": "lot", "titre": "Recherche filtrée — la route et l'outil", "etat": "PRÊT", "pr": "—", "note": "forms, items, start, end en option sur /filings/search ; filtre par item dans la route après lecture de toutes les pages de la fenêtre (2 au plus chez MSTR) ; plafond de pages nommé." },
-    { "ref": "R19-2", "type": "lot", "titre": "Recherche filtrée — l'affichage dans News & Filings", "etat": "BLOQUÉ", "pr": "—", "note": "Attend R19-1. Formulaire forme, item, dates ; fixture produite par la vraie route." },
+    { "ref": "R19-1", "type": "lot", "titre": "Recherche filtrée — la route et l'outil", "etat": "LIVRÉ", "pr": "#512", "note": "forms, items, start, end, offset sur /filings/search et ticker_filings_search ; q facultatif dès qu'une borne est posée. La SEC ignore le filtre par item : la route lit toutes les pages de la fenêtre (plafond 5, nommé). Rejoué sur la vraie SEC : 8-K 5.02 sur trois ans, MSTR 7 sur 191, EOG 5 sur 41, JPM 12 sur 79 — les comptes de R19-0." },
+    { "ref": "R19-2", "type": "lot", "titre": "Recherche filtrée — l'affichage dans News & Filings", "etat": "PRÊT", "pr": "—", "note": "R19-1 livré (#512). Formulaire forme, item, dates ; fixture produite par la vraie route." },
     { "ref": "R20", "type": "lot", "titre": "Change officiel H.10 en repli du spot yfinance", "etat": "LIVRÉ", "pr": "#410", "note": "clos sans code par arbitrage : Daoudi a laissé trancher à #410 le 2026-11-20, option A par défaut, aucun secours de change, rien à coder." },
     { "ref": "R21-0", "type": "lot", "titre": "Prochains résultats, BPA forward et état de séance — Phase 0", "etat": "LIVRÉ", "pr": "#301", "note": "La date du relevé de cotation est la dernière publication (8 titres sur 9) : refusée. epsForward = consensus +1y déjà servi (8/10) : hors lot. marketState 16/16, même .info : retenu. docs/phase0/cotation-watchlist.md" },
     { "ref": "R21-1", "type": "lot", "titre": "État de séance dans la watchlist — market_state dans watchlist_metrics", "etat": "LIVRÉ", "pr": "#302", "note": "market_state brut et market_state_at (ISO UTC) dans chaque ligne de watchlist_metrics, même relevé caché 60 s, aucun appel de plus ; absence nommée ; aucune traduction ouvert/fermé ; shape_version v2, +149 o par ligne. Payload MCP à vérifier après déploiement." },
@@ -324,6 +324,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-23 16:50 UTC", "etape": "Pilote local (Opus) : R19-1, la recherche filtrée", "resultat": "FinTerminal sait isoler, pour une action américaine, les annonces officielles d'un type donné sur une période : sur EOG, 5 changements de dirigeants parmi 41 annonces en trois ans. Rien à l'écran encore.", "suite": "Front : R19-2 (le formulaire dans News & Filings), R38-2, R39-2." },
     { "date": "2026-11-23 16:05 UTC", "etape": "Pilote local (Opus) : R14-2 noté livré (front#151)", "resultat": "La fiche d'une action dit maintenant quels fonds islamiques américains la détiennent et pour quelle part, d'après leur dernier rapport : RIO est dans Amana Developing World (3,69 %). La correction de la panne est vérifiée en production : EOG répond, six fonds sur six. Page : /actions/RIO/synthese.", "suite": "Back : R19-1 (recherche filtrée) ; fronts restants R38-2, R39-2." },
     { "date": "2026-11-23 15:00 UTC", "etape": "Pilote local (Opus) : D26, la présence dans les fonds islamiques ne répondait pas en production (#510)", "resultat": "En préparant l'affichage dans l'onglet Halal, la production répondait « indisponible » à chaque essai. Cause trouvée : une page de la SEC qui met jusqu'à 14 s et dépasse souvent la limite. FinTerminal passe par l'index rapide des dépôts : 2 s au lieu de 8 à 15, six lectures sur six réussies.", "suite": "Après déploiement : vérifier au MCP, puis R14-2 (l'affichage dans l'onglet Halal, fixture déjà produite par la vraie route corrigée)." },
     { "date": "2026-11-23 14:40 UTC", "etape": "Pilote local (Opus) : R19-0, la recherche filtrée mesurée (#509)", "resultat": "Sur quatre sociétés et trois ans, la recherche de la SEC bornée par type de document et par dates retrouve tous les 8-K, avec les mêmes rubriques que l'index. Mais elle ne sait pas filtrer par rubrique elle-même : FinTerminal le fera.", "suite": "Front : R14-2, R38-2 ou R39-2 ; puis back R19-1 (la route)." },

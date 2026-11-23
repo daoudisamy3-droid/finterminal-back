@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 07:05 UTC — pilote local (Opus) : F23 clos sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:50 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `#492` (F3-f noté livré) fermée par un réveil précédent comme doublon : F3-f est bien `LIVRÉ` sur `main` (via `#493`).
+- **Étape** : dernière ligne livrée = R2-1 (back) → ligne front **F23**, seule ligne `F…` `PRÊT`.
+- **Trouvé** : la carte « Contribution de chaque ligne au risque » est à l'écran depuis le 2026-10-10 (`front#73`), montée par `RiskSection` dans Portefeuille › Risque. L'arbitrage du 2026-11-22 a ouvert la ligne sans relire le front.
+- **Mesuré** : payload MCP `portfolio_risk` en **v9** ; `riskContributionView` lit `portfolio_eur.risk_contribution` sans filtre de version, tous ses champs présents, volatilités du bloc (jamais `positions[]`). Chiffres servis = repère de la ligne. `check:risk-contribution` 0 (219).
+- **Fait** : F23 `LIVRÉ` `front#73`, clos sans code, dans la file et l'état (F23 manquait à `etat-chantiers.json` : ajoutée, compteurs 223/273).
+- **Suite** : R2-2 côté back (servir le témoin trimestriel 10-Q).
+
 ## 2026-11-23 06:40 UTC — pilote local (Opus) : R2-1, le module du témoin trimestriel 10-Q
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:31 UTC. `#492` (F3-f noté livré) ouverte, CI en cours : laissée au pilote, branche tirée d'elle. Aucune PR front, aucun ticket `arbitrage`.

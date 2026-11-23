@@ -119,3 +119,27 @@ enregistrement de l'émetteur (`S-3ASR` d'ARDX 2025-11-03, de RIOT 2024-08-09)
 qui contient l'expression compte-t-il comme signe de programme ? Elle ne se
 mesure pas ; elle est posée à Daoudi en ticket `arbitrage`, et R13-1b (le
 bloc servi) attend sa réponse. Rien dans `app/`.
+
+## 8. La réponse de `#502`, et la requête du bloc servi (protocole écrit avant lecture)
+
+**Décision de Daoudi, 2026-11-23 à 11:17 UTC** (`#502`) : « le programme des
+ventes compte, c'est important, et sépare-le des ventes déposées ». C'est
+l'option C : deux lignes, (1) les `424B5` de la fenêtre qui portent
+l'expression, (2) les enregistrements (`S-3`, `S-3ASR`, `F-3`, `F-3ASR`) qui la
+portent. Jamais additionnées, jamais un verdict de dilution, jamais un nombre
+d'actions émises.
+
+Le bloc servi ne fera pas quatre appels (deux phrases × deux groupes de
+formes) si un seul `forms` à cinq valeurs rend la même chose. Ce n'est pas
+mesuré : §7 ne portait que `forms=424B5`. **Q3a** `"at-the-market"` et **Q3b**
+`"at the market offering"`, `forms=424B5,S-3,S-3ASR,F-3,F-3ASR`, même fenêtre
+(2023-11-16 → 2026-11-16), sur MSTR (`0001050446`), RIOT (`0001167419`) et
+ARDX (`0001437402`).
+
+- **B4 passe** si, pour chaque titre et chaque requête, `relation` = `eq` et
+  rendus = total ; si les `424B5` de l'union chez MSTR sont **exactement** les
+  31 de Q1 ∪ Q2 (§7) ; si l'union de RIOT contient sa `S-3ASR` du 2024-08-09 et
+  ses deux `424B5` du 2024-02-26 et du 2025-12-31 ; si celle d'ARDX contient sa
+  `S-3ASR` du 2025-11-03 ; et si aucune forme racine rendue n'est hors des
+  cinq. Le bloc fait alors **deux** appels (un par phrase). Tombe sinon : un
+  appel par phrase et par groupe, et la ligne le dit.

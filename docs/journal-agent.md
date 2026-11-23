@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 11:50 UTC — pilote local (Opus) : R13-1b, le programme ATM servi dans /quality
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:26 UTC. Aucune PR ouverte (back ni front). `#502` fermé à 11:26 par l'agent sur la réponse de Daoudi (11:17) : option C.
+- **Étape** : ticket tranché → son chantier passe devant l'alternance : **R13-1b**.
+- **Mesuré** (§8 de `docs/phase0/dilution-atm.md`, protocole `e4b6eef` poussé avant lecture) : **B4 passe**, une requête à cinq formes rend ce que rendaient les requêtes séparées (MSTR 31 + 1, RIOT 2 + 1, ARDX 0 + 1). Premier lancement en **500** de la SEC, 200 une minute après.
+- **Fait** : `#504` — `atm_program` à côté de `data` dans `/quality`, deux lignes jamais additionnées ; aucun appel si l'index n'a aucune des cinq formes dans la fenêtre. Relu sur la vraie SEC : CRWD 0 + 1 (`S-3ASR` du 2026-09-11). 23 tests neufs, 763 verts sur les fichiers voisins.
+- **File** : R13-3 (affichage) ajoutée `PRÊT` ; R19 passe `PRÊT` (la requête bornée existe).
+- **Suite** : après déploiement, `ticker_quality("MSTR", years=1)` au MCP → 31 + 1 ; puis front, R12-2 ou R13-3.
+
 ## 2026-11-23 11:20 UTC — pilote local (Opus) : R13-1b, la borne du signe d'ATM mesurée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 11:08 UTC. PR ouverte : `#501` (R36-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage` ouvert.

@@ -157,3 +157,33 @@ symbole → série se lit dans `company_tickers_mf.json`, pas dans la table
 symbole → CIK du back, qui ne porte pas les fonds. Un titre sans ISIN servi
 (le back n'en a que pour les positions du portefeuille) reste à trancher en
 R14-1 : la clé du rapprochement est l'ISIN, jamais le nom.
+
+## 5. R14-1 : d'où vient l'ISIN d'un titre quelconque
+
+Relevé le **2026-11-23 vers 13:25 UTC** au MCP (`ticker_profile` et
+`portfolio_summary`), avant d'écrire la règle :
+
+| titre | ISIN du profil (`source`) | ISIN saisi dans le portefeuille | accord |
+|---|---|---|---|
+| RIO | `US7672041008` (fmp) | `US7672041008` | oui |
+| EOG | `US26875P1012` (fmp) | `US26875P1012` | oui |
+| TMDX | `US89377M1099` (fmp) | `US89377M1099` | oui |
+| TTAN | `US81764X1037` (fmp) | `US81764X1037` | oui |
+| CRWD | `US22788C1053` (fmp) | `US22788C1053` | oui |
+| NVO | `US6701002056` (fmp) | `US6701002056` | oui |
+| VOXR | `CA92919F1036` (fmp) | `CA92919F1036` | oui |
+| AIXA.DE | aucun (yfinance, pas de clé `isin`) | `DE000A0WMPJ6` | sans objet |
+
+**Règle de R14-1** : l'ISIN du profil FMP (clé de contrôle vérifiée), sinon
+celui saisi dans le portefeuille pour ce symbole ; deux sources en désaccord,
+ou deux ISIN saisis : aucun ISIN (`isin_conflict`) ; aucun : `isin_unknown`.
+yfinance n'est jamais lu pour l'ISIN (mesuré faux hors US,
+`app/services/yahoo_discovery.py`). Sans ISIN, chaque fonds sert
+`held: null` avec la raison, jamais `false`.
+
+**Relu de bout en bout depuis le pilote** (service réel, SEC réelle, même
+jour) : 7 séries lues, aucun symbole non résolu, résultat réduit 70 753 octets
+(caché un jour), **6,26 s à froid** (le fichier `company_tickers_mf.json` et
+14 documents sous le débit SEC partagé de 6 requêtes/s), bloc servi 3,7 Ko.
+Présences identiques au tableau du §4 (EOG dans SPUS 0,199 % et HLAL 0,197 %,
+CRWD dans SPUS 0,605 %, RIO dans Amana Developing World 3,688 %).

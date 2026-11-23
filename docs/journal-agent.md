@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 13:45 UTC — pilote local (Opus) : R14-1, la présence dans les fonds islamiques US servie
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 13:21 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`. `front#150` (R13-3) ouverte à 13:17, CI en cours.
+- **Étape** : le front de l'alternance (R13-3) est déjà en PR → première ligne back `PRÊT` : **R14-1**.
+- **Tranché** (§5 de `docs/phase0/fonds-islamiques.md`) : l'ISIN d'un titre quelconque vient du profil FMP, sinon de la saisie du portefeuille ; relevé au MCP, 7 sur 7 concordants, AIXA.DE par la saisie seule ; désaccord → `isin_conflict`.
+- **Relu sur la vraie SEC** depuis le pilote (service réel) : 6,26 s à froid, 3,7 Ko servis, présences du §4 retrouvées.
+- **Fait** : `#507` — route `/islamic-funds`, outil `ticker_islamic_funds` (119), 14 compteurs montés, 14 tests neufs. R14-2 passe `PRÊT`.
+- **Suite** : après fusion, `ticker_islamic_funds("EOG")` au MCP ; noter R13-3 livré quand `front#150` fusionne ; puis R14-2.
+
 ## 2026-11-23 13:00 UTC — pilote local (Opus) : R14-0, les fonds islamiques US lus sur N-PORT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 12:34 UTC. PR ouverte : `#505` (R12-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.

@@ -410,6 +410,10 @@ CACHE_TTL: dict[str, int] = {
     "profile": 604800,
     "news": 3600,
     "cik_mapping": 86400,
+    # Positions des fonds islamiques US réduites aux ISIN détenus (R14-1). Le
+    # N-PORT ne change qu'au trimestre : sept rapports au 2026-08-31, déposés
+    # du 21 au 26/10 (`docs/phase0/fonds-islamiques.md` §4) ; un jour suffit.
+    "islamic_funds": 86400,
     "analyst_grades": 43200,
     # Familles analystes servies par yfinance (chantier analysts-yfinance,
     # 2026-09-16). Aucune sous `fundamentals` : ses 7 jours sont précisément ce

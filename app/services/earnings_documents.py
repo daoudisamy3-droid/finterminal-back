@@ -188,10 +188,23 @@ PAYLOAD_LIMIT_BYTES = 200 * 1024
 #: (moins de 100 octets) : le texte se juge sur le payload servi, pas seul.
 ENVELOPE_RESERVE_BYTES = 1_024
 
+#: 13-2c (`docs/phase0/resultats-coupe.md`) : un texte au-dessus du plafond se
+#: sert EN PARTIES, jamais amputé. Budget d'une partie en octets servis du
+#: texte ; les 8 Ko restants couvrent le reste du payload (493 octets mesurés
+#: sur EOG) et l'enveloppe. Mesuré sur les 8 communiqués d'EOG : 2 parties, 3
+#: pour le 10-K du 2026-02-24 (370 014 octets), chaque partie entre 17 789 et
+#: 192 721 octets, 9 coupes sur 9 à une ligne vide, aucune perte (SHA-256).
+#: La prose seule ne les sauvait pas : leurs tableaux sont des colonnes
+#: alignées par des espaces, et même sans les espaces de fin de ligne (20 %
+#: du poids), 5 communiqués sur 8 restent au-dessus.
+PART_BUDGET_BYTES = 192 * 1024
+
 REASON_NO_RELEASE_EXHIBIT = "no_press_release_exhibit"
 REASON_MDNA_NOT_EXTRACTED = "mdna_not_extracted"
 REASON_EXCEEDS_PAYLOAD_LIMIT = "exceeds_payload_limit"
 REASON_DOCUMENT_UNREADABLE = "document_unreadable"
+#: Une partie demandée au-delà de la dernière : la route en fait un 404.
+REASON_PART_OUT_OF_RANGE = "part_out_of_range"
 
 #: Les raisons qui tiennent au DOCUMENT et ne changeront pas à la relecture :
 #: elles se cachent. `document_unreadable` (une exception d'`edgartools`) non.
@@ -207,6 +220,62 @@ CACHEABLE_REASONS = frozenset({
 def served_bytes(value: Any) -> int:
     """Octets au format SERVI : JSON compact, UTF-8 (doctrine, lot 10a-3)."""
     return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def _line_bytes(line: str) -> int:
+    """Octets servis d'un fragment DANS une chaîne JSON (sans les guillemets)."""
+    return served_bytes(line) - 2
+
+
+def _split_line(line: str, budget: int) -> list[str]:
+    """Une ligne qui dépasse seule le budget, coupée au caractère (jamais vu
+    sur EOG, où la plus longue ligne fait 1 754 caractères)."""
+    out, start, size = [], 0, 2
+    for i, ch in enumerate(line):
+        add = _line_bytes(ch)
+        if size + add > budget and i > start:
+            out.append(line[start:i])
+            start, size = i, 2
+        size += add
+    out.append(line[start:])
+    return out
+
+
+def split_parts(text: str, budget: int = PART_BUDGET_BYTES) -> list[str]:
+    """Le texte en parties de `budget` octets servis au plus, sans perte.
+
+    La règle de 13-2c, écrite avant lecture : une partie se clôt à la DERNIÈRE
+    ligne vide qui tient, si la partie pèse alors au moins la moitié du
+    budget ; sinon à la dernière fin de ligne qui tient. Chaque partie sauf la
+    dernière finit par son `\\n` : `"".join(parts) == text`, toujours. Un
+    texte qui tient sort en une seule partie, lui-même.
+    """
+    lines = text.split("\n")
+    n = len(lines)
+    parts: list[str] = []
+    start = 0
+    while start < n:
+        size, end, last_fit, last_blank = 2, start, None, None
+        while end < n:
+            add = _line_bytes(lines[end]) + (2 if end < n - 1 else 0)
+            if size + add > budget:
+                break
+            size += add
+            end += 1
+            last_fit = end
+            if not lines[end - 1].strip() and size >= budget // 2:
+                last_blank = end
+        if end == n:
+            parts.append("\n".join(lines[start:]))
+            break
+        if last_fit is None:
+            parts.extend(_split_line(lines[start] + "\n", budget))
+            start += 1
+            continue
+        stop = last_blank or last_fit
+        parts.append("\n".join(lines[start:stop]) + "\n")
+        start = stop
+    return parts
 
 
 def find_report(pairs: dict[str, Any], accession: str) -> dict[str, Any] | None:
@@ -230,14 +299,17 @@ def document_payload(
     text: str | None,
     unavailable_reason: str | None = None,
     error_class: str | None = None,
+    part: int = 1,
 ) -> dict[str, Any]:
-    """Le payload d'un document lu : son texte entier, ou `null` et sa raison.
+    """Le payload d'une PARTIE d'un document lu, ou `null` et sa raison.
 
-    `text` est ce que la lecture a rendu, tel quel. Trois refus se décident
-    ici : un MD&A sous `MDNA_MIN_CHARS` (K4), un communiqué vide, et un texte
-    dont le payload passerait le plafond du relais — EOG, 8 communiqués de 210
-    à 370 Ko (13-1 K3), servi `null` jusqu'à 13-2c. `chars` reste servi sur un
-    refus : il dit ce qui a été trouvé.
+    `text` est ce que la lecture a rendu, tel quel. Deux refus se décident
+    ici : un MD&A sous `MDNA_MIN_CHARS` (K4) et un communiqué vide. Le texte
+    retenu est coupé par `split_parts` (13-2c) : `parts` dit combien il en a,
+    `part` laquelle est servie — 1 sur 1 pour tout ce qui tient, 2 ou 3 pour
+    les communiqués d'EOG. `chars` est celui du document ENTIER, servi aussi
+    sur un refus : il dit ce qui a été trouvé. `exceeds_payload_limit` reste
+    la garde d'une partie qui passerait encore le plafond.
     """
     chars = len(text) if text is not None else None
     if unavailable_reason is None:
@@ -245,14 +317,19 @@ def document_payload(
             unavailable_reason = REASON_MDNA_NOT_EXTRACTED
         elif document == "release" and not chars:
             unavailable_reason = REASON_NO_RELEASE_EXHIBIT
+    parts = split_parts(text) if unavailable_reason is None and text is not None else None
+    if parts is not None and not 1 <= part <= len(parts):
+        unavailable_reason = REASON_PART_OUT_OF_RANGE
     payload = {
         "report": {
             k: report.get(k) for k in ("form", "report_date", "filing_date", "accession_number")
         },
         "document": document,
         "source_document": source_document,
-        "text": text if unavailable_reason is None else None,
+        "text": parts[part - 1] if unavailable_reason is None and parts else None,
         "chars": chars,
+        "part": part,
+        "parts": len(parts) if parts is not None else None,
         "served_bytes": None,
         "unavailable_reason": unavailable_reason,
         "error_class": error_class,

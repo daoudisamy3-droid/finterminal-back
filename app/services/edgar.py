@@ -1021,8 +1021,11 @@ class EDGARService:
         await self.cache.set(cache_key, result, CACHE_TTL["governance"])
         return result
 
-    # Version de FORME du document de résultats caché. v1 = première version.
-    _EARNINGS_DOCUMENT_CACHE_VERSION = "v1"
+    # Version de FORME du document de résultats caché. v1 = le payload servi
+    # (13-2b). v2 = la LECTURE (texte entier et source), d'où chaque partie
+    # se découpe à la requête (13-2c) : le payload v1 d'un communiqué d'EOG
+    # n'avait plus de texte à couper.
+    _EARNINGS_DOCUMENT_CACHE_VERSION = "v2"
 
     async def get_earnings_document(
         self,
@@ -1030,16 +1033,20 @@ class EDGARService:
         report: dict[str, Any],
         document: str,
         fallback_cik: Any,
+        part: int = 1,
     ) -> dict[str, Any]:
-        """Le texte d'UN document de résultats d'un rapport apparié (13-2b).
+        """Une partie d'UN document de résultats d'un rapport apparié (13-2b, 13-2c).
 
         `report` est une ligne de `earnings_documents.pair_reports`, déjà
         choisie par la route sur l'index RÉSOLU : aucune recherche d'accession
         ici. `document` vaut `release` (la pièce du 8-K apparié) ou `mdna`.
 
         Cache 30 jours par accession et document : un dépôt EDGAR ne change
-        plus une fois publié. Seuls les résultats qui tiennent au document se
-        cachent (`CACHEABLE_REASONS`) ; une exception d'`edgartools` non.
+        plus une fois publié. C'est le texte ENTIER qui se cache — 370 014
+        octets au plus mesurés (le 10-K d'EOG), sous la borne de 1 Mo par
+        entrée du lot 10c-1b — pour que chaque partie se serve sans relire la
+        SEC. Seules les lectures qui tiennent au document se cachent
+        (`CACHEABLE_REASONS`) ; une exception d'`edgartools` non.
         """
         if not os.environ.get("EDGAR_IDENTITY"):
             raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
@@ -1052,7 +1059,7 @@ class EDGARService:
         )
         cached = await self.cache.get(cache_key)
         if cached is not None:
-            return cached
+            return earnings_documents.document_payload(report, document, part=part, **cached)
 
         try:
             read = await asyncio.wait_for(
@@ -1081,10 +1088,9 @@ class EDGARService:
                 "edgar", f"earnings_document failed: {type(e).__name__}"
             )
 
-        result = earnings_documents.document_payload(report, document, **read)
-        if result["unavailable_reason"] in earnings_documents.CACHEABLE_REASONS:
-            await self.cache.set(cache_key, result, CACHE_TTL["earnings_document"])
-        return result
+        if read.get("unavailable_reason") in earnings_documents.CACHEABLE_REASONS:
+            await self.cache.set(cache_key, read, CACHE_TTL["earnings_document"])
+        return earnings_documents.document_payload(report, document, part=part, **read)
 
     # Version de FORME du jeu d'alertes caché. v1 = première version.
     #

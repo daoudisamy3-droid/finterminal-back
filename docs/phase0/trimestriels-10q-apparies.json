@@ -1,0 +1,408 @@
+{
+ "read_at": "2026-11-23",
+ "panel": [
+  "NAVN",
+  "MSFT",
+  "JNJ",
+  "XOM",
+  "PG",
+  "HD",
+  "CAT",
+  "NUE",
+  "NEE",
+  "PLD",
+  "VZ",
+  "JPM"
+ ],
+ "coalesced_after_the_fact": {
+  "note": "lu apres coup, hors criteres (section 6)",
+  "reported": {
+   "concordant": 162,
+   "pairs": 168
+  },
+  "derived_ytd": {
+   "concordant": 27,
+   "pairs": 27
+  },
+  "scale_pairs": 0,
+  "info": {
+   "q4_excluded": 51,
+   "yahoo_line_absent": 4,
+   "no_tenq": 34
+  },
+  "divergent": [
+   {
+    "symbol": "JPM",
+    "concept": "revenues",
+    "end": "2026-06-30",
+    "tenq": 57347000000.0,
+    "mode": "reported",
+    "yahoo": 52852000000.0,
+    "concordant": false,
+    "scale": false
+   },
+   {
+    "symbol": "NEE",
+    "concept": "revenues",
+    "end": "2025-09-30",
+    "tenq": 7400000000.0,
+    "mode": "reported",
+    "yahoo": 7966000000.0,
+    "concordant": false,
+    "scale": false
+   },
+   {
+    "symbol": "NEE",
+    "concept": "revenues",
+    "end": "2026-03-31",
+    "tenq": 6100000000.0,
+    "mode": "reported",
+    "yahoo": 6701000000.0,
+    "concordant": false,
+    "scale": false
+   },
+   {
+    "symbol": "XOM",
+    "concept": "revenues",
+    "end": "2025-09-30",
+    "tenq": 85294000000.0,
+    "mode": "reported",
+    "yahoo": 83331000000.0,
+    "concordant": false,
+    "scale": false
+   },
+   {
+    "symbol": "XOM",
+    "concept": "revenues",
+    "end": "2026-06-30",
+    "tenq": 116017000000.0,
+    "mode": "reported",
+    "yahoo": 114529000000.0,
+    "concordant": false,
+    "scale": false
+   },
+   {
+    "symbol": "XOM",
+    "concept": "revenues",
+    "end": "2026-09-30",
+    "tenq": 113164000000.0,
+    "mode": "reported",
+    "yahoo": 110503000000.0,
+    "concordant": false,
+    "scale": false
+   }
+  ]
+ },
+ "tags": {
+  "CAT": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "HD": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "JNJ": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "JPM": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": null,
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "MSFT": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "NAVN": {
+   "revenues": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "NEE": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "NUE": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": null,
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "PG": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": null,
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "PLD": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "VZ": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": "OperatingIncomeLoss",
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": "NetCashProvidedByUsedInOperatingActivities"
+  },
+  "XOM": {
+   "revenues": "Revenues",
+   "net_income": "NetIncomeLoss",
+   "operating_income": null,
+   "pretax_income": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "operating_cash_flow": null
+  }
+ },
+ "reported": {
+  "concordant": 139,
+  "pairs": 142,
+  "share": 0.9788732394366197
+ },
+ "derived_ytd": {
+  "concordant": 25,
+  "pairs": 25,
+  "share": 1.0
+ },
+ "scale_pairs": 0,
+ "info": {
+  "q4_excluded": 44,
+  "no_tenq": 69,
+  "yahoo_line_absent": 4
+ },
+ "by_cell": {
+  "CAT.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "CAT.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "CAT.operating_income.reported": {
+   "ok": 4
+  },
+  "CAT.pretax_income.reported": {
+   "ok": 4
+  },
+  "CAT.revenues.reported": {
+   "ok": 4
+  },
+  "HD.net_income.reported": {
+   "ok": 4
+  },
+  "HD.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "HD.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "HD.operating_income.reported": {
+   "ok": 4
+  },
+  "HD.pretax_income.reported": {
+   "ok": 4
+  },
+  "JNJ.net_income.reported": {
+   "ok": 4
+  },
+  "JNJ.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "JNJ.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "JNJ.pretax_income.reported": {
+   "ok": 4
+  },
+  "JPM.net_income.reported": {
+   "ok": 4
+  },
+  "JPM.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "JPM.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "JPM.pretax_income.reported": {
+   "ok": 4
+  },
+  "MSFT.net_income.reported": {
+   "ok": 4
+  },
+  "MSFT.operating_cash_flow.reported": {
+   "ok": 4
+  },
+  "MSFT.operating_income.reported": {
+   "ok": 4
+  },
+  "MSFT.pretax_income.reported": {
+   "ok": 4
+  },
+  "NAVN.net_income.reported": {
+   "ok": 4
+  },
+  "NAVN.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "NAVN.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "NAVN.operating_income.reported": {
+   "ok": 4
+  },
+  "NAVN.pretax_income.reported": {
+   "ok": 4
+  },
+  "NAVN.revenues.reported": {
+   "ok": 4
+  },
+  "NEE.net_income.reported": {
+   "ok": 2
+  },
+  "NEE.operating_cash_flow.derived_ytd": {
+   "ok": 1
+  },
+  "NEE.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "NEE.operating_income.reported": {
+   "ok": 2
+  },
+  "NEE.pretax_income.reported": {
+   "ok": 2
+  },
+  "NUE.net_income.reported": {
+   "ok": 4
+  },
+  "NUE.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "NUE.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "NUE.pretax_income.reported": {
+   "ok": 4
+  },
+  "PG.net_income.reported": {
+   "ok": 4
+  },
+  "PG.operating_cash_flow.derived_ytd": {
+   "ok": 2
+  },
+  "PG.operating_cash_flow.reported": {
+   "ok": 2
+  },
+  "PG.operating_income.reported": {
+   "ok": 4
+  },
+  "PG.revenues.reported": {
+   "ok": 4
+  },
+  "PLD.net_income.reported": {
+   "ok": 2
+  },
+  "PLD.operating_cash_flow.derived_ytd": {
+   "ok": 1
+  },
+  "PLD.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "PLD.operating_income.reported": {
+   "ok": 2
+  },
+  "PLD.pretax_income.reported": {
+   "ok": 2
+  },
+  "PLD.revenues.reported": {
+   "ok": 2
+  },
+  "VZ.net_income.reported": {
+   "ok": 4
+  },
+  "VZ.operating_cash_flow.derived_ytd": {
+   "ok": 3
+  },
+  "VZ.operating_cash_flow.reported": {
+   "ok": 1
+  },
+  "VZ.operating_income.reported": {
+   "ok": 4
+  },
+  "VZ.pretax_income.reported": {
+   "ok": 4
+  },
+  "VZ.revenues.reported": {
+   "ok": 4
+  },
+  "XOM.net_income.reported": {
+   "ok": 3
+  },
+  "XOM.pretax_income.reported": {
+   "ok": 3
+  },
+  "XOM.revenues.reported": {
+   "ko": 3
+  }
+ },
+ "divergent": [
+  {
+   "symbol": "XOM",
+   "concept": "revenues",
+   "end": "2025-09-30",
+   "tenq": 85294000000.0,
+   "mode": "reported",
+   "yahoo": 83331000000.0,
+   "concordant": false,
+   "scale": false
+  },
+  {
+   "symbol": "XOM",
+   "concept": "revenues",
+   "end": "2026-06-30",
+   "tenq": 116017000000.0,
+   "mode": "reported",
+   "yahoo": 114529000000.0,
+   "concordant": false,
+   "scale": false
+  },
+  {
+   "symbol": "XOM",
+   "concept": "revenues",
+   "end": "2026-09-30",
+   "tenq": 113164000000.0,
+   "mode": "reported",
+   "yahoo": 110503000000.0,
+   "concordant": false,
+   "scale": false
+  }
+ ],
+ "verdicts": {
+  "A1": true,
+  "A2": null,
+  "A3": true
+ }
+}

@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 18:45 UTC — pilote local (Opus) : R34-0, les états tels que présentés mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 17:21 UTC. PR ouverte : `#513` (R19-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R19-2 (front) → première ligne back `PRÊT` : **R34** (option B de `#412`), découpée en R34-0 (mesure), R34-1 (back), R34-2 (front).
+- **Mesuré** (`--fetch` depuis le pilote, code 0, protocole `e8a5faf` poussé avant) : 13 titres × 5 dépôts annuels, 62 dépôts. C1 12/13 (TTAM : deux 20-F). **C4a : sur 11 titres, `XBRLS` garde la valeur du dépôt le plus ancien, pas le retraitement** (EOG CA 2021 18 642 contre 19 669 M$) → assemblage maison. **C6 : 135 s au pire (RIO, 20-F)** → jeu reconstruit. 41 Ko au pire.
+- **Fait** : `#514` — sonde, gel (3,3 Mo), résultats, 5 tests hors réseau ; rien dans `app/`.
+- **Suite** : front (alternance) : R38-2 ou R39-2 ; puis back R34-1.
+
 ## 2026-11-23 17:25 UTC — pilote local (Opus) : R19-2 noté livré (front#152), R19-1 vérifié
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 17:17 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

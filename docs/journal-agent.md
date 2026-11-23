@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 03:20 UTC — réveil cloud : 13-2 découpé, 13-2a livré (`#485`)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:04 UTC. `#484` (D14-b-2, pilote) ouverte, CI en cours ; aucun ticket `arbitrage`. **`#484` fusionnée par Daoudi à 03:11** pendant le réveil ; ma branche l'a intégrée (conflit sur l'état seul, levé par `format_etat_chantiers`).
+- **Étape** : la ligne front F3-d est hors du dépôt de la session ; ligne back suivante **13-2**, trop grosse pour un réveil : découpée en 13-2a (appariement, pur), 13-2b (lecture, route, outil MCP), 13-2c (coupe d'EOG).
+- **Fait** : `app/services/earnings_documents.pair_reports` sur `filings.recent` déjà servi ; 17 tests. **Rejoué sur l'index figé de 13-0 : 56 appariements sur 56 à la date près**, les 7 2.02 d'EOG sans `9.01`, les 2 d'ARDX, le complément TMDX ; RIO `foreign`, null nommé.
+- **Vérifié hors tests** : index servi de KEX au MCP, 8/8, 2 549 octets ; `ticker_filings` y sort `source: edgar` → le contact SEC côté serveur, condition de 13-2, est établi.
+- **Oubli à corriger** : le pouls `EN COURS` a été posé après les premières lignes de code, pas avant.
+- **Suite** : 13-2b.
+
 ## 2026-11-23 03:10 UTC — pilote local (Opus) : D14-b-2, le bulk lu, D14-b close sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:40 UTC. Aucune PR back ou front ouverte, aucun ticket `arbitrage`.

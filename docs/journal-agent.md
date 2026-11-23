@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 14:40 UTC — pilote local (Opus) : R19-0, la recherche filtrée mesurée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 14:05 UTC. PR ouverte : `#508` (R13-3 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R13-3 (front) → première ligne back `PRÊT` : **R19**, découpée en R19-0 (mesure), R19-1 (route), R19-2 (front).
+- **Mesuré** (`--fetch`, code 0, protocole `8d430ad` poussé avant le script) : EOG, CRWD, MSTR, JPM, 2023-11-23 → 2026-11-23. C1 : 284 8-K de l'index sur 284 dans la requête bornée, comptes complets. C2 : items identiques 284 sur 284. **C3 tombe** : `items=5.02` est ignoré par la SEC (totaux identiques). C4 : page max 64 072 octets.
+- **Conséquence** : le filtre par item se fera dans la route, après lecture de toutes les pages de la fenêtre (2 au plus sur trois ans). Rien dans `app/`.
+- **Suite** : front (alternance) : R14-2, R38-2 ou R39-2 ; puis R19-1.
+
 ## 2026-11-23 14:10 UTC — pilote local (Sonnet) : R13-3 noté livré (front#150)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 13:59 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`.

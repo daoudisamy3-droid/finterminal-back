@@ -67,3 +67,35 @@ et R19-2 (l'affichage dans News & Filings) partent de ce résultat.
 
 Gel : `docs/phase0/recherche-filtree-brut.json` ; résultat :
 `docs/phase0/recherche-filtree.json`.
+
+## 5. Résultat (lu le 2026-11-23 vers 14:30 UTC, depuis le pilote)
+
+`--fetch` → code 0, `C1 True C2 True C3 False C4 True`, page la plus lourde
+64 072 octets. Première lecture, aucun refus de la SEC.
+
+| titre | 8-K de l'index (couverture) | R1 total / pages | items identiques | portent 5.02 | R2 total |
+|---|---|---|---|---|---|
+| EOG | 41 (depuis 2023-11-23) | 41 / 1 | 41 sur 41 | 5 | **41** |
+| CRWD | 26 (depuis 2023-11-23) | 26 / 1 | 26 sur 26 | 5 | **26** |
+| MSTR | 191 (depuis 2023-11-23) | 191 / 2 | 191 sur 191 | 7 | **191** |
+| JPM | 26 (depuis 2025-11-21 : le bloc `recent` ne remonte qu'un an) | 79 / 1 | 26 sur 26 | 12 | **79** |
+
+- **C1 passe** : chaque 8-K de l'index est dans R1, `relation` = `eq`, rendus
+  = total. Un 8-K est un seul résultat chez EFTS (un `_id` par dépôt sur ce
+  panel), donc le total compte des dépôts.
+- **C2 passe** : 284 dépôts sur 284 portent les mêmes items des deux côtés.
+- **C3 tombe** : `items=5.02` est **ignoré** — R2 rend exactement R1, totaux
+  identiques, et la majorité des résultats ne porte pas 5.02. Le filtre par
+  item se fait donc **dans la route**, sur `_source.items` de chaque résultat,
+  après lecture de **toutes** les pages de la fenêtre. Prix mesuré : 2 pages
+  sur trois ans chez MSTR, le plus prolifique des quatre (191 8-K), 1 ailleurs.
+- **C4 passe** : 64 072 octets au plus (MSTR, page pleine de 100 8-K) ; une
+  page de 10-K et 10-Q pèse 8 à 9 Ko. Une page EFTS brute tient sous le
+  plafond sans réduction ; un filtre par item ne fait que la réduire.
+
+**Ce que R19-1 en tire** : `/filings/search` prend `forms`, `items`, `start`,
+`end` en option, `q` devient facultatif dès qu'une borne est posée (Q0 du §7 de
+`dilution-atm.md` : sans phrase, compte complet). Avec `items`, la route lit
+toutes les pages de la fenêtre (plafond de pages nommé dans la réponse, jamais
+une coupe muette) et ne garde que les dépôts qui portent l'item ; sans
+`items`, une page par `from`.

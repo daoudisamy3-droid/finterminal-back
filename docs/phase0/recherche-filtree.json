@@ -1,0 +1,105 @@
+{
+ "per_symbol": {
+  "EOG": {
+   "index_from": "2023-11-23",
+   "index_8k": 41,
+   "r1_filings": 41,
+   "r1_total": 41,
+   "r1_pages": 1,
+   "r1_complete": true,
+   "missing_from_r1": [],
+   "c2_common": 41,
+   "c2_same": 41,
+   "c2_rate": 1.0,
+   "c2_differ": [],
+   "r1_with_item": 5,
+   "r2_total": 41,
+   "r2_filings": 41,
+   "r2_all_carry_item": false,
+   "r2_equals_r1_with_item": false,
+   "r2_smaller": false,
+   "max_page_bytes": {
+    "R1": 25523,
+    "R2": 25523,
+    "R3": 8331
+   }
+  },
+  "CRWD": {
+   "index_from": "2023-11-23",
+   "index_8k": 26,
+   "r1_filings": 26,
+   "r1_total": 26,
+   "r1_pages": 1,
+   "r1_complete": true,
+   "missing_from_r1": [],
+   "c2_common": 26,
+   "c2_same": 26,
+   "c2_rate": 1.0,
+   "c2_differ": [],
+   "r1_with_item": 5,
+   "r2_total": 26,
+   "r2_filings": 26,
+   "r2_all_carry_item": false,
+   "r2_equals_r1_with_item": false,
+   "r2_smaller": false,
+   "max_page_bytes": {
+    "R1": 17095,
+    "R2": 17095,
+    "R3": 8453
+   }
+  },
+  "MSTR": {
+   "index_from": "2023-11-23",
+   "index_8k": 191,
+   "r1_filings": 191,
+   "r1_total": 191,
+   "r1_pages": 2,
+   "r1_complete": true,
+   "missing_from_r1": [],
+   "c2_common": 191,
+   "c2_same": 191,
+   "c2_rate": 1.0,
+   "c2_differ": [],
+   "r1_with_item": 7,
+   "r2_total": 191,
+   "r2_filings": 191,
+   "r2_all_carry_item": false,
+   "r2_equals_r1_with_item": false,
+   "r2_smaller": false,
+   "max_page_bytes": {
+    "R1": 64072,
+    "R2": 64072,
+    "R3": 8925
+   }
+  },
+  "JPM": {
+   "index_from": "2025-11-21",
+   "index_8k": 26,
+   "r1_filings": 79,
+   "r1_total": 79,
+   "r1_pages": 1,
+   "r1_complete": true,
+   "missing_from_r1": [],
+   "c2_common": 26,
+   "c2_same": 26,
+   "c2_rate": 1.0,
+   "c2_differ": [],
+   "r1_with_item": 12,
+   "r2_total": 79,
+   "r2_filings": 79,
+   "r2_all_carry_item": false,
+   "r2_equals_r1_with_item": false,
+   "r2_smaller": false,
+   "max_page_bytes": {
+    "R1": 52843,
+    "R2": 52843,
+    "R3": 9241
+   }
+  }
+ },
+ "max_page_bytes": 64072,
+ "C1": true,
+ "C2": true,
+ "C3": false,
+ "C4": true
+}

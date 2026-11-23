@@ -1,0 +1,498 @@
+{
+ "read_at": "2026-11-23",
+ "archive": {
+  "members": 20609,
+  "unreadable": 0
+ },
+ "universe": 5997,
+ "m1_last_four_revenues_and_net_income": 1,
+ "m2": {
+  "triplets": {
+   "divergent": 13641,
+   "concordant": 338163,
+   "scale": 140
+  },
+  "entities_with_triplet": 5922,
+  "entities_with_scale": 50,
+  "scale_ciks": [
+   "0000002186",
+   "0000018255",
+   "0000034285",
+   "0000042682",
+   "0000064463",
+   "0000069633",
+   "0000105744",
+   "0000718332",
+   "0000720672",
+   "0000731802",
+   "0000732026",
+   "0000733590",
+   "0000740806",
+   "0000768899",
+   "0000785956",
+   "0000895447",
+   "0000924515",
+   "0000924719",
+   "0000926423",
+   "0000949961",
+   "0001008586",
+   "0001011060",
+   "0001066923",
+   "0001075736",
+   "0001102238",
+   "0001130144",
+   "0001141197",
+   "0001158780",
+   "0001213809",
+   "0001218683",
+   "0001266806",
+   "0001279715",
+   "0001289237",
+   "0001296884",
+   "0001311673",
+   "0001374567",
+   "0001437226",
+   "0001504008",
+   "0001544190",
+   "0001590715",
+   "0001601485",
+   "0001611647",
+   "0001672619",
+   "0001682149",
+   "0001687919",
+   "0001702924",
+   "0001720592",
+   "0001730984",
+   "0001820190",
+   "0001998768"
+  ]
+ },
+ "m3_outside_filter": {
+  "10-K": {
+   "facts": 423985,
+   "overlap": 303721,
+   "scale": 626
+  },
+  "8-K": {
+   "facts": 10911,
+   "overlap": 8213,
+   "scale": 12
+  },
+  "10-K/A": {
+   "facts": 10401,
+   "overlap": 7548,
+   "scale": 19
+  },
+  "6-K": {
+   "facts": 2036,
+   "overlap": 290,
+   "scale": 0
+  },
+  "S-1": {
+   "facts": 1263,
+   "overlap": 1163,
+   "scale": 2
+  },
+  "10-KT": {
+   "facts": 1007,
+   "overlap": 693,
+   "scale": 0
+  },
+  "S-1/A": {
+   "facts": 956,
+   "overlap": 877,
+   "scale": 0
+  },
+  "8-K/A": {
+   "facts": 460,
+   "overlap": 360,
+   "scale": 0
+  },
+  "S-4/A": {
+   "facts": 407,
+   "overlap": 401,
+   "scale": 0
+  },
+  "10-QT": {
+   "facts": 389,
+   "overlap": 204,
+   "scale": 0
+  },
+  "S-4": {
+   "facts": 378,
+   "overlap": 374,
+   "scale": 0
+  },
+  "POS AM": {
+   "facts": 186,
+   "overlap": 182,
+   "scale": 0
+  },
+  "20-F": {
+   "facts": 67,
+   "overlap": 0,
+   "scale": 0
+  },
+  "10-KT/A": {
+   "facts": 28,
+   "overlap": 0,
+   "scale": 0
+  },
+  "F-4/A": {
+   "facts": 17,
+   "overlap": 17,
+   "scale": 0
+  },
+  "DEF 14A": {
+   "facts": 14,
+   "overlap": 5,
+   "scale": 0
+  },
+  "6-K/A": {
+   "facts": 9,
+   "overlap": 2,
+   "scale": 0
+  },
+  "F-1": {
+   "facts": 7,
+   "overlap": 5,
+   "scale": 0
+  },
+  "F-4": {
+   "facts": 6,
+   "overlap": 6,
+   "scale": 0
+  },
+  "20-F/A": {
+   "facts": 1,
+   "overlap": 0,
+   "scale": 0
+  }
+ },
+ "m4": {
+  "no_nine_months": 72459,
+  "no_witness": 516414,
+  "concordant": 53675,
+  "divergent": 6445,
+  "rest_not_a_quarter": 17
+ },
+ "m5": {
+  "pairs": 220,
+  "concordant": 191,
+  "by_mode": {
+   "reported": {
+    "concordant": 115,
+    "divergent": 13
+   },
+   "derived_q4": {
+    "concordant": 37,
+    "divergent": 7
+   },
+   "derived_ytd": {
+    "concordant": 39,
+    "divergent": 9
+   }
+  },
+  "divergent": [
+   {
+    "symbol": "CRWD",
+    "concept": "capex",
+    "end": "2025-07-31",
+    "tenq": 30497000.0,
+    "mode": "derived_ytd",
+    "yahoo": 47786000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "CRWD",
+    "concept": "capex",
+    "end": "2025-10-31",
+    "tenq": 83395000.0,
+    "mode": "derived_ytd",
+    "yahoo": 100165000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "CRWD",
+    "concept": "capex",
+    "end": "2026-01-31",
+    "tenq": 102465000.0,
+    "mode": "derived_q4",
+    "yahoo": 119720000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "CRWD",
+    "concept": "capex",
+    "end": "2026-04-30",
+    "tenq": 97624000.0,
+    "mode": "reported",
+    "yahoo": 120195000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "CRWD",
+    "concept": "capex",
+    "end": "2026-07-31",
+    "tenq": 124413000.0,
+    "mode": "derived_ytd",
+    "yahoo": 153932000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "revenues",
+    "end": "2025-06-30",
+    "tenq": 5478000000.0,
+    "mode": "reported",
+    "yahoo": 5355000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "revenues",
+    "end": "2025-09-30",
+    "tenq": 5847000000.0,
+    "mode": "reported",
+    "yahoo": 5732000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "revenues",
+    "end": "2026-03-31",
+    "tenq": 6921000000.0,
+    "mode": "reported",
+    "yahoo": 6758000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "revenues",
+    "end": "2026-09-30",
+    "tenq": 8549000000.0,
+    "mode": "reported",
+    "yahoo": 8181000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "operating_income",
+    "end": "2025-06-30",
+    "tenq": 1747000000.0,
+    "mode": "reported",
+    "yahoo": 1679000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "operating_income",
+    "end": "2025-09-30",
+    "tenq": 1836000000.0,
+    "mode": "reported",
+    "yahoo": 1809000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "operating_income",
+    "end": "2025-12-31",
+    "tenq": 943000000.0,
+    "mode": "derived_q4",
+    "yahoo": 1667000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "operating_income",
+    "end": "2026-03-31",
+    "tenq": 2598000000.0,
+    "mode": "reported",
+    "yahoo": 2493000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "operating_income",
+    "end": "2026-09-30",
+    "tenq": 3586000000.0,
+    "mode": "reported",
+    "yahoo": 3263000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "capex",
+    "end": "2025-06-30",
+    "tenq": 1699000000.0,
+    "mode": "derived_ytd",
+    "yahoo": 1793000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "capex",
+    "end": "2025-09-30",
+    "tenq": 1492000000.0,
+    "mode": "derived_ytd",
+    "yahoo": 1663000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "capex",
+    "end": "2025-12-31",
+    "tenq": 1543000000.0,
+    "mode": "derived_q4",
+    "yahoo": 1655000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "capex",
+    "end": "2026-03-31",
+    "tenq": 1491000000.0,
+    "mode": "reported",
+    "yahoo": 1644000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "EOG",
+    "concept": "capex",
+    "end": "2026-09-30",
+    "tenq": 1476000000.0,
+    "mode": "derived_ytd",
+    "yahoo": 1597000000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "KEX",
+    "concept": "operating_income",
+    "end": "2025-09-30",
+    "tenq": 129219000.0,
+    "mode": "reported",
+    "yahoo": 126217000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "KEX",
+    "concept": "operating_income",
+    "end": "2026-03-31",
+    "tenq": 107673000.0,
+    "mode": "reported",
+    "yahoo": 106220000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "MPWR",
+    "concept": "net_income",
+    "end": "2025-12-31",
+    "tenq": 171656000.0,
+    "mode": "derived_q4",
+    "yahoo": 175692000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "RS",
+    "concept": "operating_income",
+    "end": "2025-12-31",
+    "tenq": 166300000.0,
+    "mode": "derived_q4",
+    "yahoo": 157400000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "TTAN",
+    "concept": "operating_income",
+    "end": "2026-01-31",
+    "tenq": -42671000.0,
+    "mode": "derived_q4",
+    "yahoo": -40944000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "TTAN",
+    "concept": "capex",
+    "end": "2025-07-31",
+    "tenq": 1110000.0,
+    "mode": "derived_ytd",
+    "yahoo": 6040000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "TTAN",
+    "concept": "capex",
+    "end": "2025-10-31",
+    "tenq": 1602000.0,
+    "mode": "derived_ytd",
+    "yahoo": 6079000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "TTAN",
+    "concept": "capex",
+    "end": "2026-01-31",
+    "tenq": 700000.0,
+    "mode": "derived_q4",
+    "yahoo": 5175000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "TTAN",
+    "concept": "capex",
+    "end": "2026-04-30",
+    "tenq": 596000.0,
+    "mode": "reported",
+    "yahoo": 8015000.0,
+    "concordant": false
+   },
+   {
+    "symbol": "TTAN",
+    "concept": "capex",
+    "end": "2026-07-31",
+    "tenq": 1108000.0,
+    "mode": "derived_ytd",
+    "yahoo": 7534000.0,
+    "concordant": false
+   }
+  ]
+ },
+ "c4": {
+  "found": {
+   "revenues": {
+    "value": 8620000000.0,
+    "mode": "reported"
+   },
+   "net_income": {
+    "value": 2724000000.0,
+    "mode": "reported"
+   },
+   "operating_cash_flow": {
+    "value": 4669000000.0,
+    "mode": "derived_ytd"
+   }
+  },
+  "yahoo_at_end": {
+   "Total Revenue": null,
+   "Net Income": null,
+   "Operating Income": null,
+   "Pretax Income": null,
+   "Operating Cash Flow": null,
+   "Capital Expenditure": null
+  },
+  "passes": true
+ },
+ "shares": {
+  "C1": 0.008443093549476529,
+  "C2": 0.9608432023276431,
+  "C3": 0.8927977378576181,
+  "C5": 0.8681818181818182
+ },
+ "verdicts": {
+  "C1": true,
+  "C2": true,
+  "C3": false,
+  "C4": true,
+  "C5": false
+ }
+}

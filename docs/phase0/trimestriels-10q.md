@@ -121,6 +121,78 @@ python -m scripts.measure_trimestriels_10q --archive mesures/companyfacts.zip --
 python -m scripts.measure_trimestriels_10q                                              # relit le figé
 ```
 
-## 6. Résultats
+## 6. Résultats — lus le 2026-11-23 entre 04:55 et 05:13 UTC, depuis le poste
 
-*(écrits après la lecture)*
+Archive : 20 609 membres, 0 illisible. Univers : **5 997 émetteurs** (us-gaap,
+USD, un trimestre 10-Q déposé depuis 2025). Gel :
+`docs/phase0/trimestriels-10q-brut.json.gz` (13,4 Mo en clair, 0,97 Mo
+compressé) ; synthèse : `docs/phase0/trimestriels-10q.json`, rejouée hors
+réseau à l'identique.
+
+| | mesuré | seuil | verdict |
+|---|---|---|---|
+| C1 | **50 émetteurs sur 5 922** ont un triplet « échelle » : **0,84 %** | ≤ 1 % | **tient** |
+| C2 | 338 163 triplets concordants sur 351 944 : **96,08 %** (13 641 divergents, 140 « échelle ») | ≥ 95 % | **tient** |
+| C3 | Q4 calculés : 53 675 concordants sur 60 120 témoins : **89,28 %** | ≥ 95 % | **tombe** |
+| C4 | EOG au 2026-06-30 : chiffre d'affaires **8 620 M$** (déclaré), résultat net **2 724 M$** (déclaré), flux d'exploitation **4 669 M$** (calculé : six mois − trois mois) ; Yahoo : les six postes vides | les trois | **tient** |
+| C5 | 191 paires concordantes sur 220 : **86,82 %** | ≥ 90 % | **tombe** |
+
+**Verdict du §5 : C5 tombe sans C1, donc R2-1 reste `BLOQUÉ` et les
+divergences s'examinent une à une avant tout code.** Les seuils ne bougent pas.
+
+### 6.1 L'échelle existe AUSSI dans un 10-Q strict — rare, et détectable
+
+Les 140 triplets « échelle » ne sont pas tous anciens : 16 depuis 2023. Exemple
+au CIK 2186, premier trimestre 2023 : chiffre d'affaires **18 721** contre
+18 996 000 et 20 069 000 aux deux trimestres suivants, neuf mois 57 786 000 —
+le premier 10-Q de l'année est saisi en milliers. Tous les postes y passent
+(résultat net 24, résultat d'exploitation 19, intérêts 15…). **Le filtre strict
+ne suffit donc pas seul** : un trimestre servi doit être recoupé par son
+neuf-mois, et un trimestre « échelle » refusé, jamais corrigé.
+
+### 6.2 Le quatrième trimestre calculé n'est pas servable (C3)
+
+Sur les 6 445 Q4 divergents de leur témoin 10-K : 3 178 à plus de 10 %, 2 193
+à moins de 10 %, **944 de signe contraire**, 100 à une échelle de mille, 30
+contre un témoin nul. L'écart vient d'une année et d'un neuf-mois qui ne sont
+pas du même millésime (une année retraitée dans le 10-K suivant, un neuf-mois
+resté à l'ancien périmètre) : la soustraction mêle deux comptes. Les témoins
+eux-mêmes se raréfient (233 en 2021, 34 en 2025) depuis que la SEC n'exige plus
+la note trimestrielle. **Conséquence : un Q4 reste `null` avec sa raison** —
+donc aucune somme de quatre trimestres 10-Q n'est servable non plus (M1 : **1
+émetteur sur 5 997** a quatre trimestres 10-Q directs contigus — le quatrième
+trimestre n'est jamais dans un 10-Q).
+
+### 6.3 Les 29 paires divergentes de C5, une à une
+
+Le 10-Q n'y est jamais à une échelle de Yahoo. **Les 29 tiennent à ce que les
+deux côtés ne mesurent pas le même poste** :
+
+| titre · poste | paires | ce qui diffère |
+|---|---|---|
+| EOG · résultat d'exploitation | 5 | Le 10-Q égale **au million près**, sur les 5, la ligne Yahoo `Total Operating Income As Reported` (3 586, 2 598, 1 836, 1 747 et le Q4 calculé 943) ; le `Operating Income` de Yahoo est retraité (3 263) |
+| EOG · chiffre d'affaires | 4 | Le tag `Revenues` d'EOG inclut les gains sur dérivés et cessions ; écart 2026-09-30 : 368 M$, exactement l'`Other Income Expense` de Yahoo ce trimestre |
+| EOG · investissements | 5 | Tag retenu `PaymentsToAcquireOilAndGasPropertyAndEquipment` (puits seuls) contre `Purchase Of PPE` total de Yahoo |
+| CRWD · investissements | 5 | 10-Q sans le logiciel développé en interne capitalisé, que Yahoo ajoute (30,5 contre 47,8 M$) |
+| TTAN · investissements | 5 | idem (0,6 contre 8,0 M$) |
+| KEX, RS, TTAN · résultat d'exploitation | 4 | 1,4 % à 5,6 % : lignes retraitées par Yahoo |
+| MPWR · résultat net | 1 | un Q4 calculé (C3 tombe) : 171,7 contre 175,7 M$ |
+
+Sans les investissements et sans aucun trimestre calculé, les trimestres
+**déclarés** concordent à 110 sur 120 (91,7 %) ; les 10 restants sont les
+lignes retraitées par Yahoo et le chiffre d'affaires d'EOG. Ce constat n'est **pas** un
+critère : il a été lu après coup. Il dit ce qu'une seconde mesure doit
+fixer d'avance : l'appariement des postes.
+
+### 6.4 Ce que la mesure décide
+
+- **R2-1 `BLOQUÉ`** (§5). Le témoin trimestriel 10-Q est sain d'échelle
+  (C1) et cohérent (C2), il comble le trou d'EOG (C4), mais son accord avec
+  Yahoo ne se lit qu'une fois les postes appariés.
+- **R2-0b**, la suite : un protocole neuf, poussé avant lecture, qui fixe
+  l'appariement (le résultat d'exploitation contre la ligne « as reported »,
+  les investissements hors comparaison), et se rejoue sur un **panel
+  disjoint** de celui-ci, pour ne pas valider sur les titres qui ont dicté la
+  règle.
+- Quel que soit R2-0b : **Q4 jamais calculé** (C3), un trimestre « échelle »
+  refusé (6.1), donc **aucun TTM 10-Q**.

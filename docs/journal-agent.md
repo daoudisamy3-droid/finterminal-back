@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 23:55 UTC — pilote local (Opus) : R42-0, la circulaire mesurée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 23:25 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
+- **Étape** : dernière livrée = R40-1b (back) ; aucune `F…` `PRÊT` (R34-2 attend le 2026-11-29, R40-2 le jeu en production) → back : **R42**, découpée R42-0 / R42-1a / R42-1b / R42-2. TSR des pairs déjà servi (relu au MCP sur EOG).
+- **Mesuré** (protocole poussé avant, `8af7be6` ; 15 titres, code 0) : politique de trading 11/11 et calendrier des attributions 11/11 **dans la circulaire** (10-K inutile) ; tableau 402(x) chez TMDX et JNJ, 9/10 lignes complètes ; composition des pairs 11/11 ; contrôle des courses tenu (PSX, DIS), aucun titre suivi touché ; 19,6 Ko au pire.
+- **Trouvé en relisant avant de conclure** : CIK comparé en chaîne (l'émetteur passait pour son propre opposant) ; JNJ dépose 9 `DFAN14A` sur d'autres sociétés ; le `grant_date` d'edgartools est un nom chez TMDX, une date en texte chez JNJ ; le protocole nommait un concept de pairs inexistant (dit tel quel).
+- **Coût mesuré** : 84 s d'en-têtes pour DIS → les courses vont dans un jeu à part (R42-1b).
+- **Fait** : `#524` (protocole, sonde, gel, 10 tests). **Suite** : back R42-1a ; R35 selon `#519`.
+
 ## 2026-11-23 23:35 UTC — routine cloud (minuit) : R40-1b, la route et l'outil des défauts de livraison
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 23:01 par le pilote), posé à 23:02 UTC. Aucune PR ouverte ; `#519` sans réponse ; page au repos.

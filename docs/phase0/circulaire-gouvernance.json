@@ -1,0 +1,470 @@
+{
+ "read_at": "2026-11-23T23:48:32+00:00",
+ "rows": {
+  "EOG": {
+   "proxy": "2026-03-27",
+   "annual": "10-K 2026-02-24",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 1082,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.11,
+   "proxy_seconds": 0.96,
+   "block_bytes": 1321
+  },
+  "CRWD": {
+   "proxy": "2026-05-05",
+   "annual": "10-K 2026-03-05",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 895,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.08,
+   "proxy_seconds": 0.82,
+   "block_bytes": 1127
+  },
+  "TMDX": {
+   "proxy": "2026-04-10",
+   "annual": "10-K 2026-02-24",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 5,
+   "close_complete": 4,
+   "close_text_is_date": 0,
+   "close_fact_dates": [
+    "2025-02-24",
+    "2025-02-25"
+   ],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 559,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.94,
+   "proxy_seconds": 1.25,
+   "block_bytes": 2194
+  },
+  "RS": {
+   "proxy": "2026-04-02",
+   "annual": "10-K 2026-02-26",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 1722,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.07,
+   "proxy_seconds": 0.93,
+   "block_bytes": 1961
+  },
+  "MPWR": {
+   "proxy": "2026-04-30",
+   "annual": "10-K 2026-02-27",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy",
+    "annual"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 643,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.23,
+   "proxy_seconds": 0.57,
+   "block_bytes": 861
+  },
+  "KEX": {
+   "proxy": "2026-03-06",
+   "annual": "10-K 2026-02-17",
+   "policy_in": [
+    "proxy"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 1596,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.36,
+   "proxy_seconds": 5.36,
+   "block_bytes": 1818
+  },
+  "ARDX": {
+   "proxy": "2026-04-29",
+   "annual": "10-K 2026-02-19",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 1243,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 1.07,
+   "proxy_seconds": 0.95,
+   "block_bytes": 1486
+  },
+  "TTAM": {
+   "proxy": null,
+   "annual": "20-F 2026-03-24",
+   "policy_in": [
+    "annual"
+   ],
+   "timing_in": [],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [],
+   "peers_len": 0,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 3.44,
+   "proxy_seconds": null,
+   "block_bytes": 206
+  },
+  "RIO": {
+   "proxy": null,
+   "annual": "20-F 2026-02-19",
+   "policy_in": [
+    "annual"
+   ],
+   "timing_in": [],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [],
+   "peers_len": 0,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 22.04,
+   "proxy_seconds": null,
+   "block_bytes": 207
+  },
+  "NVO": {
+   "proxy": null,
+   "annual": "20-F 2026-02-04",
+   "policy_in": [
+    "annual"
+   ],
+   "timing_in": [],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [],
+   "peers_len": 0,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 40.65,
+   "proxy_seconds": null,
+   "block_bytes": 206
+  },
+  "VOXR": {
+   "proxy": null,
+   "annual": "40-F 2026-03-30",
+   "policy_in": [],
+   "timing_in": [],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [],
+   "peers_len": 0,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 0.67,
+   "proxy_seconds": null,
+   "block_bytes": 204
+  },
+  "AAPL": {
+   "proxy": "2026-01-08",
+   "annual": "10-K 2026-11-03",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 1203,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 0.7,
+   "proxy_seconds": 1.96,
+   "block_bytes": 1439
+  },
+  "JNJ": {
+   "proxy": "2026-03-11",
+   "annual": "10-K 2026-02-11",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 5,
+   "close_complete": 5,
+   "close_text_is_date": 5,
+   "close_fact_dates": [
+    "2025-12-28"
+   ],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 8755,
+   "peers_as_written_in": [],
+   "contest_filings": 0,
+   "contest_about_other_company": 9,
+   "contest_by_other_cik": 0,
+   "contest_forms": [],
+   "annual_seconds": 2.08,
+   "proxy_seconds": 6.67,
+   "block_bytes": 3916
+  },
+  "PSX": {
+   "proxy": "2026-04-02",
+   "annual": "10-K 2026-02-20",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 775,
+   "peers_as_written_in": [],
+   "contest_filings": 51,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 50,
+   "contest_forms": [
+    "DEFC14A",
+    "DFAN14A",
+    "DFRN14A",
+    "PREC14A",
+    "PRRN14A"
+   ],
+   "annual_seconds": 2.17,
+   "proxy_seconds": 19.04,
+   "block_bytes": 8230
+  },
+  "DIS": {
+   "proxy": "2026-01-22",
+   "annual": "10-K 2026-11-17",
+   "policy_in": [
+    "proxy",
+    "annual"
+   ],
+   "timing_in": [
+    "proxy"
+   ],
+   "close_rows": 0,
+   "close_complete": 0,
+   "close_text_is_date": 0,
+   "close_fact_dates": [],
+   "peers_in": [
+    "proxy"
+   ],
+   "peers_len": 2298,
+   "peers_as_written_in": [],
+   "contest_filings": 122,
+   "contest_about_other_company": 0,
+   "contest_by_other_cik": 120,
+   "contest_forms": [
+    "DEFC14A",
+    "DFAN14A",
+    "DFRN14A",
+    "PREC14A",
+    "PRRN14A"
+   ],
+   "annual_seconds": 2.04,
+   "proxy_seconds": 7.26,
+   "block_bytes": 19556
+  }
+ },
+ "C1_policy": "11/11",
+ "C1_pass": true,
+ "C1_tenk_only": [],
+ "C2_timing": "11/11",
+ "C2_pass": true,
+ "C2_tenk_only": [],
+ "C3_titles_with_rows": [
+  "JNJ",
+  "TMDX"
+ ],
+ "C3_complete": "9/10",
+ "C3_shapes": {
+  "TMDX": {
+   "rows": 5,
+   "text_is_date": 0,
+   "fact_dates": [
+    "2025-02-24",
+    "2025-02-25"
+   ]
+  },
+  "JNJ": {
+   "rows": 5,
+   "text_is_date": 5,
+   "fact_dates": [
+    "2025-12-28"
+   ]
+  }
+ },
+ "C3_nulls_named": false,
+ "C4_control": {
+  "PSX": 50,
+  "DIS": 120
+ },
+ "C4_detection_holds": true,
+ "C4_followed_touched": [],
+ "C5_as_written": "0/11",
+ "C5_peers": "11/11",
+ "C5_longest_chars": 8755,
+ "C5_pass": true,
+ "C6_needs_tenk": false,
+ "C6_median_tenk_seconds": 1.23,
+ "C6_synchronous": true,
+ "C7_worst": {
+  "symbol": "DIS",
+  "bytes": 19556
+ },
+ "C7_in_governance": true,
+ "foreign": {
+  "TTAM": {
+   "proxy": null,
+   "annual": "20-F 2026-03-24"
+  },
+  "RIO": {
+   "proxy": null,
+   "annual": "20-F 2026-02-19"
+  },
+  "NVO": {
+   "proxy": null,
+   "annual": "20-F 2026-02-04"
+  },
+  "VOXR": {
+   "proxy": null,
+   "annual": "40-F 2026-03-30"
+  }
+ }
+}

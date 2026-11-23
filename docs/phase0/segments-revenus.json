@@ -1,0 +1,463 @@
+{
+ "read_at": "2026-11-23T22:10:25+00:00",
+ "rows": {
+  "EOG": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "segment": [
+     "us-gaap:StatementBusinessSegmentsAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 21,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 1529,
+   "members_standard": 7,
+   "members_labelled": 7,
+   "error": null
+  },
+  "TMDX": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": false,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "segment": [
+     "us-gaap:StatementBusinessSegmentsAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 24,
+   "crossed_only": true,
+   "years_split": 3,
+   "bytes_standard": 694,
+   "members_standard": 3,
+   "members_labelled": 3,
+   "error": null
+  },
+  "TTAM": {
+   "form": "20-F",
+   "period_of_report": "2025-12-31",
+   "covered": false,
+   "axes_current": {
+    "produit": [
+     "ifrs-full:ProductsAndServicesAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 9,
+   "crossed_only": true,
+   "years_split": 0,
+   "bytes_standard": 2,
+   "members_standard": 0,
+   "members_labelled": 0,
+   "error": null
+  },
+  "RS": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": false,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "segment": [
+     "us-gaap:StatementBusinessSegmentsAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 6,
+   "crossed_only": true,
+   "years_split": 3,
+   "bytes_standard": 844,
+   "members_standard": 3,
+   "members_labelled": 3,
+   "error": null
+  },
+  "MPWR": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "axes_current": {
+    "zone": [
+     "srt:StatementGeographicalAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 0,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 5673,
+   "members_standard": 24,
+   "members_labelled": 24,
+   "error": null
+  },
+  "KEX": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "axes_current": {
+    "propre": [
+     "srt:ConsolidationItemsAxis"
+    ],
+    "segment": [
+     "us-gaap:StatementBusinessSegmentsAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 21,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 1630,
+   "members_standard": 6,
+   "members_labelled": 6,
+   "error": null
+  },
+  "ARDX": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "segment": [
+     "us-gaap:StatementBusinessSegmentsAxis"
+    ],
+    "zone": [
+     "srt:StatementGeographicalAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 28,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 2977,
+   "members_standard": 12,
+   "members_labelled": 12,
+   "error": null
+  },
+  "CRWD": {
+   "form": "10-K",
+   "period_of_report": "2026-01-31",
+   "covered": true,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "zone": [
+     "srt:StatementGeographicalAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 0,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 2965,
+   "members_standard": 12,
+   "members_labelled": 12,
+   "error": null
+  },
+  "RIO": {
+   "form": "20-F",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "axes_current": {
+    "produit": [
+     "ifrs-full:ProductsAndServicesAxis"
+    ],
+    "propre": [
+     "ifrs-full:JointVenturesAxis",
+     "ifrs-full:SegmentConsolidationItemsAxis",
+     "ifrs-full:SignificantInvestmentsInSubsidiariesAxis"
+    ],
+    "segment": [
+     "ifrs-full:SegmentsAxis"
+    ],
+    "zone": [
+     "ifrs-full:GeographicalAreasAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 12,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 6774,
+   "members_standard": 33,
+   "members_labelled": 33,
+   "error": null
+  },
+  "NVO": {
+   "form": "20-F",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "axes_current": {
+    "segment": [
+     "ifrs-full:SegmentsAxis"
+    ],
+    "zone": [
+     "ifrs-full:GeographicalAreasAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 630,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 4972,
+   "members_standard": 24,
+   "members_labelled": 24,
+   "error": null
+  },
+  "VOXR": {
+   "form": "40-F",
+   "period_of_report": "2025-12-31",
+   "covered": false,
+   "axes_current": {},
+   "only_own_axis": false,
+   "crossed_facts": 0,
+   "crossed_only": false,
+   "years_split": 0,
+   "bytes_standard": 2,
+   "members_standard": 0,
+   "members_labelled": 0,
+   "error": null
+  },
+  "AAPL": {
+   "form": "10-K",
+   "period_of_report": "2026-09-26",
+   "covered": true,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "propre": [
+     "srt:ConsolidationItemsAxis"
+    ],
+    "zone": [
+     "srt:StatementGeographicalAxis"
+    ]
+   },
+   "only_own_axis": false,
+   "crossed_facts": 15,
+   "crossed_only": false,
+   "years_split": 3,
+   "bytes_standard": 2149,
+   "members_standard": 9,
+   "members_labelled": 9,
+   "error": null
+  },
+  "XOM": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": false,
+   "axes_current": {
+    "produit": [
+     "srt:ProductOrServiceAxis"
+    ],
+    "propre": [
+     "srt:ConsolidationItemsAxis",
+     "us-gaap:EquityMethodInvestmentNonconsolidatedInvesteeAxis"
+    ]
+   },
+   "only_own_axis": true,
+   "crossed_facts": 141,
+   "crossed_only": true,
+   "years_split": 0,
+   "bytes_standard": 2,
+   "members_standard": 0,
+   "members_labelled": 0,
+   "error": null
+  }
+ },
+ "C2_pairs": [
+  {
+   "symbol": "EOG",
+   "axis": "us-gaap:StatementBusinessSegmentsAxis",
+   "concept": "us-gaap:Revenues",
+   "members": 3,
+   "total": 22632000000.0,
+   "sum": 22632000000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "TMDX",
+   "axis": "us-gaap:StatementBusinessSegmentsAxis",
+   "concept": "us-gaap:Revenues",
+   "members": 1,
+   "total": null,
+   "gap": null,
+   "additive": null
+  },
+  {
+   "symbol": "RS",
+   "axis": "us-gaap:StatementBusinessSegmentsAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "members": 1,
+   "total": null,
+   "gap": null,
+   "additive": null
+  },
+  {
+   "symbol": "MPWR",
+   "axis": "srt:StatementGeographicalAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "members": 8,
+   "total": 2790459000.0,
+   "sum": 2790459000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "KEX",
+   "axis": "us-gaap:StatementBusinessSegmentsAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "members": 2,
+   "total": 3364050000.0,
+   "sum": 3364050000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "ARDX",
+   "axis": "srt:StatementGeographicalAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "members": 3,
+   "total": 407320000.0,
+   "sum": 407320000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "ARDX",
+   "axis": "us-gaap:StatementBusinessSegmentsAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "members": 1,
+   "total": null,
+   "gap": null,
+   "additive": null
+  },
+  {
+   "symbol": "CRWD",
+   "axis": "srt:StatementGeographicalAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+   "members": 4,
+   "total": 4812005000.0,
+   "sum": 4812005000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "RIO",
+   "axis": "ifrs-full:GeographicalAreasAxis",
+   "concept": "ifrs-full:Revenue",
+   "members": 10,
+   "total": 57638000000.0,
+   "sum": 57638000000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "RIO",
+   "axis": "ifrs-full:SegmentsAxis",
+   "concept": "ifrs-full:Revenue",
+   "members": 1,
+   "total": null,
+   "gap": null,
+   "additive": null
+  },
+  {
+   "symbol": "NVO",
+   "axis": "ifrs-full:GeographicalAreasAxis",
+   "concept": "ifrs-full:Revenue",
+   "members": 6,
+   "total": 309064000000.0,
+   "sum": 444962000000.0,
+   "gap": 0.439708,
+   "additive": false
+  },
+  {
+   "symbol": "NVO",
+   "axis": "ifrs-full:SegmentsAxis",
+   "concept": "ifrs-full:Revenue",
+   "members": 2,
+   "total": 309064000000.0,
+   "sum": 309064000000.0,
+   "gap": 0.0,
+   "additive": true
+  },
+  {
+   "symbol": "AAPL",
+   "axis": "srt:StatementGeographicalAxis",
+   "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+   "members": 3,
+   "total": 478834000000.0,
+   "sum": 478834000000.0,
+   "gap": 0.0,
+   "additive": true
+  }
+ ],
+ "C1_covered": "8/13",
+ "C1_pass": false,
+ "C2_additive": "8/9",
+ "C2_serve_sums": true,
+ "C3_only_own_axis": [
+  "XOM"
+ ],
+ "C3_serve_own_axes": false,
+ "C4_crossed_only": [
+  "RS",
+  "TMDX",
+  "TTAM",
+  "XOM"
+ ],
+ "C5_three_years": "10/13",
+ "C5_one_filing_enough": true,
+ "C6_worst": {
+  "symbol": "RIO",
+  "bytes": 6774
+ },
+ "C6_one_block": true,
+ "C7_labelled": "133/133",
+ "C7_pass": true,
+ "C8_ifrs": {
+  "RIO": {
+   "covered": true,
+   "axes": {
+    "produit": [
+     "ifrs-full:ProductsAndServicesAxis"
+    ],
+    "propre": [
+     "ifrs-full:JointVenturesAxis",
+     "ifrs-full:SegmentConsolidationItemsAxis",
+     "ifrs-full:SignificantInvestmentsInSubsidiariesAxis"
+    ],
+    "segment": [
+     "ifrs-full:SegmentsAxis"
+    ],
+    "zone": [
+     "ifrs-full:GeographicalAreasAxis"
+    ]
+   }
+  },
+  "NVO": {
+   "covered": true,
+   "axes": {
+    "segment": [
+     "ifrs-full:SegmentsAxis"
+    ],
+    "zone": [
+     "ifrs-full:GeographicalAreasAxis"
+    ]
+   }
+  }
+ }
+}

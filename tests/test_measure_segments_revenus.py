@@ -82,6 +82,23 @@ def test_crossed_facts_are_counted_and_flagged_when_they_carry_the_only_split():
     assert row["covered"] is False
 
 
+def test_crossed_split_counts_even_when_an_own_axis_carries_single_facts():
+    # XOM au gel du 2026-11-23 : ses segments ne sont publiés que croisés avec la
+    # zone, et ses seuls faits à une dimension sont sur `ConsolidationItemsAxis`
+    # (total des segments, siège, éliminations) — pas un découpage standard.
+    own = "srt:ConsolidationItemsAxis"
+    raw = _raw(XOM=_row(_f(100), _f(120, {own: "us-gaap:OperatingSegmentsMember"}),
+                        _f(-20, {own: "us-gaap:IntersegmentEliminationMember"}),
+                        _f(70, {SEG: "x:Up", GEO: "srt:US"}), _f(50, {SEG: "x:Down", GEO: "srt:US"})))
+    res = m.analyse(raw)
+    assert res["rows"]["XOM"]["crossed_only"] is True
+    assert res["C4_crossed_only"] == ["XOM"]
+    # Un titre déjà couvert à une dimension n'est jamais « croisé seulement ».
+    both = m.analyse(_raw(A=_row(_f(100), _f(60, {SEG: "a:Up"}), _f(40, {SEG: "a:Down"}),
+                                 _f(60, {SEG: "a:Up", GEO: "srt:US"}))))
+    assert both["rows"]["A"]["crossed_only"] is False
+
+
 def test_labels_size_and_ifrs_watch():
     ifrs = "ifrs-full:SegmentsAxis"
     raw = _raw(
@@ -105,6 +122,23 @@ def test_fetch_without_identity_exits_3_and_writes_nothing(monkeypatch, tmp_path
     monkeypatch.setattr(m, "fetch", lambda: (_ for _ in ()).throw(AssertionError("réseau appelé")))
     assert m.main(["--fetch"]) == 3
     assert not (tmp_path / "brut.json").exists() and not (tmp_path / "out.json").exists()
+
+
+def test_a_fact_repeated_by_the_instance_counts_once():
+    # Relevé au gel du 2026-11-23 : edgartools rend un fait une fois par tableau
+    # où il paraît. RS (un seul segment, rendu deux fois) passait « couvert », et
+    # KEX (deux segments rendus deux fois) sortait non additif à +100 %.
+    one = _f(100, {SEG: "a:Only"})
+    two = [_f(60, {SEG: "a:Up"}), _f(40, {SEG: "a:Down"})]
+    res = m.analyse(_raw(RS=_row(_f(100), _f(100), one, dict(one)),
+                         KEX=_row(_f(100), *two, *[dict(f) for f in two])))
+    assert res["rows"]["RS"]["covered"] is False
+    assert res["rows"]["RS"]["members_standard"] == 1
+    assert res["rows"]["KEX"]["covered"] is True
+    assert [p["additive"] for p in res["C2_pairs"] if p["symbol"] == "KEX"] == [True]
+    # Deux membres distincts de même valeur restent deux membres.
+    same = m.analyse(_raw(A=_row(_f(100), _f(50, {SEG: "a:L"}), _f(50, {SEG: "a:R"}))))
+    assert same["rows"]["A"]["members_standard"] == 2
 
 
 def test_fetch_when_sec_answers_nothing_exits_3(monkeypatch, tmp_path):

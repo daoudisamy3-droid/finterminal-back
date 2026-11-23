@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import sys
 from datetime import date, datetime, timezone
@@ -109,6 +110,9 @@ def _fetch_one(sym: str) -> dict:
 
 
 def fetch() -> dict:
+    # edgartools journalise en INFO le contact declare, en clair (releve a R34-1a,
+    # le 2026-11-23) : il n'a rien a faire sur la sortie d'une sonde.
+    logging.getLogger("edgar").setLevel(logging.WARNING)
     from edgar import set_identity
 
     set_identity(_identity())
@@ -133,6 +137,24 @@ def _annual(f: dict) -> bool:
     return d is not None and 330 <= d <= 400
 
 
+def _distinct(facts: list[dict]) -> list[dict]:
+    """Un fait par (concept, periode, dimensions, valeur).
+
+    edgartools rend un fait une fois par tableau ou il parait (gel du
+    2026-11-23 : RS, un seul segment rendu deux fois, passait couvert ; KEX
+    sortait non additif a +100 %). Le gel garde tout, le doublon se retire ici.
+    """
+    seen: set = set()
+    out: list[dict] = []
+    for f in facts:
+        key = (f.get("concept"), f.get("start"), f.get("end"), f.get("value"),
+               tuple(sorted(f.get("dims", {}).items())))
+        if key not in seen:
+            seen.add(key)
+            out.append(f)
+    return out
+
+
 def analyse(raw: dict) -> dict:
     rows: dict[str, dict] = {}
     pairs: list[dict] = []
@@ -141,7 +163,7 @@ def analyse(raw: dict) -> dict:
             rows[sym] = {"error": row["_error"], "covered": False}
             continue
         fy_end = row.get("period_of_report")
-        facts = [f for f in row.get("facts", []) if _annual(f) and f.get("value") is not None]
+        facts = _distinct([f for f in row.get("facts", []) if _annual(f) and f.get("value") is not None])
         current = [f for f in facts if f["end"] == fy_end]
         single = [f for f in current if len(f["dims"]) == 1]
         by_class: dict[str, set[str]] = {}
@@ -177,7 +199,12 @@ def analyse(raw: dict) -> dict:
             "axes_current": {k: sorted(v) for k, v in sorted(by_class.items())},
             "only_own_axis": bool(by_class) and not (set(by_class) & STANDARD) and "propre" in by_class,
             "crossed_facts": sum(1 for f in facts if len(f["dims"]) >= 2),
-            "crossed_only": not single and any(len(f["dims"]) >= 2 for f in current),
+            # Protocole C4 : le SEUL decoupage segment ou zone est croise. Un fait a
+            # une dimension sur un axe propre (XOM, `ConsolidationItemsAxis`) n'est
+            # pas un decoupage standard : il ne doit pas masquer le croise.
+            "crossed_only": not covered and any(
+                len(f["dims"]) >= 2 and any(AXIS_CLASS.get(a) in STANDARD for a in f["dims"])
+                for f in current),
             "years_split": len({f["end"] for f in std_all}),
             "bytes_standard": len(json.dumps(std_all, separators=(",", ":"), ensure_ascii=False).encode("utf-8")),
             "members_standard": len(std_all),

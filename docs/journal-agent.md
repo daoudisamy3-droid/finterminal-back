@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 02:55 UTC — réveil cloud : #482 fusionnée, D14-b-2 livrée en sonde
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 02:02), posé à 02:04 UTC. `#482` (D14-b-1) ouverte par le pilote, CI en cours ; aucun ticket `arbitrage`.
+- **Fusion** : `#482` verte à 02:11, fusionnée en squash à 02:12 UTC ; `/health` ne planifie aucun job avant 21:30 UTC.
+- **Étape** : la ligne front F3-d n'est pas à la portée du cloud ; la ligne back suivante est **D14-b-2**. Toutes les lignes back `PRÊT` exigent la SEC, refusée au conteneur (`CONNECT 403` sur `data.sec.gov`) : livrée en **sonde rejouable**, comme la doctrine le prévoit.
+- **Fait** : `docs/phase0/chaines-bulk.md`, protocole poussé avant la sonde (`7097c66`) ; `scripts/measure_chaines_bulk.py` lit `companyfacts.zip` hors réseau avec les fonctions de la route ; 9 tests ; fumée sur les 14 fixtures companyfacts (13 lus, aucun candidat présent : rien à conclure).
+- **Bloqué** : la lecture du bulk, sur le poste (commande dans la ligne D14-b).
+- **Suite** : lancer la sonde sur le poste, puis coder les seuls candidats `append` ou `bridge` ; côté front, F3-d.
+
 ## 2026-11-23 02:20 UTC — pilote local (Opus) : D14-b-1, les arrêts lus dans les rapports annuels
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:45 UTC. `#481` (F3-c `LIVRÉ`) ouverte, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage`.

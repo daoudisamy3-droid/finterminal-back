@@ -72,3 +72,53 @@ pas touché (D25-0 : le recoupement par tag est le plus fort).
   que des fautifs confirmés), la faible base est écrite dans le module.
 - **K1, K2 ou K3 tombe** → rien n'est codé ; la ligne D25 passe `BLOQUÉ` avec
   la mesure.
+
+## 5. Résultats (lus le 2026-11-23 vers 10:05 UTC, depuis le pilote local)
+
+Même archive `companyfacts.zip` que D25-0 : 20 609 membres, **15 896 émetteurs
+us-gaap en USD**. Gel : `trimestres-pont-entre-tags-brut.json.gz` ; synthèse :
+`trimestres-pont-entre-tags.json`.
+
+| compte | valeur |
+|---|---|
+| M0 — trimestres servis `reported` | 1 198 427 |
+| M1 — dont sans recoupement | 227 319 |
+| M2 — même trimestre sous un autre tag | 29 577 |
+| — `concordant` | 20 513 (7 507 émetteurs) |
+| — `divergent` | 9 027 (3 805 émetteurs) |
+| — `scale` | 37 (26 émetteurs) |
+| M3 — `scale` avec pont, donc refusés | 25 (17 émetteurs) |
+| — `scale` sans pont, servis tels quels | 12 (9 émetteurs) |
+| M4 — refusés confirmés | 8 sur 25 |
+
+| critère | mesuré | seuil | verdict |
+|---|---|---|---|
+| K1 | BKTI T1 2024 refusé (18 231 contre 18 231 000, pont T3 2023 à 20 069 000) | oui | **tient** |
+| K2 | CIK 787253, fin 2015-03-31, non refusé | oui | **tient** |
+| K3 | 8 / 25 = **32 %** | ≥ 95 % | **tombe** |
+| K4 | 25 refusés sur 17 émetteurs | ≥ 10 sur ≥ 5 | **tient** |
+
+**Verdict (§4) : K3 tombe, rien n'est codé.** La règle du pont n'entre pas
+dans `app/`.
+
+**Pourquoi, lu cas par cas** : la règle voit deux chiffres à mille l'un de
+l'autre, mais **ne sait pas lequel est faux**. Dans **14 refus sur 25**, le
+chiffre servi est le plus GRAND et colle à ses voisins (rapport à la médiane
+de 0,73 à 4,1) : c'est l'AUTRE tag qui est saisi en milliers. Exemples :
+CIK 1402945, chiffre d'affaires 2024-06-30 servi à 13 477 000 sous
+`…ExcludingAssessedTax`, déposé 13 477 sous `…IncludingAssessedTax` ;
+CIK 1017968, 25 129 000 contre 25 129. Refuser ces trimestres aurait retiré
+quatorze chiffres justes. Les **8 confirmés** sont tous des cas où le chiffre
+servi est le plus petit des deux (BKTI, CIK 64463 ×2, 748592 ×2, 949961,
+1023459, 1041514). Le sens « le plus petit est le fautif » n'est pas une règle
+pour autant : CIK 1855447 sert 17 639 000 contre 17 639 000 000 (l'autre tag
+gonflé de mille), le servi est juste et c'est lui le plus petit ; CIK 55234 se
+« ponte » sur un trimestre à 0 = 0, un pont qui ne prouve rien.
+
+Ce que la mesure établit pour la suite : **le pont prouve que deux tags
+mesurent le même poste, il ne dit pas lequel est saisi en milliers.** Une règle
+qui trancherait le sens devrait comparer chacun des deux chiffres aux
+trimestres VOISINS de son propre tag ; c'est précisément ce que fait le
+contrôle de vérité M4, qui ne peut donc pas servir en même temps de règle et de
+juge. Rouvrir D25 demande un juge indépendant (par exemple le 10-Q suivant qui
+redépose le même trimestre en comparatif), sous un protocole neuf.

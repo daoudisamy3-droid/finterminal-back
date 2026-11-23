@@ -1,18 +1,18 @@
 {
   "routine": [
     {
-      "statut": "EN COURS",
-      "chantier": "R40-1b — défauts de livraison, la route et l'outil MCP",
-      "mis_a_jour": "2026-11-23 23:05 UTC",
-      "reveil_precedent": "2026-11-23 23:15 UTC (pilote local, Opus) — R40-1a : un an de défauts de livraison des titres suivis, relu chaque mercredi (#522)",
-      "reveil_prochain": "Front (alternance) : aucune ligne F… PRÊT, R34-2 attend le 2026-11-29 → back : R40-1b (défauts de livraison, la route et l'outil) ; R35 selon la réponse à #519",
+      "statut": "AU REPOS",
+      "chantier": "—",
+      "mis_a_jour": "2026-11-23 23:35 UTC",
+      "reveil_precedent": "2026-11-23 23:35 UTC (routine cloud, minuit) — R40-1b : les défauts de livraison servis depuis le jeu, le zéro cité séparé de l'absence (#523)",
+      "reveil_prochain": "Front (alternance) : R34-2 attend le 2026-11-29, R40-2 le jeu en production → back : première ligne PRÊT (R42) ; R35 selon #519",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 245 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 246 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 283 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -237,8 +237,8 @@
     { "ref": "R40", "type": "lot", "titre": "Défauts de livraison (fails-to-deliver)", "etat": "BLOQUÉ", "pr": "—", "note": "découpée le 2026-11-23 en R40-0 / R40-1a / R40-1b / R40-2. Source : page SEC fails-deliver-data, transcrite dans docs/sources/sec-fails-deliver-2026-11-23.md." },
     { "ref": "R40-0", "type": "lot", "titre": "Défauts de livraison — Phase 0", "etat": "LIVRÉ", "pr": "#521", "note": "C1, C3 et C5 passent. Lu le 2026-11-23 à 22:27 UTC depuis le pilote, docs/phase0/fails-to-deliver.md §5. C1 6/6 fichiers, C2 14/14 titres US, C3 0 désaccord de CUSIP, C5 ≈ 10 Ko par an au pire (AAPL), C6 ≈ 1,41 M lignes par an, C7 0/288, C9 24 jours. Pas de ligne à une date couverte = zéro cité par la page ; hors champ = out_of_coverage. Trouvé : adresses lues sur la page, compte de contrôle en queue, calendrier des règlements, CUSIP de XOM changé." },
     { "ref": "R40-1a", "type": "lot", "titre": "Défauts de livraison — le jeu reconstruit (tables, job, seuil d'âge)", "etat": "LIVRÉ", "pr": "#522", "note": "Mesuré d'abord sur un an (24 fichiers) : contrôles de queue 24/24 ; 4 couples (symbole, date) à deux lignes → CUSIP dans la clé ; XOM change de CUSIP au 2026-07-06. Job fails_to_deliver 0 5 * * 3, titres suivis, jeu remplacé entier, seuil /health 10 j. Service Railway cron-fails-to-deliver à créer par Daoudi (scheduled-refreshes §6 c octies)." },
-    { "ref": "R40-1b", "type": "lot", "titre": "Défauts de livraison — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "R40-1a livrée. Lit les seules tables ; trois états : nombre, 0 cité (symbole lu, date couverte), hors champ ou non suivi ; deux CUSIP un même jour côte à côte, jamais sommés ; les deux phrases de la page." },
-    { "ref": "R40-2", "type": "lot", "titre": "Défauts de livraison — l'affichage dans Smart Money", "etat": "BLOQUÉ", "pr": "—", "note": "après R40-1b. Front, pilote local : fixture produite par la vraie route." },
+    { "ref": "R40-1b", "type": "lot", "titre": "Défauts de livraison — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#523", "note": "Route /fails-to-deliver et ticker_fails_to_deliver (121 outils). Chaque date couverte : nombre publié, 0 cité, null si deux CUSIP (jamais sommés). AIXA.DE, 6525.T et BRK-B (orthographe non mesurée) en 404 out_of_coverage. 32,6 Ko au pire. Vérification MCP après le premier passage du job (2026-11-25)." },
+    { "ref": "R40-2", "type": "lot", "titre": "Défauts de livraison — l'affichage dans Smart Money", "etat": "BLOQUÉ", "pr": "—", "note": "R40-1b livrée ; fixture exige le jeu en production : service cron-fails-to-deliver à créer, premier passage 2026-11-25 05:00 UTC. Front, pilote local." },
     { "ref": "R41-0", "type": "lot", "titre": "Volumes échangés hors bourse — Phase 0", "etat": "LIVRÉ", "pr": "#351", "note": "FINRA weeklySummary sans clé, 14 cotations US. C1, C3 (350/350), C4 (322/322), C5 (17 j Tier 1, 31 j Tier 2) passent ; C2 tombe tel qu'écrit (7/14, les sept Tier 2), 14/14 rapporté au palier, écart écrit ; C7 tombe : 18 semaines par défaut. FINRA n'ajuste pas les fractionnements (CRWD). ~40 % du volume hors des bourses." },
     { "ref": "R41-1", "type": "lot", "titre": "Volumes échangés hors bourse — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#352", "note": "GET /ticker/{symbol}/off-exchange et ticker_off_exchange_volume (104 outils) : totaux ATS et hors ATS publiés par semaine, publication, mise à jour, palier et délai ; part du consolidé yfinance null nommé avant un fractionnement (CRWD jusqu'au 29/06) ; 204 = no_rows ; cache 24 h ; 18 semaines par défaut ; détail par participant de la dernière semaine sous detail=true. Rejoué réel : EOG 24,94 % / 16,79 %, 7 998 à 12 708 o servis. Payload MCP à vérifier après déploiement." },
     { "ref": "R41-2", "type": "lot", "titre": "Volumes échangés hors bourse — l'affichage dans Smart Money", "etat": "LIVRÉ", "pr": "front#100", "note": "Rangée pleine largeur sous les positions courtes ; palier et délai dits avant le tableau, totaux et parts servis sans calcul, part absente nommée, trois états à part (hors US, FINRA muet, aucune ligne). Fixture sortie de la vraie route, EOG identique à la production. check:off-exchange 68 vérifications, smoke 21/21. Le lot R41 se clôt." },
@@ -331,6 +331,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-23 23:35 UTC", "etape": "Routine cloud (minuit) : R40-1b, défauts de livraison — la route et l'outil", "resultat": "Route /fails-to-deliver et ticker_fails_to_deliver (121 outils) : chaque date couverte servie, 0 cité séparé de l'absence, deux CUSIP jamais sommés ; BRK-B refusé (orthographe non mesurée). 32,6 Ko au pire. 10 tests. PR #523.", "suite": "R40-2 après le premier passage du job ; back : R42 ; R35 selon #519." },
     { "date": "2026-11-23 23:15 UTC", "etape": "Pilote local (Opus) : R40-1a, les défauts de livraison relus chaque semaine", "resultat": "Chaque mercredi, FinTerminal relira à la SEC un an de « défauts de livraison » (des titres vendus mais pas livrés à temps) pour tes valeurs suivies : 1 312 lignes sur un an pour le panel, dont 148 pour XOM, qui a changé de code d'identification en juillet. Rien à l'écran encore : la route arrive à R40-1b, l'affichage à R40-2. Un service Railway est à créer (commande dans la file).", "suite": "Front (alternance) : aucune ligne F… PRÊT, R34-2 attend le 2026-11-29 → back : R40-1b (la route et l'outil) ; R35 selon #519." },
     { "date": "2026-11-23 22:45 UTC", "etape": "Pilote local (Opus) : R35-0, chiffre d'affaires par activité et par pays — mesure", "resultat": "13 rapports annuels lus à la SEC : seules 8 sociétés sur 13 publient leur chiffre d'affaires découpé simplement par activité ou par pays, il en fallait 9. Quatre autres le publient croisé (activité × pays) : la question de rouvrir est posée dans le ticket #519. PR #520.", "suite": "R35 selon la réponse à #519 (par défaut fermé) ; sinon back R40, R34-2 après le 2026-11-29." },
     { "date": "2026-11-23 22:05 UTC", "etape": "Pilote local (Opus) : R39-2 noté livré (front#154)", "resultat": "La fiche d'une action américaine montre maintenant les lettres de la SEC à la société et les courriers de la société, chacun daté avec son lien : sur EOG, 8 lettres et 9 courriers entre juin 2021 et septembre 2022, plus rien depuis. Page : /actions/EOG/financiers/qualite.", "suite": "Back (alternance) : R35-0 (chiffre d'affaires par segment et par zone, mesure à la SEC) ; R34-2 après le 2026-11-29." },

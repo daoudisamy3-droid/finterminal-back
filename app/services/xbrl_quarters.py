@@ -337,15 +337,123 @@ def extract_quarters(facts: dict[str, Any] | None) -> dict[str, Any]:
     concepts: dict[str, Any] = {}
     for name in QUARTER_CONCEPTS:
         quarters = build_quarters(facts, name)
-        concepts[name] = {
-            "unit": "USD",
-            "quarters": quarters,
-            "counts": {
-                REPORTED: sum(1 for p in quarters if p.get("mode") == REPORTED),
-                SCALE_REFUSED: sum(1 for p in quarters if p.get("reason") == SCALE_REFUSED),
-                DERIVED_NOT_VALIDATED: sum(
-                    1 for p in quarters if p.get("reason") == DERIVED_NOT_VALIDATED),
-                FOURTH_QUARTER: sum(1 for p in quarters if p.get("reason") == FOURTH_QUARTER),
-            },
-        }
+        concepts[name] = {"unit": "USD", "quarters": quarters, "counts": _counts(quarters)}
     return {**head, "available": True, "concepts": concepts}
+
+
+def _counts(quarters: list[dict[str, Any]]) -> dict[str, int]:
+    return {
+        REPORTED: sum(1 for p in quarters if p.get("mode") == REPORTED),
+        SCALE_REFUSED: sum(1 for p in quarters if p.get("reason") == SCALE_REFUSED),
+        DERIVED_NOT_VALIDATED: sum(
+            1 for p in quarters if p.get("reason") == DERIVED_NOT_VALIDATED),
+        FOURTH_QUARTER: sum(1 for p in quarters if p.get("reason") == FOURTH_QUARTER),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Deux entités pour un ticker (R2-2)
+# ---------------------------------------------------------------------------
+
+#: Colonne ajoutée à chaque point d'un témoin FUSIONNÉ, comme l'index des dépôts.
+ROW_CIK_COLUMN = "cik"
+OVERLAP_CONTRADICTED = "overlap_contradicted"
+
+
+def _provenance(payload: dict[str, Any], merged: bool) -> dict[str, Any]:
+    return {
+        "cik": payload.get("cik"),
+        "entity_name": payload.get("entity_name"),
+        "origin": "company_tickers_json",
+        "substituted": False,
+        "merged": merged,
+    }
+
+
+def not_merged(payload: dict[str, Any]) -> dict[str, Any]:
+    """Le cas normal : « pas de fusion » est une information, pas une absence."""
+    return {**payload, "cik_source": _provenance(payload, False)}
+
+
+def merge_reporting_entity(
+    table: dict[str, Any], reporting: dict[str, Any], resolution: dict[str, Any]
+) -> dict[str, Any]:
+    """Le témoin du CIK de la table, complété par celui de l'entité qui dépose.
+
+    Pour les tickers dont le CIK de `company_tickers.json` ne porte aucun
+    rapport annuel et que `cik_resolution` rattache à un autre CIK. Mesuré sur
+    XOM (archive du 2026-11-23) : le CIK de la table (2115436, la holding)
+    dépose les 10-Q depuis juin 2026, comparatifs compris ; l'ancien (34088)
+    porte 37 fins de trimestre de 2017 à mars 2026. Les deux trimestres communs
+    concordent au dollar près. Servir l'un tairait l'historique, servir l'autre
+    tairait les deux derniers trimestres.
+
+    Le CIK de la table garde chaque fin qu'il porte ; l'autre ne fait que
+    combler. **Un seul trimestre commun qui se contredit, et rien n'est
+    fusionné** : la règle de la résolution porte sur les rapports annuels, et
+    ce recoupement-ci est le seul qui porte sur les trimestres servis.
+    """
+    compared = agreeing = 0
+    for name, block in (table.get("concepts") or {}).items():
+        theirs = ((reporting.get("concepts") or {}).get(name) or {}).get("quarters") or ()
+        for mine in block["quarters"]:
+            if mine.get("value") is None:
+                continue
+            for other in theirs:
+                if other.get("value") is not None and _near(mine["end"], other["end"]):
+                    compared += 1
+                    agreeing += concordant(mine["value"], other["value"])
+                    break
+    overlap = {
+        "quarters_compared": compared,
+        "agreeing": agreeing,
+        "contradicted": compared - agreeing,
+    }
+    provenance = {
+        **_provenance(table, True),
+        "reporting_cik": reporting.get("cik"),
+        "reporting_entity_name": reporting.get("entity_name"),
+        "overlap": overlap,
+        "row_columns": [ROW_CIK_COLUMN],
+        "evidence": dict(resolution.get("evidence") or {}),
+    }
+    if compared != agreeing:
+        return {**table, "cik_source": {
+            **provenance, "merged": False, "not_merged_reason": OVERLAP_CONTRADICTED,
+            "row_columns": []}}
+
+    head = table if table.get("available") else reporting
+    concepts: dict[str, Any] = {}
+    for name in QUARTER_CONCEPTS if head.get("available") else ():
+        points: list[dict[str, Any]] = []
+        for source in (table, reporting):
+            block = (source.get("concepts") or {}).get(name) or {}
+            for p in block.get("quarters") or ():
+                if not any(_near(p["end"], q["end"]) for q in points):
+                    points.append({**p, ROW_CIK_COLUMN: source.get("cik")})
+        points.sort(key=lambda p: p["end"], reverse=True)
+        concepts[name] = {"unit": "USD", "quarters": points, "counts": _counts(points)}
+    # La tête (taxonomie, devise, disponibilité, raison) vient d'UNE entité :
+    # celle de la table si elle est lisible. Recopier `**table` laisserait son
+    # `not_us_gaap_usd` sur un témoin que l'autre entité a rempli.
+    merged = {k: table.get(k) for k in ("entity_name", "cik")}
+    merged.update({k: v for k, v in head.items() if k not in ("entity_name", "cik")})
+    return {**merged, "concepts": concepts, "cik_source": provenance}
+
+
+def limit_depth(payload: dict[str, Any], depth: int) -> dict[str, Any]:
+    """Les `depth` fins de trimestre les plus récentes de chaque concept.
+
+    Copie : le jeu caché reste entier. `counts` se recompte sur la fenêtre
+    servie, `quarter_ends_available` dit ce que la coupe a laissé derrière.
+    """
+    concepts = {}
+    for name, block in (payload.get("concepts") or {}).items():
+        served = block["quarters"][:depth]
+        concepts[name] = {
+            **block,
+            "quarters": served,
+            "counts": _counts(served),
+            "quarter_ends_available": len(block["quarters"]),
+        }
+    return {**payload, "depth": depth, "concepts": concepts}

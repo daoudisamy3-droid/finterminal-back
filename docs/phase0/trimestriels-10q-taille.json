@@ -1,0 +1,339 @@
+{
+ "archive": "companyfacts.zip",
+ "depths": [
+  8,
+  12,
+  20,
+  40,
+  80
+ ],
+ "panel": {
+  "ARDX": {
+   "bytes_at_depth": {
+    "12": 15693,
+    "20": 25468,
+    "40": 48714,
+    "8": 10799,
+    "80": 62343
+   },
+   "bytes_full": 62192,
+   "cik": "0001437402",
+   "quarter_ends_max": 54
+  },
+  "CAT": {
+   "bytes_at_depth": {
+    "12": 15610,
+    "20": 25330,
+    "40": 49732,
+    "8": 10739,
+    "80": 90684
+   },
+   "bytes_full": 90533,
+   "cik": "0000018230",
+   "quarter_ends_max": 74
+  },
+  "CRWD": {
+   "bytes_at_depth": {
+    "12": 14862,
+    "20": 24691,
+    "40": 42448,
+    "8": 9972,
+    "80": 42448
+   },
+   "bytes_full": 42297,
+   "cik": "0001535527",
+   "quarter_ends_max": 34
+  },
+  "EOG": {
+   "bytes_at_depth": {
+    "12": 15464,
+    "20": 25097,
+    "40": 49126,
+    "8": 10647,
+    "80": 84827
+   },
+   "bytes_full": 84676,
+   "cik": "0000821189",
+   "quarter_ends_max": 74
+  },
+  "HD": {
+   "bytes_at_depth": {
+    "12": 15930,
+    "20": 25879,
+    "40": 50360,
+    "8": 10957,
+    "80": 90949
+   },
+   "bytes_full": 90798,
+   "cik": "0000354950",
+   "quarter_ends_max": 74
+  },
+  "JNJ": {
+   "bytes_at_depth": {
+    "12": 15798,
+    "20": 25504,
+    "40": 45322,
+    "8": 10831,
+    "80": 70477
+   },
+   "bytes_full": 70326,
+   "cik": "0000200406",
+   "quarter_ends_max": 74
+  },
+  "JPM": {
+   "bytes_at_depth": {
+    "12": 12695,
+    "20": 20475,
+    "40": 39894,
+    "8": 8801,
+    "80": 71793
+   },
+   "bytes_full": 71643,
+   "cik": "0000019617",
+   "quarter_ends_max": 74
+  },
+  "KEX": {
+   "bytes_at_depth": {
+    "12": 15727,
+    "20": 25522,
+    "40": 49989,
+    "8": 10822,
+    "80": 85579
+   },
+   "bytes_full": 85428,
+   "cik": "0000056047",
+   "quarter_ends_max": 70
+  },
+  "MPWR": {
+   "bytes_at_depth": {
+    "12": 15750,
+    "20": 25567,
+    "40": 49871,
+    "8": 10843,
+    "80": 80326
+   },
+   "bytes_full": 80175,
+   "cik": "0001280452",
+   "quarter_ends_max": 66
+  },
+  "MSFT": {
+   "bytes_at_depth": {
+    "12": 16899,
+    "20": 27862,
+    "40": 54779,
+    "8": 11419,
+    "80": 99570
+   },
+   "bytes_full": 99419,
+   "cik": "0000789019",
+   "quarter_ends_max": 73
+  },
+  "NAVN": {
+   "bytes_at_depth": {
+    "12": 10003,
+    "20": 10003,
+    "40": 10003,
+    "8": 9398,
+    "80": 10003
+   },
+   "bytes_full": 9856,
+   "cik": "0001639723",
+   "quarter_ends_max": 10
+  },
+  "NEE": {
+   "bytes_at_depth": {
+    "12": 15401,
+    "20": 25290,
+    "40": 50003,
+    "8": 10456,
+    "80": 79658
+   },
+   "bytes_full": 79507,
+   "cik": "0000753308",
+   "quarter_ends_max": 72
+  },
+  "NUE": {
+   "bytes_at_depth": {
+    "12": 12668,
+    "20": 20281,
+    "40": 39314,
+    "8": 8870,
+    "80": 68593
+   },
+   "bytes_full": 68443,
+   "cik": "0000073309",
+   "quarter_ends_max": 74
+  },
+  "PG": {
+   "bytes_at_depth": {
+    "12": 11483,
+    "20": 18691,
+    "40": 36254,
+    "8": 7880,
+    "80": 66335
+   },
+   "bytes_full": 66185,
+   "cik": "0000080424",
+   "quarter_ends_max": 73
+  },
+  "PLD": {
+   "bytes_at_depth": {
+    "12": 14979,
+    "20": 24590,
+    "40": 47446,
+    "8": 10174,
+    "80": 67911
+   },
+   "bytes_full": 67760,
+   "cik": "0001045609",
+   "quarter_ends_max": 64
+  },
+  "RS": {
+   "bytes_at_depth": {
+    "12": 15670,
+    "20": 25527,
+    "40": 49797,
+    "8": 10855,
+    "80": 83961
+   },
+   "bytes_full": 83810,
+   "cik": "0000861884",
+   "quarter_ends_max": 70
+  },
+  "TMDX": {
+   "bytes_at_depth": {
+    "12": 15249,
+    "20": 24774,
+    "40": 43681,
+    "8": 10507,
+    "80": 43681
+   },
+   "bytes_full": 43530,
+   "cik": "0001756262",
+   "quarter_ends_max": 36
+  },
+  "TTAN": {
+   "bytes_at_depth": {
+    "12": 14330,
+    "20": 14935,
+    "40": 14935,
+    "8": 9969,
+    "80": 14935
+   },
+   "bytes_full": 14784,
+   "cik": "0001638826",
+   "quarter_ends_max": 14
+  },
+  "VZ": {
+   "bytes_at_depth": {
+    "12": 15547,
+    "20": 25232,
+    "40": 49423,
+    "8": 10709,
+    "80": 87955
+   },
+   "bytes_full": 87804,
+   "cik": "0000732712",
+   "quarter_ends_max": 74
+  },
+  "XOM": {
+   "bytes_at_depth": {
+    "12": 3918,
+    "20": 3918,
+    "40": 3918,
+    "8": 3917,
+    "80": 3918
+   },
+   "bytes_full": 3772,
+   "cik": "0002115436",
+   "quarter_ends_max": 4
+  }
+ },
+ "worst_bytes_at_depth": {
+  "12": 16899,
+  "20": 27862,
+  "40": 54779,
+  "8": 11419,
+  "80": 99570
+ },
+ "worst_bytes_full": 99419,
+ "xom_merged": {
+  "bytes_at_depth": {
+   "12": 12048,
+   "20": 20320,
+   "40": 40872,
+   "8": 7915,
+   "80": 63794
+  },
+  "bytes_full": 63644,
+  "counts_merged": {
+   "net_income": {
+    "derived_ytd_not_validated": 0,
+    "fourth_quarter_not_computed": 18,
+    "reported": 56,
+    "scale_refused": 0
+   },
+   "operating_cash_flow": {
+    "derived_ytd_not_validated": 36,
+    "fourth_quarter_not_computed": 17,
+    "reported": 18,
+    "scale_refused": 0
+   },
+   "operating_income": {
+    "derived_ytd_not_validated": 0,
+    "fourth_quarter_not_computed": 0,
+    "reported": 0,
+    "scale_refused": 0
+   },
+   "pretax_income": {
+    "derived_ytd_not_validated": 0,
+    "fourth_quarter_not_computed": 16,
+    "reported": 50,
+    "scale_refused": 0
+   },
+   "revenues": {
+    "derived_ytd_not_validated": 0,
+    "fourth_quarter_not_computed": 9,
+    "reported": 30,
+    "scale_refused": 0
+   }
+  },
+  "merged": true,
+  "overlap": {
+   "agreeing": 6,
+   "contradicted": 0,
+   "quarters_compared": 6
+  },
+  "quarter_ends_merged": 39,
+  "quarter_ends_reporting": 37,
+  "quarter_ends_table": 4,
+  "reporting_cik": "0000034088",
+  "revenues_latest_4": [
+   {
+    "cik": "0002115436",
+    "end": "2026-09-30",
+    "reason": null,
+    "value": 113164000000.0
+   },
+   {
+    "cik": "0002115436",
+    "end": "2026-06-30",
+    "reason": null,
+    "value": 116017000000.0
+   },
+   {
+    "cik": "0000034088",
+    "end": "2026-03-31",
+    "reason": null,
+    "value": 85138000000.0
+   },
+   {
+    "cik": "0000034088",
+    "end": "2025-12-31",
+    "reason": "fourth_quarter_not_computed",
+    "value": null
+   }
+  ],
+  "table_cik": "0002115436"
+ }
+}

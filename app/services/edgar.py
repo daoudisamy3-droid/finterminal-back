@@ -42,6 +42,7 @@ from app.services import (
     governance,
     ownership,
     xbrl_facts,
+    xbrl_quarters,
 )
 from app.services.rate_limiter import RateLimiter
 
@@ -546,6 +547,54 @@ class EDGARService:
                 parsed.get("cik"), parsed.get("entity_name")
             )
 
+        await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])
+        return parsed
+
+    # Version de FORME du témoin trimestriel 10-Q (R2-2). v1 : première forme.
+    _QUARTERS_10Q_CACHE_VERSION = "v1"
+
+    async def get_quarters_10q(self, symbol: str) -> dict[str, Any]:
+        """Témoin trimestriel 10-Q, historique ENTIER, depuis les companyfacts.
+
+        On FUSIONNE, on ne substitue pas — comme l'index des dépôts. Le CIK de
+        la table reste la base : pour `XOM`, c'est la holding (2115436), qui
+        dépose les 10-Q depuis juin 2026. Quand ce CIK ne porte aucun rapport
+        annuel, la décision de `resolve_reporting_cik` (cachée, partagée avec
+        `/fundamentals/long`) nomme l'entité qui dépose les comptes (34088), et
+        ses trimestres comblent l'historique. Règle et refus :
+        `xbrl_quarters.merge_reporting_entity`.
+
+        Le jeu parsé est caché entier (100 Ko au pire du panel, MSFT) ; la
+        profondeur se coupe à la route, après le cache.
+        """
+        cache_key = Cache.build_key(
+            "edgar", "quarters_10q", symbol.upper(), self._QUARTERS_10Q_CACHE_VERSION
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+        facts = await self.get_company_facts(symbol)
+        parsed = xbrl_quarters.extract_quarters(facts)
+        resolution = None
+        if (
+            parsed["taxonomy"] is not None
+            and not xbrl_facts.extract_fundamentals(facts)["coverage"]["concepts_with_data"]
+        ):
+            resolution = await self.resolve_reporting_cik(symbol, facts)
+        if resolution is None:
+            parsed = xbrl_quarters.not_merged(parsed)
+        else:
+            try:
+                other = await self.get_company_facts_by_cik(resolution["cik"])
+            except (TickerNotFoundError, DataIncompleteError, SourceUnavailableError) as e:
+                # Pas en cache : la fusion se retentera au prochain appel.
+                logger.warning(
+                    "edgar companyfacts CIK%s indisponible : %s", resolution["cik"], e
+                )
+                return xbrl_quarters.not_merged(parsed)
+            parsed = xbrl_quarters.merge_reporting_entity(
+                parsed, xbrl_quarters.extract_quarters(other), resolution
+            )
         await self.cache.set(cache_key, parsed, CACHE_TTL["fundamentals"])
         return parsed
 

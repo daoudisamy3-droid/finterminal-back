@@ -131,17 +131,37 @@ jamais avalée. Un rapport sans XBRL est `xbrl: null`, compté à part.
 
 ## 5. Résultats
 
-**Pas encore de lecture** (2026-11-16, 17:22 UTC). Aucun dépôt n'a été ouvert :
-le pilote local n'a pas de contact déclaré pour la SEC, et n'en fabrique pas.
+**Lu le 2026-11-23 (08:30 UTC), depuis le pilote**, par
+`python -m scripts.measure_auditeur --fetch` (contact SEC lu dans l'environnement
+du poste, jamais imprimé). Onze émetteurs, **32 rapports annuels lus, 0 erreur,
+0 sans XBRL** ; `auditeur-brut.json` (gel) et `auditeur.json` (mesure) committés
+tels quels. edgartools 5.49.0.
 
-La commande, depuis la racine du dépôt, sur le poste où `.env` porte
-`SEC_EDGAR_USER_AGENT` :
+| critère | mesure | verdict |
+|---|---|---|
+| **C1** couverture | `AuditorName`, `AuditorFirmId`, `IcfrAuditorAttestationFlag` déposés sur le rapport le plus récent de **11 émetteurs sur 11** (le lieu aussi) | passe (seuil 10) |
+| **C2** absence | `AuditorInfo` n'a **fabriqué aucune valeur** sur les 32 rapports (A2 vide) | pas déclenché sur ce panel ; **R12-1 lit quand même les faits** (le défaut est dans le code, pas dans le panel) |
+| **C3** CIK | XOM, CLBK, DMRC : **0 rapport annuel** sur le CIK de la table, 3 sur le CIK déclarant (34088, 1723596, 1438231) | R12-1 lit le CIK déclarant et sert `cik_basis` |
+| **C4** forme | RIO (20-F) porte **deux valeurs** par élément : KPMG LLP (Londres, id 1118) et KPMG (Perth, id 1020) ; 3 rapports sur 3 | **liste** pour cet élément |
+| **C5** coût | `filing.xbrl()` : médiane **0,64 s**, maximum **2,5 s** sur 32 rapports ; bloc relayé 169 octets au plus | synchrone possible (seuils 10 s / 18 s) |
 
-```
-.venv/Scripts/python -m scripts.measure_auditeur --fetch
-```
+**A4, la stabilité** : aucun changement d'auditeur ni d'identifiant sur le
+panel. Deux écritures du même cabinet (même identifiant) : RS (« KPMG LLP » avec
+espace insécable ou non) et DMRC (« KPMG, LLP » en 2024) ; ils se comparent par
+l'identifiant, jamais par le nom. Le lieu varie sans que le cabinet change :
+MPWR (San Jose / San Mateo), ARDX (« Boston, MA » puis « Boston, Massachusetts »),
+CLBK (Short Hills puis New York) : c'est le bureau signataire, pas un changement
+d'auditeur. **Un changement d'auditeur se date par le 8-K 4.01**, déjà servi.
 
-Elle écrit `auditeur-brut.json` puis `auditeur.json`, à committer tels quels.
-Code 3 : rien n'est écrit, la cause est imprimée. Environ 42 rapports, un
-téléchargement d'instance XBRL chacun : la durée est justement ce que A6
-mesure.
+**L'attestation du contrôle interne vaut `false` quand elle est déposée à
+`false`** : TTAN 2025 (rapport du 2025-04-02) et DMRC sur ses trois rapports.
+C'est une valeur lue, à distinguer d'un fait non déposé, qui serait `null`.
+
+**Ce que ça tranche pour R12-1** : lire les faits `dei` tels que déposés (jamais
+`AuditorInfo`), rendre `null` avec sa raison pour un fait non déposé, servir une
+liste quand un rapport porte plusieurs valeurs (RIO), lire le CIK déclarant avec
+`cik_basis`, comparer les cabinets par `AuditorFirmId`, et lire à la requête
+(2,5 s au pire) avec un cache long, un rapport annuel ne changeant pas.
+
+**Limite** : 11 émetteurs, dont un seul 20-F (RIO) ; NVO (20-F, IFRS) et les
+40-F ne sont pas dans le panel, donc leur couverture n'est pas mesurée.

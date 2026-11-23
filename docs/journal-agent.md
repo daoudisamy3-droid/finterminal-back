@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 10:15 UTC — pilote local (Opus) : D25-1, le pont entre tags refusé sur mesure
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:24 UTC (arbre du verrou écrit dans `mesures/`, seul dossier où le pilote écrit sans approbation). Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = D25-0 (back) ; aucune ligne `F…` `PRÊT`, donc la dette datée d'aujourd'hui passe : **D25-1**.
+- **Mesuré** (`scripts/measure_trimestres_pont.py`, protocole poussé avant la lecture, `faff2e6`) : 29 577 trimestres sans recoupement ont leur jumeau sous un autre tag, 37 à mille près, 25 avec un pont. K1, K2, K4 tiennent ; **K3 tombe, 8 confirmés sur 25**.
+- **Cause lue cas par cas** : 14 fois sur 25, c'est l'AUTRE tag qui est en milliers (CIK 1402945 : 13 477 000 servi, 13 477 ailleurs). Le pont prouve le même poste, pas le sens de l'erreur.
+- **Fait** : mesure seule, rien dans `app/` ; D25 passe `BLOQUÉ`, à rouvrir sous un juge indépendant de la règle (comparatif du 10-Q suivant).
+- **Suite** : alternance → ligne front, R36-2 (première « affichage » `PRÊT`), puis R12-1.
+
 ## 2026-11-23 09:25 UTC — pilote local (Opus) : D25-0, le recoupement entre tags refusé sur mesure
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 08:56 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

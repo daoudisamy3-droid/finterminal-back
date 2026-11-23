@@ -1,0 +1,2169 @@
+{
+ "universe": {
+  "members": 20609,
+  "us_gaap_usd": 15896,
+  "M0": 1198427,
+  "M1": 227319,
+  "M2_divergent": 9027,
+  "M2_concordant": 20513,
+  "M2_scale": 37,
+  "M3_refused": 25,
+  "M3_no_bridge": 12
+ },
+ "issuers": {
+  "M0": 15896,
+  "M1": 15896,
+  "M2_divergent": 3805,
+  "M2_concordant": 7507,
+  "M2_scale": 26,
+  "M3_refused": 17,
+  "M3_no_bridge": 9
+ },
+ "verdicts": {
+  "K1": true,
+  "K2": true,
+  "K3": {
+   "value": 0.32,
+   "threshold": 0.95,
+   "holds": false
+  },
+  "K4": {
+   "refused": 25,
+   "issuers": 17,
+   "holds": true
+  }
+ },
+ "witness": {
+  "cik": "0000002186",
+  "concept": "revenues",
+  "end": "2024-03-31",
+  "start": "2024-01-01",
+  "tag": "Revenues",
+  "value": 18231.0,
+  "relation": "scale",
+  "refused": true,
+  "by": {
+   "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+   "value": 18231000.0,
+   "relation": "scale",
+   "bridge": {
+    "end": "2023-09-30",
+    "value": 20069000.0,
+    "other_value": 20069000.0
+   }
+  },
+  "others": [
+   {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 18231000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2023-09-30",
+     "value": 20069000.0,
+     "other_value": 20069000.0
+    }
+   }
+  ],
+  "median_others": 12626000.0,
+  "ratio_to_median": 0.0014439252336448597
+ },
+ "false_refusal_case": null,
+ "refused": [
+  {
+   "cik": "0000002186",
+   "concept": "revenues",
+   "end": "2024-03-31",
+   "start": "2024-01-01",
+   "tag": "Revenues",
+   "value": 18231.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 18231000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2023-09-30",
+     "value": 20069000.0,
+     "other_value": 20069000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 18231000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2023-09-30",
+      "value": 20069000.0,
+      "other_value": 20069000.0
+     }
+    }
+   ],
+   "median_others": 12626000.0,
+   "ratio_to_median": 0.0014439252336448597
+  },
+  {
+   "cik": "0000055234",
+   "concept": "revenues",
+   "end": "2024-03-31",
+   "start": "2024-01-01",
+   "tag": "Revenues",
+   "value": 5000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 5000000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2023-03-31",
+     "value": 0.0,
+     "other_value": 0.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 5000000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2023-03-31",
+      "value": 0.0,
+      "other_value": 0.0
+     }
+    }
+   ],
+   "median_others": 164731.0,
+   "ratio_to_median": 0.0303525140987428
+  },
+  {
+   "cik": "0000064463",
+   "concept": "operating_cash_flow",
+   "end": "2014-03-31",
+   "start": "2014-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -469.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "value": -469000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2012-03-31",
+     "value": 310000.0,
+     "other_value": 310000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -469000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2012-03-31",
+      "value": 310000.0,
+      "other_value": 310000.0
+     }
+    }
+   ],
+   "median_others": 310000.0,
+   "ratio_to_median": 0.0015129032258064516
+  },
+  {
+   "cik": "0000064463",
+   "concept": "operating_cash_flow",
+   "end": "2013-03-31",
+   "start": "2013-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 685.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "value": 685000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2012-03-31",
+     "value": 310000.0,
+     "other_value": 310000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 685000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2012-03-31",
+      "value": 310000.0,
+      "other_value": 310000.0
+     }
+    }
+   ],
+   "median_others": 310000.0,
+   "ratio_to_median": 0.002209677419354839
+  },
+  {
+   "cik": "0000730669",
+   "concept": "pretax_income",
+   "end": "2021-12-31",
+   "start": "2021-10-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": -63000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "value": -66.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2020-06-30",
+     "value": -21000.0,
+     "other_value": -21000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": -66.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2020-06-30",
+      "value": -21000.0,
+      "other_value": -21000.0
+     }
+    }
+   ],
+   "median_others": 15500.0,
+   "ratio_to_median": 4.064516129032258
+  },
+  {
+   "cik": "0000733590",
+   "concept": "net_income",
+   "end": "2013-09-30",
+   "start": "2013-07-01",
+   "tag": "NetIncomeLoss",
+   "value": -5854000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -5951.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-06-30",
+     "value": -20390000.0,
+     "other_value": -20390000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -5951.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-06-30",
+      "value": -20390000.0,
+      "other_value": -20390000.0
+     }
+    }
+   ],
+   "median_others": 4613000.0,
+   "ratio_to_median": 1.2690223282029047
+  },
+  {
+   "cik": "0000733590",
+   "concept": "net_income",
+   "end": "2012-03-31",
+   "start": "2012-01-01",
+   "tag": "NetIncomeLoss",
+   "value": -4128000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -4128.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-06-30",
+     "value": -20390000.0,
+     "other_value": -20390000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -4128.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-06-30",
+      "value": -20390000.0,
+      "other_value": -20390000.0
+     }
+    }
+   ],
+   "median_others": 4618000.0,
+   "ratio_to_median": 0.8938934603724557
+  },
+  {
+   "cik": "0000748592",
+   "concept": "revenues",
+   "end": "2012-06-30",
+   "start": "2012-04-01",
+   "tag": "Revenues",
+   "value": 6015.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "SalesRevenueNet",
+    "value": 6015000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2014-03-31",
+     "value": 6418000.0,
+     "other_value": 6418000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 6015000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2014-03-31",
+      "value": 6418000.0,
+      "other_value": 6418000.0
+     }
+    }
+   ],
+   "median_others": 5532000.0,
+   "ratio_to_median": 0.0010873101952277658
+  },
+  {
+   "cik": "0000748592",
+   "concept": "revenues",
+   "end": "2011-06-30",
+   "start": "2011-04-01",
+   "tag": "Revenues",
+   "value": 6070.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "SalesRevenueNet",
+    "value": 5893000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2014-03-31",
+     "value": 6418000.0,
+     "other_value": 6418000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 5893000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2014-03-31",
+      "value": 6418000.0,
+      "other_value": 6418000.0
+     }
+    }
+   ],
+   "median_others": 5532000.0,
+   "ratio_to_median": 0.0010972523499638467
+  },
+  {
+   "cik": "0000854560",
+   "concept": "pretax_income",
+   "end": "2020-09-30",
+   "start": "2020-07-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": 17146000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "value": 17146.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2021-03-31",
+     "value": 23878000.0,
+     "other_value": 23878000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": 17146.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2021-03-31",
+      "value": 23878000.0,
+      "other_value": 23878000.0
+     }
+    }
+   ],
+   "median_others": 16733000.0,
+   "ratio_to_median": 1.024681766569055
+  },
+  {
+   "cik": "0000949961",
+   "concept": "net_income",
+   "end": "2012-09-30",
+   "start": "2012-07-01",
+   "tag": "NetIncomeLoss",
+   "value": 356.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": 356000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2011-03-31",
+     "value": -307.0,
+     "other_value": -307.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": 356000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2011-03-31",
+      "value": -307.0,
+      "other_value": -307.0
+     }
+    }
+   ],
+   "median_others": 761000.0,
+   "ratio_to_median": 0.0004678055190538765
+  },
+  {
+   "cik": "0000949961",
+   "concept": "pretax_income",
+   "end": "2012-06-30",
+   "start": "2012-04-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": 998000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "value": 998.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-06-30",
+     "value": -18.0,
+     "other_value": -18.0
+    }
+   },
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": 998.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-06-30",
+      "value": -18.0,
+      "other_value": -18.0
+     }
+    }
+   ],
+   "median_others": 707000.0,
+   "ratio_to_median": 1.4115983026874115
+  },
+  {
+   "cik": "0001017968",
+   "concept": "revenues",
+   "end": "2018-03-31",
+   "start": "2018-01-01",
+   "tag": "Revenues",
+   "value": 25129000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 25129.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2017-06-30",
+     "value": 30305000.0,
+     "other_value": 30305000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 25129.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2017-06-30",
+      "value": 30305000.0,
+      "other_value": 30305000.0
+     }
+    }
+   ],
+   "median_others": 27378500.0,
+   "ratio_to_median": 0.9178369888781343
+  },
+  {
+   "cik": "0001023459",
+   "concept": "revenues",
+   "end": "2011-11-30",
+   "start": "2011-09-01",
+   "tag": "Revenues",
+   "value": 2249.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "SalesRevenueNet",
+    "value": 2247956.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2012-11-30",
+     "value": 2290000.0,
+     "other_value": 2290094.0
+    }
+   },
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 2247956.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2012-11-30",
+      "value": 2290000.0,
+      "other_value": 2290094.0
+     }
+    }
+   ],
+   "median_others": 9936921.0,
+   "ratio_to_median": 0.00022632765219729532
+  },
+  {
+   "cik": "0001041514",
+   "concept": "net_income",
+   "end": "2021-12-31",
+   "start": "2021-10-01",
+   "tag": "NetIncomeLoss",
+   "value": -12406.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -12406000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-09-30",
+     "value": 7429000.0,
+     "other_value": 7399000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -12406000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-09-30",
+      "value": 7429000.0,
+      "other_value": 7399000.0
+     }
+    }
+   ],
+   "median_others": 12749000.0,
+   "ratio_to_median": 0.0009730959290924779
+  },
+  {
+   "cik": "0001372954",
+   "concept": "net_income",
+   "end": "2020-03-31",
+   "start": "2020-01-01",
+   "tag": "NetIncomeLoss",
+   "value": -2649790.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -2464.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2018-12-31",
+     "value": -6089.0,
+     "other_value": -6089.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -2464.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2018-12-31",
+      "value": -6089.0,
+      "other_value": -6089.0
+     }
+    }
+   ],
+   "median_others": 109196.0,
+   "ratio_to_median": 24.26636506831752
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2024-06-30",
+   "start": "2024-04-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 13477000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 13477.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-09-30",
+     "value": 10143881.0,
+     "other_value": 10143881.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 13477.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-09-30",
+      "value": 10143881.0,
+      "other_value": 10143881.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.3430245956264752
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2024-03-31",
+   "start": "2024-01-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 14628000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 14628.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-09-30",
+     "value": 10143881.0,
+     "other_value": 10143881.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 14628.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-09-30",
+      "value": 10143881.0,
+      "other_value": 10143881.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.457725293820886
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2023-06-30",
+   "start": "2023-04-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 11556000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 11556.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-09-30",
+     "value": 10143881.0,
+     "other_value": 10143881.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 11556.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-09-30",
+      "value": 10143881.0,
+      "other_value": 10143881.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.1515910237485754
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2023-03-31",
+   "start": "2023-01-01",
+   "tag": "Revenues",
+   "value": 12062710.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 11392.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-06-30",
+     "value": 10351523.0,
+     "other_value": 10351523.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 11392000.0,
+     "relation": "divergent",
+     "bridge": null
+    },
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 11392.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-06-30",
+      "value": 10351523.0,
+      "other_value": 10351523.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.2020862372864465
+  },
+  {
+   "cik": "0001534120",
+   "concept": "revenues",
+   "end": "2017-03-31",
+   "start": "2017-01-01",
+   "tag": "Revenues",
+   "value": 384206.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 384.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2017-09-30",
+     "value": 25037592.0,
+     "other_value": 25037592.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 384.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2017-09-30",
+      "value": 25037592.0,
+      "other_value": 25037592.0
+     }
+    }
+   ],
+   "median_others": 1350000.0,
+   "ratio_to_median": 0.28459703703703704
+  },
+  {
+   "cik": "0001582962",
+   "concept": "operating_cash_flow",
+   "end": "2017-03-31",
+   "start": "2017-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -109016.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "value": -115.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2018-03-31",
+     "value": -38301.0,
+     "other_value": -38301.0
+    }
+   },
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -115.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2018-03-31",
+      "value": -38301.0,
+      "other_value": -38301.0
+     }
+    }
+   ],
+   "median_others": 38301.0,
+   "ratio_to_median": 2.846296441346179
+  },
+  {
+   "cik": "0001741231",
+   "concept": "revenues",
+   "end": "2022-06-30",
+   "start": "2022-04-01",
+   "tag": "Revenues",
+   "value": 57733000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenuesNetOfInterestExpense",
+    "value": 57733.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2021-03-31",
+     "value": 50415000.0,
+     "other_value": 50415000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenuesNetOfInterestExpense",
+     "value": 57733.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2021-03-31",
+      "value": 50415000.0,
+      "other_value": 50415000.0
+     }
+    }
+   ],
+   "median_others": 50415000.0,
+   "ratio_to_median": 1.145155211742537
+  },
+  {
+   "cik": "0001855447",
+   "concept": "revenues",
+   "end": "2022-09-30",
+   "start": "2022-07-01",
+   "tag": "Revenues",
+   "value": 22824000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 22824000000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2024-03-31",
+     "value": 9802000.0,
+     "other_value": 9802000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 22824000000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2024-03-31",
+      "value": 9802000.0,
+      "other_value": 9802000.0
+     }
+    }
+   ],
+   "median_others": 24039000.0,
+   "ratio_to_median": 0.9494571321602396
+  },
+  {
+   "cik": "0001855447",
+   "concept": "revenues",
+   "end": "2022-06-30",
+   "start": "2022-04-01",
+   "tag": "Revenues",
+   "value": 17639000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 17639000000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2024-03-31",
+     "value": 9802000.0,
+     "other_value": 9802000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 17639000000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2024-03-31",
+      "value": 9802000.0,
+      "other_value": 9802000.0
+     }
+    }
+   ],
+   "median_others": 24039000.0,
+   "ratio_to_median": 0.7337659636424144
+  }
+ ],
+ "unconfirmed_refused": [
+  {
+   "cik": "0000055234",
+   "concept": "revenues",
+   "end": "2024-03-31",
+   "start": "2024-01-01",
+   "tag": "Revenues",
+   "value": 5000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 5000000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2023-03-31",
+     "value": 0.0,
+     "other_value": 0.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 5000000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2023-03-31",
+      "value": 0.0,
+      "other_value": 0.0
+     }
+    }
+   ],
+   "median_others": 164731.0,
+   "ratio_to_median": 0.0303525140987428
+  },
+  {
+   "cik": "0000730669",
+   "concept": "pretax_income",
+   "end": "2021-12-31",
+   "start": "2021-10-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": -63000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "value": -66.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2020-06-30",
+     "value": -21000.0,
+     "other_value": -21000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": -66.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2020-06-30",
+      "value": -21000.0,
+      "other_value": -21000.0
+     }
+    }
+   ],
+   "median_others": 15500.0,
+   "ratio_to_median": 4.064516129032258
+  },
+  {
+   "cik": "0000733590",
+   "concept": "net_income",
+   "end": "2013-09-30",
+   "start": "2013-07-01",
+   "tag": "NetIncomeLoss",
+   "value": -5854000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -5951.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-06-30",
+     "value": -20390000.0,
+     "other_value": -20390000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -5951.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-06-30",
+      "value": -20390000.0,
+      "other_value": -20390000.0
+     }
+    }
+   ],
+   "median_others": 4613000.0,
+   "ratio_to_median": 1.2690223282029047
+  },
+  {
+   "cik": "0000733590",
+   "concept": "net_income",
+   "end": "2012-03-31",
+   "start": "2012-01-01",
+   "tag": "NetIncomeLoss",
+   "value": -4128000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -4128.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-06-30",
+     "value": -20390000.0,
+     "other_value": -20390000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -4128.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-06-30",
+      "value": -20390000.0,
+      "other_value": -20390000.0
+     }
+    }
+   ],
+   "median_others": 4618000.0,
+   "ratio_to_median": 0.8938934603724557
+  },
+  {
+   "cik": "0000854560",
+   "concept": "pretax_income",
+   "end": "2020-09-30",
+   "start": "2020-07-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": 17146000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "value": 17146.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2021-03-31",
+     "value": 23878000.0,
+     "other_value": 23878000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": 17146.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2021-03-31",
+      "value": 23878000.0,
+      "other_value": 23878000.0
+     }
+    }
+   ],
+   "median_others": 16733000.0,
+   "ratio_to_median": 1.024681766569055
+  },
+  {
+   "cik": "0000949961",
+   "concept": "pretax_income",
+   "end": "2012-06-30",
+   "start": "2012-04-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": 998000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+    "value": 998.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2010-06-30",
+     "value": -18.0,
+     "other_value": -18.0
+    }
+   },
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": 998.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2010-06-30",
+      "value": -18.0,
+      "other_value": -18.0
+     }
+    }
+   ],
+   "median_others": 707000.0,
+   "ratio_to_median": 1.4115983026874115
+  },
+  {
+   "cik": "0001017968",
+   "concept": "revenues",
+   "end": "2018-03-31",
+   "start": "2018-01-01",
+   "tag": "Revenues",
+   "value": 25129000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 25129.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2017-06-30",
+     "value": 30305000.0,
+     "other_value": 30305000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 25129.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2017-06-30",
+      "value": 30305000.0,
+      "other_value": 30305000.0
+     }
+    }
+   ],
+   "median_others": 27378500.0,
+   "ratio_to_median": 0.9178369888781343
+  },
+  {
+   "cik": "0001372954",
+   "concept": "net_income",
+   "end": "2020-03-31",
+   "start": "2020-01-01",
+   "tag": "NetIncomeLoss",
+   "value": -2649790.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "ProfitLoss",
+    "value": -2464.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2018-12-31",
+     "value": -6089.0,
+     "other_value": -6089.0
+    }
+   },
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -2464.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2018-12-31",
+      "value": -6089.0,
+      "other_value": -6089.0
+     }
+    }
+   ],
+   "median_others": 109196.0,
+   "ratio_to_median": 24.26636506831752
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2024-06-30",
+   "start": "2024-04-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 13477000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 13477.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-09-30",
+     "value": 10143881.0,
+     "other_value": 10143881.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 13477.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-09-30",
+      "value": 10143881.0,
+      "other_value": 10143881.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.3430245956264752
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2024-03-31",
+   "start": "2024-01-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 14628000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 14628.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-09-30",
+     "value": 10143881.0,
+     "other_value": 10143881.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 14628.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-09-30",
+      "value": 10143881.0,
+      "other_value": 10143881.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.457725293820886
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2023-06-30",
+   "start": "2023-04-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 11556000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 11556.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-09-30",
+     "value": 10143881.0,
+     "other_value": 10143881.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 11556.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-09-30",
+      "value": 10143881.0,
+      "other_value": 10143881.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.1515910237485754
+  },
+  {
+   "cik": "0001402945",
+   "concept": "revenues",
+   "end": "2023-03-31",
+   "start": "2023-01-01",
+   "tag": "Revenues",
+   "value": 12062710.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "value": 11392.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2022-06-30",
+     "value": 10351523.0,
+     "other_value": 10351523.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 11392000.0,
+     "relation": "divergent",
+     "bridge": null
+    },
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 11392.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2022-06-30",
+      "value": 10351523.0,
+      "other_value": 10351523.0
+     }
+    }
+   ],
+   "median_others": 10034812.5,
+   "ratio_to_median": 1.2020862372864465
+  },
+  {
+   "cik": "0001534120",
+   "concept": "revenues",
+   "end": "2017-03-31",
+   "start": "2017-01-01",
+   "tag": "Revenues",
+   "value": 384206.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 384.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2017-09-30",
+     "value": 25037592.0,
+     "other_value": 25037592.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 384.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2017-09-30",
+      "value": 25037592.0,
+      "other_value": 25037592.0
+     }
+    }
+   ],
+   "median_others": 1350000.0,
+   "ratio_to_median": 0.28459703703703704
+  },
+  {
+   "cik": "0001582962",
+   "concept": "operating_cash_flow",
+   "end": "2017-03-31",
+   "start": "2017-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -109016.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "value": -115.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2018-03-31",
+     "value": -38301.0,
+     "other_value": -38301.0
+    }
+   },
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -115.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2018-03-31",
+      "value": -38301.0,
+      "other_value": -38301.0
+     }
+    }
+   ],
+   "median_others": 38301.0,
+   "ratio_to_median": 2.846296441346179
+  },
+  {
+   "cik": "0001741231",
+   "concept": "revenues",
+   "end": "2022-06-30",
+   "start": "2022-04-01",
+   "tag": "Revenues",
+   "value": 57733000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenuesNetOfInterestExpense",
+    "value": 57733.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2021-03-31",
+     "value": 50415000.0,
+     "other_value": 50415000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenuesNetOfInterestExpense",
+     "value": 57733.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2021-03-31",
+      "value": 50415000.0,
+      "other_value": 50415000.0
+     }
+    }
+   ],
+   "median_others": 50415000.0,
+   "ratio_to_median": 1.145155211742537
+  },
+  {
+   "cik": "0001855447",
+   "concept": "revenues",
+   "end": "2022-09-30",
+   "start": "2022-07-01",
+   "tag": "Revenues",
+   "value": 22824000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 22824000000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2024-03-31",
+     "value": 9802000.0,
+     "other_value": 9802000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 22824000000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2024-03-31",
+      "value": 9802000.0,
+      "other_value": 9802000.0
+     }
+    }
+   ],
+   "median_others": 24039000.0,
+   "ratio_to_median": 0.9494571321602396
+  },
+  {
+   "cik": "0001855447",
+   "concept": "revenues",
+   "end": "2022-06-30",
+   "start": "2022-04-01",
+   "tag": "Revenues",
+   "value": 17639000.0,
+   "relation": "scale",
+   "refused": true,
+   "by": {
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "value": 17639000000.0,
+    "relation": "scale",
+    "bridge": {
+     "end": "2024-03-31",
+     "value": 9802000.0,
+     "other_value": 9802000.0
+    }
+   },
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 17639000000.0,
+     "relation": "scale",
+     "bridge": {
+      "end": "2024-03-31",
+      "value": 9802000.0,
+      "other_value": 9802000.0
+     }
+    }
+   ],
+   "median_others": 24039000.0,
+   "ratio_to_median": 0.7337659636424144
+  }
+ ],
+ "scale_without_bridge": [
+  {
+   "cik": "0000034285",
+   "concept": "pretax_income",
+   "end": "2013-03-31",
+   "start": "2013-01-01",
+   "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+   "value": -4327000.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "value": -4327.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 190000.0,
+   "ratio_to_median": 22.773684210526316
+  },
+  {
+   "cik": "0000842295",
+   "concept": "operating_cash_flow",
+   "end": "2014-03-31",
+   "start": "2014-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 1974.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 1974000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 1278000.0,
+   "ratio_to_median": 0.0015446009389671362
+  },
+  {
+   "cik": "0000842295",
+   "concept": "operating_cash_flow",
+   "end": "2013-03-31",
+   "start": "2013-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -1955.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -1955000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 1278000.0,
+   "ratio_to_median": 0.001529733959311424
+  },
+  {
+   "cik": "0001024126",
+   "concept": "revenues",
+   "end": "2012-09-30",
+   "start": "2012-07-01",
+   "tag": "Revenues",
+   "value": 18134158.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 18134.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 30610500.0,
+   "ratio_to_median": 0.5924162623936231
+  },
+  {
+   "cik": "0001024126",
+   "concept": "revenues",
+   "end": "2012-06-30",
+   "start": "2012-04-01",
+   "tag": "Revenues",
+   "value": 10499334.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 10499.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 30610500.0,
+   "ratio_to_median": 0.3429977948743078
+  },
+  {
+   "cik": "0001066551",
+   "concept": "net_income",
+   "end": "2011-07-31",
+   "start": "2011-05-01",
+   "tag": "NetIncomeLoss",
+   "value": -2651000.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -2651.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 2009.5,
+   "ratio_to_median": 1319.2336402090073
+  },
+  {
+   "cik": "0001294250",
+   "concept": "revenues",
+   "end": "2011-06-30",
+   "start": "2011-04-01",
+   "tag": "Revenues",
+   "value": 42336.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 42336000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 45762000.0,
+   "ratio_to_median": 0.0009251343909794153
+  },
+  {
+   "cik": "0001294250",
+   "concept": "operating_cash_flow",
+   "end": "2011-06-30",
+   "start": "2011-04-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -8177.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -8177000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 7473000.0,
+   "ratio_to_median": 0.0010942058075739329
+  },
+  {
+   "cik": "0001536394",
+   "concept": "revenues",
+   "end": "2020-09-30",
+   "start": "2020-07-01",
+   "tag": "Revenues",
+   "value": 1000.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 962000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 403271.0,
+   "ratio_to_median": 0.002479722072750086
+  },
+  {
+   "cik": "0001611747",
+   "concept": "operating_cash_flow",
+   "end": "2023-03-31",
+   "start": "2023-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -3059000.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 3059000000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 1105000.0,
+   "ratio_to_median": 2.7683257918552036
+  },
+  {
+   "cik": "0001709682",
+   "concept": "revenues",
+   "end": "2018-09-30",
+   "start": "2018-07-01",
+   "tag": "Revenues",
+   "value": 64082000.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 20138000.0,
+     "relation": "divergent",
+     "bridge": null
+    },
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 60000.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 370793500.0,
+   "ratio_to_median": 0.17282395727001687
+  },
+  {
+   "cik": "0001942722",
+   "concept": "net_income",
+   "end": "2023-09-30",
+   "start": "2023-07-01",
+   "tag": "NetIncomeLoss",
+   "value": -4930.0,
+   "relation": "scale",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -4734487.0,
+     "relation": "scale",
+     "bridge": null
+    }
+   ],
+   "median_others": 5728.5,
+   "ratio_to_median": 0.8606092345291089
+  }
+ ],
+ "divergent_sample": [
+  {
+   "cik": "0000001750",
+   "concept": "revenues",
+   "end": "2020-02-29",
+   "start": "2019-12-01",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "value": 9800000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "value": 553100000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2023-08-31",
+   "start": "2023-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -18700000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -18500000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2022-08-31",
+   "start": "2022-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 6800000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 7000000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2021-08-31",
+   "start": "2021-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 2900000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 17500000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2020-08-31",
+   "start": "2020-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 38900000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 39800000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2019-08-31",
+   "start": "2019-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -32400000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -30100000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2018-08-31",
+   "start": "2018-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -27000000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -32900000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2017-08-31",
+   "start": "2017-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -20600000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -30900000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2016-08-31",
+   "start": "2016-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -1100000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -500000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2015-08-31",
+   "start": "2015-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -63700000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": -64400000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000001750",
+   "concept": "operating_cash_flow",
+   "end": "2014-08-31",
+   "start": "2014-06-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 15000000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 16800000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000002488",
+   "concept": "revenues",
+   "end": "2017-09-30",
+   "start": "2017-07-02",
+   "tag": "Revenues",
+   "value": 1584000000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 1643000000.0,
+     "relation": "divergent",
+     "bridge": null
+    },
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 1584000000.0,
+     "relation": "concordant",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000002488",
+   "concept": "revenues",
+   "end": "2017-07-01",
+   "start": "2017-04-02",
+   "tag": "Revenues",
+   "value": 1151000000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 1222000000.0,
+     "relation": "divergent",
+     "bridge": null
+    },
+    {
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 1151000000.0,
+     "relation": "concordant",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000002969",
+   "concept": "operating_cash_flow",
+   "end": "2011-12-31",
+   "start": "2011-10-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": 430700000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 424300000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000003197",
+   "concept": "revenues",
+   "end": "2013-06-30",
+   "start": "2013-04-01",
+   "tag": "Revenues",
+   "value": 47568000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 44433000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000003197",
+   "concept": "revenues",
+   "end": "2012-06-30",
+   "start": "2012-04-01",
+   "tag": "Revenues",
+   "value": 35828000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "SalesRevenueNet",
+     "value": 34592000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000003453",
+   "concept": "operating_cash_flow",
+   "end": "2012-03-31",
+   "start": "2012-01-01",
+   "tag": "NetCashProvidedByUsedInOperatingActivities",
+   "value": -20000000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "value": 5100000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000003499",
+   "concept": "net_income",
+   "end": "2010-09-30",
+   "start": "2010-07-01",
+   "tag": "NetIncomeLoss",
+   "value": 17875000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": 18307000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000003499",
+   "concept": "net_income",
+   "end": "2010-06-30",
+   "start": "2010-04-01",
+   "tag": "NetIncomeLoss",
+   "value": 15549000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": 16149000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  },
+  {
+   "cik": "0000003570",
+   "concept": "net_income",
+   "end": "2010-09-30",
+   "start": "2010-07-01",
+   "tag": "NetIncomeLoss",
+   "value": -40580000.0,
+   "relation": "divergent",
+   "refused": false,
+   "by": null,
+   "others": [
+    {
+     "tag": "ProfitLoss",
+     "value": -41301000.0,
+     "relation": "divergent",
+     "bridge": null
+    }
+   ]
+  }
+ ]
+}

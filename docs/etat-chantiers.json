@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-23 23:15 UTC",
+      "statut": "EN COURS",
+      "chantier": "R40-1b — défauts de livraison, la route et l'outil MCP",
+      "mis_a_jour": "2026-11-23 23:05 UTC",
       "reveil_precedent": "2026-11-23 23:15 UTC (pilote local, Opus) — R40-1a : un an de défauts de livraison des titres suivis, relu chaque mercredi (#522)",
       "reveil_prochain": "Front (alternance) : aucune ligne F… PRÊT, R34-2 attend le 2026-11-29 → back : R40-1b (défauts de livraison, la route et l'outil) ; R35 selon la réponse à #519",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"

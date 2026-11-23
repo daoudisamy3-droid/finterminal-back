@@ -15,7 +15,7 @@
     { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 234 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 276 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },

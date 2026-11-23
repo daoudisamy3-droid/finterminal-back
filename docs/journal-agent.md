@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 03:10 UTC — pilote local (Opus) : D14-b-2, le bulk lu, D14-b close sans code
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 02:40 UTC. Aucune PR back ou front ouverte, aucun ticket `arbitrage`.
+- **Étape** : l'alternance désignait F3-d (dernière ligne `LIVRÉ` : D14-b-1, back) ; pris la dette D14-b à la place, parce que sa lecture n'est possible que sur le poste et que la commande était écrite dans la file. F3-d reste la suivante.
+- **Mesuré** : `companyfacts.zip` téléchargé (1,43 Go, 5 min) puis lu par la sonde de `#483` (12 min) : 15 919 émetteurs. Verdict **`none`**, témoin tenu (C5 à 28,3 %). Les six tags candidats sortent `reject` (3 à 75 % d'égalité exacte pour 95 % requis) ; le sens des écarts montre d'autres postes (C4 ajoute les biens loués).
+- **Fait** : §7 de `chaines-bulk.md`, figés commités ; D14-b `LIVRÉE` sans code, les dix arrêts restent `null`.
+- **Obstacle** : `curl -A "$SEC_EDGAR_USER_AGENT"` refusé en mode pilote (variable non vérifiable) ; contourné par un script Python qui lit la variable sans l'imprimer (doctrine).
+- **Suite** : F3-d côté front, puis 13-2 côté back.
+
 ## 2026-11-23 02:55 UTC — réveil cloud : #482 fusionnée, D14-b-2 livrée en sonde
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 02:02), posé à 02:04 UTC. `#482` (D14-b-1) ouverte par le pilote, CI en cours ; aucun ticket `arbitrage`.

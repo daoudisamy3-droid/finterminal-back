@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 16:05 UTC — pilote local (Opus) : R14-2 noté livré (front#151), D26 revérifié
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 15:59 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **D26 vérifié au MCP** (16:00 UTC) : `ticker_islamic_funds("EOG")` en 200, 6 fonds sur 6 répondent, SPUS (0,1994 %) et HLAL (0,1967 %) détiennent, Amana Participation `no_equities`.
+- **Étape** : dernière livrée = D26 (back) → front : R14-2. `front#151` déjà fusionnée à 15:53 UTC (le réveil précédent l'avait ouverte à 15:44), sa ligne restait `PRÊT`.
+- **Fait** : R14-2 `LIVRÉ` `front#151`, état reformaté par `format_etat_chantiers` ; rien dans `app/`.
+- **Suite** : back (alternance) : R19-1 ; fronts restants R38-2, R39-2.
+
 ## 2026-11-23 15:00 UTC — pilote local (Opus) : D26, `/islamic-funds` en 503 corrigé
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 14:28 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

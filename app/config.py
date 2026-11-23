@@ -994,6 +994,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # décision que pour les listes d'exclusion, et même invariant :
     # `min_interval_days` 5 < cadence 7 < 10.
     "macro_regime_stress": 10,
+    # États tels que présentés (R34-1a) : job HEBDOMADAIRE (`0 4 * * 0`). Le
+    # seuil porte sur le jour de la VÉRIFICATION
+    # (`presented_statements.checked_on`), pas sur le dépôt, qui a jusqu'à
+    # douze mois quand tout va bien. Même invariant que les deux précédents :
+    # `min_interval_days` 5 < cadence 7 < 10.
+    "presented_statements": 10,
 }
 
 if FMP_API_KEY is None:

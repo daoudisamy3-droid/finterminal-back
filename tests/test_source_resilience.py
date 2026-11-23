@@ -938,6 +938,12 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # seuil sur elle mesurerait le calendrier de publication de la Fed de
         # Chicago, pas notre cron. Colonne qu'aucun autre jeu ne partage.
         "macro_regime_stress",
+        # États tels que présentés (R34-1a) : le DOUZIÈME, entré EN MÊME TEMPS
+        # que sa table et son job. Daté par le jour de la VÉRIFICATION
+        # (`presented_statements.checked_on`) et non par le dépôt annuel, qui
+        # a jusqu'à douze mois quand tout va bien. Colonne qu'aucun autre jeu
+        # ne partage.
+        "presented_statements",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

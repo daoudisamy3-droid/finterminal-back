@@ -488,6 +488,36 @@ vendredi 05:00 UTC passé sans exécution, `/health` sert
 sort en 1. C'est le comportement voulu — un cron déclaré qui ne tourne pas —,
 pas un faux positif.
 
+### c septies. Le service HEBDOMADAIRE des états tels que présentés — `cron-presented-statements`
+
+Ajouté par `feat/r34-1a-etats-presentes-jeu` (R34-1a ; décision :
+`docs/phase0/etats-presentes.md` §5). **À créer après la fusion**, même
+procédure que **c quater** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-presented-statements` | `python -m scripts.scheduled_refresh --job presented_statements` | `0 4 * * 0` |
+
+**Variables du service** : `DATABASE_URL` comme les autres crons, **et
+`EDGAR_IDENTITY`** (référence à la variable de `finterminal-back`, ou
+`SEC_EDGAR_USER_AGENT`) — sans contact déclaré la SEC refuse, et le job sort en
+2 sans rien lire. Aucun `ALTER TABLE` : la table `presented_statements` est
+neuve, elle naît au `create_all` du démarrage de l'application.
+
+**Dimanche 04:00 UTC** : aucun autre job de la grille ne déclenche à cette
+minute sur deux ans (vérifié par un test) ; 03:00 aurait croisé `cvm_bresil`
+les 1er juin et décembre tombant un dimanche.
+
+**Le premier passage relit tout** (cinq dépôts annuels par titre suivi : RIO
+seul coûte ~135 s, R34-0 C6) ; les suivants ne relisent qu'un titre dont le
+dernier dépôt annuel a changé, et avancent `checked_on` pour les autres. Le
+seuil d'âge (10 jours) porte sur `checked_on`.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+dimanche 04:00 UTC passé sans exécution (le 2026-11-29), `/health` sert
+`expected_run_observed: false` sur `presented_statements` et `cron-watchdog`
+sort en 1. Comportement voulu, comme pour `cron-regime`.
+
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 
 **1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →

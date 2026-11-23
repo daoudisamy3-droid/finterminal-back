@@ -163,6 +163,7 @@ from app.db.models import (
     FundPosition,
     FundValuation,
     MacroRegimeStress,
+    PresentedStatements,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -250,6 +251,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # sur elle mesurerait le calendrier de la Fed de Chicago, pas notre cron.
     # Entré EN MÊME TEMPS que la table, comme le veut la règle du dépôt.
     "macro_regime_stress": MacroRegimeStress.computed_on,
+    # États tels que présentés (R34-1a) : le jour de la VÉRIFICATION, jamais
+    # le dépôt — un 10-K a jusqu'à douze mois quand tout va bien. Entré EN
+    # MÊME TEMPS que la table et son job.
+    "presented_statements": PresentedStatements.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

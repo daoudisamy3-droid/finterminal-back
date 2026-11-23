@@ -818,6 +818,9 @@ _DECLARED_ON_MEASURED = {
     "fund_valuation": date(2026, 10, 31),
     "exclusions": date(2026, 11, 1),
     "macro_regime_stress": date(2026, 11, 10),
+    # Le jour du commit qui ajoute le `Job` (R34-1a). Son premier passage
+    # attendu est le dimanche 2026-11-29, après toute fusion de la semaine.
+    "presented_statements": date(2026, 11, 23),
 }
 
 

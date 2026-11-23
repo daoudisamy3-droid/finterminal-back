@@ -718,6 +718,40 @@ JOBS: dict[str, Job] = {
             "sans elle, `FredClient` refuse d'appeler et le job sort en 1.",
         ),
     ),
+    # --- Hebdomadaire, les états tels que présentés -------------------------
+    "presented_statements": Job(
+        name="presented_statements",
+        dataset="presented_statements",
+        steps=(("scripts.refresh_presented_statements",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 4 * * 0",
+        declared_on=date(2026, 11, 23),
+        lock_key=_LOCK_BASE + 12,
+        purpose=(
+            "Les trois états financiers des titres suivis tels que l'émetteur "
+            "les présente, une colonne par dépôt annuel (R34-1a). Jamais lus à "
+            "la demande : cinq 20-F de RIO se lisent en 135 s (R34-0, C6)."
+        ),
+        notes=(
+            "**Hebdomadaire, et c'est la garde par dépôt qui le rend tenable** "
+            ": un titre dont le dernier dépôt annuel n'a pas changé n'est pas "
+            "relu, seul `checked_on` avance. Un dépôt neuf arrive une fois par "
+            "an et par titre ; une semaine est le retard maximal avant qu'il "
+            "soit servi.",
+            "Dimanche 04:00 UTC : aucun autre job de la grille ne déclenche à "
+            "cette minute (vérifié sur deux ans par un test) — 03:00 aurait "
+            "croisé `cvm_bresil` les 1er juin et décembre tombant un dimanche "
+            "— et `cron-watchdog` (06:00) passe après.",
+            "**Le seuil d'âge porte sur `checked_on`, le jour de la "
+            "vérification**, pas sur le dépôt, qui a jusqu'à douze mois quand "
+            "tout va bien : même décision que `exclusions`, même invariant "
+            "`min_interval_days` 5 < cadence 7 < `max_age_days` 10.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

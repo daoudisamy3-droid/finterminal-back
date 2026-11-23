@@ -71,7 +71,7 @@ async def get_islamic_funds(symbol: str, request: Request) -> dict[str, Any]:
     `held: false` se lit « non détenu au rapport du `report_date` », jamais
     « non conforme ». `held: null` porte sa raison : `no_equities` (fonds de
     sukuk), `isin_unknown` / `isin_conflict` (aucun ISIN sûr pour ce titre),
-    `no_public_nport`, `series_mismatch`, `document_unreadable`.
+    `no_public_nport`, `document_unreadable`.
 
     SEC injoignable -> 503, rien n'est servi : une panne ne se lit jamais
     « non détenu ».

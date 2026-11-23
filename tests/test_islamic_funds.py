@@ -38,15 +38,27 @@ NPORT = b"""<?xml version="1.0"?>
  </formData>
 </edgarSubmission>"""
 
-ATOM = b"""<?xml version="1.0"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
- <entry><content><filing-type>NPORT-P</filing-type><accession-number>0001-26-000001</accession-number>
-  <filing-date>2026-07-20</filing-date></content></entry>
- <entry><content><filing-type>NPORT-P/A</filing-type><accession-number>0001-26-000009</accession-number>
-  <filing-date>2026-10-21</filing-date></content></entry>
- <entry><content><filing-type>N-CSR</filing-type><accession-number>0001-26-000010</accession-number>
-  <filing-date>2026-11-01</filing-date></content></entry>
-</feed>"""
+def _nport(series_id: str) -> bytes:
+    return NPORT.replace(b"S000065986", series_id.encode())
+
+
+def _index(*rows) -> dict:
+    """Un index `submissions` : (forme, accession, date de dépôt), dans l'ordre donné."""
+    return {"filings": {"recent": {"form": [r[0] for r in rows], "accessionNumber": [r[1] for r in rows],
+                                   "filingDate": [r[2] for r in rows]}}}
+
+
+#: Trust 2 (Wahed) : HLAL a un amendement plus récent que son dépôt d'origine ;
+#: l'index n'est pas trié, la série se lit dans le document.
+INDEXES = {
+    1: _index(("NPORT-P", "0001-26-000005", "2026-10-25")),
+    2: _index(("NPORT-P", "0002-26-000001", "2026-07-20"), ("N-CSR", "0002-26-000010", "2026-11-01"),
+              ("NPORT-P/A", "0002-26-000009", "2026-10-21"), ("NPORT-P", "0002-26-000008", "2026-10-20")),
+    3: _index(("NPORT-P", "0003-26-000002", "2026-10-22")),
+}
+#: La série que porte chaque document, par accession sans tirets.
+DOCS = {"000126000005": "S000067283", "000226000001": "S000065986", "000226000009": "S000065986",
+        "000226000008": "S000074340", "000326000002": "S000099999"}
 
 MF = {"fields": ["cik", "seriesId", "classId", "symbol"], "data": [
     [1, "S000067283", "C1", "SPUS"], [2, "S000065986", "C2", "HLAL"], [2, "S000074340", "C3", "UMMA"],
@@ -75,10 +87,15 @@ def test_reduce_nport_refuses_a_document_without_header():
         m.reduce_nport(b"pas du xml")
 
 
-def test_latest_filing_takes_the_most_recent_nport_amendment_included():
-    f = m.latest_filing(ATOM)
-    assert f == {"form": "NPORT-P/A", "accession_number": "0001-26-000009", "filing_date": "2026-10-21"}
-    assert m.latest_filing(b'<feed xmlns="http://www.w3.org/2005/Atom"/>') is None
+def test_nport_filings_keeps_the_nport_forms_most_recent_first():
+    rows = m.nport_filings(INDEXES[2])
+    assert [r["accession_number"] for r in rows] == ["0002-26-000009", "0002-26-000008", "0002-26-000001"]
+    assert rows[0] == {"form": "NPORT-P/A", "accession_number": "0002-26-000009", "filing_date": "2026-10-21"}
+    assert m.nport_filings(_index()) == []
+    with pytest.raises(m.ShapeError):
+        m.nport_filings({"filings": {"recent": {"form": ["NPORT-P"], "accessionNumber": []}}})
+    with pytest.raises(m.ShapeError):
+        m.nport_filings([])
 
 
 def test_resolve_series_groups_share_classes_and_names_the_unresolved():
@@ -192,46 +209,81 @@ class _Cache:
 
 
 class _Edgar:
-    """Sert le MF, l'Atom et le N-PORT ; le N-PORT de UMMA porte la série de HLAL."""
+    """Sert le MF, l'index `submissions` de chaque trust et les N-PORT ; jamais `browse-edgar`."""
 
     def __init__(self):
         self.cache = _Cache()
-        self.calls = 0
+        self.urls = []
+
+    @property
+    def calls(self):
+        return len(self.urls)
 
     async def get_raw(self, url):
-        self.calls += 1
+        self.urls.append(url)
+        assert "browse-edgar" not in url  # D26 : la page qui dépassait les 15 s
         if url == m.MF_URL:
             return json.dumps(MF).encode()
-        if "browse-edgar" in url:
-            return ATOM
-        return NPORT
+        if "/submissions/" in url:
+            return json.dumps(INDEXES[int(url.rsplit("CIK", 1)[1].split(".")[0])]).encode()
+        return _nport(DOCS[url.split("/")[-2]])
 
 
-def test_read_snapshot_checks_the_series_and_caches_the_reduction():
+def test_read_snapshot_finds_each_series_in_its_trust_and_caches_the_reduction():
     edgar = _Edgar()
     snap = asyncio.run(m.read_snapshot(edgar))
     by_ser = {r["series_id"]: r for r in snap["series"]}
-    assert by_ser["S000065986"]["unavailable_reason"] is None
-    assert by_ser["S000065986"]["form"] == "NPORT-P/A"
-    # C2 : le document de UMMA porte la série de HLAL, ses positions ne sont pas servies.
-    assert by_ser["S000074340"]["unavailable_reason"] == "series_mismatch"
-    assert by_ser["S000074340"]["holdings"] == {}
+    # L'ordre servi reste celui des familles, pas celui des trusts.
+    assert list(by_ser) == ["S000067283", "S000065986", "S000074340", "S000022508"]
+    hlal = by_ser["S000065986"]
+    assert hlal["unavailable_reason"] is None
+    assert (hlal["form"], hlal["accession_number"]) == ("NPORT-P/A", "0002-26-000009")
+    assert hlal["url"].endswith("/2/000226000009/")
+    assert "US26875P1012" in hlal["holdings"]
+    # UMMA : son propre document, jamais les positions de HLAL déposées par le même trust.
+    assert by_ser["S000074340"]["accession_number"] == "0002-26-000008"
+    # Trust 3 : seul N-PORT d'une AUTRE série -> aucun dépôt public pour AMAGX, pas « non détenu ».
+    assert by_ser["S000022508"]["unavailable_reason"] == "no_public_nport"
+    assert by_ser["S000022508"]["holdings"] == {}
+    # Le dépôt d'origine de HLAL (juillet) n'est pas lu : la série était trouvée.
+    assert not any("000226000001" in u for u in edgar.urls)
     calls = edgar.calls
     asyncio.run(m.read_snapshot(edgar))
     assert edgar.calls == calls  # un jour de cache : aucun appel de plus
 
 
-def test_an_unreadable_document_drops_its_series_only():
+def test_an_unreadable_document_drops_the_series_still_searched_in_its_trust_only():
     class _Broken(_Edgar):
         async def get_raw(self, url):
-            if "primary_doc" in url and "/2/" in url:
-                return b"<html>maintenance</html"
-            return await super().get_raw(url)
+            body = await super().get_raw(url)
+            return b"<html>maintenance</html" if "000226000009" in url else body
 
     snap = asyncio.run(m.read_snapshot(_Broken()))
     reasons = {r["series_id"]: r["unavailable_reason"] for r in snap["series"]}
+    # Le document illisible pouvait être celui de HLAL comme celui de UMMA : les deux tombent,
+    # et le dépôt plus ancien de HLAL ne le remplace pas.
     assert reasons["S000065986"] == "document_unreadable"
-    assert reasons["S000022508"] == "series_mismatch"  # le N-PORT de test porte S000065986
+    assert reasons["S000074340"] == "document_unreadable"
+    assert reasons["S000067283"] is None
+
+
+def test_the_walk_stops_at_the_cap_and_says_no_public_nport():
+    class _Crowded(_Edgar):
+        async def get_raw(self, url):
+            if url.endswith("CIK0000000003.json"):
+                self.urls.append(url)
+                rows = [("NPORT-P", f"0003-26-{i:06d}", f"2026-10-{i:02d}") for i in range(1, 21)]
+                return json.dumps(_index(*rows)).encode()
+            if "/3/" in url:
+                self.urls.append(url)
+                return _nport("S000099999")
+            return await super().get_raw(url)
+
+    edgar = _Crowded()
+    snap = asyncio.run(m.read_snapshot(edgar))
+    amagx = next(r for r in snap["series"] if r["series_id"] == "S000022508")
+    assert amagx["unavailable_reason"] == "no_public_nport"
+    assert sum("/3/" in u for u in edgar.urls) == m.MAX_DOCS_PER_TRUST
 
 
 # ------------------------------------------------------------------ la route

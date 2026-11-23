@@ -1,0 +1,442 @@
+{
+ "read_at": "2026-11-23T14:42:22+00:00",
+ "series": 7,
+ "unresolved": [],
+ "rounds": [
+  {
+   "mode": "parallele",
+   "seconds": 8.915,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000004772&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 8.879
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000050991&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 46871,
+     "seconds": 4.62
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000065986&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38474,
+     "seconds": 0.79
+    }
+   ],
+   "error_detail": [],
+   "round": 1
+  },
+  {
+   "mode": "serie",
+   "seconds": 6.741,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000050991&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 46871,
+     "seconds": 4.78
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000065986&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38474,
+     "seconds": 0.632
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000022508&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 0.27
+    }
+   ],
+   "error_detail": [],
+   "round": 1
+  },
+  {
+   "mode": "parallele",
+   "seconds": 15.077,
+   "requests": 13,
+   "errors": 1,
+   "ok": false,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000022508&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.068
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 9.224
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000050991&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 46871,
+     "seconds": 2.292
+    }
+   ],
+   "error_detail": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000022508&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.068
+    }
+   ],
+   "round": 2
+  },
+  {
+   "mode": "serie",
+   "seconds": 11.847,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000022508&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 8.462
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000050991&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 46871,
+     "seconds": 1.746
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000067283&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38530,
+     "seconds": 0.647
+    }
+   ],
+   "error_detail": [],
+   "round": 2
+  },
+  {
+   "mode": "parallele",
+   "seconds": 9.94,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000067283&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38530,
+     "seconds": 9.899
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 7.459
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/766285/000119312526430634/primary_doc.xml",
+     "outcome": "ok",
+     "bytes": 130398,
+     "seconds": 0.512
+    }
+   ],
+   "error_detail": [],
+   "round": 3
+  },
+  {
+   "mode": "serie",
+   "seconds": 28.076,
+   "requests": 13,
+   "errors": 1,
+   "ok": false,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.01
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000074340&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 28616,
+     "seconds": 6.584
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000004772&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 3.77
+    }
+   ],
+   "error_detail": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.01
+    }
+   ],
+   "round": 3
+  },
+  {
+   "mode": "parallele",
+   "seconds": 1.371,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/766285/000119312526430632/primary_doc.xml",
+     "outcome": "ok",
+     "bytes": 34543,
+     "seconds": 0.941
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1742912/000200032426005927/primary_doc.xml",
+     "outcome": "ok",
+     "bytes": 201849,
+     "seconds": 0.8
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/766285/000119312526430634/primary_doc.xml",
+     "outcome": "ok",
+     "bytes": 130398,
+     "seconds": 0.662
+    }
+   ],
+   "error_detail": [],
+   "round": 4
+  },
+  {
+   "mode": "serie",
+   "seconds": 12.982,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000067283&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38530,
+     "seconds": 8.672
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 2.895
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000065986&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38474,
+     "seconds": 0.334
+    }
+   ],
+   "error_detail": [],
+   "round": 4
+  },
+  {
+   "mode": "parallele",
+   "seconds": 8.146,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000065986&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38474,
+     "seconds": 8.098
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1683471/000119312526427560/primary_doc.xml",
+     "outcome": "ok",
+     "bytes": 95825,
+     "seconds": 0.663
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/766285/000119312526430634/primary_doc.xml",
+     "outcome": "ok",
+     "bytes": 130398,
+     "seconds": 0.635
+    }
+   ],
+   "error_detail": [],
+   "round": 5
+  },
+  {
+   "mode": "serie",
+   "seconds": 15.266,
+   "requests": 14,
+   "errors": 0,
+   "ok": true,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000074340&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 28616,
+     "seconds": 13.76
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000022508&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 0.253
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 0.251
+    }
+   ],
+   "error_detail": [],
+   "round": 5
+  },
+  {
+   "mode": "parallele",
+   "seconds": 15.133,
+   "requests": 13,
+   "errors": 1,
+   "ok": false,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000074340&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.124
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000067283&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 38530,
+     "seconds": 6.115
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000026568&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 43977,
+     "seconds": 0.583
+    }
+   ],
+   "error_detail": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000074340&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.124
+    }
+   ],
+   "round": 6
+  },
+  {
+   "mode": "serie",
+   "seconds": 16.991,
+   "requests": 13,
+   "errors": 1,
+   "ok": false,
+   "slowest": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000067283&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.077
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000050991&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 46871,
+     "seconds": 0.416
+    },
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000074340&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "ok",
+     "bytes": 28616,
+     "seconds": 0.399
+    }
+   ],
+   "error_detail": [
+    {
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000067283&type=NPORT-P&dateb=&owner=include&count=40&output=atom",
+     "outcome": "error",
+     "error": "SourceUnavailableError",
+     "message": "Source edgar indisponible : erreur réseau : ",
+     "cause": "ReadTimeout",
+     "seconds": 15.077
+    }
+   ],
+   "round": 6
+  }
+ ],
+ "summary": {
+  "read_at": "2026-11-23T14:42:22+00:00",
+  "parallele": {
+   "rounds": 6,
+   "ok": 4,
+   "max_seconds": 15.133,
+   "median_seconds": 9.94,
+   "errors": [
+    [
+     "SourceUnavailableError",
+     "ReadTimeout",
+     15.068,
+     "22508&type=NPORT-P&dateb=&owner=include&count=40&output=atom"
+    ],
+    [
+     "SourceUnavailableError",
+     "ReadTimeout",
+     15.124,
+     "74340&type=NPORT-P&dateb=&owner=include&count=40&output=atom"
+    ]
+   ]
+  },
+  "serie": {
+   "rounds": 6,
+   "ok": 4,
+   "max_seconds": 28.076,
+   "median_seconds": 15.266,
+   "errors": [
+    [
+     "SourceUnavailableError",
+     "ReadTimeout",
+     15.01,
+     "26568&type=NPORT-P&dateb=&owner=include&count=40&output=atom"
+    ],
+    [
+     "SourceUnavailableError",
+     "ReadTimeout",
+     15.077,
+     "67283&type=NPORT-P&dateb=&owner=include&count=40&output=atom"
+    ]
+   ]
+  }
+ }
+}

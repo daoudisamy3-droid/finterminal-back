@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 00:45 UTC — pilote local (Opus) : D14-b découpée, son étendue mesurée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:10 UTC. `#479` (F3-b2 `LIVRÉ`) ouverte à 23:08, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage`.
+- **Étape** : alternance → ligne back ; la dette **D14-b** (symptôme du 2026-11-22) passe devant 13-2, que le réveil précédent annonçait.
+- **Écart à la ligne** : elle disait « par le MCP » ; lu aux companyfacts depuis le pilote avec `extract_fundamentals` (la fonction de la route), parce que le classement exige les lignes brutes que le MCP ne sert pas. Recoupé au MCP : KEX et GE, 37 concepts sur 37 identiques.
+- **Mesuré** (protocole `640e238` poussé avant) : verdict `spread`, **35 séries servies puis muettes sur 18 titres sur 22** ; 13 gardent le poste en 10-Q (le motif de RS), 22 sans aucune trace. Le DNS du poste est tombé cinq fois, absorbé par les essais.
+- **Suite** : F3-c côté front, puis **D14-b-1** (lire les instances des rapports annuels de ces 18 titres) avant 13-2.
+
 ## 2026-11-23 00:05 UTC — pilote local (Sonnet) : F3-b2 LIVRÉ, la suite part en Opus
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 22:58 UTC (le `git fetch` a d'abord échoué sur le réseau du poste, réussi au second essai). Aucune PR back ouverte, aucun ticket `arbitrage`.

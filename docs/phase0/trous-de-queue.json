@@ -1,0 +1,696 @@
+{
+ "panel": [
+  "RIO",
+  "EOG",
+  "TMDX",
+  "TTAN",
+  "CRWD",
+  "NVO",
+  "VOXR",
+  "AIXA",
+  "NAVN",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX",
+  "AAPL",
+  "ASML",
+  "BHP",
+  "DEO",
+  "EQNR",
+  "GE",
+  "JNJ",
+  "SAP",
+  "TM",
+  "WMT",
+  "XOM"
+ ],
+ "measured": [
+  "RIO",
+  "EOG",
+  "TMDX",
+  "TTAN",
+  "CRWD",
+  "NVO",
+  "VOXR",
+  "NAVN",
+  "RS",
+  "MPWR",
+  "KEX",
+  "ARDX",
+  "AAPL",
+  "ASML",
+  "BHP",
+  "DEO",
+  "EQNR",
+  "GE",
+  "JNJ",
+  "SAP",
+  "TM",
+  "WMT"
+ ],
+ "not_measured": [
+  {
+   "symbol": "AIXA",
+   "reason": "absent_from_company_tickers"
+  },
+  {
+   "symbol": "XOM",
+   "reason": "no_annual_fact_on_mapped_cik"
+  }
+ ],
+ "stops": [
+  {
+   "symbol": "RIO",
+   "concept": "debt_current",
+   "first": 2016,
+   "last_served": 2021,
+   "entity_last": 2025,
+   "served_years": 6,
+   "silent_years": 4,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "RIO",
+   "concept": "share_repurchases",
+   "first": 2015,
+   "last_served": 2022,
+   "entity_last": 2025,
+   "served_years": 7,
+   "silent_years": 3,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "EOG",
+   "concept": "shares_outstanding_end",
+   "first": 2007,
+   "last_served": 2012,
+   "entity_last": 2025,
+   "served_years": 6,
+   "silent_years": 13,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "TMDX",
+   "concept": "long_term_debt",
+   "first": 2018,
+   "last_served": 2022,
+   "entity_last": 2025,
+   "served_years": 5,
+   "silent_years": 3,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 1,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 1
+    },
+    "last_end": "2023-03-31"
+   }
+  },
+  {
+   "symbol": "CRWD",
+   "concept": "share_repurchases",
+   "first": 2018,
+   "last_served": 2021,
+   "entity_last": 2026,
+   "served_years": 4,
+   "silent_years": 5,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 4,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 4
+    },
+    "last_end": "2026-07-31"
+   }
+  },
+  {
+   "symbol": "NVO",
+   "concept": "ppe_net",
+   "first": 2020,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 4,
+   "silent_years": 2,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "VOXR",
+   "concept": "shares_outstanding_end",
+   "first": 2020,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 4,
+   "silent_years": 2,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "RS",
+   "concept": "debt_current",
+   "first": 2009,
+   "last_served": 2018,
+   "entity_last": 2025,
+   "served_years": 10,
+   "silent_years": 7,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 1,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 1
+    },
+    "last_end": "2019-03-31"
+   }
+  },
+  {
+   "symbol": "RS",
+   "concept": "dividends_paid",
+   "first": 2008,
+   "last_served": 2014,
+   "entity_last": 2025,
+   "served_years": 7,
+   "silent_years": 11,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 91,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 91
+    },
+    "last_end": "2024-06-30"
+   }
+  },
+  {
+   "symbol": "RS",
+   "concept": "income_taxes_payable",
+   "first": 2011,
+   "last_served": 2021,
+   "entity_last": 2025,
+   "served_years": 4,
+   "silent_years": 4,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 8,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 8
+    },
+    "last_end": "2026-09-30"
+   }
+  },
+  {
+   "symbol": "MPWR",
+   "concept": "share_issuance_proceeds",
+   "first": 2009,
+   "last_served": 2013,
+   "entity_last": 2025,
+   "served_years": 5,
+   "silent_years": 12,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 3,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 3
+    },
+    "last_end": "2014-09-30"
+   }
+  },
+  {
+   "symbol": "MPWR",
+   "concept": "income_taxes_payable",
+   "first": 2015,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 9,
+   "silent_years": 2,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 15,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 15
+    },
+    "last_end": "2026-09-30"
+   }
+  },
+  {
+   "symbol": "KEX",
+   "concept": "long_term_debt_current",
+   "first": 2009,
+   "last_served": 2016,
+   "entity_last": 2025,
+   "served_years": 8,
+   "silent_years": 9,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 1,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 1
+    },
+    "last_end": "2017-09-30"
+   }
+  },
+  {
+   "symbol": "ARDX",
+   "concept": "gross_profit",
+   "first": 2015,
+   "last_served": 2019,
+   "entity_last": 2025,
+   "served_years": 4,
+   "silent_years": 6,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "ARDX",
+   "concept": "share_repurchases",
+   "first": 2012,
+   "last_served": 2014,
+   "entity_last": 2025,
+   "served_years": 3,
+   "silent_years": 11,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "concept": "interest_expense",
+   "first": 2011,
+   "last_served": 2023,
+   "entity_last": 2026,
+   "served_years": 13,
+   "silent_years": 3,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "concept": "share_issuance_proceeds",
+   "first": 2007,
+   "last_served": 2021,
+   "entity_last": 2026,
+   "served_years": 15,
+   "silent_years": 5,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "concept": "goodwill",
+   "first": 2008,
+   "last_served": 2017,
+   "entity_last": 2026,
+   "served_years": 10,
+   "silent_years": 9,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "BHP",
+   "concept": "interest_expense",
+   "first": 2016,
+   "last_served": 2018,
+   "entity_last": 2025,
+   "served_years": 3,
+   "silent_years": 7,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "BHP",
+   "concept": "share_repurchases",
+   "first": 2016,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 8,
+   "silent_years": 2,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "assets_current",
+   "first": 2016,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 8,
+   "silent_years": 2,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "liabilities_current",
+   "first": 2016,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 8,
+   "silent_years": 2,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "ppe_net",
+   "first": 2016,
+   "last_served": 2023,
+   "entity_last": 2025,
+   "served_years": 8,
+   "silent_years": 2,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "GE",
+   "concept": "operating_income",
+   "first": 2007,
+   "last_served": 2012,
+   "entity_last": 2025,
+   "served_years": 6,
+   "silent_years": 13,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 11,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 11
+    },
+    "last_end": "2014-06-30"
+   }
+  },
+  {
+   "symbol": "GE",
+   "concept": "interest_expense",
+   "first": 2008,
+   "last_served": 2012,
+   "entity_last": 2025,
+   "served_years": 5,
+   "silent_years": 13,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 4,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 4
+    },
+    "last_end": "2021-09-30"
+   }
+  },
+  {
+   "symbol": "GE",
+   "concept": "long_term_debt_current",
+   "first": 2009,
+   "last_served": 2011,
+   "entity_last": 2025,
+   "served_years": 3,
+   "silent_years": 14,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 1,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 1
+    },
+    "last_end": "2015-10-09"
+   }
+  },
+  {
+   "symbol": "GE",
+   "concept": "share_issuance_proceeds",
+   "first": 2007,
+   "last_served": 2009,
+   "entity_last": 2025,
+   "served_years": 3,
+   "silent_years": 16,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "GE",
+   "concept": "accounts_receivable",
+   "first": 2008,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served_years": 13,
+   "silent_years": 5,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 3,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 3
+    },
+    "last_end": "2021-09-30"
+   }
+  },
+  {
+   "symbol": "GE",
+   "concept": "ppe_net",
+   "first": 2008,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served_years": 13,
+   "silent_years": 5,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "JNJ",
+   "concept": "operating_income",
+   "first": 2010,
+   "last_served": 2014,
+   "entity_last": 2025,
+   "served_years": 5,
+   "silent_years": 11,
+   "trace": "interim_only",
+   "trace_rows": {
+    "rows": 1,
+    "annual_form_rows": 0,
+    "by_form": {
+     "10-Q": 1
+    },
+    "last_end": "2015-03-29"
+   }
+  },
+  {
+   "symbol": "SAP",
+   "concept": "ppe_net",
+   "first": 2016,
+   "last_served": 2022,
+   "entity_last": 2025,
+   "served_years": 7,
+   "silent_years": 3,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "TM",
+   "concept": "capex",
+   "first": 2008,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served_years": 13,
+   "silent_years": 5,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "TM",
+   "concept": "share_based_compensation",
+   "first": 2009,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served_years": 12,
+   "silent_years": 5,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "TM",
+   "concept": "long_term_debt_current",
+   "first": 2009,
+   "last_served": 2020,
+   "entity_last": 2025,
+   "served_years": 12,
+   "silent_years": 5,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  },
+  {
+   "symbol": "WMT",
+   "concept": "shares_outstanding_end",
+   "first": 2009,
+   "last_served": 2012,
+   "entity_last": 2026,
+   "served_years": 4,
+   "silent_years": 14,
+   "trace": "silent",
+   "trace_rows": {
+    "rows": 0,
+    "annual_form_rows": 0,
+    "by_form": {},
+    "last_end": null
+   }
+  }
+ ],
+ "lag_one_year": [],
+ "stops_by_trace": {
+  "silent": 22,
+  "interim_only": 13
+ },
+ "stops_by_concept": {
+  "share_repurchases": 4,
+  "ppe_net": 4,
+  "shares_outstanding_end": 3,
+  "share_issuance_proceeds": 3,
+  "long_term_debt_current": 3,
+  "interest_expense": 3,
+  "debt_current": 2,
+  "income_taxes_payable": 2,
+  "operating_income": 2,
+  "long_term_debt": 1,
+  "dividends_paid": 1,
+  "gross_profit": 1,
+  "goodwill": 1,
+  "assets_current": 1,
+  "liabilities_current": 1,
+  "accounts_receivable": 1,
+  "capex": 1,
+  "share_based_compensation": 1
+ },
+ "tickers_with_stop": [
+  "AAPL",
+  "ARDX",
+  "BHP",
+  "CRWD",
+  "EOG",
+  "EQNR",
+  "GE",
+  "JNJ",
+  "KEX",
+  "MPWR",
+  "NVO",
+  "RIO",
+  "RS",
+  "SAP",
+  "TM",
+  "TMDX",
+  "VOXR",
+  "WMT"
+ ],
+ "verdict": "spread"
+}

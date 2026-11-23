@@ -111,4 +111,95 @@ figé.
 
 ## 6. Résultats
 
-À remplir après la lecture.
+Lu le **2026-11-23 vers 02:10 UTC** depuis le pilote local (`--fetch`, figé
+dans `instances-trous-brut.json`, mesure dans `instances-trous.json`) : 18
+titres, 47 rapports annuels lus, aucun arrêt `not_read`. Le DNS du poste est tombé une
+fois, absorbé par les essais.
+
+**Un défaut de lecture corrigé avant de conclure, pas un critère.** Le premier
+lancer prenait « le premier `.xml` qui n'est ni `_cal` ni `_def`… » : sur le
+10-K 2010 de GE, c'était `defnref.xml`, une page de définitions sans un fait,
+et l'arrêt GE `share_issuance_proceeds` sortait `no_candidate` sans avoir rien
+lu. L'instance est désormais le `_htm.xml`, sinon le `.xml` qui porte le nom
+du `.xsd` (`pick_instance`, test sur l'index réel de GE) ; une instance sans
+contexte sort `not_read`. Relu : les 47 fichiers sont des instances, et les
+classes n'ont pas bougé (GE `share_issuance_proceeds` reste `no_candidate`,
+lu cette fois : GE n'a émis qu'en 2008, 12,0 Md$, et 0 en 2007 et 2009).
+
+**Témoin tenu** : RS `dividends_paid` sort `chained_through` par
+`rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents`, écart nul
+sur 2013 et 2014, présent dans le 10-K 2025 (254,7 M$).
+
+**Verdict : `chain_found`** (règle du §4).
+
+| classe | arrêts |
+|---|---|
+| `chained_through` | 8 (dont le témoin) |
+| `chained_lost` | 4 |
+| `ambiguous` | 1 |
+| `no_candidate` | 22 |
+| `not_read` | 0 |
+
+**Lu tag par tag** — le §4 le prévoyait pour le dividende ; il a fallu le
+faire partout, parce que **quatre chaînages sont des coïncidences** :
+
+| arrêt | tag de A | écart sur l'exercice commun | lecture |
+|---|---|---|---|
+| EOG `shares_outstanding_end` | `us-gaap:CommonStockSharesIssued` | 0,12 % | actions ÉMISES, pas en circulation (l'écart est l'autocontrôle) |
+| RIO `debt_current` | `ifrs-full:NotionalAmount` | 0,29 % | montant notionnel de dérivés, pas une dette |
+| GE `accounts_receivable` | `ge:PropertyPlantAndEquipmentAndOperatingLeaseRightOfUse…` | 0,05 % | des immobilisations ; le vrai prolongement est à côté |
+| EQNR `ppe_net` | `ifrs-full:NoncurrentLiabilities` | 0,12 % | des dettes ; c'est lui seul qui rend l'arrêt `ambiguous` |
+
+**Chaque prolongement vrai est EXACT, chaque coïncidence ne l'est pas** :
+les dix tags retenus ci-dessous ont un écart de 0 sur tous leurs exercices
+communs, les quatre coïncidences 0,05 à 0,29 %. Le critère de 0,5 % sur un
+seul exercice laisse donc passer des postes sans rapport — observé, pas
+corrigé ici (le critère était fixé) : **une règle d'égalité exacte se
+fixerait en D14-b-2 et s'éprouverait sur un panel neuf**.
+
+Restent **dix arrêts prolongés sur huit titres**, hors témoin :
+
+| arrêt | tag | origine | dans le dernier rapport |
+|---|---|---|---|
+| BHP `interest_expense` (2018) | `ifrs-full:InterestExpenseOnBankLoansAndOverdrafts` | standard, 2 exercices à 0 | oui (2026 : 1,40 Md$) |
+| EQNR `assets_current` (2023) | `ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSale…` | standard | oui |
+| EQNR `liabilities_current` (2023) | `ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroups…` | standard | oui |
+| EQNR `ppe_net` (2023) | `ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets` | standard | oui |
+| NVO `ppe_net` (2023) | idem | standard | oui |
+| SAP `ppe_net` (2022) | idem | standard | oui |
+| GE `accounts_receivable` (2020) | `us-gaap:ReceivablesNetCurrent` | standard | oui |
+| TMDX `long_term_debt` (2022) | `us-gaap:OtherLongTermDebtNoncurrent` | standard | oui (2025 : 49,6 M$) |
+| MPWR `share_issuance_proceeds` (2013) | `us-gaap:ProceedsFromStockOptionsExercised` | standard, 2 exercices à 0 | non |
+| RS `debt_current` (2018) | `rs:LongTermDebtCurrentAndShortTermDebt` | **maison** | non |
+
+**Ce que la lecture établit.** Le tag maison, la cause de D14, est **rare** :
+hors du témoin, un seul (RS `debt_current`), et il a encore changé depuis. Le
+gros des arrêts prolongés (huit sur dix) passe par un **autre tag standard**,
+que les companyfacts servent déjà : ce n'est pas une lecture d'instance qu'il
+faut, c'est **une chaîne plus longue**. Mais aucun de ces tags n'est le même
+poste au mot près : `…IncludingRightofuseAssets` ajoute les droits
+d'utilisation, `ReceivablesNetCurrent` toutes les créances et pas les seules
+créances clients, `…OtherThan…HeldForSale` est un sous-total,
+`…OnBankLoansAndOverdrafts` une partie des intérêts. Chez ces émetteurs, à
+l'exercice de bascule, ils valent exactement le poste servi ; chez un autre,
+ils peuvent diverger. **Ajouter un tag à une chaîne se mesure sur tout le
+bulk** (conflits inter-tags, méthode de `docs/phase0/xbrl-ifrs-concepts.md`),
+pas sur un cas.
+
+Les 22 `no_candidate` n'ont aucun tag de l'instance, standard ou maison, à
+0,5 % de la valeur servie : le poste a quitté le rapport (le goodwill
+d'Apple n'a plus de ligne propre après 2017, aucun fait voisin) ou il a été
+redéfini au point de ne plus se chaîner. La sonde ne tranche pas entre les
+deux, et `null` reste servi dans les deux cas.
+
+**Recoupé au MCP** (`ticker_fundamentals_long("TMDX")`, 2026-11-23 vers 02:15
+UTC) : `long_term_debt` 2018-2022, **5 valeurs sur 5 identiques** à la série
+servie figée, `tag_used` `LongTermDebtNoncurrent` ; 2023-2025 absents, l'arrêt
+est bien servi.
+
+**Ce que ça décide** (règle du §4, `chain_found`) : D14-b-2 porte sur ces dix
+arrêts seuls. Pour les huit `standard_off_chain` tenus dans le dernier
+rapport, c'est un **ajout aux chaînes**, tag par tag, mesuré d'abord sur le
+bulk ; le RS `dividends_paid` (tag maison vivant) et le RS `debt_current`
+(tag maison perdu) ne justifient pas à eux seuls un lecteur d'instances :
+leur limite reste nommée.

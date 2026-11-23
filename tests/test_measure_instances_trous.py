@@ -30,6 +30,15 @@ def test_parse_keeps_annual_undimensioned_numeric_facts_only():
     assert p["standard_prefixes"] == ["us-gaap"]
 
 
+def test_instance_is_the_htm_extract_or_the_xml_named_like_the_xsd():
+    # Le 10-K 2010 de GE : `defnref.xml` arrive avant l'instance dans l'index.
+    ge_2010 = ["d10k.htm", "defnref.xml", "FilingSummary.xml", "ge-20101231.xml",
+               "ge-20101231.xsd", "ge-20101231_cal.xml", "ge-20101231_lab.xml", "R1.xml"]
+    assert m.pick_instance(ge_2010) == "ge-20101231.xml"
+    assert m.pick_instance(["x_htm.xml", "x.xsd", "x.xml"]) == "x_htm.xml"
+    assert m.pick_instance(["defnref.xml", "R1.xml", "FilingSummary.xml"]) is None
+
+
 def test_tags_near_uses_the_freeze_net():
     p = m.parse_instance(XML)
     slot = "duration|iso4217:USD"
@@ -86,6 +95,17 @@ def test_witness_failure_blocks_any_verdict():
     out = m.measure({"stops": [rec]})
     assert out["verdict"] == "witness_failed"
     assert out["witness_ok"] is False
+
+
+def test_frozen_file_replays_to_committed_measure():
+    import json
+
+    frozen = json.loads(m.FROZEN.read_text(encoding="utf-8"))
+    committed = json.loads(m.OUT.read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(m.measure(frozen))) == committed
+    assert committed["verdict"] == "chain_found"
+    assert committed["witness_ok"] is True
+    assert len(committed["stops"]) == 35
 
 
 def test_fetch_without_contact_exits_3_and_writes_nothing(monkeypatch, tmp_path):

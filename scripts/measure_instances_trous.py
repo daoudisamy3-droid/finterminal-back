@@ -108,7 +108,7 @@ def parse_instance(xml: str) -> dict[str, Any]:
         if value not in values:
             values.append(value)
     standard = {p for p, uri in namespaces.items() if any(s in uri for s in STANDARD_NS)}
-    return {"facts": facts, "standard_prefixes": sorted(standard)}
+    return {"facts": facts, "standard_prefixes": sorted(standard), "contexts": len(contexts)}
 
 
 def expected_unit(kind: str, currency: str) -> str:
@@ -165,15 +165,28 @@ class _SecStatus(Exception):
     pass
 
 
+def pick_instance(names: list[str]) -> str | None:
+    """L'instance d'un dépôt : le `_htm.xml` extrait d'un inline XBRL, sinon le
+    `.xml` qui porte le nom de la taxonomie d'extension (`<nom>.xsd`).
+
+    Le premier lancer du 2026-11-23 prenait « le premier `.xml` qui n'est ni
+    `_cal` ni `_def`… » : sur le 10-K 2010 de GE, c'était `defnref.xml`, une
+    page de définitions sans un seul fait, et l'arrêt sortait `no_candidate`
+    sans avoir rien lu. Les `R<n>.xml` sont des rendus, pas des instances.
+    """
+    inst = next((n for n in names if n.endswith("_htm.xml")), None)
+    if inst:
+        return inst
+    stems = {n[:-4] for n in names if n.endswith(".xsd")}
+    return next((n for n in names if n.endswith(".xml") and n[:-4] in stems), None)
+
+
 def _instance(client: Any, cik: str, acc: str) -> tuple[str | None, str | None]:
     base = ARCHIVES.format(cik=int(cik), acc=acc.replace("-", ""))
     idx = _get(client, base + "index.json")
     if idx.status_code != 200:
         raise _SecStatus(f"index {acc} en {idx.status_code}")
-    names = [it["name"] for it in idx.json()["directory"]["item"]]
-    inst = next((n for n in names if n.endswith("_htm.xml")), None) or next(
-        (n for n in names if n.endswith(".xml") and not re.search(
-            r"_(cal|def|lab|pre)\.xml$|FilingSummary", n)), None)
+    inst = pick_instance([it["name"] for it in idx.json()["directory"]["item"]])
     if not inst:
         return None, None
     time.sleep(0.15)
@@ -241,8 +254,9 @@ def fetch(agent: str) -> tuple[int, dict[str, Any] | None]:
                         filing = {**filing, "instance": parsed_cache[acc]["instance"]}
                         rec[role] = filing
                         loaded[role] = parsed_cache[acc]["parsed"]
-                    if loaded["a"] is None:
-                        rec["not_read"] = "no_instance_in_a"
+                    if loaded["a"] is None or not loaded["a"]["contexts"]:
+                        rec["not_read"] = ("no_instance_in_a" if loaded["a"] is None
+                                           else "instance_without_contexts")
                         frozen_stops.append(rec)
                         continue
                     pa, pb = loaded["a"], loaded["b"]

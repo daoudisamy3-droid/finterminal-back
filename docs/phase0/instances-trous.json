@@ -1,0 +1,840 @@
+{
+ "stops": [
+  {
+   "symbol": "AAPL",
+   "concept": "interest_expense",
+   "last_served": 2023,
+   "entity_last": 2026,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "AAPL",
+   "concept": "share_issuance_proceeds",
+   "last_served": 2021,
+   "entity_last": 2026,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "AAPL",
+   "concept": "goodwill",
+   "last_served": 2017,
+   "entity_last": 2026,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "ARDX",
+   "concept": "gross_profit",
+   "last_served": 2019,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "ARDX",
+   "concept": "share_repurchases",
+   "last_served": 2014,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "BHP",
+   "concept": "interest_expense",
+   "last_served": 2018,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:InterestExpenseOnBankLoansAndOverdrafts",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2017": 0.0,
+      "2018": 0.0
+     },
+     "a_after": {
+      "2019": 1296000000.0
+     },
+     "first_after": [
+      2019,
+      1296000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2024": [
+       1467000000.0
+      ],
+      "2025": [
+       1325000000.0
+      ],
+      "2026": [
+       1400000000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "BHP",
+   "concept": "share_repurchases",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "CRWD",
+   "concept": "share_repurchases",
+   "last_served": 2021,
+   "entity_last": 2026,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "EOG",
+   "concept": "shares_outstanding_end",
+   "last_served": 2012,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "us-gaap:CommonStockSharesIssued",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2012": 0.001202
+     },
+     "a_after": {
+      "2013": 273189220.0
+     },
+     "first_after": [
+      2013,
+      273189220.0
+     ],
+     "in_b": false,
+     "b_values": {}
+    }
+   ],
+   "class": "chained_lost"
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "assets_current",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2023": 0.0
+     },
+     "a_after": {
+      "2024": 45967000000.0
+     },
+     "first_after": [
+      2024,
+      45967000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2023": [
+       60990000000.0
+      ],
+      "2024": [
+       45967000000.0
+      ],
+      "2025": [
+       38034000000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "liabilities_current",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2023": 0.0
+     },
+     "a_after": {
+      "2024": 35023000000.0
+     },
+     "first_after": [
+      2024,
+      35023000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2023": [
+       35719000000.0
+      ],
+      "2024": [
+       35023000000.0
+      ],
+      "2025": [
+       30601000000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "ppe_net",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:NoncurrentLiabilities",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2023": 0.001156
+     },
+     "a_after": {
+      "2024": 52715000000.0
+     },
+     "first_after": [
+      2024,
+      52715000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2023": [
+       58890000000.0
+      ],
+      "2024": [
+       52715000000.0
+      ],
+      "2025": [
+       60450000000.0
+      ]
+     }
+    },
+    {
+     "tag": "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2023": 0.0
+     },
+     "a_after": {
+      "2024": 55560000000.0
+     },
+     "first_after": [
+      2024,
+      55560000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2023": [
+       58822000000.0
+      ],
+      "2024": [
+       55560000000.0
+      ],
+      "2025": [
+       61241000000.0
+      ]
+     }
+    }
+   ],
+   "class": "ambiguous"
+  },
+  {
+   "symbol": "GE",
+   "concept": "operating_income",
+   "last_served": 2012,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "GE",
+   "concept": "interest_expense",
+   "last_served": 2012,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "GE",
+   "concept": "long_term_debt_current",
+   "last_served": 2011,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "GE",
+   "concept": "share_issuance_proceeds",
+   "last_served": 2009,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "GE",
+   "concept": "accounts_receivable",
+   "last_served": 2020,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ge:PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization",
+     "origin": "custom",
+     "common_gaps": {
+      "2020": 0.000479
+     },
+     "a_after": {
+      "2021": 15609000000.0
+     },
+     "first_after": [
+      2021,
+      15609000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2024": [
+       7277000000.0
+      ],
+      "2025": [
+       7987000000.0
+      ]
+     }
+    },
+    {
+     "tag": "us-gaap:ReceivablesNetCurrent",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2020": 0.0
+     },
+     "a_after": {
+      "2021": 15620000000.0
+     },
+     "first_after": [
+      2021,
+      15620000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2024": [
+       9327000000.0
+      ],
+      "2025": [
+       11773000000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "GE",
+   "concept": "ppe_net",
+   "last_served": 2020,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "JNJ",
+   "concept": "operating_income",
+   "last_served": 2014,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "KEX",
+   "concept": "long_term_debt_current",
+   "last_served": 2016,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "MPWR",
+   "concept": "share_issuance_proceeds",
+   "last_served": 2013,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "us-gaap:ProceedsFromStockOptionsExercised",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2012": 0.0,
+      "2013": 0.0
+     },
+     "a_after": {
+      "2014": 11941000.0
+     },
+     "first_after": [
+      2014,
+      11941000.0
+     ],
+     "in_b": false,
+     "b_values": {}
+    }
+   ],
+   "class": "chained_lost"
+  },
+  {
+   "symbol": "MPWR",
+   "concept": "income_taxes_payable",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "NVO",
+   "concept": "ppe_net",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2023": 0.0
+     },
+     "a_after": {
+      "2024": 162488000000.0
+     },
+     "first_after": [
+      2024,
+      162488000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2024": [
+       161680000000.0
+      ],
+      "2025": [
+       208378000000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "RIO",
+   "concept": "debt_current",
+   "last_served": 2021,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:NotionalAmount",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2021": 0.002896
+     },
+     "a_after": {
+      "2022": 1216000000.0
+     },
+     "first_after": [
+      2022,
+      1216000000.0
+     ],
+     "in_b": false,
+     "b_values": {}
+    }
+   ],
+   "class": "chained_lost"
+  },
+  {
+   "symbol": "RIO",
+   "concept": "share_repurchases",
+   "last_served": 2022,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "RS",
+   "concept": "debt_current",
+   "last_served": 2018,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "rs:LongTermDebtCurrentAndShortTermDebt",
+     "origin": "custom",
+     "common_gaps": {
+      "2018": 0.0
+     },
+     "a_after": {
+      "2019": 64900000.0
+     },
+     "first_after": [
+      2019,
+      64900000.0
+     ],
+     "in_b": false,
+     "b_values": {}
+    }
+   ],
+   "class": "chained_lost"
+  },
+  {
+   "symbol": "RS",
+   "concept": "dividends_paid",
+   "last_served": 2014,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "rs:PaymentsOfOrdinaryDividendsCommonStockAndDividendEquivalents",
+     "origin": "custom",
+     "common_gaps": {
+      "2013": 0.0,
+      "2014": 0.0
+     },
+     "a_after": {
+      "2015": 120100000.0
+     },
+     "first_after": [
+      2015,
+      120100000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2023": [
+       238100000.0
+      ],
+      "2024": [
+       249700000.0
+      ],
+      "2025": [
+       254700000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "RS",
+   "concept": "income_taxes_payable",
+   "last_served": 2021,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "SAP",
+   "concept": "ppe_net",
+   "last_served": 2022,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2022": 0.0
+     },
+     "a_after": {
+      "2023": 4276000000.0
+     },
+     "first_after": [
+      2023,
+      4276000000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2024": [
+       4493000000.0
+      ],
+      "2025": [
+       4497000000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "TM",
+   "concept": "capex",
+   "last_served": 2020,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "TM",
+   "concept": "share_based_compensation",
+   "last_served": 2020,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "TM",
+   "concept": "long_term_debt_current",
+   "last_served": 2020,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "TMDX",
+   "concept": "long_term_debt",
+   "last_served": 2022,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [
+    {
+     "tag": "us-gaap:OtherLongTermDebtNoncurrent",
+     "origin": "standard_off_chain",
+     "common_gaps": {
+      "2022": 0.0
+     },
+     "a_after": {
+      "2023": 59064000.0
+     },
+     "first_after": [
+      2023,
+      59064000.0
+     ],
+     "in_b": true,
+     "b_values": {
+      "2024": [
+       59372000.0
+      ],
+      "2025": [
+       49587000.0
+      ]
+     }
+    }
+   ],
+   "class": "chained_through"
+  },
+  {
+   "symbol": "VOXR",
+   "concept": "shares_outstanding_end",
+   "last_served": 2023,
+   "entity_last": 2025,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  },
+  {
+   "symbol": "WMT",
+   "concept": "shares_outstanding_end",
+   "last_served": 2012,
+   "entity_last": 2026,
+   "last_served_moved": false,
+   "inconsistent": [],
+   "chained": [],
+   "class": "no_candidate"
+  }
+ ],
+ "by_class": {
+  "no_candidate": 22,
+  "chained_through": 8,
+  "chained_lost": 4,
+  "ambiguous": 1
+ },
+ "witness_ok": true,
+ "chained_outside_witness": [
+  {
+   "symbol": "BHP",
+   "concept": "interest_expense",
+   "class": "chained_through",
+   "tags": [
+    [
+     "ifrs-full:InterestExpenseOnBankLoansAndOverdrafts",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "EOG",
+   "concept": "shares_outstanding_end",
+   "class": "chained_lost",
+   "tags": [
+    [
+     "us-gaap:CommonStockSharesIssued",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "assets_current",
+   "class": "chained_through",
+   "tags": [
+    [
+     "ifrs-full:CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "EQNR",
+   "concept": "liabilities_current",
+   "class": "chained_through",
+   "tags": [
+    [
+     "ifrs-full:CurrentLiabilitiesOtherThanLiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "GE",
+   "concept": "accounts_receivable",
+   "class": "chained_through",
+   "tags": [
+    [
+     "ge:PropertyPlantAndEquipmentAndOperatingLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization",
+     "custom"
+    ],
+    [
+     "us-gaap:ReceivablesNetCurrent",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "MPWR",
+   "concept": "share_issuance_proceeds",
+   "class": "chained_lost",
+   "tags": [
+    [
+     "us-gaap:ProceedsFromStockOptionsExercised",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "NVO",
+   "concept": "ppe_net",
+   "class": "chained_through",
+   "tags": [
+    [
+     "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "RIO",
+   "concept": "debt_current",
+   "class": "chained_lost",
+   "tags": [
+    [
+     "ifrs-full:NotionalAmount",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "RS",
+   "concept": "debt_current",
+   "class": "chained_lost",
+   "tags": [
+    [
+     "rs:LongTermDebtCurrentAndShortTermDebt",
+     "custom"
+    ]
+   ]
+  },
+  {
+   "symbol": "SAP",
+   "concept": "ppe_net",
+   "class": "chained_through",
+   "tags": [
+    [
+     "ifrs-full:PropertyPlantAndEquipmentIncludingRightofuseAssets",
+     "standard_off_chain"
+    ]
+   ]
+  },
+  {
+   "symbol": "TMDX",
+   "concept": "long_term_debt",
+   "class": "chained_through",
+   "tags": [
+    [
+     "us-gaap:OtherLongTermDebtNoncurrent",
+     "standard_off_chain"
+    ]
+   ]
+  }
+ ],
+ "verdict": "chain_found"
+}

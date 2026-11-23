@@ -5,7 +5,7 @@
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:41 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
 - **Étape** : dernière livrée = R40-0 (back) ; aucune `F…` `PRÊT`, R34-2 attend le 2026-11-29 → back : **R40-1**, découpée en R40-1a (le jeu) / R40-1b (route et outil).
 - **Mesuré d'abord sur un an** (24 fichiers, tout le marché, `scripts.measure_fails_deliver_annee`) : compte ET quantité de la queue tiennent 24/24 ; **4 couples (symbole, date) à deux lignes** (TTE, AZN, PSQH, HCWC) → le CUSIP entre dans la clé ; XOM change de CUSIP au 2026-07-06.
-- **Fait** : `#PRNUM` — tables `fails_to_deliver` et `fails_to_deliver_files`, job `fails_to_deliver` (mercredi 05:00 UTC, jeu remplacé entier, rien de neuf = la page seule), seuil `/health` 10 j, 16 tests. Panel à blanc : 1 312 lignes.
+- **Fait** : `#522` — tables `fails_to_deliver` et `fails_to_deliver_files`, job `fails_to_deliver` (mercredi 05:00 UTC, jeu remplacé entier, rien de neuf = la page seule), seuil `/health` 10 j, 16 tests. Panel à blanc : 1 312 lignes.
 - **À faire par Daoudi** : créer `cron-fails-to-deliver` (§6 c octies) ; sinon le surveillant le signalera dès le 2026-11-25.
 - **Suite** : back R40-1b ; R35 selon `#519`.
 

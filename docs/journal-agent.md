@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 10:45 UTC — pilote local (Opus) : R12-1, l'auditeur servi dans /quality
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 10:26 par le réveil qui a ouvert `front#148`, R36-2), posé à 10:28 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`.
+- **Étape** : R36-2 (front) déjà en PR → première ligne back `PRÊT` : **R12-1**.
+- **Fait** : `#500` — bloc `auditor` à côté de `data` dans `/quality`, `app/services/auditor.py` ; faits `dei` lus tels que déposés (C2), `auditors` toujours une liste (C4, RIO à deux KPMG), CIK de la ligne de l'index résolu (C3), plafond 10 s et cache 30 jours par accession (C5).
+- **Mesuré** : rejeu du gel de R12-0, 11/11 émetteurs, attestation `false` déposée chez DMRC seul, bloc ≤ 553 octets ; 43 tests neufs.
+- **Trouvé** : la suite complète meurt en local après ~50 tests (mémoire du poste, déjà connu) ; deux tests de `test_governance.py` sont rouges sur `main` en local (probablement `EDGAR_IDENTITY` posée sur le poste), hors de ce lot : la CI tranche.
+- **Suite** : relire `ticker_quality("RIO", years=1)` au MCP après déploiement, puis R12-2 (l'affichage) ; R36-2 attend la fusion de `front#148`.
+
 ## 2026-11-23 10:15 UTC — pilote local (Opus) : D25-1, le pont entre tags refusé sur mesure
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 09:24 UTC (arbre du verrou écrit dans `mesures/`, seul dossier où le pilote écrit sans approbation). Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

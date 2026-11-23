@@ -143,3 +143,25 @@ ARDX (`0001437402`).
   `S-3ASR` du 2025-11-03 ; et si aucune forme racine rendue n'est hors des
   cinq. Le bloc fait alors **deux** appels (un par phrase). Tombe sinon : un
   appel par phrase et par groupe, et la ligne le dit.
+
+### Résultat (lu le 2026-11-23 vers 11:30 UTC, depuis le pilote)
+
+`.venv/Scripts/python -m scripts.measure_dilution_atm --fetch-b4` → code 0,
+`B4 True` (gel `dilution-atm-b4-brut.json`). Le premier lancement est sorti en
+**3** sur un **HTTP 500** de la SEC, rien d'écrit ; la même requête a rendu
+200 une minute après. Le bloc servi traite donc un 500 comme une source
+indisponible (`null` + raison), jamais comme « aucune mention ».
+
+| titre | `424B5` | enregistrements | toutes requêtes complètes |
+|---|---|---|---|
+| MSTR | 31 (= Q1 ∪ Q2 du §7) | 1 (`S-3ASR` 2024-08-01) | oui, une page |
+| RIOT | 2 (2024-02-26, 2025-12-31) | 1 (`S-3ASR` 2024-08-09) | oui |
+| ARDX | 0 | 1 (`S-3ASR` 2025-11-03) | oui |
+
+Aucune forme racine hors des cinq. Une même `S-3ASR` revient deux fois par
+requête (prospectus et pièce) : le bloc dédoublonne par `adsh`.
+
+**Le bloc servi, relu sur la vraie SEC avant la PR** (`read_atm_program`,
+même jour) : MSTR 31 + 1, RIOT 2 + 1, ARDX 0 + 1 ; **CRWD 0 + 1** (`S-3ASR` du
+2026-09-11) ; EOG, NVO, RIO, TMDX, XOM, BRK-B, VOXR 0 + 0. Bloc de 453 à
+7 238 octets compacts, 0,1 à 2,9 s à froid.

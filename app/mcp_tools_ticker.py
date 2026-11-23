@@ -691,6 +691,17 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         jamais complété. Hors couverture ou rapport illisible : `null` +
         `auditor_unavailable_reason`.
 
+        `atm_program`, À CÔTÉ de `data` : les mentions d'un programme de vente
+        d'actions au fil du marché (« at-the-market ») sur trois ans, au plein
+        texte de la SEC, sur DEUX lignes à ne jamais additionner :
+        `prospectus_supplements` (les `424B5` qui la portent — ventes
+        déposées ; MSTR : 31) et `registrations` (les `S-3`/`F-3` de
+        l'émetteur qui la portent — programme annoncé ; RIOT, ARDX). UNE
+        MENTION, PAS UNE ÉMISSION NI UN NOMBRE D'ACTIONS (`meaning`). `count`
+        est `null` + `count_unavailable_reason` si la recherche n'est pas
+        complète ; les dépôts lus restent listés, chacun avec son `url`. SEC
+        muette ou hors couverture : `null` + `atm_program_unavailable_reason`.
+
         Un émetteur qui ne dépose dans AUCUNE taxonomie XBRL reconnue (fonds,
         SPAC) sort en 404 sur le chemin SEC, avec sa propre raison.
         """

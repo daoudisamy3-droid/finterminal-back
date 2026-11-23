@@ -158,5 +158,35 @@
   "B1": true,
   "B2": true,
   "B3": true
+ },
+ "b4": {
+  "all_complete": true,
+  "per_symbol": {
+   "MSTR": {
+    "documents": 32,
+    "by_root": {
+     "424B5": 31,
+     "S-3ASR": 1
+    }
+   },
+   "RIOT": {
+    "documents": 3,
+    "by_root": {
+     "424B5": 2,
+     "S-3ASR": 1
+    }
+   },
+   "ARDX": {
+    "documents": 1,
+    "by_root": {
+     "S-3ASR": 1
+    }
+   }
+  },
+  "mstr_424b5": 31,
+  "mstr_424b5_equals_q1_q2": true,
+  "expected_missing": [],
+  "roots_outside_five": [],
+  "B4": true
  }
 }

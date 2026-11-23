@@ -125,4 +125,43 @@ figé. L'archive (environ 1,3 Go) ne se commite pas : `mesures/` est gitignoré.
 
 ## 7. Résultats
 
-*À remplir après la lecture sur le poste.*
+Lu le **2026-11-23 entre 02:46 et 02:58 UTC** depuis le pilote local, sur
+l'archive téléchargée de 02:41 à 02:46 UTC avec le contact du poste (1 428 910 853
+octets, HTTP 200). Figé dans `chaines-bulk-brut.json`, mesure dans
+`chaines-bulk.json`. **20 609 membres, 15 919 émetteurs lus, 4 690 sans
+devise de présentation (`no_currency`), 0 illisible.**
+
+**Témoin tenu** : C5 (`ReceivablesNetCurrent`) sort à **28,3 %** d'exacts,
+loin sous 95 %. La conclusion se tire.
+
+| id | émetteurs avec le tag | recouvrement (émetteurs / couples) | exacts | zone grise | gain (queue) | gain invérifiable | stabilité | verdict |
+|---|---|---|---|---|---|---|---|---|
+| C1 `InterestExpenseOnBankLoansAndOverdrafts` | 117 | 57 / 222 | **3,2 %** | 6 | 364 (23) | 86,0 % | 33 % sur 3 | `reject` |
+| C2 actifs courants hors cessions | 153 | 148 / 552 | **21,6 %** | 83 | 81 (51) | 25,9 % | 11 % sur 44 | `reject` |
+| C3 passifs courants hors cessions | 77 | 74 / 263 | **40,3 %** | 24 | 55 (30) | 27,3 % | 15 % sur 34 | `reject` |
+| C4 `PropertyPlantAndEquipmentIncludingRightofuseAssets` | 122 | 105 / 217 | **74,7 %** | 3 | 201 (156) | 25,9 % | **83 % sur 54** | `reject` |
+| C5 `ReceivablesNetCurrent` (témoin) | 1 328 | 593 / 1 946 | **28,3 %** | 65 | 6 390 (417) | 79,9 % | 71 % sur 109 | `reject` |
+| C6 `OtherLongTermDebtNoncurrent` | 596 | 447 / 1 557 | **18,8 %** | 10 | 653 (153) | 59,7 % | 41 % sur 85 | `reject` |
+
+**Verdict d'ensemble : `none`.** Aucun candidat n'atteint 95 % d'exacts ; le
+plus proche, C4, échoue aussi au pont (83 % de stabilité pour 90 % requis).
+
+**Le sens des écarts dit pourquoi, et ce n'est pas la sonde** (relu sur le
+figé, hors critère) : sur les 55 couples non exacts de C4, le tag candidat
+dépasse le poste servi **42 fois** — il ajoute les biens loués (Unilever,
+2022-2025 : +1,1 à +1,4 Md$ chaque année). C2 est plus petit que le poste
+servi dans **426 cas sur 433**, C6 dans **1 123 sur 1 236** (médiane −94 %) :
+des sous-totaux partiels. Chez les émetteurs qui déposent les deux, ce sont
+**d'autres postes**. L'égalité nulle observée en D14-b-1 tenait à des
+émetteurs sans actif loué ni actif en cession l'année de bascule, pas à
+l'identité des tags.
+
+**Conséquence, fixée au §5** : D14-b se clôt **sans code**. Les dix arrêts
+de D14-b-1 restent `null`, servis à juste titre : le poste au mot près n'est
+plus déposé, et le servir par un voisin mêlerait deux grandeurs sur la même
+ligne. La décision de la v4 sur `ReceivablesNetCurrent` est confirmée sur
+1 946 couples.
+
+Ce que la mesure ne fait pas : elle ne juge pas un tag **maison** (les deux
+de RS, que le bulk ne porte pas), ni une règle conditionnelle autre que le
+pont du §5.

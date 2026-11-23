@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 07:10 UTC",
-      "reveil_precedent": "2026-11-23 07:10 UTC (pilote local, Sonnet) — F3-f codé, front#146 ouverte (titres récents dans le rail)",
-      "reveil_prochain": "après la fusion de front#146 : F3-f LIVRÉ dans une PR back ; puis R2-1 côté back",
+      "mis_a_jour": "2026-11-23 07:35 UTC",
+      "reveil_precedent": "2026-11-23 07:35 UTC (pilote local, Sonnet) — F3-f noté livré (front#146, titres récents dans le rail)",
+      "reveil_prochain": "R2-1 côté back (le témoin trimestriel 10-Q servi à côté de Yahoo)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 220 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 221 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 270 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 1 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -103,7 +103,7 @@
     { "ref": "F3-c", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : cadre de panneau commun et vue agrandie", "etat": "LIVRÉ", "pr": "front#143", "note": "Fusionnée le 2026-11-23 à 01:25 UTC : Panel hors de src/components/ui/, vue agrandie en Radix Dialog sur voile flouté, un seul montage des enfants, Échap rend le focus, touche f hors champ. Appliqué au cours de la Synthèse et aux trois blocs de Portefeuille › Risque. Prix : la période du cours remonte dans OverviewTab. Build 0, 80 check:* à 0, smoke 95/95." },
     { "ref": "F3-d", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bascule « Tout / un seul »", "etat": "LIVRÉ", "pr": "front#144", "note": "Fusionnée le 2026-11-23 à 03:56 UTC : BlockGroup hors de src/components/ui/, solo dans uiStore hors partialize, bloc disparu → « Tout ». Appliqué à Portefeuille › Risque ; un bloc non affiché n'est pas monté. Build 0, 80 check:* à 0, smoke 95/95." },
     { "ref": "F3-e", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bandeau défilant", "etat": "LIVRÉ", "pr": "front#145", "note": "Fusionnée le 2026-11-23 à 05:25 UTC : indices, changes, matières sur les trois routes déjà lues par Marchés (32 éléments tous libellés) ; une panne n'emporte pas les autres ; non monté sous 900 px. Build 0, 80 check:* à 0, smoke 95/95." },
-    { "ref": "F3-f", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : titres récents dans le rail", "etat": "PRÊT", "pr": "—", "note": "Tâche 6 réduite : repli et largeur existent depuis F1-d2 ; reste la section Récents (8 au plus, sans doublon)." },
+    { "ref": "F3-f", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : titres récents dans le rail", "etat": "LIVRÉ", "pr": "front#146", "note": "Fusionnée le 2026-11-23 à 06:24 UTC : section Récents du rail (8 au plus, sans doublon, persistée, aucune route lue). Build 0, 80 check:* à 0, smoke 95/95." },
     { "ref": "F4", "type": "lot", "titre": "Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle)", "etat": "BLOQUÉ", "pr": "—", "note": "après le bloc équipe ; session locale (le labo n'existe que sur le poste). Après F3. La mention TradingView reste visible (licence)." },
     { "ref": "F5", "type": "lot", "titre": "Front — plancher d'accessibilité (revue apple-design du 2026-11-15)", "etat": "BLOQUÉ", "pr": "—", "note": "attend Daoudi. Codé au labo sur lab/apple-design (913fb04) : contrastes à 4,5:1, texte informatif sorti du gris « désactivé », focus clavier, mouvement réduit. Daoudi a refusé la fusion dans lab/refonte le 2026-11-15 sans en donner le motif : validation visuelle attendue." },
     { "ref": "F6a", "type": "lot", "titre": "Front — page Fonds : le livre fictif et son tableau de bord", "etat": "LIVRÉ", "pr": "front#75", "note": "Découpé le 2026-11-16 en F6a, F6b, F6c. /fund/book et /fund/scorecard sur /fonds, bandeau « aucun ordre », quatre états, mesures à seuil dites avec leur compte." },

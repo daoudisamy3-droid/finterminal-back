@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 07:35 UTC — pilote local (Sonnet) : F3-f passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:28 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : `front#146` (titres récents dans le rail) fusionnée à 06:24 UTC : rien à coder, seulement la file à tenir.
+- **Fait** : F3-f `LIVRÉ` `front#146` dans `docs/chantiers.md` et `docs/etat-chantiers.json`.
+- **Suite** : R2-1 côté back (le témoin trimestriel 10-Q), puis la prochaine ligne front `PRÊT` (F23).
+
 ## 2026-11-23 07:10 UTC — pilote local (Sonnet) : F3-f, les titres récents dans le rail
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:58 UTC. `#490` (F3-e noté livré) était `dirty` depuis la fusion de `#491` : `main` fusionné dans sa branche, conflits des deux fichiers d'état levés (compteurs rejoués par le formateur), poussé. Aucun ticket `arbitrage`, aucune PR front ouverte.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 11:20 UTC — pilote local (Sonnet) : R36-2 noté livré (front#148)
+
+- **Entrée** : pas de `PAUSE` ; branche `verrou-agent` existante (vide), verrou posé à 11:03 UTC avec elle pour parent. Aucune PR back ouverte, aucun ticket `arbitrage`.
+- **Étape** : `front#148` (R36-2) fusionnée à 10:58 UTC par le pilote, mais sa ligne était restée `PRÊT` : la règle front veut la tenue de file dans une PR back **après** la fusion. Aucune ligne `F…` `PRÊT` ; R12-1 (`#500`) déjà livré.
+- **Fait** : R36-2 `LIVRÉ` `front#148`, compteurs 228/273 (`format_etat_chantiers`, `--check` vert) ; rien dans `app/`.
+- **Suite** : R12-2 (front, onglet Qualité) après relecture du payload servi ; sinon R38-2 / R39-2.
+
 ## 2026-11-23 10:45 UTC — pilote local (Opus) : R12-1, l'auditeur servi dans /quality
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 10:26 par le réveil qui a ouvert `front#148`, R36-2), posé à 10:28 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`.

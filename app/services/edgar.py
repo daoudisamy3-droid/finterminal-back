@@ -36,6 +36,7 @@ from app.services.edgar_smart_money import (
     extract_market_transactions,
 )
 from app.services import (
+    auditor,
     cik_resolution,
     earnings_documents,
     filing_alerts,
@@ -70,6 +71,13 @@ EARNINGS_DOCUMENT_HARD_TIMEOUT_SECONDS = 18.0
 # délai) et `OSError` (DNS du poste, connexion coupée — mesuré en 13-1, où
 # `getaddrinfo failed` avait été figé en 120 documents illisibles).
 EARNINGS_NETWORK_ERRORS = (httpx.HTTPError, OSError)
+
+# Plafond de la lecture de l'auditeur (R12-1), servi DANS `/quality` : il
+# s'ajoute aux scores, donc plus bas que les 18 s des routes à elles seules.
+# Mesuré en R12-0 : `filing.xbrl()` médiane 0,64 s, maximum 2,5 s sur 32
+# rapports ; 10 s est le seuil de médiane de C5. Au-delà : bloc `null`, rien
+# de caché, les scores restent servis.
+AUDITOR_HARD_TIMEOUT_SECONDS = 10.0
 
 
 class EDGARService:
@@ -1141,6 +1149,57 @@ class EDGARService:
             await self.cache.set(cache_key, read, CACHE_TTL["earnings_document"])
         return earnings_documents.document_payload(report, document, part=part, **read)
 
+    # Version de FORME de la lecture de l'auditeur cachée. v1 = R12-1.
+    _AUDITOR_FACTS_CACHE_VERSION = "v1"
+
+    async def get_auditor_facts(
+        self, symbol: str, report: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Les faits `dei` de l'auditeur d'UN rapport annuel, tels que déposés (R12-1).
+
+        `report` vient de `auditor.select_annual_report`, sur l'index RÉSOLU :
+        aucune recherche d'accession ici, et le CIK est celui de la ligne.
+        Rend `{"facts": [...]}`, ou `{"unavailable_reason": ...}` quand le
+        rapport n'a pas de XBRL ou ne se lit pas.
+
+        Cache 30 jours par accession : un dépôt publié ne change plus. Seule la
+        lecture faite (`facts`) et l'absence de XBRL se cachent ; une
+        exception d'`edgartools` sur le rapport non, une panne réseau sort en
+        `SourceUnavailableError`.
+        """
+        if not os.environ.get("EDGAR_IDENTITY"):
+            raise SourceUnavailableError("edgar", "EDGAR_IDENTITY absent")
+
+        cache_key = Cache.build_key(
+            "edgar",
+            "auditor_facts",
+            report["accession_number"],
+            self._AUDITOR_FACTS_CACHE_VERSION,
+        )
+        cached = await self.cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        try:
+            read = await asyncio.wait_for(
+                self._run_metered(_fetch_auditor_facts_sync, symbol.upper(), report),
+                timeout=AUDITOR_HARD_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            logger.warning(
+                "edgar auditor %s %s : plafond de %.0f s atteint",
+                symbol,
+                report["accession_number"],
+                AUDITOR_HARD_TIMEOUT_SECONDS,
+            )
+            raise SourceUnavailableError("edgar", "auditor timeout")
+        except EARNINGS_NETWORK_ERRORS as e:
+            raise SourceUnavailableError("edgar", f"auditor failed: {type(e).__name__}")
+
+        if read.get("unavailable_reason") in (None, auditor.REASON_NO_XBRL):
+            await self.cache.set(cache_key, read, CACHE_TTL["auditor_facts"])
+        return read
+
     # Version de FORME du jeu d'alertes caché. v1 = première version.
     #
     # À bumper dès qu'un TYPE entre ou sort de `filing_alerts.ALERT_TYPES`, ou
@@ -1207,6 +1266,49 @@ class EDGARService:
         appel réseau qu'il déclenche — même budget que le client httpx.
         """
         return await asyncio.to_thread(fn, *args, self.limiter)
+
+
+def _fetch_auditor_facts_sync(
+    symbol: str, report: dict[str, Any], limiter: RateLimiter
+) -> dict[str, Any]:
+    """Bloc synchrone : les faits des quatre éléments `dei` de l'auditeur.
+
+    Même lecture que la sonde de R12-0 (`scripts/measure_auditeur.py`) : tous
+    les faits de l'instance, jamais `AuditorInfo`. Une erreur réseau remonte ;
+    une autre exception d'`edgartools` est nommée (`report_unreadable`).
+    """
+    from edgar import Filing  # import local : pas d'edgartools au boot.
+
+    try:
+        limiter.acquire_sync()
+        filing = Filing(
+            cik=int(str(report["cik"])),
+            company=symbol,
+            form=report["form"],
+            filing_date=report["filing_date"],
+            accession_no=report["accession_number"],
+        )
+        limiter.acquire_sync()
+        xbrl = filing.xbrl()
+        if xbrl is None:
+            return {"unavailable_reason": auditor.REASON_NO_XBRL}
+        facts = []
+        for f in xbrl.parser.facts.values():
+            prefix, _, local = str(f.element_id).replace("_", ":", 1).partition(":")
+            if prefix == "dei" and local in auditor.ELEMENTS:
+                facts.append({"element": local, "value": f.value, "context": f.context_ref})
+        return {"facts": facts}
+    except EARNINGS_NETWORK_ERRORS:
+        raise
+    except Exception as e:  # noqa: BLE001 — nommée dans le bloc, jamais avalée
+        logger.warning(
+            "edgar auditor %s %s illisible : %s: %s",
+            symbol,
+            report["accession_number"],
+            type(e).__name__,
+            e,
+        )
+        return {"unavailable_reason": auditor.REASON_UNREADABLE, "error_class": type(e).__name__}
 
 
 def _fetch_earnings_document_sync(

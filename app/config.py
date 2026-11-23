@@ -459,6 +459,10 @@ CACHE_TTL: dict[str, int] = {
     # AUTRE dépôt (`/A`), donc une autre clé. Le TTL ne borne que la place
     # en cache (jusqu'à 200 Ko par document).
     "earnings_document": 2592000,
+    # Faits `dei` de l'auditeur d'un rapport annuel (R12-1), par accession.
+    # 30 jours, même raison : un rapport publié ne change plus, un nouvel
+    # exercice est une autre accession, choisie sur l'index de 24 h.
+    "auditor_facts": 2592000,
     # Composition d'un fonds (`funds_data`). 24 h, et le TTL se cale comme
     # partout sur la fréquence de CHANGEMENT : BlackRock publie le portefeuille
     # d'ISDW mensuellement, et le ratio de frais change au mieux une fois l'an.

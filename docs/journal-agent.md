@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 20:20 UTC — pilote local (Opus) : R38-2 noté livré (front#153)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 20:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R34-0 (back) → front : R38-2. `front#153` déjà fusionnée à 20:07 UTC, sa ligne restait `PRÊT`.
+- **Fait** : R38-2 `LIVRÉ` `front#153` (le lot R38 se clôt), état reformaté par `format_etat_chantiers` ; rien dans `app/`.
+- **Suite** : back (alternance) : R34-1 (jeu reconstruit, route et outil des états tels que présentés) ; front restant : R39-2.
+
 ## 2026-11-23 18:45 UTC — pilote local (Opus) : R34-0, les états tels que présentés mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 17:21 UTC. PR ouverte : `#513` (R19-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.

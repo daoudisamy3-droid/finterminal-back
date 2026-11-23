@@ -1205,6 +1205,39 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         )
 
     @server.tool()
+    async def ticker_fails_to_deliver(symbol: str) -> dict[str, Any]:
+        """Défauts de livraison publiés par la SEC, un an, une entrée par date de règlement.
+
+        QUATRIÈME VOCABULAIRE smart money : ni une position courte (FINRA),
+        ni un volume, mais le SOLDE d'actions non livrées à une date (CNS).
+        La page de la SEC, servie dans `notes` : « not a daily amount of
+        fails » (nouveaux et anciens défauts mêlés, l'âge ne se lit pas) et
+        « not evidence of abusive short selling or "naked" short selling ».
+        Aucun signal n'est tiré, aucun verdict rendu.
+
+        TROIS ÉTATS par date de `days` : `quantity` publiée ; `0` CITÉ quand
+        la date est couverte par un fichier lu pour ce titre et qu'il n'y a
+        pas de ligne (« no record will be present in the file for that
+        date ») ; `null` quand deux CUSIP portent une ligne le même jour,
+        JAMAIS sommés, servis côte à côte dans `records`. `price` : clôture
+        de la veille, `null` quand le fichier porte « . ». `cusips` nomme
+        chaque CUSIP rencontré : un symbole peut en changer (XOM au
+        2026-07-06).
+
+        LU DANS UN JEU RECONSTRUIT CHAQUE MERCREDI, jamais à la SEC : 24
+        fichiers bimensuels, publiés avec 9 à 40 jours de retard sans date
+        garantie. Périmètre : watchlist et positions ouvertes.
+        `checked_on` / `checked_age_days` : dernière vérification ; `stale:
+        true` au-delà de `stale_after_days`. Titre US non suivi → `data:
+        null`, `unavailable_reason: "not_in_dataset"` ; base injoignable →
+        `store_unreachable` ; symbole hors de la forme US sans séparateur
+        (`AIXA.DE`, `BRK-B`) → 404 `out_of_coverage`, jamais des zéros.
+        33 Ko au pire (une ligne chaque jour couvert d'un an), 28 Ko au
+        rythme d'AAPL (179 lignes par an, R40-1a).
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/fails-to-deliver")
+
+    @server.tool()
     async def ticker_off_exchange_volume(
         symbol: str, weeks: int = 18, detail: bool = False
     ) -> dict[str, Any]:

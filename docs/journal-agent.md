@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 23:35 UTC — routine cloud (minuit) : R40-1b, la route et l'outil des défauts de livraison
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 23:01 par le pilote), posé à 23:02 UTC. Aucune PR ouverte ; `#519` sans réponse ; page au repos.
+- **Étape** : aucune `F…` `PRÊT` (R34-2 attend le 2026-11-29) → back : **R40-1b**, Phase 0 déjà rendue (R40-0, R40-1a).
+- **Fait** : `#523` — `/fails-to-deliver` et `ticker_fails_to_deliver` (121 outils, 14 compteurs dans 11 fichiers). Chaque date couverte servie : nombre publié, `0` cité, `null` si deux CUSIP (jamais sommés). 10 tests sur un jeu écrit par le vrai job depuis le gel.
+- **Trouvé** : `BRK-B` aurait servi un an de zéros faux (FINRA écrit `BRKB`, le job filtre sur la chaîne exacte, orthographe SEC jamais mesurée) → 404 `out_of_coverage`, comme AIXA.DE (pourtant dans le périmètre du job).
+- **Mesuré** : 32,6 Ko au pire (une ligne chaque jour couvert), 27,6 Ko au rythme d'AAPL.
+- **À faire par Daoudi** : toujours `cron-fails-to-deliver` (R40-1a) ; sans lui, ni vérification MCP ni R40-2.
+- **Suite** : back R42 ; R40-2 après le premier passage du job ; R35 selon `#519`.
+
 ## 2026-11-23 23:15 UTC — pilote local (Opus) : R40-1a, le jeu des défauts de livraison
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:41 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.

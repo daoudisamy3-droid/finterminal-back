@@ -27,6 +27,7 @@ from app.models.responses import ErrorResponse
 from app.routes.discovery import router as discovery_router
 from app.routes.estimate_revisions import router as estimate_revisions_router
 from app.routes.exclusions import router as exclusions_router
+from app.routes.fails_to_deliver import router as fails_to_deliver_router
 from app.routes.fund import router as fund_router
 from app.routes.goal import router as goal_router
 from app.routes.halal import router as halal_router
@@ -425,6 +426,9 @@ app.include_router(estimate_revisions_router)
 # Même préfixe, chemin distinct (`/{symbol}/presented-statements`) : lecture
 # seule du jeu reconstruit chaque dimanche (R34-1b), jamais la SEC à la requête.
 app.include_router(presented_statements_router)
+# Même préfixe, chemin distinct (`/{symbol}/fails-to-deliver`) : lecture seule
+# du jeu reconstruit chaque mercredi (R40-1b), jamais la SEC à la requête.
+app.include_router(fails_to_deliver_router)
 # Monté AVANT `portfolio_router`, dont il partage le préfixe. Aucune route
 # portefeuille ne capte aujourd'hui `/watchlist` — elles sont toutes
 # littérales — mais l'ordre rend l'invariant vrai par construction plutôt

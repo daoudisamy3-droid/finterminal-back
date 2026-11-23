@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 21:00 UTC",
-      "reveil_precedent": "2026-11-23 21:00 UTC (pilote local, Opus) — R34-1a, les comptes tels que publiés assemblés chaque semaine (#516)",
-      "reveil_prochain": "Front (alternance) : R39-2 ; puis back R34-1b (la route et l'outil)",
+      "mis_a_jour": "2026-11-23 21:20 UTC",
+      "reveil_precedent": "2026-11-23 21:20 UTC (pilote local, Opus) — R34-1b, la route et l'outil des comptes tels que publiés",
+      "reveil_prochain": "Front (alternance) : R39-2 ; R34-2 après le premier passage du job (2026-11-29)",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 240 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 241 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 279 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
@@ -217,8 +217,8 @@
     { "ref": "R33-2", "type": "lot", "titre": "Métadonnées de cotation — place, fuseau et première séance dans Prix & Graphique", "etat": "LIVRÉ", "pr": "front#98", "note": "Fusionnée le 2026-11-17 à 09:52 UTC, le lot R33 se clôt. Bloc Cotation sous le graphique : place, fuseau et première séance lus dans listing de /profile, sans requête de plus ; check:listing 65 vérifications." },
     { "ref": "R34-0", "type": "lot", "titre": "États tels que présentés — Phase 0", "etat": "LIVRÉ", "pr": "#514", "note": "Option B de #412. 13 titres × 5 dépôts annuels lus à la SEC : 12 sur 13 couverts, 5 exercices sur 11. Sur 11 titres, l'assemblage d'edgartools garde la valeur du dépôt le plus ancien au lieu du retraitement (EOG, chiffre d'affaires 2021 : 18 642 contre 19 669 M$) : la route assemblera elle-même. 135 s au pire (RIO, 20-F) : jeu reconstruit. 41 Ko au pire." },
     { "ref": "R34-1a", "type": "lot", "titre": "États tels que présentés — l'assemblage et le jeu reconstruit", "etat": "LIVRÉ", "pr": "#516", "note": "Assemblage maison rejoué sur le gel de R34-0 : valeur du dépôt le plus récent (EOG CA 2021 19 669 M$), retraitement marqué, ligne recodée nommée sur 10 titres sur 13, signe présenté servi ; 59 629 octets au pire. Job hebdomadaire dimanche 04:00 UTC, seuil 10 j. Service Railway cron-presented-statements à créer par Daoudi." },
-    { "ref": "R34-1b", "type": "lot", "titre": "États tels que présentés — la route et l'outil MCP", "etat": "PRÊT", "pr": "—", "note": "après R34-1a ; lit la table, jamais la SEC." },
-    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "BLOQUÉ", "pr": "—", "note": "après R34-1b ; fixture produite par la vraie route." },
+    { "ref": "R34-1b", "type": "lot", "titre": "États tels que présentés — la route et l'outil MCP", "etat": "LIVRÉ", "pr": "#517", "note": "Payload MCP à vérifier après déploiement et après le premier passage du job (2026-11-29 04:00 UTC) : ticker_presented_statements(\"EOG\") → CA 2021 19 669 M$, 18 642 M$ en restated. GET /presented-statements et ticker_presented_statements (120 outils) : lit la seule table ; hors SEC → 404 out_of_coverage, absent du jeu → not_in_dataset, base injoignable → store_unreachable, périmé → stale: true (10 j)." },
+    { "ref": "R34-2", "type": "lot", "titre": "États tels que présentés — l'affichage dans Fondamentaux", "etat": "PRÊT", "pr": "—", "note": "R34-1b livrée ; fixture produite par la vraie route, après le premier passage du job (2026-11-29 04:00 UTC)." },
     { "ref": "R35-0", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — Phase 0", "etat": "PRÊT", "pr": "#340", "note": "contact SEC posé sur le poste le 2026-11-22 à 19:05 UTC (#339 fermé) ; joint le 2026-11-22 à 20:58 UTC depuis le pilote : data.sec.gov 200, efts.sec.gov 200, www.sec.gov 200. Découpé le 2026-11-17 : R35-0 (mesure), R35-1 (back), R35-2 (front). Protocole poussé avant la sonde (c96695f), docs/phase0/segments-revenus.md, huit critères fixés d'avance (couverture ≥ 9 titres sur 13, additivité, axes propres, faits croisés, profondeur, taille, libellés, IFRS). Sonde livrée, sortie 3 sans contact déclaré à la SEC. Débloquer : arbitrage #339, puis `.venv/Scripts/python -m scripts.measure_segments_revenus --fetch` avec EDGAR_IDENTITY posé." },
     { "ref": "R35-1", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — la route et l'outil MCP", "etat": "BLOQUÉ", "pr": "—", "note": "Après R35-0, et seulement si C1 passe ; forme tranchée par C2 à C8." },
     { "ref": "R35-2", "type": "lot", "titre": "Chiffre d’affaires par segment et par zone — l'affichage dans Fondamentaux", "etat": "BLOQUÉ", "pr": "—", "note": "Après R35-1. Front, pilote local : fixture produite par la vraie route." },

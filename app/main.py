@@ -36,6 +36,7 @@ from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
 from app.routes.oauth_consent import router as oauth_consent_router
 from app.routes.portfolio import router as portfolio_router
+from app.routes.presented_statements import router as presented_statements_router
 from app.routes.screener import router as screener_router
 from app.routes.screener_global import router as screener_global_router
 # `SOURCES_UNAVAILABLE_DETAIL` est PARTAGÉ avec `_route`, pas recopié : deux
@@ -421,6 +422,9 @@ app.include_router(islamic_funds_router)
 # Même préfixe, chemin distinct (`/{symbol}/estimate-revisions`) : lecture
 # seule du snapshot d'estimations, dans son propre module comme `/halal`.
 app.include_router(estimate_revisions_router)
+# Même préfixe, chemin distinct (`/{symbol}/presented-statements`) : lecture
+# seule du jeu reconstruit chaque dimanche (R34-1b), jamais la SEC à la requête.
+app.include_router(presented_statements_router)
 # Monté AVANT `portfolio_router`, dont il partage le préfixe. Aucune route
 # portefeuille ne capte aujourd'hui `/watchlist` — elles sont toutes
 # littérales — mais l'ordre rend l'invariant vrai par construction plutôt

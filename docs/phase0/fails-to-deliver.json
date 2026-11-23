@@ -1,0 +1,280 @@
+{
+ "read_at": "2026-11-23T22:27:25+00:00",
+ "page_files": 416,
+ "files": [
+  {
+   "period": "202608a",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202608a.zip",
+   "status": 200,
+   "zip_bytes": 1352929,
+   "txt_bytes": 3774425,
+   "rows": 59954,
+   "other_lines": 2,
+   "symbols": 13247,
+   "members": [
+    "cnsfails202608a.txt"
+   ],
+   "dates": 10,
+   "first": "20260803",
+   "last": "20260814"
+  },
+  {
+   "period": "202608b",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202608b.zip",
+   "status": 200,
+   "zip_bytes": 1393881,
+   "txt_bytes": 3874330,
+   "rows": 61550,
+   "other_lines": 2,
+   "symbols": 13060,
+   "members": [
+    "cnsfails202608b.txt"
+   ],
+   "dates": 11,
+   "first": "20260817",
+   "last": "20260831"
+  },
+  {
+   "period": "202609a",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202609a.zip",
+   "status": 200,
+   "zip_bytes": 1141638,
+   "txt_bytes": 3168735,
+   "rows": 50332,
+   "other_lines": 2,
+   "symbols": 12633,
+   "members": [
+    "cnsfails202609a.txt"
+   ],
+   "dates": 9,
+   "first": "20260901",
+   "last": "20260914"
+  },
+  {
+   "period": "202609b",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202609b.zip",
+   "status": 200,
+   "zip_bytes": 1512400,
+   "txt_bytes": 4201778,
+   "rows": 66693,
+   "other_lines": 2,
+   "symbols": 13395,
+   "members": [
+    "cnsfails202609b.txt"
+   ],
+   "dates": 12,
+   "first": "20260915",
+   "last": "20260930"
+  },
+  {
+   "period": "202610a",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202610a.zip",
+   "status": 200,
+   "zip_bytes": 1165864,
+   "txt_bytes": 3236670,
+   "rows": 51410,
+   "other_lines": 2,
+   "symbols": 12750,
+   "members": [
+    "cnsfails202610a.txt"
+   ],
+   "dates": 9,
+   "first": "20261001",
+   "last": "20261014"
+  },
+  {
+   "period": "202610b",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202610b.zip",
+   "status": 200,
+   "zip_bytes": 1435614,
+   "txt_bytes": 3975140,
+   "rows": 63157,
+   "other_lines": 2,
+   "symbols": 13090,
+   "members": [
+    "cnsfails202610b.txt"
+   ],
+   "dates": 12,
+   "first": "20261015",
+   "last": "20261030"
+  }
+ ],
+ "per_symbol": {
+  "RIO": {
+   "rows": 13,
+   "cusips": [
+    "767204100"
+   ],
+   "cusip_from_isin": "767204100",
+   "max_quantity": 34775,
+   "days_with_fails": 13
+  },
+  "EOG": {
+   "rows": 14,
+   "cusips": [
+    "26875P101"
+   ],
+   "cusip_from_isin": "26875P101",
+   "max_quantity": 180376,
+   "days_with_fails": 14
+  },
+  "TMDX": {
+   "rows": 18,
+   "cusips": [
+    "89377M109"
+   ],
+   "cusip_from_isin": "89377M109",
+   "max_quantity": 291098,
+   "days_with_fails": 18
+  },
+  "TTAN": {
+   "rows": 34,
+   "cusips": [
+    "81764X103"
+   ],
+   "cusip_from_isin": "81764X103",
+   "max_quantity": 169564,
+   "days_with_fails": 34
+  },
+  "CRWD": {
+   "rows": 33,
+   "cusips": [
+    "22788C105"
+   ],
+   "cusip_from_isin": "22788C105",
+   "max_quantity": 44872,
+   "days_with_fails": 33
+  },
+  "NVO": {
+   "rows": 30,
+   "cusips": [
+    "670100205"
+   ],
+   "cusip_from_isin": "670100205",
+   "max_quantity": 637798,
+   "days_with_fails": 30
+  },
+  "VOXR": {
+   "rows": 24,
+   "cusips": [
+    "92919F103"
+   ],
+   "cusip_from_isin": "92919F103",
+   "max_quantity": 191986,
+   "days_with_fails": 24
+  },
+  "NAVN": {
+   "rows": 15,
+   "cusips": [
+    "639193101"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 18219,
+   "days_with_fails": 15
+  },
+  "RS": {
+   "rows": 13,
+   "cusips": [
+    "759509102"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 3580,
+   "days_with_fails": 13
+  },
+  "MPWR": {
+   "rows": 6,
+   "cusips": [
+    "609839105"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 2314,
+   "days_with_fails": 6
+  },
+  "KEX": {
+   "rows": 4,
+   "cusips": [
+    "497266106"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 13250,
+   "days_with_fails": 4
+  },
+  "ARDX": {
+   "rows": 5,
+   "cusips": [
+    "039697107"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 19315,
+   "days_with_fails": 5
+  },
+  "AAPL": {
+   "rows": 41,
+   "cusips": [
+    "037833100"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 898701,
+   "days_with_fails": 41
+  },
+  "XOM": {
+   "rows": 38,
+   "cusips": [
+    "30233Q108"
+   ],
+   "cusip_from_isin": null,
+   "max_quantity": 363533,
+   "days_with_fails": 38
+  }
+ },
+ "C1_read": "6/6",
+ "C1_pass": true,
+ "C2_with_rows": "14/14",
+ "C2_without_rows": [],
+ "C3_disagreements": [],
+ "C3_pass": true,
+ "C4_dates_per_file": {
+  "202608a": 10,
+  "202608b": 11,
+  "202609a": 9,
+  "202609b": 12,
+  "202610a": 9,
+  "202610b": 12
+ },
+ "C4_weekdays_missing": [
+  "20260907",
+  "20261012"
+ ],
+ "C5_worst": {
+  "symbol": "AAPL",
+  "rows_window": 41,
+  "bytes_window": 2597,
+  "bytes_year_estimate": 10388
+ },
+ "C5_pass": true,
+ "C6_rows_per_file": {
+  "202608a": 59954,
+  "202608b": 61550,
+  "202609a": 50332,
+  "202609b": 66693,
+  "202610a": 51410,
+  "202610b": 63157
+ },
+ "C6_rows_year_estimate": 1412384,
+ "C7_price_dot": "0/288",
+ "C8_by_symbol": 0,
+ "C8_by_name": [
+  [
+   "009606203",
+   "AIIXY",
+   "AIXTRON SE ADR (DEU)"
+  ],
+  [
+   "464288265",
+   "TOK",
+   "ISHARES MSCI KOKUSAI ETF"
+  ]
+ ],
+ "C9_last_settlement": "20261030",
+ "C9_lag_days": 24
+}

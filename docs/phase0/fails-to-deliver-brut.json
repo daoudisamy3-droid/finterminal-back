@@ -1,0 +1,2765 @@
+{
+ "read_at": "2026-11-23T22:27:25+00:00",
+ "page_files": 416,
+ "files": [
+  {
+   "period": "202608a",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202608a.zip",
+   "status": 200,
+   "zip_bytes": 1352929,
+   "members": [
+    "cnsfails202608a.txt"
+   ],
+   "header": [
+    "SETTLEMENT DATE",
+    "CUSIP",
+    "SYMBOL",
+    "QUANTITY (FAILS)",
+    "DESCRIPTION",
+    "PRICE"
+   ],
+   "rows": 59954,
+   "other_lines": 2,
+   "txt_bytes": 3774425,
+   "dates": [
+    "20260803",
+    "20260804",
+    "20260805",
+    "20260806",
+    "20260807",
+    "20260810",
+    "20260811",
+    "20260812",
+    "20260813",
+    "20260814"
+   ],
+   "symbols": 13247,
+   "panel": [
+    [
+     "20260803",
+     "037833100",
+     "AAPL",
+     "628",
+     "APPLE INC;COM NPV",
+     "308.91"
+    ],
+    [
+     "20260803",
+     "26875P101",
+     "EOG",
+     "100",
+     "EOG RESOURCES,INC",
+     "148.69"
+    ],
+    [
+     "20260803",
+     "30233Q108",
+     "XOM",
+     "43181",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "155.44"
+    ],
+    [
+     "20260803",
+     "609839105",
+     "MPWR",
+     "1",
+     "MONOLITHIC POWER SYSTEMS, INC",
+     "1426.03"
+    ],
+    [
+     "20260803",
+     "670100205",
+     "NVO",
+     "500",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "47.08"
+    ],
+    [
+     "20260803",
+     "92919F103",
+     "VOXR",
+     "28",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "4.35"
+    ],
+    [
+     "20260804",
+     "767204100",
+     "RIO",
+     "100",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "95.90"
+    ],
+    [
+     "20260804",
+     "81764X103",
+     "TTAN",
+     "1491",
+     "SERVICETITAN INC CL A",
+     "83.37"
+    ],
+    [
+     "20260805",
+     "30233Q108",
+     "XOM",
+     "8000",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "153.96"
+    ],
+    [
+     "20260805",
+     "81764X103",
+     "TTAN",
+     "169564",
+     "SERVICETITAN INC CL A",
+     "86.24"
+    ],
+    [
+     "20260806",
+     "037833100",
+     "AAPL",
+     "2644",
+     "APPLE INC;COM NPV",
+     "311.00"
+    ],
+    [
+     "20260806",
+     "22788C105",
+     "CRWD",
+     "25",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "209.86"
+    ],
+    [
+     "20260806",
+     "30233Q108",
+     "XOM",
+     "13065",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "151.63"
+    ],
+    [
+     "20260806",
+     "670100205",
+     "NVO",
+     "11101",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "44.53"
+    ],
+    [
+     "20260806",
+     "759509102",
+     "RS",
+     "3580",
+     "RELIANCE INC",
+     "421.08"
+    ],
+    [
+     "20260806",
+     "81764X103",
+     "TTAN",
+     "326",
+     "SERVICETITAN INC CL A",
+     "86.50"
+    ],
+    [
+     "20260807",
+     "037833100",
+     "AAPL",
+     "1870",
+     "APPLE INC;COM NPV",
+     "312.41"
+    ],
+    [
+     "20260807",
+     "22788C105",
+     "CRWD",
+     "25",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "207.39"
+    ],
+    [
+     "20260807",
+     "30233Q108",
+     "XOM",
+     "13000",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "154.84"
+    ],
+    [
+     "20260807",
+     "767204100",
+     "RIO",
+     "120",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "99.65"
+    ],
+    [
+     "20260807",
+     "89377M109",
+     "TMDX",
+     "938",
+     "TRANSMEDICS GROUP INC COM",
+     "80.21"
+    ],
+    [
+     "20260810",
+     "037833100",
+     "AAPL",
+     "3910",
+     "APPLE INC;COM NPV",
+     "313.33"
+    ],
+    [
+     "20260810",
+     "22788C105",
+     "CRWD",
+     "9000",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "214.42"
+    ],
+    [
+     "20260810",
+     "26875P101",
+     "EOG",
+     "100",
+     "EOG RESOURCES,INC",
+     "134.74"
+    ],
+    [
+     "20260810",
+     "670100205",
+     "NVO",
+     "5998",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "47.26"
+    ],
+    [
+     "20260810",
+     "759509102",
+     "RS",
+     "67",
+     "RELIANCE INC",
+     "423.88"
+    ],
+    [
+     "20260810",
+     "81764X103",
+     "TTAN",
+     "625",
+     "SERVICETITAN INC CL A",
+     "85.83"
+    ],
+    [
+     "20260811",
+     "26875P101",
+     "EOG",
+     "34",
+     "EOG RESOURCES,INC",
+     "142.22"
+    ],
+    [
+     "20260811",
+     "89377M109",
+     "TMDX",
+     "2640",
+     "TRANSMEDICS GROUP INC COM",
+     "88.41"
+    ],
+    [
+     "20260812",
+     "22788C105",
+     "CRWD",
+     "1005",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "221.90"
+    ],
+    [
+     "20260812",
+     "30233Q108",
+     "XOM",
+     "424",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "159.80"
+    ],
+    [
+     "20260812",
+     "767204100",
+     "RIO",
+     "34775",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "100.99"
+    ],
+    [
+     "20260812",
+     "81764X103",
+     "TTAN",
+     "159509",
+     "SERVICETITAN INC CL A",
+     "88.39"
+    ],
+    [
+     "20260812",
+     "92919F103",
+     "VOXR",
+     "89",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.19"
+    ],
+    [
+     "20260813",
+     "039697107",
+     "ARDX",
+     "19315",
+     "ARDELYX INC COM STK (DE)",
+     "3.97"
+    ],
+    [
+     "20260813",
+     "22788C105",
+     "CRWD",
+     "111",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "221.78"
+    ],
+    [
+     "20260813",
+     "30233Q108",
+     "XOM",
+     "6887",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "159.75"
+    ],
+    [
+     "20260813",
+     "609839105",
+     "MPWR",
+     "41",
+     "MONOLITHIC POWER SYSTEMS, INC",
+     "1425.01"
+    ],
+    [
+     "20260813",
+     "89377M109",
+     "TMDX",
+     "39375",
+     "TRANSMEDICS GROUP INC COM",
+     "87.02"
+    ],
+    [
+     "20260813",
+     "92919F103",
+     "VOXR",
+     "42",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.16"
+    ],
+    [
+     "20260814",
+     "037833100",
+     "AAPL",
+     "2607",
+     "APPLE INC;COM NPV",
+     "305.26"
+    ],
+    [
+     "20260814",
+     "22788C105",
+     "CRWD",
+     "18",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "225.53"
+    ],
+    [
+     "20260814",
+     "767204100",
+     "RIO",
+     "9438",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "98.20"
+    ],
+    [
+     "20260814",
+     "89377M109",
+     "TMDX",
+     "38",
+     "TRANSMEDICS GROUP INC COM",
+     "89.64"
+    ],
+    [
+     "20260814",
+     "92919F103",
+     "VOXR",
+     "40",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.35"
+    ]
+   ],
+   "out_of_scope_by_symbol": [],
+   "out_of_scope_by_name": [
+    [
+     "20260804",
+     "464288265",
+     "TOK",
+     "9",
+     "ISHARES MSCI KOKUSAI ETF",
+     "153.01"
+    ],
+    [
+     "20260805",
+     "464288265",
+     "TOK",
+     "6",
+     "ISHARES MSCI KOKUSAI ETF",
+     "155.21"
+    ],
+    [
+     "20260806",
+     "009606203",
+     "AIIXY",
+     "603",
+     "AIXTRON SE ADR (DEU)",
+     "90.72"
+    ],
+    [
+     "20260807",
+     "009606203",
+     "AIIXY",
+     "605",
+     "AIXTRON SE ADR (DEU)",
+     "90.72"
+    ],
+    [
+     "20260810",
+     "009606203",
+     "AIIXY",
+     "39",
+     "AIXTRON SE ADR (DEU)",
+     "90.72"
+    ],
+    [
+     "20260811",
+     "009606203",
+     "AIIXY",
+     "166",
+     "AIXTRON SE ADR (DEU)",
+     "93.66"
+    ]
+   ]
+  },
+  {
+   "period": "202608b",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202608b.zip",
+   "status": 200,
+   "zip_bytes": 1393881,
+   "members": [
+    "cnsfails202608b.txt"
+   ],
+   "header": [
+    "SETTLEMENT DATE",
+    "CUSIP",
+    "SYMBOL",
+    "QUANTITY (FAILS)",
+    "DESCRIPTION",
+    "PRICE"
+   ],
+   "rows": 61550,
+   "other_lines": 2,
+   "txt_bytes": 3874330,
+   "dates": [
+    "20260817",
+    "20260818",
+    "20260819",
+    "20260820",
+    "20260821",
+    "20260824",
+    "20260825",
+    "20260826",
+    "20260827",
+    "20260828",
+    "20260831"
+   ],
+   "symbols": 13060,
+   "panel": [
+    [
+     "20260817",
+     "037833100",
+     "AAPL",
+     "7264",
+     "APPLE INC;COM NPV",
+     "305.93"
+    ],
+    [
+     "20260817",
+     "22788C105",
+     "CRWD",
+     "125",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "216.95"
+    ],
+    [
+     "20260817",
+     "30233Q108",
+     "XOM",
+     "6362",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "160.10"
+    ],
+    [
+     "20260817",
+     "639193101",
+     "NAVN",
+     "8529",
+     "NAVAN INC CL A",
+     "29.26"
+    ],
+    [
+     "20260817",
+     "670100205",
+     "NVO",
+     "637798",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "45.89"
+    ],
+    [
+     "20260817",
+     "89377M109",
+     "TMDX",
+     "109",
+     "TRANSMEDICS GROUP INC COM",
+     "88.58"
+    ],
+    [
+     "20260817",
+     "92919F103",
+     "VOXR",
+     "908",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.21"
+    ],
+    [
+     "20260818",
+     "037833100",
+     "AAPL",
+     "5518",
+     "APPLE INC;COM NPV",
+     "305.59"
+    ],
+    [
+     "20260818",
+     "22788C105",
+     "CRWD",
+     "25",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "213.90"
+    ],
+    [
+     "20260818",
+     "30233Q108",
+     "XOM",
+     "3158",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "161.46"
+    ],
+    [
+     "20260818",
+     "670100205",
+     "NVO",
+     "393200",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "44.88"
+    ],
+    [
+     "20260818",
+     "92919F103",
+     "VOXR",
+     "82276",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.32"
+    ],
+    [
+     "20260819",
+     "037833100",
+     "AAPL",
+     "100",
+     "APPLE INC;COM NPV",
+     "310.03"
+    ],
+    [
+     "20260820",
+     "037833100",
+     "AAPL",
+     "12842",
+     "APPLE INC;COM NPV",
+     "316.83"
+    ],
+    [
+     "20260820",
+     "22788C105",
+     "CRWD",
+     "25",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "201.63"
+    ],
+    [
+     "20260820",
+     "30233Q108",
+     "XOM",
+     "77958",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "164.77"
+    ],
+    [
+     "20260820",
+     "639193101",
+     "NAVN",
+     "66",
+     "NAVAN INC CL A",
+     "29.18"
+    ],
+    [
+     "20260821",
+     "30233Q108",
+     "XOM",
+     "5997",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "166.15"
+    ],
+    [
+     "20260821",
+     "670100205",
+     "NVO",
+     "39982",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "46.14"
+    ],
+    [
+     "20260821",
+     "81764X103",
+     "TTAN",
+     "33",
+     "SERVICETITAN INC CL A",
+     "92.57"
+    ],
+    [
+     "20260824",
+     "037833100",
+     "AAPL",
+     "1872",
+     "APPLE INC;COM NPV",
+     "309.35"
+    ],
+    [
+     "20260824",
+     "22788C105",
+     "CRWD",
+     "800",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "191.95"
+    ],
+    [
+     "20260824",
+     "26875P101",
+     "EOG",
+     "7164",
+     "EOG RESOURCES,INC",
+     "153.05"
+    ],
+    [
+     "20260824",
+     "30233Q108",
+     "XOM",
+     "13672",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "165.11"
+    ],
+    [
+     "20260824",
+     "639193101",
+     "NAVN",
+     "4916",
+     "NAVAN INC CL A",
+     "29.16"
+    ],
+    [
+     "20260824",
+     "670100205",
+     "NVO",
+     "93181",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "46.74"
+    ],
+    [
+     "20260824",
+     "767204100",
+     "RIO",
+     "1095",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "105.30"
+    ],
+    [
+     "20260824",
+     "81764X103",
+     "TTAN",
+     "316",
+     "SERVICETITAN INC CL A",
+     "94.87"
+    ],
+    [
+     "20260824",
+     "89377M109",
+     "TMDX",
+     "4431",
+     "TRANSMEDICS GROUP INC COM",
+     "94.77"
+    ],
+    [
+     "20260825",
+     "037833100",
+     "AAPL",
+     "8973",
+     "APPLE INC;COM NPV",
+     "310.34"
+    ],
+    [
+     "20260825",
+     "22788C105",
+     "CRWD",
+     "88",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "190.68"
+    ],
+    [
+     "20260825",
+     "30233Q108",
+     "XOM",
+     "1647",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "164.05"
+    ],
+    [
+     "20260825",
+     "639193101",
+     "NAVN",
+     "11",
+     "NAVAN INC CL A",
+     "29.36"
+    ],
+    [
+     "20260825",
+     "670100205",
+     "NVO",
+     "2196",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "46.92"
+    ],
+    [
+     "20260825",
+     "81764X103",
+     "TTAN",
+     "138",
+     "SERVICETITAN INC CL A",
+     "95.64"
+    ],
+    [
+     "20260825",
+     "89377M109",
+     "TMDX",
+     "98071",
+     "TRANSMEDICS GROUP INC COM",
+     "93.60"
+    ],
+    [
+     "20260826",
+     "037833100",
+     "AAPL",
+     "4",
+     "APPLE INC;COM NPV",
+     "309.90"
+    ],
+    [
+     "20260826",
+     "30233Q108",
+     "XOM",
+     "53315",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "160.64"
+    ],
+    [
+     "20260826",
+     "670100205",
+     "NVO",
+     "12219",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "48.66"
+    ],
+    [
+     "20260826",
+     "89377M109",
+     "TMDX",
+     "5",
+     "TRANSMEDICS GROUP INC COM",
+     "93.60"
+    ],
+    [
+     "20260827",
+     "037833100",
+     "AAPL",
+     "3",
+     "APPLE INC;COM NPV",
+     "313.45"
+    ],
+    [
+     "20260827",
+     "22788C105",
+     "CRWD",
+     "39",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "189.18"
+    ],
+    [
+     "20260827",
+     "26875P101",
+     "EOG",
+     "12262",
+     "EOG RESOURCES,INC",
+     "144.84"
+    ],
+    [
+     "20260827",
+     "639193101",
+     "NAVN",
+     "11",
+     "NAVAN INC CL A",
+     "29.33"
+    ],
+    [
+     "20260827",
+     "81764X103",
+     "TTAN",
+     "10",
+     "SERVICETITAN INC CL A",
+     "92.23"
+    ],
+    [
+     "20260828",
+     "037833100",
+     "AAPL",
+     "5529",
+     "APPLE INC;COM NPV",
+     "314.58"
+    ],
+    [
+     "20260828",
+     "497266106",
+     "KEX",
+     "3040",
+     "KIRBY CORPORATION",
+     "139.86"
+    ],
+    [
+     "20260828",
+     "81764X103",
+     "TTAN",
+     "76129",
+     "SERVICETITAN INC CL A",
+     "100.64"
+    ],
+    [
+     "20260831",
+     "037833100",
+     "AAPL",
+     "6067",
+     "APPLE INC;COM NPV",
+     "319.70"
+    ],
+    [
+     "20260831",
+     "22788C105",
+     "CRWD",
+     "24",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "218.40"
+    ],
+    [
+     "20260831",
+     "767204100",
+     "RIO",
+     "8753",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "103.30"
+    ],
+    [
+     "20260831",
+     "81764X103",
+     "TTAN",
+     "930",
+     "SERVICETITAN INC CL A",
+     "99.87"
+    ],
+    [
+     "20260831",
+     "92919F103",
+     "VOXR",
+     "7",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.57"
+    ]
+   ],
+   "out_of_scope_by_symbol": [],
+   "out_of_scope_by_name": [
+    [
+     "20260817",
+     "009606203",
+     "AIIXY",
+     "15",
+     "AIXTRON SE ADR (DEU)",
+     "101.30"
+    ]
+   ]
+  },
+  {
+   "period": "202609a",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202609a.zip",
+   "status": 200,
+   "zip_bytes": 1141638,
+   "members": [
+    "cnsfails202609a.txt"
+   ],
+   "header": [
+    "SETTLEMENT DATE",
+    "CUSIP",
+    "SYMBOL",
+    "QUANTITY (FAILS)",
+    "DESCRIPTION",
+    "PRICE"
+   ],
+   "rows": 50332,
+   "other_lines": 2,
+   "txt_bytes": 3168735,
+   "dates": [
+    "20260901",
+    "20260902",
+    "20260903",
+    "20260904",
+    "20260908",
+    "20260909",
+    "20260910",
+    "20260911",
+    "20260914"
+   ],
+   "symbols": 12633,
+   "panel": [
+    [
+     "20260901",
+     "22788C105",
+     "CRWD",
+     "25",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "231.00"
+    ],
+    [
+     "20260901",
+     "81764X103",
+     "TTAN",
+     "61",
+     "SERVICETITAN INC CL A",
+     "98.04"
+    ],
+    [
+     "20260902",
+     "81764X103",
+     "TTAN",
+     "2",
+     "SERVICETITAN INC CL A",
+     "95.45"
+    ],
+    [
+     "20260902",
+     "89377M109",
+     "TMDX",
+     "24",
+     "TRANSMEDICS GROUP INC COM",
+     "82.24"
+    ],
+    [
+     "20260903",
+     "037833100",
+     "AAPL",
+     "1332",
+     "APPLE INC;COM NPV",
+     "324.96"
+    ],
+    [
+     "20260903",
+     "22788C105",
+     "CRWD",
+     "31",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "203.42"
+    ],
+    [
+     "20260903",
+     "639193101",
+     "NAVN",
+     "7500",
+     "NAVAN INC CL A",
+     "26.90"
+    ],
+    [
+     "20260903",
+     "81764X103",
+     "TTAN",
+     "103",
+     "SERVICETITAN INC CL A",
+     "92.17"
+    ],
+    [
+     "20260904",
+     "037833100",
+     "AAPL",
+     "93",
+     "APPLE INC;COM NPV",
+     "328.21"
+    ],
+    [
+     "20260904",
+     "89377M109",
+     "TMDX",
+     "1",
+     "TRANSMEDICS GROUP INC COM",
+     "86.98"
+    ],
+    [
+     "20260904",
+     "92919F103",
+     "VOXR",
+     "36",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.81"
+    ],
+    [
+     "20260908",
+     "039697107",
+     "ARDX",
+     "54",
+     "ARDELYX INC COM STK (DE)",
+     "3.78"
+    ],
+    [
+     "20260908",
+     "22788C105",
+     "CRWD",
+     "1700",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "213.10"
+    ],
+    [
+     "20260908",
+     "670100205",
+     "NVO",
+     "1900",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "46.60"
+    ],
+    [
+     "20260908",
+     "89377M109",
+     "TMDX",
+     "1736",
+     "TRANSMEDICS GROUP INC COM",
+     "89.98"
+    ],
+    [
+     "20260908",
+     "92919F103",
+     "VOXR",
+     "76",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.76"
+    ],
+    [
+     "20260909",
+     "22788C105",
+     "CRWD",
+     "3564",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "210.02"
+    ],
+    [
+     "20260909",
+     "759509102",
+     "RS",
+     "2",
+     "RELIANCE INC",
+     "398.31"
+    ],
+    [
+     "20260910",
+     "037833100",
+     "AAPL",
+     "469",
+     "APPLE INC;COM NPV",
+     "315.34"
+    ],
+    [
+     "20260910",
+     "039697107",
+     "ARDX",
+     "1778",
+     "ARDELYX INC COM STK (DE)",
+     "3.80"
+    ],
+    [
+     "20260910",
+     "30233Q108",
+     "XOM",
+     "251",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "164.23"
+    ],
+    [
+     "20260910",
+     "639193101",
+     "NAVN",
+     "15355",
+     "NAVAN INC CL A",
+     "25.89"
+    ],
+    [
+     "20260910",
+     "81764X103",
+     "TTAN",
+     "36603",
+     "SERVICETITAN INC CL A",
+     "57.12"
+    ],
+    [
+     "20260910",
+     "92919F103",
+     "VOXR",
+     "600",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.83"
+    ],
+    [
+     "20260911",
+     "037833100",
+     "AAPL",
+     "2134",
+     "APPLE INC;COM NPV",
+     "326.57"
+    ],
+    [
+     "20260911",
+     "22788C105",
+     "CRWD",
+     "348",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "208.86"
+    ],
+    [
+     "20260911",
+     "26875P101",
+     "EOG",
+     "25656",
+     "EOG RESOURCES,INC",
+     "147.46"
+    ],
+    [
+     "20260911",
+     "30233Q108",
+     "XOM",
+     "4003",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "165.23"
+    ],
+    [
+     "20260911",
+     "670100205",
+     "NVO",
+     "13000",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "44.01"
+    ],
+    [
+     "20260911",
+     "81764X103",
+     "TTAN",
+     "2720",
+     "SERVICETITAN INC CL A",
+     "56.01"
+    ],
+    [
+     "20260911",
+     "89377M109",
+     "TMDX",
+     "31021",
+     "TRANSMEDICS GROUP INC COM",
+     "85.04"
+    ],
+    [
+     "20260914",
+     "037833100",
+     "AAPL",
+     "15390",
+     "APPLE INC;COM NPV",
+     "332.27"
+    ],
+    [
+     "20260914",
+     "22788C105",
+     "CRWD",
+     "751",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "206.74"
+    ],
+    [
+     "20260914",
+     "30233Q108",
+     "XOM",
+     "500",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "165.99"
+    ],
+    [
+     "20260914",
+     "639193101",
+     "NAVN",
+     "7472",
+     "NAVAN INC CL A",
+     "21.02"
+    ]
+   ],
+   "out_of_scope_by_symbol": [],
+   "out_of_scope_by_name": [
+    [
+     "20260901",
+     "464288265",
+     "TOK",
+     "38",
+     "ISHARES MSCI KOKUSAI ETF",
+     "154.64"
+    ],
+    [
+     "20260903",
+     "464288265",
+     "TOK",
+     "593",
+     "ISHARES MSCI KOKUSAI ETF",
+     "154.27"
+    ],
+    [
+     "20260904",
+     "464288265",
+     "TOK",
+     "523",
+     "ISHARES MSCI KOKUSAI ETF",
+     "155.72"
+    ],
+    [
+     "20260908",
+     "464288265",
+     "TOK",
+     "492",
+     "ISHARES MSCI KOKUSAI ETF",
+     "155.27"
+    ],
+    [
+     "20260910",
+     "464288265",
+     "TOK",
+     "222",
+     "ISHARES MSCI KOKUSAI ETF",
+     "153.47"
+    ],
+    [
+     "20260911",
+     "464288265",
+     "TOK",
+     "238",
+     "ISHARES MSCI KOKUSAI ETF",
+     "152.42"
+    ],
+    [
+     "20260914",
+     "464288265",
+     "TOK",
+     "241",
+     "ISHARES MSCI KOKUSAI ETF",
+     "153.57"
+    ]
+   ]
+  },
+  {
+   "period": "202609b",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202609b.zip",
+   "status": 200,
+   "zip_bytes": 1512400,
+   "members": [
+    "cnsfails202609b.txt"
+   ],
+   "header": [
+    "SETTLEMENT DATE",
+    "CUSIP",
+    "SYMBOL",
+    "QUANTITY (FAILS)",
+    "DESCRIPTION",
+    "PRICE"
+   ],
+   "rows": 66693,
+   "other_lines": 2,
+   "txt_bytes": 4201778,
+   "dates": [
+    "20260915",
+    "20260916",
+    "20260917",
+    "20260918",
+    "20260921",
+    "20260922",
+    "20260923",
+    "20260924",
+    "20260925",
+    "20260928",
+    "20260929",
+    "20260930"
+   ],
+   "symbols": 13395,
+   "panel": [
+    [
+     "20260915",
+     "037833100",
+     "AAPL",
+     "201",
+     "APPLE INC;COM NPV",
+     "333.08"
+    ],
+    [
+     "20260915",
+     "639193101",
+     "NAVN",
+     "18219",
+     "NAVAN INC CL A",
+     "21.37"
+    ],
+    [
+     "20260915",
+     "670100205",
+     "NVO",
+     "6577",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "43.45"
+    ],
+    [
+     "20260916",
+     "037833100",
+     "AAPL",
+     "100",
+     "APPLE INC;COM NPV",
+     "331.34"
+    ],
+    [
+     "20260916",
+     "81764X103",
+     "TTAN",
+     "68157",
+     "SERVICETITAN INC CL A",
+     "58.60"
+    ],
+    [
+     "20260917",
+     "037833100",
+     "AAPL",
+     "29",
+     "APPLE INC;COM NPV",
+     "332.41"
+    ],
+    [
+     "20260917",
+     "22788C105",
+     "CRWD",
+     "87",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "241.36"
+    ],
+    [
+     "20260917",
+     "609839105",
+     "MPWR",
+     "40",
+     "MONOLITHIC POWER SYSTEMS, INC",
+     "1147.61"
+    ],
+    [
+     "20260917",
+     "670100205",
+     "NVO",
+     "4545",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "41.71"
+    ],
+    [
+     "20260918",
+     "30233Q108",
+     "XOM",
+     "50",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "163.27"
+    ],
+    [
+     "20260918",
+     "92919F103",
+     "VOXR",
+     "22296",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.74"
+    ],
+    [
+     "20260921",
+     "037833100",
+     "AAPL",
+     "39300",
+     "APPLE INC;COM NPV",
+     "336.13"
+    ],
+    [
+     "20260921",
+     "22788C105",
+     "CRWD",
+     "44550",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "237.65"
+    ],
+    [
+     "20260921",
+     "30233Q108",
+     "XOM",
+     "400",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "163.54"
+    ],
+    [
+     "20260921",
+     "609839105",
+     "MPWR",
+     "40",
+     "MONOLITHIC POWER SYSTEMS, INC",
+     "1217.80"
+    ],
+    [
+     "20260921",
+     "670100205",
+     "NVO",
+     "22844",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "43.24"
+    ],
+    [
+     "20260921",
+     "81764X103",
+     "TTAN",
+     "863",
+     "SERVICETITAN INC CL A",
+     "55.04"
+    ],
+    [
+     "20260921",
+     "89377M109",
+     "TMDX",
+     "291098",
+     "TRANSMEDICS GROUP INC COM",
+     "86.42"
+    ],
+    [
+     "20260921",
+     "92919F103",
+     "VOXR",
+     "127",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.72"
+    ],
+    [
+     "20260922",
+     "037833100",
+     "AAPL",
+     "610",
+     "APPLE INC;COM NPV",
+     "338.98"
+    ],
+    [
+     "20260922",
+     "22788C105",
+     "CRWD",
+     "3390",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "249.35"
+    ],
+    [
+     "20260922",
+     "30233Q108",
+     "XOM",
+     "477",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "158.30"
+    ],
+    [
+     "20260922",
+     "639193101",
+     "NAVN",
+     "3966",
+     "NAVAN INC CL A",
+     "21.53"
+    ],
+    [
+     "20260922",
+     "759509102",
+     "RS",
+     "105",
+     "RELIANCE INC",
+     "384.65"
+    ],
+    [
+     "20260922",
+     "81764X103",
+     "TTAN",
+     "70026",
+     "SERVICETITAN INC CL A",
+     "56.53"
+    ],
+    [
+     "20260922",
+     "89377M109",
+     "TMDX",
+     "46847",
+     "TRANSMEDICS GROUP INC COM",
+     "87.29"
+    ],
+    [
+     "20260923",
+     "22788C105",
+     "CRWD",
+     "2479",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "250.06"
+    ],
+    [
+     "20260923",
+     "92919F103",
+     "VOXR",
+     "14987",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.76"
+    ],
+    [
+     "20260924",
+     "037833100",
+     "AAPL",
+     "898701",
+     "APPLE INC;COM NPV",
+     "337.02"
+    ],
+    [
+     "20260924",
+     "22788C105",
+     "CRWD",
+     "3327",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "262.49"
+    ],
+    [
+     "20260924",
+     "30233Q108",
+     "XOM",
+     "1732",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "161.23"
+    ],
+    [
+     "20260924",
+     "670100205",
+     "NVO",
+     "709",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.17"
+    ],
+    [
+     "20260925",
+     "039697107",
+     "ARDX",
+     "73",
+     "ARDELYX INC COM STK (DE)",
+     "3.45"
+    ],
+    [
+     "20260925",
+     "22788C105",
+     "CRWD",
+     "44872",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "259.67"
+    ],
+    [
+     "20260925",
+     "670100205",
+     "NVO",
+     "9920",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.62"
+    ],
+    [
+     "20260928",
+     "037833100",
+     "AAPL",
+     "3800",
+     "APPLE INC;COM NPV",
+     "341.07"
+    ],
+    [
+     "20260928",
+     "22788C105",
+     "CRWD",
+     "1568",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "252.13"
+    ],
+    [
+     "20260928",
+     "30233Q108",
+     "XOM",
+     "229",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "160.59"
+    ],
+    [
+     "20260928",
+     "670100205",
+     "NVO",
+     "7102",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.80"
+    ],
+    [
+     "20260929",
+     "30233Q108",
+     "XOM",
+     "59782",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "162.52"
+    ],
+    [
+     "20260929",
+     "670100205",
+     "NVO",
+     "192",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.71"
+    ],
+    [
+     "20260929",
+     "759509102",
+     "RS",
+     "5",
+     "RELIANCE INC",
+     "391.53"
+    ],
+    [
+     "20260930",
+     "037833100",
+     "AAPL",
+     "217",
+     "APPLE INC;COM NPV",
+     "329.40"
+    ],
+    [
+     "20260930",
+     "92919F103",
+     "VOXR",
+     "73",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.07"
+    ]
+   ],
+   "out_of_scope_by_symbol": [],
+   "out_of_scope_by_name": [
+    [
+     "20260921",
+     "464288265",
+     "TOK",
+     "97",
+     "ISHARES MSCI KOKUSAI ETF",
+     "153.25"
+    ],
+    [
+     "20260922",
+     "464288265",
+     "TOK",
+     "75",
+     "ISHARES MSCI KOKUSAI ETF",
+     "155.35"
+    ],
+    [
+     "20260925",
+     "009606203",
+     "AIIXY",
+     "53",
+     "AIXTRON SE ADR (DEU)",
+     "81.00"
+    ],
+    [
+     "20260928",
+     "009606203",
+     "AIIXY",
+     "53",
+     "AIXTRON SE ADR (DEU)",
+     "81.00"
+    ]
+   ]
+  },
+  {
+   "period": "202610a",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202610a.zip",
+   "status": 200,
+   "zip_bytes": 1165864,
+   "members": [
+    "cnsfails202610a.txt"
+   ],
+   "header": [
+    "SETTLEMENT DATE",
+    "CUSIP",
+    "SYMBOL",
+    "QUANTITY (FAILS)",
+    "DESCRIPTION",
+    "PRICE"
+   ],
+   "rows": 51410,
+   "other_lines": 2,
+   "txt_bytes": 3236670,
+   "dates": [
+    "20261001",
+    "20261002",
+    "20261005",
+    "20261006",
+    "20261007",
+    "20261008",
+    "20261009",
+    "20261013",
+    "20261014"
+   ],
+   "symbols": 12750,
+   "panel": [
+    [
+     "20261001",
+     "670100205",
+     "NVO",
+     "52",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "37.91"
+    ],
+    [
+     "20261001",
+     "759509102",
+     "RS",
+     "38",
+     "RELIANCE INC",
+     "384.75"
+    ],
+    [
+     "20261001",
+     "81764X103",
+     "TTAN",
+     "5288",
+     "SERVICETITAN INC CL A",
+     "65.79"
+    ],
+    [
+     "20261002",
+     "037833100",
+     "AAPL",
+     "156354",
+     "APPLE INC;COM NPV",
+     "330.32"
+    ],
+    [
+     "20261002",
+     "30233Q108",
+     "XOM",
+     "4166",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "163.82"
+    ],
+    [
+     "20261002",
+     "609839105",
+     "MPWR",
+     "24",
+     "MONOLITHIC POWER SYSTEMS, INC",
+     "1360.97"
+    ],
+    [
+     "20261002",
+     "759509102",
+     "RS",
+     "400",
+     "RELIANCE INC",
+     "393.04"
+    ],
+    [
+     "20261002",
+     "81764X103",
+     "TTAN",
+     "17166",
+     "SERVICETITAN INC CL A",
+     "67.34"
+    ],
+    [
+     "20261002",
+     "89377M109",
+     "TMDX",
+     "343",
+     "TRANSMEDICS GROUP INC COM",
+     "78.64"
+    ],
+    [
+     "20261005",
+     "037833100",
+     "AAPL",
+     "1610",
+     "APPLE INC;COM NPV",
+     "333.69"
+    ],
+    [
+     "20261005",
+     "22788C105",
+     "CRWD",
+     "2709",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "270.04"
+    ],
+    [
+     "20261005",
+     "26875P101",
+     "EOG",
+     "68",
+     "EOG RESOURCES,INC",
+     "141.38"
+    ],
+    [
+     "20261005",
+     "30233Q108",
+     "XOM",
+     "1323",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "164.01"
+    ],
+    [
+     "20261005",
+     "759509102",
+     "RS",
+     "1588",
+     "RELIANCE INC",
+     "400.31"
+    ],
+    [
+     "20261005",
+     "81764X103",
+     "TTAN",
+     "14330",
+     "SERVICETITAN INC CL A",
+     "67.09"
+    ],
+    [
+     "20261006",
+     "037833100",
+     "AAPL",
+     "1519",
+     "APPLE INC;COM NPV",
+     "332.89"
+    ],
+    [
+     "20261006",
+     "26875P101",
+     "EOG",
+     "12",
+     "EOG RESOURCES,INC",
+     "144.08"
+    ],
+    [
+     "20261006",
+     "30233Q108",
+     "XOM",
+     "6670",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "164.00"
+    ],
+    [
+     "20261006",
+     "670100205",
+     "NVO",
+     "130",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "37.54"
+    ],
+    [
+     "20261006",
+     "759509102",
+     "RS",
+     "471",
+     "RELIANCE INC",
+     "408.24"
+    ],
+    [
+     "20261006",
+     "81764X103",
+     "TTAN",
+     "10789",
+     "SERVICETITAN INC CL A",
+     "72.16"
+    ],
+    [
+     "20261007",
+     "037833100",
+     "AAPL",
+     "69",
+     "APPLE INC;COM NPV",
+     "333.63"
+    ],
+    [
+     "20261007",
+     "81764X103",
+     "TTAN",
+     "28308",
+     "SERVICETITAN INC CL A",
+     "68.67"
+    ],
+    [
+     "20261007",
+     "92919F103",
+     "VOXR",
+     "13236",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.13"
+    ],
+    [
+     "20261008",
+     "037833100",
+     "AAPL",
+     "6046",
+     "APPLE INC;COM NPV",
+     "336.67"
+    ],
+    [
+     "20261008",
+     "26875P101",
+     "EOG",
+     "723",
+     "EOG RESOURCES,INC",
+     "144.21"
+    ],
+    [
+     "20261008",
+     "30233Q108",
+     "XOM",
+     "4680",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "164.05"
+    ],
+    [
+     "20261008",
+     "639193101",
+     "NAVN",
+     "114",
+     "NAVAN INC CL A",
+     "22.28"
+    ],
+    [
+     "20261008",
+     "670100205",
+     "NVO",
+     "121034",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.26"
+    ],
+    [
+     "20261008",
+     "81764X103",
+     "TTAN",
+     "3107",
+     "SERVICETITAN INC CL A",
+     "71.74"
+    ],
+    [
+     "20261008",
+     "92919F103",
+     "VOXR",
+     "124100",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.01"
+    ],
+    [
+     "20261009",
+     "037833100",
+     "AAPL",
+     "2",
+     "APPLE INC;COM NPV",
+     "340.42"
+    ],
+    [
+     "20261009",
+     "039697107",
+     "ARDX",
+     "54",
+     "ARDELYX INC COM STK (DE)",
+     "3.27"
+    ],
+    [
+     "20261009",
+     "22788C105",
+     "CRWD",
+     "7335",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "263.01"
+    ],
+    [
+     "20261009",
+     "26875P101",
+     "EOG",
+     "487",
+     "EOG RESOURCES,INC",
+     "148.51"
+    ],
+    [
+     "20261009",
+     "30233Q108",
+     "XOM",
+     "4474",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "168.50"
+    ],
+    [
+     "20261009",
+     "670100205",
+     "NVO",
+     "567",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.18"
+    ],
+    [
+     "20261009",
+     "767204100",
+     "RIO",
+     "2202",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "93.34"
+    ],
+    [
+     "20261009",
+     "81764X103",
+     "TTAN",
+     "8699",
+     "SERVICETITAN INC CL A",
+     "72.93"
+    ],
+    [
+     "20261009",
+     "89377M109",
+     "TMDX",
+     "4",
+     "TRANSMEDICS GROUP INC COM",
+     "79.00"
+    ],
+    [
+     "20261009",
+     "92919F103",
+     "VOXR",
+     "116000",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.08"
+    ],
+    [
+     "20261013",
+     "037833100",
+     "AAPL",
+     "1",
+     "APPLE INC;COM NPV",
+     "340.97"
+    ],
+    [
+     "20261013",
+     "22788C105",
+     "CRWD",
+     "3729",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "263.01"
+    ],
+    [
+     "20261013",
+     "26875P101",
+     "EOG",
+     "196",
+     "EOG RESOURCES,INC",
+     "150.51"
+    ],
+    [
+     "20261013",
+     "30233Q108",
+     "XOM",
+     "1854",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "172.15"
+    ],
+    [
+     "20261013",
+     "609839105",
+     "MPWR",
+     "2314",
+     "MONOLITHIC POWER SYSTEMS, INC",
+     "1319.23"
+    ],
+    [
+     "20261013",
+     "670100205",
+     "NVO",
+     "2316",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.58"
+    ],
+    [
+     "20261013",
+     "767204100",
+     "RIO",
+     "5",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "94.30"
+    ],
+    [
+     "20261013",
+     "81764X103",
+     "TTAN",
+     "2778",
+     "SERVICETITAN INC CL A",
+     "72.28"
+    ],
+    [
+     "20261013",
+     "92919F103",
+     "VOXR",
+     "191986",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.04"
+    ],
+    [
+     "20261014",
+     "037833100",
+     "AAPL",
+     "5",
+     "APPLE INC;COM NPV",
+     "341.27"
+    ],
+    [
+     "20261014",
+     "30233Q108",
+     "XOM",
+     "6407",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "174.08"
+    ],
+    [
+     "20261014",
+     "670100205",
+     "NVO",
+     "1902",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.06"
+    ],
+    [
+     "20261014",
+     "81764X103",
+     "TTAN",
+     "854",
+     "SERVICETITAN INC CL A",
+     "71.76"
+    ],
+    [
+     "20261014",
+     "92919F103",
+     "VOXR",
+     "179866",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "4.88"
+    ]
+   ],
+   "out_of_scope_by_symbol": [],
+   "out_of_scope_by_name": [
+    [
+     "20261009",
+     "009606203",
+     "AIIXY",
+     "346",
+     "AIXTRON SE ADR (DEU)",
+     "82.20"
+    ],
+    [
+     "20261013",
+     "464288265",
+     "TOK",
+     "3",
+     "ISHARES MSCI KOKUSAI ETF",
+     "154.68"
+    ]
+   ]
+  },
+  {
+   "period": "202610b",
+   "url": "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202610b.zip",
+   "status": 200,
+   "zip_bytes": 1435614,
+   "members": [
+    "cnsfails202610b.txt"
+   ],
+   "header": [
+    "SETTLEMENT DATE",
+    "CUSIP",
+    "SYMBOL",
+    "QUANTITY (FAILS)",
+    "DESCRIPTION",
+    "PRICE"
+   ],
+   "rows": 63157,
+   "other_lines": 2,
+   "txt_bytes": 3975140,
+   "dates": [
+    "20261015",
+    "20261016",
+    "20261019",
+    "20261020",
+    "20261021",
+    "20261022",
+    "20261023",
+    "20261026",
+    "20261027",
+    "20261028",
+    "20261029",
+    "20261030"
+   ],
+   "symbols": 13090,
+   "panel": [
+    [
+     "20261015",
+     "037833100",
+     "AAPL",
+     "231",
+     "APPLE INC;COM NPV",
+     "342.96"
+    ],
+    [
+     "20261015",
+     "639193101",
+     "NAVN",
+     "4758",
+     "NAVAN INC CL A",
+     "24.00"
+    ],
+    [
+     "20261015",
+     "670100205",
+     "NVO",
+     "201",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.12"
+    ],
+    [
+     "20261015",
+     "81764X103",
+     "TTAN",
+     "9139",
+     "SERVICETITAN INC CL A",
+     "72.69"
+    ],
+    [
+     "20261015",
+     "92919F103",
+     "VOXR",
+     "149047",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "4.73"
+    ],
+    [
+     "20261016",
+     "22788C105",
+     "CRWD",
+     "1996",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "244.57"
+    ],
+    [
+     "20261016",
+     "30233Q108",
+     "XOM",
+     "4478",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "174.68"
+    ],
+    [
+     "20261016",
+     "670100205",
+     "NVO",
+     "316",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "39.22"
+    ],
+    [
+     "20261016",
+     "767204100",
+     "RIO",
+     "745",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "90.21"
+    ],
+    [
+     "20261016",
+     "81764X103",
+     "TTAN",
+     "11",
+     "SERVICETITAN INC CL A",
+     "76.11"
+    ],
+    [
+     "20261016",
+     "92919F103",
+     "VOXR",
+     "173560",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "4.98"
+    ],
+    [
+     "20261019",
+     "037833100",
+     "AAPL",
+     "18204",
+     "APPLE INC;COM NPV",
+     "343.46"
+    ],
+    [
+     "20261019",
+     "26875P101",
+     "EOG",
+     "3801",
+     "EOG RESOURCES,INC",
+     "158.01"
+    ],
+    [
+     "20261019",
+     "30233Q108",
+     "XOM",
+     "363533",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "178.98"
+    ],
+    [
+     "20261019",
+     "639193101",
+     "NAVN",
+     "9500",
+     "NAVAN INC CL A",
+     "25.38"
+    ],
+    [
+     "20261019",
+     "670100205",
+     "NVO",
+     "34797",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "38.83"
+    ],
+    [
+     "20261019",
+     "759509102",
+     "RS",
+     "2553",
+     "RELIANCE INC",
+     "411.17"
+    ],
+    [
+     "20261019",
+     "81764X103",
+     "TTAN",
+     "794",
+     "SERVICETITAN INC CL A",
+     "74.98"
+    ],
+    [
+     "20261019",
+     "89377M109",
+     "TMDX",
+     "41083",
+     "TRANSMEDICS GROUP INC COM",
+     "70.78"
+    ],
+    [
+     "20261020",
+     "22788C105",
+     "CRWD",
+     "25",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "228.10"
+    ],
+    [
+     "20261020",
+     "639193101",
+     "NAVN",
+     "4200",
+     "NAVAN INC CL A",
+     "25.67"
+    ],
+    [
+     "20261021",
+     "30233Q108",
+     "XOM",
+     "18",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "177.86"
+    ],
+    [
+     "20261021",
+     "670100205",
+     "NVO",
+     "13318",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "39.35"
+    ],
+    [
+     "20261021",
+     "767204100",
+     "RIO",
+     "8572",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "88.16"
+    ],
+    [
+     "20261022",
+     "26875P101",
+     "EOG",
+     "4155",
+     "EOG RESOURCES,INC",
+     "157.88"
+    ],
+    [
+     "20261022",
+     "30233Q108",
+     "XOM",
+     "281",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "178.09"
+    ],
+    [
+     "20261022",
+     "759509102",
+     "RS",
+     "498",
+     "RELIANCE INC",
+     "421.07"
+    ],
+    [
+     "20261022",
+     "767204100",
+     "RIO",
+     "8102",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "86.92"
+    ],
+    [
+     "20261023",
+     "037833100",
+     "AAPL",
+     "24",
+     "APPLE INC;COM NPV",
+     "348.22"
+    ],
+    [
+     "20261023",
+     "22788C105",
+     "CRWD",
+     "26",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "237.94"
+    ],
+    [
+     "20261023",
+     "670100205",
+     "NVO",
+     "58847",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "39.43"
+    ],
+    [
+     "20261023",
+     "92919F103",
+     "VOXR",
+     "24280",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "4.84"
+    ],
+    [
+     "20261026",
+     "037833100",
+     "AAPL",
+     "224675",
+     "APPLE INC;COM NPV",
+     "347.73"
+    ],
+    [
+     "20261026",
+     "22788C105",
+     "CRWD",
+     "8039",
+     "CROWDSTRIKE HLDGS INC CL A",
+     "257.57"
+    ],
+    [
+     "20261026",
+     "26875P101",
+     "EOG",
+     "180376",
+     "EOG RESOURCES,INC",
+     "163.03"
+    ],
+    [
+     "20261026",
+     "30233Q108",
+     "XOM",
+     "200",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "183.21"
+    ],
+    [
+     "20261026",
+     "639193101",
+     "NAVN",
+     "192",
+     "NAVAN INC CL A",
+     "26.96"
+    ],
+    [
+     "20261026",
+     "767204100",
+     "RIO",
+     "2747",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "83.42"
+    ],
+    [
+     "20261026",
+     "81764X103",
+     "TTAN",
+     "10",
+     "SERVICETITAN INC CL A",
+     "87.06"
+    ],
+    [
+     "20261026",
+     "92919F103",
+     "VOXR",
+     "739",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "4.80"
+    ],
+    [
+     "20261027",
+     "30233Q108",
+     "XOM",
+     "489",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "184.54"
+    ],
+    [
+     "20261027",
+     "497266106",
+     "KEX",
+     "13250",
+     "KIRBY CORPORATION",
+     "134.63"
+    ],
+    [
+     "20261027",
+     "89377M109",
+     "TMDX",
+     "412",
+     "TRANSMEDICS GROUP INC COM",
+     "70.63"
+    ],
+    [
+     "20261028",
+     "30233Q108",
+     "XOM",
+     "107",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "179.91"
+    ],
+    [
+     "20261028",
+     "497266106",
+     "KEX",
+     "523",
+     "KIRBY CORPORATION",
+     "137.06"
+    ],
+    [
+     "20261028",
+     "767204100",
+     "RIO",
+     "55",
+     "RIO TINTO PLC ADS (4 ORD SHS)",
+     "85.74"
+    ],
+    [
+     "20261028",
+     "81764X103",
+     "TTAN",
+     "2703",
+     "SERVICETITAN INC CL A",
+     "81.62"
+    ],
+    [
+     "20261028",
+     "92919F103",
+     "VOXR",
+     "1567",
+     "VOX RTY CORP CDA COM (CANADA)",
+     "5.00"
+    ],
+    [
+     "20261029",
+     "30233Q108",
+     "XOM",
+     "690",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "182.02"
+    ],
+    [
+     "20261029",
+     "497266106",
+     "KEX",
+     "4098",
+     "KIRBY CORPORATION",
+     "146.07"
+    ],
+    [
+     "20261029",
+     "759509102",
+     "RS",
+     "8",
+     "RELIANCE INC",
+     "437.18"
+    ],
+    [
+     "20261030",
+     "037833100",
+     "AAPL",
+     "8",
+     "APPLE INC;COM NPV",
+     "348.91"
+    ],
+    [
+     "20261030",
+     "30233Q108",
+     "XOM",
+     "190",
+     "EXXONMOBIL HLDGS CORPORATION",
+     "183.29"
+    ],
+    [
+     "20261030",
+     "670100205",
+     "NVO",
+     "12",
+     "NOVO NORDISK ADS (1 ORD SH)",
+     "39.14"
+    ],
+    [
+     "20261030",
+     "759509102",
+     "RS",
+     "33",
+     "RELIANCE INC",
+     "439.71"
+    ],
+    [
+     "20261030",
+     "81764X103",
+     "TTAN",
+     "259",
+     "SERVICETITAN INC CL A",
+     "80.73"
+    ]
+   ],
+   "out_of_scope_by_symbol": [],
+   "out_of_scope_by_name": [
+    [
+     "20261016",
+     "009606203",
+     "AIIXY",
+     "99",
+     "AIXTRON SE ADR (DEU)",
+     "74.96"
+    ],
+    [
+     "20261022",
+     "464288265",
+     "TOK",
+     "13",
+     "ISHARES MSCI KOKUSAI ETF",
+     "154.58"
+    ],
+    [
+     "20261023",
+     "009606203",
+     "AIIXY",
+     "365",
+     "AIXTRON SE ADR (DEU)",
+     "64.20"
+    ],
+    [
+     "20261023",
+     "464288265",
+     "TOK",
+     "10",
+     "ISHARES MSCI KOKUSAI ETF",
+     "152.80"
+    ],
+    [
+     "20261026",
+     "009606203",
+     "AIIXY",
+     "372",
+     "AIXTRON SE ADR (DEU)",
+     "64.20"
+    ],
+    [
+     "20261027",
+     "009606203",
+     "AIIXY",
+     "643",
+     "AIXTRON SE ADR (DEU)",
+     "65.16"
+    ],
+    [
+     "20261028",
+     "009606203",
+     "AIIXY",
+     "743",
+     "AIXTRON SE ADR (DEU)",
+     "65.97"
+    ],
+    [
+     "20261029",
+     "464288265",
+     "TOK",
+     "3",
+     "ISHARES MSCI KOKUSAI ETF",
+     "154.26"
+    ]
+   ]
+  }
+ ]
+}

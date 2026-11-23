@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 22:35 UTC — pilote local (Opus) : R40-0, les défauts de livraison mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:24 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse, R35-1 reste `BLOQUÉ`.
+- **Étape** : dernière livrée = R35-0 (back) ; aucune `F…` `PRÊT`, R34-2 attend le 2026-11-29 → back : **R40**, découpée en R40-0 / R40-1 / R40-2.
+- **Page SEC transcrite** (`docs/sources/sec-fails-deliver-2026-11-23.md`) : pas de ligne à une date couverte = zéro cité ; adresses des fichiers sous quatre préfixes, à lire sur la page.
+- **Mesuré** (protocole poussé avant, `c05f2d2`) : C1 6/6, C2 14/14, C3 0 désaccord de CUSIP, C5 ≈ 10 Ko/an au pire, C6 ≈ 1,41 M lignes/an, C9 24 jours. AIIXY et TOK sortent par le nom : non rattachés.
+- **Trouvé** : compte de contrôle en queue de chaque fichier ; calendrier des règlements (2026-10-12 absent, Bourse ouverte) ; CUSIP de XOM changé.
+- **Fait** : `#521` (protocole, sonde, gel 44 Ko, 4 tests) ; R40-1 `PRÊT`.
+- **Suite** : back R40-1 (front toujours sans ligne prête) ; R35 selon `#519`.
+
 ## 2026-11-23 22:45 UTC — pilote local (Opus) : R35-0, chiffre d'affaires par segment et par zone mesuré
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 22:08 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

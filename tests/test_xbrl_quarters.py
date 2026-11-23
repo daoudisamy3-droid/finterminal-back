@@ -1,0 +1,195 @@
+"""R2-1 — le témoin trimestriel 10-Q (`app/services/xbrl_quarters.py`).
+
+Règles : `docs/phase0/trimestriels-10q.md` (R2-0) et
+`docs/phase0/trimestriels-10q-apparies.md` (R2-0b). Le rejeu final relit les
+faits bruts du panel de R2-0b et doit retrouver ses comptes à l'unité.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+from pathlib import Path
+
+from app.services import xbrl_quarters as xq
+
+ROOT = Path(__file__).resolve().parents[1]
+PANEL = ROOT / "tests" / "fixtures" / "xbrl_quarters" / "panel-r2-0b.json.gz"
+FROZEN = ROOT / "docs" / "phase0" / "trimestriels-10q-apparies-brut.json"
+
+
+def _row(start, end, val, form="10-Q", filed="2025-11-01", accn="a"):
+    return {"start": start, "end": end, "val": val, "form": form, "filed": filed, "accn": accn}
+
+
+Q1 = _row("2025-01-01", "2025-03-31", 100)
+Q2 = _row("2025-04-01", "2025-06-30", 200)
+Q3 = _row("2025-07-01", "2025-09-30", 300)
+H1 = _row("2025-01-01", "2025-06-30", 300)
+N9 = _row("2025-01-01", "2025-09-30", 600)
+FY = _row("2025-01-01", "2025-12-31", 1000, form="10-K", filed="2026-02-20")
+FY24 = _row("2024-01-01", "2024-12-31", 900, form="10-K", filed="2025-02-20")
+
+
+def _facts(by_tag, entity="Test Corp", cik=1):
+    return {
+        "cik": cik,
+        "entityName": entity,
+        "facts": {"us-gaap": {tag: {"units": {"USD": rows}} for tag, rows in by_tag.items()}},
+    }
+
+
+def _by_end(facts, concept="revenues"):
+    return {p["end"]: p for p in xq.build_quarters(facts, concept)}
+
+
+def test_trimestre_declare_servi_avec_son_tag_et_son_recoupement():
+    q = _by_end(_facts({"Revenues": [Q1, Q2, Q3, N9, FY24, FY]}))
+    assert q["2025-06-30"]["value"] == 200.0
+    assert q["2025-06-30"]["mode"] == xq.REPORTED
+    assert q["2025-06-30"]["tag"] == "Revenues"
+    check = q["2025-06-30"]["nine_month_check"]
+    assert check["status"] == xq.CHECK_CONCORDANT
+    assert check["nine_months_value"] == 600.0
+
+
+def test_quatrieme_trimestre_jamais_calcule():
+    q = _by_end(_facts({"Revenues": [Q1, Q2, Q3, N9, FY]}))
+    q4 = q["2025-12-31"]
+    assert q4["value"] is None
+    assert q4["reason"] == xq.FOURTH_QUARTER
+    # 1 000 − 600 n'apparaît nulle part.
+    assert 400.0 not in [p.get("value") for p in q.values()]
+
+
+def test_exercice_sans_trimestre_servi_n_ajoute_pas_de_q4():
+    q = _by_end(_facts({"Revenues": [Q1, Q2, Q3, N9, FY24, FY]}))
+    assert "2024-12-31" not in q
+
+
+def test_trimestre_calcule_par_cumuls_nomme_jamais_servi():
+    q = _by_end(_facts({"Revenues": [Q1, H1, FY]}))
+    assert q["2025-06-30"]["value"] is None
+    assert q["2025-06-30"]["reason"] == xq.DERIVED_NOT_VALIDATED
+    assert "mode" not in q["2025-06-30"]
+
+
+def test_triplet_a_l_echelle_retire_ses_trois_trimestres_sans_les_diviser():
+    q2_mille = _row("2025-04-01", "2025-06-30", 200_000)
+    q = _by_end(_facts({"Revenues": [Q1, q2_mille, Q3, N9]}))
+    for end in ("2025-03-31", "2025-06-30", "2025-09-30"):
+        assert q[end]["value"] is None
+        assert q[end]["reason"] == xq.SCALE_REFUSED
+    assert q["2025-06-30"]["value_filed"] == 200_000.0
+
+
+def test_trimestre_refuse_jamais_comble_par_un_tag_moins_prioritaire():
+    q2_mille = _row("2025-04-01", "2025-06-30", 200_000)
+    autre = _row("2025-04-01", "2025-06-30", 195)
+    facts = _facts({
+        "Revenues": [Q1, q2_mille, Q3, N9],
+        "RevenueFromContractWithCustomerExcludingAssessedTax": [autre],
+    })
+    assert _by_end(facts)["2025-06-30"]["reason"] == xq.SCALE_REFUSED
+
+
+def test_triplet_divergent_reste_servi_et_marque():
+    n9_ecart = _row("2025-01-01", "2025-09-30", 650)
+    q = _by_end(_facts({"Revenues": [Q1, Q2, Q3, n9_ecart]}))
+    assert q["2025-06-30"]["value"] == 200.0
+    assert q["2025-06-30"]["nine_month_check"]["status"] == xq.CHECK_DIVERGENT
+
+
+def test_coalesce_par_trimestre_le_premier_tag_garde():
+    ancien = _row("2010-10-01", "2010-12-31", 50, filed="2011-01-27")
+    recent = _row("2025-04-01", "2025-06-30", 210)
+    meme_fin = _row("2010-10-01", "2010-12-31", 49, filed="2011-01-27")
+    facts = _facts({
+        "Revenues": [ancien],
+        "RevenueFromContractWithCustomerExcludingAssessedTax": [recent, meme_fin],
+    })
+    q = _by_end(facts)
+    assert (q["2010-12-31"]["value"], q["2010-12-31"]["tag"]) == (50.0, "Revenues")
+    assert q["2025-06-30"]["value"] == 210.0
+    assert q["2025-06-30"]["tag"] == "RevenueFromContractWithCustomerExcludingAssessedTax"
+
+
+def test_amendement_plus_recent_remplace_le_10q():
+    amende = _row("2025-04-01", "2025-06-30", 205, form="10-Q/A", filed="2025-12-01")
+    assert _by_end(_facts({"Revenues": [Q2, amende]}))["2025-06-30"]["value"] == 205.0
+
+
+def test_trimestre_hors_10q_ignore():
+    huit_k = _row("2025-04-01", "2025-06-30", 999, form="8-K", filed="2025-12-01")
+    dix_k = _row("2025-10-01", "2025-12-31", 400, form="10-K", filed="2026-02-20")
+    q = _by_end(_facts({"Revenues": [Q2, huit_k, dix_k]}))
+    assert q["2025-06-30"]["value"] == 200.0
+    assert "2025-12-31" not in q
+
+
+def test_emetteur_non_us_gaap_rien_servi():
+    facts = {"cik": 2, "entityName": "IFRS SA",
+             "facts": {"ifrs-full": {"Revenue": {"units": {"EUR": [
+                 _row("2025-01-01", "2025-12-31", 1, form="20-F")]}}}}}
+    out = xq.extract_quarters(facts)
+    assert out["available"] is False
+    assert out["reason"] == "not_us_gaap_usd"
+    assert out["concepts"] == {}
+
+
+def test_emetteur_sans_rapport_annuel_lit_sa_devise_sur_les_10q():
+    out = xq.extract_quarters(_facts({"Revenues": [Q1, Q2]}))
+    assert out["currency"] == "USD"
+    assert out["available"] is True
+    assert out["concepts"]["revenues"]["counts"][xq.REPORTED] == 2
+
+
+def test_capex_hors_du_temoin():
+    assert "capex" not in xq.QUARTER_CONCEPTS
+
+
+def test_rejeu_du_panel_r2_0b():
+    """Mêmes positions et mêmes tags que la lecture coalescée de R2-0b (§6.2),
+    puis 162 paires déclarées concordantes sur 168 avec Yahoo."""
+    raw = json.loads(gzip.decompress(PANEL.read_bytes()))
+    frozen = json.loads(FROZEN.read_text(encoding="utf-8"))["panel"]
+    labels = {
+        "revenues": "Total Revenue",
+        "net_income": "Net Income",
+        "operating_income": "Total Operating Income As Reported",
+        "pretax_income": "Pretax Income",
+        "operating_cash_flow": "Operating Cash Flow",
+    }
+    assert set(raw) == set(frozen)
+    positions = ok = pairs = q4 = derived = 0
+    for symbol, facts in raw.items():
+        out = xq.extract_quarters(facts)
+        assert out["available"], symbol
+        for concept, label in labels.items():
+            mine = {p["end"]: p for p in out["concepts"][concept]["quarters"]}
+            ref = frozen[symbol]["tenq_coalesced"][concept]
+            for end, v in ref["values"].items():
+                point = mine[end]
+                assert point["tag"] == ref["tags"][end]
+                if v["mode"] == "reported":
+                    assert point["value"] == v["value"]
+                else:
+                    assert point["reason"] == xq.DERIVED_NOT_VALIDATED
+                positions += 1
+            served = {e: p["value"] for e, p in mine.items() if p.get("value") is not None}
+            assert set(served) <= set(ref["values"])
+            for yend, yval in (frozen[symbol]["yahoo"].get(label) or {}).items():
+                if yval is None:
+                    continue
+                hit = [e for e in served if abs((xq._d(e) - xq._d(yend)).days) <= 7]
+                if hit:
+                    pairs += 1
+                    ok += xq.concordant(served[hit[0]], yval)
+                    continue
+                reasons = {mine[e].get("reason") for e in mine
+                           if abs((xq._d(e) - xq._d(yend)).days) <= 7}
+                q4 += xq.FOURTH_QUARTER in reasons
+                derived += xq.DERIVED_NOT_VALIDATED in reasons
+    assert positions == 2491
+    assert (ok, pairs) == (162, 168)
+    assert (q4, derived) == (51, 27)

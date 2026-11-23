@@ -1769,6 +1769,40 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         """
         return await relay_get(f"/api/v1/ticker/{symbol}/halal")
 
+    @server.tool()
+    async def ticker_islamic_funds(symbol: str) -> dict[str, Any]:
+        """Présence du titre dans les fonds islamiques US — un SIGNAL, JAMAIS UN VERDICT.
+
+        Lu sur le dernier N-PORT public de chaque série (SEC) : SPUS (SP
+        Funds), HLAL et UMMA (Wahed), et les quatre séries Amana. Par fonds,
+        `held` et, s'il est détenu, `percent_of_net_assets` EN POUR CENT tel
+        que déposé (0,20 = 0,20 % de l'actif net), `value_usd`, `balance` ;
+        toujours `report_date`, `filing_date`, `age_days` et le lien du dépôt.
+
+        `held: false` SE LIT « NON DÉTENU AU RAPPORT DU `report_date` »,
+        JAMAIS « NON CONFORME » : un fonds ne détient pas tout ce qu'il
+        pourrait détenir, et une présence ne certifie rien. Le statut charia
+        se vérifie chez le certificateur (`ticker_halal_status` porte la
+        saisie de l'utilisateur, autre chose).
+
+        `report_date` est la date du rapport (`repPdDate`), PAS la fin
+        d'exercice (`fiscal_year_end`, 2027-05-31 chez Wahed pour un rapport
+        au 2026-08-31). Le rapport a un trimestre de retard par construction :
+        84 jours mesurés le 2026-11-23, `stale` au-delà de 150.
+
+        RAPPROCHEMENT PAR ISIN SEUL, jamais par le nom ni le symbole.
+        `isin_source` dit d'où il vient : `fmp_profile`, ou
+        `portfolio_entry` (saisi dans le portefeuille — seul cas d'AIXA.DE).
+        Sans ISIN sûr, `held: null` avec `isin_unknown` ou `isin_conflict`.
+        `no_equities` : fonds de sukuk (Amana Participation), rien à
+        rapprocher. Aucune gate US : RIO est dans Amana Developing World.
+
+        Environ 3,7 Ko. Première lecture du jour 6 s (14 documents SEC),
+        ensuite en cache. SEC injoignable -> 503 : une panne ne se lit
+        jamais « non détenu ».
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/islamic-funds")
+
 
     @server.tool()
     async def ticker_shareholder_returns(

@@ -30,6 +30,7 @@ from app.routes.exclusions import router as exclusions_router
 from app.routes.fund import router as fund_router
 from app.routes.goal import router as goal_router
 from app.routes.halal import router as halal_router
+from app.routes.islamic_funds import router as islamic_funds_router
 from app.routes.health import router as health_router
 from app.routes.macro import router as macro_router
 from app.routes.markets import router as markets_router
@@ -413,6 +414,10 @@ app.include_router(ticker_router)
 # distincts (`/{symbol}/halal` n'existe pas ailleurs), donc l'ordre ne
 # décide de rien — il garde seulement les deux familles lisibles séparément.
 app.include_router(halal_router)
+# Même préfixe, chemin distinct (`/{symbol}/islamic-funds`) : la présence dans
+# les fonds islamiques US, lue sur leur N-PORT (R14-1). Module à part de
+# `/halal`, qui est une saisie manuelle : celui-ci relève une source publiée.
+app.include_router(islamic_funds_router)
 # Même préfixe, chemin distinct (`/{symbol}/estimate-revisions`) : lecture
 # seule du snapshot d'estimations, dans son propre module comme `/halal`.
 app.include_router(estimate_revisions_router)

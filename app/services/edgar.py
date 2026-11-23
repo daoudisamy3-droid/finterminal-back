@@ -644,6 +644,28 @@ class EDGARService:
         url = f"{SEC_EDGAR_DATA_URL}/submissions/CIK{padded}.json"
         return await self._get(url, "submissions_cik", padded, "filings")
 
+    async def get_raw(self, url: str) -> bytes:
+        """Corps BRUT d'un document SEC (XML, Atom), sans cache.
+
+        Pour les lectures dont seul le résultat RÉDUIT se cache (R14-1 : les
+        N-PORT des fonds islamiques pèsent 734 Ko à sept, leur réduction aux
+        ISIN détenus quelques dizaines de Ko). Même budget de débit que `_get` ;
+        tout ce qui n'est pas un 200 est une panne de la source, jamais un
+        document vide — un N-PORT illisible ne doit pas se lire « non détenu ».
+        """
+        self._ensure_enabled()
+        assert self.client is not None
+        try:
+            await self.limiter.acquire()
+            resp = await self.client.get(url)
+        except httpx.RequestError as e:
+            raise SourceUnavailableError("edgar", f"erreur réseau : {e}")
+        if resp.status_code == 429:
+            raise RateLimitError("edgar")
+        if resp.status_code != 200:
+            raise SourceUnavailableError("edgar", f"HTTP {resp.status_code}")
+        return resp.content
+
     async def reporting_cik_for_index(
         self, symbol: str, submissions: Any
     ) -> dict[str, Any] | None:

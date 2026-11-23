@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 07:50 UTC — pilote local (Opus) : R2-2, les trimestres 10-Q servis
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:03 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière ligne livrée = F23 (front) → ligne back **R2-2**.
+- **Fait** : `#495` — route `/fundamentals/quarters` (12 trimestres par défaut, 80 au plus, coupe après le cache), au MCP par `ticker_fundamentals_long(period="quarters_10q")` : aucun outil de plus.
+- **Mesuré** (`scripts/measure_trimestriels_10q_taille.py`, vingt émetteurs) : 17 Ko à 12 trimestres, 100 Ko à 80 (historique entier) au pire, MSFT.
+- **Trouvé** : XOM exige deux CIK — la holding (juin et septembre 2026) et l'ancienne entité (jusqu'à mars 2026). Fusionnés, table prioritaire, 6 valeurs communes sur 6 concordantes. Au MCP, Yahoo n'a toujours pas le T2 2026 d'EOG ; le 10-Q le porte.
+- **Suite** : à relire au MCP après déploiement (EOG 2026-06-30, XOM fusionné) ; puis une ligne front, R2-3 compris.
+
 ## 2026-11-23 07:05 UTC — pilote local (Opus) : F23 clos sans code
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:50 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `#492` (F3-f noté livré) fermée par un réveil précédent comme doublon : F3-f est bien `LIVRÉ` sur `main` (via `#493`).

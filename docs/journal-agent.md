@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 21:00 UTC — pilote local (Opus) : R34-1a, l'assemblage et le jeu reconstruit
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 20:15 UTC. PR ouverte : `#515` (R38-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R38-2 (front), aucune ligne `F…` `PRÊT` → back : **R34-1**, découpée en R34-1a (assemblage, table, job, seuil `/health`) et R34-1b (route et outil MCP).
+- **Fait** : `#516` — assemblage maison rejoué sur le gel : EOG CA 2021 19 669 M$ (18 642 nommé comme premier chiffre), ligne recodée nommée sur 10 titres sur 13 (le compte de C3, redéfini : mêmes valeurs sur les colonnes communes), 59 629 octets au pire. Job `presented_statements` dimanche 04:00 UTC (03:00 croisait `cvm_bresil`), seuil 10 j sur `checked_on`. 31 tests neufs.
+- **Rejoué à la SEC** depuis le pilote (simulation, rien d'écrit) : EOG 5 exercices en 5,7 s, VOXR 4, AIXA.DE passé ; « Capitalized » d'EOG présenté −1. **edgartools journalisait le contact déclaré en clair** : coupé dans le script.
+- **À faire par Daoudi** : créer `cron-presented-statements` (commande dans la file) ; sinon le surveillant sonnera dès le 2026-11-29.
+- **Suite** : front (alternance) : R39-2 ; puis back R34-1b.
+
 ## 2026-11-23 20:20 UTC — pilote local (Opus) : R38-2 noté livré (front#153)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 20:12 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

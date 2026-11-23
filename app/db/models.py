@@ -2245,3 +2245,41 @@ class MacroRegimeStress(Base):
     unavailable_reason = Column(String, nullable=True)
     fit_error = Column(Text, nullable=True)
     series = Column(Text, nullable=False, default="[]")
+
+
+class PresentedStatements(Base):
+    """Les trois états d'un titre tels que l'émetteur les présente (R34-1a).
+
+    Assemblés par `app/services/presented_statements.py` depuis les cinq
+    derniers dépôts annuels (10-K, 20-F ou 40-F) et écrits par le job
+    hebdomadaire `presented_statements`. Jamais lus à la demande : un 20-F de
+    RIO se lit en 16 à 40 s, cinq en 135 s (R34-0, C6).
+
+    Une ligne par titre, réécrite en place quand un dépôt annuel neuf arrive.
+    Un titre dont le dernier dépôt n'a pas changé n'est pas relu : seul
+    `checked_on` avance. Un titre que la SEC n'a pas servi garde sa ligne
+    d'avant, `checked_on` compris — c'est ainsi que son âge se voit.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "presented_statements"
+
+    symbol = Column(String, primary_key=True)
+    # LE JOUR DE LA VÉRIFICATION, et c'est la colonne que lit le bloc
+    # `freshness` de `/api/v1/health`. Un 10-K arrive une fois par an : la
+    # donnée a jusqu'à douze mois quand tout va bien, et un seuil sur elle
+    # mesurerait le calendrier de l'émetteur, pas notre cron. Même décision
+    # que `exclusion_source_state.last_checked_on`.
+    checked_on = Column(Date, nullable=False, index=True)
+    # Le jour où les états ont été assemblés (dernier dépôt neuf lu).
+    computed_on = Column(Date, nullable=False)
+    computed_at = Column(DateTime(timezone=True), nullable=False, default=_utcnow)
+    form = Column(String, nullable=False)
+    latest_accession = Column(String, nullable=False)
+    # JSON sérialisé en texte, comme `macro_regime_stress.series` : la même
+    # table vit sous Postgres et sous le SQLite des tests. `filings` : les
+    # dépôts lus (accession, date, exercice clos, secondes de lecture) ;
+    # `statements` : la sortie de `assemble`, 35 à 60 Ko mesurés sur le panel.
+    filings = Column(Text, nullable=False, default="[]")
+    statements = Column(Text, nullable=False, default="{}")

@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 21:20 UTC — pilote local (Opus) : R34-1b, la route et l'outil des états tels que présentés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:40 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `#516` (R34-1a) fusionnée.
+- **Étape** : dernière livrée = R34-1a (back) ; aucune ligne `F…` `PRÊT` (la règle d'alternance du pilote ne nomme que les `F…`) → première ligne back `PRÊT` : **R34-1b**. Le réveil d'avant proposait R39-2 : elle reste la prochaine.
+- **Fait** : `GET /api/v1/ticker/{symbol}/presented-statements` et `ticker_presented_statements` (120 outils, 14 assertions dans 11 fichiers). Lit la seule table ; trois absences nommées (`out_of_coverage`, `not_in_dataset`, `store_unreachable`), jeu périmé servi `stale: true`. 15 tests sur un jeu écrit par le vrai job depuis le gel.
+- **Trouvé** : le gel de R34-0 ne porte aucun `preferred_signs` (0 ligne à −1 sur 13 titres) ; le signe n'existe qu'en production depuis R34-1a.
+- **Vérification MCP** impossible avant le premier passage du job (dimanche 2026-11-29 04:00 UTC, service `cron-presented-statements` toujours à créer par Daoudi).
+- **Suite** : front : R39-2 ; R34-2 une fois le jeu écrit en production.
+
 ## 2026-11-23 21:00 UTC — pilote local (Opus) : R34-1a, l'assemblage et le jeu reconstruit
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 20:15 UTC. PR ouverte : `#515` (R38-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.

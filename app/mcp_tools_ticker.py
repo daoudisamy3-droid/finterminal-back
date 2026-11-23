@@ -622,6 +622,47 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/fundamentals/long")
 
     @server.tool()
+    async def ticker_presented_statements(symbol: str) -> dict[str, Any]:
+        """Les trois états TELS QUE L'ÉMETTEUR LES PRÉSENTE, une colonne par dépôt.
+
+        Compte de résultat, bilan, flux de trésorerie (`IncomeStatement`,
+        `BalanceSheet`, `CashFlowStatement`) des cinq derniers dépôts annuels
+        SEC (10-K, 20-F ou 40-F, le formulaire du plus récent) : les lignes,
+        libellés, rubriques et niveaux du dépôt, pas les 37 concepts
+        normalisés de `ticker_fundamentals_long`. `columns[i]` nomme
+        l'exercice clos (`fiscal_year_end`), le dépôt et sa date ;
+        `rows[].values[i]` lui correspond.
+
+        LA VALEUR SERVIE EST LA VALEUR STOCKÉE, JAMAIS RETOURNÉE.
+        `presented_sign: -1` dit que l'émetteur l'affiche en déduction (EOG,
+        intérêts capitalisés : stockés positifs). Ne pas retourner soi-même.
+
+        LE CHIFFRE CORRIGÉ GAGNE. Chaque valeur vient du dépôt le plus RÉCENT
+        qui porte l'exercice (`origin[i]` le nomme). Quand un dépôt plus
+        ancien disait autre chose à plus de 0,5 %, `restated` porte la colonne,
+        le premier chiffre publié et son dépôt — EOG, chiffre d'affaires 2021 :
+        19 669 M$ servis, 18 642 M$ premier publié. Mesuré en R34-0 : 12
+        titres sur 13 ont au moins une valeur retraitée.
+
+        DEUX LIGNES DE MÊME LIBELLÉ NE SE FUSIONNENT PAS. `same_label_concepts`
+        nomme l'autre concept quand l'émetteur a recodé la ligne (10 titres
+        sur 13) : souvent un changement de DÉFINITION (EOG, capitaux propres
+        avec ou sans minoritaires). Une ligne `abstract: true` est une
+        rubrique, sans valeur. Montants dans la devise de publication, jamais
+        convertis.
+
+        LU DANS UN JEU RECONSTRUIT CHAQUE DIMANCHE, jamais à la SEC (un 20-F de
+        RIO se lit en 135 s). Périmètre : watchlist et positions ouvertes.
+        `checked_on` / `checked_age_days` : dernière vérification ; `stale:
+        true` au-delà de `stale_after_days`. `computed_on` : dernier
+        assemblage (un dépôt neuf). Titre suivi absent → `data: null`,
+        `unavailable_reason: "not_in_dataset"` ; base injoignable →
+        `store_unreachable` ; titre sans dépôt SEC (`AIXA.DE`) → 404
+        `out_of_coverage`. 60 Ko au pire titre mesuré (CRWD).
+        """
+        return await relay_get(f"/api/v1/ticker/{symbol}/presented-statements")
+
+    @server.tool()
     async def ticker_quality(symbol: str, years: int | None = None) -> dict[str, Any]:
         """Scores de qualité fondamentale par exercice, calculés depuis les
         séries de `ticker_fundamentals_long` : DuPont 3 et 5 facteurs, ROIC,

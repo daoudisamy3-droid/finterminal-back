@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 01:50 UTC — pilote local (Opus) : F3-c LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 01:40 UTC. Aucune PR back ou front ouverte, aucun ticket `arbitrage`.
+- **Constat** : `front#143` (cadre de panneau commun et vue agrandie) fusionnée à 01:25 UTC, sans ligne passée `LIVRÉ`. Build 0, 80 `check:*` à 0, 451 tests unitaires, smoke 95/95.
+- **Fait** : F3-c `LIVRÉ` dans cette PR, compteurs dérivés par `format_etat_chantiers`. Rien d'autre touché.
+- **Suite** : la dernière ligne `LIVRÉ` est front, donc alternance → **D14-b-1** (lire les instances des rapports annuels des 18 titres), puis F3-d.
+
 ## 2026-11-23 00:45 UTC — pilote local (Opus) : D14-b découpée, son étendue mesurée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 23:10 UTC. `#479` (F3-b2 `LIVRÉ`) ouverte à 23:08, CI en cours : branche de travail partie d'elle (mêmes fichiers d'état). Aucun ticket `arbitrage`.

@@ -3,16 +3,16 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 00:45 UTC",
-      "reveil_precedent": "2026-11-22 23:10 UTC (agent pilote local, Opus) — D14-b-0 LIVRÉE : 35 séries servies puis muettes sur 18 titres sur 22 ; D14-b-1 PRÊT",
-      "reveil_prochain": "F3-c côté front (alternance), puis D14-b-1 côté back (dette avant 13-2)",
+      "mis_a_jour": "2026-11-23 01:50 UTC",
+      "reveil_precedent": "2026-11-23 01:40 UTC (agent pilote local, Opus) — F3-c LIVRÉ (front#143, cadre de panneau et vue agrandie)",
+      "reveil_prochain": "D14-b-1 côté back (alternance, dette avant 13-2), puis F3-d côté front",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 212 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 213 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 265 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
@@ -98,7 +98,7 @@
     { "ref": "F3-a", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : thème clair au choix", "etat": "LIVRÉ", "pr": "front#140", "note": "Fusionnée le 2026-11-22 à 20:12 UTC. F3 découpé en F3-a à F3-f, une ligne par tâche du plan (la 7, captures du labo, ne se porte pas). Deux blocs de jetons, sombre par défaut inchangé ; zustand 5.0.16, seul le thème persisté ; lecture ratée → sombre ; bouton soleil / lune dans la barre d'état. Les graphiques restent sombres jusqu'à F3-b (156 hex dans 26 fichiers)." },
     { "ref": "F3-b", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : les graphiques suivent le thème", "etat": "LIVRÉ", "pr": "front#141", "note": "Fusionnée le 2026-11-22 à 20:51 UTC, découpée : useThemeColors(), 30 composants recharts / SVG et lightweight-charts branchés, check:theme-colors couleur par couleur. 171 couleurs dans 33 fichiers relevées. La palette des marchés passe en F3-b2." },
     { "ref": "F3-b2", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : la palette des marchés suit le thème", "etat": "LIVRÉ", "pr": "front#142", "note": "Fusionnée le 2026-11-22 à 22:45 UTC : SEMANTIC_COLORS supprimée, useMarketColors() dérive de useThemeColors() dans 50 composants de Marchés, Macro et Portefeuille ; PENDING de check:theme-colors vide. Prix : le vert fort #16A34A reste une teinte de donnée (3,3:1 sur blanc)." },
-    { "ref": "F3-c", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : cadre de panneau commun et vue agrandie", "etat": "PRÊT", "pr": "—", "note": "Tâche 3 : Panel avec vue agrandie sur fond flouté, hors de src/components/ui/ ; Synthèse (graphique de prix) et Portefeuille › Risque." },
+    { "ref": "F3-c", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : cadre de panneau commun et vue agrandie", "etat": "LIVRÉ", "pr": "front#143", "note": "Fusionnée le 2026-11-23 à 01:25 UTC : Panel hors de src/components/ui/, vue agrandie en Radix Dialog sur voile flouté, un seul montage des enfants, Échap rend le focus, touche f hors champ. Appliqué au cours de la Synthèse et aux trois blocs de Portefeuille › Risque. Prix : la période du cours remonte dans OverviewTab. Build 0, 80 check:* à 0, smoke 95/95." },
     { "ref": "F3-d", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bascule « Tout / un seul »", "etat": "PRÊT", "pr": "—", "note": "après F3-c. Tâche 4 : BlockGroup, bloc disparu → « Tout » ; Portefeuille › Risque." },
     { "ref": "F3-e", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bandeau défilant", "etat": "PRÊT", "pr": "—", "note": "Tâche 5 : indices, changes, matières sur les routes déjà branchées ; une panne n'emporte pas les autres ; mouvement réduit respecté." },
     { "ref": "F3-f", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : titres récents dans le rail", "etat": "PRÊT", "pr": "—", "note": "Tâche 6 réduite : repli et largeur existent depuis F1-d2 ; reste la section Récents (8 au plus, sans doublon)." },
@@ -311,6 +311,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
+    { "date": "2026-11-23 01:50 UTC", "etape": "Pilote local (Opus) : F3-c passe LIVRÉ", "resultat": "front#143 (cadre de panneau commun et vue agrandie) fusionnée à 01:25, sans ligne dans la file : F3-c LIVRÉ. Aucune PR back ouverte, aucun ticket arbitrage.", "suite": "alternance : D14-b-1 (lire les instances des rapports annuels des 18 titres), puis F3-d." },
     { "date": "2026-11-23 00:45 UTC", "etape": "Pilote local (Opus) : D14-b découpée, son étendue mesurée (D14-b-0)", "resultat": "Dette D14-b (symptôme du 2026-11-22) passée devant 13-2. Protocole poussé avant la lecture ; 24 titres lus aux companyfacts avec la fonction de la route : 35 séries servies puis muettes jusqu au dernier exercice, sur 18 titres sur 22 ; 13 gardent le poste en 10-Q (motif de RS). Recoupé au MCP sur KEX et GE, 74 séries identiques.", "suite": "D14-b-1 : lire les instances des rapports annuels de ces 18 titres. Prochaine ligne front : F3-c." },
     { "date": "2026-11-23 00:05 UTC", "etape": "Pilote local (Sonnet) : F3-b2 LIVRÉ, la suite part en Opus", "resultat": "front#142 fusionnée à 22:45 UTC : la palette des Marchés et de la Macro suit le thème, 50 composants, build 0, 80 check:* à 0, smoke 95/95. Ligne passée LIVRÉ ici. Le réseau du poste a coupé trois fois pendant l'entrée (fetch, API GitHub) ; rien de figé.", "suite": "Dernière ligne LIVRÉ = front, donc alternance → 13-2 (servir communiqué et MD&A, coupe d'EOG à mesurer) : conception, Opus." },
     { "date": "2026-11-22 22:40 UTC", "etape": "Pilote local (Opus) : 13-1 LIVRÉ, le texte des résultats est lu à la SEC", "resultat": "front#142 (F3-b2) verte, laissée au pilote. Lecture SEC de 122 documents depuis le poste : 56 rapports sur 56 ont leur communiqué ; communiqués sous le plafond sauf les 8 d'EOG ; MD&A extrait sauf EOG, TTAN, MPWR. La sonde figeait une panne DNS du poste : corrigé.", "suite": "13-2 PRÊT ; à la fusion de front#142, F3-b2 LIVRÉ dans une PR back, puis alternance → F3-c." },

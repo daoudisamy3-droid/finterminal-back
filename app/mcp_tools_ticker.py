@@ -1566,7 +1566,10 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
     @server.tool()
     async def ticker_earnings_documents(
-        symbol: str, accession: str | None = None, document: str | None = None
+        symbol: str,
+        accession: str | None = None,
+        document: str | None = None,
+        part: int | None = None,
     ) -> dict[str, Any]:
         """Documents de résultats SEC : le communiqué et le MD&A, en TEXTE.
 
@@ -1580,22 +1583,29 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         Puis `accession` = l'accession d'un rapport de cette liste, et
         `document` = `release` (la pièce de communiqué du 8-K apparié) ou
         `mdna` (Partie I rubrique 2 d'un 10-Q, rubrique 7 d'un 10-K) : le
-        texte ENTIER d'un seul document, tel qu'`edgartools` le rend. Lent : un
+        texte d'un seul document, tel qu'`edgartools` le rend. Lent : un
         document lu à la SEC, 6 s en moyenne mesurées, plafond dur à 18 s
         (503) ; caché 30 jours ensuite.
+
+        UN TEXTE TROP LOURD VIENT EN PARTIES : lire `parts`. S'il vaut plus
+        que 1, rappeler avec `part` = 2, 3… (même `accession`, même
+        `document`) ; les parties bout à bout redonnent le texte au caractère
+        près, coupées à une ligne vide. Les communiqués d'EOG (210 à 370 Ko,
+        des tableaux en colonnes) en ont 2 ou 3 ; tout le reste du panel 1.
+        Une partie au-delà de `parts` -> 404. `chars` est celui du document
+        entier.
 
         `text: null` A TOUJOURS SA RAISON, à lire avant de conclure :
         `mdna_not_extracted` (la section n'est pas découpée par edgartools —
         EOG, TTAN, MPWR sur une partie de leurs 10-Q ; `chars` dit ce qui a été
-        trouvé, JAMAIS la Partie II), `exceeds_payload_limit` (les communiqués
-        d'EOG, 210 à 370 Ko, au-dessus du plafond du relais),
-        `no_press_release_exhibit`, `document_unreadable` (+ `error_class`).
-        Le lien EDGAR du dépôt (`source_document.edgar_url`) reste le recours.
+        trouvé, JAMAIS la Partie II), `no_press_release_exhibit`,
+        `document_unreadable` (+ `error_class`). Le lien EDGAR du dépôt
+        (`source_document.edgar_url`) reste le recours.
 
         Déposant étranger (RIO) : `profile: "foreign"`, aucun rapport, raison
         nommée. US uniquement -> 404 `out_of_coverage`.
         """
-        params = {"accession": accession, "document": document}
+        params = {"accession": accession, "document": document, "part": part}
         return await relay_get(
             f"/api/v1/ticker/{symbol}/earnings-documents",
             {k: v for k, v in params.items() if v is not None} or None,

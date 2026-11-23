@@ -98,20 +98,89 @@ def _brut_releases():
                 yield doc["symbol"], ex["bytes"]
 
 
-def test_k3_replayed_every_eog_release_exceeds_every_other_passes():
-    """13-1 K3 : les 8 communiqués appariés d'EOG au-dessus du plafond, ceux
-    des six autres titres dessous (le plus lourd, RS, à 96 484 octets). Un
-    texte ASCII de `bytes - 2` caractères pèse exactement `bytes` au format
-    servi (les deux guillemets)."""
-    seen = {"over": set(), "under": set()}
+def _lines_text(size: int, line: int = 300) -> str:
+    """Un texte ASCII de `size` octets servis, en lignes de `line` caractères
+    séparées par des lignes vides (la forme des communiqués d'EOG, 13-2c)."""
+    body = ("a" * (line - 2) + "\n\n") * ((size - 2) // line + 1)
+    return body[: size - 2 - body[: size - 2].count("\n")]
+
+
+def test_k3_replayed_eog_releases_are_cut_every_other_is_whole():
+    """13-1 K3, rejoué après 13-2c. Épinglé en 13-2b comme « EOG refusé »
+    (`exceeds_payload_limit`) ; 13-2c (`resultats-coupe.md`, règle écrite
+    avant lecture) sert ces 8 communiqués EN PARTIES — l'épingle change parce
+    que la décision a changé, pas pour faire passer un test. Ceux des six
+    autres titres restent en UNE partie (le plus lourd, RS, à 96 484 octets)."""
+    seen: dict[str, set] = {"cut": set(), "whole": set()}
     for symbol, size in _brut_releases():
-        out = ed.document_payload(TENQ, "release", source_document={}, text="a" * (size - 2))
-        over = out["unavailable_reason"] == ed.REASON_EXCEEDS_PAYLOAD_LIMIT
-        seen["over" if over else "under"].add(symbol)
-        if over:
-            assert out["text"] is None and out["served_bytes"] > ed.PAYLOAD_LIMIT_BYTES - ed.ENVELOPE_RESERVE_BYTES
-    assert seen["over"] == {"EOG"}
-    assert seen["under"] == {"TMDX", "TTAN", "RS", "MPWR", "KEX", "ARDX"}
+        text = _lines_text(size)
+        out = ed.document_payload(TENQ, "release", source_document={}, text=text)
+        assert out["unavailable_reason"] is None
+        assert out["served_bytes"] <= ed.PAYLOAD_LIMIT_BYTES - ed.ENVELOPE_RESERVE_BYTES
+        seen["cut" if out["parts"] > 1 else "whole"].add(symbol)
+        if out["parts"] > 1:
+            assert out["parts"] <= 3
+            parts = [ed.document_payload(TENQ, "release", source_document={}, text=text, part=p)
+                     for p in range(1, out["parts"] + 1)]
+            assert "".join(p["text"] for p in parts) == text
+            assert all(p["served_bytes"] <= ed.PAYLOAD_LIMIT_BYTES - ed.ENVELOPE_RESERVE_BYTES for p in parts)
+    assert seen["cut"] == {"EOG"}
+    assert seen["whole"] == {"TMDX", "TTAN", "RS", "MPWR", "KEX", "ARDX"}
+
+
+COUPE = json.loads((PHASE0 / "resultats-coupe-brut.json").read_text(encoding="utf-8"))
+
+
+def test_13_2c_the_cut_replays_the_phase0_profile_line_for_line():
+    """Les 8 communiqués lus en 13-2c, rejoués par leur profil ligne à ligne
+    (octets de chaque ligne, lignes vides) : `split_parts` doit couper aux
+    MÊMES lignes que la sonde — 2 parties, 3 pour le 10-K du 2026-02-24, 9
+    coupes sur 9 à une ligne vide."""
+    from scripts.measure_resultats_coupe import cut_points
+
+    assert len(COUPE["documents"]) == 8
+    for doc in COUPE["documents"]:
+        # Une ligne vide garde ses octets en espaces (vide au sens de `strip`),
+        # une ligne pleine les prend en « a » : mêmes octets servis.
+        lines = [(" " if blank else "a") * size for size, blank, _ in doc["profile"]]
+        text = "\n".join(lines)
+        assert ed.served_bytes(text) == doc["served_bytes"]
+        parts = ed.split_parts(text)
+        expected = cut_points(doc["profile"])
+        assert [p.count("\n") for p in parts[:-1]] == [e["end"] - e["start"] for e in expected[:-1]]
+        assert len(parts) == len(expected) == (3 if doc["filing_date"] == "2026-02-24" else 2)
+        assert "".join(parts) == text
+
+
+def test_split_parts_is_lossless_and_never_cuts_mid_line_when_lines_fit():
+    text = "\n".join(("ligne é " * 40) if i % 7 else "" for i in range(3_000))
+    parts = ed.split_parts(text, budget=10_000)
+    assert "".join(parts) == text
+    assert all(ed.served_bytes(p) <= 10_000 for p in parts)
+    assert all(p.endswith("\n") for p in parts[:-1])
+    assert all(p.endswith("\n\n") for p in parts[:-1])  # une ligne vide tient toujours ici
+
+
+def test_split_parts_cuts_a_single_oversized_line_and_stays_lossless():
+    text = "début\n" + "é" * 50_000 + "\nfin"
+    parts = ed.split_parts(text, budget=10_000)
+    assert "".join(parts) == text
+    assert all(ed.served_bytes(p) <= 10_000 for p in parts)
+    assert len(parts) >= 10
+
+
+def test_a_short_text_is_one_part():
+    assert ed.split_parts("court") == ["court"]
+    out = ed.document_payload(TENQ, "mdna", source_document={}, text="m" * 3_000)
+    assert (out["part"], out["parts"]) == (1, 1)
+
+
+def test_a_part_beyond_the_last_is_named():
+    out = ed.document_payload(TENQ, "mdna", source_document={}, text="m" * 3_000, part=2)
+    assert out["text"] is None
+    assert out["unavailable_reason"] == ed.REASON_PART_OUT_OF_RANGE
+    assert out["parts"] == 1
+    assert ed.REASON_PART_OUT_OF_RANGE not in ed.CACHEABLE_REASONS
 
 
 def test_k3_replayed_every_extracted_mdna_is_served():
@@ -269,11 +338,43 @@ def test_a_document_result_is_cached_an_unreadable_one_is_not(monkeypatch):
 
     ok = asyncio.run(service.get_earnings_document("EOG", TENQ, "mdna", "0000821189"))
     assert ok["chars"] == 3_000
-    assert list(stored) == ["edgar:EARNINGS_DOCUMENT:0000821189-26-000227:MDNA:V1"]
+    # v2 (13-2c) : c'est la lecture qui se cache, plus le payload.
+    assert list(stored) == ["edgar:EARNINGS_DOCUMENT:0000821189-26-000227:MDNA:V2"]
     assert stored[next(iter(stored))] == 2592000
     bad = asyncio.run(service.get_earnings_document("EOG", TENQ, "mdna", "0000821189"))
     assert bad["unavailable_reason"] == ed.REASON_DOCUMENT_UNREADABLE
     assert len(stored) == 1
+
+
+def test_every_part_is_served_from_one_cached_read(monkeypatch):
+    """13-2c : la SEC n'est lue qu'une fois ; les parties suivantes se
+    découpent dans le texte caché."""
+    service = _service(monkeypatch)
+    store: dict[str, Any] = {}
+
+    async def fake_get(key):
+        return store.get(key)
+
+    async def fake_set(key, value, ttl):
+        store[key] = json.loads(json.dumps(value))  # aller-retour comme Redis
+
+    monkeypatch.setattr(service.cache, "get", fake_get)
+    monkeypatch.setattr(service.cache, "set", fake_set)
+    text = _lines_text(370_014)
+    reads = []
+
+    def fake_read(*a):
+        reads.append(a)
+        return {"source_document": {"form": "8-K"}, "text": text}
+
+    monkeypatch.setattr("app.services.edgar._fetch_earnings_document_sync", fake_read)
+    first = asyncio.run(service.get_earnings_document("EOG", TENQ, "release", "0000821189"))
+    assert first["parts"] == 2 and first["part"] == 1
+    rest = [asyncio.run(service.get_earnings_document("EOG", TENQ, "release", "0000821189", p))
+            for p in range(2, first["parts"] + 1)]
+    assert len(reads) == 1
+    assert first["text"] + "".join(r["text"] for r in rest) == text
+    assert all(r["source_document"] == {"form": "8-K"} for r in rest)
 
 
 def test_a_network_failure_is_a_503_not_a_document(monkeypatch):
@@ -308,13 +409,16 @@ class _EdgarStub:
     def __init__(self, symbol="KEX"):
         self._index = _submissions(symbol)
         self.read: list[tuple] = []
+        self.parts: list[int] = []
+        self.text = "m" * 3_000
 
     async def get_submissions_resolved(self, symbol):
         return self._index, {"merged": False}
 
-    async def get_earnings_document(self, symbol, report, document, fallback_cik):
+    async def get_earnings_document(self, symbol, report, document, fallback_cik, part=1):
         self.read.append((symbol, report["accession_number"], document, fallback_cik))
-        return ed.document_payload(report, document, source_document={}, text="m" * 3_000)
+        self.parts.append(part)
+        return ed.document_payload(report, document, source_document={}, text=self.text, part=part)
 
     async def close(self):
         pass
@@ -347,6 +451,23 @@ def test_with_accession_the_route_reads_one_document(client):
     assert stub.read == [("KEX", acc, "mdna", "0000056047")]
 
 
+def test_the_route_serves_the_part_asked_and_404s_beyond_the_last(client):
+    import app.main as main_module
+
+    stub = _EdgarStub()
+    stub.text = _lines_text(300_000)
+    main_module.app.state.edgar = stub
+    acc = ed.pair_reports(_submissions("KEX")["filings"]["recent"])["reports"][0]["accession_number"]
+    base = f"/api/v1/ticker/KEX/earnings-documents?accession={acc}&document=release"
+    one = client.get(base).json()["data"]
+    two = client.get(base + "&part=2").json()["data"]
+    assert (one["part"], one["parts"], two["part"]) == (1, 2, 2)
+    assert one["text"] + two["text"] == stub.text
+    assert stub.parts == [1, 2]
+    assert client.get(base + "&part=3").status_code == 404
+    assert client.get(base + "&part=0").status_code == 422
+
+
 def test_an_accession_outside_the_served_reports_is_404(client):
     import app.main as main_module
 
@@ -355,7 +476,7 @@ def test_an_accession_outside_the_served_reports_is_404(client):
     assert response.status_code == 404
 
 
-@pytest.mark.parametrize("query", ["accession=x", "document=mdna", "accession=x&document=pdf"])
+@pytest.mark.parametrize("query", ["accession=x", "document=mdna", "accession=x&document=pdf", "part=2"])
 def test_half_a_document_request_is_422(client, query):
     import app.main as main_module
 
@@ -396,7 +517,11 @@ def test_the_tool_relays_only_the_parameters_given(monkeypatch):
     asyncio.run(server.call_tool(
         "ticker_earnings_documents", {"symbol": "KEX", "accession": "a", "document": "mdna"}
     ))
+    asyncio.run(server.call_tool(
+        "ticker_earnings_documents", {"symbol": "EOG", "accession": "a", "document": "release", "part": 2}
+    ))
     assert calls == [
         ("/api/v1/ticker/KEX/earnings-documents", None),
         ("/api/v1/ticker/KEX/earnings-documents", {"accession": "a", "document": "mdna"}),
+        ("/api/v1/ticker/EOG/earnings-documents", {"accession": "a", "document": "release", "part": 2}),
     ]

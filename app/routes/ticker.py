@@ -2891,6 +2891,7 @@ async def get_earnings_documents(
     symbol: str,
     accession: str | None = Query(None, description="Accession d'un rapport servi"),
     document: str | None = Query(None, pattern="^(release|mdna)$"),
+    part: int | None = Query(None, ge=1, description="Partie du document, 1 par défaut"),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Documents de résultats : chaque rapport, son communiqué, et leur texte.
@@ -2902,19 +2903,25 @@ async def get_earnings_documents(
     "foreign"` et une raison nommée, jamais un `6-K` pris au hasard.
 
     **Avec `accession` (un rapport de la liste) et `document`** : le texte
-    ENTIER d'un seul document — `release`, la pièce de communiqué du 8-K
-    apparié, ou `mdna`, la Partie I rubrique 2 du 10-Q / la rubrique 7 du
-    10-K. Un par appel, pour tenir sous le plafond du relais MCP. Sinon
-    `text: null` et `unavailable_reason` : `mdna_not_extracted` (EOG, TTAN,
-    MPWR en 13-1, jamais remplacé par « Item 2 »), `exceeds_payload_limit`
-    (les communiqués d'EOG, 210 à 370 Ko), `no_press_release_exhibit`,
-    `document_unreadable` avec `error_class`.
+    d'un seul document — `release`, la pièce de communiqué du 8-K apparié, ou
+    `mdna`, la Partie I rubrique 2 du 10-Q / la rubrique 7 du 10-K. Un par
+    appel, pour tenir sous le plafond du relais MCP. Un texte trop lourd se
+    sert EN PARTIES (13-2c) : `parts` dit combien, `part` (1 par défaut)
+    choisit laquelle, et les parties mises bout à bout redonnent le texte au
+    caractère près — les communiqués d'EOG (210 à 370 Ko) en 2 ou 3, tout le
+    reste en 1. Sinon `text: null` et `unavailable_reason` :
+    `mdna_not_extracted` (EOG, TTAN, MPWR en 13-1, jamais remplacé par
+    « Item 2 »), `no_press_release_exhibit`, `document_unreadable` avec
+    `error_class`.
 
-    `accession` sans `document`, ou l'inverse → 422 ; une accession hors des
-    rapports servis → 404. Non-US → 404 `out_of_coverage`.
+    `accession` sans `document`, l'inverse, ou `part` sans eux → 422 ; une
+    accession hors des rapports servis, ou une partie au-delà de `parts` →
+    404. Non-US → 404 `out_of_coverage`.
     """
     if (accession is None) != (document is None):
         raise HTTPException(422, "`accession` et `document` vont ensemble")
+    if part is not None and accession is None:
+        raise HTTPException(422, "`part` se demande avec `accession` et `document`")
     _, edgar, _ = services
     plan = await _require_sec_cik_coverage(
         symbol, "Documents de résultats SEC", "earnings_documents", edgar
@@ -2936,8 +2943,12 @@ async def get_earnings_documents(
                 f"/ticker/{s}/earnings-documents",
             )
         payload = await edgar.get_earnings_document(
-            s, report, document, index.get("cik")
+            s, report, document, index.get("cik"), part or 1
         )
+        if payload["unavailable_reason"] == earnings_documents.REASON_PART_OUT_OF_RANGE:
+            raise HTTPException(
+                404, f"partie {part} demandée, ce document en a {payload['parts']}"
+            )
         payload["cik_source"] = cik_source
         return payload
 

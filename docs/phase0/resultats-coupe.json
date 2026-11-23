@@ -1,0 +1,284 @@
+{
+ "edgartools": "5.49.0",
+ "symbol": "EOG",
+ "read": 8,
+ "with_text": 8,
+ "not_read": [],
+ "documents": [
+  {
+   "form": "10-Q",
+   "filing_date": "2026-11-05",
+   "seconds": 2.9,
+   "chars": 258921,
+   "served_bytes": 260039,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.004,
+   "lines": 761,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 260039,
+   "parts": 2,
+   "part_bytes": [
+    191405,
+    68636
+   ],
+   "part_bytes_checked": [
+    191405,
+    68636
+   ],
+   "part_payload_bytes": [
+    191898,
+    69129
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a3q2026earningspressreleasg.jpg\" src=\"a3q2026earningspressreleasg.jpg\"><img alt=\"a3q202"
+  },
+  {
+   "form": "10-Q",
+   "filing_date": "2026-08-04",
+   "seconds": 2.3,
+   "chars": 259885,
+   "served_bytes": 260985,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.004,
+   "lines": 763,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 260985,
+   "parts": 2,
+   "part_bytes": [
+    192357,
+    68630
+   ],
+   "part_bytes_checked": [
+    192357,
+    68630
+   ],
+   "part_payload_bytes": [
+    192850,
+    69123
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a2q2026earningspressreleasm.jpg\" src=\"a2q2026earningspressreleasm.jpg\"><img alt=\"a2q202"
+  },
+  {
+   "form": "10-Q",
+   "filing_date": "2026-05-05",
+   "seconds": 2.5,
+   "chars": 257503,
+   "served_bytes": 258582,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.004,
+   "lines": 762,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 258582,
+   "parts": 2,
+   "part_bytes": [
+    189962,
+    68622
+   ],
+   "part_bytes_checked": [
+    189962,
+    68622
+   ],
+   "part_payload_bytes": [
+    190455,
+    69115
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a1q2026earningspressreleasb.jpg\" src=\"a1q2026earningspressreleasb.jpg\"><img alt=\"a1q202"
+  },
+  {
+   "form": "10-K",
+   "filing_date": "2026-02-24",
+   "seconds": 3.2,
+   "chars": 368283,
+   "served_bytes": 370014,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.005,
+   "lines": 1052,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 370014,
+   "parts": 3,
+   "part_bytes": [
+    145352,
+    188491,
+    36175
+   ],
+   "part_bytes_checked": [
+    145352,
+    188491,
+    36175
+   ],
+   "part_payload_bytes": [
+    145845,
+    188984,
+    36668
+   ],
+   "cuts": [
+    "blank_line",
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"prmainonly4q2025earningsprd.jpg\" src=\"prmainonly4q2025earningsprd.jpg\"><img alt=\"prmain"
+  },
+  {
+   "form": "10-Q",
+   "filing_date": "2025-11-06",
+   "seconds": 3.3,
+   "chars": 253646,
+   "served_bytes": 254720,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.004,
+   "lines": 773,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 254720,
+   "parts": 2,
+   "part_bytes": [
+    192589,
+    62133
+   ],
+   "part_bytes_checked": [
+    192589,
+    62133
+   ],
+   "part_payload_bytes": [
+    193082,
+    62626
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a3q2025earningspressreleas.jpg\" src=\"a3q2025earningspressreleas.jpg\"><img alt=\"a3q2025e"
+  },
+  {
+   "form": "10-Q",
+   "filing_date": "2025-08-07",
+   "seconds": 2.7,
+   "chars": 249636,
+   "served_bytes": 250636,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.004,
+   "lines": 767,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 250636,
+   "parts": 2,
+   "part_bytes": [
+    188506,
+    62132
+   ],
+   "part_bytes_checked": [
+    188506,
+    62132
+   ],
+   "part_payload_bytes": [
+    188999,
+    62625
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a2q2025earningspressreleast.jpg\" src=\"a2q2025earningspressreleast.jpg\"><img alt=\"a2q202"
+  },
+  {
+   "form": "10-Q",
+   "filing_date": "2025-05-01",
+   "seconds": 2.7,
+   "chars": 209639,
+   "served_bytes": 210508,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.004,
+   "lines": 690,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 210508,
+   "parts": 2,
+   "part_bytes": [
+    192721,
+    17789
+   ],
+   "part_bytes_checked": [
+    192721,
+    17789
+   ],
+   "part_payload_bytes": [
+    193214,
+    18282
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a1q2025earningspressreleasd.jpg\" src=\"a1q2025earningspressreleasd.jpg\"><img alt=\"a1q202"
+  },
+  {
+   "form": "10-K",
+   "filing_date": "2025-02-27",
+   "seconds": 3.6,
+   "chars": 301688,
+   "served_bytes": 303164,
+   "profile_bytes_match": true,
+   "bytes_per_char": 1.005,
+   "lines": 997,
+   "table_lines": 0,
+   "table_bytes_share": 0.0,
+   "prose_only_bytes": 303164,
+   "parts": 2,
+   "part_bytes": [
+    190201,
+    112965
+   ],
+   "part_bytes_checked": [
+    190201,
+    112965
+   ],
+   "part_payload_bytes": [
+    190694,
+    113458
+   ],
+   "cuts": [
+    "blank_line"
+   ],
+   "cuts_inside_table": 0,
+   "lossless": true,
+   "head": "Document\n\nEXHIBIT 99.1\n<img alt=\"a4q2024earningspressreleast.jpg\" src=\"a4q2024earningspressreleast.jpg\"><img alt=\"a4q202"
+  }
+ ],
+ "verdict": {
+  "C1_lossless": true,
+  "C2_under_limit": true,
+  "C3_max_parts": true,
+  "C4_cuts": {
+   "total": 9,
+   "blank_line": 9,
+   "end_of_line": 0,
+   "mid_line": 0,
+   "inside_table": 0
+  },
+  "B_prose_only_max_bytes": 370014,
+  "max_cache_text_bytes": 370014,
+  "retained": "A"
+ }
+}

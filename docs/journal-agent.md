@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 03:55 UTC — pilote local (Opus) : 13-2b, le texte des documents de résultats servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 03:34), posé à 03:35 UTC. `front#144` (F3-d) ouverte par le réveil pilote précédent à 03:33, CI en cours : laissée au pilote. Aucune PR back, aucun ticket `arbitrage`.
+- **Étape** : F3-d déjà en PR → ligne back suivante, **13-2b**.
+- **Fait** : route `/ticker/{s}/earnings-documents` (la liste appariée sans paramètre ; un document entier avec `accession` et `document`), lecture `edgartools` sous `SEC_LIMITER` et plafond de 18 s, cache 30 jours, outil `ticker_earnings_documents` (118). 25 tests, dont K3 rejoué sur le gel de 13-1.
+- **Vérifié à la SEC par le chemin de l'application** : communiqué KEX servi (35 151 car.), EOG refusé `exceeds_payload_limit` à 258 921 car. (le gel de 13-1), MD&A MPWR 26 975 car. (13-1 §5.2), TTAN `mdna_not_extracted` ; 1,3 à 4,7 s par document. La vérification au MCP suit le déploiement.
+- **Obstacle** : `git mktree <fichier` refusé hors du dépôt, même dans `.git/` ; le `printf … | git mktree` de la doctrine passe.
+- **Suite** : 13-2c (coupe du communiqué d'EOG) ; côté front, F3-d noté livré après `front#144`, puis F3-e.
+
 ## 2026-11-23 03:20 UTC — réveil cloud : 13-2 découpé, 13-2a livré (`#485`)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 03:04 UTC. `#484` (D14-b-2, pilote) ouverte, CI en cours ; aucun ticket `arbitrage`. **`#484` fusionnée par Daoudi à 03:11** pendant le réveil ; ma branche l'a intégrée (conflit sur l'état seul, levé par `format_etat_chantiers`).

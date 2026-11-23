@@ -53,6 +53,7 @@ from app.services import (
     calendar_dates,
     comment_letters,
     dcf,
+    earnings_documents,
     equity_models,
     eur_equivalent,
     filing_alerts,
@@ -2878,6 +2879,71 @@ async def get_comment_letters(
     return await _route(
         symbol,
         "comment_letters",
+        fmp_func=None,
+        edgar_func=_fetch,
+        yf_func=None,
+        plan=plan,
+    )
+
+
+@router.get("/{symbol}/earnings-documents")
+async def get_earnings_documents(
+    symbol: str,
+    accession: str | None = Query(None, description="Accession d'un rapport servi"),
+    document: str | None = Query(None, pattern="^(release|mdna)$"),
+    services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
+) -> dict[str, Any]:
+    """Documents de résultats : chaque rapport, son communiqué, et leur texte.
+
+    **Sans paramètre** : les 8 derniers `10-Q`/`10-K` d'origine, chacun apparié
+    au 8-K 2.02 qui porte son communiqué (`earnings_documents.pair_reports`,
+    56 sur 56 rejoués sur la Phase 0) ; lu dans l'index RÉSOLU déjà caché par
+    `/filings`, aucun appel de plus. Un déposant étranger sort `profile:
+    "foreign"` et une raison nommée, jamais un `6-K` pris au hasard.
+
+    **Avec `accession` (un rapport de la liste) et `document`** : le texte
+    ENTIER d'un seul document — `release`, la pièce de communiqué du 8-K
+    apparié, ou `mdna`, la Partie I rubrique 2 du 10-Q / la rubrique 7 du
+    10-K. Un par appel, pour tenir sous le plafond du relais MCP. Sinon
+    `text: null` et `unavailable_reason` : `mdna_not_extracted` (EOG, TTAN,
+    MPWR en 13-1, jamais remplacé par « Item 2 »), `exceeds_payload_limit`
+    (les communiqués d'EOG, 210 à 370 Ko), `no_press_release_exhibit`,
+    `document_unreadable` avec `error_class`.
+
+    `accession` sans `document`, ou l'inverse → 422 ; une accession hors des
+    rapports servis → 404. Non-US → 404 `out_of_coverage`.
+    """
+    if (accession is None) != (document is None):
+        raise HTTPException(422, "`accession` et `document` vont ensemble")
+    _, edgar, _ = services
+    plan = await _require_sec_cik_coverage(
+        symbol, "Documents de résultats SEC", "earnings_documents", edgar
+    )
+
+    async def _fetch(s: str) -> dict[str, Any]:
+        index, cik_source = await edgar.get_submissions_resolved(s)
+        filings = index.get("filings") if isinstance(index, dict) else None
+        recent = filings.get("recent") if isinstance(filings, dict) else None
+        pairs = earnings_documents.pair_reports(recent or {})
+        if accession is None:
+            pairs["cik_source"] = cik_source
+            return pairs
+        report = earnings_documents.find_report(pairs, accession)
+        if report is None:
+            raise HTTPException(
+                404,
+                f"{accession} n'est pas un des rapports servis par "
+                f"/ticker/{s}/earnings-documents",
+            )
+        payload = await edgar.get_earnings_document(
+            s, report, document, index.get("cik")
+        )
+        payload["cik_source"] = cik_source
+        return payload
+
+    return await _route(
+        symbol,
+        "earnings_documents",
         fmp_func=None,
         edgar_func=_fetch,
         yf_func=None,

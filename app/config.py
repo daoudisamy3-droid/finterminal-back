@@ -454,6 +454,11 @@ CACHE_TTL: dict[str, int] = {
     # janvier à mai. 90 jours serviraient le proxy de l'an dernier pendant
     # deux mois précisément dans la fenêtre où il est remplacé.
     "governance": 604800,
+    # Un document de résultats (communiqué ou MD&A, 13-2b), par accession.
+    # 30 jours : un dépôt EDGAR publié ne change plus — un correctif est un
+    # AUTRE dépôt (`/A`), donc une autre clé. Le TTL ne borne que la place
+    # en cache (jusqu'à 200 Ko par document).
+    "earnings_document": 2592000,
     # Composition d'un fonds (`funds_data`). 24 h, et le TTL se cale comme
     # partout sur la fréquence de CHANGEMENT : BlackRock publie le portefeuille
     # d'ISDW mensuellement, et le ratio de frais change au mieux une fois l'an.

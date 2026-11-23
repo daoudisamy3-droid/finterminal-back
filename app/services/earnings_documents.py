@@ -2,9 +2,10 @@
 
 Logique PURE, aucun appel réseau. Le module reçoit l'index `submissions` déjà
 téléchargé et caché par `/filings` (`EDGARService.get_submissions_resolved`) et
-apparie chaque rapport périodique à son communiqué de résultats. C'est le
-premier morceau du lot 13-2 ; la lecture du TEXTE (pièce `EX-99.1`, MD&A) et la
-route viennent après lui, et partent de ce qu'il rend.
+apparie chaque rapport périodique à son communiqué de résultats (13-2a). La
+lecture du TEXTE (pièce de communiqué, MD&A) se fait dans `EDGARService`
+(13-2b) ; ce module décide, sans réseau, de ce qui en est servi
+(`document_payload`, en fin de fichier).
 
 --------------------------------------------------------------------------
 LA RÈGLE, ET CE QUI L'A TRANCHÉE
@@ -40,6 +41,7 @@ Il sort `profile: "foreign"` et `reports: []` avec la raison
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 #: Les rapports appariés : les formulaires d'ORIGINE. Un avenant `/A` porte une
@@ -160,3 +162,105 @@ def pair_reports(recent: dict[str, Any], limit: int = DEFAULT_LIMIT) -> dict[str
         "other_item_202": others,
         "unavailable_reason": None,
     }
+
+
+# --------------------------------------------------------------------------
+# 13-2b — LE TEXTE D'UN DOCUMENT, UN PAR APPEL
+# --------------------------------------------------------------------------
+# La lecture elle-même (edgartools, réseau) vit dans `EDGARService` ; ce qui
+# suit décide de ce qui est servi à partir de ce qu'elle rend, sans réseau.
+
+#: Les deux documents lisibles d'un rapport : le communiqué (la pièce du 8-K
+#: apparié) et le MD&A du rapport lui-même.
+DOCUMENTS = ("release", "mdna")
+
+#: K4 de 13-1 (`resultats-texte.md` §4) : un MD&A est « extrait » à 2 000
+#: caractères au moins. En dessous, `edgartools` a rendu autre chose que la
+#: section — mesuré sur TTAN et MPWR, `obj["Item 2"]` rend 766 et 1 043
+#: caractères de la Partie II. Jamais de repli sur « Item 2 ».
+MDNA_MIN_CHARS = 2_000
+
+#: Le plafond du relais MCP (`app.mcp_server.PAYLOAD_LIMIT_BYTES`, recopié ici
+#: pour ne pas importer le serveur MCP dans un module pur ; un test épingle
+#: l'égalité). Au-delà, le relais refuse la réponse entière.
+PAYLOAD_LIMIT_BYTES = 200 * 1024
+#: Réserve pour l'enveloppe `{source, data, symbol, family}` de la route
+#: (moins de 100 octets) : le texte se juge sur le payload servi, pas seul.
+ENVELOPE_RESERVE_BYTES = 1_024
+
+REASON_NO_RELEASE_EXHIBIT = "no_press_release_exhibit"
+REASON_MDNA_NOT_EXTRACTED = "mdna_not_extracted"
+REASON_EXCEEDS_PAYLOAD_LIMIT = "exceeds_payload_limit"
+REASON_DOCUMENT_UNREADABLE = "document_unreadable"
+
+#: Les raisons qui tiennent au DOCUMENT et ne changeront pas à la relecture :
+#: elles se cachent. `document_unreadable` (une exception d'`edgartools`) non.
+CACHEABLE_REASONS = frozenset({
+    None,
+    REASON_NO_RELEASE_IN_WINDOW,
+    REASON_NO_RELEASE_EXHIBIT,
+    REASON_MDNA_NOT_EXTRACTED,
+    REASON_EXCEEDS_PAYLOAD_LIMIT,
+})
+
+
+def served_bytes(value: Any) -> int:
+    """Octets au format SERVI : JSON compact, UTF-8 (doctrine, lot 10a-3)."""
+    return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def find_report(pairs: dict[str, Any], accession: str) -> dict[str, Any] | None:
+    """Le rapport SERVI par `pair_reports` qui porte cette accession, ou None.
+
+    Seuls les rapports servis se lisent : une accession hors de la liste (un
+    8-K, un rapport plus ancien que les huit) n'est pas un rapport apparié.
+    """
+    wanted = (accession or "").strip()
+    for rep in pairs.get("reports") or []:
+        if rep.get("accession_number") == wanted:
+            return rep
+    return None
+
+
+def document_payload(
+    report: dict[str, Any],
+    document: str,
+    *,
+    source_document: dict[str, Any] | None,
+    text: str | None,
+    unavailable_reason: str | None = None,
+    error_class: str | None = None,
+) -> dict[str, Any]:
+    """Le payload d'un document lu : son texte entier, ou `null` et sa raison.
+
+    `text` est ce que la lecture a rendu, tel quel. Trois refus se décident
+    ici : un MD&A sous `MDNA_MIN_CHARS` (K4), un communiqué vide, et un texte
+    dont le payload passerait le plafond du relais — EOG, 8 communiqués de 210
+    à 370 Ko (13-1 K3), servi `null` jusqu'à 13-2c. `chars` reste servi sur un
+    refus : il dit ce qui a été trouvé.
+    """
+    chars = len(text) if text is not None else None
+    if unavailable_reason is None:
+        if document == "mdna" and (chars or 0) < MDNA_MIN_CHARS:
+            unavailable_reason = REASON_MDNA_NOT_EXTRACTED
+        elif document == "release" and not chars:
+            unavailable_reason = REASON_NO_RELEASE_EXHIBIT
+    payload = {
+        "report": {
+            k: report.get(k) for k in ("form", "report_date", "filing_date", "accession_number")
+        },
+        "document": document,
+        "source_document": source_document,
+        "text": text if unavailable_reason is None else None,
+        "chars": chars,
+        "served_bytes": None,
+        "unavailable_reason": unavailable_reason,
+        "error_class": error_class,
+    }
+    if unavailable_reason is None:
+        size = served_bytes(payload)
+        if size > PAYLOAD_LIMIT_BYTES - ENVELOPE_RESERVE_BYTES:
+            payload["text"] = None
+            payload["unavailable_reason"] = REASON_EXCEEDS_PAYLOAD_LIMIT
+        payload["served_bytes"] = size
+    return payload

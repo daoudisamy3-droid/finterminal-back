@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 05:25 UTC — pilote local (Opus) : R2-0, les trimestres 10-Q mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:51 UTC. `front#145` (F3-e) ouverte par le réveil précédent, CI verte : laissée au pilote. Aucune PR back, aucun ticket `arbitrage`.
+- **Vérifié** : 13-2c au MCP de production — `ticker_earnings_documents` EOG `parts: 2`, 258 921 caractères. Attendu tenu.
+- **Étape** : F3-e déjà en PR → ligne back **R2** (option B de `#408`), découpée en R2-0 / R2-0b / R2-1.
+- **Mesuré** (protocole poussé avant lecture, `d2fab1d`) sur l'archive `companyfacts.zip` du poste, 5 997 émetteurs, et Yahoo pour 8 titres : C1 tient (0,84 %), C2 tient (96,08 %), C4 tient (EOG 2026-06-30 retrouvé), **C3 tombe** (Q4 calculé 89,28 %), **C5 tombe** (86,82 %).
+- **Trouvé** : l'échelle de mille existe aussi dans un 10-Q strict (CIK 2186, T1 2023) ; les 29 écarts avec Yahoo sont des postes différents (EOG : 10-Q = ligne « as reported » au million près, 5 sur 5).
+- **Fait** : `#489`. Gel compressé (13,4 Mo → 0,97 Mo).
+- **Suite** : F3-f côté front (alternance), puis R2-0b — protocole neuf, postes appariés d'avance, panel disjoint.
+
 ## 2026-11-23 04:55 UTC — pilote local (Opus) : 13-2c, les communiqués d'EOG servis en parties
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:04 UTC. `#487` (F3-d noté livré) ouverte, CI en cours : laissée au pilote ; branche de travail tirée d'elle. Aucun ticket `arbitrage`.

@@ -59,8 +59,8 @@ Pour chaque émetteur, avec les fonctions **mêmes** de la route :
 Un candidat n'est lu que chez un émetteur dont `taxonomy_order` contient sa
 taxonomie.
 
-**Panel neuf** : tous les émetteurs du bulk **sauf les 24 CIK de D14-b-0**
-(`trous-de-queue-brut.json`), qui ont motivé les candidats et ne peuvent pas
+**Panel neuf** : tous les émetteurs du bulk **sauf les 23 CIK de D14-b-0**
+(`trous-de-queue-brut.json` : 24 titres, AIXA n'a pas de CIK), qui ont motivé les candidats et ne peuvent pas
 les valider. Ils sont comptés à part (`motivating`), jamais dans un critère.
 
 ## 4. Les mesures, par candidat (panel neuf)

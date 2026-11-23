@@ -1,0 +1,1265 @@
+{
+ "edgartools": "5.49.0",
+ "filed_by": "2026-11-16",
+ "issuers": {
+  "RIO": [
+   {
+    "cik": 863064,
+    "role": "table",
+    "amended_not_read": 5,
+    "reports": [
+     {
+      "form": "20-F",
+      "filing_date": "2026-02-19",
+      "accession": "0001628280-26-009531",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 2.01,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "London, United Kingdom",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "1118",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG",
+        "context": "c-23",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Perth, Australia",
+        "context": "c-23",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "1020",
+        "context": "c-23",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "20-F",
+      "filing_date": "2025-02-20",
+      "accession": "0001628280-25-006642",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 2.5,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "London, United Kingdom",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "1118",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG",
+        "context": "c-15",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Perth, Australia",
+        "context": "c-15",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "1020",
+        "context": "c-15",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "20-F",
+      "filing_date": "2024-02-23",
+      "accession": "0001628280-24-006512",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 2.22,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "London, United Kingdom",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "1118",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG",
+        "context": "c-15",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Perth, Australia",
+        "context": "c-15",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "1020",
+        "context": "c-15",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "EOG": [
+   {
+    "cik": 821189,
+    "role": "table",
+    "amended_not_read": 1,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-24",
+      "accession": "0000821189-26-000054",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.41,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "34",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "DELOITTE & TOUCHE LLP",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, Texas",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "accession": "0000821189-25-000011",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.34,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "34",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "DELOITTE & TOUCHE LLP",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, Texas",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-22",
+      "accession": "0000821189-24-000011",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.41,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "34",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "DELOITTE & TOUCHE LLP",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, Texas",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "TMDX": [
+   {
+    "cik": 1756262,
+    "role": "table",
+    "amended_not_read": 0,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-24",
+      "accession": "0001193125-26-067032",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.75,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_e2579ca9-b796-4a3c-990c-543f34116602",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "C_e2579ca9-b796-4a3c-990c-543f34116602",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "C_e2579ca9-b796-4a3c-990c-543f34116602",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Boston, Massachusetts",
+        "context": "C_e2579ca9-b796-4a3c-990c-543f34116602",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "accession": "0000950170-25-029104",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.8,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_05b1bd5f-7349-4771-8ed1-ef687b4e4120",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "C_05b1bd5f-7349-4771-8ed1-ef687b4e4120",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "C_05b1bd5f-7349-4771-8ed1-ef687b4e4120",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Boston, Massachusetts",
+        "context": "C_05b1bd5f-7349-4771-8ed1-ef687b4e4120",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-27",
+      "accession": "0000950170-24-021155",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.6,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_bcff1cdb-a229-45df-8076-7437b237c14d",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "C_bcff1cdb-a229-45df-8076-7437b237c14d",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "C_bcff1cdb-a229-45df-8076-7437b237c14d",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Boston, Massachusetts",
+        "context": "C_bcff1cdb-a229-45df-8076-7437b237c14d",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "TTAN": [
+   {
+    "cik": 1638826,
+    "role": "table",
+    "amended_not_read": 1,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-03-25",
+      "accession": "0001638826-26-000028",
+      "period": "2026-01-31",
+      "xbrl": true,
+      "seconds": 0.61,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_e66cf90b-35c9-4d6e-a5b2-48c156612025",
+        "period": "duration_2025-02-01_2026-01-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "C_e66cf90b-35c9-4d6e-a5b2-48c156612025",
+        "period": "duration_2025-02-01_2026-01-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "C_e66cf90b-35c9-4d6e-a5b2-48c156612025",
+        "period": "duration_2025-02-01_2026-01-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Los Angeles, California",
+        "context": "C_e66cf90b-35c9-4d6e-a5b2-48c156612025",
+        "period": "duration_2025-02-01_2026-01-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-04-02",
+      "accession": "0000950170-25-048834",
+      "period": "2025-01-31",
+      "xbrl": true,
+      "seconds": 0.7,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "false",
+        "context": "C_c029a071-2cb7-4d85-9657-bc90179387ea",
+        "period": "duration_2024-02-01_2025-01-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "C_c029a071-2cb7-4d85-9657-bc90179387ea",
+        "period": "duration_2024-02-01_2025-01-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "C_c029a071-2cb7-4d85-9657-bc90179387ea",
+        "period": "duration_2024-02-01_2025-01-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Los Angeles, California",
+        "context": "C_c029a071-2cb7-4d85-9657-bc90179387ea",
+        "period": "duration_2024-02-01_2025-01-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "RS": [
+   {
+    "cik": 861884,
+    "role": "table",
+    "amended_not_read": 3,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-26",
+      "accession": "0001104659-26-020651",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.44,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "Duration_1_1_2025_To_12_31_2025_Ld3wFi53Qkq_aJMpw14lJw",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "Duration_1_1_2025_To_12_31_2025_Ld3wFi53Qkq_aJMpw14lJw",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "Duration_1_1_2025_To_12_31_2025_Ld3wFi53Qkq_aJMpw14lJw",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Los Angeles, California",
+        "context": "Duration_1_1_2025_To_12_31_2025_Ld3wFi53Qkq_aJMpw14lJw",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "accession": "0001558370-25-001806",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.65,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "Duration_1_1_2024_To_12_31_2024_UKP-TzB9rE6i9Xm4yyRr0w",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "Duration_1_1_2024_To_12_31_2024_UKP-TzB9rE6i9Xm4yyRr0w",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "Duration_1_1_2024_To_12_31_2024_UKP-TzB9rE6i9Xm4yyRr0w",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Los Angeles, California",
+        "context": "Duration_1_1_2024_To_12_31_2024_UKP-TzB9rE6i9Xm4yyRr0w",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-29",
+      "accession": "0001558370-24-002166",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.36,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "Duration_1_1_2023_To_12_31_2023_7RKioFwh1EKm2Ws7-u_fOA",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "Duration_1_1_2023_To_12_31_2023_7RKioFwh1EKm2Ws7-u_fOA",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "Duration_1_1_2023_To_12_31_2023_7RKioFwh1EKm2Ws7-u_fOA",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Los Angeles, California",
+        "context": "Duration_1_1_2023_To_12_31_2023_7RKioFwh1EKm2Ws7-u_fOA",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "MPWR": [
+   {
+    "cik": 1280452,
+    "role": "table",
+    "amended_not_read": 2,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-27",
+      "accession": "0001437749-26-006113",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.58,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "42",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "Ernst & Young LLP",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "San Jose, California",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-03-03",
+      "accession": "0001437749-25-005903",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.64,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "Ernst & Young LLP",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "San Mateo, California",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "42",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-29",
+      "accession": "0001437749-24-006133",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.61,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "42",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "Ernst & Young LLP",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "San Jose, California",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "KEX": [
+   {
+    "cik": 56047,
+    "role": "table",
+    "amended_not_read": 1,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-17",
+      "accession": "0001193125-26-054016",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.7,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_8cfa46b8-11e2-435f-bb26-99a13b77a08e",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "C_8cfa46b8-11e2-435f-bb26-99a13b77a08e",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, TX",
+        "context": "C_8cfa46b8-11e2-435f-bb26-99a13b77a08e",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "C_8cfa46b8-11e2-435f-bb26-99a13b77a08e",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-18",
+      "accession": "0000950170-25-022012",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.6,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_0a2a07af-efa2-4a48-acc5-86c2950a9011",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "C_0a2a07af-efa2-4a48-acc5-86c2950a9011",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, TX",
+        "context": "C_0a2a07af-efa2-4a48-acc5-86c2950a9011",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "C_0a2a07af-efa2-4a48-acc5-86c2950a9011",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-20",
+      "accession": "0000950170-24-016786",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.64,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "C_7c2a4481-119f-440c-b5ff-2ce8dc0a7b7d",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "C_7c2a4481-119f-440c-b5ff-2ce8dc0a7b7d",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, TX",
+        "context": "C_7c2a4481-119f-440c-b5ff-2ce8dc0a7b7d",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "C_7c2a4481-119f-440c-b5ff-2ce8dc0a7b7d",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ARDX": [
+   {
+    "cik": 1437402,
+    "role": "table",
+    "amended_not_read": 1,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-19",
+      "accession": "0001437402-26-000013",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.49,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "42",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "Ernst & Young LLP",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Boston, Massachusetts",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-20",
+      "accession": "0001628280-25-006653",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.57,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "42",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "Ernst & Young LLP",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Boston, MA",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-22",
+      "accession": "0001628280-24-006393",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.73,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "42",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "Ernst & Young LLP",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Boston, MA",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "XOM": [
+   {
+    "cik": 2115436,
+    "role": "table",
+    "amended_not_read": 0,
+    "reports": []
+   },
+   {
+    "cik": 34088,
+    "role": "declaring",
+    "amended_not_read": 1,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-02-18",
+      "accession": "0000034088-26-000045",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.68,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, Texas",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-19",
+      "accession": "0000034088-25-000010",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.87,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, Texas",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-28",
+      "accession": "0000034088-24-000018",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.86,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "238",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "PricewaterhouseCoopers LLP",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Houston, Texas",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "CLBK": [
+   {
+    "cik": 2115119,
+    "role": "table",
+    "amended_not_read": 0,
+    "reports": []
+   },
+   {
+    "cik": 1723596,
+    "role": "declaring",
+    "amended_not_read": 2,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-03-06",
+      "accession": "0001723596-26-000010",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.99,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "New York, New York",
+        "context": "c-1",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-03-03",
+      "accession": "0001723596-25-000061",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 1.12,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "New York, New York",
+        "context": "c-1",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-29",
+      "accession": "0001723596-24-000075",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 1.41,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "true",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Short Hills, New Jersey",
+        "context": "c-1",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "DMRC": [
+   {
+    "cik": 2119322,
+    "role": "table",
+    "amended_not_read": 0,
+    "reports": []
+   },
+   {
+    "cik": 1438231,
+    "role": "declaring",
+    "amended_not_read": 3,
+    "reports": [
+     {
+      "form": "10-K",
+      "filing_date": "2026-03-11",
+      "accession": "0001437749-26-007793",
+      "period": "2025-12-31",
+      "xbrl": true,
+      "seconds": 0.46,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "false",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Portland, Oregon",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "d_2025-01-01_2025-12-31",
+        "period": "duration_2025-01-01_2025-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2025-02-27",
+      "accession": "0001437749-25-005471",
+      "period": "2024-12-31",
+      "xbrl": true,
+      "seconds": 0.4,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "false",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG LLP",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Portland, Oregon",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "d_2024-01-01_2024-12-31",
+        "period": "duration_2024-01-01_2024-12-31"
+       }
+      ]
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2024-02-29",
+      "accession": "0001437749-24-006115",
+      "period": "2023-12-31",
+      "xbrl": true,
+      "seconds": 0.43,
+      "facts": [
+       {
+        "element": "IcfrAuditorAttestationFlag",
+        "value": "false",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorName",
+        "value": "KPMG, LLP",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorLocation",
+        "value": "Portland, Oregon",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       },
+       {
+        "element": "AuditorFirmId",
+        "value": "185",
+        "context": "d_2023-01-01_2023-12-31",
+        "period": "duration_2023-01-01_2023-12-31"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

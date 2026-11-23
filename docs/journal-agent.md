@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 08:40 UTC — pilote local (Sonnet) : R12-0, l'auditeur lu à la SEC
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (la branche `verrou-agent` existait déjà, vide : le verrou se pose avec elle pour parent), posé à 08:16 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`. `front#147` (R2-3) ouverte à 08:14 UTC par le réveil précédent, CI en cours : laissée au pilote.
+- **Étape** : R2-3 déjà en PR côté front → première ligne back `PRÊT` : **R12-0** (la sonde était livrée depuis le 16/11, il manquait la lecture).
+- **Fait** : `scripts.measure_auditeur --fetch` depuis le pilote, 32 rapports annuels, 0 erreur ; `auditeur-brut.json` et `auditeur.json` committés, §5 de `docs/phase0/auditeur.md` rempli.
+- **Mesuré** : C1 11/11 ; `AuditorInfo` n'a rien fabriqué ici ; XOM, CLBK, DMRC à lire sur le CIK déclarant ; RIO à deux cabinets (liste) ; médiane 0,64 s, maximum 2,5 s.
+- **Suite** : R12-1 (le bloc dans `/quality`), débloquée ; R2-3 passe `LIVRÉ` après la fusion de `front#147`.
+
 ## 2026-11-23 07:50 UTC — pilote local (Opus) : R2-2, les trimestres 10-Q servis
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 07:03 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

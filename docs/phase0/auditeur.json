@@ -1,0 +1,1655 @@
+{
+ "edgartools": "5.49.0",
+ "filed_by": "2026-11-16",
+ "issuers": {
+  "RIO": {
+   "ciks": [
+    {
+     "cik": 863064,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 5,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 863064,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "20-F",
+     "filing_date": "2026-02-19",
+     "accession": "0001628280-26-009531",
+     "status": "read",
+     "error": null,
+     "seconds": 2.01,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP",
+       "KPMG"
+      ],
+      "AuditorLocation": [
+       "London, United Kingdom",
+       "Perth, Australia"
+      ],
+      "AuditorFirmId": [
+       "1118",
+       "1020"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 169
+    },
+    {
+     "form": "20-F",
+     "filing_date": "2025-02-20",
+     "accession": "0001628280-25-006642",
+     "status": "read",
+     "error": null,
+     "seconds": 2.5,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP",
+       "KPMG"
+      ],
+      "AuditorLocation": [
+       "London, United Kingdom",
+       "Perth, Australia"
+      ],
+      "AuditorFirmId": [
+       "1118",
+       "1020"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 169
+    },
+    {
+     "form": "20-F",
+     "filing_date": "2024-02-23",
+     "accession": "0001628280-24-006512",
+     "status": "read",
+     "error": null,
+     "seconds": 2.22,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP",
+       "KPMG"
+      ],
+      "AuditorLocation": [
+       "London, United Kingdom",
+       "Perth, Australia"
+      ],
+      "AuditorFirmId": [
+       "1118",
+       "1020"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 169
+    }
+   ],
+   "latest": {
+    "form": "20-F",
+    "filing_date": "2026-02-19",
+    "accession": "0001628280-26-009531",
+    "status": "read",
+    "error": null,
+    "seconds": 2.01,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "KPMG LLP",
+      "KPMG"
+     ],
+     "AuditorLocation": [
+      "London, United Kingdom",
+      "Perth, Australia"
+     ],
+     "AuditorFirmId": [
+      "1118",
+      "1020"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 169
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": false
+   },
+   "plural": [
+    {
+     "filing_date": "2026-02-19",
+     "elements": [
+      "AuditorName",
+      "AuditorLocation",
+      "AuditorFirmId"
+     ]
+    },
+    {
+     "filing_date": "2025-02-20",
+     "elements": [
+      "AuditorName",
+      "AuditorLocation",
+      "AuditorFirmId"
+     ]
+    },
+    {
+     "filing_date": "2024-02-23",
+     "elements": [
+      "AuditorName",
+      "AuditorLocation",
+      "AuditorFirmId"
+     ]
+    }
+   ]
+  },
+  "EOG": {
+   "ciks": [
+    {
+     "cik": 821189,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 1,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 821189,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-24",
+     "accession": "0000821189-26-000054",
+     "status": "read",
+     "error": null,
+     "seconds": 0.41,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "DELOITTE & TOUCHE LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, Texas"
+      ],
+      "AuditorFirmId": [
+       "34"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 139
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-27",
+     "accession": "0000821189-25-000011",
+     "status": "read",
+     "error": null,
+     "seconds": 0.34,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "DELOITTE & TOUCHE LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, Texas"
+      ],
+      "AuditorFirmId": [
+       "34"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 139
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-22",
+     "accession": "0000821189-24-000011",
+     "status": "read",
+     "error": null,
+     "seconds": 0.41,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "DELOITTE & TOUCHE LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, Texas"
+      ],
+      "AuditorFirmId": [
+       "34"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 139
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-24",
+    "accession": "0000821189-26-000054",
+    "status": "read",
+    "error": null,
+    "seconds": 0.41,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "DELOITTE & TOUCHE LLP"
+     ],
+     "AuditorLocation": [
+      "Houston, Texas"
+     ],
+     "AuditorFirmId": [
+      "34"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 139
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "TMDX": {
+   "ciks": [
+    {
+     "cik": 1756262,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 0,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 1756262,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-24",
+     "accession": "0001193125-26-067032",
+     "status": "read",
+     "error": null,
+     "seconds": 0.75,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Boston, Massachusetts"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 152
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-27",
+     "accession": "0000950170-25-029104",
+     "status": "read",
+     "error": null,
+     "seconds": 0.8,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Boston, Massachusetts"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 152
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-27",
+     "accession": "0000950170-24-021155",
+     "status": "read",
+     "error": null,
+     "seconds": 0.6,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Boston, Massachusetts"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 152
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-24",
+    "accession": "0001193125-26-067032",
+    "status": "read",
+    "error": null,
+    "seconds": 0.75,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "PricewaterhouseCoopers LLP"
+     ],
+     "AuditorLocation": [
+      "Boston, Massachusetts"
+     ],
+     "AuditorFirmId": [
+      "238"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 152
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "TTAN": {
+   "ciks": [
+    {
+     "cik": 1638826,
+     "role": "table",
+     "annual_reports": 2,
+     "amended_not_read": 1,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 1638826,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-03-25",
+     "accession": "0001638826-26-000028",
+     "status": "read",
+     "error": null,
+     "seconds": 0.61,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Los Angeles, California"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 154
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-04-02",
+     "accession": "0000950170-25-048834",
+     "status": "read",
+     "error": null,
+     "seconds": 0.7,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Los Angeles, California"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "false"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 155
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-03-25",
+    "accession": "0001638826-26-000028",
+    "status": "read",
+    "error": null,
+    "seconds": 0.61,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "PricewaterhouseCoopers LLP"
+     ],
+     "AuditorLocation": [
+      "Los Angeles, California"
+     ],
+     "AuditorFirmId": [
+      "238"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 154
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "RS": {
+   "ciks": [
+    {
+     "cik": 861884,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 3,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 861884,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-26",
+     "accession": "0001104659-26-020651",
+     "status": "read",
+     "error": null,
+     "seconds": 0.44,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Los Angeles, California"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 137
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-27",
+     "accession": "0001558370-25-001806",
+     "status": "read",
+     "error": null,
+     "seconds": 0.65,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Los Angeles, California"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 136
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-29",
+     "accession": "0001558370-24-002166",
+     "status": "read",
+     "error": null,
+     "seconds": 0.36,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Los Angeles, California"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 137
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-26",
+    "accession": "0001104659-26-020651",
+    "status": "read",
+    "error": null,
+    "seconds": 0.44,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "KPMG LLP"
+     ],
+     "AuditorLocation": [
+      "Los Angeles, California"
+     ],
+     "AuditorFirmId": [
+      "185"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 137
+   },
+   "stability": {
+    "name_changes": true,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": true
+   },
+   "plural": []
+  },
+  "MPWR": {
+   "ciks": [
+    {
+     "cik": 1280452,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 2,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 1280452,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-27",
+     "accession": "0001437749-26-006113",
+     "status": "read",
+     "error": null,
+     "seconds": 0.58,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "Ernst & Young LLP"
+      ],
+      "AuditorLocation": [
+       "San Jose, California"
+      ],
+      "AuditorFirmId": [
+       "42"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 141
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-03-03",
+     "accession": "0001437749-25-005903",
+     "status": "read",
+     "error": null,
+     "seconds": 0.64,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "Ernst & Young LLP"
+      ],
+      "AuditorLocation": [
+       "San Mateo, California"
+      ],
+      "AuditorFirmId": [
+       "42"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 142
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-29",
+     "accession": "0001437749-24-006133",
+     "status": "read",
+     "error": null,
+     "seconds": 0.61,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "Ernst & Young LLP"
+      ],
+      "AuditorLocation": [
+       "San Jose, California"
+      ],
+      "AuditorFirmId": [
+       "42"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 141
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-27",
+    "accession": "0001437749-26-006113",
+    "status": "read",
+    "error": null,
+    "seconds": 0.58,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "Ernst & Young LLP"
+     ],
+     "AuditorLocation": [
+      "San Jose, California"
+     ],
+     "AuditorFirmId": [
+      "42"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 141
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": true,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "KEX": {
+   "ciks": [
+    {
+     "cik": 56047,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 1,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 56047,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-17",
+     "accession": "0001193125-26-054016",
+     "status": "read",
+     "error": null,
+     "seconds": 0.7,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, TX"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 124
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-18",
+     "accession": "0000950170-25-022012",
+     "status": "read",
+     "error": null,
+     "seconds": 0.6,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, TX"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 124
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-20",
+     "accession": "0000950170-24-016786",
+     "status": "read",
+     "error": null,
+     "seconds": 0.64,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, TX"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 124
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-17",
+    "accession": "0001193125-26-054016",
+    "status": "read",
+    "error": null,
+    "seconds": 0.7,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "KPMG LLP"
+     ],
+     "AuditorLocation": [
+      "Houston, TX"
+     ],
+     "AuditorFirmId": [
+      "185"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 124
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "ARDX": {
+   "ciks": [
+    {
+     "cik": 1437402,
+     "role": "table",
+     "annual_reports": 3,
+     "amended_not_read": 1,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 1437402,
+    "role": "table"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-19",
+     "accession": "0001437402-26-000013",
+     "status": "read",
+     "error": null,
+     "seconds": 0.49,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "Ernst & Young LLP"
+      ],
+      "AuditorLocation": [
+       "Boston, Massachusetts"
+      ],
+      "AuditorFirmId": [
+       "42"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 142
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-20",
+     "accession": "0001628280-25-006653",
+     "status": "read",
+     "error": null,
+     "seconds": 0.57,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "Ernst & Young LLP"
+      ],
+      "AuditorLocation": [
+       "Boston, MA"
+      ],
+      "AuditorFirmId": [
+       "42"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 131
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-22",
+     "accession": "0001628280-24-006393",
+     "status": "read",
+     "error": null,
+     "seconds": 0.73,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "Ernst & Young LLP"
+      ],
+      "AuditorLocation": [
+       "Boston, MA"
+      ],
+      "AuditorFirmId": [
+       "42"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 131
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-19",
+    "accession": "0001437402-26-000013",
+    "status": "read",
+    "error": null,
+    "seconds": 0.49,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "Ernst & Young LLP"
+     ],
+     "AuditorLocation": [
+      "Boston, Massachusetts"
+     ],
+     "AuditorFirmId": [
+      "42"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 142
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": true,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "XOM": {
+   "ciks": [
+    {
+     "cik": 2115436,
+     "role": "table",
+     "annual_reports": 0,
+     "amended_not_read": 0,
+     "error": null
+    },
+    {
+     "cik": 34088,
+     "role": "declaring",
+     "annual_reports": 3,
+     "amended_not_read": 1,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 34088,
+    "role": "declaring"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-02-18",
+     "accession": "0000034088-26-000045",
+     "status": "read",
+     "error": null,
+     "seconds": 0.68,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, Texas"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 145
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-19",
+     "accession": "0000034088-25-000010",
+     "status": "read",
+     "error": null,
+     "seconds": 0.87,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, Texas"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 145
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-28",
+     "accession": "0000034088-24-000018",
+     "status": "read",
+     "error": null,
+     "seconds": 0.86,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "PricewaterhouseCoopers LLP"
+      ],
+      "AuditorLocation": [
+       "Houston, Texas"
+      ],
+      "AuditorFirmId": [
+       "238"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 145
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-02-18",
+    "accession": "0000034088-26-000045",
+    "status": "read",
+    "error": null,
+    "seconds": 0.68,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "PricewaterhouseCoopers LLP"
+     ],
+     "AuditorLocation": [
+      "Houston, Texas"
+     ],
+     "AuditorFirmId": [
+      "238"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 145
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "CLBK": {
+   "ciks": [
+    {
+     "cik": 2115119,
+     "role": "table",
+     "annual_reports": 0,
+     "amended_not_read": 0,
+     "error": null
+    },
+    {
+     "cik": 1723596,
+     "role": "declaring",
+     "annual_reports": 3,
+     "amended_not_read": 2,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 1723596,
+    "role": "declaring"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-03-06",
+     "accession": "0001723596-26-000010",
+     "status": "read",
+     "error": null,
+     "seconds": 0.99,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "New York, New York"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 131
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-03-03",
+     "accession": "0001723596-25-000061",
+     "status": "read",
+     "error": null,
+     "seconds": 1.12,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "New York, New York"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 131
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-29",
+     "accession": "0001723596-24-000075",
+     "status": "read",
+     "error": null,
+     "seconds": 1.41,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Short Hills, New Jersey"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "true"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 136
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-03-06",
+    "accession": "0001723596-26-000010",
+    "status": "read",
+    "error": null,
+    "seconds": 0.99,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "KPMG LLP"
+     ],
+     "AuditorLocation": [
+      "New York, New York"
+     ],
+     "AuditorFirmId": [
+      "185"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "true"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 131
+   },
+   "stability": {
+    "name_changes": false,
+    "firm_id_changes": false,
+    "location_changes": true,
+    "same_firm_spelling_varies": false
+   },
+   "plural": []
+  },
+  "DMRC": {
+   "ciks": [
+    {
+     "cik": 2119322,
+     "role": "table",
+     "annual_reports": 0,
+     "amended_not_read": 0,
+     "error": null
+    },
+    {
+     "cik": 1438231,
+     "role": "declaring",
+     "annual_reports": 3,
+     "amended_not_read": 3,
+     "error": null
+    }
+   ],
+   "cik_read": {
+    "cik": 1438231,
+    "role": "declaring"
+   },
+   "reports": [
+    {
+     "form": "10-K",
+     "filing_date": "2026-03-11",
+     "accession": "0001437749-26-007793",
+     "status": "read",
+     "error": null,
+     "seconds": 0.46,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Portland, Oregon"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "false"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 130
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2025-02-27",
+     "accession": "0001437749-25-005471",
+     "status": "read",
+     "error": null,
+     "seconds": 0.4,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG LLP"
+      ],
+      "AuditorLocation": [
+       "Portland, Oregon"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "false"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 130
+    },
+    {
+     "form": "10-K",
+     "filing_date": "2024-02-29",
+     "accession": "0001437749-24-006115",
+     "status": "read",
+     "error": null,
+     "seconds": 0.43,
+     "present": {
+      "AuditorName": true,
+      "AuditorLocation": true,
+      "AuditorFirmId": true,
+      "IcfrAuditorAttestationFlag": true
+     },
+     "values": {
+      "AuditorName": [
+       "KPMG, LLP"
+      ],
+      "AuditorLocation": [
+       "Portland, Oregon"
+      ],
+      "AuditorFirmId": [
+       "185"
+      ],
+      "IcfrAuditorAttestationFlag": [
+       "false"
+      ]
+     },
+     "fabricated_by_auditor_info": [],
+     "block_bytes": 131
+    }
+   ],
+   "latest": {
+    "form": "10-K",
+    "filing_date": "2026-03-11",
+    "accession": "0001437749-26-007793",
+    "status": "read",
+    "error": null,
+    "seconds": 0.46,
+    "present": {
+     "AuditorName": true,
+     "AuditorLocation": true,
+     "AuditorFirmId": true,
+     "IcfrAuditorAttestationFlag": true
+    },
+    "values": {
+     "AuditorName": [
+      "KPMG LLP"
+     ],
+     "AuditorLocation": [
+      "Portland, Oregon"
+     ],
+     "AuditorFirmId": [
+      "185"
+     ],
+     "IcfrAuditorAttestationFlag": [
+      "false"
+     ]
+    },
+    "fabricated_by_auditor_info": [],
+    "block_bytes": 130
+   },
+   "stability": {
+    "name_changes": true,
+    "firm_id_changes": false,
+    "location_changes": false,
+    "same_firm_spelling_varies": true
+   },
+   "plural": []
+  }
+ },
+ "panel": {
+  "latest_covered": {
+   "AuditorName": 11,
+   "AuditorLocation": 11,
+   "AuditorFirmId": 11,
+   "IcfrAuditorAttestationFlag": 11
+  },
+  "latest_missing": {
+   "AuditorName": [],
+   "AuditorLocation": [],
+   "AuditorFirmId": [],
+   "IcfrAuditorAttestationFlag": []
+  },
+  "reports_read": 32,
+  "reports_error": 0,
+  "reports_no_xbrl": 0,
+  "fabricated": [],
+  "seconds": {
+   "n": 32,
+   "median": 0.64,
+   "max": 2.5
+  },
+  "block_bytes_max": 169
+ },
+ "verdict": {
+  "C1_passes": true,
+  "C2_auditor_info_fabricates": false,
+  "C3_declaring_cik_used": [
+   "XOM",
+   "CLBK",
+   "DMRC"
+  ],
+  "C4_list_needed": [
+   "RIO"
+  ],
+  "C5_synchronous": true
+ }
+}

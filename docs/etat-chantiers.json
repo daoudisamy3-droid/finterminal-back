@@ -1,9 +1,9 @@
 {
   "routine": [
     {
-      "statut": "AU REPOS",
-      "chantier": "—",
-      "mis_a_jour": "2026-11-23 02:55 UTC",
+      "statut": "EN COURS",
+      "chantier": "13-2a — apparier chaque rapport à son communiqué (module pur)",
+      "mis_a_jour": "2026-11-23 03:08 UTC",
       "reveil_precedent": "2026-11-23 02:04 UTC (réveil cloud) — #482 fusionnée (D14-b-1) ; D14-b-2 : sonde bulk écrite et testée, lecture du bulk à faire sur le poste",
       "reveil_prochain": "F3-d côté front (pilote local) ; D14-b-2 attend la lecture du bulk sur le poste",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
@@ -12,8 +12,8 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 213 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 265 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 214 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 267 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 0 }
   ],
@@ -72,7 +72,9 @@
     { "ref": "12-1", "type": "lot", "titre": "Actualités — la liste fermée d'événements", "etat": "BLOQUÉ", "pr": "—", "note": "arbitrage #249 sans réponse (option A par défaut : Daoudi dépose le formulaire 8-K dans docs/sources/). aucun modèle de sentiment ; le modèle reçoit la liste figée d'événements. Liste transcrite d'une source publiée (candidate : formulaire 8-K ; sec.gov en 403 sur le poste — Daoudi l'enregistre depuis son navigateur dans docs/sources/), appliquée aux seuls articles rattachés" },
     { "ref": "13-0", "type": "lot", "titre": "Documents de résultats — Phase 0 : quel dépôt porte les résultats, et quand", "etat": "LIVRÉ", "pr": "#250", "note": "Protocole poussé avant la lecture (94876f5), index de ticker_filings figé par le MCP. 56 rapports périodiques sur 56 précédés d'un 8-K 2.02 (7 titres domestiques) : le 2.02 est la clé du communiqué. Écart médian 4 jours (0 à 25) : communiqué et MD&A, deux documents datés, le même jour chez EOG, TMDX, ARDX. RIO : 52 6-K sans rubrique, null nommé. Un 2.02 n'est pas toujours un communiqué (EOG)" },
     { "ref": "13-1", "type": "lot", "titre": "Documents de résultats — Phase 0 : le texte du communiqué et du MD&A", "etat": "LIVRÉ", "pr": "#478", "note": "Lecture SEC le 2026-11-22 (22:13-22:26 UTC) depuis le pilote. K1 tenu : 56 rapports sur 56 ont un communiqué EX-99.1 apparié. K2 : la règle de 13-0 reste (le cas TMDX était une erreur de lecture). K3 : communiqué 48/56 sous 204 800 octets, les 8 d'EOG au-dessus (210 à 370 Ko) ; MD&A 45/45. K4 tombe sur EOG, TTAN, MPWR (edgartools ne trouve pas la Partie I rubrique 2). La sonde ne fige plus une panne DNS du poste" },
-    { "ref": "13-2", "type": "lot", "titre": "Documents de résultats — servir le communiqué et le MD&A", "etat": "PRÊT", "pr": null, "note": "Après 13-1. Communiqué EX-99.1 entier sauf EOG (coupe à mesurer) ; MD&A entier pour TMDX, RS, KEX, ARDX, null nommé pour EOG, TTAN, MPWR ; jamais de repli sur « Item 2 »" },
+    { "ref": "13-2a", "type": "lot", "titre": "Documents de résultats — apparier chaque rapport à son communiqué (module pur)", "etat": "LIVRÉ", "pr": "#PRNUM", "note": "Les 8 derniers 10-Q/10-K appariés au 8-K 2.02 le plus tardif de [reportDate, filingDate] ; rejoué sur l'index de 13-0 : 56 appariements sur 56 à la date près ; 2.02 non appariés servis à part avec has_item_901 ; RIO null nommé. Rien encore servi" },
+    { "ref": "13-2b", "type": "lot", "titre": "Documents de résultats — lire le communiqué et le MD&A, la route et l'outil MCP", "etat": "PRÊT", "pr": null, "note": "Contact SEC côté serveur établi (ticker_filings KEX en source edgar, 2026-11-23). Pièce de communiqué d'edgartools, MD&A Partie I rubrique 2 ou rubrique 7, null nommé pour EOG, TTAN, MPWR, jamais de repli sur « Item 2 »" },
+    { "ref": "13-2c", "type": "lot", "titre": "Documents de résultats — la coupe du communiqué d'EOG", "etat": "BLOQUÉ", "pr": null, "note": "Après 13-2b : 8 communiqués de 210 à 370 Ko, lourds par leurs tableaux ; coupe à mesurer d'abord" },
     { "ref": "14", "type": "lot", "titre": "À relever dans l'arborescence", "etat": "À LIRE", "pr": "—", "note": "le contenu de ce lot n'a pas encore été relevé ; à lire avant de l'ordonnancer" },
     { "ref": "F0", "type": "lot", "titre": "Front — Phase 0 : la couverture exacte des routes du back", "etat": "LIVRÉ", "pr": "front#116", "note": "fusionnée le 2026-11-20 à 06:36 UTC. Relevé exact : back f45f841, 130 routes lues sur l'application (pas sur la doc), 116 outils MCP ; front fc1408e, 24 routes de page. 114 routes atteintes par une page, 16 absentes rangées par cause (2 écartées avec raison, 7 nommées dans F2, 7 sans écran ni décision). Script rejouable et résultat dans docs/phase0/ du front." },
     { "ref": "F1-a", "type": "lot", "titre": "Front — lot 1 du labo, socle : Vitest et palette en variables", "etat": "LIVRÉ", "pr": "front#119", "note": "Fusionnée le 2026-11-20 à 23:04 UTC. Vitest + jsdom + Testing Library par check:unit (donc la CI), src/theme/tokens.css lu par Tailwind, markets/colors.js aligné. Build 0, 68 check:* à 0, smoke 22/22. Le socle shadcn n'est pas porté (src/components/ui/ intouchable, il ira en F1-d)." },

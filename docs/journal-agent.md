@@ -1,5 +1,22 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 13:00 UTC — pilote local (Opus) : R14-0, les fonds islamiques US lus sur N-PORT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 12:34 UTC. PR ouverte : `#505` (R12-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R12-2 (front) → première ligne back `PRÊT` : **R14-0**.
+- **Mesuré** (`--fetch`, code 0, 12:36 UTC) : C1 à C4 passent, C5 lecture à la requête (7 documents, 734 Ko, 1,77 s). ISIN ≥ 99,5 % des actions par série. Au rapport du 2026-08-31 : EOG dans SPUS et HLAL (0,20 %), CRWD dans SPUS (0,61 %), RIO dans Amana Developing World (3,69 %).
+- **Défaut de sonde trouvé en relisant** : `repPdEnd` est la fin d'exercice (2027-05-31), d'où des âges de −189 j et un C4 faussement vert ; âge lu sur `repPdDate`. C3 jugé par série (Amana Participation, sukuk seuls, hors champ). Seuils inchangés, deux tests neufs.
+- **Fait** : `#506` ; R14-1 passe `PRÊT`. Rien dans `app/`.
+- **Suite** : front (alternance) : R13-3, R38-2 ou R39-2 ; puis R14-1.
+
+## 2026-11-23 12:40 UTC — pilote local (Sonnet) : R12-2 noté livré (front#149)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (branche `verrou-agent` vide), posé à 12:29 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`.
+- **Étape** : `front#149` (R12-2) fusionnée à 12:25 UTC, sa ligne restait `PRÊT` ; aucune ligne `F…` `PRÊT`, R12-2 était la première ligne front.
+- **Fait** : R12-2 `LIVRÉ` `front#149`, compteurs mis à jour par `format_etat_chantiers` ; rien dans `app/`.
+- **À savoir** : la PR front relève que RIO sort `source_unavailable` depuis le poste (plafond de 10 s sur l'auditeur) alors que la production sert le bloc ; côté back, à surveiller.
+- **Suite** : ligne back (alternance) : R19 ou R14-0 ; fronts restants R13-3, R38-2, R39-2.
+
 ## 2026-11-23 11:50 UTC — pilote local (Opus) : R13-1b, le programme ATM servi dans /quality
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 11:26 UTC. Aucune PR ouverte (back ni front). `#502` fermé à 11:26 par l'agent sur la réponse de Daoudi (11:17) : option C.

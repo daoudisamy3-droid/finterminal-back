@@ -1,0 +1,419 @@
+{
+ "measured_on": "2026-11-23",
+ "families": {
+  "SP Funds": {
+   "series": [
+    {
+     "series": "S000067283",
+     "symbols": [
+      "SPUS"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-26",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2026-11-30",
+     "age_days": 84,
+     "filing_lag_days": 56,
+     "stale": false,
+     "positions": 219,
+     "keys": {
+      "equities": 219,
+      "isin_share": 0.9954337899543378,
+      "isin_or_cusip_share": 0.9954337899543378,
+      "key": "isin"
+     },
+     "bytes": 201849,
+     "seconds": 0.297,
+     "panel": {
+      "RIO": {
+       "held": false
+      },
+      "AIXA": {
+       "held": false
+      },
+      "EOG": {
+       "held": true,
+       "via": "isin",
+       "pct_val": 0.19935252776751397,
+       "val_usd": 6251544.96,
+       "balance": 43126.0
+      },
+      "TMDX": {
+       "held": false
+      },
+      "TTAN": {
+       "held": false
+      },
+      "CRWD": {
+       "held": true,
+       "via": "isin",
+       "pct_val": 0.6054319672390176,
+       "val_usd": 18985890.0,
+       "balance": 82190.0
+      },
+      "NVO": {
+       "held": false
+      },
+      "VOXR": {
+       "held": false
+      }
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  },
+  "Wahed HLAL": {
+   "series": [
+    {
+     "series": "S000065986",
+     "symbols": [
+      "HLAL"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-21",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2027-05-31",
+     "age_days": 84,
+     "filing_lag_days": 51,
+     "stale": false,
+     "positions": 211,
+     "keys": {
+      "equities": 211,
+      "isin_share": 1.0,
+      "isin_or_cusip_share": 1.0,
+      "key": "isin"
+     },
+     "bytes": 197778,
+     "seconds": 0.233,
+     "panel": {
+      "RIO": {
+       "held": false
+      },
+      "AIXA": {
+       "held": false
+      },
+      "EOG": {
+       "held": true,
+       "via": "isin",
+       "pct_val": 0.1966801539,
+       "val_usd": 1857662.4,
+       "balance": 12815.0
+      },
+      "TMDX": {
+       "held": false
+      },
+      "TTAN": {
+       "held": false
+      },
+      "CRWD": {
+       "held": false
+      },
+      "NVO": {
+       "held": false
+      },
+      "VOXR": {
+       "held": false
+      }
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  },
+  "Wahed UMMA": {
+   "series": [
+    {
+     "series": "S000074340",
+     "symbols": [
+      "UMMA"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-21",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2027-05-31",
+     "age_days": 84,
+     "filing_lag_days": 51,
+     "stale": false,
+     "positions": 95,
+     "keys": {
+      "equities": 94,
+      "isin_share": 1.0,
+      "isin_or_cusip_share": 1.0,
+      "key": "isin"
+     },
+     "bytes": 95825,
+     "seconds": 0.153,
+     "panel": {
+      "RIO": {
+       "held": false
+      },
+      "AIXA": {
+       "held": false
+      },
+      "EOG": {
+       "held": false
+      },
+      "TMDX": {
+       "held": false
+      },
+      "TTAN": {
+       "held": false
+      },
+      "CRWD": {
+       "held": false
+      },
+      "NVO": {
+       "held": false
+      },
+      "VOXR": {
+       "held": false
+      }
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  },
+  "Amana": {
+   "series": [
+    {
+     "series": "S000022508",
+     "symbols": [
+      "AMAGX",
+      "AMIGX"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-23",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2027-05-31",
+     "age_days": 84,
+     "filing_lag_days": 53,
+     "stale": false,
+     "positions": 35,
+     "keys": {
+      "equities": 32,
+      "isin_share": 1.0,
+      "isin_or_cusip_share": 1.0,
+      "key": "isin"
+     },
+     "bytes": 35641,
+     "seconds": 0.622,
+     "panel": {
+      "RIO": {
+       "held": false
+      },
+      "AIXA": {
+       "held": false
+      },
+      "EOG": {
+       "held": false
+      },
+      "TMDX": {
+       "held": false
+      },
+      "TTAN": {
+       "held": false
+      },
+      "CRWD": {
+       "held": false
+      },
+      "NVO": {
+       "held": false
+      },
+      "VOXR": {
+       "held": false
+      }
+     }
+    },
+    {
+     "series": "S000004772",
+     "symbols": [
+      "AMANX",
+      "AMINX"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-23",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2027-05-31",
+     "age_days": 84,
+     "filing_lag_days": 53,
+     "stale": false,
+     "positions": 34,
+     "keys": {
+      "equities": 31,
+      "isin_share": 1.0,
+      "isin_or_cusip_share": 1.0,
+      "key": "isin"
+     },
+     "bytes": 34543,
+     "seconds": 0.181,
+     "panel": {
+      "RIO": {
+       "held": false
+      },
+      "AIXA": {
+       "held": false
+      },
+      "EOG": {
+       "held": false
+      },
+      "TMDX": {
+       "held": false
+      },
+      "TTAN": {
+       "held": false
+      },
+      "CRWD": {
+       "held": false
+      },
+      "NVO": {
+       "held": false
+      },
+      "VOXR": {
+       "held": false
+      }
+     }
+    },
+    {
+     "series": "S000026568",
+     "symbols": [
+      "AMDWX",
+      "AMIDX"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-23",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2027-05-31",
+     "age_days": 84,
+     "filing_lag_days": 53,
+     "stale": false,
+     "positions": 37,
+     "keys": {
+      "equities": 34,
+      "isin_share": 1.0,
+      "isin_or_cusip_share": 1.0,
+      "key": "isin"
+     },
+     "bytes": 37929,
+     "seconds": 0.131,
+     "panel": {
+      "RIO": {
+       "held": true,
+       "via": "isin",
+       "pct_val": 3.6878087166,
+       "val_usd": 7687500.0,
+       "balance": 75000.0
+      },
+      "AIXA": {
+       "held": false
+      },
+      "EOG": {
+       "held": false
+      },
+      "TMDX": {
+       "held": false
+      },
+      "TTAN": {
+       "held": false
+      },
+      "CRWD": {
+       "held": false
+      },
+      "NVO": {
+       "held": false
+      },
+      "VOXR": {
+       "held": false
+      }
+     }
+    },
+    {
+     "series": "S000050991",
+     "symbols": [
+      "AMAPX",
+      "AMIPX"
+     ],
+     "read": true,
+     "same_series": true,
+     "form": "NPORT-P",
+     "filing_date": "2026-10-23",
+     "rep_pd_date": "2026-08-31",
+     "fiscal_year_end": "2027-05-31",
+     "age_days": 84,
+     "filing_lag_days": 53,
+     "stale": false,
+     "positions": 104,
+     "keys": {
+      "equities": 0,
+      "isin_share": null,
+      "isin_or_cusip_share": null,
+      "key": null
+     },
+     "bytes": 130398,
+     "seconds": 0.148,
+     "panel": {
+      "RIO": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "AIXA": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "EOG": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "TMDX": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "TTAN": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "CRWD": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "NVO": {
+       "held": null,
+       "reason": "no_equities"
+      },
+      "VOXR": {
+       "held": null,
+       "reason": "no_equities"
+      }
+     }
+    }
+   ],
+   "unresolved": [],
+   "ok": true
+  }
+ },
+ "C1": "passe",
+ "C2": "passe",
+ "C3": "passe",
+ "C3_out_of_scope": [
+  "S000050991"
+ ],
+ "C4": "passe",
+ "C5": {
+  "bytes": 733963,
+  "seconds": 1.765,
+  "decision": "request_time"
+ }
+}

@@ -6,7 +6,7 @@
 - **Étape prévue** : dernière livrée = R19-0 (back), aucune ligne `F…` `PRÊT` → première ligne front `PRÊT` : **R14-2**.
 - **Dette trouvée en la préparant** : `ticker_islamic_funds("EOG")` au MCP → **503 deux fois** ; la vraie route sur le poste, 503 un appel sur deux. La vérification MCP prévue après `#507` n'avait pas été faite. Dette datée d'aujourd'hui → passe devant R14-2.
 - **Mesuré** (deux protocoles poussés avant lecture) : la liste Atom `browse-edgar` dépasse les 15 s — 8 tours sur 24 en échec, en parallèle comme en série. L'index `submissions` du trust : 6 sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56.
-- **Fait** : `#PRNUM` — la route lit l'index du trust ; vraie route sans cache 8 sur 8 en 200 ; 15 tests. Le test `test_governance_cache_key_carries_a_shape_version` échoue sur le poste, **sur `main` aussi** (timeout local), sans rapport.
+- **Fait** : `#510` — la route lit l'index du trust ; vraie route sans cache 8 sur 8 en 200 ; 15 tests. Le test `test_governance_cache_key_carries_a_shape_version` échoue sur le poste, **sur `main` aussi** (timeout local), sans rapport.
 - **Suite** : après déploiement, `ticker_islamic_funds("EOG")` au MCP ; puis R14-2 (fixture `islamic_funds_2026_11_23.json` déjà produite par la route corrigée, dans `../depot-front`, non commitée).
 
 ## 2026-11-23 14:40 UTC — pilote local (Opus) : R19-0, la recherche filtrée mesurée

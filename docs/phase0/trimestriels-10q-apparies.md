@@ -105,7 +105,7 @@ python -m scripts.measure_trimestriels_10q_apparies --archive mesures/companyfac
 python -m scripts.measure_trimestriels_10q_apparies                                              # relit le figé
 ```
 
-## 6. Résultats — lus le 2026-11-23 vers 06:35 UTC, depuis le poste
+## 6. Résultats — lus le 2026-11-23 vers 05:36 UTC, depuis le poste
 
 Protocole poussé avant lecture (`e0eb53f`). Les douze membres du panel lus dans
 l'archive, Yahoo lu pour les douze. Gel :

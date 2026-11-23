@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-23 06:45 UTC — pilote local (Opus) : R2-0b, l'accord 10-Q / Yahoo, postes appariés d'avance
+## 2026-11-23 05:50 UTC — pilote local (Opus) : R2-0b, l'accord 10-Q / Yahoo, postes appariés d'avance
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:33 UTC. `#490` (F3-e noté livré) ouverte, CI en cours : laissée au pilote ; branche tirée d'elle. Aucune PR front, aucun ticket `arbitrage`.
 - **Étape** : dernière ligne livrée = F3-e (front) → ligne back **R2-0b**.

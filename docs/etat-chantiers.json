@@ -3,8 +3,8 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-23 06:45 UTC",
-      "reveil_precedent": "2026-11-23 06:45 UTC (pilote local, Opus) — R2-0b : l'accord 10-Q / Yahoo tient, postes appariés (97,89 %)",
+      "mis_a_jour": "2026-11-23 05:50 UTC",
+      "reveil_precedent": "2026-11-23 05:50 UTC (pilote local, Opus) — R2-0b : l'accord 10-Q / Yahoo tient, postes appariés (97,89 %)",
       "reveil_prochain": "alternance → F3-f côté front ; puis R2-1 côté back",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -316,7 +316,7 @@
     { "ref": "D24", "type": "dette", "titre": "l'import Excel ne connaît pas les retraits", "etat": "LIVRÉ", "pr": "#467", "note": "Mesuré le 2026-11-22 au MCP en préparant F2-g (front#135) : 46 transactions servies, dont 8 WITHDRAWAL, que _SENS_MAP de l'import ne connaît pas. Un classeur qui réimporte tout l'historique les perdrait en « sens inconnu » (purgées avec replace=true, rendues seulement dans replaced). Ajouter les libellés de retrait, et vérifier qu'aucun transaction_type servi n'est sans libellé d'import." }
   ],
   "journal": [
-    { "date": "2026-11-23 06:45 UTC", "etape": "Pilote local (Opus) : R2-0b, l'accord 10-Q / Yahoo remesuré, postes appariés d'avance", "resultat": "Sur douze titres neufs, 139 trimestres officiels sur 142 recoupent Yahoo (97,89 %), 0 erreur d'échelle ; les 3 écarts sont le chiffre d'affaires d'Exxon, qui y compte ses autres revenus. Trouvé : la règle « un seul tag » laissait le chiffre d'affaires de MSFT, JNJ, HD, NUE, NEE et JPM sans valeur ; lu période par période, 162 sur 168.", "suite": "F3-f côté front ; puis R2-1 (le témoin trimestriel servi à côté de Yahoo)." },
+    { "date": "2026-11-23 05:50 UTC", "etape": "Pilote local (Opus) : R2-0b, l'accord 10-Q / Yahoo remesuré, postes appariés d'avance", "resultat": "Sur douze titres neufs, 139 trimestres officiels sur 142 recoupent Yahoo (97,89 %), 0 erreur d'échelle ; les 3 écarts sont le chiffre d'affaires d'Exxon, qui y compte ses autres revenus. Trouvé : la règle « un seul tag » laissait le chiffre d'affaires de MSFT, JNJ, HD, NUE, NEE et JPM sans valeur ; lu période par période, 162 sur 168.", "suite": "F3-f côté front ; puis R2-1 (le témoin trimestriel servi à côté de Yahoo)." },
     { "date": "2026-11-23 05:25 UTC", "etape": "Pilote local (Opus) : R2-0, les comptes trimestriels officiels américains mesurés", "resultat": "Sur près de 6 000 sociétés, les rapports trimestriels officiels sont presque toujours à la bonne échelle et cohérents ; ils comblent le trimestre d'avril-juin 2026 d'EOG que Yahoo n'a pas. Mais le quatrième trimestre ne se reconstitue pas de façon fiable, et l'accord avec Yahoo bute sur des lignes qui ne mesurent pas la même chose.", "suite": "F3-f côté front ; R2-0b (seconde mesure, lignes appariées d'avance)" },
     { "date": "2026-11-23 04:55 UTC", "etape": "Pilote local (Opus) : 13-2c en PR", "resultat": "#488 : les 8 communiqués d'EOG servis en 2 ou 3 parties, sans perte (SHA-256 8/8), plus gros payload 193 214 octets, 9 coupes sur 9 à une ligne vide. Prose seule rejetée sur mesure : tableaux en colonnes d'espaces, 5 sur 8 au-dessus même sans espaces de fin. Outil inchangé (118), paramètre part.", "suite": "F3-e côté front ; vérifier parts: 2 sur EOG au MCP après déploiement." },
     { "date": "2026-11-23 05:45 UTC", "etape": "Pilote local (Sonnet) : F3-e passe LIVRÉ", "resultat": "front#145 (bandeau défilant) fusionnée à 05:25 UTC, build 0, 80 check:* à 0, smoke 95/95 selon sa description. Aucune PR back ouverte, aucun ticket arbitrage.", "suite": "alternance : R2-0b côté back, puis F3-f côté front." },

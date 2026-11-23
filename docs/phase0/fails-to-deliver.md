@@ -69,4 +69,40 @@ réseau. Le gel ne garde que les lignes du panel et les comptes du marché entie
 
 ## 5. Résultats
 
-*(rempli après la sonde)*
+Lu le 2026-11-23 à 22:27 UTC depuis le pilote (`--fetch`, code 0). Gel :
+`fails-to-deliver-brut.json` (44 Ko, les seules lignes du panel) ;
+résultats : `fails-to-deliver.json`. 416 fichiers listés par la page.
+
+| | résultat | verdict |
+|---|---|---|
+| C1 | **6/6** lus (`202608a` à `202610b`), 1,14 à 1,51 Mo zippés, un seul `.txt` chacun, en-tête aux six champs exact | **passe** |
+| C2 | **14/14** titres US ont au moins une ligne. De 4 jours avec défaut (KEX) à 41 (AAPL) sur 63 jours couverts ; maximum de la fenêtre : NVO 637 798 titres, AAPL 898 701 | compté |
+| C3 | **0 désaccord** : un seul CUSIP par symbole sur trois mois, et les sept CUSIP tirés des ISIN du portefeuille (VOXR, canadien, compris) sont ceux du fichier | **passe** — clé : le symbole, CUSIP servi à côté |
+| C4 | 9 à 12 dates par fichier, 63 en tout ; deux jours ouvrés absents : 2026-09-07 (Labor Day) et **2026-10-12** (Columbus Day : Bourse ouverte, banques fermées, donc aucun règlement) | le calendrier est celui des **règlements**, pas de la Bourse : un jour « couvert » se lit dans le fichier, jamais dans un calendrier boursier |
+| C5 | pire titre AAPL : 41 lignes, 2 597 octets compacts sur trois mois, **≈ 10 Ko sur un an** | **passe** (seuil 50 000) |
+| C6 | 50 332 à 66 693 lignes par fichier (12 633 à 13 395 symboles) ; **≈ 1,41 million de lignes par an** pour tout le marché | à trancher en R40-1 : l'univers suivi suffit au bloc |
+| C7 | **0/288** prix « . » sur le panel | le cas existe ailleurs (page) : `null`, jamais `0` |
+| C8 | 0 ligne sous AIXA.DE ou 6525.T. Par le nom : `AIIXY` « AIXTRON SE ADR (DEU) » (CUSIP 009606203) et `TOK` « ISHARES MSCI KOKUSAI ETF » | **ni l'un ni l'autre n'est le titre suivi** — l'ADR est un autre instrument, l'ETF un faux ami. Hors champ = `out_of_coverage`, jamais `0`, et aucun rattachement par le nom |
+| C9 | dernière date de règlement servie : **2026-10-30**, lue le 2026-11-23 : **24 jours** | conforme à la page (« about the 15th of the next month ») ; la première moitié de novembre est attendue fin novembre |
+
+**Trouvé en lisant les fichiers, hors critères :**
+
+- **Chaque fichier se termine par deux lignes de contrôle** : « Trailer record
+  count 63157 » et « Trailer total quantity of shares 2664792363 ». Le compte
+  égale les lignes lues (63 157 pour `202610b`) : **le job pourra refuser un
+  fichier tronqué** en comparant les deux, au lieu de le croire complet.
+- Le CUSIP de XOM sur la fenêtre est `30233Q108`, libellé « EXXONMOBIL HLDGS
+  CORPORATION » : une société de tête différente de la société historique. Un
+  historique long d'un même symbole peut donc **traverser un changement de
+  CUSIP**. R40-1 garde les deux colonnes et le dit ; un symbole réattribué à un
+  autre émetteur se verrait au même endroit.
+- Les fichiers sont en `latin-1` (l'en-tête et les libellés le lisent sans
+  erreur sur les six).
+
+**Conclusion : C1, C3 et C5 passent, R40-1 s'ouvre** — un jeu reconstruit
+depuis les fichiers bimensuels (adresses lues sur la page, contrôle de la
+queue), une route et un outil `ticker_*` en lecture, avec trois états
+distincts : un nombre (défaut publié), `0` (date couverte, titre du champ, pas
+de ligne : la page le cite) et `out_of_coverage` (titre hors champ). Les deux
+phrases de la page accompagnent la réponse (« not a daily amount », « not
+evidence of [...] naked short selling »).

@@ -70,6 +70,35 @@ Décision écrite d'avance : `submissions` passe C2, C3 et C4 → la route quitt
 `browse-edgar`. Sinon, ticket : la route resterait en 503 la moitié du temps,
 et ce n'est pas à moi de choisir entre un timeout plus long et autre chose.
 
-## 5. Seconde lecture
+## 5. Seconde lecture (2026-11-23, 14:46 UTC) — gel `fonds-islamiques-lecture.json`
 
-(rempli après `--fetch`)
+| voie | tours réussis | médiane | tour le plus long |
+|---|---|---|---|
+| `parallele` (#507) | 4 sur 6 | 7,82 s | 15,23 s |
+| `serie` | 4 sur 6 | 17,14 s | 21,54 s |
+| **`submissions`** | **6 sur 6** | **1,73 s** | **1,90 s** |
+
+- **C2 et C3 passent** pour `submissions` ; sa requête la plus lente a pris
+  0,25 s. Les cinq erreurs des deux autres voies sont encore toutes des
+  `ReadTimeout` sur `browse-edgar`. Sur les deux lectures : **8 tours sur
+  24 en échec** par la liste Atom, **0 sur 6** par l'index.
+- **C4 passe** : sur les tours où les deux voies sont complètes, la voie
+  `submissions` choisit le même dépôt pour **56 séries sur 56**.
+- Prix : 16 requêtes au lieu de 14 (trois index au lieu de sept listes, et
+  six N-PORT d'autres séries de SP Funds lus pour rien avant celui de SPUS).
+
+**Décision (§4) : la route quitte `browse-edgar`.** `read_snapshot` lit un
+index par trust, l'un après l'autre comme mesuré, puis ses N-PORT du plus
+récent au plus ancien, douze au plus. Une série reconnue dans son document
+n'a plus de `series_mismatch` possible : la raison disparaît. Un document
+illisible fait tomber les séries encore cherchées dans son trust
+(`document_unreadable`) — on ne sait pas de quelle série il était, et un
+dépôt plus ancien ne le remplace pas.
+
+## 6. Vérifié après le correctif
+
+Vraie route, application montée, vrai `EDGARService`, **sans Redis** (chaque
+appel relit la SEC), huit appels de suite le 2026-11-23 à 14:50 UTC : **8
+sur 8 en 200**, 2,8 s chacun. Présences du §4 de R14-0 retrouvées : EOG dans
+SPUS (0,199 %) et HLAL (0,197 %), CRWD dans SPUS (0,605 %), RIO dans Amana
+Developing World (3,688 %).

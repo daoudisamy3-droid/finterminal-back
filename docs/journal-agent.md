@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 22:05 UTC — pilote local (Opus) : R39-2 noté livré (front#154)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 21:56 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière livrée = R34-1b (back) → front : R39-2. `front#154` déjà fusionnée à 21:52 UTC, sa ligne restait `PRÊT`. R34-2 attend le premier passage du job (2026-11-29).
+- **Fait** : R39-2 `LIVRÉ` `front#154` (le lot R39 se clôt), état reformaté par `format_etat_chantiers` ; rien dans `app/`.
+- **Suite** : back (alternance) : R35-0 (chiffre d'affaires par segment et par zone, sonde `--fetch` depuis le pilote) ; R34-2 après le 2026-11-29.
+
 ## 2026-11-23 21:20 UTC — pilote local (Opus) : R34-1b, la route et l'outil des états tels que présentés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 20:40 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`. `#516` (R34-1a) fusionnée.

@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 05:45 UTC — pilote local (Sonnet) : F3-e passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 05:29 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.
+- **Étape** : dernière ligne livrée = R2-0 (back), donc alternance vers F3-e. `front#145` était déjà fusionnée à 05:25 UTC : rien à coder, seulement la file à tenir.
+- **Fait** : F3-e `LIVRÉ` `front#145` dans `docs/chantiers.md` et `docs/etat-chantiers.json`.
+- **Suite** : R2-0b (back), puis F3-f (titres récents dans le rail) côté front.
+
 ## 2026-11-23 05:25 UTC — pilote local (Opus) : R2-0, les trimestres 10-Q mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 04:51 UTC. `front#145` (F3-e) ouverte par le réveil précédent, CI verte : laissée au pilote. Aucune PR back, aucun ticket `arbitrage`.

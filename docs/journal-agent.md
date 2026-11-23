@@ -6,7 +6,7 @@
 - **Étape** : dernière ligne livrée = F3-e (front) → ligne back **R2-0b**.
 - **Mesuré** (protocole poussé avant lecture, `e0eb53f`) sur un panel disjoint de douze titres : **A1 tient** (139 sur 142 déclarés, 97,89 %), **A3 tient** (0 échelle), **A2 non tranché** (25 calculés sur 25, minimum 40). Les 3 écarts : chiffre d'affaires d'Exxon, autres revenus compris.
 - **Trouvé après coup** : la règle « un seul tag par concept » de R2-0 laisse six grands comptes sur `Revenues`, muet depuis 2010-2014 ; coalescé par trimestre comme l'annuel : 162 sur 168.
-- **Fait** : `#PR`. R2-1 passe `PRÊT` (déclarés seulement, coalescés, refusés à l'échelle).
+- **Fait** : `#491`. R2-1 passe `PRÊT` (déclarés seulement, coalescés, refusés à l'échelle).
 - **Suite** : F3-f côté front, puis R2-1.
 
 ## 2026-11-23 05:45 UTC — pilote local (Sonnet) : F3-e passe LIVRÉ

@@ -30,6 +30,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     Column,
     Date,
@@ -2283,3 +2284,61 @@ class PresentedStatements(Base):
     # `statements` : la sortie de `assemble`, 35 à 60 Ko mesurés sur le panel.
     filings = Column(Text, nullable=False, default="[]")
     statements = Column(Text, nullable=False, default="{}")
+
+
+class FailsToDeliverFile(Base):
+    """Un fichier bimensuel de défauts de livraison de la SEC, lu par le job (R40-1a).
+
+    Écrit par `scripts/refresh_fails_to_deliver.py`, qui remplace le jeu ENTIER
+    en une transaction : les fichiers de la fenêtre (un an) et leurs lignes,
+    tous lus le même jour pour les mêmes symboles. C'est ce qui permet à la
+    route de R40-1b de servir un `0` : un symbole de `symbols`, une date de
+    `settlement_dates`, et aucune ligne = « no record will be present in the
+    file for that date » (page de la SEC). Hors de ces deux listes, l'absence
+    n'est PAS un zéro.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "fails_to_deliver_files"
+
+    period = Column(String, primary_key=True)  # « 202610b » : octobre, seconde quinzaine
+    url = Column(String, nullable=False)  # lue sur la page, jamais construite
+    # LE JOUR DE LA VÉRIFICATION, et c'est la colonne que lit `/health` : la
+    # SEC publie deux fois par mois sans date garantie (« about the 15th ») ;
+    # un seuil sur la date de règlement mesurerait son calendrier, pas notre
+    # cron. Même décision que `presented_statements.checked_on`.
+    checked_on = Column(Date, nullable=False, index=True)
+    read_on = Column(Date, nullable=False)  # le jour où le fichier a été téléchargé
+    rows_total = Column(Integer, nullable=False)  # tout le marché, égal au compte de la queue
+    trailer_quantity = Column(BigInteger, nullable=False)  # égale à la somme lue, contrôlé
+    # JSON sérialisé en texte (même table sous Postgres et sous SQLite) : les
+    # dates de règlement que le fichier couvre, et les symboles pour lesquels
+    # il a été filtré.
+    settlement_dates = Column(Text, nullable=False, default="[]")
+    symbols = Column(Text, nullable=False, default="[]")
+
+
+class FailsToDeliver(Base):
+    """Une ligne publiée par la SEC, pour un symbole suivi (R40-1a).
+
+    On cherche par le symbole (R40-0, C3 : 0 désaccord de CUSIP sur trois
+    mois), mais le CUSIP est dans la clé. Mesuré sur un an (R40-1a, 24
+    fichiers, tout le marché) : **4 couples (symbole, date) portent deux
+    lignes** (TTE le 2025-12-08, AZN le 2026-02-02, PSQH, HCWC), et XOM change
+    de CUSIP au 2026-07-06 (`30231G102` jusqu'au 2026-07-02, puis `30233Q108`,
+    « EXXONMOBIL HLDGS CORPORATION »). Une clé sans CUSIP aurait refusé le jeu
+    entier dès qu'un titre suivi tombe dans ce cas.
+    """
+
+    __tablename__ = "fails_to_deliver"
+
+    symbol = Column(String, primary_key=True)
+    settlement_date = Column(Date, primary_key=True)
+    cusip = Column(String, primary_key=True)
+    # Ni un flux ni un âge : « not a daily amount of fails » (page de la SEC).
+    quantity = Column(BigInteger, nullable=False)
+    # Clôture de la veille ; « . » dans le fichier = `NULL`, jamais 0.
+    price = Column(Float, nullable=True)
+    description = Column(String, nullable=True)
+    period = Column(String, nullable=False, index=True)

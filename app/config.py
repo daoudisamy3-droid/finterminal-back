@@ -1000,6 +1000,12 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # douze mois quand tout va bien. Même invariant que les deux précédents :
     # `min_interval_days` 5 < cadence 7 < 10.
     "presented_statements": 10,
+    # Défauts de livraison (R40-1a) : job HEBDOMADAIRE (`0 5 * * 3`). Le seuil
+    # porte sur le jour de la VÉRIFICATION (`fails_to_deliver_files.checked_on`),
+    # pas sur la dernière date de règlement, qui a 9 à 40 jours quand tout va
+    # bien (la SEC publie deux fois par mois, sans date garantie ; 24 jours
+    # mesurés à R40-0, C9). Même invariant : `min_interval_days` 5 < 7 < 10.
+    "fails_to_deliver": 10,
 }
 
 if FMP_API_KEY is None:

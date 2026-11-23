@@ -159,6 +159,7 @@ from app.db.models import (
     CvmFinancialMetrics,
     DiscoveryMetrics,
     ExclusionSourceState,
+    FailsToDeliverFile,
     FinancialMetrics,
     FundPosition,
     FundValuation,
@@ -255,6 +256,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # le dépôt — un 10-K a jusqu'à douze mois quand tout va bien. Entré EN
     # MÊME TEMPS que la table et son job.
     "presented_statements": PresentedStatements.checked_on,
+    # Défauts de livraison (R40-1a) : le jour de la VÉRIFICATION, jamais la
+    # date de règlement — la SEC publie sans date garantie. Entré EN MÊME
+    # TEMPS que la table et son job.
+    "fails_to_deliver": FailsToDeliverFile.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 06:40 UTC — pilote local (Opus) : R2-1, le module du témoin trimestriel 10-Q
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:31 UTC. `#492` (F3-f noté livré) ouverte, CI en cours : laissée au pilote, branche tirée d'elle. Aucune PR front, aucun ticket `arbitrage`.
+- **Étape** : dernière ligne livrée = F3-f (front) → ligne back **R2-1**, découpée en R2-1 (module), R2-2 (route et outil), R2-3 (écran).
+- **Fait** : `#493` — `app/services/xbrl_quarters.py`, trimestres déclarés coalescés avec leur tag, recoupés par le neuf-mois, retirés à l'échelle ; cumuls et Q4 `null` avec leur raison.
+- **Mesuré** : rejeu du panel de R2-0b depuis ses faits bruts (gel de test tiré de l'archive, 115 Ko) : 2 491 positions identiques, 162 sur 168 avec Yahoo, 51 Q4, 27 cumuls. EOG au 2026-06-30 : 8 620 M$ / 2 724 M$, Yahoo vide (MCP relu).
+- **Trouvé** : le CIK d'ExxonMobil Holdings n'a que des 10-Q, `profile` y rend une devise inconnue ; la devise se lit sur les 10-Q sans rapport annuel. Le témoin complet d'EOG pèse 85 Ko : R2-2 doit borner la profondeur.
+- **Note** : les entrées précédentes datées « 07:35 UTC » et « 07:10 UTC » de ce matin sont en heure de Paris (verrou de ce réveil-là posé à 06:29 UTC).
+- **Suite** : F23 côté front, puis R2-2.
+
 ## 2026-11-23 07:35 UTC — pilote local (Sonnet) : F3-f passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 06:28 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage`.

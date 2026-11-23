@@ -89,3 +89,33 @@ sans objet.
 le poste où `.env` porte `SEC_EDGAR_USER_AGENT`, depuis la racine du dépôt :
 `.venv/Scripts/python -m scripts.measure_dilution_atm --fetch`, puis committer
 `docs/phase0/dilution-atm-brut.json` et `docs/phase0/dilution-atm.json`.
+
+## 7. Résultat de la borne (lue le 2026-11-23 à 11:10 UTC, depuis le pilote)
+
+`.venv/Scripts/python -m scripts.measure_dilution_atm --fetch` → code 0,
+`regle False | B1 True B2 True B3 True`. Une page par requête suffit.
+
+| requête | `total` | `relation` | rendus | `adsh` distincts |
+|---|---|---|---|---|
+| Q0 sans phrase | 31 | `eq` | 31 | 31 |
+| Q1 `"at-the-market"` | 32 | `eq` | 32 | 31 |
+| Q2 `"at the market offering"` | 31 | `eq` | 31 | 31 |
+
+- **B1 passe** : les 31 `424B5` de l'index de MSTR sont tous dans Q0, aucun
+  manquant. La requête bornée sait donc **compter** les suppléments, pas
+  seulement dire qu'il en existe un.
+- **B2 passe** : Q1 et Q2 sont complètes, et leur union contient les **neuf**
+  `424B5` que R13-0 avait trouvés au plein texte sans borne. Elle en trouve
+  **31** : le plein texte sans borne de R13-0 en avait manqué 22 sur 31. Le
+  compte de R13-0 était un plancher, pas un compte.
+- **B3 passe** : couples (`_id`) uniques dans chaque requête ; le 32e résultat
+  de Q1 est une seconde pièce d'un même dépôt, attendue (§5 de `dilution.md`).
+- **Fait de lecture** : chez MSTR, les 31 suppléments de trois ans portent
+  tous l'expression. Sur ce témoin, la phrase ne trie rien parmi les `424B5` ;
+  elle ne trie que d'une forme à l'autre.
+
+La borne passe, donc la question de fond du §6 n'est plus sans objet : un
+enregistrement de l'émetteur (`S-3ASR` d'ARDX 2025-11-03, de RIOT 2024-08-09)
+qui contient l'expression compte-t-il comme signe de programme ? Elle ne se
+mesure pas ; elle est posée à Daoudi en ticket `arbitrage`, et R13-1b (le
+bloc servi) attend sa réponse. Rien dans `app/`.

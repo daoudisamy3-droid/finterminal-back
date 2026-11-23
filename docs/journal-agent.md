@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 11:20 UTC — pilote local (Opus) : R13-1b, la borne du signe d'ATM mesurée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 11:08 UTC. PR ouverte : `#501` (R36-2 noté livré, CI en cours) — cette branche part d'elle. Aucun ticket `arbitrage` ouvert.
+- **Étape** : dernière livrée = R36-2 (front) → première ligne back `PRÊT` : **R13-1b**, dont la sonde n'attendait que la SEC.
+- **Mesuré** (`.venv/Scripts/python -m scripts.measure_dilution_atm --fetch`, code 0) : **B1, B2, B3 passent**. 31 `424B5` sur 31 de l'index de MSTR rendus par la requête bornée (une page, `eq`) ; Q1 et Q2 complètes, 31 documents portant l'expression, dont les 9 de R13-0 : le plein texte sans borne en avait manqué 22.
+- **Bloqué** : la règle de signe (§6) reste non adoptée ; la question de fond — un enregistrement de l'émetteur qui contient l'expression compte-t-il ? — est posée en **`#502`**, défaut C (deux lignes séparées). Rien dans `app/`.
+- **Suite** : alternance → front, R12-2 (onglet Qualité) ; R13-1b dès la réponse de `#502`.
+
 ## 2026-11-23 11:20 UTC — pilote local (Sonnet) : R36-2 noté livré (front#148)
 
 - **Entrée** : pas de `PAUSE` ; branche `verrou-agent` existante (vide), verrou posé à 11:03 UTC avec elle pour parent. Aucune PR back ouverte, aucun ticket `arbitrage`.

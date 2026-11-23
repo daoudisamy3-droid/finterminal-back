@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-23 14:10 UTC — pilote local (Sonnet) : R13-3 noté livré (front#150)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 13:59 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`.
+- **Étape** : `front#150` (R13-3) fusionnée à 13:53 UTC, sa ligne restait `PRÊT` ; aucune ligne `F…` `PRÊT` (F4, F17 bloquées), R13-3 était la première ligne front.
+- **Fait** : R13-3 `LIVRÉ` `front#150`, compteurs mis à jour par `format_etat_chantiers` ; rien dans `app/`.
+- **Suite** : front : R14-2 (onglet Halal, `#507` livré), R38-2, R39-2 ; back : R19.
+
 ## 2026-11-23 13:45 UTC — pilote local (Opus) : R14-1, la présence dans les fonds islamiques US servie
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 13:21 UTC. Aucune PR back ouverte, aucun ticket `arbitrage`. `front#150` (R13-3) ouverte à 13:17, CI en cours.

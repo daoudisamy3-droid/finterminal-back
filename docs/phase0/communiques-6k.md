@@ -232,3 +232,72 @@ disent si une étape de plus (écrite d'avance dans une R45-0c) les reprend, ou
 si le sujet reste `null` et R45-1 ne sert que la date, la forme et le lien.
 D1 échoue chez NVO seul : R45-1 sert le sujet quand il est trouvé et `null`
 chez NVO, dit par une raison.
+
+## 7. Ce qui sort de R45-0b
+
+*Écrit après la lecture, sous le §6, sans le retoucher.* Lu le 2026-11-24 à
+04:01 UTC depuis le pilote (`--fetch`, code 0, 216 documents, 0 erreur, 1 min
+51 s), `python -m scripts.measure_communiques_6k_sujet` pour rejouer.
+
+| critère | mesuré | verdict |
+|---|---|---|
+| D1 — la règle rend un sujet | RIO 25/25, NVO 60/60, TTAM 14/14, VOXR 22/23 ; témoins 94/94 | passe (4/4), **mais ne dit rien** : la règle rend presque toujours une ligne, juste ou non |
+| D2 — le sujet rendu est le bon | **13/30** justes ; 5 partiels (titre sur deux lignes, ou titre suivi du chapeau) ; 12 faux | **échoue** (27 exigés) ; partiels comptés justes : 18/30, échoue aussi |
+| D3 — le coût du document | médiane **0,189 s**, pire 1,277 s ; NVO 74 × (0,298 + 0,189) = **36 s** par passage | le job hebdomadaire de R45-1 tient |
+| D4 — la coupe à 200 | 13 sujets coupés, **dont 11 chez RIO** | voir défaut b |
+
+**D2, cas par cas** (phrase rendue → ligne attendue ; ✓ juste, ≈ partiel, ✗ faux) :
+
+| titre | date | rendu | attendu | |
+|---|---|---|---|---|
+| RIO | 11-02 | Total Voting Rights and Issued Capital | idem | ✓ |
+| RIO | 10-14 | « Rio Tinto releases third quarter 2026 production results 14 October 2026 Strong operational… » (coupé à 200) | le titre seul | ≈ |
+| RIO | 10-01 | « Notice to LSE Total Voting Rights … 1 September 2026 In accordance with… » | Total Voting Rights and Issued Capital | ✗ |
+| NVO | 11-23, 11-16, 11-09 | Novo Nordisk A/S – Share repurchase programme | idem | ✓ ✓ ✓ |
+| TTAM | 11-04 | Titan America Announces Third Quarter 2026 Results | idem | ✓ |
+| TTAM | 10-29 | Titan America Declares Fourth-Quarter 2026 Distribution of Issue Premium Payment | idem | ✓ |
+| TTAM | 08-12 | Section B – Copy to be published in the Annexes to the Belgian Official Gazette | l'objet de l'acte (en-tête de formulaire rendu) | ✗ |
+| VOXR | 11-12 | CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS | + « FOR THE THREE AND NINE MONTHS ENDED SEPTEMBER 30, 2026 » | ≈ |
+| VOXR | 11-04 | Vox Royalty Provides Update | + « & Timeline for Assets Entering Production » | ≈ |
+| VOXR | 10-01 | Vox Royalty Expands Revolving Credit Facility Up to $150 Million | + « and Strengthens Leadership Team » | ≈ |
+| BHP | 11-23, 11-12, 11-12 | « If "Yes" is marked, indicate below the file number… » | Exchange release / Appendix 3Y / … | ✗ ✗ ✗ |
+| TM | 11-05 | TMC Announces Changes to Organizational Structure and Executive | + « and Senior Professional/Senior Management Employee Positions » | ≈ |
+| TM | 11-04, 10-05 | Company name: | NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES | ✗ ✗ |
+| ASML | 10-14, 07-15, 04-23 | ASML reports €11.7 billion… / €9.3 billion… / ASML discloses 2026 AGM results | idem | ✓ ✓ ✓ |
+| SHEL | 11-16, 11-02, 11-02 | DIRECTOR DECLARATION / Transaction in Own Shares / Director/PDMR Shareholding | idem | ✓ ✓ ✓ |
+| TSM | 11-13 | 2026 Q3Consolidated Report- Document Template(ENG) - PRD (For SEC) | nom de gabarit, pas un titre | ✗ |
+| TSM | 11-12, 11-10 | « Pursuant to the requirements of the Securities Exchange Act of 1934… » | la signature : le communiqué est dans une autre pièce | ✗ ✗ |
+| SAP | 10-26 | Current cloud backlog of €24.1 billion, up 28% | Quarterly Statement Q3 2026 | ✗ |
+| SAP | 07-28 | Quarterly Statement Q2 2026 | idem | ✓ |
+| SAP | 05-08 | Annual General | Annual General Meeting on 05/05/2026 | ✗ |
+
+Sur les **quatre suivis** seuls : 6/12 justes, 10/12 en comptant les partiels.
+
+**Les cinq défauts, tous absents des 300 caractères qui ont servi à écrire la règle :**
+
+- **a. Un titre sur plusieurs lignes** (VOXR, TM, SAP, et NVO : « Nordisk A/S –
+  Share repurchase programme » 12 fois, « Novo » seul sur la ligne d'avant) :
+  la règle n'en prend que la première ligne.
+- **b. Titre, date et chapeau dans un même bloc** (RIO, 11 coupes à 200 sur
+  25) : sans point après le titre, la « première phrase » court jusqu'à la
+  coupe. Et le « Notice to ASX/LSE » de tête n'est retiré que seul sur sa
+  ligne (étape 3, moins de 30 caractères).
+- **c. Des pages de garde plus longues** que la règle ne connaît (BHP et NVO :
+  « If "Yes" is marked… 12g3-2(b) » ; TSM : la page de garde suivie de la
+  seule signature, le communiqué étant une pièce d'un autre type).
+- **d. L'enveloppe qui mange le titre** (TM) : le titre est identique à la
+  description de l'index, l'étape 1 le retire comme enveloppe.
+- **e. Des en-têtes de formulaire ou de gabarit** (TTAM, acte belge ; TSM,
+  nom de gabarit) pris pour un titre.
+
+**Conclusion.** D2 échoue : **la règle ne se sert pas telle quelle**, et D1
+ne prouve rien (une ligne est presque toujours rendue). Les défauts a à d sont
+de forme et se reprennent par des étapes écrites ; e touche des émetteurs dont
+aucun n'est suivi sauf TTAM (1 dépôt sur 14). D'où **R45-0c** : une règle
+amendée (a : joindre les lignes de titre qui suivent ; b : couper avant la
+première date ; c : les formules « If "Yes" » et « SIGNATURES » ; d :
+l'enveloppe n'est retirée qu'une fois, dans l'ordre type, rang, fichier,
+description), **écrite et poussée avant**, et jugée sur un **autre
+échantillon** — les rangs 4 à 6 de chaque émetteur — pour ne pas juger la règle
+sur les cas qui l'ont dictée. Même seuil, 27 sur 30. Si R45-0c échoue encore,
+R45-1 sert date, forme et lien, et le sujet `null` avec sa raison.

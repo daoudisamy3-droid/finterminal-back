@@ -1,5 +1,11 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 22:20 UTC — pilote local (Sonnet) : F4-d passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 21:51 UTC), posé à 22:06 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `front#162` (F4-d) fusionnée à 22:02 UTC.
+- **Fait** : cette PR — F4-d `LIVRÉ` `front#162` (VirtualList, 11 cartes montées sur 100 articles, build 0, 91 `check:*` à 0, smoke 96/96 d'après la PR front).
+- **Suite** : front F4-f (catalogue Ladle) ; aucune ligne back `PRÊT` faisable (R34-2 après le 29/11, R35-2 après le 30/11).
+
 ## 2026-11-24 22:00 UTC — pilote local (Opus) : dix lots clos, F4-d en cours
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 21:44 UTC), posé à 21:45 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#162` (F4-d, listes virtualisées) ouverte à 21:44 UTC par le réveil précédent, `verifier` en cours.

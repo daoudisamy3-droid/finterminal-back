@@ -1,0 +1,4265 @@
+{
+ "read_at": "2026-11-23T23:48:32+00:00",
+ "symbols": {
+  "EOG": {
+   "cik": "821189",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-03-27",
+    "accession_no": "0001104659-26-036125",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<p style=\"font-family:'Calibri','Helvetica','sans-serif';font-size:9pt;margin:4pt 0pt 6pt 0pt;\">We did not grant any SARs or stock options to our NEOs in 2025, as grants of SARs and stock options are not a component of our executive compensation program. Further, we do not have a formal policy with respect to the timing of such grants and, therefore, (i) do not grant SARs or stock options in anticipation of the release of material nonpublic information (“MNPI”), (ii) do not time the release of MNPI based on SAR or stock option grant dates or for the purpose of affecting the value of executive compensation, and (iii) do not take MNPI into account when determining the timing and terms of SAR or stock option grants.</p>",
+      "value_len": 726,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "282.89",
+      "value_len": 6,
+      "numeric": "282.89",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "280.65",
+      "value_len": 6,
+      "numeric": "280.65",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "296.63",
+      "value_len": 6,
+      "numeric": "296.63",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "296.53",
+      "value_len": 6,
+      "numeric": "296.53",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "187.09",
+      "value_len": 6,
+      "numeric": "187.09",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<table style=\"border-collapse:collapse;font-family:'Calibri','Helvetica','sans-serif';font-size:9pt;margin-bottom:4pt;margin-top:4pt;table-layout:fixed;width:100%;border:0pt;\"><tr><td style=\"width:18pt;\"></td><td style=\"font-family:'Calibri','Helvetica','sans-serif';font-size:7.5pt;vertical-align:text-top;white-space:nowrap;width:18pt;padding:0pt;\">(g)</td><td style=\"padding:0pt;\"><span style=\"font-family:'Calibri','Helvetica','sans-serif';font-size:7.5pt;font-style:normal;font-weight:normal;\">Value represents the TSR of the Standard &amp; Poor’s 500 Oil &amp; Gas Exploration &amp; Production Index (“S&amp;P O&amp;G E&amp;P”) based on an initial $100 investment, measured on a cumulative basis from the market close on December 31, 2020, through and including December 31 of each respective year. TSR calculations reflect reinvestment of dividends. The S&amp;P O&amp;G E&amp;P is the peer group used by EOG for purposes of Item 201(e) of Regulation S-K under the Exchange Act in EOG’s Annual Report on Form 10-K for the year ended December 31, 2025.</span></td></tr></table>",
+      "value_len": 1082,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<p style=\"font-family:'Calibri','Helvetica','sans-serif';font-size:9pt;margin:0pt 0pt 6pt 0pt;\">The chart below reflects how the compensation actually paid over the five-year period ended December 31, 2025 aligns to trends in EOG’s TSR over the same period. In addition, the chart reflects that EOG’s TSR over the five-year period aligns closely to the TSR of the S&amp;P O&amp;G E&amp;P index over the same period. In 2021, the compensation actually paid to Messrs. Thomas and Yacob and the non-CEO NEOs was primarily impacted by EOG’s stock price appreciation of 78%. For 2022, the compensation actually paid to Mr. Yacob and the non-CEO NEOs was primarily impacted by EOG’s stock price appreciation of 46%. For 2023, the compensation actually paid to Mr. Yacob and the non-CEO NEOs was primarily impacted by EOG’s stock price depreciation of 7%. For 2024, the compensation actually paid to Mr. Yacob and the non-CEO NEOs was primarily impacted by EOG’s stock price appreciation of 1%. For 2025, the compensation actually paid to Mr. Yacob and the non-CEO NEOs was primarily impacted by EOG’s stock price depreciation of 14%.</p><p style=\"font-family:'Calibri','Helvetica','sans-serif';font-size:9pt;text-align:center;margin:4pt 0pt 6pt 0pt;\"><img alt=\"Graphic\" src=\"eog-20260520xdef14a_a117.jpg\" style=\"display:inline-block;height:234.15pt;width:522pt;\"/></p>",
+      "value_len": 1362,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 0.96
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-24",
+    "accession_no": "0000821189-26-000054",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.11
+   },
+   "contests": []
+  },
+  "CRWD": {
+   "cik": "1535527",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-05-05",
+    "accession_no": "0001104659-26-055599",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "<div style=\"margin-top:6pt; width:504pt; line-height:11.5pt;\"> <span style=\"letter-spacing:-0.075pt;\">In response to Item 402(x)(1) of Regulation S-K, we do not time the grant of awards of stock options, stock appreciation rights or similar option-like instruments based on when we release material, non-public information, nor do we time the release of material, non-public information based on the grant dates of such equity awards.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.2pt;\"> </span> </div>",
+      "value_len": 535,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "<div style=\"margin-top:6pt; width:504pt; line-height:11.5pt;\"> <span style=\"letter-spacing:-0.075pt;\">In response to Item 402(x)(1) of Regulation S-K, we do not time the grant of awards of stock options, stock appreciation rights or similar option-like instruments based on when we release material, non-public information, nor do we time the release of material, non-public information based on the grant dates of such equity awards.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.2pt;\"> </span> </div><div style=\"margin-top:12pt; width:504pt; line-height:11.5pt;\"> <span style=\"letter-spacing:-0.075pt;\">During fiscal 2026, (i) none of our named executive officers (“NEOs”) were awarded stock options and (ii) we did not time the disclosure of material non-public information for the purpose of affecting the value of executive compensation.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.2pt;\"> </span> </div>",
+      "value_len": 976,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "we did not time the disclosure of material non-public information for the purpose of affecting the value of executive compensation.",
+      "value_len": 131,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "256.43",
+      "value_len": 6,
+      "numeric": "256.43",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-02-01",
+      "end": "2025-01-31",
+      "value": "204.12",
+      "value_len": 6,
+      "numeric": "204.12",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-02-01",
+      "end": "2024-01-31",
+      "value": "159.97",
+      "value_len": 6,
+      "numeric": "159.97",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-02-01",
+      "end": "2023-01-31",
+      "value": "106.58",
+      "value_len": 6,
+      "numeric": "106.58",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-02-01",
+      "end": "2022-01-31",
+      "value": "126.43",
+      "value_len": 6,
+      "numeric": "126.43",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "<div style=\" float:left; line-height:11pt; margin-top:4pt; margin-bottom:0pt; text-align:left; width:20pt;white-space:nowrap;font-size:9pt;\"> <span style=\"letter-spacing:-0.068pt;\">(3)</span> <br/> </div><div style=\" margin-top:4pt; margin-bottom:0pt; line-height:11pt; text-align:left; margin-left:20pt;font-size:9pt;\">\n          <span style=\"letter-spacing:-0.068pt;\">The columns “Total Stockholder Return ($)” and “Peer Group Total Stockholder Return ($)” are calculated based on a fixed investment of $100 in CrowdStrike and the S&amp;P Information Technology Index respectively from the beginning of the earliest year in table through the end of each applicable year in the table, assuming reinvestment of dividends, as calculated in accordance with Item 201(e) of Regulation S-K.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.18pt;\"> </span>\n        </div>",
+      "value_len": 895,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "<img alt=\"[MISSING IMAGE: bc_tsr-pn.jpg]\" src=\"bc_tsr-pn.jpg\" style=\"height: 347px; width: 608px;\"/>",
+      "value_len": 100,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 0.82
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-03-05",
+    "accession_no": "0001535527-26-000010",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.08
+   },
+   "contests": []
+  },
+  "TMDX": {
+   "cik": "1756262",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-04-10",
+    "accession_no": "0001193125-26-150357",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-top:18pt; margin-bottom:0pt; font-size:14pt; font-family:arial\"><div style=\"color:#a41f35;display:inline;\"><div style=\"font-weight:bold;display:inline;\">Practices Related to the Grant of Certain Equity Awards </div></div></div><div style=\"margin-top:6pt; margin-bottom:0pt; font-size:9pt; font-family:arial\">The Company generally maintains a structured equity grant timing process designed to ensure compliance with applicable securities laws, corporate governance best practices, and the avoidance of material nonpublic information (“MNPI”) in granting equity awards. The Compensation Committee generally grants annual equity-based awards to our executive officers in February of each year, in connection with our annual compensation review and approval process, although the exact timing may change from year to year. Our Compensation Committee may also grant equity awards, including RSUs and stock options, at different times of the year for new hires and in connection with promotions, or grants made for retention or other purposes. </div><div style=\"margin-top:8pt; margin-bottom:0pt; font-size:9pt; font-family:arial\">Stock option <div style=\"display:inline;\">exercise </div>prices are set at the closing price of the Company’s common stock on the grant date, in accordance with the Company’s equity plan and applicable securities regulations. This process is designed to prevent any appearance of opportunistic grant timing and to ensure that equity awards are made in a manner that reflects long-term stockholder value creation. Our Compensation Committee does not grant equity awards in anticipation of the release of MNPI and we have not timed the disclosure of MNPI for the purpose of affecting the value of executive compensation. </div><div style=\"margin-top:0pt;margin-bottom:0pt ; font-size:8pt\"> </div><div style=\"margin-top:0pt; margin-bottom:0pt; font-size:9pt; font-family:arial\">During 2025, the Company granted the following stock options to named executive ",
+      "value_len": 18290,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscTableTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"text-align:start; BORDER-COLLAPSE:COLLAPSE; font-family:arial; font-size:9pt;width:100%;border-spacing:0;margin:0 auto\">\n<tr>\n<td style=\"width:29%\"></td>\n<td style=\"vertical-align:bottom;width:6%\"></td>\n<td style=\"width:20pt\"></td>\n<td></td>\n<td></td>\n<td style=\"width:20pt\"></td>\n<td style=\"vertical-align:bottom;width:8%\"></td>\n<td style=\"width:85pt\"></td>\n<td></td>\n<td></td>\n<td style=\"width:85pt\"></td>\n<td style=\"vertical-align:bottom;width:8%\"></td>\n<td style=\"width:59pt\"></td>\n<td></td>\n<td></td>\n<td style=\"width:59pt\"></td>\n<td style=\"vertical-align:bottom;width:8%\"></td>\n<td style=\"width:75pt\"></td>\n<td></td>\n<td></td>\n<td style=\"width:75pt\"></td>\n<td style=\"vertical-align:bottom;width:8%\"></td>\n<td style=\"width:664pt\"></td>\n<td></td>\n<td></td>\n<td style=\"width:664pt\"></td></tr>\n<tr style=\"page-break-inside:avoid ; font-family:arial; font-size:8pt\">\n<td style=\"padding-bottom:2pt ;BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom;white-space:nowrap\"><div style=\" margin-top:0pt ; margin-bottom:0pt; text-indent:0.50em; font-size:8pt; font-family:arial;font-weight:bold\">Name</div></td>\n<td style=\" BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom\">  </td>\n<td colspan=\"4\" style=\"padding-bottom:2pt ;BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom;white-space:nowrap;text-align:center\"><div style=\"font-weight:bold;display:inline;\">Grant date</div></td>\n<td style=\" BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom\">  </td>\n<td colspan=\"4\" style=\"padding-bottom:2pt ;BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom;white-space:nowrap;text-align:center\"><div style=\"font-weight:bold;display:inline;\">Number of<br/>securities<br/>underlying<br/>the award</div></td>\n<td style=\" BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom\">  </td>\n<td colspan=\"4\" style=\"padding-bottom:2pt ;BORDER-BOTTOM:2.00pt solid #a41f35;vertical-align:bottom;white-space:nowrap;text-align:center\"><div style=\"mar",
+      "value_len": 15621,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-02-25",
+      "value": "Waleed H. Hassanein, M.D.",
+      "value_len": 25,
+      "numeric": null,
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:WaleedHHassaneinMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-02-25",
+      "value": "90185",
+      "value_len": 5,
+      "numeric": "90185.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:WaleedHHassaneinMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-02-25",
+      "value": "73",
+      "value_len": 2,
+      "numeric": "73.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:WaleedHHassaneinMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-02-25",
+      "value": "4360147",
+      "value_len": 7,
+      "numeric": "4360147.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:WaleedHHassaneinMdMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-02-25",
+      "value": "3.47",
+      "value_len": 4,
+      "numeric": "3.47",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:WaleedHHassaneinMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "Gerardo Hernandez",
+      "value_len": 17,
+      "numeric": null,
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:GerardoHernandezMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "5299",
+      "value_len": 4,
+      "numeric": "5299.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:GerardoHernandezMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "77.12",
+      "value_len": 5,
+      "numeric": "77.12",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:GerardoHernandezMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "271120",
+      "value_len": 6,
+      "numeric": "271120.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:GerardoHernandezMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "Tamer Khayal, M.D.",
+      "value_len": 18,
+      "numeric": null,
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:TamerKhayalMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "26499",
+      "value_len": 5,
+      "numeric": "26499.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:TamerKhayalMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "77.12",
+      "value_len": 5,
+      "numeric": "77.12",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:TamerKhayalMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "1355805",
+      "value_len": 7,
+      "numeric": "1355805.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:TamerKhayalMdMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "3.47",
+      "value_len": 4,
+      "numeric": "3.47",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:TamerKhayalMdMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "Nicholas Corcoran",
+      "value_len": 17,
+      "numeric": null,
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:NicholasCorcoranMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "19079",
+      "value_len": 5,
+      "numeric": "19079.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:NicholasCorcoranMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "77.12",
+      "value_len": 5,
+      "numeric": "77.12",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:NicholasCorcoranMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "976166",
+      "value_len": 6,
+      "numeric": "976166.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:NicholasCorcoranMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "3.47",
+      "value_len": 4,
+      "numeric": "3.47",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:GerardoHernandezMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "Anil Ranganath",
+      "value_len": 14,
+      "numeric": null,
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:AnilRanganathMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "8479",
+      "value_len": 4,
+      "numeric": "8479.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:AnilRanganathMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "77.12",
+      "value_len": 5,
+      "numeric": "77.12",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:AnilRanganathMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "433823",
+      "value_len": 6,
+      "numeric": "433823.0",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:AnilRanganathMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-02-24",
+      "value": "3.47",
+      "value_len": 4,
+      "numeric": "3.47",
+      "dims": {
+       "ecd_IndividualAxis": "tmdx:AnilRanganathMember"
+      }
+     },
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "99.39",
+      "value_len": 5,
+      "numeric": "99.39",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "81.07",
+      "value_len": 5,
+      "numeric": "81.07",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "81.77",
+      "value_len": 5,
+      "numeric": "81.77",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "76.75",
+      "value_len": 5,
+      "numeric": "76.75",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "96.45",
+      "value_len": 5,
+      "numeric": "96.45",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "The peer group total shareholder return set forth in this table utilizes the Nasdaq Healthcare Index (IXHC), which we also utilize in the stock performance graph required by Item 201(e) of Regulation <div style=\"white-space: nowrap; letter-spacing: 0px; top: 0px;display:inline;\">S-K</div> included in our Annual Report on Form <div style=\"white-space: nowrap; letter-spacing: 0px; top: 0px;display:inline;\">10-K</div> for the year ended December 31, 2025. The return of this index is calculated assuming reinvestment of dividends during the period presented.",
+      "value_len": 559,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-top:0pt;margin-bottom:0pt;text-align:center\">\n<img alt=\"\" src=\"g833933g81v01.jpg\" style=\"width: 820px; height: 435px;\"/><br/></div>",
+      "value_len": 150,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.25
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-24",
+    "accession_no": "0001193125-26-067032",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.94
+   },
+   "contests": []
+  },
+  "RS": {
+   "cik": "861884",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-04-02",
+    "accession_no": "0001104659-26-039140",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-top:6pt; text-align:justify; width:492pt; line-height:11pt;\"> <span style=\"font-style:italic;letter-spacing:-0.09pt;\">Policies and Practices Related to the Timing of Option Awards. </span><span style=\"letter-spacing:-0.09pt;\">While we do not have a formal written policy in place with regard to the timing of awards of options in relation to the disclosure of material nonpublic information, the Compensation Committee does not seek to time equity grants to take advantage of information, either positive or negative, about our Company that has not been publicly disclosed. As of December 31, 2025, there were no options outstanding under our Second Amended and Restated 2015 Incentive Plan or our Directors Equity Plan. The independent directors approve all equity awards granted to the executive officers. Approval of the equity awards for the executive officers generally occurs at the Committee’s regularly scheduled quarterly meeting in the first quarter of each year, although on occasion the Committee has approved new-hire, retention, or promotion grants outside of that cycle. It has been our recent practice to grant most of our equity awards in the form of RSUs.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.18pt;\"> </span> </div>",
+      "value_len": 1294,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-top:6pt; text-align:justify; width:492pt; line-height:11pt;\"> <span style=\"font-style:italic;letter-spacing:-0.09pt;\">Policies and Practices Related to the Timing of Option Awards. </span><span style=\"letter-spacing:-0.09pt;\">While we do not have a formal written policy in place with regard to the timing of awards of options in relation to the disclosure of material nonpublic information, the Compensation Committee does not seek to time equity grants to take advantage of information, either positive or negative, about our Company that has not been publicly disclosed. As of December 31, 2025, there were no options outstanding under our Second Amended and Restated 2015 Incentive Plan or our Directors Equity Plan. The independent directors approve all equity awards granted to the executive officers. Approval of the equity awards for the executive officers generally occurs at the Committee’s regularly scheduled quarterly meeting in the first quarter of each year, although on occasion the Committee has approved new-hire, retention, or promotion grants outside of that cycle. It has been our recent practice to grant most of our equity awards in the form of RSUs.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.18pt;\"> </span> </div>",
+      "value_len": 1294,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-top:6pt; text-align:justify; width:492pt; line-height:11pt;\"> <span style=\"font-style:italic;letter-spacing:-0.09pt;\">Policies and Practices Related to the Timing of Option Awards. </span><span style=\"letter-spacing:-0.09pt;\">While we do not have a formal written policy in place with regard to the timing of awards of options in relation to the disclosure of material nonpublic information, the Compensation Committee does not seek to time equity grants to take advantage of information, either positive or negative, about our Company that has not been publicly disclosed. As of December 31, 2025, there were no options outstanding under our Second Amended and Restated 2015 Incentive Plan or our Directors Equity Plan. The independent directors approve all equity awards granted to the executive officers. Approval of the equity awards for the executive officers generally occurs at the Committee’s regularly scheduled quarterly meeting in the first quarter of each year, although on occasion the Committee has approved new-hire, retention, or promotion grants outside of that cycle. It has been our recent practice to grant most of our equity awards in the form of RSUs.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.18pt;\"> </span> </div>",
+      "value_len": 1294,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "215",
+      "value_len": 3,
+      "numeric": "215.0",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "176.6",
+      "value_len": 5,
+      "numeric": "176.6",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "232.7",
+      "value_len": 5,
+      "numeric": "232.7",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "140.9",
+      "value_len": 5,
+      "numeric": "140.9",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "141.1",
+      "value_len": 5,
+      "numeric": "141.1",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\" float:left; line-height:10pt; margin-top:4pt; margin-bottom:0pt; text-align:justify; width:20pt;white-space:nowrap;\"> <span style=\"letter-spacing:-0.08pt;\">(4)</span> <br/> </div><div style=\" margin-top:4pt; margin-bottom:0pt; line-height:10pt; text-align:justify; margin-left:20pt;\">\n\n          <span style=\"letter-spacing:-0.08pt;\">Reflects the cumulative total stockholder return of the Company and an industry peer group consisting of publicly-traded metals service center companies (the “industry peer group”), which is the same industry peer group included in the stock performance graph furnished with our Annual Reports on Form 10-K, for the year ended December 31, 2021, the two-years ended December 31, 2022, the three years ended December 31, 2023, the four years ended December 31, 2024 and the five years ended December 31, 2025, assuming a $100 investment at the closing price on December 31, 2020 and the reinvestment of all dividends. The cumulative total stockholder return reflects market prices at the end of each year and the reinvestment of dividends. Because no widely recognized industry index exists for metals service center companies, Reliance constructed the industry peer group. The industry peer group consists of Olympic Steel Inc., Ryerson Holding Corporation, Worthington Enterprises, Inc., and Russel Metals Inc. Peer group returns are weighted by market capitalization. In December 2023, Worthington Industries, Inc. separated into Worthington Enterprises, Inc. and Worthington Steel, Inc.; only Worthington Enterprises, Inc. is reflected in the peer group returns.</span><span style=\"font-family:Times New Roman, Times, serif ;letter-spacing:0.16pt;\"> </span>\n        </div>",
+      "value_len": 1722,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<img alt=\"[MISSING IMAGE: bc_tsr-pn.jpg]\" src=\"bc_tsr-pn.jpg\" style=\"height: 172px; width: 315px;\"/>",
+      "value_len": 100,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 0.93
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-26",
+    "accession_no": "0001104659-26-020651",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.07
+   },
+   "contests": []
+  },
+  "MPWR": {
+   "cik": "1280452",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-04-30",
+    "accession_no": "0001437749-26-014084",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\"><b><i>Equity Incentive Grant Policies</i></b></p>\n\n<p style=\"font-family:'Times New Roman';font-size:10pt;font-variant:normal;margin:0pt;\"> </p>\n\n<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\">We maintain the Monolithic Power Systems Equity Award Grant Policy, which is designed to work in concert with: (1) the administrative provisions of our Amended 2014 Equity Plan and such other plans as we may adopt from time to time (which we refer to collectively as the Plans), (2) the requirements of the Delaware General Corporation Law, (3) the corporate governance requirements of NASDAQ, (4) applicable rules and regulations of the SEC, including those relating to Section 16 of the Exchange Act, and (5) relevant sections of the Internal Revenue Code. Grants to our NEOs are made pursuant to this policy, must be approved by the Compensation Committee and will only be granted at specific times during the year, as described in further detail below.</p>\n\n<p style=\"font-family:'Times New Roman';font-size:10pt;font-variant:normal;margin:0pt;\"> </p>\n\n<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\"><b><i>Plan and Corporate Authorization</i></b></p>\n\n<p style=\"font-family:'Times New Roman';font-size:10pt;font-variant:normal;margin:0pt;\"> </p>\n\n<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\">Under the Plans, the authorization to administer the grant of equity incentive awards is conferred upon the Board or any committee of the Board as properly constituted under applicable laws. The Board has delegated to the Compensation Committee the authority to serve as administrator of the Plans (including the authority to grant awards under the Plans), and has approved a charter outlining the responsibilities of this committee which also includes this express authority. The delegation of authority t",
+      "value_len": 5469,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\"><b><i>Equity Incentive Grant Policies</i></b></p>\n\n<p style=\"font-family:'Times New Roman';font-size:10pt;font-variant:normal;margin:0pt;\"> </p>\n\n<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\">We maintain the Monolithic Power Systems Equity Award Grant Policy, which is designed to work in concert with: (1) the administrative provisions of our Amended 2014 Equity Plan and such other plans as we may adopt from time to time (which we refer to collectively as the Plans), (2) the requirements of the Delaware General Corporation Law, (3) the corporate governance requirements of NASDAQ, (4) applicable rules and regulations of the SEC, including those relating to Section 16 of the Exchange Act, and (5) relevant sections of the Internal Revenue Code. Grants to our NEOs are made pursuant to this policy, must be approved by the Compensation Committee and will only be granted at specific times during the year, as described in further detail below.</p>\n\n<p style=\"font-family:'Times New Roman';font-size:10pt;font-variant:normal;margin:0pt;\"> </p>\n\n<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\"><b><i>Plan and Corporate Authorization</i></b></p>\n\n<p style=\"font-family:'Times New Roman';font-size:10pt;font-variant:normal;margin:0pt;\"> </p>\n\n<p style=\"font-family:Times New Roman;font-size:10pt;font-variant:normal;margin:0pt;\">Under the Plans, the authorization to administer the grant of equity incentive awards is conferred upon the Board or any committee of the Board as properly constituted under applicable laws. The Board has delegated to the Compensation Committee the authority to serve as administrator of the Plans (including the authority to grant awards under the Plans), and has approved a charter outlining the responsibilities of this committee which also includes this express authority. The delegation of authority t",
+      "value_len": 5469,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "253.38",
+      "value_len": 6,
+      "numeric": "253.38",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "178.14",
+      "value_len": 6,
+      "numeric": "178.14",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "149.36",
+      "value_len": 6,
+      "numeric": "149.36",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "90.58",
+      "value_len": 5,
+      "numeric": "90.58",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "141.16",
+      "value_len": 6,
+      "numeric": "141.16",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "For purposes of this tabular disclosure, our peer group represents the PHLX Index, which we also disclose in the stock performance graph required by Item 201(e) of Regulation S-K included in our 2025 Annual Report. For each Covered Year, our TSR and our peer group’s TSR were calculated as the cumulative TSR from December 31, 2020 through the last day of the applicable Covered Year, assuming that $100 was invested on December 31, 2020. Because fiscal years are presented in the table in reverse chronological order (from top to bottom), the table should be read from bottom to top for purposes of understanding cumulative returns over time.",
+      "value_len": 643,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 0.57
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-27",
+    "accession_no": "0001437749-26-006113",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.23
+   },
+   "contests": []
+  },
+  "KEX": {
+   "cik": "56047",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-03-06",
+    "accession_no": "0001193125-26-096979",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<span style=\"font-size:9pt;font-family:Arial;\"><span style=\"color:#505255;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;\">The Committee generally makes executive compensation decisions in January of each year</span></span><span style=\"color:#505255;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;\">. RSUs approved to be granted at the regular January meeting of the Committee, which takes place several days before the Company’s public release of earnings information for the previous year, are granted on a specified date shortly after the earnings release, in which case the later date is considered the date of grant. RSUs are based upon a specific compensation target for each grantee and are determined by dividing the compensation target by the fair market value of one share of the Company’s stock on the date of grant. Base salary increases are reviewed by the Committee in its January meeting, approved in its April meeting of each year, and generally become effective July 1st of that year.</span>",
+      "value_len": 1100,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "149.32",
+      "value_len": 6,
+      "numeric": "149.32",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "156.71",
+      "value_len": 6,
+      "numeric": "156.71",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "154.31",
+      "value_len": 6,
+      "numeric": "154.31",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "127.96",
+      "value_len": 6,
+      "numeric": "127.96",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "155.22",
+      "value_len": 6,
+      "numeric": "155.22",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<span style=\"color:#505255;white-space:pre-wrap;font-size:7pt;font-family:Arial;font-kerning:none;min-width:fit-content;\">Reflects cumulative total stockholder return of the Dow Jones US Transportation Average index (“DJTA”), as of December 31, 2025. The DJTA is the peer group used by the Company for purposes of Item 201(e) of Regulation S-K under the Exchange Act in the Company’s Annual Report on Form 10-K for the year ended December 31, 2025. The DJTA has been selected by the Company as its peer group based on its inclusion in that index. The DJTA is a price-weighted average of twenty transportation stocks traded in the United States. The index includes railroads, airlines, trucking, marine transportation, delivery services, and logistics companies. While the Company believes the index is useful for providing insight into the state of the U.S. economy, the index does not include the Company’s primary competitors in the KMT segment who are largely private companies. In addition, the Company derived</span><span style=\"color:#505255;white-space:pre-wrap;font-size:7pt;font-family:Arial;font-kerning:none;min-width:fit-content;\"> 42%</span><span style=\"color:#505255;white-space:pre-wrap;font-size:7pt;font-family:Arial;font-kerning:none;min-width:fit-content;\"> of its revenues in 2025 from its KDS segment whose operations are not typical of other members of the index. Therefore, stock performance of the DJTA may not correlate to the Company’s stock performance due to the inherent variations in operations between those of the Company and the other members of the index.</span>",
+      "value_len": 1596,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"font-size:9pt;font-family:Arial;\"><p style=\"font-size:10pt;margin-top:6pt;font-family:Times New Roman;margin-bottom:0;text-align:left;\"><span style=\"color:#505255;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;\">The following charts reflect that the Compensation Actually Paid over the five-year period ended December 31, 2025 aligns to trends in the Company’s TSR, net income (loss) and adjusted EBITDA results over the same period.</span><span style=\"color:#505255;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;\"> </span></p><p style=\"font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;\"><span style=\"white-space:pre-wrap;font-size:7pt;font-family:Arial;font-kerning:none;min-width:fit-content;\"> </span></p><p style=\"font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;\"><img alt=\"img166783693_45.jpg\" src=\"img166783693_45.jpg\" style=\"width:606px;height:382px;\"/></p></div>",
+      "value_len": 1056,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 5.36
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-17",
+    "accession_no": "0001193125-26-054016",
+    "has_xbrl": true,
+    "facts": [],
+    "seconds": 1.36
+   },
+   "contests": []
+  },
+  "ARDX": {
+   "cik": "1437402",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-04-29",
+    "accession_no": "0001140361-26-017800",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div class=\"BRDSX_h4\" style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 10pt; font-style: italic; margin-top: 12pt; margin-left: 0pt; text-align: left;\">Equity Granting Practices </div><div class=\"BRDSX_fpara\" style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 10pt; margin-top: 6pt; margin-left: 0pt; text-align: left;\">From time to time, we grant equity awards, including stock options and RSUs, to our employees, including our NEOs. Our typical practice is to grant employee equity awards upon an individual’s commencement of employment. We typically grant annual employee equity grants in the first quarter of each fiscal year, which grants are typically approved at a regularly scheduled meeting of the Committee occurring in such quarter. In addition, non-employee directors receive grants of initial and annual equity awards, at the time of a director’s initial appointment or election to the board and at the time of each annual meeting of our stockholders, respectively, pursuant to our Director Compensation Program. We do not otherwise maintain any written policies on the timing of awards of stock options, stock appreciation rights, or similar instruments with option-like features. The Committee considers whether there is any MNPI about our Company when determining the timing of stock option grants and it does not seek to time the award of stock options in relation to the Company’s public disclosure of MNPI. We have not timed the release of MNPI for the purpose of affecting the value of executive compensation. </div><div class=\"BRDSX_fpara\" style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 10pt; margin-top: 6pt; margin-left: 0pt; text-align: left;\">During fiscal year 2025, we did not grant stock options or similar option-like instruments to our NEOs during the four business days prior to or the one business day following the filing of our periodic reports or the filing or furnishing ",
+      "value_len": 2041,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "From time to time, we grant equity awards, including stock options and RSUs, to our employees, including our NEOs. Our typical practice is to grant employee equity awards upon an individual’s commencement of employment. We typically grant annual employee equity grants in the first quarter of each fiscal year, which grants are typically approved at a regularly scheduled meeting of the Committee occurring in such quarter. In addition, non-employee directors receive grants of initial and annual equity awards, at the time of a director’s initial appointment or election to the board and at the time of each annual meeting of our stockholders, respectively, pursuant to our Director Compensation Program. We do not otherwise maintain any written policies on the timing of awards of stock options, stock appreciation rights, or similar instruments with option-like features.",
+      "value_len": 874,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "The Committee considers whether there is any MNPI about our Company when determining the timing of stock option grants and it does not seek to time the award of stock options in relation to the Company’s public disclosure of MNPI. We have not timed the release of MNPI for the purpose of affecting the value of executive compensation.",
+      "value_len": 334,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "81",
+      "value_len": 2,
+      "numeric": "81.0",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "81",
+      "value_len": 2,
+      "numeric": "81.0",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "80",
+      "value_len": 2,
+      "numeric": "80.0",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "78",
+      "value_len": 2,
+      "numeric": "78.0",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "71",
+      "value_len": 2,
+      "numeric": "71.0",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<table border=\"0\" cellpadding=\"0\" style=\"border-spacing: 0; margin-top: 3pt; margin-left: 0pt;\"><tr><td style=\"width: 20pt; text-align: left; vertical-align: top;\"><div style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 8pt;\">(3)<br/></div></td><td style=\"vertical-align: top;\"><div style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 8pt; text-align: left;\">Represents the weighted peer group TSR, weighted according to the respective companies’ stock market capitalization at the beginning of each period for which a return is indicated. For all years presented, the peer group used is the same peer group disclosed for the purposes of setting our 2025 executive compensation, as discussed under the “Use of Market Data” caption of the “Compensation Discussion and Analysis” section above. In our proxy statement for the fiscal year 2024, the peer group used was the same peer group disclosed under the “Use of Market Data” of the “Compensation Discussion and Analysis” section of this proxy. Had the fiscal year 2024 peer group been used instead, Peer Group TSR would have resulted in the following: 2025: $108, 2024: $105, 2023: $101, 2022: $103, 2021: $92. </div></td></tr></table>",
+      "value_len": 1243,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:ChangedPeerGroupFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<table border=\"0\" cellpadding=\"0\" style=\"border-spacing: 0; margin-top: 3pt; margin-left: 0pt;\"><tr><td style=\"width: 20pt; text-align: left; vertical-align: top;\"><div style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 8pt;\">(3)<br/></div></td><td style=\"vertical-align: top;\"><div style=\"color: #000000; font-family: 'Times New Roman', Times, serif; font-size: 8pt; text-align: left;\">Represents the weighted peer group TSR, weighted according to the respective companies’ stock market capitalization at the beginning of each period for which a return is indicated. For all years presented, the peer group used is the same peer group disclosed for the purposes of setting our 2025 executive compensation, as discussed under the “Use of Market Data” caption of the “Compensation Discussion and Analysis” section above. In our proxy statement for the fiscal year 2024, the peer group used was the same peer group disclosed under the “Use of Market Data” of the “Compensation Discussion and Analysis” section of this proxy. Had the fiscal year 2024 peer group been used instead, Peer Group TSR would have resulted in the following: 2025: $108, 2024: $105, 2023: $101, 2022: $103, 2021: $92. </div></td></tr></table>",
+      "value_len": 1243,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<img alt=\"\" src=\"ny20065368x1_pvpchart01.jpg\" style=\"height: 321px; width: 559px;\"/>",
+      "value_len": 84,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 0.95
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-19",
+    "accession_no": "0001437402-26-000013",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.07
+   },
+   "contests": []
+  },
+  "TTAM": {
+   "cik": "2035304",
+   "proxy": null,
+   "annual": {
+    "form": "20-F",
+    "filing_date": "2026-03-24",
+    "accession_no": "0002035304-26-000047",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 3.44
+   },
+   "contests": []
+  },
+  "RIO": {
+   "cik": "863064",
+   "proxy": null,
+   "annual": {
+    "form": "20-F",
+    "filing_date": "2026-02-19",
+    "accession_no": "0001628280-26-009531",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 22.04
+   },
+   "contests": []
+  },
+  "NVO": {
+   "cik": "353278",
+   "proxy": null,
+   "annual": {
+    "form": "20-F",
+    "filing_date": "2026-02-04",
+    "accession_no": "0000353278-26-000012",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 40.65
+   },
+   "contests": []
+  },
+  "VOXR": {
+   "cik": "1907909",
+   "proxy": null,
+   "annual": {
+    "form": "40-F",
+    "filing_date": "2026-03-30",
+    "accession_no": "0001654954-26-002978",
+    "has_xbrl": true,
+    "facts": [],
+    "seconds": 0.67
+   },
+   "contests": []
+  },
+  "AAPL": {
+   "cik": "320193",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-01-08",
+    "accession_no": "0001308179-26-000008",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<p style=\"font: 10pt Arial, Helvetica, Sans-Serif; margin: 0; text-align: justify\">\n<span id=\"xdx_90F_eecd--AwardTmgMethodTextBlock_c20240929__20250927_zqhGGDAd2tUd\">Equity awards are discretionary and are generally granted to our\nnamed executive officers on the\n<span id=\"xdx_90E_eecd--AwardTmgPredtrmndFlag_dbT_c20240929__20250927_zIuKQXwF4Ggg\">\nfirst day of the applicable fiscal year</span>. In certain circumstances, including the hiring or promotion\nof an officer, the People and Compensation Committee may approve grants to be effective at other times. Apple does not currently\ngrant stock options to its employees. Eligible employees, including our named executive officers, may voluntarily enroll in the\nESPP and receive an option to purchase shares at a discount using payroll deductions accumulated during the prior six-month period.\nPurchase dates under the ESPP are generally the last trading days in July and January.</span>\n<span id=\"xdx_900_eecd--AwardTmgHowMnpiCnsdrdTextBlock_c20240929__20250927_zp5VKcxcjed7\">\n<span id=\"xdx_907_eecd--AwardTmgMnpiCnsdrdFlag_dbF_c20240929__20250927_z1KpaRChMY62\">The People and Compensation Committee did\nnot take material non-public information into account when determining the timing and terms of equity awards in 2025</span>, and\n<span id=\"xdx_901_eecd--MnpiDiscTimedForCompValFlag_dbF_c20240929__20250927_zoHxENHEVtra\">Apple\ndoes not time the disclosure of material non-public information for the purpose of affecting the value of executive compensation.</span>\n</span></p>",
+      "value_len": 1529,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "Equity awards are discretionary and are generally granted to our\nnamed executive officers on the\n<span id=\"xdx_90E_eecd--AwardTmgPredtrmndFlag_dbT_c20240929__20250927_zIuKQXwF4Ggg\">\nfirst day of the applicable fiscal year</span>. In certain circumstances, including the hiring or promotion\nof an officer, the People and Compensation Committee may approve grants to be effective at other times. Apple does not currently\ngrant stock options to its employees. Eligible employees, including our named executive officers, may voluntarily enroll in the\nESPP and receive an option to purchase shares at a discount using payroll deductions accumulated during the prior six-month period.\nPurchase dates under the ESPP are generally the last trading days in July and January.",
+      "value_len": 765,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<span id=\"xdx_907_eecd--AwardTmgMnpiCnsdrdFlag_dbF_c20240929__20250927_z1KpaRChMY62\">The People and Compensation Committee did\nnot take material non-public information into account when determining the timing and terms of equity awards in 2025</span>, and\n<span id=\"xdx_901_eecd--MnpiDiscTimedForCompValFlag_dbF_c20240929__20250927_zoHxENHEVtra\">Apple\ndoes not time the disclosure of material non-public information for the purpose of affecting the value of executive compensation.</span>",
+      "value_len": 488,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "279.51",
+      "value_len": 6,
+      "numeric": "279.51",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-10-01",
+      "end": "2024-09-28",
+      "value": "206.32",
+      "value_len": 6,
+      "numeric": "206.32",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-09-25",
+      "end": "2023-09-30",
+      "value": "132.03",
+      "value_len": 6,
+      "numeric": "132.03",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-09-26",
+      "end": "2022-09-24",
+      "value": "92.83",
+      "value_len": 5,
+      "numeric": "92.83",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2020-09-26",
+      "end": "2021-09-25",
+      "value": "136.94",
+      "value_len": 6,
+      "numeric": "136.94",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<table cellpadding=\"0\" cellspacing=\"0\" style=\"font: 7.5pt Arial, Helvetica, Sans-Serif; margin-left: auto; width: 100%; border-collapse: collapse; margin-right: auto\">\n<tr style=\"font: 7.5pt Arial, Helvetica, Sans-Serif; vertical-align: top\">\n    <td style=\"font: 7.5pt Arial, Helvetica, Sans-Serif; margin-left: auto; padding-top: 4pt; padding-right: 8pt; margin-right: auto; width: 1%\"><span style=\"font-size: 7.5pt\">(5)</span></td>\n    <td style=\"font: 7.5pt Arial, Helvetica, Sans-Serif; margin-left: auto; text-align: justify; padding-top: 4pt; margin-right: auto\"><span style=\"font-size: 7.5pt\">The\n    peer group used to calculate Peer Group TSR in column (g) is our 2025 primary peer group as disclosed in the Compensation\n    Discussion and Analysis section of this Proxy Statement. TSR is based on the value of an initial fixed investment of $100\n    as of September 26, 2020 and is weighted for the market capitalization of each peer company in each applicable year. If the\n    primary peer group from the 2025 Proxy Statement were used, the Peer Group TSR would be $139.22, $97.30, $131.99, $198.69,\n    and $266.58 for 2021, 2022, 2023, 2024, and 2025 respectively.</span></td></tr></table>",
+      "value_len": 1203,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 1.96
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-11-03",
+    "accession_no": "0000320193-26-000026",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-09-28",
+      "end": "2026-09-26",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 0.7
+   },
+   "contests": []
+  },
+  "JNJ": {
+   "cik": "200406",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-03-11",
+    "accession_no": "0000200406-26-000063",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "188.57",
+      "value_len": 6,
+      "numeric": "188.57",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-29",
+      "value": "148.25",
+      "value_len": 6,
+      "numeric": "148.25",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-02",
+      "end": "2023-12-31",
+      "value": "137.01",
+      "value_len": 6,
+      "numeric": "137.01",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-03",
+      "end": "2023-01-01",
+      "value": "136.60",
+      "value_len": 6,
+      "numeric": "136.6",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-04",
+      "end": "2022-01-02",
+      "value": "125.90",
+      "value_len": 6,
+      "numeric": "125.9",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:10pt\"><span id=\"ie5dc16b447844913a2e156515bfdaeeb_15166\"></span><span id=\"ie5dc16b447844913a2e156515bfdaeeb_15167\"></span><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:10pt;font-weight:700;line-height:130%\">Competitor composite peer group</span></div><div style=\"margin-bottom:6pt;margin-top:6pt\"><table style=\"border-collapse:collapse;display:inline-table;margin-bottom:5pt;vertical-align:text-bottom;width:100.000%\"><tr><td style=\"width:1.0%\"></td><td style=\"width:32.233%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:32.233%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:32.234%\"></td><td style=\"width:0.1%\"></td></tr><tr><td colspan=\"3\" style=\"padding:2px 1pt;text-align:left;vertical-align:bottom\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:120%\">Innovative Medicine</span></td><td colspan=\"3\" style=\"padding:2px 1pt;text-align:left;vertical-align:bottom\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:120%\">MedTech</span></td><td colspan=\"3\" style=\"padding:2px 1pt;text-align:left;vertical-align:bottom\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:120%\">Consumer Health <br/>(Excluded after August 2023)</span></td></tr><tr><td colspan=\"3\" style=\"border-top:1pt solid #eb1700;padding:2px 1pt;text-align:left;vertical-align:middle\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:120%\">AbbVie Inc.</span></td><td colspan=\"3\" style=\"border-top:1pt solid #eb1700;padding:2px 1pt;text-align:left;vertical-align:middle\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:120%\">Alcon, Inc.</span></td><td colspan=\"3\" style=\"border-top:1pt solid #eb1700;padding",
+      "value_len": 8755,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">The chart below compares the Company's cumulative TSR presented in the table with the cumulative TSR of our two peer indices: the S&amp;P Pharmaceuticals Index and the S&amp;P Healthcare Equipment Index. </span></div><div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">We do not use the cumulative TSR of the S&amp;P Pharmaceuticals Index or S&amp;P Healthcare Equipment index as incentive measures for our NEOs. However, we do measure three-year relative TSR versus our competitor composite peer group as one of our PSU metrics, as described in greater detail in Our PSU goal setting process on page <a href=\"#i828ea21532ed4b99abd6fba9d6d68366_12367\" style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%;text-decoration:none\">63</a>. So, the relationship of CAP with our three-year relative TSR versus our competitor composite peer group is direct for each of the overlapping PSU performance periods shown in the table. </span></div><div style=\"margin-bottom:6pt;margin-top:10pt\"><span id=\"ie5dc16b447844913a2e156515bfdaeeb_15185\"></span><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:10pt;font-weight:700;line-height:130%\">Cumulative TSR of the Company and peer groups</span></div><div style=\"text-align:center\"><img alt=\"15155\" id=\"i-500\" src=\"jnj-20260309_g155.jpg\" style=\"height:253px;margin-bottom:5pt;vertical-align:text-bottom;width:576px\"/></div><div style=\"margin-bottom:6pt;text-align:center\"><table style=\"border-collapse:collapse;display:inline-table;margin-bottom:5pt;vertical-align:text-bottom;width:100.000%\"><tr><td style=\"width:1.0%\"></td><td style=\"width:22.463%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style",
+      "value_len": 4048,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">We generally grant equity awards to our named executive officers on a predetermined schedule. The Committee may approve off-cycle grants in special cases, such as when an officer is hired. The Committee does not consider material nonpublic information (MNPI) when determining the timing and terms of equity awards. The Company does not time the disclosure of MNPI for the purpose of affecting the value of executive compensation.</span></div><div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">Following the fiscal year end, the Committee reviews the performance of the Company and named executive officers and based on that review, the Committee approves annual equity awards on the second Monday in February. The full Board approves the annual equity award for the CEO on the second Tuesday in February. Starting in the 2024 fiscal year, the annual grant date was fixed at February 15th.</span></div><div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">The table below has information about stock options granted to our named executive officers in the last fiscal year during the period from four business days before to one business day after the filing of the Company’s Form 10-K. Column F shows how the Company's stock price moved near the time of disclosure of material non-public information. The (0.57%) change indicates that the closing market price of our stock decreased slightly following the filing of our 10-K. The Company did not grant stock options to NEOs at any other time in the 2025 fiscal year. </span></div><div style=\"margin-bottom:6pt;margin-top:6pt\"><table style=\"border-collapse:collapse;display:inline",
+      "value_len": 16001,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "The Company does not time the disclosure of MNPI for the purpose of affecting the value of executive compensation.",
+      "value_len": 114,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">Following the fiscal year end, the Committee reviews the performance of the Company and named executive officers and based on that review, the Committee approves annual equity awards on the second Monday in February. The full Board approves the annual equity award for the CEO on the second Tuesday in February. Starting in the 2024 fiscal year, the annual grant date was fixed at February 15th.</span></div>",
+      "value_len": 567,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscTableTextBlock",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:6pt\"><table style=\"border-collapse:collapse;display:inline-table;margin-bottom:5pt;vertical-align:text-bottom;width:100.000%\"><tr><td style=\"width:1.0%\"></td><td style=\"width:14.227%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:10.060%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:11.400%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:10.804%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:10.209%\"></td><td style=\"width:0.1%\"></td><td style=\"width:1.0%\"></td><td style=\"width:36.700%\"></td><td style=\"width:0.1%\"></td></tr><tr><td colspan=\"3\" style=\"padding:2px 1pt;text-align:center;vertical-align:middle\"><div style=\"margin-bottom:6pt;margin-top:6pt;text-align:center\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:130%\">A</span></div></td><td colspan=\"3\" style=\"padding:2px 1pt;text-align:center;vertical-align:middle\"><div style=\"margin-bottom:6pt;margin-top:6pt;text-align:center\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:130%\">B</span></div></td><td colspan=\"3\" style=\"padding:2px 1pt;text-align:center;vertical-align:middle\"><div style=\"margin-bottom:6pt;margin-top:6pt;text-align:center\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:130%\">C</span></div></td><td colspan=\"3\" style=\"padding:2px 1pt;text-align:center;vertical-align:middle\"><div style=\"margin-bottom:6pt;margin-top:6pt;text-align:center\"><span style=\"color:#000000;font-family:'Johnson Text',sans-serif;font-size:8pt;font-weight:700;line-height:130%\">D</span></div></td><td colspan=\"3\" style=\"padding:2px 1pt;text-align:center;vertical-align:middle\"><div style=\"margin-bottom:6pt;margin-top:6pt;text-align:center\"><span style=\"color:#000000;font-family:'Johnson Te",
+      "value_len": 14100,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2/15/2025",
+      "value_len": 9,
+      "numeric": null,
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:DuatoMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "219020",
+      "value_len": 6,
+      "numeric": "219020.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:DuatoMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "156.15",
+      "value_len": 6,
+      "numeric": "156.15",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:DuatoMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "5927995",
+      "value_len": 7,
+      "numeric": "5927995.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:DuatoMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "0.0057",
+      "value_len": 6,
+      "numeric": "0.0057",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:DuatoMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2/15/2025",
+      "value_len": 9,
+      "numeric": null,
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:WolkMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "91277",
+      "value_len": 5,
+      "numeric": "91277.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:WolkMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "156.15",
+      "value_len": 6,
+      "numeric": "156.15",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:WolkMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2470503",
+      "value_len": 7,
+      "numeric": "2470503.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:WolkMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "0.0057",
+      "value_len": 6,
+      "numeric": "0.0057",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:WolkMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2/15/2025",
+      "value_len": 9,
+      "numeric": null,
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:TaubertMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "89781",
+      "value_len": 5,
+      "numeric": "89781.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:TaubertMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "156.15",
+      "value_len": 6,
+      "numeric": "156.15",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:TaubertMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2430013",
+      "value_len": 7,
+      "numeric": "2430013.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:TaubertMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "0.0057",
+      "value_len": 6,
+      "numeric": "0.0057",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:TaubertMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2/15/2025",
+      "value_len": 9,
+      "numeric": null,
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:ReedMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "89781",
+      "value_len": 5,
+      "numeric": "89781.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:ReedMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "156.15",
+      "value_len": 6,
+      "numeric": "156.15",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:ReedMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2430013",
+      "value_len": 7,
+      "numeric": "2430013.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:ReedMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "0.0057",
+      "value_len": 6,
+      "numeric": "0.0057",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:ReedMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardsCloseToMnpiDiscIndName",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "2/15/2025",
+      "value_len": 9,
+      "numeric": null,
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:SchmidMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardUndrlygSecuritiesAmt",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "49878",
+      "value_len": 5,
+      "numeric": "49878.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:SchmidMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardExrcPrice",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "156.15",
+      "value_len": 6,
+      "numeric": "156.15",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:SchmidMember"
+      }
+     },
+     {
+      "concept": "ecd:AwardGrantDateFairValue",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "1349998",
+      "value_len": 7,
+      "numeric": "1349998.0",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:SchmidMember"
+      }
+     },
+     {
+      "concept": "ecd:UndrlygSecurityMktPriceChngPct",
+      "start": null,
+      "end": "2025-12-28",
+      "value": "0.0057",
+      "value_len": 6,
+      "numeric": "0.0057",
+      "dims": {
+       "us-gaap_AwardTypeAxis": "us-gaap:EmployeeStockOptionMember",
+       "ecd_IndividualAxis": "jnj:SchmidMember"
+      }
+     },
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 6.67
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-11",
+    "accession_no": "0000200406-26-000016",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2024-12-30",
+      "end": "2025-12-28",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 2.08
+   },
+   "contests": [
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-07",
+     "accession_no": "0001193125-25-049944",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001567514"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-02-25",
+     "accession_no": "0001193125-25-035283",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001567514"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-01-22",
+     "accession_no": "0001193125-25-010511",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001567514"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-01-13",
+     "accession_no": "0001193125-25-005390",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001567514"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-05",
+     "accession_no": "0001193125-24-088685",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001642545"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-15",
+     "accession_no": "0001193125-24-037665",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001990550"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-29",
+     "accession_no": "0001193125-24-018226",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001990550"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-09",
+     "accession_no": "0001193125-24-005285",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001990550"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-08",
+     "accession_no": "0001193125-24-004564",
+     "filer_ciks": [
+      "0000200406"
+     ],
+     "subject_ciks": [
+      "0001990550"
+     ]
+    }
+   ]
+  },
+  "PSX": {
+   "cik": "1534701",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-04-02",
+    "accession_no": "0001534701-26-000010",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Gotham Book',sans-serif;font-size:9.5pt;font-weight:400;line-height:130%\">The HRCC generally grants LTI awards to our executive officers, including each of the NEOs, at its regularly scheduled February meeting of each year. In certain circumstances, including the hiring, promotion or retention of an individual, the HRCC may approve grants to be effective at other times. The HRCC did not take material nonpublic information into account when determining the timing and terms of equity awards in 2025 and did not time the disclosure of material nonpublic information in 2025 for the purpose of affecting the value of executive compensation.</span></div>",
+      "value_len": 740,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "The HRCC generally grants LTI awards to our executive officers, including each of the NEOs, at its regularly scheduled February meeting of each year. In certain circumstances, including the hiring, promotion or retention of an individual, the HRCC may approve grants to be effective at other times.",
+      "value_len": 298,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "The HRCC did not take material nonpublic information into account when determining the timing and terms of equity awards in 2025 and did not time the disclosure of material nonpublic information in 2025 for the purpose of affecting the value of executive compensation.",
+      "value_len": 268,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "342.94",
+      "value_len": 6,
+      "numeric": "342.94",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "value": "283.16",
+      "value_len": 6,
+      "numeric": "283.16",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "250.96",
+      "value_len": 6,
+      "numeric": "250.96",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "193.73",
+      "value_len": 6,
+      "numeric": "193.73",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "value": "132.63",
+      "value_len": 6,
+      "numeric": "132.63",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<span style=\"color:#000000;font-family:'Gotham Book',sans-serif;font-size:8pt;font-weight:400;line-height:130%;padding-left:6.42pt\">These values represent the cumulative value of a $100 investment in our common stock and in the peer group, including reinvestment of dividends, at market close on December 31, 2020. The Peer Group TSR in column (g) represents the market capitalization-weighted average of our peer group used for purposes of Item 201(e) of Regulation S-K, which is composed of: Delek US Holdings, Inc.; HF Sinclair Corporation; Marathon Petroleum Corporation; PBF Energy Inc.; Valero Energy Corporation; CVR Energy Inc.; Dow Inc.; Westlake Corporation; LyondellBasell Industries N.V; ONEOK, Inc.; Targa Resources Corp.; and The Williams Companies, Inc.</span>",
+      "value_len": 775,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "<div style=\"margin-bottom:6pt;margin-top:9.5pt\"><table style=\"border-collapse:collapse;display:inline-table;margin-bottom:5pt;vertical-align:text-bottom;width:99.908%\"><tr><td style=\"width:1.0%\"></td><td style=\"width:98.900%\"></td><td style=\"width:0.1%\"></td></tr><tr><td colspan=\"3\" style=\"border-bottom:1pt solid #404040;padding:2px 1pt;text-align:left;vertical-align:bottom\"><div style=\"margin-bottom:6pt;margin-top:9.5pt\"><span style=\"color:#000000;font-family:'Gotham Bold',sans-serif;font-size:9.5pt;font-weight:400;line-height:120%\">CAP versus Total Shareholder Return</span></div></td></tr></table></div><div style=\"margin-bottom:6pt;margin-top:6pt\"><span style=\"color:#000000;font-family:'Gotham Book',sans-serif;font-size:9.5pt;font-weight:400;line-height:130%\">The chart below illustrates the relationship between Compensation Actually Paid to our PEO(s), the average of Compensation Actually Paid to our non-PEO NEOs, and the Company’s and peer group cumulative TSR since December 31, 2020. </span></div><div style=\"margin-bottom:6pt;margin-top:6pt;text-align:center\"><img alt=\"03_PRO013581 bar_CAPvs_TSR.jpg\" id=\"i-233\" src=\"psx-20260401_g150.jpg\" style=\"height:275px;margin-bottom:5pt;vertical-align:text-bottom;width:657px\"/></div>",
+      "value_len": 1246,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 19.04
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-02-20",
+    "accession_no": "0001534701-26-000006",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 2.17
+   },
+   "contests": [
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-20",
+     "accession_no": "0000921895-25-001599",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-19",
+     "accession_no": "0000921895-25-001588",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-16",
+     "accession_no": "0000921895-25-001576",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-15",
+     "accession_no": "0000921895-25-001560",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-14",
+     "accession_no": "0000921895-25-001478",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-13",
+     "accession_no": "0000921895-25-001439",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-12",
+     "accession_no": "0000921895-25-001404",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-09",
+     "accession_no": "0000921895-25-001376",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-08",
+     "accession_no": "0000921895-25-001346",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-07",
+     "accession_no": "0000921895-25-001321",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-06",
+     "accession_no": "0000921895-25-001299",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-05",
+     "accession_no": "0000921895-25-001283",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-02",
+     "accession_no": "0000921895-25-001262",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-05-01",
+     "accession_no": "0000921895-25-001236",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-30",
+     "accession_no": "0000921895-25-001219",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-29",
+     "accession_no": "0000921895-25-001207",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-28",
+     "accession_no": "0000921895-25-001193",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-25",
+     "accession_no": "0000921895-25-001167",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-24",
+     "accession_no": "0000921895-25-001153",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-23",
+     "accession_no": "0000921895-25-001146",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-22",
+     "accession_no": "0000921895-25-001135",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-21",
+     "accession_no": "0000921895-25-001131",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-18",
+     "accession_no": "0000921895-25-001124",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-17",
+     "accession_no": "0000921895-25-001118",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-16",
+     "accession_no": "0000921895-25-001103",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-15",
+     "accession_no": "0000921895-25-001085",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-14",
+     "accession_no": "0000921895-25-001075",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFRN14A",
+     "filing_date": "2025-04-14",
+     "accession_no": "0001193805-25-000464",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-11",
+     "accession_no": "0000921895-25-001065",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-10",
+     "accession_no": "0000921895-25-001055",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-10",
+     "accession_no": "0000921895-25-001049",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-09",
+     "accession_no": "0000921895-25-001045",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-09",
+     "accession_no": "0000921895-25-001028",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-08",
+     "accession_no": "0000921895-25-001022",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DEFC14A",
+     "filing_date": "2025-04-08",
+     "accession_no": "0001534701-25-000088",
+     "filer_ciks": [
+      "0001534701"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-04",
+     "accession_no": "0000921895-25-000986",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-03",
+     "accession_no": "0000921895-25-000976",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DEFC14A",
+     "filing_date": "2025-04-03",
+     "accession_no": "0000921895-25-000972",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-04-02",
+     "accession_no": "0000921895-25-000943",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "PRRN14A",
+     "filing_date": "2025-03-28",
+     "accession_no": "0000921895-25-000914",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-28",
+     "accession_no": "0000921895-25-000913",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-27",
+     "accession_no": "0000921895-25-000899",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-26",
+     "accession_no": "0000921895-25-000887",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-25",
+     "accession_no": "0000921895-25-000878",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-24",
+     "accession_no": "0000921895-25-000868",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-21",
+     "accession_no": "0000921895-25-000852",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "PRRN14A",
+     "filing_date": "2025-03-21",
+     "accession_no": "0000921895-25-000850",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-18",
+     "accession_no": "0000921895-25-000803",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-06",
+     "accession_no": "0000921895-25-000701",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2025-03-04",
+     "accession_no": "0000921895-25-000692",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    },
+    {
+     "form": "PREC14A",
+     "filing_date": "2025-03-04",
+     "accession_no": "0001193805-25-000261",
+     "filer_ciks": [
+      "0001791786"
+     ],
+     "subject_ciks": [
+      "0001534701"
+     ]
+    }
+   ]
+  },
+  "DIS": {
+   "cik": "1744489",
+   "proxy": {
+    "form": "DEF 14A",
+    "filing_date": "2026-01-22",
+    "accession_no": "0001744489-26-000013",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgHowMnpiCnsdrdTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<span style=\"color:#000000;font-family:'Futura LT Medium',sans-serif;font-size:8pt;font-weight:400;line-height:120%\">The Compensation Committee does not grant equity awards in anticipation of the release of material nonpublic information (“MNPI”), and the Company does not time the release of MNPI based upon grant dates of equity. In the event MNPI becomes known to the Compensation Committee before granting an equity award, the Compensation Committee will consider such information and use its business judgment to determine whether to delay the grant of equity to avoid any appearance of impropriety.</span>",
+      "value_len": 611,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:MnpiDiscTimedForCompValFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "false",
+      "value_len": 5,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiDiscTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<div style=\"margin-bottom:9pt;text-align:justify\"><span style=\"color:#000000;font-family:'Futura Std Light',sans-serif;font-size:9pt;font-weight:400;line-height:130%\">Equity awards are generally approved on dates the Compensation Committee meets and vesting dates are determined by the Compensation Committee. Committee meetings are normally scheduled well in advance and are not scheduled with an eye to announcements of MNPI regarding the Company. The Committee may make an award with an effective date in the future, including awards contingent on commencement of employment, execution of a new employment agreement or some other subsequent event, or may act by unanimous written consent on the date of such an event when the proposed issuances have been reviewed by the Committee prior to the date of the event. During fiscal 2025, the Company did not grant stock options to any NEO during any period beginning four business days before and ending one business day after the filing of any Company periodic report on Form 10-Q or Form 10-K, or the filing or furnishing of any Company current report on Form 8-K that disclosed any MNPI.</span></div>",
+      "value_len": 1151,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMethodTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "Equity awards are generally approved on dates the Compensation Committee meets and vesting dates are determined by the Compensation Committee. Committee meetings are normally scheduled well in advance and are not scheduled with an eye to announcements of MNPI regarding the Company. The Committee may make an award with an effective date in the future, including awards contingent on commencement of employment, execution of a new employment agreement or some other subsequent event, or may act by unanimous written consent on the date of such an event when the proposed issuances have been reviewed by the Committee prior to the date of the event.",
+      "value_len": 648,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgPredtrmndFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:AwardTmgMnpiCnsdrdFlag",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "224.99",
+      "value_len": 6,
+      "numeric": "224.99",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2023-10-01",
+      "end": "2024-09-28",
+      "value": "180.06",
+      "value_len": 6,
+      "numeric": "180.06",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2022-10-02",
+      "end": "2023-09-30",
+      "value": "128.38",
+      "value_len": 6,
+      "numeric": "128.38",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2021-10-03",
+      "end": "2022-10-01",
+      "value": "96.57",
+      "value_len": 5,
+      "numeric": "96.57",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupTotalShareholderRtnAmt",
+      "start": "2020-10-04",
+      "end": "2021-10-02",
+      "value": "130.93",
+      "value_len": 6,
+      "numeric": "130.93",
+      "dims": {}
+     },
+     {
+      "concept": "ecd:PeerGroupIssuersFnTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<div style=\"margin-bottom:3pt;padding-left:13.5pt\"><span style=\"color:#000000;font-family:'Futura Std Book',sans-serif;font-size:8pt;font-weight:400;line-height:120%\">For purposes of calculating Peer Group TSR, we used the following peer companies from our general industry peer group for each fiscal year:</span></div><div style=\"margin-bottom:3pt;padding-left:40.5pt;text-indent:-9pt\"><span style=\"color:#000000;font-family:'Futura Std Book',sans-serif;font-size:8pt;font-weight:400;line-height:120%\">–</span><span style=\"color:#000000;font-family:'Futura Std Book',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:5pt\">Fiscal 2025: Alphabet Inc., Amazon.com, Inc., Apple Inc., AT&amp;T Inc., Charter Communications, Inc., Comcast Corporation, International Business Machines Corporation, Meta Platforms, Inc., Microsoft Corporation, Netflix, Inc., NIKE, Inc., Oracle Corporation, Paramount Global (now Paramount Skydance Corporation), Salesforce, Inc., T-Mobile US, Inc., Uber Technologies, Inc., Verizon Communications Inc., Warner Bros. Discovery, Inc. For fiscal 2025, Uber Technologies, Inc., was added due to its technology focus, global business-to-consumer market, growth trajectory and transaction-heavy platform that aligns with several of the Company’s key competencies.</span></div><div style=\"margin-bottom:3pt;padding-left:40.5pt;text-indent:-9pt\"><span style=\"color:#000000;font-family:'Futura Std Book',sans-serif;font-size:8pt;font-weight:400;line-height:120%\">–</span><span style=\"color:#000000;font-family:'Futura Std Book',sans-serif;font-size:8pt;font-weight:400;line-height:120%;padding-left:5pt\">Fiscal 2024: Alphabet Inc., Amazon.com, Inc., Apple Inc., AT&amp;T Inc., Charter Communications, Inc., Comcast Corporation, International Business Machines Corporation, Meta Platforms, Inc., Microsoft Corporation, Netflix, Inc., NIKE, Inc., Oracle Corporation, Paramount Global (now Paramount Skydance Corporation), Salesforce, Inc., T-Mobile US, Inc., Veri",
+      "value_len": 2298,
+      "numeric": null,
+      "dims": {}
+     },
+     {
+      "concept": "ecd:TotalShareholderRtnVsPeerGroupTextBlock",
+      "start": "2024-09-29",
+      "end": "2025-09-27",
+      "value": "<div style=\"margin-bottom:9pt;text-align:center\"><img alt=\"8365\" id=\"i-113\" src=\"dis-20260122_g75.jpg\" style=\"height:326px;margin-bottom:5pt;vertical-align:text-bottom;width:652px\"/></div>",
+      "value_len": 188,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 7.26
+   },
+   "annual": {
+    "form": "10-K",
+    "filing_date": "2026-11-17",
+    "accession_no": "0001744489-26-000066",
+    "has_xbrl": true,
+    "facts": [
+     {
+      "concept": "ecd:InsiderTrdPoliciesProcAdoptedFlag",
+      "start": "2025-09-28",
+      "end": "2026-10-03",
+      "value": "true",
+      "value_len": 4,
+      "numeric": null,
+      "dims": {}
+     }
+    ],
+    "seconds": 2.04
+   },
+   "contests": [
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-02",
+     "accession_no": "0000902664-24-002713",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-02",
+     "accession_no": "0000902664-24-002706",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-02",
+     "accession_no": "0001213900-24-028963",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-01",
+     "accession_no": "0000902664-24-002702",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-01",
+     "accession_no": "0001213900-24-028890",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-01",
+     "accession_no": "0000902664-24-002698",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-01",
+     "accession_no": "0000902664-24-002693",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-04-01",
+     "accession_no": "0000902664-24-002691",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-29",
+     "accession_no": "0001213900-24-028066",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-29",
+     "accession_no": "0001213900-24-028045",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-29",
+     "accession_no": "0000902664-24-002688",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-29",
+     "accession_no": "0000902664-24-002668",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-28",
+     "accession_no": "0001213900-24-027326",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-28",
+     "accession_no": "0000902664-24-002664",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-27",
+     "accession_no": "0001213900-24-026654",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-27",
+     "accession_no": "0000902664-24-002639",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-27",
+     "accession_no": "0000902664-24-002634",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-27",
+     "accession_no": "0000902664-24-002629",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-26",
+     "accession_no": "0001213900-24-026103",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-26",
+     "accession_no": "0000902664-24-002610",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-26",
+     "accession_no": "0000902664-24-002600",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-25",
+     "accession_no": "0000902664-24-002596",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-25",
+     "accession_no": "0001213900-24-025611",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-25",
+     "accession_no": "0001213900-24-025479",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-25",
+     "accession_no": "0000902664-24-002585",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-25",
+     "accession_no": "0000902664-24-002577",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-22",
+     "accession_no": "0000902664-24-002574",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-22",
+     "accession_no": "0001213900-24-025204",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-22",
+     "accession_no": "0000902664-24-002549",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-21",
+     "accession_no": "0000902664-24-002536",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-21",
+     "accession_no": "0000902664-24-002535",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-21",
+     "accession_no": "0000902664-24-002534",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-21",
+     "accession_no": "0001213900-24-024805",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-20",
+     "accession_no": "0001213900-24-024436",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-20",
+     "accession_no": "0000902664-24-002506",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-20",
+     "accession_no": "0001213900-24-024164",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-19",
+     "accession_no": "0001213900-24-024098",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-19",
+     "accession_no": "0000902664-24-002492",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-18",
+     "accession_no": "0000902664-24-002482",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-18",
+     "accession_no": "0000902664-24-002481",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-18",
+     "accession_no": "0001213900-24-023588",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-15",
+     "accession_no": "0000902664-24-002470",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-15",
+     "accession_no": "0000902664-24-002445",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-15",
+     "accession_no": "0001213900-24-022708",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-14",
+     "accession_no": "0000902664-24-002438",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-13",
+     "accession_no": "0000902664-24-002418",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-12",
+     "accession_no": "0001213900-24-021902",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-12",
+     "accession_no": "0000902664-24-002375",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-12",
+     "accession_no": "0000902664-24-002373",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-12",
+     "accession_no": "0001213900-24-021583",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-11",
+     "accession_no": "0001213900-24-021477",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-11",
+     "accession_no": "0000902664-24-002363",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-11",
+     "accession_no": "0000902664-24-002358",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-08",
+     "accession_no": "0001213900-24-021118",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-07",
+     "accession_no": "0001213900-24-020800",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-07",
+     "accession_no": "0000902664-24-002275",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-07",
+     "accession_no": "0000902664-24-002245",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-06",
+     "accession_no": "0001213900-24-020489",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-06",
+     "accession_no": "0000902664-24-002213",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-05",
+     "accession_no": "0001213900-24-019715",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-05",
+     "accession_no": "0001213900-24-019655",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-05",
+     "accession_no": "0000902664-24-002191",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-04",
+     "accession_no": "0000902664-24-002190",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-01",
+     "accession_no": "0001213900-24-019094",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-01",
+     "accession_no": "0000902664-24-002160",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-03-01",
+     "accession_no": "0000902664-24-002156",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-29",
+     "accession_no": "0001213900-24-018622",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-29",
+     "accession_no": "0000902664-24-002092",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-28",
+     "accession_no": "0000902664-24-002086",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-28",
+     "accession_no": "0001213900-24-018097",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-27",
+     "accession_no": "0001213900-24-017596",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-27",
+     "accession_no": "0000902664-24-002048",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-26",
+     "accession_no": "0001213900-24-016964",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-26",
+     "accession_no": "0000902664-24-002028",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-26",
+     "accession_no": "0001213900-24-016733",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-23",
+     "accession_no": "0000902664-24-002000",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-23",
+     "accession_no": "0001213900-24-016559",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-23",
+     "accession_no": "0000902664-24-001974",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-22",
+     "accession_no": "0000902664-24-001952",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-21",
+     "accession_no": "0001213900-24-015856",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-21",
+     "accession_no": "0000902664-24-001908",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-21",
+     "accession_no": "0000902664-24-001879",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-21",
+     "accession_no": "0001213900-24-015429",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-20",
+     "accession_no": "0000902664-24-001864",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-20",
+     "accession_no": "0001213900-24-015047",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-16",
+     "accession_no": "0001213900-24-014953",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-16",
+     "accession_no": "0000902664-24-001824",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-15",
+     "accession_no": "0001213900-24-014638",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-15",
+     "accession_no": "0000902664-24-001756",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-14",
+     "accession_no": "0001213900-24-014164",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-14",
+     "accession_no": "0000902664-24-001650",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFRN14A",
+     "filing_date": "2024-02-12",
+     "accession_no": "0000902664-24-001408",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-12",
+     "accession_no": "0000902664-24-001392",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-09",
+     "accession_no": "0000902664-24-001321",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-08",
+     "accession_no": "0000902664-24-001256",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-06",
+     "accession_no": "0001213900-24-010628",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DEFC14A",
+     "filing_date": "2024-02-06",
+     "accession_no": "0001213900-24-010239",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-06",
+     "accession_no": "0000902664-24-001071",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-05",
+     "accession_no": "0000902664-24-001043",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-02-01",
+     "accession_no": "0000902664-24-000907",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DEFC14A",
+     "filing_date": "2024-02-01",
+     "accession_no": "0001744489-24-000073",
+     "filer_ciks": [
+      "0001744489"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DEFC14A",
+     "filing_date": "2024-02-01",
+     "accession_no": "0000902664-24-000897",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "PRRN14A",
+     "filing_date": "2024-02-01",
+     "accession_no": "0001213900-24-008760",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "PRRN14A",
+     "filing_date": "2024-01-31",
+     "accession_no": "0000902664-24-000845",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-31",
+     "accession_no": "0000902664-24-000827",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "PRRN14A",
+     "filing_date": "2024-01-29",
+     "accession_no": "0000902664-24-000725",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-25",
+     "accession_no": "0000902664-24-000659",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-24",
+     "accession_no": "0000902664-24-000569",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-23",
+     "accession_no": "0000902664-24-000519",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-23",
+     "accession_no": "0000902664-24-000492",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-22",
+     "accession_no": "0001213900-24-005347",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "PREC14A",
+     "filing_date": "2024-01-19",
+     "accession_no": "0001213900-24-004660",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-19",
+     "accession_no": "0000902664-24-000338",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-18",
+     "accession_no": "0000902664-24-000329",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "PREC14A",
+     "filing_date": "2024-01-18",
+     "accession_no": "0000902664-24-000299",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "PREC14A",
+     "filing_date": "2024-01-16",
+     "accession_no": "0001744489-24-000050",
+     "filer_ciks": [
+      "0001744489"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-08",
+     "accession_no": "0000902664-24-000083",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2024-01-03",
+     "accession_no": "0001213900-24-000867",
+     "filer_ciks": [
+      "0001720183"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2023-12-15",
+     "accession_no": "0000902664-23-005894",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2023-12-14",
+     "accession_no": "0000902664-23-005877",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2023-12-14",
+     "accession_no": "0000902664-23-005876",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    },
+    {
+     "form": "DFAN14A",
+     "filing_date": "2023-11-30",
+     "accession_no": "0000902664-23-005752",
+     "filer_ciks": [
+      "0001345471"
+     ],
+     "subject_ciks": [
+      "0001744489"
+     ]
+    }
+   ]
+  }
+ }
+}

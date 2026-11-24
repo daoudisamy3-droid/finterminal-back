@@ -950,6 +950,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # règlement, que la SEC publie deux fois par mois sans date garantie.
         # Colonne qu'aucun autre jeu ne partage.
         "fails_to_deliver",
+        # Courses aux procurations (R42-1b) : le QUATORZIÈME, entré EN MÊME
+        # TEMPS que ses tables et son job. Daté par le jour de la VÉRIFICATION
+        # (`proxy_contest_checks.checked_on`) : un titre sans course n'écrit
+        # aucun dépôt. Colonne qu'aucun autre jeu ne partage.
+        "proxy_contests",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

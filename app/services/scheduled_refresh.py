@@ -788,6 +788,39 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Hebdomadaire, les courses aux procurations ----------------------------
+    "proxy_contests": Job(
+        name="proxy_contests",
+        dataset="proxy_contests",
+        steps=(("scripts.refresh_proxy_contests",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 4",
+        declared_on=date(2026, 11, 24),
+        lock_key=_LOCK_BASE + 14,
+        purpose=(
+            "Les formulaires de contestation (DEFC14A, DFAN14A…) qui visent "
+            "chaque titre suivi sur trois ans, avec leurs déposants tels que "
+            "l'en-tête les écrit (R42-1b). Hors route : les en-têtes de DIS "
+            "coûtent 84 s (R42-0)."
+        ),
+        notes=(
+            "**Hebdomadaire** : une course dure des semaines entre le premier "
+            "dépôt et l'assemblée (PSX : 2025-03-04 → 2025-05-20, R42-0) ; "
+            "une semaine de retard au plus. Un titre dont l'index liste les "
+            "mêmes numéros d'accès ne relit aucun en-tête, seul `checked_on` "
+            "avance.",
+            "Jeudi 05:00 UTC : aucun autre job de la grille ne déclenche à "
+            "cette minute sur deux ans (vérifié par un test), et "
+            "`cron-watchdog` (06:00) passe après.",
+            "**Un titre se remplace entier ou pas du tout** : un index ou un "
+            "en-tête illisible laisse ses lignes d'avant, son âge monte et le "
+            "job sort en 1. C'est la condition du zéro cité.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

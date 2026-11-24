@@ -824,6 +824,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (R40-1a). Premier passage attendu
     # le mercredi 2026-11-25 à 05:00 UTC.
     "fails_to_deliver": date(2026, 11, 23),
+    # Le jour du commit qui ajoute le `Job` (R42-1b). Premier passage attendu
+    # le jeudi 2026-11-26 à 05:00 UTC.
+    "proxy_contests": date(2026, 11, 24),
 }
 
 

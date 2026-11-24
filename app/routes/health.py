@@ -165,6 +165,7 @@ from app.db.models import (
     FundValuation,
     MacroRegimeStress,
     PresentedStatements,
+    ProxyContestCheck,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -260,6 +261,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # date de règlement — la SEC publie sans date garantie. Entré EN MÊME
     # TEMPS que la table et son job.
     "fails_to_deliver": FailsToDeliverFile.checked_on,
+    # Courses aux procurations (R42-1b) : le jour de la VÉRIFICATION — un titre
+    # suivi sans course n'écrit aucun dépôt, et ne doit pas paraître périmé.
+    # Entré EN MÊME TEMPS que les tables et leur job.
+    "proxy_contests": ProxyContestCheck.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

@@ -1006,6 +1006,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # bien (la SEC publie deux fois par mois, sans date garantie ; 24 jours
     # mesurés à R40-0, C9). Même invariant : `min_interval_days` 5 < 7 < 10.
     "fails_to_deliver": 10,
+    # Courses aux procurations (R42-1b) : job HEBDOMADAIRE (`0 5 * * 4`). Le
+    # seuil porte sur le jour de la VÉRIFICATION
+    # (`proxy_contest_checks.checked_on`), jamais sur un dépôt : aucun titre
+    # suivi n'en a reçu en trois ans (R42-0, C4). Même invariant : 5 < 7 < 10.
+    "proxy_contests": 10,
 }
 
 if FMP_API_KEY is None:

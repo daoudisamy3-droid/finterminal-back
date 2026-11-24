@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 01:40 UTC — pilote local (Opus) : R42-1b, le jeu des courses aux procurations
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 00:46 UTC. `front#155` (R42-2) ouverte à 00:44 par le réveil précédent, CI en cours : au pilote de la fusionner. `#519` sans réponse.
+- **Étape** : dernière livrée = R42-1a (back), la ligne front R42-2 est déjà en PR → back : **R42-1b**, Phase 0 rendue (R42-0, C4).
+- **Fait** : `#526` — tables `proxy_contest_checks` et `proxy_contest_filings`, job `proxy_contests` jeudi 05:00 UTC, titres suivis, un titre remplacé entier ou pas du tout, seuil `/health` 10 j ; 20 tests sur le gel R42-0.
+- **Trouvé au test** : en fenêtre glissante, le plus vieux dépôt de DIS sort chaque semaine et le job aurait relu ses 122 en-têtes (84 s) → seul un numéro d'accès jamais lu coûte un en-tête.
+- **Mesuré** (à blanc sur la vraie SEC) : PSX 51 dont 50 d'un autre déposant, DIS 122 dont 120, JNJ 0 (9 sur d'autres sociétés), EOG/TMDX/NVO 0, AIXA.DE passé ; noms lus dans l'en-tête (Elliott pour PSX).
+- **À faire par Daoudi** : créer `cron-proxy-contests` (§c nonies) ; sinon le surveillant le signalera dès le 2026-11-26.
+- **Suite** : ligne R42-2 dans la file après `front#155` ; back R42-1c ; R35 selon `#519`.
+
 ## 2026-11-24 00:20 UTC — pilote local (Opus) : R42-1a, la circulaire servie
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 00:05 UTC. Aucune PR ouverte ; `#519` sans réponse.

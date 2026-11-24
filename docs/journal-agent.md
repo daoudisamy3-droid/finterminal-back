@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 23:45 UTC — pilote local (Sonnet) : 12-1 débloqué et livré, F17 passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 23:29 UTC), posé à 23:33 UTC. `#563` ouverte et verte (non fusionnée), aucun ticket `arbitrage` ouvert ; `front#164` (F17) fusionnée à 23:29 UTC.
+- **Trouvé** : 12-1 restait `BLOQUÉ` sur un formulaire que Daoudi devait déposer (`#249`), alors que le contact SEC posé le 22/11 permet au pilote de le lire. Téléchargé : HTTP 200.
+- **Fait** (dans `#563`) : formulaire 8-K déposé avec empreinte, 33 rubriques transcrites, 24 événements, test qui relit le PDF ; F17 `LIVRÉ` ; ligne 12-2 ajoutée.
+- **Relevé** (`/health`) : `fails_to_deliver`, `presented_statements`, `revenue_segments` toujours sans ligne ; `exclusions` : dernier passage (21/11) en `failed`, liste servie du 21/11, non périmée.
+- **Suite** : 12-2 en Opus ; R40-2 après le passage du 25/11 05:00 UTC, si le service existe.
+
 ## 2026-11-24 23:25 UTC — pilote local (Sonnet) : F4 livrée, F17 ouverte en front#164
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 22:42 UTC), posé à 23:05 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#163` fusionnée à 22:43 UTC.

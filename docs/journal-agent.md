@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 15:50 UTC — pilote local (Sonnet) : la file complétée, R30-1 et R10-1 repassent PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (branche vide), posé à 15:23 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Constat** : aucune ligne `PRÊT` faisable. R34-2 et R35-2 attendent un jeu de production (`ticker_presented_statements('EOG')` rend `not_in_dataset`, mesuré à 15:30 UTC) ; le reste est `BLOQUÉ`. Toutes les feuilles de « Reste à faire » ont déjà une ligne dans la file : aucune feuille neuve à ajouter, l'onglet n'est pas vide.
+- **Fait** : deux lignes dont le blocage a sauté repassent `PRÊT`. R30-1 : D18 et D19 sont livrées (2026-11-21) et le contact SEC existe au poste depuis `#339` ; reste la mesure du poids de `company_tickers_exchange.json`. R10-1 : ses deux mesures dépendaient de `www.sec.gov`, joignable depuis `#339`.
+- **Suite** : back R30-1 (mesure du fichier, puis route) ; front R40-2 après le 25/11.
+
 ## 2026-11-24 15:35 UTC — pilote local (Opus) : R18-0c, aucune règle ne tient sur un panel neuf
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 14:02 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.

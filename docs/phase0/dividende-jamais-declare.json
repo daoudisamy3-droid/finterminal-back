@@ -1,0 +1,304 @@
+{
+ "protocol": "docs/phase0/dividende-jamais-declare.md",
+ "rows": [
+  {
+   "group": "A",
+   "cik": 1756262,
+   "name": "TMDX",
+   "readable": true,
+   "rule": "never",
+   "truth": "never"
+  },
+  {
+   "group": "A",
+   "cik": 1638826,
+   "name": "TTAN",
+   "readable": false,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "A",
+   "cik": 56047,
+   "name": "KEX",
+   "readable": true,
+   "rule": "not_now",
+   "truth": "not_now"
+  },
+  {
+   "group": "A",
+   "cik": 1437402,
+   "name": "ARDX",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 2488,
+   "name": "ADVANCED MICRO DEVICES, INC",
+   "readable": false,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "B",
+   "cik": 796505,
+   "name": "CLEARFIELD, INC.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 907654,
+   "name": "Oruka Therapeutics, Inc.",
+   "readable": true,
+   "rule": "silent",
+   "truth": "not_now"
+  },
+  {
+   "group": "B",
+   "cik": 1058090,
+   "name": "CHIPOTLE MEXICAN GRILL, INC.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "not_now"
+  },
+  {
+   "group": "B",
+   "cik": 1141284,
+   "name": "ACTELIS NETWORKS, INC",
+   "readable": true,
+   "rule": "silent",
+   "truth": "not_now"
+  },
+  {
+   "group": "B",
+   "cik": 1321655,
+   "name": "Palantir Technologies Inc.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1398805,
+   "name": "Beam Global",
+   "readable": false,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "B",
+   "cik": 1463101,
+   "name": "Enphase Energy, Inc.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1524566,
+   "name": "Wealthfront Corporation",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1582554,
+   "name": "MATINAS BIOPHARMA HOLDINGS, INC.",
+   "readable": true,
+   "rule": "never",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1630627,
+   "name": "Treace Medical Concepts, Inc.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1679628,
+   "name": "JUPITER NEUROSCIENCES, INC.",
+   "readable": true,
+   "rule": "silent",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1728117,
+   "name": "Gossamer Bio, Inc.",
+   "readable": true,
+   "rule": "never",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1781730,
+   "name": "Third Coast Bancshares, Inc.",
+   "readable": true,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "B",
+   "cik": 1816581,
+   "name": "Ouster, Inc.",
+   "readable": true,
+   "rule": "never",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1837014,
+   "name": "SMARTRENT, INC.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1860160,
+   "name": "Firefly Aerospace Inc.",
+   "readable": true,
+   "rule": "not_now",
+   "truth": "not_now"
+  },
+  {
+   "group": "B",
+   "cik": 1902733,
+   "name": "nCino, Inc.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "never"
+  },
+  {
+   "group": "B",
+   "cik": 1980295,
+   "name": "IMA TECH",
+   "readable": true,
+   "rule": "silent",
+   "truth": "not_now"
+  },
+  {
+   "group": "B",
+   "cik": 2030617,
+   "name": "Picard Medical, Inc.",
+   "readable": false,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "C",
+   "cik": 1800,
+   "name": "ABBOTT LABORATORIES",
+   "readable": true,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "C",
+   "cik": 64040,
+   "name": "S&P Global Inc.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 318300,
+   "name": "PEOPLES BANCORP INC",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 801337,
+   "name": "WEBSTER FINANCIAL CORPORATION",
+   "readable": false,
+   "rule": "silent",
+   "truth": "unclear"
+  },
+  {
+   "group": "C",
+   "cik": 912595,
+   "name": "MID-AMERICA APARTMENT COMMUNITIES, INC.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 1056903,
+   "name": "AMERICAN STATES WATER CO",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 1295810,
+   "name": "Sunstone Hotel Investors, Inc.",
+   "readable": true,
+   "rule": "silent",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 1481582,
+   "name": "RYERSON HOLDING CORPORATION",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 1633336,
+   "name": "Crescent Capital BDC, Inc.",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  },
+  {
+   "group": "C",
+   "cik": 1812554,
+   "name": "Blue Owl Credit Income Corp.",
+   "readable": true,
+   "rule": "silent",
+   "truth": "paid"
+  },
+  {
+   "group": "RS",
+   "cik": 861884,
+   "name": "RS",
+   "readable": true,
+   "rule": "paid",
+   "truth": "paid"
+  }
+ ],
+ "false_zero": [],
+ "witness_fail": [],
+ "z3": {
+  "b_truth_zero": 16,
+  "b_rule_zero": 4,
+  "share": 0.25
+ },
+ "z4": {
+  "read": 35,
+  "readable": 30,
+  "share": 0.8571428571428571
+ },
+ "verdicts": {
+  "Z1": true,
+  "Z2": true,
+  "Z3": false,
+  "Z4": false
+ },
+ "servable": false
+}

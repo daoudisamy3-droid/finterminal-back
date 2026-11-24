@@ -3,17 +3,17 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-24 16:30 UTC",
-      "reveil_precedent": "2026-11-24 16:30 UTC (pilote local, Opus) — R30-1b : la place déclarée à la SEC sur chaque cotation américaine de la recherche (#553)",
-      "reveil_prochain": "Back : R10-1 (croissance durable) ; front : R40-2 après le 25/11, R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11",
+      "mis_a_jour": "2026-11-24 16:35 UTC",
+      "reveil_precedent": "2026-11-24 16:35 UTC (pilote local, Opus) — R10-1a : le zéro cité de la rubrique 5 du 10-K ne tient pas, R10-1b non servable (#554)",
+      "reveil_prochain": "Back : aucune ligne PRÊT faisable, la file est à compléter ; front : R40-2 après le 25/11, R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 274 },
-    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 314 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 275 },
+    { "cle": "lots_total", "libelle": "Lots au total", "valeur": 316 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
   ],
@@ -157,7 +157,9 @@
     { "ref": "R9-1", "type": "lot", "titre": "Clés .info normalisées — le bloc des six montants", "etat": "LIVRÉ", "pr": "#274", "note": "data.amounts dans /ratios (voie yfinance) : EBITDA, FCF, dette, trésorerie en devise des comptes ; EV tel que servi, null + quote_and_financial_currency_differ si cotation et comptes diffèrent ; flottant brut ; deux dates à côté. Rejoué sur Yahoo : NVO EBITDA 181,6 G DKK, EV null ; NOVO-B.CO EV 1 315,9 G DKK. Payload MCP à vérifier après déploiement" },
     { "ref": "R9-2", "type": "lot", "titre": "Clés .info normalisées — l'affichage dans l'onglet Valorisation", "etat": "LIVRÉ", "pr": "front#88", "note": "bloc Montants des comptes sous les quatre cartes de Valorisation, devise des comptes sans conversion, EV retenue nommée ; cases du haut encore « — » sur deux devises (D13)" },
     { "ref": "R10-0", "type": "lot", "titre": "Croissance durable — Phase 0", "etat": "LIVRÉ", "pr": "#276", "note": "C1 tombe : 5 titres sur 10 (RIO 6,44 %, AIXA.DE 8,06 %, EOG 9,60 %, MPWR 11,41 %, 6525.T 10,95 %). Les cinq autres n'ont aucun dividende servi : TMDX, TTAN, KEX, ARDX aucun point (absence ≠ zéro), RS s'arrête en 2014 (trou de chaîne). Base d'ouverture, médiane 5 ans à servir, bloc dans /quality" },
-    { "ref": "R10-1", "type": "lot", "titre": "Croissance durable — le bloc dans /quality", "etat": "PRÊT", "pr": "—", "note": "C1 de R10-0. Débloquer par mesure : (1) le tag du dividende de RS après 2014 ; (2) établir sur le 10-K (rubrique 5) si une absence de tag peut se servir comme un zéro cité — dépend de www.sec.gov, refusé au poste" },
+    { "ref": "R10-1", "type": "lot", "titre": "Croissance durable — le bloc dans /quality", "etat": "BLOQUÉ", "pr": "—", "note": "Découpée le 2026-11-24 en R10-1a / R10-1b. Le trou de RS était déjà tranché par D14 et D14-b (tag maison, null servi à juste titre)" },
+    { "ref": "R10-1a", "type": "lot", "titre": "Croissance durable — Phase 0 : le zéro cité de la rubrique 5 du 10-K", "etat": "LIVRÉ", "pr": "#554", "note": "Panel par règle (A, 20 non-distributeurs, 10 témoins, RS). Z1 tient (aucun faux zéro sur 35), Z2 tient ; Z3 tombe 4/16 (le graphique de performance « $100 … dividends » lu comme un versement, phrases coupées par edgartools) ; Z4 tombe 30/35" },
+    { "ref": "R10-1b", "type": "lot", "titre": "Croissance durable — le bloc dans /quality et son affichage", "etat": "BLOQUÉ", "pr": "—", "note": "Non servable sur mesure (R10-1a) : C1 de R10-0 reste à 5 sur 10. Rouvrir si une règle réécrite tient sur un panel neuf ET si la rubrique 5 se lit sur 90 % des titres" },
     { "ref": "R11-0", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : fraîcheur et instrument", "etat": "LIVRÉ", "pr": "#282", "note": "Point servi : septembre, 76 jours. C1 tombe : le Bund quotidien (zéro-coupon) s'écarte de 10,97 pb en médiane, 28,96 au p95, +12,85 signé. Le retard coûte 16,95 pb en médiane, 59,05 au p95. Aucun WACC sur les cinq émetteurs EUR ; AIXA.DE hors couverture" },
     { "ref": "R11-0b", "type": "lot", "titre": "Taux sans risque euro — Phase 0 : le rendement quotidien de même nature", "etat": "LIVRÉ", "pr": "#284", "note": "C passe : sur 441 mois la série servie (OCDE) est la moyenne mensuelle du rendement quotidien des titres fédéraux à 9-10 ans (écart médian 0,00 pb, pire 0,46). C est du jour (3,38 % le 16/11 contre 3,4695 % servi pour septembre). Retard racheté : 16,91 pb en médiane, 53,42 au p95. Aucun ticket ; R11-1a absorbée par R11-1b" },
     { "ref": "R11-1b", "type": "lot", "titre": "Taux sans risque euro — servir le rendement quotidien des titres fédéraux à 9-10 ans", "etat": "LIVRÉ", "pr": "#286", "note": "Le taux sans risque des comptes en EUR devient quotidien : rendement des titres fédéraux cotés à 9-10 ans (Bundesbank), lu sur 7 jours (plus long trou depuis 2000 : 6 jours, à Noël). Bundesbank muette : null nommé, jamais la moyenne mensuelle (53 pb au p95). Ne dépend plus de la clé FRED. 3,38 % au 16/11 contre 3,4695 % de septembre. Payload MCP à vérifier après déploiement" },
@@ -362,6 +364,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-24 16:35 UTC", "etape": "Pilote local (Opus) : R10-1a, le zéro cité de la rubrique 5 du 10-K", "resultat": "La phrase « jamais versé de dividende » du rapport annuel ne se lit pas de façon fiable : aucune erreur vers un faux zéro, mais 4 non-distributeurs lus sur 16, et la rubrique illisible sur 5 rapports sur 35. La croissance soutenable (R10-1b) passe non servable sur mesure.", "suite": "Back : plus aucune ligne PRÊT faisable ; front R40-2 après le 25/11." },
     { "date": "2026-11-24 16:30 UTC", "etape": "Pilote local (Opus) : R30-1b, la place SEC dans la recherche", "resultat": "Chaque cotation de /search porte la place déclarée à la SEC (un fichier de 522 Ko caché un jour) ou la raison de son absence, sans jamais retirer une ligne. Rejoué sur le panel de R30-0 : 24 places servies, 24 en accord ; EZRA a changé de symbole (XGPU) depuis le 17/11.", "suite": "R10-1 (back) ; front R40-2 après le 25/11." },
     { "date": "2026-11-24 15:35 UTC", "etape": "Pilote local (Opus) : R18-0c, les règles réécrites sur un panel neuf", "resultat": "36 communiqués de 9 titres neufs, 0 erreur. Aucun critère ne passe : début 18/28 (le titre du communiqué pris pour la section chez NAVN, MATX, ACIW), fin FD 13/18 avec 4 coupes courtes (NAVN, RGLD), table RF 90,9 % de précision pour 95 % (sommaires d'ADI et d'EPD). R18-1 et R18-2 non servables sur mesure.", "suite": "Front : R40-2 après le 25/11 ; back : plus aucune ligne PRÊT faisable." },
     { "date": "2026-11-24 14:40 UTC", "etape": "Pilote local (Opus) : R18-0b, où finit la prévision et quelles tables réconcilient", "resultat": "57 communiqués relus, 40 sections et 422 tables lues à l'œil avant d'appliquer les règles. Le début de la prévision se trouve 39 fois sur 40 ; sa fin, au mieux 31 fois sur 39 (les débordements collent un rachat d'actions ou un dividende à la prévision chez MPWR). Les tables de réconciliation se confondent avec les faits saillants : 81,6 % de précision au mieux. Rien de servable en l'état.", "suite": "R18-0c : règles réécrites d'après ces échecs, mesurées sur d'autres sociétés." },

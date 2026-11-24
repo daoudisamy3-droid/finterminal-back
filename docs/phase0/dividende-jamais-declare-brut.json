@@ -1,0 +1,602 @@
+{
+ "protocol": "docs/phase0/dividende-jamais-declare.md",
+ "read_at": "2026-11-24T16:25:30+00:00",
+ "rows": [
+  {
+   "group": "A",
+   "symbol": "TMDX",
+   "cik": 1756262,
+   "accession_no": "0001193125-26-067032",
+   "filing_date": "2026-02-24",
+   "period": "2025-12-31",
+   "item5_chars": 2844,
+   "item5_error": null,
+   "sentences": [
+    "Data for the NASDAQ Composite Index and the NASDAQ Healthcare Index assumed reinvestment of dividends.",
+    "Dividends",
+    "We have never declared or paid any dividends on our capital stock.",
+    "We do not anticipate declaring or paying any cash dividends on our capital stock in the foreseeable future.",
+    "Any future determination to declare and pay cash dividends, if any, will be made at the discretion of our board of directors and will depend on a variety of factors, including applicable laws, our financial condition, results of operations, contractual restrictions, capital requirements, business prospects, general business or financial market",
+    "In addition, our CIBC Credit Agreement contains covenants that restrict our ability to pay cash dividends."
+   ],
+   "error": null
+  },
+  {
+   "group": "A",
+   "symbol": "TTAN",
+   "cik": 1638826,
+   "accession_no": "0001638826-26-000095",
+   "filing_date": "2026-09-08",
+   "period": "2026-01-31",
+   "item5_chars": null,
+   "item5_error": "empty",
+   "sentences": [],
+   "error": null
+  },
+  {
+   "group": "A",
+   "symbol": "KEX",
+   "cik": 56047,
+   "accession_no": "0001193125-26-054016",
+   "filing_date": "2026-02-17",
+   "period": "2025-12-31",
+   "item5_chars": 2596,
+   "item5_error": null,
+   "sentences": [
+    "The Company does not have an established dividend policy.",
+    "Decisions regarding the payment of future dividends will be made by the Board of Directors based on the facts and circumstances that exist at that time.",
+    "Since 1989, the Company has not paid any dividends on its common stock.",
+    "The Company’s credit agreements contain covenants restricting the payment of dividends by the Company at any time when there is a default under the agreements."
+   ],
+   "error": null
+  },
+  {
+   "group": "A",
+   "symbol": "ARDX",
+   "cik": 1437402,
+   "accession_no": "0001437402-26-000013",
+   "filing_date": "2026-02-19",
+   "period": "2025-12-31",
+   "item5_chars": 1821,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "We have never declared or paid cash dividends on our capital stock.",
+    "The graph assumes an initial investment value of $100 on December 31, 2020 and reinvestment of dividends.",
+    "Value of $100 invested on December 31, 2020 in stock or index, including reinvestment of dividends, for fiscal years ended December 31:"
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 2488,
+   "name": "ADVANCED MICRO DEVICES, INC",
+   "accession_no": "0000002488-26-000021",
+   "filing_date": "2026-02-04",
+   "period": "2025-12-27",
+   "item5_chars": null,
+   "item5_error": "empty",
+   "sentences": [],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 796505,
+   "name": "CLEARFIELD, INC.",
+   "accession_no": "0001171843-26-007524",
+   "filing_date": "2026-11-17",
+   "period": "2026-09-30",
+   "item5_chars": 3741,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "We have never paid cash dividends on our common stock.",
+    "We currently intend to retain any earnings for use in our operations, continued organic growth, and potential future strategic transactions, as well as execution of the stock repurchase program described below, and do not intend in the foreseeable future to pay cash dividends on our common stock.",
+    "The graph assumes an investment of $100 (with reinvestment of all dividends) is made in the Company’s common stock and in each index on September 30, 2021, and its relative performance is tracked through September 30, 2026."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 907654,
+   "name": "Oruka Therapeutics, Inc.",
+   "accession_no": "0001213900-26-026929",
+   "filing_date": "2026-03-12",
+   "period": "2025-12-31",
+   "item5_chars": 1392,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "paid any cash dividends on our capital stock.",
+    "We do not intend to pay cash dividends on our common stock for the"
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1058090,
+   "name": "CHIPOTLE MEXICAN GRILL, INC.",
+   "accession_no": "0001058090-26-000009",
+   "filing_date": "2026-02-04",
+   "period": "2025-12-31",
+   "item5_chars": 3271,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We are not required to pay any dividends and have not declared or paid any cash dividends on our common stock.",
+    "We intend to continue to retain earnings for use in the operation and expansion of our business and to repurchase shares of common stock (subject to market conditions), and therefore do not anticipate paying any cash dividends on our common stock in the foreseeable future.",
+    "In calculating total annual stockholder return, reinvestment of dividends, if any, is assumed.",
+    "*$100 invested on December 31, 2020, in stock or index, including reinvestment of dividends."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1141284,
+   "name": "ACTELIS NETWORKS, INC",
+   "accession_no": "0001213900-26-030942",
+   "filing_date": "2026-03-18",
+   "period": "2025-12-31",
+   "item5_chars": 1730,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "cash dividends on our common stock and do not plan to pay such dividends in the foreseeable future.",
+    "dividend policy on the basis of many factors, including results of operations, capital requirements, and general business conditions.",
+    "Dividends, under the Delaware General Corporation Law, may only be paid from our net profits or surplus."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1321655,
+   "name": "Palantir Technologies Inc.",
+   "accession_no": "0001321655-26-000011",
+   "filing_date": "2026-02-17",
+   "period": "2025-12-31",
+   "item5_chars": 4185,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We have never declared or paid any cash dividends on our capital stock.",
+    "We intend to retain any future earnings and do not expect to pay any dividends in the foreseeable future.",
+    "Any future determination to declare cash dividends will be made at the discretion of our Board of Directors, subject to applicable laws, and will depend on a number of factors, including our financial condition, results of operations, capital requirements, contractual restrictions, general business conditions, and other factors that our Board of Directors may deem relevant.",
+    "In addition, the terms of our undrawn credit facility contain restrictions on our ability to declare and pay cash dividends on our capital stock, and we may enter into credit agreements or other borrowing arrangements in the future that may restrict our ability to declare and pay cash dividends.",
+    "An investment of $100 (with reinvestment of all dividends) is assumed to have been made in our Class A common stock and in each index at the market close on September 30, 2020, and its relative performance is tracked through December 31, 2025."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1398805,
+   "name": "Beam Global",
+   "accession_no": "0001437749-26-035561",
+   "filing_date": "2026-11-06",
+   "period": "2025-12-31",
+   "item5_chars": null,
+   "item5_error": "empty",
+   "sentences": [],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1463101,
+   "name": "Enphase Energy, Inc.",
+   "accession_no": "0001463101-26-000013",
+   "filing_date": "2026-02-17",
+   "period": "2025-12-31",
+   "item5_chars": 3572,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We have never paid any cash dividends on our common stock.",
+    "We currently anticipate that we will retain any available funds to invest in the growth and operation of our business and we do not anticipate paying any cash dividends in the foreseeable future.",
+    "An investment of $100 is assumed to have been made in our common stock and in each index on December 31, 2020, all dividends were reinvested, and the relative performance of the investments are tracked through December 31, 2025."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1524566,
+   "name": "Wealthfront Corporation",
+   "accession_no": "0001628280-26-027232",
+   "filing_date": "2026-04-24",
+   "period": "2026-01-31",
+   "item5_chars": 4957,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We have never declared or paid any cash dividends on our common stock and do not expect to pay any cash dividends in the foreseeable future.",
+    "Any future determination to declare cash dividends will be made at the discretion of our board of directors, subject to applicable laws, and will depend on a number of factors, including our financial condition, results of operations, capital requirements, contractual restrictions, general business conditions, and other factors relevant to our board of directors.",
+    "The graph assumes (i) that $100 was invested at the market close on December 15, 2025, the date that our common stock commenced trading on the Nasdaq Global Select Market, the KBW Nasdaq Financial Technology Index, and the Standard & Poor’s 500 Index and (ii) reinvestment of gross dividends."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1582554,
+   "name": "MATINAS BIOPHARMA HOLDINGS, INC.",
+   "accession_no": "0001493152-26-014132",
+   "filing_date": "2026-03-31",
+   "period": "2025-12-31",
+   "item5_chars": 1316,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "have never paid or declared any cash dividends on our common stock, and we do not anticipate paying any cash dividends on our common",
+    "Any future determination to pay dividends will be at the discretion of our Board and will depend upon a number of factors,"
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1630627,
+   "name": "Treace Medical Concepts, Inc.",
+   "accession_no": "0001193125-26-079167",
+   "filing_date": "2026-02-27",
+   "period": "2025-12-31",
+   "item5_chars": 3459,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "We have never declared or paid, and do not anticipate declaring or paying, any cash dividends on any of our capital stock for the foreseeable future.",
+    "Future determinations as to the declaration and payment of dividends, if any, will be at the discretion of our board of directors and will depend on then-existing conditions, including our operating results, financial condition, contractual restrictions, capital requirements, business prospects and other factors our board of directors may deem relevant.",
+    "In addition, our term loan agreement limits our ability to pay dividends or make other distributions or payments on account of our common stock, in each case subject to certain exceptions.",
+    "The comparison assumes $100 was invested on the date of the Company's IPO in the Company’s common stock and in each of the foregoing indices and assumes the reinvestment of all dividends."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1679628,
+   "name": "JUPITER NEUROSCIENCES, INC.",
+   "accession_no": "0001493152-26-014687",
+   "filing_date": "2026-04-01",
+   "period": "2025-12-31",
+   "item5_chars": 4341,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "dividends on our common stock since our inception, and do not currently anticipate paying cash dividends in the foreseeable future."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1728117,
+   "name": "Gossamer Bio, Inc.",
+   "accession_no": "0001728117-26-000017",
+   "filing_date": "2026-03-17",
+   "period": "2025-12-31",
+   "item5_chars": 1552,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We have never declared or paid any cash dividends on our capital stock.",
+    "We intend to retain future earnings, if any, to finance the operation of our business and do not anticipate paying any cash dividends in the foreseeable future.",
+    "Any future determination related to dividend policy will be made at the discretion of our board of directors after considering our financial condition, results of operations, capital requirements, business prospects and other factors the board of directors deems relevant, and subject to the restrictions contained in any future financing instruments."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1781730,
+   "name": "Third Coast Bancshares, Inc.",
+   "accession_no": "0001193125-26-091656",
+   "filing_date": "2026-03-04",
+   "period": "2025-12-31",
+   "item5_chars": 4347,
+   "item5_error": null,
+   "sentences": [],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1816581,
+   "name": "Ouster, Inc.",
+   "accession_no": "0001628280-26-013313",
+   "filing_date": "2026-03-02",
+   "period": "2025-12-31",
+   "item5_chars": 2873,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We have never declared or paid any cash dividends on our capital stock.",
+    "We currently intend to retain all available funds and future earnings, if any, for the operation and expansion of our business and do not anticipate declaring or paying any dividends in the foreseeable future.",
+    "Any future determination related to our dividend policy will be made at the discretion of our board of directors after considering our financial condition, results of operations, capital requirements, contractual requirements, business prospects and other factors the board of directors deems relevant, and subject to the restrictions contained in any future financing instruments."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1837014,
+   "name": "SMARTRENT, INC.",
+   "accession_no": "0001193125-26-089953",
+   "filing_date": "2026-03-04",
+   "period": "2025-12-31",
+   "item5_chars": 2540,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We have never declared or paid any dividends on our Class A Common Stock.",
+    "We currently intend to retain all available funds and any future earnings for use in our business and therefore we do not anticipate declaring or paying any cash dividends in the foreseeable future.",
+    "The terms of our Senior Revolving Facility, as defined in Note 6 to Consolidated Financial Statements included in this Report, also restrict our ability to pay dividends, and we may also enter into credit agreements or other borrowing arrangements in the future that will restrict our ability to declare or pay cash dividends on our capital stock.",
+    "The chart assumes $100 was invested on February 9, 2021 (the date our Class A Common Stock commenced trading on NYSE), in the Class A Common Stock of SmartRent, Inc., the S&P 500 Index, and the Russell 2000 Index, and assumes the reinvestment of any dividends."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1860160,
+   "name": "Firefly Aerospace Inc.",
+   "accession_no": "0001193125-26-116309",
+   "filing_date": "2026-03-20",
+   "period": "2025-12-31",
+   "item5_chars": 1209,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "Since our IPO, we have not declared or paid any dividends on our common stock, and we do not currently intend to pay any dividends on our common stock in the foreseeable future.",
+    "Any future determination relating to our dividend policy will be made at the discretion of our Board of Directors and will depend on a number of factors, including restrictions in our current and future debt instruments, our future earnings, capital requirements, financial condition, prospects, and applicable Delaware law, which provides that dividends are only payable out of surplus or current net profits."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1902733,
+   "name": "nCino, Inc.",
+   "accession_no": "0001902733-26-000022",
+   "filing_date": "2026-03-31",
+   "period": "2026-01-31",
+   "item5_chars": 3714,
+   "item5_error": null,
+   "sentences": [
+    "Dividends Policy",
+    "We have never declared or paid cash dividends on our common stock.",
+    "We currently intend to retain all available funds and future earnings, if any, to fund the development and expansion of our business, and we do not anticipate paying any cash dividends in the foreseeable future.",
+    "Any future determination regarding the declaration and payment of dividends, if any, will be at the discretion of our board of directors and will depend on then-existing conditions, including our financial condition, operating results, contractual restrictions, capital requirements, business prospects, and other factors our board of directors may deem relevant.",
+    "Our ability to pay cash dividends on our capital stock may be limited by any future debt instruments or preferred securities.",
+    "The graph assumes $100 was invested in our common stock on January 31, 2021, the Russell 2000 Index, and the S&P 1500 Application Software Index and assumes the reinvestment of any dividends."
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 1980295,
+   "name": "IMA TECH",
+   "accession_no": "0001683168-26-008877",
+   "filing_date": "2026-11-17",
+   "period": "2026-04-30",
+   "item5_chars": 9425,
+   "item5_error": null,
+   "sentences": [
+    "Dividends",
+    "paid any cash dividend on our common stock and do not anticipate paying cash dividends in the foreseeable future.",
+    "dividends in the future will be at the discretion of our Board of Directors and will depend upon our financial condition, results of operations,"
+   ],
+   "error": null
+  },
+  {
+   "group": "B",
+   "cik": 2030617,
+   "name": "Picard Medical, Inc.",
+   "accession_no": "0001437749-26-017171",
+   "filing_date": "2026-05-15",
+   "period": "2025-12-31",
+   "item5_chars": null,
+   "item5_error": "empty",
+   "sentences": [],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 1800,
+   "name": "ABBOTT LABORATORIES",
+   "accession_no": "0001628280-26-010185",
+   "filing_date": "2026-02-20",
+   "period": "2025-12-31",
+   "item5_chars": 2044,
+   "item5_error": null,
+   "sentences": [
+    "Dividends paid by a corporation that is designated as a HIB and conducts business in a foreign trade zone may be eligible for a subtraction from base income for Illinois income tax purposes."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 64040,
+   "name": "S&P Global Inc.",
+   "accession_no": "0000064040-26-000013",
+   "filing_date": "2026-02-11",
+   "period": "2025-12-31",
+   "item5_chars": 5580,
+   "item5_error": null,
+   "sentences": [
+    "Returns assume $100 invested on December 31, 2020 and total return includes reinvestment of dividends through December 31, 2025.",
+    "Dividends",
+    "We expect to continue our policy of paying regular cash dividends, although there is no assurance as to future dividend payments because they depend on future earnings, capital requirements and our financial condition.",
+    "Regular quarterly dividends per share of our common stock for 2025 and 2024 were as follows:",
+    "On January 14, 2026, the Board of Directors approved a quarterly common stock dividend of $0.97 per share."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 318300,
+   "name": "PEOPLES BANCORP INC",
+   "accession_no": "0000318300-26-000099",
+   "filing_date": "2026-02-26",
+   "period": "2025-12-31",
+   "item5_chars": 4014,
+   "item5_error": null,
+   "sentences": [
+    "Peoples currently plans to continue to pay quarterly cash dividends comparable to those paid historically, subject to certain regulatory restrictions described in “Note 17 Regulatory Matters,” as well as in the section captioned “Supervision and Regulation – Dividend Restrictions” of “ITEM 1 BUSINESS” of this Form 10-K.",
+    "The following line graph compares the five-year cumulative total shareholder return of Peoples’ common shares, based on an initial investment of $100 on December 31, 2020, and assuming reinvestment of dividends, against two indices."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 801337,
+   "name": "WEBSTER FINANCIAL CORPORATION",
+   "accession_no": "0000801337-26-000011",
+   "filing_date": "2026-04-24",
+   "period": "2025-12-31",
+   "item5_chars": null,
+   "item5_error": "empty",
+   "sentences": [],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 912595,
+   "name": "MID-AMERICA APARTMENT COMMUNITIES, INC.",
+   "accession_no": "0001193125-26-041208",
+   "filing_date": "2026-02-06",
+   "period": "2025-12-31",
+   "item5_chars": 6336,
+   "item5_error": null,
+   "sentences": [
+    "MAA has a history of declaring dividends to holders of MAA common stock.",
+    "The timing and amount of future dividends will depend on actual cash flows from operations, our financial condition, capital requirements, the annual distribution requirements under the REIT provisions of the Code and other factors as MAA’s Board of Directors deems relevant.",
+    "MAA’s Board of Directors may modify MAA’s dividend policy from time to time.",
+    "MAA has established the dividend and distribution reinvestment stock purchase plan, or DRSPP, under which holders of common stock, preferred stock and OP Units can elect to automatically reinvest their distributions in shares of MAA’s common stock.",
+    "The graph assumes that the base share price for our common stock and each index is $100 and that all dividends are reinvested."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 1056903,
+   "name": "AMERICAN STATES WATER CO",
+   "accession_no": "0001628280-26-009114",
+   "filing_date": "2026-02-18",
+   "period": "2025-12-31",
+   "item5_chars": 6347,
+   "item5_error": null,
+   "sentences": [
+    "An investment of $100 (with reinvestment of all dividends) is assumed to have been made in our Common Shares, and in the common stock in the index and in the peer group on December 31, 2020.",
+    "Frequency and Amount of Any Dividends Declared and Dividend Restrictions",
+    "For the last two years, AWR has paid dividends on its Common Shares on or about March 1, June 1, September 1 and December 1.",
+    "The following table lists the amounts of dividends paid on Common Shares of American States Water Company:",
+    "AWR’s ability to pay dividends is subject to the requirement in its revolving credit facility to maintain compliance with all covenants described in Note 9 Bank Debt included in Part II, Item 8, in the Notes to Consolidated Financial Statements.",
+    "GSWC is prohibited under the terms of its senior notes from paying dividends if, after giving effect to the dividend, its total indebtedness to capitalization ratio (as defined) would be more than 0.6667-to-1.",
+    "Under California law, AWR, GSWC, BVES and ASUS are each permitted to distribute dividends to its shareholders and repurchase its shares so long as the Board of Directors determines, in good faith, that either: (i) the value of the corporation’s assets equals or exceeds the sum of its total liabilities immediately after the dividend, or (ii) its retained earnings equals or exceeds the amount of the distribution.",
+    "Under the least restrictive of the California tests, approximately $1,045.6 million was available to pay dividends to AWR’s common shareholders and repurchase shares from AWR’s common shareholders at December 31, 2025.",
+    "Approximately $933.7 million was available for GSWC to pay dividends to AWR at December 31, 2025, and approximately $117.7 million was available for BVES to pay dividends to AWR at December 31, 2025.",
+    "BVES has a separate revolving credit facility, and its ability to pay dividends is subject to the requirement in the credit agreement to maintain compliance with all covenants described in Note 9 Bank Debt.",
+    "ASUS’s ability to pay dividends to AWR is dependent upon the ability of each of its subsidiaries to pay dividends to ASUS under applicable state law as well as ASUS’s ability to pay dividends under California law.",
+    "AWR paid $74.7 million in dividends to shareholders for the year ended December 31, 2025, as compared to $67.0 million for the year ended December 31, 2024.",
+    "GSWC paid dividends of $37.5 million and $35.1 million to AWR in 2025 and 2024, respectively.",
+    "BVES did not pay dividends to AWR in 2025 and 2024.",
+    "ASUS paid dividends of $20.0 million and $16.0 million to AWR in 2025 and 2024, respectively."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 1295810,
+   "name": "Sunstone Hotel Investors, Inc.",
+   "accession_no": "0001104659-26-021440",
+   "filing_date": "2026-02-27",
+   "period": "2025-12-31",
+   "item5_chars": 6012,
+   "item5_error": null,
+   "sentences": [
+    "We expect to continue to pay cash dividends on our common stock in 2026.",
+    "that the expected regular quarterly dividends for 2026 do not satisfy the annual distribution requirements, we expect to satisfy the annual distribution requirement by paying an additional dividend amount in January 2027.",
+    "The level of any future quarterly common stock dividends will be determined by our board of directors after considering long-term operating projections, expected capital requirements and risks affecting our business."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 1481582,
+   "name": "RYERSON HOLDING CORPORATION",
+   "accession_no": "0001193125-26-062397",
+   "filing_date": "2026-02-23",
+   "period": "2025-12-31",
+   "item5_chars": 5054,
+   "item5_error": null,
+   "sentences": [
+    "Dividend Policy",
+    "We paid cash dividends on our common stock of $0.1875 in each quarter of 2025.",
+    "The declaration and payment of cash dividends on our common stock in the future, whether at current levels or at all, will be at the discretion of our Board of Directors and will depend upon our results of operations, earnings, capital requirements, financial condition, future prospects, contractual restrictions, including under the Ryerson Credit Facility, and other factors deemed relevant by our Board of Directors.",
+    "The graph tracks the performance of a $100 investment in each of the indices (with reinvestment of dividends) from December 31, 2020 to December 31, 2025."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 1633336,
+   "name": "Crescent Capital BDC, Inc.",
+   "accession_no": "0001193125-26-071922",
+   "filing_date": "2026-02-25",
+   "period": "2025-12-31",
+   "item5_chars": 12113,
+   "item5_error": null,
+   "sentences": [
+    "Cash Dividend",
+    "(3)Represents the dividend or distribution declared in the relevant quarter.",
+    "(4)Consists of a regular quarterly dividend of $0.41 per share and supplemental dividend of $0.08 per share.",
+    "(5)Consists of a regular quarterly dividend of $0.41 per share and supplemental dividend of $0.09 per share.",
+    "(6)Consists of a regular quarterly dividend of $0.41 per share and supplemental dividend of $0.10 per share.",
+    "(7)Consists of a regular quarterly dividend of $0.42 per share and supplemental dividend of $0.11 per share.",
+    "(8)Consists of a regular quarterly dividend of $0.42 per share and supplemental dividend of $0.09 per share.",
+    "(9)Consists of a regular quarterly dividend of $0.42 per share and supplemental dividend of $0.07 per share.",
+    "(10)Consists of a regular quarterly dividend of $0.42 per share and supplemental dividend of $0.05 per share.",
+    "The graph also assumes the reinvestment of all cash dividends prior to any tax effect.",
+    "To the extent that we have taxable income available, we distribute quarterly dividends to our stockholders.",
+    "The amount of our dividends, if any, are determined by our Board of Directors.",
+    "Dividends and distributions are recorded on the record date.",
+    "The amount to be paid out as a dividend is determined by the Board each quarter and is generally based upon the earnings estimated by management.",
+    "The specific tax characteristics of our dividends and other distributions will be reported to stockholders after the end of each calendar year.",
+    "Any dividends to our stockholders will be declared out of assets legally available for distribution.",
+    "federal income or excise taxes on any ordinary income or capital gains that we distribute at least annually to our stockholders as dividends.",
+    "At our discretion, we may carry forward taxable income in excess of calendar year dividends and pay a 4% excise tax on this income.",
+    "We intend to make distributions in cash unless a stockholder elects to receive dividends and/or long-term capital gains distributions in additional shares of common stock.",
+    "The following tables summarize our dividends declared and payable for the years ended December 31, 2025, 2024, and 2023:",
+    "Dividend Reinvestment Plan",
+    "We have adopted a dividend reinvestment plan that will provide for reinvestment of our dividends and other distributions on behalf of our stockholders, unless a stockholder elects to receive cash.",
+    "As a result, if our Board authorizes, and we declare, a cash dividend or other distribution, then stockholders who are participating in the dividend reinvestment plan, will have their cash dividends and distributions automatically reinvested in additional shares of common stock, rather than receiving cash dividends and distributions."
+   ],
+   "error": null
+  },
+  {
+   "group": "C",
+   "cik": 1812554,
+   "name": "Blue Owl Credit Income Corp.",
+   "accession_no": "0001812554-26-000011",
+   "filing_date": "2026-03-03",
+   "period": "2025-12-31",
+   "item5_chars": 17883,
+   "item5_error": null,
+   "sentences": [
+    "To qualify for tax treatment as a RIC, we must distribute (or be treated as distributing) in each taxable year dividends of an amount equal to at least the sum of 90% of our investment company taxable income (which includes, among other items, dividends, interest, the excess of any net short-term capital gains over net long-term capital losses, as well as other taxable income, excluding any net capital gains reduced by deductible expenses) and 90% of our net tax-exempt income for that taxable year.",
+    "We may fund our cash distributions to shareholders from any source of funds available to us, including but not limited to offering proceeds, net investment income from operations, capital gains proceeds from the sale of assets, dividends or other distributions paid to us on account of preferred and common equity investments in portfolio companies and expense support from the Adviser, which is subject to recoupment."
+   ],
+   "error": null
+  },
+  {
+   "group": "RS",
+   "symbol": "RS",
+   "cik": 861884,
+   "accession_no": "0001104659-26-020651",
+   "filing_date": "2026-02-26",
+   "period": "2025-12-31",
+   "item5_chars": 6219,
+   "item5_error": null,
+   "sentences": [
+    "We have paid quarterly cash dividends on our common stock for 66 consecutive years and have never reduced or suspended our regular quarterly dividend.",
+    "In February 2026, our Board of Directors increased the regular quarterly dividend amount by 4.2% to $1.25 per share from $1.20 per share.",
+    "We have increased our regular quarterly dividend rate 33 times since our IPO in 1994.",
+    "Further increases in the quarterly dividend rate will be evaluated by the Board based on conditions then existing, including our earnings, cash flows, financial condition and capital requirements, or other factors the Board may deem relevant.",
+    "We expect to continue to declare and pay dividends in the future, if earnings are available to pay dividends, but we also intend to continue to retain a portion of earnings for reinvestment in our operations and expansion of our businesses.",
+    "We cannot assure you that any dividends will be paid in the future or that, if paid, the dividends will be at the same amount or frequency as paid in the past.",
+    "Our payment of dividends in the future will depend on business conditions, our financial condition, earnings, liquidity and capital requirements and other factors.",
+    "The graph assumes an initial investment of $100 at December 31, 2020, with dividends reinvested."
+   ],
+   "error": null
+  }
+ ]
+}

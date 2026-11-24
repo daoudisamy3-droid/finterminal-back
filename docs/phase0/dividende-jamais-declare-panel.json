@@ -1,0 +1,159 @@
+{
+ "protocol": "docs/phase0/dividende-jamais-declare.md",
+ "archive": "companyfacts.zip",
+ "built_at": "2026-11-24T16:22:21+00:00",
+ "counts": {
+  "read": 20609,
+  "unreadable": 0,
+  "b_pool": 2772,
+  "c_pool": 1762
+ },
+ "A": [
+  {
+   "symbol": "TMDX",
+   "cik": 1756262
+  },
+  {
+   "symbol": "TTAN",
+   "cik": 1638826
+  },
+  {
+   "symbol": "KEX",
+   "cik": 56047
+  },
+  {
+   "symbol": "ARDX",
+   "cik": 1437402
+  }
+ ],
+ "B": [
+  {
+   "cik": 2488,
+   "name": "ADVANCED MICRO DEVICES, INC"
+  },
+  {
+   "cik": 796505,
+   "name": "CLEARFIELD, INC."
+  },
+  {
+   "cik": 907654,
+   "name": "Oruka Therapeutics, Inc."
+  },
+  {
+   "cik": 1058090,
+   "name": "CHIPOTLE MEXICAN GRILL, INC."
+  },
+  {
+   "cik": 1141284,
+   "name": "ACTELIS NETWORKS, INC"
+  },
+  {
+   "cik": 1321655,
+   "name": "Palantir Technologies Inc."
+  },
+  {
+   "cik": 1398805,
+   "name": "Beam Global"
+  },
+  {
+   "cik": 1463101,
+   "name": "Enphase Energy, Inc."
+  },
+  {
+   "cik": 1524566,
+   "name": "Wealthfront Corporation"
+  },
+  {
+   "cik": 1582554,
+   "name": "MATINAS BIOPHARMA HOLDINGS, INC."
+  },
+  {
+   "cik": 1630627,
+   "name": "Treace Medical Concepts, Inc."
+  },
+  {
+   "cik": 1679628,
+   "name": "JUPITER NEUROSCIENCES, INC."
+  },
+  {
+   "cik": 1728117,
+   "name": "Gossamer Bio, Inc."
+  },
+  {
+   "cik": 1781730,
+   "name": "Third Coast Bancshares, Inc."
+  },
+  {
+   "cik": 1816581,
+   "name": "Ouster, Inc."
+  },
+  {
+   "cik": 1837014,
+   "name": "SMARTRENT, INC."
+  },
+  {
+   "cik": 1860160,
+   "name": "Firefly Aerospace Inc."
+  },
+  {
+   "cik": 1902733,
+   "name": "nCino, Inc."
+  },
+  {
+   "cik": 1980295,
+   "name": "IMA TECH"
+  },
+  {
+   "cik": 2030617,
+   "name": "Picard Medical, Inc."
+  }
+ ],
+ "C": [
+  {
+   "cik": 1800,
+   "name": "ABBOTT LABORATORIES"
+  },
+  {
+   "cik": 64040,
+   "name": "S&P Global Inc."
+  },
+  {
+   "cik": 318300,
+   "name": "PEOPLES BANCORP INC"
+  },
+  {
+   "cik": 801337,
+   "name": "WEBSTER FINANCIAL CORPORATION"
+  },
+  {
+   "cik": 912595,
+   "name": "MID-AMERICA APARTMENT COMMUNITIES, INC."
+  },
+  {
+   "cik": 1056903,
+   "name": "AMERICAN STATES WATER CO"
+  },
+  {
+   "cik": 1295810,
+   "name": "Sunstone Hotel Investors, Inc."
+  },
+  {
+   "cik": 1481582,
+   "name": "RYERSON HOLDING CORPORATION"
+  },
+  {
+   "cik": 1633336,
+   "name": "Crescent Capital BDC, Inc."
+  },
+  {
+   "cik": 1812554,
+   "name": "Blue Owl Credit Income Corp."
+  }
+ ],
+ "RS": [
+  {
+   "symbol": "RS",
+   "cik": 861884
+  }
+ ]
+}

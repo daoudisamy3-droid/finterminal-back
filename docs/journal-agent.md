@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 07:40 UTC — pilote local (Opus) : R35-0b, les découpages croisés jugés sur un panel neuf
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 07:10 UTC. Aucune PR ouverte (back ni front) ; `#519` répondu « Oui » à 07:07 et fermé par le réveil précédent, sans PR : option B, R35 redevient la priorité.
+- **Tranché avant de lire** : la règle amendée vue sur les 13 dépôts de R35-0 se juge sur 15 titres neufs tirés par règle ; K0 à K7 poussés avant (`1177d03`).
+- **Fait** : `#537` — `scripts/measure_segments_croises.py`, gel de 803 Ko (15/15, code 0), 10 tests.
+- **Mesuré** : K0 12/13 ; **K1 13/15, passe** (seuil 11 ; 9/15 sous la règle de R35-0) ; PG, NUE, PLD, VZ couverts par leurs seuls croisés ; NEE et TTAN non couverts.
+- **K3 échoue** : JNJ 74 Ko pour un exercice (237 faits à quatre dimensions) → R35-1 par exercice, quatre dimensions comptées et non listées (33,7 Ko).
+- **Trouvé à la relecture, invisible au critère K5** : PLD nomme son axe géographique « Europe [Member] », XOM libelle `country:US` « Pension Benefits - U.S. » → le nom d'axe affiché viendra de notre classe.
+- **Suite** : back **R35-1** ; front R42-3 après le 26/11, R34-2 après le 29/11.
+
 ## 2026-11-24 05:30 UTC — pilote local (Opus) : R45-1b, les 6-K servis dans les documents de résultats
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 05:00 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.

@@ -1,0 +1,272 @@
+{
+ "read_at": "2026-11-24T07:16:19+00:00",
+ "rows": {
+  "NAVN": {
+   "form": "10-K",
+   "period_of_report": "2026-01-31",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 9,
+   "crossed_served": 0,
+   "bytes": 2321,
+   "worst_year_bytes": 775,
+   "reconciling": false,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "MSFT": {
+   "form": "10-K",
+   "period_of_report": "2026-06-30",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 15,
+   "crossed_served": 0,
+   "bytes": 4401,
+   "worst_year_bytes": 1468,
+   "reconciling": false,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "JNJ": {
+   "form": "10-K",
+   "period_of_report": "2025-12-28",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 486,
+   "crossed_served": 474,
+   "bytes": 221993,
+   "worst_year_bytes": 74028,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "PG": {
+   "form": "10-K",
+   "period_of_report": "2026-06-30",
+   "covered": true,
+   "covered_r35_0": false,
+   "served_facts": 21,
+   "crossed_served": 21,
+   "bytes": 6904,
+   "worst_year_bytes": 2302,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "HD": {
+   "form": "10-K",
+   "period_of_report": "2026-02-01",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 72,
+   "crossed_served": 60,
+   "bytes": 24821,
+   "worst_year_bytes": 8278,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "CAT": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 174,
+   "crossed_served": 150,
+   "bytes": 67993,
+   "worst_year_bytes": 22668,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "NUE": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": false,
+   "served_facts": 18,
+   "crossed_served": 18,
+   "bytes": 6753,
+   "worst_year_bytes": 2252,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "NEE": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": false,
+   "covered_r35_0": false,
+   "served_facts": 0,
+   "crossed_served": 0,
+   "bytes": 2,
+   "worst_year_bytes": 0,
+   "reconciling": false,
+   "currencies": [],
+   "error": null
+  },
+  "PLD": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": false,
+   "served_facts": 42,
+   "crossed_served": 42,
+   "bytes": 16954,
+   "worst_year_bytes": 5652,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "VZ": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": false,
+   "served_facts": 66,
+   "crossed_served": 66,
+   "bytes": 28138,
+   "worst_year_bytes": 9380,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "JPM": {
+   "form": "10-K",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 24,
+   "crossed_served": 9,
+   "bytes": 6607,
+   "worst_year_bytes": 2203,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  },
+  "TTAN": {
+   "form": "10-K",
+   "period_of_report": "2026-01-31",
+   "covered": false,
+   "covered_r35_0": false,
+   "served_facts": 0,
+   "crossed_served": 0,
+   "bytes": 2,
+   "worst_year_bytes": 0,
+   "reconciling": false,
+   "currencies": [],
+   "error": null
+  },
+  "SAP": {
+   "form": "20-F",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 127,
+   "crossed_served": 100,
+   "bytes": 60944,
+   "worst_year_bytes": 23972,
+   "reconciling": false,
+   "currencies": [
+    "EUR"
+   ],
+   "error": null
+  },
+  "TM": {
+   "form": "20-F",
+   "period_of_report": "2026-03-31",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 42,
+   "crossed_served": 30,
+   "bytes": 12931,
+   "worst_year_bytes": 4311,
+   "reconciling": true,
+   "currencies": [
+    "JPY"
+   ],
+   "error": null
+  },
+  "SHEL": {
+   "form": "20-F",
+   "period_of_report": "2025-12-31",
+   "covered": true,
+   "covered_r35_0": true,
+   "served_facts": 51,
+   "crossed_served": 18,
+   "bytes": 14227,
+   "worst_year_bytes": 4744,
+   "reconciling": true,
+   "currencies": [
+    "USD"
+   ],
+   "error": null
+  }
+ },
+ "K0_r35_0_covered": "12/13",
+ "K0_r35_0_uncovered": [
+  "VOXR"
+ ],
+ "K0_pass": true,
+ "K1_covered": "13/15",
+ "K1_pass": true,
+ "K1_uncovered": [
+  "NEE",
+  "TTAN"
+ ],
+ "K2_crossed_only": [
+  "NUE",
+  "PG",
+  "PLD",
+  "VZ"
+ ],
+ "K3_worst": {
+  "symbol": "JNJ",
+  "bytes": 221993
+ },
+ "K3_one_block": false,
+ "K3_worst_year_bytes": 74028,
+ "K4_readable": "1132/1147",
+ "K4_pass": true,
+ "K5_unstable": "4/186",
+ "K5_unstable_members": [
+  "PLD srt:StatementGeographicalAxis=country:US",
+  "PLD srt:StatementGeographicalAxis=pld:OtherAmericasMember",
+  "PLD srt:StatementGeographicalAxis=srt:AsiaMember",
+  "PLD srt:StatementGeographicalAxis=srt:EuropeMember"
+ ],
+ "K5_pass": true,
+ "K6_reconciling": [
+  "CAT",
+  "HD",
+  "JNJ",
+  "JPM",
+  "NUE",
+  "PG",
+  "PLD",
+  "SHEL",
+  "TM",
+  "VZ"
+ ],
+ "K7_several_currencies": []
+}

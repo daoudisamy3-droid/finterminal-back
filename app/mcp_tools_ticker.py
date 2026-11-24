@@ -663,6 +663,52 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         return await relay_get(f"/api/v1/ticker/{symbol}/presented-statements")
 
     @server.tool()
+    async def ticker_revenue_segments(
+        symbol: str,
+        fiscal_year_end: str | None = None,
+        max_dimensions: int | None = None,
+    ) -> dict[str, Any]:
+        """Chiffre d'affaires par SEGMENT et par ZONE, tel que publié dans le
+        dernier dépôt annuel SEC (10-K, 20-F ou 40-F). Un exercice par appel.
+
+        `fiscal_year_end` (AAAA-MM-JJ, la clôture) : dernier exercice par
+        défaut ; `fiscal_years_available` nomme les autres et leurs comptes.
+        Un exercice absent → 422 qui nomme ceux qui existent.
+
+        `max_dimensions` (1 à 10, 2 par défaut) : un fait peut croiser
+        plusieurs axes (NVO : médicament × zone × segment, 168 faits par
+        exercice). Au-delà de la borne, les faits sont COMPTÉS dans
+        `not_listed`, jamais jetés en silence ; `by_dimensions` donne le compte
+        de chaque nombre. Au défaut, 17 Ko au pire titre mesuré ; tout
+        compris, 94 Ko (NVO).
+
+        Chaque fait : concept, début, fin, valeur, devise, et ses dimensions
+        (`axis` et `member` techniques, `member_label` tel que le dépôt le
+        donne — il peut être faux : XOM libelle `country:US` « Pension
+        Benefits - U.S. » ; `null` s'il est illisible). `axes` donne la classe
+        de chaque axe (segment, zone, produit, propre) tirée de NOTRE tableau,
+        jamais du libellé.
+
+        JAMAIS DE SOMME NI DE PART : NVO publie des zones imbriquées, et les
+        lignes de rapprochement (`srt:ConsolidationItemsAxis`, éliminations)
+        sont servies telles quelles avec leur axe. Ne pas additionner les
+        membres soi-même.
+
+        `covered: false` = DÉPÔT LU, AUCUN DÉCOUPAGE (VOXR, NEE) : un zéro
+        lu. Titre suivi absent (« non lu ») → `data: null`,
+        `unavailable_reason: "not_in_dataset"` ; base injoignable →
+        `store_unreachable` ; titre sans dépôt SEC (`AIXA.DE`) → 404
+        `out_of_coverage`. LU DANS UN JEU RECONSTRUIT CHAQUE LUNDI, jamais à
+        la SEC ; `stale: true` au-delà de `stale_after_days`.
+        """
+        params: dict[str, Any] = {}
+        if fiscal_year_end is not None:
+            params["fiscal_year_end"] = fiscal_year_end
+        if max_dimensions is not None:
+            params["max_dimensions"] = max_dimensions
+        return await relay_get(f"/api/v1/ticker/{symbol}/revenue-segments", params or None)
+
+    @server.tool()
     async def ticker_quality(symbol: str, years: int | None = None) -> dict[str, Any]:
         """Scores de qualité fondamentale par exercice, calculés depuis les
         séries de `ticker_fundamentals_long` : DuPont 3 et 5 facteurs, ROIC,

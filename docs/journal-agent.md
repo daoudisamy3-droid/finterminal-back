@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 19:45 UTC — pilote local (Opus) : F4-b passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 19:33 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `front#159` (F4-b) fusionnée à 19:29 UTC.
+- **Étape** : la mise à jour de la file après la fusion d'une PR front, annoncée par le réveil précédent.
+- **Fait** : cette PR — F4-b `LIVRÉ` `front#159` dans la file et dans l'état (lightweight-charts 5.2.1, plantage au passage à 1H corrigé ; build 0, 91 `check:*` à 0, smoke 96/96 d'après la PR front).
+- **Suite** : front F4-c (tableau triable) ; back : aucune ligne `PRÊT` faisable (R34-2 après le 29/11, R35-2 après le 30/11), la file est à compléter si rien ne s'est débloqué.
+
 ## 2026-11-24 19:30 UTC — pilote local (Opus) : F4-a passe LIVRÉ
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 19:09 UTC), posé à 19:13 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#158` (F4-a) fusionnée à 19:09 UTC, `front#159` (F4-b) ouverte, `verifier` vert.

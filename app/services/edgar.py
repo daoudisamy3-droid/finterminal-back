@@ -43,6 +43,7 @@ from app.services import (
     governance,
     meeting_votes,
     ownership,
+    sec_exchange,
     xbrl_facts,
     xbrl_quarters,
 )
@@ -156,6 +157,38 @@ class EDGARService:
 
         self.ticker_to_cik = mapping
         await self.cache.set(cache_key, mapping, CACHE_TTL["cik_mapping"])
+
+    async def get_ticker_exchanges(self) -> dict[str, str | None]:
+        """`{ticker: place SEC ou None}`, lu dans `company_tickers_exchange.json`.
+
+        Un fichier de 522 Ko pour toutes les recherches (R30-1a), caché un
+        jour. Lève `SourceUnavailableError` / `RateLimitError` : l'appelant
+        nomme l'absence, il ne la comble pas.
+        """
+        cached = await self.cache.get(sec_exchange.CACHE_KEY)
+        if cached is not None and isinstance(cached, dict):
+            return cached
+
+        self._ensure_enabled()
+        assert self.client is not None
+        try:
+            await self.limiter.acquire()
+            resp = await self.client.get(sec_exchange.URL)
+        except httpx.RequestError as e:
+            raise SourceUnavailableError("edgar", f"erreur réseau : {e}")
+        if resp.status_code == 429:
+            raise RateLimitError("edgar")
+        if resp.status_code != 200:
+            raise SourceUnavailableError("edgar", f"HTTP {resp.status_code}")
+        try:
+            table = sec_exchange.parse_table(resp.json())
+        except ValueError as e:
+            raise SourceUnavailableError("edgar", f"table des places illisible : {e}")
+
+        await self.cache.set(
+            sec_exchange.CACHE_KEY, table, CACHE_TTL["sec_ticker_exchange"]
+        )
+        return table
 
     async def get_cik(self, symbol: str) -> str:
         """Résout le ticker en CIK (10 chiffres, zéros à gauche)."""

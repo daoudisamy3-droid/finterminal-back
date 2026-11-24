@@ -3,19 +3,19 @@
     {
       "statut": "AU REPOS",
       "chantier": "—",
-      "mis_a_jour": "2026-11-24 18:15 UTC",
-      "reveil_precedent": "2026-11-24 18:15 UTC (pilote local, Sonnet) — la file complétée : F4 (refonte du labo, vague 2) découpée en F4-a à F4-f, toutes PRÊT",
-      "reveil_prochain": "Front : F4-a (la fiche en quatre blocs), session Opus ; back : aucune ligne PRÊT faisable ; R40-2 après le 25/11, R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11",
+      "mis_a_jour": "2026-11-24 19:30 UTC",
+      "reveil_precedent": "2026-11-24 19:30 UTC (pilote local, Opus) — F4-a passe LIVRÉ (front#158, fiche en quatre blocs) ; F4-b (front#159) verte, en attente de fusion",
+      "reveil_prochain": "Back : F4-b passe LIVRÉ après la fusion de front#159 ; front : F4-c (tableau triable) ; R40-2 après le 25/11, R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
   ],
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 275 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 276 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 322 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
-    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
+    { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 2 }
   ],
   "chantiers": [
     { "ref": "0", "type": "lot", "titre": "Phase 0 commune", "etat": "LIVRÉ", "pr": "#176", "note": "723 lignes de mesures, 164 nombres confrontés au JSON" },
@@ -105,7 +105,7 @@
     { "ref": "F3-e", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : bandeau défilant", "etat": "LIVRÉ", "pr": "front#145", "note": "Fusionnée le 2026-11-23 à 05:25 UTC : indices, changes, matières sur les trois routes déjà lues par Marchés (32 éléments tous libellés) ; une panne n'emporte pas les autres ; non monté sous 900 px. Build 0, 80 check:* à 0, smoke 95/95." },
     { "ref": "F3-f", "type": "lot", "titre": "Front — lot 3 du labo, vague 1 : titres récents dans le rail", "etat": "LIVRÉ", "pr": "front#146", "note": "Fusionnée le 2026-11-23 à 06:24 UTC : section Récents du rail (8 au plus, sans doublon, persistée, aucune route lue). Build 0, 80 check:* à 0, smoke 95/95." },
     { "ref": "F4", "type": "lot", "titre": "Front — porter le lot 3, vague 2 (fiche en blocs, lightweight-charts v5, tableaux, ECharts, Ladle)", "etat": "BLOQUÉ", "pr": "—", "note": "découpée le 2026-11-24 en F4-a à F4-f, une ligne par tâche du plan du labo (tâches 1 à 5 et 7 ; le logo est déjà en place, les captures ne se portent pas). Session locale : lire le plan au labo, coder dans ../depot-front. La mention TradingView reste visible (licence)." },
-    { "ref": "F4-a", "type": "lot", "titre": "Front — vague 2 du labo : la fiche en quatre blocs sous le graphique", "etat": "PRÊT", "pr": "—", "note": "F3 livrée. Valorisation, Rentabilité, Dates clés, Statut halal dans un BlockGroup ; la carte halal n'apparaît qu'une fois ; un titre non US ou sans statut halal saisi garde ses cadres et dit pourquoi ils sont vides." },
+    { "ref": "F4-a", "type": "lot", "titre": "Front — vague 2 du labo : la fiche en quatre blocs sous le graphique", "etat": "LIVRÉ", "pr": "front#158", "note": "Fusionnée le 2026-11-24 à 19:09 UTC : Valorisation, Rentabilité, Dates clés et Statut halal dans un BlockGroup sous le cours ; la carte halal n'est plus montée qu'une fois ; mêmes sources et formats qu'avant. Build 0, 91 check:* à 0, smoke 96/96." },
     { "ref": "F4-b", "type": "lot", "titre": "Front — vague 2 du labo : les graphiques de prix en lightweight-charts v5", "etat": "PRÊT", "pr": "—", "note": "F3 livrée. Migration v4 vers v5, trois effets gardés, mention TradingView gardée ; profil de volume non fait (agrégat calculé)." },
     { "ref": "F4-c", "type": "lot", "titre": "Front — vague 2 du labo : le tableau commun sur TanStack Table v9, tri des colonnes", "etat": "PRÊT", "pr": "—", "note": "F3 livrée. Même rendu sans option ; tri avec aria-sort, les valeurs absentes toujours en fin de liste ; groupement par secteur retiré (le back ne sert pas le secteur par ligne)." },
     { "ref": "F4-d", "type": "lot", "titre": "Front — vague 2 du labo : transactions et actualités virtualisées au-delà de 50 lignes", "etat": "PRÊT", "pr": "—", "note": "F3 livrée. VirtualList ; l'ordre servi reste l'ordre affiché, un lien d'article reste un vrai lien." },
@@ -370,6 +370,7 @@
     { "ref": "D26", "type": "dette", "titre": "/islamic-funds sort en 503 une fois sur deux, et à chaque essai en production", "etat": "LIVRÉ", "pr": "#510", "note": "Mesuré le 2026-11-23 : la liste Atom browse-edgar de chaque série dépasse les 15 s du client (8 tours sur 24 en échec, 9 timeouts tous sur cette page). La route lit l'index submissions de chaque trust puis ses N-PORT : 6 tours sur 6, 1,90 s au plus, même dépôt pour 56 séries sur 56. À vérifier au MCP après déploiement." }
   ],
   "journal": [
+    { "date": "2026-11-24 19:30 UTC", "etape": "Pilote local (Opus) : F4-a, la fiche en quatre blocs, passe LIVRÉ", "resultat": "La PR front#158 a été fusionnée à 19:09 UTC sans que la file du back le dise : la ligne F4-a passe LIVRÉ. Sur la Synthèse d'une action, quatre blocs sous le graphique (valorisation, rentabilité, dates clés, statut halal), un seul affichable d'un clic. F4-b (graphiques en v5, front#159) est verte et attend sa fusion.", "suite": "Back : F4-b passe LIVRÉ dès que front#159 est fusionnée ; front : F4-c (le tableau des positions triable)." },
     { "date": "2026-11-24 16:35 UTC", "etape": "Pilote local (Opus) : R10-1a, le zéro cité de la rubrique 5 du 10-K", "resultat": "La phrase « jamais versé de dividende » du rapport annuel ne se lit pas de façon fiable : aucune erreur vers un faux zéro, mais 4 non-distributeurs lus sur 16, et la rubrique illisible sur 5 rapports sur 35. La croissance soutenable (R10-1b) passe non servable sur mesure.", "suite": "Back : plus aucune ligne PRÊT faisable ; front R40-2 après le 25/11." },
     { "date": "2026-11-24 16:30 UTC", "etape": "Pilote local (Opus) : R30-1b, la place SEC dans la recherche", "resultat": "Chaque cotation de /search porte la place déclarée à la SEC (un fichier de 522 Ko caché un jour) ou la raison de son absence, sans jamais retirer une ligne. Rejoué sur le panel de R30-0 : 24 places servies, 24 en accord ; EZRA a changé de symbole (XGPU) depuis le 17/11.", "suite": "R10-1 (back) ; front R40-2 après le 25/11." },
     { "date": "2026-11-24 15:35 UTC", "etape": "Pilote local (Opus) : R18-0c, les règles réécrites sur un panel neuf", "resultat": "36 communiqués de 9 titres neufs, 0 erreur. Aucun critère ne passe : début 18/28 (le titre du communiqué pris pour la section chez NAVN, MATX, ACIW), fin FD 13/18 avec 4 coupes courtes (NAVN, RGLD), table RF 90,9 % de précision pour 95 % (sommaires d'ADI et d'EPD). R18-1 et R18-2 non servables sur mesure.", "suite": "Front : R40-2 après le 25/11 ; back : plus aucune ligne PRÊT faisable." },

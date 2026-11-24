@@ -165,3 +165,139 @@ semaine, pas une lecture dans la route.
   `/health`, surveillant) puis la route ; **R45-2** l'affichage dans
   Résultats & Calendrier. Rien n'est classé : ni « résultats », ni
   « gouvernance ».
+
+## 6. R45-0b — la règle d'extraction du sujet, écrite avant la relecture
+
+Écrite et poussée le 2026-11-24 (pilote local, réveil de 03:57 UTC) **avant**
+la lecture du nouveau gel. Seuls les 300 premiers caractères du gel de R45-0
+ont servi à l'écrire (ceux cités au §5).
+
+**Ce qui est lu** (`python -m scripts.measure_communiques_6k_sujet --fetch`) :
+pour chaque 6-K **lu** à R45-0 (page d'index figée), le document du sujet
+désigné par le §2 (première pièce `EX-99*`, sinon le document principal),
+retrouvé par son nom dans le tableau des documents figé. Tous les 6-K lus des
+quatre suivis ; les **20 plus récents** de chaque témoin. Par document : sa
+taille, sa **durée de lecture chronométrée seule** (sans la page d'index), et
+ses **150 premières lignes de texte** (texte découpé aux blocs HTML, espaces
+réduits, lignes vides retirées, chaque ligne coupée à 300 caractères), figées
+dans `docs/phase0/communiques-6k-sujet-brut.json`. L'analyse se rejoue sans
+réseau.
+
+**La règle**, appliquée ligne à ligne, dans cet ordre :
+
+1. **L'enveloppe.** Retirer en tête les lignes égales au type du document
+   (`EX-99.1`, `6-K`…), à un nombre seul, au nom du fichier, ou à la
+   description de ce document dans l'index.
+2. **La page de garde**, seulement quand le document du sujet est le document
+   principal (pas de pièce 99) : couper après la **dernière** ligne qui
+   contient « Form 40-F » parmi les 80 premières ; puis passer les lignes qui
+   commencent par « Indicate by check mark », qui contiennent « Rule
+   101(b) » ou « Form 20-F », ou qui valent « Yes » / « No » suivis ou non
+   d'une case. Sans ligne « Form 40-F », rien n'est coupé.
+3. **Les mentions.** Passer les lignes qui ne sont qu'une mention de pièce
+   (`Exhibit 99.1`, `EX-99.1`, `EXHIBIT 99`), un « Notice to … » de moins de
+   30 caractères, « [Reference Translation] » ; et retirer une mention de pièce
+   placée en tête d'une ligne qui continue.
+4. **La première ligne parlante** au sens du §3 (deux mots d'au moins trois
+   lettres hors liste et hors nom de la société) est le sujet. Coupé à la
+   première fin de phrase (`. ` suivi d'une majuscule), puis à
+   **200 caractères** au plus sur une fin de mot ; une coupe à 200 est
+   comptée (`truncated`).
+5. Aucune ligne parlante dans les 150 lignes : sujet `null`, jamais un défaut.
+
+Rien n'est classé, rien n'est traduit, rien n'est réécrit : le sujet est une
+ligne de l'émetteur, raccourcie.
+
+**Critères, fixés avant la lecture :**
+
+- **D1 — la règle rend un sujet.** Part des documents lus où le sujet n'est
+  pas `null` : **≥ 80 % chez 3 suivis sur 4**, rendue par émetteur ; un
+  suivi sous 80 % est nommé.
+- **D2 — le sujet rendu est le bon.** Contrôle à la main, sur le gel, des
+  **3 plus récents** 6-K de **chaque** émetteur du panel (30 au plus) : la
+  phrase rendue est-elle le titre ou la première phrase que l'émetteur a
+  donnée à son communiqué (et non une date, une adresse, un avertissement, une
+  formule de la page de garde ou une ligne de tableau) ? **Passe à 90 %**
+  (27 sur 30). Chaque cas jugé est écrit avec la phrase rendue et la ligne
+  attendue. Un `null` compte faux.
+- **D3 — le coût du document**, sans seuil : médiane de lecture d'un
+  document, et coût par semaine du plus gros déposant suivi (6-K de la
+  fenêtre × (médiane d'index de R45-0 + médiane de document)). Rendu pour
+  dimensionner le job de R45-1, qui est déjà hebdomadaire (R45-0 C3).
+- **D4 — la coupe**, sans seuil : nombre de sujets coupés à 200 caractères.
+
+**Ce que décide le résultat.** D1 et D2 passent : R45-1 sert le sujet par
+cette règle, telle quelle. D2 échoue : la règle ne se sert pas ; les cas faux
+disent si une étape de plus (écrite d'avance dans une R45-0c) les reprend, ou
+si le sujet reste `null` et R45-1 ne sert que la date, la forme et le lien.
+D1 échoue chez NVO seul : R45-1 sert le sujet quand il est trouvé et `null`
+chez NVO, dit par une raison.
+
+## 7. Ce qui sort de R45-0b
+
+*Écrit après la lecture, sous le §6, sans le retoucher.* Lu le 2026-11-24 à
+04:01 UTC depuis le pilote (`--fetch`, code 0, 216 documents, 0 erreur, 1 min
+51 s), `python -m scripts.measure_communiques_6k_sujet` pour rejouer.
+
+| critère | mesuré | verdict |
+|---|---|---|
+| D1 — la règle rend un sujet | RIO 25/25, NVO 60/60, TTAM 14/14, VOXR 22/23 ; témoins 94/94 | passe (4/4), **mais ne dit rien** : la règle rend presque toujours une ligne, juste ou non |
+| D2 — le sujet rendu est le bon | **13/30** justes ; 5 partiels (titre sur deux lignes, ou titre suivi du chapeau) ; 12 faux | **échoue** (27 exigés) ; partiels comptés justes : 18/30, échoue aussi |
+| D3 — le coût du document | médiane **0,189 s**, pire 1,277 s ; NVO 74 × (0,298 + 0,189) = **36 s** par passage | le job hebdomadaire de R45-1 tient |
+| D4 — la coupe à 200 | 13 sujets coupés, **dont 11 chez RIO** | voir défaut b |
+
+**D2, cas par cas** (phrase rendue → ligne attendue ; ✓ juste, ≈ partiel, ✗ faux) :
+
+| titre | date | rendu | attendu | |
+|---|---|---|---|---|
+| RIO | 11-02 | Total Voting Rights and Issued Capital | idem | ✓ |
+| RIO | 10-14 | « Rio Tinto releases third quarter 2026 production results 14 October 2026 Strong operational… » (coupé à 200) | le titre seul | ≈ |
+| RIO | 10-01 | « Notice to LSE Total Voting Rights … 1 September 2026 In accordance with… » | Total Voting Rights and Issued Capital | ✗ |
+| NVO | 11-23, 11-16, 11-09 | Novo Nordisk A/S – Share repurchase programme | idem | ✓ ✓ ✓ |
+| TTAM | 11-04 | Titan America Announces Third Quarter 2026 Results | idem | ✓ |
+| TTAM | 10-29 | Titan America Declares Fourth-Quarter 2026 Distribution of Issue Premium Payment | idem | ✓ |
+| TTAM | 08-12 | Section B – Copy to be published in the Annexes to the Belgian Official Gazette | l'objet de l'acte (en-tête de formulaire rendu) | ✗ |
+| VOXR | 11-12 | CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS | + « FOR THE THREE AND NINE MONTHS ENDED SEPTEMBER 30, 2026 » | ≈ |
+| VOXR | 11-04 | Vox Royalty Provides Update | + « & Timeline for Assets Entering Production » | ≈ |
+| VOXR | 10-01 | Vox Royalty Expands Revolving Credit Facility Up to $150 Million | + « and Strengthens Leadership Team » | ≈ |
+| BHP | 11-23, 11-12, 11-12 | « If "Yes" is marked, indicate below the file number… » | Exchange release / Appendix 3Y / … | ✗ ✗ ✗ |
+| TM | 11-05 | TMC Announces Changes to Organizational Structure and Executive | + « and Senior Professional/Senior Management Employee Positions » | ≈ |
+| TM | 11-04, 10-05 | Company name: | NOTICE CONCERNING THE STATUS OF THE REPURCHASE OF SHARES | ✗ ✗ |
+| ASML | 10-14, 07-15, 04-23 | ASML reports €11.7 billion… / €9.3 billion… / ASML discloses 2026 AGM results | idem | ✓ ✓ ✓ |
+| SHEL | 11-16, 11-02, 11-02 | DIRECTOR DECLARATION / Transaction in Own Shares / Director/PDMR Shareholding | idem | ✓ ✓ ✓ |
+| TSM | 11-13 | 2026 Q3Consolidated Report- Document Template(ENG) - PRD (For SEC) | nom de gabarit, pas un titre | ✗ |
+| TSM | 11-12, 11-10 | « Pursuant to the requirements of the Securities Exchange Act of 1934… » | la signature : le communiqué est dans une autre pièce | ✗ ✗ |
+| SAP | 10-26 | Current cloud backlog of €24.1 billion, up 28% | Quarterly Statement Q3 2026 | ✗ |
+| SAP | 07-28 | Quarterly Statement Q2 2026 | idem | ✓ |
+| SAP | 05-08 | Annual General | Annual General Meeting on 05/05/2026 | ✗ |
+
+Sur les **quatre suivis** seuls : 6/12 justes, 10/12 en comptant les partiels.
+
+**Les cinq défauts, tous absents des 300 caractères qui ont servi à écrire la règle :**
+
+- **a. Un titre sur plusieurs lignes** (VOXR, TM, SAP, et NVO : « Nordisk A/S –
+  Share repurchase programme » 12 fois, « Novo » seul sur la ligne d'avant) :
+  la règle n'en prend que la première ligne.
+- **b. Titre, date et chapeau dans un même bloc** (RIO, 11 coupes à 200 sur
+  25) : sans point après le titre, la « première phrase » court jusqu'à la
+  coupe. Et le « Notice to ASX/LSE » de tête n'est retiré que seul sur sa
+  ligne (étape 3, moins de 30 caractères).
+- **c. Des pages de garde plus longues** que la règle ne connaît (BHP et NVO :
+  « If "Yes" is marked… 12g3-2(b) » ; TSM : la page de garde suivie de la
+  seule signature, le communiqué étant une pièce d'un autre type).
+- **d. L'enveloppe qui mange le titre** (TM) : le titre est identique à la
+  description de l'index, l'étape 1 le retire comme enveloppe.
+- **e. Des en-têtes de formulaire ou de gabarit** (TTAM, acte belge ; TSM,
+  nom de gabarit) pris pour un titre.
+
+**Conclusion.** D2 échoue : **la règle ne se sert pas telle quelle**, et D1
+ne prouve rien (une ligne est presque toujours rendue). Les défauts a à d sont
+de forme et se reprennent par des étapes écrites ; e touche des émetteurs dont
+aucun n'est suivi sauf TTAM (1 dépôt sur 14). D'où **R45-0c** : une règle
+amendée (a : joindre les lignes de titre qui suivent ; b : couper avant la
+première date ; c : les formules « If "Yes" » et « SIGNATURES » ; d :
+l'enveloppe n'est retirée qu'une fois, dans l'ordre type, rang, fichier,
+description), **écrite et poussée avant**, et jugée sur un **autre
+échantillon** — les rangs 4 à 6 de chaque émetteur — pour ne pas juger la règle
+sur les cas qui l'ont dictée. Même seuil, 27 sur 30. Si R45-0c échoue encore,
+R45-1 sert date, forme et lien, et le sujet `null` avec sa raison.

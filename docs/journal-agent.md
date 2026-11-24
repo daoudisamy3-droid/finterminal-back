@@ -1,6 +1,6 @@
 # Journal de la routine — le plus récent en tête
 
-## 2026-11-24 04:10 UTC — pilote local (Opus) : R45-0, les communiqués 6-K mesurés
+## 2026-11-24 03:30 UTC — pilote local (Opus) : R45-0, les communiqués 6-K mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:15 UTC. Aucune PR back ouverte ; `front#156` (R43-2) ouverte à 03:11, CI en cours : au pilote. `#519` sans réponse.
 - **Étape** : dernière livrée = R43-1 (back) → front, mais R43-2 est déjà en PR → back : **R45**, découpée en R45-0 / R45-0b / R45-1 / R45-2.

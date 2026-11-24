@@ -153,4 +153,84 @@ l'année du dépôt ; pour une réconciliation, `non-gaap`, `adjusted` ou
 
 ## 5. Résultats
 
-À écrire après la lecture.
+Lecture faite le **2026-11-24 vers 13:20 UTC** (deux minutes pour 57
+communiqués, 0 erreur), depuis le pilote local, `edgartools` 5.49.0, après
+l'amendement du §2 bis. `python -m scripts.measure_resultats_guidance` rejoue
+tout hors réseau ; `tests/test_measure_resultats_guidance.py` épingle les
+nombres ci-dessous.
+
+### 5.1 Verdict
+
+| symbole | communiqués | pièce manquée par `edgartools` (M0) | guidance selon le texte | … sous un titre | réconciliation selon le texte | tables classées guidance / réconc. | KG | KN |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| EOG | 8 | 6 | 0 | 0 | 8 | 0 / 0 | `null` — pas de guidance dans le communiqué | `null` — non localisée |
+| TMDX | 9 | 0 | 8 | 8 | 4 | 0 / 0 | extrait du texte | `null` — non localisée |
+| TTAN | 8 | 0 | 8 | 8 | 8 | 0 / 0 | extrait du texte | `null` — non localisée |
+| RS | 8 | **8** | 8 | **0** | 8 | 0 / 0 | `null` — non localisée | `null` — non localisée |
+| MPWR | 8 | 6 | 8 | 8 | 8 | 0 / 0 | extrait du texte | `null` — non localisée |
+| KEX | 8 | 0 | 8 | 8 | 8 | 0 / 0 | extrait du texte | `null` — non localisée |
+| ARDX | 8 | 0 | 6 | 3 | 0 | 0 / 0 | `null` — non localisée | `null` — pas de réconciliation |
+| **panel** | **57** | **20** | **46** | **35** | **44** | **0 / 0** | | |
+
+- **`edgartools` ne classe aucune table en guidance ni en réconciliation : 0
+  sur 665.** Les 665 tables des 57 communiqués sont classées compte de
+  résultat (274), inconnue (266), bilan (64), flux de trésorerie (53) ou
+  définitions (8). Les classes `guidance`, `gaap_reconciliation` et
+  `eps_reconciliation` d'`EarningsRelease` ne servent donc à rien sur ce
+  panel : **KN tombe pour chaque titre**, et KP et KT sont sans objet (aucune
+  table à confirmer ni à peser).
+- **M0 : `EarningsRelease.from_filing` rend `None` pour 20 communiqués sur
+  57** (RS 8 sur 8, EOG 6, MPWR 6) — c'est le défaut du §2 bis, mesuré : la
+  pièce ne se choisit pas par `edgartools`, elle se prend par la règle de
+  13-1 (le type `EX-99*`).
+- **KG : la guidance s'extrait comme une section de texte pour TMDX, TTAN,
+  MPWR et KEX** — chacun la publie sous un titre (« 2026 Financial Outlook »,
+  « Fiscal Third Quarter and Fiscal Year 2027 Financial Outlook », « Q4 2026
+  Business Outlook », « 2026 Outlook »), dans 100 % des communiqués qui en
+  portent une. **EOG n'en publie aucune dans son communiqué** (0 titre, 0
+  phrase chiffrée sur 8) : ses mises à jour de prévision sont dans la
+  rubrique 2.02 de 8-K **sans** pièce (13-1 §5.2), un autre sujet. **RS et
+  ARDX : `null`, non localisée** — RS écrit sa prévision en prose, sans titre
+  (« the Company anticipates non-GAAP earnings per diluted share in the range
+  of $4.50 to $4.70 for the first quarter of 2026 », 2026-02-18) ; ARDX n'a
+  un titre que sur ses trois derniers communiqués (« 2026 Full-Year Guidance
+  and Outlook », 2026-11-03), 3 sur 6.
+
+### 5.2 Ce que le verdict cache
+
+- **Les tables de réconciliation existent, `edgartools` les range ailleurs.**
+  Relevé hors critère, sur le figé : une table dont le titre, les en-têtes ou
+  les six premiers libellés portent `non-gaap`, `adjusted` ou `reconcil` se
+  trouve dans **36 des 44** communiqués qui annoncent une réconciliation —
+  EOG 8 sur 8, TMDX 4 sur 4, TTAN 8 sur 8, RS 8 sur 8, MPWR 8 sur 8, KEX 0
+  sur 8 (sa réconciliation du flux de trésorerie libre ne se nomme pas dans
+  ses libellés). Classées compte de résultat, inconnue, et même bilan chez
+  EOG. C'est une règle **à nous**, pas une classe d'`edgartools` : elle ne se
+  sert pas sans ses critères fixés d'avance — d'où R18-0b.
+- **Le juge « phrase chiffrée » est bruité.** Chez RS, il retient des phrases
+  au passé (« exceeding management's expectation of approximately $0.60 per
+  share »). Il ne décide d'aucun verdict ici (RS tombe sur l'absence de
+  titre), mais il ne servira jamais seul à dire qu'une guidance existe.
+- **TMDX ne publie des chiffres non-GAAP que depuis 2026** : 0 mention dans ses
+  cinq communiqués de 2025 et du 2026-02-24, 7 à 16 ensuite. Le « 4 sur 9 »
+  est la société, pas la lecture.
+- **La guidance de MPWR porte sa propre réconciliation** : sous « 2026 FOURTH
+  QUARTER OUTLOOK », une table « RECONCILIATION OF GROSS MARGIN TO NON-GAAP
+  GROSS MARGIN » sur le trimestre à venir.
+- **La fin d'une section n'est pas mesurée.** Le figé garde 400 caractères
+  après chaque titre : assez pour dire que la section est la bonne, pas pour
+  dire où elle s'arrête. C'est la première question de R18-0b.
+
+### 5.3 Ce que R18-1 reçoit, et ce qui reste à mesurer
+
+- **La pièce** : par le type `EX-99*` (règle de 13-1), jamais par
+  `EarningsRelease.from_filing` (20 manquées sur 57).
+- **Aucune classe d'`EarningsRelease`** pour la guidance ni la réconciliation
+  (0 sur 665).
+- **Guidance** : section de texte sous son titre pour TMDX, TTAN, MPWR, KEX ;
+  `null` nommé pour EOG (« pas de guidance dans le communiqué »), RS et ARDX
+  (« non localisée »).
+- **R18-0b, avant tout code** : critères fixés d'avance pour (1) la coupe de
+  la section guidance (où elle finit), (2) la règle « table de réconciliation
+  par ses libellés » ci-dessus, contrôlée à l'œil table par table (faux
+  positifs compris), sur le même panel.

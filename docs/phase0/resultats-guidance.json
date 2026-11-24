@@ -1,0 +1,1377 @@
+{
+ "edgartools": "5.49.0",
+ "symbols": {
+  "EOG": {
+   "releases": 8,
+   "errors": 0,
+   "chosen_none": [
+    "2025-05-01",
+    "2025-11-06",
+    "2026-02-24",
+    "2026-05-05",
+    "2026-08-04",
+    "2026-11-05"
+   ],
+   "exhibits_missed_by_finder": 6,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 0,
+    "table_only": 0,
+    "neither": 8
+   },
+   "guidance_text_share": 0.0,
+   "guidance_table_share_of_text": null,
+   "guidance_heading_share_of_text": null,
+   "guidance_elsewhere": [],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "recon_table_share_of_text": 0.0,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "null_no_guidance_in_release",
+   "KN": "null_not_located",
+   "disagreements": {
+    "guidance": [],
+    "reconciliation": [
+     {
+      "filingDate": "2025-02-27",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(a) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 79
+     },
+     {
+      "filingDate": "2025-05-01",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(a) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(a) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 65
+     },
+     {
+      "filingDate": "2025-08-07",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(a) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 73
+     },
+     {
+      "filingDate": "2025-11-06",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(a) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 73
+     },
+     {
+      "filingDate": "2026-02-24",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(a) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 99
+     },
+     {
+      "filingDate": "2026-05-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 78
+     },
+     {
+      "filingDate": "2026-08-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 78
+     },
+     {
+      "filingDate": "2026-11-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):",
+       "(2) See below reconciliation of Total Expenditures (GAAP) to Total Capital Expenditures (Non-GAAP):"
+      ],
+      "non_gaap_mentions": 78
+     }
+    ]
+   }
+  },
+  "TMDX": {
+   "releases": 9,
+   "errors": 0,
+   "chosen_none": [],
+   "exhibits_missed_by_finder": 0,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 1
+   },
+   "guidance_text_share": 0.8889,
+   "guidance_table_share_of_text": 0.0,
+   "guidance_heading_share_of_text": 1.0,
+   "guidance_elsewhere": [],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 4,
+    "table_only": 0,
+    "neither": 5
+   },
+   "recon_table_share_of_text": 0.0,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "text_section",
+   "KN": "null_not_located",
+   "disagreements": {
+    "guidance": [
+     {
+      "filingDate": "2025-02-27",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2025 Financial Outlook"
+      ],
+      "sentences": [
+       "2025 Financial Outlook TransMedics expects total revenue for the full year 2025 to be in the range of $530 million to $552 million, which represents 20% to 25% growth compared to the company's prior year revenue."
+      ]
+     },
+     {
+      "filingDate": "2025-05-08",
+      "text": true,
+      "table": false,
+      "headings": [
+       "▪ Raising full year 2025 revenue guidance to $565 million to $585 million",
+       "2025 Financial Outlook"
+      ],
+      "sentences": [
+       "2025 Financial Outlook TransMedics is raising its full year 2025 revenue guidance to be in the range of $565 million to $585 million, which represents 30% growth at the midpoint compared to the company’s prior year revenue.",
+       "TransMedics’ full year 2025 revenue guidance as reported on February 27, 2025 was previously in the range of $530 million to $552 million."
+      ]
+     },
+     {
+      "filingDate": "2025-07-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "▪ Raising full year 2025 revenue guidance to $585 million to $605 million",
+       "2025 Financial Outlook"
+      ],
+      "sentences": [
+       "▪ Raising full year 2025 revenue guidance to $585 million to $605 million “We are proud to report another strong quarter, marked by profitable year-over-year revenue growth of 38%.",
+       "2025 Financial Outlook TransMedics is raising its full year 2025 revenue guidance to be in the range of $585 million to $605 million, which represents 35% growth at the midpoint compared to the company’s prior year revenue.",
+       "TransMedics’ full year 2025 revenue guidance as reported on May 8, 2025 was previously in the range of $565 million to $585 million."
+      ]
+     },
+     {
+      "filingDate": "2025-10-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2025 Financial Outlook"
+      ],
+      "sentences": [
+       "2025 Financial Outlook TransMedics is raising the midpoint and narrowing the range of its full year 2025 revenue guidance to $595 million to $605 million, which represents 36% growth at the midpoint compared to the company's prior year revenue.",
+       "TransMedics’ full year 2025 revenue guidance as reported on July 30, 2025 was previously in the range of $585 million to $605 million."
+      ]
+     },
+     {
+      "filingDate": "2026-02-24",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2026 Financial Outlook"
+      ],
+      "sentences": [
+       "2026 Financial Outlook TransMedics expects total revenue for the full year 2026 to be in the range of $727 million to $757 million, which represents 20% to 25% growth compared to the company’s prior year revenue."
+      ]
+     },
+     {
+      "filingDate": "2026-05-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "▪ Reiterates full year 2026 revenue guidance to be in the range of $727 million to $757 million",
+       "2026 Financial Outlook"
+      ],
+      "sentences": [
+       "Cash was $461.7 million as of March 31, 2026 2026 Financial Outlook TransMedics is reiterating its full year 2026 revenue guidance to be in the range of $727 million to $757 million, which represents 20% to 25% growth compared to the company’s prior year revenue."
+      ]
+     },
+     {
+      "filingDate": "2026-08-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "▪ Raised low end of full-year 2026 revenue guidance, excluding PAD Aviation, to a range of $737 million to $757 million",
+       "2026 Financial Outlook"
+      ],
+      "sentences": [
+       "2026 Financial Outlook TransMedics is raising the low end of its full-year 2026 revenue guidance to a range of $737 million to $757 million.",
+       "This guidance excludes any revenue attributable to the recent strategic investment in PAD Aviation service GmbH, assumes no incremental revenue from the ENHANCE Part B and DENOVO clinical trials, and represents approximately 22% to 25% growth compared to the company’s prior year revenue.",
+       "TransMedics’ full year 2026 revenue guidance as reported on May 5, 2026 was previously in the range of $727 million to $757 million."
+      ]
+     },
+     {
+      "filingDate": "2026-11-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2026 Financial Outlook",
+       "TransMedics raises its full-year 2026 revenue guidance. The table below summarizes the updates:",
+       "Prior Guidance         Updated Guidance       Implied Annual Growth"
+      ],
+      "sentences": [
+       "The table below summarizes the updates: Prior Guidance Updated Guidance Implied Annual Growth (compared to FY 2025 revenue) FY 2026 Revenue $737-$757 million $750-$760 million 24% to 26% (excluding PAD Aviation) FY 2026 Revenue --- $764-$774 million 26% to 28% (including PAD Aviation) ──────────────"
+      ]
+     }
+    ],
+    "reconciliation": [
+     {
+      "filingDate": "2026-02-27",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP NET INCOME AND NET INCOME PER SHARE RECONCILIATIONS"
+      ],
+      "non_gaap_mentions": 7
+     },
+     {
+      "filingDate": "2026-05-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP INCOME FROM OPERATIONS, NET INCOME AND DILUTED NET INCOME PER SHARE RECONCILIATIONS"
+      ],
+      "non_gaap_mentions": 10
+     },
+     {
+      "filingDate": "2026-08-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP INCOME FROM OPERATIONS, NET INCOME AND DILUTED NET INCOME PER SHARE RECONCILIATIONS"
+      ],
+      "non_gaap_mentions": 14
+     },
+     {
+      "filingDate": "2026-11-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Non-GAAP Income From Operations, Net Income and Diluted Net Income per Share Reconciliations"
+      ],
+      "non_gaap_mentions": 16
+     }
+    ]
+   }
+  },
+  "TTAN": {
+   "releases": 8,
+   "errors": 0,
+   "chosen_none": [],
+   "exhibits_missed_by_finder": 0,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "guidance_text_share": 1.0,
+   "guidance_table_share_of_text": 0.0,
+   "guidance_heading_share_of_text": 1.0,
+   "guidance_elsewhere": [],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "recon_table_share_of_text": 0.0,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "text_section",
+   "KN": "null_not_located",
+   "disagreements": {
+    "guidance": [
+     {
+      "filingDate": "2025-01-13",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal Fourth Quarter and Fiscal Year 2025 Financial Outlook:"
+      ],
+      "sentences": [
+       "Fiscal Fourth Quarter and Fiscal Year 2025 Financial Outlook: For the fourth quarter of fiscal 2025, the Company currently expects: • Total revenue in the range of $199.0 million to $201.0 million.",
+       "For the full year fiscal 2025, the Company currently expects: • Total revenue in the range of $761.6 million to $763.6 million."
+      ]
+     },
+     {
+      "filingDate": "2025-03-13",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal First Quarter and Fiscal Year 2026 Financial Outlook:"
+      ],
+      "sentences": [
+       "Fiscal First Quarter and Fiscal Year 2026 Financial Outlook: For the first quarter of fiscal 2026, the Company currently expects: • Total revenue in the range of $207 million to $209 million.",
+       "For the full year fiscal 2026, the Company currently expects: • Total revenue in the range of $895 million to $905 million."
+      ]
+     },
+     {
+      "filingDate": "2025-06-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal Second Quarter and Fiscal Year 2026 Financial Outlook:"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2025-09-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal Third Quarter and Fiscal Year 2026 Financial Outlook:"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2025-12-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal Fourth Quarter and Fiscal Year 2026 Financial Outlook:"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2026-03-12",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal First Quarter and Fiscal Year 2027 Financial Outlook:"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2026-06-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal Second Quarter and Fiscal Year 2027 Financial Outlook:"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2026-09-08",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Fiscal Third Quarter and Fiscal Year 2027 Financial Outlook:"
+      ],
+      "sentences": []
+     }
+    ],
+    "reconciliation": [
+     {
+      "filingDate": "2025-01-13",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 54
+     },
+     {
+      "filingDate": "2025-03-13",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 60
+     },
+     {
+      "filingDate": "2025-06-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 64
+     },
+     {
+      "filingDate": "2025-09-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 66
+     },
+     {
+      "filingDate": "2025-12-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 66
+     },
+     {
+      "filingDate": "2026-03-12",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 66
+     },
+     {
+      "filingDate": "2026-06-04",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 67
+     },
+     {
+      "filingDate": "2026-09-08",
+      "text": true,
+      "table": false,
+      "headings": [
+       "GAAP to Non-GAAP Reconciliations"
+      ],
+      "non_gaap_mentions": 71
+     }
+    ]
+   }
+  },
+  "RS": {
+   "releases": 8,
+   "errors": 0,
+   "chosen_none": [
+    "2025-02-19",
+    "2025-04-23",
+    "2025-07-23",
+    "2025-10-22",
+    "2026-02-18",
+    "2026-04-22",
+    "2026-07-22",
+    "2026-10-21"
+   ],
+   "exhibits_missed_by_finder": 8,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "guidance_text_share": 1.0,
+   "guidance_table_share_of_text": 0.0,
+   "guidance_heading_share_of_text": 0.0,
+   "guidance_elsewhere": [
+    "2025-02-19",
+    "2025-04-23",
+    "2025-07-23",
+    "2025-10-22",
+    "2026-02-18",
+    "2026-04-22",
+    "2026-07-22",
+    "2026-10-21"
+   ],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "recon_table_share_of_text": 0.0,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "null_not_located",
+   "KN": "null_not_located",
+   "disagreements": {
+    "guidance": [
+     {
+      "filingDate": "2025-02-19",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Overall, fourth quarter 2024 non-GAAP earnings per diluted share of $2.22 included a net unfavorable year-end LIFO and income tax true up impact of $0.74 per share compared to assumptions used in management’s non-GAAP earnings per diluted share guidance of $2.65 to $2.85.",
+       "Reliance expects its average selling price per ton sold for the first quarter of 2025 to be down 1% to up 1% compared to the fourth quarter of 2024 as prices for most products have stabilized.",
+       "Based on these expectations, the Company anticipates non-GAAP earnings per diluted share in the range of $3.30 to $3.50 for the first quarter of 2025."
+      ]
+     },
+     {
+      "filingDate": "2025-04-23",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "LIFO gross profit margin increased to 29.7% from 28.3% in the fourth quarter of 2024 despite $25.0 million of LIFO expense compared to the Company’s $15.0 million estimate for LIFO income due to higher-than-expected increases in carbon steel product costs.",
+       "As a result, the Company’s non-GAAP earnings per diluted share of $3.77 include a net unfavorable LIFO per share impact of $0.57 compared to assumptions used in management’s non-GAAP earnings per diluted share guidance of $3.30 to $3.50 for the first quarter of 2025.",
+       "Reliance also expects its average selling price per ton sold for the second quarter of 2025 will be up 1% to 3% compared to the first quarter of 2025.",
+       "Based on these expectations, the Company anticipates non-GAAP earnings per diluted share in the range of $4.50 to $4.70 for the second quarter of 2025, which is inclusive of LIFO expense of $25.0 million or $0.35 per diluted share."
+      ]
+     },
+     {
+      "filingDate": "2025-07-23",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Compared to the first quarter of 2025, tons sold declined 0.9%, near the low end of the Company’s guidance.",
+       "Reliance’s average selling price per ton sold surpassed expectations, increasing 6.1% compared to the first quarter of 2025, doubling the high end of the Company’s guidance of up 1% to 3%.",
+       "As a result, the Company’s non-GAAP FIFO gross profit margin realization was slightly lower than expected increasing moderately from 30.4% in the first quarter of 2025 to 30.6% in the second quarter of 2025.",
+       "In addition, Reliance expects its average selling price per ton sold for the third quarter of 2025 will be down 1.0% to up 1.0% compared to the second quarter of 2025, primarily driven by lower prices for carbon steel products and partially offset by higher prices for certain aluminum and stainless "
+      ]
+     },
+     {
+      "filingDate": "2025-10-22",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Lewis continued, “Overall, non-GAAP earnings per diluted share of $3.64 were within our expectations and guidance for the quarter.",
+       "Based on these expectations and consistent with typical sequential seasonality, Reliance anticipates non-GAAP earnings per diluted share in the range of $2.65 to $2.85 for the fourth quarter of 2025, inclusive of LIFO expense of $25.0 million or $0.35 per diluted share."
+      ]
+     },
+     {
+      "filingDate": "2026-02-18",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Consistent with seasonal patterns and management’s guidance, tons sold declined 5.4% compared to the third quarter of 2025 and average selling price per ton sold increased 0.9%, attributable in part to higher aluminum pricing, exceeding management’s expectation of relatively flat sequential pricing.",
+       "Non-GAAP earnings per diluted share of $2.40 included a net unfavorable year-end LIFO and income tax true-up impact of $0.25 per share, compared to management’s non-GAAP earnings per diluted share guidance of $2.65 to $2.85.",
+       "Normalizing for these LIFO and tax impacts, non-GAAP EPS would have been within management’s guidance at $2.65.",
+       "Reliance expects its average selling price per ton sold for the first quarter of 2026 will be up 3% to 5% compared to the fourth quarter of 2025 on announced mill price increases from healthy demand."
+      ]
+     },
+     {
+      "filingDate": "2026-04-22",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "non-GAAP earnings per diluted share were $5.16, above management’s guidance of $4.50 to $4.70 and up 37% year-over-year.",
+       "Phase 1 of the project, during which Reliance estimates sales of approximately $1.4 billion, commenced in April 2026 and is expected to continue through mid-2027.",
+       "With underlying assumptions for ongoing activity in the second quarter generally consistent with the prior quarter and factoring in activity under the DHS border wall contract, the Company expects tons sold to increase 1.0% to 3.0% compared to the first quarter of 2026 and to increase 4.5% to 6.5% c",
+       "Additionally, Reliance expects its average selling price per ton sold to be up 1.5% to 3.5% compared to the first quarter of 2026 supported by announced mill price increases given healthy underlying demand for those products."
+      ]
+     },
+     {
+      "filingDate": "2026-07-22",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "As customer optimism builds and activity strengthens across infrastructure, semiconductor, general manufacturing and aerospace, Reliance remains exceptionally well positioned to capitalize on the many meaningful opportunities that will continue to emerge throughout the second half of 2026 and into n",
+       "border wall project, more than doubling our expectation of $0.15 to $0.20 per share.",
+       "border wall project impacted our product mix, offsetting the sequential growth in average selling price per ton sold by 1.6% due to higher than anticipated shipment levels during the quarter.",
+       "However, gross profit margin of 28.1% decreased 100 basis points sequentially mainly due to increased LIFO expense and the impact of the border wall project."
+      ]
+     },
+     {
+      "filingDate": "2026-10-21",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Together, our proven business model, outstanding team, and current market dynamics give us confidence in our ability to gain market share and invest through cycles to continue driving profitable growth and strong stockholder returns.” Third Quarter 2026 Financial Highlights Earnings per share were $",
+       "border wall project, exceeding management’s expectation of approximately $0.60 per share.",
+       "Excluding the border wall project, tons sold increased 0.6% sequentially, exceeding management’s expectation of a 2% to 4% decline.",
+       "Reliance’s third quarter year-over-year growth in tons sold of 15.6% includes a 9.4% contribution from the border wall project and exceeds the industry-wide increase of 10.1% reported by the Metals Service Center Institute (“MSCI”)."
+      ]
+     }
+    ],
+    "reconciliation": [
+     {
+      "filingDate": "2025-02-19",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION",
+       "2 See accompanying Non-GAAP Reconciliation. Certain percentages may not calculate due to rounding."
+      ],
+      "non_gaap_mentions": 22
+     },
+     {
+      "filingDate": "2025-04-23",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION",
+       "2 See accompanying Non-GAAP Reconciliation. Certain percentages may not calculate due to rounding."
+      ],
+      "non_gaap_mentions": 21
+     },
+     {
+      "filingDate": "2025-07-23",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION"
+      ],
+      "non_gaap_mentions": 23
+     },
+     {
+      "filingDate": "2025-10-22",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION"
+      ],
+      "non_gaap_mentions": 20
+     },
+     {
+      "filingDate": "2026-02-18",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION",
+       "2 See accompanying Non-GAAP Reconciliation."
+      ],
+      "non_gaap_mentions": 32
+     },
+     {
+      "filingDate": "2026-04-22",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION"
+      ],
+      "non_gaap_mentions": 29
+     },
+     {
+      "filingDate": "2026-07-22",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION",
+       "2 See accompanying Non-GAAP Reconciliation."
+      ],
+      "non_gaap_mentions": 33
+     },
+     {
+      "filingDate": "2026-10-21",
+      "text": true,
+      "table": false,
+      "headings": [
+       "NON-GAAP RECONCILIATION",
+       "2 See accompanying Non-GAAP Reconciliation."
+      ],
+      "non_gaap_mentions": 33
+     }
+    ]
+   }
+  },
+  "MPWR": {
+   "releases": 8,
+   "errors": 0,
+   "chosen_none": [
+    "2025-02-06",
+    "2025-05-01",
+    "2025-07-31",
+    "2025-10-30",
+    "2026-02-05",
+    "2026-04-30"
+   ],
+   "exhibits_missed_by_finder": 13,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "guidance_text_share": 1.0,
+   "guidance_table_share_of_text": 0.0,
+   "guidance_heading_share_of_text": 1.0,
+   "guidance_elsewhere": [
+    "2025-02-06",
+    "2025-05-01",
+    "2025-07-31",
+    "2025-10-30",
+    "2026-02-05",
+    "2026-04-30"
+   ],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "recon_table_share_of_text": 0.0,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "text_section",
+   "KN": "null_not_located",
+   "disagreements": {
+    "guidance": [
+     {
+      "filingDate": "2025-02-06",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Business Outlook",
+       "2025 FIRST QUARTER OUTLOOK",
+       "Q1’25 Business Outlook",
+       "2025 FIRST QUARTER OUTLOOK"
+      ],
+      "sentences": [
+       "Business Outlook The following are MPS’s financial targets for the first quarter ending March 31, 2025: Revenue in the range of $610.0 million to $630.0 million."
+      ]
+     },
+     {
+      "filingDate": "2025-05-01",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Business Outlook",
+       "2025 SECOND QUARTER OUTLOOK",
+       "Q2’25 Business Outlook",
+       "2025 SECOND QUARTER OUTLOOK"
+      ],
+      "sentences": [
+       "Business Outlook The following are MPS’s financial targets for the second quarter ending June 30, 2025: Revenue in the range of $640.0 million to $660.0 million."
+      ]
+     },
+     {
+      "filingDate": "2025-07-31",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Business Outlook",
+       "2025 THIRD QUARTER OUTLOOK",
+       "Q3’25 Business Outlook",
+       "2025 THIRD QUARTER OUTLOOK"
+      ],
+      "sentences": [
+       "Business Outlook The following are MPS’s financial targets for the third quarter ending September 30, 2025: Revenue in the range of $710.0 million to $730.0 million."
+      ]
+     },
+     {
+      "filingDate": "2025-10-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Business Outlook",
+       "2025 FOURTH QUARTER OUTLOOK",
+       "Q4 2025 Business Outlook",
+       "2025 FOURTH QUARTER OUTLOOK"
+      ],
+      "sentences": [
+       "Business Outlook The following are MPS’s financial targets for the fourth quarter ending December 31, 2025: Revenue in the range of $730.0 million to $750.0 million."
+      ]
+     },
+     {
+      "filingDate": "2026-02-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Business Outlook",
+       "2026 FIRST QUARTER OUTLOOK",
+       "Q1 2026 Business Outlook",
+       "2026 FIRST QUARTER OUTLOOK"
+      ],
+      "sentences": [
+       "Business Outlook The following are MPS’s financial targets for the first quarter ending March 31, 2026: Revenue in the range of $770.0 million to $790.0 million."
+      ]
+     },
+     {
+      "filingDate": "2026-04-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Q2 2026 Business Outlook",
+       "2026 SECOND QUARTER OUTLOOK"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2026-07-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Q3 2026 Business Outlook",
+       "2026 THIRD QUARTER OUTLOOK"
+      ],
+      "sentences": []
+     },
+     {
+      "filingDate": "2026-10-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Q4 2026 Business Outlook",
+       "2026 FOURTH QUARTER OUTLOOK"
+      ],
+      "sentences": [
+       "We expect to have $8 billion of capacity in place by the second half of 2027 on our way to $10 billion in support of our rapidly expanding business."
+      ]
+     }
+    ],
+    "reconciliation": [
+     {
+      "filingDate": "2025-02-06",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 151
+     },
+     {
+      "filingDate": "2025-05-01",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 127
+     },
+     {
+      "filingDate": "2025-07-31",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 133
+     },
+     {
+      "filingDate": "2025-10-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 133
+     },
+     {
+      "filingDate": "2026-02-05",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 140
+     },
+     {
+      "filingDate": "2026-04-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 65
+     },
+     {
+      "filingDate": "2026-07-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 64
+     },
+     {
+      "filingDate": "2026-10-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "RECONCILIATION OF NET INCOME TO NON-GAAP NET INCOME",
+       "Adjustments to reconcile net income to non-GAAP net income:",
+       "RECONCILIATION OF GROSS MARGIN TO NON-GAAP GROSS MARGIN",
+       "Adjustments to reconcile gross profit to non-GAAP gross profit:",
+       "RECONCILIATION OF OPERATING EXPENSES TO NON-GAAP OPERATING EXPENSES",
+       "Adjustments to reconcile total operating expenses to non-GAAP total operating expenses:"
+      ],
+      "non_gaap_mentions": 64
+     }
+    ]
+   }
+  },
+  "KEX": {
+   "releases": 8,
+   "errors": 0,
+   "chosen_none": [],
+   "exhibits_missed_by_finder": 0,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "guidance_text_share": 1.0,
+   "guidance_table_share_of_text": 0.0,
+   "guidance_heading_share_of_text": 1.0,
+   "guidance_elsewhere": [],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 8,
+    "table_only": 0,
+    "neither": 0
+   },
+   "recon_table_share_of_text": 0.0,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "text_section",
+   "KN": "null_not_located",
+   "disagreements": {
+    "guidance": [
+     {
+      "filingDate": "2025-01-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2025 Outlook"
+      ],
+      "sentences": [
+       "• 2025 expected earnings growth of 15% to 25% year-over-year.",
+       "Overall, we expect our combined businesses will deliver another strong year of financial growth in 2025 with 15-25% year-over-year growth in earnings per share.",
+       "We expect our barge utilization rates to be in the low to mid-90% range for the year with continued improvement in term contract pricing as renewals occur throughout the year.",
+       "Steady customer demand is expected to keep our barge utilization in the mid-90% range."
+      ]
+     },
+     {
+      "filingDate": "2025-05-01",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2025 Outlook"
+      ],
+      "sentences": [
+       "In the power generation market, revenues declined 23% compared to the 2024 first quarter as supply delays pushed delivery of some projects out of the quarter.",
+       "We expect our barge utilization rates to be in the low to mid-90% range for the year with continued improvement in term contract pricing as renewals occur throughout the year.",
+       "Steady customer demand is expected to keep our barge utilization in the mid-90% range.",
+       "Kirby expects to generate net cash provided from operating activities of $620 million to $720 million in 2025 and capital spending is expected to range between $280 million to $320 million."
+      ]
+     },
+     {
+      "filingDate": "2025-07-31",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2025 Outlook"
+      ],
+      "sentences": [
+       "We still expect 15 to 25% year-over-year growth in earnings for all of 2025.",
+       "Barge utilization, while still healthy, has softened slightly to begin the third quarter and is now expected to be in the low 90% range for the third quarter.",
+       "While the environment is more challenged than earlier in the year, operating margins are expected to remain in the 20% range, assuming no major disruptions from tariffs or broader economic conditions.",
+       "We expect coastal barge utilization to remain in the mid-90% range."
+      ]
+     },
+     {
+      "filingDate": "2025-10-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2025 Outlook"
+      ],
+      "sentences": [
+       "In coastal marine, market fundamentals remain very favorable, with steady customer demand and barge utilization expected to hold in the mid to high-90% range.",
+       "Kirby expects to generate net cash provided from operating activities of $620 million to $720 million in 2025 and capital spending is expected to range between $260 million to $290 million."
+      ]
+     },
+     {
+      "filingDate": "2026-01-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2026 Outlook"
+      ],
+      "sentences": [
+       "Power generation continued to deliver robust growth, with revenues up 10% sequentially and 47% year-over-year, driven by execution on existing backlog which was further supported by strong order flow and multiple large project wins as customers continue to prioritize reliable power solutions.",
+       "With these trends, we expect our barge utilization rates to be in the low 90% range for the year, with pricing improving as the year progresses.",
+       "Factoring in the 2025 fourth quarter term renewals, we expect operating margins will gradually improve over the course of the year with the first quarter expected to be the lowest, averaging in the high-teens to low 20% range for the full year.",
+       "Steady customer demand is expected to keep our barge utilization in the mid-90% range."
+      ]
+     },
+     {
+      "filingDate": "2026-04-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2026 Outlook"
+      ],
+      "sentences": [
+       "With this improving backdrop, the Company has increased the full-year 2026 earnings per share growth guidance range to 5% - 15%, up from the prior guidance of 0% - 12%.” In inland marine, positive market dynamics are anticipated, driven by limited new barge construction and strong demand from refini",
+       "Barge utilization rates are expected to be in the low-90% range with continued improvement in term contract pricing as renewals occur throughout the year.",
+       "Overall, inland revenues are expected to grow in the low-to-mid-single-digit range with operating margins expected to be in the high-teens to low-20% range for the full year.",
+       "Steady customer demand is expected to keep barge utilization in the mid-90% range."
+      ]
+     },
+     {
+      "filingDate": "2026-07-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2026 Outlook"
+      ],
+      "sentences": [
+       "Based on current market conditions, we remain comfortable with our full-year earnings per share growth guidance of 5% to 15% and currently expect results to trend toward the upper end of the range.\" In inland marine, market fundamentals remain constructive, supported by strong refinery utilization a",
+       "Barge utilization is expected to remain in the low-90% range, while both spot pricing and term contract renewal rates are expected to improve further during the second half of the year.",
+       "Overall, inland revenues are expected to grow in the mid-to-high-single-digit range, with operating margins expected to be in the high-teens to low-20% range for the full year.",
+       "In coastal marine, customer demand remains strong and barge utilization is expected to be in the high-90% range."
+      ]
+     },
+     {
+      "filingDate": "2026-10-28",
+      "text": true,
+      "table": false,
+      "headings": [
+       "• Updated full-year earnings per share growth guidance range of 10% to 15% based on current outlook",
+       "2026 Outlook"
+      ],
+      "sentences": [
+       "Based on current market conditions, we are narrowing our full-year earnings per share growth guidance to 10% to 15% and currently expect results toward the upper end of the range.” In inland marine, market fundamentals are expected to remain constructive, supported by robust supply-demand dynamics a",
+       "Barge utilization is expected to remain in the low-90% range, while both spot pricing and term contract renewal rates are expected to improve further during the remainder of the year.",
+       "Overall, inland revenues are expected to grow in the low-double-digit range, with operating margins expected to be in the high-teens to low-20% range for the full year.",
+       "In coastal marine, customer demand remains stable with barge utilization expected to remain in the high-90% range."
+      ]
+     }
+    ],
+    "reconciliation": [
+     {
+      "filingDate": "2025-01-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "¹ Non-GAAP measure. See reconciliation in section titled “One-time Items”",
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 10
+     },
+     {
+      "filingDate": "2025-05-01",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 8
+     },
+     {
+      "filingDate": "2025-07-31",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 8
+     },
+     {
+      "filingDate": "2025-10-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 8
+     },
+     {
+      "filingDate": "2026-01-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 9
+     },
+     {
+      "filingDate": "2026-04-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 10
+     },
+     {
+      "filingDate": "2026-07-29",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 10
+     },
+     {
+      "filingDate": "2026-10-28",
+      "text": true,
+      "table": false,
+      "headings": [
+       "The following is a reconciliation of GAAP net cash provided by operating activities to non-GAAP free cash flow(2):"
+      ],
+      "non_gaap_mentions": 10
+     }
+    ]
+   }
+  },
+  "ARDX": {
+   "releases": 8,
+   "errors": 0,
+   "chosen_none": [],
+   "exhibits_missed_by_finder": 0,
+   "guidance_cross": {
+    "both": 0,
+    "text_only": 6,
+    "table_only": 0,
+    "neither": 2
+   },
+   "guidance_text_share": 0.75,
+   "guidance_table_share_of_text": 0.0,
+   "guidance_heading_share_of_text": 0.5,
+   "guidance_elsewhere": [],
+   "recon_cross": {
+    "both": 0,
+    "text_only": 0,
+    "table_only": 0,
+    "neither": 8
+   },
+   "recon_table_share_of_text": null,
+   "tables_classified": {
+    "guidance": 0,
+    "guidance_confirmed": 0,
+    "recon": 0,
+    "recon_confirmed": 0
+   },
+   "unconfirmed": [],
+   "confirmed_numeric_median": null,
+   "confirmed_bytes": [],
+   "KG": "null_not_located",
+   "KN": "null_no_reconciliation_in_release",
+   "disagreements": {
+    "guidance": [
+     {
+      "filingDate": "2025-02-20",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Ardelyx continues to expect IBSRELA to achieve greater than ten percent market share at peak and generate more than $1 billion in annual U.S.",
+       "At peak, Ardelyx currently expects XPHOZAH to achieve $750 million in annual U.S."
+      ]
+     },
+     {
+      "filingDate": "2025-10-30",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "IBSRELA guidance raised, 2025 revenue expected to be between $270-275 million XPHOZAH® Q3 revenue of $27.4 million, up 9% compared to Q2 2025 Company announces pipeline program for next-generation NHE3 inhibitor;",
+       "The company expects continued growth of IBSRELA and to generate between $270 and $275 million in IBSRELA revenue for the full-year 2025."
+      ]
+     },
+     {
+      "filingDate": "2026-02-19",
+      "text": true,
+      "table": false,
+      "headings": [],
+      "sentences": [
+       "Ardelyx expects full-year 2026 revenue for IBSRELA to be between $410 and $430 million, representing at least 50% growth compared to 2025.",
+       "As a result of the significant momentum that IBSRELA has generated, the company expects IBSRELA to achieve $1 billion in annual revenue in 2029, with further growth thereafter.",
+       "Ardelyx expects full-year 2026 XPHOZAH revenue to be between $110 and $120 million."
+      ]
+     },
+     {
+      "filingDate": "2026-04-30",
+      "text": true,
+      "table": false,
+      "headings": [
+       "IBSRELA Q1 2026 revenue growth of 58% year-over-year to $70.1 million; Reiterating guidance of $410-$430 million",
+       "2026 Revenue Guidance",
+       "Ardelyx reiterates its full-year 2026 revenue guidance:"
+      ],
+      "sentences": [
+       "Reiterating guidance of $410-$430 million Strong financial position with $238.1 million in cash, cash equivalents and investments as of March 31, 2026 Conference call scheduled for 4:30 PM Eastern Time WALTHAM, Mass., April 30, 2026 - Ardelyx Inc.",
+       "2026 Revenue Guidance Ardelyx reiterates its full-year 2026 revenue guidance: • IBSRELA revenue between $410.0 and $430.0 million • XPHOZAH revenue between $110.0 and $120.0 million Advancing a Pipeline of Important Medicines • IBSRELA is being evaluated for the treatment of chronic idiopathic const",
+       "Well-Positioned for 2026 Growth 10Q1 2026 Earnings $410 - $430M Reiterating 2026 Revenue Guidance $110 - $120M 11Q1 2026 EarningsThis presentation is intended for investor purposes only and is not intended for promotional purposes."
+      ]
+     },
+     {
+      "filingDate": "2026-08-06",
+      "text": true,
+      "table": false,
+      "headings": [
+       "Revising FY 2026 and long-term guidance",
+       "Updated Financial Guidance and Outlook",
+       "• Full-year 2026 revenue guidance for IBSRELA revised to be between $350 and $370 million.",
+       "• Full-year 2026 revenue guidance for XPHOZAH reiterated to be between $110 and $120 million.",
+       "• OPEX guidance revised to be below $500 million."
+      ],
+      "sentences": [
+       "Exhibit 99.1 Ardelyx Reports Second Quarter 2026 Financial Results and Provides Business Update Q2 2026 total product revenue of $118.1 million, reflecting 31% growth year-over-year IBSRELA Q2 2026 revenue growth of 33% year-over-year to $86.2 million XPHOZAH Q2 2026 revenue growth of 27% year-over-",
+       "Updated Financial Guidance and Outlook • Full-year 2026 revenue guidance for IBSRELA revised to be between $350 and $370 million.",
+       "• Full-year 2026 revenue guidance for XPHOZAH reiterated to be between $110 and $120 million.",
+       "• OPEX guidance revised to be below $500 million."
+      ]
+     },
+     {
+      "filingDate": "2026-11-03",
+      "text": true,
+      "table": false,
+      "headings": [
+       "2026 Full-Year Guidance and Outlook",
+       "• Full-year 2026 revenue guidance for IBSRELA reiterated to be between $350 and $370 million.",
+       "• Full-year 2026 revenue guidance for XPHOZAH reiterated to be between $110 and $120 million.",
+       "• Full-year 2026 operating expense guidance reiterated to be below $500 million.",
+       "• IBSRELA long-term guidance of achieving $1 billion in annual revenue remains."
+      ],
+      "sentences": [
+       "2026 Full-Year Guidance and Outlook • Full-year 2026 revenue guidance for IBSRELA reiterated to be between $350 and $370 million.",
+       "• Full-year 2026 revenue guidance for XPHOZAH reiterated to be between $110 and $120 million.",
+       "• Full-year 2026 operating expense guidance reiterated to be below $500 million.",
+       "• IBSRELA long-term guidance of achieving $1 billion in annual revenue remains."
+      ]
+     }
+    ],
+    "reconciliation": []
+   }
+  }
+ },
+ "panel": {
+  "releases": 57,
+  "chosen_none": 20,
+  "tables_classified": {
+   "guidance": 0,
+   "guidance_confirmed": 0,
+   "recon": 0,
+   "recon_confirmed": 0
+  },
+  "confirmed_bytes": {
+   "n": 0,
+   "median": null,
+   "max": null,
+   "under_limit": 0,
+   "under_limit_share": null
+  }
+ },
+ "verdict": {
+  "KG": {
+   "EOG": "null_no_guidance_in_release",
+   "TMDX": "text_section",
+   "TTAN": "text_section",
+   "RS": "null_not_located",
+   "MPWR": "text_section",
+   "KEX": "text_section",
+   "ARDX": "null_not_located"
+  },
+  "KN": {
+   "EOG": "null_not_located",
+   "TMDX": "null_not_located",
+   "TTAN": "null_not_located",
+   "RS": "null_not_located",
+   "MPWR": "null_not_located",
+   "KEX": "null_not_located",
+   "ARDX": "null_no_reconciliation_in_release"
+  },
+  "KP_guidance_filter": false,
+  "KP_recon_filter": false,
+  "KT_whole": false
+ }
+}

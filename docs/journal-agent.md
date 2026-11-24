@@ -3,7 +3,7 @@
 ## 2026-11-24 22:40 UTC — pilote local (Sonnet) : la file complétée, F17 repasse PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 22:30 UTC), posé à 22:31 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#163` (F4-f) ouverte à 22:30 UTC, `verifier` en cours.
-- **Constat** : toutes les feuilles de « Reste à faire » ont déjà leur ligne. Relu au MCP : états présentés (VOXR), segments (VOXR), sections 10-K (EOG) et 6-K (NVO) sont encore `not_in_dataset` ; R34-2, R35-2, R45-2, R47-2 restent infaisables.
+- **Constat** : toutes les feuilles de « Reste à faire » ont déjà leur ligne. Relu au MCP sur des lignes OUVERTES (une ligne vendue n'est pas dans ces jeux et ne prouve rien) : états présentés, segments, sections 10-K, défauts de livraison (EOG) et 6-K (RIO) sont `not_in_dataset` ; R34-2, R35-2, R45-2, R47-2 restent infaisables.
 - **Fait** : cette PR — F17 passe `PRÊT` (son frein, la vague 2, est porté), F4-f `EN COURS` `front#163`.
 - **Suite** : F4-f `LIVRÉ` dès la fusion de `front#163` (et la ligne F4 avec elle), puis F17 ; R40-2 après le 25/11, si le service `cron-fails-to-deliver` existe.
 

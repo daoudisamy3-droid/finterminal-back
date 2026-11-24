@@ -965,6 +965,11 @@ def test_the_freshness_block_covers_the_rebuilt_datasets_and_only_those():
         # VÉRIFICATION (`revenue_segments.checked_on`), pas par le dépôt annuel.
         # Colonne qu'aucun autre jeu ne partage.
         "revenue_segments",
+        # Sections du 10-K (R47-1a) : le DIX-SEPTIÈME, entré EN MÊME TEMPS que
+        # ses tables et son job. Daté par la table de CONTRÔLE
+        # (`tenk_section_checks.checked_on`) : un émetteur à 20-F n'écrit aucune
+        # ligne de 10-K. Colonne qu'aucun autre jeu ne partage.
+        "tenk_sections",
     }
     # Deux jeux qui partagent une colonne DOIVENT être départagés par un filtre,
     # **et tous les deux**, sinon celui qui écrit le plus souvent date celui qui

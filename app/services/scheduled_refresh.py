@@ -888,6 +888,43 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Hebdomadaire, les sections du 10-K -----------------------------------
+    "tenk_sections": Job(
+        name="tenk_sections",
+        dataset="tenk_sections",
+        steps=(("scripts.refresh_tenk_sections",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 6",
+        declared_on=date(2026, 11, 24),
+        lock_key=_LOCK_BASE + 17,
+        purpose=(
+            "Le volume des sections activité, facteurs de risque, "
+            "cybersécurité et commentaire de la direction des deux derniers "
+            "10-K de chaque titre suivi, avec les sections refusées et leur "
+            "cause (R47-1a). Hors route : 7,37 s par 10-K en médiane, 28,3 s "
+            "au pire (R47-0b B5)."
+        ),
+        notes=(
+            "**Hebdomadaire, et c'est la garde par dépôt qui le rend tenable** "
+            ": un 10-K déposé ne change plus, seul un numéro d'accès jamais lu "
+            "(ou illisible la fois d'avant) coûte une lecture ; un titre dont "
+            "l'index n'a pas changé n'en relit aucune, seul `checked_on` avance.",
+            "Samedi 05:00 UTC : les cinq matins de semaine portent déjà un job "
+            "SEC à cette minute ; aucun autre job de la grille ne déclenche à "
+            "celle-ci sur deux ans (vérifié par un test), `exclusions` "
+            "(samedi 04:00) ne lit pas la SEC, et `cron-watchdog` (06:00) "
+            "passe après.",
+            "**Un 10-K illisible est une ligne nommée**, relue au passage "
+            "suivant, et ne fait tomber ni le titre ni le job : edgartools "
+            "rend `None` quand la page d'index ne vient pas (R47-0b, 7 titres "
+            "sur 15 au premier passage). Un index illisible laisse les lignes "
+            "d'avant du titre, son âge monte et le job sort en 1.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

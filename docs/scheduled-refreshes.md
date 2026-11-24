@@ -626,6 +626,34 @@ lundi 05:00 UTC passé sans exécution (le 2026-11-30), `/health` sert
 `expected_run_observed: false` sur `revenue_segments` et `cron-watchdog` sort
 en 1.
 
+### c duodecies. Le service HEBDOMADAIRE des sections du 10-K — `cron-tenk-sections`
+
+Ajouté par `feat/r47-1a-sections-10k-jeu` (R47-1a ; décision :
+`docs/phase0/sections-10k.md` §5 à §7). **À créer après la fusion**, même
+procédure que **c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-tenk-sections` | `python -m scripts.scheduled_refresh --job tenk_sections` | `0 5 * * 6` |
+
+**Variables du service** : `DATABASE_URL=${{Postgres.DATABASE_URL}}` et
+`EDGAR_IDENTITY=${{finterminal-back.EDGAR_IDENTITY}}` — sans contact déclaré la
+SEC refuse, et le job sort en 2. Aucun `ALTER TABLE` : les tables
+`tenk_section_checks` et `tenk_sections` sont neuves.
+
+**Samedi 05:00 UTC** : les cinq matins de semaine portent déjà un job SEC à
+cette minute ; aucun autre job de la grille ne déclenche à celle-ci sur deux
+ans (vérifié par un test), et `cron-watchdog` (06:00) passe après.
+
+**Le premier passage lit les deux derniers 10-K de chaque titre suivi** (2,5 à
+3,9 s par 10-K au poste le 2026-11-24) ; les suivants ne lisent qu'un 10-K
+jamais lu, ou illisible la fois d'avant.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+samedi 05:00 UTC passé sans exécution (le 2026-11-28), `/health` sert
+`expected_run_observed: false` sur `tenk_sections` et `cron-watchdog` sort
+en 1.
+
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 
 **1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →

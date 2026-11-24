@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 04:50 UTC — pilote local (Opus) : R45-0c, la règle amendée du sujet des 6-K
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 04:19 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
+- **Étape** : dernière livrée = R45-0b (back) → front, aucune `F…` `PRÊT` (R42-3 attend le 26/11, R34-2 le 29/11) → back : **R45-0c**.
+- **Fait** : `#534` — règle amendée poussée avant d'être appliquée (`c5ea7a8`, §8), `--rule c` dans la sonde (sans réseau, refuse `--fetch` en code 2), 6 tests.
+- **Mesuré** : **D2c échoue, 17 justes sur 30** sur les rangs 4 à 6 (23 en comptant les partiels) ; suivis 7/12. Coupes à 200 : 13 → 5 ; TSM 16/20 arrêtés à la signature.
+- **Trouvé** : titres coupés en fin de ligne (VOXR), premier mot seul sur sa ligne (NVO, SAP), titre en deuxième ligne (SHEL) — invisibles sur les rangs 1 à 3.
+- **Décidé d'avance, appliqué** : on n'amende plus ; R45-1 (`PRÊT`) sert date, forme, lien, sujet `null` (`subject_not_extracted`).
+- **Suite** : front R42-3 après le 26/11, R34-2 après le 29/11 ; back **R45-1** ; R35 selon `#519`.
+
 ## 2026-11-24 04:15 UTC — pilote local (Opus) : R45-0b, la règle du sujet des 6-K mesurée
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:57 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.

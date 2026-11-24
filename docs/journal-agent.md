@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 03:30 UTC — pilote local (Opus) : R45-0, les communiqués 6-K mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:15 UTC. Aucune PR back ouverte ; `front#156` (R43-2) ouverte à 03:11, CI en cours : au pilote. `#519` sans réponse.
+- **Étape** : dernière livrée = R43-1 (back) → front, mais R43-2 est déjà en PR → back : **R45**, découpée en R45-0 / R45-0b / R45-1 / R45-2.
+- **Fait** : `#531` — protocole poussé avant la lecture (`d2de8bb`), sonde `scripts/measure_communiques_6k.py`, gel de 10 émetteurs, 7 tests.
+- **Mesuré** : C1 4/4 (RIO 25, NVO 74, TTAM 14, VOXR 27 sur un an) ; **C2 échoue, 33/303** : `primaryDocDescription` ne nomme jamais le sujet (0/324) ; C3 22 s chez NVO → jeu hebdomadaire ; C4 14,8 Ko.
+- **Trouvé avant de conclure** : la ligne d'EDGAR « Complete submission text file » faisait passer C2 à 303/303 ; l'enveloppe et la page de garde faisaient passer C2b à 303/303 (faux, refait à la main).
+- **À la main** : sujet en première ligne de la pièce 99.1 chez RIO, TTAM, VOXR ; NVO sans pièce 99, sujet hors du gel.
+- **Suite** : back R45-0b (règle d'extraction écrite d'avance) ; front R42-3 après le 26/11, R34-2 après le 29/11 ; R35 selon `#519`.
+
 ## 2026-11-24 03:45 UTC — pilote local (Opus) : R43-1, les votes en assemblée servis
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 02:12 UTC. Aucune PR ouverte ; `#519` sans réponse.

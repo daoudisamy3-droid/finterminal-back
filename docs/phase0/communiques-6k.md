@@ -1,0 +1,167 @@
+# Phase 0 de R45 — les communiqués des émetteurs étrangers (6-K)
+
+Feuille : *Communiqués des émetteurs étrangers (6-K)* (P3 · Fiche ticker ›
+Résultats & Calendrier · source edgartools SixK · note : « Équivalent du 8-K
+pour RIO »).
+
+Protocole écrit et poussé **avant** la lecture du panel (2026-11-24, pilote
+local, réveil de 03:15 UTC). Aucun 6-K, aucune description de document et
+aucune page d'index n'a été ouvert pour l'écrire : ce qui suit vient du code
+déjà livré et des mesures 13-0.
+
+## 0. Ce qui est déjà servi, relevé dans le code avant la mesure
+
+- `ticker_filings` sert l'index des dépôts, 6-K compris (52 pour RIO à 13-0),
+  avec forme, date et numéro d'accès. **Aucun sujet** : un 6-K n'a pas de
+  colonne `items` (0 sur 52 chez RIO, `docs/phase0/resultats-documents.md`
+  C3), donc rien ne dit ce qu'il annonce.
+- `earnings_documents` sert pour un étranger `reports: []` avec
+  `results_document_not_identifiable_in_index` : il ne prend jamais un 6-K au
+  hasard.
+- `filing_alerts` ne lit pas `primaryDocDescription` : sur les avenants
+  `10-K/A`, elle répète la forme (`tests/test_filing_alerts.py`). **Sur un 6-K,
+  elle n'a jamais été mesurée.**
+
+La question : **sur les émetteurs étrangers suivis, peut-on dire de chaque 6-K
+ce qu'il annonce, avec les seuls mots que l'émetteur a écrits dans l'index ou
+dans ses documents, sans interpréter, et à quel coût de lecture ?**
+
+## 1. Panel (10 émetteurs)
+
+- Étrangers suivis : `RIO`, `NVO`, `TTAM`, `VOXR`.
+- Témoins, gros déposants de 6-K de places et de langues différentes :
+  `BHP`, `TM`, `ASML`, `SHEL`, `TSM`, `SAP`.
+
+Fenêtre : les 6-K et 6-K/A déposés dans les **365 jours** avant la lecture.
+
+## 2. Ce qui est figé (`docs/phase0/communiques-6k-brut.json`)
+
+Par émetteur : le CIK, une lecture de `data.sec.gov/submissions/CIK….json`
+(durée gardée), si `filings.recent` remonte jusqu'au début de la fenêtre
+(`recent_covers_window`), et pour chaque 6-K de la fenêtre : forme, date,
+numéro d'accès, `primaryDocument`, `primaryDocDescription`.
+
+Puis, pour les **60 plus récents** 6-K de chaque émetteur (plafond fixé pour
+tenir la lecture sous dix minutes ; le nombre écarté est figé) :
+
+- la page d'index du dépôt (`…/<accession>-index.htm`) : durée de lecture, et
+  chaque ligne du tableau des documents (`Seq`, `Description`, `Document`,
+  `Type`, `Size`) telle que publiée ;
+- le **document du sujet** : la première pièce de type `EX-99*`, sinon le
+  document principal ; sa taille, sa balise `<title>` et ses 300 premiers
+  caractères de texte nettoyé.
+
+L'analyse (`docs/phase0/communiques-6k.json`) se refait sur le gel, sans réseau.
+
+## 3. Ce que l'analyse appelle une description « parlante »
+
+Une chaîne écrite par l'émetteur (description de l'index, description d'une
+pièce, titre d'un document) est **parlante** si, une fois en majuscules et
+débarrassée de la ponctuation, il lui reste **au moins deux mots d'au moins
+trois lettres** hors de cette liste, fixée maintenant :
+`FORM`, `EXHIBIT`, `DOCUMENT`, `COVER`, `PAGE`, `PRESS`, `RELEASE`, `NEWS`,
+`ANNOUNCEMENT`, `THE`, `AND`, `FOR`, `FILE`, `HTML`, `HTM`, `REPORT`,
+`FOREIGN`, `PRIVATE`, `ISSUER`, `PURSUANT`, `RULE`, `UNDER`, `SECURITIES`,
+`EXCHANGE`, `ACT`, `MONTH`, `COMMISSION`, `NUMBER`, `DATED`, et le nom
+de la société (chacun de ses mots de trois lettres et plus, lu dans
+`submissions.name`). Un mot qui contient un chiffre ne compte pas.
+
+Un 6-K a un **sujet lu dans l'index** si sa `primaryDocDescription` ou la
+description d'une de ses pièces est parlante ; un **sujet lu dans le
+document** si le titre ou le début du document du sujet l'est.
+
+Rien n'est classé : ni « résultats », ni « gouvernance », ni « important ».
+Le sujet est servi tel qu'écrit, ou il ne l'est pas.
+
+## 4. Critères, fixés avant la lecture
+
+- **C1 — les suivis déposent.** Au moins **4** 6-K dans la fenêtre chez **3
+  sur 4** étrangers suivis. Échec : la feuille ne sert qu'une poignée de
+  dépôts, déjà dans `ticker_filings`, et se ferme.
+- **C2 — un sujet sans ouvrir le document.** Part des 6-K lus (§2) dont le
+  sujet est **lu dans l'index**, sur le panel : **passe à 80 %**. Rendue aussi
+  par émetteur ; un émetteur sous 50 % est nommé. Échec : on regarde C2b.
+- **C2a — l'index seul suffit-il ?** Part des 6-K de la fenêtre dont la seule
+  `primaryDocDescription` est parlante. **Aucun seuil** : à 80 % et plus, une
+  seule lecture (`submissions`, déjà cachée par `/filings`) sert le sujet de
+  tous les 6-K ; en dessous, il faut une page d'index par dépôt (C3).
+- **C2b — le document.** Part des 6-K lus dont le sujet est lu dans l'index
+  **ou** dans le document. **Aucun seuil**, rendue pour décider s'il vaut la
+  peine d'ouvrir un document quand l'index se tait.
+- **C3 — le coût.** Médiane de lecture d'une page d'index, multipliée par le
+  nombre de 6-K du plus gros déposant **suivi** sur la fenêtre : **≤ 10 s**,
+  lecture dans la route en cache ; au-delà, un jeu reconstruit par semaine
+  (planification, seuil `/health`, surveillant). Sans objet si C2a passe 80 %.
+- **C4 — la taille.** Le bloc qu'une route ajouterait (par 6-K : date, forme,
+  numéro d'accès, lien, sujet tronqué à 200 caractères) sur les 365 jours, JSON
+  compact : **< 30 000 octets** chez le plus gros déposant **suivi**. Échec :
+  un paramètre de nombre avec un défaut, mesuré sur le témoin le plus lourd.
+- **C5 — sans critère, pour 13-0.** Par étranger suivi, les sujets des 6-K
+  (lus dans l'index) recopiés tels quels, pour que le réveil suivant juge si
+  un communiqué de résultats se reconnaît **par ses propres mots** — la
+  question que 13-0 C3 avait laissée fermée. Aucun verdict ici.
+
+## 5. Ce qui sort de la mesure
+
+*Écrit après la lecture, sous ce protocole, sans le retoucher.* Lu le
+2026-11-24 à 03:22 UTC depuis le pilote (`--fetch`, code 0, 10/10 émetteurs,
+fenêtre depuis le 2025-11-24), `python -m scripts.measure_communiques_6k`
+pour rejouer l'analyse.
+
+**Deux défauts de comptage trouvés avant de conclure**, et tous deux
+gonflaient le résultat :
+
+| défaut | ce qu'il rendait | traitement |
+|---|---|---|
+| chaque page d'index finit par une ligne sans `Seq`, « Complete submission text file », **écrite par EDGAR**, pas par l'émetteur | C2 à **303/303** à elle seule | écartée par l'analyse (le §3 ne compte que les mots de l'émetteur), le gel la garde ; épinglé par un test |
+| le « début du document » commence par l'**enveloppe** de la SEC (type, rang, nom de fichier, description : « EX-99.1 2 ex1prodresults.htm EX-99.1 Document ») puis, sans pièce 99, par la **page de garde** (« UNITED STATES … Washington, D.C. 20549 ») | C2b à **303/303**, NVO compris, dont le sujet n'est pas dans le gel | **C2b tel qu'écrit ne conclut pas** ; il est refait à la main ci-dessous |
+
+| critère | mesuré | verdict |
+|---|---|---|
+| C1 — les suivis déposent | **4/4** : RIO 25, NVO 74, TTAM 14, VOXR 27 | passe |
+| C2 — sujet lu dans l'index | **33/303** (10,9 %) : TM 26/27, VOXR 7/23, **les huit autres 0** | **échoue** ; sous 50 % : tous sauf TM |
+| C2a — `primaryDocDescription` seule | **0/324** : elle vaut toujours « 6-K », « FORM 6-K » ou « REPORT OF FOREIGN PRIVATE ISSUER » | une lecture ne suffit pas |
+| C2b — index ou document | 303/303 au compteur, **faux** (défaut 2) ; refait à la main sur les suivis : RIO 25/25, TTAM 14/14, VOXR 23/23 (7 par l'index, 16 par la pièce 99.1), **NVO 0/60** | non conclu par la règle ; voir plus bas |
+| C3 — coût | page d'index **0,298 s** en médiane × 74 6-K de NVO = **22,05 s** (la lecture du document n'est pas chronométrée à part et s'y ajoute) | **au-delà de 10 s : jeu reconstruit par semaine** |
+| C4 — taille sur 365 jours | **14 801 o** (NVO, sujet `null` partout) ; même NVO en tête du panel, SHEL 10 855 o | passe |
+
+Lectures en erreur, figées : sept pages d'index en **404** (VOXR 4, SHEL 3),
+hors des dénominateurs « lus ». La balise `<title>` ne porte le sujet que chez
+TM (26/27) et TSM (4/55) : ailleurs elle vaut « Document », le nom du fichier
+ou rien.
+
+**Ce que dit la relecture à la main (C5).** Le sujet existe, écrit par
+l'émetteur, mais **dans le texte de la pièce et pas dans l'index** :
+
+- RIO : première ligne de la pièce 99.1 après « Notice to LSE » ou « Notice
+  to ASX/LSE » — « Rio Tinto releases third quarter 2026 production
+  results », « Total Voting Rights » (un 6-K par mois sur 25) ;
+- TTAM : première ligne après « Exhibit 99.1 » — « Titan America Announces
+  … », « Titan America Declares Fourth-Quarter … » ;
+- VOXR : titres d'index quand il n'y a pas de communiqué (« UNAUDITED
+  CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS », « NOTICE OF ANNUAL
+  GENERAL MEETING »), première ligne de la pièce 99.1 sinon ;
+- **NVO : aucune pièce 99** (0 sur 60). Le 6-K est un seul document dont les
+  300 premiers caractères sont la page de garde ; le sujet est plus loin et
+  **n'est pas dans le gel**. BHP (0 pièce 99 sur 34) et SHEL (11 sur 51) ont
+  la même forme.
+
+**Conclusion pour la suite.** La feuille ne se sert pas sur l'index : sur
+trois émetteurs suivis sur quatre, le sujet se lit dans la première ligne de
+la pièce 99.1, une fois retirées l'enveloppe et la mention « Exhibit 99.1 » ;
+chez NVO, le plus gros déposant suivi et une position du portefeuille, il
+n'est pas encore localisé. Et la lecture coûte une page d'index et un
+document par 6-K (plus de 22 s chez NVO) : ce sera un jeu reconstruit par
+semaine, pas une lecture dans la route.
+
+- **R45-0b (mesure)** : une règle d'extraction écrite d'avance — retirer
+  l'enveloppe, la mention de la pièce, les « Notice to … », prendre la
+  première phrase de 200 caractères au plus ; pour un 6-K sans pièce 99,
+  lire **après** la page de garde (après « Form 20-F … Form 40-F » et la case
+  à cocher) — rejouée sur les quatre suivis et les témoins, avec un seuil
+  fixé avant, un contrôle à la main de la phrase rendue contre le document,
+  et la durée de lecture du document chronométrée à part.
+- **R45-1** (après R45-0b) : le jeu (tables, job hebdomadaire, seuil
+  `/health`, surveillant) puis la route ; **R45-2** l'affichage dans
+  Résultats & Calendrier. Rien n'est classé : ni « résultats », ni
+  « gouvernance ».

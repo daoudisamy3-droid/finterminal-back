@@ -1,0 +1,827 @@
+{
+ "read_at": "2026-11-24T03:22:43+00:00",
+ "window_start": "2025-11-24",
+ "rows": {
+  "RIO": {
+   "name": "RIO TINTO PLC",
+   "in_window": 25,
+   "read": 25,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/25",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/25",
+   "C2b_index_or_document": "25/25",
+   "primary_descriptions_seen": [
+    "6-K"
+   ],
+   "block_bytes": 5001,
+   "C5_subjects": [
+    {
+     "filing_date": "2026-11-02",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d01voting26oct.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 1 October 2026 In accordance with the Financial Conduct Authority’s (‘FCA’) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 30 September "
+    },
+    {
+     "filing_date": "2026-10-14",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1prodresults.htm EX-99.1 ex1prodresults Rio Tinto releases third quarter 2026 production results 14 October 2026 Strong operational performance at Oyu Tolgoi copper and Pilbara iron ore Rio Tinto Chief Executive Simon Trott said: “We delivered strong operational performance in the third "
+    },
+    {
+     "filing_date": "2026-10-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d01voting26sept.htm EX-99.1 ex01d01voting26sept Notice to LSE Total Voting Rights and Issued Capital 1 September 2026 In accordance with the Financial Conduct Authority’s (‘FCA’) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 31 August 20"
+    },
+    {
+     "filing_date": "2026-09-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1d03issueofshares.htm EX-99.1 ex1d03issueofshares EXHIBIT 99.1 Notice to LSE Issue of Shares 3 August 2026 In accordance with PRM 1.6.4R, Rio Tinto plc (the \"Company\") (LEI:213800YOEO5OQ72G2R82) confirms that between 1 July 2026 and 31 July 2026, it has issued and allotted 12,006 ordinar"
+    },
+    {
+     "filing_date": "2026-08-03",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d01voting.htm EX-99.1 ex01d01voting Notice to LSE Total Voting Rights and Issued Capital 1 July 2026 In accordance with the Financial Conduct Authority’s (‘FCA’) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 30 June 2026: 1. Rio Tinto pl"
+    },
+    {
+     "filing_date": "2026-07-29",
+     "subject": null,
+     "document_subject": "rio-20260630_d2 Page 1 Rio Tinto 2026 Form 6-K Exhibit 99.1 Rio Tinto Group Unaudited Condensed Consolidated Interim Financial Report for the six months ended 30 June 2026 TABLE OF CONTENTS Interim results 2026 2 Market data 4 Financial performance 5 Shareholders returns 12 Review of operations 13 C"
+    },
+    {
+     "filing_date": "2026-07-15",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex991results.htm EX-99.1 ex991results Rio Tinto releases second quarter 2026 production results 15 July 2026 Driving performance to achieve 3% YoY CuEq1 growth in the first half Rio Tinto Chief Executive Simon Trott said: “We are delivering growth as we drive performance across the group, "
+    },
+    {
+     "filing_date": "2026-07-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1d01voting26june1.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 1 June 2026 In accordance with the Financial Conduct Authority’s (‘FCA’) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 29 May 2026: 1."
+    },
+    {
+     "filing_date": "2026-06-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d01votingmay26.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 1 May 2026 In accordance with PRM 1.6.4R, Rio Tinto plc (the ‘Company’) notifies the market that between 12 March 2026 and 30 April 2026, 14,724 ordinary shares of 10p each (ISIN: GB00"
+    },
+    {
+     "filing_date": "2026-05-14",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1newclo.htm EX-99.1 ex1newclo Notice to ASX/LSE Rio Tinto appoints new Chief Legal Officer 14 May 2026 Rio Tinto has appointed Trudi Charles to succeed Isabelle Deschamps as Chief Legal Officer, Governance & Corporate Affairs. Trudi is currently Deputy General Counsel and Senior Vice Pre"
+    },
+    {
+     "filing_date": "2026-05-06",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1chair.htm EX-99.1 ex1chair Notice to ASX/LSE Rio Tinto plc and Rio Tinto Limited 2026 Annual General Meetings: address by the Chair Dominic Barton, Chair, Rio Tinto 6 May 2026 **Check against delivery** Good afternoon to everyone here in Perth, good morning to all those joining us from "
+    },
+    {
+     "filing_date": "2026-05-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d01voting260401.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 1 April 2026 In accordance with the Financial Conduct Authority’s (FCA) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 31 March 2026: 1"
+    },
+    {
+     "filing_date": "2026-04-21",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1d21rt1q26results.htm EX-99.1 ex1d21rt1q26results Rio Tinto releases first quarter 2026 production results 21 April 2026 9% YoY CuEq1 growth from our three value-generating, world-leading businesses Rio Tinto Chief Executive Simon Trott said: “Safety is the foundation of our business. Th"
+    },
+    {
+     "filing_date": "2026-04-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d02mar26votingrights.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 2 March 2026 In accordance with the Financial Conduct Authority’s (FCA) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 27 February"
+    },
+    {
+     "filing_date": "2026-03-20",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1notices.htm EX-99.1 ex1notices Notice to ASX/LSE Notices of 2026 annual general meetings 20 March 2026 Rio Tinto is today issuing the notices for the 2026 annual general meetings of Rio Tinto plc and Rio Tinto Limited. The notices will be available at riotinto.com/agm. Rio Tinto Limited"
+    },
+    {
+     "filing_date": "2026-03-02",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d02votngrights26feb.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 2 February 2026 In accordance with the Financial Conduct Authority’s (FCA) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 30 Januar"
+    },
+    {
+     "filing_date": "2026-02-19",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ye25-pressreleasex19feb.htm EX-99.1 ye25-pressreleasex19feb 19 February 2026 Solid results underpinned by +8% CuEq1 production and sharper cost discipline Rio Tinto Chief Executive Simon Trott said: \"Safety remains our highest priority. We are deeply committed to learning from the tragic d"
+    },
+    {
+     "filing_date": "2026-02-12",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1rtexecchange_isabelle.htm EX-99.1 ex1rtexecchange_isabelle Notice to ASX/LSE Rio Tinto executive team change 12 February 2026 Isabelle Deschamps, Chief Legal, Governance & Corporate Affairs Officer, has decided to leave Rio Tinto during 2026, after five years in the role, to pursue new "
+    },
+    {
+     "filing_date": "2026-02-05",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex991glencor_no.htm EX-99.1 Document EXHIBIT 99.1 Notice to ASX/LSE NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, IN, INTO OR FROM ANY JURISDICTION WHERE TO DO SO WOULD CONSTITUTE A VIOLATION OF THE RELEVANT LAWS OR REGULATIONS OF SUCH JURISDICT"
+    },
+    {
+     "filing_date": "2026-02-02",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d02voting26jan.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 2 January 2026 In accordance with the Financial Conduct Authority’s (FCA) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 31 December 202"
+    },
+    {
+     "filing_date": "2026-01-21",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1_2025-q4results.htm EX-99.1 ex1_2025-q4results Rio Tinto releases fourth quarter 2025 production results 21 January 2026 Standout production results with +8% CuEq production growth in 2025 Rio Tinto Chief Executive Simon Trott said: “Our operations delivered exceptional production perfo"
+    },
+    {
+     "filing_date": "2026-01-08",
+     "subject": null,
+     "document_subject": "EX-99.1 2 a080126statementregardin.htm EX-99.1 a080126statementregardin Notice to ASX/LSE NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, IN, INTO OR FROM ANY JURISDICTION WHERE TO DO SO WOULD CONSTITUTE A VIOLATION OF THE RELEVANT LAWS OR REGULATIONS OF SU"
+    },
+    {
+     "filing_date": "2026-01-05",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex01d01voting25dec.htm EX-99.1 Document EXHIBIT 99.1 Notice to LSE Total Voting Rights and Issued Capital 1 December 2025 In accordance with the Financial Conduct Authority’s (FCA) Disclosure Guidance and Transparency Rule 5.6.1R, Rio Tinto plc notifies the market that as of 28 November 20"
+    },
+    {
+     "filing_date": "2025-12-04",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1announcement.htm EX-99.1 ex1announcement Notice to ASX/LSE Stronger, sharper and simpler Rio Tinto to deliver leading returns 4 December 2025 Rio Tinto will today outline its strategy to deliver industry leading returns by becoming stronger, sharper and simpler, at its 2025 Capital Mark"
+    },
+    {
+     "filing_date": "2025-12-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ex1d11canadagrowth.htm EX-99.1 Document EXHIBIT 99.1 Media Release Rio Tinto and Canada Growth Fund announce transaction to advance Canadian production of scandium 01 November 2025 SOREL-TRACY, Québec — Rio Tinto and Canada Growth Fund Inc. (CGF) are pleased to announce a transaction to ad"
+    }
+   ]
+  },
+  "NVO": {
+   "name": "NOVO NORDISK A S",
+   "in_window": 74,
+   "read": 60,
+   "not_read": 14,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/60",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/74",
+   "C2b_index_or_document": "60/60",
+   "primary_descriptions_seen": [
+    "6-K",
+    "FORM 6-K"
+   ],
+   "block_bytes": 14801,
+   "C5_subjects": [
+    {
+     "filing_date": "2026-11-23",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_112326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 November 23, 2026 ________________ NOVO NORDISK A"
+    },
+    {
+     "filing_date": "2026-11-16",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_111626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 November 16, 2026 ________________ NOVO NORDISK A"
+    },
+    {
+     "filing_date": "2026-11-09",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_110926.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 November 9, 2026 ________________ NOVO NORDISK A/"
+    },
+    {
+     "filing_date": "2026-11-05",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_110526.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 November 5, 2026 ________________ NOVO NORDISK A/"
+    },
+    {
+     "filing_date": "2026-11-04",
+     "subject": null,
+     "document_subject": "6-K 1 caq32026.htm 6-K CA Q3 2026 UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 _________________________ FORM 6-K _________________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 November 4, 2026 __________"
+    },
+    {
+     "filing_date": "2026-11-03",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_110326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 November 3, 2026 ________________ NOVO NORDISK A/"
+    },
+    {
+     "filing_date": "2026-10-26",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_102626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 October 26, 2026 ________________ NOVO NORDISK A/"
+    },
+    {
+     "filing_date": "2026-10-19",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_101926.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 October 19, 2026 ________________ NOVO NORDISK A/"
+    },
+    {
+     "filing_date": "2026-10-13",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_101226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 October 12, 2026 ________________ NOVO NORDISK A/"
+    },
+    {
+     "filing_date": "2026-10-06",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_100526.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 October 5, 2026 ________________ NOVO NORDISK A/S"
+    },
+    {
+     "filing_date": "2026-10-05",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_100226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 October 2, 2026 ________________ NOVO NORDISK A/S"
+    },
+    {
+     "filing_date": "2026-09-28",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_092826.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 September 28, 2026 ________________ NOVO NORDISK "
+    },
+    {
+     "filing_date": "2026-09-21",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_092126.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 September 21, 2026 ________________ NOVO NORDISK "
+    },
+    {
+     "filing_date": "2026-09-17",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_091726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 September 17, 2026 ________________ NOVO NORDISK "
+    },
+    {
+     "filing_date": "2026-09-15",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_091426.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 September 14, 2026 ________________ NOVO NORDISK "
+    },
+    {
+     "filing_date": "2026-09-09",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_090726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 September 7, 2026 ________________ NOVO NORDISK A"
+    },
+    {
+     "filing_date": "2026-08-31",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_083126.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 31, 2026 ________________ NOVO NORDISK A/S"
+    },
+    {
+     "filing_date": "2026-08-24",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_082426.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 24, 2026 ________________ NOVO NORDISK A/S"
+    },
+    {
+     "filing_date": "2026-08-18",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_081726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 17, 2026 ________________ NOVO NORDISK A/S"
+    },
+    {
+     "filing_date": "2026-08-10",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_081026.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 10, 2026 NOVO NORDISK A/S (Exact name of Registrant as specified in its char"
+    },
+    {
+     "filing_date": "2026-08-10",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_080626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 6, 2026 NOVO NORDISK A/S (Exact name of Registrant as specified in its chart"
+    },
+    {
+     "filing_date": "2026-08-04",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_080426.htm 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 4, 2026 NOVO NORDISK A/S (Exact name of Registrant as specified in its charter) N"
+    },
+    {
+     "filing_date": "2026-08-04",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_080426.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 4, 2026 NOVO NORDISK A/S (Exact name of Registrant as specified in its chart"
+    },
+    {
+     "filing_date": "2026-08-04",
+     "subject": null,
+     "document_subject": "6-K 1 caq22026.htm 6-K Document UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 _________________________ FORM 6-K _________________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 August 4, 2026 ______________"
+    },
+    {
+     "filing_date": "2026-07-31",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_073126.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 July 31, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-07-27",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_072726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 July 27, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-07-21",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_072026.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 July 20, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-07-13",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_071326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 July 13, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-07-06",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_070626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 July 6, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-06-29",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_062926.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 June 29, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-06-24",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_062226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 June 22, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-06-15",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_061526.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 June 15, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-06-08",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_060826.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 June 8, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-06-01",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_060126.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 June 1, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-05-27",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_052626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 26, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-05-22",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_052226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 22, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-05-22",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_052226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 22, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-05-18",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_051826.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 18, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-05-13",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_051226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 12, 2026 ________________ NOVO NORDISK A/S (E"
+    },
+    {
+     "filing_date": "2026-05-06",
+     "subject": null,
+     "document_subject": "6-K 1 caq12026.htm 6-K Document UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 _________________________ FORM 6-K _________________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 6, 2026 _________________"
+    },
+    {
+     "filing_date": "2026-05-05",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_050526.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 May 5, 2026 ________________ NOVO NORDISK A/S (Ex"
+    },
+    {
+     "filing_date": "2026-04-27",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_042726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 April 27, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-04-20",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_042026.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 April 20, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-04-20",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_042026.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 April 20, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-04-13",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_041326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 April 13, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-04-07",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_040726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 April 7, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-03-30",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_033026.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 30, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-27",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_032726.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 27, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-27",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_032626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 27, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-26",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_032626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 26, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-23",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_032326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 23, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-20",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_031926.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 19, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-17",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_031626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 16, 2026 ________________ NOVO NORDISK A/S "
+    },
+    {
+     "filing_date": "2026-03-09",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_030926.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 9, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-03-02",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_030226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 2, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-03-02",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_030226.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 March 2, 2026 ________________ NOVO NORDISK A/S ("
+    },
+    {
+     "filing_date": "2026-02-23",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_022326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 February 23, 2026 ________________ NOVO NORDISK A"
+    },
+    {
+     "filing_date": "2026-02-23",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_022326.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 February 23, 2026 ________________ NOVO NORDISK A"
+    },
+    {
+     "filing_date": "2026-02-20",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_022026.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 February 20, 2026 ________________ NOVO NORDISK A"
+    },
+    {
+     "filing_date": "2026-02-17",
+     "subject": null,
+     "document_subject": "6-K 1 f6k_021626.htm FORM 6-K UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 ________________ FORM 6-K ________________ REPORT OF FOREIGN PRIVATE ISSUER Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 February 16, 2026 ________________ NOVO NORDISK A"
+    }
+   ]
+  },
+  "TTAM": {
+   "name": "Titan America SA",
+   "in_window": 14,
+   "read": 14,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/14",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/14",
+   "C2b_index_or_document": "14/14",
+   "primary_descriptions_seen": [
+    "6-K"
+   ],
+   "block_bytes": 2815,
+   "C5_subjects": [
+    {
+     "filing_date": "2026-11-04",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q32026earningsrelease.htm EX-99.1 Document Exhibit 99.1 Titan America Announces Third Quarter 2026 Results Heightened Market Headwinds, Increased Energy Costs, Unfavorable Weather Conditions, and Unplanned Maintenance Outage at the Roanoke Cement Plant Pressured Margins During the Quarter "
+    },
+    {
+     "filing_date": "2026-10-29",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q426spdex991.htm EX-99.1 Document EXHIBIT 99.1 Titan America Declares Fourth-Quarter 2026 Distribution of Issue Premium Payment Norfolk, Virginia, October 29, 2026 – Titan America SA (NYSE: TTAM) (“Titan America”) today announced that its Board of Directors has declared a distribution of $"
+    },
+    {
+     "filing_date": "2026-08-12",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q326bpex991.htm EX-99.1 Document EXHIBIT 99.1 Section B — Copy to be published in the Annexes to the Belgian Official Gazette after filing of the deed with the registry ______________________________________________________________________ Filing Information Reference No.: *26086483* Filed"
+    },
+    {
+     "filing_date": "2026-07-28",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q22026earningsrelease.htm EX-99.1 Document Exhibit 99.1 Titan America Announces Second Quarter 2026 Results Volume Performance Reflects Strong Commercial Execution in a Challenging Market Integration of Keystone Acquisition on Schedule, with Targeted Annual Run-Rate Synergies of at Least $"
+    },
+    {
+     "filing_date": "2026-07-28",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q326spdex991.htm EX-99.1 Document EXHIBIT 99.1 Titan America Declares Third-Quarter 2026 Distribution of Issue Premium Payment Norfolk, Virginia, July 28, 2026 – Titan America SA (NYSE: TTAM) (“Titan America”) today announced that its Board of Directors has declared a distribution of $0.04"
+    },
+    {
+     "filing_date": "2026-05-05",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q12026earningsrelease.htm EX-99.1 Document Exhibit 99.1 Titan America Announces First Quarter 2026 Results Reaffirms Full Year 2026 Guidance Completed Acquisition of the Keystone Cement Company Norfolk, Virginia, May 5, 2026 – Titan America SA (NYSE: TTAM), a leading fully-integrated produ"
+    },
+    {
+     "filing_date": "2026-05-05",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q226spdex991.htm EX-99.1 Document EXHIBIT 99.1 Titan America Declares Second-Quarter 2026 Distribution of Issue Premium Payment Norfolk, Virginia, May 5, 2026 – Titan America SA (NYSE: TTAM) (“Titan America”) today announced that its Board of Directors has declared a distribution of $0.04 "
+    },
+    {
+     "filing_date": "2026-05-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q22026kstn991.htm EX-99.1 Document EXHIBIT 99.1 Titan America Closes Acquisition of Keystone Cement Company Acquisition Expands Geographic Reach and Strengthens Long-Term Strategic Positioning in the Mid-Atlantic Region Norfolk, Virginia, May 1, 2026 – Titan America SA (NYSE: TTAM), a lead"
+    },
+    {
+     "filing_date": "2026-04-17",
+     "subject": null,
+     "document_subject": "EX-99.1 2 exhibit991.htm EX-99.1 exhibit991 F-cap 1 ANNUAL ACCOUNTS AND/OR OTHER DOCUMENTS TO BE FILED IN ACCORDANCE WITH THE BELGIAN COMPANIES AND ASSOCIATIONS CODE IDENTIFICATION DETAILS (at the filing date) Name: Titan America Legal form: Public limited company Address: Place Sainte Gudule N°.: 1"
+    },
+    {
+     "filing_date": "2026-03-25",
+     "subject": null,
+     "document_subject": "EX-99.1 2 ceolettertoshareholders.htm EX-99.1 Document EXHIBIT 99.1 LETTER TO OUR SHAREHOLDERS Dear Valued Shareholders, 2025 was an extraordinary year for Titan America. In February, we joined the impressive roster of companies that trade on the New York Stock Exchange, a transformational milestone"
+    },
+    {
+     "filing_date": "2026-03-24",
+     "subject": null,
+     "document_subject": "EX-99.1 2 a20-fannouncement.htm EX-99.1 Document EXHIBIT 99.1 Titan America Announces Availability of Annual Report on Form 20-F for the Year Ended December 31, 2025 Norfolk, Virigina, March 24, 2026 – Titan America SA (NYSE: TTAM) has released its Annual Report on Form 20-F for the fiscal year ende"
+    },
+    {
+     "filing_date": "2026-03-17",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q42025earningsrelease.htm EX-99.1 Document Exhibit 99.1 Titan America Announces Fourth Quarter and Full Year 2025 Results -Volume Growth from Infrastructure and Private Non-Residential End Markets Combined with Disciplined Cost Management Drive Improved Q4 Results Year-over-Year- -Revenue,"
+    },
+    {
+     "filing_date": "2026-03-17",
+     "subject": null,
+     "document_subject": "EX-99.1 2 q126spdex991.htm EX-99.1 Document Titan America Declares First-Quarter 2026 Distribution of Issue Premium Payment Norfolk, Virginia, March 17, 2026 – Titan America SA (NYSE: TTAM) (“Titan America”) today announced that its Board of Directors has declared a distribution of $0.04 per common "
+    },
+    {
+     "filing_date": "2026-01-08",
+     "subject": null,
+     "document_subject": "EX-99.1 2 pmex991.htm EX-99.1 Document Titan America Announces Acquisition of Keystone Cement Company - Expands Company’s East Coast Presence and Adds Complementary Capacity in High-Growth Regions - NORFOLK, Virginia--(BUSINESS WIRE)-- Titan America SA (NYSE: TTAM) (“Titan America” or the “Company”)"
+    }
+   ]
+  },
+  "VOXR": {
+   "name": "VOX ROYALTY CORP.",
+   "in_window": 27,
+   "read": 23,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 4,
+   "C2_index_subject": "7/23",
+   "C2_share": 0.304,
+   "C2a_primary_description": "0/27",
+   "C2b_index_or_document": "23/23",
+   "primary_descriptions_seen": [
+    "FORM 6-K"
+   ],
+   "block_bytes": 5671,
+   "C5_subjects": [
+    {
+     "filing_date": "2026-11-12",
+     "subject": "CONSOLIDATED FINANCIAL STATEMENTS",
+     "document_subject": null
+    },
+    {
+     "filing_date": "2026-11-04",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Provides Update & Timeline for Assets Entering Production DENVER, CO / November 4, 2026 / Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming company"
+    },
+    {
+     "filing_date": "2026-10-01",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Expands Revolving Credit Facility Up to $150 Million and Strengthens Leadership Team All amounts in U.S. dollars unless otherwise indicated DENVER, CO / October 1, 2026 / Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ "
+    },
+    {
+     "filing_date": "2026-09-28",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox to Acquire Silver Royalty over the Sorby Hills Project in Australia DENVER, CO / September 28, 2026 / Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming com"
+    },
+    {
+     "filing_date": "2026-09-14",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Completes Acquisitions of White Dam, Kalman and Sylvania Australian Gold & Copper Royalties DENVER, CO / September 14, 2026 / Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ Vox ” or the “ Company ”), a returns-focused "
+    },
+    {
+     "filing_date": "2026-09-02",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Enters into Binding Agreement to Acquire the White Dam Gold Royalty in Australia DENVER, CO / September 2, 2026 / Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ Vox ” or the “ Company ”), a returns-focused mining royal"
+    },
+    {
+     "filing_date": "2026-08-20",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Enters into Binding Agreement to Acquire Australian Copper and Gold Royalty Portfolio DENVER, CO – August 20, 2026 – Vox Royalty Corp. (NASDAQ: VOXR) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused mining roya"
+    },
+    {
+     "filing_date": "2026-08-12",
+     "subject": "UNAUDITED CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS",
+     "document_subject": null
+    },
+    {
+     "filing_date": "2026-06-29",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Highlights Significant Gold Offtake-Stream Exposure to Los Filos Following Key Milestone Announcement DENVER, CO – June 29, 2026 – Vox Royalty Corp. (NASDAQ: VOXR) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focus"
+    },
+    {
+     "filing_date": "2026-06-26",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 VOX ROYALTY SELLS i-80 GOLD OFFTAKE STREAM All amounts in U.S. dollars unless otherwise indicated DENVER — June 26, 2026 — Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused mining royalty a"
+    },
+    {
+     "filing_date": "2026-06-23",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 VOX ROYALTY SELLS FEDERATION GOLD ROYALTY DENVER — June 23, 2026 — Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming company, is pleased to announce that, its s"
+    },
+    {
+     "filing_date": "2026-06-11",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Notes Material Mine Life Extension and Expansion Studies at Bonikro Mine, Supporting +120,000oz Annual Production DENVER, CO – June 11, 2026 – Vox Royalty Corp. (NASDAQ: VOXR) (TSX: VOXR) (“ Vox ” or the “ Company ”), a r"
+    },
+    {
+     "filing_date": "2026-05-27",
+     "subject": "ANNUAL GENERAL MEETING OF SHAREHOLDERS",
+     "document_subject": null
+    },
+    {
+     "filing_date": "2026-05-13",
+     "subject": "UNAUDITED CONDENSED INTERIM CONSOLIDATED FINANCIAL STATEMENTS",
+     "document_subject": null
+    },
+    {
+     "filing_date": "2026-05-06",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Announces Virtual Investor Day and Q1 2026 Earnings Release Date DENVER, CO – May 6, 2026 – Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming compa"
+    },
+    {
+     "filing_date": "2026-04-27",
+     "subject": "NOTICE OF ANNUAL GENERAL MEETING",
+     "document_subject": null
+    },
+    {
+     "filing_date": "2026-03-30",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 VOX ROYALTY REPORTS RECORD 2025 RESULTS DENVER – March 30, 2026 – Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR ) (“ Vox ” or the “ Company ”), a returns focused mining royalty and streaming company, is pleased to announce its operati"
+    },
+    {
+     "filing_date": "2026-03-17",
+     "subject": "NOTICE OF MEETING",
+     "document_subject": null
+    },
+    {
+     "filing_date": "2026-03-16",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 Vox Royalty Announces Inclusion in MVIS® Global Junior Gold Miners Index and VanEck Junior Gold Miners ETF (GDXJ) DENVER – March 16, 2026 – Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused"
+    },
+    {
+     "filing_date": "2026-03-10",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 VOX ROYALTY TO PARTICIPATE IN THE 38 TH ANNUAL ROTH CONFERENCE DENVER – March 10, 2026 – Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming company, is pleased t"
+    },
+    {
+     "filing_date": "2026-03-05",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 VOX ROYALTY PROVIDES 2026 GUIDANCE AND INCREASES QUARTERLY DIVIDEND DENVER – March 5, 2026 – Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming company, is pleas"
+    },
+    {
+     "filing_date": "2026-02-26",
+     "subject": null,
+     "document_subject": "EX-99.1 2 voxr_ex991.htm PRESS RELEASE voxr_ex991.htm EXHIBIT 99.1 VOX ROYALTY ACQUIRES PRODUCING GOLD ROYALTY IN NEW SOUTH WALES, AUSTRALIA DENVER — February 26, 2026 — Vox Royalty Corp. (NASDAQ: VOXR ) (TSX: VOXR) (“ Vox ” or the “ Company ”), a returns-focused mining royalty and streaming company"
+    },
+    {
+     "filing_date": "2026-02-10",
+     "subject": "INVESTOR LETTER",
+     "document_subject": null
+    }
+   ]
+  },
+  "BHP": {
+   "name": "BHP Group Ltd",
+   "in_window": 34,
+   "read": 34,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/34",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/34",
+   "C2b_index_or_document": "34/34",
+   "primary_descriptions_seen": [
+    "6-K",
+    "FORM 6-K"
+   ],
+   "block_bytes": 6801
+  },
+  "TM": {
+   "name": "TOYOTA MOTOR CORP/",
+   "in_window": 27,
+   "read": 27,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "26/27",
+   "C2_share": 0.963,
+   "C2a_primary_description": "0/27",
+   "C2b_index_or_document": "27/27",
+   "primary_descriptions_seen": [
+    "REPORT OF FOREIGN PRIVATE ISSUER"
+   ],
+   "block_bytes": 6877
+  },
+  "ASML": {
+   "name": "ASML HOLDING NV",
+   "in_window": 7,
+   "read": 7,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/7",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/7",
+   "C2b_index_or_document": "7/7",
+   "primary_descriptions_seen": [
+    "6-K"
+   ],
+   "block_bytes": 1401
+  },
+  "SHEL": {
+   "name": "Shell plc",
+   "in_window": 54,
+   "read": 51,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 3,
+   "C2_index_subject": "0/51",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/54",
+   "C2b_index_or_document": "51/51",
+   "primary_descriptions_seen": [
+    "6-K",
+    "FORM 6-K"
+   ],
+   "block_bytes": 10855
+  },
+  "TSM": {
+   "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+   "in_window": 55,
+   "read": 55,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/55",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/55",
+   "C2b_index_or_document": "55/55",
+   "primary_descriptions_seen": [
+    "6-K"
+   ],
+   "block_bytes": 11056
+  },
+  "SAP": {
+   "name": "SAP SE",
+   "in_window": 7,
+   "read": 7,
+   "not_read": 0,
+   "recent_covers_window": true,
+   "index_errors": 0,
+   "C2_index_subject": "0/7",
+   "C2_share": 0.0,
+   "C2a_primary_description": "0/7",
+   "C2b_index_or_document": "7/7",
+   "primary_descriptions_seen": [
+    "FORM 6-K"
+   ],
+   "block_bytes": 1408
+  }
+ },
+ "C1_depositing": "4/4",
+ "C1_pass": true,
+ "C1_counts": {
+  "RIO": 25,
+  "NVO": 74,
+  "TTAM": 14,
+  "VOXR": 27
+ },
+ "C2_index_subject": "33/303",
+ "C2_pass": false,
+ "C2_below_floor": [
+  "ASML",
+  "BHP",
+  "NVO",
+  "RIO",
+  "SAP",
+  "SHEL",
+  "TSM",
+  "TTAM",
+  "VOXR"
+ ],
+ "C2a_primary_description": "0/324",
+ "C2a_one_read_suffices": false,
+ "C2b_index_or_document": "303/303",
+ "C3_median_index_seconds": 0.298,
+ "C3_biggest_followed": {
+  "symbol": "NVO",
+  "in_window": 74
+ },
+ "C3_cost_seconds": 22.05,
+ "C3_synchronous": false,
+ "C4_heaviest_followed": {
+  "symbol": "NVO",
+  "bytes": 14801
+ },
+ "C4_pass": true,
+ "C4_heaviest_panel": {
+  "symbol": "NVO",
+  "bytes": 14801
+ }
+}

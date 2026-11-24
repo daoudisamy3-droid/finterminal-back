@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 11:25 UTC — pilote local (Opus) : R52-0, les frais et rendements des fonds halal US mesurés
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 10:56 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#543` fusionnée.
+- **Étape** : dernière livrée = R47-1b (back) → front, aucune ligne faisable (R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11) → back : **R52**, découpée en R52-0 / R52-1 / R52-2.
+- **Fait** : `#544` — protocole poussé avant (`3abda7c`), `scripts/measure_etf_halal_frais.py`, gel lu au pilote (code 0), juge de marché relu au MCP et figé, 9 tests.
+- **Mesuré** : C1 à C6 passent, 11 classes sur 11 ; frais de 0,45 % (SPUS) à 1,12 % (AMDWX) ; 2,5 Mo pour trois rapports → lecture à la requête ; 1 an publié contre cours de marché : +0,62 pt au pire (UMMA). C7 : aucun 497K balisé.
+- **Trouvé en lisant, aucun critère ne le visait** : l'indice ne porte pas la classe dans le XBRL → rattaché par l'ordre du document, contrôlé par les périodes (11/11, non discriminant chez Amana) ; noms d'indice opaques chez Wahed ; un `0` d'indice additionnel est une absence.
+- **Obstacles** : `browse-edgar` en 503 intermittent, `-index.htm` en 404 sur un dépôt dont `-index-headers.html` rend 200 → reprises et repli sur le trust, écrits dans la sonde.
+- **Suite** : back **R52-1** ; front R42-3 après le 26/11, R34-2 après le 29/11.
+
 ## 2026-11-24 10:35 UTC — pilote local (Opus) : R47-1b, les sections du 10-K servies
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (retiré à l'escalade Opus du réveil de 10:15), posé à 10:16 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#542` fusionnée.

@@ -1047,7 +1047,12 @@ class EDGARService:
     # bump, un ticker déjà chaud aurait servi cette affirmation fausse pendant
     # les 7 jours du TTL, et une affirmation fausse sur une société est
     # exactement ce que ce dépôt refuse de laisser vivre dans un cache.
-    _GOVERNANCE_CACHE_VERSION = "v2"
+    #
+    # v3 (R42-1a) : trois blocs de plus, lus dans la même instance —
+    # `insider_trading_policy`, `award_timing`, `peer_group_composition`. Sans
+    # bump, un ticker chaud les servirait absents (donc lus comme « non
+    # balisé ») pendant les 7 jours du TTL.
+    _GOVERNANCE_CACHE_VERSION = "v3"
 
     async def get_governance(self, symbol: str) -> dict[str, Any]:
         """Gouvernance : pay ratio, pay-vs-performance, rémunérations, votes.
@@ -2000,6 +2005,24 @@ def _fetch_governance_sync(
     )
     proposals, with_reco = governance.build_proposals(read("voting_proposals"))
 
+    # R42-1a : les faits `ecd:` de la MÊME instance, que `pay_vs_performance`
+    # vient de charger (`_facts_dataframe` est mis en cache par edgartools) :
+    # aucune lecture SEC de plus. Pas d'instance (proxy sans XBRL) = rien de
+    # balisé ; instance illisible = bloc à null, nommé.
+    try:
+        frame = statement._facts_dataframe
+        circular = governance.build_circular_fields(
+            governance.circular_facts([] if frame is None else frame.to_dict("records"))
+        )
+    except Exception as e:  # noqa: BLE001
+        parse_failed += 1
+        degraded.append("circular_facts")
+        circular = None
+        logger.warning(
+            "edgar governance %s : faits de la circulaire illisibles : %s: %s",
+            symbol, type(e).__name__, e,
+        )
+
     if pay_ratio.get("degraded_reason"):
         degraded.append("ceo_compensation")
 
@@ -2022,4 +2045,5 @@ def _fetch_governance_sync(
         proposals_with_recommendation=with_reco,
         parse_failed=parse_failed,
         degraded_fields=degraded,
+        circular=circular,
     )

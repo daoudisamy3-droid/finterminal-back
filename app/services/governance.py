@@ -38,6 +38,7 @@ de rémunération du dirigeant sur toute la profondeur du dépôt.
 
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
 from decimal import Decimal, InvalidOperation
@@ -74,8 +75,10 @@ DISCLAIMER = (
     "Données extraites du dernier proxy annuel (DEF 14A) déposé à la SEC, "
     "telles que publiées par l'émetteur. Le pay ratio et la rémunération "
     "portent sur un seul exercice — celui du proxy ; la série pay-vs-performance "
-    "porte sur les exercices que ce même dépôt couvre. Aucun retraitement, "
-    "aucun classement, aucun avis."
+    "porte sur les exercices que ce même dépôt couvre. La politique de trading "
+    "des initiés, le calendrier des attributions et la composition des pairs "
+    "sont les valeurs balisées par l'émetteur ; non balisé = null, jamais "
+    "« non ». Aucun retraitement, aucun classement, aucun avis."
 )
 
 
@@ -499,6 +502,207 @@ def build_proposals(proposals: Any) -> tuple[list[dict[str, Any]], int]:
     return rows, with_recommendation
 
 
+# ---------------------------------------------------------------------------
+# R42-1a : ce que la circulaire balise encore, lu dans la MÊME instance XBRL
+# ---------------------------------------------------------------------------
+# Mesuré en R42-0 (`docs/phase0/circulaire-gouvernance.md`, 11 émetteurs US) :
+# la politique de trading et au moins un drapeau du calendrier des attributions
+# sont balisés dans la circulaire chez les onze, donc le 10-K n'est pas lu.
+
+_POLICY = "ecd:InsiderTrdPoliciesProcAdoptedFlag"
+_TIMING_FLAGS = {
+    "mnpi_considered": "ecd:AwardTmgMnpiCnsdrdFlag",
+    "dates_predetermined": "ecd:AwardTmgPredtrmndFlag",
+    "mnpi_disclosure_timed_for_comp_value": "ecd:MnpiDiscTimedForCompValFlag",
+}
+_CLOSE_NAME = "ecd:AwardsCloseToMnpiDiscIndName"
+_CLOSE_AMOUNTS = {
+    "exercise_price": "ecd:AwardExrcPrice",
+    "grant_date_fair_value": "ecd:AwardGrantDateFairValue",
+    "underlying_securities": "ecd:AwardUndrlygSecuritiesAmt",
+    # TMDX balise 3.47, JNJ 0.0057 : pourcentage chez l'un, fraction chez
+    # l'autre, et rien dans le fait ne tranche. Servi tel que balisé, et nommé
+    # ainsi — jamais converti.
+    "market_price_change_as_tagged": "ecd:UndrlygSecurityMktPriceChngPct",
+}
+# R42-0 C5 : le concept balisé est le bloc de texte (11/11), pas `…FnNt` (0/11).
+_PEERS = "ecd:PeerGroupIssuersFnTextBlock"
+_CIRCULAR_CONCEPTS = frozenset(
+    {_POLICY, *_TIMING_FLAGS.values(), _CLOSE_NAME, *_CLOSE_AMOUNTS.values(), _PEERS}
+)
+_INDIVIDUAL_AXIS = "ecd_IndividualAxis"
+_AWARD_TYPE_AXIS = "us-gaap_AwardTypeAxis"
+
+# Le tableau 402(x) est rare par construction (2 émetteurs sur 11, 5 lignes
+# chacun) ; la borne ne mord pas, elle tient le payload sur un émetteur inconnu.
+MAX_CLOSE_TO_MNPI_ROWS = 20
+# Composition des pairs nettoyée : 1 269 caractères au plus sur le panel (RS),
+# DIS 1 155 sur un texte gelé à 2 000 caractères bruts. 2 000 laisse passer
+# les onze en entier.
+PEER_TEXT_MAX_CHARS = 2000
+# Le texte d'une ligne 402(x) est un nom (TMDX, 25 caractères) ou une date
+# (JNJ, 9) ; la borne tient la taille sur un émetteur qui y écrirait un
+# paragraphe.
+PUBLISHED_TEXT_MAX_CHARS = 120
+
+_TAG = re.compile(r"<[^>]+>")
+
+
+def _present(value: Any) -> Any:
+    """None pour l'absent du DataFrame d'edgartools (NaN, NaT, chaîne vide)."""
+    if value is None:
+        return None
+    if isinstance(value, float) and value != value:
+        return None
+    text = str(value)
+    return None if text in ("", "nan", "NaT", "None") else value
+
+
+def circular_facts(records: Any) -> list[dict[str, Any]] | None:
+    """Lignes du DataFrame des faits → faits de la circulaire, forme du gel R42-0.
+
+    Seuls les concepts servis sont gardés. `end` est la fin de période, sinon
+    l'instant : les lignes 402(x) sont des faits instantanés. Les dimensions
+    gardent le nom de colonne sans le préfixe `dim_`.
+    """
+    if records is None:
+        return None
+    facts: list[dict[str, Any]] = []
+    for record in records:
+        if not isinstance(record, dict) or record.get("concept") not in _CIRCULAR_CONCEPTS:
+            continue
+        value = _present(record.get("value"))
+        facts.append({
+            "concept": record["concept"],
+            "end": _present(record.get("period_end")) or _present(record.get("period_instant")),
+            "value": None if value is None else str(value),
+            "numeric": _present(record.get("numeric_value")),
+            "dims": {
+                key[4:]: str(v)
+                for key, v in record.items()
+                if key.startswith("dim_") and _present(v) is not None
+            },
+        })
+    for fact in facts:
+        if fact["end"] is not None:
+            fact["end"] = str(fact["end"])[:10]
+    return facts
+
+
+def _dedupe(facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Un fait rendu une fois par tableau où il paraît (R35-0) ne compte qu'une fois."""
+    seen: set[tuple[Any, ...]] = set()
+    out: list[dict[str, Any]] = []
+    for fact in facts:
+        key = (fact.get("concept"), fact.get("end"),
+               tuple(sorted((fact.get("dims") or {}).items())), fact.get("value"))
+        if key not in seen:
+            seen.add(key)
+            out.append(fact)
+    return out
+
+
+def _flag(facts: list[dict[str, Any]], concept: str) -> bool | None:
+    """Valeur publiée du drapeau à la période la plus récente, sinon None.
+
+    Jamais « faux » par défaut : un drapeau non balisé, illisible ou contredit
+    à la même période sort à None. edgartools, lui, rend `False` pour toute
+    valeur qui n'est pas « vrai ».
+    """
+    hits = [f for f in facts if f["concept"] == concept and not f.get("dims")]
+    if not hits:
+        return None
+    latest = max(f.get("end") or "" for f in hits)
+    values = {str(f.get("value") or "").strip().lower() for f in hits if (f.get("end") or "") == latest}
+    if values == {"true"}:
+        return True
+    if values == {"false"}:
+        return False
+    return None
+
+
+def _amount(facts: list[dict[str, Any]], concept: str, dims: dict[str, str]) -> float | None:
+    """Montant de la ligne : même membre (et même type d'attribution) ; contredit → None."""
+    values = {
+        coerce_money(f.get("numeric") if f.get("numeric") is not None else f.get("value"))
+        for f in facts
+        if f["concept"] == concept and (f.get("dims") or {}) == dims
+    }
+    values.discard(None)
+    return values.pop() if len(values) == 1 else None
+
+
+def _peer_text(facts: list[dict[str, Any]]) -> dict[str, Any] | None:
+    hits = [f for f in facts if f["concept"] == _PEERS and f.get("value")]
+    if not hits:
+        return None
+    latest = max(hits, key=lambda f: f.get("end") or "")
+    text = clean_text(html.unescape(_TAG.sub(" ", latest["value"])))
+    if text is None:
+        return None
+    return {
+        "text": text[:PEER_TEXT_MAX_CHARS],
+        "truncated": len(text) > PEER_TEXT_MAX_CHARS,
+        "chars": len(text),
+    }
+
+
+def build_circular_fields(facts: list[dict[str, Any]] | None) -> dict[str, Any] | None:
+    """Politique de trading, calendrier 402(x), composition des pairs.
+
+    `facts` à None = l'instance n'a pas pu être lue : None, et l'appelant nomme
+    le champ dégradé. Une liste vide = rien de balisé (proxy sans XBRL).
+
+    Le tableau 402(x) est servi TEL QUE BALISÉ (R42-0 §5.1-3) : le membre de
+    l'axe du dirigeant, le texte publié et la date du fait, chacun nommé tel
+    qu'il est. **Jamais de « date d'attribution »** : TMDX écrit le NOM du
+    dirigeant dans le champ qu'edgartools appelle `grant_date` et date le fait
+    au jour de l'attribution ; JNJ y écrit la date en texte et date le fait à la
+    fin d'exercice.
+
+    Tableau absent : « aucune attribution déclarée » (`none_declared`, liste
+    vide) seulement si un drapeau du calendrier est balisé ; sinon rien n'est
+    citable — `not_tagged`, liste à None (règle de C3, fixée avant la mesure).
+    """
+    if facts is None:
+        return None
+    facts = _dedupe([f for f in facts if isinstance(f, dict) and f.get("concept")])
+
+    timing: dict[str, Any] = {key: _flag(facts, c) for key, c in _TIMING_FLAGS.items()}
+    names = [f for f in facts if f["concept"] == _CLOSE_NAME]
+    rows: list[dict[str, Any]] = []
+    for name in names:
+        dims = name.get("dims") or {}
+        row: dict[str, Any] = {
+            "executive_member": dims.get(_INDIVIDUAL_AXIS),
+            "award_type_member": dims.get(_AWARD_TYPE_AXIS),
+            "published_text": (clean_text(name.get("value")) or "")[:PUBLISHED_TEXT_MAX_CHARS] or None,
+            "fact_date": name.get("end"),
+        }
+        for key, concept in _CLOSE_AMOUNTS.items():
+            row[key] = _amount(facts, concept, dims)
+        rows.append(row)
+    rows.sort(key=lambda r: (r["fact_date"] or "", r["executive_member"] or "",
+                             r["award_type_member"] or ""))
+
+    if rows:
+        status, served, total = "published", rows[:MAX_CLOSE_TO_MNPI_ROWS], len(rows)
+    elif any(timing[key] is not None for key in _TIMING_FLAGS):
+        status, served, total = "none_declared", [], 0
+    else:
+        status, served, total = "not_tagged", None, None
+    timing.update({
+        "awards_close_to_mnpi_status": status,
+        "awards_close_to_mnpi_total": total,
+        "awards_close_to_mnpi": served,
+    })
+    return {
+        "insider_trading_policy": {"adopted": _flag(facts, _POLICY)},
+        "award_timing": timing,
+        "peer_group_composition": _peer_text(facts),
+    }
+
+
 def build_payload(
     symbol: str,
     proxy: dict[str, Any] | None,
@@ -513,6 +717,7 @@ def build_payload(
     parse_failed: int = 0,
     degraded_fields: list[str] | None = None,
     unavailable_reason: str | None = None,
+    circular: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Assemble la réponse. Chaque bloc porte SA profondeur et SON null.
 
@@ -531,6 +736,8 @@ def build_payload(
     director_rows = director_rows or []
     proposals = proposals or []
     years = (pay_vs_performance or {}).get("years") or []
+    circular = circular or {}
+    award_timing = circular.get("award_timing")
 
     return {
         "symbol": symbol.upper(),
@@ -544,6 +751,9 @@ def build_payload(
         },
         "director_compensation": {"rows": director_rows},
         "voting_proposals": proposals,
+        "insider_trading_policy": circular.get("insider_trading_policy"),
+        "award_timing": award_timing,
+        "peer_group_composition": circular.get("peer_group_composition"),
         "coverage": {
             "pay_ratio": bool(pay_ratio and pay_ratio.get("ratio") is not None),
             "pay_vs_performance_years": len(years),
@@ -551,6 +761,7 @@ def build_payload(
             "director_compensation_rows": len(director_rows),
             "voting_proposals": len(proposals),
             "proposals_with_recommendation": proposals_with_recommendation,
+            "awards_close_to_mnpi_rows": (award_timing or {}).get("awards_close_to_mnpi_total"),
         },
         "counters": {
             "parse_failed": parse_failed,

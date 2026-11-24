@@ -85,6 +85,11 @@ WORST_KB_DOCUMENTED: dict[str, int] = {
     # champs les plus longs, +8 581 octets au format servi → 25 870 contre les
     # 17 289 du panel. Plafond de lot ramené de 10 à 7 titres.
     "ticker_ownership_filings": 26,  # « jusqu'à 26 Ko »
+    # R42-1a ajoute la politique de trading, le calendrier 402(x) et la
+    # composition des pairs : 2 023 octets au pire du panel R42-0 (TMDX), mais
+    # borne haute calculée à 18 120 (20 lignes aux champs les plus longs, pairs
+    # à 2 000 caractères de 3 octets) → 26 230 contre les 8 110 du panel.
+    "ticker_governance": 26,  # « jusqu'à 26 Ko »
 }
 
 # Le pire cas est celui d'un panel de DIX titres. Au-delà, le plafond serait
@@ -239,9 +244,9 @@ def register(server: FastMCP, ticker_tools: dict[str, ToolFn]) -> None:
         PLAFOND DE TITRES, dérivé du pire poids d'UN titre — mesuré le
         2026-10-25 en production sur 10 titres, ou écrit dans la description
         de l'outil s'il est plus lourd — et borné à 10 :
-        10 pour 22 outils (quote, ratios, profile, peers, news, holders…) ;
+        10 pour 21 outils (quote, ratios, profile, peers, news, holders…) ;
         9 `ticker_short_interest` ; 7 `ticker_risk_metrics`,
-        `ticker_ownership_filings` ; 5
+        `ticker_ownership_filings`, `ticker_governance` ; 5
         `ticker_valuation_bands`, `ticker_fundamentals`, `ticker_dcf`,
         `ticker_estimate_revisions`, `ticker_analyst_actions` ; 3
         `ticker_shareholder_returns`, `ticker_implied_volatility` ; 2

@@ -1290,6 +1290,12 @@ async def get_governance(
     `null` avec sa raison quand il contredit `peo_total_comp`, et `consistent`
     dit si le ratio publié recoupe ses propres composantes.
 
+    La même circulaire sert aussi (R42-1a) la politique de trading des
+    initiés, les drapeaux du calendrier des attributions (règle 402(x)), les
+    attributions proches d'une information privilégiée **telles que
+    balisées** (aucune date d'attribution déduite) et la composition des
+    pairs en texte. Non balisé = `null`, jamais « non ».
+
     Un émetteur sans proxy — une holding fraîchement créée, une IPO récente —
     répond **200** avec des blocs vides et `unavailable_reason`, pas une
     erreur : ne pas avoir déposé est un fait, pas une panne.

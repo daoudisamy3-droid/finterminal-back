@@ -1,0 +1,720 @@
+{
+ "edgartools": "5.49.0",
+ "sections": {
+  "windows": 28,
+  "start_ok": 18,
+  "KD_share": 0.6429,
+  "KD": false,
+  "start_failures": [
+   "NAVN|2026-09-09|exhibit991-earningspressre.htm",
+   "MATX|2026-11-04|matx-ex99d1.htm",
+   "MATX|2026-11-04|matx-ex99d2.htm",
+   "MATX|2026-08-03|matx-20260803xex99d1.htm",
+   "MATX|2026-08-03|matx-20260803xex99d2.htm",
+   "MATX|2026-05-04|matx-20260504xex99d1.htm",
+   "MATX|2026-05-04|matx-20260504xex99d2.htm",
+   "ACIW|2026-11-05|aciw-20261105_exx991.htm",
+   "ACIW|2026-08-06|aciw-20260806_exx991.htm",
+   "ACIW|2026-05-07|aciw-20260507_exx991.htm"
+  ],
+  "rules": {
+   "FD": {
+    "exact": 13,
+    "courte": 4,
+    "longue": 1,
+    "exact_share": 0.7222,
+    "passes": false,
+    "failures": [
+     {
+      "key": "NAVN|2026-06-10|exhibit991-earningspressre.htm",
+      "cut": 42,
+      "end": 38,
+      "verdict": "longue"
+     },
+     {
+      "key": "NAVN|2026-03-25|navnq4fy26earningspressrel.htm",
+      "cut": 57,
+      "end": 58,
+      "verdict": "courte"
+     },
+     {
+      "key": "NAVN|2025-12-15|earningspressreleaseq3fy26.htm",
+      "cut": 41,
+      "end": 42,
+      "verdict": "courte"
+     },
+     {
+      "key": "RGLD|2026-11-04|rgld-20261104xexx991.htm",
+      "cut": 40,
+      "end": 49,
+      "verdict": "courte"
+     },
+     {
+      "key": "RGLD|2026-08-05|rgld-20260805xexx991.htm",
+      "cut": 43,
+      "end": 51,
+      "verdict": "courte"
+     }
+    ]
+   },
+   "FC": {
+    "exact": 13,
+    "courte": 4,
+    "longue": 1,
+    "exact_share": 0.7222,
+    "passes": false,
+    "failures": [
+     {
+      "key": "NAVN|2026-06-10|exhibit991-earningspressre.htm",
+      "cut": 42,
+      "end": 38,
+      "verdict": "longue"
+     },
+     {
+      "key": "NAVN|2026-03-25|navnq4fy26earningspressrel.htm",
+      "cut": 57,
+      "end": 58,
+      "verdict": "courte"
+     },
+     {
+      "key": "NAVN|2025-12-15|earningspressreleaseq3fy26.htm",
+      "cut": 41,
+      "end": 42,
+      "verdict": "courte"
+     },
+     {
+      "key": "RGLD|2026-11-04|rgld-20261104xexx991.htm",
+      "cut": 40,
+      "end": 49,
+      "verdict": "courte"
+     },
+     {
+      "key": "RGLD|2026-08-05|rgld-20260805xexx991.htm",
+      "cut": 43,
+      "end": 51,
+      "verdict": "courte"
+     }
+    ]
+   }
+  },
+  "KF_retained": null,
+  "by_symbol": {
+   "CRWD": {
+    "windows": 4,
+    "start_ok": 4
+   },
+   "NAVN": {
+    "windows": 4,
+    "start_ok": 3
+   },
+   "RGLD": {
+    "windows": 2,
+    "start_ok": 2
+   },
+   "ADI": {
+    "windows": 4,
+    "start_ok": 4
+   },
+   "MATX": {
+    "windows": 6,
+    "start_ok": 0
+   },
+   "ORIC": {
+    "windows": 0,
+    "start_ok": 0
+   },
+   "ACIW": {
+    "windows": 4,
+    "start_ok": 1
+   },
+   "EPD": {
+    "windows": 0,
+    "start_ok": 0
+   },
+   "IRTC": {
+    "windows": 4,
+    "start_ok": 4
+   }
+  },
+  "rows": [
+   {
+    "key": "CRWD|2026-11-23|crwd-20261123xex991.htm",
+    "symbol": "CRWD",
+    "start_ok": true,
+    "end": 47,
+    "FD": {
+     "cut": 47,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 47,
+     "verdict": "exact"
+    },
+    "bytes": 2228
+   },
+   {
+    "key": "CRWD|2026-08-26|crwd-20260826xex991.htm",
+    "symbol": "CRWD",
+    "start_ok": true,
+    "end": 45,
+    "FD": {
+     "cut": 45,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 45,
+     "verdict": "exact"
+    },
+    "bytes": 2228
+   },
+   {
+    "key": "CRWD|2026-06-03|crwd-20260603xex991.htm",
+    "symbol": "CRWD",
+    "start_ok": true,
+    "end": 55,
+    "FD": {
+     "cut": 55,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 55,
+     "verdict": "exact"
+    },
+    "bytes": 2228
+   },
+   {
+    "key": "CRWD|2026-03-03|crwd-20260303xex991.htm",
+    "symbol": "CRWD",
+    "start_ok": true,
+    "end": 56,
+    "FD": {
+     "cut": 56,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 56,
+     "verdict": "exact"
+    },
+    "bytes": 2228
+   },
+   {
+    "key": "NAVN|2026-09-09|exhibit991-earningspressre.htm",
+    "symbol": "NAVN",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 5,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 5,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "NAVN|2026-06-10|exhibit991-earningspressre.htm",
+    "symbol": "NAVN",
+    "start_ok": true,
+    "end": 38,
+    "FD": {
+     "cut": 42,
+     "verdict": "longue"
+    },
+    "FC": {
+     "cut": 42,
+     "verdict": "longue"
+    },
+    "bytes": 834
+   },
+   {
+    "key": "NAVN|2026-03-25|navnq4fy26earningspressrel.htm",
+    "symbol": "NAVN",
+    "start_ok": true,
+    "end": 58,
+    "FD": {
+     "cut": 57,
+     "verdict": "courte"
+    },
+    "FC": {
+     "cut": 57,
+     "verdict": "courte"
+    },
+    "bytes": 927
+   },
+   {
+    "key": "NAVN|2025-12-15|earningspressreleaseq3fy26.htm",
+    "symbol": "NAVN",
+    "start_ok": true,
+    "end": 42,
+    "FD": {
+     "cut": 41,
+     "verdict": "courte"
+    },
+    "FC": {
+     "cut": 41,
+     "verdict": "courte"
+    },
+    "bytes": 940
+   },
+   {
+    "key": "RGLD|2026-11-04|rgld-20261104xexx991.htm",
+    "symbol": "RGLD",
+    "start_ok": true,
+    "end": 49,
+    "FD": {
+     "cut": 40,
+     "verdict": "courte"
+    },
+    "FC": {
+     "cut": 40,
+     "verdict": "courte"
+    },
+    "bytes": 1870
+   },
+   {
+    "key": "RGLD|2026-08-05|rgld-20260805xexx991.htm",
+    "symbol": "RGLD",
+    "start_ok": true,
+    "end": 51,
+    "FD": {
+     "cut": 43,
+     "verdict": "courte"
+    },
+    "FC": {
+     "cut": 43,
+     "verdict": "courte"
+    },
+    "bytes": 1690
+   },
+   {
+    "key": "ADI|2026-11-24|adiq426exhibit991.htm",
+    "symbol": "ADI",
+    "start_ok": true,
+    "end": 44,
+    "FD": {
+     "cut": 44,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 44,
+     "verdict": "exact"
+    },
+    "bytes": 542
+   },
+   {
+    "key": "ADI|2026-08-19|adi3q26exhibit991earnings.htm",
+    "symbol": "ADI",
+    "start_ok": true,
+    "end": 43,
+    "FD": {
+     "cut": 43,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 43,
+     "verdict": "exact"
+    },
+    "bytes": 543
+   },
+   {
+    "key": "ADI|2026-05-20|adi2q26exhibit991earnings.htm",
+    "symbol": "ADI",
+    "start_ok": true,
+    "end": 43,
+    "FD": {
+     "cut": 43,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 43,
+     "verdict": "exact"
+    },
+    "bytes": 542
+   },
+   {
+    "key": "ADI|2026-02-18|adi1q26exhibit991earnings.htm",
+    "symbol": "ADI",
+    "start_ok": true,
+    "end": 44,
+    "FD": {
+     "cut": 44,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 44,
+     "verdict": "exact"
+    },
+    "bytes": 543
+   },
+   {
+    "key": "MATX|2026-11-04|matx-ex99d1.htm",
+    "symbol": "MATX",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 17,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 17,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "MATX|2026-11-04|matx-ex99d2.htm",
+    "symbol": "MATX",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 63,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 77,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "MATX|2026-08-03|matx-20260803xex99d1.htm",
+    "symbol": "MATX",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 18,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 18,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "MATX|2026-08-03|matx-20260803xex99d2.htm",
+    "symbol": "MATX",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 58,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 79,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "MATX|2026-05-04|matx-20260504xex99d1.htm",
+    "symbol": "MATX",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 17,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 17,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "MATX|2026-05-04|matx-20260504xex99d2.htm",
+    "symbol": "MATX",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 68,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 89,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "ACIW|2026-11-05|aciw-20261105_exx991.htm",
+    "symbol": "ACIW",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 3,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 3,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "ACIW|2026-08-06|aciw-20260806_exx991.htm",
+    "symbol": "ACIW",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 3,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 3,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "ACIW|2026-05-07|aciw-20260507_exx991.htm",
+    "symbol": "ACIW",
+    "start_ok": false,
+    "end": null,
+    "FD": {
+     "cut": 3,
+     "verdict": null
+    },
+    "FC": {
+     "cut": 3,
+     "verdict": null
+    },
+    "bytes": null
+   },
+   {
+    "key": "ACIW|2026-02-26|aciw-20260226_ex991.htm",
+    "symbol": "ACIW",
+    "start_ok": true,
+    "end": 21,
+    "FD": {
+     "cut": 21,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 21,
+     "verdict": "exact"
+    },
+    "bytes": 360
+   },
+   {
+    "key": "IRTC|2026-11-05|irtcq32026ex991pressrelease.htm",
+    "symbol": "IRTC",
+    "start_ok": true,
+    "end": 26,
+    "FD": {
+     "cut": 26,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 26,
+     "verdict": "exact"
+    },
+    "bytes": 187
+   },
+   {
+    "key": "IRTC|2026-08-06|irtcq22026ex991pressrelease.htm",
+    "symbol": "IRTC",
+    "start_ok": true,
+    "end": 26,
+    "FD": {
+     "cut": 26,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 26,
+     "verdict": "exact"
+    },
+    "bytes": 187
+   },
+   {
+    "key": "IRTC|2026-04-30|irtcq12026ex991pressrelease.htm",
+    "symbol": "IRTC",
+    "start_ok": true,
+    "end": 23,
+    "FD": {
+     "cut": 23,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 23,
+     "verdict": "exact"
+    },
+    "bytes": 187
+   },
+   {
+    "key": "IRTC|2026-02-19|irtcq42025ex991pressrelease.htm",
+    "symbol": "IRTC",
+    "start_ok": true,
+    "end": 34,
+    "FD": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "FC": {
+     "cut": 34,
+     "verdict": "exact"
+    },
+    "bytes": 180
+   }
+  ]
+ },
+ "tables": {
+  "tables_read": 124,
+  "tables_total": 307,
+  "recon_tables": 90,
+  "releases": 36,
+  "releases_with_recon": 29,
+  "rules": {
+   "RF": {
+    "flagged": 88,
+    "true": 80,
+    "false": 8,
+    "precision": 0.9091,
+    "table_recall": 0.8889,
+    "release_coverage": 1.0,
+    "passes": false
+   },
+   "RT2": {
+    "flagged": 82,
+    "true": 69,
+    "false": 13,
+    "precision": 0.8415,
+    "table_recall": 0.7667,
+    "release_coverage": 0.8966,
+    "passes": false
+   }
+  },
+  "KR_retained": null,
+  "KN": {
+   "CRWD": "null_not_located",
+   "NAVN": "null_not_located",
+   "RGLD": "null_not_located",
+   "ADI": "null_not_located",
+   "MATX": "null_not_located",
+   "ORIC": "null_not_located",
+   "ACIW": "null_not_located",
+   "EPD": "null_not_located",
+   "IRTC": "null_not_located"
+  },
+  "by_symbol": {
+   "CRWD": {
+    "releases": 4,
+    "with_recon": 4,
+    "missed": [],
+    "false": [],
+    "missed_tables": []
+   },
+   "NAVN": {
+    "releases": 4,
+    "with_recon": 4,
+    "missed": [],
+    "false": [],
+    "missed_tables": []
+   },
+   "RGLD": {
+    "releases": 4,
+    "with_recon": 2,
+    "missed": [],
+    "false": [],
+    "missed_tables": []
+   },
+   "ADI": {
+    "releases": 4,
+    "with_recon": 4,
+    "missed": [],
+    "false": [
+     "2026-11-24|adiq426exhibit991.htm|0",
+     "2026-08-19|adi3q26exhibit991earnings.htm|0",
+     "2026-05-20|adi2q26exhibit991earnings.htm|0",
+     "2026-02-18|adi1q26exhibit991earnings.htm|0"
+    ],
+    "missed_tables": []
+   },
+   "MATX": {
+    "releases": 4,
+    "with_recon": 3,
+    "missed": [],
+    "false": [],
+    "missed_tables": []
+   },
+   "ORIC": {
+    "releases": 4,
+    "with_recon": 0,
+    "missed": [],
+    "false": [],
+    "missed_tables": []
+   },
+   "ACIW": {
+    "releases": 4,
+    "with_recon": 4,
+    "missed": [],
+    "false": [],
+    "missed_tables": []
+   },
+   "EPD": {
+    "releases": 4,
+    "with_recon": 4,
+    "missed": [],
+    "false": [
+     "2026-10-29|epd-20261029xex991q.htm|1",
+     "2026-07-30|epd-20260730xex991q.htm|1",
+     "2026-04-28|epd-20260428xex991q.htm|1",
+     "2026-02-03|epd-20260203xex991.htm|3"
+    ],
+    "missed_tables": [
+     "2026-10-29|epd-20261029xex991q.htm|9",
+     "2026-10-29|epd-20261029xex991q.htm|17",
+     "2026-07-30|epd-20260730xex991q.htm|9",
+     "2026-07-30|epd-20260730xex991q.htm|17",
+     "2026-04-28|epd-20260428xex991q.htm|9",
+     "2026-04-28|epd-20260428xex991q.htm|17",
+     "2026-02-03|epd-20260203xex991.htm|11",
+     "2026-02-03|epd-20260203xex991.htm|13",
+     "2026-02-03|epd-20260203xex991.htm|21"
+    ]
+   },
+   "IRTC": {
+    "releases": 4,
+    "with_recon": 4,
+    "missed": [],
+    "false": [],
+    "missed_tables": [
+     "2026-02-19|irtcq42025ex991pressrelease.htm|3"
+    ]
+   }
+  },
+  "recon_bytes": {
+   "n": 29,
+   "median": 2965,
+   "max": 9397
+  }
+ },
+ "KT": {
+  "releases": 29,
+  "under_limit": 29,
+  "median": 4465,
+  "heaviest": {
+   "symbol": "CRWD",
+   "filingDate": "2026-03-03",
+   "bytes": 11625
+  },
+  "whole": true
+ },
+ "verdict": {
+  "KD": false,
+  "KF": null,
+  "KR": null,
+  "KN": {
+   "CRWD": "null_not_located",
+   "NAVN": "null_not_located",
+   "RGLD": "null_not_located",
+   "ADI": "null_not_located",
+   "MATX": "null_not_located",
+   "ORIC": "null_not_located",
+   "ACIW": "null_not_located",
+   "EPD": "null_not_located",
+   "IRTC": "null_not_located"
+  }
+ }
+}

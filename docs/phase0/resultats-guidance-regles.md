@@ -160,4 +160,91 @@ Une règle pour tout le panel ; aucune règle n'est retouchée après la lecture
 
 ## 5. Résultats
 
-*(rempli après la lecture à l'œil, par la sonde)*
+Lecture SEC le **2026-11-24 vers 14:07 UTC** depuis le pilote local
+(`edgartools` 5.49.0) : **36 communiqués, 4 par titre, 0 erreur**, aucun 8-K
+2.02 écarté faute de pièce. Protocole poussé avant le script (`cd693ed`) ;
+figé **et lecture à l'œil poussés avant l'application des règles** (`502b925`).
+`python -m scripts.measure_resultats_guidance_regles` rejoue tout hors réseau ;
+`tests/test_measure_resultats_guidance_regles.py` épingle les nombres
+ci-dessous. La lecture s'écrit par forme de table, comme R18-0b : 124 tables du
+filet large, **113 formes**, 82 lues `recon`.
+
+### 5.1 Verdict
+
+| critère | résultat | seuil | verdict |
+|---|---|---|---|
+| **KD** — le début (D) | **18 fenêtres justes sur 28** | 90 % | **tombe** (64,3 %) |
+| **KF** — la fin, **FD** | 13 exactes, **4 courtes**, 1 longue (sur 18) | 90 % exactes, 0 courte | **tombe** (72,2 %) |
+| **KF** — la fin, FC (témoin) | 13 exactes, 4 courtes, 1 longue | 90 % exactes, 0 courte | tombe (72,2 %) |
+| **KR** — **RF** | **précision 90,9 %** (80 sur 88), couverture **100 %** (29 sur 29), 88,9 % des tables | 95 % et 90 % | **tombe** |
+| **KR** — RT2 (témoin) | précision 84,2 %, couverture 89,7 % | 95 % et 90 % | tombe |
+| **KT** — servi entier | 29 communiqués, le plus lourd 11 625 octets (CRWD, 2026-03-03) | 95 % sous 204 800 | passe |
+
+**Aucun des deux champs ne passe. Par la règle écrite d'avance au §4, R18-1 et
+R18-2 se closent « non servables sur mesure ».**
+
+### 5.2 Ce que les échecs disent
+
+**Le début, acquis à 97,5 % sur le panel de R18-0, tombe à 64 % sur un panel
+neuf.** Les dix fenêtres fausses ont une seule cause : la première ligne qui
+porte `outlook` ou `guidance` est le **titre du communiqué** ou une **puce du
+chapeau** — « Raises Fiscal Year 2027 Outlook » (NAVN), « MATSON, INC.
+ANNOUNCES … AND RAISES FULL YEAR OUTLOOK » (MATX, ×2), « Raises full year
+outlook » (MATX), « Results and Raises Full-Year Guidance » (ACIW, ×3) — ou le
+titre d'une page de **diaporama** suivi de graduations de graphiques (MATX
+`ex99d2`, ×3). C'est l'échec d'ARDX à R18-0b (1 fois sur 40), devenu la règle
+sur un autre panel. Chez MATX, la prévision n'a d'ailleurs pas de section à
+elle : elle est mêlée au commentaire des résultats sous « Third Quarter 2026
+Discussion and Outlook for 2026 ».
+
+**La fin (FD = FC, FD1 à FD3 n'ont jamais coupé avant FC) :**
+
+- **courte 4 fois** — ce que le §4 interdit, puisque ce serait servir une
+  prévision amputée : chez NAVN (×2) la phrase de renvoi est coupée en deux
+  lignes et la seconde commence par « forward-looking basis … », que FB prend
+  pour l'avertissement légal ; chez RGLD (×2) la prévision est un **tableau**
+  dont l'en-tête « Total Sales » a la forme d'un titre (FA), et la coupe tombe
+  dans le tableau, avant les chiffres ;
+- **longue 1 fois** : « Earnings Webcast: » (NAVN) finit par `:`, que FA
+  écarte, et ne commence par aucun repère de FB.
+
+**Les tables (RF, 8 faux positifs, 10 oublis) :**
+
+- **la forme marche mieux que les mots** : RF trouve une réconciliation dans
+  **chacun** des 29 communiqués qui en ont une, et monte de 84,2 % à 90,9 % de
+  précision contre RT2 ;
+- **les 8 faux positifs sont deux formes de sommaire**, une par titre : le
+  tableau de faits saillants d'ADI (×4 : « Operating income … Adjusted gross
+  margin … Capital expenditures … Free cash flow ») et les « données choisies »
+  d'EPD (×4 : « Net income … Interest expense … Non-GAAP Adjusted EBITDA »).
+  Une liste qui énumère publié puis ajusté a la forme d'un pont sans en être un ;
+- **les 10 oublis** : EPD réconcilie aussi **à l'envers** (« Total gross
+  operating margin (non-GAAP) » → « Total operating income (GAAP) », ×4) et
+  depuis un flux de trésorerie GAAP vers un flux ajusté sans ligne comptable
+  reconnue avant (×5) ; IRTC part d'« Operating expenses, as reported » (×1),
+  qui n'est pas une ligne comptable de la liste.
+
+### 5.3 Trouvé en lisant
+
+- **ORIC (biotechnologie) ne publie ni guidance ni réconciliation** dans ses
+  quatre communiqués, et **EPD aucune ligne D** : servir `null` sur ces deux
+  titres serait juste — mais la sonde ne mesure pas si une prévision existe
+  ailleurs que sous un titre (limite du protocole, comme à R18-0b).
+- **Les échecs de la fin sont concentrés sur deux titres** : FD est exacte
+  13 fois sur 13 chez CRWD, ADI, IRTC et ACIW (février), et 0 fois sur 5 chez
+  NAVN et RGLD — là où la prévision est un tableau (RGLD) ou une phrase coupée
+  en deux lignes (NAVN). C'est un constat, pas une règle : il ne se mesure plus
+  sur un panel neuf, et chaque panel neuf a apporté sa propre mise en page.
+
+### 5.4 Ce que la file reçoit
+
+- **R18-1 et R18-2 passent « non servables sur mesure »**, comme R26-1 et
+  R51 : deux jeux de règles écrits d'après les échecs n'ont pas tenu, et un
+  troisième écrit d'après ce panel-ci n'aurait plus de panel neuf pour se
+  juger. **Rien dans `app/`.**
+- **Rouvrir seulement si** une source sert la guidance ou la réconciliation
+  **déjà structurée** (un champ balisé, pas un texte à couper) — par exemple
+  si la SEC ou `edgartools` exposent un jour les pièces `EX-99` en XBRL ; la
+  sonde se rejoue alors sur ce panel et celui de R18-0.
+- Le **lien vers le communiqué** reste servi (`ticker_earnings_documents`) :
+  c'est là que la prévision se lit, à l'œil, sans qu'un outil la coupe.

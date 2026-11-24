@@ -5,6 +5,8 @@ les échecs nommés de R18-0b §5.2, qu'elles ont été écrites pour couper —
 refus franc (code 3) sans contact SEC ni lecture.
 """
 
+import json
+
 from scripts import measure_resultats_guidance_regles as m
 
 
@@ -54,6 +56,26 @@ def test_rf_is_a_form_not_a_word():
                           "Adjusted net income per share Q4"])
     # l'ajustement doit venir APRÈS la ligne comptable et AVANT la ligne ajustée
     assert not m.rule_rf(["Stock-based compensation", "Net income", "Adjusted EBITDA"])
+
+
+def test_verdict_on_the_new_panel():
+    """§5.1, sur le figé et la lecture à l'œil commités avant les règles (`502b925`)."""
+    frozen = json.loads(m.FROZEN.read_text(encoding="utf-8"))
+    reading = json.loads(m.READING.read_text(encoding="utf-8"))
+    r = m.measure(frozen, reading)
+    sec, tab = r["sections"], r["tables"]
+    assert len(frozen["documents"]) == 36
+    assert (sec["windows"], sec["start_ok"]) == (28, 18) and not sec["KD"]
+    for rule in ("FD", "FC"):
+        got = sec["rules"][rule]
+        assert (got["exact"], got["courte"], got["longue"], got["passes"]) == (13, 4, 1, False)
+    rf, rt2 = tab["rules"]["RF"], tab["rules"]["RT2"]
+    assert (rf["true"], rf["false"], rf["release_coverage"], rf["passes"]) == (80, 8, 1.0, False)
+    assert (rt2["true"], rt2["false"]) == (69, 13)
+    assert (tab["recon_tables"], tab["releases_with_recon"]) == (90, 29)
+    assert r["verdict"]["KF"] is None and r["verdict"]["KR"] is None
+    assert set(r["verdict"]["KN"].values()) == {"null_not_located"}
+    assert r["KT"]["whole"] and r["KT"]["heaviest"]["bytes"] == 11625
 
 
 def test_refuses_without_contact(monkeypatch, tmp_path):

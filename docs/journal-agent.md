@@ -1,5 +1,19 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 14:35 UTC — pilote local (Sonnet) : la file est complétée, R18 redevient PRÊT
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 14:30 UTC. Aucune PR ouverte, aucun ticket `arbitrage` ouvert.
+- **Constat** : les deux seules lignes `PRÊT` (R34-2, R35-2) sont des lignes front qui attendent un jeu écrit en production (29 et 30/11) : rien de faisable. L'onglet « Reste à faire » n'est pas vide, mais chacune de ses feuilles a déjà sa ligne R (relevé du 2026-11-20 tenu).
+- **Fait** : R18 était `BLOQUÉ` « après 13-1 » alors que 13-1 est `LIVRÉ` depuis le 2026-11-22 : elle passe `PRÊT`, avec la Phase 0 R18-0 comme prochaine étape. Cette PR porte aussi la note « R52-2 livré » restée sans PR.
+- **Suite** : R18-0 est une mesure délicate (parsing heuristique) : escalade Opus demandée au pilote.
+
+## 2026-11-24 13:10 UTC — pilote local (Sonnet) : R52-2 noté livré
+
+- **Entrée** : pas de `PAUSE` ; verrou libre, posé à 13:04 UTC (premier essai refusé : il fallait le commit parent de `verrou-agent`). Aucune PR back ouverte, aucun ticket `arbitrage` ouvert.
+- **Étape** : le front `front#157` (R52-2) était déjà fusionné à 13:00 UTC ; reste la PR back qui le note livré, ouverte après la fusion comme la règle l'exige.
+- **Fait** : ligne R52-2 passée `LIVRÉ`, état et journal tenus ; le lot R52 se clôt.
+- **Suite** : back, prochaine ligne PRÊT ; front R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11.
+
 ## 2026-11-24 12:25 UTC — pilote local (Opus) : R52-1, les frais et rendements des fonds halal US servis
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 11:26 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#544` fusionnée.

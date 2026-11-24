@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 05:30 UTC — pilote local (Opus) : R45-1b, les 6-K servis dans les documents de résultats
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 05:00 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
+- **Étape** : dernière livrée = R45-1a (back) → front, aucune `F…` `PRÊT` (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R45-1b**.
+- **Tranché** : le bloc va dans `/earnings-documents` sans `accession` (donc `ticker_earnings_documents`), là où RIO ne recevait que `profile: "foreign"` (relu au MCP vers 05:15 UTC) ; aucun outil de plus, aucun compteur touché.
+- **Mesuré avant de borner** (gel R45-0 rejoué par le vrai job) : sans borne NVO 38 Ko, RIO 32 Ko, au-dessus des 30 000 o de C4 → `foreign_limit`, 20 par défaut ; RIO 24,5 Ko au défaut.
+- **Fait** : `#536` — `app/services/foreign_reports.py`, sujet `null` + `subject_not_extracted` sur chaque 6-K, zéro lu (EOG) séparé de `not_in_dataset` ; 17 tests.
+- **Poste** : `test_governance_cache_key_carries_a_shape_version` rouge en local sur `main` comme sur la branche, vert en CI (`c1ce3ba`) — propre au poste, non touché.
+- **Suite** : front R42-3 après le 26/11, R34-2 après le 29/11, R45-2 après le premier passage de `cron-foreign-reports` ; back **R47** ; R35 selon `#519`.
+
 ## 2026-11-24 04:55 UTC — pilote local (Opus) : R45-1a, le jeu hebdomadaire des 6-K
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 04:37 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.

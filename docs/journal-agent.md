@@ -4,7 +4,7 @@
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 04:37 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
 - **Étape** : dernière livrée = R45-0c (back) → front, aucune `F…` `PRÊT` (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R45-1**, découpée en R45-1a (le jeu) / R45-1b (le bloc servi), comme R42-1b / R42-1c.
-- **Fait** : tables `foreign_report_checks` / `foreign_reports`, job `foreign_reports` mardi 05:00 UTC, seuil `/health` 10 j, 18 tests sur le gel R45-0 et deux vraies pages d'index figées.
+- **Fait** : `#535` — tables `foreign_report_checks` / `foreign_reports`, job `foreign_reports` mardi 05:00 UTC, seuil `/health` 10 j, 18 tests sur le gel R45-0 et deux vraies pages d'index figées.
 - **Mesuré avant d'écrire** : les 7 pages en 404 du gel rendaient 200 vers 04:40 → un 404 se relit ; images 2 006 lignes sur 2 206 chez RIO (194 Ko listées, 18 Ko comptées) → comptées, pas listées.
 - **Rejoué sur la vraie SEC** (base jetable) : RIO 25, NVO 74, TTAM 14, VOXR 27, EOG 0, AIXA.DE passé, 0 échec ; 27 s puis 0,8 s.
 - **À faire par Daoudi** : créer `cron-foreign-reports` (`docs/scheduled-refreshes.md` §c decies).

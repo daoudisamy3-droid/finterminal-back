@@ -4,7 +4,7 @@
       "statut": "AU REPOS",
       "chantier": "—",
       "mis_a_jour": "2026-11-24 04:55 UTC",
-      "reveil_precedent": "2026-11-24 04:55 UTC (pilote local, Opus) — R45-1a (PR à ouvrir) : le jeu hebdomadaire des 6-K des titres suivis, rejoué sur la vraie SEC (RIO 25, NVO 74, TTAM 14, VOXR 27, 0 échec)",
+      "reveil_precedent": "2026-11-24 04:55 UTC (pilote local, Opus) — R45-1a (#535) : le jeu hebdomadaire des 6-K des titres suivis, rejoué sur la vraie SEC (RIO 25, NVO 74, TTAM 14, VOXR 27, 0 échec)",
       "reveil_prochain": "Front (alternance) : aucune ligne F… PRÊT, R42-3 après le jeudi 2026-11-26, R34-2 après le 2026-11-29 ; back : R45-1b (les 6-K dans le calendrier servi), puis R47, R52 ; R35 selon #519",
       "cadence": "chaque heure de 00h à 05h Paris, nuits du lundi au jeudi"
     }
@@ -12,7 +12,7 @@
   "barre": [
     { "cle": "feuilles_livrees", "libelle": "Feuilles livrées", "valeur": 79 },
     { "cle": "feuilles_total", "libelle": "Feuilles au total", "valeur": 177 },
-    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 257 },
+    { "cle": "lots_livres", "libelle": "Lots livrés", "valeur": 258 },
     { "cle": "lots_total", "libelle": "Lots au total", "valeur": 298 },
     { "cle": "dettes_ouvertes", "libelle": "Dettes ouvertes", "valeur": 2 },
     { "cle": "pr_ouvertes", "libelle": "PR ouvertes", "valeur": 1 }
@@ -258,7 +258,7 @@
     { "ref": "R45-0", "type": "lot", "titre": "Communiqués 6-K — Phase 0 : le sujet est-il dans l'index ?", "etat": "LIVRÉ", "pr": "#531", "note": "C1 passe (RIO 25, NVO 74, TTAM 14, VOXR 27 6-K sur un an), C2 échoue : sujet lu dans l'index 33 sur 303 (TM, VOXR), primaryDocDescription jamais parlante (0/324). Deux défauts de comptage levés avant de conclure. Sujet dans la première ligne de la pièce 99.1 chez RIO, TTAM, VOXR ; NVO sans pièce 99. 22 s de lecture chez NVO : jeu hebdomadaire" },
     { "ref": "R45-0b", "type": "lot", "titre": "Communiqués 6-K — Phase 0 : la règle d'extraction du sujet", "etat": "LIVRÉ", "pr": "#533", "note": "D1 passe (4/4) sans rien prouver, D2 échoue : 13 justes, 5 partiels, 12 faux sur 30 à la main ; cinq défauts de forme (titres sur plusieurs lignes, titre et chapeau dans un bloc, pages de garde longues, enveloppe égale au titre, en-têtes de formulaire) ; document 0,189 s en médiane, NVO 36 s par passage" },
     { "ref": "R45-0c", "type": "lot", "titre": "Communiqués 6-K — Phase 0 : la règle amendée, jugée sur un autre échantillon", "etat": "LIVRÉ", "pr": "#534", "note": "D2c échoue, 17 justes sur 30 sur les rangs 4 à 6 (règle poussée avant, rejouée sans réseau) : titres coupés en fin de ligne, premier mot seul, titre en 2e ligne, TSM dans une autre pièce ; on n'amende plus, sujet null" },
-    { "ref": "R45-1a", "type": "lot", "titre": "Communiqués 6-K — le jeu reconstruit", "etat": "EN COURS", "pr": "—", "note": "Rejoué sur la vraie SEC dans une base jetable : RIO 25, NVO 74, TTAM 14, VOXR 27 6-K (identique à R45-0 C1), EOG 0, AIXA.DE passé, 0 échec ; premier passage 27 s, suivant 0,8 s. Tables foreign_report_checks et foreign_reports, job foreign_reports mardi 05:00 UTC, seuil /health 10 j ; images comptées et non listées (RIO 194 Ko listées, 18 Ko sans) ; un 404 se relit. À faire par Daoudi : créer cron-foreign-reports (docs/scheduled-refreshes.md §c decies, variables DATABASE_URL et EDGAR_IDENTITY)" },
+    { "ref": "R45-1a", "type": "lot", "titre": "Communiqués 6-K — le jeu reconstruit", "etat": "LIVRÉ", "pr": "#535", "note": "Rejoué sur la vraie SEC dans une base jetable : RIO 25, NVO 74, TTAM 14, VOXR 27 6-K (identique à R45-0 C1), EOG 0, AIXA.DE passé, 0 échec ; premier passage 27 s, suivant 0,8 s. Tables foreign_report_checks et foreign_reports, job foreign_reports mardi 05:00 UTC, seuil /health 10 j ; images comptées et non listées (RIO 194 Ko listées, 18 Ko sans) ; un 404 se relit. À faire par Daoudi : créer cron-foreign-reports (docs/scheduled-refreshes.md §c decies, variables DATABASE_URL et EDGAR_IDENTITY)" },
     { "ref": "R45-1b", "type": "lot", "titre": "Communiqués 6-K — dans le calendrier servi", "etat": "PRÊT", "pr": "—", "note": "après R45-1a : le bloc lu dans le jeu, sujet null (subject_not_extracted), zéro lu si ligne de contrôle sans 6-K, null sans ligne ; tests sur le vrai job rejoué sur le gel R45-0" },
     { "ref": "R45-2", "type": "lot", "titre": "Communiqués 6-K — l'affichage dans Résultats & Calendrier", "etat": "BLOQUÉ", "pr": "—", "note": "après R45-1b ; front, fixture produite par la vraie route" },
     { "ref": "R46-0", "type": "lot", "titre": "Actualités hors US en repli — Phase 0", "etat": "LIVRÉ", "pr": "#355", "note": "critère non tenu : 3 cotations alimentées sur 10 (seuil 6), AIXA.DE 0 article, 6525.T 3,5 par mois. La source de la feuille (yfinance .news) est morte, 11 levées sur 11 ; la recherche par symbole hors US rend 0 sur 10. Mais c'est le nom qui tombe : le shortName hors US est tronqué (« AIXTRON SE … N »), six recherches sur dix partent fausses" },

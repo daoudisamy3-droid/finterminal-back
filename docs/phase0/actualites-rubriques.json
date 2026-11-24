@@ -1,0 +1,1282 @@
+{
+ "protocol": "docs/phase0/actualites-rubriques.md",
+ "frozen": [
+  "docs/phase0/actualites-rubriques-fil.json",
+  "docs/phase0/actualites-rubriques-8k.json"
+ ],
+ "news_read_at": "2026-11-24T23:58:00Z",
+ "filings_read_at": "2026-11-24T23:54:01+00:00",
+ "lexicon": {
+  "1.01": [
+   "agreement",
+   "definitive",
+   "entry"
+  ],
+  "1.02": [
+   "agreement",
+   "definitive",
+   "termination"
+  ],
+  "1.03": [
+   "bankruptcy",
+   "receivership"
+  ],
+  "1.04": [
+   "mine",
+   "pattern",
+   "reporting",
+   "safety",
+   "shutdown",
+   "violation"
+  ],
+  "1.05": [
+   "cybersecurity",
+   "incident"
+  ],
+  "2.01": [
+   "acquisition",
+   "asset",
+   "completion",
+   "disposition"
+  ],
+  "2.02": [
+   "condition",
+   "operation",
+   "result"
+  ],
+  "2.03": [
+   "balance",
+   "creation",
+   "direct",
+   "obligation",
+   "off",
+   "sheet"
+  ],
+  "2.04": [
+   "accelerate",
+   "balance",
+   "direct",
+   "event",
+   "increase",
+   "obligation",
+   "off",
+   "sheet",
+   "triggering"
+  ],
+  "2.05": [
+   "activitie",
+   "associated",
+   "cost",
+   "disposal",
+   "exit"
+  ],
+  "2.06": [
+   "impairment"
+  ],
+  "3.01": [
+   "continued",
+   "delisting",
+   "failure",
+   "listing",
+   "notice",
+   "rule",
+   "satisfy",
+   "standard",
+   "transfer"
+  ],
+  "3.02": [
+   "equity",
+   "sale",
+   "securitie",
+   "unregistered"
+  ],
+  "3.03": [
+   "holder",
+   "modification",
+   "right",
+   "security"
+  ],
+  "4.01": [
+   "accountant",
+   "certifying"
+  ],
+  "4.02": [
+   "audit",
+   "completed",
+   "interim",
+   "issued",
+   "non",
+   "previously",
+   "related",
+   "reliance",
+   "report",
+   "review",
+   "statement"
+  ],
+  "5.01": [
+   "control"
+  ],
+  "5.02": [
+   "appointment",
+   "certain",
+   "compensatory",
+   "departure",
+   "director",
+   "election",
+   "officer"
+  ],
+  "5.03": [
+   "amendment",
+   "article",
+   "bylaw",
+   "fiscal",
+   "incorporation",
+   "year"
+  ],
+  "5.04": [
+   "benefit",
+   "employee",
+   "plan",
+   "suspension",
+   "temporary",
+   "trading"
+  ],
+  "5.05": [
+   "amendment",
+   "code",
+   "ethic",
+   "provision",
+   "waiver"
+  ],
+  "5.06": [
+   "company",
+   "shell",
+   "statu"
+  ],
+  "5.07": [
+   "holder",
+   "matter",
+   "security",
+   "submission",
+   "vote"
+  ],
+  "5.08": [
+   "director",
+   "nomination",
+   "shareholder"
+  ]
+ },
+ "shared_words_removed": [
+  "arrangement",
+  "change",
+  "financial",
+  "material",
+  "registrant"
+ ],
+ "per_symbol": {
+  "RIO": {
+   "excluded": "aucun_8k_sur_365_jours"
+  },
+  "AIXA": {
+   "excluded": "absent_de_company_tickers"
+  },
+  "AIXA.DE": {
+   "excluded": "suffixe_de_place"
+  },
+  "EOG": {
+   "half": "own",
+   "short_name": "eog resources",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 5,
+   "eight_k_365d": 13,
+   "eight_k_items_365d": {
+    "2.02": 8,
+    "5.02": 2,
+    "1.01": 2,
+    "5.07": 1,
+    "2.03": 1,
+    "1.02": 1
+   },
+   "pairs_v1": 0,
+   "pairs_v2": 0
+  },
+  "TMDX": {
+   "half": "own",
+   "short_name": "transmedics",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 26,
+   "eight_k_365d": 9,
+   "eight_k_items_365d": {
+    "2.02": 5,
+    "5.02": 2,
+    "5.07": 1,
+    "1.01": 1
+   },
+   "pairs_v1": 6,
+   "pairs_v2": 0
+  },
+  "TTAN": {
+   "half": "own",
+   "short_name": "servicetitan",
+   "source": "finnhub",
+   "articles": 15,
+   "attached": 4,
+   "eight_k_365d": 6,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "5.07": 1,
+    "2.03": 1,
+    "1.01": 1
+   },
+   "pairs_v1": 3,
+   "pairs_v2": 0
+  },
+  "6525.T": {
+   "excluded": "suffixe_de_place"
+  },
+  "NAVN": {
+   "half": "own",
+   "short_name": "navan",
+   "source": "finnhub",
+   "articles": 16,
+   "attached": 11,
+   "eight_k_365d": 9,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "5.02": 4,
+    "2.03": 1,
+    "1.01": 1,
+    "5.07": 1
+   },
+   "pairs_v1": 2,
+   "pairs_v2": 0
+  },
+  "RS": {
+   "half": "own",
+   "short_name": "reliance",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 12,
+   "eight_k_365d": 5,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "5.07": 1
+   },
+   "pairs_v1": 5,
+   "pairs_v2": 0
+  },
+  "MPWR": {
+   "half": "own",
+   "short_name": "monolithic power systems",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 5,
+   "eight_k_365d": 8,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "5.02": 2,
+    "5.07": 1,
+    "4.02": 1
+   },
+   "pairs_v1": 1,
+   "pairs_v2": 0
+  },
+  "KEX": {
+   "half": "own",
+   "short_name": "kirby",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 24,
+   "eight_k_365d": 7,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "5.02": 3,
+    "5.07": 1,
+    "2.03": 1,
+    "1.01": 1
+   },
+   "pairs_v1": 7,
+   "pairs_v2": 1
+  },
+  "ARDX": {
+   "half": "own",
+   "short_name": "ardelyx",
+   "source": "finnhub",
+   "articles": 23,
+   "attached": 22,
+   "eight_k_365d": 9,
+   "eight_k_items_365d": {
+    "2.02": 5,
+    "5.02": 2,
+    "2.03": 1,
+    "5.07": 1
+   },
+   "pairs_v1": 8,
+   "pairs_v2": 0
+  },
+  "BGL": {
+   "excluded": "aucun_8k_sur_365_jours"
+  },
+  "ELG.DE": {
+   "excluded": "suffixe_de_place"
+  },
+  "EPD": {
+   "half": "peers",
+   "short_name": "enterprise products partners l.p",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 2,
+   "eight_k_365d": 8,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "1.01": 3,
+    "2.03": 2,
+    "5.02": 1
+   },
+   "pairs_v1": 0,
+   "pairs_v2": 0
+  },
+  "IRTC": {
+   "half": "peers",
+   "short_name": "irhythm",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 27,
+   "eight_k_365d": 16,
+   "eight_k_items_365d": {
+    "5.02": 4,
+    "2.02": 4,
+    "1.01": 2,
+    "3.02": 1,
+    "1.05": 1,
+    "5.07": 1,
+    "4.01": 1
+   },
+   "pairs_v1": 7,
+   "pairs_v2": 0
+  },
+  "ACIW": {
+   "half": "peers",
+   "short_name": "aci worldwide",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 18,
+   "eight_k_365d": 7,
+   "eight_k_items_365d": {
+    "2.02": 4,
+    "5.02": 3,
+    "5.07": 1
+   },
+   "pairs_v1": 10,
+   "pairs_v2": 0
+  },
+  "285A.T": {
+   "excluded": "suffixe_de_place"
+  },
+  "RGLD": {
+   "half": "peers",
+   "short_name": "royal gold",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 12,
+   "eight_k_365d": 10,
+   "eight_k_items_365d": {
+    "2.02": 7,
+    "5.02": 1,
+    "5.07": 1
+   },
+   "pairs_v1": 10,
+   "pairs_v2": 1
+  },
+  "ADI": {
+   "half": "peers",
+   "short_name": "analog devices",
+   "source": "finnhub",
+   "articles": 30,
+   "attached": 14,
+   "eight_k_365d": 12,
+   "eight_k_items_365d": {
+    "2.02": 5,
+    "1.01": 2,
+    "5.02": 2,
+    "2.03": 1,
+    "5.07": 1
+   },
+   "pairs_v1": 1,
+   "pairs_v2": 0
+  },
+  "MATX": {
+   "half": "peers",
+   "short_name": "matson",
+   "source": "finnhub",
+   "articles": 28,
+   "attached": 20,
+   "eight_k_365d": 10,
+   "eight_k_items_365d": {
+    "2.02": 6,
+    "5.07": 1,
+    "5.02": 1
+   },
+   "pairs_v1": 5,
+   "pairs_v2": 0
+  },
+  "LXRX": {
+   "half": "peers",
+   "short_name": "lexicon pharmaceuticals",
+   "source": "finnhub",
+   "articles": 18,
+   "attached": 14,
+   "eight_k_365d": 8,
+   "eight_k_items_365d": {
+    "2.02": 5,
+    "3.02": 3,
+    "1.01": 3,
+    "5.03": 2,
+    "2.03": 1,
+    "5.07": 1,
+    "3.03": 1
+   },
+   "pairs_v1": 7,
+   "pairs_v2": 0
+  }
+ },
+ "attached_total": 216,
+ "variants": {
+  "V1": {
+   "pairs": 72,
+   "correct": 20,
+   "precision": 0.2778,
+   "chance": 0.2421,
+   "lift": 0.0357,
+   "by_item": {
+    "1.01": {
+     "pairs": 2,
+     "correct": 0
+    },
+    "1.02": {
+     "pairs": 2,
+     "correct": 0
+    },
+    "1.04": {
+     "pairs": 1,
+     "correct": 0
+    },
+    "2.01": {
+     "pairs": 2,
+     "correct": 0
+    },
+    "2.02": {
+     "pairs": 20,
+     "correct": 18
+    },
+    "2.03": {
+     "pairs": 1,
+     "correct": 0
+    },
+    "2.04": {
+     "pairs": 2,
+     "correct": 0
+    },
+    "2.05": {
+     "pairs": 2,
+     "correct": 0
+    },
+    "3.02": {
+     "pairs": 13,
+     "correct": 0
+    },
+    "4.02": {
+     "pairs": 14,
+     "correct": 0
+    },
+    "5.02": {
+     "pairs": 2,
+     "correct": 2
+    },
+    "5.03": {
+     "pairs": 7,
+     "correct": 0
+    },
+    "5.06": {
+     "pairs": 1,
+     "correct": 0
+    },
+    "5.08": {
+     "pairs": 3,
+     "correct": 0
+    }
+   },
+   "halves": {
+    "own": {
+     "pairs": 32,
+     "correct": 8,
+     "precision": 0.25,
+     "chance": 0.2355,
+     "lift": 0.0145,
+     "by_item": {
+      "1.01": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "1.02": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "2.01": {
+       "pairs": 2,
+       "correct": 0
+      },
+      "2.02": {
+       "pairs": 9,
+       "correct": 8
+      },
+      "2.05": {
+       "pairs": 2,
+       "correct": 0
+      },
+      "3.02": {
+       "pairs": 6,
+       "correct": 0
+      },
+      "4.02": {
+       "pairs": 5,
+       "correct": 0
+      },
+      "5.03": {
+       "pairs": 4,
+       "correct": 0
+      },
+      "5.06": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "5.08": {
+       "pairs": 1,
+       "correct": 0
+      }
+     }
+    },
+    "peers": {
+     "pairs": 40,
+     "correct": 12,
+     "precision": 0.3,
+     "chance": 0.2473,
+     "lift": 0.0527,
+     "by_item": {
+      "1.01": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "1.02": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "1.04": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "2.02": {
+       "pairs": 11,
+       "correct": 10
+      },
+      "2.03": {
+       "pairs": 1,
+       "correct": 0
+      },
+      "2.04": {
+       "pairs": 2,
+       "correct": 0
+      },
+      "3.02": {
+       "pairs": 7,
+       "correct": 0
+      },
+      "4.02": {
+       "pairs": 9,
+       "correct": 0
+      },
+      "5.02": {
+       "pairs": 2,
+       "correct": 2
+      },
+      "5.03": {
+       "pairs": 3,
+       "correct": 0
+      },
+      "5.08": {
+       "pairs": 2,
+       "correct": 0
+      }
+     }
+    }
+   },
+   "unclassified_attached": 161,
+   "unclassified_share": 0.7454,
+   "criteria": {
+    "C1_pairs": true,
+    "C2_precision": false,
+    "C3_lift": false
+   },
+   "servable": false,
+   "pairs_list": [
+    {
+     "symbol": "TMDX",
+     "date": "2026-11-11",
+     "item": "5.03",
+     "correct": false,
+     "title": "TransMedics: 2027 Setting Up To Be A Pivotal Year"
+    },
+    {
+     "symbol": "TMDX",
+     "date": "2026-11-10",
+     "item": "2.02",
+     "correct": true,
+     "title": "TransMedics Group, Inc. 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "TMDX",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": true,
+     "title": "TransMedics Reports Third Quarter 2026 Financial Results"
+    },
+    {
+     "symbol": "TMDX",
+     "date": "2026-11-05",
+     "item": "4.02",
+     "correct": false,
+     "title": "TransMedics Reports Third Quarter 2026 Financial Results"
+    },
+    {
+     "symbol": "TMDX",
+     "date": "2026-11-05",
+     "item": "3.02",
+     "correct": false,
+     "title": "TransMedics Group Raises FY2026 Sales Guidance from $737.000M-$757.000M to $750.000M-$760.000M vs $743.798M Est"
+    },
+    {
+     "symbol": "TMDX",
+     "date": "2026-11-05",
+     "item": "3.02",
+     "correct": false,
+     "title": "TransMedics Gr Q3 Adj. EPS $0.51 Beats $0.29 Estimate, Sales $203.005M Beat $177.584M Estimate"
+    },
+    {
+     "symbol": "TTAN",
+     "date": "2026-11-13",
+     "item": "2.05",
+     "correct": false,
+     "title": "ServiceTitan (TTAN): Decelerating Key Metrics and CRO Exit Prompt Position Liquidation"
+    },
+    {
+     "symbol": "TTAN",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": false,
+     "title": "ServiceTitan to Announce Fiscal Third Quarter 2027 Financial Results on December 3, 2026"
+    },
+    {
+     "symbol": "TTAN",
+     "date": "2026-11-05",
+     "item": "5.03",
+     "correct": false,
+     "title": "ServiceTitan to Announce Fiscal Third Quarter 2027 Financial Results on December 3, 2026"
+    },
+    {
+     "symbol": "NAVN",
+     "date": "2026-11-17",
+     "item": "3.02",
+     "correct": false,
+     "title": "Navan (NAVN) Lands Wise Deal Following An Undervalued Narrative And Pricey Sales Multiple"
+    },
+    {
+     "symbol": "NAVN",
+     "date": "2026-11-12",
+     "item": "2.05",
+     "correct": false,
+     "title": "Navan Survey Finds 9 in 10 Americans Judge Plane-Clappers and Passengers Who Rush to Exit"
+    },
+    {
+     "symbol": "RS",
+     "date": "2026-11-24",
+     "item": "5.08",
+     "correct": false,
+     "title": "Reliance Worldwide shares jump as major shareholder backs Brookfield buyout"
+    },
+    {
+     "symbol": "RS",
+     "date": "2026-11-23",
+     "item": "5.06",
+     "correct": false,
+     "title": "Reliance Global Group Chairman and Senior Executives Personally Acquire Approximately 11% of the Company’s Outstanding Shares"
+    },
+    {
+     "symbol": "RS",
+     "date": "2026-11-20",
+     "item": "4.02",
+     "correct": false,
+     "title": "Why Is Reliance (RS) Down 0.7% Since Last Earnings Report?"
+    },
+    {
+     "symbol": "RS",
+     "date": "2026-11-16",
+     "item": "2.01",
+     "correct": false,
+     "title": "Reliance Global Group Reports Third Quarter 2026 Net Income of $3.3 Million and Advances AI Infrastructure Growth Through Oblivus Acquisition"
+    },
+    {
+     "symbol": "RS",
+     "date": "2026-11-16",
+     "item": "4.02",
+     "correct": false,
+     "title": "Reliance Global Group Reports Third Quarter 2026 Net Income of $3.3 Million and Advances AI Infrastructure Growth Through Oblivus Acquisition"
+    },
+    {
+     "symbol": "MPWR",
+     "date": "2026-11-17",
+     "item": "5.03",
+     "correct": false,
+     "title": "If You Invested $1000 In Monolithic Power Systems Stock 15 Years Ago, You Would Have This Much Today"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-29",
+     "item": "1.01",
+     "correct": false,
+     "title": "Kirby Corporation Announces Third Quarter 2026 Results and $115 million Inland Marine Asset Acquisition Agreement"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-29",
+     "item": "1.02",
+     "correct": false,
+     "title": "Kirby Corporation Announces Third Quarter 2026 Results and $115 million Inland Marine Asset Acquisition Agreement"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-29",
+     "item": "2.01",
+     "correct": false,
+     "title": "Kirby Corporation Announces Third Quarter 2026 Results and $115 million Inland Marine Asset Acquisition Agreement"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-29",
+     "item": "2.02",
+     "correct": true,
+     "title": "Kirby Corporation Announces Third Quarter 2026 Results and $115 million Inland Marine Asset Acquisition Agreement"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-28",
+     "item": "2.02",
+     "correct": true,
+     "title": "Kirby Corporation Announces Third Quarter 2026 Results"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-28",
+     "item": "2.02",
+     "correct": true,
+     "title": "Kirby Corporation 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "KEX",
+     "date": "2026-10-28",
+     "item": "3.02",
+     "correct": false,
+     "title": "Kirby Q3 EPS $2.09 Beats $1.96 Estimate, Sales $977.207M Beat $941.169M Estimate"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-04",
+     "item": "3.02",
+     "correct": false,
+     "title": "Ardelyx (ARDX) Stock Looks Cheap Relative To Its Sales Base"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-04",
+     "item": "2.02",
+     "correct": true,
+     "title": "Ardelyx (ARDX) Results And IBSRELA Progress Put Its Valuation Story Back In Focus"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-03",
+     "item": "2.02",
+     "correct": true,
+     "title": "Ardelyx, Inc. 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-03",
+     "item": "4.02",
+     "correct": false,
+     "title": "Ardelyx (ARDX) Reports Break-Even Earnings for Q3"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-03",
+     "item": "2.02",
+     "correct": true,
+     "title": "Ardelyx Reports Third Quarter 2026 Financial Results and Provides Business Update"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-03",
+     "item": "4.02",
+     "correct": false,
+     "title": "Ardelyx Reports Third Quarter 2026 Financial Results and Provides Business Update"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-11-03",
+     "item": "3.02",
+     "correct": false,
+     "title": "Ardelyx Q3 Sales $125.500M Miss $128.420M Estimate"
+    },
+    {
+     "symbol": "ARDX",
+     "date": "2026-10-30",
+     "item": "5.03",
+     "correct": false,
+     "title": "Ardelyx: Revisiting The Thesis 2 Years On, I'm Surprised At Lack Of Progress"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-17",
+     "item": "1.01",
+     "correct": false,
+     "title": "iRhythm Announces $100 Million Accelerated Share Repurchase Agreement"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-17",
+     "item": "1.02",
+     "correct": false,
+     "title": "iRhythm Announces $100 Million Accelerated Share Repurchase Agreement"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-10",
+     "item": "2.02",
+     "correct": true,
+     "title": "iRhythm Holdings, Inc. 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-09",
+     "item": "3.02",
+     "correct": false,
+     "title": "Truist Securities Maintains Buy on iRhythm Holdings, Lowers Price Target to $140"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": true,
+     "title": "iRhythm’s (NASDAQ:IRTC) Q3 2026 earnings results: revenue in line with expectations but stock drops 12.4%"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": true,
+     "title": "iRhythm Holdings Announces Third Quarter 2026 Financial Results"
+    },
+    {
+     "symbol": "IRTC",
+     "date": "2026-11-05",
+     "item": "3.02",
+     "correct": false,
+     "title": "iRhythm Holdings Raises FY2026 Sales Guidance from $880.000M-$890.000M to $890.000M-$895.000M vs $890.076M Est"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-18",
+     "item": "4.02",
+     "correct": false,
+     "title": "ACI Worldwide Appoints Robert Leibrock as Interim Chief Executive Officer"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-18",
+     "item": "5.02",
+     "correct": true,
+     "title": "ACI Worldwide Appoints Robert Leibrock as Interim Chief Executive Officer"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-18",
+     "item": "3.02",
+     "correct": false,
+     "title": "ACI Worldwide Affirms FY2026 Sales Guidance of $1.895B-$1.925B vs $1.907B Est"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": true,
+     "title": "ACI Worldwide, Inc. 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "4.02",
+     "correct": false,
+     "title": "ACI Worldwide Reports Lower Q3 Revenue but Raises Full-Year Adjusted EBITDA Outlook"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "5.03",
+     "correct": false,
+     "title": "ACI Worldwide Reports Lower Q3 Revenue but Raises Full-Year Adjusted EBITDA Outlook"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": true,
+     "title": "ACI Worldwide Reports Third Quarter 2026 Results; Raising FY 2026 Adjusted EBITDA Guidance"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "4.02",
+     "correct": false,
+     "title": "ACI Worldwide Reports Third Quarter 2026 Results; Raising FY 2026 Adjusted EBITDA Guidance"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "3.02",
+     "correct": false,
+     "title": "ACI Worldwide Sees Q4 Sales $612.000M-$642.000M vs $628.404M Est"
+    },
+    {
+     "symbol": "ACIW",
+     "date": "2026-11-05",
+     "item": "3.02",
+     "correct": false,
+     "title": "ACI Worldwide Q3 Adj. EPS $0.54 Beats $0.37 Estimate, Sales $426.811M Beat $421.910M Estimate"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-24",
+     "item": "1.04",
+     "correct": false,
+     "title": "Royal Gold Sees 2027 Growth From Mine Ramp-Ups, Holds Off on Guidance"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-24",
+     "item": "2.03",
+     "correct": false,
+     "title": "Royal Gold Sees 2027 Growth From Mine Ramp-Ups, Holds Off on Guidance"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-24",
+     "item": "2.04",
+     "correct": false,
+     "title": "Royal Gold Sees 2027 Growth From Mine Ramp-Ups, Holds Off on Guidance"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-24",
+     "item": "4.02",
+     "correct": false,
+     "title": "Royal Gold, Inc. (RGLD) Presents at Virtual Non-Deal Roadshow Series Transcript"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-18",
+     "item": "5.02",
+     "correct": true,
+     "title": "Royal Gold Strengthens Board of Directors with Appointment of Experienced Mining Executive Harry Kenyon-Slaney and Recommendation for Declassification"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-18",
+     "item": "5.08",
+     "correct": false,
+     "title": "Royal Gold Strengthens Board of Directors with Appointment of Experienced Mining Executive Harry Kenyon-Slaney and Recommendation for Declassification"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-18",
+     "item": "5.08",
+     "correct": false,
+     "title": "Royal Gold Rewards Shareholders With 10.5% Hike in Annual Dividend"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-17",
+     "item": "2.04",
+     "correct": false,
+     "title": "Royal Gold Announces 26th Consecutive Annual Dividend Increase, Raising 2027 Dividend 10.5% to $2.10 Per Share"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-10",
+     "item": "4.02",
+     "correct": false,
+     "title": "Royal Gold to Participate in the Renmark Financial Communications Virtual Non-Deal Roadshow Series on Tuesday, November 24, 2026"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-10",
+     "item": "2.02",
+     "correct": true,
+     "title": "Royal Gold, Inc. 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "ADI",
+     "date": "2026-11-24",
+     "item": "4.02",
+     "correct": false,
+     "title": "Analog Devices Sinks 15% on Flat Q1 Outlook as CEO Credits “Non-AI-Centric Market Opportunities”"
+    },
+    {
+     "symbol": "MATX",
+     "date": "2026-11-09",
+     "item": "5.03",
+     "correct": false,
+     "title": "Is Matson (MATX) Outperforming Other Transportation Stocks This Year?"
+    },
+    {
+     "symbol": "MATX",
+     "date": "2026-11-07",
+     "item": "2.02",
+     "correct": true,
+     "title": "Matson, Inc. 2026 Q3 - Results - Earnings Call Presentation"
+    },
+    {
+     "symbol": "MATX",
+     "date": "2026-11-04",
+     "item": "2.02",
+     "correct": true,
+     "title": "MATSON, INC. ANNOUNCES THIRD QUARTER 2026 RESULTS AND RAISES FULL YEAR OUTLOOK"
+    },
+    {
+     "symbol": "MATX",
+     "date": "2026-11-04",
+     "item": "5.03",
+     "correct": false,
+     "title": "MATSON, INC. ANNOUNCES THIRD QUARTER 2026 RESULTS AND RAISES FULL YEAR OUTLOOK"
+    },
+    {
+     "symbol": "MATX",
+     "date": "2026-11-04",
+     "item": "3.02",
+     "correct": false,
+     "title": "Matson Q3 EPS $6.96 Beats $6.11 Estimate, Sales $1.114B Beat $1.067B Estimate"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-11-20",
+     "item": "2.02",
+     "correct": false,
+     "title": "Lexicon Pharmaceuticals Sets Sights on Heart Trial Results, Diabetes Drug Resubmission in 2027"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-11-05",
+     "item": "4.02",
+     "correct": false,
+     "title": "Lexicon Pharmaceuticals (LXRX) Reports Q3 Loss, Tops Revenue Estimates"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-11-05",
+     "item": "2.02",
+     "correct": true,
+     "title": "Lexicon Pharmaceuticals Reports Third Quarter 2026 Financial Results and Provides Clinical Updates"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-11-05",
+     "item": "4.02",
+     "correct": false,
+     "title": "Lexicon Pharmaceuticals Reports Third Quarter 2026 Financial Results and Provides Clinical Updates"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-11-05",
+     "item": "3.02",
+     "correct": false,
+     "title": "Lexicon Pharmaceuticals Q3 EPS $(0.03) Beats $(0.06) Estimate, Sales $11.250M Beat $4.142M Estimate"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-10-29",
+     "item": "2.02",
+     "correct": true,
+     "title": "Lexicon Pharmaceuticals to Report Third Quarter 2026 Financial Results on November 5, 2026"
+    },
+    {
+     "symbol": "LXRX",
+     "date": "2026-10-29",
+     "item": "4.02",
+     "correct": false,
+     "title": "Lexicon Pharmaceuticals to Report Third Quarter 2026 Financial Results on November 5, 2026"
+    }
+   ]
+  },
+  "V2": {
+   "pairs": 2,
+   "correct": 1,
+   "precision": 0.5,
+   "chance": 0.3333,
+   "lift": 0.1667,
+   "by_item": {
+    "2.01": {
+     "pairs": 1,
+     "correct": 0
+    },
+    "5.02": {
+     "pairs": 1,
+     "correct": 1
+    }
+   },
+   "halves": {
+    "own": {
+     "pairs": 1,
+     "correct": 0,
+     "precision": 0.0,
+     "chance": 0.0,
+     "lift": 0.0,
+     "by_item": {
+      "2.01": {
+       "pairs": 1,
+       "correct": 0
+      }
+     }
+    },
+    "peers": {
+     "pairs": 1,
+     "correct": 1,
+     "precision": 1.0,
+     "chance": 0.6667,
+     "lift": 0.3333,
+     "by_item": {
+      "5.02": {
+       "pairs": 1,
+       "correct": 1
+      }
+     }
+    }
+   },
+   "unclassified_attached": 214,
+   "unclassified_share": 0.9907,
+   "criteria": {
+    "C1_pairs": false,
+    "C2_precision": false,
+    "C3_lift": false
+   },
+   "servable": false,
+   "pairs_list": [
+    {
+     "symbol": "KEX",
+     "date": "2026-10-29",
+     "item": "2.01",
+     "correct": false,
+     "title": "Kirby Corporation Announces Third Quarter 2026 Results and $115 million Inland Marine Asset Acquisition Agreement"
+    },
+    {
+     "symbol": "RGLD",
+     "date": "2026-11-18",
+     "item": "5.02",
+     "correct": true,
+     "title": "Royal Gold Strengthens Board of Directors with Appointment of Experienced Mining Executive Harry Kenyon-Slaney and Recommendation for Declassification"
+    }
+   ]
+  }
+ },
+ "recall_v1": {
+  "filed_items": 11,
+  "found": 9,
+  "share": 0.8182,
+  "rows": [
+   {
+    "symbol": "TMDX",
+    "filing_date": "2026-11-05",
+    "item": "2.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "KEX",
+    "filing_date": "2026-10-28",
+    "item": "2.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "ARDX",
+    "filing_date": "2026-11-03",
+    "item": "2.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "IRTC",
+    "filing_date": "2026-11-13",
+    "item": "5.02",
+    "found_v1": false
+   },
+   {
+    "symbol": "IRTC",
+    "filing_date": "2026-11-05",
+    "item": "2.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "ACIW",
+    "filing_date": "2026-11-18",
+    "item": "5.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "ACIW",
+    "filing_date": "2026-11-05",
+    "item": "2.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "RGLD",
+    "filing_date": "2026-11-18",
+    "item": "5.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "ADI",
+    "filing_date": "2026-11-24",
+    "item": "2.02",
+    "found_v1": false
+   },
+   {
+    "symbol": "MATX",
+    "filing_date": "2026-11-04",
+    "item": "2.02",
+    "found_v1": true
+   },
+   {
+    "symbol": "LXRX",
+    "filing_date": "2026-11-05",
+    "item": "2.02",
+    "found_v1": true
+   }
+  ]
+ },
+ "criteria": {
+  "C1_min_pairs": 20,
+  "C2_min_precision": 0.7,
+  "C3_min_lift": 0.3,
+  "window_days": 7
+ },
+ "verdict": {
+  "servable_variant": null
+ }
+}

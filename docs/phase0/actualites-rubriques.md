@@ -131,3 +131,82 @@ si le verdict tient d'un côté seulement.
 - **Le fil est américain** (12-0 §5.2) ; la liste aussi.
 - La justesse d'un panel de quelques symboles sur 30 jours **n'est pas** celle
   de toute la cote : le verdict le dit avec ses effectifs.
+
+## 7. Résultats
+
+Lecture faite le 2026-11-24 entre 23:52 et 23:58 UTC, **après** le commit du
+protocole (`6fc4ea9`) — le protocole dit « au 2026-11-25 » en date de Paris ;
+c'est la même nuit : 8-K par `--fetch` (contact déclaré du pilote), fil par
+le MCP. `python -m scripts.measure_actualites_rubriques` rejoue tout depuis les
+deux gels ; `tests/test_measure_actualites_rubriques.py` épingle les nombres
+ci-dessous.
+
+### 7.1 Le panel
+
+Premiers pairs servis par `ticker_peers` : EOG → EPD, TMDX → IRTC, TTAN et
+NAVN → ACIW, RS → RGLD, MPWR → ADI, KEX → MATX, ARDX → LXRX, RIO → BGL,
+AIXA.DE → ELG.DE, 6525.T → 285A.T ; AIXA sort en 404 (hors univers).
+**15 déposants de 8-K** (8 du portefeuille et de la watchlist, 7 pairs) ;
+hors couverture : RIO et BGL (aucun 8-K en 365 jours : 6-K), AIXA (absent de
+`company_tickers.json`), AIXA.DE, 6525.T, ELG.DE, 285A.T (suffixe de place).
+400 articles servis, **216 rattachés**, 137 8-K sur 365 jours.
+
+### 7.2 Verdict : aucune variante n'est servable
+
+| variante | couples | justes | justesse | hasard | apport | C1 | C2 | C3 |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| V1 (un mot) | 72 | 20 | **0,278** | 0,242 | **0,036** | tenu | tombe | tombe |
+| V2 (deux mots) | 2 | 1 | 0,500 | 0,333 | 0,167 | tombe | tombe | tombe |
+
+Moitiés (V1) : portefeuille et watchlist 32 couples, justesse 0,250, apport
+0,015 ; pairs 40 couples, justesse 0,300, apport 0,053. **Le verdict tient des
+deux côtés.** 161 articles rattachés sur 216 (74,5 %) ne sont classés nulle
+part par V1, 214 (99,1 %) par V2. **La reconnaissance par titre n'est pas
+servable : 12-3 passe `BLOQUÉ`, et aucune troisième règle ne s'écrit sur ce
+panel.**
+
+### 7.3 Ce que le verdict cache
+
+Par rubrique (V1), le hasard calculé comme au §4 :
+
+| rubrique | couples | justes | justesse | hasard |
+|---|---:|---:|---:|---:|
+| 2.02 résultats | 20 | 18 | 0,90 | **0,83** |
+| 5.02 dirigeants | 2 | 2 | 1,00 | 0,42 |
+| les douze autres | 50 | **0** | 0 | 0 |
+
+- **Les résultats sont reconnus, mais le hasard en fait presque autant** : la
+  presse parle d'un émetteur surtout autour de ses résultats, donc 83 % des
+  articles rattachés tombent déjà dans la fenêtre d'un 8-K 2.02. La règle
+  n'ajoute que 7 points.
+- **Les mots génériques des titres du formulaire déclenchent à tort, 50 fois
+  sur 50** : `sale` (3.02, « Unregistered Sales of Equity Securities ») prend
+  chaque « Sales $203.005M Beat » (13 fois) ; `report` et `non` (4.02,
+  « Non-Reliance… Audit Report ») prennent « Reports Third Quarter Results »
+  et « Non-AI-Centric » (14 fois) ; `fiscal` et `year` (5.03) prennent
+  « Full Year Outlook » et « Pivotal Year » (7 fois) ; `shareholder` et
+  `director` (5.08) prennent un relèvement de dividende et une nomination. Le formulaire nomme
+  des événements juridiques avec des mots de la langue courante de la presse
+  financière.
+- **Le rappel est bon sur ce qui se déclare souvent** : sur 11 rubriques
+  déposées pendant les fenêtres lues, 9 sont encadrées par un titre classé
+  dans la même rubrique (7 sur 8 pour 2.02, 2 sur 3 pour 5.02). Aucune autre
+  rubrique des 24 n'a été déposée pendant les fenêtres lues : le panel ne dit
+  rien de 1.01 ou 2.01 vus en vrai.
+- **Le nom SEC change le rattachement de RS** : la SEC nomme l'émetteur
+  « RELIANCE, INC. » (et non plus « Reliance Steel & Aluminum Co. », le nom de
+  12-0), dont le nom court `reliance` rattache aussi Reliance Global Group,
+  Reliance Worldwide et Reliance Industries — 12 articles rattachés au lieu
+  de 2. Écrit, pas corrigé : la règle du §2 était fixée avant lecture.
+  EPD garde `l.p` en fin de nom court (absent de la liste de 12-0) : 2 articles
+  rattachés sur 30.
+
+### 7.4 Ce que le lot 12 reçoit
+
+Les rubriques qu'un émetteur coche lui-même dans ses 8-K sont déjà servies
+par `/filings` (et `filing_alerts`) : c'est la seule source qui nomme un
+événement du formulaire sans lecture. Le fil d'actualités reste servi tel quel,
+rattaché à l'émetteur (12-0), **sans classement par rubrique**.
+**Rouvrir 12-3 seulement si** un lexique de presse publié par un tiers
+(liste de mots par type d'événement, citée avec sa page) existe, et se mesure
+alors sur un panel neuf choisi par la même règle.

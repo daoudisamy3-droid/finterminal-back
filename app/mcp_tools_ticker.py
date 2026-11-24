@@ -1164,6 +1164,23 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         premier appel peut sortir en 503 au plafond de 18 s (mesuré 16,5 s sur
         `XOM`) ; la relance répond, et le payload est alors caché 7 jours.
 
+        CE QUE L'ÉMETTEUR BALISE ENCORE, lu dans la même circulaire :
+        `insider_trading_policy.adopted` (politique de trading des initiés),
+        `award_timing` (trois drapeaux du calendrier des attributions de la
+        règle 402(x)) — valeur publiée, `null` si non balisée, JAMAIS « non »
+        par défaut. Les attributions faites près d'une information
+        privilégiée sortent telles que balisées : membre du dirigeant, texte
+        publié (un NOM chez TMDX, une DATE en texte chez JNJ), date du fait,
+        quatre montants. Il n'y a PAS de date d'attribution : ne pas en
+        déduire une. `market_price_change_as_tagged` vaut 3.47 chez TMDX et
+        0.0057 chez JNJ : unité non tranchée, jamais convertie.
+        `awards_close_to_mnpi_status` : `published`, `none_declared` (aucune
+        attribution déclarée, un drapeau étant balisé) ou `not_tagged`
+        (rien à citer, liste `null`). `peer_group_composition` : le texte
+        des pairs, nettoyé, tronqué à 2 000 caractères et dit tronqué. Le
+        TSR des pairs est dans `pay_vs_performance`. Environ 2 Ko de plus au
+        pire titre mesuré, jusqu'à 26 Ko au total par borne calculée.
+
         US uniquement -> 404 ; classe à tiret de la table SEC (`BRK-B`)
         servie.
         """

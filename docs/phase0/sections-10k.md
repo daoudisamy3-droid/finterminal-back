@@ -88,4 +88,73 @@ volume seul, avec `basis: "volume_only"` (B.5).
 
 ## 5. Résultats
 
-*À remplir après la lecture.*
+Lu le 2026-11-24 à 09:18 UTC depuis le pilote
+(`.venv/Scripts/python -m scripts.measure_sections_10k --fetch`, code 0,
+15/15, edgartools 5.49.0). Gel : `sections-10k-brut.json` (1,87 Mo, les
+débuts de paragraphes 1A en sont l'essentiel) ; analyse : `sections-10k.json`.
+
+| | résultat | seuil | issue |
+|---|---|---|---|
+| **S1** | 27 / 27 | ≥ 24 | passe — mais voir §6 (NAVN) |
+| **S2** | 8 / 9 ; manque **NAVN** (un seul 10-K, introduite en bourse en 2025) | ≥ 7 | passe |
+| **S3** | 0 débordement | 0 | passe — sans voir NAVN (§6) |
+| **S4** | 145 / 145 longueurs identiques à la relecture | 100 % | passe |
+| **P1** | 14 / 14 couples (1A ≥ 20 paragraphes ; KEX le plus court, 49) | ≥ 90 % | passe |
+| **P2** | 14 / 14 (part reprise de 0,279 RTX à 0,846 CRWD) | ≥ 80 % | passe |
+| **P3** | **1 / 9** | ≥ 7 / 9 | **échoue** |
+| **C1** | 6,35 s par 10-K en médiane, 11,9 s au pire | > 5 s → jeu | **jeu hebdomadaire, jamais à la requête** |
+| **C2** | 869 o au pire (TMDX) | ≤ 5 000 | passe |
+| **C3** | 23 776 o au pire suivi (ARDX, 148 nouveaux) | relevé | sans objet (P3) |
+
+Volumes servables, N contre N−1, Item 1A : EOG −4,1 %, TMDX +2,9 %, TTAN
+−0,2 %, CRWD +1,4 %, RS −2,7 %, MPWR +1,3 %, KEX +1,4 %, ARDX **+10,5 %**.
+Témoins : AAPL +27,2 %, MSFT +17,8 % et RTX −9,9 % — **les trois chiffres du
+volet B se retrouvent au caractère près** (MSFT 81 066 contre 68 824, RTX
+98 583 contre 109 419) : la mesure de 2026-08-19 est rejouée.
+
+### P3 à la main : les « nouveaux » sont des retouches
+
+Tirage du §4 (moins, médian, plus de nouveaux en 1A) : **KEX** (24),
+**MPWR** (90), **ARDX** (148). Les trois premiers nouveaux de chacun, relus
+contre le paragraphe le plus proche de N−1 :
+
+| | début du nouveau | plus proche en N−1 | jugé |
+|---|---|---|---|
+| KEX #4 | « The Company transports a wide variety of petrochemicals… » | début identique sur 160 caractères | retouche |
+| KEX #5 | « equipped tank barges and towing vessels… » | — : **morceau de phrase**, coupé par un saut de page | faux nouveau |
+| KEX #7 | « KMT has approximately **3,054** employees… » | « …approximately **3,119** employees… » | chiffre mis à jour |
+| MPWR #0 | « Our business involves numerous risks… » | début identique | retouche |
+| MPWR #5 | « inherent risks associated with the operation in China… » | même risque, phrase réordonnée | retouche |
+| MPWR #8 | « changes in international trade policy, such as tariffs… » | début identique | retouche |
+| ARDX #2 | « We have incurred losses in each year since our inception, and if… » | même risque, fin réécrite | retouche |
+| ARDX #4 | « We have incurred losses … since our inception in October 2007… » | même risque | retouche |
+| ARDX #5 | « If we are unable to continue to increase revenue for IBSRELA and XPHOZAH… » | aucun proche (0,44) | **nouveau** |
+
+**1 / 9.** Et ce n'est pas le tirage : parmi TOUS les nouveaux, ceux dont
+le début a un quasi-jumeau en N−1 (rapport `difflib` ≥ 0,9 sur 160
+caractères) sont **18/24** chez KEX, **57/90** chez MPWR, **88/148** chez
+ARDX. Une égalité mot pour mot compte comme « nouveau » un effectif mis à
+jour, une virgule déplacée ou un paragraphe recoupé par la page.
+
+**Conséquence, par la règle du §4** : un P tombe → **volume seul**, avec
+`basis: "volume_only"`. Ni la part reprise, ni les débuts de nouveaux
+paragraphes ne se servent : « 148 paragraphes nouveaux » chez ARDX
+annoncerait 148 risques nouveaux là où il y en a peut-être une poignée.
+
+## 6. Trouvé en relisant, invisible aux critères : NAVN
+
+NAVN sert **Item 1 à 302 390 caractères et Item 1A à 6 812** (le plus gros
+Item 1 du panel, le plus petit 1A). Les cinq premiers paragraphes de son 1A
+sont le **résumé des facteurs de risque** (« This summary does not contain all
+of the information… », puis des puces) : edgartools a pris le résumé pour la
+section, et la vraie section est partie dans l'Item 1. S3 ne l'a pas vu
+(302 390 < 50 % des 654 714 caractères du dépôt), S1 l'a compté lu.
+
+Servir ce volume dirait « facteurs de risque : 6 812 caractères » pour une
+société dont la section en fait plus de deux cent mille. **Une règle de
+bornes doit être fixée et jugée avant R47-1** (R47-0b) : sur ce gel, puis sur
+un panel neuf, comme R35-0b.
+
+Autres relevés, sans défaut : EOG regroupe « Items 1 and 2 » (Item 1 =
+activité + propriétés, à dire) ; TTAN et CRWD clôturent fin janvier, la
+période se lit dans `period` et non dans l'année de dépôt.

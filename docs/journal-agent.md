@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 09:40 UTC — pilote local (Opus) : R47-0, les sections du 10-K mesurées
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 08:10 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
+- **Étape** : dernière livrée = R35-1b (back) → front, aucune `F…` faisable (R42-3 après le 26/11) → back : **R47** (option B de `#414`), découpée en R47-0 / R47-0b / R47-1a / R47-1b / R47-2.
+- **Fait** : `#PRNUM` — protocole poussé avant (`40f1ae2`), `scripts/measure_sections_10k.py`, gel 15/15 lu au pilote (code 0), 10 tests.
+- **Mesuré** : S1 27/27, S2 8/9 (NAVN un seul 10-K), S4 145/145 stables, P1 et P2 14/14 ; MSFT et RTX du volet B retrouvés au caractère. **P3 1/9** : les « nouveaux » paragraphes sont des retouches → volume seul. C1 6,35 s par 10-K → jeu hebdomadaire.
+- **Trouvé en relisant, aucun critère ne l'a vu** : NAVN sert le résumé des risques comme Item 1A (6 812 car.), la vraie section dans l'Item 1 (302 390).
+- **Suite** : back **R47-0b** (règle de bornes) ; front R42-3 après le 26/11.
+
 ## 2026-11-24 08:30 UTC — pilote local (Opus) : R35-1b, le chiffre d'affaires découpé servi
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 07:51 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.

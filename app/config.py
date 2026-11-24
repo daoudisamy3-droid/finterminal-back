@@ -1015,6 +1015,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # sur le jour de la VÉRIFICATION (`foreign_report_checks.checked_on`) : un
     # titre américain ne dépose aucun 6-K. Même invariant : 5 < 7 < 10.
     "foreign_reports": 10,
+    # Chiffre d'affaires par segment et par zone (R35-1a) : job HEBDOMADAIRE
+    # (`0 5 * * 1`). Le seuil porte sur le jour de la VÉRIFICATION
+    # (`revenue_segments.checked_on`), jamais sur le dépôt annuel, qui a
+    # jusqu'à douze mois quand tout va bien. Même invariant : 5 < 7 < 10.
+    "revenue_segments": 10,
 }
 
 if FMP_API_KEY is None:

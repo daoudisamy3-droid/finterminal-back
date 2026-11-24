@@ -320,3 +320,35 @@ Lu le **2026-11-24 à 07:16 UTC** depuis le pilote local, code 0, 15 titres sur
    produit, propre), jamais du libellé d'edgartools (K5 : PLD, XOM).
 4. Jamais de somme ni de part ; les lignes de rapprochement (K6) gardent leur
    axe.
+
+### 6.6 Relevé en écrivant R35-1a : la borne « quatre dimensions » ne tient pas
+
+Le §6.4 disait « tout autre titre des deux gels tient sous 25 000 par
+exercice ». **C'est faux pour NVO** : `worst_year_bytes` n'était calculé que
+sur le panel neuf, et le gel de R35-0 n'entrait dans K3 qu'en total. Rejoué
+sur les deux gels (forme de K3, pire exercice, selon le nombre de dimensions
+gardées) :
+
+| dimensions ≤ | NVO | JNJ | CAT | XOM | pire autre |
+|---|---|---|---|---|---|
+| 1 | 1 546 | 1 033 | 1 760 | 0 | 2 531 (SHEL) |
+| 2 | 12 227 | 8 116 | 11 041 | 2 792 | 6 886 (HD) |
+| 3 | **64 315** | 33 656 | 22 668 | 12 908 | 9 380 (VZ) |
+| tout | 64 315 | **74 028** | 22 668 | 12 908 | 23 972 (SAP) |
+
+NVO porte **168 faits à trois dimensions** par exercice (médicament × zone ×
+segment : Ozempic aux États-Unis, 88 467 M DKK en 2025). Lu par le vrai job le
+2026-11-24 (`python -m scripts.measure_segments_poids NVO JNJ XOM`, libellés compris, forme
+servie) : NVO 2025 **93 397 octets** tout compris, **16 679** à deux dimensions
+au plus ; JNJ 2025 83 376 / 37 474 à trois / 8 844 à deux ; XOM 18 768 / 3 828.
+
+Conséquence : **le jeu (R35-1a) garde tous les faits** et compte chaque
+exercice par nombre de dimensions ; **la règle de ce que la route liste par
+défaut se fixe en R35-1b**, avant d'écrire la route, sur ces nombres. Une
+borne à deux dimensions tient tous les titres des deux gels sous 17 000
+octets ; elle masquerait par défaut 6 faits sur 9 de TMDX et 32 sur 43 d'XOM,
+servis sur demande et comptés.
+
+Le vrai job, rejoué au poste le 2026-11-24 sans écrire (`--dry-run`) : NVO
+654 faits (41,2 s), EOG 28 (0,9 s), RIO 45 (22,4 s), VOXR dépôt lu et non
+découpé, AIXA.DE passé — les comptes des gels.

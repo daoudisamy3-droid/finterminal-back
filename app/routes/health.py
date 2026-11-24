@@ -167,6 +167,7 @@ from app.db.models import (
     MacroRegimeStress,
     PresentedStatements,
     ProxyContestCheck,
+    RevenueSegments,
     SchedulerRun,
     ThirteenFBreadth,
     Universe,
@@ -270,6 +271,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # américain n'écrit aucun 6-K et ne doit pas paraître périmé. Entré EN MÊME
     # TEMPS que les tables et leur job.
     "foreign_reports": ForeignReportCheck.checked_on,
+    # Chiffre d'affaires par segment et par zone (R35-1a) : le jour de la
+    # VÉRIFICATION, jamais le dépôt — un 10-K a jusqu'à douze mois quand tout
+    # va bien. Entré EN MÊME TEMPS que la table et son job.
+    "revenue_segments": RevenueSegments.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

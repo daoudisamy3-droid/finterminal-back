@@ -599,6 +599,33 @@ mardi 05:00 UTC passé sans exécution (le 2026-12-01), `/health` sert
 `expected_run_observed: false` sur `foreign_reports` et `cron-watchdog` sort
 en 1.
 
+### c undecies. Le service HEBDOMADAIRE du chiffre d'affaires par segment — `cron-revenue-segments`
+
+Ajouté par `feat/r35-1a-segments-jeu` (R35-1a ; décision :
+`docs/phase0/segments-revenus.md` §6). **À créer après la fusion**, même
+procédure que **c septies** :
+
+| Service Name | Custom Start Command | Cron Schedule |
+|---|---|---|
+| `cron-revenue-segments` | `python -m scripts.scheduled_refresh --job revenue_segments` | `0 5 * * 1` |
+
+**Variables du service** : `DATABASE_URL=${{Postgres.DATABASE_URL}}` et
+`EDGAR_IDENTITY=${{finterminal-back.EDGAR_IDENTITY}}` — sans contact déclaré la
+SEC refuse, et le job sort en 2. Aucun `ALTER TABLE` : la table
+`revenue_segments` est neuve.
+
+**Lundi 05:00 UTC** : aucun autre job de la grille ne déclenche à cette minute
+sur deux ans (vérifié par un test), et `cron-watchdog` (06:00) passe après.
+
+**Le premier passage relit tout** (le dernier dépôt annuel de chaque titre
+suivi : le 20-F de NVO s'est lu en 41 s au poste le 2026-11-24, RIO en 22 s) ;
+les suivants ne relisent qu'un titre dont le dernier dépôt a changé.
+
+**Tant que le service n'existe pas, le surveillant le dira** : au premier
+lundi 05:00 UTC passé sans exécution (le 2026-11-30), `/health` sert
+`expected_run_observed: false` sur `revenue_segments` et `cron-watchdog` sort
+en 1.
+
 ### d. Vérifier que ça marche — trois contrôles, dans cet ordre
 
 **1. Le service démarre et décide.** Sur chaque service cron, **Deployments** →

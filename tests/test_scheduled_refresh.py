@@ -830,6 +830,9 @@ _DECLARED_ON_MEASURED = {
     # Le jour du commit qui ajoute le `Job` (R45-1a). Premier passage attendu
     # le mardi 2026-12-01 à 05:00 UTC.
     "foreign_reports": date(2026, 11, 24),
+    # Le jour du commit qui ajoute le `Job` (R35-1a). Premier passage attendu
+    # le lundi 2026-11-30 à 05:00 UTC.
+    "revenue_segments": date(2026, 11, 24),
 }
 
 

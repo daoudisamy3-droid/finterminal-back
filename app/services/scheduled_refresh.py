@@ -856,6 +856,38 @@ JOBS: dict[str, Job] = {
             "la SEC refuse, et le job sort en 2.",
         ),
     ),
+    # --- Hebdomadaire, le chiffre d'affaires par segment et par zone ----------
+    "revenue_segments": Job(
+        name="revenue_segments",
+        dataset="revenue_segments",
+        steps=(("scripts.refresh_revenue_segments",),),
+        min_interval_days=5,
+        where="railway",
+        cron="0 5 * * 1",
+        declared_on=date(2026, 11, 24),
+        lock_key=_LOCK_BASE + 16,
+        purpose=(
+            "Le chiffre d'affaires de chaque titre suivi découpé par segment "
+            "et par zone, tel que publié dans son dernier dépôt annuel, seul "
+            "ou croisé (R35-1a). Hors route : un 20-F se lit en 16 à 40 s "
+            "(RIO, R34-0 C6)."
+        ),
+        notes=(
+            "**Hebdomadaire, et c'est la garde par dépôt qui le rend tenable** "
+            ": un titre dont le dernier dépôt annuel n'a pas changé n'est pas "
+            "relu, seul `checked_on` avance. Un dépôt neuf arrive une fois par "
+            "an et par titre.",
+            "Lundi 05:00 UTC : aucun autre job de la grille ne déclenche à "
+            "cette minute sur deux ans (vérifié par un test), et "
+            "`cron-watchdog` (06:00) passe après.",
+            "**Rien n'est sommé ni réparti** : NVO publie des zones imbriquées "
+            "(+44 % sommées, R35-0 C2) et 10 titres sur 15 des lignes de "
+            "rapprochement (R35-0b K6), gardées telles quelles avec leur axe.",
+            "Le service Railway exige `EDGAR_IDENTITY` (ou "
+            "`SEC_EDGAR_USER_AGENT`) dans ses variables : sans contact déclaré "
+            "la SEC refuse, et le job sort en 2.",
+        ),
+    ),
 }
 
 

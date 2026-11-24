@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 07:55 UTC — pilote local (Opus) : R35-1a, le jeu du chiffre d'affaires découpé
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 07:30 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
+- **Étape** : dernière livrée = R35-0b (back) → front, aucune `F…` `PRÊT` (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R35-1**, découpée en R35-1a (le jeu) / R35-1b (la route), comme R34-1 : le 20-F de NVO se lit en 41,2 s.
+- **Fait** : `#PR` — `app/services/revenue_segments.py`, table `revenue_segments`, job lundi 05:00 UTC, seuil `/health` 10 j ; 21 tests sur les deux gels. Aucun outil MCP, aucun compteur touché.
+- **Rejoué** : la règle donne 12/13 et 13/15 sur les gels ; le vrai job en `--dry-run` au poste rend les comptes des gels (NVO 654 faits, EOG 28, RIO 45, VOXR zéro lu, AIXA.DE passé).
+- **Trouvé en écrivant** : la borne « quatre dimensions » de R35-0b ne tient pas — NVO a 168 faits à trois dimensions par exercice, 93 397 octets en 2025 (K3 ne pesait le gel de R35-0 qu'en total). Le jeu garde tout ; R35-1b fixe d'abord ce qui se liste (§6.6).
+- **À faire par Daoudi** : créer `cron-revenue-segments` (`docs/scheduled-refreshes.md` §c undecies).
+- **Suite** : back **R35-1b** ; front R42-3 après le 26/11, R34-2 après le 29/11.
+
 ## 2026-11-24 07:40 UTC — pilote local (Opus) : R35-0b, les découpages croisés jugés sur un panel neuf
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 07:10 UTC. Aucune PR ouverte (back ni front) ; `#519` répondu « Oui » à 07:07 et fermé par le réveil précédent, sans PR : option B, R35 redevient la priorité.

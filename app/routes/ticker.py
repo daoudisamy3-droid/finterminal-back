@@ -60,6 +60,7 @@ from app.services import (
     eur_equivalent,
     filing_alerts,
     filings_search,
+    foreign_reports,
     intraday_volatility,
     listing_metadata,
     news_name_search,
@@ -2967,6 +2968,10 @@ async def get_earnings_documents(
     accession: str | None = Query(None, description="Accession d'un rapport servi"),
     document: str | None = Query(None, pattern="^(release|mdna)$"),
     part: int | None = Query(None, ge=1, description="Partie du document, 1 par défaut"),
+    foreign_limit: int | None = Query(
+        None, ge=1, le=foreign_reports.MAX_LIMIT,
+        description=f"6-K servis, {foreign_reports.DEFAULT_LIMIT} par défaut",
+    ),
     services: tuple[FMPService, EDGARService, YFinanceService] = Depends(get_services),
 ) -> dict[str, Any]:
     """Documents de résultats : chaque rapport, son communiqué, et leur texte.
@@ -2989,14 +2994,25 @@ async def get_earnings_documents(
     « Item 2 »), `no_press_release_exhibit`, `document_unreadable` avec
     `error_class`.
 
-    `accession` sans `document`, l'inverse, ou `part` sans eux → 422 ; une
-    accession hors des rapports servis, ou une partie au-delà de `parts` →
-    404. Non-US → 404 `out_of_coverage`.
+    **Les communiqués 6-K (R45-1b)**, sans paramètre seulement, à côté de
+    `data` dans `foreign_reports` : lus dans le jeu du mardi, jamais à la SEC
+    — date, forme, page d'index, document principal et pièces tels que
+    publiés, nombre d'images ; `subject: null` avec `subject_not_extracted`
+    (Phase 0 R45-0c). Les `foreign_limit` plus récents (20 par défaut),
+    `total` et `by_form` sur tous. Un titre relu sans 6-K sort `total: 0`
+    avec son jour de vérification (zéro lu) ; un titre absent du jeu sort
+    `null` et `foreign_reports_unavailable_reason`, jamais zéro.
+
+    `accession` sans `document`, l'inverse, ou `part` / `foreign_limit` avec
+    le mauvais mode → 422 ; une accession hors des rapports servis, ou une
+    partie au-delà de `parts` → 404. Non-US → 404 `out_of_coverage`.
     """
     if (accession is None) != (document is None):
         raise HTTPException(422, "`accession` et `document` vont ensemble")
     if part is not None and accession is None:
         raise HTTPException(422, "`part` se demande avec `accession` et `document`")
+    if foreign_limit is not None and accession is not None:
+        raise HTTPException(422, "`foreign_limit` se demande sans `accession` : il borne la liste")
     _, edgar, _ = services
     plan = await _require_sec_cik_coverage(
         symbol, "Documents de résultats SEC", "earnings_documents", edgar
@@ -3027,7 +3043,7 @@ async def get_earnings_documents(
         payload["cik_source"] = cik_source
         return payload
 
-    return await _route(
+    payload = await _route(
         symbol,
         "earnings_documents",
         fmp_func=None,
@@ -3035,6 +3051,21 @@ async def get_earnings_documents(
         yf_func=None,
         plan=plan,
     )
+    if accession is not None:
+        return payload
+    # R45-1b : les 6-K sont lus dans NOTRE jeu, à CÔTÉ de `data` (même
+    # arbitrage que `proxy_contests` de la gouvernance) et jamais dans le
+    # payload caché : un jeu relu le mardi ne doit pas attendre l'expiration
+    # d'un cache. Copie : le dict rendu peut venir du cache.
+    payload = dict(payload)
+    block, reason = await foreign_reports.read_block(
+        symbol.upper(), limit=foreign_limit or foreign_reports.DEFAULT_LIMIT
+    )
+    payload["foreign_reports"] = block
+    payload["foreign_reports_unavailable_reason"] = reason
+    if reason == "not_in_dataset":
+        payload["foreign_reports_detail"] = foreign_reports.NOT_IN_DATASET_DETAIL
+    return payload
 
 # ---------------------------------------------------------------------------
 # Coût du capital et DCF — chantier `feat/reverse-dcf-and-wacc`

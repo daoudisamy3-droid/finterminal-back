@@ -1763,6 +1763,7 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
         accession: str | None = None,
         document: str | None = None,
         part: int | None = None,
+        foreign_limit: int | None = None,
     ) -> dict[str, Any]:
         """Documents de résultats SEC : le communiqué et le MD&A, en TEXTE.
 
@@ -1797,8 +1798,22 @@ def register(server: FastMCP) -> dict[str, Callable[..., Awaitable[dict[str, Any
 
         Déposant étranger (RIO) : `profile: "foreign"`, aucun rapport, raison
         nommée. US uniquement -> 404 `out_of_coverage`.
+
+        COMMUNIQUÉS 6-K (`foreign_reports`, à côté de `data`, sans `accession`
+        seulement), lus dans le jeu relu chaque mardi, jamais à la SEC : par
+        6-K la date, la forme, `index_url`, le document principal et les
+        pièces tels que publiés (adresse = `documents_base_url` + `document`),
+        le nombre d'images. `subject: null` et `subject_not_extracted` sur
+        CHAQUE 6-K : le sujet n'est pas lu, ne pas le deviner. Les
+        `foreign_limit` plus récents (20 par défaut, 200 au plus ; NVO en
+        dépose 74 par an), `total` et `by_form` sur tous, `truncated`.
+        `total: 0` avec `checked_on` = zéro LU (EOG, émetteur américain) ;
+        `null` avec `foreign_reports_unavailable_reason` (`not_in_dataset`,
+        `store_unreachable`) = titre non lu, JAMAIS zéro. `stale` dit un jeu
+        plus vieux que 10 jours. ≈ 25 Ko au défaut chez RIO (14 pièces par 6-K).
         """
-        params = {"accession": accession, "document": document, "part": part}
+        params = {"accession": accession, "document": document, "part": part,
+                  "foreign_limit": foreign_limit}
         return await relay_get(
             f"/api/v1/ticker/{symbol}/earnings-documents",
             {k: v for k, v in params.items() if v is not None} or None,

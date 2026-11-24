@@ -89,7 +89,12 @@ WORST_KB_DOCUMENTED: dict[str, int] = {
     # composition des pairs : 2 023 octets au pire du panel R42-0 (TMDX), mais
     # borne haute calculée à 18 120 (20 lignes aux champs les plus longs, pairs
     # à 2 000 caractères de 3 octets) → 26 230 contre les 8 110 du panel.
-    "ticker_governance": 26,  # « jusqu'à 26 Ko »
+    # R43-1 ajoute `meeting_votes` : 3 023 octets au pire du panel R43-0 (DIS),
+    # borne calculée 24 526 (25 résultats et 3 fréquences aux libellés les plus
+    # longs, caractères de 3 octets, `test_the_block_upper_bound`). Et les
+    # ≈ 5 Ko de `proxy_contests` (R42-1c), annoncés dans la description mais
+    # jamais ajoutés ici : 26 + 5 + 24 = 55. Plafond de lot ramené de 7 à 3.
+    "ticker_governance": 55,  # « jusqu'à 55 Ko »
 }
 
 # Le pire cas est celui d'un panel de DIX titres. Au-delà, le plafond serait

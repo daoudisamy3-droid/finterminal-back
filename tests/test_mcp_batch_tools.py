@@ -85,7 +85,9 @@ def test_the_caps_are_the_heaviest_known_case():
     # `ticker_governance` à 26 Ko par borne calculée, donc 7 titres et non 10.
     assert sum(1 for cap in BATCHABLE.values() if cap == 10) == 21
     assert BATCHABLE["ticker_ownership_filings"] == 7
-    assert BATCHABLE["ticker_governance"] == 7
+    # 7 → 3 : les votes en assemblée (R43-1, borne calculée 24 Ko) et les
+    # courses aux procurations (R42-1c, ≈ 5 Ko) portent le pire cas à 55 Ko.
+    assert BATCHABLE["ticker_governance"] == 3
     assert BATCHABLE["ticker_fundamentals_long"] == 2
     assert BATCHABLE["ticker_implied_volatility"] == 3
     assert BATCHABLE["ticker_shareholder_returns"] == 3  # 6 au seul panel

@@ -71,6 +71,32 @@ figée. Puis :
   - `non_gaap_mentions` : le nombre d'occurrences de `non-gaap`.
 - `error` : la classe et le message, jamais avalés.
 
+### 2 bis. Amendement du 2026-11-24, 13:20 UTC — écrit après une première lecture
+
+La première lecture (13:15 à 13:17 UTC, 57 communiqués, 0 erreur) a montré un
+**défaut de lecture**, pas un résultat : `find_earnings_exhibits` ne rend
+**aucune** pièce pour **20 communiqués sur 57** (RS 8 sur 8, EOG 6 sur 8,
+MPWR 6 sur 8), alors que 13-1 y avait trouvé une pièce de communiqué pour
+chacun. Cause, lue dans `edgar/earnings.py:1398` : la fonction cherche
+`EX-99` dans la **description** ou `ex-?99` dans le **nom de fichier**, et
+jamais dans le **type** de la pièce. Elle manque donc `PRESS RELEASE`
+(`exh_991.htm`, RS), `PRESS RELEASE OF EOG RESOURCES, INC.`
+(`exh99-1110526.htm`) et `EXHIBIT 99.1` (`ex_929254.htm`, MPWR), toutes de
+type `EX-99.1`. Les deux juges du §3 ne lisaient alors rien pour ces 20
+communiqués, et les comptaient « sans guidance » : le verdict agrégé de cette
+lecture (seul vu) est jeté, son figé écrasé.
+
+Amendement, seul changement : les pièces lues sont celles de
+`find_earnings_exhibits` **plus** les pièces HTML dont le **type** commence
+par `EX-99` (la règle de 13-1), chacune marquée `edgartools_finder` vrai ou
+faux. `chosen` reste la règle d'`edgartools` telle quelle, et devient une
+mesure de plus :
+
+- **M0 — la pièce trouvée par `edgartools`.** Par titre, les communiqués où
+  `EarningsRelease.from_filing` rend `None` alors qu'une pièce `EX-99` existe.
+
+Les juges, les mesures M1 à M5 et les critères du §4 ne changent pas.
+
 ## 3. Les mesures, fixées avant lecture
 
 Deux juges qui ne se doivent rien :

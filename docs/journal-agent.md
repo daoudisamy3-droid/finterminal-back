@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 10:05 UTC — pilote local (Opus) : R47-1a, le jeu des sections du 10-K
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 09:21 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#541` fusionnée.
+- **Étape** : dernière livrée = R47-0b (back) → front, aucune `F…` faisable (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R47-1a**.
+- **Fait** : `#542` — `app/services/tenk_sections.py` (règle de R47-0b, causes `not_found`, `under_1000_chars`, `summary_only`), tables `tenk_section_checks` / `tenk_sections`, job samedi 05:00 UTC, seuil `/health` 10 j ; 19 tests sur les deux gels.
+- **Rejoué** : la règle sur 59 dépôts = NAVN seul ; le vrai job contre la SEC, **13/13 au caractère** (`scripts/measure_sections_10k_job.py`) ; `--dry-run` code 0, 2,5 à 3,9 s par 10-K.
+- **Trouvé en écrivant** : R47-0b cherchait `summary` dans les 160 premiers caractères des paragraphes (ce que gardaient les gels), pas dans tout le paragraphe : la règle servie garde cette borne.
+- **À faire par Daoudi** : créer `cron-tenk-sections` (§c duodecies) ; sans lui, le surveillant criera le samedi 28/11.
+- **Suite** : back **R47-1b** ; front R42-3 après le 26/11, R34-2 après le 29/11.
+
 ## 2026-11-24 09:20 UTC — pilote local (Opus) : R47-0b, la règle de bornes des sections du 10-K
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 08:35 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#540` fusionnée.

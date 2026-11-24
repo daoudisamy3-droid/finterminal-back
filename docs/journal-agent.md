@@ -1,5 +1,12 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 19:30 UTC — pilote local (Opus) : F4-a passe LIVRÉ
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (retiré à 19:09 UTC), posé à 19:13 UTC. Aucune PR back ouverte, aucun ticket `arbitrage` ouvert ; `front#158` (F4-a) fusionnée à 19:09 UTC, `front#159` (F4-b) ouverte, `verifier` vert.
+- **Constat** : le réveil précédent a codé F4-a et F4-b sans journal sur `main` ; la branche `feat/f4a-fiche-blocs` existait déjà et sa PR était fusionnée. Recoder F4-a aurait fait un doublon.
+- **Fait** : cette PR — F4-a `LIVRÉ` `front#158` dans la file et dans l'état (build 0, 91 `check:*` à 0, smoke 96/96 d'après la PR front).
+- **Suite** : back, F4-b `LIVRÉ` dès la fusion de `front#159` ; front F4-c (tableau triable) ; R40-2 après le 25/11.
+
 ## 2026-11-24 18:15 UTC — pilote local (Sonnet) : la file complétée, F4 découpée en six lignes PRÊT
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 18:00 UTC. Aucune PR ouverte (back), aucun ticket `arbitrage` ouvert.

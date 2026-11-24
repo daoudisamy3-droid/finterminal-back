@@ -147,4 +147,104 @@ seulement les sept. On ne règle pas une coupe par symbole.
 
 ## 5. Résultats
 
-*À écrire après la lecture.*
+Lecture SEC le **2026-11-24 vers 14:05 UTC** depuis le pilote local
+(`edgartools` 5.49.0, 57 communiqués, 0 erreur). Protocole poussé avant le
+script (`6b123ca`) ; figé **et lecture à l'œil poussés avant l'application des
+règles** (`8db717d`). `python -m scripts.measure_resultats_guidance_coupe`
+rejoue tout hors réseau ; `tests/test_measure_resultats_guidance_coupe.py`
+épingle les nombres ci-dessous.
+
+**Une précision d'affichage, pas de critère** : la copie des tables est
+regroupée par *forme* (même titre et mêmes libellés, chiffres masqués) — 422
+tables du filet large, **242 formes** lues une fois chacune ; la lecture
+s'applique à chaque table de la forme. La copie des fenêtres a été lue sur
+ses 34 premières lignes, toutes les fins tombant avant.
+
+### 5.1 Verdict
+
+| critère | résultat | seuil | verdict |
+|---|---|---|---|
+| **KD** — le début | 39 fenêtres justes sur 40 | 90 % | **passe** (97,5 %) |
+| **KF** — la fin, FB | 24 exactes, 0 courte, 15 longues | 90 % exactes, 0 courte | tombe (61,5 %) |
+| **KF** — la fin, FC | **31 exactes**, 0 courte, 8 longues | 90 % exactes, 0 courte | tombe (79,5 %) |
+| **KF** — la fin, FA | 23 exactes, 0 courte, 16 longues | 90 % exactes, 0 courte | tombe (59,0 %) |
+| **KR** — RT1 | précision 79,0 %, couverture 81,8 % | 95 % et 90 % | tombe |
+| **KR** — RT2 | précision 81,6 %, couverture 81,8 % (96,2 % des tables) | 95 % et 90 % | tombe |
+| **KR** — RT3 | précision 80,8 %, couverture 79,5 % | 95 % et 90 % | tombe |
+| **KT** — servi entier | 34 communiqués, le plus lourd 2 052 octets (MPWR, 2025-07-31) | 95 % sous 204 800 | passe (section seule) |
+
+- **La guidance de R18-1 reste `null` (« coupe non fiable »)** : aucune règle
+  de fin ne passe. La meilleure, **FC**, n'est **jamais courte** — elle ne
+  coupe jamais une prévision — mais elle déborde dans 8 fenêtres sur 39, toutes
+  chez MPWR, de 1 à 4 lignes.
+- **La réconciliation de R18-1 reste `null` (« non localisée ») pour les sept
+  titres** : aucune règle de libellés n'atteint 95 % de précision. RT2 trouve
+  96 % des tables de réconciliation, mais une table sur cinq qu'elle marque
+  n'en est pas une.
+
+### 5.2 Ce que les échecs disent (cités, pas corrigés ici)
+
+**La coupe (FC, 8 débordements, tous MPWR) :**
+
+- 4 fois, la ligne qui suit la prévision est un **numéro de page** (`6`) ou
+  **« For further information, contact: »**, puis un nom (« Tony Balow »)
+  que FA prend pour un titre : débordement de 1 à 2 lignes, sans contenu ;
+- 4 fois, la prévision est suivie **sans titre** d'une phrase sur un autre
+  sujet — **rachat d'actions** (2026-10-29, 2026-07-30) ou **hausse du
+  dividende** (2026-02-05, 2025-02-06) : débordement de 2 à 4 lignes, qui
+  servirait une annonce de capital comme une prévision.
+- FB seul déborde aussi chez ARDX de 12 à 15 lignes (« Pipeline Updates »,
+  « Corporate Updates » ne sont pas des repères) : c'est FA qui les coupe.
+- **Le début** : une seule fenêtre fausse, ARDX 2026-08-06, où la règle D
+  prend une puce du chapeau (« Revising FY 2026 and long-term guidance ») ;
+  la vraie section est 7 lignes plus bas, sous « Updated Financial Guidance
+  and Outlook ».
+
+**Les tables (RT2, 69 faux positifs, 12 oublis) :**
+
+| ce que la règle marque à tort | tables |
+|---|---:|
+| tableaux de faits saillants (publié et ajusté côte à côte, sans pont) — RS 8, TTAN 6, EOG 6, TMDX 3 | 23 |
+| passages du BPA d'un trimestre au suivant (EOG, GAAP → GAAP ou ajusté → ajusté) | 15 |
+| puces de mise en page (MPWR) | 9 |
+| sommaires de la pièce (EOG) | 8 |
+| calcul du BPA non-GAAP, sans ajustement (TTAN) | 6 |
+| **tables de prévision** (TTAN : « Total revenue / Non-GAAP income from operations ») | 6 |
+| réserves prouvées (EOG) | 2 |
+
+- Les **12 oublis** : KEX 11 (son flux de trésorerie disponible — « Net cash
+  provided by operating activities / Less: Capital expenditures / Free cash
+  flow » — ne porte aucun des trois mots) et RS 1.
+- **Un mot ne suffit pas** : ce qui distingue une réconciliation d'un tableau
+  de faits saillants est sa **forme** — une ligne comptable, des lignes
+  d'ajustement, une ligne ajustée qui en est la somme — et pas son
+  vocabulaire, que les deux partagent.
+
+### 5.3 Trouvé en lisant
+
+- **TTAN publie sa prévision en TABLE, et RT1 à RT3 la marquent comme
+  réconciliation** (6 faux positifs) : « Total revenue / Non-GAAP income from
+  operations » sous « Fiscal … Financial Outlook ». Une règle de table devra
+  écarter ce qui est sous le titre de guidance.
+- **MPWR réconcilie sa prévision** : deux tables « Three Months Ending » (marge
+  brute et charges prévues, GAAP → non-GAAP) à chacun de ses 8 trimestres,
+  dans le communiqué comme dans les commentaires du directeur financier.
+- **TTAN imprime le renvoi de sa prévision ailleurs** (2025-01-13,
+  2025-03-13 : après « About ServiceTitan » ou les mentions légales) : servir
+  la section seule perd la phrase « ServiceTitan n'est pas en mesure de
+  fournir une prévision GAAP ».
+
+### 5.4 Ce que R18-1 reçoit, et la suite
+
+- **R18-1 ne se code pas en l'état** : il n'aurait rien à servir que `null`.
+- **Le prochain pas est R18-0c** : une règle de fin et une règle de table
+  **écrites d'après les échecs nommés au §5.2**, fixées d'avance, et mesurées
+  sur un **panel neuf** (d'autres titres que les sept) — les rejouer sur ce
+  panel-ci, qui a servi à les écrire, ne prouverait rien. Pistes à fixer
+  alors, pas ici : pour la fin, FC plus les repères « for further
+  information », les lignes de chiffres seules (numéros de page), et une
+  phrase hors prévision (rachat, dividende) ; pour la table, une ligne
+  ajustée **précédée** d'une ligne comptable et de lignes d'ajustement, et
+  rien sous le titre de guidance.
+- **Le début (D) est acquis** à 97,5 %, et le poids n'est pas un sujet
+  (2 052 octets au plus).

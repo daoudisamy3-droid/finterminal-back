@@ -1,0 +1,992 @@
+{
+ "read_at": "2026-11-24T08:18:34+00:00",
+ "edgartools": "5.49.0",
+ "rows": {
+  "EOG": {
+   "tenk_count": 27,
+   "latest": {
+    "filing_date": "2026-02-24",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-27",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 57236,
+    "1A": 67666,
+    "1C": 4400,
+    "7": 70193,
+    "7A": 420
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 57236,
+     "chars_previous": 58607,
+     "chars_pct": -2.3,
+     "paragraphs": 93,
+     "paragraphs_previous": 94,
+     "kept": 32,
+     "new": 61,
+     "kept_share": 0.344
+    },
+    "1A": {
+     "chars": 67666,
+     "chars_previous": 70595,
+     "chars_pct": -4.1,
+     "paragraphs": 156,
+     "paragraphs_previous": 156,
+     "kept": 111,
+     "new": 45,
+     "kept_share": 0.712
+    },
+    "7": {
+     "chars": 70193,
+     "chars_previous": 64245,
+     "chars_pct": 9.3,
+     "paragraphs": 183,
+     "paragraphs_previous": 157,
+     "kept": 58,
+     "new": 125,
+     "kept_share": 0.317
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 859,
+   "new_heads_bytes": 7023,
+   "new_heads_first3": [
+    "Our business and operations are subject to many risks. The risks described below may not be the only risks we face, as our business and operations may also be s",
+    "•the actions of crude oil producing and exporting nations, including the Organization of Petroleum Exporting Countries;",
+    "•worldwide economic conditions, geopolitical factors and political conditions, including, but not limited to, tariffs; trade policies, trade agreements and trad"
+   ]
+  },
+  "TMDX": {
+   "tenk_count": 7,
+   "latest": {
+    "filing_date": "2026-02-24",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-27",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 103057,
+    "1A": 202126,
+    "1C": 2197,
+    "7": 61035,
+    "7A": 4276
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 103057,
+     "chars_previous": 100067,
+     "chars_pct": 3.0,
+     "paragraphs": 216,
+     "paragraphs_previous": 216,
+     "kept": 164,
+     "new": 52,
+     "kept_share": 0.759
+    },
+    "1A": {
+     "chars": 202126,
+     "chars_previous": 196370,
+     "chars_pct": 2.9,
+     "paragraphs": 356,
+     "paragraphs_previous": 331,
+     "kept": 266,
+     "new": 90,
+     "kept_share": 0.747
+    },
+    "7": {
+     "chars": 61035,
+     "chars_previous": 61398,
+     "chars_pct": -0.6,
+     "paragraphs": 125,
+     "paragraphs_previous": 129,
+     "kept": 66,
+     "new": 59,
+     "kept_share": 0.528
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 869,
+   "new_heads_bytes": 14289,
+   "new_heads_first3": [
+    "Our financial results may fluctuate from quarter to quarter due to a number of factors, including the availability of donor organs for transplantation and trans",
+    "As of December 31, 2025, our outstanding principal balance of long-term debt under our credit agreement with Canadian Imperial Bank of Commerce, or CIBC, was $6",
+    "Prior to 2024, we had incurred significant operating losses and we have only recently achieved profitability. Our ability to generate revenue sufficient to achi"
+   ]
+  },
+  "TTAN": {
+   "tenk_count": 2,
+   "latest": {
+    "filing_date": "2026-03-25",
+    "period": "2026-01-31"
+   },
+   "previous": {
+    "filing_date": "2025-04-02",
+    "period": "2025-01-31"
+   },
+   "chars": {
+    "1": 46578,
+    "1A": 202480,
+    "1C": 5153,
+    "7": 64429,
+    "7A": 2445
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 46578,
+     "chars_previous": 43872,
+     "chars_pct": 6.2,
+     "paragraphs": 88,
+     "paragraphs_previous": 82,
+     "kept": 41,
+     "new": 47,
+     "kept_share": 0.466
+    },
+    "1A": {
+     "chars": 202480,
+     "chars_previous": 202913,
+     "chars_pct": -0.2,
+     "paragraphs": 360,
+     "paragraphs_previous": 364,
+     "kept": 232,
+     "new": 128,
+     "kept_share": 0.644
+    },
+    "7": {
+     "chars": 64429,
+     "chars_previous": 73928,
+     "chars_pct": -12.8,
+     "paragraphs": 128,
+     "paragraphs_previous": 154,
+     "kept": 78,
+     "new": 50,
+     "kept_share": 0.609
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 867,
+   "new_heads_bytes": 20469,
+   "new_heads_first3": [
+    "Certain factors may have a material adverse effect on our business, financial condition, and results of operations. You should carefully consider the risks and ",
+    "The following summarizes factors that could have a material adverse effect on the Company’s business, reputation, results of operations, financial condition and",
+    "We have experienced rapid growth in recent periods; however, our recent revenue growth rate and financial performance should not be considered indicative of our"
+   ]
+  },
+  "CRWD": {
+   "tenk_count": 7,
+   "latest": {
+    "filing_date": "2026-03-05",
+    "period": "2026-01-31"
+   },
+   "previous": {
+    "filing_date": "2025-03-10",
+    "period": "2025-01-31"
+   },
+   "chars": {
+    "1": 77140,
+    "1A": 178067,
+    "1C": 5824,
+    "7": 62099,
+    "7A": 2922
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 77140,
+     "chars_previous": 76083,
+     "chars_pct": 1.4,
+     "paragraphs": 153,
+     "paragraphs_previous": 148,
+     "kept": 93,
+     "new": 60,
+     "kept_share": 0.608
+    },
+    "1A": {
+     "chars": 178067,
+     "chars_previous": 175577,
+     "chars_pct": 1.4,
+     "paragraphs": 363,
+     "paragraphs_previous": 366,
+     "kept": 307,
+     "new": 56,
+     "kept_share": 0.846
+    },
+    "7": {
+     "chars": 62099,
+     "chars_previous": 53583,
+     "chars_pct": 15.9,
+     "paragraphs": 227,
+     "paragraphs_previous": 149,
+     "kept": 51,
+     "new": 176,
+     "kept_share": 0.225
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 867,
+   "new_heads_bytes": 8909,
+   "new_heads_first3": [
+    "On July 19, 2024, we released a content configuration update for our Falcon sensor that resulted in system crashes for certain Windows systems (the “July 19 Inc",
+    "We have experienced rapid revenue growth in recent periods and we expect to continue to invest broadly across our organization to support our growth. Although w",
+    "We have incurred net losses each year prior to fiscal 2024, and we may not achieve or maintain profitability in the future. We experienced net losses of $162.5 "
+   ]
+  },
+  "NAVN": {
+   "tenk_count": 1,
+   "latest": {
+    "filing_date": "2026-04-02",
+    "period": "2026-01-31"
+   },
+   "previous": null,
+   "chars": {
+    "1": 302390,
+    "1A": 6812,
+    "1C": 8091,
+    "7": 73855,
+    "7A": 3384
+   },
+   "read_1_1A_7": 3,
+   "compare": {},
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 325,
+   "new_heads_bytes": 2,
+   "new_heads_first3": []
+  },
+  "RS": {
+   "tenk_count": 28,
+   "latest": {
+    "filing_date": "2026-02-26",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-27",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 37534,
+    "1A": 51430,
+    "1C": 7290,
+    "7": 34710,
+    "7A": 3823
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 37534,
+     "chars_previous": 40604,
+     "chars_pct": -7.6,
+     "paragraphs": 87,
+     "paragraphs_previous": 91,
+     "kept": 33,
+     "new": 54,
+     "kept_share": 0.379
+    },
+    "1A": {
+     "chars": 51430,
+     "chars_previous": 52830,
+     "chars_pct": -2.7,
+     "paragraphs": 103,
+     "paragraphs_previous": 106,
+     "kept": 65,
+     "new": 38,
+     "kept_share": 0.631
+    },
+    "7": {
+     "chars": 34710,
+     "chars_previous": 35710,
+     "chars_pct": -2.8,
+     "paragraphs": 77,
+     "paragraphs_previous": 84,
+     "kept": 12,
+     "new": 65,
+     "kept_share": 0.156
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 861,
+   "new_heads_bytes": 6099,
+   "new_heads_first3": [
+    "The costs that we pay for metals fluctuate due to a number of factors beyond our control, and such fluctuations could adversely affect our operating results, pa",
+    "We purchase large quantities of carbon steel, aluminum, stainless steel, alloy, and other metal products, which we sell to a variety of customers. Our profitabi",
+    "We maintain substantial inventories of metal to accommodate the short lead times and delivery requirements of our customers. Our customers typically purchase pr"
+   ]
+  },
+  "MPWR": {
+   "tenk_count": 22,
+   "latest": {
+    "filing_date": "2026-02-27",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-03-03",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 30983,
+    "1A": 111987,
+    "1C": 3359,
+    "7": 27565,
+    "7A": 2563
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 30983,
+     "chars_previous": 30365,
+     "chars_pct": 2.0,
+     "paragraphs": 56,
+     "paragraphs_previous": 53,
+     "kept": 16,
+     "new": 40,
+     "kept_share": 0.286
+    },
+    "1A": {
+     "chars": 111987,
+     "chars_previous": 110529,
+     "chars_pct": 1.3,
+     "paragraphs": 245,
+     "paragraphs_previous": 242,
+     "kept": 155,
+     "new": 90,
+     "kept_share": 0.633
+    },
+    "7": {
+     "chars": 27565,
+     "chars_previous": 30474,
+     "chars_pct": -9.5,
+     "paragraphs": 54,
+     "paragraphs_previous": 58,
+     "kept": 13,
+     "new": 41,
+     "kept_share": 0.241
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 868,
+   "new_heads_bytes": 13478,
+   "new_heads_first3": [
+    "Our business involves numerous risks and uncertainties, including but not limited to the material risks described below. This section should be read in conjunct",
+    "inherent risks associated with the operation in China, which could increase product costs or cause a delay in product shipments;",
+    "changes in international trade policy, such as tariffs on imports of foreign goods and regulations restricting the export of goods and services, between the U.S"
+   ]
+  },
+  "KEX": {
+   "tenk_count": 27,
+   "latest": {
+    "filing_date": "2026-02-17",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-18",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 95588,
+    "1A": 50790,
+    "1C": 5340,
+    "7": 69994,
+    "7A": 575
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 95588,
+     "chars_previous": 94108,
+     "chars_pct": 1.6,
+     "paragraphs": 161,
+     "paragraphs_previous": 162,
+     "kept": 94,
+     "new": 67,
+     "kept_share": 0.584
+    },
+    "1A": {
+     "chars": 50790,
+     "chars_previous": 50106,
+     "chars_pct": 1.4,
+     "paragraphs": 49,
+     "paragraphs_previous": 50,
+     "kept": 25,
+     "new": 24,
+     "kept_share": 0.51
+    },
+    "7": {
+     "chars": 69994,
+     "chars_previous": 67495,
+     "chars_pct": 3.7,
+     "paragraphs": 156,
+     "paragraphs_previous": 151,
+     "kept": 59,
+     "new": 97,
+     "kept_share": 0.378
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 852,
+   "new_heads_bytes": 3933,
+   "new_heads_first3": [
+    "The Company transports a wide variety of petrochemicals, black oil, refined petroleum products and agricultural chemicals throughout the Mississippi River Syste",
+    "equipped tank barges and towing vessels, through safety, training and environmental programs, and through the Company’s insurance program, but a discharge of po",
+    "KMT has approximately 3,054 employees, of which approximately 2,337 are vessel crew members. None of the segment’s inland operations are subject to collective b"
+   ]
+  },
+  "ARDX": {
+   "tenk_count": 12,
+   "latest": {
+    "filing_date": "2026-02-19",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-20",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 76313,
+    "1A": 197817,
+    "1C": 5559,
+    "7": 40647,
+    "7A": 3270
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 76313,
+     "chars_previous": 72731,
+     "chars_pct": 4.9,
+     "paragraphs": 121,
+     "paragraphs_previous": 109,
+     "kept": 25,
+     "new": 96,
+     "kept_share": 0.207
+    },
+    "1A": {
+     "chars": 197817,
+     "chars_previous": 179051,
+     "chars_pct": 10.5,
+     "paragraphs": 389,
+     "paragraphs_previous": 374,
+     "kept": 241,
+     "new": 148,
+     "kept_share": 0.62
+    },
+    "7": {
+     "chars": 40647,
+     "chars_previous": 37057,
+     "chars_pct": 9.7,
+     "paragraphs": 143,
+     "paragraphs_previous": 108,
+     "kept": 16,
+     "new": 127,
+     "kept_share": 0.112
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 867,
+   "new_heads_bytes": 23776,
+   "new_heads_first3": [
+    "We have incurred losses in each year since our inception, and if we are unable to continue to increase revenue and/or, depending upon our pursuit of future busi",
+    "We have incurred losses in each year since our inception in October 2007. We continue to incur commercialization, development and additional expenses related to",
+    "If we are unable to continue to increase revenue for IBSRELA and XPHOZAH, and/or if we elect to pursue future business opportunities to strengthen our pipeline,"
+   ]
+  },
+  "AAPL": {
+   "tenk_count": 31,
+   "latest": {
+    "filing_date": "2026-11-03",
+    "period": "2026-09-26"
+   },
+   "previous": {
+    "filing_date": "2025-10-31",
+    "period": "2025-09-27"
+   },
+   "chars": {
+    "1": 20800,
+    "1A": 86694,
+    "1C": 2705,
+    "7": 17633,
+    "7A": 3033
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 20800,
+     "chars_previous": 16054,
+     "chars_pct": 29.6,
+     "paragraphs": 34,
+     "paragraphs_previous": 32,
+     "kept": 18,
+     "new": 16,
+     "kept_share": 0.529
+    },
+    "1A": {
+     "chars": 86694,
+     "chars_previous": 68163,
+     "chars_pct": 27.2,
+     "paragraphs": 117,
+     "paragraphs_previous": 101,
+     "kept": 35,
+     "new": 82,
+     "kept_share": 0.299
+    },
+    "7": {
+     "chars": 17633,
+     "chars_previous": 18018,
+     "chars_pct": -2.1,
+     "paragraphs": 61,
+     "paragraphs_previous": 65,
+     "kept": 8,
+     "new": 53,
+     "kept_share": 0.131
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 858,
+   "new_heads_bytes": 13252,
+   "new_heads_first3": [
+    "The Company’s operations and performance depend significantly on global and regional economic conditions.",
+    "The Company has international operations with sales outside the U.S. representing a majority of the Company’s total net sales. In addition, the Company’s global",
+    "Adverse macroeconomic conditions, including slow growth or recession, high unemployment, inflation, tighter credit, higher interest rates, and currency fluctuat"
+   ]
+  },
+  "MSFT": {
+   "tenk_count": 33,
+   "latest": {
+    "filing_date": "2026-07-29",
+    "period": "2026-06-30"
+   },
+   "previous": {
+    "filing_date": "2025-07-30",
+    "period": "2025-06-30"
+   },
+   "chars": {
+    "1": 41280,
+    "1A": 81066,
+    "1C": 8245,
+    "7": 53403,
+    "7A": 2129
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 41280,
+     "chars_previous": 48799,
+     "chars_pct": -15.4,
+     "paragraphs": 119,
+     "paragraphs_previous": 136,
+     "kept": 77,
+     "new": 42,
+     "kept_share": 0.647
+    },
+    "1A": {
+     "chars": 81066,
+     "chars_previous": 68824,
+     "chars_pct": 17.8,
+     "paragraphs": 106,
+     "paragraphs_previous": 89,
+     "kept": 34,
+     "new": 72,
+     "kept_share": 0.321
+    },
+    "7": {
+     "chars": 53403,
+     "chars_previous": 49534,
+     "chars_pct": 7.8,
+     "paragraphs": 161,
+     "paragraphs_previous": 146,
+     "kept": 64,
+     "new": 97,
+     "kept_share": 0.398
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 862,
+   "new_heads_bytes": 11573,
+   "new_heads_first3": [
+    "Our operations and financial results are subject to various risks and uncertainties, including those described below, that could adversely affect our business, ",
+    "Our competitors range in size from diversified global companies with significant research and development resources to small, specialized firms who may be more ",
+    "An important element of our business model has been to create platform-based ecosystems on which many participants can build diverse solutions. A well-establish"
+   ]
+  },
+  "BA": {
+   "tenk_count": 33,
+   "latest": {
+    "filing_date": "2026-01-30",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-03",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 18359,
+    "1A": 57151,
+    "1C": 9047,
+    "7": 89675,
+    "7A": 2884
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 18359,
+     "chars_previous": 17777,
+     "chars_pct": 3.3,
+     "paragraphs": 38,
+     "paragraphs_previous": 36,
+     "kept": 15,
+     "new": 23,
+     "kept_share": 0.395
+    },
+    "1A": {
+     "chars": 57151,
+     "chars_previous": 58157,
+     "chars_pct": -1.7,
+     "paragraphs": 99,
+     "paragraphs_previous": 102,
+     "kept": 45,
+     "new": 54,
+     "kept_share": 0.455
+    },
+    "7": {
+     "chars": 89675,
+     "chars_previous": 89639,
+     "chars_pct": 0.0,
+     "paragraphs": 262,
+     "paragraphs_previous": 266,
+     "kept": 71,
+     "new": 191,
+     "kept_share": 0.271
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 851,
+   "new_heads_bytes": 8590,
+   "new_heads_first3": [
+    "An investment in our securities involves risks and uncertainties, including those described below, which can materially affect our business, financial position,",
+    "We derive a significant portion of our revenues from a limited number of commercial airlines. We can make no assurance that any customer will exercise purchase ",
+    "Our Commercial Airplanes business depends on our ability to maintain a healthy production system, ensure every airplane in our production system conforms to exa"
+   ]
+  },
+  "RTX": {
+   "tenk_count": 33,
+   "latest": {
+    "filing_date": "2026-02-06",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-03",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 46365,
+    "1A": 98583,
+    "1C": 12353,
+    "7": 124298,
+    "7A": 5902
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 46365,
+     "chars_previous": 52737,
+     "chars_pct": -12.1,
+     "paragraphs": 91,
+     "paragraphs_previous": 99,
+     "kept": 32,
+     "new": 59,
+     "kept_share": 0.352
+    },
+    "1A": {
+     "chars": 98583,
+     "chars_previous": 109419,
+     "chars_pct": -9.9,
+     "paragraphs": 61,
+     "paragraphs_previous": 67,
+     "kept": 17,
+     "new": 44,
+     "kept_share": 0.279
+    },
+    "7": {
+     "chars": 124298,
+     "chars_previous": 135477,
+     "chars_pct": -8.3,
+     "paragraphs": 350,
+     "paragraphs_previous": 351,
+     "kept": 111,
+     "new": 239,
+     "kept_share": 0.317
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 862,
+   "new_heads_bytes": 7177,
+   "new_heads_first3": [
+    "Changes in U.S. government defense spending could negatively impact our financial position, results of operations, liquidity, and overall business. U.S. governm",
+    "We face risks relating to our U.S. government contracts and programs, including the mix of our U.S. government contracts and programs, our performance, and our ",
+    "Our profitability could be negatively affected based on the mix of our U.S. government contracts and programs and the costs incurred of performing the work, esp"
+   ]
+  },
+  "KO": {
+   "tenk_count": 30,
+   "latest": {
+    "filing_date": "2026-02-20",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-20",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 55370,
+    "1A": 92467,
+    "1C": 7924,
+    "7": 109937,
+    "7A": 6028
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 55370,
+     "chars_previous": 54971,
+     "chars_pct": 0.7,
+     "paragraphs": 101,
+     "paragraphs_previous": 98,
+     "kept": 66,
+     "new": 35,
+     "kept_share": 0.653
+    },
+    "1A": {
+     "chars": 92467,
+     "chars_previous": 90883,
+     "chars_pct": 1.7,
+     "paragraphs": 111,
+     "paragraphs_previous": 113,
+     "kept": 65,
+     "new": 46,
+     "kept_share": 0.586
+    },
+    "7": {
+     "chars": 109937,
+     "chars_previous": 114821,
+     "chars_pct": -4.3,
+     "paragraphs": 218,
+     "paragraphs_previous": 239,
+     "kept": 87,
+     "new": 131,
+     "kept_share": 0.399
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 855,
+   "new_heads_bytes": 7362,
+   "new_heads_first3": [
+    "Our business, operating results, financial condition and liquidity may be adversely affected by changes in global economic conditions, including global inflatio",
+    "Other financial uncertainties in our major markets and unstable geopolitical conditions or events in certain markets, including international conflicts, civil u",
+    "Achieving our business growth objectives depends in part on our ability to evolve and improve our existing beverage products through innovation and to successfu"
+   ]
+  },
+  "PLTR": {
+   "tenk_count": 6,
+   "latest": {
+    "filing_date": "2026-02-17",
+    "period": "2025-12-31"
+   },
+   "previous": {
+    "filing_date": "2025-02-18",
+    "period": "2024-12-31"
+   },
+   "chars": {
+    "1": 35604,
+    "1A": 298634,
+    "1C": 5880,
+    "7": 52140,
+    "7A": 3685
+   },
+   "read_1_1A_7": 3,
+   "compare": {
+    "1": {
+     "chars": 35604,
+     "chars_previous": 33462,
+     "chars_pct": 6.4,
+     "paragraphs": 88,
+     "paragraphs_previous": 86,
+     "kept": 58,
+     "new": 30,
+     "kept_share": 0.659
+    },
+    "1A": {
+     "chars": 298634,
+     "chars_previous": 296356,
+     "chars_pct": 0.8,
+     "paragraphs": 546,
+     "paragraphs_previous": 553,
+     "kept": 392,
+     "new": 154,
+     "kept_share": 0.718
+    },
+    "7": {
+     "chars": 52140,
+     "chars_previous": 53996,
+     "chars_pct": -3.4,
+     "paragraphs": 170,
+     "paragraphs_previous": 175,
+     "kept": 70,
+     "new": 100,
+     "kept_share": 0.412
+    }
+   },
+   "errors": {
+    "1": null,
+    "1A": null,
+    "1C": null,
+    "7": null,
+    "7A": null
+   },
+   "block_bytes": 866,
+   "new_heads_bytes": 24721,
+   "new_heads_first3": [
+    "•we anticipate our operating expenses will continue to increase and we may not be able to maintain profitability in the future;",
+    "•our reputation and business may be harmed by news or social media coverage or other external scrutiny of Palantir or our leadership;",
+    "•issues raised by the use of AI (including machine learning, large language, and other generative or agentic AI models and applications, and software functional"
+   ]
+  }
+ },
+ "S1_cells": "27/27",
+ "S1_pass": true,
+ "S2_followed_pairs": "8/9",
+ "S2_pass": true,
+ "S2_missing": [
+  "NAVN"
+ ],
+ "S3_overflows": {},
+ "S3_pass": true,
+ "S4_stable": "145/145",
+ "S4_pass": true,
+ "P1_pairs": "14/14",
+ "P1_pass": true,
+ "P2_pairs": "14/14",
+ "P2_pass": true,
+ "P2_kept_share": {
+  "EOG": 0.712,
+  "TMDX": 0.747,
+  "TTAN": 0.644,
+  "CRWD": 0.846,
+  "RS": 0.631,
+  "MPWR": 0.633,
+  "KEX": 0.51,
+  "ARDX": 0.62,
+  "AAPL": 0.299,
+  "MSFT": 0.321,
+  "BA": 0.455,
+  "RTX": 0.279,
+  "KO": 0.586,
+  "PLTR": 0.718
+ },
+ "P3_draw": [
+  "KEX",
+  "MPWR",
+  "ARDX"
+ ],
+ "C1_median_seconds": 6.35,
+ "C1_worst_seconds": 11.923,
+ "C1_job_only": true,
+ "C2_heaviest": {
+  "symbol": "TMDX",
+  "bytes": 869
+ },
+ "C2_pass": true,
+ "C3_worst_followed": {
+  "symbol": "ARDX",
+  "bytes": 23776
+ },
+ "C3_needs_cap": false
+}

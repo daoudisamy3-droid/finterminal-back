@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 16:30 UTC — pilote local (Opus) : R30-1b, la place SEC dans la recherche
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 15:45 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert ; `#552` fusionnée.
+- **Étape** : dernière livrée = R30-1a (back) → front, aucune ligne F `PRÊT` et R34-2 / R35-2 attendent un jeu de production → back : **R30-1b**.
+- **Fait** : `#553` — `app/services/sec_exchange.py`, `EDGARService.get_ticker_exchanges` (un fichier de 522 Ko caché un jour), `sec_exchange` et sa raison sur chaque cotation des deux voies de `/search`, 13 tests sur fixtures réelles (`scripts/extract_sec_exchange_fixtures.py`).
+- **Mesuré** (§6 de `docs/phase0/place-cotation-sec.md`) : sur les 32 cotations du panel de R30-0, 24 places servies et 24 en accord ; 8 sans place, toutes gardées. `EZRA` (Reliance Global) a changé de symbole pour `XGPU` à la SEC entre le 17 et le 24/11.
+- **Suite** : vérifier `symbol_search('Rio Tinto')` au MCP après déploiement ; back R10-1 ; front R40-2 après le 25/11.
+
 ## 2026-11-24 16:00 UTC — pilote local (Sonnet) : R30-1a, le poids du fichier de places de la SEC
 
 - **Entrée** : pas de `PAUSE` ; verrou libre, posé à 15:27 UTC. `#551` (file complétée) ouverte, CI en cours : la PR de ce réveil part de sa branche et se fusionne après elle.

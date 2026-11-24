@@ -172,3 +172,24 @@ se relit à un rythme de cache de jour. Deux conséquences pour R30-1b :
   avec une raison (`exchange_not_reported`), jamais un défaut ;
 - `CBOE` et `TXSE` ne figurent pas dans la correspondance du §2 : à lire dans le
   code de R30-1b avant d'y mettre un libellé, sinon `null` + raison.
+
+## 6. Le code de R30-1b, rejoué sur le panel — 2026-11-24
+
+`app/services/sec_exchange.py` appliqué au fichier complet (10 400 lignes) et
+aux 32 cotations US du panel figé (`place-cotation-sec-brut.json`) :
+
+- **24 places servies, 24 en accord** avec Yahoo par la table du §2 (13 `NYSE`
+  dont `BRK-A` et `BRK-B`, rendues à la SEC par D19 ; 9 `Nasdaq` ; 2 `OTC`) ;
+- **8 lignes `not_in_sec_ticker_table`**, toutes gardées : les quatre de C2
+  (`AIXXF`, `AIIXY`, `KOKSF`, `ASMG`), les trois jetons crypto de D18 (qui
+  sortent désormais `not_a_us_listing` dans `/search`, `is_us_listing` étant
+  faux depuis `#324`), et **`EZRA`** ;
+- **`EZRA` est un changement de symbole, pas une absence** : le 2026-11-17,
+  `submissions` du CIK 1812727 (Reliance Global Group) portait `XGPU` et
+  `EZRA` ; le 2026-11-24 la table ne porte plus que `XGPU`, et Yahoo sert
+  encore `EZRA`. La raison servie dit ce que la SEC publie ce jour-là, et rien
+  de plus : `sec_exchange` n'est pas un contrôle d'existence (C2).
+
+Les libellés se servent tels que la SEC les écrit, donc `CBOE` (44 lignes) et
+`TXSE` (14) n'exigent aucune correspondance. Une place par ticker : Energy
+Transfer (`ET`) y est `TXSE`.

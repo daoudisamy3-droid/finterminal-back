@@ -1,0 +1,100 @@
+{
+ "fields": [
+  "cik",
+  "name",
+  "ticker",
+  "exchange"
+ ],
+ "data": [
+  [
+   863064,
+   "RIO TINTO PLC",
+   "RIO",
+   "NYSE"
+  ],
+  [
+   887028,
+   "RIO TINTO LTD",
+   "RTNTF",
+   "OTC"
+  ],
+  [
+   320193,
+   "Apple Inc.",
+   "AAPL",
+   "Nasdaq"
+  ],
+  [
+   1418121,
+   "Apple Hospitality REIT, Inc.",
+   "APLE",
+   "NYSE"
+  ],
+  [
+   1121404,
+   "Sanofi",
+   "SNY",
+   "Nasdaq"
+  ],
+  [
+   1121404,
+   "Sanofi",
+   "SNYNF",
+   "OTC"
+  ],
+  [
+   891478,
+   "Banco Santander, S.A.",
+   "SAN",
+   "NYSE"
+  ],
+  [
+   1471055,
+   "Banco Santander (Brasil) S.A.",
+   "BSBR",
+   "NYSE"
+  ],
+  [
+   1027552,
+   "BANCO SANTANDER CHILE",
+   "BSAC",
+   "NYSE"
+  ],
+  [
+   1167419,
+   "Riot Platforms, Inc.",
+   "RIOT",
+   "Nasdaq"
+  ],
+  [
+   1743235,
+   "Rio2 Ltd",
+   "RIOFF",
+   "OTC"
+  ],
+  [
+   1067983,
+   "BERKSHIRE HATHAWAY INC",
+   "BRK-B",
+   "NYSE"
+  ],
+  [
+   1374310,
+   "Cboe Global Markets, Inc.",
+   "CBOE",
+   "CBOE"
+  ],
+  [
+   1276187,
+   "Energy Transfer LP",
+   "ET",
+   "TXSE"
+  ],
+  [
+   1834261,
+   "Core Specialty Insurance Holdings, Inc.",
+   "CORE",
+   null
+  ]
+ ]
+}

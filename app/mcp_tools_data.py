@@ -2624,6 +2624,15 @@ def register_discovery(server: FastMCP) -> None:
         ce sont de vrais ISIN, d'autres sociétés. Chaque cotation porte donc
         `isin: null` et `isin_unavailable_reason`.
 
+        LA PLACE DÉCLARÉE À LA SEC : chaque cotation porte `sec_exchange`
+        (libellé tel que la SEC l'écrit : `NYSE`, `Nasdaq`, `OTC`, `CBOE`,
+        `TXSE`) et sa raison d'absence (`not_a_us_listing`,
+        `not_in_sec_ticker_table`, `exchange_not_reported`,
+        `sec_table_unreachable`). Mesuré : 23 places Yahoo sur 23 en accord
+        avec la SEC, mais `AIXXF`, `AIIXY`, `KOKSF` et l'ETF `ASMG` absents de
+        sa table — ces lignes existent et restent servies : l'absence dit
+        « l'émetteur ne dépose pas à la SEC », pas « la ligne n'existe pas ».
+
         AUCUN PRIX non plus : `yf.Lookup` en sert cinq champs, tous retirés.
         Cette réponse est cachée 7 jours ; un prix de la semaine dernière sous
         un nom qui n'en promet pas est le défaut que `/summary` a payé. Les

@@ -54,7 +54,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.database import get_db
 from app.exceptions import RateLimitError, SourceUnavailableError, TickerNotFoundError
-from app.services import multpl, sector_distribution, sector_performance, yahoo_discovery
+from app.services import (
+    multpl,
+    sec_exchange,
+    sector_distribution,
+    sector_performance,
+    yahoo_discovery,
+)
 from app.services.ohlcv_intervals import partial_candles
 from app.services.total_return import adjustment_rule_block
 from app.services.relative_value import _sector_distributions
@@ -548,6 +554,17 @@ async def search_symbols(
     `isin_unavailable_reason`, pour que l'absence soit nommee plutot que
     comblee par erreur un jour.
 
+    LA PLACE DECLAREE A LA SEC (R30-1b) : chaque cotation porte
+    `sec_exchange` (libelle SEC tel qu'ecrit : `NYSE`, `Nasdaq`, `OTC`, `CBOE`,
+    `TXSE`) et `sec_exchange_unavailable_reason` (`not_a_us_listing`,
+    `not_in_sec_ticker_table`, `exchange_not_reported`, `sec_table_unreachable`,
+    `edgar_not_configured`). Lue dans `company_tickers_exchange.json`, un
+    fichier de 522 Ko cache un jour. Mesure en R30-0 : 23 places Yahoo sur 23
+    en accord avec la SEC, mais 4 lignes que la SEC ne porte pas (`AIXXF`,
+    `AIIXY`, `KOKSF`, l'ETF `ASMG`) — elles existent et restent servies :
+    l'absence dit « l'emetteur ne depose pas a la SEC », pas « la ligne
+    n'existe pas ».
+
     Aucun prix non plus : `yf.Lookup` en sert cinq champs au passage, tous
     retires. Cette reponse est cachee 7 JOURS ; un prix de la semaine derniere
     sous un nom qui ne promet pas un prix est exactement le defaut que
@@ -564,6 +581,7 @@ async def search_symbols(
     data = await svc.search(q.strip(), max_results=limit, include_lookup=include_lookup)
     if data is None:
         return _unavailable("yahoo_search_unreachable", query=q)
+    sec_block = await _attach_sec_exchange(request, data)
     return {
         "source": "yahoo",
         "source_kind": yahoo_discovery.SOURCE_KIND,
@@ -574,8 +592,27 @@ async def search_symbols(
             "(mesure : ASML.AS -> ISIN argentin, MC.PA -> ISIN canadien), qui "
             "passe pourtant la validation par cle de controle."
         ),
+        "sec_exchange": sec_block,
         "data": data,
     }
+
+
+async def _attach_sec_exchange(request: Request, data: dict[str, Any]) -> dict[str, Any]:
+    """Pose la place SEC sur chaque cotation US des deux voies (R30-1b).
+
+    Une table SEC illisible ne fait jamais tomber la recherche : chaque ligne
+    US porte alors `sec_exchange: null` et la raison, la réponse Yahoo reste
+    servie.
+    """
+    edgar = getattr(request.app.state, "edgar", None)
+    if edgar is None or edgar.user_agent is None:
+        return sec_exchange.annotate(data, None, "edgar_not_configured")
+    try:
+        table = await edgar.get_ticker_exchanges()
+    except (SourceUnavailableError, RateLimitError) as e:
+        logger.warning("company_tickers_exchange indisponible : %s", e)
+        return sec_exchange.annotate(data, None, "sec_table_unreachable")
+    return sec_exchange.annotate(data, table)
 
 
 # --- Mouvements du jour ------------------------------------------------------

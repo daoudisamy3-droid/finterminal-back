@@ -410,6 +410,9 @@ CACHE_TTL: dict[str, int] = {
     "profile": 604800,
     "news": 3600,
     "cik_mapping": 86400,
+    # Places déclarées à la SEC (`company_tickers_exchange.json`, R30-1b) :
+    # même table que `cik_mapping`, autre forme, même rythme.
+    "sec_ticker_exchange": 86400,
     # Positions des fonds islamiques US réduites aux ISIN détenus (R14-1). Le
     # N-PORT ne change qu'au trimestre : sept rapports au 2026-08-31, déposés
     # du 21 au 26/10 (`docs/phase0/fonds-islamiques.md` §4) ; un jour suffit.

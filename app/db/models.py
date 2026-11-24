@@ -2493,3 +2493,59 @@ class RevenueSegments(Base):
     # leur nombre de dimensions : NVO pèse ~64 Ko par exercice avec ses faits
     # à trois dimensions (§6.6) ; ce que la route liste se décide en R35-1b.
     segments = Column(Text, nullable=False, default="{}")
+
+
+class TenKSectionCheck(Base):
+    """Un titre suivi dont l'index SEC des 10-K a été relu (R47-1a).
+
+    Écrit par `scripts/refresh_tenk_sections.py`, avec les 10-K du titre dans
+    `tenk_sections`, en une transaction. Une ligne ici et `tenk_count` à 0 =
+    « aucun 10-K déposé » (RIO et NVO déposent un 20-F) ; un titre absent de
+    cette table n'a pas été lu.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "tenk_section_checks"
+
+    symbol = Column(String, primary_key=True)
+    cik = Column(Integer, nullable=False)
+    # LE JOUR DE LA VÉRIFICATION, colonne lue par `/health` : un 10-K a jusqu'à
+    # douze mois quand tout va bien, et un émetteur à 20-F n'en écrit aucun.
+    checked_on = Column(Date, nullable=False, index=True)
+    # Les 10-K (sans 10-K/A) que l'index liste ; seuls les deux derniers sont lus.
+    tenk_count = Column(Integer, nullable=False)
+
+
+class TenKSection(Base):
+    """Le volume des sections d'un des deux derniers 10-K d'un titre (R47-1a).
+
+    Rangé par `app/services/tenk_sections.py`. Jamais lu à la demande : 6,35 à
+    7,37 s par 10-K en médiane, 28,3 s au pire (R47-0 C1, R47-0b B5). Un 10-K
+    déposé ne change plus : il n'est lu qu'une fois.
+
+    **Un 10-K illisible est une ligne nommée** — `error` posée, `items` nul —
+    relue au passage suivant ; jamais une section absente. Mesuré à R47-0b :
+    edgartools rend `None` quand la page d'index ne vient pas, 7 titres sur 15
+    au premier passage, le 10-K 2025 de NUE quatre fois de suite.
+
+    Table NEUVE : elle naît au `create_all` du démarrage, aucun `ALTER TABLE`.
+    """
+
+    __tablename__ = "tenk_sections"
+
+    symbol = Column(String, primary_key=True)
+    accession_no = Column(String, primary_key=True)
+    filing_date = Column(Date, nullable=False)
+    # L'exercice que le 10-K clôt : TTAN et CRWD clôturent fin janvier, l'année
+    # de dépôt ne le dit pas (R47-0 §6). `null` si l'index ne le donne pas.
+    period_of_report = Column(Date, nullable=True)
+    primary_document = Column(String, nullable=True)  # pour le lien vers le document
+    read_on = Column(Date, nullable=False)  # le jour de la lecture, ou de l'échec
+    read_seconds = Column(Float, nullable=True)  # téléchargement + analyse (mesure, pas décor)
+    # JSON : `{"1A": {"chars": 81066, "cause": null}, "1C": {"chars": null,
+    # "cause": "not_found"}, …}`, la sortie de `classify` pour 1, 1A, 1C, 7, 7A.
+    # Nul quand le 10-K est illisible.
+    items = Column(Text, nullable=True)
+    # `TypeError: …` tel que levé, 300 caractères au plus ; nul quand le 10-K est lu.
+    error = Column(String, nullable=True)

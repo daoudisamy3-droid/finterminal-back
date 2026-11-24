@@ -1020,6 +1020,11 @@ FRESHNESS_MAX_AGE_DAYS: dict[str, int] = {
     # (`revenue_segments.checked_on`), jamais sur le dépôt annuel, qui a
     # jusqu'à douze mois quand tout va bien. Même invariant : 5 < 7 < 10.
     "revenue_segments": 10,
+    # Sections du 10-K (R47-1a) : job HEBDOMADAIRE (`0 5 * * 6`). Le seuil
+    # porte sur le jour de la VÉRIFICATION (`tenk_section_checks.checked_on`) :
+    # un 10-K a jusqu'à douze mois, un émetteur à 20-F n'en dépose aucun.
+    # Même invariant : 5 < 7 < 10.
+    "tenk_sections": 10,
 }
 
 if FMP_API_KEY is None:

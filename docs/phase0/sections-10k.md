@@ -268,3 +268,23 @@ fois de suite (08:55 à 09:00), puis s'est lu à 09:05. Conséquences pour
 R47-1a : **un 10-K illisible est une ligne nommée** (accession, cause), qui se
 relit au passage suivant ; il ne fait ni tomber le titre ni le job, et il ne
 s'écrit jamais comme une section absente.
+
+## 8. R47-1a — le jeu, rejoué contre les deux gels
+
+Le job (`scripts/refresh_tenk_sections.py`, rangement
+`app/services/tenk_sections.py`) range chaque item en `{"chars", "cause"}` :
+`not_found`, `under_1000_chars` (§3) ou `summary_only` (§7.1). Le marqueur
+`summary` se cherche dans les **160 premiers caractères** de chaque paragraphe,
+ce que les gels gardaient : la règle jugée, pas une voisine.
+
+- **La règle rejouée sur les 59 dépôts des deux gels** (29 de R47-0, 30 du
+  panel neuf) : mêmes refus que `measure_sections_10k_bornes.refusal`, NAVN
+  seul (test `test_the_rule_is_the_one_R47_0b_judged_on_all_59_filings`).
+- **Le vrai job contre la vraie SEC**, au poste le 2026-11-24 vers 09:55 UTC
+  (`python -m scripts.measure_sections_10k_job`, lecture seule) : EOG, NAVN, TTAN, ARDX, MPWR,
+  NUE, AVGO, **13 dépôts sur 13 aux longueurs du gel, item par item, au
+  caractère**. Le `--dry-run` sur EOG, NAVN, RIO, AIXA.DE, TTAN, ARDX sort en
+  0 : NAVN `summary_only`, l'Item 7A d'EOG `under_1000_chars` (420 caractères,
+  un renvoi), RIO zéro 10-K lu (20-F), AIXA.DE passé.
+- **Coût** : 2,5 à 3,9 s par 10-K, sans `filing.text()` que la Phase 0 lisait
+  en plus pour S3. Le jeu reste hebdomadaire.

@@ -169,6 +169,7 @@ from app.db.models import (
     ProxyContestCheck,
     RevenueSegments,
     SchedulerRun,
+    TenKSectionCheck,
     ThirteenFBreadth,
     Universe,
 )
@@ -275,6 +276,10 @@ _FRESHNESS_SOURCES: dict[str, Any] = {
     # VÉRIFICATION, jamais le dépôt — un 10-K a jusqu'à douze mois quand tout
     # va bien. Entré EN MÊME TEMPS que la table et son job.
     "revenue_segments": RevenueSegments.checked_on,
+    # Sections du 10-K (R47-1a) : le jour de la VÉRIFICATION, sur la table de
+    # contrôle — un émetteur à 20-F n'écrit aucune ligne de 10-K et ne doit pas
+    # paraître périmé. Entré EN MÊME TEMPS que les tables et leur job.
+    "tenk_sections": TenKSectionCheck.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Registre séparé et

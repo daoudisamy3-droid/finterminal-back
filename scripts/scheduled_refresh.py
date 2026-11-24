@@ -102,6 +102,7 @@ from app.db.models import (
     ProxyContestCheck,
     RevenueSegments,
     SchedulerRun,
+    TenKSectionCheck,
     ThirteenFBreadth,
     Universe,
 )
@@ -141,6 +142,7 @@ _SNAPSHOT_COLUMNS: dict[str, Any] = {
     "proxy_contests": ProxyContestCheck.checked_on,
     "foreign_reports": ForeignReportCheck.checked_on,
     "revenue_segments": RevenueSegments.checked_on,
+    "tenk_sections": TenKSectionCheck.checked_on,
 }
 
 # Les jeux dont l'âge se lit sur un SOUS-ENSEMBLE de lignes. Même registre

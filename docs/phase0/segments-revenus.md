@@ -186,3 +186,73 @@ zone (quatre segments, deux zones, éliminations inter-segments à part) :
 avoir vu les données, et les faits croisés d'XOM ne se somment pas sans ses
 éliminations. Rouvrir R35 sur cette base est un choix de produit, posé à
 Daoudi dans un ticket `arbitrage` ; par défaut, R35 reste fermé.
+
+## 6. R35-0b — la règle amendée, jugée sur un panel neuf
+
+Daoudi a répondu « Oui » à `#519` le 2026-11-24 à 07:07 UTC : option **B**,
+rouvrir en lisant aussi les découpages croisés, servis tels que publiés,
+jamais sommés. Mais la règle amendée a été écrite **après** avoir vu les
+treize dépôts du §5 : elle ne peut pas être jugée sur eux. Ce paragraphe est
+écrit et poussé **avant** toute lecture du panel neuf (2026-11-24, réveil de
+07:10 UTC) ; rien de ce panel n'a été lu pour l'écrire. La seule lecture faite
+avant est un fait croisé d'XOM (panel du §5), pour connaître les clés que rend
+edgartools : `full_dimension_label` y porte un libellé par axe — et le membre
+`country:US` y est libellé « Pension Benefits - U.S. », d'où K5.
+
+### 6.1 La règle amendée
+
+Un titre est **couvert** si, sur l'exercice courant (§3), ses faits de chiffre
+d'affaires dédoublonnés (§5.1) portent **au moins deux membres distincts d'un
+même axe `segment` ou `zone`**, que ces faits aient une seule dimension ou
+plusieurs. Un fait est **servi** s'il porte au moins un axe `segment` ou `zone`
+(seul ou croisé), sur n'importe quel exercice annuel du dépôt.
+
+### 6.2 Panel neuf, fixé par une règle et non choisi
+
+Le panel de `scripts/measure_trimestriels_10q_apparies.py` (douze titres US
+tirés par secteur pour une autre mesure), **XOM retiré** (déjà lu au §5),
+plus `TTAN` (watchlist, jamais lu ici), plus les trois ADR de
+`scripts/measure_ttm_non_us.py` qui ne sont pas déjà au §5 (`SAP`, `TM`,
+`SHEL`, dépôts 20-F) : **15 titres** —
+`NAVN MSFT JNJ PG HD CAT NUE NEE PLD VZ JPM TTAN SAP TM SHEL`.
+Même formulaire, mêmes concepts, mêmes classes d'axes qu'aux §1 à §3.
+
+### 6.3 Critères, fixés avant la lecture
+
+- **K0 — fidélité.** La règle amendée, rejouée sans réseau sur le gel du §5,
+  rend **12/13, VOXR seul non couvert** — ce qui a été dit à Daoudi sur `#519`.
+  Sinon le code n'applique pas la règle annoncée : on s'arrête.
+- **K1 — couverture, sur le panel neuf (décide s'il y a une route).** **Passe à
+  11 titres sur 15 ou plus** (73 %, au-dessus des 9/13 = 69 % du §3). Sinon
+  R35 se clôt refusé sur mesure, malgré l'option B, et on le dit à Daoudi.
+- **K2 — croisés seulement.** Les titres du panel neuf couverts par la règle
+  amendée et pas par celle du §3 : nommés. C'est ce que l'option B apporte.
+- **K3 — taille.** JSON compact des faits servis (concept, début, fin, valeur,
+  devise, dimensions, libellé complet), tous exercices, au pire titre des deux
+  gels. **Sous 50 000 octets** : un bloc ; sinon la route se pagine par
+  exercice, et le pire exercice seul doit passer sous 50 000.
+- **K4 — libellés.** Part des faits servis du panel neuf dont
+  `full_dimension_label` est présent, se découpe en autant de parties que le
+  fait a de dimensions, et dont aucune partie n'est un nom technique (`xxx:`
+  ou un mot finissant par `Member`). **≥ 90 %** : la route sert ce libellé ;
+  sinon elle ne sert que les noms techniques, et le front le dit.
+- **K5 — libellés stables.** Couples (axe, membre) d'un même titre qui
+  reçoivent **deux libellés différents ou plus** parmi les faits servis. Si plus
+  de **5 %** des couples du panel neuf sont dans ce cas, le libellé par membre
+  ne se sert pas tel quel : la route sert le nom technique du membre, et le
+  libellé complet seulement comme texte du fait.
+- **K6 — lignes de rapprochement.** Titres dont les faits servis portent un
+  axe `srt:ConsolidationItemsAxis` ou un membre d'élimination
+  (`…Elimination…`) : nommés. Ces lignes se servent telles quelles avec leur
+  axe ; aucun total n'est recalculé (option B).
+- **K7 — devise.** Titres dont les faits servis portent plus d'une devise :
+  nommés (une devise par fait est servie de toute façon).
+
+Commande, sur le poste (contact SEC posé) :
+
+```
+.venv/Scripts/python -m scripts.measure_segments_croises --fetch
+```
+
+puis, sans réseau, `python -m scripts.measure_segments_croises` relit les deux
+gels et rend K0 à K7 dans `docs/phase0/segments-croises.json`.

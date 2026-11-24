@@ -1,5 +1,13 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 03:50 UTC — pilote local (Opus) : R43-2 noté livré (front#156)
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:43 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
+- **Étape** : dernière livrée = R45-0 (back) → front ; aucune ligne `F…` `PRÊT`, et `front#156` (R43-2) fusionnée par le pilote à 03:37 UTC, sa ligne restait `PRÊT`.
+- **Vérifié au MCP** : `ticker_governance('EOG')` sert `meeting_votes` (8-K du 2026-05-21, `results_total` 11, `tables_only: true`) : `#530` est déployée.
+- **Fait** : R43-2 `LIVRÉ` `front#156` (le lot R43 se clôt), état reformaté par `format_etat_chantiers` (lots 255/296) ; rien dans `app/`.
+- **Suite** : back (alternance) : R45-0b (règle d'extraction du sujet des 6-K, sonde `--fetch` depuis le pilote) ; front R42-3 après le 26/11, R34-2 après le 29/11.
+
 ## 2026-11-24 03:30 UTC — pilote local (Opus) : R45-0, les communiqués 6-K mesurés
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:15 UTC. Aucune PR back ouverte ; `front#156` (R43-2) ouverte à 03:11, CI en cours : au pilote. `#519` sans réponse.

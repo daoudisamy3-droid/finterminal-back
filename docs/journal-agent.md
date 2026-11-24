@@ -1,5 +1,14 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 04:15 UTC — pilote local (Opus) : R45-0b, la règle du sujet des 6-K mesurée
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:57 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.
+- **Étape** : dernière livrée = R43-2 (front) → back : **R45-0b**.
+- **Fait** : `#533` — règle et seuils poussés avant la lecture (`979adc9`, §6), sonde `scripts/measure_communiques_6k_sujet.py`, 216 documents figés (code 0, 0 erreur), 11 tests.
+- **Mesuré** : D1 4/4, mais la règle rend presque toujours une ligne ; **D2 échoue, 13 justes sur 30 à la main** (5 partiels, 12 faux ; suivis 6/12). D3 : document 0,189 s, NVO 36 s par passage.
+- **Trouvé** : cinq défauts de forme invisibles dans les 300 caractères du gel R45-0 — titres sur plusieurs lignes, titre et chapeau dans un bloc (RIO), pages de garde longues (BHP, TSM), enveloppe égale au titre (TM), en-têtes de formulaire.
+- **Suite** : front R42-3 après le 26/11, R34-2 après le 29/11 ; back **R45-0c** (règle amendée écrite avant, jugée sur les rangs 4 à 6, sans réseau) ; R35 selon `#519`.
+
 ## 2026-11-24 03:50 UTC — pilote local (Opus) : R43-2 noté livré (front#156)
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 03:43 UTC. Aucune PR ouverte (back ni front) ; `#519` sans réponse.

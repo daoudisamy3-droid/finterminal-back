@@ -1,5 +1,15 @@
 # Journal de la routine — le plus récent en tête
 
+## 2026-11-24 08:30 UTC — pilote local (Opus) : R35-1b, le chiffre d'affaires découpé servi
+
+- **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 07:51 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
+- **Étape** : dernière livrée = R35-1a (back) → front, aucune `F…` faisable (R42-3 après le 26/11, R34-2 après le 29/11) → back : **R35-1b**.
+- **Fixé avant la route** (§6.7, 25 titres découpés des gels) : borne à une dimension écartée (PG, NUE, PLD, VZ, TTAM vides) ; **deux par défaut**, NVO 15 287 octets au pire ; tout compris sous 100 000.
+- **Trouvé en écrivant** : la classe d'axe répétée par dimension ferait passer NVO au-dessus de 100 000 → servie une fois par axe (`axes`).
+- **Fait** : `#539` — route `/revenue-segments`, outil `ticker_revenue_segments` (122), 19 tests sur le jeu écrit par le vrai job, quatorze compteurs dans onze fichiers.
+- **À faire par Daoudi** : toujours créer `cron-revenue-segments` (§c undecies) ; sans lui, la route rend « non lu » partout.
+- **Suite** : back **R47** ; front R42-3 après le 26/11, R34-2 après le 29/11, R35-2 après le 30/11.
+
 ## 2026-11-24 07:55 UTC — pilote local (Opus) : R35-1a, le jeu du chiffre d'affaires découpé
 
 - **Entrée** : pas de `PAUSE` ; verrou libre (arbre vide), posé à 07:30 UTC. Aucune PR ouverte (back ni front), aucun ticket `arbitrage` ouvert.
